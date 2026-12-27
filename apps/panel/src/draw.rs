@@ -5,7 +5,7 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, calendar, controls, is, system, tasks, text, tray, weather};
+use crate::{Object, Panel, calendar, controls, is, menus, system, tasks, text, tray, weather};
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
@@ -128,14 +128,16 @@ fn empty_card(id: &str, words: &str, look: &Look) -> Part {
 
 pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &Look) -> Places {
     let number = |o: &Object| panel.numbers.get(&o.id).copied().unwrap_or_default();
-    let titles = byo_kit::bar::titles(&panel.tree).into_iter().map(|t| {
-        let is_open = panel.open.as_ref().is_some_and(|(id, _)| *id == t.id);
-        title(&t, number(t.object), is_open, look)
-    });
-    let is_open = panel.open.as_ref().is_some_and(|(id, _)| id == system::ID);
-    let menus = std::iter::once(logo(panel, is_open, look))
-        .chain(titles)
-        .collect();
+    let shows = |what: &str| panel.open.as_ref().is_some_and(|(id, _)| id == what);
+    let titles = panel.titles();
+    let titles: Vec<_> = match panel.has_menus_button() && !titles.is_empty() {
+        true => vec![menus::button(shows(menus::ID), look)],
+        false => (titles.iter())
+            .map(|t| title(t, number(t.object), shows(&t.id), look))
+            .collect(),
+    };
+    let logo = logo(panel, shows(system::ID), look);
+    let menus = std::iter::once(logo).chain(titles).collect();
 
     let tasks = panel.all("task");
     let notifications = panel.all("notification");

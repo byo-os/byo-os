@@ -116,7 +116,10 @@ fn now(weather: &Weather, look: &Look, out: &mut String) {
     let range = today.map(|d| format!("Low {}, high {}", degrees(d.low), degrees(d.high)));
     // Nobody should think that this is new.
     let old = weather.checked.filter(|_| weather.state != "ok");
-    let old = old.map(|t| t.strftime("Updated %H:%M, %-d %b").to_string());
+    let old = old.map(|t| {
+        t.strftime(&byo_kit::formats::shown("Updated %H:%M, %-d %b"))
+            .to_string()
+    });
     let _ = writeln!(
         out,
         "+view wx-now class=\"w-full flex flex-row items-center gap-3 px-1\" {{
@@ -148,7 +151,12 @@ fn hours(weather: &Weather, look: &Look, out: &mut String) {
                 +text wx-time-{i} content={} class=\"text-xs {}\"
                 +icon wx-icon-{i} name={} size=24
                 +text wx-t-{i} content={} class=\"text-sm {}\" }}",
-            quote(&hour.time.strftime("%H:%M").to_string()),
+            quote(
+                &hour
+                    .time
+                    .strftime(&byo_kit::formats::shown("%H:%M"))
+                    .to_string()
+            ),
             look.faint,
             quote(&hour.icon),
             quote(&degrees(hour.temperature)),

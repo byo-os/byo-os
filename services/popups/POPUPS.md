@@ -23,6 +23,8 @@ What had it before has it again then.
 | `bar`         | The titles of a menu bar that `at` is one of, see [below](#menu-bars) |
 | `min-width`   | In pixels. `match-width` makes it at least as wide as `at`          |
 | `choice` | Flag: it is what opens below a `select`. Themes can make that a list, with `select-look` |
+| `window`      | The window that the menu is about. `!activate` has it, too          |
+| `stays`, `title`, `closes` | See [below](#menus-that-stay)                         |
 
 The items are as in [`DESKTOP.md`](../DESKTOP.md#menus). `danger` is a flag for those that can't
 be undone.
@@ -30,11 +32,14 @@ be undone.
 ```
 !activate 0 rename seat=compositor:seat       someone chose this
 !open-menu 0 more seat=compositor:seat        opened a submenu, which can be filled now
-!close 0 actions reason=done                  it isn't shown any more: `done` or `dismissed`
+!close 0 actions reason=done                  it isn't shown any more: `done` or `dismissed`, with `x` and `y` if someone pressed there
 ```
 
 `!activate` goes to whoever made the item, before `!close` to whoever made the popup, who
 destroys it. To show it again, make it again with `+`.
+
+An item with `type=menu from=file` opens the menu or item that `from` names, wherever that is and whoever made it. What is
+chosen there is told to the owner of the item, as always. The button that stands for a whole menu bar has such items.
 
 Arrow keys, Home, End, Enter and Escape work, as do first letters.
 
@@ -57,6 +62,22 @@ When the pointer goes to another title, or someone presses the left or right arr
 there is no submenu, the owner gets `!switch`. It then destroys the popup, and makes that of the
 other title. `menu` can be an item, too, whose submenu is shown. If it has the flag `submenu`, it
 gets `!open-menu` first.
+
+## Menus that stay
+
+A popup with the flag `stays` is there until its owner destroys it, with its corner at `x` and `y`. It has a title, `title` or the
+label of its `menu`, and people move it by that. It never has the focus, whatever is behind it can be used, and choosing something
+doesn't close it. Its submenus open if one presses an item, and have a title, too. Pulling one away by it tears it off:
+
+```
++popup main x=8 y=40 title=Notes stays { +menu-item one label=File type=menu from=notes:file }
+!tear 0 main menu=main x=120 y=60          it was moved there
+!tear 1 main menu=notes:file x=400 y=200   someone wants this submenu to stay there
+!close 0 torn reason=dismissed             someone has closed it, which needs the flag `closes`
+```
+
+The owner makes another popup with `stays` for a submenu, and remembers where they are, if it wants to. The panel does that for
+`menu-bar=vertical`.
 
 For a button that shows one of several values, the controls daemon has `select`:
 

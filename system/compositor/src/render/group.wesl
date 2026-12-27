@@ -36,6 +36,10 @@ struct GroupParams {
     emerge: f32,
     clip_corners: f32,
     emerge_flat: f32,
+    has_content: f32,
+    // How strong its light and its lines are, and how far its shadow goes
+    glass: vec4<f32>,
+    glass_tint: vec4<f32>,
 }
 
 @group(1) @binding(0) var<uniform> params: GroupParams;
@@ -50,6 +54,9 @@ struct GroupParams {
 
 // What is drawn in the group, which is nothing outside of its texture.
 fn content_at(window: vec2<f32>) -> vec4<f32> {
+    if params.has_content == 0.0 {
+        return vec4<f32>(0.0);
+    }
     let uv = (window - params.content.xy) / params.content.zw;
     let color = textureSampleLevel(content, content_sampler, uv, 0.0);
     return select(vec4<f32>(0.0), color, all(uv >= vec2<f32>(0.0)) && all(uv <= vec2<f32>(1.0)));
@@ -149,6 +156,35 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     let color_seen = mix(image / max(high, 0.05), pastel, large);
     let tint = mix(vec3<f32>(1.0), color_seen, params.bubble * min(most, 1.0) * bright);
     return vec4<f32>(color.rgb * tint + image * 0.2 * params.bubble * most * (1.0 - bright) * color.a, color.a);
+}
+
+// A band of light from one side to the other, with soft edges. The second one is softer.
+fn band(at: f32, start: f32, end: f32) -> f32 {
+    return smoothstep(start - 0.004, start + 0.004, at) * (1.0 - smoothstep(end - 0.05, end, at));
+}
+
+// What is behind a pane of glass, with the color of the glass and the light on it. That comes from the
+// screen: the bands are at the same place there while a window moves. `depth` is how far it is to the edge, in
+// pixels of the screen.
+fn in_glass(behind: vec4<f32>, window: vec2<f32>, depth: f32) -> vec4<f32> {
+    let strength = params.glass.x;
+    var color = mix(behind, vec4<f32>(params.glass_tint.rgb, 1.0), params.glass_tint.a);
+    let at = fract((window.x + 0.45 * window.y) / (1040.0 * params.unit));
+    let light = band(at, 0.05, 0.21) + 0.5 * band(at, 0.24, 0.31) + 0.7 * band(at, 0.52, 0.80);
+    // A dark line at the edge, and a bright one inside of that. Both are whole pixels wide.
+    let line = max(round(params.unit), 1.0);
+    let outer = clamp(line - depth + 0.5, 0.0, 1.0);
+    let inner = clamp(2.0 * line - depth + 0.5, 0.0, 1.0) - outer;
+    let bright = min(strength * 0.13 * light, 0.6) + params.glass.y * 0.6 * inner;
+    color = mix(color, vec4<f32>(1.0), min(bright, 1.0));
+    return mix(color, vec4<f32>(0.0, 0.0, 0.0, 1.0), params.glass.y * 0.62 * outer);
+}
+
+// The shadow around a pane, which is a bit further down. `at` is in coordinates of the node, as is `reach`.
+fn glass_shadow(at: vec2<f32>, reach: f32) -> f32 {
+    let distance = distance_to_edge(at - vec2<f32>(0.0, 0.25 * reach));
+    let left = clamp(1.0 - distance / reach, 0.0, 1.0);
+    return 0.42 * left * left;
 }
 
 // Where something is in the group that is seen at a place while it comes out of a slot at its top,
@@ -302,7 +338,15 @@ fn drawn(in: VertexOutput) -> vec4<f32> {
             let amount = params.mirror * min(steep, 1.0) * smoothstep(0.0, 1.0, away);
             color = vec4<f32>(mix(color.rgb, image * color.a, amount), color.a);
         }
+        if params.glass.x > 0.0 {
+            behind = in_glass(behind, window, -distance / scale);
+        }
         color += behind * coverage * (1.0 - color.a);
+        if params.glass.z > 0.0 && coverage < 1.0 {
+            // There is none below the glass, as one would see it there.
+            let amount = glass_shadow(at, params.glass.z * scale) * (1.0 - coverage);
+            color += vec4<f32>(0.0, 0.0, 0.0, 1.0) * amount * (1.0 - color.a);
+        }
         if params.mirror > 0.0 && params.bubble > 0.0 && distance < 0.5 {
             color = in_bubble(window, at, distance, to_node, color);
         }

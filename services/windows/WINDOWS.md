@@ -171,16 +171,19 @@ them, everything is as described above:
 | | |
 |---|---|
 | `titlebars=always` | Windows with `decorations=overlay` also have a title bar, above their content. Nothing is on top of that then, so its safe area is 0, and its toolbar is an ordinary row, which doesn't move the window |
-| `window-buttons=left`, `right` or `split` | Where the buttons are. With `split`, the one that closes the window is on the left, and the others on the right. It counts instead of the setting `buttons`. What someone has chosen in the settings counts more than what the theme says |
+| `window-buttons=left`, `right`, `split`, `menu` or `menu-only` | Where the buttons are. With `menu`, the only one on the left opens the menu of the window, and two presses close the window. `menu-only` has none on the right. Dialogs with a title bar have a cross there, as they have no menu. With `split`, the one that closes the window is on the left, and the others on the right. `split-minimize` only has one that minimizes on the left, and one that closes on the right, and `split-zoom` one that closes on the left, and one that maximizes on the right. A double click on the title bar does what has no button then: it maximizes with `split-minimize`, and minimizes with `split-zoom`. It counts instead of the setting `buttons`. What someone has chosen in the settings counts more than what the theme says |
+| `titlebar-shape=bar`, `tab` or `bubble` | Unless the signs are dots. A `tab` is only as wide as the title and the buttons, stands on the frame, and can be moved along the window by dragging it with Shift. What is next to it belongs to what is behind the window. With `bubble`, the title is in something that is higher than the title bar by `titlebar-raise` (up to 10) |
+| `menu-bar=window`, `menu-bar-style=button`, `menu-bar-height` | [Menus in windows](#menus-in-windows), in a row of 18 to 40 pixels |
 | `window-title=center` or `left` | With `left`, the icon of the app is before the title |
-| `window-signs=dots`, `squares` or `boxes` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. Both always show what they do. With `boxes`, the frame moves the window, too, and only its corners resize it |
+| `window-signs=dots`, `squares`, `boxes`, `arrows` or `blocks` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. `arrows` and `blocks` touch the ends of the title bar, with triangles down and up, or a small and a large block, usually with `window-buttons=menu`. All of these always show what they do. With `boxes`, the frame moves the window, too, and only its corners resize it |
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
 | `sheet-look=sheet`, `window` or `box` | What [sheets](#in-themes-without-sheets) are |
 | `window-animation=zoom`, `fade` or `none` | How windows come and go that aren't opened from an icon. With `zoom`, they also start and end a little smaller. That is also what they do if nothing says anything |
 | `window-zoom=fit` or `fill` | What the button for the size does, and two clicks on the title, see [Zoom](#zoom) |
-| `window-button-width`, `window-button-height` | Of squares and boxes, from 11 to 24, and lower than the title bar. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
+| `window-frame-corners=plain`, `notches` or `arms` | Marks at the corners of the frame, where it can be resized to both sides: lines across it, or two bars. They are only there to be seen |
+| `window-button-width`, `window-button-height`, `window-close-width` | Of squares and boxes, from 11 to 48 wide, 11 to 24 high, and lower than the title bar. The one that closes can be wider than the others, up to 64. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are, for windows that say so in `bar-height` |
-| `window-frame-width`, `window-frame-top` | How wide the frame around windows is, and how high above the title bar, from 2 to 8 |
+| `window-frame-width`, `window-frame-top`, `window-frame-bottom` | How wide the frame around windows is, and how high above the title bar, from 1 to 8, and below the window, from 1 to 12 |
 
 Sizes that are too small or too large get the closest one that works.
 
@@ -208,6 +211,11 @@ The setting `buttons` still counts if a theme says nothing about buttons and sig
 | `window`, `window-active`, `sheet` | the whole window |
 | `window-frame`, `window-frame-active`, `window-frame-box` | the frame around it, and what is different about it for a [dialog in a box](#in-themes-without-sheets) |
 | `titlebar`, `titlebar-text`, `titlebar-lines`, each also with `-active` | the title bar |
+| `titlebar-bubble`, `titlebar-bubble-active` | what the title is in with `titlebar-shape=bubble` |
+| `window-menu-bar`, and `menu-bar-item`, `menu-bar-item-active`, `menu-bar-label` | the row of menus in a window |
+| `window-frame-filled` | after these, if the window fills the screen or a part of it. Usually, there is nothing then |
+| `titlebar-title`, `titlebar-title-active` | around the title, such as something bright behind it |
+| `window-button-close`, also with `-inactive`, `-hover` and `-pressed` | what is different about the button that closes, after the ones below |
 | `window-button`, also with `-inactive`, `-hover` and `-pressed`; `window-sign`, `window-sign-inactive` | squares and boxes, and the lines in them |
 | `window-tray`, `window-dot`, `window-dot-active` | the dots |
 | `window-handle`, `window-handle-resting` | the bar at the bottom for fingers |
@@ -215,6 +223,14 @@ The setting `buttons` still counts if a theme says nothing about buttons and sig
 | `switcher`, `switcher-item`, `switcher-text`, the last two also with `-active` | the window switcher |
 | `snap`, `snap-picker`, `snap-tile` (`-other`, `-chosen`) | what is shown when someone drags a window to an edge |
 | `drag-file` | the file that someone drags out of a title bar |
+
+## Menus in windows
+
+With `menu-bar=window` in the `appearance` object, a window has its [menus](../DESKTOP.md#menu-bars) in a row below its title bar. Titles
+that don't fit are behind a button at the end. With `menu-bar-style=button`, there is only one button for all of them, in the title bar
+or next to our buttons. The content gets less space at the top for that, never more to do: apps don't know about it.
+
+`.show-menu notes-app:notes seat=compositor:seat` opens the first menu of a window, such as after a key. The panel sends it.
 
 ## Files in titles
 

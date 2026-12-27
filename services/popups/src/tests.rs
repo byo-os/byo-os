@@ -91,8 +91,8 @@ fn a_menu_at_a_point() {
     t.send("-popup a:p");
     has(&t.send(MENU), "+view p2 ");
     has(
-        &t.send("!pointerdown 0 p2"),
-        "!close 1 a:p reason=dismissed",
+        &t.send("!pointerdown 0 p2 client-x=5 client-y=6.5"),
+        "!close 1 a:p reason=dismissed x=5 y=6.5",
     );
 }
 
@@ -347,4 +347,94 @@ fn menus_open_on_the_screen_of_their_button() {
     let out =
         t.send(".measure 0 x=1500 y=450 width=80 height=30 !resize 0 p1-l0 width=200 height=100");
     has(&out, "left-[1392px] top-[346px]");
+}
+
+const FLOATING: &str = "+menu a:bar { +menu-item a:file label=File { +menu-item a:new label=New } }
+    +menu m:edit label=Edit { +menu-item m:copy label=Copy }
+    +popup w:p x=20 y=40 title=Notes window=a:w stays {
+        +menu-item w:one label=File type=menu from=a:file
+        +menu-item w:two label=Edit type=menu from=m:edit
+    }";
+
+#[test]
+fn a_menu_that_stays() {
+    let mut t = start();
+    let out = t.send(FLOATING);
+    // It is where it was told to be, and takes nothing away from others.
+    has(&out, "left-[20px] top-[40px]");
+    has(&out, "opacity-100");
+    has(&out, "content=Notes");
+    has(&out, "pointer-events-none");
+    has_not(&out, ".focus");
+    has_not(&out, "-shut");
+    // Pointing at something does nothing yet.
+    has_not(&t.send("!pointerenter 0 p1-l0-i0 seat=c:s"), "open-menu");
+    let out = t.send("!click 0 p1-l0-i0 seat=c:s");
+    has(&out, "!open-menu 0 a:file seat=c:s");
+    has(&out, "content=New");
+    t.send(".measure 0 x=20 y=70 width=140 height=24");
+    // As high as the one that it is from
+    has(
+        &t.send("!resize 0 p1-l1 width=140 height=60"),
+        "left-[161px] top-[40px]",
+    );
+    // Others open by themselves now, and those that aren't items know what is in them.
+    let out = t.send("!pointerenter 1 p1-l0-i1 seat=c:s");
+    has(&out, "content=Copy");
+    has_not(&out, "open-menu");
+    let out = t.send("!click 1 p1-l1-i0 seat=c:s");
+    has(&out, "!activate 0 m:copy window=a:w seat=c:s");
+    has_not(&out, "!close");
+    assert_eq!(t.at(), [None]);
+    // The same item closes it again, and so does what is behind it.
+    t.send("!click 2 p1-l0-i0 seat=c:s");
+    assert_eq!(t.at().len(), 2);
+    t.send("!click 3 p1-l0-i0 seat=c:s");
+    assert_eq!(t.at().len(), 1);
+    t.send("!click 4 p1-l0-i0 seat=c:s");
+    has_not(&t.send("!pointerdown 0 p1 seat=c:s"), "!close");
+    assert_eq!(t.at(), [None]);
+    has_not(&t.send("!resize 2 screen width=900 height=700"), "!close");
+}
+
+#[test]
+fn menus_are_torn_off() {
+    let mut t = start();
+    t.send(FLOATING);
+    let title = |kind: &str, level: u32, x: i32, y: i32| {
+        format!("!{kind} 0 p1-l{level}-title client-x={x} client-y={y} button=0 seat=c:s")
+    };
+    has(
+        &t.send(&title("pointerdown", 0, 30, 50)),
+        ".capture p1-l0-title",
+    );
+    has(
+        &t.send(&title("pointermove", 0, 130, 60)),
+        "left-[120px] top-[50px]",
+    );
+    has(
+        &t.send(&title("pointerup", 0, 130, 60)),
+        "!tear 0 w:p menu=w:p x=120 y=50 seat=c:s",
+    );
+    // One that is only pressed stays where it is.
+    t.send(&title("pointerdown", 0, 130, 60));
+    has_not(&t.send(&title("pointerup", 0, 131, 60)), "!tear");
+
+    t.send("!click 0 p1-l0-i0 seat=c:s");
+    t.send(".measure 0 x=120 y=80 width=140 height=24");
+    t.send("!resize 0 p1-l1 width=140 height=60");
+    t.send(&title("pointerdown", 1, 270, 60));
+    t.send(&title("pointermove", 1, 400, 200));
+    has(
+        &t.send(&title("pointerup", 1, 400, 200)),
+        "!tear 1 w:p menu=a:file x=391 y=190 seat=c:s",
+    );
+    assert_eq!(t.at(), [None]);
+    // The owner makes one of it, which can be closed.
+    let out = t.send("+popup w:q menu=a:file x=391 y=190 stays closes");
+    has(&out, "content=File");
+    has(
+        &t.send("!click 5 p2-l0-shut seat=c:s"),
+        "!close 0 w:q reason=dismissed",
+    );
 }

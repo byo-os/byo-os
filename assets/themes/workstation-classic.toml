@@ -1,0 +1,435 @@
+# In the manner of the desktops of Unix workstations of the middle of the nineties: everything is a block with a light and a
+# dark side, also the frames of windows, which have the color of the title. See THEMES.md for what is in a theme. The
+# sizes are those of a picture of CDE, in pixels.
+
+name = "Workstation Classic"
+
+[appearance]
+titlebars = "always"
+# The box at the left opens the menu of the window, and closes it if it is pressed twice.
+window-buttons = "menu"
+window-title = "center"
+window-signs = "blocks"
+sheet-look = "window"
+titlebar-height = 20
+window-button-width = 20
+window-button-height = 20
+# 5 in the original
+window-frame-width = 4
+window-frame-corners = "notches"
+window-animation = "none"
+scroll-bars = "always"
+overscroll = "off"
+scroll-arrows = "ends"
+# It only counts if someone chooses the taskbar.
+taskbar-height = 32
+menu-look = "plain"
+group-look = "etched"
+switch-look = "button"
+tab-look = "folder"
+select-look = "menu"
+stepper-look = "stacked"
+
+[palette.light]
+backdrop = "#574c8f"
+surface = "#aeb2c3"
+raised = "#aeb2c3"
+field = "#9397a5"
+tooltip = "#dcdee5"
+on-tooltip = "#000000"
+titlebar = "#b24d7a"
+titlebar-end = "#b24d7a"
+titlebar-inactive = "#aeb2c3"
+titlebar-inactive-end = "#aeb2c3"
+on-titlebar = "#ffffff"
+on-titlebar-inactive = "#000000"
+
+control = "#aeb2c3"
+control-hover = "#b8bccb"
+control-pressed = "#9397a5"
+control-line = "#5d6069"
+control-hover-line = "#5d6069"
+hover = "#bcc0ce"
+line = "#7c7f8c"
+line-faint = "#9397a5"
+line-strong = "#5d6069"
+fg = "#000000"
+fg-muted = "#30323a"
+fg-faint = "#444650"
+
+accent = "#8c3860"
+accent-hover = "#8c3860"
+accent-pressed = "#6c2848"
+accent-light = "#e0709c"
+on-accent = "#ffffff"
+selected = "#8c386040"
+selected-inactive = "#9ca0ae"
+highlight = "#8c386040"
+danger = "#a00000"
+danger-hover = "#a00000"
+danger-pressed = "#800000"
+on-danger = "#ffffff"
+success = "#005000"
+warning = "#603c00"
+
+# From the brightest to the darkest
+edge-light = "#dcdee5"
+edge-lighter = "#c4c7d3"
+edge-dark = "#5d6069"
+edge-darker = "#000000"
+
+corners = "square"
+effects = "flat"
+control-radius = 0
+check-radius = 0
+item-radius = 0
+menu-radius = 0
+card-radius = 0
+window-radius = 0
+control-size = 25
+control-sm-size = 21
+control-lg-size = 28
+control-xl-size = 34
+check-size = 13
+item-size = 22
+track-size = 4
+control-padding = 12
+field-padding = 5
+item-padding = 8
+menu-padding = 2
+group-padding = 6
+control-sm-padding = 8
+control-lg-padding = 14
+control-xl-padding = 18
+toolbar-padding = 6
+tool-padding = 6
+sidebar-padding = 3
+side-item-padding = 6
+list-padding = 2
+tab-padding = 10
+card-padding = 10
+page-padding = 14
+dialog-padding = 14
+status-padding = 6
+stack-padding = 5
+document-tab-padding = 8
+switcher-padding = 8
+switcher-item-padding = 4
+shortcut-padding = 20
+tool-back-padding = 1
+toolbar-size = 36
+toolbar-md-size = 34
+toolbar-sm-size = 32
+tool-size = 24
+tool-wide-size = 28
+document-bar-size = 28
+document-tab-size = 22
+list-header-size = 20
+font = "Liberation Sans"
+pixel-font = "BYO Pixel Sans"
+monospace-font = "Liberation Mono"
+font-size = 11
+
+# The title bar and the frame go with them.
+[accents]
+rose = { name = "Rose" }
+lake = { name = "Lake", accent = "#1c5c70", accent-light = "#5cb0c8", titlebar = "#2c748c", titlebar-end = "#2c748c" }
+fern = { name = "Fern", accent = "#2c5c34", accent-light = "#6cb47c", titlebar = "#3c7848", titlebar-end = "#3c7848" }
+clay = { name = "Clay", accent = "#803c1c", accent-light = "#dc8c5c", titlebar = "#a05430", titlebar-end = "#a05430" }
+plum = { name = "Plum", accent = "#583070", accent-light = "#a878c4", titlebar = "#744890", titlebar-end = "#744890" }
+ink = { name = "Ink", accent = "#283c78", accent-light = "#7088d0", titlebar = "#3c5494", titlebar-end = "#3c5494" }
+olive = { name = "Olive", accent = "#5c5414", accent-light = "#b0a44c", titlebar = "#706820", titlebar-end = "#706820" }
+
+# Each of the originals had eight colors, one of which was for the active window. The others are our own idea of that.
+[colors]
+standard = { name = "Standard" }
+harbor = { name = "Harbor", face = "#a8b8bc", window = "#90a0a4", title = "#2c6c84", inactive-title = "#a8b8bc", selection = "#205468", desktop = "#3c5c6c" }
+canyon = { name = "Canyon", face = "#c8b4a0", window = "#b09c88", title = "#a04c30", inactive-title = "#c8b4a0", selection = "#803820", desktop = "#7c5848" }
+grove = { name = "Grove", face = "#b0bca4", window = "#98a48c", title = "#4c7040", inactive-title = "#b0bca4", selection = "#385830", desktop = "#50644c" }
+dunes = { name = "Dunes", face = "#d0c8ac", window = "#b8b094", title = "#7c6428", inactive-title = "#d0c8ac", selection = "#644c18", desktop = "#8c8460" }
+twilight = { name = "Twilight", face = "#b4a8c0", window = "#9c90a8", title = "#5c4884", inactive-title = "#b4a8c0", selection = "#483468", desktop = "#403858" }
+granite = { name = "Granite", face = "#b0b0b0", window = "#989898", title = "#506078", inactive-title = "#b0b0b0", selection = "#3c4860", desktop = "#585c64" }
+
+[skins]
+# Buttons. The one that Enter presses is in a groove.
+button = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+button-hover = "bg-control"
+button-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+button-disabled = "bg-control edge-[edge-light_edge-dark]"
+button-focus = "edge-dotted"
+button-primary = "edge-[edge-dark_edge-light,control,edge-light_edge-dark]"
+button-primary-hover = "bg-control"
+button-primary-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+button-primary-disabled = "bg-control edge-[edge-dark_edge-light,control,edge-light_edge-dark]"
+button-danger = "bg-control edge-[edge-light_edge-dark]"
+button-danger-hover = "bg-control"
+button-danger-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+button-danger-disabled = "bg-control edge-[edge-light_edge-dark]"
+button-ghost = "bg-transparent edge-none inside-fg-inherit"
+button-ghost-hover = "edge-[edge-light_edge-dark]"
+button-ghost-pressed = "edge-[edge-dark_edge-light]"
+button-ghost-disabled = "edge-none"
+button-label = "text-fg"
+button-label-pressed = "translate-x-px translate-y-px"
+button-label-disabled = "text-edge-dark"
+button-primary-label = "text-fg"
+button-primary-label-disabled = "text-edge-dark"
+button-danger-label = "text-fg"
+button-danger-label-disabled = "text-edge-dark"
+button-ghost-label = "text-fg"
+button-ghost-label-disabled = "text-edge-dark"
+focus-ring = "edge-dotted"
+
+# In toolbars
+bubble = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+bubble-solid = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+bubble-disabled = "bg-control"
+bubble-solid-disabled = "bg-control edge-[edge-light_edge-dark]"
+bubble-accent = "edge-[edge-dark_edge-light,control,edge-light_edge-dark]"
+bubble-danger = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+bubble-quiet = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+bubble-back = "bg-transparent"
+bubble-hover = "bg-edge-light/30"
+bubble-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+bubble-selected = "bg-control-pressed edge-[edge-dark_edge-light]"
+bubble-toned-hover = "bg-edge-light/30"
+bubble-toned-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+bubble-label = "text-fg"
+bubble-label-disabled = "text-edge-dark"
+bubble-accent-label = "text-fg"
+bubble-danger-label = "text-fg"
+group = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+group-lines = "bg-transparent"
+group-solid = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+group-disabled = "bg-control"
+group-solid-disabled = "bg-control edge-[edge-light_edge-dark]"
+group-item = "rounded-none"
+group-line = "bg-edge-dark"
+toolbar = "bg-surface"
+toolbar-shade = "bg-transparent"
+
+# Fields and choices
+field = "bg-field edge-[edge-dark_edge-light] inside-fg-normal"
+field-focus = "bg-field edge-[edge-dark_edge-light]"
+field-disabled = "bg-surface edge-[edge-dark_edge-light]"
+field-inline = "bg-field border border-fg inside-fg-normal"
+field-bubble = "bg-field edge-[edge-dark_edge-light] inside-fg-normal"
+field-bubble-focus = "bg-field edge-[edge-dark_edge-light]"
+well = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+well-active = "bg-control-pressed edge-[edge-dark_edge-light]"
+well-disabled = "opacity-60"
+well-bubble-active = "bg-control-pressed edge-[edge-dark_edge-light]"
+font-well = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+font-well-hover = "bg-control"
+font-well-active = "bg-control-pressed edge-[edge-dark_edge-light]"
+font-well-disabled = "opacity-60"
+control-label = "text-fg"
+control-label-disabled = "text-edge-dark"
+control-disabled = "opacity-60"
+checkbox = "bg-control edge-[edge-light_edge-dark]"
+checkbox-hover = "bg-control-hover"
+checkbox-on = "bg-control-pressed edge-[edge-dark_edge-light]"
+checkbox-on-hover = "bg-control-pressed edge-[edge-dark_edge-light]"
+checkbox-disabled = "opacity-60"
+checkbox-sign = "w-[4px] h-[7px] border-r-2 border-b-2 border-fg rotate-45 -translate-y-px"
+radio = "rotate-45 rounded-none bg-control edge-[edge-light_edge-dark]"
+radio-hover = "bg-control-hover"
+radio-on = "bg-control-pressed edge-[edge-dark_edge-light]"
+radio-on-hover = "bg-control-pressed edge-[edge-dark_edge-light]"
+radio-sign = "w-[5px] h-[5px] rounded-none bg-accent"
+switch = "bg-control edge-[edge-dark_edge-light]"
+switch-hover = "bg-field"
+switch-on = "bg-accent"
+switch-on-hover = "bg-accent"
+switch-knob = "bg-control edge-[edge-light_edge-dark]"
+select-list = "bg-surface border border-edge-darker p-0"
+select-list-item = "h-[16px] px-[3px]"
+select = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+select-hover = "bg-control-hover"
+select-disabled = "opacity-60"
+select-bubble-hover = "bg-control-hover"
+select-button = "w-[11px] h-[7px] bg-control edge-[edge-light_edge-dark]"
+select-sign = "w-px h-px bg-transparent"
+select-sign-disabled = "opacity-50"
+row-sign = "w-[9px] h-[9px] border border-edge-dark bg-field"
+row-sign-open = "rotate-0"
+row-sign-minus = "w-[5px] h-px bg-on-field"
+row-sign-plus = "w-px h-[5px] bg-on-field"
+select-focus = "edge-dotted"
+stepper = "bg-transparent inside-fg-normal"
+stepper-disabled = "bg-transparent"
+stepper-button = "bg-control edge-[edge-light_edge-dark]"
+stepper-button-hover = "bg-control"
+stepper-sign = "bg-fg"
+stepper-sign-disabled = "bg-edge-dark"
+stepper-value = "bg-field edge-[edge-dark_edge-light]"
+# The knob is higher than its track, so there has to be space for it.
+slider-track = "my-[7px] bg-field edge-[edge-dark_edge-light]"
+slider-fill = "bg-transparent"
+slider-fill-hover = "bg-transparent"
+slider-knob = "w-[28px] h-[16px] -ml-[14px] -mt-[6px] bg-[linear-gradient(to_right,control_0px_13px,edge-dark_13px_14px,edge-light_14px_15px,control_15px_100%)] edge-[edge-light_edge-dark]"
+slider-face = "bg-transparent"
+slider-ticks = "h-[4px] -mt-[1px]"
+slider-tick = "w-px h-full bg-fg"
+progress-track = "h-[16px] p-px bg-field edge-[edge-dark_edge-light]"
+progress-fill = "bg-accent"
+progress-fill-error = "bg-danger"
+progress-fill-paused = "bg-edge-dark"
+
+# One of several
+segmented = "bg-control inside-fg-normal"
+segmented-item = "bg-control edge-[edge-light_edge-dark]"
+segmented-hover = "bg-control"
+segmented-selected = "bg-control-pressed edge-[edge-dark_edge-light]"
+segmented-label = "text-fg"
+segmented-label-hover = "text-fg"
+segmented-label-selected = "text-fg"
+tab-bar = "inside-fg-normal"
+tab = "bg-control edge-[edge-light_edge-dark]"
+tab-hover = "bg-control-hover"
+tab-selected = "bg-control edge-[edge-light_edge-dark]"
+tab-label = "text-fg"
+tab-label-hover = "text-fg"
+tab-label-selected = "text-fg"
+tab-page = "p-[12px] bg-control edge-[edge-light_edge-dark]"
+document-tab-bar = "bg-surface"
+document-tab-bar-side = "border-r border-edge-dark"
+document-tab = "edge-[edge-light_edge-dark]"
+document-tab-hover = "bg-hover"
+document-tab-selected = "bg-control edge-[edge-light_edge-dark]"
+document-tab-button = "bg-transparent"
+document-tab-button-hover = "edge-[edge-light_edge-dark]"
+document-tab-sign = "bg-transparent"
+document-tab-sign-hover = "edge-[edge-light_edge-dark]"
+document-tab-dragged = "bg-control edge-[edge-light_edge-dark]"
+
+# Groups of settings are group boxes, and switches are buttons that stay down.
+button-sign = "bg-fg"
+button-sign-disabled = "bg-edge-dark"
+form-group = "edge-etched px-[10px] pt-[13px] pb-[8px]"
+form-group-title = "text-fg"
+form-group-note = "text-fg-muted"
+form-row = "py-[2px] gap-[8px] min-h-[25px]"
+form-row-held = "bg-surface shadow-none ring-0 rounded-none"
+form-grip = "bg-fg-muted"
+form-separator = "bg-transparent"
+form-label = "text-fg"
+form-note = "text-fg-muted"
+switch-button = "bg-control edge-[edge-light_edge-dark]"
+switch-button-on = "bg-control-pressed edge-[edge-dark_edge-light]"
+switch-button-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+switch-led = "bg-[#505050] edge-[edge-dark_edge-light]"
+switch-led-on = "bg-accent-light"
+
+# Lists, and what is around others
+list = "bg-field edge-[edge-dark_edge-light]"
+list-header = "bg-control"
+list-header-cell = "bg-control edge-[edge-light_edge-dark]"
+list-header-cell-selected = "edge-[edge-light_edge-dark]"
+list-header-line = "bg-transparent"
+list-item = "rounded-none"
+list-selected = "bg-accent inside-fg-on-accent"
+list-selected-inactive = "bg-control inside-fg-normal"
+grid-item = "rounded-none"
+source-list = "bg-field edge-[edge-dark_edge-light]"
+side-item = "rounded-none"
+side-item-selected = "bg-accent inside-fg-on-accent"
+card = "bg-surface edge-etched inside-fg-normal"
+group-box = "edge-etched"
+status-bar = "px-[2px] gap-[2px] bg-surface"
+status-field = "h-[20px] px-[4px] edge-[edge-dark_edge-light]"
+separator = "bg-edge-dark"
+tooltip = "bg-tooltip border border-on-tooltip inside-fg-on-tooltip"
+alert = "bg-surface"
+sheet = "bg-surface edge-[edge-light_edge-dark]"
+
+# Menus
+menu = "p-menu bg-surface edge-[edge-light_edge-dark]"
+menu-plain = "bg-surface"
+menu-item = "bg-transparent"
+menu-item-active = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+menu-item-plain = "bg-control"
+menu-item-label = "text-fg"
+menu-item-label-danger = "text-fg"
+menu-item-label-disabled = "text-edge-dark"
+menu-item-label-active = "text-fg"
+menu-item-keys = "text-fg"
+menu-item-keys-disabled = "text-edge-dark"
+menu-item-keys-active = "text-fg"
+menu-arrow-active = "bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+menu-separator = "h-[2px] my-[3px] edge-[edge-dark_edge-light]"
+popover = "bg-surface edge-[edge-light_edge-dark]"
+menu-bar = "bg-surface border-b border-edge-dark"
+menu-bar-item = "bg-transparent"
+menu-bar-item-active = "edge-[edge-light_edge-dark] inside-fg-normal"
+dock = "bg-surface edge-[edge-light_edge-dark]"
+dock-item = "bg-transparent"
+desktop-icon = "bg-transparent"
+desktop-icon-selected = "bg-transparent"
+desktop-icon-label = "bg-titlebar-inactive edge-[edge-light_edge-dark]"
+desktop-icon-label-selected = "bg-titlebar"
+desktop-icon-text = "text-xs text-on-titlebar-inactive"
+desktop-icon-text-selected = "text-on-titlebar"
+taskbar = "bg-surface edge-[edge-light_edge-dark]"
+taskbar-button = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+taskbar-button-hover = "bg-control-hover"
+taskbar-button-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+taskbar-button-attention = "bg-accent inside-fg-on-accent"
+start-button = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+start-button-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+launcher = "bg-surface edge-[edge-light_edge-dark]"
+
+# Windows
+window = "bg-surface"
+window-active = "bg-surface"
+window-content = "bg-surface"
+window-frame = "border-4 border-titlebar-inactive edge-[edge-light_edge-dark]"
+window-frame-active = "border-titlebar"
+# Grooves across the frame: dark, and light next to that
+window-frame-mark = "bg-[linear-gradient(to_right,edge-dark_0px_1px,edge-light_1px_2px)]"
+window-frame-mark-level = "bg-[linear-gradient(to_bottom,edge-dark_0px_1px,edge-light_1px_2px)]"
+titlebar = "bg-titlebar-inactive edge-[edge-light_edge-dark]"
+titlebar-active = "bg-titlebar"
+titlebar-text = "text-sm font-bold text-on-titlebar-inactive"
+titlebar-text-active = "text-on-titlebar"
+window-button = "bg-titlebar edge-[edge-light_edge-dark]"
+window-button-inactive = "bg-titlebar-inactive"
+window-button-hover = "edge-[edge-light_edge-dark]"
+window-button-pressed = "edge-[edge-dark_edge-light]"
+# A bar of 11 by 4 px in the first button, and blocks of 4 and 12 px in the others
+window-menu-sign = "w-[11px] h-[4px] bg-titlebar edge-[edge-light_edge-dark]"
+window-menu-sign-inactive = "bg-titlebar-inactive"
+window-sign = "bg-titlebar edge-[edge-light_edge-dark]"
+window-sign-inactive = "bg-titlebar-inactive"
+window-sign-on = "edge-[edge-dark_edge-light]"
+switcher = "bg-surface edge-[edge-light_edge-dark]"
+switcher-item = "bg-transparent"
+switcher-item-active = "ring-2 ring-accent"
+switcher-text = "text-xs text-fg"
+switcher-text-active = "text-fg"
+snap = "bg-accent/20 border-2 border-accent"
+snap-picker = "bg-surface edge-[edge-light_edge-dark]"
+shelf = "bg-surface edge-[edge-light_edge-dark]"
+shelf-over = "bg-selected"
+shelf-glow = "bg-transparent"
+shelf-slot = "bg-surface edge-[edge-dark_edge-light]"
+snap-tile = "bg-control edge-[edge-light_edge-dark]"
+snap-tile-chosen = "bg-accent"
+snap-tile-other = "bg-selected"
+
+# Scroll bars, whose arrows are light on one side and dark on the other
+scroll-track = "bg-field edge-[edge-dark_edge-light]"
+scroll-track-idle = "bg-field edge-[edge-dark_edge-light]"
+scroll-thumb = "bg-control edge-[edge-light_edge-dark]"
+scroll-thumb-hover = "bg-control"
+scroll-thumb-pressed = "bg-control"
+scroll-thumb-hidden = "bg-transparent edge-none"
+scroll-button = "bg-field edge-none"
+scroll-button-pressed = "opacity-60"
+scroll-corner = "bg-surface"
+scroll-sign = "rotate-0 translate-x-0 translate-y-0"
+scroll-sign-up = "w-[13px] h-[11px] bg-[conic-gradient(from_149.4deg_at_50%_0%,#0000_0%,edge-dark_0.5%_8.5%,edge-light_8.5%_16.5%,#0000_17%_100%)]"
+scroll-sign-down = "w-[13px] h-[11px] bg-[conic-gradient(from_329.4deg_at_50%_100%,#0000_0%,edge-light_0.5%_8.5%,edge-dark_8.5%_16.5%,#0000_17%_100%)]"
+scroll-sign-left = "w-[11px] h-[13px] bg-[conic-gradient(from_59.4deg_at_0%_50%,#0000_0%,edge-light_0.5%_8.5%,edge-dark_8.5%_16.5%,#0000_17%_100%)]"
+scroll-sign-right = "w-[11px] h-[13px] bg-[conic-gradient(from_239.4deg_at_100%_50%,#0000_0%,edge-dark_0.5%_8.5%,edge-light_8.5%_16.5%,#0000_17%_100%)]"
+scroll-sign-disabled = "opacity-50"

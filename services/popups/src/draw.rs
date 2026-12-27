@@ -3,7 +3,7 @@
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut};
 
-use crate::place::{self, EDGE};
+use crate::place::EDGE;
 use crate::{Level, Object, Popup, Popups, has_more, is, is_separator, text};
 
 pub fn popup_id(popup: u32) -> String {
@@ -16,6 +16,20 @@ fn level_id(popup: u32, level: usize) -> String {
 
 pub fn item_id(popup: u32, level: usize, index: usize) -> String {
     format!("p{popup}-l{level}-i{index}")
+}
+
+/// The title of a menu that can be moved
+pub fn title_id(popup: u32, level: usize) -> String {
+    format!("p{popup}-l{level}-title")
+}
+
+/// Whether it is about a title, or else about what closes the menu.
+pub fn is_title(id: &str) -> Option<bool> {
+    match id.rsplit('-').next() {
+        Some("title") => Some(true),
+        Some("shut") => Some(false),
+        _ => None,
+    }
 }
 
 /// The popup, level and index that an ID is about.
@@ -44,16 +58,20 @@ pub fn frame(page: &mut Page) {
 pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
     let number = popup.number;
     let behind = Part::new("view", popup_id(number), |id, page| {
-        let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
+        // What is behind a menu that stays can be used, unless one is choosing something in it.
+        let lets_through = popup.stays && popup.levels.len() == 1;
+        let events = if lets_through { "none" } else { "auto" };
+        let class = format!("absolute left-0 top-0 w-full h-full pointer-events-{events}");
         let mut props = vec![
             val("class", class),
             val(
                 "events",
                 "pointerdown, pointerup, pointermove, keydown, keyup",
             ),
-            flag("focusable"),
-            flag("focus-over"),
         ];
+        if !popup.stays {
+            props.extend([flag("focusable"), flag("focus-over")]);
+        }
         // Pressing something on any screen closes it.
         if let Some(all) = popups.all_screens() {
             let sides = [
@@ -69,7 +87,7 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
     let object = popups.tree.get(&popup.id);
     let levels = popup.levels.iter().enumerate().map(|(i, level)| {
         Part::new("view", level_id(number, i), |_, page| {
-            draw_level(popups, object, number, i, level, page);
+            draw_level(popups, popup, object, i, level, page);
         })
     });
     std::iter::once(behind).chain(levels).collect()
@@ -77,31 +95,18 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
 
 fn draw_level(
     popups: &Popups,
+    open: &Popup,
     popup: Option<&Object>,
-    number: u32,
     index: usize,
     level: &Level,
     page: &mut Page,
 ) {
+    let number = open.number;
     let items = popups.items(level);
     let screen = popups.screen_of(level.anchor.unwrap_or_default());
     let is_choice = popup.is_some_and(|p| is(p, "choice")) && index == 0;
     let is_list = is_choice && popups.has_lists();
-    let at = match (level.anchor, level.size) {
-        (Some(anchor), Some(size)) if is_list => {
-            let (x, y) = place::below(anchor, size, screen);
-            // Without the space that menus have there
-            let gap = if y > anchor.y {
-                -place::GAP
-            } else {
-                place::GAP
-            };
-            Some((x, y + gap))
-        }
-        (Some(anchor), Some(size)) if index == 0 => Some(place::below(anchor, size, screen)),
-        (Some(anchor), Some(size)) => Some(place::beside(anchor, size, screen)),
-        _ => None,
-    };
+    let at = popups.place_of(number, index);
     // Nobody sees it until we know how large it is.
     let look = if at.is_some() {
         "opacity-100"
@@ -132,6 +137,9 @@ fn draw_level(
         // Without any, all text starts as far from the edge as in other menus.
         let has_marks = !is_list && items.iter().any(|i| is(i, "checked"));
         let has_icons = items.iter().any(|i| !text(i, "icon").is_empty());
+        if open.stays {
+            draw_title(popups, popup, number, index, level, page);
+        }
         for (i, item) in items.iter().enumerate() {
             let id = item_id(number, index, i);
             if is_separator(item) {
@@ -155,6 +163,50 @@ fn draw_level(
         if items.is_empty() {
             let class = "text-sm text-fg-faint px-item py-1";
             page.text(&format!("{}-none", level_id(number, index)), "Empty", class);
+        }
+    });
+}
+
+/// The title of a menu that stays, which moves it. Submenus have one, too, as they can be torn off.
+fn draw_title(
+    popups: &Popups,
+    popup: Option<&Object>,
+    number: u32,
+    index: usize,
+    level: &Level,
+    page: &mut Page,
+) {
+    let own = popup.filter(|_| index == 0);
+    let title = own.map_or("", |p| text(p, "title"));
+    let menu = popups.tree.get(&level.menu);
+    let title = match title {
+        "" => menu.map_or("", |m| text(m, "label")),
+        title => title,
+    };
+    let id = title_id(number, index);
+    let class = "flex-row items-center h-item px-item gap-group shrink-0 skin-menu-title";
+    let props = [
+        val("class", class),
+        val("events", "pointerdown, pointermove, pointerup"),
+    ];
+    page.put_with("view", &id, &props, |page| {
+        let class = "text-sm font-semibold whitespace-nowrap grow skin-menu-title-label";
+        page.text(&format!("{id}-t"), &cut(title, 30), class);
+        // The menu of the app itself is always there.
+        if own.is_some_and(|p| is(p, "closes")) {
+            let shut = format!("p{number}-l{index}-shut");
+            let class =
+                "flex-row items-center justify-center w-4 h-4 shrink-0 skin-menu-title-close";
+            let props = [val("class", class), val("events", "click, pointerdown")];
+            page.put_with("view", &shut, &props, |page| {
+                let class = "w-2.5 h-2.5 skin-menu-title-label";
+                let props = [
+                    val("name", "sf:xmark"),
+                    val("size", "10"),
+                    val("class", class),
+                ];
+                page.put("icon", &format!("{shut}-i"), &props);
+            });
         }
     });
 }

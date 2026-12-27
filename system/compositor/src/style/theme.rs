@@ -6,6 +6,7 @@ use std::sync::Arc;
 use bevy::prelude::*;
 use byo::{FromProps, Prop};
 
+use super::images::{Files, SkinImage};
 use super::look::{Look, Palette, PaletteProps, SkinProps};
 use super::palette::tailwind_color;
 use super::skins;
@@ -149,9 +150,19 @@ impl Theme {
         }
     }
 
+    /// The image that a skin has instead of its background
+    pub fn image(&self, name: &str) -> Option<&Arc<SkinImage>> {
+        self.look.as_ref()?.images.get(name)
+    }
+
     /// Whether some skin has another color for text in it
     pub fn has_ink(&self) -> bool {
         self.look.as_ref().is_some_and(|look| look.has_ink)
+    }
+
+    /// Whether someone's theme has this color itself
+    pub fn says(&self, name: &str) -> bool {
+        self.palette().is_some_and(|p| p.color(name).is_some())
     }
 
     /// Round corners aren't, except with `rounded-always`.
@@ -261,6 +272,9 @@ impl Theme {
             "titlebar-inactive-end" => self.color("titlebar-inactive")?,
             "on-titlebar" => self.color("fg")?,
             "on-titlebar-inactive" => self.color("fg-faint")?,
+            // A theme can have dark fields in light windows, for example.
+            "on-field" | "on-tooltip" => self.color("fg")?,
+            "tooltip" => self.color("raised")?,
             // Of hard edges, from the brightest to the darkest
             "edge-light" => self.color("control")?.mix(&Color::WHITE, 0.8),
             "edge-lighter" => self.color("control")?.mix(&Color::WHITE, 0.4),
@@ -377,7 +391,7 @@ impl Theme {
 }
 
 /// The names of those that aren't in [`GRAYS`]
-const OTHERS: [&str; 27] = [
+const OTHERS: [&str; 30] = [
     "accent",
     "accent-hover",
     "accent-pressed",
@@ -405,6 +419,9 @@ const OTHERS: [&str; 27] = [
     "edge-lighter",
     "edge-dark",
     "edge-darker",
+    "on-field",
+    "tooltip",
+    "on-tooltip",
 ];
 
 impl Theme {
@@ -574,11 +591,15 @@ pub fn update_theme(
     mut look: Local<Option<Arc<Look>>>,
     mut shown: Local<Option<Theme>>,
     clear_color: Option<ResMut<ClearColor>>,
+    mut pictures: (Option<ResMut<Assets<Image>>>, Local<Files>),
 ) {
     if gone.0.read().count() + gone.1.read().count() > 0 || !changed.is_empty() {
         let has_any = !palettes.is_empty() || !skins.is_empty();
-        let new = || Arc::new(Look::new(sorted(palettes.iter()), sorted(skins.iter())));
-        *look = has_any.then(new);
+        let mut new = Look::new(sorted(palettes.iter()), sorted(skins.iter()));
+        if let Some(images) = &mut pictures.0 {
+            new.images = pictures.1.read(sorted(skins.iter()), images);
+        }
+        *look = has_any.then(|| Arc::new(new));
     }
     let density = scale.drawn;
     let last = sorted(appearances.iter()).last();

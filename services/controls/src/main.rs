@@ -61,6 +61,8 @@ enum ScrollbarTarget {
     Track,
     /// The button at an end, and whether it is the one towards the end
     Arrow(bool),
+    /// What goes to the start, or to the end
+    End(bool),
     Other,
 }
 
@@ -112,6 +114,8 @@ struct StdinHandler {
     has_fixed_bars: bool,
     /// Where they then have buttons, if they have some: `ends` or `together`
     arrows: Option<String>,
+    /// Whether the scroll bars that go up and down are at the left
+    has_left_bars: bool,
     stdout: Box<dyn Write>,
 }
 
@@ -165,6 +169,7 @@ impl StdinHandler {
             tabs: Tabs::default(),
             has_fixed_bars: false,
             arrows: None,
+            has_left_bars: false,
             stdout: Box::new(stdout),
         }
     }
@@ -259,6 +264,7 @@ impl StdinHandler {
                 let names = [
                     "scroll-bars",
                     "scroll-arrows",
+                    "scroll-bar-side",
                     "group-look",
                     "switch-look",
                     "tab-look",
@@ -388,7 +394,8 @@ impl StdinHandler {
             self.bars.join_group(&source_qid, &group.source_qid);
         }
         if control_kind == ControlKind::ScrollView {
-            mark_bars(&mut prop_map, self.has_fixed_bars, self.arrows.as_deref());
+            let bars = (self.has_fixed_bars, self.has_left_bars);
+            mark_bars(&mut prop_map, bars, self.arrows.as_deref());
         }
         let name = match control_kind {
             ControlKind::Button => "button",
@@ -724,10 +731,12 @@ impl StdinHandler {
     /// Determine if the event target is a scrollbar sub-element and which one.
     fn scrollbar_target_kind(id_prefix: &str, expansion_id: &str) -> ScrollbarTarget {
         match expansion_id.strip_prefix(id_prefix) {
-            Some("-thumb") => ScrollbarTarget::Thumb,
+            Some("-thumb" | "-knob") => ScrollbarTarget::Thumb,
             Some("-track") => ScrollbarTarget::Track,
             Some("-less") => ScrollbarTarget::Arrow(false),
             Some("-more") => ScrollbarTarget::Arrow(true),
+            Some("-start") => ScrollbarTarget::End(false),
+            Some("-end") => ScrollbarTarget::End(true),
             _ => ScrollbarTarget::Other,
         }
     }
@@ -759,7 +768,9 @@ impl StdinHandler {
                 match Self::scrollbar_target_kind(&state.id_prefix, expansion_id) {
                     ScrollbarTarget::Thumb => *thumb_hover = true,
                     ScrollbarTarget::Track => *track_hover = true,
-                    ScrollbarTarget::Arrow(_) | ScrollbarTarget::Other => {}
+                    ScrollbarTarget::Arrow(_)
+                    | ScrollbarTarget::End(_)
+                    | ScrollbarTarget::Other => {}
                 }
                 // Fade-in on hover and cancel any pending fade-out timer
                 if resolve_scrollbar_style(&state.props) == "modern" {
@@ -828,7 +839,9 @@ impl StdinHandler {
                         // exits the thumb bounds but drag should continue.
                     }
                     ScrollbarTarget::Track => *track_hover = false,
-                    ScrollbarTarget::Arrow(_) | ScrollbarTarget::Other => {}
+                    ScrollbarTarget::Arrow(_)
+                    | ScrollbarTarget::End(_)
+                    | ScrollbarTarget::Other => {}
                 }
                 // Arm fade-out timer on leave (fade_visible stays true until timer fires)
                 if resolve_scrollbar_style(&state.props) == "modern" {
@@ -899,6 +912,7 @@ impl StdinHandler {
                     let is_vertical = state.is_vertical();
                     let scroll_pos = get_f64(&state.props, "scroll-position", 0.0);
                     let thumb_pixels = if is_vertical { height } else { width };
+                    let way = expand::knob_way(state).filter(|_| expand::is_on_knob(state));
                     let KindState::Scrollbar {
                         thumb_pressed,
                         drag_start_pos,
@@ -921,7 +935,10 @@ impl StdinHandler {
                     } else {
                         1.0
                     };
-                    *drag_track_size = if thumb_pct > 0.0 {
+                    *drag_track_size = if let Some(way) = way {
+                        // As if there was a thumb that can go as far as the knob
+                        way / (1.0 - thumb_pct).max(0.01)
+                    } else if thumb_pct > 0.0 {
                         thumb_pixels / thumb_pct
                     } else {
                         thumb_pixels
@@ -1003,6 +1020,26 @@ impl StdinHandler {
                     }
                     self.hold(ack_kind, ack_seq)?;
                     return self.scroll_while_held(source_qid, FIRST_AGAIN);
+                }
+                ScrollbarTarget::End(is_end) => {
+                    let KindState::Scrollbar {
+                        content_size,
+                        viewport_size,
+                        ..
+                    } = &state.kind_state
+                    else {
+                        unreachable!()
+                    };
+                    let most = (content_size - viewport_size).max(0.0);
+                    let position = if is_end { most } else { 0.0 };
+                    let is_vertical = state.is_vertical();
+                    let parent = self.scroll_to(source_qid, position);
+                    let state = self.daemon.get(source_qid).unwrap();
+                    return Emitter::new(&mut self.stdout).frame(|em| {
+                        byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
+                        emit_visual_patch(em, state)?;
+                        emit_scroll_to(em, parent.as_deref(), is_vertical, position)
+                    });
                 }
                 ScrollbarTarget::Other => {}
             }
@@ -1264,7 +1301,7 @@ impl StdinHandler {
         let across = if is_vertical { client_x } else { client_y };
         let arrows = state.props.get(expand::ARROWS);
         let is_far = expand::has_arrows(state)
-            && arrows.is_some_and(|v| v != expand::TOGETHER)
+            && arrows.is_some_and(|v| v != expand::TOGETHER && v != expand::ON_KNOB)
             && (across - drag_start_cross).abs() > FAR;
         let content_size = *content_size;
         let viewport_size = *viewport_size;
@@ -1411,22 +1448,28 @@ impl StdinHandler {
                     self.has_fixed_bars =
                         matches!(prop, Prop::Value { value, .. } if &**value == "always");
                 }
+                "scroll-bar-side" => {
+                    self.has_left_bars =
+                        matches!(prop, Prop::Value { value, .. } if &**value == "left");
+                }
                 "scroll-arrows" => {
                     self.arrows = match prop {
                         Prop::Remove { .. } => None,
                         _ if is("false") => None,
                         _ if is(expand::TOGETHER) => Some(expand::TOGETHER.to_owned()),
+                        _ if is(expand::ON_KNOB) => Some(expand::ON_KNOB.to_owned()),
                         _ => Some("ends".to_owned()),
                     };
                 }
                 _ => {}
             }
         }
-        let (always, arrows) = (self.has_fixed_bars, self.arrows.as_deref());
+        let bars = (self.has_fixed_bars, self.has_left_bars);
+        let arrows = self.arrows.as_deref();
         let views = self.daemon.controls.values_mut();
         let views = views.filter(|s| s.kind() == ControlKind::ScrollView);
         let changed: Vec<&ControlState> = views
-            .filter_map(|state| mark_bars(&mut state.props, always, arrows).then_some(&*state))
+            .filter_map(|state| mark_bars(&mut state.props, bars, arrows).then_some(&*state))
             .collect();
         if changed.is_empty() {
             return Ok(());
@@ -2017,11 +2060,18 @@ fn emit_visual_patch<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
 }
 
 /// Note in the props of a scroll-view what the theme says about scroll bars. Returns whether that
-/// is new.
-fn mark_bars(props: &mut HashMap<String, String>, always: bool, arrows: Option<&str>) -> bool {
+/// is new. `bars` is whether they are always there, and whether they are at the left.
+fn mark_bars(
+    props: &mut HashMap<String, String>,
+    (always, at_left): (bool, bool),
+    arrows: Option<&str>,
+) -> bool {
     let mut is_new = false;
-    let always = always.then_some("");
-    for (name, value) in [(expand::ALWAYS, always), (expand::ARROWS, arrows)] {
+    for (name, value) in [
+        (expand::ALWAYS, always.then_some("")),
+        (expand::AT_LEFT, at_left.then_some("")),
+        (expand::ARROWS, arrows),
+    ] {
         is_new |= props.get(name).map(String::as_str) != value;
         match value {
             Some(value) => props.insert(name.to_owned(), value.to_owned()),
@@ -2408,6 +2458,40 @@ mod tests {
         let out = t.send("@appearance settings:look ~scroll-bars ~scroll-arrows");
         has(&out, "@scrollbar app_-s-scrollbar-y style=modern ~arrows");
         has_not(&out, "mr-4");
+        // At the other side
+        let out = t.send("@appearance settings:look scroll-bars=always scroll-bar-side=left");
+        has(&out, "ml-4");
+        has(&out, "style=classic ~arrows mirrored");
+        let bar = "controls:app_-s-scrollbar-y kind=scrollbar style=classic scroll-position=0";
+        let out = t.send(&format!("?expand 3 {bar} mirrored"));
+        has(&out, "absolute left-0 top-0 bottom-0 w-4");
+        let out = t.send("@appearance settings:look ~scroll-bars ~scroll-bar-side");
+        has(&out, "style=modern ~arrows ~mirrored");
+    }
+
+    #[test]
+    fn a_knob_can_be_dragged() {
+        let mut t = Test::new();
+        t.send("+appearance settings:look scroll-bars=always scroll-arrows=thumb");
+        t.scroll_view("");
+        let bar = "controls:app_-s-scrollbar-y kind=scrollbar style=classic scroll-position=0";
+        let out = t.send(&format!("?expand 2 {bar} arrows=thumb"));
+        has(&out, "skin-scroll-knob");
+        t.send("!resize 1 app_-s-viewport width=84 height=264 content-height=1264");
+        let part = |name: &str| format!("controls_-app_-s-scrollbar-y-{name}");
+        // It can go 200 pixels, for 1000 of the content.
+        let knob = part("knob");
+        t.send(&format!(
+            "!pointerdown 0 {knob} button=0 client-x=5 client-y=20 width=16 height=48"
+        ));
+        let out = t.send(&format!("!pointermove 0 {knob} client-x=400 client-y=60"));
+        has(&out, ".scroll-to app_-s-viewport y=200");
+        t.send(&format!("!pointerup 0 {knob} button=0"));
+        let end = part("end");
+        has(
+            &t.send(&format!("!pointerdown 1 {end} button=0")),
+            ".scroll-to app_-s-viewport y=1000",
+        );
     }
 
     #[test]
@@ -2489,12 +2573,12 @@ mod tests {
         has(&out, "skin-scroll-corner");
         has(
             &out,
-            "@scrollbar app_-s-scrollbar-x style=classic arrows=together corner",
+            "@scrollbar app_-s-scrollbar-x style=classic arrows=together ~mirrored corner",
         );
         let out = t.send("+appearance settings:look");
         has(
             &out,
-            "@scrollbar app_-s-scrollbar-x style=modern ~arrows ~corner",
+            "@scrollbar app_-s-scrollbar-x style=modern ~arrows ~mirrored ~corner",
         );
         has(&out, "-corner class=hidden");
     }

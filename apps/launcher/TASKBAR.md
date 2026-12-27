@@ -23,15 +23,26 @@ In the domain `dock`:
 
 | Key | |
 |---|---|
-| `style` | `auto` (the theme decides, which is the dock without one), `dock` or `taskbar` |
-| `position` | `bottom`, `left`, `right`, or `top`, where a dock is at the bottom instead |
+| `style` | `auto` (the theme decides, which is the dock without one), `dock`, `taskbar` or `icons` |
+| `position` | `auto` (what the theme says in `dock-side`, or the bottom), `bottom`, `left`, `right`, or `top`, where a dock is at the bottom instead |
 | `autohide` | also for the taskbar |
 | `taskbar-pinned` | whether the apps that are kept in the dock are there, too |
 | `taskbar-group` | when windows of an app share a button: `auto` (if there isn't enough space), `always` or `never` |
 | `previews` | small pictures of windows, for both |
 
-Themes say with `dock-look` which one it is for those who haven't chosen, and with `taskbar-height` how high it is. What it looks like
+Themes say with `dock-look` which one it is for those who haven't chosen, and with `taskbar-height` how high it is.
+With `start-look=round`, the button for all apps is only its icon in a circle, except in a column. What it looks like
 are [skins](../../assets/themes/THEMES.md).
+
+## Icons on the desktop
+
+With `icons`, there is neither a dock nor a taskbar. Windows that are minimized are icons with their title on the desktop, in rows
+along the edge that `position` says, behind all other windows. The first one, “All Apps”, opens the menu with all apps. Two clicks open one,
+one with a finger does, too, and the right button has a menu. An icon stays where it is while others go, and the next window that is minimized
+gets a place that is free.
+
+Windows can use all of the screen then, but `byo-desktop` leaves that space free of files, as `reserve` says with `icons=<pixels>`. Folders
+and apps that are kept in the dock aren't there. The apps are still in the menu.
 
 ## Previews
 
@@ -45,4 +56,4 @@ objects have the flag `draws`, so windows that are minimized go on being drawn. 
 ## Where it is in the code
 
 `taskbar.rs` calculates where everything is, as windows need to know where they go when they are minimized. `preview.rs` knows when
-pictures come and go. The rest is what the dock has, too.
+pictures come and go. `icons.rs` has the icons on the desktop. The rest is what the dock has, too.

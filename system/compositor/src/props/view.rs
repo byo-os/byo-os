@@ -67,6 +67,12 @@ pub struct ViewProps {
     pub film: Option<f32>,
     // How much what is behind is bent by ripples, up to 1
     pub ripple: Option<f32>,
+    // How much it looks like a pane of glass, up to 1, and what color that has (see LAYERS.md)
+    pub glass: Option<f32>,
+    pub glass_tint: Option<ByoColor>,
+    // How strong the lines at its edge are, up to 1, and how far its shadow goes, in logical px
+    pub glass_lines: Option<f32>,
+    pub glass_shadow: Option<f32>,
     // How much of it has come out of a slot at its top, up to 1
     pub emerge: Option<f32>,
     // Whether it isn't bent on the way
@@ -99,6 +105,12 @@ pub struct ViewProps {
     // It keeps its round corners in a theme that has none.
     #[prop(skip)]
     pub is_always_round: bool,
+    // Its color begins below what covers it at the top: `bg-below-bar`
+    #[prop(skip)]
+    pub is_below_bar: bool,
+    // A skin whose image of the theme is there instead of the background. See `images.rs`.
+    #[prop(skip)]
+    pub skin_image: Option<String>,
     // The part of a buffer to show: "x y width height" in its pixels
     pub background_image_source: Option<String>,
     // 9-slice: border insets in logical px ("16" or "10 16 20 24")

@@ -47,8 +47,13 @@ fn is_separator(item: &Object) -> bool {
     text(item, "type") == "separator"
 }
 
+/// Whether what it opens is a menu that is somewhere else, which `from` names
+fn is_elsewhere(item: &Object) -> bool {
+    text(item, "type") == "menu"
+}
+
 fn has_more(item: &Object) -> bool {
-    is(item, "submenu") || !item.children.is_empty()
+    is(item, "submenu") || is_elsewhere(item) || !item.children.is_empty()
 }
 
 /// Whether one can choose it.
@@ -88,6 +93,33 @@ struct Popup {
     bar: Vec<(String, Option<Rect>)>,
     /// Which of them it is
     at: Option<String>,
+    /// The window that its menu is about
+    window: Option<String>,
+    /// It is there until someone closes it, and can be moved.
+    stays: bool,
+    /// Where it was moved to
+    moved: Option<Point>,
+    /// The menu of it that someone moves by its title
+    drag: Option<Drag>,
+}
+
+#[derive(Clone, Copy)]
+struct Drag {
+    level: usize,
+    /// Where the pointer and the menu were at first
+    from: Point,
+    start: Point,
+    /// Where the menu is now
+    at: Point,
+}
+
+impl Popup {
+    /// Back to how it is while nobody uses it
+    fn rest(&mut self) {
+        self.levels.truncate(1);
+        self.levels.iter_mut().for_each(|l| l.current = None);
+        (self.next, self.pressed, self.drag) = (None, None, None);
+    }
 }
 
 /// What something is measured for
@@ -265,6 +297,8 @@ impl Popups {
         let menu = of("menu").map_or(id.clone(), whole);
         let bar = text(object, "bar").split_whitespace();
         let bar: Vec<_> = bar.map(|b| (whole(b), None)).collect();
+        let window = of("window").map(whole);
+        let stays = is(object, "stays");
         let seat = of("seat").map(str::to_owned);
         self.popups.retain(|p| p.id != *id);
         if self.popups.is_empty() {
@@ -289,6 +323,10 @@ impl Popups {
             pressed: None,
             bar: bar.clone(),
             at: at.clone(),
+            window,
+            stays,
+            moved: None,
+            drag: None,
         });
         if let Some(at) = at {
             self.measure(&at, number, Place::Level(0));
@@ -304,14 +342,145 @@ impl Popups {
         }
     }
 
+    /// Nothing is where it was any more.
+    fn close_all(&mut self) {
+        for popup in self.popups.iter_mut().filter(|p| p.stays) {
+            popup.rest();
+        }
+        let open = self.popups.iter().filter(|p| !p.stays);
+        let open: Vec<u32> = open.map(|p| p.number).collect();
+        open.into_iter().for_each(|n| self.close(n, "dismissed"));
+    }
+
+    /// Something was chosen, or pressed next to it. A menu that stays only loses its submenus.
+    fn finish(&mut self, number: u32, reason: &str) {
+        match self.popup(number) {
+            Some(popup) if popup.stays => popup.rest(),
+            _ => self.close(number, reason),
+        }
+    }
+
+    /// Someone moves a menu that stays, or tears a submenu off it.
+    fn title_event(&mut self, number: u32, level: usize, kind: &str, props: &[Prop]) {
+        let to = (number_of(props, "client-x"), number_of(props, "client-y"));
+        let start = self.place_of(number, level);
+        let Some(popup) = self.popup(number).filter(|p| p.stays) else {
+            return;
+        };
+        match kind {
+            "pointerdown" if get(props, "button").unwrap_or("0") == "0" => {
+                let Some(start) = start else {
+                    return;
+                };
+                popup.levels.truncate(level + 1);
+                popup.next = None;
+                popup.drag = Some(Drag {
+                    level,
+                    from: to,
+                    start,
+                    at: start,
+                });
+                let title = draw::title_id(number, level);
+                self.out.batch(|em| em.message("capture", &title, &[]));
+            }
+            "pointermove" => {
+                if let Some(drag) = &mut popup.drag {
+                    let (x, y) = (to.0 - drag.from.0, to.1 - drag.from.1);
+                    drag.at = (drag.start.0 + x, drag.start.1 + y);
+                }
+            }
+            "pointerup" => {
+                let Some(Drag { at, start, .. }) = popup.drag.take() else {
+                    return;
+                };
+                if (at.0 - start.0).hypot(at.1 - start.1) <= STILL {
+                    return;
+                }
+                let menu = popup.levels.get(level).map(|l| l.menu.clone());
+                match level {
+                    0 => popup.moved = Some(at),
+                    // The owner makes one of its own of it.
+                    _ => {
+                        popup.levels.truncate(level);
+                        popup.levels.iter_mut().for_each(|l| l.current = None);
+                    }
+                }
+                let (id, seat) = (popup.id.clone(), popup.seat.clone());
+                let props = [
+                    val("menu", menu.unwrap_or_default()),
+                    val("x", format!("{:.0}", at.0)),
+                    val("y", format!("{:.0}", at.1)),
+                ];
+                self.tell("tear", &id, seat, &props);
+            }
+            _ => {}
+        }
+    }
+
+    /// Where a menu is, once it is known
+    fn place_of(&self, number: u32, index: usize) -> Option<Point> {
+        let popup = self.popups.iter().find(|p| p.number == number)?;
+        if let Some(drag) = popup.drag.filter(|d| d.level == index) {
+            return Some(drag.at);
+        }
+        let level = popup.levels.get(index)?;
+        let anchor = level.anchor?;
+        let screen = self.screen_of(anchor);
+        if popup.stays && index == 0 {
+            return Some(place::within(
+                popup.moved.unwrap_or((anchor.x, anchor.y)),
+                screen,
+            ));
+        }
+        let size = level.size?;
+        if index > 0 {
+            let (x, y) = place::beside(anchor, size, screen);
+            let above = popup
+                .stays
+                .then(|| self.place_of(number, index - 1))
+                .flatten();
+            // All of them have a title, so they are as high as the one that they are from.
+            let y = above.map_or(y, |(_, y)| place::up_to_the_end(y, size.1, screen));
+            return Some((x, y));
+        }
+        let (x, y) = place::below(anchor, size, screen);
+        let is_choice = self.tree.get(&popup.id).is_some_and(|p| is(p, "choice"));
+        if !is_choice || !self.has_lists() {
+            return Some((x, y));
+        }
+        // Without the space that menus have there
+        let gap = if y > anchor.y {
+            -place::GAP
+        } else {
+            place::GAP
+        };
+        Some((x, y + gap))
+    }
+
     /// Someone is done with a popup.
     fn close(&mut self, number: u32, reason: &str) {
+        self.close_with(number, vec![val("reason", reason)]);
+    }
+
+    /// Someone has pressed next to it, which may be a second press on what has opened it.
+    fn press_outside(&mut self, popup: u32, props: &[Prop]) {
+        if let Some(open) = self.popup(popup).filter(|p| p.stays) {
+            return open.rest();
+        }
+        let mut told = vec![val("reason", "dismissed")];
+        for (name, from) in [("x", "client-x"), ("y", "client-y")] {
+            told.extend(get(props, from).map(|at| val(name, at)));
+        }
+        self.close_with(popup, told);
+    }
+
+    fn close_with(&mut self, number: u32, told: Vec<Prop>) {
         let Some(popup) = self.popup(number).filter(|p| !p.is_closed) else {
             return;
         };
         popup.is_closed = true;
         let (id, seat) = (popup.id.clone(), popup.seat.clone());
-        self.tell("close", &id, seat, &[val("reason", reason)]);
+        self.tell("close", &id, seat, &told);
     }
 
     /// Make an item the current one, and show what is in it if `opens`.
@@ -338,9 +507,17 @@ impl Popups {
         let Some(item) = item.filter(|i| opens && is_usable(i) && has_more(i)) else {
             return;
         };
-        self.tell("open-menu", &item.id, seat, &[]);
+        let menu = match is_elsewhere(&item) {
+            true => byo_kit::bar::whole(text(&item, "from"), &item),
+            false => item.id,
+        };
+        // Those that aren't items are always filled.
+        let kind = self.tree.get(&menu).and_then(|m| m.kind.as_type());
+        if kind == Some("menu-item") {
+            self.tell("open-menu", &menu, seat, &[]);
+        }
         let deeper = Level {
-            menu: item.id,
+            menu,
             ..Level::default()
         };
         self.popup(number)
@@ -423,7 +600,7 @@ impl Popups {
         let bar = popup.bar.iter().filter_map(|(_, r)| *r);
         let opener = popup.levels.first().and_then(|l| l.anchor);
         let is_there = bar.chain(opener).any(|r| r.has(point));
-        if pressed.is_none() && !is_there {
+        if pressed.is_none() && !is_there && !popup.stays {
             self.close(number, "dismissed");
         }
     }
@@ -466,6 +643,9 @@ impl Popups {
             return;
         };
         let seat = popup.seat.clone();
+        let window = popup.window.clone().map(|w| val("window", w));
+        let is_open = popup.levels.len() > level + 1 && at.current == Some(index);
+        let shuts = popup.stays && is_open;
         let Some(item) = self.items(at).get(index).map(|i| (*i).clone()) else {
             return;
         };
@@ -473,11 +653,14 @@ impl Popups {
             return;
         }
         if has_more(&item) {
-            self.select(number, level, index, true);
+            match self.popup(number).filter(|_| shuts) {
+                Some(popup) => popup.levels.truncate(level + 1),
+                None => self.select(number, level, index, true),
+            }
             return;
         }
-        self.tell("activate", &item.id, seat, &[]);
-        self.close(number, "done");
+        self.tell("activate", &item.id, seat, window.as_slice());
+        self.finish(number, "done");
     }
 
     /// Someone has pressed or released it. What was the current item still is, or what is in its
@@ -514,21 +697,39 @@ impl Popups {
         if (kind, view) == ("resize", "screen") {
             let side = |name| number(props, name).unwrap_or(0.0);
             self.screen = (side("width"), side("height"));
-            // Everything would be in the wrong place.
-            let open: Vec<u32> = self.popups.iter().map(|p| p.number).collect();
-            open.into_iter().for_each(|n| self.close(n, "dismissed"));
+            self.close_all();
             return true;
         }
         let Some((popup, level, index)) = draw::parse_id(view) else {
             return false;
         };
+        let mut stays = false;
+        if let Some(open) = self.popup(popup).filter(|p| p.stays) {
+            // Anyone can use it.
+            open.seat = get(props, "seat").map(str::to_owned).or(open.seat.take());
+            // Its submenus open if one presses something, and then also by pointing at others.
+            stays = open.levels.len() == 1;
+        }
+        match (draw::is_title(view), level) {
+            (Some(true), Some(level)) => {
+                self.title_event(popup, level, kind, props);
+                return true;
+            }
+            (Some(false), _) => {
+                if kind == "click" {
+                    self.close(popup, "dismissed");
+                }
+                return true;
+            }
+            _ => {}
+        }
         let alt = (get(props, "key") == Some("Alt")).then_some(kind == "keydown");
         if alt.is_some() || kind.starts_with("pointer") || kind.starts_with("key") {
             self.set_alt(alt.unwrap_or(byo_kit::props::has(props, "mod-alt")));
         }
         match (kind, level, index) {
             ("keyup", ..) => {}
-            ("pointerdown", None, _) => self.close(popup, "dismissed"),
+            ("pointerdown", None, _) => self.press_outside(popup, props),
             ("pointerdown", Some(level), Some(index)) => {
                 if let Some(open) = self.popup(popup) {
                     open.pressed = Some((level, index));
@@ -586,7 +787,7 @@ impl Popups {
                 if is_aiming && at != Some(index) {
                     open.next = Some((now + PATIENCE, level, index));
                 } else {
-                    self.select(popup, level, index, true);
+                    self.select(popup, level, index, !stays);
                 }
             }
             ("pointerleave", Some(_), Some(_)) => {
@@ -735,9 +936,7 @@ impl Popups {
         }
         let screens = objects.iter().filter(|c| self.known.apply(c)).count();
         if screens > 0 {
-            // Everything would be in the wrong place.
-            let open: Vec<u32> = self.popups.iter().map(|p| p.number).collect();
-            open.into_iter().for_each(|n| self.close(n, "dismissed"));
+            self.close_all();
         }
         self.tree.apply(&objects, str::to_owned, |_, _| ());
         let tree = &self.tree;
@@ -778,7 +977,7 @@ impl Popups {
         let parts: Vec<_> = shown.flat_map(|p| draw::popup(self, p)).collect();
         let is_new = |id: &str| !self.drawn.has(id);
         let new: Vec<_> = (self.popups.iter())
-            .filter(|p| !p.is_closed && is_new(&draw::popup_id(p.number)))
+            .filter(|p| !p.is_closed && !p.stays && is_new(&draw::popup_id(p.number)))
             .map(|p| (draw::popup_id(p.number), p.seat.clone()))
             .collect();
         let mut page = Page::new(());
@@ -811,6 +1010,10 @@ fn main() {
             Err(RecvTimeoutError::Disconnected) => break,
         }
     }
+}
+
+fn number_of(props: &[Prop], name: &str) -> f64 {
+    number(props, name).unwrap_or(0.0)
 }
 
 #[cfg(test)]

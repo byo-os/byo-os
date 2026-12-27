@@ -16,7 +16,8 @@ static const char *const defaults[][2] = {
     {"fg-faint", "#71717a"},     {"accent", "#3b82f6"},
     {"accent-hover", "#629bf8"}, {"accent-pressed", "#326fd1"},
     {"on-accent", "#ffffff"},    {"selected", "#3b82f680"},
-    {"highlight", "#52525b99"},
+    {"highlight", "#52525b99"},  {"on-field", "#f4f4f5"},
+    {"tooltip", "#27272a"},      {"on-tooltip", "#f4f4f5"},
     {"selected-inactive", "#71717a4d"},
     {"control-line", "#4e4e54"},  {"control-hover-line", "#5f5f67"},
     {"accent-line", "#4a8bf6"},   {"accent-hover-line", "#6ea2f8"},
@@ -110,12 +111,12 @@ QPalette Look::palette() const
     all(QPalette::Window, surface);
     all(QPalette::WindowText, fg);
     all(QPalette::Base, color("field"));
-    all(QPalette::Text, fg);
+    all(QPalette::Text, color("on-field"));
     all(QPalette::Button, color("control"));
     all(QPalette::ButtonText, fg);
     all(QPalette::BrightText, Qt::white);
-    all(QPalette::ToolTipBase, color("raised"));
-    all(QPalette::ToolTipText, fg);
+    all(QPalette::ToolTipBase, color("tooltip"));
+    all(QPalette::ToolTipText, color("on-tooltip"));
     all(QPalette::PlaceholderText, color("fg-faint"));
     all(QPalette::Link, color("accent"));
     all(QPalette::LinkVisited, color("accent"));
@@ -134,7 +135,7 @@ QPalette Look::palette() const
                shade(fg.blue(), field.blue())));
     all(QPalette::Highlight, QColor(mix(over.red(), field.red()), mix(over.green(), field.green()),
                                     mix(over.blue(), field.blue())));
-    all(QPalette::HighlightedText, fg);
+    all(QPalette::HighlightedText, color("on-field"));
     for (const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText,
                             QPalette::HighlightedText})
         p.setColor(QPalette::Disabled, role, color("fg-faint"));

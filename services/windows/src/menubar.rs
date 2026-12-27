@@ -1,0 +1,486 @@
+//! The menus of an app in its windows, if a theme or someone wants them there: next to each other below the
+//! title bar, or behind a button. They are ordinary `menu` objects, see "Menu bars" in `DESKTOP.md`, and `byo-popups` shows
+//! what is in them.
+
+use std::io::{self, Write};
+
+use byo::emitter::Emitter;
+use byo::protocol::{Command, EventKind, Prop};
+use byo::tree::ObjectTree;
+use byo_kit::bar;
+use byo_kit::out::val;
+use byo_kit::page::Page;
+
+use crate::controls::{MENUS_BUTTON as SIDE, Menus};
+use crate::manager::seat_prop;
+use crate::window::{Mode, Window, length};
+use crate::{Daemon, prop};
+
+/// The parts of the frame: the row, whose titles have a number after that, what has those that don't fit,
+/// and the button with all of them
+pub const MENUS: &str = "menus";
+const MORE: &str = "menusmore";
+pub const MENUS_BUTTON: &str = "menusbutton";
+
+/// The start of the IDs of our popups
+const POPUP: &str = "app-menu-";
+
+/// What has to be known about others for this
+const OBSERVED: [&str; 2] = ["menu", "menu-item"];
+
+/// One of the menus of an app
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MenuTitle {
+    pub id: String,
+    pub label: String,
+    /// It is what all apps have, with the name of the app.
+    pub is_app: bool,
+}
+
+/// Which of the menus of a window is open
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Which {
+    Title(usize),
+    /// Those that don't fit, or all of them behind a button
+    Rest,
+}
+
+impl Which {
+    fn parse(name: &str) -> Option<Self> {
+        match name {
+            "more" | "button" => Some(Self::Rest),
+            number => number.parse().ok().map(Self::Title),
+        }
+    }
+
+    fn popup(self) -> String {
+        match self {
+            Self::Title(n) => format!("{POPUP}{n}"),
+            Self::Rest => format!("{POPUP}more"),
+        }
+    }
+}
+
+#[derive(Default)]
+pub struct MenuBars {
+    /// The menus of everyone, as long as we show them
+    tree: ObjectTree,
+    follows: bool,
+    /// They may have changed, or the windows that they are for.
+    pub is_old: bool,
+    /// The window with an open menu
+    open: Option<(String, Which)>,
+}
+
+impl MenuBars {
+    /// Remember what others say about their menus.
+    pub fn learn(&mut self, commands: &[Command]) {
+        let is_menu = |c: &Command| match c {
+            Command::Upsert { kind, .. }
+            | Command::Patch { kind, .. }
+            | Command::Destroy { kind, .. } => OBSERVED.iter().any(|o| **kind == **o),
+            _ => false,
+        };
+        if !self.follows || !commands.iter().any(is_menu) {
+            return;
+        }
+        let is_object = |c: &&Command| {
+            matches!(
+                c,
+                Command::Upsert { .. }
+                    | Command::Patch { .. }
+                    | Command::Destroy { .. }
+                    | Command::Push { .. }
+                    | Command::Pop
+            )
+        };
+        let objects: Vec<_> = commands.iter().filter(is_object).cloned().collect();
+        self.tree.apply(&objects, str::to_owned, |_, _| ());
+        self.is_old = true;
+    }
+
+    /// The menus of a window as they are now. `old` is what there was before.
+    fn titles(&self, id: &str, app: &str, old: &[MenuTitle]) -> Vec<MenuTitle> {
+        let new = bar::titles_of(&self.tree, id, app).into_iter();
+        let new: Vec<_> = new
+            .map(|t| MenuTitle {
+                id: t.id.clone(),
+                label: t.label.to_owned(),
+                is_app: t.is_app,
+            })
+            .collect();
+        // Only the window that one uses has the standard ones. The others look as they did when they were that.
+        let has_standard = |titles: &[MenuTitle]| titles.iter().any(|t| t.is_app);
+        match has_standard(old) && !has_standard(&new) {
+            true => old.to_vec(),
+            false => new,
+        }
+    }
+}
+
+/// How many titles fit into a row, which is known well enough without measuring text. `high` is how high the row is.
+fn fitting(titles: &[MenuTitle], width: f64, high: f64) -> usize {
+    let letter = high / 3.0;
+    let of = |title: &MenuTitle| title.label.chars().count() as f64 * letter + 2.0 * letter;
+    let all: f64 = titles.iter().map(of).sum();
+    if all <= width {
+        return titles.len();
+    }
+    let mut left = width - 4.0 * letter;
+    let fits = |title: &&MenuTitle| {
+        left -= of(title);
+        left >= 0.0
+    };
+    titles.iter().take_while(fits).count()
+}
+
+impl Window {
+    /// Whether it can have menus of its own. Dialogs don't, and an app that draws its own frame may have
+    /// something at any place of it.
+    fn can_have_menus(&self) -> bool {
+        self.look.menus != Menus::Elsewhere
+            && !self.is_wrapped()
+            && !self.is_undecorated()
+            && !self.is_unlisted
+            && self.parent.is_none()
+    }
+
+    /// There is a row below the title bar, unless it is in the full screen.
+    pub fn has_menus_row(&self) -> bool {
+        self.can_have_menus() && self.look.menus == Menus::Rows
+    }
+
+    pub fn has_shown_row(&self) -> bool {
+        self.has_menus_row() && self.mode != Mode::Fullscreen
+    }
+
+    pub fn has_menus_button(&self) -> bool {
+        self.can_have_menus()
+            && self.look.menus == Menus::Button
+            && self.mode != Mode::Fullscreen
+            && self.around_buttons_without_menus() > 0.0
+    }
+
+    /// Whoever has a menu bar for all apps leaves out those of this window.
+    pub fn shows_menus(&self) -> bool {
+        self.has_shown_row() || self.has_menus_button()
+    }
+
+    /// How many titles there are in the row
+    fn shown_titles(&self) -> usize {
+        match self.look.menus {
+            Menus::Rows => fitting(&self.titles, self.drawn().w, self.look.menus_height()),
+            _ => 0,
+        }
+    }
+
+    fn menu_title_class(&self, which: Which) -> String {
+        let open = match self.open_title == Some(which) {
+            true => " skin-menu-bar-item-active",
+            false => "",
+        };
+        format!(
+            "flex-row items-center flex-none h-full px-2 pointer-events-auto skin-menu-bar-item{open}"
+        )
+    }
+
+    fn draw_title<W: Write>(
+        &self,
+        em: &mut Emitter<W>,
+        name: &str,
+        which: Which,
+        label: &str,
+        is_app: bool,
+    ) -> io::Result<()> {
+        let id = format!("{}-{name}", self.prefix);
+        let props = [
+            val("class", self.menu_title_class(which)),
+            val("events", "pointerdown"),
+        ];
+        em.upsert_with("view", &id, &props, |em| {
+            let weight = if is_app { " font-semibold" } else { "" };
+            let class = format!("text-sm whitespace-nowrap{weight} skin-menu-bar-label");
+            let text = [val("content", label), val("class", class)];
+            em.upsert("text", &format!("{id}text"), &text)
+        })
+    }
+
+    /// The row below the title bar, if there is one
+    pub fn draw_menus_row<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if !self.has_shown_row() {
+            return Ok(());
+        }
+        let class = "absolute left-0 right-0 flex-row items-center overflow-hidden px-1 pointer-events-auto \
+                     skin-window-menu-bar";
+        let props = [
+            val("class", class),
+            length("top", self.title_bar()),
+            length("height", self.look.menus_height()),
+            val("events", "pointerdown"),
+        ];
+        em.upsert_with("view", &format!("{}-{MENUS}", self.prefix), &props, |em| {
+            let shown = self.shown_titles();
+            for (n, title) in self.titles.iter().take(shown).enumerate() {
+                let name = format!("{MENUS}{n}");
+                self.draw_title(em, &name, Which::Title(n), &title.label, title.is_app)?;
+            }
+            match shown < self.titles.len() {
+                true => self.draw_title(em, MORE, Which::Rest, "»", false),
+                false => Ok(()),
+            }
+        })
+    }
+
+    /// The button with all menus, after those of the window
+    pub fn draw_menus_button<W: Write>(
+        &self,
+        em: &mut Emitter<W>,
+        left: f64,
+        top: f64,
+    ) -> io::Result<()> {
+        let id = format!("{}-{MENUS_BUTTON}", self.prefix);
+        let open = match self.open_title {
+            Some(_) => " skin-menu-bar-item-active",
+            None => "",
+        };
+        let class = format!(
+            "absolute items-center justify-center pointer-events-auto skin-menu-bar-item{open}"
+        );
+        let props = [
+            val("class", class),
+            length("left", left),
+            length("top", top),
+            length("width", SIDE),
+            length("height", SIDE),
+            val("events", "pointerdown"),
+        ];
+        em.upsert_with("view", &id, &props, |em| {
+            let icon = [
+                val("name", "sf:line.3.horizontal fd:open-menu"),
+                val("size", "14"),
+                val("class", "w-3.5 h-3.5 shrink-0 pointer-events-none"),
+            ];
+            em.upsert("icon", &format!("{id}icon"), &icon)
+        })
+    }
+
+    /// Show which one is open.
+    fn mark_title<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if self.has_menus_button() {
+            return self.draw_controls(em);
+        }
+        if !self.has_shown_row() {
+            return Ok(());
+        }
+        let shown = self.shown_titles();
+        let titles = (0..shown).map(|n| (format!("{MENUS}{n}"), Which::Title(n)));
+        let more = (shown < self.titles.len()).then(|| (MORE.to_owned(), Which::Rest));
+        for (name, which) in titles.chain(more) {
+            let class = [val("class", self.menu_title_class(which))];
+            em.patch("view", &format!("{}-{name}", self.prefix), &class)?;
+        }
+        Ok(())
+    }
+}
+
+impl Daemon {
+    /// Windows show menus now, or not any more.
+    pub fn follow_menus(&mut self) -> io::Result<()> {
+        let follows = self.look.menus != Menus::Elsewhere;
+        self.bars.is_old |= follows;
+        if self.bars.follows == follows {
+            return Ok(());
+        }
+        self.bars.follows = follows;
+        if !follows {
+            self.close_app_menu()?;
+            self.bars.tree = ObjectTree::new();
+            for window in self.windows.values_mut() {
+                window.titles.clear();
+            }
+        }
+        Emitter::new(&mut self.out).frame(|em| match follows {
+            true => em.observe_many(&OBSERVED),
+            false => em.unobserve_many(&OBSERVED),
+        })
+    }
+
+    /// Draw the menus of all windows that have others now.
+    pub fn update_menus(&mut self) -> io::Result<()> {
+        let is_gone = |id: &String| !self.windows.contains_key(id);
+        if self.bars.open.as_ref().is_some_and(|(id, _)| is_gone(id)) {
+            self.close_app_menu()?;
+        }
+        if !std::mem::take(&mut self.bars.is_old) || !self.bars.follows {
+            return Ok(());
+        }
+        for id in &self.stack {
+            let window = self.windows.get_mut(id).expect("all of them are there");
+            let titles = self.bars.titles(id, &window.app, &window.titles);
+            if titles == window.titles {
+                continue;
+            }
+            let window = self.windows.get_mut(id).expect("it was there");
+            window.titles = titles;
+            if !window.has_shown_row() {
+                continue;
+            }
+            let part = |name: &str| format!("{}-{name}", window.prefix);
+            Emitter::new(&mut self.out).frame(|em| {
+                em.destroy("view", &part(MENUS))?;
+                em.patch_with("view", &part("root"), &[] as &[Prop], |em| {
+                    window.draw_menus_row(em)
+                })
+            })?;
+        }
+        Ok(())
+    }
+
+    fn close_app_menu(&mut self) -> io::Result<()> {
+        let Some((id, which)) = self.bars.open.take() else {
+            return Ok(());
+        };
+        Emitter::new(&mut self.out).frame(|em| em.destroy("popup", &which.popup()))?;
+        let Some(window) = self.windows.get_mut(&id) else {
+            return Ok(());
+        };
+        window.open_title = None;
+        Emitter::new(&mut self.out).frame(|em| window.mark_title(em))
+    }
+
+    /// Open the first one, as with a key. Returns whether the window has any.
+    pub fn open_first_menu(&mut self, id: &str, seat: &str) -> io::Result<bool> {
+        let id = self.owner(id);
+        let Some(window) = self.windows.get(&id).filter(|w| w.shows_menus()) else {
+            return Ok(false);
+        };
+        let which = match window.shown_titles() {
+            0 => Which::Rest,
+            _ => Which::Title(0),
+        };
+        self.open_app_menu(&id, which, seat)?;
+        Ok(true)
+    }
+
+    fn open_app_menu(&mut self, id: &str, which: Which, seat: &str) -> io::Result<()> {
+        self.close_app_menu()?;
+        let window = &self.windows[id];
+        let shown = window.shown_titles();
+        let part = |name: String| format!("{}-{name}", window.prefix);
+        let rest = match window.has_menus_button() {
+            true => MENUS_BUTTON,
+            false => MORE,
+        };
+        let mut props = Vec::new();
+        match which {
+            Which::Title(n) => {
+                let Some(title) = window.titles.get(n).filter(|_| n < shown) else {
+                    return Ok(());
+                };
+                props.push(val("menu", title.id.clone()));
+                props.push(val("at", part(format!("{MENUS}{n}"))));
+            }
+            Which::Rest => props.push(val("at", part(rest.to_owned()))),
+        }
+        if shown > 0 {
+            let more = (shown < window.titles.len()).then(|| MORE.to_owned());
+            let all = (0..shown).map(|n| format!("{MENUS}{n}")).chain(more);
+            let all: Vec<_> = all.map(part).collect();
+            props.push(val("bar", all.join(" ")));
+        }
+        props.push(val("window", id));
+        props.extend(seat_prop(seat));
+        let popup = which.popup();
+        let mut page = Page::new(());
+        page.put_with("popup", &popup, &props, |page| {
+            let rest = window.titles.iter().enumerate().skip(shown);
+            for (n, title) in rest.filter(|_| which == Which::Rest) {
+                let props = [
+                    val("label", title.label.clone()),
+                    val("type", "menu"),
+                    val("from", title.id.clone()),
+                ];
+                page.put("menu-item", &format!("{popup}-{n}"), &props);
+            }
+        });
+        self.bars.open = Some((id.to_owned(), which));
+        let window = self.windows.get_mut(id).expect("it was there");
+        window.open_title = Some(which);
+        Emitter::new(&mut self.out).frame(|em| {
+            em.raw(&page.commands)?;
+            window.mark_title(em)
+        })
+    }
+
+    /// Something happens in the menus of a window. `None` if it is about something else.
+    pub fn title_pressed(
+        &mut self,
+        kind: &EventKind,
+        id: &str,
+        part: &str,
+        props: &[Prop],
+    ) -> io::Result<Option<bool>> {
+        let Some(name) = part.strip_prefix(MENUS) else {
+            return Ok(None);
+        };
+        if *kind != EventKind::PointerDown {
+            return Ok(Some(false));
+        }
+        let seat = prop(props, "seat").unwrap_or_default();
+        self.emit_activate(id, seat)?;
+        let is_primary = prop(props, "button").is_none_or(|b| b == "0");
+        if let Some(which) = Which::parse(name).filter(|_| is_primary) {
+            self.open_app_menu(id, which, seat)?;
+        }
+        Ok(Some(true))
+    }
+
+    /// What `byo-popups` says about them. Returns whether it was about one of them.
+    pub fn app_menu_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> io::Result<bool> {
+        let id = id.rsplit(':').next().unwrap_or(id);
+        let Some(name) = id.strip_prefix(POPUP) else {
+            return Ok(false);
+        };
+        // One that has been replaced may still say something.
+        let open = self.bars.open.clone();
+        let Some((window, _)) = open.filter(|(_, w)| Which::parse(name) == Some(*w)) else {
+            return Ok(true);
+        };
+        match kind {
+            "close" => self.close_app_menu()?,
+            "switch" => {
+                let to = prop(props, "to").unwrap_or_default();
+                let to = to.rsplit(':').next().unwrap_or(to);
+                let name = self.split(to).and_then(|(_, p)| p.strip_prefix(MENUS));
+                if let Some(which) = name.and_then(Which::parse) {
+                    let seat = prop(props, "seat").unwrap_or_default();
+                    self.open_app_menu(&window, which, seat)?;
+                }
+            }
+            _ => {}
+        }
+        Ok(true)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn as_many_as_fit() {
+        let title = |label: &str| MenuTitle {
+            id: String::new(),
+            label: label.into(),
+            is_app: false,
+        };
+        let titles = ["File", "Edit", "View", "Window"].map(title);
+        // 48 for each, and 64 for the last one
+        assert_eq!(fitting(&titles, 208.0, 24.0), 4);
+        // With space for what has the others
+        assert_eq!(fitting(&titles, 200.0, 24.0), 3);
+        assert_eq!(fitting(&titles, 100.0, 24.0), 1);
+        assert_eq!(fitting(&titles, 20.0, 24.0), 0);
+        assert_eq!(fitting(&[], 0.0, 24.0), 0);
+    }
+}

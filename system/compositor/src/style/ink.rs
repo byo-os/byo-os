@@ -41,6 +41,8 @@ fn inside(props: &ViewProps, around: Option<Color>) -> Option<Color> {
         match class.strip_prefix(CLASS) {
             Some("normal") => ink = None,
             Some("inherit") => ink = around,
+            // It is only another color if the theme says so.
+            Some(name @ ("on-field" | "on-tooltip")) if !theme::current().says(name) => ink = None,
             Some(color) => ink = any_color(color).or(ink),
             None => {}
         }
@@ -131,6 +133,7 @@ mod tests {
         assert_eq!(of("inside-fg-normal inside-fg-inherit"), Some(Color::BLACK));
         assert_eq!(of("inside-fg-normal inside-fg-white"), any_color("white"));
         assert_eq!(of("inside-fg-on-accent"), any_color("on-accent"));
+        assert_eq!(of("inside-fg-on-field"), None, "as usual");
     }
 
     #[test]

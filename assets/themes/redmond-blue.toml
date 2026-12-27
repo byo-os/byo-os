@@ -1,0 +1,450 @@
+# In the manner of the desktops of the early 2000s: a blue title bar and taskbar, a green button for all apps, and light
+# buttons that get an orange line below the pointer. See THEMES.md for what is in a theme.
+#
+# The sizes and colors are measured from pictures of such desktops, and compared with xp.css (MIT).
+
+name = "Redmond Blue"
+
+[appearance]
+titlebars = "always"
+window-buttons = "right"
+window-title = "left"
+window-signs = "squares"
+sheet-look = "window"
+dock-look = "taskbar"
+taskbar-height = 30
+start-look = "label"
+# 30 px with the frame above it. That is only 2 px, as the shine is on the title bar.
+titlebar-height = 28
+window-frame-width = 4
+window-frame-top = 2
+window-button-width = 21
+window-button-height = 21
+window-animation = "none"
+window-zoom = "fill"
+scroll-bars = "always"
+overscroll = "off"
+scroll-arrows = "ends"
+menu-look = "plain"
+group-look = "etched"
+switch-look = "button"
+tab-look = "folder"
+select-look = "list"
+stepper-look = "stacked"
+
+[palette.light]
+backdrop = "#3a6ea5"
+surface = "#ece9d8"
+raised = "#f6f5ee"
+field = "#ffffff"
+tooltip = "#ffffe1"
+on-tooltip = "#000000"
+titlebar = "#0053ee"
+titlebar-end = "#0066ff"
+titlebar-inactive = "#7a96df"
+titlebar-inactive-end = "#9db9eb"
+on-titlebar = "#ffffff"
+on-titlebar-inactive = "#ffffff"
+
+control = "#f3f2ea"
+control-hover = "#f8f7f1"
+control-pressed = "#dcdad0"
+control-line = "#003c74"
+control-hover-line = "#003c74"
+hover = "#e2dfcd"
+line = "#aca899"
+line-faint = "#d0ccb9"
+line-strong = "#716f64"
+fg = "#000000"
+fg-muted = "#4b4a42"
+fg-faint = "#716f64"
+
+accent = "#316ac5"
+accent-hover = "#3f78d3"
+accent-pressed = "#24509a"
+accent-light = "#6f9ef0"
+on-accent = "#ffffff"
+selected = "#316ac540"
+selected-inactive = "#dcd9c8"
+highlight = "#316ac540"
+danger = "#b3261a"
+danger-hover = "#c5372a"
+danger-pressed = "#8c1b12"
+on-danger = "#ffffff"
+success = "#1c6b1c"
+warning = "#7a4d00"
+
+control-radius = 3
+check-radius = 0
+item-radius = 0
+menu-radius = 0
+card-radius = 3
+window-radius = 8
+control-size = 23
+control-sm-size = 20
+control-lg-size = 28
+control-xl-size = 34
+check-size = 13
+item-size = 22
+track-size = 4
+control-padding = 12
+field-padding = 5
+item-padding = 8
+menu-padding = 2
+group-padding = 6
+control-sm-padding = 6
+control-lg-padding = 14
+control-xl-padding = 18
+toolbar-padding = 6
+tool-padding = 4
+sidebar-padding = 4
+side-item-padding = 6
+list-padding = 2
+tab-padding = 8
+card-padding = 10
+page-padding = 12
+dialog-padding = 12
+status-padding = 4
+stack-padding = 4
+document-tab-padding = 8
+switcher-padding = 10
+switcher-item-padding = 6
+shortcut-padding = 20
+tool-back-padding = 0
+toolbar-size = 40
+toolbar-md-size = 38
+toolbar-sm-size = 36
+tool-size = 26
+tool-wide-size = 30
+document-bar-size = 30
+document-tab-size = 24
+list-header-size = 22
+font = "Liberation Sans"
+pixel-font = "BYO Pixel Sans"
+monospace-font = "Liberation Mono"
+font-size = 11
+
+# The title bar goes with them.
+[accents]
+royal = { name = "Royal" }
+olive = { name = "Olive", accent = "#5f7a2e", titlebar = "#6f8a3a", titlebar-end = "#6f8a3a" }
+silver = { name = "Silver", accent = "#5a5f86", titlebar = "#6d7196", titlebar-end = "#6d7196" }
+teal = { name = "Teal", accent = "#0f6f76", titlebar = "#127c84", titlebar-end = "#127c84" }
+wine = { name = "Wine", accent = "#8a2440", titlebar = "#9a2a48", titlebar-end = "#9a2a48" }
+plum = { name = "Plum", accent = "#6a3a94", titlebar = "#7746a4", titlebar-end = "#7746a4" }
+coal = { name = "Coal", accent = "#3f4650", titlebar = "#4d5561", titlebar-end = "#4d5561" }
+
+[colors]
+standard = { name = "Standard" }
+olive = { name = "Olive", title = "#6f8a3a", title-end = "#7f9a48", inactive-title = "#a5b484", selection = "#5f7a2e", desktop = "#5b7242" }
+silver = { name = "Silver", face = "#e0dfe3", title = "#6d7196", title-end = "#8a8eb0", inactive-title = "#a9abc0", selection = "#5a5f86", desktop = "#585c74" }
+
+[skins]
+# Buttons
+button = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4] inside-fg-normal"
+button-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+button-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+button-disabled = "bg-none bg-control border-[#c9c7ba] edge-none"
+button-focus = "edge-dotted"
+button-primary = "edge-[#cee7ff_#89ade4,#bcd4f6_#98b8ea]"
+button-primary-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+button-primary-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+button-primary-disabled = "bg-none bg-control border-[#c9c7ba] edge-none"
+button-danger = "border-danger"
+button-danger-hover = "border-danger bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+button-danger-pressed = "border-danger-pressed bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+button-danger-disabled = "bg-none bg-control border-[#c9c7ba] edge-none"
+button-ghost = "bg-none bg-transparent border-transparent edge-none inside-fg-inherit"
+button-ghost-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761] inside-fg-normal"
+button-ghost-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none inside-fg-normal"
+button-ghost-disabled = "bg-none bg-transparent border-transparent edge-none"
+button-label = "text-fg"
+button-label-disabled = "text-fg-faint"
+button-primary-label = "text-fg"
+button-primary-label-disabled = "text-fg-faint"
+button-danger-label = "text-danger"
+button-danger-label-disabled = "text-fg-faint"
+button-ghost-label = "text-fg"
+button-ghost-label-disabled = "text-fg-faint"
+button-sign = "bg-fg"
+button-sign-disabled = "bg-fg-faint"
+focus-ring = "edge-dotted"
+
+# In toolbars
+bubble = "rounded-control border border-transparent bg-transparent inside-fg-normal"
+bubble-solid = "border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] inside-fg-normal"
+bubble-disabled = "bg-none bg-white/30 border-[#c9c7ba]/60 edge-none"
+bubble-solid-disabled = "bg-none bg-control border-[#c9c7ba] edge-none"
+bubble-accent = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+bubble-danger = "border-danger"
+bubble-quiet = "border-transparent bg-transparent"
+bubble-back = "rounded-control border border-transparent"
+bubble-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+bubble-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+bubble-selected = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+bubble-toned-hover = "bg-white/30"
+bubble-toned-pressed = "bg-black/20"
+bubble-label = "text-fg"
+bubble-label-disabled = "text-fg-faint"
+bubble-accent-label = "text-fg"
+bubble-danger-label = "text-danger"
+group = "rounded-control border border-transparent bg-transparent inside-fg-normal"
+group-lines = "border-transparent bg-transparent"
+group-solid = "border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] inside-fg-normal"
+group-disabled = "bg-none bg-white/30 border-[#c9c7ba]/60 edge-none"
+group-solid-disabled = "bg-none bg-control border-[#c9c7ba] edge-none"
+group-item = "rounded-control"
+group-line = "bg-line"
+toolbar = "bg-surface"
+toolbar-shade = "bg-transparent"
+
+# Fields and choices
+field = "rounded-none border border-[#7f9db9] bg-field inside-fg-normal"
+field-focus = "border-control-hover-line"
+field-disabled = "bg-surface border-[#c9c7ba]"
+field-inline = "bg-field border border-fg inside-fg-normal"
+field-bubble = "rounded-none border border-[#7f9db9] bg-field inside-fg-normal"
+field-bubble-focus = "border-control-hover-line"
+well = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] inside-fg-normal"
+well-active = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+well-disabled = "opacity-60"
+well-bubble-active = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+font-well = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4] inside-fg-normal"
+font-well-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+font-well-active = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+font-well-disabled = "opacity-60"
+control-label = "text-fg"
+control-label-disabled = "text-fg-faint"
+control-disabled = "opacity-60"
+checkbox = "border border-[#1c5180] bg-linear-to-br from-[#dcdcd7] to-white"
+checkbox-hover = "border-control-hover-line bg-linear-to-br from-[#dcdcd7] to-white edge-[#fff0cf_#fbc761]"
+checkbox-on = "border-[#1c5180]"
+checkbox-on-hover = "border-control-hover-line bg-linear-to-br from-[#dcdcd7] to-white edge-[#fff0cf_#fbc761]"
+checkbox-disabled = "opacity-50"
+checkbox-sign = "w-[5px] h-[8px] border-r-2 border-b-2 border-[#21a121] rotate-45 -translate-y-px"
+radio = "rounded-full border border-[#1c5180] bg-linear-to-br from-[#dcdcd7] to-white"
+radio-hover = "border-control-hover-line bg-linear-to-br from-[#dcdcd7] to-white edge-[#fff0cf_#fbc761]"
+radio-on = "border-[#1c5180]"
+radio-on-hover = "border-control-hover-line bg-linear-to-br from-[#dcdcd7] to-white edge-[#fff0cf_#fbc761]"
+radio-sign = "w-[6px] h-[6px] rounded-full bg-[#21a121]"
+switch = "rounded-control border border-control-line bg-[#f3f3ef]"
+switch-hover = "border-control-hover-line"
+switch-on = "border-accent-pressed bg-accent"
+switch-on-hover = "bg-accent-hover"
+switch-knob = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)]"
+switch-button = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4]"
+switch-button-on = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+switch-button-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+switch-led = "rounded-full border border-control-line bg-[#f3f3ef]"
+switch-led-on = "border-accent-pressed bg-accent-light"
+select = "border border-[#7f9db9] bg-field inside-fg-normal"
+select-hover = "border-[#7f9db9]"
+select-button = "w-[17px] h-auto self-stretch -mr-[4px] rounded-[2px] border border-[#b1c7f7] bg-linear-to-b from-[#e1eafe] to-[#b9cdf9]"
+select-disabled = "bg-none bg-control border-[#c9c7ba] edge-none"
+select-bubble-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+select-focus = "edge-dotted"
+select-label = "text-fg"
+select-sign = "w-[7px] h-[4px] bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+select-sign-disabled = "opacity-50"
+row-sign = "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+row-sign-open = "w-[7px] h-[4px] bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+stepper = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] inside-fg-normal"
+stepper-disabled = "bg-none bg-control border-[#c9c7ba]"
+stepper-button-hover = "bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+stepper-sign = "bg-fg"
+stepper-sign-disabled = "bg-fg-faint"
+stepper-value = "bg-field"
+stepper-side = "w-[15px] bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)]"
+slider-track = "h-1 my-[8px] rounded-full border border-[#7f9db9] bg-[#f3f3ef]"
+slider-fill = "bg-transparent"
+slider-fill-hover = "bg-transparent"
+slider-knob = "w-[11px] h-[20px] -ml-[5px] -mt-[8px] rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4]"
+progress-track = "h-[15px] p-[1px] rounded-control border border-[#7f9db9] bg-[linear-gradient(to_bottom,#f3f3f3,#dbdbdb_40%,#cacaca_40%,#dddddd)]"
+progress-fill = "bg-[linear-gradient(to_bottom,#bcefbd,#4fd453_40%,#2ec632_60%,#97e399)]"
+progress-fill-error = "bg-[linear-gradient(to_bottom,#f7a8a0,#ee7468_40%,#d7392a_40%,#e4695c)]"
+progress-fill-paused = "bg-[linear-gradient(to_bottom,#f8f0a4,#eee05e_40%,#d9c71c_40%,#e6d850)]"
+
+# One of several
+segmented = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] inside-fg-normal"
+segmented-item = "rounded-control border border-transparent"
+segmented-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+segmented-selected = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+segmented-label = "text-fg"
+segmented-label-hover = "text-fg"
+segmented-label-selected = "text-fg"
+tab-bar = "h-[22px] inside-fg-normal"
+tab = "rounded-t-[3px] border border-b-0 border-[#91a7b4] bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)]"
+tab-hover = "bg-[linear-gradient(to_bottom,#e68b2c_0px,#ffc73c_2px,#ffffff_3px,#ecebe5_100%)]"
+# An orange line at the top
+tab-selected = "bg-[linear-gradient(to_bottom,#e68b2c_0px_1px,#ffc73c_1px_3px,#fcfcfe_3px_100%)]"
+tab-page = "p-[12px] bg-linear-to-b from-[#fcfcfe] to-[#f4f3ee] border border-[#919b9c]"
+tab-label = "text-fg"
+tab-label-hover = "text-fg"
+tab-label-selected = "text-fg"
+document-tab-bar = "bg-transparent"
+document-tab-bar-side = "border-r border-line"
+document-tab = "rounded-t-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)]"
+document-tab-hover = "bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+document-tab-selected = "bg-none bg-raised"
+document-tab-button = "rounded-control border border-transparent"
+document-tab-button-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+document-tab-sign = "rounded-control"
+document-tab-sign-hover = "bg-[#d9675a]"
+document-tab-dragged = "rounded-control border border-control-hover-line bg-raised"
+
+# Groups of settings
+form-group = "rounded-[3px] border border-line-faint px-[10px] pt-[12px] pb-[8px]"
+form-group-title = "text-[#0046d5]"
+form-group-note = "text-fg-muted"
+form-row = "py-[3px] gap-[12px] min-h-[27px]"
+form-row-held = "bg-raised rounded-control ring-1 ring-line"
+form-grip = "bg-fg-faint"
+form-separator = "bg-transparent"
+form-label = "text-fg"
+form-note = "text-fg-muted"
+
+# Lists, and what is around others
+list = "bg-field border border-[#7f9db9]"
+list-header = "bg-[linear-gradient(to_bottom,#ebeadb_0%_85%,#cbc7b8_100%)]"
+list-header-cell-selected = "bg-[#dedecf]"
+list-header-line = "bg-[#c7c5b2]"
+list-selected = "bg-accent inside-fg-on-accent"
+list-selected-inactive = "bg-selected-inactive inside-fg-normal"
+list-label = "text-fg"
+list-label-selected = "text-on-accent"
+list-detail-label = "text-fg-muted"
+list-detail-label-selected = "text-on-accent"
+source-list = "bg-field border border-[#7f9db9]"
+side-item = "rounded-none"
+side-item-selected = "bg-accent inside-fg-on-accent"
+status-bar = "bg-surface border-t border-line-faint"
+status-field = "bg-transparent"
+tooltip = "bg-tooltip border border-black inside-fg-on-tooltip"
+list-item = "rounded-none border border-transparent"
+grid-item = "rounded-none border border-transparent"
+card = "rounded-card bg-raised border border-line-faint inside-fg-normal"
+group-box = "rounded-[3px] border border-line-faint"
+separator = "bg-line-faint"
+alert = "bg-raised"
+sheet = "bg-raised border border-line-strong"
+popover = "rounded-menu bg-raised border border-line shadow-md"
+
+# Menus
+menu = "p-menu bg-field border border-line shadow-md inside-fg-normal"
+menu-plain = "bg-field"
+menu-item = "rounded-none"
+menu-item-active = "bg-accent inside-fg-on-accent"
+menu-item-plain = "bg-accent"
+menu-item-label = "text-fg"
+menu-item-label-danger = "text-danger"
+menu-item-label-disabled = "text-fg-faint"
+menu-item-label-active = "text-on-accent"
+menu-item-keys = "text-fg-muted"
+menu-item-keys-disabled = "text-fg-faint"
+menu-item-keys-active = "text-on-accent"
+menu-arrow = "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+menu-arrow-active = "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,on-accent_1.5%,on-accent_25.5%,transparent_27%_100%)]"
+menu-separator = "h-px my-[3px] bg-line"
+menu-bar = "bg-surface"
+menu-bar-item = "rounded-none"
+menu-bar-item-active = "bg-accent inside-fg-on-accent"
+menu-bar-label = "text-fg"
+
+dock = "p-1.5 bg-[linear-gradient(to_bottom,titlebar-end_0%,titlebar_12%,titlebar_40%,titlebar-end_90%,titlebar_100%)] border border-accent-pressed"
+taskbar = "bg-[linear-gradient(to_bottom,titlebar-end_0%,titlebar_12%,titlebar_40%,titlebar-end_90%,titlebar_100%)]"
+taskbar-button = "rounded-[3px] bg-linear-to-b from-[#ffffff] to-[#dfe8f8] edge-[#ffffff_#9db4dc] inside-fg-normal"
+taskbar-button-hover = "from-[#ffffff] to-[#ffffff]"
+taskbar-button-pressed = "from-[#a9c3ec] to-[#c9dbf6] edge-[#5f80b8_#ffffff]"
+taskbar-button-attention = "from-[#ffe9b8] to-[#f7a01c]"
+# Round at the right
+start-button = "rounded-r-[10px] bg-[linear-gradient(to_bottom,#b4dd9f,#86c86e_20%,#7cc163_80%,#5fa64a)] edge-[#ffffff80_#3f7a2e] inside-fg-normal"
+start-button-pressed = "bg-[linear-gradient(to_bottom,#5fa64a,#74b75c_20%,#7cc163)]"
+launcher = "rounded-t-[8px] bg-raised border border-accent-pressed shadow-xl"
+
+# Windows
+window = "bg-transparent"
+window-content = "bg-surface"
+window-frame = "rounded-t-window border-titlebar-inactive"
+window-frame-active = "border-titlebar"
+window-frame-box = "border-titlebar"
+titlebar = "rounded-t-[4px] bg-[linear-gradient(to_bottom,titlebar-inactive-end_0%,titlebar-inactive_12%,titlebar-inactive_60%,titlebar-inactive-end_100%)]"
+titlebar-active = "bg-[linear-gradient(to_bottom,titlebar-end_0%,titlebar_12%,titlebar_40%,titlebar-end_90%,titlebar_100%)]"
+titlebar-text = "text-sm font-bold text-on-titlebar-inactive"
+titlebar-text-active = "text-on-titlebar text-shadow-[1px_1px_0_#0f1089]"
+window-button = "rounded-[3px] border border-white bg-linear-to-br from-accent-light to-accent-pressed"
+window-button-inactive = "border-white/60 bg-none bg-titlebar-inactive"
+window-button-hover = "bg-linear-to-br from-white to-accent-light"
+window-button-pressed = "bg-linear-to-br from-accent-pressed to-accent"
+window-button-close = "bg-linear-to-br from-[#f0a68e] to-[#c33a12]"
+window-button-close-inactive = "bg-none bg-[#c98f86]"
+window-button-close-hover = "bg-linear-to-br from-[#ffd0c0] to-[#e8572c]"
+window-button-close-pressed = "bg-linear-to-br from-[#8e2a0e] to-[#c33a12]"
+window-sign = "bg-white"
+window-sign-inactive = "bg-white"
+switcher = "bg-surface border border-line-strong shadow-md"
+switcher-item = "border-2 border-transparent"
+switcher-item-active = "border-accent"
+switcher-text = "text-xs text-fg"
+switcher-text-active = "text-fg"
+snap = "bg-accent/20 border border-accent"
+snap-picker = "bg-surface border border-line-strong shadow-md"
+snap-tile = "bg-control border border-control-line"
+snap-tile-chosen = "bg-accent"
+snap-tile-other = "bg-selected"
+shelf = "bg-surface border border-line-strong"
+shelf-over = "bg-selected-inactive border-accent"
+shelf-slot = "bg-control border border-line"
+
+# Scroll bars
+scroll-track = "bg-[linear-gradient(to_right,#eeede5_0%,#f3f1ec_20%,#fefefb_100%)]"
+scroll-track-idle = "bg-[linear-gradient(to_right,#eeede5_0%,#f3f1ec_20%,#fefefb_100%)]"
+scroll-track-empty = "bg-surface"
+scroll-thumb = "rounded-[2px] border border-white bg-[linear-gradient(to_right,#c8d6fb_0%,#c8d6fb_70%,#b9cdf9_100%)] edge-[#b7caf5]"
+scroll-thumb-hover = "border-white bg-[linear-gradient(to_right,#dae9ff_0%,#dae9ff_70%,#c9dcff_100%)]"
+scroll-thumb-pressed = "border-white bg-[linear-gradient(to_right,#a8bcf4_0%,#a8bcf4_70%,#98b0f0_100%)]"
+scroll-thumb-hidden = "bg-transparent border-transparent"
+scroll-grip = "w-[7px] h-[8px] bg-[repeating-linear-gradient(to_bottom,#8cb0f8_0px_1px,transparent_1px_3px)]"
+scroll-grip-horizontal = "bg-[repeating-linear-gradient(to_right,#8cb0f8_0px_1px,transparent_1px_3px)]"
+scroll-button = "rounded-[2px] border border-white bg-[linear-gradient(to_bottom,#e1eafe_0%,#c3d3fd_50%,#b9cdf9_100%)] edge-[#b7caf5]"
+scroll-button-pressed = "border-white bg-[linear-gradient(to_right,#a8bcf4_0%,#a8bcf4_70%,#98b0f0_100%)]"
+scroll-button-disabled = "opacity-60"
+scroll-corner = "bg-surface"
+scroll-sign = "rotate-0 translate-x-0 translate-y-0"
+scroll-sign-up = "w-[7px] h-[4px] bg-[conic-gradient(from_131.4deg_at_50%_0%,transparent_0%,#4d6185_1.5%,#4d6185_25.5%,transparent_27%_100%)]"
+scroll-sign-down = "w-[7px] h-[4px] bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,#4d6185_1.5%,#4d6185_25.5%,transparent_27%_100%)]"
+scroll-sign-left = "w-[4px] h-[7px] bg-[conic-gradient(from_41.4deg_at_0%_50%,transparent_0%,#4d6185_1.5%,#4d6185_25.5%,transparent_27%_100%)]"
+scroll-sign-right = "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,#4d6185_1.5%,#4d6185_25.5%,transparent_27%_100%)]"
+scroll-sign-disabled = "opacity-50"
+
+# Images that are there instead of the background, borders and edges of these skins, if there are files such as
+# `redmond-blue/button.png`, `button@2x.png` and `button@3x.png` next to this one. Without them, the classes count.
+# How large they are, and what is on them, is in THEMES.md.
+[images]
+button = 4
+button-hover = 4
+button-pressed = 4
+button-primary = 4
+button-primary-hover = 4
+button-primary-pressed = 4
+titlebar-active = "6 6 4 6"
+titlebar = "6 6 4 6"
+window-button = 4
+window-button-inactive = 4
+window-button-hover = 4
+window-button-pressed = 4
+window-button-close = 4
+window-button-close-inactive = 4
+window-button-close-hover = 4
+window-button-close-pressed = 4
+taskbar = "4 0"
+start-button = "4 12 4 4"
+start-button-pressed = "4 12 4 4"
+taskbar-button = 4
+taskbar-button-hover = 4
+taskbar-button-pressed = 4
+scroll-thumb = 4
+scroll-thumb-hover = 4
+scroll-thumb-pressed = 4
+scroll-button = 4
+scroll-button-pressed = 4
+progress-fill = { slice = "2 0", repeat = "tile" }

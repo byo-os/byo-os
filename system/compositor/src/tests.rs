@@ -3194,7 +3194,7 @@ fn shortcuts_come_before_the_focus() {
         &mut app,
         "+keyboard keyboard +seat seat +view v events=\"keydown, keyup\" focusable
          +shortcut old keys=Meta+Space +shortcut s keys=\"Meta+Space F5\" +shortcut tap keys=Meta
-         +shortcut held keys=\"Meta+F5\" hold",
+         +shortcut held keys=\"Meta+F5\" hold +shortcut twice keys=Control*2",
     );
     app.world_mut()
         .write_message(events::seat::SeatInput::Autofocus {
@@ -3207,6 +3207,7 @@ fn shortcuts_come_before_the_focus() {
         for key in keys.split(' ') {
             let (logical_key, key_code) = match &key[1..] {
                 "M" => (Key::Super, KeyCode::SuperLeft),
+                "C" => (Key::Control, KeyCode::ControlLeft),
                 "S" => (Key::Space, KeyCode::Space),
                 "F5" => (Key::F5, KeyCode::F5),
                 _ => (Key::Character("a".into()), KeyCode::KeyA),
@@ -3266,6 +3267,14 @@ fn shortcuts_come_before_the_focus() {
         keys("+M +F5 -F5 +F5 -F5 -M"),
         "keydown key=Meta, held, held, release held, keyup key=Meta"
     );
+    let once = "keydown key=Control, keyup key=Control";
+    let twice =
+        "keydown key=Control, keyup key=Control, keydown key=Control, twice, keyup key=Control";
+    assert_eq!(keys("+C -C +C -C"), twice);
+    // The third time begins from the start.
+    assert_eq!(keys("+C -C"), once);
+    assert!(!keys("+a -a +C -C").contains("twice"));
+    assert!(!keys("+C +a -a -C +C -C +M -M +C -C").contains("twice"));
 }
 
 /// What a program in a terminal asks for gets to the owner of the tty.

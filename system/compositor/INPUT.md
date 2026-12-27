@@ -474,6 +474,7 @@ A `shortcut` is a key that works wherever the focus is. Whoever wants one makes 
 - Without Ctrl, Alt or Meta, only keys that nobody types with will do: `F1`, `PrintScreen`,
   `AudioVolumeUp`, `MediaPlayPause` and so on.
 - `Meta` alone is that key being pressed and released with nothing in between.
+- `Control*2` is a modifier that is pressed and released twice within half a second, with nothing in between.
 - `repeat` is a flag: it happens again while the keys are held. `disabled` turns it off.
 - With `hold`, there is a `!release` once Ctrl, Alt and Meta aren't held any more. That is for
   switching between apps, where the last one that was reached counts.

@@ -13,7 +13,7 @@ use byo_kit::page::{Page, flag_if};
 use crate::overview::overview_focus;
 use crate::tiles::Tile;
 use crate::window::{Mode, Point};
-use crate::{Daemon, prop};
+use crate::{Daemon, number, prop};
 
 /// What the object is called that takes the messages
 const MANAGER: &str = "manager";
@@ -25,6 +25,20 @@ const MENU: &str = "window-menu";
 /// it is pressed
 const HOVERS: Duration = Duration::from_millis(1000);
 const PRESSES: Duration = Duration::from_millis(450);
+
+/// How long the second press of a double click on the button for the menu can take, and how far away it can be
+const DOUBLE: Duration = Duration::from_millis(500);
+const NEAR: f64 = 6.0;
+
+/// What a menu belongs to
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum At {
+    Point(Point),
+    /// The button for the size
+    Size,
+    /// The button that is only there for the menu
+    Menu,
+}
 
 /// How long the buttons of a window stay after their menu is closed, as the pointer may still be there
 const STAYS: Duration = Duration::from_millis(150);
@@ -54,6 +68,8 @@ pub struct Manager {
     /// The window whose buttons stay as they are while their menu is open, and whether the pointer isn't at
     /// them any more
     shown: Option<(String, bool)>,
+    /// The window whose button for the menu was pressed, when, and where. A second press closes it.
+    pressed: Option<(String, Instant, Point)>,
     /// When they become dots again
     hides: Option<(String, Instant)>,
     /// The window in the full screen whose title bar the pointer is at
@@ -309,19 +325,32 @@ impl Daemon {
 
     /// Open the menu of a window: at a point, or else at the button for its size.
     pub fn open_window_menu(&mut self, id: &str, seat: &str, at: Option<Point>) -> io::Result<()> {
+        self.open_menu_at(id, seat, at.map_or(At::Size, At::Point))
+    }
+
+    /// Open it at the button that some themes have for that. `at` is where that was pressed, if a second press there
+    /// can follow.
+    pub fn open_button_menu(&mut self, id: &str, seat: &str, at: Option<Point>) -> io::Result<()> {
+        self.manager.pressed = at.map(|at| (id.to_owned(), Instant::now(), at));
+        self.open_menu_at(id, seat, At::Menu)
+    }
+
+    fn open_menu_at(&mut self, id: &str, seat: &str, at: At) -> io::Result<()> {
         self.manager.opens = None;
         let id = self.owner(id);
+        let part = |name: &str| format!("{}-{name}", self.windows[&id].prefix);
         let mut props = match at {
-            Some(at) => vec![
+            At::Point(at) => vec![
                 val("x", format!("{:.0}", at.x)),
                 val("y", format!("{:.0}", at.y)),
             ],
-            None => vec![val("at", format!("{}-maximize", self.windows[&id].prefix))],
+            At::Size => vec![val("at", part("maximize"))],
+            At::Menu => vec![val("at", part("menu"))],
         };
         props.extend(seat_prop(seat));
         let mut page = Page::new(());
         page.put_with("popup", MENU, &props, |page| {
-            let items = self.window_menu(&id, at.is_none());
+            let items = self.window_menu(&id, at == At::Size);
             let mut items: Vec<_> = (items.into_iter())
                 .map(|(name, label, is_checked)| (name.to_owned(), label.to_owned(), is_checked))
                 .collect();
@@ -348,8 +377,8 @@ impl Daemon {
             }
         });
         self.manager.menu = Some(id.clone());
-        self.manager.shown = at.is_none().then(|| (id.clone(), false));
-        if at.is_none() {
+        self.manager.shown = (at == At::Size).then(|| (id.clone(), false));
+        if at == At::Size {
             self.use_controls(&id, |u| u.is_open = true)?;
         }
         Emitter::new(&mut self.out).frame(|em| em.raw(&page.commands))
@@ -402,6 +431,16 @@ impl Daemon {
                     self.manager.hides = Some((id, Instant::now() + STAYS));
                 }
                 Emitter::new(&mut self.out).frame(|em| em.destroy("popup", MENU))?;
+                // Whoever presses the button again while its menu is open presses what is around that.
+                let (x, y) = (number(props, "x"), number(props, "y"));
+                if let Some((id, since, at)) = self.manager.pressed.take()
+                    && let (Some(x), Some(y)) = (x, y)
+                    && since.elapsed() < DOUBLE
+                    && (x - at.x).hypot(y - at.y) <= NEAR
+                    && self.windows.contains_key(&id)
+                {
+                    self.emit("close", &id, &[])?;
+                }
             }
             ("activate", Some(name)) => {
                 let window = self.manager.menu.clone();

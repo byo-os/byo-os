@@ -42,6 +42,9 @@ const OBSERVED: [&str; 11] = [
 /// The app that knows what others are made of, and has a window about each
 const LICENSES: &str = "org.byo.Licenses";
 
+/// The app that has pages about how to use others
+const HELP: &str = "org.byo.Help";
+
 /// Until the focus is where it was before the menu was open
 const PAUSE: Duration = Duration::from_millis(80);
 
@@ -72,8 +75,8 @@ enum Does {
     Window(Vec<String>, String),
     /// Start an app, or do one of its actions.
     Launch(String, Option<String>),
-    /// The app that shows windows about others, and which it is about
-    About(String, String),
+    /// An app that shows something about another, and the address of that
+    Link(String, String),
 }
 
 type Object = ObjectState;
@@ -252,7 +255,8 @@ impl Menus {
                     self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
                     if kind.as_str() == "activate" {
                         let id = id.split_once(':').map_or(&*id, |(_, id)| id);
-                        self.activate(id, get(&props, "seat").unwrap_or_default(), now);
+                        let window = get(&props, "window").map(|w| val("window", w));
+                        self.activate(id, get(&props, "seat").unwrap_or_default(), window, now);
                     }
                 }
                 Command::Response { props, .. } => {
@@ -271,7 +275,8 @@ impl Menus {
         self.tree.apply(&objects, str::to_owned, |_, _| ());
     }
 
-    fn activate(&mut self, id: &str, seat: &str, now: Instant) {
+    /// `window` is the one that its menu is about, which the app may want to know.
+    fn activate(&mut self, id: &str, seat: &str, window: Option<Prop>, now: Instant) {
         let Some(does) = self.does.get(id).cloned() else {
             return;
         };
@@ -302,10 +307,11 @@ impl Menus {
                     .batch(|em| em.event("activate-action", seq, actions, &props));
             }
             Does::Item(item) => {
-                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                let mut props: Vec<Prop> = window.into_iter().collect();
+                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
                 let seq = self.seq();
                 self.out
-                    .batch(|em| em.event("activate", seq, &item, seat.as_slice()));
+                    .batch(|em| em.event("activate", seq, &item, &props));
             }
             Does::Characters(characters) => {
                 let seat = (!seat.is_empty()).then(|| val("seat", seat));
@@ -355,12 +361,11 @@ impl Menus {
                 self.out
                     .batch(|em| em.request("launch", seq, &app, props.as_slice()));
             }
-            Does::About(licenses, app_id) => {
-                let mut props = vec![val("url", format!("about:{app_id}"))];
+            Does::Link(app, url) => {
+                let mut props = vec![val("url", url)];
                 props.extend((!seat.is_empty()).then(|| val("seat", seat)));
                 let seq = self.seq();
-                self.out
-                    .batch(|em| em.request("launch", seq, &licenses, &props));
+                self.out.batch(|em| em.request("launch", seq, &app, &props));
             }
         }
     }
@@ -422,7 +427,13 @@ impl Menus {
         self.shown = new;
     }
 
-    /// Edit and Window for whoever is behind all windows, while none of them is active
+    /// One of our apps, if it is there
+    fn app(&self, app_id: &str) -> Option<&Object> {
+        let mut apps = self.tree.objects_of_type("application").into_iter();
+        apps.find(|a| text(a, "app-id") == app_id)
+    }
+
+    /// Edit, Window and Help for whoever is behind all windows, while none of them is active
     fn desktop(&self, does: &mut HashMap<String, Does>) -> Option<Vec<(&'static str, Vec<u8>)>> {
         let bar = byo_kit::bar::desktop(&self.tree)?;
         let spaces = self.tree.objects_of_type("space");
@@ -461,7 +472,16 @@ impl Menus {
             making.rest_of_window(page, &standard);
             making.windows(page, &windows, &spaces);
         });
-        Some(vec![("edit", edit.commands), ("window", window.commands)])
+        let mut menus = vec![("edit", edit.commands), ("window", window.commands)];
+        if let Some(app) = self.app(HELP) {
+            let mut help = Page::new(());
+            help.put_with("menu", "help", &props("help", "Help"), |page| {
+                let does = Does::Link(app.id.clone(), "help:welcome".to_owned());
+                making.help(page, &standard, "BYO/OS", does);
+            });
+            menus.push(("help", help.commands));
+        }
+        Some(menus)
     }
 
     fn menus(&self, does: &mut HashMap<String, Does>) -> Option<Vec<(&'static str, Vec<u8>)>> {
@@ -537,8 +557,7 @@ impl Menus {
         };
         let props = [val("standard", "app"), val("label", name)];
         // Those that weren't made for us have such a window themselves, if they want one.
-        let mut apps = self.tree.objects_of_type("application").into_iter();
-        let licenses = apps.find(|a| text(a, "app-id") == LICENSES);
+        let licenses = self.app(LICENSES);
         // What the launcher doesn't show isn't much of an app.
         let is_ours =
             |a: &&Object| is(a, "native") && !is(a, "hidden") && !text(a, "app-id").is_empty();
@@ -548,9 +567,11 @@ impl Menus {
             actions.any(|c| text(c, "name") == "about")
         };
         let about = app.filter(|a| is_ours(a) && !has_about(a));
+        let explained = app.filter(|a| is_ours(a) && text(a, "app-id") != HELP);
         menu("app", &props, &mut |page| {
             if let (Some(app), Some(licenses)) = (about, licenses) {
-                let does = Does::About(licenses.id.clone(), text(app, "app-id").to_owned());
+                let url = format!("about:{}", text(app, "app-id"));
+                let does = Does::Link(licenses.id.clone(), url);
                 let label = format!("About {name}");
                 making.item(page, "app-about", &label, &[], Some(does));
                 Making::line(page, "app-about-line");
@@ -689,6 +710,15 @@ impl Menus {
             making.rest_of_window(page, &standard);
             making.windows(page, &listed, &spaces);
         });
+        let explained = explained.filter(|_| standard.has_help());
+        if let (Some(app), Some(help)) = (explained, self.app(HELP)) {
+            let props = [val("standard", "help"), val("label", "Help")];
+            menu("help", &props, &mut |page| {
+                let url = format!("help:{}", text(app, "app-id"));
+                let does = Does::Link(help.id.clone(), url);
+                making.help(page, &standard, name, does);
+            });
+        }
         Some(menus)
     }
 }

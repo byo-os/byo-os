@@ -111,6 +111,12 @@ const WIDGETS: &[(&str, &str)] = &[
     ("scroll-sign-left", ""),
     ("scroll-sign-right", ""),
     ("scroll-sign-disabled", "opacity-50"),
+    // Only with `scroll-arrows=thumb`
+    ("scroll-track-horizontal", ""),
+    ("scroll-thumb-horizontal", ""),
+    ("scroll-knob", "rounded-control bg-control edge-raised"),
+    ("scroll-knob-pressed", ""),
+    ("scroll-anchor", "rounded-sm bg-control edge-raised"),
     (
         "scroll-sign",
         "w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted",
@@ -391,6 +397,10 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("menu-arrow-disabled", "opacity-50"),
     ("menu-separator", "h-px mx-item my-menu bg-line"),
+    // The title of a menu that stays on the screen, and what closes it
+    ("menu-title", "rounded-concentric-item"),
+    ("menu-title-label", "text-fg"),
+    ("menu-title-close", "rounded"),
     (
         "field",
         "rounded-control border bg-field border-line inside-fg-normal",
@@ -441,6 +451,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("menu-bar-item", "rounded"),
     ("menu-bar-item-active", "bg-control"),
     ("menu-bar-label", "text-fg"),
+    // The two parts of the panel if it is only in the corner, on top of `menu-bar`
+    ("panel-corner", ""),
     (
         "card",
         "rounded-xl shadow-lg bg-raised border border-line inside-fg-normal",
@@ -462,6 +474,13 @@ const WIDGETS: &[(&str, &str)] = &[
     ("taskbar-button-pressed", "bg-control"),
     ("taskbar-button-attention", "bg-warning/25"),
     ("start-button", "rounded-lg inside-fg-normal"),
+    // Minimized windows as icons on the desktop
+    ("desktop-icon", "rounded-lg"),
+    ("desktop-icon-selected", "bg-black/30"),
+    ("desktop-icon-label", "rounded"),
+    ("desktop-icon-label-selected", "bg-accent"),
+    ("desktop-icon-text", "text-xs text-white text-shadow"),
+    ("desktop-icon-text-selected", "text-on-accent"),
     ("start-button-pressed", "bg-control"),
     (
         "launcher",
@@ -569,6 +588,26 @@ const WINDOWS: &[(&str, &str)] = &[
     ("window-sign-inactive", "bg-fg-muted"),
     ("window-button-hover", ""),
     ("window-button-inactive", ""),
+    // The one at the other end of the title bar, and what is in it if it opens the menu
+    ("window-button-menu", ""),
+    ("window-menu-sign", "w-[11px] h-[3px] bg-fg"),
+    ("window-menu-sign-inactive", "bg-fg-muted"),
+    ("window-sign-on", ""),
+    ("window-frame-mark", "bg-fg/30"),
+    ("window-frame-mark-level", ""),
+    ("window-button-close", ""),
+    ("window-button-close-inactive", ""),
+    ("window-button-close-hover", ""),
+    ("window-button-close-pressed", ""),
+    // Behind a window that fills the screen, where it has no frame
+    ("window-frame-filled", "hidden"),
+    ("titlebar-title", ""),
+    ("titlebar-title-active", ""),
+    // What the title is in if that is higher than the title bar
+    ("titlebar-bubble", "px-3 bg-titlebar-inactive"),
+    ("titlebar-bubble-active", "bg-titlebar"),
+    // The menus of an app in its windows, below the title bar
+    ("window-menu-bar", "bg-surface"),
     ("window-frame-active", ""),
     ("window-frame-box", ""),
     ("titlebar-lines", ""),

@@ -30,7 +30,9 @@ impl ControlKind {
             Self::Slider => &[
                 "root", "track", "line", "fill", "knob", "header", "label", "value",
             ],
-            Self::Scrollbar => &["root", "track", "thumb", "less", "more"],
+            Self::Scrollbar => &[
+                "root", "track", "thumb", "less", "more", "knob", "start", "end",
+            ],
             Self::ScrollView => &["root", "viewport", "scrollbar-y", "scrollbar-x"],
         }
     }

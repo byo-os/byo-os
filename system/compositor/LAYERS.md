@@ -32,6 +32,7 @@ has one is drawn like a nested layer.
 | `backdrop-saturate` | `backdrop-saturate-150` | 1 leaves colors as they are |
 | `refraction` | `refraction-[30]` | how far the edge bends what is behind, in px |
 | `bevel` | `bevel-[24]` | how wide that edge is, in px (16) |
+| `glass`, `glass-tint`, `glass-lines`, `glass-shadow` | `glass`, `glass-60`, `glass-tint-titlebar/45`, `glass-lines-50`, `glass-shadow-[18px]` | a pane of [glass](#glass) |
 | `emerge` | `emerge-0` | how much of it has come out of a slot at its top, bent like paper: 0 to 1 |
 | `emerge-flat` | | with `true`, it isn't bent on the way, and keeps its width |
 | `clip-corners` | | with `true`, what is in it is cut off where its round corners are. `overflow-clip` alone only cuts off a rectangle |
@@ -42,6 +43,32 @@ All but `emerge-flat` and the last three can have transitions, such as `backdrop
 behind gets out of focus. That looks better than something blurred that fades in with `opacity`. "Behind" is what the same drawing has so far. In a view
 with `opacity`, that is only what is in the view, as in CSS. In the window, it
 includes planes.
+
+### Glass
+
+`glass` makes a view a flat pane, such as the frame of a window in a theme, usually with a `backdrop-blur`:
+
+```
++view frame class="rounded-window backdrop-blur-[14px] glass glass-tint-titlebar/45 glass-shadow-[18px]"
+```
+
+- `glass-tint` is its color, and how much of it one sees. What is behind stays visible below 100 %.
+- Soft, bright streaks go across it. They belong to the screen, not to the pane, so they stay where they are while a window
+  moves. `glass-60` makes them weaker.
+- At its edge are a dark line and a bright one inside of that, as strong as `glass-lines` says.
+- `glass-shadow` is a shadow as far as that around it, a bit further below. It is only outside of the pane, so the glass isn't darker. A
+  `box-shadow` would be.
+
+It is made to cost little, as every window can have one:
+
+- All of it is one draw of the stand-in. A pane without anything in it, which a frame is, has no camera and no texture of its own.
+- What is behind is blurred in three passes with fewer pixels each: averages first, and the blur then has few samples to
+  take. For a blur of 14 px, that is a fraction of what other blurs need, and only panes have it, as one could see the difference in lenses. The test
+  `glass_costs_little` in `backdrop.rs` counts passes, pixels and samples.
+- Panes that don't cover each other share one stop, and the texture, if that is smaller.
+- Nothing is blurred again in frames where nothing has changed, as they aren't drawn at all. If anything moves, all panes are drawn again.
+
+A view in a drawing of its own, such as a window that is just opening, has nothing behind it: there, one sees the tint and the lines only.
 
 ### Coming and going
 
@@ -115,7 +142,7 @@ pixels: that takes `?screenshot`.
   before glass, blurs what is there into a texture, and goes on.
 - Pieces of glass share such a stop, unless one covers something that was drawn
   after it. These levels come from paint order and overlap. There are at most 3
-  per drawing; glass beyond that sees what the last stop has.
+  per drawing, or 8 if there are panes of [glass](#glass) in it; glass beyond that sees what the last stop has.
 - Glass that shares a stop and has the same blur also shares the texture, if one for
   all of it isn't larger than one for each would be (`share_captures`). That is so for
   the buttons of a toolbar, but not for windows that are far apart.

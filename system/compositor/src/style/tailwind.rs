@@ -20,6 +20,9 @@ use crate::transition::config::{
     tw_transition_transform,
 };
 
+/// What [`applicable`] has after the classes of a skin with an image. The name of the skin follows.
+const SKIN_IMAGE: &str = "skin-image-";
+
 /// Do something for the classes that count with the current appearance, without what they depend on:
 /// with `dark:bg-black`, there is `bg-black` only in the dark, and `md:flex` needs enough space. For
 /// one like `skin-button`, there are those that it stands for.
@@ -39,6 +42,10 @@ pub fn applicable(class_str: &str, widths: Widths, mut apply: impl FnMut(&str)) 
             if let Some(class) = class.filter(|c| !c.starts_with("skin-")) {
                 apply(class);
             }
+        }
+        // Nobody else can write this, as it would be a skin of that name.
+        if theme.image(name).is_some() {
+            apply(&format!("{SKIN_IMAGE}{name}"));
         }
     }
 }
@@ -483,6 +490,10 @@ fn ensure_rect(opt: &mut Option<ByoRect>) -> &mut UiRect {
 fn apply_class(props: &mut ViewProps, class: &str) {
     let ink = props.ink;
     if super::safe::apply_class(props, class) {
+        return;
+    }
+    if let Some(name) = class.strip_prefix(SKIN_IMAGE) {
+        super::images::replace_background(props, name);
         return;
     }
     // ── Exact matches ─────────────────────────────────────────────────
@@ -1093,6 +1104,28 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         props.ripple = percent.map(|p| p / 100.0).or(props.ripple);
         return;
     }
+    if let Some(rest) = class.strip_prefix("glass-tint-") {
+        let color = parse_color_class(rest, ink).map(ByoColor);
+        props.glass_tint = color.or(props.glass_tint.take());
+        return;
+    }
+    if let Some(rest) = class.strip_prefix("glass-shadow-") {
+        props.glass_shadow = arbitrary_or(rest, |v| v.parse().ok()).or(props.glass_shadow);
+        return;
+    }
+    if let Some(rest) = class.strip_prefix("glass") {
+        let percent = |v: &str| v.parse::<f32>().ok().filter(|p| p.is_finite());
+        if let Some(lines) = rest.strip_prefix("-lines-") {
+            props.glass_lines = percent(lines).map(|p| p / 100.0).or(props.glass_lines);
+            return;
+        }
+        let strength = match rest {
+            "" => Some(100.0),
+            _ => rest.strip_prefix('-').and_then(percent),
+        };
+        props.glass = strength.map(|p| p / 100.0).or(props.glass);
+        return;
+    }
     if let Some(rest) = class.strip_prefix("emerge-") {
         let percent = rest.parse::<f32>().ok().filter(|p| p.is_finite());
         props.emerge = percent.map(|p| p / 100.0).or(props.emerge);
@@ -1258,6 +1291,10 @@ fn apply_class(props: &mut ViewProps, class: &str) {
     }
 
     // Background color: bg-{value}
+    if class == "bg-below-bar" {
+        props.is_below_bar = true;
+        return;
+    }
     if let Some(rest) = class.strip_prefix("bg-") {
         if props.tw_gradient.shape(rest) {
             props.background_gradient = None;
@@ -2593,6 +2630,19 @@ mod tests {
         assert_eq!(props_from("backdrop-blur").backdrop_blur, Some(8.0));
         assert_eq!(props_from("backdrop-blur-[3.5]").backdrop_blur, Some(3.5));
         assert_eq!(props_from("backdrop-blur-huge").backdrop_blur, None);
+    }
+
+    #[test]
+    fn panes_of_glass() {
+        let p = props_from("glass glass-tint-red-500/40 glass-shadow-[18px] glass-lines-50");
+        assert_eq!((p.glass, p.glass_shadow), (Some(1.0), Some(18.0)));
+        assert_eq!(p.glass_lines, Some(0.5));
+        let tint = p.glass_tint.unwrap().0;
+        assert!((tint.alpha() - 0.4).abs() < 0.01);
+        let p = props_from("glass-60 glass-what glass-tint-what");
+        assert_eq!(p.glass, Some(0.6));
+        assert!(p.glass_tint.is_none());
+        assert_eq!(props_from("glass glass-0").glass, Some(0.0));
     }
 
     #[test]

@@ -7,7 +7,8 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::Daemon;
-use crate::controls::{Buttons, Use};
+use crate::controls::{BarShape, Buttons, Use};
+use crate::menubar::{MENUS, MENUS_BUTTON};
 use crate::signs::Signs;
 use crate::window::{Mode, Window, length};
 
@@ -72,8 +73,10 @@ struct Paddings {
 impl Window {
     fn paddings(&self) -> Paddings {
         let look = self.look;
-        let is_narrow = self.size.w < NARROW;
+        // There is nothing but the title between the buttons of a tab.
+        let is_narrow = self.size.w < NARROW || look.shape == BarShape::Tab;
         if look.signs == Signs::Dots
+            && !self.has_menus_button()
             && look.buttons != Buttons::Split
             && !look.title_left
             && self.remote.is_none()
@@ -127,6 +130,10 @@ impl Window {
             false => "justify-center",
         };
         let paddings = self.paddings().class;
+        if self.has_tab() {
+            let place = self.tab_place();
+            return format!("{place} flex-row items-center justify-start {paddings} {look}");
+        }
         let below = match 2.0 * self.moved().1 {
             0.0 => String::new(),
             below => format!(" pb-[{below}px]"),
@@ -141,9 +148,24 @@ impl Window {
         }
     }
 
+    /// What is around the title, which some themes have something bright behind
+    fn title_box_class(&self) -> String {
+        let look = match self.looks_active() {
+            true => "skin-titlebar-title skin-titlebar-title-active",
+            false => "skin-titlebar-title",
+        };
+        // The title of a file has a menu. Everything else is for the title bar.
+        let events = if self.path.is_empty() {
+            " pointer-events-none"
+        } else {
+            ""
+        };
+        format!("min-w-0 overflow-hidden{events} {look}")
+    }
+
     /// The lines at both sides of the title, which only some themes have
     fn stripes(&self) -> Vec<(&'static str, Prop)> {
-        if self.look.signs != Signs::Boxes {
+        if self.look.signs != Signs::Boxes || self.look.shape == BarShape::Tab {
             return Vec::new();
         }
         let look = match self.looks_active() {
@@ -181,6 +203,43 @@ impl Window {
         Some(props)
     }
 
+    /// What the title is in, together with its icon, if that is higher than the title bar. It ends where that does.
+    fn bubble(&self) -> Option<Prop> {
+        if self.look.shape != BarShape::Bubble {
+            return None;
+        }
+        // There is nothing above a window that fills the screen.
+        let raise = match self.mode {
+            Mode::Floating => self.look.raise(),
+            _ => 0.0,
+        };
+        let look = match self.looks_active() {
+            true => "skin-titlebar-bubble skin-titlebar-bubble-active",
+            false => "skin-titlebar-bubble",
+        };
+        let class = format!(
+            "relative flex-row items-center self-end min-w-0 h-[{}px] mt-[-{raise}px] {look}",
+            self.title_bar() + raise
+        );
+        Some(Prop::val("class", class))
+    }
+
+    fn bar_events(&self) -> &'static str {
+        match self.look.shape {
+            // One can move it, and has to know how wide it is for that.
+            BarShape::Tab => "pointerdown,dblclick,pointermove,pointerup,resize",
+            _ => "pointerdown,dblclick",
+        }
+    }
+
+    /// The height of what the title is in
+    fn drawn_bar(&self) -> f64 {
+        match self.has_tab() {
+            true => self.tab_height(),
+            false => self.title_bar(),
+        }
+    }
+
     /// How high the lines next to the title are. That is even, so that they end with the same color.
     fn stripes_height(&self) -> f64 {
         2.0 * (self.look.bar() * 0.32).floor()
@@ -190,15 +249,11 @@ impl Window {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let bar = [
             Prop::val("class", self.bar_class()),
-            length("height", self.bar()),
+            length("height", self.drawn_bar()),
             Prop::val("surface", "chrome"),
-            Prop::val("events", "pointerdown,dblclick"),
+            Prop::val("events", self.bar_events()),
         ];
         em.upsert_with("view", &part("bar"), &bar, |em| {
-            let (title, class) = (self.shown_title(), self.title_class());
-            let title_id = part("title");
-            // It isn't below the buttons if there is little space.
-            let clip = part("clip");
             let (before, after): (Vec<_>, Vec<_>) = self
                 .stripes()
                 .into_iter()
@@ -206,41 +261,12 @@ impl Window {
             for (name, class) in before {
                 em.upsert("view", &part(name), &[class])?;
             }
-            if let Some(icon) = self.app_icon() {
-                em.upsert("view", &part("appicon"), &icon)?;
+            match self.bubble() {
+                Some(class) => em.upsert_with("view", &part("bubble"), &[class], |em| {
+                    self.expand_title(em)
+                })?,
+                None => self.expand_title(em)?,
             }
-            if !self.path.is_empty() {
-                let props = [
-                    Prop::val("class", "shrink-0 mr-1.5"),
-                    Prop::val("events", "pointerdown,pointermove,pointerup"),
-                    Prop::flag("draggable"),
-                ];
-                em.upsert_with("view", &part("proxy"), &props, |em| {
-                    let icon = [
-                        Prop::val("path", self.path.clone()),
-                        Prop::val("size", (self.bar() - 2.0).min(18.0).to_string()),
-                        Prop::val("class", "pointer-events-none"),
-                    ];
-                    em.upsert("file-icon", &part("file"), &icon)
-                })?;
-            }
-            // The title of a file has a menu. Everything else is for the title bar.
-            let around = match self.path.is_empty() {
-                true => vec![Prop::val(
-                    "class",
-                    "min-w-0 overflow-hidden pointer-events-none",
-                )],
-                false => vec![
-                    Prop::val("class", "min-w-0 overflow-hidden"),
-                    Prop::val("events", "pointerdown"),
-                ],
-            };
-            em.upsert_with(
-                "view",
-                &clip,
-                &around,
-                |em| byo_write!(em, +text {title_id} content={title} class={class}),
-            )?;
             for (name, class) in after {
                 em.upsert("view", &part(name), &[class])?;
             }
@@ -248,13 +274,60 @@ impl Window {
         })
     }
 
+    /// The title, and what is before it
+    fn expand_title<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let (title, class) = (self.shown_title(), self.title_class());
+        let title_id = part("title");
+        // It isn't below the buttons if there is little space.
+        let clip = part("clip");
+        if let Some(icon) = self.app_icon() {
+            em.upsert("view", &part("appicon"), &icon)?;
+        }
+        if !self.path.is_empty() {
+            let props = [
+                Prop::val("class", "shrink-0 mr-1.5"),
+                Prop::val("events", "pointerdown,pointermove,pointerup"),
+                Prop::flag("draggable"),
+            ];
+            em.upsert_with("view", &part("proxy"), &props, |em| {
+                let icon = [
+                    Prop::val("path", self.path.clone()),
+                    Prop::val("size", (self.title_bar() - 2.0).min(18.0).to_string()),
+                    Prop::val("class", "pointer-events-none"),
+                ];
+                em.upsert("file-icon", &part("file"), &icon)
+            })?;
+        }
+        let mut around = vec![Prop::val("class", self.title_box_class())];
+        if !self.path.is_empty() {
+            around.push(Prop::val("events", "pointerdown"));
+        }
+        em.upsert_with(
+            "view",
+            &clip,
+            &around,
+            |em| byo_write!(em, +text {title_id} content={title} class={class}),
+        )
+    }
+
     /// Draw a title bar that is there as it is now, without its buttons.
     pub fn draw_bar<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let class = [Prop::val("class", self.bar_class())];
         em.patch("view", &part("bar"), &class)?;
+        if self.has_tab() {
+            // There is no frame below it if the window fills the screen.
+            let height = [length("height", self.drawn_bar())];
+            em.patch("view", &part("bar"), &height)?;
+        }
+        if let Some(class) = self.bubble() {
+            em.patch("view", &part("bubble"), &[class])?;
+        }
         let class = [Prop::val("class", self.title_class())];
         em.patch("text", &part("title"), &class)?;
+        let class = [Prop::val("class", self.title_box_class())];
+        em.patch("view", &part("clip"), &class)?;
         for (name, class) in self.stripes() {
             em.patch("view", &part(name), &[class])?;
         }
@@ -311,13 +384,18 @@ impl Window {
         let mut parts: Vec<_> = match self.controls_in() {
             Some("bar") => vec!["bar"],
             Some("fullbar") => vec!["fullbar"],
-            Some(_) => self.groups().iter().map(|group| group.name).collect(),
+            Some(_) => (self.groups().iter().map(|group| group.name))
+                .chain(self.has_menus_button().then_some(MENUS_BUTTON))
+                .collect(),
             None => Vec::new(),
         };
+        parts.extend(self.back_name());
+        parts.extend(self.has_shown_row().then_some(MENUS));
         if self.is_wrapped() {
             // Sheets have none.
             parts.extend(self.grips().iter().map(|(name, _)| *name));
         }
+        parts.extend(self.marks().iter().map(|(name, _)| *name));
         parts
     }
 
@@ -341,12 +419,15 @@ impl Window {
             let bar = self.bar();
             let height = [length("height", self.drawn().h + bar)];
             em.patch_with("view", &part("root"), &height, |em| {
+                self.draw_back(em)?;
                 if bar > 0.0 {
                     self.expand_bar(em)?;
                 }
+                self.draw_menus_row(em)?;
                 // Mentioned here, so that the title bar goes before it
                 let below = if self.has_mask() { "mask" } else { "content" };
                 em.patch("view", &part(below), &[length("top", bar)])?;
+                self.draw_marks(em)?;
                 for (name, props) in self.grips().iter().filter(|_| self.is_wrapped()) {
                     em.upsert("view", &part(name), props)?;
                 }

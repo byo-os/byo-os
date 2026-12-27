@@ -32,6 +32,8 @@ backdrop = "#63639c"
 surface = "#dddddd"
 raised = "#e6e6e6"
 field = "#ffffff"
+tooltip = "#ffffcc"
+on-tooltip = "#000000"
 titlebar = "#cccccc"
 titlebar-end = "#cccccc"
 titlebar-inactive = "#dddddd"
@@ -134,6 +136,23 @@ peach = { name = "Peach", accent = "#c0683a", accent-light = "#f0a070", accent-p
 cherry = { name = "Cherry", accent = "#c04a5a", accent-light = "#f08894", accent-pressed = "#86202e", selected = "#fbccd2", hover = "#e6d0d3" }
 heather = { name = "Heather", accent = "#a8589c", accent-light = "#dc94d0", accent-pressed = "#702a66", selected = "#f4d0ee", hover = "#e2d2df" }
 pebble = { name = "Pebble", accent = "#70788a", accent-light = "#a4acbe", accent-pressed = "#444b5a", selected = "#d4d9e4", hover = "#d0d3d9" }
+bronze = { name = "Bronze", accent = "#8c6a42", accent-light = "#c8a274", accent-pressed = "#5c4224", selected = "#ecd8bc", hover = "#e0d6ca" }
+crimson = { name = "Crimson", accent = "#a82840", accent-light = "#e0647a", accent-pressed = "#701424", selected = "#f8c4cc", hover = "#e4ccd0" }
+emerald = { name = "Emerald", accent = "#1e8a5e", accent-light = "#5cc89a", accent-pressed = "#0c5a3a", selected = "#b8ecd4", hover = "#c6dcd2" }
+nutmeg = { name = "Nutmeg", accent = "#a05a3c", accent-light = "#d8947a", accent-pressed = "#6c3620", selected = "#f0cebe", hover = "#e2d2ca" }
+olive = { name = "Olive", accent = "#72782e", accent-light = "#b0b664", accent-pressed = "#4a4e16", selected = "#e4e8b4", hover = "#d8dac6" }
+plum = { name = "Plum", accent = "#7c4a8c", accent-light = "#b684c6", accent-pressed = "#52285e", selected = "#e6caee", hover = "#dcd0e0" }
+sapphire = { name = "Sapphire", accent = "#3458b0", accent-light = "#7494e4", accent-pressed = "#1a3478", selected = "#c0d0f8", hover = "#ccd2e4" }
+teal = { name = "Teal", accent = "#1f8288", accent-light = "#5cbec4", accent-pressed = "#0c545a", selected = "#b8e6ea", hover = "#c6dadc" }
+
+# The originals only had this gray, so the others are ours. The grays in the skins below follow the face.
+[colors]
+standard = { name = "Standard" }
+linen = { name = "Linen", face = "#e4dccc", window = "#fffdf8", desktop = "#8c7a5c", tooltip = "#fff4cc" }
+mist = { name = "Mist", face = "#d0dae4", window = "#fafcff", desktop = "#48688c" }
+sage = { name = "Sage", face = "#d2dcce", window = "#fbfdfa", desktop = "#58785c" }
+blush = { name = "Blush", face = "#e6d6d8", window = "#fffbfb", desktop = "#8c5a68" }
+dusk = { name = "Dusk", face = "#b4b0c0", window = "#f4f2f8", desktop = "#3c3854" }
 
 [skins]
 # Buttons
@@ -332,7 +351,7 @@ group-box = "edge-[#888888_#ffffff,#ffffff_#888888]"
 status-bar = "bg-surface border-t border-line edge-[#ffffff_#dddddd]"
 status-field = "bg-transparent"
 separator = "bg-[#888888]"
-tooltip = "bg-[#ffffcc] border border-black"
+tooltip = "bg-tooltip border border-on-tooltip inside-fg-on-tooltip"
 alert = "bg-surface"
 sheet = "bg-surface border border-black"
 

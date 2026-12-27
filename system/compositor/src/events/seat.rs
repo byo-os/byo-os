@@ -113,6 +113,17 @@ struct Focus {
     imes: Vec<String>,
 }
 
+#[derive(Debug)]
+struct Alone {
+    code: String,
+    since: Instant,
+    /// The same one was pressed right before.
+    is_second: bool,
+}
+
+/// How much later a modifier can be pressed again to count as pressed twice
+const TWICE: Duration = Duration::from_millis(500);
+
 #[derive(Debug, Default)]
 struct Seat {
     /// Keys go to the last.
@@ -124,6 +135,10 @@ struct Seat {
     taken: HashSet<(String, String)>,
     /// A modifier that is a shortcut by itself, if nothing else happens until it is released.
     tapped: Option<(String, Entity)>,
+    /// A modifier that is down, as long as nothing else was pressed with it.
+    alone: Option<Alone>,
+    /// One that was pressed and released like that, and when it was pressed.
+    last_tap: Option<(String, Instant)>,
     /// Shortcuts that want to know when their modifiers are released.
     held: Vec<Entity>,
 }
@@ -760,7 +775,9 @@ impl Run<'_> {
                 let id = focusable.and_then(|e| self.id(e)).map(str::to_owned);
                 let seat = self.seat_of_device(&self.seats.own(POINTER));
                 if let Some(seat) = &seat {
-                    self.state(seat).tapped = None;
+                    let state = self.state(seat);
+                    state.tapped = None;
+                    (state.alone, state.last_tap) = (None, None);
                 }
                 if let (Some(id), Some(seat)) = (id, seat) {
                     self.state(&seat).queue.push_back(Queued::Focus(id));
@@ -988,6 +1005,11 @@ impl Run<'_> {
     fn shortcut(&mut self, seat: &str, key: &KeyInput) -> bool {
         let held = (key.keyboard.clone(), key.code.clone());
         let is_modifier = shortcut::is_modifier(&key.key);
+        if self.is_twice(seat, key, is_modifier)
+            && let Some(found) = shortcut::find_twice(self.world, &key.key)
+        {
+            self.activate(seat, found);
+        }
         if !key.down {
             let state = self.state(seat);
             if let Some((_, found)) = state.tapped.take_if(|(code, _)| *code == key.code) {
@@ -1033,6 +1055,41 @@ impl Run<'_> {
         }
         self.state(seat).taken.insert(held);
         true
+    }
+
+    /// Whether a modifier was just released for the second time in a row, with nothing else in between.
+    fn is_twice(&mut self, seat: &str, key: &KeyInput, is_modifier: bool) -> bool {
+        if key.repeat {
+            return false;
+        }
+        let state = self.state(seat);
+        let last = state.last_tap.take();
+        let alone = state.alone.take();
+        if !is_modifier {
+            return false;
+        }
+        if key.down {
+            let m = key.modifiers;
+            // One of them is the key itself.
+            let held = [m.shift, m.ctrl, m.alt, m.meta].into_iter().filter(|h| *h);
+            if alone.is_none() && held.count() < 2 {
+                let is_second =
+                    last.is_some_and(|(k, since)| k == key.key && since.elapsed() < TWICE);
+                state.alone = Some(Alone {
+                    code: key.code.clone(),
+                    since: Instant::now(),
+                    is_second,
+                });
+            }
+            return false;
+        }
+        let Some(alone) = alone.filter(|a| a.code == key.code) else {
+            return false;
+        };
+        if !alone.is_second {
+            state.last_tap = Some((key.key.clone(), alone.since));
+        }
+        alone.is_second
     }
 
     fn activate(&self, seat: &str, shortcut: Entity) {

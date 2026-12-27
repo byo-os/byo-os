@@ -8,6 +8,16 @@ settings.
 |---|---|
 | [`redmond-classic.toml`](redmond-classic.toml) | “Redmond Classic”: gray and square, with two lines around everything that can be pressed |
 | [`cupertino-classic.toml`](cupertino-classic.toml) | “Cupertino Classic”: light gray, with fine lines and small round corners |
+| [`redmond-glass.toml`](redmond-glass.toml) | “Redmond Glass”: windows and the taskbar are panes of [glass](../../system/compositor/LAYERS.md#glass), and buttons shine |
+| [`redmond-blue.toml`](redmond-blue.toml) | “Redmond Blue”: blue title bars, and a green button for all apps. It can have [images](#images) |
+| [`redmond-vintage.toml`](redmond-vintage.toml) | “Redmond Vintage”: white windows with a thick frame, gray buttons, and icons on the desktop for minimized windows |
+| [`cupertino-vintage.toml`](cupertino-vintage.toml) | “Cupertino Vintage”: black lines on white, and six stripes in the title bar |
+| [`mountain-view-classic.toml`](mountain-view-classic.toml) | “Mountain View Classic”: oblong buttons, a single one in the title bar, and scroll bars with both arrows on the thumb |
+| [`workstation-classic.toml`](workstation-classic.toml) | “Workstation Classic”: everything is a block with a light and a dark side, also the frames of windows |
+
+| [`redwood-classic.toml`](redwood-classic.toml) | “Redwood Classic”: black and gray, with the menus of an app in a panel at the top left, scroll bars at the left, and the dock at the right |
+| [`menlo-classic.toml`](menlo-classic.toml) | “Menlo Classic”: windows have a yellow tab instead of a title bar |
+| [`ceramic.toml`](ceramic.toml) | “Ceramic”: everything looks glazed, and titles are in a bubble that sticks out of the window |
 
 They are in the manner of desktops of that time, but all is drawn by us. There are no pictures, fonts or names of the originals
 in them. What we looked at for colors, lines and sizes, in this order:
@@ -17,8 +27,18 @@ in them. What we looked at for colors, lines and sizes, in this order:
 - Microsoft's guide, about the [design of visual elements](https://learn.microsoft.com/en-us/previous-versions/ms997615(v=msdn.10))
 - Apple's [Mac OS 8 Human Interface Guidelines](https://dev.os9.ca/techpubs/mac/HIGOS8Guide/thig-2.html), for sizes and distances
 - [98.css](https://github.com/jdan/98.css) and [platinum.css](https://github.com/mat-sz/platinum.css), to compare
+- for “Redwood Classic” and “Menlo Classic”, pictures of OPENSTEP 4.2 and BeOS R5 at GUIdebook, pixel by pixel
+- for “Ceramic”, the [guide to KDE 3.1](https://kde.org/info/1-2-3/3.1/feature_guide_5.html), which only shows controls. How large its title bars
+  are isn’t measured
+- for “Redmond Glass” and “Redmond Blue”, screenshots in Wikipedia's articles about Windows 7 and XP, and
+  [7.css](https://github.com/khang-nd/7.css) and [XP.css](https://github.com/botoxparty/XP.css)
+- for “Redmond Vintage”, pictures of [Windows 3.1](https://guidebookgallery.org/screenshots/win31), and a
+  [list of its color schemes](https://techshelps.github.io/MSDN/KB/Source/winnt/q102976.htm)
+- for “Cupertino Vintage”, those of [Mac OS 7.0](https://guidebookgallery.org/screenshots/macos70)
+- for “Mountain View Classic” and “Workstation Classic”, those of [OpenWindows](https://guidebookgallery.org/screenshots/openwindows) and of
+  [CDE](https://guidebookgallery.org/screenshots/solaris26), and a [desktop](https://toastytech.com/guis/sol2.html) at Toastytech
 
-Neither has switches, so those buttons are our own. The pictures of Mac OS 9 have no button that is held down, so its colors are those
+Most have no switches, so those buttons are our own. The pictures of Mac OS 9 have no button that is held down, so its colors are those
 of other pressed things there.
 
 ## Having another one
@@ -68,21 +88,33 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | Key | Values |
 |---|---|
 | `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
-| `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left |
+| `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left. With `menu`, the one at the left opens the menu of the window, and closes it if it is pressed twice, and `menu-only` has no others. `split-minimize` has one that minimizes at the left and one that closes at the right, `split-zoom` one that closes at the left and one that makes the window as large as it can be at the right. A double click on the title does what has no button |
+| `titlebar-shape` | `bar`, `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` |
+| `titlebar-raise` | how far a `bubble` sticks out of the title bar, up to 10 pixels. What `window-frame-top` has of that is on the frame |
+| `menu-bar` | where the menus of apps are: `global` (in the panel), `window` (in each window), or `vertical`, a panel at the top left whose submenus can be torn off. See [there](../../services/DESKTOP.md) |
+| `menu-bar-style` | `titles`, or `button`: all menus are behind one button |
+| `menu-bar-height` | 18 to 40 pixels, for the menus in windows |
+| `panel-look` | `bar`, or `corner`: only as wide as what is in it, at the top right |
 | `window-title` | `center` or `left` |
-| `window-signs` | what the buttons are: `dots`, `squares` or `boxes`. With `boxes`, one can also move windows by their frame, and resize them at its corners |
+| `window-signs` | what the buttons are: `dots`, `squares`, `boxes`, or `arrows` and `blocks`, which can be as high as the title bar and touch its ends. With `boxes`, one can also move windows by their frame, and resize them at its corners |
 | `sheet-look` | what a dialog about one window is: a `sheet` below its toolbar, a `window` with a title bar in front of it, or a `box` in the middle of the screen that can't be moved, see [there](../../services/windows/WINDOWS.md#in-themes-without-sheets) |
-| `dock-look` | what the [dock](../../apps/launcher/TASKBAR.md) is, if someone has left that to the theme: `dock` or `taskbar` |
+| `dock-look` | what the [dock](../../apps/launcher/TASKBAR.md) is, if someone has left that to the theme: `dock`, `taskbar`, or `icons` for minimized windows as icons on the desktop |
+| `dock-side` | `bottom`, `left` or `right`, if someone has left that to the theme |
 | `taskbar-height` | 28 to 48 pixels, usually 40 |
+| `start-look` | the button for all apps in the taskbar: `label`, with a name, or `round`, only the icon in a circle |
 | `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
-| `window-button-width`, `window-button-height` | 11 to 24 pixels, for `squares` (20 by 18) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
-| `window-frame-width` | 2 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
-| `window-frame-top` | how much of that is above the title bar, if that is something else |
+| `window-close-width` | 11 to 64 pixels, if the button that closes isn't as wide as the others |
+| `window-button-width`, `window-button-height` | 11 to 48 pixels wide and 11 to 24 high, for `squares` (20 by 18) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
+| `window-frame-width` | 1 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
+| `window-frame-top` | how much of that is above the title bar, if that is something else. With a `tab`, that is below it, and `titlebar-height` is both together |
+| `window-frame-bottom` | 1 to 12 pixels, if it is wider or narrower below the window |
+| `window-frame-corners` | what shows where the frame can be resized to both sides: `plain`, `notches` (lines across it) or `arms` (two bars at each corner), with the skin `window-frame-mark` |
 | `window-animation` | how windows open and close: `zoom` (they fade, and get a little larger), `fade` or `none` |
 | `window-zoom` | what the zoom button does: `fit` the window to its content, or `fill` the screen |
 | `scroll-bars` | `overlay`, or `always`, with their own space while there is something to scroll |
+| `scroll-bar-side` | `right` or `left`, for those that are always visible |
 | `overscroll` | `on`: one can scroll a bit further than the ends, and it comes back. With `off`, it stops there |
-| `scroll-arrows` | buttons at their ends: `ends` (or `true`) for one at each, or `together` for both at the bottom or right. With `ends`, dragging the thumb far away from the bar takes it back |
+| `scroll-arrows` | buttons at their ends: `ends` (or `true`) for one at each, `together` for both at the bottom or right, or `thumb` for both on a thumb that is always equally long (`scroll-knob`). A line behind that shows how much there is, and small buttons at the ends go there. With `ends`, dragging the thumb far away from the bar takes it back |
 | `pixel-fonts` | when text has the `pixel-font`: `auto`, `always` (also on sharp displays, with larger pixels) or `never` |
 | `menu-look` | `glass` or `plain` |
 | `group-look` | `card`, or `etched`: settings are closer together, in a box with the title in its line |
@@ -103,6 +135,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `titlebar-end`, `titlebar-inactive-end` | if a title bar goes from one color to another |
 | `on-titlebar`, `on-titlebar-inactive` | the title |
 | `accent-light` | a lighter accent color, for the light in a switch and so on |
+| `on-field`, `tooltip`, `on-tooltip` | text in fields and lists, unless it is `fg`, and what tooltips look like |
 | `edge-light`, `edge-lighter`, `edge-dark`, `edge-darker` | of hard edges, from the brightest to the darkest |
 | `control-radius`, `check-radius`, `item-radius`, `menu-radius`, `card-radius`, `window-radius` | corners |
 | `control-size`, `control-sm-size`, `control-lg-size`, `control-xl-size`, `check-size`, `item-size`, `track-size` | heights |
@@ -143,6 +176,47 @@ So that skins follow it, use names such as `bg-accent`, `accent-light` and `acce
 
 Without this table, but with an `accent` in the palette, there is only that one.
 
+### `[colors]`
+
+Combinations of colors, which people choose as “Color scheme” in the settings. If there is this table, they can also make their own there.
+Each has a name and a few colors. Everything else follows from them:
+
+```toml
+[colors]
+standard = { name = "Standard" }
+sand = { name = "Sand", face = "#d5ccbb", window = "#ffffff", title = "#008080", title-end = "#a0c8c8", selection = "#008080", desktop = "#a28d68" }
+night = { name = "Night", face = "#000000", window = "#000000", title = "#800080", selection = "#800080", desktop = "#000000", edge-dark = "#808080" }
+```
+
+| Key | | In the palette |
+|---|---|---|
+| `face` | buttons, windows, toolbars and menus | `surface`, and all that depends on it |
+| `text` | text on that | `fg`, `fg-muted`, `fg-faint` |
+| `window` | fields and lists | `field` |
+| `window-text` | text in them. Usually the same as `text` | `on-field` |
+| `title`, `title-end`, `title-text` | the title bar of the active window. Without `title-end`, it has only one color | `titlebar`, `titlebar-end`, `on-titlebar` |
+| `inactive-title`, `inactive-title-end`, `inactive-title-text` | those of others | `titlebar-inactive`, `titlebar-inactive-end`, `on-titlebar-inactive` |
+| `selection`, `selected-text` | what is selected | `accent`, `on-accent` |
+| `desktop` | behind the windows | `backdrop` |
+| `tooltip` | text on it is black or white | `tooltip`, `on-tooltip` |
+
+- All of them are optional, and must be opaque. What one doesn't say is as in the palette. The first one counts until someone chooses another,
+  so it usually only has a name.
+- The names of colors in the palette work, too, and count more than what follows from the others, such as `edge-dark`, `raised` or `hover`.
+- `raised`, `control…`, `hover`, `line…`, `selected-inactive` and `edge-…` follow from `face`: what is two thirds as bright as `surface` in the palette is two
+  thirds as bright as `face`, and what is half way from there to white is that here, too. Title bars do the same if they are gray and the
+  combination doesn't say anything about them. If `face` is almost black, what was darker is lighter instead, so that one still sees it.
+- **In skins, use the names of the palette. Grays such as `#aaaaaa` in brackets follow `face` in the same way, but other colors, and the words `white` and
+  `black`, always stay as they are.**
+- Text can always be read: one that has too little contrast is black or white instead, also `inside-fg-…` in skins. If a title can't be read on both ends of its bar, these
+  come closer to each other.
+- With a dark `face`, the whole desktop has the dark `color-scheme`, also websites, for example.
+- This is only for themes with one of `[palette.light]` and `[palette.dark]`.
+- With `[accents]`, too, an accent color that someone chooses comes on top of the combination. The first one, if it only has a name, is what the combination says.
+
+What someone has chosen is in the domain `appearance`, for each theme on its own: `colors-<id>` is the ID of a combination, or the colors themselves, such as
+`"face=#d5ccbb title=#008080"`. `saved-colors-<id>` has those that people have saved, one in each line, such as `Mine: face=#d5ccbb title=#008080`.
+
 ### `[skins]`
 
 Apps and daemons only say what something is, such as `skin-button`. A skin is the list of classes that this stands for, as
@@ -174,6 +248,70 @@ in any `class`. It replaces ours completely, so say all that it needs.
 
 More about these classes is in the [`THEMES.md`](../../system/compositor/THEMES.md) of the compositor.
 
+### `[images]`
+
+A skin can have an image instead of its background, border and edges. It is cut into nine parts: the corners stay as they are, and what is
+between them gets longer.
+
+```toml
+[skins]
+button = "rounded-control border border-control-line bg-control"
+
+[images]
+button = 4                                          # pixels at each side
+titlebar = "6 6 4 6"                                # top, right, bottom, left
+progress-fill = { slice = "2 0", repeat = "tile" }   # `stretch` without it
+```
+
+- The files are PNGs in the folder `<id>` next to `<id>.toml`, and have the names of the skins: `button.png`, `button@2x.png` and
+  `button@3x.png`. One is enough. The compositor takes the one that fits the display.
+- Slices are in the pixels of `button.png`, and the others have to be exactly 2 and 3 times as large. An image has at most 256 KB,
+  and 256 × 256 pixels at 1x. Its slices have to be smaller than it is.
+- The skin has to be in `[skins]`, too. Its classes count as long as there is no file, or something is wrong with it. Paddings,
+  sizes and colors of text always do.
+- Each state needs an image of its own, such as `button-hover`. If it has none, its classes are on top of the image of `button`.
+- `window-frame` and `overview-ring` can't have one, as they are only around something.
+- When images change, save the `.toml` as well. Only that is watched.
+- Images don't follow accent colors and combinations.
+
+#### Those of “Redmond Blue”
+
+There are none yet, so its classes count. These are the names, sizes at 1x and slices that `redmond-blue.toml` expects in `redmond-blue/`.
+They have no text and no signs on them, have transparent corners where they are round, and must be drawn by us:
+
+| File | Size | Slices (top, right, bottom, left) | |
+|---|---|---|---|
+| `button` | 21 × 21 | 4 | the outline and the light face |
+| `button-hover` | 21 × 21 | 4 | orange inside of the outline |
+| `button-pressed` | 21 × 21 | 4 | a bit darker, the shadow at the top |
+| `button-primary` | 21 × 21 | 4 | blue inside of the outline |
+| `button-primary-hover` | 21 × 21 | 4 | as `button-hover` |
+| `button-primary-pressed` | 21 × 21 | 4 | as `button-pressed` |
+| `titlebar-active` | 32 × 28 | 6 6 4 6 | from edge to edge, below 2 px of frame; its top corners are round by 4 px |
+| `titlebar` | 32 × 28 | 6 6 4 6 | the same, paler |
+| `window-button` | 21 × 21 | 4 | blue, without a sign, also around it |
+| `window-button-inactive` | 21 × 21 | 4 | paler |
+| `window-button-hover` | 21 × 21 | 4 | lighter |
+| `window-button-pressed` | 21 × 21 | 4 | darker |
+| `window-button-close` | 21 × 21 | 4 | red |
+| `window-button-close-inactive` | 21 × 21 | 4 | pale red |
+| `window-button-close-hover` | 21 × 21 | 4 | lighter red |
+| `window-button-close-pressed` | 21 × 21 | 4 | darker red |
+| `taskbar` | 16 × 30 | 4 0 | from the light line at the top to the dark one at the bottom |
+| `start-button` | 48 × 24 | 4 12 4 4 | green, round at the right |
+| `start-button-pressed` | 48 × 24 | 4 12 4 4 | darker |
+| `taskbar-button` | 24 × 24 | 4 | light blue |
+| `taskbar-button-hover` | 24 × 24 | 4 | lighter |
+| `taskbar-button-pressed` | 24 × 24 | 4 | dark, for the active window |
+| `scroll-thumb` | 15 × 24 | 4 | without the lines in the middle |
+| `scroll-thumb-hover` | 15 × 24 | 4 |  |
+| `scroll-thumb-pressed` | 15 × 24 | 4 |  |
+| `scroll-button` | 15 × 15 | 4 | without the arrow |
+| `scroll-button-pressed` | 15 × 15 | 4 |  |
+| `progress-fill` | 10 × 11 | 2 0, tile | one block with the gap after it, tiled |
+
+With one number, it is for all sides, and with two, the first is for the top and bottom.
+
 ## What a skin can have
 
 Themes also change what asks for permissions and passwords. So they are only about how something looks. They can't hide
@@ -184,7 +322,8 @@ it, move it, or make it so small that nobody sees it, and `byo-settings` leaves 
 - text from `text-xs` to `text-xl`
 - paddings, margins and gaps of up to 16 px, such as those of `form-group` and `form-row`
 - heights from 16 to 48 px, but not for what is around something else, such as `alert` and `menu`
-- `window-frame` and `overview-ring` only have what is at their edges: no backgrounds, and no shadows, which would be on top of the window
+- `window-frame` and `overview-ring` only have what is at their edges: no backgrounds, and no shadows. `window-frame` can also have `glass…` and
+  `backdrop-blur-…`, which are behind the window, and `window-frame-filled` all that others can
 - any size from 1 to 48 px, `rotate-45`, and negative margins, only for small parts: `scroll-…`, `slider-…`, `progress-…`,
   `checkbox…`, `radio…`, `switch…`, `stepper…`, `window-button…`, `select-sign…`, `select-button`, `row-sign…`, `menu-arrow…`, `tab-left…`, `tab-right…`,
   `form-separator` and other separators. `select-button` can also have `h-auto self-stretch`, so that it is as high as the `select`
@@ -234,13 +373,17 @@ its line, and the settings show the first one. The rest of the file counts.
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
 | Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `popover` |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
+| Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `panel-corner` (on top of `menu-bar`) |
 | Dock and launcher | `dock` `dock-item` `launcher` |
 | Taskbar | `taskbar` `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-pressed` |
-| Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
-| Their buttons, as squares and boxes | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-sign` `window-sign-inactive` |
+| Icons on the desktop, with `dock-look=icons` | `desktop-icon` `desktop-icon-selected` `desktop-icon-label` (around the title) `desktop-icon-label-selected` `desktop-icon-text` `desktop-icon-text-selected` |
+| Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
+| Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive` |
+| The button that closes, on top of these | `window-button-close` `window-button-close-inactive` `window-button-close-hover` `window-button-close-pressed` |
+| Behind windows that fill the screen, and around the title | `window-frame-filled` `titlebar-title` `titlebar-title-active`, and with `titlebar-shape=bubble` also `titlebar-bubble` `titlebar-bubble-active` |
 | Their buttons, as dots | `window-tray` `window-dot` `window-dot-active` `window-handle` `window-handle-resting` |
 | Going from one to another | `switcher` `switcher-item` `switcher-item-active` `switcher-text` `switcher-text-active` `overview` `overview-name` `overview-name-current` `overview-title` `overview-title-text` `overview-close` `overview-mini` `overview-ring` `overview-space` `overview-space-current` `overview-space-over` `overview-new-space` |
 | Halves of the screen, and dragging | `snap` `snap-picker` `snap-tile` `snap-tile-chosen` `snap-tile-other` `drag-file` `shelf` `shelf-over` `shelf-glow` `shelf-slot` |
-| Scroll bars | `scroll-track` `scroll-track-idle` `scroll-thumb` `scroll-thumb-hover` `scroll-thumb-pressed` `scroll-thumb-hidden` `scroll-button` `scroll-button-pressed` `scroll-sign`. If there is nothing to scroll, `scroll-track-empty` `scroll-button-disabled` `scroll-sign-disabled`. For each direction, `scroll-sign-up` `scroll-sign-down` `scroll-sign-left` `scroll-sign-right`, which are turned as the usual sign needs, unless they have `rotate-0`. In the thumb, `scroll-grip`, also with `scroll-grip-horizontal`. Between two of them, `scroll-corner` |
+| Scroll bars | `scroll-track` `scroll-track-idle` `scroll-thumb` `scroll-thumb-hover` `scroll-thumb-pressed` `scroll-thumb-hidden` `scroll-button` `scroll-button-pressed` `scroll-sign`. If there is nothing to scroll, `scroll-track-empty` `scroll-button-disabled` `scroll-sign-disabled`. For each direction, `scroll-sign-up` `scroll-sign-down` `scroll-sign-left` `scroll-sign-right`, which are turned as the usual sign needs, unless they have `rotate-0`. In the thumb, `scroll-grip`, also with `scroll-grip-horizontal`. Between two of them, `scroll-corner`. With `scroll-arrows=thumb`, also `scroll-knob` `scroll-knob-pressed` `scroll-anchor` (at the ends) `scroll-track-horizontal` `scroll-thumb-horizontal` |
 
 A name that nobody uses does nothing.

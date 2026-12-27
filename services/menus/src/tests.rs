@@ -358,3 +358,28 @@ fn the_desktop_has_some() {
     let out = t.send("!activate 1 window-to-0 seat=c:s");
     has(&out, ".activate p:main");
 }
+
+#[test]
+fn our_apps_have_help() {
+    let mut t = start("help");
+    let out = t.send(APP);
+    assert!(!out.contains("+menu help"), "nobody can show it: {out}");
+    let out = t.send("+application apps:byo-help name=Help app-id=org.byo.Help native");
+    has(
+        &out,
+        "+menu help window=app-x:main standard=help label=Help",
+    );
+    has(&out, "+menu-item help-app label=\"X Help\"");
+    has(
+        &t.send("!activate 0 help-app seat=c:s"),
+        "?launch 0 apps:byo-help url=help:org.byo.X seat=c:s",
+    );
+    // What the app has there itself
+    let bar = "+menu app-x:bar window=main {
+        +menu-item app-x:help label=Help standard=help { +menu-item app-x:how label=Rules } }";
+    let out = t.send(bar);
+    has(&out, "+menu-item help-more type=items from=app-x:help");
+    // One that knows nothing about this keeps its own.
+    let out = t.send("@menu-item app-x:help ~standard");
+    has(&out, "-menu help");
+}

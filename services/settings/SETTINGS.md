@@ -112,11 +112,18 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 |--------------|-------------------------------|--------------------------------------------|
 | `appearance` | `appearance settings:look`    | see [Appearance](../DESKTOP.md#appearance) |
 | `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
+| `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature` and `units`, see below. It is always there |
 | `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md). It is only there if one of them is set |
 |              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main`, see [`SCREENS.md`](../../system/compositor/SCREENS.md) |
 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.
 Booleans are flags, which aren't there if they are `false`.
+
+The domain `region` has `locale`, `clock` (`12` or `24`), `date` (`day-first` or `month-first`), `temperature` (`c` or `f`) and `units`
+(`metric`, `us` or `uk`). What isn't set there is as in the country of `locale`, or as the system says. The object has the result, so
+nobody else has to know what is usual where. In Rust, observe `byo_kit::formats::OBSERVED`, write times with
+`strftime(&formats::shown("%-d %B %Y at %H:%M"))`, and draw again if `formats::is_new(&commands)`. The clock in the menu bar has
+`clock-weekday`, `clock-date` and `clock-seconds` in the domain `panel`.
 
 The logo at the start of the menu bar has the color of text. `byo-settings write panel logo color`
 gives it its own colors. `windows` has the
@@ -138,6 +145,11 @@ files, and makes these objects:
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
   has some of the colors, to draw a small picture with, and `window-buttons`, `scroll-bars`, `overscroll`, `titlebars`, `window-animation` and `window-zoom` if it says something about them. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
+- `colors` has a line for each [combination of colors](../../assets/themes/THEMES.md#colors) of a theme: its ID, 14 colors (`face text window window-text title
+  title-end title-text inactive-title inactive-title-end inactive-title-text selection selected-text desktop tooltip`), and its name. Those that people have saved
+  have the IDs `saved:0` and so on, and are the lines of `saved-colors`. `colors-now` is the ID of the one that counts, or `custom`, and `colors-shown` has its 14 colors.
+  `.set settings:look colors-redmond-classic=brick` chooses one, and `colors-redmond-classic="face=#d5ccbb title=#008080"` is one's own. These keys aren't
+  in the `appearance` object.
 - `skin` and `palette` are only there with a theme. The compositor observes them.
 - `appearance` has what the theme says about title bars and so on, unless the domain `appearance` has these keys itself. Its
   `color-scheme` and `accent` are those of the theme, if that has only one scheme, or an accent color. What someone has chosen

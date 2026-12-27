@@ -32,6 +32,8 @@ backdrop = "#008080"
 surface = "#c0c0c0"
 raised = "#c0c0c0"
 field = "#ffffff"
+tooltip = "#ffffe1"
+on-tooltip = "#000000"
 titlebar = "#000080"
 titlebar-end = "#1084d0"
 titlebar-inactive = "#808080"
@@ -136,6 +138,42 @@ heather = { name = "Heather", accent = "#4c1a66", accent-light = "#a066c0", titl
 cocoa = { name = "Cocoa", accent = "#503020", accent-light = "#a87848", titlebar = "#503020", titlebar-end = "#a87848" }
 pebble = { name = "Pebble", accent = "#404850", accent-light = "#7c8894", titlebar = "#404850", titlebar-end = "#7c8894" }
 
+# Most are in the manner of the ones of that time. Those with a * have colors close to what programs that look like it
+# have for them (measured from React95 4.0), the others are our own idea of the name.
+[colors]
+standard = { name = "Standard" }
+# *
+brick = { name = "Brick", face = "#c2bfa5", title = "#800000", inactive-title = "#90885c", inactive-title-text = "#c2bfa5", selection = "#800000", desktop = "#420000" }
+desert = { name = "Desert", face = "#d5ccbb", title = "#008080", inactive-title = "#a28d68", inactive-title-text = "#d5ccbb", selection = "#008080", desktop = "#a28d68" }
+# *
+eggplant = { name = "Eggplant", face = "#90b0a8", title = "#588078", inactive-title = "#90b0a8", inactive-title-text = "#304840", selection = "#588078", desktop = "#400040" }
+lagoon = { name = "Lagoon", face = "#a8c8d0", window = "#f0fafa", title = "#004860", title-end = "#3a9aa8", inactive-title = "#688890", inactive-title-text = "#d8e8ec", selection = "#006078", desktop = "#20606c" }
+# *
+lilac = { name = "Lilac", face = "#aea8d9", title = "#5a4eb1", inactive-title = "#808080", inactive-title-text = "#d8d5ec", selection = "#5a4eb1", desktop = "#000000" }
+# *
+maple = { name = "Maple", face = "#e6d8ae", title = "#800000", inactive-title = "#a0a0a4", inactive-title-text = "#f2ecd7", selection = "#800000", desktop = "#000000" }
+# *
+marine = { name = "Marine", face = "#88c0b8", window = "#c8e0d8", title = "#000080", inactive-title = "#808080", inactive-title-text = "#c8e0d8", selection = "#000080", desktop = "#304c44" }
+# *
+plum = { name = "Plum", face = "#a89890", window = "#d8d0c8", title = "#484060", inactive-title = "#786058", inactive-title-text = "#d8d0c8", selection = "#484060", desktop = "#402840" }
+pumpkin = { name = "Pumpkin", face = "#d8c8a0", title = "#b05000", title-end = "#e0a040", inactive-title = "#908060", inactive-title-text = "#ece4d0", selection = "#a04800", desktop = "#402010" }
+# *
+rainy-day = { name = "Rainy Day", face = "#8399b1", title = "#4f657d", inactive-title = "#808080", inactive-title-text = "#c1ccd9", selection = "#4f657d", desktop = "#000000" }
+# *
+rose = { name = "Rose", face = "#cfafb7", title = "#9f6070", inactive-title = "#a0a0a4", inactive-title-text = "#584850", selection = "#9f6070", desktop = "#808080" }
+# *
+slate = { name = "Slate", face = "#9db9c8", window = "#f0f8fa", title = "#487e98", inactive-title = "#808080", inactive-title-text = "#ced8dc", selection = "#487e98", desktop = "#404040" }
+# *
+spruce = { name = "Spruce", face = "#a2c8a9", title = "#3f7a58", inactive-title = "#808080", inactive-title-text = "#d0e3d3", selection = "#3f7a58", desktop = "#213f21" }
+storm = { name = "Storm", face = "#c0c0c0", title = "#800080", title-end = "#b070b0", inactive-title = "#808080", selection = "#800080", desktop = "#000000" }
+teal = { name = "Teal", face = "#c0c0c0", title = "#008080", title-end = "#58b0a8", inactive-title = "#808080", selection = "#008080", desktop = "#004848" }
+wheat = { name = "Wheat", face = "#e0dcb0", title = "#808000", inactive-title = "#a8a478", inactive-title-text = "#404020", selection = "#686800", desktop = "#606030" }
+soft = { name = "Soft Gray", face = "#d4d0c8", title = "#0a246a", title-end = "#a6caf0", inactive-title = "#808080", inactive-title-end = "#c0c0c0", inactive-title-text = "#d4d0c8", selection = "#0a246a", desktop = "#3a6ea5" }
+graphite = { name = "Graphite", face = "#505458", window = "#303338", title = "#20242c", title-end = "#607088", inactive-title = "#484c50", selection = "#7090b8", desktop = "#181a1e", tooltip = "#404448" }
+contrast-black = { name = "High Contrast Black", face = "#000000", window = "#000000", title = "#800080", inactive-title = "#008000", inactive-title-text = "#ffffff", selection = "#800080", desktop = "#000000", tooltip = "#000000", fg-muted = "#ffffff", fg-faint = "#c0c0c0", edge-light = "#c0c0c0", edge-lighter = "#ffffff", edge-dark = "#808080", edge-darker = "#ffffff" }
+contrast-yellow = { name = "High Contrast Yellow", face = "#000000", text = "#ffff00", window = "#000000", title = "#0000ff", inactive-title = "#00ffff", inactive-title-text = "#000000", selection = "#008000", desktop = "#000000", tooltip = "#000000", fg-muted = "#ffff00", fg-faint = "#c0c000", edge-light = "#c0c0c0", edge-lighter = "#ffffff", edge-dark = "#808080", edge-darker = "#ffffff" }
+contrast-white = { name = "High Contrast White", face = "#ffffff", window = "#ffffff", title = "#000000", inactive-title = "#ffffff", inactive-title-text = "#000000", selection = "#000000", desktop = "#ffffff", tooltip = "#ffffff", fg-muted = "#000000", fg-faint = "#404040", edge-light = "#c0c0c0", edge-lighter = "#000000", edge-dark = "#808080", edge-darker = "#000000" }
+
 [skins]
 # Buttons
 button = "bg-control edge-raised inside-fg-normal"
@@ -177,7 +215,7 @@ bubble-quiet = "bg-control edge-raised inside-fg-normal"
 bubble-back = "bg-transparent"
 bubble-hover = "edge-[edge-light_edge-dark]"
 bubble-pressed = "edge-[edge-dark_edge-light]"
-bubble-selected = "bg-checks from-white to-surface edge-[edge-dark_edge-light]"
+bubble-selected = "bg-checks from-edge-light to-surface edge-[edge-dark_edge-light]"
 bubble-toned-hover = "bg-transparent"
 bubble-toned-pressed = "edge-pressed"
 bubble-label = "text-fg"
@@ -217,18 +255,18 @@ checkbox-hover = "bg-field"
 checkbox-on = "bg-field"
 checkbox-on-hover = "bg-field"
 checkbox-disabled = "bg-surface"
-checkbox-sign = "w-[4px] h-[7px] border-r-2 border-b-2 border-fg rotate-45 -translate-y-px"
+checkbox-sign = "w-[4px] h-[7px] border-r-2 border-b-2 border-on-field rotate-45 -translate-y-px"
 radio = "rounded-full rounded-always bg-field edge-field"
 radio-hover = "bg-field"
 radio-on = "bg-field"
 radio-on-hover = "bg-field"
-radio-sign = "w-[4px] h-[4px] rounded-full rounded-always bg-fg"
+radio-sign = "w-[4px] h-[4px] rounded-full rounded-always bg-on-field"
 switch = "bg-field edge-field"
 switch-hover = "bg-field"
 switch-on = "bg-accent"
 switch-on-hover = "bg-accent"
 switch-knob = "bg-control edge-raised"
-select-list = "bg-field edge-none border border-black p-0"
+select-list = "bg-field edge-none border border-edge-darker p-0"
 select-list-item = "h-[16px] px-[3px]"
 select = "bg-field edge-field inside-fg-normal"
 select-hover = "bg-field"
@@ -237,10 +275,10 @@ select-bubble-hover = "edge-[edge-light_edge-dark]"
 select-button = "w-[16px] h-auto self-stretch my-[2px] -mr-[3px] bg-control edge-[edge-lighter_edge-darker,edge-light_edge-dark]"
 select-sign = "w-[7px] h-[4px] bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
 select-sign-disabled = "opacity-50"
-row-sign = "w-[9px] h-[9px] border border-[#808080] bg-white"
+row-sign = "w-[9px] h-[9px] border border-edge-dark bg-field"
 row-sign-open = "rotate-0"
-row-sign-minus = "w-[5px] h-px bg-black"
-row-sign-plus = "w-px h-[5px] bg-black"
+row-sign-minus = "w-[5px] h-px bg-on-field"
+row-sign-plus = "w-px h-[5px] bg-on-field"
 select-focus = "edge-dotted"
 stepper = "bg-transparent inside-fg-normal"
 stepper-disabled = "bg-transparent"
@@ -302,7 +340,7 @@ form-separator = "bg-transparent"
 form-label = "text-fg"
 form-note = "text-fg-muted"
 switch-button = "bg-control edge-raised"
-switch-button-on = "bg-checks from-white to-surface edge-pressed"
+switch-button-on = "bg-checks from-edge-light to-surface edge-pressed"
 switch-button-pressed = "bg-control edge-pressed"
 switch-led = "bg-[#505050] edge-[edge-dark_edge-light]"
 switch-led-on = "bg-accent-light"
@@ -314,19 +352,19 @@ list-header-cell = "bg-control edge-raised"
 list-header-cell-selected = "edge-raised"
 list-header-line = "bg-transparent"
 list-item = "rounded-none"
-list-selected = "bg-accent inside-fg-white"
+list-selected = "bg-accent inside-fg-on-accent"
 list-selected-inactive = "bg-surface inside-fg-normal"
 grid-item = "rounded-none"
 # A white list, as in the originals
 source-list = "bg-field edge-field"
 side-item = "rounded-none"
-side-item-selected = "bg-accent inside-fg-white"
+side-item-selected = "bg-accent inside-fg-on-accent"
 card = "bg-surface edge-etched inside-fg-normal"
 group-box = "edge-etched"
 status-bar = "px-[2px] gap-[2px] bg-surface"
 status-field = "h-[20px] px-[4px] edge-sunken"
 separator = "bg-edge-dark"
-tooltip = "bg-[#ffffe1] border border-black"
+tooltip = "bg-tooltip border border-on-tooltip inside-fg-on-tooltip"
 alert = "bg-surface"
 sheet = "bg-surface edge-[edge-lighter_edge-darker,edge-light_edge-dark]"
 
@@ -353,7 +391,7 @@ dock-item = "bg-transparent"
 taskbar = "bg-surface edge-[edge-light_edge-dark]"
 taskbar-button = "bg-surface edge-raised"
 taskbar-button-hover = "bg-surface"
-taskbar-button-pressed = "bg-checks from-white to-surface edge-pressed"
+taskbar-button-pressed = "bg-checks from-edge-light to-surface edge-pressed"
 taskbar-button-attention = "bg-accent inside-fg-on-accent"
 start-button = "bg-surface edge-raised"
 start-button-pressed = "bg-surface edge-pressed"
@@ -391,8 +429,8 @@ snap-tile-chosen = "bg-accent"
 snap-tile-other = "bg-selected"
 
 # Scroll bars
-scroll-track = "bg-checks from-white to-surface"
-scroll-track-idle = "bg-checks from-white to-surface"
+scroll-track = "bg-checks from-edge-light to-surface"
+scroll-track-idle = "bg-checks from-edge-light to-surface"
 scroll-thumb = "bg-control edge-[edge-lighter_edge-darker,edge-light_edge-dark]"
 scroll-thumb-hover = "bg-control"
 scroll-thumb-pressed = "bg-control"

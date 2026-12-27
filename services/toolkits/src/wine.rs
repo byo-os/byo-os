@@ -559,14 +559,18 @@ impl Paint<'_> {
     fn of_windows(&self, name: &str) -> Option<Rgba> {
         Some(match name {
             "Window" => self.color("field"),
-            "Menu" | "MenuBar" | "InfoBk" => self.color("raised"),
+            "WindowText" => self.color("on-field"),
+            "InfoBk" => self.color("tooltip"),
+            "InfoText" => self.color("on-tooltip"),
+            "Menu" | "MenuBar" => self.color("raised"),
             "BtnFace" | "Scrollbar" | "ActiveBorder" | "InactiveBorder" | "ButtonAlternateFace" => {
                 self.color("surface")
             }
             "Background" | "AppWorkSpace" => self.color("backdrop"),
             "ActiveCaption" | "GradientActiveCaption" => self.color("titlebar"),
             "InactiveCaption" | "GradientInactiveCaption" => self.color("titlebar-inactive"),
-            "MenuText" | "WindowText" | "CaptionText" | "BtnText" | "InfoText" => self.color("fg"),
+            "MenuText" | "BtnText" => self.color("fg"),
+            "CaptionText" => self.color("on-titlebar"),
             "InactiveCaptionText" => self.color("fg-muted"),
             "GrayText" => self.color("fg-faint"),
             "Highlight" | "MenuHilight" | "HotTracking" => self.color("accent"),

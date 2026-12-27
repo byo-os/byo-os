@@ -3,6 +3,7 @@
 //! Any other program can do the same, instead of this one or as well.
 
 mod draw;
+mod icons;
 mod place;
 mod preview;
 mod reorder;
@@ -25,6 +26,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
 use byo_kit::{find, folders};
 
+use icons::Icons;
 use place::{Place, Side};
 use preview::Preview;
 use reorder::{Carried, Thing};
@@ -53,7 +55,7 @@ const KEYS: &str = "Meta Meta+Space";
 /// Our objects for settings, their keys in the domain `dock`, and what counts without them. There is also the list
 /// `dock-apps`.
 const SETTINGS: [(&str, &str, &str); 8] = [
-    ("dock-position", "position", "bottom"),
+    ("dock-position", "position", "auto"),
     ("dock-autohide", "autohide", "false"),
     ("dock-minimize", "minimize-into-app", "false"),
     ("dock-background", "background", "true"),
@@ -195,6 +197,7 @@ struct Launcher {
     height: f64,
     place: Place,
     taskbar: Taskbar,
+    icons: Icons,
     preview: Preview,
     /// Files that fit what is searched for, and the last request for them
     files_found: Vec<(PathBuf, String)>,
@@ -255,6 +258,7 @@ impl Launcher {
             height: 800.0,
             place: Place::default(),
             taskbar: Taskbar::default(),
+            icons: Icons::default(),
             preview: Preview::default(),
             files_found: Vec::new(),
             asked: None,
@@ -633,7 +637,10 @@ impl Launcher {
 
     fn keep_label(&self) -> String {
         let is_dock = self.place.taskbar.is_none();
-        let label = if is_dock {
+        let label = if self.place.has_icons {
+            // They are only where someone chooses something else.
+            "Keep in Dock or Taskbar"
+        } else if is_dock {
             "Keep in Dock"
         } else {
             "Keep in Taskbar"
@@ -667,7 +674,7 @@ impl Launcher {
             (Side::Right, "Position on Right"),
             (Side::Top, "Position on Top"),
         ] {
-            if side == Side::Top && self.place.taskbar.is_none() {
+            if side == Side::Top && self.place.is_dock() {
                 continue;
             }
             let does = Does::Set("dock-position", side.name());
@@ -694,7 +701,7 @@ impl Launcher {
             ),
         ];
         // A taskbar has neither.
-        if self.place.taskbar.is_none() {
+        if self.place.is_dock() {
             all.extend(own);
         }
         self.show_menu("", &all, &at, seat);
@@ -849,6 +856,9 @@ impl Launcher {
                 _ => return false,
             }
             return true;
+        }
+        if let Some(handled) = self.icon_event(kind, view, props) {
+            return handled;
         }
         self.preview_event(kind, view, Instant::now());
         if self.carry_event(kind, view, props) {
@@ -1174,7 +1184,9 @@ impl Launcher {
         let minis = self.minis();
         self.notice_place(Instant::now());
         self.plan_taskbar(&items);
+        self.plan_icons(&minis);
         let parts = match self.place.taskbar {
+            _ if self.place.has_icons => Vec::new(),
             None => draw::dock(self, &items, &minis),
             Some(_) => Vec::new(),
         };
@@ -1182,6 +1194,7 @@ impl Launcher {
         self.dock.update("dock", parts, &mut page);
         self.draw_place(&items, &minis, &mut page);
         self.draw_taskbar(&items, &mut page);
+        self.draw_icons(&mut page);
         self.draw_preview(&items, &minis, &mut page);
         self.tell_kept(&items, &mut page);
         if self.is_open {

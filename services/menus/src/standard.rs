@@ -30,6 +30,13 @@ const FIND: [(&str, &str, &str); 4] = [
     ("replace", "Find and Replace…", "Ctrl+Alt+F"),
 ];
 
+/// The same, below those
+const SPEECH: [(&str, &str, &str); 3] = [
+    ("speak", "Start Speaking", ""),
+    ("stop-speaking", "Stop Speaking", ""),
+    ("dictate", "Start Dictation", ""),
+];
+
 /// The same in Window, for apps with tabs
 const TABS: [(&str, &str, &str); 5] = [
     ("previous-tab", "Show Previous Tab", "Control+Shift+Tab"),
@@ -65,8 +72,11 @@ pub struct Standard<'a> {
     /// The titles in the menu bar of the app with what is added to ours
     edit: Option<&'a Object>,
     window: Option<&'a Object>,
+    help: Option<&'a Object>,
     /// The app has an Edit that knows nothing about this.
     has_other_edit: bool,
+    /// The same for Help
+    has_other_help: bool,
 }
 
 impl<'a> Standard<'a> {
@@ -78,6 +88,7 @@ impl<'a> Standard<'a> {
         let titles = own_titles(tree, window);
         let title = |name: &str| titles.iter().find(|t| text(t, "standard") == name).copied();
         let (edit, bar_window) = (title("edit"), title("window"));
+        let help = title("help");
         let own = [edit, bar_window].into_iter().flatten();
         let own = own.flat_map(|t| t.children.iter().filter_map(move |c| tree.get(c)));
 
@@ -121,13 +132,20 @@ impl<'a> Standard<'a> {
             own: own.filter(|i| is(i, "standard")).collect(),
             edit,
             window: bar_window,
+            help,
             has_other_edit: edit.is_none() && titles.iter().any(|t| text(t, "label") == "Edit"),
+            has_other_help: help.is_none() && titles.iter().any(|t| text(t, "label") == "Help"),
         }
     }
 
     /// Whether there should be an Edit. Apps that weren't made for us have their own, or none.
     pub fn has_edit(&self, is_native: bool) -> bool {
         !self.has_other_edit && (is_native || self.edit.is_some() || !self.focused.is_empty())
+    }
+
+    /// Whether there can be a Help of ours
+    pub fn has_help(&self) -> bool {
+        !self.has_other_help
     }
 
     fn own(&self, name: &str) -> Option<&'a Object> {
@@ -211,6 +229,10 @@ impl Making<'_> {
         for item in FIND.into_iter().filter(|i| standard.knows(i.0)) {
             self.standard(page, &format!("edit-{}", item.0), item, standard);
         }
+        Self::line(page, "edit-line-speech");
+        for item in SPEECH.into_iter().filter(|i| standard.knows(i.0)) {
+            self.standard(page, &format!("edit-{}", item.0), item, standard);
+        }
         rest(page, "edit-more", standard.edit);
         if let Some(characters) = characters {
             Self::line(page, "edit-line-characters");
@@ -231,6 +253,12 @@ impl Making<'_> {
 
     pub fn rest_of_window(&mut self, page: &mut Page, standard: &Standard) {
         rest(page, "window-more", standard.window);
+    }
+
+    /// The page about an app, or about all of it, and what the app has there itself
+    pub fn help(&mut self, page: &mut Page, standard: &Standard, name: &str, does: Does) {
+        self.item(page, "help-app", &format!("{name} Help"), &[], Some(does));
+        rest(page, "help-more", standard.help);
     }
 
     /// Other desktops. Windows that fill the screen have one for themselves.

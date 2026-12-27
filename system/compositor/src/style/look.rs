@@ -2,11 +2,13 @@
 //! other colors, sizes and fonts. See `THEMES.md`.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use bevy::prelude::*;
 use byo::{FromProps, Prop};
 
 use super::color::parse_color;
+use super::images::SkinImage;
 use super::skins;
 use crate::props::types::parse_f32;
 
@@ -15,6 +17,15 @@ use crate::props::types::parse_f32;
 pub struct SkinProps {
     pub name: Option<String>,
     pub class: Option<String>,
+    // Files with an image instead of the background, for displays of these densities. See `images.rs`.
+    pub image: Option<String>,
+    pub image_2x: Option<String>,
+    pub image_3x: Option<String>,
+    // As `background-image-slice` and `background-image-repeat`
+    pub image_slice: Option<String>,
+    pub image_repeat: Option<String>,
+    // Something else if there is something else in the files
+    pub image_version: Option<String>,
 }
 
 /// What a `palette` object says. It has the same props as a `theme`, and there can be others.
@@ -112,6 +123,8 @@ pub struct Look {
     pub is_light: Option<bool>,
     /// Whether a skin has another color for text in it, see `ink.rs`.
     pub has_ink: bool,
+    /// The images of skins that have one
+    pub images: HashMap<String, Arc<SkinImage>>,
 }
 
 impl Look {
@@ -204,6 +217,7 @@ mod tests {
         let skin = SkinProps {
             name: Some("button".into()),
             class: Some("bg-red-500".into()),
+            ..SkinProps::default()
         };
         let look = Look::new(std::iter::empty(), [&skin].into_iter());
         assert_eq!(look.skin("button"), "bg-red-500");

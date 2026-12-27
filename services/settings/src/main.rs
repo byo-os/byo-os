@@ -1,10 +1,13 @@
 //! Settings for everyone, similar to `defaults` on a Mac: each has a domain and a key, and is in
 //! a file that people can edit, too. See `SETTINGS.md`.
 
+mod colors;
 mod command;
+mod images;
 mod store;
 mod themes;
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::io;
 use std::path::PathBuf;
@@ -14,6 +17,7 @@ use std::time::Duration;
 
 use byo::screens::Wanted;
 use byo::{Command, Prop};
+use byo_kit::formats::{self, Formats};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -22,10 +26,11 @@ use store::{Domain, Edit, Setting, Store, kind_of};
 use themes::Themes;
 
 /// Domains that everyone sees as an object: its type, and what it is called
-const OBJECTS: [(&str, &str, &str); 3] = [
+const OBJECTS: [(&str, &str, &str); 4] = [
     ("appearance", "appearance", "look"),
     ("keys", "key-bindings", "keys"),
     ("display", "display-settings", "display"),
+    ("region", formats::OBSERVED, "region"),
 ];
 
 /// The key in the domain `display` for where screens are, and so on. Each has an object for it.
@@ -151,6 +156,11 @@ impl Settings {
                     props.retain(|p| p.key() != SCREENS);
                     self.show_screens(&screens, &mut page);
                 }
+                // What is usual there is already in it, so that nobody else has to know that.
+                "region" => {
+                    let (country, chosen) = Formats::choose(&props, formats::system());
+                    props = chosen.props(&country);
+                }
                 _ => {}
             }
             if props != self.shown[i] {
@@ -210,9 +220,22 @@ impl Settings {
             props.retain(|p| p.key() != "theme");
             props.push(Prop::val("theme", new));
         }
-        let theme = self.themes.get(get(props, "theme").unwrap_or_default());
+        // What someone has chosen for each theme is in its own object.
+        let (chosen, rest): (Vec<Prop>, Vec<Prop>) = std::mem::take(props)
+            .into_iter()
+            .partition(|p| p.key().starts_with("colors-") || p.key().starts_with("saved-colors-"));
+        *props = rest;
+        let of = |kind: &str, id: &str| get(&chosen, &format!("{kind}-{id}")).unwrap_or_default();
+        let id = get(props, "theme").unwrap_or_default().to_owned();
+        let theme = self.themes.get(&id).map(|theme| {
+            let colored = theme.with_colors(of("colors", &id));
+            colored.map_or(Cow::Borrowed(theme), Cow::Owned)
+        });
         let accent = get(props, "theme-accent").unwrap_or_default().to_owned();
-        let listed = self.themes.iter().map(|(id, t)| t.listed(id, &accent));
+        let listed = self.themes.iter().map(|(id, theme)| {
+            let (colors, saved) = (of("colors", id), of("saved-colors", id));
+            theme.listed_with(id, &accent, colors, saved)
+        });
         let mut new: BTreeMap<_, _> = listed.collect();
         match theme {
             Some(theme) => {
@@ -545,6 +568,14 @@ mod tests {
         let out = send(".set settings:display scale=1.5 rendering=composited");
         let wanted = "+display-settings display rendering=composited scale=1.5";
         assert!(out.contains(wanted), "{out}");
+        assert!(
+            send(".set settings:region clock=12 temperature=f").contains("+region region country=")
+        );
+        let out = send(".set settings:region ~clock clock=24");
+        assert!(
+            out.contains("clock=24") && out.contains("temperature=f"),
+            "{out}"
+        );
         let out = send(".set settings:display ~scale ~rendering");
         assert!(out.contains("+display-settings display"), "{out}");
         assert!(!out.contains("scale="), "{out}");
@@ -680,6 +711,21 @@ mod tests {
         let out = send(Input::Changed);
         has(&out, "class=edge-field");
         assert!(!out.contains("+palette"), "{out}");
+
+        // Colors of a theme are only for that one, and nobody else has to know them.
+        let more = "surface = \"#c0c0c0\"\n[skins]\n";
+        let more = text.replace("[skins]\n", more)
+            + "[colors]\nusual = {}\nsand = { face = \"#d5ccbb\" }\n";
+        std::fs::write(&file, more).unwrap();
+        send(Input::Changed);
+        let out = send(set(".set settings:look colors-old=sand"));
+        has(&out, "surface=\"#d5ccbb\"");
+        has(&out, "colors-now=sand");
+        assert!(
+            !out.contains("+appearance") && !out.contains("+skin"),
+            "{out}"
+        );
+        send(set(".set settings:look colors-other=sand ~colors-old"));
 
         // It is also gone if there is no such file.
         std::fs::remove_file(&file).unwrap();

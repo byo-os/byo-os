@@ -6,7 +6,7 @@
 @define-color theme_bg_color @byo_surface;
 @define-color theme_fg_color @byo_fg;
 @define-color theme_base_color @byo_field;
-@define-color theme_text_color @byo_fg;
+@define-color theme_text_color @byo_on_field;
 @define-color theme_selected_bg_color @byo_accent;
 @define-color theme_selected_fg_color @byo_on_accent;
 @define-color insensitive_bg_color @byo_surface;
@@ -15,7 +15,7 @@
 @define-color theme_unfocused_bg_color @byo_surface;
 @define-color theme_unfocused_fg_color @byo_fg;
 @define-color theme_unfocused_base_color @byo_field;
-@define-color theme_unfocused_text_color @byo_fg;
+@define-color theme_unfocused_text_color @byo_on_field;
 @define-color theme_unfocused_selected_bg_color @byo_accent;
 @define-color theme_unfocused_selected_fg_color @byo_on_accent;
 @define-color borders @byo_line;
@@ -472,8 +472,8 @@ searchentry > text {
   border: 1px solid @byo_line;
   border-radius: $control-radius;
   background: @byo_field;
-  color: @byo_fg;
-  caret-color: @byo_fg;
+  color: @byo_on_field;
+  caret-color: @byo_on_field;
   box-shadow: none;
   outline: none;
 }
@@ -566,7 +566,7 @@ textview text,
 iconview,
 treeview.view {
   background-color: @byo_field;
-  color: @byo_fg;
+  color: @byo_on_field;
 }
 textview border {
   background-color: @byo_surface;
@@ -847,8 +847,8 @@ tooltip > contents {
   padding: 4px 8px;
   border: 1px solid @byo_line;
   border-radius: $control-radius;
-  background: @byo_raised;
-  color: @byo_fg;
+  background: @byo_tooltip;
+  color: @byo_on_tooltip;
   box-shadow: none;
 }
 
@@ -871,7 +871,7 @@ listview,
 columnview,
 treeview {
   background-color: @byo_field;
-  color: @byo_fg;
+  color: @byo_on_field;
   border-color: @byo_line;
 }
 list > row:hover,

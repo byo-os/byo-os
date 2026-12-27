@@ -43,7 +43,8 @@ they are made: with `switch-look=button`, a `switch` is a button with a light, w
 stick out of the page, and with `stepper-look=stacked`, the buttons of a `stepper` are arrows above each other. With `scroll-bars=always`,
 the bars of a `scroll-view`, and so of lists, have their own space, as with `scrollbar=classic`. While there is nothing to
 scroll, neither the bars nor that space are there: they come at once, and go half a second after everything fits.
-With `scroll-arrows`, they have buttons, one at each end (`ends`) or both after the track (`together`).
+With `scroll-bar-side=left`, vertical ones are at the left of the content.
+With `scroll-arrows`, they have buttons, one at each end (`ends`), both after the track (`together`), or both on a thumb that is always equally long (`thumb`), with more at the ends of the track that go there.
 
 Buttons of such bars go on by a line, and a press on the track by a page, as long as they are held. The middle button, or Shift, goes
 where one presses.

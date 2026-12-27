@@ -22,6 +22,17 @@ The class `skin-button` stands for all the classes that the skin `button` has, a
 - A daemon keeps classes for the layout to itself, such as `flex-row` or `h-control`. Only what is about the looks belongs in a skin.
 - `order-…`, `border-dotted`, `select-none`, `@container` and `@window` do nothing in a skin.
 
+A skin can also have an image, which is there instead of the background, border and edges of the classes before it:
+
+```
++skin s name=button class="…" image=/themes/x/button.png image-2x=/themes/x/button@2x.png image-slice="4 4 4 4" image-version=1
+```
+
+`image-slice` and `image-repeat` are as in `background-image-slice` and `background-image-repeat`. The one that fits the display is taken, and the files are only read again if
+`image-version` is another. They must be PNGs with at most 256 KB. If one can't be read, the classes count.
+
+`bg-below-bar` has the background color begin where the safe area at the top ends, so that a toolbar is on what is behind the window.
+
 ## Palettes
 
 A palette has the same props as the `theme` objects: colors, `control-radius`, `control-size`, `control-padding`, `font`,
@@ -94,6 +105,9 @@ into a texture first, so it isn't for hundreds of them.
 Apps don't know what a theme puts behind their text, such as in selected rows of a list. `inside-fg-white` or `inside-fg-on-accent`
 in a skin says what `fg` is in everything inside. `fg-muted` and `fg-faint` are the same with 75% and 55% of its opacity. Other colors
 stay.
+
+`inside-fg-on-field` and `inside-fg-on-tooltip` are the same as `inside-fg-normal`, unless the palette has these colors. Whatever has `bg-field` and
+isn't one of our controls should have it.
 
 `inside-fg-normal` ends that, for what has a background of its own. Our skins of buttons, fields and so on have it, so those of a theme
 need it, too. `inside-fg-inherit` takes that back, as in `button-ghost`.

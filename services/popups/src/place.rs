@@ -66,6 +66,20 @@ pub fn below(anchor: Rect, size: (f64, f64), screen: Rect) -> (f64, f64) {
     )
 }
 
+/// As far down as something can start that still has its end on the screen
+pub fn up_to_the_end(y: f64, height: f64, screen: Rect) -> f64 {
+    clamp(y, height, screen.y, screen.h)
+}
+
+/// How much of a menu that someone has moved can always be reached
+const REST: f64 = 40.0;
+
+/// Where a menu goes that someone has moved. Its title stays on the screen, or it couldn't come back.
+pub fn within((x, y): Point, screen: Rect) -> Point {
+    let least = |at: f64, start: f64, length: f64| at.min(start + length - REST).max(start);
+    (least(x, screen.x, screen.w), least(y, screen.y, screen.h))
+}
+
 /// Next to an item of a menu: to the right, unless there is no space.
 pub fn beside(item: Rect, size: (f64, f64), screen: Rect) -> (f64, f64) {
     let right = item.x + item.w + 1.0;
@@ -134,6 +148,10 @@ mod tests {
             beside(rect(700.0, 700.0, 190.0, 28.0), size, screen),
             (499.0, 492.0)
         );
+        assert_eq!(within((-30.0, 20.0), screen), (0.0, 20.0));
+        assert_eq!(within((990.0, 900.0), screen), (960.0, 760.0));
+        assert_eq!(up_to_the_end(20.0, 300.0, screen), 20.0);
+        assert_eq!(up_to_the_end(700.0, 300.0, screen), 492.0);
         // On one to the left of the main one
         let screen = rect(-600.0, 0.0, 600.0, 500.0);
         assert_eq!(

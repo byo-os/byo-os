@@ -24,6 +24,13 @@ pub struct SafeArea {
     pub is_chrome: bool,
 }
 
+impl SafeArea {
+    /// How much is covered at the top
+    pub fn top(&self) -> f32 {
+        self.edges[TOP]
+    }
+}
+
 const TOP: usize = 0;
 const RIGHT: usize = 1;
 const BOTTOM: usize = 2;
@@ -322,6 +329,13 @@ mod tests {
             UiRect::horizontal(Val::Px(8.0)).with_right(Val::Px(90.0))
         );
         assert_eq!(padding("p-safe").bottom, Val::Px(20.0));
+        // A background that leaves out what the buttons of a window are in
+        let props = with("bg-red-500 bg-below-bar");
+        assert!(props.background_color.is_none());
+        let gradient = props.background_gradient.unwrap();
+        assert!(gradient.contains(" 36px, #"), "{gradient}");
+        assert_eq!(super::super::gradient::parse(&gradient).len(), 1);
+        assert!(with("bg-red-500").background_gradient.is_none());
         assert_eq!(with("h-safe-top-or-11").height.unwrap().0, Val::Px(44.0));
         assert_eq!(with("h-safe-top").height.unwrap().0, Val::Px(36.0));
         // These are also names of paddings.

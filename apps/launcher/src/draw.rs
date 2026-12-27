@@ -434,7 +434,7 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
         ),
     };
     // That of a taskbar is in the corner where its button is.
-    let is_corner = launcher.place.taskbar.is_some();
+    let is_corner = !launcher.place.is_dock();
     let top = launcher.place.below + 6.0;
     let middle = match side.is_level() {
         _ if !is_corner => middle,

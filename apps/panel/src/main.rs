@@ -5,6 +5,7 @@
 mod calendar;
 mod controls;
 mod draw;
+mod menus;
 mod screens;
 mod system;
 mod tasks;
@@ -23,7 +24,6 @@ use byo::protocol::{Command, EventKind};
 use byo::scanner::{Handler, Scanner};
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
-use byo_kit::bar;
 
 use draw::{LOOK, Part};
 
@@ -117,6 +117,7 @@ struct Panel<W: Write> {
     /// What is on the screen: each part with its ID.
     drawn: Vec<(String, Vec<Part>)>,
     time: String,
+    clock: Clock,
     system: system::System,
     controls: controls::Controls,
     calendar: calendar::Calendar,
@@ -124,6 +125,7 @@ struct Panel<W: Write> {
     windows: windows::Windows,
     screens: screens::Screens,
     tray: tray::Tray,
+    floating: menus::Floating,
     /// The logo has its colors, instead of that of the text.
     is_colorful: bool,
 }
@@ -147,6 +149,7 @@ impl<W: Write> Panel<W> {
             scrolled: 0.0,
             drawn: Vec::new(),
             time: String::new(),
+            clock: Clock::default(),
             system: system::System::default(),
             controls: controls::Controls::default(),
             calendar: calendar::Calendar::default(),
@@ -154,6 +157,7 @@ impl<W: Write> Panel<W> {
             windows: windows::Windows::default(),
             screens: screens::Screens::default(),
             tray: tray::Tray::default(),
+            floating: menus::Floating::default(),
             is_colorful: false,
         }
     }
@@ -168,6 +172,7 @@ impl<W: Write> Panel<W> {
     fn start(&mut self) {
         self.batch(|em| {
             em.observe_many(&OBSERVED)?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert(
                 "reserve",
                 "space",
@@ -207,6 +212,18 @@ impl<W: Write> Panel<W> {
                 Prop::val("default", "auto"),
             ];
             em.upsert("setting", "first-day", &first)?;
+            for (key, default) in [
+                ("clock-weekday", "true"),
+                ("clock-date", "true"),
+                ("clock-seconds", "false"),
+            ] {
+                let props = [
+                    Prop::val("domain", "panel"),
+                    Prop::val("key", key),
+                    Prop::val("default", default),
+                ];
+                em.upsert("setting", key, &props)?;
+            }
             for (key, props) in tray::settings() {
                 em.upsert("setting", key, &props)?;
             }
@@ -367,7 +384,7 @@ impl<W: Write> Panel<W> {
         self.menu = self.menu.take().filter(|(id, _)| tree.get(id).is_some());
         if let Some((id, _)) = &self.open
             && id != system::ID
-            && !bar::titles(tree).iter().any(|t| t.id == *id)
+            && !self.titles().iter().any(|t| t.id == *id || id == menus::ID)
         {
             self.open_title(None, None);
         }
@@ -378,6 +395,9 @@ impl<W: Write> Panel<W> {
         let number: u32 = view.rsplit_once('-')?.1.parse().ok()?;
         if number == system::NUMBER {
             return Some(system::ID.to_owned());
+        }
+        if number == menus::NUMBER {
+            return Some(menus::ID.to_owned());
         }
         let found = self.numbers.iter().find(|(_, n)| **n == number);
         found.map(|(id, _)| id.clone())
@@ -395,7 +415,7 @@ impl<W: Write> Panel<W> {
         if self.screens_event(kind, view, props) || self.tray_event(kind, view, props, now) {
             return;
         }
-        if self.windows_event(kind, view, props, now) {
+        if self.windows_event(kind, view, props, now) || self.floating_event(kind, view, props) {
             return;
         }
         if self.calendar_event(kind, view, seat) {
@@ -427,10 +447,7 @@ impl<W: Write> Panel<W> {
             return;
         }
         match (kind, view) {
-            ("activate", "menu-key") => {
-                let first = bar::titles(&self.tree).first().map(|t| t.id.clone());
-                return self.open_title(first.or(Some(system::ID.to_owned())), seat);
-            }
+            ("activate", "menu-key") => return self.open_first(seat),
             ("change", "logo") => {
                 self.is_colorful = prop(props, "value") == Some("color");
                 return;
@@ -442,6 +459,10 @@ impl<W: Write> Panel<W> {
             ("change", "first-day") => {
                 let value = prop(props, "value").unwrap_or_default();
                 return self.calendar.set_first(value);
+            }
+            ("change", part @ ("clock-weekday" | "clock-date" | "clock-seconds")) => {
+                let value = prop(props, "value").unwrap_or_default();
+                return self.clock.set(part, value);
             }
             ("close", "menu") => {
                 // Something was chosen, so the other icons aren't of use any more.
@@ -735,14 +756,20 @@ impl<W: Write> Panel<W> {
         let old = self.open.take();
         let number = |id: &String| match id.as_str() {
             system::ID => Some(system::NUMBER),
+            menus::ID => Some(menus::NUMBER),
             id => self.numbers.get(id).copied(),
         };
         let gone = old.and_then(|(id, _)| number(&id));
-        let titles = bar::titles(&self.tree);
+        let titles = self.titles();
         let new = id.and_then(|id| Some((number(&id)?, id)));
-        let all = titles.iter().filter_map(|t| number(&t.id));
-        let all: Vec<_> = std::iter::once(system::NUMBER).chain(all).collect();
-        let all: Vec<_> = all.iter().map(|n| format!("title-{n}")).collect();
+        let all: Vec<_> = match self.has_menus_button() {
+            true => titles.first().map(|_| menus::NUMBER).into_iter().collect(),
+            false => titles.iter().filter_map(|t| number(&t.id)).collect(),
+        };
+        let all = std::iter::once(system::NUMBER).chain(all);
+        let all: Vec<_> = all.map(|n| format!("title-{n}")).collect();
+        let window = self.menu_window();
+        let every = self.all_menus("all-");
         self.batch(|em| {
             if let Some(gone) = gone {
                 em.destroy("popup", &format!("drop-{gone}"))?;
@@ -753,12 +780,15 @@ impl<W: Write> Panel<W> {
                     Prop::val("at", format!("title-{number}")),
                     Prop::val("bar", all.join(" ")),
                 ];
+                props.extend(window.filter(|_| !is_system));
                 props.extend(seat.map(|s| Prop::val("seat", s)));
                 let popup = format!("drop-{number}");
                 if is_system {
                     em.upsert_with("popup", &popup, &props, |em| {
                         em.raw(system::items().as_bytes())
                     })?;
+                } else if id == menus::ID {
+                    em.upsert_with("popup", &popup, &props, |em| em.raw(every.as_bytes()))?;
                 } else {
                     props.insert(0, Prop::val("menu", id.clone()));
                     em.upsert("popup", &popup, &props)?;
@@ -846,6 +876,7 @@ impl<W: Write> Panel<W> {
         self.draw_programs(false);
         self.place_screens();
         self.place_bar();
+        self.place_menus();
         let entries = self.arrange_tray();
         let new = draw::all(self, &entries, &LOOK);
         let commands = draw::difference(&self.drawn, &new);
@@ -867,6 +898,61 @@ fn timeout(notification: &Object) -> Option<Duration> {
     }
 }
 
+/// What the clock in the bar has besides hours and minutes
+struct Clock {
+    has_weekday: bool,
+    has_date: bool,
+    has_seconds: bool,
+}
+
+impl Default for Clock {
+    fn default() -> Self {
+        Self {
+            has_weekday: true,
+            has_date: true,
+            has_seconds: false,
+        }
+    }
+}
+
+impl Clock {
+    /// One of its settings, by its key
+    fn set(&mut self, key: &str, value: &str) {
+        match key {
+            "clock-weekday" => self.has_weekday = value != "false",
+            "clock-date" => self.has_date = value != "false",
+            _ => self.has_seconds = value == "true",
+        }
+    }
+
+    fn show(&self, time: &jiff::Zoned) -> String {
+        let day = match (self.has_weekday, self.has_date) {
+            (true, true) => "%a %-d %b  ",
+            (true, false) => "%a  ",
+            (false, true) => "%-d %b  ",
+            (false, false) => "",
+        };
+        let clock = if self.has_seconds {
+            "%H:%M:%S"
+        } else {
+            "%H:%M"
+        };
+        let format = byo_kit::formats::shown(&format!("{day}{clock}"));
+        time.strftime(&format).to_string()
+    }
+
+    /// How long until it shows something else
+    fn left(&self, time: &jiff::Zoned) -> Duration {
+        match self.has_seconds {
+            true => {
+                let part = time.subsec_nanosecond().clamp(0, 999_999_999) as u64;
+                Duration::from_nanos(1_000_000_000 - part)
+            }
+            false => Duration::from_secs(60 - time.second().clamp(0, 59) as u64),
+        }
+    }
+}
+
 /// Reads what the orchestrator says.
 struct Input(mpsc::Sender<Vec<Command>>);
 
@@ -877,7 +963,10 @@ impl Handler for Input {
             .and_then(|p| parse(p).map_err(|e| e.to_string()));
         match commands {
             // Nobody listens any more if everything ends.
-            Ok(commands) => drop(self.0.send(commands)),
+            Ok(commands) => {
+                byo_kit::formats::hear(&commands);
+                let _ = self.0.send(commands);
+            }
             Err(e) => tracing::warn!("can't parse: {e}"),
         }
     }
@@ -910,10 +999,11 @@ fn main() {
     loop {
         let time = jiff::Zoned::now();
         panel.calendar.now = time.datetime();
-        panel.time = time.strftime("%a %-d %b  %H:%M").to_string();
+        panel.calendar.follow();
+        panel.time = panel.clock.show(&time);
         panel.expire(Instant::now());
         panel.draw();
-        let minute = Duration::from_secs(60 - time.second().clamp(0, 59) as u64);
+        let minute = panel.clock.left(&time);
         let expiry = panel.next_expiry();
         let expiry = expiry.map(|e| e.saturating_duration_since(Instant::now()));
         match commands.recv_timeout(expiry.map_or(minute, |e| e.min(minute))) {

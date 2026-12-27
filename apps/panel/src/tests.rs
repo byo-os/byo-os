@@ -824,3 +824,120 @@ fn a_bar_on_each_screen() {
         "{out}"
     );
 }
+
+const NOTES: &str = "+window-info w:1 window=a:main app-id=org.x.Notes active
+    +menu a:bar window=main {
+        +menu-item a:file label=File { +menu-item a:new label=New }
+        +menu-item a:view label=View
+    }
+    +menu m:app window=a:main standard=app label=Notes";
+
+#[test]
+fn all_menus_behind_a_button() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    feed(NOTES);
+    let out = feed("+appearance s:look menu-bar-style=button");
+    let button = format!("title-{}", menus::NUMBER);
+    assert!(out.contains(&format!("+view {button} ")), "{out}");
+    assert!(!out.contains("content=File"), "{out}");
+    let out = feed(&format!("!pointerdown 0 {button} button=0 seat=c:s"));
+    let popup = format!("bar=\"title-0 {button}\" window=a:main seat=c:s {{");
+    assert!(out.contains(&popup), "{out}");
+    let items = "+menu-item all-0 label=Application type=menu from=m:app \
+        +menu-item all-1 label=File type=menu from=a:file";
+    assert!(out.contains(items), "{out}");
+    let out = feed(&format!("!close 0 drop-{}", menus::NUMBER));
+    assert!(out.contains("-popup drop-"), "{out}");
+    let out = feed("!activate 0 menu-key seat=c:s");
+    assert!(out.contains("+popup drop-4294967295 "), "{out}");
+}
+
+#[test]
+fn menus_that_windows_show() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    feed("+appearance s:look menu-bar=window");
+    // One without a place for them, such as with a frame of its own
+    assert!(feed(NOTES).contains("content=File"));
+    let out = feed("@window-info w:1 menu-bar");
+    assert!(
+        out.contains("-view title-") && !out.contains("content=File"),
+        "{out}"
+    );
+    let out = feed("!activate 0 menu-key seat=c:s");
+    assert!(out.contains(".show-menu a:main seat=c:s"), "{out}");
+}
+
+#[test]
+fn menus_on_the_screen() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    feed(NOTES);
+    let out = feed("+appearance s:look menu-bar=vertical panel-look=corner");
+    assert!(out.contains("-view title-"), "{out}");
+    let main = "+popup float-main-1 title=Notes min-width=136 stays window=a:main x=0 y=0 {";
+    assert!(out.contains(main), "{out}");
+    assert!(out.contains("label=File type=menu from=a:file"), "{out}");
+    assert!(out.contains("+reserve menu-space left=144"), "{out}");
+    assert!(out.contains("skin-panel-corner"), "{out}");
+
+    // Moving it only says where it is, and nothing has to be free for it any more.
+    let out = feed("!tear 0 float-main-1 menu=p:float-main-1 x=300 y=200");
+    assert!(out.contains("-reserve menu-space"), "{out}");
+    assert!(!out.contains("popup"), "{out}");
+    // A submenu stays where someone has put it.
+    let out = feed("!tear 1 float-main-1 menu=a:file x=500 y=100");
+    let (at, torn) = (
+        out.find("+popup float-").unwrap(),
+        "menu=a:file stays closes",
+    );
+    assert!(
+        out[at..].contains(torn) && out.contains("x=500 y=100"),
+        "{out}"
+    );
+    let id = out[at + "+popup ".len()..]
+        .split(' ')
+        .next()
+        .unwrap()
+        .to_owned();
+
+    // Those of another app take their place, and they come back with it.
+    let other = "@window-info w:1 ~active
+        +window-info w:2 window=b:main active +menu m:other window=b:main standard=app label=Maps";
+    let out = feed(other);
+    assert!(out.contains(&format!("-popup {id}")), "{out}");
+    assert!(
+        out.contains("title=Maps") && out.contains("x=300 y=200"),
+        "{out}"
+    );
+    let out = feed("@window-info w:2 ~active @window-info w:1 active");
+    assert!(out.contains(torn) && out.contains("title=Notes"), "{out}");
+    let at = out.find("menu=a:file stays").unwrap();
+    let id = out[..at].trim_end().rsplit(' ').next().unwrap().to_owned();
+    let out = feed(&format!("!close 0 {id} reason=dismissed"));
+    assert!(out.contains(&format!("-popup {id}")), "{out}");
+
+    let out = feed("+appearance s:look");
+    assert!(out.contains("-popup float-main-"), "{out}");
+    assert!(
+        out.contains("content=File") && !out.contains("skin-panel-corner"),
+        "{out}"
+    );
+}
+
+#[test]
+fn what_the_clock_shows() {
+    let time = "2026-12-07T14:05:59.75[UTC]"
+        .parse::<jiff::Zoned>()
+        .unwrap();
+    let mut clock = Clock::default();
+    assert_eq!(clock.show(&time), "Mon 7 Dec  14:05");
+    assert_eq!(clock.left(&time), Duration::from_secs(1));
+    clock.set("clock-seconds", "true");
+    clock.set("clock-weekday", "false");
+    assert_eq!(clock.show(&time), "7 Dec  14:05:59");
+    assert_eq!(clock.left(&time), Duration::from_millis(250));
+    clock.set("clock-date", "false");
+    assert_eq!(clock.show(&time), "14:05:59");
+}

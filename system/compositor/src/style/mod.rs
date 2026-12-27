@@ -6,6 +6,7 @@ pub mod color;
 pub mod concentric;
 pub mod edges;
 pub mod gradient;
+pub mod images;
 pub mod ink;
 pub mod look;
 pub mod palette;
@@ -34,7 +35,7 @@ use crate::props::tty::TtyProps;
 use crate::props::types::*;
 use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
-use crate::render::group::Effects;
+use crate::render::group::{Effects, Pane};
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
 use crate::render::mirror::Mirror;
 use crate::scale::Scale;
@@ -114,6 +115,10 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         bubble,
         film,
         ripple,
+        glass,
+        glass_tint,
+        glass_lines,
+        glass_shadow,
         emerge,
         emerge_flat,
         clip_corners,
@@ -147,7 +152,26 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
     if props.hidden {
         r.hidden = true;
     }
+    if r.is_below_bar {
+        begin_below_bar(&mut r);
+    }
     r
+}
+
+/// Have the background begin below what covers the view at its top, such as the part of a window with its buttons.
+/// One sees what is behind the view there.
+fn begin_below_bar(r: &mut ViewProps) {
+    let top = r.safe.top();
+    if top <= 0.0 {
+        return;
+    }
+    let Some(ByoColor(color)) = r.background_color.take() else {
+        return;
+    };
+    let color = color.to_srgba();
+    let (hex, clear) = (color.to_hex(), color.with_alpha(0.0).to_hex());
+    let gradient = format!("linear-gradient(to bottom, {clear} {top}px, {hex} {top}px)");
+    r.background_gradient.get_or_insert(gradient);
 }
 
 /// Resolve the final box-shadow list from wire prop, TW preset, and TW shadow color.
@@ -488,6 +512,7 @@ fn flattened(r: &ViewProps) -> ViewProps {
         mirror: None,
         bubble: None,
         relief: None,
+        glass: None,
         ..r.clone()
     };
     if let Some(shadows) = &r.box_shadow {
@@ -505,6 +530,18 @@ fn flattened(r: &ViewProps) -> ViewProps {
     };
     flat.drop_shadow = flat.drop_shadow.filter(|css| !is_soft(css));
     flat
+}
+
+/// The pane of glass that a view is, if it is one
+fn pane(r: &ViewProps) -> Option<Pane> {
+    let finite = |value: Option<f32>, usual: f32| value.filter(|v| v.is_finite()).unwrap_or(usual);
+    let strength = finite(r.glass, 0.0).clamp(0.0, 2.0);
+    (strength > 0.0).then(|| Pane {
+        strength,
+        tint: r.glass_tint.as_ref().map_or(Color::NONE, |c| c.0),
+        lines: finite(r.glass_lines, 1.0).clamp(0.0, 1.0),
+        shadow: finite(r.glass_shadow, 0.0).clamp(0.0, 100.0),
+    })
 }
 
 /// Style a view or tty by its resolved props, and start transitions.
@@ -541,6 +578,7 @@ fn style_node(
     style.effects.drop_shadow = drop_shadow;
     style.effects.clip_corners = r.clip_corners == Some(true);
     style.effects.emerge_flat = r.emerge_flat == Some(true);
+    style.effects.glass = pane(r);
     let outlines = r.outline.as_deref().map(shadow::parse_outline);
     style.effects.outlines = outlines.unwrap_or_default();
     let d = Node::default();
@@ -587,12 +625,22 @@ pub fn reconcile_views(
             Option<&mut Visibility>,
             Option<&ScrollPosition>,
             Option<&Edges>,
+            Option<&images::Skinned>,
         ),
         Changed<ViewProps>,
     >,
 ) {
-    for (entity, props, computed, mut active, mut style, visibility, existing_scroll, old_edges) in
-        &mut query
+    for (
+        entity,
+        props,
+        computed,
+        mut active,
+        mut style,
+        visibility,
+        existing_scroll,
+        old_edges,
+        old_image,
+    ) in &mut query
     {
         let resolved = resolve_view_props(props);
         if let Some(enter) = props.enter.as_deref().filter(|_| active.is_new()) {
@@ -607,6 +655,12 @@ pub fn reconcile_views(
         let corners = resolved.border_radius.as_ref().map(|r| r.concentric);
         concentric::mark(&mut commands, entity, corners.unwrap_or_default());
         edges::mark(&mut commands, entity, &resolved, old_edges);
+        images::mark(
+            &mut commands,
+            entity,
+            resolved.skin_image.as_deref(),
+            old_image,
+        );
 
         // ScrollPosition — controlled vs uncontrolled scroll semantics.
         // When scroll_x/scroll_y props are set, they "lock" that axis (controlled mode).
@@ -708,6 +762,14 @@ fn background_buffer(
     Some((image, source))
 }
 
+/// How many pixels of the display one of ours has
+fn density(computed: &ComputedNode) -> f32 {
+    match computed.inverse_scale_factor {
+        s if s > 0.0 => 1.0 / s,
+        _ => 1.0,
+    }
+}
+
 /// The image that a view shows, and how.
 fn background_image(
     props: &ViewProps,
@@ -718,10 +780,7 @@ fn background_image(
     let img = refs.iter().find(|r| r.name == "img")?;
 
     // Pick the density that fits the display best.
-    let display_scale = match computed.inverse_scale_factor {
-        s if s > 0.0 => 1.0 / s,
-        _ => 1.0,
-    };
+    let display_scale = density(computed);
     let entries = byo::vars::parse_img_args(img.args)?;
     let best = byo::vars::best_img_match(&entries, display_scale)?;
     let image = store.get(best.id)?.handle.clone();
@@ -759,6 +818,7 @@ pub fn reconcile_view_images(
             &ComputedNode,
             Option<&ImageNode>,
             Option<&Mirror>,
+            Option<&images::Skinned>,
         ),
         (With<Node>, Without<crate::tree::Retired>),
     >,
@@ -766,15 +826,20 @@ pub fn reconcile_view_images(
     ids: Res<IdMap>,
     buffers: Query<&Picture>,
 ) {
-    for (entity, props, computed, existing, mirror) in &query {
-        if props.background_image.is_none() && existing.is_none() {
+    for (entity, props, computed, existing, mirror, skinned) in &query {
+        let skinned = skinned.filter(|_| props.background_image.is_none());
+        if props.background_image.is_none() && existing.is_none() && skinned.is_none() {
             continue;
         }
         let buffer = background_buffer(props, &ids, &buffers);
         let mirrored = mirror.map(|m| (m.image.clone(), None));
         let shown = match mirrored.or(buffer) {
             Some((image, source)) => Some((image, NodeImageMode::Stretch, source)),
-            None => background_image(props, computed, &store).map(|(i, m)| (i, m, None)),
+            None => match skinned {
+                Some(skinned) => skinned.0.shown(density(computed)),
+                None => background_image(props, computed, &store),
+            }
+            .map(|(i, m)| (i, m, None)),
         };
         match shown {
             Some((image, image_mode, rect)) => {

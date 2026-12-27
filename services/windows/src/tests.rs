@@ -1691,6 +1691,81 @@ fn buttons_with_signs_at_any_side() {
     }
 }
 
+const ARROWS: &str = "titlebars=always window-buttons=menu window-signs=arrows titlebar-height=19 \
+                      window-button-width=19 window-button-height=18";
+
+#[test]
+fn a_button_with_the_menu_of_the_window() {
+    let mut t = Test::new();
+    let out = t.send(&format!("+appearance settings:look {ARROWS}"));
+    assert_eq!(out.matches("+view").count(), 0, "{out}");
+    let out = t.open("a", "width=400 height=300 x=100 y=200");
+    has(&out, "skin-window-button-menu");
+    has(&out, "skin-window-menu-sign");
+    // They are as high as the title bar without the line below it.
+    has(&out, "top=0 left=0 width=19 height=18");
+    has(&out, "top=0 right=0 width=38 height=18");
+    assert!(!out.contains("app_-a-close"), "{out}");
+    let press = |t: &mut Test, x: i32| t.pointer("pointerdown", "app_-a-menu", x, 190);
+    let away = |t: &mut Test, x: i32| {
+        t.send(&format!(
+            "!close 0 windows:window-menu reason=dismissed x={x} y=191"
+        ))
+    };
+    let out = press(&mut t, 105);
+    has(&out, "+popup window-menu at=app_-a-menu seat=c:s");
+    has(&out, "window-menu-close");
+    // Twice at the same place closes the window, and elsewhere only the menu.
+    assert!(!away(&mut t, 300).contains("!close"));
+    press(&mut t, 105);
+    has(&away(&mut t, 106), "!close 0 app:a");
+    assert!(!away(&mut t, 106).contains("!close"));
+    // The second button only opens it.
+    t.send("!pointerdown 0 app_-a-menu button=2 client-x=105 client-y=190 seat=c:s");
+    assert!(!away(&mut t, 105).contains("!close"));
+
+    // Dialogs have a cross at that place.
+    t.send(&format!(
+        "+appearance settings:look {ARROWS} sheet-look=window"
+    ));
+    let out = t.open("s", "width=200 height=100 parent=a sheet");
+    has(&out, "+view app_-s-closesign1 ");
+    has(&out, "skin-window-button-menu");
+    assert!(!out.contains("app_-s-menu"), "{out}");
+
+    let only = ARROWS.replace("=menu", "=menu-only");
+    t.send(&format!("+appearance settings:look {only}"));
+    let groups = t.window("a").groups();
+    assert_eq!(groups.len(), 1);
+    assert_eq!(groups[0].buttons, ["menu"]);
+}
+
+#[test]
+fn marks_at_the_corners_of_frames() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=200");
+    let out = t.send(&format!(
+        "+appearance settings:look {ARROWS} window-frame-corners=notches"
+    ));
+    has(&out, "+view app_-a-marktopleft ");
+    has(&out, "left-[18px] top-[-4px] w-[2px] h-[4px]");
+    has(&out, "right-[17px] top-[-4px]");
+    has(&out, "left-[-4px] top-[18px] w-[4px] h-[2px]");
+    let mut out = t.send(".maximize app:a");
+    out += &t.open("a", "width=1000 height=781");
+    has(&out, "app_-a-marktopleft class=hidden");
+    t.send(".unmaximize app:a");
+    t.open("a", "width=400 height=300");
+    let out = t.send(&format!(
+        "+appearance settings:look {ARROWS} window-frame-corners=arms"
+    ));
+    has(&out, "-view app_-a-marktopleft");
+    has(&out, "w-[12px] h-[4px]");
+    let out = t.send("-appearance settings:look");
+    has(&out, "-view app_-a-markrightbottom");
+    assert!(!out.contains("skin-window-frame-mark"), "{out}");
+}
+
 #[test]
 fn frames_that_move_windows() {
     let mut t = Test::new();
@@ -1741,9 +1816,9 @@ fn sizes_that_make_no_sense() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300");
     for (value, bar, button, frame) in [
-        ("0", 16.0, (11.0, 11.0), 2.0),
-        ("-5", 16.0, (11.0, 11.0), 2.0),
-        ("1000000", 48.0, (24.0, 24.0), 8.0),
+        ("0", 16.0, (11.0, 11.0), 1.0),
+        ("-5", 16.0, (11.0, 11.0), 1.0),
+        ("1000000", 48.0, (48.0, 24.0), 8.0),
         ("nan", 26.0, (20.0, 18.0), 4.0),
         ("inf", 26.0, (20.0, 18.0), 4.0),
         ("''", 26.0, (20.0, 18.0), 4.0),
@@ -1765,6 +1840,32 @@ fn sizes_that_make_no_sense() {
     assert_eq!(t.window("a").bar(), 28.0);
     t.send("+appearance settings:look");
     assert_eq!(t.window("a").bar(), 36.0);
+}
+
+#[test]
+fn a_wide_button_to_close() {
+    let mut t = Test::new();
+    let wide = "window-button-width=26 window-close-width=46 window-button-height=18";
+    t.send(&format!("+appearance settings:look {SQUARES} {wide}"));
+    let out = t.open("a", "width=400 height=300");
+    // Three of them, and a bit of space before the last one
+    has(&out, "top=0 right=0 width=108 height=26");
+    has(&out, "w-[46px] h-[18px]");
+    has(&out, "skin-window-button-close");
+    has(&out, "skin-titlebar-title-active");
+    let out = t.pointer("pointerenter", "app_-a-close", 0, 0);
+    has(&out, "skin-window-button-close-hover");
+}
+
+#[test]
+fn frames_of_windows_that_fill_something() {
+    let mut t = Test::new();
+    t.send(&format!("+appearance settings:look {SQUARES}"));
+    let out = t.open("a", "width=400 height=300 decorations=overlay");
+    assert!(!out.contains("skin-window-frame-filled"), "{out}");
+    let mut out = t.send(".maximize app:a");
+    out += &t.open("a", "width=1000 height=800 decorations=overlay");
+    has(&out, "skin-window-frame-filled border-0");
 }
 
 #[test]
@@ -2153,4 +2254,165 @@ fn zoom_fits_a_window_to_its_content() {
     assert_eq!(t.window("b").mode, Mode::Maximized);
     t.send("+appearance settings:look color-scheme=light window-zoom=fill .zoom app:a");
     assert_eq!(t.window("a").mode, Mode::Maximized);
+}
+
+const TABS: &str = "titlebars=always window-signs=boxes window-buttons=split-zoom titlebar-shape=tab \
+    titlebar-height=24 window-frame-width=5";
+
+#[test]
+fn title_bars_that_are_tabs() {
+    let mut t = Test::new();
+    t.send(&format!("+appearance settings:look {TABS}"));
+    let out = t.open("a", "width=400 height=300 x=100 y=200 title=A");
+    // The window is below it, and one can use what is next to it.
+    has(&out, "+view app_-a-back ");
+    has(&out, "class=\"absolute   pointer-events-none\"");
+    has(
+        &out,
+        "absolute top-0 left-[-5px] max-w-[410px] pointer-events-auto",
+    );
+    has(&out, "height=19");
+    has(&out, "left-[-5px] top-[19px] right-[-5px] bottom-[-5px]");
+    assert!(!out.contains("app_-a-lineleft"), "{out}");
+    let names = t.window("a").groups().into_iter().map(|g| g.buttons);
+    assert_eq!(names.collect::<Vec<_>>(), [["close"], ["maximize"]]);
+
+    // It goes along the window with Shift, but no further than that.
+    t.send("!resize 0 app_-a-bar width=110 height=19");
+    let press = "client-x=120 client-y=205 button=0 mod-shift seat=c:s";
+    let out = t.send(&format!("!pointerdown 0 app_-a-bar {press}"));
+    has(&out, ".capture app_-a-bar");
+    assert!(t.0.drags.is_empty());
+    let out = t.pointer("pointermove", "app_-a-bar", 170, 205);
+    has(&out, "left-[45px]");
+    let out = t.pointer("pointermove", "app_-a-bar", 900, 205);
+    has(&out, "left-[295px]");
+    t.pointer("pointerup", "app_-a-bar", 900, 205);
+    assert!(
+        !t.pointer("pointermove", "app_-a-bar", 170, 205)
+            .contains("app_-a-bar class")
+    );
+    // Without it, the window is moved.
+    t.pointer("pointerdown", "app_-a-bar", 400, 205);
+    assert!(!t.0.drags.is_empty());
+    t.pointer("pointerup", "app_-a-root", 400, 205);
+    // There is no button to minimize it.
+    t.pointer("dblclick", "app_-a-bar", 400, 205);
+    assert!(t.window("a").minimized);
+
+    let out = t.send("-appearance settings:look");
+    has(&out, "-view app_-a-back");
+    has(&out, "skin-window");
+}
+
+#[test]
+fn titles_that_stick_out() {
+    let mut t = Test::new();
+    let look = format!("{SQUARES} titlebar-shape=bubble titlebar-height=24 titlebar-raise=6");
+    t.send(&format!("+appearance settings:look {look}"));
+    let out = t.open("a", "width=400 height=300 title=A");
+    has(&out, "+view app_-a-bubble ");
+    has(
+        &out,
+        "h-[30px] mt-[-6px] skin-titlebar-bubble skin-titlebar-bubble-active",
+    );
+    // Not above the screen
+    has(&t.send(".maximize app:a"), "h-[24px] mt-[-0px]");
+}
+
+#[test]
+fn buttons_at_both_sides() {
+    let mut t = Test::new();
+    let look = SQUARES.replace("=right", "=split-minimize");
+    let sizes = "window-frame-width=1 window-frame-bottom=8 window-zoom=fill";
+    t.send(&format!("+appearance settings:look {look} {sizes}"));
+    let out = t.open("a", "width=400 height=300");
+    let names = t.window("a").groups().into_iter().map(|g| g.buttons);
+    assert_eq!(names.collect::<Vec<_>>(), [["minimize"], ["close"]]);
+    has(&out, "right-[-1px] bottom-[-8px]");
+    has(&out, "border-[1px] border-t-[1px] border-b-[8px]");
+    t.pointer("dblclick", "app_-a-bar", 200, 205);
+    assert_eq!(t.window("a").mode, Mode::Maximized);
+}
+
+const APP_MENUS: &str = "+menu app:bar window=a {
+        +menu-item app:file label=File { +menu-item app:new label=New }
+        +menu-item app:view label=View
+    }";
+
+#[test]
+fn menus_in_windows() {
+    let mut t = Test::new();
+    t.open(
+        "a",
+        "width=400 height=300 x=100 y=200 decorations=overlay bar-height=44",
+    );
+    let out = t.send(&format!(
+        "+appearance settings:look {SQUARES} menu-bar=window"
+    ));
+    has(&out, "#observe menu");
+    has(&out, "+view app_-a-menus ");
+    has(&out, "menu-bar ");
+    // A title bar, and the menus below it. The content stays where it is.
+    assert_eq!(t.window("a").bar(), 50.0);
+    assert_eq!(t.window("a").content().y, 200.0);
+
+    let out = t.send(APP_MENUS);
+    has(&out, "+view app_-a-menus0 ");
+    has(&out, "content=View");
+    let out = t.pointer("pointerdown", "app_-a-menus0", 110, 190);
+    let popup = "+popup app-menu-0 menu=app:file at=app_-a-menus0 \
+        bar=\"app_-a-menus0 app_-a-menus1\" window=app:a seat=c:s";
+    has(&out, popup);
+    has(&out, "skin-menu-bar-item skin-menu-bar-item-active");
+    let out = t.send("!switch 0 app-menu-0 to=w:app_-a-menus1 seat=c:s");
+    has(&out, "-popup app-menu-0");
+    has(&out, "+popup app-menu-1 menu=app:view");
+    // This one is about the first, which is gone.
+    assert!(!t.send("!close 0 app-menu-0").contains("-popup"));
+    has(&t.send("!close 0 app-menu-1"), "-popup app-menu-1");
+    has(&t.send(".show-menu app:a seat=c:s"), "+popup app-menu-0 ");
+
+    // The standard ones are only there for the active window, but it looks the same without them.
+    t.send("+menu m:app window=app:a standard=app label=Notes +menu m:edit window=app:a standard=edit label=Edit");
+    assert_eq!(t.window("a").titles.len(), 4);
+    t.send("-menu m:app -menu m:edit");
+    assert_eq!(t.window("a").titles.len(), 4);
+
+    // Dialogs and those that draw everything themselves have none, and neither has the full screen.
+    t.open("b", "width=400 height=300 decorations=none");
+    t.open("c", "width=400 height=300 parent=a");
+    assert!(!t.window("b").shows_menus() && !t.window("c").shows_menus());
+    t.send(".fullscreen app:a");
+    assert!(!t.window("a").shows_menus());
+
+    let out = t.send("-appearance settings:look");
+    has(&out, "#unobserve menu");
+    assert_eq!(t.window("a").usual_bar(), 0.0);
+}
+
+#[test]
+fn menus_behind_a_button() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look menu-bar=window menu-bar-style=button");
+    t.send(APP_MENUS);
+    let out = t.open(
+        "a",
+        "width=400 height=300 decorations=overlay bar-height=44",
+    );
+    // After the dots, and the app leaves space for it.
+    has(&out, "+view app_-a-menusbutton ");
+    has(&out, "safe-corners=\"116 0 0 0\"");
+    let out = t.pointer("pointerdown", "app_-a-menusbutton", 110, 190);
+    has(
+        &out,
+        "+popup app-menu-more at=app_-a-menusbutton window=app:a",
+    );
+    has(
+        &out,
+        "+menu-item app-menu-more-0 label=File type=menu from=app:file",
+    );
+    has(&t.send("!close 0 app-menu-more"), "-popup app-menu-more");
+    let out = t.send("+appearance settings:look");
+    has(&out, "-view app_-a-menusbutton");
 }

@@ -745,10 +745,14 @@ impl Shelf {
             }
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.has_motion = !has(&props, "reduced-motion");
+                self.settings.set_hint(get(&props, "dock-side"));
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
                 if let Some(prop) = props.iter().find(|p| p.key() == "reduced-motion") {
                     self.has_motion = matches!(prop, Prop::Remove { .. });
+                }
+                if props.iter().any(|p| p.key() == "dock-side") {
+                    self.settings.set_hint(get(&props, "dock-side"));
                 }
             }
             _ => {}

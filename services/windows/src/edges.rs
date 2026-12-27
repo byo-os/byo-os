@@ -175,6 +175,8 @@ impl Window {
             return Area { at, size };
         }
         let (width, top) = self.look.frame();
+        // A tab stands on the frame.
+        let top = if self.has_tab() { 0.0 } else { top };
         Area {
             at: Point {
                 x: at.x - width,
@@ -182,7 +184,7 @@ impl Window {
             },
             size: Size {
                 w: size.w + 2.0 * width,
-                h: size.h + top + width,
+                h: size.h + top + self.look.frame_bottom(),
             },
         }
     }

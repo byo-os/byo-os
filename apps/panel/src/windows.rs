@@ -78,7 +78,7 @@ impl<W: Write> Panel<W> {
     }
 
     /// A window covers the bar. While all windows are shown, none does.
-    fn is_full(&self) -> bool {
+    pub fn is_full(&self) -> bool {
         if self.manager().is_some_and(|m| is(m, "overview")) {
             return false;
         }

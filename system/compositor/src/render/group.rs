@@ -64,6 +64,10 @@ use crate::tree::ByoNode;
 /// what the last capture has.
 const MAX_LEVELS: usize = 3;
 
+/// The same if windows are panes of glass, as there can be many on top of each other. What one of
+/// these needs is captured with few pixels, see [`super::backdrop`].
+const MAX_PANES: usize = 8;
+
 /// The least blur of what is mirrored, in logical pixels
 const MIRROR_BLUR: f32 = 3.0;
 
@@ -105,6 +109,8 @@ pub struct Effects {
     pub film: f32,
     /// How much what is behind it is bent by ripples, up to 1.
     pub ripple: f32,
+    /// It looks like a pane of glass.
+    pub glass: Option<Pane>,
     /// How much of it has come out of a slot at its top, up to 1.
     pub emerge: f32,
     /// It isn't bent on the way, and keeps its width.
@@ -118,6 +124,22 @@ pub struct Effects {
     /// With a `drop_shadow`, these follow the same shape. Otherwise they are around the node.
     pub outlines: Outlines,
 }
+
+/// Glass with a color, light on it that stays where it is on the screen, and bright lines at its edge
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Pane {
+    /// How strong the light is, usually 1.
+    pub strength: f32,
+    /// The color is as strong as its alpha.
+    pub tint: Color,
+    /// How strong the lines at the edge are, up to 1.
+    pub lines: f32,
+    /// How far the shadow around it goes. There is none below the glass.
+    pub shadow: f32,
+}
+
+/// How much further down than up the shadow of a pane goes, as a part of how far it goes. As in the shader
+const PANE_SHADOW_BELOW: f32 = 0.25;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DropShadow {
@@ -172,6 +194,7 @@ impl Default for Effects {
             bubble: 0.0,
             film: 1.0,
             ripple: 0.0,
+            glass: None,
             emerge: 1.0,
             emerge_flat: false,
             clip_corners: false,
@@ -189,6 +212,7 @@ impl Effects {
             || self.refraction != 0.0
             || self.backdrop_saturate != 1.0
             || self.ripple > 0.0
+            || self.glass.is_some()
             || self.mirrors()
     }
 
@@ -228,6 +252,7 @@ impl Effects {
         Capture {
             blur,
             sharp: is_apart.then_some(sharp),
+            is_coarse: self.glass.is_some(),
             edge: self.refraction.abs().max(reach).max(ripples) * scale + 2.0,
         }
     }
@@ -242,6 +267,11 @@ impl Effects {
 
     /// What is drawn for something, with its shadow and outline.
     fn drawn_rect(&self, of: Rect, scale: f32) -> Rect {
+        let around = self.glass.map_or(0.0, |g| g.shadow * scale);
+        let of = match around > 0.0 && !of.is_empty() {
+            true => of.inflate(around * (1.0 + PANE_SHADOW_BELOW)),
+            false => of,
+        };
         let Some(shadow) = self.shadow_rect(of, scale) else {
             return of;
         };
@@ -255,6 +285,8 @@ struct Capture {
     blur: f32,
     /// That of what is mirrored, if it needs another one
     sharp: Option<f32>,
+    /// The blur begins with fewer pixels, see [`Backdrop::is_coarse`]
+    is_coarse: bool,
     /// How far around it something can be seen in it
     edge: f32,
 }
@@ -308,15 +340,20 @@ pub struct Backdrop {
     pub blur: f32,
     /// The same with another blur, for what is mirrored, if that differs
     pub reflection: Option<(Handle<Image>, f32)>,
+    /// First, there is one pixel for as many as [`blur_step`] says. Then the blur of the image, not
+    /// that of the reflection, only costs a small part of what it would. One doesn't see that in
+    /// something that is only behind panes of glass.
+    pub is_coarse: bool,
     /// Glass of a level sees what was drawn before the first one of that level.
     pub level: usize,
 }
 
 impl Backdrop {
-    /// What it is captured into, and how blurred
-    pub fn images(&self) -> impl Iterator<Item = (&Handle<Image>, f32)> {
-        let reflection = self.reflection.iter().map(|(image, blur)| (image, *blur));
-        std::iter::once((&self.image, self.blur)).chain(reflection)
+    /// What it is captured into, how blurred, and whether that is coarse
+    pub fn images(&self) -> impl Iterator<Item = (&Handle<Image>, f32, bool)> {
+        let reflection = self.reflection.iter();
+        let reflection = reflection.map(|(image, blur)| (image, *blur, false));
+        std::iter::once((&self.image, self.blur, self.is_coarse)).chain(reflection)
     }
 }
 
@@ -408,6 +445,12 @@ struct GroupParams {
     emerge: f32,
     clip_corners: f32,
     emerge_flat: f32,
+    /// Something is drawn in it. Otherwise, its texture has nothing in it.
+    has_content: f32,
+    /// How strong the light of glass is, that of its lines, and how far its shadow goes. The last one
+    /// isn't used.
+    glass: Vec4,
+    glass_tint: Vec4,
 }
 
 impl UiMaterial for GroupMaterial {
@@ -609,6 +652,8 @@ struct Arrangement {
     is_early: bool,
     /// What the nodes in it cover.
     bounds: Rect,
+    /// Something is drawn in it. Glass that is only that needs no texture and no pass for it.
+    has_content: bool,
 }
 
 /// Where a group is drawn that can be seen.
@@ -705,6 +750,7 @@ pub fn arrange_groups(
                 depth: depth + 1,
                 is_early: is_mirrored || inside.is_some_and(|g| found[g].is_early),
                 bounds: Rect::EMPTY,
+                has_content: false,
             });
             inside = Some(found.len() - 1);
         }
@@ -743,6 +789,7 @@ pub fn arrange_groups(
                 let rect = clipped(aabb(transform, node.size / 2.0 + extra), clip);
                 if let Some(group) = inside {
                     found[group].bounds = found[group].bounds.union(rect);
+                    found[group].has_content |= draws;
                 }
                 drawn.entry(camera).or_default().push(Drawn {
                     stack_index: index.0,
@@ -780,17 +827,23 @@ pub fn arrange_groups(
             });
         if let Some(parent) = by_camera.get(&found[i].parent_camera) {
             found[*parent].bounds = found[*parent].bounds.union(bounds);
+            found[*parent].has_content |= !bounds.is_empty();
         }
     }
 
-    let is_glass = |i: usize| {
-        let group = groups.get(found[i].entity);
-        group.is_ok_and(|(_, effects, _)| effects.has_backdrop())
+    let effects_of = |i: usize| {
+        groups
+            .get(found[i].entity)
+            .ok()
+            .map(|(_, effects, _)| effects)
     };
+    let has_panes = (0..found.len()).any(|i| effects_of(i).is_some_and(|e| e.glass.is_some()));
+    let is_glass = |i: usize| effects_of(i).is_some_and(Effects::has_backdrop);
+    let most = if has_panes { MAX_PANES } else { MAX_LEVELS };
     let mut levels = vec![0; found.len()];
     for drawn in drawn.values_mut() {
         drawn.sort_by_key(|d| d.stack_index);
-        for (group, level) in glass_levels(drawn, is_glass) {
+        for (group, level) in glass_levels(drawn, most, is_glass) {
             levels[group] = level;
         }
     }
@@ -882,6 +935,7 @@ pub fn arrange_groups(
                 level: levels[i],
                 blur: look.blur,
                 sharp: look.sharp,
+                is_coarse: look.is_coarse,
                 needed: rect.inflate(look.edge),
                 around: drawn_around(arrangement, &by_camera, &placed),
             })
@@ -925,6 +979,7 @@ pub fn arrange_groups(
             region: part.region(),
             blur: first.blur,
             reflection,
+            is_coarse: first.is_coarse,
             level: first.level,
         };
         for g in shared.glass {
@@ -967,8 +1022,12 @@ pub fn arrange_groups(
         } else {
             InheritedVisibility::HIDDEN
         });
-        if camera.is_active != is_visible {
-            camera.is_active = is_visible;
+        // Others may want the picture of a pane, even if there is nothing in it.
+        let has_content = arrangement.has_content
+            || effects.glass.is_none()
+            || alone.contains(arrangement.entity);
+        if camera.is_active != (is_visible && has_content) {
+            camera.is_active = is_visible && has_content;
         }
         let Some(Placed {
             bounds,
@@ -1000,7 +1059,8 @@ pub fn arrange_groups(
             } else {
                 ByoTextureFormat::Rgba8UnormSrgb
             });
-        let recreated = resize(&mut images, &group.image, image.size, format.to_wgpu());
+        let size_of_image = if has_content { image.size } else { UVec2::ONE };
+        let recreated = resize(&mut images, &group.image, size_of_image, format.to_wgpu());
         if hdr.contains(group.camera) != format.is_hdr() {
             let mut camera = commands.entity(group.camera);
             if format.is_hdr() {
@@ -1155,6 +1215,11 @@ pub fn arrange_groups(
             emerge: effects.emerge.clamp(0.0, 1.0),
             clip_corners: f32::from(u8::from(effects.clip_corners)),
             emerge_flat: f32::from(u8::from(effects.emerge_flat)),
+            has_content: f32::from(u8::from(has_content)),
+            glass: effects.glass.map_or(Vec4::ZERO, |g| {
+                Vec4::new(g.strength, g.lines, g.shadow * scale, 0.0)
+            }),
+            glass_tint: effects.glass.map_or(Vec4::ZERO, |g| as_linear(g.tint)),
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);
@@ -1231,8 +1296,12 @@ fn drawn_around(
 ///
 /// A new level begins where glass covers something that was drawn since the last
 /// capture. So any number of pieces of glass next to each other need one capture,
-/// and glass on glass needs two.
-fn glass_levels(drawn: &[Drawn], is_glass: impl Fn(usize) -> bool) -> Vec<(usize, usize)> {
+/// and glass on glass needs two. There are at most `most` of them.
+fn glass_levels(
+    drawn: &[Drawn],
+    most: usize,
+    is_glass: impl Fn(usize) -> bool,
+) -> Vec<(usize, usize)> {
     let mut levels = Vec::new();
     let mut captured: Option<usize> = None;
     let mut level = 0;
@@ -1242,7 +1311,7 @@ fn glass_levels(drawn: &[Drawn], is_glass: impl Fn(usize) -> bool) -> Vec<(usize
         };
         let overlaps = |d: &Drawn| !d.rect.intersect(item.rect).is_empty();
         match captured {
-            Some(first) if level + 1 >= MAX_LEVELS || !drawn[first..i].iter().any(overlaps) => {}
+            Some(first) if level + 1 >= most || !drawn[first..i].iter().any(overlaps) => {}
             Some(_) => {
                 level += 1;
                 captured = Some(i);
@@ -1261,6 +1330,7 @@ struct Glass {
     level: usize,
     blur: f32,
     sharp: Option<f32>,
+    is_coarse: bool,
     /// What it can show, in physical pixels of the window
     needed: Rect,
     /// The pixels of what it is drawn into
@@ -1288,7 +1358,8 @@ fn share_captures(glass: &[Glass]) -> Vec<Shared> {
             let first = &glass[c.glass[0]];
             let all = c.needed.union(item.needed);
             (first.camera, first.level) == (item.camera, item.level)
-                && (first.blur, first.sharp) == (item.blur, item.sharp)
+                && (first.blur, first.sharp, first.is_coarse)
+                    == (item.blur, item.sharp, item.is_coarse)
                 && all.size().element_product() <= c.apart + area
                 && all.size().max_element() * item.around.density + TEXTURE_STEP + 1.0
                     <= MAX_TEXTURE_SIZE as f32
@@ -1394,6 +1465,26 @@ mod tests {
         assert!(effects.needs_group() && !effects.has_backdrop());
     }
 
+    #[test]
+    fn panes_are_glass_with_a_shadow() {
+        let pane = Pane {
+            strength: 1.0,
+            tint: Color::WHITE,
+            lines: 1.0,
+            shadow: 20.0,
+        };
+        let effects = Effects {
+            glass: Some(pane),
+            ..Effects::default()
+        };
+        assert!(effects.has_backdrop() && effects.needs_group());
+        assert!(effects.capture(1.0).is_coarse && !Effects::default().capture(1.0).is_coarse);
+        let node = Rect::new(100.0, 100.0, 200.0, 200.0);
+        let drawn = effects.drawn_rect(node, 2.0);
+        assert_eq!(drawn, Rect::new(50.0, 50.0, 250.0, 250.0));
+        assert_eq!(Effects::default().drawn_rect(node, 2.0), node);
+    }
+
     fn drawn(items: &[(f32, f32, bool)]) -> Vec<Drawn> {
         let items = items.iter().enumerate();
         items
@@ -1406,7 +1497,7 @@ mod tests {
     }
 
     fn levels(items: &[(f32, f32, bool)]) -> Vec<usize> {
-        let levels = glass_levels(&drawn(items), |_| true);
+        let levels = glass_levels(&drawn(items), MAX_LEVELS, |_| true);
         levels.into_iter().map(|(_, level)| level).collect()
     }
 
@@ -1434,6 +1525,10 @@ mod tests {
             [0, 1]
         );
         assert_eq!(levels(&[(0.0, 10.0, true); 5]), [0, 1, 2, 2, 2]);
+        // Windows of glass can be on top of more others.
+        let deep = glass_levels(&drawn(&[(0.0, 10.0, true); 10]), MAX_PANES, |_| true);
+        let deep: Vec<usize> = deep.into_iter().map(|(_, level)| level).collect();
+        assert_eq!(deep, [0, 1, 2, 3, 4, 5, 6, 7, 7, 7]);
     }
 
     #[test]
@@ -1444,6 +1539,7 @@ mod tests {
             level,
             blur,
             sharp: None,
+            is_coarse: false,
             needed: Rect::new(x, 0.0, x + 100.0, 100.0),
             around: Raster::default(),
         };

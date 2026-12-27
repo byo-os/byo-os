@@ -204,10 +204,50 @@ fn extract_shadows(
 }
 
 struct PreparedBlur {
-    /// Uniforms of the horizontal and the vertical pass.
-    uniforms: [Buffer; 2],
-    /// What the first one draws into.
-    between: CachedTexture,
+    /// Uniforms of each pass
+    uniforms: Vec<Buffer>,
+    /// What each but the last one draws into
+    between: Vec<CachedTexture>,
+}
+
+/// One of the passes that a blur is made of
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Pass {
+    /// Position and size of what to look at, in pixels of the source
+    region: Rect,
+    /// How many pixels it draws
+    size: Vec2,
+    direction: Vec2,
+    /// As in [`BlurParams`]
+    sigma: f32,
+}
+
+/// The passes that blur a part of a picture. A coarse one has fewer pixels before it begins, so that it only
+/// has to look at a small part of them.
+fn passes(region: Rect, blur: f32, is_coarse: bool) -> Vec<Pass> {
+    let step = blur_step(blur);
+    let pass = |region, size, direction, sigma| Pass {
+        region,
+        size,
+        direction,
+        sigma,
+    };
+    if is_coarse && step > 1.0 {
+        let size = region.size() / step;
+        let small = Rect::from_corners(Vec2::ZERO, size);
+        return vec![
+            pass(region, size, Vec2::ZERO, -step),
+            pass(small, size, Vec2::X, blur / step),
+            pass(small, size, Vec2::Y, blur / step),
+        ];
+    }
+    // Only the first pass reduces the width, and only the second the height.
+    let between = Vec2::new(region.width() / step, region.height());
+    let half = Rect::from_corners(Vec2::ZERO, between);
+    vec![
+        pass(region, between, Vec2::X, blur),
+        pass(half, region.size() / step, Vec2::Y, blur),
+    ]
 }
 
 fn extract_backdrops(
@@ -234,7 +274,8 @@ struct BlurParams {
     region: Vec4,
     /// One pixel in the direction to blur.
     direction: Vec2,
-    /// Standard deviation in pixels of the source.
+    /// Standard deviation in pixels of the source. If it is negative, there is no blur, but each pixel is the
+    /// average of as many in each direction.
     sigma: f32,
     /// 1 if there is nothing around the source, instead of more of its edge.
     is_alone: f32,
@@ -302,44 +343,47 @@ fn prepare_blurs(
     queue: Res<RenderQueue>,
     mut textures: ResMut<TextureCache>,
 ) {
-    let mut prepare = |region: Rect, blur: f32, is_alone: bool| {
-        let step = blur_step(blur);
-        // Only the first pass reduces the width, and only the second the height.
-        let between = Vec2::new(region.width() / step, region.height());
-        let uniform = |region: Vec4, direction: Vec2| {
+    let mut prepare = |region: Rect, blur: f32, is_alone: bool, is_coarse: bool| {
+        let passes = passes(region, blur, is_coarse);
+        let uniform = |pass: &Pass| {
+            let (at, size) = (pass.region.min, pass.region.size());
             let mut buffer = UniformBuffer::from(BlurParams {
-                region,
-                direction,
-                sigma: blur,
+                region: at.extend(size.x).extend(size.y),
+                direction: pass.direction,
+                sigma: pass.sigma,
                 is_alone: is_alone.into(),
             });
             buffer.write_buffer(&device, &queue);
             buffer.buffer().expect("just written").clone()
         };
-        let source = region.min.extend(region.width()).extend(region.height());
-        let uniforms = [
-            uniform(source, Vec2::X),
-            uniform(Vec4::new(0.0, 0.0, between.x, between.y), Vec2::Y),
-        ];
-        let size = between.round().as_uvec2().max(UVec2::ONE);
-        let between = textures.get(
-            &device,
-            TextureDescriptor {
-                label: Some("byo_blur"),
-                size: Extent3d {
-                    width: size.x,
-                    height: size.y,
-                    depth_or_array_layers: 1,
+        let mut texture = |pass: &Pass| {
+            let size = pass.size.round().as_uvec2().max(UVec2::ONE);
+            textures.get(
+                &device,
+                TextureDescriptor {
+                    label: Some("byo_blur"),
+                    size: Extent3d {
+                        width: size.x,
+                        height: size.y,
+                        depth_or_array_layers: 1,
+                    },
+                    mip_level_count: 1,
+                    sample_count: 1,
+                    dimension: TextureDimension::D2,
+                    format: BLUR_FORMAT,
+                    usage: TextureUsages::RENDER_ATTACHMENT | TextureUsages::TEXTURE_BINDING,
+                    view_formats: &[],
                 },
-                mip_level_count: 1,
-                sample_count: 1,
-                dimension: TextureDimension::D2,
-                format: BLUR_FORMAT,
-                usage: TextureUsages::RENDER_ATTACHMENT | TextureUsages::TEXTURE_BINDING,
-                view_formats: &[],
-            },
-        );
-        PreparedBlur { uniforms, between }
+            )
+        };
+        PreparedBlur {
+            uniforms: passes.iter().map(uniform).collect(),
+            // The last one draws into the image itself.
+            between: passes[..passes.len() - 1]
+                .iter()
+                .map(&mut texture)
+                .collect(),
+        }
     };
     let Backdrops { glass, blurs } = &mut *backdrops;
     for render in glass.values() {
@@ -347,13 +391,18 @@ fn prepare_blurs(
         // The texture of what is behind begins at its own place, and may have more pixels.
         let drawing = drawings.0.get(&render.target).copied().unwrap_or_default();
         let region = drawing.drawn.local(region);
-        for (image, blur) in render.backdrop.images() {
-            let blur = || prepare(region, blur * drawing.drawn.density, false);
+        for (image, blur, is_coarse) in render.backdrop.images() {
+            let blur = || prepare(region, blur * drawing.drawn.density, false, is_coarse);
             blurs.entry(image.id()).or_insert_with(blur);
         }
     }
     for render in &mut shadows.0 {
-        render.prepared = Some(prepare(render.shadow.region, render.shadow.blur, true));
+        render.prepared = Some(prepare(
+            render.shadow.region,
+            render.shadow.blur,
+            true,
+            false,
+        ));
     }
 }
 
@@ -633,7 +682,7 @@ fn ui_pass(
         };
         let mut drawn = HashSet::new();
         let captures = glass.iter().map(|g| &g.backdrop);
-        for (image, _) in captures.flat_map(|b| b.images()) {
+        for (image, ..) in captures.flat_map(|b| b.images()) {
             if !drawn.insert(image.id()) {
                 continue;
             }
@@ -658,9 +707,10 @@ fn draw_blur(
     source: &TextureView,
     output: &TextureView,
 ) {
-    let between = &prepared.between.default_view;
-    let passes = [(source, between), (between, output)];
-    for ((source, output), uniform) in passes.into_iter().zip(&prepared.uniforms) {
+    let between = || prepared.between.iter().map(|t| &t.default_view);
+    let sources = std::iter::once(source).chain(between());
+    let outputs = between().chain([output]);
+    for ((source, output), uniform) in sources.zip(outputs).zip(&prepared.uniforms) {
         let bind_group = ctx.render_device().create_bind_group(
             "byo_blur",
             &pipelines.get_bind_group_layout(&blur.layout),
@@ -682,5 +732,60 @@ fn draw_blur(
         pass.set_render_pipeline(pipeline);
         pass.set_bind_group(0, &bind_group, &[]);
         pass.draw(0..3, 0..1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// How often each pixel of a pass looks at the source, as in `blur.wgsl`
+    fn samples(pass: &Pass) -> f32 {
+        let reach = pass.sigma * 2.5;
+        match pass.sigma {
+            s if s < 0.0 => (s / 2.0).powi(2),
+            0.0 => 1.0,
+            _ => 2.0 * (reach / (reach / 48.0).max(1.0)).ceil() + 1.0,
+        }
+    }
+
+    fn work(passes: &[Pass]) -> f32 {
+        let all = passes.iter();
+        all.map(|p| samples(p) * p.size.element_product()).sum()
+    }
+
+    #[test]
+    fn blurs_end_up_with_the_same_pixels() {
+        let region = Rect::new(16.0, 32.0, 1616.0, 1232.0);
+        for blur in [0.0, 2.0, 5.0, 12.0, 20.0, 64.0] {
+            let size = region.size() / blur_step(blur);
+            for is_coarse in [false, true] {
+                let passes = passes(region, blur, is_coarse);
+                assert_eq!(passes[0].region, region);
+                assert_eq!(passes.last().unwrap().size, size, "{blur}");
+                // Each looks at all that the one before it has drawn.
+                for pair in passes.windows(2) {
+                    let all = Rect::from_corners(Vec2::ZERO, pair[0].size);
+                    assert_eq!(pair[1].region, all, "{blur}");
+                }
+            }
+        }
+    }
+
+    /// Windows of glass have to be cheap: several can be on top of each other, and what is behind each is
+    /// captured in every frame.
+    #[test]
+    fn glass_costs_little() {
+        // A large window on a display with two pixels for each of ours, and a blur of 10
+        let region = Rect::new(0.0, 0.0, 2400.0, 1600.0);
+        let (usual, coarse) = (passes(region, 20.0, false), passes(region, 20.0, true));
+        assert_eq!((usual.len(), coarse.len()), (2, 3));
+        let pixels: f32 = coarse.iter().map(|p| p.size.element_product()).sum();
+        assert_eq!(pixels, 3.0 * 300.0 * 200.0);
+        assert!(work(&usual) > 15.0 * work(&coarse));
+        // Less than looking at each pixel of the window once, also on other displays
+        assert!(work(&coarse) < region.size().element_product());
+        let region = Rect::new(0.0, 0.0, 1200.0, 800.0);
+        assert!(work(&passes(region, 10.0, true)) < 3.0 * region.size().element_product());
     }
 }

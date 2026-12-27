@@ -319,6 +319,18 @@ fn minimized_windows_in_the_dock() {
 }
 
 #[test]
+fn themes_choose_a_side_if_nobody_has() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800");
+    let out = t.send("+appearance settings:look dock-side=right");
+    has(&out, "+reserve space right=76 dock");
+    let out = t.send("!change 0 dock-position value=left");
+    has(&out, "+reserve space left=76 dock");
+    let out = t.send("!change 1 dock-position value=auto");
+    has(&out, "+reserve space right=76 dock");
+}
+
+#[test]
 fn places_of_the_dock() {
     let mut t = start();
     t.send("!resize 0 bar width=1000 height=800 +window-manager w:manager desktop-shown");
@@ -746,6 +758,54 @@ fn files_held_over_a_window_in_the_taskbar() {
     let past = Instant::now().checked_sub(Duration::from_secs(1)).unwrap();
     t.launcher.held = Some((format!("task-{one}"), past));
     has(&t.send(&over), ".activate x:1 seat=c:s");
+}
+
+#[test]
+fn minimized_windows_as_icons_on_the_desktop() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800 +window-manager w:manager");
+    let out = t.send("+appearance s:look dock-look=icons");
+    has(&out, "+view icons order=-800 ");
+    has(&out, "+view icon-all ");
+    has(&out, "-view slot-all");
+    // Windows can be there, but no files.
+    has(&out, "+reserve space side=bottom dock icons=82");
+    t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 title=One");
+    let number = t.launcher.number("w:1");
+    let out = t.send("@window-info w:1 minimized");
+    has(&out, &format!("+view icon-{number} "));
+    has(&out, "content=One");
+    assert!(!out.contains("+view cover-"), "{out}");
+    assert_eq!(t.launcher.icon_area("w:1"), [116.0, 724.0, 32.0, 32.0]);
+    let press = format!("!pointerdown 0 icon-{number} button=0 seat=c:s");
+    let out = t.send(&press);
+    has(&out, "skin-desktop-icon-selected");
+    has(&out, ".deactivate w:manager seat=c:s");
+    let out = t.send("+window-info w:9 window=x:9 app-id=org.x.alpha order=9 active");
+    has(&out, "skin-desktop-icon\"");
+    t.send(&press);
+    assert!(t.launcher.icons.is_selected(number));
+    t.send("@window-info w:9 ~active");
+    assert!(t.launcher.icons.is_selected(number));
+    let event = |kind: &str, more: &str| format!("!{kind} 0 icon-{number} button=0 seat=c:s{more}");
+    assert!(!t.send(&event("click", "")).contains(".activate"));
+    has(&t.send(&event("dblclick", "")), ".activate x:1 seat=c:s");
+    has(
+        &t.send(&event("click", " pointer-type=touch")),
+        ".activate x:1 seat=c:s",
+    );
+    let out = t.send(&format!("!pointerdown 1 icon-{number} button=2 seat=c:s"));
+    has(&out, "+menu-item menu-1 label=Close");
+    has(&t.send("!activate 0 menu-1"), ".close x:1");
+    has(
+        &t.send("!dblclick 1 icon-all button=0 seat=c:s"),
+        "+view screen ",
+    );
+    // What people choose counts more.
+    let out = t.send("!change 0 dock-style value=dock");
+    has(&out, "-view icons");
+    has(&out, "+view slot-all");
+    has(&out, "+view cover-");
 }
 
 #[test]

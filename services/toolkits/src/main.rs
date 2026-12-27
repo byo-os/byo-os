@@ -37,7 +37,8 @@ const SIDES: [&str; 2] = ["window-buttons", "window-signs"];
 fn side(look: &[Prop]) -> Option<bool> {
     match (get(look, SIDES[0]), get(look, SIDES[1])) {
         (Some("left"), _) => Some(true),
-        (Some("right" | "split"), _) | (_, Some("squares" | "boxes")) => Some(false),
+        (Some("right" | "split" | "split-minimize" | "split-zoom" | "menu" | "menu-only"), _)
+        | (_, Some("squares" | "boxes" | "arrows" | "blocks")) => Some(false),
         _ => None,
     }
 }

@@ -10,9 +10,10 @@ use byo::protocol::Prop;
 pub use byo_kit::motion::Point;
 
 use crate::controls::Opening;
-use crate::controls::{Look, Sheets, Toolbars, Use};
+use crate::controls::{Corners, Look, Sheets, Toolbars, Use};
 use crate::edges::Pull;
 use crate::growth::Growth;
+use crate::menubar::{MenuTitle, Which};
 use crate::morph::Morph;
 use crate::origin::Origin;
 use crate::remote::Remote;
@@ -130,6 +131,20 @@ const GRIPS: [(&str, &str); 8] = [
     ("bottomleft", "nesw-resize"),
     ("bottomright", "nwse-resize"),
 ];
+
+/// What can be at the corners of a frame: a name, the sides that it is at, and whether it is level
+const MARKS: [(&str, &str, &str, bool); 8] = [
+    ("marktopleft", "left", "top", false),
+    ("marklefttop", "left", "top", true),
+    ("marktopright", "right", "top", false),
+    ("markrighttop", "right", "top", true),
+    ("markbottomleft", "left", "bottom", false),
+    ("markleftbottom", "left", "bottom", true),
+    ("markbottomright", "right", "bottom", false),
+    ("markrightbottom", "right", "bottom", true),
+];
+/// How long they are if they are bars
+const ARM: f64 = 12.0;
 
 /// Lines at the edge that are a single pixel of the screen, as on macOS. The outer one is dark,
 /// and the inner one light, so that windows stand out from each other in any color.
@@ -306,6 +321,12 @@ pub struct Window {
     pub raises_on_click: bool,
     /// All windows are shown, and this one can be chosen.
     pub in_overview: bool,
+    /// The menus of its app, if it shows them itself, and which of them is open
+    pub titles: Vec<MenuTitle>,
+    pub open_title: Option<Which>,
+    /// How far to the right its tab was moved, and how wide that is
+    pub tab: f64,
+    pub tab_width: f64,
 }
 
 /// `app:main` → `app_-main`, which no other ID can become.
@@ -391,6 +412,10 @@ impl Window {
             rests: false,
             raises_on_click: false,
             in_overview: false,
+            titles: Vec::new(),
+            open_title: None,
+            tab: 0.0,
+            tab_width: 0.0,
         }
     }
 
@@ -575,6 +600,7 @@ impl Window {
         props.push(Prop::val("space", self.space.to_string()));
         props.push(Prop::val("view", format!("{}-root", self.prefix)));
         let flags = [
+            ("menu-bar", self.shows_menus()),
             ("active", self.active),
             ("minimized", self.minimized),
             ("attention", self.attention && !self.is_noticed),
@@ -674,12 +700,29 @@ impl Window {
         }
     }
 
-    /// The one that it has outside of the full screen
+    /// The one that it has outside of the full screen, together with the menus below it
     pub fn usual_bar(&self) -> f64 {
+        self.usual_title_bar()
+            + if self.has_menus_row() {
+                self.look.menus_height()
+            } else {
+                0.0
+            }
+    }
+
+    fn usual_title_bar(&self) -> f64 {
         match self.decorations {
             Decorations::Bar => self.look.bar(),
             Decorations::Overlay if self.look.has_titlebars => self.look.bar(),
             _ => 0.0,
+        }
+    }
+
+    /// The height of the title bar without the menus
+    pub fn title_bar(&self) -> f64 {
+        match self.mode {
+            Mode::Fullscreen => 0.0,
+            _ => self.usual_title_bar(),
         }
     }
 
@@ -796,8 +839,9 @@ impl Window {
         let look = match (self.decorations, self.active) {
             (Decorations::None, _) => "",
             (Decorations::Sheet, _) => "skin-sheet",
-            (_, true) => "skin-window skin-window-active",
-            (_, false) => "skin-window",
+            // One sees what is behind it next to the tab, and can use that.
+            _ if self.has_tab() => "pointer-events-none",
+            (_, active) => window_skin(active),
         };
         format!("absolute {shown} {} {look}", self.rounded())
     }
@@ -851,6 +895,17 @@ impl Window {
         let is_shown =
             self.mode == Mode::Floating && (!self.is_undecorated() || self.shape == Shape::Rect);
         if self.has_frame() {
+            // One that fills the screen or a part of it has nothing around it, but there can be something behind
+            // its title bar, as in a frame of glass.
+            if !is_shown && self.mode != Mode::Fullscreen && !self.has_tab() {
+                let class = "absolute left-0 top-0 w-full h-full pointer-events-none skin-window-frame \
+                             skin-window-frame-active skin-window-frame-filled border-0";
+                return [
+                    Prop::val("class", class),
+                    Prop::val("outline", "none"),
+                    Prop::val("order", "-1"),
+                ];
+            }
             let look = match (is_shown, self.active) {
                 (false, _) => "hidden",
                 _ if self.is_box() => {
@@ -859,14 +914,28 @@ impl Window {
                 (_, true) => "skin-window-frame skin-window-frame-active",
                 (_, false) => "skin-window-frame",
             };
-            // It is around the window, and takes nothing from it.
+            // It is around the window, and takes nothing from it. A tab stands on it.
             let (width, top) = match self.look.frame() {
                 (width, _) if self.is_box() => (width, width),
                 frame => frame,
             };
+            let above = if self.has_tab() {
+                self.title_bar() - top
+            } else {
+                -top
+            };
+            let bottom = if self.is_box() {
+                width
+            } else {
+                self.look.frame_bottom()
+            };
+            let foot = match bottom == width {
+                true => String::new(),
+                false => format!(" border-b-[{bottom}px]"),
+            };
             let class = format!(
-                "absolute left-[-{width}px] top-[-{top}px] right-[-{width}px] bottom-[-{width}px] \
-                 pointer-events-none {look} border-[{width}px] border-t-[{top}px]"
+                "absolute left-[-{width}px] top-[{above}px] right-[-{width}px] bottom-[-{bottom}px] \
+                 pointer-events-none {look} border-[{width}px] border-t-[{top}px]{foot}"
             );
             // Buttons can reach into it from the title bar.
             return [
@@ -904,8 +973,68 @@ impl Window {
     /// The lines on top of all that is in the window
     fn write_lines<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
+        self.write_back(em)?;
         em.patch("view", &part("line"), &self.line_props())?;
-        em.patch("view", &part("inner"), &self.inner_props())
+        em.patch("view", &part("inner"), &self.inner_props())?;
+        for (name, class) in self.marks() {
+            em.patch("view", &part(name), &[class])?;
+        }
+        Ok(())
+    }
+
+    /// What some themes have at the corners of the frame. They show where it can be resized to both sides, and are only
+    /// there to be seen.
+    pub fn marks(&self) -> Vec<(&'static str, Prop)> {
+        let corners = self.look.corners;
+        if corners == Corners::Plain || !self.has_frame() || self.is_sheet() {
+            return Vec::new();
+        }
+        let is_shown = self.mode == Mode::Floating && self.can_resize() && self.bar() > 0.0;
+        let (wide, high) = self.look.frame();
+        let low = self.look.frame_bottom();
+        // Notches go on where the buttons at the sides end, and the title bar.
+        let (button, _) = self.look.button();
+        let (across, below) = (button - 1.0, self.title_bar() - 1.0);
+        let marks = MARKS.into_iter().map(|(name, x, y, is_level)| {
+            // Their first pixel is on the line next to a button.
+            let across = if x == "left" { across } else { across - 1.0 };
+            let (thick, away) = match y {
+                "top" => (high, below),
+                _ => (low, button - 2.0),
+            };
+            let (size, along) = match (corners, is_level) {
+                // Lines through the part of the frame above, below or beside the window
+                (Corners::Notches, true) => (
+                    format!("w-[{wide}px] h-[2px]"),
+                    format!("{x}-[-{wide}px] {y}-[{away}px]"),
+                ),
+                (Corners::Notches, false) => (
+                    format!("w-[2px] h-[{thick}px]"),
+                    format!("{x}-[{across}px] {y}-[-{thick}px]"),
+                ),
+                (_, true) => (
+                    format!("w-[{ARM}px] h-[{thick}px]"),
+                    format!("{x}-[-{wide}px] {y}-[-{thick}px]"),
+                ),
+                (_, false) => (
+                    format!("w-[{wide}px] h-[{ARM}px]"),
+                    format!("{x}-[-{wide}px] {y}-[-{thick}px]"),
+                ),
+            };
+            // Notches are across a part of it that is at least wide enough for its own lines.
+            let part = if is_level { wide } else { thick };
+            let is_shown = is_shown && (corners != Corners::Notches || part >= 3.0);
+            let look = match is_level {
+                true => "skin-window-frame-mark skin-window-frame-mark-level",
+                false => "skin-window-frame-mark",
+            };
+            let class = match is_shown {
+                true => format!("absolute {along} {size} pointer-events-none {look}"),
+                false => "hidden".to_owned(),
+            };
+            (name, Prop::val("class", class))
+        });
+        marks.collect()
     }
 
     /// Radius of the corners at the bottom, which the app has to round itself.
@@ -1027,7 +1156,10 @@ impl Window {
             true => "overflow-clip skin-window-content",
             false => "",
         };
-        let class = format!("absolute left-0 right-0 bottom-0 flex-col {corners} {cut}");
+        let class = format!(
+            "absolute left-0 right-0 bottom-0 flex-col {corners} {cut}{}",
+            self.above_tab()
+        );
         [
             Prop::val("class", class),
             length("top", self.bar()),
@@ -1136,7 +1268,7 @@ impl Window {
             "absolute"
         };
         let class = format!("{position} {place} @window {corners}");
-        let class = class.trim_end();
+        let class = format!("{}{}", class.trim_end(), self.above_tab());
         let mut props = vec![Prop::val("class", class)];
         if self.decorations != Decorations::Overlay {
             return props;
@@ -1212,9 +1344,11 @@ impl Window {
         };
         content.extend(self.content_props());
         em.upsert_with("view", &part("root"), &root, |em| {
+            self.draw_back(em)?;
             if bar > 0.0 {
                 self.expand_bar(em)?;
             }
+            self.draw_menus_row(em)?;
             let draw_content = |em: &mut Emitter<W>| {
                 em.upsert_with("view", &part("content"), &content, |em| {
                     em.slot_push("_")?;
@@ -1227,6 +1361,7 @@ impl Window {
             }
             em.upsert("view", &part("line"), &self.line_props())?;
             em.upsert("view", &part("inner"), &self.inner_props())?;
+            self.draw_marks(em)?;
             match self.controls_in() {
                 Some("root") => self.draw_buttons(em)?,
                 Some("fullbar") => self.draw_full_bar(em)?,
@@ -1243,6 +1378,15 @@ impl Window {
         })
     }
 
+    pub fn draw_marks<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        for (name, class) in self.marks() {
+            // As the frame that they are on, below the buttons
+            let props = [class, Prop::val("order", "-1")];
+            em.upsert("view", &format!("{}-{name}", self.prefix), &props)?;
+        }
+        Ok(())
+    }
+
     /// What one can resize it with, with their props. In some themes, only the corners are for that, and
     /// what is between them moves the window.
     pub fn grips(&self) -> Vec<(&'static str, [Prop; 8])> {
@@ -1250,9 +1394,15 @@ impl Window {
         if !self.can_resize() || !is_framed || self.mode != Mode::Floating {
             return Vec::new();
         }
-        let (w, h) = (self.size.w, self.size.h + self.bar());
+        // A tab isn't a part of what one resizes.
+        let above = if self.has_tab() {
+            self.title_bar()
+        } else {
+            0.0
+        };
+        let (w, h) = (self.size.w, self.size.h + self.bar() - above);
         let outside = match self.has_frame() {
-            true => self.look.frame().0.max(GRIP),
+            true => self.look.frame().0.max(self.look.frame_bottom()).max(GRIP),
             false => GRIP,
         };
         // Corners are larger then, but only in the frame, as they are below what is in it.
@@ -1280,9 +1430,9 @@ impl Window {
             let (x, width) = along(edges.left, edges.right, w, GRIP / 2.0);
             let (y, height) = along(edges.top, edges.bottom, h, top);
             let props = [
-                Prop::val("class", "absolute"),
+                Prop::val("class", format!("absolute{}", self.above_tab())),
                 length("left", x),
-                length("top", y),
+                length("top", y + above),
                 length("width", width),
                 length("height", height),
                 Prop::val("cursor", cursor),
@@ -1292,6 +1442,14 @@ impl Window {
             (name, props)
         });
         grips.collect()
+    }
+}
+
+/// What a window looks like behind all that is in it
+pub fn window_skin(is_active: bool) -> &'static str {
+    match is_active {
+        true => "skin-window skin-window-active",
+        false => "skin-window",
     }
 }
 

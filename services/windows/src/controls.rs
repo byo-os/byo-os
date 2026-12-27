@@ -135,6 +135,48 @@ pub enum Buttons {
     Right,
     /// The one that closes the window is on the left, and the others on the right.
     Split,
+    /// The one on the left opens the menu of the window, and closes it with a double click. The others are on the right.
+    Menu,
+    /// There is only that one.
+    MenuOnly,
+    /// The one that minimizes the window is on the left, and the one that closes it on the right. There are no others.
+    SplitMinimize,
+    /// The one that closes the window is on the left, and the one for its size on the right. There are no others.
+    SplitZoom,
+}
+
+/// What a title bar looks like from far away
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum BarShape {
+    #[default]
+    Bar,
+    /// It is only as wide as what is in it, and stands on the window. See `tab.rs`.
+    Tab,
+    /// The title is in something that is higher than the bar, and sticks out of it.
+    Bubble,
+}
+
+/// Where the menus of an app are shown
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Menus {
+    /// Someone else does it, such as the panel.
+    #[default]
+    Elsewhere,
+    /// Next to each other, below the title bar
+    Rows,
+    /// Behind a button in the title bar, or the toolbar of the app
+    Button,
+}
+
+/// What there is at the corners of the frame
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Corners {
+    #[default]
+    Plain,
+    /// Lines across it, where the corners end
+    Notches,
+    /// Two bars at each, one along each side
+    Arms,
 }
 
 /// What dialogs about a single window look like, which apps want as a `sheet`
@@ -165,11 +207,14 @@ pub enum Opening {
 pub struct Look {
     pub buttons: Buttons,
     pub signs: Signs,
+    pub corners: Corners,
     pub sheets: Sheets,
     pub opening: Opening,
     pub zoom: Zoom,
     /// The title is on the left, after the icon of the app.
     pub title_left: bool,
+    pub shape: BarShape,
+    pub menus: Menus,
     /// Also windows with our buttons on top of their content have a title bar instead.
     pub has_titlebars: bool,
     pub sizes: Sizes,
@@ -220,10 +265,21 @@ pub struct Sizes {
     bar: u16,
     /// Width and height of a button that isn't a dot
     button: (u16, u16),
-    /// The frame around windows with such buttons, and how much of it is above the title bar
+    /// The width of the one that closes the window, if it has another one
+    close: Option<u16>,
+    /// The frame around windows with such buttons, and how much of it is above the title bar and below the window
     frame: u16,
     frame_top: u16,
+    frame_bottom: u16,
+    /// How much higher than the title bar a bubble in it is
+    raise: u16,
+    /// How high the menus in a window are
+    menus: u16,
 }
+
+/// How high the button is that opens all menus, and how far it is from what is before it
+pub const MENUS_BUTTON: f64 = 24.0;
+const MENUS_GAP: f64 = 4.0;
 
 impl Default for Sizes {
     fn default() -> Self {
@@ -237,12 +293,17 @@ impl Sizes {
             Signs::Dots => (BAR as u16, (CELL as u16, 24)),
             Signs::Squares => (26, (20, 18)),
             Signs::Boxes => (26, (16, 16)),
+            Signs::Arrows | Signs::Blocks => (26, (22, 24)),
         };
         Self {
             bar,
             button,
+            close: None,
             frame: 4,
             frame_top: 4,
+            frame_bottom: 4,
+            raise: 5,
+            menus: 24,
         }
     }
 
@@ -262,15 +323,25 @@ impl Sizes {
             tray.max((16.0 * scale).ceil()),
             48.0,
         );
-        let width = size("window-button-width", usual.button.0, 11.0, 24.0);
+        let width = size("window-button-width", usual.button.0, 11.0, 48.0);
         let height = size("window-button-height", usual.button.1, 11.0, 24.0);
-        // There are two lines in it.
-        let frame = size("window-frame-width", usual.frame, 2.0, 8.0);
+        let frame = size("window-frame-width", usual.frame, 1.0, 8.0);
+        // Some of them are as high as the title bar.
+        let space = if signs.is_flush() { 0 } else { 2 };
         Self {
             bar,
-            button: (width, height.min(bar - 2)),
+            button: (width, height.min(bar - space)),
+            close: number("window-close-width").map(|n| n.clamp(11.0, 64.0).round() as u16),
             frame,
-            frame_top: size("window-frame-top", frame, 2.0, 8.0),
+            frame_top: size("window-frame-top", frame, 1.0, 8.0),
+            frame_bottom: size("window-frame-bottom", frame, 1.0, 12.0),
+            raise: size("titlebar-raise", usual.raise, 0.0, 10.0),
+            menus: size(
+                "menu-bar-height",
+                (24.0 * scale).ceil() as u16,
+                (18.0 * scale).ceil(),
+                60.0,
+            ),
         }
     }
 }
@@ -283,21 +354,44 @@ impl Look {
         let signs = match value("window-signs") {
             "squares" => Signs::Squares,
             "boxes" => Signs::Boxes,
+            "arrows" => Signs::Arrows,
+            "blocks" => Signs::Blocks,
             _ => Signs::Dots,
         };
         let buttons = match (value("window-buttons"), signs) {
             ("left", _) => Buttons::Left,
             ("right", _) => Buttons::Right,
             ("split", _) => Buttons::Split,
+            ("menu", _) => Buttons::Menu,
+            ("menu-only", _) => Buttons::MenuOnly,
+            ("split-minimize", _) => Buttons::SplitMinimize,
+            ("split-zoom", _) => Buttons::SplitZoom,
             (_, Signs::Squares) => Buttons::Right,
             (_, Signs::Boxes) => Buttons::Split,
+            (_, Signs::Arrows | Signs::Blocks) => Buttons::Menu,
             _ if is_right => Buttons::Right,
             _ => Buttons::Left,
         };
         let number = |name| value(name).parse().ok().filter(|n: &f64| n.is_finite());
+        let menus = match (value("menu-bar"), value("menu-bar-style")) {
+            ("window", "button") => Menus::Button,
+            ("window", _) => Menus::Rows,
+            _ => Menus::Elsewhere,
+        };
         Self {
             buttons,
             signs,
+            shape: match value("titlebar-shape") {
+                "tab" if signs != Signs::Dots => BarShape::Tab,
+                "bubble" if signs != Signs::Dots => BarShape::Bubble,
+                _ => BarShape::Bar,
+            },
+            menus,
+            corners: match value("window-frame-corners") {
+                "notches" => Corners::Notches,
+                "arms" => Corners::Arms,
+                _ => Corners::Plain,
+            },
             sheets: match value("sheet-look") {
                 "window" => Sheets::Window,
                 "box" => Sheets::Box,
@@ -320,7 +414,8 @@ impl Look {
                 size.filter(|n| n.is_finite())
             }),
             title_left: value("window-title") == "left",
-            has_titlebars: value("titlebars") == "always",
+            // Menus are below one.
+            has_titlebars: value("titlebars") == "always" || menus == Menus::Rows,
             ..Self::default()
         }
     }
@@ -341,9 +436,30 @@ impl Look {
         (width.into(), height.into())
     }
 
+    /// The one that closes the window can be wider than the others.
+    pub fn button_width(&self, button: &str) -> f64 {
+        let own = self.sizes.close.filter(|_| button == "close");
+        own.unwrap_or(self.sizes.button.0).into()
+    }
+
     /// How wide the frame around windows is, and how high the part of it above the title bar
     pub fn frame(&self) -> (f64, f64) {
         (self.sizes.frame.into(), self.sizes.frame_top.into())
+    }
+
+    /// How high the part of the frame below windows is
+    pub fn frame_bottom(&self) -> f64 {
+        self.sizes.frame_bottom.into()
+    }
+
+    /// How far a bubble sticks out of the title bar
+    pub fn raise(&self) -> f64 {
+        self.sizes.raise.into()
+    }
+
+    /// How high the menus in a window are
+    pub fn menus_height(&self) -> f64 {
+        self.sizes.menus.into()
     }
 
     /// Windows have a frame around them, instead of a shadow and lines.
@@ -357,16 +473,28 @@ impl Look {
         self.signs == Signs::Boxes
     }
 
+    /// A button opens the menu of the window. Dots have no such shape.
+    pub fn has_menu_button(&self) -> bool {
+        matches!(self.buttons, Buttons::Menu | Buttons::MenuOnly) && self.signs != Signs::Dots
+    }
+
     /// Whether the frames of windows have the same parts. Then only props of these change.
     pub fn is_built_like(&self, other: &Self) -> bool {
         let parts = |look: &Self| {
-            let is_split = look.buttons == Buttons::Split;
+            let split = match look.buttons {
+                Buttons::Split => 1,
+                Buttons::SplitMinimize => 2,
+                Buttons::SplitZoom => 3,
+                Buttons::MenuOnly => 4,
+                _ => 0,
+            };
             (
                 look.signs,
                 look.sheets,
+                look.corners,
                 look.title_left,
                 look.has_titlebars,
-                is_split,
+                (split, look.has_menu_button(), look.shape, look.menus),
                 look.sizes,
             )
         };
@@ -455,8 +583,41 @@ impl Window {
                 groups.retain(|group| !group.buttons.is_empty());
                 groups
             }
+            // Dialogs have no menu, so theirs only closes them.
+            Buttons::Menu | Buttons::MenuOnly
+                if self.look.has_menu_button() && !self.has_place() =>
+            {
+                let first = if self.is_wrapped() { "close" } else { "menu" };
+                let others: &[&str] = match self.look.buttons {
+                    Buttons::Menu => &["minimize", "maximize"],
+                    _ => &[],
+                };
+                let mut groups = vec![
+                    group("buttons", "tray", false, &[first]),
+                    group("buttons2", "tray2", true, others),
+                ];
+                groups.retain(|group| !group.buttons.is_empty());
+                groups
+            }
+            Buttons::SplitMinimize | Buttons::SplitZoom if !self.has_place() => {
+                let (left, right) = match self.look.buttons {
+                    Buttons::SplitMinimize => ("minimize", "close"),
+                    _ => ("close", "maximize"),
+                };
+                let mut groups = vec![
+                    group("buttons", "tray", false, &[left]),
+                    group("buttons2", "tray2", true, &[right]),
+                ];
+                groups.retain(|group| !group.buttons.is_empty());
+                groups
+            }
             // As far from the edge as they are dangerous
-            Buttons::Right | Buttons::Split => {
+            Buttons::Right
+            | Buttons::Split
+            | Buttons::Menu
+            | Buttons::MenuOnly
+            | Buttons::SplitMinimize
+            | Buttons::SplitZoom => {
                 let buttons = ["minimize", "maximize", "close"];
                 vec![group("buttons", "tray", true, &buttons)]
             }
@@ -468,6 +629,10 @@ impl Window {
     }
 
     fn shows(&self, button: &str) -> bool {
+        if button == "menu" {
+            // An app that wants no buttons at all doesn't want this one.
+            return self.buttons.as_ref().is_none_or(|names| !names.is_empty());
+        }
         (self.resizable || button != "maximize")
             && (!self.is_wrapped() || button == "close")
             && (self.buttons.as_ref()).is_none_or(|names| names.iter().any(|n| n == button))
@@ -509,11 +674,17 @@ impl Window {
         self.below > 0.0 && self.mode == Mode::Fullscreen && !self.is_sheet()
     }
 
+    /// The height of what a button for the menus can be in
+    pub fn around_buttons_without_menus(&self) -> f64 {
+        self.title_bar().max(self.strip())
+    }
+
     /// The height of what the buttons are in, or 0 if they aren't shown
     pub fn around_buttons(&self) -> f64 {
         match self.has_full_bar() {
             true => self.look.bar(),
-            false => self.bar().max(self.strip()),
+            false if self.has_tab() => self.tab_height(),
+            false => self.title_bar().max(self.strip()),
         }
     }
 
@@ -528,7 +699,8 @@ impl Window {
     /// outside, and ends above the line around the content. This is how much further left its buttons
     /// are for that, and how much further up all of it.
     pub fn moved(&self) -> (f64, f64) {
-        if self.look.signs != Signs::Boxes || self.bar() <= 0.0 || self.mode != Mode::Floating {
+        let is_apart = self.look.signs != Signs::Boxes || self.look.shape == BarShape::Tab;
+        if is_apart || self.bar() <= 0.0 || self.mode != Mode::Floating {
             return (0.0, 0.0);
         }
         let (width, top) = self.look.frame();
@@ -560,8 +732,8 @@ impl Window {
         match self.look.signs {
             Signs::Dots => tray_width(group.buttons.len()),
             _ => {
-                let (button, _) = self.look.button();
-                group.buttons.len() as f64 * button + self.gaps(group).iter().sum::<f64>()
+                let buttons = group.buttons.iter().map(|b| self.look.button_width(b));
+                buttons.chain(self.gaps(group)).sum()
             }
         }
     }
@@ -581,6 +753,15 @@ impl Window {
     }
 
     fn corners(&self) -> (f64, f64) {
+        let (left, right) = self.corners_of_groups();
+        // The button for the menus comes after them.
+        match self.has_menus_button() {
+            true => (left.max(MENUS_GAP) + MENUS_BUTTON + MENUS_GAP, right),
+            false => (left, right),
+        }
+    }
+
+    fn corners_of_groups(&self) -> (f64, f64) {
         let groups = self.groups();
         let width = |is_right: bool| {
             let group = groups.iter().find(|g| g.is_right == is_right);
@@ -633,6 +814,11 @@ impl Window {
     pub fn draw_buttons<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let groups = self.groups();
         groups.iter().try_for_each(|g| self.draw_group(em, g))?;
+        if self.has_menus_button() {
+            let left = self.corners_of_groups().0.max(MENUS_GAP);
+            let top = ((self.around_buttons() - MENUS_BUTTON) / 2.0).round();
+            self.draw_menus_button(em, left, top)?;
+        }
         self.draw_badge(em)
     }
 

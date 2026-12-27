@@ -19,6 +19,10 @@ pub enum Signs {
     Squares,
     /// With space between them. The one that closes the window is empty.
     Boxes,
+    /// As high as the title bar, with triangles that point down and up
+    Arrows,
+    /// The same with a small and a large block
+    Blocks,
 }
 
 /// A line of a sign, in pixels from the top left corner of its button
@@ -101,6 +105,44 @@ fn in_box(button: &str, (w, h): (f64, f64)) -> Vec<Stroke> {
     }
 }
 
+/// A triangle of lines, `rows` high, which is as wide as twice that
+fn triangle((w, y): (f64, f64), rows: usize, points_up: bool) -> impl Iterator<Item = Stroke> {
+    (0..rows).map(move |row| {
+        let wide = if points_up { row } else { rows - 1 - row };
+        let width = 2.0 * wide as f64 + 1.0;
+        stroke(((w - width) / 2.0).floor(), y + row as f64, width, 1.0)
+    })
+}
+
+/// Triangles: down to the icon that the window becomes, up to its full size, and both to go back from that
+fn in_arrow(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke> {
+    let rows = if w < 14.0 || h < 14.0 { 3 } else { 4 };
+    let height = rows as f64;
+    let middle = ((h - height) / 2.0).floor();
+    match button {
+        "minimize" => triangle((w, middle), rows, false).collect(),
+        "maximize" if is_floating => triangle((w, middle), rows, true).collect(),
+        "maximize" => {
+            let gap = if h < 14.0 { 1.0 } else { 2.0 };
+            let top = ((h - 2.0 * height - gap) / 2.0).floor().max(1.0);
+            let below = triangle((w, top + height + gap), rows, false);
+            triangle((w, top), rows, true).chain(below).collect()
+        }
+        _ => in_square(button, is_floating, (w, h)),
+    }
+}
+
+/// A block in the middle: a small one for the icon, and a large one for the full size
+fn in_block(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke> {
+    let side = match button {
+        "minimize" => 4.0,
+        "maximize" => (h * 0.6).round().min(w - 4.0),
+        _ => return in_square(button, is_floating, (w, h)),
+    };
+    let (x, y) = (((w - side) / 2.0).floor(), ((h - side) / 2.0).floor());
+    vec![stroke(x, y, side, side)]
+}
+
 impl Stroke {
     fn props(self, shift: f64, class: &str) -> Vec<Prop> {
         // Edges are only smooth within a view, so one that is turned has a transparent border.
@@ -127,6 +169,11 @@ impl Stroke {
 }
 
 impl Signs {
+    /// They touch the edges of the title bar.
+    pub fn is_flush(self) -> bool {
+        matches!(self, Self::Arrows | Self::Blocks)
+    }
+
     /// The space between a button and the one before it
     pub fn gap(self, before: &str, button: &str) -> f64 {
         match self {
@@ -135,6 +182,7 @@ impl Signs {
             Self::Squares if before == "close" || button == "close" => 2.0,
             Self::Squares => 0.0,
             Self::Boxes => 3.0,
+            Self::Arrows | Self::Blocks => 0.0,
         }
     }
 
@@ -143,6 +191,8 @@ impl Signs {
             Self::Dots => Vec::new(),
             Self::Squares => in_square(button, is_floating, size),
             Self::Boxes => in_box(button, size),
+            Self::Arrows => in_arrow(button, is_floating, size),
+            Self::Blocks => in_block(button, is_floating, size),
         }
     }
 }
@@ -166,19 +216,35 @@ impl Window {
     ) -> io::Result<()> {
         let part = |rest: &str| format!("{}-{button}{rest}", self.prefix);
         let signs = self.look.signs;
-        let (w, h) = self.look.button();
+        let (w, h) = (self.look.button_width(button), self.look.button().1);
         let is_at = self.usage.at == Some(button);
         let is_down = is_at && self.usage.is_down;
         // Themes can hide those of other windows until someone points at them.
         let is_inactive = !self.active && !self.usage.is_open;
         let mut look = "skin-window-button".to_owned();
+        // It is at the other end of the title bar than the others.
+        let is_first = self.look.has_menu_button() && (button == "menu" || self.is_wrapped());
         for (state, counts) in [
+            ("menu", is_first),
             ("inactive", is_inactive),
             ("hover", is_at),
             ("pressed", is_down),
         ] {
             if counts {
                 look += &format!(" skin-window-button-{state}");
+            }
+        }
+        // Some themes have another color for the one that closes the window.
+        if button == "close" {
+            look += " skin-window-button-close";
+            for (state, counts) in [
+                ("inactive", is_inactive),
+                ("hover", is_at),
+                ("pressed", is_down),
+            ] {
+                if counts {
+                    look += &format!(" skin-window-button-close-{state}");
+                }
             }
         }
         let Reach { left, right, along } = reach;
@@ -191,22 +257,40 @@ impl Window {
                 "pointerdown,pointerup,click,pointerenter,pointerleave",
             ),
         ];
+        // The sign for the menu is up to the theme.
+        let inside = match button {
+            "menu" => "items-center justify-center ",
+            _ => "",
+        };
         let class = format!(
-            "absolute left-[{left}px] top-[{along}px] w-[{w}px] h-[{h}px] pointer-events-none {look}"
+            "absolute left-[{left}px] top-[{along}px] w-[{w}px] h-[{h}px] pointer-events-none \
+             {inside}{look}"
         );
         let face = [Prop::val("class", class)];
         let draw_face = |em: &mut Emitter<W>| {
+            if button == "menu" {
+                let inactive = match is_inactive {
+                    true => " skin-window-menu-sign-inactive",
+                    false => "",
+                };
+                let class = format!("shrink-0 skin-window-menu-sign{inactive}");
+                return em.upsert("view", &part("sign"), &[Prop::val("class", class)]);
+            }
             let strokes = signs.strokes(button, self.mode == Mode::Floating, (w, h));
             let count = match (signs, button) {
-                (Signs::Squares, "maximize") => MOST,
+                (Signs::Squares | Signs::Arrows, "maximize") => MOST,
                 _ => strokes.len(),
             };
-            let color = match is_inactive {
-                true => "pointer-events-none skin-window-sign skin-window-sign-inactive",
-                false => "pointer-events-none skin-window-sign",
+            // Blocks look the same when the window is as large as it can be.
+            let is_large = signs == Signs::Blocks && self.mode != Mode::Floating;
+            let color = match (is_inactive, is_large && button == "maximize") {
+                (_, true) => "pointer-events-none skin-window-sign skin-window-sign-on",
+                (true, _) => "pointer-events-none skin-window-sign skin-window-sign-inactive",
+                (false, _) => "pointer-events-none skin-window-sign",
             };
-            // It goes down with its button.
-            let shift = f64::from(u8::from(is_down && signs == Signs::Squares));
+            // It goes down with its button, unless that stays where it is.
+            let stays = matches!(signs, Signs::Boxes | Signs::Blocks);
+            let shift = f64::from(u8::from(is_down && !stays));
             for i in 0..count {
                 let props = match strokes.get(i) {
                     Some(stroke) => stroke.props(shift, color),
@@ -238,6 +322,12 @@ mod tests {
                     (Signs::Squares, "close", true),
                     (Signs::Boxes, "minimize", true),
                     (Signs::Boxes, "maximize", true),
+                    (Signs::Arrows, "minimize", true),
+                    (Signs::Arrows, "maximize", true),
+                    (Signs::Arrows, "maximize", false),
+                    (Signs::Arrows, "close", true),
+                    (Signs::Blocks, "minimize", true),
+                    (Signs::Blocks, "maximize", false),
                 ] {
                     let strokes = signs.strokes(button, is_floating, size);
                     assert!((1..=MOST).contains(&strokes.len()));

@@ -92,10 +92,12 @@ pub struct Place {
     /// It was on one of several screens when it was drawn last.
     was_on: bool,
     pub side: Side,
-    /// What someone has chosen. A dock isn't at the top.
-    wanted: Side,
+    /// What someone has chosen, or nothing if that is up to the theme. A dock isn't at the top.
+    wanted: Option<Side>,
     /// If there is a taskbar instead of the dock: how thick it is
     pub taskbar: Option<f64>,
+    /// There is neither, and minimized windows are icons on the desktop. See `icons.rs`.
+    pub has_icons: bool,
     /// How much space the menu bar takes above that
     pub below: f64,
     /// It is only there if the pointer is at the edge.
@@ -126,9 +128,16 @@ impl Place {
         self.padding.unwrap_or(PADDING)
     }
 
+    pub fn is_dock(&self) -> bool {
+        self.taskbar.is_none() && !self.has_icons
+    }
+
     /// How much space it takes at its side of the screen
     pub fn space(&self) -> f64 {
         match (self.taskbar, self.side) {
+            // Windows go over them.
+            (None, Side::Top) if self.has_icons => self.below,
+            (None, _) if self.has_icons => 0.0,
             (None, side) => f64::from(side.space()),
             (Some(thick), Side::Top) => self.below + thick,
             (Some(thick), _) => thick,
@@ -262,12 +271,13 @@ impl Launcher {
     }
 
     fn can_hide(&self) -> bool {
-        self.place.hides || self.is_full()
+        !self.place.has_icons && (self.place.hides || self.is_full())
     }
 
     /// Minimized windows that have a place of their own, with their numbers
     pub fn minis(&mut self) -> Vec<(usize, String)> {
-        if self.place.into_app || self.place.taskbar.is_some() {
+        let has_place = !self.place.into_app && self.place.taskbar.is_none();
+        if !has_place && !self.place.has_icons {
             return Vec::new();
         }
         let mut windows = self.tree.objects_of_type("window-info");
@@ -283,7 +293,9 @@ impl Launcher {
     /// Someone has changed where the dock is or what it does.
     pub fn set_place(&mut self, name: &str, value: &str) {
         match name {
-            "dock-position" => self.place.wanted = Side::parse(value),
+            "dock-position" => {
+                self.place.wanted = (value != "auto").then(|| Side::parse(value));
+            }
             "dock-autohide" => self.place.hides = value == "true",
             "dock-background" => self.place.is_bare = value == "false",
             "dock-minimize" => self.place.into_app = value == "true",
@@ -305,9 +317,12 @@ impl Launcher {
         let appearance = self.tree.objects_of_type("appearance").pop();
         let hint = |name| appearance.map_or("", |a| text(a, name));
         let is_taskbar = self.taskbar.is_wanted(hint("dock-look"));
+        let has_icons = self.taskbar.wants_icons(hint("dock-look"));
         let height = hint("taskbar-height").parse().ok();
-        let side = match self.place.wanted {
-            Side::Top if !is_taskbar => Side::Bottom,
+        let is_round = hint("start-look") == "round";
+        let wanted = self.place.wanted;
+        let side = match wanted.unwrap_or_else(|| Side::parse(hint("dock-side"))) {
+            Side::Top if !is_taskbar && !has_icons => Side::Bottom,
             side => side,
         };
         // The menu bar is on every screen, or only says which one it is on if there are several.
@@ -318,24 +333,31 @@ impl Launcher {
         let others = self.tree.objects_of_type("reserve").into_iter();
         let tops = others.filter(is_here);
         let tops = tops.filter_map(|r| text(r, "top").parse::<f64>().ok());
-        let below = match is_taskbar {
+        let below = match is_taskbar || has_icons {
             true => tops.fold(0.0, f64::max),
             false => 0.0,
         };
         let taskbar = is_taskbar.then(|| taskbar::thickness(side, height));
         let place = &mut self.place;
-        let is_new = (place.side, place.taskbar, place.below) != (side, taskbar, below);
+        let old = (place.side, place.taskbar, place.has_icons, place.below);
+        let is_new = old != (side, taskbar, has_icons, below) || self.taskbar.is_round != is_round;
+        self.taskbar.is_round = is_round;
         (place.side, place.taskbar, place.below) = (side, taskbar, below);
+        place.has_icons = has_icons;
         is_new
     }
 
     pub fn reserve(&self) {
         let side = self.place.side;
-        let space = match self.place.hides {
+        let space = match self.place.hides || self.place.has_icons {
             true => val("side", side.name()),
             false => val(side.name(), self.place.space().to_string()),
         };
         let mut props = vec![space, flag("dock")];
+        if self.place.has_icons {
+            // Only for files on the desktop
+            props.push(val("icons", self.icons_take().to_string()));
+        }
         props.extend(self.place.on.prop());
         self.out.batch(|em| em.upsert("reserve", "space", &props));
     }
@@ -488,6 +510,7 @@ impl Launcher {
             for id in &item.windows {
                 let area = match self.place.taskbar {
                     Some(_) => self.task_area(id),
+                    None if self.place.has_icons => self.icon_area(id),
                     None => of_app,
                 };
                 if let Some(window) = self.tree.get(id).map(|w| text(w, "window").to_owned()) {
@@ -496,7 +519,9 @@ impl Launcher {
                 }
             }
         }
-        for (number, id) in minis {
+        // Icons on the desktop aren't pictures of windows, so nothing is over them.
+        let in_dock: &[(usize, String)] = if self.place.has_icons { &[] } else { minis };
+        for (number, id) in in_dock {
             let area = pictures.iter().find(|(s, _)| *s == Slot::Mini(*number));
             let Some((_, area)) = area else {
                 continue;
@@ -561,6 +586,9 @@ impl Launcher {
             Some(thick) => taskbar::bar(side, thick, below, moved, &mut own),
             None => draw::bar(side, self.place.is_bare, moved, &mut own),
         }
+        if self.place.has_icons {
+            own.patch("layer", "glass", &[val("class", "hidden")]);
+        }
         if can_hide {
             draw::edge("edge", side, self.place.on.prop(), &mut own);
             if side == Side::Top {
@@ -588,6 +616,9 @@ impl Launcher {
     pub fn first_place(&mut self) -> f64 {
         if self.place.taskbar.is_some() {
             return self.start_place();
+        }
+        if self.place.has_icons {
+            return self.first_icon();
         }
         let (items, minis) = (self.items(), self.minis());
         let side = self.place.side;

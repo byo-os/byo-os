@@ -180,7 +180,7 @@ impl<W: Write> Panel<W> {
                 self.reserves()
             );
         }
-        if is_active || self.always_hides() {
+        if is_active || self.always_hides() || self.is_in_corner() {
             return out;
         }
         let bar = format!("{OTHER}{number}");
@@ -192,7 +192,7 @@ impl<W: Write> Panel<W> {
             "+view {logo} class=\"flex items-center justify-center flex-none h-6 px-2\" {{
                 +view {logo}-i background-image=\"$img({image})\" class=\"{class}\" }}"
         );
-        for title in byo_kit::bar::titles(&self.tree) {
+        for title in self.titles() {
             let Some(n) = self.numbers.get(&title.id) else {
                 continue;
             };

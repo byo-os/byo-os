@@ -77,6 +77,8 @@ struct Shape {
     long: f64,
     thick: f64,
     is_row: bool,
+    /// The button for all apps is only its icon, in a circle.
+    is_round: bool,
 }
 
 impl Shape {
@@ -125,7 +127,11 @@ impl Shape {
     }
 
     fn start(&self) -> f64 {
-        if self.is_row { START } else { ROW }
+        match (self.is_row, self.is_round) {
+            (true, true) => self.across(),
+            (true, false) => START,
+            (false, _) => ROW,
+        }
     }
 
     /// Where the folders and the button at the end begin
@@ -256,8 +262,10 @@ pub struct Button {
 
 #[derive(Default)]
 pub struct Taskbar {
-    /// `dock` or `taskbar`. Anything else leaves it to the theme.
+    /// `dock`, `taskbar` or `icons`. Anything else leaves it to the theme.
     style: String,
+    /// The theme wants a round button for all apps, see `start-look`.
+    pub is_round: bool,
     /// Apps that are kept in the dock aren't there.
     has_no_pins: bool,
     grouping: Grouping,
@@ -297,11 +305,19 @@ impl Taskbar {
 
     /// `hint` is what the theme says.
     pub fn is_wanted(&self, hint: &str) -> bool {
-        let style = match &*self.style {
-            chosen @ ("dock" | "taskbar") => chosen,
+        self.style_or(hint) == "taskbar"
+    }
+
+    /// Whether minimized windows should be icons on the desktop
+    pub fn wants_icons(&self, hint: &str) -> bool {
+        self.style_or(hint) == "icons"
+    }
+
+    fn style_or<'a>(&'a self, hint: &'a str) -> &'a str {
+        match &*self.style {
+            chosen @ ("dock" | "taskbar" | "icons") => chosen,
             _ => hint,
-        };
-        style == "taskbar"
+        }
     }
 
     pub fn buttons(&self) -> &[Button] {
@@ -444,6 +460,7 @@ impl Launcher {
             },
             thick: self.place.taskbar.unwrap_or(USUAL),
             is_row,
+            is_round: self.taskbar.is_round,
         }
     }
 
@@ -867,10 +884,15 @@ impl Launcher {
         };
         let class = format!("flex-row items-center justify-center gap-1.5 {states}");
         let small = look.shape.is_row && look.shape.thick < 36.0;
+        // In a column, there is space for the name next to it.
+        let is_alone = look.shape.is_round && look.shape.is_row;
         look.part("all", area, None, (&class, HOVERS), |_, page| {
             let size = if small { "16" } else { "20" };
             let name = "fd:org.byo.Launcher sf:square.grid.3x3.fill";
             page.put("icon", "all-icon", &[val("name", name), val("size", size)]);
+            if is_alone {
+                return;
+            }
             let class = "text-sm font-semibold text-fg whitespace-nowrap";
             page.text("all-label", "BYO/OS", class);
         })
@@ -1054,6 +1076,7 @@ mod tests {
         long: 1000.0,
         thick: 40.0,
         is_row: true,
+        is_round: false,
     };
 
     #[test]
@@ -1091,11 +1114,23 @@ mod tests {
     }
 
     #[test]
+    fn a_round_button_for_all_apps() {
+        let shape = Shape {
+            is_round: true,
+            ..ROW_SHAPE
+        };
+        let plan = Plan::new(&shape, 1, 0, 1, 0);
+        assert_eq!(plan.area(Spot::Start), Some([4.0, 4.0, 32.0, 32.0]));
+        assert_eq!(plan.area(Spot::Pin(0)), Some([39.0, 4.0, 32.0, 32.0]));
+    }
+
+    #[test]
     fn a_column() {
         let shape = Shape {
             long: 800.0,
             thick: COLUMN,
             is_row: false,
+            is_round: false,
         };
         assert_eq!(shape.lanes(), 4);
         let plan = Plan::new(&shape, 5, 0, 2, 0);
@@ -1147,6 +1182,8 @@ mod tests {
         assert!(bar.set("dock-style", "dock") && !bar.is_wanted("taskbar"));
         assert!(bar.set("dock-style", "taskbar") && bar.is_wanted(""));
         assert!(bar.set("dock-style", "auto") && !bar.is_wanted("dock"));
+        assert!(bar.wants_icons("icons") && !bar.wants_icons("taskbar"));
+        assert!(bar.set("dock-style", "icons") && bar.wants_icons("") && !bar.is_wanted("taskbar"));
         assert!(!bar.set("dock-what", "x"));
         assert_eq!(thickness(Side::Top, Some(30.0)), 30.0);
         assert_eq!(thickness(Side::Bottom, Some(500.0)), USUAL);

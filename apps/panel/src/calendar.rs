@@ -22,6 +22,8 @@ pub struct Calendar {
     /// The one whose events are shown, and whose month
     day: Date,
     first: Weekday,
+    /// Someone has chosen it, instead of what is usual where they live.
+    has_own_first: bool,
     events: Vec<Event>,
     /// The request that wasn't answered yet, as what others say is too old
     asked: Option<u64>,
@@ -34,6 +36,7 @@ impl Default for Calendar {
             now: DateTime::default(),
             day: Date::default(),
             first: dates::first_day(),
+            has_own_first: false,
             events: Vec::new(),
             asked: None,
         }
@@ -65,7 +68,15 @@ impl Calendar {
         }
     }
 
+    /// What is usual can change, too.
+    pub fn follow(&mut self) {
+        if !self.has_own_first {
+            self.first = dates::first_day();
+        }
+    }
+
     pub fn set_first(&mut self, value: &str) {
+        self.has_own_first = matches!(value, "monday" | "sunday" | "saturday");
         self.first = match value {
             "monday" => Weekday::Monday,
             "sunday" => Weekday::Sunday,
@@ -122,7 +133,9 @@ fn name_of(day: Date, today: Date) -> String {
         0 => "Today".to_owned(),
         1 => "Tomorrow".to_owned(),
         -1 => "Yesterday".to_owned(),
-        _ => day.strftime("%A, %-d %B").to_string(),
+        _ => day
+            .strftime(&byo_kit::formats::shown("%A, %-d %B"))
+            .to_string(),
     }
 }
 
@@ -208,7 +221,10 @@ fn events(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
         let is_new = last.replace(day) != Some(day);
         let time = match event.is_bar() {
             true => "All day".to_owned(),
-            false => event.start.strftime("%H:%M").to_string(),
+            false => event
+                .start
+                .strftime(&byo_kit::formats::shown("%H:%M"))
+                .to_string(),
         };
         let title = match event.title.as_str() {
             "" => "Event",

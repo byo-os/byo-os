@@ -20,7 +20,8 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 | `backdrop` | behind windows |
 | `surface` | what is behind everything in a window |
 | `raised` | what lies on it: cards, menus, side bars |
-| `field` | where one can write |
+| `field`, `on-field` | where one can write, and text there, which is `fg` unless a theme says something else |
+| `tooltip`, `on-tooltip` | tooltips |
 | `titlebar`, `titlebar-inactive` | |
 | `titlebar-end`, `titlebar-inactive-end` | the same, unless a theme has a title bar that goes from one color to another |
 | `on-titlebar`, `on-titlebar-inactive` | text on these |

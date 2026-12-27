@@ -7,6 +7,7 @@ mod controls;
 mod edges;
 mod growth;
 mod manager;
+mod menubar;
 mod morph;
 mod origin;
 mod overview;
@@ -17,6 +18,7 @@ mod signs;
 mod spaces;
 mod swipe;
 mod switcher;
+mod tab;
 mod tiles;
 mod titlebar;
 mod views;
@@ -39,7 +41,7 @@ use byo::tree::ObjectTree;
 use byo_kit::objects::{is, text};
 use byo_kit::page::Parts;
 
-use controls::{Look, Side, Use};
+use controls::{Buttons, Look, Side, Use};
 use edges::{Course, Held, Pull};
 use manager::{Manager, Peek};
 use overview::Overview;
@@ -51,7 +53,8 @@ use tiles::{Snap, Tile, by_key, towards};
 use window::{Area, BAR, Decorations, Edges, Mode, Point, Size, Window};
 
 /// What other clients can ask for.
-const MESSAGES: [&str; 14] = [
+const MESSAGES: [&str; 15] = [
+    "show-menu",
     "to-space",
     "to-screen",
     "tile",
@@ -207,6 +210,9 @@ struct Daemon {
     manager: Manager,
     /// Objects of the types in [`OTHERS`]
     others: ObjectTree,
+    /// Menus that are shown in windows
+    bars: menubar::MenuBars,
+    tabs: tab::Tabs,
 }
 
 impl Handler for Daemon {
@@ -227,6 +233,7 @@ impl Handler for Daemon {
                 let is_other = |c: &&Command| kind(c).is_some();
                 let others: Vec<_> = commands.iter().filter(is_other).cloned().collect();
                 self.others.apply(&others, str::to_owned, |_, _| ());
+                self.bars.learn(&commands);
                 let has_screens = commands.iter().filter(|c| self.known.apply(c)).count() > 0;
                 if has_screens
                     && self.knows_screen()
@@ -278,6 +285,7 @@ impl Daemon {
         self.update_overview()?;
         self.move_views(now)?;
         self.update_full_bars()?;
+        self.update_menus()?;
         self.tell()
     }
 
@@ -320,6 +328,8 @@ impl Daemon {
             handles_rest: None,
             manager: Manager::default(),
             others: ObjectTree::new(),
+            bars: menubar::MenuBars::default(),
+            tabs: tab::Tabs::default(),
         }
     }
 
@@ -392,6 +402,7 @@ impl Daemon {
                     }
                     _ if self.shortcut(kind.as_str(), &id, &props)? => true,
                     _ if self.manager_event(kind.as_str(), &id, &props)? => true,
+                    _ if self.app_menu_event(kind.as_str(), &id, &props)? => true,
                     _ => self.event(&kind, &id, &props)?,
                 };
                 let handled = if handled { "true" } else { "false" };
@@ -500,6 +511,7 @@ impl Daemon {
                 self.move_to_screen(id, to, seat)
             }
             "minimize" => self.minimize(id, seat),
+            "show-menu" => self.open_first_menu(id, seat).map(|_| ()),
             "activate" => self.activate(id, seat),
             "close" => self.emit("close", id, &[]),
             _ => Ok(()),
@@ -666,6 +678,7 @@ impl Daemon {
             self.arrive(id, Instant::now());
         }
         self.read_icon(id);
+        self.bars.is_old = true;
         let window = self.windows.get_mut(id).expect("just added");
         window.shown_at = window.drawn_at();
         let is_placed = window.is_placed;
@@ -1423,6 +1436,7 @@ impl Daemon {
             return Ok(());
         }
         self.look = look;
+        self.follow_menus()?;
         for id in self.stack.clone() {
             if !self.windows[&id].look.is_built_like(&look) {
                 self.build_again(&id, look)?;
@@ -1602,6 +1616,13 @@ impl Daemon {
             _ => {}
         }
         match (kind, part) {
+            (EventKind::PointerDown, "menu") => {
+                let at = is_primary.then(|| point(props));
+                self.emit_activate(id, seat)?;
+                self.open_button_menu(id, seat, at)?;
+            }
+            (EventKind::PointerEnter | EventKind::PointerLeave, "menu")
+            | (EventKind::PointerUp | EventKind::Click, "menu") => {}
             (EventKind::PointerDown, _) if action.is_some() && !is_primary => {
                 if part == "maximize" {
                     self.open_window_menu(id, seat, None)?;
@@ -1636,7 +1657,7 @@ impl Daemon {
                 self.use_controls(id, |u| {
                     let was_hidden = match signs {
                         Signs::Dots => true,
-                        Signs::Squares => false,
+                        Signs::Squares | Signs::Arrows | Signs::Blocks => false,
                         // Themes can hide those of windows that aren't active.
                         Signs::Boxes => u.was_behind,
                     };
@@ -1780,6 +1801,12 @@ impl Daemon {
             let (prefix, path) = (window.prefix.clone(), window.path.clone());
             return self.proxy_event(kind, (&prefix, &part), &path, props);
         }
+        if let Some(handled) = self.tab_event(kind, &id, &part, props)? {
+            return Ok(handled);
+        }
+        if !waits && let Some(handled) = self.title_pressed(kind, &id, &part, props)? {
+            return Ok(handled);
+        }
         if let Some(handled) = self.control_event(kind, &id, &part, props)? {
             return Ok(handled);
         }
@@ -1847,9 +1874,14 @@ impl Daemon {
             }
             (EventKind::PointerDown, "fullbar") => Ok(true),
             (EventKind::DblClick, "bar" | "fullbar") => {
-                self.zoom(&id)?;
+                // It does what there is no button for.
+                match self.look.buttons == Buttons::SplitZoom && part == "bar" {
+                    true => self.minimize(&id, seat)?,
+                    false => self.zoom(&id)?,
+                }
                 Ok(true)
             }
+            (EventKind::PointerDown, name) if name.starts_with(menubar::MENUS) => Ok(true),
             (EventKind::PointerDown, edges) if is_primary => {
                 let edges = Edges::parse(edges);
                 if self.look.frame_moves() && !edges.is_corner() {

@@ -505,12 +505,20 @@ fn scrollbar_thumb_geometry(state: &ControlState) -> (f64, f64) {
 
 /// Given to a scroll-view if the theme wants scroll bars that are always there, next to what they scroll
 pub const ALWAYS: &str = "always";
-/// Given to scroll-views and scroll bars if the theme wants buttons at the ends of them: `ends`, or `together` for
-/// both after the track
+/// Given to scroll-views and scroll bars if the theme wants buttons at the ends of them: `ends`, `together` for
+/// both after the track, or `thumb`
 pub const ARROWS: &str = "arrows";
 pub const TOGETHER: &str = "together";
+/// They are on a knob that goes along the bar. How much of the content one sees is only a line behind it, and at the
+/// ends of the bar are small buttons that go to the start and to the end.
+pub const ON_KNOB: &str = "thumb";
+/// The length of that knob, and what the buttons at both ends take, in pixels
+const KNOB: f64 = 48.0;
+const ANCHORS: f64 = 16.0;
 /// Given to a scroll bar that ends before the corner where it would meet another one
 const CORNER: &str = "corner";
+/// Given to scroll-views and scroll bars if the theme wants the one that goes up and down at the left
+pub const AT_LEFT: &str = "mirrored";
 /// Given to a scroll bar that would take space, while there is nothing to scroll
 const AWAY: &str = "away";
 /// An app says that something lies on top of the edges of a scroll-view, such as a toolbar. The bars are where nothing
@@ -552,7 +560,14 @@ pub fn page_step(state: &ControlState, pressed_at: f64) -> f64 {
     let KindState::Scrollbar { viewport_size, .. } = &state.kind_state else {
         return 0.0;
     };
-    let (start, size) = scrollbar_thumb_geometry(state);
+    let (start, size) = match (is_on_knob(state), knob_way(state)) {
+        (true, Some(way)) => {
+            let track = way + KNOB;
+            let start = knob_offset(state) / 100.0 * way;
+            (start / track * 100.0, KNOB / track * 100.0)
+        }
+        _ => scrollbar_thumb_geometry(state),
+    };
     let page = viewport_size * PAGE;
     match pressed_at * 100.0 {
         at if at < start => -page,
@@ -623,7 +638,8 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
     // Modern track transitions both color and size (width for vertical, height for horizontal).
     let track_transition = scrollbar_track_transition(style, is_vertical);
     let classes = scrollbar_classes(state, style);
-    let has_arrows = has_arrows(state);
+    let is_on_knob = is_on_knob(state);
+    let has_arrows = has_arrows(state) && !is_on_knob;
     let is_classic = style == "classic";
     // A press on the track goes on until it is released.
     let track_events = match is_classic {
@@ -635,6 +651,9 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
     em.upsert_with("view", &format!("{id}-root"), &root, |em| {
         if has_arrows {
             scrollbar_arrow(em, state, "less")?;
+        }
+        if is_on_knob {
+            scrollbar_anchor(em, state, "start")?;
         }
         byo_write!(em,
             +view {format!("{id}-track")} class={classes.track}
@@ -661,6 +680,13 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
         )?;
         if has_arrows {
             scrollbar_arrow(em, state, "more")?;
+        }
+        if is_on_knob {
+            scrollbar_anchor(em, state, "end")?;
+            let none: [Prop; 0] = [];
+            em.patch_with("view", &format!("{id}-track"), &none, |em| {
+                scrollbar_knob(em, state)
+            })?;
         }
         Ok(())
     })
@@ -692,8 +718,19 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
         (false, false, true) => "absolute bottom-safe left-safe right-safe",
         (false, true, true) => "absolute bottom-safe left-safe right-safe-offset-4",
     };
+    let is_left = state.props.contains_key(AT_LEFT);
+    let place = match (is_left, is_vertical, has_corner) {
+        (true, true, _) => place.replace("right-", "left-"),
+        // The corner is at the other side, too.
+        (true, false, true) => match is_covered {
+            true => "absolute bottom-safe left-safe-offset-4 right-safe".to_owned(),
+            false => "absolute bottom-0 left-4 right-0".to_owned(),
+        },
+        _ => place.to_owned(),
+    };
     // Those on top of the content keep away from the edge, and from round corners of windows.
     let (track_place, thumb_size) = match is_vertical {
+        true if is_left => ("absolute left-0.5 top-1.5 bottom-1.5", "w-full"),
         true => ("absolute right-0.5 top-1.5 bottom-1.5", "w-full"),
         false => ("absolute bottom-0.5 left-1.5 right-1.5", "h-full"),
     };
@@ -724,6 +761,14 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
     };
     let duration = if is_classic { 100 } else { 300 };
     let skins = scrollbar_thumb_skins(state, style);
+    // What is only a line has to know which way it goes.
+    let (track, skins) = match is_on_knob(state) && !is_vertical {
+        true => (
+            format!("{track} skin-scroll-track-horizontal"),
+            format!("{skins} skin-scroll-thumb-horizontal"),
+        ),
+        false => (track, skins.to_owned()),
+    };
     // The lines in it are in the middle.
     let inside = match is_classic {
         true => " flex items-center justify-center",
@@ -750,6 +795,127 @@ fn scrollbar_grip_class(state: &ControlState) -> &'static str {
 /// Whether there are buttons at the ends
 pub fn has_arrows(state: &ControlState) -> bool {
     state.props.contains_key(ARROWS) && state.scrollbar_style() == "classic"
+}
+
+/// Whether these are on the knob
+pub fn is_on_knob(state: &ControlState) -> bool {
+    has_arrows(state) && state.props.get(ARROWS).is_some_and(|v| v == ON_KNOB)
+}
+
+/// How far the knob can go, in pixels. A scroll bar is as long as what it scrolls. There is no knob if that has no
+/// space for it, or if there is nothing to scroll.
+pub fn knob_way(state: &ControlState) -> Option<f64> {
+    let KindState::Scrollbar { viewport_size, .. } = &state.kind_state else {
+        return None;
+    };
+    let corner = if state.props.contains_key(CORNER) {
+        16.0
+    } else {
+        0.0
+    };
+    let way = viewport_size - ANCHORS - corner - KNOB;
+    (way >= 16.0 && !has_nothing_to_scroll(state)).then_some(way)
+}
+
+/// Where it is, in percent of that way
+fn knob_offset(state: &ControlState) -> f64 {
+    let KindState::Scrollbar {
+        content_size,
+        viewport_size,
+        ..
+    } = &state.kind_state
+    else {
+        return 0.0;
+    };
+    let position = state.props.get("scroll-position");
+    let position = position
+        .and_then(|v| crate::state::number(v))
+        .unwrap_or(0.0);
+    let most = content_size - viewport_size;
+    match most > 0.0 {
+        true => (position / most).clamp(0.0, 1.0) * 100.0,
+        false => 0.0,
+    }
+}
+
+fn knob_props(state: &ControlState) -> [Prop; 3] {
+    let is_vertical = state.is_vertical();
+    let KindState::Scrollbar { thumb_pressed, .. } = &state.kind_state else {
+        return std::array::from_fn(|_| Prop::val("class", "hidden"));
+    };
+    let (shown, size) = match (knob_way(state), is_vertical) {
+        (None, _) => ("hidden", ""),
+        (_, true) => ("flex flex-col items-center", "left-0 w-full"),
+        (_, false) => ("flex flex-row items-center", "top-0 h-full"),
+    };
+    let length = if is_vertical { "h" } else { "w" };
+    let pressed = match thumb_pressed {
+        true => " skin-scroll-knob-pressed",
+        false => "",
+    };
+    let class = format!("absolute {shown} {size} {length}-[{KNOB}px] skin-scroll-knob{pressed}");
+    let (place, other) = match is_vertical {
+        true => ("top", "left"),
+        false => ("left", "top"),
+    };
+    [
+        Prop::val("class", class),
+        Prop::val(place, format!("{:.2}%", knob_offset(state))),
+        Prop::val(other, "0"),
+    ]
+}
+
+/// The knob with both buttons. Its place is in percent of a view that ends before the track does, by the length of
+/// the knob.
+fn scrollbar_knob<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
+    let id = &state.id_prefix;
+    let way = match state.is_vertical() {
+        true => format!("absolute left-0 right-0 top-0 bottom-[{KNOB}px] pointer-events-none"),
+        false => format!("absolute top-0 bottom-0 left-0 right-[{KNOB}px] pointer-events-none"),
+    };
+    em.upsert_with(
+        "view",
+        &format!("{id}-way"),
+        &[Prop::val("class", way)],
+        |em| {
+            let mut props = knob_props(state).to_vec();
+            props.push(Prop::val(
+                "events",
+                "pointerdown,pointermove,pointerup,pointerenter,pointerleave",
+            ));
+            props.push(Prop::val("pointer-events", "auto"));
+            em.upsert_with("view", &format!("{id}-knob"), &props, |em| {
+                scrollbar_arrow(em, state, "less")?;
+                let class = "flex-1 min-w-0 min-h-0 pointer-events-none";
+                em.upsert(
+                    "view",
+                    &format!("{id}-between"),
+                    &[Prop::val("class", class)],
+                )?;
+                scrollbar_arrow(em, state, "more")
+            })
+        },
+    )
+}
+
+/// The small button at an end of a bar with such a knob
+fn scrollbar_anchor<W: io::Write>(
+    em: &mut Emitter<W>,
+    state: &ControlState,
+    name: &str,
+) -> io::Result<()> {
+    let size = match (state.is_vertical(), name) {
+        (true, "start") => "w-full h-[6px] mb-[2px]",
+        (true, _) => "w-full h-[6px] mt-[2px]",
+        (false, "start") => "h-full w-[6px] mr-[2px]",
+        (false, _) => "h-full w-[6px] ml-[2px]",
+    };
+    let props = [
+        Prop::val("class", format!("shrink-0 {size} skin-scroll-anchor")),
+        Prop::val("events", "pointerdown"),
+        Prop::val("pointer-events", "auto"),
+    ];
+    em.upsert("view", &format!("{}-{name}", state.id_prefix), &props)
 }
 
 fn scrollbar_arrow_class(state: &ControlState, name: &str) -> String {
@@ -831,6 +997,9 @@ pub fn patch_scrollbar_state<W: io::Write>(
                 @view {format!("{id}-{name}-sign")} class={scrollbar_sign_class(state, name)}
             )?;
         }
+    }
+    if is_on_knob(state) {
+        em.patch("view", &format!("{id}-knob"), &knob_props(state))?;
     }
     if style == "classic" {
         byo_write!(em, @view {format!("{id}-grip")} class={scrollbar_grip_class(state)})?;
@@ -929,6 +1098,7 @@ pub fn expand_scroll_view<W: io::Write>(
 
     let viewport_class = scroll_viewport_class(state);
     let arrows = state.props.get(ARROWS);
+    let is_left = state.props.contains_key(AT_LEFT);
     let corner = scroll_corner_class(state);
     let is_there = scroll_bars(state);
     let takes_space = scrollbar_style == "classic";
@@ -969,6 +1139,7 @@ pub fn expand_scroll_view<W: io::Write>(
                     style={scrollbar_style}
                     scroll-position={sv_scroll_y.to_string()}
                     if let Some(place) = arrows { arrows={place.as_str()} }
+                    if is_left { mirrored }
                     if show_x && corner.is_some() { corner }
                     if is_y_away { away }
                     if is_covered { covered }
@@ -979,6 +1150,7 @@ pub fn expand_scroll_view<W: io::Write>(
                     style={scrollbar_style}
                     scroll-position={sv_scroll_x.to_string()}
                     if let Some(place) = arrows { arrows={place.as_str()} }
+                    if is_left { mirrored }
                     if show_y && corner.is_some() { corner }
                     if is_x_away { away }
                     if is_covered { covered }
@@ -1003,7 +1175,11 @@ fn scroll_bars(state: &ControlState) -> (bool, bool) {
 /// What is between two scroll bars that the theme wants to be always there
 fn scroll_corner_class(state: &ControlState) -> Option<&'static str> {
     let is_wanted = state.props.contains_key(ALWAYS) && scroll_bars(state) == (true, true);
-    is_wanted.then_some("absolute right-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner")
+    let class = match state.props.contains_key(AT_LEFT) {
+        true => "absolute left-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner",
+        false => "absolute right-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner",
+    };
+    is_wanted.then_some(class)
 }
 
 /// The viewport is as high as its content (flex-auto), and grows or shrinks to the size of the root if that
@@ -1013,7 +1189,10 @@ fn scroll_corner_class(state: &ControlState) -> Option<&'static str> {
 pub fn scroll_viewport_class(state: &ControlState) -> String {
     let classes = state.props.get("class").map_or("", String::as_str);
     let (_, inside) = split_classes(classes);
+    let is_left = state.props.contains_key(AT_LEFT);
     let space = match scroll_bars(state) {
+        (true, true) if is_left => "ml-4 mb-4",
+        (true, false) if is_left => "ml-4",
         (true, true) => "mr-4 mb-4",
         (true, false) => "mr-4",
         (false, true) => "mb-4",
@@ -1039,7 +1218,11 @@ pub fn patch_scroll_view_state<W: io::Write>(
         Some(place) => Prop::val(ARROWS, place.clone()),
         None => Prop::remove(ARROWS),
     };
-    let mut props = vec![Prop::val("style", style), arrows];
+    let side = match state.props.contains_key(AT_LEFT) {
+        true => Prop::flag(AT_LEFT),
+        false => Prop::remove(AT_LEFT),
+    };
+    let mut props = vec![Prop::val("style", style), arrows, side];
     let (y, x) = state.scroll_axes();
     if y && x {
         let corner = scroll_corner_class(state);
@@ -1243,6 +1426,39 @@ mod tests {
             assert!(out.contains(part), "{part}: {out}");
         }
         assert!(!out.contains("order-"), "{out}");
+    }
+
+    #[test]
+    fn a_knob_with_both_arrows_goes_along_the_bar() {
+        let props = make_props(&[
+            ("style", "classic"),
+            ("arrows", "thumb"),
+            ("content-size", "1064"),
+            ("viewport-size", "564"),
+            ("scroll-position", "250"),
+        ]);
+        let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
+        // 564 without both ends and the knob
+        assert_eq!(knob_way(&state), Some(500.0));
+        let out = expand_to_string(|em| expand_scrollbar(em, &state));
+        for part in [
+            "sb-start ",
+            "sb-end ",
+            "bottom-[48px]",
+            "h-[48px] skin-scroll-knob\"",
+            "top=50.00%",
+            "skin-scroll-sign-up\"",
+        ] {
+            assert!(out.contains(part), "{part}: {out}");
+        }
+        assert_eq!(out.matches("sb-less class=").count(), 1, "{out}");
+        assert_eq!(page_step(&state, 0.5), 0.0);
+        assert!(page_step(&state, 0.4) < 0.0 && page_step(&state, 0.6) > 0.0);
+        // Without space for it, there is only the line.
+        let mut props = props;
+        props.insert("viewport-size".to_owned(), "70".to_owned());
+        let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
+        assert_eq!(knob_way(&state), None);
     }
 
     // ── Scrollbar ──────────────────────────────────────────────────

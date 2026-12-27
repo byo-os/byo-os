@@ -63,6 +63,18 @@ impl ShortcutProps {
                 .split_whitespace()
                 .any(|keys| is_match(keys, key, code, modifiers))
     }
+
+    /// Whether it is a modifier that was pressed twice: `Control*2`
+    fn matches_twice(&self, key: &str) -> bool {
+        let all = self.keys.as_deref().unwrap_or_default().split_whitespace();
+        let wanted = all.filter_map(|keys| keys.strip_suffix("*2"));
+        let mut wanted = wanted.map(|name| match name {
+            "Ctrl" => "Control",
+            "Super" => "Meta",
+            name => name,
+        });
+        !self.disabled && is_modifier(key) && wanted.any(|name| name == key)
+    }
 }
 
 fn is_match(keys: &str, key: &str, code: &str, modifiers: Modifiers) -> bool {
@@ -94,12 +106,21 @@ fn is_match(keys: &str, key: &str, code: &str, modifiers: Modifiers) -> bool {
 
 /// The object for a key that was pressed. The one that was made last counts.
 pub fn find(world: &World, key: &str, code: &str, modifiers: Modifiers) -> Option<Entity> {
+    find_with(world, |s| s.matches(key, code, modifiers))
+}
+
+/// The object for a modifier that was pressed twice, with nothing in between.
+pub fn find_twice(world: &World, key: &str) -> Option<Entity> {
+    find_with(world, |s| s.matches_twice(key))
+}
+
+fn find_with(world: &World, matches: impl Fn(&ShortcutProps) -> bool) -> Option<Entity> {
     let is_locked = world.contains_resource::<Locked>();
     let mut shortcuts = world.try_query::<(Entity, &ShortcutProps, &Made)>()?;
     let matching = shortcuts
         .iter(world)
         .filter(|(_, s, _)| s.while_locked || !is_locked)
-        .filter(|(_, s, _)| s.matches(key, code, modifiers));
+        .filter(|(_, s, _)| matches(s));
     matching.max_by_key(|(.., made)| made.0).map(|(e, ..)| e)
 }
 
@@ -135,5 +156,20 @@ mod tests {
         assert!(!is("a", "a", "KeyA", "") && !is("Shift+a", "A", "KeyA", "s"));
         assert!(!is("Enter", "Enter", "Enter", "") && !is("F", "F", "KeyF", ""));
         assert!(!is("Hyper+a", "a", "KeyA", "m"));
+        assert!(!is("Control*2", "Control", "ControlLeft", "c"));
+    }
+
+    #[test]
+    fn modifiers_that_are_pressed_twice() {
+        let is = |keys: &str, key: &str| {
+            let keys = Some(keys.to_owned());
+            let props = ShortcutProps {
+                keys,
+                ..Default::default()
+            };
+            props.matches_twice(key)
+        };
+        assert!(is("F5 Control*2", "Control") && is("Ctrl*2", "Control") && is("Super*2", "Meta"));
+        assert!(!is("Control*2", "Alt") && !is("Control", "Control") && !is("a*2", "a"));
     }
 }
