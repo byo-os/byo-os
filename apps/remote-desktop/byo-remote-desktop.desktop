@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Remote Desktop
+GenericName=Remote Desktop Viewer
+Comment=View and control the screens of other computers
+Keywords=remote;desktop;screen;sharing;vnc;ssh;control;viewer;
+Icon=org.byo.RemoteDesktop
+X-BYO-Icon=sf:display
+Exec=byo-remote-desktop
+Categories=Network;RemoteAccess;
+StartupWMClass=org.byo.RemoteDesktop
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-remote-desktop --settings
