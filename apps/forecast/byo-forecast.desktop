@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Weather
+GenericName=Weather forecast
+Comment=What the weather will be like
+Keywords=weather;forecast;rain;sun;temperature;wind;
+Icon=org.byo.Weather
+Exec=byo-forecast %u
+Categories=Utility;
+MimeType=x-scheme-handler/byo-weather;
+StartupWMClass=org.byo.Weather
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-forecast --settings
