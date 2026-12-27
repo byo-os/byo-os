@@ -36,6 +36,8 @@ pub struct Settings {
     pub is_draggable: bool,
     /// Whether the app wants to hear that someone shares one
     pub is_shared: bool,
+    /// Whether a single click is enough to choose one
+    pub is_quick: bool,
     pub autofocus: Option<Prop>,
     /// For the view around it, as they are
     pub outside: Vec<Prop>,
@@ -60,6 +62,7 @@ impl Settings {
             size: size.map(|s: u32| s.clamp(24, 160)),
             is_draggable: true,
             is_shared: has(props, "can-share"),
+            is_quick: has(props, "picks"),
             autofocus: props.iter().find(|p| p.key() == "autofocus").cloned(),
             outside: outside.chain([class]).collect(),
             inside: inside.join(" "),
@@ -276,7 +279,7 @@ impl View {
 
     fn draw_cell(&self, index: usize, look: &Look, page: &mut Page) {
         let item = [val("index", index.to_string())];
-        let events = match self.is_picker {
+        let events = match self.is_picker || self.settings.is_quick {
             true => "pointerdown,click,pointerenter",
             false => "pointerdown",
         };

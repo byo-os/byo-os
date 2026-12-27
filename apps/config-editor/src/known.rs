@@ -14,7 +14,7 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 57] = [
+pub static DOMAINS: [(&str, &str); 60] = [
     ("agents", "Agents"),
     ("appearance", "Colors, sizes and icons"),
     ("audio-recorder", "Audio Recorder"),
@@ -36,7 +36,9 @@ pub static DOMAINS: [(&str, &str); 57] = [
     ("files", "Files"),
     ("font-book", "Fonts"),
     ("global", "Fallback for all domains"),
+    ("home", "Home screen of a phone"),
     ("input", "Input methods"),
+    ("keyboard", "On-screen keyboard"),
     ("keys", "Keyboard shortcuts"),
     ("lock", "Lock screen"),
     ("machines", "Virtual Machines"),
@@ -57,6 +59,7 @@ pub static DOMAINS: [(&str, &str); 57] = [
     ("search", "File search"),
     ("share", "Sharing"),
     ("shelf", "Shelf"),
+    ("sidebars", "Sidebars of apps"),
     ("solitaire", "Solitaire"),
     ("speech", "Spoken text"),
     ("stocks", "Stocks"),
@@ -91,7 +94,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 324] = [
+static KEYS: [Known; 333] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -416,6 +419,10 @@ static KEYS: [Known; 324] = [
         "The sample text in the grid."),
     key("font-book", "grid-size", "60", &[],
         "The size of samples in the grid, in pixels."),
+    key("home", "pages", "[]", &[],
+        "The apps on the home screen, one line for each page. If not set, a default selection."),
+    key("home", "dock-size", "4", &["0", "1", "2", "3", "4"],
+        "How many of the apps kept in the dock are in the one of a phone."),
     key("input", "sources", "'abc'", &[],
         "The input languages, such as “abc japanese”. The first one is the default."),
     key("input", "predictions", "true", &[],
@@ -430,6 +437,18 @@ static KEYS: [Known; 324] = [
         "Fuzzy Pinyin: treat similar sounds as the same, such as z and zh."),
     key("input", "learn", "true", &[],
         "Suggest words that you chose before first."),
+    key("keyboard", "show", "'auto'", &["auto", "always", "never"],
+        "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."),
+    key("keyboard", "layouts", "'auto'", &[],
+        "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."),
+    key("keyboard", "size", "'normal'", &["small", "normal", "large"],
+        "How high the keys are."),
+    key("keyboard", "capitals", "true", &[],
+        "Start sentences with a capital letter."),
+    key("keyboard", "full-stops", "true", &[],
+        "Insert a full stop when you press the space bar twice."),
+    key("keyboard", "previews", "true", &[],
+        "Show the letter above your finger while you press a key."),
     key("keys", "keyboard-navigation", "false", &[],
         "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."),
     key("keys", "style", "'mac'", &["mac", "pc"],
@@ -580,6 +599,8 @@ static KEYS: [Known; 324] = [
         "The side of the screen the shelf is on. With “auto”, it’s on the right unless the dock is there."),
     key("shelf", "shortcut", "'Ctrl+Meta+S'", &[],
         "The keyboard shortcut that shows or hides the empty shelf. If empty, there is none."),
+    key("sidebars", "navigation-tabs", "''", &[],
+        "Where apps show their sidebar on a phone: “tabs” or “pages”, and “org.example.App=tabs” for single apps."),
     key("solitaire", "draw", "3", &[],
         "How many cards are dealt at once, 1 or 3."),
     key("solitaire", "scoring", "'standard'", &["standard", "vegas", "none"],

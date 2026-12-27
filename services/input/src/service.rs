@@ -10,7 +10,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 
-use crate::draw::{self, Content, Shown};
+use crate::draw::{self, Content, Shown, Strip};
 use crate::engine::{Composition, Engine, Key, Options};
 use crate::place::{Rect, at_caret};
 use crate::sources::{self, Needs, PLAIN, SOURCES, Source};
@@ -86,6 +86,8 @@ struct Person {
     /// On the screen
     rect: Option<Rect>,
     measure_at: Option<Instant>,
+    /// The candidate that was last moved to where one can see it, in the strip above a keyboard
+    revealed: usize,
     /// Of the window at the caret
     size: Option<(f64, f64)>,
     is_above: bool,
@@ -101,6 +103,15 @@ struct Question {
     target: String,
     /// So many characters were inserted after it was asked.
     ahead: usize,
+}
+
+/// A keyboard on the screen
+struct Keyboard {
+    /// Of its `reserve`
+    id: String,
+    height: f64,
+    /// So much of that at its top is for candidates. It can be 0.
+    strip: f64,
 }
 
 pub struct Service {
@@ -126,6 +137,7 @@ pub struct Service {
     seqs: HashMap<&'static str, u64>,
     questions: HashMap<(&'static str, u64), Question>,
     screen: (f64, f64),
+    keyboard: Option<Keyboard>,
     has_frame: bool,
     shortcuts: BTreeSet<&'static str>,
     tray: Option<Vec<Prop>>,
@@ -187,6 +199,7 @@ impl Person {
             caret: None,
             rect: None,
             measure_at: None,
+            revealed: 0,
             size: None,
             is_above: false,
             scrolled: 0.0,
@@ -243,6 +256,7 @@ impl Service {
             seqs: HashMap::new(),
             questions: HashMap::new(),
             screen: (0.0, 0.0),
+            keyboard: None,
             has_frame: false,
             shortcuts: BTreeSet::new(),
             tray: None,
@@ -253,7 +267,7 @@ impl Service {
 
     pub fn start(&mut self) {
         self.out.batch(|em| {
-            em.observe_many(&["seat", "components"])?;
+            em.observe_many(&["seat", "components", "reserve"])?;
             for (key, default) in SETTINGS {
                 let props = [
                     val("domain", "input"),
@@ -271,6 +285,8 @@ impl Service {
     fn tell(&mut self) {
         let lines = SOURCES.iter().map(|s| format!("{}={}", s.id, s.name));
         let mut props = vec![val("available", lines.collect::<Vec<_>>().join("\n"))];
+        let chosen = self.sources.iter().map(|s| s.id);
+        props.push(val("chosen", chosen.collect::<Vec<_>>().join("\n")));
         let missing = self.missing().map(|n| n.name());
         let missing = missing.collect::<Vec<_>>().join(", ");
         if self.was_loaded && !self.is_loading && !missing.is_empty() {
@@ -436,11 +452,30 @@ impl Service {
         let target = person.targets.last().cloned();
         let mut state = vec![val("seat", seat), val("source", source.id)];
         state.extend(person.previous.map(|p| val("previous", p.id)));
+        let number = person.number;
         let id = format!("person-{}", plain_id(seat));
-        self.out.batch(|em| em.upsert("state", &id, &state));
+        self.out.batch(|em| {
+            em.upsert("state", &id, &state)?;
+            // A keyboard on the screen has other letters on its keys then.
+            let props = [val("seat", seat), val("source", source.id)];
+            em.upsert("input-source", &format!("source-{number}"), &props)
+        });
         self.update_ime(seat);
         if is_shown {
             self.flash(seat, target);
+        }
+    }
+
+    /// Someone else has a choice of them, such as the keyboard on the screen.
+    fn use_source(&mut self, props: &[Prop]) {
+        let source = get(props, "source").and_then(sources::find);
+        let source = source.filter(|s| self.sources.contains(s));
+        let seat = get(props, "seat").unwrap_or(&self.last_seat).to_owned();
+        if let (Some(source), Some(person)) = (source, self.people.get(&seat))
+            && person.source != source
+        {
+            self.last_seat.clone_from(&seat);
+            self.switch(&seat, source, false);
         }
     }
 
@@ -1078,7 +1113,8 @@ impl Service {
                     "measure" => self.answer("measure", seq, &props),
                     _ => {}
                 },
-                Command::Message { kind, .. } => match kind.as_str() {
+                Command::Message { kind, props, .. } => match kind.as_str() {
+                    "use" => self.use_source(&props),
                     "fetch" => self.fetch(),
                     "forget" => self.forget(),
                     _ => {}
@@ -1089,6 +1125,17 @@ impl Service {
                 }
                 Command::Upsert { kind, id, .. } if kind == "seat" => self.arrive(&id),
                 Command::Destroy { kind, id } if kind == "seat" => self.leave(&id),
+                Command::Upsert { kind, id, props } if kind == "reserve" => {
+                    if has(&props, "keyboard") {
+                        let side = |name| number(&props, name).unwrap_or(0.0);
+                        let (height, strip) = (side("bottom"), side("candidates"));
+                        let id = id.to_string();
+                        self.keyboard = Some(Keyboard { id, height, strip });
+                    }
+                }
+                Command::Destroy { kind, id } if kind == "reserve" => {
+                    self.keyboard.take_if(|k| id == k.id.as_str());
+                }
                 Command::Upsert { kind, props, .. } if kind == "components" => {
                     let version = get(&props, "version").map(str::to_owned);
                     let old = std::mem::replace(&mut self.components, version);
@@ -1120,6 +1167,7 @@ impl Service {
             if person.has_ime {
                 em.destroy("ime", &format!("method-{}", person.number))?;
             }
+            em.destroy("input-source", &format!("source-{}", person.number))?;
             em.destroy("state", &id)
         });
         if self.last_seat == seat {
@@ -1170,17 +1218,53 @@ impl Service {
         if !self.has_frame {
             return;
         }
-        let screen = self.screen;
+        let keyboard = self.keyboard.as_ref();
+        // What is below a keyboard can't be seen.
+        let bottom = self.screen.1 - keyboard.map_or(0.0, |k| k.height);
+        let screen = (self.screen.0, bottom.max(0.0));
+        let strip = keyboard.filter(|k| k.strip > 0.0).map(|k| Strip {
+            y: screen.1,
+            height: k.strip,
+        });
+        // What someone types with is only shown for a moment, also then.
+        let is_in_strip = |content: &Content| {
+            let is_brief = matches!(content, Content::Source(..));
+            strip.filter(|_| !is_brief)
+        };
         let contents = self.people.iter().filter_map(|(seat, person)| {
+            let content = self.content(person)?;
             // It would only jump from somewhere else.
-            person.rect?;
-            Some((seat.clone(), self.content(person)?))
+            let has_place = person.rect.is_some() || is_in_strip(&content).is_some();
+            has_place.then(|| (seat.clone(), content))
         });
         let mut contents: HashMap<String, Content> = contents.collect();
         let mut windows = Vec::new();
+        let mut revealed = Vec::new();
         for (seat, person) in &mut self.people {
-            let (Some(content), Some(rect)) = (contents.remove(seat), person.rect) else {
+            let Some(content) = contents.remove(seat) else {
                 (person.size, person.is_above) = (None, false);
+                continue;
+            };
+            if let Some(place) = is_in_strip(&content) {
+                (person.size, person.is_above) = (None, false);
+                let current = match &content {
+                    Content::Choices(choices) => choices.current.unwrap_or(0),
+                    _ => 0,
+                };
+                if std::mem::replace(&mut person.revealed, current) != current {
+                    revealed.push(draw::choice_id(person.number, current));
+                }
+                let shown = Shown {
+                    number: person.number,
+                    content,
+                    lang: person.source.lang,
+                    at: None,
+                };
+                windows.push(draw::strip(&shown, place));
+                continue;
+            }
+            // Only what is in the strip needs none.
+            let Some(rect) = person.rect else {
                 continue;
             };
             let at = person.size.map(|size| {
@@ -1197,6 +1281,9 @@ impl Service {
         }
         let mut page = Page::new(());
         self.drawn.update("all", windows, &mut page);
+        for candidate in &revealed {
+            page.message("reveal", candidate, &[]);
+        }
         page.send(&self.out);
     }
 

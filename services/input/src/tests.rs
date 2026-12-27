@@ -461,3 +461,36 @@ fn something_that_does_not_know_where_its_caret_is() {
     let out = t.send("!resize 1 c1 width=300 height=40");
     has(&out, "left-[10px] top-[720px]");
 }
+
+#[test]
+fn a_keyboard_on_the_screen() {
+    let mut t = start("abc pinyin");
+    t.service.loaded(words());
+    let out = t.send(".use input:methods source=pinyin seat=c:s");
+    has(&out, "+ime method-1");
+    has(&out, "+input-source source-1 seat=c:s source=pinyin");
+    // Only what someone has chosen in the settings
+    lacks(
+        &t.send(".use input:methods source=korean seat=c:s"),
+        "source=korean",
+    );
+    has(
+        &t.send("!change 0 set-sources value=\"abc\\npinyin\\nkorean\" type=list"),
+        "chosen=\"abc\\npinyin\\nkorean\"",
+    );
+    t.focus();
+    // That of a dock is no keyboard.
+    t.send("+reserve launcher:dock bottom=80");
+    t.send("+reserve keyboard:space bottom=300 keyboard candidates=44");
+    // Nobody has to know where the caret is.
+    let out = t.type_in("ni");
+    has(&out, "top-[500px] w-full h-[44px]");
+    has(&out, "+view c1-i0");
+    lacks(&out, "c1-i0-n");
+    has(&t.key("ArrowRight", ""), ".reveal c1-i1");
+    has(&t.send("!click 0 c1-i0 seat=c:s"), ".text a:f text=");
+    // Without it, all is at the caret again.
+    t.type_in("ni");
+    t.send("-reserve launcher:dock");
+    has(&t.send("-reserve keyboard:space"), "-view c1");
+}

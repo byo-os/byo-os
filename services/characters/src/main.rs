@@ -459,6 +459,18 @@ impl Characters {
                     }
                     page.send(&self.out);
                 }
+                Told::Chosen { .. } if matches!(place, Place::View(_)) => {
+                    let used = self.used.clone();
+                    let about = self.view(place).map(|v| v.about(&used));
+                    let about = about.unwrap_or_default();
+                    // It counts as used, as in the picker.
+                    if let (Place::View(id), Some(text)) = (place, get(&about, "text"))
+                        && !text.is_empty()
+                    {
+                        self.emit("open", id, &about);
+                        self.note(text);
+                    }
+                }
                 one => match place {
                     Place::View(id) => self.tell(id, &one),
                     Place::Picker(number) => self.told_picker(*number, &one),

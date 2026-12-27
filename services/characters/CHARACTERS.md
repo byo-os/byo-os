@@ -17,6 +17,7 @@ characters, have a frame with their short name or code. Combining marks are on a
 | `category` | the ID of one, `emoji-smileys` by default, see below |
 | `text` | something to search for. If it isn't empty, `category` doesn't matter |
 | `size` | of a cell in pixels, from 24 to 160, 48 by default |
+| `picks` | one click is enough for `!open`, and the character counts as used, for a panel or keyboard to choose from |
 | `can-share` | the menu of a character has “Share…”, and the app gets `!share` |
 | `class`, `width`, `height`, `autofocus` | as on views. The class is `w-full h-full` by default |
 

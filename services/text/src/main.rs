@@ -644,15 +644,29 @@ impl Daemon {
         let (caret, index) = field.caret_of(seat).unwrap_or_default();
         let (caret, index) = (format!("{}:{caret}", self.client), index.to_string());
         let (text, secret) = (field.editor.text(), field.is_secret());
+        // A text can be long, and whoever asks may only need what is next to the caret.
+        let most = prop(props, "around").and_then(|n| n.parse::<usize>().ok());
+        let most = most.unwrap_or(usize::MAX);
+        let start = text[..range.start].char_indices().rev();
+        let start = start.take(most).last().map_or(range.start, |(i, _)| i);
+        let mut end = text[range.end..].char_indices();
+        let end = end.nth(most).map_or(text.len(), |(i, _)| range.end + i);
         let part = |range| if secret { "" } else { &text[range] };
-        let (before, after) = (part(0..range.start), part(range.end..text.len()));
+        let (before, after) = (part(start..range.start), part(range.end..end));
         let selected = part(range);
-        em.frame(|em| {
-            byo_write!(em,
-                .text-context {seq} before={before} selected={selected} after={after}
-                    caret={caret.as_str()} caret-index={index.as_str()}
-            )
-        })
+        let mut answer = vec![
+            Prop::val("before", before),
+            Prop::val("selected", selected),
+            Prop::val("after", after),
+            Prop::val("caret", caret),
+            Prop::val("caret-index", index),
+        ];
+        // For the return key and capital letters of a keyboard on the screen
+        answer.extend(field.editor.is_multiline.then(|| Prop::flag("multiline")));
+        for name in ["enter", "capitals"] {
+            answer.extend(field.said(name).map(|v| Prop::val(name, v)));
+        }
+        em.frame(|em| em.response("text-context", seq, &answer))
     }
 
     fn event(

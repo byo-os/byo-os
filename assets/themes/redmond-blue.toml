@@ -445,6 +445,15 @@ scroll-corner = "bg-surface"
 scroll-sign = "w-[6px] h-[6px] border-r-2 border-b-2 border-[#4d6185]"
 scroll-sign-disabled = "opacity-50"
 
+# The keyboard on the screen
+keyboard = "bg-surface border-t border-line-strong inside-fg-normal"
+keyboard-key = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4] inside-fg-normal"
+keyboard-key-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+keyboard-key-special = "bg-[linear-gradient(to_bottom,control_0%,control-pressed_100%)]"
+keyboard-key-primary = "border-accent-pressed bg-[linear-gradient(to_bottom,accent_0%,accent-pressed_100%)] edge-none"
+keyboard-key-primary-pressed = "border-accent-pressed bg-[linear-gradient(to_bottom,accent-pressed_0%,accent_100%)] edge-none"
+keyboard-preview = "rounded-menu bg-raised border border-line shadow-md inside-fg-normal"
+
 # Images that are there instead of the background, borders and edges of these skins, if there are files such as
 # `redmond-blue/button.png`, `button@2x.png` and `button@3x.png` next to this one. Without them, the classes count.
 # How large they are, and what is on them, is in THEMES.md.

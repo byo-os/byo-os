@@ -140,6 +140,36 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     // Around a picture or page that one looks at or works on
     ("canvas", "bg-control/30"),
+    // The keyboard on the screen, its keys, those that type nothing, the one that does what the field is for, and the letter
+    // above a finger
+    (
+        "keyboard",
+        "bg-surface border-t border-line shadow-lg inside-fg-normal",
+    ),
+    (
+        "keyboard-key",
+        "rounded-lg bg-raised dark:bg-control border border-control-line shadow-sm inside-fg-normal",
+    ),
+    (
+        "keyboard-key-special",
+        "bg-control dark:bg-control/50 shadow-none",
+    ),
+    (
+        "keyboard-key-pressed",
+        "bg-control-pressed dark:bg-control-pressed shadow-none",
+    ),
+    (
+        "keyboard-key-primary",
+        "bg-accent dark:bg-accent border-accent-line",
+    ),
+    (
+        "keyboard-key-primary-pressed",
+        "bg-accent-pressed dark:bg-accent-pressed border-accent-pressed shadow-none",
+    ),
+    (
+        "keyboard-preview",
+        "rounded-xl bg-raised border border-line shadow-lg inside-fg-normal",
+    ),
     // What a notification offers
     ("card-button", "rounded bg-control inside-fg-normal"),
     ("card-button-label", "text-fg"),
@@ -325,6 +355,10 @@ const WIDGETS: &[(&str, &str)] = &[
     ("tab-right", "hidden"),
     ("tab-right-hover", ""),
     ("tab-right-selected", ""),
+    // Tabs of an app at the bottom of a phone
+    ("bottom-bar", "bg-raised border-t border-line-faint"),
+    ("bottom-bar-item", ""),
+    ("bottom-bar-item-selected", ""),
     (
         "stepper",
         "rounded-control border bg-control border-control-line relief-[0.1] shadow-sm \

@@ -252,6 +252,13 @@ fn context_for_input_methods() {
         ".text-context 7 before=\"one \" selected=two after=\"\"",
     );
     has(&out, "caret=text:app_-f-t0 caret-index=4");
+    has_not(&out, "multiline");
+    // Only what is next to the caret
+    let mut t = Test::new("default-value=\"one twö\" multiline enter=send");
+    t.event("keydown", "key=ArrowLeft");
+    let out = t.send(&format!("?text-context 8 {ROOT} seat=c:s around=2"));
+    has(&out, ".text-context 8 before=tw selected=\"\" after=ö");
+    has(&out, "caret-index=6 multiline enter=send");
     // Passwords stay secret.
     let mut t = Test::new("default-value=hunter2 purpose=password");
     let out = t.send(&format!("?text-context 7 {ROOT} seat=c:s"));

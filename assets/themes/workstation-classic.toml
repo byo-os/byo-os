@@ -460,3 +460,12 @@ scroll-sign-down = "w-[13px] h-[11px] bg-[conic-gradient(from_329.4deg_at_50%_10
 scroll-sign-left = "w-[11px] h-[13px] bg-[conic-gradient(from_59.4deg_at_0%_50%,#0000_0%,edge-light_0.5%_8.5%,edge-dark_8.5%_16.5%,#0000_17%_100%)]"
 scroll-sign-right = "w-[11px] h-[13px] bg-[conic-gradient(from_239.4deg_at_100%_50%,#0000_0%,edge-dark_0.5%_8.5%,edge-light_8.5%_16.5%,#0000_17%_100%)]"
 scroll-sign-disabled = "opacity-50"
+
+# The keyboard on the screen
+keyboard = "bg-surface edge-[edge-light_edge-dark] inside-fg-normal"
+keyboard-key = "bg-control edge-[edge-light_edge-dark] inside-fg-normal"
+keyboard-key-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
+keyboard-key-special = "bg-control-pressed"
+keyboard-key-primary = "bg-accent"
+keyboard-key-primary-pressed = "bg-accent-pressed edge-[edge-dark_edge-light]"
+keyboard-preview = "bg-surface edge-[edge-light_edge-dark] inside-fg-normal"

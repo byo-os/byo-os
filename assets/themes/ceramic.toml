@@ -454,3 +454,12 @@ scroll-sign-left = "w-[4px] h-[7px] bg-[conic-gradient(from_48.8deg_at_0%_50%,tr
 scroll-sign-right = "w-[4px] h-[7px] bg-[conic-gradient(from_228.8deg_at_100%_50%,transparent_0%,fg_1.5%,fg_21.4%,transparent_22.9%_100%)]"
 scroll-sign-disabled = "opacity-50"
 
+# The keyboard on the screen
+keyboard = "bg-surface border-t border-line-strong inside-fg-normal"
+keyboard-key = "rounded-control border border-control-line border-t-[#f6f0ea] border-b-[#85817b] bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#fffffa_0%,control_45%,#e0d9d1_100%)] edge-none shadow-[0px_1px_0px_#0000001e] inside-fg-normal"
+keyboard-key-pressed = "border-control-hover-line bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#d4cdc5_0%,#dcd5cd_40%,#e6dfd7_100%)] edge-none"
+keyboard-key-special = "bg-[linear-gradient(to_bottom,control_0%,control-pressed_100%)]"
+keyboard-key-primary = "border-accent-pressed bg-[linear-gradient(to_bottom,accent_0%,accent-pressed_100%)] edge-none"
+keyboard-key-primary-pressed = "border-accent-pressed bg-[linear-gradient(to_bottom,accent-pressed_0%,accent_100%)] edge-none"
+keyboard-preview = "rounded-menu bg-raised border border-line shadow-md inside-fg-normal"
+

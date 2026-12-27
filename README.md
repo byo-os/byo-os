@@ -30,9 +30,10 @@ system/orchestrator   process manager + APC router
 services/controls     controls daemon (button, slider, checkbox)
 services/text         text daemon (text-field)
 services/windows      window daemon (app-window)
+services/keyboard     on-screen keyboard, for phones
 services/wayland      Wayland and X11 apps
 system/boot           starts it as the whole screen, for a custom distribution
-examples/ime          input methods and an on-screen keyboard
+examples/ime          simple input methods and an on-screen keyboard, in Python
 ```
 
 ## Running

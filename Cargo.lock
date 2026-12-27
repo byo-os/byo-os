@@ -2811,6 +2811,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-keyboard"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-keyring"
 version = "0.1.0"
 dependencies = [

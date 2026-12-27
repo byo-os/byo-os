@@ -1,0 +1,395 @@
+//! What one sees: the keys, what is above a finger, and the emoji.
+
+use byo::Prop;
+use byo_kit::motion::FIRM;
+use byo_kit::out::{clean, flag, val};
+use byo_kit::page::{Page as Out, Part};
+
+use crate::board::{Act, Board, CATEGORIES, Enter, Key, Page, Rect};
+
+/// Above windows and their panels, but below menus and what an input method shows
+const ORDER: &str = "895000";
+
+/// The preview of a letter, compared with its key
+const WIDER: f64 = 18.0;
+const PREVIEW: (f64, f64) = (46.0, 56.0);
+/// Between that and the key
+const ABOVE: f64 = 2.0;
+/// How close to the edges of the screen it may be
+const EDGE: f64 = 4.0;
+
+/// Variants next to each other, and languages below each other
+const CELL: (f64, f64) = (40.0, 48.0);
+const LINE: (f64, f64) = (220.0, 44.0);
+const PADDING: f64 = 5.0;
+
+/// What is above a finger that holds a key
+#[derive(Debug, Clone, PartialEq)]
+pub struct Popup {
+    pub at: Rect,
+    pub items: Vec<String>,
+    pub chosen: Option<usize>,
+    /// Languages, which have names instead of single letters
+    pub is_list: bool,
+}
+
+/// How Shift is drawn
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum ShiftLook {
+    #[default]
+    Off,
+    On,
+    Locked,
+}
+
+/// What the keys look like besides where they are
+pub struct Look<'a> {
+    pub pressed: Vec<&'a str>,
+    pub shift: ShiftLook,
+    pub enter: Enter,
+    /// On the space bar
+    pub language: &'a str,
+    pub category: usize,
+    /// A finger moves the caret, so the keys mean nothing.
+    pub is_moving: bool,
+}
+
+pub fn frame(page: &mut Out) {
+    let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
+    // Only there to know how large the screen is
+    let props = [
+        val("order", "-1000"),
+        val("class", class),
+        val("events", "resize"),
+    ];
+    page.put("view", "screen", &props);
+    let class = format!("{class} overflow-clip");
+    let props = [val("order", ORDER), val("class", class)];
+    page.put_with("view", "all", &props, |_| ());
+}
+
+/// Where everything is on the screen. While it isn't shown, it is right below that.
+pub fn place(board: &Board, is_shown: bool, moves: bool) -> Vec<Prop> {
+    let height = board.height;
+    let y = if is_shown { 0.0 } else { height };
+    let class = format!(
+        "absolute left-0 bottom-0 w-full h-[{height:.0}px] skin-keyboard pointer-events-auto"
+    );
+    let transition = match moves {
+        true => format!("translate-y {}", FIRM.name()),
+        false => "none".to_owned(),
+    };
+    vec![
+        val("class", class),
+        // Nothing below it should get those.
+        val("events", "pointerdown, scroll"),
+        val("translate-y", format!("{y:.0}")),
+        val("transition", transition),
+    ]
+}
+
+/// What the keys are in. It gets all fingers itself, as only it knows which key is the closest one.
+pub fn pad(board: &Board) -> [Prop; 3] {
+    let (x, width, height) = (board.x, board.width, board.inner);
+    let class = format!("absolute left-[{x:.0}px] top-0 w-[{width:.0}px] h-[{height:.0}px]");
+    [
+        val("class", class),
+        val(
+            "events",
+            "pointerdown verbose, pointermove verbose, pointerup verbose, pointercancel verbose, \
+             lostpointercapture",
+        ),
+        // Right away: nothing scrolls there, and what holding means is up to us.
+        val("touch-action", "none"),
+    ]
+}
+
+fn within(at: Rect) -> String {
+    let Rect { x, y, w, h } = at;
+    format!("absolute left-[{x:.1}px] top-[{y:.1}px] w-[{w:.1}px] h-[{h:.1}px]")
+}
+
+/// The name of an icon, and what is shown if the computer doesn't have it
+struct Symbol(&'static str, &'static str);
+
+/// Only what isn't about typing has an icon, as these can have any color.
+fn symbol_of(act: &Act) -> Option<Symbol> {
+    Some(match act {
+        Act::Globe => Symbol("sf:globe fd:preferences-desktop-locale", "🌐"),
+        Act::Page(Page::Emoji) => Symbol("sf:face.smiling fd:face-smile", "☺"),
+        _ => return None,
+    })
+}
+
+fn label_of<'a>(act: &'a Act, look: &Look<'a>) -> &'a str {
+    match act {
+        Act::Type(sign) => &sign.label,
+        Act::Space => look.language,
+        Act::Page(Page::Letters) => "ABC",
+        Act::Page(Page::Numbers) => "123",
+        Act::Page(Page::Symbols) => "#+=",
+        Act::Category(i) => CATEGORIES[*i].1,
+        Act::Shift if look.shift == ShiftLook::Locked => "⇪",
+        Act::Shift => "⇧",
+        Act::Backspace => "⌫",
+        Act::Hide => "⌄",
+        Act::Return => match look.enter {
+            Enter::Return => "↩",
+            Enter::Search => "Search",
+            Enter::Go => "Go",
+            Enter::Send => "Send",
+            Enter::Next => "Next",
+            Enter::Done => "Done",
+        },
+        _ => "",
+    }
+}
+
+fn key(key: &Key, look: &Look) -> Part {
+    Part::new("view", format!("key-{}", key.id), |id, page| {
+        let act = &key.act;
+        let is_pressed = look.pressed.contains(&key.id.as_str());
+        let is_chosen = matches!(act, Act::Category(i) if *i == look.category);
+        let skin = match act {
+            _ if key.is_quiet && (is_pressed || is_chosen) => "rounded-item bg-selected",
+            _ if key.is_quiet => "rounded-item",
+            // One that does something else than a new line stands out.
+            Act::Return if look.enter != Enter::Return => {
+                "skin-keyboard-key skin-keyboard-key-special skin-keyboard-key-primary"
+            }
+            Act::Type(_) | Act::Space => "skin-keyboard-key",
+            // It types capital letters now, so it looks like them.
+            Act::Shift if look.shift != ShiftLook::Off => "skin-keyboard-key",
+            _ => "skin-keyboard-key skin-keyboard-key-special",
+        };
+        let pressed = match act {
+            _ if !is_pressed || key.is_quiet => "",
+            Act::Return if look.enter != Enter::Return => " skin-keyboard-key-primary-pressed",
+            _ => " skin-keyboard-key-pressed",
+        };
+        let place = within(key.at);
+        let class = format!(
+            "{place} flex-row items-center justify-center pointer-events-none {skin}{pressed}"
+        );
+        page.view(id, &class, |page| {
+            if look.is_moving {
+                return;
+            }
+            if let Some(Symbol(name, other)) = symbol_of(act) {
+                let color = if key.is_quiet {
+                    "text-fg-muted"
+                } else {
+                    "text-fg"
+                };
+                let props = [
+                    val("name", name),
+                    val("size", if key.is_quiet { "19" } else { "20" }),
+                    val("class", color),
+                ];
+                page.put_with("icon", &format!("{id}-icon"), &props, |page| {
+                    page.text(&format!("{id}-other"), other, &format!("text-lg {color}"));
+                });
+                return;
+            }
+            let label = label_of(act, look);
+            let size = match act {
+                Act::Type(_) if label.chars().count() == 1 => "text-[22px] text-fg",
+                Act::Type(_) => "text-[17px] text-fg",
+                Act::Category(_) => "text-[18px] text-fg",
+                Act::Space => "text-[14px] text-fg-muted",
+                Act::Return if look.enter != Enter::Return => "text-[16px] text-on-accent",
+                Act::Shift | Act::Backspace | Act::Return => "text-[20px] text-fg",
+                Act::Hide => "text-[24px] text-fg-muted",
+                _ => "text-[15px] text-fg",
+            };
+            if !label.is_empty() {
+                let class = format!("{size} whitespace-nowrap select-none");
+                page.text(&format!("{id}-text"), label, &class);
+            }
+        });
+    })
+}
+
+pub fn keys(board: &Board, look: &Look) -> Vec<Part> {
+    board.keys.iter().map(|k| key(k, look)).collect()
+}
+
+/// The emoji, in a view that keeps the focus where the text goes
+pub fn emoji(board: &Board, category: usize) -> Option<Part> {
+    let mut at = board.grid?;
+    at.x += board.x;
+    Some(Part::new("view", "emoji", |id, page| {
+        let props = [val("class", within(at)), flag("focus-over")];
+        page.put_with("view", id, &props, |page| {
+            let props = [
+                val("category", CATEGORIES[category].0),
+                val("size", "44"),
+                flag("picks"),
+                val("class", "w-full h-full"),
+            ];
+            page.put("character-view", "characters", &props);
+        });
+    }))
+}
+
+/// The letter above the finger that is on it
+pub fn preview(id: &str, key: &Key, label: &str, board: &Board, screen: (f64, f64)) -> Part {
+    let wide = (key.at.w + WIDER).max(PREVIEW.0);
+    let x = board.x + key.at.x + (key.at.w - wide) / 2.0;
+    let at = Rect {
+        x: x.min(screen.0 - EDGE - wide).max(EDGE),
+        y: screen.1 - board.height + key.at.y - ABOVE - PREVIEW.1,
+        w: wide,
+        h: PREVIEW.1,
+    };
+    Part::new("view", id, |id, page| {
+        let place = within(at);
+        let class = format!(
+            "{place} flex-row items-center justify-center pointer-events-none skin-keyboard-preview"
+        );
+        page.view(id, &class, |page| {
+            let class = "text-[32px] text-fg whitespace-nowrap select-none";
+            page.text(&format!("{id}-text"), label, class);
+        });
+    })
+}
+
+/// How large the cells of one with so many are, on that screen
+fn cell(count: usize, is_list: bool, screen: f64) -> (f64, f64) {
+    match is_list {
+        true => LINE,
+        false => {
+            let most = (screen - 2.0 * (EDGE + PADDING)) / count.max(1) as f64;
+            (CELL.0.min(most), CELL.1)
+        }
+    }
+}
+
+impl Popup {
+    /// One above a key, with the first item right above it if there is space
+    pub fn new(
+        key: &Key,
+        items: Vec<String>,
+        is_list: bool,
+        board: &Board,
+        screen: (f64, f64),
+    ) -> Self {
+        let (w, h) = cell(items.len(), is_list, screen.0);
+        let (wide, high) = match is_list {
+            true => (w, h * items.len() as f64),
+            false => (w * items.len() as f64, h),
+        };
+        let (wide, high) = (wide + 2.0 * PADDING, high + 2.0 * PADDING);
+        let middle = board.x + key.at.x + key.at.w / 2.0;
+        let x = middle - w.min(CELL.0) / 2.0 - PADDING;
+        let at = Rect {
+            x: x.min(screen.0 - EDGE - wide).max(EDGE),
+            y: (screen.1 - board.height + key.at.y - ABOVE - high).max(EDGE),
+            w: wide,
+            h: high,
+        };
+        let mut popup = Self {
+            at,
+            items,
+            chosen: None,
+            is_list,
+        };
+        if !is_list {
+            popup.choose(middle, at.y);
+        }
+        popup
+    }
+
+    /// The finger is there on the screen. It doesn't have to be on the letters, which are above it.
+    pub fn choose(&mut self, x: f64, y: f64) {
+        let count = self.items.len();
+        let (along, start, size) = match self.is_list {
+            true => (y, self.at.y, self.at.h),
+            false => (x, self.at.x, self.at.w),
+        };
+        let part = (along - start - PADDING) / ((size - 2.0 * PADDING) / count as f64);
+        // In a list, one that is still on its key has chosen nothing.
+        let is_in = !self.is_list || part < count as f64;
+        let index = (part.max(0.0) as usize).min(count.saturating_sub(1));
+        self.chosen = is_in.then_some(index);
+    }
+
+    pub fn part(&self, id: &str) -> Part {
+        let way = if self.is_list { "flex-col" } else { "flex-row" };
+        Part::new("view", id, |id, page| {
+            let place = within(self.at);
+            let class =
+                format!("{place} {way} p-[{PADDING}px] pointer-events-none skin-keyboard-preview");
+            page.view(id, &class, |page| {
+                for (i, item) in self.items.iter().enumerate() {
+                    let is_chosen = self.chosen == Some(i);
+                    let (back, color) = match is_chosen {
+                        true => ("bg-accent", "text-on-accent"),
+                        false => ("", "text-fg"),
+                    };
+                    let (align, size) = match self.is_list {
+                        true => ("w-full px-3", "text-base"),
+                        false => ("h-full justify-center", "text-[24px]"),
+                    };
+                    let class =
+                        format!("flex-1 {align} flex-row items-center rounded-control {back}");
+                    let text = format!("{size} {color} whitespace-nowrap select-none");
+                    page.view(&format!("{id}-{i}"), &class, |page| {
+                        page.text(&format!("{id}-{i}-text"), &clean(item, 40), &text);
+                    });
+                }
+            });
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::board::tests::wants;
+
+    const SCREEN: (f64, f64) = (390.0, 844.0);
+
+    fn items(count: usize) -> Vec<String> {
+        (0..count).map(|i| i.to_string()).collect()
+    }
+
+    #[test]
+    fn popups_stay_on_the_screen() {
+        for width in [320.0, 390.0, 1024.0] {
+            let board = Board::new(&wants(width, "en"));
+            for key in &board.keys {
+                for (count, is_list) in [(1, false), (10, false), (4, true)] {
+                    let popup = Popup::new(key, items(count), is_list, &board, (width, 844.0));
+                    let at = popup.at;
+                    assert!(at.x >= 0.0 && at.x + at.w <= width && at.y >= 0.0, "{at:?}");
+                    assert!(at.y + at.h <= 844.0 - board.height + key.at.y, "{at:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn sliding_chooses() {
+        let board = Board::new(&wants(390.0, "en"));
+        let key = board.keys[2].clone();
+        let mut popup = Popup::new(&key, items(5), false, &board, SCREEN);
+        // The first one is right above the finger.
+        assert_eq!(popup.chosen, Some(0));
+        let x = key.at.x + key.at.w / 2.0;
+        popup.choose(x + 85.0, 700.0);
+        assert_eq!(popup.chosen, Some(2));
+        popup.choose(x + 900.0, 100.0);
+        assert_eq!(popup.chosen, Some(4));
+        popup.choose(0.0, 800.0);
+        assert_eq!(popup.chosen, Some(0));
+
+        let key = board.find("globe").unwrap();
+        let mut popup = Popup::new(key, items(3), true, &board, SCREEN);
+        assert_eq!(popup.chosen, None);
+        popup.choose(50.0, popup.at.y + PADDING + 1.5 * LINE.1);
+        assert_eq!(popup.chosen, Some(1));
+        popup.choose(50.0, 840.0);
+        assert_eq!(popup.chosen, None);
+    }
+}

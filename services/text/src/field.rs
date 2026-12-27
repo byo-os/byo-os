@@ -339,6 +339,11 @@ impl Field {
         self.events.contains(kind)
     }
 
+    /// What the app has said about something that only others need, such as `enter`
+    pub fn said(&self, name: &str) -> Option<&str> {
+        prop(&self.props, name)
+    }
+
     pub fn is_secret(&self) -> bool {
         prop(&self.props, "purpose") == Some("password")
     }

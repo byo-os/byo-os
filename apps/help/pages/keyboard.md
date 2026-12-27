@@ -1,4 +1,4 @@
-<!-- 3 | sf:keyboard.fill fd:input-keyboard | shortcuts, keys, command, control, option, input, languages, emoji, special characters -->
+<!-- 3 | sf:keyboard.fill fd:input-keyboard | shortcuts, keys, command, control, option, input, languages, emoji, special characters, on-screen keyboard, touch, phone -->
 # Keyboard shortcuts
 
 Shortcuts that work in most apps. Menus show the shortcut of each item.
@@ -61,3 +61,22 @@ Choose the shortcuts of a PC in [Keyboard](byo-settings:keys). Copy is then Ctrl
 ## Type in other languages
 
 Add languages in [Keyboard](byo-settings:keys). To switch between them while you type, press ⌃Space.
+
+## Use the on-screen keyboard
+
+On a phone, a keyboard appears when you tap a text field. On a computer with a touchscreen, it does as well, unless you click the
+field with a mouse. It disappears when you use a real keyboard.
+
+| To | Do this |
+|---|---|
+| Type é, ß and similar letters | Hold the letter, slide to another one, and lift your finger |
+| Type one capital letter | Tap Shift, or slide from Shift to the letter |
+| Type only capital letters | Tap Shift twice |
+| Type one number or symbol | Slide from 123 to it |
+| Insert a full stop and a space | Tap the space bar twice |
+| Move the cursor | Hold the space bar, and slide |
+| Insert an emoji | Tap the smiley at the bottom |
+| Switch to another language | Tap the globe, or hold it to see all of them |
+| Hide the keyboard | Tap the button at the bottom right |
+
+To change how it works, open [Config Editor](help:config-editor) and choose “On-screen keyboard”.

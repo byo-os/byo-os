@@ -160,6 +160,13 @@ name = "input"
 command = "byo-input"
 profile = "input"
 
+# The keyboard on the screen. It has the keys of a keyboard, and says what to do with the caret of a field that has the focus.
+# It doesn't need all of `input`: it can't click, or make events that seem to be from the compositor.
+[[process]]
+name = "keyboard"
+command = "byo-keyboard"
+rules = ["allow make ime,keyboard", "allow ask view,text,layer,tty?text,focus,text-context,move,reveal"]
+
 # Reads text aloud
 [[process]]
 name = "speech"

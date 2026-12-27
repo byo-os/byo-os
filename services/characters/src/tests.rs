@@ -305,6 +305,17 @@ fn it_appears_where_someone_types() {
 }
 
 #[test]
+fn one_click_is_enough_for_a_keyboard() {
+    let mut t = start();
+    let out = t.send("?expand 0 app:x kind=character-view category=block-2190 picks");
+    has(&out, "events=\"pointerdown,click,pointerenter\"");
+    let out = t.send("!click 0 v1-c2 seat=c:s");
+    has(&out, "!open 0 app:x");
+    has(&out, "text=→");
+    assert_eq!(t.characters.used.recent, ["→"]);
+}
+
+#[test]
 fn the_menu_edit_opens_it() {
     let mut t = start();
     let pick = ".pick characters:characters seat=c:s";

@@ -112,15 +112,27 @@ bytes, and what went wrong to stderr, the last line of which people get to see.
 There is always one object that says what there is:
 
 ```
-+input-methods input:methods available="abc=ABC\nkorean=Korean (2-Set)…" missing="Japanese, Chinese" fetching trouble="…"
++input-methods input:methods available="abc=ABC\nkorean=Korean (2-Set)…" chosen="abc\nkorean" missing="Japanese, Chinese" fetching trouble="…"
 .fetch input:methods
 .forget input:methods
+.use input:methods source=korean seat=compositor:seat
 ```
 
 - `available` has all sources, one per line: what the setting needs, and what it is called.
+- `chosen` has those that someone has in the setting.
 - `missing` says which dictionaries aren't there, though something in the list needs them. `.fetch` downloads them.
 - `fetching` is there while that goes on, and `trouble` says why it has failed.
 - `.forget` removes all that was learned.
+- `.use` has a seat type with another one of those that are `chosen`.
+
+Once a seat has another source than at first, there is an object that says which one, `+input-source input:source-1
+seat=compositor:seat source=korean`.
+
+### Above a keyboard on the screen
+
+A [`reserve`](../windows/WINDOWS.md#panels) with the flag `keyboard` belongs to a [keyboard on the screen](../keyboard/KEYBOARD.md). What is at the caret
+stays above it. If it says `candidates=44`, so much of its height at the top is for candidates: they are next to each other there, and
+a finger can move them. They have no numbers, as there are no keys for those.
 
 ## What is kept
 

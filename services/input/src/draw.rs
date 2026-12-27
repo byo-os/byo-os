@@ -28,6 +28,53 @@ pub fn window_id(number: u32) -> String {
     format!("c{number}")
 }
 
+/// How many candidates are in the strip above a keyboard on the screen. The others are too far away for a finger.
+const MOST: usize = 60;
+
+/// Above the keys of a keyboard on the screen, where there is space for it
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Strip {
+    pub y: f64,
+    pub height: f64,
+}
+
+/// Candidates next to each other, which a finger moves and presses. The keyboard is what is behind them.
+pub fn strip(shown: &Shown, at: Strip) -> Part {
+    Part::new("view", window_id(shown.number), |id, page| {
+        let Strip { y, height } = at;
+        let class = format!(
+            "absolute pointer-events-auto left-0 top-[{y:.0}px] w-full h-[{height:.0}px] flex-row items-center \
+             px-1 overflow-x-scroll"
+        );
+        // Without `events`, as it only scrolls.
+        page.view(id, &class, |page| match &shown.content {
+            Content::Choices(choices) => {
+                let end = choices.shown().end.max(MOST).min(choices.items.len());
+                for (index, item) in choices.items[..end].iter().enumerate() {
+                    let row = format!("{id}-i{index}");
+                    let back = match choices.current == Some(index) {
+                        true => "bg-highlight",
+                        false => "",
+                    };
+                    let class = format!(
+                        "flex-row items-center justify-center px-3 min-w-10 h-9 rounded-control shrink-0 {back}"
+                    );
+                    let props = [val("class", class), val("events", "click")];
+                    page.put_with("view", &row, &props, |page| {
+                        let class = "text-lg text-fg whitespace-nowrap";
+                        text(&format!("{row}-t"), &cut(&item.text, 40), class, shown.lang, page);
+                    });
+                }
+            }
+            content => draw_line(id, content, shown.lang, page),
+        });
+    })
+}
+
+pub fn choice_id(number: u32, index: usize) -> String {
+    format!("c{number}-i{index}")
+}
+
 /// The person and the candidate that an ID is about
 pub fn parse_id(id: &str) -> Option<(u32, Option<usize>)> {
     let mut parts = id.split('-');
@@ -81,33 +128,34 @@ pub fn window(shown: &Shown) -> Part {
         ];
         page.put_with("view", id, &props, |page| match &shown.content {
             Content::Choices(choices) => draw_choices(id, choices, shown.lang, page),
-            Content::Source(mark, name) => {
-                page.view(
-                    &format!("{id}-row"),
-                    "flex-row items-center gap-2 px-2 py-1",
-                    |page| {
-                        let class = "text-lg text-fg whitespace-nowrap";
-                        text(&format!("{id}-mark"), mark, class, shown.lang, page);
-                        let class = "text-sm text-fg-muted whitespace-nowrap";
-                        page.text(&format!("{id}-name"), name, class);
-                    },
-                );
-            }
-            Content::Notice(what, can_fetch) => {
-                page.view(
-                    &format!("{id}-row"),
-                    "flex-row items-center gap-3 px-2 py-1",
-                    |page| {
-                        page.text(&format!("{id}-what"), what, "text-sm text-fg max-w-[320px]");
-                        if *can_fetch {
-                            let props = [val("label", "Download"), val("size", "sm")];
-                            page.put("button", &format!("{id}-fetch"), &props);
-                        }
-                    },
-                );
-            }
+            content => draw_line(id, content, shown.lang, page),
         });
     })
+}
+
+/// What isn't about candidates
+fn draw_line(id: &str, content: &Content, lang: &str, page: &mut Page) {
+    let row = format!("{id}-row");
+    match content {
+        Content::Source(mark, name) => {
+            page.view(&row, "flex-row items-center gap-2 px-2 py-1", |page| {
+                let class = "text-lg text-fg whitespace-nowrap";
+                text(&format!("{id}-mark"), mark, class, lang, page);
+                let class = "text-sm text-fg-muted whitespace-nowrap";
+                page.text(&format!("{id}-name"), name, class);
+            });
+        }
+        Content::Notice(what, can_fetch) => {
+            page.view(&row, "flex-row items-center gap-3 px-2 py-1", |page| {
+                page.text(&format!("{id}-what"), what, "text-sm text-fg max-w-[320px]");
+                if *can_fetch {
+                    let props = [val("label", "Download"), val("size", "sm")];
+                    page.put("button", &format!("{id}-fetch"), &props);
+                }
+            });
+        }
+        Content::Choices(_) => {}
+    }
 }
 
 fn draw_choices(id: &str, choices: &Choices, lang: &str, page: &mut Page) {

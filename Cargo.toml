@@ -82,6 +82,7 @@ members = [
     "services/weather",
     "services/speech",
     "services/dictation",
+    "services/keyboard",
     "services/network-firewall",
     "services/wallpapers",
     "services/versions",
