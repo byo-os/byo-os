@@ -388,7 +388,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `panel-corner` (on top of `menu-bar`) |
 | Dock and launcher | `dock` `dock-item` `launcher` `launcher-item` `launcher-item-selected` (kinds of apps in it) |
 | Taskbar | `taskbar` `panel-taskbar` (its end with icons and the clock, with `panel-look=taskbar`) `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-hover` `start-button-pressed` |
-| What people write in, such as a note, if it fills a part of a window | `document` |
+| What people read or write, such as a note or a page of Help, if it fills a part of a window | `document` |
 | Names of files on the desktop, unless the wallpaper is bright | `desktop-name` |
 | Icons on the desktop, with `dock-look=icons` | `desktop-icon` `desktop-icon-selected` `desktop-icon-label` (around the title) `desktop-icon-label-selected` `desktop-icon-text` `desktop-icon-text-selected` |
 | Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |

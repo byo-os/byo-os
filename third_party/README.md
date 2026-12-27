@@ -5,4 +5,5 @@ own licenses.
 
 - `bevy_text` 0.20.1: a text with a glyph that has no picture isn't shown at all there, which is the case
   for spaces of emoji fonts such as Nudge and Noto Color Emoji. Here, only that glyph is left out. The
-  change is in `src/pipeline.rs`, marked with `BYO/OS`. It can go once Bevy does the same.
+  change is in `src/pipeline.rs`, marked with `BYO/OS`. It can go once Bevy does the same. Fonts that are
+  made of pixels also stay at whole pixels after a character of another font there.

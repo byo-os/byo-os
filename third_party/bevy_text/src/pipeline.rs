@@ -423,6 +423,17 @@ impl TextPipeline {
 
                         let mut maybe_scaler = None;
 
+                        // BYO/OS: glyphs that are all whole pixels wide are those of a font that is made of
+                        // pixels. After one of another font, they would be between two of them, and blurred.
+                        let is_whole = |x: f32| (x - x.round()).abs() < 0.01;
+                        let mut glyphs = glyph_run.positioned_glyphs();
+                        let has_pixels = glyphs.all(|g| is_whole(g.advance));
+                        let run_start = glyph_run.offset() + start_shift;
+                        let run_shift = match has_pixels {
+                            true => start_shift + run_start.round() - run_start,
+                            false => start_shift,
+                        };
+
                         for glyph in glyph_run.positioned_glyphs() {
                             let Ok(glyph_id) = u16::try_from(glyph.id) else {
                                 continue;
@@ -465,7 +476,7 @@ impl TextPipeline {
                                 }
                             };
 
-                            let glyph_pos = Vec2::new(glyph.x + start_shift, glyph.y + line_shift);
+                            let glyph_pos = Vec2::new(glyph.x + run_shift, glyph.y + line_shift);
                             let size = atlas_info.rect.size();
 
                             layout_info.glyphs.push(PositionedGlyph {

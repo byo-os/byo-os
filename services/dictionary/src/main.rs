@@ -22,7 +22,7 @@ use byo_kit::page::{Page, cut};
 use byo_kit::props::{get, has, number};
 
 use index::LONGEST;
-use library::{Answer, Dictionary, Folders, Library, Task};
+use library::{Answer, Dictionary, Folders, Kind, Library, Task};
 use panel::{Panel, Rect, Shown};
 
 /// The object that everyone asks
@@ -196,11 +196,17 @@ impl Service {
         self.page(|page| page.put("dictionary", ALL, &props));
     }
 
-    /// All in the order that someone wants. New ones are at the end.
+    /// All in the order that someone wants. New ones are at the end: first those that say what a word means, then
+    /// those with similar ones, and then translations.
     fn sorted(&self) -> Vec<Dictionary> {
         let place = |d: &Dictionary| self.order.iter().position(|id| *id == d.id);
         let mut all = self.installed.clone();
-        all.sort_by_key(|d| place(d).unwrap_or(usize::MAX));
+        let kind = |d: &Dictionary| match d.kind {
+            _ if d.from != d.to => 2,
+            Kind::Thesaurus => 1,
+            _ => 0,
+        };
+        all.sort_by_key(|d| (place(d).unwrap_or(usize::MAX), kind(d)));
         all
     }
 

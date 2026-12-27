@@ -283,7 +283,7 @@ fn article(lexicon: &Lexicon, found: &Found) -> (Part, Vec<String>) {
     let mut links = Vec::new();
     let part = Part::new("scroll-view", format!("{start}-scroll"), |_, page| {
         let class = "flex-col items-center px-6 pt-5 pb-safe-offset-5";
-        page.scroll(&start, "w-full h-full", class, |page| {
+        page.scroll(&start, "w-full h-full skin-document", class, |page| {
             // Lines that are too long are hard to follow.
             page.view(
                 &format!("{start}-all"),
