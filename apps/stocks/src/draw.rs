@@ -303,7 +303,7 @@ fn side(app: &App, i: usize, item: &Item, pictures: &mut Pictures) -> Part {
     let quote = app.quote(item);
     let (color, class) = colors(app, quote.as_ref().and_then(Quote::change));
     // It has to be readable on what is selected.
-    let class = if is_selected { "" } else { class };
+    let class = if is_selected { "text-fg" } else { class };
     let chart = quote.as_ref().map(|q| Chart {
         values: q.line.clone(),
         size: SMALL,
@@ -353,7 +353,7 @@ fn side_price(id: &str, quote: &Quote, picture: Option<Prop>, class: &str, page:
         }
         page.view(&format!("{id}-prices"), "flex-col items-end", |page| {
             let price = quote.unit.show(quote.price);
-            let look = "text-sm tabular-nums whitespace-nowrap";
+            let look = "text-sm text-fg tabular-nums whitespace-nowrap";
             page.text(&format!("{id}-price"), &price, look);
             if let Some(percent) = quote.percent() {
                 let class = format!("text-xs tabular-nums whitespace-nowrap {class}");

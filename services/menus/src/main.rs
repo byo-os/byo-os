@@ -126,10 +126,18 @@ const TILES: [(&str, &str, &str); 15] = [
     ("right-two-thirds", "Right Two Thirds", "Control+Alt+T"),
 ];
 
-/// The name of one of our apps, such as `TaskManager`, as people write it
+/// The name of one of our apps or services, such as `TaskManager` or `remote-host`, as people write it
 fn words(name: &str) -> String {
     let mut words = String::new();
     for c in name.chars() {
+        if c == '-' {
+            words.push(' ');
+            continue;
+        }
+        if words.is_empty() || words.ends_with(' ') {
+            words.extend(c.to_uppercase());
+            continue;
+        }
         if c.is_uppercase() && words.ends_with(char::is_lowercase) {
             words.push(' ');
         }
@@ -545,7 +553,9 @@ impl Menus {
 
         // Windows programs have the names of their files.
         let id = app_id.strip_suffix(".exe").unwrap_or(app_id);
-        let fallback = match id.strip_prefix("org.byo.") {
+        // Windows of services aren't apps that anyone has installed.
+        let own = id.strip_prefix("org.byo.").or(id.strip_prefix("byo-"));
+        let fallback = match own {
             Some(own) => words(own),
             None => id.rsplit('.').next().unwrap_or_default().to_owned(),
         };

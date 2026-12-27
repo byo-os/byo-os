@@ -383,3 +383,12 @@ fn our_apps_have_help() {
     let out = t.send("@menu-item app-x:help ~standard");
     has(&out, "-menu help");
 }
+
+#[test]
+fn names_of_programs_without_an_app() {
+    assert_eq!(crate::words("TaskManager"), "Task Manager");
+    assert_eq!(crate::words("speech"), "Speech");
+    let mut t = start("services");
+    let out = t.send("+window-info w:1 window=s:setup title=Speech app-id=byo-speech active");
+    has(&out, "label=Speech");
+}

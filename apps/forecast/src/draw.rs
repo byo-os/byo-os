@@ -253,7 +253,7 @@ fn side(app: &App, i: usize, place: &Spot) -> Part {
             }
             if let Some(temperature) = place.temperature {
                 page.slot("end", |page| {
-                    let class = "text-sm shrink-0 pointer-events-none";
+                    let class = "text-sm text-fg shrink-0 pointer-events-none";
                     page.text(&format!("{id}-now"), &degrees(temperature), class);
                 });
             }
