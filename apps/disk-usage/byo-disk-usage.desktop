@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Disk Usage
+GenericName=Disk Space Analyzer
+Comment=See which files and folders take up space
+Keywords=disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective;
+Icon=org.byo.DiskUsage
+X-BYO-Icon=sf:chart.pie.fill
+Exec=byo-disk-usage %f
+Categories=System;Utility;Filesystem;
+MimeType=inode/directory;
+StartupWMClass=org.byo.DiskUsage
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=scan;home;settings;
+
+[Desktop Action scan]
+Name=New Scan
+Exec=byo-disk-usage --scan
+
+[Desktop Action home]
+Name=Scan Home Folder
+Exec=byo-disk-usage --home
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-disk-usage --settings
