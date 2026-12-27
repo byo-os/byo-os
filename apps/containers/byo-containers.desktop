@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Containers
+GenericName=Container Manager
+Comment=Run and manage containers, images and volumes
+Keywords=docker;podman;compose;container;image;volume;orbstack;colima;
+Icon=org.byo.Containers
+X-BYO-Icon=sf:shippingbox.fill
+Exec=byo-containers
+Categories=Development;System;
+StartupWMClass=org.byo.Containers
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-containers --settings
