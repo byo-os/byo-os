@@ -61,6 +61,8 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, widths: Widths) -> Op
             "contrast-more" => theme.has_contrast,
             "motion-reduce" => theme.has_reduced_motion,
             "motion-safe" => !theme.has_reduced_motion,
+            "phone" => theme.is_phone,
+            "desktop" => !theme.is_phone,
             _ => match widths.applies(variant) {
                 Some(applies) => applies,
                 None => break,

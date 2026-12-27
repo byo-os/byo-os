@@ -14,7 +14,7 @@ use std::process::ExitCode;
 use std::sync::mpsc::{self, Sender};
 use std::time::Duration;
 
-use byo::screens::Wanted;
+use byo::screens::{Screens, Wanted};
 use byo::{Command, Prop};
 use byo_kit::formats::{self, Formats};
 use byo_kit::out::{SharedOut, flag, val};
@@ -34,6 +34,12 @@ const OBJECTS: [(&str, &str, &str); 4] = [
 
 /// The key in the domain `display` for where screens are, and so on. Each has an object for it.
 const SCREENS: &str = "screens";
+
+/// What this runs on, in the domain `appearance`: `auto`, `desktop` or `phone`. See `PHONES.md`.
+const DEVICE: &str = "device";
+
+/// Screens whose shorter side is less than that are those of phones.
+const PHONE_WIDTH: f64 = 500.0;
 
 /// Whether Tab goes to buttons and other controls, too
 const NAVIGATION: &str = "keyboard-navigation";
@@ -70,6 +76,8 @@ struct Settings {
     /// What people have decided about each screen
     shown_screens: BTreeMap<String, Vec<Prop>>,
     wishes: BTreeMap<String, Wish>,
+    /// Which screens there are, to know whether this is a phone
+    screens: Screens,
     changes: u64,
     /// By their names
     listed: BTreeMap<String, Listed>,
@@ -103,6 +111,7 @@ impl Settings {
             shown_themes: BTreeMap::new(),
             shown_screens: BTreeMap::new(),
             wishes: BTreeMap::new(),
+            screens: Screens::default(),
             changes: 0,
             listed: BTreeMap::new(),
             count: 0,
@@ -113,6 +122,7 @@ impl Settings {
     fn start(&self) {
         self.out.batch(|em| {
             em.observe("setting")?;
+            em.observe("screen")?;
             em.handle("setting?set")?;
             em.handle("setting?unset")?;
             for (_, kind, _) in OBJECTS {
@@ -144,7 +154,10 @@ impl Settings {
                 .collect();
             let mut page = Page::new(());
             match domain {
-                "appearance" => self.show_theme(&mut props, &own, &mut page),
+                "appearance" => {
+                    self.show_theme(&mut props, &own, &mut page);
+                    self.show_device(&mut props);
+                }
                 "keys" => {
                     // Unless it is a flag, it would only be there if it is a mistake.
                     props.retain(|p| p.key() != NAVIGATION);
@@ -211,6 +224,18 @@ impl Settings {
         if let Err(e) = self.store.set("keys", NAVIGATION, Some(new)) {
             tracing::warn!("{e}");
         }
+    }
+
+    /// Nobody else has to know that there is something else than a desktop.
+    fn show_device(&self, props: &mut Vec<Prop>) {
+        let is_phone = match get(props, DEVICE) {
+            Some("phone") => true,
+            Some("desktop") => false,
+            _ => (self.screens.main())
+                .is_some_and(|s| s.place.width.min(s.place.height) < PHONE_WIDTH),
+        };
+        props.retain(|p| p.key() != DEVICE);
+        props.extend(is_phone.then(|| val(DEVICE, "phone")));
     }
 
     /// What the theme has to say about the appearance, and its other objects. `own` are the keys that are chosen.
@@ -420,6 +445,9 @@ impl Settings {
             }
         };
         for command in commands {
+            if self.screens.apply(&command) {
+                continue;
+            }
             match command {
                 Command::Message {
                     kind,

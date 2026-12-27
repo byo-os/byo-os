@@ -1,0 +1,103 @@
+# Phones
+
+The same desktop and the same apps also work on a phone. A small window and a phone aren't the same thing, though:
+
+- **How much space there is** decides about the layout, everywhere. `navigation-view` shows one page after the other, and classes such as
+  `@md:flex-row` follow the space. An app that is right in a narrow window is right on a phone, and has to do nothing else.
+- **Which device it is** decides about what fits fingers and thumbs, and what surrounds the apps. Few apps need to know.
+
+## Which device it is
+
+```
+byo-settings write appearance device phone
+```
+
+`device` is `auto`, `desktop` or `phone`. With `auto`, it is a phone if the shorter side of the main screen has less than 500 px. The `appearance`
+object always says what it is:
+
+```
++appearance settings:look color-scheme=dark device=phone
+```
+
+without a `device` on a desktop, so that nobody has to know about this. `byo-settings` decides, and nobody else.
+
+To try it on a computer, `./run.sh --phone` opens a window with the size of one (`byo-compositor --size 390x844`).
+
+## What apps can do
+
+| | |
+|---|---|
+| `phone:hidden`, `desktop:flex` | Classes for one of the two only, as `dark:` and `md:` are for others. They can be combined: `phone:pb-2`, `phone:@md:flex-row` |
+| `device=phone` in `!configure` | for those who draw by themselves, or show something else |
+| `byo_kit::device` | the same in Rust |
+
+By default, everything that belongs to all apps changes by itself:
+
+- **Windows** fill the screen, without a frame, buttons or title bar. What they say about their size doesn't count, nor does their smallest
+  size: they are as wide as the screen.
+- **The content goes below what is at the edges.** The status bar and the bar at the bottom are [safe areas](../system/compositor/SAFE_AREAS.md), as buttons of
+  windows are on the desktop. The keyboard is one, too, so what has the focus moves out of its way.
+- **Sizes** are for fingers: a `control-size` of 34 px, 44 px for rows and buttons in toolbars, and text of 16 px. These are the values of the `theme`
+  objects, so whatever uses `h-control`, `h-item` and so on follows.
+- **Toolbars** have only what fits, and the rest in a menu, as in a narrow window. A second toolbar of a window with `place=bottom` is at the bottom there.
+- **Sheets, dialogs and alerts** come from below.
+- **Menus** of the app are behind a button in its toolbar. Context menus open if one holds something.
+- **Lists** let one swipe a row to the side for what its context menu has first, if they have `swipe`.
+
+## Pages, and going back
+
+A finger that moves right from the left edge of the screen goes back, wherever the finger is on that edge. That is the `!back` of the innermost
+[`navigation-view`](controls/CONTROLS.md#navigation) that can. If there is none, nothing happens: it never leaves the app.
+
+## Sidebars as tabs
+
+A sidebar with few entries is better at the bottom of a phone, where the thumb is:
+
+```
++navigation-view main compact=tabs … { ::sidebar { +source-list places … } … }
+```
+
+| `compact` | |
+|---|---|
+| `pages` | One page after the other, as in any narrow view. It is the default |
+| `tabs` | The first five entries of the `source-list` in the sidebar are tabs at the bottom, and if there are more, the last tab is More, which opens the sidebar as a page |
+| `auto` | `tabs` if all entries fit, else `pages` |
+
+It only counts on phones. The app gets the same `!select` as from the list. People can choose for each app in Settings > Apps, and it is remembered in `navigation-tabs` of the
+domain `sidebars` as `<app>=tabs` or `pages`, which counts more than what the app says.
+
+## Sheets
+
+On a phone, a `sheet` comes from below, as wide as the screen, with round upper corners. It is as high as what is in it, up to nearly the whole screen, and
+what is behind it gets smaller and darker.
+
+One can drag it down to close it: by the bar at its top, by whatever does nothing else with a drag, or by a list in it that is at its top. That is the same `!close` as from
+Cancel. If the app doesn't close it, it springs back. An app that knows that it can't be closed now, as something would be lost, says `closable=false`; then it
+only gives way a bit. A `modal` alert with buttons can't be dragged away.
+
+With `detents="medium large"`, it opens at half the height, and can be dragged to the full one.
+
+## The home screen
+
+There is no desktop, but a home screen with the apps, in pages next to each other. It is always behind the apps. Below the pages there are up to four in the dock, which are
+the first four of the ordinary dock. Holding an app opens its menu, and moving it then puts it somewhere else. Swiping down searches.
+
+## The bar at the bottom
+
+It is always there on a phone, in all apps and without fading:
+
+- **Up** goes home. The app follows the finger, gets smaller, and goes into its icon.
+- **Up, and stop** shows the apps that are open, as cards next to each other. A card that is pushed up is closed, and one that is tapped is opened.
+- **Sideways** goes to the app that was used before, and back.
+
+Whether it was far enough depends on where the finger would have come to rest, as [on the desktop](windows/WINDOWS.md#for-fingers).
+
+## The status bar
+
+It has the clock at the left, and networks, battery and so on at the right, in the color that fits what is below. Pulling down from its left half shows the
+notifications, and from the right half the controls, such as brightness, volume and networks. The dock and the menu bar aren't there.
+
+## The keyboard
+
+`byo-keyboard` is an ordinary [input method](../system/compositor/INPUT.md): when something that takes text gets the focus on a phone, it comes from below, and says with a `reserve` how much it covers. It has
+letters of the present keyboard layout, numbers and signs, symbols, and what `inputmode` asks for (`numeric`, `email`, `url`). Holding a key offers its variants. A real keyboard hides it.

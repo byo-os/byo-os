@@ -29,6 +29,8 @@ pub struct Theme {
     /// How much larger all text is
     pub text_scale: f32,
     pub has_reduced_motion: bool,
+    /// Everything is for fingers, see `PHONES.md`.
+    pub is_phone: bool,
     /// How many pixels of the display one of ours has
     pub density: f32,
     pixel_fonts: PixelFonts,
@@ -57,6 +59,7 @@ const DEFAULT: Theme = Theme {
     has_contrast: false,
     text_scale: 1.0,
     has_reduced_motion: false,
+    is_phone: false,
     density: 1.0,
     pixel_fonts: PixelFonts::Auto,
     look: None,
@@ -213,9 +216,12 @@ impl Theme {
     /// is, the others go with it.
     pub fn text_size(&self, name: &str) -> Option<f32> {
         let usual = super::tailwind::text_size(name)?;
-        let Some(size) = self.length("font-size").filter(|s| *s >= 1.0) else {
+        let own = self.length("font-size").filter(|s| *s >= 1.0);
+        let least = if self.is_phone { PHONE_TEXT } else { 0.0 };
+        if own.is_none() && !self.is_phone {
             return Some(usual);
-        };
+        }
+        let size = own.unwrap_or(CONTROL_TEXT).max(least);
         let new = (usual * size / CONTROL_TEXT).round();
         Some(match name {
             "sm" => size,
@@ -374,12 +380,36 @@ const PADDINGS: [(&str, f32); 25] = [
 /// Of the text of controls, which is `text-sm`
 const CONTROL_TEXT: f32 = 14.0;
 
+/// How large that is at least on a phone. Other text grows with it.
+const PHONE_TEXT: f32 = 16.0;
+
+/// How large other things are at least on a phone, so that fingers can press them
+const PHONE: [(&str, f32); 14] = [
+    ("control-size", 34.0),
+    ("control-sm-size", 28.0),
+    ("control-lg-size", 40.0),
+    ("control-xl-size", 50.0),
+    ("check-size", 22.0),
+    ("item-size", 44.0),
+    ("toolbar-md-size", 52.0),
+    ("toolbar-sm-size", 52.0),
+    ("tool-size", 38.0),
+    ("tool-wide-size", 44.0),
+    ("document-bar-size", 44.0),
+    ("document-tab-size", 34.0),
+    ("control-padding", 14.0),
+    ("item-padding", 12.0),
+];
+
 impl Theme {
     /// One of the lengths above. A palette calls it `control-size` and so on.
     fn named(&self, all: &[(&str, f32)], name: &str, kind: &str) -> Option<f32> {
         let (_, usual) = all.iter().find(|(n, _)| *n == name)?;
-        let own = |palette: &Palette| palette.length(&format!("{name}-{kind}"));
-        Some(self.palette().and_then(own).unwrap_or(*usual))
+        let name = format!("{name}-{kind}");
+        let own = self.palette().and_then(|p| p.length(&name));
+        let size = own.unwrap_or(*usual);
+        let least = PHONE.iter().find(|(n, _)| self.is_phone && *n == name);
+        Some(least.map_or(size, |(_, least)| size.max(*least)))
     }
 
     pub fn padding(&self, name: &str) -> Option<f32> {
@@ -540,6 +570,8 @@ pub struct AppearanceProps {
     pub pointer_shake: Option<String>,
     /// With `off`, what is scrolled stops at its ends, instead of going further and coming back.
     pub overscroll: Option<String>,
+    /// `phone`, or nothing on a desktop
+    pub device: Option<String>,
 }
 
 /// Which of several objects was made last. That one counts.
@@ -561,6 +593,7 @@ impl Theme {
             has_contrast: props.contrast.as_deref() == Some("high"),
             text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
+            is_phone: props.device.as_deref() == Some("phone"),
             density,
             pixel_fonts: match props.pixel_fonts.as_deref() {
                 Some("always") => PixelFonts::Always,
@@ -635,6 +668,31 @@ pub fn update_theme(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn phones() {
+        let props = AppearanceProps {
+            device: Some("phone".into()),
+            ..AppearanceProps::default()
+        };
+        let phone = Theme::new(&props, 1.0, None);
+        assert_eq!(phone.size("control"), Some(34.0));
+        assert_eq!(phone.size("item"), Some(44.0));
+        assert_eq!(phone.size("track"), Some(8.0));
+        assert_eq!(phone.text_size("sm"), Some(16.0));
+        // A theme can only make them larger.
+        let mut small = PaletteProps::default();
+        small.apply_props(&[
+            Prop::val("control-size", "23"),
+            Prop::val("item-size", "60"),
+            Prop::val("font-size", "11"),
+        ]);
+        let look = Look::new([&small].into_iter(), [].into_iter());
+        let phone = Theme::new(&props, 1.0, Some(Arc::new(look)));
+        assert_eq!(phone.size("control"), Some(34.0));
+        assert_eq!(phone.size("item"), Some(60.0));
+        assert_eq!(phone.text_size("sm"), Some(16.0));
+    }
 
     #[test]
     fn dark_and_light() {

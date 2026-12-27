@@ -91,7 +91,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 320] = [
+static KEYS: [Known; 321] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -108,6 +108,8 @@ static KEYS: [Known; 320] = [
         "With “high”, lines and text stand out more."),
     key("appearance", "reduced-motion", "false", &[],
         "Reduce animations to a minimum."),
+    key("appearance", "device", "'auto'", &["auto", "desktop", "phone"],
+        "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."),
     key("appearance", "text-scale", "1", &[],
         "The scale of all text, such as 1.2."),
     key("appearance", "icon-theme", "'Nudge'", &[],

@@ -3,15 +3,21 @@
 #
 #   ./run.sh             the way it was built last
 #   ./run.sh --release   or --debug, if there are both
+#   ./run.sh --phone     in a window with the size of a phone, see services/PHONES.md
 #
 # What it is told otherwise goes to the orchestrator.
 set -eu
 cd "$(dirname "$0")"
 
 profile=$(cat target/byo-profile 2>/dev/null || echo debug)
-case ${1:-} in
-  --release | --debug) profile=${1#--} && shift ;;
-esac
+phone=
+while :; do
+  case ${1:-} in
+    --release | --debug) profile=${1#--} && shift ;;
+    --phone) phone=yes && shift ;;
+    *) break ;;
+  esac
+done
 bin=$PWD/target/$profile
 if [ ! -f "$bin/byo-built" ]; then
   echo "It isn't built completely. Please run ./build.sh first$([ "$profile" = debug ] || echo " with --$profile")." >&2
@@ -31,5 +37,9 @@ if [ -z "${BYO_CONFIG:-}" ]; then
   BYO_CONFIG=$bin/system.toml
   sed 's/"cargo run -p \(byo-[a-z-]*\)"/"\1"/' system/orchestrator/config/system.toml >"$BYO_CONFIG"
   export BYO_CONFIG
+fi
+if [ -n "$phone" ]; then
+  sed 's/"byo-compositor"/"byo-compositor --size 390x844"/' "$BYO_CONFIG" >"$bin/phone.toml"
+  BYO_CONFIG=$bin/phone.toml
 fi
 exec "$bin/byo-orchestrator" "$@"

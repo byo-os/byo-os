@@ -187,12 +187,24 @@ pub fn open_and_close(
     }
 }
 
-/// The windows that there are when the app starts
-pub fn first_window(is_full: bool) -> Window {
-    match is_full {
+/// The windows that there are when the app starts. Someone may want one of a certain size.
+pub fn first_window(is_full: bool, size: Option<(u32, u32)>) -> Window {
+    let mut window = match is_full {
         true => full_window(MonitorSelection::Current),
         false => window(1),
+    };
+    if let Some(size) = size {
+        window.resolution = size.into();
     }
+    window
+}
+
+/// `--size 390x844`, in logical pixels
+pub fn wanted_size(args: &[String]) -> Option<(u32, u32)> {
+    let at = args.iter().position(|arg| arg == "--size")?;
+    let (width, height) = args.get(at + 1)?.split_once('x')?;
+    let read = |text: &str| Some(text.parse::<u32>().ok()?.clamp(200, 8192));
+    Some((read(width)?, read(height)?))
 }
 
 /// Whether one of them has the keyboard
@@ -227,7 +239,8 @@ mod tests {
         app.init_resource::<Screens>()
             .init_resource::<Time<Real>>()
             .add_systems(Update, open_and_close);
-        app.world_mut().spawn((first_window(true), PrimaryWindow));
+        app.world_mut()
+            .spawn((first_window(true, None), PrimaryWindow));
         app
     }
 

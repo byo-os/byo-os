@@ -124,6 +124,7 @@ A class can have what it depends on in front of it, or several of these:
 | `multicolor:` | without an accent color that someone has chosen |
 | `contrast-more:` | with `contrast=high` |
 | `motion-reduce:`, `motion-safe:` | with and without `reduced-motion` |
+| `phone:`, `desktop:` | on [phones](../../services/PHONES.md), and everywhere else |
 
 ```
 +view logo class="bg-white dark:bg-zinc-800 motion-safe:transition-all"

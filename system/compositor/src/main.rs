@@ -96,7 +96,10 @@ fn main() {
             ..default()
         },
         false => WindowPlugin {
-            primary_window: Some(screens::first_window(fullscreen)),
+            primary_window: Some(screens::first_window(
+                fullscreen,
+                screens::wanted_size(&args),
+            )),
             ..default()
         },
     };

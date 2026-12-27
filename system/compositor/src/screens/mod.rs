@@ -20,7 +20,9 @@ use bevy::window::{Monitor, PrimaryWindow};
 use byo::screens::{Place, settle};
 use byo::{FromProps, Prop};
 
-pub use monitors::{FollowsMonitors, StartScreens, first_window, has_focus, window_of_mouse};
+pub use monitors::{
+    FollowsMonitors, StartScreens, first_window, has_focus, wanted_size, window_of_mouse,
+};
 pub use output::{CopyProps, answer_ack, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
 pub use remote::{RemoteInput, RemoteStep};
