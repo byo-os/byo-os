@@ -180,16 +180,22 @@ impl Popups {
         page.send(&self.out);
     }
 
-    /// Whether the theme has menus that nothing can be seen through
     /// Whether what opens below a `select` is a list, instead of a menu
     fn has_lists(&self) -> bool {
         let all = self.tree.objects_of_type("appearance");
         all.iter().any(|a| text(a, "select-look") == "list")
     }
 
+    /// Whether the theme has menus that nothing can be seen through
     fn is_plain(&self) -> bool {
         let all = self.tree.objects_of_type("appearance");
         all.iter().any(|a| text(a, "menu-look") == "plain")
+    }
+
+    /// Whether menus have space for check marks even if there are none
+    fn has_marks(&self) -> bool {
+        let all = self.tree.objects_of_type("appearance");
+        all.iter().any(|a| text(a, "menu-signs") == "always")
     }
 
     fn seq(&mut self, kind: &str) -> u64 {

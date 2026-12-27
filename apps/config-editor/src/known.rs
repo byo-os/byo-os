@@ -91,7 +91,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 319] = [
+static KEYS: [Known; 320] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -204,6 +204,8 @@ static KEYS: [Known; 319] = [
         "With “always”, themes with pixel fonts also use them on high-resolution displays, with larger pixels. If empty, the theme decides."),
     key("appearance", "menu-look", "''", &["", "glass", "plain"],
         "With “plain”, menus are opaque. If empty, the theme decides."),
+    key("appearance", "menu-signs", "''", &["", "auto", "always"],
+        "With “always”, menus have space for check marks even if there are none. If empty, the theme decides."),
     key("appearance", "group-look", "''", &["", "card", "etched"],
         "The style of groups of settings: rows on a card, or a more compact group with an outline. If empty, the theme decides."),
     key("appearance", "tab-look", "''", &["", "pill", "folder"],

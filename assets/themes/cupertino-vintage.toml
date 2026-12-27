@@ -27,6 +27,7 @@ scroll-arrows = "ends"
 # It only counts if someone chooses the taskbar.
 taskbar-height = 30
 menu-look = "plain"
+menu-signs = "always"
 group-look = "etched"
 switch-look = "button"
 tab-look = "folder"
@@ -97,7 +98,7 @@ control-xl-size = 32
 check-size = 12
 caret-size = 1
 # 16 in the original, which is less than there can be
-item-size = 18
+item-size = 16
 track-size = 7
 control-padding = 12
 field-padding = 5

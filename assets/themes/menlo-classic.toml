@@ -31,6 +31,7 @@ scroll-arrows = "ends"
 dock-side = "right"
 taskbar-height = 32
 menu-look = "plain"
+menu-signs = "always"
 group-look = "etched"
 switch-look = "button"
 tab-look = "folder"

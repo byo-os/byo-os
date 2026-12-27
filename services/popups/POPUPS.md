@@ -48,7 +48,8 @@ side first. That doesn't change anything as long as it moves inside the triangle
 was and the two corners of the submenu on that side. If it leaves that, the item below it is
 the current one at once, and if it stops there, after 300 ms.
 
-If `appearance` has `menu-look=plain`, menus aren't like glass. The rest of their look is in the skins of the
+If `appearance` has `menu-look=plain`, menus aren't like glass. With `menu-signs=always`, all of them have space for
+check marks. The rest of their look is in the skins of the
 [theme](../../assets/themes/THEMES.md).
 
 ## Menu bars

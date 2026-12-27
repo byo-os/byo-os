@@ -73,6 +73,16 @@ fn themes_can_have_plain_menus() {
 }
 
 #[test]
+fn themes_can_have_space_for_marks() {
+    let menu = "+popup a:p x=100 y=200 seat=c:s { +menu-item a:one label=One }";
+    let mut t = start();
+    has_not(&t.send(menu), "p1-l0-i0-mark");
+    let mut t = start();
+    t.send("+appearance settings:look menu-signs=always");
+    has(&t.send(menu), "p1-l0-i0-mark");
+}
+
+#[test]
 fn a_menu_at_a_point() {
     let mut t = start();
     let out = t.send(MENU);

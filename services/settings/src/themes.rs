@@ -22,7 +22,7 @@ const MOST_MISTAKES: usize = 50;
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 28] = [
+const STRUCTURE: [(&str, &[&str]); 29] = [
     ("titlebars", &["auto", "always"]),
     ("titlebar-shape", &["bar", "tab", "bubble"]),
     (
@@ -57,6 +57,7 @@ const STRUCTURE: [(&str, &[&str]); 28] = [
     ("scroll-bars", &["overlay", "always"]),
     ("overscroll", &["on", "off"]),
     ("menu-look", &["glass", "plain"]),
+    ("menu-signs", &["always", "auto"]),
     ("group-look", &["card", "etched"]),
     ("switch-look", &["slide", "button"]),
     ("tab-look", &["pill", "folder"]),
@@ -187,7 +188,7 @@ const SIZES: [(&str, f64, f64); 49] = [
     ("control-xl-size", 28.0, 56.0),
     ("check-size", 11.0, 28.0),
     ("caret-size", 1.0, 4.0),
-    ("item-size", 18.0, 44.0),
+    ("item-size", 16.0, 44.0),
     ("track-size", 2.0, 20.0),
     ("control-padding", 2.0, 24.0),
     ("field-padding", 2.0, 16.0),

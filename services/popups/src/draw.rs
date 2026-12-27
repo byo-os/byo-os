@@ -135,7 +135,7 @@ fn draw_level(
     let props = [val("class", class), val("events", events)];
     page.put_with("view", &level_id(number, index), &props, |page| {
         // Without any, all text starts as far from the edge as in other menus.
-        let has_marks = !is_list && items.iter().any(|i| is(i, "checked"));
+        let has_marks = !is_list && (popups.has_marks() || items.iter().any(|i| is(i, "checked")));
         let has_icons = items.iter().any(|i| !text(i, "icon").is_empty());
         if open.stays {
             draw_title(popups, popup, number, index, level, page);

@@ -24,6 +24,7 @@ scroll-arrows = "together"
 # It only counts if someone chooses the taskbar.
 taskbar-height = 32
 menu-look = "plain"
+menu-signs = "always"
 group-look = "etched"
 switch-look = "button"
 tab-look = "folder"

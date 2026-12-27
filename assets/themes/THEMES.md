@@ -125,6 +125,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `scroll-arrows` | buttons at their ends: `ends` (or `true`) for one at each, `together` for both at the bottom or right, or `thumb` for both on a thumb that is always equally long (`scroll-knob`). A line behind that shows how much there is, and small buttons at the ends go there. With `ends`, dragging the thumb far away from the bar takes it back |
 | `pixel-fonts` | when text has the `pixel-font`: `auto`, `always` (also on sharp displays, with larger pixels) or `never` |
 | `menu-look` | `glass` or `plain` |
+| `menu-signs` | `auto`, or `always`, so all menus have space for check marks at the left |
 | `group-look` | `card`, or `etched`: settings are closer together, in a box with the title in its line |
 | `switch-look` | `slide`, or `button`: one that stays down while it is on, with a light in it |
 | `tab-look` | `pill`, or `folder`: tabs at the left that stick out of the page, and are open at the bottom. The one that is chosen is 2 px larger |
