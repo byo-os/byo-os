@@ -7,6 +7,7 @@ use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::{APP, Format, Notes, Open, Place, Row, Step};
@@ -390,6 +391,7 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
             "Delete",
             can(notes, "delete"),
         ),
+        share::button("do-share", can(notes, "share")),
         space("space-start"),
         button(
             "styles",

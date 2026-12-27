@@ -401,6 +401,10 @@ fn all<E: Engine>(view: &View<E>, page: &mut Page) {
                     20,
                 );
             }
+            if has("share") {
+                let icon = byo_kit::share::ICON;
+                button(view, page, "share", icon, byo_kit::share::LABEL, 20);
+            }
             full_button(view, page);
         });
     });

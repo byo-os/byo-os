@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::{APP, Contacts, Form, LARGE, Place, SMALL, Side, Step, VCARD};
@@ -375,6 +376,7 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
         button("edit", "sf:square.and.pencil fd:document-edit", "Edit"),
         button("write", "sf:envelope fd:mail-message-new", "Write a mail"),
         button("delete", "sf:trash fd:edit-delete", "Delete"),
+        share::button("do-share", can(contacts, "share")),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),

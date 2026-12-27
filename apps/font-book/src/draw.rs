@@ -3,6 +3,7 @@
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::fonts::{Details, Family, Style, quoted, script_name, scripts_of};
@@ -26,6 +27,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("install", "Install what is shown", "Ctrl+I"),
             LINE,
             ("show", "Show in Files", "Ctrl+Shift+R"),
+            ("share", share::LABEL, ""),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -33,6 +35,9 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "Edit",
         &[
+            ("undo", "Undo", "Ctrl+Z"),
+            ("redo", "Redo", "Ctrl+Shift+Z"),
+            LINE,
             ("copy", "Copy character", "Ctrl+C"),
             LINE,
             ("toggle", "Disable or enable", "Ctrl+Shift+D"),
@@ -125,15 +130,23 @@ pub fn window(page: &mut Page) {
                 page.put("source-list", "kinds", &kinds);
             };
             split::split(page, APP, 196, side, |page| {
-                page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
-                    page.view("left", "hidden", |page| {
-                        page.view(
-                            "left-top",
-                            "w-full flex-col shrink-0 px-3 gap-2 pb-2",
-                            |_| (),
-                        );
+                let pages = [
+                    val("sidebar-width", "260"),
+                    val("resizable", "false"),
+                    val("class", "w-full flex-1 min-h-0"),
+                ];
+                page.put_with("navigation-view", "pages", &pages, |page| {
+                    page.slot("sidebar", |page| {
+                        let left = [
+                            val("class", "w-full h-full flex-col"),
+                            val("events", "pointerdown"),
+                        ];
+                        page.put_with("view", "left", &left, |page| {
+                            let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
+                            page.view("left-top", class, |_| ());
+                        });
                     });
-                    page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
+                    page.view("right", "w-full h-full flex-col", |page| {
                         let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                         let bar = [val("name", APP), val("window", "w"), val("class", class)];
                         page.put("toolbar", "bar-top", &bar);
@@ -178,6 +191,9 @@ pub fn is_possible(book: &Book, name: &str) -> bool {
     match name {
         "add" => book.service.is_some(),
         "install" => is_new(book) && !book.is_installing,
+        "undo" => !book.undo.is_empty(),
+        "redo" => !book.redo.is_empty(),
+        "share" => details.is_some_and(|d| !d.file.is_empty()),
         "show" => details.is_some() && book.opener.is_some(),
         "toggle" | "remove" => is_family && details.is_some_and(|d| d.is_mine) && !book.is_asking,
         "copy" => book.tab == "characters" && book.shown_glyph().is_some(),
@@ -205,45 +221,39 @@ pub fn all(book: &mut Book, page: &mut Page) {
 
     let panes = Panes::of(has_side, true);
     split::show(page, panes);
-    let class = match (has_list, is_narrow, has_side) {
-        (true, false, true) if is_beside => "flex-1 min-w-0 h-full flex-col",
-        (true, false, false) if is_beside => {
-            "flex-1 min-w-0 h-full flex-col bg-raised rounded-l-concentric"
-        }
-        (false, ..) => "hidden",
-        (_, true, _) => "w-full h-full flex-col bg-raised rounded-concentric",
-        (_, _, true) => "w-[260px] h-full shrink-0 flex-col border-r border-line-faint",
-        _ => {
-            "w-[260px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
+    // The kinds of fonts aren't a step of their own.
+    split::allow_back(page, false);
+    let class = match (is_narrow, has_side) {
+        (true, _) => "w-full h-full flex-col bg-raised rounded-concentric",
+        (_, true) => "w-full h-full flex-col",
+        _ => "w-full h-full flex-col bg-raised rounded-l-concentric",
     };
     page.patch("view", "left", &[val("class", class)]);
-    let class = match (is_narrow && !has_one, is_beside, has_side) {
-        (true, ..) => "hidden",
-        (_, true, true) => "w-[380px] h-full shrink-0 flex-col border-l border-line-faint",
-        (_, true, false) => "w-[320px] h-full shrink-0 flex-col border-l border-line-faint",
-        _ => "flex-1 min-w-0 h-full flex-col",
+    // The grid takes all the space that what is next to it leaves.
+    let width = match (is_beside, has_side) {
+        (true, true) => val("content-width", "380"),
+        (true, false) => val("content-width", "320"),
+        _ => byo::Prop::remove("content-width"),
     };
-    // If the buttons of the window aren't over the sidebar, they are over the first of these two.
-    let corners = match has_list {
-        true => "0 inherit inherit inherit",
-        false => "inherit",
-    };
-    let right = [val("class", class), val("safe-corners", corners)];
-    page.patch("view", "right", &right);
+    page.patch("navigation-view", "pages", &[width]);
+    let pages = Panes::of(has_list, !is_narrow || has_one);
+    split::show_in(page, "pages", pages);
 
     fonts(book, page);
-    let bar = split::with_toggle(bar(book), panes);
-    book.bar.update_in("toolbar", "bar-top", bar, page);
     if has_side {
         side(book, page);
     }
     let top = top(book);
     book.top.update("left-top", top, page);
     middle(book, page);
-    let head = head(book);
-    book.head.update("head", head, page);
-    stage(book, page);
+    // While it slides away, it stays as it was.
+    if pages != Panes::Sidebar {
+        let bar = split::with_toggle(bar(book), panes);
+        book.bar.update_in("toolbar", "bar-top", bar, page);
+        let head = head(book);
+        book.head.update("head", head, page);
+        stage(book, page);
+    }
     let menus = menus(book);
     book.titles.update_in("menu", "bar", menus, page);
 }
@@ -338,6 +348,7 @@ fn bar(book: &Book) -> Vec<Part> {
     });
     all.push(icon("remove", "sf:trash fd:edit-delete", "Remove"));
     all.push(icon("show", "sf:folder fd:folder", "Show in Files"));
+    all.push(share::button("do-share", is_possible(book, "share")));
     all.push(icon("add", "sf:plus fd:list-add", "Install fonts"));
     all
 }
@@ -1190,6 +1201,8 @@ fn menus(book: &Book) -> Vec<Part> {
                     let label = match (*name, is_disabled) {
                         ("toggle", true) => "Enable",
                         ("toggle", false) => "Disable",
+                        ("undo", _) if !book.undo.is_empty() => "Undo removing",
+                        ("redo", _) if !book.redo.is_empty() => "Redo removing",
                         _ => *label,
                     };
                     let mut props = vec![val("label", label)];

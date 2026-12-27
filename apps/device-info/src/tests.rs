@@ -931,6 +931,17 @@ fn copying_and_saving() {
         saved.contains("ext4") && !saved.contains("S1") && !saved.contains("S2"),
         "{saved}"
     );
+    let out = t.send("!press 0 do-share seat=c:s");
+    has_all(
+        &out,
+        &[
+            "+share share parent=w text=",
+            "ext4",
+            "name=\"Device info.txt\" seat=c:s",
+        ],
+    );
+    assert!(!out.contains("S1") && !out.contains("S2"), "{out}");
+    has_all(&t.send("!done 0 share"), &["-share share"]);
     t.send("!activate 1 menu-save-all");
     // It waits until everything is known again.
     t.send("!press 1 do-refresh");

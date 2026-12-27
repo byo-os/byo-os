@@ -197,12 +197,25 @@ pub fn button(tasks: &[&Object], is_open: bool, look: &Look) -> Part {
     }
 }
 
+/// What all that are shown are in, one below the other. It is always there, so that they can come and go.
+pub fn list(is_shown: bool, look: &Look) -> Part {
+    let class = match is_shown {
+        true => format!("flex flex-col w-full pointer-events-auto {}", look.card),
+        false => "hidden".to_owned(),
+    };
+    Part {
+        keeps: true,
+        ..Part::new(LIST, format!("+view {LIST} class=\"{class}\""))
+    }
+}
+
+pub const LIST: &str = "tasks-list";
+
 /// Below all of them: the page of Task Manager that has more about them
-pub fn more(look: &Look) -> Part {
-    let commands = format!(
-        "+view tasks-more class=\"flex flex-col p-1.5 ml-10 pointer-events-auto {}\" {{
-            +button tasks-app label=\"Open Task Manager\" size=sm variant=ghost events=press }}",
-        look.card
+pub fn more() -> Part {
+    let commands = String::from(
+        "+view tasks-more class=\"flex flex-row justify-end p-1.5 border-t border-line\" {
+            +button tasks-app label=\"Open Task Manager\" size=sm variant=ghost events=press }",
     );
     Part {
         keeps: true,
@@ -212,7 +225,14 @@ pub fn more(look: &Look) -> Part {
 
 /// One of them. Everything in it is always there, so that it can change while someone is about
 /// to press one of the buttons.
-pub fn card(task: &Object, app: Option<&Object>, number: u32, pace: &Pace, look: &Look) -> Part {
+pub fn row(
+    task: &Object,
+    app: Option<&Object>,
+    number: u32,
+    pace: &Pace,
+    is_first: bool,
+    look: &Look,
+) -> Part {
     let id = format!("task-{number}");
     let mut inside = String::new();
     let local = |id: &str| id.rsplit(':').next().unwrap_or(id).to_owned();
@@ -305,11 +325,10 @@ pub fn card(task: &Object, app: Option<&Object>, number: u32, pace: &Pace, look:
         true => "events=click",
         false => "",
     };
+    let line = if is_first { "" } else { "border-t border-line" };
     let commands = format!(
         "+view {id} {events}
-            class=\"flex flex-row items-center gap-2 p-3
-                    pointer-events-auto {}\" {{ {inside} }}",
-        look.card
+            class=\"flex flex-row items-center gap-2 p-3 w-full {line}\" {{ {inside} }}"
     );
     Part {
         id,

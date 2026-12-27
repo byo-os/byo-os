@@ -1466,7 +1466,7 @@ impl App {
             }),
             "show" => self.launch("apps:byo-explorer"),
             "watch" => self.launch("apps:byo-player"),
-            "share" => self.share(seat),
+            "share" | "share-it" => self.share(seat),
             "hide-problem" => self.problem.clear(),
             "hide-finished" => self.finished = None,
             "get-component" | "stop-component" => {

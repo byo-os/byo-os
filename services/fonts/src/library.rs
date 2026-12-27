@@ -383,9 +383,11 @@ fn move_to(path: &Path, folder: &Path) -> io::Result<PathBuf> {
 }
 
 /// As on other desktops: https://specifications.freedesktop.org/trash-spec/
-fn trash(path: &Path, folders: &Folders) -> io::Result<()> {
+///
+/// Returns where it is now.
+fn trash(path: &Path, folders: &Folders) -> io::Result<PathBuf> {
     if cfg!(target_os = "macos") {
-        return move_to(path, &folders.trash).map(drop);
+        return move_to(path, &folders.trash);
     }
     let infos = folders.trash.join("info");
     fs::create_dir_all(&infos)?;
@@ -395,7 +397,34 @@ fn trash(path: &Path, folders: &Folders) -> io::Result<()> {
     let mut info = new.file_name().unwrap_or_default().to_owned();
     info.push(".trashinfo");
     let text = format!("[Trash Info]\nPath={origin}\nDeletionDate={time}\n");
-    fs::write(infos.join(info), text)
+    fs::write(infos.join(info), text)?;
+    Ok(new)
+}
+
+/// Bring a file back from the trash, unless there is another in its place.
+fn take_back(trashed: &Path, path: &Path, folders: &Folders) -> Result<(), String> {
+    let name = path.file_name().unwrap_or_default();
+    let shown = name.to_string_lossy();
+    if fs::symlink_metadata(path).is_ok() {
+        return Err(format!("There is another “{shown}” now"));
+    }
+    if fs::symlink_metadata(trashed).is_err() {
+        return Err(format!("“{shown}” isn’t in the trash any more"));
+    }
+    let folder = path.parent().unwrap_or(Path::new("/"));
+    fs::create_dir_all(folder).map_err(|e| e.to_string())?;
+    match fs::rename(trashed, path) {
+        Err(e) if e.kind() == io::ErrorKind::CrossesDevices => {
+            fs::copy(trashed, path).map_err(|e| e.to_string())?;
+            fs::remove_file(trashed).map_err(|e| e.to_string())?;
+        }
+        result => result.map_err(|e| e.to_string())?,
+    }
+    let mut info = trashed.file_name().unwrap_or_default().to_owned();
+    info.push(".trashinfo");
+    // There is none on a Mac.
+    let _ = fs::remove_file(folders.trash.join("info").join(info));
+    Ok(())
 }
 
 /// Write a file so that it is there as a whole, or not at all.
@@ -473,11 +502,40 @@ fn files_of<'a>(family: &'a Family, is_disabled: Option<bool>) -> Result<Vec<&'a
     }
 }
 
-pub fn remove(family: &Family, folders: &Folders) -> Result<(), String> {
-    let mut files = files_of(family, None)?.into_iter();
-    files
-        .try_for_each(|f| trash(f, folders))
-        .map_err(|e| e.to_string())
+/// The files of families that were removed, by the name of the family: where they are in the trash, and where they
+/// were.
+#[derive(Default)]
+pub struct Removed(Vec<(String, Vec<(PathBuf, PathBuf)>)>);
+
+/// More aren't remembered. All are still in the trash.
+const REMEMBERED: usize = 100;
+
+pub fn remove(family: &Family, folders: &Folders, removed: &mut Removed) -> Result<(), String> {
+    let mut gone = Vec::new();
+    let files = files_of(family, None)?.into_iter();
+    let result = files.map(|file| {
+        gone.push((trash(file, folders)?, file.to_owned()));
+        Ok(())
+    });
+    let result = result.collect::<io::Result<()>>();
+    removed.0.push((family.name.clone(), gone));
+    if removed.0.len() > REMEMBERED {
+        removed.0.remove(0);
+    }
+    result.map_err(|e| e.to_string())
+}
+
+/// Bring back what was removed last by this name.
+pub fn restore(name: &str, folders: &Folders, removed: &mut Removed) -> Result<(), String> {
+    let at = removed.0.iter().rposition(|(n, _)| n == name);
+    let at = at.ok_or_else(|| format!("{name} wasn’t removed"))?;
+    let (_, files) = removed.0.remove(at);
+    let mut result = Ok(());
+    // One that is in the way doesn't matter to the others.
+    for (trashed, path) in files {
+        result = result.and(take_back(&trashed, &path, folders));
+    }
+    result
 }
 
 /// Fonts that are disabled are in another folder, so that no program finds them.

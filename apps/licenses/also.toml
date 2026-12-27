@@ -252,6 +252,16 @@ homepage = "https://www.unicode.org"
 summary = "Names, scripts and blocks of all characters, and words to find them with, from Unicode and CLDR."
 texts = ["services/characters/data/LICENSE.txt"]
 
+[[entry]]
+name = "Weather data from MET Norway"
+group = "data"
+license = "CC-BY-4.0"
+in = ["byo-weather"]
+authors = ["The Norwegian Meteorological Institute"]
+homepage = "https://www.met.no/en"
+summary = "Forecasts, which Weather gets online once someone has allowed it."
+note = "They are not a part of BYO/OS. They are shown rounded, and put together to days."
+
 # These are downloads: they are only shown if they are there. `downloads` are files in ~/.local/share.
 
 [[entry]]

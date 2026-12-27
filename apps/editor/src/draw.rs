@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::share;
 
 use crate::doc::{self, Kind, LISTED};
 use crate::settings::MONO;
@@ -304,6 +305,8 @@ fn toolbar(n: u64, tab: &Tab) -> Part {
             }
             let link = "sf:link fd:insert-link";
             button(page, "link", link, "Link", &[val("name", "link")]);
+            let props = share::props(!tab.document.content.text.is_empty());
+            page.put("button", &format!("do{n}-share"), &props);
             let space = [val("name", "space"), flag("flexible")];
             page.put("toolbar-space", &format!("space{n}"), &space);
             button(page, "find", LENS, "Find", &[val("name", "find")]);

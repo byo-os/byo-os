@@ -21,6 +21,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::share;
 use catalog::{ASKED, Catalog, Choice, Icon, Set};
 
 const APP: &str = "org.byo.IconBrowser";
@@ -92,6 +93,8 @@ impl About {
 enum Use {
     Copy(String),
     Save(PathBuf),
+    /// With this name
+    Share(String, String),
 }
 
 /// What was asked for
@@ -522,6 +525,24 @@ impl App {
         self.page(|page| page.put("file-dialog", "save", &props));
     }
 
+    /// The picture as it would be saved, or the file if there is no other
+    fn share(&mut self, seat: &str) {
+        if !self.can("copy-picture") {
+            let paths = self.file().map(|f| vec![val("paths", f)]);
+            return self.page(|page| {
+                if let Some(paths) = paths {
+                    share::ask("share", "w", paths, seat, page);
+                }
+            });
+        }
+        let Some(name) = self.icon().map(Icon::full) else {
+            return;
+        };
+        let name = format!("{}.png", self.file_name(&name));
+        let to = Use::Share(name, seat.to_owned());
+        self.ask("picture", &self.picture(), Asked::Picture(to));
+    }
+
     fn ask_folder(&mut self) {
         let props = [
             val("parent", "w"),
@@ -620,6 +641,7 @@ impl App {
                 self.service.is_some()
                     && icon.is_some_and(|i| !matches!(i.set, Set::Files | Set::Apps))
             }
+            "share" => self.can("copy-picture") || self.file().is_some(),
             "show" => self.file().is_some(),
             "larger" => self.size + 1 < SIZES.len(),
             "smaller" => self.size > 0,
@@ -650,6 +672,7 @@ impl App {
                 let picture = Asked::Picture(Use::Copy(seat.to_owned()));
                 self.ask("picture", &props, picture);
             }
+            "share" => self.share(seat),
             "find" => {
                 if !self.is_seen(Place::Side) {
                     self.place = Place::Side;
@@ -729,6 +752,12 @@ impl App {
                             self.note("The picture wasn’t saved", &e.to_string());
                         }
                     }
+                    (Some(data), Use::Share(name, seat)) => match share::data(&data, &name, PNG) {
+                        Ok(what) => {
+                            self.page(|page| share::ask("share", "w", what, &seat, page));
+                        }
+                        Err(e) => self.note("The picture can’t be shared", &e.to_string()),
+                    },
                     (None, _) => {
                         self.note("There is no picture", "The icon daemon didn’t give us one.");
                     }
@@ -798,6 +827,7 @@ impl App {
                 self.page(|page| page.focus(place, seat));
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split" | "pages", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
@@ -852,6 +882,7 @@ impl App {
                 self.page(|page| draw::popup(self, props, page));
             }
             ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("picture-size", "change") => {
                 self.picture_size = value.parse().unwrap_or(self.picture_size);
                 self.draw();

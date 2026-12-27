@@ -93,7 +93,7 @@ impl Window {
     }
 
     /// All that the control for the tabs has to know
-    fn props(&self) -> [Prop; 7] {
+    fn props(&self) -> [Prop; 8] {
         let class = "w-full h-full";
         let id = |tab: &Tab| format!("tab{}-{}", self.number, tab.number);
         let order: Vec<String> = self.tabs.iter().map(id).collect();
@@ -103,6 +103,7 @@ impl Window {
             val("order", order.join(" ")),
             // The menu Window is about the tabs in it.
             val("window", format!("w{}", self.number)),
+            val("variant", "bubble"),
             flag("new"),
             flag("overview"),
             flag("detachable"),

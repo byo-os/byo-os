@@ -52,6 +52,7 @@ const MENUS: [(&str, &[Item]); 3] = [
             ("rename", "Rename…", "F2"),
             ("duplicate", "Duplicate", "Ctrl+D"),
             ("compress", "Compress", ""),
+            ("share", byo_kit::share::LABEL, ""),
             ("trash", "Move to trash", "Delete"),
         ],
     ),
@@ -637,9 +638,9 @@ mod tests {
                 .for_each(|c| desktop.update(c));
             take()
         };
-        // What threads draw comes later.
-        let wait = |part: &str| {
-            let (start, mut all) = (Instant::now(), String::new());
+        // What threads draw comes later, or is there already.
+        let wait = |mut all: String, part: &str| {
+            let start = Instant::now();
             while !all.contains(part) {
                 assert!(start.elapsed() < Duration::from_secs(20), "no {part}");
                 std::thread::sleep(Duration::from_millis(5));
@@ -647,18 +648,18 @@ mod tests {
             }
             all
         };
-        send(&mut desktop, "!resize 0 all width=32 height=18 scale=2");
-        let all = wait("+view wall1 ");
+        let all = send(&mut desktop, "!resize 0 all width=32 height=18 scale=2");
+        let all = wait(all, "+view wall1 ");
         assert!(
             all.contains("s=64,v=36"),
             "as many pixels as the screen has"
         );
         assert!(all.contains("background-image=$img(1)"));
-        send(&mut desktop, "+appearance s:look color-scheme=light");
-        let all = wait("a=d,d=I,i=1");
+        let all = send(&mut desktop, "+appearance s:look color-scheme=light");
+        let all = wait(all, "a=d,d=I,i=1");
         assert!(all.contains("-view wall1"));
-        send(&mut desktop, "!change 0 color value='#ff0000'");
-        assert!(wait("+view wall3").contains("background-color=\"#ff0000\""));
+        let all = send(&mut desktop, "!change 0 color value='#ff0000'");
+        assert!(wait(all, "+view wall3").contains("background-color=\"#ff0000\""));
 
         let out = send(
             &mut desktop,

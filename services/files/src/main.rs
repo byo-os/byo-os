@@ -628,7 +628,7 @@ impl Files {
                 let Some((key, mods)) = edit::keys_of(name) else {
                     // These have no keys.
                     let mut told = Vec::new();
-                    let is_right = name == "open"
+                    let is_right = matches!(name, "open" | "share")
                         || ["stack-", "by-"].iter().any(|s| name.starts_with(s))
                         || edit::ARCHIVES.contains(&name) && view.settings.is_editable;
                     if is_right {
@@ -681,9 +681,21 @@ impl Files {
             };
         }
         let selected = join_paths(view.selected());
+        let share = view.settings.toolbar.is_some().then(|| {
+            let props = [match view.can_share() {
+                true => Prop::remove("disabled"),
+                false => byo_kit::out::flag("disabled"),
+            }];
+            (format!("{}-act-share", view.prefix), props)
+        });
         for one in told {
             match one {
-                Told::Selected => self.emit("select", id, &[val("paths", &*selected)]),
+                Told::Selected => {
+                    if let Some((button, props)) = &share {
+                        self.out.batch(|em| em.patch("button", button, props));
+                    }
+                    self.emit("select", id, &[val("paths", &*selected)]);
+                }
                 Told::Moved => {
                     self.emit("navigate", id, &[val("path", &*here), val("name", &*name)]);
                 }

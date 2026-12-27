@@ -28,7 +28,7 @@ use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
-use library::{Family, Folders, Library, Scanner};
+use library::{Family, Folders, Library, Removed, Scanner};
 use pickers::Pickers;
 use saved::Saved;
 
@@ -90,6 +90,8 @@ enum Job {
         stop: Arc<AtomicBool>,
     },
     Change(Change, u64, Family),
+    /// Bring back a family with this name.
+    Restore(u64, String),
 }
 
 /// What only reads them, in another thread
@@ -160,7 +162,12 @@ fn install(
     Ok(Answer { props, table: None })
 }
 
-fn change(job: Job, folders: &Folders, scanner: &mut Scanner, tell: &mut dyn FnMut(usize)) -> Done {
+fn change(
+    job: Job,
+    folders: &Folders,
+    (scanner, removed): (&mut Scanner, &mut Removed),
+    tell: &mut dyn FnMut(usize),
+) -> Done {
     let mut done = Done::default();
     match job {
         Job::Scan => {}
@@ -171,11 +178,15 @@ fn change(job: Job, folders: &Folders, scanner: &mut Scanner, tell: &mut dyn FnM
         }
         Job::Change(change, seq, family) => {
             let (kind, result) = match change {
-                Change::Remove => ("remove", library::remove(&family, folders)),
+                Change::Remove => ("remove", library::remove(&family, folders, removed)),
                 Change::Enable => ("enable", library::set_enabled(&family, folders, true)),
                 Change::Disable => ("disable", library::set_enabled(&family, folders, false)),
             };
             done.answer = Some((kind, seq, result.map(|()| Answer::default())));
+        }
+        Job::Restore(seq, name) => {
+            let result = library::restore(&name, folders, removed);
+            done.answer = Some(("restore", seq, result.map(|()| Answer::default())));
         }
     }
     done.library = Some(scanner.scan(folders));
@@ -327,6 +338,10 @@ impl Fonts {
                 return Ok(None);
             }
             "remove" => change(Change::Remove)?,
+            "restore" => {
+                let name = get(props, "family").ok_or("which font?")?;
+                Job::Restore(seq, name.to_owned())
+            }
             "enable" => change(Change::Enable)?,
             "disable" => change(Change::Disable)?,
             "install" => {
@@ -463,14 +478,14 @@ fn main() {
     let mut fonts = Fonts::new(out, folders.user.clone(), jobs.clone(), looks);
     fonts.pickers.start(Saved::load(saved::file()));
 
-    let mut scanner = Scanner::default();
+    let (mut scanner, mut removed) = (Scanner::default(), Removed::default());
     work(job_list, sender.clone(), move |job, inputs| {
         let id = match &job {
             Job::Install { seq, .. } => *seq,
             _ => 0,
         };
         let mut tell = |count| drop(inputs.send(Input::Progress(id, count)));
-        change(job, &folders, &mut scanner, &mut tell)
+        change(job, &folders, (&mut scanner, &mut removed), &mut tell)
     });
     work(look_list, sender.clone(), |job, _| look(job));
     let _ = jobs.send(Job::Scan);

@@ -1,5 +1,6 @@
 //! A file with entries: what is in it, and how to change that.
 
+use std::collections::HashMap;
 use std::io::Write;
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
@@ -69,6 +70,9 @@ pub struct Vault {
     file: Node,
     /// The bytes that are in the file, as a hash
     seen: [u8; 32],
+    /// The groups that entries were in before someone has removed them, by their IDs. Nobody knows that any more
+    /// once it is locked.
+    removed_from: HashMap<String, String>,
 }
 
 #[derive(Debug)]
@@ -316,6 +320,7 @@ impl Vault {
             key,
             file: Node::with("KeePassFile", vec![meta, root]),
             seen: [0; 32],
+            removed_from: HashMap::new(),
         };
         if path.exists() {
             return Err(Failure::Other("There is a file by that name already."));
@@ -344,6 +349,7 @@ impl Vault {
             key,
             file,
             seen: hash(&bytes),
+            removed_from: HashMap::new(),
         })
     }
 
@@ -354,7 +360,9 @@ impl Vault {
         if hash(&bytes) == self.seen {
             return Ok(false);
         }
-        *self = Self::load(&self.path, self.key.clone(), Some(&self.container))?;
+        let mut new = Self::load(&self.path, self.key.clone(), Some(&self.container))?;
+        new.removed_from = std::mem::take(&mut self.removed_from);
+        *self = new;
         Ok(true)
     }
 
@@ -659,8 +667,8 @@ impl Vault {
         Ok(())
     }
 
-    /// Put it to what was removed, or forget it if it is there already.
-    pub fn remove(&mut self, id: &str) -> Result<()> {
+    /// Put it to what was removed, or forget it if it is there already. Returns whether it is gone for good.
+    pub fn remove(&mut self, id: &str) -> Result<bool> {
         self.change(|vault| {
             let all = vault.entries();
             let entry = all.iter().find(|e| e.id == id);
@@ -669,6 +677,7 @@ impl Vault {
             let is_it = |n: &Node| n.name == "Entry" && show_id(n.get("UUID")) == id;
             let (parent, at) = find_mut(vault.top_mut(), &is_it).expect("it was just there");
             let mut entry = parent.children.remove(at);
+            let from = parent.get("UUID").to_owned();
             let time = write_time(now());
             if is_final {
                 let gone = Node::with(
@@ -680,8 +689,10 @@ impl Vault {
                 );
                 let root = vault.file.child_mut("Root");
                 root.child_mut("DeletedObjects").children.push(gone);
-                return Ok(());
+                vault.removed_from.remove(id);
+                return Ok(true);
             }
+            vault.removed_from.insert(id.to_owned(), from);
             entry.child_mut("Times").set("LocationChanged", &time);
             let bin = vault.bin().to_owned();
             let is_bin = |n: &Node| n.name == "Group" && n.get("UUID") == bin;
@@ -700,6 +711,33 @@ impl Vault {
             let is_bin = |n: &Node| n.name == "Group" && n.get("UUID") == bin;
             let (parent, at) = find_mut(vault.top_mut(), &is_bin).expect("it was just made");
             parent.children[at].children.push(entry);
+            Ok(false)
+        })
+    }
+
+    /// Bring back what was removed, to the group that it was in, or else to the top.
+    pub fn restore(&mut self, id: &str) -> Result<()> {
+        self.change(|vault| {
+            let mut all = vault.entries().into_iter();
+            if !all.any(|e| e.id == id && e.is_removed) {
+                return Err(Failure::Other("It isn’t among the deleted ones any more."));
+            }
+            let from = vault.removed_from.remove(id).unwrap_or_default();
+            let is_it = |n: &Node| n.name == "Entry" && show_id(n.get("UUID")) == id;
+            let (parent, at) = find_mut(vault.top_mut(), &is_it).expect("it was just there");
+            let mut entry = parent.children.remove(at);
+            let time = write_time(now());
+            entry.child_mut("Times").set("LocationChanged", &time);
+            let is_group = |n: &Node| n.name == "Group" && n.get("UUID") == from;
+            let mut group = vault.top_mut();
+            if find_mut(group, &is_group).is_some() {
+                let (parent, at) = find_mut(group, &is_group).expect("it was just there");
+                group = &mut parent.children[at];
+            }
+            // Entries are before the groups in a group.
+            let at = group.children.iter().position(|c| c.name == "Group");
+            let at = at.unwrap_or(group.children.len());
+            group.children.insert(at, entry);
             Ok(())
         })
     }

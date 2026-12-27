@@ -22,6 +22,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{context, share};
 use jiff::civil::{Date, DateTime, Time, Weekday};
 use jiff::{ToSpan, Zoned};
 use layout::{Event, HOUR, after, days_between, minutes, plus};
@@ -721,6 +722,7 @@ impl Agenda {
             }
             ("w", "activate") => self.page(|page| page.focus("body", seat)),
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
@@ -776,11 +778,12 @@ impl Agenda {
                 self.draw();
             }
             ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
             ("cal-menu", "close") => self.page(|page| page.remove("popup", "cal-menu")),
             _ if id.starts_with("in-") => return self.edit(&id[3..], props),
             _ => match (id.split_once('-'), kind) {
                 (Some(("do", name)), "press" | "activate") => return self.act(name, seat),
-                (Some(("menu", name)), "activate") => {
+                (Some(("menu" | "pop", name)), "activate") => {
                     let name = name.to_owned();
                     return self.act(&name, seat);
                 }
@@ -924,6 +927,19 @@ impl Agenda {
                     self.day = time.date();
                 }
                 self.choose(event);
+            }
+            "pointerdown" if at("button") == 2.0 => {
+                let event = self.at(view, x, y).1;
+                let has_one = event.is_some();
+                self.choose(event);
+                let items = [
+                    ("new", "New event", true),
+                    ("-", "", true),
+                    ("share", share::LABEL, has_one),
+                    ("-", "", true),
+                    ("delete", "Delete", has_one),
+                ];
+                self.page(|page| context::open("popup", props, &items, page));
             }
             "pointermove" => {
                 let (from, _) = self.range();

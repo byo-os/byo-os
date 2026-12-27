@@ -116,6 +116,8 @@ pub struct Root {
     /// What gets a shadow, if the app draws none itself.
     shape: Option<Shape>,
     pub radius: f64,
+    /// It is a sheet, but not in a theme that has windows for that.
+    pub is_framed_dialog: bool,
     /// The mouse cursor over it.
     pub cursor: String,
     pub purpose: &'static str,
@@ -165,6 +167,7 @@ impl Root {
             is_framed: Content::of(&surface, |c| c.is_framed),
             shape: None,
             radius: 0.0,
+            is_framed_dialog: false,
             cursor: String::new(),
             purpose: "",
             is_grabbing: false,
@@ -516,7 +519,7 @@ impl Root {
                 em.upsert("view", &part("outside"), &far)?;
             }
             // Some apps draw a shadow around it in any case.
-            let class = match self.is_sheet() {
+            let class = match self.is_sheet() && !self.is_framed_dialog {
                 true => format!(
                     "absolute w-full h-full overflow-clip rounded-b-[{}px] pointer-events-none",
                     self.radius

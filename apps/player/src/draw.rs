@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
+use byo_kit::share;
 
 use super::{APP, Player, SIZE, name_of};
 
@@ -17,6 +18,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         "File",
         &[
             ("open", "Open…", "Ctrl+O"),
+            LINE,
+            ("share", share::LABEL, ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
@@ -74,7 +77,8 @@ pub fn window(page: &mut Page) {
                 "media",
                 &MEDIA.map(|(name, value)| val(name, value)),
             );
-            page.view("side", "hidden", |_| ());
+            let side = [val("class", "hidden"), val("events", "pointerdown")];
+            page.put("view", "side", &side);
         });
     });
     page.put("menu", "bar", &[val("window", "w")]);
@@ -109,8 +113,8 @@ fn media(player: &mut Player, page: &mut Page) {
         false => "rounded-concentric",
     };
     let buttons = match player.files.len() {
-        0 | 1 => "previous next full",
-        _ => "previous next list full",
+        0 | 1 => "previous next share full",
+        _ => "previous next list share full",
     };
     let path = player.files.get(player.at).map_or("", String::as_str);
     let props = vec![
@@ -188,6 +192,8 @@ fn menus(player: &Player) -> Vec<Part> {
                         };
                         props.extend(checked.map(|_| val("type", "checkbox")));
                         props.extend(checked.filter(|c| *c).map(|_| flag("checked")));
+                        let is_empty = player.files.is_empty();
+                        props.extend((*name == "share" && is_empty).then(|| flag("disabled")));
                         page.put("menu-item", &format!("menu-{name}"), &props);
                     }
                 });

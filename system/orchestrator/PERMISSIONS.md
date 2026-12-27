@@ -93,6 +93,8 @@ An app can't answer it, or trick someone into that:
 - An `order` above 1 999 999 999 is only for those who may `make on-top`. For others, it is less.
 - Buttons don't work for the first 0.8 seconds, and Enter doesn't press any.
 
+`byo-permissions` also asks for passwords, if polkit wants one. See [`POLKIT.md`](../../services/permissions/POLKIT.md).
+
 ## `only-people`
 
 An object with this flag, and all that is in it or drawn for it, is only for the compositor, its owner, and those who

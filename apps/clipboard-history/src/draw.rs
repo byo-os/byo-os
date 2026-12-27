@@ -6,6 +6,7 @@ use byo_clipboard::row::Kind;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::{APP, App};
@@ -24,6 +25,8 @@ pub static MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
+            ("share", share::LABEL, ""),
+            LINE,
             ("pause", "Pause", "Ctrl+Shift+P"),
             LINE,
             (
@@ -81,7 +84,13 @@ pub fn window(page: &mut Page) {
                     val("item-height", look::ROW.to_string()),
                     val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
-                page.put("list-view", "list", &list);
+                let around = [
+                    val("class", "w-full flex-1 min-h-0 flex-col"),
+                    val("events", "pointerdown"),
+                ];
+                page.put_with("view", "list-box", &around, |page| {
+                    page.put("list-view", "list", &list);
+                });
             };
             split::split(page, APP, SIDE as u32, side, |page| {
                 let props = [
@@ -106,13 +115,16 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
-    let bar = split::with_toggle(bar(app), panes);
-    app.drawn.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(app);
     app.drawn.side.update("side-top", side, page);
     list(app, page);
-    let stage = stage(app);
-    app.drawn.stage.update("stage", stage, page);
+    // While it slides away, it stays as it was.
+    if panes != Panes::Sidebar {
+        let bar = split::with_toggle(bar(app), panes);
+        app.drawn.bar.update_in("toolbar", "bar-top", bar, page);
+        let stage = stage(app);
+        app.drawn.stage.update("stage", stage, page);
+    }
     let menus = menus(app);
     app.drawn.menus.update_in("menu", "bar", menus, page);
 }
@@ -155,6 +167,7 @@ fn bar(app: &App) -> Vec<Part> {
         "Copy again",
         is_none,
     ));
+    all.push(share::button("do-share", !is_none));
     let (sign, label) = match app.settings.is_paused {
         true => ("sf:play fd:media-playback-start", "Keep what is copied"),
         false => ("sf:pause fd:media-playback-pause", "Pause"),
@@ -293,7 +306,7 @@ pub fn question(page: &mut Page) {
 fn menus(app: &App) -> Vec<Part> {
     let row = app.row();
     let is_possible = |name: &str| match name {
-        "copy" | "pin" | "remove" => row.is_some(),
+        "copy" | "pin" | "remove" | "share" => row.is_some(),
         "copy-plain" => row.is_some_and(|r| r.is_rich || r.kind == Kind::Files),
         "clear" => app.rows.iter().any(|r| !r.is_pinned),
         "clear-all" => app.service.is_some(),

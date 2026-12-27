@@ -420,6 +420,7 @@ fn sharing() {
     let share = "+share share parent=w title=\"Ana Silva\" name=\"Ana Silva.vcf\" type=text/vcard";
     assert!(out.contains(share), "{out}");
     assert!(t.send("!close 0 share").contains("-share share"));
+    assert!(t.send("!press 0 do-share").contains("?export"));
 
     // The service may not be there yet if we were started for it.
     let mut t = Test::closed();

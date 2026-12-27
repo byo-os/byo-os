@@ -185,6 +185,21 @@ fn sharing_an_event() {
         "{out}"
     );
     assert!(t.send("!done 0 share").contains("-share share"));
+    assert!(t.send("!press 0 do-share").contains("+share share"));
+    t.send("!close 0 share");
+}
+
+#[test]
+fn the_menu_of_an_event() {
+    let mut t = Test::new();
+    let press = "!pointerdown 0 days x=350 y=340 button=2 client-x=5 client-y=6 seat=c:s";
+    let out = t.send(press);
+    assert!(out.contains("+popup popup x=5 y=6 seat=c:s"), "{out}");
+    let out = t.send("!activate 0 pop-share seat=c:s !close 0 popup");
+    assert!(
+        out.contains("+share share parent=w title=Dinner") && out.contains("-popup popup"),
+        "{out}"
+    );
 }
 
 #[test]

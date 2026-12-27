@@ -32,7 +32,7 @@ rules = [
   "deny  observe network,bluetooth-device,calendar,reminder-list,address-book",
   "deny  observe @decisions",
   # They change how everything looks, also what asks for permissions and passwords.
-  "deny  make    skin,palette,desktop-theme",
+  "deny  make    skin,palette,desktop-theme,display-settings",
   "allow event   *!*",
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",
@@ -63,6 +63,10 @@ rules = [
   "deny  ask     search?*",
   # Where someone will be, and with whom
   "deny  ask     calendars,calendar,reminder-list?*",
+  # Which places matter to someone. Those who show the weather also have servers asked for it.
+  "deny  make    weather-viewer",
+  "deny  observe weather,weather-place",
+  "deny  ask     weather,weather-place?*",
   "deny  ask     contacts,address-book?*",
   "deny  ask     vaults,vault?*",
   "deny  observe mail,mail-account,mail-folder",
@@ -71,7 +75,7 @@ rules = [
   "deny  make    clipboard-history",
   "deny  observe clipboard-history",
   "deny  ask     clipboard-history?*",
-  "deny  ask     font-library?install,remove,enable,disable",
+  "deny  ask     font-library?install,remove,restore,enable,disable",
   # What others write to their consoles, and what is typed there
   "deny  ask     session?output,type,size",
   # What an app may do is up to people.
@@ -130,6 +134,14 @@ rules = [
 # Shows what was copied before
 [profile.clipboard-history]
 rules = ["allow observe clipboard-history", "allow ask clipboard-history?*"]
+
+# Shows the weather, and changes for which places
+[profile.weather]
+rules = [
+  "allow make    weather-viewer",
+  "allow observe weather,weather-place",
+  "allow ask     weather,weather-place?*",
+]
 
 # Shows calendars and changes them
 [profile.calendar]
@@ -323,6 +335,11 @@ sandbox = "small"
 process = "app-byo-reminders*"
 sandbox = "small"
 profile = "calendar"
+
+[[match]]
+process = "app-byo-forecast*"
+sandbox = "small"
+profile = "weather"
 
 [[match]]
 process = "app-byo-clipboard-history*"

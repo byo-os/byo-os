@@ -111,6 +111,7 @@ impl<W: Write> Panel<W> {
             || self.are_tasks_open
             || self.controls.is_open
             || self.calendar.is_open
+            || self.forecast.is_open
             || self.menu.is_some()
             || self.open.is_some()
             // The title bar of a window in the full screen is below the bar then.

@@ -35,15 +35,35 @@ pub static COMPONENT: Component = Component {
   gets the `arguments`, writes `progress <done> <all>` in bytes, and puts everything into the folder of the user, only once it is
   complete and checked. If it is stopped, it removes what is there. Only what the project offers itself is downloaded, never builds
   of others.
-- The first **package** counts whose package manager is there.
+- The first **package** counts whose package manager is there. One that we can start counts more than one whose command has to be typed.
 
 ## What happens
 
-- With a download, or with Homebrew, a button does it. What goes on is shown there, and as a `task`, which can be stopped.
-- Any other package manager needs the rights of an administrator, and **we never ask for those**. People get the command, to type it
-  themselves, and "Try again".
+- A button does it, and says first what will be installed, from where, and whether that needs a password. What goes on is shown there, and
+  as a `task`, which can be stopped.
+- The command for a package is there as well, to type it in a terminal instead, with "Try again" for afterwards. It is the only way if
+  nothing here could ask for a password.
 - Without Homebrew on a Mac, it says where that is from. Installing it needs a password as well.
 - If the project has nothing for this computer, it says so.
+
+## Packages on Linux
+
+Installing them needs the rights of an administrator. **No app of ours has those, or ever sees a password**: the system asks for it, with
+polkit, whose question [`byo-permissions`](permissions/POLKIT.md) shows, or that of another desktop. The first of these counts:
+
+1. **PackageKit**, if it is there. `byo-install-package <name>` (`services/dbus/src/install.rs`) looks for the package with exactly this name, has
+   PackageKit simulate what would happen, says how many packages that are and how large, and installs them. If others would have to be
+   removed, or one isn't signed by someone whom the system trusts, it ends there.
+2. **`pkexec`** with the package manager: `pkexec --disable-internal-agent /usr/bin/apt-get -y --no-remove … install <name>`. Both are only
+   taken from the folders of the system, and only if nobody but root can change them. All arguments are from a table in
+   `component.rs`, without a shell. How far it is, only apt says.
+3. **Nix** needs no such rights, and runs as it is.
+4. Otherwise, there is only the command.
+
+No checks of a package manager are turned off anywhere, also not after something failed. Once packages are being installed, it can be too late
+to stop that. What runs as root doesn't listen to us at all, and the button says so.
+
+To try it without installing anything: `target/debug/byo-install-package bash` says that it is there already, by ending without an error.
 
 ## Using it
 

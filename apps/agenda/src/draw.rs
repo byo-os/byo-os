@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::props::get;
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 use jiff::civil::Date;
 
@@ -33,7 +34,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("calendar", "New calendar", "Ctrl+Shift+N"),
             LINE_ITEM,
             ("import", "Import…", "Ctrl+O"),
-            ("share", "Share event…", ""),
+            ("share", "Share…", ""),
             LINE_ITEM,
             ("settings", "Settings…", "Ctrl+,"),
             LINE_ITEM,
@@ -120,6 +121,8 @@ pub fn window(page: &mut Page) {
             });
         });
     });
+    // The sidebar is about what someone has chosen in the rest.
+    page.patch("navigation-view", "split", &[val("first", "content")]);
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
@@ -130,8 +133,11 @@ pub fn all(agenda: &mut Agenda, page: &mut Page) {
     split::show(page, panes);
     let bar = split::with_toggle(bar(agenda), panes);
     agenda.bar.update_in("toolbar", "bar-top", bar, page);
-    let side = side_parts(agenda);
-    agenda.side.update("side", side, page);
+    // While it slides away, it stays as it was.
+    if panes != Panes::Rest {
+        let side = side_parts(agenda);
+        agenda.side.update("side", side, page);
+    }
     let is_month = agenda.mode == Mode::Month;
     let stage = match (agenda.text.is_empty(), is_month) {
         (false, _) => vec![results(agenda)],
@@ -252,6 +258,7 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         modes,
         find,
         button("new", "sf:plus fd:list-add", "New event", None),
+        share::button("do-share", agenda.chosen.is_some()),
         // For those who want them
         button("calendar-new", calendar, "New calendar", hidden()),
         button("import", import, "Import…", hidden()),

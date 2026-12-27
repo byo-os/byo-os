@@ -41,6 +41,7 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("duplicate", "Duplicate", "Ctrl+D"),
             ("compress", "Compress", ""),
             ("*compress-tar", "Compress as tar.gz", ""),
+            ("share", byo_kit::share::LABEL, ""),
             ("trash", "Move to trash", "Delete"),
             ("*delete", "Delete for good…", "Shift+Delete"),
             LINE,

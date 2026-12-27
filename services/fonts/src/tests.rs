@@ -197,7 +197,8 @@ fn installing_disabling_and_removing() {
     let family = enabled.find("Felipa").unwrap();
     assert!(!family.is_disabled());
 
-    library::remove(family, &folders).unwrap();
+    let mut removed = Removed::default();
+    library::remove(family, &folders, &mut removed).unwrap();
     assert!(scanner.scan(&folders).find("Felipa").is_none());
     if !cfg!(target_os = "macos") {
         let info = folders.trash.join("info/Felipa-Regular.ttf.trashinfo");
@@ -205,6 +206,18 @@ fn installing_disabling_and_removing() {
         assert!(info.contains("fonts/Felipa-Regular.ttf\n"), "{info}");
         assert!(folders.trash.join("files/Felipa-Regular.ttf").exists());
     }
+
+    library::restore("Felipa", &folders, &mut removed).unwrap();
+    assert!(folders.user.join("Felipa-Regular.ttf").exists());
+    let info = folders.trash.join("info/Felipa-Regular.ttf.trashinfo");
+    assert!(!info.exists());
+    let restored = scanner.scan(&folders);
+    let family = restored.find("Felipa").unwrap();
+    assert!(library::restore("Felipa", &folders, &mut removed).is_err());
+    // Another one has its place now.
+    library::remove(family, &folders, &mut removed).unwrap();
+    library::install(&file, &folders).unwrap();
+    assert!(library::restore("Felipa", &folders, &mut removed).is_err());
 }
 
 /// The daemon, doing its work when it is told to
@@ -214,6 +227,7 @@ struct Daemon<T> {
     jobs: Receiver<Job>,
     looks: Receiver<Look>,
     scanner: Scanner,
+    removed: Removed,
     folders: Folders,
 }
 
@@ -228,6 +242,7 @@ fn daemon(folders: Folders) -> Daemon<impl Fn() -> String> {
         jobs,
         looks,
         scanner: Scanner::default(),
+        removed: Removed::default(),
         folders,
     }
 }
@@ -243,7 +258,8 @@ impl<T: Fn() -> String> Daemon<T> {
     /// Do what is waiting, and return all that was said.
     fn work(&mut self) -> String {
         while let Ok(job) = self.jobs.try_recv() {
-            let done = change(job, &self.folders, &mut self.scanner, &mut |_| ());
+            let state = (&mut self.scanner, &mut self.removed);
+            let done = change(job, &self.folders, state, &mut |_| ());
             self.fonts.done(done);
         }
         while let Ok(next) = self.looks.try_recv() {
@@ -314,6 +330,15 @@ fn requests() {
     has(&daemon.send("?install 2 all"), "error=");
     has(&daemon.send("?disable 0 all family=Felipa"), ".disable 0");
     has(&daemon.send("?remove 0 all family=Felipa"), ".remove 0");
+    let out = daemon.send("?restore 0 all family=Felipa");
+    assert!(
+        out.contains(".restore 0") && !out.contains("error"),
+        "{out}"
+    );
+    // The one that was turned off, and that of the desktop
+    has(&daemon.send("?fonts 7 all from=user"), "\\nFelipa\\t2\\t");
+    has(&daemon.send("?restore 1 all family=Felipa"), "error=");
+    has(&daemon.send("?remove 2 all family=Felipa"), ".remove 2");
     has(
         &daemon.send("?remove 1 all family=Inter"),
         "error=\"Inter belongs to the system\"",

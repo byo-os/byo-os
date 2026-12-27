@@ -65,6 +65,7 @@ x-scheme-handler/byo-contacts=byo-address-book.desktop
 x-scheme-handler/mailto=byo-mailbox.desktop
 x-scheme-handler/geo=byo-maps.desktop
 x-scheme-handler/byo-reminders=byo-reminders.desktop
+x-scheme-handler/byo-weather=byo-forecast.desktop
 x-scheme-handler/byo-settings=byo-preferences.desktop
 text/html=byo-browser.desktop
 application/xhtml+xml=byo-browser.desktop

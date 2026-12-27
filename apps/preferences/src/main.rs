@@ -1,9 +1,10 @@
-//! A window for the settings that `byo-settings` keeps, and one about this computer.
+//! A window for the settings that `byo-settings` keeps.
 
 mod about;
 mod defaults;
 mod desktop;
 mod dictionaries;
+mod display;
 mod dock;
 mod hardware;
 mod keys;
@@ -23,16 +24,15 @@ mod themes;
 mod typing;
 mod windows;
 
-use std::collections::BTreeSet;
 use std::io;
 use std::sync::mpsc;
 
 use byo::{Command, Prop};
-use byo_kit::out::{Image, SharedOut, flag, val};
+use byo_about::Facts;
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
 
-use about::Facts;
 use defaults::Defaults;
 use dictionaries::Said;
 use hardware::Hardware;
@@ -89,11 +89,12 @@ struct App {
     out: SharedOut,
     look: Domain,
     keys: Domain,
+    /// What the compositor says about it
+    display: Domain,
     settings: Settings,
-    logo: Option<Image>,
     facts: Facts,
-    /// What is open: `settings` and `about`
-    windows: BTreeSet<&'static str>,
+    /// Whether the window is there. A download can still go on after that.
+    is_open: bool,
     /// Those for icons
     icon_themes: Vec<(String, String)>,
     themes: Themes,
@@ -133,6 +134,7 @@ impl App {
             em.observe_many(&privacy::OBSERVED)?;
             em.observe(programs::OBSERVED)?;
             em.observe(themes::OBSERVED)?;
+            em.observe(display::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         settings.start(&out);
@@ -142,10 +144,10 @@ impl App {
             out,
             look: Domain::default(),
             keys: Domain::default(),
+            display: Domain::default(),
             settings,
-            logo: None,
-            facts: about::facts(),
-            windows: BTreeSet::new(),
+            facts: byo_about::facts(),
+            is_open: false,
             icon_themes: looks::icon_themes(),
             themes: Themes::default(),
             hardware: Hardware::default(),
@@ -168,32 +170,22 @@ impl App {
         }
     }
 
-    /// Open a window, or show it if it is there.
-    fn open(&mut self, name: &'static str, seat: Option<&str>) {
-        if !self.windows.insert(name) {
+    /// Open the window, or show it if it is there.
+    fn open(&mut self, seat: Option<&str>) {
+        let name = "settings";
+        if std::mem::replace(&mut self.is_open, true) {
             let seat: Vec<Prop> = seat.map(|s| val("seat", s)).into_iter().collect();
             return self.out.batch(|em| em.message("activate", name, &seat));
         }
-        let (title, width, height) = match name {
-            "about" => ("About This Computer", 380, 340),
-            _ => ("Settings", 800, 640),
-        };
-        let mut window = vec![
-            val("title", title),
+        let window = [
+            val("title", "Settings"),
             val("app-id", APP),
-            val("width", width.to_string()),
-            val("height", height.to_string()),
+            val("width", "800"),
+            val("height", "640"),
+            val("min-width", "340"),
+            val("min-height", "300"),
         ];
         let mut page = Page::new(());
-        if name == "about" {
-            window.push(flag("fixed"));
-            self.logo = self.logo.take().or_else(|| about::logo(&self.out));
-            page.put_with("app-window", name, &window, |page| {
-                about::draw(self.logo.as_ref(), &self.facts, page);
-            });
-            return page.send(&self.out);
-        }
-        window.extend([val("min-width", "340"), val("min-height", "300")]);
         page.put_with("app-window", name, &window, |page| {
             let class = "w-full h-full skin-window-content rounded-b-concentric overflow-clip";
             let keys = [
@@ -246,7 +238,7 @@ impl App {
     }
 
     fn draw(&mut self) {
-        if !self.windows.contains("settings") {
+        if !self.is_open {
             return;
         }
         let pages = self.pages();
@@ -323,6 +315,7 @@ impl App {
             ),
             "pointer" => pointer::draw(&self.look.props, page),
             "desktop" => desktop::draw(&self.settings, page),
+            "display" => display::draw(&self.display.props, &self.settings, page),
             "dock" => dock::draw(&self.settings, page),
             "windows" => windows::draw(self.themes.of(&self.look.props), &self.settings, page),
             "keys" => {
@@ -338,7 +331,7 @@ impl App {
             "files" => others::draw_files(&self.settings, page),
             "capture" => others::draw_capture(&self.settings, page),
             "lock" => others::draw_lock(&self.settings, page),
-            "about" => about::draw_page(&self.facts, page),
+            "about" => about::draw(&self.facts, page),
             name => self.hardware.draw(name, page),
         }
     }
@@ -461,6 +454,13 @@ impl App {
             self.settings.set("text-spelling", &new, out);
             return true;
         }
+        if display::event(kind, id, props, &self.display.props, out) {
+            return true;
+        }
+        if let Some(size) = display::chosen(kind, id, props) {
+            self.settings.set("display-scale", &size, out);
+            return true;
+        }
         self.hardware.event(kind, id, props, out)
             || self.typing.event(kind, id, props, out)
             || self.defaults.event(kind, id, props, out)
@@ -478,13 +478,13 @@ impl App {
             self.settings.set("text-spelling", &new, &self.out);
         }
         self.draw();
-        !self.windows.is_empty() || self.spelling.dictionaries.is_busy()
+        self.is_open || self.spelling.dictionaries.is_busy()
     }
 
     /// Something from the menu bar or a key
     fn act(&mut self, name: &str, seat: &str) -> bool {
         match name {
-            "close" => return self.close("settings"),
+            "close" => return self.close(),
             "find" => self.focus_field(seat),
             "previous" => self.go_by(-1),
             "next" => self.go_by(1),
@@ -554,26 +554,20 @@ impl App {
                     page.send(&self.out);
                 }
             }
-            ("activate", "main") => self.open("settings", seat),
+            ("activate", "main") => self.open(seat),
             ("open", "main") => {
                 if let Some(page) = get(props, "url").and_then(pages::of_address) {
                     self.go(page.name);
                 }
-                self.open("settings", seat);
+                self.open(seat);
             }
             ("action", "main") => match get(props, "name") {
-                Some("about") => self.open("about", seat),
                 Some("config") => self.launch("config-editor", seat),
                 _ => {}
             },
-            ("activate", window @ ("settings" | "about")) => {
-                let body = if window == "about" {
-                    "about-body"
-                } else {
-                    "body"
-                };
+            ("activate", "settings") => {
                 let mut page = Page::new(());
-                page.focus(body, seat.unwrap_or_default());
+                page.focus("body", seat.unwrap_or_default());
                 page.send(&self.out);
             }
             ("activate", id) => {
@@ -583,7 +577,7 @@ impl App {
                     self.go(name);
                 }
             }
-            ("press", "about-more" | "launch-device") => self.launch("device-info", seat),
+            ("press", "launch-device") => self.launch("device-info", seat),
             ("press", "launch-licenses") => self.launch("licenses", seat),
             ("press", "launch-config") => self.launch("config-editor", seat),
             ("press", "launch-clipboard") => {
@@ -605,7 +599,7 @@ impl App {
                     self.hardware.launch(app, &props, &self.out);
                 }
             }
-            ("close", window) => return self.close(window),
+            ("close", "settings") => return self.close(),
             _ => {}
         }
         true
@@ -620,10 +614,6 @@ impl App {
                 self.is_handled = !has_command && self.find_key(key);
                 return true;
             }
-            ("about-body", "w") if has_command => {
-                self.is_handled = true;
-                return self.close("about");
-            }
             ("body", "w") if has_command => "close",
             ("body", "f") if has_command => "find",
             ("body", "ArrowDown") => "next",
@@ -634,16 +624,14 @@ impl App {
         self.act(name, get(props, "seat").unwrap_or_default())
     }
 
-    fn close(&mut self, window: &str) -> bool {
-        self.windows.retain(|w| *w != window);
+    /// Returns whether to go on.
+    fn close(&mut self) -> bool {
+        self.is_open = false;
         self.out.batch(|em| {
-            em.destroy("app-window", window)?;
-            if window == "settings" {
-                em.destroy("menu", "main-menu")?;
-            }
-            Ok(())
+            em.destroy("app-window", "settings")?;
+            em.destroy("menu", "main-menu")
         });
-        !self.windows.is_empty() || self.spelling.dictionaries.is_busy()
+        self.spelling.dictionaries.is_busy()
     }
 
     /// Returns whether to go on.
@@ -722,6 +710,7 @@ impl App {
                     let own = match kind.as_ref() {
                         "appearance" => &mut self.look,
                         "key-bindings" => &mut self.keys,
+                        display::OBSERVED => &mut self.display,
                         _ => continue,
                     };
                     own.props = props;
@@ -732,6 +721,7 @@ impl App {
                     match kind.as_ref() {
                         "appearance" => self.look.patch(props),
                         "key-bindings" => self.keys.patch(props),
+                        display::OBSERVED => self.display.patch(props),
                         _ => continue,
                     }
                     has_changed = true;
@@ -739,7 +729,7 @@ impl App {
                 _ => {}
             }
         }
-        if self.entered == "apps" && self.windows.contains("settings") {
+        if self.entered == "apps" && self.is_open {
             self.defaults.refresh(&self.out);
         }
         if has_changed {
@@ -752,15 +742,14 @@ impl App {
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let mut app = App::new(SharedOut::new(io::stdout()));
-    match std::env::args().nth(1).as_deref() {
-        Some("about") => app.open("about", None),
-        page => {
-            if let Some(page) = page.and_then(pages::of_address) {
-                app.go(page.name);
-            }
-            app.open("settings", None);
-        }
+    if let Some(page) = std::env::args()
+        .nth(1)
+        .as_deref()
+        .and_then(pages::of_address)
+    {
+        app.go(page.name);
     }
+    app.open(None);
     let (sender, inputs) = mpsc::channel();
     let said = sender.clone();
     app.spelling

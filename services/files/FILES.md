@@ -53,7 +53,7 @@ Messages: `.open path=` (as if it was double-clicked), `.back`, `.forward`, `.up
 is), `.new-folder name=` and `.focus`. `.drop drag=` puts what was dropped on something that stands for the view, such as
 its tab, into its folder. It takes the props of `!drop`. `.do name=` is for the menus of an app: it does what the
 keys below do, and `name` is one of `cut`, `copy`, `paste`, `duplicate`, `undo`, `redo`,
-`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`, `tab` for `!new-tab`, `stack-kind` and so on for stacks, `by-name`, `by-size`, `by-modified` and `by-kind` for sorting, `open`,
+`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`, `tab` for `!new-tab`, `stack-kind` and so on for stacks, `by-name`, `by-size`, `by-modified` and `by-kind` for sorting, `open`, `share`,
 and for [archives](#archives) `contents`, `extract`, `extract-to`, `compress` and `compress-tar`.
 
 Folders are watched, so what changes on the disk changes on the screen. The lists are those of
@@ -75,7 +75,8 @@ the [controls daemon](../controls/LISTS.md), so folders can have any number of f
 ## At the side
 
 With `toolbar=org.byo.Explorer`, people can change what is in the [toolbar](../controls/TOOLBARS.md) of a `file-browser`,
-which is saved under that name. `window` is the one that it is in.
+which is saved under that name. `window` is the one that it is in. It also has a button to
+[share](../share/SHARE.md) what is selected then.
 
 A `file-browser` has the folders of `user-dirs.dirs` at the side, and those that people put there: by
 dragging them to it, or with “Add to sidebar” in the menu of a folder. They are in

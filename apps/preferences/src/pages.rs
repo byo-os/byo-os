@@ -34,7 +34,7 @@ const DEVICES: &str = "Devices";
 const SYSTEM: &str = "System";
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 19] = [
+pub static PAGES: [Info; 20] = [
     page("", "looks", "Appearance", "sf:paintbrush.fill fd:preferences-desktop-theme", "theme look"),
     page("", "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
     page("", "dock", "Dock and menu bar", "sf:menubar.dock.rectangle fd:user-desktop", "panel taskbar"),
@@ -46,6 +46,7 @@ pub static PAGES: [Info; 19] = [
     page(DEVICES, "network", "Network", "sf:wifi fd:network-wireless", "internet"),
     page(DEVICES, "bluetooth", "Bluetooth", "sf:wave.3.right fd:bluetooth", "devices headphones"),
     page(DEVICES, "sound", "Sound", "sf:speaker.wave.2.fill fd:audio-volume-high", "audio"),
+    page(DEVICES, "display", "Display", "sf:display fd:video-display", "screen monitor resolution"),
     page(DEVICES, "power", "Power", "sf:battery.100 fd:battery", "energy"),
     page(SYSTEM, "apps", "Default apps", "sf:arrow.up.forward.app fd:preferences-desktop-default-applications",
         "open with browser mail music pictures videos text PDF folders archives calendar"),
@@ -74,7 +75,7 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 73] = [
+pub static SETTINGS: [Setting; 76] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino"),
     ("looks", "scheme", "Dark or light", "colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
@@ -100,6 +101,7 @@ pub static SETTINGS: [Setting; 73] = [
     ("dock", "dock-background-r", "Background of the dock", "transparent icons"),
     ("dock", "bar-hide-r", "Hide the menu bar", "automatically show full screen panel"),
     ("dock", "bar-logo-r", "Logo with its colors", "menu bar"),
+    ("dock", "bar-weather-r", "Weather in the menu bar", "forecast temperature panel"),
     ("dock", "bar-week-r", "First day of the week", "calendar monday sunday"),
     ("windows", "window-buttons-r", "Buttons of windows", "side left right close minimize title bar"),
     ("windows", "window-handle-r", "Bar at the bottom of windows", "touch handle finger"),
@@ -121,6 +123,8 @@ pub static SETTINGS: [Setting; 73] = [
     ("bluetooth", "blue-main", "Bluetooth", "wireless devices"),
     ("sound", "output-device", "Loudspeakers and headphones", "output sound device"),
     ("sound", "input-device", "Microphone", "input sound device"),
+    ("display", "display-scale-r", "Size of everything", "larger smaller more space scale zoom resolution"),
+    ("display", "display-rendering-r", "Sizes in between", "sharp even scaling fractional blurry"),
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Speed", "power saving performance battery"),
     ("power", "bright", "Brightness", "screen display light"),

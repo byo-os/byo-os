@@ -19,7 +19,7 @@ quick previews and in any other app, and no app needs a decoder. libmpv does the
 | `speed`, `loop` | 1 is as it was recorded |
 | `resume` | It goes on where it was when it was closed the last time |
 | `show-title` | The title is at the top, next to the [buttons of the window](../windows/WINDOWS.md#our-buttons-on-your-content). Clicks at that height are for the window, which can be moved there |
-| `buttons` | What else there is in the bar: `"previous next list full"`. The app gets `!press` for these |
+| `buttons` | What else there is in the bar: `"previous next list share full"`. The app gets `!press` for these |
 | `events` | Which of those below it wants |
 | `class`, `width`, `height`, `order` | as on views. Corners that are `rounded` are so for the video, too |
 

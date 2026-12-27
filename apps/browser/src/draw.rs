@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
+use byo_kit::share;
 
 use crate::browser::{APP, Browser, Window};
 use crate::tab::{Installing, Tab};
@@ -168,8 +169,8 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
                 val("safe-corners", "0 0 inherit inherit"),
             ];
             page.put_with("view", &format!("below-{n}"), &below, |page| {
-                let class = [val("class", TABS_CLASS)];
-                page.put("tab-view", &format!("tabs-{n}"), &class);
+                let look = [val("class", TABS_CLASS), val("variant", "bubble")];
+                page.put("tab-view", &format!("tabs-{n}"), &look);
             });
             page.view(
                 &format!("over-{n}"),
@@ -284,6 +285,7 @@ fn about_tabs(browser: &Browser, n: u64, window: &Window) -> Vec<Prop> {
     };
     vec![
         val("class", TABS_CLASS),
+        val("variant", "bubble"),
         val("window", format!("w-{n}")),
         val("active", tab_id(n, window.active)),
         val("order", order.join(" ")),
@@ -572,11 +574,13 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
             tab.is_ours() || address::is_blank(&tab.url),
         ),
     };
+    let can_share = !tab.is_ours() && !address::is_blank(&tab.url);
     vec![
         past,
         reload,
         field,
         mark,
+        share::button(&format!("do-share-{n}"), can_share),
         alone("new-tab", "sf:plus fd:tab-new", "New tab", false),
     ]
 }
@@ -1106,6 +1110,7 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
         ]));
         groups.push(own(&[
             ("link-copy", "Copy address of the link"),
+            ("link-share", share::LABEL),
             ("link-save", "Download…"),
         ]));
     }

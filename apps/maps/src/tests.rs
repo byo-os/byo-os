@@ -41,7 +41,7 @@ impl Test {
         let mut t = Self::new();
         t.send("+appearance settings:look reduced-motion");
         t.maps.use_defaults();
-        t.send("!resize 0 body width=1000 height=680 !resize 1 map width=1000 height=680");
+        t.send("!resize 0 body width=1000 height=680 !resize 1 map width=720 height=680");
         t.send("!resize 2 side-place width=280 height=680 !resize 3 bar-place width=720 height=52");
         t.send("!range 0 list first=0 last=20");
         t
@@ -456,8 +456,8 @@ fn favorites() {
         out.contains("count=1") && out.contains("At “home”"),
         "{out}"
     );
-    // Its pin is in the middle of what is next to the panel.
-    t.send("!pointerdown 0 map x=640 y=364 button=0 !pointerup 0 map x=640 y=364");
+    // Its pin is in the middle of what is below the toolbar.
+    t.send("!pointerdown 0 map x=360 y=364 button=0 !pointerup 0 map x=360 y=364");
     assert!(t.maps.chosen.is_some());
     t.send("!activate 0 menu-favorite");
     assert!(t.maps.saved.favorites.is_empty());
@@ -668,19 +668,23 @@ fn hiding_the_panel() {
             .to_screen(place.point(), t.maps.mover.size);
         (x.round(), y.round())
     };
-    assert_eq!(at(&t), (640.0, 366.0));
+    assert_eq!(at(&t), (360.0, 366.0));
     let out = t.send("!press 0 do-side");
-    assert!(out.contains("@view side-place class=hidden"), "{out}");
+    assert!(out.contains("collapsed=true"), "{out}");
     assert!(out.contains("Show sidebar"), "{out}");
+    t.send("!resize 1 map width=1000 height=680");
     assert_eq!(at(&t), (500.0, 366.0));
     // There is no other place for this now.
     t.maps.located(Err("No.".into()));
     assert!((t.take)().contains("+view over-note"));
     // Whoever looks for something needs it.
     let out = t.send("!keydown 0 body key=f mod-ctrl");
-    assert!(out.contains("w-[280px]"), "{out}");
+    assert!(out.contains("collapsed=false"), "{out}");
     assert!(out.contains(".focus find"), "{out}");
     assert!(!t.maps.is_side_hidden);
+    // With the line at its side
+    let out = t.send("!change 0 split collapsed=true");
+    assert!(out.contains("Show sidebar"), "{out}");
 }
 
 #[test]
@@ -715,6 +719,15 @@ fn sharing_a_place() {
     let link = "https://www.openstreetmap.org/?mlat=41.15000&mlon=-8.61000#map=";
     assert!(out.contains(link), "{out}");
     assert!(t.send("!done 0 share").contains("-share share"));
+    assert!(t.send("!press 0 do-share").contains(link));
+    t.send("!close 0 share");
+    // Any point of the map
+    t.send("!pointerdown 0 map x=350 y=300 button=2 client-x=500 client-y=400");
+    let out = t.send("!activate 2 pop-share-point !close 0 popup");
+    assert!(
+        out.contains("+share share parent=w") && out.contains("openstreetmap.org/?mlat="),
+        "{out}"
+    );
 }
 
 #[test]
@@ -741,7 +754,7 @@ fn village() -> Test {
         generation: t.maps.generation,
         content: Some(Content::Shapes(shapes::tests::shapes().into())),
     });
-    t.send("!press 0 do-side");
+    t.send("!press 0 do-side !resize 1 map width=1000 height=680");
     t
 }
 

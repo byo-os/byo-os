@@ -15,7 +15,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::types;
+use byo_kit::{context, share, types};
 
 const APP: &str = "org.byo.Player";
 
@@ -85,6 +85,8 @@ struct Player {
     is_sized: bool,
     is_full: bool,
     has_list: bool,
+    /// The one in the list that a menu is about
+    asked: usize,
     range: (usize, usize),
     /// The props that the `media-view` has now
     media: Vec<Prop>,
@@ -148,6 +150,7 @@ impl Player {
             is_sized: false,
             is_full: false,
             has_list: false,
+            asked: 0,
             range: (0, 0),
             media: Vec::new(),
             menus: Parts::default(),
@@ -206,6 +209,16 @@ impl Player {
             self.say("seek", &[val("position", "0")]);
             self.say("play", &[]);
         }
+    }
+
+    fn share(&self, at: usize, seat: &str) -> bool {
+        let Some(file) = self.files.get(at) else {
+            return false;
+        };
+        let name = if file.contains("://") { "url" } else { "paths" };
+        let what = vec![val(name, &**file)];
+        self.page(|page| share::ask("share", "w", what, seat, page));
+        true
     }
 
     /// Tell the media daemon what to do.
@@ -517,6 +530,25 @@ impl Player {
             ("media", "tracks") => {
                 self.read_tracks(get(props, "tracks").unwrap_or_default());
             }
+            ("media", "press") if get(props, "button") == Some("share") => {
+                return self.share(self.at, seat);
+            }
+            ("menu-share", "activate") => return self.share(self.at, seat),
+            ("side", "pointerdown") => {
+                if !context::is_wanted(props, "item-") {
+                    return false;
+                }
+                let target = get(props, "target").unwrap_or_default();
+                let at = target.rsplit("item-").next().unwrap_or_default();
+                let at = at.split('-').next().unwrap_or_default();
+                self.asked = at.parse().unwrap_or(self.at);
+                let items = [("play", "Play", true), ("share", share::LABEL, true)];
+                self.page(|page| context::open("popup", props, &items, page));
+            }
+            ("pop-play", "activate") => self.play(self.asked),
+            ("pop-share", "activate") => return self.share(self.asked, seat),
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("media", "press") => {
                 return self.act(get(props, "button").unwrap_or_default());
             }

@@ -550,6 +550,7 @@ fn sharing() {
     assert!(out.contains("+share share parent=w title=Tea"), "{out}");
     let out = t.send("!done 0 share");
     assert!(out.contains("-share share"), "{out}");
+    assert!(t.send("!press 0 do-share").contains("+share share"));
 }
 
 #[test]

@@ -27,7 +27,10 @@ rules = ["allow set *"]
 [[process]]
 name = "settings"
 command = "cargo run -p byo-settings"
-rules = ["allow handle setting,appearance,key-bindings?*", "allow make skin,palette,desktop-theme"]
+rules = [
+  "allow handle setting,appearance,key-bindings,display-settings?*",
+  "allow make skin,palette,desktop-theme,display-settings",
+]
 
 [[process]]
 name = "controls"
@@ -185,6 +188,11 @@ command = "cargo run -p byo-search"
 name = "calendar"
 command = "cargo run -p byo-calendar"
 
+# What the weather will be like. It asks nobody before someone has allowed it.
+[[process]]
+name = "weather"
+command = "cargo run -p byo-weather"
+
 # Hides everything until whoever is there proves who they are
 [[process]]
 name = "lock"
@@ -206,7 +214,7 @@ command = "cargo run -p byo-hardware"
 name = "panel"
 command = "cargo run -p byo-panel"
 rules = ["allow start *", "allow end *"]
-profile = ["hardware", "calendar"]
+profile = ["hardware", "calendar", "weather"]
 
 # The wallpaper, and the files in the folder Desktop
 [[process]]

@@ -1,8 +1,9 @@
 //! Programs of others that something here needs, but that aren't a part of BYO/OS: what they are, how they get here, and a
 //! view that offers it. See `services/COMPONENTS.md`.
 //!
-//! Something of our own is only done if it needs no rights of an administrator: a download into the folder of the user,
-//! whose script checks what it gets, or `brew install`. For anything else, people see the command.
+//! Nothing here has the rights of an administrator, or asks for a password: a download goes into the folder of the user, and
+//! its script checks what it gets. Packages are installed by the package manager of the system, which checks where they are
+//! from, and whether someone may do that. People also see the command for it.
 
 use std::io::{BufRead as _, BufReader, Read, Result};
 use std::os::unix::process::CommandExt as _;
@@ -13,7 +14,7 @@ use std::sync::Arc;
 use byo::Prop;
 
 use crate::out::{SharedOut, flag, val};
-use crate::page::{Page, cut};
+use crate::page::{Page, cut, flag_if};
 
 /// Where programs are that aren't in the `PATH` of a desktop
 const FOLDERS: [&str; 8] = [
@@ -26,6 +27,13 @@ const FOLDERS: [&str; 8] = [
     "/opt/local/bin",
     "/home/linuxbrew/.linuxbrew/bin",
 ];
+
+/// Where the system has its own programs. What gets the rights of an administrator is only looked for here.
+const SYSTEM_FOLDERS: [&str; 4] = ["/usr/bin", "/usr/sbin", "/bin", "/sbin"];
+
+/// Our program for PackageKit, see `services/dbus/src/install.rs`, and what tells D-Bus how to start that
+const INSTALL_PACKAGE: &str = "byo-install-package";
+const PACKAGEKIT: &str = "/usr/share/dbus-1/system-services/org.freedesktop.PackageKit.service";
 
 /// The task while something is on its way. Each program has at most one.
 const TASK: &str = "component-task";
@@ -46,6 +54,61 @@ fn is_program(path: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt as _;
     let found = std::fs::metadata(path);
     found.is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+}
+
+/// A program that nobody but the system itself could have put there
+fn system_program(name: &str) -> Option<PathBuf> {
+    use std::os::unix::fs::MetadataExt as _;
+    let mut paths = SYSTEM_FOLDERS.iter().map(|f| Path::new(f).join(name));
+    paths.find(|path| {
+        let found = std::fs::metadata(path);
+        is_program(path) && found.is_ok_and(|m| m.uid() == 0 && m.mode() & 0o022 == 0)
+    })
+}
+
+/// What there is on a computer to install something with
+struct Here<'a> {
+    system: &'a str,
+    processor: &'a str,
+    /// Finds any program, and those of the system
+    find: fn(&str) -> Option<PathBuf>,
+    find_system: fn(&str) -> Option<PathBuf>,
+    /// Our program for PackageKit, if that is there
+    packagekit: Option<PathBuf>,
+}
+
+impl Here<'_> {
+    fn new() -> Self {
+        let ours = || {
+            let own = std::env::current_exe().ok()?;
+            Some(own.with_file_name(INSTALL_PACKAGE)).filter(|p| is_program(p))
+        };
+        Self {
+            system: std::env::consts::OS,
+            processor: std::env::consts::ARCH,
+            find: program,
+            find_system: system_program,
+            packagekit: Path::new(PACKAGEKIT).exists().then(ours).flatten(),
+        }
+    }
+
+    /// How a package can be installed without anyone typing the command, if its package manager is there
+    fn install(&self, package: &'static Package) -> Option<Way> {
+        let name = package.manager.program();
+        let by = match package.manager {
+            Manager::Brew => return Some(Way::Brew((self.find)(name)?, package)),
+            Manager::Nix => By::Nix((self.find)(name)?),
+            _ => {
+                let manager = (self.find_system)(name)?;
+                match (&self.packagekit, (self.find_system)("pkexec")) {
+                    (Some(ours), _) => By::PackageKit(ours.clone()),
+                    (None, Some(pkexec)) => By::Root { pkexec, manager },
+                    (None, None) => return None,
+                }
+            }
+        };
+        Some(Way::Install(by, package))
+    }
 }
 
 /// Something that is needed
@@ -123,6 +186,20 @@ impl Manager {
         }
     }
 
+    /// The same for a program that can't ask anything. All of them still check whether packages are from who they should be,
+    /// and none of them removes others for it.
+    fn arguments(self) -> &'static [&'static str] {
+        match self {
+            Self::Apt => &["-y", "--no-remove", "-o", "APT::Status-Fd=1", "install"],
+            Self::Dnf => &["-y", "install"],
+            Self::Pacman => &["-S", "--needed", "--noconfirm"],
+            Self::Zypper => &["--non-interactive", "install"],
+            Self::Apk => &["add"],
+            // They aren't run as root.
+            Self::Brew | Self::Nix => &[],
+        }
+    }
+
     /// What comes before the name of a package
     fn start(self) -> &'static str {
         match self {
@@ -143,49 +220,84 @@ pub enum Way {
     Download(&'static Download),
     /// Homebrew does it, which is at this path.
     Brew(PathBuf, &'static Package),
-    /// Someone has to type it, as that needs their password or Homebrew.
+    /// The system does it, and asks for a password by itself.
+    Install(By, &'static Package),
+    /// Someone has to type it, as there is nothing here that could ask for the password, or no Homebrew.
     Type(&'static Package),
     /// We don't know one here.
     Unknown,
 }
 
+/// Who installs a package
+#[derive(Debug, Clone, PartialEq)]
+pub enum By {
+    /// The service of the system for that. Our program at this path talks to it.
+    PackageKit(PathBuf),
+    /// The package manager, which `pkexec` runs as root
+    Root { pkexec: PathBuf, manager: PathBuf },
+    /// Nix, which needs no other rights
+    Nix(PathBuf),
+}
+
+impl By {
+    /// All of it is from our own tables. There is no shell in between.
+    fn command(&self, package: &Package) -> Command {
+        match self {
+            Self::PackageKit(ours) => {
+                let mut command = Command::new(ours);
+                command.arg(package.name);
+                command
+            }
+            Self::Root { pkexec, manager } => {
+                let mut command = Command::new(pkexec);
+                // Without this, it would ask in the terminal that this was started from.
+                command.arg("--disable-internal-agent").arg(manager);
+                command.args(package.manager.arguments()).arg(package.name);
+                command
+            }
+            Self::Nix(nix) => {
+                let mut command = Command::new(nix);
+                let features = "nix-command flakes";
+                command.args(["--extra-experimental-features", features]);
+                command.args(["profile", "install"]);
+                command.arg(format!("nixpkgs#{}", package.name));
+                command
+            }
+        }
+    }
+}
+
 impl Component {
     /// How it can get onto this computer
     pub fn way(&'static self) -> Way {
-        self.way_on(std::env::consts::OS, std::env::consts::ARCH, program)
+        self.way_on(&Here::new())
     }
 
-    fn way_on(
-        &'static self,
-        system: &str,
-        processor: &str,
-        find: fn(&str) -> Option<PathBuf>,
-    ) -> Way {
+    fn way_on(&'static self, here: &Here) -> Way {
+        let (system, processor) = (here.system, here.processor);
         if let Some(download) = &self.download
             && (download.systems.is_empty() || download.systems.contains(&(system, processor)))
         {
             return Way::Download(download);
         }
-        let there = self.packages.iter().find_map(|package| {
-            let program = find(package.manager.program())?;
-            Some(match package.manager {
-                Manager::Brew => Way::Brew(program, package),
-                _ => Way::Type(package),
-            })
-        });
+        if let Some(way) = self.packages.iter().find_map(|p| here.install(p)) {
+            return way;
+        }
+        let mut packages = self.packages.iter();
+        let there = packages.find(|p| (here.find)(p.manager.program()).is_some());
         let brew = || {
             let mut packages = self.packages.iter();
             let brew = packages.find(|p| system == "macos" && p.manager == Manager::Brew);
             brew.map(Way::Type)
         };
-        there.or_else(brew).unwrap_or(Way::Unknown)
+        there.map(Way::Type).or_else(brew).unwrap_or(Way::Unknown)
     }
 
     /// For where there is only space for a sentence or two
     pub fn hint(&'static self) -> String {
         let name = self.name;
         match self.way() {
-            Way::Brew(_, package) | Way::Type(package) => format!(
+            Way::Brew(_, package) | Way::Install(_, package) | Way::Type(package) => format!(
                 "This needs {name}, which isn’t installed. In a terminal: {}. {}",
                 package.command(),
                 more(package)
@@ -217,6 +329,8 @@ fn more(package: &Package) -> &'static str {
 pub enum What {
     /// So many bytes of all of them are there.
     At(u64, u64),
+    /// So much of 100 is done.
+    Percent(u8),
     /// What it does now
     Does(String),
     Ended(std::result::Result<(), String>),
@@ -272,18 +386,40 @@ impl Job {
 
     /// End it. It still says `Ended` then.
     pub fn stop(&self) {
-        let kill = format!("kill -TERM -{}", self.0);
-        let killed = Command::new("sh").args(["-c", &kill]).status();
-        if !killed.is_ok_and(|s| s.success()) {
+        if !self.try_stop() {
             tracing::warn!("can't stop what runs");
         }
     }
+
+    /// The same. Returns whether it has heard of it, which nothing does that runs as root.
+    fn try_stop(&self) -> bool {
+        let kill = format!("kill -TERM -{}", self.0);
+        let mut command = Command::new("sh");
+        let killed = command.args(["-c", &kill]).stderr(Stdio::null()).status();
+        killed.is_ok_and(|s| s.success())
+    }
 }
 
-/// A line such as `progress 1200 90000`, or `==> Pouring …` of Homebrew
+/// A line such as `progress 1200 90000` or `percent 20`, `==> Pouring …` of Homebrew, or `dlstatus:1:20.0:Retrieving …` of
+/// apt, which first gets everything and then installs it, each from 0 to 100
 fn understand(line: &str) -> Option<What> {
     if let Some(step) = line.trim().strip_prefix("==> ") {
         return Some(What::Does(cut(step, 80)));
+    }
+    if let Some(percent) = line.strip_prefix("percent ") {
+        let percent: u8 = percent.trim().parse().ok()?;
+        return Some(What::Percent(percent.min(100)));
+    }
+    let apt = [("dlstatus:", 0.0), ("pmstatus:", 50.0)];
+    let apt = apt
+        .iter()
+        .find_map(|(kind, from)| Some((line.strip_prefix(kind)?, *from)));
+    if let Some((status, from)) = apt {
+        // The name of a package can have a `:amd64` after it.
+        let percent: f32 = status.split(':').skip(1).find_map(|p| p.parse().ok())?;
+        return Some(What::Percent(
+            (from + percent.clamp(0.0, 100.0) / 2.0) as u8,
+        ));
     }
     let mut numbers = line.strip_prefix("progress ")?.split_whitespace();
     let mut next = || numbers.next()?.parse().ok();
@@ -292,10 +428,19 @@ fn understand(line: &str) -> Option<What> {
 
 /// The one line that says most of what went wrong
 fn why(errors: &str) -> String {
-    let mut lines = errors.lines().map(str::trim).filter(|l| !l.is_empty());
+    // What `pkexec` says if nobody has entered the password, or nothing could ask for it
+    if errors.contains("Request dismissed") {
+        return "Nobody has allowed it.".to_owned();
+    }
+    if errors.contains("No authentication agent found") {
+        return "Nothing here can ask for the password.".to_owned();
+    }
+    let lines = errors.lines().map(str::trim);
+    let mut lines = lines.filter(|l| !l.is_empty() && *l != "This incident has been reported.");
     // Homebrew says what to do about it after that.
     let error = lines.clone().find_map(|l| l.strip_prefix("Error: "));
     let line = error.or_else(|| lines.next_back());
+    let line = line.map(|l| l.strip_prefix("E: ").unwrap_or(l));
     cut(line.unwrap_or("It didn’t say why."), 300)
 }
 
@@ -324,9 +469,22 @@ enum State {
         step: String,
         done: u64,
         all: u64,
+        percent: Option<u8>,
+        stop: Stop,
     },
     Failed(String),
 }
+
+/// Whether something can still be stopped. Packages may be half installed, so it can take a while, or be too late.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Stop {
+    Can,
+    Stops,
+    TooLate,
+}
+
+/// What there is to say until there is something else
+const MAY_ASK: &str = "Your system may ask for a password first.";
 
 /// What people see of it
 #[derive(Debug, Clone, PartialEq)]
@@ -435,13 +593,20 @@ impl Installer {
                 command.env("HOMEBREW_NO_INSTALL_CLEANUP", "1");
                 command
             }
+            Way::Install(by, package) => by.command(package),
             Way::Type(_) | Way::Unknown => return,
+        };
+        let step = match &self.way {
+            Way::Install(By::PackageKit(_) | By::Root { .. }, _) => MAY_ASK,
+            _ => "",
         };
         self.run += 1;
         self.state = State::Runs {
-            step: String::new(),
+            step: step.to_owned(),
             done: 0,
             all: 0,
+            percent: None,
+            stop: Stop::Can,
         };
         out.batch(|em| em.upsert("task", TASK, &self.task()));
         let Some(tell) = self.tell.clone() else {
@@ -456,7 +621,19 @@ impl Installer {
     }
 
     fn stop(&mut self, out: &SharedOut) {
-        if !self.is_running() {
+        let State::Runs { step, stop, .. } = &mut self.state else {
+            return;
+        };
+        if let (Way::Install(..), Some(job)) = (&self.way, &self.job) {
+            // Only once it has ended is it clear what is installed.
+            if *stop == Stop::Can {
+                let (next, text) = match job.try_stop() {
+                    true => (Stop::Stops, "Stopping…"),
+                    false => (Stop::TooLate, "It’s too late to stop this."),
+                };
+                (*stop, *step) = (next, text.to_owned());
+                out.batch(|em| em.patch("task", TASK, &self.task()));
+            }
             return;
         }
         // It ends some time, but nobody waits for that.
@@ -473,7 +650,14 @@ impl Installer {
     }
 
     pub fn hear(&mut self, news: News, out: &SharedOut) -> Heard {
-        let State::Runs { step, done, all } = &mut self.state else {
+        let State::Runs {
+            step,
+            done,
+            all,
+            percent,
+            stop,
+        } = &mut self.state
+        else {
             return Heard::Nothing;
         };
         if news.run != self.run {
@@ -481,10 +665,21 @@ impl Installer {
         }
         match news.what {
             What::At(now, of) => (*done, *all) = (now, of),
-            What::Does(now) => *step = now,
+            What::Percent(now) => {
+                *percent = Some(now);
+                if *step == MAY_ASK {
+                    step.clear();
+                }
+            }
+            What::Does(now) if *stop == Stop::Can => *step = now,
+            What::Does(_) => {}
             What::Ended(Ok(())) => {
                 self.end(State::Rests, out);
                 return Heard::Installed;
+            }
+            What::Ended(Err(_)) if *stop == Stop::Stops => {
+                self.end(State::Rests, out);
+                return Heard::Changed;
             }
             What::Ended(Err(why)) => {
                 self.end(State::Failed(why), out);
@@ -502,8 +697,16 @@ impl Installer {
             val("icon", "sf:arrow.down.circle fd:folder-download"),
             val("can", "cancel"),
         ];
-        if let State::Runs { step, done, all } = &self.state {
+        if let State::Runs {
+            step,
+            done,
+            all,
+            percent,
+            ..
+        } = &self.state
+        {
             props.push(val("status", step.as_str()));
+            props.extend(percent.map(|p| val("progress", p.to_string())));
             if *all > 0 {
                 props.push(val("done", done.to_string()));
                 props.push(val("total", all.to_string()));
@@ -521,7 +724,9 @@ impl Shown {
 
     fn command(&self) -> Option<String> {
         match &self.way {
-            Way::Brew(_, package) | Way::Type(package) => Some(package.command()),
+            Way::Brew(_, package) | Way::Install(_, package) | Way::Type(package) => {
+                Some(package.command())
+            }
             Way::Download(_) | Way::Unknown => None,
         }
     }
@@ -532,6 +737,20 @@ impl Shown {
         match &self.way {
             Way::Download(_) => String::new(),
             Way::Brew(..) => "Homebrew installs it, with this command:".to_owned(),
+            Way::Install(By::Nix(_), Package { name, .. }) => format!(
+                "This installs the package “{name}” from Nixpkgs, only for you. Or type this in a terminal:"
+            ),
+            Way::Install(_, package) => {
+                let note = match package.note {
+                    "" => String::new(),
+                    note => format!("{note} "),
+                };
+                format!(
+                    "This installs the package “{}”, and what it needs, from the package sources of your system, which \
+                     will ask for a password. {note}Or type this in a terminal:",
+                    package.name
+                )
+            }
             Way::Type(package) => {
                 let note = format!(
                     "Type this in a terminal, and then try again. {}",
@@ -553,7 +772,14 @@ impl Shown {
     pub fn draw(&self, end: &str, page: &mut Page) {
         let id = |name: &str| format!("{name}{end}");
         let Component { name, why, .. } = self.component;
-        if let State::Runs { step, done, all } = &self.state {
+        if let State::Runs {
+            step,
+            done,
+            all,
+            percent,
+            stop,
+        } = &self.state
+        {
             let title = format!("Getting {name}…");
             let class = "text-lg font-semibold text-fg text-center";
             page.text(&id("component-title"), &title, class);
@@ -564,14 +790,19 @@ impl Shown {
                 bar.push(val("max", all.to_string()));
                 let detail = format!("{:.0} of {:.0} MB", mega(*done), mega(*all));
                 bar.push(val("detail", detail));
+            } else if let Some(percent) = percent {
+                bar.push(val("value", percent.to_string()));
+                bar.push(val("max", "100"));
+                bar.push(val("detail", format!("{percent}%")));
             }
             page.put("progress-bar", &id("component-bar"), &bar);
             if !step.is_empty() {
                 let class = "text-xs text-fg-muted text-center max-w-md";
                 page.text(&id("component-step"), step, class);
             }
-            let stop = [val("label", "Stop")];
-            return page.put("button", &id("do-stop-component"), &stop);
+            let mut props = vec![val("label", "Stop")];
+            flag_if(&mut props, "disabled", *stop != Stop::Can);
+            return page.put("button", &id("do-stop-component"), &props);
         }
         let small = "text-sm text-fg-muted text-center max-w-md";
         let title = format!("{name} isn’t installed");
@@ -606,11 +837,15 @@ impl Shown {
             };
             let is_ours = match &self.way {
                 Way::Download(_) => Some("Download it"),
-                Way::Brew(..) => Some("Install it"),
+                Way::Brew(..) | Way::Install(..) => Some("Install it"),
                 Way::Type(_) | Way::Unknown => None,
             };
             if self.can_copy && self.command().is_some() {
                 button("do-copy-command", "Copy", "default");
+            }
+            if matches!(self.way, Way::Install(..)) {
+                // For those who have typed the command
+                button("do-again", "Try again", "default");
             }
             match is_ours {
                 Some(label) => button("do-get-component", label, "primary"),
@@ -624,6 +859,11 @@ impl Shown {
         let Component { license, size, .. } = self.component;
         match &self.state {
             State::Rests => format!("{license} · {size}"),
+            State::Runs {
+                percent: Some(percent),
+                all: 0,
+                ..
+            } => format!("{percent}%"),
             State::Runs { all: 0, .. } => "Getting it…".to_owned(),
             State::Runs { done, all, .. } => {
                 let mega = |bytes: u64| bytes as f64 / 1e6;
@@ -639,6 +879,7 @@ impl Shown {
             (State::Runs { .. }, _) => ("do-stop-component", "Stop"),
             (_, Way::Type(_) | Way::Unknown) => return,
             (State::Failed(_), _) => ("do-get-component", "Try again"),
+            (State::Rests, Way::Install(..)) => ("do-get-component", "Install"),
             (State::Rests, _) => ("do-get-component", "Download"),
         };
         let props = [val("label", label), val("size", "sm")];
@@ -681,15 +922,39 @@ mod tests {
         None
     }
 
+    /// A computer with these programs, all of which are from the system
+    fn here<'a>(
+        system: &'a str,
+        processor: &'a str,
+        find: fn(&str) -> Option<PathBuf>,
+    ) -> Here<'a> {
+        Here {
+            system,
+            processor,
+            find,
+            find_system: find,
+            packagekit: None,
+        }
+    }
+
+    fn apt(name: &str) -> Option<PathBuf> {
+        (name == "apt-get").then(|| PathBuf::from("/usr/bin/apt-get"))
+    }
+
+    fn apt_and_pkexec(name: &str) -> Option<PathBuf> {
+        ["apt-get", "pkexec"]
+            .contains(&name)
+            .then(|| Path::new("/usr/bin").join(name))
+    }
+
     #[test]
     fn how_it_gets_here() {
         type Find = fn(&str) -> Option<PathBuf>;
-        let way = |system, processor, find: Find| TEST.way_on(system, processor, find);
+        let way = |system, processor, find: Find| TEST.way_on(&here(system, processor, find));
         assert!(matches!(way("linux", "x86_64", nothing), Way::Download(_)));
         assert_eq!(way("linux", "riscv64", nothing), Way::Unknown);
-        let apt = |name: &str| (name == "apt-get").then(|| PathBuf::from("/usr/bin/apt-get"));
         let Way::Type(package) = way("linux", "aarch64", apt) else {
-            panic!("it needs a password");
+            panic!("nothing here can ask for a password");
         };
         assert_eq!(package.command(), "sudo apt install thing-daemon");
         let brew = |name: &str| (name == "brew").then(|| PathBuf::from("/opt/homebrew/bin/brew"));
@@ -700,11 +965,69 @@ mod tests {
         );
     }
 
+    fn arguments(command: &Command) -> Vec<&str> {
+        let all = std::iter::once(command.get_program()).chain(command.get_args());
+        all.map(|a| a.to_str().unwrap()).collect()
+    }
+
+    #[test]
+    fn the_system_installs_packages() {
+        let mut linux = here("linux", "aarch64", apt_and_pkexec);
+        let Way::Install(by, package) = TEST.way_on(&linux) else {
+            panic!("pkexec can do it");
+        };
+        let all = "/usr/bin/pkexec --disable-internal-agent /usr/bin/apt-get -y --no-remove -o \
+                   APT::Status-Fd=1 install thing-daemon";
+        assert_eq!(arguments(&by.command(package)).join(" "), all);
+        // A program that someone has put into their own folder isn't run as root.
+        linux.find_system = nothing;
+        assert!(matches!(TEST.way_on(&linux), Way::Type(_)));
+        // PackageKit counts more than `pkexec`, but only where we know the names of packages.
+        linux.packagekit = Some("/usr/bin/byo-install-package".into());
+        assert!(matches!(TEST.way_on(&linux), Way::Type(_)));
+        linux.find_system = apt_and_pkexec;
+        let Way::Install(by, package) = TEST.way_on(&linux) else {
+            panic!("PackageKit can do it");
+        };
+        let all = "/usr/bin/byo-install-package thing-daemon";
+        assert_eq!(arguments(&by.command(package)).join(" "), all);
+        let nix = By::Nix("/n/nix".into());
+        let command = nix.command(&Package::new(Manager::Nix, "thing"));
+        let args = arguments(&command);
+        assert_eq!(
+            args[2..],
+            ["nix-command flakes", "profile", "install", "nixpkgs#thing"]
+        );
+    }
+
+    #[test]
+    fn nobody_turns_off_checks() {
+        use Manager::{Apk, Apt, Brew, Dnf, Nix, Pacman, Zypper};
+        for manager in [Apk, Apt, Brew, Dnf, Nix, Pacman, Zypper] {
+            for argument in manager.arguments() {
+                let bad = [
+                    "unauth",
+                    "untrusted",
+                    "nogpg",
+                    "no-gpg",
+                    "force",
+                    "insecure",
+                ];
+                assert!(!bad.iter().any(|b| argument.contains(b)), "{argument}");
+            }
+        }
+    }
+
     #[test]
     fn what_is_said() {
         assert_eq!(understand("progress 50 100"), Some(What::At(50, 100)));
         assert_eq!(understand("progress 50"), None);
         assert_eq!(understand("Unpacking 50 100"), None);
+        assert_eq!(understand("percent 40"), Some(What::Percent(40)));
+        let half = "dlstatus:2:50.00:Retrieving file 2 of 3";
+        assert_eq!(understand(half), Some(What::Percent(25)));
+        let nearly = "pmstatus:thing:90.0:Installing thing (amd64)";
+        assert_eq!(understand(nearly), Some(What::Percent(95)));
         assert_eq!(
             understand("==> Pouring x"),
             Some(What::Does("Pouring x".into()))
@@ -714,6 +1037,17 @@ mod tests {
             "No network"
         );
         assert_eq!(why("a\nb\n\n"), "b");
+        assert_eq!(
+            why("W: a\nE: Unable to locate package x\n"),
+            "Unable to locate package x"
+        );
+        let pkexec = "Error executing command as another user: ";
+        let end = "\n\nThis incident has been reported.\n";
+        assert_eq!(
+            why(&format!("{pkexec}Request dismissed{end}")),
+            "Nobody has allowed it."
+        );
+        assert!(why(&format!("{pkexec}Not authorized{end}")).ends_with("Not authorized"));
     }
 
     #[test]
@@ -782,5 +1116,40 @@ mod tests {
         assert!(!shown.contains("do-copy-command"));
         it.can_copy = true;
         assert!(drawn(&it).contains("do-copy-command-1"));
+    }
+
+    #[test]
+    fn packages_with_a_password() {
+        let (out, take) = test_out();
+        let mut it = Installer::new(&TEST, "app");
+        it.way = TEST.way_on(&here("linux", "aarch64", apt_and_pkexec));
+        let shown = drawn(&it);
+        for part in [
+            "“thing-daemon”",
+            "will ask for a password",
+            "sudo apt install thing-daemon",
+            "+button do-get-component-1",
+            "+button do-again-1",
+        ] {
+            assert!(shown.contains(part), "no {part} in {shown}");
+        }
+        it.act("get-component", &out);
+        assert!(drawn(&it).contains(MAY_ASK));
+        let news = |what| News { run: 1, what };
+        it.hear(news(What::Percent(25)), &out);
+        assert!(take().contains("progress=25"));
+        let shown = drawn(&it);
+        assert!(shown.contains("25%") && !shown.contains(MAY_ASK), "{shown}");
+
+        // It has ended only when it says so.
+        let mut sleeps = Command::new("sleep");
+        it.job = Some(Job::start(sleeps.arg("60"), |_| ()).unwrap());
+        it.act("stop-component", &out);
+        assert!(it.is_running() && drawn(&it).contains("Stopping…"));
+        it.hear(news(What::Does("Something".into())), &out);
+        assert!(drawn(&it).contains("Stopping…"));
+        let ended = What::Ended(Err("Stopped".into()));
+        assert_eq!(it.hear(news(ended), &out), Heard::Changed);
+        assert!(!it.is_running() && !drawn(&it).contains("It didn’t work"));
     }
 }

@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use crate::model::{Group, Line, SECTIONS, Shown, place_of};
@@ -30,6 +31,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
                 "Save report with names, addresses and serial numbers…",
                 "Ctrl+Shift+S",
             ),
+            ("share", share::LABEL, ""),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -168,8 +170,16 @@ pub fn all(
     };
     let panes = Panes::of(has_side, has_stage);
     split::show(page, panes);
-    let new = split::with_toggle(bar(app, shown, has_side), panes);
-    look.bar.update_in("toolbar", "bar", new, page);
+    // While it slides away, it stays as it was.
+    if panes != Panes::Sidebar {
+        let new = split::with_toggle(bar(app, shown, has_side), panes);
+        look.bar.update_in("toolbar", "bar", new, page);
+    }
+    let share = match app.loading.is_some() {
+        true => flag("disabled"),
+        false => Prop::remove("disabled"),
+    };
+    look.patch("menu-item", "menu-share", &[share], page);
     look.top.update("side-top", top(app), page);
     side(look, app, sections, page);
     stage(look, app, sections, shown, lines, page);
@@ -238,6 +248,8 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
         "Save report…",
         false,
     ));
+    // Not before everything is in it
+    all.push(share::button("do-share", app.loading.is_none()));
     all
 }
 

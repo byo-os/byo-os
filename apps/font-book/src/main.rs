@@ -19,6 +19,7 @@ use byo_kit::find::rank;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
+use byo_kit::{context, share};
 use fonts::{Details, Family, Glyph, Style, table_of};
 use texts::Reading;
 
@@ -60,6 +61,9 @@ enum Asked {
     Glyphs(u64),
     Installed,
     Changed,
+    /// This family, and whether that was to redo it
+    Removed(String, bool),
+    Restored(String),
 }
 
 struct Book {
@@ -121,6 +125,9 @@ struct Book {
     /// Which items the lists want
     ranges: HashMap<String, (usize, usize)>,
     is_asking: bool,
+    /// Families that were removed, to bring them back, and those that came back
+    undo: Vec<String>,
+    redo: Vec<String>,
     asked: HashMap<u64, Asked>,
     next: u64,
     /// The `font` objects, by file and index
@@ -196,6 +203,8 @@ impl Book {
             copied: None,
             ranges: HashMap::new(),
             is_asking: false,
+            undo: Vec::new(),
+            redo: Vec::new(),
             asked: HashMap::new(),
             next: 0,
             fonts: HashMap::new(),
@@ -496,6 +505,28 @@ impl Book {
         }
     }
 
+    fn remove(&mut self, name: String, is_redo: bool) {
+        let family = [val("family", &*name)];
+        self.ask("remove", &family, Asked::Removed(name, is_redo));
+    }
+
+    /// The files of all styles of what is shown
+    fn share(&self, seat: &str) {
+        let Some(details) = &self.details else {
+            return;
+        };
+        let mut paths: Vec<_> = details.styles.iter().map(|s| s.path.as_str()).collect();
+        paths.push(&details.file);
+        paths.retain(|p| !p.is_empty());
+        paths.sort_unstable();
+        paths.dedup();
+        let what = vec![
+            val("paths", paths.join("\n")),
+            val("title", &*details.family),
+        ];
+        self.page(|page| share::ask("share", "w", what, seat, page));
+    }
+
     fn copy(&mut self, seat: &str) -> bool {
         let Some(glyph) = self.shown_glyph().map(|g| g.text) else {
             return false;
@@ -545,6 +576,21 @@ impl Book {
                 self.is_asking = true;
                 self.page(|page| draw::question(&name, seat, page));
             }
+            "undo" => {
+                if let Some(name) = self.undo.pop() {
+                    let family = [val("family", &*name)];
+                    self.ask("restore", &family, Asked::Restored(name));
+                    self.draw();
+                }
+            }
+            // Someone has said yes already.
+            "redo" => {
+                if let Some(name) = self.redo.pop() {
+                    self.remove(name, true);
+                    self.draw();
+                }
+            }
+            "share" => self.share(seat),
             "copy" => return self.copy(seat),
             "find" => {
                 let place = match self.tab.as_str() {
@@ -657,6 +703,16 @@ impl Book {
                 self.error = errors;
             }
             (Asked::Changed, None) => {}
+            (Asked::Removed(name, is_redo), None) => {
+                if !is_redo {
+                    self.redo.clear();
+                }
+                self.undo.push(name);
+            }
+            (Asked::Restored(name), None) => {
+                self.redo.push(name.clone());
+                self.choose(Some(Chosen::Family(name)));
+            }
         }
         self.draw();
     }
@@ -702,11 +758,13 @@ impl Book {
             ("w", "activate") => self.page(|page| page.focus(list, seat)),
             ("sure", "press") => {
                 self.end_question();
-                if Answer::of(props).button == "remove" {
-                    self.change("remove");
+                let name = self.family().map(str::to_owned);
+                if let Some(name) = name.filter(|_| Answer::of(props).button == "remove") {
+                    self.remove(name, false);
                 }
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split" | "pages", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
@@ -730,6 +788,25 @@ impl Book {
             ("glyphs", "open") => return self.copy(seat),
             ("grid", "open") => self.open_card(number(props, "index").unwrap_or(0.0) as usize),
             ("list" | "kinds", "open") => {}
+            // The list has chosen it already.
+            ("left", "pointerdown") => {
+                let start = if self.is_grid { "card-" } else { "item-" };
+                if !context::is_wanted(props, start) || self.family().is_none() {
+                    return false;
+                }
+                let mut all = self.families.iter();
+                let family = all.find(|f| self.family() == Some(&f.name));
+                let is_mine = family.is_some_and(|f| f.is_mine);
+                let items = [
+                    ("show", "Show in Files", self.opener.is_some()),
+                    ("share", share::LABEL, true),
+                    ("-", "", true),
+                    ("remove", "Remove…", is_mine),
+                ];
+                self.page(|page| context::open("popup", props, &items, page));
+            }
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("split", "change") => {
                 self.is_side_closed = get(props, "collapsed") == Some("true");
                 self.draw();
@@ -737,7 +814,7 @@ impl Book {
             (_, "change") if id.starts_with("set-") => self.set(id, value),
             (_, "input" | "change") => return self.typed(id, value),
             _ => match (id.split_once('-'), kind) {
-                (Some(("do" | "menu", name)), "press" | "activate") => {
+                (Some(("do" | "menu" | "pop", name)), "press" | "activate") => {
                     return self.act(name, seat);
                 }
                 // A style in the specimen
@@ -857,7 +934,11 @@ impl Book {
         let found =
             items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
         if let Some((name, ..)) = found {
-            return self.act(name, seat);
+            // They are about the text in a field.
+            let fields = ["find", "own", "own-list", "find-glyph"];
+            let is_in_field = get(props, "target").is_some_and(|t| fields.contains(&t));
+            let is_text = is_in_field && ["undo", "redo"].contains(name);
+            return !is_text && self.act(name, seat);
         }
         let is_in_list = matches!(get(props, "target"), Some("list" | "grid"));
         match get(props, "key").unwrap_or_default() {

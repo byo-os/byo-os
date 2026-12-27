@@ -12,6 +12,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::share;
 use byo_web_app::fetch::Found;
 use byo_web_app::store::Store;
 
@@ -611,7 +612,8 @@ impl Browser {
             (window.space, window.ratio) = (space, ratio);
         }
         if had_overview {
-            self.page(|page| page.message("overview", &format!("tabs-{n}"), &[]));
+            let closed = [val("open", "false")];
+            self.page(|page| page.message("overview", &format!("tabs-{n}"), &closed));
             self.set_overview(n, false);
         }
         if old != t {
@@ -1248,13 +1250,12 @@ impl Browser {
                 let page = front.and_then(|t| self.tabs.get(&t));
                 let page = page.filter(|tab| !tab.is_ours() && !address::is_blank(&tab.url));
                 if let Some(tab) = page {
-                    let mut props = vec![
-                        val("parent", format!("w-{n}")),
+                    let what = vec![
                         val("url", tab.url.as_str()),
                         val("title", tab.title.as_str()),
                     ];
-                    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-                    self.page(|page| page.put("share", &format!("share-{n}"), &props));
+                    let (id, window) = (format!("share-{n}"), format!("w-{n}"));
+                    self.page(|page| share::ask(&id, &window, what, seat, page));
                 }
             }
             "history" if !is_private => {
@@ -2620,6 +2621,12 @@ impl Browser {
                     false,
                     seat,
                 );
+            }
+            "link-share" => {
+                let n = self.tabs[&t].window;
+                let what = vec![val("url", link.get("url").text())];
+                let (id, window) = (format!("share-{n}"), format!("w-{n}"));
+                self.page(|page| share::ask(&id, &window, what, seat, page));
             }
             "link-save" => self.view(
                 t,

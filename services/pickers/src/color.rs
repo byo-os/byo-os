@@ -125,6 +125,7 @@ impl Color {
     }
 
     /// What one sees if it is on top of another
+    #[cfg(test)]
     pub fn over(self, below: Self) -> Self {
         let mix = |above: f64, below: f64| above * self.a + below * (1.0 - self.a);
         Self::new(

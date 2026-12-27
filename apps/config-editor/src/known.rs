@@ -14,7 +14,7 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 40] = [
+pub static DOMAINS: [(&str, &str); 42] = [
     ("agents", "Coding agents"),
     ("appearance", "Colors, sizes and icons"),
     ("audio-recorder", "Recordings of sound"),
@@ -26,6 +26,7 @@ pub static DOMAINS: [(&str, &str); 40] = [
     ("commands", "The command palette"),
     ("contacts", "Contacts"),
     ("desktop", "The wallpaper, and the files on it"),
+    ("display", "How large everything is, and how it is drawn"),
     ("dock", "The dock"),
     ("editor", "Text files"),
     ("files", "How folders are shown"),
@@ -53,6 +54,7 @@ pub static DOMAINS: [(&str, &str); 40] = [
     ("torrents", "Torrents"),
     ("video-editor", "Cutting videos"),
     ("viewer", "Pictures and PDFs"),
+    ("weather", "The weather"),
     ("windows", "Frames and buttons of windows"),
     ("wine", "Programs for Windows"),
 ];
@@ -74,7 +76,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 216] = [
+static KEYS: [Known; 226] = [
     key("agents", "agent", "''", &[],
         "The agent of new sessions. Without one, it is that of the last session."),
     key("agents", "folder", "''", &[],
@@ -115,6 +117,8 @@ static KEYS: [Known; 216] = [
         "Where the title of a window is. Without a value, the theme decides."),
     key("appearance", "window-signs", "''", &["", "dots", "squares", "boxes"],
         "How the buttons of windows look. Without a value, the theme decides."),
+    key("appearance", "sheet-look", "''", &["", "sheet", "window", "box"],
+        "What dialogs about one window are: sheets below its toolbar, windows of their own in front of it, or boxes that stay in the middle of the screen. Without a value, the theme decides."),
     key("appearance", "titlebar-height", "''", &[],
         "How high title bars are, from 16 to 48 pixels. Without a value, the theme decides."),
     key("appearance", "window-button-width", "''", &[],
@@ -257,6 +261,10 @@ static KEYS: [Known; 216] = [
         "What files on the desktop are sorted by."),
     key("desktop", "descending", "false", &[],
         "Files on the desktop are sorted the other way around."),
+    key("display", "scale", "1", &[],
+        "How much larger or smaller everything is, from 0.5 to 3."),
+    key("display", "rendering", "'mixed'", &["mixed", "composited"],
+        "With `mixed`, only programs that draw by themselves do that at a whole scale. With `composited`, everything is drawn that way, and then made smaller."),
     key("dock", "position", "'bottom'", &["bottom", "left", "right"],
         "The side of the screen that the dock is at."),
     key("dock", "autohide", "false", &[],
@@ -373,6 +381,8 @@ static KEYS: [Known; 216] = [
         "When the menu bar is only there while the pointer is at the top of the screen."),
     key("panel", "do-not-disturb", "false", &[],
         "Notifications are only in their list, unless they are urgent."),
+    key("panel", "weather", "true", &[],
+        "The menu bar shows the weather, once there is a place in the app Weather."),
     key("passwords", "lock-after", "10", &[],
         "After how many minutes the file with the passwords is locked, if nobody uses it. With 0, that never happens."),
     key("passwords", "length", "20", &[],
@@ -489,6 +499,18 @@ static KEYS: [Known; 216] = [
         "Whether files are as large as the window, or as they are."),
     key("viewer", "pages", "true", &[],
         "The pages of documents are at the side."),
+    key("weather", "temperature", "'auto'", &["auto", "c", "f"],
+        "Whether temperatures are in Celsius or Fahrenheit. With “auto”, it is what is usual in the country."),
+    key("weather", "wind", "'auto'", &["auto", "kmh", "mph", "ms", "kn"],
+        "What the speed of the wind is in: km/h, mph, m/s or knots. With “auto”, it is what is usual in the country."),
+    key("weather", "provider", "'met-norway'", &["met-norway"],
+        "Who forecasts are from."),
+    key("weather", "search", "'https://nominatim.openstreetmap.org'", &[],
+        "The Nominatim server that finds places for the weather."),
+    key("weather", "forecast-allowed", "'ask'", &[],
+        "The server that may be asked for forecasts. With “ask”, people are asked first."),
+    key("weather", "search-allowed", "'ask'", &[],
+        "The server that may be asked for places. With “ask”, people are asked first."),
     key("windows", "buttons", "'left'", &["left", "right"],
         "The side that the buttons of windows are at, unless “window-buttons” in “appearance” or the theme says something else."),
     key("windows", "handle", "'auto'", &["auto", "always", "never"],

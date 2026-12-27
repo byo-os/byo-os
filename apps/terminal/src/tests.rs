@@ -159,6 +159,14 @@ fn copying() {
         &test.send("!copy 1 tty2 text=b"),
         &["+clipboard copy", "seat=compositor:seat"],
     );
+    // Sharing it asks for it in the same way.
+    let out = test.send("!activate 0 do1-share seat=c:s");
+    let seq = out.split("?selection ").nth(1).unwrap();
+    let (seq, target) = seq.split_once(' ').unwrap();
+    assert!(target.starts_with("tty2"), "{out}");
+    let out = test.send(&format!(".selection {seq} text=abc"));
+    has_all(&out, &["+share share1 parent=w1 text=abc seat=c:s"]);
+    has_all(&test.send("!done 0 share1"), &["-share share1"]);
 }
 
 #[test]

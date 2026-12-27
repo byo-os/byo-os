@@ -109,7 +109,7 @@ fn a_video() {
 #[test]
 fn music() {
     let (mut t, out) = Test::new(&["/m/1.mp3", "/m/2.mp3"]);
-    assert!(out.contains("previous next list full"), "{out}");
+    assert!(out.contains("previous next list share full"), "{out}");
     let out = t.send("!range 0 list first=0 last=9");
     assert!(out.contains("+list-item item-1"), "{out}");
     let out = t.state("playing", "/m/1.mp3", "title=Song artist=Ana");
@@ -138,6 +138,27 @@ fn music() {
         out.contains(".seek media position=0") && out.contains(".play media"),
         "it is there already: {out}"
     );
+}
+
+#[test]
+fn sharing() {
+    let (mut t, _) = Test::new(&["/m/1.mp3", "/m/2.mp3"]);
+    let out = t.send("!press 0 media button=share seat=c:s");
+    let first = "+share share parent=w paths=\"/m/1.mp3\" seat=c:s";
+    assert!(out.contains(first), "{out}");
+    assert!(t.send("!done 0 share").contains("-share share"));
+    assert!(t.send("!activate 0 menu-share seat=c:s").contains(first));
+    let press = "button=2 client-x=1 client-y=2";
+    let out = t.send(&format!("!pointerdown 0 side target=item-1-t {press}"));
+    assert!(out.contains("+menu-item pop-share"), "{out}");
+    let out = t.send("!activate 1 pop-share !close 0 popup");
+    assert!(
+        out.contains("paths=\"/m/2.mp3\"") && out.contains("-popup popup"),
+        "{out}"
+    );
+    let (mut t, _) = Test::new(&["https://a.org/x.mp3"]);
+    let out = t.send("!press 0 media button=share");
+    assert!(out.contains("url=https://a.org/x.mp3"), "{out}");
 }
 
 #[test]

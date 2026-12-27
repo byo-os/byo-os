@@ -13,7 +13,7 @@ use smithay::reexports::wayland_protocols::wp::presentation_time::server::wp_pre
 use smithay::reexports::wayland_protocols::xdg::shell::server::xdg_toplevel::State as WindowState;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::reexports::wayland_server::{Client, DisplayHandle, Resource};
-use smithay::utils::{Logical, Point, Rectangle, Size, Transform};
+use smithay::utils::{Logical, Physical, Point, Rectangle, Size, Transform};
 use smithay::wayland::compositor::{
     self, CompositorClientState, CompositorState, get_parent, is_sync_subsurface,
     send_surface_state, with_states, with_surface_tree_upward,
@@ -99,7 +99,11 @@ pub struct State {
 
     pub output: Output,
     pub screen: Size<f64, Logical>,
+    /// The one that clients draw at. It is always whole.
     pub scale: f64,
+    /// The real pixels of the display, and how many of them there are for a logical one. Pictures of
+    /// the screen have these.
+    pub pixels: Option<(Size<i32, Physical>, f64)>,
     /// The time between two frames.
     pub refresh: Duration,
     /// What panels leave of it.
@@ -205,6 +209,7 @@ impl State {
             output,
             screen: (1280.0, 800.0).into(),
             scale: 1.0,
+            pixels: None,
             refresh: Duration::from_micros(16_667),
             free: Rectangle::default(),
             roots: Vec::new(),
@@ -254,6 +259,16 @@ impl State {
             self.send_scale(&surface);
         }
         self.arrange_layers(None);
+    }
+
+    /// From the `display` object of the compositor
+    pub fn set_display(&mut self, props: &[Prop]) {
+        let size = number(props, "width").zip(number(props, "height"));
+        self.pixels = size.zip(number(props, "scale")).map(|(size, scale)| {
+            let size: Size<f64, Physical> = size.into();
+            (size.to_i32_round(), scale)
+        });
+        self.send_capture_size();
     }
 
     pub fn set_output(&mut self) {
@@ -400,8 +415,10 @@ impl State {
         let most = most.map(|(w, h)| Size::<i32, Logical>::from((w as i32, h as i32)));
         let is_sheet = flag(props, "sheet");
         let radius = number(props, "radius").unwrap_or(0.0);
-        let has_new_radius = radius != root.radius;
-        root.radius = radius;
+        // Some themes have ordinary windows instead of sheets, so the app draws all of it itself.
+        let is_framed_dialog = root.is_sheet() && !is_sheet;
+        let has_new_look = radius != root.radius || is_framed_dialog != root.is_framed_dialog;
+        (root.radius, root.is_framed_dialog) = (radius, is_framed_dialog);
         let mode = prop(props, "mode").unwrap_or_default();
         root.mode = mode.to_owned();
         root.is_active = is_active;
@@ -468,7 +485,7 @@ impl State {
                 self.raise_x11(id);
             }
         }
-        if has_new_radius {
+        if has_new_look {
             self.refresh(id);
         }
     }

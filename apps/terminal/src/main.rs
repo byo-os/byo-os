@@ -24,7 +24,7 @@ use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::{Page, cut, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::uri;
+use byo_kit::{share, uri};
 
 use keys::{Modes, Mods, Press};
 use pty::{Console, Output, Program, Pty, Size};
@@ -60,6 +60,8 @@ const TOO_SOON: Duration = Duration::from_secs(1);
 /// "Ctrl" is ⌘ on a Mac.
 type Item = (&'static str, &'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "", "");
+/// What is selected, which only the compositor knows
+const SHARE: Item = ("share", "Share selection…", "", "");
 const MENUS: [(&str, &[Item]); 4] = [
     (
         "Shell",
@@ -67,6 +69,7 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("window", "New window", "Ctrl+N", "Ctrl+Shift+N"),
             ("tab", "New tab", "Ctrl+T", "Ctrl+Shift+T"),
             LINE,
+            SHARE,
             ("secure", "Secure keyboard entry", "", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,", "Ctrl+,"),
@@ -144,6 +147,11 @@ enum Asked {
         seat: String,
         is_primary: bool,
     },
+    /// Share what is selected, in this window.
+    Share {
+        window: u64,
+        seat: String,
+    },
     Paste(u64, Source),
     /// What was written to the console that a terminal shows
     Output(u64),
@@ -218,7 +226,7 @@ struct Window {
 
 impl Window {
     /// All that the control for the tabs has to know
-    fn props(&self, n: u64) -> [Prop; 8] {
+    fn props(&self, n: u64) -> [Prop; 9] {
         let order: Vec<String> = self.tabs.iter().map(|t| format!("tab{n}-{t}")).collect();
         // Consoles don't belong between what someone works with.
         let group = if self.is_for_consoles { "consoles" } else { "" };
@@ -228,6 +236,7 @@ impl Window {
             val("order", order.join(" ")),
             val("window", format!("w{n}")),
             val("group", group),
+            val("variant", "bubble"),
             flag("new"),
             flag("overview"),
             flag("detachable"),
@@ -542,7 +551,8 @@ impl Terminal {
         self.choose_tab(n, id, seat);
         // One can't work with it there. It gets the focus once that is closed.
         if self.window(n).is_some_and(|w| w.has_overview) {
-            self.page(|page| page.message("overview", &format!("tabs{n}"), &[]));
+            let closed = [val("open", "false")];
+            self.page(|page| page.message("overview", &format!("tabs{n}"), &closed));
         }
     }
 
@@ -1170,6 +1180,13 @@ impl Terminal {
                     self.offer(text.to_owned(), &seat, is_primary);
                 }
             }
+            Some(Asked::Share { window, seat }) => {
+                if let Some(text) = get(props, "text").filter(|t| !t.is_empty()) {
+                    let what = vec![val("text", text)];
+                    let (id, parent) = (format!("share{window}"), format!("w{window}"));
+                    self.page(|page| share::ask(&id, &parent, what, &seat, page));
+                }
+            }
             Some(Asked::Paste(id, source)) => self.take_pasted(id, source, props, now),
             Some(Asked::Output(id)) => self.got_output(id, props),
             None => {}
@@ -1202,6 +1219,11 @@ impl Terminal {
                 self.redraw_menus();
             }
             "copy" => self.copy(id, seat, false),
+            "share" => {
+                let seat = seat.to_owned();
+                let what = Asked::Share { window: n, seat };
+                self.ask("selection", &format!("tty{id}"), &[], what);
+            }
             "paste" => self.paste(id, seat, false, now),
             "all" => self.message("select", id, &[val("by", "all")]),
             "clear" => {
@@ -1414,6 +1436,8 @@ impl Terminal {
                 for (i, item) in MENUS[1].1.iter().enumerate() {
                     self.draw_item(item, &format!("-context-{i}"), &format!("ctx{n}"), page);
                 }
+                self.draw_item(&LINE, "-context-share", "", page);
+                self.draw_item(&SHARE, "", &format!("ctx{n}"), page);
             });
         });
     }
@@ -1523,6 +1547,7 @@ impl Terminal {
                 let seat = [val("seat", &*seat)];
                 self.page(|page| page.message("activate", &format!("w{window}"), &seat));
             }
+            ("share", "done" | "close") => self.page(|page| page.remove("share", id)),
             ("w", "close") => self.close(n, Close::Window, &seat),
             ("w", "configure") => {
                 if let (Some(width), Some(height)) =

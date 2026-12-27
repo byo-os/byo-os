@@ -125,6 +125,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
+    split::allow_back(page, app.live.is_none());
     let bar = split::with_toggle(bar(app), panes);
     app.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(app);

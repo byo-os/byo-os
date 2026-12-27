@@ -105,7 +105,7 @@ Another program that shows menus needs `allow event menu-item!activate`, too.
 
 ### What everything looks like
 
-`deny make skin,palette,desktop-theme` is for everyone but `byo-settings`, as they also change what asks for permissions and
+`deny make skin,palette,desktop-theme,display-settings` is for everyone but `byo-settings`, as they also change what asks for permissions and
 passwords. It takes only [what can't hide anything](../../assets/themes/THEMES.md#what-a-skin-can-have) from the files of themes.
 
 The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is not the compositor that sends these. What someone
@@ -125,6 +125,7 @@ click.
 | `color-meter`| Gets the few pixels around the pointer, with `capture-tool?pixels`               |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
 | `calendar`   | Knows what is in calendars and lists of reminders, and changes them              |
+| `weather`    | Shows the weather, and changes for which places                                  |
 | `contacts`   | Knows who is in address books, and changes them                                  |
 | `people`     | Only finds whom someone means, their pictures and birthdays                      |
 | `clipboard-history` | Shows what was copied before                                               |

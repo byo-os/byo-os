@@ -191,7 +191,10 @@ fn a_grid_of_fonts() {
     // One click shows it next to the grid, two instead of it.
     t.send("!select 0 grid selected=1 current=1");
     assert!(t.0.has_list());
-    has(&t.send("!open 0 grid index=1"), "@view left class=hidden");
+    has(
+        &t.send("!open 0 grid index=1"),
+        "@navigation-view pages panes=content",
+    );
     assert_eq!(t.0.family(), Some("Inter"));
     t.send("!press 2 do-back");
     assert!(t.0.has_list());
@@ -288,6 +291,37 @@ fn removing_asks_first() {
 }
 
 #[test]
+fn undoing_and_sharing() {
+    let mut t = Test::new();
+    let out = t.choose();
+    has(&out, "label=Share…");
+    let out = t.send("!press 0 do-share seat=c:s");
+    has(&out, "+share share parent=w paths=");
+    has(&out, "/f/Inter-Italic.ttf\\n/f/Inter.ttf");
+    has(&t.send("!done 0 share"), "-share share");
+    let out = t.send("!pointerdown 0 left button=2 target=item-1 client-x=1 client-y=2");
+    has(&out, "+popup popup x=1 y=2");
+    // It is one of ours.
+    has(&out, "+menu-item pop-remove label=Remove… disabled");
+
+    has(&t.send("!activate 0 menu-undo"), "handled=false");
+    t.0.remove("Lato".into(), false);
+    let seq = t.0.next;
+    has(&(t.1)(), &format!("?remove {seq} fonts:all family=Lato"));
+    has(&t.send(&format!(".remove {seq}")), "Undo removing");
+    has(
+        &t.send("!keydown 0 body key=z mod-ctrl target=own"),
+        "handled=false",
+    );
+    let out = t.send("!activate 1 menu-undo");
+    let seq = t.0.next;
+    has(&out, &format!("?restore {seq} fonts:all family=Lato"));
+    has(&t.send(&format!(".restore {seq}")), "Redo removing");
+    assert_eq!(t.0.family(), Some("Lato"));
+    has(&t.send("!activate 2 menu-redo"), "?remove ");
+}
+
+#[test]
 fn narrow_windows_begin_with_the_list() {
     let (out, take) = test_out();
     let mut t = Test(Book::new(out), Box::new(take), true);
@@ -301,12 +335,14 @@ fn narrow_windows_begin_with_the_list() {
 fn narrow_windows_have_one_thing_at_a_time() {
     let mut t = Test::new();
     let out = t.send("!resize 1 body width=400");
-    has(&out, "@view left class=hidden");
+    has(&out, "@navigation-view pages panes=content");
     has(&out, "+select kind");
-    has(&t.send("!press 1 do-back"), "@view right class=hidden");
+    let list = "@navigation-view pages panes=sidebar";
+    has(&t.send("!press 1 do-back"), list);
     let out = t.choose();
     has(&out, "+text name");
-    has(&t.send("!press 0 do-back"), "@view right class=hidden");
+    // With a swipe
+    has(&t.send("!back 0 pages"), list);
     t.send("!close 0 w");
     assert!(!t.2);
 }

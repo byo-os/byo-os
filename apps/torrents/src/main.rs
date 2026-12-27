@@ -29,7 +29,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::{folders, uri};
+use byo_kit::{context, folders, share, uri};
 
 use crate::engine::{Place, Said, Wish};
 use crate::model::{Details, Filter, State, Torrent};
@@ -756,6 +756,13 @@ impl App {
                 let link = self.details.as_ref().map(|d| d.link.clone());
                 self.copy(link.unwrap_or_default(), seat);
             }
+            ("share", _, Some(one)) => {
+                let link = self.details.as_ref().map(|d| d.link.clone());
+                let link = link.filter(|l| !l.is_empty());
+                let link = link.unwrap_or_else(|| source::link_to(&one.hash, &one.name));
+                let what = vec![val("url", link), val("title", &*one.name)];
+                self.page(|page| share::ask("share", "w", what, seat, page));
+            }
             ("remove", Some(hash), _) => self.show_sheet(Sheet::Remove(hash)),
             ("want-all", ..) => self.want(None, true),
             ("want-none", ..) => self.want(None, false),
@@ -885,6 +892,7 @@ impl App {
                 _ => return false,
             },
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
@@ -920,6 +928,30 @@ impl App {
                 self.choose(hash);
             }
             ("list", "open") => return self.act("open", seat),
+            ("list-box", "pointerdown") => {
+                let Some(one) = self
+                    .torrent()
+                    .filter(|_| context::is_wanted(props, "item-"))
+                else {
+                    return false;
+                };
+                let items = [
+                    (
+                        "toggle",
+                        if one.is_active() { "Pause" } else { "Go on" },
+                        true,
+                    ),
+                    ("-", "", true),
+                    ("open", "Open", one.is_done() && self.opener.is_some()),
+                    ("show", "Show in Files", true),
+                    ("share", share::LABEL, true),
+                    ("-", "", true),
+                    ("remove", "Remove…", true),
+                ];
+                self.page(|page| context::open("popup", props, &items, page));
+            }
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("open-files" | "place", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", id));
                 self.files_chosen(id, get(props, "paths").unwrap_or_default());
@@ -966,7 +998,7 @@ impl App {
             return false;
         };
         match (start, kind) {
-            ("do" | "menu", "press" | "activate") => return self.act(name, seat),
+            ("do" | "menu" | "pop", "press" | "activate") => return self.act(name, seat),
             ("sheet", "press") => return self.sheet_press(name),
             ("want", "change") => self.want(index(name), is_on),
             ("askwant", "change") => {

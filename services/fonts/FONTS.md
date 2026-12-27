@@ -122,6 +122,7 @@ The families that people have used last and where the panel was are the same in 
 |---|---|
 | `?install paths="/a.ttf\n/b.otf"` | Copies files into the folder of the user. Answers with `count`, the names of the `families`, and `errors`, with one line for each file that didn't work. If it takes long, there is a [`task`](../DESKTOP.md#tasks) |
 | `?remove family=Lato` | Moves its files to the trash |
+| `?restore family=Lato` | Brings them back from there, if it was removed since the service has started |
 | `?disable family=Lato`, `?enable family=Lato` | Nobody finds a font that is disabled |
 
 If nothing works, the answer has an `error` for people. Only fonts of the user can be removed and disabled. Apps can't

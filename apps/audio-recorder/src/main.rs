@@ -848,6 +848,7 @@ impl App {
             }
             ("w", "activate") => self.page(|page| page.focus("body", seat)),
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("return", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
@@ -866,8 +867,7 @@ impl App {
             ("list", "open") => return self.act("play", seat),
             // The list has chosen it already.
             ("list-box", "pointerdown") => {
-                let is_one = get(props, "target").is_some_and(|t| local(t).starts_with("item-"));
-                if get(props, "button") != Some("2") || !is_one || self.current().is_none() {
+                if !context::is_wanted(props, "item-") || self.current().is_none() {
                     return false;
                 }
                 let can = self.live.is_none();

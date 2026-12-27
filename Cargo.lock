@@ -2240,6 +2240,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-about"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-address-book"
 version = "0.1.0"
 dependencies = [
@@ -2504,6 +2513,7 @@ name = "byo-controls"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-kit",
  "tracing",
  "tracing-subscriber",
 ]
@@ -2616,6 +2626,17 @@ dependencies = [
  "tracing-subscriber",
  "ttf-parser",
  "unicode_names2",
+]
+
+[[package]]
+name = "byo-forecast"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
@@ -2898,8 +2919,13 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "futures-util",
+ "libc",
+ "tokio",
  "tracing",
  "tracing-subscriber",
+ "zbus",
+ "zeroize",
 ]
 
 [[package]]
@@ -2948,6 +2974,7 @@ name = "byo-preferences"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-about",
  "byo-kit",
  "tracing-subscriber",
 ]
@@ -3139,6 +3166,18 @@ dependencies = [
  "wayland-protocols-plasma",
  "wayland-scanner",
  "x11rb",
+]
+
+[[package]]
+name = "byo-weather"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]

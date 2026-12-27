@@ -610,7 +610,7 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 pub type Folders = Vec<(PathBuf, u32)>;
 
 /// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 20] = [
+const APPS: [(&str, &str); 21] = [
     ("org.byo.Agents", "applications-development"),
     ("org.byo.AudioRecorder", "audio-input-microphone"),
     ("org.byo.CharacterMap", "accessories-character-map"),
@@ -632,6 +632,7 @@ const APPS: [(&str, &str); 20] = [
     ("org.byo.Torrents", "folder-download"),
     ("org.byo.VideoEditor", "video-x-generic"),
     ("org.byo.Viewer", "image-x-generic"),
+    ("org.byo.Weather", "weather-few-clouds"),
 ];
 
 fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {

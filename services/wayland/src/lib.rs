@@ -171,6 +171,7 @@ impl State {
                 self.xsettings.read(&kind, &props);
                 self.scale_x11();
             }
+            Command::Upsert { kind, props, .. } if kind == "display" => self.set_display(&props),
             Command::Upsert { kind, id, .. } if kind == "menu-bar" => {
                 self.menu_bars.change(&id, true);
             }
@@ -353,6 +354,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     state.out.batch(|em| {
         byo_write!(em,
             #observe clipboard #observe {"menu-bar"} #observe {"key-bindings"} #observe {"toolkit-theme"} #observe {"appearance"}
+            #observe {"display"}
             +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"
                 order="-1000" events="resize"
         )

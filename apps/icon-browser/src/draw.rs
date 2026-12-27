@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::catalog::{Icon, Set};
@@ -27,6 +28,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("file", "Open picture…", "Ctrl+Shift+O"),
             LINE,
             ("save", "Save picture…", "Ctrl+S"),
+            ("share", share::LABEL, ""),
             ("show", "Show in Files", "Ctrl+R"),
             LINE,
             ("close", "Close", "Ctrl+W"),
@@ -56,11 +58,12 @@ pub const MENUS: [(&str, &[Item]); 3] = [
 ];
 
 /// Those for the right button
-const POPUP: [Item; 7] = [
+const POPUP: [Item; 8] = [
     ("copy-name", "Copy name", "Ctrl+C"),
     ("copy-line", "Copy as command", "Ctrl+Shift+C"),
     ("copy-picture", "Copy picture", "Ctrl+P"),
     ("save", "Save picture…", "Ctrl+S"),
+    ("share", share::LABEL, ""),
     LINE,
     ("show", "Show in Files", "Ctrl+R"),
     ("details", "Details", "Ctrl+I"),
@@ -126,10 +129,24 @@ pub fn window(page: &mut Page) {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
-                    page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
-                        let middle = [val("class", "hidden"), val("events", "pointerdown")];
+                    // The details are at the right, and the second step if there is no space for both.
+                    let pages = [
+                        val("side", "right"),
+                        val("first", "content"),
+                        val("sidebar-width", "320"),
+                        val("resizable", "false"),
+                        val("class", "w-full flex-1 min-h-0"),
+                    ];
+                    page.put_with("navigation-view", "pages", &pages, |page| {
+                        page.slot("sidebar", |page| {
+                            let inside = "flex-col gap-3 px-4 pt-1 pb-6";
+                            page.scroll("details", "w-full h-full", inside, |_| ());
+                        });
+                        let middle = [
+                            val("class", "w-full h-full flex-col"),
+                            val("events", "pointerdown"),
+                        ];
                         page.put_with("view", "middle", &middle, |_| ());
-                        page.scroll("details", "hidden", "", |_| ());
                     });
                 });
             });
@@ -143,29 +160,22 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_right = app.is_seen(Place::Grid) || app.is_seen(Place::Details);
     let panes = Panes::of(has_side, has_right);
     split::show(page, panes);
-    let class = match app.is_seen(Place::Grid) {
-        true => "flex-1 min-w-0 h-full flex-col",
-        false => "hidden",
-    };
-    page.patch("view", "middle", &[val("class", class)]);
-    let class = match (app.is_seen(Place::Details), app.is_wide()) {
-        (false, _) => "hidden",
-        (_, true) => "w-[320px] shrink-0 h-full border-l border-line-faint",
-        _ => "flex-1 min-w-0 h-full",
-    };
-    page.patch_scroll("details", class, "flex-col gap-3 px-4 pt-1 pb-6");
+    let pages = Panes::of(app.is_seen(Place::Details), app.is_seen(Place::Grid));
+    split::show_in(page, "pages", pages);
 
-    let parts = split::with_toggle(bar(app), panes);
-    app.parts.bar.update_in("toolbar", "bar-top", parts, page);
+    // While something slides away, it stays as it was.
+    if panes != Panes::Sidebar {
+        let parts = split::with_toggle(bar(app), panes);
+        app.parts.bar.update_in("toolbar", "bar-top", parts, page);
+    }
     let parts = top(app);
     app.parts.top.update("side-top", parts, page);
     rows(app, page);
     middle(app, page);
-    let parts = match app.is_seen(Place::Details) {
-        true => details(app),
-        false => Vec::new(),
-    };
-    app.parts.details.update("details", parts, page);
+    if app.is_seen(Place::Details) {
+        let parts = details(app);
+        app.parts.details.update("details", parts, page);
+    }
     let parts = menus(app);
     app.parts.titles.update_in("menu", "bar", parts, page);
 }
@@ -250,6 +260,7 @@ fn bar(app: &App) -> Vec<Part> {
         "sf:doc.on.doc fd:edit-copy",
         "Copy name",
     ));
+    all.push(share::button("tb-share", app.can("share")));
     all.push(button(
         "details",
         "sf:sidebar.right fd:sidebar-show-right",

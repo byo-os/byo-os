@@ -229,3 +229,18 @@ fn something_to_begin_with() {
     }
     has(&take(), ".reveal chars code=2192");
 }
+
+#[test]
+fn sharing() {
+    let mut t = start();
+    lacks(&t.send("!press 0 do-share seat=c:s"), "+share");
+    t.choose();
+    let out = t.send("!press 1 do-share seat=c:s");
+    let share = "+share share parent=w text=→ title=\"Rightwards arrow\" seat=c:s";
+    has(&out, share);
+    has(&t.send("!done 0 share"), "-share share");
+    has(
+        &t.send("!share 0 chars text=⇒ seat=c:s"),
+        "+share share parent=w text=⇒ seat=c:s",
+    );
+}

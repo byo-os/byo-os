@@ -385,6 +385,9 @@ fn sharing() {
     assert!(out.contains("+share share parent=w title=Plan"), "{out}");
     assert!(out.contains("More bread"), "{out}");
     assert!(t.send("!done 0 share").contains("-share share"));
+    let out = t.send("!press 0 do-share");
+    assert!(out.contains("+share share parent=w title=Plan"), "{out}");
+    t.send("!close 0 share");
     t.send("!share 0 main text=\"Look at *this*\" title=Look url=\"https://a.org/x\"");
     assert_eq!(t.open(), "Look at *this*");
     let text = t.notes.open.as_ref().unwrap().content.rich.to_plain();

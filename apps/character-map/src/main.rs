@@ -12,6 +12,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::share;
 
 const APP: &str = "org.byo.CharacterMap";
 
@@ -315,6 +316,14 @@ impl Map {
     /// Something from the menu, the toolbar or a button. Returns whether there was something to do.
     fn act(&mut self, name: &str, seat: &str) -> bool {
         match name {
+            "share" => {
+                let Some(text) = self.detail("text") else {
+                    return false;
+                };
+                let mut what = vec![val("text", text)];
+                what.extend(self.detail("name").map(|name| val("title", name)));
+                self.page(|page| share::ask("share", "w", what, seat, page));
+            }
             "copy" => return self.copy("text", seat),
             "copy-code" => return self.copy("points", seat),
             "copy-html" => return self.copy("html", seat),
@@ -414,6 +423,10 @@ impl Map {
                 }
             }
             ("w", "activate") => self.page(|page| page.focus("find", seat)),
+            ("split", "back") => {
+                self.has_side = true;
+                self.draw();
+            }
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
@@ -465,6 +478,14 @@ impl Map {
                 }
             }
             ("chars", "open") => return self.act("copy", seat),
+            // From its menu
+            ("chars", "share") => {
+                if let Some(text) = get(props, "text") {
+                    let what = vec![val("text", text)];
+                    self.page(|page| share::ask("share", "w", what, seat, page));
+                }
+            }
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             _ => return self.press(kind, id, seat),
         }
         true

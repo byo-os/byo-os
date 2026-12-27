@@ -32,6 +32,18 @@ It has to be at the top level. A text and a link can be shared together.
 The app destroys the object after either. What was chosen goes on without it: `byo-share` asks where to save a file,
 for example, and has a [task](../DESKTOP.md#tasks) for it if it takes long. If somebody doesn't take what they get, there is a notification.
 
+## In apps
+
+Where an app shows something that others could want, people should find “Share…” in the same places:
+
+- a button in the [toolbar](../controls/TOOLBARS.md), with `name=share` and the icon `sf:square.and.arrow.up fd:document-send`. It is the last one
+  of those that do something with what is chosen, and is `disabled` if that is nothing
+- the menu File
+- the menu of the right button on the thing itself
+
+In Rust, `byo_kit::share` has the button and makes the object, and `byo_kit::context` the menu. `byo_kit::share::data` is for what isn't in a file, such as a picture that
+was copied. Passwords and other secrets aren't offered.
+
 ## Who learns what
 
 - Nothing leaves before someone chooses a target. The window has the flag

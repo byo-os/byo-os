@@ -199,3 +199,71 @@ fn settings() {
     let out = t.send("!press 1 do-generate");
     assert!(out.contains("length=32 symbols=true readable"), "{out}");
 }
+
+#[test]
+fn what_was_deleted_comes_back() {
+    let mut t = unlocked();
+    assert!(t.send("!activate 0 menu-undo").contains("handled=false"));
+    t.answer("!select 0 list selected=0", "entry", BANK);
+    let (asked, out) = t.answer("!press 0 do-delete", "remove", "");
+    assert!(asked.contains("vault=v-a id=a1"), "{asked}");
+    assert!(out.contains("label=\"Undo deletion\""), "{out}");
+    t.answer("!select 1 list selected=1", "entry", "id=b2 title=Mail");
+    t.answer("!press 1 do-delete", "remove", "");
+    assert_eq!(t.0.undo, ["a1", "b2"]);
+    // It is about the text in a field.
+    let key = "body key=z mod-ctrl";
+    let out = t.send(&format!("!keydown 0 {key} target=find"));
+    assert!(!out.contains("?restore"), "{out}");
+    let undo = format!("!keydown 1 {key} target=list");
+    let (asked, _) = t.answer(&undo, "restore", "");
+    assert!(asked.contains("id=b2"), "{asked}");
+    assert_eq!(t.0.chosen.as_deref(), Some("b2"));
+    let (asked, _) = t.answer("!activate 1 menu-undo", "restore", "");
+    assert!(asked.contains("id=a1"), "{asked}");
+    let (asked, _) = t.answer("!activate 2 menu-redo", "remove", "");
+    assert!(asked.contains("id=a1"), "{asked}");
+    assert_eq!((t.0.undo.len(), t.0.redo.len()), (1, 1));
+    // Nothing of it stays when it is locked.
+    t.send("@vault p:v-a locked @vaults p:all version=3");
+    assert!(t.0.undo.is_empty() && t.0.redo.is_empty());
+}
+
+#[test]
+fn for_good_only_after_a_question() {
+    let mut t = unlocked();
+    t.answer(
+        "!select 0 list selected=0",
+        "entry",
+        &format!("{BANK} removed"),
+    );
+    let out = t.send("!press 0 do-delete");
+    assert!(
+        out.contains("+alert sure") && !out.contains("?remove"),
+        "{out}"
+    );
+    let out = t.send("!press 1 sure button=cancel");
+    assert!(
+        out.contains("-alert sure") && !out.contains("?remove"),
+        "{out}"
+    );
+    t.send("!press 2 do-delete");
+    t.answer("!press 3 sure button=delete", "remove", "final");
+    assert!(t.0.undo.is_empty());
+}
+
+#[test]
+fn only_websites_are_shared() {
+    let mut t = unlocked();
+    t.answer("!select 0 list selected=0", "entry", BANK);
+    assert!(!t.send("!press 0 do-share").contains("+share"));
+    t.send("!select 1 list selected=1");
+    let out = t.send("!pointerdown 0 list-box button=2 target=item-1 client-x=1 client-y=2");
+    assert!(out.contains("+menu-item pop-share"), "{out}");
+    let out = t.send("!activate 0 pop-share seat=c:s !close 0 popup");
+    let share = "+share share parent=w url=https://x.org seat=c:s";
+    assert!(out.contains(share), "{out}");
+    assert!(t.send("!done 0 share").contains("-share share"));
+    assert_eq!(without_user("https://a:b@x.org/@c"), "https://x.org/@c");
+    assert_eq!(without_user("http://x.org?a"), "http://x.org?a");
+}

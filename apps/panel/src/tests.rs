@@ -137,11 +137,11 @@ fn the_system_menu() {
         "{out}"
     );
     let out = feed("!activate 0 sys-about !close 0 drop-0");
-    assert!(out.contains("command=\"byo-preferences about\""), "{out}");
+    assert!(out.contains("command=byo-about name=about"), "{out}");
     assert!(out.contains("-popup drop-0"), "{out}");
-    feed("+window-info w:1 window=app-preferences:about title=x");
+    feed("+window-info w:1 window=app-about:w title=x");
     let out = feed("!activate 1 sys-about");
-    assert!(out.contains(".activate app-preferences:about"), "{out}");
+    assert!(out.contains(".activate app-about:w"), "{out}");
 
     assert!(feed(".choose panel:system name=off").contains("Shut down the computer?"));
     feed("!click 0 ask-no");
@@ -195,9 +195,9 @@ fn forcing_apps_to_quit() {
     );
     let out = feed("!click 2 app0 !click 3 force-do");
     assert!(out.contains("a:x force") && !out.contains("kill"), "{out}");
-    feed("+application a:p app-id=org.byo.Preferences");
+    feed("+application a:p app-id=org.byo.About");
     let out = feed("!activate 5 sys-about");
-    assert!(out.contains("a:p action=about"), "{out}");
+    assert!(out.contains("?launch") && out.contains(" a:p"), "{out}");
 }
 
 #[test]
@@ -272,6 +272,8 @@ fn tasks() {
         out.contains("+view task-1") && out.contains("+view behind"),
         "{out}"
     );
+    // They are all in one card.
+    assert!(out.contains("@view tasks-list {"), "{out}");
     let mut out = String::new();
     for i in 1..=5 {
         let done = format!("@task files:job1 done={}", i * 100_000);
@@ -408,6 +410,57 @@ fn the_clock_opens_a_calendar() {
         "{out}"
     );
     assert!(out.contains("-view cal"), "{out}");
+}
+
+#[test]
+fn the_weather() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let place =
+        "+weather weather:all version=1 place=place-1 temperature=-3 icon=\"sf:cloud.snow.fill\"
+        credit=\"Weather data from MET Norway\"";
+    // Nobody has said yet whether it should be there.
+    let out = feed(&mut panel, place, now);
+    assert!(!out.contains("weather-viewer"), "{out}");
+    let out = feed(&mut panel, "!change 0 show-weather value=true", now);
+    assert!(
+        out.contains("+weather-viewer weather-viewer") && out.contains("content=−3°"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "!click 0 weather", now);
+    assert!(
+        out.contains("?forecast 0 weather:all") && out.contains("+view wx "),
+        "{out}"
+    );
+    let answer = ".forecast 0 place=place-1 label=Oslo state=ok temperature=-3 text=Snow
+        hours=\"2026-12-24T12:00\\n2026-12-24T13:00\" hour-temperatures=\"-3\\n-4\"
+        hour-icons=\"sf:a\\nsf:b\"";
+    let out = feed(&mut panel, answer, now);
+    for part in [
+        "content=Oslo",
+        "content=13:00",
+        "content=−4°",
+        "from MET Norway",
+    ] {
+        assert!(out.contains(part), "{part}: {out}");
+    }
+    let out = feed(&mut panel, "!press 0 wx-app", now);
+    assert!(
+        out.contains("url=byo-weather:place-1") && out.contains("-view wx"),
+        "{out}"
+    );
+    // It can be hidden, and is without a place.
+    let out = feed(&mut panel, "!change 1 show-weather value=false", now);
+    assert!(
+        out.contains("-weather-viewer weather-viewer") && out.contains("-view weather"),
+        "{out}"
+    );
+    feed(&mut panel, "!change 2 show-weather value=true", now);
+    let out = feed(
+        &mut panel,
+        "+weather weather:all version=2 state=empty",
+        now,
+    );
+    assert!(out.contains("-weather-viewer weather-viewer"), "{out}");
 }
 
 #[test]

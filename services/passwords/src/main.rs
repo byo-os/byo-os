@@ -654,7 +654,13 @@ impl Passwords {
             }
             "remove" => {
                 let id = id.unwrap_or_default();
-                self.open(props)?.remove(id).map_err(show)?;
+                let is_final = self.open(props)?.remove(id).map_err(show)?;
+                self.tell();
+                is_final.then(|| flag("final")).into_iter().collect()
+            }
+            "restore" => {
+                let id = id.unwrap_or_default();
+                self.open(props)?.restore(id).map_err(show)?;
                 self.tell();
                 Vec::new()
             }
@@ -958,6 +964,16 @@ mod tests {
         assert!(out.contains("text=\"s p\""), "{out}");
         assert!(send(p, &format!("?code 6 all id={id}")).contains("period=30"));
         assert!(send(p, "?put 7 all title=x otp=\"not one!\"").contains("error"));
+
+        let out = send(
+            p,
+            &format!("?remove 20 all id={id} ?restore 21 all id={id}"),
+        );
+        assert!(
+            !out.contains("final") && !out.contains("error") && out.contains(".restore 21"),
+            "{out}"
+        );
+        assert!(send(p, &format!("?restore 22 all id={id}")).contains("error"));
 
         // What is copied is gone again after a while.
         let out = send(p, &format!("?copy 7 all id={id} seat=c:s"));

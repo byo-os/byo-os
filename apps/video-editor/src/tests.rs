@@ -468,7 +468,7 @@ fn sharing_what_was_made() {
         share: 0.0,
     });
     let out = t.input(Input::Exported(Ok(())));
-    assert!(out.contains("+button do-share"), "{out}");
+    assert!(out.contains("+button do-share-it"), "{out}");
     let out = t.act("share");
     assert!(
         out.contains("+share share parent=w paths=") && out.contains("new.mp4"),

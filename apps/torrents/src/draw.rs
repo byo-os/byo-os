@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::{APP, App, Engine, Sheet, Tab};
@@ -27,6 +28,8 @@ pub static MENUS: [(&str, &[Item]); 4] = [
         &[
             ("add", "Open torrent…", "Ctrl+O"),
             ("add-link", "Add a link…", "Ctrl+U"),
+            LINE,
+            ("share", share::LABEL, ""),
             LINE,
             ("pause-all", "Pause all", "Ctrl+Shift+P"),
             ("resume-all", "Go on with all", "Ctrl+Shift+G"),
@@ -111,7 +114,13 @@ pub fn window(page: &mut Page) {
                     val("item-height", ROW.to_string()),
                     val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
-                page.put("list-view", "list", &list);
+                let around = [
+                    val("class", "w-full flex-1 min-h-0 flex-col"),
+                    val("events", "pointerdown"),
+                ];
+                page.put_with("view", "list-box", &around, |page| {
+                    page.put("list-view", "list", &list);
+                });
             };
             split::split(page, APP, 360, side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
@@ -140,14 +149,17 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
-    let parts = split::with_toggle(bar(app), panes);
-    app.drawn.bar.update_in("toolbar", "bar-top", parts, page);
     let parts = side(app);
     app.drawn.side.update("side-top", parts, page);
     list(app, page);
-    let parts = stage(app);
-    app.drawn.stage.update("stage", parts, page);
-    rows(app, page);
+    // While it slides away, it stays as it was.
+    if panes != Panes::Sidebar {
+        let parts = split::with_toggle(bar(app), panes);
+        app.drawn.bar.update_in("toolbar", "bar-top", parts, page);
+        let parts = stage(app);
+        app.drawn.stage.update("stage", parts, page);
+        rows(app, page);
+    }
     if app.sheet == Some(Sheet::Ask) {
         let parts = ask(app);
         app.drawn.sheet.update("sheet-body", parts, page);
@@ -211,6 +223,7 @@ fn bar(app: &App) -> Vec<Part> {
         "Remove",
         one.is_none(),
     ));
+    all.push(share::button("do-share", one.is_some()));
     all.push(button(
         "settings",
         "sf:gearshape fd:preferences-system",
@@ -889,8 +902,8 @@ fn menus(app: &App) -> Vec<Part> {
         "resume-all" => app.torrents.iter().any(|t| !t.is_active()),
         "open" => one.is_some_and(Torrent::is_done) && app.opener.is_some(),
         "copy-link" => app.details.as_ref().is_some_and(|d| !d.link.is_empty()),
-        "toggle" | "start-now" | "show" | "check" | "announce" | "remove" | "first" | "up"
-        | "down" | "last" => one.is_some(),
+        "toggle" | "start-now" | "show" | "check" | "announce" | "remove" | "share" | "first"
+        | "up" | "down" | "last" => one.is_some(),
         _ => true,
     };
     let label = |name: &str, usual: &'static str| match name {

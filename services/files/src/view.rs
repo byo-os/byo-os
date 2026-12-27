@@ -1068,6 +1068,10 @@ impl View {
                     button(page, &format!("mode-{name}"), [icon, name], rest);
                 }
             });
+            if self.settings.toolbar.is_some() {
+                let props = byo_kit::share::props(self.can_share());
+                page.put("button", &id("act-share"), &props);
+            }
             // For those who want them. They do the same as those in the menu.
             let more = [
                 ("folder", "sf:folder.badge.plus fd:folder-new", "New folder"),
@@ -2089,6 +2093,10 @@ impl View {
             return false;
         }
         let changes = match (first, parts.next()) {
+            ("act", Some("share")) => {
+                self.choose_item("share", &seat, folders, page, told);
+                return true;
+            }
             ("act", Some(name)) => {
                 let Some((key, mods)) = crate::edit::keys_of(name) else {
                     return false;

@@ -121,7 +121,8 @@ impl<W: std::io::Write> Panel<W> {
 
     pub(crate) fn choose_system(&mut self, name: &str, seat: Option<&str>) {
         match name {
-            "about" | "settings" => self.show_preferences(name, seat),
+            "about" => self.show_app("about", "org.byo.About", seat),
+            "settings" => self.show_app("preferences", "org.byo.Preferences", seat),
             "force" => self.open_programs(seat),
             "sleep" => self.run("systemctl suspend"),
             "lock" => self.lock(),
@@ -191,30 +192,24 @@ impl<W: std::io::Write> Panel<W> {
         }
     }
 
-    /// The window that is there already, or else a new one
-    fn show_preferences(&mut self, page: &str, seat: Option<&str>) {
+    /// One of our apps: its window if there is one already, or else a new one. `name` is that of the program without `byo-`.
+    fn show_app(&mut self, name: &str, app_id: &str, seat: Option<&str>) {
         let apps = self.tree.objects_of_type("application");
-        let app = apps
-            .iter()
-            .find(|a| text(a, "app-id") == "org.byo.Preferences");
+        let app = apps.iter().find(|a| text(a, "app-id") == app_id);
         if let Some(app) = app.map(|a| a.id.clone()) {
-            let about = (page == "about").then(|| Prop::val("action", "about"));
             let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
-            let props: Vec<Prop> = about.into_iter().chain(seat).collect();
-            return self.ask("launch", &app, &props);
+            return self.ask("launch", &app, seat.as_slice());
         }
+        // Nothing here knows apps, so it is started without that.
         let windows = self.tree.objects_of_type("window-info");
         let mut targets = windows.iter().map(|w| text(w, "window"));
-        let is_it = |w: &str| {
-            let client = w.strip_suffix(page).and_then(|c| c.strip_suffix(':'));
-            client.is_some_and(|c| c.starts_with("app-preferences"))
-        };
-        match targets.find(|w| is_it(w)).map(str::to_owned) {
+        let client = format!("app-{name}:");
+        match targets.find(|w| w.starts_with(&client)).map(str::to_owned) {
             Some(window) => self.show("", &window, seat),
             None => {
-                let command = format!("byo-preferences {page}");
-                let name = Prop::val("name", "preferences");
-                self.request("start", &[Prop::val("command", command), name]);
+                let command = Prop::val("command", format!("byo-{name}"));
+                let name = Prop::val("name", name.to_owned());
+                self.request("start", &[command, name]);
             }
         }
     }

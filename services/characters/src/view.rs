@@ -34,6 +34,8 @@ pub struct Settings {
     pub text: String,
     pub size: Option<u32>,
     pub is_draggable: bool,
+    /// Whether the app wants to hear that someone shares one
+    pub is_shared: bool,
     pub autofocus: Option<Prop>,
     /// For the view around it, as they are
     pub outside: Vec<Prop>,
@@ -57,6 +59,7 @@ impl Settings {
             text: get(props, "text").unwrap_or_default().to_owned(),
             size: size.map(|s: u32| s.clamp(24, 160)),
             is_draggable: true,
+            is_shared: has(props, "can-share"),
             autofocus: props.iter().find(|p| p.key() == "autofocus").cloned(),
             outside: outside.chain([class]).collect(),
             inside: inside.join(" "),
@@ -355,6 +358,11 @@ impl View {
                 false => "Add to favorites",
             };
             entry(page, "favor", &[val("label", label)]);
+            if self.settings.is_shared {
+                let mut props = vec![val("label", byo_kit::share::LABEL)];
+                flag_if(&mut props, "disabled", text.is_empty());
+                entry(page, "share", &props);
+            }
             if DATA.has_tones(item) {
                 let more = [val("label", "Color of the skin")];
                 page.put_with("menu-item", &self.id("do-tones"), &more, |page| {

@@ -5,6 +5,7 @@ use std::time::Instant;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::{APP, Details, Entry, Form, Keyring};
@@ -14,6 +15,8 @@ pub const NARROW: f64 = 620.0;
 
 /// The menu bar, as in Files: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
+/// Only that is shared.
+pub const SHARE: &str = "Share website…";
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
@@ -24,6 +27,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("vault", "New file for passwords…", ""),
             ("add", "Use a file of KeePass…", "Ctrl+O"),
             ("import", "Import from another program…", ""),
+            LINE,
+            ("share", SHARE, ""),
             LINE,
             ("password", "Change the password of the file…", ""),
             ("lock", "Lock", "Ctrl+L"),
@@ -36,6 +41,9 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "Edit",
         &[
+            ("undo", "Undo", "Ctrl+Z"),
+            ("redo", "Redo", "Ctrl+Shift+Z"),
+            LINE,
             ("edit", "Edit", "Ctrl+E"),
             ("save", "Save", "Ctrl+S"),
             LINE,
@@ -93,7 +101,13 @@ pub fn window(page: &mut Page) {
                     val("item-height", "52"),
                     val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
-                page.put("list-view", "list", &list);
+                let around = [
+                    val("class", "w-full flex-1 min-h-0 flex-col"),
+                    val("events", "pointerdown"),
+                ];
+                page.put_with("view", "list-box", &around, |page| {
+                    page.put("list-view", "list", &list);
+                });
             };
             split::split(page, APP, 280, side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
@@ -116,6 +130,7 @@ pub fn all(keyring: &mut Keyring, page: &mut Page) {
     let has_side = !is_locked && (!is_narrow || !has_one);
     let panes = Panes::of(has_side, is_locked || !is_narrow || has_one);
     split::show(page, panes);
+    split::allow_back(page, !is_locked && keyring.form.is_none());
     let bar = split::with_toggle(bar(keyring), panes);
     keyring.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(keyring);
@@ -190,6 +205,7 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
         "Delete",
         !has_one,
     ));
+    all.push(share::button("do-share", keyring.website().is_some()));
     all.push(icon(
         "lock",
         "sf:lock fd:system-lock-screen",
@@ -709,6 +725,9 @@ fn menus(keyring: &Keyring) -> Vec<Part> {
         "save" => keyring.form.is_some(),
         "edit" => details.is_some_and(|d| !d.is_removed) && keyring.form.is_none(),
         "delete" => details.is_some(),
+        "undo" => !keyring.undo.is_empty() && keyring.form.is_none(),
+        "redo" => !keyring.redo.is_empty() && keyring.form.is_none(),
+        "share" => keyring.website().is_some(),
         "copy-username" => details.is_some_and(|d| !d.entry.username.is_empty()),
         "copy-password" => details.is_some_and(|d| d.has_password),
         "copy-code" => details.is_some_and(|d| d.entry.has_code),
@@ -724,7 +743,12 @@ fn menus(keyring: &Keyring) -> Vec<Part> {
                         page.put("menu-item", &format!("line-{title}-{i}"), &line);
                         continue;
                     }
-                    let mut props = vec![val("label", *label)];
+                    let label = match (*name, is_possible(name)) {
+                        ("undo", true) => "Undo deletion",
+                        ("redo", true) => "Redo deletion",
+                        _ => *label,
+                    };
+                    let mut props = vec![val("label", label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                     let standard = match *name {
                         "copy-password" => "copy",

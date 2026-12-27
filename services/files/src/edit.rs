@@ -723,6 +723,11 @@ impl View {
         }
     }
 
+    /// What is in an archive has to be copied out of it first.
+    pub(crate) fn can_share(&self) -> bool {
+        !self.selected.is_empty() && self.selected.iter().all(|p| crate::place::is_local(p))
+    }
+
     pub(crate) fn choose_item(
         &mut self,
         name: &str,
@@ -749,7 +754,7 @@ impl View {
                 }
             }
             "extract" => told.push(Told::Run(Job::Extract(selected, None))),
-            "share" if !selected.is_empty() => told.push(act(Act::Share(selected))),
+            "share" if self.can_share() => told.push(act(Act::Share(selected))),
             "extract-to" => told.push(act(Act::ExtractTo(selected))),
             "compress" | "compress-tar" if !selected.is_empty() => {
                 let kind = if name == "compress" { ZIP } else { TAR };

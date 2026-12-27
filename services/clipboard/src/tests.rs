@@ -150,6 +150,10 @@ fn what_is_copied_is_kept() {
     t.text("text:c3", "one");
     assert_eq!(t.titles(), "one\\ntwo");
     has(&t.send("?entry 7 clipboard:history id=2"), "text=two");
+    let out = t.send("?entry 8 clipboard:history id=2 whole");
+    let path = out.split("path=").nth(1).expect(&out);
+    let path = path.split_whitespace().next().unwrap().trim_matches('"');
+    assert_eq!(byo::memory::read(path, 100).unwrap(), b"two");
     has(
         &t.send("?entry 7 clipboard:history id=9"),
         "error=no-such-entry",

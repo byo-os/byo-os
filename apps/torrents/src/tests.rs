@@ -227,6 +227,32 @@ fn details_of_one() {
         &t.send("?paste 4 torrents:copy1 type=text/plain"),
         "text=\"magnet:?x\"",
     );
+    let out = t.send("!press 0 do-share seat=c:s");
+    has(&out, "+share share parent=w url=\"magnet:?x\"");
+    has(&t.send("!done 0 share"), "-share share");
+}
+
+#[test]
+fn sharing_before_all_is_known() {
+    let mut t = Test::new();
+    t.with(torrent());
+    lacks(&t.send("!press 0 do-share"), "+share");
+    t.send("!select 0 list selected=0");
+    let press = "client-x=5 client-y=6";
+    lacks(
+        &t.send(&format!(
+            "!pointerdown 0 list-box button=2 target=list {press}"
+        )),
+        "+popup",
+    );
+    let out = t.send(&format!(
+        "!pointerdown 1 list-box button=2 target=item-{HASH} {press}"
+    ));
+    has(&out, "+popup popup x=5 y=6");
+    has(&out, "+menu-item pop-share label=Share…");
+    let out = t.send("!activate 1 pop-share !close 0 popup");
+    has(&out, &format!("magnet:?xt=urn:btih:{HASH}&dn=a%20book"));
+    has(&out, "-popup popup");
 }
 
 #[test]

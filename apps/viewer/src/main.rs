@@ -2022,8 +2022,11 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             "Turn to the right",
             &turn,
         );
-        let icon = "sf:square.and.arrow.up fd:document-send";
-        button(page, "share", icon, "Share…", &[val("name", "share")]);
+        page.put(
+            "button",
+            &format!("do{n}-share"),
+            &byo_kit::share::props(true),
+        );
         let mut side = vec![val("name", "sidebar")];
         side.extend(unless(count > 1));
         button(

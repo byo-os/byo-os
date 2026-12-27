@@ -7,6 +7,7 @@ mod controls;
 mod draw;
 mod system;
 mod tasks;
+mod weather;
 mod windows;
 
 use std::collections::HashMap;
@@ -30,7 +31,7 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 23] = [
+const OBSERVED: [&str; 24] = [
     "window-manager",
     "space",
     "locker",
@@ -54,6 +55,7 @@ const OBSERVED: [&str; 23] = [
     "power-profile",
     "calendars",
     "calendar",
+    "weather",
 ];
 
 type Object = ObjectState;
@@ -115,6 +117,7 @@ struct Panel<W: Write> {
     system: system::System,
     controls: controls::Controls,
     calendar: calendar::Calendar,
+    forecast: weather::Forecast,
     windows: windows::Windows,
     /// The logo has its colors, instead of that of the text.
     is_colorful: bool,
@@ -142,6 +145,7 @@ impl<W: Write> Panel<W> {
             system: system::System::default(),
             controls: controls::Controls::default(),
             calendar: calendar::Calendar::default(),
+            forecast: weather::Forecast::default(),
             windows: windows::Windows::default(),
             is_colorful: false,
         }
@@ -196,6 +200,12 @@ impl<W: Write> Panel<W> {
                 Prop::val("default", "auto"),
             ];
             em.upsert("setting", "first-day", &first)?;
+            let weather = [
+                Prop::val("domain", "panel"),
+                Prop::val("key", "weather"),
+                Prop::val("default", "true"),
+            ];
+            em.upsert("setting", weather::SETTING, &weather)?;
             em.raw(draw::FRAME.as_bytes())
         });
         for (i, logo) in draw::LOGOS.iter().enumerate() {
@@ -265,6 +275,9 @@ impl<W: Write> Panel<W> {
                 Command::Response {
                     kind, seq, props, ..
                 } if kind.as_str() == "events" => self.calendar.answer(seq, &props),
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "forecast" => self.forecast.answer(seq, &props),
                 Command::Response { props, .. } => {
                     if let Some(error) = prop(&props, "error") {
                         tracing::warn!("the orchestrator says {error}");
@@ -294,6 +307,13 @@ impl<W: Write> Panel<W> {
         };
         if self.calendar.is_open && objects.iter().any(is_calendars) {
             self.ask_events();
+        }
+        let is_weather = |c: &Command| {
+            matches!(c, Command::Upsert { kind, .. } | Command::Patch { kind, .. }
+                | Command::Destroy { kind, .. } if kind == "weather")
+        };
+        if objects.iter().any(is_weather) {
+            self.follow_weather();
         }
         for command in &objects {
             if let Command::Upsert { kind, id, .. } | Command::Patch { kind, id, .. } = command
@@ -357,12 +377,16 @@ impl<W: Write> Panel<W> {
             self.are_tasks_open = false;
             self.controls.is_open = false;
             self.calendar.is_open = false;
+            self.forecast.close();
             return;
         }
         if self.windows_event(kind, view, props, now) {
             return;
         }
         if self.calendar_event(kind, view, seat) {
+            return;
+        }
+        if self.weather_event(kind, view, seat) {
             return;
         }
         if self.control_event(kind, view, props, now) {
@@ -404,6 +428,10 @@ impl<W: Write> Panel<W> {
                 let value = prop(props, "value").unwrap_or_default();
                 return self.calendar.set_first(value);
             }
+            ("change", weather::SETTING) => {
+                self.forecast.is_wanted = prop(props, "value") != Some("false");
+                return self.follow_weather();
+            }
             ("close", "menu") => return self.close_menu(seat),
             ("activate", "ask" | "force") => {
                 let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
@@ -431,6 +459,7 @@ impl<W: Write> Panel<W> {
                     self.is_list_open = !self.is_list_open;
                     self.controls.is_open = false;
                     self.calendar.is_open = false;
+                    self.forecast.close();
                     self.are_tasks_open = false;
                     // They have been seen now.
                     self.popups.clear();
@@ -440,6 +469,7 @@ impl<W: Write> Panel<W> {
                     self.are_tasks_open = !self.are_tasks_open;
                     self.controls.is_open = false;
                     self.calendar.is_open = false;
+                    self.forecast.close();
                     self.is_list_open = false;
                     self.popups.retain(|id, _| !self.paces.contains_key(id));
                     return;
@@ -548,6 +578,7 @@ impl<W: Write> Panel<W> {
             self.is_list_open = false;
             self.are_tasks_open = false;
             self.controls.is_open = false;
+            self.forecast.close();
             if self.calendar.is_open {
                 self.calendar.is_open = false;
             } else {
@@ -566,6 +597,55 @@ impl<W: Write> Panel<W> {
             self.ask("open", "apps:opener", &props);
         } else if is_press && self.calendar.turn(view) {
             self.ask_events();
+        }
+        true
+    }
+
+    /// Say whether the weather can be seen, as nobody asks for it otherwise, and get the newest one.
+    fn follow_weather(&mut self) {
+        let has_place = self.forecast.has_place(&self.tree);
+        if self.forecast.is_viewed != has_place {
+            self.forecast.is_viewed = has_place;
+            self.batch(|em| match has_place {
+                true => em.upsert("weather-viewer", "weather-viewer", &[]),
+                false => em.destroy("weather-viewer", "weather-viewer"),
+            });
+        }
+        if !has_place {
+            self.forecast.close();
+        } else if self.forecast.is_open {
+            self.ask_forecast();
+        }
+    }
+
+    fn ask_forecast(&mut self) {
+        self.forecast.ask(self.requests);
+        self.ask("forecast", byo_kit::weather::SERVICE, &[]);
+    }
+
+    /// The weather, and what it opens. Returns whether it was about that.
+    fn weather_event(&mut self, kind: &str, view: &str, seat: Option<&str>) -> bool {
+        if view == "weather" && kind == "click" {
+            let was_open = self.forecast.is_open;
+            self.is_list_open = false;
+            self.are_tasks_open = false;
+            self.controls.is_open = false;
+            self.calendar.is_open = false;
+            self.forecast.close();
+            if !was_open {
+                self.forecast.is_open = true;
+                self.ask_forecast();
+            }
+            return true;
+        }
+        if !view.starts_with("wx-") {
+            return false;
+        }
+        if view == "wx-app" && kind == "press" {
+            let mut props = vec![Prop::val("url", self.forecast.link())];
+            props.extend(seat.map(|seat| Prop::val("seat", seat)));
+            self.forecast.close();
+            self.ask("open", "apps:opener", &props);
         }
         true
     }
@@ -589,6 +669,7 @@ impl<W: Write> Panel<W> {
                 "click" => {
                     self.controls.is_open = !self.controls.is_open;
                     self.calendar.is_open = false;
+                    self.forecast.close();
                     self.is_list_open = false;
                     self.are_tasks_open = false;
                     Vec::new()

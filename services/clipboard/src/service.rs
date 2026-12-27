@@ -11,6 +11,7 @@ use std::time::{Duration, Instant};
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::memory::{self, Stash};
+use byo::mime::TEXT;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_clipboard::keys;
@@ -904,12 +905,17 @@ impl Service {
             let is_small = data.len() as u64 <= MAX_INLINE;
             return is_small.then(|| val(name, BASE64.encode(data)));
         }
+        Some(val(&format!("{name}-path"), self.lend(data)?))
+    }
+
+    /// The path of a file with that, which is there for a moment
+    fn lend(&mut self, data: &[u8]) -> Option<String> {
         let file = Stash::new().and_then(|mut stash| {
             stash.write_all(data)?;
             stash.into_file()
         });
         let file = file.ok()?;
-        let path = val(&format!("{name}-path"), memory::path_of(&file));
+        let path = memory::path_of(&file);
         self.lent.push((self.now + LENT, file));
         Some(path)
     }
@@ -933,6 +939,19 @@ impl Service {
                 let Some(entry) = self.history.get(id) else {
                     return vec![val("error", "no-such-entry")];
                 };
+                if has(props, "whole") {
+                    let form = match entry.picture() {
+                        Some(form) if entry.kind == Kind::Picture => form.clone(),
+                        _ => Form {
+                            kind: TEXT.to_owned(),
+                            data: entry.text().into_bytes(),
+                        },
+                    };
+                    return match self.lend(&form.data) {
+                        Some(path) => vec![val("type", form.kind), val("path", path)],
+                        None => vec![val("error", "failed")],
+                    };
+                }
                 let content = entry.content();
                 let mut answer = vec![val("text", content.text), val("id", id.to_string())];
                 flag_if(&mut answer, "cut", content.is_cut);

@@ -7,6 +7,7 @@ use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::words::{self, Line};
@@ -89,7 +90,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
 ];
 
 /// What the right button shows for mails
-pub const FOR_MAIL: [Item; 12] = [
+pub const FOR_MAIL: [Item; 13] = [
     ("reply", "Reply", ""),
     ("reply-all", "Reply to all", ""),
     ("forward", "Forward", ""),
@@ -101,6 +102,7 @@ pub const FOR_MAIL: [Item; 12] = [
     ("junk", "Junk", ""),
     ("notjunk", "Not junk", ""),
     ("to", "Move to", ""),
+    ("share", share::LABEL, ""),
     ("delete", "Delete", ""),
 ];
 
@@ -400,6 +402,7 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
         group("answers", "Answer", answers),
         group("away", "Put away", away),
         button("flag", "sf:flag fd:mail-flag", "Flag"),
+        share::button("do-share", can(mail, "share")),
         space("space-end"),
         search,
     ]

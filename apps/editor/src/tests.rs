@@ -727,6 +727,9 @@ fn sharing() {
         &t.send(&format!("!done 0 share{n}")),
         &format!("-share share{n}"),
     );
+    let out = t.send(&format!("!press 0 do{n}-share"));
+    has(&out, &format!("+share share{n} parent=w{w}"));
+    t.send(&format!("!close 0 share{n}"));
     // What is in a file stays one.
     let path = t.file("c.txt", "Three");
     let out = t.send(&format!("!share 1 main paths=\"{}\"", path.display()));

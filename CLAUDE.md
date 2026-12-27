@@ -252,7 +252,8 @@ expansion handling.
 
 The orchestrator routes custom requests using a **3-tier strategy**:
 1. **Explicit handler**: `handlers[(obj_type, request_kind)]`
-2. **Owner**: the process that created the target object
+2. **Owner**: the process that created the target object (but for `?measure` of something that a daemon has
+   drawn, the third one comes first, as the owner can't know where it is)
 3. **BFS fallback**: walk expansion children to find a type with
    an explicit handler (e.g. `?measure` on a `button` → finds a
    `view` child → routes to compositor)
@@ -693,6 +694,11 @@ compositor knows the classes of. A theme is a TOML file that gives them others, 
 skin, and look at it in the other themes, too. See [`system/compositor/THEMES.md`](system/compositor/THEMES.md) and
 [`assets/themes/THEMES.md`](assets/themes/THEMES.md).
 
+### Scale
+
+Everything can be larger or smaller, and drawn at exactly that size or at a whole scale that is then made smaller. Programs that draw by
+themselves always hear a whole `scale`. See [`system/compositor/SCALE.md`](system/compositor/SCALE.md).
+
 ### Relief
 
 Everything is flat, except for the buttons of windows and those in toolbars, menus and the dock, which are
@@ -732,7 +738,8 @@ The window daemon owns `app-window`, and draws its frame. It says how large a wi
 be with `!configure`, and the app answers with a new size and content in the same batch.
 See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 
-A dialog about one window is a `sheet` of it, which hangs below its toolbar.
+A dialog about one window is a `sheet` of it, which hangs below its toolbar, or is a window or box of its own if the theme wants that
+(`sheet-look`). Apps don't have to know, but have to take `!close` like Cancel.
 
 A window about a file says so with `path`. In a toolbar, its title is a `document-title`, with an icon that can be dragged. What opens
 files passes on `from`, so that windows come out of icons.
@@ -764,7 +771,8 @@ on pictures and PDFs, and a `print-dialog`. `byo-color-meter` shows the color of
 ### Sharing
 
 `byo-share` shows who can get a file, link or text: `+share s parent=w paths=…`. Apps that take something say so with
-`X-BYO-Share` in their `.desktop` file, and get `!share`. People can add targets as files. See
+`X-BYO-Share` in their `.desktop` file, and get `!share`. People can add targets as files. The button for it is
+`byo_kit::share::button`, in the same place everywhere. See
 [`services/share/SHARE.md`](services/share/SHARE.md).
 
 ### Notifications, tray icons and so on
@@ -805,6 +813,12 @@ NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` 
 `byo-calendar` reads and writes folders of `.ics` files, reminds of what is in them, and answers `?events`. The app for
 them is `byo-agenda`. It also has reminders, in `reminder-list` objects, and answers `?reminders`. The app for those is
 `byo-reminders`. See [`services/calendar/CALENDAR.md`](services/calendar/CALENDAR.md).
+
+### Weather
+
+`byo-weather` gets forecasts from MET Norway for the places that people have added, and answers `?forecast`. It asks nobody before
+someone has allowed it, and only while a `weather-viewer` shows it. The app is `byo-forecast`. See
+[`services/weather/WEATHER.md`](services/weather/WEATHER.md).
 
 ### Contacts
 

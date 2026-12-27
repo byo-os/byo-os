@@ -1,3 +1,5 @@
+use std::collections::BTreeSet;
+
 use byo::parser::parse;
 use byo_kit::out::test_out;
 
@@ -12,7 +14,7 @@ impl Test {
         // These depend on the computer.
         app.icon_themes = vec![("Nudge".into(), "Nudge".into())];
         app.spelling = Spelling::new(vec!["de_DE".into(), "en_US".into()]);
-        app.open("settings", None);
+        app.open(None);
         Self(app, Box::new(take), true)
     }
 
@@ -345,9 +347,29 @@ fn default_apps() {
 }
 
 #[test]
-fn one_app_for_all_windows() {
+fn the_display() {
     let mut t = Test::with_settings();
-    has(&t.send("!action 0 main name=about"), "+app-window about");
+    t.send("+display c:display width=3840 height=2160 pixel-ratio=2 scale=2 drawn-scale=2");
+    let out = t.send("!activate 0 to-display");
+    has(&out, "space for 1920 × 1080");
+    has(&out, "makes no difference");
+    // It only changes once someone lets go.
+    let out = t.send("!input 0 opt-display-scale value=0.75");
+    has(&out, "space for 2560 × 1440");
+    has_not(&out, ".set");
+    let out = t.send("!change 0 opt-display-scale value=0.75");
+    has(&out, ".set set-display-scale value=0.75");
+    let out = t.send("@display c:display scale=1.5 drawn-scale=1.5");
+    has(&out, "Only what apps draw");
+    let out = t.send("!change 1 opt-display-rendering value=composited");
+    has(&out, ".set set-display-rendering value=composited");
+    has(&out, "Everything is drawn larger");
+    has(&t.send("@display c:display limited"), "too many pixels");
+}
+
+#[test]
+fn one_window() {
+    let mut t = Test::with_settings();
     let out = t.send("!activate 0 main seat=c:s");
     has(&out, ".activate settings seat=c:s");
     let out = t.send("!activate 1 settings seat=c:s");
@@ -355,10 +377,8 @@ fn one_app_for_all_windows() {
     let out = t.send("!activate 0 to-about !press 0 launch-device seat=c:s");
     has(&out, "+form-row about-fact-1-row");
     has(&out, "?launch 0 apps:byo-device-info seat=c:s");
-    t.send("!keydown 9 about-body key=w mod-meta");
-    assert!(t.2);
     has(&t.send("!close 0 settings"), "-menu main-menu");
-    assert!(!t.2, "it ends with the last one");
+    assert!(!t.2, "it ends with it");
 }
 
 /// Everything that can be searched for is there if the computer has it, and nothing is there twice.
@@ -406,7 +426,7 @@ fn all_pages() {
 fn languages() {
     let (out, take) = test_out();
     let mut app = App::new(out);
-    app.open("settings", None);
+    app.open(None);
     let mut send = |text: &str| {
         app.update(parse(text).unwrap());
         take()
@@ -448,7 +468,7 @@ fn languages() {
 fn hardware_pages() {
     let (out, take) = test_out();
     let mut app = App::new(out);
-    app.open("settings", None);
+    app.open(None);
     let mut send = |text: &str| {
         app.update(parse(text).unwrap());
         take()

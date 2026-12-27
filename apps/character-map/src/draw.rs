@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has};
+use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
 use super::{APP, Map, Row, SIZES};
@@ -18,7 +19,14 @@ const WIDE: f64 = 900.0;
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
-    ("File", &[("close", "Close", "Ctrl+W")]),
+    (
+        "File",
+        &[
+            ("share", share::LABEL, ""),
+            LINE,
+            ("close", "Close", "Ctrl+W"),
+        ],
+    ),
     (
         "Edit",
         &[
@@ -98,6 +106,7 @@ pub fn window(map: &Map, page: &mut Page) {
                             val("category", &*map.category),
                             val("size", SIZES[map.size].to_string()),
                             val("class", "flex-1 min-w-0 min-h-0 px-3 pb-2"),
+                            flag("can-share"),
                         ];
                         page.put("character-view", "chars", &props);
                         page.scroll("info", "hidden", "", |_| ());
@@ -198,6 +207,7 @@ fn bar(map: &Map) -> Vec<Part> {
     all.push(icon("favor", look, label, unless(has_one)));
     let look = "sf:doc.on.doc fd:edit-copy";
     all.push(icon("copy", look, "Copy", unless(has_one)));
+    all.push(share::button("do-share", has_one));
     let look = "sf:info.circle fd:dialog-information";
     all.push(icon("info", look, "Information", vec![flag("hidden")]));
     all.push(Part::new("toolbar-item", "search", |id, page| {
@@ -410,7 +420,7 @@ fn info_parts(map: &Map) -> Vec<Part> {
 fn menus(map: &Map) -> Vec<Part> {
     let has_one = map.detail("text").is_some();
     let is_possible = |name: &str| match name {
-        "copy" | "copy-code" | "copy-html" | "copy-name" | "favor" => has_one,
+        "copy" | "copy-code" | "copy-html" | "copy-name" | "favor" | "share" => has_one,
         "block" => map.details.is_some(),
         "larger" => map.size + 1 < SIZES.len(),
         "smaller" => map.size > 0,

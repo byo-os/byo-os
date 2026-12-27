@@ -263,6 +263,8 @@ struct Maps {
     is_side_hidden: bool,
     /// How high the panel with the list is
     side_height: f64,
+    /// Without what it is while nobody can see it
+    side_width: f64,
     /// The same for the toolbar
     bar_height: f64,
     is_fullscreen: bool,
@@ -382,6 +384,7 @@ impl Maps {
             width: 0.0,
             is_side_hidden: false,
             side_height: 0.0,
+            side_width: 0.0,
             bar_height: 0.0,
             is_fullscreen: false,
             selected: None,
@@ -483,13 +486,12 @@ impl Maps {
 
     /// How much of the map is covered at the top, right, bottom and left
     fn cover(&self) -> [f64; 4] {
-        let (bottom, left) = match (self.is_side_hidden, self.is_narrow()) {
-            (true, _) => (0.0, 0.0),
+        let bottom = match !self.is_side_hidden && self.is_narrow() {
             // After the window got narrow, it takes a moment until this is known.
-            (false, true) => (self.side_height.min(self.mover.size.1 * 0.75), 0.0),
-            (false, false) => (0.0, draw::SIDE),
+            true => self.side_height.min(self.mover.size.1 * 0.75),
+            false => 0.0,
         };
-        [self.bar_height, 0.0, bottom, left]
+        [self.bar_height, 0.0, bottom, 0.0]
     }
 
     /// What is in the panel matters now.
@@ -1649,9 +1651,12 @@ impl Maps {
 
     /// The place that is chosen, with a link that opens everywhere. Returns whether there is one.
     fn share(&self, seat: &str) -> bool {
-        let Some(spot) = &self.chosen else {
-            return false;
-        };
+        let is_some = self.chosen.is_some();
+        self.chosen.iter().for_each(|s| self.share_spot(s, seat));
+        is_some
+    }
+
+    fn share_spot(&self, spot: &Spot, seat: &str) {
         // Without an address, it is where it is.
         let detail = match spot.detail.is_empty() {
             true => spot.place.label(),
@@ -1669,7 +1674,6 @@ impl Maps {
         ];
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
         self.page(|page| page.put("share", "share", &props));
-        true
     }
 
     fn open_link(&mut self, url: &str) -> bool {
@@ -1779,7 +1783,7 @@ impl Maps {
                 (self.locate)(locate::Wanted::Once);
                 self.draw();
             }
-            "what" | "from-point" | "to-point" | "via-point" | "copy-point" => {
+            "what" | "from-point" | "to-point" | "via-point" | "copy-point" | "share-point" => {
                 let Some(place) = self.point else {
                     return false;
                 };
@@ -1789,6 +1793,7 @@ impl Maps {
                     "from-point" => self.set_end(0, Spot::at(place)),
                     "to-point" => self.set_end(self.ends.len() - 1, Spot::at(place)),
                     "via-point" => return self.add_stop(Some(Spot::at(place))),
+                    "share-point" => self.share_spot(&Spot::at(place), seat),
                     _ => self.copy(place.label(), seat),
                 }
             }
@@ -2153,8 +2158,16 @@ impl Maps {
                 self.width = at("width");
                 self.draw();
             }
+            // Someone has closed the panel with the line at its side, or opened it again.
+            ("split", "change") => {
+                self.is_side_hidden = get(props, "collapsed") == Some("true");
+                self.draw();
+            }
             ("side-place", "resize") => {
                 self.side_height = at("height");
+                if at("width") > 0.0 {
+                    self.side_width = at("width");
+                }
                 self.draw();
             }
             ("bar-place", "resize") => {

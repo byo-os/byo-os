@@ -170,8 +170,11 @@ pub fn all(app: &mut App, page: &mut Page) {
     let panes = Panes::of(has_side, has_right);
     split::show(page, panes);
 
-    let parts = split::with_toggle(bar(app), panes);
-    app.parts.bar.update_in("toolbar", "bar-top", parts, page);
+    // While it slides away, it stays as it was.
+    if panes != Panes::Sidebar {
+        let parts = split::with_toggle(bar(app), panes);
+        app.parts.bar.update_in("toolbar", "bar-top", parts, page);
+    }
     let parts = side(app);
     app.parts.side.update("side-top", parts, page);
     tree(app, page);

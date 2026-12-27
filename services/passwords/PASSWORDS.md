@@ -52,7 +52,8 @@ none. If it is locked, the answer is `error=locked`.
 | `?code` | `vault`, `id` | `text`, how many seconds are `left` of it, and the `period` |
 | `?copy` | `vault`, `id`, `field`, `seat` | puts it into the clipboard for 30 seconds |
 | `?put` | `vault`, `id` unless it is new, and what is different | `id` |
-| `?remove` | `vault`, `id` | puts it to the deleted ones, or removes it for good if it is there |
+| `?remove` | `vault`, `id` | puts it to the deleted ones, or removes it for good if it is there, or if the file has no place for them. Then, the answer has the flag `final` |
+| `?restore` | `vault`, `id` | brings back one of the deleted ones, to the group that it was in. If the file was locked in between, it is outside of all groups |
 | `?import` | `vault`, `path` of a table that a browser has written, `group` | `count` |
 | `?generate` | `length` (20), `digits=false`, `symbols=false`, `readable` without what looks alike | `text` |
 

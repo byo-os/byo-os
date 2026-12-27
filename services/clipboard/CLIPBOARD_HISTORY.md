@@ -80,6 +80,7 @@ about as private as what someone types.
 |---|---|
 | `?entries text="two words" kind=link` | `count`, and `ids`, `kinds`, `titles`, `apps`, `icons`, `times`, `sizes`, `pinned` and `rich`, with one line for each |
 | `?entry id=5` | its `text`, with `cut` if there is more, and for pictures the `width` and `height`, and a smaller PNG: `picture` in base64, or a file at `picture-path`. With `inline`, it is never a file |
+| `?entry id=5 whole` | all of it: its `type`, and a file at `path` that is there for ten seconds. For what isn't a picture, that is its text |
 
 `kind` is `text`, `link`, `color`, `picture` or `files`.
 

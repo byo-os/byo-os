@@ -188,9 +188,11 @@ impl Wish {
 }
 
 impl State {
+    /// That of the display, which can have fewer pixels than what clients draw for it
     fn screen_area(&self) -> Area {
-        let mode = self.output.current_mode();
-        Area::from_size(mode.map_or_else(Size::default, |m| m.size))
+        let mode = || self.output.current_mode().map(|m| m.size);
+        let size = self.pixels.map(|(size, _)| size).or_else(mode);
+        Area::from_size(size.unwrap_or_default())
     }
 
     fn capture(&mut self, wish: Wish) {
@@ -372,7 +374,8 @@ impl Dispatch<WlrManager, Last> for State {
                 let [x, y] = [x, y].map(|n| n.clamp(-1_000_000, 1_000_000));
                 let [width, height] = [width, height].map(|n| n.clamp(0, 1_000_000));
                 let area = Rectangle::<i32, Logical>::new((x, y).into(), (width, height).into());
-                let area = area.to_f64().to_physical(state.scale).to_i32_round();
+                let scale = state.pixels.map_or(state.scale, |(_, scale)| scale);
+                let area = area.to_f64().to_physical(scale).to_i32_round();
                 let area = area.intersection(screen).unwrap_or_default();
                 (frame, area, overlay_cursor)
             }

@@ -365,6 +365,11 @@ fn pages_ask_and_show_menus() {
         out.contains("Open in new tab") && !out.contains("label=Paste"),
         "{out}"
     );
+    let out = t.send("!activate 0 ctx-link-share-2 seat=c:s");
+    assert!(
+        out.contains("+share share-1 parent=w-1 url=https://b.org/"),
+        "{out}"
+    );
     let out = t.send("!activate 0 ctx-link-copy-2 seat=compositor:seat !close 0 context-2");
     assert!(
         out.contains("+clipboard copied-") && out.contains("-popup context-2"),
@@ -690,6 +695,7 @@ fn sharing() {
         "{out}"
     );
     assert!(t.send("!done 0 share-1").contains("-share share-1"));
+    assert!(t.send("!press 0 do-share-1").contains("+share share-1"));
 }
 
 /// Three tabs in the window 1, of which the first is 2 and shown. Returns the others.

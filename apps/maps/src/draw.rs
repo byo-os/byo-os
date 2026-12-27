@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::share;
 
 use super::{APP, Maps, STOPS, Shelf};
 use crate::canvas::Canvas;
@@ -13,8 +14,8 @@ use crate::web::{Mode, Route, Spot};
 
 /// Narrower windows have what is at the side at the bottom.
 pub const NARROW: f64 = 640.0;
-/// How much of the map the panel at the side covers
-pub const SIDE: f64 = 280.0;
+/// How wide the panel at the side is until someone changes it
+const SIDE: f64 = 280.0;
 
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
@@ -139,35 +140,18 @@ pub fn window(page: &mut Page) {
         ),
         flag("focusable"),
     ];
-    page.put_with("app-window", "w", &window, |page| {
-        page.put_with("view", "body", &body, |page| {
-            page.put_with("view", "map", &map, |page| {
-                page.view(stage::VIEW, "absolute left-0 top-0 w-0 h-0", |_| ());
-                Canvas::window(page);
-                Labels::window(page);
-                page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
-                page.view("over", "hidden", |_| ());
-                page.view("compass", "absolute left-0 top-0 w-0 h-0", |_| ());
-                // Behind the buttons, so that one can read them on anything. It is half as high again as
-                // the bar, and fades below that.
-                let shade =
-                    "absolute left-0 top-0 w-full h-20 pointer-events-none skin-toolbar-shade";
-                page.view("shade", shade, |_| ());
-                // It is in the map, as bubbles only mirror what comes before them. What is between its buttons
-                // moves the window, as the map leaves that alone.
-                let place = [val("class", "hidden"), val("events", "resize")];
-                page.put_with("view", "bar-place", &place, |page| {
-                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar";
-                    let bar = [
-                        val("name", APP),
-                        val("window", "w"),
-                        val("class", class),
-                        flag("solid"),
-                    ];
-                    page.put("toolbar", "bar-top", &bar);
-                });
-            });
-            let place = [val("class", "hidden"), val("events", "resize")];
+    let split = [
+        val("name", APP),
+        val("sidebar-width", SIDE.to_string()),
+        val("panes", "both"),
+        flag("collapsible"),
+        // In a narrow window, the panel is in front of the map, and not a page before it.
+        val("can-go-back", "false"),
+        val("class", "w-full h-full"),
+    ];
+    let inside = |page: &mut Page| {
+        page.slot("sidebar", |page| {
+            let place = [val("class", BESIDE), val("events", "resize")];
             page.put_with("view", "side-place", &place, |page| {
                 page.view("side", "hidden", |page| {
                     page.view("top", "w-full flex-col shrink-0 px-3 gap-2 pb-2", |_| ());
@@ -180,29 +164,63 @@ pub fn window(page: &mut Page) {
                 });
             });
         });
+        page.put_with("view", "map", &map, |page| {
+            page.view(stage::VIEW, "absolute left-0 top-0 w-0 h-0", |_| ());
+            Canvas::window(page);
+            Labels::window(page);
+            page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
+            page.view("over", "hidden", |_| ());
+            page.view("compass", "absolute left-0 top-0 w-0 h-0", |_| ());
+            // Behind the buttons, so that one can read them on anything. It is half as high again as
+            // the bar, and fades below that.
+            let shade = "absolute left-0 top-0 w-full h-20 pointer-events-none skin-toolbar-shade";
+            page.view("shade", shade, |_| ());
+            // It is in the map, as bubbles only mirror what comes before them. What is between its buttons
+            // moves the window, as the map leaves that alone.
+            let place = [
+                val("class", "absolute left-0 right-0 top-0 flex-col"),
+                val("events", "resize"),
+            ];
+            page.put_with("view", "bar-place", &place, |page| {
+                let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar";
+                let bar = [
+                    val("name", APP),
+                    val("window", "w"),
+                    val("class", class),
+                    flag("solid"),
+                ];
+                page.put("toolbar", "bar-top", &bar);
+            });
+        });
+    };
+    page.put_with("app-window", "w", &window, |page| {
+        page.put_with("view", "body", &body, |page| {
+            page.put_with("navigation-view", "split", &split, inside);
+        });
     });
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
-/// Where the panel, the toolbar, and the scale are
+/// The panel, if there is space for it next to the map
+const BESIDE: &str = "w-full h-full flex-col bg-raised";
+
+/// Where the panel and the scale are
 #[derive(Debug, Clone, PartialEq)]
 pub struct Shape {
+    is_narrow: bool,
+    is_hidden: bool,
     place: &'static str,
     side: String,
-    bar: String,
-    corners: &'static str,
     over: String,
 }
 
 impl Shape {
     fn of(maps: &Maps, is_empty: bool) -> Self {
-        let is_shown = !maps.is_side_hidden;
+        let is_hidden = maps.is_side_hidden;
         let is_narrow = maps.is_narrow();
-        let place = match (is_shown, is_narrow, is_empty) {
-            (false, ..) => "hidden",
-            (_, false, _) => {
-                "absolute left-0 top-0 w-[280px] h-full flex-col bg-raised border-r border-line-faint"
-            }
+        let place = match (is_hidden, is_narrow, is_empty) {
+            (_, false, _) => BESIDE,
+            (true, ..) => "hidden",
             (_, true, true) => {
                 "absolute left-0 bottom-0 w-full flex-col bg-raised border-t border-line-faint"
             }
@@ -210,7 +228,7 @@ impl Shape {
                 "absolute left-0 bottom-0 w-full h-[50%] flex-col bg-raised border-t border-line-faint"
             }
         };
-        let [_, _, bottom, left] = maps.cover();
+        let [_, _, bottom, _] = maps.cover();
         // The panel has made that space already.
         let space = match bottom > 0.0 {
             true => "p-2",
@@ -222,17 +240,13 @@ impl Shape {
             false => "flex-1 min-h-0",
         };
         Self {
+            is_narrow,
+            is_hidden,
             place,
             side: format!("w-full flex-col pb-safe {height}"),
-            bar: format!("absolute left-[{left:.0}px] right-0 top-0 flex-col"),
-            // The buttons of the window are over the panel then.
-            corners: match left > 0.0 {
-                true => "0 inherit inherit inherit",
-                false => "inherit",
-            },
             over: format!(
-                "absolute left-[{left:.0}px] right-0 bottom-[{bottom:.0}px] flex-row items-end \
-                 justify-between gap-2 {space}"
+                "absolute left-0 right-0 bottom-[{bottom:.0}px] flex-row items-end justify-between \
+                 gap-2 {space}"
             ),
         }
     }
@@ -243,13 +257,20 @@ pub fn all(maps: &mut Maps, page: &mut Page) {
     let rows = maps.rows();
     let shape = Shape::of(maps, rows.is_empty());
     if maps.look.as_ref() != Some(&shape) {
-        page.patch("view", "side-place", &[val("class", shape.place)]);
-        page.patch("view", "side", &[val("class", &*shape.side)]);
-        let bar = [
-            val("class", &*shape.bar),
-            val("safe-corners", shape.corners),
+        let panes = if shape.is_narrow { "content" } else { "both" };
+        let split = [
+            val("panes", panes),
+            val("collapsed", shape.is_hidden.to_string()),
         ];
-        page.patch("view", "bar-place", &bar);
+        page.patch("navigation-view", "split", &split);
+        // It is next to the map, or at the bottom and in front of it.
+        let place = [val("class", shape.place), val("events", "resize")];
+        let put = |page: &mut Page| page.put("view", "side-place", &place);
+        match shape.is_narrow {
+            true => page.patch_with("view", "body", put),
+            false => page.patch_with("navigation-view", "split", |page| page.slot("sidebar", put)),
+        }
+        page.patch("view", "side", &[val("class", &*shape.side)]);
         page.patch("view", "over", &[val("class", &*shape.over)]);
         maps.look = Some(shape);
     }
@@ -298,6 +319,7 @@ fn bar(maps: &Maps) -> Vec<Part> {
             "Directions",
             false,
         ),
+        share::button("do-share", maps.chosen.is_some()),
     ]
 }
 
@@ -559,7 +581,11 @@ fn directions(maps: &Maps) -> Vec<Part> {
 
 /// About how many letters fit on the two lines that a step has, as nobody says how wide a text is
 fn most_letters(maps: &Maps) -> usize {
-    let width = if maps.is_narrow() { maps.width } else { SIDE };
+    let width = match (maps.is_narrow(), maps.side_width > 0.0) {
+        (true, _) => maps.width,
+        (_, true) => maps.side_width,
+        _ => SIDE,
+    };
     // Without what is around them. Some of the first line is empty, if a long word doesn't fit there.
     let line = (width - 24.0).max(95.0) / 9.5;
     (line * 1.75) as usize
@@ -925,6 +951,7 @@ pub fn popup(event: &[Prop], can_add: bool, page: &mut Page) {
             ("via-point", "Add a stop here"),
             ("to-point", "Directions to here"),
             ("copy-point", "Copy coordinates"),
+            ("share-point", share::LABEL),
         ];
         let shown = |(name, _): &(&str, &str)| *name != "via-point" || can_add;
         for (name, label) in items.into_iter().filter(shown) {

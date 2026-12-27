@@ -8,6 +8,7 @@ use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::share;
 use byo_webview::url::Url;
 
 use crate::draw::{self, MENUS};
@@ -246,6 +247,14 @@ impl WebApp {
         let (message, props) = match name {
             "close" => {
                 self.close(n);
+                return true;
+            }
+            "share" => {
+                let mut what = vec![val("url", &*window.url)];
+                let title = window.title.trim();
+                what.extend((!title.is_empty()).then(|| val("title", title)));
+                let (id, parent) = (format!("share-{n}"), format!("w-{n}"));
+                self.page(|page| share::ask(&id, &parent, what, seat, page));
                 return true;
             }
             "browser" => {
@@ -511,6 +520,10 @@ impl WebApp {
             ("page", _) => self.page_event(n, kind, props, seat),
             ("w", _) => self.window_event(n, kind, props, seat),
             ("body", "keydown") => self.key(n, props, seat),
+            ("share", "done" | "close") => {
+                self.page(|page| page.remove("share", id));
+                true
+            }
             ("find", "input") => {
                 let text = get(props, "value").unwrap_or_default();
                 if let Some(window) = self.window(n) {

@@ -1,5 +1,6 @@
 //! A window with a sidebar next to the rest, which people can close and make wider. See “Navigation” in
-//! `services/controls/CONTROLS.md`.
+//! `services/controls/CONTROLS.md`. If there is only space for one, the rest slides over the sidebar, and the app gets
+//! `!back` for `split` if someone swipes it away.
 
 use std::cell::Cell;
 
@@ -110,13 +111,25 @@ fn patch<I>(page: &mut Page<I>, panes: Panes, class: &'static str) {
     if SAID.replace(Some((panes, class))) == Some((panes, class)) {
         return;
     }
+    show_in(page, SPLIT, panes);
+    page.patch("view", "side", &[val("class", class)]);
+}
+
+/// The same for another `navigation-view`, such as one in the rest for three steps
+pub fn show_in<I>(page: &mut Page<I>, id: &str, panes: Panes) {
     let name = match panes {
         Panes::Both => "both",
         Panes::Sidebar => "sidebar",
         Panes::Rest => "content",
     };
-    page.patch("navigation-view", SPLIT, &[val("panes", name)]);
-    page.patch("view", "side", &[val("class", class)]);
+    page.patch("navigation-view", id, &[val("panes", name)]);
+}
+
+/// Whether people can go back from the rest to the sidebar now, if there is only space for one: with a swipe,
+/// a key and so on. It is `("split", "back")` for the app, which should do the same as its button.
+pub fn allow_back<I>(page: &mut Page<I>, can: bool) {
+    let can = val("can-go-back", can.to_string());
+    page.patch("navigation-view", SPLIT, &[can]);
 }
 
 /// What is in a toolbar, with the button at the start that closes the sidebar and opens it. It works without the

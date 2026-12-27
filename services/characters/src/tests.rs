@@ -208,6 +208,16 @@ fn copying_and_dragging() {
 }
 
 #[test]
+fn sharing_is_for_apps_that_want_it() {
+    let mut t = start();
+    t.send("?expand 0 app:z kind=character-view category=arrows can-share");
+    let out = t.send("!pointerdown 0 v1-c0 button=2 client-x=5 client-y=6 seat=c:s");
+    has(&out, "+menu-item v1-do-share label=Share…");
+    let out = t.send("!activate 0 v1-do-share seat=c:s");
+    has(&out, "!share 0 app:z text=");
+}
+
+#[test]
 fn the_menu_of_a_character() {
     let mut t = start();
     t.send("?expand 0 app:x kind=character-view category=emoji-people");
@@ -227,7 +237,9 @@ fn the_menu_of_a_character() {
     let out = t.send("!activate 0 v1-do-favor seat=c:s");
     has(&out, "version=2");
     assert_eq!(t.characters.used.favorites, ["👋🏽"]);
-    has(&t.send(press), "Remove from favorites");
+    let out = t.send(press);
+    has(&out, "Remove from favorites");
+    lacks(&out, "Share…");
     // The first button is for the grid.
     has(&t.send("!pointerdown 0 v1-c0 button=0"), "handled=false");
 

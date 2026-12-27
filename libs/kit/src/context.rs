@@ -9,6 +9,14 @@ use crate::props::get;
 /// What a menu has: what it does, what it is called, and whether that can be done now. A dash is a line.
 pub type Item<'a> = (&'a str, &'a str, bool);
 
+/// Whether a `!pointerdown` of something around a list is the second button on one of its items, whose IDs start
+/// with `start`. The list has chosen that one already.
+pub fn is_wanted(event: &[Prop], start: &str) -> bool {
+    let target = get(event, "target").unwrap_or_default();
+    let local = target.rsplit(':').next().unwrap_or_default();
+    get(event, "button") == Some("2") && local.starts_with(start)
+}
+
 /// Open it where the `!pointerdown` was. The items are called `pop-` with their name, and the `popup` gets
 /// `!close`, after which the app removes it.
 pub fn open<I>(id: &str, event: &[Prop], items: &[Item], page: &mut Page<I>) {
@@ -32,6 +40,14 @@ pub fn open<I>(id: &str, event: &[Prop], items: &[Item], page: &mut Page<I>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_second_button_on_an_item() {
+        let event = |button, target| [val("button", button), val("target", target)];
+        assert!(is_wanted(&event("2", "app:item-3"), "item-"));
+        assert!(!is_wanted(&event("0", "app:item-3"), "item-"));
+        assert!(!is_wanted(&event("2", "app:list"), "item-"));
+    }
 
     #[test]
     fn at_the_pointer() {

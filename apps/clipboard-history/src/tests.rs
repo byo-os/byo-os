@@ -169,3 +169,28 @@ fn settings_and_questions() {
         ".clear clipboard:history all",
     );
 }
+
+#[test]
+fn sharing() {
+    let mut t = Test::filled();
+    let file = std::env::temp_dir().join(format!("byo-shared-clip-{}", std::process::id()));
+    std::fs::write(&file, "bold\nb").unwrap();
+    let whole = |kind: &str| format!("type={kind} path=\"{}\"", file.display());
+    lacks(&t.send("!press 0 do-share"), "?entry");
+    t.send("!select 0 list selected=0");
+    let out = t.send("!pointerdown 0 list-box button=2 target=item-0 client-x=5 client-y=6");
+    has(&out, "+popup popup x=5 y=6");
+    has(&out, "+menu-item pop-share label=Share…");
+    let (asked, out) = t.answer(
+        "!activate 0 pop-share seat=c:s",
+        "entry",
+        &whole("text/plain"),
+    );
+    has(&asked, "id=4 whole");
+    has(&out, "+share share parent=w text=\"bold\\nb\" seat=c:s");
+    has(&t.send("!done 0 share"), "-share share");
+    t.send("!select 1 list selected=1");
+    let (_, out) = t.answer("!press 1 do-share", "entry", &whole("image/jpeg"));
+    has(&out, "name=Picture.jpg type=image/jpeg");
+    std::fs::remove_file(&file).unwrap();
+}

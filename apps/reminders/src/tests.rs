@@ -309,9 +309,10 @@ fn small_windows() {
     let out = t.send("!select 0 todos selected=0");
     assert!(out.contains("+button info-0"), "{out}");
     let out = t.send("!press 0 info-0");
-    assert!(out.contains("@view sheet class=hidden"), "{out}");
+    let pages = "@navigation-view pages panes=";
+    assert!(out.contains(&format!("{pages}sidebar")), "{out}");
     let out = t.send("!press 1 do-back");
-    assert!(out.contains("@view info class=hidden"), "{out}");
+    assert!(out.contains(&format!("{pages}content")), "{out}");
     let out = t.send("!back 0 nav");
     assert!(out.contains("showing=sidebar"), "{out}");
 }
@@ -432,6 +433,7 @@ fn sharing_one_of_them() {
     );
     assert!(out.contains("Due 10 Jun 2026, 17:00"), "{out}");
     assert!(t.send("!done 0 share").contains("-share share"));
+    assert!(t.send("!press 0 do-share").contains("+share share"));
 }
 
 #[test]

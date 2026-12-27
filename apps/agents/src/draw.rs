@@ -250,11 +250,29 @@ pub fn all(app: &mut App, page: &mut Page) {
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
 
-    let bar = split::with_toggle(bar(app), panes);
-    app.view.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(app);
     app.view.side.update("side-top", side, page);
     list(app, page);
+    // While it slides away, it stays as it was.
+    if panes != Panes::Sidebar {
+        rest(app, panes, page);
+    }
+    let menus = menus(app);
+    app.view.menus.update_in("menu", "bar", menus, page);
+    sheet(app, page);
+    if std::mem::take(&mut app.view.wants_end) {
+        // Nothing happens if it can be seen already. This goes by where the end is, not by how high the
+        // content is said to be, which can be too much until all texts know how wide they are.
+        page.message("reveal", "end", &[]);
+        app.view.is_going = true;
+    }
+}
+
+/// What is about one chat
+fn rest(app: &mut App, panes: Panes, page: &mut Page) {
+    let has_one = app.chat().is_some();
+    let bar = split::with_toggle(bar(app), panes);
+    app.view.bar.update_in("toolbar", "bar-top", bar, page);
     talk(app, page);
     let top = foot(app);
     app.view.top.update("foot-top", top, page);
@@ -266,15 +284,6 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.view.keep("view", "composer", &props, page);
     let parts = composer(app);
     app.view.composer.update("composer", parts, page);
-    let menus = menus(app);
-    app.view.menus.update_in("menu", "bar", menus, page);
-    sheet(app, page);
-    if std::mem::take(&mut app.view.wants_end) {
-        // Nothing happens if it can be seen already. This goes by where the end is, not by how high the
-        // content is said to be, which can be too much until all texts know how wide they are.
-        page.message("reveal", "end", &[]);
-        app.view.is_going = true;
-    }
 }
 
 // -- The window -------------------------------------------------------------------

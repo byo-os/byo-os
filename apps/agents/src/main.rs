@@ -1382,6 +1382,7 @@ impl App {
             }
             ("sheet-body", "keydown") => return self.sheet_key(props, seat),
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("back", seat),
             ("body", "resize") => self.width = number(props, "width").unwrap_or(0.0),
             ("body", "dragover") => return has_files(props),
             ("body", "drop") => {

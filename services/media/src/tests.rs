@@ -87,7 +87,7 @@ const FILM: &str = "path=\"/v/My film.mkv\" controls class=\"w-full rounded-lg\"
 #[test]
 fn a_video() {
     let mut t = Test::new();
-    let events = "events=\"state,position,tracks\" buttons=\"next full\" show-title resume";
+    let events = "events=\"state,position,tracks\" buttons=\"next share full\" show-title resume";
     let out = t.send(&format!("?expand 0 app:m {FILM} autoplay {events}"));
     assert!(out.contains(".expand 0") && out.contains("::_"), "{out}");
     assert!(
@@ -121,6 +121,7 @@ fn a_video() {
         out.contains("!tracks 0 app:m tracks=\"audio 1 chosen en\\nsub 1 - Director (de)\""),
         "{out}"
     );
+    assert!(out.contains("label=Share…"), "{out}");
     let out = t.says(&[("time-pos", "0.0"), ("duration", "3700")]);
     assert!(out.contains("-view m1-still"), "{out}");
     assert!(

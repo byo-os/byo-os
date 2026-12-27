@@ -177,6 +177,17 @@ fn saving_a_picture() {
     t.answer(&out, "?picture", "type=image/png data=\"iVBORw0KGgo=\"");
     assert_eq!(std::fs::read(&path).unwrap(), b"\x89PNG\r\n\x1a\n");
     std::fs::remove_file(path).unwrap();
+    let out = t.send("!press 1 tb-share seat=c:s");
+    has_all(&out, &["name=sf:star size=512 accent"]);
+    let out = t.answer(&out, "?picture", "type=image/png data=\"iVBORw0KGgo=\"");
+    has_all(
+        &out,
+        &[
+            "+share share parent=w paths=",
+            "name=star.png type=image/png seat=c:s",
+        ],
+    );
+    has_all(&t.send("!done 0 share"), &["-share share"]);
 }
 
 #[test]

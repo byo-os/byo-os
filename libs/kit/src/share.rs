@@ -1,6 +1,9 @@
 //! What all apps have in common that let people share something: the button in the toolbar, and the `share`
 //! object that has `byo-share` ask who gets it. See `services/share/SHARE.md`.
 
+use std::io::{self, Write as _};
+use std::time::Duration;
+
 use byo::Prop;
 
 use crate::out::val;
@@ -32,9 +35,37 @@ pub fn ask<I>(id: &str, window: &str, what: Vec<Prop>, seat: &str, page: &mut Pa
     page.put("share", id, &props);
 }
 
+/// How long data stays that was only made to be shared
+const LENT: Duration = Duration::from_secs(30);
+
+/// The props for data that isn't in a file, such as a picture. `byo-share` makes a file with that name of it as
+/// soon as it hears of it.
+pub fn data(data: &[u8], name: &str, kind: &str) -> io::Result<Vec<Prop>> {
+    let mut file = byo::memory::anonymous()?;
+    file.write_all(data)?;
+    let path = byo::memory::path_of(&file);
+    std::thread::spawn(move || {
+        std::thread::sleep(LENT);
+        drop(file);
+    });
+    Ok(vec![
+        val("paths", path),
+        val("name", name),
+        val("type", kind),
+    ])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn data_can_be_read() {
+        let props = data(b"abc", "a.png", "image/png").unwrap();
+        let path = crate::props::get(&props, "paths").unwrap();
+        assert_eq!(byo::memory::read(path, 10).unwrap(), b"abc");
+        assert_eq!(crate::props::get(&props, "name"), Some("a.png"));
+    }
 
     #[test]
     fn asking() {

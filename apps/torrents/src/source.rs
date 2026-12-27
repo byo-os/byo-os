@@ -154,6 +154,16 @@ pub fn from_magnet(link: &str) -> Option<New> {
     })
 }
 
+/// A link for others who have only heard of the torrent. Transmission has a better one, with its trackers, a moment
+/// after someone has chosen it.
+pub fn link_to(hash: &str, name: &str) -> String {
+    let kind = match hash.len() {
+        64 => "btmh:1220",
+        _ => "btih:",
+    };
+    format!("magnet:?xt=urn:{kind}{hash}&dn={}", escape(name))
+}
+
 fn escape(text: &str) -> String {
     uri::encode(text.as_bytes()).replace('/', "%2F")
 }

@@ -1209,6 +1209,7 @@ impl App {
                 }
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();

@@ -22,6 +22,7 @@ use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings as Preferences};
+use byo_kit::{context, share};
 
 const APP: &str = "org.byo.Clipboard";
 
@@ -34,6 +35,28 @@ const MINUTE: Duration = Duration::from_secs(60);
 enum Asked {
     Entries,
     Entry(u64),
+    /// All of it, to share it, and who does that
+    Whole(Row, String),
+}
+
+/// What to share of something that was copied, once all of it is there
+fn whole(row: &Row, props: &[Prop]) -> Option<Vec<Prop>> {
+    let path = get(props, "path")?;
+    if row.kind == Kind::Picture {
+        let kind = get(props, "type").unwrap_or("image/png");
+        // The file has no name of its own.
+        let end = kind.trim_start_matches("image/").split(['+', ';']).next();
+        let end = end.unwrap_or("png").replace("jpeg", "jpg");
+        let name = val("name", format!("Picture.{end}"));
+        return Some(vec![val("paths", path), name, val("type", kind)]);
+    }
+    let text = String::from_utf8(memory::read(path, MOST).ok()?).ok()?;
+    let name = match row.kind {
+        Kind::Files => "paths",
+        Kind::Link => "url",
+        _ => "text",
+    };
+    Some(vec![val(name, text.trim_end_matches('\n'))])
 }
 
 /// What the service says about itself
@@ -264,6 +287,11 @@ impl App {
                 }
             }
             Asked::Entry(_) => {}
+            Asked::Whole(row, seat) => {
+                if let Some(what) = whole(&row, props).filter(|_| self.is_open) {
+                    self.page(|page| share::ask("share", "w", what, &seat, page));
+                }
+            }
         }
         self.draw();
     }
@@ -285,6 +313,11 @@ impl App {
                 let mut props = about(&row);
                 props.extend(row.is_pinned.then(|| flag("off")));
                 self.tell("pin", &props);
+            }
+            ("share", Some(row)) => {
+                let mut props = about(&row);
+                props.push(flag("whole"));
+                self.ask("entry", &props, Asked::Whole(row, seat.to_owned()));
             }
             ("remove", Some(row)) => self.tell("remove", &about(&row)),
             ("clear", _) => self.tell("clear", &[]),
@@ -384,6 +417,7 @@ impl App {
                 self.close_question();
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
@@ -411,8 +445,23 @@ impl App {
                 self.choose(id);
             }
             ("list", "open") => return self.act("copy", seat),
+            ("list-box", "pointerdown") => {
+                let Some(row) = self.row().filter(|_| context::is_wanted(props, "item-")) else {
+                    return false;
+                };
+                let items = [
+                    ("copy", "Copy again", true),
+                    ("share", share::LABEL, true),
+                    ("-", "", true),
+                    ("pin", if row.is_pinned { "Unpin" } else { "Pin" }, true),
+                    ("remove", "Forget", true),
+                ];
+                self.page(|page| context::open("popup", props, &items, page));
+            }
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             _ => match (id.split_once('-'), kind) {
-                (Some(("do" | "menu", name)), "press" | "activate") => {
+                (Some(("do" | "menu" | "pop", name)), "press" | "activate") => {
                     return self.act(name, seat);
                 }
                 _ => return false,

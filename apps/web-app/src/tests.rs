@@ -158,3 +158,16 @@ fn it_can_go_away() {
     test.send("!press 2 removal button=remove checked .forget 2");
     assert!(test.app.is_over() && test.store.load(&test.id).is_none());
 }
+
+#[test]
+fn sharing_the_page() {
+    let (mut test, _) = Test::new("share");
+    let out = test.send("!activate 0 menu-share-0 seat=c:s");
+    let out = out.replace('"', "");
+    assert!(
+        out.contains("+share share-0 parent=w-0 url=https://www.a.org/notes/")
+            && out.contains("seat=c:s"),
+        "{out}"
+    );
+    assert!(test.send("!done 0 share-0").contains("-share share-0"));
+}

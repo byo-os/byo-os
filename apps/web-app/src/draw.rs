@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
+use byo_kit::share;
 use byo_webview::address;
 
 use crate::app::{MAIN, WebApp, Window};
@@ -20,6 +21,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         "File",
         &[
             ("browser", "Open in the browser", "Ctrl+Shift+O"),
+            ("share", share::LABEL, ""),
             LINE,
             ("remove", "Remove this app…", ""),
             LINE,
@@ -164,6 +166,9 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
                 );
                 let icon = "sf:arrow.clockwise fd:view-refresh";
                 button("reload", "Load again", icon, true);
+                let mut props = share::props(!address::is_blank(&window.url));
+                props.push(val("variant", "bubble"));
+                page.put("button", &format!("do-share-{n}"), &props);
             }
             let class = format!("flex-1 min-w-0 truncate text-center text-sm font-semibold {text}");
             page.text(&format!("name-{n}"), title, &class);
@@ -262,7 +267,7 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
     let is_possible = |name: &str| match name {
         "back" => window.can_back,
         "forward" => window.can_forward,
-        "browser" => !address::is_blank(&window.url),
+        "browser" | "share" => !address::is_blank(&window.url),
         "start" | "remove" | "follow" => n == MAIN,
         _ => true,
     };

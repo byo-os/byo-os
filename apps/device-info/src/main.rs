@@ -26,6 +26,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::share;
 
 use draw::{FIRST, Look};
 use gather::{Ask, Machine, News};
@@ -322,6 +323,16 @@ impl App {
         self.page(|page| page.put("file-dialog", id, &props));
     }
 
+    /// The report, without what only concerns the person here
+    fn share(&self, seat: &str) {
+        let when = jiff::Zoned::now().strftime("%Y-%m-%d %H:%M").to_string();
+        let what = vec![
+            val("text", model::report_text(&self.sections(), &when, false)),
+            val("name", "Device info.txt"),
+        ];
+        self.page(|page| share::ask("share", "w", what, seat, page));
+    }
+
     fn save(&mut self) {
         // It should have everything in it.
         if self.loading.is_some() {
@@ -354,6 +365,8 @@ impl App {
             "save" => self.ask(false),
             "save-all" => self.ask(true),
             "close" => self.close(),
+            "share" if self.loading.is_some() => return false,
+            "share" => self.share(seat),
             "copy" => self.copy(false, seat),
             "copy-section" => self.copy(true, seat),
             "find" => {
@@ -434,6 +447,7 @@ impl App {
                 self.page(|page| page.focus(place, seat));
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = side("width");
                 self.draw();
@@ -450,6 +464,7 @@ impl App {
                 });
                 self.draw();
             }
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("ask" | "ask-all", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", id));
                 let path = get(props, "paths").unwrap_or_default().lines().next();

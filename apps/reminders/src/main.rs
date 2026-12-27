@@ -1495,6 +1495,7 @@ impl Reminders {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
             }
+            ("pages", "back") => return self.act("back", seat),
             ("nav", "back") => {
                 self.is_choosing = true;
                 self.draw();

@@ -5,7 +5,7 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, calendar, controls, is, system, tasks, text, windows};
+use crate::{Object, Panel, calendar, controls, is, system, tasks, text, weather, windows};
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
@@ -139,6 +139,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     if panel.look().is_some() {
         right.push(scheme(panel.is_dark(), look));
     }
+    right.extend(weather::button(&panel.forecast, &panel.tree, look));
     right.push(Part {
         keeps: false,
         id: "time".into(),
@@ -159,14 +160,15 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     let is_task_shown = |o: &&&Object| panel.are_tasks_open || panel.popups.contains_key(&o.id);
     let shown_tasks = tasks.iter().rev().filter(is_task_shown).take(MOST);
     let nothing = tasks::Pace::default();
-    let cards = shown_tasks.map(|o| {
+    let rows = shown_tasks.enumerate().map(|(i, o)| {
         let pace = panel.paces.get(&o.id).unwrap_or(&nothing);
         let apps = panel.tree.objects_of_type("application");
         let app = byo_kit::apps::find(apps, o);
-        tasks::card(o, app, number(o), pace, look)
+        tasks::row(o, app, number(o), pace, i == 0, look)
     });
-    let more = panel.are_tasks_open.then(|| tasks::more(look));
-    let cards: Vec<_> = cards.chain(more).collect();
+    let more = panel.are_tasks_open.then(tasks::more);
+    let rows: Vec<_> = rows.chain(more).collect();
+    let list = tasks::list(!rows.is_empty(), look);
 
     let is_shown = |o: &Object| panel.is_list_open || panel.popups.contains_key(&o.id);
     let shown = notifications.iter().rev().filter(|o| is_shown(o));
@@ -177,7 +179,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     });
 
     let is_open = panel.is_list_open || panel.are_tasks_open || panel.controls.is_open;
-    let is_open = is_open || panel.calendar.is_open;
+    let is_open = is_open || panel.calendar.is_open || panel.forecast.is_open;
     let behind = Part {
         keeps: false,
         id: "behind".into(),
@@ -201,6 +203,10 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     let month = calendar
         .is_open
         .then(|| calendar::card(calendar, &panel.tree, look));
+    let forecast = &panel.forecast;
+    let forecast = forecast
+        .is_open
+        .then(|| weather::card(forecast, &panel.tree, look));
     let hint = controls::hint(&panel.controls, &panel.tree, look);
     vec![
         ("back-place", vec![back]),
@@ -211,10 +217,12 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
             "notes",
             card.into_iter()
                 .chain(month)
-                .chain(cards)
+                .chain(forecast)
+                .chain([list])
                 .chain(notes)
                 .collect(),
         ),
+        (tasks::LIST, rows),
         ("hints", hint.into_iter().collect()),
     ]
 }

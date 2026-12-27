@@ -40,13 +40,14 @@ pub enum Closing {
 
 impl Window {
     /// All that the control for the tabs has to know
-    pub fn props(&self, w: u64) -> [Prop; 7] {
+    pub fn props(&self, w: u64) -> [Prop; 8] {
         let order: Vec<String> = self.tabs.iter().map(|n| format!("tab{w}-{n}")).collect();
         [
             val("class", "w-full flex-1 min-h-0"),
             val("active", format!("tab{w}-{}", self.active)),
             val("order", order.join(" ")),
             val("window", format!("w{w}")),
+            val("variant", "bubble"),
             flag("new"),
             flag("overview"),
             flag("detachable"),
@@ -110,7 +111,8 @@ impl Editor {
                 self.focus(n);
                 // One can't write there. The text gets the focus once that is closed.
                 if has_overview {
-                    self.page(|page| page.message("overview", &format!("tabs{w}"), &[]));
+                    let closed = [val("open", "false")];
+                    self.page(|page| page.message("overview", &format!("tabs{w}"), &closed));
                 }
             }
             None => {

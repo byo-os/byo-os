@@ -30,6 +30,7 @@ What is here applies to all of them:
 | `commands`, `command`         | [What the active app can do](../apps/commands/COMMANDS.md) |                     |
 | `app-actions`                 | [What apps can do](dbus/DBUS.md#menu-bars), and [what has the focus](#edit-and-window) | `org.gtk.Actions` |
 | `appearance`                  | [Dark mode and so on](#appearance)      | `portal.Settings`   |
+| `display`                     | [How large the display is](../system/compositor/SCALE.md#what-programs-hear), in its own pixels |     |
 | `media-player`                | [What is playing](#media-players)       | MPRIS               |
 | `file-dialog`                 | [Choosing files](#file-dialogs)         | `portal.FileChooser` |
 | `popup`                       | [Menus that open somewhere](popups/POPUPS.md) |               |
@@ -289,7 +290,7 @@ theirs in the window, too.
 | `icon-theme`     | The name of a folder with an icon theme                |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
 | `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |
-| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
 | `overscroll`     | With `off`, what is scrolled stops at its ends, instead of going a bit further and coming back |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |
 | `dialog-padding`, `list-padding` | How much space the theme wants around what is in an `alert`, or around the items of a list, for those who have to calculate with it |

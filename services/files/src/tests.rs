@@ -1136,4 +1136,29 @@ fn sharing() {
     let id = id.split(' ').next().unwrap().to_owned();
     let out = t.send(&format!("!done 0 files:{id}"));
     assert!(out.contains(&format!("-share {id}")), "{out}");
+    // For the menu of an app
+    let out = t.send(".do app:f name=share seat=c:s");
+    assert!(out.contains("+share share"), "{out}");
+}
+
+#[test]
+fn the_button_to_share() {
+    let mut t = Test::new("sharing-button");
+    let out = t.open(
+        "file-browser",
+        "toolbar=org.a.B multiple view=list window=w",
+    );
+    let button = out.split("+button v1-act-share").nth(1).expect(&out);
+    assert!(
+        button.lines().next().unwrap().contains("disabled"),
+        "{button}"
+    );
+    assert!(!t.send("!press 0 files:v1-act-share").contains("+share"));
+    let out = t.send("!select 0 files:v1-p1 selected=2");
+    assert!(out.contains("@button v1-act-share ~disabled"), "{out}");
+    let out = t.send("!press 1 files:v1-act-share seat=c:s");
+    assert!(
+        out.contains("+share share") && out.contains("paths="),
+        "{out}"
+    );
 }

@@ -387,6 +387,11 @@ impl Characters {
                 self.favor(&text, is_favorite);
             }
             "reveal" => self.reveal(place, item),
+            "share" => {
+                if let (Place::View(id), false) = (place, text.is_empty()) {
+                    self.emit("share", id, &[val("text", text), val("seat", seat)]);
+                }
+            }
             _ => {
                 let tone = name.strip_prefix("tone").and_then(|t| t.parse().ok());
                 if let Some(tone) = tone {

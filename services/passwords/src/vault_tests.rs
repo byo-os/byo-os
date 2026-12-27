@@ -101,11 +101,25 @@ fn entries_and_their_history() {
     assert_eq!(vault.entries().last().unwrap().group, "Work");
     assert_eq!(vault.entries()[0].issue, "weak");
 
-    vault.remove(&mail).unwrap();
+    assert!(vault.restore(&mail).is_err(), "it is still there");
+    assert!(!vault.remove(&mail).unwrap());
     let all = vault.entries();
     assert!(all.iter().any(|e| e.id == mail && e.is_removed));
     assert!(!vault.groups().contains(&"Recycle Bin".to_owned()));
+    // It comes back to its group, and to the top if nobody knows that any more.
+    vault.restore(&mail).unwrap();
+    let group = |vault: &Vault| {
+        let all = vault.entries().into_iter();
+        let mut here = all.filter(|e| e.id == mail && !e.is_removed);
+        here.next().unwrap().group
+    };
+    assert_eq!(group(&vault), "Work");
     vault.remove(&mail).unwrap();
+    vault.removed_from.clear();
+    vault.restore(&mail).unwrap();
+    assert_eq!(group(&vault), "");
+    vault.remove(&mail).unwrap();
+    assert!(vault.remove(&mail).unwrap());
     assert!(!vault.has(&mail) && vault.remove(&mail).is_err());
 
     // A new password
@@ -173,9 +187,11 @@ fn keepassxc_understands_us_and_we_understand_it() {
     assert_eq!((&*shop.username, shop.issue), ("bo", ""));
     assert_eq!(*vault.get(&id, "username").unwrap(), "bea");
     assert_eq!(vault.get(&shop.id, "password").unwrap().len(), 30);
-    let code = vault.code(&id, now() as u64).unwrap().0;
+    // There may be another one just now.
+    let code = || vault.code(&id, now() as u64).unwrap().0;
+    let before = code();
     let theirs = keepassxc("geheim", &["show", "-q", "-t", file, "Money/Bank"]).unwrap();
-    assert_eq!(theirs.trim(), code);
+    assert!([before, code()].contains(&theirs.trim().to_owned()));
     vault.remove(&id).unwrap();
     let list = keepassxc("geheim", &["ls", "-q", "-R", file]).unwrap();
     assert!(list.contains("Recycle Bin/\n  Bank"), "{list}");

@@ -6,7 +6,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
-use byo_kit::split;
+use byo_kit::{share, split};
 
 use super::{APP, Details, List, Over, Place, Reminders, Row, Side, TEXT, Todo};
 use crate::shown::Sort;
@@ -213,7 +213,19 @@ pub fn window(page: &mut Page) {
             page.put_with("view", "rest", &rest, |page| {
                 page.put_with("navigation-view", "nav", &navigation(None), |page| {
                     page.slot("sidebar", sidebar);
-                    page.view("main", "w-full h-full flex-row", content);
+                    // What is about one is at the right, and the third step if there is no space for it there.
+                    let pages = [
+                        val("side", "right"),
+                        val("first", "content"),
+                        val("panes", "content"),
+                        val("sidebar-width", "300"),
+                        val("resizable", "false"),
+                        val("class", "w-full h-full"),
+                    ];
+                    page.put_with("navigation-view", "pages", &pages, |page| {
+                        page.slot("sidebar", |page| page.view("info", INFO, |_| ()));
+                        content(page);
+                    });
                 });
             });
         });
@@ -249,28 +261,22 @@ fn sidebar(page: &mut Page) {
 }
 
 fn content(page: &mut Page) {
-    page.put_with(
-        "view",
-        "sheet",
-        &[val("class", sheet_class(false))],
-        |page| {
-            let class = "w-full px-5 pt-4 pb-2 shrink-0 flex-row items-center gap-3";
-            page.view("head", class, |_| ());
-            page.view("entry", "w-full px-4 pb-2 shrink-0 flex-col gap-1", |_| ());
-            page.view("stage", "relative w-full flex-1 min-h-0", |page| {
-                let list = [
-                    val("count", "0"),
-                    val("item-height", "48"),
-                    val("class", "w-full h-full"),
-                    flag("draggable"),
-                ];
-                page.put("list-view", "todos", &list);
-                // Above the list, which is empty then
-                page.view("empty", "absolute inset-0 pointer-events-none", |_| ());
-            });
-        },
-    );
-    page.put_with("view", "info", &[val("class", "hidden")], |_| ());
+    page.view("sheet", "w-full h-full flex-col", |page| {
+        let class = "w-full px-5 pt-4 pb-2 shrink-0 flex-row items-center gap-3";
+        page.view("head", class, |_| ());
+        page.view("entry", "w-full px-4 pb-2 shrink-0 flex-col gap-1", |_| ());
+        page.view("stage", "relative w-full flex-1 min-h-0", |page| {
+            let list = [
+                val("count", "0"),
+                val("item-height", "48"),
+                val("class", "w-full h-full"),
+                flag("draggable"),
+            ];
+            page.put("list-view", "todos", &list);
+            // Above the list, which is empty then
+            page.view("empty", "absolute inset-0 pointer-events-none", |_| ());
+        });
+    });
 }
 
 fn navigation(reminders: Option<&Reminders>) -> [Prop; 6] {
@@ -285,30 +291,27 @@ fn navigation(reminders: Option<&Reminders>) -> [Prop; 6] {
     ]
 }
 
-fn sheet_class(is_away: bool) -> &'static str {
-    match is_away {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col",
-    }
-}
+const INFO: &str = "w-full h-full flex-col";
 
-fn info_class(reminders: &Reminders) -> &'static str {
+/// Which of the list and what is about one of them there is space for
+fn pages(reminders: &Reminders) -> &'static str {
     match (reminders.chosen(), reminders.is_stepping()) {
-        (Some(_), false) => {
-            "w-[300px] h-full shrink-0 flex-col border-l border-line-faint bg-raised rounded-br-concentric"
-        }
-        (Some(_), true) if reminders.is_detailed => "w-full h-full flex-col",
-        _ => "hidden",
+        (Some(_), false) => "both",
+        (Some(_), true) if reminders.is_detailed => "sidebar",
+        _ => "content",
     }
 }
 
 impl Drawn {
     pub fn update(&mut self, reminders: &Reminders, page: &mut Page) {
         self.patch("navigation-view", "nav", &navigation(Some(reminders)), page);
-        let info = info_class(reminders);
+        let pages = val("panes", pages(reminders));
+        self.patch("navigation-view", "pages", &[pages], page);
+        let info = match reminders.is_stepping() {
+            true => INFO.to_owned(),
+            false => format!("{INFO} bg-raised rounded-br-concentric"),
+        };
         self.patch("view", "info", &[val("class", info)], page);
-        let is_away = reminders.is_stepping() && info != "hidden";
-        self.patch("view", "sheet", &[val("class", sheet_class(is_away))], page);
 
         self.bar
             .update_in("toolbar", "bar-top", toolbar(reminders), page);
@@ -411,6 +414,7 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
         button("new", "sf:plus fd:list-add", "New reminder", false),
         button("flag", "sf:flag fd:emblem-important", "Flag", is_flagged),
         button("delete", "sf:trash fd:edit-delete", "Delete", false),
+        share::button("do-share", can(reminders, "share")),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),

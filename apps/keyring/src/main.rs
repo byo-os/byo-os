@@ -13,12 +13,14 @@ use std::time::{Duration, Instant};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::uri::{decode, encode};
+use byo_kit::{context, share};
 use zeroize::Zeroizing;
 
 const APP: &str = "org.byo.Passwords";
@@ -111,6 +113,9 @@ enum Asked {
     Saved,
     Unlocked,
     Copied(String),
+    /// Which one, and whether that was to redo it
+    Removed(String, bool),
+    Restored(String),
     Imported,
     Added,
     Nothing,
@@ -142,6 +147,12 @@ struct Keyring {
     code: Option<Code>,
     copied: Option<(String, Instant)>,
     form: Option<Form>,
+    /// The IDs of those that were deleted, to bring them back, and of those that came back. It ends when the file
+    /// is locked.
+    undo: Vec<String>,
+    redo: Vec<String>,
+    /// The one that someone is asked about, as it would be gone for good
+    asks_about: Option<String>,
     /// Which items the list wants
     range: (usize, usize),
     /// What the file dialog is for
@@ -154,6 +165,15 @@ struct Keyring {
     stage: Parts,
     rows: Parts,
     titles: Parts,
+}
+
+/// An address without a name and a password for it, which some people have there
+fn without_user(url: &str) -> String {
+    let (scheme, rest) = url.split_once("://").unwrap_or(("https", url));
+    let end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+    let (host, path) = rest.split_at(end);
+    let host = host.rsplit('@').next().unwrap_or(host);
+    format!("{scheme}://{host}{path}")
 }
 
 fn lines(props: &[Prop], name: &str) -> Vec<String> {
@@ -326,6 +346,9 @@ impl Keyring {
             code: None,
             copied: None,
             form: None,
+            undo: Vec::new(),
+            redo: Vec::new(),
+            asks_about: None,
             range: (0, 0),
             asks_import: false,
             asked: HashMap::new(),
@@ -427,6 +450,84 @@ impl Keyring {
         self.code = None;
         self.form = None;
         self.copied = None;
+    }
+
+    /// Another file, or none: nothing can be undone there.
+    fn forget_steps(&mut self) {
+        self.undo.clear();
+        self.redo.clear();
+        self.end_question();
+    }
+
+    fn end_question(&mut self) {
+        if self.asks_about.take().is_some() {
+            self.page(|page| page.remove("alert", "sure"));
+        }
+    }
+
+    /// Whether what is chosen was deleted already
+    fn is_removed(&self) -> bool {
+        self.filter == "removed" || self.details.as_ref().is_some_and(|d| d.is_removed)
+    }
+
+    fn remove(&mut self) -> bool {
+        let Some(id) = self.chosen.clone() else {
+            return false;
+        };
+        if self.is_removed() {
+            self.end_question();
+            let question = Alert::new("Delete this password for good?")
+                .text("It was deleted already. After this, nobody can bring it back.")
+                .danger("delete", "Delete")
+                .cancel()
+                .with("app-id", APP)
+                .parent("w");
+            self.page(|page| question.put("sure", page));
+            self.asks_about = Some(id);
+            return true;
+        }
+        self.ask("remove", &[val("id", &*id)], Asked::Removed(id, false));
+        self.choose(None);
+        true
+    }
+
+    /// Delete it again, or bring it back.
+    fn step(&mut self, is_undo: bool) -> bool {
+        let steps = if is_undo {
+            &mut self.undo
+        } else {
+            &mut self.redo
+        };
+        let Some(id) = steps.pop() else {
+            return false;
+        };
+        let props = [val("id", &*id)];
+        match is_undo {
+            true => self.ask("restore", &props, Asked::Restored(id)),
+            false => {
+                if self.chosen.as_ref() == Some(&id) {
+                    self.choose(None);
+                }
+                self.ask("remove", &props, Asked::Removed(id, true));
+            }
+        }
+        self.draw();
+        true
+    }
+
+    /// The website that what is chosen is for, if it is one. It is never a file or a program.
+    fn website(&self) -> Option<String> {
+        let details = self.details.as_ref().map(|d| &d.entry);
+        let entry = details.or_else(|| {
+            let mut all = self.entries.iter();
+            all.find(|e| Some(&e.id) == self.chosen.as_ref())
+        })?;
+        match entry.url.split_once("://") {
+            _ if entry.url.is_empty() => None,
+            Some(("http" | "https", _)) => Some(entry.url.clone()),
+            Some(_) => None,
+            None => Some(format!("https://{}", entry.url)),
+        }
     }
 
     fn choose(&mut self, id: Option<String>) {
@@ -564,12 +665,16 @@ impl Keyring {
                 self.form = None;
                 self.draw();
             }
-            "delete" => {
-                let Some(id) = self.chosen.clone() else {
+            "undo" | "redo" if self.form.is_some() => return false,
+            "undo" | "redo" => return self.step(name == "undo"),
+            "delete" => return self.remove(),
+            // Only where it is for. Nothing else of it is for others.
+            "share" => {
+                let Some(url) = self.website().map(|u| without_user(&u)) else {
                     return false;
                 };
-                self.ask("remove", &[val("id", id)], Asked::Nothing);
-                self.choose(None);
+                let what = vec![val("url", url)];
+                self.page(|page| share::ask("share", "w", what, seat, page));
             }
             "lock" => self.ask("lock", &[], Asked::Nothing),
             "unlock" => self.unlock(),
@@ -589,16 +694,8 @@ impl Keyring {
                 self.copy(&name[5..], seat);
             }
             "open" => {
-                let url = self.details.as_ref().map(|d| d.entry.url.clone());
-                let url = url.filter(|u| !u.is_empty());
-                let (Some(url), Some(opener)) = (url, self.opener.clone()) else {
+                let (Some(url), Some(opener)) = (self.website(), self.opener.clone()) else {
                     return false;
-                };
-                // Never anything else, such as a file or a program
-                let url = match url.split_once("://") {
-                    Some(("http" | "https", _)) => url,
-                    Some(_) => return false,
-                    None => format!("https://{url}"),
                 };
                 self.next += 1;
                 let seq = self.next;
@@ -643,6 +740,7 @@ impl Keyring {
     fn close(&mut self) {
         self.settings.close(&self.out);
         self.is_open = false;
+        self.forget_steps();
         self.forget();
         self.page(|page| {
             page.remove("menu", "bar");
@@ -680,6 +778,7 @@ impl Keyring {
         }
         if self.is_locked() {
             self.forget();
+            self.forget_steps();
             self.entries.clear();
             self.chosen = None;
         } else {
@@ -768,10 +867,28 @@ impl Keyring {
                     self.was_asked = false;
                     self.chosen = None;
                     self.forget();
+                    self.forget_steps();
                     self.entries.clear();
                     self.load();
                 }
                 self.unlock_once();
+            }
+            Asked::Removed(id, is_redo) => {
+                if !is_redo {
+                    self.redo.clear();
+                }
+                self.undo.retain(|i| *i != id);
+                // Without a place for the deleted ones in the file, it is gone.
+                if !has(props, "final") {
+                    self.undo.push(id);
+                }
+            }
+            Asked::Restored(id) => {
+                self.redo.push(id.clone());
+                if self.form.is_none() {
+                    self.choose(Some(id));
+                }
+                self.load();
             }
             Asked::Imported => {
                 let count = number(props, "count").unwrap_or(0.0);
@@ -862,6 +979,7 @@ impl Keyring {
                 self.page(|page| page.focus(place, seat));
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
@@ -882,6 +1000,7 @@ impl Keyring {
             }
             ("vaults", "change") => {
                 value.clone_into(&mut self.vault);
+                self.forget_steps();
                 self.filter = "all".to_owned();
                 self.was_asked = false;
                 self.entries.clear();
@@ -906,8 +1025,35 @@ impl Keyring {
                 self.choose(id);
             }
             ("list", "open") => self.edit(),
+            ("list-box", "pointerdown") => {
+                let has_one = self.chosen.is_some() && self.form.is_none();
+                if !has_one || !context::is_wanted(props, "item-") {
+                    return false;
+                }
+                let has_website = self.website().is_some();
+                let items = [
+                    ("copy-username", "Copy name", true),
+                    ("copy-password", "Copy password", true),
+                    ("-", "", true),
+                    ("open", "Open website", has_website && self.opener.is_some()),
+                    ("share", draw::SHARE, has_website),
+                    ("-", "", true),
+                    ("delete", "Delete", true),
+                ];
+                self.page(|page| context::open("popup", props, &items, page));
+            }
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
+            ("sure", "press") => {
+                let id = self.asks_about.clone();
+                self.end_question();
+                if let Some(id) = id.filter(|_| Answer::of(props).button == "delete") {
+                    self.ask("remove", &[val("id", &*id)], Asked::Removed(id, false));
+                    self.choose(None);
+                }
+            }
             _ => match (id.split_once('-'), kind) {
-                (Some(("do" | "menu", name)), "press" | "activate") => {
+                (Some(("do" | "menu" | "pop", name)), "press" | "activate") => {
                     return self.act(name, seat);
                 }
                 (Some(("show", field)), "press") => self.reveal(field),
@@ -955,10 +1101,12 @@ impl Keyring {
         let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
         let found =
             items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
-            return self.act(name, seat);
-        }
         let is_in_field = get(props, "target").is_some_and(|t| t != "body" && t != "list");
+        if let Some((name, ..)) = found {
+            // They are about the text there.
+            let is_text = is_in_field && ["undo", "redo"].contains(name);
+            return !is_text && self.act(name, seat);
+        }
         match get(props, "key").unwrap_or_default() {
             "Escape" if self.form.is_some() => return self.act("cancel", seat),
             "Escape" if self.is_narrow() && self.chosen.is_some() => self.choose(None),

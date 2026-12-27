@@ -22,7 +22,7 @@ pub fn start(
     let mut end = Some(end);
     Job::start(command.args(["-c", SCRIPT]), move |what| match what {
         What::At(done, total) => tell(Progress { done, total }),
-        What::Does(_) => {}
+        What::Does(_) | What::Percent(_) => {}
         What::Ended(result) => {
             if let Some(end) = end.take() {
                 end(result);
