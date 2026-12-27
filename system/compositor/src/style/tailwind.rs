@@ -498,6 +498,10 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         super::images::replace_background(props, name);
         return;
     }
+    if class == "bg-none" {
+        // Also the image of a skin, such as for a state without one
+        props.skin_image = None;
+    }
     // ── Exact matches ─────────────────────────────────────────────────
     match class {
         // Display

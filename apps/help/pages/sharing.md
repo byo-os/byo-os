@@ -13,4 +13,4 @@ Drag files, pictures or selected text to another window. To open a folder while 
 
 ## Share
 
-Choose Share… in the File menu, or click the Share button in the toolbar. You can send the item by email, open it in another app, copy it or save it. Nothing is sent before you choose who gets it.
+Choose Share… in the File menu, or press the Share button in the toolbar. You can send the item by email, open it in another app, copy it or save it. Nothing is sent before you choose who gets it.

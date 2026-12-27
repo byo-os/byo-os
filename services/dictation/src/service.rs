@@ -775,7 +775,7 @@ impl Service {
         let is_on = session.listener.is_some();
         let text = match (session.is_ending, &session.target, is_on) {
             (true, ..) => "Writing…",
-            (_, None, _) => "Click a text field",
+            (_, None, _) => "Select a text field",
             (_, Some(_), false) => "Starting…",
             (_, Some(_), true) if !session.pending.is_empty() => "Writing…",
             _ => "Listening",
@@ -889,7 +889,7 @@ mod tests {
         let mut t = Test::new();
         let out = t.send("!activate 0 start seat=c:s");
         assert!(out.contains("+ime voice seat=c:s"), "{out}");
-        assert!(out.contains("Click a text field"), "{out}");
+        assert!(out.contains("Select a text field"), "{out}");
         // The microphone is off until there is a field.
         assert!(t.did().is_empty());
         t.send("!focus 0 voice target=app:f seat=c:s");

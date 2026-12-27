@@ -9,7 +9,7 @@ Select a disk when you open Disk Usage, or press ⌘O to choose a folder. The la
 
 ## Look closer
 
-- Click a rectangle to select the file in the list.
+- Press a rectangle to select the file in the list.
 - Press Space to preview the file.
 - Press ⌘+ to zoom into a folder on the map, and ⌘- to zoom out.
 

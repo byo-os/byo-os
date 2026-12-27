@@ -9,14 +9,14 @@ Take pictures and videos of the screen.
 |---|---|
 | ⇧⌘3 | The entire screen |
 | ⇧⌘4 | The portion that you select by dragging |
-| ⇧⌘4, then Space | The window that you click |
+| ⇧⌘4, then Space | The window that you select |
 | ⇧⌘5 | Whatever you choose in the bar, also videos |
 
 To copy the picture instead of saving it, hold ⌃ as well.
 
 ## Edit or share it
 
-A thumbnail appears in the corner for a few seconds. Click it to open the picture, or drag it to where you need it. You don’t have to do anything to save the picture.
+A thumbnail appears in the corner for a few seconds. Press it to open the picture, or drag it to where you need it. You don’t have to do anything to save the picture.
 
 ## Record a video
 

@@ -13,13 +13,13 @@ Press ⌘N to start another report.
 
 ## Report a crash
 
-When an app quits unexpectedly, click *Report…* in the notification. The report contains the last messages of the app. Click *Reopen* to open the app again.
+When an app quits unexpectedly, choose *Report…* in the notification. The report contains the last messages of the app. Choose *Reopen* to open the app again.
 
 For apps that aren’t part of BYO/OS, the notification has *Show Details* instead. Report those problems to the developer of the app.
 
 ## Send a report
 
-1. Click *Report on GitHub*, and then *Open*. A page with your report opens in the browser. GitHub gets the title, description and details when the page opens.
+1. Choose *Report on GitHub*, and then *Open*. A page with your report opens in the browser. GitHub gets the title, description and details when the page opens.
 2. Submit the report on that page. This requires a GitHub account, and makes the report public.
 
 If the report is too long for GitHub, shorten it, or save it to a file.
@@ -28,7 +28,7 @@ If the report is too long for GitHub, shorten it, or save it to a file.
 
 Press ⌘S. This works without a GitHub account.
 
-To include a screenshot, click *Add…* next to Screenshot first. Reports on GitHub don’t include the screenshot. For how to take one, see [Screenshot](help:screenshot).
+To include a screenshot, choose *Add…* next to Screenshot first. Reports on GitHub don’t include the screenshot. For how to take one, see [Screenshot](help:screenshot).
 
 ## Check for private information
 

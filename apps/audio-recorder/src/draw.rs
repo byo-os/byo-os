@@ -393,8 +393,8 @@ fn empty(app: &App) -> Vec<Part> {
         true => (
             "No Recordings",
             match device::is_phone() {
-                true => "Tap the red button to start. Your recording is saved as you go.",
-                false => "Click Record to start. Your recording is saved as you go.",
+                true => "Press the red button to start. Your recording is saved as you go.",
+                false => "Choose Record to start. Your recording is saved as you go.",
             },
         ),
         false => ("No Recording Selected", ""),

@@ -5,12 +5,12 @@ See your photos and videos by date, place and album, and edit them. The original
 
 ## Add photos
 
-Photos shows what is in your Pictures folder. To add another folder, choose *File › Add Folder…*. To remove a folder from Photos, press ⌘, and click the button next to its name. The folder itself stays.
+Photos shows what is in your Pictures folder. To add another folder, choose *File › Add Folder…*. To remove a folder from Photos, hold ⌘ and press the button next to its name. The folder itself stays.
 
 ## Import from a camera or card
 
 1. Connect the camera or memory card. It appears under Devices in the sidebar.
-2. Select it, and click the button that imports all new items, or select some photos and click *Import Selected*.
+2. Select it, and press the button that imports all new items, or select some photos and choose *Import Selected*.
 
 If no camera or card is connected, press ⇧⌘I to import from a folder. Items are copied to the first folder in the settings of Photos, and nothing is deleted from the camera. Phones only appear if they connect as a disk.
 
@@ -25,7 +25,7 @@ If no camera or card is connected, press ⇧⌘I to import from a folder. Items 
 | ⌘I | Show the camera, lens and location |
 | ⇧⌘P | Play a slideshow |
 
-On a phone, tap a photo to open it, and swipe to the next one. Tap it to hide the buttons, and pull it down to close it.
+On a phone, press a photo to open it, and swipe to the next one. Press it to hide the buttons, and pull it down to close it.
 
 In a slideshow, press Space to pause, and Escape to stop.
 
@@ -39,7 +39,7 @@ In a slideshow, press Space to pause, and Escape to stop.
 
 1. Select a photo, and press ⌘E.
 2. Choose *Adjust* for light and color, *Filters*, or *Crop* to crop, straighten, rotate or flip the photo.
-3. Click *Done*.
+3. Choose *Done*.
 
 To rotate a photo without opening it, press ⌘R. To get the original back, even much later, choose *Photo › Revert to Original*. Videos and GIFs can’t be edited.
 

@@ -5,7 +5,7 @@ Set the volume of each app, and choose which speakers, headphones or microphone 
 
 ## Change the volume of an app
 
-Drag the slider next to the app, or click *Mute*. Apps appear in the list while they play audio. If an app plays several things at once, click the arrow next to it to change each one.
+Drag the slider next to the app, or choose *Mute*. Apps appear in the list while they play audio. If an app plays several things at once, press the arrow next to it to change each one.
 
 ## Play an app on another device
 
@@ -30,7 +30,7 @@ The switchboard shows what plays sound on the left, and where it goes on the rig
 
 1. Press ⌘2.
 2. Drag from the socket of an app to the socket of a device or another app.
-3. To disconnect a cable, click it, and press ⌫.
+3. To disconnect a cable, select it, and press ⌫.
 
 To connect the left and right channels separately, press ⇧⌘E. To record what the speakers play, start recording in an app first. The speakers then also appear on the left.
 

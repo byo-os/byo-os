@@ -689,14 +689,14 @@ fn draw(app: &App, key: &Key, index: usize, piece: &Piece) -> Part {
                 drawing.rich(rich, BODY, page);
             }
             Kind::Fixed(rich) => {
-                let class = "w-full flex-row rounded-lg bg-control/50 px-3 py-2";
+                let class = "w-full flex-row rounded-card bg-control/50 px-3 py-2";
                 page.view(&format!("{id}-in"), class, |page| {
                     drawing.rich(rich, "text-xs font-mono text-fg", page);
                 });
             }
             Kind::Table(rows) => {
                 let class =
-                    "w-full flex-col rounded-lg border border-line-faint bg-raised overflow-clip";
+                    "w-full flex-col rounded-card border border-line-faint bg-raised overflow-clip";
                 page.view(&format!("{id}-in"), class, |page| {
                     for (i, row) in rows.iter().take(ROWS).enumerate() {
                         let class = match i {

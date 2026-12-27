@@ -1694,7 +1694,7 @@ impl Browser {
         if !tab.takes_text() {
             return self.wonder(
                 t,
-                Ask::Note("Click the user name or password field first".into()),
+                Ask::Note("Select the user name or password field first".into()),
             );
         }
         // It takes the place of what was there. The password goes into the next field, if that is for one.

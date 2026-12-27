@@ -215,7 +215,7 @@ mod tests {
         for is_dark in [false, true] {
             let look = Look {
                 is_dark,
-                is_gray: false,
+                ..Look::default()
             };
             let mut seen = Vec::new();
             for name in &all {

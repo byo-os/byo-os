@@ -81,7 +81,7 @@ pub fn draw_keyboard(settings: &Settings, page: &mut Page) {
     card_with_note("screen-keys", "On-screen keyboard", note, page, |page| {
         let shows = settings.get("keyboard-show");
         let note = match shows {
-            AUTO => "On phones, and elsewhere when you tap a text field",
+            AUTO => "On phones, and elsewhere when you select a text field",
             _ => "",
         };
         row("screen-keys-show-r", "Show", note, page, |page| {
@@ -125,7 +125,7 @@ pub fn draw_keyboard(settings: &Settings, page: &mut Page) {
             (
                 "full-stops",
                 "Period shortcut",
-                "Tap the space bar twice to insert a period",
+                "Press the space bar twice to insert a period",
             ),
             ("previews", "Character previews", ""),
         ] {

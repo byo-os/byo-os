@@ -22,7 +22,7 @@ In a narrow window or on a phone, the month has dots for events, and those of th
 
 ## Several calendars
 
-Press ⇧⌘N to add a calendar, such as one for work. Click a calendar in the sidebar to hide or show its events.
+Press ⇧⌘N to add a calendar, such as one for work. Press a calendar in the sidebar to hide or show its events.
 
 ## Import events
 

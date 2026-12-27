@@ -23,7 +23,7 @@ Press ⇧⌘A to show the tools for drawing, highlighting, text, arrows and shap
 
 1. Choose *Tools › New Signature…*, and draw your signature.
 2. Choose Signature in the markup tools.
-3. Click where the signature belongs.
+3. Press where the signature belongs.
 
 ## Crop a picture
 

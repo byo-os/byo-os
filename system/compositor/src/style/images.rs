@@ -239,5 +239,11 @@ mod tests {
         assert_eq!(props.tw_gradient, gradient::Classes::default());
         // What is in it stays where it is.
         assert!(props.padding.is_some() && props.border_width.is_some());
+
+        // A state without an image can have none.
+        super::super::tailwind::apply_classes(&mut props, "border-red-500");
+        assert!(props.skin_image.is_some());
+        super::super::tailwind::apply_classes(&mut props, "bg-none bg-red-500");
+        assert!(props.skin_image.is_none() && props.background_color.is_some());
     }
 }

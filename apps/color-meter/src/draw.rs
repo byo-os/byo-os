@@ -121,7 +121,10 @@ fn now(app: &Meter, magnified: Option<&Image>) -> Part {
         page.view(id, "w-full flex-row gap-3 p-3 shrink-0", |page| {
             let side = (SIZE * ENLARGED).to_string();
             let mut props = vec![
-                val("class", "shrink-0 rounded-lg border border-line bg-control"),
+                val(
+                    "class",
+                    "shrink-0 rounded-card border border-line bg-control",
+                ),
                 val("width", &*side),
                 val("height", side),
                 val("label", "Area around the pointer"),
@@ -132,7 +135,7 @@ fn now(app: &Meter, magnified: Option<&Image>) -> Part {
             page.view("about", class, |page| {
                 let mut props = vec![val(
                     "class",
-                    "w-full flex-1 min-h-0 rounded-lg border border-line",
+                    "w-full flex-1 min-h-0 rounded-card border border-line",
                 )];
                 props.extend(app.color.map(|c| val("background-color", notation::hex(c))));
                 page.put("view", "color", &props);
@@ -200,7 +203,7 @@ fn held(app: &Meter) -> Part {
                 if app.held.is_empty() {
                     let class = "text-sm text-fg-muted text-center w-full p-4";
                     let text = match device::is_phone() {
-                        true => "Tap Hold to keep a color",
+                        true => "Choose Hold to keep a color",
                         false => "Press Space to hold a color",
                     };
                     page.text("held-none", text, class);
@@ -266,7 +269,7 @@ fn contrasts(app: &Meter) -> Part {
                 let props = [
                     val(
                         "class",
-                        "w-20 h-8 shrink-0 items-center justify-center rounded-lg border border-line-faint",
+                        "w-20 h-8 shrink-0 items-center justify-center rounded-card border border-line-faint",
                     ),
                     val("background-color", notation::hex(below.color)),
                 ];

@@ -145,7 +145,7 @@ pub fn draw(settings: &Settings, web: &Wallpapers, page: &mut Page) {
                 page,
             );
         });
-        let note = "Click a stack to expand it";
+        let note = "Press a stack to expand it";
         row(
             "files-stacks-r",
             "Group into stacks by",

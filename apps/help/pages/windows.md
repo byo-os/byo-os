@@ -37,7 +37,7 @@ Arrange windows next to each other, and spread them over several spaces.
 
 A space is a desktop with its own windows. Press ⌃← or ⌃→ to go to the previous or next one. To move the active window along, press ⌃⌥⌘← or ⌃⌥⌘→.
 
-With several displays, each one has its own spaces. To have all of them switch together, choose “Shared” next to “Spaces” in [Display](byo-settings:display). To see which display is which, click Identify there.
+With several displays, each one has its own spaces. To have all of them switch together, choose “Shared” next to “Spaces” in [Display](byo-settings:display). To see which display is which, choose Identify there.
 
 ## Hold something on the shelf
 

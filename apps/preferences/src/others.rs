@@ -43,7 +43,7 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
             (
                 "thumbnail",
                 "Show floating thumbnail",
-                "Appears in the corner for a few seconds. Click it to open it, or drag it somewhere.",
+                "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere.",
             ),
             ("shadow", "Include window shadows", ""),
         ];

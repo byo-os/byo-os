@@ -5,7 +5,7 @@ Record from a microphone, and trim, export and share recordings.
 
 ## Record
 
-Press ⌘N to start. Click the button again to stop. The microphone and the quality are in the settings (⌘,).
+Press ⌘N to start. Press the button again to stop. The microphone and the quality are in the settings (⌘,).
 
 ## Trim a recording
 

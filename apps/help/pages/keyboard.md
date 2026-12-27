@@ -64,19 +64,19 @@ Add languages in [Keyboard](byo-settings:keys). To switch between them while you
 
 ## Use the on-screen keyboard
 
-On a phone, a keyboard appears when you tap a text field. On a computer with a touchscreen, it does as well, unless you click the
+On a phone, a keyboard appears when you select a text field. On a computer with a touchscreen, it does as well, unless you press the
 field with a mouse. It disappears when you use a real keyboard.
 
 | To | Do this |
 |---|---|
 | Type é, ß and similar letters | Hold the letter, slide to another one, and lift your finger |
-| Type one capital letter | Tap Shift, or slide from Shift to the letter |
-| Type only capital letters | Tap Shift twice |
+| Type one capital letter | Press Shift, or slide from Shift to the letter |
+| Type only capital letters | Press Shift twice |
 | Type one number or symbol | Slide from 123 to it |
-| Insert a full stop and a space | Tap the space bar twice |
+| Insert a full stop and a space | Press the space bar twice |
 | Move the cursor | Hold the space bar, and slide |
-| Insert an emoji | Tap the smiley at the bottom |
-| Switch to another language | Tap the globe, or hold it to see all of them |
-| Hide the keyboard | Tap the button at the bottom right |
+| Insert an emoji | Press the smiley at the bottom |
+| Switch to another language | Press the globe, or hold it to see all of them |
+| Hide the keyboard | Press the button at the bottom right |
 
 To change its layout, its size or when it appears, open [Keyboard](byo-settings:keys) in Settings.

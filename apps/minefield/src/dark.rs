@@ -12,39 +12,82 @@ const WELL: f32 = 0.24;
 
 /// The picture for a name such as `tile-3` or `face-oh`, or nothing if a part of it isn't there
 pub fn draw(files: &Files, name: &str, height: u32) -> Option<Picture> {
-    let below = |name: &str, most: f32| {
+    let below = |name: &str| {
         let mut picture = files.read(name, height)?;
-        dim(&mut picture, most, |_, _| 0.0);
+        let most = match name {
+            "panel" => PANEL,
+            "well" => WELL,
+            "tile-open" => OPEN,
+            _ => CLOSED,
+        };
+        match name.starts_with("face") {
+            true => dim(&mut picture, most, is_of_face),
+            false => dim(&mut picture, most, |_, _| 0.0),
+        }
         Some(picture)
     };
-    let (kind, rest) = name.split_once('-').unwrap_or((name, ""));
-    let (below, parts) = match (kind, rest) {
-        ("panel", _) => return below("panel", PANEL),
-        ("well", _) => return below("well", WELL),
-        ("face", _) => {
-            let mut picture = files.read(name, height)?;
-            dim(&mut picture, CLOSED, is_of_face);
-            return Some(picture);
+    compose(files, name, height, below, lift)
+}
+
+/// The same in a light window whose theme has a color for its controls, such as gray
+pub fn tinted(files: &Files, name: &str, height: u32, tint: [u8; 3]) -> Option<Picture> {
+    let below = |name: &str| {
+        let mut picture = files.read(name, height)?;
+        match name.starts_with("face") {
+            true => dye(&mut picture, tint, is_of_face),
+            false => dye(&mut picture, tint, |_, _| 0.0),
         }
-        ("tile", "") => return below("tile", CLOSED),
-        ("tile", "open") => return below("tile-open", OPEN),
-        ("tile", "flag" | "question") => (below("tile", CLOSED), vec![rest.to_owned()]),
-        ("tile", "question-open") => (below("tile-open", OPEN), vec!["question".to_owned()]),
-        ("tile", "mine") => (below("tile-open", OPEN), vec!["mine".to_owned()]),
-        ("tile", "mine-wrong") => (
-            below("tile-open", OPEN),
-            vec!["mine".to_owned(), "cross".to_owned()],
-        ),
-        ("tile", number) if number.parse::<u8>().is_ok() => {
-            (below("tile-open", OPEN), vec![format!("number-{number}")])
+        Some(picture)
+    };
+    compose(files, name, height, below, |_| ())
+}
+
+/// The color of the controls of a theme, if cells can have it. Those that are nearly white couldn't be told from
+/// their light edges.
+pub fn tint(color: &str) -> Option<[u8; 3]> {
+    let digits = color.strip_prefix('#').filter(|d| d.len() == 6)?;
+    let all = u32::from_str_radix(digits, 16).ok()?;
+    let [_, tint @ ..] = all.to_be_bytes();
+    (light(&tint) < 0.95).then_some(tint)
+}
+
+/// What `below` makes of the picture that everything is on, with what is on it
+fn compose(
+    files: &Files,
+    name: &str,
+    height: u32,
+    below: impl Fn(&str) -> Option<Picture>,
+    change: fn(&mut [u8]),
+) -> Option<Picture> {
+    let (kind, rest) = name.split_once('-').unwrap_or((name, ""));
+    let number;
+    let (ground, parts): (_, &[&str]) = match (kind, rest) {
+        ("panel" | "well" | "face", _) | ("tile", "" | "open") => (name, &[]),
+        ("tile", "flag") => ("tile", &["flag"]),
+        ("tile", "question") => ("tile", &["question"]),
+        ("tile", "question-open") => ("tile-open", &["question"]),
+        ("tile", "mine") => ("tile-open", &["mine"]),
+        ("tile", "mine-wrong") => ("tile-open", &["mine", "cross"]),
+        ("tile", digit) if digit.parse::<u8>().is_ok() => {
+            number = [&*format!("number-{digit}")].map(str::to_owned);
+            return put_all(files, height, below("tile-open")?, &number, change);
         }
         // The one that was hit is red, and the counters are dark already.
         _ => return files.read(name, height),
     };
-    let mut all = below?;
+    put_all(files, height, below(ground)?, parts, change)
+}
+
+fn put_all(
+    files: &Files,
+    height: u32,
+    mut all: Picture,
+    parts: &[impl AsRef<str>],
+    change: fn(&mut [u8]),
+) -> Option<Picture> {
     for part in parts {
-        let mut part = files.read(&part, height)?;
-        part.rgba.chunks_exact_mut(4).for_each(lift);
+        let mut part = files.read(part.as_ref(), height)?;
+        part.rgba.chunks_exact_mut(4).for_each(change);
         put_on(&mut all, &part)?;
     }
     Some(all)
@@ -76,6 +119,33 @@ fn dim(picture: &mut Picture, most: f32, keeps: impl Fn((f32, f32), &[u8]) -> f3
         for (color, tint) in pixel.iter_mut().zip(TINT) {
             let mixed = f32::from(*color) * kept + new * tint * 255.0 * (1.0 - kept);
             *color = mixed.round() as u8;
+        }
+    }
+}
+
+/// Give it another color, with its edges and shadows as they are. `keeps` is as in [`dim`].
+fn dye(picture: &mut Picture, tint: [u8; 3], keeps: impl Fn((f32, f32), &[u8]) -> f32) {
+    let (width, height) = (picture.width.max(1), picture.height.max(1));
+    // In a corner of what is flat, as a face is in the middle
+    let flat = ((height * 3 / 16) * width + width * 3 / 16) as usize * 4;
+    let Some(usual) = picture.rgba.get(flat..flat + 4).map(light) else {
+        return;
+    };
+    let usual = usual.clamp(0.1, 0.99);
+    for (i, pixel) in picture.rgba.chunks_exact_mut(4).enumerate() {
+        let (x, y) = (i as u32 % width, i as u32 / width);
+        let place = (
+            (x as f32 + 0.5) / width as f32,
+            (y as f32 + 0.5) / height as f32,
+        );
+        let kept = keeps(place, pixel).clamp(0.0, 1.0);
+        let light = light(pixel);
+        for (color, tint) in pixel.iter_mut().zip(tint.map(f32::from)) {
+            let new = match light > usual {
+                true => tint + (255.0 - tint) * (light - usual) / (1.0 - usual),
+                false => tint * light / usual,
+            };
+            *color = (f32::from(*color) * kept + new * (1.0 - kept)).round() as u8;
         }
     }
 }
@@ -154,6 +224,14 @@ mod tests {
         assert!(at("face-oh", 8, 8) > 0.9 && at("face-oh", 0, 0) < 0.55);
         assert!(at("led-1", 8, 8) > 0.9, "it stays as it is");
         assert!(draw(&files, "tile-1", 16).is_none());
+
+        // The gray of a theme instead of a bit of blue
+        let gray = tint("#c0c0c0").unwrap();
+        let cell = tinted(&files, "tile", 16, gray).unwrap();
+        assert_eq!(cell.rgba[..4], [192, 192, 192, 255]);
+        let seven = tinted(&files, "tile-7", 16, gray).unwrap();
+        assert_eq!(seven.rgba[..3], [30, 30, 40], "as it is");
+        assert!(tint("#ffffff").is_none() && tint("red").is_none());
         std::fs::remove_dir_all(folder).unwrap();
     }
 }

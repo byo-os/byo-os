@@ -77,10 +77,15 @@ impl Files {
 pub struct Look {
     pub is_dark: bool,
     pub is_gray: bool,
+    /// The color of controls in the theme, if it has one of its own
+    pub tint: Option<[u8; 3]>,
 }
 
 /// Reads a picture as it should be in the dark, by its name and height.
 pub type Dark = fn(&Files, &str, u32) -> Option<Picture>;
+
+/// The same for one that is light, but has a color that the picture should have
+pub type Tinted = fn(&Files, &str, u32, [u8; 3]) -> Option<Picture>;
 
 /// Pictures that are uploaded once someone needs them
 pub struct Pieces {
@@ -89,6 +94,7 @@ pub struct Pieces {
     draw: fn(&str, Look) -> Option<String>,
     /// See [`Pieces::with_dark`]
     dark: Option<Dark>,
+    tinted: Option<Tinted>,
     look: Look,
     images: HashMap<(String, u32), Image>,
     /// These are still shown until the next page is sent.
@@ -101,6 +107,7 @@ impl Pieces {
             files,
             draw,
             dark: None,
+            tinted: None,
             look: Look::default(),
             images: HashMap::new(),
             old: Vec::new(),
@@ -110,6 +117,12 @@ impl Pieces {
     /// The files are for light windows only, so this gets them for dark ones.
     pub fn with_dark(mut self, dark: Dark) -> Self {
         self.dark = Some(dark);
+        self
+    }
+
+    /// What the files look like if a theme has a color for controls
+    pub fn with_tint(mut self, tinted: Tinted) -> Self {
+        self.tinted = Some(tinted);
         self
     }
 
@@ -132,9 +145,10 @@ impl Pieces {
     /// How high it is in pixels is its longest side.
     pub fn picture(&self, name: &str, height: u32) -> Option<Picture> {
         let own = || icons::decode((self.draw)(name, self.look)?.as_bytes(), height);
-        let read = match self.dark.filter(|_| self.look.is_dark) {
-            Some(dark) => dark(&self.files, name, height),
-            None => self.files.read(name, height),
+        let read = match (self.look.is_dark, self.dark, self.tinted, self.look.tint) {
+            (true, Some(dark), ..) => dark(&self.files, name, height),
+            (false, _, Some(tinted), Some(tint)) => tinted(&self.files, name, height, tint),
+            _ => self.files.read(name, height),
         };
         let mut picture = read.or_else(own)?;
         if self.look.is_gray {

@@ -527,14 +527,14 @@ fn best(app: &App, page: &mut Page) {
 const HELP: [&str; 6] = [
     "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The \
      first cell is always safe.",
-    "Click a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a \
+    "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a \
      question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click.",
     "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or \
      double-click it to uncover all other cells around it. If a flag is \
      wrong, you lose.",
-    "On a touchscreen, tap a cell to uncover it, tap a number to uncover the cells around it, and hold a cell to flag it.",
+    "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it.",
     "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. \
-     Click the face to start a new game.",
+     Press the face to start a new game.",
     "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to \
      flag a cell, and F2 to start a new game.",
 ];

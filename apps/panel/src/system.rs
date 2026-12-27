@@ -302,7 +302,7 @@ impl<W: std::io::Write> Panel<W> {
             "+app-window force unlisted title=\"Force Quit\" width=380 height=400 min-width=300 min-height=260 {{
                 +view force-body {BODY} {{
                     +text force-m class=\"text-sm text-fg-muted\"
-                        content=\"If an app isn’t responding, select it and click Force Quit.\"
+                        content=\"If an app isn’t responding, select it and choose Force Quit.\"
                     +scroll-view force-scroll class=\"flex-1 min-h-0 rounded-xl border border-line bg-field inside-fg-on-field\" events=none {{
                         +view force-list class=\"w-full min-h-full self-start shrink-0 flex flex-col p-1\"
                     }}

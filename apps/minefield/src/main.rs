@@ -93,6 +93,8 @@ struct App {
     stored: String,
     has_questions: bool,
     has_color: bool,
+    /// Of the controls of the theme, if cells should have it
+    tint: Option<[u8; 3]>,
 
     /// Of what is around the field
     space: (f64, f64),
@@ -142,10 +144,12 @@ impl App {
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Minefield", &settings::CARDS);
         settings.start(&out);
-        let mut pieces = Pieces::new(files, art::draw).with_dark(dark::draw);
+        let mut pieces = Pieces::new(files, art::draw)
+            .with_dark(dark::draw)
+            .with_tint(dark::tinted);
         pieces.set_look(Look {
             is_dark: true,
-            is_gray: false,
+            ..Look::default()
         });
         let (width, height) = draw::window_size(size, layout::CELL, draw::BAR);
         let mut app = Self {
@@ -160,6 +164,7 @@ impl App {
             stored,
             has_questions: true,
             has_color: true,
+            tint: None,
             space: (width, height - draw::BAR - draw::HEAD),
             bar: draw::BAR,
             // Until the window says how it is
@@ -409,6 +414,7 @@ impl App {
         self.pieces.set_look(Look {
             is_dark,
             is_gray: !self.has_color,
+            tint: self.tint,
         });
     }
 
@@ -676,8 +682,14 @@ impl App {
                     self.fit(cell);
                     self.draw();
                 }
-                if let Some(scheme) = get(&props, "color-scheme") {
-                    self.set_look(scheme != "light");
+                let has_tint = is_new || props.iter().any(|p| p.key() == "control");
+                let scheme = get(&props, "color-scheme");
+                if has_tint {
+                    self.tint = get(&props, "control").and_then(dark::tint);
+                }
+                if has_tint || scheme.is_some() {
+                    let is_dark = scheme.map_or(self.pieces.look().is_dark, |s| s != "light");
+                    self.set_look(is_dark);
                     self.draw();
                 }
             }

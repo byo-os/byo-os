@@ -21,7 +21,7 @@ Choose *Shell › Secure Keyboard Entry* to prevent other apps from reading what
 
 ## On a phone
 
-The row above the keyboard has the keys that it doesn’t have, such as esc and the arrows. Tap ctrl, and then another key: ctrl and C stop the running command. Hold a finger on the text for a menu with *Copy* and *Paste*.
+The row above the keyboard has the keys that it doesn’t have, such as esc and the arrows. Press ctrl, and then another key: ctrl and C stop the running command. Hold a finger on the text for a menu with *Copy* and *Paste*.
 
 ## Change the font and colors
 

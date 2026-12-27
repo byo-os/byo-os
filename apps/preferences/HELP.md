@@ -5,7 +5,7 @@ Change how the computer looks and works.
 
 ## Find a setting
 
-Click the search field or press ⌘F, and type what you want to change, such as “wallpaper” or “monitor”.
+Press ⌘F, or select the search field, and type what you want to change, such as “wallpaper” or “monitor”.
 
 ## Pages that you may need first
 
@@ -26,4 +26,4 @@ Press ⌘, in the app, or open [Apps](byo-settings:programs).
 
 ## Advanced settings
 
-Config Editor shows every setting, including those that aren’t on any page. To open it, click its button in [About](byo-settings:about).
+Config Editor shows every setting, including those that aren’t on any page. To open it, press its button in [About](byo-settings:about).

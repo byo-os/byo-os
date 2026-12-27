@@ -7,7 +7,7 @@ Move all cards to the four foundations at the upper right, each suit in order fr
 
 - In the columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order.
 - Only a king can go to an empty column.
-- Click the stock to draw cards.
+- Press the stock to draw cards.
 - Double-click a card to move it to its foundation. Right-click anywhere to move all cards that fit.
 
 | Keys | Action |

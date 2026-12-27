@@ -16,14 +16,14 @@ On a phone, the tools are below the image. Draw with one finger, and move or zoo
 | Escape | Cancel the current shape |
 
 - **Curve:** Drag a line, then drag up to two times to bend it.
-- **Polygon:** Drag the first side, and click where the other corners belong. To finish, click twice.
+- **Polygon:** Drag the first side, and press where the other corners belong. To finish, press twice.
 - **Eraser:** Leaves Color 2. With the right button, it only changes Color 1.
 
 ## Move or copy a part
 
 1. Choose one of the selection tools, and drag around the part.
 2. Drag it to another place. To move a copy, hold ⌥.
-3. Click somewhere else when you’re done.
+3. Press somewhere else when you’re done.
 
 Drag the handles to change its size. To leave out Color 2, choose *Transparent* below the tools.
 
@@ -31,7 +31,7 @@ Drag the handles to change its size. To leave out Color 2, choose *Transparent* 
 
 1. Choose the text tool, and drag a box.
 2. Type. *Font…* below the tools changes the font.
-3. Click outside of the box. After that, the text is part of the image.
+3. Press outside of the box. After that, the text is part of the image.
 
 ## Change the size
 

@@ -190,7 +190,7 @@ impl App {
         // It is dark until someone says otherwise.
         pieces.set_look(Look {
             is_dark: true,
-            is_gray: false,
+            ..Look::default()
         });
         let mut app = Self {
             out,

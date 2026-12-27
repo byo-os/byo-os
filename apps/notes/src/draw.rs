@@ -559,10 +559,7 @@ fn head(notes: &Notes) -> Vec<Part> {
         all.extend(can_empty(notes).then(|| small("empty", "Delete All")));
         return all;
     }
-    let name = match title_of_place(notes) {
-        "All Notes" => "All notes",
-        name => name,
-    };
+    let name = title_of_place(notes);
     all.push(Part::new("text", "head-name", |id, page| {
         let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
         page.text(id, name, class);

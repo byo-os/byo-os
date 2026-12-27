@@ -176,9 +176,10 @@ const MOST_ACCENTS: usize = 24;
 /// Nor more combinations of colors
 const MOST_COLORS: usize = 64;
 
-/// Those of a palette that are in the `appearance` object, too, as daemons calculate with them
-const TOLD: [&str; 10] = [
+/// Those of a palette that are in the `appearance` object, too, as others calculate with them
+const TOLD: [&str; 11] = [
     "backdrop",
+    "control",
     "dialog-padding",
     "buttons-padding",
     "list-padding",

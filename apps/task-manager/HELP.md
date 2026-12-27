@@ -11,7 +11,7 @@ See which apps and processes are running, and quit those that aren’t respondin
 
 ## Find out why the computer is slow
 
-- Press ⌘2, and click the column CPU or Memory to sort the processes.
+- Press ⌘2, and select the column CPU or Memory to sort the processes.
 - Press ⌘3 for graphs of the processor, memory, disks and network.
 - Press ⌘4 for the apps that use the most energy.
 

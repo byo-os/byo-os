@@ -581,7 +581,7 @@ const HELP: [&str; 6] = [
     "Move all cards to the four foundations at the upper right, each suit in order from ace to king.",
     "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can \
      move several cards together if they’re in order. Only a king can go to an empty column.",
-    "Click the stock to draw cards. Double-click a card to move it to its foundation, or right-click \
+    "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click \
      anywhere to move all cards that fit.",
     "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a \
      column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. \

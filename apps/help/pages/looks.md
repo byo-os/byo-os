@@ -11,18 +11,18 @@ Open [Appearance](byo-settings:looks) in Settings, and choose Light or Dark. App
 
 A theme changes how windows, buttons and menus look. To choose one:
 
-1. Open [Appearance](byo-settings:looks) in Settings, and click Change… next to “Theme”.
-2. Click a picture, or use the arrow keys. Everything changes at once.
-3. Click Done.
+1. Open [Appearance](byo-settings:looks) in Settings, and choose Change… next to “Theme”.
+2. Choose a picture, or use the arrow keys. Everything changes at once.
+3. Choose Done.
 
-Most themes have several color schemes. Choose one in the menu next to “Color scheme”, or click Customize… to make your own. The accent color marks what is selected.
+Most themes have several color schemes. Choose one in the menu next to “Color scheme”, or choose Customize… to make your own. The accent color marks what is selected.
 
 To change how windows open, close and are minimized, choose another option next to “Window animations” in [Appearance](byo-settings:looks).
 
 ## Wallpaper
 
 1. Open [Desktop](byo-settings:desktop) in Settings.
-2. Click Choose… next to “Image”.
+2. Press Choose… next to “Image”.
 3. To have another wallpaper in the dark, choose one next to “Image in Dark Mode”.
 
 ## Make everything easier to see

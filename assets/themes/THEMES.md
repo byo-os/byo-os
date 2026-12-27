@@ -303,7 +303,8 @@ progress-fill = { slice = "2 0", repeat = "tile" }   # `stretch` without it
   and 256 × 256 pixels at 1x. Its slices have to be smaller than it is.
 - The skin has to be in `[skins]`, too. Its classes count as long as there is no file, or something is wrong with it. Paddings,
   sizes and colors of text always do.
-- Each state needs an image of its own, such as `button-hover`. If it has none, its classes are on top of the image of `button`.
+- Each state needs an image of its own, such as `button-hover`. If it has none, its classes are on top of the image of `button`, or
+  instead of it with `bg-none`.
 - `window-frame` and `overview-ring` can't have one, as they are only around something.
 - When images change, save the `.toml` as well. Only that is watched.
 - Images don't follow accent colors and combinations. For all but the first ones, they are in a folder with the ID of the accent color or

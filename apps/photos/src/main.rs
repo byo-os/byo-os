@@ -758,7 +758,7 @@ impl App {
             }
             Place::Favorites => (
                 "No Favorites",
-                "Select a photo and click the heart to add it here.",
+                "Select a photo and press the heart to add it here.",
             ),
             Place::Videos => ("No Videos", ""),
             Place::Edited => ("No Edited Photos", ""),
