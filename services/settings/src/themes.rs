@@ -1139,7 +1139,8 @@ const VARIANTS: [&str; 6] = [
 ];
 
 /// Only looks: whatever comes after them, nothing is hidden or somewhere else.
-const LOOKS: [&str; 24] = [
+const LOOKS: [&str; 25] = [
+    "pulldown-sign",
     "bg-",
     "rounded-",
     "edge-",
@@ -1185,7 +1186,8 @@ const WORDS_ALONE: [&str; 15] = [
 ];
 
 /// Those that have only a little in them that someone could miss, so they can be small
-const SMALL: [&str; 24] = [
+const SMALL: [&str; 25] = [
+    "pulldown-sign",
     "form-separator",
     "scroll-",
     "slider-",

@@ -2434,7 +2434,7 @@ fn menus_in_windows() {
     let popup = "+popup app-menu-0 menu=app:file at=app_-a-menus0 \
         bar=\"app_-a-menus0 app_-a-menus1\" window=app:a seat=c:s";
     has(&out, popup);
-    has(&out, "skin-menu-bar-item skin-menu-bar-item-active");
+    has(&out, "skin-pulldown skin-menu-bar-item-active");
     let out = t.send("!switch 0 app-menu-0 to=w:app_-a-menus1 seat=c:s");
     has(&out, "-popup app-menu-0");
     has(&out, "+popup app-menu-1 menu=app:view");

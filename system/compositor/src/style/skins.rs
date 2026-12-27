@@ -455,6 +455,10 @@ const WIDGETS: &[(&str, &str)] = &[
     ("menu-bar", "bg-surface"),
     ("menu-bar-item", "rounded"),
     ("menu-bar-item-active", "bg-control"),
+    // The titles of menus in windows, on top of the ones before, and what is after each. Without a theme, there is nothing.
+    ("pulldown", ""),
+    ("pulldown-active", ""),
+    ("pulldown-sign", "hidden"),
     ("menu-bar-label", "text-fg"),
     // The two parts of the panel if it is only in the corner, on top of `menu-bar`
     ("panel-corner", ""),

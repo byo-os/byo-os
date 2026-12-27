@@ -211,11 +211,12 @@ impl Window {
 
     fn menu_title_class(&self, which: Which) -> String {
         let open = match self.open_title == Some(which) {
-            true => " skin-menu-bar-item-active",
+            true => " skin-menu-bar-item-active skin-pulldown-active",
             false => "",
         };
         format!(
-            "flex-row items-center flex-none h-full px-2 pointer-events-auto skin-menu-bar-item{open}"
+            "flex-row items-center flex-none h-full px-2 pointer-events-auto skin-menu-bar-item \
+             skin-pulldown{open}"
         )
     }
 
@@ -236,7 +237,9 @@ impl Window {
             let weight = if is_app { " font-semibold" } else { "" };
             let class = format!("text-sm whitespace-nowrap{weight} skin-menu-bar-label");
             let text = [val("content", label), val("class", class)];
-            em.upsert("text", &format!("{id}text"), &text)
+            em.upsert("text", &format!("{id}text"), &text)?;
+            let sign = [val("class", "shrink-0 skin-pulldown-sign")];
+            em.upsert("view", &format!("{id}sign"), &sign)
         })
     }
 

@@ -14,6 +14,10 @@ window-title = "center"
 window-signs = "arrows"
 sheet-look = "window"
 dock-look = "icons"
+menu-bar = "window"
+# 18, and a black line below them
+menu-bar-height = 19
+panel-look = "corner"
 # 18, and a black line below them
 titlebar-height = 19
 # 18, and a black line next to them
@@ -390,6 +394,8 @@ menu-bar = "bg-surface border-b border-edge-darker"
 menu-bar-item = "bg-transparent"
 menu-bar-item-active = "bg-accent inside-fg-on-accent"
 menu-bar-label = "font-bold text-fg"
+panel-corner = "border-l border-edge-darker"
+window-menu-bar = "bg-surface border-b border-edge-darker"
 dock = "bg-control border border-edge-darker edge-[edge-light_edge-dark] inside-fg-normal"
 dock-item = "bg-transparent"
 # Icons on the desktop have the colors of title bars.

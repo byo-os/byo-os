@@ -300,6 +300,10 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     if state.disabled {
         root_class.push_str(" skin-control-disabled");
     }
+    if let Some(class) = state.props.get("class") {
+        root_class.push(' ');
+        root_class.push_str(class);
+    }
 
     let filled = state.slider_filled();
     let length = filled.map_or(pct, |(_, length)| length);
@@ -1348,10 +1352,10 @@ mod tests {
 
     #[test]
     fn slider_default() {
-        let props = make_props(&[("label", "Volume")]);
+        let props = make_props(&[("label", "Volume"), ("class", "w-40")]);
         let state = ControlState::new(ControlKind::Slider, "app:vol", &props);
         let out = expand_to_string(|em| expand_slider(em, &state));
-        assert!(out.contains("+view app_-vol-root"));
+        assert!(out.contains("+view app_-vol-root class=\"flex flex-col gap-1 w-40\""));
         assert!(out.contains("+view app_-vol-track"));
         assert!(out.contains("+view app_-vol-fill"));
         assert!(out.contains("+text app_-vol-label content=Volume"));
