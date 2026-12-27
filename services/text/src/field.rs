@@ -312,29 +312,36 @@ impl Field {
     }
 
     pub fn has_vim(&self) -> bool {
-        self.keys.habit == Habit::Vim && self.editor.is_multiline && !self.is_secret()
+        self.keys.habit == Habit::Vim && !self.is_secret()
     }
 
     pub fn person(&mut self, seat: &str) -> &mut Person {
-        self.people.entry(seat.to_owned()).or_default()
+        let is_multiline = self.editor.is_multiline;
+        let person = || Person {
+            vim: Vim::new(is_multiline),
+            ..Person::default()
+        };
+        self.people.entry(seat.to_owned()).or_insert_with(person)
     }
 
     /// The pointer or a message has moved the caret of a seat.
     pub fn moved(&mut self, seat: &str) {
         let has_vim = self.has_vim();
-        let person = self.people.entry(seat.to_owned()).or_default();
+        let person = self.person(seat);
         person.goal = None;
         person.is_typing = false;
         person.is_marking = false;
         person.yanked = None;
         person.is_killing = false;
+        let mut vim = std::mem::take(&mut person.vim);
         if has_vim {
-            person.vim.sync(&mut self.editor, seat);
+            vim.sync(&mut self.editor, seat);
         }
+        self.person(seat).vim = vim;
     }
 
     pub fn focus(&mut self, seat: &str) {
-        self.people.entry(seat.to_owned()).or_default();
+        self.person(seat);
         self.touched = true;
         self.editor.seat(seat);
         if !self.has(seat) {
@@ -818,7 +825,9 @@ impl Field {
     fn status<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
         let id = format!("{}-status", self.prefix);
         let person = self.seats.first().and_then(|s| self.people.get(s));
-        let status = person.filter(|_| self.has_vim()).map(|p| p.vim.status());
+        // One line has no space for it.
+        let has_status = self.has_vim() && self.editor.is_multiline;
+        let status = person.filter(|_| has_status).map(|p| p.vim.status());
         let Some(status) = status else {
             if std::mem::take(&mut self.has_status) {
                 em.destroy("view", &id)?;

@@ -4,6 +4,7 @@
 //! with `p`, and what is yanked can be pasted elsewhere, but what is deleted stays here.
 
 use std::ops::Range;
+use std::time::{Duration, Instant};
 
 use byo::protocol::Prop;
 
@@ -135,7 +136,13 @@ pub struct Vim {
     inserted: String,
     /// The command only undoes another one, or does it again.
     is_undoing: bool,
+    /// When Escape was pressed last, if nothing else was since then
+    escaped: Option<Instant>,
 }
+
+/// Many press Escape more than once, to be sure that they are in normal mode. In several lines, the next one is only for others, such as to
+/// close something, after this long.
+const SURE: Duration = Duration::from_secs(1);
 
 // -- Places in text ----------------------------------------------------------------
 
@@ -409,6 +416,18 @@ impl Vim {
         }
     }
 
+    /// A field with one line starts in insert mode, as one is there to type something short.
+    pub fn new(is_multiline: bool) -> Self {
+        Self {
+            mode: match is_multiline {
+                true => Mode::Normal,
+                false => Mode::Insert,
+            },
+            repeat: 1,
+            ..Self::default()
+        }
+    }
+
     pub fn is_inserting(&self) -> bool {
         matches!(self.mode, Mode::Insert | Mode::Replace)
     }
@@ -522,7 +541,7 @@ impl Vim {
         *self = Self {
             last_change: std::mem::take(&mut self.last_change),
             last_search: self.last_search.take(),
-            ..Self::default()
+            ..Self::new(e.is_multiline)
         };
     }
 
@@ -551,9 +570,11 @@ impl Vim {
         }
         self.sync(e, seat);
         let is_escape = key == "Escape" || (ctrl && key == "[");
+        let is_again = self.escaped.take().is_some_and(|at| at.elapsed() < SURE) && e.is_multiline;
         if self.is_inserting() {
             if is_escape {
                 self.leave_insert(e, seat);
+                self.escaped = Some(Instant::now());
                 outcome.is_handled = true;
             } else if !self.is_replaying {
                 // Text comes by itself.
@@ -582,7 +603,8 @@ impl Vim {
             self.search_key(e, seat, props, is_escape);
         } else if is_escape {
             // With nothing to leave, it is for others, such as to close something.
-            outcome.is_handled = !is_idle || self.is_visual();
+            outcome.is_handled = !is_idle || self.is_visual() || is_again;
+            self.escaped = outcome.is_handled.then(Instant::now);
             self.clear();
             if self.is_visual() {
                 let to = self.cursor;
@@ -769,6 +791,11 @@ impl Vim {
                 }
             },
         };
+        // With one line, these are for others, such as to submit it, or for the list below a search field.
+        if !e.is_multiline && matches!(key, "Enter" | "ArrowUp" | "ArrowDown") {
+            self.clear();
+            return false;
+        }
         self.typed.push(letter);
 
         if let Some(wait) = self.wait.take() {
@@ -972,7 +999,8 @@ impl Vim {
                 self.wait = Some(Wait::G);
                 return Some(None);
             }
-            '/' | '?' => {
+            // Nobody would see what is searched for in one line.
+            '/' | '?' if e.is_multiline => {
                 self.searching = Some((String::new(), key == '/'));
                 return Some(None);
             }
@@ -1363,7 +1391,11 @@ impl Vim {
             return;
         };
         let text = register.text.repeat(count);
-        if register.is_lines {
+        if register.is_lines && !e.is_multiline {
+            e.edit(seat, beside..beside, text.trim_end_matches('\n'));
+            let to = prev(e, e.seats[seat].head);
+            e.put_caret(seat, to, false);
+        } else if register.is_lines {
             let (place, text) = match is_before {
                 true => (line.start, text),
                 // The line break comes first after the last line.
@@ -1407,7 +1439,7 @@ impl Vim {
                 self.insert_mode(e, seat, to);
             }
             'A' => self.insert_mode(e, seat, line.end),
-            'o' | 'O' => {
+            'o' | 'O' if e.is_multiline => {
                 let indent = &e.text()[line.start..first_letter(e, at)];
                 let indent = indent.to_owned();
                 if key == 'o' {

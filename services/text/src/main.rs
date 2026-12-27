@@ -781,7 +781,11 @@ impl Daemon {
         if field.has_vim() {
             let handled = self.vim_key(id, seat, props)?;
             let field = self.fields.get_mut(id).expect("it was looked up");
-            if handled || !field.person(seat).vim.is_inserting() && !is_shortcut(props) {
+            // In one line, keys with names are what they are everywhere.
+            let is_named = |k: &str| k.chars().count() > 1 && k != "Escape";
+            let is_usual =
+                is_shortcut(props) || !is_multiline && prop(props, "key").is_some_and(is_named);
+            if handled || !field.person(seat).vim.is_inserting() && !is_usual {
                 return Ok(handled.into());
             }
         }

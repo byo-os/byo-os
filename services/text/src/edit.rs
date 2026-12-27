@@ -617,6 +617,8 @@ impl Editor {
     }
 
     pub fn edit(&mut self, seat: &str, range: Range<usize>, inserted: &str) {
+        let one_line = (!self.is_multiline).then(|| clean(inserted, false));
+        let inserted = one_line.as_deref().unwrap_or(inserted);
         let mut look = Look::default();
         if self.is_rich {
             let pending = self.pending.get(seat).filter(|(at, _)| *at == range.start);

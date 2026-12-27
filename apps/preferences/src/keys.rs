@@ -39,7 +39,7 @@ pub fn draw(keys: &[Prop], page: &mut Page) {
         let habit = get(keys, "text-editing").unwrap_or("standard");
         let note = match habit {
             "emacs" => "⌃K kills, ⌃Y yanks and ⌃Space sets the mark",
-            "vim" => "Modes and motions, in fields with several lines",
+            "vim" => "Modes and motions. Fields with one line start in insert mode",
             _ => "",
         };
         row("text-editing-r", "Editing text", note, page, |page| {

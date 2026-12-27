@@ -581,6 +581,35 @@ fn a_mac_has_some_of_them() {
 }
 
 #[test]
+fn vim_in_one_line() {
+    let mut t = Test::new("value='one two'");
+    let out = t.send("+key-bindings settings:keys style=mac text-editing=vim");
+    has_not(&out, "content=Insert");
+    let key = |t: &mut Test, key: &str| t.event("keydown", &format!("key={key} text={key}"));
+    // One can type at once.
+    has(&key(&mut t, "x"), "handled=false");
+    t.event("textinput", "text=x");
+    assert_eq!(t.text(), "one twox");
+    has(&t.event("keydown", "key=Escape"), "handled=true");
+    key(&mut t, "0");
+    key(&mut t, "d");
+    key(&mut t, "w");
+    assert_eq!(t.text(), "twox");
+    // There is no other line.
+    for keys in ["o", "O", "/", "y", "y", "p", "J"] {
+        let keys = if keys == "/" { "\"/\"" } else { keys };
+        key(&mut t, keys);
+    }
+    assert!(!t.text().contains('\n'), "{:?}", t.text());
+    // The lists below search fields get these, and Escape is as usual now.
+    has(&t.event("keydown", "key=ArrowDown"), "handled=false");
+    has(&t.event("keydown", "key=Escape"), "handled=false");
+    // Someone else, or the same one later, starts to type again.
+    t.send(&format!("!blur 0 {ROOT} seat=c:s !focus 1 {ROOT} seat=c:s"));
+    has(&key(&mut t, "d"), "handled=false");
+}
+
+#[test]
 fn vim_keys() {
     let mut t = Test::new(LINES);
     let out = t.send("+key-bindings settings:keys style=mac text-editing=vim");
@@ -595,8 +624,11 @@ fn vim_keys() {
     has(&key(&mut t, "A"), "content=Insert");
     has(&key(&mut t, "x"), "handled=false");
     t.event("textinput", "text=x");
-    t.event("keydown", "key=Escape");
+    // Escape again right after that closes nothing. After something else, it is for others.
+    has(&t.event("keydown", "key=Escape"), "handled=true");
+    has(&t.event("keydown", "key=Escape"), "handled=true");
     key(&mut t, "j");
+    has(&t.event("keydown", "key=Escape"), "handled=false");
     key(&mut t, "\".\"");
     assert_eq!(t.text(), "twox\nthreex");
     // What was yanked can be pasted elsewhere, and the other way around.
