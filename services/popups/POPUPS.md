@@ -64,6 +64,15 @@ If `appearance` has `menu-look=plain`, menus aren't like glass. With `menu-signs
 check marks. The rest of their look is in the skins of the
 [theme](../../assets/themes/THEMES.md).
 
+## On phones
+
+- A submenu takes the place of its menu, and has a row at its top that goes back. It opens by a press, not by pointing at it.
+- A menu that is higher than half of the screen comes from below, as wide as the screen. It can be pulled down by the bar at its top.
+- All others are where the finger is, but not below it. They are never wider than the screen, and long labels are cut off.
+- Keys aren't shown.
+
+Whoever makes a popup does nothing for that.
+
 ## Menu bars
 
 ```

@@ -34,6 +34,9 @@ Otherwise they remember by themselves, and begin with `default-value` or `defaul
 
 All of them can be used with [keys](#keys).
 
+On a [phone](../PHONES.md), `segmented` and `tabs` whose options don't fit next to each other are a button with a menu of them, like a
+`select`. The app gets the same `!change`.
+
 ## Looks
 
 What they look like is up to the [theme](../../assets/themes/THEMES.md): the daemon only says `skin-button skin-button-hover`, and the
@@ -101,6 +104,20 @@ the `overflow-` class:
 - How far one can scroll over the ends is up to `overscroll` in the `appearance` object.
 - `scrollbar` is `modern`, `classic`, or `none` for no bars. Leave it out, so that the theme decides.
 
+### Pull to refresh
+
+With `refreshes`, people can pull the content down at its top, with a finger or a touchpad, to have the app look for something new:
+
+```
++scroll-view page refreshes { … }
+!refresh 0 page seat=compositor:seat
+→ @scroll-view page refreshing          it is busy
+→ @scroll-view page ~refreshing         it is done
+```
+
+While it is `refreshing`, there is a small sign above the content. If the app doesn't say so within a second, the sign goes away. Lists take
+both props, too. As a mouse can't pull, there has to be a button or a menu item that does the same.
+
 ## Settings
 
 Settings and dialogs are made of groups with rows, which look the same everywhere, and as the theme wants:
@@ -122,7 +139,7 @@ Settings and dialogs are made of groups with rows, which look the same everywher
 - What is in a row is at the right, and there are lines between rows. One can have several things next to each other. Without a
   `label`, what is in it has all of the width.
 - `stacked` puts it below the label, and `stacked=auto` only if there are less than 448 px, for something wide. All others do that
-  below 288 px. As in [classes](../../system/compositor/THEME.md#classes-for-some-sizes-only), the closest `@container` counts.
+  below 288 px. On a phone, what is wider than about half of the row also goes below the label. As in [classes](../../system/compositor/THEME.md#classes-for-some-sizes-only), the closest `@container` counts.
 - A click on the label changes the `switch` or `checkbox` that is directly in the row, if there is only one. Controls of this
   daemon without a `label` or an `aria-label` are called like their row, for screen readers.
 - `disabled` only makes the label faint. The control needs its own.
@@ -224,7 +241,8 @@ People can also go back
 - with two fingers on a touchpad that move to the right. The page follows them. If nothing below the pointer can scroll
   sideways any further, that is about pages, and otherwise about what scrolls. Objects with `scroll` in their `events` have to answer
   `handled=false` for what they don't use.
-- with a finger on the screen, from the left edge of the view,
+- with a finger on the screen, from the left edge of the view. On a [phone](../PHONES.md), it is from the left 24 px of the screen, wherever the
+  view is, and a mouse can do it, too,
 - with ⌘[ or Ctrl+[, if the focus is in it,
 - with the button at the side of a mouse.
 
@@ -233,6 +251,24 @@ isn't shown again. If it doesn't within 1.5 seconds, as it may have to ask somet
 several are inside each other, the innermost that can go back does. With `can-go-back=false`, there is nothing to go back to, although the
 content is all that there is to see. If it is the other way round, and the sidebar is about something in the content, say
 `first=content`.
+
+### Tabs at the bottom
+
+On a phone, the entries of the `source-list` in the sidebar can be tabs at the bottom instead of a page of their own. `compact` says what the app
+wants: `pages` (the default), `tabs`, or `auto` for tabs if there are two to five entries that all have an icon.
+
+- Each entry has its `icon`, `label`, and `count` or `badge`. Headings are left out. If there are more than five, or some with a `level`, the first
+  four are tabs, and the last tab is More, which shows the sidebar. What someone chooses there has a button that goes back to it, without a `!back`.
+- Pressing a tab sends the `!select` of the list. The tabs follow whatever the app changes in the list, also `selected`. `showing`
+  doesn't matter then: the content is there if something is selected.
+- The list is the one directly in the `navigation-view`, or the only one of the app. If there are several, say which with `tabs=<id>`.
+- All entries have to be there, and to have a `label`. Otherwise, or without such a list, there are pages. Tabs need the `navigation-view` to
+  know by itself how much space there is, so there are none with `panes`.
+
+What people choose in the settings counts more: `navigation-tabs` in the domain `sidebars` is `tabs` or `pages` for all apps, and
+`org.example.App=tabs` for one of them, with spaces between them.
+
+### Sizes
 
 People can drag the line between the two, and double-click it for the usual width.
 
@@ -247,6 +283,7 @@ People can drag the line between the two, and double-click it for the usual widt
 | `collapsed` | it is closed. As with others, this only counts when it changes |
 | `first=content` | people start with the content, and go back to it from the sidebar |
 | `can-go-back=false` | the content is shown alone, but there is nothing before it |
+| `compact`, `tabs` | [tabs at the bottom](#tabs-at-the-bottom) of a phone |
 | `collapsible` | it also closes if someone drags the line far to the side. Only say so if there is a button to open it again |
 
 A button that `toggles` it opens and closes it, without the app doing anything:

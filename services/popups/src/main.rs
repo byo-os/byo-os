@@ -2,6 +2,7 @@
 //! someone else may have made. See `POPUPS.md`.
 
 mod draw;
+mod phone;
 mod place;
 
 use std::collections::{HashMap, VecDeque};
@@ -103,6 +104,8 @@ struct Popup {
     moved: Option<Point>,
     /// The menu of it that someone moves by its title
     drag: Option<Drag>,
+    /// A finger pulls it down, on a phone.
+    pull: Option<phone::Pull>,
 }
 
 #[derive(Clone, Copy)]
@@ -350,6 +353,7 @@ impl Popups {
             stays,
             moved: None,
             drag: None,
+            pull: None,
         });
         if let Some(at) = at {
             self.measure(&at, number, Place::Level(0));
@@ -445,6 +449,9 @@ impl Popups {
         let popup = self.popups.iter().find(|p| p.number == number)?;
         if let Some(drag) = popup.drag.filter(|d| d.level == index) {
             return Some(drag.at);
+        }
+        if self.is_stacked(popup) {
+            return self.spot_of(popup, index).map(|s| s.at);
         }
         let level = popup.levels.get(index)?;
         let anchor = level.anchor?;
@@ -551,6 +558,10 @@ impl Popups {
             .expect("it was there")
             .levels
             .push(deeper);
+        if self.is_phone() {
+            // It takes the place of this one, so nothing has to be measured.
+            return;
+        }
         self.measure(
             &draw::item_id(number, level, index),
             number,
@@ -599,8 +610,12 @@ impl Popups {
     fn is_held(&mut self, number: u32, props: &[Prop], now: Instant) -> Option<Point> {
         let to = self.follow(number, props, now)?;
         let (since, from) = self.popup(number)?.first?;
-        let has_moved = (to.0 - from.0).hypot(to.1 - from.1) > STILL;
-        (has_moved || now.duration_since(since) >= HOLD).then_some(to)
+        let is_phone = self.is_phone();
+        let still = if is_phone { phone::STILL } else { STILL };
+        let has_moved = (to.0 - from.0).hypot(to.1 - from.1) > still;
+        // Holding something is how one opens a menu there, so that alone doesn't choose anything.
+        let was_long = !is_phone && now.duration_since(since) >= HOLD;
+        (has_moved || was_long).then_some(to)
     }
 
     /// Choose what the button was released on, unless it was also pressed there. That is a click, which comes next.
@@ -750,6 +765,9 @@ impl Popups {
             }
             _ => {}
         }
+        if level.is_some() && self.phone_event((popup, view), kind, props, now) {
+            return true;
+        }
         let alt = (get(props, "key") == Some("Alt")).then_some(kind == "keydown");
         if alt.is_some() || kind.starts_with("pointer") || kind.starts_with("key") {
             self.set_alt(alt.unwrap_or(byo_kit::props::has(props, "mod-alt")));
@@ -806,6 +824,11 @@ impl Popups {
             }
             ("pointerenter", Some(level), Some(index)) => {
                 self.follow(popup, props, now);
+                if self.is_phone() {
+                    // A finger is on it before it is pressed, and only pressing it opens a submenu.
+                    self.select(popup, level, index, false);
+                    return true;
+                }
                 let is_aiming = self.is_aiming(popup, level);
                 let Some(open) = self.popup(popup) else {
                     return true;

@@ -405,7 +405,10 @@ impl App {
             }
             "apps" => self.defaults.draw(page),
             privacy::NAME => self.privacy.draw(page),
-            programs::NAME => self.programs.draw(&self.privacy, page),
+            programs::NAME => {
+                programs::draw_tabs(&self.look.props, &self.settings, page);
+                self.programs.draw(&self.privacy, page);
+            }
             "notifications" => others::draw_notifications(&self.settings, &self.privacy, page),
             "clipboard" => others::draw_clipboard(&self.settings, page),
             "files" => others::draw_files(&self.settings, page),

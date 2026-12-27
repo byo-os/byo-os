@@ -21,6 +21,9 @@ the items that can be seen, or soon will be.
 | `selection` | both | `none`, `single` (default) or `multiple` |
 | `selected` | both | what is selected, see below. Counts only when it changes |
 | `draggable` | both | `!dragstart` tells the app if someone drags an item |
+| `swipe`, `swipe-start` | `list-view` | buttons that come out if someone [swipes a row](#swiping-rows). An item can have its own |
+| `tap=open` | both | on a phone, a tap also sends `!open`, as nobody double-clicks there |
+| `refreshes`, `refreshing` | both | [pull to refresh](CONTROLS.md#pull-to-refresh) |
 | `events` | both | `"focus, blur"` for those. All others come anyway |
 | `class`, `width`, `height`, `autofocus` | both | as on views. A `list-view` has `p-list` (6 px) around its items, unless the class has another. Paddings scroll with the items, and the header of a table goes over them |
 
@@ -65,6 +68,10 @@ kind=Kind" {
 Each line has the name and label, how wide it is (120 without that), and `right` for numbers. The
 last column gets the rest. People can change the widths, which stay that way until the list is gone. An app
 that wants to keep them for longer saves what `!columns` says, and puts it into `columns` next time.
+
+On a phone, a table that is wider than the screen has no header. The first column has a line of its own in each row, and the next two are
+smaller below it. The others aren't shown, so put what matters first. Rows are at least 60 px high then. As nobody can press a header there, sorting
+also has to be in a menu.
 
 The app sorts: it answers `!sort` with other items, and with `sort` and `descending` for the arrow.
 
@@ -114,6 +121,24 @@ What is above such a list, such as a field to search in it, belongs into a view 
 `split::search_row`. It is as high as a toolbar then, which it is next to, and its edges are those of the list, in all themes.
 With another column at its left, it is `search_row_beside`.
 
+## Swiping rows
+
+A row can have up to three buttons at each side, which come out if someone moves it: with a finger, with two fingers on a touchpad, and on a phone also
+with the mouse.
+
+```
++list-view mails count=40 swipe="delete=Delete,sf:trash fd:user-trash,danger
+flag=Flag,sf:flag fd:flag" swipe-start="read=Mark as Read,sf:envelope.open fd:mail-read" { … }
+!press 0 mails action=delete index=7 seat=compositor:seat
+```
+
+`swipe` has those at the end of a row, which one sees by moving it to the left, and `swipe-start` those at its start. Each line has a name, the label, an icon, and
+`danger` for what can't be undone. The first one is at the edge, and swiping far does it at once. If that is one with `danger`, the row
+stays away until the app takes it out of the list, and comes back after 1.5 seconds if it doesn't.
+
+Only one row is open at a time. Pressing anything else in the list, or scrolling it, closes it. Whatever a swipe does also has to be in
+the context menu, as not everyone finds it.
+
 ## Events
 
 | Event | Meaning |
@@ -122,6 +147,8 @@ With another column at its left, it is `search_row_beside`.
 | `!select` | `selected`: all that are now, `current`: the last one, and the `seat` |
 | `!dragstart` | `index`, `seat`: the app makes a [`drag`](../../system/compositor/CLIPBOARD.md#dragging) with what is selected |
 | `!open` | `index`: double-clicked, or Enter |
+| `!press` | `action`, `index`, `seat`: a button of a [swiped row](#swiping-rows) |
+| `!refresh` | `seat`: someone has [pulled](CONTROLS.md#pull-to-refresh) it down |
 | `!focus`, `!blur` | `seat`: the keyboard is in the list, or not any more. Only if `events` has them |
 
 `!range` includes one and a half screenfuls more on both sides, and comes again once half of that is used up.
@@ -150,6 +177,9 @@ Ctrl+A and Enter. “Select All” in the [Edit menu](../DESKTOP.md#edit-and-win
 one selects the item only if it isn't yet, so a menu can be for all of them; it isn't handled,
 so an app gets it if it listens on the item's content or on something around the list. The same
 goes for keys that mean nothing to a list, such as letters or, in a tree, left and right.
+
+On a phone, and with a finger in a list that has `swipe`, a row is selected when it is released, as someone may only want to scroll or swipe. Holding one is the same as pressing it with the
+right button, so it opens the context menu. Rows can't be dragged on a phone.
 
 ## Limits
 

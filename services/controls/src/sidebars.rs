@@ -10,8 +10,11 @@ use byo::protocol::Prop;
 use byo_kit::motion::Point;
 
 use crate::bars::{Answer, Em, Out};
+use crate::bottom::{Compact, Tabs, Target};
 use crate::forms::{class, frame, text};
+use crate::phone;
 use crate::slide::{self, EDGE, Gestures, Look, Page, Slide, Way};
+use crate::sources::Sources;
 use crate::state::{Daemon, expansion_prefix, number};
 
 /// How wide it is if nobody says it
@@ -37,6 +40,9 @@ const SHUT: f64 = 0.6;
 
 /// Our `setting` objects, which have a number after this
 const SETTING: &str = "sides_-set-";
+
+/// Which apps should have tabs at the bottom on a phone
+const TABS_SETTING: &str = "sides_-tabs";
 
 /// What there is to see
 #[derive(Clone, Copy, PartialEq)]
@@ -77,6 +83,8 @@ struct Side {
     is_followed: bool,
     /// Nothing should move by itself.
     is_still: bool,
+    /// Those at the bottom on a phone, instead of a page with the sidebar
+    tabs: Option<Tabs>,
 }
 
 /// A finger on the screen that has started at the edge of these, from the outermost to the innermost, which gets it
@@ -101,6 +109,8 @@ pub struct Sidebars {
     gestures: Gestures,
     finger: Option<Finger>,
     is_still: bool,
+    /// What people have chosen for apps, once we have asked for it
+    chosen: Option<String>,
 }
 
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -139,7 +149,9 @@ impl Side {
     /// Whether there is only space for one. As long as nobody knows how wide it is, it may be for both.
     fn is_narrow(&self) -> bool {
         match self.panes() {
-            Panes::Auto => self.total > 0.0 && self.total < WIDE,
+            // A phone is always narrow, unless it says something else.
+            Panes::Auto if self.total <= 0.0 => phone::is_on(),
+            Panes::Auto => self.total < WIDE,
             Panes::Both => false,
             Panes::Sidebar | Panes::Content => true,
         }
@@ -159,9 +171,11 @@ impl Side {
     }
 
     fn shown(&self) -> Page {
-        match self.is_ahead {
-            true => self.first(),
-            false => self.told(),
+        match &self.tabs {
+            Some(tabs) if tabs.shows_side() => Page::Side,
+            Some(_) => Page::Content,
+            None if self.is_ahead => self.first(),
+            None => self.told(),
         }
     }
 
@@ -179,6 +193,14 @@ impl Side {
     }
 
     fn can_go_back(&self) -> bool {
+        // Tabs are next to each other, but what More has leads back to it.
+        if let Some(tabs) = &self.tabs {
+            return match (self.first(), self.page()) {
+                (Page::Side, Some(Page::Content)) => !tabs.has_selected(),
+                (Page::Content, Some(Page::Side)) => tabs.entries.selected.is_some(),
+                _ => false,
+            };
+        }
         let can = self.props.get("can-go-back").is_none_or(|v| v != "false");
         can && self.page() == Some(self.first().other())
     }
@@ -215,6 +237,38 @@ impl Side {
         let from = self.slide.as_ref().map(|s| s.at(now));
         let from = from.unwrap_or(self.part_of(before));
         self.slide = Some(Slide::new(from, self.part_of(page), speed, now));
+    }
+
+    /// Someone goes back from what they have opened with More, which isn't about the app.
+    fn go_inside(&mut self) -> bool {
+        let is_first = self.first() == Page::Side;
+        if let Some(tabs) = &mut self.tabs {
+            tabs.is_more = is_first;
+        }
+        self.tabs.is_some()
+    }
+
+    /// The line at the top of the content, and the button to go back in it, if there is only space for one page
+    fn bar(&self) -> (Prop, Prop) {
+        let has_back = self.tabs.is_none() || self.can_go_back();
+        let look = match has_back || !self.get("title").is_empty() {
+            true => {
+                "w-full h-safe-top-or-toolbar-sm px-safe-top-or-2 shrink-0 flex-row items-center \
+                 gap-group @2xl:hidden"
+            }
+            // Only what covers the top of the screen
+            false => "w-full h-safe-top shrink-0 overflow-clip @2xl:hidden",
+        };
+        (class(look), class(if has_back { "" } else { "hidden" }))
+    }
+
+    fn draw_tabs(&self, em: &mut Em) -> io::Result<()> {
+        match &self.tabs {
+            Some(tabs) => em.patch_with("view", &self.part("root"), &[] as &[Prop], |em| {
+                tabs.draw(em, &self.prefix)
+            }),
+            None => Ok(()),
+        }
     }
 
     fn is_right(&self) -> bool {
@@ -288,7 +342,12 @@ impl Side {
         };
         let (side_at, side_over, side_moves) = at_side;
         let (content_at, content_over, content_moves) = at_content;
-        let row = "flex-row h-full overflow-clip";
+        // Tabs are below the pages.
+        let tall = match self.tabs {
+            Some(_) => Tabs::page(),
+            None => "h-full".to_owned(),
+        };
+        let row = format!("flex-row {tall} overflow-clip");
         let side = match (panes, shown) {
             _ if slides => format!("flex {OVER} {side_over} {side_at}"),
             (Panes::Auto, Page::Content) => {
@@ -326,7 +385,7 @@ impl Side {
             (_, Page::Side) => format!("hidden {content_at}"),
         };
         let mut content = vec![
-            class(format!("{content} h-full min-w-0 flex-col")),
+            class(format!("{content} {tall} min-w-0 flex-col")),
             content_moves,
         ];
         // The buttons of the window are over the sidebar, if it is there.
@@ -350,7 +409,7 @@ impl Side {
         let from = width - GRIP / 2.0;
         let grip = format!("absolute top-0 {at}-[{from}px] w-[{GRIP}px] h-full {grip} {moves}");
         let (root, over) = match slides {
-            true => ("overflow-clip", format!("flex {OVER} h-full")),
+            true => ("overflow-clip", format!("flex {OVER} {tall}")),
             false => ("", "hidden".to_owned()),
         };
         let around = match panes {
@@ -397,7 +456,17 @@ impl Side {
 
     fn patch(&self, em: &mut Em) -> io::Result<()> {
         let mut looks = self.looks().into_iter();
-        looks.try_for_each(|(part, props)| em.patch("view", &self.part(part), &props))
+        looks.try_for_each(|(part, props)| em.patch("view", &self.part(part), &props))?;
+        match self.tabs {
+            Some(_) => self.patch_bar(em),
+            None => Ok(()),
+        }
+    }
+
+    fn patch_bar(&self, em: &mut Em) -> io::Result<()> {
+        let (bar, back) = self.bar();
+        em.patch("view", &self.part("bar"), &[bar])?;
+        em.patch("button", &self.part("back"), &[back])
     }
 
     fn draw(&self, em: &mut Em) -> io::Result<()> {
@@ -431,21 +500,25 @@ impl Side {
             // While pages move, nothing in them scrolls or gets pressed.
             let mut shield = look("shield");
             shield.push(Prop::val("events", "scroll"));
-            em.upsert("view", &self.part("shield"), &shield)
+            em.upsert("view", &self.part("shield"), &shield)?;
+            match &self.tabs {
+                Some(tabs) => tabs.draw(em, &self.prefix),
+                None => Ok(()),
+            }
         })
     }
 
     fn draw_content(&self, em: &mut Em, look: &[Prop]) -> io::Result<()> {
         em.upsert_with("view", &self.part("content"), look, |em| {
             if self.panes() == Panes::Auto {
-                let look = "w-full h-safe-top-or-toolbar-sm px-safe-top-or-2 shrink-0 flex-row \
-                            items-center gap-group @2xl:hidden";
-                em.upsert_with("view", &self.part("bar"), &[class(look)], |em| {
-                    let props = [
+                let (bar, back) = self.bar();
+                em.upsert_with("view", &self.part("bar"), &[bar], |em| {
+                    let mut props = vec![
                         Prop::val("icon", "sf:arrow.left fd:go-previous"),
                         Prop::val("label", "Back"),
                         Prop::val("variant", "bubble"),
                     ];
+                    props.extend(self.tabs.as_ref().map(|_| back));
                     em.upsert("button", &self.part("back"), &props)?;
                     let look = "text-sm font-semibold text-fg whitespace-nowrap";
                     text(em, &self.part("title"), self.get("title"), look)
@@ -531,6 +604,7 @@ impl Sidebars {
             is_ahead: false,
             is_followed: false,
             is_still: self.is_still,
+            tabs: None,
         });
         // The app only decides about it when it says something new.
         let was_told = side.is("collapsed");
@@ -566,17 +640,22 @@ impl Sidebars {
     pub fn owner_of(&self, part: &str) -> Option<(String, String)> {
         let (prefix, part) = local(part).rsplit_once('-')?;
         let owner = self.prefixes.get(prefix)?;
-        let is_ours = matches!(part, "root" | "grip" | "back" | "gone" | "slid" | "shield");
+        let is_ours = matches!(part, "root" | "grip" | "back" | "gone" | "slid" | "shield")
+            || Tabs::target(part).is_some();
         is_ours.then(|| (owner.clone(), part.to_owned()))
     }
 
     /// Whether this is one of our `setting` objects
     pub fn is_setting(id: &str) -> bool {
-        local(id).starts_with(SETTING)
+        local(id).starts_with(SETTING) || local(id) == TABS_SETTING
     }
 
     /// The settings say how wide those with a name were.
     pub fn on_setting(&mut self, out: Out, id: &str, props: &[Prop]) -> io::Result<bool> {
+        if local(id) == TABS_SETTING {
+            self.chosen = Some(get(props, "value").unwrap_or_default().to_owned());
+            return Ok(true);
+        }
         let mut all = self.saved.iter_mut();
         let Some((name, saved)) = all.find(|(_, s)| s.setting == local(id)) else {
             return Ok(false);
@@ -747,7 +826,8 @@ impl Sidebars {
             return Ok(true);
         }
         let goes = is_done && side.can_go_back() && gesture.is_enough(side.total, now);
-        side.is_ahead = goes;
+        let tells = goes && !side.go_inside();
+        side.is_ahead = tells;
         let speed = match goes {
             true => -gesture.speed(now) / side.total.max(1.0),
             false => 0.0,
@@ -758,8 +838,9 @@ impl Sidebars {
         }
         frame(out, |em| {
             side.patch(em)?;
+            side.draw_tabs(em)?;
             side.arm_slide(em)?;
-            match goes {
+            match tells {
                 true => tell_back(em, daemon, id, props),
                 false => Ok(()),
             }
@@ -770,8 +851,13 @@ impl Sidebars {
     /// A finger touches the screen, which one hears of from the outside in.
     fn touch(&mut self, out: Out, id: &str, props: &[Prop]) -> io::Result<()> {
         let at = |name| get(props, name).and_then(number);
-        let is_finger = get(props, "pointer-type") == Some("touch");
-        let is_at_edge = at("x").is_some_and(|x| (0.0..EDGE).contains(&x));
+        let is_primary = get(props, "button").unwrap_or("0") == "0";
+        // On a phone, it is the edge of the screen that counts, wherever the view is.
+        let (is_finger, x, edge) = match phone::is_on() {
+            true => (is_primary, at("client-x"), phone::EDGE),
+            false => (get(props, "pointer-type") == Some("touch"), at("x"), EDGE),
+        };
+        let is_at_edge = x.is_some_and(|x| (0.0..edge).contains(&x));
         let pointer = get(props, "pointer-id").unwrap_or_default();
         if !is_finger || !is_at_edge {
             return Ok(());
@@ -883,6 +969,19 @@ impl Sidebars {
             return Ok(false.into());
         };
         let at = || get(props, "client-x").and_then(number).unwrap_or(0.0);
+        let goes_back = match (kind, part.as_str()) {
+            ("press", "back") => true,
+            ("keydown", "root") => is_back(props),
+            ("auxclick", "root") => get(props, "button") == Some("3"),
+            _ => false,
+        };
+        if goes_back && side.can_go_back() {
+            let before = side.page();
+            if side.go_inside() {
+                self.show_turn(out, id, before)?;
+                return Ok(true.into());
+            }
+        }
         match (kind, part.as_str()) {
             ("press", "back") => frame(out, |em| tell_back(em, daemon, id, props))?,
             ("keydown", "root") if side.can_go_back() && is_back(props) => {
@@ -996,6 +1095,95 @@ impl Sidebars {
             _ => return Ok(false.into()),
         }
         Ok(true.into())
+    }
+
+    /// Another page is there, which people should see happening.
+    fn show_turn(&mut self, out: Out, id: &str, before: Option<Page>) -> io::Result<()> {
+        let Some(side) = self.sides.get_mut(id) else {
+            return Ok(());
+        };
+        let turns = side.turn(before);
+        frame(out, |em| {
+            side.patch(em)?;
+            side.draw_tabs(em)?;
+            match turns {
+                true => side.arm_slide(em),
+                false => Ok(()),
+            }
+        })
+    }
+
+    /// The tab that a part is, if it is one: the view, its list, and the entry
+    pub fn tab_of(&self, (id, part): &(String, String)) -> Option<(&str, Target)> {
+        let tabs = self.sides.get(id)?.tabs.as_ref()?;
+        Some((&tabs.entries.list, Tabs::target(part)?))
+    }
+
+    /// The tab More was pressed, which shows the sidebar as a page.
+    pub fn show_more(&mut self, out: Out, id: &str) -> io::Result<()> {
+        let side = self.sides.get_mut(id);
+        let before = side.as_ref().and_then(|s| s.page());
+        if let Some(tabs) = side.and_then(|s| s.tabs.as_mut()) {
+            tabs.is_more = true;
+        }
+        self.show_turn(out, id, before)
+    }
+
+    fn compact(&self, id: &str, side: &Side) -> Compact {
+        let app = id.split_once(':').map_or("", |(app, _)| app);
+        let chosen = self.chosen.as_deref().unwrap_or_default();
+        let chosen = Compact::chosen(chosen, app);
+        let own = || Compact::parse(side.get("compact"));
+        chosen.or_else(own).unwrap_or_default()
+    }
+
+    /// Lists or anything else may have changed, so there may be other tabs now.
+    pub fn update_tabs(&mut self, out: Out, sources: &mut Sources) -> io::Result<()> {
+        let chosen = sources.take_chosen();
+        if !phone::is_on() && self.sides.values().all(|s| s.tabs.is_none()) {
+            return Ok(());
+        }
+        if self.chosen.is_none() && !self.sides.is_empty() {
+            self.chosen = Some(String::new());
+            let props = [
+                Prop::val("domain", "sidebars"),
+                Prop::val("key", "navigation-tabs"),
+                Prop::val("default", ""),
+            ];
+            frame(&mut *out, |em| em.upsert("setting", TABS_SETTING, &props))?;
+        }
+        let mut changed = Vec::new();
+        for (id, side) in &self.sides {
+            let can = phone::is_on() && side.panes() == Panes::Auto && side.is_narrow();
+            let list = sources.list_of(id, side.props.get("tabs").map(String::as_str));
+            let entries = list.filter(|_| can).and_then(|list| sources.entries(list));
+            let mut tabs = entries.and_then(|e| Tabs::new(e, self.compact(id, side)));
+            if let (Some(tabs), Some(old)) = (&mut tabs, &side.tabs) {
+                let is_chosen = chosen.as_ref() == Some(&tabs.entries.list);
+                tabs.is_more = old.is_more && !is_chosen;
+            }
+            if tabs != side.tabs {
+                changed.push((id.clone(), tabs));
+            }
+        }
+        for (id, tabs) in changed {
+            let Some(side) = self.sides.get_mut(&id) else {
+                continue;
+            };
+            let is_same_look = side.tabs.is_some() == tabs.is_some();
+            let before = side.page().filter(|_| is_same_look);
+            side.tabs = tabs;
+            side.is_ahead = false;
+            if side.tabs.is_none() {
+                side.slide = None;
+                frame(&mut *out, |em| {
+                    em.destroy("view", &side.part("tabs"))?;
+                    side.patch_bar(em)
+                })?;
+            }
+            self.show_turn(&mut *out, &id, before)?;
+        }
+        Ok(())
     }
 
     /// Returns whether it was one of ours.

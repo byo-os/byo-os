@@ -516,8 +516,8 @@ impl Well {
         }));
         let content = Part::new("view", panel, |id, page| {
             let class = format!(
-                "absolute left-[{x:.0}px] top-[{y:.0}px] flex-col \
-                 pointer-events-auto skin-popover"
+                "absolute desktop:left-[{x:.0}px] desktop:top-[{y:.0}px] phone:left-0 phone:bottom-0 phone:w-full \
+                 phone:items-center phone:pb-safe flex-col pointer-events-auto skin-popover phone:rounded-b-none"
             );
             // What is below it shouldn't get that.
             let props = [val("class", class), val("events", "pointerdown")];

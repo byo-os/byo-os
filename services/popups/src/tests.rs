@@ -483,3 +483,77 @@ fn items_of_others_come_after_those_of_a_menu() {
     has(&out, "content=New");
     has(&out, "content=Quit");
 }
+
+const LONG: &str = "!resize 9 p1-l0 width=200 height=700";
+
+fn on_a_phone() -> Test<impl Fn() -> String> {
+    let mut t = start();
+    t.send("+appearance settings:look device=phone");
+    t.send("!resize 1 screen width=390 height=844");
+    t
+}
+
+#[test]
+fn submenus_take_the_place_of_their_menu() {
+    let mut t = on_a_phone();
+    t.send(MENU);
+    let out = t.send("!resize 1 p1-l0 width=200 height=150");
+    // Below what the finger covers
+    has(&out, "left-[100px] top-[216px]");
+    has_not(&out, "p1-l0-back");
+    // There is no keyboard.
+    has_not(&out, "Ctrl");
+    // A finger is on it before it presses it.
+    t.send("!pointerenter 0 p1-l0-i3 client-x=110 client-y=300");
+    assert_eq!(t.at(), [Some(3)]);
+    let out = t.send("!click 0 p1-l0-i3 button=0");
+    has(&out, "-view p1-l0");
+    has(&out, "+view p1-l1-back ");
+    has(&out, "content=More");
+    has(&out, "content=Deep");
+    has_not(&out, "?measure");
+    let out = t.send("!resize 2 p1-l1 width=180 height=100");
+    has(&out, "left-[100px] top-[216px]");
+    let out = t.send("!click 1 p1-l1-back button=0");
+    has(&out, "+view p1-l0 ");
+    has(&out, "-view p1-l1");
+    assert_eq!(t.at(), [None]);
+}
+
+#[test]
+fn large_menus_come_from_below() {
+    let mut t = on_a_phone();
+    t.send(MENU);
+    let out = t.send(LONG);
+    has(&out, "left-[0px] top-[144px]");
+    has(&out, "w-[390px]");
+    has(&out, "bg-black/40");
+    has(&out, "+view p1-l0-grip ");
+    // It follows the finger, and comes back if that wasn't far.
+    t.send("!pointerdown 0 p1-l0-grip client-y=150 pointer-id=3");
+    let out = t.send("!pointermove 0 p1-l0-grip client-y=170");
+    has(&out, "top-[164px]");
+    has_not(&out, "transition=");
+    t.now += Duration::from_millis(500);
+    let out = t.send("!pointerup 0 p1-l0-grip client-y=170");
+    has(&out, "top-[144px]");
+    has_not(&out, "!close");
+    // Far enough
+    t.send("!pointerdown 1 p1-l0-grip client-y=150");
+    t.send("!pointermove 1 p1-l0-grip client-y=500");
+    let out = t.send("!pointerup 1 p1-l0-grip client-y=500");
+    has(&out, "!close 0 a:p reason=dismissed");
+}
+
+#[test]
+fn holding_something_does_not_choose() {
+    let mut t = on_a_phone();
+    t.send(MENU);
+    t.send("!resize 1 p1-l0 width=200 height=150");
+    t.send("!pointerenter 0 p1-l0-i0 client-x=110 client-y=220");
+    t.now += Duration::from_secs(1);
+    let out = t.send("!pointerup 0 p1-l0-i0 client-x=112 client-y=222");
+    has_not(&out, "!activate");
+    let out = t.send("!pointerup 1 p1-l0-i0 client-x=112 client-y=240");
+    has(&out, "!activate 0 a:one");
+}

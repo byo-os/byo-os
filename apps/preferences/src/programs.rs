@@ -5,9 +5,11 @@ use byo::{Command, Prop};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::val;
 use byo_kit::page::{Page, cut};
+use byo_kit::props::get;
 
-use crate::parts::{app_icon, card, row_with_icon};
+use crate::parts::{app_icon, card, row, row_with_icon, select};
 use crate::privacy::Privacy;
+use crate::settings::Settings;
 
 pub const NAME: &str = "programs";
 
@@ -24,6 +26,21 @@ pub struct Programs {
 
 fn local(object: &Object) -> &str {
     object.id.rsplit(':').next().unwrap_or(&object.id)
+}
+
+/// Where apps show their sidebar on a phone. `look` has the props of the `appearance`, which says if this is one.
+pub fn draw_tabs(look: &[Prop], settings: &Settings, page: &mut Page) {
+    if get(look, "device") != Some("phone") {
+        return;
+    }
+    card("sidebars", "Navigation", page, |page| {
+        let note = "Where apps show their sections";
+        row("sidebars-tabs-r", "Sidebars", note, page, |page| {
+            let options = "=Based on app\ntabs=Tabs at the bottom\npages=Separate page";
+            let chosen = settings.get("sidebars-navigation-tabs");
+            select("opt-sidebars-navigation-tabs", options, chosen, page);
+        });
+    });
 }
 
 impl Programs {

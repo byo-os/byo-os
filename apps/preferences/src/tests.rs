@@ -920,6 +920,20 @@ fn settings_of_apps() {
 }
 
 #[test]
+fn tabs_on_a_phone() {
+    let mut t = Test::with_settings();
+    t.send("+application apps:maps name=Maps { +action apps:maps_settings label=S name=settings }");
+    has_not(
+        &t.send("!activate 0 to-programs"),
+        "sidebars-navigation-tabs",
+    );
+    let out = t.send("@appearance s:look device=phone");
+    has(&out, "+select opt-sidebars-navigation-tabs");
+    let out = t.send("!change 0 opt-sidebars-navigation-tabs value=tabs");
+    has(&out, ".set set-sidebars-navigation-tabs value=tabs");
+}
+
+#[test]
 fn speech() {
     let mut t = Test::with_settings();
     t.send("+speech speech:main voices='say:Anna=Anna – German (DE)'");

@@ -11,6 +11,8 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::customize::Dialog;
+use crate::menus::{self, Title};
+use crate::phone;
 use crate::state::{Daemon, expansion_prefix, number};
 use crate::toolbar::{self, SOLID, Spot};
 
@@ -27,11 +29,16 @@ pub const COMMON: [(&str, &str); 3] = [
 /// Between two things, as in the classes of the row
 const GAP: f64 = 8.0;
 
-/// What the button for all that has no space needs
-const MORE: f64 = 32.0 + GAP;
+/// What the button for all that has no space needs. On a phone, it is larger, as all are.
+fn more() -> f64 {
+    GAP + if phone::is_on() { 38.0 } else { 32.0 }
+}
 
-/// For things without a `min-width` that get smaller by themselves
-const LEAST: f64 = 48.0;
+/// For things without a `min-width` that get smaller by themselves. On a phone, others go sooner, so that one
+/// can still read a title.
+fn least() -> f64 {
+    if phone::is_on() { 120.0 } else { 48.0 }
+}
 
 /// One thing in a toolbar
 #[derive(Debug)]
@@ -117,7 +124,7 @@ impl Item {
             "flexible-space" => 0.0,
             "space" => 16.0,
             "separator" => 1.0,
-            _ if self.is("flexible") => number(self.get("min-width")).unwrap_or(LEAST),
+            _ if self.is("flexible") => number(self.get("min-width")).unwrap_or_else(least),
             _ => self.width,
         }
     }
@@ -154,7 +161,10 @@ pub struct Bar {
     /// The names of those that there is no space for
     pub over: HashSet<String>,
     is_open: bool,
+    /// There is a button for more.
     has_more: bool,
+    /// The menus of the app are behind it, too, as on a phone.
+    has_menus: bool,
     menu: Option<&'static str>,
 }
 
@@ -222,7 +232,8 @@ impl Bar {
             let left: Vec<f64> = left.map(needs).collect();
             left.iter().sum::<f64>() + GAP * left.len().saturating_sub(1) as f64
         };
-        if sum(&over) <= self.width + 0.5 {
+        let all = self.width - if self.has_menus { more() } else { 0.0 };
+        if sum(&over) <= all + 0.5 {
             return over;
         }
         let items = shown.iter().filter_map(|n| self.item(n)).enumerate();
@@ -232,7 +243,7 @@ impl Bar {
             .collect();
         items.sort_by(|a, b| a.0.total_cmp(&b.0).then(b.1.cmp(&a.1)));
         for (.., name) in items {
-            if sum(&over) <= self.width - MORE + 0.5 {
+            if sum(&over) <= self.width - more() + 0.5 {
                 break;
             }
             over.insert(name.to_owned());
@@ -294,12 +305,35 @@ impl Bar {
         [Prop::val("class", class), Prop::val("events", events)]
     }
 
-    fn root_props(&self) -> [Prop; 3] {
+    /// Whether it is below everything else now
+    fn is_at_bottom(&self) -> bool {
+        phone::is_on() && self.get("place") == "bottom"
+    }
+
+    /// The classes that the app wants. Where it is at the bottom, those about the top aren't right.
+    fn own_class(&self) -> String {
+        let own = self.get("class");
+        if !self.is_at_bottom() {
+            return own.to_owned();
+        }
+        let is_about_place = |class: &&str| {
+            let class = class.rsplit(':').next().unwrap_or(class);
+            class.contains("safe") || class.starts_with("h-") || class.starts_with("min-h-")
+        };
+        let rest = own.split_whitespace().filter(|c| !is_about_place(c));
+        let rest: Vec<&str> = rest.collect();
+        format!(
+            "{} w-full h-safe-bottom-offset-toolbar-sm pb-safe px-safe-or-3 border-t border-line-faint",
+            rest.join(" ")
+        )
+    }
+
+    fn root_props(&self) -> Vec<Prop> {
         let class = format!(
             "min-h-tool shrink-0 flex-row items-center gap-tool skin-toolbar {}",
-            self.get("class")
+            self.own_class()
         );
-        [
+        let mut props = vec![
             Prop::val("class", class),
             Prop::val(
                 "events",
@@ -310,7 +344,11 @@ impl Bar {
             ),
             // Tab goes to one of the buttons, and arrows to the others.
             Prop::flag("focus-group"),
-        ]
+        ];
+        // It is the last one of a column then.
+        let order = self.is_at_bottom().then(|| Prop::val("order", "1000000"));
+        props.extend(order);
+        props
     }
 
     /// `held` is the order of the one that is dragged.
@@ -339,7 +377,13 @@ impl Bar {
 
     fn draw_more(&self, em: &mut Em) -> io::Result<()> {
         let props = [
-            Prop::val("icon", "sf:chevron.right.2 fd:pan-end sf:ellipsis"),
+            Prop::val(
+                "icon",
+                match phone::is_on() {
+                    true => "sf:ellipsis fd:view-more-symbolic fd:open-menu",
+                    false => "sf:chevron.right.2 fd:pan-end sf:ellipsis",
+                },
+            ),
             Prop::val("label", "More"),
             Prop::val("variant", "bubble"),
             Prop::val(SOLID, self.is_solid().to_string()),
@@ -500,6 +544,7 @@ impl Bars {
             over: HashSet::new(),
             is_open: false,
             has_more: false,
+            has_menus: false,
             menu: None,
         });
         bar.props = props;
@@ -686,6 +731,7 @@ impl Bars {
             let item = bar.item(n);
             item.is_some_and(|i| !self.buttons_of(i).is_empty())
         });
+        let has_more = has_more || bar.has_menus;
         let dialog = self.dialog.as_ref().filter(|d| d.bar == id);
         let is_open = dialog.is_some();
         let held = dialog.and_then(Dialog::held_at);
@@ -769,6 +815,52 @@ impl Bars {
             true => self.draw_covers(out),
             false => Ok(()),
         }
+    }
+
+    /// The menus of apps may be others now, or this is on a phone, or not any more. Say with `is_other` that
+    /// it is the latter, as toolbars look different then.
+    pub fn update_menus(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        menus: &menus::Menus,
+        is_other: bool,
+    ) -> io::Result<()> {
+        let ids: Vec<String> = self.bars.keys().cloned().collect();
+        for id in ids {
+            let Some(bar) = self.bars.get_mut(&id) else {
+                continue;
+            };
+            // An app can have others, such as one for the style of a text.
+            let is_at_top = bar.get("class").contains("safe-top") && !bar.is_at_bottom();
+            let can = phone::is_on() && is_at_top && bar.get("menus") != "false";
+            let has_menus = can && !menus.of(&id, bar.get("window")).is_empty();
+            if is_other {
+                let mut props = bar.root_props();
+                if !bar.is_at_bottom() {
+                    props.push(Prop::remove("order"));
+                }
+                // The button has another icon there.
+                let had_more = std::mem::take(&mut bar.has_more);
+                frame(&mut *out, |em| {
+                    em.patch("view", &bar.part("root"), &props)?;
+                    match had_more {
+                        true => em.destroy("view", &bar.part("end")),
+                        false => Ok(()),
+                    }
+                })?;
+            }
+            if bar.has_menus != has_menus || is_other {
+                bar.has_menus = has_menus;
+                self.arrange(&mut *out, daemon, &id)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The menus that the button with more has to show, for a toolbar
+    fn has_menus(&self, id: &str) -> bool {
+        self.bars.get(id).is_some_and(|b| b.has_menus)
     }
 
     fn arrange_all(&mut self, out: Out, daemon: &mut Daemon, name: &str) -> io::Result<()> {
@@ -855,6 +947,7 @@ impl Bars {
         kind: &str,
         (id, part): &(String, String),
         props: &[Prop],
+        menus: &menus::Menus,
     ) -> io::Result<Answer> {
         if id.is_empty() {
             if let Some(setting) = part.strip_prefix("set-").filter(|_| kind == "change") {
@@ -872,7 +965,7 @@ impl Bars {
         match (kind, part.as_str()) {
             ("resize", "row") => {
                 let width = get(props, "width").and_then(number).unwrap_or(0.0);
-                bar.width = width + if bar.has_more { MORE } else { 0.0 };
+                bar.width = width + if bar.has_more { more() } else { 0.0 };
                 self.arrange(out, daemon, id)?;
             }
             ("resize", part) => {
@@ -917,6 +1010,10 @@ impl Bars {
                     .map(|i| self.buttons_of(i))
                     .filter(|b| !b.is_empty())
                     .collect();
+                let titles: Vec<Title> = match self.has_menus(id) {
+                    true => menus.of(id, bar.get("window")),
+                    false => Vec::new(),
+                };
                 frame(out, |em| {
                     em.upsert_with("popup", &bar.part("over"), &popup, |em| {
                         for (n, group) in groups.iter().enumerate() {
@@ -928,7 +1025,11 @@ impl Bars {
                                 draw_entry(em, daemon, bar, button)?;
                             }
                         }
-                        Ok(())
+                        if !groups.is_empty() && !titles.is_empty() {
+                            let line = [Prop::val("type", "separator")];
+                            em.upsert("menu-item", &bar.part("lineapp"), &line)?;
+                        }
+                        menus::draw(em, &titles, |name| bar.part(name))
                     })
                 })?;
             }

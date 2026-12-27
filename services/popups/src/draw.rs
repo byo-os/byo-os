@@ -3,6 +3,7 @@
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut};
 
+use crate::phone;
 use crate::place::EDGE;
 use crate::{Level, Object, Popup, Popups, has_more, is, is_separator, text};
 
@@ -61,7 +62,11 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
         // What is behind a menu that stays can be used, unless one is choosing something in it.
         let lets_through = popup.stays && popup.levels.len() == 1;
         let events = if lets_through { "none" } else { "auto" };
-        let class = format!("absolute left-0 top-0 w-full h-full pointer-events-{events}");
+        let last = popup.levels.len() - 1;
+        let is_sheet =
+            popups.is_stacked(popup) && popups.spot_of(popup, last).is_some_and(|s| s.is_sheet);
+        let dark = if is_sheet { " bg-black/40" } else { "" };
+        let class = format!("absolute left-0 top-0 w-full h-full pointer-events-{events}{dark}");
         let mut props = vec![
             val("class", class),
             val(
@@ -85,11 +90,20 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
         page.put("view", id, &props);
     });
     let object = popups.tree.get(&popup.id);
-    let levels = popup.levels.iter().enumerate().map(|(i, level)| {
-        Part::new("view", level_id(number, i), |_, page| {
-            draw_level(popups, popup, object, i, level, page);
-        })
-    });
+    let first = match popups.is_stacked(popup) {
+        true => popup.levels.len() - 1,
+        false => 0,
+    };
+    let levels = popup
+        .levels
+        .iter()
+        .enumerate()
+        .skip(first)
+        .map(move |(i, level)| {
+            Part::new("view", level_id(number, i), |_, page| {
+                draw_level(popups, popup, object, i, level, page);
+            })
+        });
     std::iter::once(behind).chain(levels).collect()
 }
 
@@ -113,13 +127,23 @@ fn draw_level(
     } else {
         "opacity-0"
     };
-    let (x, y) = at.unwrap_or((EDGE, EDGE));
+    let is_stacked = popups.is_stacked(open);
+    let is_sheet = is_stacked && popups.spot_of(open, index).is_some_and(|s| s.is_sheet);
+    let (x, y) = at.unwrap_or(match is_stacked {
+        // One that is a sheet comes from there.
+        true => (EDGE, screen.y + screen.h),
+        false => (EDGE, EDGE),
+    });
     let least = popup.filter(|_| index == 0).map_or(0.0, |p| {
         let own = text(p, "min-width").parse().unwrap_or(0.0);
         let anchor = level.anchor.filter(|_| is(p, "match-width"));
         anchor.map_or(own, |a| a.w.max(own))
     });
-    let most = (screen.h - 2.0 * EDGE).max(60.0);
+    let most = match is_stacked {
+        true => screen.h * 0.85,
+        false => screen.h - 2.0 * EDGE,
+    }
+    .max(60.0);
     let is_plain = popups.is_plain();
     let plain = match (is_plain, is_list) {
         (_, true) => "skin-menu-plain skin-select-list",
@@ -131,14 +155,31 @@ fn draw_level(
          flex-col overflow-y-scroll skin-menu {plain} {look}",
         least.max(140.0)
     );
+    let class = match (is_stacked, is_sheet) {
+        (false, _) => class,
+        (true, false) => format!("{class} max-w-[{:.0}px]", screen.w - 2.0 * EDGE),
+        (true, true) => format!(
+            "{class} w-[{:.0}px] rounded-none rounded-t-2xl pb-safe",
+            screen.w
+        ),
+    };
     let events = "resize, pointerdown, pointermove";
-    let props = [val("class", class), val("events", events)];
+    let mut props = vec![val("class", class), val("events", events)];
+    if is_sheet && open.pull.is_none() {
+        props.push(val("transition", "top 300ms ease-out"));
+    }
     page.put_with("view", &level_id(number, index), &props, |page| {
         // Without any, all text starts as far from the edge as in other menus.
         let has_marks = !is_list && (popups.has_marks() || items.iter().any(|i| is(i, "checked")));
         let has_icons = items.iter().any(|i| !text(i, "icon").is_empty());
         if open.stays {
             draw_title(popups, popup, number, index, level, page);
+        }
+        if is_sheet {
+            phone::draw_grip(page, number, index);
+        }
+        if is_stacked && index > 0 {
+            phone::draw_back(page, number, index, popups.tree.get(&level.menu));
         }
         for (i, item) in items.iter().enumerate() {
             let id = item_id(number, index, i);
@@ -156,6 +197,7 @@ fn draw_level(
                 has_marks,
                 has_icons,
                 is_plain,
+                is_phone: is_stacked,
                 keys: popups.keys,
             };
             draw_item(item, &id, look, page);
@@ -219,6 +261,8 @@ struct Look {
     is_list: bool,
     /// Whether the theme has no glass
     is_plain: bool,
+    /// Long labels are cut off, and there are no keys.
+    is_phone: bool,
     keys: byo_kit::keys::KeyStyle,
 }
 
@@ -229,6 +273,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         has_icons,
         is_list,
         is_plain,
+        is_phone,
         keys,
     } = look;
     let is_disabled = is(item, "disabled");
@@ -289,7 +334,10 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
                 name => page.put("icon", &id, &[val("name", name), val("size", "16"), class]),
             }
         }
-        let class = format!("text-sm whitespace-nowrap shrink-0 {color}");
+        let class = match is_phone {
+            true => format!("text-sm truncate min-w-0 {color}"),
+            false => format!("text-sm whitespace-nowrap shrink-0 {color}"),
+        };
         let label = cut(text(item, "label"), 60);
         page.text(&format!("{id}-label"), &label, &class);
         page.view(&format!("{id}-space"), "grow", |_| ());
@@ -304,6 +352,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         let more = match has_more(item) {
             true if is_plain => String::new(),
             true => "›".to_owned(),
+            false if is_phone => String::new(),
             false => keys.show(text(item, "shortcut")),
         };
         if !more.is_empty() {

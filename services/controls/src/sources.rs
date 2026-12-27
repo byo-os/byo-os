@@ -10,8 +10,10 @@ use std::io;
 use byo::protocol::Prop;
 
 use crate::bars::{Answer, Em, Out};
+use crate::bottom::{Entries, Entry};
 use crate::forms::{class, frame, text};
 use crate::list::Ranges;
+use crate::phone;
 use crate::state::{Daemon, expansion_prefix, number};
 
 const LIST: &str = "source-list";
@@ -30,6 +32,8 @@ struct List {
     asked: usize,
     /// What is pressed and could be dragged, and where that was
     pressed: Option<(usize, (f64, f64))>,
+    /// What a finger is on, which is chosen once that is lifted, as it may only want to scroll
+    touched: Option<usize>,
 }
 
 struct Item {
@@ -49,6 +53,8 @@ pub struct Sources {
     items: HashMap<String, Item>,
     /// By the start of the IDs of their parts
     prefixes: HashMap<String, String>,
+    /// The list in which someone has just chosen something, for a `navigation-view` around it
+    chosen: Option<String>,
 }
 
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -180,13 +186,21 @@ impl Item {
         ))
     }
 
+    /// What it wants to hear about
+    fn events(&self, is_draggable: bool) -> Prop {
+        let events = match is_draggable && !self.is("heading") {
+            true => "pointerdown, pointermove, pointerup, pointercancel, dblclick",
+            false => match phone::is_on() {
+                true => "pointerdown, pointerup, pointercancel, dblclick",
+                false => "pointerdown, dblclick",
+            },
+        };
+        Prop::val("events", events)
+    }
+
     fn draw(&self, em: &mut Em, list: Option<&List>) -> io::Result<()> {
         let is_draggable = list.is_some_and(|l| is_set(&l.props, "draggable"));
-        let events = match is_draggable && !self.is("heading") {
-            true => "pointerdown, pointermove, pointerup, dblclick",
-            false => "pointerdown, dblclick",
-        };
-        let mut root = vec![self.look(list), Prop::val("events", events)];
+        let mut root = vec![self.look(list), self.events(is_draggable)];
         root.extend((is_draggable && !self.is("heading")).then(|| Prop::flag("draggable")));
         let label = self.get("label");
         if !label.is_empty() {
@@ -296,6 +310,7 @@ impl Sources {
             current: None,
             asked: 0,
             pressed: None,
+            touched: None,
         });
         // The app only decides about it when it says something new.
         let is_new = list.props.get("selected") != props.get("selected");
@@ -390,6 +405,17 @@ impl Sources {
         })
     }
 
+    /// This is on a phone now, or not any more.
+    pub fn update_phone(&self, out: Out) -> io::Result<()> {
+        frame(out, |em| {
+            self.items.values().try_for_each(|item| {
+                let list = self.lists.get(&item.list);
+                let is_draggable = list.is_some_and(|l| is_set(&l.props, "draggable"));
+                em.patch("view", &item.part("root"), &[item.events(is_draggable)])
+            })
+        })
+    }
+
     /// The list or item that an object of an expansion belongs to, and which part of it that is
     pub fn owner_of(&self, part: &str) -> Option<(String, String)> {
         let part = part.rsplit(':').next().unwrap_or(part);
@@ -433,7 +459,74 @@ impl Sources {
         props.extend(seat);
         let seq = daemon.next_seq("select");
         frame(&mut *out, |em| em.event("select", seq, id, &props))?;
+        self.chosen = Some(id.to_owned());
         self.refresh(out, id)
+    }
+
+    /// The list in which someone has chosen something since the last time
+    pub fn take_chosen(&mut self) -> Option<String> {
+        self.chosen.take()
+    }
+
+    /// The list of a `navigation-view`: the one that it names, one directly in it, or else the only one of
+    /// its app.
+    pub fn list_of(&self, view: &str, name: Option<&str>) -> Option<&str> {
+        let app = view.split_once(':').map_or("", |(app, _)| app);
+        let is_of_app = |id: &&String| id.split_once(':').is_some_and(|(a, _)| a == app);
+        if let Some(name) = name.filter(|n| !n.is_empty()) {
+            let id = format!("{app}:{name}");
+            return self.lists.get_key_value(&id).map(|(id, _)| id.as_str());
+        }
+        let is_in = |l: &List| l.props.get("in").is_some_and(|i| i == view);
+        if let Some((id, _)) = self.lists.iter().find(|(_, l)| is_in(l)) {
+            return Some(id);
+        }
+        let mut all = self.lists.keys().filter(is_of_app);
+        let only = all.next().filter(|_| all.next().is_none())?;
+        Some(only)
+    }
+
+    /// What one can choose in a list, for tabs. There are none if something has no name.
+    pub fn entries(&self, id: &str) -> Option<Entries> {
+        let list = self.lists.get(id)?;
+        let mut items: Vec<&Item> = self.items.values().filter(|i| i.list == id).collect();
+        items.sort_unstable_by_key(|i| i.index);
+        let is_complete = !items.is_empty() && items.len() >= list.count();
+        items.retain(|i| !i.is("heading"));
+        let is_inside = |i: &Item| i.props.get("level").and_then(|l| number(l)) > Some(0.0);
+        let (others, own): (Vec<&Item>, Vec<&Item>) = items
+            .into_iter()
+            .partition(|i| is_inside(i) || i.is("disabled"));
+        if own.iter().any(|i| i.get("label").is_empty()) {
+            return None;
+        }
+        let entry = |item: &Item| Entry {
+            index: item.index,
+            label: item.get("label").to_owned(),
+            icon: item.get("icon").to_owned(),
+            badge: item.get("badge").to_owned(),
+            count: item.get("count").to_owned(),
+        };
+        Some(Entries {
+            list: id.to_owned(),
+            all: own.into_iter().map(entry).collect(),
+            has_others: !others.is_empty(),
+            is_complete,
+            selected: list.current,
+        })
+    }
+
+    /// Choose something with a tab. For the app, that is the same as in the list.
+    pub fn choose_for(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        index: usize,
+        props: &[Prop],
+    ) -> io::Result<()> {
+        let seat = get(props, "seat").map(|s| Prop::val("seat", s.to_owned()));
+        self.choose(out, daemon, id, index, seat)
     }
 
     pub fn on_event(
@@ -482,11 +575,19 @@ impl Sources {
         match kind {
             // What the others do is up to the app, but it is about this item then.
             "pointerdown" if !is_primary => {
+                list.touched = None;
                 if !list.selected.contains(index) {
                     self.choose(out, daemon, &id, index, seat)?;
                 }
                 return Ok(false.into());
             }
+            "pointerdown" if phone::is_on() => list.touched = Some(index),
+            "pointerup" if phone::is_on() => {
+                if list.touched.take() == Some(index) {
+                    self.choose(out, daemon, &id, index, seat)?;
+                }
+            }
+            "pointercancel" => list.touched = None,
             "pointerdown" => {
                 let is_draggable = is_set(&list.props, "draggable");
                 list.pressed = is_draggable.then(|| (index, place(props)));

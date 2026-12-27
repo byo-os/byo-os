@@ -11,6 +11,9 @@ use crate::expand::{control_height, control_text};
 use crate::keys;
 use crate::state::{Daemon, expansion_prefix, number};
 
+#[path = "choice.rs"]
+mod choice;
+
 const KINDS: [&str; 7] = [
     "switch",
     "radio-group",
@@ -50,6 +53,9 @@ struct Form {
     block: Option<f64>,
     /// How much room there is for those
     room: Option<f64>,
+    /// The options have no space next to each other, so they are in a menu, which can be open.
+    is_menu: bool,
+    is_open: bool,
 }
 
 #[derive(Default)]
@@ -217,6 +223,7 @@ impl Form {
         match self.kind.as_str() {
             "switch" => self.draw_switch(em),
             "radio-group" => self.draw_radios(em),
+            "segmented" if self.is_menu => self.draw_menu(em, self.get("class")),
             "segmented" => self.draw_segments(em, "root", self.get("class")),
             "tabs" => self.draw_tabs(em),
             "stepper" => self.draw_stepper(em),
@@ -421,6 +428,7 @@ impl Form {
 
     fn draw_tab_bar(&self, em: &mut Em) -> io::Result<()> {
         match self.is_themed {
+            _ if self.is_menu => self.draw_menu(em, ""),
             true => self.draw_folders(em),
             false => self.draw_segments(em, "bar", "max-w-full"),
         }
@@ -565,7 +573,7 @@ impl Form {
         };
         let size = match self.is_themed {
             true => "w-full flex-1 min-h-0",
-            false => "w-7 h-full shrink-0",
+            false => "w-7 phone:w-11 h-full shrink-0",
         };
         let props = [
             class(format!(
@@ -833,6 +841,8 @@ impl Forms {
                 is_pressed: false,
                 block: None,
                 room: None,
+                is_menu: false,
+                is_open: false,
             }
         });
         form.block = self.block;
@@ -841,6 +851,7 @@ impl Forms {
             swept = form.sweeps();
         }
         form.props = props;
+        form.is_menu = form.wants_menu();
         self.prefixes.insert(form.prefix.clone(), id.to_owned());
         frame(out, |em| {
             let mut inside = Emitter::new(Vec::new());
@@ -872,6 +883,24 @@ impl Forms {
                 form.draw_differently(em)?;
             }
             Ok(())
+        })
+    }
+
+    /// This is on a phone now, or not any more.
+    pub fn update_phone(&mut self, out: Out) -> io::Result<()> {
+        let mut forms = self.forms.values_mut();
+        frame(out, |em| {
+            forms.try_for_each(|form| {
+                let is_menu = form.wants_menu();
+                if form.is_menu == is_menu {
+                    return Ok(());
+                }
+                form.is_menu = is_menu;
+                form.draw_again(em)?;
+                form.drop_other(em)?;
+                form.is_open = false;
+                Ok(())
+            })
         })
     }
 
@@ -948,8 +977,32 @@ impl Forms {
             frame(out, |em| em.patch("view", &form.part("fill"), &form.fill()))?;
             return Ok(true);
         }
+        if (kind, part.as_str()) == ("close", "menu") {
+            return frame(out, |em| {
+                form.close_menu(em)?;
+                form.is_open = false;
+                form.draw_again(em)
+            })
+            .map(|()| true);
+        }
         if form.is("disabled") && !matches!(kind, "focus" | "blur") {
             return Ok(false);
+        }
+        let opens = match kind {
+            "pointerdown" => get("button").unwrap_or("0") == "0",
+            "keydown" => matches!(get("key"), Some("Enter" | " ")),
+            _ => false,
+        };
+        if form.is_menu && opens {
+            if form.is_open {
+                return Ok(true);
+            }
+            form.is_open = true;
+            return frame(out, |em| {
+                form.draw_again(em)?;
+                form.open_menu(em, seat)
+            })
+            .map(|()| true);
         }
         // What it is told to become
         let mut value = None;
@@ -963,6 +1016,11 @@ impl Forms {
                 form.is_pressed = false;
             }
             ("focus" | "blur", _) => form.has_focus = kind == "focus",
+            ("activate", part) => {
+                let index = part.strip_prefix("pick").and_then(|i| i.parse().ok());
+                let option = index.and_then(|i: usize| form.options().get(i).copied());
+                value = option.map(|(v, _)| v.to_owned());
+            }
             ("pointerdown", _) if get("button").unwrap_or("0") != "0" => return Ok(false),
             ("pointerdown", part) => {
                 match form.kind.as_str() {
@@ -1104,6 +1162,9 @@ impl Forms {
             return Ok(false);
         };
         self.prefixes.remove(&form.prefix);
+        if form.is_open {
+            frame(out, |em| form.close_menu(em))?;
+        }
         if form.sweeps() {
             frame(out, |em| em.destroy("timer", &form.part("sweep")))?;
         }

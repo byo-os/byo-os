@@ -9,6 +9,8 @@ use byo::protocol::Prop;
 use std::collections::HashMap;
 
 use crate::keys;
+use crate::phone;
+use crate::refresh;
 use crate::signs::Sign;
 use crate::state::{ControlState, KindState};
 
@@ -1128,6 +1130,22 @@ pub fn expand_scroll_view<W: io::Write>(
     // Start root — scroll events are caught here (stable during overscroll)
     // and forwarded to the viewport via forward() for nested dispatch.
     let scroll_events = format!("scroll forward({id}-viewport)");
+    let refreshes = refresh::can(&state.props);
+    let has_more = refreshes && phone::is_on();
+    let sign = refresh::sign(state, 0.0);
+    let sign = sign.iter().filter(|p| !matches!(p, Prop::Remove { .. }));
+    let sign: Vec<Prop> = sign
+        .cloned()
+        .chain([Prop::val("enter", "rotate-0")])
+        .collect();
+    let pull = [
+        &[Prop::val(
+            "class",
+            "relative w-full shrink-0 pointer-events-none",
+        )][..],
+        &refresh::space(state),
+    ]
+    .concat();
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class.as_str()}
             events={scroll_events.as_str()}
@@ -1135,6 +1153,21 @@ pub fn expand_scroll_view<W: io::Write>(
             if !height.is_empty() { height={height} }
             if state.props.contains_key("hidden") { hidden }
         {
+            if refreshes {
+                +view {format!("{id}-pull")} {..&pull} {
+                    +view {format!("{id}-pull-place")}
+                        class="absolute left-0 top-0 w-full h-12 flex items-center justify-center"
+                    {
+                        +view {format!("{id}-pull-sign")} {..&sign} {
+                            for i in 0..refresh::LINES {
+                                +view {format!("{id}-pull-l{i}")} class={refresh::line(i).0} {
+                                    +view {format!("{id}-pull-m{i}")} class={refresh::line(i).1}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             +view {format!("{id}-viewport")} class={viewport_class}
                 overflow-x={overflow_x}
                 overflow-y={overflow_y}
@@ -1145,6 +1178,11 @@ pub fn expand_scroll_view<W: io::Write>(
                 events="resize"
             {
                 ::_ {}
+                // Fingers can only pull at what can be scrolled.
+                if has_more {
+                    +view {format!("{id}-more")} class="absolute left-0 w-px h-px pointer-events-none"
+                        top="100%"
+                }
             }
             if show_y {
                 +scrollbar {format!("{id}-scrollbar-y")}
@@ -1224,6 +1262,7 @@ pub fn patch_scroll_view_state<W: io::Write>(
     let id = &state.id_prefix;
     let style = bar_style(&state.props, "scrollbar");
     byo_write!(em, @view {format!("{id}-viewport")} class={scroll_viewport_class(state)})?;
+    refresh::patch(em, state, 0.0)?;
     if style == "none" {
         return Ok(());
     }

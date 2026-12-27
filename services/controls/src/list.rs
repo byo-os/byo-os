@@ -14,7 +14,11 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 
 use crate::expand::split_classes;
+use crate::phone;
 use crate::state::{expansion_prefix, number};
+
+#[path = "swipe.rs"]
+mod swipe;
 
 /// More than this many pixels, and graphics cards count them wrong.
 const MAX_LENGTH: f64 = 8_000_000.0;
@@ -200,6 +204,12 @@ impl Space {
     }
 }
 
+/// How wide a list on a phone probably is, until that is known
+const PHONE_WIDTH: f64 = 380.0;
+
+/// How high the items of a table are at least that has its columns below each other
+const FOLDED: f64 = 60.0;
+
 struct List {
     /// Empty if it isn't a table
     columns: Vec<Column>,
@@ -224,6 +234,8 @@ struct List {
     /// Which item was pressed, and where, while it can still be dragged. The flag says that it was
     /// selected before, maybe with others that are dragged as well.
     pressed: Option<(usize, (f64, f64), bool)>,
+    /// What a finger is on, which is chosen once that is lifted, as it may only want to scroll or swipe
+    touched: Option<usize>,
     /// The items that the app was last asked for.
     asked: Option<(usize, usize)>,
     /// The `!range` that the app hasn't acknowledged yet, and since when
@@ -243,6 +255,8 @@ struct Item {
     is_editing: bool,
     /// How it gets to another place, if that isn't at once: the `transition` that the app wants
     moves: String,
+    /// What it wants for `swipe` and `swipe-start`, if it isn't what the list says
+    swipes: HashMap<&'static str, String>,
     /// What it looks like now.
     shown: Vec<Prop>,
 }
@@ -256,6 +270,7 @@ pub struct Lists {
     sequences: HashMap<&'static str, u64>,
     /// How much the theme wants around the items, if it says that.
     space: Option<f64>,
+    swipes: swipe::Swipes,
 }
 
 fn flag(props: &[Prop], name: &str) -> bool {
@@ -321,9 +336,41 @@ impl List {
         width.min((self.size.0 - others).max(100.0))
     }
 
+    /// Whether all columns can't be next to each other on this phone. Then the first one is a line of its own, and
+    /// the next two are below it, without a header.
+    fn is_folded(&self) -> bool {
+        if !phone::is_on() || self.columns.len() < 2 {
+            return false;
+        }
+        let space = if self.size.0 > 0.0 {
+            self.size.0
+        } else {
+            PHONE_WIDTH
+        };
+        self.columns.iter().map(|c| c.width).sum::<f64>() > space
+    }
+
+    fn cell_width(&self, at: usize) -> Prop {
+        match (self.is_folded(), at) {
+            (false, _) => px("width", self.width_of(at)),
+            (true, 0) => Prop::val("width", "100%"),
+            (true, _) => Prop::val("width", "auto"),
+        }
+    }
+
     /// The place for what an item has in a column, and what else it is
     fn cell(&self, at: usize, skin: &str) -> [Prop; 2] {
         let column = &self.columns[at];
+        if self.is_folded() {
+            let class = match at {
+                0 => "h-3/5 shrink-0 flex-row items-center px-item pt-1 overflow-clip",
+                1 | 2 => {
+                    "h-2/5 min-w-0 flex-row items-center pl-item pb-1.5 overflow-clip opacity-70"
+                }
+                _ => "hidden",
+            };
+            return [Prop::val("class", class), self.cell_width(at)];
+        }
         // The last one gets the rest.
         let grow = if at + 1 == self.columns.len() {
             "flex-1"
@@ -335,18 +382,25 @@ impl List {
             format!("h-full flex-row items-center px-item overflow-clip {grow} {side} {skin}");
         [
             Prop::val("class", class.trim().to_owned()),
-            px("width", self.width_of(at)),
+            self.cell_width(at),
         ]
+    }
+
+    fn header_look(&self) -> Prop {
+        if self.is_folded() {
+            return Prop::val("class", "hidden");
+        }
+        // It goes from edge to edge, but its columns are where those of the items are.
+        let sides = Space::sides(&self.classes().1);
+        let class =
+            format!("relative w-full h-list-header shrink-0 flex-row skin-list-header {sides}");
+        Prop::val("class", class)
     }
 
     fn draw_header(&self, em: &mut Emitter<impl Write>) -> io::Result<()> {
         let part = |name: String| format!("{}-{name}", self.prefix);
         let sorted = self.props.get("sort").map(String::as_str);
-        // It goes from edge to edge, but its columns are where those of the items are.
-        let sides = Space::sides(&self.classes().1);
-        let class =
-            format!("relative w-full h-list-header shrink-0 flex-row skin-list-header {sides}");
-        let head = [Prop::val("class", class)];
+        let head = [self.header_look()];
         em.upsert_with("view", &part("head".into()), &head, |em| {
             for (i, column) in self.columns.iter().enumerate() {
                 let mut props = self.cell(i, "skin-list-header-cell").to_vec();
@@ -400,7 +454,12 @@ impl List {
     }
 
     fn item_height(&self) -> f64 {
-        self.length("item-height", if self.is_grid() { 112.0 } else { 28.0 })
+        let own = self.length("item-height", if self.is_grid() { 112.0 } else { 28.0 });
+        if self.is_folded() {
+            own.max(FOLDED)
+        } else {
+            own
+        }
     }
 
     /// How many are next to each other.
@@ -485,6 +544,8 @@ impl List {
         let (row, column) = (item.index / columns, item.index % columns);
         let corners = if self.is_grid() {
             "skin-grid-item"
+        } else if self.is_folded() {
+            "w-full flex-row flex-wrap skin-list-item"
         } else if !self.columns.is_empty() {
             "w-full flex-row skin-list-item"
         } else {
@@ -690,6 +751,10 @@ impl Lists {
                 is_editing: props.contains_key("editing"),
                 moves: props.remove("moves").unwrap_or_default(),
                 class: props.remove("class").unwrap_or_default(),
+                swipes: ["swipe", "swipe-start"]
+                    .into_iter()
+                    .filter_map(|name| Some((name, props.remove(name)?)))
+                    .collect(),
                 shown: Vec::new(),
             };
             if let Some(list) = self.lists.get(&item.list) {
@@ -705,15 +770,17 @@ impl Lists {
             }
             let is_draggable = list.is_some_and(|l| l.props.contains_key("draggable"));
             shown.extend(is_draggable.then(|| Prop::flag("draggable")));
-            let events = match is_draggable {
-                true => "pointerdown, pointermove, pointerup, dblclick",
-                false => "pointerdown, dblclick",
-            };
-            shown.push(Prop::val("events", events));
             self.parts.insert(format!("{prefix}-root"), id.to_owned());
             let index = item.index;
             let of = item.list.clone();
             self.items.insert(id.to_owned(), item);
+            shown.push(self.item_events(id, is_draggable));
+            match self.swiped(id, index) {
+                Some(at) => shown.push(at),
+                None if self.swipes.is_about(id) => self.forget(&mut *out)?,
+                None => {}
+            }
+            let list = self.lists.get(&of);
             Emitter::new(&mut *out).frame(|em| {
                 em.expanded_with(seq, |em| {
                     em.upsert_with("view", &format!("{prefix}-root"), &shown, |em| {
@@ -762,6 +829,7 @@ impl Lists {
             answers: false,
             is_late: false,
             pressed: None,
+            touched: None,
         });
         list.kind = kind;
         list.update(props, space);
@@ -801,10 +869,13 @@ impl Lists {
                         list.draw_header(em)?;
                     }
                     // It tells this daemon anyway, without events to itself.
-                    let class = [
+                    let mut class = vec![
                         Prop::val("class", format!("flex-1 min-h-0 {inside}")),
                         Prop::val("events", "none"),
                     ];
+                    let is_set = |n: &&str| list.props.get(*n).is_some_and(|v| v != "false");
+                    let pulls = ["refreshes", "refreshing"].into_iter().filter(is_set);
+                    class.extend(pulls.map(Prop::flag));
                     em.upsert_with("scroll-view", &format!("{prefix}-scroll"), &class, |em| {
                         em.upsert_with("view", &format!("{prefix}-content"), &content, |em| {
                             em.slot_push("_")?;
@@ -939,7 +1010,10 @@ impl Lists {
         let changed = self.lists.iter_mut();
         let changed = changed.filter_map(|(id, l)| l.set_space(usual).then(|| id.clone()));
         for id in changed.collect::<Vec<_>>() {
-            if !self.lists[&id].columns.is_empty() {
+            let list = &self.lists[&id];
+            if list.is_folded() {
+                self.show_cells(&mut *out, &id)?;
+            } else if !list.columns.is_empty() {
                 self.show_widths(&mut *out, &id, 0)?;
             }
             self.refresh(&mut *out, &id)?;
@@ -964,12 +1038,15 @@ impl Lists {
         }
         let height = list.height();
         let first = (!list.columns.is_empty()).then(|| list.width_of(0));
+        let was_folded = list.is_folded();
         if let Some((width, height)) = size {
             let sides = list.space.left + list.space.right;
             list.size = ((width - sides).max(0.0), height);
         }
         let is_other = first.is_some_and(|f| f != list.width_of(0));
-        list.scroll = scroll.unwrap_or(list.scroll).max(0.0);
+        let old = list.scroll;
+        list.scroll = scroll.unwrap_or(old).max(0.0);
+        let has_scrolled = list.scroll != old;
         if list.height() != height {
             let (part, props) = (
                 format!("{}-content", list.prefix),
@@ -977,8 +1054,14 @@ impl Lists {
             );
             Emitter::new(&mut *out).frame(|em| em.patch("view", &part, &props))?;
         }
-        if is_other {
+        let is_folded = list.is_folded();
+        if is_folded != was_folded {
+            self.show_cells(&mut *out, id)?;
+        } else if is_other && !is_folded {
             self.show_widths(&mut *out, id, 0)?;
+        }
+        if has_scrolled {
+            self.close(&mut *out)?;
         }
         // Items don't change from scrolling.
         match size {
@@ -1062,10 +1145,66 @@ impl Lists {
         Ok(Some(true))
     }
 
+    /// What an item wants to hear about
+    fn item_events(&self, id: &str, is_draggable: bool) -> Prop {
+        let events = match (phone::is_on() || self.can_swipe(id), is_draggable) {
+            (true, _) => "pointerdown, pointermove, pointerup, pointercancel, dblclick",
+            (_, true) => "pointerdown, pointermove, pointerup, dblclick",
+            _ => "pointerdown, dblclick",
+        };
+        Prop::val("events", events)
+    }
+
+    /// The columns of a table are next to each other now, or not any more.
+    fn show_cells(&self, out: Out, id: &str) -> io::Result<()> {
+        let list = &self.lists[id];
+        if list.columns.is_empty() {
+            return Ok(());
+        }
+        Emitter::new(out).frame(|em| {
+            em.patch(
+                "view",
+                &format!("{}-head", list.prefix),
+                &[list.header_look()],
+            )?;
+            for item in self.items.values().filter(|i| i.list == id) {
+                for i in 0..list.columns.len() {
+                    em.patch("view", &format!("{}-c{i}", item.prefix), &list.cell(i, ""))?;
+                }
+            }
+            Ok(())
+        })
+    }
+
+    /// This is on a phone now, or not any more.
+    pub fn update_phone(&mut self, out: Out) -> io::Result<()> {
+        if self.lists.is_empty() {
+            return Ok(());
+        }
+        Emitter::new(&mut *out).frame(|em| {
+            self.items.iter().try_for_each(|(id, item)| {
+                let list = self.lists.get(&item.list);
+                let is_draggable = list.is_some_and(|l| l.props.contains_key("draggable"));
+                let events = self.item_events(id, is_draggable);
+                em.patch("view", &format!("{}-root", item.prefix), &[events])
+            })
+        })?;
+        let ids: Vec<String> = self.lists.keys().cloned().collect();
+        for id in ids {
+            let list = &self.lists[&id];
+            let height = [px("height", list.height())];
+            let part = format!("{}-content", list.prefix);
+            Emitter::new(&mut *out).frame(|em| em.patch("view", &part, &height))?;
+            self.show_cells(&mut *out, &id)?;
+            self.refresh(&mut *out, &id)?;
+        }
+        Ok(())
+    }
+
     /// The column `at` has another width.
     fn show_widths(&self, out: Out, id: &str, at: usize) -> io::Result<()> {
         let list = &self.lists[id];
-        let width = [px("width", list.width_of(at))];
+        let width = [list.cell_width(at)];
         Emitter::new(out).frame(|em| {
             em.patch("view", &format!("{}-h{at}", list.prefix), &width)?;
             let mut end = 0.0;
@@ -1096,6 +1235,7 @@ impl Lists {
             Some(item) => item.list.clone(),
             None => owner.to_owned(),
         };
+        let followed = phone::is_on() || phone::is_finger(props) && self.can_swipe(owner);
         let Some(list) = self.lists.get_mut(&id) else {
             return Ok(false);
         };
@@ -1105,8 +1245,10 @@ impl Lists {
             flag(props, "mod-shift"),
             flag(props, "mod-ctrl") || flag(props, "mod-meta"),
         );
+        let is_primary = matches!(text(props, "button"), "" | "0");
         let mut to = None;
         let mut handled = true;
+        let mut taps = false;
         let is_new = match (kind, index) {
             ("focus" | "blur", _) => {
                 let had_focus = list.has_focus;
@@ -1125,8 +1267,22 @@ impl Lists {
                 self.refresh(out, &id)?;
                 return Ok(true);
             }
+            ("pointerdown", Some(index)) if followed && is_primary => {
+                list.touched = Some(index);
+                return Ok(true);
+            }
+            // What was open is opened again.
+            ("pointerup", Some(index)) if list.touched.take() == Some(index) => {
+                list.choose(index, extend, toggle);
+                taps = list.props.get("tap").is_some_and(|t| t == "open");
+                true
+            }
+            ("pointercancel", Some(_)) => {
+                (list.touched, list.pressed) = (None, None);
+                return Ok(true);
+            }
             ("pointerdown", Some(index)) => {
-                let is_primary = matches!(text(props, "button"), "" | "0");
+                list.touched = None;
                 // Others may open a menu for all that are selected.
                 handled = is_primary;
                 let is_plain = is_primary && !extend && !toggle;
@@ -1209,10 +1365,15 @@ impl Lists {
         };
         if is_new {
             let mut selected = vec![Prop::val("selected", list.selected.to_string())];
-            let current = list.current.map(|c| Prop::val("current", c.to_string()));
-            selected.extend(current);
-            selected.extend(seat);
-            self.event(out, "select", &id, &selected)?;
+            let current = list.current;
+            selected.extend(current.map(|c| Prop::val("current", c.to_string())));
+            selected.extend(seat.clone());
+            self.event(&mut *out, "select", &id, &selected)?;
+            if let Some(index) = current.filter(|_| taps) {
+                let mut open = vec![Prop::val("index", index.to_string())];
+                open.extend(seat);
+                self.event(&mut *out, "open", &id, &open)?;
+            }
         }
         self.scroll(out, &id, to)?;
         self.refresh(out, &id)?;
@@ -1258,9 +1419,12 @@ impl Lists {
         let is_told = |l: &&List| l.has_focus && l.selection == Selection::Multiple;
         if let Some(list) = list.as_ref().filter(is_told) {
             let actions = format!("{}-actions", list.prefix);
-            Emitter::new(out).frame(|em| em.destroy("app-actions", &actions))?;
+            Emitter::new(&mut *out).frame(|em| em.destroy("app-actions", &actions))?;
         }
         if list.is_some() {
+            if self.swipes.is_in(id) {
+                self.swipes = swipe::Swipes::default();
+            }
             self.parts.retain(|_, owner| owner != id);
             return Ok(true);
         }
@@ -1269,6 +1433,14 @@ impl Lists {
         };
         // There can be hundreds at once, so without looking at all the others.
         self.parts.remove(&format!("{}-root", item.prefix));
+        if self.swipes.is_about(id) {
+            self.swipes = swipe::Swipes::default();
+            let prefix = &item.prefix;
+            Emitter::new(out).frame(|em| {
+                em.destroy("view", &format!("{prefix}-swipes"))?;
+                em.destroy("timer", &format!("{prefix}-swiped"))
+            })?;
+        }
         Ok(true)
     }
 }

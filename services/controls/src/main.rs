@@ -7,12 +7,16 @@
 
 mod alert;
 mod bars;
+mod bottom;
 mod customize;
 mod expand;
 mod fit;
 mod forms;
 mod keys;
 mod list;
+mod menus;
+mod phone;
+mod refresh;
 mod reorder;
 mod rows;
 mod select;
@@ -39,6 +43,7 @@ use tracing::{debug, info};
 
 use crate::alert::Alerts;
 use crate::bars::{Answer, Bars};
+use crate::bottom::Target;
 use crate::expand::{
     expand_button, expand_checkbox, expand_scroll_view, expand_scrollbar, expand_slider, page_step,
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
@@ -47,6 +52,8 @@ use crate::expand::{
 use crate::fit::Step;
 use crate::forms::Forms;
 use crate::list::Lists;
+use crate::menus::Menus;
+use crate::refresh::{Pull, Pulls};
 use crate::rows::Rows;
 use crate::select::Selects;
 use crate::sidebars::Sidebars;
@@ -110,6 +117,10 @@ struct StdinHandler {
     sidebars: Sidebars,
     sources: Sources,
     tabs: Tabs,
+    pulls: Pulls,
+    menus: Menus,
+    /// A toolbar was drawn since we have last looked whether it needs a button for them.
+    has_new_bar: bool,
     /// Whether scroll bars are always there, next to what they scroll
     has_fixed_bars: bool,
     /// Where they then have buttons, if they have some: `ends` or `together`
@@ -143,10 +154,14 @@ impl Handler for StdinHandler {
         if let Err(e) = self.tabs.forget(&mut self.stdout, gone) {
             tracing::warn!("can't write: {e}");
         }
+        self.menus.learn(&commands);
         for cmd in commands {
             if let Err(e) = self.dispatch(cmd) {
                 tracing::warn!("dispatch error: {e}");
             }
+        }
+        if let Err(e) = self.update_phone() {
+            tracing::warn!("can't write: {e}");
         }
         if let Err(e) = self.tabs.tell_actions(&mut self.stdout) {
             tracing::warn!("can't write: {e}");
@@ -167,6 +182,9 @@ impl StdinHandler {
             sidebars: Sidebars::default(),
             sources: Sources::default(),
             tabs: Tabs::default(),
+            pulls: Pulls::default(),
+            menus: Menus::default(),
+            has_new_bar: false,
             has_fixed_bars: false,
             arrows: None,
             has_left_bars: false,
@@ -276,6 +294,7 @@ impl StdinHandler {
                     "list-padding",
                     "tool-size",
                     "reduced-motion",
+                    "device",
                 ];
                 let is_gone = |name: &&str| !props.iter().any(|p| p.key() == *name);
                 let gone = names.into_iter().filter(is_gone).map(Prop::remove);
@@ -366,6 +385,7 @@ impl StdinHandler {
             );
         }
         if prop_map.get("kind").is_some_and(|k| Bars::is_ours(k)) {
+            self.has_new_bar = true;
             return self.bars.expand(
                 &mut self.stdout,
                 &mut self.daemon,
@@ -538,6 +558,9 @@ impl StdinHandler {
 
         if let Some(owner) = self.sidebars.owner_of(id) {
             let name = kind.as_str();
+            if self.on_tab(name, &owner, props)? {
+                return self.answer(name, seq, true.into());
+            }
             let answer =
                 self.sidebars
                     .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
@@ -593,9 +616,14 @@ impl StdinHandler {
         let is_control = self.daemon.resolve(id).is_some();
         if let Some(owner) = self.bars.owner_of(id).filter(|_| !is_control) {
             let name = kind.as_str();
-            let answer =
-                self.bars
-                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            let answer = self.bars.on_event(
+                &mut self.stdout,
+                &mut self.daemon,
+                name,
+                &owner,
+                props,
+                &self.menus,
+            )?;
             return self.answer(name, seq, answer);
         }
 
@@ -612,6 +640,10 @@ impl StdinHandler {
                 byo_write!(em, !ack {name} {seq} handled={handled}
                     if captures { capture="true" })
             });
+        }
+
+        if let Some(answer) = self.lists.on_swipe(&mut self.stdout, name, id, props)? {
+            return self.answer(name, seq, answer);
         }
 
         if let Some(owner) = self.lists.owner_of(id) {
@@ -652,6 +684,13 @@ impl StdinHandler {
         let ack_kind = kind.as_str();
 
         let expansion_id = id.to_owned();
+
+        if *kind == EventKind::Scroll
+            && let Some(list) = self.lists.owner_of(&source_qid)
+            && self.lists.on_swipe_scroll(&mut self.stdout, &list, props)?
+        {
+            return self.answer(ack_kind, seq, true.into());
+        }
 
         if *kind == EventKind::Resize && id.ends_with("-root") {
             self.bars
@@ -703,6 +742,48 @@ impl StdinHandler {
             }
         }
 
+        Ok(())
+    }
+
+    /// A tab at the bottom of a phone was pressed. That is the same as choosing its entry in the sidebar.
+    fn on_tab(&mut self, name: &str, owner: &(String, String), props: &[Prop]) -> io::Result<bool> {
+        let Some((list, target)) = self.sidebars.tab_of(owner).filter(|_| name == "click") else {
+            return Ok(false);
+        };
+        match target {
+            Target::Entry(index) => {
+                let list = list.to_owned();
+                self.sources
+                    .choose_for(&mut self.stdout, &mut self.daemon, &list, index, props)?;
+            }
+            Target::More => self.sidebars.show_more(&mut self.stdout, &owner.0)?,
+        }
+        Ok(true)
+    }
+
+    /// Whether all of this is on a phone now
+    fn set_phone(&mut self, is_on: bool) -> io::Result<()> {
+        if !phone::set(is_on) {
+            return Ok(());
+        }
+        self.menus.follow(&mut self.stdout, is_on)?;
+        self.lists.update_phone(&mut self.stdout)?;
+        self.sources.update_phone(&mut self.stdout)?;
+        self.forms.update_phone(&mut self.stdout)?;
+        self.bars
+            .update_menus(&mut self.stdout, &mut self.daemon, &self.menus, true)
+    }
+
+    /// What is only there on a phone, after anything may have changed
+    fn update_phone(&mut self) -> io::Result<()> {
+        self.sidebars
+            .update_tabs(&mut self.stdout, &mut self.sources)?;
+        // New toolbars don't have the button yet, either.
+        let is_old = std::mem::take(&mut self.menus.is_old);
+        if is_old || std::mem::take(&mut self.has_new_bar) && phone::is_on() {
+            self.bars
+                .update_menus(&mut self.stdout, &mut self.daemon, &self.menus, false)?;
+        }
         Ok(())
     }
 
@@ -1239,8 +1320,14 @@ impl StdinHandler {
             }
             ControlKind::Button if self.bars.owner_of(source_qid).is_some() => {
                 let owner = self.bars.owner_of(source_qid).unwrap_or_default();
-                self.bars
-                    .on_event(&mut self.stdout, &mut self.daemon, "press", &owner, props)?;
+                self.bars.on_event(
+                    &mut self.stdout,
+                    &mut self.daemon,
+                    "press",
+                    &owner,
+                    props,
+                    &self.menus,
+                )?;
                 ack_only(&mut self.stdout, ack_kind, ack_seq)?;
             }
             ControlKind::Button => {
@@ -1483,6 +1570,7 @@ impl StdinHandler {
                     let is_still = !matches!(prop, Prop::Remove { .. }) && !is("false");
                     self.sidebars.set_still(&mut self.stdout, is_still)?;
                 }
+                "device" => self.set_phone(is("phone"))?,
                 "scroll-bars" => {
                     self.has_fixed_bars =
                         matches!(prop, Prop::Value { value, .. } if &**value == "always");
@@ -1671,6 +1759,10 @@ impl StdinHandler {
                 .on_scrolled(&mut self.stdout, &mut self.daemon, props)?;
         }
 
+        if scroll_y_enabled {
+            self.on_pull(source_qid, props, -overflow_y)?;
+        }
+
         let daemon = &self.daemon;
         let handled = if at_bounds { "false" } else { "true" };
 
@@ -1692,6 +1784,49 @@ impl StdinHandler {
 
             Ok(())
         })
+    }
+
+    /// Fingers have scrolled something, and are so far beyond its start now.
+    fn on_pull(&mut self, view: &str, props: &[Prop], beyond: f64) -> io::Result<()> {
+        byo_read_props!(props, phase: String = "phase", seat: String = "seat");
+        let can = |s: &&mut ControlState| refresh::can(&s.props) && !refresh::is_busy(&s.props);
+        let Some(state) = self.daemon.get_mut(view).filter(can) else {
+            return Ok(());
+        };
+        let Some(pull) = self.pulls.moved(view, &phase, beyond) else {
+            return Ok(());
+        };
+        if let Pull::To(beyond) = pull {
+            return Emitter::new(&mut self.stdout).frame(|em| refresh::patch(em, state, beyond));
+        }
+        state.props.insert(refresh::ASKED.to_owned(), String::new());
+        // The scroll-view of a list is ours.
+        let owner = self.lists.owner_of(view);
+        let owner = owner.unwrap_or_else(|| view.to_owned());
+        let timer = format!("{}-pulled", state.id_prefix);
+        Emitter::new(&mut self.stdout).frame(|em| {
+            refresh::patch(em, state, 0.0)?;
+            em.upsert(
+                "timer",
+                &timer,
+                &[Prop::val("delay", refresh::WAITS.to_string())],
+            )
+        })?;
+        let seq = self.daemon.next_seq("refresh");
+        let seat = (!seat.is_empty()).then(|| Prop::val("seat", seat));
+        Emitter::new(&mut self.stdout).frame(|em| em.event("refresh", seq, &owner, seat.as_slice()))
+    }
+
+    /// The app had some time to say that it is busy.
+    fn on_pulled(&mut self, prefix: &str) -> io::Result<()> {
+        let view = self.daemon.resolve(&format!("{prefix}-viewport"));
+        let view = view.map(str::to_owned);
+        let state = view.and_then(|view| self.daemon.get_mut(&view));
+        let Some(state) = state.filter(|s| s.props.contains_key(refresh::ASKED)) else {
+            return Ok(());
+        };
+        state.props.remove(refresh::ASKED);
+        Emitter::new(&mut self.stdout).frame(|em| refresh::patch(em, state, 0.0))
     }
 
     fn on_resize(
@@ -1833,6 +1968,14 @@ impl StdinHandler {
             return self
                 .rows
                 .on_dropped(&mut self.stdout, &mut self.daemon, prefix);
+        }
+        if let Some(prefix) = id.strip_suffix("-pulled") {
+            ack_only(&mut self.stdout, "fire", seq)?;
+            return self.on_pulled(prefix);
+        }
+        if let Some(prefix) = id.strip_suffix("-swiped") {
+            ack_only(&mut self.stdout, "fire", seq)?;
+            return self.lists.on_swiped(&mut self.stdout, prefix);
         }
         if let Some(prefix) = id.strip_suffix("-late") {
             ack_only(&mut self.stdout, "fire", seq)?;
@@ -2079,6 +2222,7 @@ impl StdinHandler {
         }
         if self.daemon.get(id).is_some() {
             debug!("destroy control {id}");
+            self.pulls.forget(id);
             self.daemon.remove(id);
         }
         Ok(())
@@ -2345,6 +2489,8 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    mod phones;
 
     struct Test(StdinHandler, Gathered);
 

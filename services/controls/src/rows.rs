@@ -200,11 +200,15 @@ impl Piece {
             Beside::Never => (format!("{column} {skin} gap-2"), what.to_owned()),
             Beside::From(width) => (
                 format!(
-                    "{column} @{width}:flex-row @{width}:items-center {skin} \
+                    "{column} phone:@{width}:flex-wrap @{width}:flex-row @{width}:items-center {skin} \
                      @max-{width}:gap-2"
                 ),
-                // Something wide next to it leaves enough for a word or two.
-                format!("{what} @{width}:w-auto @{width}:flex-1 @{width}:min-w-24"),
+                // Something wide next to it leaves enough for a word or two. On a phone, it goes below the label
+                // instead.
+                format!(
+                    "{what} @{width}:w-auto @{width}:flex-1 @{width}:min-w-24 \
+                     phone:@{width}:min-w-2/5"
+                ),
             ),
         }
     }

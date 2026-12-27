@@ -91,6 +91,8 @@ impl Piece {
             Prop::val("focusable", "controls"),
             Prop::val("events", "keydown,focus,blur"),
             Prop::val("aria-label", format!("Reorder {}", self.name())),
+            // A finger on it drags the row, and doesn't scroll what is around that.
+            Prop::val("touch-action", "none"),
         ];
         em.upsert_with("view", &self.part(GRIP), &props, |em| {
             // Not an icon, as those have colors, and this should be as quiet as the lines between rows.
