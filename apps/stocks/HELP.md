@@ -8,7 +8,7 @@ Follow the prices of shares, funds, currencies and crypto. Prices are for inform
 1. Press ⌘N.
 2. Choose *Shares and funds*, *Currencies* or *Crypto*.
 3. Enter a name or symbol, such as IBM, USD/EUR or Bitcoin, and press ↩.
-4. Click *Add* next to a result.
+4. Choose *Add* next to a result.
 
 Before Stocks gets prices online for the first time, it asks you. It asks for shares, currencies and crypto separately.
 
@@ -17,8 +17,8 @@ Before Stocks gets prices online for the first time, it asks you. It asks for sh
 Shares and funds require a key from Alpha Vantage, which is free for personal, non-commercial use.
 
 1. Choose *File › Alpha Vantage Key…*.
-2. Click *Get Free Key* to open the website of Alpha Vantage.
-3. Paste the key, and click *Save*.
+2. Choose *Get Free Key* to open the website of Alpha Vantage.
+3. Paste the key, and choose *Save*.
 
 The key allows 25 requests a day, so prices are updated once each trading day after the market closes. If you follow more than 25 symbols, some are updated on a later day.
 
@@ -26,7 +26,7 @@ The key allows 25 requests a day, so prices are updated once each trading day af
 
 Select a symbol, and choose a time range above the chart. Hold the pointer over the chart to see the price at that time.
 
-Press ⌘R to refresh. Prices that can’t be newer yet aren’t requested again.
+Press ⌘R to refresh, or pull the page down with a touchscreen or touchpad. Prices that can’t be newer yet aren’t requested again.
 
 ## Keep symbols in lists
 

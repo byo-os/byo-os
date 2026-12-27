@@ -1076,6 +1076,46 @@ impl Mail {
         true
     }
 
+    /// Someone has swiped a message in the list. It may be another one than what is open, which stays, and it isn't opened, as
+    /// it would count as read then.
+    fn swiped(&mut self, action: &str, row: usize) -> bool {
+        let Some(id) = self.ids.get(row).cloned() else {
+            return false;
+        };
+        let chosen = std::mem::replace(&mut self.chosen, vec![id.clone()]);
+        let open = self.open.take();
+        let thread = std::mem::take(&mut self.thread);
+        let is_usual = !self.has_drafts() && !matches!(self.role(), "trash" | "junk");
+        let mut is_away = false;
+        let is_done = match action {
+            "delete" if is_usual => {
+                let props = self.about();
+                self.ask("delete", &props, Asked::Change("Deleted {}"));
+                is_away = true;
+                true
+            }
+            "delete" => self.delete(),
+            "archive" if draw::can(self, "archive") => {
+                let mut props = self.about();
+                props.push(val("role", "archive"));
+                self.ask("move", &props, Asked::Change("Archived {}"));
+                is_away = true;
+                true
+            }
+            "read" => {
+                let is_read = self.is_read();
+                self.mark("seen", !is_read)
+            }
+            _ => false,
+        };
+        (self.chosen, self.open, self.thread) = (chosen, open, thread);
+        if is_away && self.chosen.contains(&id) {
+            self.choose(Vec::new());
+        }
+        self.draw();
+        is_done
+    }
+
     fn delete(&mut self) -> bool {
         if self.has_drafts() {
             if self.chosen.is_empty() {
@@ -1497,6 +1537,11 @@ impl Mail {
             "settings" => self.settings.show(seat, &self.out),
             "places" => self.step = Step::Places,
             "find" => {
+                if self.is_narrow() && self.step != Step::List {
+                    // It is above the list there.
+                    self.step = Step::List;
+                    self.draw();
+                }
                 let field = format!("find-{}", self.finder);
                 self.page(|page| page.focus(&field, seat));
             }
@@ -1592,6 +1637,7 @@ impl Mail {
             }
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                byo_kit::device::configured(props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 self.resize("w", props);
             }
@@ -1603,7 +1649,13 @@ impl Mail {
             ("body", "keydown") => return self.key(props, seat),
             ("split", "back") => return self.act("places", seat),
             ("body", "resize") => {
+                let was_narrow = self.is_narrow();
                 self.width = number(props, "width").unwrap_or(0.0);
+                if was_narrow != self.is_narrow() && !self.text.is_empty() {
+                    // There is another field for it now, which is empty.
+                    self.end_search();
+                    self.load();
+                }
                 self.draw();
             }
             ("nav", "back") => {
@@ -1641,6 +1693,10 @@ impl Mail {
                 self.step = Step::Mail;
                 self.draw();
             }
+            ("rows", "press") => {
+                return self.swiped(get(props, "action").unwrap_or_default(), at("index"));
+            }
+            ("rows", "refresh") => return self.act("sync", seat),
             ("rows", "dragstart") => self.start_drag(at("index"), seat),
             ("places", "open") => self.page(|page| page.focus("rows", seat)),
             ("thread", "select") => {

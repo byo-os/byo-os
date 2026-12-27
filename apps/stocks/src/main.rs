@@ -115,6 +115,8 @@ struct App {
     is_adding: bool,
     /// The list is shown, if there isn't space for both.
     is_choosing: bool,
+    /// Someone has pulled the page down, and not all answers are there yet.
+    is_refreshing: bool,
     kind: Kind,
     /// What is typed to look for, and what was looked for last
     typed: String,
@@ -187,6 +189,7 @@ impl App {
             resized: None,
             is_adding: false,
             is_choosing: false,
+            is_refreshing: false,
             kind: Kind::Shares,
             typed: String::new(),
             looked_for: String::new(),
@@ -239,6 +242,7 @@ impl App {
         if !self.is_open {
             return;
         }
+        self.is_refreshing &= self.is_asking();
         self.points = self.chart_points();
         let mut page = Page::new(());
         // It is only away while someone looks at the rest.
@@ -517,6 +521,12 @@ impl App {
         line.trouble = Some(trouble);
     }
 
+    /// Whether a source is asked for something, or will be in a moment
+    fn is_asking(&self) -> bool {
+        let is_busy = |l: &Line| l.busy.is_some() || l.is_waiting;
+        self.lines.values().any(is_busy)
+    }
+
     fn refresh(&mut self) {
         self.forced_at = self.now;
         self.failed.clear();
@@ -528,8 +538,7 @@ impl App {
         }
         self.looked_at = self.now;
         self.fetch();
-        let is_busy = |l: &Line| l.busy.is_some() || l.is_waiting;
-        self.note = match self.lines.values().any(is_busy) {
+        self.note = match self.is_asking() {
             true => String::new(),
             false => "Prices are up to date.".into(),
         };
@@ -1102,6 +1111,7 @@ impl App {
             ("main", "quit") | ("w", "close") => self.close(),
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "configure") => {
+                byo_kit::device::configured(props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 self.configure("w", props);
             }
@@ -1117,6 +1127,13 @@ impl App {
             ("nav", "back") => {
                 self.is_choosing = true;
                 self.draw();
+            }
+            ("sheet-scroll", "refresh") => {
+                // Drawing takes it back if there is nothing to wait for.
+                self.is_refreshing = true;
+                if !self.act("refresh", seat) {
+                    self.draw();
+                }
             }
             ("items", "select") => {
                 let at = get(props, "selected").and_then(|s| s.parse().ok());
@@ -1202,6 +1219,8 @@ impl App {
         let is_adding = self.is_adding || self.item().is_none();
         let target = match is_adding {
             true if self.lacks_key(sources::of(self.kind)) => "body",
+            // On a phone, that would bring up the keyboard before someone has read what this is.
+            true if byo_kit::device::is_phone() && !self.is_adding => "body",
             true => &*field,
             false => "items",
         };

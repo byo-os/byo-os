@@ -140,10 +140,22 @@ fn sidebar(page: &mut Page) {
     });
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 6] {
+/// What the page is called, if it isn't next to the sidebar
+fn title(app: &App) -> String {
+    let place = app.at().map(|at| app.places[at].label.clone());
+    match place.filter(|_| app.is_there()) {
+        Some(_) if app.is_adding => "Add Place".to_owned(),
+        Some(place) => place,
+        None => "Weather".to_owned(),
+    }
+}
+
+fn navigation(app: Option<&App>) -> [Prop; 8] {
     let is_choosing = app.is_none_or(|a| a.is_choosing);
     [
-        val("title", "Weather"),
+        val("toolbar", "bar-top"),
+        val("title", app.map_or("Weather".to_owned(), title)),
+        val("sidebar-title", "Weather"),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -165,6 +177,13 @@ impl Drawn {
         let sides = app.places.iter().enumerate();
         let sides = sides.map(|(i, place)| side(app, i, place)).collect();
         self.sides.update_in("source-list", "places", sides, page);
+        let can_pull = !app.is_adding && !app.places.is_empty() && can(app, "refresh");
+        let pull = [("refreshes", can_pull), ("refreshing", app.is_refreshing)];
+        let pull = pull.map(|(name, is_on)| match is_on {
+            true => flag(name),
+            false => Prop::remove(name),
+        });
+        self.patch("scroll-view", "sheet-scroll", &pull, page);
         self.page.update("all", content(app), page);
         self.titles.update_in("menu", "bar", titles(app), page);
     }
@@ -286,9 +305,9 @@ fn content(app: &App) -> Vec<Part> {
         return vec![nothing(UNKNOWN, "Loading…", "", None)];
     };
     let Some(now) = &weather.now else {
-        return vec![head(weather, None), without(app, weather)];
+        return vec![head(app, weather, None), without(app, weather)];
     };
-    let mut all = vec![head(weather, Some(now))];
+    let mut all = vec![head(app, weather, Some(now))];
     all.extend(note(app, weather));
     if !weather.hours.is_empty() {
         all.push(hours(weather));
@@ -342,13 +361,16 @@ fn without(app: &App, weather: &Weather) -> Part {
 }
 
 /// The place, and how it is there now
-fn head(weather: &Weather, now: Option<&Now>) -> Part {
+fn head(app: &App, weather: &Weather, now: Option<&Now>) -> Part {
     let today = weather.days.first();
     Part::new("view", "head", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-3", |page| {
             page.view("head-names", "w-full flex-col", |page| {
-                let class = "text-xl font-bold text-fg truncate w-full";
-                page.text("head-name", &weather.label, class);
+                // The toolbar has the name if the places aren't next to it.
+                if !app.is_narrow() {
+                    let class = "text-xl font-bold text-fg truncate w-full";
+                    page.text("head-name", &weather.label, class);
+                }
                 if !weather.detail.is_empty() {
                     let class = "text-sm text-fg-muted truncate w-full";
                     page.text("head-detail", &weather.detail, class);
@@ -611,12 +633,13 @@ fn adding(app: &App) -> Vec<Part> {
     let is_first = app.places.is_empty();
     let mut all = vec![Part::new("view", "add-head", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-1", |page| {
-            let title = if is_first {
-                "Add a place to see its weather"
-            } else {
-                "Add a place"
+            let title = match is_first {
+                true => Some("Add a place to see its weather"),
+                false => Some("Add a place").filter(|_| !app.is_narrow()),
             };
-            page.text("add-title", title, "text-xl font-bold text-fg w-full");
+            if let Some(title) = title {
+                page.text("add-title", title, "text-xl font-bold text-fg w-full");
+            }
             let text = "Enter the name of a town and press Enter. Nothing is sent while you type.";
             page.text("add-text", text, "text-sm text-fg-muted w-full");
         });

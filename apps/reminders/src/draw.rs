@@ -218,6 +218,8 @@ pub fn window(page: &mut Page) {
                         val("side", "right"),
                         val("first", "content"),
                         val("panes", "content"),
+                        val("toolbar", "bar-top"),
+                        val("sidebar-title", "Details"),
                         val("sidebar-width", "300"),
                         val("resizable", "false"),
                         val("class", "w-full h-full"),
@@ -246,10 +248,11 @@ fn sidebar(page: &mut Page) {
                     val("label", "New List"),
                     val("variant", "ghost"),
                     val("size", "sm"),
-                    val("class", "pl-6"),
+                    val("class", "pl-6 phone:h-control"),
                 ];
                 page.put("button", "do-newlist", &props);
-                let class = "absolute left-2 top-0 h-control-sm flex-row items-center";
+                let class =
+                    "absolute left-2 top-0 h-control-sm phone:h-control flex-row items-center";
                 let props = [val("class", class), val("pointer-events", "none")];
                 page.put_with("view", "newlist-sign", &props, |page| {
                     let id = "newlist-icon";
@@ -262,14 +265,20 @@ fn sidebar(page: &mut Page) {
 
 fn content(page: &mut Page) {
     page.view("sheet", "w-full h-full flex-col", |page| {
-        let class = "w-full px-5 pt-4 pb-2 shrink-0 flex-row items-center gap-3";
-        page.view("head", class, |_| ());
-        page.view("entry", "w-full px-4 pb-2 shrink-0 flex-col gap-1", |_| ());
+        page.view("head", HEAD, |_| ());
+        page.view("entry", ENTRY, |_| ());
         page.view("stage", "relative w-full flex-1 min-h-0", |page| {
             let list = [
                 val("count", "0"),
                 val("item-height", "48"),
                 val("class", "w-full h-full"),
+                // Anything that can be done by swiping is in the menu of a reminder, too.
+                val(
+                    "swipe",
+                    "delete=Delete,sf:trash fd:user-trash,danger\nflag=Flag,sf:flag fd:emblem-important",
+                ),
+                val("swipe-start", "done=Done,sf:checkmark fd:emblem-default"),
+                val("tap", "open"),
                 flag("draggable"),
             ];
             page.put("list-view", "todos", &list);
@@ -279,10 +288,20 @@ fn content(page: &mut Page) {
     });
 }
 
-fn navigation(reminders: Option<&Reminders>) -> [Prop; 6] {
+const HEAD: &str = "w-full px-5 pt-4 pb-2 shrink-0 flex-row items-center gap-3";
+
+/// The field is above the list
+const ENTRY: &str = "w-full px-4 pb-2 shrink-0 flex-col gap-1";
+const ENTRY_ALONE: &str = "w-full px-3 pt-2 pb-1 shrink-0 flex-col gap-1";
+
+fn navigation(reminders: Option<&Reminders>) -> [Prop; 9] {
     let is_choosing = reminders.is_none_or(|r| r.is_choosing);
     [
-        val("title", "Reminders"),
+        val("title", reminders.map_or("", title_of_place)),
+        val("sidebar-title", "Reminders"),
+        val("toolbar", "bar-top"),
+        // Those that everyone has are at the bottom of a phone.
+        val("compact", "tabs"),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -305,8 +324,18 @@ fn pages(reminders: &Reminders) -> &'static str {
 impl Drawn {
     pub fn update(&mut self, reminders: &Reminders, page: &mut Page) {
         self.patch("navigation-view", "nav", &navigation(Some(reminders)), page);
-        let pages = val("panes", pages(reminders));
-        self.patch("navigation-view", "pages", &[pages], page);
+        let pages = [
+            val("panes", pages(reminders)),
+            val("title", title_of_place(reminders)),
+        ];
+        self.patch("navigation-view", "pages", &pages, page);
+        // The title is in the toolbar if there isn't space for everything.
+        let (head_class, entry_class) = match reminders.is_stepping() {
+            true => ("hidden", ENTRY_ALONE),
+            false => (HEAD, ENTRY),
+        };
+        self.patch("view", "head", &[val("class", head_class)], page);
+        self.patch("view", "entry", &[val("class", entry_class)], page);
         let info = match reminders.is_stepping() {
             true => INFO.to_owned(),
             false => format!("{INFO} bg-raised rounded-br-concentric"),
@@ -411,16 +440,21 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
     let is_flagged = reminders.chosen().is_some_and(|t| t.is_flagged);
     // In a narrow window, there is only the sidebar or the rest.
     let toggle = (!reminders.is_narrow()).then(|| split::toggle("nav"));
-    let rest = [
-        button("new", "sf:plus fd:list-add", "New Reminder", false),
-        button("flag", "sf:flag fd:emblem-important", "Flag", is_flagged),
-        button("delete", "sf:trash fd:edit-delete", "Delete", false),
-        share::button("do-share", can(reminders, "share")),
-        Part::new("toolbar-space", "space", |id, page| {
-            page.put("toolbar-space", id, &[flag("flexible")]);
-        }),
-        search,
-    ];
+    let new = button("new", "sf:plus fd:list-add", "New Reminder", false);
+    let flag_it = button("flag", "sf:flag fd:emblem-important", "Flag", is_flagged);
+    let delete = button("delete", "sf:trash fd:edit-delete", "Delete", false);
+    let share = share::button("do-share", can(reminders, "share"));
+    let space = Part::new("toolbar-space", "space", |id, page| {
+        page.put("toolbar-space", id, &[flag("flexible")]);
+    });
+    if reminders.is_narrow() {
+        // Only what is about the page that is there
+        return match reminders.is_detailed && reminders.chosen().is_some() {
+            true => vec![space, flag_it, share, delete],
+            false => vec![space, new, search],
+        };
+    }
+    let rest = [new, flag_it, delete, share, space, search];
     toggle.into_iter().chain(rest).collect()
 }
 
@@ -439,6 +473,14 @@ fn about<'a>(reminders: &'a Reminders, place: &'a Place) -> (&'a str, &'a str) {
             None => ("Reminders", ICONS[0].0),
         },
         Place::Tag(tag) => (tag, "sf:tag fd:tag"),
+    }
+}
+
+/// What the page with the reminders is called
+fn title_of_place(reminders: &Reminders) -> &str {
+    match reminders.text.is_empty() {
+        true => about(reminders, &reminders.place).0,
+        false => "Results",
     }
 }
 
@@ -492,7 +534,12 @@ fn side(reminders: &Reminders, i: usize, side: &Side) -> Part {
     // How many were done isn't known without asking for all of them.
     let has_count = *place != Place::Completed && count > 0;
     Part::new("source-item", format!("place-{i}"), |id, page| {
-        let mut props = vec![val("index", i.to_string()), val("label", label)];
+        let mut props = vec![
+            val("index", i.to_string()),
+            val("label", label),
+            // For tabs. In the list, there is the badge instead.
+            val("icon", about(reminders, place).1),
+        ];
         if has_count && !is_renamed {
             props.push(val("count", count.to_string()));
         }
@@ -529,10 +576,7 @@ fn side(reminders: &Reminders, i: usize, side: &Side) -> Part {
 
 fn head(reminders: &Reminders) -> Vec<Part> {
     let is_finding = !reminders.text.is_empty();
-    let label = match is_finding {
-        true => "Results",
-        false => about(reminders, &reminders.place).0,
-    };
+    let label = title_of_place(reminders);
     let is_todo = |r: &&Row| matches!(r, Row::Todo { .. });
     let count = reminders.rows.iter().filter(is_todo).count();
     let mut all = Vec::new();
@@ -620,7 +664,12 @@ fn row(reminders: &Reminders, i: usize) -> Part {
         Row::Heading { label, is_late } => {
             Part::new("list-item", format!("row-{i}"), |id, page| {
                 let class = "w-full h-full flex-row items-end px-2 pb-1.5";
-                let props = [val("index", i.to_string()), val("class", class)];
+                let props = [
+                    val("index", i.to_string()),
+                    val("class", class),
+                    val("swipe", ""),
+                    val("swipe-start", ""),
+                ];
                 page.put_with("list-item", id, &props, |page| {
                     let color = if *is_late {
                         "text-danger"
@@ -658,7 +707,10 @@ fn todo(reminders: &Reminders, i: usize, todo: &Todo, depth: usize) -> Part {
     more.extend((!notes.is_empty()).then(|| notes.to_owned()));
     let more = more.join("  ·  ");
     Part::new("list-item", format!("row-{i}"), |id, page| {
-        let props = [val("index", i.to_string()), val("class", "w-full h-full")];
+        let mut props = vec![val("index", i.to_string()), val("class", "w-full h-full")];
+        if is_locked {
+            props.extend([val("swipe", ""), val("swipe-start", "")]);
+        }
         page.put_with("list-item", id, &props, |page| {
             let class =
                 format!("relative w-full h-full flex-row items-center gap-2.5 px-2 rounded-lg {look}");
@@ -728,7 +780,8 @@ fn todo(reminders: &Reminders, i: usize, todo: &Todo, depth: usize) -> Part {
                         val("label", "Details"),
                         val("variant", "ghost"),
                         val("size", "sm"),
-                        val("class", "shrink-0"),
+                        // A tap opens it there.
+                        val("class", "shrink-0 phone:hidden"),
                     ];
                     page.put("button", &format!("info-{i}"), &props);
                 }
@@ -817,7 +870,11 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
     Part::new("scroll-view", "form-scroll", |_, page| {
         let class = "flex-col px-3 pt-2 pb-safe-or-3 gap-2";
         page.scroll("form", "w-full h-full", class, |page| {
-            let class = "w-full shrink-0 flex-row items-center justify-between pl-1.5";
+            // The toolbar has a title and a button to go back if this is a page of its own.
+            let class = match reminders.is_stepping() {
+                true => "hidden",
+                false => "w-full shrink-0 flex-row items-center justify-between pl-1.5",
+            };
             page.view("form-head", class, |page| {
                 let class = "text-xs font-semibold text-fg-muted";
                 page.text("form-title", "Reminder", class);

@@ -23,6 +23,8 @@ Some providers require an app password, which you create on their website.
 | ⇧⌘U | Mark as read or unread |
 | ⇧⌘L | Flag |
 
+With a touchscreen, swipe a message to the left to archive or delete it, or to the right to mark it as read or unread. Pull the list down to get new mail.
+
 ## Images in messages
 
 Mail doesn’t load images from the internet, as they can tell the sender that you have read the message. To load them for one message, press ⇧⌘I.

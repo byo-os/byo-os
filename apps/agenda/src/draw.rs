@@ -21,7 +21,10 @@ pub const NUMBER: f64 = 28.0;
 const NAMES: f64 = 26.0;
 
 /// Narrower windows have either the side or the days.
-const NARROW: f64 = 620.0;
+pub const NARROW: f64 = 620.0;
+
+/// How many events of a day have a dot in a small month
+const DOTS: usize = 3;
 
 /// The menu bar, as in Files: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
@@ -127,8 +130,8 @@ pub fn window(page: &mut Page) {
 }
 
 pub fn all(agenda: &mut Agenda, page: &mut Page) {
-    let is_narrow = agenda.width > 0.0 && agenda.width < NARROW;
-    let has_one = agenda.chosen.is_some();
+    let is_narrow = agenda.is_narrow();
+    let has_one = agenda.chosen.is_some() || agenda.is_side_shown;
     let panes = Panes::of(!is_narrow || has_one, !is_narrow || !has_one);
     split::show(page, panes);
     let bar = split::with_toggle(bar(agenda), panes);
@@ -141,6 +144,7 @@ pub fn all(agenda: &mut Agenda, page: &mut Page) {
     let is_month = agenda.mode == Mode::Month;
     let stage = match (agenda.text.is_empty(), is_month) {
         (false, _) => vec![results(agenda)],
+        (_, true) if agenda.is_small() => vec![small_month_frame(agenda)],
         (_, true) => vec![month_frame(agenda)],
         _ => vec![week_frame(agenda)],
     };
@@ -153,10 +157,10 @@ pub fn all(agenda: &mut Agenda, page: &mut Page) {
         agenda.above.clear();
     }
     if agenda.text.is_empty() {
-        let grid = if is_month {
-            month(agenda)
-        } else {
-            week(agenda)
+        let grid = match is_month {
+            true if agenda.is_small() => small_month(agenda),
+            true => month(agenda),
+            false => week(agenda),
         };
         agenda.grid.update(place, grid, page);
         if !is_month {
@@ -166,6 +170,26 @@ pub fn all(agenda: &mut Agenda, page: &mut Page) {
     }
     let menus = menus(agenda);
     agenda.titles.update_in("menu", "bar", menus, page);
+}
+
+/// The heading without what there is no space for: the year, if it is this one
+fn short_heading(agenda: &Agenda) -> String {
+    let (from, to) = agenda.range();
+    let last = plus(to, -1);
+    let this = agenda.now.year();
+    let day = match agenda.mode {
+        Mode::Day => {
+            let format = byo_kit::formats::shown("%a, %-d %b");
+            return agenda.day.strftime(&format).to_string();
+        }
+        Mode::Month => agenda.day,
+        Mode::Week if from.month() != last.month() => {
+            return format!("{} – {}", from.strftime("%b"), last.strftime("%b"));
+        }
+        Mode::Week => from,
+    };
+    let format = if day.year() == this { "%B" } else { "%b %Y" };
+    day.strftime(format).to_string()
 }
 
 fn heading(agenda: &Agenda) -> String {
@@ -190,7 +214,11 @@ fn heading(agenda: &Agenda) -> String {
 }
 
 fn bar(agenda: &Agenda) -> Vec<Part> {
-    let title = heading(agenda);
+    let is_narrow = agenda.is_narrow();
+    let title = match is_narrow {
+        true => short_heading(agenda),
+        false => heading(agenda),
+    };
     let title = Part::new("toolbar-item", "title", |id, page| {
         let props = [
             val("label", "Title"),
@@ -219,6 +247,10 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
                 ("today", "", "Today"),
                 ("next", "sf:chevron.right fd:go-next", "Next"),
             ] {
+                // It is a button of its own then, which goes into the menu if there is no space.
+                if is_narrow && name == "today" {
+                    continue;
+                }
                 let mut props = vec![val("label", label)];
                 props.extend((!icon.is_empty()).then(|| val("icon", icon)));
                 page.put("button", &format!("do-{name}"), &props);
@@ -254,14 +286,15 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         });
     });
     let hidden = || Some(flag("hidden"));
+    let first = is_narrow.then(|| val("priority", "1"));
     let import = "sf:square.and.arrow.down fd:document-import";
     let calendar = "sf:calendar.badge.plus fd:appointment-new";
-    vec![
+    let mut all = vec![
         title,
         steps,
         modes,
         find,
-        button("new", "sf:plus fd:list-add", "New Event", None),
+        button("new", "sf:plus fd:list-add", "New Event", first),
         share::button("do-share", agenda.chosen.is_some()),
         // For those who want them
         button("calendar-new", calendar, "New Calendar", hidden()),
@@ -278,7 +311,13 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
             "Redo",
             hidden(),
         ),
-    ]
+    ];
+    if is_narrow {
+        let list = "sf:list.bullet fd:view-list";
+        all.insert(2, button("today", "", "Today", None));
+        all.insert(3, button("calendars", list, "Calendars", None));
+    }
+    all
 }
 
 /// The days of a month, to go to one
@@ -330,7 +369,30 @@ fn side_parts(agenda: &Agenda) -> Vec<Part> {
         Some(event) => form(agenda, event),
         None => calendars(agenda),
     };
-    vec![mini(agenda), rest]
+    let top = match agenda.is_narrow() {
+        true => side_top(agenda),
+        false => mini(agenda),
+    };
+    vec![top, rest]
+}
+
+/// The month isn't needed there if the side is a page of its own, but a way back is.
+fn side_top(agenda: &Agenda) -> Part {
+    let title = match agenda.chosen {
+        Some(_) => "Event",
+        None => "Calendars",
+    };
+    Part::new("view", "side-top", |id, page| {
+        let class = "w-full h-safe-top-or-toolbar px-safe-top-or-3 shrink-0 flex-row items-center justify-between";
+        page.view(id, class, |page| {
+            page.text(
+                "side-title",
+                title,
+                "text-lg font-semibold text-fg truncate min-w-0 pl-1",
+            );
+            page.put("button", "do-back", &[val("label", "Done")]);
+        });
+    })
 }
 
 fn calendars(agenda: &Agenda) -> Part {
@@ -443,7 +505,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
             page.text(
                 &format!("label-{name}"),
                 label,
-                "text-xs text-fg-muted w-14 shrink-0",
+                "text-xs text-fg-muted w-14 phone:w-16 shrink-0",
             );
             inside(page);
         });
@@ -460,27 +522,32 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
     };
     let wide = [val("class", "w-full shrink-0")];
     let flexible = [val("class", "flex-1 min-w-0"), val("spelling", "off")];
-    let short = [val("class", "w-[66px] shrink-0"), val("spelling", "off")];
+    let short = [
+        val("class", "w-[66px] phone:w-20 shrink-0"),
+        val("spelling", "off"),
+    ];
     Part::new("scroll-view", "event-scroll", |_, page| {
-        let class = "flex-col px-3 pt-1 pb-3 gap-2";
+        let class = "flex-col px-3 pt-1 pb-safe-offset-3 gap-2";
         page.scroll("event", "w-full flex-1 min-h-0", class, |page| {
-            page.view(
-                "event-head",
-                "w-full flex flex-row items-center justify-between pl-1.5",
-                |page| {
-                    page.text(
-                        "event-title",
-                        "Event",
-                        "text-xs font-semibold text-fg-muted",
-                    );
-                    let props = [
-                        val("label", "Done"),
-                        val("variant", "ghost"),
-                        val("size", "sm"),
-                    ];
-                    page.put("button", "do-back", &props);
-                },
-            );
+            if !agenda.is_narrow() {
+                page.view(
+                    "event-head",
+                    "w-full flex flex-row items-center justify-between pl-1.5",
+                    |page| {
+                        page.text(
+                            "event-title",
+                            "Event",
+                            "text-xs font-semibold text-fg-muted",
+                        );
+                        let props = [
+                            val("label", "Done"),
+                            val("variant", "ghost"),
+                            val("size", "sm"),
+                        ];
+                        page.put("button", "do-back", &props);
+                    },
+                );
+            }
             if !event.at.is_empty() {
                 let props = [
                     val("options", "one=Only this\nfollowing=Future\nall=All"),
@@ -791,7 +858,7 @@ fn day_names(from: Date, days: i32, page: &mut Page, look: impl Fn(Date) -> (Str
                 let name = if days == 1 { "%A" } else { "%a" };
                 let name = day.strftime(name).to_string();
                 let class = "text-xs text-fg-muted";
-                if days == 1 || number.is_empty() {
+                if days <= 3 || number.is_empty() {
                     page.text(&format!("name-{i}-t"), &name, class);
                 } else {
                     // There is hardly any space next to the number in small windows.
@@ -834,6 +901,119 @@ fn month_frame(agenda: &Agenda) -> Part {
             page.put("view", "days", &props);
         });
     })
+}
+
+/// The height of a week in a small month
+pub fn small_week(height: f64) -> f64 {
+    ((height / 2.0 - NAMES) / 6.0).clamp(34.0, 44.0)
+}
+
+/// A month without the names of events, and below it those of the day that is chosen
+fn small_month_frame(agenda: &Agenda) -> Part {
+    let from = agenda.range().0;
+    Part::new("view", "month", |id, page| {
+        page.view(id, "absolute inset-0 flex flex-col", |page| {
+            page.view("names", "w-full h-[26px] shrink-0 flex flex-row", |page| {
+                day_names(from, 7, page, |_| (String::new(), String::new()));
+            });
+            let props = [
+                val("class", "relative w-full shrink-0"),
+                val("height", format!("{:.1}", small_week(agenda.space.1) * 6.0)),
+                val("events", POINTER),
+            ];
+            page.put("view", "days", &props);
+            let class = "w-full flex-1 min-h-0 border-t border-line-faint";
+            page.scroll("on-day", class, "flex-col p-2 pb-safe-or-2", |page| {
+                let day = byo_kit::formats::shown("%A, %-d %B");
+                let day = agenda.day.strftime(&day).to_string();
+                page.text(
+                    "on-day-title",
+                    &day,
+                    "text-sm font-semibold text-fg-muted px-3 py-1.5",
+                );
+                let events = agenda.on_day();
+                if events.is_empty() {
+                    page.text(
+                        "on-day-none",
+                        "No Events",
+                        "text-sm text-fg-faint px-3 py-2",
+                    );
+                }
+                for (i, event) in events.iter().enumerate() {
+                    let when = match event.is_bar() {
+                        true => "All day".to_owned(),
+                        false => {
+                            let format = byo_kit::formats::shown("%H:%M");
+                            format!(
+                                "{} – {}",
+                                event.start.strftime(&format),
+                                event.end.strftime(&format)
+                            )
+                        }
+                    };
+                    event_row(agenda, &format!("at-day-{i}"), event, &when, page);
+                }
+            });
+        });
+    })
+}
+
+/// The weeks of a small month
+fn small_month(agenda: &Agenda) -> Vec<Part> {
+    let from = agenda.range().0;
+    let height = small_week(agenda.space.1);
+    let weeks = (0..6).map(|row| {
+        Part::new("view", format!("week-{row}"), |id, page| {
+            let props = [
+                val(
+                    "class",
+                    "absolute left-0 w-full flex flex-row pointer-events-none",
+                ),
+                val("top", format!("{:.1}", f64::from(row) * height)),
+                val("height", format!("{height:.1}")),
+            ];
+            page.put_with("view", id, &props, |page| {
+                for i in 0..7 {
+                    small_day(agenda, &format!("{id}-{i}"), plus(from, row * 7 + i), page);
+                }
+            });
+        })
+    });
+    weeks.collect()
+}
+
+fn small_day(agenda: &Agenda, id: &str, day: Date, page: &mut Page) {
+    let is_chosen = day == agenda.day;
+    let (back, look) = match day == agenda.now.date() {
+        true if is_chosen => ("bg-accent", "text-on-accent font-semibold"),
+        true => ("", "text-accent font-semibold"),
+        false if is_chosen => ("bg-control", "text-fg font-semibold"),
+        false if day.month() == agenda.day.month() => ("", "text-fg"),
+        false => ("", "text-fg-faint"),
+    };
+    let class = "flex-1 min-w-0 h-full flex flex-col items-center gap-0.5";
+    page.view(id, class, |page| {
+        let class =
+            format!("h-7 w-7 shrink-0 rounded-full flex items-center justify-center {back}");
+        page.view(&format!("{id}-b"), &class, |page| {
+            let number = day.day().to_string();
+            page.text(&format!("{id}-n"), &number, &format!("text-sm {look}"));
+        });
+        let events = layout::on_day(&agenda.events, day);
+        page.view(&format!("{id}-dots"), "h-1 flex flex-row gap-0.5", |page| {
+            for (n, event) in events.into_iter().take(DOTS).enumerate() {
+                let color = agenda.calendar(&event.calendar);
+                let props = [
+                    val("class", "w-1 h-1 rounded-full"),
+                    val(
+                        "background-color",
+                        color.map_or("#3478f6", |c| c.color.as_str()),
+                    ),
+                ];
+                page.put("view", &format!("{id}-dot-{n}"), &props);
+            }
+        });
+    });
 }
 
 /// The weeks of a month, each as one part
@@ -975,7 +1155,8 @@ fn week_frame(agenda: &Agenda) -> Part {
                     val("class", "relative w-full self-start shrink-0 flex flex-row"),
                     val("height", format!("{}", 24.0 * HOUR)),
                 ];
-                page.put_with("view", "all-hours", &props, |page| {
+                let around = "w-full self-start shrink-0 flex flex-col pb-safe";
+                page.view("around-hours", around, |page| page.put_with("view", "all-hours", &props, |page| {
                     for hour in 1..24 {
                         let props = [
                             val("class", "absolute left-0 w-full flex flex-row items-center pointer-events-none h-4"),
@@ -994,7 +1175,7 @@ fn week_frame(agenda: &Agenda) -> Part {
                         val("events", POINTER),
                     ];
                     page.put("view", "grid", &props);
-                });
+                }));
             });
         });
     })
@@ -1068,33 +1249,55 @@ fn week(agenda: &Agenda) -> Vec<Part> {
     parts
 }
 
+/// An event in a list, such as of those that were found
+fn event_row(agenda: &Agenda, id: &str, event: &Event, when: &str, page: &mut Page) {
+    let props = [
+        val(
+            "class",
+            "w-full h-11 shrink-0 rounded-item px-3 flex flex-row items-center gap-3 hover:bg-hover",
+        ),
+        val("events", "click"),
+    ];
+    page.put_with("view", id, &props, |page| {
+        let color = agenda
+            .calendar(&event.calendar)
+            .map_or("#3478f6", |c| c.color.as_str());
+        let dot = [
+            val("class", "w-2.5 h-2.5 rounded-full shrink-0"),
+            val("background-color", color),
+        ];
+        page.put("view", &format!("{id}-d"), &dot);
+        page.view(
+            &format!("{id}-in"),
+            "flex-1 min-w-0 flex flex-col",
+            |page| {
+                let class = "text-sm text-fg truncate max-w-full";
+                page.text(&format!("{id}-t"), &event.title, class);
+                if !event.place.is_empty() {
+                    let class = "text-xs text-fg-muted truncate max-w-full";
+                    page.text(&format!("{id}-p"), &event.place, class);
+                }
+            },
+        );
+        let class = "text-xs text-fg-muted shrink-0";
+        page.text(&format!("{id}-w"), when, class);
+    });
+}
+
 fn results(agenda: &Agenda) -> Part {
     Part::new("scroll-view", "results-scroll", |_, page| {
-        page.scroll("results", "absolute inset-0", "flex-col p-2", |page| {
+        let class = "flex-col p-2 pb-safe-or-2";
+        page.scroll("results", "absolute inset-0", class, |page| {
             if agenda.results.is_empty() {
                 page.text("no-results", "No Results", "text-sm text-fg-muted p-3");
             }
             for (i, event) in agenda.results.iter().enumerate() {
-                let props = [
-                    val("class", "w-full h-11 shrink-0 rounded-item px-3 flex flex-row items-center gap-3 hover:bg-hover"),
-                    val("events", "click"),
-                ];
-                page.put_with("view", &format!("result-{i}"), &props, |page| {
-                    let color = agenda.calendar(&event.calendar).map_or("#3478f6", |c| c.color.as_str());
-                    let dot = [val("class", "w-2.5 h-2.5 rounded-full shrink-0"), val("background-color", color)];
-                    page.put("view", &format!("result-{i}-d"), &dot);
-                    page.view(&format!("result-{i}-in"), "flex-1 min-w-0 flex flex-col", |page| {
-                        page.text(&format!("result-{i}-t"), &event.title, "text-sm text-fg truncate max-w-full");
-                        if !event.place.is_empty() {
-                            page.text(&format!("result-{i}-p"), &event.place, "text-xs text-fg-muted truncate max-w-full");
-                        }
-                    });
-                    let mut when = words::show_date(event.start.date());
-                    if !event.is_all_day {
-                        when += &event.start.strftime(&byo_kit::formats::shown("  %H:%M")).to_string();
-                    }
-                    page.text(&format!("result-{i}-w"), &when, "text-xs text-fg-muted shrink-0");
-                });
+                let mut when = words::show_date(event.start.date());
+                if !event.is_all_day {
+                    let format = byo_kit::formats::shown("  %H:%M");
+                    when += &event.start.strftime(&format).to_string();
+                }
+                event_row(agenda, &format!("result-{i}"), event, &when, page);
             }
         });
     })

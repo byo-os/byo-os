@@ -225,3 +225,60 @@ fn settings() {
     );
     assert!(!out.contains("remind="), "{out}");
 }
+
+#[test]
+fn a_month_in_a_narrow_window() {
+    let mut t = Test::new();
+    let out = t.send("!resize 2 body width=390 height=800 !resize 3 stage width=390 height=700");
+    assert!(out.contains("+view week-0-0-dots"), "{out}");
+    assert!(out.contains("content=December "), "{out}");
+    // The 24th is chosen, with its events in a list.
+    assert!(
+        out.contains("+view at-day-1 ") && !out.contains("+view at-day-2 "),
+        "{out}"
+    );
+    let height = draw::small_week(700.0);
+    let tap = |x: f64, y: f64| {
+        format!("!pointerdown 0 days x={x} y={y} button=0 !pointerup 0 days x={x} y={y}")
+    };
+    let out = t.send(&tap(20.0, height * 3.5));
+    assert!(out.contains("content=Trip"), "{out}");
+    assert!(t.0.day.day() == 21 && t.0.chosen.is_none());
+    // To the side, there is the next month.
+    let y = height;
+    t.send(&format!(
+        "!pointerdown 1 days x=300 y={y} button=0 !pointermove 1 days x=200 y={y} !pointerup 1 days x=200 y={y}"
+    ));
+    assert!(t.0.day.month() == 1);
+    t.send("!press 0 do-previous");
+    t.send(&tap(200.0, height * 3.5));
+    let out = t.send("!click 0 at-day-1");
+    assert!(
+        out.contains("panes=sidebar") && out.contains("+text-field in-title"),
+        "{out}"
+    );
+    let out = t.send("!press 1 do-back");
+    assert!(out.contains("panes=content"), "{out}");
+    let out = t.send("!press 2 do-calendars");
+    assert!(
+        out.contains("panes=sidebar") && out.contains("+source-list calendars"),
+        "{out}"
+    );
+    assert!(t.send("!back 0 split").contains("panes=content"));
+}
+
+#[test]
+fn a_week_in_a_narrow_window() {
+    let mut t = Test::new();
+    t.send("!resize 2 body width=390 height=800 !resize 3 stage width=390 height=700");
+    let out = t.send("!press 0 do-week");
+    assert!(out.contains("from=2026-12-24 to=2026-12-27"), "{out}");
+    let out = t.send("!press 1 do-next");
+    assert!(out.contains("from=2026-12-27 to=2026-12-30"), "{out}");
+    // A finger scrolls, and doesn't draw events.
+    let out = t.send(
+        "!pointerdown 0 grid x=100 y=400 button=0 pointer-type=touch \
+         !pointermove 0 grid x=100 y=500 pointer-type=touch !pointercancel 0 grid",
+    );
+    assert!(!out.contains("?put") && !out.contains("New Event"), "{out}");
+}

@@ -199,6 +199,32 @@ fn without_a_forecast() {
 }
 
 #[test]
+fn in_a_narrow_window() {
+    let mut t = Test::with_places();
+    let out = t.answer("forecast", FORECAST);
+    has_all(&out, &["+text head-name", "refreshes"]);
+    // The place is there first, and its name is only in the toolbar.
+    let out = t.send("!resize 1 body width=400 height=700");
+    assert!(!out.contains("showing=sidebar"), "{out}");
+    has_all(&out, &["+view head"]);
+    assert!(!out.contains("+text head-name"), "{out}");
+    let out = t.send("!select 0 places selected=1");
+    has_all(&out, &["title=Oslo"]);
+    let out = t.send("!back 0 nav");
+    has_all(&out, &["showing=sidebar"]);
+}
+
+#[test]
+fn pulling_the_page_down() {
+    let mut t = Test::with_places();
+    t.answer("forecast", FORECAST);
+    let out = t.send("!refresh 0 sheet-scroll");
+    has_all(&out, &["?refresh", "place=place-1", " refreshing"]);
+    let out = t.answer("refresh", FORECAST);
+    has_all(&out, &["~refreshing"]);
+}
+
+#[test]
 fn places() {
     let mut t = Test::with_places();
     let out = t.send("!keydown 0 body key=ArrowDown mod-ctrl mod-alt");

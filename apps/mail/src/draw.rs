@@ -180,14 +180,14 @@ fn sidebar(page: &mut Page) {
     split::split_below(page, APP, 200, places, |page| {
         let class = "relative w-full h-full flex-col";
         page.view("list-box", class, |page| {
-            let class = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
-            page.view("head", class, |_| ());
+            page.view("head", HEAD, |_| ());
             let list = [
                 val("count", "0"),
                 val("item-height", "70"),
                 val("selection", "multiple"),
                 val("class", "w-full flex-1 min-h-0"),
                 flag("draggable"),
+                flag("refreshes"),
             ];
             page.put("list-view", "rows", &list);
             let class = "absolute left-0 right-0 top-24 px-6 flex-col items-center";
@@ -197,11 +197,49 @@ fn sidebar(page: &mut Page) {
     });
 }
 
+/// What is above the list if there is space for the folders next to it
+const HEAD: &str = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
+
+fn head_class(mail: &Mail) -> &'static str {
+    match (
+        mail.is_stepping(),
+        mail.is_narrow() || about_search(mail).is_some(),
+    ) {
+        (false, _) => HEAD,
+        (true, true) => split::ABOVE_LIST,
+        // The toolbar has the title.
+        (true, false) => "hidden",
+    }
+}
+
+/// The folders and the list of messages are pages of their own if they aren't next to each other. The toolbar has the
+/// title of the one that is there, and the button to go back to the folders.
+fn lists(mail: &Mail) -> [Prop; 5] {
+    [
+        val("toolbar", "bar-top"),
+        val("inside", "sidebar"),
+        val("title", title_of_place(mail)),
+        val("sidebar-title", "Folders"),
+        val("can-go-back", mail.is_stepping().to_string()),
+    ]
+}
+
+/// What a swipe does with the messages in the list. All of it is in their menu, too.
+fn swipe(mail: &Mail) -> Prop {
+    let delete = "delete=Delete,sf:trash fd:user-trash,danger";
+    let has_archive = !mail.has_drafts() && !matches!(mail.role(), "archive" | "trash" | "junk");
+    let archive = match has_archive {
+        true => "\narchive=Archive,sf:archivebox fd:mail-archive",
+        false => "",
+    };
+    val("swipe", format!("{delete}{archive}"))
+}
+
 fn navigation(mail: Option<&Mail>) -> [Prop; 6] {
     let shows_mail = mail.is_some_and(|m| m.step == Step::Mail);
     let is_stepping = mail.is_some_and(Mail::is_stepping);
     [
-        val("title", "Mail"),
+        val("toolbar", "bar-top"),
         val("class", "w-full h-full"),
         val("showing", if shows_mail { "content" } else { "sidebar" }),
         val(
@@ -224,10 +262,12 @@ impl Drawn {
             self.panes = Some(panes);
             split::show_below(page, panes);
         }
+        self.patch("navigation-view", "split", &lists(mail), page);
 
         let bar = split::with_toggle(toolbar(mail), panes);
         self.bar.update_in("toolbar", "bar-top", bar, page);
         self.place_list(mail, page);
+        self.patch("view", "head", &[val("class", head_class(mail))], page);
         self.head.update("head", head(mail), page);
         self.mail_list(mail, page);
         self.empty.update("empty", nothing(mail), page);
@@ -259,7 +299,9 @@ impl Drawn {
     fn mail_list(&mut self, mail: &Mail, page: &mut Page) {
         let count = mail.ids.len();
         let selected = words::show_ranges(&mail.at());
-        self.patch("list-view", "rows", &list(count, selected), page);
+        let mut props = list(count, selected).to_vec();
+        props.push(swipe(mail));
+        self.patch("list-view", "rows", &props, page);
         let range = mail.range.0.min(count)..mail.range.1.min(count);
         let items = range.map(|i| row(mail, i)).collect();
         self.rows.update_in("list-view", "rows", items, page);
@@ -336,7 +378,6 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
             });
         })
     };
-    let find = format!("find-{}", mail.finder);
     let search = Part::new("toolbar-item", "search", |id, page| {
         let props = [
             val("label", "Search"),
@@ -345,15 +386,7 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
             flag("always"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
-            let props = [
-                val("placeholder", "Search"),
-                val("purpose", "search"),
-                val("spelling", "off"),
-                val("events", "input"),
-                val("variant", "bubble"),
-                val("class", "w-40 shrink-0"),
-            ];
-            page.put("text-field", &find, &props);
+            search_field(mail, "w-40 shrink-0").draw(page);
         });
     });
     let space = |id: &str| {
@@ -391,20 +424,56 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
             "Forward",
         ),
     ];
+    let new = button(
+        "new",
+        "sf:square.and.pencil fd:mail-message-new",
+        "New Message",
+    );
+    let flag_it = button("flag", "sf:flag fd:mail-flag", "Flag");
+    let share = share::button("do-share", can(mail, "share"));
+    if mail.is_narrow() {
+        // Only what is about the page that is there, and what matters most first, as the rest goes into the menu
+        if mail.step != Step::Mail {
+            return vec![space("space-start"), new];
+        }
+        let [archive, delete, junk] = away.map(|(name, icon, label)| button(name, icon, label));
+        let [reply, all, forward] = answers.map(|(name, icon, label)| button(name, icon, label));
+        return vec![
+            space("space-start"),
+            archive,
+            delete,
+            reply,
+            all,
+            forward,
+            flag_it,
+            junk,
+            share,
+        ];
+    }
     vec![
-        button(
-            "new",
-            "sf:square.and.pencil fd:mail-message-new",
-            "New Message",
-        ),
+        new,
         space("space-start"),
         group("answers", "Reply and Forward", answers),
         group("away", "Archive and Delete", away),
-        button("flag", "sf:flag fd:mail-flag", "Flag"),
-        share::button("do-share", can(mail, "share")),
+        flag_it,
+        share,
         space("space-end"),
         search,
     ]
+}
+
+fn search_field(mail: &Mail, class: &str) -> Part {
+    Part::new("text-field", format!("find-{}", mail.finder), |id, page| {
+        let props = [
+            val("placeholder", "Search"),
+            val("purpose", "search"),
+            val("spelling", "off"),
+            val("events", "input"),
+            val("variant", "bubble"),
+            val("class", class),
+        ];
+        page.put("text-field", id, &props);
+    })
 }
 
 // -- The lists ------------------------------------------------------------------
@@ -545,39 +614,47 @@ fn side(mail: &Mail, i: usize, side: &Side) -> Part {
     })
 }
 
-fn head(mail: &Mail) -> Vec<Part> {
-    let mut all = Vec::new();
-    if mail.is_stepping() {
-        all.push(button("places", "Folders", "ghost"));
-    }
-    let label = match (mail.text.is_empty(), mail.finds) {
+/// What the list of messages is called
+fn title_of_place(mail: &Mail) -> String {
+    match (mail.text.is_empty(), mail.finds) {
         (true, _) => about(mail, &mail.place).0,
         (false, Finds::Server) => "Results on server".to_owned(),
         (false, _) => "Results".to_owned(),
-    };
-    let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
-    all.push(text("head-name", &label, class));
+    }
+}
+
+/// Where else to look for messages, or that it goes on
+fn about_search(mail: &Mail) -> Option<Part> {
     match mail.finds {
-        Finds::Asking => all.push(text(
+        Finds::Asking => Some(text(
             "head-busy",
             "Searching…",
             "text-xs text-fg-muted shrink-0",
         )),
-        Finds::Here if can(mail, "server") => {
-            all.push(button("server", "Search on Server", "default"))
-        }
+        Finds::Here if can(mail, "server") => Some(button("server", "Search on Server", "default")),
         _ if mail.only_unread && !mail.has_drafts() => {
-            all.push(button("unread", "Show All", "default"))
+            Some(button("unread", "Show All", "default"))
         }
-        _ => {
-            let count = mail.ids.len().to_string();
-            all.push(text(
-                "head-count",
-                &count,
-                "text-xs text-fg-muted shrink-0 tabular-nums",
-            ));
-        }
+        _ => None,
     }
+}
+
+fn head(mail: &Mail) -> Vec<Part> {
+    let mut all = Vec::new();
+    if mail.is_stepping() {
+        if mail.is_narrow() {
+            all.push(split::search_row_beside(search_field(mail, "w-full")));
+        }
+        all.extend(about_search(mail));
+        return all;
+    }
+    let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
+    all.push(text("head-name", &title_of_place(mail), class));
+    all.push(about_search(mail).unwrap_or_else(|| {
+        let count = mail.ids.len().to_string();
+        let class = "text-xs text-fg-muted shrink-0 tabular-nums";
+        text("head-count", &count, class)
+    }));
     all
 }
 
@@ -624,7 +701,14 @@ fn row(mail: &Mail, i: usize) -> Part {
     let is_unread = mail.is_unread(i);
     let count = mail.counts.get(i).copied().unwrap_or(1);
     Part::new("list-item", format!("row-{i}"), |id, page| {
-        let props = [val("index", i.to_string()), val("class", "w-full h-full")];
+        let mut props = vec![val("index", i.to_string()), val("class", "w-full h-full")];
+        if !mail.has_drafts() {
+            let read = match is_unread {
+                true => "read=Read,sf:envelope.open fd:mail-read",
+                false => "read=Unread,sf:envelope.badge fd:mail-unread",
+            };
+            props.push(val("swipe-start", read));
+        }
         page.put_with("list-item", id, &props, |page| {
             let class = "w-full h-full flex-row gap-1.5 pr-2 py-1.5";
             let inside = [val("class", class), val("events", "pointerdown")];
@@ -837,12 +921,16 @@ fn thread(mail: &Mail) -> Part {
     let at = mail.thread.iter().position(|id| Some(id) == open);
     let count = mail.thread.len();
     // The last ones are the newest. More than that can be scrolled.
-    let height = count.min(4) * 28 + 12;
+    let (row, around) = match byo_kit::device::is_phone() {
+        true => (44, 24),
+        false => (28, 12),
+    };
+    let height = count.min(4) * row + around;
     Part::new("view", "thread-box", |id, page| {
         page.view(id, "w-full shrink-0 border-b border-line-faint", |page| {
             let props = [
                 val("count", count.to_string()),
-                val("item-height", "28"),
+                val("item-height", row.to_string()),
                 // The box is as high as that.
                 flag("exact"),
                 val("selected", at.map_or(String::new(), |i| i.to_string())),

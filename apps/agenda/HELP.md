@@ -18,6 +18,8 @@ To move an event, drag it to another time or day. If it repeats, you can change 
 | ⌘← and ⌘→ | Previous or next |
 | ⌘F | Find events |
 
+In a narrow window or on a phone, the month has dots for events, and those of the chosen day are below it. Swipe to the side for the next days or months, and hold a day to add an event.
+
 ## Several calendars
 
 Press ⇧⌘N to add a calendar, such as one for work. Click a calendar in the sidebar to hide or show its events.

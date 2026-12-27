@@ -15,6 +15,10 @@ Weather never looks up where you are.
 
 To change the order, press ⌥⌘↑ or ⌥⌘↓. To remove a place, press ⌘⌫.
 
+## Get the latest forecast
+
+Press ⌘R, or pull the forecast down with a touchscreen or touchpad.
+
 ## Weather in the menu bar
 
 Select a place, and choose *View › Show in Menu Bar*.

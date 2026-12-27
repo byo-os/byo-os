@@ -179,10 +179,11 @@ fn sidebar(page: &mut Page) {
                     val("label", "New Group"),
                     val("variant", "ghost"),
                     val("size", "sm"),
-                    val("class", "pl-6"),
+                    val("class", "pl-6 phone:h-control"),
                 ];
                 page.put("button", "do-newgroup", &props);
-                let class = "absolute left-2 top-0 h-control-sm flex-row items-center";
+                let class =
+                    "absolute left-2 top-0 h-control-sm phone:h-control flex-row items-center";
                 let props = [val("class", class), val("pointer-events", "none")];
                 page.put_with("view", "newgroup-sign", &props, |page| {
                     let id = "newgroup-icon";
@@ -198,8 +199,7 @@ fn sidebar(page: &mut Page) {
             val("events", "dragover"),
         ];
         page.put_with("view", "people-box", &people, |page| {
-            let class = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
-            page.view("head", class, |_| ());
+            page.view("head", HEAD, |_| ());
             let list = [
                 val("count", "0"),
                 val("item-height", "44"),
@@ -212,11 +212,38 @@ fn sidebar(page: &mut Page) {
     });
 }
 
+/// What is above the list if there is space for the groups next to it
+const HEAD: &str = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
+
+fn head_class(contacts: &Contacts) -> &'static str {
+    match (
+        contacts.is_stepping(),
+        contacts.is_narrow() || can_merge(contacts),
+    ) {
+        (false, _) => HEAD,
+        (true, true) => split::ABOVE_LIST,
+        // The toolbar has the title.
+        (true, false) => "hidden",
+    }
+}
+
+/// The groups and the list of people are pages of their own if they aren't next to each other. The toolbar has the title
+/// of the one that is there, and the button to go back to the groups.
+fn lists(contacts: &Contacts) -> [Prop; 5] {
+    [
+        val("toolbar", "bar-top"),
+        val("inside", "sidebar"),
+        val("title", title_of_place(contacts)),
+        val("sidebar-title", "Groups"),
+        val("can-go-back", contacts.is_stepping().to_string()),
+    ]
+}
+
 fn navigation(contacts: Option<&Contacts>) -> [Prop; 6] {
     let shows_card = contacts.is_some_and(|c| c.step == Step::Card);
     let is_stepping = contacts.is_some_and(Contacts::is_stepping);
     [
-        val("title", "Contacts"),
+        val("toolbar", "bar-top"),
         val("class", "w-full h-full"),
         val("showing", if shows_card { "content" } else { "sidebar" }),
         val(
@@ -239,10 +266,12 @@ impl Drawn {
             self.panes = Some(panes);
             split::show_below(page, panes);
         }
+        self.patch("navigation-view", "split", &lists(contacts), page);
 
         let bar = split::with_toggle(toolbar(contacts), panes);
         self.bar.update_in("toolbar", "bar-top", bar, page);
         self.place_list(contacts, page);
+        self.patch("view", "head", &[val("class", head_class(contacts))], page);
         self.head.update("head", head(contacts), page);
         self.people_list(contacts, page);
         self.card.update("paper", vec![paper(contacts)], page);
@@ -352,7 +381,6 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    let find = format!("find-{}", contacts.finder);
     let search = Part::new("toolbar-item", "search", |id, page| {
         let props = [
             val("label", "Search"),
@@ -361,28 +389,43 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
             flag("always"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
+            search_field(contacts, "w-36 shrink-0").draw(page);
+        });
+    });
+    let new = button("new", "sf:person.badge.plus fd:contact-new", "New Contact");
+    let edit = button("edit", "sf:square.and.pencil fd:document-edit", "Edit");
+    let write = button("write", "sf:envelope fd:mail-message-new", "Send Email");
+    let delete = button("delete", "sf:trash fd:edit-delete", "Delete");
+    let share = share::button("do-share", can(contacts, "share"));
+    let space = Part::new("toolbar-space", "space", |id, page| {
+        page.put("toolbar-space", id, &[flag("flexible")]);
+    });
+    if contacts.is_narrow() {
+        // Only what is about the page that is there
+        return match contacts.step {
+            Step::Card => vec![space, edit, write, share, delete],
+            _ => vec![space, new],
+        };
+    }
+    vec![new, edit, write, delete, share, space, search]
+}
+
+fn search_field(contacts: &Contacts, class: &str) -> Part {
+    Part::new(
+        "text-field",
+        format!("find-{}", contacts.finder),
+        |id, page| {
             let props = [
                 val("placeholder", "Search"),
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("variant", "bubble"),
-                val("class", "w-36 shrink-0"),
+                val("class", class),
             ];
-            page.put("text-field", &find, &props);
-        });
-    });
-    vec![
-        button("new", "sf:person.badge.plus fd:contact-new", "New Contact"),
-        button("edit", "sf:square.and.pencil fd:document-edit", "Edit"),
-        button("write", "sf:envelope fd:mail-message-new", "Send Email"),
-        button("delete", "sf:trash fd:edit-delete", "Delete"),
-        share::button("do-share", can(contacts, "share")),
-        Part::new("toolbar-space", "space", |id, page| {
-            page.put("toolbar-space", id, &[flag("flexible")]);
-        }),
-        search,
-    ]
+            page.put("text-field", id, &props);
+        },
+    )
 }
 
 // -- The lists ------------------------------------------------------------------
@@ -465,21 +508,36 @@ fn side(contacts: &Contacts, i: usize, side: &Side) -> Part {
     })
 }
 
-fn head(contacts: &Contacts) -> Vec<Part> {
-    let mut all = Vec::new();
-    if contacts.is_stepping() {
-        all.push(button("groups", "Groups", "ghost"));
-    }
-    let label = match contacts.text.is_empty() {
+/// What the list of people is called
+fn title_of_place(contacts: &Contacts) -> &str {
+    match contacts.text.is_empty() {
         true => about(contacts, &contacts.place).0,
         false => "Results",
-    };
+    }
+}
+
+/// Whether all that are there twice are shown, which can be made one at once
+fn can_merge(contacts: &Contacts) -> bool {
+    contacts.place == Place::Duplicates && can(contacts, "mergeall")
+}
+
+fn head(contacts: &Contacts) -> Vec<Part> {
+    let mut all = Vec::new();
+    let merge = || button("mergeall", "Merge All", "default");
+    if contacts.is_stepping() {
+        if contacts.is_narrow() {
+            all.push(split::search_row_beside(search_field(contacts, "w-full")));
+        }
+        all.extend(can_merge(contacts).then(merge));
+        return all;
+    }
+    let label = title_of_place(contacts);
     all.push(Part::new("text", "head-name", |id, page| {
         let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
         page.text(id, label, class);
     }));
-    if contacts.place == Place::Duplicates && can(contacts, "mergeall") {
-        all.push(button("mergeall", "Merge All", "default"));
+    if can_merge(contacts) {
+        all.push(merge());
         return all;
     }
     let is_person = |r: &&Row| matches!(r, Row::Person(_));

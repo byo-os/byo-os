@@ -22,7 +22,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::{context, share};
+use byo_kit::{context, device, share};
 use jiff::civil::{Date, DateTime, Time, Weekday};
 use jiff::{ToSpan, Zoned};
 use layout::{Event, HOUR, after, days_between, minutes, plus};
@@ -109,6 +109,10 @@ struct Agenda {
     /// Sizes of the place for days, and of the window
     space: (f64, f64),
     width: f64,
+    /// Whether the calendars are there instead of the days, if there is only space for one
+    is_side_shown: bool,
+    /// Where a finger was put on the days, while it isn't clear what it does
+    touched: Option<(f64, f64)>,
     /// How wide the hours of a week are, without the scroll bar next to them
     hours: f64,
     asked: HashMap<u64, Asked>,
@@ -173,6 +177,8 @@ impl Agenda {
             space: (0.0, 0.0),
             hours: 0.0,
             width: 0.0,
+            is_side_shown: false,
+            touched: None,
             asked: HashMap::new(),
             next: 0,
             renaming: None,
@@ -242,10 +248,26 @@ impl Agenda {
         self.calendars.iter().find(|c| c.id == id)
     }
 
+    fn is_narrow(&self) -> bool {
+        self.width > 0.0 && self.width < draw::NARROW
+    }
+
+    /// Whether there is only space for the numbers of a month, and not for its events
+    fn is_small(&self) -> bool {
+        self.is_narrow() && self.mode == Mode::Month
+    }
+
+    /// The events below a small month
+    fn on_day(&self) -> Vec<&Event> {
+        layout::on_day(&self.events, self.day)
+    }
+
     /// The days that are shown, with the one after the last
     fn range(&self) -> (Date, Date) {
         let (from, days) = match self.mode {
             Mode::Day => (self.day, 1),
+            // As many as there is space for
+            Mode::Week if self.is_narrow() => (self.day, if self.width < 330.0 { 1 } else { 3 }),
             Mode::Week => (layout::week_of(self.day, self.first), 7),
             Mode::Month => (layout::month_of(self.day, self.first), 42),
         };
@@ -313,7 +335,7 @@ impl Agenda {
     fn step(&mut self, by: i32) {
         let day = match self.mode {
             Mode::Day => plus(self.day, by),
-            Mode::Week => plus(self.day, 7 * by),
+            Mode::Week => plus(self.day, self.days() * by),
             Mode::Month => self.day.checked_add(by.months()).unwrap_or(self.day),
         };
         self.go(day);
@@ -501,7 +523,15 @@ impl Agenda {
                 self.page(|page| page.message(message, "w", &[]));
             }
             "find" => self.page(|page| page.focus("find", seat)),
-            "back" => self.choose(None),
+            "calendars" => {
+                self.chosen = None;
+                self.is_side_shown = true;
+                self.draw();
+            }
+            "back" => {
+                self.is_side_shown = false;
+                self.choose(None);
+            }
             _ => return false,
         }
         true
@@ -726,6 +756,7 @@ impl Agenda {
             ("error", "close") => self.page(|page| page.remove("notification", "error")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                device::configured(props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -736,7 +767,11 @@ impl Agenda {
             ("body", "keydown") => return self.key(props, seat),
             ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
+                let before = self.range();
                 self.width = number(props, "width").unwrap_or(0.0);
+                if self.range() != before {
+                    self.load();
+                }
                 self.draw();
             }
             ("stage", "resize") => {
@@ -798,6 +833,13 @@ impl Agenda {
                 (Some(("menu" | "pop", name)), "activate") => {
                     let name = name.to_owned();
                     return self.act(&name, seat);
+                }
+                (Some(("at", day)), "click") => {
+                    let i = day.strip_prefix("day-").and_then(|i| i.parse().ok());
+                    let event = i.and_then(|i: usize| self.on_day().get(i).copied());
+                    if let Some(event) = event.cloned() {
+                        self.choose(Some(event));
+                    }
                 }
                 (Some(("result", i)), "click") => {
                     let event = i.parse().ok().and_then(|i: usize| self.results.get(i));
@@ -867,6 +909,11 @@ impl Agenda {
                     false,
                 )
             }
+            _ if self.is_small() => {
+                let row = (y / draw::small_week(self.space.1)).floor() as i32;
+                let day = row.clamp(0, 5) * 7 + day(self.space.0, 7);
+                (start(day), None, false)
+            }
             _ => {
                 let (height, rows) = draw::week_size(self.space.1);
                 let row = ((y / height).floor() as i32).clamp(0, 5);
@@ -896,11 +943,45 @@ impl Agenda {
         if (1.0..40.0).contains(&bar) { bar } else { 0.0 }
     }
 
+    /// A finger was lifted from the days again, without having scrolled. Going to the side turns the page.
+    fn touched(&mut self, view: &str, start: (f64, f64), (x, y): (f64, f64)) {
+        let (dx, dy) = (x - start.0, y - start.1);
+        if dx.abs() > 60.0 && dx.abs() > 2.0 * dy.abs() {
+            return self.step(if dx < 0.0 { 1 } else { -1 });
+        }
+        if dx.hypot(dy) > 10.0 {
+            return;
+        }
+        let (time, event, is_more) = self.at(view, x, y);
+        if self.is_small() {
+            return self.go(time.date());
+        }
+        if view == "days" && event.is_none() {
+            self.day = time.date();
+            if is_more {
+                return self.show(Mode::Day);
+            }
+        }
+        self.choose(event);
+    }
+
     fn pointer(&mut self, view: &str, kind: &str, props: &[Prop], seat: &str) -> bool {
         let at = |name| number(props, name).unwrap_or(0.0);
         let (x, y) = (at("x"), at("y"));
         let is_hours = view == "grid";
         match kind {
+            // Fingers scroll and swipe there, so they don't draw or move events.
+            "pointerdown"
+                if at("button") == 0.0 && (device::is_finger(props) || self.is_small()) =>
+            {
+                self.touched = Some((x, y));
+                self.page(|page| page.focus("body", seat));
+            }
+            "pointerup" if self.touched.is_some() => {
+                if let Some(start) = self.touched.take() {
+                    self.touched(view, start, (x, y));
+                }
+            }
             "pointerdown" if at("button") == 0.0 => {
                 let (time, event, is_special) = self.at(view, x, y);
                 self.page(|page| {
@@ -941,7 +1022,11 @@ impl Agenda {
                 self.choose(event);
             }
             "pointerdown" if at("button") == 2.0 => {
-                let event = self.at(view, x, y).1;
+                let (time, event, _) = self.at(view, x, y);
+                // It was held.
+                if self.touched.take().is_some() && event.is_none() {
+                    self.day = time.date();
+                }
                 let has_one = event.is_some();
                 self.choose(event);
                 let items = [
@@ -1003,6 +1088,7 @@ impl Agenda {
                 _ => {}
             },
             "pointercancel" => {
+                self.touched = None;
                 self.drag = None;
                 self.draw();
             }

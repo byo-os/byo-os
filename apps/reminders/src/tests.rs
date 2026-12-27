@@ -308,6 +308,8 @@ fn small_windows() {
     t.send("!resize 1 body width=500 height=660");
     let out = t.send("!select 0 todos selected=0");
     assert!(out.contains("+button info-0"), "{out}");
+    // The toolbar has the title.
+    assert!(out.contains("info-0") && !out.contains("+text head-name"));
     let out = t.send("!press 0 info-0");
     let pages = "@navigation-view pages panes=";
     assert!(out.contains(&format!("{pages}sidebar")), "{out}");
@@ -315,6 +317,28 @@ fn small_windows() {
     assert!(out.contains(&format!("{pages}content")), "{out}");
     let out = t.send("!back 0 nav");
     assert!(out.contains("showing=sidebar"), "{out}");
+    let out = t.send("!input 0 find-0 value=x");
+    assert!(
+        out.contains("title=Results") && out.contains("showing=content"),
+        "{out}"
+    );
+}
+
+#[test]
+fn swiping() {
+    let mut t = Test::new();
+    t.shop();
+    let id = t.0.todo_at(0).unwrap().id.clone();
+    let out = t.send("!press 0 todos action=flag index=0");
+    // It has one already.
+    assert!(out.contains("flagged=false"), "{out}");
+    let out = t.send("!press 1 todos action=delete index=0");
+    assert!(
+        out.contains("?remove-reminder") && out.contains(&format!("id={id}")),
+        "{out}"
+    );
+    let out = t.send("!press 2 todos action=other index=0");
+    assert!(out.contains("!ack press 2 handled=false"), "{out}");
 }
 
 #[test]

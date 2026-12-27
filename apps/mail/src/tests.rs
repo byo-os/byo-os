@@ -754,11 +754,35 @@ fn a_narrow_window() {
     assert!(out.contains("showing=content"), "{out}");
     let out = t.send("!back 0 nav");
     assert!(out.contains("showing=sidebar"), "{out}");
-    let out = t.send("!press 0 do-places");
+    // The toolbar has the title and the way back to the folders, and the field to search in is above the list.
+    let out = t.send("!back 1 split");
     assert!(
         out.contains("@navigation-view split panes=sidebar"),
         "{out}"
     );
+}
+
+#[test]
+fn swiping_a_message() {
+    let mut t = Test::new();
+    t.tea();
+    let out = t.send("!press 0 rows action=archive index=1");
+    assert!(
+        out.contains("?move") && out.contains("ids=a1-2") && out.contains("role=archive"),
+        "{out}"
+    );
+    // Neither is it opened, nor does the one that is open go away.
+    assert!(!out.contains("?message"), "{out}");
+    assert_eq!(t.0.open.as_ref().unwrap().id, "a1-1");
+    let out = t.send("!press 1 rows action=read index=0");
+    assert!(
+        out.contains("?mark") && out.contains("flag=seen value=true"),
+        "{out}"
+    );
+    let out = t.send("!press 2 rows action=delete index=0");
+    assert!(out.contains("?delete") && out.contains("ids=a1-1"), "{out}");
+    assert!(t.0.open.is_none());
+    assert!(t.send("!refresh 0 rows").contains("?sync"));
 }
 
 #[test]

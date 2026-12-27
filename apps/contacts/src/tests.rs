@@ -292,6 +292,30 @@ fn duplicates() {
 }
 
 #[test]
+fn in_a_narrow_window() {
+    let mut t = Test::new();
+    let out = t.send("!resize 1 body width=400 height=700");
+    // The toolbar has the titles, and the field to search in is above the list.
+    for part in [
+        "@navigation-view split toolbar=bar-top inside=sidebar",
+        "sidebar-title=Groups can-go-back",
+        "+view find-0-row",
+    ] {
+        assert!(out.contains(part), "{part}: {out}");
+    }
+    let out = t.ana();
+    assert!(out.contains("Ana"), "{out}");
+    assert!(t.0.step == Step::Card);
+    let out = t.send("!back 0 nav");
+    assert!(out.contains("showing=sidebar"), "{out}");
+    let out = t.send("!back 1 split");
+    assert!(
+        out.contains("@navigation-view split panes=sidebar"),
+        "{out}"
+    );
+}
+
+#[test]
 fn searching_and_deleting() {
     let mut t = Test::new();
     let out = t.send("!input 0 find-0 value=ana");

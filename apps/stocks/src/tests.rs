@@ -142,6 +142,21 @@ fn nothing_is_asked_before_a_yes() {
 }
 
 #[test]
+fn in_a_narrow_window() {
+    let mut t = Test::with_bitcoin();
+    t.answer(200, COINS);
+    t.send("!select 0 items selected=0");
+    // The price is there first, and the name is only in the toolbar.
+    let out = t.send("!resize 1 body width=400 height=700");
+    has_all(&out, &["+view head"]);
+    assert!(!out.contains("+text head-name"), "{out}");
+    let out = t.send("!back 0 nav");
+    has_all(&out, &["showing=sidebar", "title=Bitcoin"]);
+    let out = t.send("!refresh 0 sheet-scroll");
+    has_all(&out, &[" refreshing"]);
+}
+
+#[test]
 fn a_coin() {
     let mut t = Test::with_bitcoin();
     let asked = t.asked();

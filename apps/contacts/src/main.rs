@@ -1471,6 +1471,12 @@ impl Contacts {
                 self.draw();
             }
             "find" => {
+                if self.is_narrow() && self.step != Step::List {
+                    // It is above the list there.
+                    self.save(false);
+                    self.step = Step::List;
+                    self.draw();
+                }
                 let field = format!("find-{}", self.finder);
                 self.page(|page| page.focus(&field, seat));
             }
@@ -1541,6 +1547,7 @@ impl Contacts {
             ("note", "close") => self.page(|page| page.remove("notification", "note")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                byo_kit::device::configured(props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -1555,7 +1562,13 @@ impl Contacts {
             ("body", "keydown") => return self.key(props, seat),
             ("split", "back") => return self.act("groups", seat),
             ("body", "resize") => {
+                let was_narrow = self.is_narrow();
                 self.width = number(props, "width").unwrap_or(0.0);
+                if was_narrow != self.is_narrow() && !self.text.is_empty() {
+                    // There is another field for it now, which is empty.
+                    self.end_search();
+                    self.load_some();
+                }
                 self.draw();
             }
             ("nav", "back") => {

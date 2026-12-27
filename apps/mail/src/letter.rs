@@ -348,11 +348,15 @@ fn body(c: &Composer) -> Part {
 fn found(c: &Composer) -> Part {
     Part::new("view", c.name("found"), |id, page| {
         let Some(found) = &c.found else { return };
+        let (row, around) = match byo_kit::device::is_phone() {
+            true => (44, 26),
+            false => (28, 14),
+        };
         let at = rows(c).position(|name| name == found.field).unwrap_or(0);
         let props = [
             val("class", "absolute left-20 right-4 flex-col skin-floating"),
             val("top", (ABOVE + (at + 1) * ROW).to_string()),
-            val("height", (found.people.len() * 28 + 14).to_string()),
+            val("height", (found.people.len() * row + around).to_string()),
             // The field still has the keyboard.
             flag("focus-over"),
         ];
@@ -360,7 +364,7 @@ fn found(c: &Composer) -> Part {
             let list = c.name("people");
             let props = [
                 val("count", found.people.len().to_string()),
-                val("item-height", "28"),
+                val("item-height", row.to_string()),
                 flag("exact"),
                 val("selected", found.at.to_string()),
                 val("class", "w-full flex-1 min-h-0"),

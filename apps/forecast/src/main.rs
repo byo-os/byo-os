@@ -92,6 +92,8 @@ struct App {
     is_adding: bool,
     /// The places are shown, if there isn't space for both.
     is_choosing: bool,
+    /// Someone has pulled the page down, and there is no answer yet.
+    is_refreshing: bool,
     /// What is typed to look for, and what was looked for last
     typed: String,
     looked_for: String,
@@ -155,6 +157,7 @@ impl App {
             weather: None,
             is_adding: false,
             is_choosing: false,
+            is_refreshing: false,
             typed: String::new(),
             looked_for: String::new(),
             is_searching: false,
@@ -360,6 +363,9 @@ impl App {
     }
 
     fn answer(&mut self, seq: u64, asked: Asked, props: &[Prop]) {
+        if matches!(asked, Asked::Newer(_)) {
+            self.is_refreshing = false;
+        }
         if let Some(error) = get(props, "error") {
             match asked {
                 // There will be another version if the place is gone.
@@ -771,6 +777,7 @@ impl App {
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                byo_kit::device::configured(props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -785,6 +792,10 @@ impl App {
             }
             ("nav", "back") => {
                 self.is_choosing = true;
+                self.draw();
+            }
+            ("sheet-scroll", "refresh") => {
+                self.is_refreshing = self.act("refresh", seat);
                 self.draw();
             }
             ("places", "select") => {
@@ -848,7 +859,12 @@ impl App {
     fn focus(&self, seat: &str) {
         let field = format!("find-{}", self.field);
         let is_adding = self.is_adding || self.places.is_empty();
-        let target = if is_adding { &*field } else { "places" };
+        let target = match is_adding {
+            // On a phone, that would bring up the keyboard before someone has read what this is.
+            true if byo_kit::device::is_phone() && !self.is_adding => "body",
+            true => &*field,
+            false => "places",
+        };
         self.page(|page| page.focus(target, seat));
     }
 

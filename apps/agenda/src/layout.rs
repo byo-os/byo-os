@@ -127,6 +127,17 @@ pub fn hours(events: &[Event], from: Date, days: i32, width: f64) -> Vec<Shown> 
     all
 }
 
+/// The events of a day, those that have no hours first
+pub fn on_day(events: &[Event], day: Date) -> Vec<&Event> {
+    let is_there = |e: &&Event| {
+        let last = if e.is_bar() { e.last() } else { e.start.date() };
+        (e.start.date()..=last).contains(&day)
+    };
+    let mut all: Vec<_> = events.iter().filter(is_there).collect();
+    all.sort_by_key(|e| (!e.is_bar(), e.start));
+    all
+}
+
 /// A week of a month: its events, and how many more there are on each day
 pub fn week(events: &[Event], from: Date, width: f64, rows: usize) -> (Vec<Shown>, [usize; 7]) {
     let mut which: Vec<_> = events
@@ -231,5 +242,12 @@ mod tests {
         assert_eq!(more, [0, 2, 0, 0, 0, 0, 0]);
         assert_eq!(shown.iter().map(|s| s.event).collect::<Vec<_>>(), [0, 3]);
         assert_eq!(week(&events, from, 700.0, 3).1, [0; 7]);
+        let starts = |day: &str| {
+            let all = on_day(&events, day.parse().unwrap());
+            all.iter().map(|e| e.id.clone()).collect::<Vec<_>>()
+        };
+        let expected = ["2026-12-20", "2026-12-22T09:00", "2026-12-22T23:00"];
+        assert_eq!(starts("2026-12-22"), expected);
+        assert!(starts("2026-12-23").is_empty());
     }
 }

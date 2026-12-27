@@ -15,7 +15,7 @@ use crate::sources::{Source, Trouble};
 use crate::words;
 
 /// A `navigation-view` has only one of its two parts below that.
-pub const NARROW: f64 = 720.0;
+pub const NARROW: f64 = 672.0;
 
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 type Entry = (&'static str, &'static str, &'static str);
@@ -156,10 +156,21 @@ fn sidebar(page: &mut Page) {
     });
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 6] {
+/// What the page is called, if it isn't next to the sidebar
+fn title(app: &App) -> &str {
+    match app.item() {
+        Some(_) if app.is_adding => "Add Symbol",
+        Some(item) => &item.name,
+        None => "Stocks",
+    }
+}
+
+fn navigation(app: Option<&App>) -> [Prop; 8] {
     let is_choosing = app.is_none_or(|a| a.is_choosing);
     [
-        val("title", "Stocks"),
+        val("toolbar", "bar-top"),
+        val("title", app.map_or("Stocks", title)),
+        val("sidebar-title", "Stocks"),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -187,6 +198,13 @@ impl Drawn {
         self.sides.update_in("source-list", "items", sides, page);
         let credits = credits(app).into_iter().collect();
         self.credits.update("side-end", credits, page);
+        let can_pull = !app.is_adding && app.item().is_some() && can(app, "refresh");
+        let pull = [("refreshes", can_pull), ("refreshing", app.is_refreshing)];
+        let pull = pull.map(|(name, is_on)| match is_on {
+            true => flag(name),
+            false => Prop::remove(name),
+        });
+        self.patch("scroll-view", "sheet-scroll", &pull, page);
         let content = content(app, &mut self.pictures);
         self.page.update("all", content, page);
         self.titles.update_in("menu", "bar", titles(app), page);
@@ -439,8 +457,11 @@ fn head(app: &App, item: &Item, quote: Option<&Quote>) -> Part {
     Part::new("view", "head", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-2", |page| {
             page.view("head-names", "w-full flex-col", |page| {
-                let class = "text-xl font-bold text-fg truncate w-full";
-                page.text("head-name", &item.name, class);
+                // The toolbar has the name if the others aren't next to it.
+                if !app.is_narrow() {
+                    let class = "text-xl font-bold text-fg truncate w-full";
+                    page.text("head-name", &item.name, class);
+                }
                 let class = "text-sm text-fg-muted truncate w-full";
                 page.text("head-symbol", &item.short, class);
             });
@@ -660,8 +681,9 @@ fn credit(app: &App, source: &dyn Source, quote: &Quote) -> Part {
 
 fn adding(app: &App) -> Vec<Part> {
     let title = match app.lists.items().is_empty() {
-        true => "Add a symbol to see its price",
-        false => "Add a symbol",
+        true => Some("Add a symbol to see its price"),
+        // The toolbar has it otherwise.
+        false => Some("Add a symbol").filter(|_| !app.is_narrow()),
     };
     let options: Vec<_> = Kind::ALL
         .iter()
@@ -681,7 +703,9 @@ fn adding(app: &App) -> Vec<Part> {
     };
     let mut all = vec![Part::new("view", "add-head", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-3", |page| {
-            page.text("add-title", title, "text-xl font-bold text-fg w-full");
+            if let Some(title) = title {
+                page.text("add-title", title, "text-xl font-bold text-fg w-full");
+            }
             page.put("segmented", "kind", &kinds);
             if !needs_key {
                 page.text("add-text", text, "text-sm text-fg-muted w-full");

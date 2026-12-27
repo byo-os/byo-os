@@ -185,12 +185,12 @@ fn sidebar(page: &mut Page) {
             val("events", "pointerdown"),
         ];
         page.put_with("view", "notes-box", &notes, |page| {
-            let class = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
-            page.view("head", class, |_| ());
+            page.view("head", HEAD, |_| ());
             let list = [
                 val("count", "0"),
                 val("item-height", "56"),
                 val("class", "w-full flex-1 min-h-0"),
+                val("swipe", "delete=Delete,sf:trash fd:user-trash,danger"),
                 flag("draggable"),
             ];
             page.put("list-view", "notes", &list);
@@ -198,11 +198,35 @@ fn sidebar(page: &mut Page) {
     });
 }
 
+/// What is above the list if there is space for the folders next to it
+const HEAD: &str = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
+
+fn head_class(notes: &Notes) -> &'static str {
+    match (notes.is_stepping(), notes.is_narrow() || can_empty(notes)) {
+        (false, _) => HEAD,
+        (true, true) => split::ABOVE_LIST,
+        // The toolbar has the title.
+        (true, false) => "hidden",
+    }
+}
+
+/// The folders and the list of notes are pages of their own if they aren't next to each other. The toolbar has the title of
+/// the one that is there, and the button to go back to the folders.
+fn lists(notes: &Notes) -> [Prop; 5] {
+    [
+        val("toolbar", "bar-top"),
+        val("inside", "sidebar"),
+        val("title", title_of_place(notes)),
+        val("sidebar-title", "Folders"),
+        val("can-go-back", notes.is_stepping().to_string()),
+    ]
+}
+
 fn navigation(notes: Option<&Notes>) -> [Prop; 6] {
     let shows_note = notes.is_some_and(|n| n.step == Step::Note);
     let is_stepping = notes.is_some_and(Notes::is_stepping);
     [
-        val("title", "Notes"),
+        val("toolbar", "bar-top"),
         val("class", "w-full h-full"),
         val("showing", if shows_note { "content" } else { "sidebar" }),
         val(
@@ -225,10 +249,12 @@ impl Drawn {
             self.panes = Some(panes);
             split::show_below(page, panes);
         }
+        self.patch("navigation-view", "split", &lists(notes), page);
 
         let bar = split::with_toggle(toolbar(notes), panes);
         self.bar.update_in("toolbar", "bar-top", bar, page);
         self.folder_list(notes, page);
+        self.patch("view", "head", &[val("class", head_class(notes))], page);
         self.head.update("head", head(notes), page);
         self.note_list(notes, page);
         self.paper.update("paper", paper(notes), page);
@@ -353,7 +379,6 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
             "Numbered List",
         ),
     ];
-    let find = format!("find-{}", notes.finder);
     let search = Part::new("toolbar-item", "search", |id, page| {
         let props = [
             val("label", "Search"),
@@ -362,37 +387,52 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
             flag("always"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
-            let props = [
-                val("placeholder", "Search"),
-                val("purpose", "search"),
-                val("spelling", "off"),
-                val("events", "input"),
-                val("variant", "bubble"),
-                val("class", "w-36 shrink-0"),
-            ];
-            page.put("text-field", &find, &props);
+            search_field(notes, "w-36 shrink-0").draw(page);
         });
     });
+    let new = button(
+        "new",
+        "sf:square.and.pencil fd:document-new",
+        "New Note",
+        true,
+    );
+    let folder = button(
+        "folder",
+        "sf:folder.badge.plus fd:folder-new",
+        "New Folder",
+        true,
+    );
+    let delete = button(
+        "delete",
+        "sf:trash fd:edit-delete",
+        "Delete",
+        can(notes, "delete"),
+    );
+    let share = share::button("do-share", can(notes, "share"));
+    if notes.is_narrow() {
+        // Only what is about the page that is there. Text styles are in one menu.
+        return match notes.step {
+            Step::Folders => vec![space("space-start"), folder],
+            Step::List => vec![space("space-start"), new],
+            Step::Note => vec![
+                space("space-start"),
+                button(
+                    "styles",
+                    "sf:textformat fd:preferences-desktop-font",
+                    "Style",
+                    can(notes, "bold"),
+                ),
+                share,
+                delete,
+                new,
+            ],
+        };
+    }
     vec![
-        button(
-            "new",
-            "sf:square.and.pencil fd:document-new",
-            "New Note",
-            true,
-        ),
-        button(
-            "folder",
-            "sf:folder.badge.plus fd:folder-new",
-            "New Folder",
-            true,
-        ),
-        button(
-            "delete",
-            "sf:trash fd:edit-delete",
-            "Delete",
-            can(notes, "delete"),
-        ),
-        share::button("do-share", can(notes, "share")),
+        new,
+        folder,
+        delete,
+        share,
         space("space-start"),
         button(
             "styles",
@@ -415,6 +455,24 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
         space("space-end"),
         search,
     ]
+}
+
+fn search_field(notes: &Notes, class: &str) -> Part {
+    Part::new(
+        "text-field",
+        format!("find-{}", notes.finder),
+        |id, page| {
+            let props = [
+                val("placeholder", "Search"),
+                val("purpose", "search"),
+                val("spelling", "off"),
+                val("events", "input"),
+                val("variant", "bubble"),
+                val("class", class),
+            ];
+            page.put("text-field", id, &props);
+        },
+    )
 }
 
 fn is_paragraph(format: &Format, name: &str) -> bool {
@@ -466,6 +524,22 @@ fn folder(notes: &Notes, i: usize, row: &Row) -> Part {
     })
 }
 
+/// What the list of notes is called
+fn title_of_place(notes: &Notes) -> &str {
+    match &notes.place {
+        Place::Deleted => "Recently Deleted",
+        _ if !notes.query.is_empty() => "Results",
+        Place::All => "All Notes",
+        Place::Folder(folder) if folder.is_empty() => "Notes",
+        Place::Folder(folder) => folder.rsplit('/').next().unwrap_or(folder),
+    }
+}
+
+/// Whether everything that is shown can be deleted for good at once
+fn can_empty(notes: &Notes) -> bool {
+    notes.place == Place::Deleted && notes.store.notes.iter().any(Note::is_deleted)
+}
+
 fn head(notes: &Notes) -> Vec<Part> {
     let mut all = Vec::new();
     let small = |name: &str, label: &str| {
@@ -479,15 +553,15 @@ fn head(notes: &Notes) -> Vec<Part> {
         })
     };
     if notes.is_stepping() {
-        all.push(small("folders", "Folders"));
+        if notes.is_narrow() {
+            all.push(split::search_row_beside(search_field(notes, "w-full")));
+        }
+        all.extend(can_empty(notes).then(|| small("empty", "Delete All")));
+        return all;
     }
-    let is_deleted = notes.place == Place::Deleted;
-    let name = match &notes.place {
-        _ if !notes.query.is_empty() && !is_deleted => "Results",
-        Place::All => "All notes",
-        Place::Folder(folder) if folder.is_empty() => "Notes",
-        Place::Folder(folder) => folder.rsplit('/').next().unwrap_or(folder),
-        Place::Deleted => "Recently Deleted",
+    let name = match title_of_place(notes) {
+        "All Notes" => "All notes",
+        name => name,
     };
     all.push(Part::new("text", "head-name", |id, page| {
         let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
@@ -497,10 +571,7 @@ fn head(notes: &Notes) -> Vec<Part> {
     all.push(Part::new("text", "head-count", |id, page| {
         page.text(id, &count, "text-xs text-fg-muted shrink-0");
     }));
-    let has_deleted = || notes.store.notes.iter().any(Note::is_deleted);
-    if is_deleted && has_deleted() {
-        all.push(small("empty", "Delete All"));
-    }
+    all.extend(can_empty(notes).then(|| small("empty", "Delete All")));
     all
 }
 

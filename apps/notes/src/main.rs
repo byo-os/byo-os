@@ -1201,6 +1201,11 @@ impl Notes {
                 });
             }
             "find" => {
+                if self.is_narrow() && self.step != Step::List {
+                    // It is above the list there.
+                    self.step = Step::List;
+                    self.draw();
+                }
                 let field = format!("find-{}", self.finder);
                 self.page(|page| page.focus(&field, seat));
             }
@@ -1335,6 +1340,7 @@ impl Notes {
                 self.close();
             }
             ("w", "configure") => {
+                byo_kit::device::configured(props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -1342,13 +1348,24 @@ impl Notes {
                 }
             }
             ("w", "activate") => match &self.open {
-                Some(open) if !open.is_locked && self.shows_note() => self.write_in(seat),
+                // On a phone, that would bring up the keyboard.
+                Some(open)
+                    if !open.is_locked && self.shows_note() && !byo_kit::device::is_phone() =>
+                {
+                    self.write_in(seat);
+                }
                 _ => self.page(|page| page.focus("notes", seat)),
             },
             ("body", "keydown") => return self.key(props, seat),
             ("split", "back") => return self.act("folders", seat),
             ("body", "resize") => {
+                let was_narrow = self.is_narrow();
                 self.width = number(props, "width").unwrap_or(0.0);
+                if was_narrow != self.is_narrow() && !self.query.is_empty() {
+                    // There is another field for it now, which is empty.
+                    self.end_search();
+                    self.arrange();
+                }
                 self.draw();
             }
             ("nav", "back") => {
@@ -1384,6 +1401,11 @@ impl Notes {
                 self.write_in(seat);
             }
             ("folders", "open") => self.page(|page| page.focus("notes", seat)),
+            // Someone has swiped it.
+            ("notes", "press") => match self.path_at(at("index")) {
+                Some(path) if get(props, "action") == Some("delete") => self.delete(&path),
+                _ => return false,
+            },
             ("notes", "dragstart") => self.start_drag(at("index"), seat),
             ("folders-box", "dragover") => return self.dragged_over(props),
             ("folders-box", "dragleave") => {

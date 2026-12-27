@@ -1479,6 +1479,7 @@ impl Reminders {
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                byo_kit::device::configured(props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -1526,8 +1527,21 @@ impl Reminders {
                 if id.is_some() {
                     self.is_detailed = true;
                     self.choose(id);
-                    self.write_title(seat);
+                    // On a phone, that would bring up the keyboard for everyone who only wants to look.
+                    if !byo_kit::device::is_phone() {
+                        self.write_title(seat);
+                    }
                 }
+            }
+            // Someone has swiped one.
+            ("todos", "press") => {
+                let name = get(props, "action").unwrap_or_default();
+                let id = self.todo_at(at("index")).map(|t| t.id.clone());
+                if id.is_none() || !matches!(name, "delete" | "flag" | "done") {
+                    return false;
+                }
+                self.choose(id);
+                return self.act(name, seat);
             }
             ("todos", "dragstart") => self.start_drag(at("index"), seat),
             ("place-name", "change") => {
@@ -1567,6 +1581,8 @@ impl Reminders {
             (_, "pointerdown") => return self.menu_for(id, props),
             _ if id.starts_with("find-") && kind == "input" => {
                 value.clone_into(&mut self.text);
+                // Where there is only space for one page, it is the one with what was found.
+                (self.is_choosing, self.is_detailed) = (false, false);
                 self.draw();
             }
             _ if id.starts_with("add-") => {

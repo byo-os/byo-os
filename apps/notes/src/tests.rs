@@ -358,15 +358,33 @@ fn styles() {
 fn narrow_windows() {
     let mut t = Test::new("narrow", &FILES);
     let out = t.send("!resize 0 body width=400 height=600");
-    assert!(out.contains("do-folders"), "{out}");
+    assert!(
+        out.contains("title=\"All Notes\" sidebar-title=Folders can-go-back=true"),
+        "{out}"
+    );
+    // The field is above the list now, and there is no title there.
+    assert!(out.contains("+view find-0-row"), "{out}");
+    assert!(out.contains("-toolbar-item search") && out.contains("-text head-name"));
     let out = t.send("!select 0 notes selected=1");
     assert!(out.contains("showing=content"), "{out}");
     let out = t.send("!back 0 nav");
     assert!(out.contains("showing=sidebar"), "{out}");
-    t.send("!press 0 do-folders");
+    t.send("!back 1 split");
     assert_eq!(t.notes.step, Step::Folders);
     t.send("!select 1 folders selected=2");
     assert_eq!((t.notes.step, t.titles()), (Step::List, vec!["Plan"]));
+    let out = t.send("!resize 1 body width=1000 height=600");
+    assert!(out.contains("+text head-name") && out.contains("+toolbar-item search"));
+}
+
+#[test]
+fn swiping_a_note_away() {
+    let mut t = Test::new("swiping", &FILES);
+    t.send("!resize 0 body width=400 height=600");
+    t.send("!press 0 notes action=delete index=1");
+    assert_eq!(t.titles(), ["Plan", "Bread"]);
+    assert_eq!((t.open(), t.notes.step), ("Plan".into(), Step::List));
+    assert!(t.has("Recently deleted/Apples.md"));
 }
 
 #[test]

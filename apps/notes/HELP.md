@@ -20,6 +20,7 @@ Press ⌘N, and type. The first line is the title.
 - Press ⇧⌘N for a new folder, and drag notes to it.
 - Press ⌥⌘P to pin a note to the top of the list.
 - To sort by title, choose *View › Sort by Title*.
+- With a touchscreen, swipe a note to the left to delete it.
 
 ## Get a deleted note back
 

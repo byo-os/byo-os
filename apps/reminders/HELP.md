@@ -25,6 +25,8 @@ What was recognized is shown while you type.
 | ⇧⌘N | Add a subtask |
 | ⌘] and ⌘[ | Indent or outdent |
 
+With a touchscreen, swipe a reminder to the left to flag or delete it, or to the right to mark it as completed.
+
 ## Find what is due
 
 Today, Scheduled and Flagged in the sidebar show reminders from all lists. Press ⇧⌘H to show or hide completed ones.
