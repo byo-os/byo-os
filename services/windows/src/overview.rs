@@ -422,7 +422,7 @@ impl Daemon {
         let shown = self.shown_in(self.spaces.current);
         let shown = shown.filter(|w| of_app.as_ref().is_none_or(|a| a.contains(w)));
         // Sheets are parts of their windows.
-        let shown = shown.filter(|w| !self.windows[*w].is_sheet());
+        let shown = shown.filter(|w| !self.windows[*w].is_wrapped());
         let with_frame = |w: &String| (w.clone(), self.windows[w].frame());
         let items: Vec<_> = shown.map(with_frame).collect();
         let away = self.stack.iter().filter(|w| {
@@ -683,7 +683,7 @@ impl Daemon {
                 let Some(id) = self.prefixes.get(prefix).cloned() else {
                     return Ok(None);
                 };
-                let id = self.with_sheet(&id);
+                let id = self.owner(&id);
                 return self
                     .overview_window(kind, id, at, is_primary, &seat, props)
                     .map(Some);

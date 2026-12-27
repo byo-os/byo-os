@@ -136,11 +136,24 @@ pub enum Buttons {
     Split,
 }
 
+/// What dialogs about a single window look like, which apps want as a `sheet`
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Sheets {
+    /// They hang below the toolbar of that window.
+    #[default]
+    Sheet,
+    /// Ordinary windows with a title bar, in front of that window
+    Window,
+    /// Boxes without a title bar, always at the same place of the screen
+    Box,
+}
+
 /// What is the same for the controls of all windows
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Look {
     pub buttons: Buttons,
     pub signs: Signs,
+    pub sheets: Sheets,
     /// The title is on the left, after the icon of the app.
     pub title_left: bool,
     /// Also windows with our buttons on top of their content have a title bar instead.
@@ -271,6 +284,11 @@ impl Look {
         Self {
             buttons,
             signs,
+            sheets: match value("sheet-look") {
+                "window" => Sheets::Window,
+                "box" => Sheets::Box,
+                _ => Sheets::Sheet,
+            },
             sizes: Sizes::read(signs, number),
             toolbars: Toolbars::read(|name| {
                 let size = text(appearance?, name).parse::<f64>().ok();
@@ -320,6 +338,7 @@ impl Look {
             let is_split = look.buttons == Buttons::Split;
             (
                 look.signs,
+                look.sheets,
                 look.title_left,
                 look.has_titlebars,
                 is_split,
@@ -425,13 +444,14 @@ impl Window {
 
     fn shows(&self, button: &str) -> bool {
         (self.resizable || button != "maximize")
-            && (!self.is_sheet() || button == "close")
+            && (!self.is_wrapped() || button == "close")
             && (self.buttons.as_ref()).is_none_or(|names| names.iter().any(|n| n == button))
     }
 
     /// The app draws the title bar, and has left a place in it for our buttons.
     pub fn has_place(&self) -> bool {
-        (self.is_undecorated() || self.is_sheet()) && self.place.is_some() && !self.has_full_bar()
+        let is_drawn = self.is_undecorated() || self.is_sheet() || self.is_box();
+        is_drawn && self.place.is_some() && !self.has_full_bar()
     }
 
     /// The height of the part at the top of the content where our buttons usually are. Sheets hang

@@ -7,7 +7,9 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
-use crate::controls::{Look, Toolbars, Use};
+pub use byo_kit::motion::Point;
+
+use crate::controls::{Look, Sheets, Toolbars, Use};
 use crate::edges::Pull;
 use crate::growth::Growth;
 use crate::morph::Morph;
@@ -24,12 +26,6 @@ const GRIP: f64 = 6.0;
 const CORNER: f64 = 20.0;
 /// No window gets smaller than this by dragging.
 const MIN_SIZE: Size = Size { w: 120.0, h: 60.0 };
-
-#[derive(Debug, Clone, Copy, PartialEq, Default)]
-pub struct Point {
-    pub x: f64,
-    pub y: f64,
-}
 
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Size {
@@ -148,6 +144,8 @@ pub enum Decorations {
     None,
     /// It hangs below the title bar or toolbar of its parent, and is a part of that.
     Sheet,
+    /// A dialog that a theme wants in a box: there is only a frame around it, and people can't move it.
+    Box,
 }
 
 /// How much space there is next to a sheet and below it, for its shadow. Above it, it is cut off, so
@@ -202,6 +200,19 @@ pub struct Window {
     pub is_picture: bool,
     /// It should be a sheet, if its parent is there.
     pub wants_sheet: bool,
+    /// It is, so the theme decides what that looks like.
+    pub is_sheet_of: bool,
+    /// It would be a sheet, but the theme has windows or boxes for that.
+    pub is_dialog: bool,
+    /// What the app says about its frame, which doesn't count for a sheet
+    own: Decorations,
+    /// The app says how small it can be, so it can draw other sizes.
+    has_least: bool,
+    /// What the app is called, for dialogs without a title
+    pub app_name: String,
+    /// The title bar still changes its color this many times, as someone has pressed what waits for it, and
+    /// when it does so next.
+    pub flashes: Option<(u8, Instant)>,
     /// Its parent waits for it.
     pub modal: bool,
     /// How large the content is, as the app says.
@@ -308,6 +319,12 @@ impl Window {
             resizable: true,
             is_picture: false,
             wants_sheet: false,
+            is_sheet_of: false,
+            is_dialog: false,
+            own: Decorations::Bar,
+            has_least: false,
+            app_name: String::new(),
+            flashes: None,
             modal: false,
             size: Size::default(),
             min: MIN_SIZE,
@@ -444,6 +461,7 @@ impl Window {
             Some("overlay") => Decorations::Overlay,
             _ => Decorations::Bar,
         };
+        self.own = self.decorations;
         self.toolbar_kind = prop(props, "bar-height").and_then(Toolbars::kind);
         self.bar_height = number(props, "bar-height")
             .unwrap_or(BAR)
@@ -469,6 +487,7 @@ impl Window {
         };
         self.max = size("max-width", "max-height");
         let min = size("min-width", "min-height");
+        self.has_least = min.w > 0.0 && min.h > 0.0;
         self.min = Size {
             w: min.w.max(MIN_SIZE.w),
             h: min.h.max(MIN_SIZE.h),
@@ -533,6 +552,55 @@ impl Window {
 
     pub fn is_sheet(&self) -> bool {
         self.decorations == Decorations::Sheet
+    }
+
+    pub fn is_box(&self) -> bool {
+        self.decorations == Decorations::Box
+    }
+
+    /// It is a dialog that belongs to its parent, whatever it looks like. There is a view around its frame then,
+    /// so that it can become a sheet, and its content is in one, too.
+    pub fn is_wrapped(&self) -> bool {
+        self.is_sheet() || self.is_dialog
+    }
+
+    /// People can drag its edges. What apps make as a sheet can only do that if they say how small it can be.
+    pub fn can_resize(&self) -> bool {
+        let is_free = !self.is_dialog || (self.has_least && !self.is_box());
+        self.resizable && !self.is_sheet() && is_free
+    }
+
+    /// Make it what the theme wants dialogs to be, if it is one that apps mean as a sheet.
+    pub fn use_sheet_look(&mut self) {
+        (self.decorations, self.is_dialog) = match (self.is_sheet_of, self.look.sheets, self.own) {
+            (false, ..) => (self.own, false),
+            (_, Sheets::Sheet, _) => (Decorations::Sheet, false),
+            // One that isn't modal can be moved, as people also need what is behind it.
+            (_, Sheets::Box, _) if self.modal => (Decorations::Box, true),
+            // Its own title bar looks like those of other windows of that kind.
+            (_, _, Decorations::None) => (Decorations::None, true),
+            _ => (Decorations::Bar, true),
+        };
+        if self.is_sheet_of {
+            self.mode = Mode::Floating;
+        }
+        if self.is_dialog {
+            // They open at once.
+            self.origin = None;
+        }
+    }
+
+    /// What its title bar says
+    pub fn shown_title(&self) -> &str {
+        match self.is_dialog && self.title.is_empty() {
+            true => &self.app_name,
+            false => &self.title,
+        }
+    }
+
+    /// Its title bar is that of the active window, unless it flashes.
+    pub fn looks_active(&self) -> bool {
+        self.active && self.flashes.is_none_or(|(times, _)| times % 2 == 1)
     }
 
     /// Where a sheet of this size goes that belongs to this window
@@ -746,11 +814,17 @@ impl Window {
         if self.has_frame() {
             let look = match (is_shown, self.active) {
                 (false, _) => "hidden",
+                _ if self.is_box() => {
+                    "skin-window-frame skin-window-frame-active skin-window-frame-box"
+                }
                 (_, true) => "skin-window-frame skin-window-frame-active",
                 (_, false) => "skin-window-frame",
             };
             // It is around the window, and takes nothing from it.
-            let (width, top) = self.look.frame();
+            let (width, top) = match self.look.frame() {
+                (width, _) if self.is_box() => (width, width),
+                frame => frame,
+            };
             let class = format!(
                 "absolute left-[-{width}px] top-[-{top}px] right-[-{width}px] bottom-[-{width}px] \
                  pointer-events-none {look} border-[{width}px] border-t-[{top}px]"
@@ -806,6 +880,14 @@ impl Window {
 
     /// The part of the screen that a sheet can be seen in
     fn clip_props(&self) -> Vec<Prop> {
+        if self.is_dialog {
+            // It is only there for the order, as the frame has a place of its own.
+            let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
+            return vec![
+                Prop::val("class", class),
+                Prop::val("order", self.drawn_order().to_string()),
+            ];
+        }
         let shown = if self.is_gone { "hidden" } else { "" };
         // What is in it stays in the middle while it gets wider.
         let class =
@@ -860,6 +942,21 @@ impl Window {
         ]
     }
 
+    fn shade(&self) -> Vec<Prop> {
+        if self.is_dialog {
+            return vec![Prop::val("class", "hidden")];
+        }
+        let mut shade = vec![
+            Prop::val("class", "absolute pointer-events-none"),
+            length("top", -4.0),
+            length("height", 4.0),
+            Prop::val("enter", "opacity-0"),
+            Prop::val("exit", "opacity-0"),
+        ];
+        shade.extend(self.shade_props());
+        shade
+    }
+
     /// Where the frame of a window is drawn that isn't a sheet
     fn moves(&self) -> Vec<Prop> {
         let mut props = self.shift.props().to_vec();
@@ -874,7 +971,7 @@ impl Window {
     /// Whether the content is in a view as large as the frame, which can cut it off while that gets
     /// another size.
     pub fn has_mask(&self) -> bool {
-        self.is_sheet() || (!self.resizable && !self.is_undecorated())
+        self.is_wrapped() || (!self.resizable && !self.is_undecorated())
     }
 
     fn mask_props(&self) -> [Prop; 3] {
@@ -886,6 +983,8 @@ impl Window {
         // Where a smaller content ends already, one would see through the window.
         let is_cut = self.is_cut() || self.glides();
         let cut = match is_cut {
+            // It is larger than the screen, and the app can't make it smaller.
+            true if self.is_box() => "overflow-y-scroll skin-window-content",
             true => "overflow-clip skin-window-content",
             false => "",
         };
@@ -920,7 +1019,7 @@ impl Window {
                 Prop::val("events", self.events()),
                 self.matte(),
             ];
-            em.patch("view", &format!("{}-clip", self.prefix), &self.clip_props())?;
+            em.patch("view", &format!("{}-wrap", self.prefix), &self.clip_props())?;
             em.patch("view", &root, &props)?;
             em.patch("view", &root, &self.sheet_props())?;
             em.patch("view", &root, &self.edges())?;
@@ -928,6 +1027,9 @@ impl Window {
             em.patch("view", &shade, &self.shade_props())?;
             self.write_mask(em)?;
             return self.write_lines(em);
+        }
+        if self.is_dialog {
+            em.patch("view", &format!("{}-wrap", self.prefix), &self.clip_props())?;
         }
         let class = self.frame_class();
         let at = self.drawn_at();
@@ -938,6 +1040,14 @@ impl Window {
         )?;
         em.patch("view", &root, &[self.matte()])?;
         em.patch("view", &root, &self.moves())?;
+        if self.is_box() {
+            let size = self.drawn();
+            em.patch(
+                "view",
+                &root,
+                &[length("width", size.w), length("height", size.h)],
+            )?;
+        }
         if let Some(exit) = self.exit() {
             em.patch("view", &root, &[exit])?;
         }
@@ -961,6 +1071,8 @@ impl Window {
         let place = match self.decorations {
             // A sheet gets wider on both sides.
             Decorations::Sheet => "self-center",
+            // What is in it scrolls if it doesn't fit.
+            Decorations::Box => "shrink-0",
             _ if self.has_mask() => "left-0",
             // It is laid out again whenever the frame has another size, see `morph.rs`.
             _ => "left-0 right-0 bottom-0",
@@ -971,7 +1083,12 @@ impl Window {
             true if !self.corners().is_empty() => "rounded-b-window",
             _ => "",
         };
-        let class = format!("absolute {place} @window {corners}");
+        let position = if self.is_box() {
+            "relative"
+        } else {
+            "absolute"
+        };
+        let class = format!("{position} {place} @window {corners}");
         let class = class.trim_end();
         let mut props = vec![Prop::val("class", class)];
         if self.decorations != Decorations::Overlay {
@@ -983,35 +1100,36 @@ impl Window {
     }
 
     pub fn expand<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
-        if !self.is_sheet() {
+        if !self.is_wrapped() {
             return self.expand_frame(em);
         }
-        let clip = format!("{}-clip", self.prefix);
+        let clip = format!("{}-wrap", self.prefix);
         em.upsert_with("view", &clip, &self.clip_props(), |em| {
             self.expand_frame(em)?;
-            let mut shade = vec![
-                Prop::val("class", "absolute pointer-events-none"),
-                length("top", -4.0),
-                length("height", 4.0),
-                Prop::val("enter", "opacity-0"),
-                Prop::val("exit", "opacity-0"),
-            ];
-            shade.extend(self.shade_props());
-            em.upsert("view", &format!("{}-shade", self.prefix), &shade)
+            em.upsert("view", &format!("{}-shade", self.prefix), &self.shade())
         })
     }
 
-    fn expand_frame<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+    /// Draw a dialog as something else, a sheet or not, around content that stays.
+    pub fn wrap_again<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
-        let (bar, at) = (self.bar(), self.drawn_at());
+        em.upsert("view", &part("wrap"), &self.clip_props())?;
+        em.upsert("view", &part("root"), &self.root_props())?;
+        em.upsert("view", &part("shade"), &self.shade())?;
+        em.patch("view", &part("mask"), &self.mask_props())?;
+        em.patch("view", &part("content"), &self.content_props())
+    }
+
+    fn root_props(&self) -> Vec<Prop> {
+        let (bar, at, size) = (self.bar(), self.drawn_at(), self.drawn());
         let mut root = vec![
             Prop::val("class", self.frame_class()),
             Prop::val("order", self.drawn_order().to_string()),
             Prop::val("events", self.events()),
             length("left", at.x),
             length("top", at.y),
-            length("width", self.size.w),
-            length("height", self.size.h + bar),
+            length("width", size.w),
+            length("height", size.h + bar),
         ];
         if self.is_sheet() {
             root.retain(|p| !matches!(p.key(), "left" | "top" | "width" | "height" | "order"));
@@ -1026,8 +1144,17 @@ impl Window {
             root.extend(self.moves());
             root.extend(self.exit());
         }
+        if self.is_dialog {
+            root.push(Prop::val("pointer-events", "auto"));
+        }
         root.extend(self.edges());
         root.push(self.matte());
+        root
+    }
+
+    fn expand_frame<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let (bar, root) = (self.bar(), self.root_props());
         let mut content = match self.has_mask() {
             true => vec![
                 length("top", 0.0),
@@ -1072,7 +1199,7 @@ impl Window {
     /// what is between them moves the window.
     pub fn grips(&self) -> Vec<(&'static str, [Prop; 8])> {
         let is_framed = !self.is_sheet() && !self.is_undecorated();
-        if !self.resizable || !is_framed || self.mode != Mode::Floating {
+        if !self.can_resize() || !is_framed || self.mode != Mode::Floating {
             return Vec::new();
         }
         let (w, h) = (self.size.w, self.size.h + self.bar());

@@ -2,7 +2,19 @@
 
 use std::time::{Duration, Instant};
 
-use crate::window::Point;
+/// How far a finger moves until it is clear where it goes
+pub const STARTS: f64 = 8.0;
+/// For how long a finger would have gone on, in seconds
+const AHEAD: f64 = 0.2;
+/// How far to the side it has to go for the next page or space: a part of the width, but not more than that
+const FAR: f64 = 0.3;
+const FAR_ENOUGH: f64 = 200.0;
+
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Point {
+    pub x: f64,
+    pub y: f64,
+}
 
 /// A spring that gets something somewhere at once, without going too far
 pub const FIRM: Spring = Spring {
@@ -55,6 +67,16 @@ pub fn rubber(distance: f64, most: f64) -> f64 {
     let far = distance.abs();
     let far = (1.0 - 1.0 / (far * 0.55 / most.max(1.0) + 1.0)) * most;
     far.copysign(distance)
+}
+
+/// How far something gets that was moved this far, and let go with a speed
+pub fn lands(distance: f64, speed: f64) -> f64 {
+    distance + speed * AHEAD
+}
+
+/// Whether that is far enough to go on to what is next, if it is as wide as `width`
+pub fn is_far(distance: f64, width: f64) -> bool {
+    distance.abs() >= (width * FAR).min(FAR_ENOUGH)
 }
 
 /// Where a finger has been a moment ago

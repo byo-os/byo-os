@@ -15,8 +15,9 @@
 use std::io;
 use std::time::{Duration, Instant};
 
+use byo_kit::motion::{FIRM, Spring};
+
 use crate::Daemon;
-use crate::motion::{FIRM, Spring};
 use crate::views::{FRAME, MOVES, Shift};
 use crate::window::{Area, Mode, Point, Size, Window};
 
@@ -229,6 +230,7 @@ impl Daemon {
         let window = &self.windows[id];
         !window.resizable
             && !window.is_undecorated()
+            && !window.is_dialog
             && !window.is_grabbed
             && window.morph.is_none()
             && self.can_morph(id)

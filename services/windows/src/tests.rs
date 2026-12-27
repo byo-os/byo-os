@@ -448,6 +448,24 @@ fn windows_stay_on_the_screen() {
 }
 
 #[test]
+fn windows_fit_when_everything_gets_larger() {
+    let mut t = Test::new();
+    t.send("+display c:display scale=1");
+    t.open("a", "width=700 height=500 x=250 y=136");
+    t.open("b", "width=300 height=200 x=100 y=136");
+    // Only a smaller screen changes nothing about sizes.
+    let out = t.send("!resize 0 screen width=600 height=400");
+    assert!(!out.contains("!configure"), "{out}");
+    t.send("!resize 1 screen width=1000 height=800");
+    let at = t.at("b");
+    t.send("+display c:display scale=2");
+    let out = t.send("!resize 2 screen width=500 height=400");
+    has(&out, "width=500 height=364");
+    assert_eq!(t.at("a"), (0.0, 0.0));
+    assert_eq!(t.at("b"), at);
+}
+
+#[test]
 fn what_was_not_drawn_yet_is_restored() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300 x=100 y=136");
@@ -1067,7 +1085,7 @@ fn sheets_hang_below_the_bar_of_their_window() {
     // The bar is 36 high.
     assert_eq!(t.at("b"), (250.0, 136.0));
     // It slides out of that and back, and only gets narrower for that if it is wider than its window.
-    has(&out, "+view app_-b-clip ");
+    has(&out, "+view app_-b-wrap ");
     has(&out, "emerge-flat=true");
     has(
         &t.open("wide", "width=800 height=200 parent=a sheet"),
@@ -1081,7 +1099,7 @@ fn sheets_hang_below_the_bar_of_their_window() {
     t.pointer("pointerdown", "app_-a-bar", 150, 110);
     t.pointer("pointermove", "app_-a-root", 150, 110);
     let out = t.pointer("pointermove", "app_-a-root", 160, 130);
-    has(&out, "@view app_-b-clip ");
+    has(&out, "@view app_-b-wrap ");
     assert_eq!(t.at("b"), (260.0, 156.0));
     t.pointer("pointerup", "app_-a-root", 160, 130);
     has(&t.send(".move app:b seat=c:s"), ".capture app_-a-root");
@@ -1762,4 +1780,117 @@ fn title_bars_without_a_theme() {
     let out = t.send("+appearance settings:look");
     assert!(!out.contains("@window rounded-b-window"), "{out}");
     has(&out, "safe-area=\"52 0 0 0\"");
+}
+
+const DIALOGS: &str =
+    "titlebars=always window-buttons=right window-signs=squares sheet-look=window";
+const DIALOG_BOXES: &str =
+    "titlebars=always window-signs=boxes window-frame-width=6 sheet-look=box";
+
+#[test]
+fn sheets_that_are_windows() {
+    let mut t = Test::new();
+    t.send(&format!("+appearance s:look {DIALOGS}"));
+    t.send("+application apps:notes name=Notes app-id=org.notes");
+    t.open("a", "width=600 height=400 x=100 y=136");
+    let out = t.open(
+        "b",
+        "width=300 height=200 parent=a sheet modal title=Ask app-id=org.notes",
+    );
+    // In the middle of its parent, with a title bar of 26 pixels
+    assert_eq!(t.at("b"), (250.0, 223.0));
+    has(&out, "+view app_-b-bar ");
+    has(&out, "content=Ask");
+    has(&out, "+view app_-b-close ");
+    for other in ["app_-b-minimize", "app_-b-bottomright", "emerge-0"] {
+        assert!(!out.contains(other), "{out}");
+    }
+    has(&t.pointer("click", "app_-b-close", 0, 0), "!close 0 app:b");
+    // It moves alone, and doesn't fill anything.
+    t.pointer("pointerdown", "app_-b-bar", 300, 230);
+    t.pointer("pointermove", "app_-b-root", 300, 230);
+    t.pointer("pointermove", "app_-b-root", 340, 270);
+    t.pointer("pointerup", "app_-b-root", 340, 270);
+    assert_eq!((t.at("a"), t.at("b")), ((100.0, 110.0), (290.0, 263.0)));
+    t.send(".maximize app:b");
+    assert_eq!(t.window("b").mode, Mode::Floating);
+    // It says where it is if someone presses what waits for it.
+    has(
+        &t.pointer("pointerdown", "app_-a-root", 120, 300),
+        "app:b seat=c:s",
+    );
+    assert!(t.window("b").active && !t.window("b").looks_active());
+    t.later(100);
+    assert!(t.window("b").looks_active());
+    for ms in [200, 300, 400] {
+        t.later(ms);
+    }
+    assert!(t.window("b").flashes.is_none());
+    // Without a title, it has the name of the app. This one can be resized.
+    let more = "min-width=200 min-height=100 app-id=org.notes";
+    let out = t.open(
+        "c",
+        &format!("width=300 height=200 parent=b sheet modal {more}"),
+    );
+    has(&out, "content=Notes");
+    has(&out, "+view app_-c-bottomright ");
+    // All of them are parts of the first one.
+    t.send(".show-windows windows:manager seat=c:s");
+    let shown = ["a", "b", "c"].map(|w| t.0.is_picked_from(&format!("app:{w}")));
+    assert_eq!(shown, [true, false, false]);
+    t.send(".show-windows windows:manager seat=c:s");
+    t.send(".minimize app:c");
+    assert!(["a", "b", "c"].iter().all(|w| t.window(w).minimized));
+}
+
+#[test]
+fn sheets_that_are_boxes() {
+    let mut t = Test::new();
+    t.send(&format!("+appearance s:look {DIALOG_BOXES}"));
+    t.open("a", "width=600 height=400 x=10 y=136");
+    let out = t.open("b", "width=300 height=200 parent=a sheet modal");
+    // In the middle of the screen, and a bit above that
+    assert_eq!(t.at("b"), (350.0, 241.0));
+    has(&out, "skin-window-frame-box");
+    has(&out, "border-t-[6px]");
+    assert!(!out.contains("app_-b-bar"), "{out}");
+    let out = t.send(".move app:b seat=c:s");
+    assert!(!out.contains(".capture"), "{out}");
+    // One that is too large and can't be smaller
+    let out = t.open("c", "width=300 height=2000 parent=b sheet modal fixed");
+    assert_eq!(t.at("c"), (350.0, 6.0));
+    has(&out, "width=300 height=788 ");
+    has(&out, "overflow-y-scroll");
+    t.send("!resize 0 screen width=800 height=600");
+    assert_eq!(t.at("b"), (250.0, 161.0));
+    // People need what is behind this one.
+    let out = t.open("d", "width=300 height=200 parent=a sheet");
+    has(&out, "+view app_-d-bar ");
+}
+
+#[test]
+fn themes_change_dialogs_that_are_open() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400 x=100 y=136");
+    t.open("b", "width=300 height=200 parent=a sheet modal");
+    let stays = |out: &str| {
+        for part in ["root", "mask", "content", "wrap"] {
+            let gone = format!("-view app_-b-{part}\n");
+            assert!(!out.contains(&gone), "{out}");
+        }
+    };
+    let out = t.send(&format!("+appearance s:look {DIALOGS}"));
+    stays(&out);
+    has(&out, "+view app_-b-bar ");
+    has(&out, "+view app_-b-shade class=hidden");
+    assert_eq!(t.at("b"), (250.0, 223.0));
+    let out = t.send(&format!("+appearance s:look {DIALOG_BOXES}"));
+    stays(&out);
+    has(&out, "-view app_-b-bar\n");
+    assert_eq!(t.at("b"), (350.0, 241.0));
+    let out = t.send("-appearance s:look");
+    stays(&out);
+    has(&out, "emerge-flat=true");
+    assert!(t.window("b").is_sheet());
+    assert_eq!(t.at("b"), (250.0, 136.0));
 }

@@ -309,7 +309,7 @@ impl Daemon {
     /// Open the menu of a window: at a point, or else at the button for its size.
     pub fn open_window_menu(&mut self, id: &str, seat: &str, at: Option<Point>) -> io::Result<()> {
         self.manager.opens = None;
-        let id = self.with_sheet(id);
+        let id = self.owner(id);
         let mut props = match at {
             Some(at) => vec![
                 val("x", format!("{:.0}", at.x)),

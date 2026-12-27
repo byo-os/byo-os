@@ -8,24 +8,17 @@ use std::time::{Duration, Instant};
 
 use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
+use byo_kit::motion::{STARTS, Track, is_far, lands, rubber};
 
-use crate::motion::{Track, rubber};
 use crate::views::{Shift, Speed};
 use crate::window::Point;
 use crate::{Daemon, point, prop};
 
-/// How far a finger moves until it is clear where it goes
-const STARTS: f64 = 8.0;
 /// How far up a finger has to go for all windows, and how much of the screen until they are where they belong
 const UP: f64 = 80.0;
 const PULLS: f64 = 0.4;
 /// How far one can pull to the side where there is no other space
 const SIDEWAYS: f64 = 120.0;
-/// For how long a finger would have gone on, in seconds
-const AHEAD: f64 = 0.2;
-/// How far to the side it has to go for another space: a part of the screen, but not more than that
-const FAR: f64 = 0.3;
-const FAR_ENOUGH: f64 = 200.0;
 /// How long spaces take to get where they go
 const SETTLES: Duration = Duration::from_millis(600);
 
@@ -71,8 +64,8 @@ fn way(moved: Point) -> Option<Way> {
 
 /// How many spaces further a finger goes: 1 is the one at the right.
 fn steps(x: f64, speed: f64, width: f64) -> isize {
-    let x = x + speed * AHEAD;
-    match x.abs() >= (width * FAR).min(FAR_ENOUGH) {
+    let x = lands(x, speed);
+    match is_far(x, width) {
         true if x < 0.0 => 1,
         true => -1,
         false => 0,
@@ -157,7 +150,7 @@ impl Daemon {
         let (moved, speed) = (swipe.moved(), swipe.track.speed(now));
         match swipe.way {
             None => Ok(()),
-            Some(Way::Up) => match is_done && moved.y - speed.y * AHEAD >= UP {
+            Some(Way::Up) => match is_done && lands(moved.y, -speed.y) >= UP {
                 true => self.settle_overview(&swipe.seat),
                 false => self.cancel_overview(&swipe.seat),
             },

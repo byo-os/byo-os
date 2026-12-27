@@ -8,7 +8,6 @@ mod edges;
 mod growth;
 mod manager;
 mod morph;
-mod motion;
 mod origin;
 mod overview;
 mod proxy;
@@ -65,7 +64,13 @@ const MESSAGES: [&str; 12] = [
 ];
 
 /// The objects of others that we have to know as they are
-const OTHERS: [&str; 4] = ["application", "reserve", "dock-place", "appearance"];
+const OTHERS: [&str; 5] = [
+    "application",
+    "reserve",
+    "dock-place",
+    "appearance",
+    "display",
+];
 
 /// New windows are this far from each other.
 const CASCADE: f64 = 32.0;
@@ -144,6 +149,9 @@ struct Daemon {
     /// All windows, those on top last.
     stack: Vec<String>,
     screen: Size,
+    /// How large everything on it is. If that changes, windows are made to fit once its new size is known.
+    scale: String,
+    has_other_scale: bool,
     reserved: Vec<Reserve>,
     drags: HashMap<String, Drag>,
     /// Next sequence number of each kind of event.
@@ -204,6 +212,9 @@ impl Handler for Daemon {
                 let others: Vec<_> = commands.iter().filter(is_other).cloned().collect();
                 self.others.apply(&others, str::to_owned, |_, _| ());
                 let has = |name: &str| others.iter().any(|c| kind(c) == Some(name));
+                if has("display") {
+                    self.read_scale();
+                }
                 if has("reserve")
                     && let Err(e) = self.read_reserves()
                 {
@@ -250,6 +261,8 @@ impl Daemon {
             saved: HashMap::new(),
             stack: Vec::new(),
             screen: Size::default(),
+            scale: String::new(),
+            has_other_scale: false,
             reserved: Vec::new(),
             drags: HashMap::new(),
             sequences: HashMap::new(),
@@ -482,7 +495,8 @@ impl Daemon {
             ("active", window.active),
             ("minimized", window.minimized),
             ("resizing", window.resizing),
-            ("sheet", window.is_sheet()),
+            // It has all of its frame from us then.
+            ("sheet", window.is_sheet() || window.is_box()),
         ];
         props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
         self.emit("configure", id, &props)
@@ -524,15 +538,17 @@ impl Daemon {
         let (old_drawn, was_sheet) = (window.drawn(), window.is_sheet());
         let is_moved = window.set_props(id, props);
         window.use_bar();
-        window.limit = None;
+        (window.limit, window.is_sheet_of) = (None, false);
         let parent = window.parent.clone().filter(|_| window.wants_sheet);
         // Apps could make a circle.
         if parent.is_some_and(|p| self.windows.contains_key(&p) && !self.is_in(&p, id)) {
             let window = self.windows.get_mut(id).expect("just added");
-            window.decorations = Decorations::Sheet;
-            window.mode = Mode::Floating;
+            window.is_sheet_of = true;
         }
         let window = self.windows.get_mut(id).expect("just added");
+        window.use_sheet_look();
+        // Where the app wants it to be doesn't count, as with a sheet.
+        window.is_placed &= !(is_new && window.is_dialog) || was_restored;
         // Nobody else wanted that, such as someone who drags an edge.
         let is_own_size = !is_new
             && was_placed
@@ -547,6 +563,8 @@ impl Daemon {
             size = self.hang(id);
             // What doesn't fit is cut off until the app has drawn that.
             self.windows.get_mut(id).expect("just added").limit = size;
+        } else if window.is_box() {
+            size = self.center(id);
         } else if self.screen.w > 0.0 && window.size.w > 0.0 {
             if !window.is_placed && window.mode == Mode::Floating {
                 size = self.place(id);
@@ -693,7 +711,36 @@ impl Daemon {
             true => (at.y + h - window.at.y).max(0.0),
             false => (h - window.bar()).max(0.0),
         };
-        Size { w, h }
+        let around = match window.is_box() && window.has_frame() {
+            true => 2.0 * window.look.frame().0,
+            false => 0.0,
+        };
+        Size {
+            w: (w - around).max(0.0),
+            h: (h - around).max(0.0),
+        }
+    }
+
+    /// Put a box in the middle of the screen, and a bit above that. Returns the size that it should get if it
+    /// is too large. What doesn't fit is scrolled until the app has drawn that, or always.
+    fn center(&mut self, id: &str) -> Option<Size> {
+        if self.screen.w <= 0.0 {
+            return None;
+        }
+        let (free, most) = (self.free(), self.most(&self.windows[id]));
+        let window = self.windows.get_mut(id)?;
+        let size = Size {
+            w: window.size.w.min(most.w),
+            h: window.size.h.min(most.h),
+        };
+        let frame = (free.size.w - most.w) / 2.0;
+        window.at = Point {
+            x: (free.at.x + frame + (most.w - size.w) / 2.0).round(),
+            y: (free.at.y + frame + (most.h - size.h) * 0.4).round(),
+        };
+        window.is_placed = true;
+        window.limit = (size != window.size).then_some(size);
+        (window.resizable && window.limit.is_some()).then(|| window.clamp(size))
     }
 
     /// Put a sheet where its parent is. Returns the size that it should get if it is too large.
@@ -873,8 +920,18 @@ impl Daemon {
 
     /// The window that something is a sheet of, or the window itself
     fn with_sheet(&self, id: &str) -> String {
+        self.up(id, Window::is_sheet)
+    }
+
+    /// The same, also for dialogs that a theme wants as windows or boxes instead
+    fn owner(&self, id: &str) -> String {
+        self.up(id, Window::is_wrapped)
+    }
+
+    /// The first window that isn't one of those, from a dialog to its parent, and so on
+    fn up(&self, id: &str, is_part: impl Fn(&Window) -> bool) -> String {
         let mut id = id;
-        while let Some(window) = self.windows.get(id).filter(|w| w.is_sheet()) {
+        while let Some(window) = self.windows.get(id).filter(|w| is_part(w)) {
             // They can't make a circle, as the parent was there first.
             match window.parent.as_ref() {
                 Some(parent) if self.windows.contains_key(parent) => id = parent,
@@ -998,7 +1055,7 @@ impl Daemon {
         let (whole, free) = (self.whole(), self.free());
         let drawn = self.windows[id].frame().size;
         let window = self.windows.get_mut(id).expect("checked by the caller");
-        if window.is_sheet() {
+        if window.is_wrapped() {
             return Ok(());
         }
         let is_floating = matches!(mode, Mode::Floating | Mode::Fullscreen);
@@ -1041,7 +1098,7 @@ impl Daemon {
     }
 
     fn toggle_maximized(&mut self, id: &str) -> io::Result<()> {
-        if !self.windows[id].resizable {
+        if !self.windows[id].resizable || self.windows[id].is_wrapped() {
             return Ok(());
         }
         let mode = match self.windows[id].mode {
@@ -1053,7 +1110,7 @@ impl Daemon {
     }
 
     fn minimize(&mut self, id: &str, seat: &str) -> io::Result<()> {
-        let id = &self.with_sheet(id);
+        let id = &self.owner(id);
         let mut hidden = self.stack.clone();
         // Its dialogs can't do without it.
         hidden.retain(|w| self.is_in(w, id) && !self.windows[w].minimized);
@@ -1091,6 +1148,9 @@ impl Daemon {
         edges: Option<Edges>,
         pending: Option<Point>,
     ) -> io::Result<()> {
+        if self.windows[id].is_box() {
+            return Ok(());
+        }
         // A sheet can't be moved alone.
         let id = match edges {
             None => &*self.with_sheet(id),
@@ -1106,7 +1166,7 @@ impl Daemon {
             }
         }
         let window = self.windows.get_mut(id).expect("checked by the caller");
-        if edges.is_some() && (window.mode != Mode::Floating || !window.resizable) {
+        if edges.is_some() && (window.mode != Mode::Floating || !window.can_resize()) {
             return Ok(());
         }
         window.is_grabbed = true;
@@ -1191,7 +1251,7 @@ impl Daemon {
             x: at.x.round(),
             y: at.y.round().clamp(free.at.y, lowest),
         });
-        let snaps = window.resizable;
+        let snaps = window.resizable && !window.is_dialog;
         self.write_position(&id)?;
         match snaps {
             true => self.show_snap(&id, seat, to),
@@ -1225,7 +1285,7 @@ impl Daemon {
         }
         let was_resizing = drag.edges.is_some();
         let has_moved = drag.from.is_some_and(|from| from != drag.pointer);
-        let snaps = !was_resizing && window.resizable && has_moved;
+        let snaps = !was_resizing && window.resizable && !window.is_dialog && has_moved;
         if snaps {
             let mode = self.end_snap(seat)?;
             let seen = self.seen(&id, Instant::now());
@@ -1296,6 +1356,12 @@ impl Daemon {
         let window = self.windows.get_mut(id).expect("it is there");
         let (old, bar) = (window.built(), window.usual_bar());
         window.look = look;
+        let was = window.decorations;
+        let was_wrapped = window.is_wrapped();
+        window.use_sheet_look();
+        if window.is_box() || (was_wrapped && window.decorations != was) {
+            return self.change_dialog(id, &old);
+        }
         // It is made again if it is still needed.
         window.below = 0.0;
         let by = bar - window.usual_bar();
@@ -1318,11 +1384,58 @@ impl Daemon {
         self.configure(id, size)
     }
 
-    /// Find the icon of the app of a window, if there is one in the title bar.
+    /// A theme wants another kind of dialogs, so one that is open goes to where those are. `old` is what
+    /// there was of its frame.
+    fn change_dialog(&mut self, id: &str, old: &[&'static str]) -> io::Result<()> {
+        // Whoever moves it has to start again.
+        self.drags.retain(|_, drag| drag.window != id);
+        self.let_go(id);
+        let window = self.windows.get_mut(id).expect("it is there");
+        (window.growth, window.limit, window.dragged) = (None, None, None);
+        (window.flashes, window.follows) = (None, false);
+        let size = if window.is_sheet() {
+            let size = self.hang(id);
+            self.windows.get_mut(id).expect("it is there").limit = size;
+            size
+        } else if window.is_box() {
+            self.center(id)
+        } else if self.screen.w > 0.0 && window.size.w > 0.0 {
+            self.place(id)
+        } else {
+            window.is_placed = false;
+            None
+        };
+        self.read_icon(id);
+        let window = self.windows.get_mut(id).expect("it is there");
+        window.shown_at = window.drawn_at();
+        Emitter::new(&mut self.out).frame(|em| window.build_again(em, old))?;
+        self.hang_sheets(id)?;
+        self.save(id)?;
+        self.configure(id, size)
+    }
+
+    /// Someone has pressed what waits for a dialog, so that shows where it is.
+    fn flash(&mut self, id: &str) -> io::Result<()> {
+        let dialog = self.waits_for(id);
+        let Some(window) = self.windows.get_mut(&dialog) else {
+            return Ok(());
+        };
+        if !window.is_dialog || window.bar() == 0.0 {
+            return Ok(());
+        }
+        window.flashes = Some((4, Instant::now() + views::BLINKS));
+        self.write_position(&dialog)
+    }
+
+    /// Find the icon of the app of a window, if there is one in the title bar, and its name for dialogs.
     fn read_icon(&mut self, id: &str) {
         let icon = self.look.has_icons().then(|| self.icon_of(id)).flatten();
+        let is_dialog = self.windows.get(id).is_some_and(|w| w.is_dialog);
+        let app = self.app_of(id).filter(|_| is_dialog);
+        let name = app.map(|app| text(app, "name").to_owned());
         if let Some(window) = self.windows.get_mut(id) {
             window.app_icon = icon;
+            window.app_name = name.unwrap_or_default();
         }
     }
 
@@ -1495,6 +1608,9 @@ impl Daemon {
                 w: number(props, "width").unwrap_or(0.0),
                 h: number(props, "height").unwrap_or(0.0),
             })?;
+            if std::mem::take(&mut self.has_other_scale) {
+                self.fit_all()?;
+            }
             return Ok(true);
         }
         if let Some(handled) = self.drag_event(kind, part, props) {
@@ -1545,6 +1661,7 @@ impl Daemon {
             && self.waits_for(&id) != id;
         if *kind == EventKind::PointerDown && waits {
             self.activate(&id, seat)?;
+            self.flash(&id)?;
             // It comes here first, also if it is for our own bar.
             let target = prop(props, "target").unwrap_or_default();
             let target = target.split_once(':').map_or(target, |(_, id)| id);
@@ -1570,6 +1687,9 @@ impl Daemon {
         let has_menu = part == "bar" || part == "fullbar" || is_in_strip;
         match (kind, part.as_str()) {
             (EventKind::PointerDown, _) if has_menu && prop(props, "button") == Some("2") => {
+                if self.windows[&id].is_dialog {
+                    return Ok(true);
+                }
                 self.open_window_menu(&id, seat, Some(point(props)))?;
                 Ok(true)
             }
@@ -1781,6 +1901,43 @@ impl Daemon {
         Ok(true)
     }
 
+    fn read_scale(&mut self) {
+        let displays = self.others.objects_of_type("display").into_iter();
+        let scale = displays.map(|d| text(d, "scale")).next();
+        let new = scale.unwrap_or_default().to_owned();
+        if new != self.scale {
+            let old = std::mem::replace(&mut self.scale, new);
+            self.has_other_scale |= !old.is_empty();
+        }
+    }
+
+    /// Make windows smaller that are too large since everything is larger, and show all of them.
+    fn fit_all(&mut self) -> io::Result<()> {
+        let free = self.free();
+        for id in self.stack.clone() {
+            let window = &self.windows[&id];
+            if window.is_box() || !window.is_placed {
+                continue;
+            }
+            let Some(size) = self.fit(&id) else {
+                continue;
+            };
+            let window = self.windows.get_mut(&id).expect("it is there");
+            let end = Point {
+                x: free.at.x + free.size.w - size.w,
+                y: free.at.y + free.size.h - size.h - window.bar(),
+            };
+            window.at = Point {
+                x: window.at.x.min(end.x).max(free.at.x),
+                y: window.at.y.min(end.y).max(free.at.y),
+            };
+            self.write_position(&id)?;
+            self.save(&id)?;
+            self.configure(&id, Some(size))?;
+        }
+        Ok(())
+    }
+
     fn resize_screen(&mut self, size: Size) -> io::Result<()> {
         if size.w <= 0.0 || size.h <= 0.0 {
             // Reserved space can be known before the screen is.
@@ -1791,7 +1948,11 @@ impl Daemon {
         let (whole, free) = (self.whole(), self.free());
         for id in self.stack.clone() {
             let window = self.windows.get_mut(&id).expect("it is there");
-            if window.mode != Mode::Floating {
+            if window.is_box() {
+                let size = self.center(&id);
+                self.write_position(&id)?;
+                self.configure(&id, size)?;
+            } else if window.mode != Mode::Floating {
                 let size = window.arrange(whole, free);
                 self.write_position(&id)?;
                 self.configure(&id, size)?;

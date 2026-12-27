@@ -97,6 +97,22 @@ File dialogs with a `parent` are sheets, and so are modal dialogs of apps for Wa
 their own, that is a part of it, with a button to close it. Those with ours have to do without, so they have to be
 closed with their own buttons or a key.
 
+### In themes without sheets
+
+`sheet-look` in the `appearance` object says what these dialogs are. Apps don't have to know about it, and keep the flag `sheet`:
+
+- `sheet`, or nothing: as described above.
+- `window`: an ordinary window with a title bar, which has the `title`, or the name of the app, and a button that sends `!close`. So
+  apps have to take that like Cancel. It opens in the middle of its parent, and can be moved without it. People can also resize it if it has
+  `min-width` and `min-height`, and isn't `fixed`. If someone presses the parent while it waits, the title bar flashes. If the app draws its frame
+  itself (`decorations=none`), it still does.
+- `box`: a frame without a title bar (the skin `window-frame-box`), in the middle of the screen and a bit above that. It can't be moved or resized.
+  If it is larger than the screen, it is asked to be smaller, and scrolls until then, or always if it is `fixed`. One that isn't `modal` is a
+  `window` instead, as people need what is behind it, such as when they change a toolbar.
+
+All of them stay in front of their parent and belong to it: they are minimized with it, and aren't shown on their own in the overview. If the theme changes
+while one is open, only its frame does. What is in it should be fine with all four corners, such as with `rounded-concentric`.
+
 ## The menu Window
 
 Every app has it, from [`byo-menus`](../menus/MENUS.md): Minimize, Zoom (as large as it can be, and back), Fill, Center, halves,
@@ -156,11 +172,15 @@ them, everything is as described above:
 | `window-title=center` or `left` | With `left`, the icon of the app is before the title |
 | `window-signs=dots`, `squares` or `boxes` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. Both always show what they do. With `boxes`, the frame moves the window, too, and only its corners resize it |
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
+| `sheet-look=sheet`, `window` or `box` | What [sheets](#in-themes-without-sheets) are |
 | `window-button-width`, `window-button-height` | Of squares and boxes, from 11 to 24, and lower than the title bar. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are, for windows that say so in `bar-height` |
 | `window-frame-width`, `window-frame-top` | How wide the frame around windows is, and how high above the title bar, from 2 to 8 |
 
 Sizes that are too small or too large get the closest one that works.
+
+If [everything gets larger](../../system/compositor/SCALE.md), windows that are too large for the screen then get smaller. If only the
+screen gets smaller, they keep their size.
 
 With `squares` or `boxes`, title bars are 26 pixels high instead of 36, corners aren't round, and there is a frame 4 pixels wide around
 windows, instead of a shadow and lines (`skin-window-frame`). It takes nothing from the size of the window, and isn't there if
@@ -181,7 +201,7 @@ The setting `buttons` still counts if a theme says nothing about buttons and sig
 | Skins | For |
 |---|---|
 | `window`, `window-active`, `sheet` | the whole window |
-| `window-frame`, `window-frame-active` | the frame around it |
+| `window-frame`, `window-frame-active`, `window-frame-box` | the frame around it, and what is different about it for a [dialog in a box](#in-themes-without-sheets) |
 | `titlebar`, `titlebar-text`, `titlebar-lines`, each also with `-active` | the title bar |
 | `window-button`, also with `-inactive`, `-hover` and `-pressed`; `window-sign`, `window-sign-inactive` | squares and boxes, and the lines in them |
 | `window-tray`, `window-dot`, `window-dot-active` | the dots |

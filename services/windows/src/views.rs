@@ -5,19 +5,21 @@ use std::io;
 use std::time::{Duration, Instant};
 
 use byo::protocol::Prop;
+use byo_kit::motion::{FIRM, SOFT};
 use byo_kit::objects::{is, text};
 use byo_kit::out::val;
 
 use crate::Daemon;
 use crate::controls::Side;
 use crate::morph::Morph;
-use crate::motion::{FIRM, SOFT};
 use crate::window::{Area, Point, Size, Window};
 
 /// How long it takes a window to get somewhere
 pub const MOVES: Duration = Duration::from_millis(320);
 /// So that something is drawn where it starts
 pub const FRAME: Duration = Duration::from_millis(40);
+/// How long the title bar of a dialog has another color each time that it flashes
+pub const BLINKS: Duration = Duration::from_millis(90);
 /// Between spaces while they move
 const BETWEEN: f64 = 40.0;
 /// So that no shadow is left at the edge of the screen
@@ -323,9 +325,9 @@ impl Daemon {
 
     pub fn wanted_shift(&self, id: &str) -> Shift {
         let window = &self.windows[id];
-        // A sheet is a part of its window.
-        let parent = self.with_sheet(id);
-        if parent != id {
+        // A sheet is a part of its window. Other dialogs only go where that goes to be put away or chosen.
+        let parent = self.owner(id);
+        if parent != id && (window.is_sheet() || self.takes_along(&parent)) {
             let shift = self.wanted_shift(&parent);
             return shift.follow(self.windows[&parent].frame(), window.frame());
         }
@@ -357,10 +359,16 @@ impl Daemon {
         self.slid(self.morph_shift(id).unwrap_or_default())
     }
 
+    /// A window is minimized or comes back from that, or all windows are shown.
+    fn takes_along(&self, id: &str) -> bool {
+        let window = &self.windows[id];
+        self.overview.is_some() || window.minimized || window.comes_at.is_some()
+    }
+
     /// Have all windows drawn where they should be now.
     pub fn move_views(&mut self, now: Instant) -> io::Result<()> {
         for id in self.stack.clone() {
-            let root = self.with_sheet(&id);
+            let root = self.owner(&id);
             // Some are shown although they are minimized.
             let is_picked = self.is_picked_from(&root);
             let place = self.place_in_dock(&self.group(&id));
@@ -428,7 +436,8 @@ impl Daemon {
             let growth = w.growth.map(|g| g.until);
             let arrival = w.arrival.map(|(_, until)| until);
             let morph = w.morph.map(|m| m.next());
-            [w.gone_at, w.comes_at, morph, growth, arrival]
+            let flash = w.flashes.map(|(_, at)| at);
+            [w.gone_at, w.comes_at, morph, growth, arrival, flash]
         });
         let others = [
             self.back_fades,
@@ -454,6 +463,10 @@ impl Daemon {
             }
             if is_due(window.gone_at) {
                 (window.gone_at, window.is_gone) = (None, true);
+                changed.push(id.clone());
+            }
+            if let Some((times, _)) = window.flashes.filter(|(_, at)| *at <= now) {
+                window.flashes = (times > 1).then(|| (times - 1, now + BLINKS));
                 changed.push(id.clone());
             }
             if is_due(window.growth.map(|g| g.until)) {

@@ -103,7 +103,7 @@ impl Window {
     }
 
     fn bar_class(&self) -> String {
-        let look = match self.active {
+        let look = match self.looks_active() {
             true => "skin-titlebar skin-titlebar-active",
             false => "skin-titlebar",
         };
@@ -124,7 +124,7 @@ impl Window {
     }
 
     fn title_class(&self) -> &'static str {
-        match self.active {
+        match self.looks_active() {
             true => "whitespace-nowrap skin-titlebar-text skin-titlebar-text-active",
             false => "whitespace-nowrap skin-titlebar-text",
         }
@@ -135,7 +135,7 @@ impl Window {
         if self.look.signs != Signs::Boxes {
             return Vec::new();
         }
-        let look = match self.active {
+        let look = match self.looks_active() {
             true => "skin-titlebar-lines skin-titlebar-lines-active",
             false => "skin-titlebar-lines",
         };
@@ -155,7 +155,7 @@ impl Window {
 
     /// The icon of the app. The one of a file is there instead of it, if there is a file.
     fn app_icon(&self) -> Option<Vec<Prop>> {
-        if !self.look.has_icons() || !self.path.is_empty() {
+        if !self.look.has_icons() || !self.path.is_empty() || self.is_dialog {
             return None;
         }
         let shown = if self.app_icon.is_some() {
@@ -184,7 +184,7 @@ impl Window {
             Prop::val("events", "pointerdown,dblclick"),
         ];
         em.upsert_with("view", &part("bar"), &bar, |em| {
-            let (title, class) = (self.title.as_str(), self.title_class());
+            let (title, class) = (self.shown_title(), self.title_class());
             let title_id = part("title");
             // It isn't below the buttons if there is little space.
             let clip = part("clip");
@@ -297,12 +297,17 @@ impl Window {
     /// The parts of the frame that are made again if the theme wants others: the title bar with all
     /// that is in it, or only the buttons
     pub fn built(&self) -> Vec<&'static str> {
-        match self.controls_in() {
+        let mut parts: Vec<_> = match self.controls_in() {
             Some("bar") => vec!["bar"],
             Some("fullbar") => vec!["fullbar"],
             Some(_) => self.groups().iter().map(|group| group.name).collect(),
             None => Vec::new(),
+        };
+        if self.is_wrapped() {
+            // Sheets have none.
+            parts.extend(self.grips().iter().map(|(name, _)| *name));
         }
+        parts
     }
 
     /// Draw the frame as the theme wants it now, around content that stays. `old` is what
@@ -316,19 +321,28 @@ impl Window {
         for name in old {
             em.destroy("view", &part(name))?;
         }
-        if !self.is_sheet() {
+        if self.is_wrapped() {
+            self.wrap_again(em)?;
+        }
+        if self.is_sheet() {
+            self.draw_controls(em)?;
+        } else {
             let bar = self.bar();
-            let height = [length("height", self.size.h + bar)];
+            let height = [length("height", self.drawn().h + bar)];
             em.patch_with("view", &part("root"), &height, |em| {
                 if bar > 0.0 {
                     self.expand_bar(em)?;
                 }
                 // Mentioned here, so that the title bar goes before it
                 let below = if self.has_mask() { "mask" } else { "content" };
-                em.patch("view", &part(below), &[length("top", bar)])
+                em.patch("view", &part(below), &[length("top", bar)])?;
+                for (name, props) in self.grips().iter().filter(|_| self.is_wrapped()) {
+                    em.upsert("view", &part(name), props)?;
+                }
+                Ok(())
             })?;
-            for (name, props) in self.grips() {
-                em.patch("view", &part(name), &props)?;
+            for (name, props) in self.grips().iter().filter(|_| !self.is_wrapped()) {
+                em.patch("view", &part(name), props)?;
             }
         }
         self.write_position(em)
