@@ -1658,7 +1658,11 @@ impl Daemon {
                 self.use_controls(id, |u| {
                     let was_hidden = match signs {
                         Signs::Dots => true,
-                        Signs::Squares | Signs::Arrows | Signs::Blocks => false,
+                        Signs::Squares
+                        | Signs::Arrows
+                        | Signs::Blocks
+                        | Signs::Strip
+                        | Signs::Wedges => false,
                         // Themes can hide those of windows that aren't active.
                         Signs::Boxes => u.was_behind,
                     };

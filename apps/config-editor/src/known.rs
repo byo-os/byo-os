@@ -91,7 +91,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 315] = [
+static KEYS: [Known; 316] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -166,7 +166,7 @@ static KEYS: [Known; 315] = [
         "The position of the dock if it’s automatic. If empty, the theme decides."),
     key("appearance", "window-title", "''", &["", "center", "left"],
         "The position of the window title. If empty, the theme decides."),
-    key("appearance", "window-signs", "''", &["", "dots", "squares", "boxes", "arrows", "blocks"],
+    key("appearance", "window-signs", "''", &["", "dots", "squares", "boxes", "arrows", "blocks", "strip", "wedges"],
         "The style of the window buttons. If empty, the theme decides."),
     key("appearance", "window-frame-corners", "''", &["", "plain", "notches", "arms"],
         "The corners of window frames. If empty, the theme decides."),
@@ -180,6 +180,8 @@ static KEYS: [Known; 315] = [
         "The height of title bars, from 16 to 48 pixels. If empty, the theme decides."),
     key("appearance", "window-button-width", "''", &[],
         "The width of window buttons that aren’t dots, from 11 to 48 pixels. If empty, the theme decides."),
+    key("appearance", "window-button-gap", "''", &[],
+        "The space between the buttons of windows, in pixels. Usually the theme says that."),
     key("appearance", "window-close-width", "''", &[],
         "The width of the button that closes windows, from 11 to 64 pixels, if it differs from the others. If empty, the theme decides."),
     key("appearance", "window-button-height", "''", &[],

@@ -209,8 +209,10 @@ impl Window {
             return None;
         }
         // There is nothing above a window that fills the screen.
-        let raise = match self.mode {
-            Mode::Floating => self.look.raise(),
+        // Those of other windows are only as high as the frame.
+        let raise = match (self.mode, self.looks_active()) {
+            (Mode::Floating, true) => self.look.raise(),
+            (Mode::Floating, false) => self.look.raise().min(self.look.frame().1),
             _ => 0.0,
         };
         let look = match self.looks_active() {

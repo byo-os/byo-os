@@ -604,6 +604,13 @@ const WINDOWS: &[(&str, &str)] = &[
     ("window-menu-sign", "w-[11px] h-[3px] bg-fg"),
     ("window-menu-sign-inactive", "bg-fg-muted"),
     ("window-sign-on", ""),
+    // What is around signs in a strip, and around the strip itself
+    ("window-sign-line", "bg-black/60"),
+    ("window-sign-line-inactive", "bg-black/40"),
+    ("window-strip", "border-line-strong"),
+    ("window-strip-inactive", "border-line"),
+    ("window-strip-line", "bg-line-strong"),
+    ("window-strip-line-inactive", "bg-line"),
     ("window-frame-mark", "bg-fg/30"),
     ("window-frame-mark-level", ""),
     ("window-button-close", ""),

@@ -1214,6 +1214,16 @@ fn apply_class(props: &mut ViewProps, class: &str) {
             }
         } else if let Some(color) = parse_color_class(rest, ink) {
             props.border_color = Some(ByoColor(color));
+            props.tw_border_sides = [None; 4];
+        } else if let Some(color) = parse_color_class(size, ink) {
+            for (side, _) in props
+                .tw_border_sides
+                .iter_mut()
+                .zip(which)
+                .filter(|(_, w)| *w)
+            {
+                *side = Some(color);
+            }
         }
         return;
     }
@@ -2449,6 +2459,27 @@ mod tests {
             p.background_color.unwrap().0,
             Color::srgba_u8(255, 0, 0, 255),
         );
+    }
+
+    #[test]
+    fn borders_with_a_color_for_each_side() {
+        let sides = |class| props_from(class).tw_border_sides.map(|c| c.is_some());
+        let p = props_from("border border-red-500 border-b-[#0000ff] border-x-2");
+        assert_color_approx(
+            p.tw_border_sides[2].unwrap(),
+            Color::srgba_u8(0, 0, 255, 255),
+        );
+        assert_eq!(
+            sides("border border-red-500 border-b-black"),
+            [false, false, true, false]
+        );
+        assert_eq!(
+            sides("border-x-black border-t-white"),
+            [true, true, false, true]
+        );
+        // One for all of them counts for all of them.
+        assert_eq!(sides("border-b-black border-white"), [false; 4]);
+        assert!(p.border_color.is_some());
     }
 
     #[test]

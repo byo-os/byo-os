@@ -23,7 +23,15 @@ pub enum Signs {
     Arrows,
     /// The same with a small and a large block
     Blocks,
+    /// Like squares, but with a bar at the bottom, and a triangle above it for the full size
+    Wedges,
+    /// One piece that hangs from the upper edge of the window, with squares that share the lines between them. Signs
+    /// have a line around them, so that one can see them on anything.
+    Strip,
 }
+
+/// How far a strip is from the outer edge of the window at its side
+pub const STRIP_ASIDE: f64 = 7.0;
 
 /// A line of a sign, in pixels from the top left corner of its button
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -32,16 +40,19 @@ struct Stroke {
     size: (f64, f64),
     /// In degrees, around its middle
     turn: i32,
+    /// It is a part of the line around the sign.
+    is_line: bool,
 }
 
 /// As many as the button for the size can have, so that it can change what it shows
-const MOST: usize = 8;
+const MOST: usize = 12;
 
 fn stroke(x: f64, y: f64, w: f64, h: f64) -> Stroke {
     Stroke {
         at: (x, y),
         size: (w, h),
         turn: 0,
+        is_line: false,
     }
 }
 
@@ -143,6 +154,84 @@ fn in_block(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke> 
     vec![stroke(x, y, side, side)]
 }
 
+/// The four sides of an empty box
+fn sides([x, y, w, h]: [f64; 4], thick: f64) -> [Stroke; 4] {
+    let between = h - 2.0 * thick;
+    [
+        stroke(x, y, w, thick),
+        stroke(x, y + h - thick, w, thick),
+        stroke(x, y + thick, thick, between),
+        stroke(x + w - thick, y + thick, thick, between),
+    ]
+}
+
+/// What is around strokes, and then those themselves
+fn outlined(strokes: Vec<Stroke>) -> Vec<Stroke> {
+    let around = strokes.iter().map(|s| Stroke {
+        at: (s.at.0 - 1.0, s.at.1 - 1.0),
+        size: (s.size.0 + 2.0, s.size.1 + 2.0),
+        is_line: true,
+        ..*s
+    });
+    around.chain(strokes.iter().copied()).collect()
+}
+
+/// The signs in a strip: a bar, a window and a cross, 12 by 10 pixels with what is around them
+fn in_strip(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke> {
+    let (x, y) = (
+        ((w - 12.0) / 2.0).round(),
+        ((h - 11.0) / 2.0).floor().max(0.0),
+    );
+    match button {
+        "minimize" => outlined(vec![stroke(x + 1.0, y + 6.0, 10.0, 3.0)]),
+        "maximize" if is_floating => {
+            // The line inside of it is around it, too, so that comes from wider sides below the others.
+            let around = sides([x, y, 12.0, 10.0], 4.0).map(|s| Stroke { is_line: true, ..s });
+            let window = sides([x + 1.0, y + 1.0, 10.0, 8.0], 2.0);
+            around.into_iter().chain(window).collect()
+        }
+        "maximize" => {
+            // One in front of another, of which one sees two sides
+            let behind = outlined(vec![
+                stroke(x + 4.0, y, 8.0, 2.0),
+                stroke(x + 10.0, y + 2.0, 2.0, 4.0),
+            ]);
+            let around = sides([x, y + 2.0, 10.0, 8.0], 3.0).map(|s| Stroke { is_line: true, ..s });
+            let window = sides([x + 1.0, y + 3.0, 8.0, 6.0], 1.0);
+            behind.into_iter().chain(around).chain(window).collect()
+        }
+        _ => {
+            let line = stroke((w - 12.0) / 2.0, y + 3.75, 12.0, 2.5);
+            outlined([45, -45].map(|turn| Stroke { turn, ..line }).to_vec())
+        }
+    }
+}
+
+/// The signs with wedges, 8 by 8 pixels: a bar, a triangle that points away from it, and a cross
+fn in_wedge(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke> {
+    let (x, y) = (((w - 8.0) / 2.0).floor(), ((h - 8.0) / 2.0).floor());
+    let bar = |y: f64| stroke(x, y, 8.0, 2.0);
+    let wedge = |row: usize, y: f64| {
+        let width = (2.0 * row as f64 + 2.0).min(8.0);
+        stroke(x + (8.0 - width) / 2.0, y, width, 1.0)
+    };
+    match button {
+        "minimize" => vec![bar(y + 6.0)],
+        "maximize" if is_floating => {
+            let rows = (0..5).map(|row| wedge(row, y + row as f64));
+            rows.chain([bar(y + 6.0)]).collect()
+        }
+        "maximize" => {
+            let rows = (0..5).map(|row| wedge(row, y + 7.0 - row as f64));
+            rows.chain([bar(y)]).collect()
+        }
+        _ => {
+            let line = stroke(x - 1.0, y + 3.0, 10.0, 2.0);
+            [45, -45].map(|turn| Stroke { turn, ..line }).to_vec()
+        }
+    }
+}
+
 impl Stroke {
     fn props(self, shift: f64, class: &str) -> Vec<Prop> {
         // Edges are only smooth within a view, so one that is turned has a transparent border.
@@ -179,10 +268,10 @@ impl Signs {
         match self {
             Self::Dots => 0.0,
             // One shouldn't close a window by accident.
-            Self::Squares if before == "close" || button == "close" => 2.0,
-            Self::Squares => 0.0,
+            Self::Squares | Self::Wedges if before == "close" || button == "close" => 2.0,
+            Self::Squares | Self::Wedges => 0.0,
             Self::Boxes => 3.0,
-            Self::Arrows | Self::Blocks => 0.0,
+            Self::Arrows | Self::Blocks | Self::Strip => 0.0,
         }
     }
 
@@ -193,6 +282,8 @@ impl Signs {
             Self::Boxes => in_box(button, size),
             Self::Arrows => in_arrow(button, is_floating, size),
             Self::Blocks => in_block(button, is_floating, size),
+            Self::Wedges => in_wedge(button, is_floating, size),
+            Self::Strip => in_strip(button, is_floating, size),
         }
     }
 }
@@ -207,12 +298,13 @@ pub struct Reach {
 }
 
 impl Window {
-    /// Draw a button in the area that it reacts in.
+    /// Draw a button in the area that it reacts in. `place` is whether it is the first and the last one.
     pub fn draw_sign<W: Write>(
         &self,
         em: &mut Emitter<W>,
         button: &str,
         reach: Reach,
+        place: (bool, bool),
     ) -> io::Result<()> {
         let part = |rest: &str| format!("{}-{button}{rest}", self.prefix);
         let signs = self.look.signs;
@@ -262,9 +354,22 @@ impl Window {
             "menu" => "items-center justify-center ",
             _ => "",
         };
+        // Those of a strip have a line before them and below them, and the last one also after it.
+        let (mut x, mut wide, mut high, mut corners) = (left, w, h, String::new());
+        if signs == Signs::Strip {
+            let (is_first, is_last) = place;
+            x += 1.0;
+            wide -= if is_last { 2.0 } else { 1.0 };
+            high -= 1.0;
+            for (corner, counts) in [("bl", is_first), ("br", is_last)] {
+                if counts {
+                    corners += &format!("rounded-{corner}-[3px] ");
+                }
+            }
+        }
         let class = format!(
-            "absolute left-[{left}px] top-[{along}px] w-[{w}px] h-[{h}px] pointer-events-none \
-             {inside}{look}"
+            "absolute left-[{x}px] top-[{along}px] w-[{wide}px] h-[{high}px] pointer-events-none \
+             {corners}{inside}{look}"
         );
         let face = [Prop::val("class", class)];
         let draw_face = |em: &mut Emitter<W>| {
@@ -278,7 +383,8 @@ impl Window {
             }
             let strokes = signs.strokes(button, self.mode == Mode::Floating, (w, h));
             let count = match (signs, button) {
-                (Signs::Squares | Signs::Arrows, "maximize") => MOST,
+                (Signs::Squares | Signs::Arrows, "maximize") => 8,
+                (Signs::Strip, "maximize") => MOST,
                 _ => strokes.len(),
             };
             // Blocks look the same when the window is as large as it can be.
@@ -291,8 +397,13 @@ impl Window {
             // It goes down with its button, unless that stays where it is.
             let stays = matches!(signs, Signs::Boxes | Signs::Blocks);
             let shift = f64::from(u8::from(is_down && !stays));
+            let line = match is_inactive {
+                true => "pointer-events-none skin-window-sign-line skin-window-sign-line-inactive",
+                false => "pointer-events-none skin-window-sign-line",
+            };
             for i in 0..count {
                 let props = match strokes.get(i) {
+                    Some(stroke) if stroke.is_line => stroke.props(shift, line),
                     Some(stroke) => stroke.props(shift, color),
                     None => vec![Prop::val("class", "hidden")],
                 };
@@ -326,6 +437,9 @@ mod tests {
                     (Signs::Arrows, "maximize", true),
                     (Signs::Arrows, "maximize", false),
                     (Signs::Arrows, "close", true),
+                    (Signs::Wedges, "minimize", true),
+                    (Signs::Wedges, "maximize", true),
+                    (Signs::Wedges, "maximize", false),
                     (Signs::Blocks, "minimize", true),
                     (Signs::Blocks, "maximize", false),
                 ] {

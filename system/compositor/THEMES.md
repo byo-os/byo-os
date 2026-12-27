@@ -20,6 +20,7 @@ The class `skin-button` stands for all the classes that the skin `button` has, a
 - States are more classes, as in `skin-button skin-button-hover`.
 - In a skin, classes can begin with `dark:`, `contrast-more:` and so on, but it can't have other skins in it.
 - A daemon keeps classes for the layout to itself, such as `flex-row` or `h-control`. Only what is about the looks belongs in a skin.
+- `border-b-black` and so on give one side of a border another color than the others, and have to come after that of all sides.
 - `order-…`, `border-dotted`, `select-none`, `@container` and `@window` do nothing in a skin.
 
 A skin can also have an image, which is there instead of the background, border and edges of the classes before it:

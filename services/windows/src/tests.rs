@@ -1859,6 +1859,39 @@ fn a_wide_button_to_close() {
 }
 
 #[test]
+fn buttons_in_one_strip() {
+    let mut t = Test::new();
+    t.send(
+        "+appearance settings:look window-signs=strip window-frame-width=8 window-frame-top=8 \
+         window-button-width=28 window-close-width=48 window-button-height=18",
+    );
+    let out = t.open("a", "width=400 height=300");
+    // Right below the line around the window, and close to its corner. No button is next to a gap.
+    has(&out, "top=-7 right=-1 width=104 height=18");
+    has(&out, "left=28 top=0 width=1 height=17");
+    has(&out, "left=56 top=0 width=1 height=17");
+    has(&out, "skin-window-strip");
+    has(&out, "skin-window-sign-line");
+    // The last one ends before the line at the side, and is round there.
+    has(
+        &out,
+        "w-[46px] h-[17px] pointer-events-none rounded-br-[3px]",
+    );
+}
+
+#[test]
+fn space_between_buttons() {
+    let mut t = Test::new();
+    let wedges = "window-signs=wedges window-button-width=15 window-button-height=15";
+    t.send(&format!(
+        "+appearance settings:look {wedges} window-button-gap=6"
+    ));
+    let out = t.open("a", "width=400 height=300");
+    // Three of them, and what one can hit around them
+    has(&out, "width=67 height=25");
+}
+
+#[test]
 fn frames_of_windows_that_fill_something() {
     let mut t = Test::new();
     t.send(&format!("+appearance settings:look {SQUARES}"));

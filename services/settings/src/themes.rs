@@ -45,7 +45,9 @@ const STRUCTURE: [(&str, &[&str]); 27] = [
     ("window-title", &["center", "left"]),
     (
         "window-signs",
-        &["dots", "squares", "boxes", "arrows", "blocks"],
+        &[
+            "dots", "squares", "boxes", "arrows", "blocks", "strip", "wedges",
+        ],
     ),
     ("window-frame-corners", &["plain", "notches", "arms"]),
     ("sheet-look", &["sheet", "window", "box"]),
@@ -70,13 +72,14 @@ const STRUCTURE: [(&str, &[&str]); 27] = [
 
 /// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
 /// to these, as people can set them, too.
-const FRAMES: [(&str, f64, f64); 14] = [
+const FRAMES: [(&str, f64, f64); 15] = [
     ("file-icon-size", 32.0, 96.0),
     ("titlebar-height", 16.0, 48.0),
     ("titlebar-raise", 0.0, 10.0),
     ("menu-bar-height", 18.0, 40.0),
     ("window-button-width", 11.0, 48.0),
     ("window-close-width", 11.0, 64.0),
+    ("window-button-gap", 0.0, 12.0),
     ("window-button-height", 11.0, 24.0),
     ("window-frame-width", 1.0, 8.0),
     ("window-frame-top", 1.0, 8.0),
@@ -290,6 +293,8 @@ type Mistake = (usize, String);
 struct Accent {
     id: String,
     name: String,
+    /// The color of the palette that people see when they choose it, if it isn't `accent`
+    shown: Option<String>,
     /// All that the palettes of the theme are with it
     palettes: [Option<Palette>; 2],
     /// Only what is different, for each scheme
@@ -482,7 +487,10 @@ fn read_palette(table: Option<&dyn TableLike>, reader: &mut Reader) -> Palette {
 /// What is different with an accent color, which can only be other colors
 fn read_colors(table: Option<&dyn TableLike>, reader: &mut Reader) -> Palette {
     let mut palette = Palette::new();
-    for (key, value, span) in values(table).into_iter().filter(|(k, ..)| k != "name") {
+    for (key, value, span) in values(table)
+        .into_iter()
+        .filter(|(k, ..)| k != "name" && k != "shown")
+    {
         let result = match COLORS.contains(&&*key) {
             true => check(&key, &value),
             false => Err("unknown color".into()),
@@ -735,6 +743,7 @@ impl Theme {
             let mut accent = Accent {
                 id: id.to_owned(),
                 name: clean_name(name),
+                shown: own.get("shown").and_then(Item::as_str).map(str::to_owned),
                 ..Accent::default()
             };
             let both = read_colors(Some(own), reader);
@@ -1097,7 +1106,9 @@ impl Theme {
         let structure = self.structure.iter();
         props.extend(structure.filter(|p| listed.contains(&p.key())).cloned());
         let accents = self.accents.iter().filter_map(|a| {
-            let color = a.palettes.iter().flatten().next()?.get("accent")?;
+            let palette = a.palettes.iter().flatten().next()?;
+            let shown = a.shown.as_ref().and_then(|name| palette.get(name));
+            let color = shown.or_else(|| palette.get("accent"))?;
             Some(format!("{} {color} {}", a.id, a.name))
         });
         let accents: Vec<_> = accents.collect();
@@ -1421,6 +1432,8 @@ fn is_fine_size(skin: &str, class: &str) -> bool {
     match root {
         "p" | "px" | "py" | "pt" | "pr" | "pb" | "pl" | "gap" | "m" | "mx" | "my" | "mt" | "mr"
         | "mb" | "ml" => match pixels(value) {
+            // There can be more next to a title, which takes less if there is no space.
+            Some(pixels) if skin.starts_with("titlebar-bubble") => (0.0..=64.0).contains(&pixels),
             Some(pixels) => (0.0..=16.0).contains(&pixels),
             None => matches!(value, "control" | "field" | "item" | "menu" | "group"),
         },
@@ -1872,7 +1885,7 @@ mod tests {
         let theme = Theme::read(
             "[palette.light]\ndialog-padding = 12\naccent = \"#000080\"\nselected = \"#ccccff\"\nline = \"#808080\"\n\
              [skins]\na = \"bg-accent inside-fg-white\"\n[accents]\nblue = { name = \"Deep blue\" }\n\
-             red = { accent = \"#800000\", light = { titlebar = \"#ffcccc\" } }\n\
+             red = { shown = \"titlebar\", accent = \"#800000\", light = { titlebar = \"#ffcccc\" } }\n\
              pale = { accent = \"#ffffcc\" }\nodd = { accent = \"#400000\", font = \"X\" }\nno = 3\n",
         );
         let ids: Vec<&str> = theme.accents.iter().map(|a| a.id.as_str()).collect();
@@ -1883,7 +1896,7 @@ mod tests {
         let (_, listed) = theme.listed("x", "red");
         assert!(listed.contains(&val(
             "accents",
-            "blue #000080 Deep blue\nred #800000 red\nodd #400000 odd"
+            "blue #000080 Deep blue\nred #ffcccc red\nodd #400000 odd"
         )));
         assert!(listed.contains(&val("titlebar", "#ffcccc")));
         // What belongs to the accent color goes with it, and all else stays.

@@ -170,12 +170,15 @@ fn in_glass(behind: vec4<f32>, window: vec2<f32>, depth: f32) -> vec4<f32> {
     let strength = params.glass.x;
     var color = mix(behind, vec4<f32>(params.glass_tint.rgb, 1.0), params.glass_tint.a);
     let at = fract((window.x + 0.45 * window.y) / (1040.0 * params.unit));
-    let light = band(at, 0.05, 0.21) + 0.5 * band(at, 0.24, 0.31) + 0.7 * band(at, 0.52, 0.80);
+    let light = 0.8 * band(at, 0.02, 0.12) + 0.5 * band(at, 0.14, 0.19) + band(at, 0.29, 0.47)
+        + 0.6 * band(at, 0.50, 0.56) + 0.8 * band(at, 0.68, 0.88);
+    // It is a bit darker between them, as one couldn't see them on something bright otherwise.
+    color = vec4<f32>(color.rgb * (1.0 - min(strength * 0.16 * (1.0 - light), 0.6)), color.a);
     // A dark line at the edge, and a bright one inside of that. Both are whole pixels wide.
     let line = max(round(params.unit), 1.0);
     let outer = clamp(line - depth + 0.5, 0.0, 1.0);
     let inner = clamp(2.0 * line - depth + 0.5, 0.0, 1.0) - outer;
-    let bright = min(strength * 0.13 * light, 0.6) + params.glass.y * 0.6 * inner;
+    let bright = min(strength * 0.2 * light, 0.6) + params.glass.y * 0.6 * inner;
     color = mix(color, vec4<f32>(1.0), min(bright, 1.0));
     return mix(color, vec4<f32>(0.0, 0.0, 0.0, 1.0), params.glass.y * 0.62 * outer);
 }

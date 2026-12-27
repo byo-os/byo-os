@@ -90,6 +90,7 @@ const RIPPLES: f32 = 40.0;
 /// Lengths are in logical pixels. New effects go here, into [`GroupParams`] and
 /// into `group.wesl`.
 #[derive(Component, Clone, Copy, Debug, PartialEq)]
+#[require(crate::style::BorderSides)]
 pub struct Effects {
     pub opacity: f32,
     /// Standard deviation of the blur of what is behind.

@@ -19,6 +19,9 @@ pub struct ViewProps {
     pub max_height: Option<ByoVal>,
     pub background_color: Option<ByoColor>,
     pub border_color: Option<ByoColor>,
+    // Sides with another color than the others: top, right, bottom, left
+    #[prop(skip)]
+    pub tw_border_sides: [Option<Color>; 4],
     pub border_width: Option<ByoRect>,
     pub border_radius: Option<ByoBorderRadius>,
     pub padding: Option<ByoRect>,

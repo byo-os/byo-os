@@ -96,7 +96,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `menu-bar-height` | 18 to 40 pixels, for the menus in windows |
 | `panel-look` | `bar`, `corner`: only as wide as what is in it, at the top right, or `taskbar`: icons and the clock are at the end of the taskbar, and there is nothing at the top. The menu with all apps then touches the taskbar. That needs `menu-bar` to be `window` or `vertical`. Without a taskbar, as people can choose the dock, it is like `corner` |
 | `window-title` | `center` or `left` |
-| `window-signs` | what the buttons are: `dots`, `squares`, `boxes`, or `arrows` and `blocks`, which can be as high as the title bar and touch its ends. With `boxes`, one can also move windows by their frame, and resize them at its corners |
+| `window-signs` | what the buttons are: `dots`, `squares`, `boxes`, or `arrows` and `blocks`, which can be as high as the title bar and touch its ends. `wedges` are `squares` with a bar, and a triangle above it for the full size. A `strip` is one piece that hangs from the upper edge of the window. With `boxes`, one can also move windows by their frame, and resize them at its corners |
 | `sheet-look` | what a dialog about one window is: a `sheet` below its toolbar, a `window` with a title bar in front of it, or a `box` in the middle of the screen that can't be moved, see [there](../../services/windows/WINDOWS.md#in-themes-without-sheets) |
 | `dock-look` | what the [dock](../../apps/launcher/TASKBAR.md) is, if someone has left that to the theme: `dock`, `taskbar`, or `icons` for minimized windows as icons on the desktop |
 | `dock-side` | `bottom`, `left` or `right`, if someone has left that to the theme |
@@ -108,6 +108,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `dock-margin` | 0 to 16 pixels between the dock and the edge of the screen, usually 8 |
 | `start-look` | the button for all apps in the taskbar: `label`, with a name, or `round`, only the icon in a circle |
 | `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
+| `window-button-gap` | the space between buttons, up to 12 pixels. Otherwise there is only a bit next to the one that closes |
 | `window-close-width` | 11 to 64 pixels, if the button that closes isn't as wide as the others |
 | `window-button-width`, `window-button-height` | 11 to 48 pixels wide and 11 to 24 high, for `squares` (20 by 18) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
 | `window-frame-width` | 1 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
@@ -173,6 +174,7 @@ berry = { name = "Berry", accent = "#a03050", titlebar = "#a03050", titlebar-end
 - `accent` is enough. `accent-hover`, `accent-pressed`, `accent-light`, `on-accent`, `selected` and `highlight` are made from it, unless
   they are there, too. All other colors stay as in the palette.
 - The first one counts until someone chooses another. It is usually the one of the palette, so it only needs a name.
+- People see its `accent` in the settings, or another color of its palette with `shown = "accent-light"`.
 - With both schemes, `light = { … }` and `dark = { … }` in it are for one of them.
 - If text can't be read with one, it isn't there. See [Mistakes](#mistakes).
 - What someone has chosen is `theme-accent` in the settings. Another theme with the same `<id>` has it as well.
@@ -393,7 +395,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Names of files on the desktop, unless the wallpaper is bright | `desktop-name` |
 | Icons on the desktop, with `dock-look=icons` | `desktop-icon` `desktop-icon-selected` `desktop-icon-label` (around the title) `desktop-icon-label-selected` `desktop-icon-text` `desktop-icon-text-selected` |
 | Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
-| Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive` |
+| Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive`; of a `strip`, `window-sign-line` `window-sign-line-inactive` (around its signs), `window-strip` `window-strip-inactive` (the border around it) and `window-strip-line` `window-strip-line-inactive` (between its buttons) |
 | The button that closes, on top of these | `window-button-close` `window-button-close-inactive` `window-button-close-hover` `window-button-close-pressed` |
 | Behind windows that fill the screen, and around the title | `window-frame-filled` `titlebar-title` `titlebar-title-active`, and with `titlebar-shape=bubble` also `titlebar-bubble` `titlebar-bubble-active` |
 | Their buttons, as dots | `window-tray` `window-dot` `window-dot-active` `window-handle` `window-handle-resting` |

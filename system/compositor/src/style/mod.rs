@@ -67,6 +67,10 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
             $(if props.$field.is_some() { r.$field = props.$field.clone(); })*
         };
     }
+    // A prop counts for all sides.
+    if props.border_color.is_some() {
+        r.tw_border_sides = [None; 4];
+    }
     merge!(
         width,
         height,
@@ -219,6 +223,11 @@ fn resolve_shadow_alone(resolved: &ViewProps) -> Vec<ByoShadow> {
     crate::render::relief::shadow(relief).into_iter().collect()
 }
 
+/// The sides of a border that have a color of their own: top, right, bottom, left. Only the color of the others
+/// changes smoothly.
+#[derive(Component, Debug, Default, Clone, Copy, PartialEq)]
+pub struct BorderSides([Option<Color>; 4]);
+
 /// The components that style a UI node.
 #[derive(QueryData)]
 #[query_data(mutable)]
@@ -227,6 +236,7 @@ pub struct NodeStyle {
     background: &'static mut BackgroundColor,
     gradient: &'static mut BackgroundGradient,
     border_color: &'static mut BorderColor,
+    border_sides: &'static mut BorderSides,
     box_shadow: &'static mut BoxShadow,
     transform: &'static mut UiTransform,
     effects: &'static mut Effects,
@@ -319,7 +329,16 @@ impl NodeStyleItem<'_, '_> {
             },
             AnimatableValue::Color(c) => match prop {
                 P::BackgroundColor => *self.background = BackgroundColor(*c),
-                P::BorderColor => *self.border_color = BorderColor::all(*c),
+                P::BorderColor => {
+                    let [top, right, bottom, left] =
+                        self.border_sides.0.map(|own| own.unwrap_or(*c));
+                    *self.border_color = BorderColor {
+                        top,
+                        right,
+                        bottom,
+                        left,
+                    };
+                }
                 _ => {}
             },
             AnimatableValue::ShadowList(shadows) => {
@@ -583,6 +602,9 @@ fn style_node(
     active.set_targets(&config, node_values(r), |prop, value, values| {
         visible_value(prop, value, values, computed)
     });
+    style
+        .border_sides
+        .set_if_neq(BorderSides(r.tw_border_sides));
     for (prop, value) in active.values() {
         style.write(prop, &value);
     }

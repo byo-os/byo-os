@@ -12,7 +12,7 @@ use byo::protocol::Prop;
 
 use byo_kit::objects::{Object, text};
 
-use crate::signs::{Reach, Signs};
+use crate::signs::{Reach, STRIP_ASIDE, Signs};
 use crate::window::{BAR, Decorations, Mode, Window};
 use crate::zoom::Zoom;
 
@@ -267,6 +267,8 @@ pub struct Sizes {
     button: (u16, u16),
     /// The width of the one that closes the window, if it has another one
     close: Option<u16>,
+    /// The space between two buttons, if it isn't the usual one
+    gap: Option<u16>,
     /// The frame around windows with such buttons, and how much of it is above the title bar and below the window
     frame: u16,
     frame_top: u16,
@@ -291,14 +293,16 @@ impl Sizes {
     fn usual(signs: Signs) -> Self {
         let (bar, button) = match signs {
             Signs::Dots => (BAR as u16, (CELL as u16, 24)),
-            Signs::Squares => (26, (20, 18)),
+            Signs::Squares | Signs::Wedges => (26, (20, 18)),
             Signs::Boxes => (26, (16, 16)),
             Signs::Arrows | Signs::Blocks => (26, (22, 24)),
+            Signs::Strip => (22, (28, 18)),
         };
         Self {
             bar,
             button,
             close: None,
+            gap: None,
             frame: 4,
             frame_top: 4,
             frame_bottom: 4,
@@ -331,6 +335,7 @@ impl Sizes {
         Self {
             bar,
             button: (width, height.min(bar - space)),
+            gap: number("window-button-gap").map(|n| n.clamp(0.0, 12.0).round() as u16),
             close: number("window-close-width").map(|n| n.clamp(11.0, 64.0).round() as u16),
             frame,
             frame_top: size("window-frame-top", frame, 1.0, 8.0),
@@ -355,6 +360,8 @@ impl Look {
             "squares" => Signs::Squares,
             "boxes" => Signs::Boxes,
             "arrows" => Signs::Arrows,
+            "strip" => Signs::Strip,
+            "wedges" => Signs::Wedges,
             "blocks" => Signs::Blocks,
             _ => Signs::Dots,
         };
@@ -366,7 +373,7 @@ impl Look {
             ("menu-only", _) => Buttons::MenuOnly,
             ("split-minimize", _) => Buttons::SplitMinimize,
             ("split-zoom", _) => Buttons::SplitZoom,
-            (_, Signs::Squares) => Buttons::Right,
+            (_, Signs::Squares | Signs::Strip | Signs::Wedges) => Buttons::Right,
             (_, Signs::Boxes) => Buttons::Split,
             (_, Signs::Arrows | Signs::Blocks) => Buttons::Menu,
             _ if is_right => Buttons::Right,
@@ -573,7 +580,7 @@ impl Window {
             // An app only leaves a single place for them, which is at the right then.
             Buttons::Split if !self.has_place() => {
                 let others = match self.look.signs {
-                    Signs::Squares => ["minimize", "maximize"],
+                    Signs::Squares | Signs::Strip | Signs::Wedges => ["minimize", "maximize"],
                     _ => ["maximize", "minimize"],
                 };
                 let mut groups = vec![
@@ -690,6 +697,9 @@ impl Window {
 
     /// How far the buttons are from the edge above them
     fn inset(&self) -> f64 {
+        if self.look.signs == Signs::Strip {
+            return 0.0;
+        }
         let height = self.around_buttons();
         let (_, button) = self.look.button();
         ((height - button) / 2.0).floor().max(0.0)
@@ -699,6 +709,11 @@ impl Window {
     /// outside, and ends above the line around the content. This is how much further left its buttons
     /// are for that, and how much further up all of it.
     pub fn moved(&self) -> (f64, f64) {
+        if self.look.signs == Signs::Strip && self.mode == Mode::Floating && !self.has_place() {
+            // It begins right below the line around the window.
+            let (width, top) = self.look.frame();
+            return (width - STRIP_ASIDE, top - 1.0);
+        }
         let is_apart = self.look.signs != Signs::Boxes || self.look.shape == BarShape::Tab;
         if is_apart || self.bar() <= 0.0 || self.mode != Mode::Floating {
             return (0.0, 0.0);
@@ -723,7 +738,10 @@ impl Window {
         pairs
             .map(|(i, (before, button))| match i {
                 0 => 0.0,
-                _ => self.look.signs.gap(before, button),
+                // What is in one piece has none.
+                _ if self.look.signs == Signs::Strip => 0.0,
+                _ => (self.look.sizes.gap)
+                    .map_or_else(|| self.look.signs.gap(before, button), f64::from),
             })
             .collect()
     }
@@ -872,10 +890,50 @@ impl Window {
                     right: half(i + 1),
                     along: reach,
                 };
-                self.draw_sign(em, button, reach)?;
+                let place = (i == 0, i + 1 == group.buttons.len());
+                self.draw_sign(em, button, reach, place)?;
+            }
+            if self.look.signs == Signs::Strip {
+                self.draw_strip(em, group)?;
             }
             Ok(())
         })
+    }
+
+    /// The lines of a strip: around it, and between its buttons
+    fn draw_strip<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {
+        let part = |name: String| format!("{}-{}-{name}", self.prefix, group.name);
+        let (_, height) = self.look.button();
+        let state = if self.looks_active() { "" } else { "-inactive" };
+        let line = |name: &str| match state {
+            "" => format!("absolute pointer-events-none skin-window-strip{name}"),
+            _ => format!(
+                "absolute pointer-events-none skin-window-strip{name} skin-window-strip{name}{state}"
+            ),
+        };
+        let mut x = 0.0;
+        for (i, button) in group.buttons.iter().enumerate() {
+            if i > 0 {
+                let props = [
+                    Prop::val("class", line("-line")),
+                    Prop::val("left", x.to_string()),
+                    Prop::val("top", "0"),
+                    Prop::val("width", "1"),
+                    Prop::val("height", (height - 1.0).to_string()),
+                ];
+                em.upsert("view", &part(format!("line{i}")), &props)?;
+            }
+            x += self.look.button_width(button);
+        }
+        let around = format!(
+            "{} left-0 top-0 w-full h-full rounded-b-[4px] border border-t-0",
+            line("")
+        );
+        em.upsert(
+            "view",
+            &part("around".into()),
+            &[Prop::val("class", around)],
+        )
     }
 
     fn draw_dots<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {
