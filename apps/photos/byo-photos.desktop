@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Photos
+GenericName=Photo Library
+Comment=Your photos and videos by date, album and place
+Keywords=photo;picture;image;gallery;album;camera;import;slideshow;video;
+Icon=org.byo.Photos
+Exec=byo-photos
+Categories=Graphics;Photography;
+StartupWMClass=org.byo.Photos
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-photos --settings
