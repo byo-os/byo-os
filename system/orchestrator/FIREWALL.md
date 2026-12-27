@@ -113,6 +113,11 @@ The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is
 presses in `byo-popups` comes from there. An app that gets such an event may paste right after it without being asked, as after a
 click.
 
+### What works with language models
+
+`deny make agent-sessions,writing-tools` is for everyone but `byo-assistant`. The text daemon sends what someone has selected to the
+`writing-tools` object, and `byo-agents` what they write to agents, so nobody else may have one.
+
 ### What someone drags
 
 `deny make hold,drag-watcher` is for everyone but `byo-shelf`. A [`drag-watcher`](../compositor/CLIPBOARD.md#holding) hears of all
@@ -135,6 +140,8 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
 | `calendar`   | Knows what is in calendars and lists of reminders, and changes them              |
 | `weather`    | Shows the weather, and changes for which places                                  |
+| `agent-sessions` | Shows [what agents do](../../services/assistant/ASSISTANT.md#sessions) and says what they should do. Only for `byo-agents` |
+| `writing-tools` | Has text [rewritten, translated and so on](../../services/assistant/ASSISTANT.md#writing-tools) |
 | `contacts`   | Knows who is in address books, and changes them                                  |
 | `people`     | Only finds whom someone means, their pictures and birthdays                      |
 | `clipboard-history` | Shows what was copied before                                               |

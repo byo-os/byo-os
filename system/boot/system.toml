@@ -33,6 +33,7 @@ rules = ["allow claim alert,button,button-group,checkbox,slider,scrollbar,scroll
 [[process]]
 name = "text"
 command = "byo-text"
+profile = "writing-tools"
 rules = ["allow claim text-field"]
 
 # Keeps what was copied if the app that has it ends
@@ -202,6 +203,12 @@ command = "byo-calendar"
 [[process]]
 name = "weather"
 command = "byo-weather"
+
+# The sessions of agents, and writing tools. It sends nothing before someone has allowed it.
+[[process]]
+name = "assistant"
+command = "byo-assistant"
+rules = ["allow make agent-sessions,writing-tools"]
 
 # Holds what someone drags until they drag it on
 [[process]]

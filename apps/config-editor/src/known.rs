@@ -14,7 +14,7 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 47] = [
+pub static DOMAINS: [(&str, &str); 48] = [
     ("agents", "Agents"),
     ("appearance", "Colors, sizes and icons"),
     ("audio-recorder", "Audio Recorder"),
@@ -62,6 +62,7 @@ pub static DOMAINS: [(&str, &str); 47] = [
     ("weather", "Weather"),
     ("windows", "Window frames and buttons"),
     ("wine", "Windows programs"),
+    ("writing-tools", "Writing Tools"),
 ];
 
 const fn key(
@@ -81,7 +82,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 248] = [
+static KEYS: [Known; 254] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -89,7 +90,7 @@ static KEYS: [Known; 248] = [
     key("agents", "thoughts", "false", &[],
         "Show the agent’s thoughts."),
     key("agents", "notify", "true", &[],
-        "Show a notification when an agent needs a response and its session isn’t visible."),
+        "Show a notification when an agent is done or needs a response and its session isn’t visible."),
     key("appearance", "color-scheme", "'dark'", &["dark", "light"],
         "Dark or light appearance."),
     key("appearance", "accent", "'multicolor'", &["multicolor", "#3b82f6", "#8b5cf6", "#ec4899", "#ef4444", "#f97316", "#eab308", "#22c55e", "#71717a"],
@@ -578,6 +579,18 @@ static KEYS: [Known; 248] = [
         "Use the system’s icons for folders, drives and other items in Windows programs, if they’re installed."),
     key("global", "*", "''", &[],
         "Used in every domain where neither you nor the files of the system set this key."),
+    key("writing-tools", "provider", "'off'", &[],
+        "What rewrites and translates text: “off”, “server”, or an engine or agent such as “engine:ollama” or “agent:claude”."),
+    key("writing-tools", "model", "''", &[],
+        "The model for Writing Tools. If empty, one that is on this computer, or the default one of the agent."),
+    key("writing-tools", "effort", "''", &[],
+        "How much the model thinks first, such as “low”. If empty, as little as possible."),
+    key("writing-tools", "address", "''", &[],
+        "The address for the provider “server”, such as http://localhost:8080."),
+    key("writing-tools", "allowed", "[]", &[],
+        "The providers you’ve allowed to receive text. You’re asked before others get any."),
+    key("writing-tools", "languages", "['English', 'Spanish', 'French', 'German', 'Italian', 'Portuguese', 'Simplified Chinese', 'Japanese', 'Korean']", &[],
+        "The languages to translate text into."),
 ];
 
 impl Known {

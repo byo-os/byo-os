@@ -79,6 +79,13 @@ rules = [
   "deny  ask     vaults,vault?*",
   "deny  observe mail,mail-account,mail-folder",
   "deny  ask     mail,mail-account,mail-folder?*",
+  # What agents do for someone, which can be anything that the agents can. Only `byo-assistant` has such objects:
+  # others could get the text that is meant for it.
+  "deny  make    agent-sessions,writing-tools",
+  "deny  observe agent-sessions",
+  "deny  ask     agent-sessions?*",
+  # These send text to whomever someone has chosen, and could cost them something.
+  "deny  ask     writing-tools?*",
   # All that was copied
   "deny  make    clipboard-history",
   "deny  observe clipboard-history",
@@ -169,6 +176,14 @@ rules = [
   "allow observe weather,weather-place",
   "allow ask     weather,weather-place?*",
 ]
+
+# Shows the sessions of agents and says what they should do. Only `byo-agents` has it.
+[profile.agent-sessions]
+rules = ["allow observe agent-sessions", "allow ask agent-sessions?*"]
+
+# Has text rewritten, translated and so on
+[profile.writing-tools]
+rules = ["allow ask writing-tools?*"]
 
 # Shows calendars and changes them
 [profile.calendar]
@@ -325,6 +340,13 @@ covers = [
   "ask calendars,calendar?events,event,put,remove,import,create,undo,redo,set",
 ]
 
+[permission.writing-tools]
+label = "Writing Tools"
+note = "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+question = "use Writing Tools"
+icon = "sf:text.badge.checkmark fd:tools-check-spelling"
+covers = ["ask writing-tools?*"]
+
 [permission.passwords]
 label = "Passwords"
 note = "It can read all of your passwords while they’re unlocked."
@@ -419,7 +441,11 @@ profile = "clipboard-history"
 
 [[match]]
 process = "app-byo-mailbox*"
-profile = ["mail", "people"]
+profile = ["mail", "people", "writing-tools"]
+
+[[match]]
+process = "app-byo-agents*"
+profile = "agent-sessions"
 
 [[match]]
 process = "app-byo-address-book*"
@@ -439,4 +465,4 @@ profile = "remote"
 
 [[match]]
 process = "app-byo-preferences*"
-profile = ["permissions", "screen-count"]
+profile = ["permissions", "screen-count", "writing-tools"]

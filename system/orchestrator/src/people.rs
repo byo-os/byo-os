@@ -346,9 +346,9 @@ pub fn risks(rule: &Rule) -> Vec<&'static str> {
     ]) {
         risks.push("clipboard");
     }
-    if [Start, End, Set]
-        .into_iter()
-        .any(|action| rule.is_about(action))
+    if [Start, End, Set].into_iter().any(|action| rule.is_about(action))
+        // Agents run commands.
+        || what(Ask, &["agent-sessions"])
     {
         risks.push("programs");
     }
@@ -477,7 +477,8 @@ mod tests {
             assert_eq!(risks, expected, "{process}: {rule}");
         }
         let all = risks_of(&own("app-a", "allow ask *?*"), true, &firewall);
-        assert_eq!(all, ["passwords", "typing", "screen", "clipboard"]);
+        let expected = ["passwords", "typing", "screen", "clipboard", "programs"];
+        assert_eq!(all, expected);
     }
 
     #[test]

@@ -34,7 +34,7 @@ const DEVICES: &str = "Devices";
 const SYSTEM: &str = "System";
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 20] = [
+pub static PAGES: [Info; 21] = [
     page("", "looks", "Appearance", "sf:paintbrush.fill fd:preferences-desktop-theme", "theme look dark light"),
     page("", "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
     page("", "dock", "Dock and Menu Bar", "sf:menubar.dock.rectangle fd:user-desktop", "panel taskbar"),
@@ -53,6 +53,8 @@ pub static PAGES: [Info; 20] = [
     page(SYSTEM, "programs", "Apps", "sf:square.grid.2x2.fill fd:preferences-desktop-apps",
         "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"),
     page(SYSTEM, "files", "Files and Search", "sf:folder fd:system-file-manager", "archives"),
+    page(SYSTEM, "writing", "Writing Tools", "sf:text.badge.checkmark fd:tools-check-spelling",
+        "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"),
     page(SYSTEM, "clipboard", "Clipboard", "sf:doc.on.clipboard fd:edit-paste", "copy paste history"),
     page(SYSTEM, "capture", "Screenshots", "sf:camera.viewfinder fd:applets-screenshooter", "recordings videos screen capture"),
     page(SYSTEM, "lock", "Lock Screen", "sf:lock.fill fd:system-lock-screen", "locking passwords security privacy"),
@@ -75,7 +77,7 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 82] = [
+pub static SETTINGS: [Setting; 84] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
@@ -152,6 +154,8 @@ pub static SETTINGS: [Setting; 82] = [
     ("clipboard", "clipboard-pictures-r", "Images in clipboard history", "pictures"),
     ("clipboard", "clipboard-save-r", "Save clipboard history to disk", "keep the on"),
     ("clipboard", "clipboard-share-with-host-r", "Share clipboard with host system", "outside mac window copy paste"),
+    ("writing", "writing-provider-r", "Writing Tools provider", "ai language model who local ollama agent claude codex"),
+    ("writing", "writing-add-r", "Languages for translation", "translate add language"),
     ("lock", "lock-after-r", "Lock the screen automatically", "by itself minutes idle time"),
     ("lock", "lock-sleep-r", "Lock the screen before sleep", "sleeping suspend"),
     ("lock", "passwords-r", "Lock passwords automatically", "by themselves minutes keyring time"),

@@ -1,0 +1,484 @@
+//! “Writing Tools”: who rewrites and translates text, and who may get it for that. `byo-assistant` does the work.
+
+use std::collections::BTreeMap;
+
+use byo::{Command, Prop};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::Page;
+use byo_kit::props::get;
+
+use crate::parts::{button, card, card_with_note, row, select, wide_row, with_own};
+
+pub const NAME: &str = "writing";
+pub const OBSERVED: &str = "writing-tools";
+
+/// Keys, and what they are by default, as in `byo-assistant`
+const KEYS: [(&str, &str); 6] = [
+    ("provider", "off"),
+    ("model", ""),
+    ("effort", ""),
+    ("address", ""),
+    ("allowed", ""),
+    (
+        "languages",
+        "English\nSpanish\nFrench\nGerman\nItalian\nPortuguese\nSimplified Chinese\nJapanese\nKorean",
+    ),
+];
+
+/// Those that can be added
+const LANGUAGES: [&str; 32] = [
+    "Arabic",
+    "Bengali",
+    "Bulgarian",
+    "Catalan",
+    "Croatian",
+    "Czech",
+    "Danish",
+    "Dutch",
+    "English",
+    "Finnish",
+    "French",
+    "German",
+    "Greek",
+    "Hebrew",
+    "Hindi",
+    "Hungarian",
+    "Indonesian",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Norwegian",
+    "Polish",
+    "Portuguese",
+    "Romanian",
+    "Russian",
+    "Simplified Chinese",
+    "Spanish",
+    "Swedish",
+    "Traditional Chinese",
+    "Turkish",
+    "Ukrainian",
+    "Vietnamese",
+];
+
+/// The value of a menu for something that isn't set
+const AUTO: &str = "auto";
+
+struct Provider {
+    id: String,
+    label: String,
+    note: String,
+}
+
+struct Model {
+    id: String,
+    label: String,
+    efforts: Vec<String>,
+}
+
+enum Models {
+    /// Nobody has said yet which there are.
+    Unknown,
+    /// Someone has to agree first, as the agent has to be started for it.
+    NotAllowed,
+    Failed(String),
+    There(Vec<Model>),
+}
+
+pub struct Writing {
+    /// The object of `byo-assistant`, if it runs
+    place: Option<String>,
+    values: BTreeMap<&'static str, String>,
+    /// `None` until it has answered
+    providers: Option<Vec<Provider>>,
+    models: Models,
+    next: u64,
+    /// The last request for models. Older ones don't count.
+    asked: u64,
+}
+
+impl Default for Writing {
+    fn default() -> Self {
+        Self {
+            place: None,
+            values: KEYS
+                .into_iter()
+                .map(|(key, value)| (key, value.to_owned()))
+                .collect(),
+            providers: None,
+            models: Models::Unknown,
+            next: 0,
+            asked: 0,
+        }
+    }
+}
+
+fn is_list(key: &str) -> bool {
+    matches!(key, "allowed" | "languages")
+}
+
+impl Writing {
+    pub fn start(&self, out: &SharedOut) {
+        out.batch(|em| {
+            em.observe(OBSERVED)?;
+            for (key, default) in KEYS {
+                let props = [
+                    val("domain", OBSERVED),
+                    val("key", key),
+                    val("default", default),
+                ];
+                em.upsert("setting", &format!("write-{key}"), &props)?;
+            }
+            Ok(())
+        });
+    }
+
+    pub fn is_there(&self) -> bool {
+        self.place.is_some()
+    }
+
+    #[cfg(test)]
+    pub fn values_for_tests(&self) -> [&str; 2] {
+        [self.get("provider"), self.get("model")]
+    }
+
+    fn get(&self, key: &str) -> &str {
+        self.values.get(key).map_or("", String::as_str)
+    }
+
+    fn set(&mut self, key: &'static str, value: String, out: &SharedOut) {
+        let kind = if is_list(key) { "list" } else { "string" };
+        let props = [val("value", &*value), val("type", kind)];
+        self.values.insert(key, value);
+        out.batch(|em| em.message("set", &format!("write-{key}"), &props));
+    }
+
+    fn ask(&mut self, kind: &str, props: &[Prop], out: &SharedOut) {
+        if let Some(place) = &self.place {
+            self.next += 1;
+            out.batch(|em| em.request(kind, self.next, place, props));
+        }
+    }
+
+    /// The page is shown. Only now does it look for what there is.
+    pub fn enter(&mut self, out: &SharedOut) {
+        self.ask("providers", &[], out);
+        self.ask_for_models(out);
+    }
+
+    fn ask_for_models(&mut self, out: &SharedOut) {
+        self.models = Models::Unknown;
+        let provider = self.get("provider").to_owned();
+        if provider != "off" {
+            self.ask("models", &[val("provider", provider)], out);
+            self.asked = self.next;
+        }
+    }
+
+    pub fn answer(&mut self, kind: &str, seq: u64, props: &[Prop], out: &SharedOut) {
+        let list = |name: &str| -> Vec<String> {
+            let lines = get(props, name).unwrap_or_default().split('\n');
+            lines.map(str::to_owned).collect()
+        };
+        let error = get(props, "error");
+        match kind {
+            "providers" if error.is_none() => {
+                let all = list("ids")
+                    .into_iter()
+                    .zip(list("labels"))
+                    .zip(list("notes"));
+                let all = all.filter(|((id, _), _)| !id.is_empty());
+                let all = all.map(|((id, label), note)| Provider { id, label, note });
+                self.providers = Some(all.collect());
+            }
+            "models" if seq == self.asked => {
+                self.models = match error {
+                    Some("not-allowed") => Models::NotAllowed,
+                    Some("not-found") => Models::Unknown,
+                    Some(why) => Models::Failed(why.to_owned()),
+                    None => {
+                        let all = list("ids")
+                            .into_iter()
+                            .zip(list("labels"))
+                            .zip(list("efforts"));
+                        let all = all.filter(|((id, _), _)| !id.is_empty());
+                        let all = all.map(|((id, label), efforts)| Model {
+                            id,
+                            label,
+                            efforts: efforts.split_whitespace().map(str::to_owned).collect(),
+                        });
+                        Models::There(all.collect())
+                    }
+                };
+            }
+            // Someone has agreed.
+            "allow" if error.is_none() => self.ask_for_models(out),
+            _ => {}
+        }
+    }
+
+    fn provider(&self) -> Option<&Provider> {
+        let all = self.providers.as_deref().unwrap_or_default();
+        all.iter().find(|p| p.id == self.get("provider"))
+    }
+
+    /// What to call someone who may get text
+    fn name_of(&self, id: &str) -> String {
+        if id == "ollama-cloud" {
+            return "Ollama Cloud".to_owned();
+        }
+        let all = self.providers.as_deref().unwrap_or_default();
+        if let Some(provider) = all.iter().find(|p| p.id == id) {
+            return provider.label.clone();
+        }
+        let start = ["server:", "agent:", "engine:"]
+            .iter()
+            .find_map(|s| id.strip_prefix(s));
+        start.unwrap_or(id).to_owned()
+    }
+
+    pub fn draw(&self, page: &mut Page) {
+        let provider = self.get("provider");
+        let all = self.providers.as_deref().unwrap_or_default();
+        let has_local = all.iter().any(|p| p.id.starts_with("engine:"));
+        let note = match self.providers.is_some() && !has_local {
+            true => {
+                "To use models on this computer, install and open an app such as Ollama (ollama.com) \
+                 or LM Studio (lmstudio.ai)."
+            }
+            false => {
+                "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+            }
+        };
+        card_with_note("writing-who", "", note, page, |page| {
+            let mut options = "off=Off".to_owned();
+            for p in all {
+                options += &format!("\n{}={}", p.id, p.label);
+            }
+            options += "\nserver=Server Address";
+            let options = with_own(&options, provider, || self.name_of(provider));
+            let note = match (provider, self.provider()) {
+                (_, Some(provider)) => provider.note.as_str(),
+                ("server", _) => "Any server with an API like that of OpenAI",
+                _ => "",
+            };
+            row("writing-provider-r", "Provider", note, page, |page| {
+                select("writing-provider", &options, provider, page);
+            });
+            if provider == "server" {
+                wide_row("writing-address-r", "Address", "", page, |page| {
+                    let props = [
+                        val("value", self.get("address")),
+                        val("placeholder", "http://localhost:8080"),
+                        val("purpose", "url"),
+                        val("events", "change"),
+                        val("class", "w-full @md:w-[260px]"),
+                    ];
+                    page.put("text-field", "writing-address", &props);
+                });
+            }
+            if provider != "off" {
+                self.draw_models(page);
+            }
+        });
+        self.draw_allowed(page);
+        self.draw_languages(page);
+    }
+
+    fn draw_models(&self, page: &mut Page) {
+        let chosen = self.get("model");
+        let note = match &self.models {
+            Models::Failed(why) => why.as_str(),
+            Models::NotAllowed => "To choose a model, allow this provider to receive text first",
+            _ => "",
+        };
+        let empty = Vec::new();
+        let all = match &self.models {
+            Models::There(all) => all,
+            _ => &empty,
+        };
+        row("writing-model-r", "Model", note, page, |page| {
+            if matches!(self.models, Models::NotAllowed) {
+                return button("writing-allow", "Allow…", "default", page);
+            }
+            let mut options = format!("{AUTO}=Automatic");
+            for model in all {
+                // The first one is where the value ends.
+                if !model.id.contains('=') {
+                    options += &format!("\n{}={}", model.id, model.label);
+                }
+            }
+            let value = if chosen.is_empty() { AUTO } else { chosen };
+            let options = with_own(&options, value, || value.to_owned());
+            select("writing-model", &options, value, page);
+        });
+        // Those of the first one, if someone has left it to us
+        let model = all.iter().find(|m| m.id == chosen);
+        let model = model.or(all.first().filter(|_| chosen.is_empty()));
+        let efforts = model.map(|m| m.efforts.as_slice()).unwrap_or_default();
+        if efforts.is_empty() {
+            return;
+        }
+        let note = "Higher levels take longer and are rarely better for short texts";
+        row("writing-effort-r", "Effort", note, page, |page| {
+            let mut options = format!("{AUTO}=Lowest");
+            for effort in efforts {
+                let mut letters = effort.chars();
+                let first = letters.next().map(|c| c.to_uppercase().to_string());
+                let label = format!("{}{}", first.unwrap_or_default(), letters.as_str());
+                options += &format!("\n{effort}={label}");
+            }
+            let effort = self.get("effort");
+            let value = if effort.is_empty() { AUTO } else { effort };
+            let options = with_own(&options, value, || value.to_owned());
+            select("writing-effort", &options, value, page);
+        });
+    }
+
+    fn draw_allowed(&self, page: &mut Page) {
+        let mut all = self.get("allowed").lines().enumerate().peekable();
+        if all.peek().is_none() {
+            return;
+        }
+        let note = "Text is only sent when you choose a writing tool";
+        card_with_note(
+            "writing-may",
+            "Allowed to receive text",
+            note,
+            page,
+            |page| {
+                for (i, id) in all {
+                    row(
+                        &format!("writing-may-{i}-r"),
+                        &self.name_of(id),
+                        "",
+                        page,
+                        |page| {
+                            remove(&format!("writing-forget-{i}"), page);
+                        },
+                    );
+                }
+            },
+        );
+    }
+
+    fn draw_languages(&self, page: &mut Page) {
+        card(
+            "writing-languages",
+            "Languages for translation",
+            page,
+            |page| {
+                let own: Vec<_> = self.get("languages").lines().collect();
+                for (i, language) in own.iter().enumerate() {
+                    row(
+                        &format!("writing-language-{i}-r"),
+                        language,
+                        "",
+                        page,
+                        |page| {
+                            remove(&format!("writing-drop-{i}"), page);
+                        },
+                    );
+                }
+                let others = LANGUAGES.iter().filter(|l| !own.contains(*l));
+                let others: Vec<_> = others.map(|l| format!("{l}={l}")).collect();
+                row("writing-add-r", "Add language", "", page, |page| {
+                    select("writing-add", &others.join("\n"), "", page);
+                });
+            },
+        );
+    }
+
+    fn drop_line(&mut self, key: &'static str, at: &str, out: &SharedOut) {
+        let at: Option<usize> = at.parse().ok();
+        let lines = self.get(key).lines().enumerate();
+        let left: Vec<_> = lines
+            .filter(|(i, _)| Some(*i) != at)
+            .map(|(_, l)| l)
+            .collect();
+        let left = left.join("\n");
+        self.set(key, left, out);
+    }
+
+    /// Returns whether it was about this.
+    pub fn event(&mut self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> bool {
+        let value = get(props, "value").unwrap_or_default();
+        let chosen = if value == AUTO { "" } else { value };
+        if let ("change", Some(key)) = (kind, id.strip_prefix("write-")) {
+            let Some((key, _)) = KEYS.iter().find(|(k, _)| *k == key) else {
+                return false;
+            };
+            let old = self.values.insert(*key, value.to_owned());
+            if *key == "provider" && old.as_deref() != Some(value) && self.providers.is_some() {
+                self.ask_for_models(out);
+            }
+            return true;
+        }
+        match (kind, id) {
+            ("change", "writing-provider") if !value.is_empty() => {
+                self.set("provider", value.to_owned(), out);
+                // Those of another one mean nothing.
+                self.set("model", String::new(), out);
+                self.set("effort", String::new(), out);
+                self.ask_for_models(out);
+            }
+            ("change", "writing-address") => {
+                self.set("address", value.trim().to_owned(), out);
+                self.ask_for_models(out);
+            }
+            ("change", "writing-model") => {
+                self.set("model", chosen.to_owned(), out);
+                self.set("effort", String::new(), out);
+            }
+            ("change", "writing-effort") => self.set("effort", chosen.to_owned(), out),
+            ("change", "writing-add") if !value.is_empty() => {
+                let mut all: Vec<_> = self.get("languages").lines().collect();
+                if !all.contains(&value) {
+                    all.push(value);
+                }
+                let all = all.join("\n");
+                self.set("languages", all, out);
+            }
+            ("press", "writing-allow") => {
+                let mut wish = vec![val("provider", self.get("provider"))];
+                wish.extend(get(props, "seat").map(|s| val("seat", s)));
+                self.ask("allow", &wish, out);
+            }
+            ("press", id) => {
+                if let Some(at) = id.strip_prefix("writing-forget-") {
+                    self.drop_line("allowed", at, out);
+                    self.ask_for_models(out);
+                } else if let Some(at) = id.strip_prefix("writing-drop-") {
+                    self.drop_line("languages", at, out);
+                } else {
+                    return false;
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// `byo-assistant` is there, or gone.
+    pub fn update(&mut self, command: Command) {
+        match command {
+            Command::Upsert { id, .. } => self.place = Some(id.to_string()),
+            Command::Destroy { .. } => {
+                self.place = None;
+                self.providers = None;
+                self.models = Models::Unknown;
+            }
+            _ => {}
+        }
+    }
+}
+
+fn remove(id: &str, page: &mut Page) {
+    let props = [
+        val("label", "Remove"),
+        val("sign", "close"),
+        val("size", "sm"),
+        val("variant", "ghost"),
+    ];
+    page.put("button", id, &props);
+}

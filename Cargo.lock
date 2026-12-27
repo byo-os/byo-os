@@ -2249,6 +2249,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-acp"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-kit",
+ "jiff",
+ "libc",
+ "serde",
+ "serde_json",
+ "shlex",
+ "tracing",
+]
+
+[[package]]
 name = "byo-address-book"
 version = "0.1.0"
 dependencies = [
@@ -2277,11 +2292,10 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "byo",
+ "byo-acp",
  "byo-kit",
  "jiff",
- "libc",
  "serde_json",
- "shlex",
  "tracing",
  "tracing-subscriber",
 ]
@@ -2321,6 +2335,18 @@ dependencies = [
  "tracing-subscriber",
  "zeroize",
  "zip",
+]
+
+[[package]]
+name = "byo-assistant"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-acp",
+ "byo-kit",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
@@ -3261,6 +3287,7 @@ name = "byo-text"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-kit",
  "encoding_rs",
  "spellbook",
  "tracing",

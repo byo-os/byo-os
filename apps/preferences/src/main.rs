@@ -25,6 +25,7 @@ mod themes;
 mod tray;
 mod typing;
 mod windows;
+mod writing;
 
 use std::io;
 use std::sync::mpsc;
@@ -46,6 +47,7 @@ use settings::Settings;
 use spelling::Spelling;
 use themes::Themes;
 use typing::Typing;
+use writing::Writing;
 
 const APP: &str = "org.byo.Preferences";
 
@@ -106,6 +108,7 @@ struct App {
     themes: Themes,
     hardware: Hardware,
     typing: Typing,
+    writing: Writing,
     spelling: Spelling,
     defaults: Defaults,
     privacy: Privacy,
@@ -149,6 +152,8 @@ impl App {
         settings.start(&out);
         let typing = Typing::default();
         typing.start(&out);
+        let writing = Writing::default();
+        writing.start(&out);
         Self {
             out,
             look: Domain::default(),
@@ -163,6 +168,7 @@ impl App {
             themes: Themes::default(),
             hardware: Hardware::default(),
             typing,
+            writing,
             spelling: Spelling::new(dictionaries()),
             defaults: Defaults::default(),
             privacy: Privacy::default(),
@@ -245,6 +251,7 @@ impl App {
         match page {
             privacy::NAME => self.privacy.is_there(),
             programs::NAME => self.programs.is_there(&self.privacy),
+            writing::NAME => self.writing.is_there(),
             page => self.hardware.has(page),
         }
     }
@@ -264,6 +271,9 @@ impl App {
             if shown.name == "apps" {
                 self.defaults.enter();
                 self.defaults.refresh(&self.out);
+            }
+            if shown.name == writing::NAME {
+                self.writing.enter(&self.out);
             }
         }
         let (side, chosen) = match self.query.trim() {
@@ -346,6 +356,7 @@ impl App {
             "files" => others::draw_files(&self.settings, page),
             "capture" => others::draw_capture(&self.settings, page),
             "lock" => others::draw_lock(&self.settings, page),
+            writing::NAME => self.writing.draw(page),
             "about" => about::draw(&self.facts, page),
             name => self.hardware.draw(name, page),
         }
@@ -490,6 +501,7 @@ impl App {
         }
         self.hardware.event(kind, id, props, out)
             || self.typing.event(kind, id, props, out)
+            || self.writing.event(kind, id, props, out)
             || self.defaults.event(kind, id, props, out)
             || self.privacy.event(kind, id, props, out)
             || self.screens.event(kind, id, props, &mut self.settings, out)
@@ -746,10 +758,19 @@ impl App {
                     self.typing.update(command);
                     has_changed = true;
                 }
+                Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
+                    if kind == writing::OBSERVED =>
+                {
+                    self.writing.update(command);
+                    has_changed = true;
+                }
                 Command::Response {
                     kind, seq, props, ..
                 } => {
                     match kind.as_str() {
+                        kind @ ("providers" | "models" | "allow") => {
+                            self.writing.answer(kind, seq, &props, &self.out);
+                        }
                         // They have numbers of their own.
                         kind @ ("apps" | "set-default") => self.defaults.answer(kind, seq, &props),
                         "decide" => self.privacy.answer(seq, &props),

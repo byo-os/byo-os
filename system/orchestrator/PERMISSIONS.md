@@ -17,6 +17,7 @@ installed. For daemons, programs from a terminal and those that attach themselve
 | `reminders`     | `reminder-list` objects, and requests about reminders                  | asks |
 | `contacts`      | `address-book` objects, and requests about people                      | asks |
 | `mail`          | `mail-account` and `mail-folder` objects, and requests about mail       | asks |
+| `writing-tools` | All requests to `writing-tools`, see [`ASSISTANT.md`](../../services/assistant/ASSISTANT.md) | asks |
 | `passwords`     | All requests to `vaults` and `vault`                                   | asks, each time that the app starts |
 | `notifications` | Having a `notification`                                                | asks |
 | `shortcuts`     | Having a `shortcut`, which works wherever the focus is                 | asks |

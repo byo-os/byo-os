@@ -458,6 +458,7 @@ fn all_pages() {
     t.send(ENTRIES);
     t.send("!activate 0 to-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
+    t.send("+writing-tools a:writing");
     t.send("+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\"");
     t.send(
         "!change 0 input-sources value=\"abc\\njapanese\"
@@ -709,4 +710,52 @@ fn settings_of_apps() {
     let out = t.send("!press 1 allowed-notes");
     has(&out, "+form-group of-app-notes");
     has(&out, ".reveal of-app-notes");
+}
+
+#[test]
+fn writing_tools() {
+    let mut t = Test::with_settings();
+    t.send("!activate 0 to-writing");
+    assert_ne!(t.0.entered, "writing");
+    let out = t.send("+writing-tools assistant:writing");
+    // Nothing is looked for before someone opens the page.
+    has(&out, "?providers 1 assistant:writing");
+    has_not(&out, "?models");
+    let out = t.send(
+        ".providers 1 ids=\"engine:ollama\\nagent:claude\" labels=\"Ollama\\nClaude Code\" \
+         notes=\"It runs on this computer.\\nText is sent to Anthropic.\"",
+    );
+    has(
+        &out,
+        "off=Off\\nengine:ollama=Ollama\\nagent:claude=Claude Code\\nserver=Server Address",
+    );
+    let out = t.send("!change 0 writing-provider value=agent:claude");
+    has(&out, ".set write-provider value=agent:claude type=string");
+    has(&out, "?models 2 assistant:writing provider=agent:claude");
+    has(
+        &t.send(".models 2 error=not-allowed"),
+        "+button writing-allow",
+    );
+    let out = t.send("!press 0 writing-allow seat=c:s");
+    has(
+        &out,
+        "?allow 3 assistant:writing provider=agent:claude seat=c:s",
+    );
+    has(&t.send(".allow 3 allowed"), "?models 4 ");
+    let out = t.send(".models 4 ids=\"a\\nb\" labels=\"A\\nB\" efforts=\"low high\\n\"");
+    has(&out, "auto=Automatic\\na=A\\nb=B");
+    has(&out, "auto=Lowest\\nlow=Low\\nhigh=High");
+    // The other one has none.
+    t.send("!change 0 writing-model value=b");
+    assert_eq!(t.0.writing.values_for_tests(), ["agent:claude", "b"]);
+
+    let out = t.send("!change 0 write-allowed value=\"agent:claude\\nserver:https://a.org\"");
+    has(&out, "https://a.org");
+    let out = t.send("!press 0 writing-forget-0");
+    has(
+        &out,
+        ".set write-allowed value=server:https://a.org type=list",
+    );
+    let out = t.send("!press 0 writing-drop-0 !change 0 writing-add value=Dutch");
+    has(&out, "Korean\\nDutch\" type=list");
 }

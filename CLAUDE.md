@@ -894,8 +894,15 @@ through `guard.rs`, which says what may be done, and finds the disk again right 
 
 ### Agents
 
-`byo-agents` talks to coding agents over the Agent Client Protocol, which it starts as programs. What they write is only
-data, and what they ask for is only done if someone allows it. See [`apps/agents/AGENTS-APP.md`](apps/agents/AGENTS-APP.md).
+`byo-agents` shows sessions with coding agents, which `byo-assistant` starts as programs and talks to over the Agent Client Protocol (`libs/acp`), also without
+the window. What they write is only data, and what they ask for is only done if someone allows it. See
+[`apps/agents/AGENTS-APP.md`](apps/agents/AGENTS-APP.md).
+
+### Writing tools
+
+`byo-assistant` also has text proofread, rewritten, summarized or translated: `?write 0 assistant:writing action=proofread text=…`. The text daemon has them in the menu of each field.
+They are off until someone chooses a provider, and nothing is sent to others before someone has agreed to who gets it. See
+[`services/assistant/ASSISTANT.md`](services/assistant/ASSISTANT.md).
 
 ### Pictures and sound that are recorded
 
