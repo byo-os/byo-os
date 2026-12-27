@@ -1101,7 +1101,10 @@ fn sheets_get_another_size_step_by_step() {
         "emerge 350ms ease-in-out, width 200ms ease-out, height 200ms ease-out",
     );
     has(&out, "top=0 clip-corners=true");
-    has(&out, "self-center @window\" top=0 width=400 height=320");
+    has(
+        &out,
+        "top=0 width=400 height=320 class=\"absolute self-center @window\"",
+    );
     assert!(!out.contains("!configure"), "{out}");
     assert_eq!(t.at("b"), (200.0, 136.0));
 
@@ -1260,7 +1263,8 @@ fn buttons_with_signs() {
     let out = t.open("a", "width=400 height=300 icon=\"$img(1)\"");
     has(&out, "height=26");
     // Three of them, and a bit of space before the last one
-    has(&out, "top=4 right=4 width=62 height=18");
+    has(&out, "top=0 right=0 width=70 height=26");
+    has(&out, "left-[4px] top-[4px] w-[20px] h-[18px]");
     has(&out, "+view app_-a-closesign1 ");
     has(&out, "+view app_-a-appicon ");
     has(&out, "skin-window-frame");
@@ -1294,4 +1298,102 @@ fn a_window_from_before_a_crash_gets_its_title_bar_later() {
     assert_eq!(t.window("a").content().y, 200.0);
     t.send(&format!("+appearance settings:look {SQUARES}"));
     assert_eq!(t.at("a").1, 174.0);
+}
+
+#[test]
+fn title_bars_with_the_sizes_of_a_theme() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=200");
+    let sizes =
+        "titlebar-height=18 window-button-width=16 window-button-height=14 window-frame-width=4";
+    let out = t.send(&format!("+appearance settings:look {SQUARES} {sizes}"));
+    assert_eq!(t.window("a").content().y, 200.0);
+    has(&out, "height=18");
+    has(&out, "w-[16px] h-[14px]");
+    // The buttons are 2 px from the edges, and all of that is theirs.
+    has(&out, "top=0 right=0 width=54 height=18");
+    let sizes =
+        "titlebar-height=20 window-frame-width=6 window-frame-top=2 window-button-height=13";
+    let out = t.send(&format!("+appearance settings:look {BOXES} {sizes}"));
+    has(&out, "left-[-6px] top-[-2px] right-[-6px] bottom-[-6px]");
+    has(&out, "border-[6px] border-t-[2px]");
+    has(&out, "h-[12px]");
+    assert_eq!(t.window("a").content().y, 200.0);
+}
+
+#[test]
+fn sizes_that_make_no_sense() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    for (value, bar, button, frame) in [
+        ("0", 16.0, (11.0, 11.0), 2.0),
+        ("-5", 16.0, (11.0, 11.0), 2.0),
+        ("1000000", 48.0, (24.0, 24.0), 8.0),
+        ("nan", 26.0, (20.0, 18.0), 4.0),
+        ("inf", 26.0, (20.0, 18.0), 4.0),
+        ("''", 26.0, (20.0, 18.0), 4.0),
+    ] {
+        t.send(&format!(
+            "+appearance settings:look {SQUARES} titlebar-height={value} window-button-width={value} \
+             window-button-height={value} window-frame-width={value}"
+        ));
+        let look = t.window("a").look;
+        let found = (look.bar(), look.button(), look.frame());
+        assert_eq!(found, (bar, button, (frame, frame)), "{value}");
+    }
+    // The title fits, also if text is larger, and the dots do.
+    t.send(&format!(
+        "+appearance settings:look {SQUARES} titlebar-height=18 text-scale=1.5"
+    ));
+    assert_eq!(t.window("a").bar(), 24.0);
+    t.send("+appearance settings:look titlebar-height=0");
+    assert_eq!(t.window("a").bar(), 28.0);
+    t.send("+appearance settings:look");
+    assert_eq!(t.window("a").bar(), 36.0);
+}
+
+#[test]
+fn hidden_boxes_show_up_first() {
+    let mut t = Test::new();
+    t.send(&format!("+appearance settings:look {BOXES}"));
+    t.open("a", "width=400 height=300");
+    let out = t.open("b", "width=400 height=300");
+    has(&out, "@view app_-a-line");
+    has(&out, "skin-window-button skin-window-button-inactive");
+    // All of them show up if one points at any.
+    let out = t.pointer("pointerenter", "app_-a-buttons2", 0, 0);
+    assert!(!out.contains("skin-window-button-inactive"), "{out}");
+    has(&out, "+view app_-a-close ");
+    let out = t.pointer("pointerleave", "app_-a-buttons2", 0, 0);
+    has(&out, "skin-window-sign-inactive");
+
+    let touch = "client-x=0 client-y=0 button=0 seat=c:s pointer-type=touch";
+    let mut tap = || {
+        t.send(&format!(
+            "!pointerdown 0 app_-a-root target=w:app_-a-close {touch}"
+        ));
+        t.send(&format!("!pointerdown 0 app_-a-close {touch}"));
+        t.send(&format!("!click 0 app_-a-close {touch}"))
+    };
+    assert!(!tap().contains("!close"));
+    has(&tap(), "!close 0 app:a");
+}
+
+#[test]
+fn title_bars_without_a_theme() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look titlebars=always");
+    let out = t.open(
+        "a",
+        "width=400 height=300 decorations=overlay bar-height=52",
+    );
+    has(&out, "+view app_-a-tray ");
+    has(&out, "skin-titlebar-active");
+    has(&out, "safe-area=\"0 0 0 0\" safe-corners=\"0 0 0 0\"");
+    // What is in it would be round at the top otherwise.
+    has(&out, "@window rounded-b-window");
+    assert!(!out.contains("skin-window-frame"), "{out}");
+    let out = t.send("+appearance settings:look");
+    assert!(!out.contains("@window rounded-b-window"), "{out}");
+    has(&out, "safe-area=\"52 0 0 0\"");
 }

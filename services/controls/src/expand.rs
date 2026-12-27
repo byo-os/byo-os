@@ -8,6 +8,7 @@ use byo::protocol::Prop;
 
 use std::collections::HashMap;
 
+use crate::signs::Sign;
 use crate::state::{ControlState, KindState};
 
 fn button_size_classes(size: &str) -> (&'static str, &'static str) {
@@ -72,9 +73,33 @@ fn button_size(state: &ControlState) -> &str {
     state.props.get("size").map_or("md", String::as_str)
 }
 
+/// What a button shows instead of its label. Those with a color of their own always have text, as there
+/// are only colors for that in each theme.
+pub fn sign_of(state: &ControlState) -> Option<Sign> {
+    let get = |name: &str| state.props.get(name).map_or("", String::as_str);
+    let has_color = matches!(get("variant"), "primary" | "danger") || !get("tone").is_empty();
+    Sign::of_button(get("sign")).filter(|_| !has_color)
+}
+
+/// What a control is called for those who can't see its label
+fn spoken(state: &ControlState) -> &str {
+    let get = |name: &str| state.props.get(name).map_or("", String::as_str);
+    match (get("aria-label"), sign_of(state)) {
+        ("", Some(_)) => get("label"),
+        (own, _) => own,
+    }
+}
+
 /// Build the root class string for a button given its current state.
 pub fn button_root_class(state: &ControlState) -> String {
-    let (pad, _) = button_size_classes(button_size(state));
+    let pad = match (sign_of(state), button_size(state)) {
+        (None, size) => button_size_classes(size).0,
+        // They are square.
+        (Some(_), "sm") => "w-control-sm h-control-sm shrink-0",
+        (Some(_), "lg") => "w-control-lg h-control-lg shrink-0",
+        (Some(_), "xl") => "w-control-xl h-control-xl shrink-0",
+        (Some(_), _) => "w-control h-control shrink-0",
+    };
     let skins = button_skins(state, "");
     let mut class = format!("inline-flex items-center justify-center {pad} {skins}");
     // What the app says about its place and size counts more.
@@ -96,7 +121,11 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
     let root_class = button_root_class(state);
+    if let Some(sign) = sign_of(state) {
+        return expand_sign(em, state, sign, root_class);
+    }
     let text_class = button_label_class(state);
+    let name = spoken(state);
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
@@ -104,10 +133,39 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 events="pointerdown,pointerup,pointerenter,pointerleave,click"
                 pointer-events=auto
             }
+            if !name.is_empty() { aria-label={name} }
         {
             +text {format!("{id}-label")} content={label} class={text_class}
         }
     )
+}
+
+fn expand_sign<W: io::Write>(
+    em: &mut Emitter<W>,
+    state: &ControlState,
+    sign: Sign,
+    root_class: String,
+) -> io::Result<()> {
+    let id = &state.id_prefix;
+    let mut root = vec![Prop::val("class", root_class)];
+    if !state.disabled {
+        let events = "pointerdown,pointerup,pointerenter,pointerleave,click";
+        root.extend([
+            Prop::val("events", events),
+            Prop::val("pointer-events", "auto"),
+        ]);
+    }
+    let name = spoken(state);
+    if !name.is_empty() {
+        root.push(Prop::val("aria-label", name.to_owned()));
+    }
+    let color = match state.disabled {
+        true => "skin-button-sign skin-button-sign-disabled",
+        false => "skin-button-sign",
+    };
+    em.upsert_with("view", &format!("{id}-root"), &root, |em| {
+        sign.draw_in(em, true, color, |part| format!("{id}-sign{part}"))
+    })
 }
 
 /// Build the checkbox box class string.
@@ -158,6 +216,7 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
     let tick = tick_class(checked);
 
     let label_class = format!("text-sm {}", label_skins(state.disabled));
+    let name = spoken(state);
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
@@ -165,6 +224,7 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
                 events="pointerdown,pointerup,pointerenter,pointerleave,click"
                 pointer-events=auto
             }
+            if !name.is_empty() { aria-label={name} }
         {
             +view {format!("{id}-box")} class={box_class} {
                 +view {format!("{id}-check")} class={tick}
@@ -178,6 +238,24 @@ fn slider_fill_class(state: &ControlState) -> &'static str {
     match !state.disabled && (state.pressed() || state.hover()) {
         true => "h-full skin-slider-fill skin-slider-fill-hover",
         false => "h-full skin-slider-fill",
+    }
+}
+
+/// With more of them, nobody could tell them apart.
+const MOST_TICKS: f64 = 21.0;
+
+/// How many lines there are below a slider, if the theme has any: as many as `ticks` says, or one for each
+/// step.
+fn slider_ticks(state: &ControlState) -> usize {
+    let asked = state
+        .props
+        .get("ticks")
+        .and_then(|t| crate::state::number(t));
+    let steps = (state.slider_max() - state.slider_min()) / state.slider_step();
+    let ticks = asked.unwrap_or(steps + 1.0).round();
+    match (2.0..=MOST_TICKS).contains(&ticks) {
+        true => ticks as usize,
+        false => 0,
     }
 }
 
@@ -206,9 +284,16 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
         "text-sm text-fg-muted"
     };
     let value_class = format!("text-sm {}", label_skins(state.disabled));
+    let name = spoken(state);
+    let ticks = slider_ticks(state);
+    // What is around it is its outline, so that it can have any shape.
+    let face = "absolute left-px right-px top-px bottom-px flex flex-row items-start \
+                justify-center skin-slider-face";
 
     byo_write!(em,
-        +view {format!("{id}-root")} class={root_class} {
+        +view {format!("{id}-root")} class={root_class}
+            if !name.is_empty() { aria-label={name} }
+        {
             +view {format!("{id}-header")} class={header_class} {
                 +text {format!("{id}-label")} content={label} class={label_class}
                 +text {format!("{id}-value")} content={value_display.as_str()} class={value_class}
@@ -225,6 +310,20 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 +view {format!("{id}-knob")}
                     class="absolute pointer-events-none skin-slider-knob"
                     left={format!("{pct:.1}%")}
+                {
+                    +view {format!("{id}-face")} class={face} {
+                        +view {format!("{id}-grip")} class="shrink-0 skin-slider-grip"
+                    }
+                }
+            }
+            if ticks > 0 {
+                +view {format!("{id}-ticks")}
+                    class="w-full flex-row justify-between pointer-events-none skin-slider-ticks"
+                {
+                    for i in 0..ticks {
+                        +view {format!("{id}-tick{i}")} class="shrink-0 skin-slider-tick"
+                    }
+                }
             }
         }
     )
@@ -246,6 +345,10 @@ pub fn patch_button_state<W: io::Write>(
 ) -> io::Result<()> {
     let id = &state.id_prefix;
     let class = button_root_class(state);
+    // The color of a sign doesn't change below the pointer.
+    if sign_of(state).is_some() {
+        return byo_write!(em, @view {format!("{id}-root")} class={class});
+    }
     let label_class = button_label_class(state);
     byo_write!(em,
         @view {format!("{id}-root")} class={class}
@@ -363,8 +466,14 @@ fn scrollbar_thumb_geometry(state: &ControlState) -> (f64, f64) {
 
 /// Given to a scroll-view if the theme wants scroll bars that are always there, next to what they scroll
 pub const ALWAYS: &str = "always";
-/// Given to scroll-views and scroll bars if the theme wants a button at each end of them
+/// Given to scroll-views and scroll bars if the theme wants buttons at the ends of them: `ends`, or `together` for
+/// both after the track
 pub const ARROWS: &str = "arrows";
+pub const TOGETHER: &str = "together";
+/// Given to a scroll bar that ends before the corner where it would meet another one
+const CORNER: &str = "corner";
+/// How much of what one sees a press on the track goes on by
+const PAGE: f64 = 0.9;
 
 /// Resolve the scrollbar style: "modern", "classic", or "auto" (what the theme says, which is
 /// "modern" without one).
@@ -382,6 +491,32 @@ fn bar_style(props: &HashMap<String, String>, name: &str) -> &'static str {
     }
 }
 
+/// Whether all of the content can be seen
+fn has_nothing_to_scroll(state: &ControlState) -> bool {
+    match &state.kind_state {
+        KindState::Scrollbar {
+            content_size,
+            viewport_size,
+            ..
+        } => content_size <= viewport_size,
+        _ => true,
+    }
+}
+
+/// How far to scroll for a press on the track: a page towards it, or nothing if the thumb is there.
+pub fn page_step(state: &ControlState, pressed_at: f64) -> f64 {
+    let KindState::Scrollbar { viewport_size, .. } = &state.kind_state else {
+        return 0.0;
+    };
+    let (start, size) = scrollbar_thumb_geometry(state);
+    let page = viewport_size * PAGE;
+    match pressed_at * 100.0 {
+        at if at < start => -page,
+        at if at > start + size => page,
+        _ => 0.0,
+    }
+}
+
 /// What the thumb is, whose look the theme decides. That it is hidden is a color, too, so that it
 /// can fade.
 fn scrollbar_thumb_skins(state: &ControlState, style: &str) -> &'static str {
@@ -391,8 +526,6 @@ fn scrollbar_thumb_skins(state: &ControlState, style: &str) -> &'static str {
         thumb_hover,
         track_hover,
         fade_visible,
-        content_size,
-        viewport_size,
         ..
     } = &state.kind_state
     else {
@@ -400,7 +533,7 @@ fn scrollbar_thumb_skins(state: &ControlState, style: &str) -> &'static str {
     };
     let is_classic = style == "classic";
     // There is nothing to scroll, or it has faded.
-    if content_size <= viewport_size || !(is_classic || *fade_visible) {
+    if has_nothing_to_scroll(state) || !(is_classic || *fade_visible) {
         return hidden;
     }
     if *thumb_pressed {
@@ -447,6 +580,12 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
     let track_transition = scrollbar_track_transition(style, is_vertical);
     let classes = scrollbar_classes(state, style);
     let has_arrows = has_arrows(state);
+    let is_classic = style == "classic";
+    // A press on the track goes on until it is released.
+    let track_events = match is_classic {
+        true => "pointerdown,pointerup,pointerenter,pointerleave",
+        false => "pointerdown,pointerenter,pointerleave",
+    };
 
     let root = [Prop::val("class", classes.root)];
     em.upsert_with("view", &format!("{id}-root"), &root, |em| {
@@ -455,7 +594,7 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
         }
         byo_write!(em,
             +view {format!("{id}-track")} class={classes.track}
-                events="pointerdown,pointerenter,pointerleave"
+                events={track_events}
                 pointer-events={pe}
                 if !track_transition.is_empty() { transition={track_transition} }
             {
@@ -469,6 +608,11 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
                         left={format!("{offset_pct:.2}%")}
                         width={format!("{thumb_pct:.2}%")}
                     }
+                {
+                    if is_classic {
+                        +view {format!("{id}-grip")} class={scrollbar_grip_class(state)}
+                    }
+                }
             }
         )?;
         if has_arrows {
@@ -492,9 +636,12 @@ struct BarClasses {
 fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
     let is_vertical = state.is_vertical();
     let is_classic = style == "classic";
-    let (place, thumb_size) = match is_vertical {
-        true => ("absolute right-0 top-0 bottom-0", "w-full"),
-        false => ("absolute bottom-0 left-0 right-0", "h-full"),
+    let has_corner = is_classic && state.props.contains_key(CORNER);
+    let (place, thumb_size) = match (is_vertical, has_corner) {
+        (true, false) => ("absolute right-0 top-0 bottom-0", "w-full"),
+        (true, true) => ("absolute right-0 top-0 bottom-4", "w-full"),
+        (false, false) => ("absolute bottom-0 left-0 right-0", "h-full"),
+        (false, true) => ("absolute bottom-0 left-0 right-4", "h-full"),
     };
     let (thin, full) = match is_vertical {
         true => ("w-2", "w-4"),
@@ -505,22 +652,42 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
         (true, true) => " flex-col",
         (true, false) => " flex-row",
     };
+    let empty = match has_nothing_to_scroll(state) {
+        true => " skin-scroll-track-empty",
+        false => "",
+    };
     let track = match (is_classic, has_arrows(state)) {
-        (true, true) => "relative flex-1 min-w-0 min-h-0 skin-scroll-track".to_owned(),
-        (true, false) => "w-full h-full skin-scroll-track".to_owned(),
+        (true, true) => format!("relative flex-1 min-w-0 min-h-0 skin-scroll-track{empty}"),
+        (true, false) => format!("w-full h-full skin-scroll-track{empty}"),
         (false, _) if state.is_scrollbar_active() => format!("{place} {full} skin-scroll-track"),
         (false, _) => format!("{place} {thin} skin-scroll-track-idle"),
     };
     let duration = if is_classic { 100 } else { 300 };
     let skins = scrollbar_thumb_skins(state, style);
+    // The lines in it are in the middle.
+    let inside = match is_classic {
+        true => " flex items-center justify-center",
+        false => "",
+    };
     BarClasses {
         root: format!("{place} {full}{row} pointer-events-none"),
         track,
-        thumb: format!("absolute {thumb_size} transition-colors duration-{duration} {skins}"),
+        thumb: format!(
+            "absolute {thumb_size}{inside} transition-colors duration-{duration} {skins}"
+        ),
     }
 }
 
-/// Whether there is a button at each end
+/// The lines in the middle of the thumb, which only some themes have
+fn scrollbar_grip_class(state: &ControlState) -> &'static str {
+    match (has_nothing_to_scroll(state), state.is_vertical()) {
+        (true, _) => "hidden",
+        (_, true) => "shrink-0 pointer-events-none skin-scroll-grip",
+        _ => "shrink-0 pointer-events-none skin-scroll-grip skin-scroll-grip-horizontal",
+    }
+}
+
+/// Whether there are buttons at the ends
 pub fn has_arrows(state: &ControlState) -> bool {
     state.props.contains_key(ARROWS) && state.scrollbar_style() == "classic"
 }
@@ -529,11 +696,36 @@ fn scrollbar_arrow_class(state: &ControlState, name: &str) -> String {
     let KindState::Scrollbar { arrow, .. } = &state.kind_state else {
         return String::new();
     };
-    let pressed = match *arrow == Some(name == "more") {
-        true => " skin-scroll-button-pressed",
+    let is_pressed = *arrow == Some(name == "more");
+    let look = match (has_nothing_to_scroll(state), is_pressed) {
+        (true, _) => " skin-scroll-button-disabled",
+        (_, true) => " skin-scroll-button-pressed",
+        _ => "",
+    };
+    let is_together = state.props.get(ARROWS).is_some_and(|v| v == TOGETHER);
+    let order = match (is_together, name) {
+        (true, "less") => " order-1",
+        (true, _) => " order-2",
+        _ => "",
+    };
+    format!("w-4 h-4 shrink-0 flex items-center justify-center{order} skin-scroll-button{look}")
+}
+
+fn scrollbar_sign_class(state: &ControlState, name: &str) -> String {
+    // The corner of a box that is turned, as in a `select`. A theme can have something else for each direction.
+    let (turn, direction) = match (state.is_vertical(), name) {
+        (true, "less") => ("-rotate-135 translate-y-px", "up"),
+        (true, _) => ("rotate-45 -translate-y-px", "down"),
+        (false, "less") => ("rotate-135 translate-x-px", "left"),
+        (false, _) => ("-rotate-45 -translate-x-px", "right"),
+    };
+    let disabled = match has_nothing_to_scroll(state) {
+        true => " skin-scroll-sign-disabled",
         false => "",
     };
-    format!("w-4 h-4 shrink-0 flex items-center justify-center skin-scroll-button{pressed}")
+    format!(
+        "shrink-0 pointer-events-none {turn} skin-scroll-sign skin-scroll-sign-{direction}{disabled}"
+    )
 }
 
 fn scrollbar_arrow<W: io::Write>(
@@ -543,20 +735,12 @@ fn scrollbar_arrow<W: io::Write>(
 ) -> io::Result<()> {
     let id = format!("{}-{name}", state.id_prefix);
     let class = scrollbar_arrow_class(state, name);
-    // The corner of a box that is turned, as in a `select`
-    let sign = match (state.is_vertical(), name) {
-        (true, "less") => "-rotate-135 translate-y-px",
-        (true, _) => "rotate-45 -translate-y-px",
-        (false, "less") => "rotate-135 translate-x-px",
-        (false, _) => "-rotate-45 -translate-x-px",
-    };
     byo_write!(em,
         +view {id.as_str()} class={class}
             events="pointerdown,pointerup"
             pointer-events=auto
         {
-            +view {format!("{id}-sign")}
-                class={format!("shrink-0 pointer-events-none {sign} skin-scroll-sign")}
+            +view {format!("{id}-sign")} class={scrollbar_sign_class(state, name)}
         }
     )
 }
@@ -582,8 +766,14 @@ pub fn patch_scrollbar_state<W: io::Write>(
     if has_arrows(state) {
         for name in ["less", "more"] {
             let class = scrollbar_arrow_class(state, name);
-            byo_write!(em, @view {format!("{id}-{name}")} class={class})?;
+            byo_write!(em,
+                @view {format!("{id}-{name}")} class={class}
+                @view {format!("{id}-{name}-sign")} class={scrollbar_sign_class(state, name)}
+            )?;
         }
+    }
+    if style == "classic" {
+        byo_write!(em, @view {format!("{id}-grip")} class={scrollbar_grip_class(state)})?;
     }
     byo_write!(em,
         @view {format!("{id}-root")} class={classes.root}
@@ -603,6 +793,37 @@ pub fn patch_scrollbar_state<W: io::Write>(
 // ---------------------------------------------------------------------------
 // Scroll-view
 // ---------------------------------------------------------------------------
+
+/// The classes that are about how what is in a view is placed
+const PLACING: [&str; 6] = [
+    "flex",
+    "flex-row",
+    "flex-col",
+    "flex-wrap",
+    "flex-row-reverse",
+    "flex-col-reverse",
+];
+const PLACING_STARTS: [&str; 11] = [
+    "p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-", "gap-", "items-", "justify-", "content-",
+];
+
+/// The classes of a scroll-view, for what is around it, and for what is scrolled in it. So it can have the
+/// same as any view with `overflow-y-scroll`, which itself isn't needed.
+fn split_classes(classes: &str) -> (String, String) {
+    let plain = |class: &str| class.rsplit(':').next().unwrap_or(class).to_owned();
+    let all = classes.split_whitespace();
+    // `hidden sm:flex` is about whether it is there at all.
+    let is_sometimes_hidden = all.clone().any(|c| plain(c) == "hidden");
+    let all = all.filter(|c| !plain(c).starts_with("overflow-"));
+    let (inside, around): (Vec<&str>, Vec<&str>) = all.partition(|full| {
+        let class = plain(full);
+        if class == "flex" && is_sometimes_hidden && full.contains(':') {
+            return false;
+        }
+        PLACING.contains(&class.as_str()) || PLACING_STARTS.iter().any(|s| class.starts_with(s))
+    });
+    (around.join(" "), inside.join(" "))
+}
 
 /// Emit the expansion for a scroll-view.
 pub fn expand_scroll_view<W: io::Write>(
@@ -629,9 +850,10 @@ pub fn expand_scroll_view<W: io::Write>(
     let height = state.props.get("height").map(|s| s.as_str()).unwrap_or("");
     let extra_class = state.props.get("class").map(|s| s.as_str()).unwrap_or("");
 
-    // Root uses flex-col so the viewport can fill remaining space via flex-1.
+    // Root uses flex-col so the viewport can fill it, or make it as high as the content is.
     // relative is needed for absolutely-positioned scrollbar overlays.
-    let root_class = format!("relative flex flex-col overflow-clip {extra_class}");
+    let (around, _) = split_classes(extra_class);
+    let root_class = format!("relative flex flex-col overflow-clip {around}");
 
     // Determine which axes scroll
     let scroll_y = direction == "vertical" || direction == "both";
@@ -645,7 +867,8 @@ pub fn expand_scroll_view<W: io::Write>(
     let show_x = show_scrollbar && scroll_x;
 
     let viewport_class = scroll_viewport_class(state);
-    let has_arrows = state.props.contains_key(ARROWS);
+    let arrows = state.props.get(ARROWS);
+    let corner = scroll_corner_class(state);
 
     // Passthrough controlled / default scroll props from scroll-view to viewport
     let scroll_x_prop = state.props.get("scroll-x");
@@ -678,31 +901,48 @@ pub fn expand_scroll_view<W: io::Write>(
                     direction=vertical
                     style={scrollbar_style}
                     scroll-position={sv_scroll_y.to_string()}
-                    if has_arrows { arrows }
+                    if let Some(place) = arrows { arrows={place.as_str()} }
+                    if show_x && corner.is_some() { corner }
             }
             if show_x {
                 +scrollbar {format!("{id}-scrollbar-x")}
                     direction=horizontal
                     style={scrollbar_style}
                     scroll-position={sv_scroll_x.to_string()}
-                    if has_arrows { arrows }
+                    if let Some(place) = arrows { arrows={place.as_str()} }
+                    if show_y && corner.is_some() { corner }
+            }
+            if show_x && show_y {
+                +view {format!("{id}-corner")} class={corner.unwrap_or("hidden")}
             }
         }
     )
 }
 
-/// The viewport uses flex-1 min-h-0 to fill the root's remaining space. min-h-0 prevents the
-/// default min-height:auto from expanding it to fit its content, which is essential for overflow
-/// clipping to work. Classic scrollbars shrink it via margin so they don't overlap content.
-pub fn scroll_viewport_class(state: &ControlState) -> &'static str {
+/// What is between two scroll bars that the theme wants to be always there
+fn scroll_corner_class(state: &ControlState) -> Option<&'static str> {
+    let is_wanted = state.props.contains_key(ALWAYS)
+        && bar_style(&state.props, "scrollbar") == "classic"
+        && state.scroll_axes() == (true, true);
+    is_wanted.then_some("absolute right-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner")
+}
+
+/// The viewport is as high as its content (flex-auto), and grows or shrinks to the size of the root if that
+/// has one. min-h-0 prevents the default min-height:auto from expanding it to fit its content, which is
+/// essential for overflow clipping to work. Classic scrollbars shrink it via margin so they don't
+/// overlap content.
+pub fn scroll_viewport_class(state: &ControlState) -> String {
+    let classes = state.props.get("class").map_or("", String::as_str);
+    let (_, inside) = split_classes(classes);
     let is_classic = bar_style(&state.props, "scrollbar") == "classic";
     let (scroll_y, scroll_x) = state.scroll_axes();
-    match (is_classic && scroll_y, is_classic && scroll_x) {
-        (true, true) => "flex-1 min-h-0 min-w-0 mr-4 mb-4",
-        (true, false) => "flex-1 min-h-0 min-w-0 mr-4",
-        (false, true) => "flex-1 min-h-0 min-w-0 mb-4",
-        (false, false) => "flex-1 min-h-0 min-w-0",
-    }
+    let space = match (is_classic && scroll_y, is_classic && scroll_x) {
+        (true, true) => "mr-4 mb-4",
+        (true, false) => "mr-4",
+        (false, true) => "mb-4",
+        (false, false) => "",
+    };
+    format!("flex-auto min-h-0 min-w-0 {space} {inside}")
 }
 
 /// Emit a patch for scroll-view visual state, after the theme has changed what scroll bars are.
@@ -718,12 +958,20 @@ pub fn patch_scroll_view_state<W: io::Write>(
     if style == "none" {
         return Ok(());
     }
-    let arrows = match state.props.contains_key(ARROWS) {
-        true => Prop::flag(ARROWS),
-        false => Prop::remove(ARROWS),
+    let arrows = match state.props.get(ARROWS) {
+        Some(place) => Prop::val(ARROWS, place.clone()),
+        None => Prop::remove(ARROWS),
     };
-    let props = [Prop::val("style", style), arrows];
+    let mut props = vec![Prop::val("style", style), arrows];
     let (y, x) = state.scroll_axes();
+    if y && x {
+        let corner = scroll_corner_class(state);
+        props.push(match corner {
+            Some(_) => Prop::flag(CORNER),
+            None => Prop::remove(CORNER),
+        });
+        byo_write!(em, @view {format!("{id}-corner")} class={corner.unwrap_or("hidden")})?;
+    }
     for (_, axis) in [(y, "y"), (x, "x")]
         .iter()
         .filter(|(is_there, _)| *is_there)
@@ -858,6 +1106,62 @@ mod tests {
         assert!(out.contains("width=75.0%"));
     }
 
+    #[test]
+    fn slider_has_a_tick_for_each_step() {
+        let ticks = |props: &[(&str, &str)]| {
+            slider_ticks(&ControlState::new(
+                ControlKind::Slider,
+                "app:s",
+                &make_props(props),
+            ))
+        };
+        assert_eq!(ticks(&[("max", "4")]), 5);
+        assert_eq!(ticks(&[]), 0, "101 are too many");
+        assert_eq!(ticks(&[("ticks", "11")]), 11);
+        assert_eq!(ticks(&[("max", "4"), ("ticks", "0")]), 0);
+        assert_eq!(ticks(&[("max", "1"), ("step", "0")]), 0);
+        assert_eq!(ticks(&[("ticks", "1e30")]), 0);
+    }
+
+    #[test]
+    fn classic_bars_have_their_parts_where_the_theme_wants() {
+        let props = make_props(&[
+            ("style", "classic"),
+            ("arrows", "together"),
+            ("corner", ""),
+            ("content-size", "1000"),
+            ("viewport-size", "500"),
+        ]);
+        let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
+        let out = expand_to_string(|em| expand_scrollbar(em, &state));
+        for part in [
+            "top-0 bottom-4",
+            "order-1 skin-scroll-button\"",
+            "order-2 skin-scroll-button\"",
+            "skin-scroll-sign-up\"",
+            "skin-scroll-grip\"",
+        ] {
+            assert!(out.contains(part), "{part}: {out}");
+        }
+        // The thumb is in the first half.
+        assert_eq!(page_step(&state, 0.9), 450.0);
+        assert_eq!(page_step(&state, 0.2), 0.0);
+        let mut props = props;
+        props.insert("viewport-size".to_owned(), "2000".to_owned());
+        props.insert("arrows".to_owned(), "ends".to_owned());
+        let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
+        let out = expand_to_string(|em| expand_scrollbar(em, &state));
+        for part in [
+            "skin-scroll-track-empty",
+            "skin-scroll-button-disabled",
+            "skin-scroll-sign-disabled",
+            "sb-grip class=hidden",
+        ] {
+            assert!(out.contains(part), "{part}: {out}");
+        }
+        assert!(!out.contains("order-"), "{out}");
+    }
+
     // ── Scrollbar ──────────────────────────────────────────────────
 
     #[test]
@@ -978,6 +1282,35 @@ mod tests {
         let out = expand_to_string(|em| expand_scroll_view(em, &state));
         assert!(out.contains("+view app_-nosb-viewport"));
         assert!(!out.contains("+scrollbar"));
+    }
+
+    #[test]
+    fn scroll_view_like_any_view() {
+        let class =
+            "w-full max-h-72 md:flex-row flex-col gap-2 pb-safe-or-6 bg-field overflow-y-scroll";
+        let (around, inside) = split_classes(class);
+        assert_eq!(around, "w-full max-h-72 bg-field");
+        assert_eq!(inside, "md:flex-row flex-col gap-2 pb-safe-or-6");
+        // Whether it is there at all is about all of it.
+        for (class, outside, content) in [
+            ("hidden sm:flex flex-col", "hidden sm:flex", "flex-col"),
+            ("flex max-sm:hidden gap-2", "max-sm:hidden", "flex gap-2"),
+            ("hidden @md:block p-2", "hidden @md:block", "p-2"),
+            ("sm:flex sm:flex-col", "", "sm:flex sm:flex-col"),
+        ] {
+            let expected = (outside.to_owned(), content.to_owned());
+            assert_eq!(split_classes(class), expected, "{class}");
+        }
+        // How the view itself is in something else isn't about what is in it.
+        assert_eq!(split_classes("flex-1 min-h-0").0, "flex-1 min-h-0");
+        let props = make_props(&[("class", class)]);
+        let state = ControlState::new(ControlKind::ScrollView, "app:any", &props);
+        let out = expand_to_string(|em| expand_scroll_view(em, &state));
+        assert!(
+            out.contains("overflow-clip w-full max-h-72 bg-field\""),
+            "{out}"
+        );
+        assert!(out.contains("flex-col gap-2 pb-safe-or-6\""), "{out}");
     }
 
     #[test]

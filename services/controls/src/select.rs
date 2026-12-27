@@ -17,6 +17,8 @@ struct Select {
     value: String,
     hover: bool,
     is_open: bool,
+    /// It has the focus, and someone uses the keyboard.
+    shows_focus: bool,
 }
 
 #[derive(Default)]
@@ -58,6 +60,10 @@ impl Select {
     fn root_props(&self) -> Vec<Prop> {
         let get = |name| self.props.get(name).map_or("", String::as_str);
         let is_active = self.is_open || self.hover;
+        let focus = match self.shows_focus && !self.is_disabled() {
+            true => "skin-select-focus",
+            false => "",
+        };
         if get("variant") == "bubble" {
             let is_solid = self.props.get(SOLID).is_some_and(|v| v != "false");
             let skins = match (self.is_disabled(), is_active) {
@@ -66,7 +72,7 @@ impl Select {
             };
             return self.with_class(format!(
                 "flex-row items-center gap-group h-8 pl-3.5 pr-3 shrink-0 \
-                 transition-colors duration-150 {skins} {}",
+                 transition-colors duration-150 {skins} {focus} {}",
                 get("class")
             ));
         }
@@ -77,19 +83,20 @@ impl Select {
         };
         let height = control_height(get("size"));
         let class = format!(
-            "flex-row items-center gap-group {height} pl-field pr-[5px] skin-select {state} {}",
+            "flex-row items-center gap-group {height} pl-field pr-[5px] skin-select {state} \
+             {focus} {}",
             get("class")
         );
         self.with_class(class)
     }
 
     fn with_class(&self, class: String) -> Vec<Prop> {
-        let events = "pointerdown, pointerenter, pointerleave, keydown";
+        let events = "pointerdown, pointerenter, pointerleave, keydown, focus, blur";
         let mut props = vec![Prop::val("class", class), Prop::val("events", events)];
         if !self.is_disabled() {
             props.extend([Prop::flag("focusable"), Prop::val("cursor", "pointer")]);
         }
-        for name in ["width", "autofocus"] {
+        for name in ["width", "autofocus", "aria-label"] {
             if let Some(value) = self.props.get(name) {
                 props.push(Prop::val(name, value.clone()));
             }
@@ -152,11 +159,18 @@ impl Select {
                 ];
                 em.upsert("text", &self.part("label"), &props)
             })?;
-            let class = "w-4 h-4 shrink-0 flex items-center justify-center skin-select-button";
+            let class = "w-4 h-4 shrink-0 flex flex-col items-center justify-center \
+                         skin-select-button";
             let class = [Prop::val("class", class)];
             em.upsert_with("view", &self.part("arrow"), &class, |em| {
+                // Only some themes have one that points up, too.
+                let class = [Prop::val("class", "skin-select-sign-up")];
+                em.upsert("view", &self.part("chevron-up"), &class)?;
                 // Two edges of a box that is turned
-                let class = "skin-select-sign";
+                let class = match self.is_disabled() {
+                    true => "skin-select-sign skin-select-sign-disabled",
+                    false => "skin-select-sign",
+                };
                 em.upsert("view", &self.part("chevron"), &[Prop::val("class", class)])
             })
         })
@@ -186,6 +200,7 @@ impl Selects {
                 value,
                 hover: false,
                 is_open: false,
+                shows_focus: false,
             }
         });
         select.props = props;
@@ -230,6 +245,9 @@ impl Selects {
         }
         let seat = get("seat").map(|s| Prop::val("seat", s.to_owned()));
         match (kind, part.as_str()) {
+            // It opens with a press, too, which shouldn't leave a ring.
+            ("focus", "root") => select.shows_focus = !select.hover,
+            ("blur", "root") => select.shows_focus = false,
             ("pointerenter", _) => select.hover = true,
             ("pointerleave", _) => select.hover = false,
             ("pointerdown", "root") if get("button").unwrap_or("0") != "0" => return Ok(false),

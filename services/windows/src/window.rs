@@ -14,10 +14,8 @@ use crate::tiles::Tile;
 use crate::views::{Shift, Speed};
 use crate::{flag, number, prop};
 
-/// Height of the title bar.
+/// Height of the title bar, if a theme doesn't say anything else
 pub const BAR: f64 = 36.0;
-/// How thick the frame is that some themes have. It is around the window, and takes nothing from it.
-const FRAME: f64 = 4.0;
 /// How far from the edge a window can be grabbed to resize it.
 const GRIP: f64 = 6.0;
 /// No window gets smaller than this by dragging.
@@ -693,9 +691,11 @@ impl Window {
                 (_, true) => "skin-window-frame skin-window-frame-active",
                 (_, false) => "skin-window-frame",
             };
+            // It is around the window, and takes nothing from it.
+            let (width, top) = self.look.frame();
             let class = format!(
-                "absolute left-[-{FRAME}px] top-[-{FRAME}px] right-[-{FRAME}px] bottom-[-{FRAME}px] \
-                 pointer-events-none {look}"
+                "absolute left-[-{width}px] top-[-{top}px] right-[-{width}px] bottom-[-{width}px] \
+                 pointer-events-none {look} border-[{width}px] border-t-[{top}px]"
             );
             return [Prop::val("class", class), Prop::val("outline", "none")];
         }
@@ -788,7 +788,7 @@ impl Window {
         };
         // Where a smaller content ends already, one would see through the window.
         let cut = match self.is_cut() {
-            true => "overflow-clip bg-surface",
+            true => "overflow-clip skin-window-content",
             false => "",
         };
         let class = format!("absolute left-0 right-0 bottom-0 flex-col {corners} {cut}");
@@ -850,10 +850,24 @@ impl Window {
     /// What the content has to know if something is on top of it. What it doesn't do with clicks
     /// next to our buttons moves the window.
     fn content_props(&self) -> Vec<Prop> {
+        let place = match self.decorations {
+            // A sheet gets wider on both sides.
+            Decorations::Sheet => "self-center",
+            _ => "left-0",
+        };
+        // Below a title bar, it isn't round at the top. What is in it asks the closest view that is round.
+        let has_bar = self.decorations == Decorations::Overlay && self.bar() > 0.0;
+        let corners = match has_bar && !self.has_mask() {
+            true if !self.corners().is_empty() => "rounded-b-window",
+            _ => "",
+        };
+        let class = format!("absolute {place} @window {corners}");
+        let class = class.trim_end();
+        let mut props = vec![Prop::val("class", class)];
         if self.decorations != Decorations::Overlay {
-            return Vec::new();
+            return props;
         }
-        let mut props = vec![Prop::val("events", "pointerdown,click,dblclick")];
+        props.push(Prop::val("events", "pointerdown,click,dblclick"));
         props.extend(self.covered().props());
         props
     }
@@ -903,14 +917,7 @@ impl Window {
         }
         root.extend(self.edges());
         root.push(self.matte());
-        // A sheet gets wider on both sides.
-        let place = if self.is_sheet() {
-            "self-center"
-        } else {
-            "left-0"
-        };
         let mut content = vec![
-            Prop::val("class", format!("absolute {place} @window")),
             length("top", if self.has_mask() { 0.0 } else { bar }),
             length("width", self.size.w),
             length("height", self.size.h),
@@ -951,16 +958,22 @@ impl Window {
             return Vec::new();
         }
         let (w, h) = (self.size.w, self.size.h + self.bar());
+        let outside = match self.has_frame() {
+            true => self.look.frame().0.max(GRIP),
+            false => GRIP,
+        };
         let grips = GRIPS.into_iter().map(|(name, cursor)| {
             let edges = Edges::parse(name);
-            // Most of it is outside, where it doesn't cover any content.
-            let along = |before: bool, after: bool, size: f64| match (before, after) {
-                (true, _) => (-GRIP, GRIP * 1.5),
-                (_, true) => (size - GRIP / 2.0, GRIP * 1.5),
+            // Most of it is outside, where it doesn't cover any content. With a frame, that is enough at
+            // the top, as the buttons there are small.
+            let along = |before: bool, after: bool, size: f64, start: f64| match (before, after) {
+                (true, _) => (-outside, outside + start),
+                (_, true) => (size - GRIP / 2.0, outside + GRIP / 2.0),
                 _ => (GRIP, (size - GRIP * 2.0).max(0.0)),
             };
-            let (x, width) = along(edges.left, edges.right, w);
-            let (y, height) = along(edges.top, edges.bottom, h);
+            let top = if self.has_frame() { 0.0 } else { GRIP / 2.0 };
+            let (x, width) = along(edges.left, edges.right, w, GRIP / 2.0);
+            let (y, height) = along(edges.top, edges.bottom, h, top);
             let props = [
                 Prop::val("class", "absolute"),
                 length("left", x),

@@ -150,6 +150,11 @@ them, everything is as described above:
 | `window-buttons=left`, `right` or `split` | Where the buttons are. With `split`, the one that closes the window is on the left, and the others on the right. It counts instead of the setting `buttons` |
 | `window-title=center` or `left` | With `left`, the icon of the app is before the title |
 | `window-signs=dots`, `squares` or `boxes` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. Both always show what they do |
+| `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
+| `window-button-width`, `window-button-height` | Of squares and boxes, from 11 to 24, and lower than the title bar. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
+| `window-frame-width`, `window-frame-top` | How wide the frame around windows is, and how high above the title bar, from 2 to 8 |
+
+Sizes that are too small or too large get the closest one that works.
 
 With `squares` or `boxes`, title bars are 26 pixels high instead of 36, corners aren't round, and there is a frame 4 pixels wide around
 windows, instead of a shadow and lines (`skin-window-frame`). It takes nothing from the size of the window, and isn't there if
@@ -158,6 +163,12 @@ the window fills something.
 All of this can change while windows are open. Their content stays where it is, and the title bar is added above it. If there is no space
 for that at the top of the screen, the content moves down, and only gets smaller if it is too large for the screen then. Those that fill
 the screen or a part of it get another size with `!configure`. Windows with `decorations=none` or in the full screen don't get a title bar.
+
+A theme can hide the buttons of windows that aren't active, with `window-button-inactive` and `window-sign-inactive`. These don't count
+while someone points at any of the buttons, and a finger that touches hidden boxes only shows them first.
+
+`byo-settings write appearance titlebars always` works without a theme, too. These title bars look like those of windows without
+`decorations`, with dots. The corners of the content are only round at the bottom then, which `rounded-concentric` does by itself.
 
 The setting `buttons` still counts if a theme says nothing about buttons and signs.
 

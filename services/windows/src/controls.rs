@@ -12,7 +12,7 @@ use byo::protocol::Prop;
 
 use byo_kit::objects::{Object, text};
 
-use crate::signs::Signs;
+use crate::signs::{Reach, Signs};
 use crate::window::{BAR, Decorations, Mode, Window};
 
 /// One of the buttons in the tray
@@ -25,6 +25,10 @@ const DOTS: f64 = 15.0;
 const HANDLE: f64 = 20.0;
 /// Windows that are narrower don't have it.
 const HANDLE_FITS: f64 = 260.0;
+/// How far the buttons in a title bar are from the side at most
+const MOST_ASIDE: f64 = 8.0;
+/// How far around a small button one can hit it, if there is space
+const REACH: f64 = 6.0;
 
 /// The color of a shape: that of our logo in the dark, and a deeper one that one can see on a
 /// light tray
@@ -145,13 +149,72 @@ pub struct Look {
     pub title_left: bool,
     /// Also windows with our buttons on top of their content have a title bar instead.
     pub has_titlebars: bool,
+    pub sizes: Sizes,
     /// There is a bar at the bottom.
     pub has_handle: bool,
     pub dock: Side,
 }
 
-/// The height of a title bar with buttons that aren't dots
-const LOW_BAR: f64 = 26.0;
+/// How large what there is around the content is, in whole pixels
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Sizes {
+    bar: u16,
+    /// Width and height of a button that isn't a dot
+    button: (u16, u16),
+    /// The frame around windows with such buttons, and how much of it is above the title bar
+    frame: u16,
+    frame_top: u16,
+}
+
+impl Default for Sizes {
+    fn default() -> Self {
+        Self::usual(Signs::Dots)
+    }
+}
+
+impl Sizes {
+    fn usual(signs: Signs) -> Self {
+        let (bar, button) = match signs {
+            Signs::Dots => (BAR as u16, (CELL as u16, 24)),
+            Signs::Squares => (26, (20, 18)),
+            Signs::Boxes => (26, (16, 16)),
+        };
+        Self {
+            bar,
+            button,
+            frame: 4,
+            frame_top: 4,
+        }
+    }
+
+    /// `number` has what a theme or someone wants. That can be anything, so it only counts as far as one
+    /// can still use the window.
+    fn read(signs: Signs, number: impl Fn(&'static str) -> Option<f64>) -> Self {
+        let usual = Self::usual(signs);
+        let size = |name, usual, least: f64, most: f64| {
+            number(name).map_or(usual, |n| n.clamp(least, most).round() as u16)
+        };
+        // The title has to fit, also with larger text, and so does the tray.
+        let scale = number("text-scale").unwrap_or(1.0).clamp(1.0, 3.0);
+        let tray: f64 = if signs == Signs::Dots { 28.0 } else { 0.0 };
+        let bar = size(
+            "titlebar-height",
+            usual.bar,
+            tray.max((16.0 * scale).ceil()),
+            48.0,
+        );
+        let width = size("window-button-width", usual.button.0, 11.0, 24.0);
+        let height = size("window-button-height", usual.button.1, 11.0, 24.0);
+        // There are two lines in it.
+        let frame = size("window-frame-width", usual.frame, 2.0, 8.0);
+        Self {
+            bar,
+            button: (width, height.min(bar - 2)),
+            frame,
+            frame_top: size("window-frame-top", frame, 2.0, 8.0),
+        }
+    }
+}
 
 impl Look {
     /// What the `appearance` object says. It doesn't say anything about it without a theme, and then
@@ -172,9 +235,11 @@ impl Look {
             _ if is_right => Buttons::Right,
             _ => Buttons::Left,
         };
+        let number = |name| value(name).parse().ok().filter(|n: &f64| n.is_finite());
         Self {
             buttons,
             signs,
+            sizes: Sizes::read(signs, number),
             title_left: value("window-title") == "left",
             has_titlebars: value("titlebars") == "always",
             ..Self::default()
@@ -183,10 +248,18 @@ impl Look {
 
     /// Height of the title bars
     pub fn bar(&self) -> f64 {
-        match self.signs {
-            Signs::Dots => BAR,
-            _ => LOW_BAR,
-        }
+        self.sizes.bar.into()
+    }
+
+    /// Width and height of one of the buttons
+    pub fn button(&self) -> (f64, f64) {
+        let (width, height) = self.sizes.button;
+        (width.into(), height.into())
+    }
+
+    /// How wide the frame around windows is, and how high the part of it above the title bar
+    pub fn frame(&self) -> (f64, f64) {
+        (self.sizes.frame.into(), self.sizes.frame_top.into())
     }
 
     /// Windows have a frame around them, instead of a shadow and lines.
@@ -198,7 +271,13 @@ impl Look {
     pub fn is_built_like(&self, other: &Self) -> bool {
         let parts = |look: &Self| {
             let is_split = look.buttons == Buttons::Split;
-            (look.signs, look.title_left, look.has_titlebars, is_split)
+            (
+                look.signs,
+                look.title_left,
+                look.has_titlebars,
+                is_split,
+                look.sizes,
+            )
         };
         parts(self) == parts(other)
     }
@@ -231,6 +310,8 @@ pub struct Use {
     pub has_menu: bool,
     /// Someone has clicked where the content does nothing with it.
     pub was_clicked: bool,
+    /// Another window was active when something in this one was pressed.
+    pub was_behind: bool,
 }
 
 /// The names of the buttons in the menu, which are others than those at the top
@@ -337,11 +418,20 @@ impl Window {
             && self.size.w >= HANDLE_FITS
     }
 
-    /// How far the buttons are from the edges
+    /// How far the buttons are from the edge above them
     fn inset(&self) -> f64 {
         let height = self.bar().max(self.strip());
-        let (_, button) = self.look.signs.cell();
+        let (_, button) = self.look.button();
         ((height - button) / 2.0).floor().max(0.0)
+    }
+
+    /// How far they are from the edge at the side
+    fn side_inset(&self) -> f64 {
+        match self.bar() > 0.0 {
+            // Small buttons in a high title bar would leave no space for the title otherwise.
+            true => self.inset().min(MOST_ASIDE),
+            false => self.inset(),
+        }
     }
 
     fn gaps(&self, group: &Group) -> Vec<f64> {
@@ -358,8 +448,8 @@ impl Window {
     fn width_of(&self, group: &Group) -> f64 {
         match self.look.signs {
             Signs::Dots => tray_width(group.buttons.len()),
-            signs => {
-                let (button, _) = signs.cell();
+            _ => {
+                let (button, _) = self.look.button();
                 group.buttons.len() as f64 * button + self.gaps(group).iter().sum::<f64>()
             }
         }
@@ -370,7 +460,7 @@ impl Window {
         let groups = self.groups();
         let width = |is_right: bool| {
             let group = groups.iter().find(|g| g.is_right == is_right);
-            group.map_or(0.0, |g| self.width_of(g) + 2.0 * self.inset())
+            group.map_or(0.0, |g| self.width_of(g) + 2.0 * self.side_inset())
         };
         (width(false), width(true))
     }
@@ -421,8 +511,8 @@ impl Window {
 
     fn draw_group<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {
         let width = self.width_of(group);
-        let inset = self.inset();
-        let (_, height) = self.look.signs.cell();
+        let (inset, aside) = (self.inset(), self.side_inset());
+        let (_, height) = self.look.button();
         let side = if group.is_right { "right" } else { "left" };
         let place = self.place.filter(|_| self.has_place());
         let (x, y) = match place {
@@ -430,32 +520,46 @@ impl Window {
                 (x + (w - width) / 2.0).round(),
                 (y + (h - height) / 2.0).round(),
             ),
-            None => (inset, inset),
+            None => (aside, inset),
         };
         let hidden = match place.is_some() || self.bar().max(self.strip()) > 0.0 {
             true => "",
             false => "hidden",
         };
-        let ends = match self.look.signs {
-            Signs::Dots => "px-px",
-            _ => "",
+        // An app only leaves space for the buttons themselves.
+        let (ends, reach) = match self.look.signs {
+            Signs::Dots => ("px-px", 0.0),
+            _ if place.is_some() => ("", 0.0),
+            _ => ("", inset.min(aside).min(REACH)),
         };
         let props = [
             Prop::val("class", format!("absolute flex-row {ends} {hidden}")),
             Prop::val("events", "pointerenter,pointerleave"),
-            Prop::val("top", y.to_string()),
-            Prop::val(if place.is_some() { "left" } else { side }, x.to_string()),
-            Prop::val("width", width.to_string()),
-            Prop::val("height", height.to_string()),
+            Prop::val("top", (y - reach).to_string()),
+            Prop::val(
+                if place.is_some() { "left" } else { side },
+                (x - reach).to_string(),
+            ),
+            Prop::val("width", (width + 2.0 * reach).to_string()),
+            Prop::val("height", (height + 2.0 * reach).to_string()),
         ];
         let id = format!("{}-{}", self.prefix, group.name);
         em.upsert_with("view", &id, &props, |em| {
             if self.look.signs == Signs::Dots {
                 return self.draw_dots(em, group);
             }
+            // What is between two of them belongs to both.
             let gaps = self.gaps(group);
-            let mut buttons = group.buttons.iter().zip(gaps);
-            buttons.try_for_each(|(button, gap)| self.draw_sign(em, button, gap))
+            for (i, button) in group.buttons.iter().enumerate() {
+                let half = |i: usize| gaps.get(i).map_or(reach, |gap| gap / 2.0);
+                let reach = Reach {
+                    left: if i == 0 { reach } else { half(i) },
+                    right: half(i + 1),
+                    along: reach,
+                };
+                self.draw_sign(em, button, reach)?;
+            }
+            Ok(())
         })
     }
 

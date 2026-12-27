@@ -11,6 +11,7 @@ mod customize;
 mod expand;
 mod forms;
 mod list;
+mod rows;
 mod select;
 mod signs;
 mod state;
@@ -31,12 +32,13 @@ use tracing::{debug, info};
 use crate::alert::Alerts;
 use crate::bars::{Answer, Bars};
 use crate::expand::{
-    expand_button, expand_checkbox, expand_scroll_view, expand_scrollbar, expand_slider,
+    expand_button, expand_checkbox, expand_scroll_view, expand_scrollbar, expand_slider, page_step,
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
     patch_slider_state, resolve_scrollbar_style,
 };
 use crate::forms::Forms;
 use crate::list::Lists;
+use crate::rows::Rows;
 use crate::select::Selects;
 use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
 use crate::tabs::Tabs;
@@ -53,6 +55,8 @@ enum ScrollbarTarget {
 
 /// How far a button at the end of a scrollbar scrolls, in pixels
 const ARROW_STEP: f64 = 40.0;
+/// How far next to a scrollbar the pointer can be while someone drags the thumb. Then all is as it was before.
+const FAR: f64 = 150.0;
 /// How long until such a button does it again while it is held, in milliseconds
 const FIRST_AGAIN: u32 = 400;
 const AGAIN: u32 = 60;
@@ -63,13 +67,14 @@ struct StdinHandler {
     lists: Lists,
     selects: Selects,
     forms: Forms,
+    rows: Rows,
     alerts: Alerts,
     bars: Bars,
     tabs: Tabs,
     /// Whether scroll bars are always there, next to what they scroll
     has_fixed_bars: bool,
-    /// Whether they then have buttons at their ends
-    has_arrows: bool,
+    /// Where they then have buttons, if they have some: `ends` or `together`
+    arrows: Option<String>,
     stdout: Box<dyn Write>,
 }
 
@@ -115,11 +120,12 @@ impl StdinHandler {
             lists: Lists::default(),
             selects: Selects::default(),
             forms: Forms::default(),
+            rows: Rows::default(),
             alerts: Alerts::default(),
             bars: Bars::default(),
             tabs: Tabs::default(),
             has_fixed_bars: false,
-            has_arrows: false,
+            arrows: None,
             stdout: Box::new(stdout),
         }
     }
@@ -192,8 +198,19 @@ impl StdinHandler {
                 )?;
             }
             Command::Upsert { kind, props, .. } if &*kind == "appearance" => {
-                (self.has_fixed_bars, self.has_arrows) = (false, false);
-                self.on_appearance(&props)?;
+                // What isn't there any more is as it is without a theme.
+                let names = [
+                    "scroll-bars",
+                    "scroll-arrows",
+                    "group-look",
+                    "switch-look",
+                    "tab-look",
+                    "stepper-look",
+                ];
+                let is_gone = |name: &&str| !props.iter().any(|p| p.key() == *name);
+                let gone = names.into_iter().filter(is_gone).map(Prop::remove);
+                let all: Vec<Prop> = props.iter().cloned().chain(gone).collect();
+                self.on_appearance(&all)?;
             }
             Command::Patch { kind, props, .. } if &*kind == "appearance" => {
                 self.on_appearance(&props)?;
@@ -203,6 +220,7 @@ impl StdinHandler {
                     && !self.bars.destroy(&mut self.stdout, &mut self.daemon, &id)?
                     && !self.selects.destroy(&mut self.stdout, &id)?
                     && !self.forms.destroy(&mut self.stdout, &id)?
+                    && !self.rows.destroy(&id)
                     && !self.alerts.destroy(&mut self.stdout, &id)?
                 {
                     self.handle_destroy(&id)?;
@@ -226,6 +244,7 @@ impl StdinHandler {
 
         // Extract the `kind` prop to determine control type
         let mut prop_map = props_to_map(props);
+        self.name_after_row(&mut prop_map);
         if prop_map.get("kind").is_some_and(|k| Lists::is_ours(k)) {
             return self
                 .lists
@@ -239,6 +258,11 @@ impl StdinHandler {
         if prop_map.get("kind").is_some_and(|k| Forms::is_ours(k)) {
             return self
                 .forms
+                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
+        if prop_map.get("kind").is_some_and(|k| Rows::is_ours(k)) {
+            return self
+                .rows
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         if prop_map.get("kind").is_some_and(|k| Alerts::is_ours(k)) {
@@ -283,7 +307,7 @@ impl StdinHandler {
             self.bars.join_group(&source_qid, &group.source_qid);
         }
         if control_kind == ControlKind::ScrollView {
-            mark_bars(&mut prop_map, self.has_fixed_bars, self.has_arrows);
+            mark_bars(&mut prop_map, self.has_fixed_bars, self.arrows.as_deref());
         }
         let name = match control_kind {
             ControlKind::Button => "button",
@@ -334,6 +358,39 @@ impl StdinHandler {
             .arrange_around(&mut self.stdout, &mut self.daemon, &source_qid)
     }
 
+    /// What has no label of its own is called like the row that it is in, for screen readers.
+    fn name_after_row(&self, props: &mut HashMap<String, String>) {
+        let has_name = |name: &str| props.get(name).is_some_and(|v| !v.is_empty());
+        if has_name("label") || has_name("aria-label") {
+            return;
+        }
+        let row = props.get("in").and_then(|id| self.rows.label_of(id));
+        if let Some(label) = row.map(str::to_owned) {
+            props.insert("aria-label".to_owned(), label);
+        }
+    }
+
+    /// Someone has clicked on the label of a row. That changes what is in it, if there is only one thing
+    /// that this can mean.
+    fn on_row_label(&mut self, name: &str, seq: u64, row: &str, props: &[Prop]) -> io::Result<()> {
+        let switches = self.forms.switches_in(row);
+        let is_inside = |s: &&ControlState| {
+            s.kind() == ControlKind::Checkbox && s.props.get("in").is_some_and(|id| id == row)
+        };
+        let boxes = self.daemon.controls.values().filter(is_inside);
+        let boxes: Vec<String> = boxes.map(|s| s.source_qid.clone()).collect();
+        let handled = match (&switches[..], &boxes[..]) {
+            ([id], []) => {
+                let owner = (id.clone(), "root".to_owned());
+                self.forms
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?
+            }
+            ([], [id]) => return self.on_click(name, seq, id, props),
+            _ => false,
+        };
+        self.answer(name, seq, handled.into())
+    }
+
     fn handle_event(
         &mut self,
         kind: &EventKind,
@@ -359,6 +416,11 @@ impl StdinHandler {
                 self.tabs
                     .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
             return self.answer(name, seq, answer);
+        }
+
+        // Before the other controls, as the ID of a row can begin like that of what is in it.
+        if let Some(row) = self.rows.row_of(id).map(str::to_owned) {
+            return self.on_row_label(kind.as_str(), seq, &row, props);
         }
 
         // Buttons in the expansion of a control of ours tell us that they are pressed.
@@ -454,7 +516,9 @@ impl StdinHandler {
             }
             // Only the primary button works controls. What the others do is up to
             // whatever the control is in.
-            EventKind::PointerDown | EventKind::PointerUp if !is_primary_button(props) => {
+            EventKind::PointerDown | EventKind::PointerUp
+                if !is_primary_button(props) && !self.is_jump(kind, id, props) =>
+            {
                 let mut em = Emitter::new(&mut self.stdout);
                 em.frame(|em| byo_write!(em, !ack {ack_kind} {seq} handled=false))?;
             }
@@ -495,6 +559,18 @@ impl StdinHandler {
                 if answer.captures { capture="true" }
                 if let Some(action) = answer.action { action={action} })
         })
+    }
+
+    /// Whether someone wants a scroll bar to go where they press it with the button in the middle.
+    fn is_jump(&self, kind: &EventKind, id: &str, props: &[Prop]) -> bool {
+        byo_read_props!(props, button: i64 = "button" | 0);
+        let bar = self.daemon.resolve(id).and_then(|bar| self.daemon.get(bar));
+        *kind == EventKind::PointerDown
+            && button == 1
+            && id.ends_with("-track")
+            && bar.is_some_and(|b| {
+                b.kind() == ControlKind::Scrollbar && b.scrollbar_style() == "classic"
+            })
     }
 
     /// If a scroll-view is that of a list, it shows other items now.
@@ -695,6 +771,7 @@ impl StdinHandler {
                     let KindState::Scrollbar {
                         thumb_pressed,
                         drag_start_pos,
+                        drag_start_cross,
                         drag_start_scroll,
                         drag_track_size,
                         content_size,
@@ -706,6 +783,7 @@ impl StdinHandler {
                     };
                     *thumb_pressed = true;
                     *drag_start_pos = if is_vertical { cy } else { cx };
+                    *drag_start_cross = if is_vertical { cx } else { cy };
                     *drag_start_scroll = scroll_pos;
                     let thumb_pct = if *content_size > 0.0 {
                         (*viewport_size / *content_size).clamp(0.05, 1.0)
@@ -738,8 +816,8 @@ impl StdinHandler {
                     });
                 }
                 ScrollbarTarget::Track => {
-                    // Track click: jump to position
                     byo_read_props!(props,
+                        button: i64 = "button" | 0,
                         y: f64 = "y",
                         x: f64 = "x",
                         height: f64 = "height" | 1.0,
@@ -748,7 +826,19 @@ impl StdinHandler {
                     let is_vertical = state.is_vertical();
                     let pos = if is_vertical { y } else { x };
                     let track_size = if is_vertical { height } else { width };
+                    let is_jump = button == 1 || props.iter().any(|p| p.key() == "mod-shift");
+                    let is_classic = state.scrollbar_style() == "classic";
+                    if is_classic
+                        && !is_jump
+                        && track_size > 0.0
+                        && let KindState::Scrollbar { page_to, .. } = &mut state.kind_state
+                    {
+                        *page_to = Some(pos / track_size);
+                        self.hold(ack_kind, ack_seq)?;
+                        return self.scroll_while_held(source_qid, FIRST_AGAIN);
+                    }
 
+                    // Go where it was pressed.
                     let KindState::Scrollbar {
                         content_size,
                         viewport_size,
@@ -780,9 +870,8 @@ impl StdinHandler {
                     if let KindState::Scrollbar { arrow, .. } = &mut state.kind_state {
                         *arrow = Some(is_more);
                     }
-                    let ack = [Prop::val("handled", "true"), Prop::val("capture", "true")];
-                    Emitter::new(&mut self.stdout).frame(|em| em.ack(ack_kind, ack_seq, &ack))?;
-                    return self.scroll_by_arrow(source_qid, FIRST_AGAIN);
+                    self.hold(ack_kind, ack_seq)?;
+                    return self.scroll_while_held(source_qid, FIRST_AGAIN);
                 }
                 ScrollbarTarget::Other => {}
             }
@@ -829,11 +918,12 @@ impl StdinHandler {
         if let KindState::Scrollbar {
             thumb_pressed,
             arrow,
+            page_to,
             ..
         } = &mut state.kind_state
         {
             *thumb_pressed = false;
-            let was_held = arrow.take().is_some();
+            let was_held = arrow.take().is_some() | page_to.take().is_some();
             let mut em = Emitter::new(&mut self.stdout);
             return em.frame(|em| {
                 byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
@@ -1000,6 +1090,7 @@ impl StdinHandler {
             content_size,
             viewport_size,
             drag_start_pos,
+            drag_start_cross,
             drag_start_scroll,
             drag_track_size,
             ..
@@ -1007,6 +1098,12 @@ impl StdinHandler {
         else {
             unreachable!()
         };
+        // Only where the buttons are at both ends, people know it like that.
+        let across = if is_vertical { client_x } else { client_y };
+        let arrows = state.props.get(expand::ARROWS);
+        let is_far = expand::has_arrows(state)
+            && arrows.is_some_and(|v| v != expand::TOGETHER)
+            && (across - drag_start_cross).abs() > FAR;
         let content_size = *content_size;
         let viewport_size = *viewport_size;
         let drag_start_pos = *drag_start_pos;
@@ -1026,7 +1123,9 @@ impl StdinHandler {
         let thumb_size = track_size * thumb_pct;
         let scrollable_track = track_size - thumb_size;
 
-        let new_scroll = if scrollable_track > 0.0 {
+        let new_scroll = if is_far {
+            drag_start_scroll.clamp(0.0, max_scroll)
+        } else if scrollable_track > 0.0 {
             let scroll_per_pixel = max_scroll / scrollable_track;
             let delta = current_pos - drag_start_pos;
             (drag_start_scroll + delta * scroll_per_pixel)
@@ -1051,21 +1150,37 @@ impl StdinHandler {
         })
     }
 
-    /// Scroll a bit, as a button at the end of a scrollbar is held, and again after `delay`.
-    fn scroll_by_arrow(&mut self, source_qid: &str, delay: u32) -> io::Result<()> {
+    /// Answer a press that we have to know the end of.
+    fn hold(&mut self, ack_kind: &str, ack_seq: u64) -> io::Result<()> {
+        let ack = [Prop::val("handled", "true"), Prop::val("capture", "true")];
+        Emitter::new(&mut self.stdout).frame(|em| em.ack(ack_kind, ack_seq, &ack))
+    }
+
+    /// Scroll a bit while a button at the end of a scrollbar is held, or by a page while its track is, and
+    /// again after `delay`.
+    fn scroll_while_held(&mut self, source_qid: &str, delay: u32) -> io::Result<()> {
         let Some(state) = self.daemon.get(source_qid) else {
             return Ok(());
         };
         let KindState::Scrollbar {
             content_size,
             viewport_size,
-            arrow: Some(is_more),
+            arrow,
+            page_to,
             ..
         } = &state.kind_state
         else {
             return Ok(());
         };
-        let step = if *is_more { ARROW_STEP } else { -ARROW_STEP };
+        let step = match (arrow, page_to) {
+            (Some(true), _) => ARROW_STEP,
+            (Some(false), _) => -ARROW_STEP,
+            (None, Some(at)) => page_step(state, *at),
+            (None, None) => 0.0,
+        };
+        if step == 0.0 {
+            return Ok(());
+        }
         let most = (content_size - viewport_size).max(0.0);
         let now = get_f64(&state.props, "scroll-position", 0.0);
         let position = (now + step).clamp(0.0, most);
@@ -1082,23 +1197,40 @@ impl StdinHandler {
         })
     }
 
-    /// The theme can want scroll bars that are always there, and buttons at their ends.
+    /// The theme can want scroll bars that are always there, buttons at their ends, and other switches
+    /// and groups of settings.
     fn on_appearance(&mut self, props: &[Prop]) -> io::Result<()> {
         for prop in props {
-            let is_set = !matches!(prop, Prop::Remove { .. });
+            let is = |wanted: &str| matches!(prop, Prop::Value { value, .. } if &**value == wanted);
             match prop.key() {
+                "group-look" => self.rows.set_etched(&mut self.stdout, is("etched"))?,
+                "switch-look" => {
+                    self.forms
+                        .set_look(&mut self.stdout, "switch", is("button"))?;
+                }
+                "tab-look" => self
+                    .forms
+                    .set_look(&mut self.stdout, "tabs", is("folder"))?,
+                "stepper-look" => {
+                    self.forms
+                        .set_look(&mut self.stdout, "stepper", is("stacked"))?;
+                }
                 "scroll-bars" => {
                     self.has_fixed_bars =
                         matches!(prop, Prop::Value { value, .. } if &**value == "always");
                 }
                 "scroll-arrows" => {
-                    self.has_arrows =
-                        is_set && !matches!(prop, Prop::Value { value, .. } if &**value == "false");
+                    self.arrows = match prop {
+                        Prop::Remove { .. } => None,
+                        _ if is("false") => None,
+                        _ if is(expand::TOGETHER) => Some(expand::TOGETHER.to_owned()),
+                        _ => Some("ends".to_owned()),
+                    };
                 }
                 _ => {}
             }
         }
-        let (always, arrows) = (self.has_fixed_bars, self.has_arrows);
+        let (always, arrows) = (self.has_fixed_bars, self.arrows.as_deref());
         let views = self.daemon.controls.values_mut();
         let views = views.filter(|s| s.kind() == ControlKind::ScrollView);
         let changed: Vec<&ControlState> = views
@@ -1369,7 +1501,7 @@ impl StdinHandler {
             let bar = self.daemon.resolve(&format!("{prefix}-track"));
             let bar = bar.map(str::to_owned);
             ack_only(&mut self.stdout, "fire", seq)?;
-            return bar.map_or(Ok(()), |bar| self.scroll_by_arrow(&bar, AGAIN));
+            return bar.map_or(Ok(()), |bar| self.scroll_while_held(&bar, AGAIN));
         }
         // Timer IDs follow the convention: {scrollbar_prefix}-fade
         let scrollbar_prefix = match id.strip_suffix("-fade") {
@@ -1627,13 +1759,14 @@ fn emit_visual_patch<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
 
 /// Note in the props of a scroll-view what the theme says about scroll bars. Returns whether that
 /// is new.
-fn mark_bars(props: &mut HashMap<String, String>, always: bool, arrows: bool) -> bool {
+fn mark_bars(props: &mut HashMap<String, String>, always: bool, arrows: Option<&str>) -> bool {
     let mut is_new = false;
-    for (name, is_on) in [(expand::ALWAYS, always), (expand::ARROWS, arrows)] {
-        is_new |= props.contains_key(name) != is_on;
-        match is_on {
-            true => props.insert(name.to_owned(), String::new()),
-            false => props.remove(name),
+    let always = always.then_some("");
+    for (name, value) in [(expand::ALWAYS, always), (expand::ARROWS, arrows)] {
+        is_new |= props.get(name).map(String::as_str) != value;
+        match value {
+            Some(value) => props.insert(name.to_owned(), value.to_owned()),
+            None => props.remove(name),
         };
     }
     is_new
@@ -1792,7 +1925,7 @@ fn main() {
                 #claim list-view, grid-view, list-item, select
                 #claim switch, radio-group, segmented, tabs, stepper, progress-bar, share-bar
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
-                #claim tab-view, tab, alert
+                #claim tab-view, tab, alert, form-group, form-row
                 #observe appearance
                 #handle tab-view?step, tab-view?overview
                 #handle toolbar?customize
@@ -1998,6 +2131,104 @@ mod tests {
     }
 
     #[test]
+    fn presses_on_the_track_go_on_by_pages() {
+        let mut t = Test::new();
+        t.send("+appearance settings:look scroll-bars=always scroll-arrows=ends");
+        t.scroll_view("");
+        let bar = "controls:app_-s-scrollbar-y kind=scrollbar style=classic scroll-position=0";
+        t.send(&format!("?expand 2 {bar} arrows=ends"));
+        t.send("!resize 1 app_-s-viewport width=84 height=100 content-height=1000");
+        let track = "controls_-app_-s-scrollbar-y-track";
+        let again = "controls_-app_-s-scrollbar-y-again";
+        let press =
+            |more: &str| format!("!pointerdown 0 {track} x=5 y=15 width=16 height=100 {more}");
+        let out = t.send(&press("button=0"));
+        has(&out, "capture=true");
+        has(&out, ".scroll-to app_-s-viewport y=90");
+        has(&out, &format!("+timer {again}"));
+        // The thumb is below the pointer now.
+        has_not(&t.send(&format!("!fire 0 {again}")), ".scroll-to");
+        has(
+            &t.send(&format!("!pointerup 0 {track} button=0")),
+            &format!("-timer {again}"),
+        );
+        // These go there at once.
+        for more in ["button=1", "button=0 mod-shift"] {
+            has(&t.send(&press(more)), ".scroll-to app_-s-viewport y=135");
+        }
+        has(&t.send(&press("button=2")), "handled=false");
+        // Far away from it, dragging the thumb doesn't count.
+        let thumb = "controls_-app_-s-scrollbar-y-thumb";
+        t.send(&format!(
+            "!pointerdown 1 {thumb} button=0 client-x=5 client-y=15 width=16 height=10"
+        ));
+        let out = t.send(&format!("!pointermove 0 {thumb} client-x=5 client-y=24"));
+        has(&out, ".scroll-to app_-s-viewport y=225");
+        let out = t.send(&format!("!pointermove 1 {thumb} client-x=300 client-y=24"));
+        has(&out, ".scroll-to app_-s-viewport y=135");
+    }
+
+    #[test]
+    fn two_bars_leave_the_corner_free() {
+        let mut t = Test::new();
+        let view = "?expand 0 app:s kind=scroll-view direction=both";
+        has(&t.send(view), "-corner class=hidden");
+        let out = t.send("+appearance settings:look scroll-bars=always scroll-arrows=together");
+        has(&out, "skin-scroll-corner");
+        has(
+            &out,
+            "@scrollbar app_-s-scrollbar-x style=classic arrows=together corner",
+        );
+        let out = t.send("+appearance settings:look");
+        has(
+            &out,
+            "@scrollbar app_-s-scrollbar-x style=modern ~arrows ~corner",
+        );
+        has(&out, "-corner class=hidden");
+    }
+
+    #[test]
+    fn tabs_can_stick_out_of_the_page() {
+        let mut t = Test::new();
+        let out = t.send("?expand 0 app:t kind=tabs options=\"a=One\nb=Two\"");
+        has_not(&out, "shape");
+        has_not(&out, "skin-tab-page");
+        let out = t.send("@appearance settings:look tab-look=folder");
+        has(&out, "@view app_-t-root class=\"flex flex-col-reverse");
+        has(
+            &out,
+            "@view app_-t-page0 class=\"w-full flex-1 min-h-0 flex-col skin-tab-page\"",
+        );
+        has(&out, "h-full skin-tab-left skin-tab-left-selected\"");
+        has(&out, "h-full skin-tab\"");
+        // The app's content isn't touched.
+        has_not(&out, "::");
+        let out = t.send("!pointerdown 0 app_-t-bar button=0 target=controls:app_-t-label1");
+        has(&out, "!change 0 app:t value=b");
+        let out = t.send("@appearance settings:look ~tab-look");
+        has(&out, "@view app_-t-root class=\"flex flex-col ");
+        has(&out, "-view app_-t-shape1");
+        has(&out, "-view app_-t-box1");
+    }
+
+    #[test]
+    fn steppers_can_have_arrows_above_each_other() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:n kind=stepper min=0 max=3 default-value=0");
+        let out = t.send("@appearance settings:look stepper-look=stacked");
+        has(&out, "skin-stepper-side");
+        has(&out, "skin-stepper-arrow-up");
+        has(&out, "skin-stepper-arrow-down skin-stepper-arrow-disabled");
+        has(&out, "-view app_-n-moreline2");
+        let out = t.send("!pointerdown 0 app_-n-more button=0");
+        has(&out, "!change 0 app:n value=1");
+        let out = t.send("@appearance settings:look ~stepper-look");
+        has(&out, "+view app_-n-moreline2");
+        has(&out, "-view app_-n-side");
+        has_not(&out, "skin-stepper-arrow");
+    }
+
+    #[test]
     fn app_controls_scroll_position() {
         let mut t = Test::new();
         t.scroll_view("scroll-y=90");
@@ -2032,6 +2263,109 @@ mod tests {
         t.send("?expand 2 app:w kind=switch disabled");
         let out = t.send("!pointerdown 1 app_-w-root");
         has_not(&out, "!change");
+    }
+
+    #[test]
+    fn switches_can_be_buttons() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:w kind=switch");
+        let out = t.send("@appearance settings:look switch-look=button");
+        has(&out, "+view app_-w-track");
+        has(&out, "skin-switch-button");
+        has(&out, "skin-switch-led");
+        has_not(&out, "skin-switch-knob");
+        // It only changes when it is released.
+        let out = t.send("!pointerdown 0 app_-w-root");
+        has(&out, "skin-switch-button-pressed");
+        has_not(&out, "!change");
+        has_not(&t.send("!pointerup 0 app_-w-root"), "-pressed");
+        let out = t.send("!click 0 app_-w-root seat=c:s");
+        has(&out, "!change 0 app:w checked=true seat=c:s");
+        has(&out, "skin-switch-button-on");
+        has(&out, "skin-switch-led-on");
+        // Someone went somewhere else with it.
+        t.send("!pointerdown 1 app_-w-root");
+        has_not(&t.send("!pointerleave 0 app_-w-root"), "-pressed");
+        let out = t.send("!keydown 0 app_-w-root key=\" \"");
+        has(&out, "!change 1 app:w checked=false");
+        // An object that says nothing about it is as if there was no theme.
+        let out = t.send("+appearance settings:look color-scheme=dark");
+        has(&out, "skin-switch-knob");
+        has(&t.send("!pointerdown 2 app_-w-root"), "!change 2 app:w");
+    }
+
+    #[test]
+    fn settings_in_rows() {
+        let mut t = Test::new();
+        let out = t.send("?expand 0 app:g kind=form-group title=Reading note=Hint");
+        has(&out, "content=Reading");
+        has(&out, "skin-form-group\"");
+        has(&out, "::_ {");
+        has(&out, "-mt-px");
+        // The ID of a row often begins like that of what is in it.
+        let row = "app:wifi-r kind=form-row in=app:g label=Wi-Fi note=Home";
+        let out = t.send(&format!("?expand 1 {row}"));
+        has(&out, "skin-form-row");
+        has(&out, "content=Home");
+        has(&out, "skin-form-separator");
+        let out = t.send("?expand 2 app:wifi kind=switch in=app:wifi-r");
+        has(&out, "aria-label=Wi-Fi");
+        let out = t.send("!click 0 app_-wifi-r-what seat=c:s");
+        has(&out, "!change 0 app:wifi checked=true seat=c:s");
+        has(&out, "!ack click 0 handled=true");
+
+        t.send("?expand 3 app:b-r kind=form-row label=Ask");
+        t.send("?expand 4 app:b kind=checkbox in=app:b-r events=change");
+        has(&t.send("!click 1 app_-b-r-what"), "app:b checked=true");
+        // It isn't clear which of the two is meant.
+        t.send("?expand 5 app:b2 kind=checkbox in=app:b-r events=change");
+        let out = t.send("!click 2 app_-b-r-what");
+        has(&out, "handled=false");
+        has_not(&out, "!change");
+        let out = t.send("?expand 6 app:c kind=form-row label=No disabled");
+        has_not(&out, "events=");
+        // Without a label, there is only what is in it.
+        let out = t.send("?expand 7 app:d kind=form-row");
+        has_not(&out, "app_-d-what");
+        let out = t.send("?expand 8 app:e kind=form-row label=Wide stacked=auto");
+        has(&out, "@md:flex-row");
+        let out = t.send("?expand 9 app:f kind=form-row label=Wide stacked");
+        has_not(&out, ":flex-row");
+    }
+
+    #[test]
+    fn themes_can_want_other_groups() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:g kind=form-group title=Reading");
+        t.send("?expand 1 app:r kind=form-row in=app:g label=Size");
+        let out = t.send("@appearance settings:look group-look=etched");
+        has(&out, "@view app_-g-head class=\"absolute order-1");
+        has(&out, "@view app_-r-line class=hidden");
+        // What the app has in it stays.
+        has_not(&out, "::");
+        has_not(&out, "+view");
+        assert_eq!(t.send("@appearance settings:look group-look=etched"), "");
+        t.send("-form-row app:r");
+        let out = t.send("@appearance settings:look ~group-look");
+        has(&out, "-mt-px");
+        has_not(&out, "app_-r-line");
+    }
+
+    #[test]
+    fn signs_on_buttons() {
+        let mut t = Test::new();
+        let out = t.send("?expand 0 app:x kind=button sign=close label=Close variant=ghost");
+        has(&out, "+view app_-x-signa");
+        has(&out, "skin-button-sign");
+        has(&out, "aria-label=Close");
+        has(&out, "w-control h-control");
+        has_not(&out, "+text");
+        has_not(&t.send("!pointerenter 0 app_-x-root"), "@text");
+        let out = t.send("?expand 1 app:y kind=button sign=close label=Close variant=bubble");
+        has(&out, " w-8 ");
+        has(&out, "skin-button-sign");
+        let out = t.send("?expand 2 app:z kind=button sign=what label=Close");
+        has(&out, "content=Close");
     }
 
     #[test]
@@ -2234,6 +2568,16 @@ mod tests {
         t.send("?expand 9 app:l kind=list-view count=3 item-height=20 selection=multiple");
         let out = t.send("!keydown 3 app_-l-root key=a mod-ctrl");
         assert!(out.contains("selected=0-2"), "{out}");
+    }
+
+    #[test]
+    fn selects_show_the_focus_to_who_uses_keys() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:s kind=select options=\"a=A\nb=B\"");
+        has(&t.send("!focus 0 app_-s-root"), "skin-select-focus");
+        has_not(&t.send("!blur 0 app_-s-root"), "skin-select-focus");
+        t.send("!pointerenter 0 app_-s-root");
+        has_not(&t.send("!focus 1 app_-s-root"), "skin-select-focus");
     }
 
     #[test]

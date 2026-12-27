@@ -6,12 +6,13 @@
 
 | Prop | Meaning |
 |---|---|
-| `label` | what is on it. Give one with an `icon`, too, for those who can't see that |
+| `label` | what is on it. Give one with an `icon` or a `sign`, too, for those who can't see that |
 | `variant` | `default`, `primary`, `danger`, `ghost` or `bubble` |
 | `size` | `sm`, `md`, `lg` or `xl`: 20, 24, 28 or 36 px high, as on a Mac |
 | `class` | more classes, for where it is and how large |
 | `pressed` | a flag: it looks pressed, such as while someone holds its key on the keyboard |
 | `icon` | names for [`byo-icons`](../icons/ICONS.md), shown instead of the label in bubbles and groups |
+| `sign` | `close` for a cross or `add` for a plus, instead of the label, in the color of text. For closing panels and find bars, as the icon `sf:xmark` can have any color. Not with `variant=primary` or `danger`, or a `tone` |
 | `disabled` | |
 
 It sends `!press`, with the `seat` that did it.

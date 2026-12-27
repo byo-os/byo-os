@@ -19,13 +19,29 @@ const MOST_MISTAKES: usize = 50;
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 6] = [
+const STRUCTURE: [(&str, &[&str]); 11] = [
     ("titlebars", &["auto", "always"]),
     ("window-buttons", &["left", "right", "split"]),
     ("window-title", &["center", "left"]),
     ("window-signs", &["dots", "squares", "boxes"]),
     ("scroll-bars", &["overlay", "always"]),
     ("menu-look", &["glass", "plain"]),
+    ("group-look", &["card", "etched"]),
+    ("switch-look", &["slide", "button"]),
+    ("tab-look", &["pill", "folder"]),
+    ("stepper-look", &["sides", "stacked"]),
+    // `true` is the same as `ends`.
+    ("scroll-arrows", &["ends", "together"]),
+];
+
+/// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
+/// to these, as people can set them, too.
+const FRAMES: [(&str, f64, f64); 5] = [
+    ("titlebar-height", 16.0, 48.0),
+    ("window-button-width", 11.0, 24.0),
+    ("window-button-height", 11.0, 24.0),
+    ("window-frame-width", 2.0, 8.0),
+    ("window-frame-top", 2.0, 8.0),
 ];
 
 const COLORS: [&str; 45] = [
@@ -282,14 +298,8 @@ fn check(key: &str, value: &str) -> Result<(), String> {
             false => Ok(()),
         };
     }
-    if let Some((_, least, most)) = SIZES.iter().find(|(name, ..)| *name == key) {
-        let is_fine = value
-            .parse()
-            .is_ok_and(|n: f64| (*least..=*most).contains(&n));
-        return match is_fine {
-            true => Ok(()),
-            false => Err(format!("it has to be a number from {least} to {most}")),
-        };
+    if let Some(result) = is_size(&SIZES, key, value) {
+        return result;
     }
     if FONTS.contains(&key) {
         let is_fine = !value.is_empty() && value.len() <= 300 && !value.contains(char::is_control);
@@ -300,6 +310,18 @@ fn check(key: &str, value: &str) -> Result<(), String> {
         };
     }
     is_one_of(&WORDS, key, value)
+}
+
+/// `None` if it isn't any of these sizes
+fn is_size(all: &[(&str, f64, f64)], key: &str, value: &str) -> Option<Result<(), String>> {
+    let (_, least, most) = all.iter().find(|(name, ..)| *name == key)?;
+    let is_fine = value
+        .parse()
+        .is_ok_and(|n: f64| (*least..=*most).contains(&n));
+    Some(match is_fine {
+        true => Ok(()),
+        false => Err(format!("it has to be a number from {least} to {most}")),
+    })
 }
 
 fn is_one_of(all: &[(&str, &[&str])], key: &str, value: &str) -> Result<(), String> {
@@ -378,10 +400,13 @@ impl Theme {
             match (key.as_str(), value.as_str()) {
                 ("scroll-arrows", "true") => self.structure.push(flag("scroll-arrows")),
                 ("scroll-arrows", "false") => {}
-                (name, value) => match is_one_of(&STRUCTURE, name, value) {
-                    Ok(()) => self.structure.push(val(name, value)),
-                    Err(what) => reader.mistake(span, format!("{key}: {what}")),
-                },
+                (name, value) => {
+                    let result = is_size(&FRAMES, name, value);
+                    match result.unwrap_or_else(|| is_one_of(&STRUCTURE, name, value)) {
+                        Ok(()) => self.structure.push(val(name, value)),
+                        Err(what) => reader.mistake(span, format!("{key}: {what}")),
+                    }
+                }
             }
         }
     }
@@ -549,8 +574,10 @@ impl Theme {
             let shown = PREVIEW.iter().filter_map(|k| Some((*k, palette.get(*k)?)));
             props.extend(shown.map(|(key, value)| val(key, &**value)));
         }
-        let buttons = self.structure.iter().find(|p| p.key() == "window-buttons");
-        props.extend(buttons.cloned());
+        // The first one is in the small window, and for the others, people can choose that the theme decides.
+        let listed = ["window-buttons", "scroll-bars", "titlebars"];
+        let structure = self.structure.iter();
+        props.extend(structure.filter(|p| listed.contains(&p.key())).cloned());
         if !self.mistakes.is_empty() {
             let line = |(line, what): &Mistake| format!("Line {line}: {what}");
             let all: Vec<_> = self.mistakes.iter().map(line).collect();
@@ -618,7 +645,8 @@ const WORDS_ALONE: [&str; 15] = [
 ];
 
 /// Those that have only a little in them that someone could miss, so they can be small
-const SMALL: [&str; 17] = [
+const SMALL: [&str; 22] = [
+    "form-separator",
     "scroll-",
     "slider-",
     "progress-",
@@ -629,6 +657,10 @@ const SMALL: [&str; 17] = [
     "separator",
     "menu-separator",
     "select-sign",
+    "select-button",
+    "menu-arrow",
+    "tab-left",
+    "tab-right",
     "stepper",
     "segmented-line",
     "caret",
@@ -711,6 +743,37 @@ fn is_text_color(value: &str) -> bool {
     }
 }
 
+/// Whether the shadow of a text or a sign is next to it: `none`, a color, or one such as `[1px_1px_0_white]`. Far
+/// away, or large, it could look as if something else was there.
+fn is_shade(value: &str) -> bool {
+    let Some(inner) = value.strip_prefix('[') else {
+        return value.starts_with(|c: char| c.is_ascii_alphabetic());
+    };
+    let Some(inner) = inner.strip_suffix(']') else {
+        return false;
+    };
+    let mut lengths = 0;
+    let mut colors = 0;
+    for word in inner.split('_') {
+        let number = word.strip_suffix("px").unwrap_or(word).parse::<f64>();
+        match number {
+            Ok(length) if length.abs() <= 4.0 => lengths += 1,
+            Ok(_) => return false,
+            Err(_) if word.starts_with('#') => {
+                if color(word).is_none() {
+                    return false;
+                }
+                colors += 1;
+            }
+            Err(_) if word.starts_with(|c: char| c.is_ascii_alphabetic()) && word != "inset" => {
+                colors += 1;
+            }
+            Err(_) => return false,
+        }
+    }
+    (2..=3).contains(&lengths) && colors <= 1
+}
+
 /// Whether a skin can have a class. Themes are only about how something looks: they can't hide it, put it somewhere
 /// else, or make it so small that nobody sees it. What permission prompts ask has to stay what they ask.
 fn is_fine(skin: &str, class: &str) -> bool {
@@ -735,6 +798,13 @@ fn is_fine(skin: &str, class: &str) -> bool {
     if WORDS_ALONE.contains(&class) || LOOKS.iter().any(|l| class.starts_with(l)) {
         return true;
     }
+    if let Some(value) = class.strip_prefix("text-shadow-") {
+        return is_shade(value);
+    }
+    if let Some(value) = class.strip_prefix("drop-shadow-") {
+        // Nothing would be left of `inset` ones and so on, so only those in brackets have to be right.
+        return value == "none" || value.starts_with('[') && is_shade(value);
+    }
     if let Some(value) = class.strip_prefix("text-") {
         let is_size = matches!(value, "xs" | "sm" | "base" | "lg" | "xl");
         return is_size || is_text_color(value);
@@ -751,8 +821,16 @@ fn is_fine(skin: &str, class: &str) -> bool {
         return matches!(value, "px" | "[1px]" | "0");
     }
     let is_small = SMALL.iter().any(|s| skin.starts_with(s));
-    // Signs are made of lines that are turned, and the knob of a slider is around its line.
-    if is_small && matches!(class, "rotate-45" | "-rotate-45" | "rotate-0") {
+    // Signs are made of lines that are turned, and the knob of a slider is around its line. The button in a
+    // `select` can be as high as that.
+    let turns = [
+        "rotate-45",
+        "-rotate-45",
+        "rotate-0",
+        "h-auto",
+        "self-stretch",
+    ];
+    if is_small && turns.contains(&class) {
         return true;
     }
     if is_small && let Some(rest) = class.strip_prefix("-m") {
@@ -968,6 +1046,37 @@ mod tests {
     }
 
     #[test]
+    fn scroll_arrows_have_a_place() {
+        for (value, expected) in [
+            ("true", Some(flag("scroll-arrows"))),
+            ("\"ends\"", Some(val("scroll-arrows", "ends"))),
+            ("\"together\"", Some(val("scroll-arrows", "together"))),
+            ("false", None),
+        ] {
+            let theme = Theme::read(&format!("[appearance]\nscroll-arrows = {value}\n"));
+            assert!(theme.mistakes.is_empty(), "{:?}", theme.mistakes);
+            assert_eq!(theme.structure, Vec::from_iter(expected), "{value}");
+        }
+        let theme = Theme::read("[appearance]\nscroll-arrows = \"what\"\n");
+        assert_eq!(theme.mistakes.len(), 1);
+    }
+
+    #[test]
+    fn frames_have_sizes() {
+        let theme = Theme::read(
+            "[appearance]\ntitlebar-height = 18\nwindow-button-width = \"16\"\nwindow-button-height = 0\n\
+             window-frame-width = 1000000\nwindow-frame-top = nan\n",
+        );
+        let expected = [
+            val("titlebar-height", "18"),
+            val("window-button-width", "16"),
+        ];
+        assert_eq!(theme.structure, expected);
+        let lines: Vec<usize> = theme.mistakes.iter().map(|(line, _)| *line).collect();
+        assert_eq!(lines, [4, 5, 6]);
+    }
+
+    #[test]
     fn text_can_be_read() {
         let theme = Theme::read(
             "[palette.light]\nfg = \"#c0c0c0\"\nsurface = \"#ffffff\"\nhover = \"#eeeeee\"\n\
@@ -1010,6 +1119,23 @@ mod tests {
             ("button-ghost", "inside-fg-inherit"),
             ("button-focus", "edge-dotted"),
             ("scroll-track", "bg-checks"),
+            ("form-group", "px-[10px]"),
+            ("form-row", "min-h-[23px]"),
+            ("form-separator", "h-px"),
+            ("switch-led", "w-[8px]"),
+            ("select-button", "self-stretch"),
+            ("tab-left", "w-[9px]"),
+            (
+                "scroll-sign-up",
+                "bg-[conic-gradient(from_135deg_at_50%_0%,fg_0%_25%,transparent_25%_100%)]",
+            ),
+            ("button-label-disabled", "text-shadow-[1px_1px_0_white]"),
+            ("button-label-disabled", "text-shadow-[1px_1px_0px_#ffffff]"),
+            ("button-label-disabled", "text-shadow-edge-light"),
+            ("button-label", "text-shadow-none"),
+            ("button-sign-disabled", "drop-shadow-[1px_1px_0_white]"),
+            ("status-field", "h-[18px]"),
+            ("side-item-selected", "inside-fg-white"),
         ] {
             assert!(is_fine(skin, class), "{skin}: {class}");
         }
@@ -1031,12 +1157,20 @@ mod tests {
             ("button-label", "text-[#00000000]"),
             ("alert", "h-5"),
             ("window-frame", "bg-surface"),
+            ("form-row", "h-1"),
+            ("form-group", "p-[40px]"),
             ("window-frame-active", "light:bg-[#c0c0c0]"),
             ("window-frame", "shadow-[1px_1px_0px_black]"),
             ("window-frame", "backdrop-blur-lg"),
             ("list-selected", "inside-fg-transparent"),
             ("list-selected", "inside-fg-white/10"),
             ("menu", "bg-[url(https://example.com)]"),
+            ("select", "self-stretch"),
+            ("button-label", "text-shadow-[90px_1px_0_white]"),
+            ("button-label", "text-shadow-[1px]"),
+            ("button-label", "text-shadow-[1px_1px_0_#xyz]"),
+            ("menu", "drop-shadow-[0_40px_0_black]"),
+            ("menu", "drop-shadow-[inset_1px_1px_0_black]"),
         ] {
             assert!(!is_fine(skin, class), "{skin}: {class}");
         }
@@ -1079,6 +1213,7 @@ mod tests {
         assert!(objects[0].1.contains(&val("line", "#808080")));
         assert!(!theme.objects(true)[0].1.contains(&val("line", "#808080")));
         let (_, listed) = theme.listed("x");
+        assert!(listed.contains(&val("titlebars", "always")));
         assert!(listed.contains(&val("schemes", "light")) && listed.contains(&val("name", "x")));
     }
 }

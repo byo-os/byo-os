@@ -32,7 +32,7 @@ rules = ["allow handle setting,appearance,key-bindings?*", "allow make skin,pale
 [[process]]
 name = "controls"
 command = "cargo run -p byo-controls"
-rules = ["allow claim alert,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,share-bar,tab-view,tab,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator"]
+rules = ["allow claim alert,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator"]
 
 [[process]]
 name = "text"

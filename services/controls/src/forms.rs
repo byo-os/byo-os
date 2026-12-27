@@ -1,7 +1,7 @@
 //! Controls with one value: `switch`, `radio-group`, `segmented`, `tabs`, `stepper` and
 //! `progress-bar`, the `share-bar`, and the `navigation-view`, which has none. See `CONTROLS.md`.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io::{self, Write};
 
 use byo::emitter::Emitter;
@@ -43,6 +43,11 @@ struct Form {
     uses_keys: bool,
     /// Where the light of a bar without a value is
     is_at_end: bool,
+    /// It is made in the other way that a theme can want: a switch as a button that stays pressed, tabs
+    /// that stick out of the page, and a stepper with its buttons above each other.
+    is_themed: bool,
+    /// Such a switch is held now.
+    is_pressed: bool,
 }
 
 #[derive(Default)]
@@ -50,16 +55,18 @@ pub struct Forms {
     forms: HashMap<String, Form>,
     /// By the start of the IDs of their parts
     prefixes: HashMap<String, String>,
+    /// Those that the theme wants to be made in another way
+    themed: HashSet<&'static str>,
 }
 
 type Out<'a> = &'a mut dyn Write;
 type Em = Emitter<Vec<u8>>;
 
-fn class(class: impl Into<String>) -> Prop {
+pub fn class(class: impl Into<String>) -> Prop {
     Prop::val("class", class.into())
 }
 
-fn text(em: &mut Em, id: &str, content: &str, look: &str) -> io::Result<()> {
+pub fn text(em: &mut Em, id: &str, content: &str, look: &str) -> io::Result<()> {
     let props = [Prop::val("content", content.to_owned()), class(look)];
     em.upsert("text", id, &props)
 }
@@ -186,7 +193,18 @@ impl Form {
         let mut props = vec![class(look)];
         if !self.is("disabled") {
             let events = "pointerdown, pointerenter, pointerleave, keydown, focus, blur";
-            props.extend([Prop::val("events", events), Prop::flag("focusable")]);
+            // A button only does something when it is released.
+            let more = match self.is_themed && self.kind == "switch" {
+                true => ", pointerup, click",
+                false => "",
+            };
+            props.extend([
+                Prop::val("events", format!("{events}{more}")),
+                Prop::flag("focusable"),
+            ]);
+        }
+        if let Some(name) = self.props.get("aria-label") {
+            props.push(Prop::val("aria-label", name.clone()));
         }
         props
     }
@@ -212,7 +230,24 @@ impl Form {
         }
     }
 
-    fn draw_switch(&self, em: &mut Em) -> io::Result<()> {
+    /// The classes of the two parts of a switch, whichever kind the theme wants: of what is around, and
+    /// of what is in it.
+    fn switch_looks(&self) -> (String, String) {
+        if self.is_themed {
+            let is_on = self.is_on();
+            let on = if is_on { "skin-switch-button-on" } else { "" };
+            let pressed = match self.is_pressed {
+                true => "skin-switch-button-pressed",
+                false => "",
+            };
+            let lit = if is_on { "skin-switch-led-on" } else { "" };
+            let button = format!(
+                "relative w-9 h-5 shrink-0 flex items-center justify-center skin-switch-button \
+                 {on} {pressed} {}",
+                self.ring().replace("focus-ring", "button-focus")
+            );
+            return (button, format!("w-2 h-2 shrink-0 skin-switch-led {lit}"));
+        }
         let is_hovered = self.is_hovered("root");
         let state = match (self.is_on(), is_hovered) {
             (true, false) => "skin-switch-on",
@@ -220,25 +255,28 @@ impl Form {
             (false, false) => "",
             (false, true) => "skin-switch-hover",
         };
+        let track = format!(
+            "relative w-9 h-5 shrink-0 skin-switch {state} {}",
+            self.ring()
+        );
+        let place = match self.is_on() {
+            true => "translate-x-4",
+            false => "translate-x-0",
+        };
+        let knob = format!("absolute left-[2px] top-[2px] w-4 h-4 {place} skin-switch-knob");
+        (track, knob)
+    }
+
+    fn draw_switch(&self, em: &mut Em) -> io::Result<()> {
+        let (track, knob) = self.switch_looks();
         let look = format!(
             "flex-row items-center gap-group rounded-full {} {}",
             self.faint(),
             self.get("class")
         );
         em.upsert_with("view", &self.part("root"), &self.active(look), |em| {
-            let look = format!(
-                "relative w-9 h-5 shrink-0 skin-switch {state} {}",
-                self.ring()
-            );
-            em.upsert_with("view", &self.part("track"), &[class(look)], |em| {
-                let place = if self.is_on() {
-                    "translate-x-4"
-                } else {
-                    "translate-x-0"
-                };
-                let look =
-                    format!("absolute left-[2px] top-[2px] w-4 h-4 {place} skin-switch-knob");
-                em.upsert("view", &self.part("knob"), &[class(look)])
+            em.upsert_with("view", &self.part("track"), &[class(track)], |em| {
+                em.upsert("view", &self.part("knob"), &[class(knob)])
             })?;
             match self.get("label") {
                 "" => Ok(()),
@@ -346,29 +384,115 @@ impl Form {
         })
     }
 
-    fn draw_tabs(&self, em: &mut Em) -> io::Result<()> {
-        let look = format!("flex flex-col {}", self.get("class"));
+    /// The view that tabs are in, and the one around it
+    fn tab_looks(&self) -> [String; 2] {
+        // The bar is drawn after the page, so that the tab that is chosen covers its line.
+        let (root, top) = match self.is_themed {
+            true => (
+                "flex flex-col-reverse",
+                "order-1 w-full flex-row shrink-0 pl-[2px] pr-2 -mb-[2px]",
+            ),
+            false => (
+                "flex flex-col",
+                "w-full flex-row justify-center shrink-0 pb-3",
+            ),
+        };
+        [format!("{root} {}", self.get("class")), top.to_owned()]
+    }
+
+    /// All pages exist, so that they are as they were when someone comes back.
+    fn page_class(&self, index: usize) -> Prop {
+        class(match (self.chosen() == Some(index), self.is_themed) {
+            (false, _) => "hidden",
+            (true, false) => "w-full flex-1 min-h-0 flex-col",
+            (true, true) => "w-full flex-1 min-h-0 flex-col skin-tab-page",
+        })
+    }
+
+    fn draw_tab_bar(&self, em: &mut Em) -> io::Result<()> {
+        match self.is_themed {
+            true => self.draw_folders(em),
+            false => self.draw_segments(em, "bar", "max-w-full"),
+        }
+    }
+
+    /// Tabs that stick out of the page. What is drawn of each is higher than the tab, and cut off, so it has
+    /// no line where the page begins.
+    fn draw_folders(&self, em: &mut Em) -> io::Result<()> {
+        let height = control_height(self.get("size"));
+        let look = format!(
+            "flex-row {height} max-w-full min-w-0 shrink-0 skin-tab-bar {}",
+            self.faint()
+        );
         let chosen = self.chosen();
-        em.upsert_with("view", &self.part("root"), &[class(look)], |em| {
-            let look = [class("w-full flex-row justify-center shrink-0 pb-3")];
-            em.upsert_with("view", &self.part("top"), &look, |em| {
-                self.draw_segments(em, "bar", "max-w-full")
-            })?;
-            for (i, (value, _)) in self.options().iter().enumerate() {
-                // All of them exist, so that they are as they were when someone comes back.
-                let look = match chosen == Some(i) {
-                    true => "w-full flex-1 min-h-0 flex-col",
-                    false => "hidden",
+        em.upsert_with("view", &self.part("bar"), &self.active(look), |em| {
+            for (i, (_, label)) in self.options().iter().enumerate() {
+                let part = format!("option{i}");
+                let is_chosen = chosen == Some(i);
+                let state = match (is_chosen, self.is_hovered(&part)) {
+                    (true, _) => "-selected",
+                    (_, true) => "-hover",
+                    _ => "",
                 };
-                em.upsert_with(
-                    "view",
-                    &self.part(&format!("page{i}")),
-                    &[class(look)],
-                    |em| {
-                        em.slot_push(value)?;
-                        em.pop()
-                    },
-                )?;
+                let skins = |base: &str| match state {
+                    "" => format!("skin-{base}"),
+                    _ => format!("skin-{base} skin-{base}{state}"),
+                };
+                // The one that is chosen is larger, but what is after it stays where it is.
+                let look = match is_chosen {
+                    true => "-ml-[2px] pl-[11px] pr-[9px]",
+                    false => "my-[2px] px-[9px]",
+                };
+                let props = [
+                    class(format!(
+                        "relative min-w-0 flex items-center justify-center overflow-clip {look}"
+                    )),
+                    Prop::val("events", "pointerenter, pointerleave"),
+                ];
+                em.upsert_with("view", &self.part(&part), &props, |em| {
+                    let look = "absolute left-0 right-0 top-0 -bottom-1 flex flex-row \
+                                pointer-events-none";
+                    em.upsert_with(
+                        "view",
+                        &self.part(&format!("shape{i}")),
+                        &[class(look)],
+                        |em| {
+                            for (name, size) in
+                                [("left", "shrink-0"), ("", "flex-1"), ("right", "shrink-0")]
+                            {
+                                let skin = match name {
+                                    "" => "tab".to_owned(),
+                                    _ => format!("tab-{name}"),
+                                };
+                                let look = [class(format!("{size} h-full {}", skins(&skin)))];
+                                em.upsert("view", &self.part(&format!("shape{i}{name}")), &look)?;
+                            }
+                            Ok(())
+                        },
+                    )?;
+                    let ring = if is_chosen { self.ring() } else { "" };
+                    let look = [class(format!("relative min-w-0 px-[3px] {ring}"))];
+                    em.upsert_with("view", &self.part(&format!("box{i}")), &look, |em| {
+                        let size = control_text(self.get("size"));
+                        let look = format!("{size} whitespace-nowrap {}", skins("tab-label"));
+                        text(em, &self.part(&format!("label{i}")), label, &look)
+                    })
+                })?;
+            }
+            Ok(())
+        })
+    }
+
+    fn draw_tabs(&self, em: &mut Em) -> io::Result<()> {
+        let [root, top] = self.tab_looks().map(|look| [class(look)]);
+        em.upsert_with("view", &self.part("root"), &root, |em| {
+            em.upsert_with("view", &self.part("top"), &top, |em| self.draw_tab_bar(em))?;
+            for (i, (value, _)) in self.options().iter().enumerate() {
+                let look = [self.page_class(i)];
+                em.upsert_with("view", &self.part(&format!("page{i}")), &look, |em| {
+                    em.slot_push(value)?;
+                    em.pop()
+                })?;
             }
             Ok(())
         })
@@ -387,55 +511,86 @@ impl Form {
             self.get("class")
         );
         em.upsert_with("view", &self.part("root"), &self.active(look), |em| {
-            let button = |em: &mut Em, part: &str, steps: f64| {
-                let is_possible = self.stepped(steps).is_some();
-                let back = match (is_possible, self.is_hovered(part)) {
-                    (true, true) => "skin-stepper-button-hover",
-                    _ => "",
-                };
-                let sign = match is_possible {
-                    true => "skin-stepper-sign",
-                    false => "skin-stepper-sign skin-stepper-sign-disabled",
-                };
-                let props = [
-                    class(format!(
-                        "relative w-7 h-full shrink-0 items-center justify-center \
-                         skin-stepper-button {back}"
-                    )),
-                    Prop::val(
-                        "events",
-                        "pointerdown, pointerup, lostpointercapture, pointerenter, pointerleave",
-                    ),
-                ];
-                em.upsert_with("view", &self.part(part), &props, |em| {
-                    let line = format!("w-[10px] h-[1.5px] {sign}");
-                    em.upsert("view", &self.part(&format!("{part}line")), &[class(line)])?;
-                    if steps < 0.0 {
-                        return Ok(());
-                    }
-                    let line = format!("absolute w-[1.5px] h-[10px] {sign}");
-                    em.upsert("view", &self.part(&format!("{part}line2")), &[class(line)])
-                })
-            };
-            button(em, "less", -1.0)?;
-            // There is a field next to it that shows the number.
-            if self.is("plain") {
-                return button(em, "more", 1.0);
+            // There can be a field next to it that shows the number.
+            let is_plain = self.is("plain");
+            if self.is_themed {
+                if !is_plain {
+                    self.draw_amount(em, "h-full skin-stepper-value")?;
+                }
+                let look = [class("w-4 h-full shrink-0 flex-col skin-stepper-side")];
+                return em.upsert_with("view", &self.part("side"), &look, |em| {
+                    self.draw_step(em, "more", 1.0)?;
+                    self.draw_step(em, "less", -1.0)
+                });
             }
-            let look = [class("flex-1 min-w-10 px-1 items-center justify-center")];
-            em.upsert_with("view", &self.part("box"), &look, |em| {
-                let value = format!("{}{}", show(self.amount()), self.get("unit"));
-                let look = format!(
-                    "{} text-fg whitespace-nowrap",
-                    control_text(self.get("size"))
-                );
-                text(em, &self.part("value"), &value, &look)
-            })?;
-            button(em, "more", 1.0)
+            self.draw_step(em, "less", -1.0)?;
+            if !is_plain {
+                self.draw_amount(em, "")?;
+            }
+            self.draw_step(em, "more", 1.0)
         })
     }
 
-    /// How much of it is done, from 0 to 1. `None` if nobody knows.
+    /// The number of a stepper
+    fn draw_amount(&self, em: &mut Em, more: &str) -> io::Result<()> {
+        let look = format!("flex-1 min-w-10 px-1 items-center justify-center {more}");
+        em.upsert_with("view", &self.part("box"), &[class(look)], |em| {
+            let value = format!("{}{}", show(self.amount()), self.get("unit"));
+            let look = format!(
+                "{} text-fg whitespace-nowrap",
+                control_text(self.get("size"))
+            );
+            text(em, &self.part("value"), &value, &look)
+        })
+    }
+
+    /// One of the buttons of a stepper
+    fn draw_step(&self, em: &mut Em, part: &str, steps: f64) -> io::Result<()> {
+        let is_possible = self.stepped(steps).is_some();
+        let back = match (is_possible, self.is_hovered(part)) {
+            (true, true) => "skin-stepper-button-hover",
+            _ => "",
+        };
+        let size = match self.is_themed {
+            true => "w-full flex-1 min-h-0",
+            false => "w-7 h-full shrink-0",
+        };
+        let props = [
+            class(format!(
+                "relative {size} items-center justify-center skin-stepper-button {back}"
+            )),
+            Prop::val(
+                "events",
+                "pointerdown, pointerup, lostpointercapture, pointerenter, pointerleave",
+            ),
+        ];
+        let line = self.part(&format!("{part}line"));
+        em.upsert_with("view", &self.part(part), &props, |em| {
+            if self.is_themed {
+                let direction = if steps < 0.0 { "down" } else { "up" };
+                let disabled = match is_possible {
+                    true => "",
+                    false => "skin-stepper-arrow-disabled",
+                };
+                let look = format!(
+                    "shrink-0 skin-stepper-arrow skin-stepper-arrow-{direction} {disabled}"
+                );
+                return em.upsert("view", &line, &[class(look)]);
+            }
+            let sign = match is_possible {
+                true => "skin-stepper-sign",
+                false => "skin-stepper-sign skin-stepper-sign-disabled",
+            };
+            let look = format!("w-[10px] h-[1.5px] {sign}");
+            em.upsert("view", &line, &[class(look)])?;
+            if steps < 0.0 {
+                return Ok(());
+            }
+            let look = format!("absolute w-[1.5px] h-[10px] {sign}");
+            em.upsert("view", &format!("{line}2"), &[class(look)])
+        })
+    }
+
     fn done(&self) -> Option<f64> {
         let max = self.number("max").filter(|m| *m > 0.0).unwrap_or(1.0);
         Some((self.number("value")? / max).clamp(0.0, 1.0))
@@ -639,7 +794,7 @@ impl Form {
     }
 }
 
-fn frame(out: Out, write: impl FnOnce(&mut Em) -> io::Result<()>) -> io::Result<()> {
+pub fn frame(out: Out, write: impl FnOnce(&mut Em) -> io::Result<()>) -> io::Result<()> {
     let mut em = Emitter::new(Vec::new());
     write(&mut em)?;
     let commands = em.into_inner();
@@ -684,8 +839,11 @@ impl Forms {
                 has_focus: false,
                 uses_keys: true,
                 is_at_end: false,
+                is_themed: false,
+                is_pressed: false,
             }
         });
+        form.is_themed = self.themed.contains(form.kind.as_str());
         if !form.props.is_empty() {
             swept = form.sweeps();
         }
@@ -702,6 +860,33 @@ impl Forms {
                 _ => Ok(()),
             }
         })
+    }
+
+    /// What the theme says about switches
+    pub fn set_look(&mut self, out: Out, kind: &'static str, is_themed: bool) -> io::Result<()> {
+        let is_new = match is_themed {
+            true => self.themed.insert(kind),
+            false => self.themed.remove(kind),
+        };
+        if !is_new {
+            return Ok(());
+        }
+        let forms = self.forms.values_mut().filter(|f| f.kind == kind);
+        frame(out, |em| {
+            for form in forms {
+                form.is_themed = is_themed;
+                form.is_pressed = false;
+                form.draw_differently(em)?;
+            }
+            Ok(())
+        })
+    }
+
+    /// The switches that are directly in something, such as a row
+    pub fn switches_in(&self, id: &str) -> Vec<String> {
+        let all = self.forms.iter();
+        let inside = all.filter(|(_, f)| f.kind == "switch" && f.get("in") == id);
+        inside.map(|(id, _)| id.clone()).collect()
     }
 
     /// The control that an object belongs to, and which part of it that is
@@ -760,12 +945,14 @@ impl Forms {
                 if form.hover.as_deref() == Some(part) {
                     form.hover = None;
                 }
+                form.is_pressed = false;
             }
             ("focus" | "blur", _) => form.has_focus = kind == "focus",
             ("pointerdown", _) if get("button").unwrap_or("0") != "0" => return Ok(false),
             ("pointerdown", part) => {
                 form.uses_keys = false;
                 match form.kind.as_str() {
+                    "switch" if form.is_themed => form.is_pressed = true,
                     "switch" => value = Some((!form.is_on()).to_string()),
                     // Pressing it again chooses none.
                     "share-bar" => {
@@ -801,6 +988,13 @@ impl Forms {
                     }
                 }
             }
+            // On the button, or on the label of the row that the switch is in
+            ("click", _) if form.kind == "switch" => {
+                form.is_pressed = false;
+                form.uses_keys = false;
+                value = Some((!form.is_on()).to_string());
+            }
+            ("pointerup", _) if form.kind == "switch" => form.is_pressed = false,
             ("pointerup" | "lostpointercapture", _) => {
                 form.held = None;
                 return frame(out, |em| em.destroy("timer", &form.part("hold"))).map(|()| true);
@@ -906,19 +1100,39 @@ impl Forms {
 }
 
 impl Form {
+    /// Draw it again, after the theme has changed how it is made, and remove what only the other way needs.
+    fn draw_differently(&self, em: &mut Em) -> io::Result<()> {
+        if self.kind == "tabs" {
+            let [root, top] = self.tab_looks().map(|look| [class(look)]);
+            em.patch("view", &self.part("root"), &root)?;
+            em.patch("view", &self.part("top"), &top)?;
+        }
+        self.draw_again(em)?;
+        let gone = match (self.kind.as_str(), self.is_themed) {
+            ("tabs", false) => {
+                let each = |i: usize| [format!("shape{i}"), format!("box{i}")];
+                (0..self.options().len()).flat_map(each).collect()
+            }
+            ("stepper", false) => vec!["side".to_owned()],
+            ("stepper", true) => vec!["moreline2".to_owned()],
+            _ => Vec::new(),
+        };
+        let mut gone = gone.iter();
+        gone.try_for_each(|part| em.destroy("view", &self.part(part)))
+    }
+
     /// Outside of an expansion, there are no slots, so the pages of tabs are only patched.
     fn draw_again(&self, em: &mut Em) -> io::Result<()> {
         if self.kind != "tabs" {
             return self.draw(em);
         }
-        self.draw_segments(em, "bar", "max-w-full")?;
-        let chosen = self.chosen();
+        self.draw_tab_bar(em)?;
         for i in 0..self.options().len() {
-            let look = match chosen == Some(i) {
-                true => "w-full flex-1 min-h-0 flex-col",
-                false => "hidden",
-            };
-            em.patch("view", &self.part(&format!("page{i}")), &[class(look)])?;
+            em.patch(
+                "view",
+                &self.part(&format!("page{i}")),
+                &[self.page_class(i)],
+            )?;
         }
         Ok(())
     }

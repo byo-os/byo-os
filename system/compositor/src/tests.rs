@@ -2508,6 +2508,12 @@ fn skins_are_classes() {
     send(&mut app, "@skin s3 class=translate-y-px");
     let shift = |app: &App| get::<UiTransform>(app, "t").translation;
     assert_eq!(shift(&app), Val2::new(Val::ZERO, Val::Px(1.0)));
+    send(&mut app, "@skin s3 class=text-shadow-[1px_2px_0_white]");
+    let shadow = get::<TextShadow>(&app, "t");
+    assert_eq!(shadow.offset, Vec2::new(1.0, 2.0));
+    assert_eq!(hex(shadow.color), "#FFFFFF");
+    send(&mut app, "@skin s3 class=''");
+    assert!(!has::<TextShadow>(&app, "t"));
     // The last one of a name counts.
     send(&mut app, "+skin s5 name=mine class=w-16 @skin s2 class=''");
     assert_eq!(width(&app, "b"), Val::Px(64.0));

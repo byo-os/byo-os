@@ -519,7 +519,7 @@ mod tests {
         );
         assert!(!out.contains("+skin") && !out.contains("+palette"), "{out}");
         assert!(
-            out.contains("color-scheme=dark") && !out.contains("titlebars"),
+            out.contains("+appearance look accent=multicolor color-scheme=dark"),
             "{out}"
         );
 

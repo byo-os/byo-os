@@ -4,9 +4,13 @@
 
 use std::io;
 
+use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::bars::Em;
+
+/// The color that they have in tabs
+const USUAL: &str = "bg-fg-muted";
 
 /// All are 12 by 12 pixels.
 const SIZE: f64 = 12.0;
@@ -35,8 +39,8 @@ fn place(name: &'static str, class: &str, rect: [f64; 4]) -> Part {
     (name, props)
 }
 
-/// A line that is turned around its middle, which is at `x` and `y`
-fn line(name: &'static str, length: f64, (x, y): (f64, f64), turn: i32) -> Part {
+/// A line that is turned around its middle, which is at `x` and `y`. `color` is a class.
+fn line(name: &'static str, length: f64, (x, y): (f64, f64), turn: i32, color: &str) -> Part {
     // Edges are only smooth within a view, so there is a transparent border around it.
     let (thick, around) = (1.5, 1.0);
     let left = x - length / 2.0 - around;
@@ -48,8 +52,8 @@ fn line(name: &'static str, length: f64, (x, y): (f64, f64), turn: i32) -> Part 
         length + 2.0 * around,
         thick + 2.0 * around,
     ];
-    let look = "rounded-full border border-transparent bg-fg-muted";
-    let (name, mut props) = place(name, look, size);
+    let look = format!("rounded-full border border-transparent {color}");
+    let (name, mut props) = place(name, &look, size);
     props.extend([
         Prop::val("translate-x", format!("{:.2}", left - left.floor())),
         Prop::val("translate-y", format!("{:.2}", top - top.floor())),
@@ -59,6 +63,15 @@ fn line(name: &'static str, length: f64, (x, y): (f64, f64), turn: i32) -> Part 
 }
 
 impl Sign {
+    /// What a `button` can have: `sign=close` or `sign=add`
+    pub fn of_button(name: &str) -> Option<Self> {
+        match name {
+            "close" => Some(Self::Cross),
+            "add" => Some(Self::Plus),
+            _ => None,
+        }
+    }
+
     pub fn name(self) -> &'static str {
         match self {
             Self::Cross => "cross",
@@ -70,11 +83,17 @@ impl Sign {
         }
     }
 
-    fn parts(self) -> Vec<Part> {
+    fn parts(self, color: &str) -> Vec<Part> {
         let middle = (SIZE / 2.0, SIZE / 2.0);
         match self {
-            Self::Cross => vec![line("a", 11.0, middle, 45), line("b", 11.0, middle, -45)],
-            Self::Plus => vec![line("a", 11.0, middle, 0), line("b", 11.0, middle, 90)],
+            Self::Cross => vec![
+                line("a", 11.0, middle, 45, color),
+                line("b", 11.0, middle, -45, color),
+            ],
+            Self::Plus => vec![
+                line("a", 11.0, middle, 0, color),
+                line("b", 11.0, middle, 90, color),
+            ],
             Self::Grid => {
                 let square = "rounded-[1.5px] border-[1.25px] border-fg-muted";
                 let at = |name, x, y| place(name, square, [x, y, 5.0, 5.0]);
@@ -103,13 +122,24 @@ impl Sign {
         is_there: bool,
         part: impl Fn(&str) -> String,
     ) -> io::Result<()> {
+        self.draw_in(em, is_there, USUAL, part)
+    }
+
+    /// `color` is a class for the lines of a cross or a plus. The others only have one color.
+    pub fn draw_in<W: io::Write>(
+        self,
+        em: &mut Emitter<W>,
+        is_there: bool,
+        color: &str,
+        part: impl Fn(&str) -> String,
+    ) -> io::Result<()> {
         let look = match is_there {
             true => "relative w-3 h-3 shrink-0 pointer-events-none",
             false => "hidden",
         };
         let look = [Prop::val("class", look)];
         em.upsert_with("view", &part(""), &look, |em| {
-            for (name, props) in self.parts() {
+            for (name, props) in self.parts(color) {
                 em.upsert("view", &part(name), &props)?;
             }
             match self {
@@ -120,7 +150,11 @@ impl Sign {
     }
 
     /// What is in front of the loudspeaker, and its cone. Both are parts of larger shapes.
-    fn draw_sound(self, em: &mut Em, part: impl Fn(&str) -> String) -> io::Result<()> {
+    fn draw_sound<W: io::Write>(
+        self,
+        em: &mut Emitter<W>,
+        part: impl Fn(&str) -> String,
+    ) -> io::Result<()> {
         // Half of a square that stands on its corner
         let (name, cone) = place("b", "overflow-clip", [1.0, 1.0, 5.0, 10.0]);
         em.upsert_with("view", &part(name), &cone, |em| {
@@ -130,8 +164,8 @@ impl Sign {
         })?;
         if self == Self::Muted {
             for (name, props) in [
-                line("d", 5.5, (9.5, 6.0), 45),
-                line("e", 5.5, (9.5, 6.0), -45),
+                line("d", 5.5, (9.5, 6.0), 45, USUAL),
+                line("e", 5.5, (9.5, 6.0), -45, USUAL),
             ] {
                 em.upsert("view", &part(name), &props)?;
             }

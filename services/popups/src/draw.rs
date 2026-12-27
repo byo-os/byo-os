@@ -200,7 +200,16 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         let label = cut(text(item, "label"), 60);
         page.text(&format!("{id}-label"), &label, &class);
         page.view(&format!("{id}-space"), "grow", |_| ());
+        if is_plain && has_more(item) {
+            let state = match is_disabled {
+                true => "skin-menu-arrow-disabled",
+                false => marked("skin-menu-arrow-active"),
+            };
+            let class = format!("shrink-0 ml-4 skin-menu-arrow {state}");
+            page.view(&format!("{id}-arrow"), &class, |_| ());
+        }
         let more = match has_more(item) {
+            true if is_plain => String::new(),
             true => "›".to_owned(),
             false => keys.show(text(item, "shortcut")),
         };

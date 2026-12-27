@@ -65,17 +65,23 @@ pub fn parse(value: &str) -> Vec<Ring> {
     rings.take(MOST).collect()
 }
 
+/// The line of dots of `edge-dotted`. A pixel is left free around it.
+fn dots(color: Color) -> [Ring; 2] {
+    let ring = |color, is_dotted| Ring {
+        start: color,
+        end: color,
+        is_dotted,
+    };
+    [ring(Color::NONE, false), ring(color, true)]
+}
+
 /// Give a node what its props say.
 pub fn mark(commands: &mut Commands, entity: Entity, props: &ViewProps, old: Option<&Edges>) {
     let mut rings = props.edges.as_deref().map(parse).unwrap_or_default();
     if props.has_dotted_edge {
-        rings.truncate(MOST - 1);
+        rings.truncate(MOST - 2);
         let color = props.ink.or_else(|| any_color("fg"));
-        rings.extend(color.map(|color| Ring {
-            start: color,
-            end: color,
-            is_dotted: true,
-        }));
+        rings.extend(color.into_iter().flat_map(dots));
     }
     let new = Edges {
         rings,
@@ -123,6 +129,13 @@ mod tests {
         );
         assert_eq!(dotted[1].start, color("blue"));
         assert_eq!(parse(&"red,".repeat(100)).len(), MOST);
+    }
+
+    #[test]
+    fn dots_have_space_around_them() {
+        let [free, line] = dots(color("fg"));
+        assert_eq!((free.start.alpha(), free.is_dotted), (0.0, false));
+        assert_eq!((line.start, line.is_dotted), (color("fg"), true));
     }
 
     #[test]

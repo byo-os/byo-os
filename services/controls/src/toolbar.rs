@@ -7,6 +7,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::bars::Place;
+use crate::expand::sign_of;
 use crate::state::{ControlKind, ControlState};
 
 /// What a button in a group knows about that. An app can't use names like these.
@@ -190,7 +191,8 @@ fn tone(button: &ControlState) -> Option<&str> {
 pub fn root_class(button: &ControlState) -> String {
     let props = &button.props;
     let is_alone = !props.contains_key(GROUP_SIZE);
-    let width = match (props.contains_key("icon"), is_alone) {
+    let has_picture = props.contains_key("icon") || sign_of(button).is_some();
+    let width = match (has_picture, is_alone) {
         (true, true) => "w-8",
         (true, false) if props[GROUP_SIZE] == "sm" => "w-9",
         (true, false) => "w-10",
@@ -261,6 +263,10 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
             Prop::val("pointer-events", "auto"),
         ]);
     }
+    let sign = sign_of(button);
+    if let Some(label) = props.get("label").filter(|_| sign.is_some()) {
+        root.push(Prop::val("aria-label", label.clone()));
+    }
     em.upsert_with("view", &part(button, "root"), &root, |em| {
         if props.contains_key(GROUP_LINES) {
             let line = "absolute left-[-1px] top-2 w-px h-4 pointer-events-none skin-group-line";
@@ -268,6 +274,14 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
         }
         em.upsert("view", &part(button, "back"), &[class(back_class(button))])?;
         let faint = if button.disabled { "opacity-35" } else { "" };
+        if let Some(sign) = sign {
+            let look = format!("relative flex pointer-events-none {faint}");
+            return em.upsert_with("view", &part(button, "signs"), &[class(look)], |em| {
+                sign.draw_in(em, true, "skin-button-sign", |name| {
+                    part(button, &format!("sign-{name}"))
+                })
+            });
+        }
         if let Some(icon) = props.get("icon") {
             let is_small = props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
             let icon = [

@@ -5,6 +5,7 @@
 
 use bevy::prelude::*;
 
+use crate::props::text::Shade;
 use crate::props::types::{ByoShadow, parse_val};
 use crate::render::group::{DropShadow, Line, Outlines, Width};
 use crate::style::color::parse_color;
@@ -31,6 +32,19 @@ pub fn parse_box_shadow(value: &str) -> Vec<ByoShadow> {
         .iter()
         .filter_map(|part| parse_single_shadow(part.trim()))
         .collect()
+}
+
+/// Parse a `text-shadow`. There is one, and how much it is blurred doesn't count.
+pub fn parse_text_shadow(value: &str) -> Option<Shade> {
+    let shadow = parse_box_shadow(value).into_iter().find(|s| !s.inset)?;
+    let px = |val| match val {
+        Val::Px(px) if f32::is_finite(px) => px.clamp(-100.0, 100.0),
+        _ => 0.0,
+    };
+    Some(Shade {
+        offset: Vec2::new(px(shadow.x_offset), px(shadow.y_offset)),
+        color: shadow.color,
+    })
 }
 
 /// Parse a `drop-shadow`, which is written like a `box-shadow`. There is one, and all lengths
@@ -211,6 +225,15 @@ mod tests {
         assert_eq!(both.inner.unwrap().width, Width::Px(2.0));
         assert_eq!(parse_outline("none"), Outlines::default());
         assert_eq!(parse_outline("0 black"), Outlines::default());
+    }
+
+    #[test]
+    fn text_shadows() {
+        let shade = parse_text_shadow("1px 2px 3px red, 0 0 blue").unwrap();
+        assert_eq!(shade.offset, Vec2::new(1.0, 2.0));
+        assert_eq!(Some(shade.color), parse_color("red"));
+        assert_eq!(parse_text_shadow("none"), None);
+        assert_eq!(parse_text_shadow("inset 0 1px red"), None);
     }
 
     #[test]

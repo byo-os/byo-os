@@ -28,7 +28,7 @@ use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
-use crate::props::text::TextProps;
+use crate::props::text::{Shade, TextProps};
 use crate::props::tty::TtyProps;
 use crate::props::types::*;
 use crate::props::view::ViewProps;
@@ -152,6 +152,8 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
 /// to TW-derived shadows only.
 pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
     let mut shadows = resolve_shadow_alone(resolved);
+    // The first one is on top in CSS, but the last one in Bevy.
+    shadows.reverse();
     if let Some(width) = resolved.tw_ring {
         let color = resolved
             .tw_ring_color
@@ -834,6 +836,9 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
     if props.font_stretch.is_some() {
         r.font_stretch = props.font_stretch.clone();
     }
+    if let Some(css) = &props.text_shadow {
+        r.shade = shadow::parse_text_shadow(css);
+    }
     r.font_variation_settings = props.font_variation_settings.clone();
     r.underline = props.underline.or(r.underline);
     r.line_through = props.line_through.or(r.line_through);
@@ -987,13 +992,12 @@ pub fn reconcile_text(
     ) in &mut query
     {
         let resolved = resolve_text_props(props);
-        let shadow = bevy::ui::widget::TextShadow {
-            offset: Vec2::new(0.0, 1.0),
-            color: Color::BLACK.with_alpha(0.7),
-        };
-        match resolved.text_shadow {
-            Some(true) => drop(commands.entity(entity).insert(shadow)),
-            _ => drop(
+        match resolved.shade {
+            Some(Shade { offset, color }) => {
+                let shadow = bevy::ui::widget::TextShadow { offset, color };
+                commands.entity(entity).insert(shadow);
+            }
+            None => drop(
                 commands
                     .entity(entity)
                     .remove::<bevy::ui::widget::TextShadow>(),

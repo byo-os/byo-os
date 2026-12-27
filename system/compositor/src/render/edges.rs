@@ -2,7 +2,7 @@
 //!
 //! All of it is one quad over the background, below text. A line is as wide as a logical pixel, but always
 //! a whole number of physical ones, and starts at the first pixel that the node covers, even if that is
-//! somewhere between two. So nothing gets blurred.
+//! somewhere between two. So nothing gets blurred, except along round corners, which they follow.
 //!
 //! What is drawn doesn't depend on the size of the node, so all that look the same share a material.
 

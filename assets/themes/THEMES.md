@@ -10,7 +10,16 @@ settings.
 | [`platinum.toml`](platinum.toml) | “Platinum”: light gray, with fine lines and small round corners |
 
 They are in the manner of desktops of that time, but all is drawn by us. There are no pictures, fonts or names of the originals
-in them.
+in them. What we looked at for colors, lines and sizes, in this order:
+
+- pictures of [Windows 98](https://guidebookgallery.org/screenshots/win98) and
+  [Mac OS 9](https://guidebookgallery.org/screenshots/macos90) at GUIdebook, pixel by pixel
+- Microsoft's guide, about the [design of visual elements](https://learn.microsoft.com/en-us/previous-versions/ms997615(v=msdn.10))
+- Apple's [Mac OS 8 Human Interface Guidelines](https://dev.os9.ca/techpubs/mac/HIGOS8Guide/thig-2.html), for sizes and distances
+- [98.css](https://github.com/jdan/98.css) and [platinum.css](https://github.com/mat-sz/platinum.css), to compare
+
+Neither has switches, so those buttons are our own. The pictures of Mac OS 9 have no button that is held down, so its colors are those
+of other pressed things there.
 
 ## Having another one
 
@@ -62,9 +71,17 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left |
 | `window-title` | `center` or `left` |
 | `window-signs` | what the buttons are: `dots`, `squares` or `boxes` |
+| `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
+| `window-button-width`, `window-button-height` | 11 to 24 pixels, for `squares` (20 by 18) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
+| `window-frame-width` | 2 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
+| `window-frame-top` | how much of that is above the title bar, if that is something else |
 | `scroll-bars` | `overlay`, or `always`, with their own space |
-| `scroll-arrows` | `true` for buttons at their ends |
+| `scroll-arrows` | buttons at their ends: `ends` (or `true`) for one at each, or `together` for both at the bottom or right. With `ends`, dragging the thumb far away from the bar takes it back |
 | `menu-look` | `glass` or `plain` |
+| `group-look` | `card`, or `etched`: settings are closer together, in a box with the title in its line |
+| `switch-look` | `slide`, or `button`: one that stays down while it is on, with a light in it |
+| `tab-look` | `pill`, or `folder`: tabs at the left that stick out of the page, and are open at the bottom. The one that is chosen is 2 px larger |
+| `stepper-look` | `sides`, or `stacked`: a field with two arrows above each other after it |
 
 Text size, contrast, less motion and icons aren't up to themes, only to people.
 
@@ -100,13 +117,22 @@ in any `class`. It replaces ours completely, so say all that it needs.
   bottom and right.
 - `bg-[repeating-linear-gradient(to_bottom,#fff_0px_1px,#777_1px_2px)]` has lines, and `bg-checks from-white to-surface` checks. In
   brackets, `_` is a space.
-- `edge-dotted` is one more line of dots, for what has the focus.
+- `edge-dotted` is one more line of dots, for what has the focus, a pixel inside of the others.
+- Triangles and other shapes are gradients, so they need no pictures. An arrow that points up is
+  `w-[7px] h-[4px] bg-[conic-gradient(from_135deg_at_50%_0%,fg_0%_25%,transparent_25%_100%)]`: a quarter of a circle around the middle
+  of the top. With `from_315deg_at_50%_100%`, something higher than wide becomes a knob that is pointed at the bottom, and a
+  `linear-gradient(105deg,…)` is a slanted side.
+- Some parts are only there if a skin says how large they are, as ours is `hidden`: `slider-knob`, `slider-ticks`, `scroll-grip`,
+  `select-sign-up`, `tab-left` and `tab-right`.
+- `text-shadow-[1px_1px_0_white]` in the skin of a text has the same letters behind it, and `drop-shadow-[1px_1px_0_white]` in others the
+  shape of what is in them.
 - Some text has skins of its own, with `-label` or `-text` in their names. All other text, such as what apps have in lists, gets
   its color from `inside-fg-white`, `inside-fg-on-accent` and so on in the skin of what it is in: `list-selected = "bg-accent inside-fg-white"`.
 - `inside-fg-normal` ends that. What has a background of its own needs it, as it can be in a selected row, too: `button`, `bubble`,
   `group`, `select`, `segmented`, `tab-bar`, `stepper`, `field`, `field-inline`, `field-bubble`, `well`, `font-well` and `card`. Ours have
   it, but a skin replaces them. `inside-fg-inherit` takes it back, for `button-ghost`, which comes after `button`.
-- `window-frame` is on top of the window, and 4 px wider at each side. So it has to be hollow: `border-4 border-surface edge-raised`.
+- `window-frame` is on top of the window, and wider at each side by `window-frame-width`, which its border is as wide as. So it has to be
+  hollow: `border-4 border-surface edge-raised`.
 
 More about these classes is in the [`THEMES.md`](../../system/compositor/THEMES.md) of the compositor.
 
@@ -118,11 +144,12 @@ it, move it, or make it so small that nobody sees it, and `byo-settings` leaves 
 - colors, gradients, borders and rings of up to 4 px, corners, edges, shadows, bubbles and so on, fonts, and transitions
 - `opacity-40` and more, and text in colors that one sees through as little as that
 - text from `text-xs` to `text-xl`
-- paddings, margins and gaps of up to 16 px
+- paddings, margins and gaps of up to 16 px, such as those of `form-group` and `form-row`
 - heights from 16 to 48 px, but not for what is around something else, such as `alert` and `menu`
 - `window-frame` and `overview-ring` only have what is at their edges: no backgrounds, and no shadows, which would be on top of the window
 - any size from 1 to 48 px, `rotate-45`, and negative margins, only for small parts: `scroll-…`, `slider-…`, `progress-…`,
-  `checkbox…`, `radio…`, `switch…`, `stepper…`, `window-button…`, `select-sign` and separators
+  `checkbox…`, `radio…`, `switch…`, `stepper…`, `window-button…`, `select-sign…`, `select-button`, `menu-arrow…`, `tab-left…`, `tab-right…`,
+  `form-separator` and other separators. `select-button` can also have `h-auto self-stretch`, so that it is as high as the `select`
 
 Besides `inside-fg-…`, it can't know which text ends up on which color of a skin. So only use themes of people that you trust, as with fonts.
 
@@ -143,7 +170,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | What | Skins |
 |---|---|
 | Buttons | `button` `button-hover` `button-pressed` `button-disabled` `button-focus`. With what comes on top of them: `button-primary` `button-primary-hover` `button-primary-pressed` `button-primary-disabled` `button-danger` `button-danger-hover` `button-danger-pressed` `button-danger-disabled` `button-ghost` `button-ghost-hover` `button-ghost-pressed` `button-ghost-disabled` |
-| Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled` |
+| Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled`. The cross that some have instead: `button-sign` `button-sign-disabled` |
 | Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
 | On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
 | Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line` `toolbar` |
@@ -153,21 +180,27 @@ its line, and the settings show the first one. The rest of the file counts.
 | Check boxes | `checkbox` `checkbox-hover` `checkbox-on` `checkbox-on-hover` `checkbox-disabled` `checkbox-sign` |
 | Radio buttons | `radio` `radio-hover` `radio-on` `radio-on-hover` `radio-sign` |
 | Switches | `switch` `switch-hover` `switch-on` `switch-on-hover` `switch-knob` |
-| Choosing from a menu | `select` `select-hover` `select-disabled` `select-bubble-hover` `select-button` `select-sign` |
-| Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled` |
-| Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob` `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
+| Signs in buttons instead of a label, such as a cross | `button-sign` `button-sign-disabled` |
+| Switches as buttons, and the light in them | `switch-button` `switch-button-on` `switch-button-pressed` `switch-led` `switch-led-on` |
+| Settings, with a label for each | `form-group` `form-group-title` `form-group-note` `form-row` `form-separator` `form-label` `form-note` |
+| Choosing from a menu | `select` `select-hover` `select-disabled` `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
+| Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
+| Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-ticks` below it, with one `slider-tick` for each step, `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
 | One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-label` `tab-label-hover` `tab-label-selected` |
 | Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged` |
-| Lists | `list` `list-header` `list-header-cell` `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
+| Lists | `list` `list-header` `list-header-cell` `list-header-cell-selected` (the one that the list is sorted by) `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
 | Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected` |
+| The list of pages at the side of a window | `side-item` `side-item-selected` |
+| With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
+| The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
 | Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `popover` |
-| Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` |
+| Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` |
 | Dock and launcher | `dock` `dock-item` `launcher` |
-| Windows | `window` `window-active` `window-frame` `window-frame-active` `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
+| Windows | `window` `window-active` `window-content` `window-frame` `window-frame-active` `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
 | Their buttons, as squares and boxes | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-sign` `window-sign-inactive` |
 | Their buttons, as dots | `window-tray` `window-dot` `window-dot-active` `window-handle` `window-handle-resting` |
 | Going from one to another | `switcher` `switcher-item` `switcher-item-active` `switcher-text` `switcher-text-active` `overview` `overview-name` `overview-name-current` `overview-title` `overview-title-text` `overview-close` `overview-mini` `overview-ring` `overview-space` `overview-space-current` `overview-space-over` `overview-new-space` |
 | Halves of the screen, and dragging | `snap` `snap-picker` `snap-tile` `snap-tile-chosen` `snap-tile-other` `drag-file` |
-| Scroll bars | `scroll-track` `scroll-track-idle` `scroll-thumb` `scroll-thumb-hover` `scroll-thumb-pressed` `scroll-thumb-hidden` `scroll-button` `scroll-button-pressed` `scroll-sign` |
+| Scroll bars | `scroll-track` `scroll-track-idle` `scroll-thumb` `scroll-thumb-hover` `scroll-thumb-pressed` `scroll-thumb-hidden` `scroll-button` `scroll-button-pressed` `scroll-sign`. If there is nothing to scroll, `scroll-track-empty` `scroll-button-disabled` `scroll-sign-disabled`. For each direction, `scroll-sign-up` `scroll-sign-down` `scroll-sign-left` `scroll-sign-right`, which are turned as the usual sign needs, unless they have `rotate-0`. In the thumb, `scroll-grip`, also with `scroll-grip-horizontal`. Between two of them, `scroll-corner` |
 
 A name that nobody uses does nothing.

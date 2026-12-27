@@ -59,6 +59,8 @@ pub enum KindState {
         /// Drag start position (viewport-relative client-x/y coordinates).
         drag_start_pos: f64,
         drag_start_scroll: f64,
+        /// The same across the scroll bar.
+        drag_start_cross: f64,
         /// Track pixel size at drag start (derived from thumb pixel size / thumb_pct).
         drag_track_size: f64,
         content_size: f64,
@@ -69,6 +71,8 @@ pub enum KindState {
         fade_visible: bool,
         /// Which button at its ends is pressed: that towards the end, or the other one.
         arrow: Option<bool>,
+        /// Where the track is pressed, from 0 to 1. The thumb goes there page by page.
+        page_to: Option<f64>,
     },
     ScrollView {
         scroll_x: f64,
@@ -193,6 +197,7 @@ impl ControlState {
                     thumb_pressed: false,
                     track_hover: false,
                     drag_start_pos: 0.0,
+                    drag_start_cross: 0.0,
                     drag_start_scroll: 0.0,
                     drag_track_size: 0.0,
                     content_size,
@@ -200,6 +205,7 @@ impl ControlState {
                     scroll_overflow: 0.0,
                     fade_visible: false,
                     arrow: None,
+                    page_to: None,
                 }
             }
             ControlKind::ScrollView => {
@@ -366,9 +372,11 @@ impl ControlState {
                 thumb_pressed,
                 track_hover,
                 arrow,
+                page_to,
                 ..
             } => {
                 *arrow = None;
+                *page_to = None;
                 *thumb_hover = false;
                 *thumb_pressed = false;
                 *track_hover = false;

@@ -87,8 +87,9 @@ impl Window {
             false => "skin-titlebar-lines",
         };
         let (left, right) = self.paddings().reach;
+        let height = self.stripes_height();
         let class = |margins: String| {
-            let class = format!("flex-1 h-[14px] pointer-events-none {margins} {look}");
+            let class = format!("flex-1 h-[{height}px] pointer-events-none {margins} {look}");
             Prop::val("class", class)
         };
         let mut stripes = Vec::new();
@@ -114,6 +115,11 @@ impl Window {
         let icon = self.app_icon.iter();
         props.extend(icon.map(|icon| Prop::val("background-image", icon.clone())));
         Some(props)
+    }
+
+    /// How high the lines next to the title are. That is even, so that they end with the same color.
+    fn stripes_height(&self) -> f64 {
+        2.0 * (self.look.bar() * 0.27 + 0.62).floor()
     }
 
     pub fn expand_bar<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
@@ -148,7 +154,7 @@ impl Window {
                 em.upsert_with("view", &part("proxy"), &props, |em| {
                     let icon = [
                         Prop::val("path", self.path.clone()),
-                        Prop::val("size", "18"),
+                        Prop::val("size", (self.bar() - 2.0).min(18.0).to_string()),
                         Prop::val("class", "pointer-events-none"),
                     ];
                     em.upsert("file-icon", &part("file"), &icon)

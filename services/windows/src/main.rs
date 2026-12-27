@@ -1422,9 +1422,15 @@ impl Daemon {
             })?,
             (EventKind::PointerDown, _) if action.is_some() => {
                 // The first touch only shows what there is, unless one can see that already.
-                let are_dots = self.look.signs == Signs::Dots;
+                let signs = self.look.signs;
                 self.use_controls(id, |u| {
-                    u.skips_click = are_dots && is_touch && button.is_some() && !u.by_touch;
+                    let was_hidden = match signs {
+                        Signs::Dots => true,
+                        Signs::Squares => false,
+                        // Themes can hide those of windows that aren't active.
+                        Signs::Boxes => u.was_behind,
+                    };
+                    u.skips_click = was_hidden && is_touch && button.is_some() && !u.by_touch;
                     if u.skips_click {
                         (u.is_open, u.by_touch) = (true, true);
                     }
@@ -1536,6 +1542,9 @@ impl Daemon {
             if part == "root" {
                 self.show_handles()?;
                 self.close_controls(prop(props, "target").unwrap_or_default())?;
+                if let Some(window) = self.windows.get_mut(&id) {
+                    window.usage.was_behind = !window.active;
+                }
             }
         }
         // What waits for a dialog doesn't get clicks. Its buttons work, and it can be moved.

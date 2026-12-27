@@ -7,13 +7,13 @@
 use crate::props::types::parse_f32;
 use bevy::prelude::*;
 
-use crate::props::text::TextProps;
+use crate::props::text::{Shade, TextProps};
 use crate::props::types::*;
 use crate::props::view::ViewProps;
 use crate::style::breakpoint::Widths;
 use crate::style::color::parse_color;
 use crate::style::palette::tailwind_color;
-use crate::style::shadow::parse_box_shadow;
+use crate::style::shadow::{parse_box_shadow, parse_text_shadow};
 use crate::style::theme::Theme;
 use crate::transition::config::{
     EaseFn, TransitionProperty, tw_transition_colors, tw_transition_default, tw_transition_opacity,
@@ -112,7 +112,14 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.line_through = Some(false);
         }
         "line-through" => props.line_through = Some(true),
-        "text-shadow" => props.text_shadow = Some(true),
+        "text-shadow" => {
+            props.shade = Some(Shade::default());
+            return;
+        }
+        "text-shadow-none" => {
+            props.shade = None;
+            return;
+        }
         "text-center" => {
             props.text_align = Some(ByoTextAlign::Center);
             return;
@@ -182,6 +189,16 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             _ => arbitrary.and_then(parse_f32),
         };
         props.line_height = factor.or(props.line_height);
+        return;
+    }
+
+    // The same letters behind it: text-shadow-[1px_1px_0_white], or text-shadow-{color}
+    if let Some(rest) = class.strip_prefix("text-shadow-") {
+        if let Some(shade) = bracketed(rest).and_then(|s| parse_text_shadow(&s)) {
+            props.shade = Some(shade);
+        } else if let Some(color) = parse_color_class(rest, props.ink) {
+            props.shade.get_or_insert_default().color = color;
+        }
         return;
     }
 
@@ -1165,6 +1182,15 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         } else if let Some(color) = parse_color_class(rest, ink) {
             props.border_color = Some(ByoColor(color));
         }
+        return;
+    }
+
+    // Of what is drawn in it, whatever shape that has: drop-shadow-[1px_1px_0_white]
+    if let Some(rest) = class.strip_prefix("drop-shadow-") {
+        let none = (rest == "none").then(|| rest.to_owned());
+        props.drop_shadow = none
+            .or_else(|| bracketed(rest))
+            .or(props.drop_shadow.take());
         return;
     }
 
@@ -2744,7 +2770,21 @@ mod tests {
 
     #[test]
     fn text_shadow() {
-        assert_eq!(text_props_from("text-shadow").text_shadow, Some(true));
+        let shade = |class| text_props_from(class).shade;
+        assert_eq!(shade("text-shadow"), Some(Shade::default()));
+        assert_eq!(shade("text-shadow text-shadow-none"), None);
+        let white = Shade {
+            offset: Vec2::ONE,
+            color: any_color("white").unwrap(),
+        };
+        assert_eq!(shade("text-shadow-[1px_1px_0_#fff]"), Some(white));
+        assert_eq!(
+            shade("text-shadow-[1px_1px] text-shadow-white"),
+            Some(white)
+        );
+        assert_eq!(shade("text-shadow-what"), None);
+        let icon = props_from("drop-shadow-[1px_1px_0_white]");
+        assert_eq!(icon.drop_shadow.as_deref(), Some("1px 1px 0 white"));
     }
 
     #[test]

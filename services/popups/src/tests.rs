@@ -58,7 +58,15 @@ fn has_not(out: &str, part: &str) {
 fn themes_can_have_plain_menus() {
     let mut t = start();
     t.send("+appearance settings:look menu-look=plain");
-    has(&t.send(MENU), "skin-menu skin-menu-plain");
+    let out = t.send(MENU);
+    has(&out, "skin-menu skin-menu-plain");
+    // What has a menu of its own has a triangle, not a character.
+    has(&out, "skin-menu-arrow");
+    has_not(&out, "›");
+    has(
+        &t.send("!pointerenter 1 p1-l0-i3"),
+        "skin-menu-arrow-active",
+    );
     let out = t.send("!pointerenter 0 p1-l0-i0");
     has(&out, "skin-menu-item-active skin-menu-item-plain");
     has(&out, "skin-menu-item-label-active");

@@ -38,9 +38,67 @@ Page Up and Down, Home and End for steppers.
 ## Looks
 
 What they look like is up to the [theme](../../assets/themes/THEMES.md): the daemon only says `skin-button skin-button-hover`, and the
-compositor knows which classes that is. Whatever is in `class` comes after that. Two things in the `appearance` object change how
-they are made: with `scroll-bars=always`, those of a `scroll-view` have their own space, as with
-`scrollbar=classic`, and with `scroll-arrows` buttons at their ends, too, which scroll as long as they are held.
+compositor knows which classes that is. Whatever is in `class` comes after that. Some things in the `appearance` object change how
+they are made: with `switch-look=button`, a `switch` is a button with a light, which stays down while it is on. With
+`group-look=etched`, the title of a `form-group` is in the line around it, and there are no lines between rows. With `tab-look=folder`, tabs
+stick out of the page, and with `stepper-look=stacked`, the buttons of a `stepper` are arrows above each other. With `scroll-bars=always`,
+the bars of a `scroll-view`, and so of lists, have their own space, as with `scrollbar=classic`, also if there is nothing to scroll.
+With `scroll-arrows`, they have buttons, one at each end (`ends`) or both after the track (`together`).
+
+Buttons of such bars go on by a line, and a press on the track by a page, as long as they are held. The middle button, or Shift, goes
+where one presses.
+A `slider` with up to 20 steps has a line for each of them if the theme has any, and `ticks=11` says how many, or `ticks=0` that there are none.
+
+## Scrolling
+
+What scrolls is a `scroll-view`, so it has the scroll bars of the theme:
+
+```
++scroll-view page class="w-full flex-1 min-h-0 flex-col gap-3 p-5" events=scroll { +view … }
+```
+
+It is used like a view with `overflow-y-scroll`, with the same `class`. To make one of such a view, change its type, and leave out
+the `overflow-` class:
+
+- Classes about what is in it (`flex-col`, `flex-row`, `flex-wrap`, `gap-…`, `items-…`, `justify-…`, and paddings, also `pb-safe-…`)
+  count for the content, so paddings scroll with it. All others, such as sizes, colors, borders and corners, are for what is
+  around it. A skin with paddings is there, too, so these don't scroll.
+- It is as high as its content, up to a `max-h-…`, or as high as `flex-1 min-h-0`, `h-full` or `h-40` say.
+- `direction` is `vertical`, `horizontal` instead of `overflow-x-scroll`, or `both`.
+- `.scroll-to`, `.scroll-by`, `scroll-x`, `scroll-y` and `default-scroll-y` are as with a view, and `.reveal` works for all that is in it.
+- `events` can have `scroll` and `resize`. `!scroll` has `scroll-x` and `scroll-y`, and `!resize` has `width`, `height`,
+  `content-width` and `content-height`. Without `events`, it sends both.
+- For other events, `focusable`, `cursor`, `background-color` and other props of views, put it into a view that has them.
+- Patches are for the new type, too: `@scroll-view page class=…`. The scroll position stays.
+- `scrollbar` is `modern`, `classic`, or `none` for no bars. Leave it out, so that the theme decides.
+
+## Settings
+
+Settings and dialogs are made of groups with rows, which look the same everywhere, and as the theme wants:
+
+```
++form-group reading title="Reading" note="What is on websites stays as it is." {
+  +form-row size label="Text size" note="100 %" { +slider scale plain … }
+  +form-row contrast label="More contrast" { +switch high … }
+  +form-row theme label="Theme" stacked=auto { +view themes … }
+  +form-row about { +text … }
+}
+```
+
+| Type | Props |
+|---|---|
+| `form-group` | `title`, `note` for all of it, `hidden`, `class` |
+| `form-row` | `label`, `note`, `icon` with names for an [`icon`](../icons/ICONS.md), `hidden`, `disabled`, `stacked`, `class` |
+
+- What is in a row is at the right, and there are lines between rows. One can have several things next to each other. Without a
+  `label`, what is in it has all of the width.
+- `stacked` puts it below the label, and `stacked=auto` only if there are less than 448 px, for something wide. All others do that
+  below 288 px. As in [classes](../../system/compositor/THEME.md#classes-for-some-sizes-only), the closest `@container` counts.
+- A click on the label changes the `switch` or `checkbox` that is directly in the row, if there is only one. Controls of this
+  daemon without a `label` or an `aria-label` are called like their row, for screen readers.
+- `disabled` only makes the label faint. The control needs its own.
+- There is no space around a group. Those below each other should be in something with `gap-5`.
+- Rows belong directly into a group. In something else, the first one has a line above it, too.
 
 ## Icons
 

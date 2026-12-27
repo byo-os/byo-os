@@ -55,14 +55,16 @@ As classes, they can have the colors of the palette. `_` is a space:
 | `edge-sunken`, `edge-field` | one or two lines around what is lower |
 | `edge-etched` | a groove |
 | `edge-[edge-light_edge-dark,#fff_#808080]` | any others |
-| `edge-dotted` | one more line of dots in `fg`, inside of the others, for what has the focus |
+| `edge-dotted` | one more line of dots in `fg`, a pixel inside of the others, for what has the focus |
 | `edge-none` | nothing, also no dots |
 
 - A line is as wide as a logical pixel, but always whole pixels of the screen, so it is sharp with any scale. Where two sides meet, each
   has its half of the corner.
 - They take no space, and are over the background and below what is inside. There are up to 8.
-- They are inside of a `border`. If that is wider than all of them, they are at its outside instead, as on the frame of a window.
-- They are straight. Round corners cut them off.
+- They are inside of a `border`. If that is wider than all of them, or at least 3 px, they are at its outside instead, as on the frame of
+  a window. There can be more of them than such a frame is wide.
+- They follow round corners, also those of a circle. The light comes from the top left there, too: half of the corners at the top right
+  and the bottom left has the first color, and the other half the second one.
 
 ## Lines and checks
 
@@ -76,6 +78,16 @@ whole pixels of the screen if it isn't tilted. `bg-checks` has squares as large 
 
 There is one of these for a view, on top of its other background. All that look the same are drawn with the same material, so it
 doesn't matter how many there are.
+
+## Shadows of text and icons
+
+`text-shadow-[1px_1px_0_white]` has the same letters behind a text, 1 px to the right and below, as disabled text has in some themes.
+It is always sharp. `text-shadow` alone is something dark for text on pictures, `text-shadow-white` changes its color, and
+`text-shadow-none` takes it away. As a prop, it is `text-shadow="1px 1px white"`. It goes on the text itself, so in skins it is for those of
+labels, such as `button-label-disabled`.
+
+`drop-shadow-[1px_1px_0_white]` is the same for a view, and has the shape of what is drawn in it, such as an icon. Each of these is drawn
+into a texture first, so it isn't for hundreds of them.
 
 ## Text on other colors
 

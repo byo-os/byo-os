@@ -5,6 +5,24 @@ use byo::{FromProps, ToProps};
 
 use super::types::*;
 
+/// The shadow of a text, which isn't blurred
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Shade {
+    /// In logical pixels
+    pub offset: Vec2,
+    pub color: Color,
+}
+
+impl Default for Shade {
+    /// Something dark, 1 px lower, for text on pictures
+    fn default() -> Self {
+        Self {
+            offset: Vec2::new(0.0, 1.0),
+            color: Color::BLACK.with_alpha(0.7),
+        }
+    }
+}
+
 /// Persistent component storing all BYO props for a `text` entity.
 #[derive(Component, Debug, Default, Clone, FromProps, ToProps)]
 pub struct TextProps {
@@ -37,8 +55,11 @@ pub struct TextProps {
     /// Language as in HTML (e.g. `ja`), which decides how to write characters that
     /// several languages share. It is guessed without this.
     pub lang: Option<String>,
-    /// Something dark behind it, 1 px lower, for text on pictures
-    pub text_shadow: Option<bool>,
+    /// The same letters behind it, as in CSS, but always sharp: `1px 1px white`
+    pub text_shadow: Option<String>,
+    /// What classes say about that
+    #[prop(skip)]
+    pub shade: Option<Shade>,
     pub underline: Option<bool>,
     pub line_through: Option<bool>,
     /// Parts in other styles, such as `0-5 font-bold, 7-9 text-accent`, in characters
