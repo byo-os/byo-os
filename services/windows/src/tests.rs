@@ -1345,6 +1345,23 @@ fn pictures_grow_from_where_they_were() {
 }
 
 #[test]
+fn windows_want_attention_until_someone_looks() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.open("b", "width=400 height=300");
+    let wants = "width=400 height=300 attention";
+    let out = t.open("a", wants);
+    has(&out, "view=app_-a-root attention");
+    let out = t.send(".activate app:a");
+    has(&out, "+window-info app_-a-info");
+    assert!(!out.contains("attention"));
+    // It doesn't again before the app says so again.
+    assert!(!t.send(".activate app:b").contains("attention"));
+    t.open("a", "width=400 height=300");
+    has(&t.open("a", wants), "attention");
+}
+
+#[test]
 fn docks_say_where_windows_go() {
     let mut t = Test::new();
     t.send("+dock-place launcher:place-1 window=app:a x=300 y=750 width=40 height=40");
@@ -1358,6 +1375,15 @@ fn docks_say_where_windows_go() {
     let shift = t.window("a").shift;
     assert_eq!((shift.x, shift.opacity), (120.0, 1.0));
     assert!(!t.later(500).contains("hidden"));
+    // Nobody sees it there, until someone shows what it looks like.
+    t.send("@dock-place launcher:place-1 ~shows");
+    t.later(500);
+    assert!(t.window("a").is_gone);
+    t.send("@dock-place launcher:place-1 draws");
+    t.later(500);
+    let window = t.window("a");
+    assert!(!window.is_gone && window.shift.opacity == 0.0);
+    t.send("@dock-place launcher:place-1 ~draws shows");
     // All windows are also those that are minimized.
     t.send(".show-windows windows:manager seat=c:s");
     assert!(t.0.is_picked_from("app:a") && t.window("a").minimized);
@@ -1834,6 +1860,13 @@ fn sheets_that_are_windows() {
     );
     has(&out, "content=Notes");
     has(&out, "+view app_-c-bottomright ");
+    // So has one that says its title itself.
+    let out = t.open(
+        "d",
+        "width=300 height=200 parent=c sheet title=Sure heading",
+    );
+    has(&out, "content=Notes");
+    t.send("-app-window d");
     // All of them are parts of the first one.
     t.send(".show-windows windows:manager seat=c:s");
     let shown = ["a", "b", "c"].map(|w| t.0.is_picked_from(&format!("app:{w}")));
@@ -1893,4 +1926,187 @@ fn themes_change_dialogs_that_are_open() {
     has(&out, "emerge-flat=true");
     assert!(t.window("b").is_sheet());
     assert_eq!(t.at("b"), (250.0, 136.0));
+}
+
+const REMOTE: &str = "app-remote_office_notes";
+
+fn remote_window(t: &mut Test, props: &str) -> String {
+    t.send(&format!(
+        "?expand 900 {REMOTE}:w kind=app-window width=400 height=300 {props}"
+    ))
+}
+
+#[test]
+fn windows_of_other_computers_say_so() {
+    let mut t = Test::new();
+    // An app can't get rid of it, also if nobody has said yet where it is from.
+    let out = remote_window(&mut t, "title=Notes");
+    has(&out, "-badge class=\"absolute");
+    has(&out, "content=Remote ");
+    let object = format!("remote:s1 process={REMOTE} computer=office name=Office can-wait");
+    let out = t.send(&format!("+remote-app {object} state=on"));
+    has(&out, "content=Office ");
+    assert!(!out.contains("-lost"), "{out}");
+    // It is still there while `byo-remote` starts again.
+    let out = t.send("-remote-app remote:s1");
+    assert!(!out.contains("content=Remote"), "{out}");
+    // Others don't have one.
+    let out = t.open("a", "width=400 height=300 title=Office");
+    assert!(!out.contains("app_-a-badge"), "{out}");
+}
+
+#[test]
+fn the_badge_is_next_to_a_toolbar() {
+    let mut t = Test::new();
+    remote_window(&mut t, "decorations=overlay bar-height=toolbar");
+    let id = format!("{REMOTE}:w");
+    let alone = t.0.windows[&id].covered().right;
+    t.send(&format!(
+        "+remote-app remote:s1 process={REMOTE} name=\"Computer in the attic\" state=on"
+    ));
+    let window = &t.0.windows[&id];
+    assert!(window.covered().right > alone && alone > 0.0);
+    let out = remote_window(&mut t, "decorations=none");
+    has(&out, "-badge class=\"absolute");
+}
+
+#[test]
+fn a_lost_connection() {
+    let mut t = Test::new();
+    remote_window(&mut t, "");
+    let prefix = t.0.windows[&format!("{REMOTE}:w")].prefix.clone();
+    let object = format!("+remote-app remote:s1 process={REMOTE} name=Office");
+    t.send(&format!("{object} state=on"));
+    let out = t.send(&format!("{object} state=lost can-wait trying"));
+    has(&out, "Connection to “Office” lost");
+    has(&out, "Reconnecting…");
+    has(&out, &format!("+button {prefix}-reconnect label=Reconnect"));
+    has(
+        &t.send(&format!("!press 0 {prefix}-reconnect")),
+        ".reconnect remote:s1",
+    );
+    let out = t.send(&format!("{object} state=gone"));
+    has(&out, &format!("-view {prefix}-lost"));
+    has(&out, "The app is no longer running on “Office”");
+    has(
+        &t.send(&format!("!press 1 {prefix}-reopen")),
+        ".reopen remote:s1",
+    );
+    has(
+        &t.send(&format!("!press 2 {prefix}-endremote")),
+        ".end remote:s1",
+    );
+    let out = t.send(&format!("{object} state=on"));
+    has(&out, &format!("-view {prefix}-lost"));
+    assert!(!out.contains("no longer"), "{out}");
+}
+
+/// Two screens next to each other. The second one has no panel.
+fn two_screens() -> Test {
+    let mut t = Test::new();
+    let out = t.send(TWO);
+    has(&out, "#tap view!pointerdown");
+    t.send("+reserve panel:space top=30");
+    t
+}
+
+const TWO: &str = "+screen c:dp-1 name=Left x=0 y=0 width=1000 height=800 scale=1 main \
+                   +screen c:dp-2 name=Right x=1000 y=0 width=600 height=500 scale=1";
+
+#[test]
+fn windows_open_on_the_screen_that_someone_uses() {
+    let mut t = two_screens();
+    t.open("a", "width=400 height=300");
+    assert!(t.at("a").0 < 1000.0 && t.at("a").1 >= 30.0);
+    // Someone presses something of another program there.
+    t.send("!pointerdown 5 panel:bar tap client-x=1200 client-y=10 seat=c:s");
+    let out = t.open("b", "width=400 height=300");
+    has(&out, "max-width=600 max-height=464 ");
+    has(&out, "c:dp-2");
+    assert!(t.at("b").0 >= 1000.0, "{:?}", t.at("b"));
+    // Or the app says where.
+    t.open("c", "width=200 height=100 x=20 y=200");
+    assert_eq!(t.0.display(t.window("c").space).key, "dp-1");
+    // Each screen shows its own desktop.
+    assert_eq!(t.window("a").shift.opacity, 1.0);
+    assert_eq!(t.window("b").shift.opacity, 1.0);
+    t.open("d", "width=200 height=100 parent=b");
+    assert_eq!(t.window("d").space, t.window("b").space);
+}
+
+#[test]
+fn dragging_to_another_screen() {
+    let mut t = two_screens();
+    t.open("a", "width=300 height=200 x=500 y=236");
+    t.pointer("pointerdown", "app_-a-bar", 550, 210);
+    t.pointer("pointermove", "app_-a-root", 560, 210);
+    t.pointer("pointermove", "app_-a-root", 1100, 210);
+    assert_eq!(t.0.display(t.window("a").space).key, "dp-2");
+    // At the right edge of that one
+    t.pointer("pointermove", "app_-a-root", 1599, 250);
+    let out = t.pointer("pointerup", "app_-a-root", 1599, 250);
+    has(&out, "width=300 height=464 x=1300 y=36 radius=0 mode=right");
+    // It is still there when it gets smaller.
+    t.send(".unmaximize app:a");
+    assert!(t.at("a").0 > 1000.0, "{:?}", t.at("a"));
+}
+
+#[test]
+fn the_full_screen_is_only_one_of_them() {
+    let mut t = two_screens();
+    t.open("a", "width=300 height=200 x=100 y=136");
+    t.open("b", "width=300 height=200 x=1100 y=136");
+    let out = t.send(".fullscreen app:b");
+    has(&out, "width=600 height=500 x=1000 y=0 ");
+    t.later(1000);
+    assert_eq!(t.window("a").shift.opacity, 1.0);
+    // What is on another desktop isn't drawn on the screen next to it.
+    t.send(".unfullscreen app:b");
+    t.send(".activate app:a");
+    t.send(".new-space c:manager");
+    t.later(1000);
+    assert!(t.window("a").is_gone);
+    assert!(!t.window("b").is_gone);
+}
+
+#[test]
+fn moving_to_another_screen() {
+    let mut t = two_screens();
+    t.open("a", "width=300 height=200 x=100 y=136");
+    let menu = t.send("!pointerdown 0 app_-a-bar client-x=150 client-y=110 button=2 seat=c:s");
+    has(
+        &menu,
+        "+menu-item window-menu-screen-dp-2 label=\"Move to Right\"",
+    );
+    t.send("!activate 0 window-menu-screen-dp-2 seat=c:s");
+    assert_eq!(t.at("a"), (1100.0, 100.0));
+    t.send(".maximize app:a");
+    let out = t.send(".to-screen app:a to=next");
+    has(&out, "width=1000 height=734 x=0 y=66 ");
+    assert_eq!(t.window("a").mode, Mode::Maximized);
+}
+
+#[test]
+fn a_screen_vanishes_and_comes_back() {
+    let mut t = two_screens();
+    t.open("a", "width=300 height=200 x=1100 y=136");
+    t.open("b", "width=300 height=200 x=1200 y=236");
+    let out = t.send("-screen c:dp-2");
+    has(&out, "#untap view!pointerdown");
+    assert_eq!(t.at("a"), (100.0, 100.0));
+    assert_eq!(t.window("a").space, t.0.spaces.current);
+    assert_eq!(t.0.spaces.list.len(), 1);
+    // Whoever moves one of them wants it to stay.
+    t.pointer("pointerdown", "app_-b-bar", 250, 210);
+    t.pointer("pointermove", "app_-b-root", 300, 250);
+    t.pointer("pointermove", "app_-b-root", 350, 250);
+    t.pointer("pointerup", "app_-b-root", 350, 250);
+    let b = t.at("b");
+    t.send("+screen c:dp-2 name=Right x=1000 y=100 width=600 height=500 scale=1");
+    assert_eq!(t.at("a"), (1100.0, 200.0));
+    assert_eq!(t.0.display(t.window("a").space).key, "dp-2");
+    assert_eq!(t.at("b"), b);
+    // All that is on a screen moves with it.
+    t.send("+screen c:dp-2 name=Right x=-600 y=0 width=600 height=500 scale=1");
+    assert_eq!(t.at("a"), (-500.0, 100.0));
 }

@@ -93,7 +93,7 @@ impl Daemon {
         if self.overview.is_none() {
             return self.show_space(space, seat);
         }
-        self.spaces.current = space;
+        self.spaces.show(space);
         overview_focus(self, seat)
     }
 
@@ -127,7 +127,7 @@ impl Daemon {
     fn toggle_desktop(&mut self, seat: &str) -> io::Result<()> {
         if let Some(peek) = self.peek.take() {
             if self.spaces.list.iter().any(|s| s.id == peek.from) {
-                self.spaces.current = peek.from;
+                self.spaces.show(peek.from);
             }
             // Someone has used the desktop in between.
             if self.active().is_none() {
@@ -144,7 +144,7 @@ impl Daemon {
         }
         self.end_swipe();
         let from = self.spaces.current;
-        self.spaces.current = self.spaces.desktop_near(from);
+        self.spaces.show(self.spaces.desktop_near(from));
         self.peek = Some(Peek { from });
         Ok(())
     }
@@ -155,6 +155,8 @@ impl Daemon {
         flag_if(&mut props, "overview", self.is_overview_open());
         flag_if(&mut props, "desktop-shown", self.peek.is_some());
         flag_if(&mut props, "title-bar-used", self.uses_full_bar());
+        // The one that someone uses
+        props.extend(self.screen_prop(self.spaces.current));
         if self.manager.told.as_ref() != Some(&props) {
             em.upsert("window-manager", MANAGER, &props)?;
             self.manager.told = Some(props);
@@ -285,8 +287,7 @@ impl Daemon {
         }
         if !self.spaces.is_full(window.space) {
             all.push(line);
-            let desktops = self.spaces.list.iter().filter(|s| s.full.is_none());
-            let desktops: Vec<u64> = desktops.map(|s| s.id).collect();
+            let desktops = self.spaces.desktops(window.space);
             if desktops.first() != Some(&window.space) {
                 all.push(("space-previous", "Move to Previous Space", false));
             }
@@ -321,6 +322,18 @@ impl Daemon {
         let mut page = Page::new(());
         page.put_with("popup", MENU, &props, |page| {
             let items = self.window_menu(&id, at.is_none());
+            let mut items: Vec<_> = (items.into_iter())
+                .map(|(name, label, is_checked)| (name.to_owned(), label.to_owned(), is_checked))
+                .collect();
+            let others = self.other_screens(&id);
+            if !others.is_empty() {
+                // Before the line above all windows
+                let all = items.iter().position(|(name, ..)| name == "windows");
+                let at = all.map_or(items.len(), |i| i.saturating_sub(1));
+                let others = others.into_iter().map(|(name, label)| (name, label, false));
+                let line = (String::new(), String::new(), false);
+                items.splice(at..at, std::iter::once(line).chain(others));
+            }
             for (i, (name, label, is_checked)) in items.into_iter().enumerate() {
                 if name.is_empty() {
                     let props = [val("type", "separator")];
@@ -354,6 +367,9 @@ impl Daemon {
             "windows" => self.act("show-windows", seat).map(|_| ()),
             "minimize" => self.minimize(id, seat),
             "close" => self.emit("close", id, &[]),
+            _ if name.starts_with("screen-") => {
+                self.move_to_screen(id, &name["screen-".len()..], seat)
+            }
             _ => match (name.strip_prefix("space-"), Tile::parse(name)) {
                 (Some(to), _) => self.message("to-space", id, &[val("to", to), val("seat", seat)]),
                 (_, Some(tile)) if mode == Mode::Tile(tile) => self.set_mode(id, Mode::Floating),

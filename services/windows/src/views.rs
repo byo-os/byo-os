@@ -214,6 +214,8 @@ struct Place {
     area: Area,
     /// The window stays visible there.
     shows: bool,
+    /// Nobody sees it there, but someone shows what it looks like elsewhere.
+    draws: bool,
     /// How long it takes to get there from where the place was before, or nothing if it is there at once
     takes: Option<u32>,
 }
@@ -257,6 +259,7 @@ impl Daemon {
         Some(Place {
             area,
             shows: is(place, "shows"),
+            draws: is(place, "draws"),
             takes: text(place, "takes").parse().ok().filter(|ms| *ms <= 2000),
         })
     }
@@ -285,7 +288,8 @@ impl Daemon {
                 ..Shift::default()
             };
         }
-        let Size { w, h } = self.screen;
+        let Area { at, size } = self.screen(window.space);
+        let Size { w, h } = size;
         let to = match self.dock_side() {
             Side::Left => Point { x: 0.0, y: h / 2.0 },
             Side::Top => Point { x: w / 2.0, y: 0.0 },
@@ -294,8 +298,8 @@ impl Daemon {
         };
         let from = frame.center();
         Shift {
-            x: to.x - from.x,
-            y: to.y - from.y,
+            x: at.x + to.x - from.x,
+            y: at.y + to.y - from.y,
             scale: 0.1,
             opacity: 0.0,
             fades_late: true,
@@ -306,7 +310,7 @@ impl Daemon {
     /// Next to the screen, at the side that is the closest, so that one sees the desktop
     fn aside(&self, id: &str) -> Shift {
         let Area { at, size } = self.windows[id].frame();
-        let Size { w, h } = self.screen;
+        let Size { w, h } = self.screen(self.windows[id].space).size;
         let (left, right) = (at.x + size.w, w - at.x);
         let (up, down) = (at.y + size.h, h - at.y);
         let far = left.min(right).min(up).min(down);
@@ -332,7 +336,10 @@ impl Daemon {
             return shift.follow(self.windows[&parent].frame(), window.frame());
         }
         if window.comes_at.is_some() {
-            return self.at_dock(id);
+            return match window.has_faded {
+                true => self.faded(window.space),
+                false => self.at_dock(id),
+            };
         }
         if let Some((origin, _)) = window.arrival {
             return origin.shift(window.frame());
@@ -342,11 +349,14 @@ impl Daemon {
             let at_dock = self.at_dock(id);
             return shown.map_or(at_dock, |shift| self.pulled(at_dock, shift));
         }
+        if self.fades(id) {
+            return self.faded(window.space);
+        }
         let spaces = &self.spaces;
-        if window.space != spaces.current {
+        if !spaces.is_shown(window.space) {
             let far = spaces.index(window.space) as f64 - spaces.index(spaces.current) as f64;
             return self.slid(Shift {
-                x: far * (self.screen.w + BETWEEN),
+                x: far * (self.screen(window.space).size.w + BETWEEN),
                 ..Shift::default()
             });
         }
@@ -373,15 +383,18 @@ impl Daemon {
             let is_picked = self.is_picked_from(&root);
             let place = self.place_in_dock(&self.group(&id));
             let shows = place.as_ref().is_some_and(|p| p.shows);
+            let draws = shows || place.as_ref().is_some_and(|p| p.draws);
             let (can_morph, is_dragged) = (self.can_morph(&id), self.is_dragged(&id));
             let in_overview = self.overview.is_some();
+            let fades = self.fades(&id);
             let window = self.windows.get_mut(&id).expect("it is there");
             let was_gone = window.is_gone;
             let was_in_dock = window.in_dock;
             let was_moving = (window.growth.is_some(), window.morph.is_some());
-            if window.minimized && !is_picked {
+            if fades || (window.minimized && !is_picked) {
+                window.has_faded = fades;
                 window.comes_at = None;
-                if shows {
+                if draws && !fades {
                     (window.is_gone, window.gone_at) = (false, None);
                 } else if !window.is_gone && window.gone_at.is_none() {
                     window.gone_at = Some(now + MOVES);

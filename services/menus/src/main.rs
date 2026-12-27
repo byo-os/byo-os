@@ -24,7 +24,7 @@ use define::{Bars, Item};
 use keys::Keys;
 use standard::Standard;
 
-const OBSERVED: [&str; 10] = [
+const OBSERVED: [&str; 11] = [
     "key-bindings",
     "console",
     "window-info",
@@ -35,6 +35,7 @@ const OBSERVED: [&str; 10] = [
     "menu",
     "menu-item",
     "space",
+    "screen",
     "characters",
 ];
 
@@ -682,6 +683,7 @@ impl Menus {
             });
             making.item(page, "window-full", "Full Screen", &props, full);
             making.spaces(page, &spaces);
+            making.screens(page, &self.tree.objects_of_type("screen"));
             making.item(page, "window-close", "Close", &[], tell("close"));
             making.tabs(page, &standard);
             making.rest_of_window(page, &standard);

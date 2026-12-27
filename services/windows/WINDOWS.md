@@ -22,8 +22,10 @@ other object:
 | `fixed`                     | It can't be resized                                        |
 | `app-id`                    | The name of the app, as in `org.gnome.Calculator`          |
 | `unlisted`                  | A flag: docks don't show it, as it belongs to the desktop itself |
+| `attention`                 | A flag: the app wants someone to look at the window. Docks show that until someone does. To do it again, take it away first |
 | `icon`                      | An image, for apps that aren't [installed](../apps/APPS.md) |
 | `parent`                    | The window that a dialog is about. It stays above that     |
+| `heading`                   | The content begins with the title. If it is a dialog with a title bar, that has the name of the app instead |
 | `modal`                     | The parent waits for it, so it gets the focus in its place |
 | `sheet`                     | With a `parent`: it is a [sheet](#sheets)                  |
 | `decorations=overlay`       | There is no title bar, unless a [theme](#themes) wants one. [Our buttons](#our-buttons-on-your-content) are on top of the content |
@@ -236,6 +238,13 @@ Apps with `decorations=overlay` have the same in their toolbar, with a `document
 
 What it does nothing with, such as moving the window, is for whatever it is in. See `proxy.rs`.
 
+## Windows of other computers
+
+An app that [`byo-remote`](../remote/REMOTE.md) shows has a badge with the name of its computer at the right of the title bar. If
+there are only our buttons on its content, the badge is next to them, and `safe-corners` has space for it. It depends on
+the name of the process and on the `remote-app` object that `byo-remote` has for it, so an app can neither hide it nor have another name in it. It is
+only gone in the full screen. If the connection is lost, the content is covered by what one can do then: Reconnect, Open Again or Close.
+
 ## Other events
 
 - `!close`: someone wants to close it. The app destroys the window, or asks first.
@@ -300,8 +309,11 @@ it, or whatever should get clicks there, needs a higher one.
 If the place of such a window changes, it is at the new one at once, as when the dock gets to another edge. With `takes=300`,
 it takes 300 ms to get there, and slows down (`ease-out`), such as if the dock does the same to make space for another window.
 
-Where ours are is a setting. In the domain `dock`, `position` is `bottom`, `left` or `right`, `autohide`
-hides the dock until the pointer is at that edge, and with `minimize-into-app`, windows that are minimized
+With `draws`, nobody sees it there, but it goes on being drawn, for whoever
+[shows it elsewhere](../../system/compositor/LAYERS.md#pictures-of-views). Our dock does that while its previews are open.
+
+Where ours are is a setting. In the domain `dock`, `position` is `bottom`, `left` or `right`, `style` can make it
+a [taskbar](../../apps/launcher/TASKBAR.md), `autohide` hides the dock until the pointer is at that edge, and with `minimize-into-app`, windows that are minimized
 are only in the icon of their app. In the domain `panel`, `hide` is `never`, `fullscreen` or `always`: when
 the menu bar is only there if the pointer is at the top. Both can be reached like that in the full screen.
 The key for the menu bar (⌘F10) shows it, too.
@@ -318,8 +330,9 @@ can't be observed, as this daemon draws something else in its place.
 ```
 
 `parent` is there for dialogs, `minimized` is a flag, and those with a higher `order` are in
-front of others. If the app isn't a program of the orchestrator, such as those of Wayland, the
-window says its process as `pid`. It can have an `icon` too, such as `$img(3)`, which docks show if
+front of others. `view` is the ID of the view that it is drawn in, which is one of this daemon.
+`attention` is there until someone looks at a window whose app wants that. If the app isn't a program of the
+orchestrator, such as those of Wayland, the window says its process as `pid`. It can have an `icon` too, such as `$img(3)`, which docks show if
 nobody knows the app. The [messages](#messages) go to the `window`: `.activate notes-app:notes`.
 
 ## Spaces
@@ -340,6 +353,25 @@ There is an object for each, for whoever wants to show them:
 The overview shows all windows of a space next to each other, with the spaces above them. One picks
 a window, or drags it to another space. Those that are minimized are below the others. Arrow keys
 and Tab choose, and Enter picks. Scrolling to the side goes to the space there.
+
+## Several screens
+
+Each [`screen`](../../system/compositor/SCREENS.md) has spaces of its own, and shows one of them. A window belongs to the screen that its
+space is on, which is the one that the pointer drags it to. It fills, or has as its full screen, only that one, and what panels
+[reserve](#panels) counts for the one in their `screen`, or for the main one without that.
+
+New windows open on the screen that someone uses: the one with the active window, or where something was pressed last. If an app says `x` and `y`, they are
+in the plane of all screens. If there are several, `space` and `window-info` have a `screen`, too, and so has the
+`window-manager`, for the one that someone uses. The flag `shown` is on all spaces that a screen shows, but `current` only on one.
+
+`.to-screen notes-app:notes to=compositor:dp-1` moves a window to a screen, or `to=next` or `previous`, as do the menu Window, the menu of the title bar and
+⌃⌥⌘← and → (Ctrl+Alt+Super+left and right). It stays maximized if it was.
+
+If a screen vanishes, what one saw on it goes to the main one, and its other spaces are next to those there. All of that goes back if
+the screen is there again, but for windows that someone has moved since then. See [`screens.rs`](src/screens.rs).
+
+The overview is on the screen that someone uses, and corners of the screen are those of the main one. Spaces fade instead of moving to the side,
+as there may be another screen.
 
 ## All windows at once
 

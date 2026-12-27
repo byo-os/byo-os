@@ -14,6 +14,8 @@ use crate::edges::Pull;
 use crate::growth::Growth;
 use crate::morph::Morph;
 use crate::origin::Origin;
+use crate::remote::Remote;
+use crate::screens::Return;
 use crate::tiles::Tile;
 use crate::views::Shift;
 use crate::{flag, number, prop};
@@ -179,8 +181,13 @@ pub struct Window {
     pub icon: Option<String>,
     /// The one in the title bar, if the look has any there
     pub app_icon: Option<String>,
+    /// If its app runs on another computer
+    pub remote: Option<Remote>,
     /// Docks don't show it, as it belongs to the desktop.
     pub is_unlisted: bool,
+    /// The app wants someone to look at it, and whether that has happened since
+    pub attention: bool,
+    pub is_noticed: bool,
     pub parent: Option<String>,
     pub decorations: Decorations,
     /// How high the part with the buttons is, if they are on top of the content.
@@ -215,6 +222,8 @@ pub struct Window {
     pub flashes: Option<(u8, Instant)>,
     /// Its parent waits for it.
     pub modal: bool,
+    /// Its content begins with the title, so a title bar shouldn't have it, too.
+    has_heading: bool,
     /// How large the content is, as the app says.
     pub size: Size,
     min: Size,
@@ -258,11 +267,16 @@ pub struct Window {
     /// The space that it is in, and the desktop that it goes back to from the full screen
     pub space: u64,
     pub home: u64,
+    /// Where it goes if its screen is there again
+    pub returns: Option<Return>,
     /// Where it is drawn
     pub shift: Shift,
-    /// It has been minimized long enough to be hidden, or when that is so
+    /// It has been minimized long enough to be hidden, or when that is so. With several screens, also
+    /// what is in spaces that one doesn't see.
     pub is_gone: bool,
     pub gone_at: Option<Instant>,
+    /// That is why, and not as it is minimized.
+    pub has_faded: bool,
     /// When it starts to come from the dock
     pub comes_at: Option<Instant>,
     /// The dock shows it, much smaller, while it is minimized.
@@ -306,7 +320,10 @@ impl Window {
             pid: None,
             icon: None,
             app_icon: None,
+            remote: None,
             is_unlisted: false,
+            attention: false,
+            is_noticed: false,
             parent: None,
             decorations: Decorations::Bar,
             bar_height: BAR,
@@ -326,6 +343,7 @@ impl Window {
             app_name: String::new(),
             flashes: None,
             modal: false,
+            has_heading: false,
             size: Size::default(),
             min: MIN_SIZE,
             max: Size::default(),
@@ -351,9 +369,11 @@ impl Window {
             is_grabbed: false,
             space: 1,
             home: 1,
+            returns: None,
             shift: Shift::default(),
             is_gone: false,
             gone_at: None,
+            has_faded: false,
             comes_at: None,
             in_dock: false,
             dock_at: None,
@@ -393,6 +413,7 @@ impl Window {
         window.is_gone = window.minimized;
         window.home = value("space").max(1.0) as u64;
         window.space = window.home;
+        window.returns = prop(saved, "returns").and_then(Return::parse);
         window.order = value("order") as i64;
         window.is_placed = !flag(saved, "unplaced");
         window.is_restored = window.is_placed;
@@ -437,6 +458,8 @@ impl Window {
             props.push(Prop::val(name, format!("{value}")));
         }
         props.extend(self.minimized.then(|| Prop::flag("minimized")));
+        let returns = self.returns.as_ref();
+        props.extend(returns.map(|r| Prop::val("returns", r.text())));
         props.extend((!self.is_placed).then(|| Prop::flag("unplaced")));
         props
     }
@@ -450,6 +473,10 @@ impl Window {
         self.icon = prop(props, "icon").map(str::to_owned);
         self.origin = prop(props, "from").map(Origin::parse);
         self.is_unlisted = flag(props, "unlisted");
+        let attention = flag(props, "attention");
+        if attention != self.attention {
+            (self.attention, self.is_noticed) = (attention, self.active);
+        }
         // The app means one of its own.
         let client = id.split_once(':').map_or("", |(client, _)| client);
         self.parent = prop(props, "parent").map(|p| match p.contains(':') {
@@ -481,6 +508,7 @@ impl Window {
         self.resizable = !flag(props, "fixed");
         self.is_picture = flag(props, "picture");
         self.modal = flag(props, "modal");
+        self.has_heading = flag(props, "heading");
         let size = |w, h| Size {
             w: number(props, w).unwrap_or(0.0).max(0.0),
             h: number(props, h).unwrap_or(0.0).max(0.0),
@@ -540,7 +568,12 @@ impl Window {
         props.extend(self.icon.iter().map(|i| Prop::val("icon", i.clone())));
         props.push(Prop::val("order", self.order.to_string()));
         props.push(Prop::val("space", self.space.to_string()));
-        let flags = [("active", self.active), ("minimized", self.minimized)];
+        props.push(Prop::val("view", format!("{}-root", self.prefix)));
+        let flags = [
+            ("active", self.active),
+            ("minimized", self.minimized),
+            ("attention", self.attention && !self.is_noticed),
+        ];
         props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
         props
     }
@@ -592,7 +625,8 @@ impl Window {
 
     /// What its title bar says
     pub fn shown_title(&self) -> &str {
-        match self.is_dialog && self.title.is_empty() {
+        let is_without = self.title.is_empty() || (self.has_heading && !self.app_name.is_empty());
+        match self.is_dialog && is_without {
             true => &self.app_name,
             false => &self.title,
         }
@@ -760,7 +794,7 @@ impl Window {
             (_, true) => "skin-window skin-window-active",
             (_, false) => "skin-window",
         };
-        format!("absolute {shown} {} {look}", self.corners())
+        format!("absolute {shown} {} {look}", self.rounded())
     }
 
     /// It has a frame around it, instead of a shadow and lines.
@@ -768,7 +802,7 @@ impl Window {
         self.look.has_frame() && !self.is_undecorated()
     }
 
-    fn corners(&self) -> &'static str {
+    fn rounded(&self) -> &'static str {
         match self.radius() > 0.0 || self.shift.is_lifted {
             _ if self.has_frame() => "",
             true if self.is_sheet() => "rounded-b-window",
@@ -838,7 +872,7 @@ impl Window {
         }
         let class = format!(
             "absolute left-0 top-0 w-full h-full pointer-events-none {}",
-            self.corners()
+            self.rounded()
         );
         let outline = if is_shown { INNER } else { "none" };
         [
@@ -978,7 +1012,7 @@ impl Window {
         let corners = match self.bar() > 0.0 && self.mode == Mode::Floating {
             _ if self.has_frame() => "",
             true => "rounded-b-window",
-            false => self.corners(),
+            false => self.rounded(),
         };
         // Where a smaller content ends already, one would see through the window.
         let is_cut = self.is_cut() || self.glides();
@@ -1080,7 +1114,7 @@ impl Window {
         // Below a title bar, it isn't round at the top. What is in it asks the closest view that is round.
         let has_bar = self.decorations == Decorations::Overlay && self.bar() > 0.0;
         let corners = match has_bar && !self.has_mask() {
-            true if !self.corners().is_empty() => "rounded-b-window",
+            true if !self.rounded().is_empty() => "rounded-b-window",
             _ => "",
         };
         let position = if self.is_box() {
@@ -1188,6 +1222,7 @@ impl Window {
             if self.decorations == Decorations::Overlay {
                 self.draw_handle(em)?;
             }
+            self.draw_remote(em)?;
             for (name, props) in self.grips() {
                 em.upsert("view", &part(name), &props)?;
             }

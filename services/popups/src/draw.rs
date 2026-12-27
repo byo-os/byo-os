@@ -45,7 +45,7 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
     let number = popup.number;
     let behind = Part::new("view", popup_id(number), |id, page| {
         let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
-        let props = [
+        let mut props = vec![
             val("class", class),
             val(
                 "events",
@@ -54,6 +54,16 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
             flag("focusable"),
             flag("focus-over"),
         ];
+        // Pressing something on any screen closes it.
+        if let Some(all) = popups.all_screens() {
+            let sides = [
+                ("left", all.x),
+                ("top", all.y),
+                ("width", all.w),
+                ("height", all.h),
+            ];
+            props.extend(sides.map(|(name, v)| val(name, format!("{v}"))));
+        }
         page.put("view", id, &props);
     });
     let object = popups.tree.get(&popup.id);
@@ -74,7 +84,7 @@ fn draw_level(
     page: &mut Page,
 ) {
     let items = popups.items(level);
-    let screen = popups.screen;
+    let screen = popups.screen_of(level.anchor.unwrap_or_default());
     let is_choice = popup.is_some_and(|p| is(p, "choice")) && index == 0;
     let is_list = is_choice && popups.has_lists();
     let at = match (level.anchor, level.size) {
@@ -104,7 +114,7 @@ fn draw_level(
         let anchor = level.anchor.filter(|_| is(p, "match-width"));
         anchor.map_or(own, |a| a.w.max(own))
     });
-    let most = (screen.1 - 2.0 * EDGE).max(60.0);
+    let most = (screen.h - 2.0 * EDGE).max(60.0);
     let is_plain = popups.is_plain();
     let plain = match (is_plain, is_list) {
         (_, true) => "skin-menu-plain skin-select-list",

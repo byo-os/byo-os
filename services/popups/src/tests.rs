@@ -334,3 +334,17 @@ fn press_move_and_release() {
     let out = t.send(&format!("!pointerup 0 p1 {}", at(500, 195)));
     has(&out, "!close 0 a:p");
 }
+
+#[test]
+fn menus_open_on_the_screen_of_their_button() {
+    let mut t = start();
+    t.send(
+        "+screen c:dp-1 x=0 y=0 width=1000 height=800 scale=1 main
+         +screen c:dp-2 x=1000 y=0 width=600 height=500 scale=1",
+    );
+    let out = t.send("+popup a:p at=button { +menu-item a:i label=One }");
+    has(&out, "left=0 top=0 width=1600 height=800");
+    let out =
+        t.send(".measure 0 x=1500 y=450 width=80 height=30 !resize 0 p1-l0 width=200 height=100");
+    has(&out, "left-[1392px] top-[346px]");
+}

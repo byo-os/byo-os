@@ -785,3 +785,42 @@ fn icons_get_another_place() {
     );
     assert!(!panel.tray.is_carrying());
 }
+
+#[test]
+fn a_bar_on_each_screen() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    let one = "+screen c:dp-1 name=Left x=0 y=0 width=1000 height=800 scale=1 main";
+    let out = feed(one);
+    assert!(!out.contains("screen="), "{out}");
+    let out = feed("+screen c:dp-2 name=Right x=1000 y=0 width=600 height=500 scale=1");
+    assert!(out.contains("@view bar screen=c:dp-1") || out.contains("@view bar screen=\"c:dp-1\""));
+    assert!(out.contains("left=0 top=0 width=1600 height=800"), "{out}");
+    let (_, rest) = out
+        .split_once("+reserve space-")
+        .expect("it takes space there, too");
+    let number = rest.split(' ').next().unwrap().to_owned();
+    assert!(out.contains(&format!("+view other-{number} ")), "{out}");
+    // Whoever presses the other one gets the menu there.
+    let target = format!("other-{number}-{}", system::NUMBER);
+    let press = format!("!pointerdown 0 other-{number} target=panel:{target} button=0 seat=c:s");
+    let out = feed(&press);
+    let bar = out.find("c:dp-2").unwrap();
+    assert!(bar < out.find("+popup drop-").unwrap(), "{out}");
+    assert!(out.contains(&format!("-view other-{number}")), "{out}");
+    // Now the main one has the faint bar, but no other space.
+    assert_eq!(number, "2");
+    assert!(
+        out.contains("+view other-1 ") && !out.contains("+view other-2 "),
+        "{out}"
+    );
+    assert!(!out.contains("-reserve"), "{out}");
+    // Notifications are still there.
+    let out = feed("!close 0 drop-0 +window-manager w:manager screen=c:dp-1");
+    assert!(out.contains("c:dp-1"), "{out}");
+    let out = feed("-screen c:dp-2");
+    assert!(
+        out.contains("@view bar ~screen") && out.contains("-reserve space-"),
+        "{out}"
+    );
+}

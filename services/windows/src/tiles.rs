@@ -239,7 +239,7 @@ const PICKER_MOVES: &str = "translate-y physics-spring(420,32), scale physics-sp
 impl Daemon {
     /// Show what would happen if someone dropped the window that they drag here.
     pub fn show_snap(&mut self, id: &str, seat: &str, pointer: Point) -> io::Result<()> {
-        let free = self.free();
+        let free = self.free(self.windows[id].space);
         let around = picker(free);
         let fits = around.size.w + 20.0 <= free.size.w;
         let below = pointer.y - free.at.y;
@@ -292,7 +292,9 @@ impl Daemon {
             return Ok(());
         }
         let old = std::mem::replace(&mut self.snap, snap);
-        let (whole, free) = (self.whole(), self.free());
+        let window = self.windows.get(id);
+        let space = window.map_or(self.spaces.current, |w| w.space);
+        let (whole, free) = (self.whole(space), self.free(space));
         let snap = &self.snap;
         let mut first = Page::new(());
         let mut page = Page::new(());

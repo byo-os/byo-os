@@ -1,7 +1,7 @@
 //! Desktops next to each other, each with its own windows. A window that fills the whole screen
 //! gets a space of its own, next to the desktop that it is from.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::io;
 
 use byo::emitter::Emitter;
@@ -9,20 +9,38 @@ use byo::protocol::Prop;
 use byo_kit::out::{flag, val};
 
 use crate::Daemon;
-use crate::window::Mode;
+use crate::window::{Mode, Point};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Space {
     pub id: u64,
     /// The window that has it for itself. All others are desktops.
     pub full: Option<String>,
+    /// The key of the screen that it is on
+    pub screen: String,
+    /// The one that it goes back to, as that has vanished
+    pub from: Option<String>,
+}
+
+impl Space {
+    fn new(id: u64, screen: &str) -> Self {
+        Self {
+            id,
+            full: None,
+            screen: screen.to_owned(),
+            from: None,
+        }
+    }
 }
 
 #[derive(Debug)]
 pub struct Spaces {
-    /// From left to right. There is at least one desktop.
+    /// From left to right. There is at least one desktop on each screen.
     pub list: Vec<Space>,
+    /// On the screen that someone uses
     pub current: u64,
+    /// The one that each screen shows
+    shown: BTreeMap<String, u64>,
     next: u64,
     /// What others know about them
     told: HashMap<u64, Vec<Prop>>,
@@ -32,8 +50,9 @@ pub struct Spaces {
 impl Default for Spaces {
     fn default() -> Self {
         Self {
-            list: vec![Space { id: 1, full: None }],
+            list: vec![Space::new(1, "")],
             current: 1,
+            shown: [(String::new(), 1)].into(),
             next: 2,
             told: HashMap::new(),
             saved: Vec::new(),
@@ -50,15 +69,141 @@ impl Spaces {
         self.list.iter().any(|s| s.id == id && s.full.is_some())
     }
 
-    pub fn desktops(&self) -> usize {
-        self.list.iter().filter(|s| s.full.is_none()).count()
+    /// The key of the screen that a space is on
+    pub fn screen(&self, id: u64) -> &str {
+        &self.list[self.index(id)].screen
     }
 
-    /// The space itself if it is a desktop, or else the closest one before it, or after it
+    /// All screens that have spaces
+    pub fn screens(&self) -> Vec<String> {
+        let mut all: Vec<_> = self.list.iter().map(|s| s.screen.clone()).collect();
+        all.sort();
+        all.dedup();
+        all
+    }
+
+    /// Those on the screen that someone uses
+    pub fn here(&self) -> Vec<Space> {
+        let screen = self.screen(self.current);
+        let its = self.list.iter().filter(|s| s.screen == screen);
+        its.cloned().collect()
+    }
+
+    /// The desktops on the same screen as a space
+    pub fn desktops(&self, id: u64) -> Vec<u64> {
+        let screen = self.screen(id);
+        let its = self.list.iter();
+        its.filter(|s| s.full.is_none() && s.screen == screen)
+            .map(|s| s.id)
+            .collect()
+    }
+
+    pub fn is_shown(&self, id: u64) -> bool {
+        id == self.current || self.shown.values().any(|s| *s == id)
+    }
+
+    /// What one sees on a screen
+    pub fn shown_on(&self, screen: &str) -> u64 {
+        self.shown.get(screen).copied().unwrap_or(self.current)
+    }
+
+    /// Someone uses this one now, on its screen.
+    pub fn show(&mut self, id: u64) {
+        let screen = self.screen(id).to_owned();
+        self.shown.insert(screen, id);
+        self.current = id;
+    }
+
+    /// One sees `new` instead of `old`, if one saw that.
+    fn replace(&mut self, old: u64, new: u64) {
+        if self.is_shown(old) {
+            let screen = self.screen(new).to_owned();
+            self.shown.retain(|_, s| *s != old);
+            self.shown.insert(screen, new);
+        }
+        if self.current == old {
+            self.current = new;
+        }
+    }
+
+    pub fn rename(&mut self, old: &str, new: &str) {
+        for space in self.list.iter_mut().filter(|s| s.screen == old) {
+            new.clone_into(&mut space.screen);
+        }
+        if let Some(shown) = self.shown.remove(old) {
+            self.shown.insert(new.to_owned(), shown);
+        }
+    }
+
+    /// Put a space on another screen, which shows it from now on.
+    pub fn move_to(&mut self, id: u64, screen: &str) {
+        let near = self.desktop_near(id);
+        let old = self.screen(id).to_owned();
+        let at = self.index(id);
+        screen.clone_into(&mut self.list[at].screen);
+        self.list[at].from = None;
+        if self.shown.get(&old) == Some(&id) {
+            self.shown.insert(old, near);
+        }
+        self.shown.insert(screen.to_owned(), id);
+    }
+
+    /// A screen is gone, so its spaces are on another one. The desktop that one saw is no longer
+    /// there. Returns that one.
+    pub fn take_from(&mut self, screen: &str, to: &str) -> Option<u64> {
+        let shown = self.shown.remove(screen);
+        let is_gone = |s: &Space| Some(s.id) == shown && s.full.is_none() && s.screen == screen;
+        let gone = self.list.iter().find(|s| is_gone(s)).map(|s| s.id);
+        self.list.retain(|s| Some(s.id) != gone);
+        for space in self.list.iter_mut().filter(|s| s.screen == screen) {
+            to.clone_into(&mut space.screen);
+            space.from.get_or_insert(screen.to_owned());
+        }
+        if shown == Some(self.current) {
+            self.current = self.shown_on(to);
+        }
+        gone
+    }
+
+    /// A screen is there again, or for the first time. It has at least one desktop.
+    pub fn give_back(&mut self, screen: &str) {
+        let is_its = |s: &&mut Space| s.from.as_deref() == Some(screen);
+        for space in self.list.iter_mut().filter(is_its) {
+            screen.clone_into(&mut space.screen);
+            space.from = None;
+        }
+        let is_desktop = |s: &Space| s.screen == screen && s.full.is_none();
+        let desktop = self.list.iter().find(|s| is_desktop(s)).map(|s| s.id);
+        let desktop = desktop.unwrap_or_else(|| self.add(self.list.len(), None, screen));
+        let is_there = |id: &u64| self.list.iter().any(|s| s.id == *id && s.screen == screen);
+        if !self.shown.get(screen).is_some_and(is_there) {
+            self.shown.insert(screen.to_owned(), desktop);
+        }
+    }
+
+    /// Have every screen show something that is there. The first one is the main one.
+    pub fn mend<'a>(&mut self, screens: impl Iterator<Item = &'a str>) {
+        let screens: Vec<&str> = screens.collect();
+        self.shown
+            .retain(|screen, _| screens.contains(&screen.as_str()));
+        for screen in &screens {
+            self.give_back(screen);
+        }
+        if !self.shown.values().any(|s| *s == self.current)
+            && let Some(first) = screens.first()
+        {
+            self.current = self.shown_on(first);
+        }
+    }
+
+    /// The space itself if it is a desktop, or else the closest one before it, or after it, on its
+    /// screen
     pub fn desktop_near(&self, id: u64) -> u64 {
         let at = self.index(id);
+        let screen = &self.list[at].screen;
         let mut near = self.list[..=at].iter().rev().chain(&self.list[at..]);
-        near.find(|s| s.full.is_none()).map_or(1, |s| s.id)
+        near.find(|s| s.full.is_none() && s.screen == *screen)
+            .map_or(1, |s| s.id)
     }
 
     /// Those that were there before a crash. The ones of windows come back with them.
@@ -69,15 +214,31 @@ impl Spaces {
             return;
         };
         self.next = last + 1;
-        self.list = ids.iter().map(|&id| Space { id, full: None }).collect();
+        // Only if there were several
+        let screens = crate::prop(props, "screens").unwrap_or_default();
+        let screens = screens.split(' ').chain(std::iter::repeat(""));
+        let spaces = ids.iter().zip(screens);
+        self.list = spaces.map(|(&id, screen)| Space::new(id, screen)).collect();
+        self.shown.clear();
+        for space in &self.list {
+            self.shown.entry(space.screen.clone()).or_insert(space.id);
+        }
+        let shown = crate::prop(props, "shown").unwrap_or_default();
+        let shown = shown.split(' ').filter_map(|id| id.parse().ok());
         let current = crate::number(props, "current").unwrap_or(0.0) as u64;
-        self.current = self.desktop_near(current);
+        for id in shown.chain([current]) {
+            self.show(self.desktop_near(id));
+        }
     }
 
-    fn add(&mut self, at: usize, full: Option<String>) -> u64 {
+    fn add(&mut self, at: usize, full: Option<String>, screen: &str) -> u64 {
         let id = self.next;
         self.next += 1;
-        self.list.insert(at, Space { id, full });
+        let space = Space {
+            full,
+            ..Space::new(id, screen)
+        };
+        self.list.insert(at, space);
         id
     }
 }
@@ -97,6 +258,14 @@ impl Daemon {
         let parent = self.windows.get(id).and_then(|w| w.parent.as_ref());
         match parent.and_then(|p| self.windows.get(p)) {
             Some(parent) => parent.space,
+            // The app says where, which may be on another screen.
+            None if self.has_several() && self.windows.get(id).is_some_and(|w| w.is_placed) => {
+                let (at, size) = (self.windows[id].at, self.windows[id].size);
+                self.desktop_at(Point {
+                    x: at.x + size.w / 2.0,
+                    y: at.y,
+                })
+            }
             None => self.spaces.desktop_near(self.spaces.current),
         }
     }
@@ -108,16 +277,15 @@ impl Daemon {
             return;
         }
         let at = self.spaces.index(from) + 1;
-        let space = self.spaces.add(at, Some(id.to_owned()));
+        let screen = self.spaces.screen(from).to_owned();
+        let space = self.spaces.add(at, Some(id.to_owned()), &screen);
         for w in self.stack.clone() {
             if self.is_in(&w, id) {
                 let window = self.windows.get_mut(&w).expect("it is there");
                 (window.home, window.space) = (window.space, space);
             }
         }
-        if self.spaces.current == from {
-            self.spaces.current = space;
-        }
+        self.spaces.replace(from, space);
     }
 
     /// Whatever is in the space of a window that filled the screen goes back to its desktop.
@@ -128,8 +296,12 @@ impl Daemon {
             return;
         };
         let near = spaces.desktop_near(spaces.list[at].id);
-        let space = spaces.list.remove(at).id;
-        let is_desktop = |id: u64| spaces.list.iter().any(|s| s.id == id && s.full.is_none());
+        let gone = spaces.list[at].clone();
+        let (space, screen) = (gone.id, gone.screen);
+        let is_desktop = |id: u64| {
+            let is_it = |s: &Space| s.id == id && s.full.is_none() && s.screen == screen;
+            spaces.list.iter().any(is_it)
+        };
         let mut home = near;
         for window in self.windows.values_mut().filter(|w| w.space == space) {
             window.space = match is_desktop(window.home) {
@@ -138,14 +310,13 @@ impl Daemon {
             };
             home = window.space;
         }
-        if spaces.current == space {
-            spaces.current = home;
-        }
+        spaces.replace(space, home);
+        spaces.list.retain(|s| s.id != space);
     }
 
     /// Show another space, with the window that was in front there.
     pub fn show_space(&mut self, space: u64, seat: &str) -> io::Result<()> {
-        self.spaces.current = space;
+        self.spaces.show(space);
         self.peek = None;
         self.end_swipe();
         self.activate_next(seat)
@@ -175,11 +346,9 @@ impl Daemon {
 
     /// The one before this one if `by` is -1, or after it if it is 1
     pub fn space_beside(&self, by: isize) -> Option<u64> {
-        let mut at = self.spaces.index(self.spaces.current);
-        while let Some(space) = at
-            .checked_add_signed(by)
-            .and_then(|i| self.spaces.list.get(i))
-        {
+        let here = self.spaces.here();
+        let mut at = here.iter().position(|s| s.id == self.spaces.current)?;
+        while let Some(space) = at.checked_add_signed(by).and_then(|i| here.get(i)) {
             let is_away = |w: &String| self.windows.get(w).is_none_or(|w| w.minimized);
             if !space.full.as_ref().is_some_and(is_away) {
                 return Some(space.id);
@@ -207,18 +376,23 @@ impl Daemon {
     }
 
     pub fn add_desktop(&mut self) -> u64 {
-        self.spaces.add(self.spaces.list.len(), None)
+        let screen = self.spaces.screen(self.spaces.current).to_owned();
+        self.spaces.add(self.spaces.list.len(), None, &screen)
     }
 
     /// Its windows go to the desktop next to it.
     pub fn remove_desktop(&mut self, space: u64, seat: &str) -> io::Result<()> {
-        if self.spaces.desktops() < 2 || self.spaces.is_full(space) {
+        let desktops = self.spaces.desktops(space);
+        let Some(at) = desktops.iter().position(|d| *d == space) else {
+            return Ok(());
+        };
+        if desktops.len() < 2 {
             return Ok(());
         }
-        let at = self.spaces.index(space);
-        self.spaces.list.remove(at);
-        let at = at.saturating_sub(1);
-        let near = self.spaces.desktop_near(self.spaces.list[at].id);
+        let near = desktops[if at == 0 { 1 } else { at - 1 }];
+        let was_current = self.spaces.current == space;
+        self.spaces.replace(space, near);
+        self.spaces.list.retain(|s| s.id != space);
         for window in self.windows.values_mut() {
             for place in [&mut window.space, &mut window.home] {
                 if *place == space {
@@ -226,7 +400,7 @@ impl Daemon {
                 }
             }
         }
-        match self.spaces.current == space {
+        match was_current {
             true => self.show_space(near, seat),
             false => Ok(()),
         }
@@ -238,28 +412,32 @@ impl Daemon {
         if self.spaces.is_full(space) || self.spaces.is_full(self.windows[&group].space) {
             return Ok(());
         }
+        let old = self.windows[&group].space;
         for w in self.stack.clone() {
             if self.is_in(&w, &group) {
                 self.windows.get_mut(&w).expect("it is there").space = space;
                 self.save(&w)?;
             }
         }
-        Ok(())
+        match self.spaces.screen(old) == self.spaces.screen(space) {
+            true => Ok(()),
+            false => self.moved_across(&group, self.screen(old), self.screen(space)),
+        }
     }
 
     /// What `.to-space` says: the number of a space, or `next`, `previous` or `new`
     pub fn space_named(&mut self, name: &str) -> Option<u64> {
-        let desktops: Vec<u64> = (self.spaces.list.iter())
-            .filter(|s| s.full.is_none())
-            .map(|s| s.id)
-            .collect();
+        let desktops = self.spaces.desktops(self.spaces.current);
         let near = self.spaces.desktop_near(self.spaces.current);
         let at = desktops.iter().position(|&id| id == near)?;
         match name {
             "next" => desktops.get(at + 1).copied(),
             "previous" => desktops.get(at.checked_sub(1)?).copied(),
             "new" => Some(self.add_desktop()),
-            id => desktops.into_iter().find(|d| Ok(*d) == id.parse()),
+            id => {
+                let mut all = self.spaces.list.iter().filter(|s| s.full.is_none());
+                all.find(|s| Ok(s.id) == id.parse()).map(|s| s.id)
+            }
         }
     }
 
@@ -287,8 +465,13 @@ impl Daemon {
             ];
             props.extend((space.id == self.spaces.current).then(|| flag("current")));
             props.extend(space.full.iter().map(|w| val("window", w.as_str())));
+            if let Some(screen) = self.screen_prop(space.id) {
+                props.push(screen);
+                props.extend(self.spaces.is_shown(space.id).then(|| flag("shown")));
+            }
             all.push((space.id, props));
         }
+        let several = self.has_several();
         let spaces = &mut self.spaces;
         let ids: Vec<u64> = spaces.told.keys().copied().collect();
         for id in ids {
@@ -304,11 +487,19 @@ impl Daemon {
             }
         }
         let desktops = spaces.list.iter().filter(|s| s.full.is_none());
+        let screens: Vec<&str> = desktops.clone().map(|s| s.screen.as_str()).collect();
         let desktops: Vec<String> = desktops.map(|s| s.id.to_string()).collect();
-        let saved = vec![
+        let mut saved = vec![
             val("desktops", desktops.join(" ")),
             val("current", spaces.current.to_string()),
         ];
+        if several {
+            let shown: Vec<String> = spaces.shown.values().map(u64::to_string).collect();
+            saved.extend([
+                val("screens", screens.join(" ")),
+                val("shown", shown.join(" ")),
+            ]);
+        }
         if saved != spaces.saved {
             em.upsert("state", "spaces", &saved)?;
             spaces.saved = saved;

@@ -24,6 +24,7 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
+use byo::screens::Screens;
 use byo::{Command, Prop, memory, mime};
 use byo_capture::{sound, trash};
 use byo_kit::icons::Picture;
@@ -47,6 +48,9 @@ const SELF: &str = "capture";
 
 /// The view that fills the screen. Pictures are of that.
 const SCREEN: &str = "screen";
+
+/// With several, that is only the main one, and this is all of them.
+const ALL_SCREENS: &str = "all-screens";
 
 /// Keys that work everywhere. With Control, the picture goes to the clipboard.
 const KEYS: [(&str, &str); 6] = [
@@ -193,7 +197,15 @@ struct Capture {
     /// What others know us as
     client: String,
     settings: Settings,
+    /// All screens together
     screen: Rect,
+    /// The main one, which is the only one most of the time
+    main: Rect,
+    known: Screens,
+    /// There is a view of all screens.
+    has_all: bool,
+    /// Which others are still to be taken, and for which seat
+    waiting: Vec<(Rect, String)>,
     windows: Windows,
     tool: Option<Tool>,
     eyedropper: Option<Eyedropper>,
@@ -262,6 +274,10 @@ impl Capture {
             client,
             settings: Settings::default(),
             screen: Rect::of_screen((1280.0, 800.0)),
+            main: Rect::of_screen((1280.0, 800.0)),
+            known: Screens::default(),
+            has_all: false,
+            waiting: Vec::new(),
             windows: Windows::default(),
             tool: None,
             eyedropper: None,
@@ -286,7 +302,13 @@ impl Capture {
 
     fn start(&self) {
         self.out.batch(|em| {
-            em.observe_many(&["window-info", "space", "screen-recording", "clipboard"])
+            em.observe_many(&[
+                "window-info",
+                "space",
+                "screen",
+                "screen-recording",
+                "clipboard",
+            ])
         });
         self.page(|page| {
             page.put("capture-tool", SELF, &[flag("colors"), flag("pixels")]);
@@ -331,12 +353,91 @@ impl Capture {
         self.page(|page| page.put("notification", &id, &props));
     }
 
+    // -- Several screens ------------------------------------------------------------------
+
+    fn has_several(&self) -> bool {
+        self.known.len() > 1
+    }
+
+    /// Screens were added, removed or moved, or one has another size.
+    fn change_screens(&mut self) {
+        let places = self.known.iter().map(|s| Rect::of_place(&s.place));
+        let all = places.reduce(|all, one| all.with(&one));
+        let has_several = self.has_several();
+        let had_all = std::mem::replace(&mut self.has_all, has_several);
+        self.screen = all.filter(|_| has_several).unwrap_or(self.main);
+        if has_several {
+            let all = self.screen;
+            self.page(|page| draw::all_screens(ALL_SCREENS, &all, page));
+        } else if had_all {
+            self.page(|page| page.remove("view", ALL_SCREENS));
+        }
+        self.draw();
+    }
+
+    /// The one that shows a point
+    fn screen_at(&self, at: Point) -> Rect {
+        match self.known.at(at.x, at.y).filter(|_| self.has_several()) {
+            Some(screen) => Rect::of_place(&screen.place),
+            None => self.main,
+        }
+    }
+
+    /// The one that someone uses
+    fn used_screen(&self) -> Rect {
+        let screen = self.windows.screen().and_then(|id| self.known.get(id));
+        let screen = screen.filter(|_| self.has_several());
+        screen.map_or(self.main, |s| Rect::of_place(&s.place))
+    }
+
+    /// What the compositor has to be asked about a part of the screens, or about all
+    fn part(&self, area: Option<&Rect>) -> (&'static str, Option<Prop>) {
+        if !self.has_several() {
+            return (SCREEN, area.map(|a| val("area", a.write())));
+        }
+        let part = area.map(|a| Rect {
+            x: a.x - self.screen.x,
+            y: a.y - self.screen.y,
+            ..*a
+        });
+        (ALL_SCREENS, part.map(|a| val("area", a.write())))
+    }
+
+    /// One after the other, as each gets its own file.
+    fn take_next_screen(&mut self) {
+        if self.waiting.is_empty() {
+            return;
+        }
+        let (screen, seat) = self.waiting.remove(0);
+        self.take_now(&What::Area(screen), seat, false, false);
+    }
+
+    /// All of the screen, or a picture of each
+    fn take_screens(&mut self, seat: &str, is_copy: bool) {
+        if !self.has_several() {
+            return self.take_now(&What::Screen, seat.to_owned(), is_copy, false);
+        }
+        if is_copy || self.settings.save_to == "clipboard" {
+            let screen = self.used_screen();
+            return self.take_now(&What::Area(screen), seat.to_owned(), is_copy, false);
+        }
+        // The picture of the main one, which comes first, is what is shown in the end.
+        let seen = self.known.iter().rev().filter(|s| s.of.is_none());
+        let places = seen.map(|s| (Rect::of_place(&s.place), seat.to_owned()));
+        self.waiting = places.collect();
+        self.take_next_screen();
+    }
+
     // -- Choosing what to take ----------------------------------------------------------
 
     fn open(&mut self, seat: &str, mode: Mode, has_bar: bool, is_copy: bool) {
         self.close();
         self.cancel();
-        let tool = Tool::new(seat, mode, has_bar, is_copy, self.settings.area);
+        let mut area = self.settings.area;
+        if self.has_several() {
+            area = area.or_else(|| Some(geometry::suggested(&self.used_screen())));
+        }
+        let tool = Tool::new(seat, mode, has_bar, is_copy, area);
         self.page(|page| draw::overlay(&tool, page));
         self.tool = Some(tool);
         self.draw();
@@ -360,7 +461,10 @@ impl Capture {
         let Some(tool) = &self.tool else {
             return;
         };
-        let parts = draw::tool(tool, &self.settings, &self.screen);
+        let mut parts = draw::tool(tool, &self.settings, &self.screen);
+        if self.has_several() {
+            parts.insert(0, draw::everywhere(&self.screen));
+        }
         let mut page = Page::new(());
         self.parts.update("overlay", parts, &mut page);
         page.send(&self.out);
@@ -496,7 +600,7 @@ impl Capture {
         let Some(tool) = &self.tool else {
             return;
         };
-        let (seat, is_copy) = (tool.seat.clone(), tool.is_copy);
+        let (seat, is_copy, at) = (tool.seat.clone(), tool.is_copy, tool.pointer);
         let (is_video, has_bar) = (tool.mode.records(), tool.has_bar);
         if is_video && !encoder::is_there() {
             return;
@@ -506,6 +610,11 @@ impl Capture {
         {
             self.store("area", &area.write());
         }
+        let what = match what {
+            // The one with the pointer, which is where Capture was pressed.
+            What::Screen if self.has_several() => What::Area(self.screen_at(at)),
+            what => what,
+        };
         self.close();
         let wait = if has_bar { self.settings.timer } else { 0 };
         if wait == 0 {
@@ -543,8 +652,9 @@ impl Capture {
                 view_of(id).unwrap_or_default()
             }
             What::Area(area) => {
-                props.push(val("area", area.write()));
-                SCREEN.to_owned()
+                let (target, area) = self.part(Some(area));
+                props.extend(area);
+                target.to_owned()
             }
             What::Screen => SCREEN.to_owned(),
         };
@@ -559,7 +669,10 @@ impl Capture {
     fn got_picture(&mut self, props: &[Prop], seat: String, is_copy: bool) {
         let shared = match Shared::parse(props) {
             Ok(shared) => shared,
-            Err(e) => return self.note("The screenshot couldn’t be taken", &e),
+            Err(e) => {
+                self.waiting.clear();
+                return self.note("The screenshot couldn’t be taken", &e);
+            }
         };
         let is_copy = is_copy || self.settings.save_to == "clipboard";
         let folder = (!is_copy).then(|| names::folder(&self.settings.save_to));
@@ -575,6 +688,7 @@ impl Capture {
             None => self.copy(&saved.data, &saved.seat),
             Some(path) => self.show(path, &saved.small, false),
         }
+        self.take_next_screen();
     }
 
     // -- Taking a color -------------------------------------------------------------------
@@ -590,12 +704,13 @@ impl Capture {
             seat: seat.to_owned(),
             screen: None,
             at: Point {
-                x: self.screen.width / 2.0,
-                y: self.screen.height / 2.0,
+                x: self.main.width / 2.0,
+                y: self.main.height / 2.0,
             },
             magnifier: None,
         });
-        self.ask("screenshot", SCREEN, &[], Asked::Colors(self.next));
+        let (target, _) = self.part(None);
+        self.ask("screenshot", target, &[], Asked::Colors(self.next));
     }
 
     /// Answer whoever wanted a color.
@@ -626,9 +741,9 @@ impl Capture {
                 return self.end_color(&[val("error", error)]);
             }
         };
-        let sender = self.sender.clone();
+        let (sender, corner) = (self.sender.clone(), self.screen.corner());
         std::thread::spawn(move || {
-            let screen = Screen::read(&shared).map_err(|e| e.to_string());
+            let screen = Screen::read(&shared, corner).map_err(|e| e.to_string());
             let _ = sender.send(Input::Screen(number, screen));
         });
     }
@@ -645,7 +760,8 @@ impl Capture {
             }
         }
         let seat = eyedropper.seat.clone();
-        self.page(draw::colors);
+        let everywhere = self.has_several().then_some(self.screen);
+        self.page(|page| draw::colors(everywhere.as_ref(), page));
         self.magnify();
         self.page(|page| page.focus("colors-keys", &seat));
     }
@@ -1002,6 +1118,11 @@ impl Capture {
             What::Area(area) => Some(*area),
             _ => None,
         };
+        // There is nothing around all of a screen.
+        let is_whole = area.is_some_and(|area| {
+            let mut places = self.known.iter().map(|s| Rect::of_place(&s.place));
+            places.any(|place| place == area)
+        });
         self.recording = Some(Recording {
             number,
             recorder,
@@ -1026,7 +1147,7 @@ impl Capture {
                 flag("has-menu"),
             ];
             page.put("tray-item", "sign", &props);
-            if let Some(area) = &area {
+            if let Some(area) = area.as_ref().filter(|_| !is_whole) {
                 draw::outline(area, page);
             }
         });
@@ -1055,10 +1176,11 @@ impl Capture {
         if !recording.last.is_empty() {
             props.push(val("since", recording.last.clone()));
         }
-        props.extend(recording.area.map(|a| val("area", a.write())));
         props.extend(has_pointer.then(|| flag("pointer")));
-        let asked = Asked::Frame(recording.number);
-        self.ask("screenshot", SCREEN, &props, asked);
+        let (asked, area) = (Asked::Frame(recording.number), recording.area);
+        let (target, area) = self.part(area.as_ref());
+        props.extend(area);
+        self.ask("screenshot", target, &props, asked);
     }
 
     fn got_frame(&mut self, number: u64, props: &[Prop]) {
@@ -1275,7 +1397,7 @@ impl Capture {
             "screen" => {
                 self.close();
                 self.cancel();
-                self.take_now(&What::Screen, seat.to_owned(), is_copy, false);
+                self.take_screens(seat, is_copy);
             }
             "area" => self.open(seat, Mode::Area, false, is_copy),
             "bar" => self.open(seat, self.settings.mode, true, false),
@@ -1294,8 +1416,8 @@ impl Capture {
             (SCREEN, "resize") => {
                 let size = (number(props, "width"), number(props, "height"));
                 if let (Some(width), Some(height)) = size {
-                    self.screen = Rect::of_screen((width, height));
-                    self.draw();
+                    self.main = Rect::of_screen((width, height));
+                    self.change_screens();
                 }
             }
             ("overlay", _) => return self.overlay_event(kind, props),
@@ -1388,7 +1510,7 @@ impl Capture {
             }
             Asked::Colors(number) => self.read_colors(number, props),
             Asked::Pixels(seq, size) => {
-                let answer = pixels::answer(size, props);
+                let answer = pixels::answer(size, self.screen.corner(), props);
                 self.out.batch(|em| em.response("pixels", seq, &answer));
             }
             Asked::Other(what) => {
@@ -1401,6 +1523,9 @@ impl Capture {
 
     fn command(&mut self, command: Command) {
         self.windows.command(&command);
+        if self.known.apply(&command) {
+            return self.change_screens();
+        }
         match command {
             Command::Request {
                 kind,
@@ -1418,7 +1543,8 @@ impl Capture {
                     // The compositor takes us for a recorder, but nobody has to be warned of so little.
                     self.quiet = self.quiet.max(self.now + AFTERWARDS);
                     let asked = Asked::Pixels(seq, pixels::size(&props));
-                    return self.ask("screenshot", SCREEN, &pixels::question(&props), asked);
+                    let (target, _) = self.part(None);
+                    return self.ask("screenshot", target, &pixels::question(&props), asked);
                 }
                 let answer = match kind.as_str() {
                     "paste" => self.paste(local(&target), &props),
@@ -1472,7 +1598,10 @@ impl Capture {
         match input {
             Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
             Input::Saved(Ok(saved)) => self.saved(saved),
-            Input::Saved(Err(e)) => self.note("The screenshot couldn’t be taken", &e),
+            Input::Saved(Err(e)) => {
+                self.waiting.clear();
+                self.note("The screenshot couldn’t be taken", &e);
+            }
             Input::Said(number, said) => self.said(number, said),
             Input::Screen(number, screen) => self.got_colors(number, screen),
             Input::Inputs(inputs) => self.inputs = inputs,

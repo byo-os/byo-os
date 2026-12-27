@@ -30,7 +30,11 @@ pub struct Windows {
 struct Space {
     number: String,
     is_current: bool,
+    /// With several screens, each shows one.
+    is_shown: bool,
     is_full: bool,
+    /// The one that shows it, if there are several
+    screen: Option<String>,
 }
 
 /// The view that has all of a window, from the ID of its `window-info`
@@ -78,7 +82,8 @@ impl Windows {
     }
 
     fn is_shown(&self, window: &Window) -> bool {
-        let mut spaces = self.spaces.values().filter(|s| s.is_current).peekable();
+        let spaces = self.spaces.values();
+        let mut spaces = spaces.filter(|s| s.is_current || s.is_shown).peekable();
         let is_here = match &window.space {
             Some(space) if spaces.peek().is_some() => spaces.any(|s| s.number == *space),
             _ => true,
@@ -108,6 +113,12 @@ impl Windows {
         let there = self.all.iter().filter(|(_, w)| there(w));
         let front = there.max_by(|a, b| a.1.order.total_cmp(&b.1.order));
         front.map(|(id, _)| id)
+    }
+
+    /// The screen that someone uses, if there are several
+    pub fn screen(&self) -> Option<&str> {
+        let current = self.spaces.values().find(|s| s.is_current)?;
+        current.screen.as_deref()
     }
 
     /// A window fills the screen, so the menu bar isn't there.
@@ -141,7 +152,11 @@ impl Space {
             number.clone_into(&mut self.number);
         }
         self.is_current = flag_after(props, "current", self.is_current);
+        self.is_shown = flag_after(props, "shown", self.is_shown);
         self.is_full = flag_after(props, "window", self.is_full);
+        if has(props, "screen") {
+            self.screen = get(props, "screen").map(str::to_owned);
+        }
     }
 }
 

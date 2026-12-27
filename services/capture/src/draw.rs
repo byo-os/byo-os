@@ -58,13 +58,28 @@ fn place(rect: &Rect) -> String {
     format!("absolute left-[{x}px] top-[{y}px] w-[{width}px] h-[{height}px]")
 }
 
+/// Below all of what is in a view that gets all input, so that this is so on all screens. That view itself has the size of
+/// the main one.
+pub fn everywhere(all: &Rect) -> Part {
+    let class = place(all);
+    Part::new("view", "everywhere", |id, page| {
+        page.view(id, &class, |_| ());
+    })
+}
+
+/// What pictures are of if there are several screens
+pub fn all_screens(id: &str, all: &Rect, page: &mut Page) {
+    let class = format!("{} pointer-events-none", place(all));
+    page.put("view", id, &[val("order", "-1000"), val("class", class)]);
+}
+
 /// The view that has all of it, and gets all input
 pub fn overlay(tool: &Tool, page: &mut Page) {
     page.put_with("view", "overlay", &overlay_props(tool), |_| ());
 }
 
 pub fn overlay_props(tool: &Tool) -> [Prop; 5] {
-    let class = "absolute left-0 top-0 w-full h-full overflow-clip pointer-events-auto";
+    let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
     [
         val("class", class),
         val("order", if tool.has_menu { BEHIND } else { FRONT }),
@@ -374,11 +389,11 @@ pub fn countdown(seconds: u64, page: &mut Page) {
 }
 
 /// Gets all input while someone takes a color from the screen
-pub fn colors(page: &mut Page) {
+pub fn colors(everywhere: Option<&Rect>, page: &mut Page) {
     let props = [
         val(
             "class",
-            "absolute left-0 top-0 w-full h-full overflow-clip pointer-events-auto",
+            "absolute left-0 top-0 w-full h-full pointer-events-auto",
         ),
         val("order", FRONT),
         val("cursor", "crosshair"),
@@ -394,6 +409,9 @@ pub fn colors(page: &mut Page) {
             flag("focusable"),
         ];
         page.put("view", "colors-keys", &props);
+        if let Some(all) = everywhere {
+            page.view("colors-everywhere", &place(all), |_| ());
+        }
     });
 }
 

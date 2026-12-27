@@ -266,6 +266,29 @@ impl Making<'_> {
         );
     }
 
+    /// Other screens, if there are some
+    pub fn screens(&mut self, page: &mut Page, screens: &[&Object]) {
+        // It only says that if there are several.
+        let here = text(self.window, "screen");
+        if here.is_empty() {
+            return;
+        }
+        let target = text(self.window, "window").to_owned();
+        for screen in screens.iter().filter(|s| s.id != here) {
+            let message = format!("to-screen to={}", screen.id);
+            let does = Does::Window(vec![target.clone()], message);
+            let key = screen.id.rsplit(':').next().unwrap_or_default();
+            let label = format!("Move to {}", text(screen, "name"));
+            self.item(
+                page,
+                &format!("window-screen-{key}"),
+                &label,
+                &[],
+                Some(does),
+            );
+        }
+    }
+
     /// All windows of the app, wherever they are
     pub fn windows(&mut self, page: &mut Page, all: &[&Object], spaces: &[&Object]) {
         let here = text(self.window, "space");
@@ -290,7 +313,7 @@ impl Making<'_> {
             let space = text(other, "space");
             let elsewhere = spaces
                 .iter()
-                .find(|s| space != here && text(s, "number") == space);
+                .find(|s| space != here && !is(s, "shown") && text(s, "number") == space);
             let label = match elsewhere {
                 _ if is(other, "minimized") => format!("{title} (minimized)"),
                 Some(space) => format!("{title} ({})", text(space, "name")),

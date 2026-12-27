@@ -148,6 +148,9 @@ impl State {
             Prop::val("seat", self.people[who].name.as_str()),
             Prop::val("types", kinds.join(",")),
             Prop::val("actions", actions),
+            // Most apps do nothing else while something of theirs is dragged, and some are in a loop of its
+            // own then. So whoever holds it has to take a copy.
+            Prop::val("hold", "copy"),
         ];
         self.out.batch(|em| em.upsert("drag", &id, &props));
         self.bridge.lent.push(Lent {

@@ -41,6 +41,57 @@ pub fn wall(screen: &Screen) -> Vec<Prop> {
     props
 }
 
+/// What is on another screen than the main one meanwhile: only the wallpaper, or nothing
+pub fn side(screen: &Screen, other: &byo::screens::Screen, page: &mut Page) {
+    let kind = match screen.mode {
+        Mode::Lock => "lock",
+        Mode::Greeter => "view",
+    };
+    let id = side_id(other.key());
+    let props = [
+        val(
+            "class",
+            "absolute left-0 top-0 w-full h-full bg-zinc-900 overflow-clip",
+        ),
+        val("screen", other.id.clone()),
+        val("events", "pointerdown"),
+    ];
+    page.put_with(kind, &id, &props, |page| {
+        let image = screen.image.as_ref().filter(|_| !screen.is_dark);
+        let Some(image) = image else {
+            let class = "absolute left-0 top-0 w-full h-full bg-black";
+            return page.view(&format!("{id}-wall"), class, |_| ());
+        };
+        // The picture has the proportions of the main screen.
+        let (width, height) = (other.place.width, other.place.height);
+        let (w, h) = covers(screen.proportions(), (width, height));
+        let numbers = [
+            ("left", (width - w) / 2.0),
+            ("top", (height - h) / 2.0),
+            ("width", w),
+            ("height", h),
+        ];
+        let mut props = vec![
+            val("class", "absolute pointer-events-none"),
+            image.prop("background-image"),
+        ];
+        props.extend(numbers.map(|(name, v)| val(name, format!("{v:.1}"))));
+        page.put("view", &format!("{id}-wall"), &props);
+    });
+}
+
+pub fn side_id(key: &str) -> String {
+    format!("side-{key}")
+}
+
+/// How large something with these proportions is if it fills all of an area
+fn covers(proportions: f64, (width, height): (f64, f64)) -> (f64, f64) {
+    match width >= height * proportions {
+        true => (width, width / proportions),
+        false => (height * proportions, height),
+    }
+}
+
 fn avatar(screen: &Screen, person: &Person, id: &str, size: u32, page: &mut Page) {
     let class = format!(
         "w-[{size}px] h-[{size}px] rounded-full shrink-0 flex-row items-center justify-center overflow-clip border border-white/40"
@@ -267,4 +318,15 @@ fn end(screen: &Screen, id: &str, page: &mut Page) {
             }
         },
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pictures_cover_other_screens() {
+        assert_eq!(covers(2.0, (100.0, 100.0)), (200.0, 100.0));
+        assert_eq!(covers(1.0, (200.0, 100.0)), (200.0, 200.0));
+    }
 }

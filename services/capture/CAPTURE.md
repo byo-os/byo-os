@@ -4,7 +4,7 @@
 
 | Key | |
 |---|---|
-| ⇧⌘3, PrintScreen | All of the screen |
+| ⇧⌘3, PrintScreen | All of the screen. With several, there is a file for each |
 | ⇧⌘4, Shift+PrintScreen | A part of it, which one draws. The size is next to the pointer |
 | ⇧⌘5 | A bar with all that there is, also for videos |
 | with Control | The picture goes to the clipboard, and there is no file |
@@ -97,6 +97,11 @@ becomes an `.mp4` without being encoded again.
 macOS asks once whether the microphone may be used, and then again for the sound of the computer. It asks for the program that started
 BYO/OS, so if that was in a terminal, it is the terminal that gets the permission. Without it, there is silence and no error. It can be changed in System Settings, Privacy &
 Security, Microphone (or Screen & System Audio Recording).
+
+## Several screens
+
+There is one plane with all [screens](../../system/compositor/SCREENS.md), so an area can also be on two of them. Whoever chooses all of the screen in the bar gets the one with the
+pointer, which is also the one that is recorded. ⌃⇧⌘3 copies the one that someone uses. `virtual-screen`s of remote desktops don't get files.
 
 ## Who may see the screen
 

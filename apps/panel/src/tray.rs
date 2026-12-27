@@ -196,6 +196,8 @@ pub struct Tray {
     modes: BTreeMap<String, Mode>,
     /// Of slots, the menus, the clock and the bar, as the layout has them
     widths: HashMap<String, f64>,
+    /// Where the screen of the bar begins
+    pub corner: (f64, f64),
     /// The slots that there isn't enough space for
     rest: Vec<String>,
     pub is_open: bool,
@@ -553,7 +555,7 @@ impl<W: Write> Panel<W> {
         }));
         if let Some((spaces, button)) = windows::buttons(self, look) {
             entries.push(tray.own(&SPACES, |mode| {
-                let is_needed = self.tree.objects_of_type("space").len() > 1;
+                let is_needed = self.spaces_here().len() > 1;
                 let is_shown = match mode {
                     Mode::Show => true,
                     Mode::Needed => is_needed,
@@ -836,10 +838,11 @@ impl<W: Write> Panel<W> {
             return;
         }
         let side = |name| byo_kit::props::number(props, name).unwrap_or(0.0);
+        let (left, top) = self.tray.corner;
         self.tray.carried = Some(Carried {
             slot: slot.to_owned(),
             seat: prop(props, "seat").map(str::to_owned),
-            from: (side("client-x"), side("client-y")),
+            from: (side("client-x") - left, side("client-y") - top),
             inside: (side("x"), side("y")),
             is_moving: false,
             next_to: None,
@@ -848,13 +851,16 @@ impl<W: Write> Panel<W> {
     }
 
     fn carry_icon(&mut self, props: &[Prop]) {
+        let corner = self.tray.corner;
         let Some(carried) = &mut self.tray.carried else {
             return;
         };
-        let side = |name, old| byo_kit::props::number(props, name).unwrap_or(old);
+        let side = |name, start: f64, old| {
+            byo_kit::props::number(props, name).map_or(old, |at| at - start)
+        };
         let (x, y) = (
-            side("client-x", carried.from.0),
-            side("client-y", carried.from.1),
+            side("client-x", corner.0, carried.from.0),
+            side("client-y", corner.1, carried.from.1),
         );
         let far = (x - carried.from.0).hypot(y - carried.from.1);
         if !carried.is_moving && far < order::FAR {
@@ -865,6 +871,7 @@ impl<W: Write> Panel<W> {
             let mut drag = vec![
                 Prop::val("types", TYPE),
                 Prop::val("actions", "move"),
+                Prop::val("hold", "none"),
                 Prop::val("x", format!("{:.1}", -carried.inside.0)),
                 Prop::val("y", format!("{:.1}", -carried.inside.1)),
             ];

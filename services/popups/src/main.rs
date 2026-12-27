@@ -97,7 +97,14 @@ enum Place {
     Bar(usize),
 }
 
-const OBSERVED: [&str; 5] = ["popup", "menu", "menu-item", "key-bindings", "appearance"];
+const OBSERVED: [&str; 6] = [
+    "screen",
+    "popup",
+    "menu",
+    "menu-item",
+    "key-bindings",
+    "appearance",
+];
 
 struct Popups {
     out: SharedOut,
@@ -105,7 +112,9 @@ struct Popups {
     /// The last one is in front.
     popups: Vec<Popup>,
     last: u32,
+    /// How large the main screen is
     screen: (f64, f64),
+    known: byo::screens::Screens,
     seqs: HashMap<String, u64>,
     /// Which popup and level a `?measure` is for
     measures: HashMap<u64, (u32, Place)>,
@@ -123,6 +132,7 @@ impl Popups {
             popups: Vec::new(),
             last: 0,
             screen: (0.0, 0.0),
+            known: Default::default(),
             seqs: HashMap::new(),
             measures: HashMap::new(),
             drawn: Parts::default(),
@@ -192,6 +202,46 @@ impl Popups {
 
     fn popup(&mut self, number: u32) -> Option<&mut Popup> {
         self.popups.iter_mut().find(|p| p.number == number)
+    }
+
+    /// The screen that something is on
+    fn screen_of(&self, anchor: Rect) -> Rect {
+        let (w, h) = self.screen;
+        let main = Rect {
+            x: 0.0,
+            y: 0.0,
+            w,
+            h,
+        };
+        if self.known.len() < 2 {
+            return main;
+        }
+        let Rect { x, y, w, h } = anchor;
+        let screen = self.known.around(&byo::screens::Place::new(x, y, w, h));
+        screen.map_or(main, |s| Rect {
+            x: s.place.x,
+            y: s.place.y,
+            w: s.place.width,
+            h: s.place.height,
+        })
+    }
+
+    /// Where all of them are, if there are several
+    fn all_screens(&self) -> Option<Rect> {
+        let mut places = self.known.iter().map(|s| s.place);
+        let first = places.next().filter(|_| self.known.len() > 1)?;
+        let (mut x, mut y, mut right, mut bottom) =
+            (first.x, first.y, first.right(), first.bottom());
+        for place in places {
+            (x, y) = (x.min(place.x), y.min(place.y));
+            (right, bottom) = (right.max(place.right()), bottom.max(place.bottom()));
+        }
+        Some(Rect {
+            x,
+            y,
+            w: right - x,
+            h: bottom - y,
+        })
     }
 
     fn open(&mut self, id: &String) {
@@ -316,7 +366,7 @@ impl Popups {
             // It isn't there yet, so nobody can go to it.
             return false;
         };
-        let (x, y) = place::beside(anchor, size, self.screen);
+        let (x, y) = place::beside(anchor, size, self.screen_of(anchor));
         let (w, h) = size;
         match (popup.trail.front(), popup.trail.back()) {
             (Some((_, from)), Some((_, to))) => place::aims_at(*from, *to, Rect { x, y, w, h }),
@@ -682,6 +732,12 @@ impl Popups {
         }
         if objects.is_empty() {
             return;
+        }
+        let screens = objects.iter().filter(|c| self.known.apply(c)).count();
+        if screens > 0 {
+            // Everything would be in the wrong place.
+            let open: Vec<u32> = self.popups.iter().map(|p| p.number).collect();
+            open.into_iter().for_each(|n| self.close(n, "dismissed"));
         }
         self.tree.apply(&objects, str::to_owned, |_, _| ());
         let tree = &self.tree;

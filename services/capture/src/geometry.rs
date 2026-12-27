@@ -39,6 +39,33 @@ impl Rect {
         }
     }
 
+    pub fn of_place(place: &byo::screens::Place) -> Self {
+        Self {
+            x: place.x,
+            y: place.y,
+            width: place.width,
+            height: place.height,
+        }
+    }
+
+    /// The smallest one with both in it
+    pub fn with(&self, other: &Self) -> Self {
+        let (x, y) = (self.x.min(other.x), self.y.min(other.y));
+        Self {
+            x,
+            y,
+            width: self.right().max(other.right()) - x,
+            height: self.bottom().max(other.bottom()) - y,
+        }
+    }
+
+    pub fn corner(&self) -> Point {
+        Point {
+            x: self.x,
+            y: self.y,
+        }
+    }
+
     pub fn right(&self) -> f64 {
         self.x + self.width
     }
@@ -103,7 +130,7 @@ impl Rect {
     pub fn read(text: &str) -> Option<Self> {
         let mut numbers = text.split_whitespace().map(|n| {
             let number = n.parse::<f64>().ok();
-            number.filter(|n| n.is_finite() && *n >= 0.0)
+            number.filter(|n| n.is_finite())
         });
         let mut next = || numbers.next().flatten();
         let rect = Self {
@@ -275,13 +302,13 @@ impl Drawing {
 /// Where a label of this size is next to the pointer, so that it is on the screen
 pub fn beside(p: Point, (width, height): (f64, f64), screen: &Rect) -> Point {
     let far = 14.0;
-    let place = |at: f64, size: f64, end: f64| match at + far + size > end {
-        true => (at - far - size).max(0.0),
+    let place = |at: f64, size: f64, start: f64, end: f64| match at + far + size > end {
+        true => (at - far - size).max(start),
         false => at + far,
     };
     Point {
-        x: place(p.x, width, screen.right()),
-        y: place(p.y, height, screen.bottom()),
+        x: place(p.x, width, screen.x, screen.right()),
+        y: place(p.y, height, screen.y, screen.bottom()),
     }
 }
 
@@ -289,8 +316,8 @@ pub fn beside(p: Point, (width, height): (f64, f64), screen: &Rect) -> Point {
 pub fn suggested(screen: &Rect) -> Rect {
     let (width, height) = (screen.width / 2.0, screen.height / 2.0);
     let rect = Rect {
-        x: width / 2.0,
-        y: height / 2.0,
+        x: screen.x + width / 2.0,
+        y: screen.y + height / 2.0,
         width,
         height,
     };
@@ -398,7 +425,9 @@ mod tests {
         let area = rect(1.0, 2.0, 30.0, 40.0);
         assert_eq!(area.write(), "1 2 30 40");
         assert_eq!(Rect::read(&area.write()), Some(area));
-        for wrong in ["", "1 2 3", "1 2 nan 4", "-1 2 30 40", "1 2 0 0"] {
+        // To the left of the main screen
+        assert_eq!(Rect::read("-1 2 30 40"), Some(rect(-1.0, 2.0, 30.0, 40.0)));
+        for wrong in ["", "1 2 3", "1 2 nan 4", "1 2 0 0", "1 2 -5 9"] {
             assert_eq!(Rect::read(wrong), None, "{wrong}");
         }
         assert_eq!(suggested(&SCREEN), rect(250.0, 200.0, 500.0, 400.0));

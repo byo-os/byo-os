@@ -360,6 +360,7 @@ impl Daemon {
             val("actions", "copy"),
             val("x", "10"),
             val("y", "10"),
+            val("name", name_of(path)),
         ];
         props.extend(seat_prop(seat));
         let mut page = Page::new(());

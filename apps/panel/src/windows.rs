@@ -62,6 +62,15 @@ impl<W: Write> Panel<W> {
         spaces
     }
 
+    /// Those of the screen with the bar
+    pub fn spaces_here(&self) -> Vec<&Object> {
+        let all = self.spaces();
+        let current = all.iter().find(|s| is(s, "current"));
+        let screen = current.map_or("", |s| text(s, "screen")).to_owned();
+        let its = all.into_iter().filter(|s| text(s, "screen") == screen);
+        its.collect()
+    }
+
     /// The window that one uses
     fn active_window(&self) -> Option<&Object> {
         let windows = self.tree.objects_of_type("window-info").into_iter();
@@ -93,15 +102,37 @@ impl<W: Write> Panel<W> {
             "always" => Hide::Always,
             _ => Hide::Fullscreen,
         };
-        let height = Prop::val("top", HEIGHT.to_string());
-        let mut props = match self.windows.hide {
-            Hide::Never => vec![height, Prop::flag("always")],
-            Hide::Fullscreen => vec![height],
-            Hide::Always => vec![Prop::val("side", "top")],
+        self.write_reserve();
+    }
+
+    /// What the bar takes on the main screen
+    pub fn write_reserve(&mut self) {
+        let is_over = self.windows.is_over && !self.is_elsewhere();
+        let over = if is_over {
+            format!(" over={HEIGHT}")
+        } else {
+            String::new()
         };
-        let is_over = self.windows.is_over;
-        props.extend(is_over.then(|| Prop::val("over", HEIGHT.to_string())));
-        self.batch(|em| em.upsert("reserve", "space", &props));
+        let all = format!("+reserve space {}{over}", self.reserves());
+        self.batch(|em| em.raw(all.as_bytes()));
+    }
+
+    /// What a bar takes from its screen
+    pub fn reserves(&self) -> String {
+        match self.windows.hide {
+            Hide::Never => format!("top={HEIGHT} always"),
+            Hide::Fullscreen => format!("top={HEIGHT}"),
+            Hide::Always => "side=top".to_owned(),
+        }
+    }
+
+    pub fn always_hides(&self) -> bool {
+        self.windows.hide == Hide::Always
+    }
+
+    /// It is in front of a window in the full screen.
+    pub fn is_bar_over(&self) -> bool {
+        self.windows.is_over
     }
 
     /// Something that belongs to the bar is open.
@@ -175,8 +206,12 @@ impl<W: Write> Panel<W> {
             549_600 + above
         );
         if can_hide {
-            commands += "+view edge order=700000 events=\"pointerenter, pointerleave, pointerdown\"
-                class=\"absolute left-0 top-[-2px] w-full h-[5px]\"\n";
+            let _ = writeln!(
+                commands,
+                "+view edge order=700000 events=\"pointerenter, pointerleave, pointerdown\" {}
+                class=\"absolute left-0 top-[-2px] w-full h-[5px]\"",
+                self.on_screen()
+            );
         }
         if self.windows.is_over != is_over {
             self.windows.is_over = is_over;
@@ -184,7 +219,10 @@ impl<W: Write> Panel<W> {
                 true => Prop::val("over", HEIGHT.to_string()),
                 false => Prop::remove("over"),
             };
-            self.batch(|em| em.patch("reserve", "space", &[over]));
+            match self.is_elsewhere() {
+                true => self.place_screens(),
+                false => self.batch(|em| em.patch("reserve", "space", &[over])),
+            }
         }
         if self.windows.placed == commands {
             return;
@@ -227,7 +265,7 @@ impl<W: Write> Panel<W> {
             &format!("type=checkbox {shown}"),
         );
         item("line-1", "", "type=separator");
-        for space in self.spaces() {
+        for space in self.spaces_here() {
             let is_current = checked(is(space, "current"));
             let name = format!("space-{}", text(space, "number"));
             let label = text(space, "name");
@@ -301,7 +339,8 @@ impl<W: Write> Panel<W> {
                 // One that has left the window of the desktop at the top, such as on a Mac, would have stopped
                 // at the edge of a screen.
                 let y = prop(props, "client-y").and_then(|y| y.parse::<f64>().ok());
-                let is_out = self.windows.comes_at.is_some() && y.is_some_and(|y| y <= 0.0);
+                let top = self.tray.corner.1;
+                let is_out = self.windows.comes_at.is_some() && y.is_some_and(|y| y <= top);
                 self.windows.comes_at = is_out.then_some(now);
                 // The pointer may go on to the bar.
                 let stays = if is_out { 4 * STAYS } else { STAYS };
@@ -373,7 +412,7 @@ impl<W: Write> Panel<W> {
 pub fn buttons<W: Write>(panel: &Panel<W>, look: &Look) -> Option<(Part, Part)> {
     panel.manager()?;
     let mut marks = String::new();
-    for space in panel.spaces() {
+    for space in panel.spaces_here() {
         let number = panel.numbers.get(&space.id).copied().unwrap_or_default();
         let mark = match is(space, "current") {
             true => "w-4 bg-fg",

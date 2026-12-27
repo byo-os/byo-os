@@ -485,7 +485,7 @@ impl Window {
     }
 
     /// The height of what the buttons are in, or 0 if they aren't shown
-    fn around_buttons(&self) -> f64 {
+    pub fn around_buttons(&self) -> f64 {
         match self.has_full_bar() {
             true => self.look.bar(),
             false => self.bar().max(self.strip()),
@@ -541,8 +541,21 @@ impl Window {
         }
     }
 
-    /// How wide the corners with the buttons are, at the left and at the right
+    /// How wide the corners with the buttons are, at the left and at the right, with the badge there
     pub fn corners_with_buttons(&self) -> (f64, f64) {
+        let (left, right) = self.corners();
+        (left, right + self.badge_width())
+    }
+
+    /// The right one without the badge, which is next to it
+    pub fn right_corner(&self) -> f64 {
+        match self.has_place() || self.controls_in().is_none() {
+            true => 0.0,
+            false => self.corners().1,
+        }
+    }
+
+    fn corners(&self) -> (f64, f64) {
         let groups = self.groups();
         let width = |is_right: bool| {
             let group = groups.iter().find(|g| g.is_right == is_right);
@@ -594,7 +607,8 @@ impl Window {
 
     pub fn draw_buttons<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let groups = self.groups();
-        groups.iter().try_for_each(|g| self.draw_group(em, g))
+        groups.iter().try_for_each(|g| self.draw_group(em, g))?;
+        self.draw_badge(em)
     }
 
     fn draw_group<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {

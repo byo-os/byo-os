@@ -45,37 +45,38 @@ pub const GAP: f64 = 4.0;
 /// How far the first item is from the top of its menu, as `p-menu` says
 const INSET: f64 = 6.0;
 
-fn clamp(at: f64, length: f64, screen: f64) -> f64 {
-    at.min(screen - EDGE - length).max(EDGE)
+fn clamp(at: f64, length: f64, start: f64, screen: f64) -> f64 {
+    at.min(start + screen - EDGE - length).max(start + EDGE)
 }
 
 /// Below something, or above it if there is more space.
-pub fn below(anchor: Rect, size: (f64, f64), screen: (f64, f64)) -> (f64, f64) {
+pub fn below(anchor: Rect, size: (f64, f64), screen: Rect) -> (f64, f64) {
     let gap = if anchor.h > 0.0 { GAP } else { 0.0 };
     let after = anchor.y + anchor.h + gap;
     let before = anchor.y - gap - size.1;
-    let space = screen.1 - EDGE - anchor.y - anchor.h;
-    let y = match after + size.1 > screen.1 - EDGE && anchor.y - EDGE > space {
+    let bottom = screen.y + screen.h;
+    let space = bottom - EDGE - anchor.y - anchor.h;
+    let y = match after + size.1 > bottom - EDGE && anchor.y - screen.y - EDGE > space {
         true => before,
         false => after,
     };
     (
-        clamp(anchor.x, size.0, screen.0),
-        clamp(y, size.1, screen.1),
+        clamp(anchor.x, size.0, screen.x, screen.w),
+        clamp(y, size.1, screen.y, screen.h),
     )
 }
 
 /// Next to an item of a menu: to the right, unless there is no space.
-pub fn beside(item: Rect, size: (f64, f64), screen: (f64, f64)) -> (f64, f64) {
+pub fn beside(item: Rect, size: (f64, f64), screen: Rect) -> (f64, f64) {
     let right = item.x + item.w + 1.0;
     let left = item.x - size.0 - 1.0;
-    let x = match right + size.0 > screen.0 - EDGE && left >= EDGE {
+    let x = match right + size.0 > screen.x + screen.w - EDGE && left >= screen.x + EDGE {
         true => left,
         false => right,
     };
     (
-        clamp(x, size.0, screen.0),
-        clamp(item.y - INSET, size.1, screen.1),
+        clamp(x, size.0, screen.x, screen.w),
+        clamp(item.y - INSET, size.1, screen.y, screen.h),
     )
 }
 
@@ -106,8 +107,8 @@ mod tests {
 
     #[test]
     fn menus_stay_on_the_screen() {
-        let screen = (1000.0, 800.0);
         let rect = |x, y, w, h| Rect { x, y, w, h };
+        let screen = rect(0.0, 0.0, 1000.0, 800.0);
         let size = (200.0, 300.0);
         assert_eq!(
             below(rect(50.0, 50.0, 80.0, 30.0), size, screen),
@@ -132,6 +133,16 @@ mod tests {
         assert_eq!(
             beside(rect(700.0, 700.0, 190.0, 28.0), size, screen),
             (499.0, 492.0)
+        );
+        // On one to the left of the main one
+        let screen = rect(-600.0, 0.0, 600.0, 500.0);
+        assert_eq!(
+            below(rect(-50.0, 450.0, 40.0, 30.0), size, screen),
+            (-208.0, 146.0)
+        );
+        assert_eq!(
+            beside(rect(-250.0, 100.0, 190.0, 28.0), size, screen),
+            (-451.0, 94.0)
         );
     }
 }

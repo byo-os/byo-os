@@ -136,12 +136,15 @@ pub struct Screen {
     ask_again: Option<Instant>,
     requests: u64,
     parts: Parts,
+    known: byo::screens::Screens,
+    /// What is on the other screens, as it was drawn, by their keys
+    sides: Vec<(String, Vec<u8>)>,
 }
 
 impl Screen {
     pub fn new(out: SharedOut, mode: Mode, begin: Begin) -> Self {
         out.batch(|em| {
-            em.observe_many(&["appearance", "key-bindings"])?;
+            em.observe_many(&["appearance", "key-bindings", "screen"])?;
             for (id, domain, key, default) in SETTINGS {
                 em.upsert(
                     "setting",
@@ -204,6 +207,8 @@ impl Screen {
             ask_again: None,
             requests: 0,
             parts: Parts::default(),
+            known: Default::default(),
+            sides: Vec::new(),
         };
         screen.bind_keys();
         screen.wait_for_nobody();
@@ -335,6 +340,7 @@ impl Screen {
         let id = format!("screen-{}", self.number);
         self.page(|page| page.patch("lock", &id, &[flag("open")]));
         self.page(|page| page.remove("lock", &id));
+        self.draw_sides();
         if let Some(marker) = &self.marker {
             let _ = std::fs::remove_file(marker);
         }
@@ -498,6 +504,42 @@ impl Screen {
             parts.update(&format!("all-{}", self.number), draw::all(self), page);
         });
         self.parts = parts;
+        self.draw_sides();
+    }
+
+    /// Width divided by height of the main screen
+    pub fn proportions(&self) -> f64 {
+        let (width, height) = self.size;
+        f64::from(width.max(1)) / f64::from(height.max(1))
+    }
+
+    /// The other screens have the wallpaper, too.
+    fn draw_sides(&mut self) {
+        let main = self.known.main().map(|s| s.id.as_str());
+        let others = self.known.iter().filter(|s| Some(s.id.as_str()) != main);
+        let new: Vec<_> = others
+            .filter(|_| self.is_shown)
+            .map(|other| {
+                let mut page = Page::new(());
+                draw::side(self, other, &mut page);
+                (other.key().to_owned(), page.commands)
+            })
+            .collect();
+        self.page(|page| {
+            for (key, _) in &self.sides {
+                if !new.iter().any(|(new, _)| new == key) {
+                    let kind = match self.mode {
+                        Mode::Lock => "lock",
+                        Mode::Greeter => "view",
+                    };
+                    page.remove(kind, &draw::side_id(key));
+                }
+            }
+            for side in new.iter().filter(|s| !self.sides.contains(s)) {
+                page.commands.extend(&side.1);
+            }
+        });
+        self.sides = new;
     }
 
     pub fn known_face(&self, person: &Person) -> Option<&Image> {
@@ -589,10 +631,10 @@ impl Screen {
             let id = format!("wall-{}", self.number);
             self.page(|page| page.patch("view", &id, &props));
         }
+        self.draw();
         if let Some(old) = old {
             self.out.lock().forget(old);
         }
-        self.draw();
     }
 
     // Input
@@ -616,6 +658,9 @@ impl Screen {
     }
 
     pub fn command(&mut self, command: Command) {
+        if self.known.apply(&command) {
+            return self.draw_sides();
+        }
         match command {
             Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. } => {
                 match &*kind {
@@ -695,6 +740,8 @@ impl Screen {
                 }
             }
             ("activate", _) if id == "key" => drop(self.lock()),
+            // Whoever presses another screen still wants to type here.
+            ("pointerdown", _) if id.starts_with("side-") => self.focus(),
             ("resize", "screen") => {
                 let side = |name| {
                     number(props, name).unwrap_or(0.0) * number(props, "scale").unwrap_or(1.0)

@@ -423,3 +423,52 @@ fn pixels_around_the_pointer() {
     assert!(out.contains(".pixels 8 x=5 y=4 size=1"), "{out}");
     assert!(out.contains("pixels=010203"), "{out}");
 }
+
+const TWO_SCREENS: &str = "+screen c:dp-1 x=0 y=0 width=1000 height=800 scale=1 main
+    +screen c:dp-2 x=-600 y=100 width=600 height=500 scale=1";
+
+#[test]
+fn a_picture_of_each_screen() {
+    let mut t = Test::new("each-screen");
+    let out = t.send(TWO_SCREENS);
+    assert!(
+        out.contains("+view all-screens") && out.contains("left-[-600px]"),
+        "{out}"
+    );
+    let out = t.event("activate", "key-screen", "seat=compositor:seat");
+    assert!(
+        out.contains("?screenshot 1 all-screens area=\"0 100 600 500\""),
+        "{out}"
+    );
+    t.answer();
+    let out = t.wait();
+    assert!(
+        out.contains("?screenshot 2 all-screens area=\"600 0 1000 800\""),
+        "{out}"
+    );
+    t.answer();
+    assert!(!t.wait().contains("?screenshot"));
+    assert_eq!(t.files().len(), 2);
+
+    // To the clipboard, only the one that someone uses
+    t.send("+space w:s2 number=2 current shown screen=c:dp-2");
+    let out = t.event("activate", "key-screen-copy", "seat=compositor:seat");
+    assert!(out.contains("area=\"0 100 600 500\""), "{out}");
+    let out = t.send("-screen c:dp-2");
+    assert!(out.contains("-view all-screens"), "{out}");
+}
+
+#[test]
+fn an_area_of_another_screen() {
+    let mut t = Test::new("other-screen");
+    t.send(TWO_SCREENS);
+    let out = t.event("activate", "key-area", "seat=compositor:seat");
+    assert!(out.contains("+view everywhere"), "{out}");
+    for (kind, x, y) in [("down", -500, 200), ("move", -300, 300), ("up", -300, 300)] {
+        let at = format!("client-x={x} client-y={y} button=0");
+        let out = t.event(&format!("pointer{kind}"), "overlay", &at);
+        if kind == "up" {
+            assert!(out.contains("area=\"100 200 200 100\""), "{out}");
+        }
+    }
+}

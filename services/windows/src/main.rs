@@ -11,6 +11,8 @@ mod morph;
 mod origin;
 mod overview;
 mod proxy;
+mod remote;
+mod screens;
 mod signs;
 mod spaces;
 mod swipe;
@@ -48,8 +50,9 @@ use tiles::{Snap, Tile, by_key, towards};
 use window::{Area, BAR, Decorations, Edges, Mode, Point, Size, Window};
 
 /// What other clients can ask for.
-const MESSAGES: [&str; 12] = [
+const MESSAGES: [&str; 13] = [
     "to-space",
+    "to-screen",
     "tile",
     "move",
     "resize",
@@ -64,12 +67,13 @@ const MESSAGES: [&str; 12] = [
 ];
 
 /// The objects of others that we have to know as they are
-const OTHERS: [&str; 5] = [
+const OTHERS: [&str; 6] = [
     "application",
     "reserve",
     "dock-place",
     "appearance",
     "display",
+    remote::KIND,
 ];
 
 /// New windows are this far from each other.
@@ -111,6 +115,8 @@ struct Drag {
     is_pending: bool,
     /// Where it stops from left to right, and from top to bottom
     courses: [Course; 2],
+    /// It has got to another screen.
+    has_crossed: bool,
 }
 
 /// What is added to the order of windows that hide panels, which have up to 500000.
@@ -125,8 +131,10 @@ fn point(props: &[Prop]) -> Point {
 }
 
 /// What a panel wants for itself at the edges
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, PartialEq)]
 struct Reserve {
+    /// The object of the screen that it is on, or nothing for the main one
+    screen: String,
     /// How much space, at the left, top, right and bottom
     sides: [f64; 4],
     /// Minimized windows go there.
@@ -148,7 +156,12 @@ struct Daemon {
     saved: HashMap<String, Vec<Prop>>,
     /// All windows, those on top last.
     stack: Vec<String>,
-    screen: Size,
+    /// The size of the main screen, once it is known
+    size: Size,
+    /// What the compositor says about all of them
+    known: byo::screens::Screens,
+    /// The main one first. There is always one.
+    displays: Vec<screens::Display>,
     /// How large everything on it is. If that changes, windows are made to fit once its new size is known.
     scale: String,
     has_other_scale: bool,
@@ -211,6 +224,13 @@ impl Handler for Daemon {
                 let is_other = |c: &&Command| kind(c).is_some();
                 let others: Vec<_> = commands.iter().filter(is_other).cloned().collect();
                 self.others.apply(&others, str::to_owned, |_, _| ());
+                let has_screens = commands.iter().filter(|c| self.known.apply(c)).count() > 0;
+                if has_screens
+                    && self.knows_screen()
+                    && let Err(e) = self.change_screens()
+                {
+                    tracing::warn!("can't write: {e}");
+                }
                 let has = |name: &str| others.iter().any(|c| kind(c) == Some(name));
                 if has("display") {
                     self.read_scale();
@@ -227,6 +247,11 @@ impl Handler for Daemon {
                 }
                 if has("application")
                     && let Err(e) = self.read_icons()
+                {
+                    tracing::warn!("can't write: {e}");
+                }
+                if has(remote::KIND)
+                    && let Err(e) = self.read_remotes()
                 {
                     tracing::warn!("can't write: {e}");
                 }
@@ -260,7 +285,9 @@ impl Daemon {
             prefixes: HashMap::new(),
             saved: HashMap::new(),
             stack: Vec::new(),
-            screen: Size::default(),
+            size: Size::default(),
+            known: Default::default(),
+            displays: vec![screens::Display::default()],
             scale: String::new(),
             has_other_scale: false,
             reserved: Vec::new(),
@@ -346,6 +373,10 @@ impl Daemon {
                 id,
                 props,
             } => {
+                if flag(&props, "tap") {
+                    self.tapped(&props);
+                    return Ok(());
+                }
                 let setting = id.rsplit(':').next().unwrap_or_default();
                 let handled = match (kind.as_str(), prop(&props, "value")) {
                     ("change", Some(value)) => {
@@ -399,6 +430,9 @@ impl Daemon {
     fn tell(&mut self) -> io::Result<()> {
         let mut commands = Vec::new();
         let mut em = Emitter::new(&mut commands);
+        let screens: HashMap<String, Prop> = (self.windows.iter())
+            .filter_map(|(id, w)| Some((id.clone(), self.screen_prop(w.space)?)))
+            .collect();
         let (windows, told) = (&self.windows, &mut self.told);
         let name = |id: &str| format!("{}-info", window::id_prefix(id));
         for id in told.keys().filter(|id| !windows.contains_key(*id)) {
@@ -406,7 +440,8 @@ impl Daemon {
         }
         told.retain(|id, _| windows.contains_key(id));
         for id in &self.stack {
-            let info = windows[id].info(id);
+            let mut info = windows[id].info(id);
+            info.extend(screens.get(id).cloned());
             if told.get(id) != Some(&info) {
                 em.upsert("window-info", &name(id), &info)?;
                 told.insert(id.clone(), info);
@@ -451,6 +486,10 @@ impl Daemon {
                     }
                 }
                 Ok(())
+            }
+            "to-screen" => {
+                let to = prop(props, "to").unwrap_or_default();
+                self.move_to_screen(id, to, seat)
             }
             "minimize" => self.minimize(id, seat),
             "activate" => self.activate(id, seat),
@@ -528,6 +567,7 @@ impl Daemon {
             };
             self.prefixes.insert(window.prefix.clone(), id.to_owned());
             window.look = self.look;
+            window.remote = self.remote_of(id);
             self.windows.insert(id.to_owned(), window);
             self.stack.push(id.to_owned());
         }
@@ -558,6 +598,18 @@ impl Daemon {
             && window.size != old_size;
         let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
         let mut size = None;
+        let keeps_space = was_restored && {
+            let space = window.space;
+            self.spaces.list.iter().any(|s| s.id == space)
+        };
+        if is_new && !keeps_space {
+            let space = self.space_for(id);
+            let window = self.windows.get_mut(id).expect("just added");
+            (window.space, window.home) = (space, self.spaces.desktop_near(space));
+        } else if is_moved {
+            self.follow_place(id);
+        }
+        let window = self.windows.get_mut(id).expect("just added");
         if window.is_sheet() {
             window.is_placed = true;
             size = self.hang(id);
@@ -565,7 +617,7 @@ impl Daemon {
             self.windows.get_mut(id).expect("just added").limit = size;
         } else if window.is_box() {
             size = self.center(id);
-        } else if self.screen.w > 0.0 && window.size.w > 0.0 {
+        } else if self.size.w > 0.0 && window.size.w > 0.0 {
             if !window.is_placed && window.mode == Mode::Floating {
                 size = self.place(id);
             } else if is_moved {
@@ -580,7 +632,8 @@ impl Daemon {
             let windows = &self.windows;
             self.stack.sort_by_key(|w| windows[w].order);
         }
-        let (whole, free) = (self.whole(), self.free());
+        let space = self.windows[id].space;
+        let (whole, free) = (self.whole(space), self.free(space));
         let window = self.windows.get_mut(id).expect("just added");
         window.keep_in_tile(whole, free);
         let (has_changed, is_full) = (window.size != old_size, window.mode == Mode::Fullscreen);
@@ -598,21 +651,8 @@ impl Daemon {
             false if window.drawn() != old_drawn => window.growth = None,
             false => {}
         }
-        if is_new {
-            if !was_restored
-                || !self
-                    .spaces
-                    .list
-                    .iter()
-                    .any(|s| s.id == self.windows[id].space)
-            {
-                let space = self.space_for(id);
-                let window = self.windows.get_mut(id).expect("just added");
-                (window.space, window.home) = (space, self.spaces.desktop_near(space));
-            }
-            if is_full {
-                self.enter_full(id);
-            }
+        if is_new && is_full {
+            self.enter_full(id);
         }
         if !was_placed {
             self.arrive(id, Instant::now());
@@ -624,7 +664,8 @@ impl Daemon {
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
         self.hang_sheets(id)?;
         if bar_changed {
-            let (whole, free) = (self.whole(), self.free());
+            let space = self.windows[id].space;
+            let (whole, free) = (self.whole(space), self.free(space));
             let window = self.windows.get_mut(id).expect("it is there");
             let size = window.arrange(whole, free);
             self.configure(id, size)?;
@@ -655,6 +696,7 @@ impl Daemon {
     fn read_reserves(&mut self) -> io::Result<()> {
         let reserves = self.others.objects_of_type("reserve").into_iter();
         let reserves = reserves.map(|panel| Reserve {
+            screen: text(panel, "screen").to_owned(),
             sides: ["left", "top", "right", "bottom"]
                 .map(|side| text(panel, side).parse().unwrap_or(0.0_f64).max(0.0)),
             is_dock: is(panel, "dock"),
@@ -663,12 +705,17 @@ impl Daemon {
             over: text(panel, "over").parse().unwrap_or(0.0_f64).max(0.0),
         });
         let old = std::mem::replace(&mut self.reserved, reserves.collect());
-        let is_same = |(a, b): (&Reserve, &Reserve)| Reserve { over: a.over, ..*b } == *a;
+        let is_same = |(a, b): (&Reserve, &Reserve)| {
+            Reserve {
+                over: a.over,
+                ..b.clone()
+            } == *a
+        };
         if old.len() == self.reserved.len() && old.iter().zip(&self.reserved).all(is_same) {
             return Ok(());
         }
         self.update_look()?;
-        self.resize_screen(self.screen)
+        self.resize_screen(self.size)
     }
 
     /// Where minimized windows go
@@ -678,34 +725,46 @@ impl Daemon {
             .unwrap_or_default()
     }
 
-    /// What is left of the screen for windows
-    fn free(&self) -> Area {
-        self.left_by(|_| true)
+    /// What is left for windows of the screen that a space is on
+    fn free(&self, space: u64) -> Area {
+        self.left_by(space, |_| true)
     }
 
     /// What is left of it in the full screen
-    fn whole(&self) -> Area {
-        self.left_by(|r| r.always)
+    fn whole(&self, space: u64) -> Area {
+        self.left_by(space, |r| r.always)
     }
 
-    fn left_by(&self, counts: impl Fn(&Reserve) -> bool) -> Area {
+    /// Whether a panel is on the screen that a space is on
+    fn is_beside(&self, panel: &Reserve, space: u64) -> bool {
+        let id = &self.display(space).id;
+        let is_main = *id == self.displays[0].id;
+        panel.screen == *id || (is_main && panel.screen.is_empty())
+    }
+
+    fn left_by(&self, space: u64, counts: impl Fn(&Reserve) -> bool) -> Area {
+        let screen = self.screen(space);
         let most = |i: usize| {
-            let panels = self.reserved.iter().filter(|r| counts(r));
+            let panels = self.reserved.iter();
+            let panels = panels.filter(|r| counts(r) && self.is_beside(r, space));
             panels.map(|r| r.sides[i]).fold(0.0, f64::max)
         };
         let (left, top) = (most(0), most(1));
         Area {
-            at: Point { x: left, y: top },
+            at: Point {
+                x: screen.at.x + left,
+                y: screen.at.y + top,
+            },
             size: Size {
-                w: (self.screen.w - left - most(2)).max(0.0),
-                h: (self.screen.h - top - most(3)).max(0.0),
+                w: (screen.size.w - left - most(2)).max(0.0),
+                h: (screen.size.h - top - most(3)).max(0.0),
             },
         }
     }
 
     /// How large the content of a window can be to fit on the screen.
     fn most(&self, window: &Window) -> Size {
-        let Area { at, size } = self.free();
+        let Area { at, size } = self.free(window.space);
         let Size { w, h } = size;
         let h = match window.is_sheet() {
             true => (at.y + h - window.at.y).max(0.0),
@@ -724,10 +783,13 @@ impl Daemon {
     /// Put a box in the middle of the screen, and a bit above that. Returns the size that it should get if it
     /// is too large. What doesn't fit is scrolled until the app has drawn that, or always.
     fn center(&mut self, id: &str) -> Option<Size> {
-        if self.screen.w <= 0.0 {
+        if !self.knows_screen() {
             return None;
         }
-        let (free, most) = (self.free(), self.most(&self.windows[id]));
+        let (free, most) = (
+            self.free(self.windows[id].space),
+            self.most(&self.windows[id]),
+        );
         let window = self.windows.get_mut(id)?;
         let size = Size {
             w: window.size.w.min(most.w),
@@ -745,8 +807,8 @@ impl Daemon {
 
     /// Put a sheet where its parent is. Returns the size that it should get if it is too large.
     fn hang(&mut self, id: &str) -> Option<Size> {
-        let free = self.free();
         let window = &self.windows[id];
+        let free = self.free(window.space);
         let parent = self.windows.get(window.parent.as_ref()?)?;
         let at = parent.place_for_sheet(window.size, free);
         let is_wider = window.size.w > parent.size.w;
@@ -755,7 +817,7 @@ impl Daemon {
         let window = &self.windows[id];
         let most = self.most(window);
         let is_too_large = window.size.w > most.w || window.size.h > most.h;
-        (self.screen.w > 0.0 && window.resizable && is_too_large).then(|| {
+        (self.knows_screen() && window.resizable && is_too_large).then(|| {
             window.clamp(Size {
                 w: window.size.w.min(most.w),
                 h: window.size.h.min(most.h),
@@ -798,7 +860,7 @@ impl Daemon {
     /// Make a window smaller if it is too large, and its bar visible. Returns the size
     /// that it should get.
     fn fit(&mut self, id: &str) -> Option<Size> {
-        let free = self.free();
+        let free = self.free(self.windows[id].space);
         let most = self.most(&self.windows[id]);
         let window = self.windows.get_mut(id).expect("it is there");
         if window.mode != Mode::Floating {
@@ -817,7 +879,7 @@ impl Daemon {
     /// An app has made its window larger by itself, so it may go over the edges now. What was on
     /// the screen stays there, and what fits on it isn't cut off.
     fn keep_visible(&mut self, id: &str, old: Size, new: Option<Size>) {
-        let free = self.free();
+        let free = self.free(self.windows[id].space);
         let window = self.windows.get_mut(id).expect("it is there");
         let (size, bar) = (new.unwrap_or(window.size), window.bar());
         let shift = |at: f64, old: f64, new: f64, start: f64, all: f64| {
@@ -837,7 +899,7 @@ impl Daemon {
     /// Find a place for a new window. Returns the size that it should get if it is too large.
     fn place(&mut self, id: &str) -> Option<Size> {
         let new_size = self.fit(id);
-        let (free, bar) = (self.free(), self.windows[id].bar());
+        let (free, bar) = (self.free(self.windows[id].space), self.windows[id].bar());
         let size = new_size.unwrap_or(self.windows[id].size);
         let parent = self.windows[id].parent.clone();
         let parent = parent.and_then(|p| self.windows.get(&p));
@@ -957,7 +1019,7 @@ impl Daemon {
         self.show_handles()?;
         let space = self.windows[id].space;
         if self.spaces.current != space {
-            self.spaces.current = space;
+            self.spaces.show(space);
         }
         self.used_by(id, seat);
         self.raise(id)?;
@@ -997,6 +1059,10 @@ impl Daemon {
 
     /// Bring a window to the front, together with what it belongs to, and its dialogs.
     fn raise(&mut self, id: &str) -> io::Result<()> {
+        let space = self.windows.get(id).map(|w| w.space);
+        if let Some(space) = space.filter(|s| self.has_several() && self.spaces.is_shown(*s)) {
+            self.spaces.show(space);
+        }
         let group = self.group(id);
         let (mut above, mut stack): (Vec<_>, Vec<_>) =
             (self.stack.iter().cloned()).partition(|w| self.is_in(w, &group));
@@ -1014,7 +1080,9 @@ impl Daemon {
             .map(|(w, _)| (w.clone(), w == id))
             .collect();
         for (w, active) in &active {
-            self.windows.get_mut(w).expect("it is there").active = *active;
+            let window = self.windows.get_mut(w).expect("it is there");
+            window.active = *active;
+            window.is_noticed |= *active;
         }
         if changed || self.windows.get(id).is_some_and(|w| w.order == 0) {
             self.restack()?;
@@ -1052,7 +1120,8 @@ impl Daemon {
 
     /// `from` is where one sees the window now.
     fn set_mode_from(&mut self, id: &str, mode: Mode, from: Area) -> io::Result<()> {
-        let (whole, free) = (self.whole(), self.free());
+        let space = self.windows[id].space;
+        let (whole, free) = (self.whole(space), self.free(space));
         let drawn = self.windows[id].frame().size;
         let window = self.windows.get_mut(id).expect("checked by the caller");
         if window.is_wrapped() {
@@ -1133,7 +1202,7 @@ impl Daemon {
         let current = self.spaces.current;
         if self.shown_in(current).next().is_none() {
             // There is nothing in the space of a window that had the screen for itself.
-            self.spaces.current = self.spaces.desktop_near(current);
+            self.spaces.show(self.spaces.desktop_near(current));
         }
         self.activate_next(seat)
     }
@@ -1182,6 +1251,7 @@ impl Daemon {
             pointer: pending.unwrap_or_default(),
             is_pending: pending.is_some(),
             courses: Default::default(),
+            has_crossed: false,
         };
         self.drags.insert(seat.to_owned(), drag);
         let root = format!("{}-root", window.prefix);
@@ -1195,7 +1265,6 @@ impl Daemon {
     }
 
     fn drag(&mut self, seat: &str, to: Point, held: Held) -> io::Result<()> {
-        let free = self.free();
         let Some(drag) = self.drags.get_mut(seat) else {
             return Ok(());
         };
@@ -1238,6 +1307,12 @@ impl Daemon {
             self.restack()?;
             self.configure(&id, (size.w > 0.0).then_some(size))?;
         }
+        if self.drag_across(&id, to)
+            && let Some(drag) = self.drags.get_mut(seat)
+        {
+            drag.has_crossed = true;
+        }
+        let free = self.free(self.windows[&id].space);
         let start = self.drags[seat].at;
         let to_there = Point {
             x: start.x + dx,
@@ -1285,13 +1360,19 @@ impl Daemon {
         }
         let was_resizing = drag.edges.is_some();
         let has_moved = drag.from.is_some_and(|from| from != drag.pointer);
+        if has_moved {
+            window.returns = None;
+        }
         let snaps = !was_resizing && window.resizable && !window.is_dialog && has_moved;
         if snaps {
             let mode = self.end_snap(seat)?;
             let seen = self.seen(&id, Instant::now());
             let window = self.windows.get_mut(&id).expect("it is there");
             if let Some(mode) = mode {
-                window.at = drag.at;
+                // It goes back there, but not to another screen.
+                if !drag.has_crossed {
+                    window.at = drag.at;
+                }
                 return self.set_mode_from(&id, mode, seen);
             }
         }
@@ -1352,7 +1433,8 @@ impl Daemon {
     /// A theme wants another frame. The content of a window stays where it is, if there is still space
     /// for all of it.
     fn build_again(&mut self, id: &str, look: Look) -> io::Result<()> {
-        let (whole, free) = (self.whole(), self.free());
+        let space = self.windows[id].space;
+        let (whole, free) = (self.whole(space), self.free(space));
         let window = self.windows.get_mut(id).expect("it is there");
         let (old, bar) = (window.built(), window.usual_bar());
         window.look = look;
@@ -1367,7 +1449,7 @@ impl Daemon {
         let by = bar - window.usual_bar();
         window.move_frame(by);
         window.floating.0.y = window.floating.0.y.max(free.at.y);
-        let is_known = self.screen.w > 0.0 && window.is_placed;
+        let is_known = self.size.w > 0.0 && window.is_placed;
         let mode = window.mode;
         let size = match mode {
             _ if by == 0.0 || !is_known => None,
@@ -1399,7 +1481,7 @@ impl Daemon {
             size
         } else if window.is_box() {
             self.center(id)
-        } else if self.screen.w > 0.0 && window.size.w > 0.0 {
+        } else if self.size.w > 0.0 && window.size.w > 0.0 {
             self.place(id)
         } else {
             window.is_placed = false;
@@ -1431,8 +1513,14 @@ impl Daemon {
     fn read_icon(&mut self, id: &str) {
         let icon = self.look.has_icons().then(|| self.icon_of(id)).flatten();
         let is_dialog = self.windows.get(id).is_some_and(|w| w.is_dialog);
-        let app = self.app_of(id).filter(|_| is_dialog);
-        let name = app.map(|app| text(app, "name").to_owned());
+        let parent = self.windows.get(id).and_then(|w| w.parent.as_deref());
+        let app = || self.app_of(id).or_else(|| self.app_of(parent?));
+        let name = is_dialog.then(|| match app() {
+            Some(app) => text(app, "name").to_owned(),
+            // Most are called like the app.
+            None => (parent.and_then(|p| self.windows.get(p)))
+                .map_or(String::new(), |w| w.title.clone()),
+        });
         if let Some(window) = self.windows.get_mut(id) {
             window.app_icon = icon;
             window.app_name = name.unwrap_or_default();
@@ -1632,6 +1720,9 @@ impl Daemon {
             return Ok(false);
         };
         let part = part.to_owned();
+        if let Some(handled) = self.remote_event(kind, &id, &part)? {
+            return Ok(handled);
+        }
         let seat = prop(props, "seat").unwrap_or_default();
         let is_primary = prop(props, "button") == Some("0");
         if *kind == EventKind::PointerDown {
@@ -1883,6 +1974,17 @@ impl Daemon {
                 _ => {}
             }
         }
+        if ctrl && alt && meta && self.has_several() {
+            let to = match key {
+                "ArrowLeft" => "previous",
+                "ArrowRight" => "next",
+                _ => "",
+            };
+            if !to.is_empty() {
+                self.move_to_screen(id, to, seat)?;
+                return Ok(true);
+            }
+        }
         let for_arrows = meta || (ctrl && alt);
         match key {
             "F4" if alt => self.emit("close", id, &[])?,
@@ -1913,9 +2015,9 @@ impl Daemon {
 
     /// Make windows smaller that are too large since everything is larger, and show all of them.
     fn fit_all(&mut self) -> io::Result<()> {
-        let free = self.free();
         for id in self.stack.clone() {
             let window = &self.windows[&id];
+            let free = self.free(window.space);
             if window.is_box() || !window.is_placed {
                 continue;
             }
@@ -1938,40 +2040,26 @@ impl Daemon {
         Ok(())
     }
 
+    /// There are more or fewer screens, or they are somewhere else.
+    fn change_screens(&mut self) -> io::Result<()> {
+        if self.read_screens()? {
+            self.arrange_all()?;
+        }
+        match std::mem::take(&mut self.has_other_scale) {
+            true => self.fit_all(),
+            false => Ok(()),
+        }
+    }
+
     fn resize_screen(&mut self, size: Size) -> io::Result<()> {
         if size.w <= 0.0 || size.h <= 0.0 {
             // Reserved space can be known before the screen is.
             return Ok(());
         }
-        let is_first = self.screen == Size::default();
-        self.screen = size;
-        let (whole, free) = (self.whole(), self.free());
-        for id in self.stack.clone() {
-            let window = self.windows.get_mut(&id).expect("it is there");
-            if window.is_box() {
-                let size = self.center(&id);
-                self.write_position(&id)?;
-                self.configure(&id, size)?;
-            } else if window.mode != Mode::Floating {
-                let size = window.arrange(whole, free);
-                self.write_position(&id)?;
-                self.configure(&id, size)?;
-            } else if !window.is_placed {
-                if window.size.w > 0.0 {
-                    let size = self.place(&id);
-                    self.write_position(&id)?;
-                    self.save(&id)?;
-                    self.configure(&id, size)?;
-                }
-            } else {
-                let old = window.at;
-                window.keep_reachable(free);
-                if window.at != old {
-                    self.write_position(&id)?;
-                    self.save(&id)?;
-                }
-            }
-        }
+        let is_first = !self.knows_screen();
+        self.size = size;
+        self.read_screens()?;
+        self.arrange_all()?;
         // Until there was a screen, nobody could have the focus.
         match is_first {
             true => self.activate_next(""),
@@ -1991,6 +2079,7 @@ fn main() {
             }
             em.observe("key-bindings")?;
             em.observe("opener")?;
+            em.observe("screen")?;
             for name in OTHERS {
                 em.observe(name)?;
             }

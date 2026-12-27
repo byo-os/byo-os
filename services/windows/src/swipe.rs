@@ -137,7 +137,8 @@ impl Daemon {
         if starts {
             self.pull_overview(&seat)?;
         }
-        let part = moved.y / (self.screen.h * PULLS).max(1.0);
+        let height = self.screen(self.spaces.current).size.h;
+        let part = moved.y / (height * PULLS).max(1.0);
         self.move_overview(part.clamp(0.0, 1.0))
     }
 
@@ -159,7 +160,8 @@ impl Daemon {
                     speed: speed.x,
                     until: now + SETTLES,
                 });
-                match steps(moved.x, speed.x, self.screen.w) {
+                let width = self.screen(self.spaces.current).size.w;
+                match steps(moved.x, speed.x, width) {
                     by if is_done && by != 0 => self.step_space(by, &swipe.seat),
                     _ => Ok(()),
                 }
@@ -174,6 +176,10 @@ impl Daemon {
 
     /// Where a window is while a finger moves all spaces, if it would be at `shift` otherwise
     pub fn slid(&self, shift: Shift) -> Shift {
+        if self.has_several() {
+            // They would be on the screen next to it on the way.
+            return shift;
+        }
         let sideways = self.swipe.as_ref();
         if let Some(swipe) = sideways.filter(|s| s.way == Some(Way::Sideways)) {
             let x = swipe.moved().x;

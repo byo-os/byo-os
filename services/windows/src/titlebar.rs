@@ -21,13 +21,20 @@ impl Daemon {
     pub fn update_full_bars(&mut self) -> io::Result<()> {
         let is_busy = self.overview.is_some() || self.swipe.is_some();
         let over = self.reserved.iter().map(|r| r.over).fold(0.0, f64::max);
-        let current = self.spaces.current;
+        let over_on = |space: u64| {
+            let panels = self.reserved.iter();
+            let its = panels.filter(|r| self.is_beside(r, space));
+            its.map(|r| r.over).fold(0.0, f64::max)
+        };
+        let shown: Vec<(u64, f64)> = (self.spaces.list.iter())
+            .filter(|s| self.spaces.is_shown(s.id))
+            .map(|s| (s.id, over_on(s.id)))
+            .collect();
         for window in self.windows.values_mut() {
-            let has_one = !is_busy
-                && window.mode == Mode::Fullscreen
-                && window.space == current
-                && !window.minimized;
-            let below = if has_one { over } else { 0.0 };
+            let over = shown.iter().find(|(space, _)| *space == window.space);
+            let has_one = !is_busy && window.mode == Mode::Fullscreen && !window.minimized;
+            let over = over.filter(|_| has_one);
+            let below = over.map_or(0.0, |(_, over)| *over);
             let old = std::mem::replace(&mut window.below, below);
             if old == below {
                 continue;
@@ -66,7 +73,11 @@ impl Window {
     fn paddings(&self) -> Paddings {
         let look = self.look;
         let is_narrow = self.size.w < NARROW;
-        if look.signs == Signs::Dots && look.buttons != Buttons::Split && !look.title_left {
+        if look.signs == Signs::Dots
+            && look.buttons != Buttons::Split
+            && !look.title_left
+            && self.remote.is_none()
+        {
             // The title is in the middle, unless there is hardly any space next to the buttons.
             let class = match (is_narrow, look.buttons) {
                 (false, _) => "px-24",

@@ -289,6 +289,16 @@ fn window_knows_spaces_and_tabs() {
     );
     let out = t.send("!activate 1 window-space-2 seat=c:s");
     has(&out, ".to-space app-x:main to=2 seat=c:s");
+    assert!(!out.contains("window-screen"), "{out}");
+    let out = t.send(
+        "+screen c:dp-1 name=Left main +screen c:dp-2 name=Right
+         @window-info w:1 screen=c:dp-1",
+    );
+    has(item(&out, "window-screen-dp-2"), "label=\"Move to Right\"");
+    assert!(!out.contains("window-screen-dp-1"), "{out}");
+    let out = t.send("!activate 3 window-screen-dp-2 seat=c:s");
+    has(&out, ".to-screen app-x:main to=c:dp-2 seat=c:s");
+    t.send("@window-info w:1 ~screen -screen c:dp-1 -screen c:dp-2");
     has(&t.send("!activate 2 window-fill"), ".maximize app-x:main");
 
     // There are several windows, so the tabs have to say where they are.

@@ -9,6 +9,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 use byo::protocol::ResponseKind;
+use byo::screens::Screens;
 use byo::{Command, Prop};
 use byo_kit::folders;
 use byo_kit::out::{Image, SharedOut, flag, val};
@@ -138,15 +139,36 @@ impl Shown {
     }
 }
 
+/// What is behind the windows of another screen than the main one: only the picture
+struct Other {
+    /// The ID of its screen without whose it is, which is a part of ours
+    key: String,
+    size: (u32, u32),
+    shown: Arc<Mutex<Shown>>,
+}
+
+/// The start of the IDs of those
+const OTHER: &str = "all-on-";
+
+/// The view with the picture: that of the main screen, or of another one
+fn wall_of(key: &str) -> String {
+    match key {
+        "" => "wall".to_owned(),
+        key => format!("wall-on-{key}-"),
+    }
+}
+
 struct Desktop {
     out: SharedOut,
+    screens: Screens,
+    others: Vec<Other>,
     settings: HashMap<&'static str, String>,
     is_light: bool,
     /// Of the screen, in physical pixels
     size: (u32, u32),
     shown: Arc<Mutex<Shown>>,
-    /// The space that others need at the edges, by who they are
-    reserved: HashMap<String, [f64; 4]>,
+    /// The space that others need at the edges, by who they are, and on which screen
+    reserved: HashMap<String, ([f64; 4], String)>,
     opener: Option<String>,
     requests: u64,
     /// Takes messages for all windows
@@ -177,7 +199,7 @@ fn desktop_folder() -> PathBuf {
 }
 
 /// Draw it, and put it in the place of what is there. This can take a while.
-fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted) {
+fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted, wall: &str) {
     let file = wanted.path.as_ref().and_then(|path| {
         let picture = wallpaper::of_file(path, wanted.size, wanted.fit, wanted.back());
         if picture.is_none() {
@@ -209,11 +231,11 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted) {
     ];
     props.extend(image.iter().map(|i| i.prop("background-image")));
     let mut page = Page::new(());
-    page.patch_with("view", "wall", |page| {
-        page.put("view", &format!("wall{}", shown.number), &props);
+    page.patch_with("view", wall, |page| {
+        page.put("view", &format!("{wall}{}", shown.number), &props);
     });
     if old > 0 {
-        page.remove("view", &format!("wall{old}"));
+        page.remove("view", &format!("{wall}{old}"));
     }
     let names = shown.names();
     if let Some(files) = &mut shown.files
@@ -232,7 +254,13 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted) {
 impl Desktop {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
-            em.observe_many(&["appearance", "reserve", "opener", "window-manager"])?;
+            em.observe_many(&[
+                "appearance",
+                "reserve",
+                "opener",
+                "window-manager",
+                "screen",
+            ])?;
             for (name, default) in SETTINGS {
                 let props = [
                     val("domain", "desktop"),
@@ -259,6 +287,8 @@ impl Desktop {
         places.push("/".into());
         let mut desktop = Self {
             out,
+            screens: Screens::default(),
+            others: Vec::new(),
             settings: SETTINGS.map(|(k, v)| (k, v.to_owned())).into(),
             is_light: false,
             size: (0, 0),
@@ -393,11 +423,11 @@ impl Desktop {
         }
     }
 
-    fn wanted(&self) -> Wanted {
+    fn wanted(&self, size: (u32, u32)) -> Wanted {
         let set = |name: &str| Some(&*self.settings[name]).filter(|v| !v.is_empty());
         let dark = set("wallpaper-dark").filter(|_| !self.is_light);
         Wanted {
-            size: self.size,
+            size,
             path: dark.or(set("wallpaper")).map(expand),
             fit: Fit::parse(&self.settings["fit"]),
             color: set("color").and_then(wallpaper::parse_color),
@@ -405,20 +435,78 @@ impl Desktop {
         }
     }
 
-    fn draw_wall(&self) {
-        let wanted = self.wanted();
+    fn draw_walls(&self) {
+        self.draw_wall("", self.size, &self.shown);
+        for other in &self.others {
+            self.draw_wall(&other.key, other.size, &other.shown);
+        }
+    }
+
+    /// There are more screens, or fewer. All but the main one only have a picture.
+    fn update_screens(&mut self) {
+        let main = self.screens.main().map(|s| s.id.clone());
+        let mut page = Page::new(());
+        let others: Vec<_> = (self.screens.iter())
+            .filter(|s| Some(&s.id) != main.as_ref())
+            .map(|s| (s.key().to_owned(), s.id.clone()))
+            .collect();
+        for gone in self
+            .others
+            .iter()
+            .filter(|o| !others.iter().any(|(key, _)| *key == o.key))
+        {
+            page.remove("view", &format!("{OTHER}{}", gone.key));
+            let mut shown = gone.shown.lock().expect("nobody panics with it");
+            // Whoever is still drawing it doesn't have to go on.
+            shown.wanted = Wanted::default();
+            if let Some(image) = shown.image.take() {
+                self.out.lock().forget(image);
+            }
+        }
+        self.others
+            .retain(|o| others.iter().any(|(key, _)| *key == o.key));
+        for (key, id) in others {
+            if self.others.iter().any(|o| o.key == key) {
+                continue;
+            }
+            let props = [
+                val("class", "absolute inset-0"),
+                val("order", ORDER),
+                val("screen", id),
+                val("events", "resize, pointerdown capture"),
+            ];
+            page.put_with("view", &format!("{OTHER}{key}"), &props, |page| {
+                page.view(
+                    &wall_of(&key),
+                    "absolute inset-0 pointer-events-none",
+                    |_| (),
+                );
+            });
+            self.others.push(Other {
+                key,
+                size: (0, 0),
+                shown: Arc::default(),
+            });
+        }
+        page.send(&self.out);
+        // The files leave space for the panels of the main one, which may be another one now.
+        self.draw_files();
+    }
+
+    fn draw_wall(&self, key: &str, size: (u32, u32), shown: &Arc<Mutex<Shown>>) {
+        let wanted = self.wanted(size);
         if wanted.size.0 == 0 || wanted.size.1 == 0 {
             return;
         }
         {
-            let mut shown = self.shown.lock().expect("nobody panics with it");
+            let mut shown = shown.lock().expect("nobody panics with it");
             if shown.wanted == wanted {
                 return;
             }
             shown.wanted = wanted.clone();
         }
-        let (out, shown) = (self.out.clone(), self.shown.clone());
-        std::thread::spawn(move || show(&out, &shown, &wanted));
+        let (out, shown, wall) = (self.out.clone(), shown.clone(), wall_of(key));
+        std::thread::spawn(move || show(&out, &shown, &wanted, &wall));
     }
 
     fn draw_files(&mut self) {
@@ -430,7 +518,10 @@ impl Desktop {
                 folder => expand(folder),
             };
             // Panels and the dock have to be out of the way.
-            let most = |i: usize| self.reserved.values().map(|r| r[i]).fold(0.0, f64::max);
+            let main = self.screens.main().map_or("", |s| s.id.as_str());
+            let is_here = |screen: &str| screen.is_empty() || screen == main;
+            let its = self.reserved.values().filter(|(_, screen)| is_here(screen));
+            let most = |i: usize| its.clone().map(|(r, _)| r[i]).fold(0.0, f64::max);
             let [top, right, bottom, left] = [0, 1, 2, 3].map(|i| most(i) + 4.0);
             let class = format!(
                 "absolute left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px]"
@@ -470,18 +561,22 @@ impl Desktop {
     }
 
     fn update(&mut self, command: Command) {
+        if self.screens.apply(&command) {
+            return self.update_screens();
+        }
         match command {
             Command::Upsert { kind, id, props } => match &*kind {
                 "appearance" => {
                     self.is_light = get(&props, "color-scheme") == Some("light");
-                    self.draw_wall();
+                    self.draw_walls();
                 }
                 "opener" => self.opener = Some(id.to_string()),
                 "window-manager" => self.manager = Some(id.to_string()),
                 "reserve" => {
                     let sides = ["top", "right", "bottom", "left"];
                     let sides = sides.map(|s| number(&props, s).unwrap_or(0.0));
-                    self.reserved.insert(id.to_string(), sides);
+                    let screen = get(&props, "screen").unwrap_or_default().to_owned();
+                    self.reserved.insert(id.to_string(), (sides, screen));
                     self.draw_files();
                 }
                 _ => {}
@@ -490,11 +585,11 @@ impl Desktop {
                 "appearance" => {
                     if let Some(scheme) = get(&props, "color-scheme") {
                         self.is_light = scheme == "light";
-                        self.draw_wall();
+                        self.draw_walls();
                     }
                 }
                 "reserve" => {
-                    if let Some(all) = self.reserved.get_mut(&*id) {
+                    if let Some((all, _)) = self.reserved.get_mut(&*id) {
                         for (i, side) in ["top", "right", "bottom", "left"].iter().enumerate() {
                             all[i] = number(&props, side).unwrap_or(all[i]);
                         }
@@ -572,9 +667,18 @@ impl Desktop {
                 let scale = number(props, "scale").unwrap_or(1.0);
                 let side = |n| (number(props, n).unwrap_or(0.0) * scale).round().max(0.0) as u32;
                 self.size = (side("width"), side("height"));
-                self.draw_wall();
+                self.draw_walls();
             }
-            ("all", "pointerdown") => {
+            (other, "resize") if other.starts_with(OTHER) => {
+                let scale = number(props, "scale").unwrap_or(1.0);
+                let side = |n| (number(props, n).unwrap_or(0.0) * scale).round().max(0.0) as u32;
+                let mut others = self.others.iter_mut();
+                if let Some(it) = others.find(|o| o.key == other[OTHER.len()..]) {
+                    it.size = (side("width"), side("height"));
+                }
+                self.draw_walls();
+            }
+            (all, "pointerdown") if all == "all" || all.starts_with(OTHER) => {
                 self.come_to_front(get(props, "seat").unwrap_or_default());
                 // It is for what is below the pointer.
                 return false;
@@ -595,7 +699,7 @@ impl Desktop {
                     return false;
                 };
                 get(props, "value").unwrap_or_default().clone_into(value);
-                self.draw_wall();
+                self.draw_walls();
                 self.draw_files();
                 self.draw_menus();
             }
@@ -625,6 +729,47 @@ mod tests {
     use byo::parser::parse;
     use byo_kit::out::test_out;
     use std::time::{Duration, Instant};
+
+    #[test]
+    fn each_screen_has_a_picture() {
+        let (out, take) = test_out();
+        let mut desktop = Desktop::new(out);
+        take();
+        let send = |desktop: &mut Desktop, text: &str| {
+            for command in parse(text).unwrap() {
+                desktop.update(command);
+            }
+            take()
+        };
+        let out = send(
+            &mut desktop,
+            "+screen c:dp-1 x=0 y=0 width=32 height=18 scale=1 main",
+        );
+        assert!(!out.contains("screen="), "{out}");
+        let out = send(
+            &mut desktop,
+            "+screen c:dp-2 x=32 y=0 width=16 height=9 scale=1
+             +reserve p:space top=32 +reserve p:space-2 top=50 screen=c:dp-2",
+        );
+        assert!(out.contains("+view all-on-dp-2 "), "{out}");
+        assert!(
+            out.contains("top-[36px]") && !out.contains("top-[54px]"),
+            "{out}"
+        );
+        let mut out = send(
+            &mut desktop,
+            "!resize 0 all-on-dp-2 width=16 height=9 scale=2",
+        );
+        let start = Instant::now();
+        while !out.contains("+view wall-on-dp-2-1 ") {
+            assert!(start.elapsed() < Duration::from_secs(20), "{out}");
+            std::thread::sleep(Duration::from_millis(5));
+            out += &take();
+        }
+        assert!(out.contains("s=32,v=18"), "{out}");
+        let out = send(&mut desktop, "-screen c:dp-2");
+        assert!(out.contains("-view all-on-dp-2"), "{out}");
+    }
 
     #[test]
     fn wallpaper_and_files() {

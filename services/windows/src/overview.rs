@@ -198,7 +198,7 @@ impl Daemon {
 
     /// The part of the screen that the windows get
     fn overview_area(&self) -> Area {
-        let free = self.free();
+        let free = self.free(self.spaces.current);
         let top = TOP + self.card().h + NAME + 16.0;
         Area {
             at: Point {
@@ -213,7 +213,7 @@ impl Daemon {
     }
 
     fn card(&self) -> Size {
-        let Size { w, h } = self.screen;
+        let Size { w, h } = self.screen(self.spaces.current).size;
         Size {
             w: CARD,
             h: (CARD * h / w.max(1.0)).round(),
@@ -222,8 +222,8 @@ impl Daemon {
 
     /// Where the spaces are, and then the place for a new one
     fn cards(&self) -> Vec<Area> {
-        let (free, size) = (self.free(), self.card());
-        let count = self.spaces.list.len() + 1;
+        let (free, size) = (self.free(self.spaces.current), self.card());
+        let count = self.spaces.here().len() + 1;
         // There may be more than fit.
         let step = (CARD + GAP).min((free.size.w - 2.0 * GAP) / count as f64);
         let all = step * (count - 1) as f64 + size.w;
@@ -251,6 +251,10 @@ impl Daemon {
     pub fn overview_shift(&self, id: &str) -> Option<Shift> {
         let overview = self.overview.as_ref()?;
         let window = &self.windows[id];
+        if self.spaces.screen(window.space) != self.spaces.screen(self.spaces.current) {
+            // It goes on on the other screens.
+            return None;
+        }
         let Some(place) = overview.places.get(id) else {
             // Others aren't shown for one app.
             return Some(Shift {
@@ -307,13 +311,20 @@ impl Daemon {
     fn draw_overview(&mut self, opacity: &str) -> io::Result<()> {
         self.peek = None;
         self.back_fades = None;
+        let class = match self.has_several() {
+            true => "absolute skin-overview",
+            false => "absolute left-0 top-0 w-full h-full skin-overview",
+        };
         let mut back = vec![
-            val("class", "absolute left-0 top-0 w-full h-full skin-overview"),
+            val("class", class),
             val("order", BACK),
             val("events", "pointerdown,keydown,scroll"),
             val("transition", BACK_MOVES),
             flag("focusable"),
         ];
+        if self.has_several() {
+            back.extend(self.screen(self.spaces.current).props());
+        }
         back.extend(back_look(0.0));
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
         let front = [
@@ -427,7 +438,10 @@ impl Daemon {
         let items: Vec<_> = shown.map(with_frame).collect();
         let away = self.stack.iter().filter(|w| {
             let window = &self.windows[*w];
-            window.minimized && window.parent.is_none() && !window.is_unlisted
+            window.minimized
+                && window.parent.is_none()
+                && !window.is_unlisted
+                && self.spaces.screen(window.space) == self.spaces.screen(self.spaces.current)
         });
         let away = away.filter(|w| of_app.as_ref().is_none_or(|a| a.contains(w)));
         let away: Vec<_> = away.map(with_frame).collect();
@@ -461,8 +475,10 @@ impl Daemon {
         let held = overview.held.as_ref().filter(|h| h.moves);
         let cards = self.cards();
         let over = held.and_then(|h| cards.iter().position(|c| c.contains(h.at)));
+        let here = self.spaces.here();
+        let desktops = here.iter().filter(|s| s.full.is_none()).count();
         let mut parts = Vec::new();
-        for (space, card) in self.spaces.list.iter().zip(&cards) {
+        for (space, card) in here.iter().zip(&cards) {
             let is_current = space.id == self.spaces.current;
             let is_over = over.is_some_and(|i| cards[i] == *card) && space.full.is_none();
             let id = format!("space-card-{}", space.id);
@@ -488,7 +504,7 @@ impl Daemon {
                 };
                 label(id, &name, at, card.size.w, is_current, page);
             }));
-            if self.spaces.desktops() > 1 && space.full.is_none() && held.is_none() {
+            if desktops > 1 && space.full.is_none() && held.is_none() {
                 let id = format!("space-remove-{}", space.id);
                 parts.push(Part::new("view", id, |id, page| {
                     let at = Point {
@@ -570,14 +586,15 @@ impl Daemon {
 
     /// The windows in a space, much smaller
     fn draw_card(&self, space: u64, page: &mut Page) {
-        let scale = CARD / self.screen.w.max(1.0);
+        let screen = self.screen(space);
+        let scale = CARD / screen.size.w.max(1.0);
         for w in self.shown_in(space) {
             let window = &self.windows[w];
             let frame = window.frame();
             let area = Area {
                 at: Point {
-                    x: frame.at.x * scale,
-                    y: frame.at.y * scale,
+                    x: (frame.at.x - screen.at.x) * scale,
+                    y: (frame.at.y - screen.at.y) * scale,
                 },
                 size: Size {
                     w: frame.size.w * scale,
@@ -636,7 +653,7 @@ impl Daemon {
                         self.cancel_overview(&seat)?;
                     } else {
                         // One sees what is in it first.
-                        self.spaces.current = space;
+                        self.spaces.show(space);
                         overview_focus(self, &seat)?;
                     }
                 }
@@ -735,7 +752,7 @@ impl Daemon {
                 if !held.moves {
                     self.pick(&held.window, seat)?;
                 } else if let Some(i) = cards.iter().position(|c| c.contains(at)) {
-                    let space = match self.spaces.list.get(i) {
+                    let space = match self.spaces.here().get(i) {
                         Some(space) => space.id,
                         None => self.add_desktop(),
                     };

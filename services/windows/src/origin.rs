@@ -137,7 +137,7 @@ impl Daemon {
     pub fn arrive(&mut self, id: &str, now: Instant) {
         let window = &self.windows[id];
         let is_seen = window.is_placed && !window.is_sheet() && !window.minimized;
-        if !is_seen || self.screen.w <= 0.0 || window.space != self.spaces.current {
+        if !is_seen || !self.knows_screen() || !self.spaces.is_shown(window.space) {
             return;
         }
         let origin = window.origin.or_else(|| self.origin_of(id, now));

@@ -5,6 +5,7 @@ use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::props::{get, number};
 
+use crate::geometry::Point;
 use crate::picture::Shared;
 
 /// More would be a picture of the screen.
@@ -49,8 +50,8 @@ fn write(shown: &[u8], (width, height): (u32, u32), size: u32, (x, y): (i64, i64
     (0..i64::from(size * size)).map(at).collect()
 }
 
-/// What to say, from what the compositor has answered
-pub fn answer(size: u32, props: &[Prop]) -> Vec<Prop> {
+/// What to say, from what the compositor has answered. `corner` is where all screens together begin.
+pub fn answer(size: u32, corner: Point, props: &[Prop]) -> Vec<Prop> {
     let failed = |e: String| {
         tracing::warn!("no pixels: {e}");
         vec![val("error", get(props, "error").unwrap_or("failed"))]
@@ -69,7 +70,8 @@ pub fn answer(size: u32, props: &[Prop]) -> Vec<Prop> {
     };
     match shared.pixels() {
         Ok(shown) => {
-            let at = (x as i64, y as i64);
+            let from = |at: f64, start: f64| (at - (start * shared.scale).round()) as i64;
+            let at = (from(x, corner.x), from(y, corner.y));
             let pixels = write(&shown, (shared.width, shared.height), size, at);
             vec![
                 val("x", format!("{x:.0}")),

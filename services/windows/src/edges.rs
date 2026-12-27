@@ -197,7 +197,7 @@ impl Daemon {
             let is_there = window.is_placed
                 && !window.minimized
                 && !window.is_unlisted
-                && window.space == self.spaces.current;
+                && self.spaces.is_shown(window.space);
             if !is_there || self.with_sheet(other) == id {
                 continue;
             }
@@ -213,11 +213,8 @@ impl Daemon {
                 others.push(area);
             }
         }
-        let screen = Area {
-            at: Point::default(),
-            size: self.screen,
-        };
-        let screens = [self.free(), screen];
+        let space = self.windows[id].space;
+        let screens = [self.free(space), self.screen(space)];
         let mine = self.windows[id].outer();
         [false, true].map(|v| lines(mine, &others, &screens, v))
     }
@@ -262,7 +259,7 @@ impl Daemon {
             return Ok(());
         };
         let lines = self.lines_for(&id);
-        let top = self.free().at.y;
+        let top = self.free(self.windows[&id].space).at.y;
         let window = self.windows.get_mut(&id).expect("it is dragged");
         let (outer, frame) = (window.outer(), window.frame());
         let bar = window.bar();

@@ -5,6 +5,7 @@
 mod calendar;
 mod controls;
 mod draw;
+mod screens;
 mod system;
 mod tasks;
 mod tray;
@@ -32,7 +33,8 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 24] = [
+const OBSERVED: [&str; 25] = [
+    "screen",
     "window-manager",
     "space",
     "locker",
@@ -120,6 +122,7 @@ struct Panel<W: Write> {
     calendar: calendar::Calendar,
     forecast: weather::Forecast,
     windows: windows::Windows,
+    screens: screens::Screens,
     tray: tray::Tray,
     /// The logo has its colors, instead of that of the text.
     is_colorful: bool,
@@ -149,6 +152,7 @@ impl<W: Write> Panel<W> {
             calendar: calendar::Calendar::default(),
             forecast: weather::Forecast::default(),
             windows: windows::Windows::default(),
+            screens: screens::Screens::default(),
             tray: tray::Tray::default(),
             is_colorful: false,
         }
@@ -388,7 +392,7 @@ impl<W: Write> Panel<W> {
             self.close_menu(seat);
             return self.close_cards();
         }
-        if self.tray_event(kind, view, props, now) {
+        if self.screens_event(kind, view, props) || self.tray_event(kind, view, props, now) {
             return;
         }
         if self.windows_event(kind, view, props, now) {
@@ -840,6 +844,7 @@ impl<W: Write> Panel<W> {
     fn draw(&mut self) {
         self.show_menu();
         self.draw_programs(false);
+        self.place_screens();
         self.place_bar();
         let entries = self.arrange_tray();
         let new = draw::all(self, &entries, &LOOK);

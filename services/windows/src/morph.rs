@@ -166,7 +166,7 @@ impl Daemon {
     /// A window has a new place and will have a new size. `from` is where one has seen it, and
     /// `drawn` how large it was. This has to be before anyone is told about the new place.
     pub fn start_morph(&mut self, id: &str, from: Area, drawn: Size) {
-        let is_known = self.screen.w > 0.0 && from.size.w > 0.0 && from.size.h > 0.0;
+        let is_known = self.knows_screen() && from.size.w > 0.0 && from.size.h > 0.0;
         if !is_known || !self.can_morph(id) {
             return;
         }
@@ -209,7 +209,7 @@ impl Daemon {
         window.is_placed
             && !window.minimized
             && !self.is_dragged(id)
-            && window.space == self.spaces.current
+            && self.spaces.is_shown(window.space)
             && self.overview.is_none()
             && self.peek.is_none()
             && self.swipe.is_none()

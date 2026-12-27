@@ -224,3 +224,31 @@ fn logging_in_as_someone() {
     t.send("!change 0 who value=eve entered");
     assert_eq!(t.screen.person.as_ref().unwrap().user, "eve");
 }
+
+#[test]
+fn other_screens_are_locked_too() {
+    let mut t = Test::new();
+    t.send(
+        "+screen c:dp-1 x=0 y=0 width=1000 height=800 scale=1 main
+         +screen c:dp-2 x=1000 y=0 width=600 height=500 scale=1",
+    );
+    let out = t.send(".lock screen");
+    let main = out.find("+lock screen-1 ").unwrap();
+    assert!(main < out.find("+lock side-dp-2 ").unwrap(), "{out}");
+    let out = t.send("+screen c:dp-3 x=1600 y=0 width=600 height=500 scale=1");
+    assert!(
+        out.contains("+lock side-dp-3 ") && !out.contains("side-dp-2"),
+        "{out}"
+    );
+    // Nothing is opened because one is gone.
+    let out = t.send("-screen c:dp-3");
+    assert!(
+        out.contains("-lock side-dp-3") && !out.contains("open"),
+        "{out}"
+    );
+    assert!(t.screen.is_shown);
+    t.hear();
+    t.answer("right");
+    let out = t.hear();
+    assert!(out.contains("-lock side-dp-2"), "{out}");
+}

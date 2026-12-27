@@ -26,6 +26,7 @@ code, a key to touch and so on, or for several of these. If there is no PAM, it 
 
 - The compositor does the hiding, see [`INPUT.md`](../../system/compositor/INPUT.md#locking-the-screen). While there is a
   `lock`, nothing else is drawn on the screen or gets any input, whatever it does.
+- With several screens, one logs in on the main one. The others have a `lock` with only the wallpaper, and are black without one.
 - If `byo-lock` crashes, everything stays black. It starts again, finds `$XDG_RUNTIME_DIR/byo-locked`, and makes a new `lock`.
 - Only the profile `lock` may make one, and nobody else can put anything into it, such as another field for the password.
 - What is typed goes from the text daemon to `byo-lock`, and from there only to PAM. Nobody can tap it, and input methods don't

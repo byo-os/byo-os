@@ -183,9 +183,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &
     let is_silent = panel.tray.is_media_open;
     let silence = is_silent.then(|| empty_card("media-none", "Not playing", look));
 
-    let is_open = panel.is_list_open || panel.are_tasks_open || panel.controls.is_open;
-    let is_open = is_open || panel.calendar.is_open || panel.forecast.is_open;
-    let is_open = is_open || panel.tray.is_open || panel.tray.is_media_open;
+    let is_open = panel.has_card();
     let behind = Part {
         keeps: false,
         id: "behind".into(),
@@ -243,13 +241,31 @@ pub const LOGOS: [&str; 3] = [
     include_str!("logo-light.b64"),
 ];
 
+impl<W: std::io::Write> Panel<W> {
+    /// Something that the bar has opened is below it.
+    pub fn has_card(&self) -> bool {
+        self.is_list_open
+            || self.are_tasks_open
+            || self.controls.is_open
+            || self.calendar.is_open
+            || self.forecast.is_open
+            || self.tray.is_open
+            || self.tray.is_media_open
+    }
+
+    /// The number of the image, and its size
+    pub fn logo(&self) -> (u32, &'static str) {
+        match (self.is_colorful, self.is_dark()) {
+            (true, _) => (1, "w-[38px] h-[16px] rounded-[3px]"),
+            (_, true) => (2, "w-[33px] h-[13px]"),
+            (_, false) => (3, "w-[33px] h-[13px]"),
+        }
+    }
+}
+
 /// For the menu of the system
 fn logo<W: std::io::Write>(panel: &Panel<W>, is_open: bool, look: &Look) -> Part {
-    let (image, class) = match (panel.is_colorful, panel.is_dark()) {
-        (true, _) => (1, "w-[38px] h-[16px] rounded-[3px]"),
-        (_, true) => (2, "w-[33px] h-[13px]"),
-        (_, false) => (3, "w-[33px] h-[13px]"),
-    };
+    let (image, class) = panel.logo();
     let id = format!("title-{}", system::NUMBER);
     let back = if is_open { look.open } else { "" };
     let commands = format!(

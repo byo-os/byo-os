@@ -28,21 +28,25 @@ pub struct Screen {
     pixels: Vec<u8>,
     size: (u32, u32),
     scale: f64,
+    /// Where the picture begins. With several screens, some can be to the left of the main one.
+    corner: Point,
 }
 
 impl Screen {
-    pub fn read(shared: &Shared) -> std::io::Result<Self> {
+    pub fn read(shared: &Shared, corner: Point) -> std::io::Result<Self> {
         Ok(Self {
             pixels: shared.pixels()?,
             size: (shared.width, shared.height),
             scale: shared.scale,
+            corner,
         })
     }
 
     /// The pixel below a point
     pub fn pixel(&self, at: Point) -> (u32, u32) {
         let side = |at: f64, size: u32| (at * self.scale).clamp(0.0, f64::from(size - 1)) as u32;
-        (side(at.x, self.size.0), side(at.y, self.size.1))
+        let (x, y) = (at.x - self.corner.x, at.y - self.corner.y);
+        (side(x, self.size.0), side(y, self.size.1))
     }
 
     fn color(&self, x: i64, y: i64) -> Option<Color> {
@@ -93,8 +97,8 @@ impl Screen {
             ((f64::from(pixel) + by + 0.5) / self.scale).clamp(0.0, (most - 0.01).max(0.0))
         };
         Point {
-            x: side(left, x, screen.width),
-            y: side(top, y, screen.height),
+            x: self.corner.x + side(left, x, screen.width),
+            y: self.corner.y + side(top, y, screen.height),
         }
     }
 }
@@ -109,6 +113,7 @@ mod tests {
             pixels: (0..8).flat_map(|i| [1, 2, i * 10, 0]).collect(),
             size: (4, 2),
             scale: 2.0,
+            corner: Point::default(),
         }
     }
 
@@ -123,6 +128,21 @@ mod tests {
         assert_eq!(screen.color_at(p(1.6, 0.5)), [70, 2, 1]);
         assert_eq!(screen.color_at(p(99.0, -5.0)), [30, 2, 1]);
         assert_eq!(hex(screen.color_at(p(1.6, 0.5))), "#460201");
+    }
+
+    #[test]
+    fn a_screen_to_the_left_of_the_main_one() {
+        let screen = Screen {
+            corner: p(-2.0, 0.0),
+            ..screen()
+        };
+        assert_eq!(screen.color_at(p(-2.0, 0.0)), [0, 2, 1]);
+        let area = Rect {
+            x: -2.0,
+            ..Rect::of_screen((2.0, 1.0))
+        };
+        let at = screen.step(p(-2.0, 0.0), (1.0, 0.0), &area);
+        assert_eq!(at, p(-1.25, 0.25));
     }
 
     #[test]
