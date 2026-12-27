@@ -278,7 +278,8 @@ impl Print {
             (true, false) => "rounded-b-concentric",
         };
         let body = Part::new("view", self.id("body"), |id, page| {
-            let class = format!("w-full h-full flex-col bg-surface overflow-clip {corners}");
+            let class =
+                format!("w-full h-full flex-col skin-window-content overflow-clip {corners}");
             let props = [
                 val("class", class),
                 val("events", "keydown"),
@@ -381,13 +382,18 @@ impl Print {
             ];
             page.put("select", &part(name), &props);
         };
-        Part::new("view", self.id("form"), |id, page| {
-            let class = "w-[300px] shrink-0 h-full flex flex-col overflow-y-scroll border-l \
-                         border-line-faint";
-            page.view(id, class, |page| {
+        Part::new("scroll-view", self.id("form"), |id, page| {
+            let props = [
+                val(
+                    "class",
+                    "w-[300px] shrink-0 h-full border-l border-line-faint",
+                ),
+                val("events", "none"),
+            ];
+            page.put_with("scroll-view", id, &props, |page| {
                 page.view(
                     &format!("{id}-rows"),
-                    "w-full flex-col gap-3 p-4 shrink-0",
+                    "w-full self-start flex-col gap-3 p-4 shrink-0",
                     |page| {
                         row(page, "printer", "Printer", &|page| {
                             let names = printers.iter().map(|p| {

@@ -8,7 +8,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{Rows, card, row, select_with_icons};
+use crate::parts::{card, row, select_with_icons};
 
 struct Kind {
     name: &'static str,
@@ -250,9 +250,7 @@ impl Defaults {
             return;
         }
         card("defaults", "Open with", page, |page| {
-            let mut rows = Rows::new("defaults");
             for (i, kind, apps) in known {
-                rows.next(page);
                 let first = apps[0].0;
                 let id = format!("default-{}", kind.name);
                 let note = if self.failed[i] {

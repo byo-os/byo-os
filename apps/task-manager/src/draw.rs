@@ -105,7 +105,7 @@ pub fn window(page: &mut Page) {
         let body = [
             val(
                 "class",
-                "w-full h-full flex-col bg-surface rounded-concentric overflow-clip",
+                "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
             ),
             val("events", "keydown"),
             flag("focusable"),
@@ -296,10 +296,13 @@ pub fn table(manager: &Manager, list: &str, page: &mut Page) {
         ];
         page.put("list-view", list, &props);
     });
-    let class = "w-full shrink-0 border-t border-line-faint px-4 py-1.5 pb-safe-or-1.5";
+    let class = "w-full shrink-0 px-4 py-1.5 pb-safe-or-1.5 skin-status-bar";
     page.view(&format!("{list}-foot"), class, |page| {
-        let class = "text-xs text-fg-muted truncate";
-        page.text(&format!("{list}-status"), "", class);
+        let field = "w-full flex-row items-center skin-status-field";
+        page.view(&format!("{list}-field"), field, |page| {
+            let class = "flex-1 min-w-0 text-xs text-fg-muted truncate";
+            page.text(&format!("{list}-status"), "", class);
+        });
     });
 }
 
@@ -464,7 +467,8 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
         val("height", size.1.to_string()),
     ];
     page.put_with("app-window", "sheet", &window, |page| {
-        let class = "w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip";
+        let class =
+            "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip";
         let body = [
             val("class", class),
             val("events", "keydown"),
@@ -536,8 +540,8 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
     sheet(&details.name, (520, 440), page, |page| {
         let class = "text-base font-semibold text-fg truncate w-full shrink-0";
         page.text("sheet-title", &details.name, class);
-        let class = "w-full flex-1 min-h-0 flex-col gap-2 overflow-y-scroll";
-        page.view("sheet-rows", class, |page| {
+        let class = "w-full flex-1 min-h-0";
+        page.scroll("sheet-rows", class, "flex-col gap-2", |page| {
             for (i, (label, value)) in rows.iter().filter(|(_, v)| !v.is_empty()).enumerate() {
                 let id = format!("fact-{i}");
                 page.view(&id, "w-full shrink-0 flex-row gap-3", |page| {

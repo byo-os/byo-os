@@ -187,7 +187,7 @@ impl Sheet {
         ];
         page.put_with("app-window", "sheet", &window, |page| {
             let class =
-                "w-full h-full flex-col gap-3 p-4 bg-surface rounded-concentric overflow-clip";
+                "w-full h-full flex-col gap-3 p-4 skin-window-content rounded-concentric overflow-clip";
             let body = [
                 val("class", class),
                 val("events", "keydown"),

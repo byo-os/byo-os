@@ -443,7 +443,7 @@ impl Viewer {
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &window, |page| {
                 let class =
-                    "relative w-full h-full flex-col bg-surface rounded-concentric overflow-clip";
+                    "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
                 let props = [
                     val("class", class),
                     val("events", "keydown"),

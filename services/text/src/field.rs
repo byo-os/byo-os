@@ -774,20 +774,35 @@ impl Field {
         Some(Prop::val(name, height))
     }
 
-    fn line_class(&self) -> &'static str {
-        let is_plain = prop(&self.props, "variant") == Some("plain");
-        match self.editor.is_multiline {
-            false => "flex items-center w-full h-full overflow-x-scroll",
-            true if is_plain && self.is_unwrapped() => {
-                "flex-col items-start flex-1 min-h-0 w-full px-4 py-3 overflow-x-scroll overflow-y-scroll"
-            }
-            true if is_plain => "flex-col flex-1 min-h-0 w-full px-4 py-3 overflow-y-scroll",
-            // As high as what is in it
-            true if self.has_flag("grow") => {
-                "flex-col shrink min-h-0 w-full px-field py-1.5 overflow-y-scroll"
-            }
-            true => "flex-col flex-1 min-h-0 w-full px-field py-1.5 overflow-y-scroll",
+    fn line_class(&self) -> String {
+        if !self.editor.is_multiline {
+            return "flex items-center w-full h-full overflow-x-scroll".into();
         }
+        let around = match prop(&self.props, "variant") {
+            Some("plain") => "px-4 py-3",
+            _ => "px-field py-1.5",
+        };
+        // At least as large as what one sees of it
+        let shape = match self.is_unwrapped() {
+            true => "items-start min-w-full",
+            false => "w-full",
+        };
+        format!("flex-col self-start shrink-0 min-h-full {shape} {around}")
+    }
+
+    /// What several lines are in, which scrolls them, with the scroll bars that people have
+    fn scroll(&self) -> Vec<Prop> {
+        let is_plain = prop(&self.props, "variant") == Some("plain");
+        let class = match self.has_flag("grow") && !is_plain {
+            // As high as what is in it
+            true => "shrink min-h-0 w-full",
+            false => "flex-1 min-h-0 w-full",
+        };
+        let both = self.is_unwrapped();
+        let both = both.then(|| Prop::val("direction", "both"));
+        // It doesn't matter here where it is: the caret is shown with `.reveal`.
+        let props = [Prop::val("class", class), Prop::val("events", "none")];
+        props.into_iter().chain(both).collect()
     }
 
     /// What Vim waits for, in a corner
@@ -805,7 +820,7 @@ impl Field {
         let text = format!("{id}-text");
         byo_write!(em,
             +view {id.as_str()} class="absolute right-2 bottom-1.5 px-1.5 py-0.5 rounded-md bg-raised border border-line-faint pointer-events-none" {
-                +text {text.as_str()} content={status.as_str()} class="text-xs text-fg-muted"
+                +text {text.as_str()} content={status.as_str()} class="text-xs text-fg-muted select-none"
             }
         )
     }
@@ -844,7 +859,15 @@ impl Field {
             .collect::<Vec<_>>(),
             |em| {
                 let class = [Prop::val("class", self.line_class())];
-                em.upsert_with("view", &line, &class, |em| self.lines(em, true))?;
+                if self.editor.is_multiline {
+                    let scroll = format!("{}-scroll", self.prefix);
+                    let props = self.scroll();
+                    em.upsert_with("scroll-view", &scroll, &props, |em| {
+                        em.upsert_with("view", &line, &class, |em| self.lines(em, true))
+                    })?;
+                } else {
+                    em.upsert_with("view", &line, &class, |em| self.lines(em, true))?;
+                }
                 self.status(em)
             },
         )

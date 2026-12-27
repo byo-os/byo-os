@@ -80,7 +80,7 @@ pub fn window(page: &mut Page) {
         number("min-height", LEAST.1),
     ];
     let body = [
-        class("w-full h-full flex-col bg-surface rounded-concentric overflow-clip"),
+        class("w-full h-full flex-col skin-window-content rounded-concentric overflow-clip"),
         val("events", "keydown"),
         flag("focusable"),
         flag("autofocus"),
@@ -361,8 +361,8 @@ pub fn score(app: &App) -> Option<String> {
 fn status(app: &mut App, page: &mut Page) {
     let look = match app.options.has_status {
         true => {
-            "w-full h-7 shrink-0 flex-row items-center gap-4 px-3 border-t border-line-faint \
-             bg-surface rounded-b-concentric"
+            "w-full h-7 shrink-0 flex-row items-center gap-4 px-3 bg-surface rounded-b-concentric \
+             skin-status-bar"
         }
         false => "hidden",
     };
@@ -370,19 +370,25 @@ fn status(app: &mut App, page: &mut Page) {
         app.parts.status_look = look;
         page.patch("view", "status", &[class(look)]);
     }
-    let text = |id: &'static str, text: String, look: &str| {
+    let text = |id: &'static str, text: String, field: &str, look: &str| {
+        let field = format!("{field} flex-row items-center skin-status-field");
         let look = format!("text-xs {look}");
-        Part::new("text", id, |id, page| page.text(id, &text, &look))
+        Part::new("view", format!("{id}-field"), |view, page| {
+            page.view(view, &field, |page| page.text(id, &text, &look));
+        })
     };
     let mut parts = vec![text(
         "note",
         app.note.clone().unwrap_or_default(),
+        "flex-1 min-w-0",
         "text-fg-muted flex-1 min-w-0 truncate",
     )];
-    let look = "text-fg shrink-0 whitespace-nowrap";
-    parts.extend(score(app).map(|s| text("score", format!("Score: {s}"), look)));
+    let field = "shrink-0";
+    let look = "text-fg whitespace-nowrap";
+    parts.extend(score(app).map(|s| text("score", format!("Score: {s}"), field, look)));
     if app.game.rules.is_timed {
-        parts.push(text("time", format!("Time: {}", app.game.seconds), look));
+        let time = format!("Time: {}", app.game.seconds);
+        parts.push(text("time", time, field, look));
     }
     app.parts.status.update("status", parts, page);
 }
@@ -432,7 +438,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let body = [
-            class("w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip"),
+            class("w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip"),
             val("events", "keydown"),
             flag("focusable"),
         ];

@@ -5,7 +5,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
-use crate::parts::{card, line, row, select, switch};
+use crate::parts::{card, row, select, switch};
 
 /// Keys, what they are by default, and what they mean for whom
 const OPTIONS: [(&str, bool, &str, &str, &str); 6] = [
@@ -146,7 +146,6 @@ impl Typing {
                         },
                     );
                 });
-                line(&format!("source-{source}-line"), page);
             }
             let others = self
                 .available()
@@ -157,7 +156,6 @@ impl Typing {
             });
             let missing = self.method("missing");
             if !missing.is_empty() {
-                line("input-line", page);
                 let is_busy = self
                     .methods
                     .as_ref()
@@ -187,7 +185,6 @@ impl Typing {
                 row(&format!("typing-{key}-r"), label, note, page, |page| {
                     switch(&format!("typing-{key}"), is_on, page);
                 });
-                line(&format!("typing-{key}-line"), page);
             }
             row("typing-forget-r", "What was chosen", "", page, |page| {
                 let props = [val("label", "Forget"), val("size", "sm")];

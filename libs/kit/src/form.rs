@@ -1,35 +1,27 @@
-//! What people set things with: cards with rows, and the controls in them. The Settings and the
-//! sheets of apps look the same this way.
+//! What people set things with: groups with rows, and the controls in them. The Settings and those of apps look
+//! the same this way, as the controls daemon draws them, see `CONTROLS.md`.
 
 use crate::out::val;
 use crate::page::Page;
 
-/// A card with a title, if that isn't empty
+/// A group with a title, if that isn't empty. All in it has to be in rows, which have lines between them.
 pub fn card(id: &str, title: &str, page: &mut Page, rows: impl FnOnce(&mut Page)) {
+    let mut props = vec![val("class", "w-full shrink-0 mb-3")];
     if !title.is_empty() {
-        page.text(&format!("{id}-t"), title, "text-sm font-semibold text-fg");
+        props.push(val("title", title));
     }
-    let class =
-        "w-full shrink-0 flex flex-col rounded-xl bg-raised border border-line px-4 py-1 mb-3";
-    page.view(id, class, rows);
-}
-
-fn label_of(id: &str, class: &str, label: &str, note: &str, page: &mut Page) {
-    page.view(&format!("{id}-what"), class, |page| {
-        page.text(&format!("{id}-label"), label, "text-sm text-fg");
-        if !note.is_empty() {
-            page.text(&format!("{id}-note"), note, "text-xs text-fg-muted");
-        }
-    });
+    page.put_with("form-group", id, &props, rows);
 }
 
 /// What it is about, and what changes it
 pub fn row(id: &str, label: &str, note: &str, page: &mut Page, control: impl FnOnce(&mut Page)) {
-    let class = "relative w-full flex flex-row items-center gap-4 py-2 min-h-[48px]";
-    page.view(&format!("{id}-row"), class, |page| {
-        label_of(id, "flex-1 min-w-0 flex flex-col", label, note, page);
-        control(page);
-    });
+    put_row(
+        id,
+        label,
+        [("note", note), ("icon", ""), ("stacked", "")],
+        page,
+        control,
+    );
 }
 
 /// The same for something wide, which goes below the label if there isn't enough space
@@ -40,45 +32,63 @@ pub fn wide_row(
     page: &mut Page,
     control: impl FnOnce(&mut Page),
 ) {
-    let class = "relative w-full flex flex-col gap-2 py-2 min-h-[48px] \
-                 @md:flex-row @md:items-center @md:gap-4";
-    page.view(&format!("{id}-row"), class, |page| {
-        let class = "w-full flex flex-col @md:w-auto @md:flex-1 @md:min-w-0";
-        label_of(id, class, label, note, page);
-        control(page);
-    });
+    put_row(
+        id,
+        label,
+        [("note", note), ("icon", ""), ("stacked", "auto")],
+        page,
+        control,
+    );
 }
 
-pub fn line(id: &str, page: &mut Page) {
-    page.view(id, "w-full h-px bg-line", |_| ());
+/// A [`row`] with the names of an icon, as in `ICONS.md`
+pub fn row_with_icon(
+    id: &str,
+    icon: &str,
+    label: &str,
+    note: &str,
+    page: &mut Page,
+    control: impl FnOnce(&mut Page),
+) {
+    put_row(
+        id,
+        label,
+        [("note", note), ("icon", icon), ("stacked", "")],
+        page,
+        control,
+    );
 }
 
-/// Rows with a line between each two of them
-pub struct Rows {
-    id: String,
-    count: usize,
+fn put_row(
+    id: &str,
+    label: &str,
+    more: [(&str, &str); 3],
+    page: &mut Page,
+    control: impl FnOnce(&mut Page),
+) {
+    let mut props = vec![val("label", label)];
+    let more = more.into_iter().filter(|(_, value)| !value.is_empty());
+    props.extend(more.map(|(name, value)| val(name, value)));
+    page.put_with("form-row", &format!("{id}-row"), &props, control);
 }
 
-impl Rows {
-    pub fn new(id: impl Into<String>) -> Self {
-        Self {
-            id: id.into(),
-            count: 0,
-        }
-    }
+/// A row for something else, which has all of the width
+pub fn plain_row(id: &str, page: &mut Page, content: impl FnOnce(&mut Page)) {
+    page.put_with("form-row", id, &[], content);
+}
 
-    /// Another one comes.
-    pub fn next(&mut self, page: &mut Page) {
-        if self.count > 0 {
-            line(&format!("{}-{}", self.id, self.count), page);
-        }
-        self.count += 1;
-    }
-
-    /// How many there are, for the ID of the last one
-    pub fn count(&self) -> usize {
-        self.count
-    }
+/// The label of a [`plain_row`], if it can't be that of a [`row`]
+pub fn label(id: &str, label: &str, note: &str, page: &mut Page) {
+    page.view(
+        &format!("{id}-what"),
+        "flex-1 min-w-0 flex flex-col",
+        |page| {
+            page.text(&format!("{id}-label"), label, "text-sm skin-form-label");
+            if !note.is_empty() {
+                page.text(&format!("{id}-note"), note, "text-xs skin-form-note");
+            }
+        },
+    );
 }
 
 pub fn switch(id: &str, is_on: bool, page: &mut Page) {

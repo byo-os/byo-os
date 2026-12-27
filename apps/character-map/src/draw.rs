@@ -73,7 +73,8 @@ pub fn window(map: &Map, page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "420"),
     ];
-    let class = "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip";
+    let class =
+        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown,resize"),
@@ -97,7 +98,7 @@ pub fn window(map: &Map, page: &mut Page) {
                         val("class", "flex-1 min-w-0 min-h-0 px-3 pb-2"),
                     ];
                     page.put("character-view", "chars", &props);
-                    page.view("info", "hidden", |_| ());
+                    page.scroll("info", "hidden", "", |_| ());
                 });
             });
         });
@@ -136,15 +137,14 @@ pub fn all(map: &mut Map, page: &mut Page) {
     page.patch("view", "main", &[main]);
     let info = match (map.has_info, is_wide) {
         (false, _) => "hidden",
-        (_, true) => {
-            "w-[290px] h-full shrink-0 flex-col gap-3 px-4 pb-safe-offset-4 overflow-y-scroll"
-        }
-        (_, false) => {
-            "w-full h-[45%] shrink-0 flex-col gap-3 p-4 pb-safe-offset-4 border-t border-line-faint \
-             overflow-y-scroll"
-        }
+        (_, true) => "w-[290px] h-full shrink-0",
+        (_, false) => "w-full h-[45%] shrink-0 border-t border-line-faint",
     };
-    page.patch("view", "info", &[val("class", info)]);
+    let inside = match is_wide {
+        true => "flex-col gap-3 px-4 pb-safe-offset-4",
+        false => "flex-col gap-3 p-4 pb-safe-offset-4",
+    };
+    page.patch_scroll("info", info, inside);
 
     let parts = bar(map);
     map.bar.update_in("toolbar", "bar-top", parts, page);

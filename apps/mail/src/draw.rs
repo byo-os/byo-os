@@ -140,7 +140,7 @@ pub fn window(page: &mut Page) {
         val("decorations", "overlay"),
         val("bar-height", "52"),
     ];
-    let class = "w-full h-full flex-col bg-surface rounded-concentric overflow-clip";
+    let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
     let body = [val("class", class), val("events", "keydown,resize")];
     let rest = [
         val("class", "w-full flex-1 min-h-0 flex-col"),
@@ -995,10 +995,10 @@ fn blocked(open: &Open) -> Part {
 fn files(open: &Open) -> Part {
     let shown = open.files.iter().enumerate().filter(|(_, f)| !f.is_inline);
     let shown: Vec<_> = shown.collect();
-    Part::new("view", format!("files-{}", open.number), |id, page| {
-        let class = "w-full max-h-40 shrink-0 flex-row flex-wrap gap-2 px-5 py-2.5 overflow-y-scroll \
-                     border-b border-line-faint";
-        page.view(id, class, |page| {
+    let id = format!("files-{}", open.number);
+    Part::new("scroll-view", format!("{id}-scroll"), |_, page| {
+        let class = "w-full max-h-40 shrink-0 border-b border-line-faint";
+        page.scroll(&id, class, "flex-row flex-wrap gap-2 px-5 py-2.5", |page| {
             for (i, file) in &shown {
                 chip(&format!("file-{i}"), *i, file, page);
             }
@@ -1298,7 +1298,8 @@ pub fn sheet_window(
         val("width", width.to_string()),
         val("height", height.to_string()),
     ];
-    let class = "w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip";
+    let class =
+        "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown"),

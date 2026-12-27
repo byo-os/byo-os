@@ -109,7 +109,7 @@ pub struct System {
 
 /// Escape goes back, Enter does it.
 const BODY: &str = "events=keydown focusable autofocus
-    class=\"w-full h-full flex flex-col p-5 gap-2 bg-surface rounded-b-concentric\"";
+    class=\"w-full h-full flex flex-col p-5 gap-2 skin-window-content rounded-b-concentric\"";
 
 impl<W: std::io::Write> Panel<W> {
     fn lock(&mut self) {
@@ -285,7 +285,9 @@ impl<W: std::io::Write> Panel<W> {
                 +view force-body {BODY} {{
                     +text force-m class=\"text-sm text-fg-muted\"
                         content=\"If an app doesn’t respond, choose it and force it to quit.\"
-                    +view force-list class=\"flex-1 min-h-0 flex flex-col p-1 rounded-xl border border-line bg-field overflow-y-scroll\"
+                    +scroll-view force-scroll class=\"flex-1 min-h-0 rounded-xl border border-line bg-field\" events=none {{
+                        +view force-list class=\"w-full min-h-full self-start shrink-0 flex flex-col p-1\"
+                    }}
                     +view force-row class=\"flex flex-row justify-end\" {{
                         +button force-do label=\"Force Quit\" variant=primary disabled
                     }}

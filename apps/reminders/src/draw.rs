@@ -193,7 +193,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "w-full h-full flex-col bg-surface rounded-concentric overflow-clip",
+            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
         ),
         val("events", "keydown,resize"),
     ];
@@ -814,9 +814,9 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
         val("class", "flex-1 min-w-0"),
         val("spelling", "off"),
     ];
-    Part::new("view", "form", |id, page| {
-        let class = "w-full h-full overflow-y-scroll flex-col px-3 pt-2 pb-safe-or-3 gap-2";
-        page.view(id, class, |page| {
+    Part::new("scroll-view", "form-scroll", |_, page| {
+        let class = "flex-col px-3 pt-2 pb-safe-or-3 gap-2";
+        page.scroll("form", "w-full h-full", class, |page| {
             let class = "w-full shrink-0 flex-row items-center justify-between pl-1.5";
             page.view("form-head", class, |page| {
                 let class = "text-xs font-semibold text-fg-muted";

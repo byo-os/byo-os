@@ -378,7 +378,8 @@ impl ImagePicker {
             (true, false) => "rounded-b-concentric",
         };
         let body = Part::new("view", self.id("body"), |id, page| {
-            let class = format!("w-full h-full flex-col bg-surface overflow-clip {corners}");
+            let class =
+                format!("w-full h-full flex-col skin-window-content overflow-clip {corners}");
             let props = [
                 val("class", class),
                 val("events", "keydown"),

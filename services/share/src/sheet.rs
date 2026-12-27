@@ -371,7 +371,7 @@ impl Sheet {
             val("height", height.to_string()),
         ]);
         let body = Part::new("view", self.id("frame"), |id, page| {
-            let class = "w-full h-full bg-surface rounded-concentric overflow-clip";
+            let class = "w-full h-full skin-window-content rounded-concentric overflow-clip";
             page.view(id, class, |page| self.body(page));
         });
         (props, vec![body])
@@ -417,8 +417,10 @@ impl Sheet {
                 Stage::Edit => ("edit", Self::edit),
                 Stage::People => ("people", Self::people),
             };
-            let class = "w-full flex-1 min-h-0 flex-col gap-[10px] overflow-y-scroll";
-            page.view(&self.id(name), class, |page| draw(self, page));
+            let class = "w-full flex-1 min-h-0";
+            page.scroll(&self.id(name), class, "flex-col gap-[10px]", |page| {
+                draw(self, page);
+            });
             self.foot(page);
         });
     }

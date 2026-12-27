@@ -424,6 +424,35 @@ fn text_can_be_dropped() {
 const LINES: &str = "multiline default-value=\"one\\ntwo\\nthree\"";
 
 #[test]
+fn several_lines_have_scroll_bars() {
+    let mut t = Test::new("");
+    let out = t.send(&format!("?expand 1 app:g kind=text-field {LINES}"));
+    has(
+        &out,
+        "+scroll-view app_-g-scroll class=\"flex-1 min-h-0 w-full\"",
+    );
+    has(&out, "+view app_-g-line");
+    let out = t.send(&format!(
+        "?expand 2 app:h kind=text-field grow wrap=off {LINES}"
+    ));
+    has(
+        &out,
+        "+scroll-view app_-h-scroll class=\"shrink min-h-0 w-full\"",
+    );
+    has(&out, "direction=both");
+    has_not(&t.send("?expand 3 app:i kind=text-field"), "scroll-view");
+}
+
+#[test]
+fn a_page_is_what_one_sees() {
+    let mut t = Test::new(LINES);
+    t.event("keydown", "key=Home mod-ctrl");
+    let out = t.event("keydown", "key=PageDown");
+    has(&out, "?text-move 0 app_-f-root");
+    has(&out, "by=page to=forward");
+}
+
+#[test]
 fn paragraphs_keep_their_ids() {
     let mut t = Test::new(LINES);
     t.event("keydown", "key=Home mod-ctrl");

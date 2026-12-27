@@ -2,7 +2,7 @@
 
 use byo_kit::page::Page;
 
-use crate::parts::{card, line, mark, picture, row, screen, select, select_as_wide, wide_row};
+use crate::parts::{card, mark, picture, plain_row, row, screen, select, select_as_wide, wide_row};
 use crate::settings::Settings;
 
 const ACTIONS: &str = "none=Nothing\nwindows=All windows\napp-windows=App windows\ndesktop=Desktop";
@@ -40,7 +40,6 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 },
             );
         });
-        line("frames-1", page);
         let note = "To move them with a finger";
         row("window-handle-r", "Bar at the bottom", note, page, |page| {
             let options = "auto=With touch\nalways=Always\nnever=Never";
@@ -49,11 +48,12 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         });
     });
     card("corners", "Corners of the screen", page, |page| {
-        let class = "relative w-full flex flex-col gap-2 py-2";
-        page.view("corners-r-row", class, |page| {
-            let text = "What the pointer does when it gets there";
-            page.text("corners-r-label", text, "text-xs text-fg-muted");
-            draw_corners(settings, page);
+        plain_row("corners-r-row", page, |page| {
+            page.view("corners-all", "w-full flex flex-col gap-2", |page| {
+                let text = "What the pointer does when it gets there";
+                page.text("corners-r-label", text, "text-xs skin-form-note");
+                draw_corners(settings, page);
+            });
         });
     });
 }

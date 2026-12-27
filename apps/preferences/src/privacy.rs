@@ -11,7 +11,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
 
-use crate::parts::{button, card, line, row, switch};
+use crate::parts::{button, card, plain_row, row, switch};
 
 pub const NAME: &str = "privacy";
 
@@ -173,14 +173,21 @@ impl Privacy {
         }
         card(id, text(permission, "label"), page, |page| {
             let note = text(permission, "note");
-            page.text(&format!("{id}-note"), note, "text-xs text-fg-muted py-2");
-            if its.is_empty() {
-                let none = "No app has asked for this.";
-                page.text(&format!("{id}-none"), none, "text-sm text-fg-muted pb-2");
-            }
+            plain_row(&format!("{id}-about"), page, |page| {
+                page.view(
+                    &format!("{id}-texts"),
+                    "w-full flex flex-col gap-2",
+                    |page| {
+                        page.text(&format!("{id}-note"), note, "text-xs skin-form-note");
+                        if its.is_empty() {
+                            let none = "No app has asked for this.";
+                            page.text(&format!("{id}-none"), none, "text-sm text-fg-muted");
+                        }
+                    },
+                );
+            });
             for choice in its {
                 let app = self.name(text(choice, "app"));
-                line(&format!("{}-line", local(choice)), page);
                 self.draw_choice(choice, &app, page);
             }
         });
@@ -214,16 +221,16 @@ impl Privacy {
             let program = its.first().copied().copied().or(self.sandbox(app));
             let program = program.map(|o| text(o, "program")).unwrap_or_default();
             card(&format!("of-{app}"), &self.name(app), page, |page| {
-                let class = "text-xs text-fg-faint break-words py-2";
-                page.text(&format!("of-{app}-p"), &cut(program, 200), class);
+                plain_row(&format!("of-{app}-about"), page, |page| {
+                    let class = "text-xs text-fg-faint break-words";
+                    page.text(&format!("of-{app}-p"), &cut(program, 200), class);
+                });
                 for choice in its {
                     let permission = self.permission(text(choice, "permission"));
                     let label = permission.map(|p| text(p, "label")).unwrap_or_default();
-                    line(&format!("{}-line", local(choice)), page);
                     self.draw_choice(choice, label, page);
                 }
                 if let Some(sandbox) = self.sandbox(app) {
-                    line(&format!("{}-line", local(sandbox)), page);
                     self.draw_sandbox(sandbox, "Sandbox", page);
                 }
             });
@@ -239,9 +246,10 @@ impl Privacy {
         card("sandboxes", "Sandboxes", page, |page| {
             let note = "Apps in a sandbox only get to their own files, and to nothing else that isn't \
                         allowed above.";
-            page.text("sandboxes-note", note, "text-xs text-fg-muted py-2");
+            plain_row("sandboxes-about", page, |page| {
+                page.text("sandboxes-note", note, "text-xs skin-form-note");
+            });
             for sandbox in all {
-                line(&format!("{}-line", local(sandbox)), page);
                 self.draw_sandbox(sandbox, &self.name(text(sandbox, "app")), page);
             }
         });
@@ -294,12 +302,14 @@ impl Privacy {
         if !change.is_some_and(|c| c.id == id && c.is_running) {
             return;
         }
-        let class = "w-full flex flex-row items-center gap-2 pb-2";
-        page.view("privacy-end", class, |page| {
-            let text = "It has to be ended for that.";
-            page.text("privacy-end-t", text, "flex-1 text-sm text-warning");
-            button("privacy-quit", "End it", "danger", page);
-            button("privacy-cancel", "Cancel", "default", page);
+        let class = "w-full flex flex-row items-center gap-2";
+        plain_row("privacy-end-row", page, |page| {
+            page.view("privacy-end", class, |page| {
+                let text = "It has to be ended for that.";
+                page.text("privacy-end-t", text, "flex-1 text-sm text-warning");
+                button("privacy-quit", "End it", "danger", page);
+                button("privacy-cancel", "Cancel", "default", page);
+            })
         });
     }
 

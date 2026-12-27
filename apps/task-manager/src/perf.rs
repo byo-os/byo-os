@@ -786,11 +786,8 @@ fn draw_frame(page: &mut Page) {
                 page.put("select", "side-menu", &[val("class", "w-full")]);
             },
         );
-        let class = "flex-1 min-w-0 min-h-0 flex-col overflow-y-scroll";
-        page.view("res-scroll", class, |page| {
-            let class = "w-full flex-col gap-4 p-5 pb-safe-or-5 shrink-0";
-            page.view("res-main", class, |_| ());
-        });
+        let class = "flex-col gap-4 p-5 pb-safe-or-5";
+        page.scroll("res-main", "flex-1 min-w-0 min-h-0", class, |_| ());
     });
 }
 

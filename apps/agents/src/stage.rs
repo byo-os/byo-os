@@ -722,10 +722,10 @@ pub fn plans(plans: &[(String, Plan)], is_working: bool, is_open: bool) -> Vec<P
         return Vec::new();
     }
     let plan = |(n, (_, plan)): (usize, &(String, Plan))| {
-        Part::new("view", format!("plan-{n}"), |id, page| {
-            let class = "w-full max-h-40 flex-col gap-1 px-3 py-2 rounded-lg bg-control/50 \
-                         overflow-y-scroll";
-            page.view(id, class, |page| match plan {
+        let id = format!("plan-{n}");
+        Part::new("scroll-view", format!("{id}-scroll"), |_, page| {
+            let class = "w-full min-h-0 max-h-40 rounded-lg bg-control/50";
+            page.scroll(&id, class, "flex-col gap-1 px-3 py-2", |page| match plan {
                 Plan::Text(text) => {
                     let class = "text-sm text-fg break-words w-full";
                     let (start, _) = words::start(text, LINES, LETTERS);
@@ -1023,8 +1023,10 @@ pub fn ask(all: &[&Ask], name: &str, error: Option<&str>) -> Option<Part> {
                     page.text("ask-count", &format!("{count} more"), SMALL);
                 }
             });
-            let class = "w-full max-h-72 flex-col gap-2 overflow-y-scroll";
-            page.view("ask-details", class, |page| details(ask, page));
+            let class = "w-full min-h-0 max-h-72";
+            page.scroll("ask-details", class, "flex-col gap-2", |page| {
+                details(ask, page);
+            });
             if let Some(error) = error {
                 long(
                     "ask-error",

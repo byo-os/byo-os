@@ -108,6 +108,8 @@ struct Agenda {
     /// Sizes of the place for days, and of the window
     space: (f64, f64),
     width: f64,
+    /// How wide the hours of a week are, without the scroll bar next to them
+    hours: f64,
     asked: HashMap<u64, Asked>,
     next: u64,
     /// The calendar whose name is being changed
@@ -167,6 +169,7 @@ impl Agenda {
             drag: None,
             settings,
             space: (0.0, 0.0),
+            hours: 0.0,
             width: 0.0,
             asked: HashMap::new(),
             next: 0,
@@ -722,6 +725,13 @@ impl Agenda {
                 self.space = (side("width"), side("height"));
                 self.draw();
             }
+            ("hours", "resize") => {
+                let bar = self.bar_width();
+                self.hours = number(props, "width").unwrap_or(0.0);
+                if self.bar_width() != bar {
+                    self.draw();
+                }
+            }
             ("ask", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", "ask"));
                 for path in get(props, "paths").unwrap_or_default().lines() {
@@ -849,7 +859,14 @@ impl Agenda {
     }
 
     fn grid_width(&self) -> f64 {
-        (self.space.0 - draw::GUTTER).max(1.0)
+        (self.space.0 - self.bar_width() - draw::GUTTER).max(1.0)
+    }
+
+    /// How wide the scroll bar next to the hours is, if it has its own space
+    fn bar_width(&self) -> f64 {
+        let bar = self.space.0 - self.hours;
+        // While the window changes, one of both sizes may still be the old one.
+        if (1.0..40.0).contains(&bar) { bar } else { 0.0 }
     }
 
     fn pointer(&mut self, view: &str, kind: &str, props: &[Prop], seat: &str) -> bool {
@@ -1086,7 +1103,7 @@ impl Agenda {
 
     /// Someone has written something that can't be, so what was there comes back.
     fn forget_text(&mut self) {
-        self.page(|page| page.remove("view", "event"));
+        self.page(|page| page.remove("scroll-view", "event-scroll"));
         self.side.clear();
         self.draw();
     }

@@ -5,12 +5,10 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{Rows, card, row, select};
+use crate::parts::{card, row, select};
 
 pub fn draw(keys: &[Prop], page: &mut Page) {
     card("typing", "Keyboard", page, |page| {
-        let mut rows = Rows::new("typing");
-        rows.next(page);
         let style = get(keys, "style").unwrap_or("pc");
         let note = match style {
             "mac" => "⌘C copies, ⌘Q quits and ⌘Tab switches",
@@ -19,7 +17,6 @@ pub fn draw(keys: &[Prop], page: &mut Page) {
         row("keys", "Shortcuts", note, page, |page| {
             select("key-style", "mac=As on a Mac\npc=As on a PC", style, page);
         });
-        rows.next(page);
         let habit = get(keys, "text-editing").unwrap_or("standard");
         let note = match habit {
             "emacs" => "⌃K kills, ⌃Y yanks and ⌃Space sets the mark",

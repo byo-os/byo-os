@@ -6,7 +6,7 @@ use byo_kit::page::Page;
 use byo_kit::props::get;
 
 use crate::looks::percent;
-use crate::parts::{Rows, card, row, slider, swatch, switch, wide_row};
+use crate::parts::{card, row, slider, swatch, switch, wide_row};
 
 const SIZES: (f64, f64, f64) = (1.0, 4.0, 0.25);
 
@@ -24,16 +24,13 @@ const BLACK: &str = "#18181b";
 pub fn draw(look: &[Prop], page: &mut Page) {
     let get = |name| get(look, name).unwrap_or_default();
     card("pointer", "Mouse pointer", page, |page| {
-        let mut rows = Rows::new("pointer");
         let is_ours = get("pointer-theme") != "system";
         // Those of the system are as they are.
         if is_ours {
-            rows.next(page);
             let size = get("pointer-size").parse().unwrap_or(1.0);
             row("pointer-size", "Size", &percent(size), page, |page| {
                 slider("pointer-size", SIZES, size, page);
             });
-            rows.next(page);
             let chosen = get("pointer-color");
             let name = COLORS.iter().find(|(c, _)| *c == chosen);
             let name = name.map_or(chosen, |(_, name)| name);
@@ -47,12 +44,10 @@ pub fn draw(look: &[Prop], page: &mut Page) {
                 });
             });
         }
-        rows.next(page);
         let note = "It gets larger if you move it back and forth quickly";
         row("pointer-shake-r", "Shake to find", note, page, |page| {
             switch("pointer-shake", get("pointer-shake") != "off", page);
         });
-        rows.next(page);
         let note = "They don't have other sizes and colors";
         let label = "Pointers of the system";
         row("pointer-theme-r", label, note, page, |page| {
@@ -78,7 +73,7 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             let percent = percent(value.parse().unwrap_or(1.0));
             out.batch(|em| {
                 em.patch("slider", "pointer-size", &[val("value", value)])?;
-                em.patch("text", "pointer-size-note", &[val("content", percent)])
+                em.patch("form-row", "pointer-size-row", &[val("note", percent)])
             });
             Some(val("pointer-size", value))
         }

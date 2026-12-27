@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 use byo::Prop;
 
 use crate::folders;
-use crate::form::{Rows, card, row, select_as_wide, switch, with_own};
+use crate::form::{card, row, select_as_wide, switch, with_own};
 use crate::out::{SharedOut, flag, val};
 use crate::page::{Page, Part, Parts, shorten};
 use crate::props::{get, has};
@@ -294,7 +294,7 @@ impl Settings {
         let body = [
             val(
                 "class",
-                "w-full h-full flex flex-col bg-surface rounded-b-concentric overflow-clip",
+                "w-full h-full flex flex-col skin-window-content rounded-b-concentric overflow-clip",
             ),
             val("events", "keydown"),
             flag("focusable"),
@@ -327,9 +327,7 @@ impl Settings {
                 page.view(id, "w-full shrink-0 flex flex-col gap-2", |page| {
                     let id = format!("preferences-card-{i}");
                     card(&id, c.title, page, |page| {
-                        let mut rows = Rows::new(id.clone());
                         for s in c.settings.iter().filter(|s| s.is_shown()) {
-                            rows.next(page);
                             self.row(s, page);
                         }
                     });
@@ -652,7 +650,8 @@ mod tests {
         );
         assert!(!said.contains("parent=") && said.contains("+view preferences-own"));
         assert!(said.contains("+select preference-in-sort"), "{said}");
-        assert!(said.contains("content=Downloads"), "{said}");
+        assert!(said.contains("note=Downloads"), "{said}");
+        assert!(said.contains("+form-group preferences-card-1"), "{said}");
         assert_eq!(
             s.event(
                 "change",

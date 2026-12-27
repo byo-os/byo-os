@@ -89,6 +89,30 @@ impl<I> Page<I> {
         self.put_with("view", id, &[val("class", class)], children);
     }
 
+    /// A view that scrolls up and down, with the scroll bars that people have. `outside` says where it
+    /// is, how large and what is around it, `inside` how the view `id` lays out what is in it. The
+    /// `scroll-view` is `{id}-scroll`. It has to be as high as `outside` says, or as its content.
+    pub fn scroll(
+        &mut self,
+        id: &str,
+        outside: &str,
+        inside: &str,
+        children: impl FnOnce(&mut Self),
+    ) {
+        // Nobody asks where it is, so it doesn't have to tell.
+        let props = [val("class", outside), val("events", "none")];
+        self.put_with("scroll-view", &format!("{id}-scroll"), &props, |page| {
+            page.view(id, &scrolled(inside), children);
+        });
+    }
+
+    /// Give other classes to what `scroll` has made.
+    pub fn patch_scroll(&mut self, id: &str, outside: &str, inside: &str) {
+        let props = [val("class", outside)];
+        self.patch("scroll-view", &format!("{id}-scroll"), &props);
+        self.patch("view", id, &[val("class", scrolled(inside))]);
+    }
+
     /// Something that does something if it is pressed.
     pub fn press(&mut self, id: &str, class: &str, children: impl FnOnce(&mut Self)) {
         let props = [
@@ -107,6 +131,11 @@ impl<I> Page<I> {
             .collect();
         self.put("text", id, &[val("content", content), val("class", class)]);
     }
+}
+
+/// At least as high as what one sees of it, so that things can be in the middle.
+fn scrolled(class: &str) -> String {
+    format!("w-full min-h-full self-start shrink-0 {class}")
 }
 
 /// For flags that depend on something.
@@ -217,6 +246,23 @@ impl Parts {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn what_scrolls_has_a_view_in_it() {
+        let mut page = Page::new(());
+        page.scroll("a", "flex-1 min-h-0", "flex-col", |page| {
+            page.view("b", "x", |_| ());
+        });
+        assert_eq!(
+            String::from_utf8(page.commands)
+                .unwrap()
+                .replace('\n', " ")
+                .trim(),
+            "+scroll-view a-scroll class=\"flex-1 min-h-0\" events=none { \
+             +view a class=\"w-full min-h-full self-start shrink-0 flex-col\" { \
+             +view b class=x { } } }"
+        );
+    }
 
     #[test]
     fn only_what_changes_is_sent() {

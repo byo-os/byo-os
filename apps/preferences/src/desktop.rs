@@ -5,7 +5,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{Rows, button, card, row, select, swatch, switch, wide_row, with_own};
+use crate::parts::{button, card, row, select, swatch, switch, wide_row, with_own};
 use crate::settings::Settings;
 
 const PICTURES: &str = "Pictures:*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
@@ -41,8 +41,6 @@ fn file_name(path: &str) -> &str {
 pub fn draw(settings: &Settings, page: &mut Page) {
     let get = |key| settings.get(key);
     card("back", "Wallpaper", page, |page| {
-        let mut rows = Rows::new("back");
-        rows.next(page);
         let (picture, dark) = (get("desktop-wallpaper"), get("desktop-wallpaper-dark"));
         let (name, color) = (file_name(picture), get("desktop-color"));
         // Without a picture, a color is all there is.
@@ -63,7 +61,6 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 },
             );
         });
-        rows.next(page);
         let note = if dark.is_empty() {
             "The same"
         } else {
@@ -84,13 +81,11 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         if picture.is_empty() && dark.is_empty() {
             return;
         }
-        rows.next(page);
         let fit = get("desktop-fit");
         row("fit", "Size of the picture", "", page, |page| {
             select("opt-desktop-fit", FITS, fit, page);
         });
         if matches!(fit, "contain" | "center") {
-            rows.next(page);
             let name = COLORS.iter().find(|(c, _)| *c == color);
             let name = name.map_or(color, |(_, name)| name);
             wide_row("wall-color-r", "Color around it", name, page, |page| {
@@ -112,8 +107,6 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         }
     });
     card("files", "Files", page, |page| {
-        let mut rows = Rows::new("files");
-        rows.next(page);
         let has_files = settings.is("desktop-icons");
         row("files-icons-r", "Files on the desktop", "", page, |page| {
             switch("opt-desktop-icons", has_files, page);
@@ -121,17 +114,14 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         if !has_files {
             return;
         }
-        rows.next(page);
         row("files-size-r", "Size of the icons", "", page, |page| {
             let size = get("desktop-icon-size");
             let sizes = with_own(SIZES, size, || format!("{size} px"));
             select("opt-desktop-icon-size", &sizes, size, page);
         });
-        rows.next(page);
         row("files-sort-r", "Sort by", "", page, |page| {
             select("opt-desktop-sort", SORTS, get("desktop-sort"), page);
         });
-        rows.next(page);
         row("files-turn-r", "The other way around", "", page, |page| {
             switch(
                 "opt-desktop-descending",
@@ -139,7 +129,6 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 page,
             );
         });
-        rows.next(page);
         let note = "A click on a stack shows what is in it";
         row("files-stacks-r", "Stacks by", note, page, |page| {
             let by = match settings.is("desktop-stacks") {

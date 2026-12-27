@@ -295,11 +295,10 @@ pub fn screen(launcher: &Launcher, page: &mut Page) {
                 page.put("text-field", "query", &props);
             });
             page.view("start-body", "w-full flex-1 min-h-0 flex-row", |page| {
-                let class = "w-44 shrink-0 h-full flex-col gap-0.5 px-3 overflow-y-scroll \
-                             hidden sm:flex";
-                page.view("side", class, |_| ());
+                let class = "w-44 shrink-0 h-full max-sm:hidden";
+                page.scroll("side", class, "flex-col gap-0.5 px-3", |_| ());
                 page.view("start-main", "flex-1 min-w-0 h-full flex-col", |page| {
-                    page.view("results", "hidden", |_| ());
+                    page.scroll("results", "hidden", "", |_| ());
                     page.view("often", "hidden", |_| ());
                     let count = launcher.shown_apps().len();
                     page.put("grid-view", "grid", &grid_props(count, false));
@@ -404,10 +403,10 @@ fn grid_props(count: usize, is_hidden: bool) -> Vec<Prop> {
 pub fn choose(launcher: &Launcher, found: &[Found], page: &mut Page) {
     let has_query = !launcher.query.trim().is_empty();
     let class = match has_query {
-        true => "w-full flex-1 min-h-0 flex-col px-3 overflow-y-scroll",
+        true => "w-full flex-1 min-h-0",
         false => "hidden",
     };
-    page.patch("view", "results", &[val("class", class)]);
+    page.patch_scroll("results", class, "flex-col px-3");
     let class = match launcher.often().is_empty() || launcher.kind != 0 || has_query {
         true => "hidden",
         false => "w-full shrink-0 flex-row px-3 pb-2 mb-2 border-b border-line-faint",

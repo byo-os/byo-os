@@ -69,7 +69,7 @@ pub fn window(c: &Composer, page: &mut Page) {
         val("decorations", "overlay"),
         val("bar-height", "52"),
     ];
-    let class = "w-full h-full flex-col bg-surface rounded-concentric overflow-clip";
+    let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
     // Files can be dropped anywhere.
     let body = [val("class", class), val("events", "keydown,dragover")];
     let rest = [
@@ -290,10 +290,10 @@ fn from(c: &Composer, accounts: &[Account]) -> Part {
 }
 
 fn files(c: &Composer) -> Part {
-    Part::new("view", c.name("files"), |id, page| {
-        let class = "w-full max-h-32 px-4 py-2 shrink-0 flex-row flex-wrap items-center gap-2 \
-                     overflow-y-scroll border-b border-line-faint";
-        page.view(id, class, |page| {
+    let id = c.name("files");
+    Part::new("scroll-view", format!("{id}-scroll"), |_, page| {
+        let class = "w-full max-h-32 shrink-0 border-b border-line-faint";
+        page.scroll(&id, class, "px-4 py-2 flex-row flex-wrap items-center gap-2", |page| {
             for file in &c.files {
                 let id = c.name(&format!("file-{}", file.number));
                 let class = "max-w-full flex-row items-center gap-2 pl-2 pr-1 py-1 rounded-card bg-raised \

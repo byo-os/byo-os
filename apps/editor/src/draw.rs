@@ -35,7 +35,7 @@ pub fn frame(w: u64, window: &Window, size: (f64, f64), at: Option<(f64, f64)>, 
         props.extend([val("x", x.to_string()), val("y", y.to_string())]);
     }
     page.put_with("app-window", &format!("w{w}"), &props, |page| {
-        let class = "w-full h-full flex-col bg-surface rounded-b-concentric overflow-clip";
+        let class = "w-full h-full flex-col skin-window-content rounded-b-concentric overflow-clip";
         let props = [val("class", class), val("events", "keydown")];
         page.put_with("view", &format!("frame{w}"), &props, |page| {
             page.put_with("tab-view", &format!("tabs{w}"), &window.props(w), |_| ());
@@ -84,7 +84,7 @@ fn places(n: u64, page: &mut Page) {
     page.put_with("view", &format!("over{n}"), &over, |_| ());
     let class = "w-full flex-1 min-h-0 flex-col bg-field";
     page.view(&format!("stage{n}"), class, |_| ());
-    let class = "w-full h-7 px-4 gap-4 shrink-0 flex-row items-center border-t border-line-faint";
+    let class = "w-full h-7 px-4 gap-4 shrink-0 flex-row items-center skin-status-bar";
     page.view(&format!("foot{n}"), class, |_| ());
 }
 
@@ -588,12 +588,18 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
     }
     let class = "text-xs text-fg-muted truncate";
     vec![
-        Part::new("text", format!("place{n}"), |id, page| {
-            page.text(id, &place, &format!("{class} shrink-0 max-w-full"));
+        Part::new("view", format!("place{n}-field"), |id, page| {
+            let field = "shrink-0 max-w-full flex-row items-center skin-status-field";
+            page.view(id, field, |page| {
+                page.text(&format!("place{n}"), &place, &format!("{class} min-w-0"));
+            });
         }),
-        Part::new("text", format!("notes{n}"), |id, page| {
-            let class = format!("{class} flex-1 min-w-0 text-right");
-            page.text(id, &notes.join("  ·  "), &class);
+        Part::new("view", format!("notes{n}-field"), |id, page| {
+            let field = "flex-1 min-w-0 flex-row items-center skin-status-field";
+            page.view(id, field, |page| {
+                let class = format!("{class} flex-1 min-w-0 text-right");
+                page.text(&format!("notes{n}"), &notes.join("  ·  "), &class);
+            });
         }),
     ]
 }

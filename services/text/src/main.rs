@@ -882,7 +882,11 @@ impl Daemon {
         let seq = self.next_hit;
         self.next_hit += 1;
         self.going.insert(seq, going);
-        let line = format!("{}-line", id_prefix(id));
+        // A page is as high as what one sees, not as all lines together.
+        let place = match by {
+            Step::Page => format!("{}-root", id_prefix(id)),
+            _ => format!("{}-line", id_prefix(id)),
+        };
         let by = match by {
             Step::Page => "page",
             Step::Line => "edge",
@@ -891,7 +895,7 @@ impl Daemon {
         let to = if forwards { "forward" } else { "backward" };
         Emitter::new(&mut self.out).frame(|em| {
             byo_write!(em,
-                ?text-move {seq} {line.as_str()} text={text.as_str()} index={index.to_string()}
+                ?text-move {seq} {place.as_str()} text={text.as_str()} index={index.to_string()}
                     by={by} to={to} if let Some(x) = &goal { x={x.as_str()} }
             )
         })?;

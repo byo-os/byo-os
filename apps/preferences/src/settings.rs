@@ -8,7 +8,10 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 42] = [
+const KEYS: [(&str, &str, &str); 45] = [
+    // What is set in the file, as the `appearance` object also has what the theme says
+    ("appearance", "scroll-bars", ""),
+    ("appearance", "titlebars", ""),
     ("desktop", "wallpaper", ""),
     ("desktop", "wallpaper-dark", ""),
     ("desktop", "fit", "cover"),
@@ -22,6 +25,7 @@ const KEYS: [(&str, &str, &str); 42] = [
     ("dock", "position", "bottom"),
     ("dock", "autohide", "false"),
     ("dock", "minimize-into-app", "false"),
+    ("dock", "background", "true"),
     ("panel", "hide", "fullscreen"),
     ("panel", "logo", ""),
     ("panel", "do-not-disturb", "false"),

@@ -25,10 +25,14 @@ pub fn draw_field(page: &mut Page) {
 
 /// A line that can be pressed. While there is only the sidebar, nothing is shown next to it, so none is marked.
 fn entry(id: &str, icon: &str, is_chosen: bool, page: &mut Page, text: impl FnOnce(&mut Page)) {
-    let back = if is_chosen { "@2xl:bg-control" } else { "" };
+    let back = if is_chosen {
+        "@2xl:skin-side-item-selected"
+    } else {
+        ""
+    };
     let class = format!(
         "w-full shrink-0 flex flex-row items-center gap-2.5 px-2 py-1 min-h-10 @2xl:min-h-8 \
-         rounded-lg {back}"
+         skin-side-item {back}"
     );
     page.press(id, &class, |page| {
         let props = [
@@ -80,15 +84,23 @@ pub fn found(all: &[Found], current: usize) -> Vec<Part> {
         let info = find(found.page)?;
         Some(Part::new("view", format!("found-{i}"), |id, page| {
             // The one that Enter leads to is marked in a narrow window as well.
-            let class = if i == current { "bg-control" } else { "" };
-            page.view(id, &format!("w-full shrink-0 rounded-lg {class}"), |page| {
-                entry(&format!("open-{i}"), info.icon, false, page, |page| {
-                    page.text(&format!("{id}-t"), found.label, "text-sm text-fg");
-                    if found.row.is_some() {
-                        page.text(&format!("{id}-p"), info.title, "text-xs text-fg-muted");
-                    }
-                });
-            });
+            let class = if i == current {
+                "skin-side-item-selected"
+            } else {
+                ""
+            };
+            page.view(
+                id,
+                &format!("w-full shrink-0 skin-side-item {class}"),
+                |page| {
+                    entry(&format!("open-{i}"), info.icon, false, page, |page| {
+                        page.text(&format!("{id}-t"), found.label, "text-sm text-fg");
+                        if found.row.is_some() {
+                            page.text(&format!("{id}-p"), info.title, "text-xs text-fg-muted");
+                        }
+                    });
+                },
+            );
         }))
     });
     parts.collect()

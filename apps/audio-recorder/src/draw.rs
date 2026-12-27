@@ -70,7 +70,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip",
+            "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip",
         ),
         val("events", "keydown,resize"),
         flag("focusable"),
@@ -98,7 +98,8 @@ pub fn window(page: &mut Page) {
                 let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
                 let bar = [val("name", APP), val("window", "w"), val("class", class)];
                 page.put("toolbar", "bar-top", &bar);
-                page.view("stage", "w-full flex-1 min-h-0 overflow-y-scroll", |_| ());
+                let stage = [val("class", "w-full flex-1 min-h-0"), val("events", "none")];
+                page.put("scroll-view", "stage", &stage);
             });
         });
     });
@@ -294,11 +295,15 @@ fn stage(app: &mut App, page: &mut Page) {
     let place = Part::new("view", name, |id, page| {
         let class = match id {
             "empty" => "w-full h-full flex-col items-center justify-center gap-3 p-6",
-            _ => "w-full min-h-full flex-col justify-center items-center gap-4 px-6 pb-8",
+            _ => {
+                "w-full min-h-full self-start shrink-0 flex-col justify-center items-center gap-4 \
+                 px-6 pb-8"
+            }
         };
         page.view(id, class, |_| ());
     });
-    app.stage.update("stage", vec![place], page);
+    app.stage
+        .update_in("scroll-view", "stage", vec![place], page);
     app.rows.update(name, rows, page);
     if name == "details" {
         let wave = wave(app);

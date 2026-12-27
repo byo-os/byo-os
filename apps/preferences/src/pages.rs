@@ -74,11 +74,13 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 66] = [
+pub static SETTINGS: [Setting; 69] = [
     ("looks", "theme", "Theme", "style skin retro classic ninety-eight platinum"),
     ("looks", "scheme", "Dark or light", "colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
     ("looks", "icons", "Icons", "theme"),
+    ("looks", "scroll-bars-r", "Scroll bars", "always show hide scrolling overlay"),
+    ("looks", "titlebars-r", "Title bars", "windows always caption"),
     ("looks", "scale", "Text size", "font larger smaller scale zoom"),
     ("looks", "contrast-r", "More contrast", "accessibility"),
     ("looks", "reduced-motion-r", "Less motion", "animations accessibility"),
@@ -94,6 +96,7 @@ pub static SETTINGS: [Setting; 66] = [
     ("dock", "dock-position-r", "Position of the dock", "side left right bottom"),
     ("dock", "dock-autohide-r", "Hide the dock", "automatically show"),
     ("dock", "dock-minimize-r", "Minimize windows into the icon of their app", "dock"),
+    ("dock", "dock-background-r", "Background of the dock", "transparent icons"),
     ("dock", "bar-hide-r", "Hide the menu bar", "automatically show full screen panel"),
     ("dock", "bar-logo-r", "Logo with its colors", "menu bar"),
     ("dock", "bar-week-r", "First day of the week", "calendar monday sunday"),

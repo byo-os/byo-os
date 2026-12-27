@@ -9,7 +9,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::parts::{button, card, icon, line, row, select, switch, thing};
+use crate::parts::{button, card, icon, label, plain_row, row, row_with_icon, select, switch};
 
 pub const KINDS: [&str; 8] = [
     "radio",
@@ -152,7 +152,7 @@ impl Hardware {
                     (true, true) => "There is no network near",
                     _ => "",
                 };
-                thing("wifi-main", names, "Wi-Fi", note, page, |page| {
+                row_with_icon("wifi-main", names, "Wi-Fi", note, page, |page| {
                     switch("radio-wifi", is_on, page);
                 });
                 for network in &all {
@@ -175,7 +175,6 @@ impl Hardware {
     fn draw_network(&self, network: &Object, page: &mut Page) {
         let id = local(network);
         let state = text(network, "state");
-        line(&format!("{id}-line"), page);
         let note = match state {
             "connected" => "Connected",
             "connecting" => "Connecting…",
@@ -190,7 +189,6 @@ impl Hardware {
             _ if is(network, "secure") => "sf:wifi fd:network-wireless-encrypted",
             _ => "sf:wifi fd:network-wireless",
         };
-        let label = text(network, "name");
         let note = self.note(network, note.to_owned());
         // Weak ones are fainter.
         let class = match strength {
@@ -198,48 +196,45 @@ impl Hardware {
             ..65.0 => "opacity-70",
             _ => "",
         };
-        page.view(&format!("{id}-look"), "w-full flex flex-col", |page| {
-            let class_of_row = "w-full flex flex-row items-center gap-3";
-            page.view(&format!("{id}-thing"), class_of_row, |page| {
-                page.view(
-                    &format!("{id}-faint"),
-                    &format!("flex-none {class}"),
-                    |page| {
-                        icon(&format!("{id}-icon"), names, page);
-                    },
-                );
-                page.view(
-                    &format!("{id}-rest"),
-                    "flex-1 min-w-0 flex flex-col",
-                    |page| {
-                        row(id, label, &note, page, |page| match state {
-                            "available" => {
-                                if is(network, "saved") && text(network, "kind") == "wifi" {
-                                    button(&format!("forget-{id}"), "Forget", "ghost", page);
-                                }
-                                button(&format!("connect-{id}"), "Connect", "default", page);
+        plain_row(&format!("{id}-row"), page, |page| {
+            page.view(&format!("{id}-look"), "w-full flex flex-col", |page| {
+                let class_of_row = "w-full flex flex-row items-center gap-3";
+                page.view(&format!("{id}-thing"), class_of_row, |page| {
+                    page.view(
+                        &format!("{id}-faint"),
+                        &format!("flex-none {class}"),
+                        |page| {
+                            icon(&format!("{id}-icon"), names, page);
+                        },
+                    );
+                    label(id, text(network, "name"), &note, page);
+                    match state {
+                        "available" => {
+                            if is(network, "saved") && text(network, "kind") == "wifi" {
+                                button(&format!("forget-{id}"), "Forget", "ghost", page);
                             }
-                            _ => button(&format!("disconnect-{id}"), "Disconnect", "default", page),
-                        });
-                    },
-                );
-            });
-            let is_asked = self.asking.as_ref().is_some_and(|(a, _)| *a == network.id);
-            if is_asked {
-                let class = "w-full flex flex-row items-center gap-2 pb-3";
-                page.view(&format!("{id}-ask"), class, |page| {
-                    let props = [
-                        val("placeholder", "Password"),
-                        val("purpose", "password"),
-                        val("class", "flex-1"),
-                        val("events", "input,change"),
-                        flag("autofocus"),
-                    ];
-                    page.put("text-field", &format!("password-{id}"), &props);
-                    button(&format!("cancel-{id}"), "Cancel", "default", page);
-                    button(&format!("join-{id}"), "Connect", "primary", page);
+                            button(&format!("connect-{id}"), "Connect", "default", page);
+                        }
+                        _ => button(&format!("disconnect-{id}"), "Disconnect", "default", page),
+                    }
                 });
-            }
+                let is_asked = self.asking.as_ref().is_some_and(|(a, _)| *a == network.id);
+                if is_asked {
+                    let class = "w-full flex flex-row items-center gap-2 pt-3";
+                    page.view(&format!("{id}-ask"), class, |page| {
+                        let props = [
+                            val("placeholder", "Password"),
+                            val("purpose", "password"),
+                            val("class", "flex-1"),
+                            val("events", "input,change"),
+                            flag("autofocus"),
+                        ];
+                        page.put("text-field", &format!("password-{id}"), &props);
+                        button(&format!("cancel-{id}"), "Cancel", "default", page);
+                        button(&format!("join-{id}"), "Connect", "primary", page);
+                    });
+                }
+            });
         });
     }
 
@@ -250,7 +245,7 @@ impl Hardware {
         let is_on = is(radio, "on");
         card("blue", "Bluetooth", page, |page| {
             let names = "fd:bluetooth sf:wave.3.right";
-            thing("blue-main", names, "Bluetooth", "", page, |page| {
+            row_with_icon("blue-main", names, "Bluetooth", "", page, |page| {
                 if is_on {
                     let label = match is(radio, "scanning") {
                         true => "Looking for devices…",
@@ -268,10 +263,7 @@ impl Hardware {
                 continue;
             }
             card(&format!("blue-{id}"), title, page, |page| {
-                for (i, device) in devices.iter().enumerate() {
-                    if i > 0 {
-                        line(&format!("{}-line", local(device)), page);
-                    }
+                for device in devices {
                     self.draw_device(device, page);
                 }
             });
@@ -297,7 +289,7 @@ impl Hardware {
         };
         let names = format!("{names} sf:wave.3.right");
         let note = self.note(device, note);
-        thing(
+        row_with_icon(
             id,
             names.trim(),
             text(device, "name"),
@@ -357,17 +349,13 @@ impl Hardware {
                     let names = names.collect::<Vec<_>>().join("\n");
                     select(&format!("choose-{direction}"), &names, &chosen.id, page);
                 });
-                line(&format!("{direction}-line"), page);
                 self.draw_volume(chosen, page);
             });
         }
         let streams = self.all("audio-stream");
         if !streams.is_empty() {
             card("streams", "Apps", page, |page| {
-                for (i, stream) in streams.iter().enumerate() {
-                    if i > 0 {
-                        line(&format!("{}-line", local(stream)), page);
-                    }
+                for stream in streams {
                     self.draw_volume(stream, page);
                 }
             });
@@ -391,12 +379,9 @@ impl Hardware {
                     };
                     let level = format!("{} %", text(battery, "level"));
                     let names = "sf:battery.75 fd:battery";
-                    thing("battery", names, &level, &note, page, |_| ());
+                    row_with_icon("battery", names, &level, &note, page, |_| ());
                 }
                 if let Some(profile) = profile {
-                    if battery.is_some() {
-                        line("power-line", page);
-                    }
                     let chosen = text(profile, "chosen");
                     let note = match chosen {
                         "power-saver" => "Slower, and lasts longer",
@@ -426,7 +411,7 @@ impl Hardware {
                 let level = self.level(light, "level");
                 let note = format!("{:.0} %", level * 100.0);
                 let names = "sf:sun.max.fill fd:display-brightness";
-                thing("bright", names, "Brightness", &note, page, |page| {
+                row_with_icon("bright", names, "Brightness", &note, page, |page| {
                     slider(&format!("level-{}", local(light)), level, page);
                 });
             });

@@ -2,7 +2,7 @@
 
 use byo_kit::page::Page;
 
-use crate::parts::{Rows, button, card, row, select, switch, with_own};
+use crate::parts::{button, card, row, select, switch, with_own};
 use crate::privacy::Privacy;
 use crate::settings::Settings;
 
@@ -26,8 +26,6 @@ pub fn draw_files(settings: &Settings, page: &mut Page) {
 /// “Screenshots”: `byo-capture`. What one chooses each time, such as the timer, is in its own bar.
 pub fn draw_capture(settings: &Settings, page: &mut Page) {
     card("capture", "Pictures and videos", page, |page| {
-        let mut rows = Rows::new("capture");
-        rows.next(page);
         let place = settings.get("capture-save-to");
         let note = match place {
             "clipboard" => "Videos go to the desktop",
@@ -50,7 +48,6 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
             ("shadow", "Shadows of windows", ""),
         ];
         for (key, label, note) in switches {
-            rows.next(page);
             let name = format!("capture-{key}");
             row(&format!("{name}-r"), label, note, page, |page| {
                 switch(&format!("opt-{name}"), settings.is(&name), page);
@@ -58,8 +55,6 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
         }
     });
     card("videos", "Videos", page, |page| {
-        let mut rows = Rows::new("videos");
-        rows.next(page);
         row(
             "capture-sound-r",
             "Sound of the computer",
@@ -70,7 +65,6 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
                 switch("opt-capture-computer-sound", is_on, page);
             },
         );
-        rows.next(page);
         row("capture-rate-r", "Pictures per second", "", page, |page| {
             let rate = settings.get("capture-pictures-per-second");
             let rates = with_own("15=15\n30=30\n60=60", rate, || rate.to_owned());
@@ -89,14 +83,11 @@ fn minutes(value: &str) -> String {
 /// “Lock screen and passwords”: `byo-lock` and `byo-passwords`
 pub fn draw_lock(settings: &Settings, page: &mut Page) {
     card("locking", "Lock screen", page, |page| {
-        let mut rows = Rows::new("locking");
-        rows.next(page);
         let note = "If nobody uses the computer";
         row("lock-after-r", "Lock it by itself", note, page, |page| {
             let after = settings.get("lock-after");
             select("opt-lock-after", &minutes(after), after, page);
         });
-        rows.next(page);
         row(
             "lock-sleep-r",
             "Lock it before sleeping",
@@ -144,19 +135,14 @@ pub fn draw_clipboard(settings: &Settings, page: &mut Page) {
     };
     let has_history = settings.is("clipboard-history");
     card("history", "History", page, |page| {
-        let mut rows = Rows::new("history");
-        rows.next(page);
         let note = "Turning this off forgets everything";
         toggle("history", "Keep what is copied", note, page);
         if !has_history {
             return;
         }
-        rows.next(page);
         let note = "Otherwise, it is only on the clipboard";
         toggle("paste", "Paste what is chosen at once", note, page);
-        rows.next(page);
         toggle("menu-bar", "Show in the menu bar", "", page);
-        rows.next(page);
         row(
             "clipboard-app-r",
             "More about the history",
@@ -171,24 +157,19 @@ pub fn draw_clipboard(settings: &Settings, page: &mut Page) {
         return;
     }
     card("kept", "What is kept", page, |page| {
-        let mut rows = Rows::new("kept");
-        rows.next(page);
         let note = "What is pinned doesn’t count";
         row("clipboard-count-r", "How many", note, page, |page| {
             let count = settings.get("clipboard-count");
             let counts = with_own("50=50\n200=200\n1000=1000", count, || count.to_owned());
             select("opt-clipboard-count", &counts, count, page);
         });
-        rows.next(page);
         row("clipboard-days-r", "For how long", "", page, |page| {
             let days = settings.get("clipboard-days");
             let options = "1=1 day\n7=7 days\n30=30 days\n365=1 year\n0=Forever";
             let options = with_own(options, days, || format!("{days} days"));
             select("opt-clipboard-days", &options, days, page);
         });
-        rows.next(page);
         toggle("pictures", "Pictures, too", "", page);
-        rows.next(page);
         let note = "In files that aren’t encrypted. Otherwise, it is gone when you log out";
         toggle("save", "Keep it on the disk", note, page);
     });

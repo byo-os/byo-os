@@ -111,7 +111,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip",
+            "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip",
         ),
         val("events", "keydown,resize"),
         flag("focusable"),
@@ -640,9 +640,9 @@ fn head(book: &Book) -> Vec<Part> {
         all.extend(titles(book, details));
     }
     if let Some(error) = &book.error {
-        all.push(Part::new("view", "error-box", |id, page| {
-            let class = "w-full max-h-24 overflow-y-scroll flex-col rounded-xl border border-line-faint bg-raised px-3 py-2";
-            page.view(id, class, |page| {
+        all.push(Part::new("scroll-view", "error-box-scroll", |_, page| {
+            let class = "w-full min-h-0 max-h-24 rounded-xl border border-line-faint bg-raised";
+            page.scroll("error-box", class, "flex-col px-3 py-2", |page| {
                 let class = "w-full shrink-0 text-sm text-danger";
                 let props = [val("content", cut(error, MAX_ABOUT)), val("class", class)];
                 page.put("text", "error", &props);
@@ -742,21 +742,35 @@ fn stage(book: &mut Book, page: &mut Page) {
         (Some(details), "about") => ("pane-about", about(details)),
         (Some(details), _) => ("pane-specimen", specimen(book, details)),
     };
-    if !book.stage.has(name) {
+    let scrolls = |inside: &'static str| {
+        Part::new("scroll-view", format!("{name}-scroll"), move |_, page| {
+            page.scroll(name, "w-full flex-1 min-h-0", inside, |_| ());
+        })
+    };
+    let stays =
+        |class: &'static str| Part::new("view", name, move |id, page| page.view(id, class, |_| ()));
+    let (pane, id) = match name {
+        "empty" => (
+            stays("w-full h-full flex-col items-center justify-center gap-3 p-6"),
+            name.to_owned(),
+        ),
+        "pane-characters" => (
+            stays("w-full flex-1 min-h-0 flex-col gap-2"),
+            name.to_owned(),
+        ),
+        "pane-about" => (
+            scrolls("flex-col gap-3 px-6 pt-1 pb-6"),
+            format!("{name}-scroll"),
+        ),
+        _ => (
+            scrolls("flex-col gap-4 px-6 pt-1 pb-6"),
+            format!("{name}-scroll"),
+        ),
+    };
+    if !book.stage.has(&id) {
         book.rows.clear();
         book.cells.clear();
     }
-    let pane = Part::new("view", name, |id, page| {
-        let class = match id {
-            "empty" => "w-full h-full flex-col items-center justify-center gap-3 p-6",
-            "pane-specimen" | "pane-pangrams" => {
-                "w-full flex-1 min-h-0 overflow-y-scroll flex-col gap-4 px-6 pt-1 pb-6"
-            }
-            "pane-about" => "w-full flex-1 min-h-0 overflow-y-scroll flex-col gap-3 px-6 pt-1 pb-6",
-            _ => "w-full flex-1 min-h-0 flex-col gap-2",
-        };
-        page.view(id, class, |_| ());
-    });
     book.stage.update("stage", vec![pane], page);
     book.rows.update(name, rows, page);
     if name == "pane-characters" {

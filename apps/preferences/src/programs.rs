@@ -5,7 +5,7 @@ use byo::{Command, Prop};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::page::{Page, cut};
 
-use crate::parts::{Rows, button, card, thing};
+use crate::parts::{button, card, row_with_icon};
 use crate::privacy::Privacy;
 
 pub const NAME: &str = "programs";
@@ -68,13 +68,11 @@ impl Programs {
             return;
         }
         card("programs", "Settings of apps", page, |page| {
-            let mut rows = Rows::new("programs");
             for app in all {
-                rows.next(page);
                 let name = local(app);
                 let icon = format!("app:{name} sf:app.fill fd:application-x-executable");
                 let label = cut(text(app, "name"), 60);
-                thing(
+                row_with_icon(
                     &format!("program-{name}"),
                     &icon,
                     &label,

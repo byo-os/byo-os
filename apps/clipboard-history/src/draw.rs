@@ -63,7 +63,8 @@ pub fn window(page: &mut Page) {
         val("min-width", "340"),
         val("min-height", "360"),
     ];
-    let class = "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip";
+    let class =
+        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown,resize"),

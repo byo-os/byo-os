@@ -105,7 +105,8 @@ pub fn window(page: &mut Page) {
         val("min-width", "380"),
         val("min-height", "380"),
     ];
-    let class = "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip";
+    let class =
+        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown,resize"),
@@ -130,7 +131,7 @@ pub fn window(page: &mut Page) {
                 page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
                     let middle = [val("class", "hidden"), val("events", "pointerdown")];
                     page.put_with("view", "middle", &middle, |_| ());
-                    page.view("details", "hidden", |_| ());
+                    page.scroll("details", "hidden", "", |_| ());
                 });
             });
         });
@@ -167,13 +168,10 @@ pub fn all(app: &mut App, page: &mut Page) {
     page.patch("view", "middle", &[val("class", class)]);
     let class = match (app.is_seen(Place::Details), app.is_wide()) {
         (false, _) => "hidden",
-        (_, true) => {
-            "w-[320px] shrink-0 h-full flex-col gap-3 px-4 pt-1 pb-6 border-l border-line-faint \
-             overflow-y-scroll"
-        }
-        _ => "flex-1 min-w-0 h-full flex-col gap-3 px-4 pt-1 pb-6 overflow-y-scroll",
+        (_, true) => "w-[320px] shrink-0 h-full border-l border-line-faint",
+        _ => "flex-1 min-w-0 h-full",
     };
-    page.patch("view", "details", &[val("class", class)]);
+    page.patch_scroll("details", class, "flex-col gap-3 px-4 pt-1 pb-6");
 
     let parts = bar(app);
     app.parts.bar.update_in("toolbar", "bar-top", parts, page);

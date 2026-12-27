@@ -5,7 +5,8 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::parts::{Rows, card, row, select, slider, swatch, switch, wide_row};
+use crate::parts::{card, row, select, slider, swatch, switch, wide_row};
+use crate::settings::Settings;
 use crate::themes::Themes;
 
 /// Close to those of others, so that apps that only know a few find the right one. The first isn't a color: things keep their own.
@@ -109,7 +110,61 @@ pub fn percent(share: f64) -> String {
     format!("{:.0} %", share * 100.0)
 }
 
-pub fn draw(look: &[Prop], themes: &Themes, icons: &[(String, String)], page: &mut Page) {
+/// What nobody has chosen in one of [`MADE`]: as the theme says, or as it is without one
+const USUAL: &str = "usual";
+
+/// How something is made: what that is called in the `appearance` object, its label, and its values with theirs.
+/// The first one is that without a theme.
+type Made = (
+    &'static str,
+    &'static str,
+    [(&'static str, &'static str); 2],
+);
+const MADE: [Made; 2] = [
+    (
+        "scroll-bars",
+        "Scroll bars",
+        [("overlay", "When scrolling"), ("always", "Always")],
+    ),
+    (
+        "titlebars",
+        "Title bars",
+        [("auto", "Only where needed"), ("always", "Always")],
+    ),
+];
+
+/// `theme` is the one that is on, if any.
+fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
+    for (name, label, values) in MADE {
+        let own = settings.get(&format!("appearance-{name}"));
+        let is_from_theme = theme.is_some_and(|t| has(t, name));
+        let mut options = Vec::new();
+        if is_from_theme {
+            options.push((USUAL, "As the theme says"));
+            options.extend(values);
+        } else {
+            // It stays unset, so that a theme can still decide about it.
+            options.extend([(USUAL, values[0].1), values[1]]);
+        }
+        let is_there = options.iter().any(|(value, _)| *value == own);
+        let chosen = if is_there { own } else { USUAL };
+        let options = options
+            .iter()
+            .map(|(value, label)| format!("{value}={label}"));
+        let options = options.collect::<Vec<_>>().join("\n");
+        row(&format!("{name}-r"), label, "", page, |page| {
+            select(name, &options, chosen, page);
+        });
+    }
+}
+
+pub fn draw(
+    look: &[Prop],
+    themes: &Themes,
+    icons: &[(String, String)],
+    settings: &Settings,
+    page: &mut Page,
+) {
     // A theme can decide about some of it.
     let theme = themes.of(look);
     let name = theme.map_or("", |t| get(t, "name").unwrap_or_default());
@@ -118,12 +173,9 @@ pub fn draw(look: &[Prop], themes: &Themes, icons: &[(String, String)], page: &m
     let has_accent = theme.is_some_and(|t| has(t, "accent"));
     let get = |name| get(look, name).unwrap_or_default();
     card("looks", "Appearance", page, |page| {
-        let mut rows = Rows::new("looks");
         if !themes.is_empty() {
-            rows.next(page);
             themes.draw(look, page);
         }
-        rows.next(page);
         let note = only.map_or(String::new(), |only| format!("{name} is always {only}"));
         wide_row("scheme", "Colors", &note, page, |page| {
             let is_light = get("color-scheme") == "light";
@@ -136,7 +188,6 @@ pub fn draw(look: &[Prop], themes: &Themes, icons: &[(String, String)], page: &m
                 }
             });
         });
-        rows.next(page);
         let accent = get("accent");
         let color = ACCENTS.iter().find(|(a, _)| *a == accent);
         let color = color.map_or(accent, |(_, color)| color);
@@ -159,7 +210,6 @@ pub fn draw(look: &[Prop], themes: &Themes, icons: &[(String, String)], page: &m
             });
         });
         if !icons.is_empty() {
-            rows.next(page);
             let options = icons.iter().map(|(id, name)| format!("{id}={name}"));
             let options = options.collect::<Vec<_>>().join("\n");
             let note = "Apps show them when they start again";
@@ -167,10 +217,9 @@ pub fn draw(look: &[Prop], themes: &Themes, icons: &[(String, String)], page: &m
                 select("icon-theme", &options, get("icon-theme"), page);
             });
         }
+        made(theme, settings, page);
     });
     card("reading", "Reading", page, |page| {
-        let mut rows = Rows::new("reading");
-        rows.next(page);
         let scale = get("text-scale").parse().unwrap_or(1.0);
         row("scale", "Text size", &percent(scale), page, |page| {
             slider("text-scale", SCALES, scale, page);
@@ -180,7 +229,6 @@ pub fn draw(look: &[Prop], themes: &Themes, icons: &[(String, String)], page: &m
             ("reduced-motion", "Less motion", has(look, "reduced-motion")),
         ];
         for (id, label, is_on) in boxes {
-            rows.next(page);
             row(&format!("{id}-r"), label, "", page, |page| {
                 switch(id, is_on, page);
             });
@@ -205,7 +253,7 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             let percent = percent(value.parse().unwrap_or(1.0));
             out.batch(|em| {
                 em.patch("slider", "text-scale", &[val("value", value)])?;
-                em.patch("text", "scale-note", &[val("content", percent)])
+                em.patch("form-row", "scale-row", &[val("note", percent)])
             });
             None
         }
@@ -215,6 +263,10 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             Some(val("text-scale", value.to_string()))
         }
         ("change", "icon-theme") => Some(val("icon-theme", value)),
+        ("change", name) if MADE.iter().any(|(n, ..)| *n == name) => Some(match value {
+            USUAL => Prop::remove(name.to_owned()),
+            value => val(name, value),
+        }),
         ("change", "contrast") => Some(match is_checked {
             true => val("contrast", "high"),
             false => Prop::remove("contrast"),

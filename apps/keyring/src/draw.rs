@@ -74,7 +74,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip",
+            "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip",
         ),
         val("events", "keydown,resize"),
         flag("focusable"),
@@ -98,8 +98,8 @@ pub fn window(page: &mut Page) {
                 let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
                 let bar = [val("name", APP), val("window", "w"), val("class", class)];
                 page.put("toolbar", "bar-top", &bar);
-                let class = "w-full flex-1 min-h-0 overflow-y-scroll";
-                page.view("stage", class, |_| ());
+                let stage = [val("class", "w-full flex-1 min-h-0"), val("events", "none")];
+                page.put("scroll-view", "stage", &stage);
             });
         });
     });
@@ -142,11 +142,13 @@ pub fn all(keyring: &mut Keyring, page: &mut Page) {
     let place = Part::new("view", name, |id, page| {
         let class = match id {
             "empty" => "w-full h-full flex-col items-center justify-center gap-3 p-6",
-            _ => "w-full max-w-2xl mx-auto flex-col gap-3 px-6 pt-1 pb-6",
+            _ => "w-full max-w-2xl mx-auto self-start flex-col gap-3 px-6 pt-1 pb-6",
         };
         page.view(id, class, |_| ());
     });
-    keyring.stage.update("stage", vec![place], page);
+    keyring
+        .stage
+        .update_in("scroll-view", "stage", vec![place], page);
     keyring.rows.update(name, rows, page);
     let menus = menus(keyring);
     keyring.titles.update_in("menu", "bar", menus, page);

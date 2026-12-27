@@ -126,9 +126,9 @@ pub fn preview(
             ];
             page.put("view", id, &props);
         }),
-        Kind::Files => Part::new("view", id("files"), |id, page| {
-            let class = "w-full flex-1 min-h-0 flex-col gap-1.5 overflow-y-scroll";
-            page.view(id, class, |page| {
+        Kind::Files => Part::new("scroll-view", id("files-scroll"), |_, page| {
+            let id = id("files");
+            page.scroll(&id, "w-full flex-1 min-h-0", "flex-col gap-1.5", |page| {
                 let count = content.text.lines().count();
                 for (i, path) in content.text.lines().take(MOST_FILES).enumerate() {
                     file(&format!("{id}-{i}"), path, page);
@@ -139,22 +139,19 @@ pub fn preview(
                 }
             });
         }),
-        Kind::Text | Kind::Link => Part::new("view", id("text"), |id, page| {
-            page.view(
-                id,
-                "w-full flex-1 min-h-0 flex-col overflow-y-scroll",
-                |page| {
-                    let mut text = clean(&content.text.replace('\t', "    "), MOST_TEXT);
-                    if content.is_cut {
-                        text.push('…');
-                    }
-                    let props = [
-                        val("content", text),
-                        val("class", "w-full text-sm text-fg break-words"),
-                    ];
-                    page.put("text", &format!("{id}-in"), &props);
-                },
-            );
+        Kind::Text | Kind::Link => Part::new("scroll-view", id("text-scroll"), |_, page| {
+            let id = id("text");
+            page.scroll(&id, "w-full flex-1 min-h-0", "flex-col", |page| {
+                let mut text = clean(&content.text.replace('\t', "    "), MOST_TEXT);
+                if content.is_cut {
+                    text.push('…');
+                }
+                let props = [
+                    val("content", text),
+                    val("class", "w-full text-sm text-fg break-words"),
+                ];
+                page.put("text", &format!("{id}-in"), &props);
+            });
         }),
     };
     let about = Part::new("view", id("about"), |id, page| {

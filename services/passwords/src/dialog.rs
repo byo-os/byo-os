@@ -131,7 +131,7 @@ impl Dialog {
         let body = [
             val(
                 "class",
-                "w-full h-full flex-row gap-3 p-4 bg-surface rounded-concentric overflow-clip",
+                "w-full h-full flex-row gap-3 p-4 skin-window-content rounded-concentric overflow-clip",
             ),
             val("events", "keydown"),
         ];

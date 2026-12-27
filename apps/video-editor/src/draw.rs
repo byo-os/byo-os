@@ -248,7 +248,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "relative w-full h-full flex-col bg-surface rounded-concentric overflow-clip",
+            "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
         ),
         val("events", "keydown, resize, dragover capture"),
         flag("focusable"),
@@ -265,7 +265,7 @@ pub fn window(page: &mut Page) {
                     val("events", "resize"),
                 ];
                 page.put_with("view", "stage", &stage, |_| ());
-                page.view("details", "hidden", |_| ());
+                page.scroll("details", "hidden", "", |_| ());
             });
             page.view("notes", "w-full flex-col shrink-0", |_| ());
             page.view("bottom", "hidden", bottom);
@@ -605,17 +605,17 @@ fn middle(app: &App, drawn: &mut Drawn, page: &mut Page) {
         (true, _, true) => (
             "w-full flex-1 min-h-0 flex-col",
             "relative w-full flex-1 min-h-0 overflow-clip",
-            "w-full h-[190px] shrink-0 flex-col gap-3 p-3 overflow-y-scroll border-t border-line-faint",
+            "w-full h-[190px] shrink-0 border-t border-line-faint",
         ),
         (true, true, false) => (
             "w-full flex-1 min-h-0 flex-row",
             "hidden",
-            "flex-1 min-w-0 h-full flex-col gap-3 p-4 overflow-y-scroll",
+            "flex-1 min-w-0 h-full",
         ),
         (false, true, _) => (
             "w-full flex-1 min-h-0 flex-row",
             "relative flex-1 min-w-0 h-full overflow-clip",
-            "w-[290px] h-full shrink-0 flex-col gap-3 p-4 overflow-y-scroll border-l border-line-faint",
+            "w-[290px] h-full shrink-0 border-l border-line-faint",
         ),
         (_, false, _) => (
             "w-full flex-1 min-h-0 flex-row",
@@ -625,7 +625,11 @@ fn middle(app: &App, drawn: &mut Drawn, page: &mut Page) {
     };
     page.patch("view", "middle", &[val("class", middle)]);
     page.patch("view", "stage", &[val("class", stage)]);
-    page.patch("view", "details", &[val("class", details)]);
+    let inside = match app.is_narrow() && app.cropping.is_some() {
+        true => "flex-col gap-3 p-3",
+        false => "flex-col gap-3 p-4",
+    };
+    page.patch_scroll("details", details, inside);
     drawn.stage.update("stage", self::stage(app), page);
     let rows = match (has_details, app.cropping.is_some()) {
         (false, _) => Vec::new(),
@@ -1574,7 +1578,7 @@ pub fn sheet(page: &mut Page) {
         let body = [
             val(
                 "class",
-                "w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip",
+                "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip",
             ),
             val("events", "keydown"),
             flag("focusable"),
@@ -1582,8 +1586,8 @@ pub fn sheet(page: &mut Page) {
         page.put_with("view", "sheet-body", &body, |page| {
             let class = "text-base font-semibold text-fg truncate w-full shrink-0";
             page.text("sheet-title", "Export", class);
-            let class = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
-            page.view("sheet-rows", class, |_| ());
+            let class = "w-full flex-1 min-h-0";
+            page.scroll("sheet-rows", class, "flex-col gap-3", |_| ());
             let class = "w-full shrink-0 flex-row items-center justify-end gap-2";
             page.view("sheet-buttons", class, |_| ());
         });

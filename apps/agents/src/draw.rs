@@ -194,7 +194,8 @@ pub fn window(page: &mut Page) {
         val("min-width", "380"),
         val("min-height", "400"),
     ];
-    let class = "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip";
+    let class =
+        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown, resize, dragover capture"),
@@ -814,7 +815,7 @@ fn sheet(app: &mut App, page: &mut Page) {
         ];
         page.put_with("app-window", "sheet", &window, |page| {
             let class =
-                "w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip";
+                "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip";
             let body = [
                 val("class", class),
                 val("events", "keydown"),
@@ -986,9 +987,8 @@ fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<P
             let note = "It doesn’t say how. Start it in a terminal once to sign in.";
             all.push(text("sheet-none", note, NOTE));
         }
-        all.push(Part::new("view", "ways", |id, page| {
-            let class = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
-            page.view(id, class, |page| {
+        all.push(Part::new("scroll-view", "ways-scroll", |_, page| {
+            page.scroll("ways", "w-full flex-1 min-h-0", "flex-col gap-3", |page| {
                 for (i, method) in methods.iter().enumerate() {
                     way_to_sign_in(i, method, page);
                 }
@@ -1169,15 +1169,19 @@ fn registry_list(shown: &[&Entry], at: Option<usize>) -> Part {
 }
 
 fn agents_sheet(app: &App) -> Vec<Part> {
-    let list = Part::new("view", "agents", |id, page| {
-        let class = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
-        page.view(id, class, |page| {
-            for (i, agent) in app.agents.iter().enumerate() {
-                let id = format!("agent-{i}");
-                let class = "w-full shrink-0 flex-row items-center gap-3";
-                page.view(&id, class, |page| agent_row(&id, i, agent, page));
-            }
-        });
+    let list = Part::new("scroll-view", "agents-scroll", |_, page| {
+        page.scroll(
+            "agents",
+            "w-full flex-1 min-h-0",
+            "flex-col gap-3",
+            |page| {
+                for (i, agent) in app.agents.iter().enumerate() {
+                    let id = format!("agent-{i}");
+                    let class = "w-full shrink-0 flex-row items-center gap-3";
+                    page.view(&id, class, |page| agent_row(&id, i, agent, page));
+                }
+            },
+        );
     });
     vec![
         list,
@@ -1221,15 +1225,11 @@ fn address_sheet(address: &str) -> Vec<Part> {
         true => "The agent has written this link. It goes to:",
         false => "The agent has written this link. It isn’t a website, so it can only be copied:",
     };
-    let all = Part::new("view", "address", |id, page| {
-        page.view(
-            id,
-            "w-full flex-1 min-h-0 flex-col overflow-y-scroll",
-            |page| {
-                let props = [val("content", words::reveal(address)), val("class", MONO)];
-                page.put("text", "address-text", &props);
-            },
-        );
+    let all = Part::new("scroll-view", "address-scroll", |_, page| {
+        page.scroll("address", "w-full flex-1 min-h-0", "flex-col", |page| {
+            let props = [val("content", words::reveal(address)), val("class", MONO)];
+            page.put("text", "address-text", &props);
+        });
     });
     let yes = if can_open { "primary" } else { "" };
     vec![

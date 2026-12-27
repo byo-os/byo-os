@@ -91,7 +91,7 @@ pub fn window(app: &App, page: &mut Page) {
     window.extend(size_props(window_size(app.board.size, layout::CELL)));
     window.extend(least_props(app.board.size));
     let body = [
-        class("w-full h-full flex-col bg-surface rounded-concentric overflow-clip"),
+        class("w-full h-full flex-col skin-window-content rounded-concentric overflow-clip"),
         val("events", "keydown"),
         flag("focusable"),
         flag("autofocus"),
@@ -381,7 +381,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let body = [
-            class("w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip"),
+            class("w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip"),
             val("events", "keydown"),
             flag("focusable"),
         ];

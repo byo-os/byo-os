@@ -6,7 +6,7 @@ use byo::Prop;
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{Rows, button, card, row, select, switch};
+use crate::parts::{button, card, row, select, switch};
 
 const LANGUAGES: [(&str, &str); 46] = [
     ("af", "Afrikaans"),
@@ -116,8 +116,6 @@ impl Spelling {
     pub fn draw(&self, value: &str, page: &mut Page) {
         let is_on = !matches!(value, "off" | "false");
         card("spell", "Spelling", page, |page| {
-            let mut rows = Rows::new("spell");
-            rows.next(page);
             let note = match self.installed.is_empty() {
                 true => {
                     "There are no dictionaries on this computer. They are packages such as hunspell-en-us"
@@ -133,7 +131,6 @@ impl Spelling {
             let chosen = chosen(value);
             // Anything can be in the setting, but not in an ID.
             for (i, code) in chosen.iter().enumerate() {
-                rows.next(page);
                 row(&format!("spell-{i}"), &name_of(code), "", page, |page| {
                     button(&format!("spell-remove-{i}"), "Remove", "ghost", page);
                 });
@@ -146,7 +143,6 @@ impl Spelling {
             if others.is_empty() {
                 return;
             }
-            rows.next(page);
             let (label, note) = match chosen.is_empty() {
                 true => ("Languages", "Those of the system, until you choose some"),
                 false => ("Add a language", ""),

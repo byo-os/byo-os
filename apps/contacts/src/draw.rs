@@ -135,7 +135,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "w-full h-full flex-col bg-surface rounded-concentric overflow-clip",
+            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
         ),
         val("events", "keydown,resize"),
     ];
@@ -630,10 +630,9 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
         ("Mail", 1, "sf:envelope fd:mail-message-new"),
         ("Map", 2, "sf:map fd:mark-location"),
     ];
-    Part::new("view", "card", |id, page| {
-        let class =
-            "w-full h-full overflow-y-scroll flex-col items-center px-6 pt-6 pb-safe-or-6 gap-1";
-        page.view(id, class, |page| {
+    Part::new("scroll-view", "card-scroll", |_, page| {
+        let class = "flex-col items-center px-6 pt-6 pb-safe-or-6 gap-1";
+        page.scroll("card", "w-full h-full", class, |page| {
             badge(
                 contacts,
                 "card-badge",
@@ -775,58 +774,71 @@ fn fields(contacts: &Contacts, form: &Form) -> Part {
     let is_new = form.card.id.is_empty();
     Part::new("view", "form", |id, page| {
         page.view(id, "w-full h-full flex-col", |page| {
-            let class = "w-full px-4 py-2 shrink-0 flex-row items-center gap-2 border-b border-line-faint";
+            let class =
+                "w-full px-4 py-2 shrink-0 flex-row items-center gap-2 border-b border-line-faint";
             page.view("form-head", class, |page| {
-                let title = if is_new { "New contact" } else { "Edit contact" };
+                let title = if is_new {
+                    "New contact"
+                } else {
+                    "Edit contact"
+                };
                 let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
                 page.text("form-title", title, class);
                 button("cancel", "Cancel", "default").draw(page);
                 button("done", "Save", "primary").draw(page);
             });
-            let class = "w-full flex-1 min-h-0 overflow-y-scroll flex-col items-center px-4 pt-4 pb-safe-or-6";
-            page.view("form-all", class, |page| {
-                page.view("form-in", "w-full max-w-[480px] shrink-0 flex-col gap-2", |page| {
-                    photo(contacts, form, page);
-                    for (name, label, is_usual) in NAMES {
-                        if is_usual || form.has_more {
-                            let value = form.first.text(name);
-                            field(page, name, value, label, TYPED, "w-full shrink-0");
+            let class = "flex-col items-center px-4 pt-4 pb-safe-or-6";
+            page.scroll("form-all", "w-full flex-1 min-h-0", class, |page| {
+                page.view(
+                    "form-in",
+                    "w-full max-w-[480px] shrink-0 flex-col gap-2",
+                    |page| {
+                        photo(contacts, form, page);
+                        for (name, label, is_usual) in NAMES {
+                            if is_usual || form.has_more {
+                                let value = form.first.text(name);
+                                field(page, name, value, label, TYPED, "w-full shrink-0");
+                            }
                         }
-                    }
-                    if !form.has_more {
-                        page.view("form-more", "w-full shrink-0 flex-row", |page| {
-                            button("more", "More names", "ghost").draw(page);
-                        });
-                    }
-                    for (kind, (_, title)) in KINDS.iter().enumerate() {
+                        if !form.has_more {
+                            page.view("form-more", "w-full shrink-0 flex-row", |page| {
+                                button("more", "More names", "ghost").draw(page);
+                            });
+                        }
+                        for (kind, (_, title)) in KINDS.iter().enumerate() {
+                            let class = "text-xs font-semibold text-fg-muted pt-2 shrink-0";
+                            page.text(&format!("kind-{kind}"), title, class);
+                            for i in 0..form.card.entries[kind].len() {
+                                entry(form, kind, i, page);
+                            }
+                        }
                         let class = "text-xs font-semibold text-fg-muted pt-2 shrink-0";
-                        page.text(&format!("kind-{kind}"), title, class);
-                        for i in 0..form.card.entries[kind].len() {
-                            entry(form, kind, i, page);
+                        page.text("form-birthday", "Birthday", class);
+                        let day = &form.first.birthday;
+                        let day = if day.is_empty() {
+                            String::new()
+                        } else {
+                            card::show_birthday(day)
+                        };
+                        let hint = "12 April 1985, or without the year";
+                        field(page, "birthday", &day, hint, "change", "w-full shrink-0");
+                        page.text("form-notes", "Notes", class);
+                        let notes = [
+                            val("value", &*form.first.notes),
+                            val("placeholder", "Notes"),
+                            val("events", TYPED),
+                            val("class", "w-full shrink-0"),
+                            flag("multiline"),
+                            flag("grow"),
+                            val("rows", "3"),
+                        ];
+                        page.put("text-field", &format!("{start}-notes"), &notes);
+                        if is_new && contacts.books.len() > 1 {
+                            page.text("form-book", "Address book", class);
+                            book(contacts, form, page);
                         }
-                    }
-                    let class = "text-xs font-semibold text-fg-muted pt-2 shrink-0";
-                    page.text("form-birthday", "Birthday", class);
-                    let day = &form.first.birthday;
-                    let day = if day.is_empty() { String::new() } else { card::show_birthday(day) };
-                    let hint = "12 April 1985, or without the year";
-                    field(page, "birthday", &day, hint, "change", "w-full shrink-0");
-                    page.text("form-notes", "Notes", class);
-                    let notes = [
-                        val("value", &*form.first.notes),
-                        val("placeholder", "Notes"),
-                        val("events", TYPED),
-                        val("class", "w-full shrink-0"),
-                        flag("multiline"),
-                        flag("grow"),
-                        val("rows", "3"),
-                    ];
-                    page.put("text-field", &format!("{start}-notes"), &notes);
-                    if is_new && contacts.books.len() > 1 {
-                        page.text("form-book", "Address book", class);
-                        book(contacts, form, page);
-                    }
-                });
+                    },
+                );
             });
         });
     })

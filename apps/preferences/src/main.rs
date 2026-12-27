@@ -180,7 +180,7 @@ impl App {
         }
         window.extend([val("min-width", "340"), val("min-height", "300")]);
         page.put_with("app-window", name, &window, |page| {
-            let class = "w-full h-full bg-surface rounded-b-concentric overflow-clip";
+            let class = "w-full h-full skin-window-content rounded-b-concentric overflow-clip";
             let keys = [
                 val("class", class),
                 val("events", "keydown"),
@@ -296,7 +296,13 @@ impl App {
             return page.text("nobody", text, "text-sm text-fg-muted");
         }
         match name {
-            "looks" => looks::draw(&self.look.props, &self.themes, &self.icon_themes, page),
+            "looks" => looks::draw(
+                &self.look.props,
+                &self.themes,
+                &self.icon_themes,
+                &self.settings,
+                page,
+            ),
             "pointer" => pointer::draw(&self.look.props, page),
             "desktop" => desktop::draw(&self.settings, page),
             "dock" => dock::draw(&self.settings, page),
@@ -329,7 +335,7 @@ impl App {
         };
         let mut page = Page::new(());
         self.draw_page(found.page, &mut page);
-        let start = format!("+view {row}-row ");
+        let start = format!("+form-row {row}-row ");
         String::from_utf8_lossy(&page.commands).contains(&start)
     }
 
@@ -364,7 +370,7 @@ impl App {
         self.is_marked = true;
         let row = format!("{row}-row");
         self.out.batch(|em| {
-            em.patch_with("view", &row, &[], |em| {
+            em.patch_with("form-row", &row, &[], |em| {
                 let class = "absolute -left-2 -right-2 inset-y-0 rounded-lg bg-accent/15 \
                              pointer-events-none";
                 em.upsert("view", "marked", &[val("class", class)])

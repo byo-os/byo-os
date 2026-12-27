@@ -639,13 +639,21 @@ impl Manager {
             .draw_energy(note, &apps, &mut self.pictures, page, &mut self.energy);
     }
 
+    /// What a page without a table is. The one for performance only scrolls parts of it.
+    fn frame(tab: Tab) -> &'static str {
+        match tab {
+            Tab::Performance => "view",
+            _ => "scroll-view",
+        }
+    }
+
     /// Another page, still without what is in it
     fn draw_frame(&mut self, page: &mut Page) {
         if let Some(table) = self.table.take() {
             page.remove("view", &format!("{}-around", table.id));
             page.remove("view", &format!("{}-foot", table.id));
         } else if let Some(old) = self.shown {
-            page.remove("view", &format!("page-{}", old.name()));
+            page.remove(Self::frame(old), &format!("page-{}", old.name()));
         }
         self.performance.redraw();
         self.pictures.clear();
@@ -666,14 +674,14 @@ impl Manager {
             return;
         }
         page.patch_with("view", "stage", |page| {
-            let class = match self.tab {
-                // It only scrolls parts of it.
-                Tab::Performance => "w-full flex-1 min-h-0 flex-col",
-                _ => "w-full flex-1 min-h-0 flex-col overflow-y-scroll",
-            };
-            page.view(&format!("page-{}", self.tab.name()), class, |page| {
+            let kind = Self::frame(self.tab);
+            let mut props = vec![val("class", "w-full flex-1 min-h-0 flex-col")];
+            props.extend((kind == "scroll-view").then(|| val("events", "none")));
+            let id = format!("page-{}", self.tab.name());
+            page.put_with(kind, &id, &props, |page| {
                 if self.tab == Tab::Tasks {
-                    let class = "w-full flex-col gap-3 p-4 pb-safe-or-4 shrink-0 @container";
+                    let class = "w-full self-start flex-col gap-3 p-4 pb-safe-or-4 shrink-0 \
+                                 @container";
                     page.view("tasks", class, |_| ());
                 }
             });

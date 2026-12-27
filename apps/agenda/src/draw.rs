@@ -91,7 +91,8 @@ pub fn window(page: &mut Page) {
         val("min-height", "360"),
     ];
     page.put_with("app-window", "w", &window, |page| {
-        let class = "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip";
+        let class =
+            "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
         let props = [
             val("class", class),
             val("events", "keydown,resize"),
@@ -338,8 +339,8 @@ fn side_parts(agenda: &Agenda) -> Vec<Part> {
 }
 
 fn calendars(agenda: &Agenda) -> Part {
-    Part::new("view", "calendars", |id, page| {
-        page.view(id, "w-full flex-1 min-h-0 overflow-y-scroll flex flex-col px-3 pb-3", |page| {
+    Part::new("scroll-view", "calendars-scroll", |_, page| {
+        page.scroll("calendars", "w-full flex-1 min-h-0", "flex-col px-3 pb-3", |page| {
             let class = "w-full flex flex-row items-center justify-between px-1.5 pt-2 pb-1";
             page.view("cal-head", class, |page| {
                 page.text("cal-title", "Calendars", "text-xs font-semibold text-fg-muted");
@@ -438,9 +439,9 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
     let wide = [val("class", "w-full shrink-0")];
     let flexible = [val("class", "flex-1 min-w-0"), val("spelling", "off")];
     let short = [val("class", "w-[66px] shrink-0"), val("spelling", "off")];
-    Part::new("view", "event", |id, page| {
-        let class = "w-full flex-1 min-h-0 overflow-y-scroll flex flex-col px-3 pt-1 pb-3 gap-2";
-        page.view(id, class, |page| {
+    Part::new("scroll-view", "event-scroll", |_, page| {
+        let class = "flex-col px-3 pt-1 pb-3 gap-2";
+        page.scroll("event", "w-full flex-1 min-h-0", class, |page| {
             page.view(
                 "event-head",
                 "w-full flex flex-row items-center justify-between pl-1.5",
@@ -910,7 +911,10 @@ fn week_frame(agenda: &Agenda) -> Part {
     let (_, rows) = layout::bars(&agenda.events, from, days, agenda.grid_width());
     Part::new("view", "week", |id, page| {
         page.view(id, "absolute inset-0 flex flex-col", |page| {
-            let class = format!("w-full h-9 shrink-0 flex flex-row pl-[{GUTTER}px]");
+            // Days end where those below do, if there is a scroll bar next to them.
+            let bar = agenda.bar_width();
+            let end = if bar > 0.0 { format!("pr-[{bar:.1}px]") } else { String::new() };
+            let class = format!("w-full h-9 shrink-0 flex flex-row pl-[{GUTTER}px] {end}");
             page.view("names", &class, |page| {
                 day_names(from, days, page, |day| {
                     let look = match day == today {
@@ -921,8 +925,8 @@ fn week_frame(agenda: &Agenda) -> Part {
                 });
             });
             let height = (rows as f64 * LINE + 4.0).max(LINE);
-            let class = "w-full shrink-0 flex flex-row border-b border-line-faint";
-            page.view("above-row", class, |page| {
+            let class = format!("w-full shrink-0 flex flex-row border-b border-line-faint {end}");
+            page.view("above-row", &class, |page| {
                 let props = [
                     val("class", "shrink-0 flex items-center justify-end pr-2"),
                     val("width", format!("{GUTTER}")),
@@ -937,9 +941,10 @@ fn week_frame(agenda: &Agenda) -> Part {
                 ];
                 page.put("view", "above", &props);
             });
-            page.view("hours", "w-full flex-1 min-h-0 overflow-y-scroll flex flex-col", |page| {
+            let props = [val("class", "w-full flex-1 min-h-0"), val("events", "resize")];
+            page.put_with("scroll-view", "hours", &props, |page| {
                 let props = [
-                    val("class", "relative w-full shrink-0 flex flex-row"),
+                    val("class", "relative w-full self-start shrink-0 flex flex-row"),
                     val("height", format!("{}", 24.0 * HOUR)),
                 ];
                 page.put_with("view", "all-hours", &props, |page| {
@@ -1036,8 +1041,8 @@ fn week(agenda: &Agenda) -> Vec<Part> {
 }
 
 fn results(agenda: &Agenda) -> Part {
-    Part::new("view", "results", |id, page| {
-        page.view(id, "absolute inset-0 overflow-y-scroll flex flex-col p-2", |page| {
+    Part::new("scroll-view", "results-scroll", |_, page| {
+        page.scroll("results", "absolute inset-0", "flex-col p-2", |page| {
             if agenda.results.is_empty() {
                 page.text("no-results", "Nothing was found", "text-sm text-fg-muted p-3");
             }

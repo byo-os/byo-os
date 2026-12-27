@@ -7,7 +7,7 @@ use byo_kit::icons::decode;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::Page;
 
-use crate::parts::{Rows, button, card, row};
+use crate::parts::{button, card, row};
 
 /// What something is called, and what it is, if anyone knows
 type Fact = (&'static str, Option<String>);
@@ -111,17 +111,11 @@ const VERSION: &str = concat!("Version ", env!("CARGO_PKG_VERSION"));
 /// The page of the settings
 pub fn draw_page(facts: &Facts, page: &mut Page) {
     card("computer", "This computer", page, |page| {
-        let mut rows = Rows::new("computer");
-        for (name, fact) in facts.iter().chain(&[("BYO/OS", VERSION.to_owned())]) {
-            rows.next(page);
-            let id = format!("about-fact-{}", rows.count());
-            let class = "w-full flex flex-row items-center gap-4 py-2";
-            page.view(&id, class, |page| {
-                page.text(&format!("{id}-n"), name, "text-sm text-fg shrink-0");
-                let class = "flex-1 min-w-0 flex flex-row justify-end";
-                page.view(&format!("{id}-f"), class, |page| {
-                    page.text(&format!("{id}-v"), fact, "text-sm text-fg-muted");
-                });
+        let version = [("BYO/OS", VERSION.to_owned())];
+        for (i, (name, fact)) in facts.iter().chain(&version).enumerate() {
+            let id = format!("about-fact-{}", i + 1);
+            row(&id, name, "", page, |page| {
+                page.text(&format!("{id}-v"), fact, "text-sm text-fg-muted");
             });
         }
     });
@@ -135,9 +129,7 @@ pub fn draw_page(facts: &Facts, page: &mut Page) {
         ),
     ];
     card("more", "More", page, |page| {
-        let mut rows = Rows::new("more");
         for (id, label, app) in links {
-            rows.next(page);
             row(&format!("more-{id}"), label, "", page, |page| {
                 button(&format!("launch-{id}"), app, "default", page);
             });
@@ -147,8 +139,7 @@ pub fn draw_page(facts: &Facts, page: &mut Page) {
 
 /// The window about this computer
 pub fn draw(logo: Option<&Image>, facts: &Facts, page: &mut Page) {
-    let class =
-        "w-full h-full flex flex-col items-center p-6 gap-1 bg-surface rounded-b-concentric";
+    let class = "w-full h-full flex flex-col items-center p-6 gap-1 skin-window-content rounded-b-concentric";
     let props = [
         val("class", class),
         val("events", "keydown"),

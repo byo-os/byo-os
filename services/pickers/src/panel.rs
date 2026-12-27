@@ -93,7 +93,8 @@ impl Panel {
         let tabs = self.chooser.tabs();
         let parts = self.chooser.body(cx);
         let body = Part::new("view", self.id("body"), |id, page| {
-            let class = "w-full h-full flex-col rounded-concentric overflow-clip bg-surface";
+            let class =
+                "w-full h-full flex-col rounded-concentric overflow-clip skin-window-content";
             let props = [
                 val("class", class),
                 val("events", "keydown"),

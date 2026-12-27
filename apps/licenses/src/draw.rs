@@ -108,7 +108,8 @@ pub fn window(page: &mut Page) {
         val("min-width", "380"),
         val("min-height", "380"),
     ];
-    let class = "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip";
+    let class =
+        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown,resize"),
@@ -771,10 +772,10 @@ fn users(app: &App, package: &Package) -> Option<String> {
 }
 
 fn head(app: &App, package: &Package) -> Part {
-    Part::new("view", "head", |id, page| {
+    Part::new("scroll-view", "head-scroll", |_, page| {
         // The text needs space, too.
-        let class = "w-full shrink-0 max-h-[50%] flex-col gap-1.5 px-5 pt-1 pb-3 overflow-y-scroll";
-        page.view(id, class, |page| {
+        let class = "w-full shrink-0 max-h-[50%]";
+        page.scroll("head", class, "flex-col gap-1.5 px-5 pt-1 pb-3", |page| {
             let class = "w-full shrink-0 flex-row items-center gap-3";
             page.view("head-top", class, |page| {
                 icon("head-icon", icon_of_source(package.source), 48, page);
@@ -843,9 +844,9 @@ fn overview(app: &App) -> Part {
         _ => None,
     };
     let share = |n: usize, of: usize| 100.0 * n as f64 / of.max(1) as f64;
-    Part::new("view", "overview", |id, page| {
-        let class = "w-full h-full flex-col gap-3 px-6 pt-2 pb-6 overflow-y-scroll";
-        page.view(id, class, |page| {
+    Part::new("scroll-view", "overview-scroll", |_, page| {
+        let class = "flex-col gap-3 px-6 pt-2 pb-6";
+        page.scroll("overview", "w-full h-full", class, |page| {
             page.view("over-head", "w-full flex-col shrink-0", |page| {
                 let class = "text-2xl font-semibold text-fg";
                 page.text("over-count", &number_of(app.shown.len(), "package"), class);
@@ -1010,7 +1011,7 @@ pub fn about_window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "w-full h-full flex-col items-center p-6 bg-surface rounded-b-concentric",
+            "w-full h-full flex-col items-center p-6 skin-window-content rounded-b-concentric",
         ),
         val("events", "keydown"),
         flag("focusable"),

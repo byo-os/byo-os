@@ -623,7 +623,7 @@ fn a_plan_that_was_left() {
     t.send("!activate 0 menu-stop");
     let out = t.until(|app| app.chat().unwrap().state == State::Ready);
     assert!(
-        out.contains("Plan, 1 of 2 done") && out.contains("-view plan-0"),
+        out.contains("Plan, 1 of 2 done") && out.contains("-scroll-view plan-0-scroll"),
         "{out}"
     );
     let out = t.send("!pointerdown 0 plans-fold");

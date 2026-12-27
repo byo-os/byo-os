@@ -471,7 +471,7 @@ impl Terminal {
         };
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &props, |page| {
-                let class = "relative w-full h-full flex flex-col bg-surface rounded-b-window \
+                let class = "relative w-full h-full flex flex-col skin-window-content rounded-b-window \
                              overflow-clip";
                 page.view(&format!("body{n}"), class, |page| {
                     page.put_with("tab-view", &format!("tabs{n}"), &window.props(n), |_| ());

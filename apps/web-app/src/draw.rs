@@ -86,7 +86,8 @@ pub fn window(n: u64, app: &WebApp, size: (f64, f64), page: &mut Page) {
     ];
     // What belongs to the main one is above it.
     window.extend((n != MAIN).then(|| val("parent", format!("w-{MAIN}"))));
-    let class = "relative w-full h-full flex-col bg-surface rounded-concentric overflow-clip";
+    let class =
+        "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
     let body = [val("class", class), val("events", "keydown")];
     page.put_with("app-window", &format!("w-{n}"), &window, |page| {
         page.put("view", &format!("body-{n}"), &body);

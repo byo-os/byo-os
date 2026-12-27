@@ -1,6 +1,8 @@
 //! What pages are made of: cards with rows, and the controls in them.
 
-pub use byo_kit::form::{Rows, card, line, row, select_as_wide, switch, wide_row, with_own};
+pub use byo_kit::form::{
+    card, label, plain_row, row, row_with_icon, select_as_wide, switch, wide_row, with_own,
+};
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 
@@ -18,28 +20,6 @@ pub fn icon(id: &str, names: &str, page: &mut Page) {
         val("class", "flex-none"),
     ];
     page.put("icon", id, &props);
-}
-
-/// A row with a picture
-pub fn thing(
-    id: &str,
-    names: &str,
-    label: &str,
-    note: &str,
-    page: &mut Page,
-    rest: impl FnOnce(&mut Page),
-) {
-    let class = "w-full flex flex-row items-center gap-3";
-    page.view(&format!("{id}-thing"), class, |page| {
-        icon(&format!("{id}-icon"), names, page);
-        page.view(
-            &format!("{id}-rest"),
-            "flex-1 min-w-0 flex flex-col",
-            |page| {
-                row(id, label, note, page, rest);
-            },
-        );
-    });
 }
 
 pub fn button(id: &str, label: &str, variant: &str, page: &mut Page) {

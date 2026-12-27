@@ -70,7 +70,7 @@ fn a_month() {
     );
     let out = t.send("!keydown 0 body key=Delete");
     assert!(
-        out.contains("?remove") && out.contains("+view calendars"),
+        out.contains("?remove") && out.contains("+scroll-view calendars-scroll"),
         "{out}"
     );
     let out = t.send("!dblclick 0 days x=20 y=20");
@@ -88,6 +88,12 @@ fn a_week() {
     assert!(out.contains("scroll-to hours y=384"), "{out}");
     let seq = t.0.next;
     t.send(&format!(".events {seq} {EVENTS}"));
+    // A scroll bar with its own space makes the days above the hours narrower, too.
+    let bar = "pr-[16.0px]";
+    let out = t.send("!resize 2 hours width=684 height=500");
+    assert!(out.contains(bar), "{out}");
+    let out = t.send("!resize 3 hours width=700 height=500");
+    assert!(out.contains("+view names") && !out.contains(bar), "{out}");
     let column = (700.0 - draw::GUTTER) / 7.0;
     // From 9 to 10:30 on Tuesday
     let x = column * 1.5;

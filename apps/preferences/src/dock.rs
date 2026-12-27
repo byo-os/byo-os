@@ -5,7 +5,7 @@ use byo_kit::out::SharedOut;
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{Rows, card, mark, picture, row, select, switch, wide_row};
+use crate::parts::{card, mark, picture, row, select, switch, wide_row};
 use crate::settings::Settings;
 
 /// The sides, what they are called, where that is in a small screen, and how large the dock is there
@@ -22,8 +22,6 @@ const SIDES: [(&str, &str, &str, &str); 3] = [
 
 pub fn draw(settings: &Settings, page: &mut Page) {
     card("dock", "Dock", page, |page| {
-        let mut rows = Rows::new("dock");
-        rows.next(page);
         wide_row("dock-position-r", "Position", "", page, |page| {
             page.view("dock-sides", "flex flex-row flex-wrap gap-3 pt-1", |page| {
                 for (side, label, place, size) in SIDES {
@@ -39,21 +37,22 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 }
             });
         });
-        rows.next(page);
         let note = "It comes when the pointer is at that side of the screen";
         row("dock-autohide-r", "Hide the dock", note, page, |page| {
             switch("opt-dock-autohide", settings.is("dock-autohide"), page);
         });
-        rows.next(page);
         let label = "Minimize windows into the icon of their app";
         row("dock-minimize-r", label, "", page, |page| {
             let is_on = settings.is("dock-minimize-into-app");
             switch("opt-dock-minimize-into-app", is_on, page);
         });
+        let note = "Without it, the icons are right on the desktop";
+        row("dock-background-r", "Background", note, page, |page| {
+            let is_on = settings.is("dock-background");
+            switch("opt-dock-background", is_on, page);
+        });
     });
     card("bar", "Menu bar", page, |page| {
-        let mut rows = Rows::new("bar");
-        rows.next(page);
         let hide = settings.get("panel-hide");
         let note = match hide {
             "never" => "",
@@ -63,11 +62,9 @@ pub fn draw(settings: &Settings, page: &mut Page) {
             let options = "fullscreen=In full screen\nalways=Always\nnever=Never";
             select("opt-panel-hide", options, hide, page);
         });
-        rows.next(page);
         row("bar-logo-r", "Logo with its colors", "", page, |page| {
             switch("bar-logo", settings.get("panel-logo") == "color", page);
         });
-        rows.next(page);
         let note = "In the calendar below the time, and in the app Calendar";
         row("bar-week-r", "Weeks start on", note, page, |page| {
             let options = "auto=As usual here\nmonday=Monday\nsunday=Sunday";

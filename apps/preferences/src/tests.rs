@@ -62,7 +62,7 @@ fn looks() {
         "+appearance s:look color-scheme=dark accent='#ef4444' text-scale=1 reduced-motion
          +key-bindings s:keys style=mac",
     );
-    has(&out, "content=Red");
+    has(&out, "note=Red");
     has(&out, "+switch reduced-motion checked=true");
     let out = t.send("!pointerdown 0 scheme-light !pointerdown 1 accent-1 !pointerdown 2 accent-0");
     has(&out, ".set s:look color-scheme=light");
@@ -84,7 +84,7 @@ fn themes() {
         "+desktop-theme s:theme-b theme=b name=Beta schemes='light dark' surface='#ffffff'
          +desktop-theme s:theme-a theme=a name=Alpha schemes=light accent='#000080' window-buttons=right",
     );
-    has(&out, "+view theme-row");
+    has(&out, "+form-row theme-row");
     has(&out, "+text style-0-label content=Standard");
     has(&out, "+text style-1-label content=Alpha");
     has(&out, "+view scheme-dark");
@@ -92,14 +92,35 @@ fn themes() {
     has(&out, ".set s:look theme=a");
     has(&out, ".set s:look ~theme");
     let out = t.send("@appearance s:look theme=a color-scheme=light accent='#000080'");
-    has(&out, "content=\"Alpha is always light\"");
-    has(&out, "content=\"Alpha has its own\"");
+    has(&out, "note=\"Alpha is always light\"");
+    has(&out, "note=\"Alpha has its own\"");
     has(&out, "+view scheme-light");
     has_not(&out, "+view scheme-dark");
     has_not(&out, "+view accent-1");
     let out = t.send("@desktop-theme s:theme-a mistakes=\"Line 3: no\\nLine 4: no\"");
     has(&out, "count. Line 3: no\"");
     has(&t.send("@appearance s:look ~theme"), "+view scheme-dark");
+}
+
+#[test]
+fn how_things_are_made() {
+    let mut t = Test::with_settings();
+    let out = t.send("+desktop-theme s:theme-a theme=a name=Alpha titlebars=always");
+    has_not(&out, "As the theme says");
+    let out = t.send("!change 0 scroll-bars value=always !change 1 scroll-bars value=usual");
+    has(&out, ".set s:look scroll-bars=always");
+    has(&out, ".set s:look ~scroll-bars");
+    has(
+        &t.send("!change 2 set-appearance-scroll-bars value=always"),
+        "value=always",
+    );
+    let out = t.send("@appearance s:look theme=a titlebars=always");
+    has(
+        &out,
+        "options=\"usual=As the theme says\\nauto=Only where needed\\nalways=Always\"",
+    );
+    let out = t.send("!change 3 titlebars value=auto");
+    has(&out, ".set s:look titlebars=auto");
 }
 
 #[test]
@@ -124,7 +145,7 @@ fn keys_and_pointer() {
     );
     let out = t.send("!change 2 spell-add value=de_DE");
     has(&out, ".set set-text-spelling value=de_DE");
-    has(&out, "content=\"German (DE)\"");
+    has(&out, "label=\"German (DE)\"");
     let out = t.send("!change 3 spelling checked=false");
     has(&out, ".set set-text-spelling value=off");
     has(&out, "-button spell-remove-0");
@@ -144,7 +165,7 @@ fn desktop_dock_and_windows() {
     let out = t.send("!select 0 file-wallpaper paths=\"/a/b c.png\"");
     has(&out, "-file-dialog file-wallpaper");
     has(&out, ".set set-desktop-wallpaper value=\"/a/b c.png\"");
-    has(&out, "content=\"b c.png\"");
+    has(&out, "note=\"b c.png\"");
     has(&out, "+select opt-desktop-fit");
     has_not(&out, "wall-color");
     let out = t.send("!change 0 opt-desktop-fit value=contain !pointerdown 4 wall-color-1");
@@ -199,7 +220,7 @@ fn searching() {
     assert_eq!(t.0.current, 1);
     let out = t.send(&format!("!pointerdown 0 open-{}", at.unwrap()));
     has(&out, "+view page-dock");
-    has(&out, "@view dock-autohide-r-row {");
+    has(&out, "@form-row dock-autohide-r-row {");
     has(&out, ".reveal dock-autohide-r-row");
     has_not(&out, "-view found-0");
     let out = t.send("!fire 0 marked-time !fire 1 marked-time");
@@ -269,7 +290,7 @@ fn default_apps() {
     has_not(&out, "text/html");
     has(&out, "value=a:other placeholder=");
     let out = t.send(".set-default 20 error=no");
-    has(&out, "That didn't work");
+    has(&out, "note=\"That didn't work\"");
     has(&out, "?apps 21 a:opener");
 }
 
@@ -282,7 +303,7 @@ fn one_app_for_all_windows() {
     let out = t.send("!activate 1 settings seat=c:s");
     has(&out, ".focus body seat=c:s");
     let out = t.send("!pointerdown 0 go-about !press 0 launch-device seat=c:s");
-    has(&out, "+view about-fact-1");
+    has(&out, "+form-row about-fact-1-row");
     has(&out, "?launch 0 apps:byo-device-info seat=c:s");
     t.send("!keydown 9 about-body key=w mod-meta");
     assert!(t.2);
@@ -324,7 +345,7 @@ fn all_pages() {
         }
         // These are only shown if there is something in them.
         assert!(
-            ids.len() > 3 || matches!(info.name, "privacy" | "programs"),
+            ids.len() > 2 || matches!(info.name, "privacy" | "programs"),
             "{} is empty",
             info.name
         );
@@ -426,7 +447,7 @@ fn hardware_pages() {
     assert!(!out.contains("70 %"), "{out}");
     send("!change 1 level-sound3 value=0.9");
     let out = send("+audio-device h:sound3 name=Loud direction=output volume=0.9 chosen muted");
-    assert!(out.contains("content=Muted"), "{out}");
+    assert!(out.contains("note=Muted"), "{out}");
     assert!(send("!change 2 radio-wifi checked=false").contains(".set h:wifi on=false"));
 }
 
@@ -457,7 +478,7 @@ fn privacy() {
     has(&out, "+switch choice-app-other-calendars checked=false");
     // It may ask, which is all that it can do.
     has(&out, "+switch choice-app-notes-passwords checked=true");
-    has(&out, "content=Notes");
+    has(&out, "label=Notes");
     has(&out, " days ago");
     has(&out, "+button ask-choice-app-other-calendars");
     let out = t.send("!change 0 choice-app-notes-calendars checked=false");
@@ -469,8 +490,8 @@ fn privacy() {
     let out = t.send("!press 0 ask-choice-app-other-calendars");
     has(&out, "app=app-other permission=calendars answer=ask");
     let out = t.send("!change 1 privacy-by value=app");
-    has(&out, "+view of-app-notes");
-    has(&out, "+view of-app-other");
+    has(&out, "+form-group of-app-notes");
+    has(&out, "+form-group of-app-other");
 }
 
 #[test]
@@ -540,6 +561,6 @@ fn settings_of_apps() {
     let out = t.send("!press 0 program-set-maps seat=c:s");
     has(&out, "apps:maps action=settings seat=c:s");
     let out = t.send("!press 1 allowed-notes");
-    has(&out, "+view of-app-notes");
+    has(&out, "+form-group of-app-notes");
     has(&out, ".reveal of-app-notes");
 }

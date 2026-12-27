@@ -70,10 +70,11 @@ pub fn question(of: &Question, page: &mut Page) {
     ];
     page.put_with("view", &root(number), &props, |page| {
         let class = format!(
-            "w-[{CARD}px] max-w-full max-h-full flex flex-col items-center gap-3 p-5 \
-             rounded-window bg-raised border border-line shadow-2xl overflow-y-scroll"
+            "w-[{CARD}px] max-w-full min-w-0 max-h-full min-h-0 rounded-window bg-raised \
+             border border-line shadow-2xl"
         );
-        page.view(&format!("card-{number}"), &class, |page| {
+        let inside = "flex-col items-center gap-3 p-5";
+        page.scroll(&format!("card-{number}"), &class, inside, |page| {
             picture(of, page);
             let title = format!("“{}” would like to {}.", cut(&of.name, 60), of.question);
             page.text(&format!("title-{number}"), &title, TITLE);

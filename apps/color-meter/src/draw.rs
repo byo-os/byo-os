@@ -68,7 +68,7 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "w-full h-full flex-col bg-surface rounded-b-concentric overflow-clip",
+            "w-full h-full flex-col skin-window-content rounded-b-concentric overflow-clip",
         ),
         val("events", "keydown,pointerdown"),
         flag("focusable"),

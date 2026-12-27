@@ -964,8 +964,14 @@ impl View {
         page.view(&id("places"), class, |page| {
             for (i, place) in self.places.iter().enumerate() {
                 let is_here = place.path == self.path;
-                let back = if is_here { "bg-control" } else { "" };
-                let class = format!("flex-row items-center gap-2 px-2 h-7 rounded-md {back}");
+                let back = if is_here {
+                    "skin-side-item-selected"
+                } else {
+                    ""
+                };
+                let class = format!(
+                    "flex-row items-center gap-2 px-2 h-7 skin-side-item rounded-md {back}"
+                );
                 page.press(&id(&format!("place{i}")), &class, |page| {
                     let names: Vec<_> = place.icons.iter().map(|n| format!("mime:{n}")).collect();
                     page.named(&id(&format!("place{i}-icon")), &names.join(" "), SMALL, "");

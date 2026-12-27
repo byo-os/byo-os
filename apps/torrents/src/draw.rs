@@ -94,7 +94,8 @@ pub fn window(page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "400"),
     ];
-    let class = "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip";
+    let class =
+        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown,resize,dragover,dragleave,drop"),
@@ -545,9 +546,8 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
     if !details.comment.trim().is_empty() {
         facts.push(("comment", "Comment", limit(&details.comment)));
     }
-    Part::new("view", "general", |id, page| {
-        let class = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
-        page.view(id, class, |page| {
+    Part::new("scroll-view", "general-scroll", |_, page| {
+        page.scroll("general", "w-full flex-1 min-h-0", "flex-col gap-3", |page| {
             let class = "w-full shrink-0 flex-col rounded-card bg-raised border border-line-faint px-4 py-1";
             page.view("facts", class, |page| {
                 for (name, label, value) in &facts {
@@ -602,9 +602,8 @@ fn peers(details: &Details) -> Part {
 }
 
 fn trackers(details: &Details) -> Part {
-    Part::new("view", "trackers", |id, page| {
-        let class = "w-full flex-1 min-h-0 flex-col gap-2 overflow-y-scroll";
-        page.view(id, class, |page| {
+    Part::new("scroll-view", "trackers-scroll", |_, page| {
+        page.scroll("trackers", "w-full flex-1 min-h-0", "flex-col gap-2", |page| {
             if details.trackers.is_empty() {
                 let note = "It has none. People are found through others instead.";
                 page.text("trackers-none", note, "text-sm text-fg-muted w-full");
@@ -727,7 +726,8 @@ pub fn sheet(page: &mut Page) {
         val("width", "540"),
         val("height", "520"),
     ];
-    let class = "w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip";
+    let class =
+        "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown"),

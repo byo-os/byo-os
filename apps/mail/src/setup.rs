@@ -656,12 +656,12 @@ fn draw(setup: &Setup, is_measured: bool) -> Vec<Part> {
         ],
         Stage::Remove => remove(setup),
     };
-    all.push(Part::new("view", "setup-form", |id, page| {
+    all.push(Part::new("scroll-view", "setup-form-scroll", |_, page| {
         let class = match is_measured {
-            true => "w-full shrink-0 flex-col gap-3",
-            false => "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll",
+            true => "w-full shrink-0",
+            false => "w-full flex-1 min-h-0",
         };
-        page.view(id, class, |page| {
+        page.scroll("setup-form", class, "flex-col gap-3", |page| {
             inside.into_iter().for_each(|part| part.draw(page))
         });
     }));
