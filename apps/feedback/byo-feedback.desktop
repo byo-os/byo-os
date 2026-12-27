@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Feedback Assistant
+GenericName=Problem Reports
+Comment=Report a problem or suggest an improvement
+Keywords=feedback;bug;crash;report;issue;problem;suggestion;
+Icon=org.byo.Feedback
+Exec=byo-feedback %u
+Categories=System;
+MimeType=x-scheme-handler/byo-feedback;
+StartupWMClass=org.byo.Feedback
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
