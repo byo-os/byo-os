@@ -155,6 +155,8 @@ pub struct Router {
     latest_expand: HashMap<QualifiedId, (ProcessId, u64)>,
     /// Incremented whenever claims change.
     claims_epoch: u64,
+    /// Types that a daemon has just claimed, whose objects aren't expanded yet
+    claimed: Vec<String>,
     /// Process name → ProcessId for lookup.
     name_to_id: HashMap<String, ProcessId>,
     /// Per (destination, event_type): next outbound seq.
@@ -209,6 +211,7 @@ impl Default for Router {
             pending_batches: Vec::new(),
             latest_expand: HashMap::new(),
             claims_epoch: 0,
+            claimed: Vec::new(),
             name_to_id: HashMap::new(),
             event_seqs: HashMap::new(),
             pending_acks: HashMap::new(),
@@ -484,6 +487,7 @@ impl Router {
                 resync |= self.handle_pragma(from, &client, pragma);
             }
         }
+        self.expand_claimed();
 
         let batch = PendingBatch {
             from: Some(from),
@@ -841,6 +845,7 @@ impl Router {
             {
                 self.resync(from);
             }
+            self.expand_claimed();
             return;
         }
         if self.has_choice(from, permission) == Some(true) {
@@ -2103,12 +2108,21 @@ impl Router {
             self.abandon_expansions(|e| e.daemon == previous && e.kind == target_type);
         }
         self.claims_epoch += 1;
+        self.claimed.push(target_type.to_owned());
+    }
 
-        // Expand the objects that are already there, outermost first.
+    /// Expand the objects that are already there, outermost first. A daemon that claims several types at once gets
+    /// to know which of them are in others that it renders.
+    fn expand_claimed(&mut self) {
+        let types = std::mem::take(&mut self.claimed);
+        if types.is_empty() {
+            return;
+        }
+        let is_one = |kind: &str| types.iter().any(|t| t == kind);
         let mut ids: Vec<(usize, QualifiedId)> = self
             .state
             .iter()
-            .filter(|(_, o)| o.kind.as_type() == Some(target_type))
+            .filter(|(_, o)| o.kind.as_type().is_some_and(is_one))
             .map(|(id, _)| (self.state.depth(id), id.clone()))
             .collect();
         ids.sort();

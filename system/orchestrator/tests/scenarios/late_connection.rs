@@ -190,3 +190,37 @@ async fn additional_observe_resync() {
     // No further messages.
     assert_no_message(&mut compositor_rx);
 }
+
+/// A daemon that claims several types at once hears which of the objects that are already there are in others
+/// that it renders, whatever the order of the types.
+#[tokio::test]
+async fn late_claim_of_several_types_knows_what_is_inside() {
+    let mut router = Router::new();
+    let (app, mut _app_rx) = mock_process(1, "app");
+    let (controls, mut controls_rx) = mock_process(2, "controls");
+    router.add_process(app);
+    router.add_process(controls);
+
+    send_byo(
+        &mut router,
+        pid(1),
+        "+toolbar bar { +button save label=Save }",
+    )
+    .await;
+    send_byo(&mut router, pid(2), "#claim button #claim toolbar").await;
+
+    let mut all = String::new();
+    while let Ok(message) =
+        tokio::time::timeout(std::time::Duration::from_millis(50), controls_rx.recv()).await
+    {
+        let Some(message) = message else { break };
+        all += &format!("{message:?}");
+    }
+    let (bar, save) = (all.find("app:bar"), all.find("app:save"));
+    assert!(bar.is_some() && bar < save, "{all}");
+    assert_eq!(
+        all.matches("\"in\"").count() + all.matches("in=app:bar").count(),
+        1,
+        "{all}"
+    );
+}
