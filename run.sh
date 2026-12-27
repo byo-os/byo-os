@@ -1,5 +1,5 @@
 #!/bin/sh
-# Start the desktop that ./update.sh has built.
+# Start the desktop that ./build.sh has built.
 #
 #   ./run.sh             the way it was built last
 #   ./run.sh --release   or --debug, if there are both
@@ -14,11 +14,11 @@ case ${1:-} in
 esac
 bin=$PWD/target/$profile
 if [ ! -f "$bin/byo-built" ]; then
-  echo "It isn't built completely. Please run ./update.sh first$([ "$profile" = debug ] || echo " with --$profile")." >&2
+  echo "It isn't built completely. Please run ./build.sh first$([ "$profile" = debug ] || echo " with --$profile")." >&2
   exit 1
 fi
 if [ "$(cat "$bin/byo-built")" != "$(git rev-parse HEAD)" ]; then
-  echo "The code is another one than what was built. ./update.sh --here builds it." >&2
+  echo "The code is another one than what was built. ./build.sh builds it." >&2
 fi
 
 PATH=$bin:$PATH

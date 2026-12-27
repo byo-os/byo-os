@@ -38,19 +38,20 @@ examples/ime          input methods and an on-screen keyboard
 ## Running
 
 ```sh
-./update.sh    # get the newest code, fonts and icons, and build everything
+./update.sh    # get the newest code, fonts and icons
+./build.sh     # build everything
 ./run.sh       # start the desktop
 ```
 
-`./update.sh --here` builds what is there without getting newer code, and `--release` makes faster programs. Always build
-everything: programs of different versions don't fit together, and windows look broken then.
+`./build.sh --release` makes faster programs, which take longer to build. Always build everything: programs of different
+versions don't fit together, and windows look broken then.
 
 On Linux, it says which `WAYLAND_DISPLAY` and `DISPLAY` existing apps have to be started with.
 See [`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).
 
 ### On a Mac
 
-It runs in a window. Install Xcode's command line tools (`xcode-select --install`) and rustup, and use the two scripts above.
+It runs in a window. Install Xcode's command line tools (`xcode-select --install`) and rustup, and use the three scripts above.
 
 Videos and music need mpv: `brew install mpv`. The browser needs the engine of Ladybird, which `services/webview/engine/fetch.sh`
 downloads (84 MB, about 250 MB on the disk, for macOS 14.4 or newer on Apple silicon).
