@@ -135,9 +135,11 @@ pub fn all(screen: &Screen) -> Vec<Part> {
             id,
             "flex-col items-center gap-0 mt-[9vh] shrink-0",
             |page| {
-                let day = now.strftime("%A, %-d %B").to_string();
+                let day = now
+                    .strftime(&byo_kit::formats::shown("%A, %-d %B"))
+                    .to_string();
                 page.text("day", &day, &format!("text-xl font-medium {ink}"));
-                let time = now.strftime("%H:%M").to_string();
+                let time = now.strftime(&byo_kit::formats::shown("%H:%M")).to_string();
                 page.text(
                     "time",
                     &time,

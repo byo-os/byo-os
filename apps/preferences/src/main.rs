@@ -1,6 +1,8 @@
 //! A window for the settings that `byo-settings` keeps.
 
 mod about;
+mod colors;
+mod components;
 mod defaults;
 mod desktop;
 mod dictionaries;
@@ -9,6 +11,7 @@ mod dock;
 mod hardware;
 mod keys;
 mod looks;
+mod networks;
 mod others;
 mod pages;
 mod parts;
@@ -17,15 +20,20 @@ mod privacy;
 mod programs;
 mod screens;
 mod settings;
+mod sheet;
 mod side;
+mod speech;
 mod spelling;
+mod system;
 #[cfg(test)]
 mod tests;
 mod themes;
 mod tray;
 mod typing;
+mod wallpapers;
 mod windows;
 mod writing;
+mod zones;
 
 use std::io;
 use std::sync::mpsc;
@@ -36,6 +44,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
 
+use components::Components;
 use defaults::Defaults;
 use dictionaries::Said;
 use hardware::Hardware;
@@ -44,9 +53,11 @@ use privacy::Privacy;
 use programs::Programs;
 use screens::Displays;
 use settings::Settings;
+use speech::Speech;
 use spelling::Spelling;
 use themes::Themes;
 use typing::Typing;
+use wallpapers::Wallpapers;
 use writing::Writing;
 
 const APP: &str = "org.byo.Preferences";
@@ -106,14 +117,19 @@ struct App {
     /// Those for icons
     icon_themes: Vec<(String, String)>,
     themes: Themes,
+    /// The sheet with the colors of a theme
+    colors: colors::Sheet,
     hardware: Hardware,
     typing: Typing,
     writing: Writing,
+    speech: Speech,
     spelling: Spelling,
     defaults: Defaults,
     privacy: Privacy,
     programs: Programs,
+    components: Components,
     lists: tray::Lists,
+    wallpapers: Wallpapers,
     /// The one of [`PAGES`] that someone wants, and whether that is all there is space for.
     /// It can be one that isn't there yet, as nobody has said what the computer has.
     page: &'static str,
@@ -144,8 +160,12 @@ impl App {
             em.observe_many(&privacy::OBSERVED)?;
             em.observe_many(&tray::OBSERVED)?;
             em.observe(programs::OBSERVED)?;
+            em.observe(components::OBSERVED)?;
+            em.observe_many(&wallpapers::OBSERVED)?;
+            em.observe_many(&speech::OBSERVED)?;
             em.observe(themes::OBSERVED)?;
             em.observe(display::OBSERVED)?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.observe(screens::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
@@ -166,14 +186,18 @@ impl App {
             is_open: false,
             icon_themes: looks::icon_themes(),
             themes: Themes::default(),
+            colors: colors::Sheet::default(),
             hardware: Hardware::default(),
             typing,
             writing,
+            speech: Speech::default(),
             spelling: Spelling::new(dictionaries()),
             defaults: Defaults::default(),
             privacy: Privacy::default(),
             programs: Programs::default(),
+            components: Components::default(),
             lists: tray::Lists::default(),
+            wallpapers: Wallpapers::default(),
             page: PAGES[0].name,
             is_in_page: false,
             entered: "",
@@ -252,6 +276,8 @@ impl App {
             privacy::NAME => self.privacy.is_there(),
             programs::NAME => self.programs.is_there(&self.privacy),
             writing::NAME => self.writing.is_there(),
+            speech::NAME => self.speech.is_there(),
+            components::NAME => self.components.is_there(),
             page => self.hardware.has(page),
         }
     }
@@ -274,6 +300,12 @@ impl App {
             }
             if shown.name == writing::NAME {
                 self.writing.enter(&self.out);
+            }
+            if shown.name == speech::NAME {
+                self.speech.enter(&self.out);
+            }
+            if shown.name == components::NAME {
+                self.components.enter(&self.out);
             }
         }
         let (side, chosen) = match self.query.trim() {
@@ -314,6 +346,7 @@ impl App {
         if is_new {
             page.message("scroll-to", "content-scroll", &[val("y", "0")]);
         }
+        self.hardware.update_sheet(&mut page);
         if let Some((field, seat)) = self.hardware.focus.take() {
             page.focus(&field, &seat);
         }
@@ -321,8 +354,9 @@ impl App {
     }
 
     fn draw_page(&self, name: &str, page: &mut Page) {
-        let is_from_others = matches!(name, "network" | "bluetooth" | "sound" | "power" | "apps")
-            || matches!(name, privacy::NAME | programs::NAME);
+        let is_from_others = matches!(name, "wifi" | "printers" | "users" | "storage")
+            || matches!(name, "network" | "bluetooth" | "sound" | "power" | "apps")
+            || matches!(name, privacy::NAME | programs::NAME | components::NAME);
         if self.look.id.is_none() && !is_from_others && name != "about" {
             let text = "Settings aren’t available because byo-settings isn’t running";
             return page.text("nobody", text, "text-sm text-fg-muted");
@@ -336,7 +370,7 @@ impl App {
                 page,
             ),
             "pointer" => pointer::draw(&self.look.props, page),
-            "desktop" => desktop::draw(&self.settings, page),
+            "desktop" => desktop::draw(&self.settings, &self.wallpapers, page),
             "display" => display::draw(&self.display.props, &self.screens, &self.settings, page),
             "dock" => {
                 dock::draw(&self.look.props, &self.settings, page);
@@ -357,7 +391,15 @@ impl App {
             "capture" => others::draw_capture(&self.settings, page),
             "lock" => others::draw_lock(&self.settings, page),
             writing::NAME => self.writing.draw(page),
+            speech::NAME => self.speech.draw(&self.settings, page),
+            components::NAME => self.components.draw(page),
             "about" => about::draw(&self.facts, page),
+            "clock" => self.hardware.draw_clock(&self.settings, page),
+            "region" => self.hardware.draw_region(&self.settings, page),
+            "accessibility" => {
+                let has_speech = self.has(speech::NAME);
+                system::draw_accessibility(&self.look.props, &self.keys.props, has_speech, page);
+            }
             name => self.hardware.draw(name, page),
         }
     }
@@ -491,6 +533,12 @@ impl App {
             self.settings.set("text-spelling", &new, out);
             return true;
         }
+        if let Some(url) = self.wallpapers.event(kind, id, out) {
+            if let Some(url) = url {
+                self.defaults.open(&url, out);
+            }
+            return true;
+        }
         if display::event(kind, id, props, &self.display.props, out) {
             return true;
         }
@@ -502,6 +550,8 @@ impl App {
         self.hardware.event(kind, id, props, out)
             || self.typing.event(kind, id, props, out)
             || self.writing.event(kind, id, props, out)
+            || self.speech.event(kind, id, props, out)
+            || self.components.event(kind, id, out)
             || self.defaults.event(kind, id, props, out)
             || self.privacy.event(kind, id, props, out)
             || self.screens.event(kind, id, props, &mut self.settings, out)
@@ -543,6 +593,22 @@ impl App {
             self.is_dragged = kind == "pointerdown";
             if has_changed {
                 self.draw();
+            }
+            return true;
+        }
+        let theme = self.themes.of(&self.look.props);
+        if let Some(answered) = self.colors.event(kind, id, props, theme) {
+            if let Some(page) = answered.page {
+                page.send(&self.out);
+            }
+            if let Some(look) = self
+                .look
+                .id
+                .as_ref()
+                .filter(|_| !answered.changes.is_empty())
+            {
+                self.out
+                    .batch(|em| em.message("set", look, &answered.changes));
             }
             return true;
         }
@@ -626,9 +692,14 @@ impl App {
                     self.go(name);
                 }
             }
+            ("press", "launch-mixer") => self.launch("mixer", seat),
+            ("press", "launch-disk-usage") => self.launch("disk-usage", seat),
+            ("press", "launch-disk-utility") => self.launch("disk-utility", seat),
+            ("press", id) if id.starts_with("page-") => self.go(&id["page-".len()..]),
             ("press", "launch-device") => self.launch("device-info", seat),
             ("press", "launch-licenses") => self.launch("licenses", seat),
             ("press", "launch-config") => self.launch("config-editor", seat),
+            ("press", "speech-more") => self.go(components::NAME),
             ("press", "launch-clipboard") => {
                 let mut props = vec![val("action", "settings")];
                 props.extend(seat.map(|s| val("seat", s)));
@@ -676,6 +747,8 @@ impl App {
     /// Returns whether to go on.
     fn close(&mut self) -> bool {
         self.is_open = false;
+        self.colors.forget();
+        self.hardware.leave(&self.out);
         self.out.batch(|em| {
             em.destroy("app-window", "settings")?;
             em.destroy("menu", "main-menu")
@@ -686,6 +759,7 @@ impl App {
     /// Returns whether to go on.
     fn update(&mut self, commands: Vec<Command>) -> bool {
         let mut has_changed = self.programs.update(&commands);
+        has_changed |= byo_kit::formats::is_new(&commands);
         for command in commands {
             if self.screens.update(&command) {
                 has_changed = true;
@@ -753,9 +827,21 @@ impl App {
                     has_changed = true;
                 }
                 Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
+                    if wallpapers::OBSERVED.contains(&kind.as_ref()) =>
+                {
+                    self.wallpapers.update(command);
+                    has_changed = true;
+                }
+                Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
                     if kind == "input-methods" =>
                 {
                     self.typing.update(command);
+                    has_changed = true;
+                }
+                Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
+                    if speech::OBSERVED.contains(&kind.as_ref()) =>
+                {
+                    self.speech.update(command);
                     has_changed = true;
                 }
                 Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
@@ -764,17 +850,32 @@ impl App {
                     self.writing.update(command);
                     has_changed = true;
                 }
+                Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
+                    if kind == components::OBSERVED =>
+                {
+                    let is_shown = self.is_open && self.entered == components::NAME;
+                    self.components.update(command, is_shown, &self.out);
+                    has_changed = true;
+                }
                 Command::Response {
                     kind, seq, props, ..
                 } => {
                     match kind.as_str() {
+                        // It comes many times a second, and changes only one thing.
+                        "level" => {
+                            self.hardware.hear_level(&props, &self.out);
+                            continue;
+                        }
                         kind @ ("providers" | "models" | "allow") => {
                             self.writing.answer(kind, seq, &props, &self.out);
                         }
                         // They have numbers of their own.
                         kind @ ("apps" | "set-default") => self.defaults.answer(kind, seq, &props),
                         "decide" => self.privacy.answer(seq, &props),
-                        _ => self.hardware.answer(seq, &props),
+                        // What was opened, and other wallpapers, are seen without this.
+                        "open" | "next" => {}
+                        "components" => self.components.answer(seq, &props),
+                        _ => self.hardware.answer(seq, &props, &self.out),
                     }
                     has_changed = true;
                 }

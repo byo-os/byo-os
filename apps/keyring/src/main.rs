@@ -320,6 +320,7 @@ impl Keyring {
     fn new(out: SharedOut, client: String) -> Self {
         out.batch(|em| {
             em.observe_many(&["vaults", "vault", "opener"])?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Passwords", &settings::CARDS);

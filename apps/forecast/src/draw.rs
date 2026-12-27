@@ -443,7 +443,12 @@ fn one_hour(i: usize, hour: &Hour, weather: &Weather, page: &mut Page) {
                 hour.time.strftime("%a").to_string(),
                 "font-semibold text-fg",
             ),
-            _ => (hour.time.strftime("%H:%M").to_string(), "text-fg-muted"),
+            _ => (
+                hour.time
+                    .strftime(&byo_kit::formats::shown("%H:%M"))
+                    .to_string(),
+                "text-fg-muted",
+            ),
         };
         page.text(&format!("hour-{i}-time"), &time, &format!("text-xs {look}"));
         let props = [

@@ -10,6 +10,7 @@ use zbus::names::InterfaceName;
 use zbus::{Connection, MatchRule, Message, MessageStream, OwnedObjectPath, OwnedVariant, Variant};
 
 use crate::Input;
+use crate::network;
 
 pub type Map = HashMap<String, OwnedVariant>;
 type Interfaces = HashMap<String, Map>;
@@ -34,6 +35,8 @@ pub struct Source {
     pub manager: Option<&'static str>,
     /// Or the only objects and interfaces that matter
     pub objects: &'static [(&'static str, &'static str)],
+    /// It ends when nobody wants anything, and is started again by the bus. What it has said still counts then.
+    pub is_lazy: bool,
 }
 
 impl Service {
@@ -159,6 +162,7 @@ pub async fn follow(
             Some(Ok(owner)) = owners.next() => {
                 let (_, _, new): (String, String, String) = owner.body().deserialize()?;
                 match new.is_empty() {
+                    true if source.is_lazy => true,
                     true => tell(Change::All(BTreeMap::new())),
                     false => tell(Change::All(load(&connection, source).await)),
                 }
@@ -183,6 +187,10 @@ fn read(signal: &Message) -> Option<Change> {
         ("org.freedesktop.DBus.Properties", "PropertiesChanged") => {
             let (interface, new, _): (String, Map, Vec<String>) = body.deserialize().ok()?;
             Some(Change::Props(path, interface, new))
+        }
+        // It says that there is something new, but not what.
+        (network::SAVED, "Updated") => {
+            Some(Change::Props(path, network::SAVED.to_owned(), Map::new()))
         }
         ("org.freedesktop.DBus.ObjectManager", "InterfacesAdded") => {
             let (path, new): (OwnedObjectPath, Interfaces) = body.deserialize().ok()?;

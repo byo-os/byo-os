@@ -135,6 +135,7 @@ impl App {
     fn new(out: SharedOut, client: String, now: DateTime) -> Self {
         out.batch(|em| {
             em.observe_many(&["weather", "weather-place", "opener"])?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Weather", &settings::CARDS);
@@ -267,7 +268,10 @@ impl App {
     fn next_try(&self, weather: &Weather) -> String {
         match weather.next {
             Some(next) if next > self.now => {
-                format!("Next update at {}.", next.strftime("%H:%M"))
+                format!(
+                    "Next update at {}.",
+                    next.strftime(&byo_kit::formats::shown("%H:%M"))
+                )
             }
             _ => String::new(),
         }
@@ -964,6 +968,9 @@ impl App {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        if byo_kit::formats::is_new(&commands) {
+            self.draw();
+        }
         let is_ours = |c: &Command| match c {
             Command::Upsert { kind, .. }
             | Command::Patch { kind, .. }

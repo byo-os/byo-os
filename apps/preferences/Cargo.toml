@@ -8,4 +8,5 @@ license.workspace = true
 byo.workspace = true
 byo-about = { path = "../about" }
 byo-kit.workspace = true
+jiff = "0.2"
 tracing-subscriber.workspace = true

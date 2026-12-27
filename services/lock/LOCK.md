@@ -17,6 +17,7 @@ It locks the screen
 .lock lock:screen
 ```
 
+The wallpaper is that of the desktop, also if it is [from the web](../wallpapers/WALLPAPERS.md).
 After a minute, it only shows black. Media keys still work.
 
 What opens it again is PAM, with the rules in `/etc/pam.d/byo-lock`, or else those for `login`. They can ask for a password, a

@@ -10,17 +10,21 @@ pub fn day(date: Date, today: Date) -> String {
         1 => "Tomorrow".to_owned(),
         // There can be the same day of the next week.
         ..=6 => date.strftime("%A").to_string(),
-        _ => date.strftime("%a, %-d %b").to_string(),
+        _ => date
+            .strftime(&byo_kit::formats::shown("%a, %-d %b"))
+            .to_string(),
     }
 }
 
 /// When that was
 pub fn since(then: DateTime, now: DateTime) -> String {
-    let time = then.strftime("%H:%M");
+    let time = then.strftime(&byo_kit::formats::shown("%H:%M")).to_string();
     match days_between(then.date(), now.date()) {
-        ..=0 => time.to_string(),
+        ..=0 => time,
         1 => format!("yesterday at {time}"),
-        _ => then.strftime("%-d %B at %H:%M").to_string(),
+        _ => then
+            .strftime(&byo_kit::formats::shown("%-d %B at %H:%M"))
+            .to_string(),
     }
 }
 
@@ -68,7 +72,7 @@ pub fn rain(now: &Now, unit: &str) -> String {
 pub fn sun(day: &Day) -> Vec<(&'static str, &'static str, String)> {
     const RISE: &str = "sf:sunrise fd:weather-clear";
     const SET: &str = "sf:sunset fd:weather-clear-night";
-    let time = |time: DateTime| time.strftime("%H:%M").to_string();
+    let time = |time: DateTime| time.strftime(&byo_kit::formats::shown("%H:%M")).to_string();
     match day.sun {
         Sun::Times(rise, set) => vec![("Sunrise", RISE, time(rise)), ("Sunset", SET, time(set))],
         Sun::Up => vec![("Sun", RISE, "Up all day".to_owned())],

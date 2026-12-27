@@ -18,7 +18,7 @@ const SIDES: [(&str, &str, &str, &str); 4] = [
         "w-9 h-[5px]",
     ),
     ("right", "Right", "items-center justify-end", "w-[5px] h-6"),
-    // Only for the taskbar
+    // Not for the dock
     (
         "top",
         "Top",
@@ -27,25 +27,33 @@ const SIDES: [(&str, &str, &str, &str); 4] = [
     ),
 ];
 
+/// The choice that leaves it to the theme, where the setting is empty
+const THEME: &str = "theme";
+
 /// `look` has the props of the `appearance`, as the theme decides if nobody has chosen.
 pub fn draw(look: &[Prop], settings: &Settings, page: &mut Page) {
     let style = settings.get("dock-style");
-    let is_taskbar = match style {
-        "auto" => get(look, "dock-look") == Some("taskbar"),
-        style => style == "taskbar",
+    let shown = match style {
+        "auto" => get(look, "dock-look").unwrap_or_default(),
+        style => style,
+    };
+    let (is_taskbar, has_icons) = (shown == "taskbar", shown == "icons");
+    let position = match settings.get("dock-position") {
+        "auto" => get(look, "dock-side").unwrap_or("bottom"),
+        position => position,
     };
     card("dock", "Dock", page, |page| {
         row("dock-style-r", "Style", "", page, |page| {
-            let options = "auto=Based on theme\ndock=Dock\ntaskbar=Taskbar";
+            let options = "auto=Based on theme\ndock=Dock\ntaskbar=Taskbar\nicons=Icons on desktop";
             select("opt-dock-style", options, style, page);
         });
         wide_row("dock-position-r", "Position", "", page, |page| {
             page.view("dock-sides", "flex flex-row flex-wrap gap-3 pt-1", |page| {
                 let sides = SIDES
                     .iter()
-                    .filter(|(side, ..)| is_taskbar || *side != "top");
+                    .filter(|(side, ..)| is_taskbar || has_icons || *side != "top");
                 for (side, label, place, size) in sides.copied() {
-                    let is_chosen = settings.get("dock-position") == side;
+                    let is_chosen = position == side;
                     let id = format!("pick-dock-position-{side}");
                     let class = format!("{place} p-[3px]");
                     picture(&id, label, &class, is_chosen, page, |page| {
@@ -57,6 +65,10 @@ pub fn draw(look: &[Prop], settings: &Settings, page: &mut Page) {
                 }
             });
         });
+        // They are always there, and never in front of anything.
+        if has_icons {
+            return;
+        }
         let (hides, note) = match is_taskbar {
             true => (
                 "Automatically hide the taskbar",
@@ -90,6 +102,20 @@ pub fn draw(look: &[Prop], settings: &Settings, page: &mut Page) {
         });
     });
     card("bar", "Menu bar", page, |page| {
+        row("bar-menus-r", "App menus", "", page, |page| {
+            let options =
+                "theme=Based on theme\nglobal=Top of screen\nwindow=In windows\nvertical=Floating";
+            let place = match settings.get("appearance-menu-bar") {
+                "" => THEME,
+                place => place,
+            };
+            select("bar-menus", options, place, page);
+        });
+        let label = "Show app menus as a button";
+        row("bar-menus-style-r", label, "", page, |page| {
+            let is_on = get(look, "menu-bar-style") == Some("button");
+            switch("bar-menus-style", is_on, page);
+        });
         let hide = settings.get("panel-hide");
         let note = match hide {
             "never" => "",
@@ -131,7 +157,8 @@ fn draw_taskbar(settings: &Settings, page: &mut Page) {
     });
 }
 
-/// The switch for the logo, as the setting is a word. Returns whether it was that.
+/// What the settings that aren't the same words as here are set to: the switches, and what is up to the theme.
+/// Returns whether it was one of them.
 pub fn event(
     kind: &str,
     id: &str,
@@ -139,10 +166,21 @@ pub fn event(
     settings: &mut Settings,
     out: &SharedOut,
 ) -> bool {
-    if (kind, id) != ("change", "bar-logo") {
+    if kind != "change" {
         return false;
     }
     let is_on = get(props, "checked") == Some("true");
-    settings.set("panel-logo", if is_on { "color" } else { "" }, out);
+    match id {
+        "bar-logo" => settings.set("panel-logo", if is_on { "color" } else { "" }, out),
+        "bar-menus" => {
+            let place = get(props, "value").filter(|place| *place != THEME);
+            settings.set("appearance-menu-bar", place.unwrap_or_default(), out);
+        }
+        "bar-menus-style" => {
+            let style = if is_on { "button" } else { "titles" };
+            settings.set("appearance-menu-bar-style", style, out);
+        }
+        _ => return false,
+    }
     true
 }

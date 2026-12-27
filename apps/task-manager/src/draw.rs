@@ -501,7 +501,8 @@ fn describe_moment(seconds: u64) -> String {
     let time = time.and_then(|s| jiff::Timestamp::from_second(s).ok());
     time.map_or(String::new(), |time| {
         let time = time.to_zoned(jiff::tz::TimeZone::system());
-        time.strftime("%-d %B %Y at %H:%M").to_string()
+        time.strftime(&byo_kit::formats::shown("%-d %B %Y at %H:%M"))
+            .to_string()
     })
 }
 

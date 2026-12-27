@@ -294,6 +294,7 @@ impl Mail {
         out.batch(|em| {
             em.observe_many(&["mail", "mail-account", "mail-folder", "contacts", "opener"])?;
             em.observe_many(&["writing-tools"])?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Mail", &settings::CARDS);
@@ -1933,6 +1934,9 @@ impl Mail {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        if byo_kit::formats::is_new(&commands) {
+            self.draw();
+        }
         let is_ours = |c: &Command| match c {
             Command::Upsert { kind, .. }
             | Command::Patch { kind, .. }

@@ -6,6 +6,7 @@ use std::time::Duration;
 
 use byo::Prop;
 use byo_kit::out::{SharedOut, clean, flag, val};
+use byo_kit::props::get;
 use tokio::sync::oneshot;
 use zbus::{Connection, OwnedObjectPath, Variant, interface};
 
@@ -52,6 +53,12 @@ pub fn devices(service: &Service) -> Vec<(String, Vec<Prop>)> {
             props.push(val("looks", clean(icon, 60)));
         }
         props.extend(is_paired.then(|| flag("paired")));
+        // It may connect by itself.
+        props.extend((is_paired && is(device, "Trusted")).then(|| flag("auto")));
+        let address = txt(device, "Address");
+        if is_paired && !address.is_empty() {
+            props.push(val("address", clean(address, 30)));
+        }
         let battery = service
             .get(path, BATTERY, "Percentage")
             .and_then(bus::number);
@@ -104,6 +111,18 @@ pub async fn connect(connection: Connection, path: String, is_paired: bool) -> R
     call(&connection, &path, DEVICE, "Connect")
         .await
         .map_err(failed)
+}
+
+/// What people change about a device that is paired. An empty name is that which it has by itself.
+pub async fn change(connection: Connection, path: String, props: Vec<Prop>) -> zbus::Result<()> {
+    if let Some(name) = get(&props, "name") {
+        let name = clean(&name.replace('\n', " "), 100).trim().to_owned();
+        bus::set(&connection, NAME, &path, DEVICE, "Alias", name).await?;
+    }
+    if let Some(auto) = get(&props, "auto") {
+        bus::set(&connection, NAME, &path, DEVICE, "Trusted", auto == "true").await?;
+    }
+    Ok(())
 }
 
 pub async fn disconnect(connection: Connection, path: String) -> zbus::Result<()> {

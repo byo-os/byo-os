@@ -187,6 +187,9 @@ pub fn draw(
         if !themes.is_empty() {
             themes.draw(look, page);
         }
+        if let Some(theme) = theme {
+            crate::colors::draw(theme, page);
+        }
         let note = only.map_or(String::new(), |only| {
             format!("{name} only has a {only} appearance")
         });
@@ -242,6 +245,12 @@ pub fn draw(
         }
         made(theme, settings, page);
     });
+    reading(look, page);
+}
+
+/// What makes everything easier to see, also on the page for that
+pub fn reading(look: &[Prop], page: &mut Page) {
+    let get = |name| get(look, name).unwrap_or_default();
     card("reading", "Accessibility", page, |page| {
         let scale = get("text-scale").parse().unwrap_or(1.0);
         row("scale", "Text size", &percent(scale), page, |page| {

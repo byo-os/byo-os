@@ -181,6 +181,7 @@ impl Reminders {
     fn new(out: SharedOut, client: String, now: DateTime) -> Self {
         out.batch(|em| {
             em.observe_many(&["calendars", "reminder-list"])?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])?;
             let sort = [
                 val("domain", settings::DOMAIN),
@@ -727,7 +728,7 @@ impl Reminders {
             false => format!(
                 "Due {}, {}",
                 words::long_day(due.date()),
-                due.strftime("%H:%M")
+                due.strftime(&byo_kit::formats::shown("%H:%M"))
             ),
         });
         let lines = [
@@ -1756,6 +1757,9 @@ impl Reminders {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        if byo_kit::formats::is_new(&commands) {
+            self.draw();
+        }
         let is_ours = |c: &Command| match c {
             Command::Upsert { kind, .. }
             | Command::Patch { kind, .. }

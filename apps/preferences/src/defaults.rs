@@ -186,6 +186,14 @@ impl Defaults {
         });
     }
 
+    /// Show a website.
+    pub fn open(&mut self, url: &str, out: &SharedOut) {
+        if let Some(opener) = &self.opener {
+            out.batch(|em| em.request("open", self.next, opener, &[val("url", url)]));
+            self.next += 1;
+        }
+    }
+
     /// `.apps` and `.set-default`
     pub fn answer(&mut self, kind: &str, seq: u64, props: &[Prop]) {
         let has_failed = get(props, "error").is_some();

@@ -30,7 +30,7 @@ use forecast::{Day, Forecast, Moment};
 use place::{At, Place, Places};
 use provider::Provider;
 use sun::Sun;
-use units::Units;
+use units::{Speed, Units};
 use web::{About, Answer, Curl, Question, Web};
 
 /// Who gets the requests
@@ -167,7 +167,7 @@ impl<W: Web> Weather<W> {
 
     fn start(&mut self, now: Timestamp) {
         self.out.batch(|em| {
-            em.observe_many(&["weather-viewer", "lock"])?;
+            em.observe_many(&["weather-viewer", "lock", byo_kit::formats::OBSERVED])?;
             for (key, value) in SETTINGS {
                 let props = [
                     val("domain", DOMAIN),
@@ -193,7 +193,20 @@ impl<W: Web> Weather<W> {
     }
 
     fn units(&self) -> Units {
-        let (temperature, wind) = (self.setting("temperature"), self.setting("wind"));
+        let (mut temperature, mut wind) = (self.setting("temperature"), self.setting("wind"));
+        // What people have chosen for everything
+        if let Some(region) = byo_kit::formats::heard() {
+            if temperature == "auto" {
+                temperature = if region.is_fahrenheit { "f" } else { "c" };
+            }
+            let is_metric = region.units == byo_kit::formats::Units::Metric;
+            let miles = Units::of("auto", "auto", &self.country).speed == Speed::Miles;
+            wind = match (wind, is_metric) {
+                ("auto", false) => "mph",
+                ("auto", true) if miles => "kmh",
+                (wind, _) => wind,
+            };
+        }
         Units::of(temperature, wind, &self.country)
     }
 
@@ -724,6 +737,13 @@ impl<W: Web> Weather<W> {
             }
             Command::Destroy { kind, id } if kind == "weather-viewer" => {
                 self.viewers.remove(&id.to_string());
+            }
+            // `byo_kit` has read it already.
+            Command::Upsert { kind, .. } | Command::Patch { kind, .. }
+                if kind == byo_kit::formats::OBSERVED =>
+            {
+                self.has_news = true;
+                self.tell(now);
             }
             Command::Upsert { kind, id, .. } if kind == "lock" => {
                 self.locks.insert(id.to_string());

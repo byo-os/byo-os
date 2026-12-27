@@ -4,7 +4,6 @@
 //! Everything that they say is only data here. See `AGENTS-APP.md`.
 
 mod draw;
-mod markdown;
 mod settings;
 mod stage;
 
@@ -346,6 +345,7 @@ impl App {
     fn new(out: SharedOut, client: String, sender: Sender<Input>, service: Service) -> Self {
         out.batch(|em| {
             em.observe_many(&["opener", "clipboard", news::TYPE])?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Agents", &settings::CARDS);

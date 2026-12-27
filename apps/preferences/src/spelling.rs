@@ -60,7 +60,7 @@ const LANGUAGES: [(&str, &str); 46] = [
 ];
 
 /// What people call a dictionary such as `en_US`
-fn name_of(code: &str) -> String {
+pub fn name_of(code: &str) -> String {
     let (language, rest) = code.split_once(['_', '-']).unwrap_or((code, ""));
     let found = LANGUAGES.iter().find(|(c, _)| *c == language);
     match (found, rest) {

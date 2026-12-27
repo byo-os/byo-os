@@ -3,12 +3,12 @@
 use std::collections::{BTreeMap, HashMap};
 use std::ops::Range;
 
+use byo_kit::markdown::{self, Block, Rich};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Part, cut};
 
 use crate::asks::{self, About, Ask, Entered, Field, Kind, Shape};
 use crate::diff::{self, Kind as Line};
-use crate::markdown::{self, Block, Rich};
 use crate::session::{Content, Item, Picture, Piece, Plan, Status, Step, Tool, path_of};
 use crate::words;
 use crate::{App, State, Terminal, paths};

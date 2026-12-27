@@ -65,8 +65,12 @@ pub fn day(day: Date, today: Date) -> String {
         0 => "Today".to_owned(),
         1 => "Tomorrow".to_owned(),
         2..=6 => day.strftime("%A").to_string(),
-        _ if day.year() == today.year() => day.strftime("%a, %-d %b").to_string(),
-        _ => day.strftime("%-d %b %Y").to_string(),
+        _ if day.year() == today.year() => day
+            .strftime(&byo_kit::formats::shown("%a, %-d %b"))
+            .to_string(),
+        _ => day
+            .strftime(&byo_kit::formats::shown("%-d %b %Y"))
+            .to_string(),
     }
 }
 
@@ -74,7 +78,10 @@ pub fn due((due, is_all_day): (DateTime, bool), today: Date) -> String {
     let day = day(due.date(), today);
     match is_all_day {
         true => day,
-        false => format!("{day} at {}", due.strftime("%H:%M")),
+        false => format!(
+            "{day} at {}",
+            due.strftime(&byo_kit::formats::shown("%H:%M"))
+        ),
     }
 }
 

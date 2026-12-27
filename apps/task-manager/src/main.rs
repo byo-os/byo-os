@@ -216,6 +216,7 @@ impl Manager {
     fn new(out: SharedOut, pictures: Pictures, threads: Threads) -> Self {
         out.batch(|em| {
             em.observe_many(&OBSERVED)?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             for name in OPTIONS {
                 let props = [val("domain", "task-manager"), val("key", name)];
                 em.upsert("setting", &format!("opt-{name}"), &props)?;
@@ -1150,6 +1151,9 @@ impl Manager {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>, now: Instant) -> bool {
+        if byo_kit::formats::is_new(&commands) {
+            self.draw();
+        }
         let is_object = |c: &&Command| {
             matches!(
                 c,
@@ -1185,7 +1189,9 @@ impl Manager {
                 self.tasks.learn(task, now);
             }
         }
-        let time = jiff::Zoned::now().strftime("%H:%M").to_string();
+        let time = jiff::Zoned::now()
+            .strftime(&byo_kit::formats::shown("%H:%M"))
+            .to_string();
         self.tasks.forget(&self.tree, &time);
     }
 

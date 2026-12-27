@@ -548,7 +548,9 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
     }
     let time = details.modified.parse::<jiff::civil::DateTime>();
     if let Ok(time) = time {
-        let text = time.strftime("Changed on %-d %B %Y at %H:%M").to_string();
+        let text = time
+            .strftime(&byo_kit::formats::shown("Changed on %-d %B %Y at %H:%M"))
+            .to_string();
         all.push(Part::new("text", "changed", |id, page| {
             page.text(id, &text, "text-xs text-fg-faint px-4");
         }));

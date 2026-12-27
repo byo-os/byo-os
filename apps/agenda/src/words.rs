@@ -87,8 +87,11 @@ pub fn show_date(date: Date) -> String {
 
 /// When something is, for others. The end of what takes whole days is the day after.
 pub fn span(start: DateTime, end: DateTime, is_all_day: bool) -> String {
-    let day = |date: Date| date.strftime("%A, %-d %B %Y").to_string();
-    let time = |at: DateTime| at.strftime("%H:%M").to_string();
+    let day = |date: Date| {
+        date.strftime(&byo_kit::formats::shown("%A, %-d %B %Y"))
+            .to_string()
+    };
+    let time = |at: DateTime| at.strftime(&byo_kit::formats::shown("%H:%M")).to_string();
     let last = match is_all_day {
         true => end.date().yesterday().unwrap_or(end.date()),
         false => end.date(),

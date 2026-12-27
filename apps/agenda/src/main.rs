@@ -143,6 +143,7 @@ impl Agenda {
     fn new(out: SharedOut, now: DateTime) -> Self {
         out.batch(|em| {
             em.observe_many(&["calendars", "calendar"])?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])?;
             // The calendar that was chosen last
             let last = [val("domain", "calendar"), val("key", "last-used")];
@@ -539,6 +540,9 @@ impl Agenda {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        if byo_kit::formats::is_new(&commands) {
+            self.draw();
+        }
         let is_ours = |c: &Command| match c {
             Command::Upsert { kind, .. }
             | Command::Patch { kind, .. }

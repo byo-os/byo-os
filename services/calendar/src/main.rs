@@ -258,10 +258,14 @@ fn describe(at: &Zoned, is_all_day: bool, more: &str, now: &Zoned) -> String {
         -1 => "Yesterday".to_owned(),
         0 => "Today".to_owned(),
         1 => "Tomorrow".to_owned(),
-        _ => at.strftime("%A, %-d %B").to_string(),
+        _ => at
+            .strftime(&byo_kit::formats::shown("%A, %-d %B"))
+            .to_string(),
     };
     if !is_all_day {
-        text += &at.strftime(" at %H:%M").to_string();
+        text += &at
+            .strftime(&byo_kit::formats::shown(" at %H:%M"))
+            .to_string();
     }
     if !more.is_empty() {
         text += &format!("\n{more}");
@@ -291,6 +295,7 @@ impl Calendars {
     fn start(&mut self) {
         self.out.batch(|em| {
             em.observe_many(&["opener"])?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("calendars", ALL, &[val("version", "0")])
         });
         self.tell();

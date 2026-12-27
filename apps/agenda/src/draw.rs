@@ -172,7 +172,10 @@ fn heading(agenda: &Agenda) -> String {
     let (from, to) = agenda.range();
     let last = plus(to, -1);
     match agenda.mode {
-        Mode::Day => agenda.day.strftime("%A, %-d %B %Y").to_string(),
+        Mode::Day => agenda
+            .day
+            .strftime(&byo_kit::formats::shown("%A, %-d %B %Y"))
+            .to_string(),
         Mode::Month => agenda.day.strftime("%B %Y").to_string(),
         Mode::Week if from.month() == last.month() => from.strftime("%B %Y").to_string(),
         Mode::Week => {
@@ -704,7 +707,10 @@ fn draw_event(
     } else {
         &event.title
     };
-    let time = event.start.strftime("%H:%M").to_string();
+    let time = event
+        .start
+        .strftime(&byo_kit::formats::shown("%H:%M"))
+        .to_string();
     page.put_with("view", id, &props, |page| {
         if is_line {
             if is_plain {
@@ -756,7 +762,10 @@ fn draw_event(
                     return;
                 }
                 let about = match event.place.as_str() {
-                    "" => format!("{time} – {}", event.end.strftime("%H:%M")),
+                    "" => format!(
+                        "{time} – {}",
+                        event.end.strftime(&byo_kit::formats::shown("%H:%M"))
+                    ),
                     place => format!("{time}  ·  {place}"),
                 };
                 page.text(
@@ -887,7 +896,7 @@ fn month(agenda: &Agenda) -> Vec<Part> {
                                 _ => "text-fg",
                             };
                             let text = match day.day() {
-                                1 => day.strftime("%-d %b").to_string(),
+                                1 => day.strftime(&byo_kit::formats::shown("%-d %b")).to_string(),
                                 n => n.to_string(),
                             };
                             page.text(&format!("{id}-{i}-n"), &text, &format!("text-sm {look}"));
@@ -1081,7 +1090,7 @@ fn results(agenda: &Agenda) -> Part {
                     });
                     let mut when = words::show_date(event.start.date());
                     if !event.is_all_day {
-                        when += &event.start.strftime("  %H:%M").to_string();
+                        when += &event.start.strftime(&byo_kit::formats::shown("  %H:%M")).to_string();
                     }
                     page.text(&format!("result-{i}-w"), &when, "text-xs text-fg-muted shrink-0");
                 });

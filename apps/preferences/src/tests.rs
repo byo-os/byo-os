@@ -50,7 +50,14 @@ const HARDWARE: &str = "+radio h:wifi kind=wifi name=Wi-Fi on
     +audio-device h:sound2 name=Micro direction=input volume=0.5 chosen
     +battery h:bat level=80 state=full
     +power-profile h:prof all='balanced performance' chosen=balanced
-    +backlight h:light level=0.5";
+    +backlight h:light level=0.5
+    +audio-system h:audio name=PipeWire streams links levels
+    +network-system h:networks name=NetworkManager join configure import
+    +system-clock h:clock zone=UTC can-sync changeable
+    +system-language h:language language=de_DE.UTF-8 available='de_DE.UTF-8\\nen_US.UTF-8' changeable
+    +print-system h:printers name=CUPS
+    +user-account h:user-1000 name='Ana Silva' login=ana own changeable
+    +storage h:storage-0 name=System path=/ size=100000000000 free=25000000000 system";
 
 const APPS: &str = "+opener a:opener
     +application a:web name=Web types='text/html x-scheme-handler/https x-scheme-handler/http'
@@ -120,6 +127,71 @@ fn accents_of_a_theme() {
     let out = t.send("@appearance s:look theme-accent=moss accent='#004000'");
     has(&out, "note=Moss");
     has(&t.send("@appearance s:look ~theme"), "+view accent-1");
+}
+
+/// The props of a theme with a combination, and one of someone's own
+fn combinations() -> String {
+    let usual = ["#c0c0c0"; 14].join(" ");
+    let other = ["#d5ccbb"; 14].join(" ");
+    format!(
+        "colors='usual {usual} Standard\\nsand {other} Sand\\nsaved:0 {other} My own' colors-now=usual \
+         colors-shown='{usual}' saved-colors='My own: face=#d5ccbb'"
+    )
+}
+
+#[test]
+fn combinations_of_a_theme() {
+    let mut t = Test::with_settings();
+    t.send(&format!(
+        "+desktop-theme s:theme-a theme=a name=Alpha {}",
+        combinations()
+    ));
+    let out = t.send("@appearance s:look theme=a");
+    has(
+        &out,
+        "+form-row combos-row label=\"Color scheme\" note=Standard",
+    );
+    has(&out, "+text combo-2-label content=\"My own\"");
+    has_not(&out, "combos-delete");
+    let out = t.send("!pointerdown 0 combo-1 !pointerdown 1 combo-2 !pointerdown 2 combo-3");
+    has(&out, ".set s:look colors-a=sand ~theme-accent");
+    has(&out, ".set s:look colors-a=\"face=#d5ccbb\" ~theme-accent");
+
+    let out = t.send("!press 0 combos-custom");
+    has(&out, "+app-window colors-sheet");
+    has(&out, "+color-well well-title-end");
+    let out = t.send("!input 0 well-face value='#806040'");
+    has(&out, "background-color=\"#806040\"");
+    has_not(&out, ".set");
+    let out = t.send("!press 1 colors-apply");
+    has(&out, "-app-window colors-sheet");
+    has(&out, "colors-a=\"face=#806040 text=#c0c0c0");
+    has_not(&out, "window-text");
+
+    // Nothing is different, or everything is as it was in the beginning.
+    has_not(
+        &t.send("!press 2 combos-custom !press 3 colors-cancel"),
+        ".set",
+    );
+    let out = t.send("!press 4 combos-custom !press 5 colors-usual !press 6 colors-apply");
+    has(&out, ".set s:look ~colors-a ~theme-accent");
+
+    t.send("!press 7 combos-custom !change 0 well-desktop value='#102030'");
+    has(&t.send("!press 8 colors-save"), "+alert colors-name");
+    let out = t.send("!press 9 colors-name button=save text='Night: 2'");
+    has(
+        &out,
+        "saved-colors-a=\"My own: face=#d5ccbb\\nNight: 2: face=#c0c0c0",
+    );
+    has(&out, "-app-window colors-sheet");
+
+    t.send("@desktop-theme s:theme-a colors-now=saved:0");
+    has(
+        &t.send("!press 10 combos-delete"),
+        "title=\"Delete “My own”?\"",
+    );
+    let out = t.send("!press 11 colors-ask button=delete");
+    has(&out, ".set s:look ~colors-a ~saved-colors-a");
 }
 
 #[test]
@@ -242,6 +314,37 @@ fn icons_in_the_menu_bar_and_the_dock() {
 }
 
 #[test]
+fn wallpapers_from_the_web() {
+    let mut t = Test::with_settings();
+    has_not(&t.send("!activate 3 to-desktop"), "wall-source");
+    let out = t.send(
+        "+opener a:opener +wallpapers w:all state=off sources='commons=Wikimedia Commons\\nmet=The Met'",
+    );
+    has(&out, "+select opt-wallpapers-source");
+    has(
+        &out,
+        "off=Your Own Image\\ncommons=Wikimedia Commons\\nmet=The Met",
+    );
+    has(&out, "can see your IP address");
+    let out = t.send("!change 0 opt-wallpapers-source value=met");
+    has(&out, ".set set-wallpapers-source value=met");
+    let out = t.send(
+        "+wallpapers w:all state=ok source=met host=collectionapi.metmuseum.org topic=cities \
+         sources='met=The Met' topics='cities=Cities'
+         +wallpaper w:now path='/a.jpg' title=Wheat by=Vincent date=1889 license='Public domain' url='https://a.org/1'",
+    );
+    has(&out, "Images come from collectionapi.metmuseum.org, which");
+    has(&out, "+thumbnail wall-now-0-picture path=");
+    has(&out, "content=\"Vincent, 1889, Public domain\"");
+    has(&out, "-form-row wall-row");
+    has_not(&out, "wall-license-0");
+    has(&t.send("!press 0 wall-next"), "?next 1 w:all");
+    let out = t.send("!press 1 wall-page-0");
+    has(&out, "?open ");
+    has(&out, "https://a.org/1");
+}
+
+#[test]
 fn desktop_dock_and_windows() {
     let mut t = Test::with_settings();
     let out = t.send("!activate 3 to-desktop");
@@ -289,6 +392,9 @@ fn desktop_dock_and_windows() {
     has(&out, ".set set-dock-style value=taskbar");
     has(&out, "+view pick-dock-position-top");
     has(&out, "+select opt-dock-taskbar-group");
+    let out = t.send("!change 5 opt-dock-style value=icons");
+    has(&out, "+view pick-dock-position-top");
+    has_not(&out, "+switch opt-dock-autohide");
 
     t.send("!activate 7 to-windows");
     has_not(&t.send(""), "corner-top-left-mark");
@@ -454,11 +560,20 @@ fn all_pages() {
     let mut t = Test::with_settings();
     t.send(HARDWARE);
     t.send(APPS);
-    t.send("+desktop-theme settings:theme-old theme=old name=Old");
+    t.send(&format!(
+        "+desktop-theme settings:theme-old theme=old name=Old {}",
+        combinations()
+    ));
+    t.send("@appearance s:look theme=old");
     t.send(ENTRIES);
     t.send("!activate 0 to-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
     t.send("+writing-tools a:writing !change 0 write-provider value=engine:ollama");
+    t.send("+speech s:main voices='say:Anna=Anna' +dictation d:main languages='de=German'");
+    t.send("+wallpapers w:all state=ok source=met host=a.org sources='met=The Met' !change 9 set-wallpapers-source value=met");
+    t.send("+components c:components version=1");
+    t.send("!activate 0 to-components");
+    t.send(".components 1 ids=ffmpeg names=ffmpeg kinds=program states=installed removable=yes");
     t.send("+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\"");
     t.send(
         "!change 0 input-sources value=\"abc\\njapanese\"
@@ -474,7 +589,12 @@ fn all_pages() {
             assert!(!t.0.is_there(&found), "there is only one");
             continue;
         }
-        assert!(t.0.is_there(&found), "{page} has no {row}");
+        // Some of the desktop are only there for images from the web, and others only for those of someone's own.
+        let is_there = ["met", "off"].into_iter().any(|source| {
+            t.send(&format!("!change 9 set-wallpapers-source value={source}"));
+            t.0.is_there(&found)
+        });
+        assert!(is_there, "{page} has no {row}");
     }
     for info in &PAGES {
         let mut page = Page::new(());
@@ -488,7 +608,7 @@ fn all_pages() {
         }
         // These are only shown if there is something in them.
         assert!(
-            ids.len() > 2 || matches!(info.name, "privacy" | "programs"),
+            ids.len() > 2 || matches!(info.name, "privacy" | "programs" | "printers"),
             "{} is empty",
             info.name
         );
@@ -555,14 +675,15 @@ fn hardware_pages() {
     );
     let out = send(
         "+radio h:wifi kind=wifi name=Wi-Fi on
+         +network-system h:networks name=NetworkManager join configure import
          +network h:net1 kind=wifi name=Home state=available strength=80 secure
          +audio-device h:sound3 name=Loud direction=output volume=0.5 chosen",
     );
     assert!(
-        out.contains("+source-item go-network") && !out.contains("go-power"),
+        out.contains("+source-item go-wifi") && !out.contains("go-power"),
         "{out}"
     );
-    let out = send("!activate 0 to-network");
+    let out = send("!activate 0 to-wifi");
     assert!(
         out.contains(".scan h:wifi") && out.contains("content=Home"),
         "{out}"
@@ -713,6 +834,33 @@ fn settings_of_apps() {
 }
 
 #[test]
+fn speech() {
+    let mut t = Test::with_settings();
+    t.send("+speech speech:main voices='say:Anna=Anna – German (DE)'");
+    let out = t.send("!activate 0 to-speech");
+    has(&out, ".look speech:main");
+    has(&out, "auto=Automatic\\nsay:Anna=Anna");
+    assert!(!out.contains("dictation-enabled"), "{out}");
+    has(
+        &t.send("!press 0 speech-sample seat=c:s"),
+        ".speak speech:main text=",
+    );
+    has(
+        &t.send("+speech speech:main speaking"),
+        "+button speech-stop",
+    );
+    has(&t.send("!press 0 speech-stop"), ".stop speech:main");
+    has(
+        &t.send("!change 0 opt-speech-voice value=say:Anna"),
+        ".set set-speech-voice value=say:Anna",
+    );
+    let out = t.send("+dictation dictation:main languages='de=German'");
+    has(&out, "auto=Detect Automatically\\nde=German");
+    let out = t.send("!change 0 opt-dictation-enabled checked=true");
+    has(&out, ".set set-dictation-enabled value=true");
+}
+
+#[test]
 fn writing_tools() {
     let mut t = Test::with_settings();
     t.send("!activate 0 to-writing");
@@ -758,4 +906,177 @@ fn writing_tools() {
     );
     let out = t.send("!press 0 writing-drop-0 !change 0 writing-add value=Dutch");
     has(&out, "Korean\\nDutch\" type=list");
+}
+
+#[test]
+fn details_of_a_network() {
+    let mut t = Test::with_settings();
+    t.send(HARDWARE);
+    t.send(
+        "+network h:net1 kind=wifi name=Home state=connected strength=80 saved secure configurable auto \
+         metered-setting=auto security=wpa2 channel=36 band=5 address=192.168.1.5/24
+         +network h:net2 kind=wifi name=Train state=away saved secure configurable metered-setting=yes",
+    );
+    let out = t.send("!activate 0 to-wifi");
+    has(&out, "note=1");
+    has_not(&out, "content=Train");
+    has(&t.send("!press 0 wifi-all"), "content=Train");
+
+    let out = t.send("!press 1 details-net1");
+    has(&out, "+app-window device-sheet title=Home");
+    has(&out, "content=\"Good (80%)\"");
+    has(&out, "content=\"36 (5 GHz)\"");
+    let number = t.0.hardware.number() - 1;
+    has(&out, &format!("?settings {number} h:net1"));
+    let out = t.send(&format!(
+        ".settings {number} method=auto method6=auto dns='' auto"
+    ));
+    has(&out, "+select field-method");
+    has_not(&out, "+text-field field-address");
+    let out = t.send("!change 0 field-method value=manual");
+    has(&out, "+text-field field-address");
+    t.send("!input 0 field-address value=192.168.1 !press 2 sheet-apply");
+    let number = number + 2;
+    let out = t.send(&format!(".configure {number} error=invalid field=address"));
+    has(&out, "The IP address isn’t valid");
+    let out = t.send("!input 1 field-address value=192.168.1.20 !press 3 sheet-apply");
+    has(
+        &out,
+        &format!(
+            "?configure {} h:net1 method=manual address=192.168.1.20",
+            number + 1
+        ),
+    );
+    // It could be the connection that someone needs for this.
+    let out = t.send(&format!(".configure {} trial=30", number + 1));
+    has(&out, "-app-window device-sheet");
+    has(&out, "+alert trial-net1");
+    has(&out, "+timer tried-net1 delay=30000");
+    has(&t.send("!press 4 trial-net1 button=keep"), ".keep h:net1");
+    has(
+        &t.send("!press 5 trial-net1 button=cancel"),
+        ".revert h:net1",
+    );
+
+    t.send("!press 6 details-net1");
+    has(
+        &t.send("!change 1 field-auto checked=false"),
+        ".set h:net1 auto=false",
+    );
+    has(&t.send("!press 7 sheet-forget"), "+alert sheet-ask");
+    has_not(&t.send("!press 8 sheet-ask button=cancel"), ".forget");
+    t.send("!press 9 sheet-forget");
+    has(
+        &t.send("!press 10 sheet-ask button=forget"),
+        ".forget h:net1",
+    );
+}
+
+#[test]
+fn joining_networks() {
+    let mut t = Test::with_settings();
+    t.send(HARDWARE);
+    t.send("+network h:net3 kind=wifi name=Office state=available strength=60 secure security=enterprise");
+    t.send("!activate 0 to-wifi");
+    let out = t.send("!press 0 connect-net3");
+    has(&out, "title=\"Join “Office”\"");
+    has(&out, "+text-field field-user");
+    let out = t.send(
+        "!input 0 field-user value=ana !input 1 field-password value=secret \
+         !change 0 field-verify checked=false",
+    );
+    has(&out, "get your password");
+    // It is only in what NetworkManager gets, and not in any object.
+    has_not(&out, "secret");
+    let out = t.send("!press 1 sheet-apply");
+    has(
+        &out,
+        "h:net3 name=\"\" security=enterprise method=peap user=ana password=secret",
+    );
+    has(&out, "unverified=true");
+    let number = t.0.hardware.number() - 1;
+    has(
+        &t.send(&format!(".connect {number}")),
+        "-app-window device-sheet",
+    );
+
+    let out = t.send("!press 2 join-hidden");
+    has(&out, "title=\"Join Other Network\"");
+    has(&out, "+text-field field-name");
+    let out = t.send("!change 1 field-security value=none");
+    has(&out, "-text-field field-password");
+    has(
+        &t.send("!keydown 0 sheet-body key=Escape"),
+        "-app-window device-sheet",
+    );
+}
+
+#[test]
+fn the_system() {
+    let mut t = Test::with_settings();
+    t.send(HARDWARE);
+    t.send("!activate 0 to-clock");
+    has(
+        &t.send("!change 0 clock-sync checked=true"),
+        ".set h:clock sync=true",
+    );
+    has(
+        &t.send("!change 1 opt-panel-clock-seconds checked=true"),
+        ".set set-panel-clock-seconds value=true",
+    );
+    has(&t.send("!press 0 clock-set"), "+text-field field-date");
+    let out = t.send(
+        "!input 0 field-date value=2026-01-31 !input 1 field-time value=24:61 !press 1 sheet-apply",
+    );
+    has(&out, "isn’t valid");
+    let out = t.send("!input 2 field-time value=14:30 !press 2 sheet-apply");
+    has(&out, ".set h:clock time=1769869800");
+
+    t.send("!activate 1 to-region");
+    let out = t.send(
+        "!change 2 opt-region-locale value=und_PT !change 3 language-choice value=en_US.UTF-8",
+    );
+    has(&out, ".set set-region-locale value=und_PT");
+    has(&out, ".set h:language language=en_US.UTF-8");
+
+    has(&t.send("!activate 2 to-printers"), "No printers found");
+    let out = t.send(
+        "+printer h:printer-a name=Laser printer=a state=ready
+         +print-job h:job-a_1 job=a-1 printer=a user=ana size=2000000",
+    );
+    has(&out, "label=\"Document from ana\"");
+    let out = t.send("!press 3 default-printer-a !press 4 cancel-job-a_1");
+    has(&out, ".set h:printer-a default=true");
+    has(&out, ".cancel h:job-a_1");
+
+    t.send("!activate 3 to-users");
+    has(
+        &t.send("!change 4 user-name value=Ana"),
+        ".set h:user-1000 name=Ana",
+    );
+    has(&t.send("!press 5 user-picture"), "+file-dialog file-user");
+    let out = t.send("!select 0 file-user paths=/a.png");
+    has(&out, ".set h:user-1000 picture=\"/a.png\"");
+    has(
+        &t.send("!activate 4 to-storage"),
+        "detail=\"25.0 GB available of 100 GB\"",
+    );
+}
+
+#[test]
+fn how_loud_the_microphone_is() {
+    let mut t = Test::with_settings();
+    t.send(HARDWARE);
+    let out = t.send("!activate 0 to-sound");
+    let number = t.0.hardware.number() - 1;
+    has(&out, &format!("?level {number} h:sound2"));
+    let out = t.send(&format!(".level {number} peak=0.25"));
+    has(&out, "@progress-bar input-level value=0.50");
+    has(&out, "+timer level-time delay=80");
+    let out = t.send("!fire 0 level-time");
+    has(&out, "?level ");
+    // The microphone is off as soon as nobody looks.
+    t.send("!activate 1 to-looks");
+    has_not(&t.send(".level 9 peak=0.25"), "timer");
+    has_not(&t.send("!fire 1 level-time"), "?level");
 }

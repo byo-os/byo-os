@@ -1,0 +1,367 @@
+//! How times, dates and temperatures are written where someone lives.
+//!
+//! `byo-settings` decides that, from the domain `region` and what the system says, and has it in the object `region`. Who
+//! wants to follow it calls [`observe`] once, and [`shown`] for each format, which is written in the usual form:
+//!
+//! ```ignore
+//! time.strftime(&formats::shown("%-d %B %Y at %H:%M")) // “December 27, 2026 at 2:05 PM” in the US
+//! ```
+//!
+//! [`crate::input::read`] listens to the object, so nobody else has to. Whoever wants to draw again when it changes gets
+//! it like any other.
+
+use std::sync::{OnceLock, RwLock};
+
+use byo::{Command, Prop};
+use jiff::civil::Weekday;
+
+use crate::dates::first_day_in;
+use crate::out::{SharedOut, val};
+use crate::props::get;
+
+pub const OBSERVED: &str = "region";
+
+/// Only this one counts, as anyone can make objects.
+const OWNER: &str = "settings:";
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Units {
+    Metric,
+    /// Everything in miles, feet and pounds
+    Us,
+    /// Miles, but kilograms
+    Uk,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Formats {
+    /// With AM and PM
+    pub has_12_hours: bool,
+    /// December 27 instead of 27 December
+    pub is_month_first: bool,
+    pub first_day: Weekday,
+    pub is_fahrenheit: bool,
+    pub units: Units,
+}
+
+/// As it is as long as nobody has said anything else
+const PLAIN: Formats = Formats {
+    has_12_hours: false,
+    is_month_first: false,
+    first_day: Weekday::Monday,
+    is_fahrenheit: false,
+    units: Units::Metric,
+};
+
+/// The props of the object, and what they mean
+static HEARD: RwLock<(Vec<Prop>, Option<Formats>)> = RwLock::new((Vec::new(), None));
+
+/// The country in a locale such as `pt_PT.UTF-8` or `pt-PT`, or nothing
+pub fn country_of(locale: &str) -> String {
+    let name = locale.split(['.', '@']).next().unwrap_or_default();
+    let parts = name.split(['_', '-']).skip(1);
+    // There can be a script before it, as in `zh_Hant_TW`.
+    let mut countries =
+        parts.filter(|p| p.len() == 2 && p.bytes().all(|b| b.is_ascii_alphabetic()));
+    countries.next().unwrap_or_default().to_ascii_uppercase()
+}
+
+impl Formats {
+    /// What is usual in a country
+    pub fn of_country(country: &str) -> Self {
+        const HOURS: [&str; 26] = [
+            "US", "CA", "AU", "NZ", "IN", "PK", "BD", "LK", "PH", "MY", "SG", "HK", "TW", "KR",
+            "EG", "SA", "AE", "JO", "KW", "QA", "BH", "OM", "CO", "VE", "PR", "GR",
+        ];
+        const MONTHS: [&str; 8] = ["US", "CA", "PH", "PR", "BZ", "FM", "PW", "GU"];
+        const FAHRENHEIT: [&str; 9] = ["US", "LR", "BS", "BZ", "KY", "PW", "FM", "MH", "PR"];
+        let is_fahrenheit = FAHRENHEIT.contains(&country);
+        Self {
+            has_12_hours: HOURS.contains(&country),
+            is_month_first: MONTHS.contains(&country),
+            first_day: first_day_in(country),
+            is_fahrenheit,
+            units: match country {
+                "GB" => Units::Uk,
+                _ if is_fahrenheit => Units::Us,
+                _ => Units::Metric,
+            },
+        }
+    }
+
+    /// What someone has chosen in the domain `region`. All else is as in the country of `locale`, or as `system` says.
+    pub fn choose(chosen: &[Prop], system: &System) -> (String, Self) {
+        let of = |name| get(chosen, name).unwrap_or("auto");
+        let country = match of("locale") {
+            "auto" | "" => country_of(&system.locale),
+            locale => country_of(locale),
+        };
+        let mut formats = Self::of_country(&country);
+        match of("clock") {
+            "12" => formats.has_12_hours = true,
+            "24" => formats.has_12_hours = false,
+            _ if of("locale") == "auto" => {
+                formats.has_12_hours = system.has_12_hours.unwrap_or(formats.has_12_hours);
+            }
+            _ => {}
+        }
+        match of("date") {
+            "month-first" => formats.is_month_first = true,
+            "day-first" => formats.is_month_first = false,
+            _ => {}
+        }
+        match of("temperature") {
+            "c" => formats.is_fahrenheit = false,
+            "f" => formats.is_fahrenheit = true,
+            _ => {}
+        }
+        match of("units") {
+            "metric" => formats.units = Units::Metric,
+            "us" => formats.units = Units::Us,
+            "uk" => formats.units = Units::Uk,
+            _ => {}
+        }
+        (country, formats)
+    }
+
+    /// The props of the `region` object
+    pub fn props(&self, country: &str) -> Vec<Prop> {
+        let first = match self.first_day {
+            Weekday::Sunday => "sunday",
+            Weekday::Saturday => "saturday",
+            _ => "monday",
+        };
+        let units = match self.units {
+            Units::Metric => "metric",
+            Units::Us => "us",
+            Units::Uk => "uk",
+        };
+        let date = if self.is_month_first {
+            "month-first"
+        } else {
+            "day-first"
+        };
+        vec![
+            val("country", country),
+            val("clock", if self.has_12_hours { "12" } else { "24" }),
+            val("date", date),
+            val("first-day", first),
+            val("temperature", if self.is_fahrenheit { "f" } else { "c" }),
+            val("units", units),
+        ]
+    }
+
+    pub fn read(props: &[Prop]) -> Self {
+        Self {
+            has_12_hours: get(props, "clock") == Some("12"),
+            is_month_first: get(props, "date") == Some("month-first"),
+            first_day: match get(props, "first-day") {
+                Some("sunday") => Weekday::Sunday,
+                Some("saturday") => Weekday::Saturday,
+                _ => Weekday::Monday,
+            },
+            is_fahrenheit: get(props, "temperature") == Some("f"),
+            units: match get(props, "units") {
+                Some("us") => Units::Us,
+                Some("uk") => Units::Uk,
+                _ => Units::Metric,
+            },
+        }
+    }
+
+    /// A format for `strftime` in the form that these want. `usual` has days before months, as in `%-d %B %Y`, and `%H:%M`.
+    pub fn apply(&self, usual: &str) -> String {
+        let mut format = usual.to_owned();
+        if self.is_month_first {
+            for month in ["%B", "%b"] {
+                format = format.replace(&format!("%-d {month} %Y"), &format!("{month} %-d, %Y"));
+                format = format.replace(&format!("%-d {month}"), &format!("{month} %-d"));
+            }
+        }
+        if self.has_12_hours {
+            format = format.replace("%H:%M:%S", "%-I:%M:%S %p");
+            format = format.replace("%H:%M", "%-I:%M %p");
+        }
+        format
+    }
+}
+
+/// What the system says about where someone lives
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct System {
+    pub locale: String,
+    /// If that isn't as usual there
+    pub has_12_hours: Option<bool>,
+}
+
+/// It doesn't change while a program runs.
+pub fn system() -> &'static System {
+    static SYSTEM: OnceLock<System> = OnceLock::new();
+    SYSTEM.get_or_init(|| {
+        let names = ["LC_ALL", "LC_TIME", "LANG"].map(std::env::var);
+        let mut set = names.into_iter().flatten();
+        let locale = set.find(|l| !l.is_empty()).unwrap_or_default();
+        of_system(locale)
+    })
+}
+
+#[cfg(not(target_os = "macos"))]
+fn of_system(locale: String) -> System {
+    System {
+        locale,
+        has_12_hours: None,
+    }
+}
+
+/// Apps don't get variables there, and people choose this in System Settings.
+#[cfg(target_os = "macos")]
+fn of_system(locale: String) -> System {
+    let read = |key: &str| {
+        let mut defaults = std::process::Command::new("/usr/bin/defaults");
+        let answer = defaults.args(["read", "-g", key]).output().ok()?;
+        let text = String::from_utf8_lossy(&answer.stdout).trim().to_owned();
+        (answer.status.success() && !text.is_empty()).then_some(text)
+    };
+    let is_on = |key| read(key).is_some_and(|v| v == "1");
+    let has_12_hours = match (
+        is_on("AppleICUForce24HourTime"),
+        is_on("AppleICUForce12HourTime"),
+    ) {
+        (true, _) => Some(false),
+        (_, true) => Some(true),
+        _ => None,
+    };
+    System {
+        locale: read("AppleLocale").unwrap_or(locale),
+        has_12_hours,
+    }
+}
+
+/// Follow what `byo-settings` says.
+pub fn observe(out: &SharedOut) {
+    out.batch(|em| em.observe(OBSERVED));
+}
+
+/// Look for it in what has come in. Only those who don't use [`crate::input::read`] have to do this. Returns whether
+/// anything is different.
+pub fn hear(commands: &[Command]) -> bool {
+    let mut has_changed = false;
+    for command in commands {
+        let (props, is_new) = match command {
+            Command::Upsert { kind, id, props } if kind == OBSERVED && id.starts_with(OWNER) => {
+                (props, true)
+            }
+            Command::Patch { kind, id, props } if kind == OBSERVED && id.starts_with(OWNER) => {
+                (props, false)
+            }
+            _ => continue,
+        };
+        let Ok(mut heard) = HEARD.write() else {
+            continue;
+        };
+        if is_new {
+            heard.0.clear();
+        }
+        for prop in props {
+            heard.0.retain(|p| p.key() != prop.key());
+            if !matches!(prop, Prop::Remove { .. }) {
+                heard.0.push(prop.clone());
+            }
+        }
+        let new = Some(Formats::read(&heard.0));
+        has_changed |= heard.1 != new;
+        heard.1 = new;
+    }
+    has_changed
+}
+
+/// Whether there is something about it in what has come in, so that one has to draw again
+pub fn is_new(commands: &[Command]) -> bool {
+    commands.iter().any(|c| match c {
+        Command::Upsert { kind, .. } | Command::Patch { kind, .. } => kind == OBSERVED,
+        _ => false,
+    })
+}
+
+/// What someone has chosen, once that is known
+pub fn heard() -> Option<Formats> {
+    HEARD.read().ok()?.1
+}
+
+pub fn now() -> Formats {
+    heard().unwrap_or(PLAIN)
+}
+
+/// See [`Formats::apply`].
+pub fn shown(usual: &str) -> String {
+    now().apply(usual)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use jiff::civil::date;
+
+    #[test]
+    fn countries() {
+        let all = ["pt_PT.UTF-8", "zh_Hant_TW", "en-US", "nb_NO@x", "C", ""].map(country_of);
+        assert_eq!(all, ["PT", "TW", "US", "NO", "", ""]);
+        let us = Formats::of_country("US");
+        assert!(us.has_12_hours && us.is_month_first && us.is_fahrenheit);
+        assert_eq!((us.units, us.first_day), (Units::Us, Weekday::Sunday));
+        assert_eq!(Formats::of_country(""), PLAIN);
+        assert_eq!(Formats::of_country("GB").units, Units::Uk);
+    }
+
+    #[test]
+    fn formats_for_dates_and_times() {
+        let time = date(2026, 12, 7).at(14, 5, 9, 0);
+        let us = Formats::of_country("US");
+        let both = |usual: &str| [PLAIN, us].map(|f| time.strftime(&f.apply(usual)).to_string());
+        assert_eq!(both("%H:%M"), ["14:05", "2:05 PM"]);
+        assert_eq!(both("%H:%M:%S"), ["14:05:09", "2:05:09 PM"]);
+        assert_eq!(
+            both("%A, %-d %B %Y at %H:%M"),
+            [
+                "Monday, 7 December 2026 at 14:05",
+                "Monday, December 7, 2026 at 2:05 PM"
+            ]
+        );
+        assert_eq!(both("%a, %-d %b"), ["Mon, 7 Dec", "Mon, Dec 7"]);
+        assert_eq!(both("%B %Y"), ["December 2026", "December 2026"]);
+    }
+
+    #[test]
+    fn what_people_choose() {
+        let system = System {
+            locale: "en_US.UTF-8".into(),
+            has_12_hours: Some(false),
+        };
+        let (country, all) = Formats::choose(&[], &system);
+        assert!(country == "US" && !all.has_12_hours && all.is_fahrenheit);
+        assert_eq!(Formats::read(&all.props(&country)), all);
+        // The clock of the system is for its own country.
+        let chosen = [
+            val("locale", "en_AU"),
+            val("units", "uk"),
+            val("date", "month-first"),
+        ];
+        let (country, all) = Formats::choose(&chosen, &system);
+        assert!(country == "AU" && all.has_12_hours && !all.is_fahrenheit && all.is_month_first);
+        assert_eq!(all.units, Units::Uk);
+        assert_eq!(Formats::read(&all.props(&country)), all);
+    }
+
+    /// The only test that changes what [`now`] says, and in the end it is as before.
+    #[test]
+    fn listening() {
+        let hear = |text: &str| hear(&byo::parser::parse(text).unwrap());
+        assert!(!hear("+region other:region clock=12"));
+        assert!(heard().is_none());
+        assert!(hear(
+            "+region settings:region clock=24 date=day-first first-day=monday"
+        ));
+        assert!(!hear("@region settings:region units=metric"));
+        assert_eq!((heard(), shown("%H:%M").as_str()), (Some(PLAIN), "%H:%M"));
+    }
+}

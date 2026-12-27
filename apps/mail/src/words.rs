@@ -114,13 +114,14 @@ pub fn short_date(seconds: i64, now: &Zoned) -> String {
     } else {
         "%-d %b %Y"
     };
-    date.strftime(format).to_string()
+    date.strftime(&byo_kit::formats::shown(format)).to_string()
 }
 
 pub fn long_date(seconds: i64, zone: &TimeZone) -> String {
     let date = zoned(seconds, zone);
     date.map_or(String::new(), |d| {
-        d.strftime("%A, %-d %B %Y at %H:%M").to_string()
+        d.strftime(&byo_kit::formats::shown("%A, %-d %B %Y at %H:%M"))
+            .to_string()
     })
 }
 

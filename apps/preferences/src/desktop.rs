@@ -7,6 +7,7 @@ use byo_kit::props::get;
 
 use crate::parts::{button, card, row, select, swatch, switch, wide_row, with_own};
 use crate::settings::Settings;
+use crate::wallpapers::Wallpapers;
 
 const PICTURES: &str = "Images:*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
 
@@ -38,9 +39,12 @@ fn file_name(path: &str) -> &str {
     path.rsplit('/').next().unwrap_or_default()
 }
 
-pub fn draw(settings: &Settings, page: &mut Page) {
+pub fn draw(settings: &Settings, web: &Wallpapers, page: &mut Page) {
     let get = |key| settings.get(key);
     card("back", "Wallpaper", page, |page| {
+        if web.draw(settings, page) {
+            return;
+        }
         let (picture, dark) = (get("desktop-wallpaper"), get("desktop-wallpaper-dark"));
         let (name, color) = (file_name(picture), get("desktop-color"));
         // Without a picture, a color is all there is.

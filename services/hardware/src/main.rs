@@ -3,9 +3,31 @@
 
 mod bluetooth;
 mod bus;
+mod clock;
+#[cfg(target_os = "macos")]
+mod core_audio;
+#[cfg(any(test, target_os = "macos"))]
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+mod host;
+#[cfg(not(target_os = "macos"))]
+mod meter;
 mod network;
 mod power;
+mod printers;
+mod profile;
+mod run;
+#[cfg(not(target_os = "macos"))]
 mod sound;
+#[cfg(target_os = "macos")]
+#[path = "mac.rs"]
+mod sound;
+mod storage;
+mod users;
+
+/// What it does with what CoreAudio says is tested everywhere.
+#[cfg(all(test, not(target_os = "macos")))]
+#[allow(dead_code)]
+mod mac;
 
 use std::collections::{HashMap, HashSet};
 use std::io;
@@ -14,8 +36,9 @@ use std::time::Duration;
 use byo::protocol::Command;
 use byo::{Prop, byo_write};
 use byo_kit::out::{SharedOut, flag, val};
-use byo_kit::props::get;
+use byo_kit::props::{get, has};
 use tokio::sync::mpsc::{UnboundedSender, unbounded_channel};
+use tokio::sync::oneshot;
 use zbus::Connection;
 
 use bluetooth::Agent;
@@ -32,38 +55,58 @@ pub enum Input {
     Bus(usize, Change),
     Saved(String, Saved),
     /// `None` if there is no PipeWire (any more)
-    Sound(Option<serde_json::Value>),
+    Sound(Option<sound::News>),
+    /// What a thread with this name has found, instead of what it had before
+    Others(&'static str, Vec<Shown>),
+    /// The languages that are installed
+    #[cfg_attr(target_os = "macos", allow(dead_code))]
+    Languages(Vec<String>),
 }
 
 const NETWORKS: usize = 0;
 const BLUETOOTH: usize = 1;
 const BATTERY: usize = 2;
 const PROFILES: usize = 3;
+const CLOCK: usize = 4;
+const LANGUAGE: usize = 5;
 
-const SERVICES: [Source; 4] = [
+const SERVICES: [Source; 6] = [
     Source {
         name: network::NAME,
         manager: Some("/org/freedesktop"),
         objects: &[],
+        is_lazy: false,
     },
     Source {
         name: bluetooth::NAME,
         manager: Some("/"),
         objects: &[],
+        is_lazy: false,
     },
     power::BATTERY,
     power::PROFILES,
+    clock::CLOCK,
+    clock::LANGUAGE,
 ];
 
 /// An object that others see: its type, ID and props
-type Shown = (&'static str, String, Vec<Prop>);
+pub type Shown = (&'static str, String, Vec<Prop>);
+
+type Watcher = std::sync::mpsc::Sender<()>;
+
+/// Have a thread look again, unless it is gone.
+fn wake(watcher: Option<Watcher>) {
+    if let Some(watcher) = watcher {
+        let _ = watcher.send(());
+    }
+}
 
 struct Hardware {
     out: SharedOut,
     sender: UnboundedSender<Input>,
     /// The system's D-Bus
     connection: Option<Connection>,
-    services: [Service; 4],
+    services: [Service; 6],
     saved: HashMap<String, Saved>,
     asked: HashSet<String>,
     sound: Sound,
@@ -73,6 +116,12 @@ struct Hardware {
     numbers: HashMap<String, u32>,
     networks: Vec<Network>,
     shown: Vec<Shown>,
+    /// What threads have found, and how to make them look again
+    others: HashMap<&'static str, Vec<Shown>>,
+    watchers: HashMap<&'static str, Watcher>,
+    languages: Vec<String>,
+    /// Who waits for people to say that a network works with its new settings, by its ID
+    trials: HashMap<String, oneshot::Sender<bool>>,
 }
 
 impl Hardware {
@@ -90,6 +139,10 @@ impl Hardware {
             numbers: HashMap::new(),
             networks: Vec::new(),
             shown: Vec::new(),
+            others: HashMap::new(),
+            watchers: HashMap::new(),
+            languages: Vec::new(),
+            trials: HashMap::new(),
         }
     }
 
@@ -116,6 +169,11 @@ impl Hardware {
             props.extend(on(network::is_wifi_on(wifi)));
             all.push(("radio", "wifi".to_owned(), props));
         }
+        if network::is_there(wifi) {
+            let mut props = vec![val("name", "NetworkManager")];
+            props.extend(["join", "configure", "import"].map(flag));
+            all.push(("network-system", "networks".to_owned(), props));
+        }
         self.networks = network::networks(wifi, &self.saved);
         for network in self.networks.clone() {
             let id = self.id("net", &network.key);
@@ -140,6 +198,17 @@ impl Hardware {
             let props = vec![val("level", light.level.to_string())];
             ("backlight", "backlight".to_owned(), props)
         }));
+        let time = clock::clock(&self.services[CLOCK]);
+        all.extend(time.map(|props| ("system-clock", "clock".to_owned(), props)));
+        let language = clock::language(&self.services[LANGUAGE], &self.languages);
+        all.extend(language.map(|props| ("system-language", "language".to_owned(), props)));
+        let mut others: Vec<_> = self.others.iter().collect();
+        others.sort_by_key(|(name, _)| **name);
+        all.extend(
+            others
+                .into_iter()
+                .flat_map(|(_, found)| found.iter().cloned()),
+        );
         all
     }
 
@@ -169,6 +238,8 @@ impl Hardware {
             Input::End => return false,
             Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
             Input::Sound(objects) => self.sound.change(objects),
+            Input::Others(name, found) => drop(self.others.insert(name, found)),
+            Input::Languages(all) => self.languages = all,
             Input::Saved(path, saved) => drop(self.saved.insert(path, saved)),
             Input::Bus(index, change) => {
                 if index == NETWORKS
@@ -270,6 +341,20 @@ impl Hardware {
     /// `?connect` is answered once it is known whether that works.
     fn request(&mut self, kind: &str, seq: u64, target: &str, props: Vec<Prop>) {
         let out = self.out.clone();
+        if kind == "level" {
+            let answer = match self.sound.level(target) {
+                Some(level) => val("peak", format!("{level:.4}")),
+                None => val("error", "not-supported"),
+            };
+            return out.batch(|em| em.response(kind, seq, &[answer]));
+        }
+        #[cfg(target_os = "macos")]
+        if kind == "connect" && target.starts_with("mac-") {
+            return self.ask_host(seq, target);
+        }
+        if matches!(kind, "settings" | "configure" | "join" | "import") {
+            return self.set_up(kind, seq, target, props);
+        }
         let kind = kind.to_owned();
         let answer = move |result: Result<(), String>| {
             let error = result.err().map(|e| val("error", e));
@@ -299,13 +384,154 @@ impl Hardware {
         }
     }
 
+    /// Requests about how networks are set up
+    fn set_up(&mut self, kind: &str, seq: u64, target: &str, props: Vec<Prop>) {
+        let (out, name) = (self.out.clone(), kind.to_owned());
+        let answer = move |props: &[Prop]| out.batch(|em| em.response(&name, seq, props));
+        let error = |e: &str| [val("error", e)];
+        let Some(connection) = self.connection.clone() else {
+            return answer(&error("not-supported"));
+        };
+        if target == "networks" {
+            return match kind {
+                "join" => {
+                    let devices = network::wifi_devices(&self.services[NETWORKS]);
+                    let Some(device) = devices.into_iter().next() else {
+                        return answer(&error("not-supported"));
+                    };
+                    tokio::spawn(async move {
+                        let result = network::join(connection, device, props).await;
+                        answer(result.err().map(|e| val("error", e)).as_slice());
+                    });
+                }
+                "import" => {
+                    let path = get(&props, "path").unwrap_or_default().to_owned();
+                    tokio::task::spawn_blocking(move || {
+                        let result = profile::import(&path);
+                        answer(result.err().map(|e| val("error", e)).as_slice());
+                    });
+                }
+                _ => answer(&error("unhandled")),
+            };
+        }
+        let Some(network) = self.network(target) else {
+            return answer(&error("unhandled"));
+        };
+        match kind {
+            "settings" => {
+                let Some(path) = network.profile else {
+                    return answer(&error("not-supported"));
+                };
+                tokio::spawn(async move {
+                    match profile::load(&connection, &path).await {
+                        Ok(profile) => answer(&profile::show(&profile)),
+                        Err(e) => answer(&[val("error", profile::explain(&e))]),
+                    }
+                });
+            }
+            "configure" => {
+                let wanted = match profile::Wanted::read(&props) {
+                    Ok(wanted) => wanted,
+                    Err(field) => return answer(&[val("error", "invalid"), val("field", field)]),
+                };
+                // One at a time, as going back is for all that has happened since.
+                self.trials.retain(|_, trial| !trial.is_closed());
+                if !self.trials.is_empty() {
+                    return answer(&error("busy"));
+                }
+                let (decide, decision) = oneshot::channel();
+                self.trials.insert(target.to_owned(), decide);
+                let tell = move |result: Result<bool, String>| match result {
+                    Ok(true) => answer(&[val("trial", profile::TRIAL.as_secs().to_string())]),
+                    Ok(false) => answer(&[]),
+                    Err(e) => answer(&[val("error", e)]),
+                };
+                tokio::spawn(profile::configure(
+                    connection, network, wanted, decision, tell,
+                ));
+            }
+            _ => answer(&error("unhandled")),
+        }
+    }
+
+    /// What macOS can do about something, on a thread, as its programs can take a while
+    #[cfg(target_os = "macos")]
+    fn tell_host(&self, kind: &str, target: &str, props: &[Prop]) {
+        match (kind, target) {
+            ("scan", "wifi") => return self.wake("host"),
+            ("scan", "bluetooth") => return self.wake("host-bluetooth"),
+            _ => {}
+        }
+        let radio = self.shown.iter().find(|(_, id, _)| id == "wifi");
+        let wifi = radio.and_then(|(.., props)| get(props, "interface"));
+        if let Some(plan) = host::plan(kind, target, props, wifi) {
+            let watcher = self.watchers.get("host").cloned();
+            std::thread::spawn(move || {
+                plan.run();
+                wake(watcher);
+            });
+        }
+    }
+
+    #[cfg(target_os = "macos")]
+    fn ask_host(&self, seq: u64, target: &str) {
+        let (out, watcher) = (self.out.clone(), self.watchers.get("host").cloned());
+        let plan = host::plan("connect", target, &[], None);
+        std::thread::spawn(move || {
+            let error = match plan {
+                Some(plan) if plan.run() => None,
+                Some(_) => Some(val("error", "failed")),
+                None => Some(val("error", "not-supported")),
+            };
+            wake(watcher);
+            out.batch(|em| em.response("connect", seq, error.as_slice()));
+        });
+    }
+
+    /// Have a thread look again.
+    fn wake(&self, name: &str) {
+        wake(self.watchers.get(name).cloned());
+    }
+
+    /// What needs no D-Bus. Returns whether it was something like that.
+    fn message_to_others(&self, kind: &str, target: &str, props: &[Prop]) -> bool {
+        let shown = self.shown.iter().find(|(_, id, _)| id == target);
+        let Some((of, _, about)) = shown else {
+            return false;
+        };
+        let name = |name: &str| get(about, name).unwrap_or_default().to_owned();
+        let what: Box<dyn FnOnce() + Send> = match (kind, *of) {
+            ("scan", "print-system") => Box::new(|| ()),
+            ("set", "printer") if get(props, "default") == Some("true") => {
+                let printer = name("printer");
+                Box::new(move || printers::choose(&printer))
+            }
+            ("cancel", "print-job") => {
+                let job = name("job");
+                Box::new(move || printers::cancel(&job))
+            }
+            ("scan", "storage") => {
+                self.wake("storage");
+                return true;
+            }
+            ("scan", "user-account") => {
+                self.wake("users");
+                return true;
+            }
+            _ => return false,
+        };
+        let watcher = self.watchers.get("printers").cloned();
+        std::thread::spawn(move || {
+            what();
+            wake(watcher);
+        });
+        true
+    }
+
     fn message(&mut self, kind: &str, target: &str, props: &[Prop]) {
         let level = get(props, "level").and_then(|l| l.parse::<f64>().ok());
         let on = get(props, "on").map(|on| on == "true");
-        if let Some(id) = target.strip_prefix("sound") {
-            if let (Ok(id), "set") = (id.parse(), kind) {
-                self.sound.set(id, props);
-            }
+        if self.sound.message(kind, target, props) {
             return;
         }
         if let ("set", "backlight", Some(level), Some(light)) =
@@ -314,6 +540,11 @@ impl Hardware {
             light.set(level, self.connection.clone());
             return;
         }
+        if self.message_to_others(kind, target, props) {
+            return;
+        }
+        #[cfg(target_os = "macos")]
+        self.tell_host(kind, target, props);
         let Some(connection) = self.connection.clone() else {
             return;
         };
@@ -356,6 +587,45 @@ impl Hardware {
             ("scan", "bluetooth") if !bluetooth::is_scanning(&self.services[BLUETOOTH]) => {
                 if let Some(adapter) = adapter {
                     self.go(bluetooth::scan(connection, adapter));
+                }
+            }
+            ("set", "clock") => {
+                let changes = clock::changes(props);
+                if !changes.is_empty() {
+                    self.go(clock::change(connection, changes));
+                }
+            }
+            ("set", "language") => {
+                let language = get(props, "language").map(str::to_owned);
+                if let Some(language) = language.filter(|l| self.languages.contains(l)) {
+                    self.go(clock::set_language(connection, language));
+                }
+            }
+            ("set", target) if target.starts_with("user-") => {
+                let mut shown = self.shown.iter();
+                let is_own = shown.any(|(_, id, about)| id == target && has(about, "changeable"));
+                let number = target["user-".len()..].parse::<u32>().ok();
+                if let Some(number) = number.filter(|_| is_own) {
+                    let (props, watcher) = (props.to_vec(), self.watchers.get("users").cloned());
+                    self.go(async move {
+                        let result = users::change(connection, number, props).await;
+                        wake(watcher);
+                        result
+                    });
+                }
+            }
+            ("set", target) => {
+                if let Some(network) = self.network(target) {
+                    if let Some(path) = network.profile {
+                        self.go(profile::set_options(connection, path, props.to_vec()));
+                    }
+                } else if let Some(path) = self.key("blue", target) {
+                    self.go(bluetooth::change(connection, path, props.to_vec()));
+                }
+            }
+            ("keep" | "revert", target) => {
+                if let Some(trial) = self.trials.remove(target) {
+                    let _ = trial.send(kind == "keep");
                 }
             }
             ("disconnect" | "forget", target) => {
@@ -410,6 +680,28 @@ async fn main() {
     }
 
     let mut hardware = Hardware::new(SharedOut::new(io::stdout()), sender, connection);
+    let (sender, minutes) = (hardware.sender.clone(), |n: u64| {
+        Duration::from_secs(n * 60)
+    });
+    let watch = |name, every, look: fn() -> Vec<Shown>| {
+        (name, run::watch(name, every, sender.clone(), look))
+    };
+    // Whoever shows them has them look again.
+    hardware.watchers.extend([
+        watch("printers", minutes(10), printers::look),
+        watch("users", minutes(10), users::look),
+        watch("storage", minutes(5), storage::look),
+    ]);
+    #[cfg(target_os = "macos")]
+    hardware.watchers.extend([
+        watch("host", Duration::from_secs(20), host::look),
+        watch("host-bluetooth", minutes(1), host::look_for_bluetooth),
+    ]);
+    #[cfg(not(target_os = "macos"))]
+    std::thread::spawn(move || {
+        let all = run::ask("locale", &["-a"]).unwrap_or_default();
+        let _ = sender.send(Input::Languages(clock::locales(&all)));
+    });
     hardware.show();
     let mut often = tokio::time::interval(Duration::from_secs(5));
     loop {
@@ -432,6 +724,7 @@ async fn main() {
                 if let Some(light) = &mut hardware.backlight {
                     light.update();
                 }
+                hardware.sound.tidy();
             }
         }
         hardware.show();

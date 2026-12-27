@@ -14,7 +14,10 @@ impl<F: FnMut(Vec<Command>)> Handler for Reader<F> {
             .map_err(|e| e.to_string())
             .and_then(|p| parse(p).map_err(|e| e.to_string()));
         match commands {
-            Ok(commands) => (self.0)(commands),
+            Ok(commands) => {
+                crate::formats::hear(&commands);
+                (self.0)(commands);
+            }
             Err(e) => tracing::warn!("can't parse: {e}"),
         }
     }

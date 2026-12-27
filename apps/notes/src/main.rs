@@ -188,6 +188,7 @@ impl Notes {
         out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
         let settings = Settings::new(settings::DOMAIN, APP, "Notes", &settings::CARDS);
         settings.start(&out);
+        byo_kit::formats::observe(&out);
         Self {
             out,
             settings,
@@ -1599,6 +1600,9 @@ impl Notes {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
+        if byo_kit::formats::is_new(&commands) {
+            self.draw();
+        }
         commands.into_iter().all(|c| self.command(c))
     }
 

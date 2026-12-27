@@ -17,18 +17,23 @@ pub fn short(time: SystemTime, now: &Zoned) -> String {
     };
     let days = byo_kit::dates::days_between(then.date(), now.date());
     match days {
-        0 => then.strftime("%H:%M").to_string(),
+        0 => then.strftime(&byo_kit::formats::shown("%H:%M")).to_string(),
         1 => "Yesterday".to_owned(),
         2..=6 => then.strftime("%A").to_string(),
-        _ if then.year() == now.year() => then.strftime("%-d %b").to_string(),
-        _ => then.strftime("%-d %b %Y").to_string(),
+        _ if then.year() == now.year() => then
+            .strftime(&byo_kit::formats::shown("%-d %b"))
+            .to_string(),
+        _ => then
+            .strftime(&byo_kit::formats::shown("%-d %b %Y"))
+            .to_string(),
     }
 }
 
 pub fn long(time: SystemTime, now: &Zoned) -> String {
     let then = here(time, now);
     then.map_or(String::new(), |t| {
-        t.strftime("%-d %B %Y at %H:%M").to_string()
+        t.strftime(&byo_kit::formats::shown("%-d %B %Y at %H:%M"))
+            .to_string()
     })
 }
 

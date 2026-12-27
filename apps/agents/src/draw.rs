@@ -276,7 +276,9 @@ fn rest(app: &mut App, panes: Panes, page: &mut Page) {
     let top = foot(app);
     app.view.top.update("foot-top", top, page);
     let class = match has_one {
-        true => "w-full flex-col gap-1 p-2 rounded-xl border border-control-line bg-field",
+        true => {
+            "w-full flex-col gap-1 p-2 rounded-xl border border-control-line bg-field inside-fg-on-field"
+        }
         false => "hidden",
     };
     let props = [val("class", class)];
@@ -382,7 +384,7 @@ fn describe_time(time: i64) -> String {
             (_, true) => "%-d %b",
             _ => "%-d %b %Y",
         };
-        time.strftime(format).to_string()
+        time.strftime(&byo_kit::formats::shown(format)).to_string()
     })
 }
 

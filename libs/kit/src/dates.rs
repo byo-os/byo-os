@@ -110,21 +110,20 @@ impl Event {
 
 /// The day that weeks begin with, where someone is
 pub fn first_day() -> Weekday {
-    let names = ["LC_ALL", "LC_TIME", "LANG"];
-    let place = names
-        .iter()
-        .find_map(|n| std::env::var(n).ok().filter(|v| !v.is_empty()));
-    let place = place.unwrap_or_default();
-    let country = place
-        .split(['.', '@'])
-        .next()
-        .and_then(|p| p.split_once('_'));
-    match country.map(|c| c.1) {
-        Some(
-            "US" | "CA" | "MX" | "BR" | "CO" | "PE" | "VE" | "JP" | "KR" | "TW" | "HK" | "IN"
-            | "IL" | "ZA" | "PH" | "TH" | "SA" | "SG",
-        ) => Weekday::Sunday,
-        Some("EG" | "AE" | "IR" | "QA" | "KW") => Weekday::Saturday,
+    if let Some(formats) = crate::formats::heard() {
+        return formats.first_day;
+    }
+    first_day_in(&crate::formats::country_of(
+        &crate::formats::system().locale,
+    ))
+}
+
+/// The same in a country, which has two letters
+pub fn first_day_in(country: &str) -> Weekday {
+    match country {
+        "US" | "CA" | "MX" | "BR" | "CO" | "PE" | "VE" | "JP" | "KR" | "TW" | "HK" | "IN"
+        | "IL" | "ZA" | "PH" | "TH" | "SA" | "SG" => Weekday::Sunday,
+        "EG" | "AE" | "IR" | "QA" | "KW" => Weekday::Saturday,
         _ => Weekday::Monday,
     }
 }

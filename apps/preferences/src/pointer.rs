@@ -8,7 +8,7 @@ use byo_kit::props::get;
 use crate::looks::percent;
 use crate::parts::{card, row, slider, swatch, switch, wide_row};
 
-const SIZES: (f64, f64, f64) = (1.0, 4.0, 0.25);
+pub const SIZES: (f64, f64, f64) = (1.0, 4.0, 0.25);
 
 /// Without a color, it is black.
 const COLORS: [(&str, &str); 6] = [

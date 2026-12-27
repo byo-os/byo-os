@@ -5,13 +5,14 @@ use std::collections::HashMap;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::objects::{Object, is, text};
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::parts::{button, card, icon, label, plain_row, row, row_with_icon, select, switch};
+use crate::parts::{button, card, row, row_with_icon, select, switch};
+use crate::sheet::{Ask, Sheet};
 
-pub const KINDS: [&str; 8] = [
+pub const KINDS: [&str; 18] = [
     "radio",
     "network",
     "bluetooth-device",
@@ -20,26 +21,47 @@ pub const KINDS: [&str; 8] = [
     "battery",
     "power-profile",
     "backlight",
+    "audio-system",
+    "network-system",
+    "system-clock",
+    "system-language",
+    "print-system",
+    "printer",
+    "print-job",
+    "user-account",
+    "storage",
+    // Only on macOS, which has pages for what can't be changed here
+    "host-settings",
 ];
 
 #[derive(Default)]
 pub struct Hardware {
     pub tree: ObjectTree,
+    /// The page that someone looks at
+    page: String,
     /// The network that wants a password, and what was typed
-    asking: Option<(String, String)>,
+    pub asking: Option<(String, String)>,
     /// A field that should have the focus once it is there, and for whom
     pub focus: Option<(String, String)>,
-    seat: String,
+    pub seat: String,
     /// What didn't work, by object
-    errors: HashMap<String, String>,
+    pub errors: HashMap<String, String>,
     /// What `?connect` was for, by its number
     requests: HashMap<u64, String>,
     next: u64,
     /// Where someone has put a slider, and whether they have let go of it
     wanted: HashMap<String, (f64, bool)>,
+    /// Details of one network and so on, and what its requests were for
+    pub sheet: Sheet,
+    pub asks: HashMap<u64, Ask>,
+    /// Someone looks at how loud the microphone is.
+    is_listening: bool,
+    /// Also the networks that are too far away
+    pub has_all: bool,
+    pub query: String,
 }
 
-fn local(object: &Object) -> &str {
+pub fn local(object: &Object) -> &str {
     object.id.rsplit(':').next().unwrap_or(&object.id)
 }
 
@@ -48,10 +70,10 @@ fn slider(id: &str, level: f64, page: &mut Page) {
 }
 
 /// What an `error` of `?connect` means
-fn explain(error: &str) -> &'static str {
+pub fn explain(error: &str) -> &'static str {
     match error {
         "password" => "Incorrect password",
-        "not-supported" => "Requires a user name and a certificate, which isn’t supported yet",
+        "not-supported" => "This type of security isn’t supported",
         "timeout" => "Not responding",
         "refused" => "Pairing was declined",
         _ => "Couldn’t connect",
@@ -77,22 +99,34 @@ impl Hardware {
         self.tree.apply(&[command], str::to_owned, |_, _| ());
     }
 
-    fn all(&self, kind: &str) -> Vec<&Object> {
+    pub fn all(&self, kind: &str) -> Vec<&Object> {
         let mut all = self.tree.objects_of_type(kind);
         all.sort_by_key(|o| (text(o, "name").to_lowercase(), o.id.clone()));
         all
     }
 
-    fn radio(&self, kind: &str) -> Option<&Object> {
+    pub fn radio(&self, kind: &str) -> Option<&Object> {
         self.all("radio")
             .into_iter()
             .find(|r| text(r, "kind") == kind)
     }
 
+    pub fn first(&self, kind: &str) -> Option<&Object> {
+        self.all(kind).into_iter().next()
+    }
+
     /// Whether there is anything to show on a page
     pub fn has(&self, page: &str) -> bool {
         match page {
-            "network" => self.radio("wifi").is_some() || !self.all("network").is_empty(),
+            "wifi" => self.radio("wifi").is_some(),
+            "network" => {
+                let networks = self.all("network");
+                self.first("network-system").is_some()
+                    || networks.iter().any(|n| text(n, "kind") != "wifi")
+            }
+            "printers" => self.first("print-system").is_some(),
+            "users" => self.first("user-account").is_some(),
+            "storage" => self.first("storage").is_some(),
             "bluetooth" => self.radio("bluetooth").is_some(),
             "sound" => !self.all("audio-device").is_empty(),
             "power" => ["battery", "power-profile", "backlight"]
@@ -104,138 +138,99 @@ impl Hardware {
 
     /// Someone looks at a page now.
     pub fn enter(&mut self, page: &str, out: &SharedOut) {
+        page.clone_into(&mut self.page);
         self.errors.clear();
         self.asking = None;
-        let radio = match page {
-            "network" => self.radio("wifi"),
+        self.has_all = false;
+        self.query.clear();
+        // Some are only looked at from time to time.
+        let object = match page {
+            "wifi" => self.radio("wifi"),
             "bluetooth" => self.radio("bluetooth"),
+            "printers" => self.first("print-system"),
+            "users" => self.first("user-account"),
+            "storage" => self.first("storage"),
             _ => None,
         };
-        if let Some(id) = radio.map(|r| r.id.clone()) {
+        if let Some(id) = object.map(|r| r.id.clone()) {
             out.batch(|em| em.message("scan", &id, &[] as &[Prop]));
         }
+        if page == "sound" && !self.is_listening {
+            self.listen(out);
+        }
+    }
+
+    /// The window is gone.
+    pub fn leave(&mut self, out: &SharedOut) {
+        self.page.clear();
+        let mut page = Page::new(());
+        self.close_sheet(&mut page);
+        page.send(out);
+    }
+
+    /// Ask how loud the microphone is, as long as someone looks at that.
+    fn listen(&mut self, out: &SharedOut) {
+        let can = self.first("audio-system").is_some_and(|s| is(s, "levels"));
+        let input = match can && self.page == "sound" {
+            true => self.chosen("input").map(|d| d.id.clone()),
+            false => None,
+        };
+        self.is_listening = input.is_some();
+        if let Some(input) = input {
+            let number = self.number();
+            out.batch(|em| em.request("level", number, &input, &[] as &[Prop]));
+        }
+    }
+
+    /// `.level`. The next question comes a moment later.
+    pub fn hear_level(&mut self, props: &[Prop], out: &SharedOut) {
+        let peak = get(props, "peak").and_then(|p| p.parse::<f64>().ok());
+        let Some(peak) = peak.filter(|_| self.page == "sound") else {
+            self.is_listening = false;
+            return;
+        };
+        // Ears hear it like this, more or less.
+        let value = format!("{:.2}", peak.clamp(0.0, 1.0).sqrt());
+        out.batch(|em| {
+            em.patch("progress-bar", "input-level", &[val("value", value)])?;
+            em.upsert("timer", "level-time", &[val("delay", "80")])
+        });
+    }
+
+    /// The device that is used for a direction
+    fn chosen(&self, direction: &str) -> Option<&Object> {
+        let mut all = self.all("audio-device");
+        all.retain(|d| text(d, "direction") == direction);
+        let chosen = all.iter().find(|d| is(d, "chosen")).copied();
+        chosen.or(all.first().copied())
+    }
+
+    /// The number of the next request
+    pub fn number(&mut self) -> u64 {
+        self.next += 1;
+        self.next - 1
     }
 
     pub fn draw(&self, name: &str, page: &mut Page) {
         match name {
+            "wifi" => self.draw_wifi(page),
             "network" => self.draw_networks(page),
             "bluetooth" => self.draw_bluetooth(page),
             "sound" => self.draw_sound(page),
+            "printers" => self.draw_printers(page),
+            "users" => self.draw_users(page),
+            "storage" => self.draw_storage(page),
             _ => self.draw_power(page),
         }
+        self.draw_host(name, page);
     }
 
-    fn note(&self, object: &Object, state: String) -> String {
+    pub fn note(&self, object: &Object, state: String) -> String {
         match self.errors.get(&object.id) {
             Some(error) => explain(error).to_owned(),
             None if self.requests.values().any(|r| *r == object.id) => "Connecting…".to_owned(),
             None => state,
         }
-    }
-
-    fn draw_networks(&self, page: &mut Page) {
-        let networks = self.all("network");
-        let of = |kind: &str| -> Vec<&Object> {
-            let some = networks.iter().filter(|n| text(n, "kind") == kind);
-            some.copied().collect()
-        };
-        if let Some(wifi) = self.radio("wifi") {
-            let is_on = is(wifi, "on");
-            let mut all = of("wifi");
-            all.sort_by_key(|n| {
-                let strength: i32 = text(n, "strength").parse().unwrap_or(0);
-                (text(n, "state") == "available", !is(n, "saved"), -strength)
-            });
-            card("wifi", "Wi-Fi", page, |page| {
-                let names = "sf:wifi fd:network-wireless";
-                let note = match (is_on, all.is_empty()) {
-                    (true, true) => "No networks found",
-                    _ => "",
-                };
-                row_with_icon("wifi-main", names, "Wi-Fi", note, page, |page| {
-                    switch("radio-wifi", is_on, page);
-                });
-                for network in &all {
-                    self.draw_network(network, page);
-                }
-            });
-        }
-        for (kind, title) in [("wired", "Ethernet"), ("vpn", "VPN")] {
-            let all = of(kind);
-            if !all.is_empty() {
-                card(kind, title, page, |page| {
-                    for network in all {
-                        self.draw_network(network, page);
-                    }
-                });
-            }
-        }
-    }
-
-    fn draw_network(&self, network: &Object, page: &mut Page) {
-        let id = local(network);
-        let state = text(network, "state");
-        let note = match state {
-            "connected" => "Connected",
-            "connecting" => "Connecting…",
-            _ if is(network, "saved") => "Known network",
-            _ if is(network, "secure") => "",
-            _ => "Unsecured: others can see unencrypted data",
-        };
-        let strength: f64 = text(network, "strength").parse().unwrap_or(100.0);
-        let names = match text(network, "kind") {
-            "wired" => "sf:cable.connector fd:network-wired",
-            "vpn" => "sf:network.badge.shield.half.filled sf:lock.fill fd:network-vpn",
-            _ if is(network, "secure") => "sf:wifi fd:network-wireless-encrypted",
-            _ => "sf:wifi fd:network-wireless",
-        };
-        let note = self.note(network, note.to_owned());
-        // Weak ones are fainter.
-        let class = match strength {
-            ..35.0 => "opacity-40",
-            ..65.0 => "opacity-70",
-            _ => "",
-        };
-        plain_row(&format!("{id}-row"), page, |page| {
-            page.view(&format!("{id}-look"), "w-full flex flex-col", |page| {
-                let class_of_row = "w-full flex flex-row items-center gap-3";
-                page.view(&format!("{id}-thing"), class_of_row, |page| {
-                    page.view(
-                        &format!("{id}-faint"),
-                        &format!("flex-none {class}"),
-                        |page| {
-                            icon(&format!("{id}-icon"), names, page);
-                        },
-                    );
-                    label(id, text(network, "name"), &note, page);
-                    match state {
-                        "available" => {
-                            if is(network, "saved") && text(network, "kind") == "wifi" {
-                                button(&format!("forget-{id}"), "Forget", "ghost", page);
-                            }
-                            button(&format!("connect-{id}"), "Connect", "default", page);
-                        }
-                        _ => button(&format!("disconnect-{id}"), "Disconnect", "default", page),
-                    }
-                });
-                let is_asked = self.asking.as_ref().is_some_and(|(a, _)| *a == network.id);
-                if is_asked {
-                    let class = "w-full flex flex-row items-center gap-2 pt-3";
-                    page.view(&format!("{id}-ask"), class, |page| {
-                        let props = [
-                            val("placeholder", "Password"),
-                            val("purpose", "password"),
-                            val("class", "flex-1"),
-                            val("events", "input,change"),
-                            flag("autofocus"),
-                        ];
-                        page.put("text-field", &format!("password-{id}"), &props);
-                        button(&format!("cancel-{id}"), "Cancel", "default", page);
-                        button(&format!("join-{id}"), "Connect", "primary", page);
-                    });
-                }
-            });
-        });
     }
 
     fn draw_bluetooth(&self, page: &mut Page) {
@@ -246,14 +241,16 @@ impl Hardware {
         card("blue", "Bluetooth", page, |page| {
             let names = "fd:bluetooth sf:wave.3.right";
             row_with_icon("blue-main", names, "Bluetooth", "", page, |page| {
-                if is_on {
+                if is_on && !is(radio, "fixed") {
                     let label = match is(radio, "scanning") {
                         true => "Searching…",
                         false => "Search for Devices",
                     };
                     button("scan-bluetooth", label, "ghost", page);
                 }
-                switch("radio-bluetooth", is_on, page);
+                if !is(radio, "fixed") {
+                    switch("radio-bluetooth", is_on, page);
+                }
             });
         });
         let all = self.all("bluetooth-device");
@@ -296,8 +293,11 @@ impl Hardware {
             &note,
             page,
             |page| {
+                if is(device, "fixed") {
+                    return;
+                }
                 if is(device, "paired") {
-                    button(&format!("forget-{id}"), "Unpair", "ghost", page);
+                    button(&format!("details-{id}"), "Details…", "ghost", page);
                 }
                 let (what, label) = match is_connected {
                     true => ("disconnect", "Disconnect"),
@@ -324,7 +324,7 @@ impl Hardware {
             false => format!("{:.0}%", level * 100.0),
         };
         let stream = text(object, "name");
-        let is_stream = text(object, "direction").is_empty();
+        let is_stream = object.kind.as_type() == Some("audio-stream");
         let label = if is_stream { stream } else { "Volume" };
         row(&format!("{id}-volume"), label, &note, page, |page| {
             let label = if is_muted { "Unmute" } else { "Mute" };
@@ -336,23 +336,40 @@ impl Hardware {
     fn draw_sound(&self, page: &mut Page) {
         let devices = self.all("audio-device");
         for (direction, title) in [("output", "Output"), ("input", "Input")] {
-            let of: Vec<_> = devices
-                .iter()
-                .filter(|d| text(d, "direction") == direction)
-                .collect();
-            let Some(chosen) = of.iter().find(|d| is(d, "chosen")).or(of.first()) else {
+            let Some(chosen) = self.chosen(direction) else {
                 continue;
             };
+            let of = devices.iter().filter(|d| text(d, "direction") == direction);
             card(direction, title, page, |page| {
                 row(&format!("{direction}-device"), "Device", "", page, |page| {
-                    let names = of.iter().map(|d| format!("{}={}", d.id, text(d, "name")));
+                    let names = of.map(|d| format!("{}={}", d.id, text(d, "name")));
                     let names = names.collect::<Vec<_>>().join("\n");
                     select(&format!("choose-{direction}"), &names, &chosen.id, page);
                 });
                 self.draw_volume(chosen, page);
+                let has_levels = self.first("audio-system").is_some_and(|s| is(s, "levels"));
+                if direction == "input" && has_levels {
+                    row("input-meter", "Input level", "", page, |page| {
+                        let props = [val("value", "0"), val("class", "w-[110px] @md:w-[180px]")];
+                        page.put("progress-bar", "input-level", &props);
+                    });
+                }
             });
         }
-        let streams = self.all("audio-stream");
+        card("mixer", "", page, |page| {
+            row(
+                "mixer-r",
+                "Volume and connections of apps",
+                "",
+                page,
+                |page| {
+                    button("launch-mixer", "Open Audio Mixer", "default", page);
+                },
+            );
+        });
+        let mut streams = self.all("audio-stream");
+        // Audio Mixer shows those that record, too. Nothing can be done with fixed ones.
+        streams.retain(|s| text(s, "direction") != "input" && !is(s, "fixed"));
         if !streams.is_empty() {
             card("streams", "Apps", page, |page| {
                 for stream in streams {
@@ -418,21 +435,20 @@ impl Hardware {
         }
     }
 
-    fn find(&self, id: &str) -> Option<&Object> {
+    pub fn find(&self, id: &str) -> Option<&Object> {
         let all = KINDS.iter().flat_map(|k| self.tree.objects_of_type(k));
         all.into_iter().find(|o| local(o) == id)
     }
 
-    fn ask(&mut self, target: String) {
+    pub fn ask(&mut self, target: String) {
         let id = target.rsplit(':').next().unwrap_or(&target);
         self.focus = Some((format!("password-{id}"), self.seat.clone()));
         self.asking = Some((target, String::new()));
     }
 
-    fn connect(&mut self, target: String, password: Option<&str>, out: &SharedOut) {
+    pub fn connect(&mut self, target: String, password: Option<&str>, out: &SharedOut) {
         self.errors.remove(&target);
-        let number = self.next;
-        self.next += 1;
+        let number = self.number();
         let props: Vec<Prop> = password.map(|p| val("password", p)).into_iter().collect();
         out.batch(|em| em.request("connect", number, &target, &props));
         self.requests.insert(number, target);
@@ -440,18 +456,24 @@ impl Hardware {
 
     /// Requests are numbered here for all of Settings.
     pub fn launch(&mut self, app: String, props: &[Prop], out: &SharedOut) {
-        out.batch(|em| em.request("launch", self.next, &app, props));
-        self.next += 1;
+        let number = self.number();
+        out.batch(|em| em.request("launch", number, &app, props));
     }
 
-    /// `.connect`
-    pub fn answer(&mut self, number: u64, props: &[Prop]) {
+    /// `.connect`, and those that a sheet has asked for
+    pub fn answer(&mut self, number: u64, props: &[Prop], out: &SharedOut) {
+        if let Some(ask) = self.asks.remove(&number) {
+            return self.answer_sheet(&ask, props, out);
+        }
         let Some(target) = self.requests.remove(&number) else {
             return;
         };
         if let Some(error) = get(props, "error") {
-            if error == "password" {
-                self.ask(target.clone());
+            match error {
+                "password" => self.ask(target.clone()),
+                // Networks of companies want more than a password.
+                "login" => return self.open_join(Some(target), out),
+                _ => {}
             }
             self.errors.insert(target, error.to_owned());
         }
@@ -459,6 +481,9 @@ impl Hardware {
 
     /// Returns whether it was something of this.
     pub fn event(&mut self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> bool {
+        if self.sheet_event(kind, id, props, out) || self.system_event(kind, id, props, out) {
+            return true;
+        }
         let Some((what, name)) = id.split_once('-') else {
             return false;
         };
@@ -486,6 +511,24 @@ impl Hardware {
                 }
                 return true;
             }
+            ("press", "host", page) => {
+                if let Some(host) = self.first("host-settings") {
+                    tell("show", &host.id, &[val("page", page)]);
+                }
+                return true;
+            }
+            ("fire", "level", "time") => {
+                self.listen(out);
+                return true;
+            }
+            ("press", "wifi", "all") => {
+                self.has_all = true;
+                return true;
+            }
+            ("input", "wifi", "find") => {
+                value.clone_into(&mut self.query);
+                return true;
+            }
             ("change", "choose", _) => {
                 tell("set", value, &[val("chosen", "true")]);
                 return true;
@@ -500,15 +543,19 @@ impl Hardware {
             ("press", "connect") => {
                 let needs_password =
                     is(object, "secure") && !is(object, "saved") && text(object, "kind") == "wifi";
+                let is_enterprise = text(object, "security") == "enterprise";
                 self.errors.remove(&target);
-                if needs_password {
+                if needs_password && is_enterprise {
+                    self.open_join(Some(target), out);
+                } else if needs_password {
                     self.seat = get(props, "seat").unwrap_or_default().to_owned();
                     self.ask(target);
                 } else {
                     self.connect(target, None, out);
                 }
             }
-            ("press", "disconnect" | "forget") => tell(what, &target, &[]),
+            ("press", "disconnect") => tell(what, &target, &[]),
+            ("press", "details") => self.open_details(target, out),
             ("press", "cancel") => self.asking = None,
             ("input", "password") => self.asking = Some((target, value.to_owned())),
             ("press", "join") | ("change", "password") => {

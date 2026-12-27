@@ -16,6 +16,7 @@ pub const BATTERY: Source = Source {
     name: UPOWER,
     manager: None,
     objects: &[(DISPLAY, DEVICE)],
+    is_lazy: false,
 };
 
 pub const PROFILES_NAME: &str = "org.freedesktop.UPower.PowerProfiles";
@@ -24,6 +25,7 @@ pub const PROFILES: Source = Source {
     name: PROFILES_NAME,
     manager: None,
     objects: &[(PROFILES_PATH, PROFILES_NAME)],
+    is_lazy: false,
 };
 
 /// All batteries of the computer together

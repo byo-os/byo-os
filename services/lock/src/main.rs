@@ -125,6 +125,8 @@ pub struct Screen {
     pub is_light: bool,
     size: (u32, u32),
     wall: Wall,
+    /// Pictures of `byo-wallpapers`, by the IDs of their objects. They come before those in the settings.
+    from_web: HashMap<String, Vec<Prop>>,
     pub image: Option<Image>,
     pub is_bright: bool,
     faces: HashMap<String, Option<Image>>,
@@ -144,7 +146,8 @@ pub struct Screen {
 impl Screen {
     pub fn new(out: SharedOut, mode: Mode, begin: Begin) -> Self {
         out.batch(|em| {
-            em.observe_many(&["appearance", "key-bindings", "screen"])?;
+            em.observe_many(&["appearance", "key-bindings", "screen", "wallpaper"])?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             for (id, domain, key, default) in SETTINGS {
                 em.upsert(
                     "setting",
@@ -198,6 +201,7 @@ impl Screen {
             is_light: false,
             size: (0, 0),
             wall: Wall::default(),
+            from_web: HashMap::new(),
             image: None,
             is_bright: false,
             faces: HashMap::new(),
@@ -607,6 +611,15 @@ impl Screen {
             size: self.size,
             is_light: self.is_light,
         };
+        let wall = match self.of_web() {
+            Some(picture) => Wall {
+                path: get(picture, "path").map(PathBuf::from),
+                fit: get(picture, "fit").unwrap_or_default().to_owned(),
+                color: None,
+                ..wall
+            },
+            None => wall,
+        };
         if wall == self.wall || wall.size.0 == 0 || wall.size.1 == 0 {
             return;
         }
@@ -617,6 +630,13 @@ impl Screen {
                 let _ = inputs.send(Input::Wall(wall, picture));
             });
         }
+    }
+
+    /// The one for the main screen, or for all of them
+    fn of_web(&self) -> Option<&Vec<Prop>> {
+        let main = self.known.main().map(|s| s.id.as_str());
+        let is_here = |p: &&Vec<Prop>| get(p, "screen").is_none_or(|s| Some(s) == main);
+        self.from_web.values().find(is_here)
     }
 
     pub fn painted(&mut self, wall: &Wall, picture: &Picture) {
@@ -662,6 +682,14 @@ impl Screen {
             return self.draw_sides();
         }
         match command {
+            Command::Upsert { kind, id, props } if kind == "wallpaper" => {
+                self.from_web.insert(id.to_string(), props);
+                self.draw_wall();
+            }
+            Command::Destroy { kind, id } if kind == "wallpaper" => {
+                self.from_web.remove(&*id);
+                self.draw_wall();
+            }
             Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. } => {
                 match &*kind {
                     "appearance" => {

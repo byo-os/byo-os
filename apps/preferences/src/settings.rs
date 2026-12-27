@@ -8,7 +8,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 61] = [
+const KEYS: [(&str, &str, &str); 83] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -16,6 +16,8 @@ const KEYS: [(&str, &str, &str); 61] = [
     ("appearance", "window-animation", ""),
     ("appearance", "window-zoom", ""),
     ("appearance", "window-buttons", ""),
+    ("appearance", "menu-bar", ""),
+    ("appearance", "menu-bar-style", ""),
     ("desktop", "wallpaper", ""),
     ("desktop", "wallpaper-dark", ""),
     ("desktop", "fit", "cover"),
@@ -26,11 +28,16 @@ const KEYS: [(&str, &str, &str); 61] = [
     ("desktop", "descending", "false"),
     ("desktop", "stacks", "false"),
     ("desktop", "stack-by", "kind"),
+    ("wallpapers", "source", "off"),
+    ("wallpapers", "topic", ""),
+    ("wallpapers", "change", "day"),
+    ("wallpapers", "dark", "false"),
+    ("wallpapers", "per-screen", "false"),
     ("display", "scale", "1"),
     ("display", "rendering", "mixed"),
     // A list
     ("display", "screens", ""),
-    ("dock", "position", "bottom"),
+    ("dock", "position", "auto"),
     ("dock", "autohide", "false"),
     ("dock", "minimize-into-app", "false"),
     ("dock", "background", "true"),
@@ -45,6 +52,14 @@ const KEYS: [(&str, &str, &str); 61] = [
     ("panel", "hide", "fullscreen"),
     ("panel", "logo", ""),
     ("panel", "do-not-disturb", "false"),
+    ("panel", "clock-weekday", "true"),
+    ("panel", "clock-date", "true"),
+    ("panel", "clock-seconds", "false"),
+    ("region", "locale", "auto"),
+    ("region", "clock", "auto"),
+    ("region", "date", "auto"),
+    ("region", "temperature", "auto"),
+    ("region", "units", "auto"),
     ("calendar", "week-starts-on", "auto"),
     ("shelf", "show", "edge"),
     ("shelf", "side", "auto"),
@@ -55,6 +70,13 @@ const KEYS: [(&str, &str, &str); 61] = [
     ("windows", "corner-bottom-left", "none"),
     ("windows", "corner-bottom-right", "none"),
     ("text", "spelling", "auto"),
+    ("dictation", "enabled", "false"),
+    ("dictation", "shortcut", "Control*2"),
+    ("dictation", "language", "system"),
+    ("dictation", "model", "balanced"),
+    ("speech", "voice", "auto"),
+    ("speech", "rate", "1"),
+    ("speech", "controls", "true"),
     ("files", "open-archives", "extract"),
     ("search", "content", "true"),
     ("lock", "after", "10"),
@@ -186,7 +208,7 @@ mod tests {
         let mut settings = Settings::default();
         settings.start(&out);
         assert!(
-            take().contains("+setting set-dock-position domain=dock key=position default=bottom")
+            take().contains("+setting set-dock-position domain=dock key=position default=auto")
         );
         // One name is the start of another.
         assert_eq!(settings.get("desktop-wallpaper"), "");
