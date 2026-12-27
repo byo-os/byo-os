@@ -5,6 +5,7 @@ use std::collections::{BTreeSet, HashMap};
 use std::ops::Range;
 use std::path::PathBuf;
 use std::sync::{Arc, OnceLock};
+use std::time::SystemTime;
 
 use spellbook::Dictionary;
 use unicode_segmentation::UnicodeSegmentation;
@@ -23,6 +24,9 @@ struct Language {
 
 type Languages = Arc<OnceLock<Vec<Language>>>;
 
+/// When something in each of the folders came or went, if they are there
+type Times = Vec<Option<SystemTime>>;
+
 /// It is empty until the dictionaries have been read.
 #[derive(Default)]
 pub struct Spelling {
@@ -31,6 +35,10 @@ pub struct Spelling {
     known: RefCell<HashMap<String, bool>>,
     /// What someone has added
     learned: RefCell<BTreeSet<String>>,
+    /// The setting, once it is known
+    wanted: RefCell<Option<String>>,
+    /// What the folders were like when they were looked into
+    times: RefCell<Times>,
 }
 
 /// Some number for the letters that belong together
@@ -49,9 +57,15 @@ fn folders() -> Vec<PathBuf> {
     let own = var("XDG_DATA_HOME").or_else(|| Some(var("HOME")? + "/.local/share"));
     let all = var("XDG_DATA_DIRS").unwrap_or_else(|| "/usr/local/share:/usr/share".into());
     let all = own.into_iter().chain(all.split(':').map(str::to_owned));
-    let names = ["hunspell", "myspell/dicts", "myspell"];
+    // Ours are those that the settings have downloaded.
+    let names = ["hunspell", "myspell/dicts", "myspell", "byo/dictionaries"];
     all.flat_map(|dir| names.map(|name| PathBuf::from(&dir).join(name)))
         .collect()
+}
+
+fn times(folders: &[PathBuf]) -> Times {
+    let time = |f: &PathBuf| f.metadata().and_then(|m| m.modified()).ok();
+    folders.iter().map(time).collect()
 }
 
 /// Names of those that there are, such as `en_US`
@@ -155,6 +169,9 @@ impl Spelling {
     /// `auto` is for the languages of the system, and `off` for none. Reading them takes a while, so
     /// that happens elsewhere.
     pub fn set_languages(&self, value: &str) {
+        self.wanted.replace(Some(value.to_owned()));
+        let folders = folders();
+        self.times.replace(times(&folders));
         let languages = Languages::default();
         self.languages.replace(languages.clone());
         self.known.borrow_mut().clear();
@@ -164,12 +181,23 @@ impl Spelling {
             _ => value.split_whitespace().map(str::to_owned).collect(),
         };
         std::thread::spawn(move || {
-            let paths = choose(&wanted, &installed(&folders()));
+            let paths = choose(&wanted, &installed(&folders));
             if paths.is_empty() {
                 tracing::info!("there is no dictionary for {}", wanted.join(", "));
             }
             languages.set(paths.iter().filter_map(read).collect()).ok();
         });
+    }
+
+    /// Read them again if one was installed or removed since then.
+    pub fn look_again(&self) {
+        let wanted = self.wanted.borrow().clone();
+        let Some(wanted) = wanted.filter(|w| !matches!(w.as_str(), "off" | "false")) else {
+            return;
+        };
+        if times(&folders()) != *self.times.borrow() {
+            self.set_languages(&wanted);
+        }
     }
 
     #[cfg(test)]
@@ -322,6 +350,21 @@ mod tests {
         assert_eq!(wrong(&s, "wrod"), ["wrod"]);
         // Without a dictionary, nothing is wrong.
         assert!(Spelling::default().wrong("wrod").is_empty());
+    }
+
+    #[test]
+    fn new_ones_are_noticed() {
+        let folder = std::env::temp_dir().join(format!("byo-spelling-{}", std::process::id()));
+        let folders = [folder.join("byo/dictionaries")];
+        let before = times(&folders);
+        assert_eq!(before, [None]);
+        std::fs::create_dir_all(&folders[0]).unwrap();
+        assert_ne!(times(&folders), before);
+        std::fs::remove_dir_all(folder).unwrap();
+        // Without the setting, nobody wants any.
+        let spelling = Spelling::default();
+        spelling.look_again();
+        assert!(spelling.languages.borrow().get().is_none());
     }
 
     #[test]

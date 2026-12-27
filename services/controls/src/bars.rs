@@ -128,10 +128,10 @@ fn common_class(name: &str, is_open: bool) -> &'static str {
     match (name, is_open) {
         ("flexible-space", false) => "flex-1 h-px",
         ("flexible-space", true) => {
-            "flex-1 min-w-4 h-8 rounded-lg border border-dashed border-line-strong"
+            "flex-1 min-w-4 h-tool rounded-lg border border-dashed border-line-strong"
         }
         ("space", false) => "w-4 h-px shrink-0",
-        ("space", true) => "w-4 h-8 shrink-0 rounded-md border border-dashed border-line-strong",
+        ("space", true) => "w-4 h-tool shrink-0 rounded-md border border-dashed border-line-strong",
         _ => "w-px h-5 shrink-0 skin-separator",
     }
 }
@@ -290,13 +290,13 @@ impl Bar {
             true => ("h-full", "resize,dragover"),
             false => ("", "resize"),
         };
-        let class = format!("flex-row flex-1 min-w-0 items-center gap-2 {class}");
+        let class = format!("flex-row flex-1 min-w-0 items-center gap-tool {class}");
         [Prop::val("class", class), Prop::val("events", events)]
     }
 
     fn root_props(&self) -> [Prop; 3] {
         let class = format!(
-            "min-h-8 shrink-0 flex-row items-center gap-2 skin-toolbar {}",
+            "min-h-tool shrink-0 flex-row items-center gap-tool skin-toolbar {}",
             self.get("class")
         );
         [

@@ -3,7 +3,7 @@
 A `toolbar` has what an app wants to have at hand, and people can change what is in it:
 
 ```
-+toolbar bar name="org.byo.Agenda" window=w class="w-full h-safe-top-or-12 px-safe-top-or-3" {
++toolbar bar name="org.byo.Agenda" window=w class="w-full h-safe-top-or-toolbar px-safe-top-or-toolbar" {
   +toolbar-item title label="Title" flexible always { +text heading content="December 2026" }
   +button-group steps label="Go" separators {
     +button back icon="sf:chevron.left fd:go-previous" label="Previous"
@@ -31,7 +31,7 @@ Its `class` says how large it is, and what is around it. The one above is at the
 ## What is in it
 
 - `button` and `button-group`, as [always](BUTTONS.md). They are bubbles here.
-- `toolbar-item` for anything else.
+- `toolbar-item` for anything else. Titles of files are a [`document-title`](../windows/WINDOWS.md#files-in-titles) in one.
 - `toolbar-space`, which is 16 px wide, or takes all that is left if it is `flexible`.
 - `toolbar-separator`, a line.
 

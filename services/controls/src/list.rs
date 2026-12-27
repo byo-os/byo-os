@@ -7,10 +7,13 @@
 use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write as _;
 use std::io::{self, Write};
+use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo::byo_write;
 use byo::emitter::Emitter;
 
+use crate::expand::split_classes;
 use crate::state::{expansion_prefix, number};
 
 /// More than this many pixels, and graphics cards count them wrong.
@@ -121,7 +124,81 @@ struct Column {
 /// How narrow a column can be
 const NARROWEST: f64 = 40.0;
 
-const HEADER_HEIGHT: f64 = 28.0;
+/// How far beyond what can be seen there are items after the app was asked, and how much of that has
+/// to be left before it is asked again, as parts of what can be seen. Until new ones are there, with
+/// their icons, someone who scrolls fast may have come far.
+const ASKED: f64 = 1.5;
+const NEEDED: f64 = 0.75;
+/// The same after a jump to somewhere else, such as while someone drags the thumb. Those are there
+/// sooner, and the others come next.
+const FIRST: f64 = 0.25;
+/// How long an app has to make what it was asked for, before it is asked for something else
+const PATIENCE: Duration = Duration::from_secs(1);
+/// How much longer to wait for items that an app says it has made, in milliseconds. They come later if
+/// earlier ones still wait for their icons. An app may also have none.
+const LATE: u32 = 500;
+
+/// How much space there is around the items of a list without a theme: that of `p-list`, see `THEME.md`.
+const USUAL_SPACE: f64 = 6.0;
+
+/// How much space is around the items, in pixels. It scrolls with them.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+struct Space {
+    top: f64,
+    right: f64,
+    bottom: f64,
+    left: f64,
+}
+
+impl Space {
+    /// From classes such as `px-3` and `pt-[7px]`. `usual` is that of `p-list`. Those that depend on something else,
+    /// such as `pb-safe`, aren't known here.
+    fn parse(classes: &str, usual: f64) -> Self {
+        let mut space = Self::default();
+        for class in classes.split_whitespace() {
+            let Some((name, size)) = class.split_once('-') else {
+                continue;
+            };
+            let exact = size.strip_prefix('[').and_then(|s| s.strip_suffix("px]"));
+            let size = match (exact, size) {
+                (Some(size), _) => number(size),
+                (None, "px") => Some(1.0),
+                (None, "list") => Some(usual),
+                (None, _) => number(size).map(|n| n * 4.0),
+            };
+            let Some(size) = size else {
+                continue;
+            };
+            let has = |sides: [&str; 3]| sides.contains(&name);
+            if has(["p", "py", "pt"]) {
+                space.top = size;
+            }
+            if has(["p", "py", "pb"]) {
+                space.bottom = size;
+            }
+            if has(["p", "px", "pl"]) {
+                space.left = size;
+            }
+            if has(["p", "px", "pr"]) {
+                space.right = size;
+            }
+        }
+        space
+    }
+
+    /// The classes for the same space at both sides, but not above and below
+    fn sides(classes: &str) -> String {
+        let side = |class: &str| match class.strip_prefix("p-") {
+            Some(size) => Some(format!("px-{size}")),
+            None if ["px-", "pl-", "pr-"].iter().any(|p| class.starts_with(p)) => {
+                Some(class.to_owned())
+            }
+            None => None,
+        };
+        let sides: Vec<String> = classes.split_whitespace().filter_map(side).collect();
+        sides.join(" ")
+    }
+}
 
 struct List {
     /// Empty if it isn't a table
@@ -138,16 +215,23 @@ struct List {
     anchor: usize,
     current: Option<usize>,
     has_focus: bool,
-    /// Of what can be seen.
+    /// How wide the items can be, and how high what can be seen is.
     size: (f64, f64),
+    space: Space,
     /// The scroll-view that it is in.
     view: String,
     scroll: f64,
-    /// The items that the app was last asked for.
     /// Which item was pressed, and where, while it can still be dragged. The flag says that it was
     /// selected before, maybe with others that are dragged as well.
     pressed: Option<(usize, (f64, f64), bool)>,
+    /// The items that the app was last asked for.
     asked: Option<(usize, usize)>,
+    /// The `!range` that the app hasn't acknowledged yet, and since when
+    waits: Option<(u64, Instant)>,
+    /// The app has acknowledged one before, so it is worth waiting for that.
+    answers: bool,
+    /// The last one is acknowledged, but the items aren't there yet.
+    is_late: bool,
 }
 
 struct Item {
@@ -157,6 +241,8 @@ struct Item {
     class: String,
     /// Someone changes it, so it doesn't look as if it were selected.
     is_editing: bool,
+    /// How it gets to another place, if that isn't at once: the `transition` that the app wants
+    moves: String,
     /// What it looks like now.
     shown: Vec<Prop>,
 }
@@ -168,6 +254,8 @@ pub struct Lists {
     /// Which list or item the parts of an expansion belong to.
     parts: HashMap<String, String>,
     sequences: HashMap<&'static str, u64>,
+    /// How much the theme wants around the items, if it says that.
+    space: Option<f64>,
 }
 
 fn flag(props: &[Prop], name: &str) -> bool {
@@ -254,8 +342,11 @@ impl List {
     fn draw_header(&self, em: &mut Emitter<impl Write>) -> io::Result<()> {
         let part = |name: String| format!("{}-{name}", self.prefix);
         let sorted = self.props.get("sort").map(String::as_str);
-        let class = "relative w-full shrink-0 flex-row skin-list-header";
-        let head = [Prop::val("class", class), px("height", HEADER_HEIGHT)];
+        // It goes from edge to edge, but its columns are where those of the items are.
+        let sides = Space::sides(&self.classes().1);
+        let class =
+            format!("relative w-full h-list-header shrink-0 flex-row skin-list-header {sides}");
+        let head = [Prop::val("class", class)];
         em.upsert_with("view", &part("head".into()), &head, |em| {
             for (i, column) in self.columns.iter().enumerate() {
                 let mut props = self.cell(i, "skin-list-header-cell").to_vec();
@@ -295,7 +386,7 @@ impl List {
                         "class",
                         "absolute top-0 h-full w-[9px] flex-row justify-center items-center",
                     ),
-                    px("left", end - 5.0),
+                    px("left", self.space.left + end - 5.0),
                     Prop::val("cursor", "col-resize"),
                     Prop::val("events", "pointerdown, pointermove, pointerup, dblclick"),
                 ];
@@ -327,9 +418,32 @@ impl List {
         (rows as f64 * self.item_height()).min(MAX_LENGTH)
     }
 
-    fn update(&mut self, props: HashMap<String, String>) {
+    /// The classes for what is around it, and those for what is scrolled, such as paddings
+    fn classes(&self) -> (String, String) {
+        let class = self.props.get("class").map_or("", String::as_str);
+        let (around, inside) = split_classes(class);
+        // What is selected doesn't touch the edges.
+        let space = if self.is_grid() { "" } else { "p-list " };
+        (around, format!("{space}{inside}"))
+    }
+
+    /// Returns whether there is another space around the items now.
+    fn set_space(&mut self, usual: f64) -> bool {
+        let new = Space::parse(&self.classes().1, usual);
+        let old = std::mem::replace(&mut self.space, new);
+        if self.size.0 > 0.0 {
+            // What they are in is as wide as before.
+            let more = old.left + old.right - new.left - new.right;
+            self.size.0 = (self.size.0 + more).max(0.0);
+        }
+        old != new
+    }
+
+    /// `space` is that of `p-list`.
+    fn update(&mut self, props: HashMap<String, String>, space: f64) {
         let before = self.props.get("selected").cloned();
         self.props = props;
+        self.set_space(space);
         self.count = self.length("count", 0.0) as usize;
         if !self.is_grid() {
             self.read_columns();
@@ -389,10 +503,26 @@ impl List {
         }
         props.push(px("top", row as f64 * self.item_height()));
         props.push(px("height", self.item_height()));
+        if !item.moves.is_empty() {
+            props.push(Prop::val("transition", item.moves.clone()));
+        }
         if item.index >= self.count {
             props.push(Prop::flag("hidden"));
         }
         props
+    }
+
+    /// Where a new item comes from, if it comes out of another one: how `enter` says it
+    fn way_from(&self, from: usize, to: usize) -> String {
+        let columns = self.columns();
+        let width = match self.is_grid() {
+            true => (self.size.0 / columns as f64).max(self.length("item-width", 112.0)),
+            false => 0.0,
+        };
+        let far = |from: usize, to: usize, size: f64| ((from as f64 - to as f64) * size).round();
+        let x = far(from % columns, to % columns, width);
+        let y = far(from / columns, to / columns, self.item_height());
+        format!("translate-x-[{x}px] translate-y-[{y}px] scale-[0.6] opacity-0")
     }
 
     /// The first and the last item that are at most `margin` away from what can be seen.
@@ -400,19 +530,22 @@ impl List {
         let last = self.count.checked_sub(1)?;
         let row = |y: f64| (y.max(0.0) / self.item_height()) as usize;
         let columns = self.columns();
-        let first = row(self.scroll - margin) * columns;
-        let end = (row(self.scroll + self.size.1 + margin) + 1).saturating_mul(columns) - 1;
+        let scroll = self.scroll - self.space.top;
+        let first = row(scroll - margin) * columns;
+        let end = (row(scroll + self.size.1 + margin) + 1).saturating_mul(columns) - 1;
         Some((first.min(last), end.min(last)))
     }
 
     /// Where to scroll for an item to be seen, if it can't be now.
     fn scroll_for(&self, index: usize) -> Option<f64> {
         let height = self.item_height();
+        // With the space around it, so that one gets to both ends.
         let top = (index / self.columns()) as f64 * height;
+        let end = top + self.space.top + height + self.space.bottom;
         let to = if top < self.scroll {
             top
-        } else if top + height > self.scroll + self.size.1 {
-            (top + height - self.size.1).max(0.0)
+        } else if end > self.scroll + self.size.1 {
+            (end - self.size.1).max(0.0)
         } else {
             return None;
         };
@@ -431,7 +564,8 @@ impl List {
             };
         };
         let columns = self.columns();
-        let page = (self.size.1 / self.item_height()).floor().max(1.0) as usize * columns;
+        let high = self.size.1 - self.space.top - self.space.bottom;
+        let page = (high / self.item_height()).floor().max(1.0) as usize * columns;
         Some(match key {
             "ArrowUp" => at.checked_sub(columns).unwrap_or(at),
             "ArrowDown" if at + columns <= last => at + columns,
@@ -554,6 +688,7 @@ impl Lists {
                 prefix: prefix.clone(),
                 index: index.unwrap_or(0),
                 is_editing: props.contains_key("editing"),
+                moves: props.remove("moves").unwrap_or_default(),
                 class: props.remove("class").unwrap_or_default(),
                 shown: Vec::new(),
             };
@@ -564,6 +699,10 @@ impl Lists {
             }
             let mut shown = item.shown.clone();
             let list = self.lists.get(&item.list);
+            let from = props.get("from").and_then(|f| f.parse().ok());
+            if let (Some(from), Some(list)) = (from, list) {
+                shown.push(Prop::val("enter", list.way_from(from, item.index)));
+            }
             let is_draggable = list.is_some_and(|l| l.props.contains_key("draggable"));
             shown.extend(is_draggable.then(|| Prop::flag("draggable")));
             let events = match is_draggable {
@@ -572,8 +711,10 @@ impl Lists {
             };
             shown.push(Prop::val("events", events));
             self.parts.insert(format!("{prefix}-root"), id.to_owned());
+            let index = item.index;
+            let of = item.list.clone();
             self.items.insert(id.to_owned(), item);
-            return Emitter::new(out).frame(|em| {
+            Emitter::new(&mut *out).frame(|em| {
                 em.expanded_with(seq, |em| {
                     em.upsert_with("view", &format!("{prefix}-root"), &shown, |em| {
                         for (i, column, list) in list
@@ -590,9 +731,16 @@ impl Lists {
                         em.pop()
                     })
                 })
-            });
+            })?;
+            let asked = list.filter(|l| l.is_late).and_then(|l| l.asked);
+            let is_end = asked.is_some_and(|(first, last)| index == first || index == last);
+            if is_end && self.has_asked(&of) {
+                self.go_on(out, &of)?;
+            }
+            return Ok(());
         }
 
+        let space = self.space.unwrap_or(USUAL_SPACE);
         let list = self.lists.entry(id.to_owned()).or_insert_with(|| List {
             columns: Vec::new(),
             resizing: None,
@@ -606,13 +754,17 @@ impl Lists {
             current: None,
             has_focus: false,
             size: (0.0, 0.0),
+            space: Space::default(),
             view: String::new(),
             scroll: 0.0,
             asked: None,
+            waits: None,
+            answers: false,
+            is_late: false,
             pressed: None,
         });
         list.kind = kind;
-        list.update(props);
+        list.update(props, space);
         for part in ["root", "scroll", "content", "actions"] {
             let part = format!("{prefix}-{part}");
             self.parts.insert(part, id.to_owned());
@@ -621,13 +773,11 @@ impl Lists {
             self.parts.insert(format!("{prefix}-h{i}"), id.to_owned());
             self.parts.insert(format!("{prefix}-g{i}"), id.to_owned());
         }
-        let class = list.props.get("class").map_or("", String::as_str);
-        // What is selected doesn't touch the edges.
-        let space = if list.is_grid() { "" } else { "p-1.5" };
+        let (around, inside) = list.classes();
         let mut root = vec![
             Prop::val(
                 "class",
-                format!("relative flex flex-col overflow-clip {space} skin-list {class}"),
+                format!("relative flex flex-col overflow-clip skin-list {around}"),
             ),
             Prop::val("events", "keydown, focus, blur, pointerdown"),
             Prop::flag("focusable"),
@@ -652,7 +802,7 @@ impl Lists {
                     }
                     // It tells this daemon anyway, without events to itself.
                     let class = [
-                        Prop::val("class", "flex-1 min-h-0"),
+                        Prop::val("class", format!("flex-1 min-h-0 {inside}")),
                         Prop::val("events", "none"),
                     ];
                     em.upsert_with("scroll-view", &format!("{prefix}-scroll"), &class, |em| {
@@ -687,10 +837,20 @@ impl Lists {
                     .try_for_each(|(part, props)| em.patch("view", part, props))
             })?;
         }
-        if list.size.1 <= 0.0 {
+        self.ask(out, id)
+    }
+
+    /// Ask for items that will be needed soon. The app gets one `!range` after the other, or it would
+    /// make items for all places that someone has only scrolled past.
+    fn ask(&mut self, out: Out, id: &str) -> io::Result<()> {
+        let Some(list) = self.lists.get_mut(id) else {
+            return Ok(());
+        };
+        let is_busy = list.waits.is_some_and(|w| w.1.elapsed() < PATIENCE);
+        if list.size.1 <= 0.0 || (list.answers && is_busy) {
             return Ok(());
         }
-        let needed = list.near(list.size.1 / 4.0);
+        let needed = list.near(list.size.1 * NEEDED);
         let is_there = match (needed, list.asked) {
             (Some(needed), Some(asked)) => asked.0 <= needed.0 && needed.1 <= asked.1,
             (None, None) => true,
@@ -699,15 +859,92 @@ impl Lists {
         if is_there {
             return Ok(());
         }
-        list.asked = list.near(list.size.1);
+        let is_far = match (list.near(0.0), list.asked) {
+            (Some(seen), Some(asked)) => seen.1 < asked.0 || asked.1 < seen.0,
+            _ => false,
+        };
+        // Without an answer, nothing would ask for the rest.
+        let margin = if is_far && list.answers { FIRST } else { ASKED };
+        list.asked = list.near(list.size.1 * margin);
         let Some((first, last)) = list.asked else {
             return Ok(());
         };
+        let seq = self.sequences.get("range").copied().unwrap_or(0);
+        list.waits = Some((seq, Instant::now()));
+        list.is_late = false;
         let props = [
             Prop::val("first", first.to_string()),
             Prop::val("last", last.to_string()),
         ];
         self.event(out, "range", id, &props)
+    }
+
+    /// An app has acknowledged a `!range`.
+    pub fn answered(&mut self, out: Out, seq: u64) -> io::Result<()> {
+        let waits = |l: &List| l.waits.is_some_and(|w| w.0 == seq);
+        let Some((id, list)) = self.lists.iter_mut().find(|(_, l)| waits(l)) else {
+            return Ok(());
+        };
+        list.answers = true;
+        let id = id.clone();
+        list.is_late = true;
+        let timer = format!("{}-late", list.prefix);
+        if self.has_asked(&id) {
+            return self.go_on(out, &id);
+        }
+        Emitter::new(out)
+            .frame(|em| byo_write!(em, +timer {timer.as_str()} delay={LATE.to_string()}))
+    }
+
+    /// Whether the first and the last item that an app was asked for are there.
+    fn has_asked(&self, id: &str) -> bool {
+        let Some((first, last)) = self.lists.get(id).and_then(|l| l.asked) else {
+            return true;
+        };
+        let has = |index| {
+            self.items
+                .values()
+                .any(|i| i.index == index && i.list == id)
+        };
+        has(first) && has(last)
+    }
+
+    /// All that the app was asked for is there. By now, other items may be needed.
+    fn go_on(&mut self, out: Out, id: &str) -> io::Result<()> {
+        if let Some(list) = self.lists.get_mut(id) {
+            list.waits = None;
+            list.is_late = false;
+        }
+        self.ask(out, id)
+    }
+
+    /// The items of the list with this prefix don't seem to come.
+    pub fn on_late(&mut self, out: Out, prefix: &str) -> io::Result<()> {
+        let is_it = |l: &List| l.is_late && l.prefix == prefix;
+        let Some((id, _)) = self.lists.iter().find(|(_, l)| is_it(l)) else {
+            return Ok(());
+        };
+        let id = id.clone();
+        self.go_on(out, &id)
+    }
+
+    /// The theme wants another space around items. The compositor knows that by itself, except for where what is
+    /// `absolute` has to be.
+    pub fn set_space(&mut self, out: Out, space: Option<f64>) -> io::Result<()> {
+        if self.space == space {
+            return Ok(());
+        }
+        self.space = space;
+        let usual = space.unwrap_or(USUAL_SPACE);
+        let changed = self.lists.iter_mut();
+        let changed = changed.filter_map(|(id, l)| l.set_space(usual).then(|| id.clone()));
+        for id in changed.collect::<Vec<_>>() {
+            if !self.lists[&id].columns.is_empty() {
+                self.show_widths(&mut *out, &id, 0)?;
+            }
+            self.refresh(&mut *out, &id)?;
+        }
+        Ok(())
     }
 
     /// The scroll-view of a list has another size, or is somewhere else.
@@ -727,7 +964,10 @@ impl Lists {
         }
         let height = list.height();
         let first = (!list.columns.is_empty()).then(|| list.width_of(0));
-        list.size = size.unwrap_or(list.size);
+        if let Some((width, height)) = size {
+            let sides = list.space.left + list.space.right;
+            list.size = ((width - sides).max(0.0), height);
+        }
         let is_other = first.is_some_and(|f| f != list.width_of(0));
         list.scroll = scroll.unwrap_or(list.scroll).max(0.0);
         if list.height() != height {
@@ -740,7 +980,11 @@ impl Lists {
         if is_other {
             self.show_widths(&mut *out, id, 0)?;
         }
-        self.refresh(out, id)
+        // Items don't change from scrolling.
+        match size {
+            Some(_) => self.refresh(out, id),
+            None => self.ask(out, id),
+        }
     }
 
     /// Something was done with the header of a table. `None` if this isn't about one. Otherwise,
@@ -829,7 +1073,7 @@ impl Lists {
                 end += list.width_of(i);
                 if i >= at {
                     let part = format!("{}-g{i}", list.prefix);
-                    em.patch("view", &part, &[px("left", end - 5.0)])?;
+                    em.patch("view", &part, &[px("left", list.space.left + end - 5.0)])?;
                 }
             }
             for item in self.items.values().filter(|i| i.list == id) {
@@ -1016,11 +1260,16 @@ impl Lists {
             let actions = format!("{}-actions", list.prefix);
             Emitter::new(out).frame(|em| em.destroy("app-actions", &actions))?;
         }
-        let is_ours = list.is_some() || self.items.remove(id).is_some();
-        if is_ours {
+        if list.is_some() {
             self.parts.retain(|_, owner| owner != id);
+            return Ok(true);
         }
-        Ok(is_ours)
+        let Some(item) = self.items.remove(id) else {
+            return Ok(false);
+        };
+        // There can be hundreds at once, so without looking at all the others.
+        self.parts.remove(&format!("{}-root", item.prefix));
+        Ok(true)
     }
 }
 
@@ -1031,6 +1280,19 @@ fn local(id: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn space_from_classes() {
+        let space = Space::parse("p-list px-3 pt-[7px] pb-safe flex-1", 2.0);
+        let expected = Space {
+            top: 7.0,
+            right: 12.0,
+            bottom: 2.0,
+            left: 12.0,
+        };
+        assert_eq!(space, expected);
+        assert_eq!(Space::sides("p-list pt-4 pr-1 pb-2"), "px-list pr-1");
+    }
 
     #[test]
     fn ranges() {

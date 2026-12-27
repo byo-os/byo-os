@@ -22,11 +22,16 @@ the items that can be seen, or soon will be.
 | `selected` | both | what is selected, see below. Counts only when it changes |
 | `draggable` | both | `!dragstart` tells the app if someone drags an item |
 | `events` | both | `"focus, blur"` for those. All others come anyway |
-| `class`, `width`, `height`, `autofocus` | both | as on views. A `list-view` has `p-1.5` around its items, unless the class has another |
+| `class`, `width`, `height`, `autofocus` | both | as on views. A `list-view` has `p-list` (6 px) around its items, unless the class has another. Paddings scroll with the items, and the header of a table goes over them |
 
 A `list-item` has its place as `index`, from 0, and a `class` for what is in it. With the flag
 `editing`, it doesn't look selected, such as while someone gives it another name. Its size and
 background are up to the list. It has to be directly in the list. What is in it can be anything.
+
+Items get to another place at once, unless they have `moves`, which is a
+[`transition`](../../system/compositor/LAYERS.md) such as `"left 280ms ease-out, top 280ms ease-out"`. The app takes it away
+again once they are there, or they would lag behind if the list gets another size. A new one with `from=3` comes out of the place of the
+item 3, small at first, as files do from a stack. For that, `moves` needs `translate-x`, `translate-y`, `scale` and `opacity`, too.
 
 Sets of items are ranges with spaces between them, `"0-4 7 12-90"`, or `all`. So `selected`
 stays short even if someone selects a million items.
@@ -63,6 +68,48 @@ that wants to keep them for longer saves what `!columns` says, and puts it into 
 
 The app sorts: it answers `!sort` with other items, and with `sort` and `descending` for the arrow.
 
+## Lists of a sidebar
+
+What one chooses from in a sidebar, such as folders, places or pages, is a `source-list`. An app says what is in its rows, and the
+controls daemon draws them, so they look the same everywhere, with the sizes and paddings of the theme and the skins `side-item` and
+`side-item-selected`. It fits below a field with `px-sidebar` around it.
+
+```
++source-list places count=4 selected=1 class="flex-1 min-h-0" {
+  +source-item p0 index=0 heading collapsible label="Places"
+  +source-item p1 index=1 icon="fd:user-home" label="Home"
+  +source-item p2 index=2 icon="fd:folder" label="Inbox" count=12
+  +source-item p3 index=3 icon="fd:drive-removable-media" label="Stick" action="Eject" action-icon="sf:eject"
+}
+!select 0 places selected=2 current=2 seat=compositor:seat
+!press 0 p3 seat=compositor:seat
+```
+
+It has `selected`, `draggable`, `autofocus` and `class`, the same events and the same messages as a
+`list-view`. With `count`, `!range` asks for all items at once, which isn't needed if an app makes them anyway. `!select` also comes if someone presses what is selected already, as this may lead
+back to the content in a narrow window. With `focusable=controls`, pressing it doesn't take the focus away from the content.
+
+| Prop of a `source-item` | Meaning |
+|---|---|
+| `index` | its place, from 0. The items also have to be in this order |
+| `label`, `detail` | what it is called, and a second line |
+| `icon` | names as for an [`icon`](../icons/ICONS.md) |
+| `count`, `badge` | a number at the end, which is fainter, or stands out |
+| `action`, `action-icon` | a small button at the end, which sends `!press` for the item |
+| `level` | how far in it is, in a tree |
+| `heading` | only a title, which nobody can select |
+| `collapsible`, `collapsed` | of a `heading`: a press hides what is below it, up to the next one. The heading gets `!change collapsed=`, so an app can also leave out these items, if there are many |
+| `editing` | it doesn't look selected, as someone changes its name |
+| `highlighted` | what someone drags would go there |
+| `disabled` | nobody can select it |
+
+| Slot | Instead of |
+|---|---|
+| `::start` | the icon, such as for a `checkbox` or a color |
+| `::label` | the label, such as for a `text-field` while someone changes the name |
+| `::end` | nothing. It is at the end, also in a `heading`, where a button there needs `ml-auto` |
+| `::_` | nothing. A view with `absolute inset-0` there is above the rest for the pointer, so it can take what someone drops, or open a menu. If the app doesn't handle a press, the list does |
+
 ## Events
 
 | Event | Meaning |
@@ -73,7 +120,10 @@ The app sorts: it answers `!sort` with other items, and with `sort` and `descend
 | `!open` | `index`: double-clicked, or Enter |
 | `!focus`, `!blur` | `seat`: the keyboard is in the list, or not any more. Only if `events` has them |
 
-`!range` includes a screenful more on both sides, and comes again before that is used up.
+`!range` includes one and a half screenfuls more on both sides, and comes again once half of that is used up.
+There is only one at a time: the next one comes once the app has acknowledged it and the first and last of
+these items are there, and is about where the list is by then. So nobody has to make items for all places that
+someone has only scrolled past. After a jump, the first one is only about what is seen, and another one follows.
 An app answers with one batch that destroys items that it doesn't need and adds the others:
 
 ```

@@ -71,7 +71,7 @@ impl Select {
                 (is_disabled, _) => bubble_skins("bubble", is_disabled, is_solid && !is_disabled),
             };
             return self.with_class(format!(
-                "flex-row items-center gap-group h-8 pl-3.5 pr-3 shrink-0 \
+                "flex-row items-center gap-group h-tool pl-3.5 pr-3 shrink-0 \
                  transition-colors duration-150 {skins} {focus} {}",
                 get("class")
             ));
@@ -258,7 +258,11 @@ impl Selects {
             ("pointerdown" | "keydown", "root") if !select.is_open => {
                 select.is_open = true;
                 let root = select.part("root");
-                let mut popup = vec![Prop::val("at", root), Prop::flag("match-width")];
+                let mut popup = vec![
+                    Prop::val("at", root),
+                    Prop::flag("match-width"),
+                    Prop::flag("choice"),
+                ];
                 popup.extend(seat);
                 return frame(out, |em| {
                     em.patch("view", &select.part("root"), &select.root_props())?;

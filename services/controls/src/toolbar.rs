@@ -2,6 +2,7 @@
 
 use std::collections::HashMap;
 use std::io::{self, Write};
+use std::sync::atomic::{AtomicU32, Ordering};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
@@ -118,7 +119,7 @@ fn group_class(group: &ControlState) -> String {
     let has_lines = is_set(&group.props, "separators") && !group.disabled && !is_solid;
     let lines = if has_lines { "skin-group-lines" } else { "" };
     let shown = hidden(group);
-    format!("flex-row h-8 shrink-0 overflow-clip {skins} {lines} {class} {shown}")
+    format!("flex-row h-tool shrink-0 overflow-clip {skins} {lines} {class} {shown}")
 }
 
 /// While something is dragged, there is only the space for it.
@@ -182,6 +183,22 @@ fn group_props(group: &ControlState) -> Vec<Prop> {
     props
 }
 
+/// How high buttons are in a toolbar, as the theme says
+static HEIGHT: AtomicU32 = AtomicU32::new(USUAL_HEIGHT);
+const USUAL_HEIGHT: u32 = 32;
+
+/// `None` is for what it is without a theme. Returns whether icons have another size now.
+pub fn set_height(height: Option<f64>) -> bool {
+    let height = height.map_or(USUAL_HEIGHT, |h| h.clamp(18.0, 44.0).round() as u32);
+    HEIGHT.swap(height, Ordering::Relaxed) != height
+}
+
+/// Icons have to fit into lower buttons.
+fn icon_size(is_small: bool) -> u32 {
+    let usual = if is_small { 20 } else { 24 };
+    usual.min(HEIGHT.load(Ordering::Relaxed) - 4)
+}
+
 fn part(state: &ControlState, name: &str) -> String {
     format!("{}-{name}", state.id_prefix)
 }
@@ -198,9 +215,9 @@ pub fn root_class(button: &ControlState) -> String {
     let is_alone = !props.contains_key(GROUP_SIZE);
     let has_picture = props.contains_key("icon") || sign_of(button).is_some();
     let width = match (has_picture, is_alone) {
-        (true, true) => "w-8",
+        (true, true) => "w-tool",
         (true, false) if props[GROUP_SIZE] == "sm" => "w-9",
-        (true, false) => "w-10",
+        (true, false) => "w-tool-wide",
         _ => "px-3",
     };
     let is_solid = is_set(props, SOLID);
@@ -213,10 +230,10 @@ pub fn root_class(button: &ControlState) -> String {
         _ => bubble_skins("bubble", button.disabled, is_solid),
     };
     let (height, width) = match (props.get("size").map(String::as_str), is_alone) {
-        (Some("sm"), true) => ("h-7", if width == "w-8" { "w-7" } else { "px-2.5" }),
-        (Some("lg"), true) => ("h-10", if width == "w-8" { "w-10" } else { "px-4" }),
-        (Some("xl"), true) => ("h-12", if width == "w-8" { "w-12" } else { "px-5" }),
-        _ => ("h-8", width),
+        (Some("sm"), true) => ("h-7", if width == "w-tool" { "w-7" } else { "px-2.5" }),
+        (Some("lg"), true) => ("h-10", if width == "w-tool" { "w-10" } else { "px-4" }),
+        (Some("xl"), true) => ("h-12", if width == "w-tool" { "w-12" } else { "px-5" }),
+        _ => ("h-tool", width),
     };
     // What the app says about its place and size counts more. Toolbars decide that themselves.
     let class = match is_alone && !props.contains_key(IN_BAR) {
@@ -232,7 +249,11 @@ pub fn root_class(button: &ControlState) -> String {
 /// What is behind the icon
 fn back_class(button: &ControlState) -> String {
     let is_alone = !button.props.contains_key(GROUP_SIZE);
-    let place = if is_alone { "inset-0" } else { "inset-1" };
+    let place = if is_alone {
+        "inset-0"
+    } else {
+        "inset-tool-back"
+    };
     let is_pressed = button.pressed() || is_set(&button.props, "pressed");
     let state = match (is_pressed, button.hover()) {
         _ if button.disabled => "",
@@ -283,7 +304,8 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
     }
     em.upsert_with("view", &part(button, "root"), &root, |em| {
         if props.contains_key(GROUP_LINES) {
-            let line = "absolute left-[-1px] top-2 w-px h-4 pointer-events-none skin-group-line";
+            let line =
+                "absolute left-[-1px] top-1/4 w-px h-1/2 pointer-events-none skin-group-line";
             em.upsert("view", &part(button, "line"), &[class(line.to_owned())])?;
         }
         em.upsert("view", &part(button, "back"), &[class(back_class(button))])?;
@@ -300,7 +322,7 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
             let is_small = props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
             let icon = [
                 Prop::val("name", icon.clone()),
-                Prop::val("size", if is_small { "20" } else { "24" }),
+                Prop::val("size", icon_size(is_small).to_string()),
                 class(format!("relative pointer-events-none {faint}")),
                 Prop::flag("accent"),
             ];
@@ -325,6 +347,16 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
         let label = [Prop::val("content", label), class(look)];
         em.upsert("text", &part(button, "label"), &label)
     })
+}
+
+/// Its icon has another size now.
+pub fn patch_icon<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
+    if !button.props.contains_key("icon") || sign_of(button).is_some() {
+        return Ok(());
+    }
+    let is_small = button.props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
+    let size = Prop::val("size", icon_size(is_small).to_string());
+    em.patch("icon", &part(button, "icon"), &[size])
 }
 
 pub fn patch_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {

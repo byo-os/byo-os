@@ -15,9 +15,9 @@ use crate::state::{ControlState, KindState};
 fn button_size_classes(size: &str) -> (&'static str, &'static str) {
     // Returns (padding classes, text size class)
     match size {
-        "sm" => ("px-2 h-control-sm", "text-xs"),
-        "lg" => ("px-4 h-control-lg", "text-sm"),
-        "xl" => ("px-5 h-control-xl", "text-base"),
+        "sm" => ("px-control-sm h-control-sm", "text-xs"),
+        "lg" => ("px-control-lg h-control-lg", "text-sm"),
+        "xl" => ("px-control-xl h-control-xl", "text-base"),
         // "md" and default
         _ => ("px-control h-control", "text-sm"),
     }
@@ -253,7 +253,7 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
     )
 }
 
-fn slider_track_class(state: &ControlState) -> &'static str {
+fn slider_line_class(state: &ControlState) -> &'static str {
     match state.shows_focus() {
         true => "h-track skin-slider-track skin-focus-ring",
         false => "h-track skin-slider-track",
@@ -285,7 +285,10 @@ fn slider_ticks(state: &ControlState) -> usize {
     }
 }
 
-/// Emit the expansion for a slider. Only some themes have a knob in it.
+/// Around the line of a slider: what one can press is higher than the line, without taking space for that.
+const SLIDER_TRACK: &str = "flex flex-col py-1 -my-1";
+
+/// Emit the expansion for a slider.
 pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
@@ -331,21 +334,23 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 +text {format!("{id}-label")} content={label} class={label_class}
                 +text {format!("{id}-value")} content={value_display.as_str()} class={value_class}
             }
-            +view {format!("{id}-track")} class={slider_track_class(state)}
+            +view {format!("{id}-track")} class={SLIDER_TRACK}
                 if !state.disabled {
                     events="pointerdown,pointermove,pointerup"
                     pointer-events=auto
                 }
             {
-                +view {format!("{id}-fill")}
-                    class={slider_fill_class(state)}
-                    width={format!("{pct:.1}%")}
-                +view {format!("{id}-knob")}
-                    class="absolute pointer-events-none skin-slider-knob"
-                    left={format!("{pct:.1}%")}
-                {
-                    +view {format!("{id}-face")} class={face} {
-                        +view {format!("{id}-grip")} class="shrink-0 skin-slider-grip"
+                +view {format!("{id}-line")} class={slider_line_class(state)} {
+                    +view {format!("{id}-fill")}
+                        class={slider_fill_class(state)}
+                        width={format!("{pct:.1}%")}
+                    +view {format!("{id}-knob")}
+                        class="absolute pointer-events-none skin-slider-knob"
+                        left={format!("{pct:.1}%")}
+                    {
+                        +view {format!("{id}-face")} class={face} {
+                            +view {format!("{id}-grip")} class="shrink-0 skin-slider-grip"
+                        }
                     }
                 }
             }
@@ -421,7 +426,7 @@ pub fn patch_slider_state<W: io::Write>(
         @view {format!("{id}-fill")}
             class={slider_fill_class(state)}
             width={format!("{pct:.1}%")}
-        @view {format!("{id}-track")} class={slider_track_class(state)}
+        @view {format!("{id}-line")} class={slider_line_class(state)}
         @view {format!("{id}-knob")} left={format!("{pct:.1}%")}
     )
 }
@@ -506,6 +511,11 @@ pub const ARROWS: &str = "arrows";
 pub const TOGETHER: &str = "together";
 /// Given to a scroll bar that ends before the corner where it would meet another one
 const CORNER: &str = "corner";
+/// Given to a scroll bar that would take space, while there is nothing to scroll
+const AWAY: &str = "away";
+/// An app says that something lies on top of the edges of a scroll-view, such as a toolbar. The bars are where nothing
+/// does, which its safe area says.
+const COVERED: &str = "covered";
 /// How much of what one sees a press on the track goes on by
 const PAGE: f64 = 0.9;
 
@@ -515,7 +525,7 @@ pub fn resolve_scrollbar_style(props: &HashMap<String, String>) -> &'static str 
     bar_style(props, "style")
 }
 
-fn bar_style(props: &HashMap<String, String>, name: &str) -> &'static str {
+pub fn bar_style(props: &HashMap<String, String>, name: &str) -> &'static str {
     match props.get(name).map(String::as_str) {
         Some("none") => "none",
         Some("classic") => "classic",
@@ -664,18 +674,28 @@ struct BarClasses {
 
 /// Compute the classes of the parts of a scrollbar.
 ///
-/// The root of a modern one is an invisible area to point at. The track is at its edge, and grows
+/// The root of a modern one is an invisible area to point at. The track is near its edge, and grows
 /// from 8 to 16 pixels when it is hovered. Both are in pixels, so the transition system can
 /// interpolate smoothly.
 fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
     let is_vertical = state.is_vertical();
     let is_classic = style == "classic";
     let has_corner = is_classic && state.props.contains_key(CORNER);
-    let (place, thumb_size) = match (is_vertical, has_corner) {
-        (true, false) => ("absolute right-0 top-0 bottom-0", "w-full"),
-        (true, true) => ("absolute right-0 top-0 bottom-4", "w-full"),
-        (false, false) => ("absolute bottom-0 left-0 right-0", "h-full"),
-        (false, true) => ("absolute bottom-0 left-0 right-4", "h-full"),
+    let is_covered = state.props.contains_key(COVERED);
+    let place = match (is_vertical, has_corner, is_covered) {
+        (true, false, false) => "absolute right-0 top-0 bottom-0",
+        (true, true, false) => "absolute right-0 top-0 bottom-4",
+        (true, false, true) => "absolute right-safe top-safe bottom-safe",
+        (true, true, true) => "absolute right-safe top-safe bottom-safe-offset-4",
+        (false, false, false) => "absolute bottom-0 left-0 right-0",
+        (false, true, false) => "absolute bottom-0 left-0 right-4",
+        (false, false, true) => "absolute bottom-safe left-safe right-safe",
+        (false, true, true) => "absolute bottom-safe left-safe right-safe-offset-4",
+    };
+    // Those on top of the content keep away from the edge, and from round corners of windows.
+    let (track_place, thumb_size) = match is_vertical {
+        true => ("absolute right-0.5 top-1.5 bottom-1.5", "w-full"),
+        false => ("absolute bottom-0.5 left-1.5 right-1.5", "h-full"),
     };
     let (thin, full) = match is_vertical {
         true => ("w-2", "w-4"),
@@ -693,8 +713,14 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
     let track = match (is_classic, has_arrows(state)) {
         (true, true) => format!("relative flex-1 min-w-0 min-h-0 skin-scroll-track{empty}"),
         (true, false) => format!("w-full h-full skin-scroll-track{empty}"),
-        (false, _) if state.is_scrollbar_active() => format!("{place} {full} skin-scroll-track"),
-        (false, _) => format!("{place} {thin} skin-scroll-track-idle"),
+        (false, _) if state.is_scrollbar_active() => {
+            format!("{track_place} {full} skin-scroll-track")
+        }
+        (false, _) => format!("{track_place} {thin} skin-scroll-track-idle"),
+    };
+    let away = match is_classic && state.props.contains_key(AWAY) {
+        true => " hidden",
+        false => "",
     };
     let duration = if is_classic { 100 } else { 300 };
     let skins = scrollbar_thumb_skins(state, style);
@@ -704,7 +730,7 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
         false => "",
     };
     BarClasses {
-        root: format!("{place} {full}{row} pointer-events-none"),
+        root: format!("{place} {full}{row} pointer-events-none{away}"),
         track,
         thumb: format!(
             "absolute {thumb_size}{inside} transition-colors duration-{duration} {skins}"
@@ -843,7 +869,7 @@ const PLACING_STARTS: [&str; 11] = [
 
 /// The classes of a scroll-view, for what is around it, and for what is scrolled in it. So it can have the
 /// same as any view with `overflow-y-scroll`, which itself isn't needed.
-fn split_classes(classes: &str) -> (String, String) {
+pub fn split_classes(classes: &str) -> (String, String) {
     let plain = |class: &str| class.rsplit(':').next().unwrap_or(class).to_owned();
     let all = classes.split_whitespace();
     // `hidden sm:flex` is about whether it is there at all.
@@ -867,6 +893,7 @@ pub fn expand_scroll_view<W: io::Write>(
     let KindState::ScrollView {
         scroll_x: sv_scroll_x,
         scroll_y: sv_scroll_y,
+        ..
     } = &state.kind_state
     else {
         return Ok(());
@@ -903,6 +930,11 @@ pub fn expand_scroll_view<W: io::Write>(
     let viewport_class = scroll_viewport_class(state);
     let arrows = state.props.get(ARROWS);
     let corner = scroll_corner_class(state);
+    let is_there = scroll_bars(state);
+    let takes_space = scrollbar_style == "classic";
+    let is_y_away = takes_space && !is_there.0;
+    let is_x_away = takes_space && !is_there.1;
+    let is_covered = state.props.contains_key(COVERED);
 
     // Passthrough controlled / default scroll props from scroll-view to viewport
     let scroll_x_prop = state.props.get("scroll-x");
@@ -937,6 +969,8 @@ pub fn expand_scroll_view<W: io::Write>(
                     scroll-position={sv_scroll_y.to_string()}
                     if let Some(place) = arrows { arrows={place.as_str()} }
                     if show_x && corner.is_some() { corner }
+                    if is_y_away { away }
+                    if is_covered { covered }
             }
             if show_x {
                 +scrollbar {format!("{id}-scrollbar-x")}
@@ -945,6 +979,8 @@ pub fn expand_scroll_view<W: io::Write>(
                     scroll-position={sv_scroll_x.to_string()}
                     if let Some(place) = arrows { arrows={place.as_str()} }
                     if show_y && corner.is_some() { corner }
+                    if is_x_away { away }
+                    if is_covered { covered }
             }
             if show_x && show_y {
                 +view {format!("{id}-corner")} class={corner.unwrap_or("hidden")}
@@ -953,24 +989,30 @@ pub fn expand_scroll_view<W: io::Write>(
     )
 }
 
+/// Which bars there are that take space: the one at the right, and the one at the bottom
+fn scroll_bars(state: &ControlState) -> (bool, bool) {
+    let is_classic = bar_style(&state.props, "scrollbar") == "classic";
+    let (axes, needed) = (state.scroll_axes(), state.needed_bars());
+    (
+        is_classic && axes.0 && needed.0,
+        is_classic && axes.1 && needed.1,
+    )
+}
+
 /// What is between two scroll bars that the theme wants to be always there
 fn scroll_corner_class(state: &ControlState) -> Option<&'static str> {
-    let is_wanted = state.props.contains_key(ALWAYS)
-        && bar_style(&state.props, "scrollbar") == "classic"
-        && state.scroll_axes() == (true, true);
+    let is_wanted = state.props.contains_key(ALWAYS) && scroll_bars(state) == (true, true);
     is_wanted.then_some("absolute right-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner")
 }
 
 /// The viewport is as high as its content (flex-auto), and grows or shrinks to the size of the root if that
 /// has one. min-h-0 prevents the default min-height:auto from expanding it to fit its content, which is
 /// essential for overflow clipping to work. Classic scrollbars shrink it via margin so they don't
-/// overlap content.
+/// overlap content, but only while there is something to scroll.
 pub fn scroll_viewport_class(state: &ControlState) -> String {
     let classes = state.props.get("class").map_or("", String::as_str);
     let (_, inside) = split_classes(classes);
-    let is_classic = bar_style(&state.props, "scrollbar") == "classic";
-    let (scroll_y, scroll_x) = state.scroll_axes();
-    let space = match (is_classic && scroll_y, is_classic && scroll_x) {
+    let space = match scroll_bars(state) {
         (true, true) => "mr-4 mb-4",
         (true, false) => "mr-4",
         (false, true) => "mb-4",
@@ -1006,10 +1048,16 @@ pub fn patch_scroll_view_state<W: io::Write>(
         });
         byo_write!(em, @view {format!("{id}-corner")} class={corner.unwrap_or("hidden")})?;
     }
-    for (_, axis) in [(y, "y"), (x, "x")]
+    let bars = scroll_bars(state);
+    for (_, is_shown, axis) in [(y, bars.0, "y"), (x, bars.1, "x")]
         .iter()
-        .filter(|(is_there, _)| *is_there)
+        .filter(|(can_scroll, ..)| *can_scroll)
     {
+        let mut props = props.clone();
+        props.push(match style == "classic" && !is_shown {
+            true => Prop::flag(AWAY),
+            false => Prop::remove(AWAY),
+        });
         em.patch("scrollbar", &format!("{id}-scrollbar-{axis}"), &props)?;
     }
     Ok(())
@@ -1215,6 +1263,20 @@ mod tests {
         assert!(out.contains("w-2")); // modern default: thin track
         assert!(out.contains("height=50.00%"));
         assert!(out.contains("top=0.00%"));
+    }
+
+    /// A toolbar that one can see through is on top of the content, but not of the bar.
+    #[test]
+    fn scrollbars_below_a_toolbar() {
+        let props = make_props(&[("covered", ""), ("direction", "both")]);
+        let state = ControlState::new(ControlKind::ScrollView, "app:s", &props);
+        let out = expand_to_string(|em| expand_scroll_view(em, &state));
+        assert_eq!(out.matches(" covered").count(), 2, "{out}");
+        let props = make_props(&[("covered", ""), ("content-size", "1000")]);
+        let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
+        let out = expand_to_string(|em| expand_scrollbar(em, &state));
+        assert!(out.contains("right-safe top-safe bottom-safe w-4"), "{out}");
+        assert!(out.contains("right-0.5 top-1.5 bottom-1.5 w-2"), "{out}");
     }
 
     #[test]
@@ -1441,6 +1503,9 @@ mod tests {
         // Classic style should still emit scrollbar
         assert!(out.contains("+scrollbar app_-content-scrollbar-y"));
         assert!(out.contains("style=classic"));
+        // It isn't there before anyone knows that there is something to scroll.
+        assert!(out.contains(" away"), "{out}");
+        assert!(!out.contains("mr-4"), "{out}");
     }
 
     #[test]

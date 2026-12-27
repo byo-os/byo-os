@@ -184,6 +184,44 @@ fn clicks_and_drags_select() {
 }
 
 #[test]
+fn fields_in_toolbars_wait_for_a_click() {
+    let mut t = Test::new("default-value=\"one two\" variant=bubble");
+    let out = t.send("?expand 1 app:f kind=text-field default-value=\"one two\" variant=bubble");
+    has(&out, "focusable=tab");
+    // It has the focus, so one can select something.
+    has(&t.event("pointerdown", "button=0"), "capture=true");
+    t.event("pointerup", "button=0");
+    has(&t.event("click", "button=0"), "handled=false");
+    t.event("blur", "");
+
+    // Without it, one can drag the window there.
+    let out = t.event("pointerdown", "button=0 client-x=10 client-y=5");
+    has(&out, "handled=false");
+    has_not(&out, "?text-hit");
+    has(&t.event("pointermove", "client-x=13"), "handled=false");
+    has(&t.event("pointerup", "client-x=13"), "handled=false");
+    let out = t.event("click", "button=0 client-x=11 client-y=5");
+    has(&out, "?text-hit 1");
+    has(&out, ".focus app_-f-root seat=c:s");
+
+    // It was dragged, so that wasn't for the field.
+    t.event("pointerdown", "button=0 client-x=10 client-y=5");
+    let out = t.event("click", "button=0 client-x=16 client-y=5");
+    has(&out, "handled=true");
+    has_not(&out, ".focus");
+    // The app has selected something already.
+    t.event("pointerdown", "button=0 client-x=10 client-y=5");
+    t.send(".select app:f by=all seat=c:s");
+    let out = t.event("click", "button=0 client-x=10 client-y=5");
+    has(&out, ".focus");
+    has_not(&out, "?text-hit");
+    // The menu needs the focus, too.
+    let out = t.event("pointerdown", "button=2");
+    has(&out, "?text-hit 2");
+    has(&out, ".focus");
+}
+
+#[test]
 fn compositions_are_not_content() {
     let mut t = Test::new("default-value=ab placeholder=Type");
     t.event("keydown", "key=ArrowLeft");

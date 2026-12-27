@@ -9,18 +9,23 @@ mod alert;
 mod bars;
 mod customize;
 mod expand;
+mod fit;
 mod forms;
 mod keys;
 mod list;
 mod rows;
 mod select;
+mod sidebars;
 mod signs;
+mod sources;
 mod state;
 mod tabs;
 mod toolbar;
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
+use std::rc::Rc;
 
 use byo::byo_read_props;
 use byo::byo_write;
@@ -37,10 +42,13 @@ use crate::expand::{
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
     patch_slider_state, resolve_scrollbar_style,
 };
+use crate::fit::Step;
 use crate::forms::Forms;
 use crate::list::Lists;
 use crate::rows::Rows;
 use crate::select::Selects;
+use crate::sidebars::Sidebars;
+use crate::sources::Sources;
 use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
 use crate::tabs::Tabs;
 
@@ -62,6 +70,30 @@ const FAR: f64 = 150.0;
 const FIRST_AGAIN: u32 = 400;
 const AGAIN: u32 = 60;
 
+/// What is written while commands are handled. It goes out in one piece after them, instead of one
+/// for each line, as there can be hundreds of expansions.
+#[derive(Clone, Default)]
+struct Gathered(Rc<RefCell<Vec<u8>>>);
+
+impl Write for Gathered {
+    fn write(&mut self, data: &[u8]) -> io::Result<usize> {
+        self.0.borrow_mut().extend_from_slice(data);
+        Ok(data.len())
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+impl Gathered {
+    fn send(&self) -> io::Result<()> {
+        let data = self.0.take();
+        let mut stdout = io::stdout().lock();
+        stdout.write_all(&data)?;
+        stdout.flush()
+    }
+}
+
 /// Stdin handler that dispatches BYO commands to the daemon.
 struct StdinHandler {
     daemon: Daemon,
@@ -71,6 +103,8 @@ struct StdinHandler {
     rows: Rows,
     alerts: Alerts,
     bars: Bars,
+    sidebars: Sidebars,
+    sources: Sources,
     tabs: Tabs,
     /// Whether scroll bars are always there, next to what they scroll
     has_fixed_bars: bool,
@@ -124,6 +158,8 @@ impl StdinHandler {
             rows: Rows::default(),
             alerts: Alerts::default(),
             bars: Bars::default(),
+            sidebars: Sidebars::default(),
+            sources: Sources::default(),
             tabs: Tabs::default(),
             has_fixed_bars: false,
             arrows: None,
@@ -158,6 +194,9 @@ impl StdinHandler {
             } => {
                 self.handle_event(&kind, seq, &id, &props)?;
             }
+            Command::Ack { kind, seq, .. } if kind.as_str() == "range" => {
+                self.lists.answered(&mut self.stdout, seq)?;
+            }
             Command::Message {
                 kind: kind @ (MessageKind::ScrollTo | MessageKind::ScrollBy),
                 target,
@@ -172,8 +211,23 @@ impl StdinHandler {
                 props,
                 ..
             } if matches!(kind.as_str(), "select" | "reveal" | "focus") => {
-                self.lists
-                    .message(&mut self.stdout, kind.as_str(), &target, &props)?;
+                let kind = kind.as_str();
+                let is_source = self
+                    .sources
+                    .message(&mut self.stdout, kind, &target, &props)?;
+                if !is_source {
+                    self.lists
+                        .message(&mut self.stdout, kind, &target, &props)?;
+                }
+            }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if kind.as_str() == "toggle" => {
+                self.sidebars
+                    .toggle(&mut self.stdout, &mut self.daemon, &target, &props)?;
             }
             Command::Message {
                 kind,
@@ -207,6 +261,9 @@ impl StdinHandler {
                     "switch-look",
                     "tab-look",
                     "stepper-look",
+                    "dialog-padding",
+                    "list-padding",
+                    "tool-size",
                 ];
                 let is_gone = |name: &&str| !props.iter().any(|p| p.key() == *name);
                 let gone = names.into_iter().filter(is_gone).map(Prop::remove);
@@ -222,6 +279,8 @@ impl StdinHandler {
                     && !self.selects.destroy(&mut self.stdout, &id)?
                     && !self.forms.destroy(&mut self.stdout, &id)?
                     && !self.rows.destroy(&id)
+                    && !self.sources.destroy(&id)
+                    && !self.sidebars.destroy(&mut self.stdout, &id)?
                     && !self.alerts.destroy(&mut self.stdout, &id)?
                 {
                     self.handle_destroy(&id)?;
@@ -260,6 +319,20 @@ impl StdinHandler {
             return self
                 .forms
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
+        if prop_map.get("kind").is_some_and(|k| Sidebars::is_ours(k)) {
+            return self
+                .sidebars
+                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
+        if prop_map.get("kind").is_some_and(|k| Sources::is_ours(k)) {
+            return self.sources.expand(
+                &mut self.stdout,
+                &mut self.daemon,
+                seq,
+                &source_qid,
+                prop_map,
+            );
         }
         if prop_map.get("kind").is_some_and(|k| Rows::is_ours(k)) {
             return self
@@ -415,6 +488,27 @@ impl StdinHandler {
             let name = kind.as_str();
             let answer =
                 self.tabs
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            return self.answer(name, seq, answer);
+        }
+
+        if Sidebars::is_setting(id) {
+            let handled = self.sidebars.on_setting(&mut self.stdout, id, props)?;
+            return self.answer(kind.as_str(), seq, handled.into());
+        }
+
+        if let Some(owner) = self.sidebars.owner_of(id) {
+            let name = kind.as_str();
+            let answer =
+                self.sidebars
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            return self.answer(name, seq, answer);
+        }
+
+        if let Some(owner) = self.sources.owner_of(id) {
+            let name = kind.as_str();
+            let answer =
+                self.sources
                     .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
             return self.answer(name, seq, answer);
         }
@@ -1026,6 +1120,37 @@ impl StdinHandler {
                     .on_event(&mut self.stdout, &mut self.daemon, "press", &owner, props)?;
                 ack_only(&mut self.stdout, ack_kind, ack_seq)?;
             }
+            ControlKind::Button if self.sidebars.owner_of(source_qid).is_some() => {
+                let owner = self.sidebars.owner_of(source_qid).unwrap_or_default();
+                self.sidebars.on_event(
+                    &mut self.stdout,
+                    &mut self.daemon,
+                    "press",
+                    &owner,
+                    props,
+                )?;
+                ack_only(&mut self.stdout, ack_kind, ack_seq)?;
+            }
+            ControlKind::Button if self.sources.owner_of(source_qid).is_some() => {
+                let owner = self.sources.owner_of(source_qid).unwrap_or_default();
+                self.sources.on_event(
+                    &mut self.stdout,
+                    &mut self.daemon,
+                    "press",
+                    &owner,
+                    props,
+                )?;
+                ack_only(&mut self.stdout, ack_kind, ack_seq)?;
+            }
+            // It shows and hides a sidebar of the same app, which doesn't have to do anything for that.
+            ControlKind::Button if state.props.contains_key("toggles") => {
+                let side = state.props.get("toggles").map_or("", String::as_str);
+                let app = source_qid.split_once(':').map_or("", |(app, _)| app);
+                let side = format!("{app}:{side}");
+                self.sidebars
+                    .toggle(&mut self.stdout, &mut self.daemon, &side, props)?;
+                ack_only(&mut self.stdout, ack_kind, ack_seq)?;
+            }
             ControlKind::Button if self.bars.owner_of(source_qid).is_some() => {
                 let owner = self.bars.owner_of(source_qid).unwrap_or_default();
                 self.bars
@@ -1219,6 +1344,30 @@ impl StdinHandler {
                     self.forms
                         .set_look(&mut self.stdout, "stepper", is("stacked"))?;
                 }
+                "dialog-padding" => self.alerts.set_around(match prop {
+                    Prop::Value { value, .. } => value.parse().ok(),
+                    _ => None,
+                }),
+                "tool-size" => {
+                    let height = match prop {
+                        Prop::Value { value, .. } => number(value),
+                        _ => None,
+                    };
+                    if toolbar::set_height(height) {
+                        let buttons = self.daemon.controls.values();
+                        let mut buttons = buttons
+                            .filter(|s| s.kind() == ControlKind::Button && toolbar::is_ours(s));
+                        Emitter::new(&mut self.stdout)
+                            .frame(|em| buttons.try_for_each(|s| toolbar::patch_icon(em, s)))?;
+                    }
+                }
+                "list-padding" => {
+                    let space = match prop {
+                        Prop::Value { value, .. } => number(value),
+                        _ => None,
+                    };
+                    self.lists.set_space(&mut self.stdout, space)?;
+                }
                 "scroll-bars" => {
                     self.has_fixed_bars =
                         matches!(prop, Prop::Value { value, .. } if &**value == "always");
@@ -1323,6 +1472,7 @@ impl StdinHandler {
         if let KindState::ScrollView {
             scroll_x: sx,
             scroll_y: sy,
+            ..
         } = &mut state.kind_state
         {
             *sy = shown_y;
@@ -1375,6 +1525,13 @@ impl StdinHandler {
             scroll_y_enabled,
             scroll_x_enabled,
         };
+        let step = self.daemon.get_mut(source_qid).map(|state| {
+            measure_bars(
+                state,
+                (content_height, content_width),
+                (viewport_height, viewport_width),
+            )
+        });
 
         let daemon = &self.daemon;
         let handled = if at_bounds { "false" } else { "true" };
@@ -1384,6 +1541,7 @@ impl StdinHandler {
             byo_write!(em, !ack {ack_kind} {ack_seq} handled={handled})?;
 
             emit_scrollbar_patches_and_timers(em, daemon, &axes)?;
+            emit_step(em, daemon, source_qid, step)?;
 
             // Forward passive scroll event to app
             if let Some(seq) = scroll_seq {
@@ -1421,7 +1579,9 @@ impl StdinHandler {
         );
 
         let (sv_scroll_y, sv_scroll_x) = match &state.kind_state {
-            KindState::ScrollView { scroll_x, scroll_y } => (*scroll_y, *scroll_x),
+            KindState::ScrollView {
+                scroll_x, scroll_y, ..
+            } => (*scroll_y, *scroll_x),
             _ => (0.0, 0.0),
         };
         debug!(
@@ -1477,6 +1637,13 @@ impl StdinHandler {
             scroll_y_enabled,
             scroll_x_enabled,
         };
+        let step = self.daemon.get_mut(source_qid).map(|state| {
+            measure_bars(
+                state,
+                (content_height, content_width),
+                (viewport_height, viewport_width),
+            )
+        });
 
         let daemon = &self.daemon;
         let mut em = Emitter::new(&mut self.stdout);
@@ -1484,6 +1651,7 @@ impl StdinHandler {
             byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
 
             emit_scrollbar_patches_and_timers(em, daemon, &axes)?;
+            emit_step(em, daemon, source_qid, step)?;
 
             // Forward resize event to app if subscribed
             if let Some(seq) = resize_seq {
@@ -1500,12 +1668,37 @@ impl StdinHandler {
         })
     }
 
+    /// Everything in a scroll-view has fit for a while.
+    fn take_bars_away(&mut self, view: &str) -> io::Result<()> {
+        let Some(state) = self.daemon.get_mut(view) else {
+            return Ok(());
+        };
+        let is_other = match &mut state.kind_state {
+            KindState::ScrollView { fit, .. } => fit.settle(),
+            _ => false,
+        };
+        if !is_other {
+            return Ok(());
+        }
+        Emitter::new(&mut self.stdout).frame(|em| emit_visual_patch(em, state))
+    }
+
     fn on_fire(&mut self, seq: u64, id: &str) -> io::Result<()> {
         if let Some(prefix) = id.strip_suffix("-again") {
             let bar = self.daemon.resolve(&format!("{prefix}-track"));
             let bar = bar.map(str::to_owned);
             ack_only(&mut self.stdout, "fire", seq)?;
             return bar.map_or(Ok(()), |bar| self.scroll_while_held(&bar, AGAIN));
+        }
+        if let Some(prefix) = id.strip_suffix("-late") {
+            ack_only(&mut self.stdout, "fire", seq)?;
+            return self.lists.on_late(&mut self.stdout, prefix);
+        }
+        if let Some(prefix) = id.strip_suffix("-bars") {
+            let view = self.daemon.resolve(&format!("{prefix}-viewport"));
+            let view = view.map(str::to_owned);
+            ack_only(&mut self.stdout, "fire", seq)?;
+            return view.map_or(Ok(()), |view| self.take_bars_away(&view));
         }
         // Timer IDs follow the convention: {scrollbar_prefix}-fade
         let scrollbar_prefix = match id.strip_suffix("-fade") {
@@ -1886,6 +2079,36 @@ fn emit_scrollbar_patches_and_timers<W: io::Write>(
     Ok(())
 }
 
+/// Note how large a scroll-view and its content are, from top to bottom and from left to right.
+fn measure_bars(state: &mut ControlState, content: (f64, f64), view: (f64, f64)) -> Step {
+    let axes = state.scroll_axes();
+    let takes_space = expand::bar_style(&state.props, "scrollbar") == "classic";
+    match &mut state.kind_state {
+        KindState::ScrollView { fit, .. } => fit.measure(content, view, axes, takes_space),
+        _ => Step::Nothing,
+    }
+}
+
+/// Show or hide the bars of a scroll-view, or come back to it later.
+fn emit_step<W: io::Write>(
+    em: &mut Emitter<W>,
+    daemon: &Daemon,
+    view: &str,
+    step: Option<Step>,
+) -> io::Result<()> {
+    let Some(state) = daemon.get(view) else {
+        return Ok(());
+    };
+    match step.unwrap_or(Step::Nothing) {
+        Step::Nothing => Ok(()),
+        Step::Changed => emit_visual_patch(em, state),
+        Step::Wait => {
+            let timer = format!("{}-bars", state.id_prefix);
+            byo_write!(em, +timer {timer.as_str()} delay=500)
+        }
+    }
+}
+
 /// Emit an ACK-only frame (no additional response).
 fn ack_only(stdout: &mut dyn Write, kind: &str, seq: u64) -> io::Result<()> {
     let mut em = Emitter::new(stdout);
@@ -1928,11 +2151,13 @@ fn main() {
                 #claim button, button-group, checkbox, slider, scrollbar, scroll-view
                 #claim list-view, grid-view, list-item, select
                 #claim switch, radio-group, segmented, tabs, stepper, progress-bar, share-bar
+                #claim source-list, source-item
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
                 #claim tab-view, tab, alert, form-group, form-row
                 #observe appearance
                 #handle tab-view?step, tab-view?overview
-                #handle toolbar?customize
+                #handle toolbar?customize, navigation-view?toggle
+                #handle source-list?select, source-list?reveal, source-list?focus
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
                 #handle list-view?select, list-view?reveal, list-view?focus
                 #handle grid-view?select, grid-view?reveal, grid-view?focus
@@ -1942,7 +2167,8 @@ fn main() {
     }
 
     // Main event loop
-    let mut handler = StdinHandler::new(io::stdout());
+    let output = Gathered::default();
+    let mut handler = StdinHandler::new(output.clone());
     let mut scanner = Scanner::new();
     let mut buf = [0u8; 8192];
 
@@ -1957,6 +2183,9 @@ fn main() {
             }
         };
         scanner.feed(&buf[..n], &mut handler);
+        if let Err(e) = output.send() {
+            tracing::warn!("can't write: {e}");
+        }
     }
 
     info!("controls daemon exiting");
@@ -1965,27 +2194,12 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::cell::RefCell;
-    use std::rc::Rc;
 
-    #[derive(Clone, Default)]
-    struct Output(Rc<RefCell<Vec<u8>>>);
-
-    impl Write for Output {
-        fn write(&mut self, data: &[u8]) -> io::Result<usize> {
-            self.0.borrow_mut().extend_from_slice(data);
-            Ok(data.len())
-        }
-        fn flush(&mut self) -> io::Result<()> {
-            Ok(())
-        }
-    }
-
-    struct Test(StdinHandler, Output);
+    struct Test(StdinHandler, Gathered);
 
     impl Test {
         fn new() -> Self {
-            let output = Output::default();
+            let output = Gathered::default();
             Self(StdinHandler::new(output.clone()), output)
         }
         /// Returns the answer.
@@ -2172,11 +2386,43 @@ mod tests {
         has(&out, ".scroll-to app_-s-viewport y=135");
     }
 
+    /// Those that are always there are only there if there is something to scroll.
+    #[test]
+    fn bars_go_away_if_all_fits() {
+        let mut t = Test::new();
+        t.send("+appearance settings:look scroll-bars=always");
+        let out = t.send("?expand 0 app:s kind=scroll-view");
+        has(&out, " away");
+        has_not(&out, "mr-4");
+        let bar = "?expand 1 controls:app_-s-scrollbar-y kind=scrollbar style=classic";
+        has(
+            &t.send(&format!("{bar} away")),
+            "pointer-events-none hidden\"",
+        );
+        let size = "!resize 0 app_-s-viewport width=100 height=100 content-width=100";
+        let out = t.send(&format!("{size} content-height=1000"));
+        has(&out, "mr-4");
+        has(&out, "~away");
+        // It waits before that is taken back.
+        let out = t.send(&format!("{size} content-height=90"));
+        has(&out, "+timer app_-s-bars delay=500");
+        has_not(&out, "@view app_-s-viewport");
+        let out = t.send("!fire 0 app_-s-bars");
+        has(&out, "@view app_-s-viewport");
+        has_not(&out, "mr-4");
+        has(&out, "@scrollbar app_-s-scrollbar-y style=classic");
+        has(&out, " away");
+        has(&t.send(bar), "pointer-events-none\"");
+    }
+
     #[test]
     fn two_bars_leave_the_corner_free() {
         let mut t = Test::new();
         let view = "?expand 0 app:s kind=scroll-view direction=both";
         has(&t.send(view), "-corner class=hidden");
+        t.send(
+            "!resize 0 app_-s-viewport width=100 height=100 content-width=900 content-height=900",
+        );
         let out = t.send("+appearance settings:look scroll-bars=always scroll-arrows=together");
         has(&out, "skin-scroll-corner");
         has(
@@ -2366,7 +2612,7 @@ mod tests {
         has_not(&out, "+text");
         has_not(&t.send("!pointerenter 0 app_-x-root"), "@text");
         let out = t.send("?expand 1 app:y kind=button sign=close label=Close variant=bubble");
-        has(&out, " w-8 ");
+        has(&out, " w-tool ");
         has(&out, "skin-button-sign");
         let out = t.send("?expand 2 app:z kind=button sign=what label=Close");
         has(&out, "content=Close");
@@ -2457,12 +2703,112 @@ mod tests {
         let mut t = Test::new();
         let out = t.send("?expand 0 app:n kind=navigation-view title=Mail showing=content");
         has(&out, "::sidebar {");
-        has(&out, "class=\"hidden h-full @2xl:flex");
+        has(&out, "class=\"hidden @2xl:flex @2xl:w-[240px]");
         has(&out, "+button app_-n-back");
         t.send("?expand 1 controls:app_-n-back kind=button variant=bubble label=Back");
         let out = t.send("!click 0 controls_-app_-n-back-root seat=c:s");
         has(&out, "!back 0 app:n seat=c:s");
         has_not(&out, "!press");
+    }
+
+    #[test]
+    fn sidebars_can_be_resized_and_closed() {
+        let mut t = Test::new();
+        let props = "kind=navigation-view name=org.a panes=both sidebar-width=200 collapsible";
+        let out = t.send(&format!("?expand 0 app:n {props}"));
+        has(&out, "+setting sides_-set-0 domain=sidebars key=org.a");
+        has(&out, "flex w-[200px] flex-row");
+        has(&out, "safe-corners=\"0 inherit inherit inherit\"");
+        // What someone has chosen before
+        let out = t.send("!change 0 controls:sides_-set-0 value=220");
+        has(&out, "@view app_-n-inner class=\"flex w-[220px]");
+        has_not(&out, "transition");
+
+        let out = t.send("!pointerdown 0 app_-n-grip client-x=220");
+        has(&out, "capture=true");
+        let out = t.send("!pointermove 0 app_-n-grip client-x=250");
+        has(&out, "flex w-[250px] flex-row");
+        has_not(&out, ".set");
+        // As wide as it can be
+        has(
+            &t.send("!pointermove 1 app_-n-grip client-x=900"),
+            "flex w-[360px]",
+        );
+        t.send("!pointermove 2 app_-n-grip client-x=250");
+        let out = t.send("!pointerup 0 app_-n-grip client-x=250");
+        has(&out, ".set sides_-set-0 value=250");
+        let out = t.send("!dblclick 0 app_-n-grip");
+        has(&out, "flex w-[200px]");
+        has(&out, ".unset sides_-set-0");
+
+        // Someone makes it so narrow that it closes.
+        t.send("!pointerdown 1 app_-n-grip client-x=200");
+        let out = t.send("!pointermove 3 app_-n-grip client-x=20");
+        has(&out, "flex w-[0px] flex-row");
+        has(&out, "transition-all");
+        has(&out, "+timer app_-n-gone");
+        let out = t.send("!pointerup 1 app_-n-grip seat=c:s");
+        has(&out, "!change 0 app:n collapsed=true seat=c:s");
+        has_not(&out, ".set");
+        has(
+            &t.send("!fire 0 app_-n-gone"),
+            "@view app_-n-inner class=\"hidden",
+        );
+
+        // And opens it again with a button, as wide as before.
+        t.send("?expand 1 app:b kind=button label=Sidebar toggles=n");
+        let out = t.send("!click 0 app_-b-root seat=c:s");
+        has(&out, "!change 1 app:n collapsed=false seat=c:s");
+        has(&out, "flex w-[200px] flex-row");
+        has_not(&out, "!press");
+        has(&t.send(".toggle app:n"), "!change 2 app:n collapsed=true");
+    }
+
+    #[test]
+    fn sources() {
+        let mut t = Test::new();
+        let out = t.send("?expand 0 app:l kind=source-list count=4 selected=1");
+        has(&out, "!range 0 app:l first=0 last=3");
+        let item = "kind=source-item in=app:l";
+        let head = "label=Places heading collapsible";
+        t.send(&format!("?expand 1 app:a {item} index=0 {head}"));
+        let out = t.send(&format!("?expand 2 app:b {item} index=1 label=Home icon=x"));
+        has(&out, "skin-side-item skin-side-item-selected");
+        has(&out, "+icon app_-b-icon name=x");
+        t.send(&format!("?expand 3 app:c {item} index=2 label=Music"));
+        let out = t.send(&format!(
+            "?expand 4 app:d {item} index=3 heading label=More"
+        ));
+        has_not(&out, "app_-d-arrow");
+
+        let out = t.send("!pointerdown 0 app_-c-root seat=c:s");
+        has(&out, "!select 0 app:l selected=2 current=2 seat=c:s");
+        let out = t.send("!keydown 0 app_-l-root key=ArrowUp");
+        has(&out, "!select 1 app:l selected=1 current=1");
+        has(&out, ".reveal app_-b-root");
+        // There is nothing but headings above it.
+        has_not(&t.send("!keydown 1 app_-l-root key=ArrowUp"), "!select");
+        has(
+            &t.send("!keydown 2 app_-l-root key=Enter"),
+            "!open 0 app:l index=1",
+        );
+
+        let out = t.send("!pointerdown 1 app_-a-root");
+        has(&out, "@view app_-c-root class=\"hidden");
+        has(&out, "!change 0 app:a collapsed=true");
+        has_not(&out, "!select");
+        has(
+            &t.send("!pointerdown 2 app_-a-root"),
+            "@view app_-c-root class=\"flex",
+        );
+        has(&t.send(".select app:l selected=2"), ".reveal app_-c-root");
+
+        let more = "action=Eject action-icon=y";
+        let out = t.send(&format!("?expand 5 app:c {item} index=2 label=Disk {more}"));
+        has(&out, "+button app_-c-action icon=y label=Eject");
+        t.send("?expand 6 controls:app_-c-action kind=button variant=ghost label=Eject");
+        let out = t.send("!click 0 controls_-app_-c-action-root");
+        has(&out, "!press 0 app:c");
     }
 
     #[test]
@@ -2490,7 +2836,7 @@ mod tests {
         has(&out, "capture=true");
         let out = t.send("!pointermove 0 app_-l-g0 client-x=130");
         has(&out, "@view app_-i-c0 width=230");
-        has(&out, "@view app_-l-g1 left=305");
+        has(&out, "@view app_-l-g1 left=311");
         let out = t.send("!pointerup 0 app_-l-g0");
         has(
             &out,
@@ -2502,7 +2848,7 @@ mod tests {
                       content-height=60 width";
         has(
             &t.send(&format!("{resize}=350")),
-            "@view app_-i-c0 width=150",
+            "@view app_-i-c0 width=138",
         );
         has(
             &t.send(&format!("{resize}=900")),
@@ -2510,6 +2856,57 @@ mod tests {
         );
         // It stays that way.
         has(&t.send(&format!("?expand 2 app:l {props}")), "width=230");
+    }
+
+    /// While someone drags the thumb, an app is asked for where it is now, not for all places
+    /// on the way there.
+    #[test]
+    fn one_range_after_the_other() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:l kind=list-view count=1000 item-height=20");
+        t.send("?expand 1 controls:app_-l-scroll kind=scroll-view");
+        let view = "controls_-app_-l-scroll-viewport";
+        let out = t.send(&format!("!resize 0 {view} width=300 height=100"));
+        has(&out, "!range 0 app:l first=0 last=12");
+        let mut seq = 2;
+        let mut make = |t: &mut Test, index: u32| {
+            seq += 1;
+            t.send(&format!(
+                "?expand {seq} app:i{index} kind=list-item in=app:l index={index}"
+            ))
+        };
+        make(&mut t, 0);
+        make(&mut t, 12);
+        has_not(&t.send("!ack range 0 handled=true"), "!range");
+
+        let sizes = "content-height=20000 viewport-height=100 content-width=300 viewport-width=300";
+        let scroll =
+            |t: &mut Test, y: u32| t.send(&format!("!scroll 0 {view} scroll-y={y} {sizes}"));
+        // First only what is seen there
+        has(&scroll(&mut t, 4000), "!range 1 app:l first=198 last=205");
+        for y in [6000, 8000, 10000] {
+            let out = scroll(&mut t, y);
+            has(&out, "!ack scroll 0");
+            has_not(&out, "!range");
+            has_not(&out, "app_-i0-root");
+        }
+        // One that isn't waited for any more
+        has_not(&t.send("!ack range 0 handled=true"), "!range");
+        make(&mut t, 198);
+        make(&mut t, 205);
+        let out = t.send("!ack range 1 handled=true");
+        has(&out, "!range 2 app:l first=498 last=505");
+        // Then what is around it, once these items are there, which can be after the answer.
+        let out = t.send("!ack range 2 handled=true");
+        has_not(&out, "!range");
+        has(&out, "+timer app_-l-late");
+        has_not(&make(&mut t, 498), "!range");
+        has(&make(&mut t, 505), "!range 3 app:l first=492 last=512");
+        // Those that don't come at all
+        t.send("!ack range 3 handled=true");
+        scroll(&mut t, 0);
+        let out = t.send("!fire 0 app_-l-late");
+        has(&out, "!range 4 app:l first=0 last=5");
     }
 
     #[test]
@@ -2522,7 +2919,7 @@ mod tests {
         t.send("?expand 1 controls:app_-l-scroll kind=scroll-view");
         let view = "controls_-app_-l-scroll-viewport";
         let out = t.send(&format!("!resize 0 {view} width=300 height=100"));
-        assert!(out.contains("!range 0 app:l first=0 last=10"), "{out}");
+        assert!(out.contains("!range 0 app:l first=0 last=12"), "{out}");
         for i in 0..4 {
             let out = t.send(&format!(
                 "?expand {} app:i{i} kind=list-item in=app:l index={i}",
@@ -2537,7 +2934,7 @@ mod tests {
         let out = t.send(&format!("!scroll 0 {view} scroll-y=40 {scroll}"));
         assert!(!out.contains("!range"), "{out}");
         let out = t.send(&format!("!scroll 1 {view} scroll-y=1000 {scroll}"));
-        assert!(out.contains("!range 1 app:l first=45 last=60"), "{out}");
+        assert!(out.contains("!range 1 app:l first=42 last=62"), "{out}");
         t.send(&format!("!scroll 2 {view} scroll-y=0 {scroll}"));
 
         let item = |i| format!("app_-i{i}-root");
@@ -2562,7 +2959,7 @@ mod tests {
 
         let out = t.send("!keydown 0 app_-l-root key=End");
         assert!(out.contains("selected=999"), "{out}");
-        assert!(out.contains(&format!(".scroll-to {view} y=19900")), "{out}");
+        assert!(out.contains(&format!(".scroll-to {view} y=19912")), "{out}");
         let out = t.send("!keydown 1 app_-l-root key=ArrowRight");
         assert!(out.contains("!ack keydown 1 handled=false"), "{out}");
         let out = t.send("!keydown 2 app_-l-root key=Enter");
@@ -2688,7 +3085,7 @@ mod tests {
         let out = t.send("!pointerdown 1 app_-s-root button=0 seat=c:s");
         has(
             &out,
-            "+popup app_-s-popup at=app_-s-root match-width seat=c:s",
+            "+popup app_-s-popup at=app_-s-root match-width choice seat=c:s",
         );
         has(&out, "+menu-item app_-s-option1 label=b type=radio checked");
         has(&out, "+menu-item app_-s-option2 label=Third type=radio\n");
@@ -2745,6 +3142,13 @@ mod tests {
             out.contains("left=107.5") || out.contains("left=107"),
             "{out}"
         );
+        // One that comes out of another one, a row above it and next to that
+        let moves = "moves=\"left 280ms ease-out\" from=0";
+        let out = t.send(&format!(
+            "?expand 3 app:j kind=list-item in=app:g index=5 {moves}"
+        ));
+        has(&out, "transition=\"left 280ms ease-out\"");
+        has(&out, "enter=\"translate-x-[-105px] translate-y-[-100px]");
         let mut press = |key: &str| t.send(&format!("!keydown 0 app_-g-root key={key}"));
         assert!(press("ArrowRight").contains("selected=1"));
         assert!(press("ArrowDown").contains("selected=5"));
@@ -2793,7 +3197,10 @@ mod tests {
         let plain = t.send("?expand 4 app:save kind=button label=Save");
         assert!(plain.contains("skin-button"), "{plain}");
         let alone = t.send("?expand 5 app:up kind=button variant=bubble icon='fd:go-up'");
-        assert!(alone.contains("w-8") && !alone.contains("-line"), "{alone}");
+        assert!(
+            alone.contains("w-tool") && !alone.contains("-line"),
+            "{alone}"
+        );
     }
 
     const BAR: &str = "?expand 0 app:bar kind=toolbar name=org.a window=w

@@ -14,6 +14,7 @@
 | `icon` | names for [`byo-icons`](../icons/ICONS.md), shown instead of the label in bubbles and groups |
 | `sign` | `close` for a cross or `add` for a plus, instead of the label, in the color of text. For closing panels and find bars, as the icon `sf:xmark` can have any color. Not with `variant=primary` or `danger`, or a `tone` |
 | `disabled` | |
+| `toggles` | the ID of a [`navigation-view`](CONTROLS.md#navigation) of the same app, whose sidebar it opens and closes. There is no `!press` then |
 
 It sends `!press`, with the `seat` that did it, also if that was with [keys](CONTROLS.md#keys).
 
@@ -30,8 +31,8 @@ is `disabled`, there is only the outline of that. `tone=accent` or `tone=danger`
 a `text-field`, a [`color-well`](../pickers/PICKERS.md#colors) and a [`font-well`](../fonts/FONTS.md#choosing-one) can have `variant=bubble`, too, to be next to them. Several that belong together share one in a `button-group`.
 
 On top of pictures, maps and so on, all of these need `solid`, or one can hardly see them. They are nearly opaque then.
-A gradient below them, such as `bg-linear-to-b from-control/70 via-control/70 via-67% to-control/0`, also makes the buttons of the window readable. It is as strong everywhere behind
-the bar, and only fades below it, so it should be half as high again.
+A gradient below them, with `skin-toolbar-shade`, also makes the buttons of the window readable. It is as strong everywhere behind
+the bar, and only fades below it, so it should be half as high again, such as `h-[150%]` in a view around the bar.
 A [`toolbar`](TOOLBARS.md) with `solid` does that for the buttons and groups in it.
 
 A group:

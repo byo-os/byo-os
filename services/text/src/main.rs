@@ -89,6 +89,9 @@ impl From<bool> for Handled {
 /// How many killed texts are kept
 const MAX_KILLED: usize = 60;
 
+/// If a pointer has moved this far, it was dragged.
+const DRAGGED: f64 = 4.0;
+
 /// Two clicks within this time after selecting a word are for more.
 const CLICK: Duration = Duration::from_millis(500);
 
@@ -185,6 +188,15 @@ fn flag(props: &[Prop], name: &str) -> bool {
 
 fn number(props: &[Prop], name: &str) -> Option<usize> {
     prop(props, name)?.parse().ok()
+}
+
+/// Where on the screen the pointer is
+fn place(props: &[Prop]) -> (f64, f64) {
+    let value = |name| prop(props, name).and_then(|v| v.parse().ok());
+    (
+        value("client-x").unwrap_or(0.0),
+        value("client-y").unwrap_or(0.0),
+    )
 }
 
 /// Whether it is for something that programs do, and not for typing.
@@ -575,6 +587,7 @@ impl Daemon {
         let mut handled = true;
         match kind {
             EventKind::Focus => {
+                field.spelling.look_again();
                 field.focus(seat);
                 field.person(seat).is_over = flag(props, "over");
             }
@@ -628,15 +641,22 @@ impl Daemon {
                 commit = !handled && prop(props, "key") == Some("Enter");
             }
             EventKind::PointerDown => {
+                field.pressed.remove(seat);
+                let waits = field.waits_for_click() && !field.has(seat);
                 match prop(props, "button") {
+                    Some("0") if waits => {
+                        // It may be for the window. If it isn't, there is a click.
+                        field.pressed.insert(seat.to_owned(), place(props));
+                        return Ok(Handled::No);
+                    }
                     Some("0") => {}
                     Some("1") if self.has_primary => {
                         self.ask_for_hit(id, seat, HitKind::Paste, props)?;
-                        return Ok(Handled::Yes);
+                        return self.take_focus(id, seat, waits);
                     }
                     Some("2") if !field.has_no_menu() => {
                         self.ask_for_hit(id, seat, HitKind::Menu, props)?;
-                        return Ok(Handled::Yes);
+                        return self.take_focus(id, seat, waits);
                     }
                     _ => return Ok(Handled::No),
                 }
@@ -653,6 +673,9 @@ impl Daemon {
                 return Ok(Handled::Yes);
             }
             EventKind::PointerMove => {
+                if field.pressed.contains_key(seat) {
+                    return Ok(Handled::No);
+                }
                 let is_asking = self.hits.values().any(|h| h.field == id && h.seat == seat);
                 if field.dragging.contains(seat) && !is_asking {
                     self.ask_for_hit(id, seat, HitKind::Extend, props)?;
@@ -660,10 +683,28 @@ impl Daemon {
                 return Ok(Handled::Yes);
             }
             EventKind::PointerUp | EventKind::LostPointerCapture => {
+                if field.pressed.contains_key(seat) {
+                    return Ok(Handled::No);
+                }
                 if field.dragging.remove(seat) {
                     self.offer_selection(id, seat)?;
                 }
                 return Ok(Handled::Yes);
+            }
+            EventKind::Click => {
+                let Some(from) = field.pressed.remove(seat) else {
+                    return Ok(Handled::No);
+                };
+                let to = place(props);
+                if (to.0 - from.0).hypot(to.1 - from.1) >= DRAGGED {
+                    return Ok(Handled::Yes);
+                }
+                // The app may have selected all of it, as browsers do.
+                let is_selected = !field.editor.seat(seat).range().is_empty();
+                if !is_selected {
+                    self.ask_for_hit(id, seat, HitKind::Move, props)?;
+                }
+                return self.take_focus(id, seat, true);
             }
             EventKind::DragOver => {
                 let kinds = prop(props, "types").unwrap_or_default().split(',');
@@ -674,10 +715,7 @@ impl Daemon {
             }
             EventKind::Drop => {
                 self.ask_for_hit(id, seat, HitKind::Drop, props)?;
-                let root = format!("{}-root", id_prefix(id));
-                Emitter::new(&mut self.out)
-                    .frame(|em| em.message("focus", &root, &[Prop::val("seat", seat)]))?;
-                return Ok(Handled::Yes);
+                return self.take_focus(id, seat, true);
             }
             EventKind::DblClick => {
                 field.person(seat).clicked = Some(Instant::now());
@@ -691,6 +729,16 @@ impl Daemon {
         }
         self.report(id, seat, old, commit)?;
         Ok(handled.into())
+    }
+
+    /// Ask for the focus, if that is `needed`, after something in the field was pressed.
+    fn take_focus(&mut self, id: &str, seat: &str, needed: bool) -> io::Result<Handled> {
+        if needed {
+            let root = format!("{}-root", id_prefix(id));
+            Emitter::new(&mut self.out)
+                .frame(|em| em.message("focus", &root, &[Prop::val("seat", seat)]))?;
+        }
+        Ok(Handled::Yes)
     }
 
     /// A verb that someone has sent for a field, or for the part that has the focus.

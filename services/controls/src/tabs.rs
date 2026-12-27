@@ -416,7 +416,7 @@ impl View {
                 "w-[{width}px] self-stretch shrink-0 flex-col gap-1 px-2 pb-2 pt-safe-or-2 \
                  skin-document-tab-bar skin-document-tab-bar-side"
             ),
-            false => "w-full h-safe-top-or-9 shrink-0 flex-row items-center gap-1 \
+            false => "w-full h-safe-top-or-document-bar shrink-0 flex-row items-center gap-1 \
                       px-safe-top-or-2 skin-document-tab-bar"
                 .to_owned(),
         };
@@ -424,7 +424,7 @@ impl View {
         em.upsert_with("view", &self.part("bar"), &look, |em| {
             let look = match is_vertical {
                 true => "w-full flex-1 min-h-0 flex-col gap-1 overflow-y-scroll",
-                false => "flex-1 min-w-0 h-7 flex-row gap-1 overflow-x-scroll",
+                false => "flex-1 min-w-0 h-document-tab flex-row gap-1 overflow-x-scroll",
             };
             // It cuts off what is around a tab, so this is around all of them.
             let ring = match self.has_focus {
@@ -458,8 +458,9 @@ impl View {
         } else {
             ""
         };
-        let look =
-            format!("w-7 h-7 shrink-0 items-center justify-center skin-document-tab-button {back}");
+        let look = format!(
+            "w-document-tab h-document-tab shrink-0 items-center justify-center skin-document-tab-button {back}"
+        );
         let props = [
             hidden(!self.is(flag), &look),
             Prop::val("events", "pointerdown,pointerenter,pointerleave"),
@@ -545,9 +546,9 @@ impl View {
         let held = self.held.as_ref().filter(|h| h.is_moving);
         let is_held = held.is_some_and(|h| h.tab == tab.name);
         let size = match (is_vertical, is_small) {
-            (true, _) => "w-full h-7 shrink-0 pl-2 pr-1",
-            (_, true) => "w-9 h-7 shrink-0 justify-center",
-            _ => "flex-1 min-w-28 max-w-60 h-7 pl-2.5 pr-1",
+            (true, _) => "w-full h-document-tab shrink-0 pl-side-item pr-1",
+            (_, true) => "w-9 h-document-tab shrink-0 justify-center",
+            _ => "flex-1 min-w-28 max-w-60 h-document-tab pl-document-tab pr-1",
         };
         let back = match (is_active, is_hovered) {
             (true, _) => "skin-document-tab-selected",
@@ -1455,7 +1456,7 @@ impl Tabs {
         frame(out, |em| {
             view.draw_bar(em)?;
             em.upsert_with("drag", &view.part("drag"), &drag, |em| {
-                let look = "max-w-60 h-7 flex-row items-center px-2.5 \
+                let look = "max-w-60 h-document-tab flex-row items-center px-document-tab \
                             skin-document-tab-dragged";
                 em.upsert_with("view", &view.part("dragged"), &[class(look)], |em| {
                     let look = "text-xs truncate text-fg";

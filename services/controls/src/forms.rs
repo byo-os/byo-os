@@ -1,5 +1,5 @@
 //! Controls with one value: `switch`, `radio-group`, `segmented`, `tabs`, `stepper` and
-//! `progress-bar`, the `share-bar`, and the `navigation-view`, which has none. See `CONTROLS.md`.
+//! `progress-bar`, and the `share-bar`. See `CONTROLS.md`.
 
 use std::collections::{HashMap, HashSet};
 use std::io::{self, Write};
@@ -11,7 +11,7 @@ use crate::expand::{control_height, control_text};
 use crate::keys;
 use crate::state::{Daemon, expansion_prefix, number};
 
-const KINDS: [&str; 8] = [
+const KINDS: [&str; 7] = [
     "switch",
     "radio-group",
     "segmented",
@@ -19,7 +19,6 @@ const KINDS: [&str; 8] = [
     "stepper",
     "progress-bar",
     "share-bar",
-    "navigation-view",
 ];
 
 /// How long something has to be held until it repeats, and how fast that is
@@ -216,8 +215,7 @@ impl Form {
             "tabs" => self.draw_tabs(em),
             "stepper" => self.draw_stepper(em),
             "progress-bar" => self.draw_progress(em),
-            "share-bar" => self.draw_shares(em),
-            _ => self.draw_navigation(em),
+            _ => self.draw_shares(em),
         }
     }
 
@@ -286,8 +284,8 @@ impl Form {
 
     fn draw_radios(&self, em: &mut Em) -> io::Result<()> {
         let direction = match self.is("inline") {
-            true => "flex-row flex-wrap gap-x-4 gap-y-2",
-            false => "flex-col gap-2",
+            true => "flex-row flex-wrap gap-x-4 gap-y-group",
+            false => "flex-col gap-group",
         };
         let look = format!("flex {direction} {} {}", self.faint(), self.get("class"));
         let chosen = self.chosen();
@@ -352,6 +350,13 @@ impl Form {
             self.faint(),
         );
         let chosen = self.chosen();
+        // With `flex-1`, all are as wide as each other, but what is around them is only made as wide
+        // as their paddings if it isn't told how wide to be.
+        let is_wide = |c: &str| c == "flex-1" || (c.starts_with("w-") && c != "w-auto");
+        let grow = match self.get("class").split_whitespace().any(is_wide) {
+            true => "flex-1",
+            false => "flex-auto",
+        };
         em.upsert_with("view", &self.part(root), &self.active(look), |em| {
             for (i, (_, label)) in self.options().iter().enumerate() {
                 let part = format!("option{i}");
@@ -365,7 +370,7 @@ impl Form {
                     _ => format!("{base} {name}{part}{state}"),
                 };
                 let look = format!(
-                    "flex-1 items-center justify-center px-3 {}",
+                    "{grow} items-center justify-center px-tab {}",
                     skins(item, "")
                 );
                 let props = [
@@ -749,50 +754,6 @@ impl Form {
     fn sweeps(&self) -> bool {
         self.kind == "progress-bar" && self.done().is_none() && self.get("state").is_empty()
     }
-
-    fn draw_navigation(&self, em: &mut Em) -> io::Result<()> {
-        let look = format!("@container relative flex flex-row {}", self.get("class"));
-        let shows_content = self.get("showing") == "content";
-        // From 672 px, there is space for both.
-        let (side, content) = match shows_content {
-            true => ("hidden", "flex-1"),
-            false => ("w-full", "hidden @2xl:flex @2xl:flex-1"),
-        };
-        em.upsert_with("view", &self.part("root"), &[class(look)], |em| {
-            let width = self.number("sidebar-width").unwrap_or(240.0);
-            let look = format!(
-                "{side} h-full @2xl:flex flex-col shrink-0 @2xl:w-[{width}px] \
-                 @2xl:border-r border-line"
-            );
-            em.upsert_with("view", &self.part("side"), &[class(look)], |em| {
-                em.slot_push("sidebar")?;
-                em.pop()
-            })?;
-            let look = format!("{content} h-full min-w-0 flex-col");
-            em.upsert_with("view", &self.part("content"), &[class(look)], |em| {
-                let look = "w-full h-safe-top-or-11 px-safe-top-or-2 shrink-0 flex-row \
-                            items-center gap-group @2xl:hidden";
-                em.upsert_with("view", &self.part("bar"), &[class(look)], |em| {
-                    let props = [
-                        Prop::val("icon", "sf:arrow.left fd:go-previous"),
-                        Prop::val("label", "Back"),
-                        Prop::val("variant", "bubble"),
-                    ];
-                    em.upsert("button", &self.part("back"), &props)?;
-                    let look = "text-sm font-semibold text-fg whitespace-nowrap";
-                    text(em, &self.part("title"), self.get("title"), look)
-                })?;
-                let rest = [
-                    class("w-full flex-1 min-h-0 flex-col"),
-                    Prop::val("safe-area", "inherit"),
-                ];
-                em.upsert_with("view", &self.part("rest"), &rest, |em| {
-                    em.slot_push("_")?;
-                    em.pop()
-                })
-            })
-        })
-    }
 }
 
 pub fn frame(out: Out, write: impl FnOnce(&mut Em) -> io::Result<()>) -> io::Result<()> {
@@ -928,10 +889,6 @@ impl Forms {
                 })?;
             }
             return Ok(true);
-        }
-        if (kind, part.as_str()) == ("press", "back") {
-            let seq = daemon.next_seq("back");
-            return frame(out, |em| em.event("back", seq, id, seat.as_slice())).map(|()| true);
         }
         if form.is("disabled") && !matches!(kind, "focus" | "blur") {
             return Ok(false);

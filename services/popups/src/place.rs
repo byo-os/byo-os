@@ -40,7 +40,7 @@ pub fn aims_at(from: Point, to: Point, menu: Rect) -> bool {
 pub const EDGE: f64 = 8.0;
 
 /// Between a button and its menu
-const GAP: f64 = 4.0;
+pub const GAP: f64 = 4.0;
 
 /// How far the first item is from the top of its menu, as `p-menu` says
 const INSET: f64 = 6.0;

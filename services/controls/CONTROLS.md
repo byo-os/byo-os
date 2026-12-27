@@ -41,7 +41,8 @@ compositor knows which classes that is. Whatever is in `class` comes after that.
 they are made: with `switch-look=button`, a `switch` is a button with a light, which stays down while it is on. With
 `group-look=etched`, the title of a `form-group` is in the line around it, and there are no lines between rows. With `tab-look=folder`, tabs
 stick out of the page, and with `stepper-look=stacked`, the buttons of a `stepper` are arrows above each other. With `scroll-bars=always`,
-the bars of a `scroll-view`, and so of lists, have their own space, as with `scrollbar=classic`, also if there is nothing to scroll.
+the bars of a `scroll-view`, and so of lists, have their own space, as with `scrollbar=classic`. While there is nothing to
+scroll, neither the bars nor that space are there: they come at once, and go half a second after everything fits.
 With `scroll-arrows`, they have buttons, one at each end (`ends`) or both after the track (`together`).
 
 Buttons of such bars go on by a line, and a press on the track by a page, as long as they are held. The middle button, or Shift, goes
@@ -88,6 +89,13 @@ the `overflow-` class:
   `content-width` and `content-height`. Without `events`, it sends both.
 - For other events, `focusable`, `cursor`, `background-color` and other props of views, put it into a view that has them.
 - Patches are for the new type, too: `@scroll-view page class=…`. The scroll position stays.
+- With `covered`, something lies on top of its edges, such as a toolbar that one can see through. The content still begins at the
+  edge, but the bars are only in its [safe area](../../system/compositor/SAFE_AREAS.md). Say how much is covered with `safe-area`
+  on a view around it.
+- To have padding around what is in a window, give it to the `scroll-view`, and not to a view around it, so that the bars are at the
+  edge of the window. If other things next to it need the padding, too, it can go over that:
+  `class="flex-1 min-h-0 -mx-dialog px-dialog"` in a view with `p-dialog`.
+- How far one can scroll over the ends is up to `overscroll` in the `appearance` object.
 - `scrollbar` is `modern`, `classic`, or `none` for no bars. Leave it out, so that the theme decides.
 
 ## Settings
@@ -176,8 +184,40 @@ only one of the two, with a button to go back, as on a phone:
 
 `showing` is `sidebar` or `content`. It only matters while it is narrow, so an app always sets it,
 no matter how wide the window is: to `content` when someone chooses something, and to `sidebar`
-after `!back`. `sidebar-width` is 240 px. One can be in the content of another, for three columns
-or three steps.
+after `!back`. One can be in the content of another, for three columns or three steps.
+
+An app that knows better than that what there is space for says it with `panes`: `both`, `sidebar` or `content`.
+Then there is no button to go back, as such apps have one in their toolbar.
+
+People can drag the line between the two, and double-click it for the usual width.
+
+| Prop | Meaning |
+|---|---|
+| `sidebar-width` | the usual width, 240 px |
+| `min-sidebar-width`, `max-sidebar-width` | 0.7 and 1.8 times that. It also leaves two fifths of the space to the content |
+| `resizable=false` | nobody can change it |
+| `name` | what the width is remembered as, in the settings domain `sidebars`: the app ID, and something after a `/` if an app has several |
+| `side=right` | it is at the other side |
+| `collapsed` | it is closed. As with others, this only counts when it changes |
+| `collapsible` | it also closes if someone drags the line far to the side. Only say so if there is a button to open it again |
+
+A button that `toggles` it opens and closes it, without the app doing anything:
+
+```
++navigation-view split name=org.example.App panes=both collapsible { ::sidebar { … } … }
++button tb-side name=side icon="sf:sidebar.left fd:sidebar-show" label="Sidebar" toggles=split
+!change 0 split collapsed=true seat=compositor:seat
+```
+
+`.toggle split` does the same, for menus. The app gets `!change` for both, and also if someone closes it with the
+line. The content is laid out along while it opens and closes, unless someone wants reduced motion, and what is in the sidebar
+doesn't get narrower, but moves out of sight. With `panes`, the content gets the upper corner of the window as its
+[safe area](../../system/compositor/SAFE_AREAS.md) as soon as the sidebar is closed.
+
+The sidebar has a line at its edge, but its background is up to the app. What one chooses from there is a
+[`source-list`](LISTS.md#lists-of-a-sidebar). It has `p-sidebar` around its rows, so what is above and below it, such as a field to
+search in, needs `px-sidebar`, and no other padding. Text that isn't in a control has `px-side-item` in addition, as the rows do. Then
+all is in line in all themes.
 
 What is around it counts, not the window (672 px). For everything else that depends on that, there
 are [classes](../../system/compositor/THEME.md#classes-for-some-sizes-only).

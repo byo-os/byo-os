@@ -90,6 +90,8 @@ pub struct Field {
     events: EventSubscriptionSet,
     /// Seats that are selecting with the pointer.
     pub dragging: HashSet<String>,
+    /// Where seats have pressed it that didn't have the focus, if it is in a toolbar
+    pub pressed: HashMap<String, (f64, f64)>,
     /// The content that the app was last told is final.
     pub committed: String,
     /// The `value` prop as it was last seen.
@@ -146,6 +148,7 @@ impl Field {
             props: Vec::new(),
             events: EventSubscriptionSet::default(),
             dragging: HashSet::new(),
+            pressed: HashMap::new(),
             returning: Vec::new(),
             touched: false,
             saved: Vec::new(),
@@ -341,6 +344,12 @@ impl Field {
 
     pub fn has(&self, seat: &str) -> bool {
         self.seats.iter().any(|s| s == seat)
+    }
+
+    /// It is among the buttons of a toolbar, where one can also drag the window. So a press may be
+    /// for that, as long as nobody types there.
+    pub fn waits_for_click(&self) -> bool {
+        prop(&self.props, "variant") == Some("bubble")
     }
 
     pub fn seats(&self) -> &[String] {
@@ -751,7 +760,7 @@ impl Field {
                 false => "",
             };
             return format!(
-                "flex items-center w-full h-8 px-3.5 skin-field-bubble {focus} {faint} {class}"
+                "flex items-center w-full h-tool px-3.5 skin-field-bubble {focus} {faint} {class}"
             );
         }
         format!("flex items-center w-full h-control px-field skin-field {focus} {faint} {class}")
@@ -843,14 +852,16 @@ impl Field {
             &[
                 Some(Prop::val("class", class)),
                 self.height(),
-                enabled.then(|| Prop::flag("focusable")),
+                enabled.then(|| match self.waits_for_click() {
+                    true => Prop::val("focusable", "tab"),
+                    false => Prop::flag("focusable"),
+                }),
                 self.autofocus(),
                 enabled.then(|| {
-                    Prop::val(
-                        "events",
-                        "focus,blur,keydown,textinput,composition,pointerdown,pointermove,\
-                         pointerup,lostpointercapture,dblclick,dragover",
-                    )
+                    let events = "focus,blur,keydown,textinput,composition,pointerdown,\
+                                  pointermove,pointerup,lostpointercapture,dblclick,dragover";
+                    let click = if self.waits_for_click() { ",click" } else { "" };
+                    Prop::val("events", format!("{events}{click}"))
                 }),
                 purpose.map(|p| Prop::val("input-purpose", p)),
             ]

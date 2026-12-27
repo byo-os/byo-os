@@ -6,6 +6,8 @@ use std::collections::HashMap;
 use byo::events::EventSubscriptionSet;
 use byo::protocol::EventKind;
 
+use crate::fit::Fit;
+
 /// The kind of control.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ControlKind {
@@ -25,7 +27,9 @@ impl ControlKind {
             Self::Button => &["root", "label"],
             Self::ButtonGroup => &["root"],
             Self::Checkbox => &["root", "box", "check", "label"],
-            Self::Slider => &["root", "track", "fill", "knob", "header", "label", "value"],
+            Self::Slider => &[
+                "root", "track", "line", "fill", "knob", "header", "label", "value",
+            ],
             Self::Scrollbar => &["root", "track", "thumb", "less", "more"],
             Self::ScrollView => &["root", "viewport", "scrollbar-y", "scrollbar-x"],
         }
@@ -77,6 +81,8 @@ pub enum KindState {
     ScrollView {
         scroll_x: f64,
         scroll_y: f64,
+        /// Which of its bars are needed
+        fit: Fit,
     },
 }
 
@@ -215,7 +221,11 @@ impl ControlState {
             ControlKind::ScrollView => {
                 let scroll_x = props.get("scroll-x").and_then(|v| number(v)).unwrap_or(0.0);
                 let scroll_y = props.get("scroll-y").and_then(|v| number(v)).unwrap_or(0.0);
-                KindState::ScrollView { scroll_x, scroll_y }
+                KindState::ScrollView {
+                    scroll_x,
+                    scroll_y,
+                    fit: Fit::default(),
+                }
             }
         };
 
@@ -347,7 +357,9 @@ impl ControlState {
                     *viewport_size = v;
                 }
             }
-            KindState::ScrollView { scroll_x, scroll_y } => {
+            KindState::ScrollView {
+                scroll_x, scroll_y, ..
+            } => {
                 if let Some(v) = new_props.get("scroll-x").and_then(|v| number(v)) {
                     *scroll_x = v;
                 }
@@ -478,6 +490,14 @@ impl ControlState {
         let y = direction == "vertical" || direction == "both";
         let x = direction == "horizontal" || direction == "both";
         (y, x)
+    }
+
+    /// Which bars of a scroll-view are needed: the one at the right, and the one at the bottom
+    pub fn needed_bars(&self) -> (bool, bool) {
+        match &self.kind_state {
+            KindState::ScrollView { fit, .. } => fit.bars,
+            _ => (false, false),
+        }
     }
 
     /// Get the slider min value.

@@ -71,7 +71,7 @@ impl Piece {
             true => look.to_owned(),
             false => "hidden".to_owned(),
         };
-        let space = if is_etched { "" } else { "gap-2" };
+        let space = if is_etched { "" } else { "gap-stack" };
         let root = format!(
             "relative w-full shrink-0 flex flex-col {space} {} {}",
             self.get("class"),

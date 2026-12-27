@@ -72,7 +72,19 @@ fn draw_level(
 ) {
     let items = popups.items(level);
     let screen = popups.screen;
+    let is_choice = popup.is_some_and(|p| is(p, "choice")) && index == 0;
+    let is_list = is_choice && popups.has_lists();
     let at = match (level.anchor, level.size) {
+        (Some(anchor), Some(size)) if is_list => {
+            let (x, y) = place::below(anchor, size, screen);
+            // Without the space that menus have there
+            let gap = if y > anchor.y {
+                -place::GAP
+            } else {
+                place::GAP
+            };
+            Some((x, y + gap))
+        }
         (Some(anchor), Some(size)) if index == 0 => Some(place::below(anchor, size, screen)),
         (Some(anchor), Some(size)) => Some(place::beside(anchor, size, screen)),
         _ => None,
@@ -91,7 +103,11 @@ fn draw_level(
     });
     let most = (screen.1 - 2.0 * EDGE).max(60.0);
     let is_plain = popups.is_plain();
-    let plain = if is_plain { "skin-menu-plain" } else { "" };
+    let plain = match (is_plain, is_list) {
+        (_, true) => "skin-menu-plain skin-select-list",
+        (true, _) => "skin-menu-plain",
+        _ => "",
+    };
     let class = format!(
         "absolute pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
          flex-col overflow-y-scroll skin-menu {plain} {look}",
@@ -101,7 +117,7 @@ fn draw_level(
     let props = [val("class", class), val("events", events)];
     page.put_with("view", &level_id(number, index), &props, |page| {
         // Without any, all text starts as far from the edge as in other menus.
-        let has_marks = items.iter().any(|i| is(i, "checked"));
+        let has_marks = !is_list && items.iter().any(|i| is(i, "checked"));
         let has_icons = items.iter().any(|i| !text(i, "icon").is_empty());
         for (i, item) in items.iter().enumerate() {
             let id = item_id(number, index, i);
@@ -110,7 +126,12 @@ fn draw_level(
                 continue;
             }
             let look = Look {
-                is_current: level.current == Some(i),
+                is_current: match level.current {
+                    // The one that is chosen looks like that until the pointer is on another.
+                    None => is_list && is(item, "checked"),
+                    current => current == Some(i),
+                },
+                is_list,
                 has_marks,
                 has_icons,
                 is_plain,
@@ -130,6 +151,7 @@ struct Look {
     is_current: bool,
     has_marks: bool,
     has_icons: bool,
+    is_list: bool,
     /// Whether the theme has no glass
     is_plain: bool,
     keys: byo_kit::keys::KeyStyle,
@@ -140,6 +162,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         is_current,
         has_marks,
         has_icons,
+        is_list,
         is_plain,
         keys,
     } = look;
@@ -165,8 +188,10 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
             marked("skin-menu-item-keys-active")
         ),
     };
-    let class =
-        format!("flex-row items-center h-item px-item gap-group shrink-0 skin-menu-item {back}");
+    let list = if is_list { "skin-select-list-item" } else { "" };
+    let class = format!(
+        "flex-row items-center h-item px-item gap-group shrink-0 skin-menu-item {list} {back}"
+    );
     let props = [
         val("class", class),
         val("events", "click, pointerenter, pointerleave"),
@@ -205,7 +230,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
                 true => "skin-menu-arrow-disabled",
                 false => marked("skin-menu-arrow-active"),
             };
-            let class = format!("shrink-0 ml-4 skin-menu-arrow {state}");
+            let class = format!("shrink-0 ml-shortcut skin-menu-arrow {state}");
             page.view(&format!("{id}-arrow"), &class, |_| ());
         }
         let more = match has_more(item) {
@@ -214,7 +239,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
             false => keys.show(text(item, "shortcut")),
         };
         if !more.is_empty() {
-            let class = format!("text-sm whitespace-nowrap pl-4 {faint}");
+            let class = format!("text-sm whitespace-nowrap pl-shortcut {faint}");
             page.text(&format!("{id}-more"), &more, &class);
         }
     });

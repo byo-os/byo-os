@@ -22,6 +22,7 @@ What had it before has it again then.
 | `seat`        | Who it is for, from the event that it is the answer to             |
 | `bar`         | The titles of a menu bar that `at` is one of, see [below](#menu-bars) |
 | `min-width`   | In pixels. `match-width` makes it at least as wide as `at`          |
+| `choice` | Flag: it is what opens below a `select`. Themes can make that a list, with `select-look` |
 
 The items are as in [`DESKTOP.md`](../DESKTOP.md#menus). `danger` is a flag for those that can't
 be undone.

@@ -55,6 +55,8 @@ struct Alert {
     shape: Option<Shape>,
     /// How high the screen, or the window behind it, lets it be
     limit: f64,
+    /// How far what is in it is from its edges
+    around: f64,
 }
 
 #[derive(Default)]
@@ -62,6 +64,8 @@ pub struct Alerts {
     alerts: HashMap<String, Alert>,
     /// By the start of the IDs of their parts
     prefixes: HashMap<String, String>,
+    /// What the theme says about that
+    around: Option<f64>,
 }
 
 fn class(class: impl Into<String>) -> Prop {
@@ -197,7 +201,7 @@ impl Alert {
     fn draw_trial(&self, em: &mut Em) -> io::Result<()> {
         let look = "absolute left-0 top-0 opacity-0 pointer-events-none flex-col items-start";
         em.upsert_with("view", &self.part("try"), &[class(look)], |em| {
-            let (min, max) = (WIDTH.0 - 2.0 * AROUND, WIDTH.1 - 2.0 * AROUND);
+            let (min, max) = (WIDTH.0 - 2.0 * self.around, WIDTH.1 - 2.0 * self.around);
             let look = format!("flex-row gap-4 min-w-[{min}px] max-w-[{max}px]");
             let props = [class(look), Prop::val("events", "resize")];
             em.upsert_with("view", &self.part("try-column"), &props, |em| {
@@ -294,7 +298,7 @@ impl Alert {
     /// `None` until both parts have been laid out
     fn measured(&self) -> Option<Shape> {
         let ((width, height), (row_width, row_height)) = self.column.zip(self.row)?;
-        let is_stacked = row_width + 2.0 * AROUND > WIDTH.1;
+        let is_stacked = row_width + 2.0 * self.around > WIDTH.1;
         let row_width = if is_stacked { 0.0 } else { row_width };
         let buttons = match is_stacked {
             true => {
@@ -304,10 +308,10 @@ impl Alert {
             false => row_height,
         };
         // Words that are a bit wider than their space would need another line.
-        let width = (width.max(row_width) + 1.0).ceil() + 2.0 * AROUND;
+        let width = (width.max(row_width) + 1.0).ceil() + 2.0 * self.around;
         Some(Shape {
             width: width.clamp(WIDTH.0, WIDTH.1),
-            height: (height + ABOVE + buttons).ceil() + 2.0 * AROUND,
+            height: (height + ABOVE + buttons).ceil() + 2.0 * self.around,
             is_stacked,
         })
     }
@@ -354,7 +358,8 @@ impl Alert {
         }
         em.upsert_with("app-window", &self.part("window"), &window, |em| {
             let look = format!(
-                "w-full h-full flex-col gap-[{ABOVE}px] p-[{AROUND}px] overflow-clip skin-alert {corners}"
+                "w-full h-full flex-col gap-[{ABOVE}px] p-[{}px] overflow-clip skin-alert {corners}",
+                self.around
             );
             let body = [
                 class(look),
@@ -531,6 +536,11 @@ impl Alerts {
         kind == "alert"
     }
 
+    /// Those that are already there stay as they are.
+    pub fn set_around(&mut self, around: Option<f64>) {
+        self.around = around;
+    }
+
     /// Nothing is drawn in its place. The window comes once it is known how large it has to be.
     pub fn expand(
         &mut self,
@@ -541,6 +551,7 @@ impl Alerts {
     ) -> io::Result<()> {
         Emitter::new(&mut *out).frame(|em| em.expanded_with(seq, |_| Ok(())))?;
         let is_new = !self.alerts.contains_key(id);
+        let around = self.around.unwrap_or(AROUND);
         let alert = self.alerts.entry(id.to_owned()).or_insert_with(|| Alert {
             // Apps have objects such as `ask` and `ask-body`, which mustn't be taken for a part of this.
             prefix: format!("{}-al", expansion_prefix(id)),
@@ -554,10 +565,12 @@ impl Alerts {
             row: None,
             shape: None,
             limit: f64::MAX,
+            around,
         });
         if alert.props == props {
             return Ok(());
         }
+        alert.around = around;
         let old = std::mem::replace(&mut alert.props, props);
         if old.get("field") != alert.props.get("field") {
             alert.text = alert.get("field").to_owned();

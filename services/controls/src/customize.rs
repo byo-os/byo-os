@@ -117,7 +117,7 @@ fn draw_sample(em: &mut Em, id: &str, name: &str, look: &Look) -> io::Result<()>
     if !look.buttons.is_empty() {
         return toolbar::draw_sample(em, id, look.group.as_ref(), &look.buttons);
     }
-    let dashed = "h-8 rounded-lg border border-dashed border-line-strong";
+    let dashed = "h-tool rounded-lg border border-dashed border-line-strong";
     let back = match name {
         "flexible-space" => return em.upsert("view", id, &[class(format!("w-20 {dashed}"))]),
         "space" => return em.upsert("view", id, &[class(format!("w-6 {dashed}"))]),
@@ -125,7 +125,9 @@ fn draw_sample(em: &mut Em, id: &str, name: &str, look: &Look) -> io::Result<()>
         _ if look.is_field => "w-32 px-2.5 rounded-control bg-raised border border-line",
         _ => "",
     };
-    let back = class(format!("h-8 shrink-0 flex-row items-center gap-1.5 {back}"));
+    let back = class(format!(
+        "h-tool shrink-0 flex-row items-center gap-1.5 {back}"
+    ));
     em.upsert_with("view", id, &[back], |em| {
         if !look.icon.is_empty() && !look.is_field {
             let icon = [
