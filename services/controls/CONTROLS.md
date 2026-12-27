@@ -187,7 +187,26 @@ no matter how wide the window is: to `content` when someone chooses something, a
 after `!back`. One can be in the content of another, for three columns or three steps.
 
 An app that knows better than that what there is space for says it with `panes`: `both`, `sidebar` or `content`.
-Then there is no button to go back, as such apps have one in their toolbar.
+Then there is no button to go back, as such apps have one in their toolbar. It has to do the same as `!back`.
+
+If there is only space for one, the content slides over the sidebar, and away again, when `showing` or `panes` changes. Nothing
+moves if only the width changes. With reduced motion, the content only fades. The page that is away is hidden, so
+it gets no focus or pointer, and isn't laid out.
+
+People can also go back
+
+- with two fingers on a touchpad that move to the right. The page follows them. If nothing below the pointer can scroll
+  sideways any further, that is about pages, and otherwise about what scrolls. Objects with `scroll` in their `events` have to answer
+  `handled=false` for what they don't use.
+- with a finger on the screen, from the left edge of the view,
+- with ⌘[ or Ctrl+[, if the focus is in it,
+- with the button at the side of a mouse.
+
+All of these are a `!back`, once, when it is decided. The app then says `showing=sidebar`, as always, and what people see already
+isn't shown again. If it doesn't within 1.5 seconds, as it may have to ask something first, the page comes back. If
+several are inside each other, the innermost that can go back does. With `can-go-back=false`, there is nothing to go back to, although the
+content is all that there is to see. If it is the other way round, and the sidebar is about something in the content, say
+`first=content`.
 
 People can drag the line between the two, and double-click it for the usual width.
 
@@ -195,10 +214,13 @@ People can drag the line between the two, and double-click it for the usual widt
 |---|---|
 | `sidebar-width` | the usual width, 240 px |
 | `min-sidebar-width`, `max-sidebar-width` | 0.7 and 1.8 times that. It also leaves two fifths of the space to the content |
+| `content-width` | with `panes=both`, it is the content that has a width, and the sidebar gets the rest. Nobody can change it then |
 | `resizable=false` | nobody can change it |
 | `name` | what the width is remembered as, in the settings domain `sidebars`: the app ID, and something after a `/` if an app has several |
 | `side=right` | it is at the other side |
 | `collapsed` | it is closed. As with others, this only counts when it changes |
+| `first=content` | people start with the content, and go back to it from the sidebar |
+| `can-go-back=false` | the content is shown alone, but there is nothing before it |
 | `collapsible` | it also closes if someone drags the line far to the side. Only say so if there is a button to open it again |
 
 A button that `toggles` it opens and closes it, without the app doing anything:

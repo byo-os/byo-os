@@ -24,6 +24,8 @@ hidden if there is only one tab.
 |---|---|
 | `new` | A button for a new tab, which is also in the menu |
 | `overview` | A button that shows all tabs at once |
+| `variant=bubble` | The active tab is a bubble, like the buttons of a [toolbar](TOOLBARS.md). See below |
+| `solid` | With that, the bubbles stand out from anything, as they are on top of a picture or so |
 | `orientation=vertical` | The tabs are in a sidebar, which is `sidebar-width` wide (200) |
 | `bar=always`, `bar=never` | There is a bar even for one tab, or none at all, such as in full screen |
 | `detachable` | Tabs can be dragged out of the window, and into others of the app that have this |
@@ -38,6 +40,14 @@ hidden if there is only one tab.
 If the app says `active` or `order`, only it can change them: it answers `!select` and `!move` with a patch.
 Otherwise the view remembers by itself, and tells the app all the same. New tabs are the last ones, and
 stay in the background until the app says otherwise, with `active`, or with `.step docs to=t3`.
+
+### Next to a toolbar
+
+With `variant=bubble`, the bar goes on with the toolbar that it is next to: it has no background and no lines, and the
+buttons at its end are bubbles, too. The other tabs are only text, with something faint behind the one that the pointer is on.
+If another tab is chosen, the bubble glides there. Elsewhere, such as in the middle of a page, tabs look better without it.
+Themes with `tab-look=folder` show the same tabs everywhere. The names of [skins](../../assets/themes/THEMES.md#names-of-skins) begin with
+`document-tab-bubble`.
 
 ## Tabs
 
@@ -88,7 +98,14 @@ then only its picture in the overview, such as an `image` or a `thumbnail`:
 It has a small picture of each tab, and a field to search for titles. The pictures are the pages themselves, so they are
 always as they would be, and nothing has to be drawn for them. An app that stops drawing what nobody sees can go on with it
 between `!overview open` and the next `!overview`, or leave the last picture there. Enter shows the first that was found. Escape closes it.
-Its field has the focus as long as it is open.
+Its field has the focus as long as it is open. With `new`, there is also a button for a new tab.
+
+When it opens, the page gets smaller until it is the picture in its place, and the others fade in. The one that is chosen
+becomes the page in the same way. All of that can turn around on the way. Pages keep their size, and are only
+scaled, so an app doesn't have to draw them again, and nobody can click on what is in them until they are there. That takes about
+0.3 seconds, but apps hear of it at once. A new tab that becomes the active one while the overview is
+open comes out of that button, and closes it. With `reduced-motion`, things only fade, and with `tab-look=folder`,
+there is nothing in between.
 
 ## Keys
 
@@ -112,6 +129,8 @@ wants them in its menus, sends these instead:
 .step docs by=-1
 .overview docs
 ```
+
+`.overview` opens the overview, or closes it if it is open. With `open` or `open=false`, it only does the one or the other.
 
 The menu Window has these, too, with “Move tab to new window” and “Merge all windows” if the view is `detachable`. For the
 latter, there is an `!attach` for each tab of the other windows.

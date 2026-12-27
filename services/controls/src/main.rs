@@ -17,6 +17,7 @@ mod rows;
 mod select;
 mod sidebars;
 mod signs;
+mod slide;
 mod sources;
 mod state;
 mod tabs;
@@ -264,6 +265,7 @@ impl StdinHandler {
                     "dialog-padding",
                     "list-padding",
                     "tool-size",
+                    "reduced-motion",
                 ];
                 let is_gone = |name: &&str| !props.iter().any(|p| p.key() == *name);
                 let gone = names.into_iter().filter(is_gone).map(Prop::remove);
@@ -345,9 +347,13 @@ impl StdinHandler {
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         if prop_map.get("kind").is_some_and(|k| Tabs::is_ours(k)) {
-            return self
-                .tabs
-                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+            return self.tabs.expand(
+                &mut self.stdout,
+                &mut self.daemon,
+                seq,
+                &source_qid,
+                prop_map,
+            );
         }
         if prop_map.get("kind").is_some_and(|k| Bars::is_ours(k)) {
             return self.bars.expand(
@@ -1337,9 +1343,11 @@ impl StdinHandler {
                     self.forms
                         .set_look(&mut self.stdout, "switch", is("button"))?;
                 }
-                "tab-look" => self
-                    .forms
-                    .set_look(&mut self.stdout, "tabs", is("folder"))?,
+                "tab-look" => {
+                    self.forms
+                        .set_look(&mut self.stdout, "tabs", is("folder"))?;
+                    self.tabs.set_folders(&mut self.stdout, is("folder"))?;
+                }
                 "stepper-look" => {
                     self.forms
                         .set_look(&mut self.stdout, "stepper", is("stacked"))?;
@@ -1367,6 +1375,10 @@ impl StdinHandler {
                         _ => None,
                     };
                     self.lists.set_space(&mut self.stdout, space)?;
+                }
+                "reduced-motion" => {
+                    let is_still = !matches!(prop, Prop::Remove { .. }) && !is("false");
+                    self.sidebars.set_still(&mut self.stdout, is_still)?;
                 }
                 "scroll-bars" => {
                     self.has_fixed_bars =
@@ -1446,11 +1458,23 @@ impl StdinHandler {
             delta_x: f64 = "delta-x",
         );
 
+        // One around another gets what that one doesn't need, but the sizes aren't its own then.
+        if let KindState::ScrollView { fit, .. } = &state.kind_state
+            && !fit.is_view((viewport_height, viewport_width))
+        {
+            return self.answer(ack_kind, ack_seq, false.into());
+        }
+
         let (scroll_y_enabled, scroll_x_enabled) = state.scroll_axes();
 
         let max_y = (content_height - viewport_height).max(0.0);
         let max_x = (content_width - viewport_width).max(0.0);
-        let at_bounds = if scroll_y_enabled {
+        let at_bounds = if delta_x.abs() > delta_y.abs() {
+            // Others can have it if this doesn't move that way, such as to swipe a page away.
+            !scroll_x_enabled
+                || (delta_x > 0.0 && scroll_x <= 0.0)
+                || (delta_x < 0.0 && scroll_x >= max_x)
+        } else if scroll_y_enabled {
             (delta_y > 0.0 && scroll_y <= 0.0) || (delta_y < 0.0 && scroll_y >= max_y)
         } else if scroll_x_enabled {
             (delta_x > 0.0 && scroll_x <= 0.0) || (delta_x < 0.0 && scroll_x >= max_x)
@@ -1532,6 +1556,11 @@ impl StdinHandler {
                 (viewport_height, viewport_width),
             )
         });
+
+        if !at_bounds {
+            self.sidebars
+                .on_scrolled(&mut self.stdout, &mut self.daemon, props)?;
+        }
 
         let daemon = &self.daemon;
         let handled = if at_bounds { "false" } else { "true" };
@@ -2703,12 +2732,204 @@ mod tests {
         let mut t = Test::new();
         let out = t.send("?expand 0 app:n kind=navigation-view title=Mail showing=content");
         has(&out, "::sidebar {");
-        has(&out, "class=\"hidden @2xl:flex @2xl:w-[240px]");
+        has(
+            &out,
+            "class=\"hidden translate-x-[-33.00%] @2xl:flex @2xl:w-[240px]",
+        );
         has(&out, "+button app_-n-back");
         t.send("?expand 1 controls:app_-n-back kind=button variant=bubble label=Back");
         let out = t.send("!click 0 controls_-app_-n-back-root seat=c:s");
         has(&out, "!back 0 app:n seat=c:s");
         has_not(&out, "!press");
+    }
+
+    /// A narrow one that shows the content, with a list in it
+    fn narrow() -> Test {
+        let mut t = Test::new();
+        t.send("?expand 0 app:n kind=navigation-view showing=content");
+        let out = t.send("!resize 0 app_-n-root width=400 height=600");
+        has(
+            &out,
+            "events=\"resize, scroll, keydown, auxclick, pointerdown capture\"",
+        );
+        t
+    }
+
+    #[test]
+    fn pages_slide() {
+        let mut t = narrow();
+        let out = t.send("?expand 1 app:n kind=navigation-view showing=sidebar");
+        has(
+            &out,
+            "translate-x-[100.00%] opacity-100 @2xl:opacity-100 h-full",
+        );
+        has(&out, "transition=\"translate-x physics-spring(500,44)");
+        has(&out, "+timer app_-n-slid delay=450");
+        let out = t.send("!fire 0 app_-n-slid");
+        has(
+            &out,
+            "@view app_-n-content class=\"hidden translate-x-[100.00%]",
+        );
+        has(&out, "~transition");
+        // Not if only the window changes
+        let out = t.send("!resize 1 app_-n-root width=900 height=600");
+        has_not(&out, "physics-spring");
+        let out = t.send("?expand 2 app:n kind=navigation-view showing=content");
+        has_not(&out, "physics-spring");
+        has_not(&out, "+timer");
+
+        // It only fades for people who want less motion.
+        let mut t = narrow();
+        t.send("+appearance settings:look reduced-motion");
+        let out = t.send("?expand 1 app:n kind=navigation-view showing=sidebar");
+        has(
+            &out,
+            "translate-x-[0.00%] opacity-0 @2xl:opacity-100 h-full",
+        );
+        has(&out, "transition=\"opacity 150ms ease-out\"");
+        has_not(&out, "physics-spring");
+    }
+
+    #[test]
+    fn swiping_back() {
+        let root = "app_-n-root phase=move seat=c:s";
+        let mut t = narrow();
+        t.send(&format!("!scroll 0 {root} delta-x=9 delta-y=1"));
+        // It is as far as the fingers are.
+        let out = t.send(&format!("!scroll 1 {root} delta-x=199 delta-y=0"));
+        has(&out, "handled=true");
+        has(&out, "translate-x-[50.00%]");
+        has_not(&out, "physics-spring");
+        has_not(&out, "!back");
+        let out = t.send("!scroll 2 app_-n-shield phase=end seat=c:s");
+        has(&out, "!back 0 app:n seat=c:s");
+        has(&out, "translate-x-[100.00%]");
+        // Everyone can see already what the app says then.
+        let out = t.send("?expand 1 app:n kind=navigation-view showing=sidebar");
+        has_not(&out, "+timer");
+        has_not(&t.send("!fire 0 app_-n-slid"), "+timer");
+
+        // If the app stays there, the page comes back.
+        let mut t = narrow();
+        t.send(&format!("!scroll 0 {root} delta-x=300 delta-y=1"));
+        has(
+            &t.send("!scroll 1 app_-n-root phase=end seat=c:s"),
+            "!back 0",
+        );
+        has(
+            &t.send("!fire 0 app_-n-slid"),
+            "+timer app_-n-slid delay=1500",
+        );
+        let out = t.send("!fire 1 app_-n-slid");
+        has(&out, "translate-x-[0.00%]");
+        has_not(&out, "!back");
+    }
+
+    #[test]
+    fn not_every_movement_goes_back() {
+        let root = "app_-n-root phase=move seat=c:s";
+        // Not far enough
+        let mut t = narrow();
+        t.send(&format!("!scroll 0 {root} delta-x=60 delta-y=1"));
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        let out = t.send("!scroll 1 app_-n-root phase=end seat=c:s");
+        has_not(&out, "!back");
+        has(&out, "translate-x-[0.00%]");
+        // Down first
+        t.send(&format!("!scroll 2 {root} delta-x=2 delta-y=-20"));
+        let out = t.send(&format!("!scroll 3 {root} delta-x=300 delta-y=0"));
+        has(&out, "handled=false");
+        has_not(&out, "@view");
+        t.send("!scroll 4 app_-n-root phase=end seat=c:s");
+        // A wheel, or what goes on without fingers
+        for phase in ["", "phase=momentum"] {
+            let out = t.send(&format!(
+                "!scroll 5 app_-n-root delta-x=300 delta-y=0 {phase}"
+            ));
+            has(&out, "handled=false");
+        }
+        // Nothing to go back to
+        t.send("?expand 1 app:n kind=navigation-view showing=content can-go-back=false");
+        let out = t.send(&format!("!scroll 6 {root} delta-x=300 delta-y=0"));
+        has(&out, "handled=false");
+    }
+
+    #[test]
+    fn what_scrolls_sideways_keeps_that() {
+        let mut t = narrow();
+        t.send("?expand 1 app:s kind=scroll-view direction=horizontal");
+        let sizes = "content-width=500 content-height=100 viewport-width=100 viewport-height=100";
+        let moves = "phase=move seat=c:s delta-x=50 delta-y=0";
+        let view = "app_-s-viewport";
+        let out = t.send(&format!("!scroll 0 {view} {moves} scroll-x=20 {sizes}"));
+        has(&out, "handled=true");
+        // Now it is at its start, but it is still about that.
+        let out = t.send(&format!("!scroll 1 {view} {moves} scroll-x=0 {sizes}"));
+        has(&out, "handled=false");
+        let out = t.send(&format!("!scroll 2 app_-n-root {moves}"));
+        has(&out, "handled=false");
+        t.send(&format!("!scroll 3 {view} phase=end seat=c:s {sizes}"));
+        has(
+            &t.send(&format!("!scroll 4 app_-n-root {moves}")),
+            "handled=true",
+        );
+
+        // One that only scrolls down leaves it to others.
+        let mut t = Test::new();
+        t.scroll_view("");
+        let sizes = "content-width=100 content-height=1000 viewport-width=100 viewport-height=100";
+        let out = t.send(&format!("!scroll 0 {view} {moves} scroll-y=50 {sizes}"));
+        has(&out, "handled=false");
+        // What another one in it did isn't about it.
+        let sizes = "content-width=50 content-height=900 viewport-width=50 viewport-height=50";
+        let out = t.send(&format!(
+            "!scroll 1 {view} phase=move delta-x=0 delta-y=-9 scroll-y=700 {sizes}"
+        ));
+        has(&out, "handled=false");
+        has_not(&out, "@view");
+    }
+
+    #[test]
+    fn innermost_page_goes_back() {
+        let mut t = Test::new();
+        for (n, id) in ["n", "i"].into_iter().enumerate() {
+            t.send(&format!(
+                "?expand {n} app:{id} kind=navigation-view panes=content"
+            ));
+            t.send(&format!("!resize {n} app_-{id}-root width=400 height=600"));
+        }
+        let finger = "pointer-id=101 pointer-type=touch seat=c:s client-y=50";
+        for (n, id) in ["n", "i"].into_iter().enumerate() {
+            let press = format!("!pointerdown {n} app_-{id}-root x=5 client-x=5 {finger}");
+            has(&t.send(&press), "pointermove capture");
+        }
+        let moved = |t: &mut Test, seq: u32, id: &str, x: u32| {
+            let at = format!("app_-{id}-root x={x} client-x={x} {finger}");
+            t.send(&format!("!pointermove {seq} {at}"))
+        };
+        has(&moved(&mut t, 0, "n", 200), "handled=false");
+        let out = moved(&mut t, 1, "i", 200);
+        has(&out, "handled=true");
+        has(&out, ".capture app_-i-root pointer-id=101");
+        let out = t.send(&format!(
+            "!pointerup 0 app_-i-root x=200 client-x=200 {finger}"
+        ));
+        has(&out, "!back 0 app:i seat=c:s");
+        has_not(&out, "app:n");
+
+        // The other way round
+        t.send("?expand 2 app:o kind=navigation-view panes=content first=content");
+        let out = t.send("?expand 3 app:o kind=navigation-view panes=sidebar first=content");
+        has(&out, "flex flex-row-reverse");
+        let (content, side) = (out.find("app_-o-content"), out.find("app_-o-side"));
+        assert!(content < side, "{out}");
+        has(&out, "bg-surface translate-x-[-33.00%]");
+
+        // Keys, and the button of a mouse
+        let out = t.send("!keydown 0 app_-n-root key=[ mod-ctrl seat=c:s");
+        has(&out, "!back 1 app:n seat=c:s");
+        has(&t.send("!auxclick 0 app_-n-root button=3"), "!back 2 app:n");
+        has_not(&t.send("!auxclick 1 app_-n-root button=1"), "!back");
     }
 
     #[test]
@@ -2722,7 +2943,7 @@ mod tests {
         // What someone has chosen before
         let out = t.send("!change 0 controls:sides_-set-0 value=220");
         has(&out, "@view app_-n-inner class=\"flex w-[220px]");
-        has_not(&out, "transition");
+        has_not(&out, "transition-");
 
         let out = t.send("!pointerdown 0 app_-n-grip client-x=220");
         has(&out, "capture=true");
@@ -3536,8 +3757,113 @@ mod tests {
         assert!(hidden("a") && hidden("b") && !hidden("c"), "{out}");
         let out = t.send("!change 0 app_-v-tv-find value=CHER entered seat=c:s");
         assert!(out.contains("!select 0 app:c seat=c:s"), "{out}");
-        assert!(out.contains("-text-field app_-v-tv-find"), "{out}");
         assert!(out.contains(".focus app_-v-tv-root seat=c:s"), "{out}");
+        // Its page isn't there yet.
+        has(&out, "+timer app_-v-tv-landed");
+        has_not(&out, "-text-field");
+        has(&out, "!overview 1 app:v seat=c:s");
+        let out = t.send("!fire 0 app_-v-tv-landed");
+        has(&out, "-text-field app_-v-tv-find");
+    }
+
+    /// What was last said about an object
+    fn last<'a>(out: &'a str, start: &str) -> &'a str {
+        let mut lines = out.lines().rev();
+        let line = lines.find(|l| l.trim_start().starts_with(start));
+        line.unwrap_or_else(|| panic!("{start}: {out}"))
+    }
+
+    #[test]
+    fn pages_become_pictures_and_back() {
+        let mut t = Test::new();
+        t.send(TABS);
+        t.send("!resize 0 app_-v-tv-body width=800 height=400");
+        let out = t.send(".overview app:v");
+        // The active one gets smaller, and the others are just there.
+        let clip = "+view app_-a-tv-clip ";
+        has(last(&out, clip), "translate-x 280ms ease-out");
+        has(last(&out, clip), "width=800.00 height=400.00");
+        has_not(last(&out, "+view app_-b-tv-clip "), "transition");
+        has(last(&out, "+view app_-b-tv-root "), "opacity-100");
+        // Not even open yet, it goes back.
+        let out = t.send(".overview app:v");
+        has(
+            last(&out, clip),
+            "translate-x=0.00 translate-y=0.00 scale=1",
+        );
+        has(last(&out, "+view app_-b-tv-root "), "opacity-0");
+        has(&out, "!overview 1 app:v");
+        // And open again, until it is there.
+        has(last(&t.send(".overview app:v"), clip), "scale=0.4250");
+        let out = t.send("!fire 0 app_-v-tv-landed");
+        has_not(last(&out, clip), "transition");
+        // If one is gone, the others move up.
+        let out = t.send("-tab app:b");
+        has(last(&out, "+view app_-c-tv-root "), "translate-x 220ms");
+        // A new one that the app wants to show becomes the page.
+        let out = t.send("?expand 9 app:n kind=tab in=app:v label=New .step app:v to=n");
+        let page = last(&out, "+view app_-n-tv-clip ");
+        has(page, "enter=\"translate-x-[352px]");
+        has(page, "scale=1");
+        has(&out, "!overview 3 app:v");
+        // The app thinks that it is still open.
+        let out = t.send(".overview app:v open=false");
+        has_not(&out, "!overview");
+        let out = t.send("!fire 1 app_-v-tv-landed");
+        has_not(last(&out, "+view app_-n-tv-root "), "hidden");
+    }
+
+    #[test]
+    fn folders_have_an_overview_that_does_not_move() {
+        let mut t = Test::new();
+        t.send("+appearance a:look tab-look=folder");
+        t.send(&TABS.replace("new overview", "new overview variant=bubble"));
+        t.send("!resize 0 app_-v-tv-body width=800 height=400");
+        let out = t.send(".overview app:v");
+        has(&out, "scale=0.4250");
+        has_not(&out, "280ms");
+        has_not(&out, "opacity 180ms");
+        has_not(&out, "bubble");
+        let out = t.send(".overview app:v");
+        has(&out, "!overview 1 app:v");
+        has_not(&out, "+timer");
+    }
+
+    #[test]
+    fn tabs_next_to_a_toolbar() {
+        let mut t = Test::new();
+        let out = t.send(&TABS.replace("new overview", "new variant=bubble"));
+        has_not(&out, "skin-document-tab-bar");
+        has(last(&out, "+view app_-v-tv-new "), "skin-bubble");
+        // Nobody knows yet how wide they are.
+        has(last(&out, "+view app_-v-tv-glider "), "hidden");
+        has(
+            last(&out, "+view app_-v-tv-i-a "),
+            "skin-document-tab-bubble ",
+        );
+        let out = t.send("!resize 0 app_-v-tv-tabs width=1000 height=28");
+        let glider = "+view app_-v-tv-glider ";
+        has(last(&out, glider), "left=0.00 width=240.00");
+        has_not(last(&out, glider), "transition");
+        has(
+            last(&out, "+view app_-v-tv-i-a "),
+            "skin-document-tab-bubble-item",
+        );
+        let press = "button=0 client-x=10 client-y=10 width=240 height=28 seat=c:s";
+        let out = t.send(&format!("!pointerdown 0 app_-v-tv-i-b {press}"));
+        has(last(&out, glider), "left=244.00 width=240.00");
+        has(last(&out, glider), "left 180ms ease-out");
+        // It stays with the pointer.
+        let out = t.send("!pointermove 0 app_-v-tv-i-b client-x=40 client-y=10");
+        has(last(&out, glider), "left=274.00");
+        has_not(last(&out, glider), "transition");
+        // The look is up to the theme.
+        let out = t.send("+appearance a:look tab-look=folder");
+        has(&out, "-view app_-v-tv-glider");
+        has(
+            last(&out, "+view app_-v-tv-i-b "),
+            "skin-document-tab skin-document-tab-selected",
+        );
     }
 
     impl Test {

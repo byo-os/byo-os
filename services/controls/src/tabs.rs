@@ -14,6 +14,7 @@ use crate::bars::{Answer, Em, Out, frame, get};
 use crate::keys;
 use crate::signs::Sign;
 use crate::state::{Daemon, expansion_prefix, number};
+use crate::toolbar::{SOLID, bubble_skins};
 
 /// In the IDs of all parts, to tell them from those of others
 const MARK: &str = "-tv-";
@@ -24,6 +25,15 @@ const OUT: f64 = 32.0;
 
 /// Between two tabs, as in the classes
 const GAP: f64 = 4.0;
+
+/// How wide tabs are, as in the classes: pinned ones, and others at least and at most
+const PINNED: f64 = 36.0;
+const NARROW: f64 = 112.0;
+const WIDE: f64 = 240.0;
+
+/// How the bubble gets to the tab that was chosen. If it is chosen another way before that, it turns around
+/// where it is.
+const GLIDES: &str = "180ms ease-out";
 
 const TYPE: &str = "application/x-byo-tab";
 
@@ -39,6 +49,21 @@ const BETWEEN: f64 = 24.0;
 /// the radius.
 const ROUND: f64 = 12.0;
 const COVER: f64 = 5.0;
+
+/// The title below a picture, with the space between them
+const TITLE: f64 = 28.0;
+
+/// How high the row with the search field is, until we know it
+const SEARCH: f64 = 60.0;
+
+/// How long pictures take to become a page or the other way around, and after which time nobody sees a difference
+/// any more, in milliseconds. The others come from a bit further down.
+const FLIES: &str = "280ms ease-out";
+const LANDS: &str = "310";
+const DRIFT: f64 = 14.0;
+
+/// Pictures that go to another place, such as when one before them was closed
+const MOVES: &str = "220ms ease-out";
 
 struct Tab {
     id: String,
@@ -133,10 +158,42 @@ struct View {
     is_pulsing: bool,
     /// The bar gets the keys of someone.
     has_focus: bool,
+    /// Tabs look like folders in the theme, and nothing about them moves.
+    is_folders: bool,
+    /// How wide the part of the bar with the tabs is
+    strip: f64,
+    /// Another tab was chosen, so people should see where the bubble goes.
+    glides: bool,
+    flight: Flight,
+}
+
+/// What moves between the overview and a page. While the overview is open, places are only changed with transforms,
+/// and what they change from is what they were before, so all of it can turn around at any time.
+#[derive(Default)]
+struct Flight {
+    /// It has begun, and isn't over yet.
+    is_on: bool,
+    /// The tabs whose pages are on the way, in one direction or the other
+    tabs: Vec<String>,
+    /// The one that becomes the whole page, if the overview closes
+    whole: Option<String>,
+    /// A tab that is new since the overview was opened
+    fresh: Option<String>,
+    /// How many tabs there were at most since then. Pictures keep their size if some are closed.
+    most: usize,
+    /// How far the overview is scrolled, and how far it was when it opened
+    scroll: f64,
+    base: f64,
+    /// How high the row with the search field is
+    search: f64,
+    /// The window has another size. Things are just where they belong then.
+    is_still: bool,
 }
 
 #[derive(Default)]
 pub struct Tabs {
+    /// Of the theme
+    is_folders: bool,
     views: HashMap<String, View>,
     /// Which one a tab is in
     places: HashMap<String, String>,
@@ -207,6 +264,29 @@ fn picture((width, height): (f64, f64), count: usize) -> (f64, f64) {
     // Whole pixels, so that the frame fits
     let wide = wide.floor().max(1.0);
     (wide, (wide * height / width.max(1.0)).floor())
+}
+
+/// How many pictures are next to each other
+fn columns(width: f64, wide: f64) -> usize {
+    ((width - BETWEEN) / (wide + BETWEEN)).floor().max(1.0) as usize
+}
+
+/// Where one of the pictures is. Each row is in the middle.
+fn place(at: usize, count: usize, width: f64, (wide, high): (f64, f64)) -> (f64, f64) {
+    let columns = columns(width, wide);
+    let row = at / columns;
+    let in_row = count.saturating_sub(row * columns).clamp(1, columns);
+    let left = (width - in_row as f64 * (wide + BETWEEN) + BETWEEN) / 2.0;
+    let x = left + (at % columns) as f64 * (wide + BETWEEN);
+    let y = BETWEEN + row as f64 * (high + TITLE + BETWEEN);
+    (x.round(), y.round())
+}
+
+/// How wide a tab that isn't pinned is in the bar
+fn tab_width(strip: f64, pinned: usize, others: usize) -> f64 {
+    let gaps = GAP * (pinned + others).saturating_sub(1) as f64;
+    let space = strip - gaps - PINNED * pinned as f64;
+    (space / others.max(1) as f64).clamp(NARROW, WIDE)
 }
 
 /// What a key does
@@ -316,7 +396,90 @@ impl View {
             "never" => false,
             _ => self.tabs.len() > 1,
         };
-        has && !self.is_open
+        // Otherwise it only fades, so that pages keep their size.
+        has && !(self.is_open && self.is_folders)
+    }
+
+    fn is_bubble(&self) -> bool {
+        self.get("variant") == "bubble" && !self.is_folders
+    }
+
+    /// The overview is open, and isn't about to close.
+    fn stays_open(&self) -> bool {
+        self.is_open && self.flight.whole.is_none()
+    }
+
+    /// The tabs that there are pictures of, in their order
+    fn pictured(&self) -> Vec<&Tab> {
+        let mut tabs = self.list();
+        tabs.retain(|t| self.is_found(t));
+        tabs
+    }
+
+    fn picture(&self) -> (f64, f64) {
+        picture(self.size, self.flight.most.max(self.tabs.len()))
+    }
+
+    /// Where the picture of a tab is in the overview
+    fn place(&self, name: &str) -> (f64, f64) {
+        let mut tabs = self.pictured();
+        // One that wasn't found is where it will be without a search.
+        if !tabs.iter().any(|t| t.name == name) {
+            tabs = self.list();
+        }
+        let at = tabs.iter().position(|t| t.name == name).unwrap_or(0);
+        let (x, y) = place(at, tabs.len(), self.size.0, self.picture());
+        (x, y + self.flight.search)
+    }
+
+    /// How high all of the overview is
+    fn extent(&self) -> f64 {
+        let (wide, high) = self.picture();
+        let rows = self.pictured().len().div_ceil(columns(self.size.0, wide));
+        self.flight.search + BETWEEN + rows as f64 * (high + TITLE + BETWEEN)
+    }
+
+    fn scrolled(&self) -> f64 {
+        let most = (self.extent() - self.size.1).max(0.0);
+        self.flight.scroll.clamp(0.0, most)
+    }
+
+    /// How far the overview has to be scrolled for the picture of a tab to be in the middle, if it can't be seen
+    /// otherwise
+    fn scroll_for(&self, name: &str) -> f64 {
+        let (high, y) = (self.picture().1, self.place(name).1);
+        if y + high + TITLE <= self.size.1 {
+            return 0.0;
+        }
+        let top = self.flight.search;
+        let middle = top + (self.size.1 - top) / 2.0;
+        let most = (self.extent() - self.size.1).max(0.0);
+        (y + high / 2.0 - middle).clamp(0.0, most).round()
+    }
+
+    /// Whether the page of a tab is on its way
+    fn flies(&self, name: &str) -> bool {
+        self.flight.tabs.iter().any(|t| t == name)
+    }
+
+    /// How something as large as a page gets from the top left to where the picture of a tab is, in an overview
+    /// that is scrolled by `by`
+    fn shrunk(&self, name: &str, by: f64) -> [Prop; 3] {
+        let ((width, height), (wide, high)) = (self.size, self.picture());
+        let (x, y) = self.place(name);
+        [
+            px("translate-x", x + (wide - width) / 2.0),
+            px("translate-y", y - by + (high - height) / 2.0),
+            Prop::val("scale", format!("{:.4}", wide / width.max(1.0))),
+        ]
+    }
+
+    /// How opaque something is that comes with the overview, and goes with it
+    fn fades(&self) -> &'static str {
+        match self.stays_open() {
+            true => "opacity-100",
+            false => "opacity-0",
+        }
     }
 
     fn root_props(&self) -> [Prop; 2] {
@@ -360,26 +523,15 @@ impl View {
             ),
         ];
         em.upsert_with("view", &self.part("body"), &body, |em| {
-            let look = "w-full shrink-0 flex-row justify-center px-6 pt-safe-offset-5";
-            let look = [hidden(!self.is_open, look)];
-            em.upsert_with("view", &self.part("search"), &look, |em| {
-                match self.is_open {
-                    true => self.draw_field(em),
-                    false => Ok(()),
-                }
-            })?;
-            let look = match self.is_open {
-                true => "w-full flex-1 min-h-0 flex-col overflow-y-scroll",
-                false => "w-full flex-1 min-h-0 flex-col",
-            };
-            let is_hidden = self.is("shared") && !self.is_open;
-            let look = [hidden(is_hidden, look)];
-            em.upsert_with("view", &self.part("pages"), &look, |em| {
-                let look = match self.is_open {
-                    true => "w-full shrink-0 flex-row flex-wrap justify-center gap-6 p-6",
-                    false => "w-full flex-1 min-h-0 flex-col",
+            em.upsert_with("view", &self.part("pages"), &self.pages_props(), |em| {
+                let grid = match self.is_open {
+                    true => vec![
+                        class("relative w-full shrink-0"),
+                        px("height", self.extent()),
+                    ],
+                    false => vec![class("w-full flex-1 min-h-0 flex-col")],
                 };
-                em.upsert_with("view", &self.part("grid"), &[class(look)], |em| {
+                em.upsert_with("view", &self.part("grid"), &grid, |em| {
                     if !has_slots {
                         return Ok(());
                     }
@@ -387,16 +539,115 @@ impl View {
                     em.pop()
                 })
             })?;
-            let is_hidden = !self.is("shared") || self.is_open;
-            let look = [hidden(is_hidden, "w-full flex-1 min-h-0 flex-col")];
-            em.upsert_with("view", &self.part("shared"), &look, |em| {
+            em.upsert_with("view", &self.part("shared"), &self.shared_props(), |em| {
                 if !has_slots {
                     return Ok(());
                 }
                 em.slot_push("content")?;
                 em.pop()
+            })?;
+            // Pictures scroll below it, and it is above a page that gets smaller.
+            let space = if is_below { "pt-1" } else { "pt-safe-offset-5" };
+            let mut look = format!(
+                "absolute left-0 right-0 top-0 flex-row justify-center px-6 pb-1 bg-surface \
+                 rounded-concentric {space}"
+            );
+            if !self.is_folders {
+                look += &format!(" transition-opacity duration-150 {}", self.fades());
+            }
+            let look = match self.is_open {
+                true => look,
+                false => format!("hidden {}", self.fades()),
+            };
+            let search = [class(look), Prop::val("events", "resize")];
+            em.upsert_with("view", &self.part("search"), &search, |em| {
+                if !self.is_open {
+                    return Ok(());
+                }
+                self.draw_field(em)?;
+                self.draw_button(em, "add")
             })
         })
+    }
+
+    /// Where shared content would come from. It can't be seen until then.
+    fn aim_shared(&self, out: Out) -> io::Result<()> {
+        if !self.is("shared") || self.is_folders || !self.stays_open() || self.flight.is_on {
+            return Ok(());
+        }
+        frame(out, |em| {
+            em.patch("view", &self.part("shared"), &self.shared_props())
+        })
+    }
+
+    /// What the pages are in, which scrolls in the overview
+    fn pages_props(&self) -> Vec<Prop> {
+        let look = "w-full flex-1 min-h-0 flex-col";
+        if !self.is_open {
+            return vec![hidden(self.is("shared"), look)];
+        }
+        let mut props = vec![
+            class(format!("{look} overflow-y-scroll")),
+            Prop::val("events", "scroll"),
+        ];
+        // Something is on its way to a place that shouldn't move.
+        if self.flight.is_on {
+            props.push(px("scroll-y", self.scrolled()));
+        }
+        props
+    }
+
+    /// The tab whose picture the shared content comes from or goes to
+    fn aim(&self) -> &str {
+        let flight = &self.flight;
+        let on_way = flight.whole.as_ref().or(flight.tabs.last());
+        if let Some(name) = on_way.filter(|_| flight.is_on) {
+            return name;
+        }
+        let mut hovered = self.hover.iter().filter_map(|h| h.strip_prefix("c-"));
+        let hovered = hovered.next().and_then(|name| self.tab(name));
+        let first = || match self.query.is_empty() {
+            true => None,
+            false => self.pictured().first().copied(),
+        };
+        hovered
+            .or_else(first)
+            .map_or(self.active(), |t| t.name.as_str())
+    }
+
+    /// Shared content becomes the picture of its tab, and fades then, as that is something else.
+    fn shared_props(&self) -> Vec<Prop> {
+        let is_shared = self.is("shared");
+        if !is_shared || !self.is_open || self.is_folders {
+            let is_hidden = !is_shared || self.is_open;
+            return vec![hidden(is_hidden, "w-full flex-1 min-h-0 flex-col")];
+        }
+        let mut props = vec![
+            px("left", 0.0),
+            px("top", 0.0),
+            px("width", self.size.0),
+            px("height", self.size.1),
+        ];
+        let fades = match self.stays_open() {
+            true => "120ms ease-out 160ms",
+            false => "80ms ease-out",
+        };
+        props.push(match self.flight.is_on {
+            true => class(match self.stays_open() {
+                true => "absolute flex-col pointer-events-none opacity-0",
+                false => "absolute flex-col pointer-events-none opacity-100",
+            }),
+            false => class("hidden opacity-0"),
+        });
+        if self.flight.is_on {
+            let moves =
+                format!("translate-x {FLIES}, translate-y {FLIES}, scale {FLIES}, opacity {fades}");
+            props.push(Prop::val("transition", moves));
+        }
+        if self.stays_open() {
+            props.extend(self.shrunk(self.aim(), self.scrolled()));
+        }
+        props
     }
 
     fn draw_field(&self, em: &mut Em) -> io::Result<()> {
@@ -416,9 +667,24 @@ impl View {
                 "w-[{width}px] self-stretch shrink-0 flex-col gap-1 px-2 pb-2 pt-safe-or-2 \
                  skin-document-tab-bar skin-document-tab-bar-side"
             ),
-            false => "w-full h-safe-top-or-document-bar shrink-0 flex-row items-center gap-1 \
-                      px-safe-top-or-2 skin-document-tab-bar"
-                .to_owned(),
+            false => {
+                // With bubbles, it goes on with the toolbar next to it, whatever that has behind it.
+                let skin = if self.is_bubble() {
+                    ""
+                } else {
+                    "skin-document-tab-bar"
+                };
+                // Its tabs are in the overview then. At the side, it isn't in the way.
+                let fades = match (self.is_folders, self.stays_open()) {
+                    (true, _) => "",
+                    (_, true) => "transition-opacity duration-150 opacity-0 pointer-events-none",
+                    _ => "transition-opacity duration-150 opacity-100",
+                };
+                format!(
+                    "w-full h-safe-top-or-document-bar shrink-0 flex-row items-center gap-1 \
+                     px-safe-top-or-2 {skin} {fades}"
+                )
+            }
         };
         let look = [hidden(!self.has_bar(), &look)];
         em.upsert_with("view", &self.part("bar"), &look, |em| {
@@ -427,16 +693,20 @@ impl View {
                 false => "flex-1 min-w-0 h-document-tab flex-row gap-1 overflow-x-scroll",
             };
             // It cuts off what is around a tab, so this is around all of them.
-            let ring = match self.has_focus {
-                true => "rounded-lg skin-focus-ring",
-                false => "",
+            let ring = match (self.has_focus, self.is_bubble()) {
+                (true, true) => "rounded-full skin-focus-ring",
+                (true, false) => "rounded-lg skin-focus-ring",
+                _ => "",
             };
             let mut props = vec![
                 class(format!("{look} {ring}")),
-                Prop::val("events", "dragover,keydown,focus,blur"),
+                Prop::val("events", "dragover,keydown,focus,blur,resize"),
             ];
-            props.extend(keys::focusable(true));
+            if is_vertical || !self.stays_open() {
+                props.extend(keys::focusable(true));
+            }
             em.upsert_with("view", &self.part("tabs"), &props, |em| {
+                self.draw_glider(em)?;
                 let mut tabs = self.list().into_iter().enumerate();
                 tabs.try_for_each(|(at, tab)| self.draw_item(em, at, tab))
             })?;
@@ -448,24 +718,96 @@ impl View {
         })
     }
 
+    /// The bubble of the active tab, which is behind all of them, and glides from one to the other
+    fn draw_glider(&self, em: &mut Em) -> io::Result<()> {
+        if !self.is_bubble() {
+            return Ok(());
+        }
+        let (tabs, name) = (self.list(), self.active());
+        let at = tabs.iter().position(|t| t.name == name);
+        let Some(at) = at.filter(|_| self.has_glider()) else {
+            return em.upsert("view", &self.part("glider"), &[class("hidden")]);
+        };
+        let held = self.held.as_ref().filter(|h| h.is_moving);
+        let is_held = held.is_some_and(|h| h.tab == name);
+        let shift = held.map_or(0.0, |h| h.shift(at));
+        let time = match (held, self.glides) {
+            // It is where the pointer is.
+            _ if is_held => None,
+            (Some(_), _) => Some("150ms ease-out"),
+            (_, true) => Some(GLIDES),
+            _ => None,
+        };
+        let skins = bubble_skins("document-tab-bubble", false, self.is(SOLID));
+        let faint = match held {
+            Some(h) if is_held && h.is_dragged => "opacity-30",
+            _ => "",
+        };
+        let look = format!("absolute h-document-tab pointer-events-none {skins} {faint}");
+        let is_vertical = self.is_vertical();
+        let mut props = match is_vertical {
+            // As far down as it is high, for each tab before it
+            true => vec![
+                class(format!("{look} left-0 w-full translate-y-[{}%]", at * 100)),
+                px("top", at as f64 * GAP + shift),
+            ],
+            false => {
+                let pinned = tabs.iter().filter(|t| t.is("pinned")).count();
+                let others = tab_width(self.strip, pinned, tabs.len() - pinned);
+                let width = |tab: &Tab| if tab.is("pinned") { PINNED } else { others };
+                let before: f64 = tabs[..at].iter().map(|&t| width(t) + GAP).sum();
+                vec![
+                    class(format!("{look} top-0")),
+                    px("left", before + shift),
+                    px("width", width(tabs[at])),
+                ]
+            }
+        };
+        if let Some(time) = time {
+            let moves = match is_vertical {
+                true => format!("top {time}, translate-y {time}"),
+                false => format!("left {time}, width {time}"),
+            };
+            props.push(Prop::val("transition", moves));
+        }
+        em.upsert("view", &self.part("glider"), &props)
+    }
+
+    /// Whether it is known where the bubble belongs. Until then, the tab has it itself.
+    fn has_glider(&self) -> bool {
+        self.is_bubble() && (self.is_vertical() || self.strip > 0.0)
+    }
+
     fn draw_button(&self, em: &mut Em, part: &str) -> io::Result<()> {
         let (flag, sign) = match part {
-            "new" => ("new", Sign::Plus),
+            "new" | "add" => ("new", Sign::Plus),
             _ => ("overview", Sign::Grid),
         };
-        let back = if self.hover.contains(part) {
-            "skin-document-tab-button-hover"
-        } else {
-            ""
+        let is_hovered = self.hover.contains(part);
+        let is_bubble = self.is_bubble();
+        let skins = match (is_bubble, is_hovered) {
+            (true, _) => bubble_skins("bubble", false, self.is(SOLID)),
+            (_, true) => "skin-document-tab-button skin-document-tab-button-hover".to_owned(),
+            _ => "skin-document-tab-button".to_owned(),
+        };
+        // In the overview, it is at the end of the row with the search field.
+        let place = match part {
+            "add" => "absolute right-6 bottom-1",
+            _ => "relative",
         };
         let look = format!(
-            "w-document-tab h-document-tab shrink-0 items-center justify-center skin-document-tab-button {back}"
+            "{place} w-document-tab h-document-tab shrink-0 items-center justify-center {skins}"
         );
         let props = [
             hidden(!self.is(flag), &look),
             Prop::val("events", "pointerdown,pointerenter,pointerleave"),
         ];
         em.upsert_with("view", &self.part(part), &props, |em| {
+            if is_bubble {
+                let state = if is_hovered { "skin-bubble-hover" } else { "" };
+                let look = format!("absolute inset-0 pointer-events-none skin-bubble-back {state}");
+                em.upsert("view", &self.part(&format!("back{part}")), &[class(look)])?;
+            }
             sign.draw(em, true, |name| {
                 self.part(&format!("{}{name}{part}", sign.name()))
             })
@@ -487,9 +829,10 @@ impl View {
         } else {
             ""
         };
+        let round = if self.is_bubble() { "rounded-full" } else { "" };
         let faint = if is_seen { "" } else { "opacity-0" };
         let look = format!(
-            "w-5 h-5 shrink-0 items-center justify-center skin-document-tab-sign {back} {faint}"
+            "w-5 h-5 shrink-0 items-center justify-center skin-document-tab-sign {round} {back} {faint}"
         );
         let props = [
             hidden(!is_there, &look),
@@ -550,10 +893,17 @@ impl View {
             (_, true) => "w-9 h-document-tab shrink-0 justify-center",
             _ => "flex-1 min-w-28 max-w-60 h-document-tab pl-document-tab pr-1",
         };
-        let back = match (is_active, is_hovered) {
-            (true, _) => "skin-document-tab-selected",
-            (_, true) => "skin-document-tab-hover",
-            _ => "",
+        let skins = match (self.is_bubble(), is_active, is_hovered) {
+            (true, true, _) if !self.has_glider() => {
+                bubble_skins("document-tab-bubble", false, self.is(SOLID))
+            }
+            (true, false, true) => {
+                "skin-document-tab-bubble-item skin-document-tab-bubble-hover".to_owned()
+            }
+            (true, ..) => "skin-document-tab-bubble-item".to_owned(),
+            (_, true, _) => "skin-document-tab skin-document-tab-selected".to_owned(),
+            (_, _, true) => "skin-document-tab skin-document-tab-hover".to_owned(),
+            _ => "skin-document-tab".to_owned(),
         };
         let more = match held {
             Some(h) if is_held && h.is_dragged => "opacity-30",
@@ -561,8 +911,7 @@ impl View {
             Some(_) if !is_held => "transition-transform duration-150",
             _ => "",
         };
-        let look =
-            format!("relative flex-row items-center gap-2 {size} skin-document-tab {back} {more}");
+        let look = format!("relative flex-row items-center gap-2 {size} {skins} {more}");
         let shift = held.map_or(0.0, |h| h.shift(at));
         let events = "pointerdown,pointermove,pointerup,lostpointercapture,pointerenter,\
                       pointerleave,dragover";
@@ -626,21 +975,13 @@ impl View {
 
     /// The page of a tab, which is a picture of itself in the overview
     fn draw_page(&self, em: &mut Em, tab: &Tab, has_slots: bool) -> io::Result<()> {
-        let is_active = self.active() == tab.name;
         let part = |name: &str| self.part(&format!("{name}-{}", tab.name));
-        let (wide, high) = picture(self.size, self.tabs.len());
-        let whole = "w-full flex-1 min-h-0 flex-col";
-        let mut root = vec![match self.is_open {
-            true => hidden(!self.is_found(tab), "shrink-0 flex-col gap-2"),
-            false => hidden(!is_active, whole),
-        }];
-        let mut around = vec![class(whole)];
-        let mut clip = whole;
-        let mut page = vec![class(whole)];
-        let mut cover = vec![class("hidden")];
-        let mut line = "hidden".to_owned();
+        let (wide, high) = self.picture();
+        let mut cover = vec![class(format!("hidden {}", self.shown(false)))];
+        let mut line = format!("hidden {}", self.shown(false));
+        let mut fades = None;
         if self.is_open {
-            root.push(px("width", wide));
+            let is_active = self.active() == tab.name;
             let is_hovered = self.hover.contains(&format!("c-{}", tab.name));
             // Not a ring, which would be behind the whole picture, too, as this has no background.
             let border = match (is_active, is_hovered) {
@@ -648,12 +989,22 @@ impl View {
                 (_, true) => "border-[3px] border-line-strong",
                 _ => "border border-line-strong",
             };
-            around = vec![class("relative w-full shrink-0"), px("height", high)];
+            // A page has no frame. It comes when the picture is almost in its place.
+            let is_picture = self.flight.whole.as_ref() != Some(&tab.name);
+            let shown = self.shown(is_picture);
+            if self.flies(&tab.name) && !self.is("shared") {
+                fades = Some(Prop::val(
+                    "transition",
+                    match is_picture {
+                        true => "opacity 120ms ease-out 160ms",
+                        false => "opacity 80ms ease-out",
+                    },
+                ));
+            }
             // Only rectangles can be cut off. So something in the color of the background is on the
             // corners, and the line above that.
-            clip = "absolute inset-0 flex-col overflow-clip bg-surface";
             let look = format!(
-                "absolute border-[{COVER}px] border-surface rounded-[{}px] pointer-events-none",
+                "absolute border-[{COVER}px] border-surface rounded-[{}px] pointer-events-none {shown}",
                 ROUND + COVER
             );
             cover = vec![
@@ -663,23 +1014,17 @@ impl View {
                 px("width", wide + 2.0 * COVER),
                 px("height", high + 2.0 * COVER),
             ];
-            line = format!("absolute inset-0 rounded-[{ROUND}px] pointer-events-none {border}");
-            if !self.is("shared") {
-                // It has the size that it always has, and is scaled around its middle.
-                let (width, height) = self.size;
-                page = vec![
-                    class("absolute flex-col"),
-                    px("width", width),
-                    px("height", height),
-                    px("left", (wide - width) / 2.0),
-                    px("top", (high - height) / 2.0),
-                    Prop::val("scale", format!("{:.4}", wide / width.max(1.0))),
-                ];
-            }
+            line = format!(
+                "absolute inset-0 rounded-[{ROUND}px] pointer-events-none {border} {shown}"
+            );
         }
-        em.upsert_with("view", &tab.part("root"), &root, |em| {
-            em.upsert_with("view", &tab.part("around"), &around, |em| {
-                em.upsert_with("view", &tab.part("clip"), &[class(clip)], |em| {
+        cover.extend(fades.clone());
+        let line: Vec<Prop> = [class(line)].into_iter().chain(fades).collect();
+        let clip = self.clip_props(tab);
+        let page = [class("w-full flex-1 min-h-0 flex-col")];
+        em.upsert_with("view", &tab.part("root"), &self.cell_props(tab), |em| {
+            em.upsert_with("view", &tab.part("around"), &self.around_props(tab), |em| {
+                em.upsert_with("view", &tab.part("clip"), &clip, |em| {
                     em.upsert_with("view", &tab.part("page"), &page, |em| {
                         if !has_slots {
                             return Ok(());
@@ -689,7 +1034,7 @@ impl View {
                     })
                 })?;
                 em.upsert("view", &part("w"), &cover)?;
-                em.upsert("view", &part("l"), &[class(line)])?;
+                em.upsert("view", &part("l"), &line)?;
                 // What is in it can't be used while it is so small.
                 let front = [
                     hidden(!self.is_open, "absolute inset-0"),
@@ -697,8 +1042,7 @@ impl View {
                 ];
                 em.upsert("view", &part("c"), &front)
             })?;
-            let look = "w-full h-5 shrink-0 flex-row items-center gap-1.5 px-1";
-            em.upsert_with("view", &part("t"), &[hidden(!self.is_open, look)], |em| {
+            em.upsert_with("view", &part("t"), &self.title_props(tab), |em| {
                 self.draw_icon(em, "o", tab)?;
                 em.upsert_with("view", &part("u"), &[class("flex-1 min-w-0")], |em| {
                     let look = "text-xs truncate w-full text-fg";
@@ -715,6 +1059,144 @@ impl View {
                 )
             })
         })
+    }
+
+    /// Without a word about it if nothing moves
+    fn shown(&self, is_shown: bool) -> &'static str {
+        match (self.is_folders, is_shown) {
+            (true, _) => "",
+            (_, true) => "opacity-100",
+            _ => "opacity-0",
+        }
+    }
+
+    /// Whether a page is or becomes a picture together with the others, instead of coming from where all of
+    /// the page was
+    fn is_among_others(&self, tab: &Tab) -> bool {
+        let is_whole = match self.is_open {
+            true => self.flies(&tab.name),
+            false => self.active() == tab.name,
+        };
+        !is_whole || self.is("shared")
+    }
+
+    /// A picture with its title, or the whole page. All pictures are at the top left, and moved from there, so
+    /// that nothing has to be laid out again.
+    fn cell_props(&self, tab: &Tab) -> Vec<Prop> {
+        let is_whole = self.active() == tab.name;
+        if !self.is_open {
+            let shown = self.shown(!self.is_among_others(tab));
+            return vec![class(match is_whole {
+                true => format!("w-full flex-1 min-h-0 flex-col {shown}"),
+                false => format!("hidden {shown}"),
+            })];
+        }
+        let shown = self.shown(self.stays_open() || !self.is_among_others(tab));
+        let look = match self.is_found(tab) {
+            true => "absolute left-0 top-0 flex-col gap-2",
+            false => "hidden",
+        };
+        let (x, y) = self.place(&tab.name);
+        let mut props = vec![
+            class(format!("{look} {shown}")),
+            px("width", self.picture().0),
+            px("translate-x", x),
+            px("translate-y", y),
+        ];
+        if self.flies(&tab.name) {
+            // Above the others
+            props.push(Prop::val("order", "1"));
+        }
+        if !self.is_folders {
+            let moves = match self.flight.is_on || self.flight.is_still {
+                true => String::new(),
+                false => format!(", translate-x {MOVES}, translate-y {MOVES}"),
+            };
+            let moves = format!("opacity 180ms ease-out{moves}");
+            props.push(Prop::val("transition", moves));
+        }
+        props
+    }
+
+    /// Pictures come from a bit further down, unless they were the whole page.
+    fn drift(&self, tab: &Tab) -> Vec<Prop> {
+        if self.is_folders {
+            return Vec::new();
+        }
+        let is_away = !self.is_open && self.is_among_others(tab);
+        let mut props = vec![px("translate-y", if is_away { DRIFT } else { 0.0 })];
+        if self.is_open {
+            let moves = format!("translate-y {MOVES}, opacity 180ms ease-out");
+            props.push(Prop::val("transition", moves));
+        }
+        props
+    }
+
+    fn around_props(&self, tab: &Tab) -> Vec<Prop> {
+        let mut props = match self.is_open {
+            true => vec![
+                class("relative w-full shrink-0"),
+                px("height", self.picture().1),
+            ],
+            false => vec![class("w-full flex-1 min-h-0 flex-col")],
+        };
+        props.extend(self.drift(tab));
+        props
+    }
+
+    fn title_props(&self, tab: &Tab) -> Vec<Prop> {
+        let look = "w-full h-5 shrink-0 flex-row items-center gap-1.5 px-1";
+        let is_whole = self.flight.whole.as_ref() == Some(&tab.name);
+        let shown = self.shown(self.is_open && !is_whole);
+        let look = if self.is_open { look } else { "hidden" };
+        let mut props = vec![class(format!("{look} {shown}"))];
+        props.extend(self.drift(tab));
+        props
+    }
+
+    /// What cuts off a page. In the overview, it always has the size of the page, and is where the overview was
+    /// when it opened. From there, it is scaled around its middle.
+    fn clip_props(&self, tab: &Tab) -> Vec<Prop> {
+        if !self.is_open {
+            return vec![class("w-full flex-1 min-h-0 flex-col")];
+        }
+        if self.is("shared") {
+            return vec![class("absolute inset-0 flex-col overflow-clip bg-surface")];
+        }
+        let ((width, height), base) = (self.size, self.flight.base);
+        let (x, y) = self.place(&tab.name);
+        let mut props = vec![
+            class("absolute flex-col overflow-clip bg-surface pointer-events-none"),
+            px("width", width),
+            px("height", height),
+            px("left", -x),
+            px("top", base - y),
+        ];
+        if self.flight.whole.as_ref() == Some(&tab.name) {
+            props.extend([
+                px("translate-x", 0.0),
+                px("translate-y", self.scrolled() - base),
+                Prop::val("scale", "1"),
+            ]);
+        } else {
+            props.extend(self.shrunk(&tab.name, base));
+        }
+        if self.flies(&tab.name) && !self.is_folders {
+            let moves = format!(
+                "translate-x {FLIES}, translate-y {FLIES}, scale {FLIES}, opacity 120ms ease-out"
+            );
+            props.push(Prop::val("transition", moves));
+        }
+        // It comes out of the button for a new tab, which is at the top right. This only matters the first time.
+        if self.flight.fresh.as_ref() == Some(&tab.name) && !self.is_folders {
+            let x = width / 2.0 - 2.0 * BETWEEN;
+            let y = self.flight.search / 2.0 + self.scrolled() - base - height / 2.0;
+            props.push(Prop::val(
+                "enter",
+                format!("translate-x-[{x:.0}px] translate-y-[{y:.0}px] scale-[0.04] opacity-0"),
+            ));
+        }
+        props
     }
 
     /// Everything that isn't in slots, as it is now
@@ -751,6 +1233,36 @@ impl View {
         }
     }
 
+    /// Nothing is on its way any more.
+    fn settle(&mut self) {
+        self.flight.is_on = false;
+        self.flight.tabs.clear();
+        self.flight.whole = None;
+    }
+
+    /// Have a timer for when everything has got where it belongs.
+    fn land(&self, em: &mut Em) -> io::Result<()> {
+        em.upsert("timer", &self.part("landed"), &[Prop::val("delay", LANDS)])
+    }
+
+    /// The overview is gone, and there is a page that can be used.
+    fn finish(&mut self, em: &mut Em) -> io::Result<()> {
+        self.settle();
+        self.is_open = false;
+        self.query.clear();
+        self.hover.clear();
+        em.destroy("text-field", &self.part("find"))?;
+        self.redraw(em)
+    }
+
+    /// Everything, at once where it belongs
+    fn redraw_still(&mut self, em: &mut Em) -> io::Result<()> {
+        self.flight.is_still = true;
+        let result = self.redraw(em);
+        self.flight.is_still = false;
+        result
+    }
+
     /// The names of all, with one of them in another place
     fn moved(&self, name: &str, to: usize) -> Vec<String> {
         let tabs = self.list().into_iter().map(|t| t.name.clone());
@@ -774,18 +1286,46 @@ impl Tabs {
         matches!(kind, "tab-view" | "tab")
     }
 
+    /// The theme can want tabs that look like folders, which are as they were on old computers in all other
+    /// ways, too.
+    pub fn set_folders(&mut self, out: Out, is_folders: bool) -> io::Result<()> {
+        if self.is_folders == is_folders {
+            return Ok(());
+        }
+        self.is_folders = is_folders;
+        for view in self.views.values_mut() {
+            view.is_folders = is_folders;
+            view.glides = false;
+            // If it is about to close, there is a timer that ends that.
+            if view.stays_open() {
+                view.settle();
+            }
+            frame(out, |em| {
+                if view.get("variant") == "bubble" && is_folders {
+                    for part in ["glider", "backnew", "backall", "backadd"] {
+                        em.destroy("view", &view.part(part))?;
+                    }
+                }
+                view.redraw(em)
+            })?;
+        }
+        Ok(())
+    }
+
     pub fn expand(
         &mut self,
         out: Out,
+        daemon: &mut Daemon,
         seq: u64,
         id: &str,
         props: HashMap<String, String>,
     ) -> io::Result<()> {
         if props.get("kind").is_some_and(|k| k == "tab") {
-            return self.expand_tab(out, seq, id, props);
+            return self.expand_tab(out, daemon, seq, id, props);
         }
         let prefix = expansion_prefix(id);
         self.prefixes.insert(prefix.clone(), id.to_owned());
+        let is_folders = self.is_folders;
         let view = self.views.entry(id.to_owned()).or_insert_with(|| View {
             prefix,
             props: HashMap::new(),
@@ -803,9 +1343,18 @@ impl Tabs {
             is_faint: false,
             is_pulsing: false,
             has_focus: false,
+            is_folders,
+            strip: 0.0,
+            glides: false,
+            flight: Flight {
+                search: SEARCH,
+                ..Flight::default()
+            },
         });
         let before = view.active().to_owned();
         view.props = props;
+        let is_other = view.active() != before;
+        view.glides |= is_other;
         frame(out, |em| {
             em.expanded_with(seq, |em| {
                 em.upsert_with("view", &view.part("root"), &view.root_props(), |em| {
@@ -819,12 +1368,31 @@ impl Tabs {
                 em.message("reveal", &item, &[])?;
             }
             Ok(())
-        })
+        })?;
+        match is_other {
+            true => self.follow_active(out, daemon, id),
+            false => Ok(()),
+        }
+    }
+
+    /// If the overview is about to close, it does so with the active tab, whenever the app says which that is. A
+    /// new one closes it, too.
+    fn follow_active(&mut self, out: Out, daemon: &mut Daemon, id: &str) -> io::Result<()> {
+        let Some(view) = self.views.get(id).filter(|v| v.is_open) else {
+            return Ok(());
+        };
+        let name = view.active().to_owned();
+        if view.stays_open() && view.flight.fresh.as_ref() != Some(&name) {
+            return Ok(());
+        }
+        self.show_all(out, daemon, id, false, Some(&name), None)
+            .map(|_| ())
     }
 
     fn expand_tab(
         &mut self,
         out: Out,
+        daemon: &mut Daemon,
         seq: u64,
         id: &str,
         props: HashMap<String, String>,
@@ -862,19 +1430,34 @@ impl Tabs {
                 if first && view.active.is_empty() {
                     view.active.clone_from(&name);
                 }
+                if view.is_open {
+                    view.flight.most = view.flight.most.max(view.tabs.len());
+                    view.flight.fresh = Some(name.clone());
+                    view.flight.tabs.push(name.clone());
+                }
                 true
             }
         };
+        // The bubble goes with its tab if others make it smaller.
+        view.glides &= !is_other;
+        let comes = at.is_none() && view.is_open && !view.is_folders;
         frame(out, |em| {
             if let Some(tab) = view.tab(&name) {
                 em.expanded_with(seq, |em| view.draw_page(em, tab, true))?;
             }
             view.pulse(em)?;
+            if comes {
+                view.land(em)?;
+            }
             match is_other {
                 true => view.redraw(em),
                 false => view.redraw_item(em, &name),
             }
-        })
+        })?;
+        match inside.filter(|_| at.is_none()) {
+            Some(view) => self.follow_active(out, daemon, &view),
+            None => Ok(()),
+        }
     }
 
     /// A tab isn't in its view any more.
@@ -888,6 +1471,12 @@ impl Tabs {
         view.hover
             .retain(|h| h.split_once('-').map(|h| h.1) != Some(name));
         let held = view.held.take_if(|h| h.tab == name);
+        view.glides = false;
+        view.flight.tabs.retain(|t| t != name);
+        // The others move up from where they are.
+        if view.stays_open() {
+            view.settle();
+        }
         frame(out, |em| {
             if held.is_some_and(|h| h.is_dragged && h.end.is_none()) {
                 em.destroy("drag", &view.part("drag"))?;
@@ -916,6 +1505,9 @@ impl Tabs {
                 }
                 if view.is_pulsing {
                     em.destroy("timer", &view.part("pulse"))?;
+                }
+                if view.flight.is_on {
+                    em.destroy("timer", &view.part("landed"))?;
                 }
                 Ok(())
             })?;
@@ -1103,7 +1695,15 @@ impl Tabs {
                 let by = get(props, "by").and_then(number).unwrap_or(1.0);
                 Act::Step(by.clamp(-1e6, 1e6) as i64)
             }
-            _ => Act::Overview,
+            _ => {
+                // Without it, it closes if it is open, and opens if it isn't.
+                if props.iter().any(|p| p.key() == "open") {
+                    let is_open = get(props, "open") != Some("false");
+                    let result = self.set_overview(out, daemon, id, is_open, seat);
+                    return result.map(|_| ());
+                }
+                Act::Overview
+            }
         };
         self.act(out, daemon, id, act, seat).map(|_| ())
     }
@@ -1127,7 +1727,7 @@ impl Tabs {
             Act::Go(at) => Some(at),
             Act::Last => tabs.len().checked_sub(1),
             Act::Overview => {
-                let is_open = !view.is_open;
+                let is_open = !view.stays_open();
                 return self.set_overview(out, daemon, id, is_open, seat);
             }
             Act::Leave => {
@@ -1155,7 +1755,7 @@ impl Tabs {
         seat: Option<Prop>,
     ) -> io::Result<()> {
         if self.views.get(id).is_some_and(|v| v.is_open) {
-            self.set_overview(out, daemon, id, false, seat.clone())?;
+            self.show_all(out, daemon, id, false, Some(name), seat.clone())?;
         }
         let Some(view) = self.views.get_mut(id) else {
             return Ok(());
@@ -1168,6 +1768,7 @@ impl Tabs {
         }
         name.clone_into(&mut view.active);
         view.closing = None;
+        view.glides = true;
         // The page that has the focus can't be seen any more, so keys shouldn't get there. The app
         // hears of it afterwards, and can put the focus into the new one.
         if !view.has_focus {
@@ -1191,30 +1792,75 @@ impl Tabs {
         is_open: bool,
         seat: Option<Prop>,
     ) -> io::Result<bool> {
+        self.show_all(out, daemon, id, is_open, None, seat)
+    }
+
+    /// Open the overview, or close it, with one of the tabs as the page or else the active one.
+    fn show_all(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        is_open: bool,
+        name: Option<&str>,
+        seat: Option<Prop>,
+    ) -> io::Result<bool> {
         let Some(view) = self.views.get_mut(id) else {
             return Ok(false);
         };
         // If there is only a bar, there is nowhere to show it.
         let has_space = view.size.0 > 0.0 && view.size.1 > 0.0;
-        if view.is_open == is_open || is_open && !has_space {
+        let name = name.unwrap_or(view.active()).to_owned();
+        let is_same = match is_open {
+            true => view.stays_open(),
+            false => !view.is_open || view.flight.whole.as_ref() == Some(&name),
+        };
+        if is_same || is_open && !has_space {
             return Ok(false);
         }
-        view.is_open = is_open;
-        view.query.clear();
-        view.hover.clear();
         view.held = None;
+        // It may be on its way back.
+        let (is_new, was_open) = (!view.is_open, view.stays_open());
+        if is_new {
+            view.query.clear();
+            view.hover.clear();
+            view.flight.most = view.tabs.len();
+            view.flight.fresh = None;
+            view.flight.scroll = view.scroll_for(&name);
+            view.flight.base = view.flight.scroll;
+        }
+        view.is_open = true;
+        view.flight.is_on = true;
+        view.flight.whole = (!is_open).then(|| name.clone());
+        if !view.flies(&name) {
+            view.flight.tabs.push(name);
+        }
         if !is_open {
             focus(out, &view.part("root"), &seat)?;
         }
         frame(out, |em| {
-            if !is_open {
-                em.destroy("text-field", &view.part("find"))?;
+            match (view.is_folders, is_open) {
+                (true, true) => {
+                    view.settle();
+                    view.redraw(em)?;
+                    let to = [px("y", view.scrolled())];
+                    em.message("scroll-to", &view.part("pages"), &to)?;
+                }
+                (true, false) => view.finish(em)?,
+                _ => {
+                    view.redraw(em)?;
+                    view.land(em)?;
+                }
             }
-            view.redraw(em)?;
+            // The one that it closes with has changed.
+            if is_open == was_open {
+                return Ok(());
+            }
+            let mut props = Vec::new();
             if is_open {
                 em.message("focus", &view.part("find"), seat.as_slice())?;
+                props.push(Prop::flag("open"));
             }
-            let mut props: Vec<Prop> = is_open.then(|| Prop::flag("open")).into_iter().collect();
             props.extend(seat);
             em.event("overview", daemon.next_seq("overview"), id, &props)
         })?;
@@ -1250,6 +1896,7 @@ impl Tabs {
         let order = names.join(" ");
         let tab = view.tab(name).map(|t| t.id.clone());
         view.order = names;
+        view.glides = false;
         frame(out, |em| {
             view.redraw(em)?;
             let Some(tab) = tab.filter(|_| !is_same) else {
@@ -1433,7 +2080,7 @@ impl Tabs {
                 let shift = [px(view.axis(), held.shift(at))];
                 em.patch("view", &view.part(&format!("i-{}", tab.name)), &shift)?;
             }
-            Ok(())
+            view.draw_glider(em)
         })
     }
 
@@ -1456,8 +2103,12 @@ impl Tabs {
         frame(out, |em| {
             view.draw_bar(em)?;
             em.upsert_with("drag", &view.part("drag"), &drag, |em| {
-                let look = "max-w-60 h-document-tab flex-row items-center px-document-tab \
-                            skin-document-tab-dragged";
+                let skin = match view.is_bubble() {
+                    true => "skin-document-tab-bubble-dragged",
+                    false => "skin-document-tab-dragged",
+                };
+                let look =
+                    format!("max-w-60 h-document-tab flex-row items-center px-document-tab {skin}");
                 em.upsert_with("view", &view.part("dragged"), &[class(look)], |em| {
                     let look = "text-xs truncate text-fg";
                     text(em, &view.part("called"), tab.get("label"), look)
@@ -1578,8 +2229,47 @@ impl Tabs {
                 if size != view.size {
                     view.size = size;
                     if view.is_open {
-                        frame(out, |em| view.redraw(em))?;
+                        frame(out, |em| view.redraw_still(em))?;
                     }
+                }
+            }
+            ("resize", "search") => {
+                let height = get(props, "height").and_then(number).unwrap_or(0.0);
+                if view.is_open && height > 0.0 && height != view.flight.search {
+                    view.flight.search = height;
+                    frame(out, |em| view.redraw_still(em))?;
+                }
+            }
+            ("resize", "tabs") => {
+                let width = get(props, "width").and_then(number).unwrap_or(0.0);
+                if width != view.strip {
+                    let was_there = view.has_glider();
+                    view.strip = width;
+                    view.glides = false;
+                    frame(out, |em| {
+                        // Until now, the active tab had the bubble itself.
+                        if view.has_glider() != was_there {
+                            let name = view.active().to_owned();
+                            view.redraw_item(em, &name)?;
+                        }
+                        view.draw_glider(em)
+                    })?;
+                }
+            }
+            ("scroll", "pages") => {
+                let place = get(props, "scroll-y").and_then(number);
+                if let Some(place) = place.filter(|_| view.is_open && !view.flight.is_on) {
+                    view.flight.scroll = place.max(0.0);
+                    view.aim_shared(out)?;
+                }
+            }
+            ("fire", "landed") => {
+                if view.flight.whole.is_some() {
+                    frame(out, |em| view.finish(em))?;
+                } else if view.is_open {
+                    view.settle();
+                    view.flight.fresh = None;
+                    frame(out, |em| view.redraw(em))?;
                 }
             }
             ("pointerenter" | "pointerleave", _) => {
@@ -1588,13 +2278,16 @@ impl Tabs {
                     _ => view.hover.remove(part),
                 };
                 frame(out, |em| match what {
-                    "new" | "all" => view.draw_button(em, what),
+                    "new" | "all" | "add" => view.draw_button(em, what),
                     "c" | "y" => match view.tab(name) {
                         Some(tab) => view.draw_page(em, tab, false),
                         None => Ok(()),
                     },
                     _ => view.redraw_item(em, name),
                 })?;
+                if what == "c" {
+                    view.aim_shared(out)?;
+                }
             }
             ("dragover" | "dragleave" | "drop", _) => {
                 return self.on_drag(out, daemon, kind, (id.as_str(), part.as_str()), props);
@@ -1646,15 +2339,16 @@ impl Tabs {
                 }
             }
             ("input", "find") => {
+                if !view.stays_open() {
+                    return Ok(true.into());
+                }
                 view.query = get(props, "value").unwrap_or_default().to_owned();
-                frame(out, |em| {
-                    let mut tabs = view.tabs.iter();
-                    tabs.try_for_each(|tab| view.draw_page(em, tab, false))
-                })?;
+                view.settle();
+                frame(out, |em| view.redraw(em))?;
             }
             // Enter goes to the first that was found.
             ("change", "find") => {
-                if view.is_open && props.iter().any(|p| p.key() == "entered") {
+                if view.stays_open() && props.iter().any(|p| p.key() == "entered") {
                     let tabs = view.list();
                     let found = tabs.iter().find(|t| view.is_found(t));
                     if let Some(name) = found.map(|t| t.name.clone()) {
@@ -1728,7 +2422,7 @@ impl Tabs {
                 frame(out, |em| em.event("mute", seq, &tab.id, &props))?;
             }
             ("c", "0") => self.select(out, daemon, id, name, seat)?,
-            ("new", "0") => {
+            ("new" | "add", "0") => {
                 let seq = daemon.next_seq("new");
                 frame(out, |em| em.event("new", seq, id, seat.as_slice()))?;
             }
@@ -1846,6 +2540,26 @@ mod tests {
     }
 
     #[test]
+    fn places_of_pictures() {
+        let size = (340.0, 170.0);
+        assert_eq!(columns(800.0, 340.0), 2);
+        // Two fill the row, and the third one is in the middle of the next.
+        assert_eq!(place(0, 3, 800.0, size), (48.0, 24.0));
+        assert_eq!(place(1, 3, 800.0, size), (412.0, 24.0));
+        assert_eq!(place(2, 3, 800.0, size), (230.0, 246.0));
+        // There is always one, however little space there is.
+        assert_eq!(columns(0.0, 1.0), 1);
+        assert!(place(0, 0, 0.0, (1.0, 0.0)).0.is_finite());
+    }
+
+    #[test]
+    fn widths_of_tabs() {
+        assert_eq!(tab_width(1000.0, 0, 2), WIDE);
+        assert_eq!(tab_width(400.0, 1, 2), 178.0);
+        assert_eq!(tab_width(400.0, 0, 9), NARROW);
+    }
+
+    #[test]
     fn groups_stay_apart() {
         let (mut tabs, mut out, mut daemon) = (Tabs::default(), Vec::new(), Daemon::new());
         let props = |all: &[(&str, &str)]| -> HashMap<String, String> {
@@ -1857,11 +2571,11 @@ mod tests {
             .enumerate()
         {
             let all = [("kind", "tab-view"), ("detachable", ""), ("group", group)];
-            tabs.expand(&mut out, seq as u64, view, props(&all))
+            tabs.expand(&mut out, &mut daemon, seq as u64, view, props(&all))
                 .unwrap();
             let tab = format!("{view}1");
             let all = [("kind", "tab"), ("in", view)];
-            tabs.expand(&mut out, seq as u64, &tab, props(&all))
+            tabs.expand(&mut out, &mut daemon, seq as u64, &tab, props(&all))
                 .unwrap();
         }
         out.clear();

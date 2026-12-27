@@ -91,7 +91,9 @@ impl List {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let look = self.props.get("class").map_or("", String::as_str);
         let mut root = vec![
-            class(format!("relative flex flex-col overflow-clip {look}")),
+            class(format!(
+                "relative flex flex-col overflow-clip skin-source-list {look}"
+            )),
             Prop::val("events", "keydown"),
         ];
         root.push(match self.props.get("focusable") {

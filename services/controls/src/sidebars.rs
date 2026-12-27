@@ -1,22 +1,33 @@
 //! `navigation-view`: a sidebar next to some content, or only one of the two. People can change how wide
-//! the sidebar is, and close it. See “Navigation” in `CONTROLS.md`.
+//! the sidebar is, and close it. If there is only space for one, it slides over the other, and can be swiped
+//! away again (`slide.rs`). See “Navigation” in `CONTROLS.md`.
 
 use std::collections::HashMap;
 use std::io;
+use std::time::Instant;
 
 use byo::protocol::Prop;
+use byo_kit::motion::Point;
 
 use crate::bars::{Answer, Em, Out};
 use crate::forms::{class, frame, text};
+use crate::slide::{self, EDGE, Gestures, Look, Page, Slide, Way};
 use crate::state::{Daemon, expansion_prefix, number};
 
 /// How wide it is if nobody says it
 const USUAL: f64 = 240.0;
 
+/// From this width on, there is space for both, as in the classes with `@2xl`.
+const WIDE: f64 = 672.0;
+
 /// How long the content takes to get to its new place, in milliseconds, and after which time nobody sees
 /// what is in a closed one any more
 const MOVES: &str = "motion-safe:transition-all duration-200 ease-out";
 const GONE: u64 = 260;
+
+/// A page over all of it while it moves, and the soft shadow at its edge
+const OVER: &str = "absolute left-0 top-0 w-full";
+const SHADOW: &str = "shadow-[-4px_0_24px_rgba(0,0,0,0.18)]";
 
 /// On both sides of the line, so that one doesn't have to hit it exactly
 const GRIP: f64 = 6.0;
@@ -58,6 +69,21 @@ struct Side {
     width: Option<f64>,
     /// How wide all of it is, if that is known
     total: f64,
+    /// The pages are on their way.
+    slide: Option<Slide>,
+    /// Someone has gone back, and the app hasn't said anything yet.
+    is_ahead: bool,
+    /// A finger on the screen has started at the edge.
+    is_followed: bool,
+    /// Nothing should move by itself.
+    is_still: bool,
+}
+
+/// A finger on the screen that has started at the edge of these, from the outermost to the innermost, which gets it
+struct Finger {
+    pointer: String,
+    ids: Vec<String>,
+    at: Point,
 }
 
 /// The width of all with a name, which is kept in the settings
@@ -72,6 +98,9 @@ pub struct Sidebars {
     /// By the start of the IDs of their parts
     prefixes: HashMap<String, String>,
     saved: HashMap<String, Saved>,
+    gestures: Gestures,
+    finger: Option<Finger>,
+    is_still: bool,
 }
 
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -105,6 +134,87 @@ impl Side {
             "content" => Panes::Content,
             _ => Panes::Auto,
         }
+    }
+
+    /// Whether there is only space for one. As long as nobody knows how wide it is, it may be for both.
+    fn is_narrow(&self) -> bool {
+        match self.panes() {
+            Panes::Auto => self.total > 0.0 && self.total < WIDE,
+            Panes::Both => false,
+            Panes::Sidebar | Panes::Content => true,
+        }
+    }
+
+    fn page(&self) -> Option<Page> {
+        self.is_narrow().then(|| self.shown())
+    }
+
+    /// The one that the app wants people to see if there is only space for one
+    fn told(&self) -> Page {
+        match self.panes() {
+            Panes::Sidebar => Page::Side,
+            Panes::Auto if self.get("showing") != "content" => Page::Side,
+            _ => Page::Content,
+        }
+    }
+
+    fn shown(&self) -> Page {
+        match self.is_ahead {
+            true => self.first(),
+            false => self.told(),
+        }
+    }
+
+    /// Where people start, and get to when they go back. The other one is above it.
+    fn first(&self) -> Page {
+        match self.get("first") {
+            "content" => Page::Content,
+            _ => Page::Side,
+        }
+    }
+
+    /// How much of the second page there is to see
+    fn part_of(&self, page: Page) -> f64 {
+        if page == self.first() { 0.0 } else { 1.0 }
+    }
+
+    fn can_go_back(&self) -> bool {
+        let can = self.props.get("can-go-back").is_none_or(|v| v != "false");
+        can && self.page() == Some(self.first().other())
+    }
+
+    /// What it wants to know. It doesn't get in the way of anything if there is nothing to go back to.
+    fn events(&self) -> &'static str {
+        match (self.can_go_back(), self.is_followed) {
+            (true, true) => {
+                "resize, scroll, keydown, auxclick, pointerdown capture, pointermove capture, \
+                 pointerup capture, pointercancel capture"
+            }
+            (true, false) => "resize, scroll, keydown, auxclick, pointerdown capture",
+            (false, _) => "resize",
+        }
+    }
+
+    /// There is another page than `before`. Returns whether that is something to see.
+    fn turn(&mut self, before: Option<Page>) -> bool {
+        let (Some(before), Some(page)) = (before, self.page()) else {
+            // Nothing moves only because there is space for both now, or not any more.
+            self.slide = None;
+            return false;
+        };
+        if before == page {
+            return false;
+        }
+        self.go(before, page, 0.0);
+        true
+    }
+
+    /// Slide to a page, from where it is, or from `before`.
+    fn go(&mut self, before: Page, page: Page, speed: f64) {
+        let now = Instant::now();
+        let from = self.slide.as_ref().map(|s| s.at(now));
+        let from = from.unwrap_or(self.part_of(before));
+        self.slide = Some(Slide::new(from, self.part_of(page), speed, now));
     }
 
     fn is_right(&self) -> bool {
@@ -154,14 +264,41 @@ impl Side {
             true => ("justify-start", "border-l"),
             false => ("justify-end", "border-r"),
         };
-        let shows_content = self.get("showing") == "content";
+        // The content may be what has a width, and the sidebar gets the rest.
+        let rest = self.length("content-width");
+        let shown = self.shown();
+        let slide = self.slide.as_ref().filter(|_| self.page().is_some());
+        let slides = slide.is_some();
+        // One that is away is where it comes from the next time.
+        let look = slide.map_or_else(
+            || Look::of(self.part_of(shown), self.is_still),
+            |slide| slide.look(self.is_still),
+        );
+        let [below_moves, above_moves, shade_moves] = look.moves.each_ref().map(slide::moves);
+        let above = match panes {
+            Panes::Auto => format!("{} @2xl:opacity-100", look.above),
+            _ => look.above,
+        };
+        // Where each is, and what it has while it moves
+        let below = (look.below, "bg-surface".to_owned(), below_moves);
+        let above = (above, format!("bg-surface {SHADOW}"), above_moves);
+        let (at_side, at_content) = match self.first() {
+            Page::Side => (below, above),
+            Page::Content => (above, below),
+        };
+        let (side_at, side_over, side_moves) = at_side;
+        let (content_at, content_over, content_moves) = at_content;
         let row = "flex-row h-full overflow-clip";
-        let side = match (panes, shows_content) {
-            (Panes::Auto, true) => format!("hidden @2xl:flex @2xl:w-[{now}px]"),
-            (Panes::Auto, false) => format!("flex w-full @2xl:w-[{now}px]"),
+        let side = match (panes, shown) {
+            _ if slides => format!("flex {OVER} {side_over} {side_at}"),
+            (Panes::Auto, Page::Content) => {
+                format!("hidden {side_at} @2xl:flex @2xl:w-[{now}px] @2xl:translate-x-0")
+            }
+            (Panes::Auto, Page::Side) => format!("flex w-full @2xl:w-[{now}px]"),
+            (Panes::Both, _) if rest.is_some() => "flex flex-1 min-w-0".to_owned(),
             (Panes::Both, _) => format!("flex w-[{now}px]"),
-            (Panes::Sidebar, _) => "flex w-full".to_owned(),
-            (Panes::Content, _) => "hidden".to_owned(),
+            (_, Page::Side) => "flex w-full".to_owned(),
+            (_, Page::Content) => format!("hidden {side_at}"),
         };
         let is_gone = self.is_collapsed && self.is_gone;
         let inner = match (panes, is_gone) {
@@ -169,16 +306,29 @@ impl Side {
                 format!("flex w-full @2xl:w-[{width}px] @2xl:{line} border-line")
             }
             (Panes::Auto, true) => "flex w-full @2xl:hidden".to_owned(),
+            (Panes::Both, false) if rest.is_some() => {
+                format!("flex w-full {line} border-line-faint")
+            }
             (Panes::Both, false) => format!("flex w-[{width}px] {line} border-line-faint"),
             (Panes::Both, true) => "hidden".to_owned(),
             _ => "flex w-full".to_owned(),
         };
-        let content = match (panes, shows_content) {
-            (Panes::Auto, false) => "hidden @2xl:flex @2xl:flex-1",
-            (Panes::Sidebar, _) => "hidden",
-            _ => "flex flex-1",
+        let content = match (panes, shown) {
+            _ if slides => format!("flex {OVER} {content_over} {content_at}"),
+            (Panes::Auto, Page::Side) => {
+                format!("hidden {content_at} @2xl:flex @2xl:flex-1 @2xl:translate-x-0")
+            }
+            (Panes::Both, _) => rest.map_or_else(
+                || "flex flex-1".to_owned(),
+                |width| format!("flex w-[{width}px] shrink-0"),
+            ),
+            (_, Page::Content) => "flex flex-1".to_owned(),
+            (_, Page::Side) => format!("hidden {content_at}"),
         };
-        let mut content = vec![class(format!("{content} h-full min-w-0 flex-col"))];
+        let mut content = vec![
+            class(format!("{content} h-full min-w-0 flex-col")),
+            content_moves,
+        ];
         // The buttons of the window are over the sidebar, if it is there.
         if panes != Panes::Auto {
             let corners = match (panes, self.is_collapsed, self.is_right()) {
@@ -189,7 +339,8 @@ impl Side {
             content.push(Prop::val("safe-corners", corners));
         }
         // While someone holds it, it stays, even if they have just closed the sidebar with it.
-        let has_grip = self.is_resizable() && (!self.is_collapsed || self.drag.is_some());
+        let has_grip =
+            self.is_resizable() && rest.is_none() && (!self.is_collapsed || self.drag.is_some());
         let grip = match (panes, has_grip) {
             (Panes::Auto, true) => "hidden @2xl:flex",
             (Panes::Both, true) => "flex",
@@ -198,11 +349,41 @@ impl Side {
         let at = if self.is_right() { "right" } else { "left" };
         let from = width - GRIP / 2.0;
         let grip = format!("absolute top-0 {at}-[{from}px] w-[{GRIP}px] h-full {grip} {moves}");
+        let (root, over) = match slides {
+            true => ("overflow-clip", format!("flex {OVER} h-full")),
+            false => ("", "hidden".to_owned()),
+        };
+        let around = match panes {
+            Panes::Auto => "@container",
+            _ => "",
+        };
+        let own = self.get("class");
+        // The first page is below the other one, so it comes first, at whichever side it is.
+        let direction = match (self.first(), self.is_right()) {
+            (Page::Side, false) | (Page::Content, true) => "flex-row",
+            _ => "flex-row-reverse",
+        };
+        let root = format!("{around} relative flex {direction} {own} {root}");
         vec![
             (
-                "side",
-                vec![class(format!("{side} {row} shrink-0 {end} {moves}"))],
+                "root",
+                vec![class(root), Prop::val("events", self.events())],
             ),
+            (
+                "side",
+                vec![
+                    class(format!("{side} {row} shrink-0 {end} {moves}")),
+                    side_moves,
+                ],
+            ),
+            (
+                "shade",
+                vec![
+                    class(format!("{over} bg-black/15 {}", look.shade)),
+                    shade_moves,
+                ],
+            ),
+            ("shield", vec![class(over)]),
             (
                 "inner",
                 vec![class(format!("{inner} h-full shrink-0 flex-col"))],
@@ -219,21 +400,16 @@ impl Side {
 
     fn draw(&self, em: &mut Em) -> io::Result<()> {
         let looks: HashMap<_, _> = self.looks().into_iter().collect();
-        let look = |name: &str| looks.get(name).cloned().unwrap_or_default();
-        let around = match self.panes() {
-            Panes::Auto => "@container",
-            _ => "",
+        let look = |name: &str| {
+            let mut props = looks.get(name).cloned().unwrap_or_default();
+            props.retain(|p| !matches!(p, Prop::Remove { .. }));
+            props
         };
-        let root = [
-            class(format!(
-                "{around} relative flex flex-row {}",
-                self.get("class")
-            )),
-            Prop::val("events", "resize"),
-        ];
-        em.upsert_with("view", &self.part("root"), &root, |em| {
-            if self.is_right() {
+        em.upsert_with("view", &self.part("root"), &look("root"), |em| {
+            let is_first = self.first() == Page::Content;
+            if is_first {
                 self.draw_content(em, &look("content"))?;
+                em.upsert("view", &self.part("shade"), &look("shade"))?;
             }
             em.upsert_with("view", &self.part("side"), &look("side"), |em| {
                 em.upsert_with("view", &self.part("inner"), &look("inner"), |em| {
@@ -241,14 +417,19 @@ impl Side {
                     em.pop()
                 })
             })?;
-            if !self.is_right() {
+            if !is_first {
+                em.upsert("view", &self.part("shade"), &look("shade"))?;
                 self.draw_content(em, &look("content"))?;
             }
             let mut grip = look("grip");
             grip.push(Prop::val("cursor", "col-resize"));
             let events = "pointerdown, pointermove, pointerup, dblclick";
             grip.push(Prop::val("events", events));
-            em.upsert("view", &self.part("grip"), &grip)
+            em.upsert("view", &self.part("grip"), &grip)?;
+            // While pages move, nothing in them scrolls or gets pressed.
+            let mut shield = look("shield");
+            shield.push(Prop::val("events", "scroll"));
+            em.upsert("view", &self.part("shield"), &shield)
         })
     }
 
@@ -294,6 +475,16 @@ impl Side {
             false => em.destroy("timer", &timer),
         }
     }
+
+    /// Say when the pages are where they belong, or when the app has had enough time.
+    fn arm_slide(&self, em: &mut Em) -> io::Result<()> {
+        let delay = match self.slide {
+            Some(_) => slide::SETTLES,
+            None => slide::WAITS,
+        };
+        let delay = Prop::val("delay", delay.to_string());
+        em.upsert("timer", &self.part("slid"), &[delay])
+    }
 }
 
 impl Sidebars {
@@ -334,6 +525,10 @@ impl Sidebars {
             drag: None,
             width: self.saved.get(&name).and_then(|s| s.width),
             total: 0.0,
+            slide: None,
+            is_ahead: false,
+            is_followed: false,
+            is_still: self.is_still,
         });
         // The app only decides about it when it says something new.
         let was_told = side.is("collapsed");
@@ -341,7 +536,11 @@ impl Sidebars {
         if side.get("name") != name {
             side.width = self.saved.get(&name).and_then(|s| s.width);
         }
+        let before = side.page().filter(|_| !is_new);
         side.props = props;
+        // The app has gone back, too. Everyone can see that already.
+        side.is_ahead &= side.is_narrow() && side.told() != side.first();
+        let turns = side.turn(before);
         if changes {
             side.collapse(is_closed);
         }
@@ -351,6 +550,9 @@ impl Sidebars {
             let mut inside = Em::new(Vec::new());
             side.draw(&mut inside)?;
             em.expanded_with(seq, |em| em.raw(&inside.into_inner()))?;
+            if turns {
+                side.arm_slide(em)?;
+            }
             match changes {
                 true => side.arm(em),
                 false => Ok(()),
@@ -362,7 +564,7 @@ impl Sidebars {
     pub fn owner_of(&self, part: &str) -> Option<(String, String)> {
         let (prefix, part) = local(part).rsplit_once('-')?;
         let owner = self.prefixes.get(prefix)?;
-        let is_ours = matches!(part, "root" | "grip" | "back" | "gone");
+        let is_ours = matches!(part, "root" | "grip" | "back" | "gone" | "slid" | "shield");
         is_ours.then(|| (owner.clone(), part.to_owned()))
     }
 
@@ -435,6 +637,222 @@ impl Sidebars {
         })
     }
 
+    /// Nothing should move by itself, or it may again.
+    pub fn set_still(&mut self, out: Out, is_still: bool) -> io::Result<()> {
+        if self.is_still == is_still {
+            return Ok(());
+        }
+        self.is_still = is_still;
+        frame(out, |em| {
+            for side in self.sides.values_mut() {
+                side.is_still = is_still;
+                if side.page().is_some() {
+                    side.patch(em)?;
+                }
+            }
+            Ok(())
+        })
+    }
+
+    /// A scroll-view has scrolled, so fingers aren't about pages until they are gone.
+    pub fn on_scrolled(&mut self, out: Out, daemon: &mut Daemon, props: &[Prop]) -> io::Result<()> {
+        let who = get(props, "seat").unwrap_or_default();
+        match get(props, "phase") {
+            Some("move") => self.gestures.taken(who, Instant::now()),
+            // They may have been on it when they started to swipe.
+            Some("end") => {
+                self.let_go(out, daemon, who, true, props)?;
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    /// Fingers on a touchpad are over one of ours, and nothing in it wants what they do.
+    fn on_scroll(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        props: &[Prop],
+    ) -> io::Result<bool> {
+        let who = get(props, "seat").unwrap_or_default();
+        let delta = |name| get(props, name).and_then(number).unwrap_or(0.0);
+        match get(props, "phase") {
+            Some("move") => {
+                let by = Point {
+                    x: delta("delta-x"),
+                    y: delta("delta-y"),
+                };
+                self.swipe(out, id, who, by)
+            }
+            Some("end") => self.let_go(out, daemon, who, true, props),
+            // A wheel, or nobody is there any more
+            _ => Ok(false),
+        }
+    }
+
+    /// Fingers move by `by`. Returns whether that is about the pages.
+    fn swipe(&mut self, out: Out, id: &str, who: &str, by: Point) -> io::Result<bool> {
+        let now = Instant::now();
+        let (gesture, way) = self.gestures.add(who, by, now);
+        if way != Some(Way::Back) {
+            // Others around it don't have to know as long as it isn't clear.
+            return Ok(way.is_none() && by.x.abs() > by.y.abs());
+        }
+        let id = match &gesture.holds {
+            Some((held, _)) => held.clone(),
+            None => id.to_owned(),
+        };
+        let Some(side) = self.sides.get_mut(&id) else {
+            return Ok(false);
+        };
+        if gesture.holds.is_none() {
+            if !side.can_go_back() || side.total <= 0.0 {
+                return Ok(false);
+            }
+            let start = side.slide.as_ref().map_or(1.0, |s| s.at(now));
+            gesture.holds = Some((id, start));
+        } else if !side.slide.as_ref().is_some_and(|s| s.is_held) {
+            // The app shows another page meanwhile.
+            return Ok(true);
+        }
+        side.slide = Some(Slide::held(gesture.part(side.total), now));
+        frame(out, |em| side.patch(em))?;
+        Ok(true)
+    }
+
+    /// Fingers are gone. If `is_done` is false, something else has taken them away. Returns whether they have swiped.
+    fn let_go(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        who: &str,
+        is_done: bool,
+        props: &[Prop],
+    ) -> io::Result<bool> {
+        let now = Instant::now();
+        let Some(gesture) = self.gestures.end(who) else {
+            return Ok(false);
+        };
+        let Some((id, _)) = &gesture.holds else {
+            return Ok(false);
+        };
+        let Some(side) = self.sides.get_mut(id) else {
+            return Ok(false);
+        };
+        if !side.slide.as_ref().is_some_and(|s| s.is_held) {
+            return Ok(true);
+        }
+        let goes = is_done && side.can_go_back() && gesture.is_enough(side.total, now);
+        side.is_ahead = goes;
+        let speed = match goes {
+            true => -gesture.speed(now) / side.total.max(1.0),
+            false => 0.0,
+        };
+        side.go(side.first().other(), side.shown(), speed);
+        if side.is_still {
+            side.slide = None;
+        }
+        frame(out, |em| {
+            side.patch(em)?;
+            side.arm_slide(em)?;
+            match goes {
+                true => tell_back(em, daemon, id, props),
+                false => Ok(()),
+            }
+        })?;
+        Ok(true)
+    }
+
+    /// A finger touches the screen, which one hears of from the outside in.
+    fn touch(&mut self, out: Out, id: &str, props: &[Prop]) -> io::Result<()> {
+        let at = |name| get(props, name).and_then(number);
+        let is_finger = get(props, "pointer-type") == Some("touch");
+        let is_at_edge = at("x").is_some_and(|x| (0.0..EDGE).contains(&x));
+        let pointer = get(props, "pointer-id").unwrap_or_default();
+        if !is_finger || !is_at_edge {
+            return Ok(());
+        }
+        let is_same = |f: &Finger| f.pointer == pointer && !f.ids.iter().any(|i| i == id);
+        if !self.finger.as_ref().is_some_and(is_same) {
+            self.forget_finger(&mut *out)?;
+        }
+        let finger = self.finger.get_or_insert_with(|| Finger {
+            pointer: pointer.to_owned(),
+            ids: Vec::new(),
+            at: Point {
+                x: at("client-x").unwrap_or(0.0),
+                y: at("client-y").unwrap_or(0.0),
+            },
+        });
+        finger.ids.push(id.to_owned());
+        self.follow(out, id, true)
+    }
+
+    fn follow(&mut self, out: Out, id: &str, is_followed: bool) -> io::Result<()> {
+        let Some(side) = self.sides.get_mut(id) else {
+            return Ok(());
+        };
+        side.is_followed = is_followed;
+        let events = [Prop::val("events", side.events())];
+        frame(out, |em| em.patch("view", &side.part("root"), &events))
+    }
+
+    fn forget_finger(&mut self, out: Out) -> io::Result<()> {
+        let ids = self.finger.take().map(|f| f.ids).unwrap_or_default();
+        ids.iter()
+            .try_for_each(|id| self.follow(&mut *out, id, false))
+    }
+
+    /// What a finger does that has started at the edge. Returns whether it swipes.
+    fn on_finger(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        kind: &str,
+        id: &str,
+        props: &[Prop],
+    ) -> io::Result<bool> {
+        let pointer = get(props, "pointer-id").unwrap_or_default();
+        let finger = self.finger.as_mut();
+        let Some(finger) = finger.filter(|f| f.pointer == pointer) else {
+            return Ok(false);
+        };
+        if finger.ids.last().is_none_or(|last| last != id) {
+            return Ok(false);
+        }
+        let who = format!("finger {pointer}");
+        if kind != "pointermove" {
+            self.forget_finger(&mut *out)?;
+            return self.let_go(out, daemon, &who, kind == "pointerup", props);
+        }
+        let at = |name| get(props, name).and_then(number);
+        let at = Point {
+            x: at("client-x").unwrap_or(finger.at.x),
+            y: at("client-y").unwrap_or(finger.at.y),
+        };
+        let by = Point {
+            x: at.x - finger.at.x,
+            y: at.y - finger.at.y,
+        };
+        finger.at = at;
+        let is_held = |s: &Self| {
+            let slide = s.sides.get(id).and_then(|side| side.slide.as_ref());
+            slide.is_some_and(|slide| slide.is_held)
+        };
+        let was_held = is_held(self);
+        self.swipe(&mut *out, id, &who, by)?;
+        let holds = is_held(self);
+        // What it has touched first doesn't get it any more.
+        if holds && !was_held {
+            let root = self.sides[id].part("root");
+            let pointer = [Prop::val("pointer-id", pointer.to_owned())];
+            frame(out, |em| em.message("capture", &root, &pointer))?;
+        }
+        Ok(holds)
+    }
+
     pub fn on_event(
         &mut self,
         out: Out,
@@ -443,23 +861,71 @@ impl Sidebars {
         (id, part): &(String, String),
         props: &[Prop],
     ) -> io::Result<Answer> {
+        match (kind, part.as_str()) {
+            ("scroll", "root") => return self.on_scroll(out, daemon, id, props).map(Into::into),
+            ("scroll", "shield") => {
+                self.on_scroll(out, daemon, id, props)?;
+                return Ok(true.into());
+            }
+            ("pointerdown", "root") => {
+                self.touch(out, id, props)?;
+                return Ok(false.into());
+            }
+            ("pointermove" | "pointerup" | "pointercancel" | "lostpointercapture", "root") => {
+                let is_ours = self.on_finger(out, daemon, kind, id, props)?;
+                return Ok(is_ours.into());
+            }
+            _ => {}
+        }
         let Some(side) = self.sides.get_mut(id) else {
             return Ok(false.into());
         };
-        let seat = || get(props, "seat").map(|s| Prop::val("seat", s.to_owned()));
         let at = || get(props, "client-x").and_then(number).unwrap_or(0.0);
         match (kind, part.as_str()) {
-            ("press", "back") => {
-                let seq = daemon.next_seq("back");
-                frame(out, |em| em.event("back", seq, id, seat().as_slice()))?;
+            ("press", "back") => frame(out, |em| tell_back(em, daemon, id, props))?,
+            ("keydown", "root") if side.can_go_back() && is_back(props) => {
+                frame(out, |em| tell_back(em, daemon, id, props))?;
+            }
+            // The button at the side of a mouse
+            ("auxclick", "root") if side.can_go_back() && get(props, "button") == Some("3") => {
+                frame(out, |em| tell_back(em, daemon, id, props))?;
             }
             ("resize", "root") => {
-                let before = side.width();
+                let before = (side.width(), side.page());
                 side.total = get(props, "width").and_then(number).unwrap_or(0.0);
-                if side.width() != before {
+                if side.page().is_some() != before.1.is_some() {
+                    side.slide = None;
+                    side.is_ahead = false;
+                }
+                if (side.width(), side.page()) != before {
                     side.moves = false;
                     frame(out, |em| side.patch(em))?;
                 }
+            }
+            ("fire", "slid") => {
+                let Some(slide) = side.slide.take() else {
+                    // The app didn't go back.
+                    if std::mem::take(&mut side.is_ahead) {
+                        side.turn(Some(side.first()));
+                        frame(out, |em| {
+                            side.patch(em)?;
+                            side.arm_slide(em)
+                        })?;
+                    }
+                    return Ok(true.into());
+                };
+                // Someone has caught it before it was there.
+                if slide.is_held {
+                    side.slide = Some(slide);
+                    return Ok(true.into());
+                }
+                frame(out, |em| {
+                    side.patch(em)?;
+                    match side.is_ahead {
+                        true => side.arm_slide(em),
+                        false => Ok(()),
+                    }
+                })?;
             }
             ("fire", "gone") => {
                 side.is_gone = side.is_collapsed;
@@ -536,11 +1002,30 @@ impl Sidebars {
             return Ok(false);
         };
         self.prefixes.remove(&side.prefix);
+        self.gestures.forget(id);
+        if side.slide.is_some() || side.is_ahead {
+            frame(&mut *out, |em| em.destroy("timer", &side.part("slid")))?;
+        }
         if side.is_collapsed && !side.is_gone {
             frame(out, |em| em.destroy("timer", &side.part("gone")))?;
         }
         Ok(true)
     }
+}
+
+/// Whether a key goes back, as in a browser
+fn is_back(props: &[Prop]) -> bool {
+    let is = |name: &str| props.iter().any(|p| p.key() == name);
+    match get(props, "key") {
+        Some("[") => (is("mod-ctrl") || is("mod-meta")) && !is("mod-alt") && !is("mod-shift"),
+        Some("BrowserBack") => true,
+        _ => false,
+    }
+}
+
+fn tell_back(em: &mut Em, daemon: &mut Daemon, id: &str, props: &[Prop]) -> io::Result<()> {
+    let seat = get(props, "seat").map(|s| Prop::val("seat", s.to_owned()));
+    em.event("back", daemon.next_seq("back"), id, seat.as_slice())
 }
 
 /// Tell the app that someone has opened or closed it.

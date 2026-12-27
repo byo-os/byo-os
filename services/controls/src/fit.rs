@@ -90,6 +90,13 @@ impl Fit {
         Step::Wait
     }
 
+    /// Whether a view of this size may be this one, whose size isn't known at first
+    pub fn is_view(&self, size: Size) -> bool {
+        let is_same = |a: f64, b: f64| b <= 0.0 || (a - b).abs() <= LITTLE;
+        let last = self.last.map(|sizes| sizes.view);
+        last.is_none_or(|view| is_same(view.0, size.0) && is_same(view.1, size.1))
+    }
+
     /// The bars that could go away
     fn needless(&self) -> (bool, bool) {
         let Some(Sizes { content, view }) = self.last else {
