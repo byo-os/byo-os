@@ -138,7 +138,7 @@ fn what_can_not_be_opened() {
     ];
     let out = t.input(Input::Read(Purpose::Add(2), all));
     assert!(out.contains("Couldn’t add “x.txt”."), "{out}");
-    assert!(out.contains("1 more"), "{out}");
+    assert!(out.contains("1 other file"), "{out}");
     assert_eq!(t.ids(), [1, 2]);
     t.send("!press 0 do-hide-problem");
     assert!(t.app.problem.is_empty());

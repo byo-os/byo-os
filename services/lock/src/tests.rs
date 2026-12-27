@@ -108,7 +108,7 @@ fn without_a_password_or_with_more_than_one() {
     *t.run.borrow_mut() = |_| Ok(());
     t.send("!activate 0 key");
     // Someone has to be there.
-    assert!(t.hear().contains("label=Open") && t.screen.is_shown);
+    assert!(t.hear().contains("label=Unlock") && t.screen.is_shown);
     let id = t.screen.field;
     assert!(t.send(&format!("!press 0 ready-{id}")).contains("-lock"));
 

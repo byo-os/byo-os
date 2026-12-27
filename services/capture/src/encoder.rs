@@ -173,6 +173,6 @@ mod tests {
     #[test]
     fn what_it_complains_about() {
         assert_eq!(why("a\nb: no space\n\n"), "ffmpeg failed: b: no space");
-        assert!(why("").contains("doesn't say"));
+        assert_eq!(why(""), "ffmpeg failed: unknown error");
     }
 }

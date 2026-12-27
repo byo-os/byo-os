@@ -133,8 +133,8 @@ mod tests {
     #[test]
     fn space_on_the_desktop() {
         let uhd = display(3840, 2160, 2.0);
-        assert_eq!(note(&uhd, 1.0), "100%, looks like  1920 × 1080");
-        assert_eq!(note(&uhd, 0.75), "75%, looks like  2560 × 1440");
+        assert_eq!(note(&uhd, 1.0), "100%, looks like 1920 × 1080");
+        assert_eq!(note(&uhd, 0.75), "75%, looks like 2560 × 1440");
         assert_eq!(note(&[], 1.5), "150%");
     }
 

@@ -242,7 +242,7 @@ fn choosing_with_the_keyboard() {
     has(&out, ".select k1-list selected=1");
     has(&out, "Paste as Plain Text");
     let out = t.send("!input 0 k1-find value=zzz seat=c:s");
-    has(&out, "has this in it");
+    has(&out, "No results");
     has(
         &t.send("!input 1 k1-find value=BOLD seat=c:s"),
         "content=bold",

@@ -282,7 +282,7 @@ fn tabs_and_windows_come_and_go() {
     assert_eq!(t.got("view_load").get("url").text(), "https://b.org/");
     // Private ones aren't in the history, and nothing is left of them.
     let out = t.send("!activate 0 menu-private-1");
-    assert!(out.contains("no history"), "{out}");
+    assert!(out.contains("history and cookies aren’t kept"), "{out}");
     let n = t.browser.windows.last().unwrap().0;
     let before = t.browser.places.search("").len();
     t.send(&format!("!change 0 address-{n} value=secret.org entered"));
@@ -670,7 +670,7 @@ fn a_website_becomes_an_app() {
     t.browser.examined(number, Ok(found()));
     let out = (t.take)();
     assert!(
-        out.contains("There is such an app") && out.contains("My notes"),
+        out.contains("This app is already installed") && out.contains("My notes"),
         "{out}"
     );
     t.send("!keydown 0 install-2 key=Escape");

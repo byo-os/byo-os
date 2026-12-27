@@ -430,11 +430,11 @@ mod tests {
             other => panic!("{other:?}"),
         };
         let gone = send(&["250 ok\n", "550 5.1.1 Nobody\n"], "bo@x.org", b"");
-        assert_eq!(never(gone), "bo@x.org: The server says: 5.1.1 Nobody");
+        assert_eq!(never(gone), "bo@x.org: The server responded: 5.1.1 Nobody");
         let busy = send(&["250 ok\n", "451 busy\n"], "bo@x.org", b"");
         assert_eq!(busy, Err(Failure::Later(Trouble::Refused("busy".into()))));
         assert!(never(send(&[], "bo@x.org", &[b'x'; 1001])).contains("up to 1 MB"));
-        assert!(never(send(&[], "bö@x.org", b"")).contains("letters"));
+        assert!(never(send(&[], "bö@x.org", b"")).contains("special characters"));
         assert!(never(send(&[], "bo@x.org>\r\nRCPT TO:<cy@x.org", b"")).contains("addresses"));
         // The connection ends once all of it is there.
         let gone = send(&["250 ok\n", "250 ok\n", "354 go\n"], "bo@x.org", b"x");

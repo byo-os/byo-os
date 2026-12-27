@@ -487,8 +487,8 @@ mod tests {
             });
             why
         };
-        assert!(why(&[]).contains("can't be used"));
-        assert!(why(&[0; 16]).contains("isn't there any more"));
+        assert!(why(&[]).contains("can’t be recorded"));
+        assert!(why(&[0; 16]).contains("no longer available"));
         let none = serde_json::json!([]);
         assert_eq!(obstacle(&none, &Choice::Default), Some(NO_MICROPHONE));
         assert_eq!(obstacle(&none, &Choice::Computer), None);

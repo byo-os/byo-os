@@ -647,10 +647,10 @@ mod tests {
         let link = fs::read_link(root.join("b/a/link")).unwrap();
         assert_eq!(link, Path::new("in/x.txt"));
         let done = go(Job::Copy(vec![root.join("a")], root.join("a/in")));
-        assert!(done.error.unwrap().contains("into itself"));
+        assert!(done.error.unwrap().contains("inside itself"));
         assert!(!root.join("a/in/a").exists());
         let done = go(Job::Move(vec![root.join("a")], root.join("a/in")));
-        assert!(done.error.unwrap().contains("into itself"));
+        assert!(done.error.unwrap().contains("inside itself"));
 
         // Moving, and back again
         let done = go(Job::Move(vec![x.clone()], root.join("b")));

@@ -260,7 +260,7 @@ fn questions() {
         &out,
         ".categories 0 ids=\"recent\\nfavorites\\nemoji-smileys",
     );
-    has(&out, "Mathematics");
+    has(&out, "Math");
     let out = t.send("?character 1 characters:characters text=→");
     has(&out, "name=\"Rightwards arrow\"");
     let out = t.send("?character 2 characters:characters code=D800");

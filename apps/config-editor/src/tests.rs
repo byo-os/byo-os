@@ -397,7 +397,7 @@ fn copying_and_files() {
     has_all(&out, &["text='size = 1", "new = 2", "was='size = 64"]);
     std::fs::write(&file, "size = ").unwrap();
     let out = t.send(&format!("!select 1 import {paths}"));
-    has_all(&out, &["can’t be imported"]);
+    has_all(&out, &["couldn’t be imported"]);
     std::fs::remove_dir_all(folder).unwrap();
 }
 

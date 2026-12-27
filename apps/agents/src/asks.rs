@@ -503,7 +503,7 @@ mod tests {
             },
         });
         let mut all = fields(&schema).unwrap();
-        assert_eq!(content(&all), Err("“Your name” is missing.".into()));
+        assert_eq!(content(&all), Err("“Your name” is required".into()));
         let mut set = |name: &str, entered: Entered| {
             all.iter_mut().find(|f| f.name == name).unwrap().entered = entered;
             content(&all)

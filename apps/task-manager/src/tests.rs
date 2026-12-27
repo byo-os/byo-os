@@ -137,7 +137,7 @@ fn apps() {
     assert!(out.contains("count=8"), "{out}");
     assert!(out.contains("list1-r0-c content=(2)"), "{out}");
     assert!(out.contains("name=\"app:web "), "{out}");
-    assert!(out.contains("content=\"23.0%\""), "{out}");
+    assert!(out.contains("content=23.0%"), "{out}");
     assert!(
         out.contains("6 processes  ·  CPU 12%  ·  Memory 8.0 of 16.0 GB"),
         "{out}"

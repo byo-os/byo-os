@@ -259,7 +259,10 @@ fn lists_and_mails() {
         "{out}"
     );
     let out = t.send(&format!("?attachment 9 all id={files} file=0"));
-    assert!(out.contains("error=\"This could start a program"), "{out}");
+    assert!(
+        out.contains("error=\"This file can run as a program"),
+        "{out}"
+    );
     let folder = t.root.join("saved");
     std::fs::create_dir_all(&folder).unwrap();
     for name in ["a.csv", "a 2.csv"] {

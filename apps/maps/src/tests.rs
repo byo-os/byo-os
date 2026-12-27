@@ -590,7 +590,7 @@ fn following_without_a_position() {
     let place = Place::new(0.005, 0.0).unwrap();
     let accuracy = 5000.0;
     t.maps.moved(Ok(locate::Found { place, accuracy }));
-    assert!((t.take)().contains("roughly"));
+    assert!((t.take)().contains("approximate"));
     assert_eq!(t.maps.selected, Some(1));
 }
 

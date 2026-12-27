@@ -135,10 +135,10 @@ fn finding() {
     has(&t.send("!input 0 find value=\"a b\""), "text=\"a b\"");
     let (asked, out) = t.answer("!change 0 kind value=link", "entries", "count=0 ids=\"\"");
     has(&asked, "kind=link");
-    has(&out, "fits this");
+    has(&out, "No results");
     has(
         &t.send("-clipboard-history clipboard:history"),
-        "byo-clipboard doesn’t run",
+        "byo-clipboard isn’t running",
     );
 }
 
@@ -163,7 +163,7 @@ fn settings_and_questions() {
     has(&t.send("!activate 0 menu-pause"), ".set paused value=true");
     assert!(t.0.settings.is_paused);
     let out = t.send("!activate 0 menu-clear-all");
-    has(&out, "can’t be undone");
+    has(&out, "can’t undo");
     has(
         &t.send("!press 0 sure button=clear"),
         ".clear clipboard:history all",

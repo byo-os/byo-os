@@ -1022,7 +1022,7 @@ fn searching() {
     assert!(out.contains("+text-field v1-query"), "{out}");
     assert!(out.contains(".focus v1-query"), "{out}");
     // Nothing was typed yet.
-    let out = t.wait_for("Type what");
+    let out = t.wait_for("Type to search");
     assert!(!out.contains("?search"), "{out}");
     let out = t.send("!input 0 files:v1-query value=\"in/x\" seat=c:s");
     // The field stays, as someone is typing in it.

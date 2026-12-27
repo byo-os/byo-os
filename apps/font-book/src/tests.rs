@@ -302,7 +302,10 @@ fn undoing_and_sharing() {
     let out = t.send("!pointerdown 0 left button=2 target=item-1 client-x=1 client-y=2");
     has(&out, "+popup popup x=1 y=2");
     // It is one of ours.
-    has(&out, "+menu-item pop-remove label=Remove… disabled");
+    has(
+        &out,
+        "+menu-item pop-remove label=\"Move to Trash\" disabled",
+    );
 
     has(&t.send("!activate 0 menu-undo"), "handled=false");
     t.0.remove("Lato".into(), false);

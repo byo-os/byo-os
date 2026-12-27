@@ -179,7 +179,7 @@ fn extracting_next_to_it() {
     // There is a folder `a` already.
     let out = t.wait_for("!select");
     assert!(
-        out.contains("a 2") && out.contains("2 things were left out"),
+        out.contains("a 2") && out.contains("2 items skipped"),
         "{out}"
     );
     assert_eq!(std::fs::read(t.folder.join("a 2/y")).unwrap(), b"y");
