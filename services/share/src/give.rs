@@ -155,7 +155,6 @@ impl Share {
             Does::Save => self.ask_where(&content, parent),
             Does::Print => self.print(&content, parent),
             Does::Wallpaper => self.fetch_wallpaper(&content),
-            Does::Edit => {}
         }
     }
 

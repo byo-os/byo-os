@@ -71,7 +71,6 @@ pub enum Does {
     Save,
     Print,
     Wallpaper,
-    Edit,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -107,7 +106,6 @@ impl Target {
                 files => files.iter().all(|f| is_picture(&f.kinds)),
             },
             Does::Wallpaper => matches!(&files[..], [file] if is_picture(&file.kinds)),
-            Does::Edit => true,
             _ => content.fit(&self.types).is_any(),
         }
     }
@@ -155,18 +153,6 @@ pub fn actions() -> Vec<Target> {
         does,
     });
     all.collect()
-}
-
-/// The last one, which can't be turned off
-pub fn edit() -> Target {
-    Target {
-        id: "do:edit".into(),
-        name: "Edit actions…".into(),
-        icon: "sf:slider.horizontal.3 fd:configure".into(),
-        types: Vec::new(),
-        is_off: false,
-        does: Does::Edit,
-    }
 }
 
 /// What of Apple there is, by what people have called it

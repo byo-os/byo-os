@@ -280,7 +280,8 @@ fn a_mail_app_of_ours() {
 fn choosing_which_there_are() {
     let mut t = Test::new("edit");
     let (n, _) = t.open("text=Hello");
-    let out = t.click(n, "do:edit");
+    let out = t.send(&format!("!press 0 share:s{n}-change"));
+    lacks(&out, "label=Cancel");
     // Also those that can't take a text, and those that are off
     has_all(&out, &["Paint", "content=Z", "+switch"]);
     let z = key_of("file:z");
@@ -336,6 +337,7 @@ fn next_to_a_button() {
     let out = t.send(&format!(".measure {seq} x=500 y=40 width=40 height=24"));
     has_all(&out, &["left-[340px] top-[68px]", ".focus"]);
     let n = t.share.numbers["app-x:s"];
+    has_all(&out, &["label=Cancel"]);
     let out = t.send(&format!("!pointerdown 0 share:s{n}-over"));
     has_all(&out, &["!close 0 app-x:s"]);
     t.send("-share app-x:s");

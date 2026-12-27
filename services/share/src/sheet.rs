@@ -13,18 +13,22 @@ use crate::target::Target;
 pub const WIDTH: f64 = 360.0;
 
 /// It scrolls if there is more.
-const HIGHEST: f64 = 600.0;
+const HIGHEST: f64 = 640.0;
 
 /// Between it and the edges of the screen, and what it is next to
 const EDGE: f64 = 8.0;
 const GAP: f64 = 4.0;
 
 const HEAD: f64 = 72.0;
+const FOOT: f64 = 52.0;
 const CELLS: f64 = 88.0;
 const LINE: f64 = 32.0;
 const LABEL: f64 = 26.0;
 const FIELD: f64 = 40.0;
 const SPACE: f64 = 10.0;
+
+/// How many people are shown before they scroll
+const ROWS: usize = 6;
 
 /// In front of windows and panels, but not of menus
 const ORDER: &str = "899000";
@@ -94,6 +98,8 @@ pub struct Sheet {
     pub shows_all: bool,
     pub query: String,
     pub found: Vec<Person>,
+    /// The most people that there were while someone looked for them, up to `ROWS`
+    rows: usize,
     pub moving: Option<Moving>,
     /// How high it can be
     pub limit: f64,
@@ -181,6 +187,7 @@ impl Sheet {
             shows_all: false,
             query: String::new(),
             found: Vec::new(),
+            rows: 0,
             moving: None,
             limit: HIGHEST,
             since: now,
@@ -230,6 +237,16 @@ impl Sheet {
         lines
     }
 
+    /// Show another page.
+    pub fn go(&mut self, stage: Stage, found: Vec<Person>) {
+        self.stage = stage;
+        self.current = None;
+        self.moving = None;
+        self.query.clear();
+        self.rows = found.len().min(ROWS);
+        self.found = found;
+    }
+
     /// Show who was found for what someone writes. An address that nobody has yet can be used as it is.
     pub fn find(&mut self, mut found: Vec<Person>) {
         let query = self.query.trim();
@@ -240,6 +257,7 @@ impl Sheet {
             };
             found.insert(0, person);
         }
+        self.rows = self.rows.max(found.len().min(ROWS));
         self.found = found;
         self.current = self
             .lines()
@@ -274,16 +292,21 @@ impl Sheet {
             Stage::Edit => {
                 let actions = offer.every.iter().filter(|t| t.is_action()).count();
                 let apps = offer.every.len() - actions;
-                list(1) + 2.0 * LABEL + list(apps) + list(actions) + LINE
+                let group = |count: usize| match count {
+                    0 => 0.0,
+                    count => LABEL + list(count),
+                };
+                list(1) + group(apps) + group(actions) + LABEL
             }
-            // It doesn't jump while someone types.
-            Stage::People => FIELD + list(6),
+            // It only grows while someone types. Without anybody, there is space to say so.
+            Stage::People if self.rows == 0 => FIELD + LABEL,
+            Stage::People => FIELD + list(self.rows),
         };
-        HEAD + rest + 2.0
+        HEAD + rest + FOOT + 2.0
     }
 
     pub fn size(&self) -> (f64, f64) {
-        let most = self.limit.min(HIGHEST).max(HEAD + LINE);
+        let most = self.limit.min(HIGHEST).max(HEAD + LINE + FOOT);
         (WIDTH, self.content_height().min(most).round())
     }
 
@@ -379,6 +402,7 @@ impl Sheet {
             };
             let class = "w-full flex-1 min-h-0 flex-col gap-[10px] overflow-y-scroll";
             page.view(&self.id(name), class, |page| draw(self, page));
+            self.foot(page);
         });
     }
 
@@ -387,7 +411,25 @@ impl Sheet {
         page.put("button", &self.id(name), &props);
     }
 
-    /// What is shared, and how to get away
+    /// What is for all of it. On the left is what leads to another page, on the right what ends this one.
+    fn foot(&self, page: &mut Page) {
+        let class =
+            "w-full h-[52px] shrink-0 flex-row items-center gap-2 px-3 border-t border-line-faint";
+        page.view(&self.id("foot"), class, |page| {
+            match self.stage {
+                Stage::Choose => self.button("change", "Edit actions…", page),
+                Stage::Edit => {}
+                Stage::People => self.button("back", "Back", page),
+            }
+            page.view(&self.id("foot-space"), "flex-1", |_| ());
+            match self.stage {
+                Stage::Edit => self.button("back", "Done", page),
+                _ => self.button("close", "Cancel", page),
+            }
+        });
+    }
+
+    /// What is shared
     fn head(&self, page: &mut Page) {
         let class = "w-full h-[72px] shrink-0 flex-row items-center gap-3 px-4";
         page.view(&self.id("head"), class, |page| {
@@ -416,13 +458,6 @@ impl Sheet {
                     }
                 },
             );
-            match self.stage {
-                // Outside of a window, one can click next to it.
-                Stage::Choose if self.parent.is_some() => self.button("close", "Cancel", page),
-                Stage::Choose => {}
-                Stage::Edit => self.button("back", "Done", page),
-                Stage::People => self.button("back", "Back", page),
-            }
         });
     }
 
@@ -619,7 +654,7 @@ impl Sheet {
                 self.list(name, &all, page, end);
             }
         }
-        let class = "w-full shrink-0 px-5 pb-3";
+        let class = "w-full h-4 shrink-0 px-5";
         page.view(&self.id("hint-box"), class, |page| {
             let text = "For others, put files into ~/.config/byo-os/share.";
             page.text(&self.id("hint"), text, "text-xs text-fg-faint");
@@ -704,6 +739,40 @@ mod tests {
             place([980.0, 700.0, 20.0, 24.0], size, screen),
             (632.0, 296.0)
         );
+    }
+
+    #[test]
+    fn as_high_as_what_is_in_it() {
+        let people = |count: usize| {
+            let all = (0..count).map(|i| Person {
+                name: format!("P{i}"),
+                address: format!("p{i}@x.org"),
+            });
+            all.collect::<Vec<_>>()
+        };
+        let mut sheet = Sheet::new(1, "app:s", Instant::now());
+        let empty = sheet.size().1;
+        sheet.offer.actions = crate::target::actions();
+        let few = sheet.size().1;
+        assert!(few > empty && few < HIGHEST);
+        // The buttons stay where one sees them, however many targets there are.
+        sheet.offer.openers = vec![sheet.offer.actions[0].clone(); 40];
+        sheet.shows_all = true;
+        assert_eq!(sheet.size().1, HIGHEST);
+        sheet.limit = 300.0;
+        assert_eq!(sheet.size().1, 300.0);
+        sheet.limit = HIGHEST;
+        sheet.go(Stage::People, people(1));
+        let one = sheet.size().1;
+        assert!(one < few);
+        sheet.find(people(40));
+        let many = sheet.size().1;
+        assert_eq!(many - one, 5.0 * LINE);
+        // It doesn't jump with every letter.
+        sheet.find(Vec::new());
+        assert_eq!(sheet.size().1, many);
+        sheet.go(Stage::People, Vec::new());
+        assert!(sheet.size().1 < one);
     }
 
     #[test]

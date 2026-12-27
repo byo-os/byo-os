@@ -315,8 +315,7 @@ impl Share {
         let knows_people =
             !self.recent.people.is_empty() || !self.tree.objects_of_type("contacts").is_empty();
         // Actions stay where they are, however often someone uses them.
-        let mut offered = self.choices.offer(&actions, content, &Recent::default());
-        offered.push(target::edit());
+        let offered = self.choices.offer(&actions, content, &Recent::default());
         self.choices.sort(&mut targets);
         self.choices.sort(&mut actions);
         targets.extend(actions);
@@ -448,14 +447,11 @@ impl Share {
         let Some(sheet) = self.sheets.get_mut(&number) else {
             return;
         };
-        sheet.stage = stage;
-        sheet.current = None;
-        sheet.moving = None;
-        sheet.query.clear();
-        sheet.found = match stage {
+        let found = match stage {
             Stage::People => self.recent.people.clone(),
             _ => Vec::new(),
         };
+        sheet.go(stage, found);
         let part = if stage == Stage::People {
             "field"
         } else {
@@ -482,7 +478,6 @@ impl Share {
                 let is_on = self.choices.is_on(&target);
                 self.turn(&target, !is_on);
             }
-            Item::Target(target) if target.does == Does::Edit => self.go(number, Stage::Edit),
             Item::Target(target) => self.give(number, &target, None),
             Item::Person(person) => {
                 if let Some(target) = self.mail_target(&self.targets()) {
@@ -750,6 +745,7 @@ impl Share {
                 self.finish(number, "close");
             }
             ("panel", "pointerdown") => {}
+            ("change", "press") => self.go(number, Stage::Edit),
             ("back", "press") => self.go(number, Stage::Choose),
             ("body", "keydown") => match self.key(number, props) {
                 true => {}

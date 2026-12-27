@@ -47,8 +47,11 @@ From top to bottom:
 
 1. **People**: who got something last, and *Someone…*, which looks for them in the [contacts](../contacts/CONTACTS.md). They get it as mail.
 2. **Apps** of ours that take it, and targets from files, see below. The three that were used last come first.
-3. **Actions**: *Copy*, *Copy link*, *Save to files…*, *Print…* for pictures and PDFs, *Set as wallpaper* for a picture, and *Edit actions…*.
+3. **Actions**: *Copy*, *Copy link*, *Save to files…*, *Print…* for pictures and PDFs, and *Set as wallpaper* for a picture.
 4. **Open with**: all other apps that can open every one of the files, or the link.
+
+Below that is a row that doesn't scroll, with *Edit actions…* and *Cancel*. The sheet is as high as what is in it, and changes its
+height with that.
 
 Arrow keys, Home, End and the first letter of a name choose something, and Enter takes it. Escape goes back.
 
