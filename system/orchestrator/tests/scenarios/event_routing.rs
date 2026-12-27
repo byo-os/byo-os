@@ -625,6 +625,34 @@ async fn own_data_can_be_pasted() {
     byo_assert_eq!(out, .measure 0 error=unhandled);
 }
 
+/// A menu can hang on a button. Only the compositor knows where that is, not the app that made it.
+#[tokio::test]
+async fn where_a_control_is() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (controls, mut controls_rx) = mock_process(2, "controls");
+    let (app, mut app_rx) = mock_process(3, "app");
+    let (popups, mut popups_rx) = mock_process(4, "popups");
+    router.add_process(compositor);
+    router.add_process(controls);
+    router.add_process(app);
+    router.add_process(popups);
+    send_byo(&mut router, pid(1), "#observe view #handle view?measure").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    send_byo(&mut router, pid(3), "+button save").await;
+    let _ = recv_byo_raw(&mut controls_rx);
+    send_byo(&mut router, pid(2), ".expand 0 { +view root }").await;
+    let _ = recv_byo_raw(&mut compositor_rx);
+
+    send_byo(&mut router, pid(4), "?measure 5 app:save").await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    byo_assert_eq!(out, ?measure 0 controls:root);
+    assert_no_message(&mut app_rx);
+    send_byo(&mut router, pid(1), ".measure 0 x=1").await;
+    let out = recv_byo_raw(&mut popups_rx);
+    byo_assert_eq!(out, .measure 5 x=1);
+}
+
 /// An app doesn't see which part of a control an event was for, but the control.
 #[tokio::test]
 async fn targets_in_expansions() {

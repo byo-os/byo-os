@@ -2128,6 +2128,16 @@ impl Router {
             return Some((pid, None));
         }
 
+        // Where something is that a daemon has drawn, such as a button, its owner can't know.
+        let is_drawn = || self.state.get(qid).is_some_and(|o| o.expansion.is_some());
+        if request_kind == MEASURE
+            && is_drawn()
+            && let Some((pid, found)) = self.resolve_handler(qid, request_kind)
+            && pid != from
+        {
+            return Some((pid, Some(found)));
+        }
+
         // Tier 2: Owner of the target object. One can also paste what one has copied oneself.
         let is_data = is_data(obj_type);
         if owner_pid != from || is_data {
