@@ -397,9 +397,11 @@ impl View {
         let width = number(self.get("sidebar-width")).unwrap_or(200.0);
         let look = match is_vertical {
             true => format!(
-                "w-[{width}px] self-stretch shrink-0 flex-col gap-1 px-2 pb-2 pt-safe-or-2 border-r border-line"
+                "w-[{width}px] self-stretch shrink-0 flex-col gap-1 px-2 pb-2 pt-safe-or-2 \
+                 skin-document-tab-bar skin-document-tab-bar-side"
             ),
-            false => "w-full h-safe-top-or-9 shrink-0 flex-row items-center gap-1 px-safe-top-or-2"
+            false => "w-full h-safe-top-or-9 shrink-0 flex-row items-center gap-1 \
+                      px-safe-top-or-2 skin-document-tab-bar"
                 .to_owned(),
         };
         let look = [hidden(!self.has_bar(), &look)];
@@ -427,11 +429,12 @@ impl View {
             _ => ("overview", Sign::Grid),
         };
         let back = if self.hover.contains(part) {
-            "bg-hover"
+            "skin-document-tab-button-hover"
         } else {
             ""
         };
-        let look = format!("w-7 h-7 shrink-0 items-center justify-center rounded-lg {back}");
+        let look =
+            format!("w-7 h-7 shrink-0 items-center justify-center skin-document-tab-button {back}");
         let props = [
             hidden(!self.is(flag), &look),
             Prop::val("events", "pointerdown,pointerenter,pointerleave"),
@@ -454,13 +457,14 @@ impl View {
         (is_there, is_seen): (bool, bool),
     ) -> io::Result<()> {
         let back = if self.hover.contains(part) {
-            "bg-control-hover"
+            "skin-document-tab-sign-hover"
         } else {
             ""
         };
         let faint = if is_seen { "" } else { "opacity-0" };
-        let look =
-            format!("w-5 h-5 shrink-0 items-center justify-center rounded-md {back} {faint}");
+        let look = format!(
+            "w-5 h-5 shrink-0 items-center justify-center skin-document-tab-sign {back} {faint}"
+        );
         let props = [
             hidden(!is_there, &look),
             Prop::val("events", "pointerdown,pointerenter,pointerleave"),
@@ -521,8 +525,8 @@ impl View {
             _ => "flex-1 min-w-28 max-w-60 h-7 pl-2.5 pr-1",
         };
         let back = match (is_active, is_hovered) {
-            (true, _) => "bg-control",
-            (_, true) => "bg-hover",
+            (true, _) => "skin-document-tab-selected",
+            (_, true) => "skin-document-tab-hover",
             _ => "",
         };
         let more = match held {
@@ -531,7 +535,8 @@ impl View {
             Some(_) if !is_held => "transition-transform duration-150",
             _ => "",
         };
-        let look = format!("relative flex-row items-center gap-2 rounded-lg {size} {back} {more}");
+        let look =
+            format!("relative flex-row items-center gap-2 {size} skin-document-tab {back} {more}");
         let shift = held.map_or(0.0, |h| h.shift(at));
         let events = "pointerdown,pointermove,pointerup,lostpointercapture,pointerenter,\
                       pointerleave,dragover";
@@ -1422,8 +1427,8 @@ impl Tabs {
         frame(out, |em| {
             view.draw_bar(em)?;
             em.upsert_with("drag", &view.part("drag"), &drag, |em| {
-                let look = "max-w-60 h-7 flex-row items-center px-2.5 rounded-lg bg-control \
-                            border border-control-line shadow-lg";
+                let look = "max-w-60 h-7 flex-row items-center px-2.5 \
+                            skin-document-tab-dragged";
                 em.upsert_with("view", &view.part("dragged"), &[class(look)], |em| {
                     let look = "text-xs truncate text-fg";
                     text(em, &view.part("called"), tab.get("label"), look)

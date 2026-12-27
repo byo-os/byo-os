@@ -1,0 +1,1084 @@
+//! Themes: files that say what everything looks like. The compositor and the daemons get what is in them as
+//! objects. What makes no sense is left out, so nobody ends up with a desktop that they can't use. See
+//! `assets/themes/THEMES.md`.
+
+use std::collections::BTreeMap;
+use std::ops::Range;
+use std::path::PathBuf;
+
+use byo::Prop;
+use byo_kit::out::{flag, val};
+use toml_edit::{ImDocument, Item, TableLike, Value};
+
+/// Larger files aren't themes.
+const MOST: u64 = 256 * 1024;
+
+/// How many lines can be wrong before nothing of a file counts
+const MOST_MISTAKES: usize = 50;
+
+const SCHEMES: [&str; 2] = ["light", "dark"];
+
+/// What is about how things are made, and its values. These are in the `appearance` object.
+const STRUCTURE: [(&str, &[&str]); 6] = [
+    ("titlebars", &["auto", "always"]),
+    ("window-buttons", &["left", "right", "split"]),
+    ("window-title", &["center", "left"]),
+    ("window-signs", &["dots", "squares", "boxes"]),
+    ("scroll-bars", &["overlay", "always"]),
+    ("menu-look", &["glass", "plain"]),
+];
+
+const COLORS: [&str; 45] = [
+    "surface",
+    "raised",
+    "field",
+    "titlebar",
+    "titlebar-end",
+    "titlebar-inactive",
+    "titlebar-inactive-end",
+    "on-titlebar",
+    "on-titlebar-inactive",
+    "control",
+    "control-hover",
+    "control-pressed",
+    "hover",
+    "line",
+    "line-faint",
+    "line-strong",
+    "fg",
+    "fg-muted",
+    "fg-faint",
+    "selected",
+    "selected-inactive",
+    "highlight",
+    "backdrop",
+    "accent",
+    "accent-hover",
+    "accent-pressed",
+    "on-accent",
+    "danger",
+    "danger-hover",
+    "danger-pressed",
+    "on-danger",
+    "success",
+    "warning",
+    "control-line",
+    "control-hover-line",
+    "accent-line",
+    "accent-hover-line",
+    "danger-line",
+    "danger-hover-line",
+    "edge-light",
+    "edge-lighter",
+    "edge-dark",
+    "edge-darker",
+    "field-line",
+    "surface-line",
+];
+
+/// The least and the most that they can be, in pixels
+const SIZES: [(&str, f64, f64); 19] = [
+    ("control-radius", 0.0, 24.0),
+    ("check-radius", 0.0, 12.0),
+    ("item-radius", 0.0, 24.0),
+    ("menu-radius", 0.0, 24.0),
+    ("card-radius", 0.0, 24.0),
+    ("window-radius", 0.0, 24.0),
+    ("control-size", 18.0, 40.0),
+    ("control-sm-size", 16.0, 32.0),
+    ("control-lg-size", 22.0, 48.0),
+    ("control-xl-size", 28.0, 56.0),
+    ("check-size", 11.0, 28.0),
+    ("item-size", 18.0, 44.0),
+    ("track-size", 2.0, 20.0),
+    ("control-padding", 2.0, 24.0),
+    ("field-padding", 2.0, 16.0),
+    ("item-padding", 2.0, 24.0),
+    ("menu-padding", 0.0, 16.0),
+    ("group-padding", 2.0, 16.0),
+    ("font-size", 11.0, 18.0),
+];
+
+const WORDS: [(&str, &[&str]); 2] = [
+    ("corners", &["round", "square"]),
+    ("effects", &["full", "flat"]),
+];
+
+const FONTS: [&str; 2] = ["font", "monospace-font"];
+
+/// What has to be read, what it is on, and how much contrast there has to be, as WCAG counts it
+const READABLE: [(&str, &str, f64); 13] = [
+    ("fg", "surface", 4.5),
+    ("fg", "raised", 4.5),
+    ("fg", "field", 4.5),
+    ("fg", "control", 4.5),
+    ("fg", "control-hover", 3.0),
+    ("fg", "control-pressed", 3.0),
+    ("fg-muted", "surface", 3.0),
+    ("fg-muted", "raised", 3.0),
+    ("on-accent", "accent", 3.0),
+    ("on-danger", "danger", 3.0),
+    ("on-titlebar", "titlebar", 3.0),
+    ("on-titlebar", "titlebar-end", 3.0),
+    ("on-titlebar-inactive", "titlebar-inactive", 2.0),
+];
+
+/// The least contrast between the text that a skin has inside, and its background
+const INSIDE: f64 = 3.0;
+
+/// What the compositor has for these without a theme, in the light and in the dark. The others belong
+/// together: it finds one that fits if a theme only has one of them.
+const OURS: [(&str, [&str; 2]); 8] = [
+    ("surface", ["#fafafa", "#18181b"]),
+    ("raised", ["#ffffff", "#27272a"]),
+    ("field", ["#ffffff", "#18181b"]),
+    ("control", ["#e4e4e7", "#3f3f46"]),
+    ("control-hover", ["#d4d4d8", "#52525b"]),
+    ("control-pressed", ["#a1a1aa", "#27272a"]),
+    ("fg", ["#18181b", "#f4f4f5"]),
+    ("fg-muted", ["#71717a", "#a1a1aa"]),
+];
+
+/// Those of ours are easier to see if someone wants more contrast.
+const LESS_CONTRAST: [&str; 5] = ["fg-muted", "fg-faint", "line", "line-faint", "line-strong"];
+
+/// What the settings draw a small window with
+const PREVIEW: [&str; 14] = [
+    "backdrop",
+    "surface",
+    "titlebar",
+    "titlebar-end",
+    "control",
+    "field",
+    "fg",
+    "line",
+    "line-strong",
+    "accent",
+    "edge-light",
+    "edge-dark",
+    "window-radius",
+    "control-radius",
+];
+
+type Palette = BTreeMap<String, String>;
+
+/// A line of the file, and what is wrong with it
+type Mistake = (usize, String);
+
+#[derive(Debug, Default, Clone, PartialEq)]
+pub struct Theme {
+    pub name: String,
+    structure: Vec<Prop>,
+    /// For light and dark. There is at least one.
+    palettes: [Option<Palette>; 2],
+    skins: Vec<(String, String)>,
+    pub mistakes: Vec<Mistake>,
+}
+
+/// An object: its type, ID and props
+pub type Object = ((&'static str, String), Vec<Prop>);
+
+// -- Reading -------------------------------------------------------------------------------------
+
+struct Reader {
+    /// Where each line begins
+    lines: Vec<usize>,
+    mistakes: Vec<Mistake>,
+}
+
+impl Reader {
+    fn line(&self, at: usize) -> usize {
+        self.lines.partition_point(|start| *start <= at).max(1)
+    }
+
+    fn mistake(&mut self, span: Option<Range<usize>>, what: String) {
+        let line = span.map_or(1, |s| self.line(s.start));
+        self.mistakes.push((line, what));
+    }
+}
+
+/// The values of a table. A theme has texts, numbers and booleans.
+fn values(table: Option<&dyn TableLike>) -> Vec<(String, String, Option<Range<usize>>)> {
+    let all = table.into_iter().flat_map(|t| t.iter());
+    let all = all.filter_map(|(key, item)| {
+        let text = match item.as_value()? {
+            Value::String(text) => text.value().clone(),
+            Value::Integer(number) => number.value().to_string(),
+            Value::Float(number) => number.value().to_string(),
+            Value::Boolean(is_on) => is_on.value().to_string(),
+            Value::InlineTable(_) => return None,
+            _ => String::new(),
+        };
+        Some((key.to_owned(), text, item.span()))
+    });
+    all.collect()
+}
+
+/// Lines that can't be read are left out, one after the other, until the rest can be.
+fn parse(text: &str) -> (Option<ImDocument<String>>, Vec<Mistake>) {
+    let mut lines: Vec<&str> = text.split('\n').collect();
+    let mut mistakes = Vec::new();
+    while mistakes.len() < MOST_MISTAKES {
+        let text = lines.join("\n");
+        let error = match ImDocument::parse(text.clone()) {
+            Ok(document) => return (Some(document), mistakes),
+            Err(error) => error,
+        };
+        let at = error.span().map_or(0, |s| s.start.min(text.len()));
+        let line = text.as_bytes()[..at]
+            .iter()
+            .filter(|b| **b == b'\n')
+            .count();
+        let before = lines[..=line].iter();
+        let Some(line) = before.clone().rposition(|l| !l.trim().is_empty()) else {
+            break;
+        };
+        mistakes.push((line + 1, error.message().trim().replace('\n', ", ")));
+        lines[line] = "";
+    }
+    (None, mistakes)
+}
+
+fn color(text: &str) -> Option<[u8; 4]> {
+    let hex = text.strip_prefix('#')?;
+    if !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    let part = |i: usize| u8::from_str_radix(hex.get(i..i + 2)?, 16).ok();
+    match hex.len() {
+        3 => {
+            let twice = |i: usize| u8::from_str_radix(&hex[i..=i], 16).ok().map(|n| n * 17);
+            Some([twice(0)?, twice(1)?, twice(2)?, 255])
+        }
+        6 => Some([part(0)?, part(2)?, part(4)?, 255]),
+        8 => Some([part(0)?, part(2)?, part(4)?, part(6)?]),
+        _ => None,
+    }
+}
+
+/// How much one can tell two colors apart, from 1 to 21
+fn contrast(a: [u8; 4], b: [u8; 4]) -> f64 {
+    let luminance = |color: [u8; 4]| {
+        let linear = |part: u8| {
+            let part = f64::from(part) / 255.0;
+            match part <= 0.04045 {
+                true => part / 12.92,
+                false => ((part + 0.055) / 1.055).powf(2.4),
+            }
+        };
+        0.2126 * linear(color[0]) + 0.7152 * linear(color[1]) + 0.0722 * linear(color[2])
+    };
+    let (a, b) = (luminance(a), luminance(b));
+    (a.max(b) + 0.05) / (a.min(b) + 0.05)
+}
+
+/// What is wrong with a value of a palette
+fn check(key: &str, value: &str) -> Result<(), String> {
+    if COLORS.contains(&key) {
+        let color = color(value).ok_or("that isn't a color such as #c0c0c0")?;
+        let has_text = READABLE.iter().any(|(a, b, _)| *a == key || *b == key);
+        return match color[3] < 255 && has_text {
+            true => Err("one can't see through this color, as text is on it".into()),
+            false => Ok(()),
+        };
+    }
+    if let Some((_, least, most)) = SIZES.iter().find(|(name, ..)| *name == key) {
+        let is_fine = value
+            .parse()
+            .is_ok_and(|n: f64| (*least..=*most).contains(&n));
+        return match is_fine {
+            true => Ok(()),
+            false => Err(format!("it has to be a number from {least} to {most}")),
+        };
+    }
+    if FONTS.contains(&key) {
+        let is_fine = !value.is_empty() && value.len() <= 300 && !value.contains(char::is_control);
+        // Those are files of someone else.
+        return match is_fine && !value.contains('$') {
+            true => Ok(()),
+            false => Err("it has to be a list of fonts".into()),
+        };
+    }
+    is_one_of(&WORDS, key, value)
+}
+
+fn is_one_of(all: &[(&str, &[&str])], key: &str, value: &str) -> Result<(), String> {
+    match all.iter().find(|(name, _)| *name == key) {
+        Some((_, values)) if values.contains(&value) => Ok(()),
+        Some((_, values)) => Err(format!("it has to be one of {}", values.join(", "))),
+        None => Err("nothing is called that".into()),
+    }
+}
+
+fn read_palette(table: Option<&dyn TableLike>, reader: &mut Reader) -> Palette {
+    let mut palette = Palette::new();
+    for (key, value, span) in values(table) {
+        match check(&key, &value) {
+            Ok(()) => drop(palette.insert(key, value)),
+            Err(what) => reader.mistake(span, format!("{key}: {what}")),
+        }
+    }
+    palette
+}
+
+/// Take out what makes text hard to read. Returns what that was.
+fn make_readable(palette: &mut Palette, scheme: usize) -> Vec<String> {
+    let mut wrong = Vec::new();
+    let of = |palette: &Palette, name: &str| {
+        let ours = || Some(OURS.iter().find(|(n, _)| *n == name)?.1[scheme]);
+        color(palette.get(name).map(String::as_str).or_else(ours)?)
+    };
+    // Each time, at least one color less is there.
+    while let Some((text, back, least)) = READABLE.into_iter().find(|(text, back, least)| {
+        let is_from_theme = palette.contains_key(*text) || palette.contains_key(*back);
+        let colors = of(palette, text).zip(of(palette, back));
+        is_from_theme && colors.is_some_and(|(a, b)| contrast(a, b) < *least)
+    }) {
+        palette.remove(text);
+        palette.remove(back);
+        wrong.push(format!(
+            "{text} can't be read on {back}: the contrast has to be at least {least}"
+        ));
+    }
+    wrong
+}
+
+impl Theme {
+    pub fn read(text: &str) -> Self {
+        let (document, mistakes) = parse(text);
+        let Some(document) = document else {
+            return Self {
+                mistakes,
+                ..Self::default()
+            };
+        };
+        // Not of `text`, as lines that were left out are shorter here.
+        let starts = document.raw().match_indices('\n').map(|(at, _)| at + 1);
+        let mut reader = Reader {
+            lines: std::iter::once(0).chain(starts).collect(),
+            mistakes,
+        };
+        let table = |name: &str| document.get(name).and_then(Item::as_table_like);
+        let name = document.get("name").and_then(Item::as_str);
+        let name = name.unwrap_or_default().trim();
+        let mut theme = Self {
+            name: byo_kit::out::clean(name, 40).replace('\n', " "),
+            ..Self::default()
+        };
+        theme.read_structure(table("appearance"), &mut reader);
+        theme.read_palettes(table("palette"), &mut reader);
+        theme.read_skins(table("skins"), &mut reader);
+        reader.mistakes.sort();
+        theme.mistakes = reader.mistakes;
+        theme
+    }
+
+    fn read_structure(&mut self, table: Option<&dyn TableLike>, reader: &mut Reader) {
+        for (key, value, span) in values(table) {
+            match (key.as_str(), value.as_str()) {
+                ("scroll-arrows", "true") => self.structure.push(flag("scroll-arrows")),
+                ("scroll-arrows", "false") => {}
+                (name, value) => match is_one_of(&STRUCTURE, name, value) {
+                    Ok(()) => self.structure.push(val(name, value)),
+                    Err(what) => reader.mistake(span, format!("{key}: {what}")),
+                },
+            }
+        }
+    }
+
+    /// `[palette]` is for both schemes. If only one of them has a table of its own, there is only that one.
+    fn read_palettes(&mut self, table: Option<&dyn TableLike>, reader: &mut Reader) {
+        let own = |scheme: &str| table?.get(scheme)?.as_table_like();
+        let both = read_palette(table, reader);
+        let has_any = SCHEMES.iter().any(|s| own(s).is_some());
+        for (i, scheme) in SCHEMES.into_iter().enumerate() {
+            let own = own(scheme);
+            if has_any && own.is_none() {
+                continue;
+            }
+            let mut palette = both.clone();
+            palette.extend(read_palette(own, reader));
+            let span = own
+                .and(table)
+                .and_then(|t| t.get(scheme))
+                .or_else(|| table?.iter().next().map(|(_, item)| item))
+                .and_then(Item::span);
+            for what in make_readable(&mut palette, i) {
+                reader.mistake(span.clone(), format!("{scheme}: {what}"));
+            }
+            self.palettes[i] = Some(palette);
+        }
+    }
+
+    fn read_skins(&mut self, table: Option<&dyn TableLike>, reader: &mut Reader) {
+        for (key, value, span) in values(table) {
+            let is_name = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
+            if key.is_empty() || !key.chars().all(is_name) {
+                reader.mistake(span, format!("“{key}” can't be the name of a skin"));
+                continue;
+            }
+            let (fine, wrong): (Vec<&str>, Vec<&str>) =
+                value.split_whitespace().partition(|c| is_fine(&key, c));
+            if !wrong.is_empty() {
+                let wrong = wrong.join(" ");
+                reader.mistake(span.clone(), format!("{key}: a skin can't have {wrong}"));
+            }
+            if let Some((text, back)) = self.unreadable(&fine) {
+                // Without it, ours counts.
+                let what = "the contrast has to be at least";
+                reader.mistake(
+                    span,
+                    format!("{key}: {text} can't be read on {back}: {what} {INSIDE}"),
+                );
+                continue;
+            }
+            self.skins.push((key, fine.join(" ")));
+        }
+    }
+
+    /// The color of a class such as `bg-accent`, if it is a plain one that is known here
+    fn color_of(&self, name: &str, scheme: usize) -> Option<[u8; 4]> {
+        let inner = name.strip_prefix('[').and_then(|n| n.strip_suffix(']'));
+        let found = match (name, inner) {
+            (_, Some(inner)) => color(inner),
+            ("white", _) => color("#ffffff"),
+            ("black", _) => color("#000000"),
+            _ => {
+                let own = self.palettes[scheme].as_ref();
+                let own = own.and_then(|p| p.get(name)).map(String::as_str);
+                let ours = || Some(OURS.iter().find(|(n, _)| *n == name)?.1[scheme]);
+                color(own.or_else(ours)?)
+            }
+        };
+        found.filter(|c| c[3] == 255)
+    }
+
+    /// The text and the background of a skin that says both, if one can't tell them apart
+    fn unreadable<'a>(&self, classes: &[&'a str]) -> Option<(&'a str, &'a str)> {
+        (0..SCHEMES.len()).find_map(|scheme| {
+            let (mut text, mut back) = (None, None);
+            // Those that come last count.
+            for class in classes {
+                let class = match class.split_once(':') {
+                    None => *class,
+                    Some((variant, rest)) if variant == SCHEMES[scheme] => rest,
+                    Some(_) => continue,
+                };
+                if let Some(name) = class.strip_prefix("inside-fg-") {
+                    text = Some(match name {
+                        "normal" => "fg",
+                        name => name,
+                    });
+                } else if let Some(name) = class.strip_prefix("bg-") {
+                    back = Some(name);
+                }
+            }
+            let (text, back) = (text?, back?);
+            let of = |name| self.color_of(name, scheme);
+            let is_bad = self.has(scheme) && contrast(of(text)?, of(back)?) < INSIDE;
+            is_bad.then_some((text, back))
+        })
+    }
+
+    // -- What others get -------------------------------------------------------------------------
+
+    fn has(&self, scheme: usize) -> bool {
+        // A file without anything that counts changes nothing.
+        self.palettes[scheme].is_some() || self.palettes.iter().all(Option::is_none)
+    }
+
+    /// Which schemes there are, such as `light dark`
+    fn schemes(&self) -> String {
+        let all = SCHEMES.iter().enumerate().filter(|(i, _)| self.has(*i));
+        all.map(|(_, s)| *s).collect::<Vec<_>>().join(" ")
+    }
+
+    /// Change the props of `appearance`. What people have chosen themselves (`own`) counts more than how things
+    /// are made here. Text size, contrast and so on are only theirs.
+    pub fn apply(&self, props: &mut Vec<Prop>, own: &[String]) {
+        for prop in &self.structure {
+            if !own.iter().any(|key| key == prop.key()) {
+                props.push(prop.clone());
+            }
+        }
+        let is_dark = byo_kit::props::get(props, "color-scheme") != Some("light");
+        let mut scheme = usize::from(is_dark);
+        if !self.has(scheme) {
+            scheme = 1 - scheme;
+        }
+        let palette = self.palettes[scheme].as_ref();
+        let accent = palette.and_then(|p| p.get("accent")).map(String::as_str);
+        for (key, value) in [("color-scheme", Some(SCHEMES[scheme])), ("accent", accent)] {
+            let Some(value) = value else {
+                continue;
+            };
+            let new = val(key, value);
+            match props.iter_mut().find(|p| p.key() == key) {
+                Some(old) => *old = new,
+                None => props.push(new),
+            }
+        }
+    }
+
+    /// `skin` and `palette` objects
+    pub fn objects(&self, has_contrast: bool) -> Vec<Object> {
+        let skins = self.skins.iter().map(|(name, class)| {
+            let props = vec![val("name", &**name), val("class", &**class)];
+            (("skin", format!("skin-{name}")), props)
+        });
+        let palettes = SCHEMES.into_iter().zip(&self.palettes);
+        let palettes = palettes.filter_map(|(scheme, palette)| {
+            let mut props = vec![val("color-scheme", scheme)];
+            let all = palette.as_ref()?.iter();
+            let all = all.filter(|(k, _)| !has_contrast || !LESS_CONTRAST.contains(&k.as_str()));
+            props.extend(all.map(|(key, value)| val(key, &**value)));
+            Some((("palette", format!("palette-{scheme}")), props))
+        });
+        skins.chain(palettes).collect()
+    }
+
+    /// For those who let people choose one
+    pub fn listed(&self, id: &str) -> Object {
+        let name = if self.name.is_empty() { id } else { &self.name };
+        let mut props = vec![
+            val("theme", id),
+            val("name", name),
+            val("schemes", self.schemes()),
+        ];
+        if let Some(palette) = self.palettes.iter().flatten().next() {
+            let shown = PREVIEW.iter().filter_map(|k| Some((*k, palette.get(*k)?)));
+            props.extend(shown.map(|(key, value)| val(key, &**value)));
+        }
+        let buttons = self.structure.iter().find(|p| p.key() == "window-buttons");
+        props.extend(buttons.cloned());
+        if !self.mistakes.is_empty() {
+            let line = |(line, what): &Mistake| format!("Line {line}: {what}");
+            let all: Vec<_> = self.mistakes.iter().map(line).collect();
+            props.push(val("mistakes", all.join("\n")));
+        }
+        (("desktop-theme", format!("theme-{id}")), props)
+    }
+}
+
+// -- What skins can have -------------------------------------------------------------------------
+
+/// What a class can depend on
+const VARIANTS: [&str; 6] = [
+    "light",
+    "dark",
+    "multicolor",
+    "contrast-more",
+    "motion-reduce",
+    "motion-safe",
+];
+
+/// Only looks: whatever comes after them, nothing is hidden or somewhere else.
+const LOOKS: [&str; 23] = [
+    "bg-",
+    "rounded-",
+    "edge-",
+    "shadow-",
+    "inset-shadow-",
+    "from-",
+    "via-",
+    "to-",
+    "font-",
+    "bubble-",
+    "relief-",
+    "mirror-",
+    "film-",
+    "bevel-",
+    "refraction-",
+    "ripple-",
+    "emerge-",
+    "backdrop-blur",
+    "backdrop-saturate-",
+    "transition-",
+    "duration-",
+    "ease-",
+    "outline-",
+];
+
+const WORDS_ALONE: [&str; 15] = [
+    "rounded",
+    "shadow",
+    "border",
+    "ring",
+    "bubble",
+    "ripple",
+    "transition",
+    "underline",
+    "no-underline",
+    "italic",
+    "not-italic",
+    "text-shadow",
+    "text-left",
+    "text-center",
+    "-translate-y-px",
+];
+
+/// Those that have only a little in them that someone could miss, so they can be small
+const SMALL: [&str; 17] = [
+    "scroll-",
+    "slider-",
+    "progress-",
+    "switch",
+    "checkbox",
+    "radio",
+    "window-button",
+    "separator",
+    "menu-separator",
+    "select-sign",
+    "stepper",
+    "segmented-line",
+    "caret",
+    "toolbar-separator",
+    "handle",
+    "resize",
+    "dot",
+];
+
+/// Heights that have a name
+const HEIGHTS: [&str; 7] = [
+    "control",
+    "control-sm",
+    "control-lg",
+    "control-xl",
+    "item",
+    "check",
+    "track",
+];
+
+/// Something in these could be cut off if they had a size.
+const AROUND: [&str; 13] = [
+    "window",
+    "sheet",
+    "alert",
+    "card",
+    "group",
+    "list",
+    "menu",
+    "tooltip",
+    "launcher",
+    "dock",
+    "permission",
+    "lock",
+    "tab-view",
+];
+
+/// These are around something, and on top of it. A background would hide that, and so would a shadow, which
+/// is drawn below all of the frame.
+const HOLLOW: [&str; 2] = ["window-frame", "overview-ring"];
+
+/// What is only at the edge of something
+const AT_THE_EDGE: [&str; 9] = [
+    "border",
+    "edge-",
+    "ring",
+    "rounded",
+    "opacity-",
+    "transition",
+    "duration-",
+    "ease-",
+    "outline-",
+];
+
+/// The pixels of `4`, `px` or `[4px]`
+fn pixels(value: &str) -> Option<f64> {
+    if value == "px" {
+        return Some(1.0);
+    }
+    let inner = value.strip_prefix('[').and_then(|v| v.strip_suffix(']'));
+    let pixels = match inner {
+        Some(inner) => inner.strip_suffix("px").unwrap_or(inner).parse().ok()?,
+        None => value.parse::<f64>().ok()? * 4.0,
+    };
+    Some(pixels).filter(|p: &f64| p.is_finite())
+}
+
+/// Whether text with this color can be seen, wherever that is
+fn is_text_color(value: &str) -> bool {
+    let (name, alpha) = value.split_once('/').unwrap_or((value, "100"));
+    if !alpha
+        .parse()
+        .is_ok_and(|a: f64| (40.0..=100.0).contains(&a))
+    {
+        return false;
+    }
+    match name.strip_prefix('[').and_then(|n| n.strip_suffix(']')) {
+        Some(inner) => color(inner).is_some_and(|c| c[3] >= 102),
+        None => name.starts_with(|c: char| c.is_ascii_alphabetic()) && name != "transparent",
+    }
+}
+
+/// Whether a skin can have a class. Themes are only about how something looks: they can't hide it, put it somewhere
+/// else, or make it so small that nobody sees it. What permission prompts ask has to stay what they ask.
+fn is_fine(skin: &str, class: &str) -> bool {
+    let mut class = class;
+    // Values in brackets have no colon.
+    while let Some((variant, rest)) = class.split_once(':') {
+        if !VARIANTS.contains(&variant) {
+            return false;
+        }
+        class = rest;
+    }
+    if class.contains("url(") || class.contains('$') {
+        return false;
+    }
+    let is_hollow = HOLLOW.iter().any(|h| skin.starts_with(h));
+    if is_hollow && !AT_THE_EDGE.iter().any(|e| class.starts_with(e)) {
+        return false;
+    }
+    if let Some(value) = class.strip_prefix("inside-fg-") {
+        return matches!(value, "normal" | "inherit") || is_text_color(value);
+    }
+    if WORDS_ALONE.contains(&class) || LOOKS.iter().any(|l| class.starts_with(l)) {
+        return true;
+    }
+    if let Some(value) = class.strip_prefix("text-") {
+        let is_size = matches!(value, "xs" | "sm" | "base" | "lg" | "xl");
+        return is_size || is_text_color(value);
+    }
+    if let Some(value) = class.strip_prefix("opacity-") {
+        return value
+            .parse()
+            .is_ok_and(|o: f64| (40.0..=100.0).contains(&o));
+    }
+    if let Some(value) = class.strip_prefix("translate-x-") {
+        return matches!(value, "px" | "[1px]" | "0");
+    }
+    if let Some(value) = class.strip_prefix("translate-y-") {
+        return matches!(value, "px" | "[1px]" | "0");
+    }
+    let is_small = SMALL.iter().any(|s| skin.starts_with(s));
+    // Signs are made of lines that are turned, and the knob of a slider is around its line.
+    if is_small && matches!(class, "rotate-45" | "-rotate-45" | "rotate-0") {
+        return true;
+    }
+    if is_small && let Some(rest) = class.strip_prefix("-m") {
+        let value = rest.split_once('-').map(|(_, value)| value);
+        return value
+            .and_then(pixels)
+            .is_some_and(|p| (0.0..=16.0).contains(&p));
+    }
+    if let Some(value) = class
+        .strip_prefix("border-")
+        .or_else(|| class.strip_prefix("ring-"))
+    {
+        let width = match value.split_once('-') {
+            Some(("t" | "r" | "b" | "l" | "x" | "y", width)) => width,
+            _ => value,
+        };
+        // Other values are colors, or `t` alone.
+        let width = match width.strip_prefix("[#") {
+            Some(_) => None,
+            // These are in pixels, not in steps of 4.
+            None => pixels(width).map(|p| if width.starts_with('[') { p } else { p / 4.0 }),
+        };
+        return width.is_none_or(|w| (0.0..=4.0).contains(&w));
+    }
+    is_fine_size(skin, class)
+}
+
+/// Paddings, margins, heights and so on
+fn is_fine_size(skin: &str, class: &str) -> bool {
+    let (root, value) = match class.strip_prefix("min-").or(class.strip_prefix("gap-")) {
+        Some(rest) if class.starts_with("gap-") => {
+            let value = rest.strip_prefix("x-").or(rest.strip_prefix("y-"));
+            ("gap", value.unwrap_or(rest))
+        }
+        Some(rest) => rest.split_once('-').unwrap_or_default(),
+        None => class.split_once('-').unwrap_or_default(),
+    };
+    let is_small = SMALL.iter().any(|s| skin.starts_with(s));
+    let is_around = AROUND.iter().any(|s| skin.starts_with(s)) && !is_small;
+    match root {
+        "p" | "px" | "py" | "pt" | "pr" | "pb" | "pl" | "gap" | "m" | "mx" | "my" | "mt" | "mr"
+        | "mb" | "ml" => match pixels(value) {
+            Some(pixels) => (0.0..=16.0).contains(&pixels),
+            None => matches!(value, "control" | "field" | "item" | "menu" | "group"),
+        },
+        "h" | "w" | "size" if is_around => false,
+        "h" | "w" | "size" => match pixels(value) {
+            Some(pixels) if is_small => (1.0..=48.0).contains(&pixels),
+            Some(pixels) => root == "h" && (16.0..=48.0).contains(&pixels),
+            None if value == "full" => is_small,
+            None => (is_small || root == "h") && HEIGHTS.contains(&value),
+        },
+        _ => false,
+    }
+}
+
+// -- Files ---------------------------------------------------------------------------------------
+
+/// All themes that there are, by their IDs: the names of their files
+#[derive(Default)]
+pub struct Themes {
+    /// Those of the person are in the first one.
+    folders: Vec<PathBuf>,
+    all: BTreeMap<String, (String, Theme)>,
+}
+
+impl Themes {
+    pub fn new(folders: Vec<PathBuf>) -> Self {
+        let mut themes = Self {
+            folders,
+            all: BTreeMap::new(),
+        };
+        themes.read();
+        themes
+    }
+
+    pub fn usual_folders() -> Vec<PathBuf> {
+        let program = std::env::current_exe().and_then(|p| p.canonicalize());
+        let program = program.unwrap_or_default();
+        // Next to the folder of our programs, such as `/usr/share` for `/usr/bin`, or where this was built
+        let own = program.ancestors().nth(2);
+        let own = own.map(|f| f.join("share/byo-os/themes"));
+        let built = program.ancestors().map(|f| f.join("assets/themes"));
+        let data = byo_kit::types::data_folders().into_iter().rev();
+        let mut all: Vec<PathBuf> = data.map(|f| f.join("byo-os/themes")).collect();
+        for folder in own.into_iter().chain(built) {
+            if folder.is_dir() && !all.contains(&folder) {
+                all.push(folder);
+            }
+        }
+        all
+    }
+
+    pub fn folders(&self) -> &[PathBuf] {
+        &self.folders
+    }
+
+    /// Look again which there are, and what is in them.
+    pub fn read(&mut self) {
+        let mut old = std::mem::take(&mut self.all);
+        for folder in &self.folders {
+            for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+                let path = entry.path();
+                let is_theme = path.extension().is_some_and(|e| e == "toml");
+                let id = path.file_stem().and_then(|n| n.to_str());
+                let is_id = |id: &&str| {
+                    let is_good = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_';
+                    !id.is_empty() && id.len() <= 64 && id.chars().all(is_good)
+                };
+                let Some(id) = id.filter(is_id).filter(|_| is_theme) else {
+                    continue;
+                };
+                let is_file =
+                    std::fs::metadata(&path).is_ok_and(|m| m.is_file() && m.len() <= MOST);
+                if !is_file || self.all.contains_key(id) {
+                    continue;
+                }
+                let text = match std::fs::read_to_string(&path) {
+                    Ok(text) => text,
+                    Err(e) => {
+                        tracing::warn!("{}: {e}", path.display());
+                        continue;
+                    }
+                };
+                let known = old.remove(id).filter(|(old, _)| *old == text);
+                let (text, theme) = known.unwrap_or_else(|| {
+                    let theme = Theme::read(&text);
+                    for (line, what) in &theme.mistakes {
+                        tracing::warn!("{}:{line}: {what}", path.display());
+                    }
+                    (text, theme)
+                });
+                self.all.insert(id.to_owned(), (text, theme));
+            }
+        }
+    }
+
+    pub fn get(&self, id: &str) -> Option<&Theme> {
+        self.all.get(id).map(|(_, theme)| theme)
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = (&str, &Theme)> {
+        self.all.iter().map(|(id, (_, theme))| (id.as_str(), theme))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const OURS: [(&str, &str); 2] = [
+        (
+            "ninety-eight",
+            include_str!("../../../assets/themes/ninety-eight.toml"),
+        ),
+        (
+            "platinum",
+            include_str!("../../../assets/themes/platinum.toml"),
+        ),
+    ];
+
+    #[test]
+    fn those_that_we_make() {
+        // The table says which skins there are.
+        let doc = include_str!("../../../assets/themes/THEMES.md");
+        let table = doc.split("## Names of skins").nth(1).unwrap();
+        let known: Vec<&str> = table.split('`').skip(1).step_by(2).collect();
+        for (id, text) in OURS {
+            let theme = Theme::read(text);
+            assert!(theme.mistakes.is_empty(), "{id}: {:?}", theme.mistakes);
+            assert!(
+                !theme.name.is_empty() && theme.palettes[0].is_some(),
+                "{id}"
+            );
+            for (skin, _) in &theme.skins {
+                assert!(known.contains(&skin.as_str()), "{id}: {skin}");
+            }
+            for name in [
+                "button",
+                "field",
+                "window",
+                "menu-item-active",
+                "scroll-thumb",
+            ] {
+                assert!(
+                    theme.skins.iter().any(|(skin, _)| skin == name),
+                    "{id}: {name}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn mistakes_have_a_line() {
+        let theme = Theme::read(
+            "name = \"X\"\n[appearance]\ntitlebars = \"often\"\nwindow-title = \"left\"\n\
+             [palette.light]\nsurface = #fff\nline = \"red\"\ncontrol-size = 400\ncontrol-radius = 3\n\
+             [skins]\nbutton = \"bg-control hidden\"\nmenu = \"edge-raised\"\n",
+        );
+        let lines: Vec<usize> = theme.mistakes.iter().map(|(line, _)| *line).collect();
+        assert_eq!(lines, [3, 6, 7, 8, 11], "{:?}", theme.mistakes);
+        assert_eq!(theme.name, "X");
+        assert_eq!(theme.structure, [val("window-title", "left")]);
+        let palette = theme.palettes[0].as_ref().unwrap();
+        assert_eq!(palette.len(), 1);
+        assert_eq!(palette["control-radius"], "3");
+        assert_eq!(theme.skins[0].1, "bg-control");
+        assert_eq!(theme.skins[1].1, "edge-raised");
+        assert!(theme.palettes[1].is_none());
+        // Nothing of this makes any sense.
+        Theme::read(&"= \n".repeat(200));
+        Theme::read("a = \"\"\"");
+    }
+
+    #[test]
+    fn text_can_be_read() {
+        let theme = Theme::read(
+            "[palette.light]\nfg = \"#c0c0c0\"\nsurface = \"#ffffff\"\nhover = \"#eeeeee\"\n\
+             [palette.dark]\nsurface = \"#ffffff\"\non-accent = \"#fff\"\naccent = \"#ffff00\"\n",
+        );
+        let light = theme.palettes[0].as_ref().unwrap();
+        assert_eq!(light.keys().collect::<Vec<_>>(), ["hover"]);
+        assert!(theme.palettes[1].as_ref().unwrap().is_empty());
+        assert_eq!(theme.mistakes.len(), 3, "{:?}", theme.mistakes);
+        let black = contrast([0, 0, 0, 255], [255; 4]);
+        assert!((black - 21.0).abs() < 0.01);
+    }
+
+    #[test]
+    fn skins_are_only_looks() {
+        for (skin, class) in [
+            ("button", "bg-control"),
+            ("button", "dark:bg-[#123456]"),
+            (
+                "button",
+                "bg-[repeating-linear-gradient(45deg,#fff_0px,#ccc_2px)]",
+            ),
+            ("button", "h-control"),
+            ("button", "ring-1"),
+            ("button", "border-0"),
+            ("button", "border-b-[2px]"),
+            ("button", "border-[#262626]"),
+            ("button-label", "text-fg-muted"),
+            ("button-label-pressed", "translate-x-px"),
+            ("menu", "p-[3px]"),
+            ("scroll-track", "w-4"),
+            ("separator", "h-[2px]"),
+            ("menu-separator", "h-[2px]"),
+            ("checkbox-sign", "rotate-45"),
+            ("slider-knob", "-mt-[8px]"),
+            ("window-frame", "border-4"),
+            ("window-frame-active", "edge-[black,edge-light_edge-dark]"),
+            ("list-selected", "inside-fg-white"),
+            ("button", "inside-fg-normal"),
+            ("button-ghost", "inside-fg-inherit"),
+            ("button-focus", "edge-dotted"),
+            ("scroll-track", "bg-checks"),
+        ] {
+            assert!(is_fine(skin, class), "{skin}: {class}");
+        }
+        for (skin, class) in [
+            ("button", "hidden"),
+            ("button", "opacity-0"),
+            ("button", "w-px"),
+            ("button", "h-0"),
+            ("button", "absolute"),
+            ("button", "-mt-40"),
+            ("button", "p-40"),
+            ("button", "border-[90px]"),
+            ("button", "md:bg-control"),
+            ("button", "skin-field"),
+            ("button", "pointer-events-none"),
+            ("button-label", "text-transparent"),
+            ("button-label", "text-fg/5"),
+            ("button-label", "text-[1px]"),
+            ("button-label", "text-[#00000000]"),
+            ("alert", "h-5"),
+            ("window-frame", "bg-surface"),
+            ("window-frame-active", "light:bg-[#c0c0c0]"),
+            ("window-frame", "shadow-[1px_1px_0px_black]"),
+            ("window-frame", "backdrop-blur-lg"),
+            ("list-selected", "inside-fg-transparent"),
+            ("list-selected", "inside-fg-white/10"),
+            ("menu", "bg-[url(https://example.com)]"),
+        ] {
+            assert!(!is_fine(skin, class), "{skin}: {class}");
+        }
+    }
+
+    #[test]
+    fn text_inside_can_be_read() {
+        let theme = Theme::read(
+            "[palette.light]\naccent = \"#000080\"\n[skins]\n\
+             a = \"bg-accent inside-fg-white\"\nb = \"bg-accent inside-fg-black\"\n\
+             c = \"bg-accent inside-fg-normal\"\nd = \"bg-accent/20 inside-fg-black\"\n\
+             e = \"dark:bg-black light:bg-white inside-fg-normal\"\n\
+             f = \"bg-white bg-black inside-fg-black\"\n",
+        );
+        let skins: Vec<&str> = theme.skins.iter().map(|(name, _)| name.as_str()).collect();
+        assert_eq!(skins, ["a", "d", "e"], "{:?}", theme.mistakes);
+        let lines: Vec<usize> = theme.mistakes.iter().map(|(line, _)| *line).collect();
+        assert_eq!(lines, [5, 6, 9]);
+    }
+
+    #[test]
+    fn what_others_get() {
+        let theme = Theme::read(
+            "[appearance]\nwindow-buttons = \"right\"\nscroll-arrows = true\ntitlebars = \"always\"\n\
+             [palette.light]\naccent = \"#000080\"\nline = \"#808080\"\n",
+        );
+        assert!(theme.mistakes.is_empty(), "{:?}", theme.mistakes);
+        let mut props = vec![val("accent", "multicolor"), val("color-scheme", "dark")];
+        theme.apply(&mut props, &["titlebars".into()]);
+        let expected = [
+            val("accent", "#000080"),
+            val("color-scheme", "light"),
+            val("window-buttons", "right"),
+            flag("scroll-arrows"),
+        ];
+        assert_eq!(props, expected);
+        let objects = theme.objects(false);
+        assert_eq!(objects.len(), 1);
+        assert_eq!(objects[0].0, ("palette", "palette-light".to_owned()));
+        assert!(objects[0].1.contains(&val("line", "#808080")));
+        assert!(!theme.objects(true)[0].1.contains(&val("line", "#808080")));
+        let (_, listed) = theme.listed("x");
+        assert!(listed.contains(&val("schemes", "light")) && listed.contains(&val("name", "x")));
+    }
+}

@@ -46,8 +46,16 @@ use crate::tabs::Tabs;
 enum ScrollbarTarget {
     Thumb,
     Track,
+    /// The button at an end, and whether it is the one towards the end
+    Arrow(bool),
     Other,
 }
+
+/// How far a button at the end of a scrollbar scrolls, in pixels
+const ARROW_STEP: f64 = 40.0;
+/// How long until such a button does it again while it is held, in milliseconds
+const FIRST_AGAIN: u32 = 400;
+const AGAIN: u32 = 60;
 
 /// Stdin handler that dispatches BYO commands to the daemon.
 struct StdinHandler {
@@ -58,6 +66,10 @@ struct StdinHandler {
     alerts: Alerts,
     bars: Bars,
     tabs: Tabs,
+    /// Whether scroll bars are always there, next to what they scroll
+    has_fixed_bars: bool,
+    /// Whether they then have buttons at their ends
+    has_arrows: bool,
     stdout: Box<dyn Write>,
 }
 
@@ -106,6 +118,8 @@ impl StdinHandler {
             alerts: Alerts::default(),
             bars: Bars::default(),
             tabs: Tabs::default(),
+            has_fixed_bars: false,
+            has_arrows: false,
             stdout: Box::new(stdout),
         }
     }
@@ -176,6 +190,13 @@ impl StdinHandler {
                     &target,
                     &props,
                 )?;
+            }
+            Command::Upsert { kind, props, .. } if &*kind == "appearance" => {
+                (self.has_fixed_bars, self.has_arrows) = (false, false);
+                self.on_appearance(&props)?;
+            }
+            Command::Patch { kind, props, .. } if &*kind == "appearance" => {
+                self.on_appearance(&props)?;
             }
             Command::Destroy { id, .. } => {
                 if !self.tabs.destroy(&mut self.stdout, &mut self.daemon, &id)?
@@ -260,6 +281,9 @@ impl StdinHandler {
         {
             toolbar::put_into(&mut prop_map, group);
             self.bars.join_group(&source_qid, &group.source_qid);
+        }
+        if control_kind == ControlKind::ScrollView {
+            mark_bars(&mut prop_map, self.has_fixed_bars, self.has_arrows);
         }
         let name = match control_kind {
             ControlKind::Button => "button",
@@ -495,6 +519,8 @@ impl StdinHandler {
         match expansion_id.strip_prefix(id_prefix) {
             Some("-thumb") => ScrollbarTarget::Thumb,
             Some("-track") => ScrollbarTarget::Track,
+            Some("-less") => ScrollbarTarget::Arrow(false),
+            Some("-more") => ScrollbarTarget::Arrow(true),
             _ => ScrollbarTarget::Other,
         }
     }
@@ -526,7 +552,7 @@ impl StdinHandler {
                 match Self::scrollbar_target_kind(&state.id_prefix, expansion_id) {
                     ScrollbarTarget::Thumb => *thumb_hover = true,
                     ScrollbarTarget::Track => *track_hover = true,
-                    ScrollbarTarget::Other => {}
+                    ScrollbarTarget::Arrow(_) | ScrollbarTarget::Other => {}
                 }
                 // Fade-in on hover and cancel any pending fade-out timer
                 if resolve_scrollbar_style(&state.props) == "modern" {
@@ -595,7 +621,7 @@ impl StdinHandler {
                         // exits the thumb bounds but drag should continue.
                     }
                     ScrollbarTarget::Track => *track_hover = false,
-                    ScrollbarTarget::Other => {}
+                    ScrollbarTarget::Arrow(_) | ScrollbarTarget::Other => {}
                 }
                 // Arm fade-out timer on leave (fade_visible stays true until timer fires)
                 if resolve_scrollbar_style(&state.props) == "modern" {
@@ -750,6 +776,14 @@ impl StdinHandler {
                         emit_scroll_to(em, parent.as_deref(), is_vertical, new_scroll)
                     });
                 }
+                ScrollbarTarget::Arrow(is_more) => {
+                    if let KindState::Scrollbar { arrow, .. } = &mut state.kind_state {
+                        *arrow = Some(is_more);
+                    }
+                    let ack = [Prop::val("handled", "true"), Prop::val("capture", "true")];
+                    Emitter::new(&mut self.stdout).frame(|em| em.ack(ack_kind, ack_seq, &ack))?;
+                    return self.scroll_by_arrow(source_qid, FIRST_AGAIN);
+                }
                 ScrollbarTarget::Other => {}
             }
             return ack_only(&mut self.stdout, ack_kind, ack_seq);
@@ -792,11 +826,20 @@ impl StdinHandler {
         }
 
         // Scrollbar thumb release
-        if let KindState::Scrollbar { thumb_pressed, .. } = &mut state.kind_state {
+        if let KindState::Scrollbar {
+            thumb_pressed,
+            arrow,
+            ..
+        } = &mut state.kind_state
+        {
             *thumb_pressed = false;
+            let was_held = arrow.take().is_some();
             let mut em = Emitter::new(&mut self.stdout);
             return em.frame(|em| {
                 byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
+                if was_held {
+                    em.destroy("timer", &format!("{}-again", state.id_prefix))?;
+                }
                 emit_visual_patch(em, state)
             });
         }
@@ -1006,6 +1049,66 @@ impl StdinHandler {
             emit_visual_patch(em, state)?;
             emit_scroll_to(em, parent.as_deref(), is_vertical, new_scroll)
         })
+    }
+
+    /// Scroll a bit, as a button at the end of a scrollbar is held, and again after `delay`.
+    fn scroll_by_arrow(&mut self, source_qid: &str, delay: u32) -> io::Result<()> {
+        let Some(state) = self.daemon.get(source_qid) else {
+            return Ok(());
+        };
+        let KindState::Scrollbar {
+            content_size,
+            viewport_size,
+            arrow: Some(is_more),
+            ..
+        } = &state.kind_state
+        else {
+            return Ok(());
+        };
+        let step = if *is_more { ARROW_STEP } else { -ARROW_STEP };
+        let most = (content_size - viewport_size).max(0.0);
+        let now = get_f64(&state.props, "scroll-position", 0.0);
+        let position = (now + step).clamp(0.0, most);
+        let is_vertical = state.is_vertical();
+        let timer = format!("{}-again", state.id_prefix);
+        let parent = self.scroll_to(source_qid, position);
+        let Some(state) = self.daemon.get(source_qid) else {
+            return Ok(());
+        };
+        Emitter::new(&mut self.stdout).frame(|em| {
+            emit_visual_patch(em, state)?;
+            emit_scroll_to(em, parent.as_deref(), is_vertical, position)?;
+            em.upsert("timer", &timer, &[Prop::val("delay", delay.to_string())])
+        })
+    }
+
+    /// The theme can want scroll bars that are always there, and buttons at their ends.
+    fn on_appearance(&mut self, props: &[Prop]) -> io::Result<()> {
+        for prop in props {
+            let is_set = !matches!(prop, Prop::Remove { .. });
+            match prop.key() {
+                "scroll-bars" => {
+                    self.has_fixed_bars =
+                        matches!(prop, Prop::Value { value, .. } if &**value == "always");
+                }
+                "scroll-arrows" => {
+                    self.has_arrows =
+                        is_set && !matches!(prop, Prop::Value { value, .. } if &**value == "false");
+                }
+                _ => {}
+            }
+        }
+        let (always, arrows) = (self.has_fixed_bars, self.has_arrows);
+        let views = self.daemon.controls.values_mut();
+        let views = views.filter(|s| s.kind() == ControlKind::ScrollView);
+        let changed: Vec<&ControlState> = views
+            .filter_map(|state| mark_bars(&mut state.props, always, arrows).then_some(&*state))
+            .collect();
+        if changed.is_empty() {
+            return Ok(());
+        }
+        Emitter::new(&mut self.stdout)
+            .frame(|em| changed.iter().try_for_each(|s| emit_visual_patch(em, s)))
     }
 
     /// Note that the user wants a scrollbar somewhere. Returns the prefix of the
@@ -1262,6 +1365,12 @@ impl StdinHandler {
     }
 
     fn on_fire(&mut self, seq: u64, id: &str) -> io::Result<()> {
+        if let Some(prefix) = id.strip_suffix("-again") {
+            let bar = self.daemon.resolve(&format!("{prefix}-track"));
+            let bar = bar.map(str::to_owned);
+            ack_only(&mut self.stdout, "fire", seq)?;
+            return bar.map_or(Ok(()), |bar| self.scroll_by_arrow(&bar, AGAIN));
+        }
         // Timer IDs follow the convention: {scrollbar_prefix}-fade
         let scrollbar_prefix = match id.strip_suffix("-fade") {
             Some(s) => s,
@@ -1516,6 +1625,20 @@ fn emit_visual_patch<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     }
 }
 
+/// Note in the props of a scroll-view what the theme says about scroll bars. Returns whether that
+/// is new.
+fn mark_bars(props: &mut HashMap<String, String>, always: bool, arrows: bool) -> bool {
+    let mut is_new = false;
+    for (name, is_on) in [(expand::ALWAYS, always), (expand::ARROWS, arrows)] {
+        is_new |= props.contains_key(name) != is_on;
+        match is_on {
+            true => props.insert(name.to_owned(), String::new()),
+            false => props.remove(name),
+        };
+    }
+    is_new
+}
+
 /// Have the compositor scroll a scroll-view. Its `!scroll` event tells us, and
 /// then the app, where it ended up.
 fn emit_scroll_to<W: io::Write>(
@@ -1670,6 +1793,7 @@ fn main() {
                 #claim switch, radio-group, segmented, tabs, stepper, progress-bar, share-bar
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
                 #claim tab-view, tab, alert
+                #observe appearance
                 #handle tab-view?step, tab-view?overview
                 #handle toolbar?customize
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
@@ -1840,6 +1964,40 @@ mod tests {
     }
 
     #[test]
+    fn themes_can_want_other_scroll_bars() {
+        let mut t = Test::new();
+        t.scroll_view("");
+        let out = t.send("+appearance settings:look color-scheme=dark");
+        assert_eq!(out, "", "nothing has changed");
+        let out = t.send("@appearance settings:look scroll-bars=always scroll-arrows");
+        has(&out, "@view app_-s-viewport");
+        has(&out, "mr-4");
+        has(&out, "@scrollbar app_-s-scrollbar-y style=classic arrows");
+        let bar = "controls:app_-s-scrollbar-y kind=scrollbar style=classic scroll-position=0";
+        let out = t.send(&format!("?expand 2 {bar} arrows"));
+        has(&out, "skin-scroll-button");
+        t.send("!resize 1 app_-s-viewport width=84 height=100 content-height=1000");
+        let more = "controls_-app_-s-scrollbar-y-more";
+        let out = t.send(&format!("!pointerdown 0 {more} button=0"));
+        has(&out, "capture=true");
+        has(&out, "skin-scroll-button-pressed");
+        has(&out, ".scroll-to app_-s-viewport y=40");
+        // It goes on until it is released.
+        let again = "controls_-app_-s-scrollbar-y-again";
+        has(&out, &format!("+timer {again}"));
+        let out = t.send(&format!("!fire 0 {again}"));
+        has(&out, ".scroll-to app_-s-viewport y=80");
+        let out = t.send(&format!("!pointerup 0 {more} button=0"));
+        has(&out, &format!("-timer {again}"));
+        has_not(&out, "skin-scroll-button-pressed");
+        has_not(&t.send(&format!("!fire 1 {again}")), ".scroll-to");
+        // Without the theme, all is as before.
+        let out = t.send("@appearance settings:look ~scroll-bars ~scroll-arrows");
+        has(&out, "@scrollbar app_-s-scrollbar-y style=modern ~arrows");
+        has_not(&out, "mr-4");
+    }
+
+    #[test]
     fn app_controls_scroll_position() {
         let mut t = Test::new();
         t.scroll_view("scroll-y=90");
@@ -1870,7 +2028,7 @@ mod tests {
         let out = t.send("!keydown 0 app_-w-root key=\" \"");
         has(&out, "!change 1 app:w checked=true");
         has(&out, "translate-x-0");
-        has(&out, "ring-3");
+        has(&out, "skin-focus-ring");
         t.send("?expand 2 app:w kind=switch disabled");
         let out = t.send("!pointerdown 1 app_-w-root");
         has_not(&out, "!change");
@@ -2164,7 +2322,10 @@ mod tests {
     fn button_group() {
         let mut t = Test::new();
         let group = t.send("?expand 0 app:past kind=button-group separators");
-        assert!(group.contains("bubble") && group.contains("::_"), "{group}");
+        assert!(
+            group.contains("skin-group skin-group-lines") && group.contains("::_"),
+            "{group}"
+        );
         let back = t.send(
             "?expand 1 app:back kind=button in=app:past icon='sf:arrow.left' label=Back disabled",
         );
@@ -2173,12 +2334,12 @@ mod tests {
             "{back}"
         );
         assert!(
-            back.contains("-line") && !back.contains("pointerdown"),
+            back.contains("skin-group-line") && !back.contains("pointerdown"),
             "{back}"
         );
         let forward =
             t.send("?expand 2 app:forward kind=button in=app:past label=Forward selected");
-        assert!(forward.contains("content=Forward") && forward.contains("bg-accent/25"));
+        assert!(forward.contains("content=Forward") && forward.contains("skin-bubble-selected"));
         let root = "app_-forward-root";
         let out = t.send(&format!("!click 0 {root} seat=c:s"));
         assert!(
@@ -2188,11 +2349,11 @@ mod tests {
         // With nothing to press, there is only an outline, and others look as always.
         let group = t.send("?expand 3 app:past kind=button-group disabled");
         assert!(
-            group.contains("border-line") && !group.contains("bubble"),
+            group.contains("skin-group skin-group-disabled") && !group.contains("-lines"),
             "{group}"
         );
         let plain = t.send("?expand 4 app:save kind=button label=Save");
-        assert!(plain.contains("rounded-control"), "{plain}");
+        assert!(plain.contains("skin-button"), "{plain}");
         let alone = t.send("?expand 5 app:up kind=button variant=bubble icon='fd:go-up'");
         assert!(alone.contains("w-8") && !alone.contains("-line"), "{alone}");
     }
@@ -2592,7 +2753,10 @@ mod tests {
         let out = t.send(&format!("!keydown 1 {body} key=Escape"));
         has(&out, "button=cancel");
         // One can go there, though.
-        has(&t.send(&format!("!keydown 2 {body} key=d")), "ring-accent");
+        has(
+            &t.send(&format!("!keydown 2 {body} key=d")),
+            "skin-button-focus",
+        );
         let out = t.send(&format!("!keydown 3 {body} key=Enter"));
         has(&out, "button=delete");
         t.send(&format!("!keydown 4 {body} key=Tab"));

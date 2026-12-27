@@ -91,6 +91,7 @@ for name in games crayons wine-icons; do
     ln -sfn "assets/nudge/$name" "$root/usr/share/byo-os/$name"
   fi
 done
+ln -sfn assets/themes "$root/usr/share/byo-os/themes"
 mkdir -p "$root/usr/share/byo-os/menus"
 cp services/menus/menus/*.toml "$root/usr/share/byo-os/menus/"
 mkdir -p "$root/usr/share/byo-os/share"

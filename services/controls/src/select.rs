@@ -6,9 +6,9 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
-use crate::expand::{SHADED, control_height, control_text};
+use crate::expand::{control_height, control_text};
 use crate::state::{Daemon, expansion_prefix};
-use crate::toolbar::SOLID;
+use crate::toolbar::{SOLID, bubble_skins};
 
 struct Select {
     prefix: String,
@@ -60,27 +60,24 @@ impl Select {
         let is_active = self.is_open || self.hover;
         if get("variant") == "bubble" {
             let is_solid = self.props.get(SOLID).is_some_and(|v| v != "false");
-            let look = match (self.is_disabled(), is_active) {
-                (false, false) if is_solid => "bg-raised/90 shadow-md bubble mirror-160 film-60",
-                (true, _) => "border border-line/60",
-                (_, true) => "bg-control-hover/60 bubble mirror-160 film-60",
-                _ => "bg-control/50 bubble mirror-160 film-60",
+            let skins = match (self.is_disabled(), is_active) {
+                (false, true) => "skin-bubble skin-select-bubble-hover".to_owned(),
+                (is_disabled, _) => bubble_skins("bubble", is_disabled, is_solid && !is_disabled),
             };
             return self.with_class(format!(
-                "flex-row items-center gap-group h-8 pl-3.5 pr-3 shrink-0 rounded-full \
-                 transition-colors duration-150 {look} {}",
+                "flex-row items-center gap-group h-8 pl-3.5 pr-3 shrink-0 \
+                 transition-colors duration-150 {skins} {}",
                 get("class")
             ));
         }
-        let (back, shaded) = match (self.is_disabled(), is_active) {
-            (true, _) => ("bg-control/40 border-control/40", ""),
-            (_, true) => ("bg-control-hover border-control-hover-line", SHADED),
-            _ => ("bg-control border-control-line", SHADED),
+        let state = match (self.is_disabled(), is_active) {
+            (true, _) => "skin-select-disabled",
+            (_, true) => "skin-select-hover",
+            _ => "",
         };
         let height = control_height(get("size"));
         let class = format!(
-            "flex-row items-center gap-group {height} pl-field pr-[5px] rounded-control border \
-             transition-colors duration-150 {back} {shaded} {}",
+            "flex-row items-center gap-group {height} pl-field pr-[5px] skin-select {state} {}",
             get("class")
         );
         self.with_class(class)
@@ -155,12 +152,11 @@ impl Select {
                 ];
                 em.upsert("text", &self.part("label"), &props)
             })?;
-            let class = "w-4 h-4 shrink-0 flex items-center justify-center";
+            let class = "w-4 h-4 shrink-0 flex items-center justify-center skin-select-button";
             let class = [Prop::val("class", class)];
             em.upsert_with("view", &self.part("arrow"), &class, |em| {
                 // Two edges of a box that is turned
-                let class = "w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted \
-                             rotate-45 -translate-y-[1.5px]";
+                let class = "skin-select-sign";
                 em.upsert("view", &self.part("chevron"), &[Prop::val("class", class)])
             })
         })

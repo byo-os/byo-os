@@ -71,8 +71,7 @@ impl Daemon {
         let name = path.rsplit('/').next().unwrap_or(&path).to_owned();
         let mut page = Page::new(());
         page.put_with("drag", &id, &props, |page| {
-            let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised border \
-                         border-line shadow-lg";
+            let class = "flex-row items-center gap-2 px-2 py-1 skin-drag-file";
             page.view(&format!("{id}-box"), class, |page| {
                 let icon = [val("path", path.as_str()), val("size", "18")];
                 page.put("file-icon", &format!("{id}-icon"), &icon);

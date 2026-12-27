@@ -2,6 +2,7 @@
 
 pub mod backdrop;
 pub mod detail;
+pub mod edges;
 pub mod group;
 pub mod layer;
 pub mod relief;

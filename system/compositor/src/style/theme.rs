@@ -1,26 +1,34 @@
 //! Colors by what they are for, such as `bg-surface` and `text-fg`. What they look like depends
 //! on the `appearance` object: dark or light, the accent color, and so on. See `THEME.md`.
 
+use std::sync::Arc;
+
 use bevy::prelude::*;
 use byo::{FromProps, Prop};
 
+use super::look::{Look, Palette, PaletteProps, SkinProps};
 use super::palette::tailwind_color;
+use super::skins;
+use crate::font::FontStore;
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
 use crate::props::types::ByoColor;
 use crate::props::view::ViewProps;
+use crate::props::window::WindowProps;
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Theme {
     pub is_light: bool,
     accent: Color,
-    /// Nobody has chosen an accent color, so what has its own colors keeps them.
-    pub is_multicolor: bool,
+    /// Nobody has chosen an accent color. See [`Self::is_multicolor`].
+    has_usual_accent: bool,
     pub has_contrast: bool,
     /// How much larger all text is
     pub text_scale: f32,
     pub has_reduced_motion: bool,
+    /// What someone's theme says, if there is one
+    look: Option<Arc<Look>>,
 }
 
 /// blue-500
@@ -29,10 +37,11 @@ const ACCENT: Color = Color::srgb(0.231, 0.51, 0.965);
 const DEFAULT: Theme = Theme {
     is_light: false,
     accent: ACCENT,
-    is_multicolor: true,
+    has_usual_accent: true,
     has_contrast: false,
     text_scale: 1.0,
     has_reduced_motion: false,
+    look: None,
 };
 
 /// Classes are resolved in many places. There is only one appearance for all of them.
@@ -44,7 +53,7 @@ mod shared {
     static CURRENT: RwLock<Theme> = RwLock::new(DEFAULT);
 
     pub fn current() -> Theme {
-        *CURRENT.read().expect("nobody panics with it")
+        CURRENT.read().expect("nobody panics with it").clone()
     }
 
     pub fn set(theme: Theme) {
@@ -56,12 +65,12 @@ mod shared {
 #[cfg(test)]
 mod shared {
     use super::{DEFAULT, Theme};
-    use std::cell::Cell;
+    use std::cell::RefCell;
 
-    thread_local!(static CURRENT: Cell<Theme> = const { Cell::new(DEFAULT) });
+    thread_local!(static CURRENT: RefCell<Theme> = const { RefCell::new(DEFAULT) });
 
     pub fn current() -> Theme {
-        CURRENT.get()
+        CURRENT.with_borrow(Theme::clone)
     }
 
     pub fn set(theme: Theme) {
@@ -100,8 +109,78 @@ const GRAYS: [(&str, [u16; 4]); 17] = [
 ];
 
 impl Theme {
+    fn palette(&self) -> Option<&Palette> {
+        Some(self.look.as_deref()?.palette(self.is_light))
+    }
+
+    fn accent(&self) -> Color {
+        let own = self.palette().and_then(|p| p.color("accent"));
+        own.unwrap_or(self.accent)
+    }
+
+    /// What has its own colors keeps them, as neither someone nor their theme has chosen an accent
+    /// color.
+    pub fn is_multicolor(&self) -> bool {
+        self.has_usual_accent && self.palette().and_then(|p| p.color("accent")).is_none()
+    }
+
+    /// The classes that `skin-…` stands for
+    pub fn skin(&self, name: &str) -> &str {
+        match &self.look {
+            Some(look) => look.skin(name),
+            None => skins::usual(name),
+        }
+    }
+
+    /// Whether some skin has another color for text in it
+    pub fn has_ink(&self) -> bool {
+        self.look.as_ref().is_some_and(|look| look.has_ink)
+    }
+
+    /// Round corners aren't, except with `rounded-always`.
+    pub fn is_square(&self) -> bool {
+        self.palette().is_some_and(|p| p.is_square)
+    }
+
+    /// There are no bubbles, reliefs, soft shadows and so on.
+    pub fn is_flat(&self) -> bool {
+        self.palette().is_some_and(|p| p.is_flat)
+    }
+
+    /// The font of text that doesn't say otherwise, as in `font-family`
+    pub fn font(&self) -> Option<&str> {
+        self.palette()?.font.as_deref()
+    }
+
+    pub fn monospace_font(&self) -> Option<&str> {
+        self.palette()?.monospace_font.as_deref()
+    }
+
+    fn length(&self, name: &str) -> Option<f32> {
+        self.palette()?.length(name)
+    }
+
+    /// How large text with a class such as `text-sm` is. If a theme says how large that of controls
+    /// is, the others go with it.
+    pub fn text_size(&self, name: &str) -> Option<f32> {
+        let usual = super::tailwind::text_size(name)?;
+        let Some(size) = self.length("font-size").filter(|s| *s >= 1.0) else {
+            return Some(usual);
+        };
+        let new = (usual * size / CONTROL_TEXT).round();
+        Some(match name {
+            "sm" => size,
+            // It would be too small to read otherwise.
+            "xs" => new.max(size - 1.0),
+            _ => new,
+        })
+    }
+
     /// A color by its name. `None` if it isn't one of these.
     pub fn color(&self, name: &str) -> Option<Color> {
+        if let Some(color) = self.palette().and_then(|p| p.color(name)) {
+            return Some(color);
+        }
         // The outline of something that has another color
         if let Some(fill) = name.strip_suffix("-line") {
             let much = if self.has_contrast { 0.4 } else { 0.08 };
@@ -120,23 +199,23 @@ impl Theme {
             });
         }
         Some(match name {
-            "accent" => self.accent,
-            "accent-hover" => self.accent.mix(&Color::WHITE, 0.2),
-            "accent-pressed" => self.accent.mix(&Color::BLACK, 0.15),
-            "on-accent" => match self.accent.to_linear().luminance() > 0.45 {
+            "accent" => self.accent(),
+            "accent-hover" => self.accent().mix(&Color::WHITE, 0.2),
+            "accent-pressed" => self.accent().mix(&Color::BLACK, 0.15),
+            "on-accent" => match self.accent().to_linear().luminance() > 0.45 {
                 true => tailwind_color("zinc", 900)?,
                 false => Color::WHITE,
             },
             "selected" => {
                 let alpha = if self.is_light { 0.3 } else { 0.5 };
-                self.accent.with_alpha(alpha)
+                self.accent().with_alpha(alpha)
             }
             // One sees through it, so what is on it keeps its color.
-            "highlight" => match (self.is_multicolor, self.has_contrast) {
+            "highlight" => match (self.is_multicolor(), self.has_contrast) {
                 (true, true) => self.color("control-hover")?,
                 (true, false) => self.color("control-hover")?.with_alpha(0.6),
-                (false, true) => self.accent.with_alpha(0.6),
-                (false, false) => self.accent.with_alpha(0.35),
+                (false, true) => self.accent().with_alpha(0.6),
+                (false, false) => self.accent().with_alpha(0.35),
             },
             "danger" => tailwind_color("red", 500)?,
             "danger-hover" => tailwind_color("red", 400)?,
@@ -144,6 +223,16 @@ impl Theme {
             "on-danger" => Color::WHITE,
             "success" => tailwind_color("green", if self.is_light { 600 } else { 500 })?,
             "warning" => tailwind_color("amber", if self.is_light { 600 } else { 400 })?,
+            // A title bar can go from one color to another.
+            "titlebar-end" => self.color("titlebar")?,
+            "titlebar-inactive-end" => self.color("titlebar-inactive")?,
+            "on-titlebar" => self.color("fg")?,
+            "on-titlebar-inactive" => self.color("fg-faint")?,
+            // Of hard edges, from the brightest to the darkest
+            "edge-light" => self.color("control")?.mix(&Color::WHITE, 0.8),
+            "edge-lighter" => self.color("control")?.mix(&Color::WHITE, 0.4),
+            "edge-dark" => self.color("control")?.mix(&Color::BLACK, 0.35),
+            "edge-darker" => self.color("control")?.mix(&Color::BLACK, 0.8),
             _ => return None,
         })
     }
@@ -184,24 +273,34 @@ const PADDINGS: [(&str, f32); 5] = [
     ("group", 8.0),
 ];
 
+/// Of the text of controls, which is `text-sm`
+const CONTROL_TEXT: f32 = 14.0;
+
 impl Theme {
-    pub fn padding(name: &str) -> Option<f32> {
-        Some(PADDINGS.iter().find(|(n, _)| *n == name)?.1)
+    /// One of the lengths above. A palette calls it `control-size` and so on.
+    fn named(&self, all: &[(&str, f32)], name: &str, kind: &str) -> Option<f32> {
+        let (_, usual) = all.iter().find(|(n, _)| *n == name)?;
+        let own = |palette: &Palette| palette.length(&format!("{name}-{kind}"));
+        Some(self.palette().and_then(own).unwrap_or(*usual))
+    }
+
+    pub fn padding(&self, name: &str) -> Option<f32> {
+        self.named(&PADDINGS, name, "padding")
     }
 
     pub fn corner(&self, name: &str) -> Option<f32> {
-        Some(CORNERS.iter().find(|(n, _)| *n == name)?.1)
+        self.named(&CORNERS, name, "radius")
     }
 
     /// What has text in it has to be larger if text is.
     pub fn size(&self, name: &str) -> Option<f32> {
-        let (_, size) = SIZES.iter().find(|(n, _)| *n == name)?;
+        let size = self.named(&SIZES, name, "size")?;
         Some((size * self.text_scale).round())
     }
 }
 
 /// The names of those that aren't in [`GRAYS`]
-const OTHERS: [&str; 18] = [
+const OTHERS: [&str; 26] = [
     "accent",
     "accent-hover",
     "accent-pressed",
@@ -220,63 +319,102 @@ const OTHERS: [&str; 18] = [
     "accent-hover-line",
     "danger-line",
     "danger-hover-line",
+    "titlebar-end",
+    "titlebar-inactive-end",
+    "on-titlebar",
+    "on-titlebar-inactive",
+    "edge-light",
+    "edge-lighter",
+    "edge-dark",
+    "edge-darker",
 ];
+
+impl Theme {
+    /// That of a `theme` object for the dark or the light
+    fn with_scheme(&self, is_light: bool) -> Self {
+        let only = self.look.as_ref().and_then(|look| look.is_light);
+        Self {
+            is_light: only.unwrap_or(is_light),
+            ..self.clone()
+        }
+    }
+
+    /// The props of a `theme` object
+    fn props(&self, fonts: Option<&FontStore>) -> Vec<Prop> {
+        let mut props = Vec::new();
+        for name in GRAYS.iter().map(|(name, _)| name).chain(&OTHERS) {
+            if let Some(color) = self.color(name) {
+                props.push(Prop::val(*name, color.to_srgba().to_hex().to_lowercase()));
+            }
+        }
+        for (name, _) in CORNERS {
+            let radius = self.corner(name).filter(|_| !self.is_square());
+            let radius = radius.unwrap_or_default().to_string();
+            props.push(Prop::val(format!("{name}-radius"), radius));
+        }
+        for (name, _) in SIZES {
+            let size = self.size(name).unwrap_or_default();
+            props.push(Prop::val(format!("{name}-size"), size.to_string()));
+        }
+        for (name, _) in PADDINGS {
+            let padding = self.padding(name).unwrap_or_default();
+            props.push(Prop::val(format!("{name}-padding"), padding.to_string()));
+        }
+        if let Some(fonts) = fonts {
+            // What controls have. It doesn't have the `text-scale` in it.
+            let size = self.text_size("sm").unwrap_or(CONTROL_TEXT);
+            props.push(Prop::val("font-size", size.to_string()));
+            for (key, own, usual) in [
+                ("font", self.font(), &fonts.default_text_family),
+                (
+                    "monospace-font",
+                    self.monospace_font(),
+                    &fonts.default_tty_family,
+                ),
+            ] {
+                let family = fonts.families(own, usual).swap_remove(0);
+                props.push(Prop::val(key, fonts.name_of(&family)));
+            }
+        }
+        if self.is_square() {
+            props.push(Prop::val("corners", "square"));
+        }
+        if self.is_flat() {
+            props.push(Prop::val("effects", "flat"));
+        }
+        props
+    }
+}
 
 /// Tell programs that draw by themselves how everything looks: colors, corners, sizes, paddings
 /// and fonts. There is a `theme` object for the dark and one for the light. The one that counts is
 /// `current`.
 pub fn tell_theme(
-    mut told: Local<Option<(Theme, Vec<Prop>)>>,
+    mut told: Local<Option<(Theme, Option<[String; 2]>)>>,
     emitter: Option<Res<crate::io::StdoutEmitter>>,
-    fonts: Option<Res<crate::font::FontStore>>,
+    fonts: Option<Res<FontStore>>,
 ) {
     let theme = current();
-    let mut same = Vec::new();
-    for (name, padding) in PADDINGS {
-        same.push(Prop::val(format!("{name}-padding"), padding.to_string()));
-    }
-    if let Some(fonts) = fonts {
-        // What controls have. It doesn't have the `text-scale` in it.
-        let size = super::tailwind::text_size("sm").unwrap_or(14.0);
-        same.push(Prop::val("font-size", size.to_string()));
-        for (key, family) in [
-            ("font", &fonts.default_text_family),
-            ("monospace-font", &fonts.default_tty_family),
-        ] {
-            same.push(Prop::val(key, fonts.name_of(family)));
-        }
-    }
-    let new = (theme, same);
+    let families = fonts
+        .as_ref()
+        .map(|f| [&f.default_text_family, &f.default_tty_family].map(String::clone));
+    let new = (theme, families);
     if told.as_ref() == Some(&new) {
         return;
     }
     let Some(emitter) = emitter else {
         return;
     };
-    let same = new.1.clone();
-    *told = Some(new);
     emitter.frame(|em| {
         for (scheme, is_light) in [("dark", false), ("light", true)] {
-            let this = Theme { is_light, ..theme };
             let mut props = vec![Prop::val("color-scheme", scheme)];
-            props.extend((theme.is_light == is_light).then(|| Prop::flag("current")));
-            for name in GRAYS.iter().map(|(name, _)| name).chain(&OTHERS) {
-                if let Some(color) = this.color(name) {
-                    props.push(Prop::val(*name, color.to_srgba().to_hex().to_lowercase()));
-                }
-            }
-            for (name, radius) in CORNERS {
-                props.push(Prop::val(format!("{name}-radius"), radius.to_string()));
-            }
-            for (name, _) in SIZES {
-                let size = this.size(name).unwrap_or_default();
-                props.push(Prop::val(format!("{name}-size"), size.to_string()));
-            }
-            props.extend(same.iter().cloned());
+            props.extend((new.0.is_light == is_light).then(|| Prop::flag("current")));
+            props.extend(new.0.with_scheme(is_light).props(fonts.as_deref()));
             em.upsert("theme", &format!("theme-{scheme}"), &props)?;
         }
         Ok(())
     });
+    *told = Some(new);
 }
 
 /// What an `appearance` object says.
@@ -300,47 +438,78 @@ pub struct AppearanceProps {
 #[derive(Component)]
 pub struct Made(pub u64);
 
-impl From<&AppearanceProps> for Theme {
-    fn from(props: &AppearanceProps) -> Self {
+impl Theme {
+    fn new(props: &AppearanceProps, look: Option<Arc<Look>>) -> Self {
+        let is_light = props.color_scheme.as_deref() == Some("light");
+        let only = look.as_ref().and_then(|look| look.is_light);
         Self {
-            is_light: props.color_scheme.as_deref() == Some("light"),
+            is_light: only.unwrap_or(is_light),
             accent: props
                 .accent
                 .as_ref()
                 .map_or(ACCENT, |c| c.0.with_alpha(1.0)),
             // `multicolor` isn't a color.
-            is_multicolor: props.accent.is_none(),
+            has_usual_accent: props.accent.is_none(),
             has_contrast: props.contrast.as_deref() == Some("high"),
             text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
+            look,
         }
     }
 }
 
-/// Have everything look like the current appearance.
+/// In the order in which they were made
+fn sorted<'a, T: 'a>(
+    objects: impl Iterator<Item = (&'a T, &'a Made)>,
+) -> impl Iterator<Item = &'a T> {
+    let mut objects: Vec<_> = objects.collect();
+    objects.sort_by_key(|(_, made)| made.0);
+    objects.into_iter().map(|(props, _)| props)
+}
+
+/// Have everything look like the current appearance, and the current theme.
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn update_theme(
     appearances: Query<(&AppearanceProps, &Made)>,
+    palettes: Query<(&PaletteProps, &Made)>,
+    skins: Query<(&SkinProps, &Made)>,
+    changed: Query<(), Or<(Changed<PaletteProps>, Changed<SkinProps>)>>,
+    mut gone: (
+        RemovedComponents<PaletteProps>,
+        RemovedComponents<SkinProps>,
+    ),
     mut views: Query<&mut ViewProps>,
     mut texts: Query<&mut TextProps>,
     mut ttys: Query<&mut TtyProps>,
     mut layers: Query<&mut LayerProps>,
+    mut windows: Query<&mut WindowProps>,
+    mut look: Local<Option<Arc<Look>>>,
     mut shown: Local<Option<Theme>>,
     clear_color: Option<ResMut<ClearColor>>,
 ) {
-    let last = appearances.iter().max_by_key(|(_, made)| made.0);
-    let theme = last.map_or(DEFAULT, |(props, _)| Theme::from(props));
-    if theme == shown.unwrap_or(DEFAULT) {
+    if gone.0.read().count() + gone.1.read().count() > 0 || !changed.is_empty() {
+        let has_any = !palettes.is_empty() || !skins.is_empty();
+        let new = || Arc::new(Look::new(sorted(palettes.iter()), sorted(skins.iter())));
+        *look = has_any.then(new);
+    }
+    let last = sorted(appearances.iter()).last();
+    let theme = match last {
+        Some(props) => Theme::new(props, look.clone()),
+        None => Theme::new(&AppearanceProps::default(), look.clone()),
+    };
+    if theme == *shown.get_or_insert(DEFAULT) {
         return;
     }
-    *shown = Some(theme);
-    shared::set(theme);
+    *shown = Some(theme.clone());
     if let (Some(mut clear_color), Some(color)) = (clear_color, theme.color("backdrop")) {
         clear_color.0 = color;
     }
+    shared::set(theme);
     views.iter_mut().for_each(|mut p| p.set_changed());
     texts.iter_mut().for_each(|mut p| p.set_changed());
     ttys.iter_mut().for_each(|mut p| p.set_changed());
     layers.iter_mut().for_each(|mut p| p.set_changed());
+    windows.iter_mut().for_each(|mut p| p.set_changed());
 }
 
 #[cfg(test)]
@@ -354,7 +523,7 @@ mod tests {
             ..DEFAULT
         };
         let luminance = |t: &Theme, name| t.color(name).unwrap().to_linear().luminance();
-        for theme in [DEFAULT, light] {
+        for theme in [DEFAULT, light.clone()] {
             for (name, _) in GRAYS {
                 assert!(theme.color(name).is_some(), "{name}");
             }
@@ -394,11 +563,71 @@ mod tests {
             // Something else was chosen before.
             let mut props = AppearanceProps::from_props(&[Prop::val("accent", "#ff0000")]);
             props.apply_props(&[Prop::val("accent", accent)]);
-            let theme = Theme::from(&props);
-            assert_eq!(theme.is_multicolor, is_multicolor, "{accent}");
+            let theme = Theme::new(&props, None);
+            assert_eq!(theme.is_multicolor(), is_multicolor, "{accent}");
             let gray = theme.color("control-hover").unwrap().with_alpha(0.6);
             assert_eq!(theme.color("highlight") == Some(gray), is_multicolor);
             assert_eq!(theme.accent == ACCENT, accent == "multicolor", "{accent}");
+        }
+    }
+
+    #[test]
+    fn a_palette_counts_more() {
+        let palette = [
+            ("color-scheme", "light"),
+            ("control", "#c0c0c0"),
+            ("accent", "#000080"),
+            ("edge-dark", "#808080"),
+            ("control-size", "23"),
+            ("control-radius", "1"),
+            ("control-padding", "9"),
+            ("font-size", "11"),
+            ("effects", "flat"),
+        ];
+        let palette = palette.map(|(key, value)| Prop::val(key, value));
+        let palette = PaletteProps::from_props(&palette);
+        let look = Look::new([&palette].into_iter(), std::iter::empty());
+        // It has only one scheme, so everything has that.
+        let dark = AppearanceProps::default();
+        let theme = Theme::new(&dark, Some(Arc::new(look)));
+        assert!(theme.is_light && theme.is_flat() && !theme.is_square());
+        let color = |name| {
+            theme
+                .color(name)
+                .unwrap()
+                .to_srgba()
+                .to_hex()
+                .to_lowercase()
+        };
+        assert_eq!(color("control"), "#c0c0c0");
+        assert_eq!(color("accent"), "#000080");
+        assert_eq!(color("edge-dark"), "#808080");
+        assert_eq!(theme.color("on-accent"), Some(Color::WHITE));
+        assert!(!theme.is_multicolor());
+        assert_ne!(theme.color("control-line"), DEFAULT.color("control-line"));
+        assert_eq!(theme.size("control"), Some(23.0));
+        assert_eq!(theme.size("control-lg"), Some(28.0), "it stays");
+        assert_eq!(theme.corner("control"), Some(1.0));
+        assert_eq!(theme.padding("control"), Some(9.0));
+        let sizes = ["xs", "sm", "base", "2xl"].map(|name| theme.text_size(name).unwrap());
+        assert_eq!(sizes, [10.0, 11.0, 13.0, 19.0]);
+        assert_eq!(theme.with_scheme(false).props(None), theme.props(None));
+    }
+
+    /// Nobody can tell that there can be themes.
+    #[test]
+    fn without_a_palette_everything_is_as_usual() {
+        assert_eq!(Theme::new(&AppearanceProps::default(), None), DEFAULT);
+        let empty = Theme {
+            look: Some(Arc::new(Look::default())),
+            ..DEFAULT
+        };
+        assert_eq!(empty.props(None), DEFAULT.props(None));
+        assert_eq!(DEFAULT.text_size("xs"), Some(12.0));
+        assert_eq!(DEFAULT.color("titlebar-end"), DEFAULT.color("titlebar"));
+        assert_eq!(DEFAULT.color("on-titlebar"), DEFAULT.color("fg"));
+        for theme in [&DEFAULT, &empty] {
+            assert!(!theme.is_square() && !theme.is_flat());
         }
     }
 }

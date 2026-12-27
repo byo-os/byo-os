@@ -1,0 +1,208 @@
+//! Draws [`Edges`]: hard lines around a node, and a pattern in it. See `THEMES.md`.
+//!
+//! All of it is one quad over the background, below text. A line is as wide as a logical pixel, but always
+//! a whole number of physical ones, and starts at the first pixel that the node covers, even if that is
+//! somewhere between two. So nothing gets blurred.
+//!
+//! What is drawn doesn't depend on the size of the node, so all that look the same share a material.
+
+use bevy::prelude::*;
+use bevy::render::render_resource::*;
+use bevy::shader::ShaderRef;
+use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
+
+use crate::style::edges::{Edges, MOST};
+use crate::style::gradient::{MOST_LINES, Pattern};
+
+#[derive(Asset, TypePath, AsBindGroup, Clone, Debug)]
+pub struct EdgesMaterial {
+    #[uniform(0)]
+    params: Params,
+}
+
+/// The same as in `edges.wgsl`. Lengths are in physical pixels.
+#[derive(ShaderType, Clone, Copy, Debug, PartialEq)]
+pub struct Params {
+    /// Two for each ring: of the top and left, and of the bottom and right
+    rings: [Vec4; 2 * MOST],
+    /// sRGB, as gradients are mixed in CSS
+    colors: [Vec4; MOST_LINES],
+    /// Where they are, in `x`
+    places: [Vec4; MOST_LINES],
+    /// In which direction the lines follow each other
+    direction: Vec2,
+    /// How wide a ring is
+    width: f32,
+    /// How large a check is, or 0 if there are none
+    check: f32,
+    ring_count: u32,
+    line_count: u32,
+    /// A bit for each ring that is
+    dotted: u32,
+}
+
+impl UiMaterial for EdgesMaterial {
+    fn fragment_shader() -> ShaderRef {
+        "embedded://byo_compositor/render/edges.wgsl".into()
+    }
+
+    fn specialize(descriptor: &mut RenderPipelineDescriptor, _: UiMaterialKey<Self>) {
+        let targets = descriptor.fragment.iter_mut().flat_map(|f| &mut f.targets);
+        for target in targets.flatten() {
+            target.blend = Some(BlendState::PREMULTIPLIED_ALPHA_BLENDING);
+        }
+    }
+}
+
+/// A length in whole physical pixels
+fn whole(length: f32, scale: f32) -> f32 {
+    match length > 0.0 {
+        true => (length * scale).round().max(1.0),
+        false => 0.0,
+    }
+}
+
+impl Params {
+    fn new(edges: &Edges, scale: f32) -> Self {
+        let mut new = Self {
+            rings: [Vec4::ZERO; 2 * MOST],
+            colors: [Vec4::ZERO; MOST_LINES],
+            places: [Vec4::ZERO; MOST_LINES],
+            direction: Vec2::Y,
+            width: whole(1.0, scale),
+            check: 0.0,
+            ring_count: edges.rings.len().min(MOST) as u32,
+            line_count: 0,
+            dotted: 0,
+        };
+        for (i, ring) in edges.rings.iter().take(MOST).enumerate() {
+            new.dotted |= u32::from(ring.is_dotted) << i;
+        }
+        let colors = edges.rings.iter().flat_map(|r| [r.start, r.end]);
+        for (to, color) in new.rings.iter_mut().zip(colors) {
+            *to = color.to_linear().to_vec4();
+        }
+        match &edges.pattern {
+            Some(Pattern::Checks(one, other)) => {
+                new.check = new.width;
+                new.colors[0] = one.to_srgba().to_vec4();
+                new.colors[1] = other.to_srgba().to_vec4();
+            }
+            Some(Pattern::Lines { angle, stops }) => {
+                new.direction = Vec2::new(angle.sin(), -angle.cos());
+                // Those that are tilted can't be sharp anyway.
+                let is_straight = new.direction.abs().min_element() < 0.001;
+                let scaled = |length: f32| match is_straight {
+                    true => whole(length, scale),
+                    false => length * scale,
+                };
+                new.line_count = stops.len().min(MOST_LINES) as u32;
+                let mut before = 0.0;
+                let mut place = 0.0;
+                for (i, (color, at)) in stops.iter().take(MOST_LINES).enumerate() {
+                    // Each is as wide as others that say the same.
+                    place += scaled(at - before);
+                    before = *at;
+                    new.colors[i] = color.to_srgba().to_vec4();
+                    new.places[i].x = place;
+                }
+            }
+            None => {}
+        }
+        new
+    }
+}
+
+/// More than there are in a theme. If something makes new ones all the time, old ones are forgotten.
+const MOST_SHARED: usize = 256;
+
+/// PostUpdate system: give those with edges a material that draws them.
+#[allow(clippy::type_complexity)]
+pub fn draw_edges(
+    nodes: Query<(
+        Entity,
+        &Edges,
+        &ComputedNode,
+        Option<&MaterialNode<EdgesMaterial>>,
+    )>,
+    mut materials: ResMut<Assets<EdgesMaterial>>,
+    mut shared: Local<Vec<(Params, Handle<EdgesMaterial>)>>,
+    mut commands: Commands,
+) {
+    for (entity, edges, node, old) in &nodes {
+        let params = Params::new(edges, node.inverse_scale_factor.recip());
+        let shown = old.and_then(|old| materials.get(&old.0));
+        if shown.is_some_and(|m| m.params == params) {
+            continue;
+        }
+        let same = shared.iter().find(|(p, _)| *p == params);
+        let material = same.map(|(_, material)| material.clone());
+        let material = material.unwrap_or_else(|| {
+            if shared.len() >= MOST_SHARED {
+                shared.clear();
+            }
+            let material = materials.add(EdgesMaterial { params });
+            shared.push((params, material.clone()));
+            material
+        });
+        commands.entity(entity).insert(MaterialNode(material));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::style::edges::parse;
+    use crate::style::gradient::parse_pattern;
+
+    fn edges(rings: &str, pattern: &str) -> Edges {
+        Edges {
+            rings: parse(rings),
+            pattern: parse_pattern(pattern),
+        }
+    }
+
+    #[test]
+    fn lines_are_whole_pixels() {
+        let edges = edges(
+            "white black, red",
+            "repeating-linear-gradient(red 0 1px, blue 1px 3px)",
+        );
+        for (scale, width, places) in [
+            (1.0, 1.0, [0.0, 1.0, 1.0, 3.0]),
+            (1.25, 1.0, [0.0, 1.0, 1.0, 4.0]),
+            (1.5, 2.0, [0.0, 2.0, 2.0, 5.0]),
+            (2.0, 2.0, [0.0, 2.0, 2.0, 6.0]),
+            (0.4, 1.0, [0.0, 1.0, 1.0, 2.0]),
+        ] {
+            let params = Params::new(&edges, scale);
+            assert_eq!(params.width, width, "{scale}");
+            assert_eq!((params.ring_count, params.line_count), (2, 4));
+            let found = [0, 1, 2, 3].map(|i| params.places[i].x);
+            assert_eq!(found, places, "{scale}");
+        }
+        assert_eq!(
+            Params::new(&edges, 1.0).rings[1],
+            Vec4::new(0.0, 0.0, 0.0, 1.0)
+        );
+    }
+
+    #[test]
+    fn dots() {
+        let params = Params::new(&edges("red, dotted red, red, dotted red", ""), 1.0);
+        assert_eq!(params.dotted, 0b1010);
+    }
+
+    #[test]
+    fn checks() {
+        let edges = Edges {
+            pattern: Some(Pattern::Checks(Color::WHITE, Color::BLACK)),
+            ..default()
+        };
+        let params = Params::new(&edges, 2.0);
+        assert_eq!(
+            (params.check, params.line_count, params.ring_count),
+            (2.0, 0, 0)
+        );
+    }
+}

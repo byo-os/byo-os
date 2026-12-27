@@ -10,10 +10,12 @@ mod morph;
 mod motion;
 mod overview;
 mod proxy;
+mod signs;
 mod spaces;
 mod swipe;
 mod switcher;
 mod tiles;
+mod titlebar;
 mod views;
 mod window;
 
@@ -36,6 +38,7 @@ use byo_kit::page::Parts;
 use controls::{Look, MENU, Side, Use};
 use manager::{Manager, Peek};
 use overview::Overview;
+use signs::Signs;
 use spaces::Spaces;
 use swipe::Swipe;
 use switcher::Switcher;
@@ -59,7 +62,7 @@ const MESSAGES: [&str; 12] = [
 ];
 
 /// The objects of others that we have to know as they are
-const OTHERS: [&str; 3] = ["application", "reserve", "dock-place"];
+const OTHERS: [&str; 4] = ["application", "reserve", "dock-place", "appearance"];
 
 /// New windows are this far from each other.
 const CASCADE: f64 = 32.0;
@@ -155,6 +158,8 @@ struct Daemon {
     told: HashMap<String, Vec<Prop>>,
     keys: KeyStyle,
     look: Look,
+    /// The buttons of windows are on the right, as people have set it.
+    is_right: bool,
     /// When there is a bar at the bottom of windows: `auto`, `always` or `never`
     handle: String,
     /// Someone has used a finger.
@@ -199,8 +204,19 @@ impl Handler for Daemon {
                 let is_other = |c: &&Command| kind(c).is_some();
                 let others: Vec<_> = commands.iter().filter(is_other).cloned().collect();
                 self.others.apply(&others, str::to_owned, |_, _| ());
-                if others.iter().any(|c| kind(c) == Some("reserve"))
+                let has = |name: &str| others.iter().any(|c| kind(c) == Some(name));
+                if has("reserve")
                     && let Err(e) = self.read_reserves()
+                {
+                    tracing::warn!("can't write: {e}");
+                }
+                if has("appearance")
+                    && let Err(e) = self.update_look()
+                {
+                    tracing::warn!("can't write: {e}");
+                }
+                if has("application")
+                    && let Err(e) = self.read_icons()
                 {
                     tracing::warn!("can't write: {e}");
                 }
@@ -241,6 +257,7 @@ impl Daemon {
             told: HashMap::new(),
             keys: KeyStyle::default(),
             look: Look::default(),
+            is_right: false,
             handle: "auto".into(),
             has_touch: false,
             opener: None,
@@ -492,6 +509,7 @@ impl Daemon {
         let (old_size, was_asked) = (window.size, window.wanted.is_some());
         let (old_drawn, was_sheet) = (window.drawn(), window.is_sheet());
         let is_moved = window.set_props(id, props);
+        window.use_bar();
         window.limit = None;
         let parent = window.parent.clone().filter(|_| window.wants_sheet);
         // Apps could make a circle.
@@ -564,6 +582,7 @@ impl Daemon {
                 self.enter_full(id);
             }
         }
+        self.read_icon(id);
         let window = &self.windows[id];
         let is_placed = window.is_placed;
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
@@ -1231,7 +1250,7 @@ impl Daemon {
     /// Someone has changed a setting.
     fn set(&mut self, name: &str, value: &str) -> io::Result<()> {
         match name {
-            "buttons" => self.look.is_right = value == "right",
+            "buttons" => self.is_right = value == "right",
             "handle" => value.clone_into(&mut self.handle),
             _ => {
                 if let Some(corner) = name.strip_prefix("corner-") {
@@ -1244,6 +1263,8 @@ impl Daemon {
 
     /// Draw the controls again if they look different now.
     fn update_look(&mut self) -> io::Result<()> {
+        let appearances = self.others.objects_of_type("appearance").into_iter();
+        let appearance = appearances.min_by(|a, b| a.id.cmp(&b.id));
         let look = Look {
             has_handle: match self.handle.as_str() {
                 "always" => true,
@@ -1251,19 +1272,72 @@ impl Daemon {
                 _ => self.has_touch,
             },
             dock: self.dock_side(),
-            ..self.look
+            ..Look::read(appearance, self.is_right)
         };
         if look == self.look && self.windows.values().all(|w| w.look == look) {
             return Ok(());
         }
         self.look = look;
         for id in self.stack.clone() {
+            if !self.windows[&id].look.is_built_like(&look) {
+                self.build_again(&id, look)?;
+                continue;
+            }
             let window = self.windows.get_mut(&id).expect("it is there");
             window.look = look;
             let is_overlay = window.decorations == Decorations::Overlay;
             self.write_position(&id)?;
             if is_overlay {
                 self.configure(&id, None)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// A theme wants another frame. The content of a window stays where it is, if there is still space
+    /// for all of it.
+    fn build_again(&mut self, id: &str, look: Look) -> io::Result<()> {
+        let (whole, free) = (self.whole(), self.free());
+        let window = self.windows.get_mut(id).expect("it is there");
+        let (old, bar) = (window.built(), window.usual_bar());
+        window.look = look;
+        let by = bar - window.usual_bar();
+        window.move_frame(by);
+        window.floating.0.y = window.floating.0.y.max(free.at.y);
+        let is_known = self.screen.w > 0.0 && window.is_placed;
+        let mode = window.mode;
+        let size = match mode {
+            _ if by == 0.0 || !is_known => None,
+            Mode::Floating => self.fit(id),
+            _ => window.arrange(whole, free),
+        };
+        self.read_icon(id);
+        let window = &self.windows[id];
+        Emitter::new(&mut self.out).frame(|em| window.build_again(em, &old))?;
+        self.hang_sheets(id)?;
+        self.save(id)?;
+        self.configure(id, size)
+    }
+
+    /// Find the icon of the app of a window, if there is one in the title bar.
+    fn read_icon(&mut self, id: &str) {
+        let icon = self.look.title_left.then(|| self.icon_of(id)).flatten();
+        if let Some(window) = self.windows.get_mut(id) {
+            window.app_icon = icon;
+        }
+    }
+
+    /// The icons of apps may be others now.
+    fn read_icons(&mut self) -> io::Result<()> {
+        if !self.look.title_left {
+            return Ok(());
+        }
+        for id in self.stack.clone() {
+            let old = self.windows[&id].app_icon.clone();
+            self.read_icon(&id);
+            let window = &self.windows[&id];
+            if window.app_icon != old && window.bar() > 0.0 {
+                Emitter::new(&mut self.out).frame(|em| window.draw_bar(em))?;
             }
         }
         Ok(())
@@ -1319,7 +1393,7 @@ impl Daemon {
             (EventKind::PointerDown, "maximize") if is_primary => {
                 self.expect_menu(Some(id), seat, true);
             }
-            (_, "maximize") | (EventKind::PointerLeave, "buttons") => {
+            (_, "maximize") | (EventKind::PointerLeave, "buttons" | "buttons2") => {
                 self.expect_menu(None, seat, false);
             }
             _ => {}
@@ -1330,8 +1404,10 @@ impl Daemon {
                     self.open_window_menu(id, seat, None)?;
                 }
             }
-            (EventKind::PointerEnter, "buttons") => self.use_controls(id, |u| u.is_open = true)?,
-            (EventKind::PointerLeave, "buttons") => self.use_controls(id, |u| {
+            (EventKind::PointerEnter, "buttons" | "buttons2") => {
+                self.use_controls(id, |u| u.is_open = true)?
+            }
+            (EventKind::PointerLeave, "buttons" | "buttons2") => self.use_controls(id, |u| {
                 if !u.by_touch {
                     (u.is_open, u.at, u.is_down) = (false, None, false);
                 }
@@ -1345,9 +1421,10 @@ impl Daemon {
                 }
             })?,
             (EventKind::PointerDown, _) if action.is_some() => {
-                // The first touch only shows what there is.
+                // The first touch only shows what there is, unless one can see that already.
+                let are_dots = self.look.signs == Signs::Dots;
                 self.use_controls(id, |u| {
-                    u.skips_click = is_touch && button.is_some() && !u.by_touch;
+                    u.skips_click = are_dots && is_touch && button.is_some() && !u.by_touch;
                     if u.skips_click {
                         (u.is_open, u.by_touch) = (true, true);
                     }
@@ -1401,6 +1478,7 @@ impl Daemon {
         let part = self.split(target);
         let is_in = part.is_some_and(|(_, p)| {
             p == "buttons"
+                || p == "buttons2"
                 || p == "handle"
                 || p == "pill"
                 || p == "menu"
@@ -1486,7 +1564,7 @@ impl Daemon {
         // What the app does nothing with next to our buttons is for the window.
         let is_in_strip = part == "content" && {
             let window = &self.windows[&id];
-            point(props).y - window.at.y < window.strip()
+            point(props).y - window.content().y < window.toolbar()
         };
         let has_menu = part == "bar" || is_in_strip;
         match (kind, part.as_str()) {

@@ -34,6 +34,14 @@ stays short even if someone selects a million items.
 At the end, there is as much space as the [safe area](../../system/compositor/SAFE_AREAS.md) says
 is covered there.
 
+The text of items is the app's, and with a [theme](../../assets/themes/THEMES.md), what is selected can be dark. So use
+`skin-list-label` instead of `text-fg`, and `skin-list-detail-label` instead of `text-fg-muted`, with
+`skin-list-label-selected` or `skin-list-detail-label-selected` after it if the item is selected:
+
+```
++text name class="text-sm skin-list-label skin-list-label-selected" content="notes.md"
+```
+
 ## Tables
 
 With `columns`, a `list-view` is a table, with a header. What an item has in a column is in a slot

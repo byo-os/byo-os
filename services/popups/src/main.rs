@@ -89,6 +89,8 @@ enum Place {
     Bar(usize),
 }
 
+const OBSERVED: [&str; 5] = ["popup", "menu", "menu-item", "key-bindings", "appearance"];
+
 struct Popups {
     out: SharedOut,
     tree: ObjectTree,
@@ -122,11 +124,16 @@ impl Popups {
     }
 
     fn start(&self) {
-        self.out
-            .batch(|em| em.observe_many(&["popup", "menu", "menu-item", "key-bindings"]));
+        self.out.batch(|em| em.observe_many(&OBSERVED));
         let mut page = Page::new(());
         draw::frame(&mut page);
         page.send(&self.out);
+    }
+
+    /// Whether the theme has menus that nothing can be seen through
+    fn is_plain(&self) -> bool {
+        let all = self.tree.objects_of_type("appearance");
+        all.iter().any(|a| text(a, "menu-look") == "plain")
     }
 
     fn seq(&mut self, kind: &str) -> u64 {

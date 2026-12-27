@@ -103,6 +103,11 @@ websites and folders can, too. If an app could choose something there, it could 
 
 Another program that shows menus needs `allow event menu-item!activate`, too.
 
+### What everything looks like
+
+`deny make skin,palette,desktop-theme` is for everyone but `byo-settings`, as they also change what asks for permissions and
+passwords. It takes only [what can't hide anything](../../assets/themes/THEMES.md#what-a-skin-can-have) from the files of themes.
+
 The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is not the compositor that sends these. What someone
 presses in `byo-popups` comes from there. An app that gets such an event may paste right after it without being asked, as after a
 click.

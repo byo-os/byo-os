@@ -4,10 +4,14 @@
 pub mod breakpoint;
 pub mod color;
 pub mod concentric;
+pub mod edges;
 pub mod gradient;
+pub mod ink;
+pub mod look;
 pub mod palette;
 pub mod safe;
 pub mod shadow;
+pub mod skins;
 pub mod tailwind;
 pub mod theme;
 
@@ -36,6 +40,7 @@ use crate::transition::config::{AnimatableProp, TransitionConfig, build_transiti
 use crate::transition::state::{ActiveTransitions, AnimatableValue, Values};
 use crate::tree::ByoNode;
 use crate::tty::CellSize;
+use edges::Edges;
 use tailwind::TransformStyle;
 
 /// Default scale factor for order → z/depth-bias mapping.
@@ -45,6 +50,7 @@ const DEFAULT_ORDER_SCALE: f32 = 0.001;
 pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
     let mut r = ViewProps {
         safe: props.safe,
+        ink: props.ink,
         widths: props.widths,
         ..ViewProps::default()
     };
@@ -120,6 +126,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         tw_transition_delay,
         background_image,
         background_gradient,
+        edges,
         background_image_slice,
         background_image_repeat,
         events,
@@ -435,6 +442,7 @@ fn clamp_val(val: Val, min: Val, max: Val) -> Val {
 fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
     let mut other = ViewProps {
         safe: resolved.safe,
+        ink: resolved.ink,
         widths: resolved.widths,
         ..ViewProps::default()
     };
@@ -463,6 +471,36 @@ fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
     r
 }
 
+/// Without what a flat theme doesn't have. Shadows with sharp edges stay.
+fn flattened(r: &ViewProps) -> ViewProps {
+    let is_sharp = |shadow: &ByoShadow| matches!(shadow.blur_radius, Val::Px(b) if b <= 0.0);
+    let mut flat = ViewProps {
+        backdrop_blur: None,
+        backdrop_saturate: None,
+        refraction: None,
+        ripple: None,
+        mirror: None,
+        bubble: None,
+        relief: None,
+        ..r.clone()
+    };
+    if let Some(shadows) = &r.box_shadow {
+        let mut shadows = shadow::parse_box_shadow(shadows);
+        shadows.retain(is_sharp);
+        (flat.box_shadow, flat.tw_box_shadow) = (None, Some(shadows));
+        flat.tw_shadow_color = None;
+    } else if let Some(shadows) = &mut flat.tw_box_shadow {
+        shadows.retain(is_sharp);
+    }
+    // One that is `atop` belongs to a picture.
+    let is_soft = |css: &String| {
+        let shadow = shadow::parse_drop_shadow(css);
+        shadow.is_some_and(|s| s.blur > 0.0 && !s.atop)
+    };
+    flat.drop_shadow = flat.drop_shadow.filter(|css| !is_soft(css));
+    flat
+}
+
 /// Style a view or tty by its resolved props, and start transitions.
 fn style_node(
     r: &ViewProps,
@@ -470,6 +508,8 @@ fn style_node(
     active: &mut ActiveTransitions,
     style: &mut NodeStyleItem,
 ) {
+    let flat = theme::current().is_flat().then(|| flattened(r));
+    let r = flat.as_ref().unwrap_or(r);
     let config = build_transition_config(
         &r.transition,
         &r.tw_transition_property,
@@ -486,6 +526,7 @@ fn style_node(
 
     // What isn't animatable.
     let gradients = match &r.background_gradient {
+        // Those that repeat are drawn like edges.
         Some(css) => gradient::parse(css),
         None => r.tw_gradient.build().into_iter().collect(),
     };
@@ -538,11 +579,13 @@ pub fn reconcile_views(
             NodeStyle,
             Option<&mut Visibility>,
             Option<&ScrollPosition>,
+            Option<&Edges>,
         ),
         Changed<ViewProps>,
     >,
 ) {
-    for (entity, props, computed, mut active, mut style, visibility, existing_scroll) in &mut query
+    for (entity, props, computed, mut active, mut style, visibility, existing_scroll, old_edges) in
+        &mut query
     {
         let resolved = resolve_view_props(props);
         if let Some(enter) = props.enter.as_deref().filter(|_| active.is_new()) {
@@ -554,8 +597,9 @@ pub fn reconcile_views(
             None => resolved,
         };
         style_node(&resolved, computed, &mut active, &mut style);
-        let corners = resolved.border_radius.map(|r| r.concentric);
+        let corners = resolved.border_radius.as_ref().map(|r| r.concentric);
         concentric::mark(&mut commands, entity, corners.unwrap_or_default());
+        edges::mark(&mut commands, entity, &resolved, old_edges);
 
         // ScrollPosition — controlled vs uncontrolled scroll semantics.
         // When scroll_x/scroll_y props are set, they "lock" that axis (controlled mode).
@@ -753,6 +797,7 @@ fn usable_font_size(size: f32) -> f32 {
 fn resolve_text_props(props: &TextProps) -> TextProps {
     let mut r = TextProps {
         widths: props.widths,
+        ink: props.ink,
         ..TextProps::default()
     };
     if let Some(ref class) = props.class {
@@ -807,7 +852,8 @@ fn text_style(
     font_store: &mut FontStore,
     asset_server: &AssetServer,
 ) -> (TextFont, TextColor, LineHeight) {
-    let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE) * theme::current().text_scale;
+    let theme = theme::current();
+    let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE) * theme.text_scale;
     let style = resolved.font_style.as_ref();
     let query = FontQuery {
         weight: resolved.font_weight.as_ref().map_or(400, |w| w.0),
@@ -815,7 +861,8 @@ fn text_style(
         stretch: resolved.font_stretch.as_ref().map_or(100.0, |s| s.0),
     };
     let usual = &font_store.default_text_family;
-    let families = font_store.families(resolved.font_family.as_deref(), usual);
+    let family = resolved.font_family.as_deref().or(theme.font());
+    let families = font_store.families(family, usual);
     let variations = resolved.font_variation_settings.as_deref();
     let font = TextFont {
         font: font_store.font_source(&families, &query, content, lang, asset_server),
@@ -841,7 +888,12 @@ fn text_style(
 }
 
 /// Where text is among others. What a view would draw, such as its background, isn't for text.
-fn place_text(props: &TextProps, is_cut: bool, node: &mut Mut<Node>) {
+fn place_text(
+    props: &TextProps,
+    is_cut: bool,
+    node: &mut Mut<Node>,
+    transform: &mut Mut<UiTransform>,
+) {
     let mut r = ViewProps {
         widths: props.widths,
         ..default()
@@ -872,6 +924,14 @@ fn place_text(props: &TextProps, is_cut: bool, node: &mut Mut<Node>) {
     if new != **node {
         **node = new;
     }
+    // The label of a button that is pressed may go down with it.
+    let shift = Val2::new(
+        val(&r.translate_x, Val::ZERO),
+        val(&r.translate_y, Val::ZERO),
+    );
+    if transform.translation != shift {
+        transform.translation = shift;
+    }
 }
 
 /// Lines below and through text
@@ -899,6 +959,7 @@ pub fn reconcile_text(
             &mut TextLayout,
             &mut LineHeight,
             &mut Node,
+            &mut UiTransform,
             Option<&Children>,
             Option<&Marks>,
             Has<Cut>,
@@ -919,6 +980,7 @@ pub fn reconcile_text(
         mut layout,
         mut line_height,
         mut node,
+        mut transform,
         children,
         marks,
         was_cut,
@@ -946,14 +1008,14 @@ pub fn reconcile_text(
             .as_ref()
             .map_or(LineBreak::default(), |w| w.to_bevy());
 
-        place_text(props, resolved.is_cut, &mut node);
+        place_text(props, resolved.is_cut, &mut node, &mut transform);
         match (resolved.is_cut, was_cut) {
             (true, false) => drop(commands.entity(entity).insert(Cut)),
             (false, true) => drop(commands.entity(entity).remove::<(Cut, Dots)>()),
             _ => {}
         }
 
-        let new = Marks::new(props.marks.as_deref().unwrap_or_default(), props.widths);
+        let new = Marks::new(props);
         if marks.map_or(new != Marks::default(), |old| *old != new) {
             commands.entity(entity).insert(new);
         }
@@ -1025,7 +1087,11 @@ pub fn resolve_tty_props(props: &TtyProps) -> ResolvedTtyProps {
             .unwrap_or(DEFAULT_SCROLLBACK),
         cols: props.cols.or(class_props.cols),
         rows: props.rows.or(class_props.rows),
-        font_family: props.font_family.clone().or(class_props.font_family),
+        font_family: props
+            .font_family
+            .clone()
+            .or(class_props.font_family)
+            .or_else(|| theme::current().monospace_font().map(str::to_owned)),
     }
 }
 
@@ -1034,18 +1100,21 @@ pub fn resolve_tty_props(props: &TtyProps) -> ResolvedTtyProps {
 /// tty fills its parent, or has the size that its `cols` and `rows` need.
 #[allow(clippy::type_complexity)]
 pub fn reconcile_tty_style(
+    mut commands: Commands,
     mut query: Query<
         (
+            Entity,
             &TtyProps,
             &CellSize,
             &ComputedNode,
             &mut ActiveTransitions,
             NodeStyle,
+            Option<&Edges>,
         ),
         Or<(Changed<TtyProps>, Changed<CellSize>)>,
     >,
 ) {
-    for (props, cell, computed, mut active, mut style) in &mut query {
+    for (entity, props, cell, computed, mut active, mut style, old_edges) in &mut query {
         let mut r = ViewProps::default();
         if let Some(ref class) = props.class {
             tailwind::apply_classes(&mut r, class);
@@ -1078,6 +1147,7 @@ pub fn reconcile_tty_style(
         r.align_items.get_or_insert(ByoAlignItems::Start);
         r.overflow.get_or_insert(ByoOverflow::Clip);
         style_node(&r, computed, &mut active, &mut style);
+        edges::mark(&mut commands, entity, &r, old_edges);
     }
 }
 

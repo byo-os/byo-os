@@ -685,6 +685,14 @@ Views should use colors by what they are for, such as `bg-surface`, `text-fg` an
 The compositor makes them dark or light, as the `appearance` object says. See
 [`system/compositor/THEME.md`](system/compositor/THEME.md).
 
+### Themes
+
+What common controls, menus, windows and so on look like are names such as `skin-button skin-button-pressed`, which the
+compositor knows the classes of. A theme is a TOML file that gives them others, and other colors and sizes. `byo-settings` makes
+`skin` and `palette` objects from it. Without one, all looks as described here. If you change how a common control looks, change the
+skin, and look at it in the other themes, too. See [`system/compositor/THEMES.md`](system/compositor/THEMES.md) and
+[`assets/themes/THEMES.md`](assets/themes/THEMES.md).
+
 ### Relief
 
 Everything is flat, except for the buttons of windows and those in toolbars, menus and the dock, which are

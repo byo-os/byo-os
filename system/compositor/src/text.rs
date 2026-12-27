@@ -23,7 +23,6 @@ use crate::io::StdoutEmitter;
 use crate::props::text::TextProps;
 use crate::props::types::{ByoColor, ByoRect};
 use crate::props::view::ViewProps;
-use crate::style::breakpoint::Widths;
 use crate::style::tailwind;
 use crate::tree::ByoNode;
 
@@ -197,12 +196,10 @@ struct Mark {
 }
 
 impl Marks {
-    pub fn new(marks: &str, widths: Widths) -> Self {
-        Self(
-            parse_ranges(marks)
-                .map(|(range, classes)| Mark::new(range, classes, widths))
-                .collect(),
-        )
+    pub fn new(text: &TextProps) -> Self {
+        let marks = parse_ranges(text.marks.as_deref().unwrap_or_default());
+        let marks = marks.map(|(range, classes)| Mark::new(range, classes, text));
+        Self(marks.collect())
     }
 }
 
@@ -214,9 +211,10 @@ fn pixels(val: Option<Val>) -> Option<f32> {
 }
 
 impl Mark {
-    fn new(range: Range<usize>, classes: &str, widths: Widths) -> Self {
+    fn new(range: Range<usize>, classes: &str, text: &TextProps) -> Self {
         let mut props = ViewProps {
-            widths,
+            widths: text.widths,
+            ink: text.ink,
             ..default()
         };
         tailwind::apply_classes(&mut props, classes);

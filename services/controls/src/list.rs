@@ -233,8 +233,8 @@ impl List {
         width.min((self.size.0 - others).max(100.0))
     }
 
-    /// The place for what an item has in a column
-    fn cell(&self, at: usize) -> [Prop; 2] {
+    /// The place for what an item has in a column, and what else it is
+    fn cell(&self, at: usize, skin: &str) -> [Prop; 2] {
         let column = &self.columns[at];
         // The last one gets the rest.
         let grow = if at + 1 == self.columns.len() {
@@ -243,7 +243,8 @@ impl List {
             "shrink-0"
         };
         let side = if column.is_right { "justify-end" } else { "" };
-        let class = format!("h-full flex-row items-center px-item overflow-clip {grow} {side}");
+        let class =
+            format!("h-full flex-row items-center px-item overflow-clip {grow} {side} {skin}");
         [
             Prop::val("class", class.trim().to_owned()),
             px("width", self.width_of(at)),
@@ -253,12 +254,11 @@ impl List {
     fn draw_header(&self, em: &mut Emitter<impl Write>) -> io::Result<()> {
         let part = |name: String| format!("{}-{name}", self.prefix);
         let sorted = self.props.get("sort").map(String::as_str);
-        let class = "relative w-full shrink-0 flex-row border-b border-line";
+        let class = "relative w-full shrink-0 flex-row skin-list-header";
         let head = [Prop::val("class", class), px("height", HEADER_HEIGHT)];
         em.upsert_with("view", &part("head".into()), &head, |em| {
             for (i, column) in self.columns.iter().enumerate() {
-                let [class, width] = self.cell(i);
-                let mut props = vec![class, width];
+                let mut props = self.cell(i, "skin-list-header-cell").to_vec();
                 props.push(Prop::val("events", "pointerdown"));
                 em.upsert_with("view", &part(format!("h{i}")), &props, |em| {
                     let is_sorted = sorted == Some(&column.name);
@@ -300,7 +300,7 @@ impl List {
                     Prop::val("events", "pointerdown, pointermove, pointerup, dblclick"),
                 ];
                 em.upsert_with("view", &part(format!("g{i}")), &grip, |em| {
-                    let class = Prop::val("class", "w-px h-4 bg-line");
+                    let class = Prop::val("class", "w-px h-4 skin-list-header-line");
                     em.upsert("view", &part(format!("l{i}")), &[class])
                 })?;
             }
@@ -363,18 +363,18 @@ impl List {
             self.selected.contains(item.index) && !item.is_editing,
             self.has_focus,
         ) {
-            (true, true) => "bg-selected",
-            (true, false) => "bg-selected-inactive",
+            (true, true) => "skin-list-selected",
+            (true, false) => "skin-list-selected-inactive",
             _ => "",
         };
         let mut props = Vec::new();
         let (row, column) = (item.index / columns, item.index % columns);
         let corners = if self.is_grid() {
-            "rounded-lg"
+            "skin-grid-item"
         } else if !self.columns.is_empty() {
-            "w-full rounded-item flex-row"
+            "w-full flex-row skin-list-item"
         } else {
-            "w-full rounded-item"
+            "w-full skin-list-item"
         };
         let class = format!("absolute overflow-hidden {corners} {look} {}", item.class);
         props.push(Prop::val("class", class.trim().to_owned()));
@@ -580,7 +580,7 @@ impl Lists {
                             .into_iter()
                             .flat_map(|l| l.columns.iter().enumerate().map(move |(i, c)| (i, c, l)))
                         {
-                            let cell = list.cell(i);
+                            let cell = list.cell(i, "");
                             em.upsert_with("view", &format!("{prefix}-c{i}"), &cell, |em| {
                                 em.slot_push(&column.name)?;
                                 em.pop()
@@ -627,7 +627,7 @@ impl Lists {
         let mut root = vec![
             Prop::val(
                 "class",
-                format!("relative flex flex-col overflow-clip {space} {class}"),
+                format!("relative flex flex-col overflow-clip {space} skin-list {class}"),
             ),
             Prop::val("events", "keydown, focus, blur, pointerdown"),
             Prop::flag("focusable"),

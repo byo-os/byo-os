@@ -230,11 +230,11 @@ impl Alert {
                     em.upsert("view", &self.part("try-space"), &[class("w-4 shrink-0")])?;
                 }
                 for button in &buttons {
-                    let look = "min-w-[72px] h-control px-control shrink-0 border flex-row \
-                                items-center justify-center";
+                    let look = "min-w-[72px] h-control px-control shrink-0 flex-row items-center \
+                                justify-center skin-button";
                     let id = self.part(&format!("try-b{}", button.number));
                     em.upsert_with("view", &id, &[class(look)], |em| {
-                        let look = "text-sm font-medium whitespace-nowrap";
+                        let look = "text-sm whitespace-nowrap skin-button-label";
                         text(em, &format!("{id}-label"), &button.label, look)
                     })?;
                 }
@@ -354,7 +354,7 @@ impl Alert {
         }
         em.upsert_with("app-window", &self.part("window"), &window, |em| {
             let look = format!(
-                "w-full h-full flex-col gap-[{ABOVE}px] p-[{AROUND}px] bg-surface overflow-clip {corners}"
+                "w-full h-full flex-col gap-[{ABOVE}px] p-[{AROUND}px] overflow-clip skin-alert {corners}"
             );
             let body = [
                 class(look),
@@ -425,7 +425,7 @@ impl Alert {
                 };
                 let width = if is_stacked { "w-full" } else { "min-w-[72px]" };
                 let ring = match self.current == Some(at) {
-                    true => " ring-3 ring-accent/70",
+                    true => " skin-button-focus",
                     false => "",
                 };
                 let mut props = vec![

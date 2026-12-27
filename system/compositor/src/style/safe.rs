@@ -187,11 +187,10 @@ impl Class<'_> {
 fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
     let mut area = around;
     if area != SafeArea::default() {
-        for class in
-            super::tailwind::applicable(props.class.as_deref().unwrap_or_default(), props.widths)
-        {
+        let classes = props.class.as_deref().unwrap_or_default();
+        super::tailwind::applicable(classes, props.widths, |class| {
             let Some(class) = Class::parse(class) else {
-                continue;
+                return;
             };
             for side in 0..4 {
                 if !class.edges().is_some_and(|e| e[side]) {
@@ -213,7 +212,7 @@ fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
                     area.corners[corner] = 0.0;
                 }
             }
-        }
+        });
     }
     match props.surface.as_deref() {
         Some("chrome") => area.is_chrome = true,

@@ -29,19 +29,15 @@ fn is_set(props: &HashMap<String, String>, name: &str) -> bool {
     props.get(name).is_some_and(|v| v != "false")
 }
 
-/// Only what can be pressed is a bubble. Otherwise there is just its outline.
-fn look(is_disabled: bool) -> &'static str {
-    match is_disabled {
-        false => "bubble mirror-160 film-60",
-        true => "border border-line/60",
-    }
-}
-
-/// What is behind one with the prop `solid`
-pub fn solid(is_disabled: bool) -> &'static str {
-    match is_disabled {
-        false => "bg-raised/90 shadow-md",
-        true => "bg-raised/70",
+/// What a bubble is, if it is `solid`, too. Only what can be pressed is one. Otherwise there is
+/// just its outline.
+pub fn bubble_skins(name: &str, is_disabled: bool, is_solid: bool) -> String {
+    let is = format!("skin-{name}");
+    match (is_disabled, is_solid) {
+        (true, true) => format!("{is} {is}-disabled {is}-solid-disabled"),
+        (true, false) => format!("{is} {is}-disabled"),
+        (false, true) => format!("{is} {is}-solid"),
+        (false, false) => is,
     }
 }
 
@@ -114,16 +110,13 @@ pub fn patch_group<W: Write>(em: &mut Emitter<W>, group: &ControlState) -> io::R
 fn group_class(group: &ControlState) -> String {
     let class = group.props.get("class").map_or("", String::as_str);
     // The line of the first button is cut off, as it is to the left of it.
-    let look = look(group.disabled);
-    // What is selected has to stand out from it.
-    let back = match (group.disabled, is_set(&group.props, "separators")) {
-        _ if is_set(&group.props, SOLID) => solid(group.disabled),
-        (true, _) => "",
-        (_, true) => "bg-control/50",
-        _ => "bg-hover",
-    };
+    let is_solid = is_set(&group.props, SOLID);
+    let skins = bubble_skins("group", group.disabled, is_solid);
+    // Where nothing separates them, what is selected has to stand out from it.
+    let has_lines = is_set(&group.props, "separators") && !group.disabled && !is_solid;
+    let lines = if has_lines { "skin-group-lines" } else { "" };
     let shown = hidden(group);
-    format!("flex-row h-8 shrink-0 rounded-full overflow-clip {back} {look} {class} {shown}")
+    format!("flex-row h-8 shrink-0 overflow-clip {skins} {lines} {class} {shown}")
 }
 
 /// While something is dragged, there is only the space for it.
@@ -203,15 +196,14 @@ pub fn root_class(button: &ControlState) -> String {
         (true, false) => "w-10",
         _ => "px-3",
     };
-    let look = if is_alone { look(button.disabled) } else { "" };
-    let back = match (is_alone && !button.disabled, tone(button)) {
-        (true, Some("accent")) => "bg-accent mirror-60 film-20",
-        (true, Some("danger")) => "bg-danger mirror-60 film-20",
+    let is_solid = is_set(props, SOLID);
+    let skins = match tone(button) {
+        _ if !is_alone => "skin-group-item".to_owned(),
+        Some("accent") => "skin-bubble skin-bubble-accent".to_owned(),
+        Some("danger") => "skin-bubble skin-bubble-danger".to_owned(),
         // Deeper than the others
-        _ if is_alone && is_set(props, SOLID) => solid(button.disabled),
-        (true, Some("quiet")) => "bg-black/15 dark:bg-black/45 mirror-50 film-20",
-        (true, _) => "bg-control/50",
-        (false, _) => "",
+        Some("quiet") if !is_solid => "skin-bubble skin-bubble-quiet".to_owned(),
+        _ => bubble_skins("bubble", button.disabled, is_solid),
     };
     let (height, width) = match (props.get("size").map(String::as_str), is_alone) {
         (Some("sm"), true) => ("h-7", if width == "w-8" { "w-7" } else { "px-2.5" }),
@@ -225,7 +217,7 @@ pub fn root_class(button: &ControlState) -> String {
         false => "",
     };
     format!(
-        "relative flex-row {height} shrink-0 items-center justify-center rounded-full {width} {look} {back} {class} {}",
+        "relative flex-row {height} shrink-0 items-center justify-center {width} {skins} {class} {}",
         hidden(button)
     )
 }
@@ -235,18 +227,16 @@ fn back_class(button: &ControlState) -> String {
     let is_alone = !button.props.contains_key(GROUP_SIZE);
     let place = if is_alone { "inset-0" } else { "inset-1" };
     let is_pressed = button.pressed() || is_set(&button.props, "pressed");
-    let color = match (is_pressed, button.hover()) {
-        _ if button.disabled => "bg-control-hover/0 bubble-0",
-        _ if is_set(&button.props, "selected") => {
-            "bg-accent/25 multicolor:bg-control-hover/60 multicolor:light:bg-raised/80 bubble film-60"
-        }
-        (true, _) if tone(button).is_some() => "bg-black/25 bubble-0",
-        (_, true) if tone(button).is_some() => "bg-white/15 bubble-0",
-        (true, _) => "bg-control-hover/80 bubble-0",
-        (_, true) => "bg-control-hover/40 bubble-0",
-        _ => "bg-control-hover/0 bubble-0",
+    let state = match (is_pressed, button.hover()) {
+        _ if button.disabled => "",
+        _ if is_set(&button.props, "selected") => "skin-bubble-selected",
+        (true, _) if tone(button).is_some() => "skin-bubble-toned-pressed",
+        (_, true) if tone(button).is_some() => "skin-bubble-toned-hover",
+        (true, _) => "skin-bubble-pressed",
+        (_, true) => "skin-bubble-hover",
+        _ => "",
     };
-    format!("absolute {place} rounded-full transition-all duration-150 pointer-events-none {color}")
+    format!("absolute {place} pointer-events-none skin-bubble-back {state}")
 }
 
 pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
@@ -273,7 +263,7 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
     }
     em.upsert_with("view", &part(button, "root"), &root, |em| {
         if props.contains_key(GROUP_LINES) {
-            let line = "absolute left-[-1px] top-2 w-px h-4 bg-line pointer-events-none";
+            let line = "absolute left-[-1px] top-2 w-px h-4 pointer-events-none skin-group-line";
             em.upsert("view", &part(button, "line"), &[class(line.to_owned())])?;
         }
         em.upsert("view", &part(button, "back"), &[class(back_class(button))])?;
@@ -296,13 +286,14 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
             _ => "text-sm",
         };
         let color = match tone(button) {
-            Some("accent") => "text-on-accent",
-            Some("danger") => "text-on-danger",
-            _ if button.disabled => "text-fg/35",
-            _ => "text-fg",
+            Some("accent") => "skin-bubble-accent-label",
+            Some("danger") => "skin-bubble-danger-label",
+            _ if button.disabled => "skin-bubble-label-disabled",
+            _ => "",
         };
-        let look =
-            format!("relative {size} font-medium {color} whitespace-nowrap pointer-events-none");
+        let look = format!(
+            "relative {size} whitespace-nowrap pointer-events-none skin-bubble-label {color}"
+        );
         let label = [Prop::val("content", label), class(look)];
         em.upsert("text", &part(button, "label"), &label)
     })

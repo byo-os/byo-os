@@ -7,7 +7,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
-use crate::expand::{SHADED, control_height, control_text};
+use crate::expand::{control_height, control_text};
 use crate::state::{Daemon, expansion_prefix, number};
 
 const KINDS: [&str; 8] = [
@@ -172,7 +172,7 @@ impl Form {
     /// What shows that it has the focus
     fn ring(&self) -> &'static str {
         match self.has_focus && self.uses_keys {
-            true => "ring-3 ring-accent/70",
+            true => "skin-focus-ring",
             false => "",
         }
     }
@@ -206,7 +206,7 @@ impl Form {
 
     fn faint(&self) -> &'static str {
         if self.is("disabled") {
-            "opacity-50"
+            "skin-control-disabled"
         } else {
             ""
         }
@@ -214,11 +214,11 @@ impl Form {
 
     fn draw_switch(&self, em: &mut Em) -> io::Result<()> {
         let is_hovered = self.is_hovered("root");
-        let track = match (self.is_on(), is_hovered) {
-            (true, false) => "bg-accent",
-            (true, true) => "bg-accent-hover",
-            (false, false) => "bg-line-strong/60",
-            (false, true) => "bg-line-strong/80",
+        let state = match (self.is_on(), is_hovered) {
+            (true, false) => "skin-switch-on",
+            (true, true) => "skin-switch-on skin-switch-on-hover",
+            (false, false) => "",
+            (false, true) => "skin-switch-hover",
         };
         let look = format!(
             "flex-row items-center gap-group rounded-full {} {}",
@@ -227,7 +227,7 @@ impl Form {
         );
         em.upsert_with("view", &self.part("root"), &self.active(look), |em| {
             let look = format!(
-                "relative w-9 h-5 shrink-0 rounded-full transition-colors duration-150 {track} {}",
+                "relative w-9 h-5 shrink-0 skin-switch {state} {}",
                 self.ring()
             );
             em.upsert_with("view", &self.part("track"), &[class(look)], |em| {
@@ -236,15 +236,13 @@ impl Form {
                 } else {
                     "translate-x-0"
                 };
-                let look = format!(
-                    "absolute left-[2px] top-[2px] w-4 h-4 rounded-full bg-white shadow-sm \
-                     transition-transform duration-150 {place}"
-                );
+                let look =
+                    format!("absolute left-[2px] top-[2px] w-4 h-4 {place} skin-switch-knob");
                 em.upsert("view", &self.part("knob"), &[class(look)])
             })?;
             match self.get("label") {
                 "" => Ok(()),
-                label => text(em, &self.part("label"), label, "text-sm text-fg"),
+                label => text(em, &self.part("label"), label, "text-sm skin-control-label"),
             }
         })
     }
@@ -261,11 +259,11 @@ impl Form {
                 let is_chosen = chosen == Some(i);
                 let part = format!("option{i}");
                 let is_hovered = self.is_hovered(&part);
-                let border = match (is_chosen, is_hovered) {
-                    (true, false) => "border-accent bg-accent",
-                    (true, true) => "border-accent-hover bg-accent-hover",
-                    (false, true) => "border-fg-muted",
-                    _ => "border-line-strong",
+                let state = match (is_chosen, is_hovered) {
+                    (true, false) => "skin-radio-on",
+                    (true, true) => "skin-radio-on skin-radio-on-hover",
+                    (false, true) => "skin-radio-hover",
+                    _ => "",
                 };
                 // Without one that is chosen, the first one is where the keys begin.
                 let has_ring = is_chosen || chosen.is_none() && i == 0;
@@ -276,8 +274,8 @@ impl Form {
                 ];
                 em.upsert_with("view", &self.part(&part), &props, |em| {
                     let look = format!(
-                        "w-check h-check shrink-0 rounded-full border-2 flex items-center \
-                         justify-center {border} {ring}"
+                        "w-check h-check shrink-0 flex items-center justify-center skin-radio \
+                         {state} {ring}"
                     );
                     em.upsert_with(
                         "view",
@@ -285,7 +283,7 @@ impl Form {
                         &[class(look)],
                         |em| {
                             let look = if is_chosen {
-                                "w-1.5 h-1.5 rounded-full bg-on-accent"
+                                "skin-radio-sign"
                             } else {
                                 "hidden"
                             };
@@ -296,7 +294,7 @@ impl Form {
                         em,
                         &self.part(&format!("label{i}")),
                         label,
-                        "text-sm text-fg",
+                        "text-sm skin-control-label",
                     )
                 })?;
             }
@@ -305,8 +303,13 @@ impl Form {
     }
 
     fn draw_segments(&self, em: &mut Em, root: &str, more: &str) -> io::Result<()> {
+        // Tabs are the same for us, but not for each theme.
+        let (bar, item, name) = match self.kind == "tabs" {
+            true => ("skin-tab-bar", "skin-tab", "skin-tab"),
+            false => ("skin-segmented", "skin-segmented-item", "skin-segmented"),
+        };
         let look = format!(
-            "flex-row {} shrink-0 p-[2px] rounded-control bg-control {} {} {more}",
+            "flex-row {} shrink-0 {bar} {} {} {more}",
             control_height(self.get("size")),
             self.ring(),
             self.faint(),
@@ -315,18 +318,18 @@ impl Form {
         em.upsert_with("view", &self.part(root), &self.active(look), |em| {
             for (i, (_, label)) in self.options().iter().enumerate() {
                 let part = format!("option{i}");
-                let (back, color) = match (chosen == Some(i), self.is_hovered(&part)) {
-                    (true, _) => (
-                        "bg-raised border-control-line dark:bg-line-strong \
-                         dark:border-line-strong shadow-sm",
-                        "text-fg",
-                    ),
-                    (_, true) => ("bg-control-hover/60 border-control-hover/60", "text-fg"),
-                    _ => ("bg-control-hover/0 border-control-hover/0", "text-fg-muted"),
+                let state = match (chosen == Some(i), self.is_hovered(&part)) {
+                    (true, _) => "-selected",
+                    (_, true) => "-hover",
+                    _ => "",
+                };
+                let skins = |base: &str, part: &str| match state {
+                    "" => base.to_owned(),
+                    _ => format!("{base} {name}{part}{state}"),
                 };
                 let look = format!(
-                    "flex-1 items-center justify-center px-3 rounded-concentric border \
-                     transition-colors duration-150 {back}"
+                    "flex-1 items-center justify-center px-3 {}",
+                    skins(item, "")
                 );
                 let props = [
                     class(look),
@@ -334,7 +337,8 @@ impl Form {
                 ];
                 em.upsert_with("view", &self.part(&part), &props, |em| {
                     let size = control_text(self.get("size"));
-                    let look = format!("{size} font-medium whitespace-nowrap {color}");
+                    let label_skins = skins(&format!("{name}-label"), "-label");
+                    let look = format!("{size} whitespace-nowrap {label_skins}");
                     text(em, &self.part(&format!("label{i}")), label, &look)
                 })?;
             }
@@ -372,12 +376,11 @@ impl Form {
 
     fn draw_stepper(&self, em: &mut Em) -> io::Result<()> {
         let look = format!(
-            "flex-row items-center {} shrink-0 rounded-control border bg-control overflow-clip \
-             {} {} {} {}",
+            "flex-row items-center {} shrink-0 overflow-clip skin-stepper {} {} {} {}",
             control_height(self.get("size")),
             match self.is("disabled") {
-                true => "border-control".to_owned(),
-                false => format!("border-control-line {SHADED}"),
+                true => "skin-stepper-disabled",
+                false => "",
             },
             self.ring(),
             self.faint(),
@@ -387,13 +390,17 @@ impl Form {
             let button = |em: &mut Em, part: &str, steps: f64| {
                 let is_possible = self.stepped(steps).is_some();
                 let back = match (is_possible, self.is_hovered(part)) {
-                    (true, true) => "bg-control-hover",
+                    (true, true) => "skin-stepper-button-hover",
                     _ => "",
                 };
-                let color = if is_possible { "bg-fg" } else { "bg-fg-faint" };
+                let sign = match is_possible {
+                    true => "skin-stepper-sign",
+                    false => "skin-stepper-sign skin-stepper-sign-disabled",
+                };
                 let props = [
                     class(format!(
-                        "relative w-7 h-full shrink-0 items-center justify-center {back}"
+                        "relative w-7 h-full shrink-0 items-center justify-center \
+                         skin-stepper-button {back}"
                     )),
                     Prop::val(
                         "events",
@@ -401,12 +408,12 @@ impl Form {
                     ),
                 ];
                 em.upsert_with("view", &self.part(part), &props, |em| {
-                    let line = format!("w-[10px] h-[1.5px] rounded-full {color}");
+                    let line = format!("w-[10px] h-[1.5px] {sign}");
                     em.upsert("view", &self.part(&format!("{part}line")), &[class(line)])?;
                     if steps < 0.0 {
                         return Ok(());
                     }
-                    let line = format!("absolute w-[1.5px] h-[10px] rounded-full {color}");
+                    let line = format!("absolute w-[1.5px] h-[10px] {sign}");
                     em.upsert("view", &self.part(&format!("{part}line2")), &[class(line)])
                 })
             };
@@ -532,7 +539,10 @@ impl Form {
                     }
                     let id = |part: &str| self.part(&format!("{part}{i}"));
                     em.upsert_with("view", &id("key"), &props, |em| {
-                        let look = format!("w-2.5 h-2.5 shrink-0 rounded-full {}", share.color);
+                        let look = format!(
+                            "w-2.5 h-2.5 shrink-0 rounded-full rounded-always {}",
+                            share.color
+                        );
                         em.upsert("view", &id("dot"), &[class(look)])?;
                         text(em, &id("name"), share.label, "text-xs text-fg-muted")
                     })?;
@@ -546,7 +556,7 @@ impl Form {
         let look = format!("flex flex-col gap-1 {}", self.get("class"));
         em.upsert_with("view", &self.part("root"), &[class(look)], |em| {
             self.draw_header(em)?;
-            let look = "w-full relative h-track rounded-full bg-control overflow-clip";
+            let look = "w-full relative h-track overflow-clip skin-progress-track";
             em.upsert_with("view", &self.part("track"), &[class(look)], |em| {
                 em.upsert("view", &self.part("fill"), &self.fill())
             })
@@ -554,15 +564,14 @@ impl Form {
     }
 
     fn fill(&self) -> [Prop; 2] {
-        let color = match self.get("state") {
-            "error" => "bg-danger",
-            "paused" => "bg-fg-faint",
-            _ => "bg-accent",
+        let skins = match self.get("state") {
+            "error" => "skin-progress-fill skin-progress-fill-error",
+            "paused" => "skin-progress-fill skin-progress-fill-paused",
+            _ => "skin-progress-fill",
         };
-        let look = "h-full rounded-full";
         match self.done() {
             Some(done) => [
-                class(format!("{look} transition-all duration-300 {color}")),
+                class(format!("h-full transition-all duration-300 {skins}")),
                 Prop::val("width", format!("{:.1}%", done * 100.0)),
             ],
             None => {
@@ -573,7 +582,7 @@ impl Form {
                 };
                 let moves = "absolute motion-safe:transition-all duration-1000 ease-in-out";
                 [
-                    class(format!("{look} {moves} {place} {color}")),
+                    class(format!("h-full {moves} {place} {skins}")),
                     Prop::val("width", "40%"),
                 ]
             }

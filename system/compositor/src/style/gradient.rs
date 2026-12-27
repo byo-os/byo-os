@@ -8,13 +8,16 @@ use bevy::ui::{
     RadialGradient, RadialGradientShape,
 };
 
-use super::color::parse_color;
 use super::shadow::{split_respecting_parens, tokenize_shadow};
+use super::tailwind::any_color;
 use crate::props::types::{parse_angle, parse_f32, parse_val};
 
 /// More than anyone needs. Each costs something for every frame.
 const MOST: usize = 8;
 const MOST_STOPS: usize = 64;
+
+/// Of one that repeats. The same as in `edges.wgsl`.
+pub const MOST_LINES: usize = 16;
 
 /// What classes say about it
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -23,6 +26,20 @@ pub enum Shape {
     Linear(f32),
     Radial,
     Conic(f32),
+    /// Isn't a gradient, but a [`Pattern`]
+    Checks,
+}
+
+/// What `render/edges.rs` draws behind something
+#[derive(Debug, Clone, PartialEq)]
+pub enum Pattern {
+    /// `repeating-linear-gradient`: its angle, and which colors are where, in logical pixels.
+    Lines {
+        angle: f32,
+        stops: Vec<(Color, f32)>,
+    },
+    /// Squares of two colors, each as large as a logical pixel
+    Checks(Color, Color),
 }
 
 /// One of `from-`, `via-` and `to-`
@@ -59,6 +76,7 @@ impl Classes {
                 return true;
             }
             "radial" => Some(Shape::Radial),
+            "checks" => Some(Shape::Checks),
             "conic" => Some(Shape::Conic(0.0)),
             _ => {
                 let linear = name
@@ -77,8 +95,15 @@ impl Classes {
         shape.is_some()
     }
 
+    /// `bg-checks from-white to-black`
+    pub fn pattern(&self) -> Option<Pattern> {
+        let color = |stop: Stop| stop.color.unwrap_or(Color::NONE);
+        let is_checked = self.shape == Some(Shape::Checks);
+        is_checked.then(|| Pattern::Checks(color(self.from), color(self.to)))
+    }
+
     pub fn build(&self) -> Option<Gradient> {
-        let shape = self.shape?;
+        let shape = self.shape.filter(|s| *s != Shape::Checks)?;
         // One end alone fades out.
         let end = |stop: Stop, at: f32| Raw {
             color: stop.color.unwrap_or(Color::NONE),
@@ -101,6 +126,7 @@ impl Classes {
                 let gradient = RadialGradient::new(UiPosition::CENTER, shape, stops);
                 gradient.in_color_space(space).into()
             }
+            Shape::Checks => return None,
             Shape::Conic(start) => ConicGradient::new(UiPosition::CENTER, angular(&stops))
                 .with_start(start)
                 .in_color_space(space)
@@ -188,18 +214,9 @@ fn parse_one(value: &str) -> Option<Gradient> {
     let (name, rest) = value.split_once('(')?;
     let mut parts = split_respecting_parens(rest.strip_suffix(')')?).into_iter();
     let mut parts = parts.by_ref().map(str::trim).peekable();
-    // Everything in front of the first color says what it looks like.
-    let is_color = |part: &str| {
-        tokenize_shadow(part)
-            .iter()
-            .any(|t| parse_color(t).is_some())
-    };
-    let head = parts.next_if(|part| !is_color(part)).unwrap_or_default();
+    let head = parts.next_if(|part| !has_color(part)).unwrap_or_default();
     let words: Vec<&str> = head.split_whitespace().collect();
-    let after = |word: &str| {
-        let at = words.iter().position(|w| *w == word)?;
-        Some(&words[at + 1..])
-    };
+    let after = |word: &str| after(&words, word);
     let space = match after("in").and_then(|w| w.first()) {
         Some(&"oklab") => InterpolationColorSpace::Oklaba,
         Some(&"oklch") => InterpolationColorSpace::Oklcha,
@@ -213,7 +230,7 @@ fn parse_one(value: &str) -> Option<Gradient> {
         let mut color = None;
         let mut places = Vec::new();
         for token in tokenize_shadow(part) {
-            if let Some(c) = parse_color(token) {
+            if let Some(c) = any_color(token) {
                 color = Some(c);
             } else if let Some(at) = parse_val(token).filter(|v| *v != Val::Auto) {
                 places.push(at);
@@ -240,14 +257,7 @@ fn parse_one(value: &str) -> Option<Gradient> {
     let position = UiPosition::TOP_LEFT.at(Val::Percent(x), Val::Percent(y));
     match name {
         "linear-gradient" => {
-            let angle = match after("to") {
-                Some(sides) => towards(sides)?,
-                None => words
-                    .iter()
-                    .find_map(|w| parse_angle(w))
-                    .unwrap_or(TAU / 2.0),
-            };
-            let gradient = LinearGradient::new(angle, stops);
+            let gradient = LinearGradient::new(linear_angle(&words)?, stops);
             Some(gradient.in_color_space(space).into())
         }
         "radial-gradient" => {
@@ -273,6 +283,76 @@ fn parse_one(value: &str) -> Option<Gradient> {
         }
         _ => None,
     }
+}
+
+/// Whether something isn't what is in front of the first color, which says what it all looks like
+fn has_color(part: &str) -> bool {
+    let tokens = tokenize_shadow(part);
+    tokens.iter().any(|t| any_color(t).is_some())
+}
+
+fn after<'a>(words: &'a [&'a str], word: &str) -> Option<&'a [&'a str]> {
+    let at = words.iter().position(|w| *w == word)?;
+    Some(&words[at + 1..])
+}
+
+/// `to right` or `45deg`. Without either, it goes down.
+fn linear_angle(words: &[&str]) -> Option<f32> {
+    match after(words, "to") {
+        Some(sides) => towards(sides),
+        None => Some((words.iter().find_map(|w| parse_angle(w))).unwrap_or(TAU / 2.0)),
+    }
+}
+
+/// The first `repeating-linear-gradient` of those in a `background-gradient`. As it is drawn in whole
+/// pixels, the places in it can only be in `px`.
+pub fn parse_pattern(value: &str) -> Option<Pattern> {
+    let mut parts = split_respecting_parens(value).into_iter().take(MOST);
+    parts.find_map(|part| parse_lines(part.trim()))
+}
+
+fn parse_lines(value: &str) -> Option<Pattern> {
+    let inside = value.strip_prefix("repeating-linear-gradient(")?;
+    let inside = inside.strip_suffix(')')?;
+    let mut parts = split_respecting_parens(inside).into_iter().peekable();
+    let head = parts.next_if(|part| !has_color(part)).unwrap_or_default();
+    let words: Vec<&str> = head.split_whitespace().collect();
+    let mut raw: Vec<(Color, Option<f32>)> = Vec::new();
+    for part in parts {
+        let mut color = None;
+        let mut places = Vec::new();
+        for token in tokenize_shadow(part.trim()) {
+            match (any_color(token), parse_val(token)) {
+                (Some(c), _) => color = Some(c),
+                (_, Some(Val::Px(at))) => places.push(at.clamp(0.0, 1000.0)),
+                _ => return None,
+            }
+        }
+        raw.push((color?, places.first().copied()));
+        // With two places, it has this color from one to the other.
+        raw.extend(places.get(1).map(|at| (raw[raw.len() - 1].0, Some(*at))));
+    }
+    if raw.len() < 2 || raw.len() > MOST_LINES {
+        return None;
+    }
+    raw[0].1.get_or_insert(0.0);
+    // How far it is until it repeats has to be known.
+    raw.last()?.1?;
+    let mut stops: Vec<(Color, f32)> = Vec::new();
+    for (i, (color, at)) in raw.iter().enumerate() {
+        let before = stops.last().map_or(0.0, |s| s.1);
+        let at = at.unwrap_or_else(|| {
+            // Evenly between those that say where they are
+            let next = raw[i..].iter().enumerate();
+            let next = next.filter_map(|(n, (_, at))| Some((n, (*at)?))).next();
+            let (n, next) = next.unwrap_or((0, before));
+            before + (next - before) / (n + 1) as f32
+        });
+        stops.push((*color, at.max(before)));
+    }
+    let angle = linear_angle(&words)?;
+    let period = stops[stops.len() - 1].1 - stops[0].1;
+    (period > 0.0).then_some(Pattern::Lines { angle, stops })
 }
 
 /// The angle of `to top right`
@@ -358,6 +438,50 @@ mod tests {
         assert_eq!(radial.shape, RadialGradientShape::FarthestSide);
         let top_left = UiPosition::TOP_LEFT.at(Val::Percent(0.0), Val::Percent(0.0));
         assert_eq!(radial.position, top_left);
+    }
+
+    #[test]
+    fn those_that_repeat() {
+        let places = |css: &str| -> Vec<f32> {
+            let Some(Pattern::Lines { stops, .. }) = parse_pattern(css) else {
+                return Vec::new();
+            };
+            stops.iter().map(|s| s.1).collect()
+        };
+        let lines = "repeating-linear-gradient(to right, edge-light 0 1px, #0000 1px 3px)";
+        let Some(Pattern::Lines { angle, stops }) = parse_pattern(lines) else {
+            panic!("{lines}")
+        };
+        assert_eq!(angle, LinearGradient::TO_RIGHT);
+        assert_eq!(Some(stops[0].0), any_color("edge-light"));
+        assert_eq!(places(lines), [0.0, 1.0, 1.0, 3.0]);
+        let mixed =
+            "linear-gradient(red, blue), repeating-linear-gradient(red, blue, lime, red 6px)";
+        assert_eq!(places(mixed), [0.0, 2.0, 4.0, 6.0]);
+        assert_eq!(parse(mixed).len(), 1, "that is only the other one");
+        for nothing in [
+            "",
+            "linear-gradient(red, blue)",
+            "repeating-linear-gradient(red, blue)",
+            "repeating-linear-gradient(red, blue 50%)",
+            "repeating-linear-gradient(red 2px, blue 2px)",
+            "repeating-linear-gradient(red 2px)",
+            "repeating-linear-gradient(red, what 2px)",
+        ] {
+            assert_eq!(parse_pattern(nothing), None, "{nothing}");
+        }
+    }
+
+    #[test]
+    fn checks_are_no_gradient() {
+        let mut classes = Classes::default();
+        assert!(classes.shape("checks"));
+        classes.from.color = Some(Color::WHITE);
+        assert_eq!(classes.build(), None);
+        let checks = Pattern::Checks(Color::WHITE, Color::NONE);
+        assert_eq!(classes.pattern(), Some(checks));
+        classes.shape("none");
+        assert_eq!(classes.pattern(), None);
     }
 
     #[test]

@@ -120,6 +120,29 @@ The logo at the start of the menu bar has the color of text. `byo-settings write
 gives it its own colors. `windows` has the
 [buttons and the bar](../windows/WINDOWS.md#our-buttons-on-your-content) of windows.
 
+## Themes
+
+`byo-settings write appearance theme platinum` has everything look different. A theme is a TOML file in `byo-os/themes` of the
+data folders. How to write one is in [`THEMES.md`](../../assets/themes/THEMES.md). `byo-settings` reads them, watches the
+files, and makes these objects:
+
+```
++desktop-theme settings:theme-platinum theme=platinum name="Platinum" schemes=light surface="#dddddd" accent="#5c5cb8" …
++skin settings:skin-button name=button class="bg-control edge-raised"
++palette settings:palette-light color-scheme=light surface="#dddddd" control-radius=4 …
++appearance settings:look theme=platinum color-scheme=light titlebars=always window-buttons=split …
+```
+
+- There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
+  has some of the colors, to draw a small picture with. `mistakes` has a line for each thing in the file that doesn't count.
+- `skin` and `palette` are only there with a theme. The compositor observes them.
+- `appearance` has what the theme says about title bars and so on, unless the domain `appearance` has these keys itself. Its
+  `color-scheme` and `accent` are those of the theme, if that has only one scheme, or an accent color. What someone has chosen
+  stays in the file, and counts again without the theme.
+- Without a theme, or if there is no such file, nothing of this is there.
+
+Nobody else can make a `skin`, `palette` or `desktop-theme`, see [`FIREWALL.md`](../../system/orchestrator/FIREWALL.md).
+
 ## Settings of apps
 
 `byo_kit::settings` makes a window for them out of a list of keys, defaults, labels and controls. It asks for the settings, and

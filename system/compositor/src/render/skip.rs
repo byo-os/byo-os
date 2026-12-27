@@ -35,6 +35,7 @@ use bevy::winit::{EventLoopProxyWrapper, WinitUserEvent};
 
 use crate::buffer::Conversions;
 use crate::frame::FrameRequests;
+use crate::render::edges::EdgesMaterial;
 use crate::render::group::GroupMaterial;
 use crate::render::relief::ReliefMaterial;
 use crate::screenshot::{Parts, ScreenshotRequests};
@@ -240,6 +241,7 @@ fn has_other_picture(world: &World) -> bool {
         || has_messages::<AssetEvent<StandardMaterial>>(world)
         || has_messages::<AssetEvent<GroupMaterial>>(world)
         || has_messages::<AssetEvent<ReliefMaterial>>(world)
+        || has_messages::<AssetEvent<EdgesMaterial>>(world)
         || has_messages::<AssetEvent<TextureAtlasLayout>>(world)
 }
 

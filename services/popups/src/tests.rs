@@ -49,6 +49,21 @@ fn has(out: &str, part: &str) {
     assert!(out.contains(part), "no {part:?} in {out}");
 }
 
+#[track_caller]
+fn has_not(out: &str, part: &str) {
+    assert!(!out.contains(part), "{part:?} in {out}");
+}
+
+#[test]
+fn themes_can_have_plain_menus() {
+    let mut t = start();
+    t.send("+appearance settings:look menu-look=plain");
+    has(&t.send(MENU), "skin-menu skin-menu-plain");
+    let out = t.send("!pointerenter 0 p1-l0-i0");
+    has(&out, "skin-menu-item-active skin-menu-item-plain");
+    has(&out, "skin-menu-item-label-active");
+}
+
 #[test]
 fn a_menu_at_a_point() {
     let mut t = start();
@@ -57,11 +72,12 @@ fn a_menu_at_a_point() {
     has(&out, ".focus p1 seat=c:s");
     let out = t.send("!resize 1 p1-l0 width=200 height=150");
     has(&out, "left-[100px] top-[200px]");
-    has(&t.send("!pointerenter 0 p1-l0-i0"), "bg-highlight");
+    has(&t.send("!pointerenter 0 p1-l0-i0"), "skin-menu-item-active");
     let out = t.send("!click 0 p1-l0-i0 button=0");
     has(&out, "!activate 0 a:one seat=c:s");
     has(&out, "!close 0 a:p reason=done seat=c:s");
     has(&out, "-view p1");
+    has_not(&out, "skin-menu-plain");
     // Its owner is slow.
     assert!(!t.send("!pointerdown 0 p1").contains("!close"));
     t.send("-popup a:p");

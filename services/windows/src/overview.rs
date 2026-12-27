@@ -273,7 +273,7 @@ impl Daemon {
             return Ok(());
         }
         self.restack()?;
-        let class = "absolute left-0 top-0 w-full h-full bg-black/40 backdrop-blur-[14px] \
+        let class = "absolute left-0 top-0 w-full h-full skin-overview \
                      transition-opacity duration-300";
         let back = [
             val("class", class),
@@ -389,11 +389,13 @@ impl Daemon {
             let id = format!("space-card-{}", space.id);
             parts.push(Part::new("view", id, |id, page| {
                 let look = match (is_over, is_current) {
-                    (true, _) => "border-2 border-accent bg-accent/40",
-                    (_, true) => "border-2 border-white/90 bg-white/20",
-                    _ => "border border-white/25 bg-white/10",
+                    (true, _) => "skin-overview-space-over",
+                    (_, true) => "skin-overview-space-current",
+                    _ => "",
                 };
-                let class = format!("absolute rounded-lg overflow-clip pointer-events-auto {look}");
+                let class = format!(
+                    "absolute overflow-clip pointer-events-auto skin-overview-space {look}"
+                );
                 let mut props = card.props().to_vec();
                 props.extend([val("class", class), val("events", "pointerdown")]);
                 page.put_with("view", id, &props, |page| self.draw_card(space.id, page));
@@ -422,11 +424,11 @@ impl Daemon {
             let is_over = over == Some(cards.len() - 1);
             parts.push(Part::new("view", "space-new", |id, page| {
                 let look = match is_over {
-                    true => "border-2 border-accent bg-accent/40",
-                    false => "border border-dashed border-white/40 bg-white/5 hover:bg-white/15",
+                    true => "skin-overview-space skin-overview-space-over",
+                    false => "skin-overview-new-space",
                 };
                 let class = format!(
-                    "absolute flex-row items-center justify-center rounded-lg pointer-events-auto {look}"
+                    "absolute flex-row items-center justify-center pointer-events-auto {look}"
                 );
                 let mut props = card.props().to_vec();
                 props.extend([val("class", class), val("events", "click")]);
@@ -452,8 +454,7 @@ impl Daemon {
                             h: place.size.h + 10.0,
                         },
                     };
-                    let class = "absolute rounded-xl border-[3px] border-accent \
-                                 pointer-events-none";
+                    let class = "absolute skin-overview-ring pointer-events-none";
                     let mut props = around.props().to_vec();
                     props.push(val("class", class));
                     page.put("view", id, &props);
@@ -505,8 +506,8 @@ impl Daemon {
                 },
             };
             let id = format!("{}-mini", window.prefix);
-            let class = "absolute flex-row items-center justify-center rounded-[3px] bg-surface \
-                         border border-line pointer-events-none";
+            let class = "absolute flex-row items-center justify-center skin-overview-mini \
+                         pointer-events-none";
             let mut props = area.props().to_vec();
             props.push(val("class", class));
             page.put_with("view", &id, &props, |page| {
@@ -736,8 +737,8 @@ pub fn overview_focus(daemon: &mut Daemon, seat: &str) -> io::Result<()> {
 /// A round button to close or remove something, at its corner
 fn cross(id: &str, at: Point, side: f64, page: &mut Page) {
     let size = Size { w: side, h: side };
-    let class = "absolute flex-row items-center justify-center rounded-full \
-                 bg-raised hover:bg-control-hover shadow-md pointer-events-auto";
+    let class = "absolute flex-row items-center justify-center skin-overview-close \
+                 pointer-events-auto";
     let mut props = Area { at, size }.props().to_vec();
     props.extend([val("class", class), val("events", "pointerdown,click")]);
     page.put_with("view", id, &props, |page| {
@@ -746,10 +747,9 @@ fn cross(id: &str, at: Point, side: f64, page: &mut Page) {
 }
 
 fn label(id: &str, name: &str, at: Point, width: f64, is_strong: bool, page: &mut Page) {
-    let look = if is_strong {
-        "text-white"
-    } else {
-        "text-white/70"
+    let look = match is_strong {
+        true => "skin-overview-name skin-overview-name-current",
+        false => "skin-overview-name",
     };
     let class = "absolute flex-row justify-center overflow-hidden pointer-events-none";
     let props = [
@@ -759,7 +759,7 @@ fn label(id: &str, name: &str, at: Point, width: f64, is_strong: bool, page: &mu
         val("width", format!("{width:.1}")),
     ];
     page.put_with("view", id, &props, |page| {
-        let class = format!("text-xs whitespace-nowrap {look}");
+        let class = format!("whitespace-nowrap {look}");
         page.text(&format!("{id}-t"), name, &class);
     });
 }
@@ -775,7 +775,7 @@ fn title(id: &str, window: &Window, icon: Option<String>, place: Area, page: &mu
     ];
     page.put_with("view", id, &props, |page| {
         let class = "flex-row items-center gap-1.5 h-6 px-2.5 max-w-full overflow-hidden \
-                     rounded-full bg-raised/90";
+                     skin-overview-title";
         page.view(&format!("{id}-pill"), class, |page| {
             if let Some(icon) = icon {
                 let props = [
@@ -787,7 +787,7 @@ fn title(id: &str, window: &Window, icon: Option<String>, place: Area, page: &mu
             page.text(
                 &format!("{id}-t"),
                 &window.title,
-                "text-xs text-fg whitespace-nowrap",
+                "whitespace-nowrap skin-overview-title-text",
             );
         });
     });

@@ -129,11 +129,11 @@ fn a_well_that_opens() {
 fn a_well_that_is_a_bubble() {
     let mut t = start();
     let out = t.send("?expand 0 app:c kind=color-well value=\"#ff0000\" variant=bubble");
-    has(&out, "w-8 h-8 p-1.5 rounded-full bg-control/50 bubble");
+    has(&out, "w-8 h-8 p-1.5 skin-bubble");
     let out = t.send("!click 0 p1-well");
-    has(&out, "ring-2 ring-accent");
+    has(&out, "skin-well-bubble-active");
     let out = t.send("?expand 1 app:c kind=color-well variant=bubble size=sm disabled");
-    has(&out, "w-7 h-7 p-[5px] rounded-full border border-line/60");
+    has(&out, "w-7 h-7 p-[5px] skin-bubble skin-bubble-disabled");
 }
 
 #[test]
@@ -145,7 +145,7 @@ fn one_panel_for_all_wells_of_an_app() {
     t.send("?expand 1 app:b kind=color-well value=\"#00ff00\" label=Paper");
     let out = t.send("!click 0 p1-well");
     has(&out, "?measure 1 w:a_1-root");
-    has(&out, "ring-accent");
+    has(&out, "skin-well-active");
     let out = t.send(".measure 1 x=100 y=100 width=400 height=300");
     has(&out, "+app-window p3-board title=Ink");
     has(&out, "x=510 y=100");

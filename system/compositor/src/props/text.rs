@@ -13,6 +13,9 @@ pub struct TextProps {
     /// How much space there is around it, for classes such as `md:text-lg`
     #[prop(skip)]
     pub widths: crate::style::breakpoint::Widths,
+    /// What `fg` is there, unless it is that of the theme. See `ink.rs`.
+    #[prop(skip)]
+    pub ink: Option<Color>,
     /// With `truncate`, it ends with an ellipsis if there isn't enough space.
     #[prop(skip)]
     pub is_cut: bool,

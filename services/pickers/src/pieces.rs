@@ -256,8 +256,10 @@ pub fn slider(
     look: &Look,
 ) -> Drawn {
     let class = match is_vertical {
-        true => "relative w-4 h-40 shrink-0 rounded-full border border-line-faint",
-        false => "relative h-4 w-full shrink-0 rounded-full border border-line-faint",
+        true => "relative w-4 h-40 shrink-0 rounded-full rounded-always border border-line-faint",
+        false => {
+            "relative h-4 w-full shrink-0 rounded-full rounded-always border border-line-faint"
+        }
     };
     let mut props = usable(look, class.to_owned(), DRAGGED);
     // Squares can only be seen where the opacity is chosen.
@@ -270,7 +272,8 @@ pub fn slider(
     }
     let gradient = gradient(tone, channel, is_vertical);
     let fill = Part::new("view", format!("{}-fill", look.id), |id, page| {
-        let class = "absolute left-0 top-0 w-full h-full rounded-full pointer-events-none";
+        let class =
+            "absolute left-0 top-0 w-full h-full rounded-full rounded-always pointer-events-none";
         let props = [val("class", class), val("background-gradient", gradient)];
         page.put("view", id, &props);
     });
@@ -285,8 +288,8 @@ pub fn slider(
         let class = format!("absolute {rail} pointer-events-none");
         page.view(id, &class, |page| {
             let class = format!(
-                "absolute {knob} ml-[-8px] mt-[-8px] w-4 h-4 rounded-full border-2 border-white \
-                 shadow-md pointer-events-none"
+                "absolute {knob} ml-[-8px] mt-[-8px] w-4 h-4 rounded-full rounded-always border-2 \
+                 border-white shadow-md pointer-events-none"
             );
             let props = [val("class", class), val(side, percent(value))];
             page.put("view", &format!("{}-knob", look.id), &props);
@@ -297,11 +300,13 @@ pub fn slider(
 
 pub fn wheel(pictures: &mut Pictures, out: &SharedOut, tone: &Tone, look: &Look) -> Drawn {
     let image = pictures.get(out, "wheel", || wheel_picture(WHEEL as usize * 2));
-    let class = format!("relative w-[{WHEEL}px] h-[{WHEEL}px] shrink-0 rounded-full");
+    let class =
+        format!("relative w-[{WHEEL}px] h-[{WHEEL}px] shrink-0 rounded-full rounded-always");
     let mut props = usable(look, class, DRAGGED);
     props.push(image);
     let dark = Part::new("view", format!("{}-dark", look.id), |id, page| {
-        let class = "absolute left-0 top-0 w-full h-full rounded-full bg-black pointer-events-none";
+        let class = "absolute left-0 top-0 w-full h-full rounded-full rounded-always bg-black \
+                     pointer-events-none";
         let opacity = format!("{:.3}", 1.0 - tone.hsb.b);
         page.put("view", id, &[val("class", class), val("opacity", opacity)]);
     });
@@ -313,7 +318,8 @@ pub fn wheel(pictures: &mut Pictures, out: &SharedOut, tone: &Tone, look: &Look)
 
 fn knob(look: &Look, tone: &Tone, (x, y): (f64, f64)) -> Part {
     Part::new("view", format!("{}-knob", look.id), |id, page| {
-        let class = "absolute ml-[-9px] mt-[-9px] w-[18px] h-[18px] rounded-full border-2 border-white shadow-md \
+        let class = "absolute ml-[-9px] mt-[-9px] w-[18px] h-[18px] rounded-full rounded-always \
+                     border-2 border-white shadow-md \
                      pointer-events-none";
         let props = [
             val("class", class),

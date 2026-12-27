@@ -54,6 +54,7 @@ use crate::capture::{self, Alone};
 use crate::props::layer::LayerProps;
 use crate::props::types::ByoTextureFormat;
 use crate::props::view::ViewProps;
+use crate::style::edges::Edges;
 use crate::style::tailwind::TransformStyle;
 use crate::tree::ByoNode;
 
@@ -617,7 +618,11 @@ pub fn arrange_groups(
             &InheritedVisibility,
             Option<&CalculatedClip>,
             (Option<&BoxShadow>, Option<&Outline>),
-            (Option<&BackgroundColor>, Option<&BackgroundGradient>),
+            (
+                Option<&BackgroundColor>,
+                Option<&BackgroundGradient>,
+                Has<Edges>,
+            ),
             Option<&BorderColor>,
             Has<Text>,
             Has<ImageNode>,
@@ -699,7 +704,7 @@ pub fn arrange_groups(
             visible,
             clip,
             (shadow, outline),
-            (color, gradient),
+            (color, gradient, has_edges),
             border,
             text,
             image,
@@ -709,6 +714,7 @@ pub fn arrange_groups(
         {
             let draws = text
                 || image
+                || has_edges
                 || color.is_some_and(|c| !c.is_fully_transparent())
                 || gradient.is_some_and(|g| !g.0.is_empty())
                 || border.is_some_and(|c| !c.is_fully_transparent())

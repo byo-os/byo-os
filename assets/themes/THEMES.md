@@ -1,0 +1,173 @@
+# Themes
+
+A theme says what everything looks like: colors, sizes, fonts, and how buttons, fields, menus, windows and so on are
+drawn. It is one file, and apps know nothing about it. Without one, everything looks as we made it, which is “Standard” in the
+settings.
+
+| File | |
+|---|---|
+| [`ninety-eight.toml`](ninety-eight.toml) | “Ninety-Eight”: gray and square, with two lines around everything that can be pressed |
+| [`platinum.toml`](platinum.toml) | “Platinum”: light gray, with fine lines and small round corners |
+
+They are in the manner of desktops of that time, but all is drawn by us. There are no pictures, fonts or names of the originals
+in them.
+
+## Having another one
+
+Put a file `<id>.toml` into `~/.local/share/byo-os/themes`. It is in the settings, on the page Appearance, at once, and what is
+changed in the file can be seen as soon as it is saved. The same without the settings:
+
+```sh
+byo-settings write appearance theme platinum
+byo-settings delete appearance theme            # ours again
+```
+
+`<id>` has letters, digits, `-` and `_`. If there are several files by the same name, the first of these places counts:
+`~/.local/share/byo-os/themes`, the same in each of `$XDG_DATA_DIRS`, such as `/usr/share/byo-os/themes`, and `assets/themes`, for
+programs that run where they were built.
+
+## What is in the file
+
+```toml
+name = "Mine"
+
+[appearance]
+window-buttons = "right"
+
+[palette]                  # in the light and in the dark
+control-radius = 2
+
+[palette.light]
+surface = "#e8e4d8"
+fg = "#201810"
+
+[palette.dark]
+surface = "#201810"
+fg = "#e8e4d8"
+
+[skins]
+button = "rounded-control bg-control edge-raised"
+button-pressed = "edge-pressed"
+```
+
+All of it is optional. What it doesn't say stays as it is without a theme.
+
+### `[appearance]`
+
+How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
+
+| Key | Values |
+|---|---|
+| `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. `auto` |
+| `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left |
+| `window-title` | `center` or `left` |
+| `window-signs` | what the buttons are: `dots`, `squares` or `boxes` |
+| `scroll-bars` | `overlay`, or `always`, with their own space |
+| `scroll-arrows` | `true` for buttons at their ends |
+| `menu-look` | `glass` or `plain` |
+
+Text size, contrast, less motion and icons aren't up to themes, only to people.
+
+### `[palette]`
+
+The [colors](../../system/compositor/THEME.md) by their names, as `#rgb`, `#rrggbb` or `#rrggbbaa`, and the names of corners and sizes
+as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, too.
+
+| Key | |
+|---|---|
+| `titlebar-end`, `titlebar-inactive-end` | if a title bar goes from one color to another |
+| `on-titlebar`, `on-titlebar-inactive` | the title |
+| `edge-light`, `edge-lighter`, `edge-dark`, `edge-darker` | of hard edges, from the brightest to the darkest |
+| `control-radius`, `check-radius`, `item-radius`, `menu-radius`, `card-radius`, `window-radius` | corners |
+| `control-size`, `control-sm-size`, `control-lg-size`, `control-xl-size`, `check-size`, `item-size`, `track-size` | heights |
+| `control-padding`, `field-padding`, `item-padding`, `menu-padding`, `group-padding` | |
+| `font`, `monospace-font`, `font-size` | A list as in CSS. The first font that is there counts |
+| `corners` | `square`: nothing is round, except for what has the class `rounded-always` |
+| `effects` | `flat`: no bubbles, relief, soft shadows, or blur |
+
+With only one of `[palette.light]` and `[palette.dark]`, there is only that scheme, whatever someone has chosen, and the
+settings say so. If someone wants more contrast, `fg-muted`, `fg-faint` and the colors of lines are ours.
+
+### `[skins]`
+
+Apps and daemons only say what something is, such as `skin-button`. A skin is the list of classes that this stands for, as
+in any `class`. It replaces ours completely, so say all that it needs.
+
+- States are more classes after the first one: `skin-button skin-button-hover`. They only have to say what is different.
+- Classes can begin with `light:`, `dark:`, `multicolor:`, `contrast-more:`, `motion-reduce:` and `motion-safe:`.
+- `edge-raised`, `edge-sunken`, `edge-field`, `edge-pressed`, `edge-etched` and `edge-none` are hard edges. Others are
+  `edge-[edge-light_edge-dark,#fff_#808080]`: rings from the outside in, each with a color for the top and left, and one for the
+  bottom and right.
+- `bg-[repeating-linear-gradient(to_bottom,#fff_0px_1px,#777_1px_2px)]` has lines, and `bg-checks from-white to-surface` checks. In
+  brackets, `_` is a space.
+- `edge-dotted` is one more line of dots, for what has the focus.
+- Some text has skins of its own, with `-label` or `-text` in their names. All other text, such as what apps have in lists, gets
+  its color from `inside-fg-white`, `inside-fg-on-accent` and so on in the skin of what it is in: `list-selected = "bg-accent inside-fg-white"`.
+- `inside-fg-normal` ends that. What has a background of its own needs it, as it can be in a selected row, too: `button`, `bubble`,
+  `group`, `select`, `segmented`, `tab-bar`, `stepper`, `field`, `field-inline`, `field-bubble`, `well`, `font-well` and `card`. Ours have
+  it, but a skin replaces them. `inside-fg-inherit` takes it back, for `button-ghost`, which comes after `button`.
+- `window-frame` is on top of the window, and 4 px wider at each side. So it has to be hollow: `border-4 border-surface edge-raised`.
+
+More about these classes is in the [`THEMES.md`](../../system/compositor/THEMES.md) of the compositor.
+
+## What a skin can have
+
+Themes also change what asks for permissions and passwords. So they are only about how something looks. They can't hide
+it, move it, or make it so small that nobody sees it, and `byo-settings` leaves out all classes but these:
+
+- colors, gradients, borders and rings of up to 4 px, corners, edges, shadows, bubbles and so on, fonts, and transitions
+- `opacity-40` and more, and text in colors that one sees through as little as that
+- text from `text-xs` to `text-xl`
+- paddings, margins and gaps of up to 16 px
+- heights from 16 to 48 px, but not for what is around something else, such as `alert` and `menu`
+- `window-frame` and `overview-ring` only have what is at their edges: no backgrounds, and no shadows, which would be on top of the window
+- any size from 1 to 48 px, `rotate-45`, and negative margins, only for small parts: `scroll-…`, `slider-…`, `progress-…`,
+  `checkbox…`, `radio…`, `switch…`, `stepper…`, `window-button…`, `select-sign` and separators
+
+Besides `inside-fg-…`, it can't know which text ends up on which color of a skin. So only use themes of people that you trust, as with fonts.
+
+## Mistakes
+
+A file that isn't right never leaves anyone with a desktop that they can't use. What is wrong is in the log of `byo-settings`, with
+its line, and the settings show the first one. The rest of the file counts.
+
+- Lines that aren't TOML are left out.
+- Sizes have to be in a range that makes sense, such as 18 to 40 for `control-size`.
+- Text has to be readable: `fg` needs a contrast of 4.5 on `surface`, `raised`, `field` and `control`, and `on-accent` 3 on
+  `accent`. If it isn't, both colors are ours. Ours count for this as well if a theme only has one of the two.
+- `inside-fg-…` needs a contrast of 3 on the `bg-…` of the same skin, if both are plain colors. If it hasn't, ours counts instead of that
+  skin.
+
+## Names of skins
+
+| What | Skins |
+|---|---|
+| Buttons | `button` `button-hover` `button-pressed` `button-disabled` `button-focus`. With what comes on top of them: `button-primary` `button-primary-hover` `button-primary-pressed` `button-primary-disabled` `button-danger` `button-danger-hover` `button-danger-pressed` `button-danger-disabled` `button-ghost` `button-ghost-hover` `button-ghost-pressed` `button-ghost-disabled` |
+| Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled` |
+| Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
+| On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
+| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line` `toolbar` |
+| Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` |
+| Where one drops a color or a font | `well` `well-active` `well-disabled` `well-bubble-active` `font-well` `font-well-hover` `font-well-active` `font-well-disabled` |
+| All controls | `focus-ring` `control-label` `control-label-disabled` `control-disabled` |
+| Check boxes | `checkbox` `checkbox-hover` `checkbox-on` `checkbox-on-hover` `checkbox-disabled` `checkbox-sign` |
+| Radio buttons | `radio` `radio-hover` `radio-on` `radio-on-hover` `radio-sign` |
+| Switches | `switch` `switch-hover` `switch-on` `switch-on-hover` `switch-knob` |
+| Choosing from a menu | `select` `select-hover` `select-disabled` `select-bubble-hover` `select-button` `select-sign` |
+| Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled` |
+| Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob` `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
+| One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-label` `tab-label-hover` `tab-label-selected` |
+| Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged` |
+| Lists | `list` `list-header` `list-header-cell` `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
+| Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected` |
+| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `popover` |
+| Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` |
+| Dock and launcher | `dock` `dock-item` `launcher` |
+| Windows | `window` `window-active` `window-frame` `window-frame-active` `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
+| Their buttons, as squares and boxes | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-sign` `window-sign-inactive` |
+| Their buttons, as dots | `window-tray` `window-dot` `window-dot-active` `window-handle` `window-handle-resting` |
+| Going from one to another | `switcher` `switcher-item` `switcher-item-active` `switcher-text` `switcher-text-active` `overview` `overview-name` `overview-name-current` `overview-title` `overview-title-text` `overview-close` `overview-mini` `overview-ring` `overview-space` `overview-space-current` `overview-space-over` `overview-new-space` |
+| Halves of the screen, and dragging | `snap` `snap-picker` `snap-tile` `snap-tile-chosen` `snap-tile-other` `drag-file` |
+| Scroll bars | `scroll-track` `scroll-track-idle` `scroll-thumb` `scroll-thumb-hover` `scroll-thumb-pressed` `scroll-thumb-hidden` `scroll-button` `scroll-button-pressed` `scroll-sign` |
+
+A name that nobody uses does nothing.

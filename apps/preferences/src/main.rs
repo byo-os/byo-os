@@ -18,6 +18,7 @@ mod side;
 mod spelling;
 #[cfg(test)]
 mod tests;
+mod themes;
 mod typing;
 mod windows;
 
@@ -37,6 +38,7 @@ use privacy::Privacy;
 use programs::Programs;
 use settings::Settings;
 use spelling::Spelling;
+use themes::Themes;
 use typing::Typing;
 
 const APP: &str = "org.byo.Preferences";
@@ -77,7 +79,9 @@ struct App {
     facts: Facts,
     /// What is open: `settings` and `about`
     windows: BTreeSet<&'static str>,
-    themes: Vec<(String, String)>,
+    /// Those for icons
+    icon_themes: Vec<(String, String)>,
+    themes: Themes,
     hardware: Hardware,
     typing: Typing,
     spelling: Spelling,
@@ -113,6 +117,7 @@ impl App {
             em.observe_many(&defaults::OBSERVED)?;
             em.observe_many(&privacy::OBSERVED)?;
             em.observe(programs::OBSERVED)?;
+            em.observe(themes::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         settings.start(&out);
@@ -126,7 +131,8 @@ impl App {
             logo: None,
             facts: about::facts(),
             windows: BTreeSet::new(),
-            themes: looks::icon_themes(),
+            icon_themes: looks::icon_themes(),
+            themes: Themes::default(),
             hardware: Hardware::default(),
             typing,
             spelling: Spelling::new(spelling::installed(&byo_kit::types::data_folders())),
@@ -290,7 +296,7 @@ impl App {
             return page.text("nobody", text, "text-sm text-fg-muted");
         }
         match name {
-            "looks" => looks::draw(&self.look.props, &self.themes, page),
+            "looks" => looks::draw(&self.look.props, &self.themes, &self.icon_themes, page),
             "pointer" => pointer::draw(&self.look.props, page),
             "desktop" => desktop::draw(&self.settings, page),
             "dock" => dock::draw(&self.settings, page),
@@ -458,7 +464,8 @@ impl App {
             self.draw();
             return true;
         }
-        let new = looks::event(kind, id, props, &self.out);
+        let new = self.themes.event(kind, id);
+        let new = new.or_else(|| looks::event(kind, id, props, &self.out));
         if let Some(new) = new.or_else(|| pointer::event(kind, id, props, &self.out)) {
             self.look.set(new, &self.out);
             return true;
@@ -632,6 +639,14 @@ impl App {
                     if privacy::OBSERVED.contains(&kind.as_ref()) =>
                 {
                     self.privacy.update(command);
+                    has_changed = true;
+                }
+                Command::Upsert { ref kind, .. }
+                | Command::Patch { ref kind, .. }
+                | Command::Destroy { ref kind, .. }
+                    if kind == themes::OBSERVED =>
+                {
+                    self.themes.update(command);
                     has_changed = true;
                 }
                 Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }

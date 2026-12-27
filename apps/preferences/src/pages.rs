@@ -74,7 +74,8 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 65] = [
+pub static SETTINGS: [Setting; 66] = [
+    ("looks", "theme", "Theme", "style skin retro classic ninety-eight platinum"),
     ("looks", "scheme", "Dark or light", "colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
     ("looks", "icons", "Icons", "theme"),

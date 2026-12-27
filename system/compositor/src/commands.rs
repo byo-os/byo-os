@@ -31,6 +31,7 @@ use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::render::window::WindowRender;
 use crate::scroll_message::{Reveal, ScrollMessage};
+use crate::style::look::{PaletteProps, SkinProps};
 use crate::style::tailwind::class_order;
 use crate::style::theme::{AppearanceProps, Made};
 use crate::text::TextRequest;
@@ -515,6 +516,8 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         }
         "drag" => set_component::<DragProps>(world, entity, props, replace),
         "appearance" => set_component::<AppearanceProps>(world, entity, props, replace),
+        "skin" => set_component::<SkinProps>(world, entity, props, replace),
+        "palette" => set_component::<PaletteProps>(world, entity, props, replace),
         "shortcut" => set_component::<ShortcutProps>(world, entity, props, replace),
         "font" => set_component::<FontProps>(world, entity, props, replace),
         "font-library" => set_component::<FontLibraryProps>(world, entity, props, replace),
@@ -628,13 +631,15 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             world.entity_mut(entity).insert(SeatMember::default());
         }
         "seat" => {}
-        "appearance" | "shortcut" => {
+        "appearance" | "skin" | "palette" | "shortcut" => {
             let mut all = world.query::<&Made>();
             let last = all.iter(world).map(|m| m.0).max().unwrap_or(0);
             let mut entity = world.entity_mut(entity);
             entity.insert(Made(last + 1));
             match kind {
                 "appearance" => entity.insert(AppearanceProps::default()),
+                "skin" => entity.insert(SkinProps::default()),
+                "palette" => entity.insert(PaletteProps::default()),
                 _ => entity.insert(ShortcutProps::default()),
             };
         }

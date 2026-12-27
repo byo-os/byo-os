@@ -31,6 +31,8 @@ rules = [
   "deny  observe @shown,ime",
   "deny  observe network,bluetooth-device,calendar,reminder-list,address-book",
   "deny  observe @decisions",
+  # They change how everything looks, also what asks for permissions and passwords.
+  "deny  make    skin,palette,desktop-theme",
   "allow event   *!*",
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",

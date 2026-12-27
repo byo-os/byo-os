@@ -779,7 +779,7 @@ impl Annotate {
                     let props = [
                         val(
                             "class",
-                            "absolute rounded-full bg-white border-2 border-accent shadow",
+                            "absolute rounded-full rounded-always bg-white border-2 border-accent shadow",
                         ),
                         val("left", at(dot.x)),
                         val("top", at(dot.y)),

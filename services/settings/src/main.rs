@@ -3,6 +3,7 @@
 
 mod command;
 mod store;
+mod themes;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::io;
@@ -13,9 +14,11 @@ use std::time::Duration;
 
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::Page;
 use byo_kit::props::get;
 
 use store::{Domain, Edit, Setting, Store, kind_of};
+use themes::Themes;
 
 /// Domains that everyone sees as an object: its type, and what it is called
 const OBJECTS: [(&str, &str, &str); 2] = [
@@ -47,8 +50,11 @@ struct Listed {
 struct Settings {
     out: SharedOut,
     store: Store,
+    themes: Themes,
     /// The props of each object, as they were sent
     shown: [Vec<Prop>; OBJECTS.len()],
+    /// The same for those of themes, by their types and IDs
+    shown_themes: BTreeMap<(&'static str, String), Vec<Prop>>,
     wishes: BTreeMap<String, Wish>,
     changes: u64,
     /// By their names
@@ -74,11 +80,13 @@ impl Wish {
 }
 
 impl Settings {
-    fn new(out: SharedOut, store: Store) -> Self {
+    fn new(out: SharedOut, store: Store, themes: Themes) -> Self {
         Self {
             out,
             store,
+            themes,
             shown: Default::default(),
+            shown_themes: BTreeMap::new(),
             wishes: BTreeMap::new(),
             changes: 0,
             listed: BTreeMap::new(),
@@ -103,8 +111,10 @@ impl Settings {
     /// Tell everyone what is different.
     fn show(&mut self) {
         for (i, (domain, kind, id)) in OBJECTS.into_iter().enumerate() {
-            let all = self.store.all(domain).into_iter();
-            let props: Vec<_> = all
+            let all = self.store.all(domain);
+            let own: Vec<String> = all.iter().map(|(key, _)| key.clone()).collect();
+            let mut props: Vec<_> = all
+                .into_iter()
                 .filter_map(|(key, setting)| {
                     let is_prop = key.starts_with(|c: char| c.is_ascii_alphabetic());
                     match (setting.kind, setting.value.as_str()) {
@@ -115,10 +125,16 @@ impl Settings {
                     }
                 })
                 .collect();
+            let mut page = Page::new(());
+            if domain == "appearance" {
+                self.show_theme(&mut props, &own, &mut page);
+            }
             if props != self.shown[i] {
-                self.out.batch(|em| em.upsert(kind, id, &props));
+                page.put(kind, id, &props);
                 self.shown[i] = props;
             }
+            // Everything that is about the look at once, so nobody sees only half of it
+            page.send(&self.out);
         }
         for (id, wish) in &mut self.wishes {
             let found = self.store.get(wish.domain(id), wish.of("key"));
@@ -142,6 +158,31 @@ impl Settings {
             wish.told = Some(found);
         }
         self.show_domains();
+    }
+
+    /// What the theme has to say about the appearance, and its other objects. `own` are the keys that are chosen.
+    fn show_theme(&mut self, props: &mut Vec<Prop>, own: &[String], page: &mut Page) {
+        let theme = self.themes.get(get(props, "theme").unwrap_or_default());
+        let mut new: BTreeMap<_, _> = self.themes.iter().map(|(id, t)| t.listed(id)).collect();
+        match theme {
+            Some(theme) => {
+                new.extend(theme.objects(get(props, "contrast") == Some("high")));
+                theme.apply(props, own);
+            }
+            // Ours has no name. It also counts if the file isn't there any more.
+            None => props.retain(|p| p.key() != "theme"),
+        }
+        for (kind, id) in self.shown_themes.keys() {
+            if !new.contains_key(&(*kind, id.clone())) {
+                page.remove(kind, id);
+            }
+        }
+        for (object, props) in &new {
+            if self.shown_themes.get(object) != Some(props) {
+                page.put(object.0, &object.1, props);
+            }
+        }
+        self.shown_themes = new;
     }
 
     /// There is an object for each domain, which has another version if anything in it changes.
@@ -273,7 +314,10 @@ impl Settings {
     fn update(&mut self, input: Input) {
         let commands = match input {
             Input::Commands(commands) => commands,
-            Input::Changed => return self.store.read(),
+            Input::Changed => {
+                self.themes.read();
+                return self.store.read();
+            }
         };
         for command in commands {
             match command {
@@ -330,7 +374,7 @@ impl Settings {
     }
 }
 
-fn watch(folders: &[PathBuf], sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
+fn watch(folders: [&[PathBuf]; 2], sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
     use notify::Watcher;
     let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
         if event.is_ok_and(|e| !e.kind.is_access()) {
@@ -338,10 +382,11 @@ fn watch(folders: &[PathBuf], sender: Sender<Input>) -> Option<notify::Recommend
         }
     })
     .ok()?;
-    for (i, folder) in folders.iter().enumerate() {
-        if i == 0 {
-            let _ = std::fs::create_dir_all(folder);
-        }
+    // Those of the person are the first ones. Something can be put there later.
+    for folder in folders.iter().filter_map(|f| f.first()) {
+        let _ = std::fs::create_dir_all(folder);
+    }
+    for folder in folders.into_iter().flatten() {
         if folder.is_dir()
             && let Err(e) = watcher.watch(folder, notify::RecursiveMode::NonRecursive)
         {
@@ -353,8 +398,9 @@ fn watch(folders: &[PathBuf], sender: Sender<Input>) -> Option<notify::Recommend
 
 fn run(store: Store) {
     let (sender, inputs) = mpsc::channel();
-    let _watcher = watch(store.folders(), sender.clone());
-    let mut settings = Settings::new(SharedOut::new(io::stdout()), store);
+    let themes = Themes::new(Themes::usual_folders());
+    let _watcher = watch([store.folders(), themes.folders()], sender.clone());
+    let mut settings = Settings::new(SharedOut::new(io::stdout()), store, themes);
     settings.start();
     settings.show();
     std::thread::spawn(move || {
@@ -406,7 +452,7 @@ mod tests {
     fn everyone_hears_about_what_they_asked_for() {
         let folder = std::env::temp_dir().join(format!("byo-settings-{}", std::process::id()));
         let (out, take) = byo_kit::out::test_out();
-        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]));
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
         let mut send = |text: &str| {
             settings.update(Input::Commands(parse(text).unwrap()));
             settings.show();
@@ -447,10 +493,70 @@ mod tests {
     }
 
     #[test]
+    fn themes() {
+        let folder = std::env::temp_dir().join(format!("byo-themes-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let file = folder.join("old.toml");
+        let text = "name = \"Old\"\n[appearance]\ntitlebars = \"always\"\n[palette.light]\naccent = \"#000080\"\n\
+                    [skins]\nbutton = \"edge-raised\"\n";
+        std::fs::write(&file, text).unwrap();
+        let (out, take) = byo_kit::out::test_out();
+        let store = Store::new(vec![folder.join("settings")]);
+        let mut settings = Settings::new(out, store, Themes::new(vec![folder.clone()]));
+        let mut send = |input: Input| {
+            settings.update(input);
+            settings.show();
+            take()
+        };
+        let set = |text: &str| Input::Commands(parse(text).unwrap());
+        let has = |out: &str, part: &str| assert!(out.contains(part), "no {part} in {out}");
+
+        // Nothing is different without one.
+        let out = send(set(""));
+        has(
+            &out,
+            "+desktop-theme theme-old theme=old name=Old schemes=light",
+        );
+        assert!(!out.contains("+skin") && !out.contains("+palette"), "{out}");
+        assert!(
+            out.contains("color-scheme=dark") && !out.contains("titlebars"),
+            "{out}"
+        );
+
+        let out = send(set(".set settings:look theme=old"));
+        has(&out, "+skin skin-button name=button class=edge-raised");
+        has(
+            &out,
+            "+palette palette-light color-scheme=light accent=\"#000080\"",
+        );
+        has(
+            &out,
+            "+appearance look accent=\"#000080\" color-scheme=light",
+        );
+        has(&out, "theme=old titlebars=always");
+        let out = send(set(".set settings:look titlebars=auto"));
+        has(&out, "titlebars=auto");
+
+        std::fs::write(&file, text.replace("edge-raised", "edge-field")).unwrap();
+        let out = send(Input::Changed);
+        has(&out, "class=edge-field");
+        assert!(!out.contains("+palette"), "{out}");
+
+        // It is also gone if there is no such file.
+        std::fs::remove_file(&file).unwrap();
+        let out = send(Input::Changed);
+        has(&out, "-skin skin-button");
+        has(&out, "-palette palette-light");
+        has(&out, "-desktop-theme theme-old");
+        has(&out, "accent=multicolor color-scheme=dark");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
     fn whole_domains() {
         let folder = std::env::temp_dir().join(format!("byo-whole-{}", std::process::id()));
         let (out, take) = byo_kit::out::test_out();
-        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]));
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
         let mut send = |text: &str| {
             settings.update(Input::Commands(parse(text).unwrap()));
             settings.show();

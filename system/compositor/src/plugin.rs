@@ -18,6 +18,7 @@ use crate::io::{self, ByoBatch};
 use crate::kitty_gfx;
 use crate::measure;
 use crate::render::backdrop::GroupPlugin;
+use crate::render::edges;
 use crate::render::group;
 use crate::render::relief;
 use crate::render::skip::NeedsFrame;
@@ -145,6 +146,7 @@ pub fn add_object_systems(app: &mut App) {
                 style::theme::tell_theme,
                 style::breakpoint::inherit,
                 style::safe::inherit_safe_areas,
+                style::ink::inherit,
                 style::reconcile_views,
                 tree::remove_left,
             )
@@ -196,6 +198,12 @@ pub fn add_object_systems(app: &mut App) {
             .after(UiSystems::PostLayout)
             .after(UiSystems::Stack)
             .after(VisibilitySystems::VisibilityPropagate)
+            .before(AssetEventSystems),
+    )
+    .add_systems(
+        PostUpdate,
+        edges::draw_edges
+            .after(UiSystems::PostLayout)
             .before(AssetEventSystems),
     )
     .add_systems(

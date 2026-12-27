@@ -208,10 +208,8 @@ impl Daemon {
         // In front of everything
         let around = [val("class", class), val("order", "1500000")];
         page.put_with("view", "switcher", &around, |page| {
-            let class = "flex-row flex-wrap justify-center max-w-[90%] p-3 gap-1 rounded-[26px] \
-                         bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
-                         backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
-                         dark:film-40 ripple shadow-xl";
+            let class = "flex-row flex-wrap justify-center max-w-[90%] p-3 gap-1 \
+                         skin-switcher";
             page.view("switcher-all", class, |page| {
                 for (i, w) in switcher.windows.iter().enumerate() {
                     let Some(window) = self.windows.get(w) else {
@@ -222,12 +220,12 @@ impl Daemon {
                     let name = app.unwrap_or_else(|| window.title.clone());
                     let is_chosen = i == switcher.at;
                     let (back, strong) = match is_chosen {
-                        true => ("bg-highlight", "text-fg"),
-                        false => ("", "text-fg-muted"),
+                        true => ("skin-switcher-item-active", "skin-switcher-text-active"),
+                        false => ("", ""),
                     };
                     let id = format!("switcher-{i}");
                     let class = format!(
-                        "flex-col items-center gap-1.5 w-28 pt-3 pb-2 px-2 rounded-concentric {back}"
+                        "flex-col items-center gap-1.5 w-28 pt-3 pb-2 px-2 skin-switcher-item {back}"
                     );
                     page.view(&id, &class, |page| {
                         let icon = self.icon_of(w);
@@ -235,7 +233,7 @@ impl Daemon {
                         let mut props = vec![val("class", format!("w-16 h-16 {look}"))];
                         props.extend(icon.map(|icon| val("background-image", icon)));
                         page.put("view", &format!("{id}-icon"), &props);
-                        let class = format!("text-xs whitespace-nowrap {strong}");
+                        let class = format!("whitespace-nowrap skin-switcher-text {strong}");
                         let clip = "max-w-full overflow-hidden";
                         page.view(&format!("{id}-clip"), clip, |page| {
                             page.text(&format!("{id}-name"), &name, &class);

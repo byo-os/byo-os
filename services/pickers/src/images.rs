@@ -861,7 +861,7 @@ fn draw_part(id: &str, part: Rect, space: (f64, f64), hole: Option<Prop>, page: 
     place("edge", "border border-white/90", part, None);
     let corners = [(left, top), (right, top), (left, bottom), (right, bottom)];
     for (i, (x, y)) in corners.into_iter().enumerate() {
-        let class = "rounded-full bg-white shadow-md";
+        let class = "rounded-full rounded-always bg-white shadow-md";
         place(
             &format!("corner{i}"),
             class,

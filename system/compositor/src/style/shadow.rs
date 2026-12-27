@@ -8,6 +8,7 @@ use bevy::prelude::*;
 use crate::props::types::{ByoShadow, parse_val};
 use crate::render::group::{DropShadow, Line, Outlines, Width};
 use crate::style::color::parse_color;
+use crate::style::tailwind::any_color;
 
 /// Parse a CSS `box-shadow` value into a list of shadows.
 ///
@@ -111,7 +112,7 @@ fn parse_single_shadow(s: &str) -> Option<ByoShadow> {
             inset = true;
         } else if let Some(val) = try_parse_length(token) {
             lengths.push(val);
-        } else if let Some(c) = parse_color(token) {
+        } else if let Some(c) = any_color(token) {
             color = Some(c);
         }
         // Unknown tokens silently ignored

@@ -16,6 +16,8 @@ use crate::{flag, number, prop};
 
 /// Height of the title bar.
 pub const BAR: f64 = 36.0;
+/// How thick the frame is that some themes have. It is around the window, and takes nothing from it.
+const FRAME: f64 = 4.0;
 /// How far from the edge a window can be grabbed to resize it.
 const GRIP: f64 = 6.0;
 /// No window gets smaller than this by dragging.
@@ -171,6 +173,8 @@ pub struct Window {
     pub pid: Option<u32>,
     /// An image, if the app isn't known by one
     pub icon: Option<String>,
+    /// The one in the title bar, if the look has any there
+    pub app_icon: Option<String>,
     /// Docks don't show it, as it belongs to the desktop.
     pub is_unlisted: bool,
     pub parent: Option<String>,
@@ -202,6 +206,8 @@ pub struct Window {
     asked: Option<Point>,
     /// It has been somewhere before the daemon was started again.
     is_restored: bool,
+    /// The height of the title bar that it had then
+    old_bar: Option<f64>,
     pub mode: Mode,
     /// What it goes back to from the full screen.
     pub mode_before: Mode,
@@ -264,6 +270,7 @@ impl Window {
             app: String::new(),
             pid: None,
             icon: None,
+            app_icon: None,
             is_unlisted: false,
             parent: None,
             decorations: Decorations::Bar,
@@ -283,6 +290,7 @@ impl Window {
             is_placed: false,
             asked: None,
             is_restored: false,
+            old_bar: None,
             mode: Mode::Floating,
             mode_before: Mode::Floating,
             floating: Default::default(),
@@ -337,7 +345,24 @@ impl Window {
         window.order = value("order") as i64;
         window.is_placed = !flag(saved, "unplaced");
         window.is_restored = window.is_placed;
+        window.old_bar = number(saved, "bar").filter(|_| window.is_placed);
         window
+    }
+
+    /// One from before a crash was saved with the title bar of a theme that isn't known yet, or not any
+    /// more. Its content stays where it is.
+    pub fn use_bar(&mut self) {
+        if let Some(old) = self.old_bar.take() {
+            self.move_frame(old - self.usual_bar());
+        }
+    }
+
+    /// The title bar is `by` lower than before.
+    pub fn move_frame(&mut self, by: f64) {
+        self.floating.0.y += by;
+        if self.mode == Mode::Floating && self.is_placed {
+            self.at.y += by;
+        }
     }
 
     /// Everything that the app doesn't know.
@@ -356,6 +381,7 @@ impl Window {
             ("floating-height", size.h),
             ("order", self.order as f64),
             ("space", self.home as f64),
+            ("bar", self.usual_bar()),
         ] {
             props.push(Prop::val(name, format!("{value}")));
         }
@@ -479,7 +505,7 @@ impl Window {
     /// Where a sheet of this size goes that belongs to this window
     pub fn place_for_sheet(&self, size: Size, free: Area) -> Point {
         let bar = match (self.decorations, self.place) {
-            (Decorations::Overlay, _) => self.bar_height,
+            (Decorations::Overlay, _) => self.bar() + self.bar_height,
             // The buttons are in the middle of it.
             (Decorations::None, Some([_, top, _, height])) => 2.0 * top + height,
             (Decorations::None, _) if self.mode != Mode::Fullscreen => OWN_BAR,
@@ -495,9 +521,18 @@ impl Window {
 
     /// The height of the title bar, if there is one.
     pub fn bar(&self) -> f64 {
-        match self.decorations == Decorations::Bar && self.mode != Mode::Fullscreen {
-            true => BAR,
-            false => 0.0,
+        match self.mode {
+            Mode::Fullscreen => 0.0,
+            _ => self.usual_bar(),
+        }
+    }
+
+    /// The one that it has outside of the full screen
+    pub fn usual_bar(&self) -> f64 {
+        match self.decorations {
+            Decorations::Bar => self.look.bar(),
+            Decorations::Overlay if self.look.has_titlebars => self.look.bar(),
+            _ => 0.0,
         }
     }
 
@@ -595,11 +630,23 @@ impl Window {
 
     fn frame_class(&self) -> String {
         let shown = if self.is_gone { "hidden" } else { "" };
-        format!("absolute {shown} {}", self.corners())
+        let look = match (self.decorations, self.active) {
+            (Decorations::None, _) => "",
+            (Decorations::Sheet, _) => "skin-sheet",
+            (_, true) => "skin-window skin-window-active",
+            (_, false) => "skin-window",
+        };
+        format!("absolute {shown} {} {look}", self.corners())
+    }
+
+    /// It has a frame around it, instead of a shadow and lines.
+    fn has_frame(&self) -> bool {
+        self.look.has_frame() && !self.is_undecorated()
     }
 
     fn corners(&self) -> &'static str {
         match self.radius() > 0.0 || self.shift.is_lifted {
+            _ if self.has_frame() => "",
             true if self.is_sheet() => "rounded-b-window",
             true => "rounded-window",
             false => "",
@@ -617,6 +664,7 @@ impl Window {
             false => "0 10px 30px rgba(0,0,0,0.5)",
         };
         let shape = match self.mode {
+            _ if self.has_frame() => Shape::Own,
             Mode::Floating if self.is_undecorated() => self.shape,
             Mode::Floating => Shape::Rect,
             // One sees what is behind it.
@@ -639,6 +687,18 @@ impl Window {
     fn line_props(&self) -> [Prop; 2] {
         let is_shown =
             self.mode == Mode::Floating && (!self.is_undecorated() || self.shape == Shape::Rect);
+        if self.has_frame() {
+            let look = match (is_shown, self.active) {
+                (false, _) => "hidden",
+                (_, true) => "skin-window-frame skin-window-frame-active",
+                (_, false) => "skin-window-frame",
+            };
+            let class = format!(
+                "absolute left-[-{FRAME}px] top-[-{FRAME}px] right-[-{FRAME}px] bottom-[-{FRAME}px] \
+                 pointer-events-none {look}"
+            );
+            return [Prop::val("class", class), Prop::val("outline", "none")];
+        }
         let class = format!(
             "absolute left-0 top-0 w-full h-full pointer-events-none {}",
             self.corners()
@@ -647,28 +707,10 @@ impl Window {
         [Prop::val("class", class), Prop::val("outline", outline)]
     }
 
-    fn bar_class(&self) -> String {
-        let look = if self.active {
-            "bg-titlebar border-line"
-        } else {
-            "bg-titlebar-inactive border-line"
-        };
-        let corners = match self.mode {
-            Mode::Floating => "rounded-t-window",
-            _ => "",
-        };
-        // The title is in the middle, unless there is hardly any space next to the buttons.
-        let paddings = match (self.size.w < 300.0, self.look.is_right) {
-            (false, _) => "px-24",
-            (_, false) => "pl-24 pr-3",
-            (_, true) => "pl-3 pr-24",
-        };
-        format!("relative flex-row items-center justify-center w-full {paddings} {corners} {look}")
-    }
-
     /// Radius of the corners at the bottom, which the app has to round itself.
     pub fn radius(&self) -> f64 {
         match (self.is_undecorated(), self.mode) {
+            _ if self.look.has_frame() => 0.0,
             (false, Mode::Floating) => 12.0,
             _ => 0.0,
         }
@@ -709,11 +751,16 @@ impl Window {
     }
 
     /// What a sheet comes out of is above it, and casts a shadow.
-    fn shade_props(&self) -> [Prop; 2] {
+    fn shade_props(&self) -> [Prop; 3] {
         let moves = self.growing("opacity 350ms ease-in-out", &["width"]);
+        let shadow = match self.has_frame() {
+            true => "none",
+            false => "0 1px 5px rgba(0,0,0,0.35)",
+        };
         [
             length("width", self.drawn().w),
             Prop::val("transition", moves),
+            Prop::val("box-shadow", shadow),
         ]
     }
 
@@ -729,12 +776,13 @@ impl Window {
 
     /// Whether the content is in a view as large as the frame, which can cut it off while that gets
     /// another size.
-    fn has_mask(&self) -> bool {
+    pub fn has_mask(&self) -> bool {
         self.is_sheet() || (!self.resizable && !self.is_undecorated())
     }
 
     fn mask_props(&self) -> [Prop; 3] {
         let corners = match self.bar() > 0.0 && self.mode == Mode::Floating {
+            _ if self.has_frame() => "",
             true => "rounded-b-window",
             false => self.corners(),
         };
@@ -789,14 +837,7 @@ impl Window {
         em.patch("view", &root, &self.edges())?;
         em.patch("view", &format!("{}-line", self.prefix), &self.line_props())?;
         if self.bar() > 0.0 {
-            let bar = format!("{}-bar", self.prefix);
-            let title = format!("{}-title", self.prefix);
-            let class = self.bar_class();
-            let title_class = self.title_class();
-            byo_write!(em,
-                @view {bar.as_str()} class={class}
-                @text {title.as_str()} class={title_class}
-            )?;
+            self.draw_bar(em)?;
         }
         em.patch(
             "view",
@@ -804,13 +845,6 @@ impl Window {
             &self.content_props(),
         )?;
         self.draw_controls(em)
-    }
-
-    fn title_class(&self) -> &'static str {
-        match self.active {
-            true => "text-sm whitespace-nowrap text-fg",
-            false => "text-sm whitespace-nowrap text-fg-faint",
-        }
     }
 
     /// What the content has to know if something is on top of it. What it doesn't do with clicks
@@ -835,7 +869,6 @@ impl Window {
                 Prop::val("class", "absolute pointer-events-none"),
                 length("top", -4.0),
                 length("height", 4.0),
-                Prop::val("box-shadow", "0 1px 5px rgba(0,0,0,0.35)"),
                 Prop::val("enter", "opacity-0"),
                 Prop::val("exit", "opacity-0"),
             ];
@@ -898,58 +931,27 @@ impl Window {
                 false => draw_content(em)?,
             }
             em.upsert("view", &part("line"), &self.line_props())?;
-            if self.decorations == Decorations::Overlay {
-                self.draw_buttons(em)?;
-                self.draw_handle(em)?;
-            } else if self.has_place() {
+            if self.controls_in() == Some("root") {
                 self.draw_buttons(em)?;
             }
-            let has_grips = self.resizable && !self.is_sheet() && self.mode == Mode::Floating;
-            if has_grips && !self.is_undecorated() {
-                self.expand_grips(em)?;
+            if self.decorations == Decorations::Overlay {
+                self.draw_handle(em)?;
+            }
+            for (name, props) in self.grips() {
+                em.upsert("view", &part(name), &props)?;
             }
             Ok(())
         })
     }
 
-    fn expand_bar<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
-        let part = |name: &str| format!("{}-{name}", self.prefix);
-        let bar = [
-            Prop::val("class", self.bar_class()),
-            length("height", BAR),
-            Prop::val("surface", "chrome"),
-            Prop::val("events", "pointerdown,dblclick"),
-        ];
-        em.upsert_with("view", &part("bar"), &bar, |em| {
-            let (title, class) = (self.title.as_str(), self.title_class());
-            let title_id = part("title");
-            // It isn't below the buttons if there is little space.
-            let clip = part("clip");
-            if !self.path.is_empty() {
-                let props = [
-                    Prop::val("class", "shrink-0 mr-1.5"),
-                    Prop::val("events", "pointerdown,pointermove,pointerup"),
-                    Prop::flag("draggable"),
-                ];
-                em.upsert_with("view", &part("proxy"), &props, |em| {
-                    let icon = [
-                        Prop::val("path", self.path.clone()),
-                        Prop::val("size", "18"),
-                        Prop::val("class", "pointer-events-none"),
-                    ];
-                    em.upsert("file-icon", &part("file"), &icon)
-                })?;
-            }
-            byo_write!(em, +view {clip} class="min-w-0 overflow-hidden pointer-events-none" {
-                +text {title_id} content={title} class={class}
-            })?;
-            self.draw_buttons(em)
-        })
-    }
-
-    fn expand_grips<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+    /// What one can resize it with, with their props
+    pub fn grips(&self) -> Vec<(&'static str, [Prop; 7])> {
+        let is_framed = !self.is_sheet() && !self.is_undecorated();
+        if !self.resizable || !is_framed || self.mode != Mode::Floating {
+            return Vec::new();
+        }
         let (w, h) = (self.size.w, self.size.h + self.bar());
-        for (name, cursor) in GRIPS {
+        let grips = GRIPS.into_iter().map(|(name, cursor)| {
             let edges = Edges::parse(name);
             // Most of it is outside, where it doesn't cover any content.
             let along = |before: bool, after: bool, size: f64| match (before, after) {
@@ -968,12 +970,12 @@ impl Window {
                 Prop::val("cursor", cursor),
                 Prop::val("events", "pointerdown"),
             ];
-            em.upsert("view", &format!("{}-{name}", self.prefix), &props)?;
-        }
-        Ok(())
+            (name, props)
+        });
+        grips.collect()
     }
 }
 
-fn length(name: &'static str, value: f64) -> Prop {
+pub fn length(name: &'static str, value: f64) -> Prop {
     Prop::val(name, format!("{value}"))
 }

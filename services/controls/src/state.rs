@@ -25,8 +25,8 @@ impl ControlKind {
             Self::Button => &["root", "label"],
             Self::ButtonGroup => &["root"],
             Self::Checkbox => &["root", "box", "check", "label"],
-            Self::Slider => &["root", "track", "fill", "header", "label", "value"],
-            Self::Scrollbar => &["root", "track", "thumb"],
+            Self::Slider => &["root", "track", "fill", "knob", "header", "label", "value"],
+            Self::Scrollbar => &["root", "track", "thumb", "less", "more"],
             Self::ScrollView => &["root", "viewport", "scrollbar-y", "scrollbar-x"],
         }
     }
@@ -67,6 +67,8 @@ pub enum KindState {
         scroll_overflow: f64,
         /// Whether the scrollbar is currently faded in (modern style auto-hide).
         fade_visible: bool,
+        /// Which button at its ends is pressed: that towards the end, or the other one.
+        arrow: Option<bool>,
     },
     ScrollView {
         scroll_x: f64,
@@ -197,6 +199,7 @@ impl ControlState {
                     viewport_size,
                     scroll_overflow: 0.0,
                     fade_visible: false,
+                    arrow: None,
                 }
             }
             ControlKind::ScrollView => {
@@ -362,8 +365,10 @@ impl ControlState {
                 thumb_hover,
                 thumb_pressed,
                 track_hover,
+                arrow,
                 ..
             } => {
+                *arrow = None;
                 *thumb_hover = false;
                 *thumb_pressed = false;
                 *track_hover = false;

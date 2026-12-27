@@ -35,6 +35,13 @@ Otherwise they remember by themselves, and begin with `default-value` or `defaul
 The new ones can be used with the keyboard: Space for switches, arrows for what has several, and
 Page Up and Down, Home and End for steppers.
 
+## Looks
+
+What they look like is up to the [theme](../../assets/themes/THEMES.md): the daemon only says `skin-button skin-button-hover`, and the
+compositor knows which classes that is. Whatever is in `class` comes after that. Two things in the `appearance` object change how
+they are made: with `scroll-bars=always`, those of a `scroll-view` have their own space, as with
+`scrollbar=classic`, and with `scroll-arrows` buttons at their ends, too, which scroll as long as they are held.
+
 ## Icons
 
 The options of a `select` can have icons, which are in the menu and next to the one that is chosen:

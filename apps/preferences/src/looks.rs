@@ -6,6 +6,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
 use crate::parts::{Rows, card, row, select, slider, swatch, switch, wide_row};
+use crate::themes::Themes;
 
 /// Close to those of others, so that apps that only know a few find the right one. The first isn't a color: things keep their own.
 const ACCENTS: [(&str, &str); 9] = [
@@ -108,23 +109,45 @@ pub fn percent(share: f64) -> String {
     format!("{:.0} %", share * 100.0)
 }
 
-pub fn draw(look: &[Prop], themes: &[(String, String)], page: &mut Page) {
+pub fn draw(look: &[Prop], themes: &Themes, icons: &[(String, String)], page: &mut Page) {
+    // A theme can decide about some of it.
+    let theme = themes.of(look);
+    let name = theme.map_or("", |t| get(t, "name").unwrap_or_default());
+    let only = theme.and_then(|t| get(t, "schemes"));
+    let only = only.filter(|s| matches!(*s, "light" | "dark"));
+    let has_accent = theme.is_some_and(|t| has(t, "accent"));
     let get = |name| get(look, name).unwrap_or_default();
     card("looks", "Appearance", page, |page| {
         let mut rows = Rows::new("looks");
+        if !themes.is_empty() {
+            rows.next(page);
+            themes.draw(look, page);
+        }
         rows.next(page);
-        wide_row("scheme", "Colors", "", page, |page| {
+        let note = only.map_or(String::new(), |only| format!("{name} is always {only}"));
+        wide_row("scheme", "Colors", &note, page, |page| {
             let is_light = get("color-scheme") == "light";
             page.view("schemes", "flex flex-row gap-3 pt-1", |page| {
-                preview("light", "Light", is_light, page);
-                preview("dark", "Dark", !is_light, page);
+                if only != Some("dark") {
+                    preview("light", "Light", is_light, page);
+                }
+                if only != Some("light") {
+                    preview("dark", "Dark", !is_light, page);
+                }
             });
         });
         rows.next(page);
         let accent = get("accent");
-        let name = ACCENTS.iter().find(|(a, _)| *a == accent);
-        let name = name.map_or(accent, |(_, name)| name);
-        wide_row("accent", "Accent color", name, page, |page| {
+        let color = ACCENTS.iter().find(|(a, _)| *a == accent);
+        let color = color.map_or(accent, |(_, color)| color);
+        let note = match has_accent {
+            true => format!("{name} has its own"),
+            false => color.to_owned(),
+        };
+        wide_row("accent", "Accent color", &note, page, |page| {
+            if has_accent {
+                return;
+            }
             page.view("accents", "flex flex-row flex-wrap gap-2", |page| {
                 for (i, (color, name)) in ACCENTS.iter().enumerate() {
                     let fill = if *color == "multicolor" { "" } else { color };
@@ -135,9 +158,9 @@ pub fn draw(look: &[Prop], themes: &[(String, String)], page: &mut Page) {
                 }
             });
         });
-        if !themes.is_empty() {
+        if !icons.is_empty() {
             rows.next(page);
-            let options = themes.iter().map(|(id, name)| format!("{id}={name}"));
+            let options = icons.iter().map(|(id, name)| format!("{id}={name}"));
             let options = options.collect::<Vec<_>>().join("\n");
             let note = "Apps show them when they start again";
             row("icons", "Icons", note, page, |page| {

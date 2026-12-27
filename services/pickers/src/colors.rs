@@ -391,10 +391,10 @@ pub fn place([x, y, w, h]: [f64; 4], size: (f64, f64), screen: (f64, f64)) -> (f
 
 /// How a well looks next to fields and ordinary buttons
 fn field(size: &str, is_disabled: bool, is_active: bool) -> String {
-    let look = match (is_disabled, is_active) {
-        (true, _) => "border-control-line bg-control opacity-50",
-        (_, true) => "border-accent bg-control-pressed ring-2 ring-accent",
-        _ => "border-control-line bg-control",
+    let state = match (is_disabled, is_active) {
+        (true, _) => "skin-well-disabled",
+        (_, true) => "skin-well-active",
+        _ => "",
     };
     let shape = match size {
         "sm" => "w-9 h-control-sm",
@@ -402,16 +402,16 @@ fn field(size: &str, is_disabled: bool, is_active: bool) -> String {
         "xl" => "w-16 h-control-xl",
         _ => "w-11 h-control",
     };
-    format!("{shape} p-[3px] rounded-control border {look}")
+    format!("{shape} p-[3px] skin-well {state}")
 }
 
 /// How it looks next to buttons that are bubbles, which are as large. The bubble is a ring around the color.
 fn bubble(size: &str, is_disabled: bool, is_active: bool, is_solid: bool) -> String {
-    let look = match (is_disabled, is_active) {
-        (false, false) if is_solid => "bg-raised/90 shadow-md bubble mirror-160 film-60",
-        (true, _) => "border border-line/60 opacity-50",
-        (_, true) => "bg-control-hover/60 bubble mirror-160 film-60 ring-2 ring-accent",
-        _ => "bg-control/50 bubble mirror-160 film-60",
+    let state = match (is_disabled, is_active) {
+        (false, false) if is_solid => "skin-bubble-solid",
+        (true, _) => "skin-bubble-disabled skin-control-disabled",
+        (_, true) => "skin-well-bubble-active",
+        _ => "",
     };
     let shape = match size {
         "sm" => "w-7 h-7 p-[5px]",
@@ -419,7 +419,7 @@ fn bubble(size: &str, is_disabled: bool, is_active: bool, is_solid: bool) -> Str
         "xl" => "w-12 h-12 p-2",
         _ => "w-8 h-8 p-1.5",
     };
-    format!("{shape} rounded-full {look}")
+    format!("{shape} skin-bubble {state}")
 }
 
 impl Well {
@@ -518,8 +518,8 @@ impl Well {
         }));
         let content = Part::new("view", panel, |id, page| {
             let class = format!(
-                "absolute left-[{x:.0}px] top-[{y:.0}px] flex-col rounded-menu border border-line-faint \
-                 bg-raised shadow-xl pointer-events-auto"
+                "absolute left-[{x:.0}px] top-[{y:.0}px] flex-col \
+                 pointer-events-auto skin-popover"
             );
             // What is below it shouldn't get that.
             let props = [val("class", class), val("events", "pointerdown")];

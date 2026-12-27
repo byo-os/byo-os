@@ -193,31 +193,26 @@ impl Object {
     fn draw_well(&self, is_active: bool) -> Look {
         let is_disabled = self.is_disabled();
         let is_bubble = self.get("variant") == "bubble";
-        let look = match (is_bubble, is_disabled, is_active, self.is_hovered) {
-            (false, true, ..) => "border-control-line bg-control opacity-50",
-            (false, _, true, _) => "border-accent bg-control-pressed ring-2 ring-accent",
-            (false, _, _, true) => {
-                "border-control-hover-line bg-control-hover relief-[0.1] shadow-sm"
-            }
-            (false, ..) => "border-control-line bg-control relief-[0.1] shadow-sm",
-            (true, true, ..) => "border border-line/60 opacity-50",
-            (true, _, true, _) => {
-                "bg-control-hover/60 bubble mirror-160 film-60 ring-2 ring-accent"
-            }
-            (true, _, _, true) => "bg-control-hover/60 bubble mirror-160 film-60",
+        let is_solid = has(&self.props, "solid");
+        let skins = match (is_bubble, is_disabled, is_active, self.is_hovered) {
+            (false, true, ..) => "skin-font-well skin-font-well-disabled",
+            (false, _, true, _) => "skin-font-well skin-font-well-active",
+            (false, _, _, true) => "skin-font-well skin-font-well-hover",
+            (false, ..) => "skin-font-well",
+            (true, true, ..) => "skin-bubble skin-bubble-disabled skin-control-disabled",
+            (true, _, true, _) => "skin-bubble skin-well-bubble-active",
+            (true, _, _, true) => "skin-bubble skin-select-bubble-hover",
             // On top of a picture or a map
-            (true, ..) if has(&self.props, "solid") => {
-                "bg-raised/90 shadow-md bubble mirror-160 film-60"
-            }
-            (true, ..) => "bg-control/50 bubble mirror-160 film-60",
+            (true, ..) if is_solid => "skin-bubble skin-bubble-solid",
+            (true, ..) => "skin-bubble",
         };
         let shape = match is_bubble {
-            true => "h-8 px-3.5 rounded-full",
-            false => "h-control px-field rounded-control border",
+            true => "h-8 px-3.5",
+            false => "h-control px-field",
         };
         let class = format!(
             "flex-row items-center gap-2 shrink-0 overflow-clip transition-colors duration-150 \
-             {shape} {look} {}",
+             {shape} {skins} {}",
             self.get("class")
         );
         let choice = &self.chooser.choice;

@@ -4,52 +4,11 @@ use std::io;
 
 use byo::byo_write;
 use byo::emitter::Emitter;
+use byo::protocol::Prop;
 
 use std::collections::HashMap;
 
 use crate::state::{ControlState, KindState};
-
-/// Button variants and their base/hover/pressed class sets.
-struct ButtonStyle {
-    base_bg: &'static str,
-    hover_bg: &'static str,
-    pressed_bg: &'static str,
-    text_color: &'static str,
-}
-
-/// What keeps buttons from looking entirely flat: a bit more light above than below. One should
-/// hardly notice it.
-pub const SHADED: &str = "relief-[0.1] shadow-sm";
-
-fn button_style(variant: &str) -> ButtonStyle {
-    match variant {
-        "primary" => ButtonStyle {
-            base_bg: "bg-accent border-accent-line",
-            hover_bg: "bg-accent-hover border-accent-hover-line",
-            pressed_bg: "bg-accent-pressed border-accent-pressed",
-            text_color: "text-on-accent",
-        },
-        "danger" => ButtonStyle {
-            base_bg: "bg-danger border-danger-line",
-            hover_bg: "bg-danger-hover border-danger-hover-line",
-            pressed_bg: "bg-danger-pressed border-danger-pressed",
-            text_color: "text-on-danger",
-        },
-        "ghost" => ButtonStyle {
-            base_bg: "bg-transparent border-transparent",
-            hover_bg: "bg-hover border-hover",
-            pressed_bg: "bg-control border-control",
-            text_color: "text-fg",
-        },
-        // "default" and anything else
-        _ => ButtonStyle {
-            base_bg: "bg-control border-control-line",
-            hover_bg: "bg-control-hover border-control-hover-line",
-            pressed_bg: "bg-control-pressed border-control-pressed",
-            text_color: "text-fg",
-        },
-    }
-}
 
 fn button_size_classes(size: &str) -> (&'static str, &'static str) {
     // Returns (padding classes, text size class)
@@ -77,75 +36,67 @@ pub fn control_text(size: &str) -> &'static str {
     button_size_classes(size).1
 }
 
+/// What a part of a button is, whose look the theme decides: a button, of which kind, and what
+/// happens to it. What comes later counts more.
+fn button_skins(state: &ControlState, part: &str) -> String {
+    let variant = match state.props.get("variant").map(String::as_str) {
+        Some("primary") => "-primary",
+        Some("danger") => "-danger",
+        Some("ghost") => "-ghost",
+        _ => "",
+    };
+    let is_held = state.props.get("pressed").is_some_and(|v| v != "false");
+    let happens = if state.disabled {
+        "-disabled"
+    } else if state.pressed() || is_held {
+        "-pressed"
+    } else if state.hover() && part.is_empty() {
+        "-hover"
+    } else {
+        ""
+    };
+    let mut skins = format!("skin-button{part}");
+    if !variant.is_empty() {
+        skins += &format!(" skin-button{variant}{part}");
+    }
+    // All labels move in the same way.
+    let is_pressed_label = !part.is_empty() && happens == "-pressed";
+    let variant = if is_pressed_label { "" } else { variant };
+    if !happens.is_empty() {
+        skins += &format!(" skin-button{variant}{part}{happens}");
+    }
+    skins
+}
+
+fn button_size(state: &ControlState) -> &str {
+    state.props.get("size").map_or("md", String::as_str)
+}
+
 /// Build the root class string for a button given its current state.
 pub fn button_root_class(state: &ControlState) -> String {
-    let variant = state
-        .props
-        .get("variant")
-        .map(|s| s.as_str())
-        .unwrap_or("default");
-    let size = state.props.get("size").map(|s| s.as_str()).unwrap_or("md");
-    let style = button_style(variant);
-    let (pad, _) = button_size_classes(size);
-    let is_held = state.props.get("pressed").is_some_and(|v| v != "false");
-
-    let is_down = state.pressed() || is_held;
-    let bg = if state.disabled {
-        match variant {
-            "primary" => "bg-accent border-accent",
-            "danger" => "bg-danger border-danger",
-            "ghost" => style.base_bg,
-            _ => "bg-control border-control",
-        }
-    } else if is_down {
-        style.pressed_bg
-    } else if state.hover() {
-        style.hover_bg
-    } else {
-        style.base_bg
-    };
-
-    let mut class = format!(
-        "inline-flex items-center justify-center rounded-control border {bg} {pad} transition-colors duration-150"
-    );
-    if !state.disabled && !is_down && variant != "ghost" {
-        class.push(' ');
-        class.push_str(SHADED);
-    }
-
-    if state.disabled {
-        class.push_str(" opacity-50");
-    }
+    let (pad, _) = button_size_classes(button_size(state));
+    let skins = button_skins(state, "");
+    let mut class = format!("inline-flex items-center justify-center {pad} {skins}");
     // What the app says about its place and size counts more.
     if let Some(more) = state.props.get("class") {
         class.push(' ');
         class.push_str(more);
     }
-
     class
+}
+
+fn button_label_class(state: &ControlState) -> String {
+    let text_size = control_text(button_size(state));
+    let skins = button_skins(state, "-label");
+    format!("{text_size} whitespace-nowrap {skins}")
 }
 
 /// Emit the expansion for a button.
 pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
-    let size = state.props.get("size").map(|s| s.as_str()).unwrap_or("md");
-    let (_, text_size) = button_size_classes(size);
-    let variant = state
-        .props
-        .get("variant")
-        .map(|s| s.as_str())
-        .unwrap_or("default");
-    let style = button_style(variant);
-
     let root_class = button_root_class(state);
-
-    let text_color = if state.disabled {
-        format!("{}/40", style.text_color)
-    } else {
-        style.text_color.to_string()
-    };
-    let text_class = format!("{text_size} font-medium whitespace-nowrap {text_color}");
+    let text_class = button_label_class(state);
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
@@ -161,37 +112,34 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
 
 /// Build the checkbox box class string.
 fn checkbox_box_class(checked: bool, hover: bool, disabled: bool) -> String {
-    let mut class =
-        String::from("w-check h-check rounded-check border-2 flex items-center justify-center");
-
+    let mut class = String::from("w-check h-check flex items-center justify-center skin-checkbox");
     if checked {
-        if disabled {
-            class.push_str(" bg-accent border-accent opacity-50");
-        } else if hover {
-            class.push_str(" bg-accent-hover border-accent-hover");
-        } else {
-            class.push_str(" bg-accent border-accent");
-        }
-    } else if disabled {
-        class.push_str(" border-line-strong opacity-50");
-    } else if hover {
-        class.push_str(" border-fg-muted");
-    } else {
-        class.push_str(" border-line-strong");
+        class.push_str(" skin-checkbox-on");
     }
-
+    class.push_str(match (disabled, hover, checked) {
+        (true, ..) => " skin-checkbox-disabled",
+        (_, true, true) => " skin-checkbox-on-hover",
+        (_, true, false) => " skin-checkbox-hover",
+        _ => "",
+    });
     class
 }
 
-/// The tick, as two edges of a box that is turned. Characters aren't in the middle of what they
-/// are drawn into, and look different in each font. `services/toolkits` has the same shape.
+/// The tick, as two edges of a box that is turned, unless the theme has another sign. Characters
+/// aren't in the middle of what they are drawn into, and look different in each font.
+/// `services/toolkits` has the same shape.
 fn tick_class(checked: bool) -> &'static str {
     match checked {
-        true => {
-            "w-[4.75px] h-[7.5px] shrink-0 border-r-[1.75px] border-b-[1.75px] border-on-accent rotate-45 \
-             -translate-y-px"
-        }
+        true => "shrink-0 skin-checkbox-sign",
         false => "hidden",
+    }
+}
+
+/// The colors of the text next to a control
+pub fn label_skins(is_disabled: bool) -> &'static str {
+    match is_disabled {
+        true => "skin-control-label skin-control-label-disabled",
+        false => "skin-control-label",
     }
 }
 
@@ -203,17 +151,13 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
 
     let mut root_class = String::from("inline-flex items-center gap-group");
     if state.disabled {
-        root_class.push_str(" opacity-50");
+        root_class.push_str(" skin-control-disabled");
     }
 
     let box_class = checkbox_box_class(checked, state.hover(), state.disabled);
     let tick = tick_class(checked);
 
-    let label_class = if state.disabled {
-        "text-sm text-fg/40"
-    } else {
-        "text-sm text-fg"
-    };
+    let label_class = format!("text-sm {}", label_skins(state.disabled));
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
@@ -230,7 +174,14 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
     )
 }
 
-/// Emit the expansion for a slider.
+fn slider_fill_class(state: &ControlState) -> &'static str {
+    match !state.disabled && (state.pressed() || state.hover()) {
+        true => "h-full skin-slider-fill skin-slider-fill-hover",
+        false => "h-full skin-slider-fill",
+    }
+}
+
+/// Emit the expansion for a slider. Only some themes have a knob in it.
 pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
@@ -239,16 +190,8 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
 
     let mut root_class = String::from("flex flex-col gap-1");
     if state.disabled {
-        root_class.push_str(" opacity-50");
+        root_class.push_str(" skin-control-disabled");
     }
-
-    let fill_bg = if state.disabled {
-        "bg-accent"
-    } else if state.pressed() || state.hover() {
-        "bg-accent-hover"
-    } else {
-        "bg-accent"
-    };
 
     let value_display = format_value(value, state.slider_step());
     // Apps can say it in their own way next to it.
@@ -262,11 +205,7 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     } else {
         "text-sm text-fg-muted"
     };
-    let value_class = if state.disabled {
-        "text-sm text-fg/40"
-    } else {
-        "text-sm text-fg"
-    };
+    let value_class = format!("text-sm {}", label_skins(state.disabled));
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class} {
@@ -274,15 +213,18 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 +text {format!("{id}-label")} content={label} class={label_class}
                 +text {format!("{id}-value")} content={value_display.as_str()} class={value_class}
             }
-            +view {format!("{id}-track")} class="h-track rounded-full bg-control"
+            +view {format!("{id}-track")} class="h-track skin-slider-track"
                 if !state.disabled {
                     events="pointerdown,pointermove,pointerup"
                     pointer-events=auto
                 }
             {
                 +view {format!("{id}-fill")}
-                    class={format!("h-full rounded-full {fill_bg}")}
+                    class={slider_fill_class(state)}
                     width={format!("{pct:.1}%")}
+                +view {format!("{id}-knob")}
+                    class="absolute pointer-events-none skin-slider-knob"
+                    left={format!("{pct:.1}%")}
             }
         }
     )
@@ -304,7 +246,11 @@ pub fn patch_button_state<W: io::Write>(
 ) -> io::Result<()> {
     let id = &state.id_prefix;
     let class = button_root_class(state);
-    byo_write!(em, @view {format!("{id}-root")} class={class})
+    let label_class = button_label_class(state);
+    byo_write!(em,
+        @view {format!("{id}-root")} class={class}
+        @text {format!("{id}-label")} class={label_class}
+    )
 }
 
 /// Emit a patch for checkbox visual state (hover, checked).
@@ -332,19 +278,14 @@ pub fn patch_slider_state<W: io::Write>(
     let value = state.value().unwrap_or(50.0);
     let pct = state.slider_pct();
 
-    let fill_bg = if state.pressed() || state.hover() {
-        "bg-accent-hover"
-    } else {
-        "bg-accent"
-    };
-
     let value_display = format_value(value, state.slider_step());
 
     byo_write!(em,
         @text {format!("{id}-value")} content={value_display.as_str()}
         @view {format!("{id}-fill")}
-            class={format!("h-full rounded-full {fill_bg}")}
+            class={slider_fill_class(state)}
             width={format!("{pct:.1}%")}
+        @view {format!("{id}-knob")} left={format!("{pct:.1}%")}
     )
 }
 
@@ -420,18 +361,31 @@ fn scrollbar_thumb_geometry(state: &ControlState) -> (f64, f64) {
     }
 }
 
-/// Resolve the scrollbar style: "modern", "classic", or "auto" (defaults to "modern").
+/// Given to a scroll-view if the theme wants scroll bars that are always there, next to what they scroll
+pub const ALWAYS: &str = "always";
+/// Given to scroll-views and scroll bars if the theme wants a button at each end of them
+pub const ARROWS: &str = "arrows";
+
+/// Resolve the scrollbar style: "modern", "classic", or "auto" (what the theme says, which is
+/// "modern" without one).
 pub fn resolve_scrollbar_style(props: &HashMap<String, String>) -> &'static str {
-    match props.get("style").map(|s| s.as_str()).unwrap_or("auto") {
-        "classic" => "classic",
-        "modern" => "modern",
-        // "auto" defaults to modern
+    bar_style(props, "style")
+}
+
+fn bar_style(props: &HashMap<String, String>, name: &str) -> &'static str {
+    match props.get(name).map(String::as_str) {
+        Some("none") => "none",
+        Some("classic") => "classic",
+        Some("modern") => "modern",
+        _ if props.contains_key(ALWAYS) => "classic",
         _ => "modern",
     }
 }
 
-/// Compute the thumb background color based on state, style, and fade visibility.
-fn scrollbar_thumb_bg(state: &ControlState, style: &str) -> &'static str {
+/// What the thumb is, whose look the theme decides. That it is hidden is a color, too, so that it
+/// can fade.
+fn scrollbar_thumb_skins(state: &ControlState, style: &str) -> &'static str {
+    let hidden = "skin-scroll-thumb skin-scroll-thumb-hidden";
     let KindState::Scrollbar {
         thumb_pressed,
         thumb_hover,
@@ -442,34 +396,19 @@ fn scrollbar_thumb_bg(state: &ControlState, style: &str) -> &'static str {
         ..
     } = &state.kind_state
     else {
-        return "bg-fg/0";
+        return hidden;
     };
-    // There is nothing to scroll.
-    if content_size <= viewport_size {
-        return "bg-fg/0";
+    let is_classic = style == "classic";
+    // There is nothing to scroll, or it has faded.
+    if content_size <= viewport_size || !(is_classic || *fade_visible) {
+        return hidden;
     }
-    match style {
-        "classic" => {
-            if *thumb_pressed {
-                "bg-fg/60"
-            } else if *thumb_hover {
-                "bg-fg/50"
-            } else {
-                "bg-fg/30"
-            }
-        }
-        _ => {
-            // Modern: color-alpha encodes fade visibility
-            if !*fade_visible {
-                "bg-fg/0"
-            } else if *thumb_pressed {
-                "bg-fg/60"
-            } else if *thumb_hover || *track_hover {
-                "bg-fg/50"
-            } else {
-                "bg-fg/30"
-            }
-        }
+    if *thumb_pressed {
+        "skin-scroll-thumb skin-scroll-thumb-pressed"
+    } else if *thumb_hover || (*track_hover && !is_classic) {
+        "skin-scroll-thumb skin-scroll-thumb-hover"
+    } else {
+        "skin-scroll-thumb"
     }
 }
 
@@ -490,14 +429,7 @@ fn scrollbar_track_transition(style: &str, is_vertical: bool) -> &'static str {
 
 /// Emit the expansion for a scrollbar.
 pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
-    let KindState::Scrollbar {
-        thumb_hover,
-        track_hover,
-        thumb_pressed,
-        fade_visible,
-        ..
-    } = &state.kind_state
-    else {
+    let KindState::Scrollbar { fade_visible, .. } = &state.kind_state else {
         return Ok(());
     };
     let id = &state.id_prefix;
@@ -505,9 +437,6 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
     let style = state.scrollbar_style();
 
     let (offset_pct, thumb_pct) = scrollbar_thumb_geometry(state);
-
-    let thumb_bg = scrollbar_thumb_bg(state, style);
-    let hovered = *thumb_hover || *track_hover || *thumb_pressed;
 
     // Classic scrollbars are always interactive.
     // Modern scrollbars are only interactive when faded in.
@@ -516,110 +445,120 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
 
     // Modern track transitions both color and size (width for vertical, height for horizontal).
     let track_transition = scrollbar_track_transition(style, is_vertical);
+    let classes = scrollbar_classes(state, style);
+    let has_arrows = has_arrows(state);
 
-    if is_vertical {
-        let (root_class, track_class, thumb_class) = scrollbar_classes_v(style, hovered, thumb_bg);
-
+    let root = [Prop::val("class", classes.root)];
+    em.upsert_with("view", &format!("{id}-root"), &root, |em| {
+        if has_arrows {
+            scrollbar_arrow(em, state, "less")?;
+        }
         byo_write!(em,
-            +view {format!("{id}-root")} class={root_class} {
-                +view {format!("{id}-track")} class={track_class}
-                    events="pointerdown,pointerenter,pointerleave"
+            +view {format!("{id}-track")} class={classes.track}
+                events="pointerdown,pointerenter,pointerleave"
+                pointer-events={pe}
+                if !track_transition.is_empty() { transition={track_transition} }
+            {
+                +view {format!("{id}-thumb")} class={classes.thumb}
+                    events="pointerdown,pointermove,pointerup,pointerenter,pointerleave"
                     pointer-events={pe}
-                    if !track_transition.is_empty() { transition={track_transition} }
-                {
-                    +view {format!("{id}-thumb")} class={thumb_class}
-                        events="pointerdown,pointermove,pointerup,pointerenter,pointerleave"
-                        pointer-events={pe}
+                    if is_vertical {
                         top={format!("{offset_pct:.2}%")}
                         height={format!("{thumb_pct:.2}%")}
-                }
-            }
-        )
-    } else {
-        let (root_class, track_class, thumb_class) = scrollbar_classes_h(style, hovered, thumb_bg);
-
-        byo_write!(em,
-            +view {format!("{id}-root")} class={root_class} {
-                +view {format!("{id}-track")} class={track_class}
-                    events="pointerdown,pointerenter,pointerleave"
-                    pointer-events={pe}
-                    if !track_transition.is_empty() { transition={track_transition} }
-                {
-                    +view {format!("{id}-thumb")} class={thumb_class}
-                        events="pointerdown,pointermove,pointerup,pointerenter,pointerleave"
-                        pointer-events={pe}
+                    } else {
                         left={format!("{offset_pct:.2}%")}
                         width={format!("{thumb_pct:.2}%")}
-                }
+                    }
             }
-        )
+        )?;
+        if has_arrows {
+            scrollbar_arrow(em, state, "more")?;
+        }
+        Ok(())
+    })
+}
+
+struct BarClasses {
+    root: String,
+    track: String,
+    thumb: String,
+}
+
+/// Compute the classes of the parts of a scrollbar.
+///
+/// The root of a modern one is an invisible area to point at. The track is at its edge, and grows
+/// from 8 to 16 pixels when it is hovered. Both are in pixels, so the transition system can
+/// interpolate smoothly.
+fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
+    let is_vertical = state.is_vertical();
+    let is_classic = style == "classic";
+    let (place, thumb_size) = match is_vertical {
+        true => ("absolute right-0 top-0 bottom-0", "w-full"),
+        false => ("absolute bottom-0 left-0 right-0", "h-full"),
+    };
+    let (thin, full) = match is_vertical {
+        true => ("w-2", "w-4"),
+        false => ("h-2", "h-4"),
+    };
+    let row = match (has_arrows(state), is_vertical) {
+        (false, _) => "",
+        (true, true) => " flex-col",
+        (true, false) => " flex-row",
+    };
+    let track = match (is_classic, has_arrows(state)) {
+        (true, true) => "relative flex-1 min-w-0 min-h-0 skin-scroll-track".to_owned(),
+        (true, false) => "w-full h-full skin-scroll-track".to_owned(),
+        (false, _) if state.is_scrollbar_active() => format!("{place} {full} skin-scroll-track"),
+        (false, _) => format!("{place} {thin} skin-scroll-track-idle"),
+    };
+    let duration = if is_classic { 100 } else { 300 };
+    let skins = scrollbar_thumb_skins(state, style);
+    BarClasses {
+        root: format!("{place} {full}{row} pointer-events-none"),
+        track,
+        thumb: format!("absolute {thumb_size} transition-colors duration-{duration} {skins}"),
     }
 }
 
-/// Modern track width classes (both px-based so the transition system interpolates smoothly).
-const MODERN_TRACK_THIN_CLASS: &str = "w-2";
-const MODERN_TRACK_FULL_CLASS: &str = "w-4";
-const MODERN_TRACK_THIN_CLASS_H: &str = "h-2";
-const MODERN_TRACK_FULL_CLASS_H: &str = "h-4";
-
-/// Compute vertical scrollbar CSS classes for root, track, and thumb.
-/// For modern style, also returns the track width as a percentage prop value.
-fn scrollbar_classes_v(style: &str, hovered: bool, thumb_bg: &str) -> (String, String, String) {
-    match style {
-        "classic" => {
-            let root = "absolute right-0 top-0 bottom-0 w-4 pointer-events-none".to_string();
-            let track = "w-full h-full rounded-full bg-raised/50".to_string();
-            let thumb =
-                format!("absolute w-full rounded-full {thumb_bg} transition-colors duration-100");
-            (root, track, thumb)
-        }
-        _ => {
-            // Modern: w-4 root is a fixed invisible hit area.
-            // Track is right-aligned inside root, grows from w-2 to w-4 on hover.
-            // Both use px-based classes so the transition system can interpolate smoothly.
-            let root = "absolute right-0 top-0 bottom-0 w-4 pointer-events-none".to_string();
-            let track_w = if hovered {
-                MODERN_TRACK_FULL_CLASS
-            } else {
-                MODERN_TRACK_THIN_CLASS
-            };
-            let track_bg = if hovered { " bg-raised/50" } else { "" };
-            let track = format!("absolute right-0 top-0 bottom-0 {track_w} rounded-full{track_bg}");
-            let thumb =
-                format!("absolute w-full rounded-full {thumb_bg} transition-colors duration-300");
-            (root, track, thumb)
-        }
-    }
+/// Whether there is a button at each end
+pub fn has_arrows(state: &ControlState) -> bool {
+    state.props.contains_key(ARROWS) && state.scrollbar_style() == "classic"
 }
 
-/// Compute horizontal scrollbar CSS classes for root, track, and thumb.
-fn scrollbar_classes_h(style: &str, hovered: bool, thumb_bg: &str) -> (String, String, String) {
-    match style {
-        "classic" => {
-            let root = "absolute bottom-0 left-0 right-0 h-4 pointer-events-none".to_string();
-            let track = "h-full w-full rounded-full bg-raised/50".to_string();
-            let thumb =
-                format!("absolute h-full rounded-full {thumb_bg} transition-colors duration-100");
-            (root, track, thumb)
+fn scrollbar_arrow_class(state: &ControlState, name: &str) -> String {
+    let KindState::Scrollbar { arrow, .. } = &state.kind_state else {
+        return String::new();
+    };
+    let pressed = match *arrow == Some(name == "more") {
+        true => " skin-scroll-button-pressed",
+        false => "",
+    };
+    format!("w-4 h-4 shrink-0 flex items-center justify-center skin-scroll-button{pressed}")
+}
+
+fn scrollbar_arrow<W: io::Write>(
+    em: &mut Emitter<W>,
+    state: &ControlState,
+    name: &str,
+) -> io::Result<()> {
+    let id = format!("{}-{name}", state.id_prefix);
+    let class = scrollbar_arrow_class(state, name);
+    // The corner of a box that is turned, as in a `select`
+    let sign = match (state.is_vertical(), name) {
+        (true, "less") => "-rotate-135 translate-y-px",
+        (true, _) => "rotate-45 -translate-y-px",
+        (false, "less") => "rotate-135 translate-x-px",
+        (false, _) => "-rotate-45 -translate-x-px",
+    };
+    byo_write!(em,
+        +view {id.as_str()} class={class}
+            events="pointerdown,pointerup"
+            pointer-events=auto
+        {
+            +view {format!("{id}-sign")}
+                class={format!("shrink-0 pointer-events-none {sign} skin-scroll-sign")}
         }
-        _ => {
-            // Modern: h-4 root is a fixed invisible hit area.
-            // Track is bottom-aligned inside root, grows from h-2 to h-4 on hover.
-            // Both use px-based classes so the transition system can interpolate smoothly.
-            let root = "absolute bottom-0 left-0 right-0 h-4 pointer-events-none".to_string();
-            let track_h = if hovered {
-                MODERN_TRACK_FULL_CLASS_H
-            } else {
-                MODERN_TRACK_THIN_CLASS_H
-            };
-            let track_bg = if hovered { " bg-raised/50" } else { "" };
-            let track =
-                format!("absolute bottom-0 left-0 right-0 {track_h} rounded-full{track_bg}");
-            let thumb =
-                format!("absolute h-full rounded-full {thumb_bg} transition-colors duration-300");
-            (root, track, thumb)
-        }
-    }
+    )
 }
 
 /// Emit a patch for scrollbar visual state (thumb position/size, hover/press, style, fade).
@@ -627,14 +566,7 @@ pub fn patch_scrollbar_state<W: io::Write>(
     em: &mut Emitter<W>,
     state: &ControlState,
 ) -> io::Result<()> {
-    let KindState::Scrollbar {
-        thumb_hover,
-        track_hover,
-        thumb_pressed,
-        fade_visible,
-        ..
-    } = &state.kind_state
-    else {
+    let KindState::Scrollbar { fade_visible, .. } = &state.kind_state else {
         return Ok(());
     };
     let id = &state.id_prefix;
@@ -642,34 +574,30 @@ pub fn patch_scrollbar_state<W: io::Write>(
     let style = state.scrollbar_style();
 
     let (offset_pct, thumb_pct) = scrollbar_thumb_geometry(state);
-    let thumb_bg = scrollbar_thumb_bg(state, style);
-    let hovered = *thumb_hover || *track_hover || *thumb_pressed;
-
     let interactive = style == "classic" || *fade_visible;
     let pe = if interactive { "auto" } else { "none" };
     let track_transition = scrollbar_track_transition(style, is_vertical);
+    let classes = scrollbar_classes(state, style);
 
-    if is_vertical {
-        let (root_class, track_class, thumb_class) = scrollbar_classes_v(style, hovered, thumb_bg);
-        byo_write!(em,
-            @view {format!("{id}-root")} class={root_class}
-            @view {format!("{id}-track")} class={track_class} pointer-events={pe}
-                if !track_transition.is_empty() { transition={track_transition} }
-            @view {format!("{id}-thumb")} class={thumb_class} pointer-events={pe}
+    if has_arrows(state) {
+        for name in ["less", "more"] {
+            let class = scrollbar_arrow_class(state, name);
+            byo_write!(em, @view {format!("{id}-{name}")} class={class})?;
+        }
+    }
+    byo_write!(em,
+        @view {format!("{id}-root")} class={classes.root}
+        @view {format!("{id}-track")} class={classes.track} pointer-events={pe}
+            if !track_transition.is_empty() { transition={track_transition} }
+        @view {format!("{id}-thumb")} class={classes.thumb} pointer-events={pe}
+            if is_vertical {
                 top={format!("{offset_pct:.2}%")}
                 height={format!("{thumb_pct:.2}%")}
-        )
-    } else {
-        let (root_class, track_class, thumb_class) = scrollbar_classes_h(style, hovered, thumb_bg);
-        byo_write!(em,
-            @view {format!("{id}-root")} class={root_class}
-            @view {format!("{id}-track")} class={track_class} pointer-events={pe}
-                if !track_transition.is_empty() { transition={track_transition} }
-            @view {format!("{id}-thumb")} class={thumb_class} pointer-events={pe}
+            } else {
                 left={format!("{offset_pct:.2}%")}
                 width={format!("{thumb_pct:.2}%")}
-        )
-    }
+            }
+    )
 }
 
 // ---------------------------------------------------------------------------
@@ -694,11 +622,7 @@ pub fn expand_scroll_view<W: io::Write>(
         .get("direction")
         .map(|s| s.as_str())
         .unwrap_or("vertical");
-    let scrollbar_style = state
-        .props
-        .get("scrollbar")
-        .map(|s| s.as_str())
-        .unwrap_or("auto");
+    let scrollbar_style = bar_style(&state.props, "scrollbar");
 
     // Passthrough width/height/class from app props
     let width = state.props.get("width").map(|s| s.as_str()).unwrap_or("");
@@ -720,17 +644,8 @@ pub fn expand_scroll_view<W: io::Write>(
     let show_y = show_scrollbar && scroll_y;
     let show_x = show_scrollbar && scroll_x;
 
-    // Viewport uses flex-1 min-h-0 to fill the root's remaining space.
-    // min-h-0 prevents the default min-height:auto from expanding the viewport
-    // to fit its content, which is essential for overflow clipping to work.
-    // Classic scrollbars shrink the viewport via margin so they don't overlap content.
-    let is_classic = scrollbar_style == "classic";
-    let viewport_class = match (is_classic && show_y, is_classic && show_x) {
-        (true, true) => "flex-1 min-h-0 min-w-0 mr-4 mb-4",
-        (true, false) => "flex-1 min-h-0 min-w-0 mr-4",
-        (false, true) => "flex-1 min-h-0 min-w-0 mb-4",
-        (false, false) => "flex-1 min-h-0 min-w-0",
-    };
+    let viewport_class = scroll_viewport_class(state);
+    let has_arrows = state.props.contains_key(ARROWS);
 
     // Passthrough controlled / default scroll props from scroll-view to viewport
     let scroll_x_prop = state.props.get("scroll-x");
@@ -763,26 +678,58 @@ pub fn expand_scroll_view<W: io::Write>(
                     direction=vertical
                     style={scrollbar_style}
                     scroll-position={sv_scroll_y.to_string()}
+                    if has_arrows { arrows }
             }
             if show_x {
                 +scrollbar {format!("{id}-scrollbar-x")}
                     direction=horizontal
                     style={scrollbar_style}
                     scroll-position={sv_scroll_x.to_string()}
+                    if has_arrows { arrows }
             }
         }
     )
 }
 
-/// Emit a patch for scroll-view visual state.
-/// Scroll position is compositor-owned; we only patch visual props here.
+/// The viewport uses flex-1 min-h-0 to fill the root's remaining space. min-h-0 prevents the
+/// default min-height:auto from expanding it to fit its content, which is essential for overflow
+/// clipping to work. Classic scrollbars shrink it via margin so they don't overlap content.
+pub fn scroll_viewport_class(state: &ControlState) -> &'static str {
+    let is_classic = bar_style(&state.props, "scrollbar") == "classic";
+    let (scroll_y, scroll_x) = state.scroll_axes();
+    match (is_classic && scroll_y, is_classic && scroll_x) {
+        (true, true) => "flex-1 min-h-0 min-w-0 mr-4 mb-4",
+        (true, false) => "flex-1 min-h-0 min-w-0 mr-4",
+        (false, true) => "flex-1 min-h-0 min-w-0 mb-4",
+        (false, false) => "flex-1 min-h-0 min-w-0",
+    }
+}
+
+/// Emit a patch for scroll-view visual state, after the theme has changed what scroll bars are.
+/// Scroll position is compositor-owned: it is managed via controlled props (scroll-x/scroll-y) on
+/// the viewport during thumb drag, and by the compositor otherwise.
 pub fn patch_scroll_view_state<W: io::Write>(
-    _em: &mut Emitter<W>,
-    _state: &ControlState,
+    em: &mut Emitter<W>,
+    state: &ControlState,
 ) -> io::Result<()> {
-    // No visual patches needed for scroll-view itself.
-    // Scroll position is managed via controlled props (scroll-x/scroll-y)
-    // on the viewport during thumb drag, and by the compositor otherwise.
+    let id = &state.id_prefix;
+    let style = bar_style(&state.props, "scrollbar");
+    byo_write!(em, @view {format!("{id}-viewport")} class={scroll_viewport_class(state)})?;
+    if style == "none" {
+        return Ok(());
+    }
+    let arrows = match state.props.contains_key(ARROWS) {
+        true => Prop::flag(ARROWS),
+        false => Prop::remove(ARROWS),
+    };
+    let props = [Prop::val("style", style), arrows];
+    let (y, x) = state.scroll_axes();
+    for (_, axis) in [(y, "y"), (x, "x")]
+        .iter()
+        .filter(|(is_there, _)| *is_there)
+    {
+        em.patch("scrollbar", &format!("{id}-scrollbar-{axis}"), &props)?;
+    }
     Ok(())
 }
 
@@ -813,8 +760,8 @@ mod tests {
         let out = expand_to_string(|em| expand_button(em, &state));
         assert!(out.contains("+view app_-save-root"));
         assert!(out.contains("+text app_-save-label content=Save"));
-        assert!(out.contains("bg-control border-control-line"));
-        assert!(out.contains("h-control ") && out.contains(SHADED));
+        assert!(out.contains("h-control skin-button\""), "{out}");
+        assert!(out.contains("skin-button-label\""), "{out}");
         assert!(out.contains("events="));
         assert!(out.contains("pointer-events=auto"));
     }
@@ -824,8 +771,25 @@ mod tests {
         let props = make_props(&[("label", "Save"), ("variant", "primary")]);
         let state = ControlState::new(ControlKind::Button, "app:save", &props);
         let out = expand_to_string(|em| expand_button(em, &state));
-        assert!(out.contains("bg-accent"));
-        assert!(out.contains("text-on-accent"));
+        assert!(out.contains("skin-button skin-button-primary\""), "{out}");
+        assert!(out.contains("skin-button-label skin-button-primary-label\""));
+    }
+
+    #[test]
+    fn button_pressed() {
+        let props = make_props(&[("label", "No"), ("variant", "danger"), ("class", "w-20")]);
+        let mut state = ControlState::new(ControlKind::Button, "app:no", &props);
+        state.kind_state = KindState::Button {
+            hover: true,
+            pressed: true,
+        };
+        let class = button_root_class(&state);
+        let skins = "skin-button skin-button-danger skin-button-danger-pressed w-20";
+        assert!(class.ends_with(skins), "{class}");
+        // All labels move in the same way.
+        let label = button_label_class(&state);
+        let skins = "skin-button-label skin-button-danger-label skin-button-label-pressed";
+        assert!(label.ends_with(skins), "{label}");
     }
 
     #[test]
@@ -833,9 +797,9 @@ mod tests {
         let props = make_props(&[("label", "Save"), ("disabled", "")]);
         let state = ControlState::new(ControlKind::Button, "app:save", &props);
         let out = expand_to_string(|em| expand_button(em, &state));
-        assert!(out.contains("opacity-50"));
+        assert!(out.contains("skin-button skin-button-disabled"));
+        assert!(out.contains("skin-button-label-disabled"));
         assert!(!out.contains("events="));
-        assert!(!out.contains("-line") && !out.contains("relief"), "{out}");
     }
 
     #[test]
@@ -847,7 +811,7 @@ mod tests {
         assert!(out.contains("+view app_-agree-box"));
         assert!(out.contains("+view app_-agree-check class=hidden"));
         assert!(out.contains("+text app_-agree-label content=Agree"));
-        assert!(out.contains("border-line-strong"));
+        assert!(out.contains("skin-checkbox\""), "{out}");
     }
 
     #[test]
@@ -855,8 +819,8 @@ mod tests {
         let props = make_props(&[("label", "Agree"), ("checked", "true")]);
         let state = ControlState::new(ControlKind::Checkbox, "app:agree", &props);
         let out = expand_to_string(|em| expand_checkbox(em, &state));
-        assert!(out.contains("bg-accent"));
-        assert!(out.contains("rotate-45"));
+        assert!(out.contains("skin-checkbox skin-checkbox-on\""), "{out}");
+        assert!(out.contains("skin-checkbox-sign"));
     }
 
     #[test]
@@ -1065,7 +1029,8 @@ mod tests {
         let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
         assert!(out.contains("w-4")); // classic: wider
-        assert!(out.contains("bg-raised/50")); // classic: visible track bg
+        assert!(out.contains("w-full h-full skin-scroll-track\"")); // classic: visible track
+        assert!(!out.contains("-less"), "{out}");
     }
 
     #[test]
@@ -1081,7 +1046,8 @@ mod tests {
         // Not hovered — thin track, root always w-4
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
         assert!(out.contains("w-4")); // root is always w-4 for hover hit area
-        assert!(out.contains("w-2")); // track is thin
+        assert!(out.contains("w-2 skin-scroll-track-idle")); // track is thin
+        assert!(out.contains("skin-scroll-thumb-hidden"));
 
         // Hovered — track expands to full width
         if let KindState::Scrollbar {
@@ -1096,7 +1062,8 @@ mod tests {
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
         // Both root and track are w-4 when hovered
         assert!(out.contains("w-4"));
-        assert!(out.contains("bg-raised/50")); // track bg visible on hover
+        assert!(out.contains("w-4 skin-scroll-track\"")); // track visible on hover
+        assert!(out.contains("skin-scroll-thumb-hover"));
     }
 
     #[test]

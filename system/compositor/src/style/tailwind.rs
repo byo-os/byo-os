@@ -13,48 +13,72 @@ use crate::props::view::ViewProps;
 use crate::style::breakpoint::Widths;
 use crate::style::color::parse_color;
 use crate::style::palette::tailwind_color;
+use crate::style::shadow::parse_box_shadow;
+use crate::style::theme::Theme;
 use crate::transition::config::{
     EaseFn, TransitionProperty, tw_transition_colors, tw_transition_default, tw_transition_opacity,
     tw_transition_transform,
 };
 
-/// The classes that count with the current appearance, without what they depend on: with
-/// `dark:bg-black`, there is `bg-black` only in the dark, and `md:flex` needs enough space.
-pub fn applicable(class_str: &str, widths: Widths) -> impl Iterator<Item = &str> {
+/// Do something for the classes that count with the current appearance, without what they depend on:
+/// with `dark:bg-black`, there is `bg-black` only in the dark, and `md:flex` needs enough space. For
+/// one like `skin-button`, there are those that it stands for.
+pub fn applicable(class_str: &str, widths: Widths, mut apply: impl FnMut(&str)) {
     let theme = super::theme::current();
-    class_str.split_whitespace().filter_map(move |mut class| {
-        // There can be several.
-        while let Some((variant, rest)) = class.split_once(':') {
-            let applies = match variant {
-                "dark" => !theme.is_light,
-                "light" => theme.is_light,
-                "multicolor" => theme.is_multicolor,
-                "contrast-more" => theme.has_contrast,
-                "motion-reduce" => theme.has_reduced_motion,
-                "motion-safe" => !theme.has_reduced_motion,
-                _ => match widths.applies(variant) {
-                    Some(applies) => applies,
-                    None => break,
-                },
-            };
-            if !applies {
-                return None;
+    for class in class_str.split_whitespace() {
+        let Some(class) = without_variants(class, &theme, widths) else {
+            continue;
+        };
+        let Some(name) = class.strip_prefix("skin-") else {
+            apply(class);
+            continue;
+        };
+        for class in theme.skin(name).split_whitespace() {
+            // One can't have others in it, so that this has an end.
+            let class = without_variants(class, &theme, widths);
+            if let Some(class) = class.filter(|c| !c.starts_with("skin-")) {
+                apply(class);
             }
-            class = rest;
         }
-        Some(class)
-    })
+    }
+}
+
+/// What is left of a class like `dark:bg-black`, if it counts
+fn without_variants<'a>(mut class: &'a str, theme: &Theme, widths: Widths) -> Option<&'a str> {
+    // There can be several.
+    while let Some((variant, rest)) = class.split_once(':') {
+        let applies = match variant {
+            "dark" => !theme.is_light,
+            "light" => theme.is_light,
+            "multicolor" => theme.is_multicolor(),
+            "contrast-more" => theme.has_contrast,
+            "motion-reduce" => theme.has_reduced_motion,
+            "motion-safe" => !theme.has_reduced_motion,
+            _ => match widths.applies(variant) {
+                Some(applies) => applies,
+                None => break,
+            },
+        };
+        if !applies {
+            return None;
+        }
+        class = rest;
+    }
+    Some(class)
 }
 
 /// Apply all Tailwind utility classes in `class_str` to `props`.
 pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
-    for class in applicable(class_str, props.widths) {
+    applicable(class_str, props.widths, |class| {
         let class = match class.strip_prefix("chrome:") {
             Some(class) if props.safe.is_chrome => class,
-            Some(_) => continue,
+            Some(_) => return,
             None => class,
         };
         apply_class(props, class);
+    });
+    if !props.is_always_round && super::theme::current().is_square() {
+        props.border_radius = None;
     }
 }
 
@@ -62,9 +86,9 @@ pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
 ///
 /// Handles `text-{size}`, `text-{color}`, `text-{align}`, and `font-{weight}` classes.
 pub fn apply_text_classes(props: &mut TextProps, class_str: &str) {
-    for class in applicable(class_str, props.widths) {
+    applicable(class_str, props.widths, |class| {
         apply_text_class(props, class);
-    }
+    });
 }
 
 /// It isn't `hidden` any more, as in `hidden md:flex`.
@@ -164,7 +188,7 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
     // Text size: text-{size}
     if let Some(rest) = class.strip_prefix("text-") {
         // Check size names first
-        if let Some(size) = text_size(rest) {
+        if let Some(size) = super::theme::current().text_size(rest) {
             props.font_size = Some(size);
             return;
         }
@@ -175,13 +199,14 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             return;
         }
         // Otherwise try as color: text-{color}-{shade}[/{opacity}]
-        if let Some(color) = parse_color_class(rest) {
+        if let Some(color) = parse_color_class(rest, props.ink) {
             props.color = Some(ByoColor(color));
         }
     }
 }
 
-/// Map Tailwind text size class names to font sizes in px.
+/// Map Tailwind text size class names to font sizes in px. A theme can have others, see
+/// [`Theme::text_size`].
 pub fn text_size(name: &str) -> Option<f32> {
     Some(match name {
         "xs" => 12.0,
@@ -265,7 +290,7 @@ pub fn spacing_scale(s: &str) -> Option<Val> {
         return Some(Val::Percent(pct));
     }
 
-    super::theme::Theme::padding(s).map(Val::Px)
+    super::theme::current().padding(s).map(Val::Px)
 }
 
 /// Negate a `Val`'s inner value by a sign multiplier.
@@ -355,7 +380,8 @@ fn parse_fraction(s: &str) -> Option<f32> {
 /// - `transparent` / `black` / `white`
 /// - `[#hex]` or `[rgb(...)]`
 /// - `{color}-{shade}` or `{color}-{shade}/{opacity}`
-fn parse_color_class(value: &str) -> Option<Color> {
+/// The color of a class like `bg-…`. `ink` is what `fg` is there, see `ink.rs`.
+fn parse_color_class(value: &str, ink: Option<Color>) -> Option<Color> {
     // Check for opacity modifier first: value/opacity
     let (base, opacity) = if let Some((b, op)) = value.rsplit_once('/') {
         let alpha: f32 = parse_f32(op)?;
@@ -363,6 +389,11 @@ fn parse_color_class(value: &str) -> Option<Color> {
     } else {
         (value, None)
     };
+
+    if let Some(color) = ink.and_then(|ink| super::ink::shade(base, ink)) {
+        let much = opacity.map_or(1.0, |o: f32| o.clamp(0.0, 1.0));
+        return Some(color.with_alpha(color.alpha() * much));
+    }
 
     // Resolve the base color
     let mut color = match base {
@@ -391,6 +422,11 @@ fn parse_color_class(value: &str) -> Option<Color> {
     }
 
     Some(color)
+}
+
+/// A color as in CSS, or one of those that classes can have, such as `edge-dark` or `zinc-500/50`
+pub(super) fn any_color(value: &str) -> Option<Color> {
+    parse_color(value).or_else(|| parse_color_class(value, None))
 }
 
 // ---------------------------------------------------------------------------
@@ -428,6 +464,7 @@ fn ensure_rect(opt: &mut Option<ByoRect>) -> &mut UiRect {
 // ---------------------------------------------------------------------------
 
 fn apply_class(props: &mut ViewProps, class: &str) {
+    let ink = props.ink;
     if super::safe::apply_class(props, class) {
         return;
     }
@@ -699,6 +736,12 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         // Rounded (bare) — 4px
         "rounded" => {
             props.border_radius = Some(BorderRadius::all(Val::Px(4.0)).into());
+            return;
+        }
+
+        // Also if all else is square
+        "rounded-always" => {
+            props.is_always_round = true;
             return;
         }
 
@@ -1119,7 +1162,7 @@ fn apply_class(props: &mut ViewProps, class: &str) {
             for (side, _) in sides.into_iter().zip(which).filter(|(_, w)| *w) {
                 *side = val;
             }
-        } else if let Some(color) = parse_color_class(rest) {
+        } else if let Some(color) = parse_color_class(rest, ink) {
             props.border_color = Some(ByoColor(color));
         }
         return;
@@ -1129,8 +1172,15 @@ fn apply_class(props: &mut ViewProps, class: &str) {
     // Must come before bg- to avoid prefix conflicts, and after shadow exact matches
     if let Some(rest) = class.strip_prefix("shadow-") {
         // Already handled exact matches (sm/md/lg/xl/2xl/inner/none) above.
+        // Arbitrary: shadow-[2px_2px_0_black]
+        if let Some(shadows) = bracketed(rest).map(|s| parse_box_shadow(&s))
+            && !shadows.is_empty()
+        {
+            props.tw_box_shadow = Some(shadows);
+            return;
+        }
         // If we get here, try as color.
-        if let Some(color) = parse_color_class(rest) {
+        if let Some(color) = parse_color_class(rest, ink) {
             props.tw_shadow_color = Some(color);
         }
         return;
@@ -1145,7 +1195,7 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         let width = arbitrary(rest).or_else(|| rest.parse().ok());
         if let Some(width) = width.filter(|w: &f32| w.is_finite()) {
             props.tw_ring = Some(width.clamp(0.0, 100.0));
-        } else if let Some(color) = parse_color_class(rest) {
+        } else if let Some(color) = parse_color_class(rest, ink) {
             props.tw_ring_color = Some(color);
         }
         return;
@@ -1163,17 +1213,36 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         if let Some(at) = rest.strip_suffix('%') {
             stop.at = parse_f32(at).or(stop.at);
         } else {
-            stop.color = parse_color_class(rest).or(stop.color);
+            stop.color = parse_color_class(rest, ink).or(stop.color);
         }
+        return;
+    }
+
+    // Hard edges: edge-raised, edge-[#fff_#000,edge-lighter_edge-dark]
+    if let Some(rest) = class.strip_prefix("edge-") {
+        // The others may change while something has the focus, so this one doesn't replace them.
+        if rest == "dotted" {
+            props.has_dotted_edge = true;
+            return;
+        }
+        props.has_dotted_edge &= rest != "none";
+        let named = crate::style::edges::named(rest).map(str::to_owned);
+        props.edges = named.or_else(|| bracketed(rest)).or(props.edges.take());
         return;
     }
 
     // Background color: bg-{value}
     if let Some(rest) = class.strip_prefix("bg-") {
         if props.tw_gradient.shape(rest) {
+            props.background_gradient = None;
             return;
         }
-        if let Some(color) = parse_color_class(rest) {
+        // Arbitrary: bg-[repeating-linear-gradient(to_bottom,white_0_1px,#0000_1px_2px)]
+        if let Some(gradient) = bracketed(rest).filter(|g| g.contains("-gradient(")) {
+            props.background_gradient = Some(gradient);
+            return;
+        }
+        if let Some(color) = parse_color_class(rest, ink) {
             props.background_color = Some(ByoColor(color));
         }
         return;
@@ -1459,6 +1528,12 @@ impl TransformStyle {
     }
 }
 
+/// Something in brackets, where `_` is a space
+fn bracketed(value: &str) -> Option<String> {
+    let value = value.strip_prefix('[')?.strip_suffix(']')?;
+    Some(value.replace('_', " "))
+}
+
 /// A number in brackets, with or without `px`.
 fn arbitrary(value: &str) -> Option<f32> {
     let value = value.strip_prefix('[')?.strip_suffix(']')?;
@@ -1472,9 +1547,9 @@ fn arbitrary_or(value: &str, other: impl Fn(&str) -> Option<f32>) -> Option<f32>
 
 /// Apply transform + PBR shorthand classes for windows and layers.
 pub fn apply_transform_classes(style: &mut TransformStyle, class_str: &str) {
-    for class in applicable(class_str, Widths::default()) {
+    applicable(class_str, Widths::default(), |class| {
         apply_transform_class(style, class);
-    }
+    });
 }
 
 fn apply_transform_class(style: &mut TransformStyle, class: &str) {
@@ -1715,13 +1790,13 @@ fn apply_transform_class(style: &mut TransformStyle, class: &str) {
             if let Some(v) = parse_arbitrary_value(rest2) {
                 style.emissive_exposure_weight = Some(v);
             }
-        } else if let Some(color) = parse_color_class(rest) {
+        } else if let Some(color) = parse_color_class(rest, None) {
             style.emissive_color = Some(color);
         }
         return;
     }
     if let Some(rest) = class.strip_prefix("base-") {
-        if let Some(color) = parse_color_class(rest) {
+        if let Some(color) = parse_color_class(rest, None) {
             style.base_color = Some(color);
         }
         return;
@@ -1734,7 +1809,7 @@ fn apply_transform_class(style: &mut TransformStyle, class: &str) {
             }
             return;
         }
-        if let Some(color) = parse_color_class(rest) {
+        if let Some(color) = parse_color_class(rest, None) {
             style.attenuation_color = Some(color);
         }
         return;
@@ -2021,9 +2096,9 @@ pub struct TtyClassProps {
 /// they are handled separately by [`apply_classes`].
 pub fn apply_tty_classes(class_str: &str) -> TtyClassProps {
     let mut props = TtyClassProps::default();
-    for class in class_str.split_whitespace() {
+    applicable(class_str, Widths::default(), |class| {
         if let Some(rest) = class.strip_prefix("text-") {
-            if let Some(size) = text_size(rest) {
+            if let Some(size) = super::theme::current().text_size(rest) {
                 props.font_size = Some(size);
             }
         } else if let Some(rest) = class.strip_prefix("cols-") {
@@ -2041,7 +2116,7 @@ pub fn apply_tty_classes(class_str: &str) -> TtyClassProps {
         } else if tw_font_family(class) {
             props.font_family = Some(class.to_string());
         }
-    }
+    });
     props
 }
 
@@ -3511,7 +3586,7 @@ mod tests {
         let ring = shadows.last().unwrap();
         assert!(shadows.len() > 1);
         assert_eq!(ring.spread_radius, Val::Px(2.0));
-        assert_eq!(Some(ring.color), parse_color_class("blue-500"));
+        assert_eq!(Some(ring.color), parse_color_class("blue-500", None));
         assert!(resolve_box_shadow(&props_from("rounded")).is_empty());
     }
 

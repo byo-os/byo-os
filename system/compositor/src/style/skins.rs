@@ -1,0 +1,476 @@
+//! What classes such as `skin-button` stand for without a theme. Daemons write the ones that are here instead
+//! of what they look like, so a theme can change that. See `THEMES.md`.
+//!
+//! What has several states has a skin for each, such as `button-hover`. These come after the first, and only
+//! have what is different then.
+
+use std::collections::HashMap;
+use std::sync::LazyLock;
+
+/// Of controls, menus, fields, the panel and the dock
+const WIDGETS: &[(&str, &str)] = &[
+    (
+        "button",
+        "rounded-control border bg-control border-control-line relief-[0.1] shadow-sm \
+         transition-colors duration-150 inside-fg-normal",
+    ),
+    ("button-hover", "bg-control-hover border-control-hover-line"),
+    (
+        "button-pressed",
+        "bg-control-pressed border-control-pressed relief-0 shadow-none",
+    ),
+    (
+        "button-disabled",
+        "bg-control border-control relief-0 shadow-none opacity-50",
+    ),
+    ("button-focus", "ring-3 ring-accent/70"),
+    ("button-primary", "bg-accent border-accent-line"),
+    (
+        "button-primary-hover",
+        "bg-accent-hover border-accent-hover-line",
+    ),
+    (
+        "button-primary-pressed",
+        "bg-accent-pressed border-accent-pressed relief-0 shadow-none",
+    ),
+    (
+        "button-primary-disabled",
+        "bg-accent border-accent relief-0 shadow-none opacity-50",
+    ),
+    ("button-danger", "bg-danger border-danger-line"),
+    (
+        "button-danger-hover",
+        "bg-danger-hover border-danger-hover-line",
+    ),
+    (
+        "button-danger-pressed",
+        "bg-danger-pressed border-danger-pressed relief-0 shadow-none",
+    ),
+    (
+        "button-danger-disabled",
+        "bg-danger border-danger relief-0 shadow-none opacity-50",
+    ),
+    (
+        "button-ghost",
+        "bg-transparent border-transparent relief-0 shadow-none inside-fg-inherit",
+    ),
+    ("button-ghost-hover", "bg-hover border-hover"),
+    ("button-ghost-pressed", "bg-control border-control"),
+    ("button-ghost-disabled", "opacity-50"),
+    ("button-label", "font-medium text-fg"),
+    ("button-label-pressed", ""),
+    ("button-label-disabled", "text-fg/40"),
+    ("button-primary-label", "text-on-accent"),
+    ("button-primary-label-disabled", "text-on-accent/40"),
+    ("button-danger-label", "text-on-danger"),
+    ("button-danger-label-disabled", "text-on-danger/40"),
+    ("button-ghost-label", ""),
+    ("button-ghost-label-disabled", "text-fg/40"),
+    ("focus-ring", "ring-3 ring-accent/70"),
+    ("control-label", "text-fg"),
+    ("control-label-disabled", "text-fg/40"),
+    ("checkbox", "rounded-check border-2 border-line-strong"),
+    ("checkbox-hover", "border-fg-muted"),
+    ("checkbox-on", "bg-accent border-accent"),
+    ("checkbox-on-hover", "bg-accent-hover border-accent-hover"),
+    ("checkbox-disabled", "opacity-50"),
+    (
+        "checkbox-sign",
+        "w-[4.75px] h-[7.5px] border-r-[1.75px] border-b-[1.75px] border-on-accent rotate-45 \
+         -translate-y-px",
+    ),
+    ("slider-track", "rounded-full bg-control"),
+    ("slider-fill", "rounded-full bg-accent"),
+    ("slider-fill-hover", "bg-accent-hover"),
+    ("slider-knob", "hidden"),
+    ("scroll-track", "rounded-full bg-raised/50"),
+    ("scroll-track-idle", "rounded-full"),
+    ("scroll-thumb", "rounded-full bg-fg/30"),
+    ("scroll-thumb-hover", "bg-fg/50"),
+    ("scroll-thumb-pressed", "bg-fg/60"),
+    ("scroll-thumb-hidden", "bg-fg/0"),
+    ("scroll-button", "bg-raised/50"),
+    ("scroll-button-pressed", "bg-control-pressed"),
+    (
+        "scroll-sign",
+        "w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted",
+    ),
+    ("control-disabled", "opacity-50"),
+    (
+        "bubble",
+        "rounded-full bubble mirror-160 film-60 bg-control/50 inside-fg-normal",
+    ),
+    ("bubble-solid", "bg-raised/90 shadow-md inside-fg-normal"),
+    (
+        "bubble-disabled",
+        "bg-transparent bubble-0 border border-line/60",
+    ),
+    ("bubble-solid-disabled", "bg-raised/70"),
+    ("bubble-accent", "bg-accent mirror-60 film-20"),
+    ("bubble-danger", "bg-danger mirror-60 film-20"),
+    (
+        "bubble-quiet",
+        "bg-black/15 dark:bg-black/45 mirror-50 film-20",
+    ),
+    (
+        "bubble-back",
+        "rounded-full transition-all duration-150 bg-control-hover/0 bubble-0",
+    ),
+    ("bubble-hover", "bg-control-hover/40"),
+    ("bubble-pressed", "bg-control-hover/80"),
+    (
+        "bubble-selected",
+        "bg-accent/25 multicolor:bg-control-hover/60 multicolor:light:bg-raised/80 bubble \
+         film-60",
+    ),
+    ("bubble-toned-hover", "bg-white/15"),
+    ("bubble-toned-pressed", "bg-black/25"),
+    ("bubble-label", "font-medium text-fg"),
+    ("bubble-label-disabled", "text-fg/35"),
+    ("bubble-accent-label", "text-on-accent"),
+    ("bubble-danger-label", "text-on-danger"),
+    (
+        "group",
+        "rounded-full bubble mirror-160 film-60 bg-hover inside-fg-normal",
+    ),
+    ("group-lines", "bg-control/50"),
+    ("group-solid", "bg-raised/90 shadow-md"),
+    (
+        "group-disabled",
+        "bg-transparent bubble-0 border border-line/60",
+    ),
+    ("group-solid-disabled", "bg-raised/70"),
+    ("group-item", "rounded-full"),
+    ("group-line", "bg-line"),
+    (
+        "select",
+        "rounded-control border bg-control border-control-line relief-[0.1] shadow-sm \
+         transition-colors duration-150 inside-fg-normal",
+    ),
+    ("select-hover", "bg-control-hover border-control-hover-line"),
+    (
+        "select-disabled",
+        "bg-control/40 border-control/40 relief-0 shadow-none",
+    ),
+    ("select-bubble-hover", "bg-control-hover/60"),
+    ("select-button", ""),
+    (
+        "select-sign",
+        "w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted rotate-45 \
+         -translate-y-[1.5px]",
+    ),
+    (
+        "switch",
+        "rounded-full bg-line-strong/60 transition-colors duration-150",
+    ),
+    ("switch-hover", "bg-line-strong/80"),
+    ("switch-on", "bg-accent"),
+    ("switch-on-hover", "bg-accent-hover"),
+    (
+        "switch-knob",
+        "rounded-full bg-white shadow-sm transition-transform duration-150",
+    ),
+    ("radio", "rounded-full border-2 border-line-strong"),
+    ("radio-hover", "border-fg-muted"),
+    ("radio-on", "border-accent bg-accent"),
+    ("radio-on-hover", "border-accent-hover bg-accent-hover"),
+    ("radio-sign", "w-1.5 h-1.5 rounded-full bg-on-accent"),
+    (
+        "segmented",
+        "p-[2px] rounded-control bg-control inside-fg-normal",
+    ),
+    (
+        "segmented-item",
+        "rounded-concentric border bg-control-hover/0 border-control-hover/0 transition-colors \
+         duration-150",
+    ),
+    (
+        "segmented-hover",
+        "bg-control-hover/60 border-control-hover/60",
+    ),
+    (
+        "segmented-selected",
+        "bg-raised border-control-line dark:bg-line-strong dark:border-line-strong shadow-sm",
+    ),
+    ("segmented-label", "font-medium text-fg-muted"),
+    ("segmented-label-hover", "text-fg"),
+    ("segmented-label-selected", "text-fg"),
+    (
+        "tab-bar",
+        "p-[2px] rounded-control bg-control inside-fg-normal",
+    ),
+    (
+        "tab",
+        "rounded-concentric border bg-control-hover/0 border-control-hover/0 transition-colors \
+         duration-150",
+    ),
+    ("tab-hover", "bg-control-hover/60 border-control-hover/60"),
+    (
+        "tab-selected",
+        "bg-raised border-control-line dark:bg-line-strong dark:border-line-strong shadow-sm",
+    ),
+    ("tab-label", "font-medium text-fg-muted"),
+    ("tab-label-hover", "text-fg"),
+    ("tab-label-selected", "text-fg"),
+    (
+        "stepper",
+        "rounded-control border bg-control border-control-line relief-[0.1] shadow-sm \
+         inside-fg-normal",
+    ),
+    ("stepper-disabled", "border-control relief-0 shadow-none"),
+    ("stepper-button", ""),
+    ("stepper-button-hover", "bg-control-hover"),
+    ("stepper-sign", "rounded-full bg-fg"),
+    ("stepper-sign-disabled", "bg-fg-faint"),
+    ("progress-track", "rounded-full bg-control"),
+    ("progress-fill", "rounded-full bg-accent"),
+    ("progress-fill-error", "bg-danger"),
+    ("progress-fill-paused", "bg-fg-faint"),
+    ("alert", "bg-surface"),
+    ("list", ""),
+    ("list-header", "border-b border-line"),
+    ("list-header-cell", ""),
+    ("list-header-line", "bg-line"),
+    ("list-item", "rounded-item"),
+    ("list-selected", "bg-selected"),
+    ("list-selected-inactive", "bg-selected-inactive"),
+    ("grid-item", "rounded-lg"),
+    ("document-tab-bar", ""),
+    ("document-tab-bar-side", "border-r border-line"),
+    ("document-tab", "rounded-lg"),
+    ("document-tab-hover", "bg-hover"),
+    ("document-tab-selected", "bg-control"),
+    ("document-tab-button", "rounded-lg"),
+    ("document-tab-button-hover", "bg-hover"),
+    ("document-tab-sign", "rounded-md"),
+    ("document-tab-sign-hover", "bg-control-hover"),
+    (
+        "document-tab-dragged",
+        "rounded-lg bg-control border border-control-line shadow-lg",
+    ),
+    ("separator", "bg-line"),
+    ("toolbar", ""),
+    (
+        "menu",
+        "p-menu rounded-menu bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
+         backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
+         dark:film-40 ripple shadow-xl",
+    ),
+    ("menu-plain", "backdrop-blur-[0px] bubble-0 ripple-0"),
+    ("menu-item", "rounded-concentric-item"),
+    (
+        "menu-item-active",
+        "bg-highlight bubble dark:bubble-250 film-80",
+    ),
+    ("menu-item-plain", "bubble-0"),
+    ("menu-item-label", "text-fg"),
+    ("menu-item-label-danger", "text-danger"),
+    ("menu-item-label-disabled", "text-fg-faint"),
+    ("menu-item-label-active", ""),
+    ("menu-item-keys", "text-fg-muted"),
+    ("menu-item-keys-disabled", "text-fg-faint"),
+    ("menu-item-keys-active", ""),
+    ("menu-separator", "h-px mx-item my-menu bg-line"),
+    (
+        "field",
+        "rounded-control border bg-field border-line inside-fg-normal",
+    ),
+    ("field-focus", "border-accent"),
+    ("field-disabled", "opacity-50"),
+    (
+        "field-inline",
+        "rounded-check border-2 border-accent bg-raised inside-fg-normal",
+    ),
+    (
+        "field-bubble",
+        "rounded-full bubble mirror-160 film-60 bg-field/60 inside-fg-normal",
+    ),
+    ("field-bubble-focus", "bg-field border border-accent"),
+    (
+        "well",
+        "rounded-control border border-control-line bg-control inside-fg-normal",
+    ),
+    (
+        "well-active",
+        "border-accent bg-control-pressed ring-2 ring-accent",
+    ),
+    ("well-disabled", "opacity-50"),
+    (
+        "well-bubble-active",
+        "bg-control-hover/60 ring-2 ring-accent",
+    ),
+    (
+        "font-well",
+        "rounded-control border border-control-line bg-control relief-[0.1] shadow-sm \
+         inside-fg-normal",
+    ),
+    (
+        "font-well-hover",
+        "border-control-hover-line bg-control-hover",
+    ),
+    (
+        "font-well-active",
+        "border-accent bg-control-pressed ring-2 ring-accent relief-0 shadow-none",
+    ),
+    ("font-well-disabled", "opacity-50 relief-0 shadow-none"),
+    (
+        "popover",
+        "rounded-menu border border-line-faint bg-raised shadow-xl",
+    ),
+    ("menu-bar", "bg-surface"),
+    ("menu-bar-item", "rounded"),
+    ("menu-bar-item-active", "bg-control"),
+    (
+        "card",
+        "rounded-xl shadow-lg bg-raised border border-line inside-fg-normal",
+    ),
+    (
+        "dock",
+        "p-1.5 rounded-2xl bg-surface/85 dark:bg-surface/95 contrast-more:bg-surface \
+         backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
+         dark:film-40 ripple shadow-lg",
+    ),
+    ("dock-item", ""),
+    (
+        "launcher",
+        "rounded-[22px] bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
+         backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
+         dark:film-40 ripple shadow-xl",
+    ),
+    (
+        "tooltip",
+        "rounded-lg bg-raised border border-line shadow-lg",
+    ),
+    ("list-label", "text-fg"),
+    ("list-label-selected", ""),
+    ("list-detail-label", "text-fg-muted"),
+    ("list-detail-label-selected", ""),
+    ("group-box", ""),
+];
+
+/// Of windows, and what is around them
+const WINDOWS: &[(&str, &str)] = &[
+    ("window", ""),
+    ("window-active", ""),
+    ("sheet", ""),
+    ("titlebar", "bg-titlebar-inactive border-line"),
+    ("titlebar-active", "bg-titlebar border-line"),
+    ("titlebar-text", "text-sm text-fg-faint"),
+    ("titlebar-text-active", "text-fg"),
+    ("window-tray", "bg-control/80 bubble film-60 mirror-160"),
+    ("window-dot", "bg-control-hover"),
+    ("window-dot-active", "bg-fg-muted"),
+    ("window-handle", "bg-fg-muted"),
+    ("window-handle-resting", "bg-fg-muted/30"),
+    ("overview", "bg-black/40 backdrop-blur-[14px]"),
+    (
+        "overview-space",
+        "rounded-lg border border-white/25 bg-white/10",
+    ),
+    (
+        "overview-space-current",
+        "border-2 border-white/90 bg-white/20",
+    ),
+    ("overview-space-over", "border-2 border-accent bg-accent/40"),
+    (
+        "overview-new-space",
+        "rounded-lg border border-white/40 bg-white/5",
+    ),
+    ("overview-name", "text-xs text-white/70"),
+    ("overview-name-current", "text-white"),
+    ("overview-ring", "rounded-xl border-[3px] border-accent"),
+    ("overview-close", "rounded-full bg-raised shadow-md"),
+    (
+        "overview-mini",
+        "rounded-[3px] bg-surface border border-line",
+    ),
+    ("overview-title", "rounded-full bg-raised/90"),
+    ("overview-title-text", "text-xs text-fg"),
+    (
+        "switcher",
+        "rounded-[26px] bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
+         backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
+         dark:film-40 ripple shadow-xl",
+    ),
+    ("switcher-item", "rounded-concentric"),
+    ("switcher-item-active", "bg-highlight"),
+    ("switcher-text", "text-xs text-fg-muted"),
+    ("switcher-text-active", "text-fg"),
+    (
+        "snap",
+        "rounded-window bg-accent/20 border border-accent/60 backdrop-blur-[14px] shadow-xl",
+    ),
+    (
+        "snap-picker",
+        "rounded-card bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised bubble shadow-xl",
+    ),
+    ("snap-tile", "rounded-check bg-control"),
+    ("snap-tile-other", "bg-accent/25"),
+    ("snap-tile-chosen", "bg-accent scale-105"),
+    (
+        "drag-file",
+        "rounded-lg bg-raised border border-line shadow-lg",
+    ),
+    ("window-frame", "border-4 border-control edge-raised"),
+    ("window-button", "bg-control edge-raised"),
+    ("window-button-pressed", "edge-pressed"),
+    ("window-sign", "bg-fg"),
+    ("window-sign-inactive", "bg-fg-muted"),
+    ("window-button-hover", ""),
+    ("window-button-inactive", ""),
+    ("window-frame-active", ""),
+    ("titlebar-lines", ""),
+    ("titlebar-lines-active", ""),
+];
+
+static ALL: LazyLock<HashMap<&str, &str>> =
+    LazyLock::new(|| WIDGETS.iter().chain(WINDOWS).copied().collect());
+
+/// The classes of a skin without a theme. There are none for one that doesn't exist.
+pub fn usual(name: &str) -> &'static str {
+    ALL.get(name).copied().unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::props::text::TextProps;
+    use crate::props::view::ViewProps;
+    use crate::style::tailwind::{apply_classes, apply_text_classes};
+
+    const VARIANTS: [&str; 4] = ["light", "dark", "multicolor", "contrast-more"];
+
+    /// Whether a view or a text looks different with a class
+    fn does_something(class: &str) -> bool {
+        let mut view = ViewProps::default();
+        apply_classes(&mut view, class);
+        let mut text = TextProps::default();
+        apply_text_classes(&mut text, class);
+        format!("{view:?}") != format!("{:?}", ViewProps::default())
+            || format!("{text:?}") != format!("{:?}", TextProps::default())
+    }
+
+    #[test]
+    fn all_classes_are_known() {
+        for (name, classes) in WIDGETS.iter().chain(WINDOWS) {
+            for class in classes.split_whitespace() {
+                let mut plain = class;
+                while let Some((variant, rest)) = plain.split_once(':') {
+                    assert!(VARIANTS.contains(&variant), "{name}: {class}");
+                    plain = rest;
+                }
+                assert!(!plain.starts_with("skin-"), "{name}: {class}");
+                let is_ink = plain.starts_with(crate::style::ink::CLASS);
+                assert!(is_ink || does_something(plain), "{name}: {class}");
+            }
+        }
+        assert!(!does_something("what"));
+    }
+
+    #[test]
+    fn each_is_there_once() {
+        assert_eq!(ALL.len(), WIDGETS.len() + WINDOWS.len());
+        assert_eq!(usual("nothing"), "");
+        assert!(usual("button").contains("bg-control"));
+    }
+}

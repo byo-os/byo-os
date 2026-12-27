@@ -214,6 +214,7 @@ mod tests {
         let group = include_str!("group.wesl");
         for (name, code) in [
             ("relief", include_str!("relief.wgsl")),
+            ("edges", include_str!("edges.wgsl")),
             ("group", &with(group, "SHADOW_ATOP", false)),
             ("group with atop", &with(group, "SHADOW_ATOP", true)),
             ("blur", include_str!("blur.wgsl")),

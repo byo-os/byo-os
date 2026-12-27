@@ -239,13 +239,11 @@ fn place(area: Area) -> [Prop; 4] {
 
 /// Something with a glass look, where the window would be. It grows out of the window, and moves to
 /// another place like something with a weight.
-const HINT: &str = "absolute left-0 top-0 w-full h-full rounded-window bg-accent/20 border border-accent/60 \
-                    backdrop-blur-[14px] shadow-xl";
+const HINT: &str = "absolute left-0 top-0 w-full h-full skin-snap";
 const HINT_MOVES: &str = "left physics-spring(320,30), top physics-spring(320,30), \
                           width physics-spring(320,30), height physics-spring(320,30), \
                           opacity 160ms ease-out, scale 160ms ease-out";
-const PICKER: &str = "absolute rounded-card bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised bubble shadow-xl \
-                      pointer-events-none";
+const PICKER: &str = "absolute skin-snap-picker pointer-events-none";
 const PICKER_MOVES: &str = "translate-y physics-spring(420,32), scale physics-spring(420,32), \
                             opacity 160ms ease-out";
 
@@ -373,14 +371,14 @@ impl Daemon {
             page.put_with("view", "snap-picker", &props, |page| {
                 for (n, (i, tile, area)) in choices().enumerate() {
                     let look = match snap.chosen {
-                        Some(chosen) if chosen == (i, tile) => "bg-accent scale-105",
+                        Some(chosen) if chosen == (i, tile) => "skin-snap-tile-chosen",
                         // The others that it would leave space for
-                        Some((layout, _)) if layout == i => "bg-accent/25",
-                        _ => "bg-control",
+                        Some((layout, _)) if layout == i => "skin-snap-tile-other",
+                        _ => "",
                     };
                     let mut props = place(area).to_vec();
                     let class = format!(
-                        "absolute rounded-check transition-all duration-150 ease-out {look}"
+                        "absolute transition-all duration-150 ease-out skin-snap-tile {look}"
                     );
                     props.push(val("class", class));
                     page.put("view", &format!("snap-{n}"), &props);

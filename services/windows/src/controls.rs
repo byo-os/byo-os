@@ -10,14 +10,15 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
-use crate::window::{Decorations, Mode, Window};
+use byo_kit::objects::{Object, text};
+
+use crate::signs::Signs;
+use crate::window::{BAR, Decorations, Mode, Window};
 
 /// One of the buttons in the tray
 const CELL: f64 = 22.0;
 /// The space at both ends of the tray, so that the outer ones fit into its corners
 const END: f64 = 1.0;
-/// How high the tray is
-const TRAY: f64 = 24.0;
 /// How far the dots are from each other
 const DOTS: f64 = 15.0;
 /// How much of the window the bar at the bottom covers
@@ -59,7 +60,7 @@ impl Ink {
 }
 
 /// The tray is a bubble, like the buttons in toolbars, but one sees less of what is below it.
-const TRAY_LOOK: &str = "bg-control/80 bubble film-60 mirror-160";
+const TRAY_LOOK: &str = "skin-window-tray";
 const NO_TRAY: &str = "bg-control/0 bubble-0 film-60 mirror-0";
 
 /// Where the dock is, so where the triangle points
@@ -125,14 +126,92 @@ impl Side {
     }
 }
 
+/// Where the buttons at the top are
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Buttons {
+    #[default]
+    Left,
+    Right,
+    /// The one that closes the window is on the left, and the others on the right.
+    Split,
+}
+
 /// What is the same for the controls of all windows
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Look {
-    /// The buttons at the top are on the right.
-    pub is_right: bool,
+    pub buttons: Buttons,
+    pub signs: Signs,
+    /// The title is on the left, after the icon of the app.
+    pub title_left: bool,
+    /// Also windows with our buttons on top of their content have a title bar instead.
+    pub has_titlebars: bool,
     /// There is a bar at the bottom.
     pub has_handle: bool,
     pub dock: Side,
+}
+
+/// The height of a title bar with buttons that aren't dots
+const LOW_BAR: f64 = 26.0;
+
+impl Look {
+    /// What the `appearance` object says. It doesn't say anything about it without a theme, and then
+    /// the setting counts.
+    pub fn read(appearance: Option<&Object>, is_right: bool) -> Self {
+        let value = |name| appearance.map_or("", |a| text(a, name));
+        let signs = match value("window-signs") {
+            "squares" => Signs::Squares,
+            "boxes" => Signs::Boxes,
+            _ => Signs::Dots,
+        };
+        let buttons = match (value("window-buttons"), signs) {
+            ("left", _) => Buttons::Left,
+            ("right", _) => Buttons::Right,
+            ("split", _) => Buttons::Split,
+            (_, Signs::Squares) => Buttons::Right,
+            (_, Signs::Boxes) => Buttons::Split,
+            _ if is_right => Buttons::Right,
+            _ => Buttons::Left,
+        };
+        Self {
+            buttons,
+            signs,
+            title_left: value("window-title") == "left",
+            has_titlebars: value("titlebars") == "always",
+            ..Self::default()
+        }
+    }
+
+    /// Height of the title bars
+    pub fn bar(&self) -> f64 {
+        match self.signs {
+            Signs::Dots => BAR,
+            _ => LOW_BAR,
+        }
+    }
+
+    /// Windows have a frame around them, instead of a shadow and lines.
+    pub fn has_frame(&self) -> bool {
+        self.signs != Signs::Dots
+    }
+
+    /// Whether the frames of windows have the same parts. Then only props of these change.
+    pub fn is_built_like(&self, other: &Self) -> bool {
+        let parts = |look: &Self| {
+            let is_split = look.buttons == Buttons::Split;
+            (look.signs, look.title_left, look.has_titlebars, is_split)
+        };
+        parts(self) == parts(other)
+    }
+}
+
+/// Buttons that are next to each other
+pub struct Group {
+    /// The part that they are in, and the one for their tray
+    pub name: &'static str,
+    tray: &'static str,
+    is_right: bool,
+    /// From left to right
+    buttons: Vec<&'static str>,
 }
 
 /// What someone does with the controls of a window
@@ -193,24 +272,40 @@ fn class(id: &str, class: &str) -> (String, Vec<Prop>) {
 }
 
 impl Window {
-    /// The buttons at the top, from left to right
-    fn shown_buttons(&self) -> Vec<&'static str> {
-        // As far from the edge as they are dangerous
-        let mut buttons = vec!["minimize", "maximize", "close"];
-        if !self.resizable {
-            buttons.retain(|b| *b != "maximize");
+    /// The buttons at the top
+    pub fn groups(&self) -> Vec<Group> {
+        let group = |name, tray, is_right, buttons: &[&'static str]| Group {
+            name,
+            tray,
+            is_right,
+            buttons: buttons.iter().copied().filter(|b| self.shows(b)).collect(),
+        };
+        match self.look.buttons {
+            // An app only leaves a single place for them.
+            Buttons::Split if !self.has_place() => {
+                let mut groups = vec![
+                    group("buttons", "tray", false, &["close"]),
+                    group("buttons2", "tray2", true, &["maximize", "minimize"]),
+                ];
+                groups.retain(|group| !group.buttons.is_empty());
+                groups
+            }
+            // As far from the edge as they are dangerous
+            Buttons::Right => {
+                let buttons = ["minimize", "maximize", "close"];
+                vec![group("buttons", "tray", true, &buttons)]
+            }
+            _ => {
+                let buttons = ["close", "minimize", "maximize"];
+                vec![group("buttons", "tray", false, &buttons)]
+            }
         }
-        if !self.look.is_right {
-            buttons = vec!["close", "minimize"];
-            buttons.extend(self.resizable.then_some("maximize"));
-        }
-        if self.is_sheet() {
-            buttons.retain(|b| *b == "close");
-        }
-        if let Some(names) = &self.buttons {
-            buttons.retain(|b| names.iter().any(|n| n == b));
-        }
-        buttons
+    }
+
+    fn shows(&self, button: &str) -> bool {
+        (self.resizable || button != "maximize")
+            && (!self.is_sheet() || button == "close")
+            && (self.buttons.as_ref()).is_none_or(|names| names.iter().any(|n| n == button))
     }
 
     /// The app draws the title bar, and has left a place in it for our buttons.
@@ -218,11 +313,21 @@ impl Window {
         (self.is_undecorated() || self.is_sheet()) && self.place.is_some()
     }
 
-    /// The height of the part at the top with the buttons, if the app draws below them
-    pub fn strip(&self) -> f64 {
+    /// The height of the part at the top of the content where our buttons usually are. Windows can be
+    /// dragged there, and sheets hang below it.
+    pub fn toolbar(&self) -> f64 {
         match self.decorations == Decorations::Overlay && self.mode != Mode::Fullscreen {
             true => self.bar_height,
             false => 0.0,
+        }
+    }
+
+    /// How much of that our buttons cover, which is nothing if they are in a title bar
+    fn strip(&self) -> f64 {
+        if self.bar() > 0.0 {
+            0.0
+        } else {
+            self.toolbar()
         }
     }
 
@@ -235,56 +340,95 @@ impl Window {
     /// How far the buttons are from the edges
     fn inset(&self) -> f64 {
         let height = self.bar().max(self.strip());
-        ((height - TRAY) / 2.0).floor().max(0.0)
+        let (_, button) = self.look.signs.cell();
+        ((height - button) / 2.0).floor().max(0.0)
     }
 
-    /// How wide the corner with the buttons is
-    pub fn corner(&self) -> f64 {
-        tray_width(self.shown_buttons().len()) + 2.0 * self.inset()
+    fn gaps(&self, group: &Group) -> Vec<f64> {
+        let before = [""].into_iter().chain(group.buttons.iter().copied());
+        let pairs = before.zip(&group.buttons).enumerate();
+        pairs
+            .map(|(i, (before, button))| match i {
+                0 => 0.0,
+                _ => self.look.signs.gap(before, button),
+            })
+            .collect()
+    }
+
+    fn width_of(&self, group: &Group) -> f64 {
+        match self.look.signs {
+            Signs::Dots => tray_width(group.buttons.len()),
+            signs => {
+                let (button, _) = signs.cell();
+                group.buttons.len() as f64 * button + self.gaps(group).iter().sum::<f64>()
+            }
+        }
+    }
+
+    /// How wide the corners with the buttons are, at the left and at the right
+    pub fn corners_with_buttons(&self) -> (f64, f64) {
+        let groups = self.groups();
+        let width = |is_right: bool| {
+            let group = groups.iter().find(|g| g.is_right == is_right);
+            group.map_or(0.0, |g| self.width_of(g) + 2.0 * self.inset())
+        };
+        (width(false), width(true))
     }
 
     pub fn covered(&self) -> Covered {
         let top = self.strip();
-        let corner = if top > 0.0 { self.corner() } else { 0.0 };
-        let is_left = !self.look.is_right;
+        let (left, right) = match top > 0.0 {
+            true => self.corners_with_buttons(),
+            false => (0.0, 0.0),
+        };
         Covered {
             top,
             bottom: if self.has_handle() { HANDLE } else { 0.0 },
-            left: if is_left { corner } else { 0.0 },
-            right: if is_left { 0.0 } else { corner },
+            left,
+            right,
+        }
+    }
+
+    /// The part that the buttons are in
+    pub fn controls_in(&self) -> Option<&'static str> {
+        match self.decorations {
+            _ if self.bar() > 0.0 => Some("bar"),
+            Decorations::Overlay => Some("root"),
+            _ if self.has_place() => Some("root"),
+            _ => None,
         }
     }
 
     /// Draw the buttons and the bar as they are now.
     pub fn draw_controls<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
-        let around = match self.decorations {
-            Decorations::Bar if self.bar() > 0.0 => part("bar"),
-            Decorations::Overlay => part("root"),
-            _ if self.has_place() => part("root"),
-            _ => return Ok(()),
-        };
-        em.patch_with("view", &around, &[] as &[Prop], |em| {
-            self.draw_buttons(em)?;
-            match self.decorations {
-                Decorations::Overlay => self.draw_handle(em),
-                _ => Ok(()),
+        let none: [Prop; 0] = [];
+        if let Some(around) = self.controls_in() {
+            em.patch_with("view", &part(around), &none, |em| self.draw_buttons(em))?;
+        }
+        match self.decorations {
+            Decorations::Overlay => {
+                em.patch_with("view", &part("root"), &none, |em| self.draw_handle(em))
             }
-        })
+            _ => Ok(()),
+        }
     }
 
     pub fn draw_buttons<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
-        let part = |name: &str| format!("{}-{name}", self.prefix);
-        let buttons = self.shown_buttons();
-        let width = tray_width(buttons.len());
+        let groups = self.groups();
+        groups.iter().try_for_each(|g| self.draw_group(em, g))
+    }
+
+    fn draw_group<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {
+        let width = self.width_of(group);
         let inset = self.inset();
-        let side = if self.look.is_right { "right" } else { "left" };
-        let is_open = self.usage.is_open;
+        let (_, height) = self.look.signs.cell();
+        let side = if group.is_right { "right" } else { "left" };
         let place = self.place.filter(|_| self.has_place());
         let (x, y) = match place {
             Some([x, y, w, h]) => (
                 (x + (w - width) / 2.0).round(),
-                (y + (h - TRAY) / 2.0).round(),
+                (y + (h - height) / 2.0).round(),
             ),
             None => (inset, inset),
         };
@@ -292,44 +436,60 @@ impl Window {
             true => "",
             false => "hidden",
         };
+        let ends = match self.look.signs {
+            Signs::Dots => "px-px",
+            _ => "",
+        };
         let props = [
-            Prop::val("class", format!("absolute flex-row px-px {hidden}")),
+            Prop::val("class", format!("absolute flex-row {ends} {hidden}")),
             Prop::val("events", "pointerenter,pointerleave"),
             Prop::val("top", y.to_string()),
             Prop::val(if place.is_some() { "left" } else { side }, x.to_string()),
             Prop::val("width", width.to_string()),
-            Prop::val("height", TRAY.to_string()),
+            Prop::val("height", height.to_string()),
         ];
-        em.upsert_with("view", &part("buttons"), &props, |em| {
-            // It slides out from behind the dots.
-            let (color, open_width) = match is_open {
-                true => (TRAY_LOOK, width),
-                false => (
-                    NO_TRAY,
-                    (buttons.len() as f64 - 1.0) * DOTS + CELL + 2.0 * END,
-                ),
-            };
-            let tray = [
-                Prop::val(
-                    "class",
-                    format!("absolute top-0 h-full rounded-full {color} pointer-events-none"),
-                ),
-                Prop::val(side, "0"),
-                Prop::val("width", open_width.to_string()),
-                Prop::val("transition", TRAY_MOVES),
-            ];
-            em.upsert("view", &part("tray"), &tray)?;
-            for (i, button) in buttons.iter().enumerate() {
-                // The dots are close to each other, and as far at the side as they get.
-                let steps = match self.look.is_right {
-                    true => (buttons.len() - 1 - i) as f64,
-                    false => -(i as f64),
-                };
-                let shift = if is_open { 0.0 } else { steps * (CELL - DOTS) };
-                self.draw_button(em, button, button, shift)?;
+        let id = format!("{}-{}", self.prefix, group.name);
+        em.upsert_with("view", &id, &props, |em| {
+            if self.look.signs == Signs::Dots {
+                return self.draw_dots(em, group);
             }
-            Ok(())
+            let gaps = self.gaps(group);
+            let mut buttons = group.buttons.iter().zip(gaps);
+            buttons.try_for_each(|(button, gap)| self.draw_sign(em, button, gap))
         })
+    }
+
+    fn draw_dots<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {
+        let buttons = &group.buttons;
+        let is_open = self.usage.is_open;
+        // It slides out from behind the dots.
+        let (color, open_width) = match is_open {
+            true => (TRAY_LOOK, tray_width(buttons.len())),
+            false => (
+                NO_TRAY,
+                (buttons.len() as f64 - 1.0) * DOTS + CELL + 2.0 * END,
+            ),
+        };
+        let tray = [
+            Prop::val(
+                "class",
+                format!("absolute top-0 h-full rounded-full {color} pointer-events-none"),
+            ),
+            Prop::val(if group.is_right { "right" } else { "left" }, "0"),
+            Prop::val("width", open_width.to_string()),
+            Prop::val("transition", TRAY_MOVES),
+        ];
+        em.upsert("view", &format!("{}-{}", self.prefix, group.tray), &tray)?;
+        for (i, button) in buttons.iter().enumerate() {
+            // The dots are close to each other, and as far at the side as they get.
+            let steps = match group.is_right {
+                true => (buttons.len() - 1 - i) as f64,
+                false => -(i as f64),
+            };
+            let shift = if is_open { 0.0 } else { steps * (CELL - DOTS) };
+            self.draw_button(em, button, button, shift)?;
+        }
+        Ok(())
     }
 
     /// A dot that becomes a shape
@@ -383,8 +543,8 @@ impl Window {
             if !is_menu {
                 let color = match self.active {
                     _ if is_open => "scale-0 bg-fg-muted/0",
-                    true => "bg-fg-muted",
-                    false => "bg-control-hover",
+                    true => "skin-window-dot skin-window-dot-active",
+                    false => "skin-window-dot",
                 };
                 let dot = [
                     Prop::val(
@@ -452,7 +612,10 @@ impl Window {
                     true => format!("w-[204px] h-9 p-1 {TRAY_LOOK}"),
                     // It can be seen on anything, but doesn't have to be all the time.
                     false => {
-                        let color = if self.rests { "bg-fg-muted/30" } else { "bg-fg-muted" };
+                        let color = match self.rests {
+                            true => "skin-window-handle skin-window-handle-resting",
+                            false => "skin-window-handle",
+                        };
                         format!("w-32 h-[5px] p-0 {color} bubble-0 mirror-0")
                     }
                 };

@@ -18,7 +18,7 @@ essential = true
 [[process]]
 name = "settings"
 command = "byo-settings"
-rules = ["allow handle setting,appearance,key-bindings?*"]
+rules = ["allow handle setting,appearance,key-bindings?*", "allow make skin,palette,desktop-theme"]
 
 [[process]]
 name = "controls"

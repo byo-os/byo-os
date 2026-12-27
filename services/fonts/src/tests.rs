@@ -462,7 +462,7 @@ fn a_well_and_the_panel() {
     has(&out, "content=Inter");
     has(&out, "font-family='\"Inter\"'");
     let out = t.send("!click 0 f1-root seat=c:s");
-    has(&out, "ring-accent");
+    has(&out, "skin-font-well-active");
     has(&out, "?measure 1 w:a_1-root");
     let out = t.send(".measure 1 x=100 y=100 width=400 height=300");
     has(&out, "+app-window f2-board title=Letters");

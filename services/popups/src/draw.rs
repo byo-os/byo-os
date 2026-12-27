@@ -90,11 +90,11 @@ fn draw_level(
         anchor.map_or(own, |a| a.w.max(own))
     });
     let most = (screen.1 - 2.0 * EDGE).max(60.0);
+    let is_plain = popups.is_plain();
+    let plain = if is_plain { "skin-menu-plain" } else { "" };
     let class = format!(
         "absolute pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
-         flex-col p-menu rounded-menu bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised backdrop-blur-[8px] \
-         bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 dark:film-40 ripple shadow-xl overflow-y-scroll
-         {look}",
+         flex-col overflow-y-scroll skin-menu {plain} {look}",
         least.max(140.0)
     );
     let events = "resize, pointerdown, pointermove";
@@ -106,13 +106,14 @@ fn draw_level(
         for (i, item) in items.iter().enumerate() {
             let id = item_id(number, index, i);
             if is_separator(item) {
-                page.view(&id, "h-px mx-item my-menu shrink-0 bg-line", |_| ());
+                page.view(&id, "shrink-0 skin-menu-separator", |_| ());
                 continue;
             }
             let look = Look {
                 is_current: level.current == Some(i),
                 has_marks,
                 has_icons,
+                is_plain,
                 keys: popups.keys,
             };
             draw_item(item, &id, look, page);
@@ -129,6 +130,8 @@ struct Look {
     is_current: bool,
     has_marks: bool,
     has_icons: bool,
+    /// Whether the theme has no glass
+    is_plain: bool,
     keys: byo_kit::keys::KeyStyle,
 }
 
@@ -137,23 +140,33 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         is_current,
         has_marks,
         has_icons,
+        is_plain,
         keys,
     } = look;
     let is_disabled = is(item, "disabled");
     let is_marked = is_current && !is_disabled;
-    let back = if is_marked {
-        "bg-highlight bubble dark:bubble-250 film-80"
-    } else {
-        ""
+    let back = match (is_marked, is_plain) {
+        (true, false) => "skin-menu-item-active",
+        (true, true) => "skin-menu-item-active skin-menu-item-plain",
+        _ => "",
     };
-    let (color, faint) = match is_disabled {
-        true => ("text-fg-faint", "text-fg-faint"),
-        _ if is(item, "danger") => ("text-danger", "text-fg-muted"),
-        _ => ("text-fg", "text-fg-muted"),
+    let state = match is_disabled {
+        true => "skin-menu-item-label-disabled",
+        _ if is(item, "danger") => "skin-menu-item-label-danger",
+        _ => "",
     };
-    let class = format!(
-        "flex-row items-center h-item px-item gap-group rounded-concentric-item shrink-0 {back}"
-    );
+    let marked = |skin| if is_marked { skin } else { "" };
+    let active = marked("skin-menu-item-label-active");
+    let color = format!("skin-menu-item-label {state} {active}");
+    let faint = match is_disabled {
+        true => "skin-menu-item-keys skin-menu-item-keys-disabled".to_owned(),
+        false => format!(
+            "skin-menu-item-keys {}",
+            marked("skin-menu-item-keys-active")
+        ),
+    };
+    let class =
+        format!("flex-row items-center h-item px-item gap-group shrink-0 skin-menu-item {back}");
     let props = [
         val("class", class),
         val("events", "click, pointerenter, pointerleave"),

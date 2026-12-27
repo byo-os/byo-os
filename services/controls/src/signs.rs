@@ -85,7 +85,11 @@ impl Sign {
                     at("d", 7.0, 7.0),
                 ]
             }
-            Self::Dot => vec![place("a", "rounded-full bg-fg-muted", [3.0, 3.0, 6.0, 6.0])],
+            Self::Dot => vec![place(
+                "a",
+                "rounded-full rounded-always bg-fg-muted",
+                [3.0, 3.0, 6.0, 6.0],
+            )],
             Self::Playing | Self::Muted => {
                 vec![place("a", "bg-fg-muted", [0.0, 4.0, 3.0, 4.0])]
             }

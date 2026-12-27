@@ -720,49 +720,41 @@ impl Field {
     }
 
     fn root_class(&self) -> String {
-        let border = match self.seats.is_empty() {
-            true => "border-line",
-            false => "border-accent",
+        let has_focus = !self.seats.is_empty();
+        let focus = if has_focus { "skin-field-focus" } else { "" };
+        let faint = match self.is_disabled() {
+            true => "skin-field-disabled",
+            false => "",
         };
-        let opacity = if self.is_disabled() { "opacity-50" } else { "" };
         let class = prop(&self.props, "class").unwrap_or_default();
         let variant = prop(&self.props, "variant");
         if self.editor.is_multiline {
             // For one that is all that there is in a window, or a part of it
             return match variant {
                 Some("plain") => {
-                    format!(
-                        "relative flex-col w-full h-full min-h-0 overflow-clip {opacity} {class}"
-                    )
+                    format!("relative flex-col w-full h-full min-h-0 overflow-clip {faint} {class}")
                 }
                 _ => format!(
-                    "relative flex-col shrink-0 w-full overflow-clip rounded-control border bg-field \
-                     {border} {opacity} {class}"
+                    "relative flex-col shrink-0 w-full overflow-clip skin-field {focus} {faint} \
+                     {class}"
                 ),
             };
         }
         // One that takes the place of a name while someone changes it
         if variant == Some("inline") {
-            return format!(
-                "flex items-center w-full h-6 px-1 rounded-check border-2 border-accent bg-raised \
-                 {opacity} {class}"
-            );
+            return format!("flex items-center w-full h-6 px-1 skin-field-inline {faint} {class}");
         }
         // Among other bubbles, such as in a toolbar
         if variant == Some("bubble") {
-            let look = match self.seats.is_empty() {
-                true => "bg-field/60",
-                false => "bg-field border border-accent",
+            let focus = match has_focus {
+                true => "skin-field-bubble-focus",
+                false => "",
             };
             return format!(
-                "flex items-center w-full h-8 px-3.5 rounded-full bubble mirror-160 film-60 {look} \
-                 {opacity} {class}"
+                "flex items-center w-full h-8 px-3.5 skin-field-bubble {focus} {faint} {class}"
             );
         }
-        format!(
-            "flex items-center w-full h-control px-field rounded-control border bg-field {border} \
-             {opacity} {class}"
-        )
+        format!("flex items-center w-full h-control px-field skin-field {focus} {faint} {class}")
     }
 
     /// How high it is, unless its class says so

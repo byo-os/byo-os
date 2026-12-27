@@ -498,6 +498,8 @@ mod tests {
         for (action, what, part, who) in [
             (Make, "view", "", "app"),
             (Make, "ime", "", "input"),
+            (Make, "skin", "", "compositor"),
+            (Make, "palette", "", "compositor"),
             (Claim, "org.x.Map", "", "app"),
             (Claim, "text-field", "", "compositor"),
             (Observe, "application", "", "app"),

@@ -86,6 +86,17 @@ pub struct ViewProps {
     pub background_gradient: Option<String>,
     #[prop(skip)]
     pub tw_gradient: crate::style::gradient::Classes,
+    // Hard edges from the outside in, each with two colors: "white black, #dfdfdf gray"
+    pub edges: Option<String>,
+    // What `fg` is in it, unless it is that of the theme. See `ink.rs`.
+    #[prop(skip)]
+    pub ink: Option<Color>,
+    // One more inside of these, for what has the focus: `edge-dotted`
+    #[prop(skip)]
+    pub has_dotted_edge: bool,
+    // It keeps its round corners in a theme that has none.
+    #[prop(skip)]
+    pub is_always_round: bool,
     // The part of a buffer to show: "x y width height" in its pixels
     pub background_image_source: Option<String>,
     // 9-slice: border insets in logical px ("16" or "10 16 20 24")

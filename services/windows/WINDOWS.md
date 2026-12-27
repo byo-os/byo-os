@@ -25,7 +25,7 @@ other object:
 | `parent`                    | The window that a dialog is about. It stays above that     |
 | `modal`                     | The parent waits for it, so it gets the focus in its place |
 | `sheet`                     | With a `parent`: it is a [sheet](#sheets)                  |
-| `decorations=overlay`       | There is no title bar. [Our buttons](#our-buttons-on-your-content) are on top of the content |
+| `decorations=overlay`       | There is no title bar, unless a [theme](#themes) wants one. [Our buttons](#our-buttons-on-your-content) are on top of the content |
 | `bar-height`                | With that: how high the part with the buttons is. 36 without it |
 | `decorations=none`          | The app draws the frame itself                             |
 | `controls`                  | With that: a place in it for our buttons, as `"x y width height"` |
@@ -137,6 +137,42 @@ minimizes it. Usually it is only there once someone has used touch.
 The button for the size has a menu with the full screen, halves and other desktops. It opens with the
 second button of the pointer, by holding the first one, or by pointing at it for a second. The title
 bar has the same menu, as does the strip with our buttons, if the content does nothing with that click.
+
+## Themes
+
+What frames look like is in classes such as `skin-titlebar`, which a theme can change (see
+[`THEME.md`](../../system/compositor/THEME.md)). What there is, and where, is in these props of the `appearance` object. Without
+them, everything is as described above:
+
+| | |
+|---|---|
+| `titlebars=always` | Windows with `decorations=overlay` also have a title bar, above their content. Nothing is on top of that then, so its safe area is 0, and its toolbar is an ordinary row |
+| `window-buttons=left`, `right` or `split` | Where the buttons are. With `split`, the one that closes the window is on the left, and the others on the right. It counts instead of the setting `buttons` |
+| `window-title=center` or `left` | With `left`, the icon of the app is before the title |
+| `window-signs=dots`, `squares` or `boxes` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. Both always show what they do |
+
+With `squares` or `boxes`, title bars are 26 pixels high instead of 36, corners aren't round, and there is a frame 4 pixels wide around
+windows, instead of a shadow and lines (`skin-window-frame`). It takes nothing from the size of the window, and isn't there if
+the window fills something.
+
+All of this can change while windows are open. Their content stays where it is, and the title bar is added above it. If there is no space
+for that at the top of the screen, the content moves down, and only gets smaller if it is too large for the screen then. Those that fill
+the screen or a part of it get another size with `!configure`. Windows with `decorations=none` or in the full screen don't get a title bar.
+
+The setting `buttons` still counts if a theme says nothing about buttons and signs.
+
+| Skins | For |
+|---|---|
+| `window`, `window-active`, `sheet` | the whole window |
+| `window-frame`, `window-frame-active` | the frame around it |
+| `titlebar`, `titlebar-text`, `titlebar-lines`, each also with `-active` | the title bar |
+| `window-button`, also with `-inactive`, `-hover` and `-pressed`; `window-sign`, `window-sign-inactive` | squares and boxes, and the lines in them |
+| `window-tray`, `window-dot`, `window-dot-active` | the dots |
+| `window-handle`, `window-handle-resting` | the bar at the bottom for fingers |
+| `overview`, `overview-space` (`-current`, `-over`), `overview-new-space`, `overview-name` (`-current`), `overview-ring`, `overview-close`, `overview-mini`, `overview-title`, `overview-title-text` | the overview |
+| `switcher`, `switcher-item`, `switcher-text`, the last two also with `-active` | the window switcher |
+| `snap`, `snap-picker`, `snap-tile` (`-other`, `-chosen`) | what is shown when someone drags a window to an edge |
+| `drag-file` | the file that someone drags out of a title bar |
 
 ## Other events
 

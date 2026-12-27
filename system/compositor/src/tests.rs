@@ -105,6 +105,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .init_asset::<StandardMaterial>()
         .init_asset::<render::group::GroupMaterial>()
         .init_asset::<render::relief::ReliefMaterial>()
+        .init_asset::<render::edges::EdgesMaterial>()
         .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
             30,
         )))
@@ -2466,6 +2467,191 @@ fn classes_depend_on_the_appearance() {
     assert_eq!(width(&app), Val::Px(48.0));
     assert_eq!(size(&app), FontSize::Px(16.0));
     send(&mut app, "-appearance x");
+}
+
+/// The material of what has edges
+fn edges_of(app: &App, id: &str) -> Handle<render::edges::EdgesMaterial> {
+    type Node = bevy::ui_render::prelude::MaterialNode<render::edges::EdgesMaterial>;
+    get::<Node>(app, id).0.clone()
+}
+
+#[test]
+fn skins_are_classes() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view a class='w-4 skin-button skin-button-hover' +view b class='skin-nothing w-8 skin-mine'
+         +text t content=x class='skin-control-label text-lg'",
+    );
+    let hex = |color: Color| color.to_srgba().to_hex();
+    let color = |app: &App, id| hex(get::<BackgroundColor>(app, id).0);
+    let text = |app: &App| hex(get::<TextColor>(app, "t").0);
+    let named = |name| hex(style::theme::current().color(name).unwrap());
+    assert_eq!(color(&app, "a"), named("control-hover"));
+    assert_eq!(text(&app), named("fg"));
+    assert_eq!(get::<Node>(&app, "a").width, Val::Px(16.0));
+    let before = get::<Node>(&app, "a").clone();
+    send(
+        &mut app,
+        "+skin s1 name=button class='rounded-full bg-black w-6 skin-list-selected'
+         +skin s2 name=button-hover class='dark:bg-white light:bg-black'
+         +skin s3 name=control-label class=text-danger
+         +skin s4 name=mine class='w-12 border-2'",
+    );
+    assert_eq!(color(&app, "a"), "#FFFFFF");
+    assert_eq!(text(&app), named("danger"));
+    assert_eq!(get::<TextFont>(&app, "t").font_size, FontSize::Px(18.0));
+    let width = |app: &App, id| get::<Node>(app, id).width;
+    assert_eq!(width(&app, "a"), Val::Px(24.0), "it comes later");
+    assert_eq!(width(&app, "b"), Val::Px(48.0));
+    // The label of a button can move.
+    send(&mut app, "@skin s3 class=translate-y-px");
+    let shift = |app: &App| get::<UiTransform>(app, "t").translation;
+    assert_eq!(shift(&app), Val2::new(Val::ZERO, Val::Px(1.0)));
+    // The last one of a name counts.
+    send(&mut app, "+skin s5 name=mine class=w-16 @skin s2 class=''");
+    assert_eq!(width(&app, "b"), Val::Px(64.0));
+    assert_eq!(color(&app, "a"), "#000000");
+    send(&mut app, "-skin s1 -skin s2 -skin s3 -skin s4 -skin s5");
+    // Buttons fade from one color to another again.
+    for _ in 0..10 {
+        app.update();
+    }
+    assert_eq!(get::<Node>(&app, "a"), &before);
+    assert_eq!(color(&app, "a"), named("control-hover"));
+    assert_eq!(width(&app, "b"), Val::Px(32.0));
+}
+
+#[test]
+fn palettes_change_colors_and_sizes() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a class='h-control bg-control rounded-control bubble shadow-md backdrop-blur-md'
+         +view b class='rounded-full rounded-always'",
+    );
+    output.take_now();
+    send(
+        &mut app,
+        "+palette p color-scheme=dark control='#112233' control-size=23 control-radius=3
+           edge-dark='#010203'",
+    );
+    let height = |app: &App| get::<Node>(app, "a").height;
+    let corners = |app: &App, id| get::<Node>(app, id).border_radius;
+    assert_eq!(
+        get::<BackgroundColor>(&app, "a").0.to_srgba().to_hex(),
+        "#112233"
+    );
+    assert_eq!(height(&app), Val::Px(23.0));
+    assert_eq!(corners(&app, "a"), BorderRadius::all(Val::Px(3.0)));
+    assert!(has::<Group>(&app, "a"));
+    let out = output.take_now();
+    for part in [
+        "control=\"#112233\"",
+        "control-size=23",
+        "edge-dark=\"#010203\"",
+    ] {
+        assert!(out.contains(part), "{part}: {out}");
+    }
+    send(&mut app, "@palette p corners=square effects=flat");
+    assert_eq!(corners(&app, "a"), BorderRadius::all(Val::Px(0.0)));
+    assert_ne!(corners(&app, "b"), BorderRadius::all(Val::Px(0.0)));
+    assert!(!has::<Group>(&app, "a"), "there is no blur");
+    let out = output.take_now();
+    for part in ["control-radius=0", "corners=square", "effects=flat"] {
+        assert!(out.contains(part), "{part}: {out}");
+    }
+    // There is only this one, whatever someone has chosen.
+    send(&mut app, "+appearance x color-scheme=light");
+    assert_eq!(height(&app), Val::Px(23.0));
+    send(&mut app, "-palette p -appearance x");
+    assert_eq!(height(&app), Val::Px(24.0));
+    assert_eq!(corners(&app, "a"), BorderRadius::all(Val::Px(6.0)));
+}
+
+#[test]
+fn text_in_something_selected() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view row class=skin-list-item { +view in {
+           +text a content=x class=text-fg +text b content=x class=text-fg-muted
+           +text c content=x class=text-danger +view sign class='w-2 h-2 bg-fg/40'
+           +view field class=skin-field { +text d content=x class=text-fg }
+         } }",
+    );
+    let hex = |color: Color| color.to_srgba().to_hex();
+    let text = |app: &App, id| hex(get::<TextColor>(app, id).0);
+    let ids = ["a", "b", "c", "d"];
+    let before = ids.map(|id| text(&app, id));
+    let named = |name| hex(style::theme::current().color(name).unwrap());
+    assert_eq!(before[0], named("fg"));
+    send(
+        &mut app,
+        "+skin s name=list-selected class='bg-accent inside-fg-[#102030]'",
+    );
+    assert_eq!(ids.map(|id| text(&app, id)), before, "it isn't selected");
+    send(
+        &mut app,
+        "@view row class='skin-list-item skin-list-selected'",
+    );
+    assert_eq!(text(&app, "a"), "#102030");
+    assert_eq!(text(&app, "b"), "#102030BF");
+    assert_eq!(text(&app, "c"), before[2]);
+    assert_eq!(text(&app, "d"), before[3], "fields are as always");
+    let sign = |app: &App| hex(get::<BackgroundColor>(app, "sign").0);
+    assert_eq!(sign(&app), "#10203066");
+    // Something new, and something that moves away
+    send(
+        &mut app,
+        "@view in { +text e content=x class=text-fg } +view other { +text b class=text-fg-muted content=x }",
+    );
+    assert_eq!(text(&app, "e"), "#102030");
+    assert_eq!(text(&app, "b"), before[1]);
+    send(&mut app, "@view row class=skin-list-item");
+    assert_eq!(text(&app, "a"), before[0]);
+    assert_eq!(text(&app, "e"), before[0]);
+    send(
+        &mut app,
+        "@view row class='skin-list-item skin-list-selected'",
+    );
+    assert_eq!(text(&app, "a"), "#102030");
+    send(&mut app, "-skin s");
+    assert_eq!(text(&app, "a"), before[0]);
+}
+
+#[test]
+fn edges_come_and_go() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view g opacity=0.5 {
+           +view a class='w-20 h-6 edge-raised' +view b class='w-10 h-4 edge-raised'
+           +view c class='w-10 h-4' edges='white black' +view d class='w-10 h-4 bg-checks'
+         }",
+    );
+    assert_eq!(edges_of(&app, "a"), edges_of(&app, "b"), "they share it");
+    assert_ne!(edges_of(&app, "a"), edges_of(&app, "c"));
+    assert!(has::<style::edges::Edges>(&app, "d"));
+    let node = get::<Node>(&app, "a");
+    assert_eq!(node.border, UiRect::DEFAULT, "they take no space");
+    send(
+        &mut app,
+        "@view b class='w-10 h-4 edge-raised edge-pressed'",
+    );
+    assert_ne!(edges_of(&app, "a"), edges_of(&app, "b"));
+    send(&mut app, "@view b class='w-10 h-4 edge-raised'");
+    assert_eq!(edges_of(&app, "a"), edges_of(&app, "b"));
+    let before = edges_of(&app, "a");
+    send(&mut app, "+palette p edge-light='#ff0000'");
+    assert_ne!(edges_of(&app, "a"), before, "the colors are others");
+    send(
+        &mut app,
+        "-palette p @view a class=edge-none @view c ~edges @view d class=w-4",
+    );
+    for id in ["a", "c", "d"] {
+        assert!(!has::<style::edges::Edges>(&app, id), "{id}");
+    }
 }
 
 #[test]

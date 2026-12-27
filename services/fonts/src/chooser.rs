@@ -92,6 +92,14 @@ pub struct Chooser {
     pub has_bar: bool,
 }
 
+/// The color of the text of something in a list
+fn label_skins(is_selected: bool) -> &'static str {
+    match is_selected {
+        true => "skin-list-label skin-list-label-selected",
+        false => "skin-list-label",
+    }
+}
+
 impl Chooser {
     pub fn new(number: u64) -> Self {
         Self {
@@ -276,7 +284,7 @@ impl Chooser {
     }
 
     fn draw_lists(&self, known: &Known, class: &str) -> Part {
-        const BOX: &str = "h-full rounded-control border border-line bg-field overflow-clip";
+        const BOX: &str = "h-full overflow-clip skin-field";
         Part::new("view", self.id("lists"), |id, page| {
             page.view(id, &format!("w-full flex-row gap-2 {class}"), |page| {
                 let class = format!("flex-1 min-w-0 flex-col {BOX}");
@@ -301,7 +309,8 @@ impl Chooser {
     }
 
     fn draw_families(&self, known: &Known, page: &mut Page) {
-        let selected = self.at(known).map_or(String::new(), |i| i.to_string());
+        let at = self.at(known);
+        let selected = at.map_or(String::new(), |i| i.to_string());
         let props = [
             val("count", self.shown.len().to_string()),
             val("item-height", ROW.to_string()),
@@ -322,9 +331,10 @@ impl Chooser {
                 let props = [val("index", i.to_string()), val("class", class)];
                 page.put_with("list-item", &id, &props, |page| {
                     let mut props = vec![val("content", label(family, &self.limits))];
-                    let class = "w-full text-sm leading-tight text-fg truncate";
+                    let skins = label_skins(at == Some(i));
+                    let class = format!("w-full text-sm leading-tight truncate {skins}");
                     match is_readable {
-                        true => put_family(&mut props, class, family, &self.limits),
+                        true => put_family(&mut props, &class, family, &self.limits),
                         false => props.push(val("class", class)),
                     }
                     page.put("text", &format!("{id}-name"), &props);
@@ -351,7 +361,8 @@ impl Chooser {
                 let class = "w-full h-full flex-row items-center justify-end px-2";
                 let props = [val("index", i.to_string()), val("class", class)];
                 page.put_with("list-item", &id, &props, |page| {
-                    page.text(&format!("{id}-text"), &size.to_string(), "text-sm text-fg");
+                    let class = format!("text-sm {}", label_skins(selected == Some(i)));
+                    page.text(&format!("{id}-text"), &size.to_string(), &class);
                 });
             }
         });
@@ -406,8 +417,8 @@ impl Chooser {
         let family = known.find(&self.choice.family, &self.limits);
         Part::new("view", self.id("preview"), |id, page| {
             let class = format!(
-                "w-full h-[{PREVIEW}px] shrink-0 flex-row items-center px-2.5 rounded-control border \
-                 border-line bg-field overflow-clip"
+                "w-full h-[{PREVIEW}px] shrink-0 flex-row items-center px-2.5 overflow-clip \
+                 skin-field"
             );
             page.view(id, &class, |page| {
                 let size = self.choice.size.min(LARGEST);

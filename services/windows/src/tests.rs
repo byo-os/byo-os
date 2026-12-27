@@ -452,7 +452,7 @@ fn controls_over_the_content() {
 
     // They grow while the pointer is there.
     let out = t.send("!pointerenter 0 app_-a-buttons seat=c:s");
-    has(&out, "bg-control/80 bubble ");
+    has(&out, "skin-window-tray ");
     has(&out, "border-[#00e600]/100 ");
     let out = t.send("!pointerleave 0 app_-a-buttons seat=c:s");
     has(&out, "border-[#00e600]/0");
@@ -751,7 +751,7 @@ fn overview_of_windows() {
     t.send("!activate 0 w:show-all seat=c:s");
     t.pointer("pointerdown", "app_-a-root", 200, 300);
     let out = t.pointer("pointermove", "app_-a-root", 580, 60);
-    has(&out, "bg-accent/40");
+    has(&out, "skin-overview-space-over");
     t.pointer("pointerup", "app_-a-root", 580, 60);
     assert_eq!((t.window("a").space, t.window("b").space), (2, 1));
     has(
@@ -1173,4 +1173,125 @@ fn only_windows_that_people_cannot_resize_grow() {
     t.open("c", "width=400 height=300 fixed decorations=none");
     let out = t.open("c", "width=400 height=500 fixed decorations=none");
     assert!(!out.contains("height 200ms"), "{out}");
+}
+
+const SQUARES: &str =
+    "titlebars=always window-buttons=right window-title=left window-signs=squares";
+const BOXES: &str = "titlebars=always window-signs=boxes";
+
+#[test]
+fn without_a_theme_nothing_says_how_windows_are_built() {
+    let mut t = Test::new();
+    t.open(
+        "a",
+        "width=400 height=300 decorations=overlay bar-height=44",
+    );
+    let out = t.send("+appearance settings:look color-scheme=light");
+    assert!(!out.contains("app_-a"), "{out}");
+    let window = t.window("a");
+    assert_eq!((window.bar(), window.radius()), (0.0, 12.0));
+}
+
+#[test]
+fn title_bars_for_all_windows() {
+    let mut t = Test::new();
+    let overlay = "width=400 height=300 x=100 y=200 decorations=overlay bar-height=44";
+    let out = t.open("a", overlay);
+    has(&out, "safe-area=\"44 0 0 0\"");
+    let out = t.send("+appearance settings:look titlebars=always");
+    // The content stays where it is, and nothing is on top of it any more.
+    assert_eq!(t.at("a"), (100.0, 164.0));
+    assert_eq!(t.window("a").content().y, 200.0);
+    has(&out, "-view app_-a-buttons");
+    has(&out, "+view app_-a-bar ");
+    has(&out, "safe-area=\"0 0 0 0\" safe-corners=\"0 0 0 0\"");
+    has(&out, "height=336");
+    // Its toolbar still moves it.
+    let toolbar = "!pointerdown 0 app_-a-content client-x=300 client-y=230 button=0 seat=c:s";
+    has(&t.send(toolbar), "handled=true");
+    assert!(!t.0.drags.is_empty());
+    t.pointer("pointerup", "app_-a-root", 300, 230);
+    let below = "!pointerdown 0 app_-a-content client-x=300 client-y=260 button=0 seat=c:s";
+    has(&t.send(below), "handled=false");
+
+    // Sheets hang below the toolbar, where they were.
+    t.open("s", "width=200 height=100 parent=a sheet");
+    assert_eq!(t.at("s").1, 244.0);
+    let out = t.send("-appearance settings:look");
+    has(&out, "-view app_-a-bar");
+    assert_eq!((t.at("a"), t.at("s").1), ((100.0, 200.0), 244.0));
+
+    // Those that draw everything themselves stay as they are.
+    let mut t = Test::new();
+    t.open("n", "width=400 height=300 x=100 y=200 decorations=none");
+    let out = t.send("+appearance settings:look titlebars=always");
+    assert!(!out.contains("app_-n-bar"), "{out}");
+    assert_eq!(t.at("n"), (100.0, 200.0));
+}
+
+#[test]
+fn windows_that_fill_something_get_another_size_with_a_theme() {
+    let mut t = Test::new();
+    let overlay = "width=400 height=300 x=100 y=200 decorations=overlay";
+    t.open("a", overlay);
+    t.send(".maximize app:a");
+    t.open("a", "width=1000 height=800 x=100 y=200 decorations=overlay");
+    let out = t.send(&format!("+appearance settings:look {SQUARES}"));
+    has(&out, "width=1000 height=774 ");
+    assert_eq!(t.at("a"), (0.0, 0.0));
+    let place = t.window("a").floating.0;
+    assert_eq!((place.x, place.y), (100.0, 174.0));
+
+    // One at the top can't go further up, so its content goes down, once.
+    let mut t = Test::new();
+    t.open("b", "width=400 height=300 x=100 y=0 decorations=overlay");
+    for y in [26.0, 26.0] {
+        t.send(&format!("+appearance settings:look {SQUARES}"));
+        assert_eq!(t.window("b").content().y, y);
+        t.send("-appearance settings:look");
+        assert_eq!(t.window("b").content().y, y);
+    }
+}
+
+#[test]
+fn buttons_with_signs() {
+    let mut t = Test::new();
+    t.send(&format!("+appearance settings:look {SQUARES}"));
+    let out = t.open("a", "width=400 height=300 icon=\"$img(1)\"");
+    has(&out, "height=26");
+    // Three of them, and a bit of space before the last one
+    has(&out, "top=4 right=4 width=62 height=18");
+    has(&out, "+view app_-a-closesign1 ");
+    has(&out, "+view app_-a-appicon ");
+    has(&out, "skin-window-frame");
+    has(&out, "box-shadow=none");
+    assert!(!out.contains("app_-a-tray"), "{out}");
+    let out = t.pointer("pointerenter", "app_-a-close", 0, 0);
+    has(&out, "skin-window-button-hover");
+    // Fingers see what there is, so they don't have to show it first.
+    let touch = "client-x=0 client-y=0 button=0 seat=c:s pointer-type=touch";
+    t.send(&format!("!pointerdown 0 app_-a-close {touch}"));
+    has(
+        &t.send(&format!("!click 0 app_-a-close {touch}")),
+        "!close 0 app:a",
+    );
+
+    let out = t.send(&format!("+appearance settings:look {BOXES}"));
+    has(&out, "-view app_-a-bar");
+    has(&out, "+view app_-a-buttons2 ");
+    has(&out, "+view app_-a-lineleft ");
+    has(&out, "skin-titlebar-lines-active");
+    let out = t.send("-appearance settings:look");
+    has(&out, "+view app_-a-tray ");
+    assert!(!out.contains("+view app_-a-buttons2"), "{out}");
+}
+
+#[test]
+fn a_window_from_before_a_crash_gets_its_title_bar_later() {
+    let mut t = Test::new();
+    t.send("+state a for=app:a x=100 y=174 mode=floating bar=26");
+    t.open("a", "width=400 height=300 decorations=overlay");
+    assert_eq!(t.window("a").content().y, 200.0);
+    t.send(&format!("+appearance settings:look {SQUARES}"));
+    assert_eq!(t.at("a").1, 174.0);
 }

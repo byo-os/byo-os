@@ -250,8 +250,8 @@ fn everyone_has_a_caret() {
     has(&out, "marks=\"4 bg-fg, 0 bg-pink-400\"");
     let out = t.send(&format!("!blur 0 {ROOT} seat=d:s"));
     has(&out, "marks=\"4 bg-fg\"");
-    has(&out, "border-accent");
-    has(&t.event("blur", ""), "border-line");
+    has(&out, "skin-field skin-field-focus");
+    has_not(&t.event("blur", ""), "skin-field-focus");
 }
 
 #[test]

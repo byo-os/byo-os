@@ -3,7 +3,8 @@
 Colors have names for what they are for. What they look like is up to the
 [`appearance`](../../services/DESKTOP.md#appearance) object: dark or light, which accent color,
 and how much contrast. If it changes, so does everything that uses these names, without any
-program having to do something.
+program having to do something. A [theme](THEMES.md) can have other colors, corners and sizes, and change what buttons, menus and so
+on look like.
 
 ```
 +view card class="bg-raised border border-line rounded-xl p-4" {
@@ -21,6 +22,8 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 | `raised` | what lies on it: cards, menus, side bars |
 | `field` | where one can write |
 | `titlebar`, `titlebar-inactive` | |
+| `titlebar-end`, `titlebar-inactive-end` | the same, unless a theme has a title bar that goes from one color to another |
+| `on-titlebar`, `on-titlebar-inactive` | text on these |
 | `control`, `control-hover`, `control-pressed` | buttons and so on |
 | `control-line`, `accent-hover-line` … | the outline of something with the color before `-line`. It is hardly visible, but clear with high contrast |
 | `hover` | behind something without its own background, while the pointer is there |
@@ -32,6 +35,7 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 | `selected`, `selected-inactive` | behind what is selected, with and without the focus |
 | `danger`, `danger-hover`, `danger-pressed`, `on-danger` | what can't be undone |
 | `success`, `warning` | |
+| `edge-light`, `edge-lighter`, `edge-dark`, `edge-darker` | of [hard edges](THEMES.md#edges) |
 
 Programs that should always look the same use fixed colors such as `bg-zinc-900`. Props such as
 `background-color` only have fixed colors.
@@ -40,7 +44,7 @@ Programs that should always look the same use fixed colors such as `bg-zinc-900`
 
 Classes for them work as in Tailwind: `bg-linear-to-b from-accent via-white/50 via-30% to-transparent`, `bg-linear-45`,
 `bg-radial` from the middle to the corners, and `bg-conic` around it. They can have the colors above. With more stops, or
-another place for the middle, `background-gradient` takes what CSS does, with fixed colors:
+another place for the middle, `background-gradient` takes what CSS does, and also the names of colors:
 
 ```
 +view sky background-gradient="linear-gradient(to top, #fde68a, #38bdf8 40%, #1e3a8a)"
@@ -49,7 +53,8 @@ another place for the middle, `background-gradient` takes what CSS does, with fi
 
 A gradient is on top of the background color, and below a `background-image`. There are up to 8 for a view, the first one on top.
 CSS mixes colors in sRGB unless one says `in oklab`, which classes always do. Transitions don't work for gradients, and
-those of something with `relief` or `bubble` can't be seen.
+those of something with `relief` or `bubble` can't be seen. For lines that repeat, see
+[`THEMES.md`](THEMES.md#lines-and-checks).
 
 With `reduced-motion`, transitions of sizes, places and so on don't take any time. Those of colors
 and opacity do.

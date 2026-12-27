@@ -12,6 +12,7 @@
 use bevy::ecs::lifecycle::HookContext;
 use bevy::ecs::world::DeferredWorld;
 use bevy::prelude::*;
+use bevy::ui_render::prelude::MaterialNode;
 
 use crate::events::engine::{EngineHandle, EngineInput};
 use crate::id_map::IdMap;
@@ -19,8 +20,10 @@ use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
 use crate::props::types::ByoPointerEvents;
 use crate::props::view::ViewProps;
+use crate::render::edges::EdgesMaterial;
 use crate::render::group::{Effects, Group, NestedLayer};
 use crate::render::layer::{LayerRender, spawn_layer_render};
+use crate::style::edges::Edges;
 use crate::style::tailwind::TransformStyle;
 use crate::transition::state::ActiveTransitions;
 
@@ -169,6 +172,8 @@ pub fn place_layer(world: &mut World, layer: Entity) {
                 ImageNode,
                 BoxShadow,
                 BackgroundGradient,
+                Edges,
+                MaterialNode<EdgesMaterial>,
             )>();
             entity.remove_with_requires::<Node>();
             entity.insert(ActiveTransitions::default());

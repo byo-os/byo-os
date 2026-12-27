@@ -74,7 +74,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 191] = [
+static KEYS: [Known; 199] = [
     key("agents", "agent", "''", &[],
         "The agent of new sessions. Without one, it is that of the last session."),
     key("agents", "folder", "''", &[],
@@ -103,6 +103,22 @@ static KEYS: [Known; 191] = [
         "With “off”, the pointer doesn’t get larger when it is shaken."),
     key("appearance", "pointer-theme", "''", &["", "system"],
         "With “system”, the pointers are those of the system instead of ours."),
+    key("appearance", "theme", "''", &["", "ninety-eight", "platinum"],
+        "The name of a file in “byo-os/themes” of the data folders. Without one, everything looks as it does by default."),
+    key("appearance", "titlebars", "''", &["", "auto", "always"],
+        "With “always”, all windows have a title bar above their toolbar. Without a value, the theme decides."),
+    key("appearance", "window-buttons", "''", &["", "left", "right", "split"],
+        "Where the buttons of windows are. Without a value, the theme decides."),
+    key("appearance", "window-title", "''", &["", "center", "left"],
+        "Where the title of a window is. Without a value, the theme decides."),
+    key("appearance", "window-signs", "''", &["", "dots", "squares", "boxes"],
+        "How the buttons of windows look. Without a value, the theme decides."),
+    key("appearance", "scroll-bars", "''", &["", "overlay", "always"],
+        "With “always”, scroll bars take space next to the content. Without a value, the theme decides."),
+    key("appearance", "scroll-arrows", "false", &[],
+        "Scroll bars have arrows at their ends."),
+    key("appearance", "menu-look", "''", &["", "glass", "plain"],
+        "With “plain”, one can’t see through menus. Without a value, the theme decides."),
     key("audio-recorder", "input", "'default'", &[],
         "The ID of the microphone. “default” is the one that is chosen for everything."),
     key("audio-recorder", "quality", "'voice'", &["voice", "music"],

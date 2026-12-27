@@ -10,7 +10,7 @@ impl Test {
         let (out, take) = test_out();
         let mut app = App::new(out);
         // These depend on the computer.
-        app.themes = vec![("Nudge".into(), "Nudge".into())];
+        app.icon_themes = vec![("Nudge".into(), "Nudge".into())];
         app.spelling = Spelling::new(vec!["de_DE".into(), "en_US".into()]);
         app.open("settings", None);
         Self(app, Box::new(take), true)
@@ -73,6 +73,33 @@ fn looks() {
     let out = t.send("!input 0 text-scale value=1.3 !change 2 text-scale value=1.3");
     has(&out, "130 %");
     has(&out, ".set s:look text-scale=1.3");
+}
+
+#[test]
+fn themes() {
+    let mut t = Test::with_settings();
+    // There is nothing to choose without any.
+    has_not(&t.send("@appearance s:look accent=multicolor"), "theme-row");
+    let out = t.send(
+        "+desktop-theme s:theme-b theme=b name=Beta schemes='light dark' surface='#ffffff'
+         +desktop-theme s:theme-a theme=a name=Alpha schemes=light accent='#000080' window-buttons=right",
+    );
+    has(&out, "+view theme-row");
+    has(&out, "+text style-0-label content=Standard");
+    has(&out, "+text style-1-label content=Alpha");
+    has(&out, "+view scheme-dark");
+    let out = t.send("!pointerdown 0 style-1 !pointerdown 1 style-0 !pointerdown 2 style-9");
+    has(&out, ".set s:look theme=a");
+    has(&out, ".set s:look ~theme");
+    let out = t.send("@appearance s:look theme=a color-scheme=light accent='#000080'");
+    has(&out, "content=\"Alpha is always light\"");
+    has(&out, "content=\"Alpha has its own\"");
+    has(&out, "+view scheme-light");
+    has_not(&out, "+view scheme-dark");
+    has_not(&out, "+view accent-1");
+    let out = t.send("@desktop-theme s:theme-a mistakes=\"Line 3: no\\nLine 4: no\"");
+    has(&out, "count. Line 3: no\"");
+    has(&t.send("@appearance s:look ~theme"), "+view scheme-dark");
 }
 
 #[test]
@@ -269,6 +296,7 @@ fn all_pages() {
     let mut t = Test::with_settings();
     t.send(HARDWARE);
     t.send(APPS);
+    t.send("+desktop-theme settings:theme-old theme=old name=Old");
     t.send("!pointerdown 0 go-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
     t.send("+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\"");
