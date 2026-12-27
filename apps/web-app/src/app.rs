@@ -744,6 +744,7 @@ impl WebApp {
             "close" => self.close(n),
             "activate" => self.focus(n, seat),
             "configure" => {
+                byo_kit::device::configured(props);
                 let size = number(props, "width").zip(number(props, "height"));
                 let is_full = get(props, "mode") == Some("fullscreen");
                 let is_small = has(props, "minimized");

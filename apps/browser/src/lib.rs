@@ -3,6 +3,7 @@
 
 mod browser;
 mod draw;
+mod phone;
 mod places;
 mod settings;
 mod tab;

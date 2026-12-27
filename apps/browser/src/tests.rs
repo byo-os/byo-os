@@ -980,3 +980,42 @@ fn private_pages_are_never_told_of_the_theme() {
     let is_told = |(name, _): &(String, Value)| name == "extension_command_activated";
     assert!(!sent.iter().any(is_told));
 }
+
+#[test]
+fn on_a_phone() {
+    let mut t = Test::new();
+    let out = t.send("!configure 0 w-1 width=390 height=844 mode=maximized device=phone");
+    assert!(out.contains("-toolbar-item where-to-1"), "{out}");
+    assert!(out.contains("+view foot-1"), "{out}");
+    assert!(out.contains("+button do-all-tabs-1"), "{out}");
+    // The keyboard isn't there until someone wants to type.
+    assert!(out.contains(".blur address-1"), "{out}");
+    t.go("example.org");
+    t.hear(
+        "view_state_changed",
+        says("https://example.org/", "E", false, false),
+    );
+    t.sent();
+    // It gets smaller while someone reads, and comes back.
+    let out = t.send("!scroll 0 page-2 delta-x=0 delta-y=-50 phase=move x=5 y=5");
+    assert!(out.contains("@view foot-top-1 class=hidden"), "{out}");
+    let out = t.send("!pointerdown 0 foot-small-1");
+    assert!(out.contains("@view foot-small-1 class=hidden"), "{out}");
+    // What is typed has its suggestions above it.
+    let out = t.send("!input 2 address-1 value=rust");
+    assert!(out.contains("@view foot-over-1"), "{out}");
+    // It is an ordinary window again.
+    let out = t.send("!configure 1 w-1 width=900 height=600 mode=floating");
+    assert!(out.contains("-view foot-1"), "{out}");
+    assert!(out.contains("+toolbar-item where-to-1"), "{out}");
+}
+
+#[test]
+fn a_finger_that_is_away_clicks_nothing() {
+    let mut t = Test::new();
+    t.go("example.org");
+    t.sent();
+    t.send("!pointercancel 0 page-2 x=5 y=5 button=0");
+    let event = t.got("view_enqueue_mouse_event");
+    assert_eq!(event.get("event").get("type").text(), "MouseUp");
+}

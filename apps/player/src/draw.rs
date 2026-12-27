@@ -80,6 +80,8 @@ pub fn window(page: &mut Page) {
             );
             let side = [val("class", "hidden"), val("events", "pointerdown")];
             page.put("view", "side", &side);
+            // Only on a phone. It is the last one, as it is in front of the video.
+            page.view("top", "hidden", |_| ());
         });
     });
     page.put("menu", "bar", &[val("window", "w")]);
@@ -99,10 +101,55 @@ const MEDIA: [(&str, &str); 7] = [
 
 const STAGE: &str = "flex-1 min-w-0 h-full";
 
+/// On a phone, the menus are in a toolbar, and the window is there before a file is.
+fn phone(player: &mut Player, page: &mut Page) {
+    let is_empty = player.is_phone && player.files.is_empty();
+    let look = (player.is_phone && !player.is_full, is_empty);
+    let old = std::mem::replace(&mut player.top, look);
+    if old == look {
+        return;
+    }
+    let (has_bar, is_empty) = look;
+    if old.0 {
+        page.remove("toolbar", "phone-bar");
+    }
+    if old.1 {
+        page.remove("view", "none");
+    }
+    let class = match has_bar || is_empty {
+        true => "absolute inset-0 flex-col pointer-events-none",
+        false => "hidden",
+    };
+    page.patch("view", "top", &[val("class", class)]);
+    page.patch_with("view", "top", |page| {
+        if is_empty {
+            let class = "absolute inset-0 flex-col items-center justify-center gap-4 p-6 bg-surface \
+                         pointer-events-auto";
+            page.view("none", class, |page| {
+                let icon = [val("name", "fd:applications-multimedia sf:play.circle"), val("size", "72")];
+                page.put("icon", "none-icon", &icon);
+                let class = "text-sm text-fg-muted text-center";
+                page.text("none-text", "Open videos or music to play them", class);
+                let open = [val("label", "Open…"), val("variant", "primary")];
+                page.put("button", "none-open", &open);
+            });
+        }
+        if has_bar {
+            let class = "w-full h-safe-top-or-toolbar-sm px-safe-top-or-toolbar shrink-0 \
+                         pointer-events-auto";
+            let bar = [val("class", class), val("window", "w"), flag("solid")];
+            page.put_with("toolbar", "phone-bar", &bar, |page| {
+                page.put("toolbar-space", "phone-space", &[flag("flexible")]);
+            });
+        }
+    });
+}
+
 pub fn all(player: &mut Player, page: &mut Page) {
     let p = &player.playing;
     page.patch("app-window", "w", &[val("title", &*p.title)]);
     media(player, page);
+    phone(player, page);
     side(player, page);
     let menus = menus(player);
     player.menus.update_in("menu", "bar", menus, page);
@@ -136,6 +183,11 @@ fn media(player: &mut Player, page: &mut Page) {
 fn side(player: &mut Player, page: &mut Page) {
     let is_shown = player.has_side();
     let class = match is_shown {
+        // It is in front of the video then.
+        true if player.is_phone => {
+            "absolute left-0 top-safe-offset-11 w-full h-1/2 flex-col bg-surface border-t border-b border-line-faint"
+                .to_owned()
+        }
         true => format!(
             "w-[{LIST}px] h-full shrink-0 flex-col bg-surface border-l border-line-faint rounded-r-concentric pt-11"
         ),

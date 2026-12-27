@@ -39,6 +39,7 @@ Until then, no other app can get at any of these, as the daemon doesn't have the
 |---------------|-----------------------------------------------------------------------------------|
 | `browser.rs`  | Windows, tabs, and what happens in them                                           |
 | `draw.rs`     | What they look like                                                               |
+| `phone.rs`    | The address at the bottom on a phone, and going back with a finger                |
 | `places.rs`   | History, bookmarks and open tabs, in `~/.local/share/byo-os/browser/*.jsonl`       |
 | `tab.rs`      | What is known about a page                                                        |
 

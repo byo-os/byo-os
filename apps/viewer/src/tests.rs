@@ -553,3 +553,28 @@ fn settings() {
     assert!(!t.2);
     std::fs::remove_dir_all(folder).unwrap();
 }
+
+#[test]
+fn without_a_file_on_a_phone() {
+    let folder = folder("phone");
+    std::fs::write(folder.join("a.png"), "").unwrap();
+    let mut t = Test::new();
+    t.0.ask();
+    let out = t.send("+appearance settings:look device=phone");
+    assert!(
+        out.contains("+app-window start ") && out.contains("parent=start"),
+        "{out}"
+    );
+    t.send("!close 0 ask0");
+    assert!(t.2, "one can still press Open");
+    let path = folder.join("a.png");
+    let out = t.send(&format!(
+        "!press 0 start-open !select 1 ask0 paths=\"{}\"",
+        path.display()
+    ));
+    assert!(
+        out.contains("-app-window start") && out.contains("+app-window w1"),
+        "{out}"
+    );
+    std::fs::remove_dir_all(folder).unwrap();
+}

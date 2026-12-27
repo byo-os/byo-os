@@ -12,10 +12,13 @@ use byo_kit::{form, share, split};
 use crate::library::{Group, LEVELS, Level};
 use crate::scan::{Photo, name_of};
 use crate::show::Slide;
-use crate::{APP, App, Entries, Place, edit, words};
+use crate::{APP, App, Entries, Place, edit, finger, words};
 
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;
+
+/// Narrower ones, as on a phone, have no space for anything next to the pictures.
+pub const TIGHT: f64 = 480.0;
 
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
@@ -155,6 +158,8 @@ pub struct Drawn {
     picture: Parts,
     show: Parts,
     slides: Parts,
+    /// The picture on a phone, and those next to it
+    shots: Parts,
     titles: Parts,
 }
 
@@ -209,9 +214,15 @@ fn sidebar(page: &mut Page) {
     });
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 6] {
+fn navigation(app: Option<&App>) -> [Prop; 9] {
     let is_choosing = app.is_some_and(|a| a.is_choosing);
-    let title = app.map_or("Photos".to_owned(), App::title);
+    // A month or place has its own button to go back, and its title next to it.
+    let has_own = app.is_some_and(|a| a.period.is_some());
+    let title = match has_own {
+        true => String::new(),
+        false => app.map_or("Photos".to_owned(), App::title),
+    };
+    let can_go_back = !has_own && app.is_none_or(|a| a.one.is_none());
     [
         val("title", title),
         val("class", "w-full h-full"),
@@ -219,6 +230,12 @@ fn navigation(app: Option<&App>) -> [Prop; 6] {
         val("name", APP),
         val("sidebar-width", "210"),
         flag("collapsible"),
+        // With space for only one of the two, the title and the button to go back are in the toolbar.
+        val("toolbar", "bar-all"),
+        // On a phone
+        val("compact", "tabs"),
+        // One picture is in front of all of it.
+        val("can-go-back", can_go_back.to_string()),
     ]
 }
 
@@ -226,6 +243,11 @@ impl Drawn {
     pub fn update(&mut self, app: &App, page: &mut Page) {
         self.patch("navigation-view", "nav", &navigation(Some(app)), page);
         self.toolbar(app, page);
+        let class = match app.is_bare && app.one.is_some() && app.editor.is_none() {
+            true => "hidden",
+            false => "w-full shrink-0 flex-col",
+        };
+        self.patch("view", "top", &[val("class", class)], page);
         let list = [
             val("count", app.sides.len().to_string()),
             val("selected", selected_side(app)),
@@ -314,11 +336,15 @@ impl Drawn {
     /// What is in front of the grid: one picture, or what changes it
     fn over(&mut self, app: &App, page: &mut Page) {
         let over = match (&app.editor, &app.one) {
-            (Some(editor), _) => vec![edit::frame(editor)],
+            (Some(editor), _) => vec![edit::frame(editor, app.is_tight())],
             (None, Some(_)) => vec![one(app)],
             (None, None) => Vec::new(),
         };
         self.over.update("rest", over, page);
+        match app.one.is_some() && app.editor.is_none() && app.is_phone {
+            true => self.shots.update("one-stage", finger::pictures(app), page),
+            false => self.shots.clear(),
+        }
         match &app.editor {
             Some(editor) => {
                 self.panel.update("edit-panel", edit::panel(editor), page);
@@ -403,7 +429,13 @@ fn tools_of_all(app: &App) -> Vec<Part> {
     if app.period.is_some() {
         all.push(tool("back", BACK, "Back", &[flag("always")]));
     }
-    all.push(title(&app.title(), &app.detail()));
+    match app.is_narrow() && app.period.is_none() {
+        // The name is there already.
+        true => all.push(Part::new("toolbar-space", "title-space", |id, page| {
+            page.put("toolbar-space", id, &[flag("flexible")]);
+        })),
+        false => all.push(title(&app.title(), &app.detail())),
+    }
     if app.place == Place::All && app.period.is_none() {
         all.push(Part::new("button-group", "levels", |id, page| {
             page.put_with("button-group", id, &[val("label", "Group By")], |page| {
@@ -438,7 +470,7 @@ fn tools_of_one(app: &App) -> Vec<Part> {
     let mut info = Vec::new();
     flag_if(&mut info, "selected", app.has_info);
     let detail = photo.taken.strftime("%H:%M").to_string();
-    vec![
+    let mut all = vec![
         tool("back", BACK, "Back", &[flag("always")]),
         title(&words::day(photo.taken), &detail),
         usual(app, "previous", BACK, "Previous"),
@@ -447,7 +479,12 @@ fn tools_of_one(app: &App) -> Vec<Part> {
         heart(app),
         tool("info", INFO, "Info", &info),
         share::button("do-share", app.can("share")),
-    ]
+    ];
+    if app.is_phone {
+        // Fingers push the pictures.
+        all.retain(|part| !matches!(part.id(), "do-previous" | "do-next"));
+    }
+    all
 }
 
 // -- The side -------------------------------------------------------------------
@@ -578,18 +615,55 @@ pub struct Nothing {
     pub buttons: &'static [(&'static str, &'static str)],
 }
 
+/// How much space each has in the grid, and its picture in that
+struct Sizes {
+    tile: (u32, u32),
+    picture: u32,
+    card: (u32, u32),
+    cover: u32,
+}
+
+fn sizes(app: &App) -> Sizes {
+    let size = SIZES[app.size];
+    if !app.is_tight() {
+        return Sizes {
+            tile: (size + AROUND, size + AROUND),
+            picture: size,
+            card: CARD,
+            cover: COVER,
+        };
+    }
+    // The pictures fill the width, usually with three next to each other, and almost nothing between them.
+    let across = (SIZES.len() - app.size) as f64;
+    let side = (app.width / across).floor().max(48.0) as u32;
+    let half = ((app.width - 16.0) / 2.0).floor().max(100.0) as u32;
+    Sizes {
+        // A bit less than there is, as the last one has to fit, too.
+        tile: (side - 1, side),
+        picture: side - 2,
+        card: (half - 1, half + 52),
+        cover: half - 12,
+    }
+}
+
 fn grid(app: &App) -> Part {
-    let size = SIZES[app.size] + AROUND;
+    let sizes = sizes(app);
     let ((width, height), selection) = match app.entries {
-        Entries::Photos(_) => ((size, size), "multiple"),
-        Entries::Groups(_) => (CARD, "single"),
+        Entries::Photos(_) => (sizes.tile, "multiple"),
+        Entries::Groups(_) => (sizes.card, "single"),
+    };
+    let class = match app.is_tight() && matches!(app.entries, Entries::Photos(_)) {
+        true => "w-full flex-1 min-h-0",
+        false => "w-full flex-1 min-h-0 p-2",
     };
     let props = [
         val("count", app.count().to_string()),
         val("item-width", width.to_string()),
         val("item-height", height.to_string()),
         val("selection", selection),
-        val("class", "w-full flex-1 min-h-0 p-2"),
+        val("class", class),
+        // Nobody double-clicks on a phone.
+        val("tap", "open"),
         flag("draggable"),
     ];
     Part::new("grid-view", grid_id(app.round), |id, page| {
@@ -608,7 +682,11 @@ fn item(app: &App, i: usize) -> Part {
 /// The picture of a file, cut to a square
 fn thumbnail(app: &App, photo: &Photo, id: &str, size: u32, page: &mut Page) {
     let (path, version) = app.library.shown(photo);
-    let side = format!("shrink-0 rounded-md overflow-clip bg-control/40 w-[{size}px] h-[{size}px]");
+    let round = match app.is_tight() && matches!(app.entries, Entries::Photos(_)) {
+        true => "",
+        false => "rounded-md",
+    };
+    let side = format!("shrink-0 {round} overflow-clip bg-control/40 w-[{size}px] h-[{size}px]");
     page.view(&format!("{id}-place"), &side, |page| {
         let props = [
             val("path", path.to_string_lossy()),
@@ -631,7 +709,7 @@ fn badge(id: &str, place: &str, page: &mut Page, content: impl FnOnce(&mut Page)
 const ON_BADGE: &str = "text-[10px] font-medium text-white whitespace-nowrap";
 
 fn tile(app: &App, photo: &Photo, i: usize, id: String) -> Part {
-    let size = SIZES[app.size];
+    let size = sizes(app).picture;
     let start = app.starts(i);
     Part::new("list-item", id, |id, page| {
         let props = [
@@ -686,7 +764,7 @@ fn card(app: &App, group: &Group, i: usize, id: String) -> Part {
         ];
         page.put_with("list-item", id, &props, |page| {
             if let Some(cover) = cover {
-                thumbnail(app, &photos[cover], id, COVER, page);
+                thumbnail(app, &photos[cover], id, sizes(app).cover, page);
             }
             let class = |usual: &str| match is_selected {
                 true => format!(
@@ -713,27 +791,47 @@ fn card(app: &App, group: &Group, i: usize, id: String) -> Part {
 
 fn one(app: &App) -> Part {
     Part::new("view", "one", |id, page| {
-        let class = "absolute inset-0 flex-row bg-surface rounded-b-concentric overflow-clip";
+        let class = match app.is_bare {
+            true => "absolute inset-0 flex-row bg-black overflow-clip",
+            false => "absolute inset-0 flex-row bg-surface rounded-b-concentric overflow-clip",
+        };
         page.view(id, class, |page| {
             let (Some(photo), Some(one)) = (app.one_photo(), &app.one) else {
                 return;
             };
-            page.view(
-                "one-stage",
-                "flex-1 min-w-0 h-full p-2 pb-safe-offset-2",
-                |page| {
-                    let (path, version) = app.library.shown(photo);
-                    let props = [
-                        val("path", path.to_string_lossy()),
-                        val("modified", version),
-                        val("events", "load"),
-                        val("class", "w-full h-full"),
-                    ];
-                    page.put("file-preview", "one-preview", &props);
-                },
-            );
+            if app.is_phone {
+                let events = "pointerdown capture, pointermove capture, pointerup capture, \
+                              pointercancel capture";
+                let props = [
+                    val("class", "relative flex-1 min-w-0 h-full overflow-clip"),
+                    val("events", events),
+                    val("touch-action", "none"),
+                ];
+                // What is in it is moved by itself.
+                page.put("view", "one-stage", &props);
+            } else {
+                page.view(
+                    "one-stage",
+                    "flex-1 min-w-0 h-full p-2 pb-safe-offset-2",
+                    |page| {
+                        let (path, version) = app.library.shown(photo);
+                        let props = [
+                            val("path", path.to_string_lossy()),
+                            val("modified", version),
+                            val("events", "load"),
+                            val("class", "w-full h-full"),
+                        ];
+                        page.put("file-preview", "one-preview", &props);
+                    },
+                );
+            }
             if app.has_info {
-                let class = "w-72 h-full shrink-0 border-l border-line-faint bg-raised";
+                let class = match app.is_tight() {
+                    true => {
+                        "absolute left-0 bottom-0 w-full h-1/2 border-t border-line-faint bg-raised"
+                    }
+                    false => "w-72 h-full shrink-0 border-l border-line-faint bg-raised",
+                };
                 page.scroll("info", class, "flex-col p-page gap-stack pb-safe", |page| {
                     info(app, photo, &one.details, one.size, page);
                 });

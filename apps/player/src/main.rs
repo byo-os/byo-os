@@ -84,6 +84,9 @@ struct Player {
     /// The window has the size of the video, or someone has chosen another one.
     is_sized: bool,
     is_full: bool,
+    is_phone: bool,
+    /// Which parts there are in front of the video on a phone: the toolbar, and what is there without a file
+    top: (bool, bool),
     has_list: bool,
     /// The one in the list that a menu is about
     asked: usize,
@@ -136,7 +139,10 @@ impl Player {
     }
 
     fn new(out: SharedOut) -> Self {
-        out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
+        out.batch(|em| {
+            em.observe("appearance")?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
         let settings = Settings::new(settings::DOMAIN, APP, "Player", &settings::CARDS);
         settings.start(&out);
         Self {
@@ -149,6 +155,8 @@ impl Player {
             largest: (1200.0, 680.0),
             is_sized: false,
             is_full: false,
+            is_phone: false,
+            top: (false, false),
             has_list: false,
             asked: 0,
             range: (0, 0),
@@ -173,15 +181,30 @@ impl Player {
         if files.is_empty() {
             return;
         }
-        if !self.is_open {
-            self.is_open = true;
-            self.page(draw::window);
-        }
-        self.has_list = files.len() > 1;
+        self.open_window();
+        self.has_list = files.len() > 1 && !self.is_phone;
         self.is_sized = false;
         self.items.clear();
         self.files = files;
         self.play(0);
+    }
+
+    fn open_window(&mut self) {
+        if !std::mem::replace(&mut self.is_open, true) {
+            self.page(draw::window);
+        }
+    }
+
+    /// On a phone, there is no desktop that the dialog could be on, so it is in front of our window.
+    fn set_phone(&mut self, is_phone: bool) {
+        if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
+            return;
+        }
+        if is_phone && self.is_asking && !self.is_open {
+            self.page(|page| page.remove("file-dialog", "ask"));
+            self.ask();
+        }
+        self.draw();
     }
 
     fn play(&mut self, at: usize) {
@@ -228,6 +251,10 @@ impl Player {
 
     fn ask(&mut self) {
         self.is_asking = true;
+        if self.is_phone {
+            self.open_window();
+            self.draw();
+        }
         let mut props = vec![
             val("mode", "open"),
             flag("multiple"),
@@ -252,6 +279,7 @@ impl Player {
             page.remove("app-window", "w");
         });
         self.media.clear();
+        self.top = (false, false);
         self.menus.clear();
         self.items.clear();
         self.list = false;
@@ -337,7 +365,7 @@ impl Player {
     /// Make the window as large as the video, or as large as fits.
     fn fit_window(&mut self, most: f64) {
         let (width, height) = self.playing.video;
-        if width <= 0.0 || height <= 0.0 {
+        if width <= 0.0 || height <= 0.0 || self.is_phone {
             return;
         }
         let list = if self.has_list { draw::LIST } else { 0.0 };
@@ -449,7 +477,7 @@ impl Player {
             let mut page = Page::new(());
             draw::all(self, &mut page);
             page.send(&self.out);
-            if std::mem::take(&mut self.tells) {
+            if !self.files.is_empty() && std::mem::take(&mut self.tells) {
                 self.tell();
             }
         }
@@ -475,6 +503,14 @@ impl Player {
                     return false;
                 }
                 return self.is_open || self.is_asking || self.settings.is_open();
+            }
+            Command::Upsert { kind, props, .. } if kind == "appearance" => {
+                self.set_phone(get(&props, "device") == Some("phone"));
+            }
+            Command::Patch { kind, props, .. } if kind == "appearance" => {
+                if props.iter().any(|p| p.key() == "device") {
+                    self.set_phone(get(&props, "device") == Some("phone"));
+                }
             }
             _ => {}
         }
@@ -549,6 +585,7 @@ impl Player {
             ("pop-share", "activate") => return self.share(self.asked, seat),
             ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
             ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
+            ("none-open", "press") => self.ask(),
             ("media", "press") => {
                 return self.act(get(props, "button").unwrap_or_default());
             }

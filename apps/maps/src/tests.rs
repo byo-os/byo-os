@@ -967,3 +967,31 @@ fn without_the_usual_server() {
     t.send("!activate 0 menu-style-standard");
     assert!(!t.maps.is_classic() && t.maps.trouble.is_empty());
 }
+
+#[test]
+fn the_panel_on_a_phone() {
+    let mut t = Test::open();
+    t.send("!resize 0 body width=390 height=844 !resize 1 map width=390 height=844");
+    let out = t.send("@appearance settings:look device=phone");
+    assert!(out.contains("-button do-in"), "fingers do that: {out}");
+    t.send("!resize 1 side-place width=390 height=120");
+    assert!(t.maps.is_low());
+    // It is pulled up, and stays at half of the height.
+    t.send("!pointerdown 0 grip client-y=730 button=0");
+    let out = t.send("!pointermove 0 grip client-y=480");
+    assert!(out.contains("h-[370px]"), "{out}");
+    let out = t.send("!pointerup 0 grip client-y=480");
+    assert!(!t.maps.is_low() && !out.contains("h-[370px]"), "{out}");
+    t.send("!resize 2 side-place width=390 height=422");
+    // Up to the toolbar, and with a tap back again
+    let out = t.send("!pointerdown 1 grip client-y=480 button=0 !pointermove 1 grip client-y=60");
+    assert!(out.contains("h-[792px]"), "{out}");
+    t.send("!pointerup 1 grip client-y=60");
+    assert_eq!(t.maps.pulled(), Some(792.0));
+    t.send("!pointerdown 2 grip client-y=60 button=0 !pointerup 2 grip client-y=60");
+    t.send("!pointerdown 3 grip client-y=400 button=0 !pointerup 3 grip client-y=400");
+    assert!(t.maps.is_low());
+    // What was found has to be seen.
+    t.maps.open("geo:41.15,-8.61");
+    assert!(!t.maps.is_low());
+}

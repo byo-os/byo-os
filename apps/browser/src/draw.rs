@@ -10,12 +10,14 @@ use byo_kit::share;
 use crate::browser::{APP, Browser, Window};
 use crate::tab::{Installing, Tab};
 use crate::wire::Value;
-use crate::{address, cards};
+use crate::{address, cards, phone};
 
 /// How high the toolbar is
 pub const BAR: f64 = 52.0;
 /// How many websites are shown for new tabs
 pub const OFTEN: usize = 8;
+/// How many suggestions there is space for on a phone, above the keyboard
+const PHONE_GUESSES: usize = 7;
 /// How high something in the history is
 const ROW: usize = 48;
 
@@ -130,7 +132,14 @@ pub struct Shown {
     over: Parts,
     menus: Parts,
     title: String,
-    is_full: Option<bool>,
+    is_full: Option<(bool, bool)>,
+    /// What is at the bottom of a phone
+    pub foot: Parts,
+    buttons: Parts,
+    small: Parts,
+    is_phone: bool,
+    /// Which of the bars there is there
+    foot_look: Option<(bool, bool)>,
 }
 
 pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool, page: &mut Page) {
@@ -162,12 +171,15 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
                 val("window", format!("w-{n}")),
                 val("class", BAR_CLASS),
             ];
+            // On a phone, the toolbar is at the bottom.
+            let class = "hidden phone:flex w-full h-safe-top shrink-0";
+            page.view(&format!("head-{n}"), class, |_| ());
             page.put("toolbar", &format!("bar-top-{n}"), &bar);
             // The buttons of the window are next to the toolbar, and not above the tabs.
             let below = [
                 val("class", "w-full flex-1 min-h-0 flex-col"),
-                val("safe-area", "0 inherit inherit"),
-                val("safe-corners", "0 0 inherit inherit"),
+                val("safe-area", BELOW[0]),
+                val("safe-corners", BELOW[1]),
             ];
             page.put_with("view", &format!("below-{n}"), &below, |page| {
                 let look = [val("class", TABS_CLASS), val("variant", "bubble")];
@@ -189,6 +201,8 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
 
 const BAR_CLASS: &str = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
 const TABS_CLASS: &str = "w-full flex-1 min-h-0";
+/// What is covered below the toolbar, and in the corners there
+const BELOW: [&str; 2] = ["0 inherit inherit", "0 0 inherit inherit"];
 
 /// The ID of a tab has the window in it, as it is another object in another window. What is in it
 /// stays the same.
@@ -278,8 +292,8 @@ fn blank(t: u64, tab: &Tab, is_active: bool, page: &mut Page) {
 /// What the control for the tabs has to know about all of them
 fn about_tabs(browser: &Browser, n: u64, window: &Window) -> Vec<Prop> {
     let order: Vec<String> = window.tabs.iter().map(|t| tab_id(n, *t)).collect();
-    let is_vertical = browser.has_sidebar;
-    let bar = match (window.is_full, is_vertical) {
+    let is_vertical = browser.has_sidebar && !window.is_phone;
+    let bar = match (window.is_full || window.is_phone, is_vertical) {
         (true, _) => "never",
         (_, true) => "always",
         _ => "auto",
@@ -301,7 +315,7 @@ fn about_tabs(browser: &Browser, n: u64, window: &Window) -> Vec<Prop> {
         ),
         val("sidebar-width", "220"),
         // Otherwise, there is one in the toolbar just above it.
-        val("new", is_vertical.to_string()),
+        val("new", (is_vertical || window.is_phone).to_string()),
         val("group", if window.is_private { "private" } else { "" }),
         flag("overview"),
         flag("detachable"),
@@ -381,16 +395,51 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
         );
         shown.title = title;
     }
-    if shown.is_full.replace(window.is_full) != Some(window.is_full) {
-        let class = if window.is_full { "hidden" } else { BAR_CLASS };
+    let is_phone = window.is_phone;
+    if shown.is_full.replace((window.is_full, is_phone)) != Some((window.is_full, is_phone)) {
+        let is_hidden = window.is_full || is_phone;
+        let class = if is_hidden { "hidden" } else { BAR_CLASS };
         page.patch("toolbar", &format!("bar-top-{n}"), &[val("class", class)]);
     }
-    shown.bar.update_in(
-        "toolbar",
-        &format!("bar-top-{n}"),
-        bar(browser, n, window, tab),
-        page,
-    );
+    if shown.is_phone && !is_phone {
+        // What is in it is in the toolbar at the top again.
+        page.remove("view", &format!("foot-{n}"));
+        let parts = [&mut shown.foot, &mut shown.buttons, &mut shown.small];
+        parts.into_iter().for_each(Parts::clear);
+        shown.over.clear();
+        shown.foot_look = None;
+    }
+    let parts = match is_phone {
+        true => Vec::new(),
+        false => bar(browser, n, window, tab),
+    };
+    shown
+        .bar
+        .update_in("toolbar", &format!("bar-top-{n}"), parts, page);
+    if is_phone != shown.is_phone {
+        shown.is_phone = is_phone;
+        let [area, corners] = if is_phone { ["0"; 2] } else { BELOW };
+        let covered = [val("safe-area", area), val("safe-corners", corners)];
+        page.patch("view", &format!("below-{n}"), &covered);
+        if is_phone {
+            shown.over.update(&format!("over-{n}"), Vec::new(), page);
+            phone::foot(n, page);
+        }
+    }
+    if is_phone {
+        let look = (window.is_full, window.is_compact);
+        if shown.foot_look.replace(look) != Some(look) {
+            phone::look(n, window, page);
+        }
+        let parts = vec![address_field(n, window, tab), reload(n, tab)];
+        shown.foot.update(&format!("foot-top-{n}"), parts, page);
+        let buttons = phone::buttons(n, window, tab);
+        shown
+            .buttons
+            .update_in("toolbar", &format!("foot-bar-{n}"), buttons, page);
+        let small = phone::small(n, tab);
+        shown.small.update(&format!("foot-small-{n}"), small, page);
+    }
 
     let find_parts = window
         .finding
@@ -400,7 +449,7 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
     let class = if find_parts.is_empty() {
         "hidden"
     } else {
-        "w-full h-10 shrink-0 flex-row items-center gap-2 px-3 pb-1.5"
+        "w-full h-10 phone:h-12 shrink-0 flex-row items-center gap-2 px-3 pb-1.5"
     };
     place(
         &mut shown.find,
@@ -446,13 +495,17 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
     } else if !tab.hint.is_empty() {
         parts.push(hint(n, &tab.hint));
     }
+    if is_phone && tab.can_back && !tab.is_ours() {
+        parts.splice(0..0, phone::edge(n, window));
+    }
     shown.cards.update(&format!("front-{n}"), parts, page);
     let guesses = if window.guesses.is_empty() {
         Vec::new()
     } else {
         vec![guesses(n, window, browser.bar_height())]
     };
-    shown.over.update(&format!("over-{n}"), guesses, page);
+    let place = if is_phone { "foot-over" } else { "over" };
+    shown.over.update(&format!("{place}-{n}"), guesses, page);
     shown.menus.update_in(
         "menu",
         &format!("bar-{n}"),
@@ -514,21 +567,6 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
             },
         );
     });
-    let reload = match tab.is_loading {
-        true => alone("stop", "sf:xmark fd:process-stop", "Stop", false),
-        false => alone(
-            "reload",
-            "sf:arrow.clockwise fd:view-refresh",
-            "Reload",
-            tab.is_ours(),
-        ),
-    };
-    // What someone types stays while the page goes on.
-    let value = match &window.typed {
-        Some(_) => window.address.clone(),
-        None if tab.is_history() => String::new(),
-        None => address::show(&tab.url),
-    };
     let field = Part::new("toolbar-item", format!("where-to-{n}"), |id, page| {
         let item = [
             val("name", "address"),
@@ -539,25 +577,7 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
             val("min-width", "160"),
         ];
         page.put_with("toolbar-item", id, &item, |page| {
-            let around = [
-                val("class", "w-full flex-row items-center"),
-                val("events", "pointerup"),
-            ];
-            page.put_with("view", &format!("address-box-{n}"), &around, |page| {
-                let hint = match window.is_private {
-                    true => "Private: search or enter address",
-                    false => "Search or enter address",
-                };
-                let props = [
-                    val("value", &*value),
-                    val("placeholder", hint),
-                    val("purpose", "url"),
-                    val("events", "input,change"),
-                    val("variant", "bubble"),
-                    val("class", "flex-1 min-w-0"),
-                ];
-                page.put("text-field", &format!("address-{n}"), &props);
-            });
+            address_field(n, window, tab).draw(page);
         });
     });
     let is_marked = browser.places.is_marked(&tab.url);
@@ -578,12 +598,65 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
     let can_share = !tab.is_ours() && !address::is_blank(&tab.url);
     vec![
         past,
-        reload,
+        reload(n, tab),
         field,
         mark,
         share::button(&format!("do-share-{n}"), can_share),
         alone("new-tab", "sf:plus fd:tab-new", "New Tab", false),
     ]
+}
+
+fn reload(n: u64, tab: &Tab) -> Part {
+    let (name, icon, label, is_off) = match tab.is_loading {
+        true => ("stop", "sf:xmark fd:process-stop", "Stop", false),
+        false => (
+            "reload",
+            "sf:arrow.clockwise fd:view-refresh",
+            "Reload",
+            tab.is_ours(),
+        ),
+    };
+    Part::new("button", format!("do-{name}-{n}"), |id, page| {
+        let mut props = vec![
+            val("name", name),
+            val("label", label),
+            val("icon", icon),
+            val("variant", "bubble"),
+            val("class", "shrink-0"),
+        ];
+        flag_if(&mut props, "disabled", is_off);
+        page.put("button", id, &props);
+    })
+}
+
+fn address_field(n: u64, window: &Window, tab: &Tab) -> Part {
+    // What someone types stays while the page goes on.
+    let value = match &window.typed {
+        Some(_) => window.address.clone(),
+        None if tab.is_history() => String::new(),
+        None => address::show(&tab.url),
+    };
+    Part::new("view", format!("address-box-{n}"), |id, page| {
+        let around = [
+            val("class", "w-full min-w-0 flex-row items-center"),
+            val("events", "pointerup"),
+        ];
+        page.put_with("view", id, &around, |page| {
+            let hint = match window.is_private {
+                true => "Private: search or enter address",
+                false => "Search or enter address",
+            };
+            let props = [
+                val("value", &*value),
+                val("placeholder", hint),
+                val("purpose", "url"),
+                val("events", "input,change"),
+                val("variant", "bubble"),
+                val("class", "flex-1 min-w-0"),
+            ];
+            page.put("text-field", &format!("address-{n}"), &props);
+        });
+    })
 }
 
 fn find(n: u64, text: &str, tab: &Tab) -> Vec<Part> {
@@ -855,7 +928,7 @@ fn history(browser: &Browser, n: u64) -> Vec<Part> {
                     val("purpose", "search"),
                     val("spelling", "off"),
                     val("events", "input"),
-                    val("class", "w-56"),
+                    val("class", "w-56 phone:w-0 phone:flex-1"),
                 ];
                 page.put("text-field", &format!("sought-{n}"), &props);
                 page.put(
@@ -1040,6 +1113,15 @@ fn hint(n: u64, text: &str) -> Part {
 fn guesses(n: u64, window: &Window, bar: f64) -> Part {
     Part::new("view", format!("guesses-{n}"), |id, page| {
         let (left, width) = window.field.unwrap_or_default();
+        // On a phone, they grow upward from the field, so the best one is the closest to the thumb.
+        let class =
+            "w-full flex-col-reverse p-2 bg-surface border-t border-line-faint pointer-events-auto";
+        let above = [val("class", class), val("events", "pointerdown")];
+        let most = if window.is_phone {
+            PHONE_GUESSES
+        } else {
+            usize::MAX
+        };
         // Until it is known where the field is
         let (left, width) = if width > 0.0 {
             (left, width)
@@ -1056,8 +1138,13 @@ fn guesses(n: u64, window: &Window, bar: f64) -> Part {
             val("width", format!("{:.0}", width.max(280.0))),
             val("events", "pointerdown"),
         ];
-        page.put_with("view", id, &props, |page| {
-            for (i, guess) in window.guesses.iter().enumerate() {
+        let props = if window.is_phone {
+            &above[..]
+        } else {
+            &props[..]
+        };
+        page.put_with("view", id, props, |page| {
+            for (i, guess) in window.guesses.iter().enumerate().take(most) {
                 let is_it = i == window.guess;
                 let look = if is_it { "bg-accent" } else { "hover:bg-hover" };
                 let (color, faint) = if is_it {
@@ -1067,7 +1154,7 @@ fn guesses(n: u64, window: &Window, bar: f64) -> Part {
                 };
                 page.press(
                     &format!("guess-{i}-{n}"),
-                    &format!("w-full h-8 flex-row items-center gap-2.5 px-2.5 rounded-lg {look}"),
+                    &format!("w-full h-8 phone:h-11 flex-row items-center gap-2.5 px-2.5 rounded-lg {look}"),
                     |page| {
                         icon(
                             &format!("guess-icon-{i}-{n}"),

@@ -8,6 +8,7 @@ mod decode;
 mod draw;
 mod edit;
 mod exif;
+mod finger;
 mod import;
 mod library;
 mod look;
@@ -19,7 +20,7 @@ mod settings;
 mod show;
 mod words;
 
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -141,7 +142,15 @@ struct App {
     sender: Sender<Input>,
     is_open: bool,
     is_full: bool,
+    is_phone: bool,
     width: f64,
+    height: f64,
+    /// A finger on the picture that fills the window
+    swipe: Option<finger::Swipe>,
+    /// There is nothing but that picture.
+    is_bare: bool,
+    /// How large the pictures are that were shown on a phone
+    measured: HashMap<File, (u32, u32)>,
     library: Library,
     settings: Settings,
     folder_rows: Parts,
@@ -260,7 +269,7 @@ impl App {
             .with_own(draw::FOLDERS_HEIGHT);
         settings.start(&out);
         out.batch(|em| {
-            em.observe("opener")?;
+            em.observe_many(&["opener", "appearance"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let tell = sender.clone();
@@ -271,7 +280,12 @@ impl App {
             sender,
             is_open: false,
             is_full: false,
+            is_phone: false,
             width: 0.0,
+            height: 0.0,
+            swipe: None,
+            is_bare: false,
+            measured: HashMap::new(),
             library,
             settings,
             folder_rows: Parts::default(),
@@ -411,6 +425,17 @@ impl App {
 
     fn is_narrow(&self) -> bool {
         self.width > 0.0 && self.width < draw::NARROW
+    }
+
+    fn is_tight(&self) -> bool {
+        self.width > 0.0 && self.width < draw::TIGHT
+    }
+
+    fn set_phone(&mut self, is_phone: bool) {
+        if std::mem::replace(&mut self.is_phone, is_phone) != is_phone {
+            (self.swipe, self.is_bare) = (None, false);
+            self.draw();
+        }
     }
 
     fn count(&self) -> usize {
@@ -1108,11 +1133,12 @@ impl App {
                 drop(sender.send(Input::Details(file, facts)));
             });
         }
+        let size = self.measured.get(&file).copied();
         self.one = Some(One {
             file,
             at,
             details: exif::Facts::default(),
-            size: None,
+            size,
         });
         // It is where one was when the window shows all again.
         self.select(BTreeSet::from([at]));
@@ -1120,6 +1146,7 @@ impl App {
     }
 
     fn back(&mut self, seat: &str) {
+        self.is_bare = false;
         if self.one.take().is_none() {
             self.period = None;
             self.turn();
@@ -1858,6 +1885,7 @@ impl App {
             ("body", "keydown") => return self.key(props, seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
+                self.height = number(props, "height").unwrap_or(0.0);
                 self.draw();
             }
             ("nav", "back") => {
@@ -1889,14 +1917,25 @@ impl App {
                 }
             }
             ("import", "activate") => self.open(),
-            ("one-preview", "load") => {
+            ("one-stage", _) => return self.swipe_event(kind, props, seat),
+            (_, "load") => {
+                let shot = id.strip_prefix("shot-").and_then(|i| i.split('-').next());
+                let shot = shot.and_then(|i| i.parse::<usize>().ok());
                 let size = get(props, "sizes").and_then(|s| s.split([',', ' ']).next());
                 let size = size.and_then(|s| s.split_once('x'));
                 let size = size.and_then(|(w, h)| {
                     let side = |s: &str| s.parse::<f64>().ok().map(|n| n.round() as u32);
                     Some((side(w)?, side(h)?))
                 });
-                if let Some(one) = &mut self.one {
+                if let (Some(size), Some(photo)) = (size, shot.and_then(|at| self.photo_at(at))) {
+                    let file = photo.path.clone();
+                    self.measured.insert(file, size);
+                }
+                if let Some(one) = self
+                    .one
+                    .as_mut()
+                    .filter(|o| shot.is_none_or(|at| at == o.at))
+                {
                     one.size = size;
                 }
                 self.draw();
@@ -2050,6 +2089,14 @@ impl App {
                 self.opener = Some(id.to_string());
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Upsert { kind, props, .. } if kind == "appearance" => {
+                self.set_phone(get(&props, "device") == Some("phone"));
+            }
+            Command::Patch { kind, props, .. } if kind == "appearance" => {
+                if props.iter().any(|p| p.key() == "device") {
+                    self.set_phone(get(&props, "device") == Some("phone"));
+                }
+            }
             Command::Request {
                 kind,
                 seq,

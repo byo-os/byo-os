@@ -150,7 +150,9 @@ up to level 14.
 The map goes up to the edges of the window, and also below the toolbar. The buttons, the scale and who made the map are in front of it. What counts as the middle is
 that of the part that nothing covers: places, routes and *Current Location* are shown there. If someone hides the sidebar or changes the
 size of the window, that stays so until they move the map (`motion.rs`). The sidebar is next to the map, in a `navigation-view`, so people can change
-how wide it is. Narrow windows have it at the bottom, in front of the map.
+how wide it is. Narrow windows have it at the bottom, in front of the map, with a grip (`panel.rs`): it can be pulled up to the toolbar, or
+down to only the field for searching, and stays where it is nearest. A tap on the grip does the same in steps. On a phone, that is how it
+begins, and there are no buttons for zooming.
 
 What is between the buttons of the toolbar shows the map, but is for the window: dragging it moves the window, and a double click makes it
 larger, as at the top of the sidebar. In the full screen, it moves the map. The bar for fingers and Super with dragging work as everywhere.

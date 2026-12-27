@@ -377,15 +377,27 @@ pub fn tools(editor: &Editor) -> Vec<Part> {
 }
 
 /// What the rest is in, which stays as it is
-pub fn frame(editor: &Editor) -> Part {
+pub fn frame(editor: &Editor, is_tight: bool) -> Part {
+    // With little space, the tools are below the picture.
+    let (class, side) = match is_tight {
+        true => (
+            "absolute inset-0 flex-col bg-surface rounded-b-concentric overflow-clip",
+            "w-full h-[45%] shrink-0 border-t border-line-faint bg-raised",
+        ),
+        false => (
+            "absolute inset-0 flex-row bg-surface rounded-b-concentric overflow-clip",
+            "w-72 h-full shrink-0 border-l border-line-faint bg-raised",
+        ),
+    };
+    let stage = match is_tight {
+        true => "relative w-full flex-1 min-h-0 overflow-clip skin-canvas",
+        false => "relative flex-1 min-w-0 h-full overflow-clip skin-canvas",
+    };
     Part::new("view", "edit", |id, page| {
-        let class = "absolute inset-0 flex-row bg-surface rounded-b-concentric overflow-clip";
         page.view(id, class, |page| {
             let stage = [
-                val(
-                    "class",
-                    "relative flex-1 min-w-0 h-full overflow-clip skin-canvas",
-                ),
+                val("class", stage),
+                val("touch-action", "none"),
                 val(
                     "events",
                     "resize,pointerdown,pointermove,pointerup,pointercancel",
@@ -393,10 +405,9 @@ pub fn frame(editor: &Editor) -> Part {
                 val("cursor", editor.cursor),
             ];
             page.put_with("view", "edit-stage", &stage, |_| ());
-            let class = "w-72 h-full shrink-0 border-l border-line-faint bg-raised";
             page.scroll(
                 "edit-panel",
-                class,
+                side,
                 "flex-col p-page gap-stack pb-safe",
                 |_| (),
             );

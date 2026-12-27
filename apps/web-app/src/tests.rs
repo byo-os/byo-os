@@ -407,3 +407,15 @@ fn another_name_has_to_be_agreed_to() {
     assert_eq!(test.app.app.name, "My Bank");
     assert_eq!(test.store.load(&test.id).unwrap().name, "My Bank");
 }
+
+#[test]
+fn buttons_on_a_phone() {
+    let (mut test, _) = Test::new("phone");
+    let out = test.send("!configure 0 w-0 width=390 height=844 device=phone mode=maximized");
+    assert!(
+        out.contains("+toolbar foot-bar-0") && out.contains("+button do-back-0"),
+        "{out}"
+    );
+    let out = test.send("!configure 1 w-0 width=800 height=600");
+    assert!(out.contains("-view foot-0"), "{out}");
+}

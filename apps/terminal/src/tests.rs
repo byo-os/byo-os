@@ -467,3 +467,38 @@ fn another_shell() {
     t.send("!grid 0 tty3 cols=80 rows=24 cell-width=10 cell-height=20");
     t.wait_for("mine");
 }
+
+#[test]
+fn keys_of_a_phone() {
+    let mut test =
+        Test::new("stty raw -echo; echo ok; dd bs=1 count=6 2>/dev/null | od -An -c; read x");
+    test.wait_for("ok");
+    let out = test.send("+appearance settings:look device=phone");
+    has_all(
+        &out,
+        &["+toolbar top1", "+view key1-esc", "decorations=overlay"],
+    );
+    test.send("!pointerdown 0 key1-esc button=0 !pointerdown 1 key1-pipe button=0");
+    let out = test.send("!pointerdown 2 key1-ctrl button=0");
+    has_all(&out, &["bg-white"]);
+    // It is for one key only.
+    test.send("!textinput 0 term2 text=c !textinput 1 term2 text=c");
+    test.send("!pointerdown 3 key1-ctrl button=0 !keydown 0 term2 key=d");
+    test.send("!pointerdown 4 key1-slash button=0");
+    let text = test.wait_for("/");
+    let text: Vec<&str> = text.split_whitespace().collect();
+    assert_eq!(text, ["033", "|", "003", "c", "004", "/"]);
+    let out = test.send("@appearance settings:look ~device");
+    has_all(&out, &["-toolbar top1", "-view keys1"]);
+}
+
+#[test]
+fn a_finger_scrolls_by_lines() {
+    let mut test = Test::new("read x");
+    test.send("+appearance settings:look device=phone");
+    test.send("!pointerdown 0 term2 x=20 y=20 button=0 !pointercancel 0 term2");
+    let out = test.send("!scroll 0 term2 x=20 y=20 delta-y=40 phase=move");
+    has_all(&out, &[".scroll tty2 lines=2"]);
+    let out = test.send("!pointermove 0 term2 x=20 y=60");
+    assert!(!out.contains(".extend"), "{out}");
+}

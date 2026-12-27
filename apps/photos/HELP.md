@@ -25,6 +25,8 @@ If no camera or card is connected, press ⇧⌘I to import from a folder. Items 
 | ⌘I | Show the camera, lens and location |
 | ⇧⌘P | Play a slideshow |
 
+On a phone, tap a photo to open it, and swipe to the next one. Tap it to hide the buttons, and pull it down to close it.
+
 In a slideshow, press Space to pause, and Escape to stop.
 
 ## Keep favorites and albums

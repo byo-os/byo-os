@@ -6,7 +6,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{share, split};
 
-use super::{APP, Maps, STOPS, Shelf};
+use super::{APP, Maps, STOPS, Shelf, panel};
 use crate::canvas::Canvas;
 use crate::geo;
 use crate::labels::Labels;
@@ -207,7 +207,7 @@ const BESIDE: &str = "w-full h-full flex-col bg-raised";
 pub struct Shape {
     is_narrow: bool,
     is_hidden: bool,
-    place: &'static str,
+    place: String,
     side: String,
     over: String,
 }
@@ -217,13 +217,18 @@ impl Shape {
         let is_hidden = maps.is_side_hidden;
         let is_narrow = maps.is_narrow();
         let place = match (is_hidden, is_narrow, is_empty) {
-            (_, false, _) => BESIDE,
-            (true, ..) => "hidden",
-            (_, true, true) => {
-                "absolute left-0 bottom-0 w-full flex-col bg-raised border-t border-line-faint"
-            }
-            (_, true, false) => {
-                "absolute left-0 bottom-0 w-full h-[50%] flex-col bg-raised border-t border-line-faint"
+            (_, false, _) => BESIDE.to_owned(),
+            (true, ..) => "hidden".to_owned(),
+            (_, true, _) => {
+                let height = match (maps.pulled(), is_empty) {
+                    (Some(pixels), _) => format!("h-[{pixels:.0}px]"),
+                    (None, true) => String::new(),
+                    (None, false) => "h-[50%]".to_owned(),
+                };
+                format!(
+                    "absolute left-0 bottom-0 w-full {height} flex-col bg-raised border-t \
+                     border-line-faint overflow-clip"
+                )
             }
         };
         let [_, _, bottom, _] = maps.cover();
@@ -252,7 +257,10 @@ impl Shape {
 
 /// All but the map
 pub fn all(maps: &mut Maps, page: &mut Page) {
-    let rows = maps.rows();
+    let rows = match maps.is_low() {
+        true => Vec::new(),
+        false => maps.rows(),
+    };
     let shape = Shape::of(maps, rows.is_empty());
     if maps.look.as_ref() != Some(&shape) {
         let panes = if shape.is_narrow { "content" } else { "both" };
@@ -262,7 +270,7 @@ pub fn all(maps: &mut Maps, page: &mut Page) {
         ];
         page.patch("navigation-view", "split", &split);
         // It is next to the map, or at the bottom and in front of it.
-        let place = [val("class", shape.place), val("events", "resize")];
+        let place = [val("class", &*shape.place), val("events", "resize")];
         let put = |page: &mut Page| page.put("view", "side-place", &place);
         match shape.is_narrow {
             true => page.patch_with("view", "body", put),
@@ -299,7 +307,7 @@ fn bar(maps: &Maps) -> Vec<Part> {
         true => "sf:star.fill fd:starred",
         false => "sf:star fd:non-starred",
     };
-    vec![
+    let mut all = vec![
         icon_button("side", "sf:sidebar.left fd:sidebar-show", "Sidebar", false),
         space,
         icon_button(
@@ -318,7 +326,12 @@ fn bar(maps: &Maps) -> Vec<Part> {
             false,
         ),
         share::button("do-share", maps.chosen.is_some()),
-    ]
+    ];
+    if maps.is_phone {
+        // Fingers do these.
+        all.retain(|part| !matches!(part.id(), "do-side" | "do-out" | "do-in"));
+    }
+    all
 }
 
 fn text(id: &'static str, content: &str, class: &str) -> Part {
@@ -346,13 +359,14 @@ pub fn top(maps: &Maps) -> Vec<Part> {
         })
     };
     let mut all = match (maps.is_narrow(), maps.is_routing) {
-        (true, _) => vec![space("w-full h-3 shrink-0")],
+        (true, _) => vec![panel::grip()],
         (_, true) => vec![space("w-full h-safe-top-or-3 shrink-0")],
         // The row with the field has it.
         _ => Vec::new(),
     };
     match (maps.is_routing, &maps.chosen) {
         (true, _) if maps.is_following => all.extend(follow(maps)),
+        (true, _) if maps.is_low() => all.extend(directions(maps).into_iter().take(1)),
         (true, _) => all.extend(directions(maps)),
         (false, chosen) => {
             let hint = "Search for a place or address";
@@ -362,6 +376,7 @@ pub fn top(maps: &Maps) -> Vec<Part> {
                 false => split::search_row(field),
             });
             match chosen {
+                _ if maps.is_low() => {}
                 Some(spot) => all.push(details(maps, spot)),
                 None if maps.results.is_none() => all.push(shelf(maps)),
                 None => {}
@@ -378,6 +393,7 @@ pub fn top(maps: &Maps) -> Vec<Part> {
         && maps.chosen.is_none()
         && !maps.is_routing
         && maps.shelf().is_empty()
+        && !maps.is_low()
     {
         let hint = match maps.shelf {
             Shelf::Favorites => "Your favorite places appear here",
@@ -861,7 +877,11 @@ pub fn over(maps: &Maps) -> Vec<Part> {
         });
     });
     let credit = Part::new("view", "link-credit", |id, page| {
-        let class = "shrink-0 px-1.5 py-0.5 flex-row rounded-md bg-raised/80";
+        // All of it has to be there, so it has several lines if there is little space.
+        let class = match maps.is_narrow() {
+            true => "min-w-0 px-1.5 py-0.5 flex-row rounded-md bg-raised/80",
+            false => "shrink-0 px-1.5 py-0.5 flex-row rounded-md bg-raised/80",
+        };
         page.press(id, class, |page| {
             page.text("credit-text", maps.credit(), "text-xs text-fg");
         });
@@ -1006,7 +1026,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
                     let label = match *name {
                         "favorite" if maps.is_favorite() => "Remove from Favorites",
                         "follow" if maps.is_following => "End Navigation",
-                        "side" if maps.is_side_hidden => "Show Sidebar",
+                        "side" if maps.is_side_hidden || maps.is_low() => "Show Sidebar",
                         _ => *label,
                     };
                     let mut props = vec![val("label", label)];

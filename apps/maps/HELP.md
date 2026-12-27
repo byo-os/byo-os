@@ -17,6 +17,8 @@ Press ⌘F, type a name or an address, and press ↩. To keep a place, press ⌘
 
 Drag to move the map, and scroll or pinch to zoom. The View menu has the map style, points of interest, labels and 3D buildings.
 
+In a small window or on a phone, the panel with places is at the bottom. Pull it up to see more, or down to see more of the map.
+
 ## What is sent
 
 Maps loads the parts of the map that you look at from OpenFreeMap. Before you search or get directions for the first time, Maps asks, and says what is sent to whom. Your location is only sent if you use it for directions.

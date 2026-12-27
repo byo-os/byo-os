@@ -324,7 +324,7 @@ impl Explorer {
             val("decorations", "overlay"),
             // As high as the bar of the browser
             val("bar-height", "toolbar-md"),
-            val("min-width", "560"),
+            val("min-width", "380"),
             val("min-height", "300"),
         ];
         if let Some((x, y)) = at {

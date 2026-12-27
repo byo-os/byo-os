@@ -387,6 +387,9 @@ struct Viewer {
     /// By the number of the request
     saving: BTreeMap<u64, Saving>,
     has_motion: bool,
+    is_phone: bool,
+    /// On a phone, there is a window without a file behind the dialog for choosing one.
+    has_start: bool,
     /// Everything should end, but there may still be questions.
     is_quitting: bool,
     settings: Settings,
@@ -410,6 +413,8 @@ impl Viewer {
             requests: 0,
             saving: BTreeMap::new(),
             has_motion: true,
+            is_phone: false,
+            has_start: false,
             is_quitting: false,
             settings,
         }
@@ -528,6 +533,71 @@ impl Viewer {
         };
         self.windows.insert(n, window);
         self.show(n, at);
+        self.close_start();
+    }
+
+    // -- Without a file on a phone ----------------------------------------------------------
+
+    /// There is no desktop that a dialog could be on, so there is a window for it.
+    fn open_start(&mut self) {
+        if std::mem::replace(&mut self.has_start, true) {
+            return;
+        }
+        let window = [
+            val("title", "Viewer"),
+            val("app-id", APP),
+            val("width", SIZE.0),
+            val("height", SIZE.1),
+            val("decorations", "overlay"),
+        ];
+        self.page(|page| {
+            page.put_with("app-window", "start", &window, |page| {
+                let class = "w-full h-full flex-col items-center justify-center gap-4 p-6 pt-safe-offset-6 \
+                             pb-safe-offset-6 skin-window-content rounded-concentric overflow-clip";
+                page.view("start-body", class, |page| {
+                    let icon = [val("name", "fd:image-x-generic sf:photo"), val("size", "72")];
+                    page.put("icon", "start-icon", &icon);
+                    let class = "text-sm text-fg-muted text-center";
+                    page.text("start-text", "Open pictures or documents to view them", class);
+                    let open = [val("label", "Open…"), val("variant", "primary")];
+                    page.put("button", "start-open", &open);
+                });
+            });
+        });
+    }
+
+    fn close_start(&mut self) {
+        if std::mem::take(&mut self.has_start) {
+            self.page(|page| page.remove("app-window", "start"));
+        }
+    }
+
+    fn start_event(&mut self, id: &str, kind: &str, props: &[Prop]) -> bool {
+        match (id, kind) {
+            ("start-open", "press") => self.ask(),
+            ("start", "close") => {
+                if std::mem::take(&mut self.is_asking) {
+                    self.page(|page| page.remove("file-dialog", "ask0"));
+                }
+                self.close_start();
+            }
+            ("start", "configure") => {
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", "start", &size));
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn set_phone(&mut self, is_phone: bool) {
+        let was_phone = std::mem::replace(&mut self.is_phone, is_phone);
+        if is_phone && !was_phone && self.is_asking && self.windows.is_empty() {
+            self.page(|page| page.remove("file-dialog", "ask0"));
+            self.ask();
+        }
     }
 
     /// Show another one of the files. What was drawn on the last one is gone.
@@ -1627,10 +1697,14 @@ impl Viewer {
             Command::Upsert { kind, id, props } if kind == "state" => self.restore(&id, &props),
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.has_motion = !has(&props, "reduced-motion");
+                self.set_phone(get(&props, "device") == Some("phone"));
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
                 if let Some(prop) = props.iter().find(|p| p.key() == "reduced-motion") {
                     self.has_motion = matches!(prop, Prop::Remove { .. });
+                }
+                if props.iter().any(|p| p.key() == "device") {
+                    self.set_phone(get(&props, "device") == Some("phone"));
                 }
             }
             // Someone else has copied something.
@@ -1641,7 +1715,7 @@ impl Viewer {
     }
 
     fn is_done(&self) -> bool {
-        let waits = self.is_asking || self.settings.is_open();
+        let waits = self.is_asking || self.has_start || self.settings.is_open();
         self.windows.is_empty() && (!waits || self.is_quitting)
     }
 
@@ -1652,6 +1726,9 @@ impl Viewer {
             let paths = get(props, "paths").unwrap_or_default().lines();
             match kind {
                 "open" => self.open(paths.map(PathBuf::from).collect()),
+                "activate" if self.has_start => {
+                    self.page(|page| page.message("activate", "start", &[]));
+                }
                 "activate" if self.windows.is_empty() => self.ask(),
                 "action" if get(props, "name") == Some("settings") => {
                     self.settings.show(seat, &self.out);
@@ -1668,6 +1745,9 @@ impl Viewer {
                 self.set(key, is_first);
                 return true;
             }
+        }
+        if id == "start" || id.starts_with("start-") {
+            return self.start_event(id, kind, props);
         }
         let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, rest) = id.split_at(at);
@@ -1803,11 +1883,15 @@ impl Viewer {
     /// Without a file, ask for one.
     fn ask(&mut self) {
         self.is_asking = true;
-        let props = [
+        if self.is_phone && self.windows.is_empty() {
+            self.open_start();
+        }
+        let mut props = vec![
             val("mode", "open"),
             flag("multiple"),
             val("filters", FILTERS),
         ];
+        props.extend(self.has_start.then(|| val("parent", "start")));
         self.page(|page| page.put("file-dialog", "ask0", &props));
     }
 
@@ -2097,7 +2181,9 @@ fn draw_sidebar(n: u64, window: &mut Window, page: &mut Page) {
     // The bars are on top of it, too.
     let top = window.document.top;
     let class = match has_sidebar {
-        true => format!("w-40 h-full pt-[{top}px] shrink-0 flex-col border-r border-line-faint"),
+        true => format!(
+            "w-40 phone:w-28 h-full pt-[{top}px] shrink-0 flex-col border-r border-line-faint"
+        ),
         false => "hidden".to_owned(),
     };
     page.patch("view", &format!("side{n}"), &[val("class", class)]);

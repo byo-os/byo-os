@@ -19,6 +19,10 @@ Open Help, and type the name of the command in the search field. Help shows the 
 
 Choose *Shell › Secure Keyboard Entry* to prevent other apps from reading what you type in Terminal.
 
+## On a phone
+
+The row above the keyboard has the keys that it doesn’t have, such as esc and the arrows. Tap ctrl, and then another key: ctrl and C stop the running command. Hold a finger on the text for a menu with *Copy* and *Paste*.
+
 ## Change the font and colors
 
 Press ⌘, for the settings. To change only the size of the text, press ⌘+ or ⌘-.

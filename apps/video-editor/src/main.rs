@@ -1718,9 +1718,13 @@ impl App {
             }
             ("main", "quit") | ("w", "close") => self.close(),
             ("w", "configure") => {
+                let is_new = byo_kit::device::configured(props);
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", "w", &size));
+                }
+                if is_new {
+                    self.draw();
                 }
             }
             ("w", "activate") => self.page(|page| page.focus("body", seat)),
@@ -1728,6 +1732,9 @@ impl App {
             ("sheet", "configure") => {
                 let most = number(props, "max-height").unwrap_or(f64::MAX);
                 let (width, height) = draw::SHEET;
+                // On a phone, it is as wide as the screen.
+                let screen = number(props, "width").filter(|_| byo_kit::device::is_phone());
+                let width = screen.unwrap_or(width);
                 let size = [
                     val("width", width.to_string()),
                     val("height", height.min(most).to_string()),

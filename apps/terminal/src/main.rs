@@ -7,6 +7,7 @@
 mod keys;
 mod pty;
 mod settings;
+mod touch;
 
 use std::collections::HashMap;
 use std::io;
@@ -26,7 +27,7 @@ use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::{share, uri};
 
-use keys::{Modes, Mods, Press};
+use keys::{Modes, Mods, Mouse, Press};
 use pty::{Console, Output, Program, Pty, Size};
 
 /// Has the consoles of others.
@@ -225,6 +226,8 @@ struct Window {
     is_for_consoles: bool,
     /// All tabs are shown at once, and a field to search them has the focus.
     has_overview: bool,
+    /// Ctrl was pressed in the row of keys, and is for the next one.
+    has_control: bool,
     /// What to close if someone says so
     asking: Option<Close>,
 }
@@ -278,9 +281,10 @@ impl Session {
             ),
             val(
                 "events",
-                "keydown, textinput, composition, pointerdown, pointermove, pointerup, scroll, \
-                 focus, blur, dragover",
+                "keydown, textinput, composition, pointerdown, pointermove, pointerup, pointercancel, \
+                 scroll, focus, blur, dragover",
             ),
+            val("touch-action", "scroll"),
             val("cursor", "text"),
             flag("focusable"),
             flag("autofocus"),
@@ -314,6 +318,7 @@ struct Terminal {
     has_ended: bool,
     /// It was only started to show a console, or the settings.
     is_for_consoles: bool,
+    is_phone: bool,
 }
 
 /// `own` is the shell that someone has set, or empty.
@@ -348,7 +353,7 @@ fn split(id: &str) -> Option<(u64, u64)> {
 impl Terminal {
     fn new(out: SharedOut, sender: Sender<Input>, client: String) -> Self {
         out.batch(|em| {
-            em.observe_many(&["clipboard", "key-bindings"])?;
+            em.observe_many(&["clipboard", "key-bindings", "appearance"])?;
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
@@ -370,6 +375,7 @@ impl Terminal {
             check: None,
             has_ended: false,
             is_for_consoles: false,
+            is_phone: false,
         }
     }
 
@@ -483,6 +489,7 @@ impl Terminal {
             size,
             is_for_consoles,
             has_overview: false,
+            has_control: false,
             asking: None,
         };
         self.page(|page| {
@@ -490,9 +497,15 @@ impl Terminal {
                 let class = "relative w-full h-full flex flex-col skin-window-content rounded-b-window \
                              overflow-clip";
                 page.view(&format!("body{n}"), class, |page| {
-                    page.put_with("tab-view", &format!("tabs{n}"), &window.props(n), |_| ());
+                    let class = "w-full flex-1 min-h-0 flex flex-col";
+                    page.view(&format!("rest{n}"), class, |page| {
+                        page.put_with("tab-view", &format!("tabs{n}"), &window.props(n), |_| ());
+                    });
                 });
             });
+            if self.is_phone {
+                touch::draw(n, true, page);
+            }
         });
         self.windows.push((n, window));
         self.draw_menus(n);
@@ -586,6 +599,9 @@ impl Terminal {
         let title = self.sessions.get(&window.active).map(|s| s.title.as_str());
         let title = title.filter(|t| !t.is_empty()).unwrap_or("Terminal");
         page.patch("app-window", &format!("w{n}"), &[val("title", title)]);
+        if self.is_phone {
+            page.patch("text", &format!("title{n}"), &[val("content", title)]);
+        }
     }
 
     /// A tab goes to another window. What runs in it doesn't notice.
@@ -1301,6 +1317,15 @@ impl Terminal {
             self.scroll(id, if key == "PageUp" { rows } else { -rows });
             return true;
         }
+        let is_held = !matches!(key, "Shift" | "Control" | "Alt" | "Meta")
+            && self.window(n).is_some_and(|w| w.has_control);
+        if is_held {
+            self.set_control(n, false);
+        }
+        let mods = Mods {
+            ctrl: mods.ctrl || is_held,
+            ..mods
+        };
         match keys::encode(key, mods, modes) {
             Some(data) => {
                 self.type_in(id, data, now);
@@ -1311,11 +1336,50 @@ impl Terminal {
         }
     }
 
+    /// One of the row above the keyboard of a phone
+    fn row_key(&mut self, n: u64, name: &str, seat: &str, now: Instant) -> bool {
+        let Some((id, is_on)) = self.window(n).map(|w| (w.active, w.has_control)) else {
+            return false;
+        };
+        let Some((.., key)) = touch::KEYS.iter().find(|(k, ..)| *k == name) else {
+            return false;
+        };
+        if key.is_empty() {
+            self.set_control(n, !is_on);
+        } else if !self.key(id, &[val("key", *key)], seat, now) {
+            self.type_in(id, key.as_bytes().to_vec(), now);
+        }
+        true
+    }
+
+    /// The keyboard of a phone has only sent a text, but ctrl was pressed before that.
+    fn with_control(&mut self, id: u64, text: &str) -> Option<Vec<u8>> {
+        let session = self.sessions.get(&id)?;
+        let (n, modes) = (session.window, session.modes);
+        if text.is_empty() || !self.window(n)?.has_control {
+            return None;
+        }
+        self.set_control(n, false);
+        let mods = Mods {
+            ctrl: true,
+            ..Mods::default()
+        };
+        keys::encode(text, mods, modes).filter(|_| text.chars().count() == 1)
+    }
+
     fn wheel(&mut self, id: u64, props: &[Prop], cell: (u16, u16)) {
+        let is_phone = self.is_phone;
         let Some(session) = self.sessions.get_mut(&id) else {
             return;
         };
-        session.wheel += number(props, "delta-y").unwrap_or(0.0) as f32 / STEP;
+        // What is below a finger stays there.
+        let is_exact = is_phone && session.modes.mouse == Mouse::None;
+        let (step, lines) = match is_phone {
+            true if is_exact => (session.cell.1 as f32, 1),
+            true => (session.cell.1 as f32 * 3.0, 3),
+            false => (STEP, 3),
+        };
+        session.wheel += number(props, "delta-y").unwrap_or(0.0) as f32 / step;
         let steps = session.wheel.trunc();
         session.wheel -= steps;
         let (steps, modes) = (steps as i32, session.modes);
@@ -1329,13 +1393,13 @@ impl Terminal {
             Some(data) if !mods.shift => Some(data),
             _ if modes.wheel_is_arrows => {
                 let key = if steps > 0 { "ArrowUp" } else { "ArrowDown" };
-                keys::encode(key, Mods::default(), modes).map(|k| k.repeat(3))
+                keys::encode(key, Mods::default(), modes).map(|k| k.repeat(lines as usize))
             }
             _ => None,
         };
         match data {
             Some(data) => write_to(&self.out, session, data.repeat(count)),
-            None => self.scroll(id, steps * 3),
+            None => self.scroll(id, steps * lines),
         }
     }
 
@@ -1416,6 +1480,17 @@ impl Terminal {
                     session.cell_of_mouse = cell;
                     let button = session.held.unwrap_or(3);
                     let data = keys::mouse(Press::Move, button, cell, mods, session.modes);
+                    if let Some(data) = data {
+                        write_to(&self.out, session, data);
+                    }
+                }
+            }
+            // The finger scrolls, and selects nothing.
+            "pointercancel" => {
+                session.is_selecting = false;
+                session.click = None;
+                if let Some(button) = session.held.take() {
+                    let data = keys::mouse(Press::Up, button, cell, mods, session.modes);
                     if let Some(data) = data {
                         write_to(&self.out, session, data);
                     }
@@ -1529,6 +1604,16 @@ impl Terminal {
             self.perform(n.parse().unwrap_or(0), name, &seat, now);
             return handled(true);
         }
+        if let Some((n, name)) = id.strip_prefix("key").and_then(|i| i.split_once('-')) {
+            let n = n.parse().unwrap_or(0);
+            return handled(kind == "pointerdown" && self.row_key(n, name, &seat, now));
+        }
+        if let (Some((n, name)), "press") =
+            (id.strip_prefix("top").and_then(|i| i.split_once('-')), kind)
+        {
+            self.perform(n.parse().unwrap_or(0), name, &seat, now);
+            return handled(true);
+        }
         if let Some((_, tab)) = split(id) {
             return handled(self.tab_event(tab, kind, props, &seat));
         }
@@ -1610,13 +1695,14 @@ impl Terminal {
                     .unwrap_or(0.0)
                     .clamp(0.0, 1000.0);
                 let mut data = vec![0x7f; before as usize];
+                let text = get(props, "text").unwrap_or_default();
+                if let Some(held) = self.with_control(n, text) {
+                    self.show_composition(n, "");
+                    self.type_in(n, held, now);
+                    return handled(true);
+                }
                 // Enter is a key here, even if it comes from an input method.
-                data.extend(
-                    get(props, "text")
-                        .unwrap_or_default()
-                        .replace('\n', "\r")
-                        .bytes(),
-                );
+                data.extend(text.replace('\n', "\r").bytes());
                 self.show_composition(n, "");
                 self.type_in(n, data, now);
             }
@@ -1749,6 +1835,14 @@ impl Terminal {
                 if get(&props, "style").is_some() && style != self.style {
                     self.style = style;
                     self.redraw_menus();
+                }
+            }
+            Command::Upsert { kind, props, .. } if kind == "appearance" => {
+                self.set_phone(get(&props, "device") == Some("phone"));
+            }
+            Command::Patch { kind, props, .. } if kind == "appearance" => {
+                if props.iter().any(|p| p.key() == "device") {
+                    self.set_phone(get(&props, "device") == Some("phone"));
                 }
             }
             Command::Upsert { kind, id, props } if kind == "clipboard" => {

@@ -17,6 +17,7 @@ mod motion;
 mod mvt;
 mod paint;
 mod painters;
+mod panel;
 mod saved;
 mod settings;
 mod shapes;
@@ -56,6 +57,7 @@ use loader::{Content, Kind, Loader, News, Server};
 use motion::{Mover, Spin};
 use paint::{Look as Drawing, Part};
 use painters::{Painted, Painters};
+use panel::{Level, Pull};
 use saved::Saved;
 use skyline::Skyline;
 use solid::Scene;
@@ -264,6 +266,10 @@ struct Maps {
 
     width: f64,
     is_side_hidden: bool,
+    is_phone: bool,
+    /// How far the panel is pulled up in a narrow window
+    level: Level,
+    pull: Option<Pull>,
     /// How high the panel with the list is
     side_height: f64,
     /// Without what it is while nobody can see it
@@ -388,6 +394,9 @@ impl Maps {
             is_imperial: false,
             width: 0.0,
             is_side_hidden: false,
+            is_phone: false,
+            level: Level::default(),
+            pull: None,
             side_height: 0.0,
             side_width: 0.0,
             bar_height: 0.0,
@@ -493,7 +502,7 @@ impl Maps {
     fn cover(&self) -> [f64; 4] {
         let bottom = match !self.is_side_hidden && self.is_narrow() {
             // After the window got narrow, it takes a moment until this is known.
-            true => self.side_height.min(self.mover.size.1 * 0.75),
+            true => self.resting_height().min(self.mover.size.1 * 0.75),
             false => 0.0,
         };
         [self.bar_height, 0.0, bottom, 0.0]
@@ -502,6 +511,19 @@ impl Maps {
     /// What is in the panel matters now.
     fn show_side(&mut self) {
         self.is_side_hidden = false;
+        self.raise();
+    }
+
+    fn set_phone(&mut self, is_phone: bool) {
+        if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
+            return;
+        }
+        if is_phone {
+            // The map is what matters, and there is no button to get the panel back.
+            self.is_side_hidden = false;
+            let is_busy = self.chosen.is_some() || self.results.is_some() || self.is_routing;
+            self.level = if is_busy { Level::Half } else { Level::Low };
+        }
     }
 
     fn is_map_dark(&self) -> bool {
@@ -1232,6 +1254,7 @@ impl Maps {
             self.note = "No results".into();
             return self.draw();
         }
+        self.raise();
         let places: Vec<Place> = spots.iter().map(|s| s.place).collect();
         self.results = Some(spots);
         if let Some(area) = Area::around(&places) {
@@ -1761,6 +1784,13 @@ impl Maps {
                 self.draw();
                 self.page(|page| page.focus("find", seat));
             }
+            "side" if self.is_phone => {
+                self.level = match self.level {
+                    Level::Low => Level::Half,
+                    _ => Level::Low,
+                };
+                self.draw();
+            }
             "side" => {
                 self.is_side_hidden = !self.is_side_hidden;
                 self.draw();
@@ -2206,6 +2236,7 @@ impl Maps {
                 }
                 self.draw();
             }
+            ("grip", _) => return self.pull_event(kind, props),
             ("bar-place", "resize") => {
                 self.bar_height = at("height");
                 self.draw();
@@ -2380,6 +2411,7 @@ impl Maps {
             }
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.is_dark = get(&props, "color-scheme") != Some("light");
+                self.set_phone(get(&props, "device") == Some("phone"));
                 self.mover.has_motion = !has(&props, "reduced-motion");
                 self.use_server();
                 self.draw();
@@ -2392,6 +2424,7 @@ impl Maps {
                             self.is_dark = get(&props, "color-scheme") != Some("light");
                         }
                         "reduced-motion" => self.mover.has_motion = is_removed,
+                        "device" => self.set_phone(get(&props, "device") == Some("phone")),
                         _ => {}
                     }
                 }

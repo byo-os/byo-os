@@ -62,3 +62,9 @@ In the domain `photos`:
 - Albums are in the order of time. Raw files and the videos of Live Photos are items of their own.
 - Videos and GIFs can't be edited.
 - Files with names that aren't UTF-8 are left out.
+
+## With little space
+
+Windows narrower than 480 px have three square pictures next to each other, with almost nothing between them, and info and tools below a picture
+instead of next to it. On a phone, the first places of the sidebar are tabs at the bottom, and one picture follows the finger (`finger.rs`): to the
+side for the next one, down to close it. A tap hides the toolbar.

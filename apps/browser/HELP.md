@@ -19,6 +19,9 @@ Press ⌘L, type an address or what you are looking for, and press ↩.
 | ⌃Tab, ⌃⇧Tab | Next or previous tab |
 | ⇧⌘\ | Show all tabs |
 
+On a phone, the address and the buttons are at the bottom. Press the number for all tabs. They get out of the way while you scroll down, and
+come back when you scroll up. Move a finger right from the left edge to go back.
+
 To have the tabs at the side, choose *View › Show Tabs in Sidebar*.
 
 ## Keep websites

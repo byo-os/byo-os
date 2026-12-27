@@ -6,7 +6,7 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
-use byo_kit::share;
+use byo_kit::{device, share};
 
 use super::{APP, App, Held, Sheet};
 use crate::export::{self, CODECS, CONTAINERS, Container, PRESETS, Preset, SOUNDS, SoundKind};
@@ -524,6 +524,18 @@ fn bar(app: &App) -> Vec<Part> {
         let mut props = vec![val("name", name), val("label", label), val("icon", icon)];
         flag_if(&mut props, "selected", is_selected);
         flag_if(&mut props, "disabled", !is_possible(app, name));
+        // What one needs for each video stays longer than what is only sometimes useful.
+        let priority = match name {
+            "export" => Some("2"),
+            "split" | "details" => Some("1"),
+            "redo" | "crop" => Some("-1"),
+            _ => None,
+        };
+        props.extend(
+            priority
+                .filter(|_| app.is_narrow())
+                .map(|p| val("priority", p)),
+        );
         Part::new("button", format!("do-{name}"), |id, page| {
             page.put("button", id, &props);
         })
@@ -545,6 +557,11 @@ fn bar(app: &App) -> Vec<Part> {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
     };
+    if app.is_narrow() && app.project.is_empty() && app.file.is_none() {
+        // There is nothing to change yet, and hardly space for what one can do now.
+        let add = icon("add", "sf:plus fd:list-add", "Add Videos or Audio", false);
+        return vec![space, add];
+    }
     let details = "sf:slider.horizontal.3 fd:preferences-other";
     vec![
         space,
@@ -942,6 +959,8 @@ fn empty(app: &App) -> Part {
                 page.put("icon", "empty-icon", &icon);
                 let title = if is_reading {
                     "Opening…"
+                } else if device::is_phone() {
+                    "No Videos"
                 } else {
                     "Drop videos here"
                 };
@@ -1275,7 +1294,7 @@ fn lower(app: &mut App, drawn: &mut Drawn, page: &mut Page) {
     page.patch(
         "view",
         "bottom",
-        &[val("class", "w-full flex-col shrink-0")],
+        &[val("class", "w-full flex-col shrink-0 pb-safe")],
     );
     let all = format!("/ {}", length.show());
     page.patch("text", "time-all", &[val("content", all)]);

@@ -488,3 +488,25 @@ fn sharing_what_was_made() {
     std::fs::remove_file(&to).unwrap();
     assert!(t.act("share").contains("no longer exists"));
 }
+
+#[test]
+fn on_a_phone() {
+    let (mut t, _) = Test::empty("phone");
+    let out = t.send("!configure 0 w width=390 height=844 device=phone");
+    assert!(
+        out.contains("No Videos") && !out.contains("Drop videos"),
+        "{out}"
+    );
+    // Buttons for what isn't there yet would only take space.
+    let out = t.send("!resize 0 body width=390 height=844");
+    assert!(
+        out.contains("-button do-undo") && !out.contains("-button do-add"),
+        "{out}"
+    );
+    let a = made("a.mp4", 10, (1920, 1080), Rate::new(25, 1));
+    let out = t.input(Input::Read(Purpose::Add(0), found(vec![a])));
+    assert!(
+        out.contains("+button do-export") && out.contains("pb-safe"),
+        "{out}"
+    );
+}

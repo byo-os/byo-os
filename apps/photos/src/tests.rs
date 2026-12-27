@@ -299,3 +299,34 @@ fn folders_in_the_settings() {
     t.send("!press 1 folder-no-0");
     assert_eq!(t.app.library_folders(), all[1..]);
 }
+
+#[test]
+fn on_a_phone() {
+    let mut t = Test::new("phone");
+    t.send("+appearance settings:look device=phone");
+    let out = t.send("!resize 0 body width=390 height=800");
+    assert!(out.contains("item-width=129 item-height=130"), "{out}");
+    let grid = t.grid();
+    t.send(&format!("!open 0 {grid} index=1"));
+    let out = t.send("!load 0 shot-1-picture type=image/gif pages=1 sizes=40x30");
+    assert!(!out.contains("+toolbar bar-all"), "{out}");
+    // To the next one
+    let at = |x: i32, y: i32| format!("one-stage pointer-id=7 client-x={x} client-y={y}");
+    t.send(&format!("!pointerdown 0 {} button=0", at(300, 300)));
+    let out = t.send(&format!("!pointermove 0 {}", at(200, 310)));
+    assert!(
+        out.contains(".capture one-stage pointer-id=7") && out.contains("translate-x=-100"),
+        "{out}"
+    );
+    t.send(&format!("!pointerup 0 {}", at(200, 310)));
+    assert_eq!(t.app.one.as_ref().map(|o| o.at), Some(2));
+    // A tap shows only the picture.
+    t.send(&format!("!pointerdown 1 {} button=0", at(300, 300)));
+    let out = t.send(&format!("!pointerup 1 {}", at(300, 300)));
+    assert!(out.contains("@view top class=hidden"), "{out}");
+    // Pulled down, it is closed.
+    t.send(&format!("!pointerdown 2 {} button=0", at(300, 300)));
+    t.send(&format!("!pointermove 1 {}", at(310, 450)));
+    let out = t.send(&format!("!pointerup 2 {}", at(310, 450)));
+    assert!(t.app.one.is_none() && out.contains("-view one"), "{out}");
+}

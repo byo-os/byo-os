@@ -26,7 +26,7 @@ use crate::places::{Mark, Open, Places, Tabs, Visited};
 use crate::tab::{Filling, HISTORY, Installing, Tab};
 use crate::theme::Look;
 use crate::wire::Value;
-use crate::{address, draw, extension, frames, keys, platform, record, settings, theme};
+use crate::{address, draw, extension, frames, keys, phone, platform, record, settings, theme};
 
 pub const APP: &str = "org.byo.Browser";
 const SIZE: (f64, f64) = (1100.0, 720.0);
@@ -55,6 +55,13 @@ pub struct Window {
     pub is_full: bool,
     /// Someone has asked for that, not the page.
     pub is_small: bool,
+    /// The address is at the bottom then, see `phone.rs`.
+    pub is_phone: bool,
+    /// On a phone, only the name of the website is there, as someone reads.
+    pub is_compact: bool,
+    /// How far a page was scrolled in the same direction
+    pub scrolled: f64,
+    pub swipe: Option<phone::Swipe>,
     pub size: (f64, f64),
     /// Where pages are, and how many pixels of the screen are one of ours
     pub space: (f64, f64),
@@ -599,6 +606,8 @@ impl Browser {
                 self.go(t, url);
                 self.focus_page(t, seat);
             }
+            // On a phone, the keyboard would cover what one can choose from.
+            None if self.at(n).is_some_and(|w| w.is_phone) => {}
             None => self.focus_address(n, seat),
         }
         t
@@ -613,6 +622,7 @@ impl Browser {
         (window.typed, window.finding) = (None, None);
         window.guesses.clear();
         window.is_addressing = false;
+        window.expand();
         // This one may have been measured last.
         if let Some((space, ratio)) = self.tabs.get(&t).and_then(|tab| tab.space)
             && let Some(window) = self.window(n)
@@ -750,6 +760,7 @@ impl Browser {
         if let Some(window) = self.window(n) {
             window.typed = None;
             window.guesses.clear();
+            window.expand();
         }
         self.draw(n);
     }
@@ -967,6 +978,9 @@ impl Browser {
             None if tab.installing.is_some() => format!("install-{t}"),
             None if tab.is_history() => format!("sought-{n}"),
             None if tab.is_ours() && address::is_blank(&tab.url) => {
+                if self.at(n).is_some_and(|w| w.is_phone) {
+                    return;
+                }
                 return self.focus_address(n, seat);
             }
             None => format!("page-{t}"),
@@ -983,6 +997,9 @@ impl Browser {
             return;
         };
         window.is_addressing = true;
+        if std::mem::take(&mut window.is_compact) {
+            self.draw(n);
+        }
         let mut all = vec![val("by", "all")];
         all.extend((!seat.is_empty()).then(|| val("seat", seat)));
         self.page(|page| page.focus(&id, seat));
@@ -1051,7 +1068,11 @@ impl Browser {
             let query = typed.trim();
             self.tell("fetch_search_suggestions", record! { request_id: id, engine_name: self.search.as_str(), query: query, is_private: "No" });
         }
-        let is_new = self.at(n).is_some_and(|w| w.guesses.is_empty()) && !guesses.is_empty();
+        // On a phone, they are as wide as the window.
+        let is_new = self
+            .at(n)
+            .is_some_and(|w| w.guesses.is_empty() && !w.is_phone)
+            && !guesses.is_empty();
         if let Some(window) = self.window(n) {
             (window.guesses, window.guess) = (guesses, 0);
         }
@@ -1133,6 +1154,7 @@ impl Browser {
             self.page(|page| page.patch("text-field", &id, &[val("value", typed)]));
             if let Some(window) = self.window(n) {
                 window.parts.bar.clear();
+                window.parts.foot.clear();
                 window.address = "\u{0}".into();
             }
         }
@@ -2119,6 +2141,10 @@ impl Browser {
         }
         if let Some(tab) = self.tabs.get_mut(&t) {
             tab.url = navigation.get("url").text();
+            let n = tab.window;
+            if let Some(window) = self.window(n) {
+                window.expand();
+            }
         }
         if self.need_view(t) {
             self.view(
@@ -2978,6 +3004,14 @@ impl Browser {
             tab.touched = Some(Instant::now());
         }
         let seat = get(props, "seat").unwrap_or_default().to_owned();
+        let away;
+        let (kind, props) = match kind {
+            "pointercancel" => {
+                away = keys::cancelled(props);
+                ("pointerup", away.as_slice())
+            }
+            _ => (kind, props),
+        };
         let mouse = match kind {
             "pointerdown" => "MouseDown",
             "pointerup" => "MouseUp",
@@ -2992,6 +3026,10 @@ impl Browser {
                     "view_enqueue_mouse_event",
                     record! { input_id: id, event: keys::wheel(props, ratio, is_elastic) },
                 );
+                let by = number(props, "delta-y").unwrap_or(0.0);
+                if self.window(n).is_some_and(|w| w.has_scrolled(by)) {
+                    self.draw(n);
+                }
                 return handled(true);
             }
             "pinch" => {
@@ -3136,6 +3174,14 @@ impl Browser {
         }
         let is_known = match (name, kind) {
             ("page", _) => return self.page_event(n, kind, props),
+            ("edge", _) => return self.edge_event(n, kind, props),
+            ("foot-small", "pointerdown") => {
+                if let Some(window) = self.window(n) {
+                    window.expand();
+                }
+                self.draw(n);
+                true
+            }
             ("w", _) => self.window_event(n, kind, props, seat),
             ("body", "keydown") => self.body_key(n, props, seat),
             ("tabs", _) => self.tabs_event(n, kind, props, seat),
@@ -3339,6 +3385,47 @@ impl Browser {
         handled(is_known)
     }
 
+    /// A finger at the left edge of a page on a phone, which goes back in the history. One that is only pressed there is
+    /// for the page.
+    fn edge_event(&mut self, n: u64, kind: &str, props: &[Prop]) -> Vec<Prop> {
+        let seat = get(props, "seat").unwrap_or_default();
+        let at = |name| number(props, name).unwrap_or(0.0);
+        let at = (at("x"), at("y"));
+        let mut answer = vec![val("handled", "true")];
+        let Some(window) = self.window(n) else {
+            return answer;
+        };
+        match kind {
+            "pointerdown" => {
+                window.swipe = Some(phone::Swipe::new(at));
+                answer.push(flag("capture"));
+                return answer;
+            }
+            "pointermove" => match &mut window.swipe {
+                Some(swipe) => swipe.to = at,
+                None => return answer,
+            },
+            _ => {
+                let Some(mut swipe) = window.swipe.take() else {
+                    return answer;
+                };
+                let t = window.active;
+                if kind == "pointerup" {
+                    swipe.to = at;
+                    if swipe.goes_back() {
+                        self.act(n, "back", seat);
+                    } else if swipe.is_press() {
+                        for kind in ["pointerdown", "pointerup"] {
+                            self.page_event(t, kind, props);
+                        }
+                    }
+                }
+            }
+        }
+        self.draw(n);
+        answer
+    }
+
     /// Buttons and menus, which have what they do in their names
     fn press(&mut self, name: &str, n: u64, kind: &str, value: &str, seat: &str) -> bool {
         let Some((what, rest)) = name.split_once('-') else {
@@ -3441,6 +3528,7 @@ impl Browser {
                 let size = number(props, "width").zip(number(props, "height"));
                 let is_full = get(props, "mode") == Some("fullscreen");
                 let is_small = has(props, "minimized");
+                let is_phone = get(props, "device") == Some("phone");
                 let Some(window) = self.window(n) else {
                     return false;
                 };
@@ -3449,6 +3537,13 @@ impl Browser {
                 }
                 let was_full = std::mem::replace(&mut window.is_full, is_full);
                 let was_small = std::mem::replace(&mut window.is_small, is_small);
+                let was_phone = std::mem::replace(&mut window.is_phone, is_phone);
+                window.expand();
+                // A new window has begun with the keyboard.
+                let is_away = is_phone
+                    && !was_phone
+                    && window.typed.is_none()
+                    && std::mem::take(&mut window.is_addressing);
                 let front = window.active;
                 if let Some((width, height)) = size {
                     let size = [
@@ -3456,6 +3551,12 @@ impl Browser {
                         val("height", height.to_string()),
                     ];
                     self.page(|page| page.patch("app-window", &format!("w-{n}"), &size));
+                }
+                if is_away {
+                    self.page(|page| page.message("blur", &format!("address-{n}"), &[]));
+                }
+                if was_phone != is_phone {
+                    self.draw(n);
                 }
                 if was_full != is_full {
                     self.view(

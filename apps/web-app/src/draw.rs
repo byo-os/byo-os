@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
-use byo_kit::share;
+use byo_kit::{device, share};
 use byo_webview::address;
 
 use crate::app::{MAIN, WebApp, Window};
@@ -144,6 +144,9 @@ pub fn all(app: &WebApp, n: u64, window: &Window, shown: &mut Shown, page: &mut 
         parts.push(outside(n, app, url, *is_opened));
     }
     parts.push(view(app, n, window));
+    if device::is_phone() && !window.is_full {
+        parts.push(foot(n, window));
+    }
     if has_no_title {
         let (left, right) = corners(window);
         parts.extend(behind(format!("left-{n}"), "left-[2px]", left));
@@ -200,9 +203,13 @@ fn behind(id: String, side: &str, width: f64) -> Option<Part> {
 /// The top, in the color of the app
 fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
     Part::new("view", format!("bar-{n}"), |id, page| {
-        let has_buttons = has_buttons(app, n, window);
+        // On a phone, they are at the bottom, but one still has to see whose page it is.
+        let has_row = match device::is_phone() {
+            true => window.is_elsewhere,
+            false => has_buttons(app, n, window),
+        };
         // With only the title, it isn't there if the window has a title bar, which says the same.
-        let height = match has_buttons {
+        let height = match has_row {
             true => "h-safe-top-or-toolbar-sm",
             false => "h-safe-top overflow-clip",
         };
@@ -218,7 +225,7 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
             None => "text-fg",
         };
         page.put_with("view", id, &props, |page| {
-            if has_buttons {
+            if has_row && !device::is_phone() {
                 let (back, forward) = (window.can_back, window.can_forward);
                 let steps = [
                     ("back", "Back", "sf:chevron.left fd:go-previous", back),
@@ -250,6 +257,56 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
                 let site = address::show(&window.url);
                 page.text(&format!("site-{n}"), &shorten(&site, 60), &class);
             }
+        });
+    })
+}
+
+/// On a phone, the buttons are where the thumb is, with the menus of the app, which are nowhere else.
+fn foot(n: u64, window: &Window) -> Part {
+    Part::new("view", format!("foot-{n}"), |id, page| {
+        let props = [
+            val(
+                "class",
+                "w-full shrink-0 flex-col pb-safe border-t border-line-faint bg-surface",
+            ),
+            val("safe-area", "0 inherit inherit"),
+            val("safe-corners", "0"),
+        ];
+        page.put_with("view", id, &props, |page| {
+            // Menus go into toolbars that are at the top of a window, which are those with `safe-top`.
+            let bar = [
+                val("class", "w-full h-toolbar-sm px-safe-top-or-3"),
+                val("window", format!("w-{n}")),
+            ];
+            page.put_with("toolbar", &format!("foot-bar-{n}"), &bar, |page| {
+                let button = |name: &str, props: &[Prop], page: &mut Page| {
+                    page.put("button", &format!("do-{name}-{n}"), props);
+                    let space = format!("foot-space-{name}-{n}");
+                    page.put("toolbar-space", &space, &[flag("flexible")]);
+                };
+                let reload = "sf:arrow.clockwise fd:view-refresh";
+                for (name, label, icon, is_on) in [
+                    (
+                        "back",
+                        "Back",
+                        "sf:chevron.left fd:go-previous",
+                        window.can_back,
+                    ),
+                    (
+                        "forward",
+                        "Forward",
+                        "sf:chevron.right fd:go-next",
+                        window.can_forward,
+                    ),
+                    ("reload", "Reload", reload, true),
+                ] {
+                    let mut props = vec![val("label", label), val("icon", icon), flag("always")];
+                    flag_if(&mut props, "disabled", !is_on);
+                    button(name, &props, page);
+                }
+                let share = share::props(!address::is_blank(&window.url));
+                button("share", &share, page);
+            });
         });
     })
 }
