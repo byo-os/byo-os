@@ -173,6 +173,7 @@ fn bar(app: &App) -> Vec<Part> {
                 let props = [
                     val("path", recording.path.to_string_lossy()),
                     val("title", &*recording.title),
+                    val("window", "w"),
                 ];
                 page.put("document-title", "document", &props);
             });

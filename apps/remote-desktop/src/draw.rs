@@ -577,6 +577,7 @@ fn screen_bar(viewer: &Viewer) -> Vec<Part> {
             let props = [
                 val("title", cut(viewer.computer.title(), 80)),
                 val("note", viewer.status()),
+                val("window", format!("w{n}")),
             ];
             page.put("document-title", &format!("name{n}"), &props);
         });

@@ -61,6 +61,7 @@ pub fn parts<E: Engine>(view: &View<E>) -> Vec<Part> {
 /// What stands for the file is above that, as it can be dragged and has a menu. The window daemon draws it.
 fn document<E: Engine>(view: &View<E>) -> Part {
     let (path, title) = (view.settings.path.clone(), view.playing.title.clone());
+    let window = view.settings.window.clone();
     Part::new("view", view.id("document"), |id, page| {
         let class = "absolute left-0 right-0 top-0 h-safe-top-or-11 px-safe-top-or-4 flex items-center \
                      justify-center pointer-events-none";
@@ -68,6 +69,7 @@ fn document<E: Engine>(view: &View<E>) -> Part {
             let props = [
                 val("path", path),
                 val("title", title),
+                val("window", window),
                 flag("on-dark"),
                 val("class", "pointer-events-auto"),
             ];

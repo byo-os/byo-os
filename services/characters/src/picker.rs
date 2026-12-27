@@ -167,6 +167,7 @@ impl Picker {
                 page.view(&self.id("field"), "flex-1 min-w-0", |page| {
                     let props = [
                         val("placeholder", "Search"),
+                        val("purpose", "search"),
                         val("spelling", "off"),
                         val("events", "input"),
                         val("class", "w-full"),

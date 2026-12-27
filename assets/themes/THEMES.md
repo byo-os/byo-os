@@ -92,7 +92,8 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `titlebar-shape` | `bar`, `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` |
 | `titlebar-raise` | how far a `bubble` sticks out of the title bar, up to 10 pixels. What `window-frame-top` has of that is on the frame |
 | `menu-bar` | where the menus of apps are: `global` (in the panel), `window` (in each window), or `vertical`, a panel at the top left whose submenus can be torn off. See [there](../../services/DESKTOP.md) |
-| `menu-bar-style` | `titles`, or `button`: all menus are behind one button |
+| `menu-bar-style` | `titles`, `button`: all menus are behind one button, or `auto`: windows with a toolbar have the button, and the others a row, unless the app or someone wants the other one |
+| `search-sign` | where search fields have a magnifying glass: `left`, `right` or `none` |
 | `menu-bar-height` | 18 to 40 pixels, for the menus in windows |
 | `panel-look` | `bar`, `corner`: only as wide as what is in it, at the top right, or `taskbar`: icons and the clock are at the end of the taskbar, and there is nothing at the top. The menu with all apps then touches the taskbar. That needs `menu-bar` to be `window` or `vertical`. Without a taskbar, as people can choose the dock, it is like `corner` |
 | `window-title` | `center` or `left` |
@@ -365,7 +366,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled`. The cross that some have instead: `button-sign` `button-sign-disabled` |
 | Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
 | On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
-| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line` `toolbar` `toolbar-shade` |
+| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line` `toolbar` `toolbar-shade` `toolbar-label` (what is only read there) |
 | Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` |
 | Where one drops a color or a font | `well` `well-active` `well-disabled` `well-bubble-active` `font-well` `font-well-hover` `font-well-active` `font-well-disabled` |
 | All controls | `focus-ring` `control-label` `control-label-disabled` `control-disabled` |

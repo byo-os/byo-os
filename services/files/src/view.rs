@@ -1036,6 +1036,7 @@ impl View {
                     let props = [
                         val("value", text),
                         val("placeholder", format!("Search “{}”", name_of(folder))),
+                        val("purpose", "search"),
                         val("spelling", "off"),
                         val("events", "input,change"),
                         val("variant", "bubble"),

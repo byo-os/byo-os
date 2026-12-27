@@ -232,6 +232,7 @@ group-item = "rounded-none"
 group-line = "bg-edge-dark"
 toolbar = "bg-control inside-fg-normal"
 toolbar-shade = "bg-transparent"
+toolbar-label = "bg-transparent"
 
 # Fields and choices
 field = "bg-field border border-edge-darker inside-fg-normal"

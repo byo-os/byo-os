@@ -166,6 +166,8 @@ pub enum Menus {
     Rows,
     /// Behind a button in the title bar, or the toolbar of the app
     Button,
+    /// Like one or the other, depending on the window, see [`Window::menus`]
+    Auto,
 }
 
 /// What there is at the corners of the frame
@@ -382,6 +384,7 @@ impl Look {
         let number = |name| value(name).parse().ok().filter(|n: &f64| n.is_finite());
         let menus = match (value("menu-bar"), value("menu-bar-style")) {
             ("window", "button") => Menus::Button,
+            ("window", "auto") => Menus::Auto,
             ("window", _) => Menus::Rows,
             _ => Menus::Elsewhere,
         };

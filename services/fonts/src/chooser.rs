@@ -271,6 +271,7 @@ impl Chooser {
                 page.put_with("view", &self.id("search"), &props, |page| {
                     let props = [
                         val("placeholder", "Search"),
+                        val("purpose", "search"),
                         val("spelling", "off"),
                         val("events", "input"),
                     ];

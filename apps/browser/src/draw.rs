@@ -852,6 +852,7 @@ fn history(browser: &Browser, n: u64) -> Vec<Part> {
                 );
                 let props = [
                     val("placeholder", "Search"),
+                    val("purpose", "search"),
                     val("spelling", "off"),
                     val("events", "input"),
                     val("class", "w-56"),

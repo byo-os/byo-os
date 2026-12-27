@@ -38,6 +38,8 @@ pub fn window(n: u64, window: &Window, page: &mut Page) {
         val("height", SIZE.1.to_string()),
         val("min-width", "560"),
         val("min-height", "560"),
+        // Its tools are around the picture, and all else is in the menus.
+        val("menus", "bar"),
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
     ];
@@ -342,6 +344,7 @@ fn toolbar(n: u64, window: &Window) -> Vec<Part> {
                     None => Vec::new(),
                 };
                 props.push(val("title", &*window.name));
+                props.push(val("window", format!("w{n}")));
                 flag_if(&mut props, "edited", window.is_changed());
                 page.put("document-title", &format!("name{n}"), &props);
             });

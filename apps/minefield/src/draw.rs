@@ -94,6 +94,8 @@ pub fn window(app: &App, page: &mut Page) {
     let mut window = vec![
         val("title", "Minefield"),
         val("app-id", APP),
+        // What it can do is in its menus.
+        val("menus", "bar"),
         val("decorations", "overlay"),
         val("bar-height", "toolbar-sm"),
     ];

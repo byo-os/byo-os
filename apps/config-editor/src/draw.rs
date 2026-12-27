@@ -259,6 +259,7 @@ fn side(app: &App) -> Vec<Part> {
         Part::new("text-field", format!("find-{}", app.find), |id, page| {
             let props = [
                 val("placeholder", "Search"),
+                val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("variant", "bubble"),

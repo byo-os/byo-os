@@ -22,7 +22,7 @@ const MOST_MISTAKES: usize = 50;
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 27] = [
+const STRUCTURE: [(&str, &[&str]); 28] = [
     ("titlebars", &["auto", "always"]),
     ("titlebar-shape", &["bar", "tab", "bubble"]),
     (
@@ -38,7 +38,8 @@ const STRUCTURE: [(&str, &[&str]); 27] = [
         ],
     ),
     ("menu-bar", &["global", "window", "vertical"]),
-    ("menu-bar-style", &["titles", "button"]),
+    ("menu-bar-style", &["titles", "button", "auto"]),
+    ("search-sign", &["none", "left", "right"]),
     ("panel-look", &["bar", "corner", "taskbar"]),
     ("scroll-bar-side", &["right", "left"]),
     ("dock-side", &["bottom", "left", "right"]),

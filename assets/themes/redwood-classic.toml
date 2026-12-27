@@ -220,6 +220,7 @@ group-item = "rounded-none"
 group-line = "bg-edge-dark"
 toolbar = "bg-surface"
 toolbar-shade = "bg-transparent"
+toolbar-label = "bg-transparent"
 
 # Fields and choices
 field = "bg-field edge-[edge-dark_edge-light,edge-dark_control] inside-fg-normal"

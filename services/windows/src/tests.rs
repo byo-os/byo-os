@@ -827,6 +827,42 @@ fn titles_in_toolbars() {
 }
 
 #[test]
+fn title_bars_say_what_toolbars_would() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 decorations=overlay title=Viewer");
+    let title = "kind=document-title window=a path=/tmp/a.png note=\"3 of 4\"";
+    let out = t.send(&format!("?expand 1 app:t {title}"));
+    has(
+        &out,
+        "+view title1-root class=\"min-w-0 max-w-full flex-row items-center gap-1.5\"",
+    );
+    let out = t.send("+appearance settings:look titlebars=always");
+    has(&out, "gap-1.5 hidden");
+    has(&out, "+file-icon app_-a-file path=\"/tmp/a.png\"");
+    has(&out, "a.png  —  3 of 4");
+    let out = t.send(&format!("?expand 2 app:t {title} edited"));
+    has(&out, "a.png  —  3 of 4  ·  Edited");
+    // Its icon is that of the file.
+    has(
+        &t.pointer("pointerdown", "app_-a-proxy", 5, 5),
+        ".capture app_-a-proxy",
+    );
+    let out = t.send("+appearance settings:look");
+    has(
+        &out,
+        "@view title1-root class=\"min-w-0 max-w-full flex-row items-center gap-1.5\"",
+    );
+    // One that is somewhere else stays.
+    t.send("+appearance settings:look titlebars=always");
+    has_not_hidden(&t.send("?expand 3 app:u kind=document-title path=/tmp/b.png"));
+}
+
+#[track_caller]
+fn has_not_hidden(out: &str) {
+    assert!(!out.contains("hidden"), "{out}");
+}
+
+#[test]
 fn windows_come_out_of_what_was_opened() {
     let mut t = Test::new();
     let opened = ".opens manager app=apps:viewer paths=/tmp/a.png from=\"10 20 64 64\"";
@@ -2423,6 +2459,44 @@ fn menus_in_windows() {
     let out = t.send("-appearance settings:look");
     has(&out, "#unobserve menu");
     assert_eq!(t.window("a").usual_bar(), 0.0);
+}
+
+#[test]
+fn menus_depend_on_the_window() {
+    let mut t = Test::new();
+    let look = "window-signs=squares window-buttons=right menu-bar=window menu-bar-style=auto";
+    t.send(&format!("+appearance settings:look {look}"));
+    let overlay = "width=400 height=300 decorations=overlay bar-height=44";
+    let out = t.open("a", &format!("{overlay} app-id=notes"));
+    // Its toolbar is at the top, with a button.
+    has(&out, "+view app_-a-menusbutton ");
+    assert_eq!(t.window("a").bar(), 0.0);
+    t.open("b", &format!("{overlay} app-id=paint menus=bar"));
+    assert_eq!(t.window("b").bar(), 50.0);
+    t.open("c", "width=400 height=300 app-id=editor");
+    assert_eq!(t.window("c").bar(), 50.0);
+
+    // Someone wants it otherwise.
+    let out = t.pointer("pointerdown", "app_-a-menusbutton", 110, 190);
+    has(
+        &out,
+        "+menu-item app-menu-more-bar label=\"Menu Bar\" type=checkbox",
+    );
+    let out = t.send("!activate 0 app-menu-more-bar");
+    has(&out, "-popup app-menu-more");
+    has(&out, ".set menu-bars value=\"notes=bar\"");
+    has(&out, "+view app_-a-menus ");
+    assert_eq!(t.window("a").bar(), 50.0);
+    t.send(&format!(
+        "!pointerdown 0 app_-a-menus x=110 y=190 button=2 seat=c:s"
+    ));
+    let out = t.send("!activate 1 app-menu-choice-bar");
+    has(&out, ".set menu-bars value=\"notes=button\"");
+    assert_eq!(t.window("a").bar(), 0.0);
+    // Also for what is opened later
+    t.send("!change 0 windows:menu-bars value=\"notes=bar evil:x=bar\"");
+    t.open("d", &format!("{overlay} app-id=notes"));
+    assert_eq!((t.window("a").bar(), t.window("d").bar()), (50.0, 50.0));
 }
 
 #[test]

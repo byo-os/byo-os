@@ -16,6 +16,7 @@ use crate::growth::Growth;
 use crate::menubar::{MenuTitle, Which};
 use crate::morph::Morph;
 use crate::origin::Origin;
+use crate::proxy::Document;
 use crate::remote::Remote;
 use crate::screens::Return;
 use crate::tiles::Tile;
@@ -323,6 +324,11 @@ pub struct Window {
     pub in_overview: bool,
     /// The menus of its app, if it shows them itself, and which of them is open
     pub titles: Vec<MenuTitle>,
+    /// What a `document-title` in its toolbar says
+    pub document: Option<Document>,
+    /// Whether the app wants them next to each other, and whether someone has chosen that for it
+    pub wants_menu_bar: Option<bool>,
+    pub chosen_menu_bar: Option<bool>,
     pub open_title: Option<Which>,
     /// How far to the right its tab was moved, and how wide that is
     pub tab: f64,
@@ -346,6 +352,9 @@ impl Window {
             app_icon: None,
             remote: None,
             is_unlisted: false,
+            document: None,
+            wants_menu_bar: None,
+            chosen_menu_bar: None,
             attention: false,
             is_noticed: false,
             parent: None,
@@ -502,6 +511,11 @@ impl Window {
         self.icon = prop(props, "icon").map(str::to_owned);
         self.origin = prop(props, "from").map(Origin::parse);
         self.is_unlisted = flag(props, "unlisted");
+        self.wants_menu_bar = match prop(props, "menus") {
+            Some("bar") => Some(true),
+            Some("button") => Some(false),
+            _ => None,
+        };
         let attention = flag(props, "attention");
         if attention != self.attention {
             (self.attention, self.is_noticed) = (attention, self.active);
@@ -663,6 +677,23 @@ impl Window {
         }
     }
 
+    /// What stands next to the title: the file that the window is about, or its toolbar, if that says more
+    pub fn shown_path(&self) -> &str {
+        match &self.document {
+            Some(document) if self.path.is_empty() => &document.path,
+            _ => &self.path,
+        }
+    }
+
+    /// What the title bar says. The title in the toolbar has a note, such as that something isn't saved.
+    pub fn bar_title(&self) -> String {
+        match &self.document {
+            Some(Document { title, note, .. }) if !note.is_empty() => format!("{title}  —  {note}"),
+            Some(document) if !document.title.is_empty() => document.title.clone(),
+            _ => self.shown_title().to_owned(),
+        }
+    }
+
     /// Its title bar is that of the active window, unless it flashes.
     pub fn looks_active(&self) -> bool {
         self.active && self.flashes.is_none_or(|(times, _)| times % 2 == 1)
@@ -713,7 +744,10 @@ impl Window {
     fn usual_title_bar(&self) -> f64 {
         match self.decorations {
             Decorations::Bar => self.look.bar(),
-            Decorations::Overlay if self.look.has_titlebars => self.look.bar(),
+            // Menus are below one.
+            Decorations::Overlay if self.look.has_titlebars || self.has_menus_row() => {
+                self.look.bar()
+            }
             _ => 0.0,
         }
     }

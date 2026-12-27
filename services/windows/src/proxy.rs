@@ -45,6 +45,28 @@ struct Held {
 struct Title {
     id: String,
     path: String,
+    /// The window whose toolbar it is in, if the app says that, and what its title bar has instead, if there is one
+    window: Option<String>,
+    document: Document,
+    class: String,
+    /// The title bar is shown, so this isn't.
+    is_above: bool,
+}
+
+/// What a title bar says about the file that a window is about, besides the title of the window
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Document {
+    pub path: String,
+    pub title: String,
+    pub note: String,
+}
+
+fn title_class(own: &str, is_above: bool) -> String {
+    let class = format!("min-w-0 max-w-full flex-row items-center gap-1.5 {own}");
+    match is_above {
+        true => format!("{} hidden", class.trim_end()),
+        false => class.trim_end().to_owned(),
+    }
 }
 
 #[derive(Default)]
@@ -215,7 +237,9 @@ impl Daemon {
             (_, Some((prefix, "proxy" | "file" | "clip" | "title"))) => {
                 let window = self.prefixes.get(prefix);
                 let window = window.and_then(|w| self.windows.get(w));
-                window.map(|w| w.path.clone()).unwrap_or_default()
+                window
+                    .map(|w| w.shown_path().to_owned())
+                    .unwrap_or_default()
             }
             _ => String::new(),
         };
@@ -298,11 +322,16 @@ impl Daemon {
         let part = |name: &str| format!("{prefix}-{name}");
         let mut page = Page::new(());
         // What isn't for a button moves the window.
-        let class = format!(
-            "min-w-0 max-w-full flex-row items-center gap-1.5 {}",
-            text("class")
-        );
-        page.view(&part("root"), class.trim_end(), |page| {
+        // An app means one of its own.
+        let client = id.split_once(':').map_or("", |(client, _)| client);
+        let window = match text("window") {
+            "" => None,
+            window if window.contains(':') => Some(window.to_owned()),
+            window => Some(format!("{client}:{window}")),
+        };
+        let is_above = self.has_title_bar(window.as_deref());
+        let class = title_class(text("class"), is_above);
+        page.view(&part("root"), &class, |page| {
             if !path.is_empty() {
                 let icon = [
                     val("class", "shrink-0"),
@@ -340,11 +369,58 @@ impl Daemon {
         });
         let title = Title {
             id: id.to_owned(),
+            document: Document {
+                path: path.clone(),
+                title: title.to_owned(),
+                note,
+            },
             path,
+            window,
+            class: text("class").to_owned(),
+            is_above,
         };
         self.proxies.titles.insert(prefix, title);
         let commands = page.commands;
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| em.raw(&commands)))
+    }
+
+    fn has_title_bar(&self, window: Option<&str>) -> bool {
+        let window = window.and_then(|w| self.windows.get(w));
+        window.is_some_and(|w| w.title_bar() > 0.0)
+    }
+
+    /// Titles in toolbars are only there without a title bar. If there is one, it says what they would.
+    pub fn update_titles(&mut self) -> io::Result<()> {
+        let mut documents = HashMap::new();
+        let mut changed = Vec::new();
+        for (prefix, title) in &self.proxies.titles {
+            let is_above = self.has_title_bar(title.window.as_deref());
+            if is_above != title.is_above {
+                changed.push((prefix.clone(), is_above));
+            }
+            if let Some(window) = &title.window {
+                documents.insert(window.clone(), title.document.clone());
+            }
+        }
+        for (prefix, is_above) in changed {
+            let title = self.proxies.titles.get_mut(&prefix).expect("it is there");
+            title.is_above = is_above;
+            let class = [val("class", title_class(&title.class, is_above))];
+            Emitter::new(&mut self.out)
+                .frame(|em| em.patch("view", &format!("{prefix}-root"), &class))?;
+        }
+        for (id, window) in &mut self.windows {
+            let document = documents.remove(id);
+            if window.document == document {
+                continue;
+            }
+            window.document = document;
+            if window.title_bar() > 0.0 {
+                let built = window.built();
+                Emitter::new(&mut self.out).frame(|em| window.build_again(em, &built))?;
+            }
+        }
+        Ok(())
     }
 
     pub fn forget_title(&mut self, id: &str) {

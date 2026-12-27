@@ -2,6 +2,7 @@
 //! title bar, or behind a button. They are ordinary `menu` objects, see "Menu bars" in `DESKTOP.md`, and `byo-popups` shows
 //! what is in them.
 
+use std::collections::BTreeMap;
 use std::io::{self, Write};
 
 use byo::emitter::Emitter;
@@ -13,7 +14,7 @@ use byo_kit::page::Page;
 
 use crate::controls::{MENUS_BUTTON as SIDE, Menus};
 use crate::manager::seat_prop;
-use crate::window::{Mode, Window, length};
+use crate::window::{Decorations, Mode, Window, length};
 use crate::{Daemon, prop};
 
 /// The parts of the frame: the row, whose titles have a number after that, what has those that don't fit,
@@ -43,12 +44,18 @@ pub enum Which {
     Title(usize),
     /// Those that don't fit, or all of them behind a button
     Rest,
+    /// What the second button opens on the row, to have a button instead
+    Choice,
 }
+
+/// At the end of the ID of what changes between a row and a button
+const CHANGE: &str = "-bar";
 
 impl Which {
     fn parse(name: &str) -> Option<Self> {
         match name {
             "more" | "button" => Some(Self::Rest),
+            "choice" => Some(Self::Choice),
             number => number.parse().ok().map(Self::Title),
         }
     }
@@ -57,6 +64,7 @@ impl Which {
         match self {
             Self::Title(n) => format!("{POPUP}{n}"),
             Self::Rest => format!("{POPUP}more"),
+            Self::Choice => format!("{POPUP}choice"),
         }
     }
 }
@@ -70,9 +78,15 @@ pub struct MenuBars {
     pub is_old: bool,
     /// The window with an open menu
     open: Option<(String, Which)>,
+    /// Which apps have a row or not, as someone has chosen that
+    choices: BTreeMap<String, bool>,
 }
 
 impl MenuBars {
+    pub fn choice(&self, app: &str) -> Option<bool> {
+        self.choices.get(app).copied()
+    }
+
     /// Remember what others say about their menus.
     pub fn learn(&mut self, commands: &[Command]) {
         let is_menu = |c: &Command| match c {
@@ -118,6 +132,12 @@ impl MenuBars {
     }
 }
 
+/// Whether an app can be in the list of choices
+fn is_name(app: &str) -> bool {
+    let is_fine = |c: char| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_');
+    !app.is_empty() && app.len() <= 100 && app.chars().all(is_fine)
+}
+
 /// How many titles fit into a row, which is known well enough without measuring text. `high` is how high the row is.
 fn fitting(titles: &[MenuTitle], width: f64, high: f64) -> usize {
     let letter = high / 3.0;
@@ -135,6 +155,21 @@ fn fitting(titles: &[MenuTitle], width: f64, high: f64) -> usize {
 }
 
 impl Window {
+    /// How this one has its menus. Without a toolbar of its own, there is nothing that a row would be in the way of.
+    fn menus(&self) -> Menus {
+        let is_row = self.chosen_menu_bar.or(self.wants_menu_bar);
+        match self.look.menus {
+            Menus::Auto if is_row.unwrap_or(self.decorations == Decorations::Bar) => Menus::Rows,
+            Menus::Auto => Menus::Button,
+            menus => menus,
+        }
+    }
+
+    /// People can choose for each app. The choice is remembered by its name.
+    fn can_change_menus(&self) -> bool {
+        self.look.menus == Menus::Auto && is_name(&self.app)
+    }
+
     /// Whether it can have menus of its own. Dialogs don't, and an app that draws its own frame may have
     /// something at any place of it.
     fn can_have_menus(&self) -> bool {
@@ -147,7 +182,7 @@ impl Window {
 
     /// There is a row below the title bar, unless it is in the full screen.
     pub fn has_menus_row(&self) -> bool {
-        self.can_have_menus() && self.look.menus == Menus::Rows
+        self.can_have_menus() && self.menus() == Menus::Rows
     }
 
     pub fn has_shown_row(&self) -> bool {
@@ -156,7 +191,7 @@ impl Window {
 
     pub fn has_menus_button(&self) -> bool {
         self.can_have_menus()
-            && self.look.menus == Menus::Button
+            && self.menus() == Menus::Button
             && self.mode != Mode::Fullscreen
             && self.around_buttons_without_menus() > 0.0
     }
@@ -168,7 +203,7 @@ impl Window {
 
     /// How many titles there are in the row
     fn shown_titles(&self) -> usize {
-        match self.look.menus {
+        match self.menus() {
             Menus::Rows => fitting(&self.titles, self.drawn().w, self.look.menus_height()),
             _ => 0,
         }
@@ -336,6 +371,38 @@ impl Daemon {
         Ok(())
     }
 
+    /// Have a row instead of a button in the windows of an app, or the other way around.
+    fn change_menus(&mut self, id: &str) -> io::Result<()> {
+        self.close_app_menu()?;
+        let window = &self.windows[id];
+        let mut all = self.bars.choices.clone();
+        all.insert(window.app.clone(), !window.has_menus_row());
+        let line = |(app, is_row): (&String, &bool)| {
+            format!("{app}={}", if *is_row { "bar" } else { "button" })
+        };
+        let value: Vec<_> = all.iter().map(line).collect();
+        let value = value.join(" ");
+        Emitter::new(&mut self.out)
+            .frame(|em| em.message("set", "menu-bars", &[val("value", value.as_str())]))?;
+        self.use_menu_bars(&value)
+    }
+
+    /// What people have chosen for apps, such as `byo-notes=bar byo-paint=button`
+    pub fn use_menu_bars(&mut self, value: &str) -> io::Result<()> {
+        let all = value.split_whitespace().filter_map(|word| {
+            let (app, look) = word.split_once('=')?;
+            Some((app.to_owned(), look == "bar")).filter(|_| is_name(app))
+        });
+        self.bars.choices = all.collect();
+        for id in self.stack.clone() {
+            let window = &self.windows[&id];
+            if self.bars.choice(&window.app) != window.chosen_menu_bar {
+                self.build_again(&id, self.look)?;
+            }
+        }
+        Ok(())
+    }
+
     fn close_app_menu(&mut self) -> io::Result<()> {
         let Some((id, which)) = self.bars.open.take() else {
             return Ok(());
@@ -381,6 +448,7 @@ impl Daemon {
                 props.push(val("at", part(format!("{MENUS}{n}"))));
             }
             Which::Rest => props.push(val("at", part(rest.to_owned()))),
+            Which::Choice => props.push(val("at", part(MENUS.to_owned()))),
         }
         if shown > 0 {
             let more = (shown < window.titles.len()).then(|| MORE.to_owned());
@@ -402,6 +470,18 @@ impl Daemon {
                 ];
                 page.put("menu-item", &format!("{popup}-{n}"), &props);
             }
+            let has_change = which == Which::Choice || which == Which::Rest && shown == 0;
+            if !has_change || !window.can_change_menus() {
+                return;
+            }
+            let has_others = which == Which::Rest && !window.titles.is_empty();
+            if has_others {
+                let props = [val("type", "separator")];
+                page.put("menu-item", &format!("{popup}-line"), &props);
+            }
+            let mut props = vec![val("label", "Menu Bar"), val("type", "checkbox")];
+            props.extend(window.has_menus_row().then(|| Prop::flag("checked")));
+            page.put("menu-item", &format!("{popup}{CHANGE}"), &props);
         });
         self.bars.open = Some((id.to_owned(), which));
         let window = self.windows.get_mut(id).expect("it was there");
@@ -432,6 +512,10 @@ impl Daemon {
         if let Some(which) = Which::parse(name).filter(|_| is_primary) {
             self.open_app_menu(id, which, seat)?;
         }
+        let can_change = self.windows.get(id).is_some_and(Window::can_change_menus);
+        if !is_primary && can_change {
+            self.open_app_menu(id, Which::Choice, seat)?;
+        }
         Ok(Some(true))
     }
 
@@ -441,6 +525,13 @@ impl Daemon {
         let Some(name) = id.strip_prefix(POPUP) else {
             return Ok(false);
         };
+        if let Some(which) = name.strip_suffix(CHANGE).and_then(Which::parse) {
+            let open = self.bars.open.clone();
+            if let Some((window, _)) = open.filter(|(_, w)| kind == "activate" && *w == which) {
+                self.change_menus(&window)?;
+            }
+            return Ok(true);
+        }
         // One that has been replaced may still say something.
         let open = self.bars.open.clone();
         let Some((window, _)) = open.filter(|(_, w)| Which::parse(name) == Some(*w)) else {

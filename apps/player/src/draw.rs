@@ -86,7 +86,8 @@ pub fn window(page: &mut Page) {
 }
 
 /// What the video and its controls always have
-const MEDIA: [(&str, &str); 6] = [
+const MEDIA: [(&str, &str); 7] = [
+    ("window", "w"),
     ("controls", "true"),
     ("show-title", "true"),
     ("autoplay", "true"),

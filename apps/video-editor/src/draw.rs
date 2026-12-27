@@ -242,6 +242,8 @@ pub fn window(page: &mut Page) {
         val("app-id", APP),
         val("width", "1080"),
         val("height", "700"),
+        // What it can do is in its menus.
+        val("menus", "bar"),
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
         val("min-width", "380"),
@@ -536,7 +538,7 @@ fn bar(app: &App) -> Vec<Part> {
             ];
             page.put_with("toolbar-item", id, &props, |page| {
                 let path = val("path", file.to_string_lossy());
-                page.put("document-title", "document", &[path]);
+                page.put("document-title", "document", &[path, val("window", "w")]);
             });
         }),
         None => Part::new("toolbar-space", "space", |id, page| {

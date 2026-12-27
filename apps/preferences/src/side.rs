@@ -15,6 +15,7 @@ pub fn draw_field(page: &mut Page) {
     page.put_with("view", "find-box", &props, |page| {
         let props = [
             val("placeholder", "Search"),
+            val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input"),
             val("class", "w-full"),

@@ -305,6 +305,7 @@ fn top(app: &App) -> Vec<Part> {
         Part::new("text-field", app.field(), |id, page| {
             let props = [
                 val("placeholder", "Search"),
+                val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("variant", "bubble"),

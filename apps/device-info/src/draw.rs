@@ -260,6 +260,7 @@ fn top(app: &App) -> Vec<Part> {
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
             val("placeholder", "Search"),
+            val("purpose", "search"),
             val("value", &*app.text),
             val("spelling", "off"),
             val("events", "input,change"),

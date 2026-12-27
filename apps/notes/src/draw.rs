@@ -364,6 +364,7 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
                 val("placeholder", "Search"),
+                val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("variant", "bubble"),

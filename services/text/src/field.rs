@@ -83,7 +83,27 @@ pub struct Person {
     pub is_over: bool,
 }
 
+/// Where search fields have a magnifying glass
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SearchSign {
+    Left,
+    Right,
+}
+
+impl SearchSign {
+    pub fn parse(name: &str) -> Option<Self> {
+        match name {
+            "left" => Some(Self::Left),
+            "right" => Some(Self::Right),
+            _ => None,
+        }
+    }
+}
+
 pub struct Field {
+    /// The sign that it has if it is for that, and whether it is there
+    pub search: Option<SearchSign>,
+    has_sign: bool,
     prefix: String,
     pub editor: Editor,
     props: Vec<Prop>,
@@ -143,6 +163,8 @@ impl Field {
             prop(props, "paragraphs").unwrap_or_default(),
         );
         Self {
+            search: None,
+            has_sign: false,
             prefix: id_prefix(id),
             committed: editor.text().to_owned(),
             value: prop(props, "value").map(str::to_owned),
@@ -242,6 +264,36 @@ impl Field {
         }
         let seats: Vec<_> = self.seats.iter().chain(&self.returning).cloned().collect();
         (!seats.is_empty()).then(|| Prop::val("autofocus", seats.join(" ")))
+    }
+
+    /// One line to search for something
+    pub fn is_search(&self) -> bool {
+        prop(&self.props, "purpose") == Some("search") && !self.editor.is_multiline
+    }
+
+    /// The magnifying glass, if the theme has one
+    fn draw_search_sign<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
+        let id = format!("{}-sign", self.prefix);
+        let Some(sign) = self.search.filter(|_| self.is_search()) else {
+            return match std::mem::take(&mut self.has_sign) {
+                true => em.destroy("icon", &id),
+                false => Ok(()),
+            };
+        };
+        self.has_sign = true;
+        let side = match sign {
+            SearchSign::Left => "left-1.5",
+            SearchSign::Right => "right-1.5",
+        };
+        let props = [
+            Prop::val("name", "sf:magnifyingglass fd:system-search"),
+            Prop::val("size", "14"),
+            Prop::val(
+                "class",
+                format!("absolute {side} top-0 bottom-0 my-auto w-3.5 h-3.5 pointer-events-none"),
+            ),
+        ];
+        em.upsert("icon", &id, &props)
     }
 
     pub fn set_props(&mut self, props: &[Prop]) {
@@ -782,10 +834,23 @@ impl Field {
                 false => "",
             };
             return format!(
-                "flex items-center w-full h-tool px-3.5 skin-field-bubble {focus} {faint} {class}"
+                "relative flex items-center w-full h-tool {} skin-field-bubble {focus} {faint} {class}",
+                self.space("px-3.5")
             );
         }
-        format!("flex items-center w-full h-control px-field skin-field {focus} {faint} {class}")
+        let space = self.space("px-field");
+        format!(
+            "relative flex items-center w-full h-control {space} skin-field {focus} {faint} {class}"
+        )
+    }
+
+    /// How far the text is from the edges, with the sign next to it
+    fn space(&self, usual: &str) -> String {
+        match self.search.filter(|_| self.is_search()) {
+            Some(SearchSign::Left) => format!("{usual} pl-6.5"),
+            Some(SearchSign::Right) => format!("{usual} pl-2 pr-6.5"),
+            None => usual.to_owned(),
+        }
     }
 
     /// How high it is, unless its class says so
@@ -867,6 +932,8 @@ impl Field {
             format!("{}-root", self.prefix),
             format!("{}-line", self.prefix),
         );
+        // All of it is new.
+        self.has_sign = false;
         let class = self.root_class();
         let purpose = prop(&self.props, "purpose").map(str::to_owned);
         let enabled = !self.is_disabled();
@@ -903,6 +970,7 @@ impl Field {
                 } else {
                     em.upsert_with("view", &line, &class, |em| self.lines(em, true))?;
                 }
+                self.draw_search_sign(em)?;
                 self.status(em)
             },
         )
@@ -917,7 +985,10 @@ impl Field {
         self.returning.clear();
         let autofocus = self.autofocus().unwrap_or(Prop::remove("autofocus"));
         let class = Prop::val("class", self.root_class());
-        em.patch_with("view", &root, &[class, autofocus], |em| self.status(em))?;
+        em.patch_with("view", &root, &[class, autofocus], |em| {
+            self.draw_search_sign(em)?;
+            self.status(em)
+        })?;
         em.patch_with("view", &line, &[] as &[Prop], |em| self.lines(em, false))
     }
 }

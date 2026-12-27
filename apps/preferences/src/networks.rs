@@ -57,6 +57,7 @@ impl Hardware {
         if has_many {
             let props = [
                 val("placeholder", "Search networks"),
+                val("purpose", "search"),
                 val("aria-label", "Search networks"),
                 val("spelling", "off"),
                 val("events", "input"),

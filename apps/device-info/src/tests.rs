@@ -903,7 +903,7 @@ fn searching() {
             "+list-view rows-storage",
             ".select rows-storage selected=4",
             ".focus rows-storage seat=c:s",
-            "+text-field find placeholder=Search value=\"\"",
+            "+text-field find placeholder=Search purpose=search value=\"\"",
         ],
     );
     t.send("!input 4 find value=form");

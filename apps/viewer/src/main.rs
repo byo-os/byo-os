@@ -1904,8 +1904,7 @@ fn draw_menus(n: u64, page: &mut Page) {
 }
 
 /// How large it is shown is in one like those of the buttons.
-const BUBBLE: &str = "flex-row items-center h-8 px-3.5 shrink-0 rounded-full overflow-clip bg-raised/90 shadow-md bubble \
-                      mirror-160 film-60";
+const BUBBLE: &str = "flex-row items-center h-8 px-3.5 shrink-0 overflow-clip skin-toolbar-label";
 
 fn draw_bar(n: u64, window: &Window, page: &mut Page) {
     let button = |page: &mut Page, name: &str, icon: &str, label: &str, rest: &[Prop]| {
@@ -1965,6 +1964,7 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             let mut title = vec![
                 val("path", window.path().to_string_lossy()),
                 val("note", note),
+                val("window", format!("w{n}")),
             ];
             flag_if(&mut title, "edited", window.marks.is_changed());
             page.put("document-title", &format!("title{n}"), &title);

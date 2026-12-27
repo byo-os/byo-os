@@ -19,6 +19,10 @@ taskbar-height = 40
 # The clock is at the end of the taskbar, and there is nothing at the top.
 panel-look = "taskbar"
 menu-bar = "window"
+# Toolbars are on the glass, with one button for the menus. Apps that need a menu bar have one below a title, and no toolbar
+# on the glass.
+menu-bar-style = "auto"
+search-sign = "right"
 start-look = "round"
 # 30 px with the frame above it
 titlebar-height = 22
@@ -216,6 +220,7 @@ group-item = "rounded-control"
 group-line = "bg-line"
 toolbar = "bg-transparent"
 toolbar-shade = "bg-transparent"
+toolbar-label = "bg-transparent"
 
 # Fields and choices
 field = "rounded-[2px] border border-[#abadb3] bg-field inside-fg-normal"
@@ -367,8 +372,8 @@ menu-bar-item-active = "bg-linear-to-b from-[#e3ecf9] to-[#c4d8f1] border-[#9db8
 menu-bar-label = "text-fg"
 
 # Glass that is lighter than that of windows, so that text on it can always be read
-dock = "p-1.5 rounded-[7px] backdrop-blur-[4px] glass glass-tint-titlebar/50 glass-shadow-[12px] contrast-more:glass-tint-white"
-taskbar = "backdrop-blur-[4px] glass glass-60 glass-tint-[#2f5f8e]/65 contrast-more:glass-tint-[#1c3447] inside-fg-white"
+dock = "p-1.5 rounded-[7px] backdrop-blur-[2px] glass glass-tint-titlebar/50 glass-shadow-[12px] contrast-more:glass-tint-white"
+taskbar = "backdrop-blur-[2px] glass glass-60 glass-tint-[#2f5f8e]/65 contrast-more:glass-tint-[#1c3447] inside-fg-white"
 panel-taskbar = "inside-fg-white"
 taskbar-button = "rounded-[3px] border border-black/50 bg-[linear-gradient(to_bottom,#ffffff66_0%,#ffffff33_48%,#ffffff1a_50%,#ffffff40_100%)] edge-[#ffffff66] inside-fg-white"
 taskbar-button-hover = "bg-[linear-gradient(to_bottom,#ffffff8c_0%,#ffffff4d_48%,#ffffff33_50%,#bfe6ff99_100%)] edge-[#ffffff99]"
@@ -379,7 +384,7 @@ start-button = "rounded-full border border-black/50 bg-[linear-gradient(to_botto
 start-button-hover = "bg-[linear-gradient(to_bottom,#f4fbff,#b4dcf8_48%,#6ab4e8_50%,#d0f6ff)] edge-[#ffffffcc] shadow-[0px_0px_10px_0px_#9fdcff]"
 start-button-pressed = "bg-[linear-gradient(to_bottom,#a9cfe8,#5f9fce_48%,#2f76b3_50%,#6fbfe6)]"
 sheet-title = "hidden"
-launcher = "rounded-[7px] backdrop-blur-[4px] bg-raised/92 border border-black/50 edge-[#ffffff99] shadow-xl contrast-more:bg-raised"
+launcher = "rounded-[7px] backdrop-blur-[2px] bg-raised/92 border border-black/50 edge-[#ffffff99] shadow-xl contrast-more:bg-raised"
 launcher-item = "rounded-[3px] border border-transparent"
 launcher-item-selected = "bg-linear-to-b from-[#ebf4fe] to-[#cfe4fe] border-[#84acdd] edge-[#ffffff80] inside-fg-normal"
 
@@ -388,7 +393,7 @@ launcher-item-selected = "bg-linear-to-b from-[#ebf4fe] to-[#cfe4fe] border-[#84
 window = "bg-transparent"
 window-content = "bg-surface bg-below-bar"
 window-content-line = "edge-[#00000059]"
-window-frame = "rounded-window border-transparent backdrop-blur-[4px] glass glass-tint-titlebar-inactive/40 glass-shadow-[10px] contrast-more:glass-tint-white"
+window-frame = "rounded-window border-transparent backdrop-blur-[2px] glass glass-tint-titlebar-inactive/40 glass-shadow-[10px] contrast-more:glass-tint-white"
 window-frame-active = "glass-tint-titlebar/45 glass-shadow-[18px] contrast-more:glass-tint-white"
 # Windows that fill the screen hide what is behind them, so there is nothing to blur.
 window-frame-filled = "rounded-none glass-0 backdrop-blur-none bg-linear-to-b from-titlebar to-titlebar-inactive"
@@ -415,12 +420,12 @@ window-sign-line = "bg-[#535666]"
 window-sign-line-inactive = "bg-[#535666]"
 window-sign = "bg-white"
 window-sign-inactive = "bg-white"
-switcher = "rounded-[7px] backdrop-blur-[4px] glass glass-tint-titlebar/50 glass-shadow-[18px] contrast-more:glass-tint-white"
+switcher = "rounded-[7px] backdrop-blur-[2px] glass glass-tint-titlebar/50 glass-shadow-[18px] contrast-more:glass-tint-white"
 switcher-item = "rounded-[3px] border border-transparent"
 switcher-item-active = "border-black/40 bg-[linear-gradient(to_bottom,#ffffffcc_0%,#ffffff80_48%,#ffffff66_50%,#ffffffcc_100%)] edge-[#ffffffb3] inside-fg-normal"
 switcher-text = "text-xs text-fg"
 switcher-text-active = "text-fg"
-snap = "rounded-window bg-white/20 border border-white/70 backdrop-blur-[4px]"
+snap = "rounded-window bg-white/20 border border-white/70 backdrop-blur-[2px]"
 snap-picker = "rounded-[7px] bg-raised border border-line shadow-xl"
 snap-tile = "rounded-control bg-control border border-control-line"
 snap-tile-chosen = "bg-accent"

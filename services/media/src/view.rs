@@ -44,6 +44,8 @@ pub struct Settings {
     pub layout: Vec<Prop>,
     pub has_controls: bool,
     pub shows_title: bool,
+    /// The window that it is in, whose title bar has the title if there is one
+    pub window: String,
     /// What else there is on the controls, by name
     pub buttons: Vec<String>,
     events: String,
@@ -70,6 +72,7 @@ impl Settings {
             layout: layout.collect(),
             has_controls: is_on("controls"),
             shows_title: is_on("show-title"),
+            window: text("window"),
             buttons: text("buttons")
                 .split_whitespace()
                 .map(str::to_owned)

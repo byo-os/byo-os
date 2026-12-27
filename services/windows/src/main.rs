@@ -286,6 +286,7 @@ impl Daemon {
         self.move_views(now)?;
         self.update_full_bars()?;
         self.update_menus()?;
+        self.update_titles()?;
         self.tell()
     }
 
@@ -598,6 +599,7 @@ impl Daemon {
         let (old_size, was_asked) = (window.size, window.wanted.is_some());
         let (old_drawn, was_sheet) = (window.drawn(), window.is_sheet());
         let is_moved = window.set_props(id, props);
+        window.chosen_menu_bar = self.bars.choice(&window.app);
         window.use_bar();
         (window.limit, window.is_sheet_of) = (None, false);
         let parent = window.parent.clone().filter(|_| window.wants_sheet);
@@ -1411,6 +1413,7 @@ impl Daemon {
         match name {
             "buttons" => self.is_right = value == "right",
             "handle" => value.clone_into(&mut self.handle),
+            "menu-bars" => return self.use_menu_bars(value),
             _ => {
                 if let Some(corner) = name.strip_prefix("corner-") {
                     return self.set_corner(corner, value);
@@ -1456,12 +1459,13 @@ impl Daemon {
 
     /// A theme wants another frame. The content of a window stays where it is, if there is still space
     /// for all of it.
-    fn build_again(&mut self, id: &str, look: Look) -> io::Result<()> {
+    pub fn build_again(&mut self, id: &str, look: Look) -> io::Result<()> {
         let space = self.windows[id].space;
         let (whole, free) = (self.whole(space), self.free(space));
         let window = self.windows.get_mut(id).expect("it is there");
         let (old, bar) = (window.built(), window.usual_bar());
         window.look = look;
+        window.chosen_menu_bar = self.bars.choice(&window.app);
         let was = window.decorations;
         let was_wrapped = window.is_wrapped();
         window.use_sheet_look();
@@ -1472,7 +1476,13 @@ impl Daemon {
         window.below = 0.0;
         let by = bar - window.usual_bar();
         window.move_frame(by);
-        window.floating.0.y = window.floating.0.y.max(free.at.y);
+        let above = match window.look.has_frame() && !window.is_undecorated() {
+            true => window.look.frame().1,
+            false => 0.0,
+        };
+        // Those that are already higher than that stay there.
+        let least = (free.at.y + above).min((window.floating.0.y - by).max(free.at.y));
+        window.floating.0.y = window.floating.0.y.max(least);
         let is_known = self.size.w > 0.0 && window.is_placed;
         let mode = window.mode;
         let size = match mode {
@@ -1803,7 +1813,7 @@ impl Daemon {
         }
         if matches!(part.as_str(), "proxy" | "clip") {
             let window = &self.windows[&id];
-            let (prefix, path) = (window.prefix.clone(), window.path.clone());
+            let (prefix, path) = (window.prefix.clone(), window.shown_path().to_owned());
             return self.proxy_event(kind, (&prefix, &part), &path, props);
         }
         if let Some(handled) = self.tab_event(kind, &id, &part, props)? {
@@ -2135,6 +2145,7 @@ fn main() {
                 +setting corner-top-left domain=windows key=corner-top-left default=none
                 +setting corner-top-right domain=windows key=corner-top-right default=none
                 +setting corner-bottom-left domain=windows key=corner-bottom-left default=none
+                +setting menu-bars domain=windows key=menu-bars default=""
                 +setting corner-bottom-right domain=windows key=corner-bottom-right default=none
             )?;
             // Only there to know how large the screen is.

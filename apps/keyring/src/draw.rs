@@ -237,6 +237,7 @@ fn side(keyring: &Keyring) -> Vec<Part> {
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
             val("placeholder", "Search"),
+            val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input"),
             val("variant", "bubble"),

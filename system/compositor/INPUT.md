@@ -299,7 +299,7 @@ history in it.
 | `value`         | What is in it. If the app doesn't say anything new, what people type stays          |
 | `default-value` | What is in it at first                                                              |
 | `placeholder`   | What is shown while it is empty                                                     |
-| `purpose`       | Such as `password`                                                                  |
+| `purpose`       | Such as `password`, or `search` for a field to find something, which has a magnifying glass in some themes |
 | `multiline`     | It can have several lines                                                           |
 | `rows`          | How many of them can be seen, 4 if it doesn't say                                   |
 | `grow`          | It gets higher with what is in it. `rows` is the least, and `class="max-h-40"` the most |

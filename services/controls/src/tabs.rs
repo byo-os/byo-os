@@ -653,6 +653,7 @@ impl View {
     fn draw_field(&self, em: &mut Em) -> io::Result<()> {
         let props = [
             Prop::val("placeholder", "Search tabs"),
+            Prop::val("purpose", "search"),
             Prop::val("events", "input,change"),
             class("max-w-80"),
         ];

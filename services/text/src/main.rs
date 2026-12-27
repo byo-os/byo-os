@@ -16,7 +16,7 @@ mod verb;
 mod vim;
 mod writing;
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::io::{self, Read, Write};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -31,7 +31,7 @@ use byo::{ByteStr, byo_write};
 
 use crate::actions::Actions;
 use crate::edit::{Composition, Step, parse_spans};
-use crate::field::{Field, id_prefix};
+use crate::field::{Field, SearchSign, id_prefix};
 use crate::menu::Menu;
 use crate::speech::Speech;
 use crate::spelling::Spelling;
@@ -147,6 +147,8 @@ struct Daemon {
     /// The name of this process, for IDs that others are given.
     client: String,
     fields: HashMap<String, Field>,
+    /// What the `appearance` objects say about search fields. There is one, usually.
+    looks: BTreeMap<String, Option<SearchSign>>,
     /// Fields by the start of the IDs of their expansion.
     prefixes: HashMap<String, String>,
     /// Fields from before a crash that nobody has asked for yet.
@@ -234,12 +236,29 @@ impl Handler for Daemon {
 }
 
 impl Daemon {
+    /// Where search fields have their sign, as the first `appearance` says
+    fn search_sign(&self) -> Option<SearchSign> {
+        self.looks.values().next().copied().flatten()
+    }
+
+    fn use_look(&mut self) -> io::Result<()> {
+        let sign = self.search_sign();
+        for field in self.fields.values_mut().filter(|f| f.search != sign) {
+            field.search = sign;
+            if field.is_search() {
+                Emitter::new(&mut self.out).frame(|em| field.update(em))?;
+            }
+        }
+        Ok(())
+    }
+
     fn new(out: impl Write + 'static, client: String) -> Self {
         Self {
             // Stdout alone would write each line by itself. Every frame ends with a flush.
             out: Box::new(io::BufWriter::new(out)),
             client,
             fields: HashMap::new(),
+            looks: BTreeMap::new(),
             prefixes: HashMap::new(),
             saved: HashMap::new(),
             hits: HashMap::new(),
@@ -270,6 +289,15 @@ impl Daemon {
                     self.saved.insert(id.to_owned(), props);
                 }
                 Ok(())
+            }
+            Command::Upsert { kind, id, props } if kind == "appearance" => {
+                let sign = prop(&props, "search-sign").and_then(SearchSign::parse);
+                self.looks.insert(id.to_string(), sign);
+                self.use_look()
+            }
+            Command::Destroy { kind, id } if kind == "appearance" => {
+                self.looks.remove(&*id);
+                self.use_look()
             }
             Command::Upsert { kind, props, .. } if kind == "key-bindings" => {
                 self.set_keys(Keys::from_props(&props))
@@ -590,6 +618,7 @@ impl Daemon {
 
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) -> io::Result<()> {
         self.prefixes.insert(id_prefix(id), id.to_owned());
+        let sign = self.search_sign();
         let field =
             self.fields
                 .entry(id.to_owned())
@@ -598,6 +627,7 @@ impl Daemon {
                     None => Field::new(id, props),
                 });
         field.spelling = self.spelling.clone();
+        field.search = sign;
         field.set_props(props);
         field.set_keys(self.keys);
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))
@@ -1457,7 +1487,7 @@ fn main() {
                 #claim text-field
                 +setting spelling domain=text key=spelling default=auto
                 +setting learned domain=text key=learned default=""
-                #observe clipboard,key-bindings,writing-tools,dictionary,speech,dictation
+                #observe appearance,clipboard,key-bindings,writing-tools,dictionary,speech,dictation
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
             for name in verb::NAMES {

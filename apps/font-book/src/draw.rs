@@ -422,6 +422,7 @@ fn top(book: &Book) -> Vec<Part> {
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
             val("placeholder", "Search"),
+            val("purpose", "search"),
             val("variant", "bubble"),
             val("spelling", "off"),
             val("events", "input"),
@@ -1079,6 +1080,7 @@ fn characters(book: &Book) -> Vec<Part> {
         page.view(id, "w-full shrink-0 flex-col px-6", |page| {
             let props = [
                 val("placeholder", "Search by name, code or character"),
+                val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("class", "w-full"),

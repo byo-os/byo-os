@@ -30,6 +30,7 @@ other object:
 | `sheet`                     | With a `parent`: it is a [sheet](#sheets)                  |
 | `decorations=overlay`       | There is no title bar, unless a [theme](#themes) wants one. [Our buttons](#our-buttons-on-your-content) are on top of the content |
 | `bar-height`                | With that: how high the part with the buttons is. 36 without it. With `toolbar`, `toolbar-md` or `toolbar-sm`, it is as high as the theme wants (52, 48 and 44 without one), as is `h-safe-top-or-toolbar` and so on in classes |
+| `menus=bar` or `button`     | What fits better if the theme leaves it open, see [Menus in windows](#menus-in-windows). Most need nothing: `bar` is for apps whose menus have what one always needs |
 | `decorations=none`          | The app draws the frame itself                             |
 | `picture`                   | A flag: a program draws the content by itself, in a [buffer](../../system/compositor/BUFFERS.md), so it can't be laid out again [on the way](#how-windows-move) to another size. `byo-wayland` says that |
 | `controls`                  | With that: a place in it for our buttons, as `"x y width height"` |
@@ -173,7 +174,7 @@ them, everything is as described above:
 | `titlebars=always` | Windows with `decorations=overlay` also have a title bar, above their content. Nothing is on top of that then, so its safe area is 0, and its toolbar is an ordinary row, which doesn't move the window |
 | `window-buttons=left`, `right`, `split`, `menu` or `menu-only` | Where the buttons are. With `menu`, the only one on the left opens the menu of the window, and two presses close the window. `menu-only` has none on the right. Dialogs with a title bar have a cross there, as they have no menu. With `split`, the one that closes the window is on the left, and the others on the right. `split-minimize` only has one that minimizes on the left, and one that closes on the right, and `split-zoom` one that closes on the left, and one that maximizes on the right. A double click on the title bar does what has no button then: it maximizes with `split-minimize`, and minimizes with `split-zoom`. It counts instead of the setting `buttons`. What someone has chosen in the settings counts more than what the theme says |
 | `titlebar-shape=bar`, `tab` or `bubble` | Unless the signs are dots. A `tab` is only as wide as the title and the buttons, stands on the frame, and can be moved along the window by dragging it with Shift. What is next to it belongs to what is behind the window. With `bubble`, the title is in something that is higher than the title bar by `titlebar-raise` (up to 10) |
-| `menu-bar=window`, `menu-bar-style=button`, `menu-bar-height` | [Menus in windows](#menus-in-windows), in a row of 18 to 40 pixels |
+| `menu-bar=window`, `menu-bar-style=button` or `auto`, `menu-bar-height` | [Menus in windows](#menus-in-windows), in a row of 18 to 40 pixels |
 | `window-title=center` or `left` | With `left`, the icon of the app is before the title |
 | `window-signs=dots`, `squares`, `boxes`, `arrows`, `blocks`, `wedges` or `strip` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. `arrows` and `blocks` touch the ends of the title bar, with triangles down and up, or a small and a large block, usually with `window-buttons=menu`. `wedges` are `squares` with a triangle and a bar for the full size. A `strip` hangs from the upper edge of the frame, and its buttons share the lines between them. All of these always show what they do. With `boxes`, the frame moves the window, too, and only its corners resize it |
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
@@ -230,6 +231,11 @@ With `menu-bar=window` in the `appearance` object, a window has its [menus](../D
 that don't fit are behind a button at the end. With `menu-bar-style=button`, there is only one button for all of them, in the title bar
 or next to our buttons. The content gets less space at the top for that, never more to do: apps don't know about it.
 
+With `menu-bar-style=auto`, it depends on the window. If it has a toolbar of its own (`decorations=overlay`), that is at the top, without a title
+bar, with a button for the menus. Others have a title bar and a row. An app can say `menus=bar` or `menus=button` in its `app-window` for what
+fits better. People have the last word: “Menu Bar” is at the end of what the button opens, and in the menu of the row (with the second
+button). It is remembered for each app, in the setting `menu-bars`.
+
 `.show-menu notes-app:notes seat=compositor:seat` opens the first menu of a window, such as after a key. The panel sends it.
 
 ## Files in titles
@@ -242,7 +248,7 @@ Apps with `decorations=overlay` have the same in their toolbar, with a `document
 
 ```
 +toolbar-item title label="Title" min-width=90 flexible always {
-  +document-title doc path="/home/ana/a.png" note="3 of 12"
+  +document-title doc window=w path="/home/ana/a.png" note="3 of 12"
 }
 ```
 
@@ -253,6 +259,7 @@ Apps with `decorations=overlay` have the same in their toolbar, with a `document
 | `note` | Small, below the title |
 | `edited` | There are changes that aren't saved, which the note says then |
 | `on-dark` | It is on a picture, so it is white |
+| `window` | The window whose toolbar it is in. While that has a [title bar](#themes), it is hidden, and its icon, title and note are there instead |
 | `class` | |
 
 What it does nothing with, such as moving the window, is for whatever it is in. See `proxy.rs`.

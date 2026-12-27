@@ -68,6 +68,8 @@ pub fn window(page: &mut Page) {
     let window = [
         val("title", "Solitaire"),
         val("app-id", APP),
+        // What it can do is in its menus.
+        val("menus", "bar"),
         val("decorations", "overlay"),
         val("bar-height", "toolbar-sm"),
         number("width", SIZE.0),

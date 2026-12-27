@@ -205,6 +205,7 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
         page.put_with("toolbar-item", id, &props, |page| {
             let mut props = vec![
                 val("placeholder", "Search"),
+                val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("variant", "bubble"),

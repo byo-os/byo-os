@@ -202,6 +202,7 @@ group-item = "rounded-control"
 group-line = "bg-line"
 toolbar = "bg-surface"
 toolbar-shade = "bg-transparent"
+toolbar-label = "bg-transparent"
 
 # Fields and choices
 field = "rounded-none border border-[#7f9db9] bg-field inside-fg-normal"

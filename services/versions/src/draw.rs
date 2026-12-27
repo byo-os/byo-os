@@ -154,7 +154,8 @@ fn bar(window: &Window, can_go_back: bool) -> Vec<Part> {
             flag("always"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
-            let props: Vec<Prop> = [Some(path), note].into_iter().flatten().collect();
+            let window = Some(val("window", "w"));
+            let props: Vec<Prop> = [Some(path), note, window].into_iter().flatten().collect();
             page.put("document-title", "document", &props);
         });
     }));

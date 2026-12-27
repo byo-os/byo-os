@@ -91,7 +91,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 316] = [
+static KEYS: [Known; 318] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -152,7 +152,7 @@ static KEYS: [Known; 316] = [
         "How far titles stick out of title bars with “bubble”, up to 10 pixels. If empty, the theme decides."),
     key("appearance", "menu-bar", "''", &["", "global", "window", "vertical"],
         "The position of app menus: at the top of the screen, in each window, or in a floating panel. If empty, the theme decides."),
-    key("appearance", "menu-bar-style", "''", &["", "titles", "button"],
+    key("appearance", "menu-bar-style", "''", &["", "titles", "button", "auto"],
         "With “button”, app menus are behind a button. If empty, the theme decides."),
     key("appearance", "menu-bar-height", "''", &[],
         "The height of menu bars in windows, from 18 to 40 pixels. If empty, the theme decides."),
@@ -166,6 +166,8 @@ static KEYS: [Known; 316] = [
         "The position of the dock if it’s automatic. If empty, the theme decides."),
     key("appearance", "window-title", "''", &["", "center", "left"],
         "The position of the window title. If empty, the theme decides."),
+    key("appearance", "search-sign", "''", &["", "none", "left", "right"],
+        "Where search fields have a magnifying glass. If empty, the theme decides."),
     key("appearance", "window-signs", "''", &["", "dots", "squares", "boxes", "arrows", "blocks", "strip", "wedges"],
         "The style of the window buttons. If empty, the theme decides."),
     key("appearance", "window-frame-corners", "''", &["", "plain", "notches", "arms"],
@@ -698,6 +700,8 @@ static KEYS: [Known; 316] = [
         "The side that window buttons are on, unless “window-buttons” in “appearance” or the theme overrides it."),
     key("windows", "handle", "'auto'", &["auto", "always", "never"],
         "When windows in full screen have a gesture bar at the bottom: swipe up to show all windows, or sideways to switch spaces. With “auto”, it appears once you use a touchscreen."),
+    key("windows", "menu-bars", "''", &[],
+        "Apps whose menus are next to each other or behind a button, if the theme leaves that open, such as byo-notes=bar byo-paint=button."),
     key("windows", "corner-top-left", "'none'", &["none", "windows", "app-windows", "desktop"],
         "The hot corner at the top left: show all windows, the windows of the app, or the desktop."),
     key("windows", "corner-top-right", "'none'", &["none", "windows", "app-windows", "desktop"],

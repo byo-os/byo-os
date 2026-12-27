@@ -155,7 +155,7 @@ impl Window {
             false => "skin-titlebar-title",
         };
         // The title of a file has a menu. Everything else is for the title bar.
-        let events = if self.path.is_empty() {
+        let events = if self.shown_path().is_empty() {
             " pointer-events-none"
         } else {
             ""
@@ -188,7 +188,7 @@ impl Window {
 
     /// The icon of the app. The one of a file is there instead of it, if there is a file.
     fn app_icon(&self) -> Option<Vec<Prop>> {
-        if !self.look.has_icons() || !self.path.is_empty() || self.is_dialog {
+        if !self.look.has_icons() || !self.shown_path().is_empty() || self.is_dialog {
             return None;
         }
         let shown = if self.app_icon.is_some() {
@@ -279,14 +279,14 @@ impl Window {
     /// The title, and what is before it
     fn expand_title<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
-        let (title, class) = (self.shown_title(), self.title_class());
+        let (title, class) = (self.bar_title(), self.title_class());
         let title_id = part("title");
         // It isn't below the buttons if there is little space.
         let clip = part("clip");
         if let Some(icon) = self.app_icon() {
             em.upsert("view", &part("appicon"), &icon)?;
         }
-        if !self.path.is_empty() {
+        if !self.shown_path().is_empty() {
             let props = [
                 Prop::val("class", "shrink-0 mr-1.5"),
                 Prop::val("events", "pointerdown,pointermove,pointerup"),
@@ -294,7 +294,7 @@ impl Window {
             ];
             em.upsert_with("view", &part("proxy"), &props, |em| {
                 let icon = [
-                    Prop::val("path", self.path.clone()),
+                    Prop::val("path", self.shown_path()),
                     Prop::val("size", (self.title_bar() - 2.0).min(18.0).to_string()),
                     Prop::val("class", "pointer-events-none"),
                 ];
@@ -302,14 +302,14 @@ impl Window {
             })?;
         }
         let mut around = vec![Prop::val("class", self.title_box_class())];
-        if !self.path.is_empty() {
+        if !self.shown_path().is_empty() {
             around.push(Prop::val("events", "pointerdown"));
         }
         em.upsert_with(
             "view",
             &clip,
             &around,
-            |em| byo_write!(em, +text {title_id} content={title} class={class}),
+            |em| byo_write!(em, +text {title_id} content={title.as_str()} class={class}),
         )
     }
 

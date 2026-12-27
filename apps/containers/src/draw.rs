@@ -409,6 +409,7 @@ fn bar(app: &App) -> Vec<Part> {
                 let props = [
                     val("value", &*app.query),
                     val("placeholder", "Search"),
+                    val("purpose", "search"),
                     val("spelling", "off"),
                     val("events", "input"),
                     val("variant", "bubble"),
@@ -895,6 +896,7 @@ fn one(app: &App, container: &Container) -> Vec<Part> {
                 let props = [
                     val("value", &*app.log_query),
                     val("placeholder", "Search"),
+                    val("purpose", "search"),
                     val("spelling", "off"),
                     val("events", "input"),
                     val("class", "w-52"),

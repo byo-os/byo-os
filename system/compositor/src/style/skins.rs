@@ -362,6 +362,11 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("separator", "bg-line"),
     ("toolbar", ""),
+    // What is only read there, such as how large something is shown
+    (
+        "toolbar-label",
+        "rounded-full bg-raised/90 shadow-md bubble mirror-160 film-60",
+    ),
     // Behind a toolbar with content below it, and half as high again: it only fades where the toolbar ends.
     (
         "toolbar-shade",

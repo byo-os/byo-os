@@ -241,6 +241,7 @@ fn side(app: &App) -> Vec<Part> {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
             let props = [
                 val("placeholder", "Search"),
+                val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("variant", "bubble"),
