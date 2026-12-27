@@ -380,14 +380,14 @@ pub fn window(title: &str, page: &mut Page) {
     let window = [
         val("title", title),
         val("parent", "w"),
-        val("width", "520"),
-        val("height", "480"),
+        val("width", "528"),
+        val("height", "488"),
         flag("sheet"),
         flag("modal"),
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let class =
-            "w-full h-full flex-col p-4 skin-window-content rounded-concentric overflow-clip";
+            "w-full h-full flex-col p-dialog skin-window-content rounded-concentric overflow-clip";
         let body = [
             val("class", class),
             val("events", "keydown"),

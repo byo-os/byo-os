@@ -22,7 +22,7 @@ const TYPE: &str = "application/x-byo-toolbar-item";
 /// How far the pointer moves until something is dragged
 const FAR: f64 = 4.0;
 
-const SIZE: (f64, f64) = (560.0, 300.0);
+const SIZE: (f64, f64) = (568.0, 308.0);
 
 const EVENTS: &str = "pointerdown,pointermove,pointerup,lostpointercapture,keydown";
 
@@ -320,7 +320,7 @@ impl Bars {
             let mut gone = dialog.drawn.iter().filter(|d| !drawn.contains(d));
             gone.try_for_each(|id| em.destroy("view", id))?;
             em.patch_with("app-window", WINDOW, &[], |em| {
-                let body = "w-full h-full flex-col gap-3 p-4 skin-window-content rounded-concentric \
+                let body = "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric \
                             overflow-clip";
                 let body = [
                     class(body),

@@ -369,13 +369,13 @@ impl View {
         let id = |part: &str| format!("{}-say{part}", self.prefix);
         let root = place::root_of(&question.place).unwrap_or(question.place.clone());
         let title = format!("Unlock “{}”", shorten(&place::name_of(&root), 40));
-        let height = 126 + 40 * fields.len();
+        let height = 134 + 40 * fields.len();
         let mut window = vec![
             val("title", &*title),
             flag("sheet"),
             flag("modal"),
             flag("unlisted"),
-            val("width", "400"),
+            val("width", "408"),
             val("height", height.to_string()),
         ];
         let parent = self.settings.window.as_deref();
@@ -383,7 +383,7 @@ impl View {
         let body = [
             val(
                 "class",
-                "w-full h-full flex-row gap-4 p-4 skin-window-content rounded-concentric overflow-clip",
+                "w-full h-full flex-row gap-4 p-dialog skin-window-content rounded-concentric overflow-clip",
             ),
             val("events", "keydown"),
         ];
