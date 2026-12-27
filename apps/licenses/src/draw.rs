@@ -133,12 +133,19 @@ pub fn window(page: &mut Page) {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
-                    page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
-                        page.view("middle", "hidden", |page| {
-                            page.view("middle-top", "w-full shrink-0 flex-col", |_| ());
-                            page.view("middle-rest", "w-full flex-1 min-h-0 flex-col", |_| ());
+                    let pages = [
+                        val("sidebar-width", "320"),
+                        val("resizable", "false"),
+                        val("class", "w-full flex-1 min-h-0"),
+                    ];
+                    page.put_with("navigation-view", "pages", &pages, |page| {
+                        page.slot("sidebar", |page| {
+                            page.view("middle", "w-full h-full flex-col", |page| {
+                                page.view("middle-top", "w-full shrink-0 flex-col", |_| ());
+                                page.view("middle-rest", "w-full flex-1 min-h-0 flex-col", |_| ());
+                            });
                         });
-                        page.view("details", "hidden", |_| ());
+                        page.view("details", "w-full h-full flex-col", |_| ());
                     });
                 });
             });
@@ -152,32 +159,29 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_right = app.is_seen(Pane::List) || app.is_seen(Pane::Details);
     let panes = Panes::of(has_side, has_right);
     split::show(page, panes);
-    let class = match (app.is_seen(Pane::List), app.is_wide()) {
-        (false, _) => "hidden",
-        (_, true) => "w-[320px] shrink-0 h-full flex-col border-r border-line-faint",
-        _ => "flex-1 min-w-0 h-full flex-col",
-    };
-    page.patch("view", "middle", &[val("class", class)]);
-    let class = match app.is_seen(Pane::Details) {
-        true => "flex-1 min-w-0 h-full flex-col",
-        false => "hidden",
-    };
-    page.patch("view", "details", &[val("class", class)]);
+    // It starts with the list, even if that can't be seen yet.
+    let has_details = app.is_seen(Pane::Details);
+    let pages = Panes::of(app.is_seen(Pane::List) || !has_details, has_details);
+    split::show_in(page, "pages", pages);
 
-    let parts = split::with_toggle(bar(app), panes);
-    app.parts.bar.update_in("toolbar", "bar-top", parts, page);
+    // While something slides away, it stays as it was.
+    if panes != Panes::Sidebar {
+        let parts = split::with_toggle(bar(app), panes);
+        app.parts.bar.update_in("toolbar", "bar-top", parts, page);
+    }
     let parts = top(app);
     app.parts.top.update("side-top", parts, page);
     rows(app, page);
     let parts = chips(app);
     app.parts.chips.update("middle-top", parts, page);
     middle(app, page);
-    let parts = match (app.is_seen(Pane::Details), app.package()) {
-        (false, _) => Vec::new(),
-        (_, Some(package)) => details(app, package),
-        _ => vec![overview(app)],
-    };
-    app.parts.details.update("details", parts, page);
+    if has_details {
+        let parts = match app.package() {
+            Some(package) => details(app, package),
+            None => vec![overview(app)],
+        };
+        app.parts.details.update("details", parts, page);
+    }
     let parts = menus(app);
     app.parts.titles.update_in("menu", "bar", parts, page);
 }
@@ -365,7 +369,9 @@ fn icon_of_kind(kind: Kind) -> &'static str {
     match kind {
         Kind::Permissive => "fd:license-permissive sf:hand.thumbsup.fill",
         Kind::Weak => "fd:license-weak-copyleft sf:arrow.triangle.branch",
-        Kind::Copyleft => "fd:license-copyleft sf:arrow.triangle.2.circlepath",
+        Kind::Copyleft => {
+            "fd:license-strong-copyleft fd:license-copyleft sf:arrow.triangle.2.circlepath"
+        }
         Kind::PublicDomain => "fd:license-public-domain sf:globe",
         Kind::Other => "fd:license-other sf:questionmark.circle.fill",
     }
@@ -866,7 +872,7 @@ fn overview(app: &App) -> Part {
 
 fn line_class(is_chosen: bool) -> String {
     let back = if is_chosen {
-        "bg-selected"
+        "skin-side-item-selected"
     } else {
         "hover:bg-hover"
     };

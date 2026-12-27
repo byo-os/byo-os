@@ -37,7 +37,7 @@ impl Kind {
             Self::PublicDomain => "Public domain",
             Self::Permissive => "Permissive",
             Self::Weak => "Weak copyleft",
-            Self::Copyleft => "Copyleft",
+            Self::Copyleft => "Strong copyleft",
             Self::Other => "Other",
         }
     }
