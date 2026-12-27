@@ -23,5 +23,13 @@ fi
 
 PATH=$bin:$PATH
 XDG_DATA_DIRS=$PWD/target/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
-export PATH XDG_DATA_DIRS
+BYO_ASSETS=${BYO_ASSETS:-$PWD/assets}
+export PATH XDG_DATA_DIRS BYO_ASSETS
+# With `cargo run`, each program could be built once more when it starts, as cargo builds some in
+# another way if they are alone.
+if [ -z "${BYO_CONFIG:-}" ]; then
+  BYO_CONFIG=$bin/system.toml
+  sed 's/"cargo run -p \(byo-[a-z-]*\)"/"\1"/' system/orchestrator/config/system.toml >"$BYO_CONFIG"
+  export BYO_CONFIG
+fi
 exec "$bin/byo-orchestrator" "$@"

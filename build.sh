@@ -35,6 +35,12 @@ mkdir -p "$entries"
 find "$entries" -name '*.desktop' -type f -exec rm -f {} +
 cp apps/*/*.desktop apps/launcher/entries/*.desktop "$entries/"
 
+# What programs look for in the folders of the system, as system/boot/install.sh does
+data=target/share/byo-os
+mkdir -p "$data/menus" "$data/share"
+cp services/menus/menus/*.toml "$data/menus/"
+cp services/share/targets/*.toml "$data/share/"
+
 echo "==> Licenses"
 "target/$profile/byo-licenses-collect" || echo "The app Licenses shows an older list." >&2
 
