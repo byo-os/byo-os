@@ -70,9 +70,14 @@ impl<'a> Class<'a> {
         } else {
             (None, rest)
         };
-        let spacing = |text| match super::tailwind::spacing_scale(text) {
-            Some(Val::Px(value)) => Some(value),
-            _ => None,
+        let is_height = matches!(name, "h" | "min-h" | "max-h");
+        let spacing = |text| {
+            let size = is_height.then(|| super::theme::current().size(text));
+            let value = match super::tailwind::spacing_scale(text) {
+                Some(Val::Px(value)) => Some(value),
+                _ => None,
+            };
+            size.flatten().or(value)
         };
         let (mut offset, mut least) = (0.0, 0.0);
         if let Some(value) = rest.strip_prefix("-offset-") {
@@ -319,6 +324,9 @@ mod tests {
         assert_eq!(padding("p-safe").bottom, Val::Px(20.0));
         assert_eq!(with("h-safe-top-or-11").height.unwrap().0, Val::Px(44.0));
         assert_eq!(with("h-safe-top").height.unwrap().0, Val::Px(36.0));
+        // These are also names of paddings.
+        let toolbar = with("h-safe-top-or-toolbar");
+        assert_eq!(toolbar.height.unwrap().0, Val::Px(52.0));
         assert_eq!(
             with("bottom-safe-offset-2").bottom.unwrap().0,
             Val::Px(28.0)

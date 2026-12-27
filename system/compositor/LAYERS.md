@@ -33,11 +33,13 @@ has one is drawn like a nested layer.
 | `refraction` | `refraction-[30]` | how far the edge bends what is behind, in px |
 | `bevel` | `bevel-[24]` | how wide that edge is, in px (16) |
 | `emerge` | `emerge-0` | how much of it has come out of a slot at its top, bent like paper: 0 to 1 |
+| `emerge-flat` | | with `true`, it isn't bent on the way, and keeps its width |
 | `clip-corners` | | with `true`, what is in it is cut off where its round corners are. `overflow-clip` alone only cuts off a rectangle |
 | `drop-shadow` | | a shadow of what is drawn, whatever its shape: `0 10px 20px rgba(0,0,0,0.5)` |
 | `outline` | | with a `drop-shadow`, lines that follow the same shape |
 
-All but the last three can have transitions. "Behind" is what the same drawing has so far. In a view
+All but `emerge-flat` and the last three can have transitions, such as `backdrop-blur 300ms ease-out`, with which what is
+behind gets out of focus. That looks better than something blurred that fades in with `opacity`. "Behind" is what the same drawing has so far. In a view
 with `opacity`, that is only what is in the view, as in CSS. In the window, it
 includes planes.
 

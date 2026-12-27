@@ -36,7 +36,7 @@ are. Views use it with classes:
 A toolbar that is also right where nothing is covered, and what is below it:
 
 ```
-+view bar class="w-full h-safe-top-or-11 px-safe-top-or-2"
++view bar class="w-full h-safe-top-or-toolbar-sm px-safe-top-or-2"
 +scroll-view rest class="flex-1" { +view all class="p-4 pb-safe-offset-4" }
 ```
 

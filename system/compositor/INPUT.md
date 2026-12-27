@@ -10,7 +10,10 @@ The focus has nothing to do with which window is on top, or with where the point
 It only changes when
 
 - someone presses an object with the `focusable` prop, or something in one. Pressing
-  anything else changes nothing, so a toolbar doesn't take the focus from the text.
+  anything else changes nothing, so a toolbar doesn't take the focus from the text. With
+  `focusable=tab`, that changes nothing, either: whoever has made the object asks for the focus
+  once it is clear what the press was for. A field in a toolbar does that, as one can also drag
+  the window there.
 - Tab or Shift+Tab isn't handled by anyone. They go through the `focusable` objects of
   the window, in the order of the tree, and scroll to them. Buttons and other controls are
   only among them with “keyboard navigation”, see below.
@@ -124,10 +127,15 @@ in an app that then moves the focus, goes to the right object. For that, send th
 ## Scrolling
 
 Views with `overflow-y-scroll` or `overflow-x-scroll` scroll by themselves. `events=scroll` is only for
-who wants to know about it.
+who wants to know about it. If all that is in one of them can be seen, what is around it scrolls instead, if that has
+more to show.
 `delta-x` and `delta-y` of `!scroll` are how far the content should move to the right and
 down, in logical pixels. So `delta-y` is negative when scrolling down. One step of a wheel
 is 20.
+
+Touchpads that say when fingers are there have a `phase`, too: `move` while they are, `momentum` if they are gone and the
+system goes on, and `end`, without a delta, after each of these. Only a Mac has `momentum`, and only for objects that the
+compositor doesn't scroll itself. Whoever goes from one thing to the next, instead of moving something, should ignore it.
 
 ## Pinching
 
@@ -294,7 +302,7 @@ history in it.
 | `tabs`          | With several lines, Tab is text, and doesn't go to the next field                   |
 | `spelling`      | With `off`, words that are wrong aren't underlined, such as for names. Passwords and those with another `purpose` never are |
 | `menu`          | With `none`, the app shows a menu for the right button itself                       |
-| `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor. `bubble` is for toolbars, next to buttons that are bubbles |
+| `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor. `bubble` is for toolbars, next to buttons that are bubbles. One can drag the window there until it has the focus, which it gets with a click |
 | `class`         | More classes for the field, such as its size                                        |
 | `rich`          | It has styles, see [below](#rich-text)                                              |
 | `wrap`          | With `off` and `variant=plain`, long lines go on to the right                       |
@@ -359,7 +367,8 @@ text only.
 Words that aren't in a dictionary are underlined once someone has been in the field, except for the one that is
 being typed. The menu of the right button has corrections, and can learn the word. The text daemon
 reads dictionaries for Hunspell, which most distributions have as `hunspell-en-us` and so on, from
-`/usr/share/hunspell` and `~/.local/share/hunspell`.
+`/usr/share/hunspell` and `~/.local/share/hunspell`. The page “Keyboard” of the settings can also download those of LibreOffice, into
+`~/.local/share/byo/dictionaries`. New ones count once someone gets into a field.
 
 `byo-settings write text spelling "en_US de_DE"` says in which languages, `auto` that it is those of the system, and
 `off` not to do it at all. What it has learned is in the list `learned` of the same domain.
@@ -381,7 +390,8 @@ the settings:
 
 An app can draw its own text instead. The compositor helps with what depends on the
 layout: `?text-hit` says which character is at a point (`client-x`, `client-y`),
-`?measure` where an object is, and `.reveal` scrolls until one can be seen.
+`?measure` where an object is, with the flag `hidden` if nothing of it can be seen, and
+`.reveal` scrolls until one can be seen.
 
 ## Focus over focus
 

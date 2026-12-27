@@ -1,7 +1,7 @@
 # In the manner of the desktops with a menu bar of the same time: light gray, with fine lines, small round corners
 # and a hint of lavender. See THEMES.md for what is in a theme.
 
-name = "Platinum"
+name = "Cupertino Classic"
 
 [appearance]
 titlebars = "always"
@@ -15,6 +15,7 @@ window-frame-width = 6
 window-button-width = 13
 window-button-height = 13
 scroll-bars = "always"
+overscroll = "off"
 scroll-arrows = "together"
 menu-look = "plain"
 group-look = "etched"
@@ -50,6 +51,7 @@ fg-faint = "#6b6b6b"
 accent = "#6666cc"
 accent-hover = "#6666cc"
 accent-pressed = "#333399"
+accent-light = "#9999ff"
 on-accent = "#ffffff"
 # Text on these stays black.
 selected = "#ccccff"
@@ -88,9 +90,46 @@ field-padding = 5
 item-padding = 8
 menu-padding = 1
 group-padding = 5
+control-sm-padding = 8
+control-lg-padding = 14
+control-xl-padding = 18
+toolbar-padding = 6
+tool-padding = 5
+sidebar-padding = 2
+side-item-padding = 6
+list-padding = 1
+tab-padding = 10
+card-padding = 10
+page-padding = 14
+dialog-padding = 14
+status-padding = 6
+stack-padding = 5
+document-tab-padding = 6
+switcher-padding = 8
+switcher-item-padding = 4
+shortcut-padding = 16
+tool-back-padding = 1
+toolbar-size = 34
+toolbar-md-size = 32
+toolbar-sm-size = 30
+tool-size = 22
+tool-wide-size = 26
+document-bar-size = 28
+document-tab-size = 22
+list-header-size = 18
 font = "Vend Sans"
 bold-font = "Signika"
 font-size = 12
+
+[accents]
+iris = { name = "Iris" }
+lake = { name = "Lake", accent = "#3d7fb8", accent-light = "#78b4e6", accent-pressed = "#1f4f80", selected = "#c4e0f6", hover = "#cad8e4" }
+fern = { name = "Fern", accent = "#4c8c4c", accent-light = "#84c484", accent-pressed = "#2a5c2a", selected = "#c8e8c8", hover = "#ccdccc" }
+straw = { name = "Straw", accent = "#94792a", accent-light = "#d6bc60", accent-pressed = "#66500f", selected = "#f2e4b0", hover = "#e0dac4" }
+peach = { name = "Peach", accent = "#c0683a", accent-light = "#f0a070", accent-pressed = "#86401a", selected = "#fbd8c0", hover = "#e6d6cc" }
+cherry = { name = "Cherry", accent = "#c04a5a", accent-light = "#f08894", accent-pressed = "#86202e", selected = "#fbccd2", hover = "#e6d0d3" }
+heather = { name = "Heather", accent = "#a8589c", accent-light = "#dc94d0", accent-pressed = "#702a66", selected = "#f4d0ee", hover = "#e2d2df" }
+pebble = { name = "Pebble", accent = "#70788a", accent-light = "#a4acbe", accent-pressed = "#444b5a", selected = "#d4d9e4", hover = "#d0d3d9" }
 
 [skins]
 # Buttons
@@ -98,7 +137,7 @@ button = "rounded-control border border-black bg-control edge-[#dddddd_#777777,#
 button-hover = "bg-control"
 button-pressed = "bg-[#777777] edge-[#555555_#aaaaaa] inside-fg-white"
 button-disabled = "bg-control border-[#888888] edge-none"
-button-focus = "ring-2 ring-[#6666cc]"
+button-focus = "ring-2 ring-accent"
 # The one that Enter presses has a ring.
 button-primary = "shadow-[0px_0px_0px_1px_#aaaaaa,-1px_-1px_0px_1px_#dddddd,1px_1px_0px_1px_#777777,0px_0px_0px_3px_black]"
 button-primary-hover = "bg-control"
@@ -121,7 +160,7 @@ button-danger-label = "text-fg"
 button-danger-label-disabled = "text-[#777777]"
 button-ghost-label = "text-fg"
 button-ghost-label-disabled = "text-[#777777]"
-focus-ring = "ring-2 ring-[#6666cc]"
+focus-ring = "ring-2 ring-accent"
 
 # In toolbars
 bubble = "rounded-control bg-control border border-black edge-[#dddddd_#777777,#ffffff_#aaaaaa] inside-fg-normal"
@@ -149,14 +188,15 @@ group-solid-disabled = "bg-control border-[#888888] edge-none"
 group-item = "rounded-control"
 group-line = "bg-line"
 toolbar = "bg-surface"
+toolbar-shade = "bg-transparent"
 
 # Fields and choices
 field = "bg-field edge-[#888888_#ffffff,black] rounded-none inside-fg-normal"
-field-focus = "edge-[#6666cc,black] ring-1 ring-[#6666cc]"
+field-focus = "edge-[accent,black] ring-1 ring-accent"
 field-disabled = "bg-surface edge-[#dddddd,#888888]"
 field-inline = "bg-field border border-black inside-fg-normal"
 field-bubble = "bg-field edge-[#888888_#ffffff,black] inside-fg-normal"
-field-bubble-focus = "edge-[#6666cc,black] ring-1 ring-[#6666cc]"
+field-bubble-focus = "edge-[accent,black] ring-1 ring-accent"
 well = "rounded-control border border-black bg-control edge-[#dddddd_#777777,#ffffff_#aaaaaa] inside-fg-normal"
 well-active = "bg-control-pressed ring-2 ring-accent"
 well-disabled = "opacity-60"
@@ -193,7 +233,7 @@ select-button = "w-[20px] h-auto self-stretch -mr-[4px] gap-[2px] bg-[linear-gra
 select-sign = "w-[7px] h-[4px] bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
 select-sign-up = "w-[7px] h-[4px] bg-[conic-gradient(from_131.4deg_at_50%_0%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
 select-sign-disabled = "opacity-50"
-select-focus = "ring-2 ring-[#6666cc]"
+select-focus = "ring-2 ring-accent"
 stepper = "bg-transparent inside-fg-normal"
 stepper-disabled = "bg-transparent"
 stepper-button = "edge-[#ffffff_#aaaaaa]"
@@ -202,16 +242,17 @@ stepper-sign = "bg-fg"
 stepper-sign-disabled = "bg-[#888888]"
 stepper-value = "mr-[3px] bg-field edge-[#888888_#ffffff,black]"
 stepper-side = "w-[13px] rounded-control border border-black bg-control"
-slider-track = "rounded-full bg-[#aaaaaa] edge-[#aaaaaa_#ffffff,#222222]"
+# The knob is higher than its track, so there has to be space for it.
+slider-track = "mt-[5px] mb-[4px] rounded-full bg-[#aaaaaa] edge-[#aaaaaa_#ffffff,#222222]"
 slider-fill = "bg-transparent"
 slider-fill-hover = "bg-transparent"
 slider-knob = "w-[15px] h-[16px] -ml-[7px] -mt-[5px] bg-[conic-gradient(from_315deg_at_50%_100%,black_0%_25%,transparent_25%_100%)]"
-slider-face = "bg-[conic-gradient(from_315deg_at_50%_97%,#9999ff_0%_25%,transparent_25%_100%)]"
-slider-grip = "w-[5px] h-[6px] mt-[3px] bg-[repeating-linear-gradient(to_right,#333399_0px_1px,#ccccff_1px_2px)]"
-slider-ticks = "h-[4px] mt-[3px]"
+slider-face = "bg-[conic-gradient(from_315deg_at_50%_97%,accent-light_0%_25%,transparent_25%_100%)]"
+slider-grip = "w-[5px] h-[6px] mt-[3px] bg-[repeating-linear-gradient(to_right,accent-pressed_0px_1px,selected_1px_2px)]"
+slider-ticks = "h-[4px] -mt-[1px]"
 slider-tick = "w-px h-full bg-[#555555]"
 progress-track = "h-[14px] p-[2px] bg-[#bbbbbb] edge-[#aaaaaa_#ffffff,black,#888888_#aaaaaa]"
-progress-fill = "border-r border-black bg-linear-to-b from-[#333399] via-[#eeeeee] to-[#333399]"
+progress-fill = "border-r border-black bg-linear-to-b from-accent-pressed via-[#eeeeee] to-accent-pressed"
 progress-fill-error = "bg-none bg-danger"
 progress-fill-paused = "bg-none bg-[#888888]"
 
@@ -261,8 +302,8 @@ form-note = "text-fg-muted"
 switch-button = "rounded-control border border-black bg-control edge-[#dddddd_#777777,#ffffff_#aaaaaa]"
 switch-button-on = "bg-[#bbbbbb] edge-[#777777_#cccccc,#999999_#bbbbbb]"
 switch-button-pressed = "bg-[#777777] edge-[#555555_#aaaaaa]"
-switch-led = "border border-black bg-[#446644] edge-[#335533_#668866]"
-switch-led-on = "bg-[#33dd33] edge-[#bbffbb_#229922]"
+switch-led = "border border-black bg-[#777777] edge-[#666666_#999999]"
+switch-led-on = "bg-accent-light edge-[selected_accent]"
 
 # Lists, and what is around others
 list = "bg-field border-2 border-black edge-[#888888_#ffffff]"
@@ -289,8 +330,8 @@ sheet = "bg-surface border border-black"
 menu = "p-menu bg-surface border border-black edge-[#ffffff_#999999] shadow-[1px_1px_0px_#222222]"
 menu-plain = "bg-surface"
 menu-item = "bg-transparent"
-menu-item-active = "bg-[#333399] inside-fg-white"
-menu-item-plain = "bg-[#333399]"
+menu-item-active = "bg-accent-pressed inside-fg-white"
+menu-item-plain = "bg-accent-pressed"
 menu-item-label = "font-bold text-fg"
 menu-item-label-danger = "text-fg"
 menu-item-label-disabled = "text-[#777777]"
@@ -303,7 +344,7 @@ popover = "bg-surface border border-black"
 menu-bar = "bg-surface border-b border-black edge-[#ffffff_#999999]"
 menu-bar-item = "bg-transparent"
 menu-bar-label = "font-bold text-fg"
-menu-bar-item-active = "bg-[#333399] edge-[#6666cc_#000088] inside-fg-white"
+menu-bar-item-active = "bg-accent-pressed edge-[accent_black/50] inside-fg-white"
 dock = "bg-surface border border-black edge-[edge-light_edge-dark]"
 dock-item = "bg-transparent"
 launcher = "bg-surface border border-black"
@@ -342,13 +383,13 @@ snap-tile-other = "bg-selected"
 # Scroll bars
 scroll-track = "bg-[#aaaaaa] border border-black edge-[#777777_#cccccc,#888888_#bbbbbb]"
 scroll-track-idle = "bg-[#eeeeee] border border-[#555555]"
-scroll-thumb = "border border-black bg-[#9999ff] edge-[#ccccff_#6666cc]"
-scroll-thumb-hover = "bg-[#9999ff]"
-scroll-thumb-pressed = "bg-[#6666cc] edge-[#9999ff_#333399]"
+scroll-thumb = "border border-black bg-accent-light edge-[selected_accent]"
+scroll-thumb-hover = "bg-accent-light"
+scroll-thumb-pressed = "bg-accent edge-[accent-light_accent-pressed]"
 scroll-thumb-hidden = "bg-transparent border-transparent edge-none"
 scroll-track-empty = "bg-[#eeeeee] border-[#888888] edge-none"
-scroll-grip = "w-[8px] h-[8px] bg-[repeating-linear-gradient(to_bottom,#ccccff_0px_1px,#333399_1px_2px)]"
-scroll-grip-horizontal = "bg-[repeating-linear-gradient(to_right,#ccccff_0px_1px,#333399_1px_2px)]"
+scroll-grip = "w-[8px] h-[8px] bg-[repeating-linear-gradient(to_bottom,selected_0px_1px,accent-pressed_1px_2px)]"
+scroll-grip-horizontal = "bg-[repeating-linear-gradient(to_right,selected_0px_1px,accent-pressed_1px_2px)]"
 scroll-button = "bg-control border border-black edge-[#ffffff_#bbbbbb]"
 scroll-button-pressed = "bg-[#777777] edge-[#555555_#aaaaaa]"
 scroll-button-disabled = "bg-[#eeeeee] border-[#888888] edge-none"

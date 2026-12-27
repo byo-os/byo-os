@@ -192,11 +192,17 @@ impl Settings {
 
     /// What the theme has to say about the appearance, and its other objects. `own` are the keys that are chosen.
     fn show_theme(&mut self, props: &mut Vec<Prop>, own: &[String], page: &mut Page) {
+        if let Some(new) = get(props, "theme").and_then(themes::renamed) {
+            props.retain(|p| p.key() != "theme");
+            props.push(Prop::val("theme", new));
+        }
         let theme = self.themes.get(get(props, "theme").unwrap_or_default());
-        let mut new: BTreeMap<_, _> = self.themes.iter().map(|(id, t)| t.listed(id)).collect();
+        let accent = get(props, "theme-accent").unwrap_or_default().to_owned();
+        let listed = self.themes.iter().map(|(id, t)| t.listed(id, &accent));
+        let mut new: BTreeMap<_, _> = listed.collect();
         match theme {
             Some(theme) => {
-                new.extend(theme.objects(get(props, "contrast") == Some("high")));
+                new.extend(theme.objects(&accent, get(props, "contrast") == Some("high")));
                 theme.apply(props, own);
             }
             // Ours has no name. It also counts if the file isn't there any more.

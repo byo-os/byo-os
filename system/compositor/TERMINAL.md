@@ -24,6 +24,10 @@ Kitty graphics in it do nothing, however they are written. The answer comes once
 client that waits for it, and doesn't have more than about 512 KB on the way, never gets ahead of
 the screen.
 
+Each frame shows all that has arrived, so send what belongs together in one request. If a program
+begins an update with `ESC [ ? 2026 h`, nothing of it is seen until it ends that with
+`ESC [ ? 2026 l`, or for 150 ms at most.
+
 ### What the owner is told
 
 | Event     |                                                                                |
@@ -64,6 +68,8 @@ three change all tabs at once:
 | `shell` | | the shell, which can have arguments. Without one, it is `$SHELL` |
 | `confirm` | `true` | whether there is a question before something is closed that still runs |
 
+- **Output** is gathered for a moment, 2 ms after each piece and 8 ms in all, so that a line isn't
+  seen after it was erased and before it is written again.
 - **Passwords**: while a program reads a line without showing it, as `sudo` and `ssh` do, the view
   has `input-purpose=password`. Neither input methods nor anyone who has a `#tap` get what is typed
   then. "Secure keyboard entry" in its menu turns that on for everything.

@@ -234,6 +234,7 @@ impl Theme {
             "accent" => self.accent(),
             "accent-hover" => self.accent().mix(&Color::WHITE, 0.2),
             "accent-pressed" => self.accent().mix(&Color::BLACK, 0.15),
+            "accent-light" => self.accent().mix(&Color::WHITE, 0.4),
             "on-accent" => match self.accent().to_linear().luminance() > 0.45 {
                 true => tailwind_color("zinc", 900)?,
                 false => Color::WHITE,
@@ -295,14 +296,55 @@ const SIZES: [(&str, f32); 7] = [
     ("track", 8.0),
 ];
 
+/// How high more things are, for classes such as `h-toolbar`. These stay as they are if text is larger.
+const HEIGHTS: [(&str, f32); 8] = [
+    // Of windows with a title and buttons, of simple ones, and of small ones
+    ("toolbar", 52.0),
+    ("toolbar-md", 48.0),
+    ("toolbar-sm", 44.0),
+    // What is in them: as high as it is wide, and the width of one in a group
+    ("tool", 32.0),
+    ("tool-wide", 40.0),
+    // The bar with the tabs of documents, and one of them
+    ("document-bar", 36.0),
+    ("document-tab", 28.0),
+    ("list-header", 28.0),
+];
+
 /// How far what is in something is from its edges, for classes such as `px-control`
-const PADDINGS: [(&str, f32); 5] = [
+const PADDINGS: [(&str, f32); 24] = [
     ("control", 12.0),
     ("field", 8.0),
     ("item", 8.0),
     ("menu", 6.0),
     // Between things that belong together, such as a box and its label
     ("group", 8.0),
+    ("control-sm", 8.0),
+    ("control-lg", 16.0),
+    ("control-xl", 20.0),
+    // At the sides of a toolbar, and between the things in it
+    ("toolbar", 12.0),
+    ("tool", 8.0),
+    // Around the list at the side of a window, and at the sides of what is in it
+    ("sidebar", 8.0),
+    ("side-item", 8.0),
+    // Around what is in a list, and at the sides of a tab, a card and so on
+    ("list", 6.0),
+    ("tab", 12.0),
+    ("card", 16.0),
+    ("page", 20.0),
+    ("dialog", 20.0),
+    ("status", 16.0),
+    // Between things below each other, such as a title and its card
+    ("stack", 8.0),
+    ("document-tab", 10.0),
+    // Around the windows to go to, and in each of them
+    ("switcher", 12.0),
+    ("switcher-item", 8.0),
+    // Between an item of a menu and its keys
+    ("shortcut", 16.0),
+    // Around what is behind a button in a group
+    ("tool-back", 4.0),
 ];
 
 /// Of the text of controls, which is `text-sm`
@@ -326,16 +368,20 @@ impl Theme {
 
     /// What has text in it has to be larger if text is.
     pub fn size(&self, name: &str) -> Option<f32> {
+        if let Some(height) = self.named(&HEIGHTS, name, "size") {
+            return Some(height);
+        }
         let size = self.named(&SIZES, name, "size")?;
         Some((size * self.text_scale).round())
     }
 }
 
 /// The names of those that aren't in [`GRAYS`]
-const OTHERS: [&str; 26] = [
+const OTHERS: [&str; 27] = [
     "accent",
     "accent-hover",
     "accent-pressed",
+    "accent-light",
     "on-accent",
     "selected",
     "highlight",
@@ -384,7 +430,7 @@ impl Theme {
             let radius = radius.unwrap_or_default().to_string();
             props.push(Prop::val(format!("{name}-radius"), radius));
         }
-        for (name, _) in SIZES {
+        for (name, _) in SIZES.into_iter().chain(HEIGHTS) {
             let size = self.size(name).unwrap_or_default();
             props.push(Prop::val(format!("{name}-size"), size.to_string()));
         }
@@ -465,6 +511,8 @@ pub struct AppearanceProps {
     pub pointer_theme: Option<String>,
     /// With `off`, it doesn't grow when someone shakes it.
     pub pointer_shake: Option<String>,
+    /// With `off`, what is scrolled stops at its ends, instead of going further and coming back.
+    pub overscroll: Option<String>,
 }
 
 /// Which of several objects was made last. That one counts.

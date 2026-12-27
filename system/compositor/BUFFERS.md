@@ -58,7 +58,8 @@ after a crash, gets the current one. The whole buffer has to be right, not only 
 
 `.release pixels frame=1` tells the program that all up to that frame have been read, and that
 it may draw into the memory again. If that didn't work, there is an `error`. Those who don't
-want to wait use more than one piece of memory.
+want to wait use more than one piece of memory. Keep memory that isn't released yet, also after a new size, and
+for a moment after the `buffer` is gone: without its owner, the compositor can't open it any more.
 
 ## Memory of the GPU
 

@@ -1,7 +1,7 @@
 # In the manner of the desktops of the late nineties: gray, square, and everything that can be pressed sticks
 # out by two lines. See THEMES.md for what is in a theme.
 
-name = "Ninety-Eight"
+name = "Redmond Classic"
 
 [appearance]
 titlebars = "always"
@@ -13,11 +13,13 @@ window-button-width = 16
 window-button-height = 14
 window-frame-width = 4
 scroll-bars = "always"
+overscroll = "off"
 scroll-arrows = "ends"
 menu-look = "plain"
 group-look = "etched"
 switch-look = "button"
 tab-look = "folder"
+select-look = "list"
 stepper-look = "stacked"
 
 [palette.light]
@@ -48,6 +50,7 @@ fg-faint = "#606060"
 accent = "#000080"
 accent-hover = "#000080"
 accent-pressed = "#000060"
+accent-light = "#1084d0"
 on-accent = "#ffffff"
 # Text on these stays black.
 selected = "#00008040"
@@ -86,10 +89,47 @@ field-padding = 5
 item-padding = 6
 menu-padding = 3
 group-padding = 6
+control-sm-padding = 6
+control-lg-padding = 14
+control-xl-padding = 18
+toolbar-padding = 4
+tool-padding = 4
+sidebar-padding = 2
+side-item-padding = 4
+list-padding = 2
+tab-padding = 8
+card-padding = 10
+page-padding = 12
+dialog-padding = 12
+status-padding = 2
+stack-padding = 4
+document-tab-padding = 6
+switcher-padding = 8
+switcher-item-padding = 4
+shortcut-padding = 20
+tool-back-padding = 0
+toolbar-size = 36
+toolbar-md-size = 34
+toolbar-sm-size = 32
+tool-size = 24
+tool-wide-size = 28
+document-bar-size = 28
+document-tab-size = 22
+list-header-size = 20
 font = "Liberation Sans"
 pixel-font = "BYO Pixel Sans"
 monospace-font = "Liberation Mono"
 font-size = 11
+
+# The title bar goes with them.
+[accents]
+midnight = { name = "Midnight" }
+lake = { name = "Lake", accent = "#004c66", accent-light = "#2a8a9c", titlebar = "#004c66", titlebar-end = "#2a8a9c" }
+fern = { name = "Fern", accent = "#00502c", accent-light = "#4a8f3c", titlebar = "#00502c", titlebar-end = "#4a8f3c" }
+cherry = { name = "Cherry", accent = "#800020", accent-light = "#d0563c", titlebar = "#800020", titlebar-end = "#d0563c" }
+heather = { name = "Heather", accent = "#4c1a66", accent-light = "#a066c0", titlebar = "#4c1a66", titlebar-end = "#a066c0" }
+cocoa = { name = "Cocoa", accent = "#503020", accent-light = "#a87848", titlebar = "#503020", titlebar-end = "#a87848" }
+pebble = { name = "Pebble", accent = "#404850", accent-light = "#7c8894", titlebar = "#404850", titlebar-end = "#7c8894" }
 
 [skins]
 # Buttons
@@ -147,6 +187,7 @@ group-solid-disabled = "bg-control edge-raised"
 group-item = "rounded-none"
 group-line = "bg-edge-dark"
 toolbar = "bg-surface"
+toolbar-shade = "bg-transparent"
 
 # Fields and choices
 field = "bg-field edge-field inside-fg-normal"
@@ -182,6 +223,8 @@ switch-hover = "bg-field"
 switch-on = "bg-accent"
 switch-on-hover = "bg-accent"
 switch-knob = "bg-control edge-raised"
+select-list = "bg-field edge-none border border-black p-0"
+select-list-item = "h-[16px] px-[3px]"
 select = "bg-field edge-field inside-fg-normal"
 select-hover = "bg-field"
 select-disabled = "bg-surface"
@@ -197,12 +240,13 @@ stepper-button-hover = "bg-control"
 stepper-sign = "bg-fg"
 stepper-sign-disabled = "bg-edge-dark"
 stepper-value = "bg-field edge-field"
-slider-track = "bg-field edge-field"
+# The knob is higher than its track, so there has to be space for it.
+slider-track = "mt-[8px] mb-[9px] bg-field edge-field"
 slider-fill = "bg-transparent"
 slider-fill-hover = "bg-transparent"
 slider-knob = "w-[11px] h-[21px] -ml-[5px] -mt-[8px] bg-[conic-gradient(from_315deg_at_50%_100%,edge-light_0%_16.6%,edge-darker_16.6%_25%,transparent_25%_100%)]"
 slider-face = "bg-[conic-gradient(from_315deg_at_50%_97%,control_0%_25%,transparent_25%_100%)]"
-slider-ticks = "h-[4px] mt-[8px]"
+slider-ticks = "h-[4px] -mt-[1px]"
 slider-tick = "w-px h-full bg-fg"
 progress-track = "h-[16px] p-[2px] bg-control edge-sunken"
 progress-fill = "bg-[repeating-linear-gradient(to_right,accent_0px_8px,#0000_8px_10px)]"
@@ -249,8 +293,8 @@ form-note = "text-fg-muted"
 switch-button = "bg-control edge-raised"
 switch-button-on = "bg-checks from-white to-surface edge-pressed"
 switch-button-pressed = "bg-control edge-pressed"
-switch-led = "bg-[#004000] edge-[edge-dark_edge-light]"
-switch-led-on = "bg-[#00e000]"
+switch-led = "bg-[#505050] edge-[edge-dark_edge-light]"
+switch-led-on = "bg-accent-light"
 
 # Lists, and what is around others
 list = "bg-field edge-field"

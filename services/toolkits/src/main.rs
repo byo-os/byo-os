@@ -29,6 +29,19 @@ const POINTER_SIZE: f64 = 24.0;
 /// Buttons of windows, on the right or left, as those that the window daemon draws
 const BUTTONS: [&str; 2] = [":minimize,maximize,close", "close,minimize,maximize:"];
 
+/// What says in the `appearance` object where they are
+const SIDES: [&str; 2] = ["window-buttons", "window-signs"];
+
+/// Whether they are on the left, if it says anything. GTK can also have them at both sides, but apps only leave
+/// one place for ours, so that is the right one then.
+fn side(look: &[Prop]) -> Option<bool> {
+    match (get(look, SIDES[0]), get(look, SIDES[1])) {
+        (Some("left"), _) => Some(true),
+        (Some("right" | "split"), _) | (_, Some("squares" | "boxes")) => Some(false),
+        _ => None,
+    }
+}
+
 /// The colors by their names, as `#rrggbb` or `#rrggbbaa`
 pub type Colors = BTreeMap<String, String>;
 
@@ -159,8 +172,10 @@ struct Toolkits {
     runtime: PathBuf,
     /// What was told: the name of the theme, and that of the icons
     told: (String, Option<String>, f64, bool, Pointer),
-    /// The buttons of windows are on the left.
+    /// The buttons of windows are on the left, if `by_look` doesn't say anything else.
     is_left: bool,
+    /// The same from the `appearance` object, which has what the theme says
+    by_look: Option<bool>,
     pointer: Pointer,
     /// Variables for programs that are started
     environment: Vec<Prop>,
@@ -291,6 +306,7 @@ impl Toolkits {
 
     fn update(&mut self, commands: Vec<Command>) {
         for command in commands {
+            let is_new = matches!(command, Command::Upsert { .. });
             match command {
                 Command::Upsert { kind, props, .. } if kind == "theme" => self.look.set(&props),
                 Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
@@ -299,6 +315,9 @@ impl Toolkits {
                     let pointer = Pointer::new(&props);
                     if pointer != self.pointer {
                         self.set_pointer(pointer);
+                    }
+                    if is_new || SIDES.iter().any(|name| has(&props, name)) {
+                        self.by_look = side(&props);
                     }
                     let theme = get(&props, "icon-theme");
                     self.icon_theme = theme.map(str::to_owned).or(self.icon_theme.take());
@@ -336,6 +355,10 @@ impl Toolkits {
         }
     }
 
+    fn has_left(&self) -> bool {
+        self.by_look.unwrap_or(self.is_left)
+    }
+
     fn show(&mut self) {
         if self.look != self.written {
             match gtk::write_theme(&self.look, &self.data) {
@@ -348,7 +371,7 @@ impl Toolkits {
             self.written = self.look.clone();
         } else if self.told.1 == self.icon_theme
             && self.told.2 == self.text_scale
-            && self.told.3 == self.is_left
+            && self.told.3 == self.has_left()
             && self.told.4 == self.pointer
         {
             return;
@@ -359,7 +382,7 @@ impl Toolkits {
         }
         self.told.1 = self.icon_theme.clone();
         self.told.2 = self.text_scale;
-        self.told.3 = self.is_left;
+        self.told.3 = self.has_left();
         self.told.4 = self.pointer.clone();
         let [font, monospace] = self.look.font_names();
         let size = self.look.points();
@@ -368,7 +391,7 @@ impl Toolkits {
             val("icon-theme", icons),
             val("font", format!("{font} {size}")),
             val("monospace-font", format!("{monospace} {size}")),
-            val("window-buttons", BUTTONS[usize::from(self.is_left)]),
+            val("window-buttons", BUTTONS[usize::from(self.has_left())]),
         ];
         if self.pointer.is_ours {
             props.push(val("cursor-theme", POINTERS));
@@ -398,6 +421,7 @@ fn main() {
         runtime: runtime.join("byo-os"),
         told: (String::new(), None, 0.0, false, Pointer::new(&[])),
         is_left: true,
+        by_look: None,
         pointer: Pointer::new(&[]),
         environment: Vec::new(),
         wine: Wine::new(wine::start()),
@@ -426,6 +450,7 @@ mod tests {
             runtime: folder.join("run"),
             told: (String::new(), None, 0.0, false, Pointer::new(&[])),
             is_left: true,
+            by_look: None,
             pointer: Pointer::new(&[]),
             environment: Vec::new(),
             wine: Wine::new(tasks),
@@ -480,6 +505,12 @@ mod tests {
         );
         let out = send(&format!("{look} pointer-theme=system"));
         assert!(!out.contains("CURSOR") && !out.contains("cursor"), "{out}");
+
+        // The theme counts more than the setting.
+        let out = send(&format!("{look} window-buttons=split"));
+        assert!(out.contains(":minimize,maximize,close"), "{out}");
+        let out = send(look);
+        assert!(!out.contains(":minimize,maximize,close"), "{out}");
 
         let out = send("+x11-display w:x11 name=:1 dpi=192 !change 0 prefixes value=/none");
         assert!(out.contains("!ack change 0 handled=true"), "{out}");

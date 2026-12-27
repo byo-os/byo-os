@@ -42,7 +42,8 @@ parts, and only the strengths of its lamps are fitted to those renderings:
 
 The color of the view is what the middle of its face has in the end. What is pressed in has no line.
 
-The light leans to the pointer if it is within 240 px, but not with `reduced-motion`.
+The light leans to the pointer if it is within 240 px, but not with `reduced-motion`. One only sees that at the
+edge. The face keeps its color, so that something below the pointer has one look, however close it is to the middle.
 
 ## Bubbles
 

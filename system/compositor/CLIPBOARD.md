@@ -12,6 +12,7 @@ wants it:
   best one first. They are different ways to say the same: here, a 3D model and a picture of it.
 - `name` is what to call it if it becomes a file.
 - `secret` is a flag for passwords and the like. Nobody should keep those or show them.
+- `from` is what it is from if that isn't an app here, such as `macOS`, see [Outside](#outside).
 - With the `primary` flag, it is what was selected last, which the middle button pastes, as
   people know it from X11. It is separate from the other one, and each seat has both.
   `byo-text --no-primary` and `byo-wayland --no-primary` turn it off. It isn't kept when its
@@ -125,6 +126,41 @@ has it pasted into a field of its own with `.paste`:
 - At any other time, someone is asked. `?paste` is answered once they have, or with `error=not-allowed`.
 
 See [`PERMISSIONS.md`](../orchestrator/PERMISSIONS.md) and [`FIREWALL.md`](../orchestrator/FIREWALL.md#pasting).
+
+## Outside
+
+If BYO/OS runs in a window of another system, both have the same clipboard. The compositor sees to that, for its own seat, in
+a thread of its own (`clipboard.rs`):
+
+- **From outside**: when its window gets the focus, and twice a second while it has it, the compositor looks whether something
+  new was copied there. Then it makes a `clipboard` for it, with the types that there are, as any app would. The data is
+  only read when someone pastes, but `byo-clipboard` asks for text at once, as always.
+- **To the outside**: when someone here has copied something, the compositor asks for all types below, and puts them there. So
+  they stay after BYO/OS has ended. What doesn't come within 10 seconds is left out.
+
+| Type | macOS | X11 |
+|---|---|---|
+| `text/uri-list` | `public.file-url`, one for each file | the same name |
+| `text/html`, `text/rtf`, plain text | `public.html`, `public.rtf`, `public.utf8-plain-text` | the same names |
+| `image/png` | `public.png`, or made from `public.tiff` | the same name |
+| `image/jpeg`, if there is no PNG | `public.jpeg` | the same name |
+
+Each can have 32 MB. Files don't bring pictures of themselves with them. Those of a [source](../../services/files/FILES.md),
+such as `archive:`, stay here.
+
+Neither side gets what is `secret`, or has one of the types that say so, such as `org.nspasteboard.ConcealedType` and
+`x-kde-passwordManagerHint` (`mime::is_secret` in the `byo` library). The `primary` selection isn't shared either.
+
+What the compositor has put outside isn't something new there. If the same thing is copied again here, such as by `byo-clipboard`
+when an app has ended, it isn't put there again, as someone may have copied something else meanwhile.
+
+`clipboard share-with-host` turns it off. With `--fullscreen` there is nothing outside, except on a Mac. In a window of a Wayland
+desktop, it isn't shared yet: programs there only get to know about the clipboard over the connection that their window is on, and can
+only set it with the number of a key or click that was sent to them. So the compositor would need a `wl_data_device` and a
+`wl_keyboard` of its own on winit's connection, as `events/gesture/wayland.rs` has a `wl_pointer`.
+
+Newer versions of macOS can ask people whether an app may read what they have copied, for all apps that don't use its own “Paste”
+menu. They can allow it for good in its settings, under “Privacy & Security”.
 
 ## Dragging
 

@@ -112,6 +112,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         film,
         ripple,
         emerge,
+        emerge_flat,
         clip_corners,
         translate_x,
         translate_y,
@@ -536,6 +537,7 @@ fn style_node(
     let drop_shadow = r.drop_shadow.as_deref().and_then(shadow::parse_drop_shadow);
     style.effects.drop_shadow = drop_shadow;
     style.effects.clip_corners = r.clip_corners == Some(true);
+    style.effects.emerge_flat = r.emerge_flat == Some(true);
     let outlines = r.outline.as_deref().map(shadow::parse_outline);
     style.effects.outlines = outlines.unwrap_or_default();
     let d = Node::default();

@@ -6,8 +6,8 @@ settings.
 
 | File | |
 |---|---|
-| [`ninety-eight.toml`](ninety-eight.toml) | “Ninety-Eight”: gray and square, with two lines around everything that can be pressed |
-| [`platinum.toml`](platinum.toml) | “Platinum”: light gray, with fine lines and small round corners |
+| [`redmond-classic.toml`](redmond-classic.toml) | “Redmond Classic”: gray and square, with two lines around everything that can be pressed |
+| [`cupertino-classic.toml`](cupertino-classic.toml) | “Cupertino Classic”: light gray, with fine lines and small round corners |
 
 They are in the manner of desktops of that time, but all is drawn by us. There are no pictures, fonts or names of the originals
 in them. What we looked at for colors, lines and sizes, in this order:
@@ -27,7 +27,7 @@ Put a file `<id>.toml` into `~/.local/share/byo-os/themes`. It is in the setting
 changed in the file can be seen as soon as it is saved. The same without the settings:
 
 ```sh
-byo-settings write appearance theme platinum
+byo-settings write appearance theme cupertino-classic
 byo-settings delete appearance theme            # ours again
 ```
 
@@ -67,15 +67,16 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 
 | Key | Values |
 |---|---|
-| `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. `auto` |
+| `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left |
 | `window-title` | `center` or `left` |
-| `window-signs` | what the buttons are: `dots`, `squares` or `boxes` |
+| `window-signs` | what the buttons are: `dots`, `squares` or `boxes`. With `boxes`, one can also move windows by their frame, and resize them at its corners |
 | `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
 | `window-button-width`, `window-button-height` | 11 to 24 pixels, for `squares` (20 by 18) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
 | `window-frame-width` | 2 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
 | `window-frame-top` | how much of that is above the title bar, if that is something else |
-| `scroll-bars` | `overlay`, or `always`, with their own space |
+| `scroll-bars` | `overlay`, or `always`, with their own space while there is something to scroll |
+| `overscroll` | `on`: one can scroll a bit further than the ends, and it comes back. With `off`, it stops there |
 | `scroll-arrows` | buttons at their ends: `ends` (or `true`) for one at each, or `together` for both at the bottom or right. With `ends`, dragging the thumb far away from the bar takes it back |
 | `pixel-fonts` | when text has the `pixel-font`: `auto`, `always` (also on sharp displays, with larger pixels) or `never` |
 | `menu-look` | `glass` or `plain` |
@@ -83,6 +84,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `switch-look` | `slide`, or `button`: one that stays down while it is on, with a light in it |
 | `tab-look` | `pill`, or `folder`: tabs at the left that stick out of the page, and are open at the bottom. The one that is chosen is 2 px larger |
 | `stepper-look` | `sides`, or `stacked`: a field with two arrows above each other after it |
+| `select-look` | what opens below a `select`: a `menu`, or a `list` right below it, with the skins `select-list` and `select-list-item` |
 
 Text size, contrast, less motion and icons aren't up to themes, only to people.
 
@@ -95,10 +97,15 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 |---|---|
 | `titlebar-end`, `titlebar-inactive-end` | if a title bar goes from one color to another |
 | `on-titlebar`, `on-titlebar-inactive` | the title |
+| `accent-light` | a lighter accent color, for the light in a switch and so on |
 | `edge-light`, `edge-lighter`, `edge-dark`, `edge-darker` | of hard edges, from the brightest to the darkest |
 | `control-radius`, `check-radius`, `item-radius`, `menu-radius`, `card-radius`, `window-radius` | corners |
 | `control-size`, `control-sm-size`, `control-lg-size`, `control-xl-size`, `check-size`, `item-size`, `track-size` | heights |
+| `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are: usually 52, 48 and 44, depending on the app. Leave a few pixels around `tool-size` |
+| `tool-size`, `tool-wide-size` | How high what is in them is, and how wide a button in a group. Icons get smaller to fit |
+| `document-bar-size`, `document-tab-size`, `list-header-size` | heights of the bar with the tabs of documents, of one of them, and of the names of columns |
 | `control-padding`, `field-padding`, `item-padding`, `menu-padding`, `group-padding` | |
+| `control-sm-padding`, `control-lg-padding`, `control-xl-padding`, `toolbar-padding`, `tool-padding`, `sidebar-padding`, `side-item-padding`, `list-padding`, `tab-padding`, `card-padding`, `page-padding`, `dialog-padding`, `status-padding`, `stack-padding`, `document-tab-padding`, `switcher-padding`, `switcher-item-padding`, `shortcut-padding`, `tool-back-padding` | How much space there is in more things, see [the classes](../../system/compositor/THEME.md#corners-and-sizes). `tool` is between what is in a toolbar, `stack` between a title and its card |
 | `font`, `monospace-font`, `font-size` | A list as in CSS. The first font that is there counts |
 | `bold-font` | for bold text, if it has another font |
 | `pixel-font` | One that is made of pixels, such as `BYO Pixel Sans`. Text has it on displays that aren't sharp (less than 1.5 pixels for each of ours), if its size is near one with whole pixels, such as 11 or 22. Otherwise, it has `font`, which should be about as wide. See `pixel-fonts` |
@@ -107,6 +114,29 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 
 With only one of `[palette.light]` and `[palette.dark]`, there is only that scheme, whatever someone has chosen, and the
 settings say so. If someone wants more contrast, `fg-muted`, `fg-faint` and the colors of lines are ours.
+
+### `[accents]`
+
+Accent colors that people can choose in the settings instead of ours. Each has a name, and the colors of the palette that are
+different with it:
+
+```toml
+[accents]
+navy = { name = "Navy" }
+moss = { name = "Moss", accent = "#30582c" }
+berry = { name = "Berry", accent = "#a03050", titlebar = "#a03050", titlebar-end = "#e08098" }
+```
+
+- `accent` is enough. `accent-hover`, `accent-pressed`, `accent-light`, `on-accent`, `selected` and `highlight` are made from it, unless
+  they are there, too. All other colors stay as in the palette.
+- The first one counts until someone chooses another. It is usually the one of the palette, so it only needs a name.
+- With both schemes, `light = { … }` and `dark = { … }` in it are for one of them.
+- If text can't be read with one, it isn't there. See [Mistakes](#mistakes).
+- What someone has chosen is `theme-accent` in the settings. Another theme with the same `<id>` has it as well.
+
+So that skins follow it, use names such as `bg-accent`, `accent-light` and `accent-pressed` in them, not numbers.
+
+Without this table, but with an `accent` in the palette, there is only that one.
 
 ### `[skins]`
 
@@ -125,7 +155,7 @@ in any `class`. It replaces ours completely, so say all that it needs.
   `w-[7px] h-[4px] bg-[conic-gradient(from_135deg_at_50%_0%,fg_0%_25%,transparent_25%_100%)]`: a quarter of a circle around the middle
   of the top. With `from_315deg_at_50%_100%`, something higher than wide becomes a knob that is pointed at the bottom, and a
   `linear-gradient(105deg,…)` is a slanted side.
-- Some parts are only there if a skin says how large they are, as ours is `hidden`: `slider-knob`, `slider-ticks`, `scroll-grip`,
+- Some parts are only there if a skin says how large they are, as ours is `hidden`: `slider-ticks`, `scroll-grip`,
   `select-sign-up`, `tab-left` and `tab-right`.
 - `text-shadow-[1px_1px_0_white]` in the skin of a text has the same letters behind it, and `drop-shadow-[1px_1px_0_white]` in others the
   shape of what is in them.
@@ -176,7 +206,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled`. The cross that some have instead: `button-sign` `button-sign-disabled` |
 | Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
 | On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
-| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line` `toolbar` |
+| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line` `toolbar` `toolbar-shade` |
 | Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` |
 | Where one drops a color or a font | `well` `well-active` `well-disabled` `well-bubble-active` `font-well` `font-well-hover` `font-well-active` `font-well-disabled` |
 | All controls | `focus-ring` `control-label` `control-label-disabled` `control-disabled` |
@@ -186,7 +216,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Signs in buttons instead of a label, such as a cross | `button-sign` `button-sign-disabled` |
 | Switches as buttons, and the light in them | `switch-button` `switch-button-on` `switch-button-pressed` `switch-led` `switch-led-on` |
 | Settings, with a label for each | `form-group` `form-group-title` `form-group-note` `form-row` `form-separator` `form-label` `form-note` |
-| Choosing from a menu | `select` `select-label` `select-hover` `select-disabled` `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
+| Choosing from a menu | `select` `select-label` `select-list` `select-list-item` `select-hover` `select-disabled` `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
 | Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
 | Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-ticks` below it, with one `slider-tick` for each step, `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
 | One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-label` `tab-label-hover` `tab-label-selected` |

@@ -30,6 +30,7 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 | `line`, `line-faint`, `line-strong` | borders of cards, between parts, and of controls |
 | `fg`, `fg-muted`, `fg-faint` | text, less important text, and hints |
 | `accent`, `accent-hover`, `accent-pressed` | what matters most |
+| `accent-light` | a lighter one, such as for a light that is on |
 | `on-accent` | text on that. White or black, whichever can be read |
 | `highlight` | behind the item of a menu that the pointer is on. It has the accent color, or none if that is `multicolor`. One sees through it, so text on it stays `text-fg` |
 | `selected`, `selected-inactive` | behind what is selected, with and without the focus |
@@ -56,8 +57,8 @@ CSS mixes colors in sRGB unless one says `in oklab`, which classes always do. Tr
 those of something with `relief` or `bubble` can't be seen. For lines that repeat, see
 [`THEMES.md`](THEMES.md#lines-and-checks).
 
-With `reduced-motion`, transitions of sizes, places and so on don't take any time. Those of colors
-and opacity do.
+With `reduced-motion`, transitions of sizes, places and so on don't take any time. Those of colors,
+opacity and `backdrop-blur` do.
 
 ## Corners and sizes
 
@@ -67,6 +68,14 @@ These have names as well, so that controls look alike wherever they come from:
 |---|---|
 | `rounded-control`, `rounded-check`, `rounded-item`, `rounded-menu`, `rounded-card`, `rounded-window` | corners of buttons and fields, check boxes, one of a list or menu, and so on |
 | `px-control`, `px-field`, `px-item`, `p-menu`, and `gap-group` between what belongs together | paddings. All that takes one can have any of them |
+| `px-control-sm`, `px-control-lg`, `px-control-xl` | those of buttons in other sizes |
+| `px-toolbar`, `gap-tool` | the sides of a toolbar (`px-safe-top-or-toolbar`), and between what is in it |
+| `p-sidebar`, `px-side-item` | around the list at the side of a window, and in each of its lines |
+| `p-list`, `px-tab`, `px-card`, `px-status` | around what is in a list, and in a tab, a card, and the line at the bottom of a window |
+| `p-page`, `p-dialog`, `gap-stack` | around all that is in a window or a dialog, and between things below each other, such as a title and its card |
+| `pl-document-tab`, `p-switcher`, `px-switcher-item`, `pl-shortcut`, `inset-tool-back` | a tab with a document, the switcher and a window in it, before the keys in a menu, and around what is behind a button in a group |
+| `h-toolbar`, `h-toolbar-md`, `h-toolbar-sm` | toolbars: 52, 48 and 44 px. Usually as `h-safe-top-or-toolbar` |
+| `h-tool`, `w-tool-wide`, `h-document-bar`, `h-document-tab`, `h-list-header` | what is in toolbars, a button in a group, the tabs of documents and the bar around them, and the names of columns. None of these grow with `text-scale` |
 | `h-control`, `h-item`, `w-check` and `h-check`, `h-track` | heights. They grow with `text-scale` |
 | `h-control-sm`, `h-control-lg`, `h-control-xl` | those of controls in other sizes |
 

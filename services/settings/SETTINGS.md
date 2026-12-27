@@ -122,19 +122,20 @@ gives it its own colors. `windows` has the
 
 ## Themes
 
-`byo-settings write appearance theme platinum` has everything look different. A theme is a TOML file in `byo-os/themes` of the
+`byo-settings write appearance theme cupertino-classic` has everything look different. A theme is a TOML file in `byo-os/themes` of the
 data folders. How to write one is in [`THEMES.md`](../../assets/themes/THEMES.md). `byo-settings` reads them, watches the
 files, and makes these objects:
 
 ```
-+desktop-theme settings:theme-platinum theme=platinum name="Platinum" schemes=light surface="#dddddd" accent="#5c5cb8" …
++desktop-theme settings:theme-cupertino-classic theme=cupertino-classic name="Cupertino Classic" schemes=light surface="#dddddd" accent="#5c5cb8" …
 +skin settings:skin-button name=button class="bg-control edge-raised"
 +palette settings:palette-light color-scheme=light surface="#dddddd" control-radius=4 …
-+appearance settings:look theme=platinum color-scheme=light titlebars=always window-buttons=split …
++appearance settings:look theme=cupertino-classic color-scheme=light titlebars=always window-buttons=split …
 ```
 
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
-  has some of the colors, to draw a small picture with, and `window-buttons`, `scroll-bars` and `titlebars` if it says something about them. `mistakes` has a line for each thing in the file that doesn't count.
+  has some of the colors, to draw a small picture with, and `window-buttons`, `scroll-bars`, `overscroll` and `titlebars` if it says something about them. `accents` has a line for each accent
+  color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
 - `skin` and `palette` are only there with a theme. The compositor observes them.
 - `appearance` has what the theme says about title bars and so on, unless the domain `appearance` has these keys itself. Its
   `color-scheme` and `accent` are those of the theme, if that has only one scheme, or an accent color. What someone has chosen

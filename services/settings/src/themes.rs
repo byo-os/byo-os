@@ -19,17 +19,19 @@ const MOST_MISTAKES: usize = 50;
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 12] = [
+const STRUCTURE: [(&str, &[&str]); 14] = [
     ("titlebars", &["auto", "always"]),
     ("window-buttons", &["left", "right", "split"]),
     ("window-title", &["center", "left"]),
     ("window-signs", &["dots", "squares", "boxes"]),
     ("scroll-bars", &["overlay", "always"]),
+    ("overscroll", &["on", "off"]),
     ("menu-look", &["glass", "plain"]),
     ("group-look", &["card", "etched"]),
     ("switch-look", &["slide", "button"]),
     ("tab-look", &["pill", "folder"]),
     ("stepper-look", &["sides", "stacked"]),
+    ("select-look", &["menu", "list"]),
     // `true` is the same as `ends`.
     ("scroll-arrows", &["ends", "together"]),
     ("pixel-fonts", &["auto", "always", "never"]),
@@ -45,7 +47,7 @@ const FRAMES: [(&str, f64, f64); 5] = [
     ("window-frame-top", 2.0, 8.0),
 ];
 
-const COLORS: [&str; 45] = [
+const COLORS: [&str; 46] = [
     "surface",
     "raised",
     "field",
@@ -72,6 +74,7 @@ const COLORS: [&str; 45] = [
     "accent",
     "accent-hover",
     "accent-pressed",
+    "accent-light",
     "on-accent",
     "danger",
     "danger-hover",
@@ -93,8 +96,31 @@ const COLORS: [&str; 45] = [
     "surface-line",
 ];
 
+/// The compositor makes these from the accent color, so they go if there is another one that doesn't say them.
+const OF_ACCENT: [&str; 6] = [
+    "accent-hover",
+    "accent-pressed",
+    "accent-light",
+    "on-accent",
+    "selected",
+    "highlight",
+];
+
+/// A theme can't have more accent colors to choose from.
+const MOST_ACCENTS: usize = 24;
+
+/// Those of a palette that are in the `appearance` object, too, as daemons calculate with them
+const TOLD: [&str; 6] = [
+    "dialog-padding",
+    "list-padding",
+    "toolbar-size",
+    "toolbar-md-size",
+    "toolbar-sm-size",
+    "tool-size",
+];
+
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 19] = [
+const SIZES: [(&str, f64, f64); 46] = [
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
     ("item-radius", 0.0, 24.0),
@@ -113,6 +139,33 @@ const SIZES: [(&str, f64, f64); 19] = [
     ("item-padding", 2.0, 24.0),
     ("menu-padding", 0.0, 16.0),
     ("group-padding", 2.0, 16.0),
+    ("control-sm-padding", 2.0, 16.0),
+    ("control-lg-padding", 4.0, 32.0),
+    ("control-xl-padding", 4.0, 40.0),
+    ("toolbar-padding", 0.0, 24.0),
+    ("tool-padding", 0.0, 16.0),
+    ("sidebar-padding", 0.0, 16.0),
+    ("side-item-padding", 2.0, 16.0),
+    ("list-padding", 0.0, 16.0),
+    ("tab-padding", 4.0, 24.0),
+    ("card-padding", 4.0, 32.0),
+    ("page-padding", 4.0, 40.0),
+    ("dialog-padding", 8.0, 40.0),
+    ("status-padding", 0.0, 24.0),
+    ("stack-padding", 2.0, 24.0),
+    ("document-tab-padding", 2.0, 20.0),
+    ("switcher-padding", 4.0, 24.0),
+    ("switcher-item-padding", 2.0, 16.0),
+    ("shortcut-padding", 8.0, 32.0),
+    ("tool-back-padding", 0.0, 8.0),
+    ("toolbar-size", 28.0, 72.0),
+    ("toolbar-md-size", 28.0, 72.0),
+    ("toolbar-sm-size", 28.0, 72.0),
+    ("tool-size", 18.0, 44.0),
+    ("tool-wide-size", 20.0, 56.0),
+    ("document-bar-size", 22.0, 48.0),
+    ("document-tab-size", 18.0, 40.0),
+    ("list-header-size", 16.0, 40.0),
     ("font-size", 11.0, 18.0),
 ];
 
@@ -182,6 +235,15 @@ type Palette = BTreeMap<String, String>;
 /// A line of the file, and what is wrong with it
 type Mistake = (usize, String);
 
+/// One of the accent colors that a theme has
+#[derive(Debug, Default, Clone, PartialEq)]
+struct Accent {
+    id: String,
+    name: String,
+    /// All that the palettes of the theme are with it
+    palettes: [Option<Palette>; 2],
+}
+
 #[derive(Debug, Default, Clone, PartialEq)]
 pub struct Theme {
     pub name: String,
@@ -189,6 +251,8 @@ pub struct Theme {
     /// For light and dark. There is at least one.
     palettes: [Option<Palette>; 2],
     skins: Vec<(String, String)>,
+    /// The first one counts if nobody has chosen any.
+    accents: Vec<Accent>,
     pub mistakes: Vec<Mistake>,
 }
 
@@ -344,6 +408,22 @@ fn read_palette(table: Option<&dyn TableLike>, reader: &mut Reader) -> Palette {
     palette
 }
 
+/// What is different with an accent color, which can only be other colors
+fn read_colors(table: Option<&dyn TableLike>, reader: &mut Reader) -> Palette {
+    let mut palette = Palette::new();
+    for (key, value, span) in values(table).into_iter().filter(|(k, ..)| k != "name") {
+        let result = match COLORS.contains(&&*key) {
+            true => check(&key, &value),
+            false => Err("no color is called that".into()),
+        };
+        match result {
+            Ok(()) => drop(palette.insert(key, value)),
+            Err(what) => reader.mistake(span, format!("{key}: {what}")),
+        }
+    }
+    palette
+}
+
 /// Take out what makes text hard to read. Returns what that was.
 fn make_readable(palette: &mut Palette, scheme: usize) -> Vec<String> {
     let mut wrong = Vec::new();
@@ -391,6 +471,7 @@ impl Theme {
         theme.read_structure(table("appearance"), &mut reader);
         theme.read_palettes(table("palette"), &mut reader);
         theme.read_skins(table("skins"), &mut reader);
+        theme.read_accents(table("accents"), &mut reader);
         reader.mistakes.sort();
         theme.mistakes = reader.mistakes;
         theme
@@ -462,6 +543,61 @@ impl Theme {
         }
     }
 
+    /// One with which something can't be read is left out.
+    fn read_accents(&mut self, table: Option<&dyn TableLike>, reader: &mut Reader) {
+        let all = table.into_iter().flat_map(|t| t.iter());
+        for (id, item) in all.take(MOST_ACCENTS) {
+            let is_good = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
+            let own = item.as_table_like();
+            let Some(own) = own.filter(|_| !id.is_empty() && id.chars().all(is_good)) else {
+                let what = "it has to be like this: berry = { accent = \"#c04060\" }";
+                reader.mistake(item.span(), format!("{id}: {what}"));
+                continue;
+            };
+            let name = own.get("name").and_then(Item::as_str).unwrap_or(id);
+            let mut accent = Accent {
+                id: id.to_owned(),
+                name: byo_kit::out::clean(name.trim(), 40).replace('\n', " "),
+                ..Accent::default()
+            };
+            let both = read_colors(Some(own), reader);
+            let mut wrong = Vec::new();
+            for (i, scheme) in SCHEMES.into_iter().enumerate() {
+                let Some(usual) = &self.palettes[i] else {
+                    continue;
+                };
+                let mut palette = usual.clone();
+                let of_scheme = own.get(scheme).and_then(Item::as_table_like);
+                let mut new = both.clone();
+                new.extend(read_colors(of_scheme, reader));
+                if new.contains_key("accent") {
+                    palette.retain(|key, _| !OF_ACCENT.contains(&&**key));
+                }
+                palette.extend(new);
+                wrong.extend(make_readable(&mut palette, i));
+                if !palette.contains_key("accent") {
+                    wrong.push("there is no `accent`".into());
+                }
+                accent.palettes[i] = Some(palette);
+            }
+            let look = Self {
+                palettes: accent.palettes.clone(),
+                ..Self::default()
+            };
+            for (skin, classes) in &self.skins {
+                let classes: Vec<&str> = classes.split_whitespace().collect();
+                let found = look.unreadable(&classes);
+                wrong.extend(found.map(|(a, b)| format!("{a} can't be read on {b} in {skin}")));
+            }
+            if wrong.is_empty() {
+                self.accents.push(accent);
+            }
+            for what in wrong {
+                reader.mistake(item.span(), format!("{id}: {what}"));
+            }
+        }
+    }
+
     /// The color of a class such as `bg-accent`, if it is a plain one that is known here
     fn color_of(&self, name: &str, scheme: usize) -> Option<[u8; 4]> {
         let inner = name.strip_prefix('[').and_then(|n| n.strip_suffix(']'));
@@ -513,6 +649,13 @@ impl Theme {
         self.palettes[scheme].is_some() || self.palettes.iter().all(Option::is_none)
     }
 
+    /// What counts with an accent color. If there is none with that ID, it is the first one.
+    fn palettes(&self, accent: &str) -> &[Option<Palette>; 2] {
+        let chosen = self.accents.iter().find(|a| a.id == accent);
+        let chosen = chosen.or(self.accents.first());
+        chosen.map_or(&self.palettes, |a| &a.palettes)
+    }
+
     /// Which schemes there are, such as `light dark`
     fn schemes(&self) -> String {
         let all = SCHEMES.iter().enumerate().filter(|(i, _)| self.has(*i));
@@ -532,7 +675,11 @@ impl Theme {
         if !self.has(scheme) {
             scheme = 1 - scheme;
         }
-        let palette = self.palettes[scheme].as_ref();
+        let chosen = byo_kit::props::get(props, "theme-accent").unwrap_or_default();
+        let palette = self.palettes(chosen)[scheme].as_ref();
+        let told = TOLD.into_iter();
+        let told = told.filter_map(|key| Some(val(key, &**palette?.get(key)?)));
+        props.extend(told);
         let accent = palette.and_then(|p| p.get("accent")).map(String::as_str);
         for (key, value) in [("color-scheme", Some(SCHEMES[scheme])), ("accent", accent)] {
             let Some(value) = value else {
@@ -546,13 +693,13 @@ impl Theme {
         }
     }
 
-    /// `skin` and `palette` objects
-    pub fn objects(&self, has_contrast: bool) -> Vec<Object> {
+    /// `skin` and `palette` objects. `accent` is the ID of the one that is chosen.
+    pub fn objects(&self, accent: &str, has_contrast: bool) -> Vec<Object> {
         let skins = self.skins.iter().map(|(name, class)| {
             let props = vec![val("name", &**name), val("class", &**class)];
             (("skin", format!("skin-{name}")), props)
         });
-        let palettes = SCHEMES.into_iter().zip(&self.palettes);
+        let palettes = SCHEMES.into_iter().zip(self.palettes(accent));
         let palettes = palettes.filter_map(|(scheme, palette)| {
             let mut props = vec![val("color-scheme", scheme)];
             let all = palette.as_ref()?.iter();
@@ -563,22 +710,30 @@ impl Theme {
         skins.chain(palettes).collect()
     }
 
-    /// For those who let people choose one
-    pub fn listed(&self, id: &str) -> Object {
+    /// For those who let people choose one, and its accent color
+    pub fn listed(&self, id: &str, accent: &str) -> Object {
         let name = if self.name.is_empty() { id } else { &self.name };
         let mut props = vec![
             val("theme", id),
             val("name", name),
             val("schemes", self.schemes()),
         ];
-        if let Some(palette) = self.palettes.iter().flatten().next() {
+        if let Some(palette) = self.palettes(accent).iter().flatten().next() {
             let shown = PREVIEW.iter().filter_map(|k| Some((*k, palette.get(*k)?)));
             props.extend(shown.map(|(key, value)| val(key, &**value)));
         }
         // The first one is in the small window, and for the others, people can choose that the theme decides.
-        let listed = ["window-buttons", "scroll-bars", "titlebars"];
+        let listed = ["window-buttons", "scroll-bars", "overscroll", "titlebars"];
         let structure = self.structure.iter();
         props.extend(structure.filter(|p| listed.contains(&p.key())).cloned());
+        let accents = self.accents.iter().filter_map(|a| {
+            let color = a.palettes.iter().flatten().next()?.get("accent")?;
+            Some(format!("{} {color} {}", a.id, a.name))
+        });
+        let accents: Vec<_> = accents.collect();
+        if !accents.is_empty() {
+            props.push(val("accents", accents.join("\n")));
+        }
         if !self.mistakes.is_empty() {
             let line = |(line, what): &Mistake| format!("Line {line}: {what}");
             let all: Vec<_> = self.mistakes.iter().map(line).collect();
@@ -978,18 +1133,27 @@ impl Themes {
     }
 }
 
+/// What a theme is called now, for those who chose it when it had another name
+pub fn renamed(id: &str) -> Option<&'static str> {
+    match id {
+        "ninety-eight" => Some("redmond-classic"),
+        "platinum" => Some("cupertino-classic"),
+        _ => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     const OURS: [(&str, &str); 2] = [
         (
-            "ninety-eight",
-            include_str!("../../../assets/themes/ninety-eight.toml"),
+            "redmond-classic",
+            include_str!("../../../assets/themes/redmond-classic.toml"),
         ),
         (
-            "platinum",
-            include_str!("../../../assets/themes/platinum.toml"),
+            "cupertino-classic",
+            include_str!("../../../assets/themes/cupertino-classic.toml"),
         ),
     ];
 
@@ -1006,6 +1170,9 @@ mod tests {
                 !theme.name.is_empty() && theme.palettes[0].is_some(),
                 "{id}"
             );
+            assert!(theme.accents.len() > 5, "{id}");
+            // The first one is what the palette has.
+            assert_eq!(theme.accents[0].palettes, theme.palettes, "{id}");
             for (skin, _) in &theme.skins {
                 assert!(known.contains(&skin.as_str()), "{id}: {skin}");
             }
@@ -1193,6 +1360,36 @@ mod tests {
     }
 
     #[test]
+    fn accents() {
+        let theme = Theme::read(
+            "[palette.light]\ndialog-padding = 12\naccent = \"#000080\"\nselected = \"#ccccff\"\nline = \"#808080\"\n\
+             [skins]\na = \"bg-accent inside-fg-white\"\n[accents]\nblue = { name = \"Deep blue\" }\n\
+             red = { accent = \"#800000\", light = { titlebar = \"#ffcccc\" } }\n\
+             pale = { accent = \"#ffffcc\" }\nodd = { accent = \"#400000\", font = \"X\" }\nno = 3\n",
+        );
+        let ids: Vec<&str> = theme.accents.iter().map(|a| a.id.as_str()).collect();
+        assert_eq!(ids, ["blue", "red", "odd"], "{:?}", theme.mistakes);
+        let mut lines: Vec<usize> = theme.mistakes.iter().map(|(line, _)| *line).collect();
+        lines.dedup();
+        assert_eq!(lines, [11, 12, 13], "{:?}", theme.mistakes);
+        let (_, listed) = theme.listed("x", "red");
+        assert!(listed.contains(&val(
+            "accents",
+            "blue #000080 Deep blue\nred #800000 red\nodd #400000 odd"
+        )));
+        assert!(listed.contains(&val("titlebar", "#ffcccc")));
+        // What belongs to the accent color goes with it, and all else stays.
+        let palette = |accent: &str| theme.palettes(accent)[0].clone().unwrap();
+        assert!(!palette("red").contains_key("selected") && palette("red")["line"] == "#808080");
+        assert_eq!(palette("what"), palette("blue"));
+        assert_eq!(palette("blue")["selected"], "#ccccff");
+        let mut props = vec![val("accent", "multicolor"), val("theme-accent", "red")];
+        theme.apply(&mut props, &[]);
+        assert_eq!(props[0], val("accent", "#800000"));
+        assert!(props.contains(&val("dialog-padding", "12")));
+    }
+
+    #[test]
     fn what_others_get() {
         let theme = Theme::read(
             "[appearance]\nwindow-buttons = \"right\"\nscroll-arrows = true\ntitlebars = \"always\"\n\
@@ -1208,12 +1405,16 @@ mod tests {
             flag("scroll-arrows"),
         ];
         assert_eq!(props, expected);
-        let objects = theme.objects(false);
+        let objects = theme.objects("", false);
         assert_eq!(objects.len(), 1);
         assert_eq!(objects[0].0, ("palette", "palette-light".to_owned()));
         assert!(objects[0].1.contains(&val("line", "#808080")));
-        assert!(!theme.objects(true)[0].1.contains(&val("line", "#808080")));
-        let (_, listed) = theme.listed("x");
+        assert!(
+            !theme.objects("", true)[0]
+                .1
+                .contains(&val("line", "#808080"))
+        );
+        let (_, listed) = theme.listed("x", "");
         assert!(listed.contains(&val("titlebars", "always")));
         assert!(listed.contains(&val("schemes", "light")) && listed.contains(&val("name", "x")));
     }

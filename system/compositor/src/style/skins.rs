@@ -81,10 +81,14 @@ const WIDGETS: &[(&str, &str)] = &[
         "w-[4.75px] h-[7.5px] border-r-[1.75px] border-b-[1.75px] border-on-accent rotate-45 \
          -translate-y-px",
     ),
-    ("slider-track", "rounded-full bg-control"),
+    // As high as the knob, with the space around it
+    ("slider-track", "h-1 my-1.5 rounded-full bg-control"),
     ("slider-fill", "rounded-full bg-accent"),
     ("slider-fill-hover", "bg-accent-hover"),
-    ("slider-knob", "hidden"),
+    (
+        "slider-knob",
+        "self-center w-4 h-4 -ml-2 rounded-full bg-white border border-line-strong/50 shadow-sm",
+    ),
     ("slider-face", ""),
     ("slider-grip", ""),
     ("slider-ticks", "hidden"),
@@ -171,6 +175,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("select-bubble-hover", "bg-control-hover/60"),
     ("select-button", ""),
     ("select-label", ""),
+    ("select-list", ""),
+    ("select-list-item", ""),
     ("select-focus", "ring-3 ring-accent/70"),
     ("select-sign-up", "hidden"),
     ("select-sign-disabled", ""),
@@ -320,6 +326,11 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("separator", "bg-line"),
     ("toolbar", ""),
+    // Behind a toolbar with content below it, and half as high again: it only fades where the toolbar ends.
+    (
+        "toolbar-shade",
+        "bg-linear-to-b from-control/70 via-control/70 via-67% to-control/0",
+    ),
     (
         "menu",
         "p-menu rounded-menu bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
