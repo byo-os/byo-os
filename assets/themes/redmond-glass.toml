@@ -224,6 +224,7 @@ group-lines = "border-black/40 bg-[linear-gradient(to_bottom,#ffffffb3_0%,#fffff
 group-solid = "border-control-line bg-[linear-gradient(to_bottom,#f2f2f2_0%_45%,#ebebeb_45%,#cfcfcf_100%)] inside-fg-normal"
 group-disabled = "bg-none bg-white/30 border-[#adb2b5]/60 edge-none"
 group-solid-disabled = "bg-none bg-control border-[#adb2b5] edge-none"
+group-idle = "bg-none bg-white/30 border-[#adb2b5]/60 edge-none"
 group-item = "rounded-none"
 group-line = "bg-line"
 navigation = "p-[2px] rounded-full border border-[#2c4158]/70 bg-[linear-gradient(to_bottom,#1c2f4559_0%,#ffffff33_100%)] edge-[#ffffff59]"

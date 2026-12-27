@@ -21,6 +21,8 @@ const GROUP_AT: &str = "group:at";
 
 /// All that is in a group goes back or forward. The group knows that as well as its buttons.
 const IS_NAVIGATION: &str = "group:navigation";
+/// Nothing in a group can be pressed.
+const IS_IDLE: &str = "group:idle";
 
 /// Where something is in a toolbar
 const ORDER: &str = "bar:order";
@@ -64,11 +66,13 @@ pub fn put_into(props: &mut HashMap<String, String>, group: &ControlState) {
 pub struct Spot {
     at: &'static str,
     pub is_navigation: bool,
+    pub is_idle: bool,
 }
 
 /// The spots of the buttons of a group, whose props these are
 pub fn spots(buttons: &[&HashMap<String, String>]) -> Vec<Spot> {
     let is_navigation = !buttons.is_empty() && buttons.iter().all(|b| way(b).is_some());
+    let is_idle = !buttons.is_empty() && buttons.iter().all(|b| is_set(b, "disabled"));
     let last = buttons.len().saturating_sub(1);
     let spot = |i: usize| Spot {
         at: match i {
@@ -78,6 +82,7 @@ pub fn spots(buttons: &[&HashMap<String, String>]) -> Vec<Spot> {
             _ => "middle",
         },
         is_navigation,
+        is_idle,
     };
     (0..buttons.len()).map(spot).collect()
 }
@@ -98,6 +103,16 @@ pub fn put_navigation(props: &mut HashMap<String, String>, is_it: bool) -> bool 
         false => props.remove(IS_NAVIGATION),
     };
     was_it != is_it && IS_ROUND.load(Ordering::Relaxed)
+}
+
+/// Tell a group whether nothing in it can be pressed. Returns whether that is new.
+pub fn put_idle(props: &mut HashMap<String, String>, is_it: bool) -> bool {
+    let was_it = props.contains_key(IS_IDLE);
+    match is_it {
+        true => props.insert(IS_IDLE.to_owned(), String::new()),
+        false => props.remove(IS_IDLE),
+    };
+    was_it != is_it
 }
 
 /// Whether the theme has round buttons for going back and forward
@@ -212,7 +227,9 @@ fn group_class(group: &ControlState) -> String {
     // Where nothing separates them, what is selected has to stand out from it.
     let has_lines = is_set(&group.props, "separators") && !group.disabled && !is_solid;
     let lines = if has_lines { "skin-group-lines" } else { "" };
-    format!("flex-row h-tool shrink-0 overflow-clip {skins} {lines} {class} {shown}")
+    let is_idle = group.props.contains_key(IS_IDLE) && !group.disabled && !is_solid;
+    let idle = if is_idle { "skin-group-idle" } else { "" };
+    format!("flex-row h-tool shrink-0 overflow-clip {skins} {lines} {idle} {class} {shown}")
 }
 
 /// While something is dragged, there is only the space for it.

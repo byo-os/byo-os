@@ -177,11 +177,12 @@ const MOST_ACCENTS: usize = 24;
 const MOST_COLORS: usize = 64;
 
 /// Those of a palette that are in the `appearance` object, too, as daemons calculate with them
-const TOLD: [&str; 9] = [
+const TOLD: [&str; 10] = [
     "backdrop",
     "dialog-padding",
     "buttons-padding",
     "list-padding",
+    "item-size",
     "progress-block",
     "toolbar-size",
     "toolbar-md-size",

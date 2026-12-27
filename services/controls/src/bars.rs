@@ -677,11 +677,13 @@ impl Bars {
     pub fn settle_group(&self, out: Out, daemon: &mut Daemon, group: &str) -> io::Result<()> {
         let spots = self.spots(daemon, group, None);
         let is_navigation = spots.first().is_some_and(|(_, s)| s.is_navigation);
+        let is_idle = spots.first().is_some_and(|(_, s)| s.is_idle);
         frame(out, |em| {
-            if let Some(state) = daemon.get_mut(group)
-                && toolbar::put_navigation(&mut state.props, is_navigation)
-            {
-                toolbar::patch_group(em, state)?;
+            if let Some(state) = daemon.get_mut(group) {
+                let looks_new = toolbar::put_navigation(&mut state.props, is_navigation);
+                if toolbar::put_idle(&mut state.props, is_idle) || looks_new {
+                    toolbar::patch_group(em, state)?;
+                }
             }
             for (id, spot) in spots {
                 let Some(state) = daemon.get_mut(&id) else {

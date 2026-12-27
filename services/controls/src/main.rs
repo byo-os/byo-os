@@ -291,6 +291,7 @@ impl StdinHandler {
                     "dialog-padding",
                     "buttons-padding",
                     "progress-block",
+                    "item-size",
                     "list-padding",
                     "tool-size",
                     "reduced-motion",
@@ -1558,6 +1559,13 @@ impl StdinHandler {
                         Emitter::new(&mut self.stdout)
                             .frame(|em| buttons.try_for_each(|s| toolbar::patch_icon(em, s)))?;
                     }
+                }
+                "item-size" => {
+                    let line = match prop {
+                        Prop::Value { value, .. } => number(value),
+                        _ => None,
+                    };
+                    self.lists.set_line(&mut self.stdout, line)?;
                 }
                 "list-padding" => {
                     let space = match prop {
@@ -3779,6 +3787,24 @@ mod tests {
 
     /// Several buttons share a bubble, and know that they are in it.
     #[test]
+    fn lines_are_as_high_as_in_the_theme() {
+        let mut t = Test::new();
+        t.send("+appearance settings:look item-size=20");
+        has(
+            &t.send("?expand 0 app:l kind=list-view count=3"),
+            "height=60",
+        );
+        let high = t.send("?expand 1 app:h kind=list-view count=3 item-height=46");
+        has(&high, "height=138");
+        let exact = t.send("?expand 2 app:e kind=list-view count=3 item-height=26 exact");
+        has(&exact, "height=78");
+        has(
+            &t.send("+appearance settings:look"),
+            "@view app_-l-content height=84",
+        );
+    }
+
+    #[test]
     fn button_group() {
         let mut t = Test::new();
         let group = t.send("?expand 0 app:past kind=button-group separators");
@@ -3806,6 +3832,13 @@ mod tests {
             out.contains("!press ") && out.contains("app:forward"),
             "{out}"
         );
+        // Themes can show that nothing in it can be pressed.
+        assert!(!out.contains("skin-group-idle"), "{out}");
+        let out = t.send("?expand 6 app:forward kind=button in=app:past label=Forward disabled");
+        has(&out, "skin-group-idle");
+        let out = t.send("?expand 7 app:forward kind=button in=app:past label=Forward");
+        has(&out, "@view app_-past-root");
+        assert!(!out.contains("skin-group-idle"), "{out}");
         // With nothing to press, there is only an outline, and others look as always.
         let group = t.send("?expand 3 app:past kind=button-group disabled");
         assert!(

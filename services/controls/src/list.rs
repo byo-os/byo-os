@@ -144,6 +144,10 @@ const LATE: u32 = 500;
 
 /// How much space there is around the items of a list without a theme: that of `p-list`, see `THEME.md`.
 const USUAL_SPACE: f64 = 6.0;
+/// Items that aren't higher than this are one line, and can be lower in themes with small ones.
+const LINE: f64 = 28.0;
+/// They still have to have an icon.
+const LEAST_LINE: f64 = 18.0;
 
 /// How much space is around the items, in pixels. It scrolls with them.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
@@ -228,6 +232,8 @@ struct List {
     /// How wide the items can be, and how high what can be seen is.
     size: (f64, f64),
     space: Space,
+    /// How high a line is in the theme, if it says that
+    line: Option<f64>,
     /// The scroll-view that it is in.
     view: String,
     scroll: f64,
@@ -270,6 +276,8 @@ pub struct Lists {
     sequences: HashMap<&'static str, u64>,
     /// How much the theme wants around the items, if it says that.
     space: Option<f64>,
+    /// How high a line is there
+    line: Option<f64>,
     swipes: swipe::Swipes,
 }
 
@@ -454,7 +462,12 @@ impl List {
     }
 
     fn item_height(&self) -> f64 {
-        let own = self.length("item-height", if self.is_grid() { 112.0 } else { 28.0 });
+        let own = self.length("item-height", if self.is_grid() { 112.0 } else { LINE });
+        let is_exact = self.props.get("exact").is_some_and(|v| v != "false");
+        let own = match self.line {
+            Some(line) if own <= LINE && !is_exact && !self.is_grid() => own.min(line),
+            _ => own,
+        };
         if self.is_folded() {
             own.max(FOLDED)
         } else {
@@ -822,6 +835,7 @@ impl Lists {
             has_focus: false,
             size: (0.0, 0.0),
             space: Space::default(),
+            line: self.line,
             view: String::new(),
             scroll: 0.0,
             asked: None,
@@ -1016,6 +1030,29 @@ impl Lists {
             } else if !list.columns.is_empty() {
                 self.show_widths(&mut *out, &id, 0)?;
             }
+            self.refresh(&mut *out, &id)?;
+        }
+        Ok(())
+    }
+
+    /// The theme has lines of another height.
+    pub fn set_line(&mut self, out: Out, line: Option<f64>) -> io::Result<()> {
+        let line = line.map(|line| line.max(LEAST_LINE));
+        if self.line == line {
+            return Ok(());
+        }
+        self.line = line;
+        let mut changed = Vec::new();
+        for (id, list) in &mut self.lists {
+            let old = list.item_height();
+            list.line = line;
+            if list.item_height() != old {
+                let part = format!("{}-content", list.prefix);
+                changed.push((id.clone(), part, px("height", list.height())));
+            }
+        }
+        for (id, part, height) in changed {
+            Emitter::new(&mut *out).frame(|em| em.patch("view", &part, &[height]))?;
             self.refresh(&mut *out, &id)?;
         }
         Ok(())

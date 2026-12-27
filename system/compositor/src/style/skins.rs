@@ -206,6 +206,8 @@ const WIDGETS: &[(&str, &str)] = &[
         "bg-transparent bubble-0 border border-line/60",
     ),
     ("group-solid-disabled", "bg-raised/70"),
+    // Around buttons that are all disabled, although the group isn't
+    ("group-idle", ""),
     ("group-item", "rounded-full"),
     ("group-line", "bg-line"),
     // Behind a button in a group, on top of `bubble-back`: where it is in that

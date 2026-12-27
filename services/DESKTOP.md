@@ -362,6 +362,7 @@ theirs in the window, too.
 | `desktop-picture` | The path of the picture that the theme has for the desktop, with `desktop-look=own`, if there is one |
 | `overscroll`     | With `off`, what is scrolled stops at its ends, instead of going a bit further and coming back |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |
+| `item-size` | How high the theme wants a line of a list |
 | `dialog-padding`, `buttons-padding`, `list-padding` | How much space the theme wants around what is in an `alert` and between its buttons, or around the items of a list, for those who have to calculate with it |
 | `progress-block` | How wide the blocks are that the theme fills progress bars with, if it wants that |
 | `pointer-size`   | How much larger the mouse pointer is, up to `4`        |

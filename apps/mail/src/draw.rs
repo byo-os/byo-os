@@ -843,6 +843,8 @@ fn thread(mail: &Mail) -> Part {
             let props = [
                 val("count", count.to_string()),
                 val("item-height", "28"),
+                // The box is as high as that.
+                flag("exact"),
                 val("selected", at.map_or(String::new(), |i| i.to_string())),
                 val("class", "w-full"),
                 val("height", height.to_string()),

@@ -361,6 +361,7 @@ fn found(c: &Composer) -> Part {
             let props = [
                 val("count", found.people.len().to_string()),
                 val("item-height", "28"),
+                flag("exact"),
                 val("selected", found.at.to_string()),
                 val("class", "w-full flex-1 min-h-0"),
             ];

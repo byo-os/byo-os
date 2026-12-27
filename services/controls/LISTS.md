@@ -16,7 +16,7 @@ the items that can be seen, or soon will be.
 | Prop | Of | Meaning |
 |---|---|---|
 | `count` | both | how many items there are, not how many objects |
-| `item-height` | both | in pixels, the same for all. 28 in lists, 112 in grids |
+| `item-height` | both | in pixels, the same for all. 28 in lists, 112 in grids. Up to 28, it is a line, and lower in [themes](../../assets/themes/THEMES.md) whose `item-size` is, unless there is the flag `exact` |
 | `item-width` | `grid-view` | at least, 112 by default. As many as fit are next to each other |
 | `selection` | both | `none`, `single` (default) or `multiple` |
 | `selected` | both | what is selected, see below. Counts only when it changes |
