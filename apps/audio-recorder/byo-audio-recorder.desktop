@@ -5,7 +5,6 @@ GenericName=Voice and Sound Recorder
 Comment=Record with a microphone, and play and trim your recordings
 Keywords=voice;memo;microphone;record;recording;sound;audio;dictaphone;wav;
 Icon=org.byo.AudioRecorder
-X-BYO-Icon=sf:waveform
 Exec=byo-audio-recorder
 Categories=AudioVideo;Audio;Recorder;
 StartupWMClass=org.byo.AudioRecorder

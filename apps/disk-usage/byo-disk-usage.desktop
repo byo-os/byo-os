@@ -5,7 +5,6 @@ GenericName=Disk Space Analyzer
 Comment=See which files and folders take up space
 Keywords=disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective;
 Icon=org.byo.DiskUsage
-X-BYO-Icon=sf:chart.pie.fill
 Exec=byo-disk-usage %f
 Categories=System;Utility;Filesystem;
 MimeType=inode/directory;

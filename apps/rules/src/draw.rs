@@ -240,7 +240,7 @@ fn side(app: &mut App, page: &mut Page) {
                 Row::Heading(label) => props.extend([val("label", *label), flag("heading")]),
                 Row::Place(place) => {
                     props.push(val("label", title(app, place)));
-                    props.push(val("icon", icon(app, place)));
+                    props.push(val("icon", icon(place)));
                     if app.is_stuck(place) {
                         props.push(val("detail", "Not responding"));
                     }
@@ -273,7 +273,7 @@ pub fn title(app: &App, place: &Place) -> String {
     }
 }
 
-fn icon(app: &App, place: &Place) -> String {
+fn icon(place: &Place) -> String {
     let name = match place {
         Place::Activity => "sf:list.bullet.rectangle fd:utilities-system-monitor",
         Place::Test => "sf:checkmark.shield fd:security-high",
@@ -282,7 +282,7 @@ fn icon(app: &App, place: &Place) -> String {
         Place::AppRules => "sf:checklist fd:view-list-symbolic",
         Place::Profile(_) => "sf:person.badge.key fd:system-users",
         Place::Program(key) if key.starts_with("app-") => {
-            let id = app.application(key).map_or("", |a| text(a, "app-id"));
+            let id = key.strip_prefix("app-").unwrap_or(key);
             return format!("app:{id} sf:app.fill fd:application-x-executable");
         }
         Place::Program(_) => "sf:gearshape fd:system-run",
@@ -506,7 +506,7 @@ fn head(app: &App) -> Part {
         lines.push(text.to_owned());
     }
     lines.retain(|l| !l.is_empty());
-    let (title, icon) = (title(app, &app.place), icon(app, &app.place));
+    let (title, icon) = (title(app, &app.place), icon(&app.place));
     Part::new("view", "head", |id, page| {
         page.view(
             id,

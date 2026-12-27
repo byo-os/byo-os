@@ -5,7 +5,6 @@ GenericName=Card Game
 Comment=The classic Klondike card game
 Keywords=game;cards;klondike;patience;vegas;
 Icon=org.byo.Solitaire
-X-BYO-Icon=org.byo.Solitaire
 Exec=byo-solitaire
 Categories=Game;CardGame;
 StartupWMClass=org.byo.Solitaire

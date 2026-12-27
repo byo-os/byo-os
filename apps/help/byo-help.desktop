@@ -5,7 +5,6 @@ GenericName=Help and Manuals
 Comment=Learn how to use this computer and its apps, and read manual pages
 Keywords=help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips;
 Icon=org.byo.Help
-X-BYO-Icon=sf:questionmark.circle.fill
 Exec=byo-help %u
 Categories=System;Utility;
 MimeType=x-scheme-handler/help;x-scheme-handler/man;application/x-troff-man;application/x-troff-man-compressed;

@@ -5,7 +5,6 @@ GenericName=Clipboard Manager
 Comment=Find and reuse copied items
 Keywords=clipboard;copy;paste;history;snippets;
 Icon=org.byo.Clipboard
-X-BYO-Icon=sf:doc.on.clipboard
 Exec=byo-clipboard-history
 Categories=Utility;
 StartupWMClass=org.byo.Clipboard

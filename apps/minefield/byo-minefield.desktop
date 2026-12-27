@@ -5,7 +5,6 @@ GenericName=Logic Game
 Comment=Find all the mines without hitting one
 Keywords=game;mines;bombs;puzzle;logic;
 Icon=org.byo.Minefield
-X-BYO-Icon=org.byo.Minefield
 Exec=byo-minefield
 Categories=Game;LogicGame;
 StartupWMClass=org.byo.Minefield

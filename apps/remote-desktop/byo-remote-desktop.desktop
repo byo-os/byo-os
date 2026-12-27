@@ -5,7 +5,6 @@ GenericName=Remote Desktop Viewer
 Comment=View and control the screens of other computers
 Keywords=remote;desktop;screen;sharing;vnc;ssh;control;viewer;
 Icon=org.byo.RemoteDesktop
-X-BYO-Icon=sf:display
 Exec=byo-remote-desktop
 Categories=Network;RemoteAccess;
 StartupWMClass=org.byo.RemoteDesktop

@@ -5,7 +5,6 @@ GenericName=Volume Control
 Comment=Volume, input and output for each app
 Keywords=sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire;
 Icon=org.byo.Mixer
-X-BYO-Icon=sf:slider.horizontal.3
 Exec=byo-mixer
 Categories=AudioVideo;Audio;Mixer;
 StartupWMClass=org.byo.Mixer

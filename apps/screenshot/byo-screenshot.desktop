@@ -5,7 +5,6 @@ GenericName=Screenshots and Screen Recording
 Comment=Take screenshots and record the screen
 Keywords=screenshot;screen;capture;record;recorder;recording;video;snapshot;picture;
 Icon=org.byo.Screenshot
-X-BYO-Icon=sf:camera.viewfinder
 Exec=byo-screenshot
 Categories=Utility;Graphics;
 StartupWMClass=org.byo.Screenshot

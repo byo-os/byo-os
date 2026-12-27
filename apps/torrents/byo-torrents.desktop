@@ -5,7 +5,6 @@ GenericName=BitTorrent Client
 Comment=Download and share files over BitTorrent
 Keywords=torrent;bittorrent;magnet;download;p2p;share;
 Icon=org.byo.Torrents
-X-BYO-Icon=sf:arrow.down.circle
 Exec=byo-torrents %U
 Categories=Network;FileTransfer;P2P;
 MimeType=application/x-bittorrent;x-scheme-handler/magnet;

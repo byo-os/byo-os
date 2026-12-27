@@ -5,7 +5,6 @@ GenericName=Open Source Credits
 Comment=See who made the software and fonts on this computer, and their licenses
 Keywords=license;licence;copyright;credits;open source;free software;legal;about;attribution;
 Icon=text-x-copying
-X-BYO-Icon=sf:checkmark.seal.fill
 Exec=byo-licenses %u
 Categories=System;Utility;
 MimeType=x-scheme-handler/about;
