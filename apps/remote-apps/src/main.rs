@@ -1,0 +1,672 @@
+//! Opens apps of other computers, and shows how the connections to those are.
+//!
+//! `byo-remote` does all of it, see `services/remote/REMOTE.md`. This only shows its objects, and asks it for things.
+
+mod draw;
+#[cfg(test)]
+mod tests;
+
+use std::collections::HashMap;
+use std::io;
+use std::sync::mpsc;
+
+use byo::tree::ObjectTree;
+use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
+use byo_kit::objects::{is, text};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::Page;
+use byo_kit::props::{get, number};
+
+const APP: &str = "org.byo.RemoteApps";
+const SERVICE: &str = "remote:all";
+/// What we look at of others
+const TYPES: [&str; 3] = ["remote", "remote-computer", "remote-app"];
+
+/// A computer, as `byo-remote` describes it
+#[derive(Debug, Clone, Default, PartialEq)]
+struct Computer {
+    object: String,
+    id: String,
+    name: String,
+    address: String,
+    state: String,
+    note: String,
+    helper: String,
+    home: String,
+    latency: Option<u32>,
+    /// How many apps there are there that need a screen of their own
+    others: usize,
+    is_added: bool,
+    is_trying: bool,
+    has_files: bool,
+}
+
+/// An app that could be opened
+#[derive(Debug, Clone, PartialEq)]
+struct Entry {
+    id: String,
+    name: String,
+    comment: String,
+    icon: String,
+    is_kept: bool,
+}
+
+/// One that is open
+#[derive(Debug, Clone, PartialEq)]
+struct Running {
+    object: String,
+    computer: String,
+    app: String,
+    state: String,
+    can_wait: bool,
+}
+
+/// What was asked for
+enum Asked {
+    /// The apps of the computer with this ID
+    Apps(String),
+    Added,
+    /// Something of which one only hears if it fails
+    Other(&'static str),
+    /// The same, but the list is another one after it.
+    Kept(String),
+    Installed(String),
+}
+
+/// What an `alert` is about, with the ID of the computer
+#[derive(Debug, Clone, PartialEq)]
+enum Question {
+    Remove(String),
+    Install(String),
+    Command(String),
+    Note,
+}
+
+struct App {
+    out: SharedOut,
+    is_open: bool,
+    is_full: bool,
+    width: f64,
+    /// The computers are shown, if there isn't space for both.
+    is_choosing: bool,
+    tree: ObjectTree,
+    is_there: bool,
+    computers: Vec<Computer>,
+    running: Vec<Running>,
+    /// The ID of the one that is shown
+    shown: Option<String>,
+    apps: HashMap<String, Vec<Entry>>,
+    /// The IDs of those where the helper is just being copied
+    installing: Vec<String>,
+    question: Option<Question>,
+    /// The sheet for adding a computer is there, with what went wrong.
+    adding: Option<String>,
+    fields: HashMap<&'static str, String>,
+    opener: Option<String>,
+    asked: HashMap<u64, Asked>,
+    next: u64,
+    drawn: draw::Drawn,
+}
+
+fn index_of(id: &str, start: &str) -> Option<usize> {
+    id.strip_prefix(start)?.parse().ok()
+}
+
+fn read_apps(props: &[Prop]) -> Vec<Entry> {
+    let decode = byo_kit::uri::decode;
+    let one = |line: &str| {
+        let [kept, id, name, comment, icon] = line.split('\t').collect::<Vec<_>>()[..] else {
+            return None;
+        };
+        Some(Entry {
+            id: decode(id),
+            name: decode(name),
+            comment: decode(comment),
+            icon: decode(icon),
+            is_kept: kept == "kept",
+        })
+    };
+    let all = get(props, "apps").unwrap_or_default();
+    let mut all: Vec<Entry> = all.lines().filter_map(one).collect();
+    all.sort_by_key(|a| a.name.to_lowercase());
+    all
+}
+
+impl App {
+    fn new(out: SharedOut) -> Self {
+        out.batch(|em| {
+            em.observe_many(&["remote", "remote-computer", "remote-app", "opener"])?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
+        Self {
+            out,
+            is_open: false,
+            is_full: false,
+            width: 0.0,
+            is_choosing: false,
+            tree: ObjectTree::new(),
+            is_there: false,
+            computers: Vec::new(),
+            running: Vec::new(),
+            shown: None,
+            apps: HashMap::new(),
+            installing: Vec::new(),
+            question: None,
+            adding: None,
+            fields: HashMap::new(),
+            opener: None,
+            asked: HashMap::new(),
+            next: 0,
+            drawn: draw::Drawn::default(),
+        }
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn show(&mut self) {
+        if self.is_open {
+            return self.page(|page| page.message("activate", "w", &[]));
+        }
+        self.is_open = true;
+        self.page(draw::window);
+        self.draw();
+    }
+
+    fn close(&mut self) {
+        self.is_open = false;
+        self.end_question();
+        self.end_adding();
+        self.drawn = draw::Drawn::default();
+        self.page(|page| {
+            page.remove("menu", "bar");
+            page.remove("app-window", "w");
+        });
+    }
+
+    fn draw(&mut self) {
+        if !self.is_open {
+            return;
+        }
+        let mut page = Page::new(());
+        // It is only away while someone looks at the rest.
+        let mut drawn = std::mem::take(&mut self.drawn);
+        drawn.update(self, &mut page);
+        self.drawn = drawn;
+        page.send(&self.out);
+    }
+
+    // -- What there is ------------------------------------------------------------------
+
+    fn at(&self) -> Option<usize> {
+        let id = self.shown.as_ref()?;
+        self.computers.iter().position(|c| c.id == *id)
+    }
+
+    fn computer(&self) -> Option<&Computer> {
+        self.computers.get(self.at()?)
+    }
+
+    fn with_id(&self, id: &str) -> Option<&Computer> {
+        self.computers.iter().find(|c| c.id == id)
+    }
+
+    fn entries(&self) -> &[Entry] {
+        let all = self.shown.as_ref().and_then(|id| self.apps.get(id));
+        all.map_or(&[], |all| all)
+    }
+
+    fn is_narrow(&self) -> bool {
+        self.width > 0.0 && self.width < draw::NARROW
+    }
+
+    /// Look at what `byo-remote` says.
+    fn learn(&mut self) {
+        self.is_there = !self.tree.objects_of_type("remote").is_empty();
+        let computers = self.tree.objects_of_type("remote-computer").into_iter();
+        let computers = computers.map(|c| Computer {
+            object: c.id.clone(),
+            id: text(c, "computer").to_owned(),
+            name: text(c, "name").to_owned(),
+            address: text(c, "address").to_owned(),
+            state: text(c, "state").to_owned(),
+            note: text(c, "note").to_owned(),
+            helper: text(c, "helper").to_owned(),
+            home: text(c, "home").to_owned(),
+            latency: text(c, "latency").parse().ok(),
+            others: text(c, "others").parse().unwrap_or(0),
+            is_added: is(c, "added"),
+            is_trying: is(c, "trying"),
+            has_files: is(c, "files"),
+        });
+        let old = std::mem::take(&mut self.computers);
+        self.computers = computers.collect();
+        self.computers.sort_by_key(|c| c.name.to_lowercase());
+        let running = self.tree.objects_of_type("remote-app").into_iter();
+        let running = running.map(|r| Running {
+            object: r.id.clone(),
+            computer: text(r, "computer").to_owned(),
+            app: text(r, "app-id").to_owned(),
+            state: text(r, "state").to_owned(),
+            can_wait: is(r, "can-wait"),
+        });
+        self.running = running.collect();
+        self.running.sort_by(|a, b| a.object.cmp(&b.object));
+        if self.at().is_none() {
+            self.shown = self.computers.first().map(|c| c.id.clone());
+        }
+        // Another state can mean that there are other apps.
+        let is_new = |c: &&Computer| {
+            let before = old.iter().find(|o| o.id == c.id);
+            before.is_none_or(|b| (&b.helper, &b.state) != (&c.helper, &c.state))
+        };
+        let new: Vec<String> = self
+            .computers
+            .iter()
+            .filter(is_new)
+            .map(|c| c.id.clone())
+            .collect();
+        for id in new {
+            self.load(&id);
+        }
+        self.draw();
+    }
+
+    fn ask(&mut self, target: &str, kind: &str, props: &[Prop], asked: Asked) {
+        self.next += 1;
+        self.asked.insert(self.next, asked);
+        let seq = self.next;
+        self.out.batch(|em| em.request(kind, seq, target, props));
+    }
+
+    /// Ask something of a computer.
+    fn ask_of(&mut self, id: &str, kind: &str, props: &[Prop], asked: Asked) {
+        if let Some(object) = self.with_id(id).map(|c| c.object.clone()) {
+            self.ask(&object, kind, props, asked);
+        }
+    }
+
+    fn load(&mut self, id: &str) {
+        self.ask_of(id, "apps", &[], Asked::Apps(id.to_owned()));
+    }
+
+    fn answer(&mut self, asked: Asked, props: &[Prop]) {
+        let error = get(props, "error").map(|error| match get(props, "message") {
+            Some(message) => message.to_owned(),
+            None => match error {
+                "offline" => "There is no connection to this computer.".to_owned(),
+                "gone" => "It no longer exists.".to_owned(),
+                "no-app" => "No app can open this item.".to_owned(),
+                _ => "The remote apps service isn’t responding.".to_owned(),
+            },
+        });
+        match (asked, error) {
+            (Asked::Apps(id), None) => {
+                self.apps.insert(id, read_apps(props));
+            }
+            // There is another try when something changes.
+            (Asked::Apps(_), Some(_)) => {}
+            (Asked::Added, None) => {
+                self.end_adding();
+                self.shown = get(props, "computer")
+                    .map(str::to_owned)
+                    .or(self.shown.take());
+                self.is_choosing = false;
+            }
+            (Asked::Added, Some(error)) => {
+                if self.adding.is_some() {
+                    self.adding = Some(error);
+                    self.page(|page| draw::adding_note(self, page));
+                }
+            }
+            (Asked::Kept(id), error) => {
+                self.load(&id);
+                if let Some(error) = error {
+                    self.tell("Can’t change the launcher", &error);
+                }
+            }
+            (Asked::Installed(id), error) => {
+                self.installing.retain(|i| *i != id);
+                if let Some(error) = error {
+                    let name = self.with_id(&id).map_or("", |c| &c.name).to_owned();
+                    self.tell(&format!("Can’t install the helper on “{name}”"), &error);
+                }
+            }
+            (Asked::Other(title), Some(error)) => self.tell(title, &error),
+            (Asked::Other(_), None) => {}
+        }
+        self.draw();
+    }
+
+    // -- Questions -------------------------------------------------------------------------
+
+    fn question(&mut self, question: Question, alert: Alert) {
+        self.end_question();
+        self.question = Some(question);
+        self.page(|page| alert.parent("w").with("app-id", APP).put("ask", page));
+    }
+
+    fn end_question(&mut self) {
+        if self.question.take().is_some() {
+            self.page(|page| page.remove("alert", "ask"));
+        }
+    }
+
+    fn tell(&mut self, title: &str, text: &str) {
+        self.question(Question::Note, Alert::new(title).text(text));
+    }
+
+    fn answered(&mut self, answer: Answer) {
+        let question = self.question.take();
+        self.page(|page| page.remove("alert", "ask"));
+        match (question, answer.button) {
+            (Some(Question::Remove(id)), "remove") => {
+                self.ask_of(
+                    &id,
+                    "remove",
+                    &[],
+                    Asked::Other("Can’t remove this computer"),
+                );
+            }
+            (Some(Question::Install(id)), "install") => {
+                self.ask_of(&id, "install", &[], Asked::Installed(id.clone()));
+                self.installing.push(id);
+                self.draw();
+            }
+            (Some(Question::Command(id)), "run") if !answer.text.trim().is_empty() => {
+                let command = [val("command", answer.text.trim())];
+                self.ask_of(
+                    &id,
+                    "launch",
+                    &command,
+                    Asked::Other("Can’t run the command"),
+                );
+            }
+            _ => {}
+        }
+    }
+
+    // -- Adding a computer --------------------------------------------------------------------
+
+    fn start_adding(&mut self, seat: &str) {
+        if self.adding.is_none() {
+            self.adding = Some(String::new());
+            self.fields.clear();
+            self.page(draw::adding);
+        }
+        self.page(|page| page.focus("add-address", seat));
+    }
+
+    fn end_adding(&mut self) {
+        if self.adding.take().is_some() {
+            self.page(|page| page.remove("app-window", "add"));
+        }
+    }
+
+    fn add(&mut self) {
+        let props = ["address", "name", "port"].map(|name| {
+            let value = self.fields.get(name).map_or("", |v| v.trim());
+            val(name, value)
+        });
+        self.ask(SERVICE, "add", &props, Asked::Added);
+    }
+
+    // -- What people do ---------------------------------------------------------------------------
+
+    fn act(&mut self, name: &str, seat: &str) -> bool {
+        if !draw::can(self, name) {
+            return false;
+        }
+        let computer = self.computer().cloned().unwrap_or_default();
+        let id = computer.id.clone();
+        match name {
+            "add" => self.start_adding(seat),
+            "close" => self.close(),
+            "connect" => self.ask_of(&id, "connect", &[], Asked::Other("Can’t connect")),
+            "disconnect" => self.ask_of(&id, "disconnect", &[], Asked::Other("Can’t disconnect")),
+            "refresh" => self.ask_of(&id, "refresh", &[], Asked::Other("Can’t refresh the list")),
+            "files" => {
+                let Some(opener) = self.opener.clone() else {
+                    return false;
+                };
+                let props = [val("paths", computer.home), val("type", "inode/directory")];
+                self.ask(
+                    &opener,
+                    "open",
+                    &props,
+                    Asked::Other("Can’t show the files"),
+                );
+            }
+            "run" => {
+                let alert = Alert::new(&format!("Run a command on “{}”", computer.name));
+                let text = "The command has to be an app that works with BYO/OS. It quits when the connection is lost.";
+                let alert = alert
+                    .text(text)
+                    .field("", "byo-notes")
+                    .button("run", "Run")
+                    .cancel();
+                self.question(Question::Command(id), alert);
+            }
+            "remove" => {
+                let alert = Alert::new(&format!("Remove “{}”?", computer.name));
+                let text = "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on \
+                            the other computer.";
+                let alert = alert.text(text).danger("remove", "Remove").cancel();
+                self.question(Question::Remove(id), alert);
+            }
+            "install" => {
+                let alert = Alert::new(&format!("Install the helper on “{}”?", computer.name));
+                let text = "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps \
+                            them running while the connection is lost.";
+                let alert = alert.text(text).button("install", "Install").cancel();
+                self.question(Question::Install(id), alert);
+            }
+            "toolbar" => {
+                self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]));
+            }
+            "full" => {
+                let message = if self.is_full {
+                    "unfullscreen"
+                } else {
+                    "fullscreen"
+                };
+                self.page(|page| page.message(message, "w", &[]));
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// A button next to an app
+    fn act_on_app(&mut self, name: &str, at: usize) -> bool {
+        let Some((entry, id)) = self.entries().get(at).cloned().zip(self.shown.clone()) else {
+            return false;
+        };
+        let app = val("app", &*entry.id);
+        match name {
+            "open" => self.ask_of(&id, "launch", &[app], Asked::Other("Can’t open the app")),
+            "keep" => {
+                let to = val("to", if entry.is_kept { "off" } else { "on" });
+                self.ask_of(&id, "keep", &[app, to], Asked::Kept(id.clone()));
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn act_on_running(&mut self, message: &str, at: usize) -> bool {
+        let Some(running) = self.running_here().nth(at) else {
+            return false;
+        };
+        let object = running.object.clone();
+        self.page(|page| page.message(message, &object, &[]));
+        true
+    }
+
+    /// The apps of the computer that is shown
+    fn running_here(&self) -> impl Iterator<Item = &Running> {
+        let shown = self.shown.as_ref();
+        self.running
+            .iter()
+            .filter(move |r| Some(&r.computer) == shown)
+    }
+
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let seat = get(props, "seat").unwrap_or_default();
+        match (id, kind) {
+            ("main", "activate" | "open") => self.show(),
+            ("main", "action") => {
+                self.show();
+                return self.act(get(props, "name").unwrap_or_default(), seat);
+            }
+            ("main", "quit") | ("w", "close") => self.close(),
+            ("w", "configure") => {
+                self.is_full = get(props, "mode") == Some("fullscreen");
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", "w", &size));
+                }
+            }
+            ("w", "activate") => self.page(|page| page.focus("computers", seat)),
+            ("body", "resize") => {
+                self.width = number(props, "width").unwrap_or(0.0);
+                self.draw();
+            }
+            ("body", "keydown") => return self.key(props, seat),
+            ("nav", "back") => {
+                self.is_choosing = true;
+                self.draw();
+            }
+            ("computers", "select") => {
+                let at = get(props, "selected").and_then(|s| s.parse::<usize>().ok());
+                if let Some(computer) = at.and_then(|at| self.computers.get(at)) {
+                    self.shown = Some(computer.id.clone());
+                    self.is_choosing = false;
+                }
+                self.draw();
+            }
+            ("ask", "press") => self.answered(Answer::of(props)),
+            ("add", "close") | ("add-no", "press") => self.end_adding(),
+            ("add-yes", "press") => self.add(),
+            ("add-body", "keydown") => match get(props, "key") {
+                Some("Escape") => self.end_adding(),
+                Some("Enter") => self.add(),
+                _ => return false,
+            },
+            ("add-address" | "add-name" | "add-port", "input" | "change") => {
+                let name = match id {
+                    "add-address" => "address",
+                    "add-name" => "name",
+                    _ => "port",
+                };
+                let value = get(props, "value").unwrap_or_default();
+                self.fields.insert(name, value.to_owned());
+            }
+            (_, "press" | "activate") => {
+                if let Some(at) = index_of(id, "open-") {
+                    return self.act_on_app("open", at);
+                }
+                if let Some(at) = index_of(id, "keep-") {
+                    return self.act_on_app("keep", at);
+                }
+                if let Some(at) = index_of(id, "quit-") {
+                    return self.act_on_running("end", at);
+                }
+                if let Some(at) = index_of(id, "again-") {
+                    return self.act_on_running("reopen", at);
+                }
+                return match id.split_once('-') {
+                    Some(("do" | "menu", name)) => self.act(name, seat),
+                    _ => false,
+                };
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn key(&mut self, props: &[Prop], seat: &str) -> bool {
+        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
+        let is_it = |keys: &str| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props);
+        if let Some((name, ..)) = items.find(|(_, _, keys)| is_it(keys)) {
+            return self.act(name, seat);
+        }
+        if get(props, "key") == Some("Escape") && self.is_narrow() && !self.is_choosing {
+            self.is_choosing = true;
+            self.draw();
+            return true;
+        }
+        false
+    }
+
+    /// Returns whether to go on.
+    fn command(&mut self, command: Command) -> bool {
+        match command {
+            Command::Upsert { kind, id, .. } if kind == "opener" => {
+                self.opener = Some(id.to_string());
+                self.draw();
+            }
+            Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Response { seq, props, .. } => {
+                if let Some(asked) = self.asked.remove(&seq) {
+                    self.answer(asked, &props);
+                }
+            }
+            Command::Request { kind, seq, .. } => {
+                let answer = [val("error", "unhandled")];
+                self.out
+                    .batch(|em| em.response(kind.as_str(), seq, &answer));
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let id = id.rsplit(':').next().unwrap_or_default();
+                let handled = self.event(kind.as_str(), id, &props);
+                let answer = [val("handled", handled.to_string())];
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
+                return self.is_open;
+            }
+            _ => {}
+        }
+        true
+    }
+
+    /// Returns whether to go on.
+    fn commands(&mut self, commands: Vec<Command>) -> bool {
+        let is_theirs = |c: &Command| match c {
+            Command::Upsert { kind, .. }
+            | Command::Patch { kind, .. }
+            | Command::Destroy { kind, .. } => TYPES.iter().any(|t| *kind == **t),
+            _ => false,
+        };
+        let theirs: Vec<_> = commands.iter().filter(|c| is_theirs(c)).cloned().collect();
+        if !theirs.is_empty() {
+            self.tree.apply(&theirs, str::to_owned, |_, _| ());
+            self.learn();
+        }
+        commands.into_iter().all(|c| self.command(c))
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let (sender, inputs) = mpsc::channel();
+    let mut app = App::new(SharedOut::new(io::stdout()));
+    std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
+    app.show();
+    if std::env::args().any(|a| a == "--add") {
+        app.act("add", "");
+    }
+    for commands in inputs {
+        if !app.commands(commands) {
+            break;
+        }
+    }
+}

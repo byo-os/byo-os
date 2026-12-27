@@ -1,0 +1,165 @@
+use super::*;
+use byo_kit::out::test_out;
+
+struct Test {
+    app: App,
+    take: Box<dyn Fn() -> String>,
+}
+
+impl Test {
+    fn new() -> Self {
+        let (out, take) = test_out();
+        let mut test = Self {
+            app: App::new(out),
+            take: Box::new(take),
+        };
+        test.app.show();
+        test.send("+opener apps:opener +remote remote:all");
+        test
+    }
+
+    fn send(&mut self, payload: &str) -> bool {
+        self.app.commands(byo::parser::parse(payload).unwrap())
+    }
+
+    #[track_caller]
+    fn has(&self, all: &[&str]) -> String {
+        let out = (self.take)();
+        for one in all {
+            assert!(out.contains(one), "no {one} in {out}");
+        }
+        out
+    }
+
+    /// The number of the last request of a kind
+    fn seq(out: &str, kind: &str) -> u64 {
+        let start = format!("?{kind} ");
+        let rest = out.rsplit(&start).next().unwrap();
+        rest.split(' ').next().unwrap().parse().unwrap()
+    }
+
+    fn office(&mut self, more: &str) {
+        self.send(&format!(
+            "+remote-computer remote:c-office computer=office name=Office address=\"ana@office\" {more}"
+        ));
+    }
+}
+
+#[test]
+fn without_computers() {
+    let mut test = Test::new();
+    test.has(&["No Computers", "Add Computer…"]);
+    test.send("!press 0 do-add");
+    test.has(&[
+        "+app-window add",
+        "+text-field add-address",
+        ".focus add-address",
+    ]);
+    test.send("!input 0 add-address value=\"-x\" !press 1 add-yes");
+    let out = test.has(&["?add ", "address=-x"]);
+    let seq = Test::seq(&out, "add");
+    test.send(&format!(
+        ".add {seq} error=failed message=\"Enter an address.\""
+    ));
+    test.has(&["Enter an address."]);
+    test.send("!press 2 add-yes");
+    let seq = Test::seq(&(test.take)(), "add");
+    test.send(&format!(".add {seq} computer=office"));
+    test.has(&["-app-window add"]);
+    assert_eq!(test.app.shown.as_deref(), Some("office"));
+}
+
+#[test]
+fn connecting() {
+    let mut test = Test::new();
+    test.office("state=off helper=unknown added");
+    test.has(&["label=Office", "Not connected", "label=Connect"]);
+    test.send("!press 0 do-connect");
+    test.has(&["?connect ", " remote:c-office"]);
+    test.office(
+        "state=connected latency=12 helper=missing files home=\"remote://office/home/ana\"",
+    );
+    test.has(&[
+        "Connected, 12 ms",
+        "label=Disconnect",
+        "The helper isn’t installed",
+    ]);
+    test.send("!press 1 do-files");
+    test.has(&[
+        "?open ",
+        " apps:opener paths=remote://office/home/ana type=inode/directory",
+    ]);
+    test.office("state=lost trying helper=missing");
+    test.has(&["Reconnecting…", "label=Reconnect"]);
+}
+
+#[test]
+fn installing_the_helper() {
+    let mut test = Test::new();
+    test.office("state=connected helper=missing");
+    (test.take)();
+    test.send("!press 0 do-install");
+    test.has(&["Install the helper on “Office”?"]);
+    test.send("!press 1 ask button=cancel");
+    assert!(!(test.take)().contains("?install"));
+    test.send("!press 2 do-install !press 3 ask button=install");
+    let out = test.has(&["?install ", "Installing the helper…"]);
+    let seq = Test::seq(&out, "install");
+    test.send(&format!(
+        ".install {seq} error=failed message=\"No space.\""
+    ));
+    test.has(&["Can’t install the helper on “Office”", "No space."]);
+}
+
+#[test]
+fn apps_of_a_computer() {
+    let mut test = Test::new();
+    test.office("state=connected helper=installed others=3");
+    let seq = Test::seq(&(test.take)(), "apps");
+    let apps = r"-\tnotes\tNotes\tWrite%20it%20down\torg.byo.Notes\nkept\tb\tAlbum\t\t/usr/b.png";
+    test.send(&format!(".apps {seq} apps=\"{apps}\""));
+    test.has(&[
+        "label=Album",
+        "Write it down",
+        "Remove from Launcher",
+        "3 other apps don’t work with BYO/OS.",
+    ]);
+    test.send("!press 0 open-1");
+    test.has(&["?launch ", " remote:c-office app=notes"]);
+    test.send("!press 1 keep-0");
+    test.has(&["?keep ", "app=b to=off"]);
+    test.send(
+        "+remote-app remote:s1 computer=office app-id=remote.office.notes state=gone can-wait",
+    );
+    test.has(&["Open apps", "No longer running", "Open Again"]);
+    test.send("!press 2 again-0");
+    test.has(&[".reopen remote:s1"]);
+    test.send("!press 3 quit-0");
+    test.has(&[".end remote:s1"]);
+}
+
+#[test]
+fn commands_and_removing() {
+    let mut test = Test::new();
+    test.office("state=off added");
+    (test.take)();
+    test.send("!press 0 do-run");
+    test.has(&["Run a command on “Office”"]);
+    test.send("!press 1 ask button=run text=\"byo-notes --new\"");
+    test.has(&["?launch ", "command=\"byo-notes --new\""]);
+    test.send("!activate 0 menu-remove");
+    test.has(&["Remove “Office”?", "danger=remove"]);
+    test.send("!press 2 ask button=remove");
+    test.has(&["?remove ", " remote:c-office"]);
+    // One from the configuration of SSH can't be removed here.
+    test.office("state=off");
+    test.send("!activate 1 menu-remove");
+    assert!(!(test.take)().contains("Remove “"));
+}
+
+#[test]
+fn closing_ends_it() {
+    let mut test = Test::new();
+    assert!(!test.send("!close 0 w"));
+    test.has(&["-app-window w"]);
+}

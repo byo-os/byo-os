@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Remote Apps
+GenericName=Remote Apps
+Comment=Apps and files on other computers
+Keywords=remote;ssh;server;computer;sftp;network;
+Icon=org.byo.RemoteApps
+Exec=byo-remote-apps
+Categories=Network;RemoteAccess;
+StartupWMClass=org.byo.RemoteApps
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=add;
+
+[Desktop Action add]
+Name=Add Computer…
+Exec=byo-remote-apps --add

@@ -1,0 +1,1476 @@
+//! Which computers there are, how it is with them, and the apps of theirs that are open here. All of it happens in one
+//! thread; what takes long is in others, and comes back as an [`Input`].
+
+use std::collections::BTreeMap;
+use std::io::Write;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+use byo::tree::ObjectTree;
+use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
+use byo_kit::objects::text;
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::Page;
+use byo_kit::props::get;
+use byo_remote_helper::{encode, is_token};
+
+use crate::connection::{Change, Connection, Helper, Line, pause};
+use crate::entries::{self, App, Entries};
+use crate::hosts::{self, Added, Computer, Store};
+use crate::source::Source;
+use crate::ssh::{self, Prompt, Why};
+use crate::tasks::{Done, Task};
+use crate::{door, place};
+
+/// What asks people in all other cases
+const OPENER: &str = "apps:opener";
+
+/// How often to see whether there are other computers in `~/.ssh/config`
+const LOOK: Duration = Duration::from_secs(10);
+
+/// How long `byo-apps` may take to see a new file
+const PATIENCE: Duration = Duration::from_secs(15);
+
+/// So many apps may wait to be ended when there is a connection again.
+const MOST_STOPS: usize = 64;
+
+/// Where one of our own programs hears us
+pub type Door = Box<dyn Write + Send>;
+
+pub enum Input {
+    Commands(Vec<Command>),
+    /// About an attempt to connect to a computer
+    Change(String, u64, Change),
+    Done(String, Done),
+    /// One of our own programs, see `door.rs`
+    Came(usize, Door),
+    Said(usize, Vec<String>),
+    Left(usize),
+    End,
+}
+
+pub type Connect = Box<dyn Fn(&Computer, u64, bool) -> Option<Connection>>;
+pub type Run = Box<dyn Fn(String, Line, Task)>;
+
+/// What can't be done in tests
+pub struct Outside {
+    /// The number is that of the attempt. The other one says whether someone asked for it.
+    pub connect: Connect,
+    pub run: Run,
+    pub home: PathBuf,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum State {
+    Off,
+    Connecting,
+    Connected,
+    /// There was a connection, and people haven't ended it.
+    Lost,
+    /// It couldn't be made.
+    Failed,
+}
+
+struct Host {
+    computer: Computer,
+    state: State,
+    connection: Option<Connection>,
+    attempt: u64,
+    by_hand: bool,
+    line: Option<Line>,
+    latency: Option<u32>,
+    helper: Helper,
+    note: String,
+    tries: u32,
+    next_try: Option<Instant>,
+    /// Apps that are still to be ended there
+    stops: Vec<String>,
+    /// What others were told last
+    said: Vec<Prop>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Shown {
+    Waiting,
+    On,
+    Lost,
+    Gone,
+}
+
+/// An app of another computer that is open here
+struct Session {
+    door: Door,
+    client: String,
+    computer: String,
+    app: String,
+    /// It goes on there while the connection is lost.
+    can_wait: bool,
+    state: Shown,
+    /// Open it again once it has ended here.
+    again: bool,
+    said: Vec<Prop>,
+}
+
+enum Question {
+    /// `ssh` waits for the answer at this door.
+    Ssh(usize, Door, Prompt),
+    /// `ssh` only says something, until it ends this itself. The computer that it is about
+    /// The message stays for as long as the program that ssh started for it, so its door is kept open.
+    Say(usize, #[expect(dead_code)] Door, String),
+    Link(usize, String),
+    /// There is no connection. Whether to try again
+    Failed(String),
+    /// It only says something.
+    Note,
+}
+
+/// An app that opens as soon as `byo-apps` knows it
+struct Opening {
+    app_id: String,
+    paths: Vec<String>,
+    since: Instant,
+}
+
+pub struct Service {
+    out: SharedOut,
+    source: Arc<Source>,
+    store: Store,
+    entries: Entries,
+    outside: Outside,
+    hosts: BTreeMap<String, Host>,
+    sessions: BTreeMap<usize, Session>,
+    /// Doors where nobody has said yet who it is
+    doors: BTreeMap<usize, Door>,
+    questions: BTreeMap<u64, Question>,
+    opening: Vec<Opening>,
+    /// What `byo-apps` knows
+    tree: ObjectTree,
+    next: u64,
+    attempts: u64,
+    looked: Instant,
+}
+
+/// The object of a computer
+fn object_of(id: &str) -> String {
+    format!("c-{id}")
+}
+
+/// Whether an icon has a name that we have a picture of, so nobody has to get it from there
+fn is_known_icon(name: &str) -> bool {
+    name.starts_with("org.byo.")
+}
+
+impl Service {
+    pub fn new(
+        out: SharedOut,
+        source: Arc<Source>,
+        store: Store,
+        entries: Entries,
+        outside: Outside,
+    ) -> Self {
+        out.batch(|em| {
+            em.observe("application")?;
+            em.upsert("remote", "all", &[] as &[Prop])
+        });
+        let mut new = Self {
+            out,
+            source,
+            store,
+            entries,
+            outside,
+            hosts: BTreeMap::new(),
+            sessions: BTreeMap::new(),
+            doors: BTreeMap::new(),
+            questions: BTreeMap::new(),
+            opening: Vec::new(),
+            tree: ObjectTree::new(),
+            next: 0,
+            attempts: 0,
+            looked: Instant::now(),
+        };
+        new.look();
+        new
+    }
+
+    pub fn hear(&mut self, input: Input, now: Instant) {
+        match input {
+            Input::Commands(commands) => {
+                for command in commands {
+                    self.command(command, now);
+                }
+            }
+            Input::Change(id, attempt, change) => self.change(&id, attempt, change, now),
+            Input::Done(id, done) => self.done(&id, done, now),
+            Input::Came(number, door) => drop(self.doors.insert(number, door)),
+            Input::Said(number, words) => self.said(number, &words),
+            Input::Left(number) => self.left(number, now),
+            Input::End => {}
+        }
+    }
+
+    pub fn tick(&mut self, now: Instant) {
+        if now.duration_since(self.looked) > LOOK {
+            self.looked = now;
+            self.look();
+        }
+        let is_due = |h: &&Host| h.next_try.is_some_and(|t| t <= now);
+        let due = self.hosts.values().filter(is_due);
+        let due: Vec<String> = due.map(|h| h.computer.id.clone()).collect();
+        for id in due {
+            self.connect(&id, false);
+        }
+        let is_late = |o: &Opening| now.duration_since(o.since) > PATIENCE;
+        let late: Vec<_> = self.opening.extract_if(.., |o| is_late(o)).collect();
+        for opening in late {
+            let name = self.app_name(&opening.app_id);
+            let alert = Alert::new(&format!("Can’t open “{name}”"));
+            self.ask(
+                alert.text("The app wasn’t added to this computer in time."),
+                Question::Note,
+            );
+        }
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    // -- Computers ----------------------------------------------------------------------
+
+    /// Take over which computers there are.
+    fn look(&mut self) {
+        let config = hosts::of_config(&self.outside.home);
+        let all = hosts::all(&self.store.added, &config);
+        let is_same =
+            |a: &Computer, b: &Computer| (&a.id, &a.address, a.port) == (&b.id, &b.address, b.port);
+        let is_gone = |h: &Host| !all.iter().any(|c| is_same(c, &h.computer));
+        let gone = self.hosts.values().filter(|h| is_gone(h));
+        let gone: Vec<String> = gone.map(|h| h.computer.id.clone()).collect();
+        for id in gone {
+            self.source.disconnect(&id);
+            self.hosts.remove(&id);
+            self.page(|page| page.remove("remote-computer", &object_of(&id)));
+        }
+        for computer in all {
+            let id = computer.id.clone();
+            match self.hosts.get_mut(&id) {
+                Some(host) => host.computer = computer,
+                None => {
+                    let host = Host {
+                        computer,
+                        state: State::Off,
+                        connection: None,
+                        attempt: 0,
+                        by_hand: false,
+                        line: None,
+                        latency: None,
+                        helper: Helper::Unknown,
+                        note: String::new(),
+                        tries: 0,
+                        next_try: None,
+                        stops: Vec::new(),
+                        said: Vec::new(),
+                    };
+                    self.hosts.insert(id.clone(), host);
+                }
+            }
+            self.show(&id);
+        }
+    }
+
+    /// Tell others how it is with a computer, if that is new.
+    fn show(&mut self, id: &str) {
+        let Some(host) = self.hosts.get_mut(id) else {
+            return;
+        };
+        let state = match host.state {
+            State::Off => "off",
+            State::Connecting => "connecting",
+            State::Connected => "connected",
+            State::Lost => "lost",
+            State::Failed => "failed",
+        };
+        let mut props = vec![
+            val("computer", id),
+            val("name", &*host.computer.name),
+            val("address", &*host.computer.address),
+            val("state", state),
+        ];
+        props.extend(host.computer.port.map(|p| val("port", p.to_string())));
+        props.extend(host.computer.is_added.then(|| flag("added")));
+        let is_trying = host.state != State::Connected
+            && (host.connection.is_some() || host.next_try.is_some());
+        props.extend(is_trying.then(|| flag("trying")));
+        if !host.note.is_empty() {
+            props.push(val("note", &*host.note));
+        }
+        if host.state == State::Connected {
+            props.extend(host.latency.map(|l| val("latency", l.to_string())));
+            props.push(val(
+                "home",
+                place::of(id, host.line.as_ref().map_or("/", |l| &l.home)),
+            ));
+            props.extend(
+                host.line
+                    .as_ref()
+                    .and_then(|l| l.sftp.as_ref())
+                    .map(|_| flag("files")),
+            );
+        }
+        let helper = match &host.helper {
+            Helper::Unknown => "unknown",
+            Helper::Missing => "missing",
+            Helper::Old => "old",
+            Helper::There(listed) => {
+                props.push(val("others", listed.others.to_string()));
+                "installed"
+            }
+        };
+        props.push(val("helper", helper));
+        if host.said != props {
+            self.out
+                .batch(|em| em.upsert("remote-computer", &object_of(id), &props));
+            host.said = props;
+        }
+        let sessions = self.sessions.iter().filter(|(_, s)| s.computer == id);
+        let sessions: Vec<usize> = sessions.map(|(number, _)| *number).collect();
+        for number in sessions {
+            self.show_session(number);
+        }
+    }
+
+    fn connect(&mut self, id: &str, by_hand: bool) {
+        self.attempts += 1;
+        let Some(host) = self.hosts.get_mut(id) else {
+            return;
+        };
+        let is_enough = host.connection.is_some() && (host.by_hand || !by_hand);
+        if host.state == State::Connected || is_enough {
+            return;
+        }
+        host.attempt = self.attempts;
+        host.by_hand = by_hand;
+        host.next_try = None;
+        host.note.clear();
+        if host.state != State::Lost {
+            host.state = State::Connecting;
+        }
+        // The one before ends with this.
+        host.connection = (self.outside.connect)(&host.computer, self.attempts, by_hand);
+        self.show(id);
+    }
+
+    fn disconnect(&mut self, id: &str) {
+        let Some(host) = self.hosts.get_mut(id) else {
+            return;
+        };
+        host.connection = None;
+        // What it still says doesn't count.
+        host.attempt = 0;
+        host.state = State::Off;
+        host.next_try = None;
+        host.line = None;
+        host.latency = None;
+        host.note.clear();
+        self.source.disconnect(id);
+        self.show(id);
+    }
+
+    fn change(&mut self, id: &str, attempt: u64, change: Change, now: Instant) {
+        let Some(host) = self.hosts.get_mut(id).filter(|h| h.attempt == attempt) else {
+            return;
+        };
+        match change {
+            Change::Up(line) => {
+                host.state = State::Connected;
+                host.tries = 0;
+                host.latency = None;
+                host.note.clear();
+                host.line = Some(line.clone());
+                if let Some(sftp) = &line.sftp {
+                    self.source
+                        .connect(id, &host.computer.name, &line.home, sftp.clone(), None);
+                }
+                for token in std::mem::take(&mut host.stops) {
+                    (self.outside.run)(id.to_owned(), line.clone(), Task::Stop(token));
+                }
+                for session in self.sessions.values_mut() {
+                    if session.computer == id
+                        && matches!(session.state, Shown::Waiting | Shown::Lost)
+                    {
+                        session.go(&line);
+                    }
+                }
+            }
+            Change::Latency(new) => {
+                self.source.set_latency(id, new);
+                // Small changes tell nobody anything.
+                let is_new = host
+                    .latency
+                    .is_none_or(|old| old.abs_diff(new) > 5 + old / 4);
+                if !is_new {
+                    return;
+                }
+                host.latency = Some(new);
+            }
+            Change::Apps(helper) => host.helper = helper,
+            Change::Down(why) => {
+                let was_there = matches!(host.state, State::Connected | State::Lost);
+                host.connection = None;
+                host.attempt = 0;
+                host.line = None;
+                host.latency = None;
+                let name = &host.computer.name;
+                host.note = match (was_there, why) {
+                    // Nobody is asked for a password without having done anything.
+                    (true, Why::Rejected | Why::NotTrusted) if !host.by_hand => {
+                        "Reconnect to sign in again.".into()
+                    }
+                    _ if was_there && why.can_pass() => String::new(),
+                    _ => why.text(name, &host.computer.address),
+                };
+                host.state = if was_there {
+                    State::Lost
+                } else {
+                    State::Failed
+                };
+                if was_there && why.can_pass() {
+                    host.next_try = Some(now + pause(host.tries));
+                    host.tries += 1;
+                }
+                self.source.lose(id);
+                let is_waited_for = |s: &Session| s.computer == id && s.state == Shown::Waiting;
+                let is_asked = !was_there || host.by_hand;
+                if is_asked && self.sessions.values().any(is_waited_for) {
+                    let (title, text) = (format!("Can’t connect to “{name}”"), host.note.clone());
+                    let text = if text == title {
+                        String::new()
+                    } else {
+                        with_period(&text)
+                    };
+                    let alert = Alert::new(&title)
+                        .text(&text)
+                        .button("again", "Try Again")
+                        .cancel();
+                    self.ask(alert, Question::Failed(id.to_owned()));
+                }
+            }
+        }
+        self.show(id);
+    }
+
+    fn done(&mut self, id: &str, done: Done, now: Instant) {
+        match done {
+            Done::Nothing => {}
+            Done::Apps(helper) => self.set_helper(id, helper),
+            Done::Installed(seq, result) => {
+                let props = match result {
+                    Ok(helper) => {
+                        self.set_helper(id, helper);
+                        Vec::new()
+                    }
+                    Err(why) => vec![val("error", "failed"), val("message", why)],
+                };
+                self.out.batch(|em| em.response("install", seq, &props));
+            }
+            Done::Icon(app) => {
+                let all = self.entries.of(id);
+                if let Some(entry) = all.iter().find(|e| e.app.id == app.id) {
+                    self.put(id, &app, entry.is_kept);
+                }
+            }
+            Done::Opener(path, Some(app)) => self.open(id, &app, vec![place::of(id, &path)], now),
+            Done::Opener(path, None) => {
+                let name = place::above(&path).map_or(&*path, |(_, name)| name);
+                let computer = self.name_of(id);
+                let alert = Alert::new(&format!("Can’t open “{name}”"));
+                let text =
+                    format!("No app on “{computer}” that works with BYO/OS can open this file.");
+                self.ask(alert.text(&text), Question::Note);
+            }
+        }
+    }
+
+    fn set_helper(&mut self, id: &str, helper: Helper) {
+        if let Some(host) = self.hosts.get_mut(id) {
+            host.helper = helper;
+            self.show(id);
+        }
+    }
+
+    fn name_of(&self, id: &str) -> String {
+        let host = self.hosts.get(id);
+        host.map_or_else(|| id.to_owned(), |h| h.computer.name.clone())
+    }
+
+    fn run(&self, id: &str, task: Task) -> bool {
+        let line = self.hosts.get(id).and_then(|h| h.line.clone());
+        let is_there = line.is_some();
+        if let Some(line) = line {
+            (self.outside.run)(id.to_owned(), line, task);
+        }
+        is_there
+    }
+
+    // -- Apps ------------------------------------------------------------------------------
+
+    fn app_name(&self, app_id: &str) -> String {
+        let Some((id, app)) = entries::parts(app_id) else {
+            return app_id.to_owned();
+        };
+        let all = self.entries.of(id);
+        let entry = all.into_iter().find(|e| e.app.id == app);
+        entry.map_or_else(|| app.to_owned(), |e| e.app.name)
+    }
+
+    fn put(&self, id: &str, app: &App, is_kept: bool) {
+        let name = self.name_of(id);
+        if let Err(e) = self.entries.put((id, &name), app, is_kept) {
+            tracing::error!("can't add {}: {e}", app.id);
+        }
+    }
+
+    /// Make an app known here, with its icon.
+    fn know(&self, id: &str, app: &App, is_kept: bool) {
+        self.put(id, app, is_kept);
+        let end = ["png", "svg"]
+            .into_iter()
+            .find(|end| app.icon_file.ends_with(&format!(".{end}")));
+        if let Some(end) = end.filter(|_| !is_known_icon(&app.icon)) {
+            let to = self.entries.icon(id, &app.id, end);
+            let app = app.clone();
+            self.run(id, Task::Icon { app, to });
+        }
+    }
+
+    /// Open an app as any other: `byo-apps` starts it, or brings it to the front.
+    fn open(&mut self, id: &str, app: &App, paths: Vec<String>, now: Instant) {
+        let all = self.entries.of(id);
+        let is_kept = all.iter().any(|e| e.app.id == app.id && e.is_kept);
+        self.know(id, app, is_kept);
+        self.opening.push(Opening {
+            app_id: entries::app_id(id, &app.id),
+            paths,
+            since: now,
+        });
+        self.open_known();
+    }
+
+    fn open_known(&mut self) {
+        let known = self.tree.objects_of_type("application").into_iter();
+        let known: Vec<(String, String)> = known
+            .map(|o| (text(o, "app-id").to_owned(), o.id.clone()))
+            .collect();
+        let object = |app_id: &str| {
+            known
+                .iter()
+                .find(|(id, _)| id == app_id)
+                .map(|(_, o)| o.clone())
+        };
+        for opening in self.opening.extract_if(.., |o| object(&o.app_id).is_some()) {
+            let Some(target) = object(&opening.app_id) else {
+                continue;
+            };
+            self.next += 1;
+            let mut props = Vec::new();
+            if !opening.paths.is_empty() {
+                props.push(val("paths", opening.paths.join("\n")));
+            }
+            let seq = self.next;
+            self.out
+                .batch(|em| em.request("launch", seq, &target, &props));
+        }
+    }
+
+    /// The app that a request is about: one that is there, or a command
+    fn wanted(&self, id: &str, props: &[Prop]) -> Option<App> {
+        if let Some(line) = get(props, "command") {
+            return entries::of_command(line);
+        }
+        let app = get(props, "app")?;
+        if let Some(Helper::There(listed)) = self.hosts.get(id).map(|h| &h.helper)
+            && let Some(found) = listed.apps.iter().find(|a| a.id == app)
+        {
+            return Some(found.clone());
+        }
+        let all = self.entries.of(id);
+        all.into_iter().find(|e| e.app.id == app).map(|e| e.app)
+    }
+
+    /// One line for each app: whether it is in the launcher, and then its ID, name, comment and icon, all encoded.
+    fn apps(&self, id: &str) -> Vec<Prop> {
+        let known = self.entries.of(id);
+        let is_kept = |app: &App| known.iter().any(|e| e.app.id == app.id && e.is_kept);
+        let mut all: Vec<App> = match self.hosts.get(id).map(|h| &h.helper) {
+            Some(Helper::There(listed)) => listed.apps.clone(),
+            _ => Vec::new(),
+        };
+        // Those in the launcher can be opened, also without a connection.
+        for entry in known.iter().filter(|e| e.is_kept) {
+            if !all.iter().any(|a| a.id == entry.app.id) {
+                all.push(entry.app.clone());
+            }
+        }
+        let line = |app: &App| {
+            let kept = if is_kept(app) { "kept" } else { "-" };
+            let fields = [&app.id, &app.name, &app.comment, &app.icon].map(|f| encode(f));
+            format!("{kept}\t{}", fields.join("\t"))
+        };
+        let lines: Vec<String> = all.iter().map(line).collect();
+        vec![val("apps", lines.join("\n"))]
+    }
+
+    // -- Requests ----------------------------------------------------------------------------
+
+    fn command(&mut self, command: Command, now: Instant) {
+        match command {
+            Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } => {
+                let target = targets
+                    .first()
+                    .map(|t| t.rsplit(':').next().unwrap_or_default());
+                let answer =
+                    self.request(kind.as_str(), seq, target.unwrap_or_default(), &props, now);
+                if let Some(answer) = answer {
+                    self.out
+                        .batch(|em| em.response(kind.as_str(), seq, &answer));
+                }
+            }
+            Command::Response { kind, props, .. } => {
+                if let Some(error) = get(&props, "error") {
+                    tracing::warn!("{} didn't work: {error}", kind.as_str());
+                }
+            }
+            Command::Message { kind, target, .. } => {
+                let number = target.rsplit(':').next().and_then(|t| t.strip_prefix('s'));
+                if let Some(number) = number.and_then(|n| n.parse().ok()) {
+                    self.message(kind.as_str(), number);
+                }
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let number = id.rsplit(':').next().and_then(|t| t.strip_prefix('q'));
+                if kind.as_str() == "press"
+                    && let Some(number) = number.and_then(|n| n.parse().ok())
+                {
+                    self.answered(number, Answer::of(&props));
+                }
+                self.out
+                    .batch(|em| em.ack(kind.as_str(), seq, &[val("handled", "true")]));
+            }
+            other @ (Command::Upsert { .. } | Command::Patch { .. } | Command::Destroy { .. }) => {
+                self.tree.apply(&[other], str::to_owned, |_, _| ());
+                self.open_known();
+            }
+            _ => {}
+        }
+    }
+
+    /// `None` if the answer comes later
+    fn request(
+        &mut self,
+        kind: &str,
+        seq: u64,
+        target: &str,
+        props: &[Prop],
+        now: Instant,
+    ) -> Option<Vec<Prop>> {
+        let error = |word: &str| Some(vec![val("error", word)]);
+        if target == "all" {
+            return match kind {
+                "add" => Some(self.add(props)),
+                _ => error("unhandled"),
+            };
+        }
+        let id = target.strip_prefix("c-").unwrap_or_default().to_owned();
+        if !self.hosts.contains_key(&id) {
+            return error("gone");
+        }
+        match kind {
+            "connect" => self.connect(&id, true),
+            "disconnect" => self.disconnect(&id),
+            "remove" => {
+                let host = &self.hosts[&id];
+                if !host.computer.is_added {
+                    return error("unsupported");
+                }
+                let computer = host.computer.clone();
+                if let Err(e) = self.store.remove(&computer) {
+                    return Some(failed(&format!(
+                        "The list of computers couldn’t be saved: {e}"
+                    )));
+                }
+                self.disconnect(&id);
+                self.look();
+                if !self.hosts.contains_key(&id) {
+                    self.entries.remove_all(&id);
+                }
+            }
+            "apps" => return Some(self.apps(&id)),
+            "refresh" => {
+                self.run(&id, Task::Apps);
+            }
+            "launch" => match self.wanted(&id, props) {
+                Some(app) => self.open(&id, &app, Vec::new(), now),
+                None => return error("gone"),
+            },
+            "keep" => {
+                let Some(app) = self.wanted(&id, props) else {
+                    return error("gone");
+                };
+                match get(props, "to") {
+                    Some("off") => self.entries.remove(&id, &app.id),
+                    _ => self.know(&id, &app, true),
+                }
+            }
+            "install" => {
+                return match self.run(&id, Task::Install(seq)) {
+                    true => None,
+                    false => error("offline"),
+                };
+            }
+            _ => return error("unhandled"),
+        }
+        Some(Vec::new())
+    }
+
+    fn add(&mut self, props: &[Prop]) -> Vec<Prop> {
+        let text = |name| get(props, name).unwrap_or_default().trim().to_owned();
+        let (address, port) = (text("address"), text("port"));
+        if !hosts::is_address(&address) {
+            return failed(
+                "Enter an address such as office.example.com or ana@office.example.com.",
+            );
+        }
+        let port = match port.parse::<u16>() {
+            Ok(port) if port > 0 => Some(port),
+            _ if port.is_empty() => None,
+            _ => return failed("The port has to be a number from 1 to 65535."),
+        };
+        let new = Added {
+            name: byo_kit::out::clean(&text("name"), 60).replace('\n', " "),
+            address: address.clone(),
+            port,
+        };
+        if let Err(e) = self.store.add(new) {
+            return failed(&format!("The list of computers couldn’t be saved: {e}"));
+        }
+        self.look();
+        let mut hosts = self.hosts.values().map(|h| &h.computer);
+        let id = hosts
+            .find(|c| c.address == address && c.port == port)
+            .map(|c| c.id.clone());
+        id.map_or_else(Vec::new, |id| vec![val("computer", id)])
+    }
+
+    // -- Apps that are open --------------------------------------------------------------------
+
+    /// What the window daemon wants, as someone has pressed a button in a window
+    fn message(&mut self, kind: &str, number: usize) {
+        let Some(session) = self.sessions.get_mut(&number) else {
+            return;
+        };
+        let id = session.computer.clone();
+        match kind {
+            "reconnect" => self.connect(&id, true),
+            "end" => session.quit(),
+            "reopen" => {
+                session.again = true;
+                session.quit();
+            }
+            _ => {}
+        }
+    }
+
+    fn show_session(&mut self, number: usize) {
+        let Some(session) = self.sessions.get_mut(&number) else {
+            return;
+        };
+        let host = self.hosts.get(&session.computer);
+        let name = host.map_or(&*session.computer, |h| &h.computer.name);
+        let state = match session.state {
+            Shown::Waiting => "waiting",
+            Shown::On => "on",
+            Shown::Lost => "lost",
+            Shown::Gone => "gone",
+        };
+        let mut props = vec![
+            val("process", &*session.client),
+            val("app-id", entries::app_id(&session.computer, &session.app)),
+            val("computer", &*session.computer),
+            val("name", name),
+            val("state", state),
+        ];
+        let is_trying = host.is_some_and(|h| h.connection.is_some() || h.next_try.is_some());
+        props.extend((is_trying && session.state == Shown::Lost).then(|| flag("trying")));
+        props.extend(session.can_wait.then(|| flag("can-wait")));
+        if session.said != props {
+            self.out
+                .batch(|em| em.upsert("remote-app", &format!("s{number}"), &props));
+            session.said = props;
+        }
+    }
+
+    fn said(&mut self, number: usize, words: &[String]) {
+        let words: Vec<&str> = words.iter().map(|w| &**w).collect();
+        match words[..] {
+            ["ask", computer, how, hint, prompt] => {
+                if let Some(door) = self.doors.remove(&number) {
+                    self.ask_for_ssh(
+                        number,
+                        door,
+                        computer,
+                        how == "hand",
+                        ssh::prompt(prompt, hint),
+                    );
+                }
+            }
+            ["app", client, computer, app, can_wait] => {
+                let Some(door) = self.doors.remove(&number) else {
+                    return;
+                };
+                let mut session = Session {
+                    door,
+                    client: client.to_owned(),
+                    computer: computer.to_owned(),
+                    app: app.to_owned(),
+                    can_wait: can_wait == "yes",
+                    state: Shown::Waiting,
+                    again: false,
+                    said: Vec::new(),
+                };
+                let line = self.hosts.get(computer).and_then(|h| h.line.clone());
+                if let Some(line) = &line {
+                    session.go(line);
+                }
+                self.sessions.insert(number, session);
+                self.show_session(number);
+                if !self.hosts.contains_key(computer) {
+                    let name = self.app_name(&entries::app_id(computer, app));
+                    let alert = Alert::new(&format!("Can’t open “{name}”"));
+                    let text = "Its computer was removed from Remote Apps.";
+                    self.ask(alert.text(text), Question::Note);
+                    self.quit(number);
+                } else if line.is_none() {
+                    self.connect(computer, true);
+                }
+            }
+            ["up"] => self.set_state(number, Shown::On),
+            ["lost"] => {
+                self.set_state(number, Shown::Lost);
+                let Some(session) = self.sessions.get_mut(&number) else {
+                    return;
+                };
+                let line = self
+                    .hosts
+                    .get(&session.computer)
+                    .and_then(|h| h.line.as_ref());
+                if let Some(line) = line {
+                    session.go(line);
+                }
+            }
+            ["gone"] => self.set_state(number, Shown::Gone),
+            ["failed", why] => self.tell_failed(number, why),
+            ["open", ref paths @ ..] => {
+                let Some(session) = self.sessions.get(&number) else {
+                    return;
+                };
+                let id = session.computer.clone();
+                for path in paths.iter().take(8) {
+                    self.run(&id, Task::Opener((*path).to_owned()));
+                }
+            }
+            ["link", url] => self.ask_link(number, url),
+            ["stop", token] if is_token(token) => {
+                let Some(id) = self.sessions.get(&number).map(|s| s.computer.clone()) else {
+                    return;
+                };
+                if !self.run(&id, Task::Stop(token.to_owned()))
+                    && let Some(host) = self.hosts.get_mut(&id)
+                    && host.stops.len() < MOST_STOPS
+                {
+                    host.stops.push(token.to_owned());
+                }
+            }
+            _ => tracing::warn!("a program of ours says something odd"),
+        }
+    }
+
+    fn quit(&mut self, number: usize) {
+        if let Some(session) = self.sessions.get_mut(&number) {
+            session.quit();
+        }
+    }
+
+    fn set_state(&mut self, number: usize, state: Shown) {
+        if let Some(session) = self.sessions.get_mut(&number) {
+            session.state = state;
+            self.show_session(number);
+        }
+    }
+
+    fn tell_failed(&mut self, number: usize, why: &str) {
+        let Some(session) = self.sessions.get(&number) else {
+            return;
+        };
+        let app = self.app_name(&entries::app_id(&session.computer, &session.app));
+        let computer = self.name_of(&session.computer);
+        let alert = Alert::new(&format!("Can’t open “{app}” on “{computer}”"));
+        self.ask(alert.text(&with_period(why)), Question::Note);
+    }
+
+    fn left(&mut self, number: usize, now: Instant) {
+        self.doors.remove(&number);
+        let is_its = |q: &Question| match q {
+            Question::Ssh(n, ..) | Question::Say(n, ..) | Question::Link(n, _) => *n == number,
+            Question::Failed(_) | Question::Note => false,
+        };
+        let its = self.questions.iter().filter(|(_, q)| is_its(q));
+        let its: Vec<u64> = its.map(|(id, _)| *id).collect();
+        for id in its {
+            let Some(Question::Say(_, _, computer)) = self.questions.remove(&id) else {
+                self.page(|page| page.remove("alert", &format!("q{id}")));
+                continue;
+            };
+            if let Some(host) = self.hosts.get_mut(&computer) {
+                host.note.clear();
+            }
+            self.show(&computer);
+        }
+        let Some(session) = self.sessions.remove(&number) else {
+            return;
+        };
+        self.page(|page| page.remove("remote-app", &format!("s{number}")));
+        if session.again {
+            let of = [val("app", &*session.app)];
+            if let Some(app) = self.wanted(&session.computer, &of) {
+                self.open(&session.computer, &app, Vec::new(), now);
+            }
+        }
+    }
+
+    // -- Questions -----------------------------------------------------------------------------
+
+    fn ask(&mut self, alert: Alert, question: Question) {
+        self.next += 1;
+        let id = self.next;
+        self.questions.insert(id, question);
+        self.page(|page| {
+            alert
+                .with("app-id", "org.byo.RemoteApps")
+                .with("icon", "sf:network fd:network-server")
+                .put(&format!("q{id}"), page);
+            // Other programs can't give the answer.
+            page.write(|em| em.patch("alert", &format!("q{id}"), &[flag("only-people")]));
+        });
+    }
+
+    fn ask_for_ssh(
+        &mut self,
+        number: usize,
+        mut door: Door,
+        id: &str,
+        by_hand: bool,
+        prompt: Prompt,
+    ) {
+        let Some(host) = self.hosts.get_mut(id) else {
+            let _ = door::write(&mut door, &["no"]);
+            return;
+        };
+        if let Prompt::Say(text) = &prompt {
+            host.note = text.clone();
+            self.next += 1;
+            self.questions
+                .insert(self.next, Question::Say(number, door, id.to_owned()));
+            return self.show(id);
+        }
+        // Only people who have just done something know what it is about.
+        if !by_hand {
+            let _ = door::write(&mut door, &["no"]);
+            return;
+        }
+        let name = host.computer.name.clone();
+        let address = &host.computer.address;
+        let secret = |title: String, text: &str| {
+            let alert = Alert::new(&title).text(text).field("", "");
+            alert
+                .with("purpose", "password")
+                .button("yes", "Connect")
+                .cancel()
+        };
+        let alert = match &prompt {
+            Prompt::NewKey { kind, fingerprint } => {
+                let text = format!(
+                    "This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the \
+                     same as on “{name}”, or someone could be intercepting the connection.\n\n{fingerprint}"
+                );
+                let alert = Alert::new(&format!("Trust “{name}”?")).text(&text);
+                alert
+                    .button("yes", "Trust")
+                    .cancel()
+                    .with("default", "cancel")
+            }
+            Prompt::Password => secret(format!("Enter the password for “{name}”"), address),
+            Prompt::Passphrase(path) => {
+                let file = place::above(path).map_or(&**path, |(_, name)| name);
+                let text = format!("This key on your computer is used to sign in to “{name}”.");
+                secret(format!("Enter the passphrase for “{file}”"), &text)
+            }
+            Prompt::Other(text) => secret(format!("“{name}” requires more information"), text),
+            Prompt::Confirm(text) => {
+                let alert = Alert::new(&format!("Allow this for “{name}”?")).text(text);
+                alert.button("yes", "Allow").cancel()
+            }
+            // Above
+            Prompt::Say(_) => return,
+        };
+        self.ask(alert, Question::Ssh(number, door, prompt));
+    }
+
+    /// The app wants to open a website, which would be on this computer.
+    fn ask_link(&mut self, number: usize, url: &str) {
+        let is_asked = |q: &Question| matches!(q, Question::Link(n, _) if *n == number);
+        // It can't fill the screen with these.
+        if self.questions.values().any(is_asked) {
+            return;
+        }
+        let Some(session) = self.sessions.get(&number) else {
+            return;
+        };
+        let app = self.app_name(&entries::app_id(&session.computer, &session.app));
+        let title = format!(
+            "Open a link from “{app}” on “{}”?",
+            self.name_of(&session.computer)
+        );
+        let shown = byo_kit::out::clean(url, 300).replace('\n', "");
+        let text = format!("It opens in an app on your computer:\n{shown}");
+        let alert = Alert::new(&title)
+            .text(&text)
+            .button("open", "Open")
+            .cancel();
+        self.ask(alert, Question::Link(number, url.to_owned()));
+    }
+
+    fn answered(&mut self, id: u64, answer: Answer) {
+        self.page(|page| page.remove("alert", &format!("q{id}")));
+        match self.questions.remove(&id) {
+            Some(Question::Ssh(_, mut door, prompt)) => {
+                let text = match prompt {
+                    Prompt::NewKey { .. } | Prompt::Confirm(_) => "yes",
+                    _ => answer.text,
+                };
+                let _ = match answer.button {
+                    "yes" => door::write(&mut door, &["yes", text]),
+                    _ => door::write(&mut door, &["no"]),
+                };
+            }
+            Some(Question::Link(_, url)) if answer.button == "open" => {
+                self.next += 1;
+                let seq = self.next;
+                self.out
+                    .batch(|em| em.request("open", seq, OPENER, &[val("url", url)]));
+            }
+            Some(Question::Failed(computer)) if answer.button == "again" => {
+                self.connect(&computer, true)
+            }
+            Some(Question::Failed(computer)) => {
+                let is_waiting =
+                    |s: &&mut Session| s.computer == computer && s.state == Shown::Waiting;
+                self.sessions
+                    .values_mut()
+                    .filter(is_waiting)
+                    .for_each(Session::quit);
+            }
+            _ => {}
+        }
+    }
+}
+
+impl Session {
+    fn go(&mut self, line: &Line) {
+        let control = line.control.to_string_lossy();
+        let _ = door::write(&mut self.door, &["go", &line.address, &control, &line.home]);
+    }
+
+    fn quit(&mut self) {
+        let _ = door::write(&mut self.door, &["quit"]);
+    }
+}
+
+fn failed(why: &str) -> Vec<Prop> {
+    vec![val("error", "failed"), val("message", why)]
+}
+
+fn with_period(text: &str) -> String {
+    let text = text.trim();
+    match text.is_empty() || text.ends_with(['.', '!', '?']) {
+        true => text.to_owned(),
+        false => format!("{text}."),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use byo_kit::out::test_out;
+    use std::cell::RefCell;
+    use std::rc::Rc;
+    use std::sync::Mutex;
+
+    #[derive(Clone, Default)]
+    struct Heard(Arc<Mutex<Vec<u8>>>);
+
+    impl Write for Heard {
+        fn write(&mut self, data: &[u8]) -> std::io::Result<usize> {
+            self.0.lock().unwrap().extend(data);
+            Ok(data.len())
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+
+    impl Heard {
+        fn take(&self) -> String {
+            String::from_utf8(std::mem::take(&mut *self.0.lock().unwrap())).unwrap()
+        }
+    }
+
+    struct Test {
+        service: Service,
+        take: Box<dyn Fn() -> String>,
+        /// The attempts to connect, and whether by hand
+        attempts: Rc<RefCell<Vec<(u64, bool)>>>,
+        tasks: Rc<RefCell<Vec<Task>>>,
+        now: Instant,
+        home: PathBuf,
+    }
+
+    impl Drop for Test {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.home);
+        }
+    }
+
+    impl Test {
+        /// With one computer, `office`
+        fn new(name: &str) -> Self {
+            let home = std::env::temp_dir()
+                .join(format!("byo-remote-service-{name}-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&home);
+            let (out, take) = test_out();
+            let attempts = Rc::new(RefCell::new(Vec::new()));
+            let tasks = Rc::new(RefCell::new(Vec::new()));
+            let (tried, ran) = (attempts.clone(), tasks.clone());
+            let outside = Outside {
+                connect: Box::new(move |_, number, by_hand| {
+                    tried.borrow_mut().push((number, by_hand));
+                    None
+                }),
+                run: Box::new(move |_, _, task| ran.borrow_mut().push(task)),
+                home: home.clone(),
+            };
+            let source = Arc::new(Source::new(out.clone()));
+            let store = Store::open(home.join("remote.toml"));
+            let entries = Entries::new(home.join("data"));
+            let mut test = Self {
+                service: Service::new(out, source, store, entries, outside),
+                take: Box::new(take),
+                attempts,
+                tasks,
+                now: Instant::now(),
+                home,
+            };
+            test.send("?add 1 remote:all name=Office address=\"ana@office\"");
+            test.has(&[
+                ".add 1 computer=office",
+                "+remote-computer c-office",
+                "state=off",
+            ]);
+            test
+        }
+
+        fn send(&mut self, payload: &str) {
+            let commands = byo::parser::parse(payload).unwrap();
+            self.service.hear(Input::Commands(commands), self.now);
+        }
+
+        fn change(&mut self, change: Change) {
+            let attempt = self.attempts.borrow().last().unwrap().0;
+            self.service
+                .hear(Input::Change("office".into(), attempt, change), self.now);
+        }
+
+        fn up(&mut self) {
+            self.change(Change::Up(Line {
+                address: "ana@office".into(),
+                control: "/run/c1".into(),
+                home: "/home/ana".into(),
+                sftp: None,
+            }));
+        }
+
+        fn notes(&mut self) {
+            let app = App {
+                id: "notes".into(),
+                name: "Notes".into(),
+                icon: "org.byo.Notes".into(),
+                ..App::default()
+            };
+            let listed = entries::Listed {
+                version: 1,
+                apps: vec![app],
+                others: 3,
+            };
+            self.change(Change::Apps(Helper::There(listed)));
+        }
+
+        fn door(&mut self, number: usize, words: &[&str]) -> Heard {
+            let door = Heard::default();
+            self.service
+                .hear(Input::Came(number, Box::new(door.clone())), self.now);
+            self.say(number, words);
+            door
+        }
+
+        fn say(&mut self, number: usize, words: &[&str]) {
+            let words = words.iter().map(|w| (*w).to_owned()).collect();
+            self.service.hear(Input::Said(number, words), self.now);
+        }
+
+        fn later(&mut self, seconds: u64) {
+            self.now += Duration::from_secs(seconds);
+            self.service.tick(self.now);
+        }
+
+        #[track_caller]
+        fn has(&self, all: &[&str]) -> String {
+            let out = (self.take)();
+            for one in all {
+                assert!(out.contains(one), "no {one} in {out}");
+            }
+            out
+        }
+    }
+
+    const APP: [&str; 5] = ["app", "app-remote_office_notes", "office", "notes", "yes"];
+
+    #[test]
+    fn adding_and_removing() {
+        let mut test = Test::new("adding");
+        test.send("?add 2 remote:all address=\"-oProxyCommand=x\"");
+        test.has(&[".add 2 error=failed"]);
+        test.send("?add 3 remote:all address=nas port=99999");
+        test.has(&["1 to 65535"]);
+        test.send("?remove 4 remote:c-office");
+        test.has(&["-remote-computer c-office", ".remove 4"]);
+        test.send("?connect 5 remote:c-office");
+        test.has(&["error=gone"]);
+    }
+
+    #[test]
+    fn it_connects_again_by_itself() {
+        let mut test = Test::new("again");
+        test.send("?connect 2 remote:c-office");
+        test.has(&["state=connecting", ".connect 2"]);
+        assert_eq!(*test.attempts.borrow(), [(1, true)]);
+        test.up();
+        test.has(&["state=connected", "home=remote://office/home/ana"]);
+        test.change(Change::Latency(12));
+        test.has(&["latency=12"]);
+        test.change(Change::Latency(14));
+        assert_eq!((test.take)(), "");
+        test.change(Change::Down(Why::Other));
+        test.has(&["state=lost", " trying"]);
+        test.later(2);
+        assert_eq!(test.attempts.borrow().len(), 2);
+        assert!(!test.attempts.borrow()[1].1);
+        test.change(Change::Down(Why::Silent));
+        test.later(1);
+        assert_eq!(test.attempts.borrow().len(), 2);
+        test.later(1);
+        assert_eq!(test.attempts.borrow().len(), 3);
+        // It would have to ask for a password now.
+        test.change(Change::Down(Why::Rejected));
+        test.has(&["Reconnect to sign in again."]);
+        test.later(100);
+        assert_eq!(test.attempts.borrow().len(), 3);
+        test.send("?disconnect 3 remote:c-office");
+        test.has(&["state=off"]);
+    }
+
+    #[test]
+    fn a_first_attempt_is_not_repeated() {
+        let mut test = Test::new("first");
+        test.send("?connect 2 remote:c-office");
+        (test.take)();
+        test.change(Change::Down(Why::Unknown));
+        test.has(&["state=failed", "Can’t find a computer named “ana@office”"]);
+        test.later(100);
+        assert_eq!(test.attempts.borrow().len(), 1);
+    }
+
+    #[test]
+    fn questions_of_ssh() {
+        let mut test = Test::new("questions");
+        test.send("?connect 2 remote:c-office");
+        (test.take)();
+        let ask = |how: &'static str| ["ask", "office", how, "", "ana@office's password: "];
+        let door = test.door(1, &ask("auto"));
+        assert_eq!((door.take(), (test.take)()), ("no\n".into(), String::new()));
+        let door = test.door(2, &ask("hand"));
+        let out = test.has(&[
+            "Enter the password for “Office”",
+            "purpose=password",
+            "only-people",
+        ]);
+        let id = out
+            .split("+alert ")
+            .nth(1)
+            .unwrap()
+            .split(' ')
+            .next()
+            .unwrap()
+            .to_owned();
+        assert_eq!(door.take(), "");
+        test.send(&format!("!press 0 {id} button=yes text=\"a b\""));
+        test.has(&[&format!("-alert {id}")]);
+        assert_eq!(door.take(), "yes a%20b\n");
+        // A new key is never accepted without a question.
+        let new = "The authenticity of host 'office (10.0.0.1)' can't be established.\n\
+                   ED25519 key fingerprint is SHA256:abc.\nAre you sure (yes/no/[fingerprint])? ";
+        let door = test.door(3, &["ask", "office", "hand", "", new]);
+        let out = test.has(&["Trust “Office”?", "SHA256:abc", "default=cancel"]);
+        assert_eq!(door.take(), "");
+        let id = out
+            .split("+alert ")
+            .nth(1)
+            .unwrap()
+            .split(' ')
+            .next()
+            .unwrap()
+            .to_owned();
+        test.send(&format!("!press 0 {id} button=cancel"));
+        assert_eq!(door.take(), "no\n");
+        test.door(4, &ask("hand"));
+        (test.take)();
+        test.service.hear(Input::Left(4), test.now);
+        test.has(&["-alert q"]);
+    }
+
+    #[test]
+    fn opening_an_app() {
+        let mut test = Test::new("opening");
+        test.send("?connect 2 remote:c-office");
+        test.up();
+        test.notes();
+        test.has(&["helper=installed", "others=3"]);
+        test.send("?apps 3 remote:c-office");
+        test.has(&[r"-\tnotes\tNotes\t\torg.byo.Notes"]);
+        test.send("?launch 4 remote:c-office app=notes");
+        let out = test.has(&[".launch 4"]);
+        assert!(!out.contains("?launch"), "{out}");
+        test.send("+application apps:remote_office_notes app-id=remote.office.notes");
+        test.has(&["?launch ", " apps:remote_office_notes"]);
+        test.send("?keep 5 remote:c-office app=notes");
+        test.send("?apps 6 remote:c-office");
+        test.has(&[r"kept\tnotes"]);
+        test.send("?launch 7 remote:c-office app=nothing");
+        test.has(&["error=gone"]);
+    }
+
+    #[test]
+    fn an_app_while_the_connection_is_lost() {
+        let mut test = Test::new("lost");
+        // It was started from the dock, so there is no connection yet.
+        let door = test.door(1, &APP);
+        test.has(&[
+            "+remote-app s1",
+            "process=app-remote_office_notes",
+            "state=waiting",
+        ]);
+        assert_eq!(*test.attempts.borrow(), [(1, true)]);
+        assert_eq!(door.take(), "");
+        test.up();
+        assert_eq!(door.take(), "go ana%40office /run/c1 /home/ana\n");
+        test.say(1, &["up"]);
+        test.has(&["state=on"]);
+        test.change(Change::Down(Why::Other));
+        test.say(1, &["lost"]);
+        test.has(&["state=lost", " trying", " can-wait"]);
+        assert_eq!(door.take(), "");
+        test.later(2);
+        test.up();
+        assert!(door.take().starts_with("go "));
+        test.say(1, &["gone"]);
+        test.has(&["state=gone"]);
+        test.send(".reopen remote:s1");
+        assert_eq!(door.take(), "quit\n");
+        test.notes();
+        test.send("+application apps:a app-id=remote.office.notes");
+        test.service.hear(Input::Left(1), test.now);
+        test.has(&["-remote-app s1", "?launch "]);
+    }
+
+    #[test]
+    fn an_app_without_a_connection() {
+        let mut test = Test::new("without");
+        let door = test.door(1, &APP);
+        (test.take)();
+        test.change(Change::Down(Why::Refused));
+        let out = test.has(&["Can’t connect to “Office”", "Try Again"]);
+        let id = out
+            .split("+alert ")
+            .nth(1)
+            .unwrap()
+            .split(' ')
+            .next()
+            .unwrap()
+            .to_owned();
+        test.send(&format!("!press 0 {id} button=cancel"));
+        assert_eq!(door.take(), "quit\n");
+        // The app may still run there once there is a connection.
+        let token = "0123456789abcdef0123456789abcdef";
+        test.say(1, &["stop", token]);
+        test.send("?connect 2 remote:c-office");
+        test.up();
+        assert!(matches!(&test.tasks.borrow()[..], [Task::Stop(t)] if t == token));
+    }
+
+    #[test]
+    fn what_an_app_opens() {
+        let mut test = Test::new("opens");
+        test.door(1, &APP);
+        test.up();
+        test.say(1, &["open", "/a.txt"]);
+        assert!(matches!(&test.tasks.borrow()[..], [Task::Opener(p)] if p == "/a.txt"));
+        (test.take)();
+        test.say(1, &["link", "https://x.org"]);
+        let out = test.has(&["Open a link from “notes” on “Office”?", "https://x.org"]);
+        assert!(!out.contains("?open"));
+        test.say(1, &["link", "https://y.org"]);
+        assert_eq!((test.take)(), "");
+        let id = out
+            .split("+alert ")
+            .nth(1)
+            .unwrap()
+            .split(' ')
+            .next()
+            .unwrap()
+            .to_owned();
+        test.send(&format!("!press 0 {id} button=open"));
+        test.has(&["?open ", " apps:opener url=https://x.org"]);
+    }
+}
