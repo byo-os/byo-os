@@ -981,11 +981,13 @@ fn text_style(
     let theme = theme::current();
     let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE) * theme.text_scale;
     let style = resolved.font_style.as_ref();
+    // The usual weight of the theme is for its own font. Others may not have that one, and would get bold.
+    let usual_weight = match resolved.font_family {
+        Some(_) => 400,
+        None => theme.font_weight(),
+    };
     let mut query = FontQuery {
-        weight: resolved
-            .font_weight
-            .as_ref()
-            .map_or_else(|| theme.font_weight(), |w| w.0),
+        weight: resolved.font_weight.as_ref().map_or(usual_weight, |w| w.0),
         style: style.map_or(FontStyleRequest::Normal, |s| s.0),
         stretch: resolved.font_stretch.as_ref().map_or(100.0, |s| s.0),
     };
