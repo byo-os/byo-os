@@ -476,7 +476,7 @@ impl Viewer {
                     ];
                     page.put_with("view", &format!("top{n}"), &top, |page| {
                         // Below both bars, so that one can read them on anything
-                        let shade = "absolute left-0 top-0 w-full h-[150%] pointer-events-none \
+                        let shade = "absolute left-0 top-0 w-full h-full pointer-events-none \
                                      bg-linear-to-b from-control/70 via-control/70 via-67% to-control/0";
                         page.view(&format!("shade{n}"), shade, |_| ());
                         let bar = [

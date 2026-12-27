@@ -134,8 +134,8 @@ pub fn window(page: &mut Page) {
                 Labels::window(page);
                 page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
                 page.view("over", "hidden", |_| ());
-                // Below the buttons, so that one can read them on anything
-                let shade = "absolute left-0 top-0 w-full h-20 pointer-events-none bg-linear-to-b \
+                // Behind the buttons, so that one can read them on anything. It ends just below them.
+                let shade = "absolute left-0 top-0 w-full h-12 pointer-events-none bg-linear-to-b \
                              from-control/70 via-control/70 via-67% to-control/0";
                 page.view("shade", shade, |_| ());
                 // It is in the map, so what is between its buttons still is the map. Bubbles only mirror
