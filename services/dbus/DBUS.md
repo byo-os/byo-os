@@ -28,6 +28,8 @@ one of these things, it leaves it to that one.
 | `org.freedesktop.impl.portal.FileChooser` | `file-dialog` | `src/files.rs`       |
 | `org.freedesktop.secrets`        | requests to `vaults`       | `src/secrets.rs`            |
 
+`byo-install-package` (`src/install.rs`) is a program of its own, which has PackageKit [install something](../COMPONENTS.md#packages-on-linux).
+
 - Apps ask `xdg-desktop-portal` for the settings, which asks `byo-dbus`, as `byo.portal` and
   `system/boot/byo-portals.conf` say.
 - Icons are looked up in the usual themes and sent as images. Those with a single color are

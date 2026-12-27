@@ -4,8 +4,13 @@
 //!
 //! Everything that is shown about an app is from the orchestrator, and its name and picture from
 //! `byo-apps`, never from the app itself.
+//!
+//! It is also what polkit asks for passwords with, see `POLKIT.md`.
 
 mod draw;
+mod helper;
+mod login;
+mod polkit;
 #[cfg(test)]
 mod tests;
 
@@ -14,20 +19,29 @@ use std::io;
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
-use byo::byo_write;
 use byo::protocol::Command;
 use byo::tree::ObjectTree;
+use byo::{Prop, byo_write};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
 use draw::Question;
+use login::Login;
 
 /// Whoever is about to click on something shouldn't answer a question that they haven't seen.
 const TIME_TO_READ: Duration = Duration::from_millis(800);
 
 const OBSERVED: [&str; 3] = ["permission-question", "application", "appearance"];
+
+pub enum Input {
+    Commands(Vec<Command>),
+    Polkit(polkit::News),
+    /// From the conversation with this number, about a password
+    Said(u64, helper::Say),
+    End,
+}
 
 /// The question that is there now
 struct Shown {
@@ -46,6 +60,7 @@ struct Asker {
     seq: u64,
     /// Those that were answered, and that the orchestrator hasn't taken away yet
     answered: BTreeSet<String>,
+    login: Login,
 }
 
 /// The number in an ID of the orchestrator, or nothing for something that isn't from there
@@ -54,7 +69,7 @@ fn number_of(id: &str) -> Option<u64> {
 }
 
 impl Asker {
-    fn new(out: SharedOut) -> Self {
+    fn new(out: SharedOut, login: Login) -> Self {
         out.batch(|em| em.observe_many(&OBSERVED));
         Self {
             out,
@@ -63,6 +78,7 @@ impl Asker {
             last: 0,
             seq: 0,
             answered: BTreeSet::new(),
+            login,
         }
     }
 
@@ -125,19 +141,22 @@ impl Asker {
     }
 
     fn draw(&mut self, now: Instant) {
-        let questions = self.questions();
-        // The one that is there stays, so that nothing changes below the pointer.
-        let current = self.shown.as_ref().map(|s| s.id.as_str());
-        let kept = questions.iter().find(|q| Some(q.id.as_str()) == current);
-        let next = kept.or(questions.first()).map(|q| q.id.clone());
+        let questions = self.questions().into_iter().map(|q| q.id.clone());
+        let questions: Vec<String> = questions.collect();
         let more = questions.len().saturating_sub(1);
         let mut page = Page::new(());
-        if self.shown.as_ref().map(|s| &s.id) != next.as_ref()
-            && let Some(old) = self.shown.take()
-        {
+        // The one that is there stays, so that nothing changes below the pointer.
+        let is_over = |shown: &mut Shown| !questions.contains(&shown.id);
+        if let Some(old) = self.shown.take_if(is_over) {
             page.remove("view", &draw::root(old.number));
         }
-        let Some(id) = next else {
+        // There is only one thing at a time, and someone waits for this one.
+        let is_free = self.shown.is_none();
+        let text_scale = self.text_scale();
+        self.login.draw(is_free, text_scale, now, &mut page);
+        let current = self.shown.as_ref().map(|s| s.id.clone());
+        let next = current.or_else(|| questions.into_iter().next());
+        let Some(id) = next.filter(|_| !self.login.is_open()) else {
             return page.send(&self.out);
         };
         let is_new = self.shown.is_none();
@@ -167,14 +186,19 @@ impl Asker {
 
     /// When the buttons can be used
     fn ready_at(&self) -> Option<Instant> {
-        self.shown.as_ref().map(|s| s.since + TIME_TO_READ)
+        let shown = self.shown.as_ref().map(|s| s.since + TIME_TO_READ);
+        shown.or(self.login.ready_at())
     }
 
-    fn event(&mut self, kind: &str, id: &str, key: Option<&str>, now: Instant) -> bool {
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop], now: Instant) -> bool {
         let id = id.rsplit(':').next().unwrap_or(id);
         let Some((name, number)) = id.rsplit_once('-') else {
             return false;
         };
+        if self.login.event(kind, name, number, props, now) {
+            return true;
+        }
+        let key = get(props, "key");
         let is_ready = self.ready_at().is_some_and(|at| at <= now);
         // A click on the one before it doesn't count.
         let is_current = self
@@ -215,7 +239,7 @@ impl Asker {
                     props,
                 } => {
                     let kind = kind.as_str();
-                    let handled = self.event(kind, &id, get(&props, "key"), now).to_string();
+                    let handled = self.event(kind, &id, &props, now).to_string();
                     self.out
                         .batch(|em| byo_write!(em, !ack {kind} {seq} handled={handled}));
                 }
@@ -241,11 +265,20 @@ impl Asker {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let mut asker = Asker::new(SharedOut::new(io::stdout()));
     let (sender, inputs) = mpsc::channel();
+    let mut asker = Asker::new(
+        SharedOut::new(io::stdout()),
+        Login::with_helper(sender.clone()),
+    );
+    if cfg!(target_os = "linux") {
+        keep_memory_private();
+        let sender = sender.clone();
+        polkit::start(move |news| drop(sender.send(Input::Polkit(news))));
+    }
     std::thread::spawn(move || {
         // Nobody listens any more if everything ends.
-        byo_kit::input::read(|commands| drop(sender.send(commands)));
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        drop(sender.send(Input::End));
     });
     loop {
         let now = Instant::now();
@@ -253,9 +286,21 @@ fn main() {
         let wait = asker.ready_at().map(|at| at.saturating_duration_since(now));
         let wait = wait.filter(|w| !w.is_zero());
         match inputs.recv_timeout(wait.unwrap_or(Duration::from_secs(3600))) {
-            Ok(commands) => asker.update(commands, Instant::now()),
+            Ok(Input::Commands(commands)) => asker.update(commands, Instant::now()),
+            Ok(Input::Polkit(news)) => asker.login.news(news),
+            Ok(Input::Said(run, say)) => asker.login.said(run, say),
             Err(RecvTimeoutError::Timeout) => {}
-            Err(RecvTimeoutError::Disconnected) => break,
+            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
         }
+    }
+}
+
+/// Passwords are in it for a moment. If this crashes, nothing of its memory is written to a file, and other programs of the
+/// same person can't look into it.
+fn keep_memory_private() {
+    #[cfg(target_os = "linux")]
+    // SAFETY: it only sets a flag of this process.
+    if unsafe { libc::prctl(libc::PR_SET_DUMPABLE, 0 as libc::c_ulong) } != 0 {
+        tracing::warn!("other programs can look into the memory of this one");
     }
 }

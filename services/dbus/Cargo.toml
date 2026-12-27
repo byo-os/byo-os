@@ -3,6 +3,15 @@ name = "byo-dbus"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true
+default-run = "byo-dbus"
+
+[[bin]]
+name = "byo-dbus"
+path = "src/main.rs"
+
+[[bin]]
+name = "byo-install-package"
+path = "src/install.rs"
 
 [dependencies]
 byo.workspace = true

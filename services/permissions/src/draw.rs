@@ -6,9 +6,9 @@ use byo_kit::page::{Page, cut, flag_if};
 /// Nothing else can be there: the orchestrator doesn't let apps have it.
 const ON_TOP: &str = "2147483647";
 
-const TITLE: &str = "text-base font-semibold text-fg text-center";
-const NOTE: &str = "text-sm text-fg-muted text-center";
-const PROGRAM: &str = "text-xs text-fg-faint text-center break-words";
+pub const TITLE: &str = "text-base font-semibold text-fg text-center";
+pub const NOTE: &str = "text-sm text-fg-muted text-center";
+pub const PROGRAM: &str = "text-xs text-fg-faint text-center break-words";
 
 /// How wide the card is if there is space, and what of that is beside the buttons
 const CARD: f32 = 380.0;
@@ -53,8 +53,8 @@ pub fn root(number: u32) -> String {
     format!("ask-{number}")
 }
 
-pub fn question(of: &Question, page: &mut Page) {
-    let number = of.number;
+/// A card above everything, with what is `inside`.
+pub fn overlay(root: &str, card: &str, page: &mut Page, inside: impl FnOnce(&mut Page)) {
     let props = [
         val(
             "class",
@@ -68,29 +68,34 @@ pub fn question(of: &Question, page: &mut Page) {
         flag("focusable"),
         flag("focus-over"),
     ];
-    page.put_with("view", &root(number), &props, |page| {
+    page.put_with("view", root, &props, |page| {
         let class = format!(
             "w-[{CARD}px] max-w-full min-w-0 max-h-full min-h-0 rounded-window bg-raised \
              border border-line shadow-2xl"
         );
-        let inside = "flex-col items-center gap-3 p-dialog";
-        page.scroll(&format!("card-{number}"), &class, inside, |page| {
-            picture(of, page);
-            let title = format!("“{}” would like to {}.", cut(&of.name, 60), of.question);
-            page.text(&format!("title-{number}"), &title, TITLE);
-            page.text(&format!("note-{number}"), of.note, NOTE);
-            page.text(&format!("program-{number}"), &cut(of.program, 200), PROGRAM);
-            buttons(of, page);
-            let more = match of.more {
-                0 => String::new(),
-                1 => "There is one more question.".to_owned(),
-                n => format!("There are {n} more questions."),
-            };
-            // An empty text would still be as high as a line.
-            let class = if of.more == 0 { "hidden" } else { "" };
-            page.view(&format!("more-box-{number}"), class, |page| {
-                page.text(&format!("more-{number}"), &more, PROGRAM);
-            });
+        let content = "flex-col items-center gap-3 p-dialog";
+        page.scroll(card, &class, content, inside);
+    });
+}
+
+pub fn question(of: &Question, page: &mut Page) {
+    let number = of.number;
+    overlay(&root(number), &format!("card-{number}"), page, |page| {
+        picture(of, page);
+        let title = format!("“{}” would like to {}.", cut(&of.name, 60), of.question);
+        page.text(&format!("title-{number}"), &title, TITLE);
+        page.text(&format!("note-{number}"), of.note, NOTE);
+        page.text(&format!("program-{number}"), &cut(of.program, 200), PROGRAM);
+        buttons(of, page);
+        let more = match of.more {
+            0 => String::new(),
+            1 => "There is one more question.".to_owned(),
+            n => format!("There are {n} more questions."),
+        };
+        // An empty text would still be as high as a line.
+        let class = if of.more == 0 { "hidden" } else { "" };
+        page.view(&format!("more-box-{number}"), class, |page| {
+            page.text(&format!("more-{number}"), &more, PROGRAM);
         });
     });
 }
@@ -114,7 +119,7 @@ fn picture(of: &Question, page: &mut Page) {
 
 /// The classes that put equally wide buttons into one row, for all screens that are wide enough.
 /// Without any, they wouldn't fit even with the whole width of the card.
-fn row(labels: &[&str], text_scale: f32) -> Option<(&'static str, &'static str)> {
+pub fn row(labels: &[&str], text_scale: f32) -> Option<(&'static str, &'static str)> {
     let longest = labels.iter().map(|l| l.chars().count()).max()?;
     let widest = longest as f32 * CHARACTER * text_scale + AROUND_LABEL;
     let count = labels.len() as f32;
