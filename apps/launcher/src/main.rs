@@ -4,8 +4,11 @@
 
 mod draw;
 mod place;
+mod preview;
 mod reorder;
+mod screens;
 mod stacks;
+mod taskbar;
 
 use std::collections::HashMap;
 use std::io;
@@ -23,9 +26,14 @@ use byo_kit::props::get;
 use byo_kit::{find, folders};
 
 use place::{Place, Side};
+use preview::Preview;
 use reorder::{Carried, Thing};
+use taskbar::Taskbar;
 
-const OBSERVED: [&str; 11] = [
+const OBSERVED: [&str; 14] = [
+    "appearance",
+    "reserve",
+    "screen",
     "window-manager",
     "space",
     "search",
@@ -44,11 +52,15 @@ const KEYS: &str = "Meta Meta+Space";
 
 /// Our objects for settings, their keys in the domain `dock`, and what counts without them. There is also the list
 /// `dock-apps`.
-const SETTINGS: [(&str, &str, &str); 4] = [
+const SETTINGS: [(&str, &str, &str); 8] = [
     ("dock-position", "position", "bottom"),
     ("dock-autohide", "autohide", "false"),
     ("dock-minimize", "minimize-into-app", "false"),
     ("dock-background", "background", "true"),
+    ("dock-style", "style", "auto"),
+    ("dock-pins", "taskbar-pinned", "true"),
+    ("dock-groups", "taskbar-group", "auto"),
+    ("dock-previews", "previews", "true"),
 ];
 
 /// How many things are found at most.
@@ -117,6 +129,7 @@ enum Does {
     /// Those of the app that the menu is for
     AppWindows,
     CloseWindow(String),
+    Minimize(String),
     /// A setting of the dock, and its new value
     Set(&'static str, &'static str),
 }
@@ -181,6 +194,8 @@ struct Launcher {
     width: f64,
     height: f64,
     place: Place,
+    taskbar: Taskbar,
+    preview: Preview,
     /// Files that fit what is searched for, and the last request for them
     files_found: Vec<(PathBuf, String)>,
     asked: Option<u64>,
@@ -239,6 +254,8 @@ impl Launcher {
             width: 1280.0,
             height: 800.0,
             place: Place::default(),
+            taskbar: Taskbar::default(),
+            preview: Preview::default(),
             files_found: Vec::new(),
             asked: None,
             side: Parts::default(),
@@ -476,6 +493,7 @@ impl Launcher {
             return;
         }
         self.is_open = is_open;
+        self.preview.cancel();
         self.query.clear();
         self.find_files();
         self.current = 0;
@@ -598,7 +616,7 @@ impl Launcher {
                 all.push((Some(Does::AppWindows), label, false));
             }
             let is_kept = self.kept.iter().flatten().any(|k| k == app);
-            all.push((Some(Does::Keep(!is_kept)), "Keep in Dock".into(), is_kept));
+            all.push((Some(Does::Keep(!is_kept)), self.keep_label(), is_kept));
         }
         if let Some(known) = known.filter(|a| is(a, "console")) {
             let consoles = self.tree.objects_of_type("console");
@@ -611,6 +629,16 @@ impl Launcher {
         }
         self.show_menu(app, &all, at, seat);
         self.hovered = None;
+    }
+
+    fn keep_label(&self) -> String {
+        let is_dock = self.place.taskbar.is_none();
+        let label = if is_dock {
+            "Keep in Dock"
+        } else {
+            "Keep in Taskbar"
+        };
+        label.to_owned()
     }
 
     /// What one can do with the dock itself
@@ -637,7 +665,11 @@ impl Launcher {
             (Side::Left, "Position on Left"),
             (Side::Bottom, "Position on Bottom"),
             (Side::Right, "Position on Right"),
+            (Side::Top, "Position on Top"),
         ] {
+            if side == Side::Top && self.place.taskbar.is_none() {
+                continue;
+            }
             let does = Does::Set("dock-position", side.name());
             all.push(item(does, label, side == self.place.side));
         }
@@ -648,6 +680,8 @@ impl Launcher {
                 "Automatically Hide",
                 hides,
             ),
+        ]);
+        let own = [
             item(
                 Does::Set("dock-background", other(has_background)),
                 "Show Background",
@@ -658,7 +692,11 @@ impl Launcher {
                 "Minimize into App Icon",
                 into_app,
             ),
-        ]);
+        ];
+        // A taskbar has neither.
+        if self.place.taskbar.is_none() {
+            all.extend(own);
+        }
         self.show_menu("", &all, &at, seat);
     }
 
@@ -705,6 +743,7 @@ impl Launcher {
                 }
             }
             Does::CloseWindow(window) => self.tell_window("close", &window, seat),
+            Does::Minimize(window) => self.tell_window("minimize", &window, seat),
             Does::Set(setting, value) => {
                 // It comes back as an event, also if someone else changes it.
                 self.out
@@ -811,11 +850,20 @@ impl Launcher {
             }
             return true;
         }
+        self.preview_event(kind, view, Instant::now());
         if self.carry_event(kind, view, props) {
             return true;
         }
-        if self.place_event(kind, view, Instant::now()) {
+        if self.push_event(kind, view, Instant::now())
+            || self.place_event(kind, view, Instant::now())
+        {
             return true;
+        }
+        if let Some(handled) = self.task_event(kind, view, props) {
+            return handled;
+        }
+        if let Some(handled) = self.card_event(kind, view, props) {
+            return handled;
         }
         if (kind, view) == ("change", "dock-apps") {
             self.set_kept(props);
@@ -839,8 +887,10 @@ impl Launcher {
                 let side = |name| get(props, name).and_then(|v| v.parse().ok());
                 self.place.measure(side("width"), side("height"));
             }
-            ("pointerdown", "glass", _) if button == "2" => self.open_dock_menu(props, seat),
-            ("pointerdown", "glass", _) => return false,
+            ("pointerdown", "glass" | "tasks", _) if button == "2" => {
+                self.open_dock_menu(props, seat);
+            }
+            ("pointerdown", "glass" | "tasks", _) => return false,
             ("pointerenter", "cover", _) => self.hovered_mini = number,
             ("pointerleave", "cover", _) if self.hovered_mini == number => {
                 self.hovered_mini = None;
@@ -942,7 +992,10 @@ impl Launcher {
                     ),
                     (
                         Some(Does::DropFolder(at)),
-                        "Remove from Dock".to_owned(),
+                        match self.place.taskbar {
+                            None => "Remove from Dock".to_owned(),
+                            Some(_) => "Remove from Taskbar".to_owned(),
+                        },
                         false,
                     ),
                 ];
@@ -1108,16 +1161,27 @@ impl Launcher {
         if self.kept.is_none() && !self.tree.objects_of_type("application").is_empty() {
             self.kept = Some(self.choose_kept());
         }
+        if self.choose_look() {
+            self.close_stack();
+            self.reserve();
+        }
     }
 
     fn draw(&mut self) {
         let mut page = Page::new(());
+        self.notice_screens(Instant::now(), &mut page);
         let items = self.items();
         let minis = self.minis();
         self.notice_place(Instant::now());
-        let parts = draw::dock(self, &items, &minis);
+        self.plan_taskbar(&items);
+        let parts = match self.place.taskbar {
+            None => draw::dock(self, &items, &minis),
+            Some(_) => Vec::new(),
+        };
         self.dock.update("dock", parts, &mut page);
         self.draw_place(&items, &minis, &mut page);
+        self.draw_taskbar(&items, &mut page);
+        self.draw_preview(&items, &minis, &mut page);
         self.tell_kept(&items, &mut page);
         if self.is_open {
             let found = self.found();

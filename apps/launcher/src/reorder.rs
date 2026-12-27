@@ -12,12 +12,15 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, number};
 
 use crate::place::{GAP, Slot};
-use crate::{Item, Launcher, draw, text, write};
+use crate::{Item, Launcher, draw, taskbar, text, write};
 
 /// What follows the pointer
 const DRAG: &str = "carried";
 /// Nobody else takes it.
-const TYPE: &str = "application/x-byo-dock-item";
+pub const TYPE: &str = "application/x-byo-dock-item";
+
+/// Someone may move something across a taskbar at the side, too.
+const WIDE: f64 = taskbar::COLUMN;
 
 /// How far away from the dock something can be. Further away, it goes back to where it was.
 const OUT: f64 = 64.0;
@@ -29,6 +32,8 @@ const SETTLES: Duration = Duration::from_millis(250);
 pub enum Thing {
     App(String),
     Folder(PathBuf),
+    /// A button of the taskbar, by its view
+    Task(String),
 }
 
 /// What someone has pressed, and maybe drags. There is only one at a time, whoever it is.
@@ -46,12 +51,12 @@ pub struct Carried {
 }
 
 /// All that it can be next to
-struct Row {
+pub struct Row {
     /// How much space each takes. For apps, the line before those that only run is one of them.
-    lengths: Vec<f64>,
-    at: usize,
+    pub lengths: Vec<f64>,
+    pub at: usize,
     /// Where it can go
-    places: Range<usize>,
+    pub places: Range<usize>,
 }
 
 /// How far everything is from its place, if someone drags something
@@ -60,6 +65,8 @@ pub struct Moves {
     /// With the line, as in [`Row`]
     pub apps: Option<Vec<f64>>,
     pub folders: Option<Vec<f64>>,
+    /// The buttons of a taskbar
+    pub tasks: Option<Vec<f64>>,
     /// The view of what is dragged
     pub held: Option<String>,
 }
@@ -74,9 +81,13 @@ impl Launcher {
     }
 
     fn row(&self, thing: &Thing, items: &[Item]) -> Option<Row> {
+        if self.place.taskbar.is_some() {
+            return self.task_row(thing, items);
+        }
         let length = |slot: Slot| slot.length(self.place.side) + GAP;
         let name = match thing {
             Thing::App(name) => name,
+            Thing::Task(_) => return None,
             Thing::Folder(path) => {
                 let count = self.stacks.len();
                 return Some(Row {
@@ -114,20 +125,25 @@ impl Launcher {
 
     pub fn moves(&self, items: &[Item], stacks: usize) -> Moves {
         let none = || Some(vec![0.0; items.len() + 1]);
+        let tasks = self.taskbar.buttons().len();
         let Some(carried) = self.carried.as_ref().filter(|c| c.is_moving) else {
             let is_settling = self.settles_until.is_some();
             return Moves {
                 apps: is_settling.then(none).flatten(),
                 folders: is_settling.then(|| vec![0.0; stacks]),
+                tasks: is_settling.then(|| vec![0.0; tasks]),
                 held: None,
             };
         };
         let mut moves = Moves {
             apps: none(),
             folders: Some(vec![0.0; stacks]),
+            tasks: Some(vec![0.0; tasks]),
             held: Some(carried.view.clone()),
         };
-        let row = self.row(&carried.thing, items);
+        // What is in several columns can't just make space in one direction.
+        let is_grid = self.is_in_columns(&carried.thing);
+        let row = self.row(&carried.thing, items).filter(|_| !is_grid);
         let to = carried.to;
         if let Some((row, to)) = row.zip(to).filter(|(row, to)| *to < row.lengths.len()) {
             let mut shifts = order::shifts(&row.lengths, row.at, to);
@@ -137,6 +153,7 @@ impl Launcher {
                     moves.apps = Some(shifts);
                 }
                 Thing::Folder(_) => moves.folders = Some(shifts),
+                Thing::Task(_) => moves.tasks = Some(shifts),
             }
         }
         moves
@@ -169,7 +186,8 @@ impl Launcher {
             self.put_back();
             return true;
         }
-        let is_item = view.starts_with("app-") || view.starts_with("stack-");
+        let is_item = ["app-", "stack-", "task-", "group-"];
+        let is_item = is_item.iter().any(|start| view.starts_with(start));
         if kind == "click" && is_item && self.was_carried {
             // The pointer may be where it was pressed.
             self.was_carried = false;
@@ -196,7 +214,7 @@ impl Launcher {
 
     fn carry(&mut self, props: &[Prop]) {
         let items = self.items();
-        let is_bottom = self.place.side.is_bottom();
+        let is_bottom = self.place.side.is_level();
         let Some(mut carried) = self.carried.take() else {
             return;
         };
@@ -213,8 +231,12 @@ impl Launcher {
         }
         if carried.is_moving {
             let (along, across) = if is_bottom { (x, y) } else { (y, x) };
+            let (along, far) = match self.is_in_columns(&carried.thing) {
+                true => (self.along_columns(x, y), OUT + WIDE),
+                false => (along, OUT),
+            };
             let row = self.row(&carried.thing, &items);
-            let row = row.filter(|_| across.abs() <= OUT);
+            let row = row.filter(|_| across.abs() <= far);
             carried.to = row.map(|r| order::nearest(&r.lengths, r.at, along, r.places));
         }
         self.carried = Some(carried);
@@ -222,10 +244,16 @@ impl Launcher {
 
     fn show_carried(&self, carried: &Carried, props: &[Prop]) {
         // Under the pointer as it was before, without the space around it
-        let place = |inside: f64| format!("{:.1}", 4.0 - inside);
+        let around = if self.place.taskbar.is_some() {
+            0.0
+        } else {
+            4.0
+        };
+        let place = |inside: f64| format!("{:.1}", around - inside);
         let mut drag = vec![
             val("types", TYPE),
             val("actions", "move"),
+            val("hold", "none"),
             val("x", place(carried.inside.0)),
             val("y", place(carried.inside.1)),
         ];
@@ -249,6 +277,7 @@ impl Launcher {
     fn end_carrying(&mut self) -> Option<Carried> {
         let carried = self.carried.take().filter(|c| c.is_moving)?;
         self.was_carried = true;
+        self.taskbar.is_still = true;
         self.out.batch(|em| em.destroy("drag", DRAG));
         Some(carried)
     }
@@ -270,6 +299,7 @@ impl Launcher {
                 self.stacks.insert(to.min(self.stacks.len()), path);
                 self.save_stacks();
             }
+            Thing::Task(_) => self.taskbar.put(row.at, to),
             Thing::App(app) => {
                 let kept = kept_count(&items);
                 let (is_kept, others) = items.iter().partition::<Vec<_>, _>(|i| i.is_kept);

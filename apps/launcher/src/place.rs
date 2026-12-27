@@ -8,7 +8,8 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::get;
 
-use crate::{Item, Launcher, Object, draw, is, text};
+use crate::screens::On;
+use crate::{Item, Launcher, Object, draw, is, taskbar, text};
 
 /// Something in the dock: 44 pixels, with 4 around it, and the dot below
 const TILE: (f64, f64) = (52.0, 60.0);
@@ -36,6 +37,7 @@ const RESTS: Duration = Duration::from_millis(300);
 
 /// Windows in the full screen are above 600000.
 const ORDER: i64 = 550_000;
+const BELOW_BAR: i64 = 548_000;
 const PANELS: i64 = 545_000;
 const ABOVE: i64 = 100_000;
 /// Above the windows that are drawn in the dock, which are always above those in the full screen
@@ -47,6 +49,8 @@ pub enum Side {
     Bottom,
     Left,
     Right,
+    /// Below the menu bar. Only a taskbar can be there.
+    Top,
 }
 
 impl Side {
@@ -54,6 +58,7 @@ impl Side {
         match name {
             "left" => Self::Left,
             "right" => Self::Right,
+            "top" => Self::Top,
             _ => Self::Bottom,
         }
     }
@@ -63,25 +68,36 @@ impl Side {
             Self::Bottom => "bottom",
             Self::Left => "left",
             Self::Right => "right",
+            Self::Top => "top",
         }
     }
 
-    pub fn is_bottom(self) -> bool {
-        self == Self::Bottom
+    /// Whether what is there is in a row, not in a column
+    pub fn is_level(self) -> bool {
+        matches!(self, Self::Bottom | Self::Top)
     }
 
-    /// How much space the dock takes there
+    /// How much space the dock takes there. A taskbar has another size, see [`Place::space`].
     pub fn space(self) -> u32 {
-        if self.is_bottom() { draw::HEIGHT } else { 76 }
+        if self.is_level() { draw::HEIGHT } else { 76 }
     }
 }
 
 /// Left, top, width and height
-type Area = [f64; 4];
+pub type Area = [f64; 4];
 
 #[derive(Default)]
 pub struct Place {
+    pub on: On,
+    /// It was on one of several screens when it was drawn last.
+    was_on: bool,
     pub side: Side,
+    /// What someone has chosen. A dock isn't at the top.
+    wanted: Side,
+    /// If there is a taskbar instead of the dock: how thick it is
+    pub taskbar: Option<f64>,
+    /// How much space the menu bar takes above that
+    pub below: f64,
     /// It is only there if the pointer is at the edge.
     pub hides: bool,
     /// There is nothing behind its icons.
@@ -110,6 +126,20 @@ impl Place {
         self.padding.unwrap_or(PADDING)
     }
 
+    /// How much space it takes at its side of the screen
+    pub fn space(&self) -> f64 {
+        match (self.taskbar, self.side) {
+            (None, side) => f64::from(side.space()),
+            (Some(thick), Side::Top) => self.below + thick,
+            (Some(thick), _) => thick,
+        }
+    }
+
+    /// It comes although it hides, until then.
+    pub fn reveal(&mut self, until: Instant) {
+        (self.is_revealed, self.goes_at) = (true, Some(until));
+    }
+
     /// The dock has just got somewhere else, and all that is in it has to be there at once.
     pub fn is_resting(&self) -> bool {
         self.rests_until.is_some()
@@ -117,7 +147,10 @@ impl Place {
 
     /// The glass has another size. Themes have borders and padding of their own.
     pub fn measure(&mut self, width: Option<f64>, height: Option<f64>) {
-        let across = match self.side.is_bottom() {
+        if self.taskbar.is_some() {
+            return;
+        }
+        let across = match self.side.is_level() {
             true => height.map(|h| h - TILE.1),
             false => width.map(|w| w - TILE.0),
         };
@@ -151,8 +184,8 @@ impl Slot {
     pub fn length(self, side: Side) -> f64 {
         match self {
             Self::Line => LINE,
-            Self::Mini(_) if side.is_bottom() => WIDE + 2.0 * AROUND,
-            _ if side.is_bottom() => TILE.0,
+            Self::Mini(_) if side.is_level() => WIDE + 2.0 * AROUND,
+            _ if side.is_level() => TILE.0,
             _ => TILE.1,
         }
     }
@@ -168,14 +201,14 @@ fn pictures(
 ) -> Vec<(Slot, Area)> {
     let lengths = slots.iter().map(|s| s.length(side));
     let all = lengths.sum::<f64>() + GAP * slots.len().saturating_sub(1) as f64;
-    let screen = if side.is_bottom() { width } else { height };
+    let screen = if side.is_level() { width } else { height };
     let mut at = ((screen - all) / 2.0).round();
     let mut found = Vec::new();
     for slot in slots {
         let length = slot.length(side);
         let start = at + AROUND;
         let area = match side {
-            Side::Bottom => {
+            Side::Bottom | Side::Top => {
                 let top = height - MARGIN - padding - TILE.1 + AROUND;
                 [start, top, length - 2.0 * AROUND, ICON]
             }
@@ -212,7 +245,12 @@ impl Launcher {
 
     fn is_full(&self) -> bool {
         let spaces = self.tree.objects_of_type("space");
-        let current = spaces.iter().find(|s| is(s, "current"));
+        let on = &self.place.on;
+        let is_here = |s: &&&Object| match on.is_one_of_several() {
+            true => is(s, "shown") && on.has(text(s, "screen")),
+            false => is(s, "current"),
+        };
+        let current = spaces.iter().find(is_here);
         let is_overview = self.manager().is_some_and(|m| is(m, "overview"));
         !is_overview && current.is_some_and(|s| !text(s, "window").is_empty())
     }
@@ -229,7 +267,7 @@ impl Launcher {
 
     /// Minimized windows that have a place of their own, with their numbers
     pub fn minis(&mut self) -> Vec<(usize, String)> {
-        if self.place.into_app {
+        if self.place.into_app || self.place.taskbar.is_some() {
             return Vec::new();
         }
         let mut windows = self.tree.objects_of_type("window-info");
@@ -245,34 +283,72 @@ impl Launcher {
     /// Someone has changed where the dock is or what it does.
     pub fn set_place(&mut self, name: &str, value: &str) {
         match name {
-            "dock-position" => self.place.side = Side::parse(value),
+            "dock-position" => self.place.wanted = Side::parse(value),
             "dock-autohide" => self.place.hides = value == "true",
             "dock-background" => self.place.is_bare = value == "false",
             "dock-minimize" => self.place.into_app = value == "true",
+            "dock-previews" => {
+                self.preview.is_off = value == "false";
+                return;
+            }
+            _ if self.taskbar.set(name, value) => {}
             _ => return,
         }
+        self.choose_look();
         self.close_stack();
         self.reserve();
+    }
+
+    /// Whether there is a dock or a taskbar, and where. If nobody has chosen, that is up to the theme. Returns whether
+    /// something has changed.
+    pub fn choose_look(&mut self) -> bool {
+        let appearance = self.tree.objects_of_type("appearance").pop();
+        let hint = |name| appearance.map_or("", |a| text(a, name));
+        let is_taskbar = self.taskbar.is_wanted(hint("dock-look"));
+        let height = hint("taskbar-height").parse().ok();
+        let side = match self.place.wanted {
+            Side::Top if !is_taskbar => Side::Bottom,
+            side => side,
+        };
+        // The menu bar is on every screen, or only says which one it is on if there are several.
+        let is_here = |r: &&Object| {
+            let screen = text(r, "screen");
+            !is(r, "dock") && (screen.is_empty() || self.place.on.has(screen))
+        };
+        let others = self.tree.objects_of_type("reserve").into_iter();
+        let tops = others.filter(is_here);
+        let tops = tops.filter_map(|r| text(r, "top").parse::<f64>().ok());
+        let below = match is_taskbar {
+            true => tops.fold(0.0, f64::max),
+            false => 0.0,
+        };
+        let taskbar = is_taskbar.then(|| taskbar::thickness(side, height));
+        let place = &mut self.place;
+        let is_new = (place.side, place.taskbar, place.below) != (side, taskbar, below);
+        (place.side, place.taskbar, place.below) = (side, taskbar, below);
+        is_new
     }
 
     pub fn reserve(&self) {
         let side = self.place.side;
         let space = match self.place.hides {
             true => val("side", side.name()),
-            false => val(side.name(), side.space().to_string()),
+            false => val(side.name(), self.place.space().to_string()),
         };
-        self.out
-            .batch(|em| em.upsert("reserve", "space", &[space, flag("dock")]));
+        let mut props = vec![space, flag("dock")];
+        props.extend(self.place.on.prop());
+        self.out.batch(|em| em.upsert("reserve", "space", &props));
     }
 
     /// What is under the pointer in the direction of the dock
     pub fn along(&self, props: &[Prop]) -> f64 {
-        let name = match self.place.side {
-            Side::Bottom => "client-x",
-            _ => "client-y",
+        let (x, y) = self.place.on.corner;
+        let (name, start) = match self.place.side {
+            Side::Bottom | Side::Top => ("client-x", x),
+            _ => ("client-y", y),
         };
-        let at = get(props, name).and_then(|at| at.parse().ok());
-        at.unwrap_or(0.0)
+        let at = get(props, name).and_then(|at| at.parse::<f64>().ok());
+        at.map_or(0.0, |at| at - start)
     }
 
     /// The pointer is at the edge or on the dock, or has left it. Returns whether it was that.
@@ -290,7 +366,7 @@ impl Launcher {
             ("pointerdown", "edge") => {
                 (place.comes_at, place.goes_at) = (Some(now), Some(now + 6 * STAYS));
             }
-            ("pointerenter", "glass") => place.goes_at = None,
+            ("pointerenter", "glass" | "tasks") => place.goes_at = None,
             // They are in front of it. Someone else needs to know, too.
             ("pointerenter", _) if view.starts_with("cover-") => {
                 place.goes_at = None;
@@ -300,7 +376,7 @@ impl Launcher {
                 place.goes_at = Some(now + STAYS);
                 return false;
             }
-            ("pointerleave", "glass") => place.goes_at = Some(now + STAYS),
+            ("pointerleave", "glass" | "tasks") => place.goes_at = Some(now + STAYS),
             _ => return false,
         }
         true
@@ -313,6 +389,8 @@ impl Launcher {
             place.goes_at,
             place.rests_until,
             self.settles_until,
+            place.on.comes_at(),
+            self.preview.next(),
         ];
         times.into_iter().flatten().min()
     }
@@ -320,13 +398,14 @@ impl Launcher {
     /// The dock comes or goes if it is time.
     pub fn move_dock(&mut self, now: Instant) {
         self.settle(now);
+        self.preview.tick(now);
         if self.place.comes_at.is_some_and(|at| at <= now) {
             (self.place.comes_at, self.place.is_revealed) = (None, true);
         }
         if self.place.goes_at.is_some_and(|at| at <= now) {
             // Something of it is open.
             let is_open = self.menu.is_some() || self.stack.is_some() || self.is_open;
-            let stays = is_open || self.is_carrying();
+            let stays = is_open || self.is_carrying() || self.preview.open.is_some();
             self.place.goes_at = stays.then(|| now + STAYS);
             self.place.is_revealed = stays;
         }
@@ -359,7 +438,7 @@ impl Launcher {
             0
         };
         let far = if is_hidden {
-            f64::from(side.space()) + 8.0
+            self.place.space() + 8.0
         } else {
             0.0
         };
@@ -368,6 +447,7 @@ impl Launcher {
             // Not -0, which is written like that
             Side::Left => (0.0 - far, 0.0),
             Side::Right => (far, 0.0),
+            Side::Top => (0.0, 0.0 - far),
         };
         let slides = format!("translate-x {SLIDES}ms ease-out, translate-y {SLIDES}ms ease-out");
         let moved = |order: i64| {
@@ -378,7 +458,16 @@ impl Launcher {
                 val("transition", &*slides),
             ]
         };
-        self.draw_bar(can_hide, &moved(ORDER + above), page);
+        // What opens from the menu bar is in front of a taskbar right below it.
+        let order = if side == Side::Top { BELOW_BAR } else { ORDER };
+        let mut own = moved(order + above).to_vec();
+        own.extend(self.place.on.prop());
+        if std::mem::replace(&mut self.place.was_on, self.place.on.is_one_of_several())
+            && !self.place.was_on
+        {
+            own.push(Prop::remove("screen"));
+        }
+        self.draw_bar(can_hide, &own, page);
 
         // Windows in the dock move together with it.
         let was_away = std::mem::replace(&mut self.place.away, (x, y));
@@ -387,18 +476,23 @@ impl Launcher {
             false if was_away != (x, y) => Some(SLIDES),
             false => Some(draw::GROWS),
         };
-        let slots = self.slots(items, minis);
-        let size = (self.width, self.height);
-        let pictures = pictures(&slots, side, size, self.place.padding());
+        let pictures = self.pictures(items, minis);
+        // Windows are in the plane of all screens.
+        let corner = self.place.on.corner;
+        let far = (x + corner.0, y + corner.1);
         let mut places = BTreeMap::new();
         let mut covers = BTreeMap::new();
         for (i, item) in items.iter().enumerate() {
-            let area = pictures.iter().find(|(s, _)| *s == Slot::App(i));
-            let area = area.map(|(_, area)| *area).unwrap_or_default();
+            let of_app = pictures.iter().find(|(s, _)| *s == Slot::App(i));
+            let of_app = of_app.map(|(_, area)| *area).unwrap_or_default();
             for id in &item.windows {
+                let area = match self.place.taskbar {
+                    Some(_) => self.task_area(id),
+                    None => of_app,
+                };
                 if let Some(window) = self.tree.get(id).map(|w| text(w, "window").to_owned()) {
                     let number = self.number(id);
-                    places.insert(number, place(&window, area, (x, y), false));
+                    places.insert(number, place(&window, area, far, false));
                 }
             }
         }
@@ -410,7 +504,7 @@ impl Launcher {
             let Some(window) = self.tree.get(id) else {
                 continue;
             };
-            places.insert(*number, place(text(window, "window"), *area, (x, y), true));
+            places.insert(*number, place(text(window, "window"), *area, far, true));
             let app = self.app_of(window);
             let icon = app.or(Some(window)).map(|o| text(o, "icon"));
             let cover = Cover {
@@ -419,6 +513,12 @@ impl Launcher {
                 moved: (x, y),
             };
             covers.insert(*number, cover);
+        }
+        // They have to be drawn for that, wherever they are.
+        for id in self.previewed(items) {
+            if let Some(props) = places.get_mut(&self.number(&id)) {
+                props.push(flag("draws"));
+            }
         }
         for (number, props) in &places {
             if self.place.places.get(number) != Some(props) {
@@ -446,6 +546,8 @@ impl Launcher {
                     moves += &format!(", left {ms}ms ease-out, top {ms}ms ease-out");
                 }
                 props[3] = val("transition", moves);
+                let mut props = props.to_vec();
+                props.extend(self.place.on.prop());
                 draw::cover(*number, cover, &props).draw(page);
             }
         }
@@ -454,17 +556,29 @@ impl Launcher {
 
     fn draw_bar(&mut self, can_hide: bool, moved: &[Prop], page: &mut Page) {
         let mut own = Page::new(());
-        draw::bar(self.place.side, self.place.is_bare, moved, &mut own);
+        let (side, below) = (self.place.side, self.place.below);
+        match self.place.taskbar {
+            Some(thick) => taskbar::bar(side, thick, below, moved, &mut own),
+            None => draw::bar(side, self.place.is_bare, moved, &mut own),
+        }
         if can_hide {
-            draw::edge(self.place.side, &mut own);
+            draw::edge("edge", side, self.place.on.prop(), &mut own);
+            if side == Side::Top {
+                let class = format!("absolute left-0 top-[{below}px] w-full h-[3px]");
+                own.patch("view", "edge", &[val("class", class)]);
+            }
         }
         // It is only text, and always valid.
         let new = String::from_utf8_lossy(&own.commands).into_owned();
         if new == self.place.sent {
             return;
         }
-        if self.place.sent.contains("+view edge") && !can_hide {
+        if self.place.sent.contains("+view edge ") && !can_hide {
             page.remove("view", "edge");
+        }
+        if self.place.sent.contains("+view tasks ") && self.place.taskbar.is_none() {
+            page.remove("view", "tasks");
+            self.taskbar.forget();
         }
         page.commands.extend(new.bytes());
         self.place.sent = new;
@@ -472,13 +586,33 @@ impl Launcher {
 
     /// Where the first thing in the dock is along it, which is the button for all apps
     pub fn first_place(&mut self) -> f64 {
+        if self.place.taskbar.is_some() {
+            return self.start_place();
+        }
         let (items, minis) = (self.items(), self.minis());
-        let slots = self.slots(&items, &minis);
-        let (side, size) = (self.place.side, (self.width, self.height));
-        let all = pictures(&slots, side, size, self.place.padding());
+        let side = self.place.side;
+        let all = self.pictures(&items, &minis);
         let first = all.first().map_or([0.0; 4], |(_, area)| *area);
-        let start = if side.is_bottom() { first[0] } else { first[1] };
+        let start = if side.is_level() { first[0] } else { first[1] };
         start + ICON / 2.0
+    }
+
+    /// Where all that is in the dock is on the screen
+    fn pictures(&self, items: &[Item], minis: &[(usize, String)]) -> Vec<(Slot, Area)> {
+        let slots = self.slots(items, minis);
+        let size = (self.width, self.height);
+        pictures(&slots, self.place.side, size, self.place.padding())
+    }
+
+    /// Where the middle of an app is along the dock
+    pub fn app_place(&self, items: &[Item], minis: &[(usize, String)], app: usize) -> f64 {
+        let all = self.pictures(items, minis);
+        let area = all.iter().find(|(s, _)| *s == Slot::App(app));
+        let [x, y, width, height] = area.map(|(_, area)| *area).unwrap_or_default();
+        match self.place.side.is_level() {
+            true => x + width / 2.0,
+            false => y + height / 2.0,
+        }
     }
 
     /// All that is in the dock, in the same order as in `draw::dock`

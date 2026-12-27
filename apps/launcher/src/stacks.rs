@@ -9,6 +9,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, place_in};
 use byo_kit::uri;
 
+use crate::reorder::TYPE;
 use crate::{Found, Launcher, draw, text, write};
 
 /// How long something is held over a folder until that opens
@@ -33,12 +34,15 @@ impl Launcher {
         };
         let mut page = Page::new(());
         let side = self.place.side;
-        let length = if side.is_bottom() {
+        let length = if side.is_level() {
             self.width
         } else {
             self.height
         };
-        draw::open_stack(path, along, length, side, self.panel_order(), &mut page);
+        let mut order = vec![self.panel_order()];
+        order.extend(self.place.on.prop());
+        let side = (side, self.place.space());
+        draw::open_stack(path, along, length, side, order, &mut page);
         page.send(&self.out);
         self.stack = Some(at);
     }
@@ -136,7 +140,7 @@ impl Launcher {
         let takes = match &app {
             // Those that aren't installed can't be asked to open something.
             Some(app) => (self.app(app)).is_some_and(|a| !text(a, "types").is_empty()),
-            None => view == "glass",
+            None => matches!(view, "glass" | "tasks"),
         };
         let is_taken = has_files && takes;
         let answer = match (kind, is_taken) {
@@ -148,13 +152,14 @@ impl Launcher {
         self.out.batch(|em| em.raw(answer.as_bytes()));
         match kind {
             "dragover" => {
+                self.preview.cancel();
                 let stack = number.filter(|_| view.starts_with("stack-"));
                 let since = match &self.held {
                     Some((held, since)) if held == view => *since,
                     _ => {
                         let now = Instant::now();
                         // It bubbles, and only the first of them is what is below the pointer.
-                        if view != "glass" {
+                        if !matches!(view, "glass" | "tasks") {
                             self.held = Some((view.to_owned(), now));
                         }
                         now
@@ -164,6 +169,10 @@ impl Launcher {
                     && self.stack != Some(at)
                 {
                     self.open_stack(at, self.along(props));
+                }
+                if since.elapsed() >= HOLD && !types.contains(TYPE) {
+                    // To drop something in that window
+                    self.raise_task(view, get(props, "seat"));
                 }
             }
             "drop" if is_taken => {

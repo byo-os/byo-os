@@ -563,3 +563,224 @@ fn folders_get_another_place() {
         "handled=false",
     );
 }
+
+#[test]
+fn the_dock_goes_to_the_screen_where_someone_pushes() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800");
+    let screens = "+screen c:dp-1 x=0 y=0 width=1000 height=800 scale=1 main
+        +screen c:dp-2 x=1000 y=0 width=600 height=500 scale=1";
+    let out = t.send(screens);
+    has(&out, "+view edge-on-dp-2 ");
+    t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1");
+    // Too short
+    t.send("!pointerenter 0 edge-on-dp-2");
+    t.send("!pointerleave 0 edge-on-dp-2");
+    assert!(t.launcher.place.on.comes_at().is_none());
+    let out = t.send("!pointerdown 0 edge-on-dp-2");
+    has(&out, "+view edge-on-dp-1 ");
+    has(&out, "-view edge-on-dp-2");
+    has(&out, "+reserve space bottom=");
+    has(&out, "c:dp-2");
+    assert_eq!((t.launcher.width, t.launcher.height), (600.0, 500.0));
+    // Windows go there in the plane of all screens.
+    let place = t.launcher.place.on.corner;
+    assert_eq!(place, (1000.0, 0.0));
+    let out = t.send("-screen c:dp-2");
+    has(&out, "~screen");
+    has(&out, "-view edge-on-dp-1");
+}
+
+impl<F: Fn() -> String> Test<F> {
+    /// What it does when nobody has done anything for a second
+    fn later(&mut self) -> String {
+        let now = Instant::now();
+        self.launcher.move_dock(now + Duration::from_secs(1));
+        self.send("!ack x 0")
+    }
+}
+
+/// With a taskbar, three windows and a screen
+fn with_taskbar() -> Test<impl Fn() -> String> {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800 +window-manager w:manager");
+    t.launcher.stacks = Vec::new();
+    t.send(
+        "+window-info w:1 window=x:1 app-id=org.x.alpha order=1 title=One view=x_-1-root
+         +window-info w:2 window=x:2 app-id=org.x.alpha order=2 title=Two view=x_-2-root active
+         +window-info w:3 window=x:3 app-id=beta order=3 title=Three",
+    );
+    t.launcher.place.rests_until = None;
+    t.send("!change 0 dock-style value=taskbar");
+    t
+}
+
+#[test]
+fn a_taskbar_instead_of_the_dock() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800");
+    t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 title=One");
+    let out = t.send("!change 0 dock-style value=taskbar");
+    has(&out, "+reserve space bottom=40 dock");
+    has(&out, "@layer glass class=hidden");
+    has(&out, "-view slot-all");
+    has(
+        &out,
+        "+view tasks class=\"absolute left-0 bottom-0 w-full h-[40px] skin-taskbar\"",
+    );
+    has(&out, "+view all class=");
+    has(&out, "content=One");
+    let one = t.launcher.number("w:1");
+    has(&out, &format!("+view task-{one} "));
+    // There are places for windows that are minimized, but no pictures.
+    has(&out, " y=764 width=180 height=32");
+    assert!(
+        !t.send("@window-info w:1 minimized")
+            .contains("+view cover-")
+    );
+
+    // The menu bar is above it at the top, and it goes behind that.
+    let out = t.send("+reserve panel:space top=32 !change 1 dock-position value=top");
+    has(&out, "+reserve space top=72 dock");
+    has(&out, "left-0 top-[32px] w-full h-[40px]");
+    has(&out, "order=548000");
+    has(
+        &t.send("!change 2 dock-autohide value=true"),
+        "translate-y=-80",
+    );
+    t.send("!change 3 dock-autohide value=false");
+
+    // A dock can't be there.
+    let out = t.send("!change 4 dock-style value=dock");
+    has(&out, "-view tasks");
+    has(&out, "+view slot-all");
+    has(&out, "+reserve space bottom=84 dock");
+    // Without a choice, it is up to the theme.
+    t.send("!change 5 dock-style value=auto");
+    assert!(t.launcher.place.taskbar.is_none());
+    let out = t.send("+appearance settings:appearance dock-look=taskbar taskbar-height=30");
+    has(&out, "+reserve space top=62 dock");
+}
+
+#[test]
+fn buttons_of_windows() {
+    let mut t = with_taskbar();
+    let [one, two, three] = ["w:1", "w:2", "w:3"].map(|w| t.launcher.number(w));
+    let views: Vec<&str> = t
+        .launcher
+        .taskbar
+        .buttons()
+        .iter()
+        .map(|b| &*b.view)
+        .collect();
+    let all = [one, two, three].map(|n| format!("task-{n}"));
+    assert_eq!(views, all);
+    let click = |n: usize| format!("!click 0 task-{n} button=0 seat=c:s");
+    has(&t.send(&click(two)), ".minimize x:2 seat=c:s");
+    has(&t.send(&click(one)), ".activate x:1 seat=c:s");
+    has(
+        &t.send(&format!("!auxclick 0 task-{one} button=1 seat=c:s")),
+        ".close x:1 seat=c:s",
+    );
+    let out = t.send(&format!("!pointerdown 0 task-{one} button=2 seat=c:s"));
+    has(&out, "+menu-item menu-0 label=Show");
+    has(&out, "+menu-item menu-1 label=Minimize");
+    has(&out, "label=\"Keep in Taskbar\" checked");
+    has(
+        &t.send("!activate 0 menu-1 seat=c:s"),
+        ".minimize x:1 seat=c:s",
+    );
+    has(
+        &t.send("!click 0 desktop button=0"),
+        ".show-desktop w:manager",
+    );
+    has(
+        &t.send("@window-info w:3 attention"),
+        "skin-taskbar-button-attention",
+    );
+
+    // They can be put in another order.
+    let out = t.drag(&format!("task-{one}"), 200.0, 5.0);
+    has(&out, "+drag carried");
+    has(&out, "translate-x=-183");
+    t.send(&format!(
+        "!pointerup 0 task-{one} client-x=700 client-y=705 seat=c:s"
+    ));
+    let windows = t
+        .launcher
+        .taskbar
+        .buttons()
+        .iter()
+        .map(|b| b.windows[0].clone());
+    assert_eq!(windows.collect::<Vec<_>>(), ["w:2", "w:1", "w:3"]);
+}
+
+#[test]
+fn windows_of_one_app_in_the_taskbar() {
+    let mut t = with_taskbar();
+    let out = t.send("!change 0 dock-groups value=always");
+    let a = t.launcher.number("a");
+    has(&out, &format!("+view group-{a} "));
+    has(&out, &format!("+text group-{a}-count content=2"));
+    has(&out, "content=Alpha");
+    let out = t.send(&format!("!click 0 group-{a} button=0 seat=c:s"));
+    has(&out, "+menu-item menu-0 label=One");
+    has(&out, "+menu-item menu-1 label=Two checked");
+    has(
+        &t.send("!activate 0 menu-0 seat=c:s"),
+        ".activate x:1 seat=c:s",
+    );
+    // Both go to the same place.
+    let area = t.launcher.task_area("w:1");
+    assert_eq!(area, t.launcher.task_area("w:2"));
+}
+
+#[test]
+fn files_held_over_a_window_in_the_taskbar() {
+    let mut t = with_taskbar();
+    let one = t.launcher.number("w:1");
+    let over = format!("!dragover 0 task-{one} types=text/uri-list seat=c:s");
+    assert!(!t.send(&over).contains(".activate"));
+    let past = Instant::now().checked_sub(Duration::from_secs(1)).unwrap();
+    t.launcher.held = Some((format!("task-{one}"), past));
+    has(&t.send(&over), ".activate x:1 seat=c:s");
+}
+
+#[test]
+fn previews_of_windows() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800");
+    t.send(
+        "+window-info w:1 window=x:1 app-id=org.x.alpha order=1 title=One view=x_-1-root
+         +window-info w:2 window=x:2 app-id=org.x.alpha order=2 title=Two view=x_-2-root minimized",
+    );
+    let a = t.launcher.number("a");
+    let two = t.launcher.number("w:2");
+    let enter = format!("!pointerenter 0 app-{a}");
+    assert!(!t.send(&enter).contains("+view preview"));
+    let out = t.later();
+    has(&out, "+view preview order=545000 ");
+    has(&out, "background-image=$view(w:x_-1-root)");
+    has(&out, "background-image=$view(w:x_-2-root)");
+    // Windows that are minimized have to be drawn for that.
+    has(&out, " draws");
+    has(
+        &t.send(&format!("!click 0 shut-{two} button=0 seat=c:s")),
+        ".close x:2 seat=c:s",
+    );
+    let out = t.send(&format!("!click 0 card-{two} button=0 seat=c:s"));
+    has(&out, ".activate x:2 seat=c:s");
+    has(&out, "-view preview");
+
+    // Not if someone presses it, for an app without windows, or if nobody wants them
+    t.send(&enter);
+    t.send(&format!("!pointerdown 0 app-{a} button=0"));
+    assert!(!t.later().contains("+view preview"));
+    t.send(&format!("!pointerup 0 app-{a}"));
+    let f = t.launcher.number("f");
+    t.send(&format!("!pointerenter 0 app-{f}"));
+    assert!(!t.later().contains("+view preview"));
+    t.send("!change 0 dock-previews value=false");
+    t.send(&enter);
+    assert!(!t.later().contains("+view preview"));
+}

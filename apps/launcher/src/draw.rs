@@ -16,7 +16,7 @@ const ICON: &str = "w-11 h-11 rounded-lg";
 /// What the dock is in. It is as large as the screen, so its size is also that.
 fn bar_class(side: Side) -> String {
     let at = match side {
-        Side::Bottom => "items-center justify-end pb-2",
+        Side::Bottom | Side::Top => "items-center justify-end pb-2",
         Side::Left => "items-start justify-center pl-2",
         Side::Right => "items-end justify-center pr-2",
     };
@@ -25,7 +25,7 @@ fn bar_class(side: Side) -> String {
 
 /// The space between things is a part of their slots, so there is some of it at both ends, too.
 fn dock_class(side: Side) -> &'static str {
-    match side.is_bottom() {
+    match side.is_level() {
         true => "flex-row items-end -mx-0.5",
         false => "flex-col items-center -my-0.5",
     }
@@ -56,7 +56,7 @@ fn slot(id: &str, slot: Slot, how: How, f: impl FnOnce(&str, &mut Page)) -> Part
     let side = how.side;
     Part::new("view", format!("slot-{id}"), |slot_id, page| {
         let length = slot.length(side) + GAP;
-        let (class, away) = match side.is_bottom() {
+        let (class, away) = match side.is_level() {
             true => (format!("w-[{length}px] h-[60px]"), "w-0"),
             false => (format!("w-[52px] h-[{length}px]"), "h-0"),
         };
@@ -68,7 +68,7 @@ fn slot(id: &str, slot: Slot, how: How, f: impl FnOnce(&str, &mut Page)) -> Part
             let moves = moves.map(|name| format!("{name} {GROWS}ms ease-out"));
             let mut moves = moves.join(", ");
             if let Some(shift) = how.shift {
-                let axis = if side.is_bottom() { "x" } else { "y" };
+                let axis = if side.is_level() { "x" } else { "y" };
                 props.push(val(&format!("translate-{axis}"), format!("{shift}")));
                 moves += &format!(", translate-{axis} 150ms ease-out");
             }
@@ -81,7 +81,7 @@ fn slot(id: &str, slot: Slot, how: How, f: impl FnOnce(&str, &mut Page)) -> Part
 fn glass_class(side: Side, is_bare: bool) -> String {
     // As large as it is with a background, so that nothing moves
     let look = if is_bare { "p-1.5" } else { "skin-dock" };
-    let way = if side.is_bottom() { "row" } else { "col" };
+    let way = if side.is_level() { "row" } else { "col" };
     format!("flex-{way} pointer-events-auto {look}")
 }
 
@@ -121,18 +121,20 @@ pub fn bar(side: Side, is_bare: bool, moved: &[Prop], page: &mut Page) {
 
 /// What brings the dock back if the pointer goes there. It begins outside of the screen: the pointer can be
 /// at exactly 0, and a view doesn't get what is right on its own edge.
-pub fn edge(side: Side, page: &mut Page) {
+pub fn edge(id: &str, side: Side, screen: Option<Prop>, page: &mut Page) {
     let at = match side {
         Side::Bottom => "left-0 bottom-[-2px] w-full h-[5px]",
         Side::Left => "left-[-2px] top-0 w-[5px] h-full",
         Side::Right => "right-[-2px] top-0 w-[5px] h-full",
+        Side::Top => "left-0 top-[-2px] w-full h-[5px]",
     };
-    let props = [
+    let mut props = vec![
         val("order", "700000"),
         val("class", format!("absolute {at}")),
         val("events", "pointerenter, pointerleave, pointerdown"),
     ];
-    page.put("view", "edge", &props);
+    props.extend(screen);
+    page.put("view", id, &props);
 }
 
 /// The window daemon draws a minimized window in the dock, and this is what is over it, with the
@@ -165,7 +167,7 @@ pub fn cover(number: usize, cover: &Cover, moved: &[Prop]) -> Part {
 ///
 /// If there is nothing behind the icons, a line would hang in the air, so there is only its space.
 fn line(id: &str, how: How, is_bare: bool) -> Part {
-    let class = match how.side.is_bottom() {
+    let class = match how.side.is_level() {
         _ if is_bare => "",
         true => "w-px h-10 mx-1 mb-3 shrink-0 self-end skin-separator",
         false => "h-px w-10 my-1 shrink-0 skin-separator",
@@ -173,7 +175,7 @@ fn line(id: &str, how: How, is_bare: bool) -> Part {
     slot(id, Slot::Line, how, |id, page| page.view(id, class, |_| ()))
 }
 
-fn icon(id: &str, object: Option<&Object>, class: &str, page: &mut Page) {
+pub fn icon(id: &str, object: Option<&Object>, class: &str, page: &mut Page) {
     let mut props = vec![val("class", class)];
     match object.map(|o| text(o, "icon")).filter(|i| !i.is_empty()) {
         Some(icon) => props.push(val("background-image", icon)),
@@ -270,6 +272,8 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         let with_icon = |o: &&&Object| !text(o, "icon").is_empty();
         let pictured = app.iter().chain(&windows).find(with_icon).copied();
         let is_hovered = launcher.hovered == Some(number) && !is_carrying;
+        // There, its windows are named.
+        let is_hovered = is_hovered && launcher.preview.open.is_none();
         let name = match (app, windows.first()) {
             (Some(app), _) => text(app, "name"),
             (None, Some(window)) if item.app.is_empty() => text(window, "title"),
@@ -320,7 +324,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
             let id = format!("mini-{number}");
             parts.push(slot(&id, Slot::Mini(*number), how, |id, page| {
                 // Only the space for it
-                let width = if side.is_bottom() {
+                let width = if side.is_level() {
                     "w-[76px]"
                 } else {
                     "w-[52px]"
@@ -343,19 +347,20 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
 }
 
 /// What everything that opens above the dock looks like
-const PANEL: &str = "overflow-clip skin-launcher";
+pub const PANEL: &str = "overflow-clip skin-launcher";
 
-/// How something that opens from the dock comes out of its place there, and goes back into it. `at` is
-/// where that is along the dock, `middle` where the middle of the panel is, and `far` how far away
+/// How something that opens from the dock, which takes `space`, comes out of its place there, and goes back into it.
+/// `at` is where that is along the dock, `middle` where the middle of the panel is, and `far` how far away
 /// that is from the edge of the screen.
-fn emerging(side: Side, at: f64, middle: f64, far: f64) -> [Prop; 3] {
+fn emerging(side: Side, space: f64, at: f64, middle: f64, far: f64) -> [Prop; 3] {
     let along = (at - middle).round();
     // To the middle of the icons
-    let across = (far - f64::from(side.space()) / 2.0).round();
+    let across = (far - space / 2.0).round();
     let (x, y) = match side {
         Side::Bottom => (along, across),
         Side::Left => (0.0 - across, along),
         Side::Right => (across, along),
+        Side::Top => (along, 0.0 - across),
     };
     let away = format!("translate-x-[{x}px] translate-y-[{y}px] scale-[0.1] opacity-0");
     let moves = ["translate-x", "translate-y", "scale", "opacity"];
@@ -391,10 +396,11 @@ pub const KINDS: [(&str, &str, &[&str]); 9] = [
 /// The menu with all apps, where one can search. `at` is where its button is in the dock.
 pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
     const SIZE: (f64, f64) = (720.0, 540.0);
-    let side = launcher.place.side.space();
+    let side = launcher.place.side;
+    let space = launcher.place.space();
     // As the classes below have it
-    let start = f64::from(side) + 6.0;
-    let (middle, long) = match launcher.place.side.is_bottom() {
+    let start = space + 6.0;
+    let (middle, long) = match side.is_level() {
         true => (
             launcher.width / 2.0,
             SIZE.1.min(launcher.height - start - 40.0),
@@ -404,27 +410,42 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
             SIZE.0.min(launcher.width - start - 8.0),
         ),
     };
-    let emerging = emerging(launcher.place.side, at, middle, start + long.max(0.0) / 2.0);
-    let props = [
+    // That of a taskbar is in the corner where its button is.
+    let is_corner = launcher.place.taskbar.is_some();
+    let top = launcher.place.below + 6.0;
+    let middle = match side.is_level() {
+        _ if !is_corner => middle,
+        true => 6.0 + SIZE.0.min(launcher.width - 14.0) / 2.0,
+        false => top + SIZE.1.min(launcher.height - top - 40.0) / 2.0,
+    };
+    let place = match side {
+        Side::Bottom if is_corner => {
+            format!("items-start justify-end pl-[6px] pr-2 pt-10 pb-[{start}px]")
+        }
+        Side::Top => format!("items-start justify-start pl-[6px] pr-2 pb-10 pt-[{start}px]"),
+        Side::Left if is_corner => {
+            format!("items-start justify-start pt-[{top}px] pb-10 pl-[{start}px] pr-2")
+        }
+        Side::Right if is_corner => {
+            format!("items-end justify-start pt-[{top}px] pb-10 pr-[{start}px] pl-2")
+        }
+        Side::Bottom => format!("items-center justify-end px-2 pt-10 pb-[{start}px]"),
+        Side::Left => format!("items-start justify-center py-10 pl-[{start}px] pr-2"),
+        Side::Right => format!("items-end justify-center py-10 pr-[{start}px] pl-2"),
+    };
+    let far = start + long.max(0.0) / 2.0;
+    let emerging = emerging(side, space, at, middle, far);
+    let mut props = vec![
         launcher.panel_order(),
         val(
             "class",
-            format!(
-                "absolute left-0 top-0 w-full h-full flex-col {}",
-                match launcher.place.side {
-                    Side::Bottom =>
-                        format!("items-center justify-end px-2 pt-10 pb-[{}px]", HEIGHT + 6),
-                    Side::Left =>
-                        format!("items-start justify-center py-10 pl-[{}px] pr-2", side + 6),
-                    Side::Right =>
-                        format!("items-end justify-center py-10 pr-[{}px] pl-2", side + 6),
-                }
-            ),
+            format!("absolute left-0 top-0 w-full h-full flex-col {place}"),
         ),
         val("events", "pointerdown, keydown"),
         // What had the focus has it again afterwards.
         flag("focus-over"),
     ];
+    props.extend(launcher.place.on.prop());
     let class = format!("w-[720px] max-w-full h-[540px] max-h-full flex-col {PANEL}");
     page.put_with("view", "screen", &props, |page| {
         let mut menu = vec![val("class", class), val("events", "pointerdown")];
@@ -645,14 +666,15 @@ pub fn grid(launcher: &Launcher) -> Vec<Part> {
 }
 
 /// Where something was that follows the pointer now
-fn faint_if(is_held: bool) -> &'static str {
+pub fn faint_if(is_held: bool) -> &'static str {
     if is_held { " opacity-30" } else { "" }
 }
 
 /// What follows the pointer when someone drags something in the dock
 pub fn carried(launcher: &Launcher, thing: &Thing, page: &mut Page) {
     let app = match thing {
-        Thing::Folder(path) => return folder_icon("carried-icon", path, page),
+        Thing::Folder(path) => return folder_icon("carried-icon", path, 44, page),
+        Thing::Task(view) => return launcher.carried_task(view, page),
         Thing::App(name) => name,
     };
     let known = launcher.app(app).filter(|a| !text(a, "icon").is_empty());
@@ -662,17 +684,18 @@ pub fn carried(launcher: &Launcher, thing: &Thing, page: &mut Page) {
     icon("carried-icon", pictured, ICON, page);
 }
 
-fn folder_icon(id: &str, path: &std::path::Path, page: &mut Page) {
+pub fn folder_icon(id: &str, path: &std::path::Path, size: u32, page: &mut Page) {
+    let size = size.to_string();
     match is_trash(path) {
         true => {
             let props = [
                 val("name", "fd:user-trash sf:trash.fill"),
-                val("size", "44"),
+                val("size", size),
             ];
             page.put("icon", id, &props);
         }
         false => {
-            let props = [val("path", path.to_string_lossy()), val("size", "44")];
+            let props = [val("path", path.to_string_lossy()), val("size", size)];
             page.put("file-icon", id, &props);
         }
     }
@@ -691,14 +714,14 @@ fn stack(number: usize, path: &std::path::Path, has_tip: bool, is_held: bool, ho
         let events = "click, pointerdown, pointerenter, pointerleave, dragover";
         let props = [val("class", class), val("events", events)];
         page.put_with("view", id, &props, |page| {
-            folder_icon(&format!("{id}-icon"), path, page);
+            folder_icon(&format!("{id}-icon"), path, 44, page);
             page.view(&format!("{id}-dot"), "w-1 h-1", |_| ());
             tip(id, &name, has_tip, how.side, page);
         });
     })
 }
 
-fn is_trash(path: &std::path::Path) -> bool {
+pub fn is_trash(path: &std::path::Path) -> bool {
     path == byo_kit::folders::trash_files()
 }
 
@@ -708,28 +731,29 @@ pub fn open_stack(
     path: &std::path::Path,
     at: f64,
     length: f64,
-    side: Side,
-    order: Prop,
+    (side, space): (Side, f64),
+    order: Vec<Prop>,
     page: &mut Page,
 ) {
     const WIDTH: f64 = 460.0;
     const TALL: f64 = 380.0;
-    let own = if side.is_bottom() { WIDTH } else { TALL };
+    let own = if side.is_level() { WIDTH } else { TALL };
     let start = (at - own / 2.0).min(length - own - 8.0).max(8.0);
-    let far = side.space() + 6;
-    let deep = if side.is_bottom() { TALL } else { WIDTH };
-    let emerging = emerging(side, at, start + own / 2.0, f64::from(far) + deep / 2.0);
+    let far = space + 6.0;
+    let deep = if side.is_level() { TALL } else { WIDTH };
+    let emerging = emerging(side, space, at, start + own / 2.0, far + deep / 2.0);
     let place = match side {
         Side::Bottom => format!("left-[{start:.0}px] bottom-[{far}px]"),
         Side::Left => format!("left-[{far}px] top-[{start:.0}px]"),
         Side::Right => format!("right-[{far}px] top-[{start:.0}px]"),
+        Side::Top => format!("left-[{start:.0}px] top-[{far}px]"),
     };
-    let props = [
-        order,
+    let mut props = order;
+    props.extend([
         val("class", "absolute left-0 top-0 w-full h-full"),
         val("events", "pointerdown, keydown"),
         flag("focus-over"),
-    ];
+    ]);
     page.put_with("view", "stack", &props, |page| {
         let class =
             format!("absolute {place} w-[{WIDTH}px] h-[{TALL}px] max-w-full flex-col {PANEL}");
@@ -767,12 +791,17 @@ pub fn open_stack(
 fn tip(id: &str, name: &str, is_shown: bool, side: Side, page: &mut Page) {
     let shown = if is_shown { "flex" } else { "hidden" };
     let at = match side {
-        Side::Bottom => "bottom-[62px] left-[-100px] right-[-100px] justify-center",
+        Side::Bottom | Side::Top => "bottom-[62px] left-[-100px] right-[-100px] justify-center",
         Side::Left => "left-[62px] top-[10px] w-[252px] justify-start",
         Side::Right => "right-[62px] top-[10px] w-[252px] justify-end",
     };
     let class = format!("{shown} absolute {at} flex-row pointer-events-none");
-    page.view(&format!("{id}-tip"), &class, |page| {
+    tip_in(id, name, &class, page);
+}
+
+/// The same somewhere else
+pub fn tip_in(id: &str, name: &str, class: &str, page: &mut Page) {
+    page.view(&format!("{id}-tip"), class, |page| {
         let class = "px-2.5 py-1 skin-tooltip";
         page.view(&format!("{id}-tip-box"), class, |page| {
             let class = "text-sm text-fg whitespace-nowrap";
