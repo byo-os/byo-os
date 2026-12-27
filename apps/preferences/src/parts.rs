@@ -87,7 +87,7 @@ pub fn swatch(
     let props = [
         val(
             "class",
-            format!("w-6 h-6 p-[2px] rounded-full shrink-0 border-2 {ring}"),
+            format!("w-6 h-6 phone:w-9 phone:h-9 p-[2px] rounded-full shrink-0 border-2 {ring}"),
         ),
         val("events", "pointerdown"),
         val("cursor", "pointer"),

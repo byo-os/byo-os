@@ -135,11 +135,16 @@ pub fn draw(look: &[Prop], settings: &Settings, page: &mut Page) {
             switch("bar-logo", settings.get("panel-logo") == "color", page);
         });
         let note = "Used in Calendar and in the calendar of the menu bar";
-        row("bar-week-r", "First day of the week", note, page, |page| {
-            let options = "auto=Automatic\nmonday=Monday\nsunday=Sunday";
-            let day = settings.get("calendar-week-starts-on");
-            select("opt-calendar-week-starts-on", options, day, page);
-        });
+        draw_week(note, settings, page);
+    });
+}
+
+/// On a phone, this is on the page “Date and Time”, as it has no menu bar.
+pub fn draw_week(note: &str, settings: &Settings, page: &mut Page) {
+    row("bar-week-r", "First day of the week", note, page, |page| {
+        let options = "auto=Automatic\nmonday=Monday\nsunday=Sunday";
+        let day = settings.get("calendar-week-starts-on");
+        select("opt-calendar-week-starts-on", options, day, page);
     });
 }
 

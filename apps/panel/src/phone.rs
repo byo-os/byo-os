@@ -39,6 +39,29 @@ enum Kind {
     Controls,
 }
 
+/// What the controls show
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+enum Page {
+    #[default]
+    Tiles,
+    /// The ways to end everything
+    Ends,
+    /// Whether to do one of them, by its name
+    Sure(&'static str),
+}
+
+/// Their names, which are those in the menu of the system, what they say, and icons for them
+const ENDS: [(&str, &str, &str); 4] = [
+    ("sleep", "Sleep", "sf:moon.zzz.fill fd:system-suspend"),
+    ("restart", "Restart…", "sf:arrow.clockwise fd:system-reboot"),
+    ("off", "Shut Down…", "sf:power fd:system-shutdown"),
+    (
+        "logout",
+        "Log Out…",
+        "sf:rectangle.portrait.and.arrow.right fd:system-log-out",
+    ),
+];
+
 /// How something goes on by itself: how far it was from its place then, and how fast
 #[derive(Debug, Clone, Copy)]
 struct Slide {
@@ -90,6 +113,9 @@ pub struct Phone {
     screen: f64,
     top: f64,
     kind: Kind,
+    page: Page,
+    /// The window that was active when someone tapped a tray icon. Once it is another one, that is what they want to see.
+    before: Option<Option<String>>,
     /// One sees something of the sheet.
     pub is_open: bool,
     /// How high it is, once that is known
@@ -261,6 +287,11 @@ impl<W: Write> Panel<W> {
             self.write_reserve();
         }
         self.draw_programs(false);
+        let active = || self.active_window().map(|w| w.id.clone());
+        if self.phone.before.as_ref().is_some_and(|b| *b != active()) {
+            self.close_sheet(Instant::now());
+        }
+        self.show_menu();
         let new = draw::all(self, &LOOK, Instant::now());
         let commands = difference(&self.drawn, &new);
         self.drawn = new;
@@ -328,6 +359,12 @@ impl<W: Write> Panel<W> {
     fn make_way(&mut self, view: &str, now: Instant) {
         let id = self.object_of(view);
         let object = id.as_ref().and_then(|id| self.tree.get(id));
+        if view.starts_with("tray-") {
+            // It opens a menu, a window, or nothing that one can see.
+            let active = self.active_window().map(|w| w.id.clone());
+            self.phone.before = Some(active);
+            return;
+        }
         let goes = match view.split('-').next() {
             Some("note" | "task") => object.is_some_and(|o| is(o, "default")),
             Some("action" | "raise") => true,
@@ -381,6 +418,7 @@ impl<W: Write> Panel<W> {
                 self.phone.height = 0.0;
             }
             (self.phone.kind, self.phone.is_open) = (kind, true);
+            self.phone.page = Page::Tiles;
             self.fill_sheet();
         }
     }
@@ -426,6 +464,9 @@ impl<W: Write> Panel<W> {
 
     fn close_sheet(&mut self, now: Instant) {
         self.phone.close(now);
+        self.phone.before = None;
+        // It would stay without what it belongs to.
+        self.close_menu(None);
         self.are_tasks_open = false;
         self.calendar.is_open = false;
     }
@@ -538,6 +579,23 @@ impl<W: Write> Panel<W> {
         }
         match view {
             "phone-dark" => self.toggle_scheme(),
+            "phone-end" => self.phone.page = Page::Ends,
+            "phone-end-no" => {
+                self.phone.page = match self.phone.page {
+                    Page::Sure(_) => Page::Ends,
+                    _ => Page::Tiles,
+                };
+            }
+            "phone-end-yes" => {
+                if let Page::Sure(name) = self.phone.page {
+                    self.close_sheet(now);
+                    self.end(name);
+                }
+            }
+            "phone-lock" => {
+                self.close_sheet(now);
+                self.choose_system("lock", seat);
+            }
             "phone-settings" => {
                 self.close_sheet(now);
                 self.choose_system("settings", seat);
@@ -562,7 +620,19 @@ impl<W: Write> Panel<W> {
                 props.extend(seat.map(|s| Prop::val("seat", s.to_owned())));
                 self.batch(|em| em.message("show", &tool, &props));
             }
-            _ => {}
+            _ => {
+                let name = view.strip_prefix("phone-end-");
+                let Some((name, ..)) = ENDS.iter().find(|e| Some(e.0) == name) else {
+                    return;
+                };
+                match crate::system::question(name) {
+                    Some(_) => self.phone.page = Page::Sure(*name),
+                    None => {
+                        self.close_sheet(now);
+                        self.choose_system(name, seat);
+                    }
+                }
+            }
         }
     }
 

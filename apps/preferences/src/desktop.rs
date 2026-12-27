@@ -1,6 +1,7 @@
 //! “Desktop”: the wallpaper, and the files on it. `byo-desktop` reads that.
 
 use byo::Prop;
+use byo_kit::device;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -111,6 +112,10 @@ pub fn draw(settings: &Settings, web: &Wallpapers, page: &mut Page) {
             });
         }
     });
+    if device::is_phone() {
+        // There are none on the home screen.
+        return;
+    }
     card("files", "Files", page, |page| {
         let has_files = settings.is("desktop-icons");
         row(

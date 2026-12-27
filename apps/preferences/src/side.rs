@@ -78,7 +78,7 @@ pub fn pages(all: &[&Info]) -> Vec<Part> {
         Ok(info) => Part::new("source-item", format!("go-{}", info.name), |id, page| {
             let props = [
                 val("index", i.to_string()),
-                val("label", info.title),
+                val("label", info.shown_title()),
                 val("icon", info.icon),
             ];
             page.put("source-item", id, &props);
@@ -104,7 +104,7 @@ pub fn found(all: &[Found]) -> Vec<Part> {
                     val("label", found.label),
                     val("icon", info.icon),
                 ];
-                props.extend(found.row.map(|_| val("detail", info.title)));
+                props.extend(found.row.map(|_| val("detail", info.shown_title())));
                 page.put("source-item", id, &props);
             },
         ))
@@ -148,7 +148,7 @@ pub fn draw_menus(page: &mut Page) {
 pub fn menu(all: &[&Info], shown: &str) -> Vec<Part> {
     let items = all.iter().map(|info| {
         Part::new("menu-item", format!("to-{}", info.name), |id, page| {
-            let mut props = vec![val("label", info.title), val("type", "radio")];
+            let mut props = vec![val("label", info.shown_title()), val("type", "radio")];
             props.extend((info.name == shown).then(|| flag("checked")));
             page.put("menu-item", id, &props);
         })

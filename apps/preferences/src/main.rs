@@ -9,6 +9,7 @@ mod dictionaries;
 mod display;
 mod dock;
 mod hardware;
+mod home;
 mod keys;
 mod looks;
 mod networks;
@@ -40,6 +41,7 @@ use std::sync::mpsc;
 
 use byo::{Command, Prop};
 use byo_about::Facts;
+use byo_kit::device;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
@@ -64,6 +66,9 @@ const APP: &str = "org.byo.Preferences";
 
 /// How long something that was looked for is marked, in milliseconds
 const MARKED: &str = "2000";
+
+const BODY: &str = "w-full h-full skin-window-content rounded-b-concentric overflow-clip";
+const CONTENT: &str = "flex flex-col p-page";
 
 /// An object of `byo-settings` for a whole domain, and its ID, once it is there
 #[derive(Default)]
@@ -134,6 +139,8 @@ struct App {
     /// It can be one that isn't there yet, as nobody has said what the computer has.
     page: &'static str,
     is_in_page: bool,
+    /// The window is as on a phone: with a toolbar below the status bar.
+    is_phone: bool,
     /// The one that is shown, or nothing before that
     entered: &'static str,
     /// Where that is in the list at the side
@@ -202,6 +209,7 @@ impl App {
             wallpapers: Wallpapers::default(),
             page: PAGES[0].name,
             is_in_page: false,
+            is_phone: false,
             entered: "",
             chosen: None,
             is_marked: false,
@@ -234,9 +242,8 @@ impl App {
         ];
         let mut page = Page::new(());
         page.put_with("app-window", name, &window, |page| {
-            let class = "w-full h-full skin-window-content rounded-b-concentric overflow-clip";
             let keys = [
-                val("class", class),
+                val("class", BODY),
                 val("events", "keydown"),
                 flag("focusable"),
                 flag("autofocus"),
@@ -256,7 +263,7 @@ impl App {
                             side::draw_list(page);
                         });
                     });
-                    page.scroll("content", "w-full h-full", "flex flex-col p-page", |_| ());
+                    page.scroll("content", "w-full h-full", CONTENT, |_| ());
                 });
             });
         });
@@ -267,7 +274,52 @@ impl App {
         self.menu.clear();
         self.query.clear();
         self.entered = "";
+        self.is_phone = false;
         self.draw();
+    }
+
+    /// Phones have a toolbar with the title instead of a row for that, as other apps do.
+    fn shape(&mut self, page: &mut Page) {
+        let is_phone = device::is_phone();
+        if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
+            return;
+        }
+        if !is_phone {
+            let bar = ["decorations", "bar-height"].map(Prop::remove);
+            page.patch("app-window", "settings", &bar);
+            page.patch("view", "body", &[val("class", BODY)]);
+            let nav = [
+                Prop::remove("toolbar"),
+                Prop::remove("sidebar-title"),
+                val("class", "w-full h-full"),
+            ];
+            page.patch("navigation-view", "nav", &nav);
+            page.remove("toolbar", "bar-top");
+            return page.patch_scroll("content", "w-full h-full", CONTENT);
+        }
+        let bar = [val("decorations", "overlay"), val("bar-height", "toolbar")];
+        page.patch("app-window", "settings", &bar);
+        let body = [val("class", format!("{BODY} flex flex-col"))];
+        page.patch("view", "body", &body);
+        page.patch_with("view", "body", |page| {
+            let bar = [
+                val("name", APP),
+                val("window", "settings"),
+                val(
+                    "class",
+                    "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0",
+                ),
+            ];
+            page.put("toolbar", "bar-top", &bar);
+            let nav = [
+                val("toolbar", "bar-top"),
+                val("sidebar-title", "Settings"),
+                val("class", "w-full flex-1 min-h-0"),
+            ];
+            page.patch("navigation-view", "nav", &nav);
+        });
+        let content = "flex flex-col p-page pb-safe-offset-4";
+        page.patch_scroll("content", "w-full h-full", content);
     }
 
     /// The pages that there is something on
@@ -278,6 +330,9 @@ impl App {
 
     fn has(&self, page: &str) -> bool {
         match page {
+            // Neither of them is there on a phone, nor the other way around.
+            "dock" | "windows" | "pointer" if device::is_phone() => false,
+            home::NAME => device::is_phone(),
             privacy::NAME => self.privacy.is_there(),
             programs::NAME => self.programs.is_there(&self.privacy),
             writing::NAME => self.writing.is_there(),
@@ -344,12 +399,16 @@ impl App {
             });
         });
         let mut page = Page::new(());
+        self.shape(&mut page);
         let showing = match self.is_in_page {
             true => "content",
             false => "sidebar",
         };
-        let nav = [val("title", shown.title), val("showing", showing)];
+        let nav = [val("title", shown.shown_title()), val("showing", showing)];
         page.patch("navigation-view", "nav", &nav);
+        // On a phone, the list is all that one sees then, and a tap opens the same page again.
+        let is_only_list = device::is_phone() && !self.is_in_page && self.query.is_empty();
+        let chosen = chosen.filter(|_| !is_only_list);
         let chosen = chosen.map_or(String::new(), |i| i.to_string());
         page.patch("source-list", side::LIST, &[val("selected", &*chosen)]);
         self.side
@@ -392,16 +451,27 @@ impl App {
             ),
             "pointer" => pointer::draw(&self.look.props, page),
             "desktop" => desktop::draw(&self.settings, &self.wallpapers, page),
-            "display" => display::draw(&self.display.props, &self.screens, &self.settings, page),
+            "display" => {
+                display::draw(&self.display.props, &self.screens, &self.settings, page);
+                home::draw_device(&self.settings, page);
+            }
+            home::NAME => home::draw(&self.settings, page),
             "dock" => {
                 dock::draw(&self.look.props, &self.settings, page);
                 self.lists.draw(page);
             }
             "windows" => windows::draw(self.themes.of(&self.look.props), &self.settings, page),
             "keys" => {
+                // The one that people have there comes first.
+                if device::is_phone() {
+                    home::draw_keyboard(&self.settings, page);
+                }
                 keys::draw(&self.keys.props, page);
                 self.spelling.draw(self.settings.get("text-spelling"), page);
                 self.typing.draw(page);
+                if !device::is_phone() {
+                    home::draw_keyboard(&self.settings, page);
+                }
             }
             "apps" => self.defaults.draw(page),
             privacy::NAME => self.privacy.draw(page),
@@ -418,7 +488,14 @@ impl App {
             speech::NAME => self.speech.draw(&self.settings, page),
             components::NAME => self.components.draw(page),
             "about" => about::draw(&self.facts, page),
-            "clock" => self.hardware.draw_clock(&self.settings, page),
+            "clock" => {
+                self.hardware.draw_clock(&self.settings, page);
+                if device::is_phone() {
+                    parts::card("weeks", "", page, |page| {
+                        dock::draw_week("", &self.settings, page);
+                    });
+                }
+            }
             "region" => self.hardware.draw_region(&self.settings, page),
             "accessibility" => {
                 let has_speech = self.has(speech::NAME);
@@ -579,6 +656,7 @@ impl App {
             || self.defaults.event(kind, id, props, out)
             || self.privacy.event(kind, id, props, out)
             || self.screens.event(kind, id, props, &mut self.settings, out)
+            || home::event(kind, id, props, &mut self.settings, out)
             || desktop::event(kind, id, props, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
             || self.lists.event(kind, id, props, &mut self.settings, out)
@@ -942,6 +1020,7 @@ impl App {
             self.defaults.refresh(&self.out);
         }
         if has_changed {
+            device::set(get(&self.look.props, "device") == Some("phone"));
             self.draw();
         }
         true

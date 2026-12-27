@@ -8,7 +8,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 85] = [
+const KEYS: [(&str, &str, &str); 94] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -18,6 +18,7 @@ const KEYS: [(&str, &str, &str); 85] = [
     ("appearance", "window-buttons", ""),
     ("appearance", "menu-bar", ""),
     ("appearance", "menu-bar-style", ""),
+    ("appearance", "device", "auto"),
     ("desktop", "wallpaper", ""),
     ("desktop", "wallpaper-dark", ""),
     ("desktop", "fit", "cover"),
@@ -63,6 +64,15 @@ const KEYS: [(&str, &str, &str); 85] = [
     ("calendar", "week-starts-on", "auto"),
     // It can also have entries for single apps.
     ("sidebars", "navigation-tabs", ""),
+    // A list. It is only of interest whether there is one.
+    ("home", "pages", ""),
+    ("home", "dock-size", "4"),
+    ("keyboard", "show", "auto"),
+    ("keyboard", "layouts", "auto"),
+    ("keyboard", "size", "normal"),
+    ("keyboard", "capitals", "true"),
+    ("keyboard", "full-stops", "true"),
+    ("keyboard", "previews", "true"),
     ("shelf", "show", "edge"),
     ("shelf", "side", "auto"),
     ("windows", "buttons", "left"),
@@ -155,6 +165,15 @@ impl Settings {
             value.clone_into(&mut self.0[i]);
             let id = format!("set-{name}");
             out.batch(|em| em.message("set", &id, &[val("value", value)]));
+        }
+    }
+
+    /// Have one as it is by default again, without anything in the file.
+    pub fn unset(&mut self, name: &str, out: &SharedOut) {
+        if let Some(i) = position(name) {
+            KEYS[i].2.clone_into(&mut self.0[i]);
+            let id = format!("set-{name}");
+            out.batch(|em| em.message("unset", &id, &[] as &[Prop]));
         }
     }
 

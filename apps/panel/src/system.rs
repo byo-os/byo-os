@@ -115,6 +115,12 @@ pub struct System {
     chosen: Option<usize>,
 }
 
+/// What is asked before something ends: the question, what else there is to say, and the button
+pub fn question(name: &str) -> Option<(&'static str, &'static str, &'static str)> {
+    let end = ENDS.iter().find(|e| e.0 == name)?;
+    Some((end.1, end.2, end.3))
+}
+
 /// Escape goes back, Enter does it.
 const BODY: &str = "events=keydown focusable autofocus
     class=\"w-full h-full flex flex-col p-5 gap-2 skin-window-content rounded-b-concentric\"";
@@ -158,6 +164,15 @@ impl<W: std::io::Write> Panel<W> {
                 );
                 self.show(&commands, "ask", seat);
             }
+        }
+    }
+
+    /// Do it, after someone has said so.
+    pub(crate) fn end(&mut self, name: &str) {
+        match ENDS.iter().find(|e| e.0 == name).map(|e| e.4) {
+            Some("") => self.request("end", &[]),
+            Some(command) => self.run(command),
+            None => {}
         }
     }
 
@@ -379,10 +394,8 @@ impl<W: std::io::Write> Panel<W> {
             }
             ("click", "ask-yes", _) | ("keydown", "ask-body", "Enter") => {
                 self.close_window("ask");
-                match self.system.asked.take().map(|i| ENDS[i].4) {
-                    Some("") => self.request("end", &[]),
-                    Some(command) => self.run(command),
-                    None => {}
+                if let Some(i) = self.system.asked.take() {
+                    self.end(ENDS[i].0);
                 }
             }
             ("close", "force", _) | ("keydown", "force-body", "Escape") => {

@@ -1,5 +1,6 @@
 //! Which pages there are, and finding single settings on them.
 
+use byo_kit::device;
 use byo_kit::find::rank;
 
 pub struct Info {
@@ -34,9 +35,10 @@ const DEVICES: &str = "Devices";
 const SYSTEM: &str = "System";
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 30] = [
+pub static PAGES: [Info; 31] = [
     page("", "looks", "Appearance", "sf:paintbrush.fill fd:preferences-desktop-theme", "theme look dark light"),
     page("", "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
+    page("", crate::home::NAME, "Home Screen", "sf:square.grid.3x3.fill fd:view-app-grid", "apps folders dock reset"),
     page("", "dock", "Dock and Menu Bar", "sf:menubar.dock.rectangle fd:user-desktop", "panel taskbar"),
     page("", "windows", "Windows", "sf:rectangle.on.rectangle fd:preferences-system-windows", "hot corners"),
     page("", "notifications", "Notifications", "sf:bell.badge.fill fd:preferences-system-notifications",
@@ -78,6 +80,16 @@ pub static PAGES: [Info; 30] = [
     page(SYSTEM, "about", "About", "sf:info.circle fd:help-about", "version computer processor memory licenses"),
 ];
 
+impl Info {
+    /// Phones have a wallpaper, but no desktop.
+    pub fn shown_title(&self) -> &'static str {
+        match self.name {
+            "desktop" if device::is_phone() => "Wallpaper",
+            _ => self.title,
+        }
+    }
+}
+
 pub fn find(name: &str) -> Option<&'static Info> {
     PAGES.iter().find(|p| p.name == name)
 }
@@ -92,7 +104,7 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 116] = [
+pub static SETTINGS: [Setting; 125] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -118,6 +130,8 @@ pub static SETTINGS: [Setting; 116] = [
     ("desktop", "files-sort-r", "Sort files on the desktop", "order arrange"),
     ("desktop", "files-turn-r", "Sort files in reverse order", "the other way around descending desktop"),
     ("desktop", "files-stacks-r", "Group files into stacks", "stacks of desktop kind"),
+    ("home", "home-dock-r", "Apps in the dock", "home screen number of"),
+    ("home", "home-reset-r", "Reset Home Screen", "default layout order folders arrange"),
     ("dock", "dock-position-r", "Position of the dock", "side left right bottom"),
     ("dock", "dock-autohide-r", "Automatically hide the dock", "show autohide"),
     ("dock", "dock-style-r", "Style of the dock", "taskbar bar buttons windows start look"),
@@ -143,6 +157,12 @@ pub static SETTINGS: [Setting; 116] = [
     ("keys", "spelling-r", "Check spelling", "mistakes dictionary"),
     ("keys", "spell-add-r", "Spelling languages", "of the dictionary"),
     ("keys", "dictionaries-more-r", "Spelling dictionaries", "for the download install languages hunspell"),
+    ("keys", "screen-keys-show-r", "On-screen keyboard", "show touch virtual phone tablet"),
+    ("keys", "screen-keys-layout-r", "On-screen keyboard layout", "language qwerty azerty qwertz add"),
+    ("keys", "screen-keys-size-r", "On-screen key size", "keyboard larger smaller"),
+    ("keys", "screen-capitals-r", "Auto-capitalization", "capital letters sentences on-screen keyboard shift"),
+    ("keys", "screen-full-stops-r", "Period shortcut", "full stop double tap space twice on-screen keyboard"),
+    ("keys", "screen-previews-r", "Character previews", "pop up letters keys on-screen keyboard"),
     ("keys", "source-add-r", "Input languages", "for typing input method layout japanese chinese korean"),
     ("keys", "typing-learn-r", "Learn from your choices", "remember what is chosen japanese chinese input"),
     ("pointer", "pointer-size", "Pointer size", "of the mouse cursor larger accessibility"),
@@ -180,6 +200,7 @@ pub static SETTINGS: [Setting; 116] = [
     ("sound", "input-device", "Input device", "microphone sound"),
     ("display", "display-scale-r", "Display scale", "size of everything larger smaller more space scaling zoom resolution"),
     ("display", "screens-main-r", "Main display", "screens monitors with the dock arrangement identify number spaces separate shared together"),
+    ("display", "device-r", "Device", "phone desktop mode tablet mobile touch"),
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Power mode", "speed low saving high performance balanced fast battery"),

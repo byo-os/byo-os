@@ -5,9 +5,9 @@ use std::time::Instant;
 
 use byo_kit::motion::SOFT;
 
-use super::{Kind, Phone};
+use super::{ENDS, Kind, Page, Phone};
 use crate::controls::{self, device, first, network, radio, slider};
-use crate::draw::{Look, Part, Places, notification, quote};
+use crate::draw::{Look, Part, Places, notification, quote, tray_picture};
 use crate::{Object, Panel, calendar, is, tasks, text};
 
 /// The bar is in front of everything but the lock screen, also of windows in the full screen, and so is what comes from it.
@@ -99,7 +99,14 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Pl
     let (banner, content) = match (phone.is_open, phone.kind) {
         (false, _) => (notes(panel, false, look, &mut inside), Vec::new()),
         (true, Kind::Notes) => (Vec::new(), notes(panel, true, look, &mut inside)),
-        (true, Kind::Controls) => (Vec::new(), tiles(panel, look)),
+        (true, Kind::Controls) => {
+            let content = match phone.page {
+                Page::Tiles => tiles(panel, look),
+                Page::Ends => vec![ends()],
+                Page::Sure(name) => vec![sure(name)],
+            };
+            (Vec::new(), content)
+        }
     };
     let hint = controls::hint(&panel.controls, &panel.tree, look);
     let places = [
@@ -372,6 +379,87 @@ fn level(id: &str, icon: &str, inside: &str) -> Part {
     kept(id, commands)
 }
 
+/// The icons that programs have in the menu bar of a desktop
+fn tray<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Option<Part> {
+    let all = panel.tray_of_others(look);
+    if all.is_empty() {
+        return None;
+    }
+    let mut inside = String::new();
+    for (item, number, label) in all {
+        let back = match text(item, "status") {
+            "attention" => "bg-red-500",
+            _ => "bg-control",
+        };
+        let _ = writeln!(
+            inside,
+            "+view tray-{number} events=\"click, pointerdown\"
+                class=\"h-11 max-w-full px-3.5 flex flex-row items-center gap-2 rounded-2xl {back}\" {{
+                +view phone-tray-{number} class=\"flex-none pointer-events-none\" {{ {} }}
+                +text phone-tray-{number}-l content={}
+                    class=\"min-w-0 text-[13px] truncate text-fg pointer-events-none\" }}",
+            tray_picture(item, number, "", look),
+            quote(&label)
+        );
+    }
+    let commands =
+        format!("+view phone-tray class=\"w-full flex flex-row flex-wrap gap-2\" {{ {inside} }}");
+    Some(Part::new("phone-tray", commands))
+}
+
+/// A wide button of a list, or half of a row
+fn wide_button(id: &str, icon: &str, label: &str, look: &str) -> String {
+    let icon = match icon {
+        "" => String::new(),
+        icon => {
+            format!("+icon {id}-i name=\"{icon}\" size=22 class=\"flex-none pointer-events-none\"")
+        }
+    };
+    format!(
+        "+view {id} events=click
+            class=\"min-w-0 h-[52px] px-4 flex flex-row items-center gap-3 rounded-2xl {look}\" {{
+            {icon} +text {id}-l content={} class=\"text-[15px] font-medium truncate pointer-events-none\" }}\n",
+        quote(label)
+    )
+}
+
+const CALM: &str = "bg-control text-fg";
+
+/// The ways to end everything
+fn ends() -> Part {
+    let mut inside = String::new();
+    for (name, label, icon) in ENDS {
+        inside += &wide_button(
+            &format!("phone-end-{name}"),
+            icon,
+            label,
+            &format!("w-full {CALM}"),
+        );
+    }
+    let look = format!("w-full justify-center {CALM}");
+    inside += &wide_button("phone-end-no", "", "Cancel", &look);
+    let commands = format!("+view phone-ends class=\"w-full flex flex-col gap-2\" {{ {inside} }}");
+    Part::new("phone-ends", commands)
+}
+
+/// The question before one of them
+fn sure(name: &str) -> Part {
+    let (title, more, label) = crate::system::question(name).unwrap_or_default();
+    let look = format!("flex-1 basis-0 justify-center {CALM}");
+    let no = wide_button("phone-end-no", "", "Cancel", &look);
+    let look = "flex-1 basis-0 justify-center bg-accent text-on-accent";
+    let yes = wide_button("phone-end-yes", "", label, look);
+    let commands = format!(
+        "+view phone-sure class=\"w-full px-1 flex flex-col gap-2\" {{
+            +text phone-sure-q content={} class=\"text-lg font-semibold text-fg\"
+            +text phone-sure-m content={} class=\"text-[14px] text-fg-muted\"
+            +view phone-sure-row class=\"w-full pt-2 flex flex-row gap-3\" {{ {no} {yes} }} }}",
+        quote(title),
+        quote(more)
+    );
+    Part::new("phone-sure", commands)
+}
+
 /// Everything that one can change
 fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     let (tree, controls) = (&panel.tree, &panel.controls);
@@ -452,16 +540,29 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         parts.push(media(player, panel));
     }
 
+    parts.extend(tray(panel, look));
+
     let battery = first(tree, "battery").map(|b| {
         let level = text(b, "level");
         format!("{level}% · {}", controls::battery_text(b))
     });
+    let mut buttons = vec![
+        ("end", "sf:power fd:system-shutdown"),
+        ("settings", "sf:gearshape.fill fd:preferences-system"),
+    ];
+    if !tree.objects_of_type("locker").is_empty() {
+        buttons.insert(0, ("lock", "sf:lock.fill fd:system-lock-screen"));
+    }
+    let inside: String = buttons.iter().fold(String::new(), |all, (name, icon)| {
+        format!(
+            "{all}+view phone-{name} events=click class=\"p-2.5 rounded-full\" {{
+                +icon phone-{name}-i name=\"{icon}\" size=24 class=\"pointer-events-none\" }}\n"
+        )
+    });
     let commands = format!(
         "+view phone-foot class=\"w-full px-1 flex flex-row items-center justify-between\" {{
             +text phone-power content={} class=\"text-[13px] {}\"
-            +view phone-settings events=click class=\"p-2 rounded-full\" {{
-                +icon phone-settings-i name=\"sf:gearshape.fill fd:preferences-system\" size=26
-                    class=\"pointer-events-none\" }} }}",
+            +view phone-foot-in class=\"flex flex-row items-center\" {{ {inside} }} }}",
         quote(&battery.unwrap_or_default()),
         look.faint
     );

@@ -666,6 +666,8 @@ fn all_pages() {
          !change 1 set-desktop-wallpaper value='/a.png' !change 2 set-desktop-fit value=contain",
     );
     for &(page, row, label, _) in &pages::SETTINGS {
+        // Only a phone has it.
+        device::set(page == home::NAME);
         let found = Found {
             page,
             row: Some(row),
@@ -682,6 +684,7 @@ fn all_pages() {
         });
         assert!(is_there, "{page} has no {row}");
     }
+    device::set(false);
     for info in &PAGES {
         let mut page = Page::new(());
         t.0.draw_page(info.name, &mut page);
@@ -1179,4 +1182,49 @@ fn how_loud_the_microphone_is() {
     t.send("!activate 1 to-looks");
     has_not(&t.send(".level 9 peak=0.25"), "timer");
     has_not(&t.send("!fire 1 level-time"), "?level");
+}
+
+#[test]
+fn a_phone() {
+    let mut t = Test::with_settings();
+    has(
+        &t.send("!activate 0 to-display"),
+        "+select opt-appearance-device",
+    );
+    has_not(&t.send(""), "bar-top");
+    let out = t.send("@appearance s:look device=phone");
+    has(&out, "@app-window settings decorations=overlay");
+    has(&out, "+toolbar bar-top");
+    has(&out, "+source-item go-home");
+    has(&out, "label=Wallpaper");
+    has(&out, "-source-item go-dock");
+    // There is nothing to reset yet.
+    has(&t.send("!activate 0 to-home"), "disabled");
+    t.send("!change 0 set-home-pages value=\"byo-notes byo-maps\" type=list");
+    has(&t.send("!press 0 home-reset"), "+alert home-ask");
+    has(
+        &t.send("!press 0 home-ask button=cancel"),
+        "-alert home-ask",
+    );
+    t.send("!press 1 home-reset");
+    let out = t.send("!press 2 home-ask button=reset");
+    has(&out, ".unset set-home-pages");
+    let out = t.send("@appearance s:look ~device");
+    has(&out, "-toolbar bar-top");
+    has(&out, "+source-item go-dock");
+}
+
+#[test]
+fn the_keyboard_on_the_screen() {
+    let mut t = Test::with_settings();
+    has(&t.send("!activate 0 to-keys"), "+select screen-add");
+    let out = t.send("!change 0 screen-add value=de");
+    has(&out, ".set set-keyboard-layouts value=de");
+    has(&out, "+button screen-remove-de");
+    let out = t.send("!change 0 screen-add value=en !press 0 screen-remove-de");
+    has(&out, ".set set-keyboard-layouts value=\"de en\"");
+    has(&out, ".set set-keyboard-layouts value=en");
+    has(&t.send("!press 0 screen-remove-en"), "value=auto");
+    let out = t.send("!change 0 opt-keyboard-previews checked=false");
+    has(&out, ".set set-keyboard-previews value=false");
 }

@@ -377,13 +377,10 @@ pub fn player(object: &Object, number: u32, look: &Look) -> Part {
     Part::new(id, commands)
 }
 
-/// `is_faint` is for one that has nothing to say now.
-pub fn tray_item(object: &Object, number: u32, is_open: bool, is_faint: bool, look: &Look) -> Part {
-    let id = format!("tray-{number}");
-    let faint = if is_faint { "opacity-50" } else { "" };
-    let icon = match text(object, "icon") {
+/// The picture of a tray icon, or the first letter of what it is called
+pub fn tray_picture(object: &Object, number: u32, faint: &str, look: &Look) -> String {
+    match text(object, "icon") {
         "" => {
-            // The first letter of what it is called
             let names = ["title", "app-id"].map(|n| text(object, n));
             let first = names.iter().find_map(|n| n.chars().next()).unwrap_or('?');
             let first = quote(&first.to_uppercase().to_string());
@@ -396,7 +393,14 @@ pub fn tray_item(object: &Object, number: u32, is_open: bool, is_faint: bool, lo
             "+view icon-{number} background-image={} class=\"w-5 h-5 {faint}\"",
             quote(icon)
         ),
-    };
+    }
+}
+
+/// `is_faint` is for one that has nothing to say now.
+pub fn tray_item(object: &Object, number: u32, is_open: bool, is_faint: bool, look: &Look) -> Part {
+    let id = format!("tray-{number}");
+    let faint = if is_faint { "opacity-50" } else { "" };
+    let icon = tray_picture(object, number, faint, look);
     let back = match text(object, "status") {
         "attention" => "bg-red-500",
         _ if is_open => look.open,

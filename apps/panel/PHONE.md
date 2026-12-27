@@ -29,9 +29,9 @@ bar itself is for this, so apps get everything below it.
 
 - **Notifications**: the day, what is next in the calendars, tasks, and all notifications. One that is moved to the side is
   closed. New ones come as cards below the bar, and can be pushed up to be out of the way.
-- **Controls**: Wi-Fi, Bluetooth, dark mode, Do Not Disturb, pictures and videos of the screen, volume, brightness, and what plays.
-
-Tray icons aren't there, nor is the menu of the computer.
+- **Controls**: Wi-Fi, Bluetooth, dark mode, Do Not Disturb, pictures and videos of the screen, volume, brightness, and what plays. Below that are the tray
+  icons of programs, with their names. A tap does what a click does on the desktop, and holding one opens its menu. At the end are buttons to
+  lock the screen, to sleep, restart, shut down or log out, and for Settings. What ends everything asks first, in the same place.
 
 ## How it works
 

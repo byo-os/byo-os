@@ -755,6 +755,18 @@ impl<W: Write> Panel<W> {
         }
     }
 
+    /// Those of others that people want to see, with their numbers and what they are called, for a phone
+    pub fn tray_of_others(&self, look: &Look) -> Vec<(&Object, u32, String)> {
+        let items = self.all("tray-item").into_iter();
+        let entries = items.map(|item| {
+            let number = self.numbers.get(&item.id).copied().unwrap_or_default();
+            (item, number, self.tray_entry(item, number, look))
+        });
+        // What is recorded has a sign of its own there.
+        let shown = entries.filter(|(.., entry)| entry.part.is_some() && !entry.is_fixed);
+        shown.map(|(o, n, entry)| (o, n, entry.label)).collect()
+    }
+
     fn name_of_app(&self, name: &str) -> Option<&str> {
         let apps = self.tree.objects_of_type("application").into_iter();
         let ranked = apps.filter_map(|a| {

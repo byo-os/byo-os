@@ -1273,3 +1273,62 @@ fn controls_come_down_from_the_right() {
     feed(&mut panel, "!pointerdown 0 phone-behind", at(3000));
     assert!(panel.phone.closes_at.is_some());
 }
+
+#[test]
+fn a_phone_can_be_ended() {
+    let start = Instant::now();
+    let mut panel = phone(start);
+    let at = |ms| start + Duration::from_millis(ms);
+    feed(&mut panel, "+locker l:lock", start);
+    let out = pull(&mut panel, "phone-bar", (300, 20), (300, 300), at(0), 100);
+    assert!(out.contains("+view phone-lock "), "{out}");
+    let out = feed(&mut panel, "!click 0 phone-end", at(500));
+    assert!(out.contains("+view phone-end-sleep "), "{out}");
+    assert!(out.contains("-view phone-foot"), "{out}");
+    let out = feed(&mut panel, "!click 1 phone-end-restart", at(600));
+    assert!(out.contains("Restart the computer?"), "{out}");
+    let out = feed(&mut panel, "!click 2 phone-end-no", at(700));
+    assert!(out.contains("+view phone-end-off "), "{out}");
+    feed(&mut panel, "!click 3 phone-end-restart", at(800));
+    let out = feed(&mut panel, "!click 4 phone-end-yes", at(900));
+    assert!(out.contains("command=\"systemctl reboot\""), "{out}");
+    assert!(panel.phone.closes_at.is_some());
+}
+
+#[test]
+fn tray_icons_on_a_phone() {
+    let start = Instant::now();
+    let mut panel = phone(start);
+    let at = |ms| start + Duration::from_millis(ms);
+    let items = "+tray-item a:chat title=Chat menu-only { +menu a:m }
+        +tray-item b:sync title=Sync +window-info w:1 active window=b:w";
+    feed(&mut panel, items, start);
+    let out = pull(&mut panel, "phone-bar", (300, 20), (300, 300), at(0), 100);
+    assert!(
+        out.contains("content=Chat") && out.contains("content=Sync"),
+        "{out}"
+    );
+    let number = |panel: &Panel<Vec<u8>>, id: &str| panel.numbers[id];
+    let chat = number(&panel, "a:chat");
+    let out = feed(
+        &mut panel,
+        &format!("!click 0 tray-{chat} seat=c:s"),
+        at(500),
+    );
+    assert!(out.contains("+popup menu menu=a:m"), "{out}");
+    let sync = number(&panel, "b:sync");
+    let out = feed(
+        &mut panel,
+        &format!("!click 1 tray-{sync} seat=c:s"),
+        at(600),
+    );
+    assert!(out.contains("!activate"), "{out}");
+    assert!(panel.phone.closes_at.is_none());
+    // Its window is there now.
+    feed(
+        &mut panel,
+        "@window-info w:1 ~active +window-info w:2 active",
+        at(700),
+    );
+    assert!(panel.phone.closes_at.is_some());
+}
