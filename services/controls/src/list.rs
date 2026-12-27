@@ -1089,6 +1089,9 @@ impl Lists {
         if list.view != view {
             list.view = view.to_owned();
         }
+        // While something around it is hidden, it has no size. It stays as it was, as it is most likely to come back
+        // with the same one, and would be seen in one column until everybody has heard of that.
+        let size = size.filter(|s| *s != (0.0, 0.0) || list.size.0 <= 0.0);
         let height = list.height();
         let first = (!list.columns.is_empty()).then(|| list.width_of(0));
         let was_folded = list.is_folded();

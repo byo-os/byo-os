@@ -3807,7 +3807,19 @@ mod tests {
         assert!(press("ArrowDown").contains("selected=9"));
     }
 
-    /// Several buttons share a bubble, and know that they are in it.
+    #[test]
+    fn grids_keep_their_columns_while_hidden() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:g kind=grid-view count=10 item-width=100 item-height=100");
+        t.send("?expand 1 controls:app_-g-scroll kind=scroll-view");
+        let view = "controls_-app_-g-scroll-viewport";
+        t.send(&format!("!resize 0 {view} width=420 height=150"));
+        for (width, height) in [(0, 0), (420, 150)] {
+            let out = t.send(&format!("!resize 1 {view} width={width} height={height}"));
+            assert!(!out.contains("app_-g-content"), "{out}");
+        }
+    }
+
     #[test]
     fn lines_are_as_high_as_in_the_theme() {
         let mut t = Test::new();
@@ -3826,6 +3838,7 @@ mod tests {
         );
     }
 
+    /// Several buttons share a bubble, and know that they are in it.
     #[test]
     fn button_group() {
         let mut t = Test::new();
