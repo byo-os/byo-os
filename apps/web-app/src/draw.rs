@@ -231,7 +231,10 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
                     ("back", "Back", "sf:chevron.left fd:go-previous", back),
                     ("forward", "Forward", "sf:chevron.right fd:go-next", forward),
                 ];
-                let props = [val("label", "Back and Forward"), flag("separators")];
+                // Icons can't be seen on every color.
+                let is_solid = color.is_some();
+                let mut props = vec![val("label", "Back and Forward"), flag("separators")];
+                flag_if(&mut props, "solid", is_solid);
                 page.put_with("button-group", &format!("steps-{n}"), &props, |page| {
                     for (name, label, icon, is_on) in steps {
                         let mut props = vec![val("label", label), val("icon", icon)];
@@ -239,14 +242,16 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
                         page.put("button", &format!("do-{name}-{n}"), &props);
                     }
                 });
-                let props = [
+                let mut props = vec![
                     val("label", "Reload"),
                     val("icon", "sf:arrow.clockwise fd:view-refresh"),
                     val("variant", "bubble"),
                 ];
+                flag_if(&mut props, "solid", is_solid);
                 page.put("button", &format!("do-reload-{n}"), &props);
                 let mut props = share::props(!address::is_blank(&window.url));
                 props.push(val("variant", "bubble"));
+                flag_if(&mut props, "solid", is_solid);
                 page.put("button", &format!("do-share-{n}"), &props);
             }
             let class = format!("flex-1 min-w-0 truncate text-center text-sm font-semibold {text}");
