@@ -1,7 +1,11 @@
+use std::cell::RefCell;
+use std::rc::Rc;
+
 use byo::parser::parse;
 use byo_kit::out::test_out;
 
 use super::*;
+use crate::open::Contents;
 use crate::store::tests::{Folder, found};
 
 struct Test {
@@ -9,23 +13,32 @@ struct Test {
     take: Box<dyn Fn() -> String>,
     store: Store,
     id: String,
+    work: Rc<RefCell<Vec<Work>>>,
     _folder: Folder,
 }
 
 impl Test {
     /// An app with everything below `https://www.a.org/notes/`, and what it has drawn
     fn new(name: &str) -> (Self, String) {
+        Self::with(name, Start::default())
+    }
+
+    fn with(name: &str, start: Start) -> (Self, String) {
         let folder = Folder::new(name);
         let store = Store::new(folder.0.clone());
         let app = store.install(&found(), "Notes").unwrap();
         let id = app.id.clone();
         let (out, take) = test_out();
-        let app = WebApp::new(out, store.clone(), app, None);
+        let work = Rc::<RefCell<Vec<Work>>>::default();
+        let for_app = work.clone();
+        let begin = move |work| for_app.borrow_mut().push(work);
+        let app = WebApp::new(out, store.clone(), app, start, Box::new(begin));
         let mut test = Self {
             app,
             take: Box::new(take),
             store,
             id,
+            work,
             _folder: folder,
         };
         let shown = test.send("+opener apps:opener");
@@ -94,7 +107,7 @@ fn links_to_elsewhere() {
     );
     let out = test.send("!press 0 do-here-0");
     assert!(
-        out.contains(".load page-0") && !out.contains("scope=") && !out.contains("do-here"),
+        out.contains(".load page-0") && !out.contains(" scope=") && !out.contains("do-here"),
         "{out}"
     );
     let out = test.send("!state 0 page-0 url=\"https://login.org/\" title=\"Log in\"");
@@ -105,7 +118,7 @@ fn links_to_elsewhere() {
     // Back at its own pages, everything else is for the browser again.
     let out = test.send("!state 1 page-0 url=\"https://www.a.org/notes/\" title=Notes");
     assert!(
-        out.contains("scope=") && !out.contains("+text site-0"),
+        out.contains(" scope=") && !out.contains("+text site-0"),
         "{out}"
     );
     let out = test.send("!link 1 page-0 url=\"https://b.org/\" reason=scope");
@@ -113,7 +126,7 @@ fn links_to_elsewhere() {
     // Someone wants that everything is here.
     let out = test.send("!activate 0 menu-follow-0");
     assert!(
-        out.contains("+web-view page-0") && !out.contains("scope="),
+        out.contains("+web-view page-0") && !out.contains(" scope="),
         "{out}"
     );
 }
@@ -170,4 +183,131 @@ fn sharing_the_page() {
         "{out}"
     );
     assert!(test.send("!done 0 share-0").contains("-share share-0"));
+}
+
+#[test]
+fn a_number_at_the_icon() {
+    let (mut test, shown) = Test::new("badge");
+    let shown = shown.replace('"', "");
+    assert!(
+        shown.contains("app-scope=https://www.a.org/notes/") && shown.contains("display="),
+        "{shown}"
+    );
+    let out = test.send("!badge 0 page-0 count=3");
+    assert!(out.contains("@app main badge=3"), "{out}");
+    let out = test.send("!badge 1 page-0 dot");
+    assert!(
+        out.contains("@app main badge") && !out.contains("badge="),
+        "{out}"
+    );
+    assert!(test.send("!badge 2 page-0").contains("@app main ~badge"));
+}
+
+#[test]
+fn files_go_to_the_website_only_if_someone_agrees() {
+    let (mut test, _) = Test::new("open");
+    let out = test.send("!open 0 main paths=\"/tmp/a.txt\"");
+    assert!(
+        out.contains("+alert opening") && out.contains("a.txt"),
+        "{out}"
+    );
+    assert!(out.contains("www.a.org gets a copy"), "{out}");
+    let out = test.send("!press 0 opening button=cancel");
+    assert!(out.contains("-alert opening") && test.work.borrow().is_empty());
+    test.send("!open 1 main paths=\"/tmp/a.txt\"");
+    test.send("!press 1 opening button=open checked");
+    let Some(Work::Read(number, launch)) = test.work.borrow_mut().pop() else {
+        panic!("nothing is read");
+    };
+    assert_eq!(launch.url, "https://www.a.org/notes/open");
+    // Nobody is asked again, and what was opened last counts.
+    let out = test.send("!open 2 main paths=\"/tmp/b.txt\"");
+    assert!(!out.contains("+alert"), "{out}");
+    test.app
+        .done(Done::Read(number, launch.clone(), Ok(Contents::default())));
+    assert_eq!((test.take)(), "");
+    test.app.done(Done::Read(
+        number + 1,
+        launch.clone(),
+        Ok(Contents::default()),
+    ));
+    let out = (test.take)();
+    assert!(
+        out.contains("?launch 1 page-0") && out.contains("notes/open"),
+        "{out}"
+    );
+    test.app
+        .done(Done::Read(number + 1, launch, Err("Too large".into())));
+    let out = (test.take)();
+    assert!(
+        out.contains("+alert failure") && out.contains("Too large"),
+        "{out}"
+    );
+    assert!(
+        test.send("!press 2 failure button=ok")
+            .contains("-alert failure")
+    );
+}
+
+#[test]
+fn addresses_and_what_is_shared() {
+    let (mut test, _) = Test::new("addresses");
+    let out = test.send("!open 0 main url=\"web+note:x y\"");
+    assert!(
+        out.contains(".load page-0") && out.contains("n=web%2Bnote%3Ax%20y"),
+        "{out}"
+    );
+    for url in ["mailto:a@b.org", "https://b.org/", "javascript:x"] {
+        let out = test.send(&format!("!open 1 main url=\"{url}\""));
+        assert!(
+            out.contains("handled=false") && !out.contains(".load"),
+            "{out}"
+        );
+    }
+    let out = test.send("!share 0 main text=Hi");
+    assert!(out.contains("handled=true"), "{out}");
+    let Some(Work::Read(_, launch)) = test.work.borrow_mut().pop() else {
+        panic!("nothing is read");
+    };
+    assert_eq!(
+        launch.post.as_deref(),
+        Some("https://www.a.org/notes/share")
+    );
+    assert!(test.send("!share 1 main").contains("handled=false"));
+}
+
+#[test]
+fn it_begins_with_what_is_opened() {
+    let of = |words: &[&str]| Start::of(words.iter().map(|w| (*w).to_owned()));
+    let (_, shown) = Test::with("begin", of(&["--open", "web+note:1"]));
+    assert!(shown.contains("notes/?n=web%2Bnote%3A1"), "{shown}");
+    let (_, shown) = Test::with("begin-files", of(&["--open", "file:///tmp/a.txt"]));
+    assert!(
+        shown.contains("notes/open") && shown.contains("+alert opening"),
+        "{shown}"
+    );
+    let (_, shown) = Test::with("begin-shortcut", of(&["go-0"]));
+    assert!(shown.contains("notes/new"), "{shown}");
+    let (_, shown) = Test::with("begin-nothing", of(&["--open"]));
+    assert!(!shown.contains("notes/open"), "{shown}");
+}
+
+#[test]
+fn another_name_has_to_be_agreed_to() {
+    let (mut test, _) = Test::new("rename");
+    let mut found = found();
+    found.manifest.name = "My Bank".into();
+    found.manifest.theme = Some(0xff_ffff);
+    test.app.done(Done::Checked(Ok(found)));
+    let out = (test.take)();
+    assert!(
+        out.contains("+alert update") && out.contains("My Bank"),
+        "{out}"
+    );
+    // Colors are different at once.
+    assert!(out.contains("#ffffff"), "{out}");
+    assert_eq!(test.app.app.name, "Notes");
+    test.send("!press 0 update button=update");
+    assert_eq!(test.app.app.name, "My Bank");
+    assert_eq!(test.store.load(&test.id).unwrap().name, "My Bank");
 }

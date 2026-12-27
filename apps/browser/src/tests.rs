@@ -10,11 +10,14 @@ use crate::places::{Open, Places};
 use crate::wire::{Schema, Writer};
 
 type Sent = Rc<RefCell<VecDeque<(String, Value)>>>;
+/// What scripts in pages were told, with their ports
+type Told = Rc<RefCell<Vec<(u64, serde_json::Value)>>>;
 
 /// An engine that takes what the real one would, and does nothing
 struct Fake {
     schema: Schema,
     sent: Sent,
+    told: Told,
     views: RefCell<u64>,
 }
 
@@ -39,6 +42,10 @@ impl hub::Engine for Fake {
         true
     }
 
+    fn tell_page(&self, port: u64, message: &serde_json::Value) {
+        self.told.borrow_mut().push((port, message.clone()));
+    }
+
     fn ask(&self, name: &str, values: Value) -> Option<Value> {
         self.send(name, values);
         *self.views.borrow_mut() += 1;
@@ -50,6 +57,7 @@ struct Test {
     browser: Browser,
     take: Box<dyn Fn() -> String>,
     sent: Sent,
+    told: Told,
 }
 
 impl Test {
@@ -57,10 +65,13 @@ impl Test {
         let (out, take) = test_out();
         let sent = Sent::default();
         let for_engine = sent.clone();
+        let told = Told::default();
+        let to_pages = told.clone();
         let start = move |_: &Look| {
             let fake = Fake {
                 schema: hub::schema(),
                 sent: for_engine.clone(),
+                told: to_pages.clone(),
                 views: RefCell::new(100),
             };
             Ok(Box::new(fake) as Box<dyn hub::Engine>)
@@ -75,6 +86,7 @@ impl Test {
             browser,
             take: Box::new(take),
             sent,
+            told,
         };
         test.send("!resize 0 stage-2 width=800 height=600 scale=2");
         test
@@ -675,6 +687,85 @@ fn a_website_becomes_an_app() {
     );
     t.send("!keydown 0 install-2 key=Escape");
     assert!(t.browser.tabs[&2].installing.is_none());
+    let _ = std::fs::remove_dir_all(folder);
+}
+
+#[test]
+fn a_website_can_ask_to_be_installed() {
+    use byo_web_app::{fetch, store::Store};
+    use byo_webview::bridge::{News, Said, What};
+    use byo_webview::url::Url;
+
+    let folder = std::env::temp_dir().join(format!("byo-browser-offer-{}", std::process::id()));
+    let mut t = Test::new();
+    t.browser.store = Store::new(folder.clone());
+    t.go("a.org");
+    t.hear(
+        "view_state_changed",
+        says("https://a.org/x", "A", false, false),
+    );
+    let install = |port: u64, view: u64, url: &str| {
+        News::Said(Said {
+            port,
+            view,
+            url: url.into(),
+            what: What::Install,
+        })
+    };
+    let choice = |t: &Test| {
+        let mut told = t.told.borrow_mut();
+        let told = told
+            .drain(..)
+            .map(|(port, m)| (port, m["accepted"].as_bool()));
+        told.collect::<Vec<_>>()
+    };
+    let press = "!pointerdown 0 page-2 x=1 y=1 button=0 !pointerup 0 page-2 x=1 y=1 button=0";
+    let is_asked = |t: &Test| t.browser.tabs[&2].installing.is_some();
+
+    // Nobody has pressed anything, or somewhere else, or it says that it is another website.
+    t.browser.tabs.get_mut(&2).unwrap().touched = None;
+    t.browser.script_says(install(1, VIEW, "https://a.org/"));
+    assert_eq!(choice(&t), [(1, Some(false))]);
+    for (view, url) in [(VIEW + 7, "https://a.org/"), (VIEW, "https://b.org/")] {
+        t.send(press);
+        t.browser.script_says(install(2, view, url));
+        assert_eq!(choice(&t), [(2, Some(false))]);
+        assert!(!is_asked(&t));
+    }
+
+    t.send(press);
+    t.browser.script_says(install(3, VIEW, "https://a.org/"));
+    assert!(is_asked(&t) && choice(&t).is_empty());
+    // One is enough.
+    t.browser.script_says(install(4, VIEW, "https://a.org/"));
+    assert_eq!(choice(&t), [(4, Some(false))]);
+    t.send("!press 0 no-app-2");
+    assert_eq!(choice(&t), [(3, Some(false))]);
+
+    t.send(press);
+    t.browser.script_says(install(5, VIEW, "https://a.org/"));
+    let number = t.browser.tabs[&2].installing.as_ref().unwrap().number;
+    let manifest = fetch::plain(&Url::parse("https://a.org/").unwrap(), "A");
+    let found = fetch::Found {
+        manifest: manifest.clone(),
+        is_app: true,
+        icon: None,
+    };
+    t.browser.examined(number, Ok(found));
+    // Someone has clicked at the page twice, and not at what has just appeared there.
+    t.send("!press 0 add-app-2");
+    assert!(is_asked(&t) && t.browser.store.of(&manifest).is_none());
+    let installing = t.browser.tabs.get_mut(&2).unwrap().installing.as_mut();
+    installing.unwrap().since = None;
+    t.send("!press 1 add-app-2");
+    assert_eq!(choice(&t), [(5, Some(true))]);
+    assert!(t.browser.store.of(&manifest).is_some());
+
+    // Not in private windows
+    t.browser.window(1).unwrap().is_private = true;
+    t.send(press);
+    t.browser.script_says(install(6, VIEW, "https://a.org/"));
+    assert_eq!(choice(&t), [(6, Some(false))]);
     let _ = std::fs::remove_dir_all(folder);
 }
 

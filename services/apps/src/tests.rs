@@ -350,6 +350,40 @@ fn our_apps_run_only_once() {
 }
 
 #[test]
+fn badges_of_apps() {
+    let mut t = Test::new();
+    t.send("+process orchestrator:app-own +app app-own:main app-id=org.a.Own");
+    let out = t.send("@app app-own:main badge=3");
+    has(&out, "@application org_a_Own");
+    has(&out, "badge=3");
+    // Only for itself
+    has_no(&out, "org_a_Other");
+    has(&t.send("@app app-own:main badge=123456789"), "badge=999");
+    // Nobody shows words that an app has made up.
+    has_no(&t.send("@app app-own:main badge=\"Pay now\""), "Pay");
+    has(&t.send("@app app-own:main badge=0"), "~badge");
+    t.send("@app app-own:main badge=5");
+    has(&t.send("-app app-own:main"), "~badge");
+}
+
+#[test]
+fn websites_open_something_only_if_nothing_else_does() {
+    let all = [
+        ("web", true, true),
+        ("other", false, false),
+        ("own", true, false),
+    ];
+    let apps = all.map(|(id, is_native, is_web)| {
+        let content =
+            format!("Exec=x\nMimeType=a/b\nX-BYO-Protocol={is_native}\nX-BYO-Web={is_web}");
+        app(id, &content).unwrap()
+    });
+    let found = Defaults::default().apps(&["a/b".to_owned()], &apps);
+    let found: Vec<&str> = found.iter().map(|a| a.id.as_str()).collect();
+    assert_eq!(found, ["own", "other", "web"]);
+}
+
+#[test]
 fn sharing_with_apps() {
     let mut t = Test::new();
     assert_eq!(

@@ -34,6 +34,10 @@ pub struct Installing {
     pub icon: Option<Image>,
     /// There is such an app already.
     pub is_there: bool,
+    /// The page that wants this, and hears what someone chose
+    pub port: Option<u64>,
+    /// When there was something to choose
+    pub since: Option<Instant>,
 }
 
 #[derive(Default)]
@@ -80,6 +84,8 @@ pub struct Tab {
     pub is_audible: bool,
     /// When the last press was, where, and how many there were in a row
     pub press: Option<(Instant, (f64, f64), i32)>,
+    /// When someone last did something in the page that it may react to
+    pub touched: Option<Instant>,
 }
 
 impl Tab {

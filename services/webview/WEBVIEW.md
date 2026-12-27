@@ -27,6 +27,8 @@ What is inside of the `web-view` is shown until there is something of the page t
 | `remote-content` | A flag for those: pictures of websites are loaded                                              |
 | `private`        | A flag: nothing that the page stores is kept                                                   |
 | `scope`          | An address. Pages that don't begin with it aren't opened here, but told with `!link`           |
+| `app-scope`      | An address: the view is an [installed app](#apps-from-websites), and pages that begin with this belong to it |
+| `display`        | With `app-scope`: what such pages hear for `display-mode`, `standalone`, `minimal-ui` or `fullscreen` |
 | `page`           | A number from `!window`, instead of a `url`: the page that another one has opened              |
 | `hidden`         | A flag: nobody sees it now. The page is told, and draws nothing                                |
 | `fullscreen`     | A flag: it fills the screen. Escape leaves that                                                |
@@ -53,6 +55,7 @@ They only come if they are in `events`, except for `!close`.
 | `!hover`      | `url`                                | Where the link goes that the pointer is over. Without it, there is none |
 | `!found`      | `at`, `total`                        | For `.find`. `at` begins with 0                                      |
 | `!fullscreen` | flag `on`                            | The page wants to fill the screen, or not any more                   |
+| `!badge`      | `count`, or a flag `dot`             | With `app-scope`: the page wants this at the icon. Without either, it wants nothing there |
 | `!raise`      |                                      | Someone wants to see it, by its notification for example             |
 | `!key`        | as `keydown`                         | A key that the page did nothing with, so it can be a shortcut of the app |
 | `!close`      |                                      | The page can go away now: it has closed itself, or agrees to `.close` |
@@ -65,6 +68,16 @@ They only come if they are in `events`, except for `!close`.
 
 `?forget` deletes everything that the pages of this app have stored. The views are empty after that, until there is a `.load`.
 If nothing of it can be deleted now, the answer has an `error`.
+
+`?launch` is for views with `app-scope`: the page at `url` gets files, or a form that is filled in. If it isn't there, it is loaded.
+
+```
+?launch 3 page url="https://a.org/open" path=/proc/123/fd/7 about="{\"files\":[{\"name\":\"a.txt\",\"type\":\"text/plain\",\"size\":12}]}"
+```
+
+What is in the files is in the memory at `path`, one after the other, up to 32 MB. The app has read them, and doesn't say where they are:
+we may be able to read more than it. It can let go of the memory after the answer. With `post` in `about`, an address, the page
+sends `fields` (a list of names and values) and the files (each has its `field`) there, as a form. Everything has to be within `app-scope`.
 
 There is no message to run scripts in a page: the engine has none that says what comes out of it.
 
@@ -211,8 +224,8 @@ daemon or the browser writes to stderr: "the hub: …" is about the connection, 
 ## Buttons, fields and scroll bars in pages
 
 They look like ours, in the colors and with the edges of the theme, unless a page has its own idea. `style.rs` makes a style sheet from
-the `theme` and `skin` objects, and the engine gets it from a small extension of ours (`extension/`), which has no buttons and does
-nothing else. It is written into the folder of the profile, next to the sheet, and loaded with `--load-extension`. All frames of a page
+the `theme` and `skin` objects, and the engine gets it from a small extension of ours (`extension/`), which has no buttons. Apart
+from this, it only does what is in [Apps from websites](#apps-from-websites). It is written into the folder of the profile, next to the sheet, and loaded with `--load-extension`. All frames of a page
 get the sheet before anything is drawn. If the theme changes, open pages get the new one at once.
 
 - It is a sheet of the *user*: the rules of the engine count less, and all that a page says counts more. There is no `!important`.
@@ -255,6 +268,60 @@ A script can ask what a button looks like. So it gets to know the colors, corner
 scroll bars have colors. Few people have the same accent and theme, so it helps to recognize someone without cookies. Without our sheet,
 they only know dark or light. `plain` takes it all back. Whether scroll bars are always there can't be asked for.
 
+## Apps from websites
+
+Websites that are installed as apps expect some things of a browser that the engine doesn't have. The same extension adds them, for views
+with `app-scope`, and the offer to install a website for [`byo-browser`](../../apps/browser/BROWSER.md#websites-as-apps):
+
+| File                    | Where it runs            | What it does                                                     |
+|-------------------------|--------------------------|------------------------------------------------------------------|
+| `app.js`                | in the page, before it   | `setAppBadge`, `clearAppBadge`, `matchMedia` for `display-mode`, `navigator.standalone`, `launchQueue` |
+| `offer.js`              | the same, in the browser | `beforeinstallprompt`, `appinstalled`                            |
+| `bridge.js`             | next to the page         | Passes on what is known, and nothing else, at most four badges per second |
+| `relay.js`              | in the extension         | Adds which view, frame and address it is from, as the engine says |
+
+```
+page -- app.js -- bridge.js -- relay.js -- engine -- a second byo-webview -- socket -- byo-webview
+```
+
+The engine has no message for this, but extensions can start a program that is described in a file (*native messaging*), and talk to its
+stdin and stdout. That program is `byo-webview` or `byo-browser` again (`bridge::relay`), and only copies between the engine and a
+socket. So nothing listens at a port. The socket is in a new folder that only this user can open, and its path is in the environment of
+the engine that we have started. The description, `org.byo.webapps.json`, has to be where Ladybird looks for it:
+`~/.config/Ladybird/NativeMessagingHosts`, or `~/Library/Application Support/Ladybird/NativeMessagingHosts` on macOS. For a
+Ladybird that someone has installed, it does nothing.
+
+### What a hostile page could do
+
+It can say anything, and change all that `app.js` has added, as that is in the page. So nothing that it says is trusted:
+
+- Which view a message is from, its address, and whether it is the page at the top are what the *engine* says, which knows it without asking the process of the page.
+  We look for our own view with that number, and compare the address with the `app-scope`. A page can't speak for another view or website.
+- What it can say is one of three things: a number, a dot, or that it wants to be installed. Everything else is thrown away. No words of a page
+  get anywhere, so nothing has to be escaped.
+- Messages are 4 kB at most, and 10 per second for each view. What is more is lost.
+
+So the most that a hostile app can do is to show a wrong number at its own icon, and the most for a website in the browser is to have the card *Install as
+App* appear once after each click on the page, which it could only do by drawing something of its own before.
+Files only get to pages of the app, only when someone opens or shares them with it. After that, the website has them, and can send them anywhere.
+
+Nothing of this is in `untrusted` documents, `private` views, pages in frames, or views of other apps: their engines don't get these scripts. The
+engine of each app has its own profile, so an app knows nothing about the browser or other apps. If a process that draws pages is
+taken over by someone, it can pretend to be another page of the same app, which has the same rights.
+
+### What the engine can't do
+
+Looked up in the sources of 2026.52.0:
+
+- **`display-mode` in style sheets** is always `browser`: it is a fixed word in `Libraries/LibWeb/Rust/src/css/media_features.rs`, and
+  nothing sets it. Only scripts hear something else, from our `matchMedia`. It doesn't change in full screen, either.
+- **Handles of files that can be written, or kept**: the engine only has those for its own storage of a website. One of these would look as if it could
+  be saved, and lose everything. So ours are objects of our own that can only be read: `createWritable()` fails with `NotAllowedError`,
+  and they can't be put into IndexedDB. `instanceof FileSystemFileHandle` is `false`.
+- **Workers** don't get scripts of extensions, so badges only work in pages, and not from a service worker.
+- **`registerProtocolHandler`** is a comment in `Libraries/LibWeb/HTML/Navigator.idl`. Only the manifest counts.
+- **Push messages** and starting a service worker without a page: no message for it.
+
 ## What is where
 
 | File           | What it does                                                                     |
@@ -270,11 +337,13 @@ they only know dark or light. `plain` takes it all back. Whether scroll bars are
 | `frames.rs`    | Turns the memory that pages are drawn to into `buffer` objects                   |
 | `keys.rs`      | Keys, pointers and wheels, as the engine wants them                              |
 | `theme.rs`, `style.rs` | What the desktop looks like, and the style sheet for that                 |
-| `extension.rs` | Writes our extension, which gives pages the sheet                               |
+| `extension.rs` | Writes our extension, which gives pages the sheet, and apps what they expect     |
+| `bridge.rs`    | What pages of installed apps say to us, and we to them                           |
+| `launch.rs`    | Files and forms for such pages                                                   |
 | `asks.rs`, `cards.rs` | What pages ask for, such as `confirm()` and the camera, and how that looks |
 | `exchange.rs`, `downloads.rs` | The clipboard, files and downloads                                |
 
-The browser uses all but the first three as a library.
+The browser uses all but the first three and `launch.rs` as a library.
 
 ## What is missing
 

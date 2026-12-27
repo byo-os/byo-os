@@ -62,6 +62,9 @@ The engine doesn't tell us about manifests. So when someone chooses that, and on
 | `display`, `display_override`                   | `standalone`, `minimal-ui` (buttons to go back and load again) and `fullscreen`. Everything else is `standalone` |
 | `theme_color`, `background_color`               | The top of the window, and what is there until the page is. Only as `#rrggbb` and the like |
 | `shortcuts`                                     | Actions of the app                                                             |
+| `file_handlers`                                 | The app can open files of these types. The page gets them in `launchQueue`, to read |
+| `protocol_handlers`                             | It can open `web+…` addresses, and `mailto:`, `tel:`, `sms:`, `geo:`, `im:`, `irc:`, `ircs:`, `magnet:`, `matrix:`, `webcal:` and `xmpp:` |
+| `share_target`                                  | People can [share](../../services/share/SHARE.md) texts and links with it, and files with `POST` and `multipart/form-data` |
 
 Websites without a manifest work, too. Everything on the same website belongs to the app then, and the icon is that for phones or tabs.
 
@@ -73,16 +76,34 @@ Websites without a manifest work, too. Everything on the same website belongs to
 - What there is of it: `~/.local/share/applications/org.byo.WebApp.<id>.desktop`, `~/.local/share/byo-os/web-apps/<id>/`, and what it has stored in
   `~/.local/share/byo-os/webview/`. Installing it again gets a new icon and so on, but keeps that.
 
+How the pages of an app get what the engine doesn't have, and why that is safe, is in
+[`WEBVIEW.md`](../../services/webview/WEBVIEW.md#apps-from-websites). In short:
+
+- **Badges** (`navigator.setAppBadge`) are at the icon in the dock and taskbar while the app runs.
+- **Scripts know that they are in an app**, by `matchMedia("(display-mode: standalone)")` and `navigator.standalone`. Style sheets don't.
+- **Files** that someone opens are read by `byo-web-app`, up to 32 MB, and the website gets a copy. So someone has to agree first,
+  each time or once for the app. It doesn't hear where they are, and can't change them.
+- An app from a website is only used to open something if no other app can, or someone has chosen it in the settings.
+- **Changes**: once a day at most, when an app is opened, its manifest is read again, also with `curl` and without cookies. Shortcuts, colors, the
+  scope and what it can open are then those of the manifest. A new name or icon has to be agreed to, so that an app can't turn into another one, and a name that
+  someone has typed stays. A website that asks to log in for its manifest, or gives the app another `id`, changes nothing.
+
+A website can also offer to be installed (`beforeinstallprompt`). Nothing is shown until it calls `prompt()`, and that only works in the
+first five seconds after someone has clicked or typed in the page, once each time, in the tab in front, and not in private windows. Then it is
+the same card as from the menu, and the page hears `accepted` or `dismissed`. It doesn't hear whether the app is installed already, or which name it got.
+As in other browsers, a page can find out that `beforeinstallprompt` never comes in a private window.
+
 What doesn't work, as the engine has nothing for it, or doesn't tell us:
 
 - **Push messages**, and notifications while the app isn't open.
 - **Working without a network** isn't something to rely on. Whether a service worker answers is only up to the engine. We neither start
   one before the app is opened, nor know whether there is one. Nothing is fetched in advance.
-- Offers of a website to install it (`beforeinstallprompt`), and knowing that it is installed. `display-mode: standalone` in styles
-  doesn't apply, so some websites offer their app in the app.
-- Badges, opening files or links with the app (`file_handlers`, `protocol_handlers`), sharing to it (`share_target`), and drawing next to the buttons of
-  the window (`window-controls-overlay`).
-- Updates: a website that changes its manifest has to be installed again.
+- `display-mode: standalone` in **style sheets**, so websites that hide something with that still show it.
+- **Saving** a file that was opened with the app. It can only be read, so saving is a download.
+- **Badges** from a service worker, and while the app isn't open.
+- `launch_handler`: what is opened always goes to the window that is there. Files with the `launch_type` `multiple-clients` do, too.
+- A form with `share_target` can be refused by the website itself, if its `form-action` policy doesn't have its own address.
+- Drawing next to the buttons of the window (`window-controls-overlay`), `related_applications` and `getInstalledRelatedApps()`.
 
 ## How it fits in
 
@@ -116,7 +137,7 @@ The settings are in the domain `browser`, and shown with Ctrl+,:
 ## Our extension
 
 The engine has an extension of ours, "BYO/OS", in the folder `byo-extension` of the profile. It gives pages a style sheet, so buttons, fields and scroll
-bars look like those of the desktop, and does nothing else. It isn't in private windows. Websites can find out which theme someone has from
+bars look like those of the desktop, and lets them [offer to be installed](#websites-as-apps). It isn't in private windows. Websites can find out which theme someone has from
 that, see [`WEBVIEW.md`](../../services/webview/WEBVIEW.md#what-websites-can-find-out). Only the page `about:extensions` of the
 engine lists it.
 

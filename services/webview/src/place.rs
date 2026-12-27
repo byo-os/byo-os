@@ -6,6 +6,10 @@ use std::path::{Path, PathBuf};
 /// What folders for a while are called, with the number of our process
 const TEMPORARY: &str = "byo-webview";
 
+/// How long the path of a folder can be, in bytes. The engine has a socket in `runtime/Ladybird.socket` there, and paths of
+/// those have less than 104 on a Mac, and 108 on Linux.
+const LONGEST: usize = 78;
+
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Place {
     /// The pages of an app, which keep what they store
@@ -51,7 +55,20 @@ pub fn folder_of(client: &str, data: &Path) -> PathBuf {
         .chars()
         .map(|c| if is_fine(c) { c } else { '_' })
         .collect();
-    data.join(name)
+    let folder = data.join(&name);
+    if folder.as_os_str().len() <= LONGEST {
+        return folder;
+    }
+    // Apps from websites with long names
+    let start: String = name.chars().take(20).collect();
+    data.join(format!("{start}-{:08x}", hash(client)))
+}
+
+/// FNV-1a, which is always the same
+fn hash(text: &str) -> u32 {
+    text.bytes().fold(0x811c_9dc5, |hash, byte| {
+        (hash ^ u32::from(byte)).wrapping_mul(0x0100_0193)
+    })
 }
 
 /// Where the folders of all apps are
@@ -68,9 +85,9 @@ fn runtime() -> PathBuf {
 }
 
 /// A new folder that nobody else can look into
-pub fn temporary(number: u64) -> io::Result<PathBuf> {
+pub fn temporary(name: &str) -> io::Result<PathBuf> {
     use std::os::unix::fs::DirBuilderExt;
-    let path = runtime().join(format!("{TEMPORARY}-{}-{number}", std::process::id()));
+    let path = runtime().join(format!("{TEMPORARY}-{}-{name}", std::process::id()));
     std::fs::DirBuilder::new().mode(0o700).create(&path)?;
     Ok(path)
 }
@@ -108,6 +125,13 @@ mod tests {
         let own = |client: &str| Place::Own(client.into()).folder(data);
         assert_eq!(own("app-a_b"), Some("/d/app-a_b".into()));
         assert_eq!(own("../x"), Some("/d/___x".into()));
+        // The socket in it still has to fit.
+        let data = Path::new("/home/someone/.local/share/byo-os/webview");
+        let site = |end: &str| format!("app-org.byo.WebApp.a-long-name.example.org_{end}");
+        let folder = folder_of(&site("857bd13a"), data);
+        let folder = folder.to_str().unwrap();
+        assert!(folder.contains("/app-org_byo_WebApp_") && folder.len() <= LONGEST);
+        assert_ne!(folder_of(&site("857bd13b"), data), Path::new(folder));
         assert_eq!(Place::Private("a".into()).folder(data), None);
         let document = |has_remote| Place::Document {
             client: "mail".into(),
@@ -116,6 +140,7 @@ mod tests {
         assert!(!document(false).has_network() && document(true).has_network());
         assert_eq!(document(true).folder(data), None);
         assert_eq!(owner("byo-webview-12-3"), Some(12));
+        assert_eq!(owner("byo-webview-12-bridge3"), Some(12));
         assert_eq!(owner("byo-webview-x"), None);
     }
 }

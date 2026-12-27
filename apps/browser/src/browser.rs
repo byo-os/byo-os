@@ -15,8 +15,10 @@ use byo_kit::settings::{Heard, Settings};
 use byo_kit::share;
 use byo_web_app::fetch::Found;
 use byo_web_app::store::Store;
+use byo_webview::url::Url;
 
 use crate::asks::Ask;
+use crate::bridge::{News, Said, What};
 use crate::downloads::{Downloads, Wish};
 use crate::exchange::{self, Item};
 use crate::hub::Engine;
@@ -28,6 +30,10 @@ use crate::{address, draw, extension, frames, keys, platform, record, settings, 
 
 pub const APP: &str = "org.byo.Browser";
 const SIZE: (f64, f64) = (1100.0, 720.0);
+/// How long after a press a page can ask to be installed. Browsers have the same for other things.
+const JUST_NOW: Duration = Duration::from_secs(5);
+/// If a page asks for it, someone may still have clicked on that when the answers appear.
+const CALM: Duration = Duration::from_millis(700);
 
 /// How to start the engine, which may be needed again if it crashes
 pub type Start = Box<dyn FnMut(&Look) -> Result<Box<dyn Engine>, String>>;
@@ -354,6 +360,9 @@ impl Browser {
             tab.view = None;
             tab.asks.clear();
             tab.is_loading = false;
+            if let Some(installing) = &mut tab.installing {
+                installing.port = None;
+            }
         }
         if self.crashes.len() > 2 {
             self.trouble = Some("The browser engine crashed several times.".into());
@@ -1441,6 +1450,8 @@ impl Browser {
             found: None,
             icon: None,
             is_there: false,
+            port: None,
+            since: None,
         });
         (self.examine)(number, tab.url.clone(), tab.title.clone());
         self.draw_tab(t);
@@ -1450,9 +1461,68 @@ impl Browser {
     fn end_app(&mut self, t: u64) {
         let old = self.tabs.get_mut(&t).and_then(|tab| tab.installing.take());
         self.draw_tab(t);
-        if let Some(icon) = old.and_then(|old| old.icon) {
+        let Some(old) = old else {
+            return;
+        };
+        if let Some(port) = old.port {
+            self.tell_choice(port, false);
+        }
+        if let Some(icon) = old.icon {
             self.out.lock().forget(icon);
         }
+    }
+
+    /// A page hears whether someone wanted to have it as an app, and nothing else about it.
+    fn tell_choice(&self, port: u64, is_accepted: bool) {
+        if let Some(engine) = &self.engine {
+            let message = serde_json::json!({ "kind": "choice", "accepted": is_accepted });
+            engine.tell_page(port, &message);
+        }
+    }
+
+    /// A script of ours in a page says something, see `bridge.rs`. Here, that is only that it wants to be installed.
+    pub fn script_says(&mut self, news: News) {
+        let installing = self.tabs.values_mut();
+        let mut installing = installing.filter_map(|tab| tab.installing.as_mut());
+        match news {
+            News::Gone => installing.for_each(|i| i.port = None),
+            News::Said(said) if said.what == What::Closed => {
+                if let Some(old) = installing.find(|i| i.port == Some(said.port)) {
+                    old.port = None;
+                }
+            }
+            News::Said(said) if said.what == What::Install => {
+                let tab = self.tab_of(said.view).filter(|t| self.may_offer(*t, &said));
+                let Some(t) = tab else {
+                    return self.tell_choice(said.port, false);
+                };
+                self.begin_app(t, "");
+                if let Some(tab) = self.tabs.get_mut(&t)
+                    && let Some(installing) = &mut tab.installing
+                {
+                    installing.port = Some(said.port);
+                }
+            }
+            News::Said(_) => {}
+        }
+    }
+
+    /// Whether a page can ask that now: someone looks at it, and has just done something there. The page could say that
+    /// itself, so we have to know it.
+    fn may_offer(&mut self, t: u64, said: &Said) -> bool {
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return false;
+        };
+        // Once for each press
+        let touched = tab.touched.take();
+        let is_new = touched.is_some_and(|then| then.elapsed() < JUST_NOW);
+        let is_free = tab.installing.is_none() && tab.asks.is_empty();
+        let urls = Url::parse(&said.url).zip(Url::parse(&tab.url));
+        let is_same = urls.is_some_and(|(a, b)| a.is_safe() && a.has_same_origin(&b));
+        let window = tab.window;
+        let window = self.at(window);
+        let is_seen = window.is_some_and(|w| w.active == t && !w.is_private);
+        is_new && is_free && is_same && is_seen
     }
 
     /// The website has answered.
@@ -1475,6 +1545,7 @@ impl Browser {
             installing.icon = picture.map(|p| self.out.lock().upload(&p));
         }
         installing.found = Some(result);
+        installing.since = Some(Instant::now());
         self.draw_tab(t);
     }
 
@@ -1486,6 +1557,10 @@ impl Browser {
         let Some(Ok(found)) = &installing.found else {
             return;
         };
+        let is_early = installing.since.is_some_and(|s| s.elapsed() < CALM);
+        if installing.port.is_some() && is_early {
+            return;
+        }
         let props = match self.store.install(found, &installing.name) {
             Ok(app) => [
                 val("app", "Browser"),
@@ -1510,6 +1585,10 @@ impl Browser {
             }
         };
         self.page(|page| page.put("notification", &format!("installed-{t}"), &props));
+        let installing = self.tabs.get_mut(&t).and_then(|t| t.installing.as_mut());
+        if let Some(port) = installing.and_then(|i| i.port.take()) {
+            self.tell_choice(port, true);
+        }
         self.end_app(t);
         self.focus_page(t, seat);
     }
@@ -2895,6 +2974,9 @@ impl Browser {
             return handled(false);
         };
         let n = tab.window;
+        if matches!(kind, "pointerdown" | "keydown") {
+            tab.touched = Some(Instant::now());
+        }
         let seat = get(props, "seat").unwrap_or_default().to_owned();
         let mouse = match kind {
             "pointerdown" => "MouseDown",

@@ -8,6 +8,7 @@ use std::time::Duration;
 use byo_kit::web::{Curl, Fetch, Hosts, Request, Trouble};
 use byo_webview::url::Url;
 
+use crate::handlers::Handlers;
 use crate::icon;
 use crate::manifest::{Display, Icon, Manifest, name, sort};
 use crate::page::Head;
@@ -66,6 +67,7 @@ pub fn plain(page: &Url, title: &str) -> Manifest {
         background: None,
         icons: Vec::new(),
         shortcuts: Vec::new(),
+        handlers: Handlers::default(),
     }
 }
 

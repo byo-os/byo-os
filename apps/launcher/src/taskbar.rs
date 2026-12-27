@@ -934,6 +934,8 @@ impl Launcher {
                 "w-[{size}px] h-[{size}px] rounded-[5px] transition-opacity duration-500 {faint}"
             );
             draw::icon(&format!("{id}-icon"), app, &class, page);
+            let place = "absolute top-0 right-0";
+            draw::badge(&format!("{id}-badge"), app, place, page);
         })
     }
 
@@ -998,6 +1000,7 @@ impl Launcher {
         };
         let class = format!("flex-1 min-w-0 truncate {small} text-fg");
         page.text(&format!("{id}-title"), &cut(name, 80), &class);
+        draw::badge(&format!("{id}-badge"), app, "shrink-0", page);
         if let Some(share) = self.progress(app, &button.app) {
             let class = "absolute left-1 right-1 bottom-[2px] h-[3px] rounded-full overflow-hidden \
                          bg-surface";

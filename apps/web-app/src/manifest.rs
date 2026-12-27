@@ -6,6 +6,8 @@ use byo_kit::out::clean;
 use byo_webview::url::Url;
 use serde_json::Value;
 
+use crate::handlers::Handlers;
+
 /// How long a name can be
 const LONGEST_NAME: usize = 60;
 /// How many shortcuts there are at most
@@ -65,6 +67,7 @@ pub struct Manifest {
     /// The best one first
     pub icons: Vec<Icon>,
     pub shortcuts: Vec<Shortcut>,
+    pub handlers: Handlers,
 }
 
 /// `#rgb`, `#rrggbb` and `#rrggbbaa`. There are more ways to write a color, but few use them here.
@@ -170,6 +173,8 @@ impl Manifest {
         };
         let shortcuts = all["shortcuts"].as_array().into_iter().flatten();
         let shortcuts = shortcuts.filter_map(shortcut).take(SHORTCUTS).collect();
+        let inside = |text: &str| own(url.join(text)).filter(|u| u.is_within(&scope));
+        let handlers = Handlers::read(&all, inside);
         Some(Self {
             // The long one is for everything here: there is space for it.
             name: name(text("name")).or_else(|| name(text("short_name")))?,
@@ -179,6 +184,7 @@ impl Manifest {
             background: color(text("background_color")),
             icons: icons(&all["icons"], url),
             shortcuts,
+            handlers,
             start,
             scope,
         })
@@ -221,7 +227,10 @@ mod tests {
                 {"name": "Elsewhere", "url": "/other"},
                 {"name": "Bad", "url": "https://b.org/notes/"},
                 {"url": "/notes/unnamed"}
-            ]
+            ],
+            "file_handlers": [{"action": "/notes/open", "accept": {"text/plain": ".txt"}}],
+            "protocol_handlers": [{"protocol": "web+note", "url": "/notes/?n=%s"}],
+            "share_target": {"action": "/other", "params": {"text": "t"}}
         }"##;
         let mut app = parse(text).unwrap();
         assert_eq!(app.name, "My Notes");
@@ -235,6 +244,11 @@ mod tests {
         );
         let names: Vec<&str> = app.shortcuts.iter().map(|s| s.name.as_str()).collect();
         assert_eq!(names, ["New note"]);
+        assert_eq!(
+            app.handlers.types(),
+            ["text/plain", "x-scheme-handler/web+note"]
+        );
+        assert_eq!(app.handlers.share, None);
         assert_eq!(app.icons.len(), 3);
         sort(&mut app.icons, 256);
         let all: Vec<String> = app.icons.iter().map(|i| i.url.to_string()).collect();

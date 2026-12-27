@@ -86,7 +86,7 @@ impl std::fmt::Display for Trouble {
         match self {
             Self::Io(error) => write!(f, "{error}"),
             Self::Unreadable(why) => write!(f, "{why}"),
-            Self::Ended => write!(f, "it has ended"),
+            Self::Ended => write!(f, "The web engine quit unexpectedly."),
         }
     }
 }
@@ -101,6 +101,9 @@ pub trait Engine {
     fn set_sheet(&self, _sheet: &str) -> bool {
         false
     }
+
+    /// Something for a script of ours in a page, see [`bridge`](crate::bridge). `port` is from what it said.
+    fn tell_page(&self, _port: u64, _message: &serde_json::Value) {}
 }
 
 impl Engine for Hub {
@@ -123,6 +126,13 @@ impl Engine for Hub {
             .map_err(|error| tracing::warn!("can't write a style sheet: {error}"))
             .is_ok()
     }
+
+    fn tell_page(&self, port: u64, message: &serde_json::Value) {
+        let extension = self.extension.as_ref();
+        if let Some(bridge) = extension.and_then(|e| e.bridge.as_ref()) {
+            bridge.tell(port, message);
+        }
+    }
 }
 
 /// The connection to it. It ends when this is dropped.
@@ -132,7 +142,7 @@ pub struct Hub {
     answers: Mutex<Receiver<(String, Value)>>,
     child: Child,
     /// Ours in the engine, if it was started with that
-    pub extension: Option<Extension>,
+    extension: Option<Extension>,
 }
 
 impl Hub {
@@ -143,6 +153,7 @@ impl Hub {
         arguments: &[String],
         info: &Value,
         cut_off: bool,
+        extension: Option<Extension>,
         tell: impl FnMut(Option<(String, Value)>) + Send + 'static,
     ) -> Result<Self, Trouble> {
         let schema = Arc::new(schema());
@@ -162,6 +173,10 @@ impl Hub {
             .stdin(std::process::Stdio::null())
             // Ours is for commands.
             .stdout(std::process::Stdio::from(io::stderr()));
+        if let Some(extension) = &extension {
+            command.arg(extension.argument());
+            command.envs(extension.bridge.as_ref().map(|b| b.environment()));
+        }
         if cut_off {
             platform::cut_off(&mut command);
         }
@@ -175,7 +190,7 @@ impl Hub {
             link,
             answers: Mutex::new(answers),
             child,
-            extension: None,
+            extension,
         })
     }
 

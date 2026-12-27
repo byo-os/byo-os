@@ -15,9 +15,12 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 
 use crate::asks::Ask;
+use crate::bridge::{Badge, News, What};
 use crate::downloads::{Downloads, Wish};
 use crate::exchange::{self, Item};
+use crate::extension::Role;
 use crate::hub::Engine;
+use crate::launch::Launch;
 use crate::place::Place;
 use crate::theme::Look;
 use crate::url::Url;
@@ -29,13 +32,15 @@ use crate::{address, cards, extension, frames, html, keys, platform, record, the
 const REST: Duration = Duration::from_secs(20);
 /// How long a page that another one has opened waits for a view
 const PATIENCE: Duration = Duration::from_secs(10);
+/// How large a view is before anyone knows it
+const LIKELY: (f64, f64) = (1000.0, 700.0);
 /// How large the icon of a page is at most, in pixels
 const ICON: u32 = 64;
 
-const MESSAGES: [&str; 22] = [
+const MESSAGES: [&str; 23] = [
     "load", "reload", "stop", "back", "forward", "zoom", "find", "undo", "redo", "cut", "copy",
     "paste", "select", "mute", "download", "close", "focus", "forget", "again", "previous", "next",
-    "find-end",
+    "find-end", "launch",
 ];
 
 /// What an address given by an app can begin with. Files aren't among them, as an app may not be allowed to read those.
@@ -52,7 +57,7 @@ pub struct Started {
 
 /// What starts one for a place, and has [`WebViews::started`] called with that number then. If there is a thread, it
 /// ends the one before that had the same folder, which has to be done first.
-pub type Start = Box<dyn FnMut(u64, &Place, &Look, Option<JoinHandle<()>>)>;
+pub type Start = Box<dyn FnMut(u64, &Place, &Look, &Role, Option<JoinHandle<()>>)>;
 
 struct Hub {
     /// Stays the same if it has to be started again
@@ -388,6 +393,11 @@ impl WebViews {
         }
         let ending = self.ending.iter().position(|(p, _)| *p == hub.place);
         let ending = ending.map(|at| self.ending.swap_remove(at).1);
+        // All pages of an app share an engine, so the first view decides.
+        let mut views: Vec<&View> = self.views.values().collect();
+        views.retain(|v| v.place == hub.place);
+        let first = views.iter().min_by_key(|v| v.n);
+        let role = first.map(|v| v.settings.role()).unwrap_or_default();
         // Documents are black on white, whatever everything else is.
         let look = match hub.place.is_document() {
             true => Look {
@@ -396,7 +406,7 @@ impl WebViews {
             },
             false => self.look.clone(),
         };
-        (self.start)(run, &hub.place, &look, ending);
+        (self.start)(run, &hub.place, &look, &role, ending);
     }
 
     /// An engine runs now, or not. An empty error is that it isn't installed.
@@ -504,6 +514,7 @@ impl WebViews {
             return;
         };
         view.view = None;
+        view.port = None;
         view.is_loading = false;
         view.asks.clear();
         view.typed.clear();
@@ -595,6 +606,9 @@ impl WebViews {
                 self.tell(opened.hub, "destroy_view", record! { view_id: opened.view });
             }
         }
+        for view in self.views.values_mut() {
+            view.launch.take_if(|launch| launch.is_late(now));
+        }
         let used: HashSet<&Place> = self.views.values().map(|v| &v.place).collect();
         let mut done = Vec::new();
         for hub in &mut self.hubs {
@@ -671,8 +685,13 @@ impl WebViews {
         let Some(view) = self.views.get(&n) else {
             return;
         };
+        // It isn't laid out yet, but scripts already ask how large the page is, and then decide for how much space it is.
+        let space = match view.space {
+            (0.0, 0.0) => LIKELY,
+            space => space,
+        };
         let side = |side: f64| (side * view.ratio).round() as i32;
-        let (width, height) = (side(view.space.0), side(view.space.1));
+        let (width, height) = (side(space.0), side(space.1));
         if width > 0 && height > 0 {
             let size = record! { width: width, height: height };
             let values = record! { size: size, device_pixel_ratio: view.ratio };
@@ -1037,6 +1056,94 @@ impl WebViews {
         }
     }
 
+    // What installed apps can do, see `bridge.rs`
+
+    /// Something for the page at an address of an app, which is loaded for that if it isn't there.
+    pub fn launch(&mut self, id: &str, props: &[Prop]) -> Vec<Prop> {
+        let view = self.views.values_mut().find(|v| v.id == id);
+        let app = view.and_then(|v| Some((v.settings.app_scope.clone()?, v)));
+        let Some((scope, view)) = app else {
+            return vec![val("error", "unhandled")];
+        };
+        let mut launch = match Launch::parse(props, &scope, Instant::now()) {
+            Ok(launch) => launch,
+            Err(error) => return vec![val("error", error)],
+        };
+        let is_there = launch.is_for(&view.url) && view.is_of_app(&view.url);
+        if is_there && let Some(port) = view.port {
+            self.give(id, port, &launch);
+            return Vec::new();
+        }
+        let (n, url) = (view.n, launch.url().to_string());
+        launch.wait(!is_there && (view.is_loading || view.port.is_none()));
+        view.launch = Some(launch);
+        // Otherwise it is on its way.
+        if !is_there {
+            self.go(n, &url);
+            self.settle(n);
+        }
+        Vec::new()
+    }
+
+    fn give(&self, id: &str, port: u64, launch: &Launch) {
+        let view = self.views.values().find(|v| v.id == id);
+        let hub = view.and_then(|v| self.hub_of(v.n));
+        if let Some(engine) = hub.and_then(|h| h.engine.as_ref()) {
+            let messages = launch.messages();
+            messages.iter().for_each(|m| engine.tell_page(port, m));
+        }
+    }
+
+    /// A script of ours in a page says something, or it is about all of them.
+    pub fn script_says(&mut self, run: u64, news: News) {
+        let Some(hub) = self.hubs.iter().find(|h| h.run == run) else {
+            return;
+        };
+        let (number, place) = (hub.number, hub.place.clone());
+        let said = match news {
+            News::Said(said) => said,
+            News::Gone => {
+                let views = self.views.values_mut().filter(|v| v.place == place);
+                views.for_each(|v| v.port = None);
+                return;
+            }
+        };
+        let Some(n) = self.view_of(number, said.view) else {
+            return;
+        };
+        let Some(view) = self.views.get_mut(&n) else {
+            return;
+        };
+        if said.what == What::Closed {
+            view.port.take_if(|port| *port == said.port);
+            return;
+        }
+        // The engine only runs our scripts there, but this is what counts.
+        if !view.is_of_app(&said.url) {
+            return;
+        }
+        view.port = Some(said.port);
+        match said.what {
+            What::Opened => {
+                let launch = view.launch.take_if(|l| l.meets(&said.url));
+                let id = view.id.clone();
+                if let Some(launch) = launch {
+                    self.give(&id, said.port, &launch);
+                }
+            }
+            What::Badge(badge) => {
+                let props = match badge {
+                    Badge::None => Vec::new(),
+                    Badge::Dot => vec![flag("dot")],
+                    Badge::Count(count) => vec![val("count", count.to_string())],
+                };
+                self.offer(n, "badge", &props);
+            }
+            // That is only for the browser.
+            What::Install | What::Closed => {}
+        }
+    }
+
     pub fn command(&mut self, command: Command) {
         match command {
             Command::Request {
@@ -1058,6 +1165,7 @@ impl WebViews {
                 let own = target.rsplit(':').next().unwrap_or_default();
                 let answer = match (kind.as_str(), split(own)) {
                     ("forget", _) => self.forget(&target),
+                    ("launch", _) => self.launch(&target, &props),
                     ("paste", _) => match self.copies.iter().find(|c| c.id == own) {
                         Some(copy) => exchange::paste(&copy.items, &props),
                         None => vec![val("error", "failed")],

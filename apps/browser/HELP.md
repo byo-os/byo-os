@@ -24,7 +24,13 @@ To have the tabs at the side, choose *View › Show Tabs in Sidebar*.
 ## Keep websites
 
 - To bookmark a page, press ⌘D.
-- To use a website like an app, with its own window and icon, choose *File › Install as App…*.
+- To use a website like an app, with its own window and icon, choose *File › Install as App…*. Some websites
+  have a button for this, too.
+
+Installed web apps can show a number at their icon, open files and be in the Share menu, if the website supports it. When you open a file
+with one, the website gets a copy. It can’t change the file itself: to keep changes, download the new version.
+
+If a web app wants another name or icon, you are asked first.
 
 ## Browse privately
 

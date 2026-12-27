@@ -19,6 +19,8 @@ something is installed, the objects change.
 | `types`        | The MIME types that it can open, and `x-scheme-handler/https` for links  |
 | `app-id`       | What its [windows](../windows/WINDOWS.md) have as theirs                 |
 | `native`       | A flag: it was made for BYO/OS                                           |
+| `web`          | A flag: it was made from a [website](../../apps/browser/BROWSER.md#websites-as-apps) |
+| `badge`        | What is [new in it](#badges): a number, or nothing if it doesn't say how many |
 | `starting`     | A flag: it was started, but has nothing to show yet                      |
 | `running`      | A flag: it runs, with or without windows                                 |
 | `console`      | A flag: what it writes [can be shown](#consoles)                         |
@@ -84,6 +86,19 @@ An app that was made for BYO/OS says which it is, and gets events then:
 
 All have a `seat` if a person did it. With `handled=false` for `!activate`, its window in front
 comes to the front, which is all that most need if they have one.
+
+### Badges
+
+An app can say how much is new in it, such as mail that nobody has read:
+
+```
+@app main badge=3
+@app main badge
+@app main ~badge
+```
+
+The dock and taskbar show the number at its icon, up to “99+”, or a dot if there is none. `badge=0` is the same as no badge. Other words
+aren't shown. It is gone when the app ends.
 
 An app decides itself when it ends. `byo-explorer` goes on without windows, so that the next one is
 there at once, and the dock still shows that it runs. `byo-preferences` ends with its last window.
@@ -178,6 +193,9 @@ X-BYO-Protocol=true
 With `X-BYO-Share=text/plain;text/uri-list;image/*`, people can share that with it, and it gets `!share`. If it
 doesn't run, it is started, and gets it as soon as it has its `app` object. Only
 [`byo-share`](../share/SHARE.md) may ask us for that, with `?share`.
+
+`X-BYO-Web=true` says that it was made from a website. It is only used to open something if there is no other app for that, or someone has
+chosen it.
 
 `X-BYO-Icon` is an icon that counts more than `Icon` here, if it is there, by a name as in
 [`ICONS.md`](../icons/ICONS.md), such as `sf:globe.fill`, or

@@ -135,6 +135,9 @@ fn props_of(app: &App) -> Vec<Prop> {
     if app.is_native {
         props.push(flag("native"));
     }
+    if app.is_web {
+        props.push(flag("web"));
+    }
     props
 }
 

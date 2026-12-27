@@ -33,6 +33,8 @@ pub struct App {
     pub sandbox: String,
     /// It speaks our protocol.
     pub is_native: bool,
+    /// It was made from a website, which may say that it opens anything.
+    pub is_web: bool,
     /// While it runs, one can tell it things on D-Bus.
     pub has_bus: bool,
     /// It isn't a program, but something that the window daemon does, such as `show-desktop`.
@@ -183,6 +185,7 @@ impl App {
             needs_terminal: is("Terminal"),
             sandbox: get(main, "X-BYO-Sandbox"),
             is_native: is("X-BYO-Protocol"),
+            is_web: is("X-BYO-Web"),
             has_bus: is("DBusActivatable"),
             message,
             command,

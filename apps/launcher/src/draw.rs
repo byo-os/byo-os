@@ -214,6 +214,33 @@ pub fn icon(id: &str, object: Option<&Object>, class: &str, page: &mut Page) {
     });
 }
 
+/// What the `badge` of an app shows: a number, or nothing in it if the app only says that there is something
+pub fn badge_of(app: Option<&Object>) -> Option<String> {
+    let app = app.filter(|a| is(a, "badge"))?;
+    match text(app, "badge").parse::<u64>() {
+        Ok(0) => None,
+        Ok(count @ 1..=99) => Some(count.to_string()),
+        Ok(_) => Some("99+".to_owned()),
+        Err(_) => Some(String::new()),
+    }
+}
+
+/// `place` are classes for where it is.
+pub fn badge(id: &str, app: Option<&Object>, place: &str, page: &mut Page) {
+    let Some(count) = badge_of(app) else {
+        return;
+    };
+    let look = "rounded-full rounded-always bg-accent pointer-events-none shadow-sm";
+    if count.is_empty() {
+        return page.view(id, &format!("{place} w-[10px] h-[10px] {look}"), |_| ());
+    }
+    let class = format!("{place} min-w-[16px] h-[16px] px-1 items-center justify-center {look}");
+    page.view(id, &class, |page| {
+        let class = "text-[10px] font-semibold text-on-accent whitespace-nowrap";
+        page.text(&format!("{id}-text"), &count, class);
+    });
+}
+
 /// How wide something with these classes is, in pixels
 fn width(class: &str) -> f64 {
     let sizes = class
@@ -363,6 +390,8 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                         page.put("view", &format!("{id}-done"), &props);
                     });
                 }
+                let place = "absolute top-0.5 right-0.5";
+                badge(&format!("{id}-badge"), app, place, page);
                 tip(id, name, is_hovered, how, page);
             });
         }));

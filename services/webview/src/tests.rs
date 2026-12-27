@@ -8,7 +8,9 @@ use super::*;
 use crate::wire::{Schema, Writer};
 
 type Sent = Arc<Mutex<VecDeque<(String, Value)>>>;
-type Starts = Arc<Mutex<Vec<(u64, Place)>>>;
+type Starts = Arc<Mutex<Vec<(u64, Place, Role)>>>;
+/// What scripts in pages were told, with their ports
+type Told = Arc<Mutex<Vec<(u64, serde_json::Value)>>>;
 
 fn lock<T>(of: &Arc<Mutex<T>>) -> MutexGuard<'_, T> {
     of.lock().unwrap()
@@ -18,6 +20,7 @@ fn lock<T>(of: &Arc<Mutex<T>>) -> MutexGuard<'_, T> {
 struct Fake {
     schema: Schema,
     sent: Sent,
+    told: Told,
     views: Mutex<u64>,
 }
 
@@ -37,6 +40,10 @@ impl Engine for Fake {
         true
     }
 
+    fn tell_page(&self, port: u64, message: &serde_json::Value) {
+        lock(&self.told).push((port, message.clone()));
+    }
+
     fn ask(&self, name: &str, values: Value) -> Option<Value> {
         self.send(name, values);
         let mut views = self.views.lock().unwrap();
@@ -49,6 +56,7 @@ struct Test {
     views: WebViews,
     take: Box<dyn Fn() -> String>,
     sent: Sent,
+    told: Told,
     starts: Starts,
 }
 
@@ -57,15 +65,17 @@ impl Test {
         let (out, take) = test_out();
         let (sent, starts) = (Sent::default(), Starts::default());
         let for_start = starts.clone();
-        let start = move |run: u64, place: &Place, _: &Look, _: Option<JoinHandle<()>>| {
-            lock(&for_start).push((run, place.clone()));
-        };
+        let start =
+            move |run: u64, place: &Place, _: &Look, role: &Role, _: Option<JoinHandle<()>>| {
+                lock(&for_start).push((run, place.clone(), role.clone()));
+            };
         let data = std::env::temp_dir().join("byo-webview-tests-have-none");
         let views = WebViews::new(out, "webview".into(), data, Box::new(start));
         Self {
             views,
             take: Box::new(take),
             sent,
+            told: Told::default(),
             starts,
         }
     }
@@ -79,10 +89,11 @@ impl Test {
 
     /// Have the engine run that was asked for last. The first page is 101 in each.
     fn run(&mut self) -> (u64, Place) {
-        let (run, place) = lock(&self.starts).pop().expect("nothing was started");
+        let (run, place, _) = lock(&self.starts).pop().expect("nothing was started");
         let engine = Fake {
             schema: hub::schema(),
             sent: self.sent.clone(),
+            told: self.told.clone(),
             views: Mutex::new(100),
         };
         let started = Started {
@@ -418,7 +429,7 @@ fn it_goes_on_after_a_crash() {
 fn it_isnt_installed() {
     let mut test = Test::new();
     test.send("?expand 0 app:v kind=web-view url=\"https://a.org/\" events=\"state\"");
-    let (run, _) = lock(&test.starts).pop().unwrap();
+    let (run, ..) = lock(&test.starts).pop().unwrap();
     test.views.started(run, Err(String::new()));
     let out = (test.take)();
     assert!(
@@ -545,4 +556,138 @@ fn pages_look_like_the_desktop() {
     t.send("!change 0 wish-look value=plain");
     t.views.tick();
     assert!(!t.got("style.css").text().contains("light-dark("));
+}
+
+mod of_installed_apps {
+    use std::io::Write as _;
+
+    use byo_kit::out::val;
+    use serde_json::json;
+
+    use super::*;
+    use crate::bridge::{Badge, News, Said, What};
+
+    const APP: &str = "url=\"https://a.org/app/\" app-scope=\"https://a.org/app/\" \
+                       display=minimal-ui events=\"badge,state\"";
+
+    fn said(url: &str, what: What) -> News {
+        News::Said(Said {
+            port: 5,
+            view: PAGE,
+            url: url.into(),
+            what,
+        })
+    }
+
+    fn badge(count: u64) -> What {
+        What::Badge(Badge::Count(count))
+    }
+
+    #[test]
+    fn only_they_have_scripts_of_ours() {
+        let role = |props: &str| {
+            let mut test = Test::new();
+            test.send(&format!("?expand 0 app:v kind=web-view {props}"));
+            let (.., role) = lock(&test.starts).pop().unwrap();
+            role
+        };
+        let Role::App { scope, display } = role(APP) else {
+            panic!("it is none");
+        };
+        assert_eq!(scope.to_string(), "https://a.org/app/");
+        assert_eq!(display, "minimal-ui");
+        assert_eq!(role("url=\"https://a.org/app/\""), Role::Plain);
+        assert_eq!(role("html=x app-scope=\"https://a.org/\""), Role::Plain);
+        // Anyone on the way could say that they are this website.
+        assert_eq!(
+            role("url=\"http://a.org/\" app-scope=\"http://a.org/\""),
+            Role::Plain
+        );
+    }
+
+    #[test]
+    fn badges() {
+        let (mut test, run) = Test::with(APP);
+        let mut says = |run: u64, news: News| {
+            test.views.script_says(run, news);
+            (test.take)()
+        };
+        let own = "https://a.org/app/x?y#z";
+        let out = says(run, said(own, badge(3)));
+        assert!(out.contains("!badge 0 app:v count=3"), "{out}");
+        let out = says(run, said(own, What::Badge(Badge::Dot)));
+        assert!(out.contains("!badge 1 app:v dot"), "{out}");
+        let out = says(run, said(own, What::Badge(Badge::None)));
+        assert!(out.contains("!badge 2 app:v"), "{out}");
+        // Not what else is on the website, another one, or another engine
+        for url in ["https://a.org/", "https://b.org/app/", "about:blank", ""] {
+            assert_eq!(says(run, said(url, badge(1))), "", "{url}");
+        }
+        assert_eq!(says(run + 1, said(own, badge(1))), "");
+        assert_eq!(says(run, said(own, What::Install)), "");
+        let elsewhere = Said {
+            port: 5,
+            view: PAGE + 1,
+            url: own.into(),
+            what: badge(1),
+        };
+        assert_eq!(says(run, News::Said(elsewhere)), "");
+    }
+
+    #[test]
+    fn others_have_none() {
+        for props in [
+            "url=\"https://a.org/app/\" events=badge",
+            "url=\"https://a.org/app/\" app-scope=\"https://a.org/app/\" private events=badge",
+            "html=x app-scope=\"https://a.org/app/\" untrusted events=badge",
+        ] {
+            let (mut test, run) = Test::with(props);
+            (test.take)();
+            test.views
+                .script_says(run, said("https://a.org/app/", badge(1)));
+            assert_eq!((test.take)(), "", "{props}");
+        }
+    }
+
+    #[test]
+    fn files_for_the_next_page() {
+        let (mut test, run) = Test::with(APP);
+        let mut file = byo::memory::anonymous().unwrap();
+        file.write_all(b"abc").unwrap();
+        let props = [
+            val("url", "https://a.org/app/open"),
+            val("path", byo::memory::path_of(&file)),
+            val(
+                "about",
+                json!({ "files": [{ "name": "a.txt", "type": "text/plain", "size": 3 }] })
+                    .to_string(),
+            ),
+        ];
+        test.sent();
+        assert!(test.views.launch("app:v", &props).is_empty());
+        let url = test.got("view_load").get("url").text();
+        assert_eq!(url, "https://a.org/app/open");
+        // The first page was still on its way.
+        for url in ["https://a.org/other", "https://a.org/app/"] {
+            test.views.script_says(run, said(url, What::Opened));
+            assert!(lock(&test.told).is_empty(), "{url}");
+        }
+        let opened = || said("https://a.org/app/open", What::Opened);
+        test.views.script_says(run, opened());
+        let told: Vec<_> = lock(&test.told).drain(..).collect();
+        assert!(told.iter().all(|(port, _)| *port == 5));
+        assert_eq!(told[0].1["files"][0]["name"], "a.txt");
+        assert_eq!(told[1].1["data"], "YWJj");
+        // Only once
+        test.views.script_says(run, opened());
+        assert!(lock(&test.told).is_empty());
+        // The page is there now, so it isn't loaded again.
+        let page = says("https://a.org/app/open", "A", false);
+        test.hear(run, "view_state_changed", page);
+        test.sent();
+        assert!(test.views.launch("app:v", &props).is_empty());
+        assert!(!test.has("view_load") && lock(&test.told).len() == 3);
+        let out = test.send("?launch 7 app:v about=x");
+        assert!(out.contains(".launch 7 error=invalid"), "{out}");
+    }
 }

@@ -5,15 +5,17 @@ use std::time::{Duration, Instant};
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
 use byo_kit::keys::is_shortcut;
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::share;
 use byo_webview::url::Url;
 
 use crate::draw::{self, MENUS};
+use crate::fetch::Found;
 use crate::manifest::Display;
-use crate::store::{App, Store};
+use crate::open::{self, Contents, Launch};
+use crate::store::{App, Store, Wish, now};
 
 /// The window that the app begins with
 pub const MAIN: u64 = 0;
@@ -56,10 +58,51 @@ enum Removal {
 }
 
 /// What an answer is for
-#[derive(PartialEq)]
 enum Asked {
     Opened,
     Forgotten,
+    /// A page gets something. Until then, the memory with it has to stay.
+    Launched(Contents),
+}
+
+/// What takes a while, and is done somewhere else
+#[derive(Debug, Clone, PartialEq)]
+pub enum Work {
+    /// Read what is opened. The number comes back with it.
+    Read(u64, Launch),
+    /// Ask the website what it says about itself now. This is the first page, and the name.
+    Check(String, String),
+}
+
+/// What came out of that
+pub enum Done {
+    Read(u64, Launch, Result<Contents, String>),
+    Checked(Result<Found, String>),
+}
+
+/// What the app was started for
+#[derive(Debug, Default)]
+pub struct Start {
+    /// One of its shortcuts, such as `go-0`
+    pub shortcut: Option<String>,
+    /// Paths and addresses to open
+    pub items: Vec<String>,
+}
+
+impl Start {
+    /// From what comes after the ID on the command line
+    pub fn of(mut arguments: impl Iterator<Item = String>) -> Self {
+        match arguments.next() {
+            Some(word) if word == "--open" => Self {
+                items: arguments.collect(),
+                shortcut: None,
+            },
+            shortcut => Self {
+                shortcut,
+                items: Vec::new(),
+            },
+        }
+    }
 }
 
 pub struct WebApp {
@@ -75,6 +118,13 @@ pub struct WebApp {
     opener: Option<String>,
     asked: Vec<(u64, Asked)>,
     next: u64,
+    work: Box<dyn Fn(Work)>,
+    /// What was opened last, by its number. One before it that is still being read doesn't count any more.
+    reading: u64,
+    /// Files that someone has to agree to first
+    opening: Option<Launch>,
+    /// Another name or icon that someone has to agree to
+    wish: Option<Wish>,
     is_new: bool,
     is_over: bool,
 }
@@ -86,8 +136,14 @@ fn split(id: &str) -> Option<(&str, u64)> {
 }
 
 impl WebApp {
-    /// `shortcut` is one of those that it has, such as `go-0`.
-    pub fn new(out: SharedOut, store: Store, app: App, shortcut: Option<&str>) -> Self {
+    /// What takes long is given to `work`, and comes back to [`Self::done`].
+    pub fn new(
+        out: SharedOut,
+        store: Store,
+        app: App,
+        start: Start,
+        work: Box<dyn Fn(Work)>,
+    ) -> Self {
         out.batch(|em| {
             em.observe("opener")?;
             em.upsert("app", "main", &[val("app-id", app.app_id())])
@@ -103,10 +159,19 @@ impl WebApp {
             opener: None,
             asked: Vec::new(),
             next: 0,
+            work,
+            reading: 0,
+            opening: None,
+            wish: None,
             is_new: true,
             is_over: false,
         };
-        let start = shortcut.and_then(|name| new.shortcut(name));
+        let (paths, address) = open::sort(&start.items);
+        let launch = open::files(&new.app, paths);
+        // Files go to the page that it begins with then.
+        let page = launch.as_ref().map(|l| l.url.clone());
+        let page = page.or_else(|| new.page_of(&address?));
+        let start = page.or_else(|| new.shortcut(&start.shortcut?));
         let start = start.unwrap_or_else(|| new.app.start.to_string());
         let window = Window {
             url: start.clone(),
@@ -114,7 +179,22 @@ impl WebApp {
             ..Window::default()
         };
         new.open(MAIN, SIZE, window);
+        if let Some(launch) = launch {
+            new.launch(launch);
+        }
+        if new.store.wants_check(&new.app.id, now()) {
+            let start = new.app.start.to_string();
+            (new.work)(Work::Check(start, new.app.said_name.clone()));
+        }
         new
+    }
+
+    /// The page of the app for an address: its own, or one that it says it opens
+    fn page_of(&self, address: &str) -> Option<String> {
+        match self.app.has(address) {
+            true => Some(address.to_owned()),
+            false => open::address(&self.app, address),
+        }
     }
 
     pub fn is_over(&self) -> bool {
@@ -177,6 +257,138 @@ impl WebApp {
     fn is_own(&self, url: &str) -> bool {
         // `about:blank` and so on belong to whoever has opened them.
         Url::parse(url).is_none_or(|url| url.is_within(&self.app.scope))
+    }
+
+    // What someone opens with the app, or shares with it
+
+    /// Returns whether it can be opened.
+    fn open_items(&mut self, props: &[Prop]) -> bool {
+        let paths = get(props, "paths").unwrap_or_default().lines();
+        let paths = paths.map(Into::into).collect();
+        if let Some(launch) = open::files(&self.app, paths) {
+            self.launch(launch);
+        } else if let Some(url) = get(props, "url").and_then(|url| self.page_of(url)) {
+            self.tell(MAIN, "load", &[val("url", url)]);
+        } else {
+            return false;
+        }
+        self.show();
+        true
+    }
+
+    fn take_share(&mut self, props: &[Prop]) -> bool {
+        let target = self.app.handlers.share.as_ref();
+        let Some(launch) = target.and_then(|t| open::shared(&self.app, t, props)) else {
+            return false;
+        };
+        self.show();
+        match launch.is_plain() {
+            true => self.tell(MAIN, "load", &[val("url", launch.url)]),
+            // It was chosen for this, so nobody has to be asked.
+            false => self.read(launch),
+        }
+        true
+    }
+
+    fn show(&self) {
+        self.page(|page| page.message("activate", &format!("w-{MAIN}"), &[]));
+    }
+
+    /// What is in files goes to a website, so someone has to know that.
+    fn launch(&mut self, launch: Launch) {
+        if self.store.memory(&self.app.id).may_open {
+            return self.read(launch);
+        }
+        self.page(|page| draw::opening(self, &launch, page));
+        self.opening = Some(launch);
+    }
+
+    fn read(&mut self, launch: Launch) {
+        self.reading += 1;
+        (self.work)(Work::Read(self.reading, launch));
+    }
+
+    fn may_open(&mut self, may: bool, always: bool) {
+        self.page(|page| page.remove("alert", "opening"));
+        let Some(launch) = self.opening.take().filter(|_| may) else {
+            return;
+        };
+        if always {
+            let mut memory = self.store.memory(&self.app.id);
+            memory.may_open = true;
+            self.store.remember(&self.app.id, &memory);
+        }
+        self.read(launch);
+    }
+
+    fn fail(&self, what: &str, why: &str) {
+        self.page(|page| draw::failure(what, why, page));
+    }
+
+    /// Something that takes a while is done.
+    pub fn done(&mut self, done: Done) {
+        match done {
+            Done::Read(number, ..) if number != self.reading => {}
+            Done::Read(_, launch, Ok(contents)) => {
+                let props = launch.props(&contents);
+                let page = format!("page-{MAIN}");
+                self.request("launch", &page, &props, Asked::Launched(contents));
+            }
+            Done::Read(_, launch, Err(why)) => {
+                self.fail(&format!("Can’t open {}", launch.title()), &why);
+            }
+            Done::Checked(Ok(found)) => self.update(&found),
+            // It is asked again tomorrow.
+            Done::Checked(Err(error)) => tracing::info!("no news about the app: {error}"),
+        }
+    }
+
+    // What the website says about itself
+
+    fn update(&mut self, found: &Found) {
+        match self.store.update(&self.app, found) {
+            Ok((app, wish)) => {
+                self.replace(app);
+                if let Some(wish) = wish {
+                    self.page(|page| draw::update(self, &wish, page));
+                    self.wish = Some(wish);
+                }
+            }
+            Err(error) => tracing::warn!("can't update the app: {error}"),
+        }
+    }
+
+    fn replace(&mut self, app: App) {
+        if self.app == app {
+            return;
+        }
+        self.app = app;
+        let all: Vec<u64> = self.windows.iter().map(|(n, _)| *n).collect();
+        all.into_iter().for_each(|n| self.draw(n));
+    }
+
+    fn answer_wish(&mut self, may: bool) {
+        self.page(|page| page.remove("alert", "update"));
+        let Some(wish) = self.wish.take() else {
+            return;
+        };
+        if !may {
+            return self.store.refuse(&self.app.id, &wish);
+        }
+        match self.store.accept(&self.app, &wish) {
+            Ok(app) => self.replace(app),
+            Err(error) => self.fail("Can’t update the app", &error.to_string()),
+        }
+    }
+
+    /// The number at the icon, which only the pages of the app itself have
+    fn badge(&self, props: &[Prop]) {
+        let badge = match get(props, "count") {
+            Some(count) => val("badge", count),
+            None if has(props, "dot") => flag("badge"),
+            None => Prop::remove("badge"),
+        };
+        self.page(|page| page.patch("app", "main", &[badge]));
     }
 
     // Closing
@@ -440,6 +652,7 @@ impl WebApp {
             }
             "raise" => self.page(|page| page.message("activate", &format!("w-{n}"), &[])),
             "close" => self.drop_window(n),
+            "badge" => self.badge(props),
             "key" => return self.key(n, props, seat),
             _ => return false,
         }
@@ -486,9 +699,11 @@ impl WebApp {
                     return false;
                 };
                 self.tell(MAIN, "load", &[val("url", url)]);
-                self.page(|page| page.message("activate", &format!("w-{MAIN}"), &[]));
+                self.show();
                 true
             }
+            "open" => self.open_items(props),
+            "share" => self.take_share(props),
             "quit" => {
                 self.close(MAIN);
                 true
@@ -509,6 +724,19 @@ impl WebApp {
                     "remove" => self.remove(answer.is_checked),
                     _ => self.end_removal(),
                 }
+                return true;
+            }
+            ("opening", "press") => {
+                let answer = Answer::of(props);
+                self.may_open(answer.button == "open", answer.is_checked);
+                return true;
+            }
+            ("update", "press") => {
+                self.answer_wish(Answer::of(props).button == "update");
+                return true;
+            }
+            ("failure", "press") => {
+                self.page(|page| page.remove("alert", "failure"));
                 return true;
             }
             _ => {}
@@ -558,13 +786,21 @@ impl WebApp {
             Command::Response { seq, props, .. } => {
                 let at = self.asked.iter().position(|(n, _)| *n == seq);
                 let asked = at.map(|at| self.asked.swap_remove(at).1);
-                if asked == Some(Asked::Forgotten) {
-                    match get(&props, "error") {
-                        None => self.finish_removal(),
-                        Some(error) => {
-                            self.complain(format!("The app’s data can’t be deleted: {error}"))
-                        }
+                match (asked, get(&props, "error")) {
+                    (Some(Asked::Forgotten), None) => self.finish_removal(),
+                    (Some(Asked::Forgotten), Some(error)) => {
+                        self.complain(format!("The app’s data can’t be deleted: {error}"));
                     }
+                    (Some(Asked::Launched(_)), Some(error)) => {
+                        tracing::warn!("the page can't get files: {error}");
+                        self.fail(
+                            "Can’t open this in the app",
+                            "There is too much text in it.",
+                        );
+                    }
+                    // The page has it, so the memory can go.
+                    (Some(Asked::Launched(contents)), None) => drop(contents),
+                    _ => {}
                 }
             }
             Command::Upsert { kind, id, .. } if &*kind == "opener" => {

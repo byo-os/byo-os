@@ -249,10 +249,12 @@ impl Share {
     /// The app of ours that writes mail, which gets files and all else as it is
     fn mailer(&self) -> Option<String> {
         let apps = self.tree.objects_of_type("application");
-        let mut mailers = apps.into_iter().filter(|a| {
+        let mailers = apps.into_iter().filter(|a| {
             !text(a, "shares").is_empty() && words(a, "types").iter().any(|t| t == MAILTO)
         });
-        mailers.next().map(|a| a.id.clone())
+        // One that was made from a website only if there is no other
+        let best = mailers.min_by_key(|a| a.props.contains_key("web"));
+        best.map(|a| a.id.clone())
     }
 
     /// What sends something to a person

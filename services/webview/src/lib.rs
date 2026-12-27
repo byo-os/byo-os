@@ -5,6 +5,7 @@
 
 pub mod address;
 pub mod asks;
+pub mod bridge;
 pub mod cards;
 pub mod downloads;
 pub mod exchange;
@@ -13,6 +14,7 @@ pub mod frames;
 mod html;
 pub mod hub;
 pub mod keys;
+pub mod launch;
 mod place;
 pub mod platform;
 pub mod style;
@@ -31,7 +33,7 @@ use std::thread::JoinHandle;
 use byo::Command;
 use byo_kit::component;
 use byo_kit::out::SharedOut;
-use extension::Extension;
+use extension::{Extension, Role};
 use hub::Engine;
 use place::Place;
 use theme::Look;
@@ -43,6 +45,8 @@ enum Input {
     Started(u64, Result<Started, String>),
     /// What an engine says, with the number that it was started with
     Hub(u64, Option<(String, Value)>),
+    /// What pages of installed apps say, with the same number
+    Page(u64, bridge::News),
     /// About downloading the engine
     Component(component::News),
     End,
@@ -69,6 +73,7 @@ fn start(
     run: u64,
     place: &Place,
     look: &Look,
+    role: &Role,
     data: PathBuf,
     ending: Option<JoinHandle<()>>,
 ) -> Result<Started, String> {
@@ -83,22 +88,23 @@ fn start(
             (folder, None)
         }
         None => {
-            let folder = place::temporary(run).map_err(|e| e.to_string())?;
+            let folder = place::temporary(&run.to_string()).map_err(|e| e.to_string())?;
             (folder.clone(), Some(folder))
         }
     };
-    let mut arguments = vec![format!("--profile-path={}", folder.display())];
+    let arguments = [format!("--profile-path={}", folder.display())];
     // Private pages and documents never look like the desktop, so nothing is there that could.
-    let extension = place.keeps().then(|| Extension::try_write(&folder, look));
+    let to_us = move |news| tell(Input::Page(run, news));
+    let extension = place
+        .keeps()
+        .then(|| Extension::try_write(&folder, look, role, to_us));
     let extension = extension.flatten();
-    arguments.extend(extension.as_ref().map(Extension::argument));
     let is_cut_off = !place.has_network() && *CAN_CUT_OFF;
     let info = hub::info(look, &[]);
     let said = move |said| tell(Input::Hub(run, said));
-    let result = hub::Hub::start(&hub, &arguments, &info, is_cut_off, said)
+    let result = hub::Hub::start(&hub, &arguments, &info, is_cut_off, extension, said)
         .map_err(|e| e.to_string())
-        .and_then(|mut hub| {
-            hub.extension = extension;
+        .and_then(|hub| {
             let state = hub
                 .ask("initialize", record! {})
                 .map_err(|e| e.to_string())?;
@@ -125,6 +131,10 @@ fn start(
 }
 
 pub fn main() {
+    // The engine starts us again to talk to pages.
+    if bridge::relay() {
+        return;
+    }
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let out = SharedOut::new(io::stdout());
     let (sender, inputs) = mpsc::channel();
@@ -137,10 +147,14 @@ pub fn main() {
     let data = place::data_folder();
     let start_one = {
         let data = data.clone();
-        move |run: u64, place: &Place, look: &Look, ending: Option<JoinHandle<()>>| {
+        move |run: u64, place: &Place, look: &Look, role: &Role, ending: Option<JoinHandle<()>>| {
             let (place, look, data) = (place.clone(), look.clone(), data.clone());
+            let role = role.clone();
             std::thread::spawn(move || {
-                tell(Input::Started(run, start(run, &place, &look, data, ending)));
+                tell(Input::Started(
+                    run,
+                    start(run, &place, &look, &role, data, ending),
+                ));
             });
         }
     };
@@ -154,6 +168,7 @@ pub fn main() {
             Ok(Input::Started(run, result)) => views.started(run, result),
             Ok(Input::Hub(run, Some((name, value)))) => views.heard(run, &name, &value),
             Ok(Input::Hub(run, None)) => views.lost(run),
+            Ok(Input::Page(run, news)) => views.script_says(run, news),
             Ok(Input::Component(news)) => views.component_says(news),
             Err(RecvTimeoutError::Timeout) => {}
             Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,

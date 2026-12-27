@@ -9,6 +9,8 @@ use byo_webview::address;
 
 use crate::app::{MAIN, WebApp, Window};
 use crate::manifest::Display;
+use crate::open::Launch;
+use crate::store::Wish;
 
 /// How high the bar at the top is
 const BAR: &str = "toolbar-sm";
@@ -139,7 +141,15 @@ fn title(app: &WebApp, n: u64, window: &Window) -> String {
 /// The top, in the color of the app
 fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
     Part::new("view", format!("bar-{n}"), |id, page| {
-        let class = "relative w-full h-safe-top-or-toolbar-sm px-safe-top-or-toolbar shrink-0 flex-row items-center gap-1";
+        let has_buttons = app.app.display == Display::MinimalUi || window.is_elsewhere;
+        // With only the title, it isn't there if the window has a title bar, which says the same.
+        let height = match has_buttons {
+            true => "h-safe-top-or-toolbar-sm",
+            false => "h-safe-top overflow-clip",
+        };
+        let class = format!(
+            "relative w-full {height} px-safe-top-or-toolbar shrink-0 flex-row items-center gap-1"
+        );
         let mut props = vec![val("class", class)];
         let color = app.app.theme;
         props.extend(color.map(|c| val("background-color", hex(c))));
@@ -149,7 +159,7 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
             None => "text-fg",
         };
         page.put_with("view", id, &props, |page| {
-            if app.app.display == Display::MinimalUi || window.is_elsewhere {
+            if has_buttons {
                 let mut button = |name: &str, label: &str, icon: &str, is_on: bool| {
                     let mut props = vec![
                         val("label", label),
@@ -239,10 +249,12 @@ fn view(app: &WebApp, n: u64, window: &Window) -> Part {
             val("window", format!("w-{n}")),
             val("app-name", &*app.app.name),
             val("app-id", app.app.app_id()),
+            val("app-scope", app.app.scope.to_string()),
+            val("display", app.app.display.name()),
             val("own-keys", "Ctrl+W F11"),
             val(
                 "events",
-                "state,link,window,found,fullscreen,close,key,raise",
+                "state,link,window,found,fullscreen,close,key,raise,badge",
             ),
         ];
         match window.page {
@@ -301,6 +313,52 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
         })
     });
     all.collect()
+}
+
+/// Whether the website gets what is in files
+pub fn opening(app: &WebApp, launch: &Launch, page: &mut Page) {
+    let name = &app.app.name;
+    let text = format!(
+        "{} gets a copy of what you open with this app.",
+        app.app.start.host()
+    );
+    Alert::new(&format!("Open {} in “{name}”?", launch.title()))
+        .text(&text)
+        .check("Don’t ask again")
+        .button("open", "Open")
+        .cancel()
+        .parent(&format!("w-{MAIN}"))
+        .put("opening", page);
+}
+
+/// Whether the app is called something else now
+pub fn update(app: &WebApp, wish: &Wish, page: &mut Page) {
+    let (name, host) = (&app.app.name, app.app.start.host());
+    let title = match &wish.name {
+        Some(new) => format!("Rename “{name}” to “{new}”?"),
+        None => format!("Change the icon of “{name}”?"),
+    };
+    let text = match (&wish.name, &wish.icon) {
+        (Some(_), Some(_)) => format!("{host} wants to change the name and icon of this app."),
+        (Some(_), None) => format!("{host} wants to change the name of this app."),
+        _ => format!("{host} has a new icon for this app."),
+    };
+    Alert::new(&title)
+        .text(&text)
+        .button("update", "Change")
+        // Enter shouldn't agree to it by accident.
+        .button("keep", "Don’t Change")
+        .with("default", "keep")
+        .with("cancel", "keep")
+        .parent(&format!("w-{MAIN}"))
+        .put("update", page);
+}
+
+pub fn failure(what: &str, why: &str, page: &mut Page) {
+    Alert::new(what)
+        .text(why)
+        .parent(&format!("w-{MAIN}"))
+        .put("failure", page);
 }
 
 /// The question whether it should be removed, and why that didn’t work before

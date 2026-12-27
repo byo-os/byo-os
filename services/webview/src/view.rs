@@ -12,7 +12,9 @@ use byo_kit::props::{get, has, number};
 
 use crate::asks::Ask;
 use crate::cards;
+use crate::extension::Role;
 use crate::frames::Frames;
+use crate::launch::Launch;
 use crate::place::Place;
 use crate::platform::Pixels;
 use crate::url::Url;
@@ -44,6 +46,10 @@ pub struct Settings {
     pub is_private: bool,
     /// Other pages aren't opened here
     pub scope: Option<Url>,
+    /// It is an installed app, and these pages belong to it.
+    pub app_scope: Option<Url>,
+    /// What such an app looks like, such as `standalone`
+    pub display: String,
     /// One that another view has opened
     pub page: Option<u64>,
     pub is_full: bool,
@@ -82,6 +88,10 @@ impl Settings {
             has_remote: is_on("remote-content"),
             is_private: is_on("private"),
             scope: get(props, "scope").and_then(Url::parse),
+            app_scope: get(props, "app-scope")
+                .and_then(Url::parse)
+                .filter(Url::is_safe),
+            display: text("display"),
             page: get(props, "page").and_then(|p| p.parse().ok()),
             is_full: is_on("fullscreen"),
             is_hidden: is_on("hidden"),
@@ -110,6 +120,17 @@ impl Settings {
             },
             false if self.is_private || !is_known => Place::Private(client),
             false => Place::Own(client),
+        }
+    }
+
+    /// What its pages can do
+    pub fn role(&self) -> Role {
+        match &self.app_scope {
+            Some(scope) if self.html.is_none() => Role::App {
+                scope: scope.clone(),
+                display: self.display.clone(),
+            },
+            _ => Role::Plain,
         }
     }
 }
@@ -168,6 +189,10 @@ pub struct View {
     /// The last page that wasn't opened, as it isn't in the scope
     pub refused: String,
     pub trouble: Option<Trouble>,
+    /// The page of an installed app that is there, for [`bridge`](crate::bridge)
+    pub port: Option<u64>,
+    /// What the next page of it gets
+    pub launch: Option<Launch>,
     press: Option<(Instant, (f64, f64), i32)>,
     parts: Parts,
     /// What the app knows
@@ -233,10 +258,19 @@ impl View {
             seat: None,
             refused: String::new(),
             trouble: None,
+            port: None,
+            launch: None,
             press: None,
             parts: Parts::default(),
             said: Vec::new(),
         }
+    }
+
+    /// Whether what is at an address belongs to the installed app that is shown here
+    pub fn is_of_app(&self, url: &str) -> bool {
+        let is_app = self.place.keeps() && self.settings.role() != Role::Plain;
+        let scope = self.settings.app_scope.as_ref().filter(|_| is_app);
+        scope.is_some_and(|scope| Url::parse(url).is_some_and(|url| url.is_within(scope)))
     }
 
     pub fn pixels(&self) -> String {

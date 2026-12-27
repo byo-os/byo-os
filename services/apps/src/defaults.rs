@@ -66,8 +66,8 @@ impl Defaults {
             all.retain(|a| !is_removed(a));
             let others = apps.iter().filter(|a| a.types.contains(kind));
             let mut others: Vec<&App> = others.filter(|a| !is_removed(a)).collect();
-            // Those made for this desktop, if nobody has said anything else
-            others.sort_by_key(|a| !a.is_native);
+            // Those made for this desktop, if nobody has said anything else, and websites last
+            others.sort_by_key(|a| (a.is_web, !a.is_native));
             all.extend(others);
             for app in all {
                 if !found.iter().any(|a| a.id == app.id) {

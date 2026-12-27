@@ -3571,6 +3571,7 @@ dependencies = [
  "byo-kit",
  "libc",
  "memmap2",
+ "serde_json",
  "tracing",
  "tracing-subscriber",
 ]

@@ -6,6 +6,7 @@ use std::io::{self, Read, Write};
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd, RawFd};
 use std::os::unix::fs::FileExt;
 use std::os::unix::net::UnixStream;
+use std::path::PathBuf;
 use std::process::{Child, Command};
 use std::sync::{Arc, Mutex};
 
@@ -24,6 +25,11 @@ pub const SCHEMA: &str = "";
 pub const HUB: &str = "libexec/ladybird-hub";
 /// Where its own packages are
 pub const INSTALLED: &str = "/opt/ladybird";
+
+/// Where the engine looks for programs that extensions may start
+pub fn hosts() -> PathBuf {
+    byo_kit::folders::config().join("Ladybird/NativeMessagingHosts")
+}
 
 /// Whether the engine expects ⌘ where others have Control
 pub const HAS_MAC_KEYS: bool = false;

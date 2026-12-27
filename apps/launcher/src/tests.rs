@@ -96,6 +96,31 @@ fn how_far_apps_are() {
 }
 
 #[test]
+fn numbers_at_icons() {
+    let mut t = start();
+    let out = t.send("@application apps:b running badge=3");
+    let b = t.launcher.number("b");
+    has(&out, &format!("+view app-{b}-badge "));
+    has(&out, "content=3");
+    has(&t.send("@application apps:b badge=250"), "99+");
+    // It doesn't say how many.
+    let out = t.send("@application apps:b badge");
+    has(&out, &format!("+view app-{b}-badge "));
+    assert!(!out.contains(&format!("+text app-{b}-badge-text")), "{out}");
+    for gone in ["@application apps:b badge=0", "@application apps:b ~badge"] {
+        assert!(
+            !t.send(gone).contains(&format!("+view app-{b}-badge")),
+            "{gone}"
+        );
+    }
+    t.send("+window-info w:1 window=x:1 app-id=beta order=1 title=One");
+    t.send("!change 0 dock-style value=taskbar");
+    let out = t.send("@application apps:b badge=7");
+    has(&out, "-badge ");
+    has(&out, "content=7");
+}
+
+#[test]
 fn apps_without_windows() {
     let mut t = start();
     // It runs, which can be seen, and can be ended.

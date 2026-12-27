@@ -6,6 +6,7 @@ use std::fs::File;
 use std::io;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::os::unix::fs::FileExt;
+use std::path::PathBuf;
 use std::process::{Child, Command};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
@@ -34,6 +35,15 @@ pub const SCHEMA: &str = "using Gfx::SharedImage = File;";
 pub const HUB: &str = "Ladybird.app/Contents/MacOS/ladybird-hub";
 /// Where people put it themselves
 pub const INSTALLED: &str = "/Applications";
+
+/// Where the engine looks for programs that extensions may start
+pub fn hosts() -> PathBuf {
+    // It asks for this variable on a Mac, too, but has another folder without it.
+    let set = std::env::var_os("XDG_DATA_HOME").filter(|d| !d.is_empty());
+    let usual = || byo_kit::folders::home().join("Library/Application Support");
+    let folder = set.map_or_else(usual, PathBuf::from);
+    folder.join("Ladybird/NativeMessagingHosts")
+}
 
 /// Whether the engine expects ⌘ where others have Control
 pub const HAS_MAC_KEYS: bool = true;
