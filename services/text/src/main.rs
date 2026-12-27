@@ -16,7 +16,7 @@ mod verb;
 mod vim;
 mod writing;
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::{self, Read, Write};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -95,6 +95,8 @@ const MAX_KILLED: usize = 60;
 
 /// If a pointer has moved this far, it was dragged.
 const DRAGGED: f64 = 4.0;
+/// How far from the left edge of a phone something starts that can go back, as in the controls daemon
+const EDGE: f64 = 24.0;
 
 /// Two clicks within this time after selecting a word are for more.
 const CLICK: Duration = Duration::from_millis(500);
@@ -149,6 +151,8 @@ struct Daemon {
     fields: HashMap<String, Field>,
     /// What the `appearance` objects say about search fields. There is one, usually.
     looks: BTreeMap<String, Option<SearchSign>>,
+    /// The `appearance` objects that say that this is a phone
+    phones: HashSet<String>,
     /// Fields by the start of the IDs of their expansion.
     prefixes: HashMap<String, String>,
     /// Fields from before a crash that nobody has asked for yet.
@@ -259,6 +263,7 @@ impl Daemon {
             client,
             fields: HashMap::new(),
             looks: BTreeMap::new(),
+            phones: HashSet::new(),
             prefixes: HashMap::new(),
             saved: HashMap::new(),
             hits: HashMap::new(),
@@ -293,10 +298,15 @@ impl Daemon {
             Command::Upsert { kind, id, props } if kind == "appearance" => {
                 let sign = prop(&props, "search-sign").and_then(SearchSign::parse);
                 self.looks.insert(id.to_string(), sign);
+                match prop(&props, "device") == Some("phone") {
+                    true => self.phones.insert(id.to_string()),
+                    false => self.phones.remove(&*id),
+                };
                 self.use_look()
             }
             Command::Destroy { kind, id } if kind == "appearance" => {
                 self.looks.remove(&*id);
+                self.phones.remove(&*id);
                 self.use_look()
             }
             Command::Upsert { kind, props, .. } if kind == "key-bindings" => {
@@ -739,7 +749,10 @@ impl Daemon {
             }
             EventKind::PointerDown => {
                 field.pressed.remove(seat);
-                let waits = field.waits_for_click() && !field.has(seat);
+                // A finger from the left edge of a phone may go back to the last page.
+                let x = prop(props, "client-x").and_then(|x| x.parse::<f64>().ok());
+                let is_at_edge = !self.phones.is_empty() && x.is_some_and(|x| x < EDGE);
+                let waits = is_at_edge || field.waits_for_click() && !field.has(seat);
                 match prop(props, "button") {
                     Some("0") if waits => {
                         // It may be for the window. If it isn't, there is a click.

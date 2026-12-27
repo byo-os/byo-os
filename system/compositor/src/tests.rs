@@ -3977,6 +3977,28 @@ fn the_mouse_is_a_finger_on_a_phone() {
     assert_eq!(scrolled(&app, "list"), 30.0);
 }
 
+#[test]
+fn going_back_gives_no_focus() {
+    use ButtonState::{Pressed, Released};
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+appearance a device=phone
+         +view a:text width=200 height=100 focusable events=\"focus,pointerdown\"",
+    );
+    let mut go = |from: f32, to: f32| {
+        mouse(&mut app, from, 50.0, Some((MouseButton::Left, Pressed)));
+        mouse(&mut app, to, 50.0, None);
+        mouse(&mut app, to, 50.0, Some((MouseButton::Left, Released)));
+        output.take_now()
+    };
+    let sent = go(6.0, 150.0);
+    assert!(sent.contains("!pointerdown"), "{sent}");
+    assert!(!sent.contains("!focus"), "{sent}");
+    let sent = go(6.0, 6.0);
+    assert!(sent.contains("!focus"), "{sent}");
+}
+
 fn wheel(app: &mut App, lines: f32) {
     let world = app.world_mut();
     let window = world

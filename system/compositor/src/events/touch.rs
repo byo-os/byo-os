@@ -76,10 +76,23 @@ struct Stroke {
     wish: Option<Wish>,
     /// How far it has scrolled in this frame
     moved: Vec2,
+    /// It may go back from there. What it is on only gets the focus if it doesn't move.
+    is_at_edge: bool,
+}
+
+impl Stroke {
+    /// What it was put on hears of it.
+    fn press(&mut self) -> impl Iterator<Item = Tell> + use<> {
+        self.used = Use::Press;
+        let focus = (!self.is_at_edge).then_some(Tell::Focus(self.entity));
+        let down = Tell::Down(self.on(self.start.position));
+        focus.into_iter().chain([down])
+    }
 }
 
 /// What objects have to be told
 enum Tell {
+    Focus(Entity),
     Down(Stroked),
     Cancel(Stroked),
     /// As if the right button was pressed
@@ -269,15 +282,14 @@ fn follow_fingers(
                     scrolls,
                     wish,
                     moved: Vec2::ZERO,
+                    is_at_edge: on_phone() && input.location.position.x < EDGE,
                 };
                 if let Some(view) = moving {
                     stroke.used = Use::Scroll(view);
                     let still = Tell::Scroll(view, pointer, stroke.at.clone(), Vec2::ZERO);
                     strokes.tell.push(still);
                 } else if scrolls == [None; 2] {
-                    stroke.used = Use::Press;
-                    let start = stroke.on(stroke.start.position);
-                    strokes.tell.push(Tell::Down(start));
+                    strokes.tell.extend(stroke.press());
                 }
                 strokes.all.push(stroke);
             }
@@ -309,10 +321,7 @@ fn follow_fingers(
                         .push(Tell::Leave(stroke.on(stroke.at.position)));
                     stroke.used = Use::Scroll(view);
                 } else if stroke.used == Use::Unsure {
-                    stroke.used = Use::Press;
-                    strokes
-                        .tell
-                        .push(Tell::Down(stroke.on(stroke.start.position)));
+                    strokes.tell.extend(stroke.press());
                 }
             }
             PointerAction::Release(PointerButton::Primary) | PointerAction::Cancel => {
@@ -323,6 +332,14 @@ fn follow_fingers(
                 let is_lost = matches!(input.action, PointerAction::Cancel);
                 if is_finger {
                     strokes.gone.push(stroke.on(stroke.at.position));
+                }
+                let is_still = (stroke.at.position - stroke.start.position).length() <= STILL;
+                if stroke.is_at_edge
+                    && is_still
+                    && !is_lost
+                    && !matches!(stroke.used, Use::Scroll(_))
+                {
+                    strokes.tell.push(Tell::Focus(stroke.entity));
                 }
                 match stroke.used {
                     Use::Scroll(view) => {
@@ -341,9 +358,7 @@ fn follow_fingers(
                         }
                         continue;
                     }
-                    Use::Unsure if !is_lost => strokes
-                        .tell
-                        .push(Tell::Down(stroke.on(stroke.start.position))),
+                    Use::Unsure if !is_lost => strokes.tell.extend(stroke.press()),
                     Use::Press if is_lost => strokes
                         .tell
                         .push(Tell::Cancel(stroke.on(stroke.at.position))),
@@ -373,8 +388,7 @@ fn follow_fingers(
             continue;
         }
         if stroke.used == Use::Unsure && length >= UNSURE {
-            stroke.used = Use::Press;
-            others.push(Tell::Down(stroke.on(stroke.start.position)));
+            others.extend(stroke.press());
         }
         if stroke.is_open && length >= HELD {
             stroke.is_open = false;
@@ -407,13 +421,15 @@ fn tell_objects(
     }
     for tell in std::mem::take(&mut strokes.tell) {
         match tell {
+            Tell::Focus(entity) => {
+                seats.write(SeatInput::Touch(entity));
+            }
             Tell::Down(Stroked {
                 entity,
                 pointer,
                 at,
             }) => {
                 dispatcher.go_to(&mut enter_state, Some(entity), &pointer, at);
-                seats.write(SeatInput::Touch(entity));
                 let button = Some(Button::Primary);
                 dispatcher.tell(entity, EventKind::PointerDown, &pointer, at, button);
             }

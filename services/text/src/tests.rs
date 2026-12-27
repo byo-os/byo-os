@@ -184,6 +184,27 @@ fn clicks_and_drags_select() {
 }
 
 #[test]
+fn fingers_from_the_edge_of_a_phone_go_back() {
+    let mut t = Test::new("default-value=\"one two\"");
+    let from_edge = "button=0 client-x=6 client-y=5";
+    has(&t.event("pointerdown", from_edge), "capture=true");
+    t.event("pointerup", "button=0");
+    t.send("+appearance settings:look device=phone");
+    let out = t.event("pointerdown", from_edge);
+    has_not(&out, "capture");
+    has_not(&out, "?text-hit");
+    has_not(&t.event("pointermove", "client-x=80"), "?text-hit");
+    t.event("pointerup", "button=0");
+    // A tap there is still one.
+    t.event("pointerdown", from_edge);
+    has(&t.event("click", from_edge), "?text-hit");
+    has(
+        &t.event("pointerdown", "button=0 client-x=30"),
+        "capture=true",
+    );
+}
+
+#[test]
 fn fields_in_toolbars_wait_for_a_click() {
     let mut t = Test::new("default-value=\"one two\" variant=bubble");
     let out = t.send("?expand 1 app:f kind=text-field default-value=\"one two\" variant=bubble");
