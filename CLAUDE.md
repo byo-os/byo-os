@@ -674,6 +674,11 @@ Questions, confirmations and errors are an `alert`, which makes its own window, 
 everywhere: `+alert ask parent=w title=… text=… buttons="delete=Delete\ncancel=Cancel" danger=delete`, answered with
 `!press`. See [`services/controls/ALERTS.md`](services/controls/ALERTS.md). In Rust, there is `byo_kit::alert`.
 
+### Words in the interface
+
+All text for people follows [`services/WORDING.md`](services/WORDING.md): standard terms as on macOS (“Restore Defaults”, not “As usual”), Title Case for
+menus, buttons and sidebars, sentence case for the rest, hints only if they help, errors that say what failed and why.
+
 ### Lists
 
 `list-view` and `grid-view` of the controls daemon place items and handle selecting them. The
