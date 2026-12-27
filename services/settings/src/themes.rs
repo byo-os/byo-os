@@ -1275,6 +1275,10 @@ fn is_shade(value: &str) -> bool {
 /// Whether a skin can have a class. Themes are only about how something looks: they can't hide it, put it somewhere
 /// else, or make it so small that nobody sees it. What permission prompts ask has to stay what they ask.
 fn is_fine(skin: &str, class: &str) -> bool {
+    // Nothing of an app may be hidden, but this is in the title bar, too.
+    if skin == "sheet-title" && class == "hidden" {
+        return true;
+    }
     let mut class = class;
     // Values in brackets have no colon.
     while let Some((variant, rest)) = class.split_once(':') {

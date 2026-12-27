@@ -141,7 +141,7 @@ fn preview(i: usize, name: &str, theme: &[Prop], is_chosen: bool, page: &mut Pag
     let bar_end = get(theme, "titlebar-end").map_or(bar.clone(), str::to_owned);
     let button = color("control", "#e4e4e7");
     let line = color("line-strong", "#71717a");
-    let class = "flex flex-col items-center gap-1 max-w-[110px]";
+    let class = "flex flex-col items-center gap-1 w-[110px]";
     page.press(&format!("style-{i}"), class, |page| {
         let class = format!(
             "w-[96px] h-[60px] shrink-0 rounded-lg rounded-always border-2 {ring} p-2 overflow-clip"

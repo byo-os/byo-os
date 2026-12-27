@@ -375,7 +375,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | The list of pages at the side of a window | `source-list` `side-item` `side-item-selected` |
 | With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
-| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `popover` |
+| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which can be `hidden` if there is a title bar) `popover` |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `panel-corner` (on top of `menu-bar`) |
 | Dock and launcher | `dock` `dock-item` `launcher` `launcher-item` `launcher-item-selected` (kinds of apps in it) |

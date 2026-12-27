@@ -811,7 +811,7 @@ fn sheet(app: &mut App, page: &mut Page) {
     let mut parts = vec![text(
         "sheet-title",
         title,
-        "text-base font-semibold text-fg w-full shrink-0",
+        "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title",
     )];
     parts.extend(match sheet {
         Sheet::New {

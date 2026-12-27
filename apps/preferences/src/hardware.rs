@@ -238,15 +238,14 @@ impl Hardware {
             return;
         };
         let is_on = is(radio, "on");
-        card("blue", "Bluetooth", page, |page| {
+        card("blue", "", page, |page| {
             let names = "fd:bluetooth sf:wave.3.right";
             row_with_icon("blue-main", names, "Bluetooth", "", page, |page| {
                 if is_on && !is(radio, "fixed") {
-                    let label = match is(radio, "scanning") {
-                        true => "Searching…",
-                        false => "Search for Devices",
-                    };
-                    button("scan-bluetooth", label, "ghost", page);
+                    match is(radio, "scanning") {
+                        true => page.text("blue-scans", "Searching…", "text-xs text-fg-muted"),
+                        false => button("scan-bluetooth", "Search for Devices", "default", page),
+                    }
                 }
                 if !is(radio, "fixed") {
                     switch("radio-bluetooth", is_on, page);
@@ -254,7 +253,8 @@ impl Hardware {
             });
         });
         let all = self.all("bluetooth-device");
-        let (own, near): (Vec<_>, Vec<_>) = all.into_iter().partition(|d| is(d, "paired"));
+        let (mut own, near): (Vec<_>, Vec<_>) = all.into_iter().partition(|d| is(d, "paired"));
+        own.sort_by_key(|d| text(d, "state") != "connected");
         for (id, title, devices) in [("own", "My devices", own), ("near", "Nearby devices", near)] {
             if devices.is_empty() {
                 continue;
@@ -297,7 +297,7 @@ impl Hardware {
                     return;
                 }
                 if is(device, "paired") {
-                    button(&format!("details-{id}"), "Details…", "ghost", page);
+                    button(&format!("details-{id}"), "Details…", "default", page);
                 }
                 let (what, label) = match is_connected {
                     true => ("disconnect", "Disconnect"),
@@ -328,7 +328,7 @@ impl Hardware {
         let label = if is_stream { stream } else { "Volume" };
         row(&format!("{id}-volume"), label, &note, page, |page| {
             let label = if is_muted { "Unmute" } else { "Mute" };
-            button(&format!("mute-{id}"), label, "ghost", page);
+            button(&format!("mute-{id}"), label, "default", page);
             slider(&format!("level-{id}"), level, page);
         });
     }

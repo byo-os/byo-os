@@ -1264,7 +1264,7 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
 
 // -- Questions ------------------------------------------------------------------
 
-pub const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0";
+pub const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title";
 
 /// How wide the one about a link is
 pub const SHEET: u32 = 460;

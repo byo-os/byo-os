@@ -365,6 +365,7 @@ taskbar-button-attention = "from-[#ffe9b8] to-[#f7a01c]"
 # Round at the right
 start-button = "rounded-r-[10px] bg-[linear-gradient(to_bottom,#b4dd9f,#86c86e_20%,#7cc163_80%,#5fa64a)] edge-[#ffffff80_#3f7a2e] inside-fg-normal"
 start-button-pressed = "bg-[linear-gradient(to_bottom,#5fa64a,#74b75c_20%,#7cc163)]"
+sheet-title = "hidden"
 launcher = "rounded-t-[8px] bg-raised border border-accent-pressed shadow-xl"
 launcher-item = "rounded-none"
 launcher-item-selected = "bg-accent inside-fg-on-accent"

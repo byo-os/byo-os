@@ -17,7 +17,7 @@ use crate::{APP, App, Page as Which, Sheet};
 /// More names than that don't help anyone.
 const MOST: usize = 100;
 
-const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0";
+const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title";
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
 #[derive(Default)]

@@ -535,7 +535,7 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
         ("Working folder", details.folder.clone()),
     ];
     sheet(&details.name, (520, 440), page, |page| {
-        let class = "text-base font-semibold text-fg truncate w-full shrink-0";
+        let class = "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
         page.text("sheet-title", &details.name, class);
         // It goes over the padding of the sheet, so that its bar is at the edge.
         let class = "flex-1 min-h-0 -mx-dialog";

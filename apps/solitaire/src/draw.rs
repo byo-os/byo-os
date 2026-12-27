@@ -439,7 +439,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
             flag("focusable"),
         ];
         page.put_with("view", "sheet-body", &body, |page| {
-            let look = "text-base font-semibold text-fg truncate w-full shrink-0";
+            let look = "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
             page.text("sheet-title", title, look);
             inside(page);
         });

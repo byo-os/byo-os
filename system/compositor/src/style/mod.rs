@@ -1044,9 +1044,13 @@ fn place_text(
         align_self: r.align_self.as_ref().map_or(d.align_self, |a| a.to_bevy()),
         margin: r.margin.as_ref().map_or(d.margin, |m| m.0),
         padding: r.padding.as_ref().map_or(d.padding, |p| p.0),
-        // Others look after these.
+        // Only `hidden` makes sense for text.
+        display: match r.display {
+            Some(ByoDisplay::None) => Display::None,
+            _ => d.display,
+        },
+        // Others look after this.
         position_type: node.position_type,
-        display: node.display,
         ..(**node).clone()
     };
     if new != **node {

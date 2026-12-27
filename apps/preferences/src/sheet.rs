@@ -60,7 +60,9 @@ fn fact(id: &str, label: &str, value: &str, page: &mut Page) {
     if value.is_empty() {
         return;
     }
-    wide_row(&format!("fact-{id}"), label, "", page, |page| {
+    // Long ones go below the label.
+    let is_long = value.chars().count() > 30;
+    let draw = |page: &mut Page| {
         // Addresses are often needed elsewhere.
         let props = [
             val("content", value.replace('\n', ", ")),
@@ -68,7 +70,11 @@ fn fact(id: &str, label: &str, value: &str, page: &mut Page) {
             flag("selectable"),
         ];
         page.put("text", &format!("fact-{id}-value"), &props);
-    });
+    };
+    match is_long {
+        true => wide_row(&format!("fact-{id}"), label, "", page, draw),
+        false => row(&format!("fact-{id}"), label, "", page, draw),
+    }
 }
 
 fn describe_security(network: &Object) -> &str {
@@ -307,7 +313,7 @@ impl Hardware {
                 }
             });
         }
-        card("sheet-facts", "Status", page, |page| {
+        card("sheet-facts", "Connection", page, |page| {
             let state = match of("state") {
                 "connected" => "Connected",
                 "connecting" => "Connecting…",
@@ -367,7 +373,7 @@ impl Hardware {
             _ => "",
         };
         if apply.is_empty() {
-            return button("sheet-cancel", "Close", "default", page);
+            return button("sheet-cancel", "Done", "primary", page);
         }
         button("sheet-cancel", "Cancel", "default", page);
         let mut props = vec![
@@ -437,6 +443,9 @@ impl Hardware {
                 flag("autofocus"),
             ];
             page.put_with("view", "sheet-body", &body, |page| {
+                let class =
+                    "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
+                page.text("sheet-title", title, class);
                 page.scroll(
                     "sheet-rows",
                     "w-full flex-1 min-h-0",

@@ -718,7 +718,7 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
     let mut all = vec![text(
         "sheet-title",
         &title,
-        "text-base font-semibold text-fg w-full shrink-0",
+        "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title",
     )];
     let formats = formats(app, &sheet.kind, sheet.scheme);
     all.push(Part::new("form-group", "sheet-form", |id, page| {

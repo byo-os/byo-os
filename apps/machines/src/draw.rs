@@ -721,7 +721,7 @@ fn sharing(app: &App, machine: &Machine, page: &mut Page) {
 
 // -- Sheets -------------------------------------------------------------------
 
-const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0";
+const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title";
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
 /// The one for a new machine

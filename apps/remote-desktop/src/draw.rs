@@ -356,7 +356,7 @@ pub fn sheet(draft: &Draft, page: &mut Page) {
             page.text(
                 "sheet-title",
                 title,
-                "text-base font-semibold text-fg w-full shrink-0",
+                "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title",
             );
         });
     });

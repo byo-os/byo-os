@@ -169,8 +169,16 @@ impl Hardware {
                         icon(&format!("{id}-icon"), names, page);
                     });
                     label(id, text(network, "name"), &note, page);
+                    if is_wifi && is(network, "secure") {
+                        let props = [
+                            val("name", "sf:lock.fill fd:network-wireless-encrypted"),
+                            val("size", "16"),
+                            val("class", "flex-none opacity-70"),
+                        ];
+                        page.put("icon", &format!("{id}-lock"), &props);
+                    }
                     if has_details {
-                        button(&format!("details-{id}"), "Details…", "ghost", page);
+                        button(&format!("details-{id}"), "Details…", "default", page);
                     }
                     match state {
                         _ if !can_connect => {}

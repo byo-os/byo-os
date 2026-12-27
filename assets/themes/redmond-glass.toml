@@ -375,6 +375,7 @@ taskbar-button-attention = "bg-[linear-gradient(to_bottom,#ffe9b8,#ffc65c_48%,#f
 # A ball of glass with our sign on it. It lights up below the pointer.
 start-button = "rounded-full border border-black/50 bg-[linear-gradient(to_bottom,#e4f3fc,#8fc4ea_48%,#4a92cc_50%,#a4e2f7)] edge-[#ffffff99] shadow-md inside-fg-normal"
 start-button-pressed = "bg-[linear-gradient(to_bottom,#a9cfe8,#5f9fce_48%,#2f76b3_50%,#6fbfe6)]"
+sheet-title = "hidden"
 launcher = "rounded-[7px] backdrop-blur-[14px] bg-raised/92 border border-black/50 edge-[#ffffff99] shadow-xl contrast-more:bg-raised"
 launcher-item = "rounded-[3px] border border-transparent"
 launcher-item-selected = "bg-linear-to-b from-[#ebf4fe] to-[#cfe4fe] border-[#84acdd] edge-[#ffffff80] inside-fg-normal"

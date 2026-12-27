@@ -501,6 +501,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("list-detail-label", "text-fg-muted"),
     ("list-detail-label-selected", ""),
     ("group-box", ""),
+    // What a sheet is about, at its top. It isn't needed below a title bar, with `sheet-look=window`.
+    ("sheet-title", ""),
     ("source-list", ""),
     ("side-item", "rounded-lg"),
     ("side-item-selected", "bg-control"),

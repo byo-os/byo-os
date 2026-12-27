@@ -963,6 +963,16 @@ fn only_what_changes_the_layout_counts_as_that() {
 }
 
 #[test]
+fn text_can_be_hidden() {
+    let mut app = app();
+    send(&mut app, "+view v { +text t content=hi class=hidden }");
+    assert_eq!(get::<Node>(&app, "t").display, Display::None);
+    send(&mut app, "@text t class=\"hidden md:block\"");
+    send(&mut app, "@text t class=text-sm");
+    assert_eq!(get::<Node>(&app, "t").display, Display::Flex);
+}
+
+#[test]
 fn removed_props_are_reset() {
     let mut app = app();
     send(
