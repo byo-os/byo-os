@@ -1,0 +1,12 @@
+[package]
+name = "byo-rules"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-kit.workspace = true
+byo-orchestrator = { path = "../../system/orchestrator" }
+jiff = "0.2"
+tracing-subscriber.workspace = true

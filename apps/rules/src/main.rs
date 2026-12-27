@@ -1,0 +1,1066 @@
+//! Shows who may do what, and changes the rules that people have added, see `RULES.md`.
+//!
+//! The orchestrator has the rules. This can only ask it to have others, and someone has to agree to that in
+//! a question of `byo-permissions`, which this can neither see nor answer.
+
+mod draft;
+mod draw;
+mod fields;
+mod model;
+mod words;
+
+use std::collections::HashMap;
+use std::io;
+
+use byo::tree::ObjectTree;
+use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
+use byo_kit::objects::Object;
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::Page;
+use byo_kit::props::{get, has, number};
+use byo_orchestrator::firewall::Firewall;
+use byo_orchestrator::journal::{Entries, Entry};
+use byo_orchestrator::people::{self, Own};
+use byo_orchestrator::report::Report;
+
+use draft::Draft;
+use fields::{Fields, Form};
+use model::{Group, Names, Program};
+
+const NAME: &str = "Protocol Firewall";
+const APP: &str = "org.byo.Rules";
+
+/// Who has the rules
+const SESSION: &str = "orchestrator:session";
+
+/// How many entries of the activity are kept
+const MOST: usize = 1000;
+
+/// What can be shown at the right
+#[derive(Debug, Clone, PartialEq)]
+enum Place {
+    Activity,
+    Test,
+    Program(String),
+    Profile(String),
+}
+
+/// A row of the sidebar
+#[derive(Debug, Clone, PartialEq)]
+enum Row {
+    Heading(&'static str),
+    Place(Place),
+}
+
+/// What was asked for
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Asked {
+    Rules,
+    Change,
+    Refused,
+    Try,
+}
+
+/// The answer to a test
+struct Outcome {
+    title: &'static str,
+    text: String,
+}
+
+#[derive(Default)]
+struct Trial {
+    /// The key of a program
+    program: String,
+    fields: Fields,
+    outcome: Option<Outcome>,
+}
+
+struct App {
+    out: SharedOut,
+    is_open: bool,
+    width: f64,
+    /// Those of type `process` and `application`
+    objects: ObjectTree,
+    report: Option<Report>,
+    /// What checks rules while someone writes them
+    firewall: Firewall,
+    programs: Vec<Program>,
+    names: Names,
+    draft: Draft,
+    /// What was changed but not applied before a crash
+    restored: Option<Vec<Own>>,
+    has_state: bool,
+    /// Something that couldn't be done, and why
+    trouble: Option<(String, String)>,
+    place: Place,
+    rows: Vec<Row>,
+    /// What is searched for in the sidebar, and at the right
+    filter: String,
+    query: String,
+    is_in_content: bool,
+    /// For the IDs of what is at the right, so that another page begins at its top
+    page: u64,
+    /// The oldest first
+    entries: Vec<Entry>,
+    /// Which of them are in the list
+    shown: Vec<usize>,
+    selected: Option<Entry>,
+    has_allowed: bool,
+    last: u64,
+    /// The request that waits for more activity, and whether it is for what was allowed, too
+    watching: Option<(u64, bool)>,
+    range: (usize, usize),
+    form: Option<Form>,
+    trial: Trial,
+    /// The rule whose menu is open
+    menu_for: Option<usize>,
+    asked: HashMap<u64, Asked>,
+    /// Something has changed since the rules were asked for.
+    is_old: bool,
+    next: u64,
+    /// Close the window as soon as the changes are applied.
+    closes: bool,
+    parts: draw::Places,
+}
+
+/// Whether two entries are about the same
+fn is_same(a: &Entry, b: &Entry) -> bool {
+    let key = |e: &Entry| (e.allowed, e.log_only);
+    key(a) == key(b)
+        && a.process == b.process
+        && a.action == b.action
+        && a.what == b.what
+        && a.part == b.part
+        && a.of == b.of
+}
+
+impl App {
+    fn new(out: SharedOut) -> Self {
+        out.batch(|em| {
+            em.observe_many(&["process", "application"])?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
+        let mut trial = Trial::default();
+        trial.fields.action = "observe".to_owned();
+        Self {
+            out,
+            is_open: false,
+            width: 0.0,
+            objects: ObjectTree::new(),
+            report: None,
+            firewall: Firewall::built_in(),
+            programs: Vec::new(),
+            names: Names::default(),
+            draft: Draft::default(),
+            restored: None,
+            has_state: false,
+            trouble: None,
+            place: Place::Activity,
+            rows: Vec::new(),
+            filter: String::new(),
+            query: String::new(),
+            is_in_content: false,
+            page: 0,
+            entries: Vec::new(),
+            shown: Vec::new(),
+            selected: None,
+            has_allowed: false,
+            last: 0,
+            watching: None,
+            range: (0, 0),
+            form: None,
+            trial,
+            menu_for: None,
+            asked: HashMap::new(),
+            is_old: false,
+            next: 0,
+            closes: false,
+            parts: draw::Places::default(),
+        }
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn open(&mut self) {
+        if self.is_open {
+            return self.page(|page| page.message("activate", "w", &[]));
+        }
+        self.is_open = true;
+        self.page(draw::window);
+        self.ask_rules();
+        self.refresh();
+    }
+
+    fn close(&mut self) {
+        self.close_sheet();
+        self.is_open = false;
+        self.page(|page| {
+            if self.has_state {
+                page.remove("state", "draft");
+            }
+            page.remove("menu", "bar");
+            page.remove("app-window", "w");
+        });
+    }
+
+    fn draw(&mut self) {
+        if self.is_open {
+            let mut page = Page::new(());
+            draw::all(self, &mut page);
+            page.send(&self.out);
+        }
+    }
+
+    /// Work out what is shown, after something has changed, and show it.
+    fn refresh(&mut self) {
+        self.rows = self.find_rows();
+        let query = self.query.to_lowercase();
+        let finds = |entry: &Entry| {
+            let all = format!(
+                "{} {} {}",
+                entry.process,
+                self.title_of(&entry.process),
+                draw::sentence(entry)
+            );
+            let all = all.to_lowercase();
+            (self.has_allowed || !entry.allowed)
+                && query.split_whitespace().all(|w| all.contains(w))
+        };
+        let entries = self.entries.iter().enumerate().rev();
+        let shown = entries.filter(|(_, e)| finds(e)).map(|(i, _)| i).collect();
+        self.shown = shown;
+        self.draw();
+    }
+
+    fn is_narrow(&self) -> bool {
+        self.width > 0.0 && self.width < draw::NARROW
+    }
+
+    /// What `byo-apps` knows about an app
+    fn application(&self, key: &str) -> Option<&Object> {
+        let id = format!("apps:{}", key.strip_prefix("app-")?);
+        self.objects.get(&id)
+    }
+
+    fn program_of(&self, process: &str) -> Option<&Program> {
+        self.programs.iter().find(|p| p.has(process))
+    }
+
+    /// What the program of a process is called
+    fn title_of(&self, process: &str) -> String {
+        let key = self.program_of(process).map_or(process, |p| &p.key);
+        draw::title(self, &Place::Program(key.to_owned()))
+    }
+
+    fn is_stuck(&self, place: &Place) -> bool {
+        let Place::Program(key) = place else {
+            return false;
+        };
+        let program = self.programs.iter().find(|p| p.key == *key);
+        program.is_some_and(|p| p.processes.iter().any(|n| draw::is_stuck(self, n)))
+    }
+
+    fn find_rows(&self) -> Vec<Row> {
+        let words = self.filter.to_lowercase();
+        let finds = |place: &Place| {
+            let (Place::Program(name) | Place::Profile(name)) = place else {
+                return words.trim().is_empty();
+            };
+            let all = format!("{name} {}", draw::title(self, place)).to_lowercase();
+            words.split_whitespace().all(|w| all.contains(w))
+        };
+        let programs = |is_running: bool| {
+            let all = self.programs.iter();
+            let all = all.filter(|p| p.runs.is_running == is_running);
+            let mut all: Vec<Place> = all.map(|p| Place::Program(p.key.clone())).collect();
+            all.sort_by_key(|p| draw::title(self, p).to_lowercase());
+            all
+        };
+        let profiles = self.report.iter().flat_map(|r| &r.profile);
+        let profiles = profiles.map(|p| Place::Profile(p.name.clone())).collect();
+        let mut rows = Vec::new();
+        for (heading, places) in [
+            ("", vec![Place::Activity, Place::Test]),
+            ("Running", programs(true)),
+            ("Not Running", programs(false)),
+            ("Profiles", profiles),
+        ] {
+            let mut places = places.into_iter().filter(|p| finds(p)).peekable();
+            if places.peek().is_some() && !heading.is_empty() {
+                rows.push(Row::Heading(heading));
+            }
+            rows.extend(places.map(Row::Place));
+        }
+        rows
+    }
+
+    /// The rules that are shown
+    fn groups(&self) -> Vec<Group> {
+        let Some(report) = &self.report else {
+            return Vec::new();
+        };
+        let owns = self.draft.rules();
+        match &self.place {
+            Place::Profile(name) => model::rules_in(report, owns, name),
+            Place::Program(key) => {
+                let program = self.programs.iter().find(|p| p.key == *key);
+                program.map_or(Vec::new(), |p| model::rules_of(report, owns, p))
+            }
+            _ => Vec::new(),
+        }
+    }
+
+    // What the orchestrator does
+
+    fn ask(&mut self, kind: &str, props: &[Prop], asked: Asked) -> u64 {
+        self.next += 1;
+        let seq = self.next;
+        self.asked.insert(seq, asked);
+        self.out.batch(|em| em.request(kind, seq, SESSION, props));
+        seq
+    }
+
+    fn is_asking(&self, what: Asked) -> bool {
+        self.asked.values().any(|a| *a == what)
+    }
+
+    fn ask_rules(&mut self) {
+        self.is_old = self.is_asking(Asked::Rules);
+        if !self.is_old {
+            self.ask("rules", &[], Asked::Rules);
+        }
+    }
+
+    /// Hear of what happens next.
+    fn watch(&mut self) {
+        // One that hears more than it has to is good enough.
+        if self
+            .watching
+            .is_some_and(|(_, all)| all || !self.has_allowed)
+        {
+            return;
+        }
+        let mut props = vec![val("after", self.last.to_string())];
+        props.extend(self.has_allowed.then(|| flag("allowed")));
+        let seq = self.ask("refused", &props, Asked::Refused);
+        self.watching = Some((seq, self.has_allowed));
+    }
+
+    /// Whether someone is asked about the changes now
+    fn is_waiting(&self) -> bool {
+        self.is_asking(Asked::Change)
+    }
+
+    fn apply(&mut self) {
+        let Some(report) = self.report.as_ref().filter(|_| !self.is_waiting()) else {
+            return;
+        };
+        let props = [
+            val("revision", report.revision.to_string()),
+            val("rules", people::write(self.draft.rules())),
+        ];
+        self.trouble = None;
+        self.ask("change-rules", &props, Asked::Change);
+        self.draw();
+    }
+
+    fn test(&mut self) {
+        let program = self.programs.iter().find(|p| p.key == self.trial.program);
+        let Some(program) = program else {
+            return;
+        };
+        let pieces = self.trial.fields.pieces(true);
+        let mut props = vec![
+            val("process", &*program.runs.name),
+            val("action", pieces.action),
+            val("what", pieces.what),
+            val("part", pieces.part),
+            val("to", pieces.of),
+        ];
+        if self.draft.is_changed() {
+            props.push(val("rules", people::write(self.draft.rules())));
+        }
+        self.ask("try-rule", &props, Asked::Try);
+    }
+
+    fn answer(&mut self, seq: u64, asked: Asked, props: &[Prop]) {
+        let text = |name| get(props, name).unwrap_or_default();
+        let error = get(props, "error");
+        match (asked, error) {
+            (Asked::Rules, None) => match Report::read(text("content")) {
+                Ok(report) => self.have(report),
+                Err(e) => self.fail("The rules couldn’t be read", &e),
+            },
+            (Asked::Rules, Some(error)) => {
+                let why = match error {
+                    "not-allowed" => {
+                        "Open Protocol Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+                    }
+                    "unhandled" => "The orchestrator isn’t responding.",
+                    other => other,
+                };
+                self.fail("The rules couldn’t be loaded", why);
+            }
+            (Asked::Change, None) => {
+                self.trouble = None;
+                let rules = self.draft.rules().to_vec();
+                self.draft.have(rules);
+                if let Some(revision) = number(props, "revision")
+                    && let Some(report) = &mut self.report
+                {
+                    report.revision = revision as u64;
+                }
+                self.save_state();
+                if self.closes {
+                    return self.close();
+                }
+                self.ask_rules();
+            }
+            (Asked::Change, Some(error)) => {
+                self.closes = false;
+                let (title, why) = words::not_saved(error);
+                self.fail(title, &why);
+                self.ask_rules();
+            }
+            (Asked::Refused, None) => {
+                let new = Entries::read(text("content")).unwrap_or_default();
+                new.entry.into_iter().for_each(|e| self.add(e));
+                let last = number(props, "last").unwrap_or(0.0) as u64;
+                self.last = self.last.max(last);
+                if self.watching.is_some_and(|(s, _)| s == seq) {
+                    self.watching = None;
+                }
+                self.watch();
+            }
+            // It is asked for again once someone looks at it.
+            (Asked::Refused, Some(_)) => {
+                if self.watching.is_some_and(|(s, _)| s == seq) {
+                    self.watching = None;
+                }
+            }
+            (Asked::Try, error) => self.trial.outcome = Some(outcome(props, error)),
+        }
+        self.refresh();
+    }
+
+    fn fail(&mut self, title: &str, why: &str) {
+        self.trouble = Some((title.to_owned(), why.to_owned()));
+    }
+
+    /// These are the rules now.
+    fn have(&mut self, report: Report) {
+        self.programs = model::programs(&report);
+        self.names = Names::of(&report, &self.programs);
+        self.firewall = report.firewall();
+        self.draft.have(report.rule.clone());
+        if let Some(rules) = self.restored.take() {
+            self.draft.change(|now| *now = rules);
+            self.save_state();
+        }
+        self.report = Some(report);
+        let is_there = match &self.place {
+            Place::Program(key) => self.programs.iter().any(|p| p.key == *key),
+            _ => true,
+        };
+        if !is_there {
+            self.go(Place::Activity);
+        }
+        if self.trial.program.is_empty()
+            && let Some(first) = self.programs.first()
+        {
+            self.trial.program = first.key.clone();
+        }
+        if std::mem::take(&mut self.is_old) {
+            self.ask_rules();
+        }
+        self.watch();
+    }
+
+    /// The same thing again takes the place of what was there.
+    fn add(&mut self, entry: Entry) {
+        self.entries.retain(|e| !is_same(e, &entry));
+        if self.entries.len() >= MOST {
+            self.entries.remove(0);
+        }
+        self.entries.push(entry);
+    }
+
+    // Changing rules
+
+    /// Keep what isn't applied yet, in case this crashes.
+    fn save_state(&mut self) {
+        let has_state = self.draft.is_changed();
+        if has_state {
+            let rules = [val("rules", people::write(self.draft.rules()))];
+            self.page(|page| page.put("state", "draft", &rules));
+        } else if self.has_state {
+            self.page(|page| page.remove("state", "draft"));
+        }
+        self.has_state = has_state;
+    }
+
+    fn change(&mut self, f: impl FnOnce(&mut Vec<Own>)) {
+        self.draft.change(f);
+        self.changed();
+    }
+
+    fn changed(&mut self) {
+        // It was about other rules.
+        self.trial.outcome = None;
+        self.save_state();
+        self.refresh();
+    }
+
+    /// Whom a new rule would be for
+    fn subject(&self) -> Option<Own> {
+        match &self.place {
+            Place::Program(key) => {
+                let program = self.programs.iter().find(|p| p.key == *key);
+                program.map(Program::own)
+            }
+            Place::Profile(name) => Some(Own {
+                profile: name.clone(),
+                ..Own::default()
+            }),
+            _ => None,
+        }
+    }
+
+    /// The narrowest rule that allows what was refused, or the other way around, or why there is none
+    fn rule_for(&self, entry: &Entry) -> Result<Own, String> {
+        let why = "A rule can’t describe this action exactly.";
+        let rule = entry.rule().ok_or(why)?;
+        let own = match self.program_of(&entry.process) {
+            Some(program) => program.own(),
+            None => Own {
+                process: entry.process.clone(),
+                ..Own::default()
+            },
+        };
+        let own = Own {
+            rule: match entry.allowed {
+                true => rule.replacen("allow", "deny", 1),
+                false => rule,
+            },
+            ..own
+        };
+        let checked = self.firewall.check_own(&own);
+        checked.map_err(|_| "Only system.toml can allow this.".to_owned())?;
+        Ok(own)
+    }
+
+    fn show_form(&mut self, at: Option<usize>, own: Own) {
+        self.close_sheet();
+        let form = Form::new(at, own, &mut self.next);
+        let focus = form.fields.focus("rule");
+        self.form = Some(form);
+        let title = if at.is_some() {
+            "Edit Rule"
+        } else {
+            "New Rule"
+        };
+        self.page(|page| fields::window(title, page));
+        self.draw();
+        self.page(|page| page.focus(&focus, ""));
+    }
+
+    fn close_sheet(&mut self) {
+        if self.form.take().is_some() {
+            self.page(|page| page.remove("app-window", "sheet"));
+            self.parts.sheet.clear();
+            self.parts.foot.clear();
+        }
+    }
+
+    /// Take over what is in the form, if it makes sense.
+    fn accept(&mut self) {
+        let Some(form) = &mut self.form else {
+            return;
+        };
+        let own = form.own();
+        if let Err(why) = self.firewall.check_own(&own) {
+            form.mistake = Some(words::mistake(&why));
+            return self.draw();
+        }
+        let at = form.at;
+        self.close_sheet();
+        let place = match own.profile.as_str() {
+            "" => self.program_of(&own.process).map(|p| p.key.clone()),
+            _ => None,
+        };
+        // It may have been made from the activity.
+        if let Some(key) = place.filter(|_| self.place == Place::Activity) {
+            self.go(Place::Program(key));
+        }
+        self.change(|rules| match at {
+            Some(at) if at < rules.len() => rules[at] = own,
+            _ => rules.push(own),
+        });
+    }
+
+    /// Something from the menu of a rule
+    fn rule_act(&mut self, name: &str) {
+        let Some(at) = self.menu_for.take() else {
+            return;
+        };
+        let Some(own) = self.draft.rules().get(at).cloned() else {
+            return;
+        };
+        match name {
+            "edit" => self.show_form(Some(at), own),
+            "copy" => self.change(|rules| rules.insert(at + 1, own)),
+            "delete" => self.change(|rules| drop(rules.remove(at))),
+            "up" | "down" => {
+                if let Some(to) = model::neighbor(&self.groups(), at, name == "up") {
+                    self.change(|rules| {
+                        let rule = rules.remove(at);
+                        rules.insert(to, rule);
+                    });
+                }
+            }
+            _ => {}
+        }
+    }
+
+    // What someone does
+
+    fn go(&mut self, place: Place) {
+        if self.place != place {
+            self.place = place;
+            self.page += 1;
+            self.range = (0, 0);
+        }
+        if self.place == Place::Activity && self.report.is_some() {
+            self.watch();
+        }
+    }
+
+    fn list_id(&self) -> String {
+        format!("entries-{}", self.page)
+    }
+
+    /// The entry that is selected
+    fn entry(&self) -> Option<&Entry> {
+        self.shown.get(self.at()?).map(|i| &self.entries[*i])
+    }
+
+    /// Its line in the list. It is another one as soon as something else happens.
+    fn at(&self) -> Option<usize> {
+        let selected = self.selected.as_ref()?;
+        let mut shown = self.shown.iter();
+        shown.position(|i| is_same(&self.entries[*i], selected))
+    }
+
+    /// Whether something can be done now
+    fn can(&self, name: &str) -> bool {
+        let is_free = self.report.is_some() && !self.is_waiting();
+        match name {
+            "new" => is_free && self.subject().is_some(),
+            "undo" => is_free && self.draft.can_undo(),
+            "redo" => is_free && self.draft.can_redo(),
+            "apply" | "revert" => is_free && self.draft.is_changed(),
+            "find" => self.place != Place::Test,
+            "test" => {
+                let pieces = self.trial.fields.pieces(true);
+                let has_part = words::separator(pieces.action).is_none() || !pieces.part.is_empty();
+                self.report.is_some()
+                    && !self.trial.program.is_empty()
+                    && !pieces.what.is_empty()
+                    && has_part
+            }
+            _ => true,
+        }
+    }
+
+    /// Something from the menu or a button. Returns whether there was something to do.
+    fn act(&mut self, name: &str, seat: &str) -> bool {
+        if !self.can(name) {
+            return false;
+        }
+        match name {
+            "new" => {
+                if let Some(own) = self.subject() {
+                    self.show_form(None, own);
+                }
+            }
+            "apply" => self.apply(),
+            "revert" => {
+                self.draft.revert();
+                self.changed();
+            }
+            "undo" => {
+                self.draft.undo();
+                self.changed();
+            }
+            "redo" => {
+                self.draft.redo();
+                self.changed();
+            }
+            "find" => self.page(|page| page.focus("find", seat)),
+            "back" => {
+                self.is_in_content = false;
+                self.draw();
+            }
+            "ok" => self.accept(),
+            "cancel" => self.close_sheet(),
+            "dismiss" => {
+                self.trouble = None;
+                self.draw();
+            }
+            "test" => self.test(),
+            "clear" => {
+                self.entries.clear();
+                self.selected = None;
+                self.refresh();
+            }
+            "show" => {
+                let key = self.entry().and_then(|e| self.program_of(&e.process));
+                if let Some(key) = key.map(|p| p.key.clone()) {
+                    self.go(Place::Program(key));
+                    self.refresh();
+                }
+            }
+            "answer" => {
+                let own = self.entry().and_then(|e| self.rule_for(e).ok());
+                if let Some(own) = own.filter(|_| !self.is_waiting()) {
+                    self.show_form(None, own);
+                }
+            }
+            "close" => self.want_to_close(),
+            _ => return false,
+        }
+        true
+    }
+
+    /// Close the window, or ask first what should happen to the changes.
+    fn want_to_close(&mut self) {
+        if !self.draft.is_changed() {
+            return self.close();
+        }
+        let alert = Alert::new("Apply your changes before closing?")
+            .text("Your changes to the rules are lost if you don’t apply them.")
+            .button("apply", "Apply")
+            .danger("discard", "Don’t Apply")
+            .cancel()
+            .parent("w");
+        self.page(|page| alert.put("question", page));
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let seat = get(props, "seat").unwrap_or_default();
+        let value = get(props, "value").unwrap_or_default();
+        let at = |name| number(props, name).unwrap_or(0.0) as usize;
+        let selected = || get(props, "selected").and_then(|s| s.parse::<usize>().ok());
+        let is_list = id == self.list_id();
+        match (id, kind) {
+            ("main", "open" | "activate") => self.open(),
+            ("main", "quit") | ("w", "close") => self.want_to_close(),
+            ("sheet", "close") => self.close_sheet(),
+            ("w" | "sheet", "configure") => {
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", id, &size));
+                }
+            }
+            ("w", "activate") => self.page(|page| page.focus("body", seat)),
+            ("sheet", "activate") => {
+                if let Some(form) = &self.form {
+                    self.page(|page| page.focus(&form.fields.focus("rule"), seat));
+                }
+            }
+            ("sheet-body", "keydown") => match get(props, "key").unwrap_or_default() {
+                "Escape" => self.close_sheet(),
+                "Enter" => self.accept(),
+                _ => return false,
+            },
+            ("question", "press") => {
+                self.page(|page| page.remove("alert", "question"));
+                match Answer::of(props).button {
+                    "apply" => {
+                        self.closes = true;
+                        self.apply();
+                    }
+                    "discard" => self.close(),
+                    _ => {}
+                }
+            }
+            ("body", "keydown") => return self.key(props, seat),
+            ("split", "back") => return self.act("back", seat),
+            ("body", "resize") => {
+                self.width = number(props, "width").unwrap_or(0.0);
+                self.draw();
+            }
+            ("places", "select") => {
+                let row = selected().and_then(|i| self.rows.get(i));
+                if let Some(Row::Place(place)) = row.cloned() {
+                    self.go(place);
+                    self.is_in_content = true;
+                    self.refresh();
+                }
+            }
+            ("filter", "input") => {
+                value.clone_into(&mut self.filter);
+                self.refresh();
+            }
+            ("find", "input") => {
+                value.clone_into(&mut self.query);
+                self.refresh();
+            }
+            ("with-allowed", "change") => {
+                self.has_allowed = get(props, "checked") == Some("true");
+                self.watch();
+                self.refresh();
+            }
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            (_, "range") if is_list => {
+                self.range = (at("first"), at("last") + 1);
+                self.draw();
+            }
+            (_, "select") if is_list => {
+                let entry = selected().and_then(|i| self.shown.get(i));
+                self.selected = entry.map(|i| self.entries[*i].clone());
+                self.draw();
+            }
+            (_, "open") if is_list => return self.act("show", seat),
+            // One that was there before
+            (_, "range" | "select" | "open") => {}
+            ("try-program", "change") => {
+                value.clone_into(&mut self.trial.program);
+                self.tried();
+            }
+            ("rule-verdict", "change") => {
+                if let Some(form) = &mut self.form {
+                    form.allows = value == "allow";
+                    form.from_fields(&mut self.next);
+                    self.draw();
+                }
+            }
+            _ => return self.part_event(kind, id, value, props, seat),
+        }
+        true
+    }
+
+    /// The same for something whose ID has a name or number after its start
+    fn part_event(
+        &mut self,
+        kind: &str,
+        id: &str,
+        value: &str,
+        props: &[Prop],
+        seat: &str,
+    ) -> bool {
+        let words: Vec<&str> = id.splitn(3, '-').collect();
+        match (words.as_slice(), kind) {
+            (["do" | "tb" | "menu", name], "press" | "activate") => return self.act(name, seat),
+            (["pop", name], "activate") => self.rule_act(name),
+            (["more", at], "press") => {
+                self.menu_for = at.parse().ok().filter(|_| !self.is_waiting());
+                if let Some(at) = self.menu_for {
+                    let groups = self.groups();
+                    self.page(|page| draw::rule_menu(&groups, at, seat, page));
+                }
+            }
+            (["on", at], "change") => {
+                let is_on = get(props, "checked") == Some("true");
+                if let Ok(at) = at.parse::<usize>()
+                    && !self.is_waiting()
+                {
+                    self.change(|rules| {
+                        if let Some(rule) = rules.get_mut(at) {
+                            rule.off = !is_on;
+                        }
+                    });
+                }
+            }
+            (["rule", "text", number], "input" | "change") => {
+                if let Some(form) = &mut self.form
+                    && form.typed(number, value, &mut self.next)
+                {
+                    self.draw();
+                    if has(props, "entered") {
+                        self.accept();
+                    }
+                }
+            }
+            ([prefix @ ("rule" | "try"), "action"], "change") => {
+                self.with_fields(prefix, |fields, _| value.clone_into(&mut fields.action));
+            }
+            ([prefix @ ("rule" | "try"), "pick", at], "press") => {
+                let names = &self.names;
+                let fields = match (*prefix, &self.form) {
+                    ("rule", Some(form)) => &form.fields,
+                    _ => &self.trial.fields,
+                };
+                let name = at.parse::<usize>().ok();
+                let name = name.and_then(|at| fields.suggestions(names).get(at).copied());
+                if let Some(name) = name.map(str::to_owned) {
+                    let mut focus = String::new();
+                    self.with_fields(prefix, |fields, next| {
+                        focus = fields.pick(prefix, &name, next);
+                    });
+                    if !focus.is_empty() {
+                        self.page(|page| page.focus(&focus, seat));
+                    }
+                }
+            }
+            ([prefix @ ("rule" | "try"), name, number], "input" | "change") => {
+                let mut is_there = false;
+                self.with_fields(prefix, |fields, _| {
+                    is_there = fields.typed(name, number, value);
+                });
+                if is_there && has(props, "entered") {
+                    match *prefix {
+                        "rule" => self.accept(),
+                        _ => return self.act("test", seat),
+                    }
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// Change the fields of the form, or those of the test.
+    fn with_fields(&mut self, prefix: &str, f: impl FnOnce(&mut Fields, &mut u64)) {
+        match (prefix, &mut self.form) {
+            ("rule", Some(form)) => {
+                let before = form.fields.pieces(form.allows).rule();
+                f(&mut form.fields, &mut self.next);
+                // A field also says what is in it once it loses the focus, such as to the text of the rule.
+                if form.fields.pieces(form.allows).rule() != before {
+                    form.from_fields(&mut self.next);
+                }
+                self.draw();
+            }
+            ("rule", None) => {}
+            _ => {
+                let before = self.trial.fields.pieces(true).rule();
+                f(&mut self.trial.fields, &mut self.next);
+                match self.trial.fields.pieces(true).rule() == before {
+                    true => self.draw(),
+                    false => self.tried(),
+                }
+            }
+        }
+    }
+
+    /// Something else is tried out, so the last answer isn't for that.
+    fn tried(&mut self) {
+        self.trial.outcome = None;
+        self.draw();
+    }
+
+    fn key(&mut self, props: &[Prop], seat: &str) -> bool {
+        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
+        let found =
+            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
+        if let Some((name, ..)) = found {
+            return self.act(name, seat);
+        }
+        match get(props, "key") {
+            Some("Escape") if self.is_narrow() && self.is_in_content => self.act("back", seat),
+            _ => false,
+        }
+    }
+
+    /// Returns whether to go on.
+    fn command(&mut self, command: Command) -> bool {
+        match command {
+            Command::Response { seq, props, .. } => {
+                if let Some(asked) = self.asked.remove(&seq) {
+                    self.answer(seq, asked, &props);
+                }
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let handled = self.event(kind.as_str(), &id, &props);
+                let handled = [val("handled", handled.to_string())];
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+            }
+            Command::Upsert { kind, props, .. } if kind == "state" => {
+                self.has_state = true;
+                let rules = get(&props, "rules").unwrap_or_default();
+                self.restored = Some(people::read(rules).0);
+            }
+            _ => {}
+        }
+        self.is_open
+    }
+
+    /// Returns whether to go on.
+    fn commands(&mut self, commands: Vec<Command>) -> bool {
+        let kind_of = |c: &Command| match c {
+            Command::Upsert { kind, .. }
+            | Command::Patch { kind, .. }
+            | Command::Destroy { kind, .. } => Some(kind.to_string()),
+            _ => None,
+        };
+        let kinds: Vec<String> = commands.iter().filter_map(kind_of).collect();
+        if kinds.iter().any(|k| k == "process" || k == "application") {
+            let before = self.processes();
+            self.objects.apply(&commands, str::to_owned, |_, _| ());
+            if before != self.processes() {
+                self.ask_rules();
+            }
+            self.refresh();
+        }
+        commands.into_iter().all(|c| self.command(c))
+    }
+
+    /// Which ones run. Whether they answer doesn't change any rules.
+    fn processes(&self) -> Vec<String> {
+        let all = self.objects.objects_of_type("process").into_iter();
+        let mut all: Vec<String> = all.map(|p| p.id.clone()).collect();
+        all.sort();
+        all
+    }
+}
+
+fn outcome(props: &[Prop], error: Option<&str>) -> Outcome {
+    let text = |name| get(props, name).unwrap_or_default();
+    if let Some(error) = error {
+        return Outcome {
+            title: "The test couldn’t be run",
+            text: format!("The orchestrator reported: {error}"),
+        };
+    }
+    let title = match text("allowed") {
+        "true" => "Allowed",
+        "ask" => "Asks for permission",
+        _ => "Not allowed",
+    };
+    let name = match text("by") {
+        "permission" => text("permission"),
+        _ => text("profile"),
+    };
+    Outcome {
+        title,
+        text: words::reason(text("by"), text("rule"), name),
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let (sender, inputs) = std::sync::mpsc::channel();
+    let mut app = App::new(SharedOut::new(io::stdout()));
+    std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
+    app.open();
+    while let Ok(commands) = inputs.recv() {
+        if !app.commands(commands) {
+            break;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Protocol Firewall
+GenericName=Firewall
+Comment=Rules for what programs may do to each other
+Keywords=firewall;rules;security;permissions;protocol;profiles;allow;deny;block;
+Icon=org.byo.Rules
+Exec=byo-rules
+Categories=System;Security;
+StartupWMClass=org.byo.Rules
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
