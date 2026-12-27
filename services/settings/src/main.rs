@@ -21,9 +21,10 @@ use store::{Domain, Edit, Setting, Store, kind_of};
 use themes::Themes;
 
 /// Domains that everyone sees as an object: its type, and what it is called
-const OBJECTS: [(&str, &str, &str); 2] = [
+const OBJECTS: [(&str, &str, &str); 3] = [
     ("appearance", "appearance", "look"),
     ("keys", "key-bindings", "keys"),
+    ("display", "display-settings", "display"),
 ];
 
 /// Whether Tab goes to buttons and other controls, too
@@ -133,11 +134,12 @@ impl Settings {
             let mut page = Page::new(());
             match domain {
                 "appearance" => self.show_theme(&mut props, &own, &mut page),
-                _ => {
+                "keys" => {
                     // Unless it is a flag, it would only be there if it is a mistake.
                     props.retain(|p| p.key() != NAVIGATION);
                     props.extend(self.navigates_controls().then(|| flag(NAVIGATION)));
                 }
+                _ => {}
             }
             if props != self.shown[i] {
                 page.put(kind, id, &props);
@@ -500,6 +502,14 @@ mod tests {
         let out = send("");
         assert!(out.contains("+appearance look accent="), "{out}");
         assert!(out.contains("+key-bindings keys style=mac"), "{out}");
+        // There is nothing in it.
+        assert!(!out.contains("display-settings"), "{out}");
+        let out = send(".set settings:display scale=1.5 rendering=composited");
+        let wanted = "+display-settings display rendering=composited scale=1.5";
+        assert!(out.contains(wanted), "{out}");
+        let out = send(".set settings:display ~scale ~rendering");
+        assert!(out.contains("+display-settings display"), "{out}");
+        assert!(!out.contains("scale="), "{out}");
         let out = send(".set settings:look color-scheme=light reduced-motion seat=c:s");
         assert!(out.contains("color-scheme=light"), "{out}");
         assert!(

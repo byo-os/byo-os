@@ -8,6 +8,7 @@ titlebars = "always"
 window-buttons = "right"
 window-title = "left"
 window-signs = "squares"
+sheet-look = "window"
 titlebar-height = 18
 window-button-width = 16
 window-button-height = 14
@@ -306,6 +307,8 @@ list-item = "rounded-none"
 list-selected = "bg-accent inside-fg-white"
 list-selected-inactive = "bg-surface inside-fg-normal"
 grid-item = "rounded-none"
+# A white list, as in the originals
+source-list = "bg-field edge-field"
 side-item = "rounded-none"
 side-item-selected = "bg-accent inside-fg-white"
 card = "bg-surface edge-etched inside-fg-normal"

@@ -8,6 +8,7 @@ titlebars = "always"
 window-buttons = "split"
 window-title = "center"
 window-signs = "boxes"
+sheet-look = "box"
 # With the frame above it, 22 px. That has to be higher than its two lines, or they would be on the title bar.
 titlebar-height = 19
 window-frame-top = 3
@@ -315,6 +316,8 @@ list-item = "rounded-none"
 list-selected = "bg-selected inside-fg-normal"
 list-selected-inactive = "bg-selected-inactive inside-fg-normal"
 grid-item = "rounded-sm"
+# A white list, as in the originals
+source-list = "bg-field border-2 border-black edge-[#888888_#ffffff]"
 side-item = "rounded-none"
 side-item-selected = "bg-selected edge-[#888888_#ffffff] inside-fg-normal"
 card = "rounded-card bg-raised border border-line inside-fg-normal"
@@ -357,6 +360,8 @@ window-content = "bg-surface"
 window-content-line = "edge-[#999999_#ffffff,black]"
 window-frame = "border-4 border-surface edge-[#555555]"
 window-frame-active = "border-titlebar edge-[black,#ffffff_#999999]"
+# Around dialogs that can't be moved
+window-frame-box = "border-surface edge-[black,#bbbbbb_#555555,#ffffff_#999999]"
 titlebar = "bg-titlebar-inactive"
 titlebar-active = "bg-titlebar"
 titlebar-lines = "bg-transparent"
