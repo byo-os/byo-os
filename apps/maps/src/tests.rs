@@ -18,7 +18,7 @@ impl Test {
         let (out, take) = test_out();
         let (web, asked) = mpsc::channel();
         let loader = Loader::new(None, |_| ());
-        let maps = Maps::new(out, None, loader, web, || ());
+        let maps = Maps::new(out, None, loader, web, |_| ());
         Self {
             maps,
             take: Box::new(take),
@@ -27,8 +27,16 @@ impl Test {
         }
     }
 
-    /// With a window, and settings
+    /// With a window, and settings that allow everything
     fn open() -> Self {
+        let mut t = Self::strict();
+        t.send("!change 0 preference-search-allowed value=nominatim.openstreetmap.org");
+        t.send("!change 0 preference-routes-allowed value=routing.openstreetmap.de");
+        t
+    }
+
+    /// The same if nobody has allowed anything
+    fn strict() -> Self {
         let mut t = Self::new();
         t.send("+appearance settings:look reduced-motion");
         t.maps.use_defaults();
@@ -54,6 +62,27 @@ impl Test {
         (self.take)()
     }
 
+    fn is_quiet(&self) -> bool {
+        self.asked.try_recv().is_err()
+    }
+
+    /// With directions from Lisboa to Porto
+    fn routed() -> Self {
+        let mut t = Self::open();
+        t.maps.open("geo:41.15,-8.61");
+        t.send("!press 0 side-to");
+        t.send("!change 0 stop-0 value=\"38.72, -9.14\" entered");
+        t.answer(ROUTES);
+        t
+    }
+
+    fn moved(&mut self, lat: f64, lon: f64) -> String {
+        let place = Place::new(lat, lon).unwrap();
+        let accuracy = 10.0;
+        self.maps.moved(Ok(locate::Found { place, accuracy }));
+        (self.take)()
+    }
+
     fn tile(&mut self, tile: tiles::Tile) -> String {
         let picture = Picture {
             width: 1,
@@ -73,6 +102,164 @@ const TOWNS: &str = r#"[
     {"lat":"38.72","lon":"-9.14","name":"Lisboa","display_name":"Lisboa, Portugal"},
     {"lat":"41.15","lon":"-8.61","name":"Porto","display_name":"Porto, Portugal"}
 ]"#;
+
+/// To the north, then to the east, 1112 m each. The other one is only the first half.
+const ROUTES: &str = r#"{"code":"Ok","routes":[
+    {"distance":2224,"duration":600,"geometry":"??o}@??o}@","legs":[{"summary":"A 1","steps":[
+        {"distance":1112,"name":"Rua A","maneuver":{"type":"depart","location":[0,0]}},
+        {"distance":1112,"name":"Rua B",
+            "maneuver":{"type":"turn","modifier":"right","location":[0,0.01]}},
+        {"distance":0,"name":"","maneuver":{"type":"arrive","location":[0.01,0.01]}}]}]},
+    {"distance":1112,"duration":1200,"geometry":"??o}@?","legs":[{"summary":"N 2","steps":[
+        {"distance":1112,"name":"Rua C","maneuver":{"type":"depart","location":[0,0]}},
+        {"distance":0,"name":"","maneuver":{"type":"arrive","location":[0,0.01]}}]}]}]}"#;
+
+#[test]
+fn asking_first() {
+    let mut t = Test::strict();
+    let out = t.send("!change 0 find value=\"a town\" entered");
+    assert!(out.contains("+app-window consent"), "{out}");
+    assert!(out.contains("“a town”"), "{out}");
+    assert!(out.contains("nominatim.openstreetmap.org, a server of the OpenStreetMap"));
+    assert!(out.contains("only-people"), "{out}");
+    assert!(t.is_quiet());
+    // Enter was only meant for the field.
+    t.send("!keydown 0 consent-body key=Enter");
+    let out = t.send("!press 0 consent-more");
+    assert!(out.contains("Show less"), "{out}");
+    assert!(t.is_quiet());
+
+    let out = t.send("!press 1 consent-no");
+    assert!(out.contains("-app-window consent"), "{out}");
+    assert!(out.contains("Nothing was sent."), "{out}");
+    assert_eq!(t.maps.typed.as_deref(), Some("a town"));
+    for (i, end) in ["!keydown 1 consent-body key=Escape", "!close 0 consent"]
+        .into_iter()
+        .enumerate()
+    {
+        let i = i + 1;
+        let out = t.send(&format!("!change {i} find value=\"a town\" entered"));
+        assert!(out.contains("+app-window consent"), "it asks again: {out}");
+        assert!(t.send(end).contains("-app-window consent"));
+    }
+    assert!(t.is_quiet());
+
+    t.send("!change 3 find value=\"a town\" entered");
+    let out = t.send("!press 2 consent-yes");
+    assert!(
+        out.contains(".set preference-search-allowed value=nominatim.openstreetmap.org"),
+        "{out}"
+    );
+    assert!(out.contains("-app-window consent"), "{out}");
+    let url = t.asked.try_recv().unwrap().url;
+    assert!(url.contains("q=a%20town"), "{url}");
+    assert!(t.is_quiet(), "only once");
+    let out = t.send("!change 4 find value=other entered");
+    assert!(!out.contains("consent"), "{out}");
+    assert!(!t.is_quiet());
+}
+
+#[test]
+fn everything_asks_first() {
+    let mut t = Test::strict();
+    let out = t.send("!open 0 main url=\"geo:0,0?q=Rua%20Nova\"");
+    assert!(out.contains("+app-window consent"), "{out}");
+    assert!(
+        out.contains("value=\"Rua Nova\""),
+        "it is in the field: {out}"
+    );
+    t.send("!press 0 consent-no");
+    t.send("!pointerdown 0 map x=350 y=300 button=2 client-x=500 client-y=400");
+    let out = t.send("!activate 0 pop-what !close 0 popup");
+    assert!(out.contains("This exact point"), "{out}");
+    t.send("!press 1 consent-no");
+    let out = t.send("!change 0 find value=\"38.7, -9.1\" entered");
+    assert!(!out.contains("consent"), "nobody has to know these: {out}");
+    assert!(t.is_quiet());
+}
+
+#[test]
+fn both_ask_by_themselves() {
+    let mut t = Test::strict();
+    t.send("!change 0 preference-search-allowed value=nominatim.openstreetmap.org");
+    t.maps.open("geo:41.15,-8.61");
+    t.send("!press 0 side-to");
+    let out = t.send("!change 0 stop-0 value=\"38.72, -9.14\" entered");
+    assert!(out.contains("+app-window consent"), "{out}");
+    assert!(out.contains("routing.openstreetmap.de"), "{out}");
+    assert!(out.contains("writes down"), "{out}");
+    assert!(
+        out.contains("+button side-route"),
+        "it can ask again: {out}"
+    );
+    t.send("!press 1 consent-no");
+    // The other way to travel is another question.
+    assert!(
+        t.send("!change 0 mode value=foot")
+            .contains("+app-window consent")
+    );
+    t.send("!press 2 consent-no");
+    assert!(t.is_quiet());
+    t.send("!press 3 side-route");
+    assert!(t.is_quiet());
+    t.send("!press 4 consent-yes");
+    let url = t.asked.try_recv().unwrap().url;
+    assert!(url.contains("routed-foot"), "{url}");
+
+    let mut t = Test::strict();
+    t.send("!change 0 preference-routes-allowed value=routing.openstreetmap.de");
+    let out = t.send("!change 0 find value=x entered");
+    assert!(out.contains("+app-window consent"), "{out}");
+    assert!(t.is_quiet());
+}
+
+#[test]
+fn another_server_asks_again() {
+    let mut t = Test::open();
+    t.send("!change 1 opt-search value=https://maps.example.org/");
+    let out = t.send("!change 0 find value=x entered");
+    assert!(out.contains("sent to maps.example.org. "), "{out}");
+    // It changes while the question is there.
+    let out = t.send("!change 2 opt-search value=https://b.example.org/");
+    assert!(out.contains("sent to b.example.org. "), "{out}");
+    assert!(t.is_quiet());
+    t.send("!press 0 consent-yes");
+    let url = t.asked.try_recv().unwrap().url;
+    assert!(url.starts_with("https://b.example.org/search?"), "{url}");
+
+    // Someone takes it back.
+    let out = t.send("!keydown 0 body key=\",\" mod-ctrl");
+    assert!(out.contains("Searching online"), "{out}");
+    assert!(out.contains("b.example.org=Allowed"), "{out}");
+    let out = t.send("!change 0 preference-in-search-allowed value=ask");
+    assert!(
+        out.contains(".set preference-search-allowed value=ask"),
+        "{out}"
+    );
+    let out = t.send("!change 1 find value=y entered");
+    assert!(out.contains("+app-window consent"), "{out}");
+    assert!(t.is_quiet());
+}
+
+#[test]
+fn a_link_before_the_settings() {
+    let mut t = Test::new();
+    t.maps.open("geo:0,0?q=Lisboa");
+    t.send("!change 0 preference-search-allowed value=nominatim.openstreetmap.org");
+    assert!(t.is_quiet(), "it could be another server");
+    t.send("!change 0 opt-search value=https://maps.example.org");
+    assert!(t.is_quiet());
+    t.maps.use_defaults();
+    assert_eq!(t.maps.search_server, "https://maps.example.org");
+    assert!((t.take)().contains("+app-window consent"));
+    assert!(t.is_quiet());
+
+    let mut t = Test::new();
+    t.maps.open("geo:0,0?q=Lisboa");
+    t.send("!change 0 preference-search-allowed value=nominatim.openstreetmap.org");
+    t.maps.use_defaults();
+    assert!(!t.is_quiet(), "that was allowed before");
+}
 
 #[test]
 fn nobody_is_asked_too_early() {
@@ -219,9 +406,9 @@ fn routes() {
     let mut t = Test::open();
     t.maps.open("geo:41.15,-8.61");
     let out = t.send("!press 0 side-to");
-    assert!(out.contains("+text-field from"), "{out}");
+    assert!(out.contains("+text-field stop-0"), "{out}");
     assert!(t.asked.try_recv().is_err(), "it doesn't know from where");
-    t.send("!change 0 from value=Lisboa entered");
+    t.send("!change 0 stop-0 value=Lisboa entered");
     let out = t.answer(TOWNS);
     assert!(out.contains("count=2"), "{out}");
     t.send("!select 0 list selected=0");
@@ -247,7 +434,93 @@ fn routes() {
     let url = t.asked.recv().unwrap().url;
     assert!(url.contains("routed-foot/route/v1/driving/-8.61"), "{url}");
     let out = t.send("!keydown 0 body key=Escape");
-    assert!(out.contains("-text-field from"), "{out}");
+    assert!(out.contains("-view place-0"), "{out}");
+}
+
+#[test]
+fn several_ways_and_stops() {
+    let mut t = Test::routed();
+    assert_eq!(t.maps.routes.len(), 2);
+    assert!(t.maps.rows()[1].title.contains("right onto Rua B"));
+    let out = t.send("!change 0 alternative value=1");
+    assert!(out.contains("By way of N 2"), "{out}");
+    assert!(out.contains("Start on Rua C"), "{out}");
+    assert!(t.is_quiet(), "it knows that one already");
+
+    let out = t.send("!press 1 side-add-stop");
+    assert!(out.contains("placeholder=Stop"), "{out}");
+    assert!(t.is_quiet(), "nothing is different yet");
+    t.send("!change 1 stop-1 value=\"40, -8\" entered");
+    let url = t.asked.try_recv().unwrap().url;
+    let places = "-9.140000,38.720000;-8.000000,40.000000;-8.610000,41.150000?";
+    assert!(url.contains(places), "{url}");
+    t.send("!press 0 up-1");
+    let url = t.asked.try_recv().unwrap().url;
+    assert!(url.contains("/-8.000000,40.000000;-9.140000"), "{url}");
+    t.send("!press 0 drop-0");
+    let url = t.asked.try_recv().unwrap().url;
+    assert!(url.contains("/-9.140000,38.720000;-8.610000"), "{url}");
+    assert!(t.send("!press 1 drop-0").contains("handled=false"));
+    assert!(t.send("!press 1 up-0").contains("handled=false"));
+}
+
+#[test]
+fn following() {
+    let mut t = Test::routed();
+    let out = t.send("!press 0 side-follow");
+    assert!(out.contains("+view follow"), "{out}");
+    assert!(out.contains("Step 1 of 3"), "{out}");
+    assert!(out.contains("+view pin-step"), "{out}");
+    let out = t.send("!keydown 0 map key=ArrowRight");
+    assert!(out.contains("Step 2 of 3"), "{out}");
+    assert!(out.contains("selected=1") && out.contains(".reveal list index=1"));
+    t.send("!keydown 1 map key=ArrowLeft");
+    assert_eq!(t.maps.selected, Some(0));
+
+    // Half of the first street
+    let out = t.moved(0.005, 0.0);
+    assert!(
+        out.contains("In 560 m") || out.contains("In 550 m"),
+        "{out}"
+    );
+    assert_eq!(t.maps.selected, Some(1));
+    // Someone looks at a later one, until it matters again.
+    t.send("!keydown 2 map key=\" \"");
+    t.moved(0.006, 0.0);
+    assert_eq!(t.maps.selected, Some(2));
+
+    let out = t.moved(0.005, -0.01);
+    assert!(out.contains("You are off the route."), "{out}");
+    assert!(t.is_quiet(), "only if someone asks");
+    t.send("!press 1 side-again");
+    let url = t.asked.try_recv().unwrap().url;
+    assert!(
+        url.contains("/-0.010000,0.005000;-8.610000,41.150000?"),
+        "{url}"
+    );
+    assert!(t.maps.route().is_some(), "the old one is still there");
+    let out = t.send("!keydown 0 body key=Escape");
+    assert!(out.contains("-view follow"), "{out}");
+    assert_eq!(t.maps.ends[0].as_ref().unwrap().place.lat, 38.72);
+    t.moved(0.006, 0.0);
+    assert!(t.maps.position.is_none(), "nobody follows any more");
+}
+
+#[test]
+fn following_without_a_position() {
+    let mut t = Test::routed();
+    t.send("!keydown 0 body key=r mod-ctrl mod-shift");
+    t.maps.moved(Err("No.".into()));
+    let out = (t.take)();
+    assert!(out.contains("No. You can go from step to step"), "{out}");
+    assert!(!out.contains("side-again"), "{out}");
+    let out = t.send("!press 1 side-next");
+    assert!(out.contains("Step 2 of 3"), "{out}");
+    let place = Place::new(0.005, 0.0).unwrap();
+    let accuracy = 5000.0;
+    t.maps.moved(Ok(locate::Found { place, accuracy }));
+    assert!((t.take)().contains("roughly"));
+    assert_eq!(t.maps.selected, Some(1));
 }
 
 #[test]

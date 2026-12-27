@@ -2,12 +2,12 @@
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::page::{Page, Part, cut, flag_if};
 
-use super::{APP, Maps, Shelf};
+use super::{APP, Maps, STOPS, Shelf};
 use crate::canvas::Canvas;
 use crate::geo;
-use crate::web::{Mode, Spot};
+use crate::web::{Mode, Route, Spot};
 
 /// Narrower windows have what is at the side at the bottom.
 pub const NARROW: f64 = 640.0;
@@ -56,7 +56,12 @@ pub const MENUS: [(&str, &[Item]); 4] = [
         "Go",
         &[
             ("directions", "Directions", "Ctrl+R"),
-            ("swap", "Swap start and destination", ""),
+            ("swap", "Turn the route around", ""),
+            ("add-stop", "Add a stop", ""),
+            LINE,
+            ("follow", "Follow the route", "Ctrl+Shift+R"),
+            ("next", "Next step", "Ctrl+]"),
+            ("previous", "Previous step", "Ctrl+["),
             LINE,
             ("here", "Where I am", "Ctrl+L"),
         ],
@@ -230,9 +235,14 @@ fn top(maps: &Maps) -> Vec<Part> {
         page.view(id, space, |_| ());
     })];
     match (maps.is_routing, &maps.chosen) {
+        (true, _) if maps.is_following => all.extend(follow(maps)),
         (true, _) => all.extend(directions(maps)),
         (false, chosen) => {
-            all.push(field("find", "Search, then press Enter", None));
+            all.push(field(
+                "find",
+                "Search, then press Enter",
+                maps.typed.as_deref(),
+            ));
             match chosen {
                 Some(spot) => all.push(details(maps, spot)),
                 None if maps.results.is_none() => all.push(shelf(maps)),
@@ -312,27 +322,79 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
     })
 }
 
+/// A place of the route, which can go further to the front or away
+fn stop(maps: &Maps, i: usize) -> Part {
+    let count = maps.ends.len();
+    let hint = match i {
+        0 => "From",
+        i if i + 1 == count => "To",
+        _ => "Stop",
+    };
+    let name = maps.ends[i].as_ref().map_or("", |s| &*s.name);
+    Part::new("view", format!("place-{i}"), |id, page| {
+        page.view(id, "w-full flex-row items-center gap-1", |page| {
+            let props = [
+                val("placeholder", hint),
+                val("value", name),
+                val("spelling", "off"),
+                val("events", "change"),
+                val("class", "flex-1 min-w-0"),
+            ];
+            page.put("text-field", &format!("stop-{i}"), &props);
+            // The first one can't, but the others should be in a column.
+            let mut buttons = vec![("up", "sf:arrow.up fd:go-up", "Earlier", i == 0)];
+            if count > 2 {
+                buttons.push(("drop", "sf:xmark fd:window-close", "Remove", false));
+            }
+            for (name, icon, label, is_disabled) in buttons {
+                let mut props = vec![
+                    val("icon", icon),
+                    val("label", label),
+                    val("variant", "ghost"),
+                    val("size", "sm"),
+                    val("class", "shrink-0"),
+                ];
+                flag_if(&mut props, "disabled", is_disabled);
+                page.put("button", &format!("{name}-{i}"), &props);
+            }
+        });
+    })
+}
+
 fn directions(maps: &Maps) -> Vec<Part> {
-    let name = |i: usize| maps.ends[i].as_ref().map(|s| &*s.name);
     let modes = Mode::ALL.map(|(_, name, label)| format!("{name}={label}"));
     let modes = [
         val("options", modes.join("\n")),
         val("value", maps.mode.name()),
         val("class", "w-full"),
     ];
-    let mut all = vec![
-        field("from", "From", Some(name(0).unwrap_or_default())),
-        field("to", "To", Some(name(1).unwrap_or_default())),
-        Part::new("segmented", "mode", |id, page| {
-            page.put("segmented", id, &modes);
-        }),
-    ];
-    if let Some(route) = &maps.route {
+    let mut all: Vec<Part> = (0..maps.ends.len()).map(|i| stop(maps, i)).collect();
+    all.push(Part::new("segmented", "mode", |id, page| {
+        page.put("segmented", id, &modes);
+    }));
+    if maps.routes.len() > 1 {
+        // Which one is faster says more than where it goes, which is below.
+        let line = |(i, route): (usize, &Route)| format!("{i}={}", geo::duration(route.time));
+        let options: Vec<String> = maps.routes.iter().enumerate().map(line).collect();
+        let props = [
+            val("options", options.join("\n")),
+            val("value", maps.picked.to_string()),
+            val("class", "w-full"),
+        ];
+        all.push(Part::new("segmented", "alternative", |id, page| {
+            page.put("segmented", id, &props);
+        }));
+    }
+    if let Some(route) = maps.route() {
         let time = geo::duration(route.time);
         let length = geo::distance(route.length, maps.is_imperial);
         let class = "text-lg font-semibold text-fg w-full";
         all.push(text("route-sum", &format!("{time} · {length}"), class));
         let class = "text-xs text-fg-muted";
+        if !route.via.is_empty() {
+            let via = format!("By way of {}", cut(&route.via, 120));
+            all.push(text("route-via", &via, "text-xs text-fg-muted w-full"));
+        }
         all.push(Part::new("view", "route-by", |id, page| {
             page.view(id, "w-full flex-row flex-wrap gap-x-2", |page| {
                 page.text("route-osrm", "Directions by OSRM", class);
@@ -343,15 +405,91 @@ fn directions(maps: &Maps) -> Vec<Part> {
             });
         }));
     }
+    // It wasn't allowed, or didn't work.
+    let can_ask = maps.route().is_none() && !maps.stops().is_empty() && maps.asked.is_none();
+    let can_follow = maps.route().is_some_and(|r| !r.steps.is_empty());
+    let can_add = maps.ends.len() < STOPS;
+    let buttons = [
+        (can_follow, "follow", "Follow", "primary"),
+        (can_ask, "route", "Get directions", "primary"),
+        (can_add, "add-stop", "Add a stop", "default"),
+        (true, "swap", "Turn around", "ghost"),
+        (true, "back", "Close", "ghost"),
+    ];
     all.push(Part::new("view", "route-buttons", |id, page| {
-        page.view(id, "w-full flex-row gap-2", |page| {
-            for (name, label) in [("swap", "Swap"), ("back", "Close")] {
-                let props = [val("label", label), val("variant", "ghost")];
+        page.view(id, "w-full flex-row flex-wrap gap-2", |page| {
+            for (_, name, label, variant) in buttons.into_iter().filter(|b| b.0) {
+                let props = [val("label", label), val("variant", variant)];
                 page.put("button", &format!("side-{name}"), &props);
             }
         });
     }));
     all
+}
+
+/// One step, large enough to see it at a glance
+fn follow(maps: &Maps) -> Vec<Part> {
+    let Some((i, step)) = maps.step() else {
+        return Vec::new();
+    };
+    let steps = maps.steps();
+    let far = |meters: f64| geo::distance(meters, maps.is_imperial);
+    // How far it still is, or how far it is from the step before
+    let before = i.checked_sub(1).and_then(|i| steps.get(i));
+    let position = maps.position.filter(|p| p.next == i && !maps.is_astray(p));
+    let when = match (position, before) {
+        (Some(at), _) if at.rest < 15.0 => "Now".to_owned(),
+        (Some(at), _) => format!("In {}", far(at.rest)),
+        (None, Some(before)) if before.length >= 1.0 => format!("After {}", far(before.length)),
+        _ => String::new(),
+    };
+    let then = steps.get(i + 1).map(|s| format!("Then: {}", s.text));
+    let count = format!("Step {} of {}", i + 1, steps.len());
+    let buttons = [
+        (true, "previous", "Back", "default", i == 0),
+        (true, "next", "Next", "primary", i + 1 == steps.len()),
+        (
+            maps.here.is_some(),
+            "again",
+            "New route from here",
+            "default",
+            maps.asked.is_some(),
+        ),
+        (true, "follow", "Stop following", "ghost", false),
+    ];
+    let card = Part::new("view", "follow", |id, page| {
+        let props = [
+            val("class", "w-full flex-col gap-2 pt-1"),
+            // The screen shouldn't go dark on the way.
+            flag("keep-awake"),
+        ];
+        page.put_with("view", id, &props, |page| {
+            page.view("follow-row", "w-full flex-row items-center gap-3", |page| {
+                let icon = [
+                    val("name", step.icon),
+                    val("size", "48"),
+                    val("class", "shrink-0"),
+                ];
+                page.put("icon", "follow-icon", &icon);
+                let class = "flex-1 min-w-0 text-2xl font-semibold text-fg";
+                page.text("follow-when", &when, class);
+            });
+            page.text("follow-text", &step.text, "text-xl text-fg w-full");
+            if let Some(then) = &then {
+                page.text("follow-then", then, "text-sm text-fg-muted w-full");
+            }
+            page.text("follow-count", &count, "text-xs text-fg-faint w-full");
+            let class = "w-full flex-row flex-wrap gap-2";
+            page.view("follow-buttons", class, |page| {
+                for (_, name, label, variant, is_disabled) in buttons.into_iter().filter(|b| b.0) {
+                    let mut props = vec![val("label", label), val("variant", variant)];
+                    flag_if(&mut props, "disabled", is_disabled);
+                    page.put("button", &format!("side-{name}"), &props);
+                }
+            });
+        });
+    });
+    vec![card]
 }
 
 /// One of the list
@@ -379,6 +517,9 @@ fn list(maps: &mut Maps, rows: &[Row], page: &mut Page) {
             val("class", class),
         ];
         page.patch("list-view", "list", &props);
+        if let Some(i) = maps.selected.filter(|_| maps.is_following) {
+            page.message("reveal", "list", &[val("index", i.to_string())]);
+        }
         maps.list = Some(state);
     }
     let range = maps.range.0.min(rows.len())..maps.range.1.min(rows.len());
@@ -422,6 +563,8 @@ pub enum Look {
     Favorite,
     /// One of what was found, with its number, or an end of a route
     Label(String),
+    /// Where a step of the directions begins
+    Step,
     /// Where the computer is, and how exact that is in pixels
     Here(f64),
 }
@@ -468,6 +611,10 @@ pub fn pins(pins: &[Pin]) -> Vec<Part> {
                         page.text(&format!("{id}-label"), label, class);
                     });
                 }
+                Look::Step => {
+                    let look = "bg-white border-4 border-accent shadow-md";
+                    page.put("view", id, &circle(pin.at, 20.0, look));
+                }
                 Look::Here(radius) => {
                     let props = circle(pin.at, radius * 2.0, "bg-accent/20");
                     page.put_with("view", id, &props, |page| {
@@ -506,7 +653,7 @@ pub fn over(maps: &Maps) -> Vec<Part> {
 }
 
 /// What can be done with a point of the map
-pub fn popup(event: &[Prop], page: &mut Page) {
+pub fn popup(event: &[Prop], can_add: bool, page: &mut Page) {
     let get = |name| byo_kit::props::get(event, name);
     let mut at = vec![
         val("x", get("client-x").unwrap_or("0")),
@@ -517,10 +664,12 @@ pub fn popup(event: &[Prop], page: &mut Page) {
         let items = [
             ("what", "What is here?"),
             ("from-point", "Directions from here"),
+            ("via-point", "Add a stop here"),
             ("to-point", "Directions to here"),
             ("copy-point", "Copy coordinates"),
         ];
-        for (name, label) in items {
+        let shown = |(name, _): &(&str, &str)| *name != "via-point" || can_add;
+        for (name, label) in items.into_iter().filter(shown) {
             page.put("menu-item", &format!("pop-{name}"), &[val("label", label)]);
         }
     });
@@ -530,7 +679,10 @@ fn menus(maps: &Maps) -> Vec<Part> {
     let is_possible = |name: &str| match name {
         "favorite" | "share" => maps.chosen.is_some(),
         "forget-recent" => !maps.saved.recent.is_empty(),
-        "swap" => maps.is_routing,
+        "swap" => maps.is_routing && !maps.is_following,
+        "add-stop" => maps.can_add_stop(),
+        "follow" => maps.is_following || maps.route().is_some(),
+        "next" | "previous" => maps.is_following,
         "here" => !maps.is_locating,
         _ => true,
     };
@@ -545,6 +697,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
                     }
                     let label = match *name {
                         "favorite" if maps.is_favorite() => "Remove from favorites",
+                        "follow" if maps.is_following => "Stop following",
                         _ => *label,
                     };
                     let mut props = vec![val("label", label)];

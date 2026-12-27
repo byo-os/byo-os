@@ -2,7 +2,9 @@
 
 mod cache;
 mod canvas;
+mod consent;
 mod draw;
+mod follow;
 mod geo;
 mod line;
 mod loader;
@@ -13,8 +15,11 @@ mod settings;
 mod tiles;
 mod web;
 
+use std::cell::Cell;
 use std::io;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
@@ -28,7 +33,9 @@ use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 
 use canvas::Canvas;
+use consent::{About, Consent, Service};
 use draw::{Look, Pin, Row};
+use follow::{Position, Way};
 use geo::{Area, Camera, Place, Wanted};
 use loader::{Loader, News, Server};
 use motion::Mover;
@@ -62,6 +69,12 @@ const NEAR: f64 = 16.0;
 const PINS: usize = 60;
 const STEP: f64 = 80.0;
 const HERE: &str = "Where I am";
+/// How many places a route can have
+const STOPS: usize = 8;
+/// Further from the route than this, in meters, something is wrong.
+const ASTRAY: f64 = 50.0;
+/// If a position is less exact than this, it says nothing about which step comes next.
+const VAGUE: f64 = 150.0;
 /// If the settings don't say anything for this long, nobody does.
 const PATIENCE: Duration = Duration::from_secs(2);
 
@@ -80,6 +93,18 @@ impl Shelf {
     }
 }
 
+/// What someone wants to know from a server. It waits until they have agreed that it is sent.
+#[derive(Debug, Clone, PartialEq)]
+enum Wish {
+    /// For an end of a route, or to look at it
+    Search {
+        text: String,
+        end: Option<usize>,
+    },
+    What(Place),
+    Route,
+}
+
 /// What an answer is about
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Asked {
@@ -94,6 +119,8 @@ enum Input {
     News(News),
     Answer(web::Answer),
     Located(Result<locate::Found, String>),
+    /// The same while someone follows directions
+    Moved(Result<locate::Found, String>),
     End,
 }
 
@@ -103,7 +130,7 @@ struct Maps {
     loader: Loader,
     web: Sender<Question>,
     /// Finds out where the computer is, if someone asks.
-    locate: Box<dyn Fn()>,
+    locate: Box<dyn Fn(locate::Wanted)>,
     language: String,
     began: Instant,
 
@@ -125,9 +152,24 @@ struct Maps {
     asks_end: Option<usize>,
     chosen: Option<Spot>,
     is_routing: bool,
-    ends: [Option<Spot>; 2],
+    /// The start, the stops and the destination, at least two
+    ends: Vec<Option<Spot>>,
     mode: Mode,
-    route: Option<Route>,
+    /// Several ways to get there, and which one is shown
+    routes: Vec<Route>,
+    picked: usize,
+    /// The places that they go through, and those that were asked about last
+    went: Vec<Spot>,
+    asks_about: Vec<Spot>,
+    way: Option<Way>,
+    /// One step after the other is shown.
+    is_following: bool,
+    position: Option<Position>,
+    /// What should be asked, as soon as that is allowed
+    wish: Option<Wish>,
+    consent: Option<Consent>,
+    /// What is in the search field, from someone or a link
+    typed: Option<String>,
     asked: Option<(u64, Asked)>,
     /// How that goes
     note: String,
@@ -140,6 +182,9 @@ struct Maps {
     /// Nothing is left to do.
     is_over: bool,
 
+    /// The settings that nothing was heard about yet. Before that, nobody knows whom to ask, and
+    /// whether that is allowed.
+    waits_for: Vec<&'static str>,
     /// Whether the settings have said where to get tiles. Until then, nobody is asked, as it could be the
     /// wrong one.
     knows_server: bool,
@@ -174,7 +219,7 @@ impl Maps {
         path: Option<PathBuf>,
         loader: Loader,
         web: Sender<Question>,
-        locate: impl Fn() + 'static,
+        locate: impl Fn(locate::Wanted) + 'static,
     ) -> Self {
         let saved = path.as_deref().map(Saved::load).unwrap_or_default();
         let default = |key: &str| {
@@ -195,8 +240,11 @@ impl Maps {
             }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(DOMAIN, APP, "Maps", &settings::CARDS);
         settings.start(&out);
+        let services = [Service::Search, Service::Routes].map(Service::key);
+        let waits_for = SETTINGS.iter().map(|(key, _)| *key).chain(services);
+        let waits_for = waits_for.collect();
         let mut maps = Self {
             out,
             path,
@@ -218,9 +266,18 @@ impl Maps {
             asks_end: None,
             chosen: None,
             is_routing: false,
-            ends: [None, None],
+            ends: vec![None, None],
             mode: Mode::default(),
-            route: None,
+            routes: Vec::new(),
+            picked: 0,
+            went: Vec::new(),
+            asks_about: Vec::new(),
+            way: None,
+            is_following: false,
+            position: None,
+            wish: None,
+            consent: None,
+            typed: None,
             asked: None,
             note: String::new(),
             trouble: String::new(),
@@ -229,6 +286,7 @@ impl Maps {
             copied: None,
             opener: None,
             is_over: false,
+            waits_for,
             knows_server: false,
             server: default("tiles"),
             credit: default("tiles-credit"),
@@ -251,6 +309,8 @@ impl Maps {
             pins: Parts::default(),
             over: Parts::default(),
         };
+        maps.offer(Service::Search);
+        maps.offer(Service::Routes);
         maps.page(draw::window);
         maps.draw();
         maps
@@ -293,10 +353,20 @@ impl Maps {
 
     fn steps(&self) -> &[web::Step] {
         let is_shown = self.is_routing && self.results.is_none();
-        match self.route.as_ref().filter(|_| is_shown) {
+        match self.route().filter(|_| is_shown) {
             Some(route) => &route.steps,
             None => &[],
         }
+    }
+
+    fn route(&self) -> Option<&Route> {
+        self.routes.get(self.picked)
+    }
+
+    /// The step that is shown while following, with its place in the list
+    fn step(&self) -> Option<(usize, &web::Step)> {
+        let i = self.selected.unwrap_or(0);
+        Some((i, self.route()?.steps.get(i)?))
     }
 
     fn rows(&self) -> Vec<Row> {
@@ -315,7 +385,7 @@ impl Maps {
             title: step.text.clone(),
             detail: match step.length < 1.0 {
                 true => String::new(),
-                false => geo::distance(step.length, self.is_imperial),
+                false => format!("Then {}", geo::distance(step.length, self.is_imperial)),
             },
         });
         spots.chain(steps).collect()
@@ -363,7 +433,10 @@ impl Maps {
             add(format!("found{i}"), spot.place, label);
         }
         if self.is_routing {
-            for (end, name) in self.ends.iter().zip(["A", "B"]) {
+            if let Some((_, step)) = self.step().filter(|_| self.selected.is_some()) {
+                add("step".into(), step.place, Look::Step);
+            }
+            for (end, name) in self.ends.iter().zip('A'..) {
                 if let Some(end) = end {
                     add(format!("end{name}"), end.place, Look::Label(name.into()));
                 }
@@ -464,6 +537,22 @@ impl Maps {
     }
 
     fn set(&mut self, key: &str, value: &str) {
+        self.waits_for.retain(|k| *k != key);
+        self.learn_setting(key, value);
+        let services = [Service::Search, Service::Routes];
+        let service = services
+            .into_iter()
+            .find(|s| key == s.key() || key == s.server_key());
+        if let Some(service) = service {
+            self.offer(service);
+        }
+        // It may be allowed now, or for another server than that in the question.
+        if self.wish.is_some() && (service.is_some() || self.consent.is_none()) {
+            self.go_on();
+        }
+    }
+
+    fn learn_setting(&mut self, key: &str, value: &str) {
         match key {
             "tiles" => {
                 self.knows_server = true;
@@ -497,8 +586,158 @@ impl Maps {
     /// There are no settings.
     fn use_defaults(&mut self) {
         for (key, value) in SETTINGS {
-            self.set(key, value);
+            if self.waits_for.contains(&key) {
+                self.set(key, value);
+            }
         }
+        for service in [Service::Search, Service::Routes] {
+            let value = self.settings.get(service.key()).to_owned();
+            self.set(service.key(), &value);
+        }
+    }
+
+    /// Whether the settings may still say something that matters
+    fn waits(&self) -> bool {
+        !self.waits_for.is_empty()
+    }
+
+    // -- Asking others ------------------------------------------------------------
+
+    /// The computer that is asked, if there is one
+    fn host(&self, service: Service) -> Option<String> {
+        web::host(match service {
+            Service::Search => &self.search_server,
+            Service::Routes => &self.route_server,
+        })
+    }
+
+    /// That the settings can also allow it for the server that there is now
+    fn offer(&mut self, service: Service) {
+        let host = self.host(service);
+        let host = host.as_deref().map(|h| (h, "Allowed"));
+        self.settings.offer(service.key(), host, &self.out);
+    }
+
+    fn wants(&mut self, wish: Wish) {
+        self.wish = Some(wish);
+        self.go_on();
+    }
+
+    /// Nobody wants to know it any more.
+    fn drop_wish(&mut self) {
+        self.wish = None;
+        self.close_consent();
+    }
+
+    fn close_consent(&mut self) {
+        if self.consent.take().is_some() {
+            self.page(|page| page.remove("app-window", consent::SHEET));
+        }
+    }
+
+    /// Ask for what someone wants to know, or first whether that may be sent. This is the only place that
+    /// sends anything about people.
+    fn go_on(&mut self) {
+        self.close_consent();
+        if self.waits() {
+            return;
+        }
+        let Some(wish) = self.wish.take() else {
+            return;
+        };
+        let about = match &wish {
+            Wish::Search { text, .. } => About::Text(text.clone(), self.view_area().is_some()),
+            Wish::What(_) => About::Point,
+            Wish::Route => About::Route(self.stops().len()),
+        };
+        let mut consent = Consent {
+            host: String::new(),
+            about,
+            shows_more: false,
+        };
+        let Some(host) = self.host(consent.service()) else {
+            self.note = "The settings have no server for that.".into();
+            return self.draw();
+        };
+        if self.settings.get(consent.service().key()) == host {
+            return self.send(wish);
+        }
+        consent.host = host;
+        self.page(|page| {
+            consent.draw(page);
+            page.focus(consent::BODY, "");
+        });
+        self.consent = Some(consent);
+        self.wish = Some(wish);
+    }
+
+    fn send(&mut self, wish: Wish) {
+        match wish {
+            Wish::Search { text, end } => {
+                self.chosen = None;
+                self.asks_end = end;
+                let area = self.view_area();
+                let url = web::search_url(&self.search_server, &text, area, &self.language);
+                self.ask(Asked::Search(end), url, "Searching…");
+            }
+            Wish::What(place) => {
+                self.leave();
+                let url = web::reverse_url(&self.search_server, place, &self.language);
+                self.ask(Asked::What(place), url, "Searching…");
+            }
+            Wish::Route => {
+                self.asks_about = self.stops();
+                let places: Vec<Place> = self.asks_about.iter().map(|s| s.place).collect();
+                if places.is_empty() {
+                    return;
+                }
+                let url = web::route_url(&self.route_server, self.mode, &places);
+                self.ask(Asked::Route, url, "Finding the way…");
+            }
+        }
+    }
+
+    fn agree(&mut self) {
+        let Some(consent) = &self.consent else {
+            return;
+        };
+        let (key, host) = (consent.service().key(), consent.host.clone());
+        self.settings.set(key, &host, &self.out);
+        // If there is another server now, it asks again.
+        self.go_on();
+    }
+
+    fn refuse(&mut self) {
+        self.drop_wish();
+        self.note = "Nothing was sent.".into();
+        self.draw();
+    }
+
+    fn consent_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        match (id, kind) {
+            (consent::YES, "press") => self.agree(),
+            (consent::NO, "press") | (consent::SHEET, "close") => self.refuse(),
+            (consent::MORE, "press") => {
+                if let Some(consent) = &mut self.consent {
+                    consent.shows_more = !consent.shows_more;
+                    let consent = consent.clone();
+                    self.page(|page| consent.draw(page));
+                }
+            }
+            (consent::SHEET, "configure") => {
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", consent::SHEET, &size));
+                }
+            }
+            // Enter does nothing here, as it was just pressed for the search.
+            (consent::BODY, "keydown") => match get(props, "key") {
+                Some("Escape") => self.refuse(),
+                _ => return false,
+            },
+            _ => return false,
+        }
+        true
     }
 
     // -- Places -----------------------------------------------------------------
@@ -532,8 +771,6 @@ impl Maps {
         if text.is_empty() {
             return self.clear_results();
         }
-        self.chosen = None;
-        self.asks_end = end;
         let known = match geo::read_link(text) {
             Some(Wanted::Search(text)) => return self.search(&text, end),
             Some(Wanted::At(place, _)) => Some(place),
@@ -541,12 +778,14 @@ impl Maps {
         };
         if let Some(place) = known {
             // Nobody has to be asked for that.
+            self.drop_wish();
             self.asked = None;
+            self.chosen = None;
+            self.asks_end = end;
             return self.found(vec![Spot::at(place)]);
         }
-        let area = self.view_area();
-        let url = web::search_url(&self.search_server, text, area, &self.language);
-        self.ask(Asked::Search(end), url, "Searching…");
+        let text = text.to_owned();
+        self.wants(Wish::Search { text, end });
     }
 
     fn clear_results(&mut self) {
@@ -605,7 +844,9 @@ impl Maps {
             self.results = None;
             self.selected = None;
             self.show_spot(&spot);
-            self.ends[end] = Some(spot);
+            if let Some(place) = self.ends.get_mut(end) {
+                *place = Some(spot);
+            }
             return self.find_route();
         }
         self.show_spot(&spot);
@@ -617,15 +858,58 @@ impl Maps {
         self.draw();
     }
 
-    fn find_route(&mut self) {
-        self.route = None;
+    /// All places of the route that are known, or none if it has no start or no destination yet
+    fn stops(&self) -> Vec<Spot> {
+        match &self.ends[..] {
+            [Some(_), .., Some(_)] => self.ends.iter().flatten().cloned().collect(),
+            _ => Vec::new(),
+        }
+    }
+
+    fn forget_routes(&mut self) {
+        self.routes.clear();
+        self.way = None;
+        self.position = None;
+        self.selected = None;
         self.canvas.set_line(Vec::new());
-        let [Some(from), Some(to)] = &self.ends else {
-            self.note.clear();
-            return self.draw();
+    }
+
+    fn find_route(&mut self) {
+        // While someone follows it, they need the old one until there is another.
+        if !self.is_following {
+            self.forget_routes();
+        }
+        self.asked = None;
+        self.note.clear();
+        match self.stops().is_empty() {
+            true => self.drop_wish(),
+            false => self.wants(Wish::Route),
+        }
+        self.draw();
+    }
+
+    /// Show one of the ways to get there.
+    fn pick(&mut self, i: usize) {
+        let Some(route) = self.routes.get(i) else {
+            return;
         };
-        let url = web::route_url(&self.route_server, self.mode, from.place, to.place);
-        self.ask(Asked::Route, url, "Finding the way…");
+        let line = route.line.iter().map(|p| p.point()).collect();
+        let area = Area::around(&route.line);
+        self.way = Some(Way::new(route));
+        self.canvas.set_line(line);
+        self.picked = i;
+        self.position = None;
+        self.selected = None;
+        match (self.is_following, self.here) {
+            (true, Some(here)) => self.arrived(here),
+            (true, None) => self.go_to_step(0),
+            (false, _) => {
+                if let Some(area) = area {
+                    self.show(area);
+                }
+            }
+        }
+        self.draw();
     }
 
     /// With what is known about it already
@@ -634,27 +918,197 @@ impl Maps {
             return;
         }
         self.is_routing = true;
+        self.drop_wish();
         self.results = None;
         self.asks_end = None;
         self.asked = None;
         self.selected = None;
-        let here = self.here.map(|h| Spot {
-            name: HERE.into(),
-            ..Spot::at(h.place)
-        });
-        self.ends = [here, self.chosen.take()];
+        let here = self.here.map(|h| from_here(h.place));
+        self.ends = vec![here, self.chosen.take()];
     }
 
     fn set_end(&mut self, end: usize, spot: Spot) {
         self.begin_route();
         self.asks_end = None;
         self.results = None;
-        self.ends[end] = Some(spot);
+        if let Some(place) = self.ends.get_mut(end) {
+            *place = Some(spot);
+        }
         self.find_route();
+    }
+
+    /// Change which places there are. It only has to be asked again if that makes a difference.
+    fn change_ends(&mut self, change: impl FnOnce(&mut Vec<Option<Spot>>)) {
+        let old = self.stops();
+        change(&mut self.ends);
+        // What was looked for may be for another one now.
+        self.results = None;
+        self.asks_end = None;
+        match self.stops() == old {
+            true => self.draw(),
+            false => self.find_route(),
+        }
+    }
+
+    fn act_on_end(&mut self, name: &str, i: usize) -> bool {
+        let count = self.ends.len();
+        match name {
+            "up" if (1..count).contains(&i) => self.change_ends(|ends| ends.swap(i - 1, i)),
+            "drop" if i < count && count > 2 => self.change_ends(|ends| drop(ends.remove(i))),
+            _ => return false,
+        }
+        true
+    }
+
+    fn can_add_stop(&self) -> bool {
+        self.is_routing && !self.is_following && self.ends.len() < STOPS
+    }
+
+    /// Another stop before the destination
+    fn add_stop(&mut self, spot: Option<Spot>) -> bool {
+        if !self.can_add_stop() {
+            return false;
+        }
+        self.change_ends(|ends| ends.insert(ends.len() - 1, spot));
+        true
+    }
+
+    // -- Following a route --------------------------------------------------------
+
+    fn follow(&mut self) -> bool {
+        if self.is_following {
+            self.stop_following();
+            return true;
+        }
+        if self.route().is_none_or(|r| r.steps.is_empty()) {
+            return false;
+        }
+        self.results = None;
+        self.asks_end = None;
+        self.is_following = true;
+        self.position = None;
+        self.note.clear();
+        (self.locate)(locate::Wanted::Follow);
+        self.go_to_step(self.selected.unwrap_or(0));
+        self.page(|page| page.focus("map", ""));
+        true
+    }
+
+    fn stop_following(&mut self) {
+        if std::mem::take(&mut self.is_following) {
+            (self.locate)(locate::Wanted::Stop);
+            self.position = None;
+            self.note.clear();
+            // They could be those of another route that never came.
+            self.drop_wish();
+            self.asked = None;
+            self.ends = self.went.iter().cloned().map(Some).collect();
+            self.draw();
+        }
+    }
+
+    fn go_to_step(&mut self, i: usize) {
+        let Some(place) = self.steps().get(i).map(|s| s.place) else {
+            return;
+        };
+        self.selected = Some(i);
+        let zoom = self.mover.camera.zoom.max(CLOSE);
+        self.mover.go(Camera::at(place, zoom));
+        self.draw();
+    }
+
+    /// To the next one or the one before, by hand
+    fn turn_page(&mut self, is_next: bool) -> bool {
+        let Some((i, _)) = self.step().filter(|_| self.is_following) else {
+            return false;
+        };
+        match is_next {
+            true => self.go_to_step(i + 1),
+            false => self.go_to_step(i.saturating_sub(1)),
+        }
+        true
+    }
+
+    /// The system says where the computer is while someone follows a route.
+    fn moved(&mut self, found: Result<locate::Found, String>) {
+        if !self.is_following {
+            return;
+        }
+        match found {
+            Ok(found) => {
+                // If someone looks at something else, the map stays there.
+                let size = self.mover.size;
+                let can_see = |place: Place| {
+                    let at = self.mover.camera.to_screen_near(place.point(), size);
+                    (0.0..size.0).contains(&at.0) && (0.0..size.1).contains(&at.1)
+                };
+                let goes_along =
+                    found.accuracy <= VAGUE && self.here.is_none_or(|h| can_see(h.place));
+                self.here = Some(found);
+                self.arrived(found);
+                if goes_along {
+                    let zoom = self.mover.camera.zoom.max(CLOSE);
+                    self.mover.go(Camera::at(found.place, zoom));
+                }
+            }
+            Err(text) => self.note = format!("{text} You can go from step to step yourself."),
+        }
+        self.draw();
+    }
+
+    /// Whether that is too far from the route to say what comes next
+    fn is_astray(&self, position: &Position) -> bool {
+        let accuracy = self.here.map_or(0.0, |h| h.accuracy);
+        position.away > ASTRAY.max(2.0 * accuracy)
+    }
+
+    /// Someone is here on the route now. A step that they look at stays until another one comes next.
+    fn arrived(&mut self, found: locate::Found) {
+        if found.accuracy > VAGUE {
+            self.position = None;
+            self.note = "It is only known roughly where you are.".into();
+            return;
+        }
+        let last = self.position;
+        let along = last.map(|p| p.along);
+        let way = self.way.as_ref();
+        self.position = way.and_then(|w| w.locate(found.place, along));
+        self.note.clear();
+        let Some(now) = self.position else {
+            return;
+        };
+        if self.is_astray(&now) {
+            self.note = "You are off the route.".into();
+            return;
+        }
+        if last.is_none_or(|l| l.next != now.next) {
+            self.selected = Some(now.next);
+        }
+    }
+
+    /// Another route from where they are, through the stops that are still to come
+    fn again(&mut self) -> bool {
+        let Some(here) = self.here.filter(|_| self.is_following) else {
+            return false;
+        };
+        let leg = match (self.position, self.route()) {
+            (Some(at), Some(route)) => route.steps.get(at.next).map(|s| s.leg),
+            _ => self.step().map(|(_, s)| s.leg),
+        };
+        let rest = self.went.iter().skip(leg.unwrap_or(0) + 1).cloned();
+        let ends = std::iter::once(from_here(here.place)).chain(rest);
+        self.ends = ends.map(Some).collect();
+        self.find_route();
+        true
     }
 
     /// Back to where one was before. Returns whether there was something.
     fn back(&mut self) -> bool {
+        self.drop_wish();
+        if self.is_following {
+            self.stop_following();
+            return true;
+        }
         let is_open = self.results.is_some() || self.chosen.is_some() || self.is_routing;
         if !is_open && self.note.is_empty() {
             return false;
@@ -662,12 +1116,16 @@ impl Maps {
         if self.results.take().is_none() {
             self.chosen = None;
             self.is_routing = false;
-            self.route = None;
-            self.ends = [None, None];
-            self.canvas.set_line(Vec::new());
+            self.ends = vec![None, None];
+            self.forget_routes();
         }
         self.clear_results();
         true
+    }
+
+    /// Back to the map, whatever there is
+    fn leave(&mut self) {
+        while self.back() {}
     }
 
     fn answer(&mut self, answer: web::Answer) {
@@ -695,15 +1153,10 @@ impl Maps {
                     self.draw();
                 }
                 Asked::Route => {
-                    let route = web::read_route(&data)?;
-                    let line = route.line.iter().map(|p| p.point()).collect();
-                    self.canvas.set_line(line);
-                    if let Some(area) = Area::around(&route.line) {
-                        self.show(area);
-                    }
-                    self.route = Some(route);
+                    self.routes = web::read_routes(&data)?;
+                    self.went.clone_from(&self.asks_about);
                     self.note.clear();
-                    self.draw();
+                    self.pick(0);
                 }
             }
             Ok(())
@@ -723,9 +1176,7 @@ impl Maps {
                 let zoom = self.mover.camera.zoom.max(CLOSE - 1.0);
                 self.mover.go(Camera::at(found.place, zoom));
                 if self.is_routing && self.ends[0].is_none() {
-                    let spot = Spot::at(found.place);
-                    let name = HERE.into();
-                    self.set_end(0, Spot { name, ..spot });
+                    self.set_end(0, from_here(found.place));
                 }
             }
             Err(text) => self.note = text,
@@ -816,16 +1267,23 @@ impl Maps {
 
     /// A `geo:` link that someone has opened, or something to search for
     fn open(&mut self, text: &str) {
-        self.back();
+        self.leave();
         match geo::read_link(text) {
             Some(Wanted::At(place, zoom)) => {
                 self.chosen = Some(Spot::at(place));
                 self.mover.go(Camera::at(place, zoom.unwrap_or(CLOSE)));
                 self.draw();
             }
-            Some(Wanted::Search(text)) => self.search(&text, None),
-            None => self.search(text, None),
+            Some(Wanted::Search(text)) => self.search_for(&text),
+            None => self.search_for(text),
         }
+    }
+
+    /// It should be in the field, too, as if someone had typed it there.
+    fn search_for(&mut self, text: &str) {
+        self.typed = Some(text.trim().to_owned());
+        self.draw();
+        self.search(text, None);
     }
 
     // -- What people do ---------------------------------------------------------
@@ -840,7 +1298,7 @@ impl Maps {
         match name {
             "find" => {
                 if self.is_routing {
-                    self.back();
+                    self.leave();
                 }
                 self.page(|page| page.focus("find", seat));
             }
@@ -870,32 +1328,34 @@ impl Maps {
                 self.begin_route();
                 self.find_route();
             }
-            "swap" if self.is_routing => {
-                self.ends.swap(0, 1);
-                self.find_route();
+            "swap" if self.is_routing && !self.is_following => {
+                self.change_ends(|ends| ends.reverse());
             }
+            "add-stop" => return self.add_stop(None),
+            "route" => self.find_route(),
+            "follow" => return self.follow(),
+            "next" => return self.turn_page(true),
+            "previous" => return self.turn_page(false),
+            "again" => return self.again(),
             "back" => return self.back(),
-            "settings" => self.settings.show("w", seat, &self.out),
+            "settings" => self.settings.show(seat, &self.out),
             "close" => self.is_over = true,
             "here" if !self.is_locating => {
                 self.is_locating = true;
                 self.note = "Finding out where you are…".into();
-                (self.locate)();
+                (self.locate)(locate::Wanted::Once);
                 self.draw();
             }
-            "what" | "from-point" | "to-point" | "copy-point" => {
+            "what" | "from-point" | "to-point" | "via-point" | "copy-point" => {
                 let Some(place) = self.point else {
                     return false;
                 };
                 match name {
-                    "what" => {
-                        self.back();
-                        let server = &self.search_server;
-                        let url = web::reverse_url(server, place, &self.language);
-                        self.ask(Asked::What(place), url, "Searching…");
-                    }
+                    "what" => self.wants(Wish::What(place)),
+                    "from-point" | "to-point" | "via-point" if self.is_following => return false,
                     "from-point" => self.set_end(0, Spot::at(place)),
-                    "to-point" => self.set_end(1, Spot::at(place)),
+                    "to-point" => self.set_end(self.ends.len() - 1, Spot::at(place)),
+                    "via-point" => return self.add_stop(Some(Spot::at(place))),
                     _ => self.copy(place.label(), seat),
                 }
             }
@@ -932,7 +1392,15 @@ impl Maps {
         }
         let size = self.mover.size;
         let middle = (size.0 / 2.0, size.1 / 2.0);
-        let by = match get(props, "key").unwrap_or_default() {
+        let key = get(props, "key").unwrap_or_default();
+        if self.is_following {
+            match key {
+                "ArrowRight" | "ArrowDown" | "PageDown" | " " => return self.turn_page(true),
+                "ArrowLeft" | "ArrowUp" | "PageUp" => return self.turn_page(false),
+                _ => {}
+            }
+        }
+        let by = match key {
             "ArrowLeft" => (STEP, 0.0),
             "ArrowRight" => (-STEP, 0.0),
             "ArrowUp" => (0.0, STEP),
@@ -984,7 +1452,8 @@ impl Maps {
                 "2" => {
                     let point = self.mover.camera.to_world(at, self.mover.size);
                     self.point = Some(point.place());
-                    self.page(|page| draw::popup(props, page));
+                    let can_add = self.can_add_stop();
+                    self.page(|page| draw::popup(props, can_add, page));
                 }
                 _ => return (false, false),
             },
@@ -1053,11 +1522,7 @@ impl Maps {
         if let Some(spot) = self.spots().get(i).cloned() {
             return self.choose(spot);
         }
-        if let Some(place) = self.steps().get(i).map(|s| s.place) {
-            let zoom = self.mover.camera.zoom.max(CLOSE);
-            self.mover.go(Camera::at(place, zoom));
-        }
-        self.draw();
+        self.go_to_step(i);
     }
 
     fn frame(&mut self, time: Option<f64>) {
@@ -1074,9 +1539,12 @@ impl Maps {
         let at = |name| number(props, name).unwrap_or(0.0);
         let point = (at("x"), at("y"));
         let entered = kind == "change" && has(props, "entered");
+        if id.starts_with(consent::SHEET) {
+            return (self.consent_event(kind, id, props), false);
+        }
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return (true, false),
+            Heard::Window => return (true, false),
             Heard::Changed { key, .. } => {
                 let value = self.settings.get(key).to_owned();
                 self.set(key, &value);
@@ -1130,13 +1598,15 @@ impl Maps {
             }
             ("map", _) => return self.point_at(kind, props, point),
             ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
-            ("find", "change") if entered => self.search(value, None),
-            ("find", "input") if value.is_empty() && self.results.is_some() => {
-                self.clear_results();
+            ("find", "input" | "change") => {
+                // It is still there after looking at a route.
+                self.typed = Some(value.to_owned());
+                if entered {
+                    self.search(value, None);
+                } else if value.is_empty() && self.results.is_some() {
+                    self.clear_results();
+                }
             }
-            ("from", "change") if entered => self.search(value, Some(0)),
-            ("to", "change") if entered => self.search(value, Some(1)),
-            ("find" | "from" | "to", _) => {}
             ("fav-name", "change") => self.rename(value),
             ("shelf", "change") => {
                 self.shelf = match value {
@@ -1145,6 +1615,11 @@ impl Maps {
                 };
                 self.selected = None;
                 self.draw();
+            }
+            ("alternative", "change") => {
+                if let Ok(i) = value.parse() {
+                    self.pick(i);
+                }
             }
             ("mode", "change") => {
                 self.mode = Mode::by_name(value).unwrap_or(self.mode);
@@ -1164,6 +1639,20 @@ impl Maps {
             ("link-fix", "pointerdown") => return (self.open_link(FIX), false),
             _ => match (id.split_once('-'), kind) {
                 (Some(("opt", key)), "change") => self.set(key, value),
+                (Some(("stop", i)), _) => {
+                    if let Ok(i) = i.parse::<usize>()
+                        && entered
+                    {
+                        match value.trim().is_empty() && i < self.ends.len() {
+                            true => self.change_ends(|ends| ends[i] = None),
+                            false => self.search(value, Some(i)),
+                        }
+                    }
+                }
+                (Some((name @ ("up" | "drop"), i)), "press") => {
+                    let i = i.parse().unwrap_or(usize::MAX);
+                    return (self.act_on_end(name, i), false);
+                }
                 (Some(("do" | "side" | "menu" | "pop", name)), "press" | "activate") => {
                     return (self.act(name, seat), false);
                 }
@@ -1237,6 +1726,52 @@ impl Maps {
     }
 }
 
+fn from_here(place: Place) -> Spot {
+    Spot {
+        name: HERE.into(),
+        ..Spot::at(place)
+    }
+}
+
+/// Finds out where the computer is, on threads of their own. Each new wish to follow, or to stop that,
+/// ends the one before.
+fn locator(tell: Sender<Input>) -> impl Fn(locate::Wanted) {
+    let turn = Arc::new(AtomicU64::new(0));
+    move |wanted| {
+        let tell = tell.clone();
+        if wanted == locate::Wanted::Once {
+            std::thread::spawn(move || {
+                let found = |found: locate::Found| {
+                    drop(tell.send(Input::Located(Ok(found))));
+                    false
+                };
+                if let Err(e) = locate::find(found) {
+                    drop(tell.send(Input::Located(Err(e))));
+                }
+            });
+            return;
+        }
+        let own = turn.fetch_add(1, Ordering::Relaxed) + 1;
+        if wanted == locate::Wanted::Stop {
+            return;
+        }
+        let turn = turn.clone();
+        std::thread::spawn(move || {
+            let last = Cell::new(None);
+            let moved = |found: locate::Found| {
+                if turn.load(Ordering::Relaxed) != own {
+                    return false;
+                }
+                last.replace(Some(found)) == Some(found)
+                    || tell.send(Input::Moved(Ok(found))).is_ok()
+            };
+            if let Err(e) = locate::find(moved) {
+                drop(tell.send(Input::Moved(Err(e))));
+            }
+        });
+    }
+}
+
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
@@ -1246,11 +1781,7 @@ fn main() {
     });
     let tell = sender.clone();
     let web = web::start(move |answer| drop(tell.send(Input::Answer(answer))));
-    let tell = sender.clone();
-    let locate = move || {
-        let tell = tell.clone();
-        std::thread::spawn(move || drop(tell.send(Input::Located(locate::find()))));
-    };
+    let locate = locator(sender.clone());
     let out = SharedOut::new(io::stdout());
     let mut maps = Maps::new(out, Some(saved::path()), loader, web, locate);
     std::thread::spawn(move || {
@@ -1264,7 +1795,7 @@ fn main() {
         maps.open(&words.join(" "));
     }
     loop {
-        let input = match maps.knows_server {
+        let input = match maps.knows_server && !maps.waits() {
             true => inputs.recv().map_err(RecvTimeoutError::from),
             false => inputs.recv_timeout(PATIENCE),
         };
@@ -1285,6 +1816,7 @@ fn main() {
             Input::News(news) => maps.learn(news),
             Input::Answer(answer) => maps.answer(answer),
             Input::Located(found) => maps.located(found),
+            Input::Moved(found) => maps.moved(found),
             Input::End => break,
         }
     }

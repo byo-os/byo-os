@@ -13,8 +13,16 @@ all that is sent afterwards:
 | A part of the map can be seen that isn't in the cache, or is old there | The numbers of its tiles, so roughly which place it is, and how close | `tile.openstreetmap.org` |
 | Enter in the search field, or a `geo:` link with a text | The text, which languages the names should be in, and what can be seen, rounded to whole degrees | `nominatim.openstreetmap.org` |
 | *What is here?* | Exactly that point, and the languages | `nominatim.openstreetmap.org` |
-| Directions have a start and a destination | Exactly these two points, and whether it is for a car, a bicycle or on foot | `routing.openstreetmap.de` |
+| Directions have a start and a destination, or *New route from here* | Exactly these points and the stops in between, and whether it is for a car, a bicycle or on foot | `routing.openstreetmap.de` |
 
+**The last three ask first.** Before the first request to one of these servers, a sheet says what would be sent and to whom, and
+nothing is sent before someone presses *Search* or *Get directions*. *Cancel* sends nothing, and it asks again the next time.
+
+- The answer is for searching (also *What is here?*) or for directions, never both.
+- It only counts for the computer that was named. If `search` or `routes` in the settings is on another one, the app asks again. It
+  doesn't follow a server that sends it to another one either.
+- *Settings… › Privacy* takes it back, with *Ask first*.
+- Tiles don't ask, as there is no map without them.
 - The first time, the app shows all of the world. Later, it shows what it did in the end.
 - Nothing is sent while someone types. Coordinates such as `38.7, -9.1` aren't sent to a search at all.
 - They all get the address of the computer on the network, as every server does, and the name of the app, `byo-maps/0.1.0 (BYO/OS
@@ -29,7 +37,8 @@ Mac), which also shows where someone has looked. That folder can be deleted at a
 
 ## Where I am
 
-Only if someone presses the button, and only once each time, the app asks the system. It never asks a website that guesses from
+The app asks the system once if someone presses the button, and again and again while they [follow](#directions) a route, until
+that ends. The position stays on this computer, unless someone uses it for directions. It never asks a website that guesses from
 the address on the network.
 
 - **Linux:** GeoClue, over D-Bus. It decides whether we may know: it asks an *agent*, a program of the desktop, or its settings
@@ -62,13 +71,26 @@ suggestions while typing. Answers are kept until the app ends.
 second, and a link to [report mistakes on the map](https://www.openstreetmap.org/fixthemap). The one of
 OSRM itself is only a demo, so it isn't used.
 
-The policy of Nominatim also says that a tool that writes programs for others shouldn't build it in as a matter of course: it should
-be a deliberate and informed decision of the developer. So whoever ships BYO/OS has to read the policy and decide whether
-`search` stays as it is. Whoever gives BYO/OS to many people should ask these projects, or run servers of their own.
+The policy of Nominatim also says that it should be a deliberate and informed decision to use it. Here it is one of each person: the
+server is only asked after they have agreed to that. Whoever gives BYO/OS to many people should still ask these projects, or run
+servers of their own.
+
+## Directions
+
+They have a start, a destination, and up to 6 stops in between, which can be moved, removed, and added from the map, too. If there are
+several ways, one can choose, but only without stops, as the server doesn't look for others then. All of it is one request.
+
+Each step has an arrow, the name and number of the road, and how far it goes on. Roundabouts have the number of the exit, motorways
+that of theirs and what is on the signs. Ferries, stops and pushing a bicycle are steps, too. A click shows where it is.
+
+*Follow* (Ctrl+Shift+R) shows one step after the other, large. The arrow keys, Space, and Page Up and Down go from one to another. If
+the system says where the computer is, the next step comes by itself, with how far it still is, and the map goes along as long as one
+can see the position (`follow.rs`). More than 50 m away from the route, or twice as far as the position is exact, the app says so. It
+never asks for another route by itself, only with *New route from here*. Without a position, all but that works by hand.
 
 ## Settings
 
-In the domain `maps`. The app has a sheet for the last four (Ctrl+,). The servers are set with
+In the domain `maps`. The app has a sheet for the last six (Ctrl+,). The servers are set with
 `byo-settings write maps …` or the config editor:
 
 | Key | | Without it |
@@ -82,6 +104,8 @@ In the domain `maps`. The app has a sheet for the last four (Ctrl+,). The server
 | `wheel` | `zoom` for a mouse. With `move`, it needs Ctrl or ⌘ for that, and two fingers on a touchpad move the map | `move` |
 | `units` | `metric` or `imperial` | `metric` |
 | `cache-size` | How much of the disk tiles may take, in MB | `500` |
+| `search-allowed` | The computer that may be asked for places without a question, or `ask` | `ask` |
+| `routes-allowed` | The same for directions | `ask` |
 
 Tiles have to be pictures (PNG, JPEG or WebP) with 256 pixels on each side, in the usual projection.
 
@@ -91,8 +115,9 @@ Tiles have to be pictures (PNG, JPEG or WebP) with 256 pixels on each side, in t
 |---|---|
 | Move | Drag, two fingers on a touchpad, or the arrow keys. It goes on for a bit if it was fast |
 | Zoom | Two fingers apart, Ctrl or ⌘ with the wheel, a double click, `+` and `-`. What is between the fingers stays there |
-| Another mouse button | *What is here?*, directions from and to there, and its coordinates |
+| Another mouse button | *What is here?*, directions from, by way of and to there, and its coordinates |
 | Ctrl+F, Ctrl+D, Ctrl+R, Ctrl+L | Search, favorite, directions, where I am |
+| Ctrl+Shift+R, Ctrl+], Ctrl+[ | Follow the route or stop that, next step, previous step |
 | Ctrl+C, Ctrl+Shift+C | Copy the coordinates of the chosen place, or of the middle, or a `geo:` link |
 | Escape | Back |
 
@@ -121,5 +146,5 @@ system, and gets its own process. All that it is told goes through its stdin, an
 
 ## What there isn't
 
-Public transport, traffic, a voice that says where to go, more than one stop, opening hours, maps without
+Public transport, traffic, a voice that says where to go, opening hours, maps without
 a network, changing the map, and suggestions while typing.

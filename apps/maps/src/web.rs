@@ -49,6 +49,8 @@ pub struct Step {
     /// Until the next one, in meters
     pub length: f64,
     pub place: Place,
+    /// Which stop it leads to: 0 is the first one after the start.
+    pub leg: usize,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -57,6 +59,8 @@ pub struct Route {
     pub length: f64,
     /// In seconds
     pub time: f64,
+    /// The most important roads
+    pub via: String,
     pub line: Vec<Place>,
     pub steps: Vec<Step>,
 }
@@ -115,16 +119,26 @@ pub fn reverse_url(server: &str, place: Place, language: &str) -> String {
     )
 }
 
-/// `{mode}` in the address is `car`, `bike` or `foot`.
-pub fn route_url(server: &str, mode: Mode, from: Place, to: Place) -> String {
+/// The way through all of these. `{mode}` in the address is `car`, `bike` or `foot`.
+pub fn route_url(server: &str, mode: Mode, places: &[Place]) -> String {
     let server = server.replace("{mode}", mode.name());
     let server = server.trim_end_matches('/');
-    let at = |p: Place| format!("{:.6},{:.6}", p.lon, p.lat);
+    let at = |p: &Place| format!("{:.6},{:.6}", p.lon, p.lat);
+    let all: Vec<String> = places.iter().map(at).collect();
+    // With stops in between, OSRM only knows one way.
+    let others = places.len() == 2;
     format!(
-        "{server}/{};{}?overview=full&geometries=polyline&steps=true",
-        at(from),
-        at(to)
+        "{server}/{}?overview=full&geometries=polyline&steps=true&alternatives={others}",
+        all.join(";")
     )
+}
+
+/// The computer that an address is on, with its port if it has one
+pub fn host(url: &str) -> Option<String> {
+    let (_, rest) = url.split_once("://")?;
+    let host = rest.split(['/', '?', '#']).next()?;
+    let host = host.rsplit('@').next()?.to_ascii_lowercase();
+    (!host.is_empty()).then_some(host)
 }
 
 /// What people want names to be in, such as `pt-PT,pt,en`
@@ -245,26 +259,89 @@ pub fn read_line(text: &str) -> Option<Vec<Place>> {
     Some(line)
 }
 
-/// What to do at a point, in words
-fn instruction(maneuver: &Value, name: &str) -> (String, &'static str) {
-    const AHEAD: &str = "sf:arrow.up fd:go-up";
+/// What a road is called, with its number
+fn road(step: &Value) -> String {
+    let name = text(&step["name"], 200);
+    let numbers = text(&step["ref"], 40);
+    let numbers: Vec<&str> = numbers.split(';').map(str::trim).collect();
+    let number = numbers.join(", ");
+    match (name.is_empty(), number.is_empty()) {
+        (true, _) => number,
+        (_, true) => name,
+        _ if name.contains(&number) => name,
+        _ => format!("{name} ({number})"),
+    }
+}
+
+/// Where signs say that a road goes to, without its number
+fn towards(step: &Value) -> String {
+    let all = text(&step["destinations"], 200);
+    let places = all.split_once(": ").map_or(&*all, |(_, places)| places);
+    let places: Vec<&str> = places.split(',').map(str::trim).take(2).collect();
+    match places.join(", ") {
+        places if places.is_empty() => places,
+        places => format!(" towards {places}"),
+    }
+}
+
+/// An arrow for a direction, as in the names of OSRM
+fn arrow(modifier: &str) -> &'static str {
+    match modifier {
+        "uturn" => "sf:arrow.uturn.down fd:edit-undo",
+        "slight left" => "sf:arrow.up.left fd:go-previous",
+        "slight right" => "sf:arrow.up.right fd:go-next",
+        "sharp left" => "sf:arrow.turn.down.left fd:go-previous",
+        "sharp right" => "sf:arrow.turn.down.right fd:go-next",
+        "left" => "sf:arrow.turn.up.left fd:go-previous",
+        "right" => "sf:arrow.turn.up.right fd:go-next",
+        _ => "sf:arrow.up fd:go-up",
+    }
+}
+
+const FERRY: &str = "sf:ferry.fill fd:go-next";
+
+/// What to do where a step begins, in words, and an icon for it. `stop` is the number of the stop that
+/// this leads to, if it isn't the destination. `was_ferry` is about the step before.
+fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &'static str) {
+    let maneuver = &step["maneuver"];
     let kind = maneuver["type"].as_str().unwrap_or_default();
     let modifier = maneuver["modifier"].as_str().unwrap_or_default();
-    let icon = match modifier {
-        "uturn" => "sf:arrow.uturn.down fd:edit-undo",
-        m if m.ends_with("left") => "sf:arrow.turn.up.left fd:go-previous",
-        m if m.ends_with("right") => "sf:arrow.turn.up.right fd:go-next",
-        _ => AHEAD,
-    };
-    let onto = |text: &str| match name.is_empty() {
+    let road = road(step);
+    let icon = arrow(modifier);
+    let onto = |text: &str| match road.is_empty() {
         true => text.to_owned(),
-        false => format!("{text} onto {name}"),
+        false => format!("{text} onto {road}"),
+    };
+    let along = |text: &str| match road.is_empty() {
+        true => text.to_owned(),
+        false => format!("{text} along {road}"),
     };
     let side = match modifier {
         m if m.ends_with("left") => "left",
         m if m.ends_with("right") => "right",
         _ => "",
     };
+    if kind == "arrive" {
+        let text = match (stop, side) {
+            (Some(stop), _) => format!("You are at stop {stop}"),
+            (None, "") => "You are there".to_owned(),
+            (None, side) => format!("You are there. It is on the {side}"),
+        };
+        return (text, "sf:flag.checkered fd:emblem-ok");
+    }
+    if step["mode"].as_str() == Some("ferry") {
+        return match road.is_empty() {
+            true => ("Take the ferry".to_owned(), FERRY),
+            false => (format!("Take the ferry “{road}”"), FERRY),
+        };
+    }
+    if was_ferry {
+        return (onto("Leave the ferry"), icon);
+    }
+    if step["mode"].as_str() == Some("pushing bike") {
+        let text = along("Get off and push your bike");
+        return (text, "sf:figure.walk fd:go-up");
+    }
     let turn = match modifier {
         "uturn" => "Turn around".to_owned(),
         "straight" | "" => "Go straight on".to_owned(),
@@ -272,62 +349,113 @@ fn instruction(maneuver: &Value, name: &str) -> (String, &'static str) {
         "sharp left" | "sharp right" => format!("Turn sharply {side}"),
         _ => format!("Turn {side}"),
     };
+    // Where one drives on the left, they turn the other way.
+    let circle = match step["driving_side"].as_str() {
+        Some("left") => "sf:arrow.clockwise fd:view-refresh",
+        _ => "sf:arrow.counterclockwise fd:view-refresh",
+    };
     match kind {
-        "depart" if name.is_empty() => ("Start".to_owned(), AHEAD),
-        "depart" => (format!("Start on {name}"), AHEAD),
-        "arrive" => ("You are there".to_owned(), "sf:flag.fill fd:emblem-ok"),
-        "roundabout" | "rotary" | "exit roundabout" | "exit rotary" => {
-            let text = match maneuver["exit"].as_u64() {
-                Some(exit) => format!("In the roundabout, take exit {exit}"),
-                None => "Leave the roundabout".to_owned(),
+        "depart" if road.is_empty() => ("Start".to_owned(), arrow("")),
+        "depart" => (format!("Start on {road}"), arrow("")),
+        "roundabout" | "rotary" => {
+            let place = match text(&step["rotary_name"], 100) {
+                name if name.is_empty() => "In the roundabout".to_owned(),
+                name => format!("In the roundabout {name}"),
             };
-            (
-                onto(&text),
-                "sf:arrow.triangle.2.circlepath fd:view-refresh",
-            )
+            let text = match maneuver["exit"].as_u64() {
+                Some(exit) => onto(&format!("{place}, take exit {exit}")),
+                None => place,
+            };
+            (text, circle)
         }
-        "merge" => (onto("Merge"), icon),
-        "on ramp" => (onto("Take the ramp"), icon),
-        "off ramp" => (onto("Take the exit"), icon),
-        "fork" if !side.is_empty() => (onto(&format!("Keep {side}")), icon),
-        "new name" | "continue" if side.is_empty() => (onto("Go on"), icon),
+        "exit roundabout" | "exit rotary" => (onto("Leave the roundabout"), circle),
+        "roundabout turn" => (onto(&format!("In the roundabout: {}", lower(&turn))), icon),
+        "merge" => (onto("Merge") + &towards(step), "sf:arrow.merge fd:go-up"),
+        "on ramp" => (onto("Take the ramp") + &towards(step), icon),
+        "off ramp" => {
+            let exit = match text(&step["exits"], 20) {
+                number if number.is_empty() => "Take the exit".to_owned(),
+                number => format!("Take exit {number}"),
+            };
+            (onto(&exit) + &towards(step), icon)
+        }
+        "fork" if !side.is_empty() => (onto(&format!("Keep {side}")) + &towards(step), icon),
+        "new name" | "continue" | "notification" if side.is_empty() && modifier != "uturn" => {
+            (along("Go on"), icon)
+        }
+        "end of road" => (
+            onto(&format!("At the end of the road, {}", lower(&turn))),
+            icon,
+        ),
+        _ if matches!(modifier, "straight" | "") => (along(&turn), icon),
         _ => (onto(&turn), icon),
     }
 }
 
-pub fn read_route(data: &[u8]) -> Result<Route, String> {
+/// For the middle of a sentence
+fn lower(text: &str) -> String {
+    let mut letters = text.chars();
+    let first = letters.next().map(|c| c.to_ascii_lowercase());
+    first.into_iter().chain(letters).collect()
+}
+
+fn read_steps(route: &Value) -> Vec<Step> {
+    let none = Vec::new();
+    let legs = route["legs"].as_array().unwrap_or(&none);
+    let mut all = Vec::new();
+    for (leg, value) in legs.iter().enumerate() {
+        let stop = (leg + 1 < legs.len()).then_some(leg + 1);
+        let mut was_ferry = false;
+        for step in value["steps"].as_array().into_iter().flatten() {
+            let (text, icon) = instruction(step, stop, was_ferry);
+            was_ferry = step["mode"].as_str() == Some("ferry");
+            let at = &step["maneuver"]["location"];
+            let place = number(&at[1]).zip(number(&at[0]));
+            let place = place.and_then(|(lat, lon)| Place::new(lat, lon));
+            let (Some(place), Some(length)) = (place, number(&step["distance"])) else {
+                continue;
+            };
+            all.push(Step {
+                text,
+                icon,
+                length,
+                place,
+                leg,
+            });
+        }
+    }
+    all
+}
+
+fn read_route(route: &Value) -> Option<Route> {
+    let legs = route["legs"].as_array().into_iter().flatten();
+    let via = legs.map(|leg| text(&leg["summary"], 100));
+    let via: Vec<String> = via.filter(|v| !v.is_empty()).collect();
+    Some(Route {
+        length: number(&route["distance"])?,
+        time: number(&route["duration"])?,
+        via: via.join(", "),
+        line: read_line(route["geometry"].as_str()?).filter(|l| l.len() > 1)?,
+        steps: read_steps(route),
+    })
+}
+
+/// The best one first. There is at least one.
+pub fn read_routes(data: &[u8]) -> Result<Vec<Route>, String> {
     let broken = || "The answer makes no sense.".to_owned();
     let all: Value = serde_json::from_slice(data).map_err(|_| broken())?;
     match all["code"].as_str() {
         Some("Ok") => {}
         Some("NoRoute" | "NoSegment") => return Err("There is no way there.".into()),
+        Some("TooBig") => return Err("That is too much for the server.".into()),
         _ => return Err(broken()),
     }
-    let route = &all["routes"][0];
-    let line = route["geometry"].as_str().and_then(read_line);
-    let legs = route["legs"].as_array().into_iter().flatten();
-    let steps = legs.flat_map(|leg| leg["steps"].as_array().into_iter().flatten());
-    let steps = steps.filter_map(|step| {
-        let maneuver = &step["maneuver"];
-        let at = &maneuver["location"];
-        let name = match text(&step["name"], 200) {
-            name if name.is_empty() => text(&step["ref"], 40),
-            name => name,
-        };
-        let (text, icon) = instruction(maneuver, &name);
-        Some(Step {
-            text,
-            icon,
-            length: number(&step["distance"])?,
-            place: Place::new(number(&at[1])?, number(&at[0])?)?,
-        })
-    });
-    Ok(Route {
-        length: number(&route["distance"]).ok_or_else(broken)?,
-        time: number(&route["duration"]).ok_or_else(broken)?,
-        line: line.filter(|l| l.len() > 1).ok_or_else(broken)?,
-        steps: steps.collect(),
-    })
+    let routes = all["routes"].as_array().into_iter().flatten();
+    let routes: Vec<Route> = routes.filter_map(read_route).collect();
+    match routes.is_empty() {
+        true => Err(broken()),
+        false => Ok(routes),
+    }
 }
 
 // -- Asking ---------------------------------------------------------------------
@@ -382,11 +510,11 @@ fn run(questions: &Receiver<Question>, tell: impl Fn(Answer)) {
 fn get(url: &str) -> Result<Vec<u8>, String> {
     let scheme = schemes(url).ok_or("The address of the server isn’t encrypted.")?;
     let output = Command::new("curl")
-        // First, so that nobody's settings count
-        .args(["-q", "--silent", "--globoff", "--location"])
-        .args(["--max-redirs", "3", "--connect-timeout", "10"])
+        // First, so that nobody's settings count. It doesn't go to where the server sends it, as people
+        // have only agreed to this one.
+        .args(["-q", "--silent", "--globoff", "--connect-timeout", "10"])
         .args(["--max-time", "30", "--max-filesize", LARGEST])
-        .args(["--proto", scheme, "--proto-redir", scheme])
+        .args(["--proto", scheme])
         .args(["--user-agent", AGENT])
         .args(["--write-out", "\\n%{http_code}", "--url", url])
         .stdin(Stdio::null())
@@ -406,6 +534,7 @@ fn read_answer(mut data: Vec<u8>) -> Result<Vec<u8>, String> {
         // OSRM says why there is no way.
         400 if data.starts_with(b"{") => Ok(data),
         0 => Err("The server can’t be reached.".into()),
+        300..=399 => Err("The server isn’t at this address any more.".into()),
         403 => Err("The server doesn’t answer this app.".into()),
         429 => Err("The server is busy. Try again in a while.".into()),
         status => Err(format!("The server has a problem ({status}).")),
@@ -436,10 +565,23 @@ mod tests {
         assert!(url.contains("/reverse?format=jsonv2&lat=1.500000&lon=-2.250000&"));
         let server = "https://r.example.org/routed-{mode}/route/v1/driving";
         assert_eq!(
-            route_url(server, Mode::Bike, place(1.0, 2.0), place(3.0, 4.0)),
+            route_url(server, Mode::Bike, &[place(1.0, 2.0), place(3.0, 4.0)]),
             "https://r.example.org/routed-bike/route/v1/driving/2.000000,1.000000;4.000000,3.000000\
-             ?overview=full&geometries=polyline&steps=true"
+             ?overview=full&geometries=polyline&steps=true&alternatives=true"
         );
+        let url = route_url(server, Mode::Car, &[place(1.0, 2.0); 3]);
+        assert!(url.contains("2.000000,1.000000;2.000000,1.000000;2.000000,1.000000?"));
+        assert!(url.ends_with("alternatives=false"), "{url}");
+
+        let is = |url: &str, name: Option<&str>| assert_eq!(host(url).as_deref(), name, "{url}");
+        is(
+            "https://Nominatim.example.org/",
+            Some("nominatim.example.org"),
+        );
+        is("http://localhost:8080", Some("localhost:8080"));
+        is("https://good.org@evil.org/x", Some("evil.org"));
+        is("https:///x", None);
+        is("", None);
     }
 
     #[test]
@@ -508,7 +650,8 @@ mod tests {
                 {"type":"roundabout","exit":2,"modifier":"right","location":[-9.2,38.7]}},
             {"distance":0,"name":"","maneuver":{"type":"arrive","location":[-9.2,38.8]}}
             ]}]}]}"#;
-        let route = read_route(data.as_bytes()).unwrap();
+        let routes = read_routes(data.as_bytes()).unwrap();
+        let route = &routes[0];
         assert_eq!((route.length, route.time), (1200.5, 300.0));
         assert_eq!(route.line.len(), 2);
         let steps: Vec<_> = route.steps.iter().map(|s| &*s.text).collect();
@@ -520,9 +663,95 @@ mod tests {
         ];
         assert_eq!(steps, expected);
         assert_eq!(route.steps[0].place, place(38.7, -9.1));
-        let none = read_route(br#"{"code":"NoRoute","message":"x"}"#);
+        let none = read_routes(br#"{"code":"NoRoute","message":"x"}"#);
         assert_eq!(none.unwrap_err(), "There is no way there.");
-        assert!(read_route(b"{}").is_err() && read_route(b"").is_err());
+        assert!(read_routes(b"{}").is_err() && read_routes(b"").is_err());
+        assert!(read_routes(br#"{"code":"Ok","routes":[]}"#).is_err());
+    }
+
+    #[test]
+    fn words_for_steps() {
+        let says = |step: &str| {
+            let step: Value = serde_json::from_str(step).unwrap();
+            instruction(&step, None, false)
+        };
+        let is = |step: &str, text: &str, icon: &str| {
+            let said = says(step);
+            assert_eq!(said.0, text);
+            assert!(said.1.starts_with(icon), "{text}: {}", said.1);
+        };
+        is(
+            r#"{"name":"Rua A","ref":"N 6;E 1","maneuver":{"type":"turn","modifier":"sharp right"}}"#,
+            "Turn sharply right onto Rua A (N 6, E 1)",
+            "sf:arrow.turn.down.right ",
+        );
+        is(
+            r#"{"name":"","ref":"A 1","destinations":"A 1: Porto, Braga, Vigo","exits":"12",
+                "maneuver":{"type":"off ramp","modifier":"slight right"}}"#,
+            "Take exit 12 onto A 1 towards Porto, Braga",
+            "sf:arrow.up.right ",
+        );
+        is(
+            r#"{"name":"High Street","driving_side":"left","rotary_name":"Magic",
+                "maneuver":{"type":"rotary","exit":3,"modifier":"left"}}"#,
+            "In the roundabout Magic, take exit 3 onto High Street",
+            "sf:arrow.clockwise ",
+        );
+        is(
+            r#"{"name":"","maneuver":{"type":"end of road","modifier":"left"}}"#,
+            "At the end of the road, turn left",
+            "sf:arrow.turn.up.left ",
+        );
+        is(
+            r#"{"name":"","maneuver":{"type":"continue","modifier":"uturn"}}"#,
+            "Turn around",
+            "sf:arrow.uturn.down ",
+        );
+        is(
+            r#"{"name":"Barreiro","mode":"ferry","maneuver":{"type":"notification"}}"#,
+            "Take the ferry “Barreiro”",
+            "sf:ferry.fill ",
+        );
+        is(
+            r#"{"name":"","maneuver":{"type":"arrive","modifier":"right"}}"#,
+            "You are there. It is on the right",
+            "sf:flag.checkered ",
+        );
+        is(
+            r#"{"name":"","ref":"N 4","maneuver":{"type":"new name","modifier":"straight"}}"#,
+            "Go on along N 4",
+            "sf:arrow.up ",
+        );
+        assert_eq!(says(r#"{"maneuver":5}"#).0, "Go straight on");
+    }
+
+    #[test]
+    fn stops_and_ferries() {
+        let step = |mode: &str, kind: &str| {
+            format!(
+                r#"{{"distance":1,"name":"X","mode":"{mode}",
+                    "maneuver":{{"type":"{kind}","location":[1,2]}}}}"#
+            )
+        };
+        let first = [step("ferry", "depart"), step("driving", "notification")].join(",");
+        let first = format!("{first},{}", step("driving", "arrive"));
+        let second = [step("driving", "depart"), step("driving", "arrive")].join(",");
+        let route = format!(
+            r#"{{"distance":5,"duration":6,"geometry":"_p~iF~ps|U_ulLnnqC","legs":[
+                {{"summary":"A 1, N 2","steps":[{first}]}},{{"summary":"","steps":[{second}]}}]}}"#
+        );
+        let data = format!(r#"{{"code":"Ok","routes":[{route},{route}]}}"#);
+        let routes = read_routes(data.as_bytes()).unwrap();
+        assert_eq!((routes.len(), &*routes[1].via), (2, "A 1, N 2"));
+        let steps = routes[0].steps.iter().map(|s| (&*s.text, s.leg));
+        let expected = [
+            ("Take the ferry “X”", 0),
+            ("Leave the ferry onto X", 0),
+            ("You are at stop 1", 0),
+            ("Start on X", 1),
+            ("You are there", 1),
+        ];
+        assert_eq!(steps.collect::<Vec<_>>(), expected);
     }
 
     #[test]
