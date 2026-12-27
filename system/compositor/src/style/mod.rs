@@ -1181,7 +1181,8 @@ pub fn reconcile_text(
         let content = resolved.content.as_deref().unwrap_or_default();
         let lang = props.lang.as_deref();
         let class = props.class.as_deref().unwrap_or_default();
-        let parts = crate::text::split(content, props.spans.as_deref().unwrap_or_default());
+        let spans = props.spans.as_deref().unwrap_or_default();
+        let parts = crate::text::split(content, spans, props.font_family.is_some());
         for (i, (range, classes)) in parts.into_iter().enumerate() {
             let part = &content[range];
             let resolved = match classes.is_empty() {

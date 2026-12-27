@@ -93,7 +93,10 @@ impl Launcher {
                 true => "width",
                 false => "height",
             };
-            self.status.length = number(props, side).unwrap_or(0.0).max(0.0);
+            let length = number(props, side).unwrap_or(0.0).max(0.0);
+            // What is next to it makes room at once, as it would be below it otherwise.
+            self.taskbar.is_still |= length != self.status.length;
+            self.status.length = length;
             // Whoever was there has ended.
             self.status.is_used &= self.status.length > 0.0;
         }

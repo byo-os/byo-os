@@ -728,7 +728,14 @@ impl Daemon {
             always: is(panel, "always"),
             over: text(panel, "over").parse().unwrap_or(0.0_f64).max(0.0),
         });
-        let old = std::mem::replace(&mut self.reserved, reserves.collect());
+        let reserves: Vec<Reserve> = reserves.collect();
+        let start = |daemon: &Self, w: &Window| daemon.free(w.space).at.x;
+        let windows = self.windows.iter();
+        let starts: Vec<(String, f64)> = windows
+            .filter(|(_, w)| w.mode == Mode::Floating && w.is_placed && !w.is_sheet())
+            .map(|(id, w)| (id.clone(), start(self, w)))
+            .collect();
+        let old = std::mem::replace(&mut self.reserved, reserves);
         let is_same = |(a, b): (&Reserve, &Reserve)| {
             Reserve {
                 over: a.over,
@@ -739,7 +746,19 @@ impl Daemon {
             return Ok(());
         }
         self.update_look()?;
-        self.resize_screen(self.size)
+        self.resize_screen(self.size)?;
+        // What wasn't below a panel at the left, such as the one with menus, isn't below a new one either.
+        for (id, before) in starts {
+            let Some(now) = self.windows.get(&id).map(|w| start(self, w)) else {
+                continue;
+            };
+            let window = self.windows.get_mut(&id).expect("it is there");
+            if (before..now).contains(&window.at.x) {
+                window.at.x = now;
+                self.write_position(&id)?;
+            }
+        }
+        Ok(())
     }
 
     /// Where minimized windows go

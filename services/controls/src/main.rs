@@ -271,6 +271,7 @@ impl StdinHandler {
                     "stepper-look",
                     "dialog-padding",
                     "buttons-padding",
+                    "progress-block",
                     "list-padding",
                     "tool-size",
                     "reduced-motion",
@@ -1425,6 +1426,13 @@ impl StdinHandler {
                     Prop::Value { value, .. } => value.parse().ok(),
                     _ => None,
                 }),
+                "progress-block" => {
+                    let block = match prop {
+                        Prop::Value { value, .. } => number(value),
+                        _ => None,
+                    };
+                    self.forms.set_block(&mut self.stdout, block)?;
+                }
                 "tool-size" => {
                     let height = match prop {
                         Prop::Value { value, .. } => number(value),
@@ -2627,6 +2635,23 @@ mod tests {
         has(&out, "+view app_-n-moreline2");
         has(&out, "-view app_-n-side");
         has_not(&out, "skin-stepper-arrow");
+    }
+
+    #[test]
+    fn progress_in_blocks() {
+        let mut t = Test::new();
+        t.send("+appearance settings:look progress-block=10");
+        let out = t.send("?expand 0 app:p kind=progress-bar value=0.52");
+        assert!(out.contains("app_-p-room"), "{out}");
+        // Only whole ones, but at least one, and all of it in the end
+        let out = t.send("!resize 0 app_-p-room width=204 height=12");
+        assert!(out.contains("width=110"), "{out}");
+        let out = t.send("?expand 1 app:p kind=progress-bar value=0.001");
+        assert!(out.contains("width=10\n"), "{out}");
+        let out = t.send("?expand 2 app:p kind=progress-bar value=1");
+        assert!(out.contains("100.0%"), "{out}");
+        let out = t.send("@appearance settings:look ~progress-block");
+        assert!(out.contains("-view app_-p-room"), "{out}");
     }
 
     #[test]

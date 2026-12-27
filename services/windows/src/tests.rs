@@ -274,6 +274,19 @@ fn the_other_edge_stays_when_resizing() {
 }
 
 #[test]
+fn windows_make_room_for_a_panel_at_the_left() {
+    let mut t = Test::new();
+    t.open("a", "width=800 height=300");
+    let before = t.window("a").at;
+    assert!(before.x < 144.0);
+    has(&t.send("+reserve panel:menu-space left=144"), "left=144 ");
+    assert_eq!(t.window("a").at.y, before.y);
+    // It stays there.
+    t.send("-reserve panel:menu-space");
+    assert_eq!(t.window("a").at.x, 144.0);
+}
+
+#[test]
 fn places_survive_a_crash() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300 x=100 y=136");

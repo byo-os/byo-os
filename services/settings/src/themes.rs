@@ -162,11 +162,12 @@ const MOST_ACCENTS: usize = 24;
 const MOST_COLORS: usize = 64;
 
 /// Those of a palette that are in the `appearance` object, too, as daemons calculate with them
-const TOLD: [&str; 8] = [
+const TOLD: [&str; 9] = [
     "backdrop",
     "dialog-padding",
     "buttons-padding",
     "list-padding",
+    "progress-block",
     "toolbar-size",
     "toolbar-md-size",
     "toolbar-sm-size",
@@ -174,7 +175,7 @@ const TOLD: [&str; 8] = [
 ];
 
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 49] = [
+const SIZES: [(&str, f64, f64); 50] = [
     ("font-weight", 300.0, 500.0),
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
@@ -196,6 +197,7 @@ const SIZES: [(&str, f64, f64); 49] = [
     ("menu-padding", 0.0, 16.0),
     ("group-padding", 2.0, 16.0),
     ("buttons-padding", 4.0, 20.0),
+    ("progress-block", 4.0, 40.0),
     ("control-sm-padding", 2.0, 16.0),
     ("control-lg-padding", 4.0, 32.0),
     ("control-xl-padding", 4.0, 40.0),

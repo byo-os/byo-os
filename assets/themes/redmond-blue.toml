@@ -111,6 +111,7 @@ tab-padding = 8
 card-padding = 10
 page-padding = 12
 dialog-padding = 12
+progress-block = 10
 buttons-padding = 6
 status-padding = 4
 stack-padding = 4

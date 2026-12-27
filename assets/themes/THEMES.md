@@ -149,6 +149,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `control-radius`, `check-radius`, `item-radius`, `menu-radius`, `card-radius`, `window-radius` | corners |
 | `control-size`, `control-sm-size`, `control-lg-size`, `control-xl-size`, `check-size`, `item-size`, `track-size` | heights |
 | `caret-size` | how wide carets are, usually 2 |
+| `progress-block` | How wide the blocks are that progress bars are filled with, with the gap after each, so that there are only whole ones. The skin `progress-fill` has to draw them. Without it, bars are filled evenly |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are: usually 52, 48 and 44, depending on the app. Leave a few pixels around `tool-size` |
 | `tool-size`, `tool-wide-size` | How high what is in them is, and how wide a button in a group. Icons get smaller to fit |
 | `document-bar-size`, `document-tab-size`, `list-header-size` | heights of the bar with the tabs of documents, of one of them, and of the names of columns |

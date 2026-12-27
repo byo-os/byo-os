@@ -46,6 +46,10 @@ struct Form {
     is_themed: bool,
     /// Such a switch is held now.
     is_pressed: bool,
+    /// A bar is filled with whole blocks, each as wide as this with the gap after it.
+    block: Option<f64>,
+    /// How much room there is for those
+    room: Option<f64>,
 }
 
 #[derive(Default)]
@@ -55,6 +59,8 @@ pub struct Forms {
     prefixes: HashMap<String, String>,
     /// Those that the theme wants to be made in another way
     themed: HashSet<&'static str>,
+    /// See [`Form::block`]
+    block: Option<f64>,
 }
 
 type Out<'a> = &'a mut dyn Write;
@@ -719,9 +725,28 @@ impl Form {
             self.draw_header(em)?;
             let look = "w-full relative h-track overflow-clip skin-progress-track";
             em.upsert_with("view", &self.part("track"), &[class(look)], |em| {
-                em.upsert("view", &self.part("fill"), &self.fill())
+                let fill = |em: &mut Em| em.upsert("view", &self.part("fill"), &self.fill());
+                if self.block.is_none() {
+                    return fill(em);
+                }
+                let room = [class("w-full h-full"), Prop::val("events", "resize")];
+                em.upsert_with("view", &self.part("room"), &room, fill)
             })
         })
+    }
+
+    /// How wide so much of a bar is, in whole blocks if the theme wants that
+    fn width(&self, done: f64) -> Prop {
+        let blocks = self.block.zip(self.room).filter(|_| done < 1.0);
+        let width = blocks.map(|(block, room)| {
+            let count = (done * room / block).round();
+            let least = if done > 0.0 { 1.0 } else { 0.0 };
+            show(count.max(least) * block)
+        });
+        Prop::val(
+            "width",
+            width.unwrap_or_else(|| format!("{:.1}%", done * 100.0)),
+        )
     }
 
     fn fill(&self) -> [Prop; 2] {
@@ -732,8 +757,12 @@ impl Form {
         };
         match self.done() {
             Some(done) => [
-                class(format!("h-full transition-all duration-300 {skins}")),
-                Prop::val("width", format!("{:.1}%", done * 100.0)),
+                // Blocks come one after the other.
+                class(match self.block {
+                    Some(_) => format!("h-full {skins}"),
+                    None => format!("h-full transition-all duration-300 {skins}"),
+                }),
+                self.width(done),
             ],
             None => {
                 // It is 40 % wide, so the other end is 1.5 times that away.
@@ -744,7 +773,7 @@ impl Form {
                 let moves = "absolute motion-safe:transition-all duration-1000 ease-in-out";
                 [
                     class(format!("h-full {moves} {place} {skins}")),
-                    Prop::val("width", "40%"),
+                    self.width(0.4),
                 ]
             }
         }
@@ -802,8 +831,11 @@ impl Forms {
                 is_at_end: false,
                 is_themed: false,
                 is_pressed: false,
+                block: None,
+                room: None,
             }
         });
+        form.block = self.block;
         form.is_themed = self.themed.contains(form.kind.as_str());
         if !form.props.is_empty() {
             swept = form.sweeps();
@@ -838,6 +870,27 @@ impl Forms {
                 form.is_themed = is_themed;
                 form.is_pressed = false;
                 form.draw_differently(em)?;
+            }
+            Ok(())
+        })
+    }
+
+    /// How wide the blocks are that the theme wants bars to be filled with, if any
+    pub fn set_block(&mut self, out: Out, block: Option<f64>) -> io::Result<()> {
+        let block = block.filter(|b| *b >= 1.0);
+        if self.block == block {
+            return Ok(());
+        }
+        self.block = block;
+        let forms = self.forms.values_mut().filter(|f| f.kind == "progress-bar");
+        frame(out, |em| {
+            for form in forms {
+                form.block = block;
+                form.room = None;
+                form.draw_progress(em)?;
+                if block.is_none() {
+                    em.destroy("view", &form.part("room"))?;
+                }
             }
             Ok(())
         })
@@ -888,6 +941,11 @@ impl Forms {
                     arm(em, &form.part("sweep"), SWEEP)
                 })?;
             }
+            return Ok(true);
+        }
+        if (kind, part.as_str()) == ("resize", "room") {
+            form.room = get("width").and_then(number).filter(|w| *w > 0.0);
+            frame(out, |em| em.patch("view", &form.part("fill"), &form.fill()))?;
             return Ok(true);
         }
         if form.is("disabled") && !matches!(kind, "focus" | "blur") {

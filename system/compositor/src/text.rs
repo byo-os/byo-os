@@ -63,8 +63,10 @@ fn byte_of(text: &str, index: usize) -> usize {
     starts.nth(index).unwrap_or(text.len())
 }
 
-/// The text in parts that have the same classes. There is always one.
-pub fn split(text: &str, spans: &str) -> Vec<(Range<usize>, String)> {
+/// The text in parts that have the same classes. There is always one. Emoji are a part of their own, as
+/// some fonts for text have drawings of them without colors. If the text has a font of its own, that is
+/// asked first for all but those that have to be emoji.
+pub fn split(text: &str, spans: &str, has_own_font: bool) -> Vec<(Range<usize>, String)> {
     let all: Vec<_> = parse_ranges(spans)
         .map(|(r, classes)| (byte_of(text, r.start)..byte_of(text, r.end), classes))
         .filter(|(r, _)| !r.is_empty())
@@ -86,8 +88,10 @@ pub fn split(text: &str, spans: &str) -> Vec<(Range<usize>, String)> {
     if parts.is_empty() {
         parts.push((0..0, String::new()));
     }
-    if text.contains(AS_EMOJI) {
-        parts = parts.into_iter().flat_map(|p| emoji(text, p)).collect();
+    let is_emoji = |c: char| c == AS_EMOJI || !has_own_font && is_usually_emoji(c);
+    if !text.is_ascii() && text.contains(is_emoji) {
+        let split = |part| emoji(text, part, is_emoji);
+        parts = parts.into_iter().flat_map(split).collect();
     }
     parts
 }
@@ -95,8 +99,41 @@ pub fn split(text: &str, spans: &str) -> Vec<(Range<usize>, String)> {
 /// What follows a character that is to be shown as an emoji, even if fonts for text have it: ❤️
 const AS_EMOJI: char = '\u{fe0f}';
 
-/// Take emoji that could be ordinary characters out of a part, as those need another font.
-fn emoji(text: &str, (range, classes): (Range<usize>, String)) -> Vec<(Range<usize>, String)> {
+/// What follows a character that isn't to be shown as an emoji
+const AS_TEXT: char = '\u{fe0e}';
+
+/// Characters that are emoji unless something says otherwise (`Emoji_Presentation` in Unicode)
+#[rustfmt::skip]
+fn is_usually_emoji(char: char) -> bool {
+    match char {
+        '\0'..='\u{2319}' => false,
+        '\u{231a}'..='\u{2b55}' => matches!(char as u32,
+            0x231a..=0x231b | 0x23e9..=0x23ec | 0x23f0 | 0x23f3 | 0x25fd..=0x25fe | 0x2614..=0x2615
+            | 0x2648..=0x2653 | 0x267f | 0x2693 | 0x26a1 | 0x26aa..=0x26ab | 0x26bd..=0x26be
+            | 0x26c4..=0x26c5 | 0x26ce | 0x26d4 | 0x26ea | 0x26f2..=0x26f3 | 0x26f5 | 0x26fa | 0x26fd
+            | 0x2705 | 0x270a..=0x270b | 0x2728 | 0x274c | 0x274e | 0x2753..=0x2755 | 0x2757
+            | 0x2795..=0x2797 | 0x27b0 | 0x27bf | 0x2b1b..=0x2b1c | 0x2b50 | 0x2b55),
+        '\u{1f004}'..='\u{1faff}' => matches!(char as u32,
+            0x1f004 | 0x1f0cf | 0x1f18e | 0x1f191..=0x1f19a | 0x1f1e6..=0x1f1ff | 0x1f201 | 0x1f21a
+            | 0x1f22f | 0x1f232..=0x1f236 | 0x1f238..=0x1f23a | 0x1f250..=0x1f251
+            | 0x1f300..=0x1f320 | 0x1f32d..=0x1f335 | 0x1f337..=0x1f37c | 0x1f37e..=0x1f393
+            | 0x1f3a0..=0x1f3ca | 0x1f3cf..=0x1f3d3 | 0x1f3e0..=0x1f3f0 | 0x1f3f4
+            | 0x1f3f8..=0x1f43e | 0x1f440 | 0x1f442..=0x1f4fc | 0x1f4ff..=0x1f53d
+            | 0x1f54b..=0x1f54e | 0x1f550..=0x1f567 | 0x1f57a | 0x1f595..=0x1f596 | 0x1f5a4
+            | 0x1f5fb..=0x1f64f | 0x1f680..=0x1f6c5 | 0x1f6cc | 0x1f6d0..=0x1f6d2
+            | 0x1f6d5..=0x1f6d8 | 0x1f6dc..=0x1f6df | 0x1f6eb..=0x1f6ec | 0x1f6f4..=0x1f6fc
+            | 0x1f7e0..=0x1f7eb | 0x1f7f0 | 0x1f90c..=0x1f93a | 0x1f93c..=0x1f945
+            | 0x1f947..=0x1f9ff | 0x1fa70..=0x1faff),
+        _ => false,
+    }
+}
+
+/// Take emoji out of a part, as those need another font.
+fn emoji(
+    text: &str,
+    (range, classes): (Range<usize>, String),
+    is_emoji: impl Fn(char) -> bool,
+) -> Vec<(Range<usize>, String)> {
     let chars: Vec<(usize, char)> = text[range.clone()].char_indices().collect();
     // Several can be one: with something around them, a color, or joined to others
     let is_joined = |i: usize| {
@@ -104,7 +141,9 @@ fn emoji(text: &str, (range, classes): (Range<usize>, String)) -> Vec<(Range<usi
         before == '\u{200d}'
             || matches!(
                 char,
-                AS_EMOJI | '\u{200d}' | '\u{20e3}' | '\u{1f3fb}'..='\u{1f3ff}'
+                AS_EMOJI | AS_TEXT | '\u{200d}' | '\u{20e3}' | '\u{1f3fb}'..='\u{1f3ff}'
+                    // Of the flags of parts of countries
+                    | '\u{e0020}'..='\u{e007f}'
             )
     };
     let mut parts: Vec<(Range<usize>, String)> = Vec::new();
@@ -112,8 +151,9 @@ fn emoji(text: &str, (range, classes): (Range<usize>, String)) -> Vec<(Range<usi
     while start < chars.len() {
         let end = (start + 1..chars.len()).find(|i| !is_joined(*i));
         let end = end.unwrap_or(chars.len());
-        let is_emoji = chars[start..end].iter().any(|(_, c)| *c == AS_EMOJI);
-        let look = match is_emoji {
+        let all = &chars[start..end];
+        let is_text = all.get(1).is_some_and(|(_, c)| *c == AS_TEXT);
+        let look = match !is_text && all.iter().any(|(_, c)| is_emoji(*c)) {
             true => format!("{classes} font-emoji").trim_start().to_owned(),
             false => classes.clone(),
         };
@@ -780,7 +820,7 @@ mod tests {
     fn parts_with_the_same_classes() {
         let emoji = "font-emoji";
         assert_eq!(
-            split("a ❤️ 1️⃣2❤b", ""),
+            split("a ❤️ 1️⃣2❤b", "", false),
             [
                 (0..2, String::new()),
                 (2..8, emoji.to_owned()),
@@ -792,11 +832,22 @@ mod tests {
         // One, made of three, and all of it bold
         let family = "👩\u{200d}❤️\u{200d}👨";
         assert_eq!(
-            split(family, "0-9 font-bold"),
+            split(family, "0-9 font-bold", false),
             [(0..family.len(), "font-bold font-emoji".to_owned())]
         );
+        // Usually in color, unless the text says otherwise or has a font of its own
+        let looks = |text, has_own_font| -> Vec<bool> {
+            let parts = split(text, "", has_own_font).into_iter();
+            parts.map(|(_, c)| c == emoji).collect()
+        };
+        assert_eq!(looks("a 😀⭐ b", false), [false, true, false]);
+        assert_eq!(looks("😀", false), [true]);
+        assert_eq!(looks("😀\u{fe0e}", false), [false]);
+        assert_eq!(looks("😀 ❤️", true), [false, true]);
+        assert_eq!(looks("🏴\u{e0067}\u{e0062}\u{e007f}", false), [true]);
+        assert_eq!(looks("→ ✓ ⌘ é 漢", false), [false]);
         let split = |text, spans| -> Vec<(String, String)> {
-            let parts = split(text, spans).into_iter();
+            let parts = split(text, spans, false).into_iter();
             parts.map(|(r, c)| (text[r].to_owned(), c)).collect()
         };
         let part = |text: &str, class: &str| (text.to_owned(), class.to_owned());

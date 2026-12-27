@@ -362,6 +362,7 @@ theirs in the window, too.
 | `overscroll`     | With `off`, what is scrolled stops at its ends, instead of going a bit further and coming back |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |
 | `dialog-padding`, `buttons-padding`, `list-padding` | How much space the theme wants around what is in an `alert` and between its buttons, or around the items of a list, for those who have to calculate with it |
+| `progress-block` | How wide the blocks are that the theme fills progress bars with, if it wants that |
 | `pointer-size`   | How much larger the mouse pointer is, up to `4`        |
 | `pointer-color`  | Its color. Otherwise it is black, with a white outline |
 | `pointer-shake`  | With `off`, it doesn't get larger when it is shaken    |
