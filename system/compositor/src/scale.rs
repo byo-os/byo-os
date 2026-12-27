@@ -13,7 +13,7 @@ use byo::{FromProps, Prop};
 use crate::io::StdoutEmitter;
 use crate::render::detail::{Drawing, Raster};
 use crate::render::layer::MAX_TEXTURE_SIZE;
-use crate::style::theme::Made;
+use crate::screens::Screens;
 
 /// How much larger or smaller everything can be than the display wants
 const SIZES: (f32, f32) = (0.5, 3.0);
@@ -24,7 +24,7 @@ const LEAST: Vec2 = Vec2::new(800.0, 500.0);
 
 /// The most pixels to draw before the last pass. Each takes 12 bytes, or 20 with HDR, so these are
 /// 400 MB. A display in 5K at 1.5 needs 26 million.
-const MOST_PIXELS: f32 = 33_554_432.0;
+pub const MOST_PIXELS: f32 = 33_554_432.0;
 
 /// What is this close to a whole number is one. Nobody can see the difference.
 const CLOSE: f32 = 0.01;
@@ -67,7 +67,7 @@ pub fn whole(scale: f32) -> f32 {
 
 impl Scale {
     /// `base` is what the display wants, and `pixels` are those it has.
-    fn new(base: f32, pixels: UVec2, settings: &DisplaySettingsProps) -> Self {
+    pub fn new(base: f32, pixels: UVec2, settings: &DisplaySettingsProps) -> Self {
         let size = settings.scale.filter(|s| s.is_finite()).unwrap_or(1.0);
         let most = (pixels.as_vec2() / LEAST).min_element().max(base);
         let shown = (base * size.clamp(SIZES.0, SIZES.1)).min(most);
@@ -88,6 +88,19 @@ impl Scale {
             }
         }
         new
+    }
+
+    /// That of what is drawn for several screens. Each has another last pass, see [`crate::screens`].
+    pub fn of_plane(density: f32, is_limited: bool) -> Self {
+        Self {
+            shown: density,
+            drawn: density,
+            is_limited,
+        }
+    }
+
+    pub fn is_limited(&self) -> bool {
+        self.is_limited
     }
 
     /// How many pixels are drawn for one of the display, in each direction. It is only 1 if there is
@@ -121,43 +134,19 @@ impl Scale {
     }
 }
 
-/// PostUpdate system: find out how large everything should be, before anything is laid out.
-pub fn update_scale(
-    settings: Query<(&DisplaySettingsProps, &Made)>,
-    mut windows: Query<&mut Window, With<PrimaryWindow>>,
-    mut scale: ResMut<Scale>,
-) {
-    let Ok(mut window) = windows.single_mut() else {
-        return;
-    };
-    let pixels = window.physical_size();
-    if pixels.min_element() == 0 {
-        return;
-    }
-    let last = settings.iter().max_by_key(|(_, made)| made.0);
-    let settings = last.map(|(props, _)| props.clone()).unwrap_or_default();
-    let base = window.resolution.base_scale_factor();
-    let new = Scale::new(base, pixels, &settings);
-    let instead = (new.shown != base).then_some(new.shown);
-    if window.resolution.scale_factor_override() != instead {
-        window.resolution.set_scale_factor_override(instead);
-    }
-    if new.is_limited && !scale.is_limited {
-        let next = whole(new.shown);
-        warn!("{pixels} at {next} would be too many pixels, so everything is drawn as it is shown");
-    }
-    scale.set_if_neq(new);
-}
-
 /// PostUpdate system: have the main camera draw that many pixels. It still belongs to the window, so
 /// pointers and screenshots find it. Bevy only sets its size when that of the window changes, right
 /// before this.
 pub fn fit_camera(
     scale: Res<Scale>,
+    screens: Res<Screens>,
     windows: Query<&Window, With<PrimaryWindow>>,
     mut cameras: Query<(Entity, &mut Camera, Option<&Drawing>), With<Camera3d>>,
     mut commands: Commands,
 ) {
+    if screens.plane().is_some() {
+        return;
+    }
     let Ok(window) = windows.single() else {
         return;
     };
@@ -188,20 +177,20 @@ pub fn fit_camera(
     }
 }
 
-/// PostUpdate system: a `display` object, for those who need to know its real pixels.
+/// PostUpdate system: a `display` object, for those who need to know the real pixels of the main
+/// screen.
 pub fn tell_display(
     scale: Res<Scale>,
-    windows: Query<&Window, With<PrimaryWindow>>,
+    screens: Res<Screens>,
     emitter: Option<Res<StdoutEmitter>>,
-    mut told: Local<Option<(Scale, UVec2, f32)>>,
+    mut told: Local<Option<(Scale, UVec2, f32, f32)>>,
 ) {
-    let (Ok(window), Some(emitter)) = (windows.single(), emitter) else {
+    let (Some(main), Some(emitter)) = (screens.main(), emitter) else {
         return;
     };
-    let pixels = window.physical_size();
-    let base = window.resolution.base_scale_factor();
-    let new = Some((*scale, pixels, base));
-    if *told == new || pixels.min_element() == 0 {
+    let (pixels, base, shown) = (main.pixels, main.base, main.shown);
+    let new = Some((*scale, pixels, base, shown));
+    if *told == new {
         return;
     }
     *told = new;
@@ -209,7 +198,7 @@ pub fn tell_display(
         Prop::val("width", pixels.x.to_string()),
         Prop::val("height", pixels.y.to_string()),
         Prop::val("pixel-ratio", base.to_string()),
-        Prop::val("scale", scale.shown.to_string()),
+        Prop::val("scale", shown.to_string()),
         Prop::val("drawn-scale", scale.drawn.to_string()),
     ];
     props.extend(scale.is_limited.then(|| Prop::flag("limited")));

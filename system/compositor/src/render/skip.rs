@@ -31,14 +31,15 @@ use bevy::time::TimeReceiver;
 use bevy::transform::components::TransformTreeChanged;
 use bevy::ui::{ComputedUiRenderTargetInfo, ComputedUiTargetCamera};
 use bevy::window::{CursorIcon, RequestRedraw, WindowOccluded};
-use bevy::winit::{EventLoopProxyWrapper, WinitUserEvent};
 
 use crate::buffer::Conversions;
 use crate::frame::FrameRequests;
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::GroupMaterial;
 use crate::render::relief::ReliefMaterial;
+use crate::screens;
 use crate::screenshot::{Parts, ScreenshotRequests};
+use crate::wake::Waker;
 
 /// For how long something may be missing from the screen at most.
 const CORRECTED_AFTER: Duration = Duration::from_millis(250);
@@ -99,8 +100,8 @@ fn forget_redraws(mut redraws: ResMut<Messages<RequestRedraw>>) {
 #[derive(Default)]
 struct Last {
     tick: Option<Tick>,
-    /// What the window was like. The rest of its component changes with the mouse.
-    window: Option<(UVec2, f32)>,
+    /// What the windows were like. The rest of their component changes with the mouse.
+    windows: Vec<(Entity, UVec2, f32)>,
     /// When something was left out since then for the first time.
     skipped: Option<Instant>,
     /// Components that can't be seen.
@@ -115,7 +116,9 @@ impl Last {
         let has_other_picture = has_other_picture(world);
         let has_other_window = self.has_other_window(world);
         let is_new = has_other_picture || has_other_window || self.has_changed(world);
-        if is_new || is_late || is_asked_for(world) {
+        // Whoever has a copy of a screen may need one now, even if nothing is new.
+        let is_copied = screens::is_due(world, is_new || is_late);
+        if is_new || is_late || is_copied || is_asked_for(world) {
             self.tick = Some(world.change_tick());
             self.skipped = None;
             let now = crate::frame::now();
@@ -141,11 +144,13 @@ impl Last {
     }
 
     fn has_other_window(&mut self, world: &mut World) -> bool {
-        let mut windows = world.query::<&Window>();
-        let window = windows.iter(world).next();
-        let window = window.map(|w| (w.physical_size(), w.scale_factor()));
-        let is_other = self.window != window;
-        self.window = window;
+        let mut windows = world.query::<(Entity, &Window)>();
+        let windows = windows.iter(world);
+        let windows = windows.map(|(e, w)| (e, w.physical_size(), w.scale_factor()));
+        let mut windows: Vec<_> = windows.collect();
+        windows.sort_by_key(|(entity, ..)| *entity);
+        let is_other = self.windows != windows;
+        self.windows = windows;
         is_other
     }
 
@@ -251,24 +256,24 @@ fn has_messages<M: Message>(world: &World) -> bool {
 }
 
 fn wake(world: &World) {
-    if let Some(proxy) = world.get_resource::<EventLoopProxyWrapper>() {
-        let _ = proxy.send_event(WinitUserEvent::WakeUp);
+    if let Some(waker) = world.get_resource::<Waker>() {
+        waker.wake();
     }
 }
 
 /// Update once more in a moment, even if nothing happens.
 fn wake_later(world: &World) {
-    if let Some(proxy) = world.get_resource::<EventLoopProxyWrapper>() {
-        wake_after(proxy, CORRECTED_AFTER);
+    if let Some(waker) = world.get_resource::<Waker>() {
+        wake_after(waker, CORRECTED_AFTER);
     }
 }
 
 /// Update once more after that time.
-pub fn wake_after(proxy: &EventLoopProxyWrapper, time: Duration) {
-    let proxy = (**proxy).clone();
+pub fn wake_after(waker: &Waker, time: Duration) {
+    let waker = waker.clone();
     let wake = move || {
         std::thread::sleep(time);
-        let _ = proxy.send_event(WinitUserEvent::WakeUp);
+        waker.wake();
     };
     let thread = std::thread::Builder::new().name("late-frame".into());
     if let Err(e) = thread.spawn(wake) {

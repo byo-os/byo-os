@@ -162,7 +162,7 @@ impl Seats {
         self.pointer_seat.as_deref().filter(|s| !s.is_empty())
     }
 
-    fn own(&self, id: &str) -> String {
+    pub fn own(&self, id: &str) -> String {
         format!("{}:{id}", self.client)
     }
 

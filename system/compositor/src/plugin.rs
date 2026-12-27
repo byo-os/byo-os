@@ -9,7 +9,6 @@ use bevy::render::render_resource::PipelineCache;
 use bevy::render::{Render, RenderApp, RenderSystems};
 use bevy::ui::UiSystems;
 use bevy::window::RequestRedraw;
-use bevy::winit::{EventLoopProxy, EventLoopProxyWrapper, WinitUserEvent};
 
 use crate::commands;
 use crate::events;
@@ -21,10 +20,12 @@ use crate::measure;
 use crate::render::backdrop::GroupPlugin;
 use crate::render::edges;
 use crate::render::group;
+use crate::render::mirror;
 use crate::render::relief;
 use crate::render::skip::NeedsFrame;
 use crate::resize;
 use crate::scale;
+use crate::screens;
 use crate::scroll;
 use crate::scroll_message;
 use crate::style;
@@ -32,6 +33,7 @@ use crate::terminal;
 use crate::transition;
 use crate::tree;
 use crate::tty;
+use crate::wake::Waker;
 
 /// Conversion factor from protocol pixel coordinates to 3D world units (meters).
 /// Computed from the assumed logical PPI: `world_scale = 1.0 / (ppi * 39.3701)`.
@@ -114,10 +116,10 @@ fn redraw_until_ready(app: &mut App) {
         },
     );
 
-    let Some(proxy) = app.world().get_resource::<EventLoopProxyWrapper>() else {
+    let Some(waker) = app.world().get_resource::<Waker>() else {
         return;
     };
-    let proxy: EventLoopProxy<WinitUserEvent> = (**proxy).clone();
+    let waker = waker.clone();
     let needs = app.world_mut().get_resource_or_init::<NeedsFrame>().clone();
     if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
         render_app.add_systems(
@@ -127,7 +129,7 @@ fn redraw_until_ready(app: &mut App) {
                 let is_waiting = pipelines.waiting_pipelines().next().is_some();
                 if std::mem::replace(&mut *was_waiting, is_waiting) || is_waiting {
                     needs.set();
-                    let _ = proxy.send_event(WinitUserEvent::WakeUp);
+                    waker.wake();
                 }
             })
             .in_set(RenderSystems::Cleanup),
@@ -140,10 +142,12 @@ fn redraw_until_ready(app: &mut App) {
 pub fn add_object_systems(app: &mut App) {
     app.init_resource::<style::breakpoint::Breakpoints>()
         .init_resource::<scale::Scale>();
+    screens::build(app);
     app.add_systems(
         PostUpdate,
         (scale::tell_display, scale::fit_camera)
-            .after(scale::update_scale)
+            .after(screens::arrange)
+            .after(screens::fit_plane)
             .after(CameraUpdateSystems)
             .before(UiSystems::Prepare),
     )
@@ -156,7 +160,7 @@ pub fn add_object_systems(app: &mut App) {
         (
             (
                 font::update_fonts,
-                scale::update_scale,
+                screens::arrange,
                 style::theme::update_theme,
                 style::theme::tell_theme,
                 style::breakpoint::inherit,
@@ -166,7 +170,7 @@ pub fn add_object_systems(app: &mut App) {
                 tree::remove_left,
             )
                 .chain(),
-            style::reconcile_view_images,
+            (mirror::find, style::reconcile_view_images).chain(),
             style::reconcile_text,
             tty::update_tty_fonts,
             style::reconcile_tty_style,
@@ -217,6 +221,12 @@ pub fn add_object_systems(app: &mut App) {
     )
     .add_systems(
         PostUpdate,
+        mirror::arrange
+            .after(group::arrange_groups)
+            .before(AssetEventSystems),
+    )
+    .add_systems(
+        PostUpdate,
         edges::draw_edges
             .after(UiSystems::PostLayout)
             .before(AssetEventSystems),
@@ -246,7 +256,8 @@ pub fn add_object_systems(app: &mut App) {
 /// The systems and observers that turn what pointers do into events.
 pub fn add_pointer_events(app: &mut App) {
     use events::observers;
-    app.init_resource::<observers::PointerEnterState>()
+    app.insert_resource(crate::cursor::Shown("default"))
+        .init_resource::<observers::PointerEnterState>()
         .init_resource::<observers::FrameCaptures>()
         .init_resource::<events::lock::PointerLock>()
         .init_resource::<events::drag::Drags>()
@@ -255,6 +266,7 @@ pub fn add_pointer_events(app: &mut App) {
             PreUpdate,
             (
                 events::drag::update_drags,
+                events::drag::place_held,
                 observers::apply_pointer_captures,
                 events::lock::update_lock,
                 events::lock::send_movement,
@@ -289,17 +301,13 @@ pub fn add_seats(app: &mut App) {
 }
 
 /// Startup system: spawn the propagation engine thread.
-fn setup_engine(
-    mut commands: Commands,
-    emitter: Res<io::StdoutEmitter>,
-    proxy: Res<EventLoopProxyWrapper>,
-) {
+fn setup_engine(mut commands: Commands, emitter: Res<io::StdoutEmitter>, waker: Res<Waker>) {
     let capture_state = events::engine::CaptureState::default();
     let (tx, rx) = std::sync::mpsc::channel();
-    let proxy: EventLoopProxy<WinitUserEvent> = (**proxy).clone();
+    let waker = (*waker).clone();
     let on_key_done = move |done| {
         if tx.send(done).is_ok() {
-            let _ = proxy.send_event(WinitUserEvent::WakeUp);
+            waker.wake();
         }
     };
     let handle = events::engine::spawn_engine(emitter.clone(), capture_state.clone(), on_key_done);

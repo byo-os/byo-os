@@ -21,6 +21,7 @@ use crate::pointer::Pointer;
 use crate::render::group::arrange_groups;
 use crate::render::skip::Drawn;
 use crate::scale::Scale;
+use crate::screens::{Screens, window_of_mouse};
 
 pub struct ScreenshotPlugin;
 
@@ -182,9 +183,11 @@ pub struct Screen<'w, 's> {
             &'static Window,
             Option<&'static CursorIcon>,
             &'static CursorOptions,
+            Entity,
+            Has<PrimaryWindow>,
         ),
-        With<PrimaryWindow>,
     >,
+    screens: Res<'w, Screens>,
     locked: Option<Res<'w, crate::locked::Locked>>,
     display: Res<'w, Scale>,
     images: Res<'w, Assets<Image>>,
@@ -219,15 +222,22 @@ pub fn take(
             parts.time = Some(screen.drawn.last);
         }
     }
-    let window = screen.windows.single().ok();
-    let spot = window.and_then(|w| w.0.physical_cursor_position());
+    let all = screen.windows.iter().map(|w| (w.3, w.0, w.4));
+    let window = window_of_mouse(all).and_then(|w| screen.windows.get(w).ok());
+    let plane = screen.screens.plane().cloned();
+    // With several screens, it counts on all of them.
+    let cursor = match &plane {
+        Some(_) => screen.screens.mouse_drawn(),
+        None => window.and_then(|w| w.0.physical_cursor_position()),
+    };
+    let spot = cursor;
     let last = &mut screen.last_pointer.bypass_change_detection().spot;
     *last = spot.map(|s| s.as_ivec2()).or(*last);
     let spot = last.or_else(|| Some(window?.0.physical_size().as_ivec2() / 2));
     let spot = spot.unwrap_or_default();
     let window = window.filter(|w| w.2.visible);
-    let pointer = window.and_then(|(window, icon, _)| {
-        let at = window.physical_cursor_position()?.as_ivec2();
+    let pointer = window.and_then(|(_, icon, ..)| {
+        let at = cursor?.as_ivec2();
         Some((at, icon.cloned().unwrap_or_default()))
     });
     let has_moved = pointer != screen.last_pointer.at;
@@ -267,7 +277,8 @@ pub fn take(
             continue;
         };
         let half = node.size() / 2.0;
-        let corners = [-half, half].map(|p| transform.transform_point2(p).max(Vec2::ZERO));
+        let least = plane.as_ref().map_or(Vec2::ZERO, |p| p.min.as_vec2());
+        let corners = [-half, half].map(|p| transform.transform_point2(p).max(least));
         let whole = display.on_display(Rect::from_corners(corners[0], corners[1]));
         let secrets = screen.secrets.rects(None);
         let secrets = secrets.into_iter().map(|r| display.on_display(r));
@@ -282,7 +293,7 @@ pub fn take(
         };
         parts.push(Part {
             seq,
-            area: Rect::from_corners(part.min.round(), part.max.round()),
+            area: Rect::from_corners(part.min.round() - least, part.max.round() - least),
             has_pointer,
             secrets: secrets.collect(),
             alone: None,
@@ -290,6 +301,7 @@ pub fn take(
         });
     }
     if !parts.is_empty() {
+        let origin = plane.as_ref().map_or(Vec2::ZERO, |p| p.min.as_vec2());
         let has_pointer = parts.iter().any(|p| p.has_pointer);
         if has_pointer {
             screen.last_pointer.at.clone_from(&pointer);
@@ -300,12 +312,14 @@ pub fn take(
                 let pointer = Pointer::of(&icon, &screen.images, density).map(Arc::new);
                 *known = Some((icon, density, pointer));
             }
-            Some((at, known.as_ref()?.2.clone()?))
+            Some((at - origin.as_ivec2(), known.as_ref()?.2.clone()?))
         });
-        let parts = Parts::new(parts, pointer, Vec2::ZERO, scale);
-        commands
-            .spawn((Screenshot::primary_window(), parts))
-            .observe(answer);
+        let parts = Parts::new(parts, pointer, origin, scale);
+        let picture = match &plane {
+            Some(plane) => Screenshot::image(plane.image.clone()),
+            None => Screenshot::primary_window(),
+        };
+        commands.spawn((picture, parts)).observe(answer);
         redraw.write(RequestRedraw);
     } else if !waiting.is_empty() {
         // It is ready some time after the frame, and only an update finds out. The renderer

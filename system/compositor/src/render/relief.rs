@@ -15,6 +15,7 @@ use bevy::window::PrimaryWindow;
 use super::group::Effects;
 use crate::props::types::ByoShadow;
 use crate::scale::Scale;
+use crate::screens::Screens;
 use crate::style::theme;
 
 /// How wide the edge is for its height
@@ -122,7 +123,7 @@ pub fn draw_reliefs(
         Option<&MaterialNode<ReliefMaterial>>,
     )>,
     windows: Query<&Window, With<PrimaryWindow>>,
-    display: Res<Scale>,
+    (display, screens): (Res<Scale>, Option<Res<Screens>>),
     mut materials: ResMut<Assets<ReliefMaterial>>,
     mut commands: Commands,
 ) {
@@ -133,6 +134,10 @@ pub fn draw_reliefs(
     let pointer = pointer.filter(|_| !theme::current().has_reduced_motion);
     // In pixels that are drawn, as everything else
     let pointer = pointer.map(|at| at * display.ratio());
+    let pointer = match screens.filter(|s| s.plane().is_some()) {
+        Some(screens) => (screens.mouse_drawn()).filter(|_| !theme::current().has_reduced_motion),
+        None => pointer,
+    };
     for (entity, effects, background, node, transform, old) in &nodes {
         let bubble = bubble_strength(effects.bubble);
         let is_raised = effects.relief.abs() >= 0.01 && !background.0.is_fully_transparent();

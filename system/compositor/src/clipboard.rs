@@ -21,6 +21,7 @@ use bevy::window::{PrimaryWindow, RawHandleWrapper};
 
 use crate::events::seat::client_name;
 use crate::io::StdoutEmitter;
+use crate::screens::has_focus;
 use exchange::{Exchange, Host, Input};
 
 /// Only for a window. There is no other system around it if it is all that there is.
@@ -63,12 +64,14 @@ fn watch_window(
     outside: Res<Outside>,
     emitter: Res<StdoutEmitter>,
     windows: Query<(&Window, &RawHandleWrapper), With<PrimaryWindow>>,
+    all: Query<&Window>,
     mut was_focused: Local<Option<bool>>,
 ) {
-    let Ok((window, handle)) = windows.single() else {
+    let Ok((_, handle)) = windows.single() else {
         return;
     };
-    if *was_focused == Some(window.focused) {
+    let is_focused = has_focus(&all);
+    if *was_focused == Some(is_focused) {
         return;
     }
     if was_focused.is_none()
@@ -76,8 +79,8 @@ fn watch_window(
     {
         start(handle, inputs, emitter.clone());
     }
-    *was_focused = Some(window.focused);
-    let _ = outside.feed.0.send(Input::Focus(window.focused));
+    *was_focused = Some(is_focused);
+    let _ = outside.feed.0.send(Input::Focus(is_focused));
 }
 
 fn start(_handle: &RawHandleWrapper, inputs: Receiver<Input>, emitter: StdoutEmitter) {

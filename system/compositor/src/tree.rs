@@ -43,6 +43,8 @@ pub struct ByoNode {
     pub class_order: Option<i32>,
     /// Those with more are in front of their siblings, wherever they are in the layout.
     pub z: i32,
+    /// The screen that it is on, if it is at the top level. Without one, that is the main one.
+    pub screen: Option<String>,
     pub parent: Option<Entity>,
     /// Children in document order.
     pub children: Vec<Entity>,
@@ -57,6 +59,7 @@ impl ByoNode {
             order_prop: None,
             class_order: None,
             z: 0,
+            screen: None,
             parent: None,
             children: Vec::new(),
         }

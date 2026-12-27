@@ -22,6 +22,7 @@ use crate::events::observers::pointer_id_to_i64;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::scale;
+use crate::screens::window_of_mouse;
 use crate::style::resolve_view_props;
 use crate::style::theme::{AppearanceProps, Made};
 
@@ -172,8 +173,8 @@ const RING: f32 = 24.0;
 const SPEED: f32 = 1.0;
 
 /// Whether someone moves the pointer back and forth
-#[derive(Default)]
-struct Shaking {
+#[derive(Debug, Default)]
+pub struct Shaking {
     /// When it turned around
     turns: VecDeque<Duration>,
     is_right: bool,
@@ -185,7 +186,7 @@ struct Shaking {
 }
 
 impl Shaking {
-    fn moved(&mut self, x: f32, now: Duration) {
+    pub fn moved(&mut self, x: f32, now: Duration) {
         let further = if self.is_right {
             x - self.furthest
         } else {
@@ -208,6 +209,11 @@ impl Shaking {
         if self.turns.len() >= TURNS {
             self.last = now;
         }
+    }
+
+    /// Whether it was shaken when it moved last
+    pub fn is_shaken(&self) -> bool {
+        self.turns.len() >= TURNS
     }
 
     /// Returns how much larger it is, and whether that is still changing.
@@ -321,6 +327,10 @@ fn name_of(icon: SystemCursorIcon) -> &'static str {
     }
 }
 
+/// What the pointer looks like now, in CSS. Those who show screens elsewhere have one of their own.
+#[derive(Resource, PartialEq)]
+pub struct Shown(pub &'static str);
+
 /// How pointers should look
 #[derive(SystemParam)]
 pub struct Pointers<'w, 's> {
@@ -404,18 +414,22 @@ pub fn update_cursor(
     buttons: Res<ButtonInput<MouseButton>>,
     mut pressed: Local<Option<Entity>>,
     mut pointers: Pointers,
-    mut windows: Query<
-        (Entity, &Window, Option<&CursorIcon>, &mut CursorOptions),
-        With<PrimaryWindow>,
-    >,
+    mut windows: Query<(
+        Entity,
+        &Window,
+        Option<&CursorIcon>,
+        &mut CursorOptions,
+        Has<PrimaryWindow>,
+    )>,
+    mut shown: Option<ResMut<Shown>>,
 ) {
-    let Ok((entity, window, icon, mut options)) = windows.single_mut() else {
-        return;
-    };
+    let all = windows
+        .iter()
+        .map(|(e, window, .., is_main)| (e, window, is_main));
+    let found = window_of_mouse(all).and_then(|w| windows.get_mut(w).ok());
     // The one in front.
     let hits = hover.get(&PointerId::Mouse);
     let front = hits.and_then(|h| h.iter().min_by(|a, b| a.1.depth.total_cmp(&b.1.depth)));
-    let primary = entity;
     let mut entity = front.map(|(entity, _)| *entity);
     let dragged = entity.and_then(|e| drags.cursor(e));
     let mut cursor = dragged.map(|c| Cursor::Icon(c.into()));
@@ -435,13 +449,23 @@ pub fn update_cursor(
             && (props.cursor.is_some() || props.class.is_some())
             && let Some(name) = resolve_view_props(props).cursor
         {
-            let by = shrinking(window);
+            let by = found.as_ref().map_or(1.0, |w| shrinking(w.1));
             cursor = parse(&name, &ids, &pictures, by, &mut known, &mut images);
             break;
         }
         entity = parents.get(e).ok().map(|p| p.parent());
     }
     let cursor = cursor.unwrap_or(Cursor::Icon(SystemCursorIcon::Default.into()));
+    if let Some(shown) = &mut shown {
+        shown.set_if_neq(Shown(match &cursor {
+            Cursor::Hidden => "none",
+            Cursor::Icon(CursorIcon::System(icon)) => name_of(*icon),
+            Cursor::Icon(_) => "custom",
+        }));
+    }
+    let Some((in_window, window, icon, mut options, _)) = found else {
+        return;
+    };
     let visible = cursor != Cursor::Hidden;
     if options.visible != visible {
         options.visible = visible;
@@ -451,7 +475,7 @@ pub fn update_cursor(
         let density = window.resolution.base_scale_factor();
         let new = pointers.icon(new, density, &mut images);
         if icon != Some(&new) {
-            commands.entity(primary).insert(new);
+            commands.entity(in_window).insert(new);
         }
     }
 }

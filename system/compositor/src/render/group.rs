@@ -50,10 +50,12 @@ use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
 
 use super::detail::{self, Drawing, Raster, TEXTURE_STEP};
 use super::layer::MAX_TEXTURE_SIZE;
+use super::mirror::Mirrored;
 use crate::capture::{self, Alone};
 use crate::props::layer::LayerProps;
 use crate::props::types::ByoTextureFormat;
 use crate::props::view::ViewProps;
+use crate::screens::Screens;
 use crate::style::edges::Edges;
 use crate::style::tailwind::TransformStyle;
 use crate::tree::ByoNode;
@@ -260,6 +262,10 @@ struct Capture {
 /// Beyond this many standard deviations, one can't see a shadow. As in `blur.wgsl`.
 const SHADOW_REACH: f32 = 2.5;
 
+/// What others show is drawn so much earlier than everything else, with all that is in it, so that they
+/// have the same picture of it. Nothing is in as many groups.
+const EARLIER: isize = 10_000;
+
 /// A layer that takes part in the layout of what it is in. It always has a group.
 #[derive(Component)]
 pub struct NestedLayer;
@@ -426,7 +432,7 @@ impl UiMaterial for GroupMaterial {
     }
 }
 
-fn texture(size: UVec2, format: TextureFormat) -> Image {
+pub(super) fn texture(size: UVec2, format: TextureFormat) -> Image {
     let mut image = Image::new_uninit(
         Extent3d {
             width: size.x,
@@ -477,7 +483,7 @@ pub fn update_groups(
             &Effects,
             &UiTransform,
             Has<NestedLayer>,
-            Has<Alone>,
+            (Has<Alone>, Has<Mirrored>),
             Has<Group>,
         ),
         With<Node>,
@@ -485,9 +491,9 @@ pub fn update_groups(
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<GroupMaterial>>,
 ) {
-    for (entity, effects, transform, nested, alone, has_group) in &nodes {
-        let needs_group =
-            nested || alone || effects.needs_group() || detail::is_small(transform.scale);
+    for (entity, effects, transform, nested, (alone, mirrored), has_group) in &nodes {
+        let is_apart = nested || alone || mirrored;
+        let needs_group = is_apart || effects.needs_group() || detail::is_small(transform.scale);
         if needs_group == has_group {
             continue;
         }
@@ -599,6 +605,8 @@ struct Arrangement {
     /// The camera of the window, or of the plane of an outer layer.
     base_camera: Entity,
     depth: isize,
+    /// It is what others show, or in that.
+    is_early: bool,
     /// What the nodes in it cover.
     bounds: Rect,
 }
@@ -634,7 +642,8 @@ pub fn arrange_groups(
         With<Node>,
     >,
     groups: Query<(&Group, &Effects, Option<&LayerProps>)>,
-    alone: Query<(), With<Alone>>,
+    // Whether it is drawn on its own for a picture, or because others show it
+    alone: Query<Has<Alone>, Or<(With<Alone>, With<Mirrored>)>>,
     mut targets: Query<&mut ComputedUiTargetCamera, With<Node>>,
     infos: Query<&ComputedUiRenderTargetInfo>,
     hdr: Query<(), With<Hdr>>,
@@ -661,7 +670,7 @@ pub fn arrange_groups(
     mut materials: ResMut<Assets<GroupMaterial>>,
     device: Option<Res<RenderDevice>>,
     mut commands: Commands,
-    mut had_groups: Local<bool>,
+    (mut had_groups, screens): (Local<bool>, Option<Res<Screens>>),
 ) {
     // Without groups, Bevy's own choice of cameras is right.
     if groups.is_empty() && !std::mem::take(&mut *had_groups) {
@@ -687,12 +696,14 @@ pub fn arrange_groups(
                 camera_of(&found, inside),
                 inside.map_or(0, |g| found[g].depth),
             );
+            let is_mirrored = alone.get(entity).is_ok_and(|is_picture| !is_picture);
             found.push(Arrangement {
                 entity,
                 camera: group.camera,
                 parent_camera,
                 base_camera,
                 depth: depth + 1,
+                is_early: is_mirrored || inside.is_some_and(|g| found[g].is_early),
                 bounds: Rect::EMPTY,
             });
             inside = Some(found.len() - 1);
@@ -784,12 +795,15 @@ pub fn arrange_groups(
         }
     }
 
-    let screen_of = |info: &ComputedUiRenderTargetInfo| {
-        Rect::from_corners(Vec2::ZERO, info.physical_size().as_vec2())
+    // What the main camera draws, or an outer layer
+    let screen_of = |info: &ComputedUiRenderTargetInfo, camera: Entity| {
+        let all = screens.as_ref().and_then(|s| s.drawn_by(camera));
+        all.unwrap_or_else(|| Rect::from_corners(Vec2::ZERO, info.physical_size().as_vec2()))
     };
     // What isn't on the screen can have a shadow that is.
-    let seen = |bounds: Rect, effects: &Effects, info: &ComputedUiRenderTargetInfo| {
-        let screen = screen_of(info);
+    let seen = |arrangement: &Arrangement, effects: &Effects, info: &ComputedUiRenderTargetInfo| {
+        let bounds = arrangement.bounds;
+        let screen = screen_of(info, arrangement.base_camera);
         let nearby = effects.drawn_rect(screen, info.scale_factor());
         bounds.intersect(nearby.union(screen))
     };
@@ -805,7 +819,7 @@ pub fn arrange_groups(
                     let node = aabb(transform, node.size / 2.0);
                     capture::reach(arrangement.bounds, node, info.scale_factor())
                 }
-                false => seen(arrangement.bounds, effects, info),
+                false => seen(arrangement, effects, info),
             };
             (!bounds.is_empty()).then_some(bounds)
         })
@@ -855,12 +869,13 @@ pub fn arrange_groups(
             let (_, effects, _) = groups.get(arrangement.entity).ok()?;
             let (node, transform, _, _, clip, ..) = nodes.get(arrangement.entity).ok()?;
             let info = infos.get(arrangement.entity).ok()?;
-            if !effects.has_backdrop() || seen(arrangement.bounds, effects, info).is_empty() {
+            if !effects.has_backdrop() || seen(arrangement, effects, info).is_empty() {
                 return None;
             }
             let scale = info.scale_factor();
             let look = effects.capture(scale);
-            let rect = clipped(aabb(transform, node.size / 2.0), clip).intersect(screen_of(info));
+            let screen = screen_of(info, arrangement.base_camera);
+            let rect = clipped(aabb(transform, node.size / 2.0), clip).intersect(screen);
             Some(Glass {
                 group: i,
                 camera: arrangement.parent_camera,
@@ -945,7 +960,7 @@ pub fn arrange_groups(
             continue;
         };
 
-        let is_alone = alone.contains(arrangement.entity);
+        let is_alone = alone.get(arrangement.entity).unwrap_or_default();
         let is_visible = placed[i].is_some();
         visible.set_if_neq(if is_visible {
             InheritedVisibility::VISIBLE
@@ -1011,8 +1026,10 @@ pub fn arrange_groups(
             });
         }
         // Inner groups first, and all before the planes and the window.
-        if camera.order != -1 - arrangement.depth {
-            camera.order = -1 - arrangement.depth;
+        let earlier = if arrangement.is_early { EARLIER } else { 0 };
+        let order = -1 - arrangement.depth - earlier;
+        if camera.order != order {
+            camera.order = order;
         }
         origin.set_if_neq(GroupOrigin(region.min));
         drawing.set_if_neq(new);
@@ -1293,7 +1310,7 @@ fn share_captures(glass: &[Glass]) -> Vec<Shared> {
 }
 
 /// Give an image another size or format. Returns whether that was necessary.
-fn resize(
+pub(super) fn resize(
     images: &mut Assets<Image>,
     handle: &Handle<Image>,
     size: UVec2,

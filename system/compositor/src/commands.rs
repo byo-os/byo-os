@@ -12,9 +12,9 @@ use byo::tree::arrange_children;
 
 use crate::buffer::{self, BufferProps};
 use crate::components::*;
-use crate::events::drag::{self, DragProps};
+use crate::events::drag::{self, DragProps, DragWatcherProps, Drags, HoldProps};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
-use crate::events::seat::{KeyBindingsProps, SeatInput, SeatMember, Seats};
+use crate::events::seat::{KeyBindingsProps, POINTER, SeatInput, SeatMember, Seats};
 use crate::events::shortcut::ShortcutProps;
 use crate::font::{FontLibraryProps, FontProps};
 use crate::frame::FrameRequests;
@@ -31,6 +31,9 @@ use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::render::window::WindowRender;
 use crate::scale::DisplaySettingsProps;
+use crate::screens::{
+    self, CopyProps, RemoteInput, RemoteStep, ScreenSettingsProps, Screens, VirtualScreenProps,
+};
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::look::{PaletteProps, SkinProps};
 use crate::style::tailwind::class_order;
@@ -145,6 +148,10 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     arrange_children(&mut node.children, &mentioned);
                     unsorted.insert(target);
                 }
+            }
+
+            byo::Command::Ack { kind, seq, .. } if kind.as_str() == "frame" => {
+                screens::answer_ack(world, *seq);
             }
 
             byo::Command::Ack { kind, seq, props } => {
@@ -302,6 +309,28 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             }
 
             byo::Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if is_own_pointer(world, target) => {
+                if let Some(step) = RemoteStep::from_message(kind.as_str(), props) {
+                    world.resource_mut::<RemoteInput>().0.push(step);
+                }
+            }
+
+            byo::Command::Message { kind, target, .. }
+                if matches!(kind.as_str(), "add" | "remove") =>
+            {
+                let id = target.split_once(':').map_or(&**target, |(_, id)| id);
+                let wish = match kind.as_str() {
+                    "add" => screens::Wish::Add,
+                    _ => screens::Wish::Remove(id.to_owned()),
+                };
+                world.resource_mut::<Screens>().wishes.push(wish);
+            }
+
+            byo::Command::Message {
                 kind: byo::protocol::MessageKind::ScrollTo,
                 target,
                 props,
@@ -354,6 +383,18 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                         byo_id: target.to_string(),
                         pointer: prop_f32(props, "pointer-id").map(|id| id as i64),
                     });
+                }
+            }
+
+            byo::Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if kind.as_str() == "carry" => {
+                if let Some(mut drags) = world.get_resource_mut::<Drags>() {
+                    let pointer = prop_f32(props, "pointer-id").map(|id| id as i64);
+                    drags.carry(target.to_string(), pointer);
                 }
             }
 
@@ -476,6 +517,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         node.order_prop = None;
         node.class_order = None;
         node.z = 0;
+        node.screen = None;
     }
     for prop in props {
         let value = match prop {
@@ -486,6 +528,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
             "order" => node.order_prop = value.and_then(|v| v.parse().ok()),
             "class" => node.class_order = value.and_then(class_order),
             "z" => node.z = value.and_then(|v| v.parse().ok()).unwrap_or(0),
+            "screen" => node.screen = value.map(str::to_owned),
             _ => {}
         }
     }
@@ -520,10 +563,22 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
             set_component::<SeatMember>(world, entity, props, replace);
         }
         "drag" => set_component::<DragProps>(world, entity, props, replace),
+        "drag-watcher" => set_component::<DragWatcherProps>(world, entity, props, replace),
+        "hold" => {
+            set_component::<ViewProps>(world, entity, props, replace);
+            set_component::<HoldProps>(world, entity, props, replace);
+        }
         "appearance" => set_component::<AppearanceProps>(world, entity, props, replace),
         "display-settings" => {
             set_component::<DisplaySettingsProps>(world, entity, props, replace);
         }
+        "screen-settings" => {
+            set_component::<ScreenSettingsProps>(world, entity, props, replace);
+        }
+        "virtual-screen" => {
+            set_component::<VirtualScreenProps>(world, entity, props, replace);
+        }
+        "screen-copy" => set_component::<CopyProps>(world, entity, props, replace),
         "skin" => set_component::<SkinProps>(world, entity, props, replace),
         "palette" => set_component::<PaletteProps>(world, entity, props, replace),
         "shortcut" => set_component::<ShortcutProps>(world, entity, props, replace),
@@ -553,7 +608,7 @@ fn set_component<T: Component<Mutability = Mutable> + FromProps>(
 fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::Prop]) -> Entity {
     let entity = world.spawn(ByoNode::new(id, kind)).id();
     match kind {
-        "view" | "lock" => {
+        "view" | "lock" | "hold" => {
             world.entity_mut(entity).insert((
                 ByoView,
                 ViewProps::default(),
@@ -567,6 +622,9 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             ));
             if kind == "lock" {
                 world.entity_mut(entity).insert(locked::LOCK);
+            }
+            if kind == "hold" {
+                world.entity_mut(entity).insert(HoldProps::default());
             }
             if let Some(id) = id
                 && let Some(prop) = props.iter().find(|p| p.key() == "autofocus")
@@ -640,7 +698,11 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             world.entity_mut(entity).insert(SeatMember::default());
         }
         "seat" | "clipboard" => {}
-        "appearance" | "display-settings" | "skin" | "palette" | "shortcut" | "key-bindings" => {
+        "screen-copy" => {
+            world.entity_mut(entity).insert(CopyProps::default());
+        }
+        "appearance" | "display-settings" | "skin" | "palette" | "shortcut" | "key-bindings"
+        | "screen-settings" | "virtual-screen" => {
             let mut all = world.query::<&Made>();
             let last = all.iter(world).map(|m| m.0).max().unwrap_or(0);
             let mut entity = world.entity_mut(entity);
@@ -648,6 +710,8 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             match kind {
                 "appearance" => entity.insert(AppearanceProps::default()),
                 "display-settings" => entity.insert(DisplaySettingsProps::default()),
+                "screen-settings" => entity.insert(ScreenSettingsProps::default()),
+                "virtual-screen" => entity.insert(VirtualScreenProps::default()),
                 "skin" => entity.insert(SkinProps::default()),
                 "palette" => entity.insert(PaletteProps::default()),
                 "key-bindings" => entity.insert(KeyBindingsProps::default()),
@@ -656,6 +720,9 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
         }
         "drag" => {
             world.entity_mut(entity).insert(drag::parts());
+        }
+        "drag-watcher" => {
+            world.entity_mut(entity).insert(DragWatcherProps::default());
         }
         "buffer" => {
             let parts = (BufferProps::default(), buffer::Picture::default());
@@ -673,6 +740,12 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
     }
     set_props(world, entity, props, true);
     entity
+}
+
+/// Whether it is the pointer of the seat here, which others can move
+fn is_own_pointer(world: &World, target: &str) -> bool {
+    let seats = world.get_resource::<Seats>();
+    seats.is_some_and(|s| s.full_name(target) == s.own(POINTER))
 }
 
 /// Whether there is a flag, which can have a value.

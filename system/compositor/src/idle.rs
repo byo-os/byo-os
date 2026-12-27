@@ -8,11 +8,11 @@ use bevy::input::mouse::{MouseButtonInput, MouseMotion, MouseWheel};
 use bevy::prelude::*;
 use bevy::ui::UiSystems;
 use bevy::window::CursorMoved;
-use bevy::winit::{EventLoopProxyWrapper, WinitUserEvent};
 
 use crate::events::seat::Seats;
 use crate::io::StdoutEmitter;
 use crate::props::view::ViewProps;
+use crate::wake::Waker;
 
 pub struct IdlePlugin;
 
@@ -116,11 +116,7 @@ fn find_kept_awake(
     idle.is_kept = is_kept;
 }
 
-fn answer(
-    mut idle: ResMut<Idle>,
-    emitter: Res<StdoutEmitter>,
-    proxy: Option<Res<EventLoopProxyWrapper>>,
-) {
+fn answer(mut idle: ResMut<Idle>, emitter: Res<StdoutEmitter>, waker: Option<Res<Waker>>) {
     if idle.requests.is_empty() {
         return;
     }
@@ -139,14 +135,14 @@ fn answer(
 
     // Nothing else may happen until then.
     let next = idle.requests.iter().filter_map(|r| idle.due(r)).min();
-    if let (Some(next), Some(proxy)) = (next, proxy)
+    if let (Some(next), Some(waker)) = (next, waker)
         && idle.wakes.is_none_or(|wakes| wakes <= now || next < wakes)
     {
         idle.wakes = Some(next);
-        let proxy = (**proxy).clone();
+        let waker = (*waker).clone();
         let wake = move || {
             std::thread::sleep(next.saturating_duration_since(Instant::now()));
-            let _ = proxy.send_event(WinitUserEvent::WakeUp);
+            waker.wake();
         };
         let thread = std::thread::Builder::new().name("idle".into());
         if let Err(e) = thread.spawn(wake) {

@@ -37,6 +37,16 @@ impl Pointer {
         }
     }
 
+    /// One of ours
+    pub fn named(name: &str, scale: f32) -> Option<Self> {
+        let picture = byo_pointers::draw(name, scale, &byo_pointers::Look::default(), 0.0)?;
+        Some(Self {
+            size: UVec2::new(picture.width, picture.height),
+            hotspot: picture.hotspot.into(),
+            pixels: picture.pixels,
+        })
+    }
+
     /// Draw it on a picture that begins at `origin`, and has blue, green, red and another byte.
     pub fn draw(&self, picture: &mut [u8], size: UVec2, origin: UVec2, at: IVec2) {
         let corner = at - self.hotspot.as_ivec2() - origin.as_ivec2();

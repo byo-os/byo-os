@@ -36,6 +36,7 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
+use crate::render::mirror::Mirror;
 use crate::scale::Scale;
 use crate::text::{Cut, Dots, Marks};
 use crate::transition::config::{AnimatableProp, TransitionConfig, build_transition_config};
@@ -752,18 +753,26 @@ fn background_image(
 pub fn reconcile_view_images(
     mut commands: Commands,
     query: Query<
-        (Entity, &ViewProps, &ComputedNode, Option<&ImageNode>),
+        (
+            Entity,
+            &ViewProps,
+            &ComputedNode,
+            Option<&ImageNode>,
+            Option<&Mirror>,
+        ),
         (With<Node>, Without<crate::tree::Retired>),
     >,
     store: Res<KittyGfxImageStore>,
     ids: Res<IdMap>,
     buffers: Query<&Picture>,
 ) {
-    for (entity, props, computed, existing) in &query {
+    for (entity, props, computed, existing, mirror) in &query {
         if props.background_image.is_none() && existing.is_none() {
             continue;
         }
-        let shown = match background_buffer(props, &ids, &buffers) {
+        let buffer = background_buffer(props, &ids, &buffers);
+        let mirrored = mirror.map(|m| (m.image.clone(), None));
+        let shown = match mirrored.or(buffer) {
             Some((image, source)) => Some((image, NodeImageMode::Stretch, source)),
             None => background_image(props, computed, &store).map(|(i, m)| (i, m, None)),
         };

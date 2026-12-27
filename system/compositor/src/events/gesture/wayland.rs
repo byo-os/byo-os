@@ -9,7 +9,6 @@ use std::ffi::c_void;
 use bevy::math::Vec2;
 use bevy::prelude::*;
 use bevy::window::{PrimaryWindow, RawHandleWrapper};
-use bevy::winit::{EventLoopProxyWrapper, WinitUserEvent};
 use raw_window_handle::RawDisplayHandle;
 use wayland_backend::client::Backend;
 use wayland_client::globals::{GlobalListContents, registry_queue_init};
@@ -23,17 +22,18 @@ use wayland_protocols::wp::pointer_gestures::zv1::client::zwp_pointer_gesture_pi
 use wayland_protocols::wp::pointer_gestures::zv1::client::zwp_pointer_gestures_v1::ZwpPointerGesturesV1;
 
 use super::{Feed, Gestures, Step};
+use crate::wake::Waker;
 
 pub fn watch_window(
     mut is_done: Local<bool>,
     gestures: Res<Gestures>,
-    proxy: Option<Res<EventLoopProxyWrapper>>,
+    waker: Option<Res<Waker>>,
     windows: Query<&RawHandleWrapper, With<PrimaryWindow>>,
 ) {
     if *is_done {
         return;
     }
-    let (Some(proxy), Ok(window)) = (proxy, windows.single()) else {
+    let (Some(waker), Ok(window)) = (waker, windows.single()) else {
         return;
     };
     *is_done = true;
@@ -41,8 +41,8 @@ pub fn watch_window(
         return;
     };
     let display = display.display.as_ptr() as usize;
-    let proxy = (**proxy).clone();
-    let wake = move || _ = proxy.send_event(WinitUserEvent::WakeUp);
+    let waker = (*waker).clone();
+    let wake = move || waker.wake();
     let feed = gestures.feed.clone();
     let thread = std::thread::Builder::new().name("byo-gestures".into());
     let result = thread.spawn(move || {

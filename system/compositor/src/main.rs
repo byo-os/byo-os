@@ -23,6 +23,7 @@ mod props;
 mod render;
 mod resize;
 mod scale;
+mod screens;
 mod screenshot;
 mod scroll;
 mod scroll_message;
@@ -34,6 +35,7 @@ mod text;
 mod transition;
 mod tree;
 mod tty;
+mod wake;
 
 use std::f32::consts::FRAC_PI_6;
 
@@ -44,8 +46,8 @@ use bevy::light::GlobalAmbientLight;
 use bevy::pbr::ScreenSpaceTransmission;
 use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
-use bevy::window::{PrimaryWindow, WindowMode};
-use bevy::winit::WinitSettings;
+use bevy::window::ExitCondition;
+use bevy::winit::{WinitPlugin, WinitSettings};
 
 use components::LayerPlane;
 
@@ -61,8 +63,18 @@ const CAMERA_3D_FOV: f32 = FRAC_PI_6;
 /// 96 = Windows/Linux standard; macOS Retina ≈ 127 at default scaling.
 const LOGICAL_PPI: f32 = 96.0;
 
+/// How many screens there should be at the start: `--screens 2`
+fn wanted_screens(args: &[String]) -> usize {
+    let at = args.iter().position(|arg| arg == "--screens");
+    let count = at.and_then(|at| args.get(at + 1)?.parse().ok());
+    count.unwrap_or(1)
+}
+
 fn main() {
-    let fullscreen = std::env::args().any(|arg| arg == "--fullscreen");
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let fullscreen = args.iter().any(|arg| arg == "--fullscreen");
+    // Nothing is shown here, only in the pictures that others get of `virtual-screen` objects.
+    let headless = args.iter().any(|arg| arg == "--headless");
     if fullscreen {
         // To draw a frame that isn't shown, winit asks D-Bus for the theme. That would start
         // the desktop portals, which need byo-wayland, and that doesn't run yet.
@@ -74,40 +86,44 @@ fn main() {
     #[cfg(target_os = "macos")]
     app.add_systems(Update, menu_mac::free_keys);
     // On its own screen, there is nobody else. On a Mac, there always is.
-    if !fullscreen || cfg!(target_os = "macos") {
+    if !headless && (!fullscreen || cfg!(target_os = "macos")) {
         app.add_plugins(clipboard::ClipboardPlugin);
     }
-    app.insert_resource(fonts)
-        .add_plugins(
-            DefaultPlugins
-                .set(WindowPlugin {
-                    primary_window: Some(Window {
-                        title: "BYO/OS".into(),
-                        resolution: (1280, 720).into(),
-                        mode: if fullscreen {
-                            WindowMode::BorderlessFullscreen(MonitorSelection::Current)
-                        } else {
-                            WindowMode::Windowed
-                        },
-                        // Some Wayland servers for a single program, such as cage,
-                        // leave space for a title bar even so.
-                        decorations: !fullscreen,
-                        ..default()
-                    }),
-                    ..default()
-                })
-                .set(AssetPlugin {
-                    file_path: font::assets_dir().to_string_lossy().into_owned(),
-                    ..default()
-                }),
-        )
-        // What an appearance has behind everything
-        .insert_resource(ClearColor(Color::srgb(0.035, 0.035, 0.043)))
+    let windows = match headless {
+        true => WindowPlugin {
+            primary_window: None,
+            exit_condition: ExitCondition::DontExit,
+            ..default()
+        },
+        false => WindowPlugin {
+            primary_window: Some(screens::first_window(fullscreen)),
+            ..default()
+        },
+    };
+    let plugins = DefaultPlugins.set(windows).set(AssetPlugin {
+        file_path: font::assets_dir().to_string_lossy().into_owned(),
+        ..default()
+    });
+    app.insert_resource(fonts);
+    if headless {
+        app.add_plugins(plugins.disable::<WinitPlugin>());
+        wake::use_headless_loop(&mut app);
+    } else {
+        app.add_plugins(plugins);
+        wake::use_event_loop(&mut app);
+        if fullscreen {
+            app.insert_resource(screens::FollowsMonitors);
+        } else {
+            app.insert_resource(screens::StartScreens(wanted_screens(&args)));
+        }
+    }
+    // What an appearance has behind everything
+    app.insert_resource(ClearColor(Color::srgb(0.035, 0.035, 0.043)))
         .insert_resource(WinitSettings::desktop_app())
         .insert_resource(plugin::WorldScale(1.0 / (LOGICAL_PPI * 39.3701)))
         .add_plugins(plugin::ByoPlugin)
         .add_systems(Startup, setup)
-        .add_systems(Update, (frame_camera_3d, update_effects))
+        .add_systems(Update, (screens::frame_layers, update_effects))
         .run();
 }
 
@@ -119,6 +135,7 @@ fn setup(mut commands: Commands) {
     // perspective foreshortening.
     // Tonemapping::None preserves exact UI texture colors.
     commands.spawn((
+        screens::MainCamera,
         Camera3d::default(),
         Tonemapping::None,
         DebandDither::Disabled,
@@ -133,7 +150,7 @@ fn setup(mut commands: Commands) {
             clear_color: ClearColorConfig::Default,
             ..default()
         },
-        Transform::from_xyz(0.0, 0.0, 1.0), // updated by frame_camera_3d
+        Transform::from_xyz(0.0, 0.0, 1.0), // updated by `frame_layers`
     ));
 
     // Directional light for PBR materials on layers.
@@ -175,31 +192,5 @@ fn update_effects(
             }
             _ => {}
         }
-    }
-}
-
-/// Positions Camera3d so a plane at Z=0 maps 1:1 with logical pixels.
-/// The window's logical height is converted to meters via [`WorldScale`],
-/// then `camera_z = (height_m / 2) / tan(fov / 2)`.
-fn frame_camera_3d(
-    windows: Query<&Window, With<PrimaryWindow>>,
-    mut cameras: Query<(&mut Transform, &Projection), With<Camera3d>>,
-    world_scale: Res<plugin::WorldScale>,
-) {
-    let Ok(window) = windows.single() else { return };
-    let Ok((transform, projection)) = cameras.single_mut() else {
-        return;
-    };
-    let Projection::Perspective(persp) = projection else {
-        return;
-    };
-
-    let height = window.height() * world_scale.0;
-    if height > 0.0 {
-        let z = (height / 2.0) / (persp.fov / 2.0).tan();
-        let position = transform.translation.with_z(z);
-        transform
-            .map_unchanged(|t| &mut t.translation)
-            .set_if_neq(position);
     }
 }

@@ -435,6 +435,22 @@ only those with the profile `input` may have one, or send these to objects that 
 Nobody gets what is typed into something with `input-purpose=password`, except whom it is for. See
 [`FIREWALL.md`](../orchestrator/FIREWALL.md).
 
+## A mouse somewhere else
+
+Remote desktops and so on can use the pointer that people have at the computer. It takes messages from programs with the profile `input`:
+
+```
+.point compositor:pointer x=120 y=45 screen=compositor:dp-2
+.point compositor:pointer dx=-3 dy=0
+.press compositor:pointer button=left
+.release compositor:pointer button=left
+.scroll compositor:pointer dx=0 dy=24 phase=start
+```
+
+`x` and `y` are on that [screen](SCREENS.md), or in the plane of all of them without one, in logical pixels, as are `dx` and `dy`. Buttons are `left`, which is also what
+is meant without one, `right`, `middle`, `back` and `forward`. `.scroll` is to the right and down, and can have the `phase` `start` or `end`. Whoever has pressed a button has to release it,
+also if whoever wanted that has gone. Keys are for a [seat](#seats), with `.keydown` and `.keyup`.
+
 ## How it works
 
 [`seat.rs`](src/events/seat.rs) holds the seats, each with its stack of focuses and a

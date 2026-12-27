@@ -6,7 +6,6 @@
 use bevy::prelude::*;
 use bevy::text::ComputedTextBlock;
 use bevy::ui::{CalculatedClip, UiGlobalTransform, UiSystems};
-use bevy::window::PrimaryWindow;
 
 use crate::components::ByoWindow;
 use crate::id_map::IdMap;
@@ -15,7 +14,9 @@ use crate::props::text::TextProps;
 use crate::render::group::{aabb, clipped};
 use crate::render::layer::LayerRender;
 use crate::resize::compute_dimensions;
+use crate::screens::Screens;
 use crate::text::caret_in_window;
+use crate::tree::ByoNode;
 
 pub struct MeasurePlugin;
 
@@ -48,8 +49,8 @@ fn respond_to_measures(
         Option<&InheritedVisibility>,
     )>,
     layers: Query<&LayerRender>,
-    windows: Query<&Window, With<PrimaryWindow>>,
-    parts: Query<&ByoWindow>,
+    screens: Res<Screens>,
+    parts: Query<&ByoNode, With<ByoWindow>>,
     texts: Query<(
         &TextProps,
         &ComputedTextBlock,
@@ -87,10 +88,10 @@ fn respond_to_measures(
                 let content = computed_nodes.get(layer.ui_root).map(compute_dimensions);
                 let (_, _, cw, ch) = content.unwrap_or((w, h, w, h));
                 Some((w, h, cw, ch))
-            } else if parts.contains(entity) {
-                // Windows only position their layers in the one on the screen.
-                let window = windows.iter().next()?;
-                let (w, h) = (window.width() as f64, window.height() as f64);
+            } else if let Ok(node) = parts.get(entity) {
+                // Windows only position their layers on the screen.
+                let screen = screens.of(Some(node))?;
+                let (w, h) = (screen.place.width, screen.place.height);
                 Some((w, h, w, h))
             } else {
                 computed_nodes.get(entity).ok().map(compute_dimensions)

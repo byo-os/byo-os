@@ -1,0 +1,415 @@
+//! What is drawn for several screens at once, and how things get to theirs.
+//!
+//! Bevy lays out what is at the top level in all that its camera draws, beginning at its corner. So
+//! [`fit_roots`] says how large the screen of each is, and [`shift`] moves it there afterwards.
+
+use bevy::app::Propagate;
+use bevy::camera::{RenderTarget, RenderTargetInfo};
+use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
+use bevy::ecs::entity::EntityHashMap;
+use bevy::math::Affine2;
+use bevy::prelude::*;
+use bevy::reflect::structs::Struct;
+use bevy::render::render_resource::TextureUsages;
+use bevy::ui::{ComputedUiRenderTargetInfo, ComputedUiTargetCamera, UiGlobalTransform};
+use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
+
+use super::{Plane, Screen, Screens, Source};
+use crate::plugin::WorldScale;
+use crate::render::detail::{Drawing, Raster};
+use crate::render::layer::LayerRender;
+use crate::tree::ByoNode;
+
+/// The camera that draws everything that isn't in a layer
+#[derive(Component, Clone, Copy, Default)]
+#[require(IsDefaultUiCamera)]
+pub struct MainCamera;
+
+/// Something at the top level that covers all screens
+#[derive(Component)]
+pub struct OnAllScreens;
+
+/// On the camera of a window: what of a picture it shows. `reduce` in `backdrop.rs` draws it.
+#[derive(Component, Clone, Debug, PartialEq)]
+pub struct Shows {
+    pub image: Handle<Image>,
+    pub parts: Vec<ShowsPart>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ShowsPart {
+    /// Which pixels of the window
+    pub at: URect,
+    /// Where the first one begins, in pixels of the picture
+    pub offset: Vec2,
+    /// How many of them become one
+    pub ratio: f32,
+}
+
+impl ShowsPart {
+    pub fn new(at: URect, screen: &Screen, plane: &Plane) -> Self {
+        Self {
+            at,
+            offset: screen.drawn(plane.density).min - plane.min.as_vec2(),
+            ratio: plane.density / screen.shown,
+        }
+    }
+}
+
+/// So many updates after a change, Bevy has seen all of it.
+const SETTLES: u8 = 3;
+
+/// PostUpdate system: have the main camera draw all screens if there are several, and one more
+/// camera for each window put it there.
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+pub fn fit_plane(
+    mut screens: ResMut<Screens>,
+    mut main: Query<
+        (
+            Entity,
+            &mut Camera,
+            Option<&mut RenderTarget>,
+            Option<&Drawing>,
+        ),
+        With<MainCamera>,
+    >,
+    mut presents: Query<(Entity, &RenderTarget, &mut Shows), Without<MainCamera>>,
+    mut images: ResMut<Assets<Image>>,
+    mut redraw: MessageWriter<RequestRedraw>,
+    mut commands: Commands,
+    mut settles: Local<u8>,
+) {
+    let Ok((entity, mut camera, target, drawing)) = main.single_mut() else {
+        return;
+    };
+    let screens = screens.bypass_change_detection();
+    screens.camera = Some(entity);
+    if *settles > 0 {
+        *settles -= 1;
+        redraw.write(RequestRedraw);
+    }
+    let Some(plane) = &mut screens.plane else {
+        if let Some(mut target) = target
+            && matches!(*target, RenderTarget::Image(_))
+        {
+            *target = RenderTarget::Window(WindowRef::Primary);
+            *settles = SETTLES;
+            redraw.write(RequestRedraw);
+            camera.computed.target_info = screens.all.first().map(|main| RenderTargetInfo {
+                physical_size: main.pixels,
+                scale_factor: main.shown,
+            });
+            commands.entity(entity).remove::<Drawing>();
+        }
+        for (present, ..) in &presents {
+            commands.entity(present).despawn();
+        }
+        return;
+    };
+
+    let has_size = |image: &Image| image.size() == plane.size;
+    let is_own = plane.image != Handle::default();
+    if !is_own || !images.get(&plane.image).is_some_and(has_size) {
+        plane.image = images.add(picture(plane.size));
+    }
+    let is_there = match &target {
+        Some(target) => {
+            matches!(&**target, RenderTarget::Image(image) if *image == plane.target())
+        }
+        None => false,
+    };
+    if !is_there {
+        let new = RenderTarget::Image(plane.target());
+        match target {
+            Some(mut target) => *target = new,
+            None => {
+                commands.entity(entity).insert(new);
+            }
+        }
+        *settles = SETTLES;
+        redraw.write(RequestRedraw);
+    }
+    // Bevy would only notice the new size in the next frame.
+    let info = camera.computed.target_info.as_ref();
+    if info.is_none_or(|i| i.physical_size != plane.size || i.scale_factor != plane.density) {
+        camera.computed.target_info = Some(RenderTargetInfo {
+            physical_size: plane.size,
+            scale_factor: plane.density,
+        });
+    }
+    let raster = Raster {
+        min: plane.min.as_vec2(),
+        size: plane.size,
+        density: 1.0,
+    };
+    let new = Drawing {
+        drawn: raster,
+        image: raster,
+    };
+    if drawing != Some(&new) {
+        commands.entity(entity).insert(new);
+    }
+
+    let plane = plane.clone();
+    let mut wanted: Vec<(Entity, Shows)> = Vec::new();
+    for screen in &screens.all {
+        let Source::Window(window, at) = screen.source else {
+            continue;
+        };
+        let part = ShowsPart::new(at, screen, &plane);
+        match wanted.iter_mut().find(|(w, _)| *w == window) {
+            Some((_, shows)) => shows.parts.push(part),
+            None => wanted.push((
+                window,
+                Shows {
+                    image: plane.image.clone(),
+                    parts: vec![part],
+                },
+            )),
+        }
+    }
+    for (present, target, mut shows) in &mut presents {
+        let of = |(window, _): &(Entity, Shows)| matches!(target, RenderTarget::Window(WindowRef::Entity(w)) if w == window);
+        match wanted.iter().position(of) {
+            Some(i) => {
+                let (_, new) = wanted.swap_remove(i);
+                shows.set_if_neq(new);
+            }
+            None => commands.entity(present).despawn(),
+        }
+    }
+    for (window, shows) in wanted {
+        commands.spawn((
+            Camera2d,
+            Tonemapping::None,
+            DebandDither::Disabled,
+            Msaa::Off,
+            Camera {
+                // After the main one
+                order: 10,
+                clear_color: ClearColorConfig::Custom(Color::BLACK),
+                ..default()
+            },
+            RenderTarget::Window(WindowRef::Entity(window)),
+            shows,
+        ));
+    }
+}
+
+/// What the main camera draws into. It is also copied from, for those who get pictures.
+fn picture(size: UVec2) -> Image {
+    use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
+    let size = Extent3d {
+        width: size.x.max(1),
+        height: size.y.max(1),
+        depth_or_array_layers: 1,
+    };
+    let mut image = Image::new_uninit(
+        size,
+        TextureDimension::D2,
+        TextureFormat::Rgba8UnormSrgb,
+        bevy::asset::RenderAssetUsages::default(),
+    );
+    image.texture_descriptor.usage = TextureUsages::TEXTURE_BINDING
+        | TextureUsages::COPY_DST
+        | TextureUsages::COPY_SRC
+        | TextureUsages::RENDER_ATTACHMENT;
+    image
+}
+
+/// Which pixels something at the top level is laid out in
+fn space(screens: &Screens, plane: &Plane, node: Option<&ByoNode>, is_everywhere: bool) -> Rect {
+    if is_everywhere {
+        return plane.rect();
+    }
+    let screen = screens.of(node);
+    screen.map_or_else(|| plane.rect(), |s| s.drawn(plane.density))
+}
+
+/// PostUpdate system: Bevy has just said that what is at the top level has all that is drawn. It
+/// only has its screen.
+pub fn fit_roots(
+    screens: Res<Screens>,
+    mut roots: Query<(
+        &Propagate<ComputedUiTargetCamera>,
+        &mut Propagate<ComputedUiRenderTargetInfo>,
+        Option<&ByoNode>,
+        Has<OnAllScreens>,
+    )>,
+) {
+    let Some(plane) = screens.plane() else {
+        return;
+    };
+    for (camera, mut info, node, is_everywhere) in &mut roots {
+        if camera.0.get() != screens.camera {
+            continue;
+        }
+        let size = space(&screens, plane, node, is_everywhere).size();
+        // Bevy has no other way to do this.
+        let info = &mut info.bypass_change_detection().0;
+        let field = info.field_mut("physical_size");
+        match field.and_then(|f| f.try_downcast_mut::<UVec2>()) {
+            Some(field) => *field = size.as_uvec2().max(UVec2::ONE),
+            None => unreachable!("Bevy's ComputedUiRenderTargetInfo has changed"),
+        }
+    }
+}
+
+/// Where Bevy has put what isn't on the main screen, and where it really is
+#[derive(Resource, Default)]
+pub struct Shifts(EntityHashMap<(Affine2, Affine2)>);
+
+/// PostUpdate system: put everything back to where Bevy expects it, so that it only changes what has
+/// moved.
+pub fn unshift(shifts: Res<Shifts>, mut nodes: Query<&mut UiGlobalTransform>) {
+    for (entity, (original, _)) in &shifts.0 {
+        if let Ok(mut transform) = nodes.get_mut(*entity) {
+            *transform.bypass_change_detection() = (*original).into();
+        }
+    }
+}
+
+/// PostUpdate system: move what is at the top level, with all that is in it, to its screen.
+pub fn shift(
+    screens: Res<Screens>,
+    roots: Query<
+        (
+            Entity,
+            &Propagate<ComputedUiTargetCamera>,
+            Option<&ByoNode>,
+            Has<OnAllScreens>,
+        ),
+        With<Node>,
+    >,
+    children: Query<&Children>,
+    mut nodes: Query<&mut UiGlobalTransform>,
+    mut shifts: ResMut<Shifts>,
+) {
+    let mut old = std::mem::take(&mut shifts.0);
+    if let Some(plane) = screens.plane() {
+        for (root, camera, node, is_everywhere) in &roots {
+            let by = space(&screens, plane, node, is_everywhere).min;
+            if camera.0.get() != screens.camera || by == Vec2::ZERO {
+                continue;
+            }
+            for entity in std::iter::once(root).chain(children.iter_descendants(root)) {
+                let Ok(mut transform) = nodes.get_mut(entity) else {
+                    continue;
+                };
+                let original = Affine2::from(*transform);
+                let mut new = original;
+                new.translation += by;
+                let is_still = old.remove(&entity).is_some_and(|(_, shown)| shown == new);
+                match is_still {
+                    true => *transform.bypass_change_detection() = new.into(),
+                    false => *transform = new.into(),
+                }
+                shifts.0.insert(entity, (original, new));
+            }
+        }
+    }
+    for entity in old.into_keys() {
+        // It has come to the main screen, which nobody else has noticed.
+        if let Ok(mut transform) = nodes.get_mut(entity) {
+            transform.set_changed();
+        }
+    }
+}
+
+/// What the planes of a screen are in, in 3D space. These stay, as others would go with them.
+#[derive(Component)]
+pub(super) struct Anchor(String);
+
+/// From the middle of the main screen to that of something else, in 3D space
+fn away(main: &Screen, middle: Vec2, scale: f32) -> Vec3 {
+    let by = middle - Vec2::new(main.width(), main.height()) / 2.0;
+    Vec3::new(by.x, -by.y, 0.0) * scale
+}
+
+/// PostUpdate system: put the planes of layers at the top level, and windows, on their screens.
+#[allow(clippy::type_complexity)]
+pub fn place_layers(
+    screens: Res<Screens>,
+    scale: Option<Res<WorldScale>>,
+    objects: Query<(Entity, &ByoNode, Option<&LayerRender>, Has<Node>)>,
+    parents: Query<&ChildOf>,
+    mut anchors: Query<(Entity, &Anchor, &mut Transform)>,
+    mut commands: Commands,
+) {
+    let (Some(main), Some(scale)) = (screens.main(), scale) else {
+        return;
+    };
+    let place = |s: &Screen| {
+        let corner = Vec2::new(s.place.x as f32, s.place.y as f32);
+        let middle = corner + Vec2::new(s.width(), s.height()) / 2.0;
+        Transform::from_translation(away(main, middle, scale.0))
+    };
+    for (_, anchor, mut transform) in &mut anchors {
+        if let Some(screen) = screens.get(&anchor.0) {
+            transform.set_if_neq(place(screen));
+        }
+    }
+    for (entity, node, layer, is_ui) in &objects {
+        if node.parent.is_some() || is_ui {
+            continue;
+        }
+        let of = layer.map_or(entity, |l| l.plane);
+        let now = parents.get(of).ok().map(ChildOf::parent);
+        let wanted = node.screen.as_deref().filter(|_| screens.all.len() > 1);
+        match wanted
+            .and_then(|id| screens.get(id))
+            .filter(|s| s.id != main.id)
+        {
+            Some(screen) => {
+                let anchor = anchors.iter().find(|(_, a, _)| a.0 == screen.id);
+                let anchor = anchor.map(|(anchor, ..)| anchor).unwrap_or_else(|| {
+                    let anchor = Anchor(screen.id.clone());
+                    let anchor = (anchor, place(screen), Visibility::default());
+                    commands.spawn(anchor).id()
+                });
+                if now != Some(anchor) {
+                    commands.entity(of).insert(ChildOf(anchor));
+                }
+            }
+            None if now.is_some_and(|p| anchors.contains(p)) => {
+                commands.entity(of).remove::<ChildOf>();
+            }
+            None => {}
+        }
+    }
+}
+
+/// Places the camera so that a plane at Z=0 is as large as it says in logical pixels, with its
+/// middle on that of the main screen. The height of all that is drawn is converted to meters with
+/// [`WorldScale`], then `camera_z = (height_m / 2) / tan(fov / 2)`.
+pub fn frame_layers(
+    screens: Res<Screens>,
+    windows: Query<&Window, With<PrimaryWindow>>,
+    mut cameras: Query<(&mut Transform, &Projection), With<MainCamera>>,
+    scale: Res<WorldScale>,
+) {
+    let Ok((transform, projection)) = cameras.single_mut() else {
+        return;
+    };
+    let Projection::Perspective(persp) = projection else {
+        return;
+    };
+    let (height, middle) = match (screens.plane(), screens.main()) {
+        (Some(plane), Some(main)) => {
+            let rect = plane.rect();
+            let middle = rect.center() / plane.density;
+            (rect.height() / plane.density, away(main, middle, scale.0))
+        }
+        _ => match windows.single() {
+            Ok(window) => (window.height(), Vec3::ZERO),
+            Err(_) => return,
+        },
+    };
+    let height = height * scale.0;
+    if height > 0.0 {
+        let position = middle.with_z((height / 2.0) / (persp.fov / 2.0).tan());
+        transform
+            .map_unchanged(|t| &mut t.translation)
+            .set_if_neq(position);
+    }
+}

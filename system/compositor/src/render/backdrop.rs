@@ -10,7 +10,8 @@
 //!
 //! The cameras of groups that are scaled down draw more pixels than their texture has, see
 //! [`super::detail`]. [`reduce`] makes the average of them. The main camera can do the same for all
-//! of the display, see [`crate::scale`].
+//! of the display, see [`crate::scale`]. With several screens, it is how each window gets its part of
+//! what the main camera has drawn for all of them, see [`crate::screens`].
 
 use std::collections::{HashMap, HashSet};
 
@@ -35,7 +36,9 @@ use bevy::ui_render::{TransparentUi, UiCameraView, UiMaterialPlugin, UiViewTarge
 use super::detail::Drawing;
 use super::edges::EdgesMaterial;
 use super::group::{Backdrop, GroupMaterial, ShadowBlur, blur_step};
+use super::mirror::{self, Mirrors};
 use super::relief::ReliefMaterial;
+use crate::screens::{Shows, ShowsPart};
 
 pub struct GroupPlugin;
 
@@ -57,20 +60,29 @@ impl Plugin for GroupPlugin {
         };
         render_app
             .init_resource::<Drawings>()
+            .init_resource::<Presents>()
             .init_resource::<Reductions>()
+            .init_resource::<Mirrors>()
             .init_resource::<SpecializedRenderPipelines<ReducePipeline>>()
             .init_resource::<Backdrops>()
             .init_resource::<Shadows>()
             .add_systems(RenderStartup, (init_blur_pipeline, init_reduce_pipeline))
             .add_systems(
                 ExtractSchedule,
-                (extract_drawings, extract_backdrops, extract_shadows),
+                (
+                    extract_drawings,
+                    extract_presents,
+                    extract_backdrops,
+                    extract_shadows,
+                    mirror::extract,
+                ),
             )
             .add_systems(
                 Render,
                 (
                     move_group_views.in_set(RenderSystems::CreateViews),
-                    (prepare_blurs, prepare_reductions).in_set(RenderSystems::PrepareResources),
+                    (prepare_blurs, prepare_reductions, mirror::prepare)
+                        .in_set(RenderSystems::PrepareResources),
                 ),
             )
             .add_systems(
@@ -78,6 +90,7 @@ impl Plugin for GroupPlugin {
                 (
                     ui_pass.after(Core2dSystems::PostProcess).before(upscaling),
                     reduce.after(upscaling),
+                    mirror::draw.after(reduce),
                 ),
             )
             .add_systems(
@@ -85,6 +98,7 @@ impl Plugin for GroupPlugin {
                 (
                     ui_pass.after(Core3dSystems::PostProcess).before(upscaling),
                     reduce.after(upscaling),
+                    mirror::draw.after(reduce),
                 ),
             );
     }
@@ -115,6 +129,18 @@ fn extract_drawings(mut drawings: ResMut<Drawings>, cameras: Extract<Query<(Enti
     drawings.0.clear();
     let cameras = cameras.iter().map(|(e, d)| (MainEntity::from(e), *d));
     drawings.0.extend(cameras);
+}
+
+/// What of the picture of all screens windows show, by camera.
+#[derive(Resource, Default)]
+struct Presents(MainEntityHashMap<Shows>);
+
+fn extract_presents(mut presents: ResMut<Presents>, cameras: Extract<Query<(Entity, &Shows)>>) {
+    presents.0.clear();
+    let cameras = cameras.iter();
+    presents
+        .0
+        .extend(cameras.map(|(e, s)| (MainEntity::from(e), s.clone())));
 }
 
 /// Bevy's UI cameras always show what is at the top left of the window, with its pixels.
@@ -331,17 +357,18 @@ fn prepare_blurs(
 
 /// The same as in `reduce.wgsl`.
 #[derive(ShaderType)]
-struct ReduceParams {
+pub(super) struct ReduceParams {
     /// Where the first pixel of the result begins, in pixels of the source.
-    offset: Vec2,
+    pub offset: Vec2,
     /// How many of them become one in each direction.
-    ratio: f32,
-    padding: f32,
+    pub ratio: f32,
+    /// 1 if colors shouldn't be multiplied by alpha, as in images.
+    pub is_straight: f32,
 }
 
 #[derive(Resource)]
-struct ReducePipeline {
-    layout: BindGroupLayoutDescriptor,
+pub(super) struct ReducePipeline {
+    pub layout: BindGroupLayoutDescriptor,
     shader: Handle<Shader>,
     vertex: VertexState,
 }
@@ -393,12 +420,20 @@ fn init_reduce_pipeline(
 
 /// How to reduce what groups or the main camera have drawn, by camera.
 #[derive(Resource, Default)]
-struct Reductions(MainEntityHashMap<(Buffer, CachedRenderPipelineId)>);
+struct Reductions(MainEntityHashMap<Reduction>);
+
+struct Reduction {
+    pipeline: CachedRenderPipelineId,
+    /// Not what the camera itself has drawn
+    source: Option<AssetId<Image>>,
+    /// Where to draw, if that isn't everywhere, and how
+    parts: Vec<(Option<URect>, Buffer)>,
+}
 
 #[allow(clippy::too_many_arguments)]
 fn prepare_reductions(
     mut reductions: ResMut<Reductions>,
-    drawings: Res<Drawings>,
+    (drawings, presents): (Res<Drawings>, Res<Presents>),
     views: Query<(&ExtractedView, &ViewTarget)>,
     device: Res<RenderDevice>,
     queue: Res<RenderQueue>,
@@ -409,48 +444,80 @@ fn prepare_reductions(
     reductions.0.clear();
     for (view, target) in &views {
         let camera = view.retained_view_entity.main_entity;
-        let reduction = drawings.0.get(&camera).and_then(Drawing::reduction);
-        let (Some((offset, ratio)), Some(format)) = (reduction, target.out_texture_view_format())
-        else {
+        let Some(format) = target.out_texture_view_format() else {
             continue;
         };
-        let mut buffer = UniformBuffer::from(ReduceParams {
-            offset,
-            ratio,
-            padding: 0.0,
-        });
-        buffer.write_buffer(&device, &queue);
-        let buffer = buffer.buffer().expect("just written").clone();
-        let pipeline = pipelines.specialize(&cache, &pipeline, format);
-        reductions.0.insert(camera, (buffer, pipeline));
+        let uniform = |offset: Vec2, ratio: f32| {
+            let mut buffer = UniformBuffer::from(ReduceParams {
+                offset,
+                ratio,
+                is_straight: 0.0,
+            });
+            buffer.write_buffer(&device, &queue);
+            buffer.buffer().expect("just written").clone()
+        };
+        let reduction = drawings.0.get(&camera).and_then(Drawing::reduction);
+        let (source, parts) = match (presents.0.get(&camera), reduction) {
+            (Some(shows), _) => {
+                // The shader counts from the corner of the window.
+                let part = |p: &ShowsPart| {
+                    let offset = p.offset - p.at.min.as_vec2() * p.ratio;
+                    (Some(p.at), uniform(offset, p.ratio))
+                };
+                let parts = shows.parts.iter().map(part).collect();
+                (Some(shows.image.id()), parts)
+            }
+            (None, Some((offset, ratio))) => (None, vec![(None, uniform(offset, ratio))]),
+            (None, None) => continue,
+        };
+        let reduction = Reduction {
+            pipeline: pipelines.specialize(&cache, &pipeline, format),
+            source,
+            parts,
+        };
+        reductions.0.insert(camera, reduction);
     }
 }
 
 /// Make the average of what a group has drawn with more pixels than its texture has. Bevy has
 /// put it there already, but only looks at a few of them.
 fn reduce(
-    view: ViewQuery<(&ExtractedView, &ViewTarget)>,
+    view: ViewQuery<(&ExtractedView, &ViewTarget, &ExtractedCamera)>,
+    images: Res<RenderAssets<GpuImage>>,
     reductions: Res<Reductions>,
     reduce: Res<ReducePipeline>,
     pipelines: Res<PipelineCache>,
     mut ctx: RenderContext,
 ) {
-    let (view, target) = view.into_inner();
+    let (view, target, info) = view.into_inner();
     let camera = view.retained_view_entity.main_entity;
-    let Some((uniform, pipeline)) = reductions.0.get(&camera) else {
+    let Some(reduction) = reductions.0.get(&camera) else {
         return;
     };
     let (Some(pipeline), Some(output)) = (
-        pipelines.get_render_pipeline(*pipeline),
+        pipelines.get_render_pipeline(reduction.pipeline),
         target.out_texture(),
     ) else {
         return;
     };
-    let bind_group = ctx.render_device().create_bind_group(
-        "byo_reduce",
-        &pipelines.get_bind_group_layout(&reduce.layout),
-        &BindGroupEntries::sequential((target.main_texture_view(), uniform.as_entire_binding())),
-    );
+    let source = match reduction.source {
+        None => target.main_texture_view(),
+        Some(image) => match images.get(image) {
+            Some(image) => &image.texture_view,
+            None => return,
+        },
+    };
+    let bind_group = |uniform: &Buffer| {
+        ctx.render_device().create_bind_group(
+            "byo_reduce",
+            &pipelines.get_bind_group_layout(&reduce.layout),
+            &BindGroupEntries::sequential((source, uniform.as_entire_binding())),
+        )
+    };
+    let parts = reduction.parts.iter();
+    let parts: Vec<_> = parts.map(|(at, u)| (*at, bind_group(u))).collect();
+    // The window may just have become smaller.
+    let size = info.physical_target_size.unwrap_or_default();
     let mut pass = ctx.begin_tracked_render_pass(RenderPassDescriptor {
         label: Some("byo_reduce"),
         color_attachments: &[Some(RenderPassColorAttachment {
@@ -465,8 +532,17 @@ fn reduce(
         multiview_mask: None,
     });
     pass.set_render_pipeline(pipeline);
-    pass.set_bind_group(0, &bind_group, &[]);
-    pass.draw(0..3, 0..1);
+    for (at, bind_group) in &parts {
+        if let Some(at) = at {
+            let at = at.intersect(URect::from_corners(UVec2::ZERO, size));
+            if at.is_empty() {
+                continue;
+            }
+            pass.set_scissor_rect(at.min.x, at.min.y, at.width(), at.height());
+        }
+        pass.set_bind_group(0, bind_group, &[]);
+        pass.draw(0..3, 0..1);
+    }
 }
 
 /// Draw the UI of a camera, and capture what is behind glass on the way.

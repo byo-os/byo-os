@@ -17,6 +17,7 @@ use crate::components::{ByoLayer, ByoText, ByoView, ByoWindow};
 use crate::events::config::EventSubscriptions;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
+use crate::screens::Screens;
 
 /// Query filter matching any BYO entity type.
 type ByoEntityFilter = Or<(
@@ -1018,7 +1019,7 @@ fn on_pointer_scroll(
     mut scroll_physics: ResMut<crate::scroll::ScrollPhysics>,
     mut gestures: ResMut<Gestures>,
     time: Res<Time>,
-    windows: Query<&Window>,
+    screens: Res<Screens>,
 ) {
     // Stop bubbling — Bevy fires this observer for every entity in the
     // hit chain (deepest → root). We handle the event once on the first
@@ -1033,10 +1034,7 @@ fn on_pointer_scroll(
     // Convert scroll deltas to logical pixels
     let (delta_x, delta_y) = match event.unit {
         MouseScrollUnit::Pixel => {
-            let scale = windows
-                .iter()
-                .next()
-                .map_or(1.0, |w| w.scale_factor() as f64);
+            let scale = f64::from(screens.scale_at(event.pointer.position));
             (event.x as f64 / scale, event.y as f64 / scale)
         }
         MouseScrollUnit::Line => (
@@ -1339,6 +1337,7 @@ pub fn release_stale_captures(dispatcher: Dispatcher, touches: Res<Touches>) {
 /// leaves the compositor window entirely (no `Over` will follow).
 pub fn handle_cursor_left(
     mut messages: MessageReader<CursorLeft>,
+    windows: Query<&Window>,
     engine: Res<EngineHandle>,
     id_map: Res<IdMap>,
     mut enter_state: ResMut<PointerEnterState>,
@@ -1346,7 +1345,18 @@ pub fn handle_cursor_left(
     node_query: Query<&ComputedNode>,
     ui_transforms: Query<&UiGlobalTransform>,
 ) {
-    for _event in messages.read() {
+    for event in messages.read() {
+        // It may be in the window of another screen now.
+        let others = windows
+            .iter()
+            .any(|w| w.physical_cursor_position().is_some());
+        if others
+            && windows
+                .get(event.window)
+                .is_ok_and(|w| w.physical_cursor_position().is_none())
+        {
+            continue;
+        }
         // Clear all pointer chains and fire pointerleave for all entered entities
         let chains: Vec<(i64, Vec<Entity>)> = enter_state.chains.drain().collect();
         for (pointer_id, chain) in chains {

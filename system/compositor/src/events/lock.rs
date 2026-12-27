@@ -14,6 +14,7 @@ use super::seat::Seats;
 use crate::id_map::IdMap;
 use crate::locked::Locked;
 use crate::props::view::ViewProps;
+use crate::screens::window_of_mouse;
 
 /// The view that has the mouse, as of the start of the frame, and where that was.
 #[derive(Resource, Default)]
@@ -36,9 +37,11 @@ pub fn update_lock(
     views: Query<&ViewProps>,
     parents: Query<&ChildOf>,
     pointers: Query<(&PointerId, &PointerLocation)>,
-    mut windows: Query<(&Window, &mut CursorOptions), With<PrimaryWindow>>,
+    mut windows: Query<(Entity, &Window, &mut CursorOptions, Has<PrimaryWindow>)>,
 ) {
-    let Ok((window, mut options)) = windows.single_mut() else {
+    let all = windows.iter().map(|(e, w, _, is_main)| (e, w, is_main));
+    let found = window_of_mouse(all).and_then(|w| windows.get_mut(w).ok());
+    let Some((_, window, mut options, _)) = found else {
         return;
     };
     let focus = seats.as_ref().and_then(|s| s.pointer_focus());

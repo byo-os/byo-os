@@ -5,8 +5,8 @@ struct ReduceParams {
     offset: vec2<f32>,
     // How many of them become one in each direction, which needn't be a whole number.
     ratio: f32,
-    // Uniforms have to be a multiple of 16 bytes on GL.
-    padding: f32,
+    // 1 if colors shouldn't be multiplied by alpha, as in images.
+    is_straight: f32,
 }
 
 @group(0) @binding(0) var source: texture_2d<f32>;
@@ -29,5 +29,9 @@ fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
         }
     }
     // Colors are multiplied by alpha already, so they can be added.
-    return sum / (params.ratio * params.ratio);
+    let color = sum / (params.ratio * params.ratio);
+    if params.is_straight == 0.0 || color.a <= 0.0 {
+        return color;
+    }
+    return vec4<f32>(color.rgb / color.a, color.a);
 }

@@ -28,6 +28,7 @@ use super::engine::Modifiers;
 use super::observers::Dispatcher;
 use super::seat::Seats;
 use crate::idle::Idle;
+use crate::screens::Screens;
 use crate::scroll::TouchpadStep;
 
 /// How far the wheel turns, in logical pixels, until something is e times as large
@@ -315,7 +316,9 @@ fn track_fingers(
     wishes: Wishes,
     mut gestures: ResMut<Gestures>,
     mut fingers: ResMut<Fingers>,
+    screens: Res<Screens>,
 ) {
+    let place = |t: &bevy::input::touch::Touch| t.position() + screens.finger(t.id());
     if gestures.touch.is_none() && fingers.0.is_empty() && !touches.any_just_pressed() {
         return;
     }
@@ -326,7 +329,7 @@ fn track_fingers(
             || touches.just_canceled(*id)
     });
     if let Some((ids, pose)) = gestures.touch {
-        let step = match ids.map(|id| touches.get_pressed(id).map(|t| t.position())) {
+        let step = match ids.map(|id| touches.get_pressed(id).map(place)) {
             [Some(a), Some(b)] => {
                 let next = Pose::of(a, b);
                 if next == pose {
@@ -363,7 +366,7 @@ fn track_fingers(
     if !is_wanted(entity, &wishes.parents, &wishes.subscriptions) {
         return;
     }
-    let pose = Pose::of(a.position(), b.position());
+    let pose = Pose::of(place(a), place(b));
     for finger in [a, b] {
         // Nobody has heard of those that are new.
         if !touches.just_pressed(finger.id()) {

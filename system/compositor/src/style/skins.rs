@@ -186,6 +186,13 @@ const WIDGETS: &[(&str, &str)] = &[
          -translate-y-[1.5px]",
     ),
     (
+        "row-sign",
+        "w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted -rotate-45",
+    ),
+    ("row-sign-open", "rotate-45"),
+    ("row-sign-minus", "hidden"),
+    ("row-sign-plus", "hidden"),
+    (
         "switch",
         "rounded-full bg-line-strong/60 transition-colors duration-150",
     ),
@@ -446,6 +453,17 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("dock-item", ""),
     (
+        "taskbar",
+        "bg-surface/90 dark:bg-surface/95 contrast-more:bg-surface backdrop-blur-[24px] ring-1 \
+         ring-line-faint shadow-lg",
+    ),
+    ("taskbar-button", "rounded-lg inside-fg-normal"),
+    ("taskbar-button-hover", "bg-hover"),
+    ("taskbar-button-pressed", "bg-control"),
+    ("taskbar-button-attention", "bg-warning/25"),
+    ("start-button", "rounded-lg inside-fg-normal"),
+    ("start-button-pressed", "bg-control"),
+    (
         "launcher",
         "rounded-[22px] bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
          backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
@@ -533,6 +551,17 @@ const WINDOWS: &[(&str, &str)] = &[
         "drag-file",
         "rounded-lg bg-raised border border-line shadow-lg",
     ),
+    (
+        "shelf",
+        "rounded-window bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised backdrop-blur-[14px] \
+         border border-line shadow-xl",
+    ),
+    (
+        "shelf-over",
+        "bg-raised border-accent ring-2 ring-accent/50",
+    ),
+    ("shelf-glow", "bg-radial from-accent/30 to-transparent"),
+    ("shelf-slot", "rounded-lg bg-fg/5"),
     ("window-frame", "border-4 border-control edge-raised"),
     ("window-button", "bg-control edge-raised"),
     ("window-button-pressed", "edge-pressed"),

@@ -1,0 +1,315 @@
+//! Windows that come and go: one for each monitor if they fill it, or as many as someone wants.
+
+use std::time::Duration;
+
+use bevy::prelude::*;
+use bevy::window::{Monitor, OnMonitor, PrimaryMonitor, WindowMode};
+
+use super::{Screens, Source, Wish};
+use crate::render::skip::wake_after;
+use crate::wake::Waker;
+
+/// The windows fill monitors, one for each, or one for all of them if the system wants it that way.
+#[derive(Resource)]
+pub struct FollowsMonitors;
+
+/// Open as many windows at the start. Each is a screen.
+#[derive(Resource)]
+pub struct StartScreens(pub usize);
+
+/// Which monitor a window fills
+#[derive(Component, Clone, Debug, PartialEq)]
+pub struct ForMonitor {
+    monitor: Entity,
+    pub name: String,
+}
+
+/// More windows than this are a mistake.
+const MOST: usize = 8;
+
+/// After a change, a window gets this much time until it has its size. In a session, the first one
+/// may turn out to cover all monitors.
+const SETTLES: Duration = Duration::from_millis(500);
+
+/// A window of the compositor as an app
+pub fn window(number: usize) -> Window {
+    Window {
+        title: match number {
+            1 => "BYO/OS".to_owned(),
+            _ => format!("BYO/OS — Display {number}"),
+        },
+        resolution: (1280, 720).into(),
+        ..default()
+    }
+}
+
+/// One that fills a monitor
+pub fn full_window(monitor: MonitorSelection) -> Window {
+    Window {
+        title: "BYO/OS".to_owned(),
+        resolution: (1280, 720).into(),
+        mode: WindowMode::BorderlessFullscreen(monitor),
+        // Some Wayland servers for a single program, such as cage, leave space for a title bar even
+        // so.
+        decorations: false,
+        ..default()
+    }
+}
+
+/// Update system: open and close windows, for monitors or for someone who wants that.
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+pub fn open_and_close(
+    mut screens: ResMut<Screens>,
+    start: Option<Res<StartScreens>>,
+    follows: Option<Res<FollowsMonitors>>,
+    mut windows: Query<(
+        Entity,
+        &mut Window,
+        Option<&mut ForMonitor>,
+        Option<&OnMonitor>,
+    )>,
+    monitors: Query<(Entity, &Monitor, Has<PrimaryMonitor>)>,
+    time: Res<Time<Real>>,
+    waker: Option<Res<Waker>>,
+    mut last: Local<Option<(Vec<Entity>, Vec<UVec2>, Duration)>>,
+    mut commands: Commands,
+) {
+    let wishes = std::mem::take(&mut screens.bypass_change_detection().wishes);
+    if follows.is_none() {
+        let mut count = windows.iter().len();
+        if let Some(start) = start {
+            commands.remove_resource::<StartScreens>();
+            for number in count + 1..=start.0.min(MOST) {
+                commands.spawn(window(number));
+            }
+            return;
+        }
+        for wish in wishes {
+            match wish {
+                Wish::Add if count > 0 && count < MOST => {
+                    count += 1;
+                    commands.spawn(window(count));
+                }
+                Wish::Remove(id) if count > 1 => {
+                    if let Some(Source::Window(window, _)) = screens.get(&id).map(|s| s.source) {
+                        count -= 1;
+                        commands.entity(window).try_despawn();
+                    }
+                }
+                _ => {}
+            }
+        }
+        return;
+    }
+
+    let mut all: Vec<(Entity, &Monitor, bool)> = monitors.iter().collect();
+    all.sort_by_key(|(entity, ..)| *entity);
+    if all.is_empty() {
+        return;
+    }
+    let name = |m: &Monitor| m.name.clone().unwrap_or_default();
+    let mut free: Vec<Entity> = all.iter().map(|m| m.0).collect();
+    for (_, _, on, _) in &windows {
+        free.retain(|m| on.is_none_or(|on| on.monitor != *m));
+    }
+    let mut left = windows.iter().len();
+    for (entity, mut window, on, is_at) in &mut windows {
+        let is_there = |m: Entity| all.iter().any(|a| a.0 == m);
+        if on.as_ref().is_some_and(|on| is_there(on.monitor)) {
+            continue;
+        }
+        // Where it is, where it was before that monitor went away, or any that has none
+        let is_wanted = |(entity, monitor, is_primary): &&(Entity, &Monitor, bool)| match &on {
+            Some(on) => on.name == name(monitor),
+            None => is_at.map_or(*is_primary, |at| at.0 == *entity),
+        };
+        let mut can = all.iter().filter(|m| free.contains(&m.0));
+        let new = can.clone().find(is_wanted).or_else(|| can.next());
+        let Some((monitor, info, _)) = new else {
+            if left > 1 {
+                left -= 1;
+                commands.entity(entity).try_despawn();
+            }
+            continue;
+        };
+        free.retain(|m| m != monitor);
+        let new = ForMonitor {
+            monitor: *monitor,
+            name: name(info),
+        };
+        match on {
+            Some(mut on) => {
+                *on = new;
+                window.mode = WindowMode::BorderlessFullscreen(MonitorSelection::Entity(*monitor));
+            }
+            // It fills this one already.
+            None => {
+                commands.entity(entity).insert(new);
+            }
+        }
+    }
+
+    let monitors: Vec<Entity> = all.iter().map(|m| m.0).collect();
+    let sizes: Vec<UVec2> = windows.iter().map(|w| w.1.physical_size()).collect();
+    let now = time.elapsed();
+    let is_same =
+        |last: &&(Vec<Entity>, Vec<UVec2>, Duration)| last.0 == monitors && last.1 == sizes;
+    let Some((.., since)) = last.as_ref().filter(is_same) else {
+        *last = Some((monitors, sizes, now));
+        if let Some(waker) = waker.filter(|_| !free.is_empty()) {
+            wake_after(&waker, SETTLES);
+        }
+        return;
+    };
+    if free.is_empty() || now - *since < SETTLES {
+        return;
+    }
+    let rect = |m: &Monitor| {
+        IRect::from_corners(
+            m.physical_position,
+            m.physical_position + m.physical_size().as_ivec2(),
+        )
+    };
+    let known: Vec<_> = all.iter().map(|(_, m, _)| (name(m), rect(m))).collect();
+    if sizes
+        .iter()
+        .any(|size| super::parts(*size, &known).is_some())
+    {
+        return;
+    }
+    for (entity, monitor, _) in all.iter().filter(|m| free.contains(&m.0)) {
+        let on = ForMonitor {
+            monitor: *entity,
+            name: name(monitor),
+        };
+        let window = full_window(MonitorSelection::Entity(*entity));
+        commands.spawn((window, on));
+    }
+}
+
+/// The windows that there are when the app starts
+pub fn first_window(is_full: bool) -> Window {
+    match is_full {
+        true => full_window(MonitorSelection::Current),
+        false => window(1),
+    }
+}
+
+/// Whether one of them has the keyboard
+pub fn has_focus<'a>(windows: impl IntoIterator<Item = &'a Window>) -> bool {
+    windows.into_iter().any(|w| w.focused)
+}
+
+/// The window that the mouse is in, or else the main one
+pub fn window_of_mouse<'a>(
+    windows: impl IntoIterator<Item = (Entity, &'a Window, bool)>,
+) -> Option<Entity> {
+    let mut main = None;
+    for (entity, window, is_main) in windows {
+        if window.physical_cursor_position().is_some() {
+            return Some(entity);
+        }
+        if is_main || main.is_none() {
+            main = Some(entity);
+        }
+    }
+    main
+}
+
+#[cfg(test)]
+mod tests {
+    use bevy::window::PrimaryWindow;
+
+    use super::*;
+
+    fn app() -> App {
+        let mut app = App::new();
+        app.init_resource::<Screens>()
+            .init_resource::<Time<Real>>()
+            .add_systems(Update, open_and_close);
+        app.world_mut().spawn((first_window(true), PrimaryWindow));
+        app
+    }
+
+    fn monitor(app: &mut App, name: &str, x: i32) -> Entity {
+        let monitor = Monitor {
+            name: Some(name.to_owned()),
+            physical_height: 720,
+            physical_width: 1280,
+            physical_position: IVec2::new(x, 0),
+            refresh_rate_millihertz: None,
+            scale_factor: 1.0,
+            video_modes: Vec::new(),
+        };
+        app.world_mut().spawn(monitor).id()
+    }
+
+    fn wait(app: &mut App) {
+        app.update();
+        app.world_mut()
+            .resource_mut::<Time<Real>>()
+            .advance_by(SETTLES);
+        app.update();
+        app.update();
+    }
+
+    fn filled(app: &mut App) -> Vec<String> {
+        let mut windows = app.world_mut().query::<(&Window, &ForMonitor)>();
+        let mut names: Vec<String> = windows
+            .iter(app.world())
+            .map(|w| w.1.name.clone())
+            .collect();
+        names.sort();
+        names
+    }
+
+    #[test]
+    fn one_window_for_each_monitor() {
+        let mut app = app();
+        app.insert_resource(FollowsMonitors);
+        monitor(&mut app, "DP-1", 0);
+        wait(&mut app);
+        assert_eq!(filled(&mut app), ["DP-1"]);
+        let second = monitor(&mut app, "DP-2", 1280);
+        app.update();
+        assert_eq!(filled(&mut app), ["DP-1"], "it takes a moment");
+        wait(&mut app);
+        assert_eq!(filled(&mut app), ["DP-1", "DP-2"]);
+        app.world_mut().despawn(second);
+        wait(&mut app);
+        assert_eq!(filled(&mut app), ["DP-1"]);
+        monitor(&mut app, "DP-2", 1280);
+        wait(&mut app);
+        assert_eq!(filled(&mut app), ["DP-1", "DP-2"]);
+    }
+
+    #[test]
+    fn one_window_for_all_monitors() {
+        let mut app = app();
+        app.insert_resource(FollowsMonitors);
+        let mut windows = app.world_mut().query::<&mut Window>();
+        let mut window = windows.single_mut(app.world_mut()).unwrap();
+        window.resolution.set_physical_resolution(2560, 720);
+        monitor(&mut app, "DP-1", 0);
+        monitor(&mut app, "DP-2", 1280);
+        wait(&mut app);
+        assert_eq!(filled(&mut app).len(), 1);
+    }
+
+    #[test]
+    fn windows_that_someone_wants() {
+        let mut app = app();
+        let count = |app: &mut App| {
+            let mut windows = app.world_mut().query::<&Window>();
+            windows.iter(app.world()).count()
+        };
+        app.insert_resource(StartScreens(2));
+        app.update();
+        assert_eq!(count(&mut app), 2);
+        app.world_mut().resource_mut::<Screens>().wishes = vec![Wish::Add];
+        app.update();
+        assert_eq!(count(&mut app), 3);
+        app.update();
+        assert_eq!(count(&mut app), 3);
+    }
+}

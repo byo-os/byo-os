@@ -7,7 +7,6 @@ use std::time::Instant;
 
 use bevy::prelude::*;
 use bevy::window::RequestRedraw;
-use bevy::winit::EventLoopProxyWrapper;
 
 use alacritty_terminal::Term;
 use alacritty_terminal::grid::Dimensions;
@@ -23,6 +22,7 @@ use crate::id_map::IdMap;
 use crate::props::tty::TtyProps;
 use crate::terminal::{Listener, Told};
 use crate::tree;
+use crate::wake::Waker;
 
 /// Terminal dimensions for `alacritty_terminal`.
 struct TermSize {
@@ -436,7 +436,7 @@ pub fn reconcile_tty(
     mut text_colors: Query<&mut TextColor, Without<ByoTty>>,
     mut cells: Query<(&mut Node, &mut BackgroundColor), Without<ByoTty>>,
     mut redraw: MessageWriter<RequestRedraw>,
-    proxy: Option<Res<EventLoopProxyWrapper>>,
+    waker: Option<Res<Waker>>,
 ) {
     let now = Instant::now();
     let default_bg = AnsiColor::Named(alacritty_terminal::vte::ansi::NamedColor::Background);
@@ -447,8 +447,8 @@ pub fn reconcile_tty(
                 state.release();
             } else if state.looks_at != Some(until) {
                 state.looks_at = Some(until);
-                if let Some(proxy) = &proxy {
-                    crate::render::skip::wake_after(proxy, until - now);
+                if let Some(waker) = &waker {
+                    crate::render::skip::wake_after(waker, until - now);
                 }
             }
         }

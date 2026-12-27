@@ -77,8 +77,9 @@ between them: `Scale::on_display`.
 The main camera still belongs to the window. Only the size of what it draws into is another one (`fit_camera`), so that the UI, blurred
 glass, groups and layers don't know about it. The last pass then writes into the window, or into the picture for a screenshot.
 
-There is one display now. With several, each needs a `Scale` of its own, a `display` object of its own, and a camera for its window. In the
-settings, it could be a table in the domain, by the name of the display.
+With several displays, each can have a scale of its own, but all are drawn into one picture, with as many pixels as the one with the largest scale
+needs. The pass that shows a part of it in each window makes that smaller. The `display` object is about the main one, and `screen` objects are about each, see
+[`SCREENS.md`](SCREENS.md).
 
 ### Zooming in
 

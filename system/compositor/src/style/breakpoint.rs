@@ -7,10 +7,12 @@
 use std::collections::HashMap;
 
 use bevy::prelude::*;
-use bevy::window::{PrimaryWindow, RequestRedraw};
+use bevy::window::RequestRedraw;
 
 use crate::props::text::TextProps;
 use crate::props::view::ViewProps;
+use crate::screens::Screens;
+use crate::tree::ByoNode;
 
 /// The same as in Tailwind
 const WINDOW: [(&str, f32); 5] = [
@@ -85,7 +87,10 @@ fn kind(props: &ViewProps) -> Kind {
 
 #[derive(Resource, Default)]
 pub struct Breakpoints {
+    /// The main one
     screen: Widths,
+    /// Those of the others, by ID
+    others: HashMap<String, Widths>,
     /// The steps that those which measure have reached
     measured: HashMap<Entity, Widths>,
     /// Those for which that has changed
@@ -96,6 +101,14 @@ pub struct Breakpoints {
 }
 
 impl Breakpoints {
+    /// What there is for something at the top level
+    fn on_screen(&self, node: Option<&ByoNode>) -> Widths {
+        let id = node.and_then(|n| n.screen.as_deref());
+        let id = id.map(|id| id.split_once(':').map_or(id, |(_, id)| id));
+        let found = id.and_then(|id| self.others.get(id));
+        found.copied().unwrap_or(self.screen)
+    }
+
     fn inside(&self, entity: Entity, props: &ViewProps, around: Widths) -> Widths {
         let kind = kind(props);
         let own = self.measured.get(&entity).copied();
@@ -117,7 +130,7 @@ pub fn measure(
         (Entity, &ViewProps, &ComputedNode),
         Or<(Changed<ComputedNode>, Changed<ViewProps>)>,
     >,
-    screens: Query<&Window, With<PrimaryWindow>>,
+    screens: Res<Screens>,
     mut gone: RemovedComponents<ViewProps>,
     mut breakpoints: ResMut<Breakpoints>,
     mut redraw: MessageWriter<RequestRedraw>,
@@ -131,10 +144,13 @@ pub fn measure(
         window: reached(&WINDOW, width),
         container: reached(&CONTAINER, width),
     };
-    if let Ok(screen) = screens.single() {
-        let screen = of(screen.width());
-        if screen != breakpoints.screen {
+    if let Some(main) = screens.main() {
+        let screen = of(main.width());
+        let others = screens.iter().skip(1);
+        let others: HashMap<_, _> = others.map(|s| (s.id.clone(), of(s.width()))).collect();
+        if screen != breakpoints.screen || others != breakpoints.others {
             breakpoints.screen = screen;
+            breakpoints.others = others;
             breakpoints.is_other_screen = true;
             redraw.write(RequestRedraw);
         }
@@ -175,6 +191,7 @@ pub fn inherit(
     all: Query<Entity, Or<(With<ViewProps>, With<TextProps>)>>,
     parents: Query<&ChildOf>,
     children: Query<&Children>,
+    nodes: Query<&ByoNode>,
     mut breakpoints: ResMut<Breakpoints>,
 ) {
     let changed: Vec<_> = queries.p0().iter().collect();
@@ -194,7 +211,10 @@ pub fn inherit(
         let around = around.unwrap_or_else(|| {
             let mut ancestors = parents.iter_ancestors(entity);
             let found = ancestors.find_map(|a| breakpoints.insides.get(&a));
-            found.copied().unwrap_or(breakpoints.screen)
+            found.copied().unwrap_or_else(|| {
+                let root = parents.iter_ancestors(entity).last().unwrap_or(entity);
+                breakpoints.on_screen(nodes.get(root).ok())
+            })
         });
         if let Ok(mut text) = texts.get_mut(entity) {
             if text.widths != around {

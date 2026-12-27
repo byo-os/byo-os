@@ -19,6 +19,7 @@ pub mod protocol;
 #[cfg(unix)]
 pub mod pty;
 pub mod scanner;
+pub mod screens;
 pub mod tree;
 pub mod types;
 pub mod vars;

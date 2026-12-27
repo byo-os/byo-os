@@ -77,6 +77,30 @@ They take no space. `hairline` is a single pixel of the screen whatever its scal
 widths are in `px`. Without a `drop-shadow`, a view only has the first of the two, and what is in
 the view covers an `inset` one.
 
+## Pictures of views
+
+A view can show what another view or nested layer looks like, live and with everything in it, such as a window that is small
+in the preview of a dock:
+
+```
++view preview class="w-56 h-36" background-image="$view(windows:notes-app_-notes-root)"
+```
+
+- All of it is shown, as large as it fits and in the middle, but never larger than it is. Each pixel is the average of what it
+  covers. What is around it stays empty, so a view can have something else behind the picture.
+- It is only a picture. Clicks and keys go to the view that has it.
+- It also shows what others cover, and what isn't on the screen. If the other view is hidden, its last picture stays, and if
+  there never was one, there is nothing. Windows that are minimized can [go on being drawn](../../services/windows/WINDOWS.md#panels)
+  for this.
+- Fields for passwords are left out, as in [screenshots](../../services/capture/CAPTURE.md).
+- It costs something for as long as a view has it, even a hidden one, so take it away when nobody looks. After that, there is
+  nothing left of it.
+- A view can't show one that it is in.
+
+Objects of others are only shown for programs that may `ask view?picture`, which are those with the profile `previews`, see
+[`FIREWALL.md`](../orchestrator/FIREWALL.md#profiles). For all others, the orchestrator takes the reference out. Nobody gets the
+pixels: that takes `?screenshot`.
+
 ## How it works
 
 `src/render/group.rs`, `src/render/detail.rs` and `src/render/backdrop.rs`.
@@ -96,6 +120,8 @@ the view covers an `inset` one.
   all of it isn't larger than one for each would be (`share_captures`). That is so for
   the buttons of a toolbar, but not for windows that are far apart.
 
+- What [others show](#pictures-of-views) becomes a group for as long as they do, with everything that is in it, even next to the
+  screen. Its camera goes before all others, and then `mirror.rs` makes the average of what it has drawn for each of them.
 - Shadows are blurred before the pass of the parent, from the group's texture. The stand-in is
   as large as the group with its shadow.
 

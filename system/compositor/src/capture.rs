@@ -262,7 +262,7 @@ fn solid(node: &ComputedNode, transform: &UiGlobalTransform) -> Option<Rect> {
 }
 
 /// What is left of a rectangle that others are in front of
-fn uncovered(rect: Rect, covers: impl Iterator<Item = Rect>) -> Vec<Rect> {
+pub fn uncovered(rect: Rect, covers: impl Iterator<Item = Rect>) -> Vec<Rect> {
     let mut left = vec![rect];
     for cover in covers {
         left = left.into_iter().flat_map(|r| without(r, cover)).collect();
@@ -537,7 +537,7 @@ fn pixels(job: &Job, part: URect, has_alpha: bool) -> io::Result<Vec<u8>> {
 }
 
 /// Make these parts black. `origin` is where the picture is on the screen.
-fn hide(data: &mut [u8], size: UVec2, origin: Vec2, rects: &[Rect]) {
+pub fn hide(data: &mut [u8], size: UVec2, origin: Vec2, rects: &[Rect]) {
     let all = Rect::from_corners(Vec2::ZERO, size.as_vec2());
     for rect in rects {
         let rect = Rect::from_corners((rect.min - origin).floor(), (rect.max - origin).ceil());

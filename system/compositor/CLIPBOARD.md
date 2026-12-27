@@ -218,5 +218,55 @@ After `.dropped`, the owner destroys the `drag`, and also the original if the `a
 Without an `action`, it didn't work. If the drag was cancelled, the owner destroys it at
 `!dragend`. Destroying it while it is being dragged cancels it, as does the escape key.
 
+## Holding
+
+Someone can put down what they drag for a while, and drag it on later. Neither its source nor whoever gets it in the end is
+told. `byo-shelf` does this, see [`SHELF.md`](../../services/shelf/SHELF.md). For the source, that means:
+
+- The `drag` goes on until `!dragend`, which can be much later than the release of the pointer. Meanwhile, someone uses the app as
+  always, and can drag something else. So there can be several `drag` objects, and only the ID in an event says which it is
+  about. In Rust, `byo_kit::drags` keeps what belongs to them.
+- `name` is what it is called while it is held, such as that of the file.
+- If the source destroys the `drag`, or ends, it isn't held any more.
+- `hold` says what can be done with it. If it isn't there, it can be held.
+
+| `hold` | Meaning                                                                                               |
+|--------|-------------------------------------------------------------------------------------------------------|
+| `copy` | It has to end when the pointer is released, as in Wayland and X11 apps. One can only take a copy of it |
+| `none` | It only makes sense where it is from, such as a tab, or something in a toolbar                         |
+
+Whoever holds things answers `!dragover` with the action `hold`. The source hears the same as if nobody would take it. When it is
+released, there is a `!drop`, but no `!dragend`. Within 5 seconds, the holder makes a `hold` for it:
+
+```
+!dragover 5 shelf … drag=photos:d1 name="Beach.jpg" action=copy
+!ack dragover 5 handled=true action=hold
+!drop 0 shelf … drag=photos:d1 action=hold
++hold h1 drag=photos:d1 class="w-24 h-16" events="pointerdown, pointermove"
+.carry h1
+!dragend 0 h1 action=move
+```
+
+A `hold` is like a view, but the picture of the `drag` is in it, as large as there is space. It can't have other children. While
+the pointer is pressed, `.carry` has the `drag` follow it again (`pointer-id` says which one). `!dragend` says what became of it:
+
+| `!dragend` of a `hold` | Meaning                                                                        |
+|------------------------|--------------------------------------------------------------------------------|
+| with an `action`       | Someone has taken it. Destroy the `hold`                                       |
+| with the flag `gone`   | Its source doesn't have it any more. Destroy the `hold`                        |
+| with neither           | It is back in the `hold`, as nobody took it, or someone pressed the escape key |
+
+Destroying the `hold` lets go of it: its source gets `!dragend` without an `action`.
+
+A `drag-watcher` is told when something is dragged anywhere, with `!dragwatch`:
+
+```
++drag-watcher w edge=right
+!dragwatch 0 w what=start drag=photos:d1 client-x=400 client-y=300
+```
+
+`what` is `start`, `shake` if someone shakes it, `edge` if it is at the edge of the screen, and `end`. The end comes before the
+`!drop`. Each comes at most once for a `drag`. Apps can have neither of the two types.
+
 The Wayland daemon passes on drags between its apps and all others. Text fields take text. See
 [`examples/drag`](../../examples/drag/colors.py) for a program that does both.

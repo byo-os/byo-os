@@ -2,7 +2,6 @@
 
 use bevy::prelude::*;
 use bevy::window::RequestRedraw;
-use bevy::winit::{EventLoopProxy, EventLoopProxyWrapper, WinitUserEvent};
 use byo::channel::{TrackedReceiver, TrackedSender, tracked_channel};
 use byo::emitter::Emitter;
 use byo::parser::parse_bytes;
@@ -18,6 +17,7 @@ use crate::events::engine::{Ack, EngineHandle, EngineInput};
 use crate::events::seat;
 use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
+use crate::wake::Waker;
 
 /// A batch of parsed BYO commands received from stdin.
 #[derive(Message)]
@@ -215,6 +215,8 @@ impl Overtaking {
             return;
         }
         commands.retain(|command| match command {
+            // Those are of others, see `screens`.
+            byo::Command::Ack { kind, .. } if kind.as_str() == "frame" => true,
             byo::Command::Ack {
                 kind, seq, props, ..
             } => {
@@ -245,7 +247,7 @@ pub struct Received(usize);
 /// ordered channel, then wakes the Bevy event loop for immediate processing.
 struct StdinHandler {
     tx: TrackedSender<StdinEvent>,
-    event_loop_proxy: EventLoopProxy<WinitUserEvent>,
+    waker: Waker,
     pings: Pings,
     overtaking: Overtaking,
     /// Who wants to know about clipboards, if there is a system around us that has one.
@@ -292,7 +294,7 @@ impl Handler for StdinHandler {
                 }
 
                 if self.tx.send(StdinEvent::Byo(commands)).is_ok() {
-                    let _ = self.event_loop_proxy.send_event(WinitUserEvent::WakeUp);
+                    self.waker.wake();
                 }
             }
             Err(e) => {
@@ -308,7 +310,7 @@ impl Handler for StdinHandler {
             tty_target: self.pipe_target.clone(),
         };
         if self.tx.send(event).is_ok() {
-            let _ = self.event_loop_proxy.send_event(WinitUserEvent::WakeUp);
+            self.waker.wake();
         }
     }
 
@@ -321,7 +323,7 @@ impl Handler for StdinHandler {
             data: data.to_vec(),
         };
         if self.tx.send(event).is_ok() {
-            let _ = self.event_loop_proxy.send_event(WinitUserEvent::WakeUp);
+            self.waker.wake();
         }
     }
 }
@@ -330,7 +332,7 @@ impl Handler for StdinHandler {
 /// emitter, and sends the initial observe subscription.
 pub fn setup_io(
     mut commands: Commands,
-    event_loop_proxy: Res<EventLoopProxyWrapper>,
+    waker: Res<Waker>,
     engine: Res<EngineHandle>,
     emitter: Res<StdoutEmitter>,
     outside: Option<Res<Outside>>,
@@ -338,8 +340,7 @@ pub fn setup_io(
     let clipboards = outside.map(|outside| outside.feed.clone());
     let (tx, rx) = tracked_channel::<StdinEvent>("stdin", 1024, 512);
 
-    // Clone the inner winit EventLoopProxy for the stdin thread
-    let proxy: EventLoopProxy<WinitUserEvent> = (*event_loop_proxy).clone();
+    let waker = (*waker).clone();
 
     let emitter = emitter.clone();
     let pings = Pings::new(emitter.clone());
@@ -352,7 +353,7 @@ pub fn setup_io(
         let mut scanner = Scanner::new();
         let mut handler = StdinHandler {
             tx,
-            event_loop_proxy: proxy,
+            waker,
             pings,
             overtaking,
             clipboards,
@@ -369,7 +370,7 @@ pub fn setup_io(
                     // someone is trying things out, and wants to see them.
                     if !io::stdout().is_terminal() {
                         let _ = handler.tx.send(StdinEvent::Closed);
-                        let _ = handler.event_loop_proxy.send_event(WinitUserEvent::WakeUp);
+                        handler.waker.wake();
                     }
                     break;
                 }
@@ -391,12 +392,15 @@ pub fn setup_io(
         byo::byo_write!(em,
             #observe view,text,layer,window,lock,tty,G
             #observe seat,keyboard,pointer,ime,buffer,drag,appearance,shortcut
+            #observe hold,drag-watcher
             #observe font,font-library,skin,palette,key-bindings,display-settings
+            #observe virtual-screen,screen-copy,screen-settings
             #handle view?measure,text?measure,layer?measure,window?measure,lock?measure
             #handle view?frame,layer?frame,window?frame,lock?frame
             #handle view?buffer-formats,view?screenshot
             #handle view?scroll-to,view?scroll-by
             #handle view?capture,layer?capture
+            #handle hold?carry
             #handle view?reveal,text?reveal,layer?reveal
             #handle view?text-hit,text?text-hit,view?text-move
             #handle view?focus,view?blur,view?text,view?compose
@@ -405,6 +409,8 @@ pub fn setup_io(
             #handle tty?select,tty?extend,tty?scroll,tty?selection,tty?write
             #handle seat?idle,seat?active
             #handle keyboard?keydown,keyboard?keyup
+            #handle pointer?point,pointer?press,pointer?release,pointer?scroll
+            #handle screen?add,screen?remove
             #tap view!scroll
             +seat {seat::SEAT}
             +keyboard {seat::KEYBOARD} seat={seat::SEAT}

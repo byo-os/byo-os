@@ -1331,6 +1331,38 @@ fn nested_layers_take_part_in_layout() {
 }
 
 #[test]
+fn views_show_others() {
+    use crate::render::mirror::{Mirror, Mirrored};
+    let mut app = app();
+    send(
+        &mut app,
+        "+view r class=\"w-full h-full\" {
+            +view a width=400 height=200 background-color=blue { +view in width=5 height=5 }
+            +view b width=100 height=100 background-image=\"$view(a)\"
+        }",
+    );
+    // It is drawn by itself, before whatever shows it.
+    let camera = get::<Group>(&app, "a").camera;
+    assert_eq!(["a", "in"].map(|id| drawn_by(&app, id)), [camera; 2]);
+    assert!(app.world().get::<Camera>(camera).unwrap().order < -1000);
+    let image = get::<Mirror>(&app, "b").image.clone();
+    let size = |app: &App| {
+        let images = app.world().resource::<Assets<Image>>();
+        images.get(&image).unwrap().size()
+    };
+    assert_eq!(size(&app), UVec2::new(100, 100));
+    assert_eq!(get::<ImageNode>(&app, "b").image, image);
+
+    // It costs nothing if nobody shows it, and nothing shows what it is in.
+    send(&mut app, "-view b");
+    assert!(!has::<Mirrored>(&app, "a") && !has::<Group>(&app, "a"));
+    let inside = "@view a { +view c width=10 height=10 background-image=\"$view(a)\" }";
+    send(&mut app, inside);
+    assert!(!has::<Mirror>(&app, "c"));
+    assert!(!has::<Mirrored>(&app, "a") && !has::<Group>(&app, "a"));
+}
+
+#[test]
 fn nested_layers_get_clicks() {
     let (mut app, output) = app_with_output();
     // One group at the top level, where Bevy looks for the camera to pick with.
@@ -2695,6 +2727,154 @@ fn things_can_be_dragged() {
 }
 
 #[test]
+fn what_is_dragged_can_be_held() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+drag-watcher s:w
+         +view all class=\"flex flex-col\" {
+             +view a:from width=100 height=100
+             +view b:to width=100 height=100 events=dragover
+             +view s:shelf width=100 height=100 events=dragover
+         }",
+    );
+    let press = Some((MouseButton::Left, ButtonState::Pressed));
+    let release = Some((MouseButton::Left, ButtonState::Released));
+    let takes = |event: &str| match event {
+        e if e.contains(" s:shelf ") => "handled=true action=hold",
+        e if e.contains(" b:to ") => "handled=true action=move",
+        _ => "handled=false",
+    };
+    let hold = |app: &mut App| {
+        mouse(app, 50.0, 50.0, press);
+        talk(app, &output, takes);
+        send(
+            app,
+            "+drag a:d types=image/png actions=\"copy,move\" name=x {
+                 +view a:picture width=200 height=20
+             }",
+        );
+        mouse(app, 50.0, 280.0, None);
+        let mut sent = talk(app, &output, takes);
+        mouse(app, 50.0, 280.0, release);
+        sent += &talk(app, &output, takes);
+        send(
+            app,
+            "@view s:shelf { +hold s:h drag=a:d width=50 height=50 }",
+        );
+        sent + &talk(app, &output, takes)
+    };
+    let parent = |app: &App| {
+        let picture = find(app, "a:d").unwrap();
+        app.world().get::<ChildOf>(picture).map(|c| c.parent())
+    };
+
+    // Its source doesn't hear of it.
+    let sent = hold(&mut app);
+    assert!(sent.contains("!dragwatch 0 s:w what=start drag=a:d"));
+    assert!(sent.contains("what=end"), "{sent}");
+    let drop = sent.find("!drop 0 s:shelf drag=a:d").expect(&sent);
+    assert!(sent[drop..].contains("action=hold") && sent[drop..].contains("name=x"));
+    assert!(
+        !sent.contains("dragend") && !sent.contains("dragtarget"),
+        "{sent}"
+    );
+    // The picture is in there, as large as there is space.
+    assert_eq!(parent(&app), find(&app, "s:h"));
+    let picture = find(&app, "a:d").unwrap();
+    let transform = app.world().get::<UiTransform>(picture).unwrap();
+    assert_eq!(transform.scale, Vec2::splat(0.25));
+
+    // Dragged on to where nobody wants it, it goes back.
+    let carry = |app: &mut App| {
+        mouse(app, 25.0, 225.0, press);
+        talk(app, &output, takes);
+        send(app, ".carry s:h");
+        talk(app, &output, takes)
+    };
+    carry(&mut app);
+    assert_eq!(parent(&app), None);
+    mouse(&mut app, 50.0, 50.0, None);
+    talk(&mut app, &output, takes);
+    mouse(&mut app, 50.0, 50.0, release);
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!dragend 0 s:h"), "{sent}");
+    assert_eq!(sent.matches("!dragend").count(), 1, "{sent}");
+    assert_eq!(parent(&app), find(&app, "s:h"));
+
+    // From then on, it is as if it had never been released.
+    carry(&mut app);
+    mouse(&mut app, 50.0, 150.0, None);
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!dragtarget 0 a:d action=move"), "{sent}");
+    mouse(&mut app, 50.0, 150.0, release);
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!drop 1 b:to drag=a:d"), "{sent}");
+    assert!(
+        sent.contains("!dragend 1 a:d action=move target=b:to"),
+        "{sent}"
+    );
+    assert!(sent.contains("!dragend 2 s:h action=move"), "{sent}");
+    send(&mut app, "-hold s:h -drag a:d");
+    assert!(!talk(&mut app, &output, takes).contains("dragend"));
+
+    // Whoever holds it lets go of it, or its source ends.
+    hold(&mut app);
+    send(&mut app, "-hold s:h");
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!dragend 3 a:d"), "{sent}");
+    assert!(!sent.contains("action="), "{sent}");
+    send(&mut app, "-drag a:d");
+    hold(&mut app);
+    send(&mut app, "-drag a:d");
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!dragend 4 s:h gone"), "{sent}");
+
+    // It is still held after this has started again.
+    send(
+        &mut app,
+        "+drag a:old types=text/plain @view s:shelf { +hold s:old drag=a:old width=9 height=9 }",
+    );
+    assert!(!talk(&mut app, &output, takes).contains("dragend"));
+    // Nothing is pressed.
+    send(&mut app, ".carry s:old");
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!dragend 5 s:old"), "{sent}");
+}
+
+#[test]
+fn dragging_can_be_watched() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+drag-watcher s:w edge=left +view a:from width=300 height=100",
+    );
+    mouse(
+        &mut app,
+        200.0,
+        50.0,
+        Some((MouseButton::Left, ButtonState::Pressed)),
+    );
+    send(&mut app, "+drag a:d types=text/plain hold=none");
+    let quiet = |_: &str| "handled=false";
+    let sent = talk(&mut app, &output, quiet);
+    assert!(
+        sent.contains("what=start") && sent.contains("hold=none"),
+        "{sent}"
+    );
+    for x in [100.0, 200.0, 100.0, 200.0, 100.0, 200.0] {
+        mouse(&mut app, x, 50.0, None);
+    }
+    let sent = talk(&mut app, &output, quiet);
+    assert_eq!(sent.matches("what=shake").count(), 1, "{sent}");
+    mouse(&mut app, 1.0, 50.0, None);
+    app.update();
+    std::thread::sleep(Duration::from_millis(200));
+    let sent = talk(&mut app, &output, quiet);
+    assert_eq!(sent.matches("what=edge").count(), 1, "{sent}");
+}
+
+#[test]
 fn colors_follow_the_appearance() {
     let mut app = app();
     let color = |app: &App, id| {
@@ -3675,4 +3855,118 @@ fn the_size_of_everything() {
     assert_eq!(drawn(&app), (UVec2::new(1280, 720), 1.0));
     assert_eq!(*app.world().resource::<Scale>(), Scale::default());
     assert!(!app.world().entity(main).contains::<Drawing>());
+}
+
+/// Open one more window next to the first one, and have the camera draw both.
+fn second_screen(app: &mut App) -> Entity {
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
+    let camera = cameras.single(world).unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    let window = Window {
+        resolution: (800, 600).into(),
+        ..default()
+    };
+    let window = world.spawn(window).id();
+    for _ in 0..4 {
+        app.update();
+    }
+    window
+}
+
+#[test]
+fn several_screens() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a class=\"w-full h-full\"
+         +view b screen=compositor:screen-2 class=\"w-full h-full\" events=pointerdown {
+             +view c class=\"absolute right-0 top-0\" width=10 height=10
+         }",
+    );
+    output.take_now();
+    assert_eq!(
+        get::<ComputedNode>(&app, "b").size(),
+        Vec2::new(1280.0, 720.0),
+        "there is no such screen yet"
+    );
+
+    let window = second_screen(&mut app);
+    // Nothing is new about the first one.
+    let told = output.take_now();
+    assert_eq!(told.matches("+screen ").count(), 1, "{told}");
+    let second = "x=1280 y=0 width=800 height=600 scale=1 pixel-ratio=1 pixels=\"800 600\" window";
+    assert!(told.contains(second), "{told}");
+    let place = |app: &App, id: &str| {
+        let middle = get::<bevy::ui::UiGlobalTransform>(app, id).translation;
+        (middle, get::<ComputedNode>(app, id).size())
+    };
+    let all = (Vec2::new(640.0, 360.0), Vec2::new(1280.0, 720.0));
+    assert_eq!(place(&app, "a"), all);
+    let other = (Vec2::new(1680.0, 300.0), Vec2::new(800.0, 600.0));
+    assert_eq!(place(&app, "b"), other);
+    assert_eq!(place(&app, "c").0, Vec2::new(2075.0, 5.0));
+    assert_eq!(count::<screens::Shows>(&mut app), 2);
+    app.update();
+    assert_eq!(place(&app, "c").0, Vec2::new(2075.0, 5.0), "it stays there");
+
+    // The mouse in the second window is on the second screen.
+    let input = MouseButtonInput {
+        button: MouseButton::Left,
+        state: ButtonState::Pressed,
+        window,
+    };
+    let moved = CursorMoved {
+        window,
+        position: Vec2::new(30.0, 40.0),
+        delta: None,
+    };
+    let world = app.world_mut();
+    world.write_message(WindowEvent::from(moved));
+    world.write_message(WindowEvent::from(input));
+    app.update();
+    app.update();
+    let told = output.take_now();
+    assert!(told.contains("!pointerdown 0 b"), "{told}");
+    assert!(told.contains("client-x=1310"), "{told}");
+
+    // The other way round
+    send(
+        &mut app,
+        "+screen-settings s name=screen-2 x=-800 y=0 +screen-settings t name=screen-1 x=0 y=0",
+    );
+    app.update();
+    app.update();
+    assert_eq!(place(&app, "a"), all);
+    let other = (Vec2::new(-400.0, 300.0), Vec2::new(800.0, 600.0));
+    assert_eq!(place(&app, "b"), other);
+
+    app.world_mut().despawn(window);
+    for _ in 0..4 {
+        app.update();
+    }
+    assert!(output.take_now().contains("-screen screen-2"));
+    assert_eq!(place(&app, "b"), all);
+    assert_eq!(count::<screens::Shows>(&mut app), 0);
+}
+
+#[test]
+fn a_mouse_from_somewhere_else() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a width=100 height=100 events=\"pointerdown, pointerup\"",
+    );
+    output.take_now();
+    send(
+        &mut app,
+        ".point compositor:pointer x=20 y=30 .press compositor:pointer",
+    );
+    app.update();
+    let told = output.take_now();
+    assert!(told.contains("!pointerdown 0 a"), "{told}");
+    send(&mut app, "!ack pointerdown 0 handled=true");
+    send(&mut app, ".release compositor:pointer");
+    app.update();
+    assert!(output.take_now().contains("!pointerup 0 a"));
 }

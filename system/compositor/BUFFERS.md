@@ -38,6 +38,8 @@ is blue, green, red, alpha.
 - The same with `x` instead of `a`, which are opaque.
 - `nv12` and `yuv420`, for video, and `p010` with ten bits, if the GPU has that.
 
+`$view(id)` shows what another view looks like, see [`LAYERS.md`](LAYERS.md#pictures-of-views).
+
 A view can show a part of a buffer: `background-image-source="x y width height"`.
 
 How many pixels to draw for a logical one is the `scale` in `!resize`. It is always a whole number. If the display has

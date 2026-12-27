@@ -6,6 +6,7 @@ use bevy::prelude::*;
 
 use crate::commands::prop_flag;
 use crate::events::engine::{CaptureState, EngineHandle, EngineInput};
+use crate::screens::OnAllScreens;
 use crate::tree::ByoNode;
 
 /// What covers everything while the screen is locked. A `lock` is on top of it.
@@ -42,6 +43,7 @@ pub fn update(world: &mut World, props: &[byo::Prop], replace: bool) {
             node,
             BackgroundColor(Color::BLACK),
             CURTAIN,
+            OnAllScreens,
             Pickable::default(),
         ))
         .id();

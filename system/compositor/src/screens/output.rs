@@ -1,0 +1,759 @@
+//! Pictures of screens for other programs: of a `virtual-screen`, which nobody sees otherwise, or
+//! of any other with a `screen-copy`. See `SCREENS.md`.
+//!
+//! When something has changed, the renderer copies that part of the plane into memory. A thread
+//! looks which pixels are others than before, writes those into the memory that the program reads,
+//! and sends `!frame`. Nothing else happens before the program has answered, so a slow one only
+//! gets fewer pictures, and nothing here has to wait for it.
+
+use std::collections::HashMap;
+use std::fs::File;
+use std::io::{self, Seek, SeekFrom, Write};
+use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::mpsc::{Sender, channel};
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
+
+use bevy::ecs::system::{SystemParamItem, SystemState};
+use bevy::prelude::*;
+use bevy::render::render_asset::RenderAssets;
+use bevy::render::render_resource::{
+    Buffer, BufferDescriptor, BufferUsages, CommandEncoderDescriptor, Extent3d, MapMode, Origin3d,
+    PollType, TexelCopyBufferInfo, TexelCopyBufferLayout, TexelCopyTextureInfo, TextureAspect,
+};
+use bevy::render::renderer::{RenderDevice, RenderQueue};
+use bevy::render::texture::GpuImage;
+use bevy::render::{ExtractSchedule, MainWorld, Render, RenderApp, RenderSystems};
+use bevy::window::{CursorIcon, PrimaryWindow};
+use byo::{FromProps, Prop};
+
+use super::{Screens, Source, VirtualScreenProps, window_of_mouse};
+use crate::capture::Secrets;
+use crate::cursor::Shown;
+use crate::io::StdoutEmitter;
+use crate::pointer::Pointer;
+use crate::tree::ByoNode;
+use crate::wake::Waker;
+
+/// A `screen-copy`: what is on a screen that there is anyway
+#[derive(Component, Debug, Default, Clone, FromProps)]
+pub struct CopyProps {
+    /// The ID of its `screen`
+    pub of: Option<String>,
+    /// Also draw the pointer
+    pub pointer: bool,
+}
+
+/// How far someone is with their pictures
+#[derive(Default)]
+struct State {
+    /// There is something that they haven't seen.
+    is_stale: bool,
+    /// They still have to answer, or a picture is on its way.
+    is_busy: bool,
+    /// Where the pointer was in the last one
+    pointer: Option<IVec2>,
+    /// The pointer that they know of
+    told: Option<&'static str>,
+}
+
+#[derive(Resource, Default)]
+pub struct Outputs {
+    states: HashMap<Entity, State>,
+    /// What the renderer has to copy
+    due: Vec<Copy>,
+    shared: Arc<Mutex<Shared>>,
+    worker: Option<Sender<Work>>,
+    /// Counts the `!cursor` events
+    cursors: u64,
+    /// The sign for everyone is there.
+    has_sign: bool,
+}
+
+/// What the thread tells
+#[derive(Default)]
+struct Shared {
+    /// The number of the next `!frame`
+    next: u64,
+    /// Those that weren't answered yet, and who has got them
+    sent: HashMap<u64, Entity>,
+    /// Those who can get another picture. If something went wrong, they need it.
+    done: Vec<(Entity, bool)>,
+}
+
+fn lock(shared: &Mutex<Shared>) -> std::sync::MutexGuard<'_, Shared> {
+    shared.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// Something to copy, and what to do with it
+struct Copy {
+    image: AssetId<Image>,
+    /// Which pixels of the picture
+    part: URect,
+    taken: Taken,
+}
+
+struct Taken {
+    entity: Entity,
+    id: String,
+    /// The pixels that the screen has
+    size: UVec2,
+    scale: f32,
+    /// What to make black, in pixels of the part
+    secrets: Vec<Rect>,
+    /// In pixels of the screen
+    pointer: Option<(IVec2, Arc<Pointer>)>,
+    emitter: StdoutEmitter,
+    waker: Option<Waker>,
+}
+
+enum Work {
+    Picture(Box<Picture>),
+    /// Nobody wants more of these.
+    Forget(Entity),
+}
+
+/// What the renderer has copied, or soon has
+struct Picture {
+    device: RenderDevice,
+    buffer: Buffer,
+    /// 0 while it isn't there yet, 1 if it is, and 2 if it never will be
+    state: Arc<AtomicU8>,
+    size: UVec2,
+    row: usize,
+    taken: Taken,
+}
+
+pub fn build(app: &mut App) {
+    app.init_resource::<Outputs>().init_resource::<Taker>();
+    app.add_systems(PostUpdate, tell_all);
+    let Some(render_app) = app.get_sub_app_mut(RenderApp) else {
+        return;
+    };
+    render_app
+        .init_resource::<Copies>()
+        .add_systems(ExtractSchedule, extract)
+        .add_systems(Render, copy.in_set(RenderSystems::Cleanup));
+}
+
+/// `!ack frame`: the program is done with the memory. Returns whether that was one of these.
+pub fn answer_ack(world: &mut World, seq: u64) -> bool {
+    let Some(mut outputs) = world.get_resource_mut::<Outputs>() else {
+        return false;
+    };
+    let Some(entity) = lock(&outputs.shared).sent.remove(&seq) else {
+        return false;
+    };
+    if let Some(state) = outputs.states.get_mut(&entity) {
+        state.is_busy = false;
+    }
+    true
+}
+
+/// PostUpdate system: what the pointer looks like, for those who show it themselves, and a sign for
+/// everyone while someone sees a screen of theirs.
+fn tell_all(
+    mut outputs: ResMut<Outputs>,
+    objects: Query<(Entity, &ByoNode), Or<(With<CopyProps>, With<VirtualScreenProps>)>>,
+    copies: Query<(), With<CopyProps>>,
+    shown: Option<Res<Shown>>,
+    emitter: Option<Res<StdoutEmitter>>,
+) {
+    let Some(emitter) = emitter else {
+        return;
+    };
+    let outputs = outputs.bypass_change_detection();
+    outputs.states.retain(|entity, _| {
+        let is_there = objects.contains(*entity);
+        if let (false, Some(worker)) = (is_there, &outputs.worker) {
+            let _ = worker.send(Work::Forget(*entity));
+        }
+        is_there
+    });
+    if outputs.has_sign == copies.is_empty() {
+        outputs.has_sign = !copies.is_empty();
+        let has_sign = outputs.has_sign;
+        emitter.frame(|em| match has_sign {
+            true => byo::byo_write!(em, +screen-recording screen-copy),
+            false => byo::byo_write!(em, -screen-recording screen-copy),
+        });
+    }
+    let name = shown.map_or("default", |s| s.0);
+    for (entity, node) in &objects {
+        let state = outputs.states.entry(entity).or_insert_with(|| State {
+            is_stale: true,
+            ..default()
+        });
+        if let Some(id) = &node.id
+            && state.told != Some(name)
+        {
+            state.told = Some(name);
+            let seq = outputs.cursors;
+            outputs.cursors += 1;
+            let props = [Prop::val("name", name)];
+            emitter.frame(|em| em.event("cursor", seq, id, &props));
+        }
+    }
+}
+
+/// Before a frame may be left out: whether someone needs a picture of it. If `is_new`, it looks
+/// different from the last one.
+pub fn is_due(world: &mut World, is_new: bool) -> bool {
+    let Some(mut outputs) = world.get_resource_mut::<Outputs>() else {
+        return false;
+    };
+    let outputs = outputs.bypass_change_detection();
+    if outputs.states.is_empty() {
+        return false;
+    }
+    let done = std::mem::take(&mut lock(&outputs.shared).done);
+    for (entity, has_failed) in done {
+        if let Some(state) = outputs.states.get_mut(&entity) {
+            state.is_busy = false;
+            state.is_stale |= has_failed;
+        }
+    }
+    for state in outputs.states.values_mut() {
+        state.is_stale |= is_new;
+    }
+    // Bevy would keep the system in an entity, which changes each time.
+    world.resource_scope(|world, mut taker: Mut<Taker>| {
+        let taker = &mut taker.bypass_change_detection().0;
+        let state = taker.get_or_insert_with(|| SystemState::new(world));
+        match state.get_mut(world) {
+            Ok(params) => take(params),
+            Err(e) => {
+                warn!("can't copy a screen: {e}");
+                false
+            }
+        }
+    })
+}
+
+#[derive(Resource, Default)]
+struct Taker(Option<SystemState<TakeParams>>);
+
+type TakeParams = (
+    ResMut<'static, Outputs>,
+    Res<'static, Screens>,
+    Query<'static, 'static, Wants>,
+    Query<'static, 'static, (Entity, &'static Window, Has<PrimaryWindow>)>,
+    Query<'static, 'static, &'static CursorIcon>,
+    Res<'static, Assets<Image>>,
+    Secrets<'static, 'static>,
+    Res<'static, StdoutEmitter>,
+    Option<Res<'static, Waker>>,
+    Option<Res<'static, Shown>>,
+);
+
+type Wants = (
+    Entity,
+    &'static ByoNode,
+    Option<&'static CopyProps>,
+    Option<&'static VirtualScreenProps>,
+);
+
+/// Have the renderer copy what is stale.
+fn take(params: SystemParamItem<TakeParams>) -> bool {
+    let (mut outputs, screens, objects, windows, icons, images, secrets, emitter, waker, shown) =
+        params;
+    let Some(plane) = screens.plane() else {
+        return false;
+    };
+    let outputs = outputs.bypass_change_detection();
+    let mut picture: Option<Option<Arc<Pointer>>> = None;
+    for (entity, node, copy, own) in &objects {
+        let (Some(state), Some(id)) = (outputs.states.get_mut(&entity), &node.id) else {
+            continue;
+        };
+        let screen = match copy {
+            Some(copy) => copy.of.as_deref().and_then(|id| screens.get(id)),
+            None => screens.iter().find(|s| s.source == Source::Virtual(entity)),
+        };
+        let Some(screen) = screen else {
+            continue;
+        };
+        let has_pointer = copy.map_or_else(|| own.is_some_and(|o| o.pointer), |c| c.pointer);
+        let corner = Vec2::new(screen.place.x as f32, screen.place.y as f32);
+        let spot = screens.mouse.filter(|_| has_pointer);
+        let spot = spot.map(|at| ((at - corner) * screen.shown).round().as_ivec2());
+        state.is_stale |= spot != state.pointer;
+        if state.is_busy || !state.is_stale {
+            continue;
+        }
+        (state.is_busy, state.is_stale, state.pointer) = (true, false, spot);
+
+        let pointer = spot.and_then(|spot| {
+            let known = picture.get_or_insert_with(|| {
+                let all = windows.iter();
+                let icon = window_of_mouse(all).and_then(|w| icons.get(w).ok());
+                let name = shown.as_ref().map_or("default", |s| s.0);
+                let pointer = match icon {
+                    Some(icon) => Pointer::of(icon, &images, screen.base),
+                    // Without windows, the system doesn't know of any.
+                    None => Pointer::named(name, screen.base),
+                };
+                pointer.map(Arc::new)
+            });
+            Some((spot, known.clone()?))
+        });
+        let drawn = screen.drawn(plane.density);
+        let min = plane.min.as_vec2();
+        let all = Rect::from_corners(Vec2::ZERO, plane.size.as_vec2());
+        let part = Rect::from_corners(drawn.min - min, drawn.max - min).intersect(all);
+        // Whoever has a screen of their own sees what is on it, as with any other.
+        let secrets = match copy {
+            Some(_) => secrets.rects(None),
+            None => Vec::new(),
+        };
+        let secrets = secrets
+            .into_iter()
+            .map(|r| Rect::from_corners(r.min - drawn.min, r.max - drawn.min));
+        outputs.due.push(Copy {
+            image: plane.image.id(),
+            part: part.as_urect(),
+            taken: Taken {
+                entity,
+                id: id.clone(),
+                size: screen.pixels,
+                scale: screen.shown,
+                secrets: secrets.collect(),
+                pointer,
+                emitter: emitter.clone(),
+                waker: waker.as_ref().map(|w| (**w).clone()),
+            },
+        });
+    }
+    if outputs.due.is_empty() {
+        return false;
+    }
+    if outputs.worker.is_none() {
+        outputs.worker = start(outputs.shared.clone());
+    }
+    true
+}
+
+// -- The renderer --------------------------------------------------------------------
+
+#[derive(Resource, Default)]
+struct Copies {
+    due: Vec<Copy>,
+    worker: Option<Sender<Work>>,
+    shared: Arc<Mutex<Shared>>,
+}
+
+fn extract(mut world: ResMut<MainWorld>, mut copies: ResMut<Copies>) {
+    let Some(mut outputs) = world.get_resource_mut::<Outputs>() else {
+        return;
+    };
+    let outputs = outputs.bypass_change_detection();
+    if outputs.due.is_empty() {
+        return;
+    }
+    copies.due.append(&mut outputs.due);
+    copies.worker = outputs.worker.clone();
+    copies.shared = outputs.shared.clone();
+}
+
+/// Everything of this frame was sent to the GPU, so the copies are of what is on the screen now.
+fn copy(
+    mut copies: ResMut<Copies>,
+    images: Res<RenderAssets<GpuImage>>,
+    device: Res<RenderDevice>,
+    queue: Res<RenderQueue>,
+) {
+    for Copy { image, part, taken } in std::mem::take(&mut copies.due) {
+        let entity = taken.entity;
+        let picture = images.get(image).and_then(|image| {
+            let all = URect::new(0, 0, image.texture.width(), image.texture.height());
+            let part = part.intersect(all);
+            (!part.is_empty()).then(|| read(&device, &queue, image, part, taken))
+        });
+        let is_sent = match (picture, &copies.worker) {
+            (Some(picture), Some(worker)) => worker.send(Work::Picture(Box::new(picture))).is_ok(),
+            _ => false,
+        };
+        if !is_sent {
+            lock(&copies.shared).done.push((entity, true));
+        }
+    }
+}
+
+/// Rows in memory have to be a multiple of this.
+const ROW: usize = 256;
+
+fn read(
+    device: &RenderDevice,
+    queue: &RenderQueue,
+    image: &GpuImage,
+    part: URect,
+    taken: Taken,
+) -> Picture {
+    let size = part.size();
+    let row = (size.x as usize * 4).next_multiple_of(ROW);
+    let buffer = device.create_buffer(&BufferDescriptor {
+        label: Some("byo_screen"),
+        size: (row * size.y as usize) as u64,
+        usage: BufferUsages::MAP_READ | BufferUsages::COPY_DST,
+        mapped_at_creation: false,
+    });
+    let mut encoder = device.create_command_encoder(&CommandEncoderDescriptor {
+        label: Some("byo_screen"),
+    });
+    encoder.copy_texture_to_buffer(
+        TexelCopyTextureInfo {
+            texture: &image.texture,
+            mip_level: 0,
+            origin: Origin3d {
+                x: part.min.x,
+                y: part.min.y,
+                z: 0,
+            },
+            aspect: TextureAspect::All,
+        },
+        TexelCopyBufferInfo {
+            buffer: &buffer,
+            layout: TexelCopyBufferLayout {
+                offset: 0,
+                bytes_per_row: Some(row as u32),
+                rows_per_image: None,
+            },
+        },
+        Extent3d {
+            width: size.x,
+            height: size.y,
+            depth_or_array_layers: 1,
+        },
+    );
+    queue.submit([encoder.finish()]);
+    let state = Arc::new(AtomicU8::new(0));
+    let new = state.clone();
+    buffer.slice(..).map_async(MapMode::Read, move |result| {
+        new.store(if result.is_ok() { 1 } else { 2 }, Ordering::Release);
+    });
+    Picture {
+        device: device.clone(),
+        buffer,
+        state,
+        size,
+        row,
+        taken,
+    }
+}
+
+// -- The thread ----------------------------------------------------------------------
+
+/// How often to look whether the GPU is done, and for how long at most
+const WAIT: Duration = Duration::from_millis(1);
+const PATIENCE: Duration = Duration::from_secs(5);
+
+fn start(shared: Arc<Mutex<Shared>>) -> Option<Sender<Work>> {
+    let (sender, work) = channel::<Work>();
+    let run = move || {
+        let mut memory: HashMap<Entity, Memory> = HashMap::new();
+        for work in work {
+            let picture = match work {
+                Work::Picture(picture) => picture,
+                Work::Forget(entity) => {
+                    memory.remove(&entity);
+                    lock(&shared).sent.retain(|_, e| *e != entity);
+                    continue;
+                }
+            };
+            let entity = picture.taken.entity;
+            let result = pixels(&picture).and_then(|data| {
+                let memory = memory.entry(entity).or_default();
+                memory.update(data, picture.taken.size)
+            });
+            let has_failed = result.is_err();
+            let damage = result.unwrap_or_else(|e| {
+                warn!("can't copy a screen: {e}");
+                Vec::new()
+            });
+            match memory.get(&entity) {
+                Some(memory) if !damage.is_empty() => {
+                    tell(&shared, &picture.taken, memory, &damage);
+                }
+                _ => lock(&shared).done.push((entity, has_failed)),
+            }
+            if let Some(waker) = &picture.taken.waker {
+                waker.wake();
+            }
+        }
+    };
+    let thread = std::thread::Builder::new().name("screens".into());
+    match thread.spawn(run) {
+        Ok(_) => Some(sender),
+        Err(e) => {
+            warn!("can't start a thread: {e}");
+            None
+        }
+    }
+}
+
+fn tell(shared: &Mutex<Shared>, taken: &Taken, memory: &Memory, damage: &[URect]) {
+    let Some(file) = &memory.file else {
+        return;
+    };
+    let seq = {
+        let mut shared = lock(shared);
+        let seq = shared.next;
+        shared.next += 1;
+        // The answer may be there before this goes on.
+        shared.sent.insert(seq, taken.entity);
+        seq
+    };
+    let size = memory.size;
+    let rects: Vec<String> = damage
+        .iter()
+        .map(|r| format!("{} {} {} {}", r.min.x, r.min.y, r.width(), r.height()))
+        .collect();
+    let props = [
+        Prop::val("path", byo::memory::path_of(file)),
+        Prop::val("width", size.x.to_string()),
+        Prop::val("height", size.y.to_string()),
+        Prop::val("stride", (size.x * 4).to_string()),
+        Prop::val("format", "xrgb8888"),
+        Prop::val("scale", taken.scale.to_string()),
+        Prop::val("damage", rects.join(", ")),
+    ];
+    (taken.emitter).frame(|em| em.event("frame", seq, &taken.id, &props));
+}
+
+/// What the GPU has copied, with all that belongs to it, and as many pixels as the screen has
+fn pixels(picture: &Picture) -> io::Result<Vec<u8>> {
+    let since = Instant::now();
+    while picture.state.load(Ordering::Acquire) == 0 {
+        if since.elapsed() > PATIENCE {
+            return Err(io::Error::other("the GPU doesn't answer"));
+        }
+        // Waiting for the GPU with a timeout can fail an assertion in wgpu.
+        let _ = picture.device.poll(PollType::Poll);
+        std::thread::sleep(WAIT);
+    }
+    if picture.state.load(Ordering::Acquire) != 1 {
+        return Err(io::Error::other("the GPU has no memory for it"));
+    }
+    let mapped = picture.buffer.slice(..).get_mapped_range();
+    let mapped = mapped.map_err(|e| io::Error::other(format!("{e:?}")))?;
+    let width = picture.size.x as usize * 4;
+    let mut data = Vec::with_capacity(width * picture.size.y as usize);
+    for row in mapped.chunks_exact(picture.row) {
+        data.extend_from_slice(&row[..width]);
+    }
+    drop(mapped);
+    picture.buffer.unmap();
+    for pixel in data.as_chunks_mut::<4>().0 {
+        pixel.swap(0, 2);
+        pixel[3] = 255;
+    }
+    let taken = &picture.taken;
+    crate::capture::hide(&mut data, picture.size, Vec2::ZERO, &taken.secrets);
+    let mut data = reduce(data, picture.size, taken.size);
+    if let Some((at, pointer)) = &taken.pointer {
+        pointer.draw(&mut data, taken.size, UVec2::ZERO, *at);
+    }
+    Ok(data)
+}
+
+/// Which old values become each new one, and how much of them
+fn weights(from: u32, to: u32) -> Vec<Vec<(usize, f32)>> {
+    let ratio = from as f32 / to as f32;
+    let part = |i: u32| -> Vec<(usize, f32)> {
+        let (least, most) = (i as f32 * ratio, (i + 1) as f32 * ratio);
+        let all = least.floor() as u32..(most.ceil() as u32).min(from);
+        all.map(|old| {
+            let part = most.min(old as f32 + 1.0) - least.max(old as f32);
+            (old as usize, part.max(0.0) / ratio)
+        })
+        .collect()
+    };
+    (0..to).map(part).collect()
+}
+
+/// Make each pixel the average of those that it covers, as `reduce.wgsl` does it on a window.
+fn reduce(data: Vec<u8>, from: UVec2, to: UVec2) -> Vec<u8> {
+    if from == to {
+        return data;
+    }
+    let to = to.max(UVec2::ONE);
+    let light: Vec<f32> = (0..=255_u8)
+        .map(|n| Srgba::gamma_function(f32::from(n) / 255.0))
+        .collect();
+    // Finer than anyone can see, and much faster than to calculate each
+    const STEPS: usize = 4096;
+    let shade: Vec<u8> = (0..=STEPS)
+        .map(|n| (Srgba::gamma_function_inverse(n as f32 / STEPS as f32) * 255.0).round() as u8)
+        .collect();
+    let columns = weights(from.x, to.x);
+    let mut out = Vec::with_capacity((to.x * to.y) as usize * 4);
+    let mut row = vec![0.0_f32; to.x as usize * 3];
+    for rows in weights(from.y, to.y) {
+        row.fill(0.0);
+        for (y, height) in rows {
+            let old = &data[y * from.x as usize * 4..][..from.x as usize * 4];
+            for (new, parts) in row.as_chunks_mut::<3>().0.iter_mut().zip(&columns) {
+                for (x, width) in parts {
+                    for (new, old) in new.iter_mut().zip(&old[x * 4..x * 4 + 3]) {
+                        *new += light[usize::from(*old)] * width * height;
+                    }
+                }
+            }
+        }
+        for pixel in row.as_chunks::<3>().0 {
+            let shade = |v: f32| shade[((v * STEPS as f32).round() as usize).min(STEPS)];
+            out.extend([shade(pixel[0]), shade(pixel[1]), shade(pixel[2]), 255]);
+        }
+    }
+    out
+}
+
+/// What a program can read, and the same here, to compare the next one with
+#[derive(Default)]
+struct Memory {
+    file: Option<File>,
+    data: Vec<u8>,
+    size: UVec2,
+}
+
+impl Memory {
+    /// Write what has changed, and say where that is. Another size gets other memory.
+    fn update(&mut self, data: Vec<u8>, size: UVec2) -> io::Result<Vec<URect>> {
+        let all = URect::from_corners(UVec2::ZERO, size);
+        let damage = match self.file.is_some() && self.size == size {
+            true => changes(&self.data, &data, size),
+            false => {
+                self.file = None;
+                self.file = Some(byo::memory::anonymous()?);
+                vec![all]
+            }
+        };
+        (self.data, self.size) = (data, size);
+        let Some(file) = &mut self.file else {
+            return Ok(Vec::new());
+        };
+        // Whole rows, so that there are only a few writes
+        let mut rows: Vec<(u32, u32)> = damage.iter().map(|r| (r.min.y, r.max.y)).collect();
+        rows.sort_unstable();
+        let mut done = 0;
+        for (from, to) in rows {
+            let from = from.max(done);
+            if from >= to {
+                continue;
+            }
+            let row = size.x as usize * 4;
+            file.seek(SeekFrom::Start((from as usize * row) as u64))?;
+            file.write_all(&self.data[from as usize * row..to as usize * row])?;
+            done = to;
+        }
+        Ok(damage)
+    }
+}
+
+/// The size of the tiles that are compared
+const TILE: u32 = 64;
+
+/// Where two pictures of the same size differ, in rectangles that don't overlap
+fn changes(old: &[u8], new: &[u8], size: UVec2) -> Vec<URect> {
+    let row = size.x as usize * 4;
+    let mut found: Vec<URect> = Vec::new();
+    // Those that end where the next tiles begin
+    let mut open: Vec<usize> = Vec::new();
+    for top in (0..size.y).step_by(TILE as usize) {
+        let bottom = (top + TILE).min(size.y);
+        let mut runs: Vec<(u32, u32)> = Vec::new();
+        for left in (0..size.x).step_by(TILE as usize) {
+            let right = (left + TILE).min(size.x);
+            let is_other = (top..bottom).any(|y| {
+                let start = y as usize * row;
+                let range = start + left as usize * 4..start + right as usize * 4;
+                old[range.clone()] != new[range]
+            });
+            match runs.last_mut() {
+                _ if !is_other => {}
+                Some((_, end)) if *end == left => *end = right,
+                _ => runs.push((left, right)),
+            }
+        }
+        let mut next = Vec::new();
+        for (left, right) in runs {
+            let above = open
+                .iter()
+                .copied()
+                .find(|i| (found[*i].min.x, found[*i].max.x) == (left, right));
+            let index = above.unwrap_or_else(|| {
+                found.push(URect::new(left, top, right, bottom));
+                found.len() - 1
+            });
+            found[index].max.y = bottom;
+            next.push(index);
+        }
+        open = next;
+    }
+    found
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_what_has_changed() {
+        let size = UVec2::new(200, 150);
+        let old = vec![7; (size.x * size.y) as usize * 4];
+        let mut new = old.clone();
+        assert!(changes(&old, &new, size).is_empty());
+        let mut change = |x: u32, y: u32| new[((y * size.x + x) * 4) as usize] = 8;
+        // Two tiles next to each other, the same ones below them, and the last one
+        for (x, y) in [(63, 0), (64, 63), (0, 64), (100, 100), (199, 149)] {
+            change(x, y);
+        }
+        let found = changes(&old, &new, size);
+        assert_eq!(
+            found,
+            [URect::new(0, 0, 128, 128), URect::new(192, 128, 200, 150)]
+        );
+    }
+
+    #[test]
+    fn memory_has_the_last_picture() {
+        use std::io::Read as _;
+        let size = UVec2::new(2, 2);
+        let mut memory = Memory::default();
+        let read = |memory: &Memory| {
+            let mut file = File::open(byo::memory::path_of(memory.file.as_ref().unwrap())).unwrap();
+            let mut data = Vec::new();
+            file.read_to_end(&mut data).unwrap();
+            data
+        };
+        let all = URect::new(0, 0, 2, 2);
+        assert_eq!(memory.update(vec![1; 16], size).unwrap(), [all]);
+        assert_eq!(read(&memory), [1; 16]);
+        assert!(memory.update(vec![1; 16], size).unwrap().is_empty());
+        let mut new = vec![1; 16];
+        new[9] = 2;
+        assert_eq!(memory.update(new.clone(), size).unwrap(), [all]);
+        assert_eq!(read(&memory), new);
+        let other = UVec2::new(1, 2);
+        let all = URect::new(0, 0, 1, 2);
+        assert_eq!(memory.update(vec![3; 8], other).unwrap(), [all]);
+        assert_eq!(read(&memory), [3; 8]);
+    }
+
+    #[test]
+    fn smaller_pictures_are_averages() {
+        let size = UVec2::new(4, 2);
+        let mut data = vec![255; 32];
+        assert_eq!(reduce(data.clone(), size, size), data);
+        assert_eq!(
+            reduce(data.clone(), size, UVec2::new(3, 1)),
+            [255; 12],
+            "nothing gets lost at the edges"
+        );
+        // Half of the light of white is brighter than half of its number.
+        data[0..4].copy_from_slice(&[0, 0, 0, 255]);
+        data[20..24].copy_from_slice(&[0, 0, 0, 255]);
+        let half = reduce(data, size, UVec2::new(2, 1));
+        assert_eq!(half, [188, 188, 188, 255, 255, 255, 255, 255]);
+    }
+}
