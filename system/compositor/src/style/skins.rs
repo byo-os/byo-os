@@ -138,6 +138,8 @@ const WIDGETS: &[(&str, &str)] = &[
         "bubble-quiet",
         "bg-black/15 dark:bg-black/45 mirror-50 film-20",
     ),
+    // What isn't in a toolbar, such as a key of the calculator, if the theme has nothing around bubbles
+    ("bubble-raised", ""),
     (
         "bubble-back",
         "rounded-full transition-all duration-150 bg-control-hover/0 bubble-0",

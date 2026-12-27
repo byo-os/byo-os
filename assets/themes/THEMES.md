@@ -366,7 +366,7 @@ its line, and the settings show the first one. The rest of the file counts.
 |---|---|
 | Buttons | `button` `button-hover` `button-pressed` `button-disabled` `button-focus`. With what comes on top of them: `button-primary` `button-primary-hover` `button-primary-pressed` `button-primary-disabled` `button-danger` `button-danger-hover` `button-danger-pressed` `button-danger-disabled` `button-ghost` `button-ghost-hover` `button-ghost-pressed` `button-ghost-disabled` |
 | Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled`. The cross that some have instead: `button-sign` `button-sign-disabled` |
-| Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
+| Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-raised` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
 | On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
 | Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line` `toolbar` `toolbar-shade` `toolbar-label` (what is only read there) |
 | Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` |

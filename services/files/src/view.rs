@@ -57,6 +57,14 @@ pub fn usual_size() -> u32 {
     USUAL_SIZE.load(Ordering::Relaxed)
 }
 
+/// The tile of a file in a grid. Next to small icons, names need more of its width than there would be otherwise.
+pub(crate) fn tile_space(icon: u32) -> &'static str {
+    match icon < 48 {
+        true => "flex-col items-center py-2 px-0.5 gap-1",
+        false => "flex-col items-center p-2 gap-1",
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub enum Mode {
     #[default]
@@ -941,7 +949,11 @@ impl View {
         page.put(
             "view",
             &id("mid"),
-            &[val("class", "flex-row flex-1 min-h-0")],
+            &[
+                val("class", "flex-row flex-1 min-h-0"),
+                // The bar is above it.
+                val("safe-area", "0 inherit inherit"),
+            ],
         );
         page.commands.extend(b" {");
         let class = match self.settings.is_browser {
@@ -1390,7 +1402,7 @@ impl View {
             "text-fg"
         };
         let class = match self.mode {
-            Mode::Grid => "flex-col items-center p-2 gap-1",
+            Mode::Grid => tile_space(self.size),
             Mode::Columns => "flex-row items-center px-2 gap-2",
             _ => "",
         };
@@ -1618,7 +1630,7 @@ impl View {
         let item = pane.item(index);
         let id = format!("{}-r{item}", self.pane_id(pane));
         let part = |name: &str| format!("{id}-{name}");
-        let class = "flex-col items-center p-2 gap-1";
+        let class = tile_space(self.size);
         let mut props = vec![val("index", index.to_string()), val("class", class)];
         props.extend(pane.flights.props(item));
         page.put_with("list-item", &id, &props, |page| {

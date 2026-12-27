@@ -355,10 +355,10 @@ impl View {
         is_stack: bool,
         delay: usize,
     ) -> Vec<Prop> {
-        let space = if grid.is_tight {
-            "p-1 gap-0.5"
-        } else {
-            "p-2 gap-1"
+        let space = match grid.is_tight {
+            true => "p-1 gap-0.5",
+            false if grid.icon < 48 => "py-2 px-0.5 gap-1",
+            false => "p-2 gap-1",
         };
         let is_leaving = look == LEAVING;
         let class =

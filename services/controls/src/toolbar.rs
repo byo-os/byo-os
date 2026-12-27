@@ -221,7 +221,7 @@ pub fn root_class(button: &ControlState) -> String {
         _ => "px-3",
     };
     let is_solid = is_set(props, SOLID);
-    let skins = match tone(button) {
+    let mut skins = match tone(button) {
         _ if !is_alone => "skin-group-item".to_owned(),
         Some("accent") => "skin-bubble skin-bubble-accent".to_owned(),
         Some("danger") => "skin-bubble skin-bubble-danger".to_owned(),
@@ -229,6 +229,10 @@ pub fn root_class(button: &ControlState) -> String {
         Some("quiet") if !is_solid => "skin-bubble skin-bubble-quiet".to_owned(),
         _ => bubble_skins("bubble", button.disabled, is_solid),
     };
+    let is_plain = matches!(tone(button), None | Some("quiet"));
+    if is_alone && is_plain && !button.disabled && is_set(props, "raised") {
+        skins.push_str(" skin-bubble-raised");
+    }
     let (height, width) = match (props.get("size").map(String::as_str), is_alone) {
         (Some("sm"), true) => ("h-7", if width == "w-tool" { "w-7" } else { "px-2.5" }),
         (Some("lg"), true) => ("h-10", if width == "w-tool" { "w-10" } else { "px-4" }),

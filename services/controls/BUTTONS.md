@@ -30,6 +30,9 @@ is `disabled`, there is only the outline of that. `tone=accent` or `tone=danger`
 `tone=quiet` makes it darker, for what is less important than those next to it. A [`select`](CONTROLS.md),
 a `text-field`, a [`color-well`](../pickers/PICKERS.md#colors) and a [`font-well`](../fonts/FONTS.md#choosing-one) can have `variant=bubble`, too, to be next to them. Several that belong together share one in a `button-group`.
 
+In some themes, bubbles have nothing around them until the pointer is there. With `raised`, they always look like something to
+press, such as the keys of the calculator.
+
 On top of pictures, maps and so on, all of these need `solid`, or one can hardly see them. They are nearly opaque then.
 A gradient below them, with `skin-toolbar-shade`, also makes the buttons of the window readable. It is as strong everywhere behind
 the bar, and only fades below it, so it should be half as high again, such as `h-[150%]` in a view around the bar.

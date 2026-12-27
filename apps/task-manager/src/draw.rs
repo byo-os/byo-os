@@ -388,7 +388,7 @@ fn draw_name(list: &str, index: usize, row: &Row, can_open: bool, page: &mut Pag
                 val("width", indent(row.depth).to_string()),
             ];
             page.put("view", &format!("{id}-d"), &space);
-            chevron(&format!("{list}-t{index}"), row.is_open, page);
+            page.row_button(&format!("{list}-t{index}"), row.is_open);
         }
         if !is_section {
             let icon = [
@@ -412,20 +412,6 @@ fn draw_name(list: &str, index: usize, row: &Row, can_open: bool, page: &mut Pag
             let class = "text-xs text-danger whitespace-nowrap";
             page.text(&format!("{id}-h"), "Not responding", class);
         }
-    });
-}
-
-/// Two edges of a box that is turned, which no font has to have
-fn chevron(id: &str, is_open: Option<bool>, page: &mut Page) {
-    let class = "w-4 h-5 shrink-0 flex-row items-center justify-center";
-    let Some(is_open) = is_open else {
-        return page.view(id, class, |_| ());
-    };
-    page.press(id, class, |page| {
-        let turn = if is_open { "rotate-45" } else { "-rotate-45" };
-        let class =
-            format!("w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted {turn}");
-        page.view(&format!("{id}-c"), &class, |_| ());
     });
 }
 

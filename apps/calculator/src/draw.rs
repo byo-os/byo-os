@@ -445,7 +445,8 @@ fn key(app: &App, key: Key) -> Part {
         val("label", keys::label(calculator, key)),
         val("variant", "bubble"),
         val("size", size),
-        class("w-full h-full min-w-0 p-0 rounded-full"),
+        flag("raised"),
+        class("w-full h-full min-w-0 p-0"),
     ];
     let is_quiet = matches!(name, "clear" | "sign" | "percent" | "backspace");
     if kind == Kind::Function || is_quiet {

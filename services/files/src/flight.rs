@@ -179,7 +179,8 @@ impl View {
                 continue;
             };
             let id = format!("{}-r{item}", self.pane_id(pane));
-            let class = "flex-col items-center p-2 gap-1 scale-[0.6] pointer-events-none";
+            let space = crate::view::tile_space(self.size);
+            let class = format!("{space} scale-[0.6] pointer-events-none");
             let mut props = vec![
                 val("index", home.to_string()),
                 val("class", class),
