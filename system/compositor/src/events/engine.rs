@@ -426,9 +426,6 @@ pub enum EngineInput {
     EntityDestroyed {
         byo_id: String,
     },
-    /// Shutdown the engine thread.
-    #[allow(dead_code)]
-    Shutdown,
     /// Tell when everything before this is done.
     #[cfg(test)]
     Sync(std::sync::mpsc::Sender<()>),
@@ -765,7 +762,6 @@ impl Engine {
                 self.drags.insert(pointer, byo_id);
             }
             EngineInput::EntityDestroyed { byo_id } => self.handle_destroyed(&byo_id),
-            EngineInput::Shutdown => {}
             #[cfg(test)]
             EngineInput::Sync(done) => done.send(()).unwrap_or_default(),
         }
@@ -1468,10 +1464,6 @@ pub fn spawn_engine(
                     rx.recv().map_err(|_| RecvTimeoutError::Disconnected)
                 };
                 match input {
-                    Ok(EngineInput::Shutdown) => {
-                        info!("propagation engine shutting down");
-                        break;
-                    }
                     Ok(input) => engine.handle(input),
                     Err(RecvTimeoutError::Timeout) => {}
                     Err(RecvTimeoutError::Disconnected) => {

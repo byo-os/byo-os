@@ -9,4 +9,3 @@ pub mod layer;
 pub mod mirror;
 pub mod relief;
 pub mod skip;
-pub mod window;

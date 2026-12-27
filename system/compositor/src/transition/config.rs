@@ -4,7 +4,6 @@ use bevy::prelude::*;
 
 /// Identifies a specific animatable property on a BYO entity.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-#[allow(dead_code)]
 pub enum AnimatableProp {
     // View layout (Val)
     Width,
@@ -70,22 +69,10 @@ pub enum AnimatableProp {
     // Layer PBR colors
     BaseColor,
     EmissiveColor,
-    AttenuationColor,
     // Layer PBR f32
     PerceptualRoughness,
     Metallic,
     Reflectance,
-    EmissiveExposureWeight,
-    DepthBias,
-    DiffuseTransmission,
-    SpecularTransmission,
-    Ior,
-    Thickness,
-    AttenuationDistance,
-    Clearcoat,
-    ClearcoatPerceptualRoughness,
-    AnisotropyStrength,
-    AnisotropyRotation,
     // Text
     FontSize,
     TextColor,

@@ -24,7 +24,8 @@ pub struct SharedOut(Arc<Mutex<Out>>);
 
 impl SharedOut {
     pub fn new(writer: impl Write + Send + 'static) -> Self {
-        let writer = Box::new(writer);
+        // Stdout alone would write each line by itself. All that is sent ends with a flush.
+        let writer = Box::new(io::BufWriter::new(writer));
         Self(Arc::new(Mutex::new(Out {
             writer,
             next_image: 1,

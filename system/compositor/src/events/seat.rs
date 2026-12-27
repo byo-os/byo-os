@@ -715,12 +715,14 @@ impl Run<'_> {
         if !takes_text || purpose == Some("password") || self.world.contains_resource::<Locked>() {
             return Vec::new();
         }
-        let mut imes: Vec<String> = self
-            .world
-            .iter_entities()
-            .filter_map(|e| {
-                let node = e.get::<ByoNode>().filter(|n| n.kind == "ime")?;
-                let member = e.get::<SeatMember>()?;
+        // This is so in each update, so it must not look at everything that there is.
+        let Some(mut members) = self.world.try_query::<(&ByoNode, &SeatMember)>() else {
+            return Vec::new();
+        };
+        let mut imes: Vec<String> = members
+            .iter(self.world)
+            .filter(|(node, _)| node.kind == "ime")
+            .filter_map(|(node, member)| {
                 let id = node.id.as_deref()?;
                 let own = member.seat.as_deref().map(|s| relative_to(id, s));
                 let serves = !member.disabled && own.is_none_or(|s| s == seat);

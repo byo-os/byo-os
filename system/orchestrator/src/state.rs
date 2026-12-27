@@ -205,6 +205,47 @@ impl ObjectTree {
         &self.roots
     }
 
+    /// The types of all objects that observers may see differently after these changes: those that
+    /// changed, and all that is in something whose children did. What is somewhere else isn't among
+    /// them, so whoever observes none of them has nothing to update.
+    pub fn concerned<'a>(&'a self, changes: &'a Changes) -> HashSet<&'a str> {
+        let removed = changes.removed.iter().map(|r| &r.kind);
+        let touched = changes.touched.keys().filter_map(|id| self.objects.get(id));
+        let mut kinds: HashSet<&str> = removed
+            .chain(touched.map(|o| &o.kind))
+            .filter_map(Kind::as_type)
+            .collect();
+
+        let mut stack: Vec<&QualifiedId> = Vec::new();
+        for id in changes.structure.iter().flatten().chain(&changes.created) {
+            let Some(obj) = self.objects.get(id) else {
+                continue;
+            };
+            stack.push(id);
+            // In an expansion, there may be content of the object that it is for.
+            stack.extend(&obj.scope);
+            // What is in a slot is shown somewhere in that expansion.
+            if let Kind::Slot(_) = obj.kind {
+                stack.extend(&obj.parent);
+            }
+        }
+        let mut seen: HashSet<&QualifiedId> = HashSet::new();
+        while let Some(id) = stack.pop() {
+            let Some(obj) = self.objects.get(id).filter(|_| seen.insert(id)) else {
+                continue;
+            };
+            match &obj.kind {
+                Kind::Type(name) => {
+                    kinds.insert(name);
+                }
+                Kind::Slot(_) => stack.extend(&obj.scope),
+            }
+            stack.extend(&obj.children);
+            stack.extend(obj.expansion.iter().flat_map(|e| &e.roots));
+        }
+        kinds
+    }
+
     // -- Applying commands ----------------------------------------------------
 
     /// Name the anonymous objects in a batch, so that from here on they behave
@@ -413,6 +454,7 @@ impl ObjectTree {
             return;
         }
         let old = self.expansion_objects(source);
+        let old: Vec<QualifiedId> = old.into_iter().cloned().collect();
         let mut seen: HashSet<QualifiedId> = HashSet::new();
         let mut anonymous = 0;
         // The outermost block stands for the expansion itself.
@@ -572,13 +614,14 @@ impl ObjectTree {
     fn set_expanded_children(&mut self, source: &QualifiedId, block: Block, changes: &mut Changes) {
         let Some(target) = block.target else { return };
         let mut new: Vec<QualifiedId> = Vec::new();
+        let mut seen: HashSet<QualifiedId> = HashSet::new();
         for (id, _) in block.mentioned {
             // A later mention may have moved it elsewhere.
             if self
                 .objects
                 .get(&id)
                 .is_some_and(|o| o.parent.as_ref() == Some(&target))
-                && !new.contains(&id)
+                && seen.insert(id.clone())
             {
                 new.push(id);
             }
@@ -609,7 +652,7 @@ impl ObjectTree {
     }
 
     /// All objects written in the expansion of `source`.
-    fn expansion_objects(&self, source: &QualifiedId) -> Vec<QualifiedId> {
+    fn expansion_objects(&self, source: &QualifiedId) -> Vec<&QualifiedId> {
         let mut out = Vec::new();
         let mut stack: Vec<&QualifiedId> = match &self.objects[source].expansion {
             Some(e) => e.roots.iter().rev().collect(),
@@ -618,7 +661,7 @@ impl ObjectTree {
         while let Some(id) = stack.pop() {
             let obj = &self.objects[id];
             if obj.scope.as_ref() == Some(source) {
-                out.push(id.clone());
+                out.push(id);
                 stack.extend(obj.children.iter().rev());
             }
         }
@@ -865,7 +908,7 @@ impl ObjectTree {
     }
 
     /// The placeholders in the expansion of `source`, in document order.
-    pub fn placeholders(&self, source: &QualifiedId) -> Vec<(QualifiedId, String)> {
+    pub fn placeholders(&self, source: &QualifiedId) -> Vec<(&QualifiedId, &str)> {
         if self
             .objects
             .get(source)
@@ -876,9 +919,9 @@ impl ObjectTree {
         self.expansion_objects(source)
             .into_iter()
             .filter_map(|id| {
-                let obj = &self.objects[&id];
+                let obj = &self.objects[id];
                 match &obj.kind {
-                    Kind::Slot(name) if self.is_placeholder(obj) => Some((id, name.clone())),
+                    Kind::Slot(name) if self.is_placeholder(obj) => Some((id, name.as_str())),
                     _ => None,
                 }
             })
@@ -887,10 +930,10 @@ impl ObjectTree {
 
     /// Where the content of `source` for the named slot is shown. If a daemon
     /// uses a name twice, only the first placeholder gets the content.
-    pub fn placeholder(&self, source: &QualifiedId, name: &str) -> Option<QualifiedId> {
+    pub fn placeholder(&self, source: &QualifiedId, name: &str) -> Option<&QualifiedId> {
         self.placeholders(source)
             .into_iter()
-            .find(|(_, n)| n == name)
+            .find(|(_, n)| *n == name)
             .map(|(id, _)| id)
     }
 
@@ -915,14 +958,69 @@ pub fn apply_patch(map: &mut Props, props: &[Prop]) {
     for prop in props {
         match prop {
             Prop::Value { key, value } => {
-                map.insert(key.to_string(), PropValue::Str(value.to_string()));
+                map.insert((**key).to_owned(), PropValue::Str((**value).to_owned()));
             }
             Prop::Boolean { key } => {
-                map.insert(key.to_string(), PropValue::Flag);
+                map.insert((**key).to_owned(), PropValue::Flag);
             }
             Prop::Remove { key } => {
                 map.shift_remove(&**key);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const APP: Author = Author {
+        pid: ProcessId(1),
+        name: "app",
+        privileged: false,
+    };
+    const DAEMON: Author = Author {
+        pid: ProcessId(2),
+        name: "daemon",
+        privileged: false,
+    };
+
+    fn commands(text: &str) -> Vec<Command> {
+        byo::parser::parse(text).unwrap()
+    }
+
+    #[test]
+    fn only_what_is_around_a_change_is_concerned() {
+        let mut tree = ObjectTree::default();
+        let first = "+view a { +text b } +dialog d { +picture p ::end { +link l } } +clipboard c";
+        tree.apply(APP, &commands(first), &mut Changes::default());
+        let dialog = QualifiedId::new("app", "d");
+        let body = commands("+box one { ::_ {} ::end {} } +frame two");
+        tree.apply_expansion(&dialog, DAEMON, &body, &mut Changes::default());
+
+        let after = |tree: &mut ObjectTree, text| {
+            let mut changes = Changes::default();
+            tree.apply(APP, &commands(text), &mut changes);
+            let mut kinds: Vec<_> = tree.concerned(&changes).into_iter().collect();
+            kinds.sort();
+            kinds.join(" ")
+        };
+        assert_eq!(after(&mut tree, "@clipboard c types=x"), "clipboard");
+        assert_eq!(after(&mut tree, "+menu m"), "menu");
+        assert_eq!(after(&mut tree, "-menu m"), "menu");
+        assert_eq!(after(&mut tree, "@view a { +text e }"), "text view");
+        assert_eq!(after(&mut tree, "-text b"), "text view");
+        // It is drawn by the daemon, but has to be moved with the rest.
+        let around = "box dialog frame link picture";
+        let more = "@dialog d { ::end { +link k } }";
+        assert_eq!(after(&mut tree, more), around);
+
+        // The content comes along if only its place in the expansion changes.
+        let mut changes = Changes::default();
+        let body = commands("+box one +frame two { ::_ {} ::end {} }");
+        tree.apply_expansion(&dialog, DAEMON, &body, &mut changes);
+        let kinds = tree.concerned(&changes);
+        assert!(kinds.contains("picture") && kinds.contains("link"));
+        assert!(!kinds.contains("clipboard") && !kinds.contains("view"));
     }
 }

@@ -234,9 +234,12 @@ pub struct NodeStyle {
 
 impl NodeStyleItem<'_, '_> {
     /// Write the value of an animatable property.
+    ///
+    /// All that is in something is laid out again if its `Node` counts as changed. So that is only so if
+    /// it is, and not if just a color or the opacity is another one.
     pub fn write(&mut self, prop: AnimatableProp, value: &AnimatableValue) {
         use AnimatableProp as P;
-        let node = &mut *self.node;
+        let node = self.node.bypass_change_detection();
         match value {
             AnimatableValue::Val(v) => {
                 let radius = &mut node.border_radius;
@@ -248,7 +251,10 @@ impl NodeStyleItem<'_, '_> {
                     _ => None,
                 };
                 if let Some(corner) = corner {
-                    *corner = CornerRadius::from(*v);
+                    if !(is_same(corner.x, *v) && is_same(corner.y, Val::Auto)) {
+                        *corner = CornerRadius::from(*v);
+                        self.node.set_changed();
+                    }
                     return;
                 }
                 let field = match prop {
@@ -277,15 +283,24 @@ impl NodeStyleItem<'_, '_> {
                     P::Top => &mut node.top,
                     P::Bottom => &mut node.bottom,
                     P::FlexBasis => &mut node.flex_basis,
-                    P::TranslateX => &mut self.transform.translation.x,
-                    P::TranslateY => &mut self.transform.translation.y,
+                    P::TranslateX => {
+                        self.transform.translation.x = *v;
+                        return;
+                    }
+                    P::TranslateY => {
+                        self.transform.translation.y = *v;
+                        return;
+                    }
                     _ => return,
                 };
-                *field = *v;
+                if !is_same(*field, *v) {
+                    *field = *v;
+                    self.node.set_changed();
+                }
             }
             AnimatableValue::F32(v) => match prop {
-                P::FlexGrow => node.flex_grow = *v,
-                P::FlexShrink => node.flex_shrink = *v,
+                P::FlexGrow if node.flex_grow != *v => self.node.flex_grow = *v,
+                P::FlexShrink if node.flex_shrink != *v => self.node.flex_shrink = *v,
                 P::Rotate => self.transform.rotation = Rot2::radians(*v),
                 P::ScaleX => self.transform.scale.x = *v,
                 P::ScaleY => self.transform.scale.y = *v,
@@ -312,6 +327,11 @@ impl NodeStyleItem<'_, '_> {
             }
         }
     }
+}
+
+/// For Bevy, all zeros are equal, but `0%` of something whose size isn't known is `auto`.
+fn is_same(a: Val, b: Val) -> bool {
+    std::mem::discriminant(&a) == std::mem::discriminant(&b) && a == b
 }
 
 /// The values of all animatable properties of a view or tty.
@@ -582,7 +602,7 @@ fn style_node(
     let outlines = r.outline.as_deref().map(shadow::parse_outline);
     style.effects.outlines = outlines.unwrap_or_default();
     let d = Node::default();
-    let node = &mut *style.node;
+    let mut node = Node::clone(&style.node);
     node.display = r.display.as_ref().map_or(d.display, |v| v.to_bevy());
     node.flex_direction = r
         .flex_direction
@@ -608,6 +628,7 @@ fn style_node(
         x: overflow(&r.overflow_x, d.overflow.x),
         y: overflow(&r.overflow_y, d.overflow.y),
     };
+    style.node.set_if_neq(node);
 }
 
 /// Reconcile `ViewProps` changes onto Bevy `Node` + `BackgroundColor` etc., and
@@ -1266,7 +1287,7 @@ pub fn reconcile_tty_style(
 pub fn apply_overscroll_offset(
     mut commands: Commands,
     mut physics: ResMut<crate::scroll::ScrollPhysics>,
-    view_props_query: Query<(Entity, &ViewProps)>,
+    view_props_query: Query<&ViewProps>,
     mut scroll_query: Query<&mut ScrollPosition>,
     mut overscroll_query: Query<(
         Entity,
@@ -1278,10 +1299,10 @@ pub fn apply_overscroll_offset(
     // Apply controlled scroll prop overrides to physics.
     // When scroll-x/scroll-y props are set, they "lock" that axis —
     // override the physics position and kill momentum.
-    for (entity, props) in &view_props_query {
-        if !physics.is_active(entity) {
+    for entity in physics.active() {
+        let Ok(props) = view_props_query.get(entity) else {
             continue;
-        }
+        };
         let resolved = resolve_view_props(props);
         if resolved.scroll_x.is_some() || resolved.scroll_y.is_some() {
             physics.apply_controlled(entity, resolved.scroll_x, resolved.scroll_y);

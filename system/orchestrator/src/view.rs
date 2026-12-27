@@ -37,6 +37,8 @@ pub struct View {
     types: HashSet<String>,
     shown: HashMap<QualifiedId, Shown>,
     roots: Vec<QualifiedId>,
+    /// It has been built for the types that there are now.
+    is_settled: bool,
 }
 
 impl View {
@@ -46,10 +48,17 @@ impl View {
 
     pub fn observe(&mut self, name: &str) {
         self.types.insert(name.to_owned());
+        self.is_settled = false;
     }
 
     pub fn unobserve(&mut self, name: &str) {
         self.types.remove(name);
+        self.is_settled = false;
+    }
+
+    /// Whether it has to be updated if these types are concerned, see [`ObjectTree::concerned`].
+    pub fn concerns(&self, kinds: &HashSet<&str>) -> bool {
+        !self.is_settled || self.types.iter().any(|t| kinds.contains(t.as_str()))
     }
 
     /// Commands that take away what the observer has of some types, with what is in it.
@@ -68,6 +77,7 @@ impl View {
     pub fn reset(&mut self, tree: &ObjectTree) -> Vec<Command> {
         self.shown.clear();
         self.roots.clear();
+        self.is_settled = true;
         let mut out = Vec::new();
         self.update_roots(tree, &mut Sent::new(), &mut out);
         out
@@ -110,7 +120,7 @@ impl View {
                 content_of = obj.parent.as_ref();
             }
             for (slot, _) in content_of.map_or(Vec::new(), |id| tree.placeholders(id)) {
-                visit(&slot);
+                visit(slot);
             }
         }
         if changes.structure.contains(&None) || root_changed {
@@ -125,7 +135,7 @@ impl View {
             let Some(id) = id else {
                 let old = self.roots.clone();
                 self.update_roots(tree, &mut sent, &mut out);
-                dropped.push((None, old));
+                dropped.push((None, not_in(old, &self.roots)));
                 continue;
             };
             if let Some(shown) = self.shown.get(id)
@@ -133,7 +143,8 @@ impl View {
             {
                 let old = shown.children.clone();
                 self.update_children(tree, id, &old, changes, &mut sent, &mut out);
-                dropped.push((Some(id.clone()), old));
+                let new = self.shown.get(id).map_or(&[][..], |s| &s.children);
+                dropped.push((Some(id.clone()), not_in(old, new)));
             }
         }
 
@@ -413,9 +424,8 @@ impl View {
             return None;
         };
         let source = slot.scope.as_ref()?;
-        (!tree.slot_content(source, name).is_empty()
-            && tree.placeholder(source, name).as_ref() == Some(id))
-        .then_some(source)
+        (!tree.slot_content(source, name).is_empty() && tree.placeholder(source, name) == Some(id))
+            .then_some(source)
     }
 
     /// Find the observed object under which a change to `id`'s children shows.
@@ -444,7 +454,7 @@ impl View {
                     Kind::Type(_) => "_",
                 };
                 match tree.placeholder(parent_id, name) {
-                    Some(slot) => id = slot,
+                    Some(slot) => id = slot.clone(),
                     None => return Anchor::Hidden,
                 }
                 // Look at the placeholder's surroundings, not the placeholder:
@@ -471,6 +481,15 @@ enum Anchor {
     Root,
     /// The object, and how deep it is.
     Object(usize, QualifiedId),
+}
+
+/// Those of `old` that aren't in `new`
+fn not_in(old: Vec<QualifiedId>, new: &[QualifiedId]) -> Vec<QualifiedId> {
+    if old == new {
+        return Vec::new();
+    }
+    let new: HashSet<&QualifiedId> = new.iter().collect();
+    old.into_iter().filter(|id| !new.contains(id)).collect()
 }
 
 fn upsert(id: &QualifiedId, obj: &Object) -> Command {

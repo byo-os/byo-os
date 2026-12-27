@@ -930,6 +930,38 @@ fn patches_dont_disturb_transitions() {
     assert!((155.0..175.0).contains(&width), "{width}");
 }
 
+/// What is below the pointer often gets another color, which must not take another layout.
+#[test]
+fn only_what_changes_the_layout_counts_as_that() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view v class=\"flex-row p-2\" { +view w class=\"w-[40px] rounded-md bg-black\" }",
+    );
+    app.update();
+    let changed = |app: &App| {
+        let entity = app.world().entity(find(app, "w").unwrap());
+        entity.get_ref::<Node>().unwrap().last_changed()
+    };
+    let before = changed(&app);
+    send(
+        &mut app,
+        "@view w class=\"w-[40px] rounded-md bg-white opacity-50\"",
+    );
+    assert_eq!(changed(&app), before);
+    let white = BackgroundColor(Color::WHITE.to_linear().into());
+    assert_eq!(*get::<BackgroundColor>(&app, "w"), white);
+    send(&mut app, "@view w class=\"w-[50px] rounded-md bg-white\"");
+    assert_ne!(changed(&app), before);
+    assert_eq!(get::<Node>(&app, "w").width, Val::Px(50.0));
+    // Nothing isn't always the same as nothing of something.
+    send(&mut app, "@view w class=\"w-[0px]\"");
+    let is_px = |app: &App| matches!(get::<Node>(app, "w").width, Val::Px(0.0));
+    assert!(is_px(&app));
+    send(&mut app, "@view w class=\"w-[0%]\"");
+    assert!(!is_px(&app));
+}
+
 #[test]
 fn removed_props_are_reset() {
     let mut app = app();

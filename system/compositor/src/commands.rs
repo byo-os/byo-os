@@ -29,7 +29,6 @@ use crate::props::tty::TtyProps;
 use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::render::group::Effects;
-use crate::render::window::WindowRender;
 use crate::scale::DisplaySettingsProps;
 use crate::screens::{
     self, CopyProps, RemoteInput, RemoteStep, ScreenSettingsProps, Screens, VirtualScreenProps,
@@ -661,9 +660,6 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             world.entity_mut(entity).insert((
                 ByoWindow,
                 WindowProps::default(),
-                WindowRender {
-                    default_layer: None,
-                },
                 Transform::IDENTITY,
                 Visibility::default(),
                 ActiveTransitions::default(),

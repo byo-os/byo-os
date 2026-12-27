@@ -515,14 +515,14 @@ pub fn arrange_children<K: Eq + Hash + Clone>(
 ///
 /// [`Prop::Remove`] is a no-op in upsert context.
 pub fn props_to_map(props: &[Prop]) -> IndexMap<String, PropValue> {
-    let mut map = IndexMap::new();
+    let mut map = IndexMap::with_capacity(props.len());
     for prop in props {
         match prop {
             Prop::Value { key, value } => {
-                map.insert(key.to_string(), PropValue::Str(value.to_string()));
+                map.insert((**key).to_owned(), PropValue::Str((**value).to_owned()));
             }
             Prop::Boolean { key } => {
-                map.insert(key.to_string(), PropValue::Flag);
+                map.insert((**key).to_owned(), PropValue::Flag);
             }
             Prop::Remove { .. } => {} // Remove is a no-op in upsert context.
         }
@@ -551,13 +551,13 @@ pub fn props_to_patch(props: &[Prop]) -> (IndexMap<String, PropValue>, Vec<Strin
         remove.retain(|k| k != key);
         match prop {
             Prop::Value { key, value } => {
-                set.insert(key.to_string(), PropValue::Str(value.to_string()));
+                set.insert((**key).to_owned(), PropValue::Str((**value).to_owned()));
             }
             Prop::Boolean { key } => {
-                set.insert(key.to_string(), PropValue::Flag);
+                set.insert((**key).to_owned(), PropValue::Flag);
             }
             Prop::Remove { key } => {
-                remove.push(key.to_string());
+                remove.push((**key).to_owned());
             }
         }
     }

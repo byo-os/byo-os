@@ -236,7 +236,8 @@ impl Handler for Daemon {
 impl Daemon {
     fn new(out: impl Write + 'static, client: String) -> Self {
         Self {
-            out: Box::new(out),
+            // Stdout alone would write each line by itself. Every frame ends with a flush.
+            out: Box::new(io::BufWriter::new(out)),
             client,
             fields: HashMap::new(),
             prefixes: HashMap::new(),

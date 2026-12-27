@@ -84,9 +84,6 @@ struct PendingAck {
     sender: ProcessId,
     /// The sequence number used by the original sender.
     sender_seq: u64,
-    /// When the event was forwarded (for future liveness timeout).
-    #[allow(dead_code)]
-    forwarded_at: Instant,
 }
 
 /// Tracks a forwarded custom request awaiting a response from the destination.
@@ -95,9 +92,6 @@ struct PendingResponse {
     sender: ProcessId,
     /// The sequence number used by the original sender.
     sender_seq: u64,
-    /// When the request was forwarded (for future liveness timeout).
-    #[allow(dead_code)]
-    forwarded_at: Instant,
     /// What it takes to get the answer, if someone decides about that
     permission: Option<String>,
 }
@@ -1109,6 +1103,8 @@ impl Router {
             false
         };
 
+        // The props of others aren't needed, as nobody is asked about them.
+        let is_claimed = |kind: &str| self.claims.contains_key(kind);
         for cmd in &batch.commands {
             match cmd {
                 Command::Upsert { kind, id, props } => {
@@ -1123,7 +1119,10 @@ impl Router {
                         qid,
                         Some(Draft {
                             kind: kind.to_string(),
-                            props: props_to_map(props),
+                            props: match is_claimed(kind) {
+                                true => props_to_map(props),
+                                false => Props::new(),
+                            },
                             replaced,
                             changed: true,
                         }),
@@ -1145,7 +1144,10 @@ impl Router {
                         }
                         let draft = Draft {
                             kind: kind.clone(),
-                            props: obj.props.clone(),
+                            props: match is_claimed(kind) {
+                                true => obj.props.clone(),
+                                false => Props::new(),
+                            },
                             replaced: false,
                             changed: obj.expansion.is_none(),
                         };
@@ -1521,9 +1523,12 @@ impl Router {
         if changes.is_empty() {
             return;
         }
+        // Most observers are only interested in a few types, such as `menu` or `clipboard`.
+        let concerned = self.state.concerned(changes);
         let updates: Vec<(ProcessId, Vec<Command>)> = self
             .views
             .iter_mut()
+            .filter(|(_, view)| view.concerns(&concerned))
             .map(|(pid, view)| (*pid, view.update(&self.state, changes)))
             .collect();
         for (pid, commands) in updates {
@@ -1886,6 +1891,10 @@ impl Router {
     /// `$view(id)` in a `background-image` is what another view looks like. If that is someone else's, one has to
     /// be allowed `ask view?picture`. Nothing is shown otherwise.
     fn localize_references(&mut self, from: ProcessId, props: &mut [Prop], global: &HashSet<u32>) {
+        let has_any = |p: &Prop| matches!(p, Prop::Value { value, .. } if value.contains('$'));
+        if !props.iter().any(has_any) {
+            return;
+        }
         let client = self.processes.get(&from).map(|p| p.name.clone());
         let client = client.unwrap_or_default();
         for prop in props {
@@ -2391,7 +2400,6 @@ impl Router {
             PendingAck {
                 sender: from,
                 sender_seq: seq,
-                forwarded_at: Instant::now(),
             },
         );
 
@@ -2612,7 +2620,6 @@ impl Router {
             PendingResponse {
                 sender: from,
                 sender_seq: seq,
-                forwarded_at: Instant::now(),
                 permission,
             },
         );

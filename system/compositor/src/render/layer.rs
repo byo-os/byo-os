@@ -18,7 +18,6 @@ use bevy::render::render_resource::{Extent3d, TextureDimension, TextureUsages};
 /// with them the texture and everything in the layer.
 #[derive(Component)]
 #[component(on_remove = despawn_layer_render)]
-#[allow(dead_code)]
 pub struct LayerRender {
     /// Handle to the render texture.
     pub image: Handle<Image>,

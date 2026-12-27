@@ -1,6 +1,8 @@
 //! What a view does with files besides showing them: renaming, menus, and what is dropped on it.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
 use std::time::Duration;
 
 use byo::Prop;
@@ -16,16 +18,15 @@ use crate::page::{Files as _, Page};
 use crate::place;
 use crate::sources::{Question, Sources, Wants, Who};
 use crate::transfer::{TAR, ZIP};
-use crate::view::{Act, Mode, Status, Told, View};
+use crate::view::{Act, Mode, Row, Status, Told, View};
 
 /// Pairs of these are what menus have.
 type Item = (&'static str, &'static str, &'static str);
 
-/// Files that are selected
-/// Those that begin with a star are there with Alt, for the one before them.
 /// How long after doing something someone still waits for what comes of it
 const SOON: Duration = Duration::from_secs(5);
 
+/// Files that are selected. Those that begin with a star are there with Alt, for the one before them.
 const FILES: [Item; 21] = [
     ("open", "Open", "Enter"),
     ("tab", "Open in New Tab", "Ctrl+Enter"),
@@ -534,8 +535,18 @@ impl View {
 
     /// What can be opened in tabs of what is selected
     fn folders_chosen(&self) -> Vec<PathBuf> {
-        let chosen = self.selected.iter().filter_map(|p| self.entry_of(p));
-        chosen.filter_map(|e| self.leads_to(e)).collect()
+        // There can be thousands of both.
+        let files = self.panes.iter().flat_map(|p| &p.rows).flat_map(Row::files);
+        let mut entries: HashMap<&Path, &Rc<Entry>> = HashMap::new();
+        for file in files {
+            entries.entry(file.path.as_path()).or_insert(file);
+        }
+        let chosen = self
+            .selected
+            .iter()
+            .filter_map(|p| entries.get(p.as_path()));
+        let folders = chosen.filter_map(|e| self.leads_to(e));
+        folders.collect()
     }
 
     /// The folder that something would get into there, and the object that is for it.

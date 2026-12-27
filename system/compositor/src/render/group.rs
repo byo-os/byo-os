@@ -756,7 +756,10 @@ pub fn arrange_groups(
         }
         let camera = camera_of(&found, inside);
         if let Ok(mut target) = targets.get_mut(entity) {
-            target.set_if_neq(target_camera(camera));
+            // Making one takes much longer than looking, and this is so for each node in each frame.
+            if target.get() != Some(camera) {
+                *target = target_camera(camera);
+            }
         }
         if let Ok((
             node,

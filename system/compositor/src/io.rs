@@ -70,8 +70,10 @@ pub struct StdoutEmitter {
 
 impl StdoutEmitter {
     pub fn new() -> Self {
+        // Stdout alone would write each line by itself. Every frame ends with a flush.
+        let output: Output = Box::new(io::BufWriter::new(io::stdout()));
         Self {
-            inner: Arc::new(Mutex::new(Emitter::new(Box::new(io::stdout())))),
+            inner: Arc::new(Mutex::new(Emitter::new(output))),
         }
     }
 
@@ -365,7 +367,7 @@ pub fn setup_io(
             pipe_target: "/".to_string(),
         };
         let stdin = io::stdin();
-        let mut buf = [0u8; 8192];
+        let mut buf = vec![0u8; 64 * 1024];
         info!("stdin reader started");
         loop {
             match stdin.lock().read(&mut buf) {

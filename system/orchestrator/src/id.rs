@@ -17,7 +17,6 @@ use std::sync::Arc;
 #[derive(Clone, Eq, PartialEq, Ord, PartialOrd, Hash)]
 pub struct QualifiedId(Arc<str>);
 
-#[allow(dead_code)]
 impl QualifiedId {
     /// Create a qualified ID from client name and local ID.
     pub fn new(client: &str, local_id: &str) -> Self {
@@ -59,11 +58,6 @@ impl QualifiedId {
         &self.0
     }
 
-    /// Check if this ID belongs to the given client.
-    pub fn is_owned_by(&self, client: &str) -> bool {
-        self.client() == client
-    }
-
     fn colon_pos(&self) -> usize {
         self.0
             .find(':')
@@ -100,22 +94,6 @@ pub fn qualify(client: &str, id: &str) -> String {
     }
 }
 
-/// Qualify a local ID into a reusable buffer, avoiding per-call allocation.
-///
-/// Clears `buf` and writes the qualified ID into it. Same semantics as
-/// [`qualify`]: anonymous/already-qualified IDs are written as-is.
-pub fn qualify_into(buf: &mut String, client: &str, id: &str) {
-    buf.clear();
-    if id == "_" || id.contains(':') {
-        buf.push_str(id);
-    } else {
-        buf.reserve(client.len() + 1 + id.len());
-        buf.push_str(client);
-        buf.push(':');
-        buf.push_str(id);
-    }
-}
-
 /// Local ID for the `n`th anonymous object a client has created.
 ///
 /// Anonymous objects can't be referenced by their creator, but the orchestrator
@@ -139,7 +117,6 @@ pub fn anonymous_expansion_id(source: &QualifiedId, n: usize) -> String {
 ///
 /// If the ID starts with `client:`, strips the prefix. Otherwise returns
 /// the ID unchanged (it belongs to another client, keep qualified).
-#[allow(dead_code)]
 pub fn dequalify<'a>(client: &str, id: &'a str) -> &'a str {
     if let Some(rest) = id.strip_prefix(client) {
         if let Some(stripped) = rest.strip_prefix(':') {
@@ -177,13 +154,6 @@ mod tests {
     }
 
     #[test]
-    fn qualified_id_is_owned_by() {
-        let qid = QualifiedId::new("notes-app", "sidebar");
-        assert!(qid.is_owned_by("notes-app"));
-        assert!(!qid.is_owned_by("controls"));
-    }
-
-    #[test]
     fn qualified_id_display() {
         let qid = QualifiedId::new("app", "btn");
         assert_eq!(format!("{qid}"), "app:btn");
@@ -197,36 +167,6 @@ mod tests {
     #[test]
     fn qualify_already_qualified() {
         assert_eq!(qualify("notes-app", "controls:save"), "controls:save");
-    }
-
-    #[test]
-    fn qualify_into_local_id() {
-        let mut buf = String::new();
-        qualify_into(&mut buf, "notes-app", "sidebar");
-        assert_eq!(buf, "notes-app:sidebar");
-    }
-
-    #[test]
-    fn qualify_into_already_qualified() {
-        let mut buf = String::new();
-        qualify_into(&mut buf, "notes-app", "controls:save");
-        assert_eq!(buf, "controls:save");
-    }
-
-    #[test]
-    fn qualify_into_anonymous() {
-        let mut buf = String::new();
-        qualify_into(&mut buf, "app", "_");
-        assert_eq!(buf, "_");
-    }
-
-    #[test]
-    fn qualify_into_reuses_buffer() {
-        let mut buf = String::new();
-        qualify_into(&mut buf, "app", "first");
-        assert_eq!(buf, "app:first");
-        qualify_into(&mut buf, "other", "second");
-        assert_eq!(buf, "other:second");
     }
 
     #[test]

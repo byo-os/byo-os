@@ -391,9 +391,9 @@ impl ScrollPhysics {
         self.states.remove(&entity);
     }
 
-    /// Whether an entity is being scrolled, or moves by itself.
-    pub fn is_active(&self, entity: Entity) -> bool {
-        self.states.contains_key(&entity)
+    /// What is being scrolled, or moves by itself
+    pub fn active(&self) -> Vec<Entity> {
+        self.states.keys().copied().collect()
     }
 
     /// Override physics state from controlled scroll props.
@@ -665,14 +665,6 @@ impl ScrollPhysics {
             })
             .collect()
     }
-
-    /// Whether any entity has active momentum or overscroll (used for RequestRedraw).
-    #[allow(dead_code)]
-    pub fn has_active_momentum(&self) -> bool {
-        self.states
-            .values()
-            .any(|s| s.phase == ScrollPhase::Momentum || s.has_overflow())
-    }
 }
 
 /// Dampen a scroll delta when already in overscroll. If the delta would push
@@ -780,7 +772,7 @@ pub fn tick_scroll_physics(
     scrolling: Scrolling,
     parent_query: Query<&ChildOf>,
     scroll_query: Query<(Entity, &ScrollPosition), With<Node>>,
-    mut overscroll_query: Query<&mut OverscrollState>,
+    mut overscroll_query: Query<(Entity, &mut OverscrollState)>,
     mut redraw: MessageWriter<RequestRedraw>,
 ) {
     let now = time.elapsed_secs_f64();
@@ -806,7 +798,7 @@ pub fn tick_scroll_physics(
 
     // Apply overscroll offsets to ECS components
     for update in physics.overscroll_updates() {
-        if let Ok(mut state) = overscroll_query.get_mut(update.entity) {
+        if let Ok((_, mut state)) = overscroll_query.get_mut(update.entity) {
             state.offset_x = update.offset_x as f32;
             state.offset_y = update.offset_y as f32;
             state.external = false;
@@ -821,11 +813,11 @@ pub fn tick_scroll_physics(
 
     // Clear overscroll on entities that no longer have active overscroll.
     // Skip externally-set overscroll (from tap sync — managed by scroll messages).
-    for (entity, _) in &scroll_query {
-        if !physics.states.contains_key(&entity)
-            && let Ok(mut state) = overscroll_query.get_mut(entity)
-            && !state.external
+    for (entity, mut state) in &mut overscroll_query {
+        if !state.external
             && (state.offset_x != 0.0 || state.offset_y != 0.0)
+            && !physics.states.contains_key(&entity)
+            && scroll_query.contains(entity)
         {
             state.offset_x = 0.0;
             state.offset_y = 0.0;
@@ -947,7 +939,7 @@ mod tests {
                 assert!(event.scroll.1 <= 500.0);
             }
         }
-        assert!(!physics.is_active(entity));
+        assert!(!physics.active().contains(&entity));
     }
 
     #[test]
@@ -1103,9 +1095,13 @@ mod tests {
     }
 
     #[test]
-    fn has_active_momentum_reflects_state() {
+    fn momentum_starts_after_the_last_event() {
+        let has_momentum = |physics: &ScrollPhysics| {
+            let mut states = physics.states.values();
+            states.any(|s| s.phase == ScrollPhase::Momentum)
+        };
         let mut physics = ScrollPhysics::default();
-        assert!(!physics.has_active_momentum());
+        assert!(!has_momentum(&physics));
 
         let entity = Entity::from_bits(1);
         // Scroll down (negative delta → scroll_y increases, within bounds of large content)
@@ -1115,11 +1111,11 @@ mod tests {
                 entity, 0.0, -30.0, t, 0.0, 10000.0, 0.0, 500.0, 0.0, 0.0, true, true,
             );
         }
-        assert!(!physics.has_active_momentum()); // still Active, not Momentum
+        assert!(!has_momentum(&physics)); // still Active, not Momentum
 
         let base_time = 1.0 + 5.0 * 0.016;
         physics.tick(base_time + MOMENTUM_GAP_SECS + 0.01, 0.016);
-        assert!(physics.has_active_momentum());
+        assert!(has_momentum(&physics));
     }
 
     #[test]

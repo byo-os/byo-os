@@ -315,7 +315,8 @@ async fn reader_task(
         process_id,
         router_tx,
     };
-    let mut buf = [0u8; 4096];
+    // As much as a pipe usually holds
+    let mut buf = vec![0u8; 64 * 1024];
 
     loop {
         match stdout.read(&mut buf).await {

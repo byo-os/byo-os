@@ -86,14 +86,15 @@ impl EmitProps for [Prop] {
         for prop in self {
             match prop {
                 Prop::Value { key, value } => {
-                    write!(w, " {key}=")?;
+                    write_key(w, b" ", key)?;
+                    w.write_all(b"=")?;
                     write_value(w, value)?;
                 }
                 Prop::Boolean { key } => {
-                    write!(w, " {key}")?;
+                    write_key(w, b" ", key)?;
                 }
                 Prop::Remove { key } => {
-                    write!(w, " ~{key}")?;
+                    write_key(w, b" ~", key)?;
                 }
             }
         }
@@ -106,16 +107,22 @@ impl EmitProps for indexmap::IndexMap<String, crate::tree::PropValue> {
         for (key, value) in self {
             match value {
                 crate::tree::PropValue::Str(s) => {
-                    write!(w, " {key}=")?;
+                    write_key(w, b" ", key)?;
+                    w.write_all(b"=")?;
                     write_value(w, s)?;
                 }
                 crate::tree::PropValue::Flag => {
-                    write!(w, " {key}")?;
+                    write_key(w, b" ", key)?;
                 }
             }
         }
         Ok(())
     }
+}
+
+fn write_key(w: &mut dyn io::Write, before: &[u8], key: &str) -> io::Result<()> {
+    w.write_all(before)?;
+    w.write_all(key.as_bytes())
 }
 
 /// Writes props to a writer. Convenience wrapper around [`EmitProps::emit_props`].

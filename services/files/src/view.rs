@@ -735,14 +735,15 @@ impl View {
         }
         let before = self.selected.len();
         self.forget_stacks(page);
-        let is_there = |p: &PathBuf| {
-            let is_it = |r: &Row| r.entry.path == *p || r.files().iter().any(|f| f.path == *p);
-            let is_shown = |pane: &Pane| pane.rows.iter().any(is_it);
-            // It is in one that isn't shown any more, or not yet.
-            p.parent() != Some(path) || self.panes.iter().any(is_shown)
-        };
         let mut selected = std::mem::take(&mut self.selected);
-        selected.retain(is_there);
+        // Others are in one that isn't shown any more, or not yet.
+        let is_here = |p: &PathBuf| p.parent() == Some(path);
+        if selected.iter().any(is_here) {
+            let rows = self.panes.iter().flat_map(|p| &p.rows);
+            let files = rows.flat_map(|r| std::iter::once(&r.entry).chain(r.files()));
+            let shown: HashSet<&Path> = files.map(|f| f.path.as_path()).collect();
+            selected.retain(|p| !is_here(p) || shown.contains(p.as_path()));
+        }
         self.selected = selected;
         if self.selected.is_empty() && self.peek.is_some() {
             self.close_peek(page);

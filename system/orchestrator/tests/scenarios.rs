@@ -131,9 +131,3 @@ fn recv_passthrough_raw(rx: &mut TrackedUnboundedReceiver<WriteMsg>) -> Vec<u8> 
         Err(_) => panic!("no message available"),
     }
 }
-
-/// Receive the next message (any type) from a mock process's channel.
-#[allow(dead_code)]
-fn recv_any(rx: &mut TrackedUnboundedReceiver<WriteMsg>) -> WriteMsg {
-    rx.try_recv().expect("no message available")
-}
