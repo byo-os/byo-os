@@ -1,5 +1,6 @@
 mod buffer;
 mod capture;
+mod clipboard;
 mod commands;
 mod components;
 mod cursor;
@@ -71,6 +72,10 @@ fn main() {
     let mut app = App::new();
     #[cfg(target_os = "macos")]
     app.add_systems(Update, menu_mac::free_keys);
+    // On its own screen, there is nobody else. On a Mac, there always is.
+    if !fullscreen || cfg!(target_os = "macos") {
+        app.add_plugins(clipboard::ClipboardPlugin);
+    }
     app.insert_resource(fonts)
         .add_plugins(
             DefaultPlugins

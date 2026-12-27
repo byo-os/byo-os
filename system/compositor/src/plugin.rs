@@ -80,7 +80,11 @@ impl Plugin for ByoPlugin {
             )
             .add_systems(First, io::Pings::start_update)
             .add_systems(Last, io::Pings::end_update)
-            .add_systems(Update, scroll::track_scroll_touch_phase);
+            // What is scrolled hears of it in the same frame.
+            .add_systems(
+                PreUpdate,
+                scroll::track_scroll_touch_phase.before(PickingSystems::Hover),
+            );
 
         add_object_systems(app);
         redraw_until_ready(app);
@@ -223,7 +227,7 @@ pub fn add_object_systems(app: &mut App) {
             transition::systems::tick_node_transitions,
             transition::systems::tick_window_transitions,
             transition::systems::tick_layer_transitions,
-            scroll::tick_scroll_physics,
+            (scroll::update_overscroll, scroll::tick_scroll_physics).chain(),
         ),
     );
 }

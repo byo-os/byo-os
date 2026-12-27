@@ -167,7 +167,7 @@ pub struct ObjectTree {
     /// Objects without a parent, in creation order.
     roots: Vec<QualifiedId>,
     next_anonymous: u64,
-    /// What was in an expansion and is gone, the oldest first. A daemon may draw a control once more
+    /// What was in an expansion and is gone, more or less the oldest first. A daemon may draw a control once more
     /// before it knows that nobody has it any longer. That would be on the desktop then.
     drawn: IndexSet<QualifiedId>,
 }
@@ -719,7 +719,8 @@ impl ObjectTree {
                 scope: scope.cloned(),
             },
         );
-        self.drawn.shift_remove(id);
+        // Keeping the order would move thousands of others, for each item of a list that comes back.
+        self.drawn.swap_remove(id);
         changes.created.push(id.clone());
         match place {
             Some((old_parent, index)) => {

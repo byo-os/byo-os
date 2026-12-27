@@ -208,6 +208,7 @@ impl View {
         let mut mentioned: Option<&QualifiedId> = None;
         let mut previous: Option<&QualifiedId> = None;
         let mut leading = false;
+        let last_old = target.iter().rposition(|c| old_set.contains(c));
         for (i, child) in target.iter().enumerate() {
             if old_set.contains(child) {
                 if !in_order || leading {
@@ -216,7 +217,7 @@ impl View {
                     leading = false;
                 }
             } else {
-                let appending = target[i..].iter().all(|c| !old_set.contains(c));
+                let appending = last_old.is_none_or(|last| last < i);
                 match previous {
                     // Nothing before it: it goes before the next one mentioned.
                     None => leading = !appending,

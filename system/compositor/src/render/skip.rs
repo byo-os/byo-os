@@ -258,12 +258,16 @@ fn wake(world: &World) {
 
 /// Update once more in a moment, even if nothing happens.
 fn wake_later(world: &World) {
-    let Some(proxy) = world.get_resource::<EventLoopProxyWrapper>() else {
-        return;
-    };
+    if let Some(proxy) = world.get_resource::<EventLoopProxyWrapper>() {
+        wake_after(proxy, CORRECTED_AFTER);
+    }
+}
+
+/// Update once more after that time.
+pub fn wake_after(proxy: &EventLoopProxyWrapper, time: Duration) {
     let proxy = (**proxy).clone();
     let wake = move || {
-        std::thread::sleep(CORRECTED_AFTER);
+        std::thread::sleep(time);
         let _ = proxy.send_event(WinitUserEvent::WakeUp);
     };
     let thread = std::thread::Builder::new().name("late-frame".into());

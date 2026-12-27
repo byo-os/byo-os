@@ -2084,8 +2084,12 @@ impl Router {
     }
 
     /// Walk the rendering and contents of `qid` breadth-first, looking for an
-    /// object whose type has an explicit handler for `request_kind`.
-    fn resolve_handler(&self, qid: &QualifiedId, request_kind: &str) -> Option<ProcessId> {
+    /// object whose type has an explicit handler for `request_kind`. Returns that object, too.
+    fn resolve_handler(
+        &self,
+        qid: &QualifiedId,
+        request_kind: &str,
+    ) -> Option<(ProcessId, QualifiedId)> {
         let mut queue: VecDeque<&QualifiedId> = VecDeque::from([qid]);
         while let Some(id) = queue.pop_front() {
             let Some(obj) = self.state.get(id) else {
@@ -2095,7 +2099,7 @@ impl Router {
                 && let Some(kind) = obj.kind.as_type()
                 && let Some(pid) = self.lookup_handler(kind, request_kind)
             {
-                return Some(pid);
+                return Some((pid, id.clone()));
             }
             queue.extend(obj.expansion.iter().flat_map(|e| &e.roots));
             queue.extend(&obj.children);
@@ -2106,7 +2110,9 @@ impl Router {
     /// Resolve the target process for a custom request using 3-tier strategy.
     ///
     /// Returns `None` if no suitable handler is found or all candidates are
-    /// the sender (to prevent routing back to self, except for data).
+    /// the sender (to prevent routing back to self, except for data). With the last
+    /// tier, the request is about the object that was found, as the handler only
+    /// knows that one.
     fn resolve_request_handler(
         &self,
         from: ProcessId,
@@ -2114,23 +2120,24 @@ impl Router {
         owner_pid: ProcessId,
         qid: &QualifiedId,
         request_kind: &str,
-    ) -> Option<ProcessId> {
+    ) -> Option<(ProcessId, Option<QualifiedId>)> {
         // Tier 1: Explicit handler for (obj_type, request_kind).
         if let Some(pid) = self.lookup_handler(obj_type, request_kind)
             && pid != from
         {
-            return Some(pid);
+            return Some((pid, None));
         }
 
         // Tier 2: Owner of the target object. One can also paste what one has copied oneself.
         let is_data = is_data(obj_type);
         if owner_pid != from || is_data {
-            return Some(owner_pid);
+            return Some((owner_pid, None));
         }
 
         // Tier 3: BFS fallback through expansion children.
         self.resolve_handler(qid, request_kind)
-            .filter(|&pid| pid != from)
+            .filter(|(pid, _)| *pid != from)
+            .map(|(pid, found)| (pid, Some(found)))
     }
 
     /// Route an event to the owner of the target object.
@@ -2363,7 +2370,7 @@ impl Router {
     /// Route a custom request using 3-tier strategy:
     /// 1. Explicit handler: `handlers[(obj_type, request_kind)]`
     /// 2. Owner: the process that created the target object
-    /// 3. BFS fallback: walk expansion children for a handler match
+    /// 3. BFS fallback: walk expansion children for a handler match, which is the target then
     ///
     /// Resolve the handler for a dot-command (request or message) targeting an object.
     ///
@@ -2387,7 +2394,12 @@ impl Router {
 
         let obj_type = obj.kind.as_type()?;
         let owner_pid = obj.owner;
-        let mut target_pid = self.resolve_request_handler(from, obj_type, owner_pid, &qid, kind)?;
+        let (mut target_pid, found) =
+            self.resolve_request_handler(from, obj_type, owner_pid, &qid, kind)?;
+        let qualified_id = match found {
+            Some(found) => found.to_string(),
+            None => qualified_id,
+        };
         // Where several compositors handle the same, the one whose seat it is about
         // has to.
         if self.lookup_handler(obj_type, kind) == Some(target_pid)

@@ -598,6 +598,8 @@ pub enum Focusable {
     No,
     /// By pressing it, and always with Tab
     Yes,
+    /// Always with Tab. Who has pressed it may want something else, so its owner asks for it.
+    Tab,
     /// A button or something like it: not by pressing it, and with Tab only if someone uses the keyboard
     /// for controls, too
     Controls,
@@ -607,6 +609,7 @@ impl ReadProp for Focusable {
     fn apply(&mut self, prop: &Prop) -> bool {
         *self = match prop {
             Prop::Value { value, .. } if value == "controls" => Self::Controls,
+            Prop::Value { value, .. } if value == "tab" => Self::Tab,
             prop => {
                 let mut is_focusable = false;
                 if !byo::ReadProp::apply(&mut is_focusable, prop) {
@@ -627,6 +630,7 @@ impl WriteProp for Focusable {
         match self {
             Self::No => {}
             Self::Yes => out.push(Prop::flag(key)),
+            Self::Tab => out.push(Prop::val(key, "tab")),
             Self::Controls => out.push(Prop::val(key, "controls")),
         }
     }

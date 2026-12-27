@@ -335,6 +335,7 @@ impl TransitionConfig {
                 | AnimatableProp::BorderColor
                 | AnimatableProp::TextColor
                 | AnimatableProp::Opacity
+                | AnimatableProp::BackdropBlur
                 | AnimatableProp::BoxShadow
         );
         if !is_fade && crate::style::theme::current().has_reduced_motion {

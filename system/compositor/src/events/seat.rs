@@ -528,7 +528,7 @@ impl Run<'_> {
             let has_group = view.is_some_and(|v| v.focus_group);
             match self.focusable(entity) {
                 _ if !is_there => {}
-                Focusable::Yes => order.push((entity, None)),
+                Focusable::Yes | Focusable::Tab => order.push((entity, None)),
                 // What has the focus is where Tab goes on, even if it couldn't have got there.
                 Focusable::Controls if with_controls || focused == Some(entity) => {
                     order.push((entity, group.filter(|_| !has_group)));
@@ -752,9 +752,11 @@ impl Run<'_> {
     fn input(&mut self, input: SeatInput) {
         let (kind, target, props) = match input {
             SeatInput::Press(entity) => {
+                // What has `Tab` asks for the focus itself, so nothing around it gets it, either.
                 let focusable = self
                     .path(entity)
-                    .find(|e| self.focusable(*e) == Focusable::Yes);
+                    .find(|e| matches!(self.focusable(*e), Focusable::Yes | Focusable::Tab))
+                    .filter(|e| self.focusable(*e) == Focusable::Yes);
                 let id = focusable.and_then(|e| self.id(e)).map(str::to_owned);
                 let seat = self.seat_of_device(&self.seats.own(POINTER));
                 if let Some(seat) = &seat {

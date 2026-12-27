@@ -343,7 +343,7 @@ fn touch_id_to_i64(id: u64) -> i64 {
 }
 
 /// Convert Bevy PointerId to our i64 pointer ID.
-fn pointer_id_to_i64(id: &PointerId) -> i64 {
+pub fn pointer_id_to_i64(id: &PointerId) -> i64 {
     match id {
         PointerId::Mouse => 1,
         PointerId::Touch(tid) => touch_id_to_i64(*tid),
@@ -424,6 +424,7 @@ fn make_pointer_data(
         scroll_y: 0.0,
         scroll_overflow_x: 0.0,
         scroll_overflow_y: 0.0,
+        scroll_phase: None,
         movement: None,
     }
 }
@@ -999,12 +1000,7 @@ fn on_pointer_scroll(
     // (deepest) entity and prevent duplicate processing on ancestors.
     event.propagate(false);
 
-    // Filter out native OS momentum events — we generate our own synthetic
-    // momentum with consistent physics across all platforms.
-    if scroll_physics.is_native_momentum() {
-        return;
-    }
-
+    let is_native_momentum = scroll_physics.is_native_momentum();
     let modifiers = read_modifiers(&keys);
     let target = resolve_target_id(event.entity, &id_map, &parent_query);
     let (tw, th) = compute_element_size(event.entity, &node_query);
@@ -1030,7 +1026,9 @@ fn on_pointer_scroll(
     );
 
     let place = (event.entity, event.pointer.position);
-    if gestures.turn_wheel(place, delta_y, modifiers, &parent_query, &subs_query) {
+    if !is_native_momentum
+        && gestures.turn_wheel(place, delta_y, modifiers, &parent_query, &subs_query)
+    {
         return;
     }
 
@@ -1083,6 +1081,13 @@ fn on_pointer_scroll(
         })
         .unwrap_or((false, false));
 
+    // Filter out native OS momentum events — we generate our own synthetic
+    // momentum with consistent physics across all platforms. What scrolls by
+    // itself, such as a website, still gets them.
+    if is_native_momentum && (scroll_x_enabled || scroll_y_enabled) {
+        return;
+    }
+
     // Feed into scroll physics keyed by the viewport entity
     scroll_physics.on_raw_scroll(
         scroll_entity,
@@ -1127,6 +1132,10 @@ fn on_pointer_scroll(
     pointer.scroll_y = scroll_y;
     pointer.scroll_overflow_x = overflow_x;
     pointer.scroll_overflow_y = overflow_y;
+    pointer.scroll_phase = match event.unit {
+        MouseScrollUnit::Pixel => scroll_physics.phase_of((delta_x, delta_y)),
+        MouseScrollUnit::Line => None,
+    };
 
     // Build spine from the event target (which may forward to the viewport).
     dispatch_pointer_event(
@@ -1174,8 +1183,21 @@ impl Scrolling<'_, '_> {
         })
     }
 
+    /// Whether it scrolls in this direction, but all that is in it can be seen
+    fn is_all_shown(&self, entity: Entity, delta: (f64, f64)) -> bool {
+        let scrolls = self.nodes.get(entity).is_ok_and(|(node, _)| {
+            let axis = match delta.0.abs() > delta.1.abs() {
+                true => node.overflow.x,
+                false => node.overflow.y,
+            };
+            axis == OverflowAxis::Scroll
+        });
+        scrolls && !self.has_more(entity, delta)
+    }
+
     /// The nearest object that wants to know if something is scrolled there, and what scrolls.
-    /// Views that can scroll do that even if nobody wants to know.
+    /// Views that can scroll do that even if nobody wants to know. One that has nothing to scroll
+    /// leaves it to those around it that have.
     pub fn find(
         &self,
         entity: Entity,
@@ -1183,18 +1205,25 @@ impl Scrolling<'_, '_> {
         parents: &Query<&ChildOf>,
     ) -> Option<(Option<Entity>, Entity)> {
         let mut alone = None;
+        let mut without_more = None;
         for entity in std::iter::once(entity).chain(parents.iter_ancestors(entity)) {
             if let Some(view) = self.view_of(entity) {
-                return match alone {
-                    Some(inner) if inner != view => Some((None, inner)),
-                    _ => Some((Some(entity), view)),
+                let found = match alone {
+                    Some(inner) if inner != view => (None, inner),
+                    _ => (Some(entity), view),
                 };
+                if alone.is_none() && self.is_all_shown(view, delta) {
+                    without_more = without_more.or(Some(found));
+                    continue;
+                }
+                let has_more = alone.is_some() || self.has_more(view, delta);
+                return without_more.filter(|_| !has_more).or(Some(found));
             }
             if alone.is_none() && self.has_more(entity, delta) {
                 alone = Some(entity);
             }
         }
-        alone.map(|view| (None, view))
+        alone.map(|view| (None, view)).or(without_more)
     }
 
     /// Who is told that a view scrolls

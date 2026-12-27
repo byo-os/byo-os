@@ -110,6 +110,17 @@ impl EntityScrollState {
             0.0
         }
     }
+    /// Stop at the ends.
+    fn hold(&mut self) {
+        if self.scroll_x != self.clamped_x() {
+            self.scroll_x = self.clamped_x();
+            self.velocity_x = 0.0;
+        }
+        if self.scroll_y != self.clamped_y() {
+            self.scroll_y = self.clamped_y();
+            self.velocity_y = 0.0;
+        }
+    }
     /// Whether there is meaningful overflow on either axis.
     fn has_overflow(&self) -> bool {
         self.overflow_x().abs() > OVERSCROLL_SNAP_THRESHOLD
@@ -153,6 +164,8 @@ pub struct ScrollPhysics {
     /// cycles. Until then, gesture tracking is ignored and we fall back to
     /// time-gap detection.
     phase_reliable: bool,
+    /// Nothing goes further than its ends, and springs back.
+    has_hard_ends: bool,
 }
 
 impl Default for ScrollPhysics {
@@ -161,6 +174,7 @@ impl Default for ScrollPhysics {
             states: HashMap::new(),
             gesture: GesturePhase::Idle,
             phase_reliable: cfg!(target_os = "macos"),
+            has_hard_ends: false,
         }
     }
 }
@@ -174,6 +188,43 @@ impl ScrollPhysics {
     /// Whether native OS momentum is active and should be filtered out.
     pub fn is_native_momentum(&self) -> bool {
         self.phase_reliable && self.gesture == GesturePhase::NativeMomentum
+    }
+
+    /// What an event of a touchpad is. Nobody knows if the platform doesn't say when fingers are gone.
+    pub fn phase_of(&self, delta: (f64, f64)) -> Option<FingerPhase> {
+        if !self.phase_reliable {
+            return None;
+        }
+        match self.gesture {
+            GesturePhase::Touching => Some(FingerPhase::Move),
+            GesturePhase::NativeMomentum => Some(FingerPhase::Momentum),
+            GesturePhase::Released | GesturePhase::Idle if delta == (0.0, 0.0) => {
+                Some(FingerPhase::End)
+            }
+            // The last step can be in the same frame as the end.
+            GesturePhase::Released => Some(FingerPhase::Move),
+            GesturePhase::Idle => None,
+        }
+    }
+}
+
+/// What fingers on a touchpad do while something is scrolled, for those that scroll by themselves
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FingerPhase {
+    Move,
+    /// They are gone, and the system goes on.
+    Momentum,
+    /// They are gone, or the momentum is over.
+    End,
+}
+
+impl FingerPhase {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Move => "move",
+            Self::Momentum => "momentum",
+            Self::End => "end",
+        }
     }
 }
 
@@ -192,6 +243,17 @@ pub struct SyntheticScroll {
     pub overflow: (f64, f64),
 }
 
+/// What a touchpad says, where the system tells fingers from momentum
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+pub enum TouchpadStep {
+    /// Fingers are on it, even if they don't move.
+    Down,
+    Up,
+    /// The system scrolls on by itself, or no longer does.
+    Momentum(bool),
+}
+
 /// Per-entity overscroll visual offset (applied as UiTransform translation).
 pub struct OverscrollUpdate {
     pub entity: Entity,
@@ -208,6 +270,9 @@ pub struct ScrollPositionUpdate {
 
 /// Duration of inactivity (seconds) before transitioning from Active → Momentum.
 const MOMENTUM_GAP_SECS: f64 = 0.05;
+
+/// How long fingers have to rest until what they did before no longer counts (seconds)
+const REST_SECS: f64 = 0.1;
 
 /// Velocity threshold below which momentum stops (px/s).
 const VELOCITY_THRESHOLD: f64 = 10.0;
@@ -245,8 +310,38 @@ const OVERSCROLL_SNAP_THRESHOLD: f64 = 0.5;
 const OVERSCROLL_RESISTANCE: f64 = 100.0;
 
 impl ScrollPhysics {
+    /// Fingers that are put down hold what still moves.
+    fn stop_momentum(&mut self) {
+        for state in self.states.values_mut() {
+            if state.phase != ScrollPhase::Active {
+                state.phase = ScrollPhase::Active;
+                state.momentum_active = false;
+                state.velocity_x = 0.0;
+                state.velocity_y = 0.0;
+            }
+        }
+    }
+
+    pub fn on_touchpad(&mut self, step: TouchpadStep) {
+        self.gesture = match (step, self.gesture) {
+            (TouchpadStep::Down, GesturePhase::Touching) => return,
+            (TouchpadStep::Down, _) => {
+                self.stop_momentum();
+                GesturePhase::Touching
+            }
+            (TouchpadStep::Up, _) => GesturePhase::Released,
+            // That of before can end after fingers are there again.
+            (TouchpadStep::Momentum(_), GesturePhase::Touching) => return,
+            (TouchpadStep::Momentum(true), _) => GesturePhase::NativeMomentum,
+            (TouchpadStep::Momentum(false), _) => GesturePhase::Idle,
+        };
+    }
+
     /// Handle a winit `TouchPhase::Started` event.
     pub fn on_gesture_started(&mut self) {
+        if self.phase_reliable && self.gesture == GesturePhase::Idle {
+            self.stop_momentum();
+        }
         self.gesture = match self.gesture {
             GesturePhase::Idle => GesturePhase::Touching,
             GesturePhase::Released => GesturePhase::NativeMomentum,
@@ -404,6 +499,9 @@ impl ScrollPhysics {
         // Negate: Bevy delta_y < 0 = scroll down, but ScrollPosition increases downward.
         state.scroll_x -= effective_dx;
         state.scroll_y -= effective_dy;
+        if self.has_hard_ends {
+            state.hold();
+        }
     }
 
     /// Tick the scroll physics for all entities. Returns synthetic scroll events
@@ -412,6 +510,7 @@ impl ScrollPhysics {
         let mut events = Vec::new();
         let mut to_remove = Vec::new();
         let touch_held = self.touch_held();
+        let has_hard_ends = self.has_hard_ends;
 
         for (&entity, state) in &mut self.states {
             let before = (state.scroll_x, state.scroll_y);
@@ -421,6 +520,10 @@ impl ScrollPhysics {
                     // No spring during Active — overscroll accumulates freely
                     // while the user is pulling.
                     let gap = time - state.last_event_time;
+                    if touch_held && gap > REST_SECS {
+                        state.velocity_x = 0.0;
+                        state.velocity_y = 0.0;
+                    }
                     // Don't transition out of Active while the user's finger
                     // is on the trackpad — the gap is just a pause in gesture,
                     // not a release.
@@ -482,6 +585,9 @@ impl ScrollPhysics {
                         state.scroll_x -= delta_x;
                         state.scroll_y -= delta_y;
                         momentum = (delta_x, delta_y);
+                    }
+                    if has_hard_ends {
+                        state.hold();
                     }
 
                     // Spring scroll back toward [0, max] after release
@@ -629,6 +735,7 @@ fn spring_toward_bounds(state: &mut EntityScrollState, dt: f64) {
 use crate::events::engine::{EngineHandle, EngineInput, PointerData, PointerEvent, SpineNode};
 use crate::events::observers::{Scrolling, compute_element_size};
 use crate::id_map::IdMap;
+use crate::style::theme::{AppearanceProps, Made};
 use bevy::input::{mouse::MouseWheel, touch::TouchPhase};
 use bevy::ui::ScrollPosition;
 use bevy::window::RequestRedraw;
@@ -643,6 +750,18 @@ pub struct OverscrollState {
     /// When true, this overscroll was set by an external source (tap sync)
     /// and should not be cleared by tick_scroll_physics.
     pub external: bool,
+}
+
+/// The `appearance` says whether things can be scrolled further than their ends.
+pub fn update_overscroll(
+    appearances: Query<(&AppearanceProps, &Made)>,
+    mut physics: ResMut<ScrollPhysics>,
+) {
+    let last = appearances.iter().max_by_key(|(_, made)| made.0);
+    let is_off = last.is_some_and(|(props, _)| props.overscroll.as_deref() == Some("off"));
+    if physics.has_hard_ends != is_off {
+        physics.has_hard_ends = is_off;
+    }
 }
 
 /// System that ticks scroll physics each frame and dispatches synthetic
@@ -766,6 +885,14 @@ pub fn track_scroll_touch_phase(
     mut events: MessageReader<MouseWheel>,
     mut physics: ResMut<ScrollPhysics>,
 ) {
+    // winit has one phase for both, so momentum that ends looks like fingers that are gone.
+    if cfg!(target_os = "macos") {
+        events.clear();
+        for step in crate::events::gesture::take_touchpad_steps() {
+            physics.on_touchpad(step);
+        }
+        return;
+    }
     for event in events.read() {
         match event.phase {
             TouchPhase::Started => physics.on_gesture_started(),
@@ -788,6 +915,100 @@ mod tests {
         );
         assert!(physics.states.contains_key(&entity));
         assert_eq!(physics.states[&entity].phase, ScrollPhase::Active);
+    }
+
+    #[test]
+    fn hard_ends() {
+        let mut physics = ScrollPhysics {
+            has_hard_ends: true,
+            ..ScrollPhysics::default()
+        };
+        let entity = Entity::from_bits(1);
+        for i in 0..5 {
+            let t = 1.0 + i as f64 * 0.016;
+            physics.on_raw_scroll(
+                entity, 0.0, 20.0, t, 0.0, 1000.0, 0.0, 500.0, 0.0, 30.0, true, true,
+            );
+            assert_eq!(physics.overflow(entity), (0.0, 0.0));
+        }
+        assert_eq!(physics.clamped_position(entity), (0.0, 0.0));
+        // It can still go on by itself, but only up to the end.
+        for i in 0..10 {
+            let t = 1.0 + i as f64 * 0.016;
+            physics.on_raw_scroll(
+                entity, 0.0, -48.0, t, 0.0, 1000.0, 0.0, 500.0, 0.0, 0.0, true, true,
+            );
+        }
+        let mut time = 1.2;
+        for _ in 0..200 {
+            time += 0.016;
+            for event in physics.tick(time, 0.016) {
+                assert_eq!(event.overflow, (0.0, 0.0));
+                assert!(event.scroll.1 <= 500.0);
+            }
+        }
+        assert!(!physics.is_active(entity));
+    }
+
+    #[test]
+    fn phases_for_others() {
+        let mut physics = ScrollPhysics {
+            phase_reliable: false,
+            ..ScrollPhysics::default()
+        };
+        let (some, none) = ((0.0, 5.0), (0.0, 0.0));
+        physics.gesture = GesturePhase::Touching;
+        assert_eq!(physics.phase_of(some), None);
+        physics.phase_reliable = true;
+        assert_eq!(physics.phase_of(some), Some(FingerPhase::Move));
+        physics.on_touchpad(TouchpadStep::Up);
+        assert_eq!(physics.phase_of(some), Some(FingerPhase::Move));
+        assert_eq!(physics.phase_of(none), Some(FingerPhase::End));
+        physics.on_touchpad(TouchpadStep::Momentum(true));
+        assert_eq!(physics.phase_of(some), Some(FingerPhase::Momentum));
+        physics.on_touchpad(TouchpadStep::Momentum(false));
+        assert_eq!(physics.phase_of(none), Some(FingerPhase::End));
+        // Something without fingers
+        assert_eq!(physics.phase_of(some), None);
+    }
+
+    #[test]
+    fn fingers_hold_what_moves() {
+        let entity = Entity::from_bits(1);
+        let flick = |physics: &mut ScrollPhysics| {
+            physics.on_touchpad(TouchpadStep::Down);
+            for i in 0..5 {
+                let t = 1.0 + f64::from(i) * 0.016;
+                physics.on_raw_scroll(
+                    entity, 0.0, -20.0, t, 0.0, 9000.0, 0.0, 500.0, 0.0, 0.0, true, true,
+                );
+            }
+        };
+        let mut physics = ScrollPhysics {
+            phase_reliable: true,
+            ..ScrollPhysics::default()
+        };
+        flick(&mut physics);
+        physics.on_touchpad(TouchpadStep::Up);
+        physics.on_touchpad(TouchpadStep::Momentum(true));
+        physics.tick(1.13, 0.016);
+        assert!(!physics.tick(1.146, 0.016).is_empty());
+        // The end of the momentum comes after the fingers.
+        physics.on_touchpad(TouchpadStep::Down);
+        physics.on_touchpad(TouchpadStep::Momentum(false));
+        assert!(physics.tick(1.162, 0.016).is_empty());
+        physics.on_touchpad(TouchpadStep::Up);
+        for i in 0..20 {
+            assert!(physics.tick(1.3 + f64::from(i) * 0.016, 0.016).is_empty());
+        }
+
+        // Nor does it go on if they have rested before they leave.
+        flick(&mut physics);
+        physics.tick(1.3, 0.016);
+        physics.on_touchpad(TouchpadStep::Up);
+        for i in 0..20 {
+            assert!(physics.tick(1.32 + f64::from(i) * 0.016, 0.016).is_empty());
+        }
     }
 
     #[test]

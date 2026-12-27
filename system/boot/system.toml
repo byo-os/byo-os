@@ -25,7 +25,7 @@ rules = ["allow handle setting,appearance,key-bindings?*", "allow make skin,pale
 [[process]]
 name = "controls"
 command = "byo-controls"
-rules = ["allow claim alert,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator"]
+rules = ["allow claim alert,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator"]
 
 [[process]]
 name = "text"
@@ -42,7 +42,7 @@ rules = ["allow make clipboard-history"]
 [[process]]
 name = "windows"
 command = "byo-windows"
-rules = ["allow claim app-window"]
+rules = ["allow claim app-window,document-title"]
 
 # Views of folders, and dialogs for choosing files
 [[process]]

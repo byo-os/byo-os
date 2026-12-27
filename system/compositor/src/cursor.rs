@@ -17,6 +17,8 @@ use raw_window_handle::RawWindowHandle;
 
 use crate::buffer::{KnownImages, Picture};
 use crate::events::drag::Drags;
+use crate::events::engine::CaptureState;
+use crate::events::observers::pointer_id_to_i64;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::style::resolve_view_props;
@@ -178,7 +180,7 @@ type Key = (&'static str, u32, u32);
 #[derive(Default)]
 struct Shapes {
     look: Look,
-    /// winit doesn't multiply colors by alpha for X11, although that expects it.
+    /// See [`takes_multiplied`].
     is_multiplied: bool,
     made: HashMap<Key, (Handle<Image>, (u16, u16))>,
 }
@@ -194,7 +196,7 @@ impl Shapes {
             let scale = scale as f32 / 100.0;
             let picture = byo_pointers::draw(name, scale, &self.look, turn as f32 / RING)?;
             let mut pixels = picture.pixels;
-            // They get multiplied by alpha again.
+            // Others multiply them by alpha again.
             let all = pixels.as_chunks_mut::<4>().0.iter_mut();
             for pixel in all.filter(|_| !self.is_multiplied) {
                 let alpha = u32::from(pixel[3]).max(1);
@@ -226,6 +228,15 @@ impl Shapes {
         };
         Some(CursorIcon::Custom(CustomCursor::Image(image)))
     }
+}
+
+/// Whether pictures of pointers need colors that are multiplied by alpha already. X11 and AppKit
+/// expect that, and winit gives them the pixels as they are. Otherwise, edges are too bright.
+fn takes_multiplied(window: RawWindowHandle) -> bool {
+    matches!(
+        window,
+        RawWindowHandle::Xlib(_) | RawWindowHandle::Xcb(_) | RawWindowHandle::AppKit(_)
+    )
 }
 
 /// The name of one of ours for a cursor of the system
@@ -302,10 +313,7 @@ impl Pointers<'_, '_> {
             Look::colored([color.red, color.green, color.blue])
         });
         let handle = self.handles.single().map(|h| h.get_window_handle());
-        let is_multiplied = matches!(
-            handle,
-            Ok(RawWindowHandle::Xlib(_) | RawWindowHandle::Xcb(_))
-        );
+        let is_multiplied = handle.is_ok_and(takes_multiplied);
         if self.shapes.look != look || self.shapes.is_multiplied != is_multiplied {
             *self.shapes = Shapes {
                 look,
@@ -342,7 +350,9 @@ pub fn update_cursor(
     mut known: Local<KnownImages>,
     mut images: ResMut<Assets<Image>>,
     parents: Query<&ChildOf>,
-    drags: Res<Drags>,
+    (drags, captures): (Res<Drags>, Res<CaptureState>),
+    buttons: Res<ButtonInput<MouseButton>>,
+    mut pressed: Local<Option<Entity>>,
     mut pointers: Pointers,
     mut windows: Query<
         (Entity, &Window, Option<&CursorIcon>, &mut CursorOptions),
@@ -359,6 +369,15 @@ pub fn update_cursor(
     let mut entity = front.map(|(entity, _)| *entity);
     let dragged = entity.and_then(|e| drags.cursor(e));
     let mut cursor = dragged.map(|c| Cursor::Icon(c.into()));
+    // While someone holds on to something, such as the edge of a window, the pointer looks like
+    // there, wherever it is.
+    let is_held = captures.get(pointer_id_to_i64(&PointerId::Mouse)).is_some();
+    if !is_held && buttons.get_just_pressed().next().is_some() {
+        *pressed = entity;
+    }
+    if let Some(held) = pressed.filter(|e| is_held && parents.contains(*e)) {
+        entity = Some(held);
+    }
     while cursor.is_none()
         && let Some(e) = entity
     {
@@ -419,5 +438,14 @@ mod tests {
             .map(|i| s.grow(ms(10_100 + i * 16), ms(16)).0)
             .collect();
         assert!(sizes[1] > 2.0 && sizes[39] == 1.0, "{sizes:?}");
+    }
+
+    #[test]
+    fn edges_are_as_each_system_wants_them() {
+        use raw_window_handle::{AppKitWindowHandle, WaylandWindowHandle, XlibWindowHandle};
+        let some = std::ptr::NonNull::dangling();
+        assert!(takes_multiplied(AppKitWindowHandle::new(some).into()));
+        assert!(takes_multiplied(XlibWindowHandle::new(1).into()));
+        assert!(!takes_multiplied(WaylandWindowHandle::new(some).into()));
     }
 }

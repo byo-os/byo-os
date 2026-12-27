@@ -7,20 +7,23 @@ use block2::RcBlock;
 use objc2::runtime::AnyObject;
 use objc2::{class, msg_send};
 
-use super::{Feed, Step};
+use super::{Feed, Step, TOUCHPAD_STEPS};
+use crate::scroll::TouchpadStep;
 use bevy::math::Vec2;
 
 /// `NSEventType`, whose masks have the bit of that number
 const ROTATE: usize = 18;
+const SCROLL: usize = 22;
 const MAGNIFY: usize = 30;
 const SMART_MAGNIFY: usize = 32;
-const MASK: u64 = 1 << ROTATE | 1 << MAGNIFY | 1 << SMART_MAGNIFY;
+const MASK: u64 = 1 << SCROLL | 1 << ROTATE | 1 << MAGNIFY | 1 << SMART_MAGNIFY;
 
 /// `NSEventPhase`
 const BEGAN: usize = 1;
 const CHANGED: usize = 4;
 const ENDED: usize = 8;
 const CANCELLED: usize = 16;
+const MAY_BEGIN: usize = 32;
 
 /// Has to be called on the main thread, after there is an application.
 pub fn watch(feed: Feed) {
@@ -47,6 +50,23 @@ unsafe fn read(event: *mut AnyObject, feed: &Feed, under_way: &std::cell::Cell<u
     // where it is allowed.
     let (kind, phase): (usize, usize) =
         unsafe { (msg_send![event, type], msg_send![event, phase]) };
+    if kind == SCROLL {
+        // SAFETY: Events of this type have it.
+        let momentum: usize = unsafe { msg_send![event, momentumPhase] };
+        let is_down = phase & (MAY_BEGIN | BEGAN | CHANGED) != 0;
+        let is_up = phase & (ENDED | CANCELLED) != 0;
+        let has_ended = momentum & (ENDED | CANCELLED) != 0;
+        let steps = [
+            // Wheels have neither.
+            (momentum != 0).then_some(TouchpadStep::Momentum(!has_ended)),
+            is_down.then_some(TouchpadStep::Down),
+            is_up.then_some(TouchpadStep::Up),
+        ];
+        if let Ok(mut all) = TOUCHPAD_STEPS.lock() {
+            all.extend(steps.into_iter().flatten());
+        }
+        return;
+    }
     if kind == SMART_MAGNIFY {
         return feed.push(Step::DoubleTap);
     }

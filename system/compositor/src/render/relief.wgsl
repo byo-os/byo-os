@@ -168,11 +168,12 @@ fn lit(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> vec4<f32> {
     let key = normalize(KEY + lean);
     let up = vec3<f32>(0.0, 0.0, 1.0);
 
-    let face = painted(LAMP.z, shadow, body, highlight);
+    // Only the edge shows where the light leans to. The face would get brighter and darker as a whole.
+    let face = painted(dot(up, lamp), shadow, body, highlight);
     var paint = painted(dot(normal, lamp), shadow, body, highlight) + color - face;
     paint = mix(paint, line, 0.85 * smoothstep(0.62, 1.0, 1.0 - normal.z));
     let near = 1.0 + dot(at / half, NEAR) * strength;
-    var seen = max(paint, vec3<f32>(0.0)) * light_on(normal, key, near) / light_on(up, KEY, 1.0);
+    var seen = max(paint, vec3<f32>(0.0)) * light_on(normal, key, near) / light_on(up, key, 1.0);
     let glint = max(dot(normal, normalize(lamp + up)), 0.0);
     let rest = max(dot(up, normalize(LAMP + up)), 0.0);
     seen += GLINT * max(pow(glint, 60.0) - pow(rest, 60.0), 0.0) * steep;

@@ -216,6 +216,21 @@ async fn requests_wait_for_their_objects() {
     byo_assert_eq!(out, .measure 1 error=unhandled);
 }
 
+/// The compositor only knows what a control is drawn with.
+#[tokio::test]
+async fn own_controls_can_be_measured() {
+    let (mut router, mut comp, _, mut app, _) = setup().await;
+    send_byo(&mut router, pid(APP), "+button b").await;
+    send_byo(&mut router, pid(CTL), ".expand 0 { +view r }").await;
+    recv_byo_raw(&mut comp);
+    send_byo(&mut router, pid(APP), "?measure 4 b").await;
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, ?measure 0 ctl:r);
+    send_byo(&mut router, pid(COMP), ".measure 0 width=3").await;
+    let out = recv_byo_raw(&mut app);
+    byo_assert_eq!(out, .measure 4 width=3);
+}
+
 #[tokio::test]
 async fn images_are_private() {
     let (mut router, mut comp, ..) = setup().await;

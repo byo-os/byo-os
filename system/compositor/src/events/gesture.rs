@@ -28,6 +28,7 @@ use super::engine::Modifiers;
 use super::observers::Dispatcher;
 use super::seat::Seats;
 use crate::idle::Idle;
+use crate::scroll::TouchpadStep;
 
 /// How far the wheel turns, in logical pixels, until something is e times as large
 const WHEEL: f64 = 100.0;
@@ -139,6 +140,14 @@ impl Feed {
             .lock()
             .map_or_else(|_| Vec::new(), |mut i| std::mem::take(&mut *i))
     }
+}
+
+static TOUCHPAD_STEPS: Mutex<Vec<TouchpadStep>> = Mutex::new(Vec::new());
+
+/// What a touchpad did since last time, where the system tells fingers from momentum
+pub fn take_touchpad_steps() -> Vec<TouchpadStep> {
+    let steps = TOUCHPAD_STEPS.lock();
+    steps.map_or_else(|_| Vec::new(), |mut s| std::mem::take(&mut *s))
 }
 
 /// Where two fingers are

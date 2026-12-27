@@ -105,6 +105,8 @@ pub struct Effects {
     pub ripple: f32,
     /// How much of it has come out of a slot at its top, up to 1.
     pub emerge: f32,
+    /// It isn't bent on the way, and keeps its width.
+    pub emerge_flat: bool,
     /// Everything in it is cut off where its round corners are.
     pub clip_corners: bool,
     /// The shadow of what is drawn, whatever shape it has.
@@ -169,6 +171,7 @@ impl Default for Effects {
             film: 1.0,
             ripple: 0.0,
             emerge: 1.0,
+            emerge_flat: false,
             clip_corners: false,
             drop_shadow: None,
             is_matte: false,
@@ -398,6 +401,7 @@ struct GroupParams {
     is_light: f32,
     emerge: f32,
     clip_corners: f32,
+    emerge_flat: f32,
 }
 
 impl UiMaterial for GroupMaterial {
@@ -1133,6 +1137,7 @@ pub fn arrange_groups(
             is_light: f32::from(u8::from(crate::style::theme::current().is_light)),
             emerge: effects.emerge.clamp(0.0, 1.0),
             clip_corners: f32::from(u8::from(effects.clip_corners)),
+            emerge_flat: f32::from(u8::from(effects.emerge_flat)),
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);

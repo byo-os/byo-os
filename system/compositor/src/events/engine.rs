@@ -23,6 +23,7 @@ use byo::protocol::{EventKind, Prop};
 use super::config::Phase;
 use super::gesture::{self, Pinch};
 use crate::io::StdoutEmitter;
+use crate::scroll::FingerPhase;
 
 /// Timeout for waiting for an ACK before moving to the next spine node.
 const ACK_TIMEOUT: Duration = match cfg!(test) {
@@ -151,6 +152,8 @@ pub struct PointerData {
     pub scroll_overflow_x: f64,
     /// Overscroll amount Y (negative = past start, positive = past end).
     pub scroll_overflow_y: f64,
+    /// What the fingers do that scroll, if it is a touchpad that says so.
+    pub scroll_phase: Option<FingerPhase>,
     /// How far a locked pointer would have moved.
     pub movement: Option<(f64, f64)>,
 }
@@ -190,6 +193,7 @@ impl PointerData {
             scroll_y: 0.0,
             scroll_overflow_x: 0.0,
             scroll_overflow_y: 0.0,
+            scroll_phase: None,
             movement: None,
         }
     }
@@ -1260,6 +1264,7 @@ fn can_merge(old: &PointerEvent, new: &PointerEvent) -> bool {
         && old.kind == new.kind
         && old.for_capture == new.for_capture
         && old.pointer.movement.is_some() == new.pointer.movement.is_some()
+        && old.pointer.scroll_phase == new.pointer.scroll_phase
         && old.pointer.target == new.pointer.target
         && ids(old) == ids(new)
 }
@@ -1352,10 +1357,14 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
         || pointer.content_height > 0.0
         || pointer.scroll_delta_x.abs() > f64::EPSILON
         || pointer.scroll_delta_y.abs() > f64::EPSILON
+        || pointer.scroll_phase.is_some()
     {
         // Use full precision for deltas to avoid rounding small values to 0
         props.push(Prop::val("delta-x", format!("{}", pointer.scroll_delta_x)));
         props.push(Prop::val("delta-y", format!("{}", pointer.scroll_delta_y)));
+        if let Some(phase) = pointer.scroll_phase {
+            props.push(Prop::val("phase", phase.as_str()));
+        }
         props.push(Prop::val(
             "content-width",
             format!("{:.1}", pointer.content_width),

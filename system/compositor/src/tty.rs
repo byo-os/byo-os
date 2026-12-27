@@ -3,8 +3,11 @@
 //! Uses `alacritty_terminal` to process VT100/ANSI byte streams and renders
 //! the terminal grid as Bevy Text entities (one per row).
 
+use std::time::Instant;
+
 use bevy::prelude::*;
 use bevy::window::RequestRedraw;
+use bevy::winit::EventLoopProxyWrapper;
 
 use alacritty_terminal::Term;
 use alacritty_terminal::grid::Dimensions;
@@ -139,6 +142,8 @@ pub struct TtyState {
     /// What shows where the caret is, if it isn't a block
     caret_entity: Option<Entity>,
     processor: alacritty_terminal::vte::ansi::Processor,
+    /// When someone looks whether an update is complete, if a program has only begun one
+    looks_at: Option<Instant>,
     cols: usize,
     rows: usize,
     dirty: bool,
@@ -190,6 +195,7 @@ impl TtyState {
             caret: Caret::None,
             caret_entity: None,
             processor: alacritty_terminal::vte::ansi::Processor::new(),
+            looks_at: None,
             cols,
             rows,
             dirty: true, // render on first frame
@@ -227,6 +233,18 @@ impl TtyState {
                 self.processor.advance(&mut self.term, &data[start..]);
             }
         }
+        self.dirty = true;
+    }
+
+    /// Until when what a program writes is held back, as it has said with `ESC [ ? 2026 h` that it
+    /// isn't done.
+    fn held_until(&self) -> Option<Instant> {
+        self.processor.sync_timeout().sync_timeout()
+    }
+
+    /// Show what is held back, even if the program never says that it is done.
+    fn release(&mut self) {
+        self.processor.stop_sync(&mut self.term);
         self.dirty = true;
     }
 
@@ -418,10 +436,22 @@ pub fn reconcile_tty(
     mut text_colors: Query<&mut TextColor, Without<ByoTty>>,
     mut cells: Query<(&mut Node, &mut BackgroundColor), Without<ByoTty>>,
     mut redraw: MessageWriter<RequestRedraw>,
+    proxy: Option<Res<EventLoopProxyWrapper>>,
 ) {
+    let now = Instant::now();
     let default_bg = AnsiColor::Named(alacritty_terminal::vte::ansi::NamedColor::Background);
 
     for (entity, mut state) in &mut ttys {
+        if let Some(until) = state.held_until() {
+            if until <= now {
+                state.release();
+            } else if state.looks_at != Some(until) {
+                state.looks_at = Some(until);
+                if let Some(proxy) = &proxy {
+                    crate::render::skip::wake_after(proxy, until - now);
+                }
+            }
+        }
         if !state.dirty {
             continue;
         }
@@ -520,14 +550,10 @@ pub fn reconcile_tty(
 
         // Update/reuse existing rows.
         for (i, new_runs) in new_rows.iter().enumerate().take(old_count.min(new_count)) {
-            let looks = |r: &CachedRun| r.looks;
-            if state.rendered[i].runs.len() == new_runs.len()
-                && state.rendered[i]
-                    .runs
-                    .iter()
-                    .map(looks)
-                    .eq(new_runs.iter().map(|r| r.looks))
-            {
+            // What isn't ASCII has another font.
+            let old = state.rendered[i].runs.iter();
+            let old = old.map(|r| (r.looks, r.text.is_ascii()));
+            if old.eq(new_runs.iter().map(|r| (r.looks, r.text.is_ascii()))) {
                 // Same run structure — update components in place.
                 for (j, new_r) in new_runs.iter().enumerate() {
                     let text_entity = state.rendered[i].runs[j].text_entity;

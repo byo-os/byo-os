@@ -234,6 +234,24 @@ fn measure_answers_with_the_layout_of_this_frame() {
     );
     assert!(out.contains(".measure 1 error="), "{out}");
     assert!(out.contains(".measure 2 width=640.0 height=480.0"), "{out}");
+
+    // What was scrolled away, or is cut off, can't be seen.
+    queue(
+        &mut app,
+        "+view a:p class=\"relative overflow-clip\" width=100 height=50 {
+            +view a:in class=\"absolute left-0 top-0\" width=10 height=10
+            +view a:out class=\"absolute left-0 top-[80px]\" width=10 height=10
+         }",
+    );
+    app.update();
+    queue(&mut app, "?measure 3 a:in ?measure 4 a:out");
+    app.update();
+    let out = output.take();
+    let is_hidden = |start: &str| {
+        let mut answers = out.split(".measure ");
+        answers.any(|a| a.starts_with(start) && a.contains(" hidden"))
+    };
+    assert!(!is_hidden("3 ") && is_hidden("4 "), "{out}");
 }
 
 /// Move the mouse, and press or release a button, as the window would report it.
@@ -431,6 +449,12 @@ fn views_scroll_even_if_nobody_is_told() {
            +view list width=100 height=100 class=\"overflow-y-scroll\" {
              +view short width=50 height=50 flex-shrink=0 class=\"overflow-y-scroll\"
              +view long width=50 height=300 flex-shrink=0
+             +view fits events=\"scroll forward(all)\" flex-shrink=0 {
+               +view all width=50 height=50 class=\"overflow-y-scroll\"
+             }
+           }
+           +view alone events=\"scroll forward(only)\" {
+             +view only width=50 height=50 class=\"overflow-y-scroll\"
            }
            +view control events=\"scroll forward(inner)\" {
              +view inner width=100 height=100 class=\"overflow-y-scroll\" {
@@ -468,6 +492,9 @@ fn views_scroll_even_if_nobody_is_told() {
     let down = (0.0, -10.0);
     assert_eq!(scrolls("long", down), (None, "list".to_owned()));
     assert_eq!(scrolls("short", down), (None, "list".to_owned()));
+    // Those that show all that is in them are only for when there is nothing else.
+    assert_eq!(scrolls("all", down), (None, "list".to_owned()));
+    assert_eq!(scrolls("only", down), (some("alone"), "only".to_owned()));
     let right = scrolls("long", (-10.0, 0.0));
     assert_eq!(right, (some("page"), "page".to_owned()));
     let inner = scrolls("content", down);
@@ -1811,6 +1838,15 @@ fn pressing_a_control_does_not_give_it_the_focus() {
     // Nothing that it is in can have it.
     assert!(press(&mut app, "b:tool").is_empty());
     assert_eq!(press(&mut app, "a:save"), ["blur a:name", "focus a:root"]);
+
+    // What asks for it itself keeps it from what it is in, too, but Tab goes there.
+    send(
+        &mut app,
+        "@view a:name focusable=tab +key-bindings s:keys .focus a:root",
+    );
+    deliver(&mut app, &output, unhandled);
+    assert!(press(&mut app, "a:name").is_empty());
+    assert_eq!(focus_after(&mut app, &output, "Tab", ""), ["a:name"]);
 }
 
 #[test]
@@ -2347,6 +2383,41 @@ fn cursors_are_those_of_what_the_pointer_is_over() {
     send(&mut app, "+appearance look pointer-theme=system");
     let (system, _) = cursor_over(&mut app, "b");
     assert_eq!(system, SystemCursorIcon::Text.into());
+}
+
+#[test]
+fn cursors_stay_while_something_is_held() {
+    use bevy::window::SystemCursorIcon as Icon;
+    let left = MouseButton::Left;
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+appearance look pointer-theme=system
+         +view a:both class=flex {
+           +view a:edge width=100 height=100 cursor=ew-resize events=pointerdown
+           +view a:text width=100 height=100 cursor=text
+         }",
+    );
+    mouse(&mut app, 50.0, 50.0, None);
+    app.world_mut()
+        .resource_mut::<ButtonInput<MouseButton>>()
+        .press(left);
+    assert_eq!(cursor_over(&mut app, "a:edge").0, Icon::EwResize.into());
+    // Nobody holds on to it yet.
+    assert_eq!(cursor_over(&mut app, "a:text").0, Icon::Text.into());
+    cursor_over(&mut app, "a:edge");
+    mouse(&mut app, 50.0, 50.0, Some((left, ButtonState::Pressed)));
+    answer(&mut app, &output, "handled=true capture=true");
+    let captures = |app: &App| {
+        let state = app.world().resource::<events::engine::CaptureState>();
+        state.snapshot().len()
+    };
+    assert_eq!(captures(&app), 1);
+    assert_eq!(cursor_over(&mut app, "a:text").0, Icon::EwResize.into());
+    mouse(&mut app, 50.0, 50.0, Some((left, ButtonState::Released)));
+    answer(&mut app, &output, "handled=true");
+    assert_eq!(captures(&app), 0);
+    assert_eq!(cursor_over(&mut app, "a:text").0, Icon::Text.into());
 }
 
 #[test]
@@ -2923,6 +2994,29 @@ fn interactive_ttys() {
         &mut app,
         "?write 1 y data=\"%\" ?write 2 p data=\"\" ?write 3 none",
     );
+}
+
+/// What a program begins to draw is seen once it is done, or if it takes too long.
+#[test]
+fn updates_of_terminals() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view p width=500 height=300 { +tty y interactive }",
+    );
+    let mut feed = |text: &str, wait: u64| {
+        let tty = find(&app, "y").unwrap();
+        let mut state = app.world_mut().get_mut::<tty::TtyState>(tty).unwrap();
+        state.feed(text.as_bytes());
+        app.update();
+        std::thread::sleep(std::time::Duration::from_millis(wait));
+        app.update();
+        get::<tty::TtyState>(&app, "y").cursor_point().0
+    };
+    assert_eq!(feed("ab", 0), 2);
+    assert_eq!(feed("\x1b[?2026h\rcde", 0), 2);
+    assert_eq!(feed("f\x1b[?2026l", 0), 4);
+    assert_eq!(feed("\x1b[?2026h\rx", 160), 1);
 }
 
 /// Classes for how much space there is

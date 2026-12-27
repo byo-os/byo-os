@@ -13,6 +13,7 @@ use std::io::{self, IsTerminal, Read, Write};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
+use crate::clipboard::{Feed, Outside};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
 use crate::events::seat;
 use crate::id_map::IdMap;
@@ -247,6 +248,8 @@ struct StdinHandler {
     event_loop_proxy: EventLoopProxy<WinitUserEvent>,
     pings: Pings,
     overtaking: Overtaking,
+    /// Who wants to know about clipboards, if there is a system around us that has one.
+    clipboards: Option<Feed>,
     /// Current passthrough target. `"/"` = root tty, empty = discard.
     pipe_target: String,
 }
@@ -260,6 +263,9 @@ impl Handler for StdinHandler {
                 trace!("parsed {} commands", commands.len());
                 self.pings.take(&mut commands);
                 self.overtaking.take(&mut commands);
+                if let Some(clipboards) = &self.clipboards {
+                    clipboards.tell(&commands);
+                }
                 if commands.is_empty() {
                     return;
                 }
@@ -327,7 +333,9 @@ pub fn setup_io(
     event_loop_proxy: Res<EventLoopProxyWrapper>,
     engine: Res<EngineHandle>,
     emitter: Res<StdoutEmitter>,
+    outside: Option<Res<Outside>>,
 ) {
+    let clipboards = outside.map(|outside| outside.feed.clone());
     let (tx, rx) = tracked_channel::<StdinEvent>("stdin", 1024, 512);
 
     // Clone the inner winit EventLoopProxy for the stdin thread
@@ -347,6 +355,7 @@ pub fn setup_io(
             event_loop_proxy: proxy,
             pings,
             overtaking,
+            clipboards,
             pipe_target: "/".to_string(),
         };
         let stdin = io::stdin();

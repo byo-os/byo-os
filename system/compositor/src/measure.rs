@@ -5,13 +5,14 @@
 
 use bevy::prelude::*;
 use bevy::text::ComputedTextBlock;
-use bevy::ui::{UiGlobalTransform, UiSystems};
+use bevy::ui::{CalculatedClip, UiGlobalTransform, UiSystems};
 use bevy::window::PrimaryWindow;
 
 use crate::components::ByoWindow;
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
 use crate::props::text::TextProps;
+use crate::render::group::{aabb, clipped};
 use crate::render::layer::LayerRender;
 use crate::resize::compute_dimensions;
 use crate::text::caret_in_window;
@@ -41,7 +42,11 @@ fn respond_to_measures(
     mut requests: MessageReader<MeasureRequest>,
     id_map: Res<IdMap>,
     computed_nodes: Query<&ComputedNode>,
-    transforms: Query<&UiGlobalTransform>,
+    transforms: Query<(
+        &UiGlobalTransform,
+        Option<&CalculatedClip>,
+        Option<&InheritedVisibility>,
+    )>,
     layers: Query<&LayerRender>,
     windows: Query<&Window, With<PrimaryWindow>>,
     parts: Query<&ByoWindow>,
@@ -99,16 +104,25 @@ fn respond_to_measures(
         let [w, h, cw, ch] = [w, h, cw, ch].map(|v| format!("{v:.1}"));
         // Where it is in the window, if it is part of the layout there.
         let entity = id_map.get_entity(&req.target);
-        let origin = entity.and_then(|e| {
+        let place = entity.and_then(|e| {
             let node = computed_nodes.get(e).ok()?;
-            let corner = transforms.get(e).ok()?.transform_point2(node.size() / -2.0);
-            Some((corner * node.inverse_scale_factor).to_array())
+            Some((node, transforms.get(e).ok()?))
+        });
+        let origin = place.map(|(node, (transform, ..))| {
+            let corner = transform.transform_point2(node.size() / -2.0);
+            (corner * node.inverse_scale_factor).to_array()
+        });
+        // Nothing of it can be seen, such as if it was scrolled away.
+        let is_hidden = place.is_some_and(|(node, (transform, clip, visibility))| {
+            clipped(aabb(transform, node.size() / 2.0), clip).is_empty()
+                || visibility.is_some_and(|v| !v.get())
         });
         let origin = origin.map(|p| p.map(|v| format!("{v:.1}")));
         emitter.frame(|em| {
             byo::byo_write!(em,
                 .measure {seq} width={w} height={h} content-width={cw} content-height={ch}
                     if let Some([x, y]) = &origin { x={x.as_str()} y={y.as_str()} }
+                    if is_hidden { hidden }
             )
         });
     }

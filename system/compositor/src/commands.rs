@@ -631,7 +631,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
         "keyboard" | "pointer" | "ime" => {
             world.entity_mut(entity).insert(SeatMember::default());
         }
-        "seat" => {}
+        "seat" | "clipboard" => {}
         "appearance" | "skin" | "palette" | "shortcut" | "key-bindings" => {
             let mut all = world.query::<&Made>();
             let last = all.iter(world).map(|m| m.0).max().unwrap_or(0);
