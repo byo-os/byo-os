@@ -288,6 +288,7 @@ pub fn add_pointer_events(app: &mut App) {
         );
     observers::register_observers(app);
     events::gesture::build(app);
+    events::touch::build(app);
     app.add_systems(PostUpdate, crate::cursor::update_cursor);
 }
 

@@ -1886,6 +1886,38 @@ fn input_methods_are_clients_like_others() {
     assert!(!sent.contains(&"keydown i:m x".into()), "{sent:?}");
 }
 
+#[test]
+fn keyboards_on_the_screen_know_about_all_fields() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "+ime i:m +ime k:screen on-screen @view a:two input-purpose=password .focus a:two",
+    );
+    // Others aren't told about passwords.
+    let expected = ["focus a:two", "focus k:screen"];
+    assert_eq!(deliver(&mut app, &output, unhandled), expected);
+    // It doesn't get what someone types there, either.
+    press(&mut app, "compositor:keyboard", "x", "x");
+    assert_eq!(deliver(&mut app, &output, unhandled), ["textinput a:two x"]);
+    // A finger on a field that has the focus already means that a keyboard should be there.
+    let entity = find(&app, "a:two").unwrap();
+    let mut touch = |input| {
+        app.world_mut().write_message(input);
+        let mut sent = String::new();
+        for _ in 0..5 {
+            app.update();
+            sent += &output.take_now();
+        }
+        sent
+    };
+    let sent = touch(events::seat::SeatInput::Touch(entity));
+    assert!(sent.contains("k:screen target=a:two"), "{sent}");
+    assert!(sent.contains(" touch"), "{sent}");
+    let sent = touch(events::seat::SeatInput::Press(entity));
+    assert!(!sent.contains("!focus"), "{sent}");
+}
+
 /// An emoji picker has a search field, but the emoji go to the app's.
 const CONTROLS: &str = "
     +seat compositor:seat +keyboard compositor:keyboard seat=seat
@@ -3813,6 +3845,138 @@ fn fingers_pinch() {
 }
 
 /// Turn the wheel, as the window would report it.
+const FINGER_KINDS: &str =
+    "pointerdown, pointermove, pointerup, pointercancel, pointerleave, click, auxclick";
+
+/// A list of 300 px in 100, with one row that hears of everything
+fn list_for_fingers() -> (App, Output) {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        &format!(
+            "+view list width=200 height=100 class=\"overflow-y-scroll\" {{
+               +view row width=200 height=300 flex-shrink=0 events=\"{FINGER_KINDS}\"
+             }}"
+        ),
+    );
+    output.take_now();
+    (app, output)
+}
+
+/// Move a finger, and return which events there were.
+fn touch(
+    app: &mut App,
+    output: &Output,
+    phase: bevy::input::touch::TouchPhase,
+    (x, y): (f32, f32),
+) -> Vec<String> {
+    finger(app, 1, phase, x, y);
+    app.update();
+    let sent = answer(app, output, "handled=true");
+    let kind = |event: String| event.split(' ').next().unwrap_or_default().to_owned();
+    sent.into_iter().map(kind).collect()
+}
+
+fn scrolled(app: &App, id: &str) -> f32 {
+    let view = find(app, id).unwrap();
+    app.world().get::<ScrollPosition>(view).unwrap().y
+}
+
+#[test]
+fn a_finger_scrolls_and_flicks() {
+    use bevy::input::touch::TouchPhase::{Ended, Moved, Started};
+    let (mut app, output) = list_for_fingers();
+    let mut sent = touch(&mut app, &output, Started, (100.0, 90.0));
+    for y in [80.0, 70.0, 60.0] {
+        sent.extend(touch(&mut app, &output, Moved, (101.0, y)));
+    }
+    // The first step only says what it is for.
+    let moved = scrolled(&app, "list");
+    assert!((15.0..25.0).contains(&moved), "{moved}");
+    sent.extend(touch(&mut app, &output, Ended, (101.0, 50.0)));
+    // It goes on by itself.
+    for _ in 0..10 {
+        app.update();
+    }
+    assert!(scrolled(&app, "list") > moved + 5.0);
+    // Nobody thinks that the row was pressed.
+    assert!(
+        !sent.iter().any(|e| e == "pointerup" || e == "click"),
+        "{sent:?}"
+    );
+}
+
+#[test]
+fn a_finger_presses_what_scrolls() {
+    use bevy::input::touch::TouchPhase::{Ended, Moved, Started};
+    let (mut app, output) = list_for_fingers();
+    // Nobody knows yet.
+    finger(&mut app, 1, Started, 100.0, 50.0);
+    app.update();
+    assert!(!output.take_now().contains("pointerdown"));
+    let sent = touch(&mut app, &output, Ended, (100.0, 52.0));
+    assert_eq!(sent, ["pointerdown", "pointerup", "click", "pointerleave"]);
+
+    // It can't be scrolled to the side.
+    finger(&mut app, 1, Started, 100.0, 50.0);
+    app.update();
+    let sent = touch(&mut app, &output, Moved, (60.0, 52.0));
+    assert_eq!(sent, ["pointerdown", "pointermove"]);
+    let sent = touch(&mut app, &output, Ended, (60.0, 90.0));
+    assert!(sent.contains(&"pointerup".to_owned()), "{sent:?}");
+    assert_eq!(scrolled(&app, "list"), 0.0);
+}
+
+#[test]
+fn a_finger_that_is_held_is_the_right_button() {
+    use bevy::input::touch::TouchPhase::{Ended, Started};
+    let (mut app, output) = list_for_fingers();
+    finger(&mut app, 1, Started, 100.0, 50.0);
+    // More than half a second
+    for _ in 0..20 {
+        app.update();
+    }
+    let kinds = |sent: Vec<String>| -> Vec<String> {
+        let kind = |event: &String| event.split(' ').next().unwrap_or_default().to_owned();
+        sent.iter().map(kind).collect()
+    };
+    let sent = kinds(answer(&mut app, &output, "handled=true"));
+    assert_eq!(
+        sent,
+        ["pointerdown", "pointerdown", "pointerup", "auxclick"]
+    );
+    let sent = touch(&mut app, &output, Ended, (100.0, 50.0));
+    assert_eq!(sent[0], "pointerup");
+}
+
+#[test]
+fn views_say_what_fingers_do() {
+    use bevy::input::touch::TouchPhase::{Moved, Started};
+    let (mut app, output) = list_for_fingers();
+    send(&mut app, "@view row touch-action=none");
+    let sent = touch(&mut app, &output, Started, (100.0, 90.0));
+    assert_eq!(sent, ["pointerdown"]);
+    let sent = touch(&mut app, &output, Moved, (100.0, 40.0));
+    assert_eq!(sent, ["pointermove"]);
+    assert_eq!(scrolled(&app, "list"), 0.0);
+}
+
+#[test]
+fn the_mouse_is_a_finger_on_a_phone() {
+    use ButtonState::{Pressed, Released};
+    let (mut app, output) = list_for_fingers();
+    mouse(&mut app, 100.0, 90.0, Some((MouseButton::Left, Pressed)));
+    mouse(&mut app, 100.0, 50.0, None);
+    mouse(&mut app, 100.0, 20.0, Some((MouseButton::Left, Released)));
+    assert_eq!(scrolled(&app, "list"), 0.0);
+    answer(&mut app, &output, "handled=true");
+    send(&mut app, "+appearance a device=phone");
+    mouse(&mut app, 100.0, 90.0, Some((MouseButton::Left, Pressed)));
+    mouse(&mut app, 100.0, 50.0, None);
+    mouse(&mut app, 100.0, 20.0, None);
+    assert_eq!(scrolled(&app, "list"), 30.0);
+}
+
 fn wheel(app: &mut App, lines: f32) {
     let world = app.world_mut();
     let window = world

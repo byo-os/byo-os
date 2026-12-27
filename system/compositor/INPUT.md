@@ -176,7 +176,26 @@ the front with a click, so that one can drag something from a window to one that
 
 ## Fingers and pens
 
-Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`.
+Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`. On a [phone](../../services/PHONES.md), the mouse
+does what a finger does, so that one can try things out on a computer.
+
+- **Scrolling**: a finger moves what is in views with `overflow-y-scroll` or `overflow-x-scroll`, and they go on when it is
+  lifted. While it isn't clear whether it presses something or scrolls, which is at most 120 ms, nobody hears of it. If it scrolls
+  after a `pointerdown`, there is a `pointercancel`. A pointer that someone has captured never scrolls.
+- **Holding** something for half a second is what the right button is with a mouse: `pointerdown` and `pointerup` with `button=2`,
+  and an `auxclick`. So a menu that opens with the right button opens this way, too. The finger is still pressed after that, and can be
+  moved to an item of the menu, or drag something.
+- A finger that is lifted isn't over anything, so there is a `pointerleave`.
+- What only moves to the side, in something that scrolls up and down, is for the app.
+
+A view says with `touch-action` that it wants something else, for itself and all that is in it:
+
+| `touch-action` | |
+|---|---|
+| `none` | It gets everything that fingers do right away. They don't scroll, and holding them is nothing special. For a grip that something is moved with, or a game |
+| `scroll` | They scroll, though the compositor doesn't know how far, as the app does that itself. It gets `!scroll` with `phase=move` and `phase=end`, as from a touchpad. For a website or a terminal |
+
+How it is found out is in [`touch.rs`](src/events/touch.rs).
 
 ## Buttons
 
@@ -234,7 +253,8 @@ A `textinput` can replace text, too: `delete-before` and `delete-after` are how 
 characters around the caret to delete first. That is how holding `e` turns it into `é`.
 
 The `input-purpose` prop of the object tells input methods what it is for, e.g. `email`
-or `number`. With `password`, they don't get to see any of it.
+or `number`. With `password`, they don't get to see any of it. Only a [keyboard on the screen](../../services/keyboard/KEYBOARD.md), which
+is an `ime` with the flag `on-screen`, is told that such a field has the focus, but not what is typed there.
 
 ## Input methods
 
@@ -250,6 +270,8 @@ the apps. It makes an `ime`, and gets the events for it:
 ```
 
 - `focus` and `blur` tell it which objects it serves. Only those that take text count.
+- `focus` has the flag `touch` if someone has used a finger last, not a mouse or the keyboard of the window. An `ime` that is
+  `on-screen` gets it again if a finger touches what has the focus already.
 - It gets keys before the app does. `handled=true` keeps them from it, along with
   their releases.
 - `.compose` and `.text` become the events above. They go to the object that they name:
@@ -269,6 +291,9 @@ the apps. It makes an `ime`, and gets the events for it:
   ?text-context 0 notes:field seat=compositor:seat
   .text-context 0 before="I like " selected="" after="" caret=text:t0 caret-index=7
   ```
+
+  With `around=200`, `before` and `after` have at most so many characters, as a text can be long. The flag `multiline` says that there can be
+  several lines, and `enter` and `capitals` are those of the field.
 
 - It draws its own candidates. `?measure` of the caret says where, with `index` if there is a
   `caret-index` in the answer: `x` and `y` are in the
@@ -306,6 +331,8 @@ history in it.
 | `read-only`     | One can only select and copy what is in it                                          |
 | `submit`        | With several lines, Enter is for the app, and Shift and Enter breaks the line       |
 | `tabs`          | With several lines, Tab is text, and doesn't go to the next field                   |
+| `enter`         | What Enter does, for the key of a keyboard on the screen: `return`, `search`, `go`, `send`, `next` or `done` |
+| `capitals`      | With `none`, a keyboard on the screen doesn't begin sentences with a capital letter |
 | `spelling`      | With `off`, words that are wrong aren't underlined, such as for names. Passwords and those with another `purpose` never are |
 | `menu`          | With `none`, the app shows a menu for the right button itself                       |
 | `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor. `bubble` is for toolbars, next to buttons that are bubbles. One can drag the window there until it has the focus, which it gets with a click |

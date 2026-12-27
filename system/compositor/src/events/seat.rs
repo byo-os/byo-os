@@ -50,6 +50,9 @@ pub struct SeatMember {
     /// all.
     pub seat: Option<String>,
     pub disabled: bool,
+    /// For an `ime`: it is a keyboard on the screen, which has to know about fields for passwords, too, but gets no
+    /// keys for them.
+    pub on_screen: bool,
 }
 
 /// What the compositor has to know of the `key-bindings` object.
@@ -70,6 +73,8 @@ pub enum SeatInput {
     },
     /// The compositor's pointer pressed an object.
     Press(Entity),
+    /// The same with a finger.
+    Touch(Entity),
     /// There is a new object with the `autofocus` prop.
     Autofocus {
         id: String,
@@ -141,6 +146,8 @@ struct Seat {
     last_tap: Option<(String, Instant)>,
     /// Shortcuts that want to know when their modifiers are released.
     held: Vec<Entity>,
+    /// The last thing that someone did here was with a finger, not with a mouse or the keyboard of the window.
+    is_touched: bool,
 }
 
 #[derive(Resource)]
@@ -404,6 +411,10 @@ impl Run<'_> {
         if kind == EventKind::Focus && level.is_some_and(|l| l > 0) {
             props.push(Prop::flag("over"));
         }
+        let is_touched = self.seats.seats.get(seat).is_some_and(|s| s.is_touched);
+        if kind == EventKind::Focus && is_touched {
+            props.push(Prop::flag("touch"));
+        }
         self.send_to_engine(EngineInput::Key(KeyEvent {
             kind,
             seat: seat.to_owned(),
@@ -469,6 +480,12 @@ impl Run<'_> {
         let stack = &self.state(seat).focus;
         if stack.get(level).is_some_and(|f| f.target == target) {
             self.unfocus(seat, level + 1);
+            // Someone touches the field once more, as they want a keyboard back that they have hidden.
+            if self.state(seat).is_touched {
+                let mut imes = self.state(seat).focus[level].imes.clone();
+                imes.retain(|i| self.is_on_screen(i));
+                self.notify(seat, EventKind::Focus, target, &imes);
+            }
             return;
         }
         self.unfocus(seat, level);
@@ -702,6 +719,20 @@ impl Run<'_> {
         }
     }
 
+    /// Whether an input method is a keyboard on the screen
+    fn is_on_screen(&self, ime: &str) -> bool {
+        let member = self
+            .entity(ime)
+            .and_then(|e| self.world.get::<SeatMember>(e));
+        member.is_some_and(|m| m.on_screen)
+    }
+
+    /// Whether nobody may see what is typed there
+    fn is_secret(&self, target: &str) -> bool {
+        let view = self.entity(target).and_then(|e| self.view(e));
+        view.and_then(|v| v.input_purpose.as_deref()) == Some("password")
+    }
+
     /// Input methods that serve what an object of a seat takes.
     fn imes_for(&self, seat: &str, target: &str) -> Vec<String> {
         let Some(entity) = self.entity(target) else {
@@ -711,8 +742,8 @@ impl Run<'_> {
             .world
             .get::<EventSubscriptions>(entity)
             .is_some_and(|s| s.get(&EventKind::TextInput).is_some());
-        let purpose = self.view(entity).and_then(|v| v.input_purpose.as_deref());
-        if !takes_text || purpose == Some("password") || self.world.contains_resource::<Locked>() {
+        let is_secret = self.is_secret(target);
+        if !takes_text || self.world.contains_resource::<Locked>() {
             return Vec::new();
         }
         // This is so in each update, so it must not look at everything that there is.
@@ -725,7 +756,8 @@ impl Run<'_> {
             .filter_map(|(node, member)| {
                 let id = node.id.as_deref()?;
                 let own = member.seat.as_deref().map(|s| relative_to(id, s));
-                let serves = !member.disabled && own.is_none_or(|s| s == seat);
+                let may_know = !is_secret || member.on_screen;
+                let serves = may_know && !member.disabled && own.is_none_or(|s| s == seat);
                 serves.then(|| id.to_owned())
             })
             .collect();
@@ -767,8 +799,9 @@ impl Run<'_> {
     // -- input ---------------------------------------------------------------
 
     fn input(&mut self, input: SeatInput) {
+        let is_touch = matches!(input, SeatInput::Touch(_));
         let (kind, target, props) = match input {
-            SeatInput::Press(entity) => {
+            SeatInput::Press(entity) | SeatInput::Touch(entity) => {
                 // What has `Tab` asks for the focus itself, so nothing around it gets it, either.
                 let focusable = self
                     .path(entity)
@@ -778,6 +811,7 @@ impl Run<'_> {
                 let seat = self.seat_of_device(&self.seats.own(POINTER));
                 if let Some(seat) = &seat {
                     let state = self.state(seat);
+                    state.is_touched = is_touch;
                     state.tapped = None;
                     (state.alone, state.last_tap) = (None, None);
                 }
@@ -923,7 +957,10 @@ impl Run<'_> {
             return;
         };
         self.used.push(seat.clone());
-        let queue = &mut self.state(&seat).queue;
+        let is_real = key.down && key.keyboard == self.seats.own(KEYBOARD);
+        let state = self.state(&seat);
+        state.is_touched &= !is_real;
+        let queue = &mut state.queue;
         // Don't go on repeating after the key is up, just because an app is slow.
         let is_behind = queue
             .iter()
@@ -1123,7 +1160,10 @@ impl Run<'_> {
             true => EventKind::KeyDown,
             false => EventKind::KeyUp,
         };
-        let imes = self.imes_for(seat, &target);
+        let imes = match self.is_secret(&target) {
+            true => Vec::new(),
+            false => self.imes_for(seat, &target),
+        };
         let mut spine: Vec<SpineNode> = imes
             .iter()
             .map(|id| SpineNode {

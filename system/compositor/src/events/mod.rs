@@ -8,3 +8,4 @@ pub mod lock;
 pub mod observers;
 pub mod seat;
 pub mod shortcut;
+pub mod touch;

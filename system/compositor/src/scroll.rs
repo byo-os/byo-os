@@ -47,6 +47,8 @@ struct EntityScrollState {
     /// When false, deltas and velocities on that axis are zeroed out.
     scroll_x_enabled: bool,
     scroll_y_enabled: bool,
+    /// A finger on the screen has done it, so it goes on for longer.
+    is_flicked: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -75,6 +77,7 @@ impl Default for EntityScrollState {
             scroll_y: 0.0,
             scroll_x_enabled: true,
             scroll_y_enabled: true,
+            is_flicked: false,
         }
     }
 }
@@ -166,6 +169,8 @@ pub struct ScrollPhysics {
     phase_reliable: bool,
     /// Nothing goes further than its ends, and springs back.
     has_hard_ends: bool,
+    /// What a finger on the screen does while it scrolls, which isn't a touchpad
+    finger: Option<FingerPhase>,
 }
 
 impl Default for ScrollPhysics {
@@ -175,23 +180,54 @@ impl Default for ScrollPhysics {
             gesture: GesturePhase::Idle,
             phase_reliable: cfg!(target_os = "macos"),
             has_hard_ends: false,
+            finger: None,
         }
     }
 }
 
 impl ScrollPhysics {
-    /// Whether the user's finger is currently on the trackpad.
+    /// Whether the user's finger is currently on the trackpad, or on the screen.
     fn touch_held(&self) -> bool {
-        self.phase_reliable && self.gesture == GesturePhase::Touching
+        self.finger == Some(FingerPhase::Move)
+            || self.phase_reliable && self.gesture == GesturePhase::Touching
     }
 
     /// Whether native OS momentum is active and should be filtered out.
     pub fn is_native_momentum(&self) -> bool {
-        self.phase_reliable && self.gesture == GesturePhase::NativeMomentum
+        self.finger.is_none() && self.phase_reliable && self.gesture == GesturePhase::NativeMomentum
+    }
+
+    /// A finger on the screen scrolls something, or is just being lifted.
+    pub fn put_finger(&mut self, phase: FingerPhase) {
+        self.finger = Some(phase);
+    }
+
+    /// No finger is on the screen any more. What it has moved goes on right away.
+    pub fn lift_finger(&mut self) {
+        self.finger = None;
+        for state in self.states.values_mut() {
+            if state.is_flicked && state.phase == ScrollPhase::Active {
+                let is_fast = state.velocity_x.hypot(state.velocity_y) > VELOCITY_THRESHOLD;
+                state.momentum_active = is_fast;
+                state.phase = match is_fast {
+                    true => ScrollPhase::Momentum,
+                    false => ScrollPhase::Idle,
+                };
+            }
+        }
+    }
+
+    /// Whether it still scrolls by itself
+    pub fn is_moving(&self, entity: Entity) -> bool {
+        let state = self.states.get(&entity);
+        state.is_some_and(|s| s.phase == ScrollPhase::Momentum)
     }
 
     /// What an event of a touchpad is. Nobody knows if the platform doesn't say when fingers are gone.
     pub fn phase_of(&self, delta: (f64, f64)) -> Option<FingerPhase> {
+        if self.finger.is_some() {
+            return self.finger;
+        }
         if !self.phase_reliable {
             return None;
         }
@@ -280,6 +316,9 @@ const VELOCITY_THRESHOLD: f64 = 10.0;
 /// Per-frame velocity decay exponent (applied as `velocity *= DECAY^(dt*60)`).
 /// 0.92 at 60fps means ~8% decay per frame — snappier stop than 0.95.
 const MOMENTUM_DECAY: f64 = 0.92;
+
+/// The same after a finger on the screen, which one expects to push things further than two on a touchpad
+const FLICK_DECAY: f64 = 0.967;
 
 /// Velocity smoothing factor for incoming events (exponential moving average).
 /// Lower = smoother velocity estimates, higher = more responsive.
@@ -428,6 +467,11 @@ impl ScrollPhysics {
         scroll_x_enabled: bool,
         scroll_y_enabled: bool,
     ) {
+        // That would only make it look slower.
+        if self.finger == Some(FingerPhase::End) {
+            return;
+        }
+
         // Zero out deltas on disabled axes
         let delta_x = if scroll_x_enabled { delta_x } else { 0.0 };
         let delta_y = if scroll_y_enabled { delta_y } else { 0.0 };
@@ -463,7 +507,13 @@ impl ScrollPhysics {
         // Cancel any active momentum — user re-engaged
         if state.phase == ScrollPhase::Momentum {
             state.momentum_active = false;
+            // A finger holds it.
+            if self.finger.is_some() {
+                state.velocity_x = 0.0;
+                state.velocity_y = 0.0;
+            }
         }
+        state.is_flicked = self.finger.is_some();
 
         let dt = time - state.last_event_time;
         let is_stale = dt > STALE_EVENT_THRESHOLD;
@@ -554,7 +604,11 @@ impl ScrollPhysics {
                     }
                 }
                 ScrollPhase::Momentum => {
-                    let decay = MOMENTUM_DECAY.powf(dt * 60.0);
+                    let decay = match state.is_flicked {
+                        true => FLICK_DECAY,
+                        false => MOMENTUM_DECAY,
+                    };
+                    let decay = decay.powf(dt * 60.0);
                     state.velocity_x *= decay;
                     state.velocity_y *= decay;
 

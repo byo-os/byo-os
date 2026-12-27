@@ -95,6 +95,7 @@ fn reveal(
     id_map: Res<IdMap>,
     nodes: Query<(&ComputedNode, &UiGlobalTransform)>,
     scrollable: Query<(&Node, &ScrollPosition)>,
+    views: Query<&ViewProps>,
     parents: Query<&ChildOf>,
     texts: Query<(
         &TextProps,
@@ -134,9 +135,11 @@ fn reveal(
             continue;
         };
         // In a window that has just been made, nothing has a size yet.
-        let views = parents.iter_ancestors(entity);
-        let mut views = views.filter(|a| scrollable.contains(*a)).filter_map(bounds);
-        if rect.is_empty() || views.any(|(view, _)| view.is_empty()) {
+        let around = parents.iter_ancestors(entity);
+        let mut around = around
+            .filter(|a| scrollable.contains(*a))
+            .filter_map(bounds);
+        if rect.is_empty() || around.any(|(view, _)| view.is_empty()) {
             waiting.push(this);
             continue;
         }
@@ -160,9 +163,12 @@ fn reveal(
             let Ok((node, position)) = scrollable.get(ancestor) else {
                 continue;
             };
-            let Some((view, scale)) = bounds(ancestor) else {
+            let Some((mut view, scale)) = bounds(ancestor) else {
                 continue;
             };
+            // What is below a keyboard on the screen can't be seen.
+            let covered = views.get(ancestor).map_or(0.0, |v| v.safe.bottom());
+            view.max.y = (view.max.y - covered / scale).max(view.min.y);
             let along = |axis, start: f32, end: f32, view_start: f32, view_end: f32| match axis {
                 OverflowAxis::Scroll if start < view_start => start - view_start,
                 OverflowAxis::Scroll if end > view_end => (end - view_end).min(start - view_start),

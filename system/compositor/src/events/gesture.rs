@@ -303,14 +303,14 @@ pub(super) fn front(hover: &HoverMap, pointer: &PointerId) -> Option<Entity> {
 }
 
 #[derive(SystemParam)]
-struct Wishes<'w, 's> {
+pub(super) struct Wishes<'w, 's> {
     parents: Query<'w, 's, &'static ChildOf>,
     subscriptions: Query<'w, 's, &'static EventSubscriptions>,
 }
 
 /// See whether two fingers on the screen are on something that can be pinched. This is before
 /// they become events, so that whoever gets a pinch doesn't think that something is dragged.
-fn track_fingers(
+pub(super) fn track_fingers(
     touches: Res<Touches>,
     hover: Res<HoverMap>,
     wishes: Wishes,

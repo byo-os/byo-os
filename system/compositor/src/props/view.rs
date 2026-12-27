@@ -134,6 +134,8 @@ pub struct ViewProps {
     pub pointer_lock: bool,
     // Someone who presses it may be about to drag it (see INPUT.md)
     pub draggable: bool,
+    // What fingers do on it: `none` if it handles all of that, `scroll` if it scrolls by itself
+    pub touch_action: Option<String>,
     // Whoever watches it isn't idle
     pub keep_awake: bool,
     pub autofocus: Option<String>,

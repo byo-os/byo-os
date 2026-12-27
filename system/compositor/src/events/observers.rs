@@ -30,6 +30,7 @@ type ByoEntityFilter = Or<(
 use super::gesture::{self, Fingers, Gestures, Pinch};
 use super::lock::PointerLock;
 use super::seat::SeatInput;
+use super::touch::HeldBack;
 
 use super::engine::{
     Button, CaptureState, ClickSpines, DragOver, EngineHandle, EngineInput, Modifiers, PointerData,
@@ -474,6 +475,7 @@ pub struct Dispatcher<'w, 's> {
     lock: Res<'w, PointerLock>,
     touches: Res<'w, Touches>,
     fingers: Res<'w, Fingers>,
+    held_back: Res<'w, HeldBack>,
     parent_query: Query<'w, 's, &'static ChildOf>,
     subs_query: Query<'w, 's, &'static EventSubscriptions>,
     byo_entities: Query<'w, 's, (), ByoEntityFilter>,
@@ -621,7 +623,13 @@ impl Dispatcher<'_, '_> {
         button: Option<Button>,
         only_if_captured: bool,
     ) {
-        if self.fingers.has(pointer_id) {
+        let is_quiet = match kind {
+            EventKind::PointerDown => {
+                button == Some(Button::Primary) && self.held_back.has_press(pointer_id)
+            }
+            _ => self.held_back.has(pointer_id),
+        };
+        if is_quiet || self.fingers.has(pointer_id) {
             return;
         }
         let locked = self.lock.of(pointer_id);
@@ -639,6 +647,87 @@ impl Dispatcher<'_, '_> {
             only_if_captured,
             None,
         );
+    }
+
+    /// Say what a finger does, also to those that haven't heard of it before.
+    pub fn tell(
+        &self,
+        entity: Entity,
+        kind: EventKind,
+        pointer: &PointerId,
+        at: Vec2,
+        button: Option<Button>,
+    ) {
+        self.send_event(entity, kind, pointer, at, button, false, None);
+    }
+
+    /// Say what a pointer is over from now on, and what it isn't over any more.
+    pub fn go_to(
+        &self,
+        state: &mut PointerEnterState,
+        entity: Option<Entity>,
+        pointer_id: &PointerId,
+        at: Vec2,
+    ) {
+        let (target, size, chain) = match entity {
+            Some(entity) => (
+                resolve_target_id(entity, &self.id_map, &self.parent_query),
+                compute_element_size(entity, &self.node_query),
+                build_ancestor_chain(entity, &self.id_map, &self.parent_query, &self.byo_entities),
+            ),
+            None => Default::default(),
+        };
+        let modifiers = read_modifiers(&self.keys);
+        let pointer = make_pointer_data(
+            pointer_id, at, -1, 0, 0.0, modifiers, target, size.0, size.1,
+        );
+        let last = state.chains.entry(pointer.pointer_id).or_default();
+        let left = last.iter().rev().filter(|e| !chain.contains(e)).copied();
+        let entered = chain.iter().filter(|e| !last.contains(e)).copied();
+        // As in browsers: leave → over → enter. None but `pointerover` bubbles.
+        let spines = [
+            self.each(left, &EventKind::PointerLeave, &pointer),
+            entity.map_or_else(Vec::new, |e| {
+                self.spine(e, &EventKind::PointerOver, &pointer)
+            }),
+            self.each(entered, &EventKind::PointerEnter, &pointer),
+        ];
+        let kinds = [
+            EventKind::PointerLeave,
+            EventKind::PointerOver,
+            EventKind::PointerEnter,
+        ];
+        for (kind, spine) in kinds.into_iter().zip(spines) {
+            if !spine.is_empty() {
+                let event = PointerEvent::new(kind, pointer.clone(), spine);
+                self.engine.send(EngineInput::Pointer(event));
+            }
+        }
+        match chain.is_empty() {
+            true => drop(state.chains.remove(&pointer.pointer_id)),
+            false => *last = chain,
+        }
+    }
+
+    /// Those that want to know about something that doesn't bubble
+    fn each(
+        &self,
+        entities: impl Iterator<Item = Entity>,
+        kind: &EventKind,
+        pointer: &PointerData,
+    ) -> Vec<SpineNode> {
+        let node = |entity| {
+            build_spine_node(
+                entity,
+                kind,
+                pointer,
+                &self.id_map,
+                &self.subs_query,
+                &self.node_query,
+                &self.ui_transforms,
+            )
+        };
+        entities.filter_map(node).collect()
     }
 
     /// The mouse has moved while `entity` has locked it.
@@ -669,7 +758,10 @@ impl Dispatcher<'_, '_> {
     ) {
         let mut buttons = self.buttons(pointer_id);
         let bit = button.map_or(0, |b| b.bitmask());
+        let is_other = button.is_some_and(|b| b != Button::Primary);
         match (&kind, pointer_id) {
+            // It is held, and still on the screen.
+            (_, PointerId::Touch(_)) if is_other => buttons = 1,
             (EventKind::PointerDown, _) => buttons |= bit,
             (EventKind::PointerUp, _) => buttons &= !bit,
             (_, PointerId::Touch(_)) => buttons = 1,
@@ -750,6 +842,13 @@ impl Dispatcher<'_, '_> {
 #[derive(Resource, Default)]
 pub struct FrameCaptures(Vec<(i64, String)>);
 
+impl FrameCaptures {
+    pub fn has(&self, pointer: &PointerId) -> bool {
+        let id = pointer_id_to_i64(pointer);
+        self.0.iter().any(|(captured, _)| *captured == id)
+    }
+}
+
 pub fn update_frame_captures(state: Res<CaptureState>, mut captures: ResMut<FrameCaptures>) {
     captures.0 = state.snapshot();
 }
@@ -764,7 +863,14 @@ fn on_pointer_down(
     mut seats: MessageWriter<SeatInput>,
 ) {
     event.propagate(false);
-    seats.write(SeatInput::Press(event.entity));
+    let is_primary = event.button == PointerButton::Primary;
+    if is_primary && dispatcher.held_back.has_press(&event.pointer.id) {
+        return;
+    }
+    seats.write(match event.pointer.id {
+        PointerId::Touch(_) => SeatInput::Touch(event.entity),
+        _ => SeatInput::Press(event.entity),
+    });
     dispatcher.send(
         event.entity,
         EventKind::PointerDown,
@@ -824,132 +930,22 @@ fn on_pointer_move(mut event: On<PointerMove>, dispatcher: Dispatcher) {
     );
 }
 
-#[allow(clippy::too_many_arguments)]
 fn on_pointer_over(
     mut event: On<PointerOver>,
-    engine: Res<EngineHandle>,
-    id_map: Res<IdMap>,
-    keys: Res<ButtonInput<KeyCode>>,
+    dispatcher: Dispatcher,
     mut enter_state: ResMut<PointerEnterState>,
-    parent_query: Query<&ChildOf>,
-    subs_query: Query<&EventSubscriptions>,
-    byo_entities: Query<(), ByoEntityFilter>,
-    node_query: Query<&ComputedNode>,
-    ui_transforms: Query<&UiGlobalTransform>,
 ) {
     // Stop Bevy's built-in bubbling — we handle propagation ourselves via the
     // engine's spine-based dispatch. Without this, the observer fires once per
     // ancestor in the hierarchy, each time with a shorter chain, undoing the
     // enter state set by the previous invocation.
     event.propagate(false);
-
-    let (tw, th) = compute_element_size(event.entity, &node_query);
-    let pointer = make_pointer_data(
-        &event.pointer.id,
-        event.pointer.position,
-        -1,
-        0,
-        0.0,
-        read_modifiers(&keys),
-        resolve_target_id(event.entity, &id_map, &parent_query),
-        tw,
-        th,
-    );
-
-    // --- Subtree-aware enter/leave tracking ---
-    // Build the full BYO ancestor chain for the new hover target.
-    let ancestor_chain = build_ancestor_chain(event.entity, &id_map, &parent_query, &byo_entities);
-
-    let pointer_id = pointer_id_to_i64(&event.pointer.id);
-    let prev_chain = enter_state.chains.entry(pointer_id).or_default();
-
-    // Entities that left: in previous chain but not in new (leaf→root for pointerleave).
-    // Linear scan is faster than HashSet for typical UI depths (5-15 elements).
-    let mut newly_left: Vec<Entity> = prev_chain
-        .iter()
-        .filter(|e| !ancestor_chain.contains(e))
-        .copied()
-        .collect();
-    newly_left.reverse(); // root→leaf collected, reverse to leaf→root
-
-    // Entities that entered: in new chain but not in previous (root→leaf for pointerenter)
-    let newly_entered: Vec<Entity> = ancestor_chain
-        .iter()
-        .filter(|e| !prev_chain.contains(e))
-        .copied()
-        .collect();
-
-    // Update state
-    *prev_chain = ancestor_chain;
-
-    // W3C event order: pointerout(old) → pointerleave(old) → pointerover(new) → pointerenter(new)
-    // pointerout is handled by on_pointer_out, so here we fire: leave → over → enter
-
-    // 1. pointerleave for entities that left the subtree (leaf→root, non-bubbling)
-    let leave_spine: Vec<SpineNode> = newly_left
-        .iter()
-        .filter_map(|&e| {
-            build_spine_node(
-                e,
-                &EventKind::PointerLeave,
-                &pointer,
-                &id_map,
-                &subs_query,
-                &node_query,
-                &ui_transforms,
-            )
-        })
-        .collect();
-    if !leave_spine.is_empty() {
-        engine.send(EngineInput::Pointer(PointerEvent::new(
-            EventKind::PointerLeave,
-            pointer.clone(),
-            leave_spine,
-        )));
+    // It is over what it presses. Objects hear of that when they hear of the press.
+    if dispatcher.held_back.has_press(&event.pointer.id) {
+        return;
     }
-
-    // 2. pointerover (bubbles through the spine)
-    let over_spine = build_spine(
-        event.entity,
-        &EventKind::PointerOver,
-        &pointer,
-        &id_map,
-        &parent_query,
-        &subs_query,
-        &byo_entities,
-        &node_query,
-        &ui_transforms,
-    );
-    if !over_spine.is_empty() {
-        engine.send(EngineInput::Pointer(PointerEvent::new(
-            EventKind::PointerOver,
-            pointer.clone(),
-            over_spine,
-        )));
-    }
-
-    // 3. pointerenter for entities newly entered (root→leaf, non-bubbling)
-    let enter_spine: Vec<SpineNode> = newly_entered
-        .iter()
-        .filter_map(|&e| {
-            build_spine_node(
-                e,
-                &EventKind::PointerEnter,
-                &pointer,
-                &id_map,
-                &subs_query,
-                &node_query,
-                &ui_transforms,
-            )
-        })
-        .collect();
-    if !enter_spine.is_empty() {
-        engine.send(EngineInput::Pointer(PointerEvent::new(
-            EventKind::PointerEnter,
-            pointer,
-            enter_spine,
-        )));
-    }
+    let at = event.pointer.position;
+    dispatcher.go_to(&mut enter_state, Some(event.entity), &event.pointer.id, at);
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1185,7 +1181,7 @@ pub struct Scrolling<'w, 's> {
 
 impl Scrolling<'_, '_> {
     /// What scrolls if this gets the events for it, such as one in it with `forward()`
-    fn view_of(&self, entity: Entity) -> Option<Entity> {
+    pub fn view_of(&self, entity: Entity) -> Option<Entity> {
         let subscriptions = self.subscriptions.get(entity).ok()?;
         let subscription = subscriptions.get(&EventKind::Scroll)?;
         let forward = subscription.forward_target.as_ref().and_then(|target| {
@@ -1196,7 +1192,7 @@ impl Scrolling<'_, '_> {
     }
 
     /// Whether there is more to see in it in this direction
-    fn has_more(&self, entity: Entity, delta: (f64, f64)) -> bool {
+    pub fn has_more(&self, entity: Entity, delta: (f64, f64)) -> bool {
         self.nodes.get(entity).is_ok_and(|(node, computed)| {
             let more = computed.content_size() - computed.size();
             match delta.0.abs() > delta.1.abs() {

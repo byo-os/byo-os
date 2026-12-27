@@ -29,6 +29,11 @@ impl SafeArea {
     pub fn top(&self) -> f32 {
         self.edges[TOP]
     }
+
+    /// How much is covered at the bottom, such as by a keyboard on the screen
+    pub fn bottom(&self) -> f32 {
+        self.edges[BOTTOM]
+    }
 }
 
 const TOP: usize = 0;

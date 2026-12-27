@@ -1,0 +1,476 @@
+//! What a finger on the screen is for: pressing something, scrolling, or holding it, which is what the
+//! right button is with a mouse. See “Fingers and pens” in `INPUT.md`.
+//!
+//! An app doesn't hear of a finger on something that scrolls before it is clear that it doesn't do that. The
+//! first system finds that out, before the pointers become events, and the second one tells the objects.
+//! On a phone, the mouse is a finger, too, so that one can try things out on a computer.
+
+use bevy::ecs::system::SystemParam;
+use bevy::input::mouse::MouseScrollUnit;
+use bevy::input::touch::TouchPhase;
+use bevy::picking::backend::HitData;
+use bevy::picking::events::{Pointer, PointerScroll, pointer_events};
+use bevy::picking::hover::HoverMap;
+use bevy::picking::pointer::{Location, PointerAction, PointerButton, PointerId, PointerInput};
+use bevy::prelude::*;
+use bevy::ui::ScrollPosition;
+use bevy::window::RequestRedraw;
+use byo::protocol::EventKind;
+
+use super::engine::Button;
+use super::gesture::{self, Fingers};
+use super::observers::{self, Dispatcher, FrameCaptures, PointerEnterState, Scrolling};
+use super::seat::SeatInput;
+use crate::props::view::ViewProps;
+use crate::screens::Screens;
+use crate::scroll::{FingerPhase, ScrollPhysics};
+use crate::style::theme;
+
+/// How far a finger moves by accident, in logical pixels
+const STILL: f32 = 8.0;
+
+/// How long nobody hears of a finger on something that can be scrolled, unless it is lifted before, in
+/// seconds
+const UNSURE: f64 = 0.12;
+
+/// How long a finger is held until that is like the right button, in seconds
+const HELD: f64 = 0.5;
+
+/// On a phone, a finger that comes from the left edge goes back, instead of scrolling.
+const EDGE: f32 = 24.0;
+
+/// What a view with `touch-action` does with fingers
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Wish {
+    /// All by itself
+    None,
+    /// It scrolls, though we don't know how far it can.
+    Scroll,
+}
+
+/// What a finger is for, as far as one knows
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Use {
+    /// Nobody has heard of it yet.
+    Unsure,
+    /// Something is pressed with it.
+    Press,
+    /// This is scrolled.
+    Scroll(Entity),
+    /// It was lifted in this frame after it has scrolled.
+    Done,
+}
+
+struct Stroke {
+    pointer: PointerId,
+    /// What it was put on
+    entity: Entity,
+    start: Location,
+    at: Location,
+    since: f64,
+    used: Use,
+    /// It could still become something else. Not once it has moved, or was held.
+    is_open: bool,
+    /// What is scrolled if it goes to the side, or up and down
+    scrolls: [Option<Entity>; 2],
+    wish: Option<Wish>,
+    /// How far it has scrolled in this frame
+    moved: Vec2,
+}
+
+/// What objects have to be told
+enum Tell {
+    Down(Stroked),
+    Cancel(Stroked),
+    /// As if the right button was pressed
+    Hold(Stroked),
+    Leave(Stroked),
+    Scroll(Entity, PointerId, Location, Vec2),
+    Lift(Entity, PointerId, Location),
+}
+
+/// A pointer on something
+struct Stroked {
+    entity: Entity,
+    pointer: PointerId,
+    at: Vec2,
+}
+
+#[derive(Resource, Default)]
+pub struct Strokes {
+    all: Vec<Stroke>,
+    tell: Vec<Tell>,
+    /// Fingers that were lifted, which aren't over anything any more
+    gone: Vec<Stroked>,
+}
+
+/// Pointers that nobody hears of in this frame
+#[derive(Resource, Default)]
+pub struct HeldBack {
+    /// All that they do
+    pointers: Vec<PointerId>,
+    /// Only that they were pressed, as we say that
+    presses: Vec<PointerId>,
+}
+
+impl HeldBack {
+    pub fn has(&self, pointer: &PointerId) -> bool {
+        self.pointers.contains(pointer)
+    }
+
+    pub fn has_press(&self, pointer: &PointerId) -> bool {
+        self.has(pointer) || self.presses.contains(pointer)
+    }
+}
+
+pub fn build(app: &mut App) {
+    app.init_resource::<Strokes>()
+        .init_resource::<HeldBack>()
+        .add_systems(
+            PreUpdate,
+            (follow_fingers, tell_objects)
+                .chain()
+                .after(observers::apply_pointer_captures)
+                .after(gesture::track_fingers)
+                .before(pointer_events),
+        );
+}
+
+/// What there is to scroll
+#[derive(SystemParam)]
+struct Surroundings<'w, 's> {
+    scrolling: Scrolling<'w, 's>,
+    parents: Query<'w, 's, &'static ChildOf>,
+    views: Query<'w, 's, &'static ViewProps>,
+    positions: Query<'w, 's, (&'static ScrollPosition, &'static ComputedNode)>,
+}
+
+impl Surroundings<'_, '_> {
+    fn wish(&self, entity: Entity) -> Option<Wish> {
+        let mut around = std::iter::once(entity).chain(self.parents.iter_ancestors(entity));
+        around.find_map(|e| match self.views.get(e).ok()?.touch_action.as_deref()? {
+            "none" => Some(Wish::None),
+            "scroll" => Some(Wish::Scroll),
+            _ => None,
+        })
+    }
+
+    /// What gets the events if `entity` is scrolled to the side, or up and down
+    fn scrolled(&self, entity: Entity, is_sideways: bool, wish: Option<Wish>) -> Option<Entity> {
+        let direction = if is_sideways { (1.0, 0.0) } else { (0.0, 1.0) };
+        let (listener, view) = self.scrolling.find(entity, direction, &self.parents)?;
+        let can = wish == Some(Wish::Scroll) || self.scrolling.has_more(view, direction);
+        can.then(|| listener.unwrap_or(view))
+    }
+
+    /// Whether there is something to see if a finger moves to the left or right. Up and down, one can also
+    /// pull at an end.
+    fn has_more_at(&self, entity: Entity, moved: f32) -> bool {
+        let view = self.scrolling.view_of(entity).unwrap_or(entity);
+        self.positions.get(view).is_ok_and(|(position, node)| {
+            let most = (node.content_size().x - node.size().x) * node.inverse_scale_factor;
+            match moved > 0.0 {
+                true => position.x > 0.5,
+                false => position.x < most - 0.5,
+            }
+        })
+    }
+}
+
+impl Stroke {
+    fn on(&self, at: Vec2) -> Stroked {
+        Stroked {
+            entity: self.entity,
+            pointer: self.pointer,
+            at,
+        }
+    }
+
+    /// What is scrolled if it has moved so far
+    fn scrolled_by(&self, moved: Vec2, around: &Surroundings, is_phone: bool) -> Option<Entity> {
+        let is_sideways = moved.x.abs() > moved.y.abs();
+        let [sideways, along] = self.scrolls;
+        if self.wish == Some(Wish::Scroll) {
+            return along.or(sideways);
+        }
+        if !is_sideways {
+            return along;
+        }
+        let goes_back = is_phone && moved.x > 0.0 && self.start.position.x < EDGE;
+        sideways.filter(|view| !goes_back && around.has_more_at(*view, moved.x))
+    }
+
+    /// Without what it is locked to, something would move a bit to the side, too.
+    fn along(&self, view: Entity, moved: Vec2) -> Vec2 {
+        match self.scrolls {
+            _ if self.wish == Some(Wish::Scroll) => moved,
+            [Some(both), Some(other)] if both == other => moved,
+            [Some(sideways), _] if sideways == view => Vec2::new(moved.x, 0.0),
+            _ => Vec2::new(0.0, moved.y),
+        }
+    }
+}
+
+/// Find out what each finger is for.
+#[allow(clippy::too_many_arguments)]
+fn follow_fingers(
+    mut inputs: MessageReader<PointerInput>,
+    mut strokes: ResMut<Strokes>,
+    mut held_back: ResMut<HeldBack>,
+    hover: Res<HoverMap>,
+    fingers: Res<Fingers>,
+    captures: Res<FrameCaptures>,
+    physics: Res<ScrollPhysics>,
+    around: Surroundings,
+    time: Res<Time>,
+    mut redraw: MessageWriter<RequestRedraw>,
+) {
+    let strokes = &mut *strokes;
+    let now = time.elapsed_secs_f64();
+    held_back.presses.clear();
+    let gone = strokes.gone.drain(..).map(Tell::Leave);
+    strokes.tell.extend(gone);
+    strokes.all.retain(|s| s.used != Use::Done);
+    let mut is_phone = None;
+    let mut on_phone = || *is_phone.get_or_insert_with(|| theme::current().is_phone);
+    for input in inputs.read() {
+        let pointer = input.pointer_id;
+        let is_finger = matches!(pointer, PointerId::Touch(_));
+        let position = strokes.all.iter().position(|s| s.pointer == pointer);
+        match input.action {
+            PointerAction::Press(PointerButton::Primary) => {
+                if !(is_finger || on_phone()) || fingers.has(&pointer) || captures.has(&pointer) {
+                    continue;
+                }
+                let Some(entity) = gesture::front(&hover, &pointer) else {
+                    continue;
+                };
+                strokes.all.retain(|s| s.pointer != pointer);
+                held_back.presses.push(pointer);
+                let wish = around.wish(entity);
+                let scrolls = match wish {
+                    Some(Wish::None) => [None; 2],
+                    _ => {
+                        [true, false].map(|is_sideways| around.scrolled(entity, is_sideways, wish))
+                    }
+                };
+                // Something that still moves is only held, not pressed.
+                let moving = scrolls.into_iter().flatten().find(|view| {
+                    physics.is_moving(around.scrolling.view_of(*view).unwrap_or(*view))
+                });
+                let mut stroke = Stroke {
+                    pointer,
+                    entity,
+                    start: input.location.clone(),
+                    at: input.location.clone(),
+                    since: now,
+                    used: Use::Unsure,
+                    is_open: wish != Some(Wish::None),
+                    scrolls,
+                    wish,
+                    moved: Vec2::ZERO,
+                };
+                if let Some(view) = moving {
+                    stroke.used = Use::Scroll(view);
+                    let still = Tell::Scroll(view, pointer, stroke.at.clone(), Vec2::ZERO);
+                    strokes.tell.push(still);
+                } else if scrolls == [None; 2] {
+                    stroke.used = Use::Press;
+                    let start = stroke.on(stroke.start.position);
+                    strokes.tell.push(Tell::Down(start));
+                }
+                strokes.all.push(stroke);
+            }
+            PointerAction::Move { .. } => {
+                let Some(index) = position else {
+                    continue;
+                };
+                let stroke = &mut strokes.all[index];
+                let last = std::mem::replace(&mut stroke.at, input.location.clone());
+                if let Use::Scroll(_) = stroke.used {
+                    stroke.moved += stroke.at.position - last.position;
+                    continue;
+                }
+                let moved = stroke.at.position - stroke.start.position;
+                if !stroke.is_open || moved.length() <= STILL {
+                    continue;
+                }
+                stroke.is_open = false;
+                let is_free = !captures.has(&pointer) && !fingers.has(&pointer);
+                let scrolled = stroke.scrolled_by(moved, &around, on_phone());
+                if let Some(view) = scrolled.filter(|_| is_free) {
+                    if stroke.used == Use::Press {
+                        strokes
+                            .tell
+                            .push(Tell::Cancel(stroke.on(stroke.at.position)));
+                    }
+                    strokes
+                        .tell
+                        .push(Tell::Leave(stroke.on(stroke.at.position)));
+                    stroke.used = Use::Scroll(view);
+                } else if stroke.used == Use::Unsure {
+                    stroke.used = Use::Press;
+                    strokes
+                        .tell
+                        .push(Tell::Down(stroke.on(stroke.start.position)));
+                }
+            }
+            PointerAction::Release(PointerButton::Primary) | PointerAction::Cancel => {
+                let Some(index) = position else {
+                    continue;
+                };
+                let stroke = &mut strokes.all[index];
+                let is_lost = matches!(input.action, PointerAction::Cancel);
+                if is_finger {
+                    strokes.gone.push(stroke.on(stroke.at.position));
+                }
+                match stroke.used {
+                    Use::Scroll(view) => {
+                        let moved = std::mem::take(&mut stroke.moved);
+                        let (at, by) = (stroke.at.clone(), stroke.along(view, moved));
+                        if by != Vec2::ZERO {
+                            strokes
+                                .tell
+                                .push(Tell::Scroll(view, pointer, at.clone(), by));
+                        }
+                        stroke.used = Use::Done;
+                        let is_last =
+                            !(strokes.all.iter()).any(|s| matches!(s.used, Use::Scroll(_)));
+                        if is_last {
+                            strokes.tell.push(Tell::Lift(view, pointer, at));
+                        }
+                        continue;
+                    }
+                    Use::Unsure if !is_lost => strokes
+                        .tell
+                        .push(Tell::Down(stroke.on(stroke.start.position))),
+                    Use::Press if is_lost => strokes
+                        .tell
+                        .push(Tell::Cancel(stroke.on(stroke.at.position))),
+                    _ => {}
+                }
+                strokes.all.remove(index);
+            }
+            _ => {}
+        }
+    }
+
+    let mut others = Vec::new();
+    for stroke in &mut strokes.all {
+        // Two fingers on something that can be pinched aren't pointers any more.
+        if fingers.has(&stroke.pointer) && !matches!(stroke.used, Use::Scroll(_)) {
+            stroke.used = Use::Done;
+            continue;
+        }
+        let length = now - stroke.since;
+        if let Use::Scroll(view) = stroke.used {
+            let moved = std::mem::take(&mut stroke.moved);
+            let by = stroke.along(view, moved);
+            if by != Vec2::ZERO {
+                let at = stroke.at.clone();
+                others.push(Tell::Scroll(view, stroke.pointer, at, by));
+            }
+            continue;
+        }
+        if stroke.used == Use::Unsure && length >= UNSURE {
+            stroke.used = Use::Press;
+            others.push(Tell::Down(stroke.on(stroke.start.position)));
+        }
+        if stroke.is_open && length >= HELD {
+            stroke.is_open = false;
+            others.push(Tell::Hold(stroke.on(stroke.at.position)));
+        }
+        if stroke.is_open {
+            redraw.write(RequestRedraw);
+        }
+    }
+    strokes.tell.extend(others);
+    if !strokes.gone.is_empty() {
+        redraw.write(RequestRedraw);
+    }
+    held_back.pointers.clear();
+    let quiet = strokes.all.iter().filter(|s| s.used != Use::Press);
+    held_back.pointers.extend(quiet.map(|s| s.pointer));
+}
+
+/// Tell the objects what we have found out.
+fn tell_objects(
+    mut commands: Commands,
+    mut strokes: ResMut<Strokes>,
+    mut enter_state: ResMut<PointerEnterState>,
+    dispatcher: Dispatcher,
+    mut seats: MessageWriter<SeatInput>,
+    screens: Res<Screens>,
+) {
+    if strokes.tell.is_empty() {
+        return;
+    }
+    for tell in std::mem::take(&mut strokes.tell) {
+        match tell {
+            Tell::Down(Stroked {
+                entity,
+                pointer,
+                at,
+            }) => {
+                dispatcher.go_to(&mut enter_state, Some(entity), &pointer, at);
+                seats.write(SeatInput::Touch(entity));
+                let button = Some(Button::Primary);
+                dispatcher.tell(entity, EventKind::PointerDown, &pointer, at, button);
+            }
+            Tell::Cancel(on) => dispatcher.cancel(on.entity, &on.pointer, on.at),
+            Tell::Hold(Stroked {
+                entity,
+                pointer,
+                at,
+            }) => {
+                for kind in [EventKind::PointerDown, EventKind::PointerUp] {
+                    dispatcher.tell(entity, kind, &pointer, at, Some(Button::Secondary));
+                }
+            }
+            Tell::Leave(on) => dispatcher.go_to(&mut enter_state, None, &on.pointer, on.at),
+            Tell::Scroll(view, pointer, at, by) => {
+                let by = by * screens.scale_at(at.position);
+                scroll(&mut commands, FingerPhase::Move, view, pointer, at, by);
+            }
+            Tell::Lift(view, pointer, at) => {
+                scroll(
+                    &mut commands,
+                    FingerPhase::End,
+                    view,
+                    pointer,
+                    at,
+                    Vec2::ZERO,
+                );
+                commands.queue(|world: &mut World| {
+                    world.resource_mut::<ScrollPhysics>().lift_finger();
+                });
+            }
+        }
+    }
+}
+
+/// The same as if a touchpad was used there
+fn scroll(
+    commands: &mut Commands,
+    phase: FingerPhase,
+    entity: Entity,
+    pointer: PointerId,
+    at: Location,
+    by: Vec2,
+) {
+    commands.queue(move |world: &mut World| {
+        world.resource_mut::<ScrollPhysics>().put_finger(phase);
+        // It may be gone since then.
+        if world.get_entity(entity).is_ok() {
+            world.trigger(PointerScroll {
+                entity,
+                pointer: Pointer::new(pointer, at),
+                unit: MouseScrollUnit::Pixel,
+                x: by.x,
+                y: by.y,
+                hit: HitData::new(Entity::PLACEHOLDER, 0.0, None, None),
+                phase: TouchPhase::Moved,
+            });
+        }
+    });
+}
