@@ -65,7 +65,8 @@ A sidebar with few entries is better at the bottom of a phone, where the thumb i
 | `auto` | `tabs` if all entries fit, else `pages` |
 
 It only counts on phones. The app gets the same `!select` as from the list. People can choose in Settings > Apps for all apps, which is `navigation-tabs` in the
-domain `sidebars`. That counts more than what the app says, and can also have `<app>=tabs` or `pages` for single ones.
+domain `sidebars`. That counts more than what the app says, and can also have `<app>=tabs` or `pages` for single ones. It also works with
+`panes`. With `toolbar=<id>`, the title and the button to go back are in that toolbar.
 
 ## Sheets
 
@@ -74,7 +75,7 @@ what is behind it gets smaller and darker.
 
 One can drag it down to close it: by the bar at its top, by whatever does nothing else with a drag, or by a list in it that is at its top. That is the same `!close` as from
 Cancel. If the app doesn't close it, it springs back. An app that knows that it can't be closed now, as something would be lost, says `closable=false`; then it
-only gives way a bit. A `modal` alert with buttons can't be dragged away.
+only gives way a bit. Pulling an `alert` down is its Cancel button. One with several buttons but no Cancel can't be dragged away.
 
 With `detents="medium large"`, it opens at half the height, and can be dragged to the full one.
 

@@ -386,7 +386,7 @@ const CONTROL_TEXT: f32 = 14.0;
 const PHONE_TEXT: f32 = 16.0;
 
 /// How large other things are at least on a phone, so that fingers can press them
-const PHONE: [(&str, f32); 14] = [
+const PHONE: [(&str, f32); 17] = [
     ("control-size", 34.0),
     ("control-sm-size", 28.0),
     ("control-lg-size", 40.0),
@@ -401,6 +401,9 @@ const PHONE: [(&str, f32); 14] = [
     ("document-tab-size", 34.0),
     ("control-padding", 14.0),
     ("item-padding", 12.0),
+    ("sidebar-padding", 12.0),
+    ("list-padding", 12.0),
+    ("side-item-padding", 12.0),
 ];
 
 impl Theme {

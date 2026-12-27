@@ -572,7 +572,7 @@ asked for the width of the screen. All windows with a `parent` are one, also Set
 another window. All other windows are pages of their own. What is behind a sheet gets smaller and darker, unless the sheet is small and nothing waits for it.
 
 One closes a sheet by pulling it down: by its grip, by whatever in it doesn't handle `!pointerdown`, or by a list that is at its top, as the `!scroll` that is left bubbles up. That is `!close`, which the app takes like
-Cancel. If the window is still there after 700 ms, it comes back. `closable=false` and `modal` questions only give way.
+Cancel. If the window is still there after 700 ms, it comes back. `closable=false` only gives way.
 
 **The bar at the bottom** is in front of everything, also of the keyboard (`order` 896000), but for menus:
 

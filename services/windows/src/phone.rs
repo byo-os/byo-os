@@ -196,7 +196,7 @@ impl Window {
 
     /// Whether someone can close it without pressing something in it
     pub fn can_be_left(&self) -> bool {
-        self.is_closable && !(self.modal && self.is_question())
+        self.is_closable
     }
 
     fn place_on_phone(&self, on: &OnPhone, kind: Kind, space: &Space) -> Place {

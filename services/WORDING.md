@@ -33,6 +33,7 @@ what one can see anyway.
   a mere confirmation, and not for opening a window: “Show Info”. Also for something that is going on: “Connecting…”.
 - Quotes are “ ”, apostrophes ’ in what people read. A name of a file or item is in quotes in a sentence.
 - Numbers as digits, with the right plural: “1 item”, “2 items”. A space before units: “12 MB”; none before %. “Wi-Fi”, “Bluetooth”, “email”.
+- Don't write “click” or “tap”: “choose”, “select” and “press” are right with a mouse and with a finger.
 - No colon after labels. No “e.g.”, “etc.” or slashes for “or”.
 
 ## Messages
@@ -56,7 +57,7 @@ isn't obvious, and whether it can be undone.
 
 **Permissions**: “Allow “Maps” to use your location?”, with what it is used for if known. Buttons: “Don't Allow”, “Allow Once”, “Allow”.
 
-**Empty places**: what is missing, and how to add it, if that isn't obvious: “No Notes” / “Click New Note to create one.” Searches: “No results for “abc””.
+**Empty places**: what is missing, and how to add it, if that isn't obvious: “No Notes” / “Create a note to see it here.” Searches: “No results for “abc””.
 
 **Consent to go online** says which data goes to whom: “To search for places, your search text is sent to OpenStreetMap (nominatim.openstreetmap.org).”
 Shorten these, but keep every fact: who, what, when.

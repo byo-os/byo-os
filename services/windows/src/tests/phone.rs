@@ -202,11 +202,11 @@ fn sheets_are_pulled_down() {
     t.open("b", &format!("{props} closable=false"));
     let out = drag(&mut t, "app_-b-content", root, (100, 500), (100, 800));
     has_no(&out, "!close");
-    // Neither can a question.
+    // Such as a question without a button to cancel.
     t.send("-app-window app:b");
     t.open(
         "q",
-        "width=260 height=150 parent=a sheet modal heading fixed",
+        "width=260 height=150 parent=a sheet modal heading fixed closable=false",
     );
     let out = drag(&mut t, "app_-q-grip", "app_-q-root", (100, 700), (100, 840));
     has_no(&out, "!close");
