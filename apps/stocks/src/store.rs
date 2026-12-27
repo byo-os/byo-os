@@ -9,7 +9,6 @@ use std::time::{Duration, SystemTime};
 
 use serde::{Deserialize, Serialize};
 
-use crate::files;
 use crate::sources::Data;
 
 /// How long something is kept that nobody looks at any more
@@ -64,7 +63,7 @@ impl Store {
     }
 
     fn path(&self, key: &str) -> Option<PathBuf> {
-        let name = byo_kit::uri::encode(key.as_bytes()).replace('/', "%2F");
+        let name = byo_kit::uri::encode_part(key);
         Some(self.folder.as_ref()?.join(name + ".json"))
     }
 
@@ -82,7 +81,7 @@ impl Store {
     pub fn put(&mut self, key: &str, kept: Kept) {
         if let Some(path) = self.path(key) {
             let result = serde_json::to_vec(&kept).map_err(std::io::Error::from);
-            if let Err(e) = result.and_then(|data| files::write(&path, &data)) {
+            if let Err(e) = result.and_then(|data| byo_kit::files::store(&path, data)) {
                 tracing::warn!("can't keep prices: {e}");
             }
         }

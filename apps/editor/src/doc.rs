@@ -406,10 +406,7 @@ fn write_into(path: &Path, bytes: &[u8]) -> io::Result<()> {
 
 /// Where text is that nobody has saved yet
 pub fn drafts_folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-    data.join("byo-os/editor/unsaved")
+    byo_kit::folders::data().join("byo-os/editor/unsaved")
 }
 
 pub fn write_draft(path: &Path, document: &Document) -> io::Result<()> {

@@ -7,6 +7,7 @@ use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
 use std::time::Duration;
 
+use byo_kit::uri;
 use serde_json::Value;
 
 /// Lists of thousands of containers aren't larger than that.
@@ -104,20 +105,6 @@ fn wrong(what: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, what)
 }
 
-/// Part of a path or a query
-pub fn encode(text: &str) -> String {
-    let mut out = String::new();
-    for byte in text.bytes() {
-        match byte {
-            b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
-                out.push(char::from(byte));
-            }
-            _ => out += &format!("%{byte:02X}"),
-        }
-    }
-    out
-}
-
 #[derive(Debug, Clone)]
 pub struct Request {
     method: &'static str,
@@ -143,7 +130,7 @@ impl Request {
             true => '&',
             false => '?',
         });
-        self.path += &format!("{name}={}", encode(value));
+        self.path += &format!("{name}={}", uri::encode_part(value));
         self
     }
 

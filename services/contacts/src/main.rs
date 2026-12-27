@@ -334,7 +334,7 @@ impl Contacts {
         let text = self.store.export(&ids);
         match get(props, "path") {
             Some(path) => {
-                store::write(Path::new(path), text.as_bytes()).map_err(|e| e.to_string())?;
+                byo_kit::files::write(Path::new(path), text).map_err(|e| e.to_string())?;
                 Ok(vec![val("count", ids.len().to_string())])
             }
             None => Ok(vec![val("type", "text/vcard"), val("text", text)]),

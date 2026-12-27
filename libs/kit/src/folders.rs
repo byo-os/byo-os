@@ -37,10 +37,26 @@ pub fn special() -> Vec<(PathBuf, &'static str)> {
     folders.into_iter().filter(|(p, _)| *p != home).collect()
 }
 
+/// The folder in a variable, or else one at home. A path that isn't a whole one doesn't count.
+fn of_user(variable: &str, usual: &str) -> PathBuf {
+    let set = std::env::var_os(variable).map(PathBuf::from);
+    let set = set.filter(|p| p.is_absolute());
+    set.unwrap_or_else(|| home().join(usual))
+}
+
+/// Where settings of programs are. Ours are in `byo-os`, also in the next two.
 pub fn config() -> PathBuf {
-    let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
-    let config = config.filter(|c| c.is_absolute());
-    config.unwrap_or_else(|| home().join(".config"))
+    of_user("XDG_CONFIG_HOME", ".config")
+}
+
+/// Where programs keep what has to stay
+pub fn data() -> PathBuf {
+    of_user("XDG_DATA_HOME", ".local/share")
+}
+
+/// Where they have what can be made or fetched again
+pub fn cache() -> PathBuf {
+    of_user("XDG_CACHE_HOME", ".cache")
 }
 
 /// Where what was deleted at home is.
@@ -48,10 +64,7 @@ pub fn trash_folder() -> PathBuf {
     if cfg!(target_os = "macos") {
         return home().join(".Trash");
     }
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    data.unwrap_or_else(|| home().join(".local/share"))
-        .join("Trash")
+    data().join("Trash")
 }
 
 /// Its files, of which the names can be different from before.

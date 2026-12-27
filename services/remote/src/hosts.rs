@@ -189,18 +189,8 @@ impl Store {
             computer: self.added.clone(),
         };
         let content = toml::to_string(&saved).map_err(io::Error::other)?;
-        write(&self.path, content.as_bytes())
+        byo_kit::files::store(&self.path, content)
     }
-}
-
-/// Others never see half of a file.
-pub fn write(path: &Path, data: &[u8]) -> io::Result<()> {
-    path.parent().map_or(Ok(()), std::fs::create_dir_all)?;
-    let mut name = path.file_name().unwrap_or_default().to_owned();
-    name.push(".new");
-    let new = path.with_file_name(name);
-    std::fs::write(&new, data)?;
-    std::fs::rename(new, path)
 }
 
 #[cfg(test)]

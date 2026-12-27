@@ -5,8 +5,10 @@ use std::os::unix::ffi::OsStrExt as _;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::Sender;
 
+use byo_kit::trash;
+
 use crate::tree::{Id, Tree};
-use crate::{Input, draw, trash};
+use crate::{Input, draw};
 
 /// Something that is in the trash, or was
 #[derive(Debug, Clone, PartialEq)]

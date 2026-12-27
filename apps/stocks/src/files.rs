@@ -1,52 +1,17 @@
 //! Our files, which nobody else can read: what someone has shares of is private.
 
-use std::fs::{self, OpenOptions};
-use std::io::{self, Write};
-use std::os::unix::fs::OpenOptionsExt;
-use std::path::{Path, PathBuf};
+use std::fs;
+use std::io;
+use std::path::PathBuf;
 
-use byo_kit::folders;
-
-fn folder(variable: &str, usual: &str) -> PathBuf {
-    let set = std::env::var_os(variable).map(PathBuf::from);
-    let set = set.filter(|f| f.is_absolute());
-    let base = set.unwrap_or_else(|| folders::home().join(usual));
-    base.join("byo-os/stocks")
-}
+use byo_kit::{files, folders};
 
 pub fn data() -> PathBuf {
-    folder("XDG_DATA_HOME", ".local/share")
+    folders::data().join("byo-os/stocks")
 }
 
 pub fn cache() -> PathBuf {
-    folder("XDG_CACHE_HOME", ".cache")
-}
-
-/// Write a file so that it is either the old or the new one.
-pub fn write(path: &Path, content: &[u8]) -> io::Result<()> {
-    if let Some(folder) = path.parent() {
-        fs::create_dir_all(folder)?;
-    }
-    let mut new = path.as_os_str().to_owned();
-    new.push(".new");
-    let new = PathBuf::from(new);
-    // One that is left from a crash could have other permissions.
-    let _ = fs::remove_file(&new);
-    let result = (|| {
-        let mut options = OpenOptions::new();
-        let mut file = options
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&new)?;
-        file.write_all(content)?;
-        file.sync_all()?;
-        fs::rename(&new, path)
-    })();
-    if result.is_err() {
-        let _ = fs::remove_file(&new);
-    }
-    result
+    folders::cache().join("byo-os/stocks")
 }
 
 /// The key for Alpha Vantage, which is empty if there is none
@@ -90,7 +55,7 @@ impl Key {
                     Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(e),
                     _ => {}
                 },
-                key => write(path, key.as_bytes())?,
+                key => files::store(path, key)?,
             }
         }
         key.clone_into(&mut self.now);

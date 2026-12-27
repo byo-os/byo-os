@@ -5,7 +5,6 @@ use std::{fs, io};
 
 use serde::{Deserialize, Serialize};
 
-use crate::files;
 use crate::item::{Id, Item};
 
 /// How many changes can be undone
@@ -79,7 +78,7 @@ impl Lists {
         let Some(path) = &self.path else {
             return Ok(());
         };
-        files::write(path, &serde_json::to_vec_pretty(&self.all)?)
+        byo_kit::files::store(path, serde_json::to_vec_pretty(&self.all)?)
     }
 
     fn change(&mut self, f: impl FnOnce(&mut All)) -> io::Result<()> {

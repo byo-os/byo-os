@@ -297,6 +297,23 @@ pub fn shown(usual: &str) -> String {
     now().apply(usual)
 }
 
+/// `1 item`, or `3 items`
+pub fn count(number: usize, one: &str) -> String {
+    match number {
+        1 => format!("1 {one}"),
+        _ => format!("{number} {one}s"),
+    }
+}
+
+/// How long something is, or where one is in it: `2:03`, or `1:02:03`. That is the same everywhere.
+pub fn clock(seconds: u64) -> String {
+    let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
+    match hours {
+        0 => format!("{minutes}:{seconds:02}"),
+        _ => format!("{hours}:{minutes:02}:{seconds:02}"),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -311,6 +328,16 @@ mod tests {
         assert_eq!((us.units, us.first_day), (Units::Us, Weekday::Sunday));
         assert_eq!(Formats::of_country(""), PLAIN);
         assert_eq!(Formats::of_country("GB").units, Units::Uk);
+    }
+
+    #[test]
+    fn lengths() {
+        let all = [0, 65, 3599, 3600, 90_061].map(clock);
+        assert_eq!(all, ["0:00", "1:05", "59:59", "1:00:00", "25:01:01"]);
+        assert_eq!(
+            [0, 1, 2].map(|n| count(n, "key")),
+            ["0 keys", "1 key", "2 keys"]
+        );
     }
 
     #[test]

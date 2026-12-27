@@ -86,11 +86,7 @@ impl Time {
 }
 
 fn clock(seconds: i64) -> String {
-    let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
-    match hours {
-        0 => format!("{minutes}:{seconds:02}"),
-        _ => format!("{hours}:{minutes:02}:{seconds:02}"),
-    }
+    byo_kit::formats::clock(seconds.try_into().unwrap_or(0))
 }
 
 impl Add for Time {

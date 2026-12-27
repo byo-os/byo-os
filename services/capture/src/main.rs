@@ -26,7 +26,7 @@ use std::time::{Duration, Instant};
 
 use byo::screens::Screens;
 use byo::{Command, Prop, memory, mime};
-use byo_capture::{sound, trash};
+use byo_capture::sound;
 use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, shorten};
@@ -944,7 +944,7 @@ impl Capture {
                 Err(e) => self.note("The screenshot couldn’t be copied", &e.to_string()),
             },
             "delete" => {
-                if let Err(e) = trash::put(&path) {
+                if let Err(e) = byo_kit::trash::put(&path) {
                     self.note("The file couldn’t be moved to the Trash", &e.to_string());
                 }
             }

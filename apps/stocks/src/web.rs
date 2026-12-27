@@ -1,10 +1,9 @@
 //! Asking servers. This is the only place that does.
-//!
-//! Like Maps and the weather, it uses `curl`, which is on every computer that we run on. It gets the address over its
-//! stdin, so that others can't see it in the list of processes. There can be a key in it.
 
-use std::io::Write;
-use std::process::{Command, Stdio};
+use std::time::Duration;
+
+use byo_kit::web::{Curl as Program, Fetch, Reply, Request};
+use jiff::Timestamp;
 
 use crate::item::Kind;
 use crate::sources::{self, Data, Found, Source, Trouble};
@@ -16,7 +15,8 @@ const AGENT: &str = concat!(
     " github.com/byo-os/byo-os"
 );
 
-const LARGEST: &str = "32000000";
+const LARGEST: u64 = 32_000_000;
+const PATIENCE: Duration = Duration::from_secs(60);
 
 /// What was asked
 #[derive(Debug, Clone, PartialEq)]
@@ -62,44 +62,20 @@ pub struct Curl<F>(pub F);
 impl<F: Fn(Answer) + Clone + Send + 'static> Web for Curl<F> {
     fn ask(&mut self, question: Question) {
         let tell = self.0.clone();
-        std::thread::spawn(move || tell(judge(&question, get(&question).as_ref())));
+        std::thread::spawn(move || {
+            let reply = Program.get(&request(&question)).ok();
+            tell(judge(&question, reply.as_ref()));
+        });
     }
 }
 
-#[derive(Debug, Clone, PartialEq)]
-struct Reply {
-    status: u16,
-    headers: Vec<(String, String)>,
-    body: Vec<u8>,
-}
-
-impl Reply {
-    fn header(&self, name: &str) -> &str {
-        let found = self.headers.iter().find(|(n, _)| n == name);
-        found.map_or("", |(_, value)| value)
-    }
-
-    /// All answers with their headers, one after the other. Only the last one counts.
-    fn read(mut data: &[u8]) -> Option<Self> {
-        let mut reply = None;
-        while data.starts_with(b"HTTP/") {
-            let end = data.windows(4).position(|w| w == b"\r\n\r\n")?;
-            let head = String::from_utf8_lossy(&data[..end]).into_owned();
-            data = &data[end + 4..];
-            let mut lines = head.lines();
-            let status = lines.next()?.split_whitespace().nth(1)?.parse().ok()?;
-            let headers = lines.filter_map(|line| {
-                let (name, value) = line.split_once(':')?;
-                Some((name.trim().to_ascii_lowercase(), value.trim().to_owned()))
-            });
-            reply = Some((status, headers.collect()));
-        }
-        let (status, headers) = reply?;
-        Some(Self {
-            status,
-            headers,
-            body: data.to_vec(),
-        })
+/// It stays with this server, as people have only agreed to that.
+fn request(question: &Question) -> Request {
+    Request {
+        since: question.since.clone(),
+        largest: LARGEST,
+        time: PATIENCE,
+        ..Request::new(&question.url, AGENT)
     }
 }
 
@@ -123,12 +99,12 @@ fn judge(question: &Question, reply: Option<&Reply>) -> Answer {
         let status = reply.map(|r| r.status);
         tracing::warn!("{}: {trouble:?} ({status:?})", source.host());
     }
-    let wait = reply.and_then(|r| r.header("retry-after").parse().ok());
+    let wait = reply.and_then(|r| r.wait(Timestamp::now()));
     Answer {
         kind: question.kind,
         about: question.about.clone(),
         result,
-        wait: wait.map(|w: i64| w.clamp(0, 86400)),
+        wait: wait.map(|w| w.min(86400)),
     }
 }
 
@@ -136,58 +112,11 @@ fn read(source: &dyn Source, question: &Question, reply: &Reply) -> Result<News,
     match &question.about {
         About::Data(key) => {
             let data = source.read(key, &reply.body)?;
-            Ok(News::Data(data, reply.header("last-modified").to_owned()))
+            let modified = reply.header("last-modified").unwrap_or_default();
+            Ok(News::Data(data, modified.to_owned()))
         }
         About::Search(_) => source.found(&reply.body).map(News::Found),
     }
-}
-
-fn quoted(text: &str) -> String {
-    let text: String = text.chars().filter(|c| !c.is_control()).collect();
-    format!("\"{}\"", text.replace('\\', "\\\\").replace('"', "\\\""))
-}
-
-/// What curl should do, in the format of its settings
-fn config(url: &str, since: &str) -> String {
-    let mut lines = vec![
-        "silent".to_owned(),
-        "globoff".to_owned(),
-        // With gzip, and only the headers of the server itself
-        "compressed".to_owned(),
-        "include".to_owned(),
-        "suppress-connect-headers".to_owned(),
-        "connect-timeout = 10".to_owned(),
-        "max-time = 60".to_owned(),
-        format!("max-filesize = {LARGEST}"),
-        "proto = \"=https\"".to_owned(),
-        format!("user-agent = {}", quoted(AGENT)),
-        format!("url = {}", quoted(url)),
-    ];
-    if !since.is_empty() {
-        let header = format!("If-Modified-Since: {since}");
-        lines.push(format!("header = {}", quoted(&header)));
-    }
-    lines.join("\n") + "\n"
-}
-
-fn get(question: &Question) -> Option<Reply> {
-    let mut child = Command::new("curl")
-        // First, so that nobody's settings count
-        .args(["-q", "--config", "-"])
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .inspect_err(|e| tracing::warn!("curl: {e}"))
-        .ok()?;
-    let mut input = child.stdin.take()?;
-    let written = input.write_all(config(&question.url, &question.since).as_bytes());
-    drop(input);
-    let output = child.wait_with_output().ok()?;
-    // A part of an answer is none.
-    (written.is_ok() && output.status.success())
-        .then(|| Reply::read(&output.stdout))
-        .flatten()
 }
 
 #[cfg(test)]
@@ -205,33 +134,30 @@ mod tests {
 
     #[test]
     fn answers() {
-        let of = |data: &str, about: About, since: &str| {
-            let reply = Reply::read(data.replace('\n', "\r\n").as_bytes());
+        let of = |reply: Option<Reply>, about: About, since: &str| {
             let answer = judge(&question(about, since), reply.as_ref());
             (answer.result.map(|_| ()), answer.wait)
         };
+        let reply =
+            |status, headers: &[(&str, &str)], body: &[u8]| Some(Reply::of(status, headers, body));
         let chart = || About::Data("coin-a-eur-1".into());
-        let good = "HTTP/1.1 100 Continue\n\nHTTP/2 200\nLast-Modified: x\n\n{\"prices\":[]}";
-        assert_eq!(of(good, chart(), ""), (Ok(()), None));
-        assert_eq!(of(good, About::Search(1), ""), (Err(Trouble::Broken), None));
-        let busy = "HTTP/2 429\nretry-after: 58\n\nThrottled";
+        let good = || reply(200, &[("last-modified", "x")], b"{\"prices\":[]}");
+        assert_eq!(of(good(), chart(), ""), (Ok(()), None));
+        assert_eq!(
+            of(good(), About::Search(1), ""),
+            (Err(Trouble::Broken), None)
+        );
+        let busy = reply(429, &[("retry-after", "58")], b"Throttled");
         assert_eq!(of(busy, chart(), ""), (Err(Trouble::Busy), Some(58)));
-        let same = "HTTP/2 304\nx: y\n\n";
-        assert_eq!(of(same, chart(), "x").0, Ok(()));
-        assert_eq!(of(same, chart(), "").0, Err(Trouble::Broken));
+        assert_eq!(of(reply(304, &[], b""), chart(), "x").0, Ok(()));
+        assert_eq!(
+            of(reply(304, &[], b""), chart(), "").0,
+            Err(Trouble::Broken)
+        );
         // Nobody has agreed to another server.
-        let moved = "HTTP/2 302\nlocation: https://evil.org\n\n";
+        let moved = reply(302, &[("location", "https://evil.org")], b"");
         assert_eq!(of(moved, chart(), "").0, Err(Trouble::Broken));
-        assert_eq!(of("", chart(), "").0, Err(Trouble::Offline));
-    }
-
-    #[test]
-    fn what_is_said() {
-        let said = config("https://a.org/?x=\"\n", "Mon, 28 Dec\r\nX: 1");
-        assert!(said.contains("url = \"https://a.org/?x=\\\"\""), "{said}");
-        // Nothing gets another line by itself.
-        assert!(said.ends_with("header = \"If-Modified-Since: Mon, 28 DecX: 1\"\n"));
-        assert!(!config("https://a.org", "").contains("If-Modified"));
-        assert!(!said.contains("location"));
+        assert_eq!(request(&question(chart(), "")).moves, 0);
+        assert_eq!(of(None, chart(), "").0, Err(Trouble::Offline));
     }
 }

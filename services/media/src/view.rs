@@ -235,12 +235,7 @@ pub fn name_of(file: &str) -> String {
 
 /// `1:02:03`
 pub fn time(seconds: f64) -> String {
-    let seconds = seconds.max(0.0) as u64;
-    let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
-    match hours {
-        0 => format!("{minutes}:{seconds:02}"),
-        _ => format!("{hours}:{minutes:02}:{seconds:02}"),
-    }
+    byo_kit::formats::clock(seconds.max(0.0) as u64)
 }
 
 /// Whether it is a file or an address that may be opened

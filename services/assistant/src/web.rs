@@ -1,10 +1,10 @@
 //! Talking to servers, with the program `curl`. What is sent goes over its stdin, as others can see arguments.
 
 use std::io::{BufRead, BufReader, Read, Write};
-use std::process::{Child, Command, Stdio};
-use std::sync::{Arc, Mutex};
+use std::process::{Command, Stdio};
 
 use byo_acp::{agents, words};
+pub use byo_kit::web::Stop;
 use serde_json::Value;
 
 /// Longer lines, and longer lists of models, make no sense.
@@ -12,48 +12,6 @@ const LONGEST: u64 = 4 << 20;
 
 /// What comes before the status, at the end
 const STATUS: &str = "byo-status ";
-
-/// So that something that goes on can be stopped, from another thread
-#[derive(Clone, Default)]
-pub struct Stop(Arc<Mutex<(bool, Option<Child>)>>);
-
-impl Stop {
-    fn with<T>(&self, f: impl FnOnce(&mut (bool, Option<Child>)) -> T) -> T {
-        f(&mut self.0.lock().unwrap_or_else(|e| e.into_inner()))
-    }
-
-    pub fn stop(&self) {
-        self.with(|(is_stopped, child)| {
-            *is_stopped = true;
-            if let Some(child) = child {
-                let _ = child.kill();
-            }
-        });
-    }
-
-    pub fn is_stopped(&self) -> bool {
-        self.with(|(is_stopped, _)| *is_stopped)
-    }
-
-    /// It is ended with the rest. Returns whether it can go on.
-    fn hold(&self, mut new: Child) -> bool {
-        self.with(|(is_stopped, child)| {
-            if *is_stopped {
-                let _ = new.kill();
-                let _ = new.wait();
-                return false;
-            }
-            *child = Some(new);
-            true
-        })
-    }
-
-    fn let_go(&self) {
-        if let Some(mut child) = self.with(|(_, child)| child.take()) {
-            let _ = child.wait();
-        }
-    }
-}
 
 /// What went wrong
 #[derive(Debug, Clone, PartialEq)]
@@ -170,9 +128,9 @@ impl Web for Curl {
         });
         let result = output.map_or(Err(Trouble::Nobody), |o| read(BufReader::new(o), line));
         if result.is_err() || stop.is_stopped() {
-            stop.with(|(_, child)| child.as_mut().map(Child::kill));
+            stop.kill();
         }
-        stop.let_go();
+        stop.end();
         result
     }
 }

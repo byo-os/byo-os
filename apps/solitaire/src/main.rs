@@ -272,7 +272,7 @@ impl App {
         if text == self.stored {
             return;
         }
-        if let Err(e) = saved::store(path, &text) {
+        if let Err(e) = byo_kit::files::store(path, &text) {
             tracing::warn!("can't write to {}: {e}", path.display());
         }
         self.stored = text;

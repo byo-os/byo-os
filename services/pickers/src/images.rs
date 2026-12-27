@@ -287,7 +287,7 @@ fn remember(path: &Path) {
         .filter(|l| !l.contains('\n'))
         .map(|l| format!("{l}\n"))
         .collect();
-    if let Err(e) = crate::saved::write_file(&list_path(), text.as_bytes()) {
+    if let Err(e) = byo_kit::files::store(&list_path(), text.as_bytes()) {
         tracing::warn!("can't remember a picture: {e}");
     }
 }
@@ -691,7 +691,7 @@ impl ImagePicker {
                 };
                 let data = pixels::encode(&result, format)?;
                 let to = pixels::temporary(format.ending());
-                crate::saved::write_file(&to, &data)
+                byo_kit::files::store(&to, &data)
                     .map_err(|e| format!("The image can’t be saved: {e}"))?;
                 Ok((to, size, format))
             });

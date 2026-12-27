@@ -21,12 +21,11 @@ use byo_kit::objects;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 use jiff::Timestamp;
-use jiff::fmt::rfc2822::DateTimeParser;
 use jiff::tz::TimeZone;
 
 use memory::{List, Lists, Memory, Slot, Wait};
 use source::{Picture, Source, Trouble};
-use web::{Answer, Checked, Curl, Question, Reply, Web};
+use web::{Answer, Checked, Curl, Question, Web};
 
 /// Who gets the requests
 const ALL: &str = "all";
@@ -148,16 +147,6 @@ fn explain(trouble: Trouble, source: &dyn Source) -> String {
         Trouble::Broken => format!("{who} sent an invalid response"),
         Trouble::Nothing => format!("{who} has no other images that fit this screen"),
     }
-}
-
-/// How many seconds the server wants us to wait: a number, or a date
-fn retry_after(reply: &Reply, now: Timestamp) -> Option<i64> {
-    let text = reply.header("retry-after")?;
-    if let Ok(seconds) = text.parse::<i64>() {
-        return Some(seconds.max(0));
-    }
-    let time = DateTimeParser::new().parse_timestamp(text).ok()?;
-    Some((time.as_second() - now.as_second()).max(0))
 }
 
 impl<W: Web> Wallpapers<W> {
@@ -446,7 +435,7 @@ impl<W: Web> Wallpapers<W> {
     ) -> Result<Option<(Picture, Checked)>, Trouble> {
         let reply = answer.reply.ok_or(Trouble::Offline)?;
         let busy = |trouble| match trouble {
-            Trouble::Busy(_) => Trouble::Busy(retry_after(&reply, now)),
+            Trouble::Busy(_) => Trouble::Busy(reply.wait(now)),
             other => other,
         };
         let trouble = match reply.status {

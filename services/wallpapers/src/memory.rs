@@ -99,15 +99,8 @@ pub fn read<T: Default + DeserializeOwned>(path: &Path) -> T {
 
 /// Either all of it is there afterwards, or what was there before.
 pub fn write(path: &Path, value: &impl Serialize) {
-    let new = path.with_extension("new");
-    let write = || -> io::Result<()> {
-        if let Some(folder) = path.parent() {
-            std::fs::create_dir_all(folder)?;
-        }
-        std::fs::write(&new, serde_json::to_vec(value)?)?;
-        std::fs::rename(&new, path)
-    };
-    if let Err(e) = write() {
+    let data = serde_json::to_vec(value).map_err(io::Error::from);
+    if let Err(e) = data.and_then(|data| byo_kit::files::store(path, data)) {
         tracing::warn!("can't write {}: {e}", path.display());
     }
 }
@@ -139,22 +132,15 @@ pub fn tidy_usual(folder: &Path, used: &[PathBuf]) {
 
 /// Where pictures and lists are. All of it can be made again.
 pub fn cache_folder() -> PathBuf {
-    let home = byo_kit::folders::home();
-    if cfg!(target_os = "macos") {
-        return home.join("Library/Caches/byo-os/wallpapers");
-    }
-    let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-    let cache = cache.filter(|c| c.is_absolute());
-    cache
-        .unwrap_or_else(|| home.join(".cache"))
-        .join("byo-os/wallpapers")
+    let cache = match cfg!(target_os = "macos") {
+        true => byo_kit::folders::home().join("Library/Caches"),
+        false => byo_kit::folders::cache(),
+    };
+    cache.join("byo-os/wallpapers")
 }
 
 pub fn path() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"))
-        .join("byo-os/wallpapers/state.json")
+    byo_kit::folders::data().join("byo-os/wallpapers/state.json")
 }
 
 /// Copy a picture to where people have theirs, with a line about who made it, as a license can want that.

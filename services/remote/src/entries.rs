@@ -2,9 +2,9 @@
 //! launcher, can stay in the dock, and are started and ended from there.
 
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
-use crate::hosts::{is_id, write};
+use crate::hosts::is_id;
 
 /// What the names of our files begin with
 const PREFIX: &str = "remote.";
@@ -189,7 +189,7 @@ impl Entries {
         if std::fs::read(&path).is_ok_and(|old| old == content.as_bytes()) {
             return Ok(());
         }
-        write(&path, content.as_bytes())
+        byo_kit::files::store(&path, content)
     }
 
     fn content(&self, id: &str, name: &str, app: &App, is_kept: bool) -> String {
@@ -268,13 +268,6 @@ impl Entries {
         }
         let _ = std::fs::remove_dir_all(self.data.join("byo-os/remote").join(computer));
     }
-}
-
-/// Where the data of programs of the user is
-pub fn data_folder(home: &Path) -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    data.unwrap_or_else(|| home.join(".local/share"))
 }
 
 #[cfg(test)]

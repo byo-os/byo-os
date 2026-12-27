@@ -2,10 +2,10 @@
 //! password, so one that somebody runs for something else is never touched.
 
 use std::collections::{HashMap, HashSet};
-use std::fs::{self, DirBuilder, OpenOptions};
-use std::io::{self, Read as _, Write as _};
+use std::fs::{self, DirBuilder};
+use std::io::{self, Read as _};
 use std::net::TcpListener;
-use std::os::unix::fs::{DirBuilderExt as _, OpenOptionsExt as _};
+use std::os::unix::fs::DirBuilderExt as _;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::LazyLock;
@@ -15,6 +15,7 @@ use std::time::{Duration, Instant};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo_kit::component::{self, Component, list};
+use byo_kit::{files, trash};
 use serde_json::{Value, json};
 
 use crate::model::{DETAILS, Details, FIELDS, Torrent, is_hash};
@@ -22,7 +23,6 @@ use crate::names;
 use crate::options::Options;
 use crate::rpc::{Client, Error, USER};
 use crate::source::{New, Source};
-use crate::trash;
 
 const PROGRAM: &str = "transmission-daemon";
 
@@ -138,16 +138,7 @@ fn settings(options: &Options, port: u16, password: &str) -> Value {
 
 /// Nobody else may read these files. They are either complete or not there.
 fn write(path: &Path, value: &Value) -> io::Result<()> {
-    let new = path.with_extension("new");
-    let _ = fs::remove_file(&new);
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .mode(0o600)
-        .open(&new)?;
-    file.write_all(format!("{value:#}\n").as_bytes())?;
-    file.sync_all()?;
-    fs::rename(new, path)
+    files::store(path, format!("{value:#}\n"))
 }
 
 fn password() -> io::Result<String> {

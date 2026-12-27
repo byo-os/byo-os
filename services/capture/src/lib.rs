@@ -2,4 +2,3 @@
 
 pub mod program;
 pub mod sound;
-pub mod trash;

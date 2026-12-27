@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::formats::count;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
@@ -548,14 +549,6 @@ fn line_part(n: u64, round: u64, index: usize, digits: usize, line: &str) -> Par
     )
 }
 
-/// `1 word`, `2 words`
-fn many(count: usize, what: &str) -> String {
-    match count {
-        1 => format!("1 {what}"),
-        _ => format!("{count} {what}s"),
-    }
-}
-
 fn foot(n: u64, tab: &Tab) -> Vec<Part> {
     let document = &tab.document;
     let (line, column) = tab.place;
@@ -571,17 +564,17 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
     match to > from && !document.is_large() {
         true => {
             let counts = text::counts(text::slice(&document.content.text, from, to));
-            let characters = many(counts.characters, "character");
+            let characters = count(counts.characters, "character");
             notes.push(format!(
                 "{} and {characters} selected",
-                many(counts.words, "word")
+                count(counts.words, "word")
             ));
         }
         false => {
             let counts = tab.counts;
-            notes.push(many(counts.lines, "line"));
-            notes.push(many(counts.words, "word"));
-            notes.push(many(counts.characters, "character"));
+            notes.push(count(counts.lines, "line"));
+            notes.push(count(counts.words, "word"));
+            notes.push(count(counts.characters, "character"));
         }
     }
     if let Kind::Plain(format) = &document.kind {

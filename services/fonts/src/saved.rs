@@ -1,7 +1,6 @@
 //! What people have done with fonts, which is the same in all apps: which they have used, and where the panel was.
 
-use std::io::{self, Write};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 /// How many families are remembered
 const RECENT: usize = 20;
@@ -18,25 +17,7 @@ pub struct Saved {
 
 /// The file for it
 pub fn file() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-    data.join("byo-os/fonts/chosen.txt")
-}
-
-/// Either all of it is there, or what was there before.
-fn write_file(path: &Path, data: &[u8]) -> io::Result<()> {
-    let folder = path.parent().unwrap_or(path);
-    std::fs::create_dir_all(folder)?;
-    let new = folder.join(format!(".chosen-{}.new", std::process::id()));
-    let written = std::fs::File::create(&new).and_then(|mut file| {
-        file.write_all(data)?;
-        file.sync_all()
-    });
-    let done = written.and_then(|()| std::fs::rename(&new, path));
-    done.inspect_err(|_| {
-        let _ = std::fs::remove_file(&new);
-    })
+    byo_kit::folders::data().join("byo-os/fonts/chosen.txt")
 }
 
 impl Saved {
@@ -74,7 +55,7 @@ impl Saved {
         let Some(path) = &self.path else {
             return;
         };
-        if let Err(e) = write_file(path, self.write().as_bytes()) {
+        if let Err(e) = byo_kit::files::store(path, self.write()) {
             tracing::warn!("can't write {}: {e}", path.display());
         }
     }

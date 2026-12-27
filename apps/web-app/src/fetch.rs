@@ -3,9 +3,9 @@
 //! The engine doesn't tell anyone about manifests, so they are read here once more, with curl, and only when someone wants
 //! to have an app. Nobody is logged in there, so a page that needs that may look different.
 
-use std::io::Read;
-use std::process::{Command, Stdio};
+use std::time::Duration;
 
+use byo_kit::web::{Curl, Fetch, Hosts, Request, Trouble};
 use byo_webview::url::Url;
 
 use crate::icon;
@@ -29,75 +29,29 @@ pub struct Found {
     pub icon: Option<Vec<u8>>,
 }
 
-/// What `--write-out` adds is after the last line break.
-fn split(mut data: Vec<u8>) -> Option<(Url, Vec<u8>)> {
-    let at = data.iter().rposition(|b| *b == b'\n')?;
-    let url = Url::parse(std::str::from_utf8(&data[at + 1..]).ok()?)?;
-    data.truncate(at);
-    Some((url, data))
-}
-
 /// Returns where it was in the end, and what is there.
-fn get(url: &Url, limit: u64) -> Result<(Url, Vec<u8>), String> {
+fn get(web: &dyn Fetch, url: &Url, limit: u64) -> Result<(Url, Vec<u8>), String> {
     if !url.is_safe() {
         return Err("The connection to the website isn’t encrypted.".into());
     }
-    // Everything has to be encrypted, except for what is on this computer.
-    let schemes = match url.to_string().starts_with("https:") {
-        true => "=https",
-        false => "=http,https",
+    let request = Request {
+        hosts: Hosts::Any,
+        moves: 5,
+        largest: limit,
+        connect: Duration::from_secs(8),
+        time: Duration::from_secs(20),
+        ..Request::new(url.to_string(), "Mozilla/5.0 (compatible; BYO/OS)")
     };
-    let mut curl = Command::new("curl")
-        // First, so that nobody's settings count
-        .arg("-q")
-        .args([
-            "--silent",
-            "--show-error",
-            "--fail",
-            "--globoff",
-            "--location",
-        ])
-        .args([
-            "--max-redirs",
-            "5",
-            "--connect-timeout",
-            "8",
-            "--max-time",
-            "20",
-        ])
-        .args(["--proto", schemes, "--proto-redir", schemes])
-        .args(["--max-filesize", &limit.to_string()])
-        .args(["--user-agent", "Mozilla/5.0 (compatible; BYO/OS)"])
-        .args([
-            "--write-out",
-            "\\n%{url_effective}",
-            "--url",
-            &url.to_string(),
-        ])
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|e| format!("curl: {e}"))?;
-    let mut data = Vec::new();
-    let read = curl.stdout.take().map(|out| {
-        // With space for the address at the end
-        out.take(limit + 4096).read_to_end(&mut data)
-    });
-    // If there is more, it can't write that any more, and ends.
-    let status = curl.wait().map_err(|e| e.to_string())?;
-    if !status.success() || !matches!(read, Some(Ok(_))) {
-        return Err(match status.code() {
-            Some(6 | 7) => "The website can’t be reached.".into(),
-            Some(28) => "The website took too long to respond.".into(),
-            _ => "The website didn’t send the requested data.".into(),
-        });
+    let reply = web.get(&request).map_err(|trouble| match trouble {
+        Trouble::Offline => "The website can’t be reached.",
+        Trouble::Slow => "The website took too long to respond.",
+        _ => "The website didn’t send the requested data.",
+    })?;
+    if !(200..300).contains(&reply.status) {
+        return Err("The website didn’t send the requested data.".into());
     }
-    let (at, data) = split(data).ok_or("The website sent an invalid response.")?;
-    match at.is_safe() {
-        true => Ok((at, data)),
-        false => Err("The connection to the website isn’t encrypted.".into()),
-    }
+    let at = Url::parse(&reply.url).ok_or("The website sent an invalid response.")?;
+    Ok((at, reply.body))
 }
 
 /// For a website that has no manifest, or none that can be used. Everything on it belongs to the app then.
@@ -117,17 +71,21 @@ pub fn plain(page: &Url, title: &str) -> Manifest {
 
 /// Ask the website. `title` is what the page is called in the browser. This takes a while.
 pub fn look(address: &str, title: &str) -> Result<Found, String> {
+    look_with(&Curl, address, title)
+}
+
+fn look_with(web: &dyn Fetch, address: &str, title: &str) -> Result<Found, String> {
     let page = Url::parse(address).ok_or("Only websites can be installed as apps.")?;
     if !page.is_safe() {
         return Err("Only encrypted websites (https) can be installed as apps.".into());
     }
     // One that sends us elsewhere, such as to where one logs in, says nothing about this one.
-    let got = get(&page, LARGEST_PAGE).ok();
+    let got = get(web, &page, LARGEST_PAGE).ok();
     let got = got.filter(|(at, _)| at.has_same_origin(&page));
     let head = got.map(|(at, data)| Head::read(&String::from_utf8_lossy(&data), &at));
     let head = head.unwrap_or_default();
     let manifest = head.manifest.as_ref().and_then(|url| {
-        let (at, data) = get(url, LARGEST_MANIFEST)
+        let (at, data) = get(web, url, LARGEST_MANIFEST)
             .inspect_err(|e| tracing::info!("no manifest at {url}: {e}"))
             .ok()?;
         Manifest::parse(&data, &at, &page)
@@ -148,7 +106,7 @@ pub fn look(address: &str, title: &str) -> Result<Found, String> {
         }));
     sort(&mut manifest.icons, icon::SIZE);
     let icon = manifest.icons.iter().take(ICONS).find_map(|one| {
-        let (_, data) = get(&one.url, LARGEST_ICON).ok()?;
+        let (_, data) = get(web, &one.url, LARGEST_ICON).ok()?;
         icon::draw(&data, one.is_maskable, manifest.background)
     });
     Ok(Found {
@@ -160,18 +118,46 @@ pub fn look(address: &str, title: &str) -> Result<Found, String> {
 
 #[cfg(test)]
 mod tests {
+    use byo_kit::web::Reply;
+
     use super::*;
 
+    /// A website with one page and a manifest
+    struct Site;
+
+    impl Fetch for Site {
+        fn get(&self, request: &Request) -> Result<Reply, Trouble> {
+            let body: &[u8] = match request.url.as_str() {
+                "https://a.org/" => {
+                    b"<html><head><title>Page</title><link rel=manifest href=/app/m.json></head></html>"
+                }
+                "https://a.org/app/m.json" => br#"{"name": "The App", "start_url": "/app/"}"#,
+                "https://slow.org/" => return Err(Trouble::Slow),
+                _ => return Ok(Reply::of(404, &[], b"")),
+            };
+            let mut reply = Reply::of(200, &[], body);
+            reply.url.clone_from(&request.url);
+            Ok(reply)
+        }
+    }
+
     #[test]
-    fn where_it_was_in_the_end() {
-        let (url, data) = split(b"a\nb\nhttps://a.org/x".to_vec()).unwrap();
-        assert_eq!(
-            (url.to_string().as_str(), &*data),
-            ("https://a.org/x", &b"a\nb"[..])
-        );
-        let (_, data) = split(b"\nhttps://a.org/".to_vec()).unwrap();
-        assert!(data.is_empty());
-        assert_eq!(split(b"no address".to_vec()), None);
+    fn what_a_website_says() {
+        let found = look_with(&Site, "https://a.org/", "Something").unwrap();
+        assert!(found.is_app && found.icon.is_none());
+        assert_eq!(found.manifest.name, "The App");
+        assert_eq!(found.manifest.start.to_string(), "https://a.org/app/");
+        // One that says nothing can still be an app.
+        let found = look_with(&Site, "https://slow.org/", "Slow").unwrap();
+        assert!(!found.is_app);
+        assert_eq!(found.manifest.name, "Slow");
+        let get = |url: &str| get(&Site, &Url::parse(url).unwrap(), 1000).map(|_| ());
+        assert_eq!(get("https://a.org/"), Ok(()));
+        let slow = "The website took too long to respond.".to_owned();
+        assert_eq!(get("https://slow.org/"), Err(slow));
+        let nothing = "The website didn’t send the requested data.".to_owned();
+        assert_eq!(get("https://a.org/x"), Err(nothing));
+        assert!(get("http://a.org/").is_err());
     }
 
     #[test]

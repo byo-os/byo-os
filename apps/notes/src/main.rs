@@ -1012,7 +1012,7 @@ impl Notes {
                 content.write()
             }
         };
-        if let Err(e) = store::write(Path::new(path), &text) {
+        if let Err(e) = byo_kit::files::write(Path::new(path), &text) {
             self.tell("The note couldn’t be exported", &e.to_string());
         }
     }

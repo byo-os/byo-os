@@ -158,7 +158,7 @@ fn named(name: &str) -> String {
         .collect();
     let mut out = format!("filename=\"{plain}\"");
     if plain != name {
-        let encoded = byo_kit::uri::encode(name.as_bytes()).replace('/', "%2F");
+        let encoded = byo_kit::uri::encode_part(&name);
         out += &format!(";\r\n filename*=utf-8''{encoded}");
     }
     out

@@ -111,11 +111,7 @@ fn words(text: &str) -> Vec<String> {
 }
 
 fn cache() -> PathBuf {
-    let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-    let cache = cache.filter(|d| d.is_absolute());
-    cache
-        .unwrap_or_else(|| byo_kit::folders::home().join(".cache"))
-        .join("byo-os/mail")
+    byo_kit::folders::cache().join("byo-os/mail")
 }
 
 impl Mailer {

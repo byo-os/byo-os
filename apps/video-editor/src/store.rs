@@ -1,9 +1,9 @@
 //! Projects as files. The one that someone works on is saved all the time, so nothing is lost in a crash.
 
-use std::io::{self, Write as _};
+use std::io;
 use std::path::{Path, PathBuf};
 
-use byo_kit::folders;
+use byo_kit::{files, folders};
 use serde_json::{Value, json};
 
 use crate::project::Project;
@@ -25,10 +25,7 @@ pub struct Draft {
 }
 
 pub fn folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| folders::home().join(".local/share"));
-    data.join("byo-os/video-editor")
+    folders::data().join("byo-os/video-editor")
 }
 
 pub fn is_project(path: &Path) -> bool {
@@ -40,22 +37,11 @@ fn draft_file(folder: &Path) -> PathBuf {
     folder.join("draft.json")
 }
 
-/// Write a file so that there is always either the old or the new one.
 fn write(path: &Path, content: &Value) -> io::Result<()> {
-    let folder = path.parent().unwrap_or(Path::new("/"));
-    std::fs::create_dir_all(folder)?;
-    let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let new = path.with_file_name(format!(".{name}.{}.new", std::process::id()));
-    let text = serde_json::to_string_pretty(content)?;
-    let result = std::fs::File::create(&new).and_then(|mut file| {
-        file.write_all(text.as_bytes())?;
-        file.write_all(b"\n")?;
-        file.sync_all()?;
-        std::fs::rename(&new, path)
-    });
-    result.inspect_err(|_| {
-        let _ = std::fs::remove_file(&new);
-    })
+    if let Some(folder) = path.parent() {
+        std::fs::create_dir_all(folder)?;
+    }
+    files::write(path, serde_json::to_string_pretty(content)? + "\n")
 }
 
 fn read(path: &Path) -> Result<Value, String> {

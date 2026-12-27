@@ -10,9 +10,6 @@ mod options;
 mod rpc;
 mod settings;
 mod source;
-#[allow(dead_code)] // Nothing is taken back from there here.
-#[path = "../../../services/capture/src/trash.rs"]
-mod trash;
 
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::io;
@@ -1108,10 +1105,7 @@ impl App {
 
 /// Where Transmission has all of its files
 fn data_folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| folders::home().join(".local/share"));
-    data.join("byo-os/torrents/engine")
+    folders::data().join("byo-os/torrents/engine")
 }
 
 fn main() {

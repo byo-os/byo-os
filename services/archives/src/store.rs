@@ -420,9 +420,7 @@ fn private_folder(path: &Path) -> Result {
 
 /// Where copies of archives in archives are
 pub fn cache_folder() -> PathBuf {
-    let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-    let cache = cache.filter(|c| c.is_absolute());
-    let cache = cache.unwrap_or_else(|| folders::home().join(".cache"));
+    let cache = folders::cache();
     let cache = cache.join("byo-os").join("archives");
     cache.join(std::process::id().to_string())
 }

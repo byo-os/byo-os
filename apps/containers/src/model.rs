@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::Instant;
 
 use byo_kit::find::{compare_names, simplify};
+pub use byo_kit::formats::count;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum State {
@@ -550,14 +551,6 @@ pub fn size(bytes: u64) -> String {
     match amount < 9.95 && unit > 0 {
         true => format!("{amount:.1} {}", UNITS[unit]),
         false => format!("{amount:.0} {}", UNITS[unit]),
-    }
-}
-
-/// `1 image` or `3 images`
-pub fn count(count: usize, one: &str) -> String {
-    match count {
-        1 => format!("1 {one}"),
-        _ => format!("{count} {one}s"),
     }
 }
 

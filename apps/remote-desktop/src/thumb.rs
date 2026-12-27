@@ -6,8 +6,6 @@ use std::path::{Path, PathBuf};
 
 use byo_kit::icons::Picture;
 
-use crate::computers;
-
 const MOST: (usize, usize) = (400, 250);
 
 #[derive(Debug, Clone, PartialEq)]
@@ -74,7 +72,7 @@ impl Thumb {
             .write_image_data(&self.rgba)
             .map_err(io::Error::other)?;
         writer.finish().map_err(io::Error::other)?;
-        computers::write(path, &data)
+        byo_kit::files::store(path, data)
     }
 
     /// Only what we have written ourselves

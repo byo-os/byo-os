@@ -45,20 +45,10 @@ fn make(from: &Path, recipe: &Recipe, to: &Path) -> Result<(), String> {
     {
         data = exif::put_into(data, &facts);
     }
-    save(to, &data).map_err(|e| {
+    byo_kit::files::store(to, &data).map_err(|e| {
         tracing::error!("can't write {}: {e}", to.display());
-        crate::trash::describe(&e)
+        byo_kit::trash::describe(&e)
     })
-}
-
-/// The whole file, or none
-fn save(path: &Path, data: &[u8]) -> std::io::Result<()> {
-    if let Some(folder) = path.parent() {
-        std::fs::create_dir_all(folder)?;
-    }
-    let half = path.with_extension("part");
-    std::fs::write(&half, data)?;
-    std::fs::rename(&half, path)
 }
 
 /// JPEG has nothing transparent, so that is white.

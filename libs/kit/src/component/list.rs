@@ -104,10 +104,7 @@ pub struct Entry {
 
 /// Where our downloads are
 pub fn own_folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    data.unwrap_or_else(|| folders::home().join(".local/share"))
-        .join("byo")
+    folders::data().join("byo")
 }
 
 pub fn all() -> &'static [Entry] {

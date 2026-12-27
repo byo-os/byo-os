@@ -167,18 +167,6 @@ struct App {
     parts: draw::Places,
 }
 
-/// Replace a file at once, so that there never is only a part of it.
-fn write(path: &Path, data: &[u8]) -> io::Result<()> {
-    let mut name = path.file_name().unwrap_or_default().to_owned();
-    name.push(format!(".new-{}", std::process::id()));
-    let new = path.with_file_name(name);
-    let result = std::fs::write(&new, data).and_then(|()| std::fs::rename(&new, path));
-    if result.is_err() {
-        let _ = std::fs::remove_file(&new);
-    }
-    result
-}
-
 /// What an answer has in a file, or in base64
 fn data_of(props: &[Prop]) -> Option<Vec<u8>> {
     if let Some(data) = get(props, "data") {
@@ -748,7 +736,7 @@ impl App {
                         self.put_copied(("picture", name), Content::Picture(data), &seat);
                     }
                     (Some(data), Use::Save(path)) => {
-                        if let Err(e) = write(&path, &data) {
+                        if let Err(e) = byo_kit::files::write(&path, &data) {
                             self.note("Couldn’t save the image", &e.to_string());
                         }
                     }

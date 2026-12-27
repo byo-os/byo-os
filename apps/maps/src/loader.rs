@@ -12,6 +12,7 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
 use byo_kit::icons::Picture;
+use byo_kit::web::{Request, is_safe, quoted};
 
 use crate::cache::{self, Facts};
 use crate::shapes::Shapes;
@@ -25,7 +26,7 @@ pub const AGENT: &str = concat!(
 );
 /// How many are asked for with one connection
 const BATCH: usize = 8;
-const LARGEST: &str = "2000000";
+const LARGEST: u64 = 2_000_000;
 /// How long to wait after something went wrong
 const OFFLINE: Duration = Duration::from_secs(10);
 const BUSY: Duration = Duration::from_secs(60);
@@ -533,12 +534,6 @@ fn take(
     }
 }
 
-/// Text in quotes in a file with settings for curl
-pub fn quoted(text: &str) -> String {
-    let text: String = text.chars().filter(|c| !c.is_control()).collect();
-    format!("\"{}\"", text.replace('\\', "\\\\").replace('"', "\\\""))
-}
-
 pub fn url_of(server: &str, tile: Tile) -> String {
     server
         .replace("{z}", &tile.z.to_string())
@@ -547,15 +542,11 @@ pub fn url_of(server: &str, tile: Tile) -> String {
 }
 
 /// Everything has to be encrypted, except for what is on this computer.
-pub fn schemes(url: &str) -> Option<&'static str> {
-    if url.starts_with("https://") {
-        return Some("=https");
-    }
-    let host = url.strip_prefix("http://")?.split('/').next()?;
-    let name = host.rsplit_once(':').map_or(host, |(name, _)| name);
-    ["localhost", "127.0.0.1", "[::1]"]
-        .contains(&name)
-        .then_some("=http,https")
+fn schemes(url: &str) -> Option<&'static str> {
+    is_safe(url).then(|| match url.starts_with("http://") {
+        true => "=http,https",
+        false => "=https",
+    })
 }
 
 /// What curl should do, in the format of its settings. It says how each one went at once, with its
@@ -565,22 +556,22 @@ fn config(urls: &[String], is_packed: bool, work: &Path, old: &[Option<Facts>]) 
     let mut all = String::new();
     for (i, (url, old)) in urls.iter().zip(old).enumerate() {
         let scheme = schemes(url)?;
+        let old = old.clone().unwrap_or_default();
+        let request = Request {
+            since: old.modified,
+            etag: old.etag,
+            largest: LARGEST,
+            ..Request::new(url, AGENT)
+        };
         if i > 0 {
             all += "next\n";
         }
         let file = |kind: &str| quoted(&work.join(format!("{i}.{kind}")).to_string_lossy());
         let lines = [
-            "silent".to_owned(),
-            "globoff".to_owned(),
+            request.settings().join("\n"),
             "location".to_owned(),
             "max-redirs = 3".to_owned(),
-            "connect-timeout = 10".to_owned(),
-            "max-time = 30".to_owned(),
-            format!("max-filesize = {LARGEST}"),
-            format!("proto = {}", quoted(scheme)),
             format!("proto-redir = {}", quoted(scheme)),
-            format!("user-agent = {}", quoted(AGENT)),
-            format!("url = {}", quoted(url)),
             format!("output = {}", file("body")),
             format!("dump-header = {}", file("head")),
             format!("write-out = \"%{{stderr}}{i} %{{http_code}}\\n\""),
@@ -590,15 +581,6 @@ fn config(urls: &[String], is_packed: bool, work: &Path, old: &[Option<Facts>]) 
         if is_packed {
             // They are kept as they come, so `compressed`, with which curl unpacks them, isn't the right thing.
             all += "header = \"Accept-Encoding: gzip\"\n";
-        }
-        let facts = old.iter().flat_map(|f| {
-            [
-                ("If-None-Match", &f.etag),
-                ("If-Modified-Since", &f.modified),
-            ]
-        });
-        for (name, value) in facts.filter(|(_, value)| !value.is_empty()) {
-            all += &format!("header = {}\n", quoted(&format!("{name}: {value}")));
         }
     }
     Some(all)

@@ -816,10 +816,7 @@ fn watch(root: &Path, sender: Sender<Input>) -> Option<notify::RecommendedWatche
 }
 
 fn folder() -> PathBuf {
-    let own = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let home = || PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".local/share");
-    let data = own.filter(|p| p.is_absolute()).unwrap_or_else(home);
-    data.join("passwords")
+    byo_kit::folders::data().join("passwords")
 }
 
 fn main() {

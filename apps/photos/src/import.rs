@@ -146,7 +146,7 @@ pub fn run(photos: &[Photo], to: &Path, folders: Folders, stop: &AtomicBool, tel
             Err(e) => {
                 tracing::warn!("can't import {}: {e}", photo.path.display());
                 let is_full = e.kind() == io::ErrorKind::StorageFull;
-                let why = crate::trash::describe(&e);
+                let why = byo_kit::trash::describe(&e);
                 trouble.get_or_insert(match is_full {
                     true => "There isn’t enough free space.".to_owned(),
                     false => format!("“{}” can’t be copied. {why}", photo.name()),

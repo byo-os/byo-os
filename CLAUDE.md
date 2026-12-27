@@ -753,7 +753,8 @@ A dialog about one window is a `sheet` of it, which hangs below its toolbar, or 
 (`sheet-look`). Apps don't have to know, but have to take `!close` like Cancel.
 
 What windows go to is a dock, a taskbar with a button for each, or icons on the desktop for those that are minimized (`style` in the domain `dock`, or `dock-look` of the theme). The first two have
-live previews of windows. See [`apps/launcher/TASKBAR.md`](apps/launcher/TASKBAR.md). Any view can show another one with
+live previews of windows. See [`apps/launcher/TASKBAR.md`](apps/launcher/TASKBAR.md). With `panel-look=taskbar` of the theme, `byo-panel` is at the end of the
+taskbar instead of the top of the screen, in a view that the launcher's `status-area` names, see [`DESKTOP.md`](services/DESKTOP.md#the-end-of-a-taskbar). Any view can show another one with
 `background-image="$view(id)"`, if it may, see [`LAYERS.md`](system/compositor/LAYERS.md#pictures-of-views).
 
 A window about a file says so with `path`. In a toolbar, its title is a `document-title`, with an icon that can be dragged. What opens
@@ -871,6 +872,13 @@ app is `byo-mailbox`, which shows HTML in an `untrusted` `web-view`. See [`servi
 `byo-help` shows our pages of help, which are Markdown files (`apps/<app>/HELP.md`, and `apps/help/pages` for everything else), and the manual
 pages of the system, in the same way. Addresses are `help:notes#write-a-note` and `man:ls(1)`. The Help menu of our apps opens their page by
 itself. If you change what an app can do, change its page, too. See [`apps/help/HELP-APP.md`](apps/help/HELP-APP.md).
+
+### Shared code
+
+Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` gets things over HTTPS (with `curl`, limits, and only from hosts
+that may be asked; `Fetch` is for tests), `files::store` and `files::write` replace a file as a whole, `folders::config`, `data` and `cache` say
+where files of programs are, `uri::encode_part` is for parts of addresses, `trash` moves files to the trash and back, and
+`formats::count` and `clock` write “3 items” and “1:02:03”.
 
 ### Small apps
 

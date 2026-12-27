@@ -17,7 +17,6 @@ mod render;
 mod scan;
 mod settings;
 mod show;
-mod trash;
 mod words;
 
 use std::collections::{BTreeSet, HashSet};
@@ -36,6 +35,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, OWN, Settings};
+use byo_kit::trash;
 use jiff::civil::Date;
 
 use draw::{Menu, Nothing, SIZES, Side};
@@ -2172,20 +2172,12 @@ fn title_of(level: Level, photo: &Photo) -> String {
     }
 }
 
-/// A folder of ours, for something that has to stay or not
-fn folder_of(variable: &str, usual: &str) -> PathBuf {
-    let own = std::env::var_os(variable).map(PathBuf::from);
-    let own = own.filter(|p| p.is_absolute());
-    let folder = own.unwrap_or_else(|| folders::home().join(usual));
-    folder.join("byo-os/photos")
-}
-
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "photos".into());
-    let library = Library::open(folder_of("XDG_DATA_HOME", ".local/share"));
-    let index = folder_of("XDG_CACHE_HOME", ".cache").join("index");
+    let library = Library::open(folders::data().join("byo-os/photos"));
+    let index = folders::cache().join("byo-os/photos/index");
     let out = SharedOut::new(io::stdout());
     let mut app = App::new(out, client, sender.clone(), library, Some(index));
     let tell = sender.clone();

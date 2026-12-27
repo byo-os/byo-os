@@ -20,10 +20,7 @@ pub struct Kept {
 
 impl Kept {
     pub fn path() -> PathBuf {
-        let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-        let data = data.filter(|d| d.is_absolute());
-        data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"))
-            .join("byo-os/calendar/reminded")
+        byo_kit::folders::data().join("byo-os/calendar/reminded")
     }
 
     pub fn parse(text: &str, now: Timestamp) -> Self {
@@ -63,11 +60,7 @@ impl Kept {
     }
 
     pub fn write(&self, path: &Path) {
-        let folder = path.parent().map(std::fs::create_dir_all);
-        let done = folder
-            .unwrap_or(Ok(()))
-            .and_then(|()| crate::store::write(path, &self.show()));
-        if let Err(e) = done {
+        if let Err(e) = byo_kit::files::store(path, self.show()) {
             tracing::warn!("can't write {}: {e}", path.display());
         }
     }

@@ -13,6 +13,7 @@ use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use byo_kit::trash;
 use serde_json::Value;
 
 use crate::disk::{self, Info, Tool};
@@ -20,7 +21,7 @@ use crate::display::{Display, Vnc};
 use crate::machine::{self, FIRMWARE, Machine};
 use crate::qemu::{self, CONTROL, Found, LOG, Program, SCREEN};
 use crate::qmp::{Heard, Qmp};
-use crate::{system, trash};
+use crate::system;
 
 /// How often to look for machines that others have added or changed
 const BETWEEN: Duration = Duration::from_secs(2);

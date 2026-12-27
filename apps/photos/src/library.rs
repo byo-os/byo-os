@@ -8,7 +8,7 @@ use std::sync::Arc;
 use jiff::civil::Date;
 
 use crate::look::Recipe;
-use crate::scan::{Photo, as_word, from_word, write};
+use crate::scan::{Photo, as_word, from_word};
 
 pub type File = Arc<Path>;
 
@@ -145,7 +145,7 @@ impl Library {
 
     fn save(&self, name: &str, text: &str) {
         let Some(folder) = &self.folder else { return };
-        if let Err(e) = write(&folder.join(name), text) {
+        if let Err(e) = byo_kit::files::store(&folder.join(name), text) {
             tracing::error!("can't write {name}: {e}");
         }
     }

@@ -763,10 +763,7 @@ fn notification(summary: &str, body: &str) -> Vec<Prop> {
 }
 
 fn folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"))
-        .join("byo-os/mail")
+    byo_kit::folders::data().join("byo-os/mail")
 }
 
 fn main() {

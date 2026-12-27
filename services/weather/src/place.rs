@@ -1,8 +1,7 @@
 //! The places that someone has added, in a file.
 
 use std::collections::BTreeSet;
-use std::io;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use serde_json::{Value, json};
 
@@ -61,21 +60,7 @@ pub struct Places {
 }
 
 pub fn path() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-    data.join("byo-os/weather/places.json")
-}
-
-/// Either all of it is there afterwards, or what was there before.
-pub fn write(path: &Path, text: &str) -> io::Result<()> {
-    if let Some(folder) = path.parent() {
-        std::fs::create_dir_all(folder)?;
-    }
-    let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let new = path.with_file_name(format!(".{name}.new"));
-    std::fs::write(&new, text)?;
-    std::fs::rename(&new, path)
+    byo_kit::folders::data().join("byo-os/weather/places.json")
 }
 
 impl Places {

@@ -1,6 +1,6 @@
 //! What is still there the next time: favorites, what was looked for, and what was shown.
 
-use std::io::{self, Write};
+use std::io;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
@@ -21,10 +21,7 @@ pub struct Saved {
 }
 
 pub fn path() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-    data.join("byo-os/maps/places.json")
+    byo_kit::folders::data().join("byo-os/maps/places.json")
 }
 
 fn write_spot(spot: &Spot) -> Value {
@@ -107,14 +104,7 @@ impl Saved {
     }
 
     pub fn store(&self, path: &Path) -> io::Result<()> {
-        if let Some(folder) = path.parent() {
-            std::fs::create_dir_all(folder)?;
-        }
-        let new = path.with_extension("new");
-        let mut file = std::fs::File::create(&new)?;
-        file.write_all(self.write().as_bytes())?;
-        file.sync_all()?;
-        std::fs::rename(new, path)
+        byo_kit::files::store(path, self.write())
     }
 
     pub fn add_recent(&mut self, spot: &Spot) {

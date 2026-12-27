@@ -13,10 +13,7 @@ pub struct Copies(PathBuf);
 
 impl Copies {
     pub fn new() -> Self {
-        let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-        let cache = cache.filter(|c| c.is_absolute());
-        let cache = cache.unwrap_or_else(|| byo_kit::folders::home().join(".cache"));
-        Self::at(cache.join("byo-os/versions"))
+        Self::at(byo_kit::folders::cache().join("byo-os/versions"))
     }
 
     pub fn at(folder: PathBuf) -> Self {

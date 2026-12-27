@@ -1,10 +1,10 @@
 //! A machine: a folder with `machine.toml`, which people can also edit, and its disk.
 
 use std::fs::{self, File};
-use std::io::{self, Write as _};
+use std::io;
 use std::path::{Path, PathBuf};
 
-use byo_kit::folders;
+use byo_kit::{files, folders};
 use toml_edit::{Array, DocumentMut, Item, Value};
 
 pub const FILE: &str = "machine.toml";
@@ -319,7 +319,7 @@ impl Machine {
             }
             Err(e) => return Err(format!("Couldn’t read “{FILE}”: {e}")),
         };
-        replace(&path, &new).map_err(|e| format!("Couldn’t save “{FILE}”: {e}"))
+        files::write(&path, new).map_err(|e| format!("Couldn’t save “{FILE}”: {e}"))
     }
 }
 
@@ -386,15 +386,6 @@ fn read(path: &Path) -> io::Result<String> {
         .take(MOST_BYTES)
         .read_to_string(&mut text)?;
     Ok(text)
-}
-
-/// Either the old file or the new one is there, whatever happens.
-fn replace(path: &Path, text: &str) -> io::Result<()> {
-    let new = path.with_extension("new");
-    let mut file = File::create(&new)?;
-    file.write_all(text.as_bytes())?;
-    file.sync_all()?;
-    fs::rename(new, path)
 }
 
 pub fn name_of(folder: &Path) -> String {

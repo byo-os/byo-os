@@ -7,16 +7,13 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use jiff::fmt::rfc2822::DateTimeParser;
+use byo_kit::web::Reply;
 use jiff::{SignedDuration, Timestamp};
 use serde_json::{Value, json};
 
 use crate::forecast::Forecast;
-use crate::place::{At, write};
+use crate::place::At;
 use crate::provider::Provider;
-use crate::web::Reply;
-
-static DATES: DateTimeParser = DateTimeParser::new();
 
 /// Longer than that is a mistake, or someone has changed the clock. In seconds, as all here
 const LONGEST: i64 = 7 * 86400;
@@ -74,10 +71,6 @@ fn after(time: Timestamp, seconds: i64) -> Timestamp {
     later.unwrap_or(time)
 }
 
-fn header_time(reply: &Reply, name: &str) -> Option<Timestamp> {
-    DATES.parse_timestamp(reply.header(name)?).ok()
-}
-
 impl Kept {
     pub fn may_ask(&self, now: Timestamp) -> bool {
         self.next.is_none_or(|next| next <= now)
@@ -120,9 +113,7 @@ impl Kept {
                 provider.label()
             );
         }
-        let hold = header_time(&reply, "retry-after").map(|t| t.as_second() - now.as_second());
-        let hold = hold.or_else(|| reply.header("retry-after")?.parse().ok());
-        let hold = hold.unwrap_or(0).clamp(0, LONGEST);
+        let hold = reply.wait(now).unwrap_or(0).min(LONGEST);
         let twice = |first: i64, most: i64| (first << self.failures.min(10)).min(most).max(hold);
         match reply.status {
             200 | 203 => match provider.read(&reply.body) {
@@ -168,10 +159,10 @@ impl Kept {
 
     /// Until `Expires`. If the clock here is wrong, `Date` still says how long that is.
     fn lifetime(&self, reply: &Reply, now: Timestamp) -> i64 {
-        let Some(expires) = header_time(reply, "expires") else {
+        let Some(expires) = reply.time("expires") else {
             return 0;
         };
-        let date = header_time(reply, "date").unwrap_or(now);
+        let date = reply.time("date").unwrap_or(now);
         let since = |time: Timestamp| expires.as_second() - time.as_second();
         since(now).max(since(date)).clamp(0, LONGEST)
     }
@@ -218,15 +209,11 @@ pub struct Cache {
 }
 
 pub fn folder() -> PathBuf {
-    let home = byo_kit::folders::home();
-    if cfg!(target_os = "macos") {
-        return home.join("Library/Caches/byo-os/weather");
-    }
-    let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-    let cache = cache.filter(|c| c.is_absolute());
-    cache
-        .unwrap_or_else(|| home.join(".cache"))
-        .join("byo-os/weather")
+    let cache = match cfg!(target_os = "macos") {
+        true => byo_kit::folders::home().join("Library/Caches"),
+        false => byo_kit::folders::cache(),
+    };
+    cache.join("byo-os/weather")
 }
 
 /// What is kept for a place is called. Two that are close to each other share it.
@@ -266,7 +253,7 @@ impl Cache {
             return;
         };
         let path = Self::path(&self.folder, name);
-        if let Err(e) = write(&path, &kept.show()) {
+        if let Err(e) = byo_kit::files::store(&path, kept.show()) {
             tracing::warn!("can't write {}: {e}", path.display());
         }
     }

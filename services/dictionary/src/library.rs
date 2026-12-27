@@ -233,9 +233,7 @@ pub struct Folders {
 impl Folders {
     pub fn new() -> Self {
         let var = |name| std::env::var(name).ok().filter(|v: &String| !v.is_empty());
-        let own = var("XDG_DATA_HOME").map(PathBuf::from);
-        let own = own.filter(|p| p.is_absolute());
-        let own = own.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
+        let own = byo_kit::folders::data();
         let all = var("XDG_DATA_DIRS").unwrap_or_else(|| "/usr/local/share:/usr/share".into());
         // Homebrew isn't in there on a Mac.
         let all = all.split(':').chain(["/opt/homebrew/share"]);

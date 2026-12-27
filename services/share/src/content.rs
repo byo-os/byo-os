@@ -314,10 +314,7 @@ pub fn file_name(name: &str) -> String {
 
 /// Where files are that only exist to be shared
 pub fn folder() -> PathBuf {
-    let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-    let cache = cache.filter(|c| c.is_absolute());
-    let cache = cache.unwrap_or_else(|| byo_kit::folders::home().join(".cache"));
-    cache.join("byo-os/share")
+    byo_kit::folders::cache().join("byo-os/share")
 }
 
 /// A copy of a file that has this name. It isn't a link, as someone may change it.

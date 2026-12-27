@@ -1,15 +1,11 @@
 //! What is still there the next time: the game, with all moves, and what Vegas has won or cost so far.
 
-use std::io::{self, Write};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use crate::game::{Game, Move, Pile, Rules, Scoring, Step};
 
 pub fn path() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-    data.join("byo-os/solitaire/game.txt")
+    byo_kit::folders::data().join("byo-os/solitaire/game.txt")
 }
 
 fn pile_name(pile: Pile) -> String {
@@ -117,17 +113,6 @@ pub fn read(text: &str) -> (Option<Game>, i32) {
     (read(), bank)
 }
 
-/// Either all of it is there, or what was there before.
-pub fn store(path: &Path, text: &str) -> io::Result<()> {
-    let folder = path.parent().unwrap_or(Path::new("/"));
-    std::fs::create_dir_all(folder)?;
-    let new = path.with_extension("new");
-    let mut file = std::fs::File::create(&new)?;
-    file.write_all(text.as_bytes())?;
-    file.sync_all()?;
-    std::fs::rename(new, path)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -170,16 +155,5 @@ mod tests {
         }
         assert!(read(&text.replace("moves ", "moves d=0")).0.is_some());
         assert_eq!(read(""), (None, 0));
-    }
-
-    #[test]
-    fn files() {
-        let folder = std::env::temp_dir().join(format!("byo-solitaire-{}", std::process::id()));
-        let path = folder.join("a/game.txt");
-        store(&path, "one").unwrap();
-        store(&path, "two").unwrap();
-        assert_eq!(std::fs::read_to_string(&path).unwrap(), "two");
-        assert_eq!(std::fs::read_dir(folder.join("a")).unwrap().count(), 1);
-        std::fs::remove_dir_all(folder).unwrap();
     }
 }

@@ -3,8 +3,9 @@
 //! The address itself isn't sent to anyone, only its domain. What was found is shown to people before the
 //! password goes there.
 
-use std::io::Read;
-use std::process::{Command, Stdio};
+use std::time::Duration;
+
+use byo_kit::web::{Curl, Fetch, Hosts, Request};
 
 use crate::dns;
 use crate::net::{Security, Server};
@@ -241,29 +242,17 @@ pub struct Net;
 
 impl Look for Net {
     fn fetch(&self, url: &str) -> Option<Vec<u8>> {
-        // `-q` comes first, so that nobody's settings count.
-        let mut curl = Command::new("curl")
-            .args(["-q", "--silent", "--fail", "--globoff", "--location"])
-            .args([
-                "--max-redirs",
-                "3",
-                "--connect-timeout",
-                "5",
-                "--max-time",
-                "10",
-            ])
-            .args(["--proto", "=https", "--proto-redir", "=https"])
-            .args(["--max-filesize", &LARGEST.to_string()])
-            .args(["--url", url])
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null())
-            .spawn()
-            .ok()?;
-        let mut data = Vec::new();
-        let read = curl.stdout.take()?.take(LARGEST).read_to_end(&mut data);
-        let status = curl.wait().ok()?;
-        (read.is_ok() && status.success()).then_some(data)
+        let request = Request {
+            // Many providers have it on the server of somebody else.
+            hosts: Hosts::Any,
+            moves: 3,
+            largest: LARGEST,
+            connect: Duration::from_secs(5),
+            time: Duration::from_secs(10),
+            ..Request::new(url, "byo-mail")
+        };
+        let reply = Curl.get(&request).ok()?;
+        (200..300).contains(&reply.status).then_some(reply.body)
     }
 
     fn service(&self, service: &str, domain: &str) -> Option<(String, u16)> {

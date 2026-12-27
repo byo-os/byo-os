@@ -302,11 +302,6 @@ pub fn read(folders: &[PathBuf]) -> Vec<Target> {
     targets
 }
 
-fn encoded(text: &str) -> String {
-    // A slash would be fine in some places, but not in all.
-    uri::encode(text.as_bytes()).replace('/', "%2F")
-}
-
 /// Put what is given into the place of each name, in one pass, so that nothing of it is taken for a name itself.
 fn fill(template: &str, value: impl Fn(&str) -> Option<String>) -> String {
     let mut out = String::new();
@@ -338,7 +333,7 @@ pub fn address(template: &str, given: &Given) -> String {
             "{title}" => Some(&given.title),
             _ => return None,
         };
-        Some(value.map(|v| encoded(v)).unwrap_or_default())
+        Some(value.map(|v| uri::encode_part(v)).unwrap_or_default())
     })
 }
 
@@ -349,9 +344,9 @@ pub fn mailto(given: &Given, to: &str) -> String {
     let fields = fields.iter().filter(|(_, text)| !text.is_empty());
     // It has lines as those of mail.
     let lines = |text: &str| text.replace("\r\n", "\n").replace('\n', "\r\n");
-    let fields = fields.map(|(name, text)| format!("{name}={}", encoded(&lines(text))));
+    let fields = fields.map(|(name, text)| format!("{name}={}", uri::encode_part(&lines(text))));
     let fields: Vec<_> = fields.collect();
-    let to = encoded(to).replace("%40", "@");
+    let to = uri::encode_part(to).replace("%40", "@");
     match fields.is_empty() {
         true => format!("mailto:{to}"),
         false => format!("mailto:{to}?{}", fields.join("&")),

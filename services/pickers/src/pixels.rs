@@ -147,9 +147,7 @@ fn converted(path: &Path) -> Option<Vec<u8>> {
 
 /// Where results are that apps haven't taken yet. Only this person can look into it.
 pub fn private_folder() -> PathBuf {
-    let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-    let cache = cache.filter(|c| c.is_absolute());
-    let cache = cache.unwrap_or_else(|| byo_kit::folders::home().join(".cache"));
+    let cache = byo_kit::folders::cache();
     let folder = cache.join("byo-os/pickers");
     use std::os::unix::fs::{DirBuilderExt as _, PermissionsExt as _};
     let mut builder = std::fs::DirBuilder::new();

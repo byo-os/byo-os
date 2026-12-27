@@ -7,10 +7,7 @@ license.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
-# When something was moved to the trash
-jiff = "0.2"
 memmap2 = "0.9"
-rustix = { version = "1", features = ["fs", "process"] }
 sysinfo = { version = "0.39.6", default-features = false, features = ["disk"] }
 tracing.workspace = true
 tracing-subscriber.workspace = true

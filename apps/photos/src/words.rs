@@ -1,13 +1,7 @@
 //! How dates, numbers and places are written.
 
+pub use byo_kit::formats::count;
 use jiff::civil::DateTime;
-
-pub fn count(count: usize, one: &str) -> String {
-    match count {
-        1 => format!("1 {one}"),
-        count => format!("{count} {one}s"),
-    }
-}
 
 /// How many of what: only photos, only videos, or both
 pub fn items(photos: usize, videos: usize) -> String {
@@ -33,11 +27,7 @@ pub fn time(date: DateTime) -> String {
 
 /// `1:05`, or `1:01:05`
 pub fn length(seconds: u32) -> String {
-    let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
-    match hours {
-        0 => format!("{minutes}:{seconds:02}"),
-        hours => format!("{hours}:{minutes:02}:{seconds:02}"),
-    }
+    byo_kit::formats::clock(seconds.into())
 }
 
 /// `38.722° N, 9.139° W`

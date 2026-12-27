@@ -2,6 +2,7 @@
 //!
 //! Whoever adds one has to read its terms, and say in `WALLPAPERS.md` how they are met.
 
+use byo_kit::uri;
 use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
 
@@ -132,16 +133,7 @@ pub fn link(url: &str) -> String {
         _ => url.to_owned(),
     };
     let is_good = url.starts_with("https://") && !url.contains(|c: char| c.is_control());
-    is_good.then(|| escaped(&url)).unwrap_or_default()
-}
-
-/// Some addresses have spaces and letters in them that have to be written in another way.
-pub fn escaped(url: &str) -> String {
-    let one = |b: u8| match b.is_ascii_graphic() {
-        true => char::from(b).to_string(),
-        false => format!("%{b:02X}"),
-    };
-    url.bytes().map(one).collect()
+    is_good.then(|| uri::ascii(&url)).unwrap_or_default()
 }
 
 /// One line of text from what can be HTML, without what is too long
@@ -253,8 +245,8 @@ mod tests {
             let today = jiff::civil::date(2026, 12, 27);
             for (topic, _) in source.topics() {
                 let url = source.list(topic, &source.first(topic, today), (3456, 2234));
-                assert_eq!(crate::web::host(&url).as_deref(), Some(source.host()));
-                assert_eq!(escaped(&url), url);
+                assert_eq!(byo_kit::web::host(&url).as_deref(), Some(source.host()));
+                assert_eq!(uri::ascii(&url), url);
             }
         }
         assert!(find("off").is_none());

@@ -14,8 +14,8 @@ mod model;
 mod objects;
 
 use std::collections::BTreeMap;
-use std::io::{self, Write};
-use std::path::{Path, PathBuf};
+use std::io;
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
@@ -88,21 +88,6 @@ pub struct App {
     next: Option<Instant>,
     copied: String,
     look: Look,
-}
-
-/// Write a file so that there is either the old or the new one, whatever happens.
-fn write(path: &Path, text: &str) -> io::Result<()> {
-    let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let new = path.with_file_name(format!(".{name}.{}", std::process::id()));
-    let written = std::fs::File::create(&new).and_then(|mut file| {
-        file.write_all(text.as_bytes())?;
-        file.sync_all()?;
-        std::fs::rename(&new, path)
-    });
-    if written.is_err() {
-        let _ = std::fs::remove_file(&new);
-    }
-    written
 }
 
 impl App {
@@ -347,7 +332,7 @@ impl App {
             true => model::report_json(&sections, &when, report.with_private),
             false => model::report_text(&sections, &when, report.with_private),
         };
-        if let Err(e) = write(&report.path, &text) {
+        if let Err(e) = byo_kit::files::write(&report.path, &text) {
             tracing::error!("can't write {}: {e}", report.path.display());
             let props = [
                 val("app", "Device Info"),

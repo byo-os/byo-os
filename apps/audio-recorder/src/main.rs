@@ -18,12 +18,11 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop, mime};
 use byo_capture::sound::{self, Choice};
-use byo_capture::trash;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::{context, share, uri};
+use byo_kit::{context, share, trash, uri};
 
 use crate::library::Recording;
 use crate::record::{Quality, Recorder, Said};

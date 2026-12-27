@@ -1,10 +1,10 @@
 use std::sync::{Arc, Mutex};
 
 use byo_kit::out::test_out;
+use byo_kit::web::Reply;
 
 use super::*;
 use crate::provider::EXAMPLE;
-use crate::web::Reply;
 
 /// Only writes down what would be asked.
 #[derive(Clone, Default)]

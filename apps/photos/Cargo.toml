@@ -11,6 +11,5 @@ byo-kit.workspace = true
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
 jiff = "0.2"
 memmap2 = "0.9"
-rustix = { version = "1", features = ["fs", "process"] }
 tracing.workspace = true
 tracing-subscriber.workspace = true

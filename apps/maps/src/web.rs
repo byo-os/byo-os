@@ -5,20 +5,19 @@
 //! sent while someone types.
 
 use std::collections::HashMap;
-use std::process::{Command, Stdio};
 use std::sync::mpsc::{Receiver, Sender, channel};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use byo_kit::uri::encode;
+use byo_kit::web::{Curl, Fetch, Pace, Reply, Request, Trouble};
 use serde_json::Value;
 
 use crate::geo::{Area, Place};
-use crate::loader::{AGENT, schemes};
+use crate::loader::AGENT;
 
 const BETWEEN: Duration = Duration::from_millis(1100);
 /// How many places to ask for
 const RESULTS: usize = 12;
-const LARGEST: &str = "8000000";
 /// How many answers are kept, so that nobody has to be asked again
 const KEPT: usize = 100;
 
@@ -488,21 +487,19 @@ pub fn start(tell: impl Fn(Answer) + Send + 'static) -> Sender<Question> {
 
 fn run(questions: &Receiver<Question>, tell: impl Fn(Answer)) {
     let mut known: HashMap<String, Vec<u8>> = HashMap::new();
-    let mut last: Option<Instant> = None;
+    let mut pace = Pace::new(BETWEEN);
     while let Ok(first) = questions.recv() {
         let mut question = questions.try_iter().last().unwrap_or(first);
-        if !known.contains_key(&question.url)
-            && let Some(rest) = last.and_then(|l| BETWEEN.checked_sub(l.elapsed()))
-        {
-            std::thread::sleep(rest);
+        if !known.contains_key(&question.url) {
+            pace.wait();
             question = questions.try_iter().last().unwrap_or(question);
         }
         let Question { id, url } = question;
         let result = match known.get(&url) {
             Some(data) => Ok(data.clone()),
             None => {
-                let result = get(&url);
-                last = Some(Instant::now());
+                let result = get(url.clone());
+                pace.note();
                 result
             }
         };
@@ -516,33 +513,20 @@ fn run(questions: &Receiver<Question>, tell: impl Fn(Answer)) {
     }
 }
 
-fn get(url: &str) -> Result<Vec<u8>, String> {
-    let scheme = schemes(url).ok_or("The server address isn’t encrypted")?;
-    let output = Command::new("curl")
-        // First, so that nobody's settings count. It doesn't go to where the server sends it, as people
-        // have only agreed to this one.
-        .args(["-q", "--silent", "--globoff", "--connect-timeout", "10"])
-        .args(["--max-time", "30", "--max-filesize", LARGEST])
-        .args(["--proto", scheme])
-        .args(["--user-agent", AGENT])
-        .args(["--write-out", "\\n%{http_code}", "--url", url])
-        .stdin(Stdio::null())
-        .stderr(Stdio::null())
-        .output()
-        .map_err(|e| format!("curl: {e}"))?;
-    read_answer(output.stdout)
+/// It doesn't go to where the server sends it, as people have only agreed to this one.
+fn get(url: String) -> Result<Vec<u8>, String> {
+    match Curl.get(&Request::new(url, AGENT)) {
+        Ok(reply) => judge(reply),
+        Err(Trouble::NotAllowed) => Err("The server address isn’t encrypted".into()),
+        Err(_) => Err("The server can’t be reached".into()),
+    }
 }
 
-/// What `--write-out` adds is after the last line break.
-fn read_answer(mut data: Vec<u8>) -> Result<Vec<u8>, String> {
-    let end = data.iter().rposition(|b| *b == b'\n').unwrap_or(0);
-    let status = data.split_off(end);
-    let status = String::from_utf8_lossy(&status).trim().parse().unwrap_or(0);
-    match status {
-        200 => Ok(data),
+fn judge(reply: Reply) -> Result<Vec<u8>, String> {
+    match reply.status {
+        200 => Ok(reply.body),
         // OSRM says why there is no way.
-        400 if data.starts_with(b"{") => Ok(data),
-        0 => Err("The server can’t be reached".into()),
+        400 if reply.body.starts_with(b"{") => Ok(reply.body),
         300..=399 => Err("The server is no longer at this address".into()),
         403 => Err("The server refused access to this app".into()),
         429 => Err("The server is busy. Try again later.".into()),
@@ -772,10 +756,10 @@ mod tests {
 
     #[test]
     fn answers() {
-        assert_eq!(read_answer(b"[1]\n\n200".to_vec()), Ok(b"[1]\n".to_vec()));
-        assert!(read_answer(b"\n000".to_vec()).is_err());
-        assert!(read_answer(b"{}\n400".to_vec()).is_ok());
-        assert!(read_answer(b"no\n400".to_vec()).is_err());
-        assert!(read_answer(Vec::new()).is_err());
+        let judge = |status, body: &[u8]| judge(Reply::of(status, &[], body));
+        assert_eq!(judge(200, b"[1]\n"), Ok(b"[1]\n".to_vec()));
+        assert!(judge(302, b"").is_err());
+        assert!(judge(400, b"{}").is_ok());
+        assert!(judge(400, b"no").is_err());
     }
 }

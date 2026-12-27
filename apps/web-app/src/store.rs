@@ -1,9 +1,10 @@
 //! The apps that were made from websites, as files: what is known about each, its icon, and the `.desktop` file that makes
 //! it an app for everyone else.
 
-use std::io::{self, Write};
+use std::io;
 use std::path::{Path, PathBuf};
 
+use byo_kit::files::write;
 use byo_webview::url::Url;
 use serde_json::{Value, json};
 
@@ -140,15 +141,6 @@ fn escaped(value: &str) -> String {
     out
 }
 
-/// Others never see half of a file.
-fn write(path: &Path, data: &[u8]) -> io::Result<()> {
-    let new = path.with_extension("new");
-    let mut file = std::fs::File::create(&new)?;
-    file.write_all(data)?;
-    file.sync_all()?;
-    std::fs::rename(new, path)
-}
-
 /// Where all of them are
 #[derive(Debug, Clone)]
 pub struct Store {
@@ -163,9 +155,7 @@ impl Store {
 
     /// That of the user
     pub fn of_user() -> Self {
-        let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-        let data = data.filter(|d| d.is_absolute());
-        Self::new(data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share")))
+        Self::new(byo_kit::folders::data())
     }
 
     fn folder(&self, id: &str) -> PathBuf {
@@ -195,7 +185,7 @@ impl Store {
         let app = App::new(&found.manifest, name);
         let folder = self.folder(&app.id);
         std::fs::create_dir_all(&folder)?;
-        write(&folder.join("app.json"), app.write().as_bytes())?;
+        write(&folder.join("app.json"), app.write())?;
         let icon = folder.join("icon.png");
         let icon = match &found.icon {
             Some(data) => {
@@ -207,7 +197,7 @@ impl Store {
         // This is what others see, so the rest has to be there.
         let entry = self.entry(&app.id);
         entry.parent().map_or(Ok(()), std::fs::create_dir_all)?;
-        write(&entry, app.entry(icon.as_deref()).as_bytes())?;
+        write(&entry, app.entry(icon.as_deref()))?;
         Ok(app)
     }
 

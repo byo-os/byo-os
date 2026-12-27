@@ -87,7 +87,7 @@ impl Presets {
     }
 
     fn store(&self) {
-        let written = crate::saved::write_file(&Self::path(), self.write().as_bytes());
+        let written = byo_kit::files::store(&Self::path(), self.write().as_bytes());
         if let Err(e) = written {
             tracing::warn!("can't keep how to print: {e}");
         }
@@ -935,13 +935,13 @@ fn write(wish: &Wish, control: &Control, tell: &dyn Fn(Said)) -> Result<(), Stri
     })?;
     let printer = match &wish.to {
         Where::File(path) => {
-            return crate::saved::write_over(path, &data)
+            return byo_kit::files::write(path, &data)
                 .map_err(|e| format!("The file can’t be saved: {e}"));
         }
         Where::Printer(printer) => printer,
     };
     let file = pixels::temporary("pdf");
-    crate::saved::write_file(&file, &data)
+    byo_kit::files::store(&file, &data)
         .map_err(|e| format!("The print job can’t be prepared: {e}"))?;
     // The printing system makes a copy of it.
     let job = printers::print(&file, &wish.settings, printer, &wish.title);

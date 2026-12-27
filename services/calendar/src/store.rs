@@ -8,6 +8,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
+use byo_kit::files::write;
 use jiff::civil::{Date, DateTime};
 use jiff::tz::{Offset, TimeZone};
 use jiff::{Span, Timestamp, ToSpan, Zoned};
@@ -546,22 +547,8 @@ pub struct Store {
     pub calendars: Vec<Calendar>,
 }
 
-/// Write a file so that it is either the old or the new one, even if the power fails.
-pub fn write(path: &Path, text: &str) -> io::Result<()> {
-    use std::io::Write;
-    let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let new = path.with_file_name(format!(".{name}.new"));
-    let mut file = std::fs::File::create(&new)?;
-    file.write_all(text.as_bytes())?;
-    file.sync_all()?;
-    std::fs::rename(&new, path)
-}
-
 fn write_all(path: &Path, roots: &[Component]) -> io::Result<()> {
-    write(
-        path,
-        &roots.iter().map(Component::write).collect::<String>(),
-    )
+    write(path, roots.iter().map(Component::write).collect::<String>())
 }
 
 /// An ID for something that nobody else has made
@@ -1066,15 +1053,11 @@ impl Store {
     /// Where calendars are: where other programs that use such folders have them, if that is
     /// there
     pub fn folder() -> PathBuf {
-        let home = byo_kit::folders::home();
-        let common = home.join(".calendars");
+        let common = byo_kit::folders::home().join(".calendars");
         if common.is_dir() {
             return common;
         }
-        let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-        let data = data.filter(|d| d.is_absolute());
-        data.unwrap_or_else(|| home.join(".local/share"))
-            .join("calendars")
+        byo_kit::folders::data().join("calendars")
     }
 
     pub fn new(root: PathBuf) -> Self {
@@ -1309,7 +1292,7 @@ impl Store {
                     if let Some(folder) = path.parent() {
                         std::fs::create_dir_all(folder)?;
                     }
-                    write(&path, &String::from_utf8_lossy(&content))?;
+                    write(&path, content)?;
                 }
                 None if path.exists() => std::fs::remove_file(&path)?,
                 None => {}

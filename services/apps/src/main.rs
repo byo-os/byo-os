@@ -8,7 +8,7 @@ mod exe;
 mod running;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::io::{self, Read, Write};
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
@@ -150,16 +150,8 @@ fn terminal() -> Option<Vec<String>> {
     Some(std::iter::once(found.0.to_owned()).chain(more).collect())
 }
 
-/// Where settings are, with ours as the first.
-fn settings() -> PathBuf {
-    let folder = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
-    folder.filter(|f| f.is_absolute()).unwrap_or_else(|| {
-        PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config")
-    })
-}
-
 fn default_files() -> Vec<PathBuf> {
-    let own = settings();
+    let own = byo_kit::folders::config();
     let shared = std::env::var("XDG_CONFIG_DIRS").unwrap_or_default();
     let shared = if shared.is_empty() {
         "/etc/xdg"
@@ -481,13 +473,16 @@ impl Apps {
                 if kind.contains(['=', '\n', '[']) {
                     return Err("invalid".into());
                 }
-                let file = settings().join("mimeapps.list");
+                let file = byo_kit::folders::config().join("mimeapps.list");
                 let content = match std::fs::read_to_string(&file) {
                     Err(e) if e.kind() == io::ErrorKind::NotFound => String::new(),
                     content => content.map_err(|e| e.to_string())?,
                 };
                 let content = defaults::with_default(&content, kind, app);
-                write(&file, &content).map_err(|e| e.to_string())?;
+                if let Some(folder) = file.parent() {
+                    std::fs::create_dir_all(folder).map_err(|e| e.to_string())?;
+                }
+                byo_kit::files::write(&file, &content).map_err(|e| e.to_string())?;
                 self.defaults = Defaults::read(&default_files());
                 Ok(Some(Vec::new()))
             }
@@ -673,20 +668,6 @@ fn kinds_of(item: &str) -> Vec<String> {
         read.map_or(types::UNKNOWN, |_| types::by_content(&start))
     });
     types::with_parents(kind)
-}
-
-/// Replace a file, so that others never see half of it.
-fn write(file: &Path, content: &str) -> io::Result<()> {
-    if let Some(folder) = file.parent() {
-        std::fs::create_dir_all(folder)?;
-    }
-    // It may be a link, as some keep their settings elsewhere.
-    let file = file.canonicalize().unwrap_or_else(|_| file.to_owned());
-    let new = file.with_extension("list.new");
-    let mut out = std::fs::File::create(&new)?;
-    out.write_all(content.as_bytes())?;
-    out.sync_all()?;
-    std::fs::rename(new, file)
 }
 
 fn watch(sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {

@@ -141,10 +141,10 @@ pub fn from_magnet(link: &str) -> Option<New> {
     let mut clean = format!("magnet:?xt=urn:btih:{hash}");
     let name = name.filter(|n| !n.trim().is_empty());
     if let Some(name) = &name {
-        clean += &format!("&dn={}", escape(name));
+        clean += &format!("&dn={}", uri::encode_part(name));
     }
     for tracker in &trackers {
-        clean += &format!("&tr={}", escape(tracker));
+        clean += &format!("&tr={}", uri::encode_part(tracker));
     }
     Some(New {
         source: Source::Magnet(clean),
@@ -161,11 +161,7 @@ pub fn link_to(hash: &str, name: &str) -> String {
         64 => "btmh:1220",
         _ => "btih:",
     };
-    format!("magnet:?xt=urn:{kind}{hash}&dn={}", escape(name))
-}
-
-fn escape(text: &str) -> String {
-    uri::encode(text.as_bytes()).replace('/', "%2F")
+    format!("magnet:?xt=urn:{kind}{hash}&dn={}", uri::encode_part(name))
 }
 
 #[cfg(test)]

@@ -24,7 +24,7 @@ pub fn meant(text: &str) -> Option<String> {
         return None;
     }
     if text.starts_with('/') && std::path::Path::new(text).exists() {
-        return Some(format!("file://{}", encode_path(text)));
+        return Some(format!("file://{}", uri::encode(text.as_bytes())));
     }
     if let Some((scheme, rest)) = text.split_once(':') {
         let scheme = scheme.to_lowercase();
@@ -72,15 +72,8 @@ pub fn meant(text: &str) -> Option<String> {
     is_host.then(|| format!("{}://{text}", if is_near { "http" } else { "https" }))
 }
 
-fn encode_path(path: &str) -> String {
-    path.split('/')
-        .map(|part| uri::encode(part.as_bytes()))
-        .collect::<Vec<_>>()
-        .join("/")
-}
-
 pub fn of_file(path: &str) -> String {
-    format!("file://{}", encode_path(path))
+    format!("file://{}", uri::encode(path.as_bytes()))
 }
 
 pub fn search(engine: &str, text: &str) -> String {
@@ -90,16 +83,7 @@ pub fn search(engine: &str, text: &str) -> String {
         .unwrap_or(&ENGINES[0]);
     found
         .1
-        .replace("%s", &encode_all(text.trim().trim_start_matches('?')))
-}
-
-/// Also the slash, which means something in an address
-fn encode_all(text: &str) -> String {
-    uri::encode(text.as_bytes())
-        .replace('/', "%2F")
-        .replace('&', "%26")
-        .replace('+', "%2B")
-        .replace('#', "%23")
+        .replace("%s", &uri::encode_part(text.trim().trim_start_matches('?')))
 }
 
 /// The scheme, and the host with its port

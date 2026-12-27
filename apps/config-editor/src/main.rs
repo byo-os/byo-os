@@ -116,15 +116,6 @@ fn now() -> Datetime {
     now.parse().expect("that is how it is written")
 }
 
-/// So that nobody ever finds half of it
-fn write(path: &FilePath, text: &str) -> io::Result<()> {
-    let mut name = path.file_name().unwrap_or_default().to_owned();
-    name.push(format!(".new-{}", std::process::id()));
-    let new = path.with_file_name(name);
-    std::fs::write(&new, text)?;
-    std::fs::rename(&new, path)
-}
-
 impl App {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
@@ -1223,7 +1214,7 @@ impl App {
                 match path.filter(|_| kind == "select").map(FilePath::new) {
                     Some(path) if id == "import" => self.import(path),
                     Some(path) => {
-                        if let Err(e) = write(path, &self.export) {
+                        if let Err(e) = byo_kit::files::write(path, &self.export) {
                             self.note("The settings couldn’t be exported", &e.to_string());
                         }
                     }

@@ -10,9 +10,6 @@ mod qemu;
 mod qmp;
 mod settings;
 mod system;
-#[allow(dead_code)] // Nothing is taken back from there here.
-#[path = "../../../services/capture/src/trash.rs"]
-mod trash;
 
 use std::collections::{HashMap, HashSet};
 use std::io;
@@ -295,10 +292,7 @@ fn data_of(props: &[Prop], limit: u64) -> Option<String> {
 
 /// Where machines are if nobody has chosen another folder
 fn usual_place() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| folders::home().join(".local/share"));
-    data.join("byo-os/machines")
+    folders::data().join("byo-os/machines")
 }
 
 impl App {

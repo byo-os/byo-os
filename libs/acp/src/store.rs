@@ -2,11 +2,11 @@
 //! them is only with the agents.
 
 use std::collections::BTreeMap;
-use std::fs::{self, File};
-use std::io::{self, Write};
-use std::os::unix::fs::OpenOptionsExt;
-use std::path::{Path, PathBuf};
+use std::fs;
+use std::io;
+use std::path::PathBuf;
 
+use byo_kit::files::store;
 use serde_json::{Value, json};
 
 use crate::agents::{self, Agent};
@@ -74,29 +74,9 @@ pub fn read_sessions(text: &str) -> Vec<Known> {
     all.filter_map(one).collect()
 }
 
-/// Only for the one whom it belongs to
-fn save(path: &Path, text: &str) -> io::Result<()> {
-    if let Some(folder) = path.parent() {
-        fs::create_dir_all(folder)?;
-    }
-    let new = path.with_extension("new");
-    let mut file = File::options()
-        .write(true)
-        .create(true)
-        .truncate(true)
-        .mode(0o600)
-        .open(&new)?;
-    file.write_all(text.as_bytes())?;
-    file.sync_all()?;
-    fs::rename(&new, path)
-}
-
 impl Store {
     pub fn folder() -> PathBuf {
-        let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-        let data = data.filter(|d| d.is_absolute());
-        let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-        data.join("byo-os/agents")
+        byo_kit::folders::data().join("byo-os/agents")
     }
 
     pub fn new(folder: PathBuf) -> Self {
@@ -123,7 +103,7 @@ impl Store {
     }
 
     pub fn save_agents(&self, all: &[Agent]) -> io::Result<()> {
-        save(&self.folder.join("agents.json"), &agents::write(all))
+        store(&self.folder.join("agents.json"), agents::write(all))
     }
 
     pub fn sessions(&mut self) -> Vec<Known> {
@@ -137,7 +117,7 @@ impl Store {
 
     pub fn save_chosen(&self, chosen: &Chosen) {
         let text = format!("{:#}\n", json!(chosen));
-        if let Err(e) = save(&self.folder.join("options.json"), &text) {
+        if let Err(e) = store(&self.folder.join("options.json"), &text) {
             tracing::warn!("can't save the options of agents: {e}");
         }
     }
@@ -147,7 +127,7 @@ impl Store {
         if text == self.sessions || (all.is_empty() && self.sessions.is_empty()) {
             return;
         }
-        if let Err(e) = save(&self.folder.join("sessions.json"), &text) {
+        if let Err(e) = store(&self.folder.join("sessions.json"), &text) {
             tracing::warn!("can't save which sessions there are: {e}");
         }
         // If it didn't work, it wouldn't a moment later, either.

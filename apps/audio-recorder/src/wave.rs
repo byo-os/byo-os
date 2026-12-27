@@ -96,12 +96,7 @@ impl Selection {
 
 /// `1:02:03`, or `2:03` if it is short
 pub fn time(seconds: f64) -> String {
-    let all = seconds.max(0.0) as u64;
-    let (hours, minutes, seconds) = (all / 3600, all / 60 % 60, all % 60);
-    match hours {
-        0 => format!("{minutes}:{seconds:02}"),
-        _ => format!("{hours}:{minutes:02}:{seconds:02}"),
-    }
+    byo_kit::formats::clock(seconds.max(0.0) as u64)
 }
 
 /// With tenths, where someone chooses a moment

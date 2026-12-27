@@ -8,13 +8,14 @@ use std::time::{Duration, Instant};
 
 use byo::pty::Size;
 use byo_kit::page::cut;
+use byo_kit::uri::encode_part as encode;
 use serde_json::{Map, Value, json};
 
 use crate::backend::{
     Backend, Can, Change, Error, Flow, Output, PATIENCE, Progress, Result, SHELL, Shell, Stop, Tell,
 };
 use crate::form::New;
-use crate::http::{Address, Answer, Request, Socket, encode};
+use crate::http::{Address, Answer, Request, Socket};
 use crate::link::Link;
 use crate::model::{
     Compose, Container, Details, Image, Info, Mount, Network, Port, Sample, Sizes, State, Volume,

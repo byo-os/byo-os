@@ -8,6 +8,7 @@ mod ecb;
 
 use std::collections::{BTreeMap, HashMap};
 
+use byo_kit::uri::encode_part as encoded;
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
@@ -220,11 +221,6 @@ fn text(value: &Value) -> String {
     let text = value.as_str().unwrap_or_default();
     let text = text.chars().filter(|c| !c.is_control()).take(120);
     text.collect::<String>().trim().to_owned()
-}
-
-/// Part of an address
-fn encoded(text: &str) -> String {
-    byo_kit::uri::encode(text.as_bytes()).replace('/', "%2F")
 }
 
 #[cfg(test)]

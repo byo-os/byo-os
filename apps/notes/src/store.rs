@@ -5,10 +5,11 @@
 
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, File};
-use std::io::{self, Write};
+use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
+use byo_kit::files::write;
 use jiff::Timestamp;
 
 use crate::note::{self, Content};
@@ -84,28 +85,6 @@ fn read_text(path: &Path) -> io::Result<Option<String>> {
     Ok(String::from_utf8(fs::read(path)?).ok())
 }
 
-/// Write a file so that it is either the old or the new one, even if the power fails.
-pub fn write(path: &Path, text: &str) -> io::Result<()> {
-    // Links stay links.
-    let path = fs::canonicalize(path).unwrap_or_else(|_| path.to_owned());
-    let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let new = path.with_file_name(format!(".{name}.new"));
-    let result = (|| {
-        let mut file = File::create(&new)?;
-        if let Ok(old) = fs::metadata(&path) {
-            // Not every disk has permissions.
-            let _ = file.set_permissions(old.permissions());
-        }
-        file.write_all(text.as_bytes())?;
-        file.sync_all()?;
-        fs::rename(&new, &path)
-    })();
-    if result.is_err() {
-        let _ = fs::remove_file(&new);
-    }
-    result
-}
-
 /// Say that it was changed at another time, for things that don't change a note for people.
 fn set_time(path: &Path, time: SystemTime) {
     let result = File::options()
@@ -140,10 +119,7 @@ fn entries(folder: &Path) -> Vec<PathBuf> {
 
 impl Store {
     pub fn folder() -> PathBuf {
-        let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-        let data = data.filter(|d| d.is_absolute());
-        let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-        data.join("byo-os/notes")
+        byo_kit::folders::data().join("byo-os/notes")
     }
 
     pub fn new(root: PathBuf) -> Self {

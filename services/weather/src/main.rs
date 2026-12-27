@@ -22,6 +22,7 @@ use std::time::Duration;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::props::{get, has};
+use byo_kit::web::Hosts;
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -212,7 +213,7 @@ impl<W: Web> Weather<W> {
 
     /// The computer that is asked for places
     fn search_host(&self) -> Option<String> {
-        web::host(self.setting("search"))
+        byo_kit::web::host(self.setting("search"))
     }
 
     /// People agree to one computer. If there is another one in the settings later, that isn't for it.
@@ -294,7 +295,7 @@ impl<W: Web> Weather<W> {
                 about: About::Forecast(key),
                 url: provider.url(at),
                 since,
-                family: provider.family(),
+                hosts: Hosts::Within(provider.family()),
             });
         }
     }
@@ -545,7 +546,7 @@ impl<W: Web> Weather<W> {
     }
 
     fn have_changed(&mut self, now: Timestamp) {
-        if let Err(e) = place::write(&self.path, &self.places.show()) {
+        if let Err(e) = byo_kit::files::store(&self.path, self.places.show()) {
             tracing::warn!("can't write {}: {e}", self.path.display());
         }
         self.has_news = true;
@@ -680,7 +681,7 @@ impl<W: Web> Weather<W> {
             url,
             since: String::new(),
             // It doesn't go anywhere else.
-            family: "",
+            hosts: Hosts::Same,
         });
         None
     }

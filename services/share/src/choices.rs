@@ -1,6 +1,6 @@
 //! What people have chosen to see, and what they have used last.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use crate::content::Content;
 use crate::target::{Does, Target};
@@ -127,7 +127,7 @@ impl Recent {
         let Some(file) = &self.file else {
             return;
         };
-        if let Err(e) = write_private(file, &self.write()) {
+        if let Err(e) = byo_kit::files::store(file, self.write()) {
             tracing::warn!("can't write {}: {e}", file.display());
         }
     }
@@ -150,22 +150,6 @@ impl Recent {
         self.people.truncate(PEOPLE);
         self.save();
     }
-}
-
-/// Replace a file, so that nobody ever sees half of it.
-fn write_private(file: &Path, text: &str) -> std::io::Result<()> {
-    use std::io::Write;
-    use std::os::unix::fs::OpenOptionsExt;
-    if let Some(folder) = file.parent() {
-        std::fs::create_dir_all(folder)?;
-    }
-    let new = file.with_extension("new");
-    let mut options = std::fs::OpenOptions::new();
-    options.write(true).create(true).truncate(true).mode(0o600);
-    let mut out = options.open(&new)?;
-    out.write_all(text.as_bytes())?;
-    out.sync_all()?;
-    std::fs::rename(new, file)
 }
 
 #[cfg(test)]

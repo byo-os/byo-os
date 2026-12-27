@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ffi::OsStr;
 use std::fs::{self, File};
 use std::hash::{DefaultHasher, Hash, Hasher};
-use std::io::{self, BufReader, Write};
+use std::io::{self, BufReader};
 use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -429,20 +429,6 @@ fn take_back(trashed: &Path, path: &Path, folders: &Folders) -> Result<(), Strin
     Ok(())
 }
 
-/// Write a file so that it is there as a whole, or not at all.
-fn write(path: &Path, data: &[u8]) -> io::Result<()> {
-    let folder = path.parent().unwrap_or(path);
-    let part = folder.join(format!(".byo-{}.part", std::process::id()));
-    let result = File::create(&part).and_then(|mut file| {
-        file.write_all(data)?;
-        file.sync_all()
-    });
-    let result = result.and_then(|()| fs::rename(&part, path));
-    result.inspect_err(|_| {
-        let _ = fs::remove_file(&part);
-    })
-}
-
 /// Install a file for the user, and return the families in it. One with the same name that has
 /// the same fonts is an older version, and goes to the trash.
 pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
@@ -488,7 +474,7 @@ pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
     if fs::symlink_metadata(&new).is_ok() {
         new = free_name(&folders.user, &name);
     }
-    write(&new, &data).map_err(text)?;
+    byo_kit::files::write(&new, data).map_err(text)?;
     Ok(families)
 }
 

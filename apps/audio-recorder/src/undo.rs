@@ -4,7 +4,7 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-use byo_capture::trash;
+use byo_kit::trash;
 
 use crate::wave::Selection;
 use crate::{App, library};
@@ -129,7 +129,12 @@ impl App {
         if is_trimmed {
             self.say("pause", &[]);
         }
-        if let Err(e) = trash::take_back(&from, &to, is_trimmed) {
+        let take_back = match is_trimmed {
+            true => trash::take_back_over,
+            false => trash::take_back,
+        };
+        let folder = to.parent().map_or(Ok(()), std::fs::create_dir_all);
+        if let Err(e) = folder.and_then(|()| take_back(&from, &to)) {
             let title = to.file_stem().unwrap_or_default().to_string_lossy();
             self.problem = format!("Couldn’t restore “{title}”. {}", why(&e));
             return;

@@ -56,10 +56,7 @@ pub fn folder_of(client: &str, data: &Path) -> PathBuf {
 
 /// Where the folders of all apps are
 pub fn data_folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    data.filter(|d| d.is_absolute())
-        .unwrap_or_else(|| byo_kit::folders::home().join(".local/share"))
-        .join("byo-os/webview")
+    byo_kit::folders::data().join("byo-os/webview")
 }
 
 /// What is there is gone when the computer is turned off, if the system has such a folder.

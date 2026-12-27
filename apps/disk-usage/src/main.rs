@@ -14,7 +14,6 @@ mod rows;
 mod scan;
 mod settings;
 mod system;
-mod trash;
 mod tree;
 mod words;
 
@@ -32,6 +31,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::trash;
 
 use history::{History, Moved};
 use kinds::{COUNT, Kind};

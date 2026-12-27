@@ -330,7 +330,7 @@ pub fn word_of(url: &str) -> Option<String> {
 
 pub fn url_of(word: &str) -> String {
     // There, a slash would be the end of the name of a server.
-    let word = crate::uri::encode(word.as_bytes()).replace('/', "%2F");
+    let word = crate::uri::encode_part(word);
     format!("dict://{word}")
 }
 

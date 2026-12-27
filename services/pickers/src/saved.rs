@@ -1,8 +1,8 @@
 //! What people have done with colors: which they have used, saved and put into palettes, and how short their crayons
 //! are. It is the same in all apps, and still there the next time.
 
-use std::io::{self, Write};
-use std::path::{Path, PathBuf};
+use std::io;
+use std::path::PathBuf;
 
 use crate::color::Color;
 use crate::crayons;
@@ -38,48 +38,7 @@ pub struct Saved {
 
 /// Where this program keeps its files
 pub fn folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-    data.join("byo-os/pickers")
-}
-
-/// Either all of it is there, or what was there before. Others can't read it.
-pub fn write_file(path: &Path, data: &[u8]) -> io::Result<()> {
-    write_as(path, data, 0o600)
-}
-
-/// A file of the user: whoever could read it before still can, and links to it stay links.
-pub fn write_over(path: &Path, data: &[u8]) -> io::Result<()> {
-    use std::os::unix::fs::PermissionsExt as _;
-    let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_owned());
-    let old = std::fs::metadata(&path).ok().map(|i| i.permissions());
-    write_as(&path, data, 0o666)?;
-    if let Some(old) = old.filter(|o| o.mode() & 0o777 != 0) {
-        std::fs::set_permissions(&path, old)?;
-    }
-    Ok(())
-}
-
-fn write_as(path: &Path, data: &[u8], mode: u32) -> io::Result<()> {
-    use std::os::unix::fs::OpenOptionsExt as _;
-    let folder = path.parent().unwrap_or(Path::new("/"));
-    std::fs::create_dir_all(folder)?;
-    let mut name = std::ffi::OsString::from(".");
-    name.push(path.file_name().unwrap_or_default());
-    name.push(format!(".{}.new", std::process::id()));
-    let new = folder.join(name);
-    let mut options = std::fs::OpenOptions::new();
-    options.write(true).create(true).truncate(true).mode(mode);
-    let written = options.open(&new).and_then(|mut file| {
-        file.write_all(data)?;
-        file.sync_all()
-    });
-    let done = written.and_then(|()| std::fs::rename(&new, path));
-    if done.is_err() {
-        let _ = std::fs::remove_file(&new);
-    }
-    done
+    byo_kit::folders::data().join("byo-os/pickers")
 }
 
 impl Saved {
@@ -204,7 +163,7 @@ impl Saved {
 
     pub fn store(&self) {
         if let Some(path) = &self.path
-            && let Err(e) = write_file(path, self.write().as_bytes())
+            && let Err(e) = byo_kit::files::store(path, self.write())
         {
             tracing::warn!("can't write {}: {e}", path.display());
         }
@@ -271,16 +230,5 @@ mod tests {
             });
         }
         assert_eq!(saved.free_name("A"), "A 3");
-    }
-
-    #[test]
-    fn files_are_complete() {
-        let folder = std::env::temp_dir().join(format!("byo-pickers-{}", std::process::id()));
-        let path = folder.join("in/a.txt");
-        write_file(&path, b"one").unwrap();
-        write_file(&path, b"two").unwrap();
-        assert_eq!(std::fs::read(&path).unwrap(), b"two");
-        assert_eq!(std::fs::read_dir(folder.join("in")).unwrap().count(), 1);
-        std::fs::remove_dir_all(folder).unwrap();
     }
 }

@@ -72,7 +72,7 @@ fn icon(line: &Line, from: &str, to: &Path) -> Result<(), Trouble> {
         count += bytes as usize;
         count <= LARGEST_ICON
     })?;
-    Ok(crate::hosts::write(to, &data)?)
+    Ok(byo_kit::files::store(to, &data)?)
 }
 
 /// What `uname -sm` calls the system that a program is for, as in the names of our files

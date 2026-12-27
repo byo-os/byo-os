@@ -8,7 +8,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant, UNIX_EPOCH};
 
-use byo_kit::{types, uri};
+use byo_kit::{files, types, uri};
 use jiff::Timestamp;
 use jiff::civil::DateTime;
 use jiff::tz::TimeZone;
@@ -303,21 +303,12 @@ impl Scan {
             let is_away = |p: &&Photo| missing.iter().any(|f| p.path.starts_with(f));
             let away = known.iter().filter(is_away);
             let text = write_index(photos.iter().chain(away));
-            if let Err(e) = write(index, &text) {
+            if let Err(e) = files::store(index, &text) {
                 tracing::warn!("can't write {}: {e}", index.display());
             }
         }
         tell(News::Done(photos, missing));
     }
-}
-
-/// Write a file as a whole, or not at all.
-pub fn write(path: &Path, text: &str) -> std::io::Result<()> {
-    if let Some(folder) = path.parent() {
-        std::fs::create_dir_all(folder)?;
-    }
-    let new = path.with_extension(format!("{}.new", std::process::id()));
-    std::fs::write(&new, text).and_then(|()| std::fs::rename(&new, path))
 }
 
 /// A path as one word

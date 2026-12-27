@@ -119,8 +119,7 @@ pub fn save(
 
 /// A picture that stays where it is can be the wallpaper as it is. Others are copied.
 pub fn keep_picture(path: &Path, folder: &Path) -> io::Result<PathBuf> {
-    let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-    let cache = cache.unwrap_or_else(|| byo_kit::folders::home().join(".cache"));
+    let cache = byo_kit::folders::cache();
     let short = [std::env::temp_dir(), "/tmp".into(), "/run".into(), cache];
     if !short.iter().any(|s| path.starts_with(s)) {
         return Ok(path.to_owned());

@@ -2,6 +2,7 @@ use std::sync::{Arc, Mutex};
 
 use byo::parser::parse;
 use byo_kit::out::test_out;
+use byo_kit::web::Reply;
 
 use super::*;
 use crate::commons::EXAMPLE;
@@ -425,10 +426,4 @@ fn waiting() {
     assert_eq!(after(Trouble::Busy(Some(i64::MAX)), 0), 7 * DAY);
     assert_eq!(after(Trouble::Offline, 0), 2 * MINUTE);
     assert_eq!(after(Trouble::Offline, 40), 2 * HOUR);
-    let now: Timestamp = "2026-12-27T10:00:00Z".parse().unwrap();
-    let reply = |text| Reply::of(429, &[("retry-after", text)], b"");
-    assert_eq!(retry_after(&reply("120"), now), Some(120));
-    let date = reply("Sun, 27 Dec 2026 10:05:00 GMT");
-    assert_eq!(retry_after(&date, now), Some(300));
-    assert_eq!(retry_after(&reply("soon"), now), None);
 }

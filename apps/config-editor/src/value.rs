@@ -1,5 +1,6 @@
 //! Values as people see and type them, and as they are in a TOML file.
 
+pub use byo_kit::formats::count;
 use toml_edit::{Array, Datetime, DocumentMut, InlineTable, Item, Value};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -328,14 +329,6 @@ fn plain(value: &Value) -> String {
     match value.as_str() {
         Some(text) => text.to_owned(),
         None => written(value),
-    }
-}
-
-/// `3 keys`
-pub fn count(n: usize, of: &str) -> String {
-    match n {
-        1 => format!("1 {of}"),
-        n => format!("{n} {of}s"),
     }
 }
 

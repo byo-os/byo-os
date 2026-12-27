@@ -1,9 +1,9 @@
 //! The computers that people have saved. They are in a file that can also be changed by hand.
 
 use std::io;
-use std::os::unix::fs::OpenOptionsExt as _;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
+use byo_kit::files;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -126,10 +126,7 @@ pub struct Computers {
 
 /// Where everything of this app is
 pub fn folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-    data.join("byo-os/remote-desktop")
+    byo_kit::folders::data().join("byo-os/remote-desktop")
 }
 
 impl Computers {
@@ -187,27 +184,8 @@ impl Computers {
             computer: self.all.clone(),
         };
         let text = toml::to_string(&saved).map_err(io::Error::other)?;
-        write(&self.path, text.as_bytes())
+        files::store(&self.path, text)
     }
-}
-
-/// Nobody ever sees half of it, and nobody else sees any of it.
-pub fn write(path: &Path, data: &[u8]) -> io::Result<()> {
-    let folder = path.parent().unwrap_or(Path::new("/"));
-    std::fs::create_dir_all(folder)?;
-    let new = path.with_extension("new");
-    match std::fs::remove_file(&new) {
-        Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(e),
-        _ => {}
-    }
-    let mut file = std::fs::File::options()
-        .write(true)
-        .create_new(true)
-        .mode(0o600)
-        .open(&new)?;
-    io::Write::write_all(&mut file, data)?;
-    file.sync_all()?;
-    std::fs::rename(new, path)
 }
 
 /// It is also the name of a file.
@@ -282,13 +260,13 @@ mod tests {
     #[test]
     fn mistakes_stay_as_they_are() {
         let path = at("broken");
-        write(&path, b"computer = 3").unwrap();
+        files::store(&path, "computer = 3").unwrap();
         let computers = Computers::load(path.clone());
         assert!(computers.is_broken() && computers.save().is_err());
         assert_eq!(std::fs::read(&path).unwrap(), b"computer = 3");
         // One by hand has no ID, and one can't be used.
         let text = b"[[computer]]\naddress = 'a'\n[[computer]]\naddress = '-x'\n[[computer]]\naddress = 'b'\nid = '../b'";
-        write(&path, text).unwrap();
+        files::store(&path, text).unwrap();
         let ids: Vec<_> = Computers::load(path.clone()).all;
         let ids: Vec<_> = ids.iter().map(|c| &*c.id).collect();
         assert_eq!(ids, ["c1", "c2"]);

@@ -168,7 +168,7 @@ fn save(
         }
         (pixels::encode(&picture, format)?, true)
     };
-    crate::saved::write_over(to, &data).map_err(|e| format!("The file can’t be saved: {e}"))?;
+    byo_kit::files::write(to, &data).map_err(|e| format!("The file can’t be saved: {e}"))?;
     Ok(is_flattened)
 }
 
@@ -1402,7 +1402,7 @@ impl Annotate {
                 self.pad = None;
                 let mark = Mark::new(Kind::Signature, strokes, Color::BLACK, 3.0);
                 let text = marks::write_one(&mark);
-                let written = crate::saved::write_file(&signature_path(), text.as_bytes());
+                let written = byo_kit::files::store(&signature_path(), text.as_bytes());
                 if let Err(e) = written {
                     tracing::warn!("can't keep a signature: {e}");
                 }

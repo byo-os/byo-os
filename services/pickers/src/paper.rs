@@ -5,7 +5,7 @@ use byo_kit::icons::Picture;
 /// The first page of a document, with `size` as its longer side
 pub fn draw(document: &[u8], size: u32) -> Result<Picture, String> {
     let path = crate::pixels::temporary("pdf");
-    crate::saved::write_file(&path, document)
+    byo_kit::files::store(&path, document)
         .map_err(|e| format!("The page can’t be prepared: {e}"))?;
     let picture = page(&path, size, 1);
     let _ = std::fs::remove_file(&path);

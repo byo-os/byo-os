@@ -14,7 +14,6 @@ use byo_webview::{
 };
 
 use std::io;
-use std::path::PathBuf;
 use std::sync::OnceLock;
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::Instant;
@@ -52,17 +51,12 @@ fn examine(number: u64, url: String, title: String) {
     });
 }
 
-fn folder(name: &str, default: &str) -> PathBuf {
-    let home = || PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(default);
-    std::env::var_os(name).map_or_else(home, PathBuf::from)
-}
-
 pub fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let out = SharedOut::new(io::stdout());
     let (sender, inputs) = mpsc::channel();
     let _ = INPUTS.set(sender.clone());
-    let data = folder("XDG_DATA_HOME", ".local/share").join("byo-os/browser");
+    let data = byo_kit::folders::data().join("byo-os/browser");
     let profile = data.join("ladybird");
     let to_us = sender.clone();
     let number = std::rc::Rc::new(std::cell::Cell::new(0_u64));

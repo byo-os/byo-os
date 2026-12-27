@@ -52,7 +52,7 @@ fn main() -> ExitCode {
     }
     let home = folders::home();
     let store = Store::open(folders::config().join("byo-os/remote.toml"));
-    let entries = entries::Entries::new(entries::data_folder(&home));
+    let entries = entries::Entries::new(folders::data());
     let outside = Outside {
         connect: connector(sender.clone()),
         run: Box::new(move |id, line, task| {

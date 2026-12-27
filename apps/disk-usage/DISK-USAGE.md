@@ -36,7 +36,7 @@ What was scanned isn't watched. “Scan Selected Folder Again” (`refresh`) rea
 | `paint.rs`, `painter.rs` | the picture, with cushions, in a thread of its own, into shared memory that a [`buffer`](../../system/compositor/BUFFERS.md) shows |
 | `rows.rs`, `draw.rs` | the list, and all else that one sees |
 | `system.rs` | which volumes there are, and what is different on Linux and a Mac |
-| `trash.rs`, `history.rs` | moving to the Trash, and undoing that |
+| `history.rs` | moving to the Trash, and undoing that, with `byo_kit::trash` |
 
 `tree.rs` has the numbers of files (`Id`). They mean something else after a new scan, so each picture has an `epoch`, and those of an
 older one aren't used.

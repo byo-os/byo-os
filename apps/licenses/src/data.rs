@@ -118,18 +118,12 @@ impl Shipped {
         Self::parse(&std::fs::read(path)?)
     }
 
-    /// Replace a file at once, so that there never is only a part of it.
+    /// Its folder is made if it isn't there.
     pub fn write(&self, path: &Path) -> io::Result<()> {
         if let Some(folder) = path.parent() {
             std::fs::create_dir_all(folder)?;
         }
-        let new = path.with_extension(format!("new-{}", std::process::id()));
-        let result = std::fs::write(&new, serde_json::to_vec(self)?)
-            .and_then(|()| std::fs::rename(&new, path));
-        if result.is_err() {
-            let _ = std::fs::remove_file(&new);
-        }
-        result
+        byo_kit::files::write(path, serde_json::to_vec(self)?)
     }
 
     /// The program of a package or app
@@ -162,9 +156,7 @@ pub fn checkout() -> Option<PathBuf> {
 
 /// Where downloads of the user are
 pub fn user_folder() -> PathBuf {
-    let own = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let own = own.filter(|f| f.is_absolute());
-    own.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"))
+    byo_kit::folders::data()
 }
 
 #[cfg(test)]

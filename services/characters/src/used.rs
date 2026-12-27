@@ -1,6 +1,6 @@
 //! What people have used lately, and what they like. It is there the next time, too.
 
-use std::io::{self, Write};
+use std::io;
 use std::path::{Path, PathBuf};
 
 use crate::data::{TONES, codes, from_codes};
@@ -18,10 +18,7 @@ pub struct Used {
 }
 
 pub fn path() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    let data = data.unwrap_or_else(|| byo_kit::folders::home().join(".local/share"));
-    data.join("byo-os/characters/used.txt")
+    byo_kit::folders::data().join("byo-os/characters/used.txt")
 }
 
 impl Used {
@@ -82,15 +79,8 @@ impl Used {
         }
     }
 
-    /// Either all of it is there, or what was there before.
     pub fn store(&self, path: &Path) -> io::Result<()> {
-        let folder = path.parent().unwrap_or(Path::new("/"));
-        std::fs::create_dir_all(folder)?;
-        let new = path.with_extension("new");
-        let mut file = std::fs::File::create(&new)?;
-        file.write_all(self.write().as_bytes())?;
-        file.sync_all()?;
-        std::fs::rename(new, path)
+        byo_kit::files::store(path, self.write())
     }
 }
 
