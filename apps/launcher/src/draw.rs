@@ -5,6 +5,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 
 use crate::place::{Cover, GAP, Side, Slot};
+use crate::reorder::Thing;
 use crate::{Does, Found, Item, Launcher, Object, is, local, text};
 
 /// How much space the dock takes at the bottom of the screen.
@@ -33,14 +34,26 @@ fn dock_class(side: Side) -> &'static str {
 /// How long the dock takes to get larger or smaller, in milliseconds
 pub const GROWS: u32 = 300;
 
+/// How something is in the dock
+#[derive(Debug, Clone, Copy)]
+pub struct How {
+    side: Side,
+    /// The dock has just got somewhere else.
+    is_resting: bool,
+    /// How far something is from its place, while someone drags something
+    shift: Option<f64>,
+}
+
+impl How {
+    fn shifted(self, shift: Option<f64>) -> Self {
+        Self { shift, ..self }
+    }
+}
+
 /// A place in the dock, with the space around it. It opens and closes bit by bit, unless the dock is
-/// `resting`: then it is somewhere else, and is there at once.
-fn slot(
-    id: &str,
-    slot: Slot,
-    (side, is_resting): (Side, bool),
-    f: impl FnOnce(&str, &mut Page),
-) -> Part {
+/// resting: then it is somewhere else, and is there at once.
+fn slot(id: &str, slot: Slot, how: How, f: impl FnOnce(&str, &mut Page)) -> Part {
+    let side = how.side;
     Part::new("view", format!("slot-{id}"), |slot_id, page| {
         let length = slot.length(side) + GAP;
         let (class, away) = match side.is_bottom() {
@@ -50,10 +63,16 @@ fn slot(
         let class = format!("shrink-0 items-center justify-center {class}");
         let away = format!("{away} opacity-0 scale-50");
         let mut props = vec![val("class", class), val("exit", &*away)];
-        if !is_resting {
+        if !how.is_resting {
             let moves = ["width", "height", "opacity", "scale"];
             let moves = moves.map(|name| format!("{name} {GROWS}ms ease-out"));
-            props.extend([val("enter", &*away), val("transition", moves.join(", "))]);
+            let mut moves = moves.join(", ");
+            if let Some(shift) = how.shift {
+                let axis = if side.is_bottom() { "x" } else { "y" };
+                props.push(val(&format!("translate-{axis}"), format!("{shift}")));
+                moves += &format!(", translate-{axis} 150ms ease-out");
+            }
+            props.extend([val("enter", &*away), val("transition", moves)]);
         }
         page.put_with("view", slot_id, &props, |page| f(id, page));
     })
@@ -145,8 +164,8 @@ pub fn cover(number: usize, cover: &Cover, moved: &[Prop]) -> Part {
 /// Between two parts of the dock
 ///
 /// If there is nothing behind the icons, a line would hang in the air, so there is only its space.
-fn line(id: &str, how: (Side, bool), is_bare: bool) -> Part {
-    let class = match how.0.is_bottom() {
+fn line(id: &str, how: How, is_bare: bool) -> Part {
+    let class = match how.side.is_bottom() {
         _ if is_bare => "",
         true => "w-px h-10 mx-1 mb-3 shrink-0 self-end skin-separator",
         false => "h-px w-10 my-1 shrink-0 skin-separator",
@@ -200,7 +219,16 @@ fn all_icon(page: &mut Page) {
 
 pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) -> Vec<Part> {
     let side = launcher.place.side;
-    let how = (side, launcher.place.is_resting());
+    let how = How {
+        side,
+        is_resting: launcher.place.is_resting(),
+        shift: None,
+    };
+    let moves = launcher.moves(items, launcher.stacks.len());
+    let shift = |row: &Option<Vec<f64>>, at: usize| row.as_ref().and_then(|r| r.get(at)).copied();
+    // The name of something would be in the way of what follows the pointer.
+    let is_carrying = launcher.is_carrying();
+    let kept = items.iter().filter(|i| i.is_kept).count();
     let is_bare = launcher.place.is_bare;
     let mut parts = vec![slot("all", Slot::Other, how, |id, page| {
         let class = "relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item";
@@ -209,15 +237,15 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         page.put_with("view", id, &props, |page| {
             all_icon(page);
             page.view("all-dot", "w-1 h-1", |_| ());
-            let has_tip = launcher.is_all_hovered && !launcher.is_open;
+            let has_tip = launcher.is_all_hovered && !launcher.is_open && !is_carrying;
             tip(id, "All apps", has_tip, side, page);
         });
     })];
     let mut was_kept = true;
-    for item in items {
+    for (i, item) in items.iter().enumerate() {
         if was_kept && !item.is_kept {
             was_kept = false;
-            parts.push(line("line", how, is_bare));
+            parts.push(line("line", how.shifted(shift(&moves.apps, kept)), is_bare));
         }
         let number = launcher.number(&item.app);
         let app = launcher.app(&item.app).filter(|_| item.is_known);
@@ -241,7 +269,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         // Windows may have one if the app isn't known, as those of Wine do.
         let with_icon = |o: &&&Object| !text(o, "icon").is_empty();
         let pictured = app.iter().chain(&windows).find(with_icon).copied();
-        let is_hovered = launcher.hovered == Some(number);
+        let is_hovered = launcher.hovered == Some(number) && !is_carrying;
         let name = match (app, windows.first()) {
             (Some(app), _) => text(app, "name"),
             (None, Some(window)) if item.app.is_empty() => text(window, "title"),
@@ -250,8 +278,11 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         let progress = launcher.progress(app, &item.app);
         let is_starting = app.is_some_and(|a| is(a, "starting"));
         let id = format!("app-{number}");
+        let how = how.shifted(shift(&moves.apps, i + usize::from(i >= kept)));
+        let faint = faint_if(moves.held.as_deref() == Some(&*id));
         parts.push(slot(&id, Slot::App(number), how, |id, page| {
-            let class = "relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item";
+            let class =
+                format!("relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item{faint}");
             let events = "click, auxclick, pointerdown, pointerenter, pointerleave, dragover";
             let props = [val("class", class), val("events", events)];
             page.put_with("view", id, &props, |page| {
@@ -302,7 +333,10 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         for (i, path) in launcher.stacks.iter().enumerate() {
             let is_hovered = launcher.hovered_stack == Some(i);
             let is_open = launcher.stack == Some(i);
-            parts.push(stack(i, path, is_hovered && !is_open, how));
+            let has_tip = is_hovered && !is_open && !is_carrying;
+            let is_held = moves.held.as_deref() == Some(&*format!("stack-{i}"));
+            let how = how.shifted(shift(&moves.folders, i));
+            parts.push(stack(i, path, has_tip, is_held, how));
         }
     }
     parts
@@ -610,32 +644,56 @@ pub fn grid(launcher: &Launcher) -> Vec<Part> {
     parts.collect()
 }
 
+/// Where something was that follows the pointer now
+fn faint_if(is_held: bool) -> &'static str {
+    if is_held { " opacity-30" } else { "" }
+}
+
+/// What follows the pointer when someone drags something in the dock
+pub fn carried(launcher: &Launcher, thing: &Thing, page: &mut Page) {
+    let app = match thing {
+        Thing::Folder(path) => return folder_icon("carried-icon", path, page),
+        Thing::App(name) => name,
+    };
+    let known = launcher.app(app).filter(|a| !text(a, "icon").is_empty());
+    let windows = launcher.tree.objects_of_type("window-info").into_iter();
+    let mut windows = windows.filter(|w| text(w, "app-id") == app);
+    let pictured = known.or_else(|| windows.find(|w| !text(w, "icon").is_empty()));
+    icon("carried-icon", pictured, ICON, page);
+}
+
+fn folder_icon(id: &str, path: &std::path::Path, page: &mut Page) {
+    match is_trash(path) {
+        true => {
+            let props = [
+                val("name", "fd:user-trash sf:trash.fill"),
+                val("size", "44"),
+            ];
+            page.put("icon", id, &props);
+        }
+        false => {
+            let props = [val("path", path.to_string_lossy()), val("size", "44")];
+            page.put("file-icon", id, &props);
+        }
+    }
+}
+
 /// A folder in the dock
-pub fn stack(number: usize, path: &std::path::Path, has_tip: bool, how: (Side, bool)) -> Part {
+fn stack(number: usize, path: &std::path::Path, has_tip: bool, is_held: bool, how: How) -> Part {
     let name = match is_trash(path) {
         true => "Trash".to_owned(),
         false => file_name(path),
     };
+    let faint = faint_if(is_held);
     slot(&format!("stack-{number}"), Slot::Other, how, |id, page| {
-        let class = "relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item";
+        let class =
+            format!("relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item{faint}");
         let events = "click, pointerdown, pointerenter, pointerleave, dragover";
         let props = [val("class", class), val("events", events)];
         page.put_with("view", id, &props, |page| {
-            match is_trash(path) {
-                true => {
-                    let props = [
-                        val("name", "fd:user-trash sf:trash.fill"),
-                        val("size", "44"),
-                    ];
-                    page.put("icon", &format!("{id}-icon"), &props);
-                }
-                false => {
-                    let props = [val("path", path.to_string_lossy()), val("size", "44")];
-                    page.put("file-icon", &format!("{id}-icon"), &props);
-                }
-            }
+            folder_icon(&format!("{id}-icon"), path, page);
             page.view(&format!("{id}-dot"), "w-1 h-1", |_| ());
-            tip(id, &name, has_tip, how.0, page);
+            tip(id, &name, has_tip, how.side, page);
         });
     })
 }

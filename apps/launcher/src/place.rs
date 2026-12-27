@@ -308,18 +308,25 @@ impl Launcher {
 
     pub fn next_move(&self) -> Option<Instant> {
         let place = &self.place;
-        let times = [place.comes_at, place.goes_at, place.rests_until];
+        let times = [
+            place.comes_at,
+            place.goes_at,
+            place.rests_until,
+            self.settles_until,
+        ];
         times.into_iter().flatten().min()
     }
 
     /// The dock comes or goes if it is time.
     pub fn move_dock(&mut self, now: Instant) {
+        self.settle(now);
         if self.place.comes_at.is_some_and(|at| at <= now) {
             (self.place.comes_at, self.place.is_revealed) = (None, true);
         }
         if self.place.goes_at.is_some_and(|at| at <= now) {
             // Something of it is open.
-            let stays = self.menu.is_some() || self.stack.is_some() || self.is_open;
+            let is_open = self.menu.is_some() || self.stack.is_some() || self.is_open;
+            let stays = is_open || self.is_carrying();
             self.place.goes_at = stays.then(|| now + STAYS);
             self.place.is_revealed = stays;
         }

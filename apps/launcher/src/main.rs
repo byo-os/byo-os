@@ -4,6 +4,7 @@
 
 mod draw;
 mod place;
+mod reorder;
 mod stacks;
 
 use std::collections::HashMap;
@@ -22,6 +23,7 @@ use byo_kit::props::get;
 use byo_kit::{find, folders};
 
 use place::{Place, Side};
+use reorder::{Carried, Thing};
 
 const OBSERVED: [&str; 11] = [
     "window-manager",
@@ -40,7 +42,8 @@ const OBSERVED: [&str; 11] = [
 /// What opens it
 const KEYS: &str = "Meta Meta+Space";
 
-/// Our objects for settings, their keys in the domain `dock`, and what counts without them
+/// Our objects for settings, their keys in the domain `dock`, and what counts without them. There is also the list
+/// `dock-apps`.
 const SETTINGS: [(&str, &str, &str); 4] = [
     ("dock-position", "position", "bottom"),
     ("dock-autohide", "autohide", "false"),
@@ -162,6 +165,16 @@ struct Launcher {
     hovered_mini: Option<usize>,
     /// Where something is held over the dock, and since when
     held: Option<(String, Instant)>,
+    /// An app or folder of the dock that someone drags to another place there
+    carried: Option<Carried>,
+    /// It was let go just now, and that may still become a click.
+    was_carried: bool,
+    /// Until when things go back to their places
+    settles_until: Option<Instant>,
+    /// The answer to an event says that the pointer belongs to what was pressed.
+    captures: bool,
+    /// What others know about the apps that are kept
+    told: Vec<Vec<Prop>>,
     /// What was dropped on something, by the number of the request for it
     dropped: HashMap<u64, (String, String, Option<String>)>,
     /// How large the screen is
@@ -217,6 +230,11 @@ impl Launcher {
             is_all_hovered: false,
             hovered_mini: None,
             held: None,
+            carried: None,
+            was_carried: false,
+            settles_until: None,
+            captures: false,
+            told: Vec::new(),
             dropped: HashMap::new(),
             width: 1280.0,
             height: 800.0,
@@ -257,6 +275,8 @@ impl Launcher {
                 ];
                 em.upsert("setting", name, &props)?;
             }
+            let apps = [val("domain", "dock"), val("key", "apps")];
+            em.upsert("setting", "dock-apps", &apps)?;
             em.upsert("shortcut", "key", &[val("keys", KEYS)])
         });
         self.reserve();
@@ -711,10 +731,7 @@ impl Launcher {
         if is_kept {
             kept.push(app.to_owned());
         }
-        if let Some(files) = &self.files {
-            let lines: String = kept.iter().map(|k| format!("{k}\n")).collect();
-            write(&files.dock, &lines);
-        }
+        self.save_kept();
     }
 
     fn tell_window(&self, message: &str, info: &String, seat: Option<&str>) {
@@ -794,7 +811,14 @@ impl Launcher {
             }
             return true;
         }
+        if self.carry_event(kind, view, props) {
+            return true;
+        }
         if self.place_event(kind, view, Instant::now()) {
+            return true;
+        }
+        if (kind, view) == ("change", "dock-apps") {
+            self.set_kept(props);
             return true;
         }
         if kind == "change" && view.starts_with("dock-") {
@@ -924,6 +948,11 @@ impl Launcher {
                 ];
                 self.show_menu("", &all, &[val("at", view)], seat);
             }
+            ("pointerdown", "stack", Some(at)) if button == "0" => {
+                if let Some(path) = self.stacks.get(at).cloned() {
+                    self.grip(view, Thing::Folder(path), props);
+                }
+            }
             ("press", "stack", _) => {
                 if let Some(path) = self.stack.and_then(|at| self.stacks.get(at)).cloned() {
                     self.close_stack();
@@ -940,6 +969,11 @@ impl Launcher {
             ("pointerdown", "app", Some(number)) if button == "2" => {
                 if let Some(app) = self.numbers.get(number).cloned() {
                     self.open_menu(&app, &[val("at", view)], seat);
+                }
+            }
+            ("pointerdown", "app", Some(number)) if button == "0" => {
+                if let Some(app) = self.numbers.get(number).cloned() {
+                    self.grip(view, Thing::App(app), props);
                 }
             }
             ("pointerdown", "app", _) => return false,
@@ -1026,8 +1060,11 @@ impl Launcher {
                         continue;
                     }
                     let handled = self.event(kind, local(&id), &props).to_string();
-                    self.out
-                        .batch(|em| byo_write!(em, !ack {kind} {seq} handled={handled}));
+                    let captures = std::mem::take(&mut self.captures);
+                    self.out.batch(|em| {
+                        byo_write!(em, !ack {kind} {seq} handled={handled}
+                            if captures { capture="true" })
+                    });
                 }
                 Command::Upsert { .. }
                 | Command::Patch { .. }
@@ -1081,6 +1118,7 @@ impl Launcher {
         let parts = draw::dock(self, &items, &minis);
         self.dock.update("dock", parts, &mut page);
         self.draw_place(&items, &minis, &mut page);
+        self.tell_kept(&items, &mut page);
         if self.is_open {
             let found = self.found();
             self.current = self.current.min(found.len().saturating_sub(1));

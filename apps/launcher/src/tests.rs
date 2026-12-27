@@ -473,3 +473,93 @@ fn the_button_with_all_apps() {
         "+view all-tip class=\"hidden ",
     );
 }
+
+impl<F: Fn() -> String> Test<F> {
+    /// Drag something in the dock this far, but don't let it go.
+    fn drag(&mut self, view: &str, x: f64, y: f64) -> String {
+        self.launcher.place.rests_until = None;
+        let press = "x=20 y=20 client-x=500 client-y=700 button=0 seat=c:s";
+        let out = self.send(&format!("!pointerdown 0 {view} {press}"));
+        has(&out, "!ack pointerdown 0 handled=true capture=true");
+        let place = format!("client-x={} client-y={} seat=c:s", 500.0 + x, 700.0 + y);
+        self.send(&format!("!pointermove 0 {view} {place}"))
+    }
+}
+
+#[test]
+fn apps_get_another_place() {
+    let mut t = start();
+    t.send("@application apps:b running");
+    let [f, a, b] = ["f", "a", "b"].map(|n| format!("app-{}", t.launcher.number(n)));
+    // It isn't dragged at once, so it can be a click.
+    assert!(!t.drag(&f, 3.0, 0.0).contains("+drag"));
+    t.send(&format!("!pointerup 0 {f} client-x=503 seat=c:s"));
+    let click = format!("!click 0 {f} button=0 seat=c:s");
+    has(&t.send(&click), "?launch 0 apps:f");
+
+    let out = t.drag(&f, 60.0, 5.0);
+    has(&out, "+drag carried types=application/x-byo-dock-item");
+    has(&out, "translate-x=56 ");
+    has(&out, "translate-x=-56 ");
+    assert_eq!(t.dock(), "f0 a0 b0");
+    // What another seat does isn't about it.
+    let out = t.send(&format!("!pointermove 0 {f} client-x=900 seat=c:other"));
+    assert!(!out.contains("translate-x"), "{out}");
+    let out = t.send(&format!(
+        "!pointerup 0 {f} client-x=560 client-y=705 seat=c:s"
+    ));
+    has(&out, "-drag carried");
+    has(&out, ".set dock-apps value=\"a\\nf\" type=list");
+    has(&out, "+dock-entry entry-0 name=a label=Alpha order=0");
+    assert!(!out.contains("translate-x"), "{out}");
+    assert_eq!(t.dock(), "a0 f0 b0");
+    assert!(!t.send(&click).contains("?launch"));
+
+    // One that only runs is kept once it is among the others.
+    t.drag(&b, -125.0, 0.0);
+    t.send(&format!(
+        "!pointerup 0 {b} client-x=375 client-y=700 seat=c:s"
+    ));
+    assert_eq!(t.launcher.kept.clone().unwrap(), ["b", "a", "f"]);
+
+    // The escape key, and somewhere else
+    t.drag(&a, 60.0, 0.0);
+    let out = t.send("!dragend 0 carried");
+    has(&out, "translate-x=0 ");
+    t.drag(&a, 60.0, -200.0);
+    let out = t.send(&format!(
+        "!pointerup 0 {a} client-x=560 client-y=500 seat=c:s"
+    ));
+    assert!(!out.contains(".set dock-apps"), "{out}");
+    assert_eq!(t.dock(), "b0 a0 f0");
+    t.launcher.settle(Instant::now() + Duration::from_secs(1));
+    assert!(t.launcher.settles_until.is_none());
+
+    // From the settings
+    t.send("!change 0 dock-apps value=\"f\\ngone\\na\" type=list");
+    assert_eq!(t.dock(), "f0 a0 b0");
+    t.send("!change 1 dock-apps value=\"\" unset");
+    assert_eq!(t.dock(), "f0 a0 b0");
+}
+
+#[test]
+fn folders_get_another_place() {
+    let mut t = start();
+    t.launcher.stacks = vec!["/x/A".into(), "/x/B".into(), "/x/C".into()];
+    t.send("!ack x 0");
+    t.drag("stack-2", -100.0, 0.0);
+    t.send("!pointerup 0 stack-2 client-x=400 client-y=700 seat=c:s");
+    let stacks = ["/x/C", "/x/A", "/x/B"].map(PathBuf::from);
+    assert_eq!(t.launcher.stacks, stacks);
+    // Files can still be dropped on the dock.
+    let over = "drag=files:d1 types=text/uri-list seat=c:s";
+    has(
+        &t.send(&format!("!dragover 0 glass {over}")),
+        "handled=true",
+    );
+    let own = "drag=launcher:carried types=application/x-byo-dock-item seat=c:s";
+    has(
+        &t.send(&format!("!dragover 1 glass {own}")),
+        "handled=false",
+    );
+}
