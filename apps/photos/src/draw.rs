@@ -393,7 +393,8 @@ pub fn title(name: &str, detail: &str) -> Part {
                 let class = "text-base font-semibold text-fg truncate";
                 page.text("title-name", name, class);
                 if !detail.is_empty() {
-                    let class = "text-xs text-fg-muted truncate";
+                    // It would only be a letter or two on a phone.
+                    let class = "text-xs text-fg-muted truncate phone:hidden";
                     page.text("title-detail", detail, class);
                 }
             });
