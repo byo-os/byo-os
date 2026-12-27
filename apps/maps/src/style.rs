@@ -49,6 +49,8 @@ pub enum Ink {
     State,
     House,
     HouseEdge,
+    LitWall,
+    DarkWall,
     Text,
     FaintText,
     StreetText,
@@ -67,7 +69,7 @@ pub struct Theme {
 }
 
 /// In the order of [`Ink`]: light, dark, quiet and light, quiet and dark
-const COLORS: [(Ink, [u32; 4]); 34] = [
+const COLORS: [(Ink, [u32; 4]); 36] = [
     (Ink::Ground, [0xf7f4ee, 0x26282c, 0xf5f5f5, 0x272727]),
     (Ink::Built, [0xf2eee6, 0x2a2c31, 0xf1f1f1, 0x2b2b2b]),
     (Ink::Grass, [0xe4efd8, 0x28332c, 0xeeeeee, 0x2c2c2c]),
@@ -95,6 +97,8 @@ const COLORS: [(Ink, [u32; 4]); 34] = [
     (Ink::State, [0xd6cdd6, 0x47444d, 0xd2d2d2, 0x454545]),
     (Ink::House, [0xebe6dc, 0x303338, 0xeaeaea, 0x323232]),
     (Ink::HouseEdge, [0xded7ca, 0x3a3d43, 0xdddddd, 0x3c3c3c]),
+    (Ink::LitWall, [0xded7c9, 0x2a2c31, 0xdedede, 0x2b2b2b]),
+    (Ink::DarkWall, [0xc6bdac, 0x1d1e22, 0xc6c6c6, 0x1e1e1e]),
     (Ink::Text, [0x3b3936, 0xe6e4df, 0x3a3a3a, 0xe4e4e4]),
     (Ink::FaintText, [0x7d7770, 0x9c9992, 0x7b7b7b, 0x999999]),
     (Ink::StreetText, [0x6b655d, 0xaeaba4, 0x6a6a6a, 0xababab]),
@@ -454,6 +458,8 @@ pub const HOUSES_FROM: u8 = 15;
 /// How much of their color they have. The rest is that of the ground.
 pub const HOUSES: Steps = &[(15.0, 0.6), (16.0, 1.0)];
 pub const HOUSE_EDGES_FROM: u8 = 16;
+/// How dark the shadow next to them is, on a light and on a dark map
+pub const SHADOWS: [f32; 2] = [0.1, 0.27];
 
 // -- Names ------------------------------------------------------------------------
 

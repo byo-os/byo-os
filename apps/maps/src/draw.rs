@@ -54,6 +54,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("points", "Points of interest", ""),
             ("dark", "Dark map", ""),
             ("buildings", "Buildings", ""),
+            ("buildings-3d", "Buildings in 3D", ""),
             ("labels", "Labels", ""),
             LINE,
             ("toolbar", "Customize toolbar…", ""),
@@ -376,19 +377,25 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
     };
     Part::new("view", "details", |id, page| {
         page.view(id, "w-full flex-col gap-2 pt-1", |page| {
-            match favorite {
-                Some(_) => {
-                    // People can give theirs another name.
-                    let props = [
-                        val("value", &*spot.name),
-                        val("spelling", "off"),
-                        val("events", "change"),
-                        val("class", "w-full"),
-                    ];
-                    page.put("text-field", "fav-name", &props);
+            page.view("side-head", "w-full flex-row items-start gap-2", |page| {
+                match favorite {
+                    Some(_) => {
+                        // People can give theirs another name.
+                        let props = [
+                            val("value", &*spot.name),
+                            val("spelling", "off"),
+                            val("events", "change"),
+                            val("class", "flex-1 min-w-0"),
+                        ];
+                        page.put("text-field", "fav-name", &props);
+                    }
+                    None => {
+                        let class = "flex-1 min-w-0 text-lg font-semibold text-fg";
+                        page.text("name", &spot.name, class);
+                    }
                 }
-                None => page.text("name", &spot.name, "text-lg font-semibold text-fg w-full"),
-            }
+                tool("side-back", "sf:xmark fd:window-close", "Close", page);
+            });
             if !spot.detail.is_empty() {
                 page.text("address", &spot.detail, "text-sm text-fg-muted w-full");
             }
@@ -402,7 +409,6 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
                 button("favorite", label, "default", page);
                 button("copy", "Copy coordinates", "default", page);
                 button("share", "Share…", "default", page);
-                button("back", "Close", "ghost", page);
             });
         });
     })
@@ -821,6 +827,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
         "here" => !maps.is_locating,
         // The classic map has all of that in its pictures.
         "points" | "buildings" | "labels" => !maps.is_classic(),
+        "buildings-3d" => !maps.is_classic() && maps.settings.is("buildings"),
         _ => true,
     };
     let menus = MENUS.iter().map(|(title, items)| {
@@ -841,7 +848,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
                     let mut props = vec![val("label", label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                     props.extend(byo_kit::bar::standard(title, name));
-                    if matches!(*name, "buildings" | "labels") {
+                    if matches!(*name, "buildings" | "buildings-3d" | "labels") {
                         props.push(val("type", "checkbox"));
                         flag_if(&mut props, "checked", maps.settings.is(name));
                     }

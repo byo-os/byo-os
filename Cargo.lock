@@ -2774,6 +2774,7 @@ dependencies = [
  "byo-kit",
  "flate2",
  "jiff",
+ "memmap2",
  "serde_json",
  "tiny-skia 0.12.0",
  "tokio",

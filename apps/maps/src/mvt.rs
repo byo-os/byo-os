@@ -129,6 +129,13 @@ impl Shape {
         ranges.map(|(start, end)| &self.points[start as usize..*end as usize])
     }
 
+    #[cfg(test)]
+    pub fn of(parts: &[&[[i16; 2]]]) -> Self {
+        let mut shape = Self::default();
+        parts.iter().for_each(|part| shape.add(part));
+        shape
+    }
+
     fn end_part(&mut self) {
         let end = self.points.len() as u32;
         if end > self.ends.last().copied().unwrap_or(0) {

@@ -294,6 +294,8 @@ fn moving() {
     assert!(out.contains("+view t2_"), "{out}");
     let before = t.maps.mover.camera;
     let out = t.send("!pointerdown 0 map x=100 y=100 button=0");
+    // It comes after each press.
+    t.send("!gotpointercapture 0 map pointer-id=1");
     assert!(out.contains("handled=true capture=true"), "{out}");
     let out = t.send("!pointermove 0 map x=102 y=100");
     assert!(!out.contains("level"), "it could be a click: {out}");
@@ -731,6 +733,30 @@ fn what_is_on_the_map() {
     let old = t.maps.drawing;
     t.send("!resize 0 map width=1000 height=680 scale=2");
     assert_ne!(t.maps.drawing, old);
+}
+
+#[test]
+fn buildings_with_walls() {
+    let mut t = village();
+    let wanted = |t: &Test| t.maps.skyline.wanted().map(|job| job.scene);
+    let scene = wanted(&t).expect("it is close enough");
+    assert_eq!(scene.camera, t.maps.mover.camera);
+    assert!(
+        scene.is_slanted,
+        "with less motion, roofs stay where they are"
+    );
+    let out = t.send("!activate 0 menu-buildings-3d");
+    assert!(
+        out.contains(".set preference-buildings-3d value=false"),
+        "{out}"
+    );
+    assert!(wanted(&t).is_none());
+    t.send("!activate 1 menu-buildings-3d !activate 2 menu-buildings");
+    assert!(wanted(&t).is_none(), "without buildings, none have walls");
+    t.send("!activate 3 menu-buildings");
+    assert!(wanted(&t).is_some());
+    t.maps.open("geo:63.419,-19.005?z=15");
+    assert!(wanted(&t).is_none(), "from far away, they are flat");
 }
 
 #[test]

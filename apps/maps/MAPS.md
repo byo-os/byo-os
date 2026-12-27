@@ -111,6 +111,7 @@ In the domain `maps`. The app has a window for all but the servers (Ctrl+,). Tho
 | `style` | `standard`, `quiet` (only gray) or `classic` (pictures from `tiles`), also in the menu *View*, as are the next three | `standard` |
 | `points` | Points of interest: `none`, `few` (stations, airports, hospitals, sights) or `all` | `few` |
 | `buildings` | Whether they are on the map | `true` |
+| `buildings-3d` | Whether they have walls from close | `true` |
 | `labels` | The same for names | `true` |
 | `vector-tiles` | Where the data of the map is: a TileJSON file, or an address with `{z}`, `{x}` and `{y}` | `https://tiles.openfreemap.org/planet` |
 | `vector-tiles-credit` | Who has made it | `OpenFreeMap © OpenMapTiles © OpenStreetMap contributors` |
@@ -160,11 +161,24 @@ it. So 4 of them share a file, and from level 15 on, all are made from those of 
 
 **Pictures** (`paint.rs`, `painters.rs`). Up to 4 threads draw them with `tiny-skia`, in as many pixels as the display has,
 and only for whole levels. In between, they are scaled. Houses are in pictures of their own in front of the ground, so they can be hidden or
-drawn again by themselves. Their heights are kept, too, but not used yet. Only the data is on the disk.
+drawn again by themselves. Only the data is on the disk.
 If the colors change, everything is drawn again without asking anyone.
 
 **Style** (`style.rs`). Colors and rows with what there is, from which level on, how wide and how large: whoever wants to change
 the map only has to change these. There are four sets of colors: light, dark, and both of them in gray.
+
+**Houses with walls** (`solid.rs`, `skyline.rs`). From zoom 15.5 on they grow out of the ground, and have their whole height at 16. One looks down on
+the middle of the part of the map that nothing covers, so roofs move away from there.
+Very high ones are drawn a bit lower than they are, or they would cover everything. With reduced motion, all roofs are moved up instead,
+so they don't move against each other.
+
+- All that can be seen is one picture in a [`buffer`](../../system/compositor/BUFFERS.md), in front of the ground and behind routes, pins and names. A thread draws it,
+  and nothing if nothing has changed. The height of each point is kept, and the highest wins, so nothing has to be sorted. That houses at the edge of
+  a tile are in both of them doesn't matter either.
+- While the map moves, it has half as many pixels in each direction, and even fewer if that takes longer than 10 ms. 120 ms after that, it is drawn with all of them.
+- It is 64 pixels larger than the window at each side, and moves along with the ground until the next one is there. Where it isn't enough, the flat houses are
+  shown. They are always kept, also for compositors that can't read our memory, as over SSH.
+- Outlines of houses that have more exact parts (`hide_3d`) are left out.
 
 **Names** (`labels.rs`) are `text` objects in front of the pictures, so they are sharp, have the font of the desktop, and are cut off
 nowhere. They are chosen for all that can be seen: the rows of `style.rs` say what is more important, and what would cover something else
@@ -186,7 +200,7 @@ While the map moves, the app only changes `translate-x`, `translate-y` and `scal
 - For a dark classic map, the pictures are turned from light to dark once when they are loaded, but keep their hue, so water stays blue.
 
 `BYO_MAPS_PICTURES=/tmp/maps cargo test -p byo-maps how_fast -- --nocapture` says how long drawing takes, and writes
-some pictures there.
+some pictures there, also of houses with walls.
 
 **`curl` instead of a library.** It is on every Mac and Linux computer, has HTTP/2, knows the proxies and certificates of the
 system, and gets its own process. All that it is told goes through its stdin, and settings of the user (`~/.curlrc`) don't count.
@@ -199,5 +213,5 @@ OpenFreeMap, with the schema © [OpenMapTiles](https://openmaptiles.org/).
 
 ## What there isn't
 
-Buildings in 3D, house numbers, public transport, traffic, a voice that says where to go, opening hours, maps without
-a network, changing the map, and suggestions while typing.
+A map that is tilted or turned, roofs that aren't flat, shadows on other houses, house numbers, public transport, traffic, a
+voice that says where to go, opening hours, maps without a network, changing the map, and suggestions while typing.

@@ -7,12 +7,13 @@ use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use byo::Prop;
-use byo_kit::out::{Image, val};
+use byo_kit::out::{Image, flag, val};
 use byo_kit::page::Page;
 
 use crate::geo::{Camera, Point, SIDE};
 use crate::line::{self, Piece};
 use crate::paint::Part;
+use crate::skyline;
 use crate::tiles::{self, Tile};
 
 /// How much pictures may take in memory, in bytes
@@ -63,12 +64,15 @@ pub struct Canvas {
     ground: Sheet,
     houses: Sheet,
     has_houses: bool,
+    /// Those with walls are shown instead.
+    is_flat_hidden: bool,
     line: Vec<Point>,
     drawn: Option<Drawn>,
     pieces: usize,
 }
 
-fn place(scale: f64, at: At) -> [Prop; 3] {
+/// The props of a view that is moved and scaled
+pub fn place(scale: f64, at: At) -> [Prop; 3] {
     [
         val("scale", format!("{scale:.6}")),
         val("translate-x", format!("{:.2}", at.0)),
@@ -219,6 +223,7 @@ impl Default for Canvas {
             ground: Sheet::new(Part::Ground),
             houses: Sheet::new(Part::Houses),
             has_houses: false,
+            is_flat_hidden: false,
             line: Vec::new(),
             drawn: None,
             pieces: 0,
@@ -229,10 +234,12 @@ impl Default for Canvas {
 impl Canvas {
     /// The views that all of it is in
     pub fn window(page: &mut Page) {
-        for part in [Part::Ground, Part::Houses] {
-            Sheet::new(part).window(page);
-        }
         let props = [val("class", "absolute left-0 top-0 w-0 h-0")];
+        Sheet::new(Part::Ground).window(page);
+        page.put_with("view", "flat", &props, |page| {
+            Sheet::new(Part::Houses).window(page);
+        });
+        page.put("view", skyline::VIEW, &props);
         page.put("view", "route", &props);
     }
 
@@ -252,6 +259,18 @@ impl Canvas {
 
     pub fn show_houses(&mut self, has_houses: bool) {
         self.has_houses = has_houses;
+    }
+
+    /// Whether something else shows all of them
+    pub fn hide_flat(&mut self, is_hidden: bool, page: &mut Page) {
+        if self.is_flat_hidden != is_hidden {
+            self.is_flat_hidden = is_hidden;
+            let hidden = match is_hidden {
+                true => flag("hidden"),
+                false => Prop::remove("hidden"),
+            };
+            page.patch("view", "flat", &[hidden]);
+        }
     }
 
     /// All pictures are for something else now.
@@ -492,9 +511,10 @@ mod tests {
             "{out}"
         );
         assert!(
-            out.find("+view houses22") < out.find("+view route"),
+            out.find("+view houses22") < out.find("+view skyline"),
             "{out}"
         );
+        assert!(out.find("+view skyline") < out.find("+view route"), "{out}");
 
         let picture = Picture {
             width: 1,
@@ -516,6 +536,22 @@ mod tests {
         assert!(t.draw(0.45, 0.375, 1.0).contains("-view h2_1_1"));
         t.canvas.show_houses(false);
         assert_eq!(t.draw(0.45, 0.375, 1.0), "");
+    }
+
+    #[test]
+    fn flat_ones_give_way() {
+        let (out, take) = test_out();
+        let mut canvas = Canvas::default();
+        let mut hide = |is_hidden| {
+            let mut page = Page::new(());
+            canvas.hide_flat(is_hidden, &mut page);
+            page.send(&out);
+            take()
+        };
+        assert_eq!(hide(false), "");
+        assert!(hide(true).contains("@view flat hidden"));
+        assert_eq!(hide(true), "");
+        assert!(hide(false).contains("@view flat ~hidden"));
     }
 
     #[test]

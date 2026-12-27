@@ -254,7 +254,7 @@ pub fn draw(part: Part, shapes: &Shapes, tile: Tile, look: Look) -> Option<Pictu
 }
 
 #[cfg(test)]
-mod tests {
+pub mod tests {
     use std::time::Instant;
 
     use super::*;
@@ -323,7 +323,7 @@ mod tests {
     }
 
     /// A town that is far more dense than the village: all of it 12 times, a bit further each time
-    fn dense() -> Shapes {
+    pub fn dense() -> Shapes {
         let mut all = shapes();
         let (lines, houses) = (all.lines.clone(), all.houses.clone());
         let move_by = |piece: &Piece, by: i16| {

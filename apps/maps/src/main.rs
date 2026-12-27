@@ -17,6 +17,8 @@ mod painters;
 mod saved;
 mod settings;
 mod shapes;
+mod skyline;
+mod solid;
 mod style;
 mod tiles;
 mod web;
@@ -49,6 +51,8 @@ use motion::Mover;
 use paint::{Look as Drawing, Part};
 use painters::{Painted, Painters};
 use saved::Saved;
+use skyline::Skyline;
+use solid::Scene;
 use style::{Points, Theme};
 use web::{Mode, Question, Route, Spot};
 
@@ -138,6 +142,7 @@ enum Input {
     Commands(Vec<Command>),
     News(News),
     Painted(Painted),
+    Skyline(io::Result<skyline::Picture>),
     Answer(web::Answer),
     Located(Result<locate::Found, String>),
     /// The same while someone follows directions
@@ -158,6 +163,7 @@ struct Maps {
 
     mover: Mover,
     canvas: Canvas,
+    skyline: Skyline,
     labels: Labels,
     /// The number of the tiles that are wanted now, and that of the pictures made from them
     generation: u64,
@@ -296,6 +302,7 @@ impl Maps {
             began: Instant::now(),
             mover: Mover::new(saved::start(&saved)),
             canvas: Canvas::default(),
+            skyline: Skyline::default(),
             labels: Labels::default(),
             generation: 0,
             drawing: 0,
@@ -562,6 +569,7 @@ impl Maps {
         let most = self.mover.most as u8;
         let mut page = Page::new(());
         self.canvas.draw(&self.mover.camera, size, most, &mut page);
+        self.draw_skyline(most, &mut page);
         self.draw_labels(most, &mut page);
         let pins = draw::pins(&self.pins_now());
         self.pins.update("pins", pins, &mut page);
@@ -589,6 +597,27 @@ impl Maps {
             let (seq, none) = (self.requests, [] as [Prop; 0]);
             self.out.batch(|em| em.request("frame", seq, "map", &none));
         }
+    }
+
+    /// Houses with walls. The flat ones are shown wherever there are none yet.
+    fn draw_skyline(&mut self, most: u8, page: &mut Page) {
+        let (camera, size) = (self.mover.camera, self.mover.size);
+        let has_walls = self.settings.is("buildings") && self.settings.is("buildings-3d");
+        let scene = Scene {
+            camera,
+            size,
+            middle: self.mover.middle(),
+            scale: self.scale,
+            theme: self.theme(),
+            is_slanted: !self.mover.has_motion,
+        };
+        let job = match has_walls && !self.is_classic() {
+            true => skyline::Job::new(scene, most, |tile| self.painters.get(tile)),
+            false => None,
+        };
+        self.skyline.want(job);
+        let covers_all = self.skyline.draw(&camera, size, page);
+        self.canvas.hide_flat(covers_all, page);
     }
 
     fn draw_labels(&mut self, most: u8, page: &mut Page) {
@@ -729,6 +758,14 @@ impl Maps {
         }
     }
 
+    fn learn_skyline(&mut self, picture: io::Result<skyline::Picture>) {
+        self.skyline.learn(picture);
+        // Otherwise, the next frame shows it.
+        if !self.waits {
+            self.draw_map();
+        }
+    }
+
     fn learn_picture(&mut self, tile: tiles::Tile, part: Part, picture: Option<Picture>) {
         let image = picture.map(|p| (self.out.lock().upload(&p), p.rgba.len()));
         let old = self.canvas.put(tile, part, image);
@@ -763,7 +800,7 @@ impl Maps {
                 value.clone_into(&mut self.shapes_server);
             }
             "vector-tiles-credit" => value.clone_into(&mut self.shapes_credit),
-            "points" | "labels" | "buildings" => {}
+            "points" | "labels" | "buildings" | "buildings-3d" => {}
             "tiles" => value.clone_into(&mut self.server),
             "tiles-credit" => value.clone_into(&mut self.credit),
             "tiles-max-zoom" => {
@@ -1582,6 +1619,10 @@ impl Maps {
             "buildings" => {
                 self.change("buildings", &(!self.settings.is("buildings")).to_string());
             }
+            "buildings-3d" => {
+                let is_on = self.settings.is("buildings-3d");
+                self.change("buildings-3d", &(!is_on).to_string());
+            }
             _ => match name.split_once('-') {
                 Some(("dark", value)) => self.change("dark-map", value),
                 Some(("style", value)) => self.change("style", value),
@@ -1710,10 +1751,12 @@ impl Maps {
                     }
                 }
             }
-            _ => {
+            "pointercancel" => {
                 self.pressed = None;
                 self.mover.stop();
             }
+            // Such as that it has got the pointer
+            _ => {}
         }
         (true, false)
     }
@@ -1938,6 +1981,13 @@ impl Maps {
             Command::Response { kind, props, .. } if kind.as_str() == "frame" => {
                 self.frame(number(&props, "time"));
             }
+            Command::Message { kind, props, .. } if kind.as_str() == "release" => {
+                self.skyline.release(&props);
+                // The flat ones may be needed again.
+                if has(&props, "error") {
+                    self.draw_map();
+                }
+            }
             Command::Request {
                 kind, seq, props, ..
             } => {
@@ -2044,10 +2094,13 @@ fn main() {
         drop(tell.send(Input::Painted(painted)));
     });
     let tell = sender.clone();
+    let skyline = Skyline::new(move |picture| drop(tell.send(Input::Skyline(picture))));
+    let tell = sender.clone();
     let web = web::start(move |answer| drop(tell.send(Input::Answer(answer))));
     let locate = locator(sender.clone());
     let out = SharedOut::new(io::stdout());
     let mut maps = Maps::new(out, Some(saved::path()), loader, painters, web, locate);
+    maps.skyline = skyline;
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         drop(sender.send(Input::End));
@@ -2079,6 +2132,7 @@ fn main() {
             }
             Input::News(news) => maps.learn(news),
             Input::Painted(painted) => maps.learn_painted(painted),
+            Input::Skyline(picture) => maps.learn_skyline(picture),
             Input::Answer(answer) => maps.answer(answer),
             Input::Located(found) => maps.located(found),
             Input::Moved(found) => maps.moved(found),

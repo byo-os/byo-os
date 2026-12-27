@@ -53,6 +53,13 @@ pub static CARDS: [Card; 3] = [
                 POINTS,
             ),
             setting("buildings", "true", "Buildings", "", Control::Switch),
+            setting(
+                "buildings-3d",
+                "true",
+                "Buildings in 3D",
+                "When you are close enough",
+                Control::Switch,
+            ),
             setting("labels", "true", "Labels", "", Control::Switch),
         ],
     },
