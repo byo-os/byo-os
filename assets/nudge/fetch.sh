@@ -19,11 +19,11 @@ ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
 mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 symbols=5f9a723b248c27e02ac4bb9ce2e7dc4d446cac8004725076549f47d79091813d
 # And these last. Those without a sum aren't published yet, and are left out.
-newest=https://raw.githubusercontent.com/coreh/emoji-font/3f6b6fe87f43832bb2a12838bb7470f3f5b89ab3/dist
+newest=https://raw.githubusercontent.com/coreh/emoji-font/90e99cb560c147c7820ee2deea5806ef0515c489/dist
 icons=172e3e594702e8f0a6bebe78deac7af4d3a404015d0152c744fe7d7b9adefc08
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=
-wine=3f32a5d171f1a5ce6497f1298bee5b24aac9bac98a9a9d780ae559aadabb4af7
+wine=1f177979160a5d76a7a4d1ca72f60bd8cfe2115c582b5a8bb70e3115e1c370f0
 
 if [ "${1:-}" = --user ]; then
   data=${XDG_DATA_HOME:-$HOME/.local/share}
