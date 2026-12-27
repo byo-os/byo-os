@@ -143,6 +143,10 @@ fn keys_and_pointer() {
         &t.send("!change 1 key-style value=pc"),
         ".set s:keys style=pc",
     );
+    let out = t.send("@key-bindings s:keys keyboard-navigation");
+    has(&out, "+switch key-navigation checked=true");
+    let out = t.send("!change 2 key-navigation checked=false");
+    has(&out, ".set s:keys keyboard-navigation=false");
     let out = t.send("!change 2 spell-add value=de_DE");
     has(&out, ".set set-text-spelling value=de_DE");
     has(&out, "label=\"German (DE)\"");

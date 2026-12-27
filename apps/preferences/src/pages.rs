@@ -74,7 +74,7 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 69] = [
+pub static SETTINGS: [Setting; 70] = [
     ("looks", "theme", "Theme", "style skin retro classic ninety-eight platinum"),
     ("looks", "scheme", "Dark or light", "colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
@@ -105,6 +105,7 @@ pub static SETTINGS: [Setting; 69] = [
     ("windows", "corners-r", "Corners of the screen", "hot overview show desktop all windows"),
     ("notifications", "quiet-r", "Do not disturb", "notifications quiet silent"),
     ("keys", "keys", "Shortcuts", "keys mac pc command control"),
+    ("keys", "key-navigation-r", "Keyboard navigation", "tab focus buttons controls accessibility"),
     ("keys", "text-editing-r", "Editing text", "emacs vim keys"),
     ("keys", "spelling-r", "Check spelling", "mistakes dictionary"),
     ("keys", "spell-add-r", "Languages of the spelling", "dictionary"),

@@ -32,8 +32,7 @@ as `value=label`.
 If the app says a `value` or `checked`, only it can change that: it answers `!change` with a patch.
 Otherwise they remember by themselves, and begin with `default-value` or `default-checked`.
 
-The new ones can be used with the keyboard: Space for switches, arrows for what has several, and
-Page Up and Down, Home and End for steppers.
+All of them can be used with [keys](#keys).
 
 ## Looks
 
@@ -48,6 +47,25 @@ With `scroll-arrows`, they have buttons, one at each end (`ends`) or both after 
 Buttons of such bars go on by a line, and a press on the track by a page, as long as they are held. The middle button, or Shift, goes
 where one presses.
 A `slider` with up to 20 steps has a line for each of them if the theme has any, and `ticks=11` says how many, or `ticks=0` that there are none.
+
+## Keys
+
+Tab goes to text fields and lists, and also to buttons and all controls here if someone has turned on “Keyboard navigation”
+(⌃F7), see [`INPUT.md`](../../system/compositor/INPUT.md#controls). What has the focus has a ring (`skin-button-focus`,
+`skin-select-focus`, `skin-focus-ring`). Pressing a control doesn't give it the focus, so a text field next to it keeps that,
+unless the control is in something `focusable`, such as the body of a window.
+
+| | Keys |
+|---|---|
+| buttons, `checkbox` | Space, when it is released. Escape before that lets go of it. Enter, if the window has no default button |
+| `switch` | Space or Enter |
+| `select` | Space, Enter, up or down open its menu |
+| `radio-group`, `segmented`, `tabs`, the bar of a [`tab-view`](TABS.md) | arrows |
+| `slider`, `stepper` | arrows, ten steps with Page Up and Down, the ends with Home and End |
+
+Each is a single stop. So is a `button-group` or a [`toolbar`](TOOLBARS.md): left and right go to the other controls in it. What
+is `disabled` is left out. Apps get the same events as with a pointer. A window with a default button handles Enter itself, in a
+`keydown` of its body, which hears of it before the button that has the focus is pressed.
 
 ## Scrolling
 

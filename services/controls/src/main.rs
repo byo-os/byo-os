@@ -10,6 +10,7 @@ mod bars;
 mod customize;
 mod expand;
 mod forms;
+mod keys;
 mod list;
 mod rows;
 mod select;
@@ -535,6 +536,9 @@ impl StdinHandler {
             EventKind::Click => {
                 self.on_click(ack_kind, seq, &source_qid, props)?;
             }
+            EventKind::KeyDown => self.on_key_down(seq, &source_qid, props)?,
+            EventKind::KeyUp => self.on_key_up(seq, &source_qid, props)?,
+            EventKind::Focus | EventKind::Blur => self.on_focus(ack_kind, seq, &source_qid)?,
             EventKind::Scroll => {
                 self.on_scroll(ack_kind, seq, &source_qid, props)?;
                 self.on_list_moved(&source_qid, props, true)?;
@@ -2571,13 +2575,103 @@ mod tests {
     }
 
     #[test]
-    fn selects_show_the_focus_to_who_uses_keys() {
+    fn selects_show_the_focus() {
         let mut t = Test::new();
         t.send("?expand 0 app:s kind=select options=\"a=A\nb=B\"");
         has(&t.send("!focus 0 app_-s-root"), "skin-select-focus");
         has_not(&t.send("!blur 0 app_-s-root"), "skin-select-focus");
-        t.send("!pointerenter 0 app_-s-root");
-        has_not(&t.send("!focus 1 app_-s-root"), "skin-select-focus");
+        // It hears about that also while it can't be used.
+        t.send("!focus 1 app_-s-root ?expand 1 app:s kind=select options=a disabled");
+        t.send("!blur 1 app_-s-root");
+        let out = t.send("?expand 2 app:s kind=select options=a");
+        has_not(&out, "skin-select-focus");
+        has(&out, "focusable=controls");
+    }
+
+    #[test]
+    fn keys_on_buttons() {
+        let mut t = Test::new();
+        let root = "app_-b-root";
+        has(
+            &t.send("?expand 0 app:b kind=button label=B class=w-9"),
+            "focusable=controls",
+        );
+        let out = t.send(&format!("!focus 0 {root} seat=c:s"));
+        // What the app says about its place comes after it.
+        has(&out, "skin-button-focus w-9");
+        let out = t.send(&format!("!keydown 0 {root} key=' ' seat=c:s"));
+        has(&out, "!ack keydown 0 handled=true");
+        has(&out, "skin-button-pressed");
+        has_not(&out, "!press");
+        let out = t.send(&format!("!keydown 1 {root} key=' ' repeat seat=c:s"));
+        has(&out, "handled=true");
+        let out = t.send(&format!("!keyup 0 {root} key=' ' seat=c:s"));
+        has(&out, "!ack keyup 0 handled=true");
+        has(&out, "!press 0 app:b seat=c:s");
+        assert!(!t.0.daemon.get("app:b").unwrap().pressed());
+
+        // One can think better of it.
+        t.send(&format!("!keydown 2 {root} key=' '"));
+        let out = t.send(&format!("!keydown 3 {root} key=Escape"));
+        has(&out, "!ack keydown 3 handled=true");
+        has_not(&t.send(&format!("!keyup 1 {root} key=' '")), "!press");
+        t.send(&format!("!keydown 4 {root} key=' '"));
+        has_not(&t.send(&format!("!blur 0 {root}")), "skin-button-focus");
+        has_not(&t.send(&format!("!keyup 2 {root} key=' '")), "!press");
+        // It was held before the button had the focus.
+        t.send(&format!("!keydown 5 {root} key=' ' repeat"));
+        has_not(&t.send(&format!("!keyup 3 {root} key=' '")), "!press");
+
+        // These are for the window. If it doesn't want Enter, there is a click.
+        let out = t.send(&format!(
+            "!keydown 6 {root} key=Enter !keydown 7 {root} key=Escape !keydown 8 {root} key=' ' mod-ctrl"
+        ));
+        assert_eq!(out.matches("handled=false").count(), 3, "{out}");
+        let out = t.send(&format!("!click 0 {root} target={root} seat=c:s"));
+        has(&out, "!press 1 app:b seat=c:s");
+        let out = t.send("?expand 1 app:b kind=button label=B disabled");
+        has_not(&out, "focusable");
+    }
+
+    #[test]
+    fn focus_in_groups_of_buttons() {
+        let mut t = Test::new();
+        has(&t.send("?expand 0 app:g kind=button-group"), "focus-group");
+        t.send("?expand 1 app:b kind=button in=app:g icon=x label=B");
+        // The group would cut it off if it was around the button itself.
+        let out = t.send("!focus 0 app_-b-root");
+        has(&out, "@view app_-b-back");
+        has(&out, "skin-button-focus");
+        has_not(&out, "app_-b-root");
+        has(&t.send("?expand 2 app:t kind=toolbar"), "focus-group");
+    }
+
+    #[test]
+    fn keys_on_checkboxes_and_sliders() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:c kind=checkbox label=C");
+        has(&t.send("!focus 0 app_-c-root"), "skin-focus-ring");
+        t.send("!keydown 0 app_-c-root key=' '");
+        let out = t.send("!keyup 0 app_-c-root key=' '");
+        has(&out, "!change 0 app:c checked=true");
+
+        let out = t.send("?expand 1 app:s kind=slider min=0 max=1 step=0.1 default-value=0.5");
+        has(&out, "focus-group");
+        let root = "app_-s-root";
+        has(
+            &t.send(&format!("!focus 1 {root}")),
+            "skin-slider-track skin-focus-ring",
+        );
+        let mut key = |key: &str| t.send(&format!("!keydown 1 {root} key={key}"));
+        let out = key("ArrowRight");
+        has(&out, "!input 0 app:s value=0.6");
+        has(&out, "!change 1 app:s value=0.6");
+        has(&key("Home"), "!change 2 app:s value=0");
+        let out = key("ArrowDown");
+        has(&out, "handled=true");
+        has_not(&out, "!change");
+        has(&key("PageUp"), "!change 3 app:s value=1");
+        has(&key("x"), "handled=false");
     }
 
     #[test]
@@ -2838,6 +2932,26 @@ mod tests {
         ?expand 3 app:c kind=tab in=app:v label=Cherries";
 
     #[test]
+    fn arrows_in_the_bar_of_tabs() {
+        let mut t = Test::new();
+        has(&t.send(TABS), "focusable=controls focus-group");
+        let bar = "app_-v-tv-tabs";
+        has(
+            &t.send(&format!("!focus 0 {bar} seat=c:s")),
+            "skin-focus-ring",
+        );
+        let out = t.send(&format!("!keydown 0 {bar} key=ArrowRight seat=c:s"));
+        has(&out, "!select 0 app:b seat=c:s");
+        // It stays where it is, so that one can go on.
+        has_not(&out, ".focus");
+        t.send(&format!("!keydown 1 {bar} key=ArrowRight"));
+        let out = t.send(&format!("!keydown 2 {bar} key=ArrowRight"));
+        has(&out, "handled=true");
+        has_not(&out, "!select");
+        has_not(&t.send(&format!("!blur 0 {bar}")), "skin-focus-ring");
+    }
+
+    #[test]
     fn tab_view() {
         let mut t = Test::new();
         let out = t.send(TABS);
@@ -2865,6 +2979,9 @@ mod tests {
         let out = t.send("!keydown 0 app_-v-tv-root key=Tab code=Tab mod-ctrl seat=c:s");
         assert!(out.contains("!select 1 app:c"), "{out}");
         let out = t.send("!keydown 1 app_-v-tv-root key=x code=KeyX");
+        assert!(out.contains("handled=false"), "{out}");
+        // Without the focus in the bar, arrows are for the page.
+        let out = t.send("!keydown 2 app_-v-tv-root key=ArrowLeft");
         assert!(out.contains("handled=false"), "{out}");
         let out = t.send(".step app:v by=1 .step app:v to=c");
         assert!(out.contains("!select 2 app:a"), "{out}");

@@ -50,6 +50,7 @@ steps, “Cancel” is alone at the left, as it throws away what was entered, an
 Enter is the default button, Escape and ⌘. are “Cancel”, or the only one that there is. Tab, the arrows, and the first letter of a
 label go to a button, which Enter and Space press then. Enter never means a dangerous one by itself, unless
 `default` says so. A key that is still held from what opened the alert does nothing.
+This doesn't depend on whether [keyboard navigation](CONTROLS.md#keys) is on.
 
 ## In Rust
 

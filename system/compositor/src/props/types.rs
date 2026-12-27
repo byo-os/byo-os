@@ -588,6 +588,51 @@ impl WriteProp for ByoPointerEvents {
 }
 
 // ---------------------------------------------------------------------------
+// Focusable — who can give a view the focus
+// ---------------------------------------------------------------------------
+
+/// Whether a view can have the focus of a seat, see `INPUT.md`.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Focusable {
+    #[default]
+    No,
+    /// By pressing it, and always with Tab
+    Yes,
+    /// A button or something like it: not by pressing it, and with Tab only if someone uses the keyboard
+    /// for controls, too
+    Controls,
+}
+
+impl ReadProp for Focusable {
+    fn apply(&mut self, prop: &Prop) -> bool {
+        *self = match prop {
+            Prop::Value { value, .. } if value == "controls" => Self::Controls,
+            prop => {
+                let mut is_focusable = false;
+                if !byo::ReadProp::apply(&mut is_focusable, prop) {
+                    return false;
+                }
+                match is_focusable {
+                    true => Self::Yes,
+                    false => Self::No,
+                }
+            }
+        };
+        true
+    }
+}
+
+impl WriteProp for Focusable {
+    fn encode(&self, key: &str, out: &mut Vec<Prop>) {
+        match self {
+            Self::No => {}
+            Self::Yes => out.push(Prop::flag(key)),
+            Self::Controls => out.push(Prop::val(key, "controls")),
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
 // ByoShadow — parsed CSS box-shadow value
 // ---------------------------------------------------------------------------
 

@@ -18,7 +18,7 @@ use crate::events::engine::{EngineHandle, EngineInput};
 use crate::id_map::IdMap;
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
-use crate::props::types::ByoPointerEvents;
+use crate::props::types::{ByoPointerEvents, Focusable};
 use crate::props::view::ViewProps;
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::{Effects, Group, NestedLayer};
@@ -305,7 +305,7 @@ fn retire(world: &mut World, entity: Entity) {
     }
     if let Some(mut props) = world.get_mut::<ViewProps>(entity) {
         (props.events, props.pointer_events) = (None, None);
-        (props.focusable, props.autofocus) = (false, None);
+        (props.focusable, props.autofocus) = (Focusable::No, None);
         props.keep_awake = false;
     }
     if let Some(mut props) = world.get_mut::<TextProps>(entity) {

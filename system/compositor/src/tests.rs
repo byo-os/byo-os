@@ -1692,6 +1692,127 @@ fn input_methods_are_clients_like_others() {
 }
 
 /// An emoji picker has a search field, but the emoji go to the app's.
+const CONTROLS: &str = "
+    +seat compositor:seat +keyboard compositor:keyboard seat=seat
+    +view a:root width=400 height=400 focusable events=\"focus,blur\" {
+        +view a:save width=50 height=50 focusable=controls events=\"focus,blur,click\"
+        +view a:name width=50 height=50 focusable events=\"textinput,focus,blur\"
+        +view a:bar width=200 height=50 focus-group {
+            +view a:b1 width=50 height=50 focusable=controls events=\"focus,blur,click\"
+            +view a:inner width=50 height=50 focus-group {
+                +view a:b2 width=50 height=50 focusable=controls events=\"focus,blur,click\"
+            }
+            +view a:level width=50 height=50 focusable=controls focus-group events=\"focus,blur,keydown\"
+        }
+    }";
+
+/// Press a key, and return what got the focus from that.
+fn focus_after(app: &mut App, output: &Output, key: &str, flags: &str) -> Vec<String> {
+    let keyboard = "compositor:keyboard";
+    queue(
+        app,
+        &format!(".keydown {keyboard} key={key} code={key} {flags}"),
+    );
+    queue(app, &format!(".keyup {keyboard} key={key} code={key}"));
+    let events = deliver(app, output, unhandled);
+    let focused = events.iter().filter_map(|e| e.strip_prefix("focus "));
+    focused.map(str::to_owned).collect()
+}
+
+#[test]
+fn tab_goes_to_controls_only_if_someone_wants_that() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, CONTROLS);
+    send(&mut app, "+key-bindings s:keys .focus a:root");
+    deliver(&mut app, &output, unhandled);
+    let tab = |app: &mut App, flags: &str| focus_after(app, &output, "Tab", flags);
+    assert_eq!(tab(&mut app, ""), ["a:name"]);
+    assert_eq!(tab(&mut app, ""), ["a:root"]);
+    // They can always get it in other ways, and Tab goes on from there.
+    send(&mut app, ".focus a:save");
+    assert_eq!(tab(&mut app, ""), ["a:save", "a:name"]);
+
+    send(
+        &mut app,
+        "@key-bindings s:keys keyboard-navigation .focus a:root",
+    );
+    let order = ["a:save", "a:name", "a:b1", "a:level", "a:root"];
+    let got: Vec<_> = (0..5).flat_map(|_| tab(&mut app, "")).collect();
+    assert_eq!(got[got.len() - 5..], order);
+    assert_eq!(tab(&mut app, "mod-shift"), ["a:level"]);
+    // It keeps the focus until the next Tab.
+    send(&mut app, "@key-bindings s:keys ~keyboard-navigation");
+    assert_eq!(tab(&mut app, "mod-shift"), ["a:name"]);
+    // Others mean something else.
+    assert!(tab(&mut app, "mod-alt").is_empty());
+}
+
+#[test]
+fn arrows_go_through_a_group_of_controls() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, CONTROLS);
+    send(&mut app, ".focus a:name");
+    deliver(&mut app, &output, unhandled);
+    let mut key = |key: &str, flags: &str| focus_after(&mut app, &output, key, flags);
+    assert_eq!(key("Tab", ""), ["a:b1"]);
+    assert_eq!(key("ArrowRight", ""), ["a:b2"]);
+    assert!(key("ArrowRight", "").is_empty());
+    // From wherever one is in it, Tab leaves it.
+    assert_eq!(key("Tab", "mod-shift"), ["a:name"]);
+    assert_eq!(key("Tab", ""), ["a:b1"]);
+    assert_eq!(key("ArrowRight", "repeat"), ["a:b2"]);
+    assert_eq!(key("ArrowLeft", ""), ["a:b1"]);
+    key("ArrowRight", "");
+    assert_eq!(key("Tab", ""), ["a:level"]);
+    // These are its own.
+    assert!(key("ArrowLeft", "").is_empty());
+}
+
+#[test]
+fn enter_and_space_press_the_control_that_has_the_focus() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, CONTROLS);
+    send(&mut app, ".focus a:save");
+    deliver(&mut app, &output, unhandled);
+    let mut key = |key: &str, flags: &str| {
+        queue(
+            &mut app,
+            &format!(".keydown compositor:keyboard key={key} code=X {flags}"),
+        );
+        deliver(&mut app, &output, unhandled)
+    };
+    assert_eq!(key("Enter", ""), ["click a:save"]);
+    assert_eq!(key("\" \"", ""), ["click a:save"]);
+    assert!(key("Enter", "repeat").is_empty() && key("Enter", "mod-ctrl").is_empty());
+    // The app may have a default button.
+    send(&mut app, "@view a:root events=keydown");
+    let line = ".keydown compositor:keyboard key=Enter code=Enter";
+    queue(&mut app, line);
+    let sent = deliver(&mut app, &output, |_| (true, ""));
+    assert_eq!(sent, ["keydown a:root Enter"]);
+}
+
+#[test]
+fn pressing_a_control_does_not_give_it_the_focus() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, CONTROLS);
+    send(
+        &mut app,
+        "+view b:tool width=50 height=50 focusable=controls .focus a:name",
+    );
+    deliver(&mut app, &output, unhandled);
+    let press = |app: &mut App, id: &str| {
+        let entity = find(app, id).unwrap();
+        app.world_mut()
+            .write_message(events::seat::SeatInput::Press(entity));
+        app.update();
+        deliver(app, &output, unhandled)
+    };
+    // Nothing that it is in can have it.
+    assert!(press(&mut app, "b:tool").is_empty());
+    assert_eq!(press(&mut app, "a:save"), ["blur a:name", "focus a:root"]);
+}
+
 #[test]
 fn focus_over_keeps_the_focus_below() {
     let (mut app, output) = app_with_output();

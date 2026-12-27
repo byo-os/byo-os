@@ -227,7 +227,7 @@ impl Object {
             props.extend([
                 val("events", "click,keydown,pointerenter,pointerleave"),
                 val("cursor", "pointer"),
-                flag("focusable"),
+                val("focusable", "controls"),
             ]);
         }
         let mut name = vec![val("content", family)];

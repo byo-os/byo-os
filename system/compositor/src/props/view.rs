@@ -109,7 +109,9 @@ pub struct ViewProps {
     // What the mouse pointer looks like over it
     pub cursor: Option<String>,
     // Focus (see INPUT.md)
-    pub focusable: bool,
+    pub focusable: Focusable,
+    // Tab goes to only one of the controls in it, and arrows to the others
+    pub focus_group: bool,
     pub focus_over: bool,
     // Get how far the mouse moves instead of where it is
     pub pointer_lock: bool,

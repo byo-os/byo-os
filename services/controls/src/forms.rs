@@ -8,6 +8,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::expand::{control_height, control_text};
+use crate::keys;
 use crate::state::{Daemon, expansion_prefix, number};
 
 const KINDS: [&str; 8] = [
@@ -39,8 +40,6 @@ struct Form {
     /// The part of a stepper that is held, and for whom
     held: Option<(String, Option<Prop>)>,
     has_focus: bool,
-    /// The focus is only shown to those who use the keyboard.
-    uses_keys: bool,
     /// Where the light of a bar without a value is
     is_at_end: bool,
     /// It is made in the other way that a theme can want: a switch as a button that stays pressed, tabs
@@ -178,7 +177,7 @@ impl Form {
 
     /// What shows that it has the focus
     fn ring(&self) -> &'static str {
-        match self.has_focus && self.uses_keys {
+        match self.has_focus && !self.is("disabled") {
             true => "skin-focus-ring",
             false => "",
         }
@@ -198,10 +197,10 @@ impl Form {
                 true => ", pointerup, click",
                 false => "",
             };
-            props.extend([
-                Prop::val("events", format!("{events}{more}")),
-                Prop::flag("focusable"),
-            ]);
+            props.extend([Prop::val("events", format!("{events}{more}"))]);
+            props.extend(keys::focusable(self.kind != "switch"));
+        } else if self.has_focus {
+            props.push(Prop::val("events", "focus, blur"));
         }
         if let Some(name) = self.props.get("aria-label") {
             props.push(Prop::val("aria-label", name.clone()));
@@ -839,7 +838,6 @@ impl Forms {
                 hover: None,
                 held: None,
                 has_focus: false,
-                uses_keys: true,
                 is_at_end: false,
                 is_themed: false,
                 is_pressed: false,
@@ -935,7 +933,7 @@ impl Forms {
             let seq = daemon.next_seq("back");
             return frame(out, |em| em.event("back", seq, id, seat.as_slice())).map(|()| true);
         }
-        if form.is("disabled") {
+        if form.is("disabled") && !matches!(kind, "focus" | "blur") {
             return Ok(false);
         }
         // What it is told to become
@@ -952,7 +950,6 @@ impl Forms {
             ("focus" | "blur", _) => form.has_focus = kind == "focus",
             ("pointerdown", _) if get("button").unwrap_or("0") != "0" => return Ok(false),
             ("pointerdown", part) => {
-                form.uses_keys = false;
                 match form.kind.as_str() {
                     "switch" if form.is_themed => form.is_pressed = true,
                     "switch" => value = Some((!form.is_on()).to_string()),
@@ -993,7 +990,6 @@ impl Forms {
             // On the button, or on the label of the row that the switch is in
             ("click", _) if form.kind == "switch" => {
                 form.is_pressed = false;
-                form.uses_keys = false;
                 value = Some((!form.is_on()).to_string());
             }
             ("pointerup", _) if form.kind == "switch" => form.is_pressed = false,
@@ -1011,7 +1007,6 @@ impl Forms {
                 hold = value.is_some().then_some(REPEAT);
             }
             ("keydown", _) if !["mod-ctrl", "mod-meta", "mod-alt"].into_iter().any(has) => {
-                form.uses_keys = true;
                 let key = get("key").unwrap_or_default();
                 let step = match key {
                     "ArrowRight" | "ArrowDown" => 1,

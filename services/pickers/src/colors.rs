@@ -468,7 +468,7 @@ impl Well {
             props.extend([
                 val("events", "click,keydown"),
                 val("cursor", "pointer"),
-                flag("focusable"),
+                val("focusable", "controls"),
             ]);
         }
         let color = self.tone.color.hex();

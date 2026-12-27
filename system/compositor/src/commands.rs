@@ -14,7 +14,7 @@ use crate::buffer::{self, BufferProps};
 use crate::components::*;
 use crate::events::drag::{self, DragProps};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
-use crate::events::seat::{SeatInput, SeatMember, Seats};
+use crate::events::seat::{KeyBindingsProps, SeatInput, SeatMember, Seats};
 use crate::events::shortcut::ShortcutProps;
 use crate::font::{FontLibraryProps, FontProps};
 use crate::frame::FrameRequests;
@@ -519,6 +519,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         "skin" => set_component::<SkinProps>(world, entity, props, replace),
         "palette" => set_component::<PaletteProps>(world, entity, props, replace),
         "shortcut" => set_component::<ShortcutProps>(world, entity, props, replace),
+        "key-bindings" => set_component::<KeyBindingsProps>(world, entity, props, replace),
         "font" => set_component::<FontProps>(world, entity, props, replace),
         "font-library" => set_component::<FontLibraryProps>(world, entity, props, replace),
         _ => {}
@@ -631,7 +632,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             world.entity_mut(entity).insert(SeatMember::default());
         }
         "seat" => {}
-        "appearance" | "skin" | "palette" | "shortcut" => {
+        "appearance" | "skin" | "palette" | "shortcut" | "key-bindings" => {
             let mut all = world.query::<&Made>();
             let last = all.iter(world).map(|m| m.0).max().unwrap_or(0);
             let mut entity = world.entity_mut(entity);
@@ -640,6 +641,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 "appearance" => entity.insert(AppearanceProps::default()),
                 "skin" => entity.insert(SkinProps::default()),
                 "palette" => entity.insert(PaletteProps::default()),
+                "key-bindings" => entity.insert(KeyBindingsProps::default()),
                 _ => entity.insert(ShortcutProps::default()),
             };
         }

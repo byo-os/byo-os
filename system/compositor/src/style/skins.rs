@@ -171,7 +171,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("select-bubble-hover", "bg-control-hover/60"),
     ("select-button", ""),
     ("select-label", ""),
-    ("select-focus", ""),
+    ("select-focus", "ring-3 ring-accent/70"),
     ("select-sign-up", "hidden"),
     ("select-sign-disabled", ""),
     (
