@@ -218,7 +218,8 @@ in = ["byo-toolkits"]
 homepage = "https://github.com/coreh/emoji-font"
 summary = "What programs for Windows show for folders, drives and so on."
 needs = "assets/nudge/wine-icons/version"
-texts = ["assets/nudge/wine-icons/LICENSE"]
+note = "One has flags of flag-icons in it, which has the MIT license, too."
+texts = ["assets/nudge/wine-icons/LICENSE", "assets/nudge/wine-icons/LICENSE.flag-icons"]
 
 # Data
 
