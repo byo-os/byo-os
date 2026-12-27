@@ -1,12 +1,17 @@
-//! Knows which fonts there are, for everyone who wants to show or choose them, and installs
-//! and removes those of the user. See `FONTS.md`.
+//! Knows which fonts there are, for everyone who wants to show or choose them, installs and
+//! removes those of the user, and has the panel with which people choose one. See `FONTS.md`.
 
 mod answer;
+mod choice;
+mod chooser;
 mod face;
 mod kind;
 mod library;
+mod pickers;
+mod saved;
 #[cfg(test)]
 mod tests;
+mod windows;
 
 use std::collections::{HashMap, VecDeque};
 use std::fs::File;
@@ -19,10 +24,13 @@ use std::time::{Duration, Instant};
 
 use answer::{Answer, Which};
 use byo::memory::Stash;
+use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 use library::{Family, Folders, Library, Scanner};
+use pickers::Pickers;
+use saved::Saved;
 
 /// Who gets the requests
 const ALL: &str = "all";
@@ -109,6 +117,7 @@ struct Fonts {
     installs: HashMap<u64, Install>,
     /// Shared memory that others may still want to open
     files: VecDeque<File>,
+    pickers: Pickers,
 }
 
 /// Install files, as far as that works.
@@ -194,6 +203,7 @@ fn stash(table: &str) -> io::Result<File> {
 impl Fonts {
     fn new(out: SharedOut, folder: PathBuf, jobs: Sender<Job>, looks: Sender<Look>) -> Self {
         Self {
+            pickers: Pickers::new(out.clone()),
             out,
             folder,
             library: None,
@@ -213,7 +223,8 @@ impl Fonts {
             return;
         }
         let version = val("version", new.version.as_str());
-        self.library = Some(Arc::new(new));
+        let new = Arc::new(new);
+        self.library = Some(new.clone());
         self.out.batch(|em| match is_first {
             true => {
                 let folder = val("folder", self.folder.to_string_lossy());
@@ -221,6 +232,7 @@ impl Fonts {
             }
             false => em.patch("font-library", ALL, &[version]),
         });
+        self.pickers.set_library(new);
     }
 
     fn answer(&mut self, kind: &str, seq: u64, result: Result<Answer, String>) {
@@ -351,6 +363,10 @@ impl Fonts {
                 targets,
                 props,
             } => {
+                if kind == RequestKind::Expand {
+                    let object = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                    return self.pickers.expand(seq, &object, &props);
+                }
                 let is_ours = targets.first().is_some_and(|t| &**t == ALL);
                 let result = match is_ours {
                     true => self.request(kind.as_str(), seq, &props),
@@ -360,7 +376,16 @@ impl Fonts {
                     self.answer(kind.as_str(), seq, answer);
                 }
             }
-            Command::Event { kind, seq, id, .. } => {
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                if let Some(handled) = self.pickers.event(kind.as_str(), &id, &props) {
+                    let handled = [val("handled", handled.to_string())];
+                    return self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                }
                 if kind.as_str() == "cancel"
                     && let Some(number) = id.strip_prefix("install-")
                     && let Some(install) = number.parse().ok().and_then(|n| self.installs.get(&n))
@@ -370,6 +395,19 @@ impl Fonts {
                 self.out
                     .batch(|em| em.ack(kind.as_str(), seq, &[val("handled", "true")]));
             }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } => self.pickers.message(kind.as_str(), &target, &props),
+            Command::Response { seq, props, .. } => self.pickers.answered(seq, &props),
+            Command::Upsert { kind, id, props } | Command::Patch { kind, id, props }
+                if kind == "window-info" || kind == "theme" =>
+            {
+                self.pickers.heard(&kind, &id, &props);
+            }
+            Command::Destroy { kind, id } => self.pickers.removed(&kind, &id),
             _ => {}
         }
     }
@@ -423,6 +461,7 @@ fn main() {
     let _watcher = watch(&folders, sender.clone());
     let out = SharedOut::new(io::stdout());
     let mut fonts = Fonts::new(out, folders.user.clone(), jobs.clone(), looks);
+    fonts.pickers.start(Saved::load(saved::file()));
 
     let mut scanner = Scanner::default();
     work(job_list, sender.clone(), move |job, inputs| {

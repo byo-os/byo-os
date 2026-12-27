@@ -3,6 +3,7 @@
 //! Lists are tables: a line with the names of the columns, and then one line for each item, with
 //! tabs between the cells. So columns can be added later.
 
+use std::cmp::Reverse;
 use std::path::PathBuf;
 
 use byo::Prop;
@@ -90,7 +91,7 @@ pub fn families(library: &Library, props: &[Prop]) -> Answer {
         let ranked = all.into_iter();
         let ranked = ranked.filter_map(|f| Some((rank(&[f.name.as_str()], text)?, f)));
         let mut ranked: Vec<_> = ranked.collect();
-        ranked.sort_by_key(|(rank, _)| *rank);
+        ranked.sort_by_key(|(rank, _)| Reverse(*rank));
         all = ranked.into_iter().map(|(_, family)| family).collect();
     }
     let count = |name| number(props, name).map(|n| n.max(0.0) as usize);
@@ -111,32 +112,30 @@ pub fn families(library: &Library, props: &[Prop]) -> Answer {
     }
 }
 
+/// A style that people can choose
+#[derive(Debug, Clone, PartialEq)]
+pub struct Named {
+    pub name: String,
+    pub weight: f32,
+    pub stretch: f32,
+    pub is_italic: bool,
+    /// For `font-variation-settings`
+    pub variations: String,
+}
+
 /// The styles of a font: the ones that a variable font has names for, or else the only one
-fn style_lines(font: &Font) -> Vec<String> {
+pub fn named(font: &Font) -> Vec<Named> {
     let style = &font.style;
-    let one = |name: &str, weight: f32, stretch: f32, is_italic: bool, variations: &str| {
-        line(&[
-            &style.family,
-            name,
-            &(weight as u16).to_string(),
-            &stretch.to_string(),
-            if is_italic { "italic" } else { "normal" },
-            variations,
-            &font.path.to_string_lossy(),
-            &font.index.to_string(),
-            if font.is_disabled { "disabled" } else { "" },
-        ])
-    };
     let weight = 400u16.clamp(style.weight.0, style.weight.1);
     let stretch = 100f32.clamp(style.stretch.0, style.stretch.1);
     if style.instances.is_empty() {
-        return vec![one(
-            &style.name,
-            weight.into(),
+        return vec![Named {
+            name: style.name.clone(),
+            weight: weight.into(),
             stretch,
-            style.is_italic,
-            "",
-        )];
+            is_italic: style.is_italic,
+            variations: String::new(),
+        }];
     }
     let named = style.instances.iter().map(|instance| {
         let value = |tag: &str| {
@@ -153,15 +152,32 @@ fn style_lines(font: &Font) -> Vec<String> {
         let variations: Vec<_> = variations.map(|(tag, v)| format!("{tag} {v}")).collect();
         let leans =
             value("ital").is_some_and(|i| i > 0.5) || value("slnt").is_some_and(|s| s != 0.0);
-        one(
-            &instance.name,
-            value("wght").unwrap_or(weight.into()),
-            value("wdth").unwrap_or(stretch),
-            style.is_italic || leans,
-            &variations.join(", "),
-        )
+        Named {
+            name: instance.name.clone(),
+            weight: value("wght").unwrap_or(weight.into()),
+            stretch: value("wdth").unwrap_or(stretch),
+            is_italic: style.is_italic || leans,
+            variations: variations.join(", "),
+        }
     });
     named.collect()
+}
+
+fn style_lines(font: &Font) -> Vec<String> {
+    let lines = named(font).into_iter().map(|named| {
+        line(&[
+            &font.style.family,
+            &named.name,
+            &(named.weight as u16).to_string(),
+            &named.stretch.to_string(),
+            if named.is_italic { "italic" } else { "normal" },
+            &named.variations,
+            &font.path.to_string_lossy(),
+            &font.index.to_string(),
+            if font.is_disabled { "disabled" } else { "" },
+        ])
+    });
+    lines.collect()
 }
 
 /// Which font `?font` and `?glyphs` are about

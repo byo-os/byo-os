@@ -49,6 +49,12 @@ const SCRIPTS: [(&str, &str); 32] = [
     ("Yiii", "ꀀꀁ"),
 ];
 
+/// Some letters of a script
+pub fn letters(script: &str) -> &'static str {
+    let known = SCRIPTS.iter().find(|(name, _)| *name == script);
+    known.map_or("", |(_, letters)| *letters)
+}
+
 /// The bit for code pages in the table `OS/2`, for scripts that share characters
 fn code_page(script: &str) -> Option<u32> {
     match script {

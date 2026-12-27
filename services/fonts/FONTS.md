@@ -11,7 +11,9 @@ all requests:
 then, and the compositor looks for the fonts of the system again. The object is there once all fonts have been read,
 which takes a moment after logging in.
 
-Any program can use a font by its name, with `font-family`. This is only needed to list and change them. See
+It also has the [panel](#choosing-one) with which people choose a font.
+
+Any program can use a font by its name, with `font-family`. The requests are only needed to list and change them. See
 [`TEXT.md`](../../system/compositor/TEXT.md#fonts) for that, and for showing a file that isn't installed.
 
 ## Which there are
@@ -67,6 +69,52 @@ Styles of a variable font are those that it has names for. `variations` is for `
 
 `?glyphs`, with the same props, lists the characters: `code`, such as `00E9`, and `name`. Glyphs that no character
 stands for, such as ligatures, aren't listed, as text can't have them on their own.
+
+## Choosing one
+
+```
++font-well letters label="Font" family="Fira Code" size=14
+!change 0 letters family="Inter" size=14 weight=700 italic style="Bold Italic"
+
++font-dialog fonts parent=w title="Font of the text" family="Inter"
+!close 0 fonts
+```
+
+| Type | |
+|---|---|
+| `font-well` | A control with the name of a family, in that font, and the size. A click on it opens the panel. With `variant=bubble`, it is for toolbars, and with `solid` for those on top of pictures |
+| `font-dialog` | The panel, for apps that open it from a menu or a button of their own |
+| `font-view` | The same as a view in an app, 276 px wide. With a height in `class`, the lists get what is left |
+
+They have a field to search, categories, the families in their own fonts, their styles, sizes and a line to read. Only the fonts that
+one sees are loaded.
+
+Each app has one panel, as with [colors](../pickers/PICKERS.md#the-panel). It stays open while people work in the app, in
+front of its window. Another well that is clicked takes it over, and another click on the same one closes it. If a `font-dialog` loses it,
+or someone closes it, there is `!close`, and the app destroys the object.
+
+| Prop | |
+|---|---|
+| `family` | Empty is the font of the system, and `monospace` its font with letters of the same width. If the app says nothing new, what people choose stays |
+| `size` | 14 without it |
+| `weight`, `italic`, `stretch` | The style. `weight` and `stretch` are numbers, 400 and 100 without it, and `italic` is a flag |
+| `category` | Only fonts of these, such as `monospace`. If it is only that, an empty `family` is the monospaced font of the system |
+| `sizes` | The usual ones, as in `"10 12 14"`. Others can be typed anyway |
+| `parts` | What there is besides the families, of `search`, `style`, `size` and `preview`. Without it, everything |
+| `label`, `disabled`, `class` | of a `font-well`. `label` is the title of the panel, too |
+| `title`, `parent` | of a `font-dialog`. Without a `parent`, it is the window of the app that was used last |
+| `modal` | A flag for a `font-dialog`: it is a sheet of the `parent` with the buttons “Choose” and “Cancel”. Only `!select` counts then. It has to be there from the beginning |
+
+`!input` comes while someone types a size, `!change` with everything else. Both have the `family`, the `size`, and `weight`, `italic` and
+`stretch` if it isn't 100, but not what isn't in `parts`. `style` is what the font calls that. If a family doesn't have the
+style that was chosen before, it is the closest one.
+
+`.open` and `.focus` are for a `font-well`, and `.focus` for a `font-view`.
+
+In a [settings window](../../libs/kit/src/settings.rs), `Control::Font` is a row with a `font-well`.
+
+The families that people have used last and where the panel was are the same in all apps, and are in
+`$XDG_DATA_HOME/byo-os/fonts/chosen.txt`.
 
 ## Changing them
 

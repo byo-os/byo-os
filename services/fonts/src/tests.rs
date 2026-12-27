@@ -237,6 +237,11 @@ impl<T: Fn() -> String> Daemon<T> {
         for command in byo::parser::parse(text).unwrap() {
             self.fonts.command(command);
         }
+        self.work()
+    }
+
+    /// Do what is waiting, and return all that was said.
+    fn work(&mut self) -> String {
         while let Ok(job) = self.jobs.try_recv() {
             let done = change(job, &self.folders, &mut self.scanner, &mut |_| ());
             self.fonts.done(done);
@@ -329,4 +334,252 @@ fn an_installation_can_be_stopped() {
     let answer = install(&files, &folders, &stop, &mut tell).unwrap();
     assert!(answer.props.contains(&val("count", "1")));
     assert!(!folders.user.join("Inter.ttf").exists());
+}
+
+#[track_caller]
+fn has(out: &str, part: &str) {
+    assert!(out.contains(part), "no {part:?} in {out}");
+}
+
+#[track_caller]
+fn lacks(out: &str, part: &str) {
+    assert!(!out.contains(part), "{part:?} in {out}");
+}
+
+fn library() -> Library {
+    let folders = Folder::new(&format!("{:?}", std::thread::current().id())).folders();
+    Scanner::default().scan(&folders)
+}
+
+fn limits(props: &[Prop]) -> choice::Limits {
+    choice::Limits::read(props)
+}
+
+#[test]
+fn lists_of_families() {
+    let library = library();
+    let names = |limits: &choice::Limits, category: &str, text: &str| -> Vec<String> {
+        let recent = ["Nunito".to_owned(), "Gone".to_owned(), "Inter".to_owned()];
+        let all = choice::entries(&library, &recent, limits, category, text);
+        let all = all.into_iter().map(|e| e.family(&library).to_owned());
+        all.collect()
+    };
+    let everything = limits(&[]);
+    let all = names(&everything, "all", "");
+    assert_eq!(all[..2], ["", "monospace"]);
+    assert!(all.len() > 10 && all.contains(&"Felipa".to_owned()));
+    assert_eq!(names(&everything, "recent", ""), ["Nunito", "Inter"]);
+    assert_eq!(names(&everything, "all", "tang"), ["Tangerine"]);
+    // The best is the first.
+    assert_eq!(names(&everything, "all", "mono")[0], "monospace");
+    assert!(names(&everything, "all", "system").starts_with(&["".into(), "monospace".into()]));
+
+    let mono = limits(&[val("category", "monospace")]);
+    let all = names(&mono, "all", "");
+    assert_eq!(all[0], "");
+    assert!(all.contains(&"Fira Code".to_owned()) && !all.contains(&"Inter".to_owned()));
+    assert!(names(&mono, "recent", "").is_empty());
+    assert_eq!(choice::label("", &mono), "System monospaced");
+    assert_eq!(choice::label("", &everything), "System font");
+    // One category is the same as all.
+    assert_eq!(
+        choice::categories(&library, &[], &mono),
+        [("all", "All fonts")]
+    );
+    let kinds = choice::categories(&library, &["Inter".to_owned()], &everything);
+    assert_eq!(kinds[1].0, "recent");
+    assert!(kinds.contains(&("serif", "Serif")));
+}
+
+#[test]
+fn styles_of_a_family() {
+    let library = library();
+    let styles = |name: &str| choice::styles(library.find(name));
+    let names = |name: &str| -> Vec<String> { styles(name).into_iter().map(|s| s.name).collect() };
+    assert_eq!(names("DM Serif Text"), ["Regular", "Italic"]);
+    let usual = ["Regular", "Italic", "Bold", "Bold Italic"];
+    assert_eq!(names("There is none"), usual);
+    let inter = styles("Inter");
+    // Nine weights, each also in italics
+    assert_eq!(inter.len(), 18);
+    let look = |weight, is_italic| choice::Look {
+        weight,
+        is_italic,
+        stretch: 100.0,
+    };
+    let bold = choice::closest(&inter, look(700, true)).unwrap();
+    assert_eq!(inter[bold].look, look(700, true));
+    assert!(inter[bold].name.contains("Italic"));
+    // Something that it doesn't have
+    let felipa = styles("Felipa");
+    assert_eq!(choice::closest(&felipa, look(900, true)), Some(0));
+}
+
+#[test]
+fn what_an_app_says_about_a_font() {
+    assert_eq!(choice::size_of(" 12,5 "), Some(12.5));
+    assert_eq!(choice::size_of("0"), None);
+    assert_eq!(choice::size_of("NaN"), None);
+    assert_eq!(choice::size_of("many"), None);
+    let old = choice::Choice::read(&[val("family", "Inter"), val("size", "12")]);
+    let new = choice::Choice::read(&[val("family", "Inter"), val("size", "13")]);
+    let mut choice = choice::Choice::read(&[val("family", "Lato"), val("size", "12")]);
+    // It only knows of another size, not that someone has chosen another family since.
+    choice.follow(&old, &new);
+    assert_eq!((choice.family.as_str(), choice.size), ("Lato", 13.0));
+    let some = limits(&[val("parts", "size, style"), val("sizes", "20 10 10 x")]);
+    assert!(some.has("size") && some.has("style") && !some.has("search"));
+    assert_eq!(some.sizes, [10.0, 20.0]);
+    let mut text = Vec::new();
+    choice::put_family(&mut text, "a", "Fira Code", &some);
+    assert_eq!(
+        text,
+        [val("class", "a"), val("font-family", "\"Fira Code\"")]
+    );
+}
+
+#[test]
+fn what_is_remembered() {
+    let mut saved = Saved::read("place 10 20.5\nrecent Inter\nrecent Fira Code\nother x\n");
+    assert_eq!(saved.place, Some((10.0, 20.5)));
+    assert!(saved.note("Fira Code") && !saved.note("Fira Code"));
+    assert_eq!(saved.recent, ["Fira Code", "Inter"]);
+    assert_eq!(Saved::read(&saved.write()), saved);
+}
+
+#[test]
+fn a_well_and_the_panel() {
+    let folder = Folder::new("well");
+    let mut t = daemon(folder.folders());
+    t.fonts.pickers.start(Saved::default());
+    let out = t.send("!resize 0 font-screen width=1200 height=800");
+    has(&out, "#claim font-well");
+    has(&out, "+font-library all");
+    t.send("+window-info w:a_1-info window=app:one active");
+    let well = "kind=font-well label=Letters family=Inter size=12";
+    let out = t.send(&format!("?expand 0 app:a {well}"));
+    has(&out, "+view f1-root");
+    has(&out, "content=Inter");
+    has(&out, "font-family='\"Inter\"'");
+    let out = t.send("!click 0 f1-root seat=c:s");
+    has(&out, "ring-accent");
+    has(&out, "?measure 1 w:a_1-root");
+    let out = t.send(".measure 1 x=100 y=100 width=400 height=300");
+    has(&out, "+app-window f2-board title=Letters");
+    has(&out, "x=510 y=100");
+    has(&out, "parent=app:one");
+    has(&out, "+list-view f2-list");
+    has(&out, "+select f2-style");
+    lacks(&out, ".reveal");
+    let out = t.send("!activate 0 f2-board seat=c:s");
+    has(&out, ".focus f2-search-0 seat=c:s");
+    // The list knows how high it is now.
+    let out = t.send("!range 0 f2-list first=0 last=19");
+    has(&out, ".reveal f2-list index=");
+
+    t.send("!input 0 f2-search-0 value=fira");
+    let out = t.send("!keydown 0 f2-search key=ArrowDown");
+    has(
+        &out,
+        "!change 0 app:a family=\"Fira Code\" size=12 weight=400 style=Regular",
+    );
+    has(&out, "content=\"Fira Code\"");
+    // The app says what it was told, which changes nothing.
+    let out = t.send(&format!(
+        "?expand 1 app:a {} weight=400",
+        well.replace("Inter", "\"Fira Code\"")
+    ));
+    lacks(&out, "f2-");
+
+    // A size that is typed
+    let out = t.send("!input 1 f2-size value=\"1\" !input 2 f2-size value=\"15.\"");
+    has(&out, "!input 1 app:a family=\"Fira Code\" size=15");
+    has(&out, "value=15.");
+    has(
+        &t.send("!change 0 f2-size value=\"15.\""),
+        "!change 1 app:a",
+    );
+    lacks(&t.send("!change 1 f2-size value=15"), "app:a");
+    has(&t.send("!keydown 1 f2-size-box key=ArrowUp"), "size=16");
+    has(&t.send("!change 2 f2-step value=17"), "size=17");
+    has(&t.send("!select 0 f2-sizes selected=0 current=0"), "size=9");
+
+    // Another well takes it over, and what was used is remembered.
+    t.send("?expand 2 app:b kind=font-well family=Gone parts=size category=monospace");
+    let out = t.send("!keydown 2 f3-root key=Enter");
+    has(&out, "@app-window f2-board");
+    lacks(&out, "!close");
+    assert_eq!(t.fonts.pickers.known.saved.recent, ["Fira Code"]);
+    let out = t.send("!keydown 3 f2-body key=Escape");
+    has(&out, "-app-window f2-board");
+    has(&t.send("!click 1 f3-root"), "?measure 2");
+    let out = t.send(".measure 2 error=unhandled -window-info w:a_1-info");
+    has(&out, "-app-window f4-board");
+    t.send("-font-well app:a -font-well app:b");
+}
+
+#[test]
+fn a_dialog_and_a_sheet() {
+    let folder = Folder::new("dialog");
+    let mut t = daemon(folder.folders());
+    t.send("");
+    let out = t.send("?expand 0 app:d kind=font-dialog title=Body parent=w family=Inter");
+    has(&out, ".expand 0 {\n}");
+    has(&out, "+app-window f2-board title=Body");
+    has(&out, "parent=app:w");
+    // The app gets the family only if there is nothing else to choose.
+    let out = t.send("?expand 1 app:d kind=font-dialog title=Body family=Inter parts=search");
+    lacks(&out, "+select f2-style");
+    let at = t.fonts.library.as_ref().unwrap();
+    let at = at.families.iter().position(|f| f.name == "Nunito").unwrap() + 2;
+    let out = t.send(&format!("!select 0 f2-list selected={at} current={at}"));
+    has(&out, "!change 0 app:d family=Nunito");
+    lacks(&out, "family=Nunito size=");
+    // A well gets the panel, so the dialog is over.
+    t.send("?expand 2 app:w kind=font-well");
+    has(&t.send("!click 0 f3-root"), "!close 0 app:d");
+    let out = t.send("-font-dialog app:d");
+    lacks(&out, "-app-window");
+    has(&t.send("-font-well app:w"), "-app-window f2-board");
+
+    let out = t.send("?expand 3 app:m kind=font-dialog modal parent=w family=Inter size=20");
+    has(&out, "+app-window f4-window title=Fonts");
+    has(&out, "parent=app:w modal sheet");
+    has(&out, "+button f4-choose");
+    let out = t.send(&format!("!select 1 f4-list selected={at} current={at}"));
+    has(&out, "!change 1 app:m family=Nunito size=20");
+    let out = t.send("!keydown 0 f4-body key=Enter");
+    has(&out, "!select 0 app:m family=Nunito size=20 weight=400");
+    has(&t.send("!press 0 f4-cancel"), "!close 1 app:m");
+    t.send("-font-dialog app:m");
+}
+
+#[test]
+fn a_view_with_fonts() {
+    let folder = Folder::new("view");
+    let mut t = daemon(folder.folders());
+    // Before anything was read
+    for command in byo::parser::parse("?expand 0 app:v kind=font-view family=Inter").unwrap() {
+        t.fonts.command(command);
+    }
+    has(&(t.take)(), "+view f1-root");
+    let out = t.work();
+    has(&out, "+font-library all");
+    has(&out, "+select f1-category");
+    has(&out, "+list-item f1-item-3");
+    let out = t.send("!change 0 f1-category value=monospace");
+    has(&out, "content=\"Geist Mono\"");
+    lacks(&out, "content=Nunito");
+    let out = t.send("!input 0 f1-search-0 value=zzz");
+    has(&out, "No fonts");
+    has(&out, "-list-view f1-list");
+    // What the app chooses can be seen.
+    let out = t.send("?expand 1 app:v kind=font-view family=Nunito");
+    has(&out, "+text-field f1-search-1");
+    has(&out, "+list-view f1-list");
+    has(
+        &t.send(".focus app:v seat=c:s"),
+        ".focus f1-search-1 seat=c:s",
+    );
+    has(&t.send("!ping 0 _"), "!ack ping 0 handled=true");
 }

@@ -681,7 +681,12 @@ impl Field {
                 Prop::val("content", paragraph.content.as_str()),
                 Prop::val("class", class),
             ];
+            // Code stays in the font for that.
+            let is_code = paragraph.class.contains("font-mono");
+            let family = prop(&self.props, "font-family").filter(|_| !is_code);
+            let family = family.unwrap_or_default().to_owned();
             let more = [
+                ("font-family", &family),
                 ("lang", &lang),
                 ("marks", &paragraph.marks),
                 ("spans", &paragraph.spans),
