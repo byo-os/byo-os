@@ -495,6 +495,7 @@ impl Bars {
                 let mut drag = vec![
                     Prop::val("types", TYPE),
                     Prop::val("actions", "move"),
+                    Prop::val("hold", "none"),
                     Prop::val("x", (-half).to_string()),
                     Prop::val("y", "-16"),
                 ];

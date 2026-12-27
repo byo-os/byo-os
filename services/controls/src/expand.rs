@@ -950,6 +950,7 @@ pub fn expand_scroll_view<W: io::Write>(
             events={scroll_events.as_str()}
             if !width.is_empty() { width={width} }
             if !height.is_empty() { height={height} }
+            if state.props.contains_key("hidden") { hidden }
         {
             +view {format!("{id}-viewport")} class={viewport_class}
                 overflow-x={overflow_x}
@@ -1415,6 +1416,11 @@ mod tests {
         let state = ControlState::new(ControlKind::ScrollView, "app:styled", &props);
         let out = expand_to_string(|em| expand_scroll_view(em, &state));
         assert!(out.contains("bg-zinc-900"));
+        assert!(!out.contains(" hidden"));
+        let props = make_props(&[("hidden", "")]);
+        let state = ControlState::new(ControlKind::ScrollView, "app:away", &props);
+        let out = expand_to_string(|em| expand_scroll_view(em, &state));
+        assert!(out.contains(" hidden {"), "{out}");
     }
 
     // ── Scrollbar thumb geometry ───────────────────────────────────

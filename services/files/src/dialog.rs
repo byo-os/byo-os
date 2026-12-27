@@ -7,6 +7,7 @@ use byo_kit::out::{flag, val};
 
 use crate::folder::Folders;
 use crate::page::Page;
+use crate::place;
 use crate::view::{Settings, Told, View, join_paths, patterns};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has};
@@ -71,12 +72,15 @@ impl Dialog {
         let filter = chosen.unwrap_or(0);
         // It can also be the file that was opened before.
         let folder = get(props, "folder").map(PathBuf::from);
+        let folder = folder.filter(|f| !place::is_local(f) || f.is_dir());
         let settings = Settings {
-            path: folder.filter(|f| f.is_dir()),
+            // Whoever begins at a place of a source knows what those are.
+            only_local: folder.as_deref().is_none_or(place::is_local),
+            within: get(props, "within").map(PathBuf::from),
+            path: folder,
             is_browser: true,
             is_multiple: has(props, "multiple") && mode != Mode::Save,
             only_folders: mode == Mode::Folder,
-            only_local: true,
             filter: filters.get(filter).map_or(Vec::new(), |f| f.1.clone()),
             class: "flex-1 min-h-0 w-full".into(),
             others: match mode {
@@ -198,7 +202,7 @@ impl Dialog {
                     ];
                     page.put("select", &self.id("foot-filter"), &props);
                 }
-                if self.mode != Mode::Open {
+                if self.mode != Mode::Open && place::is_local(self.view.here()) {
                     self.button(page, "folder", "New Folder", "ghost", true);
                 }
                 self.button(page, "cancel", "Cancel", "default", true);
@@ -339,11 +343,14 @@ impl Dialog {
                     return None;
                 }
                 let path = here.join(&name);
-                if path.is_dir() {
+                // What is at a place of a source can only be known if it is shown.
+                let known = self.view.entry_of(&path);
+                let is_there = path.exists() || known.is_some();
+                if path.is_dir() || known.is_some_and(|e| e.is_folder) {
                     let told = self.view.change(seat, folders, page, |v| v.navigate(path));
                     return self.told(told, page);
                 }
-                if path.exists() && !is_sure {
+                if is_there && !is_sure {
                     self.ask(Some(Question::Replace(name)), page);
                     return None;
                 }

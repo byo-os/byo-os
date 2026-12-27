@@ -12,6 +12,7 @@ use std::process::ExitCode;
 use std::sync::mpsc::{self, Sender};
 use std::time::Duration;
 
+use byo::screens::Wanted;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -26,6 +27,9 @@ const OBJECTS: [(&str, &str, &str); 3] = [
     ("keys", "key-bindings", "keys"),
     ("display", "display-settings", "display"),
 ];
+
+/// The key in the domain `display` for where screens are, and so on. Each has an object for it.
+const SCREENS: &str = "screens";
 
 /// Whether Tab goes to buttons and other controls, too
 const NAVIGATION: &str = "keyboard-navigation";
@@ -59,6 +63,8 @@ struct Settings {
     shown: [Vec<Prop>; OBJECTS.len()],
     /// The same for those of themes, by their types and IDs
     shown_themes: BTreeMap<(&'static str, String), Vec<Prop>>,
+    /// What people have decided about each screen
+    shown_screens: BTreeMap<String, Vec<Prop>>,
     wishes: BTreeMap<String, Wish>,
     changes: u64,
     /// By their names
@@ -91,6 +97,7 @@ impl Settings {
             themes,
             shown: Default::default(),
             shown_themes: BTreeMap::new(),
+            shown_screens: BTreeMap::new(),
             wishes: BTreeMap::new(),
             changes: 0,
             listed: BTreeMap::new(),
@@ -138,6 +145,11 @@ impl Settings {
                     // Unless it is a flag, it would only be there if it is a mistake.
                     props.retain(|p| p.key() != NAVIGATION);
                     props.extend(self.navigates_controls().then(|| flag(NAVIGATION)));
+                }
+                "display" => {
+                    let screens = get(&props, SCREENS).unwrap_or_default().to_owned();
+                    props.retain(|p| p.key() != SCREENS);
+                    self.show_screens(&screens, &mut page);
                 }
                 _ => {}
             }
@@ -221,6 +233,32 @@ impl Settings {
             }
         }
         self.shown_themes = new;
+    }
+
+    fn show_screens(&mut self, text: &str, page: &mut Page) {
+        let mut new = BTreeMap::new();
+        for screen in Wanted::parse_all(text) {
+            let mut props = vec![val("name", &*screen.name)];
+            if let Some((x, y)) = screen.at {
+                props.extend([val("x", x.to_string()), val("y", y.to_string())]);
+            }
+            props.extend(screen.scale.map(|s| val("scale", s.to_string())));
+            props.extend(screen.is_main.then(|| flag("main")));
+            new.insert(format!("screen-{}", screen.name), props);
+        }
+        for id in self
+            .shown_screens
+            .keys()
+            .filter(|id| !new.contains_key(*id))
+        {
+            page.remove("screen-settings", id);
+        }
+        for (id, props) in &new {
+            if self.shown_screens.get(id) != Some(props) {
+                page.put("screen-settings", id, props);
+            }
+        }
+        self.shown_screens = new;
     }
 
     /// There is an object for each domain, which has another version if anything in it changes.
@@ -510,6 +548,24 @@ mod tests {
         let out = send(".set settings:display ~scale ~rendering");
         assert!(out.contains("+display-settings display"), "{out}");
         assert!(!out.contains("scale="), "{out}");
+        send("+setting p:screens domain=display key=screens");
+        let out =
+            send(".set p:screens type=list value=\"dp-1 x=0 y=0 main\ndp-2 x=9 y=0 scale=2\"");
+        assert!(
+            out.contains("+screen-settings screen-dp-1 name=dp-1 x=0 y=0 main"),
+            "{out}"
+        );
+        assert!(
+            out.contains("+screen-settings screen-dp-2 name=dp-2 x=9 y=0 scale=2"),
+            "{out}"
+        );
+        assert!(!out.contains("screens="), "{out}");
+        let out = send(".set p:screens type=list value=\"dp-1 x=0 y=0 main\"");
+        assert!(
+            out.contains("-screen-settings screen-dp-2") && !out.contains("dp-1"),
+            "{out}"
+        );
+        send(".unset p:screens -setting p:screens");
         let out = send(".set settings:look color-scheme=light reduced-motion seat=c:s");
         assert!(out.contains("color-scheme=light"), "{out}");
         assert!(

@@ -113,6 +113,37 @@ impl<I> Page<I> {
         self.patch("view", id, &[val("class", scrolled(inside))]);
     }
 
+    /// The sign for whether something with more in it is open, such as a folder in a tree. Themes have their own.
+    pub fn row_sign(&mut self, id: &str, is_open: bool) {
+        let open = if is_open { " skin-row-sign-open" } else { "" };
+        let class = format!("relative shrink-0 pointer-events-none skin-row-sign{open}");
+        self.view(id, &class, |page| {
+            // Some themes have a box with a minus, or with a plus while it is closed.
+            let mut line = |name: &str| {
+                let middle = "absolute inset-0 flex-row items-center justify-center";
+                page.view(&format!("{id}-{name}"), middle, |page| {
+                    let class = format!("skin-row-sign-{name}");
+                    page.view(&format!("{id}-{name}-line"), &class, |_| ());
+                });
+            };
+            line("minus");
+            if !is_open {
+                line("plus");
+            }
+        });
+    }
+
+    /// The same as something to press at the start of a row, or as much space if there is nothing to open
+    pub fn row_button(&mut self, id: &str, is_open: Option<bool>) {
+        let class = "w-4 h-5 shrink-0 flex-row items-center justify-center";
+        match is_open {
+            Some(is_open) => self.press(id, class, |page| {
+                page.row_sign(&format!("{id}-sign"), is_open);
+            }),
+            None => self.view(id, class, |_| ()),
+        }
+    }
+
     /// Something that does something if it is pressed.
     pub fn press(&mut self, id: &str, class: &str, children: impl FnOnce(&mut Self)) {
         let props = [

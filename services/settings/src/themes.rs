@@ -19,7 +19,7 @@ const MOST_MISTAKES: usize = 50;
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 15] = [
+const STRUCTURE: [(&str, &[&str]); 16] = [
     ("titlebars", &["auto", "always"]),
     ("window-buttons", &["left", "right", "split"]),
     ("window-title", &["center", "left"]),
@@ -36,16 +36,18 @@ const STRUCTURE: [(&str, &[&str]); 15] = [
     // `true` is the same as `ends`.
     ("scroll-arrows", &["ends", "together"]),
     ("pixel-fonts", &["auto", "always", "never"]),
+    ("dock-look", &["dock", "taskbar"]),
 ];
 
 /// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
 /// to these, as people can set them, too.
-const FRAMES: [(&str, f64, f64); 5] = [
+const FRAMES: [(&str, f64, f64); 6] = [
     ("titlebar-height", 16.0, 48.0),
     ("window-button-width", 11.0, 24.0),
     ("window-button-height", 11.0, 24.0),
     ("window-frame-width", 2.0, 8.0),
     ("window-frame-top", 2.0, 8.0),
+    ("taskbar-height", 28.0, 48.0),
 ];
 
 const COLORS: [&str; 46] = [
@@ -802,7 +804,7 @@ const WORDS_ALONE: [&str; 15] = [
 ];
 
 /// Those that have only a little in them that someone could miss, so they can be small
-const SMALL: [&str; 22] = [
+const SMALL: [&str; 23] = [
     "form-separator",
     "scroll-",
     "slider-",
@@ -815,6 +817,7 @@ const SMALL: [&str; 22] = [
     "menu-separator",
     "select-sign",
     "select-button",
+    "row-sign",
     "menu-arrow",
     "tab-left",
     "tab-right",
@@ -839,7 +842,7 @@ const HEIGHTS: [&str; 7] = [
 ];
 
 /// Something in these could be cut off if they had a size.
-const AROUND: [&str; 13] = [
+const AROUND: [&str; 15] = [
     "window",
     "sheet",
     "alert",
@@ -850,6 +853,8 @@ const AROUND: [&str; 13] = [
     "tooltip",
     "launcher",
     "dock",
+    "taskbar",
+    "start-button",
     "permission",
     "lock",
     "tab-view",

@@ -317,14 +317,7 @@ fn draw_node(i: usize, id: &str, node: &Node, domain: Option<&Domain>, page: &mu
                     page.view(&format!("{id}-l{depth}"), class, |_| ());
                 });
             }
-            let class = "w-4 self-stretch items-center justify-center shrink-0";
-            match node.is_open {
-                Some(is_open) => page.press(&format!("tw-{i}"), class, |page| {
-                    let sign = if is_open { "▾" } else { "▸" };
-                    page.text(&format!("tws-{i}"), sign, "text-base text-fg-muted");
-                }),
-                None => page.view(&format!("{id}-none"), class, |_| ()),
-            }
+            page.row_button(&format!("tw-{i}"), node.is_open);
             let name = match (&node.place, node.is_open) {
                 (Place::Root, _) => "sf:desktopcomputer fd:computer",
                 (_, Some(true)) => "fd:folder-open fd:folder",

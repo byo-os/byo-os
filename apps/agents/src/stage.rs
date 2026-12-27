@@ -462,17 +462,7 @@ fn fold(id: &str, name: &str, title: &str, is_open: bool, more: &str, page: &mut
             more,
             "text-xs text-fg-muted shrink-0",
         );
-        let chevron = match is_open {
-            true => "sf:chevron.down fd:pan-down",
-            false => "sf:chevron.right fd:pan-end",
-        };
-        icon(
-            &format!("{id}-chevron"),
-            chevron,
-            "11",
-            "shrink-0 opacity-60",
-            page,
-        );
+        page.row_sign(&format!("{id}-sign"), is_open);
     });
 }
 

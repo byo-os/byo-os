@@ -72,6 +72,8 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `window-title` | `center` or `left` |
 | `window-signs` | what the buttons are: `dots`, `squares` or `boxes`. With `boxes`, one can also move windows by their frame, and resize them at its corners |
 | `sheet-look` | what a dialog about one window is: a `sheet` below its toolbar, a `window` with a title bar in front of it, or a `box` in the middle of the screen that can't be moved, see [there](../../services/windows/WINDOWS.md#in-themes-without-sheets) |
+| `dock-look` | what the [dock](../../apps/launcher/TASKBAR.md) is, if someone has left that to the theme: `dock` or `taskbar` |
+| `taskbar-height` | 28 to 48 pixels, usually 40 |
 | `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
 | `window-button-width`, `window-button-height` | 11 to 24 pixels, for `squares` (20 by 18) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
 | `window-frame-width` | 2 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
@@ -182,7 +184,7 @@ it, move it, or make it so small that nobody sees it, and `byo-settings` leaves 
 - heights from 16 to 48 px, but not for what is around something else, such as `alert` and `menu`
 - `window-frame` and `overview-ring` only have what is at their edges: no backgrounds, and no shadows, which would be on top of the window
 - any size from 1 to 48 px, `rotate-45`, and negative margins, only for small parts: `scroll-…`, `slider-…`, `progress-…`,
-  `checkbox…`, `radio…`, `switch…`, `stepper…`, `window-button…`, `select-sign…`, `select-button`, `menu-arrow…`, `tab-left…`, `tab-right…`,
+  `checkbox…`, `radio…`, `switch…`, `stepper…`, `window-button…`, `select-sign…`, `select-button`, `row-sign…`, `menu-arrow…`, `tab-left…`, `tab-right…`,
   `form-separator` and other separators. `select-button` can also have `h-auto self-stretch`, so that it is as high as the `select`
 
 Besides `inside-fg-…`, it can't know which text ends up on which color of a skin. So only use themes of people that you trust, as with fonts.
@@ -223,6 +225,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-label` `tab-label-hover` `tab-label-selected` |
 | Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged`. Next to a toolbar, unless `tab-look` is `folder`: `document-tab-bubble` `document-tab-bubble-solid` (behind the active one) `document-tab-bubble-item` `document-tab-bubble-hover` `document-tab-bubble-dragged`. Their buttons are `bubble`, and have no own ones |
 | Lists | `list` `list-header` `list-header-cell` `list-header-cell-selected` (the one that the list is sorted by) `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
+| The sign at the start of a row that opens it | `row-sign` `row-sign-open` `row-sign-minus` `row-sign-plus` (the lines in it, for a box as in Windows 98) |
 | Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected` |
 | The list of pages at the side of a window | `source-list` `side-item` `side-item-selected` |
 | With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
@@ -230,11 +233,12 @@ its line, and the settings show the first one. The rest of the file counts.
 | Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `popover` |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Dock and launcher | `dock` `dock-item` `launcher` |
+| Taskbar | `taskbar` `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-pressed` |
 | Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
 | Their buttons, as squares and boxes | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-sign` `window-sign-inactive` |
 | Their buttons, as dots | `window-tray` `window-dot` `window-dot-active` `window-handle` `window-handle-resting` |
 | Going from one to another | `switcher` `switcher-item` `switcher-item-active` `switcher-text` `switcher-text-active` `overview` `overview-name` `overview-name-current` `overview-title` `overview-title-text` `overview-close` `overview-mini` `overview-ring` `overview-space` `overview-space-current` `overview-space-over` `overview-new-space` |
-| Halves of the screen, and dragging | `snap` `snap-picker` `snap-tile` `snap-tile-chosen` `snap-tile-other` `drag-file` |
+| Halves of the screen, and dragging | `snap` `snap-picker` `snap-tile` `snap-tile-chosen` `snap-tile-other` `drag-file` `shelf` `shelf-over` `shelf-glow` `shelf-slot` |
 | Scroll bars | `scroll-track` `scroll-track-idle` `scroll-thumb` `scroll-thumb-hover` `scroll-thumb-pressed` `scroll-thumb-hidden` `scroll-button` `scroll-button-pressed` `scroll-sign`. If there is nothing to scroll, `scroll-track-empty` `scroll-button-disabled` `scroll-sign-disabled`. For each direction, `scroll-sign-up` `scroll-sign-down` `scroll-sign-left` `scroll-sign-right`, which are turned as the usual sign needs, unless they have `rotate-0`. In the thumb, `scroll-grip`, also with `scroll-grip-horizontal`. Between two of them, `scroll-corner` |
 
 A name that nobody uses does nothing.

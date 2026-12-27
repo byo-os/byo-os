@@ -328,6 +328,7 @@ impl Alert {
     fn draw_window(&self, em: &mut Em, shape: Shape) -> io::Result<()> {
         let mut window = vec![
             Prop::val("title", self.get("title").to_owned()),
+            Prop::flag("heading"),
             Prop::flag("fixed"),
         ];
         window.extend(self.size(shape));

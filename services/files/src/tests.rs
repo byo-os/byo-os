@@ -791,7 +791,10 @@ fn stacks_in_lists() {
         out.contains("Up to 1 KB (2)") && out.contains("count=3"),
         "{out}"
     );
-    assert!(out.contains('▸') && out.contains("4 bytes"), "{out}");
+    assert!(
+        out.contains("skin-row-sign") && out.contains("4 bytes"),
+        "{out}"
+    );
     let key = |t: &mut Test, key: &str| t.send(&format!("!keydown 0 files:v1-root key={key}"));
 
     // It stands for its files, not for a path of its own.
@@ -799,7 +802,10 @@ fn stacks_in_lists() {
     let both = format!("paths=\"{}\\n{}\"", t.path("n2.txt"), t.path("n10.txt"));
     assert!(out.contains(&both), "{both} in {out}");
     let out = key(&mut t, "ArrowRight");
-    assert!(out.contains("count=5") && out.contains('▾'), "{out}");
+    assert!(
+        out.contains("count=5") && out.contains("skin-row-sign-open"),
+        "{out}"
+    );
     assert!(out.contains("+view v1-p1-r3-d width=16"), "{out}");
     let out = key(&mut t, "ArrowRight");
     assert!(out.contains(".select v1-p1 selected=3"), "{out}");
@@ -1161,4 +1167,48 @@ fn the_button_to_share() {
         out.contains("+share share") && out.contains("paths="),
         "{out}"
     );
+}
+
+#[test]
+fn views_that_nobody_gets_out_of() {
+    let of = |text: &str| {
+        let commands = parse(&format!("+file-view f {text}")).unwrap();
+        let byo::Command::Upsert { props, .. } = &commands[0] else {
+            panic!("{commands:?}");
+        };
+        Settings::parse(props, true)
+    };
+    let office = "within=\"remote://office\"";
+    let settings = of(&format!("{office} path=\"remote://office/home\""));
+    let mut view = View::new("v1".into(), settings);
+    assert_eq!(view.here(), Path::new("remote://office/home"));
+    view.navigate("/etc".into());
+    view.navigate("remote://nas/home".into());
+    view.navigate("remote://office2".into());
+    assert_eq!(view.here(), Path::new("remote://office/home"));
+    view.navigate("remote://office/home/ana".into());
+    assert_eq!(view.here(), Path::new("remote://office/home/ana"));
+    // It can't begin elsewhere either.
+    for path in ["", "path=\"/etc\"", "path=\"~\""] {
+        let view = View::new("v1".into(), of(&format!("{office} {path}")));
+        assert_eq!(view.here(), Path::new("remote://office"), "{path}");
+    }
+    assert!(of(office).own_places().is_empty());
+}
+
+#[test]
+fn dialogs_about_other_computers() {
+    let of = |folder: &str| {
+        let props = [
+            val("mode", "save"),
+            val("folder", folder),
+            val("within", "remote://office"),
+        ];
+        Dialog::new("v1".into(), "app", &props)
+    };
+    assert_eq!(
+        of("remote://office/home").view.here(),
+        Path::new("remote://office/home")
+    );
+    assert_eq!(of("/").view.here(), Path::new("remote://office"));
 }

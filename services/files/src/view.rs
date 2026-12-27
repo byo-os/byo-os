@@ -95,6 +95,8 @@ pub struct Settings {
     pub only_folders: bool,
     /// What is in archives is of no use, as whoever wants to know what was chosen needs a path.
     pub only_local: bool,
+    /// Nobody gets out of this place, such as in a view of an app on another computer.
+    pub within: Option<PathBuf>,
     /// Files can be renamed, deleted and so on.
     pub is_editable: bool,
     /// It is the background of everything: folders open elsewhere, and names are on a picture.
@@ -123,6 +125,23 @@ pub struct Settings {
 }
 
 impl Settings {
+    pub fn allows(&self, path: &Path) -> bool {
+        self.within.as_ref().is_none_or(|w| path.starts_with(w))
+    }
+
+    /// The folders of this computer that are at the side
+    pub(crate) fn own_places(&self) -> Vec<Place> {
+        let mut all = crate::folder::places();
+        all.retain(|p| self.allows(&p.path));
+        all
+    }
+
+    /// Where it begins
+    fn first_path(&self) -> PathBuf {
+        let path = self.path.clone().filter(|p| self.allows(p));
+        path.or_else(|| self.within.clone()).unwrap_or_else(home)
+    }
+
     pub(crate) fn color_on_desktop(&self) -> Option<&'static str> {
         self.is_desktop.then_some(match self.has_dark_names {
             true => "text-zinc-900 font-medium",
@@ -142,6 +161,7 @@ impl Settings {
             show_hidden: is("show-hidden"),
             only_folders: is("only-folders"),
             only_local: false,
+            within: get("within").map(PathBuf::from),
             is_editable: is("editable"),
             is_desktop: is("desktop"),
             has_dark_names: get("desktop") == Some("dark"),
@@ -401,7 +421,7 @@ pub struct View {
 
 impl View {
     pub fn new(prefix: String, settings: Settings) -> Self {
-        let path = settings.path.clone().unwrap_or_else(home);
+        let (path, places) = (settings.first_path(), settings.own_places());
         let mut view = Self {
             prefix,
             path,
@@ -435,7 +455,7 @@ impl View {
             seats: Vec::new(),
             last: None,
             typed: Default::default(),
-            places: crate::folder::places(),
+            places,
             renaming: None,
             coming: Vec::new(),
             naming: None,
@@ -1858,6 +1878,9 @@ impl View {
     }
 
     fn go(&mut self, path: PathBuf) {
+        if !self.settings.allows(&path) {
+            return;
+        }
         let before = std::mem::replace(&mut self.path, path);
         self.past.push(before);
         self.future.clear();
@@ -2544,15 +2567,7 @@ fn draw_sign(id: &str, depth: usize, is_open: Option<bool>, page: &mut Page) {
         val("class", "shrink-0"),
     ];
     page.put("view", &format!("{id}-d"), &space);
-    let sign = match is_open {
-        None => "",
-        Some(true) => "▾",
-        Some(false) => "▸",
-    };
-    let class = "w-4 h-5 items-center justify-center shrink-0";
-    page.press(&format!("{id}-t"), class, |page| {
-        page.text(&format!("{id}-ts"), sign, "text-base text-fg-muted");
-    });
+    page.row_button(&format!("{id}-t"), is_open);
 }
 
 /// How files are on top of each other in a stack. The last one is at the top.

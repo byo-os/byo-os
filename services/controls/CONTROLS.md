@@ -83,6 +83,7 @@ the `overflow-` class:
   count for the content, so paddings scroll with it. All others, such as sizes, colors, borders and corners, are for what is
   around it. A skin with paddings is there, too, so these don't scroll.
 - It is as high as its content, up to a `max-h-…`, or as high as `flex-1 min-h-0`, `h-full` or `h-40` say.
+- `hidden` is as with a view.
 - `direction` is `vertical`, `horizontal` instead of `overflow-x-scroll`, or `both`.
 - `.scroll-to`, `.scroll-by`, `scroll-x`, `scroll-y` and `default-scroll-y` are as with a view, and `.reveal` works for all that is in it.
 - `events` can have `scroll` and `resize`. `!scroll` has `scroll-x` and `scroll-y`, and `!resize` has `width`, `height`,

@@ -444,7 +444,8 @@ impl Files {
                 self.next += 1;
                 self.numbers.insert(self.next, id.to_owned());
                 let client = id.split(':').next().unwrap_or_default();
-                let dialog = Dialog::new(format!("v{}", self.next), client, props);
+                let mut dialog = Dialog::new(format!("v{}", self.next), client, props);
+                dialog.view.add_places(&page.icons.sources);
                 self.objects
                     .insert(id.to_owned(), Object::Dialog(Box::new(dialog)));
             }

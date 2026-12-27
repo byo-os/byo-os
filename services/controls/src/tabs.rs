@@ -2094,6 +2094,8 @@ impl Tabs {
         let mut drag = vec![
             Prop::val("types", TYPE),
             Prop::val("actions", "move"),
+            // It leaves a gap that closes at the end.
+            Prop::val("hold", "none"),
             Prop::val("x", "-40"),
             Prop::val("y", "-14"),
         ];

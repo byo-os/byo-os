@@ -388,6 +388,7 @@ impl View {
     pub fn add_places(&mut self, sources: &Sources) {
         let mounts = sources.at_side().into_iter();
         let mounts = mounts.filter(|_| !self.settings.only_local);
+        let mounts = mounts.filter(|m| self.settings.allows(&m.place));
         self.places.extend(mounts.map(|mount| Place {
             label: mount.name,
             path: mount.place,
@@ -398,7 +399,7 @@ impl View {
 
     /// There are others now.
     pub fn renew_places(&mut self, page: &mut Page) {
-        self.places = crate::folder::places();
+        self.places = self.settings.own_places();
         self.add_places(&page.icons.sources);
         if self.settings.is_browser {
             page.remove("view", &format!("{}-places", self.prefix));

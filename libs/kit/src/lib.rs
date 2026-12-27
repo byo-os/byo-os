@@ -7,6 +7,7 @@ pub mod bar;
 pub mod component;
 pub mod context;
 pub mod dates;
+pub mod drags;
 pub mod find;
 pub mod folders;
 pub mod form;

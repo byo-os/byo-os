@@ -29,6 +29,7 @@ programs, and others can take their place by claiming the same types.
 | `multiple` | Several files can be selected |
 | `filter` | Patterns such as `"*.png *.jpg"`. Folders are always shown |
 | `only-folders`, `show-hidden` | |
+| `within` | A folder or place that nobody gets out of. Only what is in it is at the side. Views and dialogs of apps on [other computers](../remote/REMOTE.md) have it |
 | `columns`, `widths` | What lists have besides names: `"size modified kind"`, and how wide that is, as [tables](../controls/LISTS.md#tables) say it |
 | `icon-size` | With `view=grid`: 64 px by default |
 | `info` | There is a panel with a picture of the file that is selected, and what there is to know about it |
@@ -220,7 +221,8 @@ can also move a tab to a new window, and those of all windows into one.
 It has to be at the top level, not in a window.
 
 Dialogs only offer files that are on this computer, as apps need a path that they can open.
-What is in an archive has to be extracted first.
+What is in an archive has to be extracted first. Only if `folder` is a place, such as `remote://office/home/ana`, the answer is one, too, and
+other places are at the side. There is no New Folder there, and whether a name is taken is only known from what is shown.
 
 ## Icons
 

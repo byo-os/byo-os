@@ -1058,6 +1058,9 @@ impl Files {
         if !seat.is_empty() {
             props.push(val("seat", seat));
         }
+        if paths.len() == 1 {
+            props.push(val("name", &*first.name));
+        }
         let text = match paths.len() {
             1 => byo_kit::page::shorten(&first.name, 30),
             count => format!("{count} files"),

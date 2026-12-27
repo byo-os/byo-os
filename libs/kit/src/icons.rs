@@ -610,7 +610,7 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 pub type Folders = Vec<(PathBuf, u32)>;
 
 /// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 21] = [
+const APPS: [(&str, &str); 26] = [
     ("org.byo.Agents", "applications-development"),
     ("org.byo.AudioRecorder", "audio-input-microphone"),
     ("org.byo.CharacterMap", "accessories-character-map"),
@@ -620,13 +620,21 @@ const APPS: [(&str, &str); 21] = [
     ("org.byo.ColorPicker", "applications-graphics"),
     ("org.byo.ConfigEditor", "preferences-other"),
     ("org.byo.Contacts", "x-office-address-book"),
+    ("org.byo.Containers", "package-x-generic"),
     ("org.byo.DeviceInfo", "computer"),
+    ("org.byo.DiskUtility", "drive-harddisk"),
     ("org.byo.Mail", "internet-mail"),
     ("org.byo.Maps", "applications-internet"),
     ("org.byo.Minefield", "applications-games"),
     ("org.byo.Notes", "accessories-text-editor"),
     ("org.byo.Passwords", "dialog-password"),
     ("org.byo.Reminders", "appointment-soon"),
+    ("org.byo.RemoteApps", "network-server"),
+    (
+        "org.byo.RemoteDesktop",
+        "preferences-desktop-remote-desktop",
+    ),
+    ("org.byo.Rules", "security-high"),
     ("org.byo.Screenshot", "applets-screenshooter"),
     ("org.byo.Solitaire", "applications-games"),
     ("org.byo.Torrents", "folder-download"),
