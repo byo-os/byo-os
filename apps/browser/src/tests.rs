@@ -792,13 +792,13 @@ fn settings() {
     let mut t = Test::new();
     let out = t.send("!activate 0 menu-settings-1 seat=c:s");
     assert!(out.contains("+app-window preferences"), "{out}");
-    assert!(out.contains("parent=w-1"), "{out}");
+    assert!(!out.contains("sheet"), "{out}");
     t.sent();
     let out = t.send("!change 0 preference-in-scripts checked=false");
     assert!(out.contains(".set preference-scripts value=false"), "{out}");
     assert!(!t.browser.has_scripts);
     t.got("set_scripting_enabled");
-    let out = t.send("!activate 1 menu-popups-1");
+    let out = t.send("!change 1 preference-in-block-pop-ups checked=false");
     assert!(
         out.contains(".set preference-block-pop-ups value=false"),
         "{out}"

@@ -41,6 +41,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("marks", "Question marks", ""),
             ("best", "Best times…", "Ctrl+B"),
             LINE,
+            ("settings", "Settings…", "Ctrl+,"),
+            LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),

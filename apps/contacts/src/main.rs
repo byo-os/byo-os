@@ -234,7 +234,7 @@ impl Contacts {
             em.observe_many(&["contacts", "address-book", "opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Contacts", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -1408,7 +1408,7 @@ impl Contacts {
                 self.page(|page| page.put("file-dialog", "export", &props));
             }
             "share" => self.share(seat),
-            "settings" => self.settings.show("w", seat, &self.out),
+            "settings" => self.settings.show(seat, &self.out),
             "close" => self.close(),
             "undo" | "redo" => {
                 self.ask(name, &[], Asked::Other);
@@ -1510,7 +1510,7 @@ impl Contacts {
         };
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, .. } => {
                 self.set(key);
                 return true;

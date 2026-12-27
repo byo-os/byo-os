@@ -186,7 +186,7 @@ impl Reminders {
             ];
             em.upsert("setting", "sort", &sort)
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Reminders", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -1254,7 +1254,7 @@ impl Reminders {
                 ];
                 self.page(|page| page.put("file-dialog", "ask", &props));
             }
-            "settings" => self.settings.show("w", seat, &self.out),
+            "settings" => self.settings.show(seat, &self.out),
             "close" => self.close(),
             "undo" | "redo" => {
                 self.ask(name, &[val("of", "reminders")], Asked::Other);
@@ -1450,7 +1450,7 @@ impl Reminders {
         let at = |name| number(props, name).unwrap_or(0.0).max(0.0) as usize;
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, is_first } => {
                 self.set(key, is_first);
                 return true;

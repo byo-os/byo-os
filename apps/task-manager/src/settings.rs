@@ -1,4 +1,4 @@
-//! What people set in a sheet, in the domain `task-manager`. How the lists look is there, too, but is
+//! What people set in a window, in the domain `task-manager`. How the lists look is there, too, but is
 //! simply what it was the last time.
 
 use byo_kit::settings::{Card, Control, setting};

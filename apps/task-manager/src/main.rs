@@ -221,7 +221,7 @@ impl Manager {
             }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Task Manager", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -756,7 +756,7 @@ impl Manager {
                 let seat = (!seat.is_empty()).then(|| val("seat", seat));
                 self.page(|page| page.message("customize", "bar-top", seat.as_slice()));
             }
-            "settings" => self.settings.show("w", seat, &self.out),
+            "settings" => self.settings.show(seat, &self.out),
             "close" => self.is_open = false,
             _ => return false,
         }
@@ -974,9 +974,9 @@ impl Manager {
         }
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, is_first } => {
-                self.changed_in_sheet(key, is_first);
+                self.follow_setting(key, is_first);
                 return true;
             }
         }
@@ -1050,7 +1050,7 @@ impl Manager {
 
     /// The same for those with more in their IDs
     /// Something in the sheet is set to another value.
-    fn changed_in_sheet(&mut self, key: &str, is_first: bool) {
+    fn follow_setting(&mut self, key: &str, is_first: bool) {
         match key {
             "start" if is_first && !self.has_tab => {
                 if let Some(tab) = Tab::parse(self.settings.get(key)) {

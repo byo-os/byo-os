@@ -171,7 +171,7 @@ impl Editor {
             .windows
             .get(&tab.window)
             .is_some_and(|w| w.has_overview);
-        if self.is_shown(n) && !has_overview && !self.is_covered(tab.window) {
+        if self.is_shown(n) && !has_overview {
             let (_, id) = tab.stage(n);
             self.page(|page| page.focus(&id, &tab.seat));
         }
@@ -191,10 +191,10 @@ impl Editor {
     /// What was in a tab is gone, or somewhere else. A window without tabs goes, too.
     fn clear(&mut self, n: u64, from: u64, is_empty: bool) {
         if is_empty {
-            if self.is_covered(from) {
-                self.sheet.close(&self.out);
-            }
             self.windows.remove(&from);
+            if self.windows.is_empty() {
+                self.preferences.close(&self.out);
+            }
         }
         self.page(|page| match is_empty {
             true => {
@@ -305,7 +305,7 @@ impl Editor {
             }
             None => {
                 if matches!(self.closing, Closing::Everything) {
-                    self.sheet.close(&self.out);
+                    self.preferences.close(&self.out);
                 }
                 self.closing = Closing::Nothing;
                 all.into_iter().for_each(|n| self.drop_tab(n));

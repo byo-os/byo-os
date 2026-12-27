@@ -153,14 +153,15 @@ fn settings() {
     assert!(!out.contains("@media-view"), "{out}");
     let out = t.send("!activate 0 menu-settings");
     assert!(out.contains("+app-window preferences"), "{out}");
-    assert!(out.contains("parent=w sheet"), "{out}");
-    // It goes on for as long as they are open.
-    t.send("!close 0 w");
+    assert!(out.contains("title=\"Player Settings\""), "{out}");
+    // They go with the window. Without one, it goes on for as long as they are open.
+    let out = t.send("!close 0 w");
+    assert!(out.contains("-app-window preferences"), "{out}");
     assert!(!t.goes_on);
     t.goes_on = true;
     let out = t.send("!action 0 main name=settings");
     assert!(
-        out.contains("+app-window preferences") && !out.contains("sheet"),
+        out.contains("+app-window preferences") && !out.contains("+app-window w "),
         "{out}"
     );
     assert!(t.goes_on);

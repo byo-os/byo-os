@@ -685,6 +685,6 @@ fn settings() {
     let out = t.send("!activate 0 menu-settings");
     assert!(out.contains("+app-window preferences"), "{out}");
     assert!(out.contains("other=Other"), "{out}");
-    let out = t.send("!press 0 preferences-done !activate 1 menu-thoughts");
+    let out = t.send("!close 0 preferences !activate 1 menu-thoughts");
     assert!(out.contains(".set preference-thoughts value=true"), "{out}");
 }

@@ -183,7 +183,7 @@ fn index_of(id: &str, start: &str) -> Option<usize> {
 impl Notes {
     fn new(out: SharedOut, client: String, store: Store, now: Zoned) -> Self {
         out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Notes", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -631,8 +631,7 @@ impl Notes {
         let folders = targets.iter().filter(|(folder, _)| !folder.is_empty());
         let folders = folders.map(|(folder, label)| (&**folder, &**label));
         self.settings.offer("folder", folders, &self.out);
-        let parent = if self.is_open { "w" } else { "" };
-        self.settings.show(parent, seat, &self.out);
+        self.settings.show(seat, &self.out);
     }
 
     /// Give the focus to the text.
@@ -1310,7 +1309,7 @@ impl Notes {
         let at = |name| number(props, name).unwrap_or(0.0).max(0.0) as usize;
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, .. } => {
                 if key == "sort" {
                     self.sorts_by_title = self.settings.get("sort") == "title";

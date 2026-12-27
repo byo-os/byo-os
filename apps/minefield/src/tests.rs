@@ -153,7 +153,7 @@ fn marks() {
     t.click(4, "button=2");
     assert!(t.show().starts_with("####?"));
     let out = t.send("!activate 0 menu-marks");
-    assert!(out.contains(".set opt-marks value=false"), "{out}");
+    assert!(out.contains(".set preference-marks value=false"), "{out}");
     assert!(t.show().starts_with("#####"));
     t.click(4, "button=0 mod-ctrl");
     assert!(t.show().starts_with("####F"));
@@ -352,10 +352,14 @@ fn colors() {
     let out = t.send("+appearance settings:look color-scheme=light");
     assert_eq!(out.matches("+view c-").count(), 45);
     let out = t.send("!activate 0 menu-color");
-    assert!(out.contains(".set opt-color value=false"), "{out}");
+    assert!(out.contains(".set preference-color value=false"), "{out}");
     assert!(t.app.pieces.look().is_gray && !t.app.pieces.look().is_dark);
-    t.send("!change 0 opt-color value=true");
+    t.send("!change 0 preference-color value=true");
     assert!(!t.app.pieces.look().is_gray);
+    let out = t.send("!keydown 0 body key=\",\" mod-ctrl");
+    assert!(out.contains("title=\"Minefield Settings\""), "{out}");
+    t.send("!change 1 preference-in-color checked=false !close 0 preferences");
+    assert!(t.app.pieces.look().is_gray);
 }
 
 #[test]

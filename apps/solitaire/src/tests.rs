@@ -107,7 +107,7 @@ fn a_window() {
     let app = App::new(out, Files::default(), None, 1);
     let out = take();
     assert!(out.contains("+app main app-id=org.byo.Solitaire"), "{out}");
-    assert!(out.contains("+setting opt-draw domain=solitaire key=draw default=3"));
+    assert!(out.contains("+setting preference-draw domain=solitaire key=draw default=3"));
     assert!(out.contains("+view card-51") && out.contains("+view slot-11"));
     assert!(out.contains("\"Score: 0\""), "{out}");
     // Seven cards, a back and two kinds of slots
@@ -171,7 +171,7 @@ fn dragging() {
 fn outlines() {
     let mut t = Test::new();
     t.small();
-    t.send("!change 0 opt-outline value=true");
+    t.send("!change 0 preference-outline value=true");
     let (x, y) = t.middle(Pile::Column(0));
     let out = t.send(&format!(
         "!pointerdown 0 table x={x} y={y} button=0 !pointermove 0 table x={} y={y}",
@@ -265,34 +265,39 @@ fn the_clock() {
 }
 
 #[test]
-fn options() {
+fn settings() {
     let mut t = Test::new();
     // Nothing has happened yet, so this counts at once.
-    t.send("!change 0 opt-scoring value=vegas type=string");
+    t.send("!change 0 preference-scoring value=vegas type=string");
     assert_eq!(t.app.game.points, -52);
     assert!(
-        t.send("!change 1 opt-status-bar value=false")
+        t.send("!change 1 preference-status-bar value=false")
             .contains("hidden")
     );
-    t.send("!change 2 opt-status-bar value=true");
+    t.send("!change 2 preference-status-bar value=true");
     t.keys("d");
-    t.send("!change 3 opt-scoring value=none");
+    t.send("!change 3 preference-scoring value=none");
     assert_eq!(
         t.app.game.rules.scoring,
         Scoring::Vegas,
         "not during a game"
     );
-    t.send("!change 4 opt-scoring value=vegas");
+    t.send("!change 4 preference-scoring value=vegas");
 
     let out = t.send("!keydown 0 body key=\",\" mod-ctrl");
-    assert!(out.contains("+radio-group set-draw"), "{out}");
+    assert!(out.contains("title=\"Solitaire Settings\""), "{out}");
+    assert!(out.contains("+grid-view backs"), "{out}");
     let out = t.send(
-        "!change 0 set-draw value=1 !change 1 set-cumulative checked=true !press 0 sheet-yes",
+        "!change 0 preference-in-draw value=1 !change 1 preference-in-cumulative checked=true",
     );
-    assert!(out.contains(".set opt-draw value=1"), "{out}");
-    assert!(out.contains(".set opt-cumulative value=true"), "{out}");
-    assert!(!out.contains(".set opt-timed"), "{out}");
-    assert!(out.contains("-app-window sheet"), "{out}");
+    assert!(out.contains(".set preference-draw value=1"), "{out}");
+    assert!(
+        out.contains(".set preference-cumulative value=true"),
+        "{out}"
+    );
+    assert!(t.app.game.rules.draws_three, "not during a game");
+    let out = t.send("!close 0 preferences") + &t.keys("F2");
+    assert!(out.contains("-app-window preferences"), "{out}");
     // The game that had begun counts, too.
     assert!(!t.app.game.rules.draws_three);
     assert!(out.contains("\"Score: −$104\""), "{out}");
@@ -303,8 +308,9 @@ fn options() {
     t.keys("F2");
     assert_eq!(t.app.bank, -104);
 
-    t.send("!activate 0 menu-options !change 0 set-draw value=3 !press 0 sheet-no");
-    assert!(!t.app.options.rules.draws_three);
+    let out = t.send("!activate 0 menu-outline");
+    assert!(out.contains(".set preference-outline value=true"), "{out}");
+    assert!(t.app.options.has_outline);
 }
 
 #[test]
@@ -313,8 +319,8 @@ fn card_backs() {
     let out = t.send("!activate 0 menu-backs !range 0 backs first=0 last=9");
     assert!(out.contains("+grid-view backs count=5"), "{out}");
     assert!(out.contains("+list-item back-4") && !out.contains("+list-item back-5"));
-    let out = t.send("!select 0 backs selected=1 current=1 !press 0 sheet-yes");
-    assert!(out.contains(".set opt-back value=fish"), "{out}");
+    let out = t.send("!select 0 backs selected=1 current=1 !close 0 preferences");
+    assert!(out.contains(".set back value=fish"), "{out}");
     // This one moves.
     assert!(t.wait(11_900).is_empty());
     t.wait(200);

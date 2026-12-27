@@ -430,7 +430,7 @@ fn settings() {
         &out,
         &[
             "+app-window preferences",
-            "parent=w1",
+            "title=\"Terminal Settings\"",
             "?fonts",
             "fonts:all",
         ],
@@ -451,7 +451,7 @@ fn settings() {
     let out = t.send("!change 1 preference-font-family value=\"\"");
     assert_eq!(out.matches("~font-family").count(), 2, "{out}");
 
-    // It closes at once if nobody wants to be asked.
+    // They stay until the last window is closed, which is at once if nobody wants to be asked.
     t.send("!change 2 preference-confirm value=false");
     let out = t.send("!close 0 w1");
     has_all(&out, &["-app-window preferences", "-app-window w1"]);

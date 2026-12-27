@@ -31,7 +31,8 @@ impl Default for Options {
     }
 }
 
-pub const KEYS: [&str; 8] = [
+#[cfg(test)]
+const KEYS: [&str; 8] = [
     "draw",
     "scoring",
     "timed",
@@ -82,6 +83,19 @@ impl Options {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_same_defaults() {
+        let all = byo_kit::settings::Settings::new(DOMAIN, "", "", &crate::settings::CARDS);
+        let shown = KEYS.iter().filter(|key| **key != "back");
+        assert!(
+            shown
+                .clone()
+                .all(|key| all.get(key) == Options::default().get(key))
+        );
+        let count = crate::settings::CARDS.iter().map(|c| c.settings.len());
+        assert_eq!(count.sum::<usize>(), shown.count());
+    }
 
     #[test]
     fn there_and_back() {

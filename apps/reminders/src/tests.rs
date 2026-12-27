@@ -446,7 +446,7 @@ fn settings() {
         "!change 0 preference-in-list value=todo-y !change 1 preference-in-remind-at value=-480",
     );
     assert!(
-        t.send("!press 0 preferences-done")
+        t.send("!close 0 preferences")
             .contains("-app-window preferences")
     );
     let out = t.send("!change 2 add-0 value=\"Water plants tomorrow\" entered");

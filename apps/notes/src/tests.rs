@@ -400,7 +400,7 @@ fn settings() {
     assert!(out.contains("Work=Work"), "{out}");
     t.send("!change 0 preference-in-folder value=Work");
     t.send("!change 1 preference-in-begin-with value=heading-1");
-    assert!(!t.send("!press 0 preferences-done").contains("+app-window"));
+    assert!(!t.send("!close 0 preferences").contains("+app-window"));
     let out = t.send("!press 1 do-new seat=c:s");
     assert!(t.has("Work/New note.md"));
     assert!(out.contains("paragraphs=\"0 heading-1\""), "{out}");

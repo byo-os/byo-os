@@ -118,7 +118,7 @@ pub fn main() {
     }
     browser.start();
     if wants_settings {
-        browser.show_settings(None, "");
+        browser.show_settings("");
     } else if urls.is_empty() && browser.windows.is_empty() {
         browser.open_first(is_private);
     }

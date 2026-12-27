@@ -14,6 +14,7 @@ mod options;
 // It is shared with Minefield, which needs more of it.
 #[allow(dead_code)]
 mod saved;
+mod settings;
 
 use std::collections::HashMap;
 use std::io;
@@ -29,6 +30,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::pieces::{Files, Pieces};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, OWN, Settings};
 use fall::{Canvas, Fall};
 use game::{Game, Move, Pile, Scoring};
 use layout::{Cursor, Layout, Place, Rect};
@@ -77,8 +79,6 @@ struct Drag {
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Sheet {
-    Options,
-    Backs,
     /// After someone has won
     Again,
     Help,
@@ -111,6 +111,8 @@ struct App {
     game: Game,
     /// What other games have won or cost
     bank: i32,
+    settings: Settings,
+    /// What they mean
     options: Options,
     /// Where to keep things, if they are kept
     path: Option<PathBuf>,
@@ -133,8 +135,6 @@ struct App {
     hints: usize,
     note: Option<String>,
     sheet: Option<Sheet>,
-    /// What is chosen in it, until OK
-    draft: Options,
     backs: Vec<Back>,
     /// The backs that the grid wants
     range: (usize, usize),
@@ -174,20 +174,24 @@ impl App {
         let game = game.unwrap_or_else(|| Game::new(seed, options.rules));
         out.batch(|em| {
             em.observe("appearance")?;
-            for key in options::KEYS {
-                let mut props = vec![val("domain", options::DOMAIN), val("key", key)];
-                props.push(val("default", options.get(key)));
-                em.upsert("setting", &format!("opt-{key}"), &props)?;
-            }
+            let back = [
+                val("domain", options::DOMAIN),
+                val("key", "back"),
+                val("default", ""),
+            ];
+            em.upsert("setting", "back", &back)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(options::DOMAIN, APP, "Solitaire", &settings::CARDS);
+        let settings = settings.with_own(draw::BACKS);
+        settings.start(&out);
         let mut app = Self {
             out,
             pieces: Pieces::new(files, art::draw),
             piece: 0,
             game,
             bank,
-            draft: options.clone(),
+            settings,
             options,
             path,
             stored,
@@ -325,9 +329,9 @@ impl App {
         }
     }
 
-    /// Which one is chosen in the sheet
     fn back_index(&self) -> Option<usize> {
-        let (name, _) = self.split_back(&self.draft.back);
+        let back = self.back();
+        let (name, _) = self.split_back(&back);
         self.backs.iter().position(|b| b.name == name)
     }
 
@@ -498,37 +502,44 @@ impl App {
     fn open(&mut self, sheet: Sheet) {
         self.close_sheet("");
         self.let_go();
-        self.draft = self.options.clone();
-        self.draft.back = self.back();
         self.sheet = Some(sheet);
         self.page(|page| {
             draw::open(self, sheet, page);
-            let first = if sheet == Sheet::Backs {
-                "backs"
-            } else {
-                "sheet-body"
-            };
-            page.focus(first, "");
+            page.focus("sheet-body", "");
         });
         self.draw(false);
-        self.draw_backs();
     }
 
     fn close_sheet(&mut self, seat: &str) {
         if self.sheet.take().is_none() {
             return;
         }
-        self.range = (0, 0);
-        self.parts.items.clear();
-        self.parts.tones.clear();
         self.page(|page| {
             page.remove("app-window", "sheet");
             page.focus("body", seat);
         });
     }
 
+    // Settings
+
+    /// The backs of the cards are the first thing there.
+    fn show_settings(&mut self, seat: &str) {
+        let was_open = self.settings.is_open();
+        self.settings.show(seat, &self.out);
+        if !was_open {
+            // What the last window had is gone with it.
+            self.range = (0, 0);
+            self.parts.items.clear();
+            self.parts.tones.clear();
+            self.page(|page| {
+                page.patch_with("view", OWN, |page| draw::places_of_backs(self, page))
+            });
+            self.draw_backs();
+        }
+    }
+
     fn draw_backs(&mut self) {
-        if self.sheet == Some(Sheet::Backs) {
+        if self.settings.is_open() {
             let mut page = Page::new(());
             draw::backs(self, &mut page);
             page.send(&self.out);
@@ -540,42 +551,41 @@ impl App {
         let sheet = self.sheet;
         self.close_sheet(seat);
         match sheet {
-            Some(Sheet::Options | Sheet::Backs) => {
-                let new = self.draft.clone();
-                self.choose(new);
-            }
             Some(Sheet::Again) => self.deal(cards::new_seed()),
             Some(Sheet::Help) | None => {}
         }
     }
 
-    /// Someone has chosen these here.
-    fn choose(&mut self, new: Options) {
-        let old = std::mem::replace(&mut self.options, new);
-        let new = &self.options;
-        self.page(|page| {
-            for key in options::KEYS.iter().filter(|k| old.get(k) != new.get(k)) {
-                let value = [val("value", new.get(key))];
-                page.message("set", &format!("opt-{key}"), &value);
-            }
-        });
-        if old.is_cumulative && !new.is_cumulative {
-            self.bank = 0;
-        }
-        self.next_back = None;
-        match old.rules != self.options.rules {
-            true => self.deal(cards::new_seed()),
-            false => self.draw(false),
+    fn choose_back(&mut self, name: &str) {
+        let value = [val("value", name), val("type", "string")];
+        self.page(|page| page.message("set", "back", &value));
+        self.learn("back", name);
+    }
+
+    /// Others can change it, too.
+    fn show_chosen_back(&self) {
+        if let Some(i) = self.back_index().filter(|_| self.settings.is_open()) {
+            let selected = [val("selected", i.to_string())];
+            self.page(|page| page.patch("grid-view", "backs", &selected));
         }
     }
 
-    /// A setting is that, or has been changed by someone else.
+    /// A setting is that, or has been changed.
     fn learn(&mut self, key: &str, value: &str) {
+        let was_cumulative = self.options.is_cumulative;
         self.options.set(key, value);
+        if was_cumulative && !self.options.is_cumulative {
+            self.bank = 0;
+        }
         let rules = self.options.rules;
         // Otherwise it counts for the next one.
         if self.game.is_new() && self.game.rules != rules {
             self.game = Game::new(self.game.seed, rules);
+        }
+        if key == "back" {
+            // Another one moves at other times.
+            self.next_back = None;
+            self.draw_backs();
         }
         self.draw(false);
     }
@@ -602,14 +612,17 @@ impl App {
                 self.after(is_done);
             }
             "hint" => self.give_hint(),
-            "backs" => self.open(Sheet::Backs),
-            "options" => self.open(Sheet::Options),
+            "backs" | "settings" => self.show_settings(seat),
             "help" => self.open(Sheet::Help),
             "status-bar" | "outline" => {
-                let mut new = self.options.clone();
-                let is_on = new.get(name) == "true";
-                new.set(name, &(!is_on).to_string());
-                self.choose(new);
+                let key = if name == "outline" {
+                    "outline"
+                } else {
+                    "status-bar"
+                };
+                let value = (!self.settings.is(key)).to_string();
+                self.settings.set(key, &value, &self.out);
+                self.learn(key, &value);
             }
             "toolbar" => {
                 let seat = [val("seat", seat)];
@@ -927,14 +940,27 @@ impl App {
         let value = get(props, "value").unwrap_or_default();
         let at = |name| number(props, name).unwrap_or(0.0);
         let point = (at("x"), at("y"));
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Window => return (true, false),
+            Heard::Changed { key, .. } => {
+                let value = self.settings.get(key).to_owned();
+                self.learn(key, &value);
+                return (true, false);
+            }
+        }
         let (part, rest) = id.split_once('-').unwrap_or((id, ""));
         let is_handled = match (part, kind) {
             ("main", "action") if get(props, "name") == Some("new") => self.act("deal", seat),
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                self.act("settings", seat)
+            }
             ("main", "quit") => true,
             // Its window comes to the front by itself.
             ("main", _) => false,
-            ("opt", "change") => {
-                self.learn(rest, value);
+            ("back", "change") => {
+                self.learn("back", value);
+                self.show_chosen_back();
                 true
             }
             ("table", "pointerdown") => return (true, self.press(props, point)),
@@ -967,7 +993,8 @@ impl App {
             ("body", "keydown") => self.key(props, seat),
             ("do", "press") => {
                 let is_there = self.act(rest, seat);
-                if self.sheet.is_none() {
+                // Another window has it then.
+                if self.sheet.is_none() && !matches!(rest, "backs" | "settings") {
                     self.page(|page| page.focus("body", seat));
                 }
                 is_there
@@ -977,11 +1004,6 @@ impl App {
                 std::process::exit(0);
             }
             ("menu", "activate") => self.act(rest, seat),
-            ("set", "change") => {
-                let value = get(props, "checked").unwrap_or(value);
-                self.draft.set(rest, value);
-                true
-            }
             ("backs", "range") => {
                 self.range = (at("first") as usize, at("last") as usize + 1);
                 self.draw_backs();
@@ -990,22 +1012,18 @@ impl App {
             ("backs", "select" | "open") => {
                 let key = if kind == "open" { "index" } else { "current" };
                 let back = number(props, key).and_then(|i| self.backs.get(i as usize));
-                if let Some(back) = back
-                    && self.split_back(&self.draft.back).0 != back.name
-                {
-                    self.draft.back = back.name.clone();
-                }
-                match kind {
-                    "open" => self.confirm(seat),
-                    _ => self.draw_backs(),
+                let old = self.back();
+                let new = back.filter(|b| self.split_back(&old).0 != b.name);
+                if let Some(name) = new.map(|b| b.name.clone()) {
+                    self.choose_back(&name);
                 }
                 true
             }
             ("tone", "change") => {
                 let tone = if value == "yellow" { "" } else { value };
-                let name = self.split_back(&self.draft.back).0;
-                self.draft.back = backs::with_tone(name, tone);
-                self.draw_backs();
+                let old = self.back();
+                let new = backs::with_tone(self.split_back(&old).0, tone);
+                self.choose_back(&new);
                 true
             }
             ("w" | "sheet", "configure") => {
@@ -1028,9 +1046,7 @@ impl App {
                 true
             }
             ("sheet", "activate") => {
-                let is_grid = self.sheet == Some(Sheet::Backs);
-                let place = if is_grid { "backs" } else { "sheet-body" };
-                self.page(|page| page.focus(place, seat));
+                self.page(|page| page.focus("sheet-body", seat));
                 true
             }
             ("sheet", "close") => {
@@ -1112,6 +1128,9 @@ fn main() {
     let out = SharedOut::new(io::stdout());
     let files = Files::find("cards");
     let mut app = App::new(out, files, Some(saved::path()), cards::new_seed());
+    if std::env::args().any(|a| a == "--settings") {
+        app.show_settings("");
+    }
     let (sender, inputs) = mpsc::channel();
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));

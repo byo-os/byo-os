@@ -415,7 +415,7 @@ fn settings() {
 }
 
 #[test]
-fn a_sheet_for_settings() {
+fn a_window_for_settings() {
     let mut t = Test::new(Tab::Apps);
     t.send("!change 0 preference-start value=performance");
     assert_eq!(t.manager.tab, Tab::Performance);

@@ -154,7 +154,7 @@ impl App {
             client,
             own_folder: folder.clone(),
             folder,
-            settings: Settings::new(settings::DOMAIN, APP, &settings::CARDS),
+            settings: Settings::new(settings::DOMAIN, APP, "Audio Recorder", &settings::CARDS),
             is_open: false,
             is_closing: false,
             recordings: Vec::new(),
@@ -731,7 +731,7 @@ impl App {
                 let seat = (!seat.is_empty()).then(|| val("seat", seat));
                 self.page(|page| page.message("customize", "bar-top", seat.as_slice()));
             }
-            "settings" if self.live.is_none() => self.settings.show("w", seat, &self.out),
+            "settings" => self.settings.show(seat, &self.out),
             "close" => self.close(),
             _ => return false,
         }
@@ -778,7 +778,7 @@ impl App {
         let value = get(props, "value").unwrap_or_default();
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, .. } => {
                 self.set(key);
                 return true;

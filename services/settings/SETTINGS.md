@@ -122,8 +122,15 @@ gives it its own colors. `windows` has the
 
 ## Settings of apps
 
-`byo_kit::settings` makes a sheet for them out of a list of keys, defaults, labels and controls. It asks for the settings, and
-says which one has changed. An app shows it with “Settings…” (Ctrl+,) in its menu File, and with the argument `--settings`.
+`byo_kit::settings` makes a window for them out of a list of keys, defaults, labels and controls. It asks for the settings, and
+says which one has changed. An app shows it with “Settings…” (Ctrl+,) in its first menu, and with the argument `--settings`.
+
+- They are always called settings, not options or preferences. The title of the window is “Notes Settings”.
+- It is an ordinary window, next to the others, and not a sheet or modal. There is only one: showing it again brings it to the front.
+- What someone changes counts at once, so there is no OK, Cancel or Done. If it can't, such as the rules of a game that has begun, the
+  window says when it does.
+- It stays if one of several windows is closed, and is closed with the last one. An app that was only started for its settings ends
+  with them.
 
 If the `.desktop` file has an action with the name `settings`, it is in the menu of the app as well, and “Apps” in the settings of the
 system has a button for it. A running app gets it as `!action main name=settings`.

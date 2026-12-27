@@ -1,10 +1,8 @@
 //! What the window looks like.
 
-use byo::Prop;
 use byo_clipboard::keys;
 use byo_clipboard::look::{self, Content};
 use byo_clipboard::row::Kind;
-use byo_clipboard::settings::Settings;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
@@ -124,11 +122,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let stage = stage(app);
     app.drawn.stage.update("stage", stage, page);
     if app.has_sheet {
-        let rows = match app.asks_to_clear {
-            true => question(),
-            false => settings(app),
-        };
-        app.drawn.sheet.update("sheet-body", rows, page);
+        app.drawn.sheet.update("sheet-body", question(), page);
     }
     let menus = menus(app);
     app.drawn.menus.update_in("menu", "bar", menus, page);
@@ -288,15 +282,15 @@ fn empty(app: &App) -> Part {
     })
 }
 
-pub fn sheet(size: (u32, u32), page: &mut Page) {
+pub fn sheet(page: &mut Page) {
     let window = [
-        val("title", "Settings of the clipboard"),
+        val("title", "Forget everything that was copied?"),
         val("app-id", APP),
         val("parent", "w"),
         flag("sheet"),
         flag("modal"),
-        val("width", size.0.to_string()),
-        val("height", size.1.to_string()),
+        val("width", "380"),
+        val("height", "170"),
     ];
     let class = "w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip";
     let body = [
@@ -331,116 +325,6 @@ fn question() -> Vec<Part> {
             ("sheet-done", "Cancel", "default"),
             ("sheet-clear", "Forget everything", "danger"),
         ]),
-    ]
-}
-
-/// What it is about, and what changes it
-fn row(id: &str, label: &str, note: &str, page: &mut Page, control: impl FnOnce(&mut Page)) {
-    let class = "w-full flex-row items-center gap-4 py-2 min-h-[44px] shrink-0";
-    page.view(&format!("{id}-row"), class, |page| {
-        page.view(&format!("{id}-what"), "flex-1 min-w-0 flex-col", |page| {
-            page.text(&format!("{id}-label"), label, "text-sm text-fg");
-            if !note.is_empty() {
-                page.text(&format!("{id}-note"), note, "text-xs text-fg-muted");
-            }
-        });
-        control(page);
-    });
-}
-
-fn card(id: &str, page: &mut Page, rows: impl FnOnce(&mut Page)) {
-    let class =
-        "w-full shrink-0 flex-col rounded-card bg-raised border border-line-faint px-4 py-1";
-    page.view(id, class, rows);
-}
-
-fn switch(key: &str, label: &str, note: &str, is_on: bool, page: &mut Page) {
-    row(key, label, note, page, |page| {
-        let mut props = vec![val("events", "change")];
-        flag_if(&mut props, "checked", is_on);
-        page.put("switch", &format!("in-{key}"), &props);
-    });
-}
-
-/// The options with what is chosen, which can also be something else, as it can be changed elsewhere
-fn select(key: &str, options: &[(u32, &str)], value: u32, unit: &str, page: &mut Page) {
-    let mut lines: Vec<_> = options.iter().map(|(v, l)| format!("{v}={l}")).collect();
-    if !options.iter().any(|(v, _)| *v == value) {
-        lines.push(format!("{value}={value} {unit}"));
-    }
-    let props = [
-        val("options", lines.join("\n")),
-        val("value", value.to_string()),
-        val("class", "w-36 shrink-0"),
-    ];
-    page.put("select", &format!("in-{key}"), &props);
-}
-
-fn field(key: &str, value: &str, hint: &str, page: &mut Page) {
-    let props: [Prop; 5] = [
-        val("value", value),
-        val("placeholder", hint),
-        val("spelling", "off"),
-        val("events", "change"),
-        val("class", "w-44 shrink-0"),
-    ];
-    page.put("text-field", &format!("in-{key}"), &props);
-}
-
-fn settings(app: &App) -> Vec<Part> {
-    let s: &Settings = &app.settings;
-    let rows = Part::new("view", "sheet-rows", |id, page| {
-        page.view(id, "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll", |page| {
-            card("sheet-general", page, |page| {
-                let note = "Turning this off forgets everything";
-                switch("history", "Keep what is copied", note, s.has_history, page);
-                let note = "Otherwise, it is only on the clipboard";
-                switch("paste", "Paste what is chosen at once", note, s.pastes, page);
-                switch("menu-bar", "Show in the menu bar", "", s.has_tray, page);
-                row("shortcut", "Keys", "Such as Meta+Shift+V", page, |page| {
-                    let usual = keys::open("", app.style);
-                    field("shortcut", &s.shortcut, &usual, page);
-                });
-            });
-            card("sheet-limits", page, |page| {
-                row("count", "How many", "What is pinned doesn’t count", page, |page| {
-                    let all = [(50, "50"), (200, "200"), (1000, "1000")];
-                    select("count", &all, s.count as u32, "", page);
-                });
-                row("days", "For how long", "", page, |page| {
-                    let all = [
-                        (1, "1 day"),
-                        (7, "7 days"),
-                        (30, "30 days"),
-                        (365, "1 year"),
-                        (0, "Forever"),
-                    ];
-                    select("days", &all, s.days, "days", page);
-                });
-                row("total", "Memory for all of it", "", page, |page| {
-                    let all = [(16, "16 MB"), (64, "64 MB"), (256, "256 MB")];
-                    select("total", &all, s.total, "MB", page);
-                });
-                row("largest", "At most for one", "", page, |page| {
-                    let all = [(1, "1 MB"), (4, "4 MB"), (16, "16 MB"), (64, "64 MB")];
-                    select("largest", &all, s.largest, "MB", page);
-                });
-            });
-            card("sheet-privacy", page, |page| {
-                switch("pictures", "Pictures, too", "", s.has_pictures, page);
-                let note = "It is in files that aren’t encrypted then. Otherwise, it is gone when you log out";
-                switch("save", "Keep it on the disk", note, s.is_saved, page);
-                let note = "Their app-id, with spaces. Password managers always are";
-                row("ignore", "Apps that are left out", note, page, |page| {
-                    field("ignore", &s.ignored.join(" "), "org.example.App", page);
-                });
-            });
-        });
-    });
-    vec![
-        text("sheet-title", "Clipboard", TITLE),
-        rows,
-        buttons(&[("sheet-done", "Done", "primary")]),
     ]
 }
 

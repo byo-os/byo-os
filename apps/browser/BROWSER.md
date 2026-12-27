@@ -97,7 +97,7 @@ What doesn't work, as the engine has nothing for it, or doesn't tell us:
 - **Downloads** are `task` objects, with a `notification` at the end. The browser stays until they are done.
 - **Videos and music** are a `media-player`, and keep the screen on.
 - **What the addresses are** that someone types isn't sent to anyone before Enter. Suggestions of the search engine can be turned on
-  in *Options*.
+  in the settings.
 
 The settings are in the domain `browser`, and shown with Ctrl+,:
 

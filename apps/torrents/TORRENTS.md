@@ -60,7 +60,7 @@ Sharing goes on the next time it is opened.
 
 ## Settings
 
-In the domain `torrents`. The window has a sheet for them.
+In the domain `torrents`. Ctrl+, shows them.
 
 | Key | Default | Meaning |
 |---|---|---|

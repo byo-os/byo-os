@@ -195,7 +195,7 @@ fn settings() {
     let out = t.send("!change 2 preference-in-remind value=none");
     assert!(out.contains(".set preference-remind value=none"), "{out}");
     t.send("!change 3 preference-in-length value=30");
-    let out = t.send("!press 0 preferences-done");
+    let out = t.send("!close 0 preferences");
     assert!(out.contains("-app-window preferences"), "{out}");
     let out = t.send("!activate 1 menu-new");
     assert!(

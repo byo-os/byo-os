@@ -1,7 +1,7 @@
-//! The settings of an app: a sheet that shows them, and what they are now. They are kept by
-//! `byo-settings`, so other programs can change them, too.
+//! The settings of an app: a window that shows them, and what they are now. They are kept by
+//! `byo-settings`, so other programs can change them, too. What someone changes counts at once.
 //!
-//! An app says what there is in [`Card`]s, shows the sheet with [`Settings::show`], and gives all
+//! An app says what there is in [`Card`]s, shows the window with [`Settings::show`], and gives all
 //! events to [`Settings::event`]. The IDs of all that is in it begin with `preference`.
 
 use std::collections::BTreeMap;
@@ -15,14 +15,17 @@ use crate::page::{Page, Part, Parts, shorten};
 use crate::props::{get, has};
 
 /// The window and what is in it
-const SHEET: &str = "preferences";
+const WINDOW: &str = "preferences";
 const BODY: &str = "preferences-body";
-const DONE: &str = "preferences-done";
 const ASK: &str = "preferences-ask";
+
+/// The view for what an app puts there itself, see [`Settings::with_own`]
+pub const OWN: &str = "preferences-own";
 
 const WIDTH: u32 = 480;
 /// It scrolls if there is more.
-const HIGHEST: u32 = 560;
+const HIGHEST: u32 = 640;
+const LOWEST: u32 = 160;
 
 /// Rows that belong together
 pub struct Card {
@@ -85,8 +88,8 @@ impl Setting {
 pub enum Heard {
     /// Something else
     Nothing,
-    /// The sheet, and there is nothing more to do
-    Sheet,
+    /// The window with the settings, and there is nothing more to do, unless it is closed now
+    Window,
     /// Something is set to another value now. `is_first` is when it was only read, as the app has
     /// just started.
     Changed { key: &'static str, is_first: bool },
@@ -95,7 +98,11 @@ pub enum Heard {
 pub struct Settings {
     domain: &'static str,
     app_id: &'static str,
+    /// What the app is called
+    name: &'static str,
     cards: &'static [Card],
+    /// How much space there is for what the app puts there
+    own: u32,
     values: BTreeMap<&'static str, String>,
     /// Which ones `byo-settings` has said something about
     known: Vec<&'static str>,
@@ -108,12 +115,20 @@ pub struct Settings {
 }
 
 impl Settings {
-    pub fn new(domain: &'static str, app_id: &'static str, cards: &'static [Card]) -> Self {
+    /// `name` is what the app is called, for the title of the window.
+    pub fn new(
+        domain: &'static str,
+        app_id: &'static str,
+        name: &'static str,
+        cards: &'static [Card],
+    ) -> Self {
         let all = cards.iter().flat_map(|c| c.settings);
         Self {
             domain,
             app_id,
+            name,
             cards,
+            own: 0,
             values: all.map(|s| (s.key, s.default.to_owned())).collect(),
             known: Vec::new(),
             offers: BTreeMap::new(),
@@ -121,6 +136,13 @@ impl Settings {
             asks: None,
             parts: Parts::default(),
         }
+    }
+
+    /// Have an empty view [`OWN`] before the first card, for what isn't just a row. The app fills it after
+    /// [`Settings::show`], if it wasn't open before.
+    pub fn with_own(mut self, height: u32) -> Self {
+        self.own = height;
+        self
     }
 
     fn all(&self) -> impl Iterator<Item = &'static Setting> + use<> {
@@ -208,14 +230,16 @@ impl Settings {
         self.draw(out);
     }
 
-    /// Slide the sheet out of the window `parent` of the app. If that is empty, as there is none, it is
-    /// a window of its own.
-    pub fn show(&mut self, parent: &str, seat: &str, out: &SharedOut) {
+    /// Open the window, or bring it to the front.
+    pub fn show(&mut self, seat: &str, out: &SharedOut) {
         let mut page = Page::new(());
-        if !self.is_open {
-            self.is_open = true;
-            self.window(parent, &mut page);
+        let is_new = !std::mem::replace(&mut self.is_open, true);
+        if is_new {
+            self.window(&mut page);
             self.draw_in(&mut page);
+        } else {
+            let seat = (!seat.is_empty()).then(|| val("seat", seat));
+            page.message("activate", WINDOW, seat.as_slice());
         }
         page.focus(BODY, seat);
         page.send(out);
@@ -225,7 +249,7 @@ impl Settings {
         self.is_open
     }
 
-    /// Close it, also before its window is closed.
+    /// Close it, also when the last window of the app is closed.
     pub fn close(&mut self, out: &SharedOut) {
         if !std::mem::take(&mut self.is_open) {
             return;
@@ -235,44 +259,41 @@ impl Settings {
         if self.asks.take().is_some() {
             page.remove("file-dialog", ASK);
         }
-        page.remove("app-window", SHEET);
+        page.remove("app-window", WINDOW);
         page.send(out);
     }
 
-    fn window(&self, parent: &str, page: &mut Page) {
+    fn window(&self, page: &mut Page) {
         let rows =
             |c: &Card| 49 * c.settings.len() as u32 + if c.title.is_empty() { 28 } else { 56 };
-        let height = 90 + self.cards.iter().map(rows).sum::<u32>();
-        let mut window = vec![
-            val("title", "Settings"),
+        let height = 40 + self.own + self.cards.iter().map(rows).sum::<u32>();
+        let width = WIDTH.to_string();
+        let window = [
+            val("title", format!("{} Settings", self.name)),
             val("app-id", self.app_id),
-            val("width", WIDTH.to_string()),
+            val("width", &*width),
+            val("min-width", &*width),
+            val("max-width", &*width),
             val("height", height.min(HIGHEST).to_string()),
+            val("min-height", LOWEST.to_string()),
         ];
-        if !parent.is_empty() {
-            window.extend([val("parent", parent), flag("sheet"), flag("modal")]);
-        }
         let body = [
             val(
                 "class",
-                "w-full h-full flex flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip",
+                "w-full h-full flex flex-col bg-surface overflow-clip",
             ),
             val("events", "keydown"),
             flag("focusable"),
         ];
-        page.put_with("app-window", SHEET, &window, |page| {
+        page.put_with("app-window", WINDOW, &window, |page| {
             page.put_with("view", BODY, &body, |page| {
-                // A window has a title already.
-                if !parent.is_empty() {
-                    let class = "w-full shrink-0 text-base font-semibold text-fg";
-                    page.text("preferences-title", "Settings", class);
-                }
-                let class = "w-full flex-1 min-h-0 flex flex-col gap-2 overflow-y-scroll";
-                page.view("preferences-cards", class, |_| ());
-                let class = "w-full shrink-0 flex flex-row justify-end";
-                page.view("preferences-end", class, |page| {
-                    let props = [val("label", "Done"), val("variant", "primary")];
-                    page.put("button", DONE, &props);
+                let class = "w-full flex-1 min-h-0 flex flex-col p-5 overflow-y-scroll";
+                page.view("preferences-all", class, |page| {
+                    if self.own > 0 {
+                        page.view(OWN, "w-full shrink-0 flex flex-col gap-2 pb-4", |_| ());
+                    }
+                    let class = "w-full shrink-0 flex flex-col gap-2";
+                    page.view("preferences-cards", class, |_| ());
                 });
             });
         });
@@ -358,7 +379,7 @@ impl Settings {
         let mut props = vec![
             val("mode", "folder"),
             val("title", "Choose a folder"),
-            val("parent", SHEET),
+            val("parent", WINDOW),
         ];
         let now = self.folder(key);
         props.extend(now.map(|f| val("folder", f.to_string_lossy())));
@@ -369,18 +390,23 @@ impl Settings {
     pub fn event(&mut self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Heard {
         let value = get(props, "value").unwrap_or_default();
         match (id, kind) {
-            (SHEET, "close") | (DONE, "press") => self.close(out),
-            (SHEET, "configure") => {
+            (WINDOW, "close") => self.close(out),
+            (WINDOW, "activate") => {
+                let mut page = Page::new(());
+                page.focus(BODY, get(props, "seat").unwrap_or_default());
+                page.send(out);
+            }
+            (WINDOW, "configure") => {
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
-                    out.batch(|em| em.patch("app-window", SHEET, &size));
+                    out.batch(|em| em.patch("app-window", WINDOW, &size));
                 }
             }
             (BODY, "keydown") => {
                 let has_command = has(props, "mod-ctrl") || has(props, "mod-meta");
                 match get(props, "key") {
                     Some("Escape") => self.close(out),
-                    Some("w" | "W" | ",") if has_command => self.close(out),
+                    Some("w" | "W") if has_command => self.close(out),
                     _ => return Heard::Nothing,
                 }
             }
@@ -391,10 +417,10 @@ impl Settings {
                     return self.change(key, path, out);
                 }
             }
-            (SHEET | BODY | DONE | ASK, _) => {}
+            (WINDOW | BODY | ASK, _) => {}
             _ => return self.event_of_one(kind, id, value, props, out),
         }
-        Heard::Sheet
+        Heard::Window
     }
 
     fn event_of_one(
@@ -429,7 +455,7 @@ impl Settings {
                 ("change", _) => self.change(s.key, get(props, "checked").unwrap_or(value), out),
                 ("press", Control::Folder(_)) => {
                     self.ask_folder(s.key, out);
-                    Heard::Sheet
+                    Heard::Window
                 }
                 _ => Heard::Nothing,
             };
@@ -495,9 +521,9 @@ mod tests {
     ];
 
     #[test]
-    fn a_sheet() {
+    fn a_window() {
         let (out, take) = test_out();
-        let mut s = Settings::new("notes", "org.byo.Notes", &CARDS);
+        let mut s = Settings::new("notes", "org.byo.Notes", "Notes", &CARDS).with_own(50);
         s.start(&out);
         let said = take();
         assert!(
@@ -520,9 +546,13 @@ mod tests {
         // Nothing is shown before someone wants to see it.
         assert!(take().is_empty());
 
-        s.show("w", "", &out);
+        s.show("", &out);
         let said = take();
-        assert!(said.contains("parent=w sheet modal"), "{said}");
+        assert!(
+            said.contains("+app-window preferences title=\"Notes Settings\""),
+            "{said}"
+        );
+        assert!(!said.contains("parent=") && said.contains("+view preferences-own"));
         assert!(said.contains("+select preference-in-sort"), "{said}");
         assert!(said.contains("content=Downloads"), "{said}");
         assert_eq!(
@@ -566,9 +596,24 @@ mod tests {
         );
         assert_eq!(
             s.event("keydown", "preferences-body", &[val("key", "Escape")], &out),
-            Heard::Sheet
+            Heard::Window
         );
         assert!(!s.is_open());
+        s.show("", &out);
+        take();
+        // It comes to the front.
+        s.show("c:s", &out);
+        let said = take();
+        assert!(
+            said.contains(".activate preferences seat=c:s") && !said.contains("+app-window"),
+            "{said}"
+        );
+        let w = [val("key", "w"), flag("mod-meta")];
+        assert_eq!(
+            s.event("keydown", "preferences-body", &w, &out),
+            Heard::Window
+        );
+        assert!(take().contains("-app-window preferences"));
         assert_eq!(s.event("press", "something", &[], &out), Heard::Nothing);
     }
 }

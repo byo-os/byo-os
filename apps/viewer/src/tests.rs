@@ -512,7 +512,7 @@ fn settings() {
     let out = t.send("!change 1 preference-in-pages checked=false");
     assert!(out.contains(".set preference-pages value=false"), "{out}");
     assert!(!t.0.windows[&1].has_sidebar());
-    t.send("!press 0 preferences-done !press 1 do1-close");
+    t.send("!close 0 preferences !press 1 do1-close");
     assert!(!t.2);
     std::fs::remove_dir_all(folder).unwrap();
 }

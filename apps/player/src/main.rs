@@ -135,7 +135,7 @@ impl Player {
 
     fn new(out: SharedOut) -> Self {
         out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Player", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -297,10 +297,7 @@ impl Player {
                 self.draw();
             }
             "open" => self.ask(),
-            "settings" => {
-                let parent = if self.is_open { "w" } else { "" };
-                self.settings.show(parent, "", &self.out);
-            }
+            "settings" => self.settings.show("", &self.out),
             "close" => self.close(),
             _ => match name.split_once('-') {
                 Some(("audio", id)) => set("audio", id),
@@ -476,7 +473,7 @@ impl Player {
         let seat = get(props, "seat").unwrap_or_default();
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { .. } => return true,
         }
         match (id, kind) {

@@ -441,7 +441,7 @@ fn settings() {
     let out = t.send("!activate 1 menu-settings");
     assert!(out.contains("+app-window preferences"), "{out}");
     assert!(out.contains("in-y=Work"), "{out}");
-    t.send("!change 1 preference-in-book value=in-y !press 0 preferences-done");
+    t.send("!change 1 preference-in-book value=in-y !close 0 preferences");
     t.send("!activate 2 menu-new");
     assert_eq!(t.0.form.as_ref().unwrap().card.book, "in-y");
 }

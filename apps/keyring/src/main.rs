@@ -302,7 +302,7 @@ impl Keyring {
             em.observe_many(&["vaults", "vault", "opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Passwords", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -633,7 +633,7 @@ impl Keyring {
                 self.page(|page| page.message("customize", "bar-top", &props));
             }
             "back" => self.choose(None),
-            "settings" => self.settings.show("w", seat, &self.out),
+            "settings" => self.settings.show(seat, &self.out),
             "close" => self.close(),
             _ => return false,
         }

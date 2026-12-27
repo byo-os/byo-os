@@ -288,17 +288,21 @@ fn going_on_without_a_window() {
 #[test]
 fn settings() {
     let mut t = Test::new();
-    has(&t.send("!action 0 main name=settings"), "sheet-rows");
     has(
-        &t.send("!change 0 in-down value=500"),
-        ".set set-down value=500",
+        &t.send("!action 0 main name=settings"),
+        "title=\"Torrents Settings\"",
+    );
+    has(
+        &t.send("!change 0 preference-in-down value=500"),
+        ".set preference-down value=500",
     );
     assert!(matches!(&t.wishes()[..], [Wish::Set(o)] if o.down == 500));
     has(
-        &t.send("!change 1 in-notify checked=false"),
-        ".set set-notify value=false",
+        &t.send("!change 1 preference-in-notify checked=false"),
+        ".set preference-notify value=false",
     );
     // Transmission doesn't have to know that.
     assert_eq!(t.wishes(), []);
-    has(&t.send("!change 2 set-ratio value=1.5"), "1.5 times");
+    has(&t.send("!change 2 preference-ratio value=1.5"), "1.5=1.5");
+    assert!(matches!(&t.wishes()[..], [Wish::Set(o)] if o.ratio == 1.5));
 }

@@ -435,6 +435,7 @@ impl Mail {
             page.remove("app-window", &composer.name(""));
             page.remove("state", &format!("s{number}"));
         });
+        self.close_settings();
     }
 
     fn close_composer(&mut self, number: u64) {

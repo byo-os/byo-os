@@ -145,22 +145,23 @@ fn finding() {
 #[test]
 fn settings_and_questions() {
     let mut t = Test::filled();
-    t.send("!change 0 set-count value=300 type=number");
+    t.send("!change 0 preference-count value=300 type=number");
     let out = t.send("!action 0 main name=settings");
-    has(&out, "+app-window sheet");
+    has(&out, "title=\"Clipboard Settings\"");
     has(&out, "300=300");
-    has(&out, "+switch in-history events=change checked");
-    let out = t.send("!change 1 in-save checked=true");
-    has(&out, ".set set-save value=true");
+    let out = t.send("!change 1 preference-in-save checked=true");
+    has(&out, ".set preference-save value=true");
     assert!(t.0.settings.is_saved);
     has(
-        &t.send("!change 2 in-days value=0"),
-        ".set set-days value=0",
+        &t.send("!change 2 preference-in-days value=0"),
+        ".set preference-days value=0",
     );
     has(
-        &t.send("!keydown 0 sheet-body key=Escape"),
-        "-app-window sheet",
+        &t.send("!keydown 0 preferences-body key=Escape"),
+        "-app-window preferences",
     );
+    has(&t.send("!activate 0 menu-pause"), ".set paused value=true");
+    assert!(t.0.settings.is_paused);
     let out = t.send("!activate 0 menu-clear-all");
     has(&out, "can’t be undone");
     has(

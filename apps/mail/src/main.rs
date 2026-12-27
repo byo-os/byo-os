@@ -287,7 +287,7 @@ impl Mail {
             em.observe_many(&["mail", "mail-account", "mail-folder", "contacts", "opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Mail", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -375,13 +375,20 @@ impl Mail {
         }
     }
 
+    /// They aren't needed any more once the last window is closed.
+    fn close_settings(&mut self) {
+        if !self.is_open && self.composers.is_empty() {
+            self.settings.close(&self.out);
+        }
+    }
+
     fn close(&mut self) {
         if self.setup.is_some() {
             self.end_setup();
         }
         self.end_sheet();
-        self.settings.close(&self.out);
         self.is_open = false;
+        self.close_settings();
         self.drawn = draw::Drawn::default();
         self.page(|page| {
             page.remove("menu", "bar");
@@ -1433,10 +1440,7 @@ impl Mail {
                 self.show();
                 self.set_up(None);
             }
-            "settings" => {
-                let parent = if self.is_open { "w" } else { "" };
-                self.settings.show(parent, seat, &self.out);
-            }
+            "settings" => self.settings.show(seat, &self.out),
             "places" => self.step = Step::Places,
             "find" => {
                 let field = format!("find-{}", self.finder);
@@ -1502,7 +1506,7 @@ impl Mail {
         }
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, .. } => {
                 self.changed_setting(key);
                 return true;

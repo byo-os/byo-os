@@ -117,8 +117,6 @@ struct Entry {
 pub struct Browser {
     pub out: SharedOut,
     settings: Settings,
-    /// The window that has their sheet
-    settings_in: Option<u64>,
     /// What we are called, for IDs in props
     client: String,
     start: Start,
@@ -194,12 +192,11 @@ impl Browser {
             em.observe_many(&["appearance", "key-bindings", "clipboard", "opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Browser", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
             settings,
-            settings_in: None,
             client,
             start,
             engine: None,
@@ -825,11 +822,11 @@ impl Browser {
     }
 
     fn drop_window(&mut self, n: u64) {
-        if self.settings_in == Some(n) {
-            self.settings.close(&self.out);
-        }
         let is_private = self.at(n).is_some_and(|w| w.is_private);
         self.windows.retain(|(id, _)| *id != n);
+        if self.windows.is_empty() {
+            self.settings.close(&self.out);
+        }
         self.page(|page| {
             page.remove("menu", &format!("bar-{n}"));
             page.remove("app-window", &format!("w-{n}"));
@@ -1272,16 +1269,10 @@ impl Browser {
                 self.page(|page| page.message("customize", &format!("bar-top-{n}"), &seat));
             }
             "downloads" => self.open_path(&self.downloads_folder()),
-            "settings" => self.show_settings(Some(n), seat),
-            "suggest" | "popups" | "scripts" | "sidebar" => {
-                let key = match name {
-                    "sidebar" => "tabs-at-the-side",
-                    "suggest" => "suggestions",
-                    "popups" => "block-pop-ups",
-                    _ => "scripts",
-                };
-                let value = (!self.settings.is(key)).to_string();
-                self.settings.set(key, &value, &self.out);
+            "settings" => self.show_settings(seat),
+            "sidebar" => {
+                let value = (!self.settings.is("tabs-at-the-side")).to_string();
+                self.settings.set("tabs-at-the-side", &value, &self.out);
                 self.follow_settings();
             }
             "install" if !is_private => {
@@ -1319,14 +1310,6 @@ impl Browser {
 
     /// Something for the page itself
     fn act_on(&mut self, t: u64, name: &str, seat: &str) -> bool {
-        if let Some(engine) = name
-            .strip_prefix("with-")
-            .and_then(|i| address::ENGINES.get(i.parse::<usize>().ok()?))
-        {
-            self.settings.set("search", engine.0, &self.out);
-            self.follow_settings();
-            return true;
-        }
         let place =
             |name: &str, list: &[Mark]| Some(list.get(name.parse::<usize>().ok()?)?.url.clone());
         let marked = name
@@ -1392,13 +1375,8 @@ impl Browser {
 
     // Settings
 
-    pub fn show_settings(&mut self, n: Option<u64>, seat: &str) {
-        if self.settings_in != n {
-            self.settings.close(&self.out);
-        }
-        self.settings_in = n;
-        let parent = n.map_or(String::new(), |n| format!("w-{n}"));
-        self.settings.show(&parent, seat, &self.out);
+    pub fn show_settings(&mut self, seat: &str) {
+        self.settings.show(seat, &self.out);
     }
 
     /// One of them has changed.
@@ -3003,7 +2981,7 @@ impl Browser {
         let value = get(props, "value").unwrap_or_default();
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return handled(true),
+            Heard::Window => return handled(true),
             Heard::Changed { .. } => {
                 self.follow_settings();
                 return handled(true);
@@ -3396,8 +3374,7 @@ impl Browser {
             "activate" if !self.windows.is_empty() => return false,
             "activate" => self.open_new(false, seat),
             "action" if get(props, "name") == Some("settings") => {
-                let n = self.windows.last().map(|(n, _)| *n);
-                self.show_settings(n, seat);
+                self.show_settings(seat);
             }
             "action" => self.open_new(get(props, "name") == Some("private"), seat),
             "open" => {
@@ -3413,7 +3390,7 @@ impl Browser {
                 self.keep_before_quitting();
                 match self.windows.last() {
                     Some((n, _)) => self.close_window(*n),
-                    None => return true,
+                    None => self.settings.close(&self.out),
                 }
             }
             _ => return false,

@@ -2,9 +2,7 @@
 
 use std::path::PathBuf;
 
-use byo::Prop;
 use byo_kit::folders;
-use byo_kit::out::val;
 use serde_json::{Value, json};
 
 pub const DOMAIN: &str = "torrents";
@@ -60,18 +58,6 @@ impl Default for Options {
         }
         options
     }
-}
-
-/// The `setting` objects that say what is set
-pub fn wishes() -> impl Iterator<Item = (String, [Prop; 3])> {
-    KEYS.into_iter().map(|(key, default)| {
-        let props = [
-            val("domain", DOMAIN),
-            val("key", key),
-            val("default", default),
-        ];
-        (format!("set-{key}"), props)
-    })
 }
 
 impl Options {
@@ -158,6 +144,14 @@ impl Options {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_window_has_all() {
+        let all = byo_kit::settings::Settings::new(DOMAIN, "", "", &crate::settings::CARDS);
+        assert!(KEYS.iter().all(|(key, value)| all.get(key) == *value));
+        let shown = crate::settings::CARDS.iter().map(|c| c.settings.len());
+        assert_eq!(shown.sum::<usize>(), KEYS.len());
+    }
 
     #[test]
     fn limits() {

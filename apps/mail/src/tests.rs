@@ -687,7 +687,7 @@ fn settings() {
     let mut t = Test::new();
     let out = t.send("!activate 0 menu-settings seat=c:s");
     assert!(out.contains("+app-window preferences"), "{out}");
-    assert!(out.contains("parent=w"), "{out}");
+    assert!(!out.contains("parent="), "{out}");
     let out = t.send("!change 0 preference-in-pictures value=always");
     assert!(
         out.contains(".set preference-pictures value=always"),
@@ -730,6 +730,6 @@ fn settings_without_a_window() {
     t.0.act("settings", "");
     assert!((t.1)().contains("+app-window preferences"));
     assert!(!t.0.is_over());
-    t.0.commands(parse("!press 0 preferences-done").unwrap());
+    t.0.commands(parse("!close 0 preferences").unwrap());
     assert!(t.0.is_over());
 }

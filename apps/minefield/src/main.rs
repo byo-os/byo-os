@@ -9,6 +9,7 @@ mod layout;
 // It is shared with Solitaire, which needs more of it.
 #[allow(dead_code)]
 mod saved;
+mod settings;
 
 use std::io;
 use std::path::PathBuf;
@@ -22,11 +23,11 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::pieces::{Files, Look, Pieces};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use layout::Layout;
 use saved::{Best, Saved};
 
 const APP: &str = "org.byo.Minefield";
-const DOMAIN: &str = "minefield";
 
 const SECOND: Duration = Duration::from_secs(1);
 
@@ -77,6 +78,7 @@ struct Drawn {
 
 struct App {
     out: SharedOut,
+    settings: Settings,
     pieces: Pieces,
     /// How large the pictures of cells are, in pixels
     piece: u32,
@@ -132,16 +134,10 @@ impl App {
         let board = board.unwrap_or_else(|| Board::new(size, seed));
         out.batch(|em| {
             em.observe("appearance")?;
-            for key in ["marks", "color"] {
-                let props = [
-                    val("domain", DOMAIN),
-                    val("key", key),
-                    val("default", "true"),
-                ];
-                em.upsert("setting", &format!("opt-{key}"), &props)?;
-            }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, "Minefield", &settings::CARDS);
+        settings.start(&out);
         let mut pieces = Pieces::new(files, art::draw);
         pieces.set_look(Look {
             is_dark: true,
@@ -150,6 +146,7 @@ impl App {
         let (width, height) = draw::window_size(size, layout::CELL);
         let mut app = Self {
             out,
+            settings,
             pieces,
             piece: 0,
             board,
@@ -394,7 +391,8 @@ impl App {
         }
     }
 
-    fn learn(&mut self, key: &str, is_on: bool) {
+    fn learn(&mut self, key: &str) {
+        let is_on = self.settings.is(key);
         match key {
             "marks" => {
                 self.has_questions = is_on;
@@ -433,15 +431,12 @@ impl App {
             "best" => self.open(Sheet::Best),
             "help" => self.open(Sheet::Help),
             "marks" | "color" => {
-                let is_on = if name == "marks" {
-                    self.has_questions
-                } else {
-                    self.has_color
-                };
-                let value = [val("value", (!is_on).to_string())];
-                self.page(|page| page.message("set", &format!("opt-{name}"), &value));
-                self.learn(name, !is_on);
+                let key = if name == "marks" { "marks" } else { "color" };
+                let value = (!self.settings.is(key)).to_string();
+                self.settings.set(key, &value, &self.out);
+                self.learn(key);
             }
+            "settings" => self.settings.show(seat, &self.out),
             "toolbar" => {
                 let seat = [val("seat", seat)];
                 self.page(|page| page.message("customize", "bar", &seat));
@@ -710,19 +705,24 @@ impl App {
         let value = get(props, "value").unwrap_or_default();
         let at = |name| number(props, name).unwrap_or(0.0);
         let point = (at("x"), at("y"));
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Window => return (true, false),
+            Heard::Changed { key, .. } => {
+                self.learn(key);
+                return (true, false);
+            }
+        }
         let (part, rest) = id.split_once('-').unwrap_or((id, ""));
         let is_handled = match (part, kind) {
             ("main", "action") => {
                 let name = get(props, "name").unwrap_or_default();
-                Level::by_name(name).is_some() && self.act(name, seat)
+                let is_there = name == "settings" || Level::by_name(name).is_some();
+                is_there && self.act(name, seat)
             }
             ("main", "quit") | ("w", "close") => true,
             // Its window comes to the front by itself.
             ("main", _) => false,
-            ("opt", "change") => {
-                self.learn(rest, value != "false");
-                true
-            }
             ("field", "pointerdown") => return (true, self.down(props, point)),
             ("field", "pointermove") => {
                 self.pull(point);
@@ -873,6 +873,9 @@ fn main() {
     let out = SharedOut::new(io::stdout());
     let files = Files::find("mines");
     let mut app = App::new(out, files, Some(saved::path()), board::new_seed());
+    if std::env::args().any(|a| a == "--settings") {
+        app.act("settings", "");
+    }
     let (sender, inputs) = mpsc::channel();
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));

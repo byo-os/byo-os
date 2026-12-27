@@ -51,7 +51,7 @@ is in memory.
 
 ## Settings
 
-In the domain `clipboard`. The window has a sheet for them.
+In the domain `clipboard`. Ctrl+, shows them.
 
 | Key | Default | Meaning |
 |---|---|---|

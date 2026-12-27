@@ -268,7 +268,7 @@ impl Explorer {
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Files", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -353,8 +353,10 @@ impl Explorer {
         let Some(at) = self.windows.iter().position(|w| w.number == n) else {
             return;
         };
-        self.settings.close(&self.out);
         let window = self.windows.remove(at);
+        if self.windows.is_empty() {
+            self.settings.close(&self.out);
+        }
         // The first one is the first to come back.
         for (index, tab) in window.tabs.into_iter().enumerate().rev() {
             self.remember(tab, n, index);
@@ -460,10 +462,7 @@ impl Explorer {
             "new-tab" => return self.add_tab(number, None),
             "close-tab" => return self.close_active(number),
             "reopen" => return self.reopen(),
-            "settings" => {
-                let window = format!("w{number}");
-                return self.settings.show(&window, seat, &self.out);
-            }
+            "settings" => return self.settings.show(seat, &self.out),
             "close" => return self.close(number),
             "close-all" => return self.close_all(),
             "back" | "forward" | "up" => (name, None),
@@ -485,16 +484,6 @@ impl Explorer {
         self.open(folder.unwrap_or_else(home));
     }
 
-    /// They need a window that they are about.
-    fn show_settings(&mut self, seat: &str) {
-        if self.windows.is_empty() {
-            self.open_first();
-        }
-        if let Some(number) = self.windows.last().map(|w| w.number) {
-            self.do_item(number, "settings", seat);
-        }
-    }
-
     /// The first window was there before anyone could say where it should start.
     fn start_elsewhere(&mut self) {
         let window = self.windows.first().filter(|w| w.tab().path == home());
@@ -512,7 +501,10 @@ impl Explorer {
             "activate" => self.open_first(),
             "action" => match get(props, "name") {
                 Some("new") => self.open_first(),
-                Some("settings") => self.show_settings(get(props, "seat").unwrap_or_default()),
+                Some("settings") => {
+                    let seat = get(props, "seat").unwrap_or_default();
+                    self.settings.show(seat, &self.out);
+                }
                 _ => return false,
             },
             "open" => {
@@ -532,7 +524,7 @@ impl Explorer {
         }
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, .. } => {
                 if key == "start-folder" && std::mem::take(&mut self.is_waiting) {
                     self.start_elsewhere();
@@ -684,7 +676,7 @@ fn main() {
     let mut paths: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
     let wants_settings = paths.iter().any(|p| p.as_os_str() == "--settings");
     paths.retain(|p| p.as_os_str() != "--settings");
-    if paths.is_empty() {
+    if paths.is_empty() && !wants_settings {
         explorer.is_waiting = true;
         explorer.open_first();
     }
@@ -696,7 +688,7 @@ fn main() {
         explorer.open(path);
     }
     if wants_settings {
-        explorer.show_settings("");
+        explorer.settings.show("", &explorer.out);
     }
     byo_kit::input::read(|commands| {
         for command in commands {

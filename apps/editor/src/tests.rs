@@ -602,14 +602,14 @@ fn settings() {
 }
 
 #[test]
-fn settings_in_a_sheet() {
-    let mut t = Test::new("sheet");
+fn a_window_for_settings() {
+    let mut t = Test::new("preferences");
     let n = t.editor.create(false);
     let w = t.window(n);
     t.wait();
     let out = t.send(&format!("!keydown 0 body{n} key=\",\" mod-ctrl seat=c:s"));
     has(&out, "+app-window preferences");
-    has(&out, &format!("parent=w{w}"));
+    has(&out, "title=\"Text Editor Settings\"");
     let out = t.send("!change 0 preference-in-font-size value=20");
     has(&out, ".set preference-font-size value=20");
     has(&out, "text-[20px]");
@@ -617,21 +617,25 @@ fn settings_in_a_sheet() {
     let out = t.send(&format!("!activate 0 do{n}-wrap-m"));
     has(&out, ".set preference-wrap value=false");
     has(&out, "wrap=off");
-    let out = t.send("!press 0 preferences-done");
+    let out = t.send("!close 0 preferences");
     has(&out, "-app-window preferences");
-    has(&out, &format!(".focus text{n}-"));
 
-    // It goes with its window.
-    t.send("!action 0 main name=settings");
+    // It goes with the last window.
+    t.send("!action 0 main name=settings !action 1 main name=new");
+    let other = *t.editor.windows.keys().next_back().unwrap();
+    has_not(
+        &t.send(&format!("!close 0 w{other}")),
+        "-app-window preferences",
+    );
     let out = t.send(&format!("!close 0 w{w}"));
     has(&out, "-app-window preferences");
     assert!(!t.goes_on);
 
     // Without a window, it is there for as long as it is open.
-    let mut t = Test::new("only-sheet");
+    let mut t = Test::new("only-preferences");
     has_not(&t.send("!action 0 main name=settings"), "parent=");
     assert!(t.goes_on);
-    t.send("!press 0 preferences-done");
+    t.send("!close 0 preferences");
     assert!(!t.goes_on);
 }
 

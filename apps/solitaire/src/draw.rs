@@ -27,7 +27,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("same", "Deal the same cards again", "Ctrl+Shift+N"),
             LINE,
             ("backs", "Card backs…", "Ctrl+Shift+B"),
-            ("options", "Options…", "Ctrl+,"),
+            ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -335,9 +335,9 @@ fn bar(app: &App) -> Vec<Part> {
             &[],
         ),
         button(
-            "options",
+            "settings",
             "sf:gearshape fd:preferences-system",
-            "Options",
+            "Settings",
             &[],
         ),
     ]
@@ -453,75 +453,35 @@ fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
     });
 }
 
-const CHOICE: [(&str, &str, &str); 2] = [("no", "Cancel", "default"), ("yes", "OK", "primary")];
-
 pub fn open(app: &App, sheet: Sheet, page: &mut Page) {
     match sheet {
-        Sheet::Options => options(app, page),
-        Sheet::Backs => choose_back(app, page),
         Sheet::Again => again(app, page),
         Sheet::Help => help(page),
     }
 }
 
-fn options(app: &App, page: &mut Page) {
-    let get = |key: &str| app.draft.get(key);
-    let group = |id: &str, label: &str, key: &str, options: &str, page: &mut Page| {
-        page.view(id, "flex-1 min-w-0 flex-col gap-2", |page| {
-            let look = "text-xs font-semibold text-fg-muted";
-            page.text(&format!("{id}-label"), label, look);
-            let props = [val("options", options), val("default-value", get(key))];
-            page.put("radio-group", &format!("set-{key}"), &props);
-        });
-    };
-    sheet("Options", (400, 384), page, |page| {
-        page.view("groups", "w-full shrink-0 flex-row gap-4", |page| {
-            let options = "1=Draw one\n3=Draw three";
-            group("draws", "From the stock", "draw", options, page);
-            let options = "standard=Standard\nvegas=Vegas\nnone=None";
-            group("scores", "Scoring", "scoring", options, page);
-        });
-        page.view("checks", "w-full flex-1 min-h-0 flex-col gap-2 pt-1", |page| {
-            for (key, label) in [
-                ("timed", "Timed game"),
-                ("cumulative", "Keep the score of Vegas from game to game"),
-                ("turn", "Turn cards over by themselves"),
-                ("status-bar", "Status bar"),
-                ("outline", "Drag outlines only"),
-            ] {
-                let mut props = vec![val("label", label)];
-                flag_if(&mut props, "default-checked", get(key) == "true");
-                page.put("checkbox", &format!("set-{key}"), &props);
-            }
-            let look = "text-xs text-fg-muted w-full break-words pt-1";
-            let note = "Changing the cards from the stock, the scoring or the clock starts a new game.";
-            page.text("options-note", note, look);
-        });
-        buttons(&CHOICE, page);
-    });
-}
-
 /// How high a back is among those to choose from
 const SMALL: f64 = 104.0;
 
-fn choose_back(app: &App, page: &mut Page) {
-    sheet("Card backs", (480, 400), page, |page| {
-        let at = app.back_index().map_or(String::new(), |i| i.to_string());
-        let grid = [
-            val("count", app.backs.len().to_string()),
-            val("item-width", "100"),
-            val("item-height", "136"),
-            val("selected", at),
-            flag("autofocus"),
-            class("w-full flex-1 min-h-0"),
-        ];
-        page.put("grid-view", "backs", &grid);
-        page.view("tones", "w-full shrink-0 flex-row items-center", |_| ());
-        buttons(&CHOICE, page);
-    });
+/// How much space the backs have in the window with the settings
+pub const BACKS: u32 = 344;
+
+/// Where the backs are there
+pub fn places_of_backs(app: &App, page: &mut Page) {
+    page.text("backs-title", "Card backs", "text-sm font-semibold text-fg");
+    let at = app.back_index().map_or(String::new(), |i| i.to_string());
+    let grid = [
+        val("count", app.backs.len().to_string()),
+        val("item-width", "100"),
+        val("item-height", "136"),
+        val("selected", at),
+        class("w-full h-[272px] shrink-0"),
+    ];
+    page.put("grid-view", "backs", &grid);
+    page.view("tones", "w-full shrink-0 flex-row items-center", |_| ());
 }
 
-/// What is in the sheet with the backs, which depends on what is chosen
+/// The backs, and what depends on which one is chosen
 pub fn backs(app: &mut App, page: &mut Page) {
     let height = (SMALL * app.scale).round() as u32;
     let width = (SMALL * SHAPE.0 / SHAPE.1).round();
@@ -549,7 +509,8 @@ pub fn backs(app: &mut App, page: &mut Page) {
             "" => format!("yellow={label}"),
             tone => format!("{tone}={label}"),
         });
-        let (_, tone) = app.split_back(&app.draft.back);
+        let back = app.back();
+        let (_, tone) = app.split_back(&back);
         let tone = if tone.is_empty() { "yellow" } else { tone };
         let props = [
             val("options", options.join("\n")),

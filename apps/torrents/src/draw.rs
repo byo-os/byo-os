@@ -720,7 +720,6 @@ pub fn sheet(sheet: &Sheet, page: &mut Page) {
         Sheet::Ask => ("Download this?", 540, 520),
         Sheet::Link { .. } => ("Add a link", 480, 220),
         Sheet::Remove { .. } => ("Remove this torrent?", 420, 220),
-        Sheet::Settings => ("Settings of Torrents", 520, 560),
     };
     let window = [
         val("title", title),
@@ -769,7 +768,6 @@ fn sheet_parts(app: &App) -> Vec<Part> {
         Some(Sheet::Ask) => ask(app),
         Some(Sheet::Link { text, is_wrong }) => link(text, *is_wrong),
         Some(Sheet::Remove { hash, with_files }) => remove(app, hash, *with_files),
-        Some(Sheet::Settings) => settings(app),
     }
 }
 
@@ -944,119 +942,6 @@ fn remove(app: &App, hash: &str, with_files: bool) -> Vec<Part> {
         text("sheet-note", &note, "text-sm text-fg-muted w-full flex-1"),
         trash,
         buttons(&[("cancel", "Cancel", "default"), ("yes", "Remove", "danger")]),
-    ]
-}
-
-/// What it is about, and what changes it
-fn row(id: &str, label: &str, note: &str, page: &mut Page, control: impl FnOnce(&mut Page)) {
-    let class = "w-full flex-row items-center gap-4 py-2 min-h-[44px] shrink-0";
-    page.view(&format!("{id}-row"), class, |page| {
-        page.view(&format!("{id}-what"), "flex-1 min-w-0 flex-col", |page| {
-            page.text(&format!("{id}-label"), label, "text-sm text-fg");
-            if !note.is_empty() {
-                page.text(&format!("{id}-note"), note, "text-xs text-fg-muted");
-            }
-        });
-        control(page);
-    });
-}
-
-fn card(id: &str, page: &mut Page, rows: impl FnOnce(&mut Page)) {
-    let class =
-        "w-full shrink-0 flex-col rounded-card bg-raised border border-line-faint px-4 py-1";
-    page.view(id, class, rows);
-}
-
-fn switch(key: &str, label: &str, note: &str, is_on: bool, page: &mut Page) {
-    row(key, label, note, page, |page| {
-        let props = [val("checked", is_on.to_string()), val("events", "change")];
-        page.put("switch", &format!("in-{key}"), &props);
-    });
-}
-
-/// The options with what is set, which can also be something else, as it can be changed elsewhere
-fn select(key: &str, options: &[(&str, &str)], value: &str, unit: &str, page: &mut Page) {
-    let mut lines: Vec<_> = options.iter().map(|(v, l)| format!("{v}={l}")).collect();
-    if !options.iter().any(|(v, _)| *v == value) {
-        lines.push(format!("{value}={value}{unit}"));
-    }
-    let props: [Prop; 3] = [
-        val("options", lines.join("\n")),
-        val("value", value),
-        val("class", "w-36 shrink-0"),
-    ];
-    page.put("select", &format!("in-{key}"), &props);
-}
-
-fn settings(app: &App) -> Vec<Part> {
-    const SPEEDS: [(&str, &str); 7] = [
-        ("0", "No limit"),
-        ("100", "100 kB/s"),
-        ("500", "500 kB/s"),
-        ("1000", "1 MB/s"),
-        ("2000", "2 MB/s"),
-        ("5000", "5 MB/s"),
-        ("10000", "10 MB/s"),
-    ];
-    const RATIOS: [(&str, &str); 5] = [
-        ("0", "No limit"),
-        ("0.5", "Half as much"),
-        ("1", "As much"),
-        ("2", "Twice as much"),
-        ("5", "5 times as much"),
-    ];
-    const COUNTS: [(&str, &str); 6] = [
-        ("0", "No limit"),
-        ("1", "1"),
-        ("3", "3"),
-        ("5", "5"),
-        ("10", "10"),
-        ("20", "20"),
-    ];
-    let o = &app.options;
-    let rows = Part::new("view", "sheet-rows", |id, page| {
-        let class = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
-        page.view(id, class, |page| {
-            card("sheet-place-card", page, |page| {
-                let folder = o.folder();
-                let folder = byo_kit::page::shorten(&shown(&folder.to_string_lossy()), 60);
-                row("folder", "Save in", &folder, page, |page| {
-                    page.put("button", "sheet-folder", &[val("label", "Change…")]);
-                });
-                switch("notify", "Say when something is downloaded", "", o.notifies, page);
-            });
-            card("sheet-limits", page, |page| {
-                row("down", "Download with at most", "", page, |page| {
-                    select("down", &SPEEDS, &o.down.to_string(), " kB/s", page);
-                });
-                row("up", "Share with at most", "", page, |page| {
-                    select("up", &SPEEDS, &o.up.to_string(), " kB/s", page);
-                });
-                let note = "Compared to what was downloaded. It is paused then";
-                row("ratio", "Share until others got", note, page, |page| {
-                    select("ratio", &RATIOS, &o.ratio.to_string(), " times", page);
-                });
-                row("downloads", "Downloads at once", "", page, |page| {
-                    select("downloads", &COUNTS, &o.downloads.to_string(), "", page);
-                });
-                row("seeds", "Shared at once", "", page, |page| {
-                    select("seeds", &COUNTS, &o.seeds.to_string(), "", page);
-                });
-            });
-            card("sheet-network", page, |page| {
-                let note = "Asks the router to let others connect, which makes it faster";
-                switch("open-port", "Open a port", note, o.opens_port, page);
-                let note = "With DHT and the like, besides trackers. Most links need it";
-                switch("find-others", "Find people through others", note, o.finds_others, page);
-                let note = "Against providers that slow it down. It hides nothing from others who share it";
-                switch("only-encrypted", "Only encrypted connections", note, o.is_encrypted, page);
-            });
-        });
-    });
-    vec![
-        text("sheet-title", "Torrents", TITLE),
-        rows,
-        buttons(&[("done", "Done", "primary")]),
     ]
 }
 

@@ -2,6 +2,7 @@
 //! `services/clipboard/CLIPBOARD_HISTORY.md`.
 
 mod draw;
+mod preferences;
 
 use std::collections::HashMap;
 use std::io;
@@ -19,6 +20,7 @@ use byo_kit::keys::KeyStyle;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings as Preferences};
 
 const APP: &str = "org.byo.Clipboard";
 
@@ -45,6 +47,8 @@ struct App {
     is_open: bool,
     width: f64,
     service: Option<Service>,
+    preferences: Preferences,
+    /// What they mean, and whether it is paused
     settings: Settings,
     style: KeyStyle,
     text: String,
@@ -57,8 +61,8 @@ struct App {
     content: Option<(u64, Content)>,
     picture: Option<(u64, Image)>,
     range: (usize, usize),
+    /// It asks whether to forget everything.
     has_sheet: bool,
-    asks_to_clear: bool,
     asked: HashMap<u64, Asked>,
     next: u64,
     /// In seconds since 1970
@@ -87,13 +91,22 @@ impl App {
         out.batch(|em| {
             em.observe_many(&["clipboard-history", "key-bindings"])?;
             em.upsert("app", "main", &[val("app-id", APP)])?;
-            settings::wishes().try_for_each(|(id, props)| em.upsert("setting", &id, &props))
+            // Someone presses a button for this one, it isn't in the window with the others.
+            let paused = [
+                val("domain", settings::DOMAIN),
+                val("key", "paused"),
+                val("default", "false"),
+            ];
+            em.upsert("setting", "paused", &paused)
         });
+        let preferences = Preferences::new(settings::DOMAIN, APP, "Clipboard", &preferences::CARDS);
+        preferences.start(&out);
         Self {
             out,
             is_open: false,
             width: 0.0,
             service: None,
+            preferences,
             settings: Settings::default(),
             style: KeyStyle::default(),
             text: String::new(),
@@ -105,7 +118,6 @@ impl App {
             picture: None,
             range: (0, 0),
             has_sheet: false,
-            asks_to_clear: false,
             asked: HashMap::new(),
             next: 0,
             clock: clock(),
@@ -130,6 +142,7 @@ impl App {
 
     fn close(&mut self) {
         self.is_open = false;
+        self.preferences.close(&self.out);
         self.show_picture(None);
         self.page(|page| {
             page.remove("menu", "bar");
@@ -254,12 +267,6 @@ impl App {
 
     // -- What people do -------------------------------------------------------
 
-    fn set(&mut self, key: &str, value: &str) {
-        self.page(|page| page.message("set", &format!("set-{key}"), &[val("value", value)]));
-        self.settings.set(key, value);
-        self.draw();
-    }
-
     /// Something from the menu or the toolbar. Returns whether there was something to do.
     fn act(&mut self, name: &str, seat: &str) -> bool {
         let row = self.row().cloned();
@@ -278,22 +285,18 @@ impl App {
             }
             ("remove", Some(row)) => self.tell("remove", &about(&row)),
             ("clear", _) => self.tell("clear", &[]),
-            ("clear-all", _) => {
-                self.asks_to_clear = true;
-                self.show_sheet();
-            }
+            ("clear-all", _) => self.ask_to_clear(),
             ("pause", _) => {
                 let value = if self.settings.is_paused {
                     "false"
                 } else {
                     "true"
                 };
-                self.set("paused", value);
+                self.page(|page| page.message("set", "paused", &[val("value", value)]));
+                self.settings.set("paused", value);
+                self.draw();
             }
-            ("settings", _) => {
-                self.asks_to_clear = false;
-                self.show_sheet();
-            }
+            ("settings", _) => self.preferences.show(seat, &self.out),
             ("find", _) => self.page(|page| page.focus("find", seat)),
             ("toolbar", _) => {
                 let props = (!seat.is_empty()).then(|| val("seat", seat));
@@ -306,15 +309,10 @@ impl App {
         true
     }
 
-    /// Settings, or a question
-    fn show_sheet(&mut self) {
+    fn ask_to_clear(&mut self) {
         self.close_sheet();
         self.has_sheet = true;
-        let size = match self.asks_to_clear {
-            true => (380, 170),
-            false => (480, 560),
-        };
-        self.page(|page| draw::sheet(size, page));
+        self.page(draw::sheet);
         self.draw();
         self.page(|page| page.focus("sheet-body", ""));
     }
@@ -350,8 +348,21 @@ impl App {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
         let at = |name| number(props, name).unwrap_or(0.0) as usize;
+        match self.preferences.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Window => return true,
+            Heard::Changed { key, .. } => {
+                self.settings.set(key, self.preferences.get(key));
+                self.draw();
+                return true;
+            }
+        }
         match (id, kind) {
             (_, "ping") => {}
+            ("paused", "change") => {
+                self.settings.set("paused", value);
+                self.draw();
+            }
             ("main", "activate" | "open") => self.open(),
             ("main", "action") => {
                 self.open();
@@ -399,19 +410,6 @@ impl App {
             _ => match (id.split_once('-'), kind) {
                 (Some(("do" | "menu", name)), "press" | "activate") => {
                     return self.act(name, seat);
-                }
-                // What the settings are, and what someone makes of them
-                (Some(("set", key)), "change") => {
-                    self.settings.set(key, value);
-                    self.draw();
-                }
-                (Some(("in", key)), "change") => {
-                    let checked = get(props, "checked");
-                    let value = checked.unwrap_or(match has(props, "checked") {
-                        true => "true",
-                        false => value,
-                    });
-                    self.set(key, value);
                 }
                 _ => return false,
             },

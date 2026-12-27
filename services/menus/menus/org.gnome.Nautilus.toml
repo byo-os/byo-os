@@ -1,7 +1,7 @@
 # GNOME apps have no menu bar, but keys for most of what they do.
 app-id = ["org.gnome.Nautilus"]
 app = [
-  { label = "Preferences", shortcut = "Ctrl+,", action = "app.preferences" },
+  { label = "Settings…", shortcut = "Ctrl+,", action = "app.preferences" },
   { label = "Keyboard shortcuts", shortcut = "Ctrl+?" },
 ]
 

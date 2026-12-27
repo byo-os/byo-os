@@ -618,8 +618,7 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
 fn menus(app: &App) -> Vec<Part> {
     let has_one = app.current().is_some() && app.live.is_none();
     let is_possible = |name: &str| match name {
-        "settings" => app.live.is_none(),
-        "record" | "close" | "toolbar" => true,
+        "settings" | "record" | "close" | "toolbar" => true,
         "play" => has_one || app.live.is_some(),
         _ => has_one,
     };

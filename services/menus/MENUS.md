@@ -22,7 +22,7 @@ Put a file into `~/.config/byo-os/menus`, with the name of the app, such as
 app-id = ["org.gnome.TextEditor"]
 
 # In the menu with the name of the app
-app = [{ label = "Settings", shortcut = "Ctrl+,", action = "app.preferences" }]
+app = [{ label = "Settings…", shortcut = "Ctrl+,", action = "app.preferences" }]
 
 [[menu]]
 label = "File"

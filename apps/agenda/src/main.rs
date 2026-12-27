@@ -145,7 +145,7 @@ impl Agenda {
             let last = [val("domain", "calendar"), val("key", "last-used")];
             em.upsert("setting", "last", &last)
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Calendar", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -472,7 +472,7 @@ impl Agenda {
                 ];
                 self.page(|page| page.put("file-dialog", "ask", &props));
             }
-            "settings" => self.settings.show("w", seat, &self.out),
+            "settings" => self.settings.show(seat, &self.out),
             "close" => self.close(),
             "undo" | "redo" => self.ask(name, &[], Asked::Other),
             "delete" => self.remove(),
@@ -679,7 +679,7 @@ impl Agenda {
         let value = get(props, "value").unwrap_or_default();
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, is_first } => {
                 self.set(key, is_first);
                 return true;

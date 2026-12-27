@@ -8,6 +8,7 @@ mod model;
 mod names;
 mod options;
 mod rpc;
+mod settings;
 mod source;
 #[path = "../../../services/capture/src/trash.rs"]
 mod trash;
@@ -24,6 +25,7 @@ use byo_kit::find::simplify;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use byo_kit::{folders, uri};
 
 use crate::engine::{Place, Said, Wish};
@@ -91,7 +93,6 @@ enum Sheet {
         hash: String,
         with_files: bool,
     },
-    Settings,
 }
 
 type StartEngine = Box<dyn FnOnce(Options)>;
@@ -104,6 +105,8 @@ struct App {
     began: Instant,
     told: HashSet<String>,
     engine: Engine,
+    settings: Settings,
+    /// What they mean
     options: Options,
     is_open: bool,
     is_ending: bool,
@@ -166,9 +169,10 @@ impl App {
     fn new(out: SharedOut, wishes: Sender<Wish>, start: StartEngine) -> Self {
         out.batch(|em| {
             em.observe_many(&["opener"])?;
-            em.upsert("app", "main", &[val("app-id", APP)])?;
-            options::wishes().try_for_each(|(id, props)| em.upsert("setting", &id, &props))
+            em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(options::DOMAIN, APP, "Torrents", &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
             wishes,
@@ -176,6 +180,7 @@ impl App {
             began: Instant::now(),
             told: HashSet::new(),
             engine: Engine::Starting,
+            settings,
             options: Options::default(),
             is_open: false,
             is_ending: false,
@@ -264,6 +269,7 @@ impl App {
         }
         self.asks.clear();
         self.close_sheet();
+        self.settings.close(&self.out);
         self.is_open = false;
         self.page(|page| {
             page.remove("menu", "bar");
@@ -662,13 +668,8 @@ impl App {
         self.page(|page| page.put("file-dialog", id, &props));
     }
 
-    fn set(&mut self, key: &str, value: &str) {
-        self.page(|page| page.message("set", &format!("set-{key}"), &[val("value", value)]));
-        self.setting(key, value);
-    }
-
-    fn setting(&mut self, key: &str, value: &str) {
-        let is_new = self.options.set(key, value);
+    fn follow_setting(&mut self, key: &str) {
+        let is_new = self.options.set(key, self.settings.get(key));
         // Before that, it gets all of them when it starts.
         if is_new && self.start.is_none() {
             self.wish(Wish::Set(self.options.clone()));
@@ -693,7 +694,7 @@ impl App {
             }),
             ("pause-all", ..) => self.wish(Wish::Stop(all(Torrent::is_active))),
             ("resume-all", ..) => self.wish(Wish::Start(all(|t| !t.is_active()))),
-            ("settings", ..) => self.show_sheet(Sheet::Settings),
+            ("settings", ..) => self.settings.show(seat, &self.out),
             ("find", ..) => self.page(|page| page.focus("find", seat)),
             ("toolbar", ..) => {
                 let props = (!seat.is_empty()).then(|| val("seat", seat));
@@ -760,7 +761,7 @@ impl App {
     /// Buttons of sheets. Returns whether it was one.
     fn sheet_press(&mut self, name: &str) -> bool {
         match (name, self.sheet.clone()) {
-            ("cancel" | "done", _) => self.cancel_sheet(),
+            ("cancel", _) => self.cancel_sheet(),
             ("yes", Some(Sheet::Ask)) => self.answer(true),
             ("yes", Some(Sheet::Link { .. })) => self.add_link(),
             ("yes", Some(Sheet::Remove { hash, with_files })) => {
@@ -782,7 +783,6 @@ impl App {
                     self.ask_for_folder("place", &folder);
                 }
             }
-            ("folder", _) => self.ask_for_folder("folder", &self.options.folder()),
             _ => return false,
         }
         self.draw();
@@ -814,6 +814,17 @@ impl App {
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Window => return true,
+            Heard::Changed { key, is_first } => {
+                if is_first {
+                    self.told.insert(key.to_owned());
+                }
+                self.follow_setting(key);
+                return true;
+            }
+        }
         match (id, kind) {
             (_, "ping") => {}
             ("main", "activate") => self.open(),
@@ -882,7 +893,7 @@ impl App {
                 self.choose(hash);
             }
             ("list", "open") => return self.act("open", seat),
-            ("open-files" | "place" | "folder", "select" | "close") => {
+            ("open-files" | "place", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", id));
                 self.files_chosen(id, get(props, "paths").unwrap_or_default());
             }
@@ -911,7 +922,6 @@ impl App {
                 }
                 self.draw();
             }
-            ("folder", Some(path)) => self.set("folder", path),
             _ => {}
         }
     }
@@ -919,7 +929,6 @@ impl App {
     /// Events of what has a name in two parts
     fn part_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
-        let value = get(props, "value").unwrap_or_default();
         let is_on = match get(props, "checked") {
             Some(checked) => checked == "true",
             None => has(props, "checked"),
@@ -930,14 +939,6 @@ impl App {
         match (start, kind) {
             ("do" | "menu", "press" | "activate") => return self.act(name, seat),
             ("sheet", "press") => return self.sheet_press(name),
-            ("set", "change") => {
-                self.told.insert(name.to_owned());
-                self.setting(name, value);
-            }
-            ("in", "change") if has(props, "checked") => {
-                self.set(name, if is_on { "true" } else { "false" });
-            }
-            ("in", "change") => self.set(name, value),
             ("want", "change") => self.want(index(name), is_on),
             ("askwant", "change") => {
                 if let (Some(i), Some(ask)) = (index(name), self.asks.front_mut()) {

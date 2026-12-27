@@ -289,8 +289,6 @@ impl Session {
 struct Terminal {
     out: SharedOut,
     settings: Settings,
-    /// The window that has their sheet
-    settings_in: Option<u64>,
     sender: Sender<Input>,
     client: String,
     sessions: HashMap<u64, Session>,
@@ -347,12 +345,11 @@ impl Terminal {
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Terminal", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
             settings,
-            settings_in: None,
             sender,
             client,
             sessions: HashMap::new(),
@@ -432,13 +429,8 @@ impl Terminal {
         });
     }
 
-    fn show_settings(&mut self, n: Option<u64>, seat: &str) {
-        if self.settings_in != n {
-            self.settings.close(&self.out);
-        }
-        self.settings_in = n;
-        let parent = n.map_or(String::new(), |n| format!("w{n}"));
-        self.settings.show(&parent, seat, &self.out);
+    fn show_settings(&mut self, seat: &str) {
+        self.settings.show(seat, &self.out);
         let kind = [val("category", "monospace")];
         self.ask("fonts", FONTS, &kind, Asked::Fonts);
     }
@@ -823,9 +815,6 @@ impl Terminal {
         match what {
             Close::Everything => self.has_ended = true,
             Close::Window => {
-                if self.settings_in == Some(n) {
-                    self.settings.close(&self.out);
-                }
                 let gone = self.sessions.extract_if(|_, s| s.window == n);
                 let gone: Vec<_> = gone.collect();
                 for (id, session) in &gone {
@@ -836,8 +825,10 @@ impl Terminal {
                     page.remove("menu", &format!("bar{n}"));
                     page.remove("app-window", &format!("w{n}"));
                 });
-                let is_over = self.windows.is_empty() && !self.settings.is_open();
-                self.has_ended |= self.is_for_consoles && is_over;
+                if self.windows.is_empty() {
+                    self.settings.close(&self.out);
+                    self.has_ended |= self.is_for_consoles;
+                }
             }
             Close::Tab(id) => {
                 let Some(window) = self.window(n) else {
@@ -1270,7 +1261,7 @@ impl Terminal {
                 self.settings.set("font-size", &size.to_string(), &self.out);
                 self.show_look();
             }
-            "settings" => self.show_settings(Some(n), seat),
+            "settings" => self.show_settings(seat),
             "previous" | "next" => {
                 let Some(window) = self.window(n) else {
                     return;
@@ -1485,10 +1476,7 @@ impl Terminal {
             }
             "activate" => self.open_window(self.usual()),
             "action" if get(props, "name") == Some("new") => self.open_window(self.usual()),
-            "action" if get(props, "name") == Some("settings") => {
-                let own = self.windows.iter().rfind(|(_, w)| !w.is_for_consoles);
-                self.show_settings(own.map(|(n, _)| *n), seat);
-            }
+            "action" if get(props, "name") == Some("settings") => self.show_settings(seat),
             "open" => {
                 for path in get(props, "paths").unwrap_or_default().lines() {
                     self.open_window(at(path.into()));
@@ -1533,7 +1521,7 @@ impl Terminal {
         }
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => {
+            Heard::Window => {
                 let is_over = self.windows.is_empty() && !self.settings.is_open();
                 self.has_ended |= self.is_for_consoles && is_over;
                 return handled(true);
@@ -1948,7 +1936,7 @@ fn main() {
     };
     if words == ["--settings"] {
         terminal.is_for_consoles = true;
-        terminal.show_settings(None, "");
+        terminal.show_settings("");
     } else {
         let mut programs = programs(words);
         terminal.is_for_consoles = programs.iter().all(|p| p.console.is_some());

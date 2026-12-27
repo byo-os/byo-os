@@ -11,8 +11,12 @@ Categories=Game;CardGame;
 StartupWMClass=org.byo.Solitaire
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
-Actions=new;
+Actions=new;settings;
 
 [Desktop Action new]
 Name=Deal again
 Exec=byo-solitaire
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-solitaire --settings

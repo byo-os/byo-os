@@ -27,7 +27,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
-use byo_kit::settings::{Heard, Settings as Sheet};
+use byo_kit::settings::{Heard, Settings as Preferences};
 use byo_kit::uri;
 use doc::{Document, Kind, Problem, Stamp};
 use styles::{BLOCKS, Block, Content, STYLES};
@@ -355,9 +355,7 @@ struct Editor {
     count: u64,
     settings: Settings,
     /// Where they are from, and changed
-    sheet: Sheet,
-    /// The window that has the sheet
-    sheet_in: Option<u64>,
+    preferences: Preferences,
     recent: Vec<String>,
     works: BTreeMap<u64, Work>,
     /// The `drag` that each `?paste` is for
@@ -387,8 +385,8 @@ impl Editor {
             ];
             em.upsert("setting", "set-recent", &props)
         });
-        let sheet = Sheet::new(DOMAIN, APP, &settings::CARDS);
-        sheet.start(&out);
+        let preferences = Preferences::new(DOMAIN, APP, "Text Editor", &settings::CARDS);
+        preferences.start(&out);
         Self {
             out,
             sender,
@@ -399,8 +397,7 @@ impl Editor {
             front: 0,
             count: 0,
             settings,
-            sheet,
-            sheet_in: None,
+            preferences,
             recent: Vec::new(),
             works: BTreeMap::new(),
             pasting: HashMap::new(),
@@ -1130,7 +1127,7 @@ impl Editor {
                 let in_tabs = !self.settings.in_tabs;
                 self.set("open-in-tabs", &in_tabs.to_string());
             }
-            "settings" => self.show_settings(Some(tab.window), seat),
+            "settings" => self.preferences.show(seat, &self.out),
             "open" => {
                 let mut props = vec![
                     val("parent", format!("w{}", tab.window)),
@@ -1216,34 +1213,19 @@ impl Editor {
     }
 
     fn set(&mut self, key: &'static str, value: &str) {
-        self.sheet.set(key, value, &self.out);
+        self.preferences.set(key, value, &self.out);
         self.follow_settings();
     }
 
     fn follow_settings(&mut self) {
-        let size = self.sheet.number("font-size").round() as i64;
+        let size = self.preferences.number("font-size").round() as i64;
         self.settings = Settings {
-            wraps: self.sheet.is("wrap"),
-            is_mono: self.sheet.is("monospace"),
+            wraps: self.preferences.is("wrap"),
+            is_mono: self.preferences.is("monospace"),
             size: size.clamp(*SIZES.start(), *SIZES.end()),
-            in_tabs: self.sheet.is("open-in-tabs"),
+            in_tabs: self.preferences.is("open-in-tabs"),
         };
         self.draw_all();
-    }
-
-    /// Without a window, it is one itself.
-    fn show_settings(&mut self, w: Option<u64>, seat: &str) {
-        if self.sheet_in != w {
-            self.sheet.close(&self.out);
-        }
-        self.sheet_in = w;
-        let parent = w.map_or(String::new(), |w| format!("w{w}"));
-        self.sheet.show(&parent, seat, &self.out);
-    }
-
-    /// Whether the sheet covers this window
-    fn is_covered(&self, w: u64) -> bool {
-        self.sheet.is_open() && self.sheet_in == Some(w)
     }
 
     /// Returns whether to go on.
@@ -1272,7 +1254,7 @@ impl Editor {
                 }
             }
         }
-        !(self.tabs.is_empty() && self.works.is_empty() && !self.sheet.is_open())
+        !(self.tabs.is_empty() && self.works.is_empty() && !self.preferences.is_open())
     }
 
     fn command(&mut self, command: Command) {
@@ -1332,8 +1314,7 @@ impl Editor {
                     self.create(false);
                 }
                 "action" if get(props, "name") == Some("settings") => {
-                    let front = self.tabs.get(&self.front).map(|t| t.window);
-                    self.show_settings(front, seat);
+                    self.preferences.show(seat, &self.out);
                 }
                 "action" => {
                     self.create(get(props, "name") == Some("rich"));
@@ -1350,14 +1331,9 @@ impl Editor {
             self.draw_all();
             return true;
         }
-        match self.sheet.event(kind, id, props, &self.out) {
+        match self.preferences.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => {
-                if !self.sheet.is_open() {
-                    self.focus(self.front);
-                }
-                return true;
-            }
+            Heard::Window => return true,
             Heard::Changed { .. } => {
                 self.follow_settings();
                 return true;
@@ -1631,8 +1607,7 @@ fn main() {
         editor.create(!options.is_empty());
     }
     if !settings.is_empty() {
-        let front = editor.tabs.get(&editor.front).map(|t| t.window);
-        editor.show_settings(front, "");
+        editor.preferences.show("", &editor.out);
     }
     editor.open(paths);
     let mut last = Instant::now();

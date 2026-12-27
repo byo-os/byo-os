@@ -21,7 +21,7 @@ const ROW: usize = 48;
 /// A name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
-pub const MENUS: [(&str, &[Item]); 7] = [
+pub const MENUS: [(&str, &[Item]); 6] = [
     (
         "File",
         &[
@@ -95,15 +95,6 @@ pub const MENUS: [(&str, &[Item]); 7] = [
         ],
     ),
     ("Bookmarks", &[("mark", "Bookmark for this page", "Ctrl+D")]),
-    (
-        "Options",
-        &[
-            ("suggest", "Suggestions from there while typing", ""),
-            LINE,
-            ("popups", "Block pop-up windows", ""),
-            ("scripts", "Allow scripts", ""),
-        ],
-    ),
     (
         "Window",
         &[
@@ -1251,20 +1242,6 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
     let all = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}-{n}"), |id, page| {
             page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                if *title == "Options" {
-                    page.put_with(
-                        "menu-item",
-                        &format!("search-with-{n}"),
-                        &[val("label", "Search with")],
-                        |page| {
-                            for (i, (name, _)) in address::ENGINES.iter().enumerate() {
-                                let mut props = vec![val("label", *name), val("type", "radio")];
-                                flag_if(&mut props, "checked", *name == browser.search);
-                                page.put("menu-item", &format!("menu-with-{i}-{n}"), &props);
-                            }
-                        },
-                    );
-                }
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         page.put(
@@ -1275,9 +1252,6 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
                         continue;
                     }
                     let is_on = match *name {
-                        "suggest" => Some(browser.suggests),
-                        "popups" => Some(browser.blocks_popups),
-                        "scripts" => Some(browser.has_scripts),
                         "mute" => Some(!tab.is_muted),
                         "mark" => Some(browser.places.is_marked(&tab.url)),
                         "sidebar" => Some(browser.has_sidebar),

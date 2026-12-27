@@ -394,7 +394,7 @@ impl Viewer {
             em.observe("appearance")?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Viewer", &settings::CARDS);
         settings.start(&out);
         Self {
             out,
@@ -919,7 +919,7 @@ impl Viewer {
                 self.is_asking = true;
                 self.page(|page| page.put("file-dialog", &format!("ask{n}"), &props));
             }
-            "settings" => self.settings.show(&format!("w{n}"), seat, &self.out),
+            "settings" => self.settings.show(seat, &self.out),
             "close" => self.leave(n, After::Close),
             _ => return false,
         }
@@ -1545,9 +1545,11 @@ impl Viewer {
 
     fn close(&mut self, n: u64) {
         self.close_dialog(n);
-        self.settings.close(&self.out);
         self.drop_kept(n);
         self.windows.remove(&n);
+        if self.windows.is_empty() {
+            self.settings.close(&self.out);
+        }
         self.page(|page| {
             page.remove("menu", &format!("menu{n}"));
             page.remove("app-window", &format!("w{n}"));
@@ -1616,7 +1618,9 @@ impl Viewer {
             match kind {
                 "open" => self.open(paths.map(PathBuf::from).collect()),
                 "activate" if self.windows.is_empty() => self.ask(),
-                "action" if get(props, "name") == Some("settings") => self.show_settings(seat),
+                "action" if get(props, "name") == Some("settings") => {
+                    self.settings.show(seat, &self.out);
+                }
                 "quit" => self.quit(),
                 _ => return false,
             }
@@ -1624,7 +1628,7 @@ impl Viewer {
         }
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { key, is_first } => {
                 self.set(key, is_first);
                 return true;
@@ -1757,13 +1761,6 @@ impl Viewer {
             _ => return false,
         }
         true
-    }
-
-    /// In the last window, or without one
-    fn show_settings(&mut self, seat: &str) {
-        let parent = self.windows.keys().last().map(|n| format!("w{n}"));
-        let parent = parent.unwrap_or_default();
-        self.settings.show(&parent, seat, &self.out);
     }
 
     /// Without a file, ask for one.
@@ -2246,7 +2243,7 @@ fn main() {
     let paths = paths.map(|p| std::path::absolute(&p).unwrap_or(p));
     let paths: Vec<PathBuf> = paths.collect();
     match paths.is_empty() {
-        true if wants_settings => viewer.show_settings(""),
+        true if wants_settings => viewer.settings.show("", &viewer.out),
         true => viewer.ask(),
         false => viewer.open(paths),
     }

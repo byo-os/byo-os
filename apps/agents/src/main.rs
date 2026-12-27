@@ -320,7 +320,7 @@ impl App {
             em.observe_many(&["opener", "clipboard"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        let settings = Settings::new(settings::DOMAIN, APP, "Agents", &settings::CARDS);
         settings.start(&out);
         let mut store = Store::new(folder);
         let known = store.sessions();
@@ -1219,10 +1219,7 @@ impl App {
                 let is_on = !self.settings.is("thoughts");
                 self.settings.set("thoughts", &is_on.to_string(), &self.out);
             }
-            "settings" => {
-                self.close_sheet();
-                self.settings.show("w", seat, &self.out);
-            }
+            "settings" => self.settings.show(seat, &self.out),
             "toolbar" => {
                 let props = [val("seat", seat)];
                 self.page(|page| page.message("customize", "bar-top", &props));
@@ -1328,7 +1325,7 @@ impl App {
         self.is_dirty = true;
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
-            Heard::Sheet => return true,
+            Heard::Window => return true,
             Heard::Changed { is_first, .. } => {
                 if is_first {
                     self.set_first();

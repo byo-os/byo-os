@@ -11,7 +11,7 @@ Categories=Game;LogicGame;
 StartupWMClass=org.byo.Minefield
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
-Actions=beginner;intermediate;expert;
+Actions=beginner;intermediate;expert;settings;
 
 [Desktop Action beginner]
 Name=Beginner
@@ -24,3 +24,7 @@ Exec=byo-minefield
 [Desktop Action expert]
 Name=Expert
 Exec=byo-minefield
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-minefield --settings
