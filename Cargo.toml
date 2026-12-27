@@ -24,7 +24,7 @@ members = [
     "apps/torrents",
     "apps/maps",
     "apps/video-editor",
-    "apps/color-picker",
+    "apps/color-meter",
     "services/pickers",
     "services/share",
     "services/mail",

@@ -99,6 +99,12 @@ pub fn color(crayon: usize) -> Color {
     Color::from_bytes([r, g, b, 255])
 }
 
+/// The one with this color. Each has another one.
+pub fn of(color: Color) -> Option<usize> {
+    let hex = color.with_alpha(1.0).hex();
+    (0..ALL.len()).find(|c| self::color(*c).hex() == hex)
+}
+
 /// Which picture shows one that was used so often
 pub fn stage(uses: u32) -> usize {
     WEAR.iter().take_while(|w| uses >= **w).count()
@@ -322,6 +328,8 @@ mod tests {
         colors.dedup();
         assert_eq!(colors.len(), ALL.len());
         assert_eq!(color(5).hex(), "#ffd400");
+        assert_eq!(of(color(5).with_alpha(0.5)), Some(5));
+        assert_eq!(of(Color::new(0.1, 0.2, 0.3)), None);
     }
 
     #[test]

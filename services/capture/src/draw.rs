@@ -231,7 +231,7 @@ fn bar(tool: &Tool, settings: &Settings) -> Part {
                         }
                     });
                 }
-                page.put("button", "do-options", &[val("label", "Options")]);
+                page.put("button", "do-options", &[val("label", "Settings")]);
                 let mut props = vec![val("variant", "primary")];
                 let name = match (tool.mode.records(), settings.timer) {
                     (true, _) => "Record".to_owned(),

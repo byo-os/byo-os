@@ -16,7 +16,7 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files archives icons hardware search capture contacts permissions pickers share mail mailbox preview media characters input conversion-build wayland dbus calendar passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders address-book clipboard-history torrents maps color-picker video-editor agents screenshot audio-recorder browser webview web-app keyring calculator solitaire minefield editor notes font-book icon-browser character-map task-manager config-editor device-info licenses open; do
+for name in orchestrator attach compositor controls text clipboard windows files archives icons hardware search capture contacts permissions pickers share mail mailbox preview media characters input conversion-build wayland dbus calendar passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders address-book clipboard-history torrents maps color-meter video-editor agents screenshot audio-recorder browser webview web-app keyring calculator solitaire minefield editor notes font-book icon-browser character-map task-manager config-editor device-info licenses open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 # Who has made what is in it, for the app that shows that
@@ -36,7 +36,7 @@ install -Dm644 system/boot/byo-portals.conf \
   "$root/usr/share/xdg-desktop-portal/byo-portals.conf"
 install -Dm644 services/dbus/byo.portal \
   "$root/usr/share/xdg-desktop-portal/portals/byo.portal"
-for name in explorer preferences terminal viewer agenda agents screenshot audio-recorder browser keyring player calculator solitaire minefield editor notes reminders clipboard-history torrents maps color-picker video-editor mailbox font-book icon-browser character-map task-manager config-editor device-info licenses; do
+for name in explorer preferences terminal viewer agenda agents screenshot audio-recorder browser keyring player calculator solitaire minefield editor notes reminders clipboard-history torrents maps color-meter video-editor mailbox font-book icon-browser character-map task-manager config-editor device-info licenses; do
   install -Dm644 "apps/$name/byo-$name.desktop" "$root/usr/share/applications/byo-$name.desktop"
 done
 install -Dm644 apps/contacts/byo-address-book.desktop "$root/usr/share/applications/byo-address-book.desktop"

@@ -94,7 +94,7 @@ rules = ["allow make clipboard-history"]
 [[process]]
 name = "pickers"
 command = "cargo run -p byo-pickers"
-rules = ["allow claim color-well,color-picker,color-dialog,image-picker,annotation-view,print-dialog", "allow ask capture-tool?color"]
+rules = ["allow claim color-*,image-picker,annotation-view,print-dialog", "allow ask capture-tool?color"]
 
 # Gets, keeps and sends mail. The passwords for that are with the others.
 [[process]]

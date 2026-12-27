@@ -32,6 +32,8 @@ pub struct Saved {
     /// Which page was open, and which sliders
     pub page: String,
     pub sliders: String,
+    /// Where the panel was
+    pub place: Option<(f64, f64)>,
 }
 
 /// Where this program keeps its files
@@ -120,6 +122,9 @@ impl Saved {
         };
         line("page", &self.page);
         line("sliders", &self.sliders);
+        if let Some((x, y)) = self.place {
+            line("place", &format!("{x:.0} {y:.0}"));
+        }
         if let Some(picture) = self.picture.as_ref().and_then(|p| p.to_str()) {
             line("picture", picture);
         }
@@ -144,6 +149,12 @@ impl Saved {
             match (name, color) {
                 ("page", _) => value.clone_into(&mut saved.page),
                 ("sliders", _) => value.clone_into(&mut saved.sliders),
+                ("place", _) => {
+                    let place = value.split_once(' ');
+                    let place = place.and_then(|(x, y)| Some((x.parse().ok()?, y.parse().ok()?)));
+                    saved.place =
+                        place.filter(|(x, y): &(f64, f64)| x.is_finite() && y.is_finite());
+                }
                 ("picture", _) => saved.picture = Some(value.into()),
                 ("recent", Some(color)) if saved.recent.len() < RECENT => saved.recent.push(color),
                 ("saved", Some(color)) if saved.colors.len() < MOST => saved.colors.push(color),
@@ -213,6 +224,7 @@ mod tests {
         let mut saved = Saved {
             page: "crayons".into(),
             picture: Some("/home/ana/a b.png".into()),
+            place: Some((-12.0, 340.0)),
             colors: vec![color("#ff000080")],
             palettes: vec![
                 Palette {
@@ -231,7 +243,7 @@ mod tests {
         saved.wear(7);
         assert_eq!(Saved::read(&saved.write()), saved);
         let odd = Saved::read(
-            "recent x\ncolor #fff\ncrayon 9999999 1\ncrayon #123456 2\ncrayon a\nwhat\n",
+            "recent x\nplace 1\nplace NaN 2\ncolor #fff\ncrayon 9999999 1\ncrayon #123456 2\ncrayon a\nwhat\n",
         );
         assert_eq!(odd, Saved::default());
     }

@@ -11,16 +11,23 @@ mod images;
 mod impose;
 mod ink;
 mod letters;
+mod link;
 mod marks;
 mod paint;
+mod palettes;
+mod panel;
 mod paper;
 mod pdf;
+mod piece;
+mod pieces;
 mod pixels;
 mod print;
 mod printers;
 mod saved;
 mod sheets;
 mod stamps;
+mod tone;
+mod windows;
 
 use std::collections::HashMap;
 use std::io;
@@ -32,25 +39,36 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::{get, has, number};
 
 use crate::annotate::Annotate;
-use crate::colors::{Dialog, Picker, Well};
+use crate::colors::{Dialog, Modal, Picker, Well};
 use crate::cx::{Answer, Cx, Input, Item};
 use crate::images::ImagePicker;
+use crate::piece::Piece;
 use crate::print::Print;
 use crate::saved::Saved;
 
-const TYPES: [&str; 6] = [
+const TYPES: [&str; 11] = [
     "color-well",
     "color-picker",
     "color-dialog",
+    "color-slider",
+    "color-wheel",
+    "color-spectrum",
+    "color-crayons",
+    "color-swatches",
     "image-picker",
     "annotation-view",
     "print-dialog",
 ];
 
 /// Messages and requests that these take, besides what everyone gets
-const HANDLED: [&str; 5] = [
+const HANDLED: [&str; 10] = [
     "color-well?focus",
     "color-well?open",
+    "color-slider?focus",
+    "color-wheel?focus",
+    "color-spectrum?focus",
+    "color-crayons?focus",
+    "color-swatches?focus",
     "annotation-view?focus",
     "annotation-view?do",
     "annotation-view?save",
@@ -98,7 +116,7 @@ impl Pickers {
         self.cx.out.batch(|em| {
             em.claim_many(&TYPES)?;
             em.handle_many(&HANDLED)?;
-            em.observe_many(&["capture-tool"])
+            em.observe_many(&["capture-tool", "window-info"])
         });
         // Only there to know how large the screen is
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
@@ -110,11 +128,14 @@ impl Pickers {
         self.cx.page(|page| page.put("view", "screen", &screen));
     }
 
-    fn make(&self, kind: &str, number: u64, object: &str) -> Option<Box<dyn Item>> {
+    fn make(&self, props: &[Prop], number: u64, object: &str) -> Option<Box<dyn Item>> {
+        let kind = get(props, "kind").unwrap_or_default();
         Some(match kind {
             "color-well" => Box::new(Well::new(number, object)),
             "color-picker" => Box::new(Picker::new(number, object, &self.cx)),
-            "color-dialog" => Box::new(Dialog::new(number, object, &self.cx)),
+            "color-dialog" if has(props, "modal") => Box::new(Modal::new(number, object, &self.cx)),
+            "color-dialog" => Box::new(Dialog::new(number, object)),
+            _ if piece::TYPES.contains(&kind) => Box::new(Piece::new(number, object)),
             "image-picker" => Box::new(ImagePicker::new(number, object)),
             "annotation-view" => Box::new(Annotate::new(number, object)),
             "print-dialog" => Box::new(Print::new(number, object)),
@@ -126,8 +147,7 @@ impl Pickers {
         let mut number = self.numbers.get(object).copied();
         if number.is_none() {
             self.next += 1;
-            let kind = get(props, "kind").unwrap_or_default();
-            if let Some(item) = self.make(kind, self.next, object) {
+            if let Some(item) = self.make(props, self.next, object) {
                 self.items.insert(self.next, item);
                 self.numbers.insert(object.to_owned(), self.next);
                 number = Some(self.next);
@@ -155,6 +175,10 @@ impl Pickers {
         let number = self.numbers.remove(object);
         if let Some(mut item) = number.and_then(|n| self.items.remove(&n)) {
             item.end(&mut self.cx);
+            let group = item.group().unwrap_or_default();
+            if !self.items.values().any(|i| i.group() == Some(group)) {
+                self.cx.groups.remove(group);
+            }
         }
     }
 
@@ -252,6 +276,16 @@ impl Pickers {
                     self.eyedropper();
                 }
             }
+            Command::Upsert { kind, id, props } | Command::Patch { kind, id, props }
+                if kind == "window-info" =>
+            {
+                self.cx.windows.heard(&id, &props);
+            }
+            Command::Destroy { kind, id } if kind == "window-info" => {
+                if let Some(window) = self.cx.windows.removed(&id) {
+                    self.cx.window_closed(&window);
+                }
+            }
             Command::Destroy { kind, id } if TYPES.iter().any(|t| kind == **t) => {
                 self.remove(&id);
             }
@@ -274,6 +308,16 @@ impl Pickers {
             let mut item = begin(self.next);
             item.sent(&mut self.cx);
             self.items.insert(self.next, item);
+        }
+        if std::mem::take(&mut self.cx.have_new_owners) {
+            for item in self.items.values_mut() {
+                item.owner_changed(&mut self.cx);
+            }
+        }
+        for step in std::mem::take(&mut self.cx.steps) {
+            for (_, item) in self.items.iter_mut().filter(|(n, _)| **n != step.from) {
+                item.follow(&step, &mut self.cx);
+            }
         }
         self.items.retain(|_, item| !item.is_over());
         if std::mem::take(&mut self.cx.have_colors_changed) {

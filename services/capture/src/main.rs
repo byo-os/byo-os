@@ -11,6 +11,7 @@ mod mixer;
 mod mkv;
 mod names;
 mod picture;
+mod pixels;
 mod record;
 mod settings;
 mod tool;
@@ -113,6 +114,8 @@ enum Asked {
     Place(String),
     /// To take a color from
     Colors(u64),
+    /// For the `?pixels` with this number, and how many it wants
+    Pixels(u64, u32),
     /// Something that isn't about pictures, and what to say if it doesn't work
     Other(&'static str),
 }
@@ -286,7 +289,7 @@ impl Capture {
             em.observe_many(&["window-info", "space", "screen-recording", "clipboard"])
         });
         self.page(|page| {
-            page.put("capture-tool", SELF, &[flag("colors")]);
+            page.put("capture-tool", SELF, &[flag("colors"), flag("pixels")]);
             let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
             let screen = [
                 val("order", "-1000"),
@@ -1381,6 +1384,10 @@ impl Capture {
                 self.draw();
             }
             Asked::Colors(number) => self.read_colors(number, props),
+            Asked::Pixels(seq, size) => {
+                let answer = pixels::answer(size, props);
+                self.out.batch(|em| em.response("pixels", seq, &answer));
+            }
             Asked::Other(what) => {
                 if let Some(error) = get(props, "error") {
                     self.note(what, error);
@@ -1403,6 +1410,12 @@ impl Capture {
                 // It is answered when someone has chosen one.
                 if kind.as_str() == "color" && local(&target) == SELF {
                     return self.take_color(seq, get(&props, "seat").unwrap_or_default());
+                }
+                if kind.as_str() == "pixels" && local(&target) == SELF {
+                    // The compositor takes us for a recorder, but nobody has to be warned of so little.
+                    self.quiet = self.quiet.max(self.now + AFTERWARDS);
+                    let asked = Asked::Pixels(seq, pixels::size(&props));
+                    return self.ask("screenshot", SCREEN, &pixels::question(&props), asked);
                 }
                 let answer = match kind.as_str() {
                     "paste" => self.paste(local(&target), &props),

@@ -610,11 +610,14 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 pub type Folders = Vec<(PathBuf, u32)>;
 
 /// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 19] = [
+const APPS: [(&str, &str); 21] = [
     ("org.byo.Agents", "applications-development"),
     ("org.byo.AudioRecorder", "audio-input-microphone"),
     ("org.byo.CharacterMap", "accessories-character-map"),
     ("org.byo.Clipboard", "edit-paste"),
+    ("org.byo.ColorMeter", "org.byo.ColorPicker"),
+    ("org.byo.ColorMeter", "applications-graphics"),
+    // Of the panel with colors
     ("org.byo.ColorPicker", "applications-graphics"),
     ("org.byo.ConfigEditor", "preferences-other"),
     ("org.byo.Contacts", "x-office-address-book"),
@@ -646,7 +649,7 @@ fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {
     names.extend(base.match_indices('-').rev().map(|(i, _)| &base[..i]));
     names.insert(1, base);
     // Only if there is nothing with its own name
-    let usual = APPS.iter().find(|(app, _)| *app == name);
+    let usual = APPS.iter().filter(|(app, _)| *app == name);
     names.extend(usual.map(|(_, icon)| *icon));
     names.into_iter().find_map(|name| {
         find_in(name, &own, size)

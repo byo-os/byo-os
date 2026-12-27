@@ -1,7 +1,7 @@
 //! What everything in this program shares, and how what someone asks for is drawn.
 
 use std::any::Any;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::mpsc::Sender;
 
 use byo::{Command, Prop};
@@ -10,7 +10,10 @@ use byo_kit::out::{Image, SharedOut, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::number;
 
+use crate::panel::Panel;
 use crate::saved::Saved;
+use crate::tone::Tone;
+use crate::windows::Windows;
 
 pub enum Input {
     Commands(Vec<Command>),
@@ -26,6 +29,47 @@ pub enum Answer {
     Yes,
     /// The pointer belongs to it until its button is released.
     Capture,
+}
+
+/// What the app should hear about
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Told {
+    Nothing,
+    /// The color is another one, but may still change.
+    Input,
+    Change,
+}
+
+/// Someone has chosen a color in something. Others with the same group follow.
+#[derive(Debug, Clone)]
+pub struct Step {
+    pub from: u64,
+    pub group: String,
+    pub tone: Tone,
+    pub told: Told,
+    /// The item that the panel belongs to, if it was chosen there. That tells the app.
+    pub owner: Option<u64>,
+}
+
+/// What the panel of an app is about now. Each app has one, however many colors it has.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Owner {
+    /// The number of the item
+    pub number: u64,
+    pub object: String,
+    pub group: String,
+    pub title: String,
+    pub has_alpha: bool,
+    /// The window that the panel stays in front of
+    pub window: Option<String>,
+    /// A `color-dialog` is over if something else gets the panel.
+    pub is_dialog: bool,
+}
+
+impl Owner {
+    pub fn client(&self) -> &str {
+        self.object.split_once(':').map_or("", |(client, _)| client)
+    }
 }
 
 /// Something that an app has made. Its parts are called `p`, its number, a dash and a name.
@@ -58,6 +102,17 @@ pub trait Item {
     /// The colors that people have saved are others now.
     fn colors_changed(&mut self, _: &mut Cx) {}
 
+    /// Something with the same group may have another color.
+    fn follow(&mut self, _: &Step, _: &mut Cx) {}
+
+    /// Those that show the same color have the same one.
+    fn group(&self) -> Option<&str> {
+        None
+    }
+
+    /// The panel belongs to something else now, see [`Cx::panels`].
+    fn owner_changed(&mut self, _: &mut Cx) {}
+
     /// Whether it can go. Only something that no app has made ends by itself.
     fn is_over(&self) -> bool {
         false
@@ -82,6 +137,16 @@ pub struct Cx {
     pub restored: HashMap<String, Vec<Prop>>,
     /// Everyone has to hear about that.
     pub have_colors_changed: bool,
+    /// What was chosen, for others in the same group
+    pub steps: Vec<Step>,
+    /// The color of each group, for what joins it
+    pub groups: HashMap<String, Tone>,
+    /// What the panel of each app belongs to. If there is nothing, it closes.
+    pub panels: HashMap<String, Owner>,
+    pub have_new_owners: bool,
+    /// The apps that have one, also if it is about to close
+    pub have_panels: HashSet<String>,
+    pub windows: Windows,
     requests: u64,
     asked: HashMap<u64, (u64, &'static str)>,
     sequences: HashMap<String, u64>,
@@ -98,6 +163,12 @@ impl Cx {
             begun: Vec::new(),
             restored: HashMap::new(),
             have_colors_changed: false,
+            steps: Vec::new(),
+            groups: HashMap::new(),
+            panels: HashMap::new(),
+            have_new_owners: false,
+            have_panels: HashSet::new(),
+            windows: Windows::default(),
             requests: 0,
             asked: HashMap::new(),
             sequences: HashMap::new(),
@@ -154,6 +225,45 @@ impl Cx {
             let done = f(&tell);
             tell(Box::new(done));
         });
+    }
+
+    /// Something gets the panel of its app, which comes up if it isn't there yet.
+    pub fn own(&mut self, owner: Owner) {
+        let client = owner.client().to_owned();
+        let number = owner.number;
+        let old = self.panels.insert(client.clone(), owner);
+        if let Some(old) = old.filter(|o| o.is_dialog && o.number != number) {
+            self.emit("close", &old.object, &[]);
+        }
+        if self.have_panels.insert(client.clone()) {
+            let begin = move |number| Box::new(Panel::new(number, client)) as Box<dyn Item>;
+            self.begun.push(Box::new(begin));
+        }
+        self.have_new_owners = true;
+    }
+
+    pub fn owns(&self, number: u64) -> bool {
+        self.panels.values().any(|o| o.number == number)
+    }
+
+    /// It doesn't need the panel any more, so that closes.
+    pub fn disown(&mut self, number: u64) {
+        if self.owns(number) {
+            self.panels.retain(|_, o| o.number != number);
+            self.have_new_owners = true;
+        }
+    }
+
+    /// A window of an app is gone, and so is the panel that was in front of it.
+    pub fn window_closed(&mut self, window: &str) {
+        let is_about_it = |o: &&Owner| o.window.as_deref() == Some(window);
+        let owners: Vec<Owner> = self.panels.values().filter(is_about_it).cloned().collect();
+        for owner in owners {
+            self.disown(owner.number);
+            if owner.is_dialog {
+                self.emit("close", &owner.object, &[]);
+            }
+        }
     }
 
     /// People have other colors now, in all windows.

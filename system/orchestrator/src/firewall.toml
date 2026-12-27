@@ -53,6 +53,8 @@ rules = [
   # This is for one's own objects, too, as it has what others show there. It can go to a view in
   # something of any type.
   "deny  ask     *?screenshot",
+  # The same, but only a few pixels, or one that someone chooses
+  "deny  ask     capture-tool?color,pixels",
   "deny  ask     @hardware?*",
   "deny  ask     system-menu?*",
   # Answers have parts of files.
@@ -96,9 +98,14 @@ rules = [
 rules = [
   "allow observe @shown",
   "allow ask     *?screenshot",
+  "allow ask     capture-tool?color,pixels",
   "allow ask     @shown?capture,measure,frame,buffer-formats,selection,text-hit,text-move",
   "allow tap     *!scroll",
 ]
+
+# Shows the pixels around the pointer
+[profile.color-meter]
+rules = ["allow ask capture-tool?pixels"]
 
 # Those who start and end apps
 [profile.launcher]
@@ -185,6 +192,7 @@ icon = "sf:rectangle.dashed.badge.record fd:video-display"
 covers = [
   "observe @shown",
   "ask *?screenshot",
+  "ask capture-tool?color,pixels",
   "ask @shown?capture,selection,text-hit,text-move,frame,buffer-formats",
   "tap *!scroll",
 ]
@@ -325,6 +333,10 @@ profile = ["mail", "people"]
 [[match]]
 process = "app-byo-address-book*"
 profile = "contacts"
+
+[[match]]
+process = "app-byo-color-meter*"
+profile = "color-meter"
 
 [[match]]
 process = "app-byo-preferences*"

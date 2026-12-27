@@ -399,3 +399,27 @@ fn the_corner_stays_while_it_is_shared() {
         "{out}"
     );
 }
+
+#[test]
+fn pixels_around_the_pointer() {
+    let mut t = Test::new("pixels");
+    let out = t.send("?pixels 7 capture:capture size=3 y=4 since=12 last=\"5 4\"");
+    assert!(out.contains("?screenshot 1 screen"), "{out}");
+    for part in ["around=\"3 3\"", "y=4", "since=12", "last=\"5 4\""] {
+        assert!(out.contains(part), "no {part} in {out}");
+    }
+    // That isn't someone else who records.
+    let out = t.send("+screen-recording compositor:recording");
+    assert!(!out.contains("+tray-item"), "{out}");
+    let out = t.send(".screenshot 1 error=locked");
+    assert!(out.contains(".pixels 7 error=locked"), "{out}");
+    t.send("?pixels 8 capture:capture");
+    let path = t.folder.join("pixels");
+    std::fs::write(&path, [3, 2, 1, 255]).unwrap();
+    let picture = format!("path=\"{}\" width=1 height=1 stride=4", path.display());
+    let out = t.send(&format!(
+        ".screenshot 2 {picture} format=xrgb8888 scale=2 time=13 x=5 y=4"
+    ));
+    assert!(out.contains(".pixels 8 x=5 y=4 size=1"), "{out}");
+    assert!(out.contains("pixels=010203"), "{out}");
+}

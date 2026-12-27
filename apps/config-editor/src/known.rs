@@ -14,7 +14,7 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 39] = [
+pub static DOMAINS: [(&str, &str); 40] = [
     ("agents", "Coding agents"),
     ("appearance", "Colors, sizes and icons"),
     ("audio-recorder", "Recordings of sound"),
@@ -22,6 +22,7 @@ pub static DOMAINS: [(&str, &str); 39] = [
     ("calendar", "Calendars"),
     ("capture", "Pictures and videos of the screen"),
     ("clipboard", "What was copied before"),
+    ("color-meter", "Color Meter"),
     ("commands", "The command palette"),
     ("contacts", "Contacts"),
     ("desktop", "The wallpaper, and the files on it"),
@@ -73,7 +74,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 189] = [
+static KEYS: [Known; 191] = [
     key("agents", "agent", "''", &[],
         "The agent of new sessions. Without one, it is that of the last session."),
     key("agents", "folder", "''", &[],
@@ -184,6 +185,10 @@ static KEYS: [Known; 189] = [
         "Whether people are sorted by their last or first names."),
     key("contacts", "book", "''", &[],
         "The ID of the address book that new contacts go to if no other one is open. Without one, it is the first."),
+    key("color-meter", "aperture", "1", &["1", "3", "5", "7", "9", "11", "13", "15"],
+        "How many pixels in each direction the color is the average of."),
+    key("color-meter", "notation", "'hex'", &["hex", "rgb", "hsl", "hsb", "cmyk", "parts"],
+        "How colors are written."),
     key("desktop", "wallpaper", "''", &[],
         "The path of the picture behind the windows."),
     key("desktop", "wallpaper-dark", "''", &[],

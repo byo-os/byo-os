@@ -5,9 +5,10 @@ that any app can make, like a [file dialog](../files/FILES.md):
 
 | Type | What it is |
 |---|---|
-| [`color-well`](#colors) | a small control with a color, which opens the rest below it |
-| `color-picker` | all of that as a view |
-| `color-dialog` | the same as a window, or a sheet of one |
+| [`color-well`](#colors) | a small control with a color. A click on it opens the panel with colors |
+| `color-dialog` | the panel for that, or a sheet that waits for a color |
+| `color-picker` | the same as a view |
+| [`color-slider`, `color-wheel`, `color-spectrum`, `color-crayons`, `color-swatches`](#pieces) | what it is made of, each as a view |
 | [`image-picker`](#pictures) | a dialog to choose a picture, and the part of it that the app gets |
 | [`annotation-view`](#marks) | a picture, or a page of a PDF, that one can draw on |
 | [`print-dialog`](#printing) | how to print something |
@@ -22,36 +23,79 @@ The app makes the object, hears what was done, and destroys it. With `parent`, d
 !input 0 ink value="#3a6b9c"
 !change 0 ink value="#3a6b9c"
 
-+color-dialog ask parent=w title="Background" value="#ffffff"
-!select 0 ask value="#fde68a"
-!close 0 ask
++color-dialog colors parent=w title="Background" value="#ffffff"
+!change 1 colors value="#fde68a"
+!close 0 colors
 ```
+
+`!input` comes while someone still chooses, `!change` once they have.
+
+### The panel
+
+Each app has one panel with colors, however many colors it has. It is small, stays open while people work in the app, is always in
+front of its window, and comes up where they have put it the last time, or else next to the window. It closes with that window.
+
+- A click on a `color-well` opens it, and it is about this color then. The well has a ring for as long as that is so. Another well
+  that is clicked takes it over, and another click on the same one closes it.
+- A `color-dialog` has it, too, for apps that open it from a menu or a button of their own. If a well takes it over, or someone closes it,
+  there is `!close`, and the app destroys the object.
 
 | Prop | |
 |---|---|
 | `value` | `#rrggbb`, or `#rrggbbaa`. If the app says nothing new, what people choose stays |
 | `alpha` | A flag: one can choose how much one sees through it |
-| `label`, `disabled` | of a `color-well` |
-| `title`, `parent` | of a `color-dialog`. With a `parent`, it has buttons, and only `!select` counts. Without one, it can stay open |
-| `class` | of the well and the view. The view is 288 px wide |
+| `group` | See [below](#in-step) |
+| `label`, `disabled`, `class` | of a `color-well`. `label` is the title of the panel, too |
+| `popover` | A flag for a `color-well`: the same comes up below it instead, and goes away with the next click elsewhere. “Show colors…” there opens the panel. It is for places where one color is chosen and that is it |
+| `title`, `parent` | of a `color-dialog`. Without a `parent`, it is the window of the app that was used last |
+| `modal` | A flag for a `color-dialog`: it is a sheet of the `parent` with the buttons “Choose” and “Cancel”, and the window waits for it. Only `!select ask value="#fde68a"` counts then, and `!close` means that nobody wants another color. It has to be there from the beginning |
 
-`!input` comes while someone still chooses, `!change` once they have. `.open` and `.focus` are for a `color-well`.
+`.open` and `.focus` are for a `color-well`.
 
-There are five pages: a wheel, sliders (RGB, HSB, CMYK and gray, with a field for the hex value), palettes, a picture to take
-colors from, and crayons. CMYK is only arithmetic, and doesn't know any printer. Recent and saved colors, own palettes and the
-crayons are the same in all apps, and are in `$XDG_DATA_HOME/byo-os/pickers/colors.txt`.
+There are five pages: a wheel, sliders (RGB, HSB, CMYK and gray), palettes, a picture to take
+colors from, and crayons. CMYK is only arithmetic, and doesn't know any printer. Below them are the color as text, a button to take one from the
+screen, and recent and saved colors, of which all are among the palettes. These, own palettes, the crayons and where the panel was are the same in all apps, and are in
+`$XDG_DATA_HOME/byo-os/pickers/colors.txt`.
 
-There is a button to take a color from the screen if someone has a `capture-tool` with the flag `colors`, which answers
-`?color`:
+There is the button for the screen if someone has a `capture-tool` with the flag `colors`, which answers `?color`:
 
 ```
 ?color 0 capture:capture seat=compositor:seat
 .color 0 value="#1d4ed8"
 ```
 
+### Pieces
+
+An app that wants colors in a window of its own can have all of the above as a `color-picker`, or only what it needs. All of these take
+`value`, `label`, `disabled`, `group` and `class`, say `!input` and `!change`, and can be used with the arrow keys (with Shift, in larger steps).
+
+| Type | |
+|---|---|
+| `color-picker` | 232 px wide. `pages="wheel,crayons"` says which of `wheel`, `sliders`, `palettes`, `image` and `crayons` there are, and if it is one, there are no tabs. `parts="field,saved"` says what is below them, of `field`, `eyedropper`, `recent` and `saved`, and `parts=""` is nothing. Without these, everything is there. `alpha` as above |
+| `color-slider` | `channel` is `red`, `green`, `blue`, `hue`, `saturation`, `brightness`, `cyan`, `magenta`, `yellow`, `black`, `gray` or `alpha`. The `value` is the whole color, so that the slider can show what it does to it. It is as wide as there is space, or, with `orientation=vertical`, 160 px high |
+| `color-wheel` | Hue and saturation, 180 px large |
+| `color-spectrum` | All hues, from white to black, 232 × 196 px |
+| `color-crayons` | The [box](#crayons), 231 × 210 px, which can't have another size |
+| `color-swatches` | Small squares: `colors="#111111,#222222"`, or a `palette`, which is `basic`, `pastel`, `dark`, `recent`, `saved` or the name of one that someone has made. With `columns`, the keys ↑ and ↓ know how many are in a row |
+
+Other sizes are up to `class`:
+
+```
++color-slider hue channel=hue value="#336699" class="w-48" group=ink
++color-slider strength channel=saturation class="h-32" orientation=vertical group=ink
++color-wheel wheel class="w-24 h-24" group=ink
+```
+
+#### In step
+
+All that have the same `group` show the same color, whichever of them someone uses. The app only hears it from that one, and doesn't
+have to do anything. One `value` is enough, too. The `group` can also be the ID of a `color-well`, `color-picker` or `color-dialog` that isn't in one, which is
+in step with them then.
+
 ### Crayons
 
-There are 60 in the box. Each gets shorter the more often it is used, in 10 stages. “New box” makes all of them long again. All tips are at the same height, as if
+There are 60 in the box. The name of the one that the pointer is on is below it. Each gets shorter the more often it is used, in 10 stages.
+“New box of crayons…” in the menu makes all of them long again, after a question. All tips are at the same height, as if
 someone had pushed the short ones up in the box.
 
 They are drawn from `byo-os/crayons/<128|256|512|1024>/crayon-0.png` (new) to `crayon-9.png` (a stub), in any of the

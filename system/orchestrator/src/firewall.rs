@@ -513,6 +513,7 @@ mod tests {
             (Ask, "tty", "selection", "screen"),
             (Ask, "view", "screenshot", "screen"),
             (Ask, "org.x.Map", "screenshot", "screen"),
+            (Ask, "capture-tool", "pixels", "screen"),
             (Ask, "tty", "write", "input"),
             (Start, "foot", "", "launcher"),
         ] {

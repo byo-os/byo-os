@@ -3,7 +3,7 @@
 /// Red, green, blue and alpha
 pub type Color = [u8; 4];
 
-/// `#rrggbb` or `#rrggbbaa`, as `color-picker` says them
+/// `#rrggbb` or `#rrggbbaa`, as `color-dialog` says them
 pub fn parse(text: &str) -> Option<Color> {
     let digits = text.strip_prefix('#')?;
     let is_hex = digits.bytes().all(|b| b.is_ascii_hexdigit());

@@ -39,7 +39,32 @@ keys have moved it by one pixel, or by ten with Shift. Escape answers `error=can
 the screen, such as ⇧⌘4. With `error=locked`, the screen was locked.
 
 The colors are those from when it was asked, even if something moves. Whoever asks gets the one that a person has chosen, and
-nothing else. Even so, programs need a rule for it, such as `allow ask capture-tool?color`.
+nothing else. Even so, programs need a rule for it, such as `allow ask capture-tool?color`, and apps that aren't ours have to ask people for
+the permission `screen`.
+
+### What is below the pointer
+
+The flag `pixels` is for programs that show the color below the pointer all the time, wherever that is, such as
+[`byo-color-meter`](../../apps/color-meter):
+
+```
+?pixels 0 capture:capture size=17
+.pixels 0 x=812 y=344 size=17 scale=2 time=81234567 pixels="1d4ed81d4ed8ffffff…"
+
+?pixels 1 capture:capture size=17 since=81234567 last="812 344"
+```
+
+| Prop | |
+|---|---|
+| `size` | So many pixels in each direction, up to 33, of the screen and not logical ones. It is an odd number, so that one is in the middle |
+| `x`, `y` | There instead of where the pointer is, or only in one direction |
+| `since`, `last` | The `time` and the `x` and `y` of the answer before. The next one then only comes once there is something else on the screen, or the pointer has moved |
+
+`pixels` has six digits for each, row by row, and six dots for those beyond the edge of the screen. Whoever wants them for longer asks again and
+again, as often as needed. So nothing is done for a program that has ended, or whose window is hidden. With `error=locked`, the screen is locked.
+
+There is no sign for it in the menu bar, as it is so little. The profile `color-meter` allows it, and other apps need the permission `screen`. While it is in use, we can't
+tell whether another program records the screen as well, so there is no sign for that either.
 
 ## Recording
 

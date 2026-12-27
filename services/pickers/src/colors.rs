@@ -7,12 +7,12 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has, number};
 
-use crate::chooser::{Chooser, HEIGHT, Told, WIDTH};
+use crate::chooser::{Chooser, WIDTH};
 use crate::color::Color;
-use crate::cx::{Answer, Cx, Frame, Item};
-
-/// Space around the chooser in a window, or below a well
-const AROUND: f64 = 12.0;
+use crate::cx::{Answer, Cx, Frame, Item, Owner, Step, Told};
+use crate::link::Link;
+use crate::panel::{AROUND, column};
+use crate::tone::Tone;
 
 /// In front of windows and panels, but behind menus
 const ORDER: &str = "880000";
@@ -21,61 +21,43 @@ const ORDER: &str = "880000";
 const EDGE: f64 = 8.0;
 const GAP: f64 = 6.0;
 
-fn color_in(props: &[Prop]) -> Option<Color> {
-    get(props, "value").and_then(Color::parse)
-}
-
-fn tell(told: Told, object: &str, color: Color, cx: &mut Cx) {
-    let kind = match told {
-        Told::Nothing => return,
-        Told::Input => "input",
-        Told::Change => "change",
-    };
-    cx.emit(kind, object, &[val("value", color.hex())]);
-}
-
-/// `value` of the app only counts if it is another one than before.
-#[derive(Default)]
-struct Given(Option<String>);
-
-impl Given {
-    fn new_color(&mut self, props: &[Prop]) -> Option<Color> {
-        let value = get(props, "value").map(str::to_owned);
-        if value == self.0 {
-            return None;
-        }
-        self.0 = value;
-        color_in(props)
-    }
-}
-
-/// `color-picker`: all of it as a view in an app
+/// `color-picker`: all of it as a view in an app, or some of it
 pub struct Picker {
-    object: String,
+    link: Link,
     chooser: Chooser,
-    given: Given,
     class: String,
     frame: Frame,
 }
 
 impl Picker {
     pub fn new(number: u64, object: &str, cx: &Cx) -> Self {
+        let mut chooser = Chooser::new(number);
+        chooser.begin(cx);
         Self {
-            object: object.to_owned(),
-            chooser: Chooser::new(number, Color::BLACK, cx),
-            given: Given::default(),
+            link: Link::new(number, object),
+            chooser,
             class: String::new(),
             frame: Frame::new("view", format!("p{number}-root")),
         }
     }
 
-    fn root(&self) -> Vec<Prop> {
-        let class = format!("w-[{WIDTH}px] flex-col gap-2.5 {}", self.class);
-        vec![val("class", class)]
+    fn draw(&mut self, cx: &Cx) -> (Vec<Prop>, Vec<Part>) {
+        let faint = if self.chooser.is_disabled {
+            "opacity-50"
+        } else {
+            ""
+        };
+        let class = format!(
+            "w-[{WIDTH}px] flex-col items-center gap-2 {faint} {}",
+            self.class
+        );
+        let tabs = self.chooser.tabs();
+        let parts = tabs.into_iter().chain(self.chooser.body(cx)).collect();
+        (vec![val("class", class)], parts)
     }
 
     fn redraw(&mut self, cx: &mut Cx) {
-        let (root, parts) = (self.root(), self.chooser.parts(cx));
+        let (root, parts) = self.draw(cx);
         cx.page(|page| self.frame.update(root, parts, page));
         self.chooser.sent(cx);
     }
@@ -88,11 +70,14 @@ impl Item for Picker {
 
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         self.chooser.has_alpha = has(props, "alpha");
-        if let Some(color) = self.given.new_color(props) {
-            self.chooser.start_with(color);
+        self.chooser.is_disabled = has(props, "disabled");
+        self.chooser.choose_pages(get(props, "pages"), cx);
+        self.chooser.choose_parts(get(props, "parts"));
+        if let Some(tone) = self.link.props(props, &self.chooser.tone, cx) {
+            self.chooser.start_with(tone);
         }
         self.class = get(props, "class").unwrap_or_default().to_owned();
-        let (root, parts) = (self.root(), self.chooser.parts(cx));
+        let (root, parts) = self.draw(cx);
         self.frame.whole(root, parts)
     }
 
@@ -105,19 +90,30 @@ impl Item for Picker {
         if answer != Answer::No {
             self.redraw(cx);
         }
-        tell(told, &self.object, self.chooser.color, cx);
+        self.link.tell(told, self.chooser.tone, cx);
         answer
     }
 
     fn answered(&mut self, tag: &str, props: &[Prop], cx: &mut Cx) {
         let told = self.chooser.answered(tag, props, cx);
         self.redraw(cx);
-        tell(told, &self.object, self.chooser.color, cx);
+        self.link.tell(told, self.chooser.tone, cx);
     }
 
     fn done(&mut self, done: Box<dyn Any + Send>, cx: &mut Cx) {
         self.chooser.done(done, cx);
         self.redraw(cx);
+    }
+
+    fn follow(&mut self, step: &Step, cx: &mut Cx) {
+        if let Some(tone) = self.link.follow(step, cx) {
+            self.chooser.set(tone);
+            self.redraw(cx);
+        }
+    }
+
+    fn group(&self) -> Option<&str> {
+        Some(&self.link.group)
     }
 
     fn colors_changed(&mut self, cx: &mut Cx) {
@@ -129,80 +125,136 @@ impl Item for Picker {
     }
 }
 
-/// `color-dialog`: a window that can stay open, or a sheet of another one, which is about one color
+/// `color-dialog`: it has the panel of its app, until something else gets that.
 pub struct Dialog {
-    number: u64,
-    object: String,
-    chooser: Chooser,
-    given: Given,
-    title: String,
-    frame: Frame,
+    link: Link,
+    tone: Tone,
+    was_there: bool,
 }
 
 impl Dialog {
-    pub fn new(number: u64, object: &str, cx: &Cx) -> Self {
+    pub fn new(number: u64, object: &str) -> Self {
         Self {
-            number,
-            object: object.to_owned(),
-            chooser: Chooser::new(number, Color::BLACK, cx),
-            given: Given::default(),
+            link: Link::new(number, object),
+            tone: Color::BLACK.into(),
+            was_there: false,
+        }
+    }
+}
+
+impl Item for Dialog {
+    fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
+        if let Some(tone) = self.link.props(props, &self.tone, cx) {
+            self.tone = tone;
+        }
+        let number = self.link.number;
+        // If something else has got the panel since then, it keeps that.
+        if !self.was_there || cx.owns(number) {
+            self.was_there = true;
+            cx.groups
+                .entry(self.link.group.clone())
+                .or_insert(self.tone);
+            let object = &self.link.object;
+            let window = get(props, "parent").map(|p| crate::whole(p, object));
+            let window = window.or_else(|| cx.windows.of(object).map(str::to_owned));
+            cx.own(Owner {
+                number,
+                object: object.clone(),
+                group: self.link.group.clone(),
+                title: get(props, "title").unwrap_or("Colors").to_owned(),
+                has_alpha: has(props, "alpha"),
+                window,
+                is_dialog: true,
+            });
+        }
+        // The window isn't in the app, so there is nothing here.
+        Vec::new()
+    }
+
+    fn event(&mut self, _: &str, _: &str, _: &[Prop], _: &mut Cx) -> Answer {
+        Answer::No
+    }
+
+    fn follow(&mut self, step: &Step, cx: &mut Cx) {
+        if let Some(tone) = self.link.follow(step, cx) {
+            self.tone = tone;
+        }
+    }
+
+    fn group(&self) -> Option<&str> {
+        Some(&self.link.group)
+    }
+
+    fn end(&mut self, cx: &mut Cx) {
+        cx.disown(self.link.number);
+    }
+}
+
+/// `color-dialog` with `modal`: a sheet of a window, which waits until someone has chosen
+pub struct Modal {
+    link: Link,
+    chooser: Chooser,
+    title: String,
+    height: Option<f64>,
+    frame: Frame,
+}
+
+impl Modal {
+    pub fn new(number: u64, object: &str, cx: &Cx) -> Self {
+        let mut chooser = Chooser::new(number);
+        chooser.begin(cx);
+        Self {
+            link: Link::new(number, object),
+            chooser,
             title: String::new(),
+            height: None,
             frame: Frame::new("app-window", format!("p{number}-window")),
         }
     }
 
     fn id(&self, part: &str) -> String {
-        format!("p{}-{part}", self.number)
-    }
-
-    fn is_sheet(&self) -> bool {
-        self.chooser.parent.is_some()
+        format!("p{}-{part}", self.link.number)
     }
 
     fn draw(&mut self, cx: &Cx) -> (Vec<Prop>, Vec<Part>) {
-        let parts = self.chooser.parts(cx);
-        let alpha = if self.chooser.has_alpha { 26.0 } else { 0.0 };
-        let buttons = if self.is_sheet() { 36.0 } else { 0.0 };
+        // The tabs and the buttons, with their gaps
+        let usual = self.chooser.height() + 40.0 + 32.0 + 2.0 * AROUND;
         let mut props = vec![
             val("title", &*self.title),
             val("width", (WIDTH + 2.0 * AROUND).to_string()),
-            val(
-                "height",
-                (HEIGHT + 2.0 * AROUND + alpha + buttons).to_string(),
-            ),
+            val("height", self.height.unwrap_or(usual).to_string()),
             flag("fixed"),
         ];
+        let is_sheet = self.chooser.parent.is_some();
         if let Some(parent) = &self.chooser.parent {
             props.extend([val("parent", &**parent), flag("modal"), flag("sheet")]);
         }
-        let is_sheet = self.is_sheet();
-        let (cancel, choose) = (self.id("cancel"), self.id("choose"));
-        let content = Part::new("view", self.id("body"), |id, page| {
-            let class = format!(
-                "w-full h-full flex-col gap-2.5 p-[{AROUND}px] bg-surface overflow-clip {}",
-                match is_sheet {
-                    true => "rounded-concentric",
-                    false => "rounded-b-concentric",
-                }
-            );
+        let tabs = self.chooser.tabs();
+        let mut parts: Vec<Part> = tabs.into_iter().chain(self.chooser.body(cx)).collect();
+        parts.push(Part::new("view", self.id("buttons"), |id, page| {
+            let class = "w-full flex-row justify-end gap-2 shrink-0";
+            page.view(id, class, |page| {
+                page.put("button", &self.id("cancel"), &[val("label", "Cancel")]);
+                let props = [val("label", "Choose"), val("variant", "primary")];
+                page.put("button", &self.id("choose"), &props);
+            });
+        }));
+        let body = Part::new("view", self.id("body"), |id, page| {
+            let corners = match is_sheet {
+                true => "rounded-concentric",
+                false => "rounded-b-concentric",
+            };
+            let class = format!("w-full h-full flex-col bg-surface overflow-clip {corners}");
             let props = [
                 val("class", class),
                 val("events", "keydown"),
                 flag("focusable"),
             ];
             page.put_with("view", id, &props, |page| {
-                parts.into_iter().for_each(|part| part.draw(page));
-                if is_sheet {
-                    let class = "w-full flex-row justify-end gap-2 shrink-0 mt-auto";
-                    page.view(&format!("{id}-foot"), class, |page| {
-                        page.put("button", &cancel, &[val("label", "Cancel")]);
-                        let props = [val("label", "Choose"), val("variant", "primary")];
-                        page.put("button", &choose, &props);
-                    });
-                }
+                column(page, &self.id("column"), "items-center pt-3", parts);
             });
         });
-        (props, vec![content])
+        (props, vec![body])
     }
 
     fn redraw(&mut self, cx: &mut Cx) {
@@ -212,22 +264,22 @@ impl Dialog {
     }
 
     fn select(&self, cx: &mut Cx) {
-        let value = [val("value", self.chooser.color.hex())];
-        cx.emit("select", &self.object, &value);
+        let value = [val("value", self.chooser.tone.color.hex())];
+        cx.emit("select", &self.link.object, &value);
     }
 }
 
-impl Item for Dialog {
+impl Item for Modal {
     fn eyedropper(&mut self, cx: &mut Cx) {
         self.redraw(cx);
     }
 
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         self.chooser.has_alpha = has(props, "alpha");
-        if let Some(color) = self.given.new_color(props) {
-            self.chooser.start_with(color);
+        if let Some(tone) = self.link.props(props, &self.chooser.tone, cx) {
+            self.chooser.start_with(tone);
         }
-        self.chooser.parent = get(props, "parent").map(|p| crate::whole(p, &self.object));
+        self.chooser.parent = get(props, "parent").map(|p| crate::whole(p, &self.link.object));
         get(props, "title")
             .unwrap_or("Colors")
             .clone_into(&mut self.title);
@@ -242,13 +294,20 @@ impl Item for Dialog {
     fn event(&mut self, kind: &str, part: &str, props: &[Prop], cx: &mut Cx) -> Answer {
         let key = get(props, "key").unwrap_or_default();
         match (part, kind) {
-            ("window", "close") | ("cancel", "press") => cx.emit("close", &self.object, &[]),
-            ("body", "keydown") if key == "Escape" => cx.emit("close", &self.object, &[]),
-            ("body", "keydown") if key == "Enter" && self.is_sheet() => self.select(cx),
+            ("window", "close") | ("cancel", "press") => cx.emit("close", &self.link.object, &[]),
+            ("body", "keydown") if key == "Escape" => cx.emit("close", &self.link.object, &[]),
+            ("body", "keydown") if key == "Enter" => self.select(cx),
             ("choose", "press") => self.select(cx),
             ("window", "activate") => {
                 let seat = get(props, "seat").unwrap_or_default();
                 cx.page(|page| page.focus(&self.id("body"), seat));
+            }
+            ("column", "resize") => {
+                let height = number(props, "height").map(f64::ceil);
+                if height.is_some() && height != self.height {
+                    self.height = height;
+                    self.redraw(cx);
+                }
             }
             ("window" | "body", _) => return Answer::No,
             _ => {
@@ -256,7 +315,7 @@ impl Item for Dialog {
                 if answer != Answer::No {
                     self.redraw(cx);
                 }
-                tell(told, &self.object, self.chooser.color, cx);
+                self.link.tell(told, self.chooser.tone, cx);
                 return answer;
             }
         }
@@ -266,12 +325,23 @@ impl Item for Dialog {
     fn answered(&mut self, tag: &str, props: &[Prop], cx: &mut Cx) {
         let told = self.chooser.answered(tag, props, cx);
         self.redraw(cx);
-        tell(told, &self.object, self.chooser.color, cx);
+        self.link.tell(told, self.chooser.tone, cx);
     }
 
     fn done(&mut self, done: Box<dyn Any + Send>, cx: &mut Cx) {
         self.chooser.done(done, cx);
         self.redraw(cx);
+    }
+
+    fn follow(&mut self, step: &Step, cx: &mut Cx) {
+        if let Some(tone) = self.link.follow(step, cx) {
+            self.chooser.set(tone);
+            self.redraw(cx);
+        }
+    }
+
+    fn group(&self) -> Option<&str> {
+        Some(&self.link.group)
     }
 
     fn colors_changed(&mut self, cx: &mut Cx) {
@@ -283,12 +353,13 @@ impl Item for Dialog {
     }
 }
 
-/// `color-well`: a small one that shows a color, and opens the rest below it
+/// `color-well`: a small one that shows a color. The panel of the app is about it once someone has clicked on it, or it
+/// opens the same below it, with `popover`.
 pub struct Well {
-    number: u64,
-    object: String,
-    color: Color,
-    given: Given,
+    link: Link,
+    tone: Tone,
+    /// It has the panel.
+    is_active: bool,
     props: Vec<Prop>,
     frame: Frame,
     open: Option<Open>,
@@ -297,6 +368,10 @@ pub struct Well {
 struct Open {
     chooser: Chooser,
     frame: Frame,
+    /// How high it really is
+    height: Option<f64>,
+    /// Where the well is, once that is known
+    well: [f64; 4],
     seat: String,
     /// The left and top of the panel, once it is known where the well is
     at: Option<(f64, f64)>,
@@ -317,10 +392,9 @@ pub fn place([x, y, w, h]: [f64; 4], size: (f64, f64), screen: (f64, f64)) -> (f
 impl Well {
     pub fn new(number: u64, object: &str) -> Self {
         Self {
-            number,
-            object: object.to_owned(),
-            color: Color::BLACK,
-            given: Given::default(),
+            link: Link::new(number, object),
+            tone: Color::BLACK.into(),
+            is_active: false,
             props: Vec::new(),
             frame: Frame::new("view", format!("p{number}-well")),
             open: None,
@@ -328,14 +402,14 @@ impl Well {
     }
 
     fn id(&self, part: &str) -> String {
-        format!("p{}-{part}", self.number)
+        format!("p{}-{part}", self.link.number)
     }
 
     fn draw(&self) -> (Vec<Prop>, Vec<Part>) {
         let is_disabled = has(&self.props, "disabled");
-        let look = match (is_disabled, self.open.is_some()) {
+        let look = match (is_disabled, self.open.is_some() || self.is_active) {
             (true, _) => "border-control-line bg-control opacity-50",
-            (_, true) => "border-accent bg-control-pressed",
+            (_, true) => "border-accent bg-control-pressed ring-2 ring-accent",
             _ => "border-control-line bg-control",
         };
         let class = format!(
@@ -356,7 +430,7 @@ impl Well {
                 flag("focusable"),
             ]);
         }
-        let color = self.color.hex();
+        let color = self.tone.color.hex();
         let inside = Part::new("view", self.id("well-color"), |id, page| {
             let props = [
                 val(
@@ -376,29 +450,42 @@ impl Well {
         self.redraw_open(cx);
     }
 
-    fn panel_size(&self) -> (f64, f64) {
-        let alpha = if has(&self.props, "alpha") { 26.0 } else { 0.0 };
-        (WIDTH + 2.0 * AROUND + 2.0, HEIGHT + 2.0 * AROUND + alpha)
-    }
-
     fn redraw_open(&mut self, cx: &mut Cx) {
-        let panel = self.id("panel");
+        let (panel, show) = (self.id("panel"), self.id("show"));
         let Some(open) = &mut self.open else {
             return;
         };
-        let Some((x, y)) = open.at else {
+        if open.at.is_none() {
             return;
-        };
-        let parts = open.chooser.parts(cx);
+        }
+        // The tabs and the button, with their gaps, and the line around it
+        let usual = open.chooser.height() + 40.0 + 28.0 + 2.0 * AROUND;
+        let size = (
+            WIDTH + 2.0 * AROUND + 2.0,
+            open.height.unwrap_or(usual) + 2.0,
+        );
+        let (x, y) = place(open.well, size, cx.screen);
+        open.at = Some((x, y));
+        let tabs = open.chooser.tabs();
+        let mut parts: Vec<Part> = tabs.into_iter().chain(open.chooser.body(cx)).collect();
+        parts.push(Part::new("button", show, |id, page| {
+            let props = [
+                val("label", "Show colors…"),
+                val("size", "sm"),
+                val("variant", "ghost"),
+            ];
+            page.put("button", id, &props);
+        }));
         let content = Part::new("view", panel, |id, page| {
             let class = format!(
-                "absolute left-[{x:.0}px] top-[{y:.0}px] flex-col gap-2.5 p-[{AROUND}px] \
-                 rounded-menu border border-line-faint bg-raised shadow-xl pointer-events-auto"
+                "absolute left-[{x:.0}px] top-[{y:.0}px] flex-col rounded-menu border border-line-faint \
+                 bg-raised shadow-xl pointer-events-auto"
             );
             // What is below it shouldn't get that.
             let props = [val("class", class), val("events", "pointerdown")];
             page.put_with("view", id, &props, |page| {
-                parts.into_iter().for_each(|part| part.draw(page));
+                let class = format!("w-[{}px] items-center pt-3", WIDTH + 2.0 * AROUND);
+                column(page, &format!("{id}-column"), &class, parts);
             });
         });
         let mut root = vec![
@@ -417,21 +504,48 @@ impl Well {
         open.chooser.sent(cx);
     }
 
-    fn open(&mut self, seat: &str, cx: &mut Cx) {
+    /// Someone has clicked on it. The panel is for this one then, or goes away if it already was.
+    fn press(&mut self, seat: &str, cx: &mut Cx) {
         if self.open.is_some() {
-            return self.close(cx);
+            self.close(cx);
+        } else if cx.owns(self.link.number) {
+            cx.disown(self.link.number);
+        } else if has(&self.props, "popover") {
+            self.open(seat, cx);
+        } else {
+            self.own(cx);
         }
-        let mut chooser = Chooser::new(self.number, self.color, cx);
+    }
+
+    fn own(&self, cx: &mut Cx) {
+        let object = &self.link.object;
+        cx.own(Owner {
+            number: self.link.number,
+            object: object.clone(),
+            group: self.link.group.clone(),
+            title: get(&self.props, "label").unwrap_or("Colors").to_owned(),
+            has_alpha: has(&self.props, "alpha"),
+            window: cx.windows.of(object).map(str::to_owned),
+            is_dialog: false,
+        });
+    }
+
+    fn open(&mut self, seat: &str, cx: &mut Cx) {
+        let number = self.link.number;
+        let mut chooser = Chooser::new(number);
+        chooser.begin(cx);
         chooser.has_alpha = has(&self.props, "alpha");
-        chooser.start_with(self.color);
+        chooser.start_with(self.tone);
         self.open = Some(Open {
             chooser,
             frame: Frame::new("view", self.id("over")),
+            height: None,
+            well: [0.0; 4],
             seat: seat.to_owned(),
             at: None,
         });
         let target = self.id("well");
-        cx.ask("measure", &target, &[], (self.number, "well"));
+        cx.ask("measure", &target, &[], (number, "well"));
         self.redraw(cx);
     }
 
@@ -449,10 +563,10 @@ impl Well {
         if told != Told::Nothing
             && let Some(open) = &self.open
         {
-            self.color = open.chooser.color;
+            self.tone = open.chooser.tone;
         }
         self.redraw(cx);
-        tell(told, &self.object, self.color, cx);
+        self.link.tell(told, self.tone, cx);
     }
 }
 
@@ -463,15 +577,21 @@ impl Item for Well {
 
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         self.props = props.to_vec();
-        if let Some(color) = self.given.new_color(props)
-            && color.hex() != self.color.hex()
-        {
-            self.color = color;
+        if let Some(tone) = self.link.props(props, &self.tone, cx) {
+            self.tone = tone;
             if let Some(open) = &mut self.open {
-                open.chooser.set(color);
+                open.chooser.set(tone);
             }
         }
+        cx.groups
+            .entry(self.link.group.clone())
+            .or_insert(self.tone);
+        if cx.owns(self.link.number) && !has(props, "disabled") {
+            // It may have another label now.
+            self.own(cx);
+        }
         if has(props, "disabled") {
+            cx.disown(self.link.number);
             self.close(cx);
         }
         let (props, parts) = self.draw();
@@ -486,11 +606,22 @@ impl Item for Well {
         let key = get(props, "key").unwrap_or_default();
         let seat = get(props, "seat").unwrap_or_default();
         match (part, kind) {
-            ("well", "click") => self.open(seat, cx),
-            ("well", "keydown") if matches!(key, "Enter" | " ") => self.open(seat, cx),
+            ("well", "click") => self.press(seat, cx),
+            ("well", "keydown") if matches!(key, "Enter" | " ") => self.press(seat, cx),
             ("over", "keydown") if key == "Escape" => self.close(cx),
             ("over", "pointerdown") => self.close(cx),
             ("panel", "pointerdown") => {}
+            ("panel-column", "resize") => {
+                let height = number(props, "height").map(f64::ceil);
+                if let Some(open) = self.open.as_mut().filter(|o| o.height != height) {
+                    open.height = height;
+                    self.redraw_open(cx);
+                }
+            }
+            ("show", "press") => {
+                self.close(cx);
+                self.own(cx);
+            }
             ("well" | "over", _) => return Answer::No,
             _ => {
                 let Some(open) = &mut self.open else {
@@ -507,7 +638,6 @@ impl Item for Well {
     }
 
     fn answered(&mut self, tag: &str, props: &[Prop], cx: &mut Cx) {
-        let size = self.panel_size();
         let over = self.id("over");
         let Some(open) = &mut self.open else {
             return;
@@ -526,8 +656,9 @@ impl Item for Well {
             ]
         });
         // Nobody knows where it is, so it is in the middle.
-        let middle = [cx.screen.0 / 2.0, (cx.screen.1 - size.1) / 2.0, 0.0, 0.0];
-        open.at = Some(place(anchor.unwrap_or(middle), size, cx.screen));
+        let middle = [cx.screen.0 / 2.0, cx.screen.1 / 4.0, 0.0, 0.0];
+        open.well = anchor.unwrap_or(middle);
+        open.at = Some((0.0, 0.0));
         let seat = open.seat.clone();
         self.redraw_open(cx);
         cx.page(|page: &mut Page| page.focus(&over, &seat));
@@ -544,20 +675,43 @@ impl Item for Well {
         self.redraw_open(cx);
     }
 
+    fn follow(&mut self, step: &Step, cx: &mut Cx) {
+        if let Some(tone) = self.link.follow(step, cx) {
+            self.tone = tone;
+            if let Some(open) = &mut self.open {
+                open.chooser.set(tone);
+            }
+            self.redraw(cx);
+        }
+    }
+
+    fn group(&self) -> Option<&str> {
+        Some(&self.link.group)
+    }
+
+    fn owner_changed(&mut self, cx: &mut Cx) {
+        let is_active = cx.owns(self.link.number);
+        if is_active != self.is_active {
+            self.is_active = is_active;
+            self.redraw(cx);
+        }
+    }
+
     fn message(&mut self, kind: &str, props: &[Prop], cx: &mut Cx) {
         match kind {
             "focus" => {
                 let seat = get(props, "seat").unwrap_or_default();
                 cx.page(|page| page.focus(&self.id("well"), seat));
             }
-            "open" if self.open.is_none() => {
-                self.open(get(props, "seat").unwrap_or_default(), cx);
+            "open" if self.open.is_none() && !cx.owns(self.link.number) => {
+                self.press(get(props, "seat").unwrap_or_default(), cx);
             }
             _ => {}
         }
     }
 
     fn end(&mut self, cx: &mut Cx) {
+        cx.disown(self.link.number);
         if let Some(mut open) = self.open.take() {
             open.chooser.end(cx);
             if open.at.is_some() {

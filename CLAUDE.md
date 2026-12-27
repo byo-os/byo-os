@@ -741,8 +741,9 @@ can be dragged. See
 
 ### Colors, pictures, marks and printing
 
-`byo-pickers` has a `color-well`, `color-picker` and `color-dialog`, an `image-picker` that also crops, an `annotation-view` to draw
-on pictures and PDFs, and a `print-dialog`. The app for colors is `byo-color-picker`. See
+`byo-pickers` has a `color-well`, a `color-dialog` (one panel for each app, which isn't modal, or a sheet with `modal`), a `color-picker`
+and its pieces, such as `color-slider`, `color-wheel` and `color-crayons`, an `image-picker` that also crops, an `annotation-view` to draw
+on pictures and PDFs, and a `print-dialog`. `byo-color-meter` shows the color of what is below the pointer. See
 [`services/pickers/PICKERS.md`](services/pickers/PICKERS.md).
 
 ### Sharing

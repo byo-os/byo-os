@@ -1,14 +1,15 @@
 //! What the window looks like.
 
-use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part};
+use byo_kit::out::{Image, flag, val};
+use byo_kit::page::{Page, Part, flag_if};
 
-use super::{APP, Colors};
+use super::{APP, Meter};
 use crate::notation::{self, Color, contrast, readable};
+use crate::pixels::{APERTURES, ENLARGED, SIZE};
 
 /// A name, a label and keys for each item of the menu bar. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
-pub const MENUS: [(&str, &[Item]); 2] = [
+pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
@@ -20,20 +21,32 @@ pub const MENUS: [(&str, &[Item]); 2] = [
     (
         "Edit",
         &[
-            ("hex", "Copy", "Ctrl+C"),
+            ("copy", "Copy color as text", "Ctrl+C"),
+            ("copy-picture", "Copy color as picture", "Ctrl+Alt+C"),
             ("-", "", ""),
-            ("rgb", "Copy as RGB", "Ctrl+Shift+C"),
-            ("hsl", "Copy as HSL", "Ctrl+Alt+C"),
-            ("hsb", "Copy as HSB", ""),
-            ("cmyk", "Copy as CMYK", ""),
-            ("parts", "Copy as numbers from 0 to 1", ""),
+            ("clear", "Remove held colors", ""),
+        ],
+    ),
+    (
+        "Color",
+        &[
+            ("hold", "Hold", "Space"),
+            ("colors", "Show colors…", "Ctrl+Shift+C"),
+            ("contrast", "Contrast", "Ctrl+K"),
+            ("-", "", ""),
+            ("lock", "Lock position", "Ctrl+L"),
+            ("lock-x", "Lock across", "Ctrl+Alt+X"),
+            ("lock-y", "Lock up and down", "Ctrl+Alt+Y"),
+            ("-", "", ""),
+            ("larger", "Larger aperture", "Ctrl++"),
+            ("smaller", "Smaller aperture", "Ctrl+-"),
         ],
     ),
 ];
 
 type Write = fn(Color) -> String;
 
-/// How the color can be copied
+/// How colors can be written
 pub const NOTATIONS: [(&str, &str, Write); 6] = [
     ("hex", "Hex", notation::hex),
     ("rgb", "RGB", notation::rgb),
@@ -43,38 +56,33 @@ pub const NOTATIONS: [(&str, &str, Write); 6] = [
     ("parts", "0 to 1", notation::parts),
 ];
 
-pub fn window(app: &Colors, page: &mut Page) {
+pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Color Picker"),
+        val("title", "Color Meter"),
         val("app-id", APP),
-        val("width", "700"),
-        val("height", "644"),
-        val("min-width", "330"),
-        val("min-height", "400"),
+        val("width", "340"),
+        val("height", "400"),
+        val("min-width", "320"),
+        val("min-height", "230"),
     ];
     let body = [
         val(
             "class",
-            "@container w-full h-full flex flex-col overflow-y-scroll bg-surface rounded-b-concentric",
+            "w-full h-full flex-col bg-surface rounded-b-concentric overflow-clip",
         ),
-        val("events", "keydown"),
+        val("events", "keydown,pointerdown"),
         flag("focusable"),
     ];
     page.put_with("app-window", "w", &window, |page| {
-        page.put_with("view", "body", &body, |page| {
-            let class =
-                "w-full flex-col @xl:flex-row items-center @xl:items-start gap-6 p-5 shrink-0";
-            page.view("columns", class, |page| {
-                let color = [val("value", notation::hex(app.color)), flag("alpha")];
-                page.put("color-picker", "color", &color);
-                page.view("side", "flex-1 min-w-[260px] flex-col gap-5", |_| ());
-            });
-        });
+        page.put_with("view", "body", &body, |_| ());
     });
-    page.put_with("menu", "bar", &[val("window", "w")], |page| {
-        for (menu, items) in MENUS {
-            let id = format!("bar-{}", menu.to_lowercase());
-            page.put_with("menu-item", &id, &[val("label", menu)], |page| {
+}
+
+pub fn menus(app: &Meter) -> Vec<Part> {
+    let menu = |(menu, items): &(&'static str, &[Item])| {
+        let id = format!("bar-{}", menu.to_lowercase());
+        Part::new("menu-item", id, |id, page| {
+            page.put_with("menu-item", id, &[val("label", *menu)], |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -83,66 +91,187 @@ pub fn window(app: &Colors, page: &mut Page) {
                     }
                     let mut props = vec![val("label", *label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    if let Some(is_on) = app.is_on(name) {
+                        props.push(val("type", "checkbox"));
+                        flag_if(&mut props, "checked", is_on);
+                    }
+                    flag_if(&mut props, "disabled", !app.can(name));
                     page.put("menu-item", &format!("menu-{name}"), &props);
                 }
             });
-        }
-    });
+        })
+    };
+    MENUS.iter().map(menu).collect()
 }
 
-pub fn side(app: &Colors) -> Vec<Part> {
-    let color = app.color;
-    let notations = Part::new("view", "notations", |id, page| {
-        page.view(id, "w-full flex-col gap-2", |page| {
-            for (name, label, write) in NOTATIONS {
-                page.view(
-                    &format!("row-{name}"),
-                    "w-full flex-row items-center gap-3",
-                    |page| {
-                        let class = "w-12 shrink-0 text-sm text-fg-muted";
-                        page.text(&format!("label-{name}"), label, class);
-                        let class = "flex-1 min-w-0 truncate text-xs text-fg font-mono";
-                        page.text(&format!("value-{name}"), &write(color), class);
-                        let label = match app.copied == Some(name) {
-                            true => "Copied",
-                            false => "Copy",
-                        };
-                        let props = [val("label", label), val("size", "sm")];
-                        page.put("button", &format!("copy-{name}"), &props);
-                    },
-                );
-            }
-        });
-    });
-    // Text is only readable or not on something that one can't see through.
-    let solid = [color[0], color[1], color[2], 255];
-    let hex = notation::hex(solid);
-    let samples = Part::new("view", "samples", |id, page| {
-        page.view(id, "w-full flex-col gap-2", |page| {
-            page.text("samples-title", "Contrast", "text-sm font-semibold text-fg");
-            let samples = [
-                ("on-white", &*hex, "#ffffff", [255; 4]),
-                ("on-black", &*hex, "#000000", [0, 0, 0, 255]),
-                ("white-on", "#ffffff", &*hex, [255; 4]),
-                ("black-on", "#000000", &*hex, [0, 0, 0, 255]),
+pub fn body(app: &Meter, magnified: Option<&Image>) -> Vec<Part> {
+    let mut parts = vec![now(app, magnified), controls(app), held(app)];
+    if app.has_contrast {
+        parts.push(contrasts(app));
+    }
+    parts
+}
+
+/// The pixels, and what is in the middle
+fn now(app: &Meter, magnified: Option<&Image>) -> Part {
+    Part::new("view", "now", |id, page| {
+        page.view(id, "w-full flex-row gap-3 p-3 shrink-0", |page| {
+            let side = (SIZE * ENLARGED).to_string();
+            let mut props = vec![
+                val("class", "shrink-0 rounded-lg border border-line bg-control"),
+                val("width", &*side),
+                val("height", side),
+                val("label", "What is around the pointer"),
             ];
-            for (name, text, below, other) in samples {
-                let contrast = contrast(solid, other);
-                page.view(&format!("{name}-row"), "w-full flex-row items-center gap-3", |page| {
-                    let class = "w-20 h-8 shrink-0 items-center justify-center rounded-lg border border-line-faint";
-                    let props = [val("class", class), val("background-color", below)];
-                    page.put_with("view", name, &props, |page| {
-                        let class = format!("text-sm font-semibold text-[{text}]");
-                        page.text(&format!("{name}-text"), "Text", &class);
-                    });
-                    let about = format!("{contrast:.1} : 1");
-                    let class = "w-16 shrink-0 text-sm text-fg";
-                    page.text(&format!("{name}-contrast"), &about, class);
-                    let class = "flex-1 min-w-0 text-sm text-fg-muted";
-                    page.text(&format!("{name}-means"), readable(contrast), class);
+            props.extend(magnified.map(|image| image.prop("background-image")));
+            page.put("view", "magnified", &props);
+            let class = "flex-1 min-w-0 flex-col gap-1.5";
+            page.view("about", class, |page| {
+                let mut props = vec![val(
+                    "class",
+                    "w-full flex-1 min-h-0 rounded-lg border border-line",
+                )];
+                props.extend(app.color.map(|c| val("background-color", notation::hex(c))));
+                page.put("view", "color", &props);
+                let text = app.color.map_or_else(|| "–".to_owned(), |c| app.write(c));
+                let class = "text-sm text-fg font-mono w-full truncate";
+                page.text("value", &text, class);
+                page.text(
+                    "place",
+                    &app.about(),
+                    "text-xs text-fg-muted w-full truncate",
+                );
+                page.view("buttons", "w-full flex-row gap-1.5 pt-0.5", |page| {
+                    let label = if app.copied { "Copied" } else { "Copy" };
+                    for (name, label) in [("copy", label), ("hold", "Hold")] {
+                        let mut props = vec![val("label", label), val("class", "flex-1")];
+                        flag_if(&mut props, "disabled", app.color.is_none());
+                        page.put("button", &format!("do-{name}"), &props);
+                    }
                 });
-            }
+            });
         });
-    });
-    vec![notations, samples]
+    })
+}
+
+fn controls(app: &Meter) -> Part {
+    Part::new("view", "controls", |id, page| {
+        let class =
+            "w-full flex-row items-center gap-2 px-3 pb-3 shrink-0 border-b border-line-faint";
+        page.view(id, class, |page| {
+            let options = APERTURES.map(|n| match n {
+                1 => "1=1 pixel\n".to_owned(),
+                n => format!("{n}={n} × {n} pixels\n"),
+            });
+            let props = [
+                val("options", options.concat()),
+                val("value", app.aperture.to_string()),
+                val("label", "Aperture"),
+                val("class", "flex-1 min-w-0"),
+            ];
+            page.put("select", "aperture", &props);
+            let options = NOTATIONS.map(|(name, label, _)| format!("{name}={label}\n"));
+            let props = [
+                val("options", options.concat()),
+                val("value", &*app.notation),
+                val("label", "Notation"),
+                val("class", "flex-1 min-w-0"),
+            ];
+            page.put("select", "notation", &props);
+            let props = [
+                val("label", "Colors…"),
+                val("tooltip", "Show the panel with colors"),
+                val("class", "shrink-0"),
+            ];
+            page.put("button", "do-colors", &props);
+        });
+    })
+}
+
+/// The colors that were held, the last one first
+fn held(app: &Meter) -> Part {
+    Part::new("scroll-view", "held", |id, page| {
+        let class = [val("class", "w-full flex-1 min-h-0")];
+        page.put_with("scroll-view", id, &class, |page| {
+            page.view("held-all", "w-full flex-col p-1.5", |page| {
+                if app.held.is_empty() {
+                    let class = "text-sm text-fg-muted text-center w-full p-4";
+                    page.text("held-none", "Press Space to hold a color", class);
+                }
+                for held in app.held.iter().rev() {
+                    let n = held.number;
+                    let class = "w-full h-8 px-1.5 flex-row items-center gap-2.5 shrink-0";
+                    page.view(&format!("held-{n}"), class, |page| {
+                        let props = [
+                            val("class", "w-9 h-5 shrink-0 rounded-sm border border-line"),
+                            val("background-color", notation::hex(held.color)),
+                        ];
+                        page.put("view", &format!("held-color{n}"), &props);
+                        let class = "flex-1 min-w-0 truncate text-sm text-fg font-mono";
+                        page.text(&format!("held-text{n}"), &app.write(held.color), class);
+                        for (name, label, about) in
+                            [("copy", "Copy", "Copy this color"), ("drop", "×", "Remove")]
+                        {
+                            let props = [
+                                val("label", label),
+                                val("tooltip", about),
+                                val("size", "sm"),
+                                val("variant", "ghost"),
+                            ];
+                            page.put("button", &format!("{name}-{n}"), &props);
+                        }
+                    });
+                }
+            });
+        });
+    })
+}
+
+/// How well one can read one of them on another
+fn contrasts(app: &Meter) -> Part {
+    Part::new("view", "contrast", |id, page| {
+        let class = "w-full flex-col gap-2 p-3 shrink-0 border-t border-line-faint";
+        page.view(id, class, |page| {
+            let Some((text, below)) = app.pair() else {
+                let class = "text-sm text-fg-muted w-full";
+                page.text("contrast-none", "Hold two colors to compare them", class);
+                return;
+            };
+            let options: String = app.held.iter().rev().fold(String::new(), |all, held| {
+                format!("{all}{}={}\n", held.number, app.write(held.color))
+            });
+            page.view("pair", "w-full flex-row items-center gap-2", |page| {
+                for (name, label, held) in [("text", "Text", text), ("below", "Behind it", below)] {
+                    let props = [
+                        val("options", &*options),
+                        val("value", held.number.to_string()),
+                        val("label", label),
+                        val("class", "flex-1 min-w-0"),
+                    ];
+                    page.put("select", &format!("pair-{name}"), &props);
+                }
+                let props = [val("label", "⇄"), val("tooltip", "Swap them")];
+                page.put("button", "do-swap", &props);
+            });
+            let contrast = contrast(text.color, below.color);
+            page.view("sample-row", "w-full flex-row items-center gap-3", |page| {
+                let props = [
+                    val(
+                        "class",
+                        "w-20 h-8 shrink-0 items-center justify-center rounded-lg border border-line-faint",
+                    ),
+                    val("background-color", notation::hex(below.color)),
+                ];
+                page.put_with("view", "sample", &props, |page| {
+                    let class =
+                        format!("text-sm font-semibold text-[{}]", notation::hex(text.color));
+                    page.text("sample-text", "Text", &class);
+                });
+                let about = format!("{contrast:.1} : 1");
+                page.text("sample-contrast", &about, "shrink-0 text-sm text-fg");
+                let class = "flex-1 min-w-0 truncate text-sm text-fg-muted";
+                page.text("sample-means", readable(contrast), class);
+            });
+        });
+    })
 }

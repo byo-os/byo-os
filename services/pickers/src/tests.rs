@@ -104,7 +104,7 @@ fn names_of_others() {
 fn a_well_that_opens() {
     let mut t = start();
     t.send("!resize 0 screen width=1000 height=800");
-    let out = t.send("?expand 0 app:c kind=color-well value=\"#ff0000\" label=Ink");
+    let out = t.send("?expand 0 app:c kind=color-well value=\"#ff0000\" label=Ink popover");
     has(&out, ".expand 0 {");
     has(&out, "+view p1-well");
     has(&out, "background-color=\"#ff0000\"");
@@ -122,6 +122,53 @@ fn a_well_that_opens() {
     has(&out, "background-color=\"#00ff00\"");
     t.send("-color-well app:c");
     assert!(t.pickers.items.is_empty() && t.pickers.numbers.is_empty());
+    assert!(t.pickers.cx.groups.is_empty());
+}
+
+#[test]
+fn one_panel_for_all_wells_of_an_app() {
+    let mut t = start();
+    t.send("!resize 0 screen width=1000 height=800");
+    t.send("+window-info w:a_1-info window=app:one active");
+    t.send("?expand 0 app:a kind=color-well value=\"#ff0000\" label=Ink");
+    t.send("?expand 1 app:b kind=color-well value=\"#00ff00\" label=Paper");
+    let out = t.send("!click 0 p1-well");
+    has(&out, "?measure 1 w:a_1-root");
+    has(&out, "ring-accent");
+    let out = t.send(".measure 1 x=100 y=100 width=400 height=300");
+    has(&out, "+app-window p3-board title=Ink");
+    has(&out, "x=510 y=100");
+    has(&out, "parent=app:one");
+    // The first well hears what is chosen, and shows it.
+    let slide = "x=9 y=3 width=118 height=16 button=0";
+    let out = t.send(&format!("!pointerdown 0 p3-s-brightness {slide}"));
+    has(&out, "!input 0 app:a value=\"#000000\"");
+    has(&out, "@view p1-well");
+    let out = t.send(&format!("!pointerup 0 p3-s-brightness {slide}"));
+    has(&out, "!change 0 app:a value=\"#000000\"");
+    lacks(&out, "app:b");
+    // The second one takes it over.
+    let out = t.send("!click 1 p2-well");
+    has(&out, "+app-window p3-board title=Paper");
+    let out = t.send("!keydown 0 p3-wheel key=ArrowLeft");
+    has(&out, "app:b value=");
+    lacks(&out, "app:a");
+    // The app changes its color, which the panel follows.
+    let out = t.send("?expand 2 app:b kind=color-well value=\"#123456\" label=Paper");
+    has(&out, "value=\"#123456\"");
+    has(&out, "p3-hex");
+    // Another click, and it is gone.
+    has(&t.send("!click 2 p2-well"), "-app-window p3-board");
+    assert_eq!(t.pickers.items.len(), 2);
+    // It comes back where it was moved to.
+    t.send("!click 3 p2-well");
+    t.send(".measure 2 x=100 y=100 width=400 height=300");
+    t.send("!configure 0 p4-board x=30 y=40 width=256 height=360");
+    t.send("!close 0 p4-board");
+    let out = t.send("!click 4 p1-well");
+    has(&out, "+app-window p5-board title=Ink");
+    has(&out, "x=30 y=40");
+    has(&t.send("-window-info w:a_1-info"), "-app-window p5-board");
 }
 
 #[test]
@@ -137,15 +184,136 @@ fn colors_of_the_screen() {
 }
 
 #[test]
-fn a_dialog_for_a_color() {
+fn a_dialog_that_stays_open() {
     let mut t = start();
     let out = t.send("?expand 0 app:c kind=color-dialog value=\"#336699\" parent=w title=Ink");
+    has(&out, "+app-window p2-board title=Ink");
+    has(&out, "parent=app:w");
+    lacks(&out, "modal");
+    let out = t.send("!keydown 0 p2-s-brightness key=ArrowRight mod-shift");
+    has(&out, "!change 0 app:c value=");
+    // A well of the same app gets it.
+    t.send("?expand 1 app:a kind=color-well value=\"#ff0000\"");
+    has(&t.send("!click 0 p3-well"), "!close 0 app:c");
+    let out = t.send("-color-dialog app:c");
+    lacks(&out, "-app-window");
+    has(&t.send("-color-well app:a"), "-app-window p2-board");
+}
+
+#[test]
+fn a_dialog_that_waits() {
+    let mut t = start();
+    let out =
+        t.send("?expand 0 app:c kind=color-dialog value=\"#336699\" parent=w title=Ink modal");
     has(&out, "+app-window p1-window title=Ink");
     has(&out, "parent=app:w modal sheet");
+    // It is as high as what is in it.
+    has(
+        &t.send("!resize 0 p1-column width=256 height=401.5"),
+        "height=402",
+    );
     let out = t.send("!press 0 p1-choose");
     has(&out, "!select 0 app:c value=\"#336699\"");
     let out = t.send("!press 1 p1-cancel");
     has(&out, "!close 0 app:c");
+}
+
+#[test]
+fn some_pages_and_parts() {
+    let mut t = start();
+    let out = t.send("?expand 0 app:c kind=color-picker pages=crayons parts=\"\"");
+    has(&out, "+view p1-page-crayons");
+    for part in ["p1-tabs", "p1-foot", "p1-row"] {
+        lacks(&out, part);
+    }
+    let out = t.send("?expand 1 app:c kind=color-picker pages=\"wheel,sliders\" parts=field alpha");
+    has(&out, "+button p1-tab-sliders");
+    has(&out, "+view p1-s-alpha");
+    has(&out, "+text-field p1-hex");
+    lacks(&out, "p1-tab-image");
+    lacks(&out, "p1-keep");
+    let out = t.send("?expand 2 app:c kind=color-picker disabled");
+    has(&out, "opacity-50");
+    has(
+        &t.send("!keydown 0 p1-wheel key=ArrowLeft"),
+        "handled=false",
+    );
+}
+
+#[test]
+fn pieces_in_step() {
+    let mut t = start();
+    t.send("?expand 0 app:h kind=color-slider channel=hue value=\"#ff0000\" group=ink");
+    t.send("?expand 1 app:s kind=color-slider channel=saturation group=ink class=\"h-40\" orientation=vertical");
+    let out = t.send("?expand 2 app:other kind=color-wheel value=\"#ffffff\"");
+    has(&out, "+view p3-piece");
+    // It has the color of the first one.
+    let half = "x=59 y=3 width=118 height=16 button=0";
+    let out = t.send(&format!("!pointerdown 0 p1-piece {half}"));
+    has(&out, "!ack pointerdown 0 handled=true capture=true");
+    has(&out, "!input 0 app:h value=\"#00ffff\"");
+    has(&out, "p2-piece-fill");
+    lacks(&out, "app:s");
+    lacks(&out, "p3-piece");
+    // Without a color, the hue stays the same.
+    let out = t.send("!keydown 0 p2-piece key=ArrowDown mod-shift");
+    has(&out, "!change 0 app:s value=\"#1");
+    t.send("?expand 3 app:s kind=color-slider channel=saturation group=ink disabled");
+    has(
+        &t.send("!keydown 1 p2-piece key=ArrowDown"),
+        "handled=false",
+    );
+}
+
+#[test]
+fn swatches_and_crayons() {
+    let mut t = start();
+    let out = t.send("?expand 0 app:s kind=color-swatches colors=\"#111111, #222222\"");
+    has(&out, "+view p1-swatch-1");
+    lacks(&out, "p1-swatch-2");
+    let out = t.send("!pointerdown 0 p1-swatch-1 button=0");
+    has(&out, "!change 0 app:s value=\"#222222\"");
+    let out = t.send("!keydown 0 p1-piece key=ArrowLeft");
+    has(&out, "value=\"#111111\"");
+    // What was just used
+    let out = t.send("?expand 1 app:r kind=color-swatches palette=recent");
+    has(&out, "+view p2-swatch-0");
+    let out = t.send("?expand 2 app:c kind=color-crayons");
+    has(&out, "+layer p3-piece-row-5");
+    let (x, y) = crayons::place(3);
+    let at = format!("x={} y={}", x + crayons::APART / 2.0, y + 26.0);
+    let out = t.send(&format!("!pointerdown 1 p3-piece {at} button=0"));
+    has(
+        &out,
+        &format!("app:c value=\"{}\"", crayons::color(3).hex()),
+    );
+    assert_eq!(t.pickers.cx.saved.uses(3), 1);
+}
+
+#[test]
+fn a_new_box() {
+    let mut t = start();
+    t.send("?expand 0 app:c kind=color-picker pages=crayons");
+    let (x, y) = crayons::place(3);
+    let at = format!("x={} y={}", x + crayons::APART / 2.0, y + 26.0);
+    // The name of what the pointer is on
+    let out = t.send(&format!("!pointermove 0 p1-box {at}"));
+    has(&out, crayons::ALL[3].0);
+    lacks(&t.send(&format!("!pointermove 1 p1-box {at}")), "p1-box");
+    has(&t.send("!pointerleave 0 p1-box"), "Choose a crayon");
+    let out = t.send("!pointerdown 0 p1-box button=2 client-x=5 client-y=6");
+    has(&out, "+menu-item p1-do-box");
+    has(&out, "disabled");
+    t.send("!close 0 p1-menu");
+    t.send(&format!("!pointerdown 1 p1-box {at} button=0"));
+    let out = t.send("!pointerdown 2 p1-box button=2 client-x=5 client-y=6");
+    lacks(&out, "disabled");
+    has(&t.send("!activate 0 p1-do-box"), "+button p1-new-box");
+    has(&t.send("!press 0 p1-old-box"), "+view p1-page-crayons");
+    assert_eq!(t.pickers.cx.saved.uses(3), 1);
+    t.send("!activate 1 p1-do-box");
+    t.send("!press 1 p1-new-box");
+    assert_eq!(t.pickers.cx.saved.uses(3), 0);
 }
 
 #[test]

@@ -11,7 +11,7 @@ installed. For daemons, programs from a terminal and those that attach themselve
 
 | Permission      | What it is about                                                      | First use |
 |-----------------|-----------------------------------------------------------------------|-----------|
-| `screen`        | `#observe` for `view`, `text`, `buffer` and so on, `?screenshot`, `?capture`, `#tap` for scrolling | asks |
+| `screen`        | `#observe` for `view`, `text`, `buffer` and so on, `?screenshot`, `?capture`, `?color` and `?pixels` of the `capture-tool`, `#tap` for scrolling | asks |
 | `control`       | Typing, clicking and taking the focus in others, and having an `ime`, `keyboard`, `pointer` or `seat` | asks |
 | `calendars`     | `calendar` objects, and requests about events                          | asks |
 | `reminders`     | `reminder-list` objects, and requests about reminders                  | asks |

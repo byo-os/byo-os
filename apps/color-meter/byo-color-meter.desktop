@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=Color Picker
-GenericName=Colors
-Comment=Find colors, keep them, and copy them for websites and programs
-Keywords=color;colour;palette;hex;rgb;crayon;eyedropper;contrast;
-Icon=org.byo.ColorPicker
-Exec=byo-color-picker
+Name=Color Meter
+GenericName=Colors of the screen
+Comment=See the color of anything on the screen, and copy it
+Keywords=color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast;
+Icon=org.byo.ColorMeter
+Exec=byo-color-meter
 Categories=Graphics;Utility;
-StartupWMClass=org.byo.ColorPicker
+StartupWMClass=org.byo.ColorMeter
 X-BYO-Protocol=true
 OnlyShowIn=BYO;

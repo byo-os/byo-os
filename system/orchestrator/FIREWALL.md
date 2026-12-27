@@ -117,6 +117,7 @@ click.
 | `app`        | Everyone. Has windows, menus, notifications, the clipboard and types with a dot. Doesn't type, click or take the focus for others, see what they show, or start programs |
 | `input`      | Input methods, keyboards on the screen, remote control                           |
 | `screen`     | Screen readers and recorders                                                     |
+| `color-meter`| Gets the few pixels around the pointer, with `capture-tool?pixels`               |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
 | `calendar`   | Knows what is in calendars and lists of reminders, and changes them              |
 | `contacts`   | Knows who is in address books, and changes them                                  |
