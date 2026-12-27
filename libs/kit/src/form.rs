@@ -123,6 +123,23 @@ pub fn wide_row(
     );
 }
 
+/// The same for what always needs all of the width, such as a gallery
+pub fn stacked_row(
+    id: &str,
+    label: &str,
+    note: &str,
+    page: &mut Page,
+    control: impl FnOnce(&mut Page),
+) {
+    put_row(
+        id,
+        label,
+        [("note", note), ("icon", ""), ("stacked", "true")],
+        page,
+        control,
+    );
+}
+
 /// A [`row`] with the names of an icon, as in `ICONS.md`
 pub fn row_with_icon(
     id: &str,

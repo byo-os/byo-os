@@ -203,7 +203,8 @@ impl Piece {
                     "{column} @{width}:flex-row @{width}:items-center {skin} \
                      @max-{width}:gap-2"
                 ),
-                format!("{what} @{width}:w-auto @{width}:flex-1 @{width}:min-w-0"),
+                // Something wide next to it leaves enough for a word or two.
+                format!("{what} @{width}:w-auto @{width}:flex-1 @{width}:min-w-24"),
             ),
         }
     }

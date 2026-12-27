@@ -229,6 +229,8 @@ impl App {
             val("height", "640"),
             val("min-width", "340"),
             val("min-height", "300"),
+            // The list at the side has all that is in them.
+            val("menus", "button"),
         ];
         let mut page = Page::new(());
         page.put_with("app-window", name, &window, |page| {

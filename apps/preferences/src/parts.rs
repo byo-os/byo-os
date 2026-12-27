@@ -1,8 +1,8 @@
 //! What pages are made of: cards with rows, and the controls in them.
 
 pub use byo_kit::form::{
-    card, card_with_note, label, plain_row, row, row_with_icon, select_as_wide, switch, wide_row,
-    with_own,
+    card, card_with_note, label, plain_row, row, row_with_icon, select_as_wide, stacked_row,
+    switch, wide_row, with_own,
 };
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;

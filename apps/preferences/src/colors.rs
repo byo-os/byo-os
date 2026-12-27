@@ -7,7 +7,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{button, card, row, wide_row};
+use crate::parts::{button, card, row, stacked_row};
 
 /// What the colors are called, in the order that `desktop-theme` has them in
 const ROLES: [&str; 14] = [
@@ -181,11 +181,11 @@ pub fn draw(theme: &[Prop], page: &mut Page) {
         .iter()
         .find(|c| c.id == now)
         .map_or("Custom", |c| c.name);
-    wide_row("combos", "Color scheme", name, page, |page| {
+    stacked_row("combos", "Color scheme", name, page, |page| {
         page.view("combos", "w-full flex flex-col gap-3 pt-1", |page| {
             page.view(
                 "combos-all",
-                "w-full flex flex-row flex-wrap gap-2",
+                "flex flex-row flex-wrap gap-2 -ml-0.5",
                 |page| {
                     for (i, one) in all.iter().enumerate() {
                         let class = "flex flex-col items-center gap-1 w-[76px]";

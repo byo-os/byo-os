@@ -837,7 +837,12 @@ impl Window {
         groups.iter().try_for_each(|g| self.draw_group(em, g))?;
         if self.has_menus_button() {
             let left = self.corners_of_groups().0.max(MENUS_GAP);
-            let top = ((self.around_buttons() - MENUS_BUTTON) / 2.0).round();
+            // As high as the title, which can go beyond the title bar
+            let raise = match self.title_bar() > 0.0 {
+                true => self.title_raise() / 2.0 + self.moved().1,
+                false => 0.0,
+            };
+            let top = ((self.around_buttons() - MENUS_BUTTON) / 2.0 - raise).round();
             self.draw_menus_button(em, left, top)?;
         }
         self.draw_badge(em)

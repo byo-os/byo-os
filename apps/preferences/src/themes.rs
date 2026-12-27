@@ -6,7 +6,7 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::parts::wide_row;
+use crate::parts::stacked_row;
 
 pub const OBSERVED: &str = "desktop-theme";
 
@@ -61,15 +61,20 @@ impl Themes {
         let first = mistakes.and_then(|m| m.lines().next());
         let note =
             first.map(|m| format!("Parts of this theme’s file are invalid and were ignored. {m}"));
-        wide_row("theme", "Theme", &note.unwrap_or_default(), page, |page| {
-            page.view("themes", "flex flex-row flex-wrap gap-3 pt-1", |page| {
-                preview(0, STANDARD, &ours(look), chosen.is_none(), page);
-                for (i, (_, theme)) in self.all.iter().enumerate() {
-                    let name = get(theme, "name").unwrap_or_default();
-                    let is_chosen = chosen.is_some_and(|c| get(c, "theme") == get(theme, "theme"));
-                    preview(i + 1, name, theme, is_chosen, page);
-                }
-            });
+        stacked_row("theme", "Theme", &note.unwrap_or_default(), page, |page| {
+            page.view(
+                "themes",
+                "flex flex-row flex-wrap gap-x-3 gap-y-4 pt-1 pb-3 -ml-[7px]",
+                |page| {
+                    preview(0, STANDARD, &ours(look), chosen.is_none(), page);
+                    for (i, (_, theme)) in self.all.iter().enumerate() {
+                        let name = get(theme, "name").unwrap_or_default();
+                        let is_chosen =
+                            chosen.is_some_and(|c| get(c, "theme") == get(theme, "theme"));
+                        preview(i + 1, name, theme, is_chosen, page);
+                    }
+                },
+            );
         });
     }
 
