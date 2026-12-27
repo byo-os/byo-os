@@ -17,7 +17,7 @@ controls = "share,alert,button,button-group,checkbox,slider,select,switch,radio-
 # What people work in, and what does something there if it is told to, such as `.paste` and `.do`
 contents = "web-view,file-view,file-browser,annotation-view,character-view,media-view"
 # What people have decided about apps
-decisions = "permission,permission-choice,permission-question,app-sandbox"
+decisions = "permission,permission-choice,permission-question,rules-question,app-sandbox"
 
 # What everyone gets, before their other rules
 [profile.app]
@@ -32,7 +32,10 @@ rules = [
   "deny  observe network,bluetooth-device,calendar,reminder-list,address-book",
   "deny  observe @decisions",
   # They change how everything looks, also what asks for permissions and passwords.
-  "deny  make    skin,palette,desktop-theme,display-settings",
+  "deny  make    skin,palette,desktop-theme,display-settings,screen-settings",
+  # Only the compositor has screens. More of them, and what is on one, are for `screens`.
+  "deny  make    screen,virtual-screen,screen-copy",
+  "deny  ask     screen?add,remove",
   "allow event   *!*",
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",
@@ -55,6 +58,8 @@ rules = [
   # This is for one's own objects, too, as it has what others show there. It can go to a view in
   # something of any type.
   "deny  ask     *?screenshot",
+  # Not a request, but `$view(…)` in a `background-image`: what a view of someone else looks like
+  "deny  ask     *?picture",
   # The same, but only a few pixels, or one that someone chooses
   "deny  ask     capture-tool?color,pixels",
   "deny  ask     @hardware?*",
@@ -65,6 +70,9 @@ rules = [
   "deny  ask     calendars,calendar,reminder-list?*",
   # Which places matter to someone. Those who show the weather also have servers asked for it.
   "deny  make    weather-viewer",
+  # They tell when something is dragged anywhere, and keep it from being dropped.
+  "deny  make    hold,drag-watcher",
+  "deny  ask     hold?*",
   "deny  observe weather,weather-place",
   "deny  ask     weather,weather-place?*",
   "deny  ask     contacts,address-book?*",
@@ -80,12 +88,18 @@ rules = [
   "deny  ask     session?output,type,size",
   # What an app may do is up to people.
   "deny  ask     session?decide",
+  # So are these rules, and what others were refused says what they do.
+  "deny  ask     session?rules,change-rules,try-rule,refused",
   # Where something is, such as for a menu next to it
   "allow ask     *?measure",
   # Files of others can be read through them, and their names say what someone has.
   "deny  make    file-source,file-mount,file-progress",
   "deny  observe file-mount,file-progress",
   "deny  ask     file-source?*",
+  # Which other computers someone uses, and what is open there
+  "deny  make    remote,remote-computer,remote-app",
+  "deny  observe remote,remote-computer,remote-app",
+  "deny  ask     remote,remote-computer,remote-app?*",
 ]
 
 # Input methods, keyboards on the screen, and remote control
@@ -95,7 +109,7 @@ rules = [
   "allow event   *!@typing,@pointing,focus,blur",
   "allow ask     @devices,@shown?*",
   # That is for `screen`. If something has both profiles, `screen` has to come later.
-  "deny  ask     *?screenshot",
+  "deny  ask     *?screenshot,picture",
   "allow ask     *?@focus",
 ]
 
@@ -108,6 +122,19 @@ rules = [
   "allow ask     @shown?capture,measure,frame,buffer-formats,selection,text-hit,text-move",
   "allow tap     *!scroll",
 ]
+
+# Shows screens somewhere else: gets one more, and what is on one that there is, see SCREENS.md
+[profile.screens]
+rules = ["allow make virtual-screen,screen-copy"]
+
+# Changes how many screens there are, if they are windows
+[profile.screen-count]
+rules = ["allow ask screen?add,remove"]
+
+# Shows small pictures of the windows of others, but can't get what is in them, see “Pictures of views” in
+# ../../compositor/LAYERS.md
+[profile.previews]
+rules = ["allow ask view?picture"]
 
 # Shows the pixels around the pointer
 [profile.color-meter]
@@ -170,6 +197,11 @@ rules = [
   "allow make    on-top",
 ]
 
+# Shows these rules, tries them out, and asks for changes, which someone has to agree to in a question of
+# `byo-permissions`. Only `byo-rules` has it.
+[profile.rules]
+rules = ["allow ask session?rules,change-rules,try-rule,refused"]
+
 # Gets to know passwords once their file is unlocked, and changes them
 [profile.passwords]
 rules = ["allow ask vaults,vault?*"]
@@ -193,6 +225,40 @@ rules = ["allow all"]
 [profile.file-source]
 rules = ["allow make file-source,file-mount,file-progress"]
 
+# Connects to other computers, and opens their apps
+[profile.computers]
+rules = ["allow observe remote,remote-computer,remote-app", "allow ask remote,remote-computer,remote-app?*"]
+
+# Apps of other computers, which are here as `byo-remote-run`, see services/remote/REMOTE.md. They are nobody's to trust,
+# so it is said what they may, and all else isn't possible. Paths in what they say are already those of their own computer
+# when it gets here. What works with files or websites of this one, or with its memory, isn't in the list.
+[profile.remote]
+rules = [
+  "deny  make    *",
+  "deny  claim   *",
+  "deny  handle  *?*",
+  "deny  observe *",
+  "deny  tap     *!*",
+  "deny  event   *!*",
+  "deny  ask     *?*",
+  "deny  start   *",
+  "deny  end     *",
+  "deny  set     *",
+  "allow make    view,text,layer,window,tty,state,app,app-window,document-title,app-actions,command,commands",
+  "allow make    menu,menu-*,popup,alert,icon,text-field,button,button-group,checkbox,slider,scrollbar,scroll-view",
+  "allow make    list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper",
+  "allow make    progress-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-*",
+  "allow make    file-view,file-browser,file-dialog,file-icon,thumbnail,file-preview",
+  "allow make    color-*,font-well,font-dialog,font-view,character-view",
+  "allow make    clipboard,clipboard-item,drag,setting,task,tray-item,media-player,*.*",
+  "allow observe appearance,theme,key-bindings,opener",
+  # People are asked, as for all other apps.
+  "usual make    notification,shortcut",
+  "usual observe clipboard",
+  "usual ask     clipboard,clipboard-item,drag?paste",
+  "usual ask     *?measure",
+]
+
 # -- What people decide about -----------------------------------------------------------------
 #
 # If an app wants something that one of these covers, and it isn't one of ours, someone is asked. See
@@ -205,6 +271,7 @@ question = "see and record your screen"
 icon = "sf:rectangle.dashed.badge.record fd:video-display"
 covers = [
   "observe @shown",
+  "make virtual-screen,screen-copy",
   "ask *?screenshot",
   "ask capture-tool?color,pixels",
   "ask @shown?capture,selection,text-hit,text-move,frame,buffer-formats",
@@ -342,6 +409,11 @@ sandbox = "small"
 profile = "weather"
 
 [[match]]
+process = "app-byo-rules*"
+sandbox = "small"
+profile = "rules"
+
+[[match]]
 process = "app-byo-clipboard-history*"
 profile = "clipboard-history"
 
@@ -358,5 +430,13 @@ process = "app-byo-color-meter*"
 profile = "color-meter"
 
 [[match]]
+process = "app-byo-remote-apps*"
+profile = "computers"
+
+[[match]]
+process = "app-remote_*"
+profile = "remote"
+
+[[match]]
 process = "app-byo-preferences*"
-profile = "permissions"
+profile = ["permissions", "screen-count"]

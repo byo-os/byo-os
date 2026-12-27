@@ -41,12 +41,24 @@ pub struct Question<'a> {
     pub program: &'a str,
     /// It is asked again anyway, so there is no answer for ever.
     pub is_once: bool,
+    /// If it is about the rules of the orchestrator, instead of a permission
+    pub change: Option<Change<'a>>,
     /// It was there for long enough to be read.
     pub is_ready: bool,
     /// How much larger text is than usual
     pub text_scale: f32,
     /// How many others wait
     pub more: usize,
+}
+
+/// Rules that would be others, each with what it is for, as the orchestrator says
+pub struct Change<'a> {
+    pub added: Vec<&'a str>,
+    pub removed: Vec<&'a str>,
+    /// Some would have another order.
+    pub is_moved: bool,
+    /// What can happen with it
+    pub warnings: Vec<&'a str>,
 }
 
 pub fn root(number: u32) -> String {
@@ -86,6 +98,9 @@ pub fn question(of: &Question, page: &mut Page) {
         page.text(&format!("title-{number}"), &title, TITLE);
         page.text(&format!("note-{number}"), of.note, NOTE);
         page.text(&format!("program-{number}"), &cut(of.program, 200), PROGRAM);
+        if let Some(change) = &of.change {
+            rules(number, change, page);
+        }
         buttons(of, page);
         let more = match of.more {
             0 => String::new(),
@@ -97,6 +112,43 @@ pub fn question(of: &Question, page: &mut Page) {
         page.view(&format!("more-box-{number}"), class, |page| {
             page.text(&format!("more-{number}"), &more, PROGRAM);
         });
+    });
+}
+
+/// All that would change, as nobody can agree to what they don't see. What it leads to comes first.
+fn rules(number: u32, of: &Change, page: &mut Page) {
+    for (i, warning) in of.warnings.iter().enumerate() {
+        let class = "w-full text-sm text-warning text-center";
+        page.text(&format!("warning-{number}-{i}"), warning, class);
+    }
+    // There can be many, and the buttons have to stay on the screen.
+    let outside = "w-full max-h-56 shrink-0 rounded-card bg-surface border border-line";
+    let inside = "flex-col gap-1 p-3";
+    page.scroll(&format!("rules-{number}"), outside, inside, |page| {
+        for (name, title, lines) in [
+            ("added", "Add", &of.added),
+            ("removed", "Remove", &of.removed),
+        ] {
+            if !lines.is_empty() {
+                let class = "w-full text-xs font-semibold text-fg-muted";
+                let count = lines.len();
+                let rules = if count == 1 { "rule" } else { "rules" };
+                let title = format!("{title} {count} {rules}");
+                page.text(&format!("{name}-{number}"), &title, class);
+            }
+            for (i, line) in lines.iter().enumerate() {
+                let class = "w-full text-xs font-mono text-fg break-words";
+                page.text(&format!("{name}-{number}-{i}"), line, class);
+            }
+        }
+        if of.is_moved {
+            let class = "w-full text-xs text-fg";
+            page.text(
+                &format!("moved-{number}"),
+                "Change the order of rules",
+                class,
+            );
+        }
     });
 }
 
@@ -132,7 +184,7 @@ fn buttons(of: &Question, page: &mut Page) {
     // None of them is the one that Enter means, as someone may be writing just now.
     let answers = [
         ("deny", "Don’t Allow", true),
-        ("once", "Allow Once", true),
+        ("once", "Allow Once", of.change.is_none()),
         ("allow", "Allow", !of.is_once),
     ];
     let answers: Vec<_> = answers.into_iter().filter(|a| a.2).collect();

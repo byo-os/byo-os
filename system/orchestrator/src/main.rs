@@ -5,6 +5,7 @@ use tracing::{error, info};
 use byo_orchestrator::channel::tracked_unbounded_channel;
 use byo_orchestrator::config::{Config, ProcessConfig};
 use byo_orchestrator::firewall::Access;
+use byo_orchestrator::people;
 use byo_orchestrator::permissions::Permissions;
 use byo_orchestrator::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use byo_orchestrator::router::{Router, RouterMsg};
@@ -18,8 +19,13 @@ async fn main() {
 
     info!("byo-orchestrator starting");
 
-    // Parse CLI: `byo-orchestrator [command [args...]]`
-    let cli_args: Vec<String> = std::env::args().skip(1).collect();
+    // Parse CLI: `byo-orchestrator [--safe] [command [args...]]`
+    let mut cli_args: Vec<String> = std::env::args().skip(1).collect();
+    let mut is_safe = std::env::var("BYO_SAFE").is_ok_and(|v| !matches!(v.as_str(), "" | "0"));
+    if cli_args.first().is_some_and(|a| a == "--safe") {
+        cli_args.remove(0);
+        is_safe = true;
+    }
     let app_command = if !cli_args.is_empty() {
         Some(cli_args)
     } else {
@@ -83,6 +89,7 @@ async fn main() {
 
     let mut supervisor = Supervisor::new(config.process, Timing::default(), 2, router_tx);
     supervisor.guard(config.firewall);
+    supervisor.listen_to_people(people::default_file(), is_safe);
     #[cfg(unix)]
     if let Some(profiles) = config.attach.profiles() {
         match byo_orchestrator::attach::Door::open_default() {

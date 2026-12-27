@@ -29,6 +29,7 @@ They come in this order:
 2. those of each `[[match]]` for its name
 3. its `profile`, or several, each after those that it has in `include`
 4. `rules` of the process in `system.toml`
+5. [those of people](#rules-of-people) for the process. Theirs for a profile come right after the ones of that profile
 
 A profile that is there several times only counts the first time.
 
@@ -45,7 +46,7 @@ compositor sends events there. See [`PERMISSIONS.md`](PERMISSIONS.md#only-people
 
 ## Rules
 
-`allow` or `deny`, what it is about, and what it is done to:
+`allow` or `deny`, what it is about, and what it is done to. Profiles can also have [`usual`](#apps-of-other-computers).
 
 | Rule                             | About                                                        |
 |----------------------------------|--------------------------------------------------------------|
@@ -105,12 +106,17 @@ Another program that shows menus needs `allow event menu-item!activate`, too.
 
 ### What everything looks like
 
-`deny make skin,palette,desktop-theme,display-settings` is for everyone but `byo-settings`, as they also change what asks for permissions and
+`deny make skin,palette,desktop-theme,display-settings,screen-settings` is for everyone but `byo-settings`, as they also change what asks for permissions and
 passwords. It takes only [what can't hide anything](../../assets/themes/THEMES.md#what-a-skin-can-have) from the files of themes.
 
 The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is not the compositor that sends these. What someone
 presses in `byo-popups` comes from there. An app that gets such an event may paste right after it without being asked, as after a
 click.
+
+### What someone drags
+
+`deny make hold,drag-watcher` is for everyone but `byo-shelf`. A [`drag-watcher`](../compositor/CLIPBOARD.md#holding) hears of all
+that is dragged, wherever it is, and a `hold` keeps it from ending.
 
 ## Profiles
 
@@ -122,6 +128,9 @@ click.
 | `app`        | Everyone. Has windows, menus, notifications, the clipboard and types with a dot. Doesn't type, click or take the focus for others, see what they show, or start programs |
 | `input`      | Input methods, keyboards on the screen, remote control                           |
 | `screen`     | Screen readers and recorders                                                     |
+| `screens`    | Has screens of its own, and sees what is on others, see [`SCREENS.md`](../compositor/SCREENS.md). Remote desktops need `input`, too |
+| `screen-count`| Opens and closes screens that are windows                                       |
+| `previews`   | Shows [what windows of others look like](../compositor/LAYERS.md#pictures-of-views), with `$view(id)`. That counts as `ask view?picture`. It doesn't get to know what is in them |
 | `color-meter`| Gets the few pixels around the pointer, with `capture-tool?pixels`               |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
 | `calendar`   | Knows what is in calendars and lists of reminders, and changes them              |
@@ -130,13 +139,35 @@ click.
 | `people`     | Only finds whom someone means, their pictures and birthdays                      |
 | `clipboard-history` | Shows what was copied before                                               |
 | `permissions`| Asks people what apps may do, and changes that                                   |
+| `rules`      | Shows all of these rules and what was refused, and asks for [changes](#rules-of-people). Only for `byo-rules` |
 | `passwords`  | Gets to know passwords once their file is unlocked, and changes them             |
 | `fonts`      | Installs, removes and disables fonts                                             |
 | `file-source`| Shows files of other places in Files, such as what is in archives                |
 | `hardware`   | Changes the volume, brightness and so on, and knows and joins networks           |
 | `lock`       | Locks the screen, and opens it again                                             |
 | `console`    | Shows [consoles](SESSION.md#consoles) of apps, and types there                  |
+| `computers`  | Shows the other computers of `byo-remote`, connects to them and opens their apps |
+| `remote`     | [Apps of other computers](#apps-of-other-computers). Only what the profile says  |
 | `compositor` | May do everything                                                                |
+
+### Apps of other computers
+
+Processes that are called `app-remote_…` have the profile `remote`: [`byo-remote-run`](../../services/remote/REMOTE.md), which passes on what an app of
+another computer says. It isn't one of our apps then, whatever program it is. All other profiles add something to `app`. This one denies everything
+first, and then allows what a window needs: views, controls, menus and dialogs, its own clipboard, and views of files, which only show those of its
+own computer. So it can't start programs, open files or websites here, see other windows or apps, claim or handle anything, or share memory.
+
+For some things, it should be as for all other apps, so that people are asked. That is what `usual` is for, a third word next to `allow` and
+`deny`: whatever the rules for everyone say, as if there were none after those.
+
+```toml
+"deny  make  *",
+"usual make  notification,shortcut",
+"usual ask   clipboard,clipboard-item,drag?paste",
+```
+
+A click in a window of such an app isn't an answer to whether it may read the clipboard, as it would be [for others](PERMISSIONS.md).
+`remote`, `remote-computer` and `remote-app` are only for `byo-remote`, `byo-windows` and the app Remote Apps, as they say which computers someone uses.
 
 Programs that others start with `?start` aren't in `system.toml`, but can be in a `[[match]]`,
 by the name of the process:
@@ -150,11 +181,77 @@ profile = "input"
 Those that attach themselves (see [`SESSION.md`](SESSION.md)) are called `attached-1` and so on.
 `attach = "screen"` gives all of them a profile.
 
+## Rules of people
+
+People can add rules with [Protocol Firewall](../../apps/rules/RULES.md) (`byo-rules`), or by hand. They are in
+`~/.config/byo-os/rules.toml`, and `system.toml` stays as it is:
+
+```toml
+[[rule]]
+process = "app-org_notes"
+rule = "allow tap view!keydown"
+program = "/usr/bin/notes"
+
+[[rule]]
+profile = "app"
+rule = "deny make shortcut"
+off = true
+```
+
+Each has a `process` or a `profile`. `process` can have `*` in it, and is the name of a process or that of an app without its number. With
+`program`, what the rule allows is only for that program, and not for another one by the same name. What it denies is for both.
+
+The file is read at the start. Mistakes in it never keep anything from starting: a rule that makes no sense isn't used, and is in
+the log and in the app. Changes from the app count at once, also for programs that run: what they have claimed, observed, tapped or made
+and may not have any more is taken away. What was refused before has to be asked for again, so most programs have to be reopened
+to get more.
+
+### Why no program can add one
+
+Whoever could do that could give itself everything. So a request changes nothing by itself:
+
+1. Only a program with the profile `rules` may send `?change-rules`, and only `byo-rules` has that.
+2. The orchestrator reads the new rules with the same parser as those in `system.toml`. If one has a mistake, nothing happens.
+3. It works out by itself what is different and what that can lead to, and makes a `rules-question` with it. So what people see
+   doesn't come from the app.
+4. `byo-permissions` shows it like the question for a [permission](PERMISSIONS.md), with [`only-people`](PERMISSIONS.md#only-people), so
+   nothing can press the button or cover it.
+5. Only an answer from the process `permissions` counts. This is not a rule, so neither `log-only` nor a profile changes
+   it. Everything but `allow` is a no. The question is gone if whoever has asked ends.
+
+What this depends on can't be given away either. A rule of people that says one of these by its name is a mistake, and one such as
+`allow all` doesn't include them. Only `system.toml` can allow them:
+
+| Not possible | As one could |
+|---|---|
+| `ask session?decide,rules,change-rules,try-rule,refused` | change rules, or know them |
+| `make on-top,lock`, `make` and `observe` of `@decisions` | cover the question, or make one |
+| `claim` of types without a dot | draw the buttons in it |
+| `handle` for `session` and `@decisions` | get what is meant for the orchestrator |
+
+### Not locking oneself out
+
+- What people deny doesn't count for what the desktop can't do without: `apps`, `compositor`, `controls`, `icons`, `launcher`,
+  `menus`, `panel`, `permissions`, `popups`, `settings`, `text`, `windows`, all with the profile `compositor`, and `byo-rules`.
+- `byo-orchestrator --safe`, `byo-session --safe` or `BYO_SAFE=1` starts without the rules of people. They are still in the app, to be corrected.
+- `rules.toml.old` is what was there before the last change.
+
+### For the app
+
+These are for `orchestrator:session`, with the profile `rules`:
+
+| Request | Answer |
+|---|---|
+| `?rules` | `content`: TOML with all programs, profiles, sets and rules of people, see [`report.rs`](src/report.rs), and `revision` in it |
+| `?change-rules rules=… revision=…` | `revision` once someone has agreed, or `error`: `not-allowed`, `busy`, `changed` if it was made from an older `revision`, `nobody-to-ask`, `not-saved`, or what is wrong with a rule |
+| `?try-rule process=… action=event what=view part=click to=…` | `allowed` (`true`, `false` or `ask`), `by` (`own`, `permission`, `process`, `profile`, `people` or `nothing`), and the `rule`, `profile` or `permission`. With `rules`, as if people had these |
+| `?refused after=…` | `content`: TOML with what was refused after that number, see [`journal.rs`](src/journal.rs), and `last`. It comes as soon as there is something, once a second at most. With `allowed`, also what was allowed, which is only recorded while someone asks for it |
+
 ## What happens to the rest
 
-It is in the log: `'notes' may not: ask view?capture to mail`. To see what a program needs,
+It is in the log: `'notes' may not: ask view?capture to mail`, and in Protocol Firewall under “Activity”. To see what a program needs,
 `log-only = true` at the top of `system.toml` allows everything, and only writes that. Mistakes
-in rules are found at the start, and nothing starts then.
+in rules of `system.toml` are found at the start, and nothing starts then.
 
 - Pragmas do nothing.
 - Events get `!ack … handled=false`, and requests `error=unhandled`, as if nobody was there. If it was a person
@@ -171,7 +268,7 @@ doesn't give it to input methods either. Terminals do this while a program asks 
 ## What this doesn't do
 
 - Programs of the same person on this machine can get around it in other ways, such as with a
-  debugger or by changing `system.toml`. It holds for programs on another machine, in a sandbox,
+  debugger or by changing `system.toml` or `rules.toml`, which count from the next start. It holds for programs on another machine, in a sandbox,
   or of someone else.
 - Some things are open to everyone in `app`, as apps need them: opening files and apps (`opener?open`,
   `application?launch`), and putting views into objects of others. Daemons and programs from a terminal can also paste

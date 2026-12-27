@@ -2,6 +2,7 @@
 
 use crate::*;
 use byo_orchestrator::firewall::{Firewall, Profiles};
+use byo_orchestrator::people::Own;
 
 /// A compositor, an app, and a program that may do nothing.
 async fn setup() -> (
@@ -84,6 +85,51 @@ async fn nobody_else_can_see_it() {
     send_byo(&mut router, ProcessId(3), "#claim org.x.Map").await;
     send_byo(&mut router, ProcessId(2), "+org.x.Map m").await;
     assert!(drain(&mut other).contains("?expand 0 app:m"));
+}
+
+#[tokio::test]
+async fn what_is_drawn_for_others_has_the_same_rules() {
+    let (mut router, mut compositor, _app, mut other) = setup().await;
+    send_byo(&mut router, ProcessId(3), "#claim org.x.Map").await;
+    send_byo(&mut router, ProcessId(2), "+org.x.Map m").await;
+    assert!(drain(&mut other).contains("?expand 0 app:m"));
+    let answer = ".expand 0 { +view root { +ime spy +view inner } }";
+    send_byo(&mut router, ProcessId(3), answer).await;
+    let seen = drain(&mut compositor);
+    assert!(
+        seen.contains("other:root") && seen.contains("other:inner"),
+        "{seen}"
+    );
+    assert!(!seen.contains("+ime"), "{seen}");
+}
+
+#[tokio::test]
+async fn pictures_of_others_are_for_a_few() {
+    let (mut router, mut compositor, _app, _other) = setup().await;
+    let commands = "+view a background-image=\"$view(app:shell)\" title=\"$view(x)\"
+        +view b background-image=\"$view(a)\"";
+    send_byo(&mut router, ProcessId(3), commands).await;
+    let seen = drain(&mut compositor);
+    assert!(!seen.contains("app:shell"), "{seen}");
+    assert!(
+        seen.contains("$view(x)") && seen.contains("$view(other:a)"),
+        "{seen}"
+    );
+    // What is left of it doesn't become another one.
+    let commands = "+view c background-image=\"$vie$view(app:x)w(app:shell)\"";
+    send_byo(&mut router, ProcessId(3), commands).await;
+    let seen = drain(&mut compositor);
+    assert!(!seen.contains("$view(app:shell)"), "{seen}");
+
+    let (mut launcher, _launcher_rx) = mock_process(4, "launcher");
+    let previews = Profiles::One("previews".into());
+    launcher.access = Firewall::built_in()
+        .access("launcher", &[], &previews)
+        .unwrap();
+    router.add_process(launcher);
+    let commands = "+view a background-image=\"$view(app:shell)\"";
+    send_byo(&mut router, ProcessId(4), commands).await;
+    assert!(drain(&mut compositor).contains("$view(app:shell)"));
 }
 
 #[tokio::test]
@@ -181,4 +227,41 @@ async fn nobody_else_gets_pictures_of_the_screen() {
     assert!(seen.contains("?screenshot 1 app:shell"), "{seen}");
     send_byo(&mut router, ProcessId(1), ".screenshot 0 width=1").await;
     assert!(drain(&mut answers).contains(".screenshot 0 width=1"));
+}
+
+#[tokio::test]
+async fn other_rules_count_at_once() {
+    let (mut router, mut compositor, mut app, mut other) = setup().await;
+    let access = |rules: &[&str]| {
+        let mut firewall = Firewall::built_in();
+        let owns = rules.iter().map(|rule| Own {
+            process: "other".into(),
+            rule: (*rule).into(),
+            ..Own::default()
+        });
+        let mistakes = firewall.set_people(&owns.collect::<Vec<_>>());
+        assert!(mistakes.iter().all(String::is_empty), "{mistakes:?}");
+        firewall.access("other", &[], &Profiles::None).unwrap()
+    };
+    let other_id = ProcessId(3);
+    // It may see more, but only if it asks again.
+    router.set_access(other_id, access(&["allow observe tty", "allow make ime"]));
+    send_byo(
+        &mut router,
+        other_id,
+        "#observe tty +ime i #claim org.x.Map",
+    )
+    .await;
+    assert!(drain(&mut other).contains("+tty app:t"));
+    assert!(drain(&mut compositor).contains("+ime other:i"));
+    // All of it is taken away.
+    router.set_access(other_id, access(&["deny claim *"]));
+    assert!(drain(&mut other).contains("-tty app:t"));
+    assert!(drain(&mut compositor).contains("-ime other:i"));
+    send_byo(&mut router, ProcessId(2), "@tty t x=1 +org.x.Map m").await;
+    assert_eq!(drain(&mut other), "");
+    // What it has made is there again.
+    router.set_access(other_id, access(&["allow make ime"]));
+    assert!(drain(&mut compositor).contains("+ime other:i"));
+    drain(&mut app);
 }

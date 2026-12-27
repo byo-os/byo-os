@@ -8,6 +8,7 @@
 
 use std::collections::HashMap;
 use std::collections::VecDeque;
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -23,14 +24,17 @@ use crate::attach::Door;
 use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::config::ProcessConfig;
 use crate::console::{Console, Told};
-use crate::firewall::{Access, Action, Firewall, Profiles};
+use crate::firewall::{Access, Action, Firewall, Place, Profiles, Says, is_kept};
+use crate::journal::Entries;
+use crate::people::{self, Difference, Own};
 use crate::permissions::{self, App, find_program};
 #[cfg(unix)]
 use crate::process::attach_process;
 use crate::process::{Exit, Process, ProcessId, ProcessKind, WriteMsg, signal, spawn_process};
+use crate::report::{ProfileRules, Report, Runs};
 use crate::router::{Router, RouterMsg};
 use crate::sandbox::{self, Sandbox};
-use crate::session::{self, Ask, Decision, Environment, Program, Tell};
+use crate::session::{self, Ask, Decision, Environment, Program, Tell, Trial};
 
 /// How often a process may crash in a row before it counts as broken.
 const MAX_CRASHES: u32 = 5;
@@ -74,6 +78,40 @@ impl Timing {
         let factor = 2u32.saturating_pow(crashes.saturating_sub(1));
         self.first.saturating_mul(factor).min(self.longest)
     }
+}
+
+/// How many can wait for what others are refused
+const MOST_WATCHERS: usize = 8;
+
+/// The rules that people have added, see `people.rs`
+#[derive(Default)]
+struct People {
+    file: Option<PathBuf>,
+    owns: Vec<Own>,
+    /// What is wrong with each, or nothing
+    mistakes: Vec<String>,
+    /// What is wrong with the file
+    trouble: String,
+    /// How often they were changed
+    revision: u64,
+    /// They don't count until the next start, as something doesn't work with them.
+    is_safe: bool,
+}
+
+/// Rules that someone has to agree to, and the request for them
+struct Change {
+    kind: String,
+    seq: u64,
+    question: String,
+    owns: Vec<Own>,
+}
+
+/// A request for what was refused, which waits until there is something new
+struct Watcher {
+    kind: String,
+    seq: u64,
+    after: u64,
+    with_allowed: bool,
 }
 
 /// Why the orchestrator ends.
@@ -175,6 +213,11 @@ pub struct Supervisor {
     has_no_sandbox: bool,
     /// Those that have to be gone by then
     leaving: Vec<(ProcessId, Instant)>,
+    people: People,
+    change: Option<Change>,
+    /// For the IDs of questions
+    changes: u64,
+    watchers: Vec<Watcher>,
 }
 
 impl Supervisor {
@@ -208,30 +251,98 @@ impl Supervisor {
             guests: 0,
             has_no_sandbox: false,
             leaving: Vec::new(),
+            people: People::default(),
+            change: None,
+            changes: 0,
+            watchers: Vec::new(),
         }
     }
 
-    /// Have more rules than those that are there anyway.
+    /// Have more rules than those that are there anyway. Before those of people.
     pub fn guard(&mut self, firewall: Firewall) {
         self.firewall = Firewall::built_in().with(firewall);
     }
 
-    fn access(&self, name: &str, rules: &[String], profiles: &Profiles) -> Access {
-        let access = self.firewall.access(name, rules, profiles);
-        access.unwrap_or_else(|e| {
-            // The configuration was checked for this.
-            error!("{e}");
-            Access::none()
-        })
+    /// Have the rules that people have added, which are in this file. If it `is_safe`, they are only
+    /// shown. Nothing in it can keep us from going on.
+    pub fn listen_to_people(&mut self, file: Option<PathBuf>, is_safe: bool) {
+        let content = file.as_ref().map(std::fs::read_to_string);
+        let (owns, trouble) = match content {
+            Some(Ok(content)) => people::read(&content),
+            Some(Err(e)) if e.kind() != std::io::ErrorKind::NotFound => (Vec::new(), e.to_string()),
+            _ => (Vec::new(), String::new()),
+        };
+        if !trouble.is_empty() {
+            error!("not all rules of people can be used: {trouble}");
+        }
+        self.people = People {
+            file,
+            trouble,
+            is_safe,
+            ..People::default()
+        };
+        self.have_people(owns);
+        for (own, mistake) in self.people.owns.iter().zip(&self.people.mistakes) {
+            if !mistake.is_empty() {
+                error!("a rule for '{}' isn't used: {mistake}", own.subject());
+            }
+        }
+        if is_safe {
+            warn!("the rules of people don't count until the next start");
+        }
+    }
+
+    fn have_people(&mut self, owns: Vec<Own>) {
+        self.people.mistakes = self.firewall.set_people(&owns);
+        if self.people.is_safe {
+            self.firewall.set_people(&[]);
+        }
+        self.people.owns = owns;
+    }
+
+    fn access(
+        &self,
+        name: &str,
+        app: Option<App>,
+        rules: &[String],
+        profiles: &Profiles,
+    ) -> Access {
+        access_by(&self.firewall, name, app, rules, profiles)
     }
 
     /// What a service may do, by the name of its process
     fn access_of(&self, name: &str) -> Option<Access> {
         let service = self.services.iter().find(|s| s.config.name == name)?;
         let config = &service.config;
-        let mut access = self.access(name, &config.rules, &config.profile);
-        access.app = config.app.clone().map(Arc::new);
-        Some(access)
+        Some(self.access(name, config.app.clone(), &config.rules, &config.profile))
+    }
+
+    /// The same for all that run, with these rules
+    fn access_with(&self, firewall: &Firewall, name: &str, app: Option<App>) -> Access {
+        let service = self.services.iter().find(|s| s.config.name == name);
+        if let Some(config) = service.map(|s| &s.config) {
+            let app = config.app.clone();
+            return access_by(firewall, name, app, &config.rules, &config.profile);
+        }
+        access_by(firewall, name, app, &[], &self.guest_profiles(name))
+    }
+
+    /// The profiles of a program that has attached itself
+    fn guest_profiles(&self, name: &str) -> Profiles {
+        let is_guest = self.attached.iter().any(|(_, n)| n == name);
+        #[cfg(unix)]
+        let profiles = self.door.as_ref().map(|(_, p)| p.clone());
+        #[cfg(not(unix))]
+        let profiles: Option<Profiles> = None;
+        profiles.filter(|_| is_guest).unwrap_or_default()
+    }
+
+    /// The rules are others now, for everything that runs already, too.
+    fn refresh(&self, router: &mut Router) {
+        for (id, name) in router.guarded() {
+            let app = router.app_of(id).map(|a| App::clone(&a));
+            router.set_access(id, self.access_with(&self.firewall, &name, app));
+        }
     }
 
     /// Let programs attach themselves. All that start from here are told where.
@@ -267,9 +378,9 @@ impl Supervisor {
             .as_ref()
             .map(|(_, p)| p.clone())
             .unwrap_or_default();
-        let mut access = self.access(&name, &[], &profiles);
         // An app doesn't get around what was decided about it by coming back this way.
-        access.app = pid.and_then(|p| self.app_of_group(p)).map(Arc::new);
+        let app = pid.and_then(|p| self.app_of_group(p));
+        let access = self.access(&name, app, &[], &profiles);
         let process = attach_process(id, name.clone(), stream, access, router_tx);
         router.add_process(process);
         let mut props = vec![Prop::flag("attached")];
@@ -373,6 +484,7 @@ impl Supervisor {
             self.start_due(router, Instant::now());
             self.forget_guests(router);
             self.end_overdue(Instant::now());
+            self.forget_change(router);
             if let Some(end) = self.end {
                 return end;
             }
@@ -405,7 +517,10 @@ impl Supervisor {
                     let () = stream;
                 }
                 Some(written) = self.written.1.recv() => self.add_output(written, router),
-                now = ticks.tick() => router.check_timeouts(now.into_std()),
+                now = ticks.tick() => {
+                    router.check_timeouts(now.into_std());
+                    self.tell_watchers(router);
+                }
                 () = tokio::time::sleep_until(next_start.unwrap_or_else(Instant::now).into()),
                     if next_start.is_some() => {}
             }
@@ -522,6 +637,8 @@ impl Supervisor {
                 let is_it = matches!(s.state, State::Running { id, .. } if Some(id) == sender);
                 is_it.then(|| s.config.name.clone())
             });
+            let is_asker = sender.as_deref() == Some(permissions::ASKER);
+            let asked_by = sender.clone().unwrap_or_default();
             let may = sender.is_some_and(|name| {
                 let access = self.access_of(&name);
                 let what = match &asked {
@@ -530,7 +647,15 @@ impl Supervisor {
                         (Action::End, process.clone().unwrap_or_default())
                     }
                     // The router has asked for these.
-                    Ok(Ask::Output { .. } | Ask::Decide(_)) | Err(_) => return true,
+                    Ok(
+                        Ask::Output { .. }
+                        | Ask::Decide(_)
+                        | Ask::Rules
+                        | Ask::ChangeRules { .. }
+                        | Ask::Try(_)
+                        | Ask::Refused { .. },
+                    )
+                    | Err(_) => return true,
                 };
                 access.is_some_and(|a| a.may(&name, what.0, &what.1, "", ""))
             });
@@ -540,7 +665,42 @@ impl Supervisor {
                 Ok(Ask::End { process, force }) => {
                     self.end_program(process.as_deref(), force, router)
                 }
+                // Only a person in front of the question can agree to that, and it is there only.
+                Ok(Ask::Decide(Decision::Answer { question, answer }))
+                    if question.contains(people::QUESTION) =>
+                {
+                    match is_asker {
+                        true => self.decide_rules(&question, &answer, router),
+                        false => Err("not-allowed".to_owned()),
+                    }
+                }
                 Ok(Ask::Decide(decision)) => self.decide(decision, router),
+                Ok(Ask::Rules) => self.report(router),
+                Ok(Ask::Try(trial)) => self.try_rule(&trial, router),
+                Ok(Ask::ChangeRules { rules, revision }) => {
+                    match self.plan_change(&rules, revision, router) {
+                        Ok(None) => Ok(vec![Prop::val("revision", revision.to_string())]),
+                        Ok(Some((owns, difference))) => {
+                            let request = (kind, seq);
+                            self.ask_people(request, &asked_by, owns, &difference, router);
+                            continue;
+                        }
+                        Err(e) => Err(e),
+                    }
+                }
+                Ok(Ask::Refused {
+                    after,
+                    with_allowed,
+                }) if self.watchers.len() < MOST_WATCHERS => {
+                    self.watchers.push(Watcher {
+                        kind,
+                        seq,
+                        after,
+                        with_allowed,
+                    });
+                    continue;
+                }
+                Ok(Ask::Refused { .. }) => Err("busy".to_owned()),
                 Ok(Ask::Output { .. }) => Err("not-found".to_owned()),
                 Err(e) => Err(e.to_owned()),
             };
@@ -627,6 +787,269 @@ impl Supervisor {
         };
         router.decided(answered);
         Ok(Vec::new())
+    }
+
+    // -- The rules of people ----------------------------------------------------
+
+    /// All that there is to know about the rules
+    fn report(&self, router: &Router) -> Result<Vec<Prop>, String> {
+        let runs = |name: &str, app: Option<&App>, rules: &[String], own: &Profiles| {
+            let order = self.firewall.order(name, own);
+            let order = order.map(|(o, _)| o).unwrap_or_default().into_iter();
+            Runs {
+                name: name.to_owned(),
+                app: app.map(|a| a.id.clone()).unwrap_or_default(),
+                program: app.map(|a| a.program.clone()).unwrap_or_default(),
+                is_ours: app.is_none_or(|a| a.is_ours),
+                is_kept: is_kept(name, app, own),
+                profiles: order.map(str::to_owned).collect(),
+                matched: self.firewall.matching(name).cloned().collect(),
+                rules: rules.to_vec(),
+                ..Runs::default()
+            }
+        };
+        let mut programs = Vec::new();
+        for service in &self.services {
+            let config = &service.config;
+            let app = config.app.as_ref();
+            programs.push(Runs {
+                is_running: matches!(service.state, State::Running { .. }),
+                is_configured: app.is_none(),
+                ..runs(&config.name, app, &config.rules, &config.profile)
+            });
+        }
+        for (id, name) in &self.attached {
+            let app = router.app_of(*id);
+            programs.push(Runs {
+                is_running: true,
+                is_ours: false,
+                ..runs(name, app.as_deref(), &[], &self.guest_profiles(name))
+            });
+        }
+        let profiles = self.firewall.profiles().iter();
+        let profiles = profiles.map(|(name, profile)| ProfileRules {
+            name: name.clone(),
+            include: profile.include.clone(),
+            rules: profile.rules.clone(),
+        });
+        let file = self.people.file.as_ref();
+        let report = Report {
+            revision: self.people.revision,
+            log_only: self.firewall.log_only,
+            is_safe: self.people.is_safe,
+            file: file.map_or(String::new(), |f| f.display().to_string()),
+            trouble: self.people.trouble.clone(),
+            types: router.known_types(),
+            mistakes: self.people.mistakes.clone(),
+            sets: self.firewall.sets().clone(),
+            rule: self.people.owns.clone(),
+            program: programs,
+            profile: profiles.collect(),
+        };
+        let content = toml::to_string(&report).map_err(|e| e.to_string())?;
+        Ok(vec![Prop::val("content", content)])
+    }
+
+    /// What would happen if a program did something, and which rule says that
+    fn try_rule(&self, trial: &Trial, router: &Router) -> Result<Vec<Prop>, String> {
+        let action = Action::named(&trial.action).ok_or("invalid")?;
+        let mut firewall = self.firewall.clone();
+        if let Some(rules) = &trial.rules {
+            let owns = people::read_new(rules, &firewall)?;
+            firewall.set_people(&owns);
+        }
+        let id = router
+            .guarded()
+            .into_iter()
+            .find(|(_, n)| *n == trial.process);
+        let id = id.map(|(id, _)| id);
+        let app = id.and_then(|id| router.app_of(id));
+        let access = self.access_with(&firewall, &trial.process, app.map(|a| App::clone(&a)));
+        let Trial { what, part, of, .. } = trial;
+        let answer = |allowed: &str, by: &str| {
+            vec![
+                Prop::val("allowed", allowed.to_owned()),
+                Prop::val("by", by.to_owned()),
+            ]
+        };
+        let to_others = matches!(action, Action::Event | Action::Ask);
+        if to_others && *of == trial.process && part != "screenshot" {
+            return Ok(answer("true", "own"));
+        }
+        let says = access.says(action, what, part, of);
+        // Without a process, only what was said for longer is known.
+        let id = id.unwrap_or(ProcessId(u32::MAX));
+        if let Some(app) = &access.app
+            && says != Says::Own(false)
+            && let Some(kind) = router.permissions.covering(action, what, part, of)
+        {
+            let is_asked = !app.is_ours && !matches!(says, Says::Own(_));
+            let allowed = match router.permissions.choice(app, id, kind) {
+                Some(true) => Some("true"),
+                Some(false) => Some("false"),
+                None => is_asked.then_some("ask"),
+            };
+            if let Some(allowed) = allowed {
+                let mut answer = answer(allowed, "permission");
+                answer.push(Prop::val("permission", kind.name.clone()));
+                return Ok(answer);
+            }
+        }
+        let allowed = says.allows().to_string();
+        let Some(rule) = access.deciding(action, what, part, of) else {
+            return Ok(answer(&allowed, "nothing"));
+        };
+        let (by, profile) = match &rule.place {
+            Place::Process => ("process", ""),
+            Place::Profile(name) => ("profile", name.as_str()),
+            Place::People => ("people", ""),
+        };
+        let mut answer = answer(&allowed, by);
+        answer.push(Prop::val("rule", rule.text.clone()));
+        if !profile.is_empty() {
+            answer.push(Prop::val("profile", profile.to_owned()));
+        }
+        Ok(answer)
+    }
+
+    /// What a request for other rules would change, or `None` if nothing
+    fn plan_change(
+        &self,
+        rules: &str,
+        revision: u64,
+        router: &Router,
+    ) -> Result<Option<(Vec<Own>, Difference)>, String> {
+        if self.change.is_some() {
+            return Err("busy".into());
+        }
+        // It was made from others than those that are there now.
+        if revision != self.people.revision {
+            return Err("changed".into());
+        }
+        let owns = people::read_new(rules, &self.firewall)?;
+        let difference = Difference::of(&self.people.owns, &owns, &self.firewall);
+        if difference.is_empty() {
+            return Ok(None);
+        }
+        if self.people.file.is_none() {
+            return Err("not-saved".into());
+        }
+        if !router.can_ask(people::QUESTION) {
+            return Err("nobody-to-ask".into());
+        }
+        Ok(Some((owns, difference)))
+    }
+
+    /// Have `byo-permissions` show what would change. Everything in the question is from us.
+    fn ask_people(
+        &mut self,
+        (kind, seq): (String, u64),
+        asked_by: &str,
+        owns: Vec<Own>,
+        difference: &Difference,
+        router: &mut Router,
+    ) {
+        self.changes += 1;
+        let question = format!("{}{}", people::QUESTION, self.changes);
+        let service = self.services.iter().find(|s| s.config.name == asked_by);
+        let app = service.and_then(|s| s.config.app.as_ref());
+        let warnings = difference.risks.iter().map(|r| people::in_words(r));
+        let mut props = vec![
+            Prop::val("app", app.map_or(asked_by, |a| &a.id).to_owned()),
+            Prop::val("program", app.map_or("", |a| &a.program).to_owned()),
+            Prop::val("added", difference.added.join("\n")),
+            Prop::val("removed", difference.removed.join("\n")),
+            Prop::val("risks", difference.risks.join(" ")),
+            Prop::val("warnings", warnings.collect::<Vec<_>>().join("\n")),
+        ];
+        props.extend(difference.is_moved.then(|| Prop::flag("moved")));
+        let shown = Command::Upsert {
+            kind: people::QUESTION.into(),
+            id: question.as_str().into(),
+            props,
+        };
+        self.announce(router, vec![shown]);
+        self.change = Some(Change {
+            kind,
+            seq,
+            question,
+            owns,
+        });
+    }
+
+    /// Someone has answered the question about other rules. Nothing but `allow` changes any.
+    fn decide_rules(
+        &mut self,
+        question: &str,
+        answer: &str,
+        router: &mut Router,
+    ) -> Result<Vec<Prop>, String> {
+        let id = question.strip_prefix("orchestrator:").unwrap_or(question);
+        let change = self.change.take_if(|c| c.question == id);
+        let change = change.ok_or("not-found")?;
+        self.announce(router, vec![no_question(&change.question)]);
+        let done = match answer {
+            "allow" => self.save_rules(change.owns, router),
+            _ => Err("not-allowed"),
+        };
+        let props = match done {
+            Ok(()) => vec![Prop::val("revision", self.people.revision.to_string())],
+            Err(e) => vec![Prop::val("error", e)],
+        };
+        let answer = session::answer(&change.kind, change.seq, props);
+        self.announce(router, vec![answer]);
+        Ok(Vec::new())
+    }
+
+    fn save_rules(&mut self, owns: Vec<Own>, router: &mut Router) -> Result<(), &'static str> {
+        let file = self.people.file.as_ref().ok_or("not-saved")?;
+        if let Err(e) = people::save(file, &owns) {
+            error!("can't save rules in {}: {e}", file.display());
+            return Err("not-saved");
+        }
+        info!(
+            "someone has changed the rules, there are {} now",
+            owns.len()
+        );
+        self.people.trouble.clear();
+        self.people.revision += 1;
+        self.have_people(owns);
+        self.refresh(router);
+        Ok(())
+    }
+
+    /// Whoever wanted other rules may be gone before someone has answered.
+    fn forget_change(&mut self, router: &mut Router) {
+        let is_gone = |c: &mut Change| router.who_asked(self.id, &c.kind, c.seq).is_none();
+        if let Some(change) = self.change.take_if(is_gone) {
+            self.announce(router, vec![no_question(&change.question)]);
+        }
+    }
+
+    /// Say what was refused since the last time, once a second at most.
+    fn tell_watchers(&mut self, router: &mut Router) {
+        let id = self.id;
+        self.watchers
+            .retain(|w| router.who_asked(id, &w.kind, w.seq).is_some());
+        let journal = Arc::clone(&self.firewall.journal);
+        journal.want_allowed(self.watchers.iter().any(|w| w.with_allowed));
+        let mut answers = Vec::new();
+        self.watchers.retain(|w| {
+            let (entry, last) = journal.after(w.after, w.with_allowed);
+            if entry.is_empty() {
+                return true;
+            }
+            let content = toml::to_string(&Entries { entry }).unwrap_or_default();
+            let props = vec![
+                Prop::val("content", content),
+                Prop::val("last", last.to_string()),
+            ];
+            answers.push(session::answer(&w.kind, w.seq, props));
+            false
+        });
+        for answer in answers {
+            self.announce(router, vec![answer]);
+        }
     }
 
     /// The processes of an app
@@ -977,6 +1400,32 @@ impl Supervisor {
             }
         }
     }
+}
+
+/// The question is gone.
+fn no_question(id: &str) -> Command {
+    Command::Destroy {
+        kind: people::QUESTION.into(),
+        id: id.to_owned().into(),
+    }
+}
+
+/// What a program may do with these rules, and nothing if they make no sense
+fn access_by(
+    firewall: &Firewall,
+    name: &str,
+    app: Option<App>,
+    rules: &[String],
+    profiles: &Profiles,
+) -> Access {
+    let access = firewall.access_for(name, app.as_ref(), rules, profiles);
+    let mut access = access.unwrap_or_else(|e| {
+        // The configuration was checked for this.
+        error!("{e}");
+        Access::none()
+    });
+    access.app = app.map(Arc::new);
+    access
 }
 
 #[cfg(test)]
@@ -1339,6 +1788,347 @@ mod tests {
             tokio::time::sleep(Duration::from_millis(300)).await;
         });
         assert_eq!(end.await, End::Stopped);
+    }
+
+    /// `byo-rules`, `byo-permissions` and two others, with the rules of people in a file
+    struct Desk {
+        supervisor: Supervisor,
+        router: Router,
+        told: HashMap<&'static str, TrackedUnboundedReceiver<WriteMsg>>,
+        folder: PathBuf,
+    }
+
+    const RULES: ProcessId = ProcessId(11);
+    const ASKER: ProcessId = ProcessId(12);
+    const NOTES: ProcessId = ProcessId(13);
+    const DECIDER: ProcessId = ProcessId(14);
+
+    impl Desk {
+        fn new(test: &str, rules: &str, is_safe: bool) -> Self {
+            let folder = std::env::temp_dir().join(format!("byo-{test}-{}", std::process::id()));
+            let file = folder.join("rules.toml");
+            std::fs::create_dir_all(&folder).unwrap();
+            std::fs::write(&file, rules).unwrap();
+            let (tx, _) = tracked_unbounded_channel("router", 1024, 512);
+            let mut supervisor = Supervisor::new(Vec::new(), FAST, 1, tx);
+            supervisor.listen_to_people(Some(file), is_safe);
+            let mut router = Router::new();
+            router.add_process(Process {
+                id: supervisor.id,
+                name: "orchestrator".into(),
+                kind: ProcessKind::InProcess,
+                access: Access::all(),
+                tx: supervisor.inbox_tx.clone(),
+            });
+            supervisor.announce(&mut router, byo_vec! { +session session });
+            let mut told = HashMap::new();
+            for (id, name, profile) in [
+                (RULES, people::APP, ""),
+                (ASKER, permissions::ASKER, "permissions"),
+                (NOTES, "app-notes", ""),
+                // It may decide about apps, as Settings does.
+                (DECIDER, "decider", "permissions"),
+            ] {
+                let app = name.starts_with("app-").then(|| App {
+                    id: name.into(),
+                    program: format!("/usr/bin/{name}"),
+                    is_ours: name == people::APP,
+                });
+                let profile = match profile {
+                    "" => Profiles::None,
+                    name => Profiles::One(name.into()),
+                };
+                supervisor.services.push(Service {
+                    state: State::Running {
+                        id,
+                        system_id: None,
+                        since: Instant::now(),
+                        is_ending: false,
+                    },
+                    ..Service::new(ProcessConfig {
+                        name: name.into(),
+                        profile,
+                        app,
+                        ..ProcessConfig::default()
+                    })
+                });
+                let (tx, rx) = tracked_unbounded_channel("test", 1024, 512);
+                router.add_process(Process {
+                    id,
+                    name: name.into(),
+                    kind: ProcessKind::Subprocess,
+                    access: supervisor.access_of(name).unwrap(),
+                    tx,
+                });
+                told.insert(name, rx);
+            }
+            Self {
+                supervisor,
+                router,
+                told,
+                folder,
+            }
+        }
+
+        fn send(&mut self, from: ProcessId, commands: &str) {
+            let commands = byo::parser::parse(commands).unwrap();
+            self.router.handle_now(RouterMsg::Byo { from, commands });
+            while let Ok(message) = self.supervisor.inbox.try_recv() {
+                self.supervisor.receive(message, &mut self.router);
+            }
+        }
+
+        fn heard(&mut self, name: &str) -> String {
+            let mut all = Vec::new();
+            while let Ok(message) = self.told.get_mut(name).unwrap().try_recv() {
+                if let WriteMsg::Byo(commands) = message {
+                    byo::emitter::Emitter::new(&mut all)
+                        .commands(&commands)
+                        .unwrap();
+                }
+            }
+            String::from_utf8(all).unwrap()
+        }
+
+        /// `byo-rules` wants these.
+        fn change(&mut self, seq: u64, revision: u64, rules: &str) {
+            let rules = rules.replace('\n', "\\n");
+            let ask = format!(
+                "?change-rules {seq} orchestrator:session revision={revision} rules=\"{rules}\""
+            );
+            self.send(RULES, &ask);
+        }
+
+        fn file(&self) -> String {
+            std::fs::read_to_string(self.folder.join("rules.toml")).unwrap()
+        }
+
+        fn may(&self, name: &str, action: Action, what: &str, part: &str) -> bool {
+            let access = self.supervisor.access_of(name).unwrap();
+            access.may(name, action, what, part, "x")
+        }
+    }
+
+    impl Drop for Desk {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.folder);
+        }
+    }
+
+    const TAP: &str = "[[rule]]\nprocess = 'app-notes'\nrule = 'allow tap view!keydown'\n";
+
+    #[test]
+    fn rules_only_change_once_someone_has_agreed() {
+        let mut desk = Desk::new("agree", "", false);
+        // Nobody could ask.
+        desk.change(0, 0, TAP);
+        assert!(desk.heard(people::APP).contains("error=nobody-to-ask"));
+        desk.send(ASKER, "#observe rules-question");
+        desk.change(1, 0, TAP);
+        assert_eq!(desk.heard(people::APP), "");
+        let question = desk.heard(permissions::ASKER);
+        for part in [
+            "+rules-question orchestrator:rules-question1",
+            "app=app-byo-rules",
+            "app-notes: allow tap view!keydown",
+            "risks=typing",
+        ] {
+            assert!(question.contains(part), "{part}: {question}");
+        }
+        assert!(!desk.may("app-notes", Action::Tap, "view", "keydown"));
+        assert_eq!(desk.file(), "");
+        // One at a time, and nobody else can agree, whatever else they may decide.
+        desk.change(2, 0, "");
+        assert!(desk.heard(people::APP).contains("error=busy"));
+        let agree = "?decide 0 orchestrator:session \
+                     question=orchestrator:rules-question1 answer=allow";
+        desk.send(DECIDER, agree);
+        assert!(desk.heard("decider").contains("error=not-allowed"));
+        for from in [RULES, NOTES] {
+            desk.send(from, agree);
+        }
+        assert!(!desk.may("app-notes", Action::Tap, "view", "keydown"));
+        desk.heard(people::APP);
+        desk.send(ASKER, agree);
+        assert!(
+            desk.heard(people::APP)
+                .contains(".change-rules 1 revision=1")
+        );
+        let gone = desk.heard(permissions::ASKER);
+        assert!(
+            gone.contains("-rules-question orchestrator:rules-question1"),
+            "{gone}"
+        );
+        assert!(desk.may("app-notes", Action::Tap, "view", "keydown"));
+        assert!(desk.file().contains("allow tap view!keydown"));
+        // Twice is not possible, and neither is a change of something that is over.
+        desk.send(ASKER, agree);
+        assert!(desk.heard(permissions::ASKER).contains("error=not-found"));
+        desk.change(3, 0, "");
+        assert!(desk.heard(people::APP).contains("error=changed"));
+        // Everything but a yes is a no.
+        desk.change(4, 1, "");
+        desk.heard(permissions::ASKER);
+        let no = "?decide 1 orchestrator:session \
+                  question=orchestrator:rules-question2 answer=later";
+        desk.send(ASKER, no);
+        assert!(
+            desk.heard(people::APP)
+                .contains(".change-rules 4 error=not-allowed")
+        );
+        assert!(desk.may("app-notes", Action::Tap, "view", "keydown"));
+    }
+
+    #[test]
+    fn only_the_app_for_rules_gets_them() {
+        let mut desk = Desk::new("only", "", false);
+        desk.send(ASKER, "#observe rules-question");
+        for (from, name) in [(NOTES, "app-notes"), (DECIDER, "decider")] {
+            let ask = "?rules 0 orchestrator:session ?refused 1 orchestrator:session
+                ?change-rules 2 orchestrator:session revision=0 rules=''
+                ?try-rule 3 orchestrator:session process=notes action=make what=ime";
+            desk.send(from, ask);
+            let answers = desk.heard(name);
+            assert_eq!(answers.matches(" error=").count(), 4, "{answers}");
+            assert!(!answers.contains("content="), "{answers}");
+        }
+        assert_eq!(desk.heard(permissions::ASKER), "");
+        // Nor can it see or make the question.
+        desk.change(0, 0, TAP);
+        desk.send(NOTES, "#observe rules-question +rules-question q added=x");
+        assert!(!desk.heard("app-notes").contains("rules-question"));
+        assert!(!desk.heard(permissions::ASKER).contains("app-notes:q"));
+        // The question goes with whoever has asked.
+        let process = RULES;
+        desk.router.handle_now(RouterMsg::Disconnected { process });
+        desk.supervisor.forget_change(&mut desk.router);
+        assert!(desk.supervisor.change.is_none());
+        assert!(desk.heard(permissions::ASKER).contains("-rules-question"));
+    }
+
+    #[test]
+    fn changes_count_at_once() {
+        let mut desk = Desk::new("at-once", TAP, false);
+        desk.send(ASKER, "#observe rules-question");
+        let have = "#tap view!keydown #claim org.x.Map +tray-item n +view v";
+        desk.send(NOTES, have);
+        desk.send(DECIDER, "#observe tray-item,not-allowed.tray-item");
+        desk.change(
+            0,
+            0,
+            "[[rule]]\nprocess = 'app-notes'\nrule = 'deny make tray-item'\n\
+             [[rule]]\nprocess = 'app-notes'\nrule = 'deny claim *'\n",
+        );
+        let agree = "?decide 0 orchestrator:session \
+                     question=orchestrator:rules-question1 answer=allow";
+        desk.heard("decider");
+        desk.send(ASKER, agree);
+        let seen = desk.heard("decider");
+        assert!(
+            seen.contains("+not-allowed.tray-item app-notes:n"),
+            "{seen}"
+        );
+        desk.send(DECIDER, "+org.x.Map m");
+        assert!(!desk.heard("app-notes").contains("?expand"));
+    }
+
+    #[test]
+    fn what_there_is_and_what_would_happen() {
+        let rules = format!("{TAP}[[rule]]\nprocess = 'app-notes'\nrule = 'dance'\n");
+        let mut desk = Desk::new("report", &rules, false);
+        let content = desk.supervisor.report(&desk.router).unwrap();
+        let Some(Prop::Value { value, .. }) = content.first() else {
+            panic!("no content");
+        };
+        let report = Report::read(value).unwrap();
+        assert_eq!(report.rule.len(), 2);
+        assert!(report.mistakes[0].is_empty() && !report.mistakes[1].is_empty());
+        let runs = |name: &str| report.program.iter().find(|p| p.name == name).unwrap();
+        assert_eq!(runs(people::APP).profiles, ["app", "rules"]);
+        assert_eq!(runs(people::APP).matched, ["rules"]);
+        assert!(runs(people::APP).is_kept && runs("permissions").is_kept);
+        assert!(!runs("app-notes").is_kept && runs("app-notes").is_running);
+        assert!(report.profile.iter().any(|p| p.name == "screen"));
+        for (ask, expected) in [
+            (
+                "process=app-notes action=tap what=view part=keydown",
+                "allowed=true by=people rule=\"allow tap view!keydown\"",
+            ),
+            (
+                "process=app-notes action=tap what=view part=keydown rules=''",
+                "allowed=false by=nothing",
+            ),
+            (
+                "process=app-byo-rules action=ask what=session part=rules to=orchestrator",
+                "by=profile rule=\"allow ask session?rules,change-rules,try-rule,refused\" profile=rules",
+            ),
+            (
+                "process=app-notes action=event what=view part=click to=app-notes",
+                "allowed=true by=own",
+            ),
+            ("process=app-notes action=dance", "error=invalid"),
+        ] {
+            desk.send(RULES, &format!("?try-rule 0 orchestrator:session {ask}"));
+            let answer = desk.heard(people::APP);
+            assert!(answer.contains(expected), "{ask}: {answer}");
+        }
+        // Nothing has changed because of that.
+        assert!(desk.may("app-notes", Action::Tap, "view", "keydown"));
+    }
+
+    #[test]
+    fn those_who_watch_hear_what_was_refused() {
+        let mut desk = Desk::new("watch", "", false);
+        desk.send(RULES, "?refused 0 orchestrator:session after=0");
+        desk.supervisor.tell_watchers(&mut desk.router);
+        assert_eq!(desk.heard(people::APP), "");
+        desk.send(NOTES, "#tap view!keydown #tap view!keydown +view v");
+        desk.supervisor.tell_watchers(&mut desk.router);
+        let answer = desk.heard(people::APP);
+        assert!(
+            answer.contains(".refused 0") && answer.contains("last=2"),
+            "{answer}"
+        );
+        assert!(answer.contains("count = 2"), "{answer}");
+        assert!(!answer.contains("allowed = true"), "{answer}");
+        // Everything that is allowed is only written down for those who want to know.
+        desk.send(RULES, "?refused 1 orchestrator:session after=2 allowed");
+        desk.supervisor.tell_watchers(&mut desk.router);
+        desk.send(NOTES, "+view v");
+        desk.supervisor.tell_watchers(&mut desk.router);
+        let answer = desk.heard(people::APP);
+        assert!(answer.contains("allowed = true"), "{answer}");
+        desk.supervisor.tell_watchers(&mut desk.router);
+        assert!(!desk.supervisor.firewall.journal.wants_allowed());
+        for seq in 2..20 {
+            desk.send(
+                RULES,
+                &format!("?refused {seq} orchestrator:session after=99"),
+            );
+        }
+        assert_eq!(desk.supervisor.watchers.len(), MOST_WATCHERS);
+        assert!(desk.heard(people::APP).contains("error=busy"));
+    }
+
+    #[test]
+    fn there_is_a_way_back() {
+        let lost = "[[rule]]\nprofile = 'app'\nrule = 'deny all'\n";
+        let desk = Desk::new("lost", lost, false);
+        assert!(!desk.may("app-notes", Action::Make, "view", ""));
+        // The app for it still works, and so does whoever asks.
+        for name in [people::APP, permissions::ASKER] {
+            assert!(desk.may(name, Action::Make, "view", ""), "{name}");
+        }
+        assert!(desk.may(people::APP, Action::Ask, "session", "change-rules"));
+        drop(desk);
+        let desk = Desk::new("safe", lost, true);
+        assert!(desk.may("app-notes", Action::Make, "view", ""));
+        assert_eq!(desk.supervisor.people.owns.len(), 1);
+        // A file that makes no sense changes nothing.
+        let desk = Desk::new("nonsense", "[[[", false);
+        assert!(desk.may("app-notes", Action::Make, "view", ""));
+        assert!(!desk.supervisor.people.trouble.is_empty());
+        assert_eq!(desk.file(), "[[[");
     }
 
     #[test]

@@ -42,8 +42,28 @@ pub struct PendingBatch {
     pub waiting: Vec<PendingExpand>,
     /// Answers received so far.
     pub received: Vec<(PendingExpand, Vec<Command>)>,
-    /// What daemons have sent since that is about their expansions in `received`.
-    pub then: Vec<RouterMsg>,
+    /// What daemons have sent since that is about their expansions in `received`, in order. The numbers
+    /// also go up from one batch to the next, as they don't finish in the order in which they began.
+    pub then: Vec<(u64, RouterMsg)>,
+}
+
+/// Whether that is something that a process has said
+pub fn is_from(msg: &RouterMsg, process: ProcessId) -> bool {
+    matches!(msg, RouterMsg::Byo { from, .. } if *from == process)
+}
+
+impl PendingBatch {
+    /// Have something wait for it, in its place among what waits already.
+    pub fn have_wait(&mut self, number: u64, msg: RouterMsg) {
+        let at = self.then.partition_point(|(n, _)| *n < number);
+        self.then.insert(at, (number, msg));
+    }
+
+    /// Whether something waits for it that a process has said before that
+    pub fn holds_earlier(&self, process: ProcessId, number: u64) -> bool {
+        let mut then = self.then.iter();
+        then.any(|(n, msg)| *n < number && is_from(msg, process))
+    }
 }
 
 /// Per-process output queue for ordering guarantees.

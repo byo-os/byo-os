@@ -193,6 +193,38 @@ fn questions_go_away_and_others_cant_ask() {
     has_not(&out, "Keyring");
 }
 
+#[test]
+fn other_rules() {
+    let mut t = Test::new();
+    t.send("+application apps:byo-rules name='Protocol Firewall' icon='$img(7)'");
+    let ask = "+rules-question orchestrator:rules-question3 app=app-byo-rules program='/usr/bin/byo-rules'
+        added='app-a: allow all\napp-b: deny make ime' removed='' moved risks=all
+        warnings='Allows everything.'";
+    let out = t.send(ask);
+    has(
+        &out,
+        "Allow “Protocol Firewall” to change your firewall rules?",
+    );
+    has(&out, "\"app-a: allow all\"");
+    has(&out, "\"app-b: deny make ime\"");
+    has(&out, "Allows everything.");
+    has(&out, "Change the order of rules");
+    has(&out, " only-people");
+    has(&out, "Add 2 rules");
+    has_not(&out, "Remove ");
+    // There is only yes and no.
+    has_not(&out, "+button once-1");
+    has_not(&t.send("!press 0 allow-1"), "?decide");
+    t.wait();
+    has(
+        &t.send("!press 2 allow-1"),
+        "question=orchestrator:rules-question3 answer=allow",
+    );
+    // Only the orchestrator asks.
+    let evil = ask.replace("orchestrator:", "app-x:");
+    has_not(&t.send(&evil), "firewall rules");
+}
+
 fn asks(text: &str) -> Say {
     let text = text.to_owned();
     let is_secret = true;

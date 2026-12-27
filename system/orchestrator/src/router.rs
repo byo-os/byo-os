@@ -4,7 +4,7 @@
 //! payloads ephemerally to make routing decisions, manages subscriptions,
 //! triggers daemon expansion, and maintains per-process output ordering.
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -16,11 +16,11 @@ use byo::protocol::{Command, EventKind, MessageKind, PragmaKind, Prop, RequestKi
 use byo::tree::{PropValue, map_to_props, props_to_map};
 
 use crate::batch::{MAX_EXPANSION_DEPTH, OutputQueue, PendingBatch, PendingExpand};
-use crate::firewall::{Action, Says};
+use crate::firewall::{Access, Action, Says};
 use crate::id::QualifiedId;
 use crate::images::{self, Images, Upload};
 use crate::liveness::{Liveness, PING};
-use crate::permissions::{ASKER, Answered, Permissions, QUESTION};
+use crate::permissions::{ASKER, Answered, App, Permissions, QUESTION};
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use crate::saved::Saved;
 use crate::state::{Author, Changes, Kind, Object, ObjectTree, Props, apply_patch};
@@ -35,6 +35,8 @@ const MAX_UPLOAD: usize = 256 * 1024 * 1024;
 
 /// The request for a picture of what is on the screen where an object is.
 const SCREENSHOT: &str = "screenshot";
+/// `$view(id)` counts as this one, although nobody is asked.
+const PICTURE: &str = "picture";
 
 /// Where something is, which others may know, to be next to it
 const MEASURE: &str = "measure";
@@ -177,6 +179,8 @@ pub struct Router {
     graphics_maps: HashMap<ProcessId, GraphicsIdMap>,
     /// Next global image ID to allocate.
     next_global_image_id: u32,
+    /// How many messages have waited for batches, see `PendingBatch::then`
+    held: u64,
     /// Next global image number to allocate.
     next_global_image_number: u32,
     /// Per-client parts of an image upload that isn't complete yet.
@@ -220,6 +224,7 @@ impl Default for Router {
             forwarded_targets: HashMap::new(),
             graphics_maps: HashMap::new(),
             next_global_image_id: FIRST_GLOBAL_IMAGE,
+            held: 0,
             next_global_image_number: 1,
             uploads: HashMap::new(),
             saved: Saved::default(),
@@ -322,13 +327,16 @@ impl Router {
     /// The unfinished batch that has to be finished before these commands: some of the
     /// objects they name are in an expansion that is part of it, or earlier commands wait
     /// for it, too.
+    ///
+    /// `number` is the one of the commands, if they have waited for another batch until now.
     fn batch_with_objects_of(
         &mut self,
         from: ProcessId,
         client: &str,
         commands: &[Command],
+        number: Option<u64>,
     ) -> Option<&mut PendingBatch> {
-        let is_from = |m: &RouterMsg| matches!(m, RouterMsg::Byo { from: f, .. } if *f == from);
+        let number = number.unwrap_or(u64::MAX);
         let named = |cmd: &Command| match cmd {
             Command::Upsert { id, .. }
             | Command::Patch { id, .. }
@@ -354,7 +362,7 @@ impl Router {
         };
         // The latest, so that they stay in order.
         let batches = self.pending_batches.iter_mut().rev();
-        let mut batches = batches.filter(|b| b.then.iter().any(is_from) || is_waited_for(b));
+        let mut batches = batches.filter(|b| b.holds_earlier(from, number) || is_waited_for(b));
         batches.next()
     }
 
@@ -375,6 +383,11 @@ impl Router {
 
     /// Handle pre-parsed BYO commands from a process.
     fn handle_byo(&mut self, from: ProcessId, commands: Vec<Command>) {
+        self.handle_numbered(from, commands, None);
+    }
+
+    /// The same for some that may have waited for a batch, with their number.
+    fn handle_numbered(&mut self, from: ProcessId, commands: Vec<Command>, number: Option<u64>) {
         let Some(client) = self.client_name(from).map(str::to_owned) else {
             return;
         };
@@ -427,8 +440,10 @@ impl Router {
 
         // A daemon that has answered can go on with what it has made, although it isn't
         // there yet for as long as others haven't.
-        if let Some(batch) = self.batch_with_objects_of(from, &client, &commands) {
-            batch.then.push(RouterMsg::Byo { from, commands });
+        let next = number.unwrap_or(self.held + 1);
+        if let Some(batch) = self.batch_with_objects_of(from, &client, &commands, number) {
+            batch.have_wait(next, RouterMsg::Byo { from, commands });
+            self.held = self.held.max(next);
             return;
         }
 
@@ -610,8 +625,11 @@ impl Router {
     fn may(&self, from: ProcessId, action: Action, what: &str, part: &str, of: &str) -> bool {
         let process = self.processes.get(&from);
         process.is_some_and(|p| {
-            self.verdict(p, action, what, part, of) == Verdict::Yes
-                || !p.access.refuse(&p.name, action, what, part, of)
+            if self.verdict(p, action, what, part, of) == Verdict::Yes {
+                p.access.was_allowed(&p.name, action, what, part, of);
+                return true;
+            }
+            !p.access.refuse(&p.name, action, what, part, of)
         })
     }
 
@@ -651,7 +669,7 @@ impl Router {
         let is_asked = !app.is_ours && process.access.is_enforced() && self.has_asker();
         if !is_asked || matches!(says, Says::Own(_)) {
             by_rules
-        } else if kind.is_by_hand && was_touched() {
+        } else if kind.is_by_hand && !app.is_remote() && was_touched() {
             Verdict::Yes
         } else {
             Verdict::Ask
@@ -660,8 +678,13 @@ impl Router {
 
     /// Whether anyone is there who can ask people
     fn has_asker(&self) -> bool {
+        self.can_ask(QUESTION)
+    }
+
+    /// The same for questions of a type
+    pub fn can_ask(&self, question: &str) -> bool {
         let asker = self.name_to_id.get(ASKER);
-        asker.is_some_and(|pid| self.observes(*pid, QUESTION))
+        asker.is_some_and(|pid| self.observes(*pid, question))
     }
 
     /// The same as [`Self::may`], for something that happens now if it may. If someone has to be
@@ -692,8 +715,12 @@ impl Router {
             }
         }
         let process = &self.processes[&from];
-        if verdict == Verdict::No && !process.access.refuse(&process.name, action, what, part, of) {
-            return Verdict::Yes;
+        match verdict {
+            Verdict::Yes => (process.access).was_allowed(&process.name, action, what, part, of),
+            Verdict::No if !process.access.refuse(&process.name, action, what, part, of) => {
+                return Verdict::Yes;
+            }
+            _ => {}
         }
         verdict
     }
@@ -745,13 +772,59 @@ impl Router {
             waiting,
         } = answered;
         for process in self.processes_of(&app) {
-            self.review_views(process, &permission);
-            self.review_objects(process, &permission);
+            self.review_views(process, Some(&permission));
+            self.review_objects(process, Some(&permission));
         }
         for (from, command) in waiting {
             self.go_on(from, &permission, command);
         }
         self.tell_news();
+    }
+
+    /// Programs that rules are for, by their names
+    pub fn guarded(&self) -> Vec<(ProcessId, String)> {
+        let all = self.processes.values();
+        let all = all.filter(|p| p.kind != ProcessKind::InProcess);
+        let mut all: Vec<_> = all.map(|p| (p.id, p.name.clone())).collect();
+        all.sort_by_key(|(id, _)| id.0);
+        all
+    }
+
+    /// The app that a process belongs to, if people decide about it
+    pub fn app_of(&self, process: ProcessId) -> Option<Arc<App>> {
+        self.processes.get(&process)?.access.app.clone()
+    }
+
+    /// Other rules hold for a process now. What it has already but may not have any more is taken away.
+    pub fn set_access(&mut self, process: ProcessId, access: Access) {
+        let Some(known) = self.processes.get_mut(&process) else {
+            return;
+        };
+        if known.access.is_same(&access) {
+            return;
+        }
+        tracing::info!("other rules for '{}'", known.name);
+        known.access = access;
+        let client = known.name.clone();
+        let claims = self.claims.iter().filter(|(_, pid)| **pid == process);
+        let claims = claims.filter(|(t, _)| self.has_lost(process, None, Action::Claim, t, ""));
+        let claims: Vec<String> = claims.map(|(t, _)| t.clone()).collect();
+        for name in claims {
+            self.handle_unclaim(process, &client, &name);
+        }
+        self.review_views(process, None);
+        self.review_objects(process, None);
+        self.tell_news();
+    }
+
+    /// Types that there are now, which someone could write a rule about
+    pub fn known_types(&self) -> Vec<String> {
+        let objects = self.state.iter().filter_map(|(_, o)| o.kind.as_type());
+        let claimed = self.claims.keys().map(String::as_str);
+        let handled = self.handlers.keys().map(|(t, _)| t.as_str());
+        let all = objects.chain(claimed).chain(handled);
+        let all: BTreeSet<&str> = all.filter(|t| !t.starts_with(NOT_ALLOWED)).collect();
+        all.into_iter().map(str::to_owned).collect()
     }
 
     fn processes_of(&self, app: &str) -> Vec<ProcessId> {
@@ -790,27 +863,31 @@ impl Router {
         self.permissions.choice(app, process, kind)
     }
 
-    /// Whether something that a process has is about a permission, and it may not have it now
+    /// Whether something that a process has is about a permission, or anything if that is `None`, and it
+    /// may not have it now
     fn has_lost(
         &self,
         process: ProcessId,
-        permission: &str,
+        permission: Option<&str>,
         action: Action,
         what: &str,
         part: &str,
     ) -> bool {
-        let kind = self.permissions.covering(action, what, part, "");
-        let process = self.processes.get(&process);
-        kind.is_some_and(|k| k.name == permission)
-            && process.is_some_and(|p| {
-                p.access.app.is_some()
-                    && self.verdict(p, action, what, part, "") != Verdict::Yes
-                    && p.access.refuse(&p.name, action, what, part, "")
-            })
+        let Some(process) = self.processes.get(&process) else {
+            return false;
+        };
+        let is_covered = permission.is_none_or(|name| {
+            let kind = self.permissions.covering(action, what, part, "");
+            process.access.app.is_some() && kind.is_some_and(|k| k.name == name)
+        });
+        is_covered
+            && self.verdict(process, action, what, part, "") != Verdict::Yes
+            && process.access.refuse(&process.name, action, what, part, "")
     }
 
-    /// Take away what a process observes, taps, handles and has asked for, if it may not any more.
-    fn review_views(&mut self, process: ProcessId, permission: &str) {
+    /// Take away what a process observes, taps, handles and has asked for, if it may not any more. It is
+    /// only about one permission, or about all.
+    fn review_views(&mut self, process: ProcessId, permission: Option<&str>) {
         let types = self.views.get(&process).map(|v| v.types().clone());
         let lost = types.unwrap_or_default().into_iter();
         let lost: Vec<String> = lost
@@ -839,6 +916,8 @@ impl Router {
         }
         self.taps.retain(|_, pids| !pids.is_empty());
         let handlers = self.handlers.iter().filter(|(_, pid)| **pid == process);
+        // What it draws for others, it also answers for.
+        let handlers = handlers.filter(|((t, _), _)| !self.renders(process, Some(t)));
         let handlers: Vec<_> = handlers
             .filter(|((t, r), _)| self.has_lost(process, permission, Action::Handle, t, r))
             .map(|(key, _)| key.clone())
@@ -847,6 +926,9 @@ impl Router {
             self.handlers.remove(&key);
         }
         // Answers that are still to come
+        let Some(permission) = permission else {
+            return;
+        };
         if self.has_choice(process, permission) != Some(false) {
             return;
         }
@@ -863,19 +945,23 @@ impl Router {
 
     /// Objects that a process may have now become what they should have been, and the other way
     /// around.
-    fn review_objects(&mut self, process: ProcessId, permission: &str) {
+    fn review_objects(&mut self, process: ProcessId, permission: Option<&str>) {
         let Some(owner) = self.processes.get(&process) else {
             return;
         };
         let covered = |kind: &str| {
             let covering = self.permissions.covering(Action::Make, kind, "", "");
-            covering.is_some_and(|k| k.name == permission)
+            permission.is_none_or(|name| covering.is_some_and(|k| k.name == name))
         };
         let mut changed = Vec::new();
         for (id, object) in self.state.iter() {
             let Some(kind) = object.kind.as_type().filter(|_| object.owner == process) else {
                 continue;
             };
+            // What a daemon draws was never asked about, and is made anew with what it is for.
+            if permission.is_none() && object.scope.is_some() {
+                continue;
+            }
             let is_refused = kind.starts_with(NOT_ALLOWED);
             let real = kind.strip_prefix(NOT_ALLOWED).unwrap_or(kind);
             if !covered(real) {
@@ -1201,6 +1287,14 @@ impl Router {
         let expand = batch.waiting.remove(j);
 
         for cmd in &mut body {
+            // It can't have more in here than it could have made by itself.
+            if let Command::Upsert { kind, .. }
+            | Command::Patch { kind, .. }
+            | Command::Destroy { kind, .. } = cmd
+                && !self.may(from, Action::Make, kind, "", "")
+            {
+                *kind = format!("{NOT_ALLOWED}{kind}").into();
+            }
             if let Command::Upsert { props, .. } | Command::Patch { props, .. } = cmd {
                 self.keep_below(from, props);
                 self.localize_references(from, props, &expand.images);
@@ -1324,8 +1418,14 @@ impl Router {
 
         self.publish(&changes, batch.from);
 
-        for msg in then {
-            self.handle_now(msg);
+        for (number, msg) in then {
+            match msg {
+                RouterMsg::Byo { from, commands } => {
+                    self.handle_numbered(from, commands, Some(number));
+                    self.tell_news();
+                }
+                msg => self.handle_now(msg),
+            }
         }
 
         // Now that the objects exist, deliver what refers to them.
@@ -1782,14 +1882,28 @@ impl Router {
     ///
     /// An image that hasn't been uploaded gets its global ID now, so it works
     /// once it is, and never shows another client's.
+    ///
+    /// `$view(id)` in a `background-image` is what another view looks like. If that is someone else's, one has to
+    /// be allowed `ask view?picture`. Nothing is shown otherwise.
     fn localize_references(&mut self, from: ProcessId, props: &mut [Prop], global: &HashSet<u32>) {
         let client = self.processes.get(&from).map(|p| p.name.clone());
         let client = client.unwrap_or_default();
         for prop in props {
-            let Prop::Value { value, .. } = prop else {
+            let Prop::Value { key, value } = prop else {
                 continue;
             };
+            let is_background = *key == *"background-image";
             let replaced = byo::vars::replace(value, |var| {
+                if var.name == "view" && is_background {
+                    let id = crate::id::qualify(&client, var.args.trim());
+                    let owner = id.split_once(':').map_or("", |(owner, _)| owner);
+                    let may =
+                        owner == client || self.may(from, Action::Ask, "view", PICTURE, owner);
+                    // Without anything in its place, what is around it could become another one that nobody
+                    // has looked at.
+                    let id = if may { id } else { String::new() };
+                    return Some(format!("$view({id})"));
+                }
                 if matches!(var.name, "buf" | "font") {
                     let id = crate::id::qualify(&client, var.args.trim());
                     return Some(format!("${}({id})", var.name));
@@ -2197,6 +2311,7 @@ impl Router {
             Some(obj) => (obj.owner, obj.kind.as_type().map(|s| s.to_owned())),
             None => {
                 // Whoever draws it can know it before it is there, as others haven't answered yet.
+                let number = self.held + 1;
                 if let Some(batch) = self.batch_that_makes(&qid) {
                     let event = Command::Event {
                         kind: kind.clone(),
@@ -2205,7 +2320,8 @@ impl Router {
                         props: props.to_vec(),
                     };
                     let commands = vec![event];
-                    batch.then.push(RouterMsg::Byo { from, commands });
+                    batch.have_wait(number, RouterMsg::Byo { from, commands });
+                    self.held = number;
                     return;
                 }
                 tracing::warn!(

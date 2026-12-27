@@ -29,7 +29,7 @@ name = "settings"
 command = "cargo run -p byo-settings"
 rules = [
   "allow handle setting,appearance,key-bindings,display-settings?*",
-  "allow make skin,palette,desktop-theme,display-settings",
+  "allow make skin,palette,desktop-theme,display-settings,screen-settings",
 ]
 
 [[process]]
@@ -45,7 +45,7 @@ rules = ["allow claim text-field"]
 [[process]]
 name = "windows"
 command = "cargo run -p byo-windows"
-rules = ["allow claim app-window,document-title"]
+rules = ["allow claim app-window,document-title", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
 
 # Views of folders, dialogs for choosing files, and pictures of what is in them
 [[process]]
@@ -58,6 +58,20 @@ rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask 
 name = "archives"
 command = "cargo run -p byo-archives"
 profile = "file-source"
+
+# Apps and files of other computers, over SSH
+[[process]]
+name = "remote"
+command = "cargo run -p byo-remote"
+profile = "file-source"
+rules = ["allow make remote,remote-computer,remote-app"]
+
+# Lets other computers see and control this screen, if someone here allows it
+[[process]]
+name = "remote-host"
+command = "cargo run -p byo-remote-host --"
+args = ["--share"]
+profile = ["screens", "input"]
 
 [[process]]
 name = "icons"
@@ -193,6 +207,12 @@ command = "cargo run -p byo-calendar"
 name = "weather"
 command = "cargo run -p byo-weather"
 
+# Holds what someone drags until they drag it on
+[[process]]
+name = "shelf"
+command = "cargo run -p byo-shelf"
+rules = ["allow make hold,drag-watcher"]
+
 # Hides everything until whoever is there proves who they are
 [[process]]
 name = "lock"
@@ -232,6 +252,7 @@ rules = ["allow event menu-item!activate"]
 [[process]]
 name = "launcher"
 command = "cargo run -p byo-launcher"
+profile = "previews"
 
 # Apps launched at startup
 # [[process]]

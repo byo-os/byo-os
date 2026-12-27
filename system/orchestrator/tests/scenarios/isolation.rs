@@ -367,3 +367,32 @@ async fn events_wait_for_their_objects() {
     let out = recv_byo_raw(&mut app_rx);
     byo_assert_eq!(out, !load 0 p pages=3);
 }
+
+/// What it says while it goes on stays in order, although the batches finish in another one.
+#[tokio::test]
+async fn what_waits_for_several_batches_stays_in_order() {
+    let (mut router, mut comp, ..) = setup().await;
+    let (other, _other_rx) = mock_process(9, "other");
+    router.add_process(other);
+    send_byo(&mut router, pid(9), "#claim slow").await;
+    send_byo(&mut router, pid(APP), "+button b +slow s").await;
+    send_byo(&mut router, pid(EVIL), "+button b +slow s").await;
+    send_byo(&mut router, pid(CTL), ".expand 0 { +view r }").await;
+    send_byo(&mut router, pid(CTL), "@view r a=1 +view info active=r").await;
+    send_byo(&mut router, pid(CTL), ".expand 1 { +view q }").await;
+    send_byo(&mut router, pid(CTL), "@view q a=1 +view info active=q").await;
+    assert_no_message(&mut comp);
+    // The second one is ready before the first.
+    send_byo(&mut router, pid(9), ".expand 1 { +view u }").await;
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, +view ctl:q +view other:u);
+    assert_no_message(&mut comp);
+    send_byo(&mut router, pid(9), ".expand 0 { +view t }").await;
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, +view ctl:r +view other:t);
+    // What the later batch waited with comes last.
+    for active in ["active=r", "active=q"] {
+        let out = recv_byo_raw(&mut comp);
+        assert!(out.contains(active), "{active}: {out}");
+    }
+}

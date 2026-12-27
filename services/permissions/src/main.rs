@@ -1,5 +1,5 @@
-//! Asks people what apps may do. The orchestrator says what there is to ask, with
-//! `permission-question` objects, and gets the answer with `?decide`. See `PERMISSIONS.md` in the
+//! Asks people what apps may do, and whether the rules for that should change. The orchestrator says
+//! what there is to ask, with `permission-question` and `rules-question` objects, and gets the answer with `?decide`. See `PERMISSIONS.md` in the
 //! folder of the orchestrator.
 //!
 //! Everything that is shown about an app is from the orchestrator, and its name and picture from
@@ -27,13 +27,18 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use draw::Question;
+use draw::{Change, Question};
 use login::Login;
 
 /// Whoever is about to click on something shouldn't answer a question that they haven't seen.
 const TIME_TO_READ: Duration = Duration::from_millis(800);
 
-const OBSERVED: [&str; 3] = ["permission-question", "application", "appearance"];
+const OBSERVED: [&str; 4] = [PERMISSION, RULES, "application", "appearance"];
+
+/// Whether an app may do something, and whether the rules of the orchestrator should change, see
+/// `FIREWALL.md` there
+const PERMISSION: &str = "permission-question";
+const RULES: &str = "rules-question";
 
 pub enum Input {
     Commands(Vec<Command>),
@@ -65,7 +70,9 @@ struct Asker {
 
 /// The number in an ID of the orchestrator, or nothing for something that isn't from there
 fn number_of(id: &str) -> Option<u64> {
-    id.strip_prefix("orchestrator:question")?.parse().ok()
+    let id = id.strip_prefix("orchestrator:")?;
+    let number = id.strip_prefix("question");
+    number.or(id.strip_prefix(RULES))?.parse().ok()
 }
 
 impl Asker {
@@ -82,10 +89,13 @@ impl Asker {
         }
     }
 
-    /// Those that nobody has answered yet, the oldest first
+    /// Those that nobody has answered yet, the oldest first. Those about rules come after all others.
     fn questions(&self) -> Vec<&Object> {
-        let all = self.tree.objects_of_type(OBSERVED[0]).into_iter();
-        let all = all.filter_map(|q| Some((number_of(&q.id)?, q)));
+        let all = [PERMISSION, RULES].into_iter().enumerate();
+        let all = all.flat_map(|(i, kind)| {
+            let its = self.tree.objects_of_type(kind).into_iter();
+            its.filter_map(move |q| Some(((i, number_of(&q.id)?), q)))
+        });
         let mut all: Vec<_> = all
             .filter(|(_, q)| !self.answered.contains(&q.id))
             .collect();
@@ -125,15 +135,29 @@ impl Asker {
         let file = program.rsplit('/').next().filter(|f| !f.is_empty());
         let name = named.or(file).unwrap_or_else(|| text(of, "app"));
         let picture = application.map(|a| text(a, "icon"));
+        let change = (of.kind.as_type() == Some(RULES)).then(|| {
+            let lines = |name| text(of, name).lines().collect();
+            Change {
+                added: lines("added"),
+                removed: lines("removed"),
+                is_moved: is(of, "moved"),
+                warnings: lines("warnings"),
+            }
+        });
+        let question = match change {
+            Some(_) => "change your firewall rules",
+            None => text(of, "question"),
+        };
         Question {
             number: shown.number,
             name: byo_kit::out::clean(name, 200),
             picture: picture.filter(|p| p.starts_with('$')),
             icon: text(of, "icon"),
-            question: text(of, "question"),
+            question,
             note: text(of, "note"),
             program,
             is_once: is(of, "once"),
+            change,
             text_scale: self.text_scale(),
             is_ready: now.saturating_duration_since(shown.since) >= TIME_TO_READ,
             more,

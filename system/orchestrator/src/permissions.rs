@@ -49,10 +49,14 @@ pub struct App {
     pub is_ours: bool,
 }
 
+/// What the names of processes begin with that stand for apps of other computers, see `REMOTE.md`
+pub const REMOTE: &str = "app-remote_";
+
 impl App {
     /// `name` is what whoever starts it says it is.
     pub fn new(name: &str, program: Option<&Path>) -> Self {
-        let is_ours = program.is_some_and(is_ours);
+        // One of ours only passes on what apps of other computers say.
+        let is_ours = !name.starts_with(REMOTE) && program.is_some_and(is_ours);
         // Rules in `system.toml` are for these names, and anyone can write a file that says that
         // some program is called like that.
         let id = match name.strip_prefix(OURS) {
@@ -65,6 +69,11 @@ impl App {
             program: program.unwrap_or_default(),
             is_ours,
         }
+    }
+
+    /// It is on another computer. A click there doesn't mean that it may read what was copied here.
+    pub fn is_remote(&self) -> bool {
+        self.id.starts_with(REMOTE)
     }
 }
 
@@ -650,7 +659,7 @@ impl Permissions {
 }
 
 /// Replace the file, which only its owner may read.
-fn write(file: &Path, content: &str) -> io::Result<()> {
+pub(crate) fn write(file: &Path, content: &str) -> io::Result<()> {
     if let Some(folder) = file.parent() {
         std::fs::create_dir_all(folder)?;
     }

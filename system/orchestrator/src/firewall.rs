@@ -8,11 +8,39 @@ use std::sync::Arc;
 
 use serde::Deserialize;
 
+use crate::journal::Journal;
+use crate::people::{self, Own};
 use crate::permissions::{App, Kind, Permission};
 use crate::sandbox;
 
 /// The profile whose rules come before all others.
 const BASE: &str = "app";
+
+/// Without these, nobody could get to the app that changes the rules, use it, or agree to a change. So
+/// rules of people don't take anything away from them. The compositor is another one.
+const KEPT: [&str; 12] = [
+    "apps",
+    "compositor",
+    "controls",
+    "icons",
+    "launcher",
+    "menus",
+    "panel",
+    "permissions",
+    "popups",
+    "settings",
+    "text",
+    "windows",
+];
+
+/// What people have decided, and how they are asked
+const DECISIONS: [&str; 5] = [
+    "permission",
+    "permission-choice",
+    "permission-question",
+    "rules-question",
+    "app-sandbox",
+];
 
 /// What a rule is about
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -58,8 +86,13 @@ impl Action {
         all.find(|(_, a)| *a == self).map_or("", |(name, _)| name)
     }
 
+    pub fn named(name: &str) -> Option<Self> {
+        let mut all = Self::ALL.iter();
+        all.find(|(n, _)| *n == name).map(|(_, action)| *action)
+    }
+
     /// What is between a type and what happens to it
-    fn separator(self) -> Option<char> {
+    pub fn separator(self) -> Option<char> {
         match self {
             Self::Tap | Self::Event => Some('!'),
             Self::Handle | Self::Ask => Some('?'),
@@ -69,7 +102,7 @@ impl Action {
 }
 
 /// Names with `*` for any part of them. One of them has to fit.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 struct Names(Vec<String>);
 
 impl Names {
@@ -96,7 +129,7 @@ impl Names {
     }
 }
 
-fn fits(pattern: &str, name: &str) -> bool {
+pub fn fits(pattern: &str, name: &str) -> bool {
     let mut parts = pattern.split('*');
     let first = parts.next().unwrap_or_default();
     let Some(mut rest) = name.strip_prefix(first) else {
@@ -118,14 +151,47 @@ fn fits(pattern: &str, name: &str) -> bool {
     true
 }
 
-#[derive(Debug, Clone)]
-pub struct Rule {
-    allows: bool,
-    /// `None` is for everything.
-    about: Option<About>,
+/// Whether a rule of people can't allow this. Whoever could do it could agree to changes of the rules
+/// themselves, or cover or read the question about them.
+fn is_beyond_people(action: Action, what: &str, part: &str) -> bool {
+    match action {
+        Action::Make => matches!(what, "on-top" | "lock") || DECISIONS.contains(&what),
+        Action::Observe => DECISIONS.contains(&what),
+        // Those who draw a button can press it.
+        Action::Claim => !what.contains('.'),
+        Action::Handle => what == "session" || DECISIONS.contains(&what),
+        Action::Ask => {
+            let own = ["decide", "rules", "change-rules", "try-rule", "refused"];
+            what == "session" && own.contains(&part)
+        }
+        _ => false,
+    }
 }
 
-#[derive(Debug, Clone)]
+/// Where a rule is from
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum Place {
+    /// It is only for this process, in `system.toml`.
+    #[default]
+    Process,
+    Profile(String),
+    /// Someone has added it, see `people.rs`.
+    People,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Rule {
+    allows: bool,
+    /// Whatever those for everyone say, as if there were no others
+    is_usual: bool,
+    /// `None` is for everything.
+    about: Option<About>,
+    /// As it was written
+    pub text: String,
+    pub place: Place,
+}
+
+#[derive(Debug, Clone, PartialEq)]
 struct About {
     action: Action,
     what: Names,
@@ -141,26 +207,35 @@ impl Rule {
     }
 
     /// `allow event view!click,scroll to notes`
-    fn parse(text: &str, sets: &BTreeMap<String, String>) -> Result<Self, String> {
+    pub fn parse(text: &str, sets: &BTreeMap<String, String>) -> Result<Self, String> {
         let wrong = |why: &str| format!("rule '{text}': {why}");
         let words: Vec<&str> = text.split_whitespace().collect();
+        let is_usual = words.first() == Some(&"usual");
         let allows = match words.first() {
             Some(&"allow") => true,
-            Some(&"deny") => false,
+            Some(&"deny" | &"usual") => false,
             _ => return Err(wrong("it has to begin with 'allow' or 'deny'")),
         };
+        let place = Place::default();
         if words[1..] == ["all"] {
-            let about = None;
-            return Ok(Self { allows, about });
+            if is_usual {
+                return Err(wrong("'usual' has to say for what"));
+            }
+            return Ok(Self {
+                allows,
+                is_usual,
+                about: None,
+                text: words.join(" "),
+                place,
+            });
         }
         let (action, what, of) = match words[1..] {
             [action, what] => (action, what, None),
             [action, what, "to", of] => (action, what, Some(of)),
             _ => return Err(wrong("it should be like 'allow event view!click to notes'")),
         };
-        let mut known = Action::ALL.iter();
-        let action = known.find(|(name, _)| *name == action);
-        let action = action.ok_or_else(|| wrong("there is no such action"))?.1;
+        let action = Action::named(action);
+        let action = action.ok_or_else(|| wrong("there is no such action"))?;
         let (what, part) = match action.separator() {
             Some(separator) => {
                 let parts = what.split_once(separator);
@@ -177,16 +252,65 @@ impl Rule {
         let names = |text| Names::parse(text, sets).map_err(|e| wrong(&e));
         Ok(Self {
             allows,
+            is_usual,
             about: Some(About {
                 action,
                 what: names(what)?,
                 part: part.map(names).transpose()?,
                 of: of.map(names).transpose()?,
             }),
+            text: words.join(" "),
+            place,
         })
     }
 
+    pub fn allows(&self) -> bool {
+        self.allows
+    }
+
+    /// Whether it is `all`
+    pub fn is_for_all(&self) -> bool {
+        self.about.is_none()
+    }
+
+    pub fn is_about(&self, action: Action) -> bool {
+        self.about.as_ref().is_some_and(|a| a.action == action)
+    }
+
+    /// Whether it is about one of these types, and one of these parts. An empty list is for any.
+    pub fn mentions(&self, action: Action, what: &[&str], parts: &[&str]) -> bool {
+        let has = |names: &Names, all: &[&str]| all.is_empty() || all.iter().any(|n| names.fit(n));
+        let about = self.about.as_ref().filter(|a| a.action == action);
+        about.is_some_and(|about| {
+            has(&about.what, what) && about.part.as_ref().is_none_or(|p| has(p, parts))
+        })
+    }
+
+    /// Whether it is about these types, by their names, and no others
+    pub fn is_only_about(&self, what: &[&str]) -> bool {
+        let is_one = |name: &String| what.contains(&&**name);
+        let about = self.about.as_ref();
+        about.is_some_and(|a| a.what.0.iter().all(is_one))
+    }
+
+    /// Something in it that a rule of people can't allow, if it says that by its name
+    fn beyond_people(&self) -> Option<&str> {
+        let about = self.about.as_ref().filter(|_| self.allows)?;
+        let any = Names(vec![String::new()]);
+        let parts = about.part.as_ref().unwrap_or(&any);
+        let mut whats = about.what.0.iter();
+        let is_beyond = |what: &&String| {
+            let mut parts = parts.0.iter();
+            parts.any(|part| is_beyond_people(about.action, what, part))
+        };
+        whats.find(is_beyond).map(String::as_str)
+    }
+
     pub fn fits(&self, action: Action, what: &str, part: &str, of: &str) -> bool {
+        // One such as `allow ask *?*` is for everything else.
+        if self.allows && self.place == Place::People && is_beyond_people(action, what, part) {
+            return false;
+        }
         self.about.as_ref().is_none_or(|about| {
             about.action == action
                 && about.what.fit(what)
@@ -206,6 +330,8 @@ pub struct Access {
     pub app: Option<Arc<App>>,
     /// If not, it is only in the log.
     is_enforced: bool,
+    /// What people can look at, see `journal.rs`
+    journal: Option<Arc<Journal>>,
 }
 
 /// What the rules say
@@ -229,13 +355,17 @@ impl Access {
     pub fn all() -> Self {
         let rule = Rule {
             allows: true,
+            is_usual: false,
             about: None,
+            text: "allow all".into(),
+            place: Place::Process,
         };
         Self {
             rules: Arc::new(vec![rule]),
             common: 0,
             app: None,
             is_enforced: true,
+            journal: None,
         }
     }
 
@@ -246,22 +376,46 @@ impl Access {
             common: 0,
             app: None,
             is_enforced: true,
+            journal: None,
         }
     }
 
+    /// The rule that counts for something
+    pub fn deciding(&self, action: Action, what: &str, part: &str, of: &str) -> Option<&Rule> {
+        let at = self.position(action, what, part, of)?;
+        self.rules.get(at)
+    }
+
+    fn position(&self, action: Action, what: &str, part: &str, of: &str) -> Option<usize> {
+        let last = |rules: &[Rule]| rules.iter().rposition(|r| r.fits(action, what, part, of));
+        let at = last(&self.rules)?;
+        match self.rules[at].is_usual {
+            true => last(&self.rules[..self.common.min(at)]),
+            false => Some(at),
+        }
+    }
+
+    /// Whether the same holds as with another one
+    pub fn is_same(&self, other: &Self) -> bool {
+        self.common == other.common
+            && self.is_enforced == other.is_enforced
+            && self.rules == other.rules
+    }
+
     pub fn says(&self, action: Action, what: &str, part: &str, of: &str) -> Says {
-        let mut rules = self.rules.iter().enumerate().rev();
-        match rules.find(|(_, r)| r.fits(action, what, part, of)) {
-            Some((i, rule)) if i >= self.common => Says::Own(rule.allows),
-            Some((_, rule)) => Says::Common(rule.allows),
+        match self.position(action, what, part, of) {
+            Some(i) if i >= self.common => Says::Own(self.rules[i].allows),
+            Some(i) => Says::Common(self.rules[i].allows),
             None => Says::Common(false),
         }
     }
 
     /// Whether it may do everything, as the compositor. What people do comes from there.
     pub fn has_all(&self) -> bool {
+        // Nobody becomes a compositor because of a rule that someone has added.
+        let counts = |r: &&Rule| r.about.is_none() && !(r.allows && r.place == Place::People);
         let mut rules = self.rules.iter().rev();
-        rules.find(|r| r.about.is_none()).is_some_and(|r| r.allows)
+        rules.find(counts).is_some_and(|r| r.allows)
     }
 
     /// If not, what it may not do is only in the log.
@@ -272,7 +426,20 @@ impl Access {
     /// Whether `client` may do something with a type, or with a `part` of it, such as an event.
     /// `of` is whose object it is.
     pub fn may(&self, client: &str, action: Action, what: &str, part: &str, of: &str) -> bool {
-        self.says(action, what, part, of).allows() || !self.refuse(client, action, what, part, of)
+        if self.says(action, what, part, of).allows() {
+            self.was_allowed(client, action, what, part, of);
+            return true;
+        }
+        !self.refuse(client, action, what, part, of)
+    }
+
+    /// Something was allowed, which only matters while someone looks at that.
+    pub fn was_allowed(&self, client: &str, action: Action, what: &str, part: &str, of: &str) {
+        let journal = self.journal.as_ref().filter(|j| j.wants_allowed());
+        // Whoever shows it would have more to show each time.
+        if let Some(journal) = journal.filter(|_| !client.starts_with(people::APP)) {
+            journal.note(client, action, what, part, of, true, false);
+        }
     }
 
     /// Write to the log that it may not. Returns whether that counts.
@@ -283,6 +450,9 @@ impl Access {
             "'{client}' may not: {} {what}{separator}{part}{to}{of}",
             action.name()
         );
+        if let Some(journal) = &self.journal {
+            journal.note(client, action, what, part, of, false, !self.is_enforced);
+        }
         self.is_enforced
     }
 }
@@ -298,7 +468,7 @@ pub enum Profiles {
 }
 
 impl Profiles {
-    fn names(&self) -> &[String] {
+    pub fn names(&self) -> &[String] {
         match self {
             Self::None => &[],
             Self::One(name) => std::slice::from_ref(name),
@@ -316,9 +486,9 @@ impl Profiles {
 pub struct Profile {
     /// The rules of others, before its own
     #[serde(default)]
-    include: Vec<String>,
+    pub include: Vec<String>,
     #[serde(default)]
-    rules: Vec<String>,
+    pub rules: Vec<String>,
 }
 
 /// Which profiles programs have that others start, and that don't say it themselves
@@ -347,7 +517,20 @@ pub struct Firewall {
     /// Use sandboxes on macOS, too, with a tool that Apple doesn't want others to use any more
     pub mac_sandbox: bool,
     /// Only write to the log what wouldn't be allowed.
-    log_only: bool,
+    pub log_only: bool,
+    /// The rules that people have added, without those that are off or have mistakes in them
+    #[serde(skip)]
+    people: Vec<(Own, Rule)>,
+    #[serde(skip)]
+    pub journal: Arc<Journal>,
+}
+
+/// Whether rules of people don't take anything away from a process
+pub fn is_kept(process: &str, app: Option<&App>, profiles: &Profiles) -> bool {
+    match app {
+        Some(app) => app.is_ours && app.id == people::APP,
+        None => profiles.has("compositor") || KEPT.contains(&process),
+    }
 }
 
 impl Firewall {
@@ -376,25 +559,134 @@ impl Firewall {
         rules: &[String],
         profiles: &Profiles,
     ) -> Result<Access, String> {
+        self.access_for(process, None, rules, profiles)
+    }
+
+    /// The same for a process of an app. After the rules of each profile come those that people have
+    /// added to it, and at the end those that they have for this process or app.
+    pub fn access_for(
+        &self,
+        process: &str,
+        app: Option<&App>,
+        rules: &[String],
+        profiles: &Profiles,
+    ) -> Result<Access, String> {
+        let is_kept = is_kept(process, app, profiles);
+        let of_people = |is_for: &dyn Fn(&Own) -> bool| {
+            let all = self.people.iter();
+            let all = all.filter(|(own, rule)| is_for(own) && (rule.allows || !is_kept));
+            all.map(|(_, rule)| rule.clone()).collect::<Vec<_>>()
+        };
+        let (names, count) = self.order(process, profiles)?;
         let mut all = Vec::new();
-        let mut done = vec![];
-        let matching = self.matches.iter().filter(|m| fits(&m.process, process));
-        let matching = matching.flat_map(|m| m.profile.names());
-        let names = matching.chain(profiles.names()).map(|n| &**n);
-        self.add(BASE, &mut all, &mut done)?;
-        let common = all.len();
-        for name in names {
-            self.add(name, &mut all, &mut done)?;
+        let mut common = 0;
+        for (i, name) in names.into_iter().enumerate() {
+            let profile = &self.profile[name];
+            for rule in &profile.rules {
+                let rule = Rule::parse(rule, &self.sets);
+                let mut rule = rule.map_err(|e| format!("profile '{name}': {e}"))?;
+                rule.place = Place::Profile(name.to_owned());
+                all.push(rule);
+            }
+            all.extend(of_people(&|own| own.profile == name));
+            if i + 1 == count {
+                common = all.len();
+            }
         }
         for rule in rules {
             all.push(Rule::parse(rule, &self.sets)?);
         }
+        all.extend(of_people(&|own| {
+            let is_it = |name: &str| !own.process.is_empty() && fits(&own.process, name);
+            // Another program by the same name may not have what this one may.
+            let is_same = own.program.is_empty() || app.is_some_and(|a| a.program == own.program);
+            let is_denied = own.rule.starts_with("deny");
+            (is_it(process) || app.is_some_and(|a| is_it(&a.id))) && (is_same || is_denied)
+        }));
         Ok(Access {
             rules: Arc::new(all),
             common,
             app: None,
             is_enforced: !self.log_only,
+            journal: Some(Arc::clone(&self.journal)),
         })
+    }
+
+    /// The profiles of a process, in the order in which their rules come, and how many of them are
+    /// for everyone
+    pub fn order<'a>(
+        &'a self,
+        process: &str,
+        profiles: &'a Profiles,
+    ) -> Result<(Vec<&'a str>, usize), String> {
+        let mut order = Vec::new();
+        let mut done = Vec::new();
+        self.unfold(BASE, &mut order, &mut done)?;
+        let common = order.len();
+        for name in self.matching(process).chain(profiles.names()) {
+            self.unfold(name, &mut order, &mut done)?;
+        }
+        Ok((order, common))
+    }
+
+    /// The profiles that a process has because of its name
+    pub fn matching(&self, process: &str) -> impl Iterator<Item = &String> {
+        let all = self.matches.iter();
+        let matching = all.filter(move |m| fits(&m.process, process));
+        matching.flat_map(|m| m.profile.names())
+    }
+
+    /// Have other rules of people. Returns what is wrong with each, or nothing. Those with mistakes
+    /// aren't used.
+    pub fn set_people(&mut self, owns: &[Own]) -> Vec<String> {
+        self.people.clear();
+        let mut mistakes = Vec::new();
+        for own in owns {
+            let checked = self.check_own(own);
+            mistakes.push(checked.as_ref().err().cloned().unwrap_or_default());
+            if let Ok(rule) = checked
+                && !own.off
+            {
+                self.people.push((own.clone(), rule));
+            }
+        }
+        mistakes
+    }
+
+    /// What a rule of people means, or what is wrong with it
+    pub fn check_own(&self, own: &Own) -> Result<Rule, String> {
+        own.check()?;
+        if !own.profile.is_empty() && !self.profile.contains_key(&own.profile) {
+            return Err(format!("there is no profile '{}'", own.profile));
+        }
+        let mut rule = Rule::parse(&own.rule, &self.sets)?;
+        if rule.is_usual {
+            return Err("only profiles can have 'usual'".into());
+        }
+        if let Some(what) = rule.beyond_people() {
+            return Err(format!("only system.toml can allow this for '{what}'"));
+        }
+        rule.place = Place::People;
+        Ok(rule)
+    }
+
+    pub fn profiles(&self) -> &BTreeMap<String, Profile> {
+        &self.profile
+    }
+
+    /// One with these names, to check rules somewhere else than in the orchestrator
+    pub fn with_names(
+        mut self,
+        sets: BTreeMap<String, String>,
+        profiles: BTreeMap<String, Profile>,
+    ) -> Self {
+        self.sets = sets;
+        self.profile = profiles;
+        self
+    }
+
+    pub fn sets(&self) -> &BTreeMap<String, String> {
+        &self.sets
     }
 
     /// What people decide about
@@ -418,11 +710,11 @@ impl Firewall {
         self.sandbox.get(name)
     }
 
-    /// Add the rules of a profile, after those that it includes. Each is only there once.
-    fn add<'a>(
+    /// Put a profile after those that it includes. Each is only there once.
+    fn unfold<'a>(
         &'a self,
         name: &'a str,
-        all: &mut Vec<Rule>,
+        order: &mut Vec<&'a str>,
         done: &mut Vec<&'a str>,
     ) -> Result<(), String> {
         if done.contains(&name) {
@@ -432,12 +724,9 @@ impl Firewall {
         let profile = self.profile.get(name);
         let profile = profile.ok_or_else(|| format!("there is no profile '{name}'"))?;
         for other in &profile.include {
-            self.add(other, all, done)?;
+            self.unfold(other, order, done)?;
         }
-        for rule in &profile.rules {
-            let rule = Rule::parse(rule, &self.sets);
-            all.push(rule.map_err(|e| format!("profile '{name}': {e}"))?);
-        }
+        order.push(name);
         Ok(())
     }
 
@@ -516,6 +805,7 @@ mod tests {
             (Ask, "view", "screenshot", "screen"),
             (Ask, "org.x.Map", "screenshot", "screen"),
             (Ask, "capture-tool", "pixels", "screen"),
+            (Ask, "view", "picture", "previews"),
             (Ask, "tty", "write", "input"),
             (Start, "foot", "", "launcher"),
         ] {
@@ -625,6 +915,319 @@ mod tests {
         log_only.log_only = true;
         let all = log_only.access("p", &[], &Profiles::None).unwrap();
         assert!(types(&all, "terminal"));
+    }
+
+    #[test]
+    fn apps_of_other_computers() {
+        use Action::*;
+        let firewall = firewall("");
+        let access = |name: &str| firewall.access(name, &[], &Profiles::None).unwrap();
+        let remote = access("app-remote_office_notes-2");
+        // The rule is its own, so nobody is even asked.
+        for (action, what, part) in [
+            (Start, "foot", ""),
+            (End, "app-x", ""),
+            (Set, "PATH", ""),
+            (Claim, "org.x.Map", ""),
+            (Handle, "org.x.Map", "text"),
+            (Tap, "view", "scroll"),
+            (Make, "buffer", ""),
+            (Make, "font", ""),
+            (Make, "web-view", ""),
+            (Make, "media-view", ""),
+            (Make, "share", ""),
+            (Make, "environment", ""),
+            (Make, "on-top", ""),
+            (Make, "lock", ""),
+            (Make, "seat", ""),
+            (Make, "file-source", ""),
+            (Make, "remote-app", ""),
+            (Make, "permission-choice", ""),
+            (Observe, "view", ""),
+            (Observe, "tty", ""),
+            (Observe, "app-window", ""),
+            (Observe, "application", ""),
+            (Observe, "notification", ""),
+            (Observe, "network", ""),
+            (Observe, "calendar", ""),
+            (Observe, "clipboard-history", ""),
+            (Observe, "remote-computer", ""),
+            (Ask, "opener", "open"),
+            (Ask, "application", "launch"),
+            (Ask, "remote-computer", "launch"),
+            (Ask, "file-source", "read"),
+            (Ask, "search", "search"),
+            (Ask, "vaults", "entries"),
+            (Ask, "calendars", "events"),
+            (Ask, "contacts", "contacts"),
+            (Ask, "view", "screenshot"),
+            (Ask, "capture-tool", "pixels"),
+            (Ask, "text-field", "copy"),
+            (Ask, "capture", "show"),
+            (Event, "view", "keydown"),
+            (Event, "app", "quit"),
+            (Event, "tray-item", "activate"),
+            (Event, "menu-item", "activate"),
+        ] {
+            let says = remote.says(action, what, part, "x");
+            assert_eq!(says, Says::Own(false), "{action:?} {what} {part}");
+        }
+        for (action, what, part) in [
+            (Make, "view", ""),
+            (Make, "app-window", ""),
+            (Make, "button", ""),
+            (Make, "text-field", ""),
+            (Make, "menu-item", ""),
+            (Make, "file-view", ""),
+            (Make, "org.x.Map", ""),
+            (Observe, "appearance", ""),
+        ] {
+            let says = remote.says(action, what, part, "x");
+            assert_eq!(says, Says::Own(true), "{action:?} {what} {part}");
+        }
+        // As for other apps, so people are asked.
+        for (action, what, part) in [
+            (Make, "notification", ""),
+            (Make, "shortcut", ""),
+            (Ask, "clipboard", "paste"),
+            (Ask, "drag", "paste"),
+            (Ask, "view", "measure"),
+        ] {
+            let says = remote.says(action, what, part, "x");
+            assert_eq!(says, Says::Common(true), "{action:?} {what} {part}");
+        }
+        // Other apps don't see which computers someone uses, and can't open something there.
+        let other = access("app-x");
+        assert!(!other.may("p", Observe, "remote-computer", "", "remote"));
+        assert!(!other.may("p", Ask, "remote-computer", "launch", "remote"));
+        assert!(!other.may("p", Make, "remote-app", "", ""));
+        let ours = access("app-byo-remote-apps");
+        assert!(ours.may("p", Observe, "remote-computer", "", "remote"));
+        assert!(ours.may("p", Ask, "remote-computer", "launch", "remote"));
+    }
+
+    #[test]
+    fn as_usual() {
+        let firewall = firewall(
+            "[profile.few]\nrules = ['deny make *', 'usual make notification,lock', 'deny observe tty']",
+        );
+        let few = Profiles::One("few".into());
+        let access = firewall.access("p", &[], &few).unwrap();
+        let says = |what| access.says(Action::Make, what, "", "");
+        assert_eq!(says("view"), Says::Own(false));
+        assert_eq!(says("notification"), Says::Common(true));
+        // It never allows more than others may.
+        assert_eq!(says("lock"), Says::Common(false));
+        let rule = access.deciding(Action::Make, "notification", "", "");
+        assert_eq!(rule.map(|r| &*r.text), Some("allow make *"));
+        assert!(Rule::parse("usual all", &BTreeMap::new()).is_err());
+        assert!(firewall.check_own(&person("p", "usual make lock")).is_err());
+    }
+
+    fn person(process: &str, rule: &str) -> Own {
+        Own {
+            process: process.into(),
+            rule: rule.into(),
+            ..Own::default()
+        }
+    }
+
+    #[test]
+    fn people_have_the_last_word() {
+        let mut firewall = firewall("[profile.quiet]\nrules = ['deny make notification']");
+        let mut for_all = person("", "deny tap *!*");
+        for_all.profile = "app".into();
+        let off = Own {
+            off: true,
+            ..person("notes", "deny all")
+        };
+        let owns = [
+            for_all,
+            person("app-x", "allow make ime"),
+            person("app-x", "dance"),
+            person("notes", "allow tap view!scroll"),
+            person("notes", "deny make notification"),
+            off,
+        ];
+        let mistakes = firewall.set_people(&owns);
+        let are_wrong: Vec<_> = mistakes.iter().map(|m| !m.is_empty()).collect();
+        assert_eq!(are_wrong, [false, false, true, false, false, false]);
+        let rules = ["allow make notification".to_owned()];
+        let notes = firewall.access("notes", &rules, &Profiles::None).unwrap();
+        // After what `system.toml` says about it
+        let decided = notes
+            .deciding(Action::Make, "notification", "", "")
+            .unwrap();
+        assert_eq!(decided.place, Place::People);
+        assert!(!decided.allows());
+        assert_eq!(
+            notes.says(Action::Tap, "view", "scroll", ""),
+            Says::Own(true)
+        );
+        // What is for the profile of everyone still counts less than what is only for one.
+        assert_eq!(
+            notes.says(Action::Tap, "view", "keydown", ""),
+            Says::Common(false)
+        );
+        assert!(notes.may("notes", Action::Make, "view", "", ""));
+        // It is for all processes of the app, and for nothing else.
+        let app = App {
+            id: "app-x".into(),
+            program: "/usr/bin/x".into(),
+            is_ours: false,
+        };
+        let access = |process: &str, app: Option<&App>| {
+            let access = firewall.access_for(process, app, &[], &Profiles::None);
+            access.unwrap().may("p", Action::Make, "ime", "", "")
+        };
+        assert!(access("app-x-2", Some(&app)) && access("attached-1", Some(&app)));
+        assert!(!access("app-x-2", None) && !access("app-xy", None));
+    }
+
+    #[test]
+    fn another_program_by_the_same_name_gets_no_rules() {
+        let mut firewall = firewall("");
+        let bound = |rule: &str| Own {
+            program: "/usr/bin/x".into(),
+            ..person("app-x", rule)
+        };
+        firewall.set_people(&[bound("allow make ime"), bound("deny make notification")]);
+        let may = |program: &str, what: &str| {
+            let app = App {
+                id: "app-x".into(),
+                program: program.into(),
+                is_ours: false,
+            };
+            let access = firewall.access_for("app-x", Some(&app), &[], &Profiles::None);
+            access.unwrap().may("app-x", Action::Make, what, "", "")
+        };
+        assert!(may("/usr/bin/x", "ime") && !may("/tmp/x", "ime"));
+        // A no stays a no.
+        assert!(!may("/usr/bin/x", "notification") && !may("/tmp/x", "notification"));
+    }
+
+    #[test]
+    fn people_cant_lock_themselves_out() {
+        let mut firewall = firewall("");
+        let mut for_all = person("", "deny all");
+        for_all.profile = "app".into();
+        let owns = [
+            for_all,
+            person("*", "deny all"),
+            person("controls", "deny claim *"),
+            person("controls", "allow ask vaults?*"),
+        ];
+        firewall.set_people(&owns);
+        let rules = ["allow claim button".to_owned()];
+        let controls = firewall.access("controls", &rules, &Profiles::None);
+        let controls = controls.unwrap();
+        assert!(controls.may("p", Action::Claim, "button", "", ""));
+        assert!(controls.may("p", Action::Make, "view", "", ""));
+        assert!(controls.may("p", Action::Ask, "vaults", "list", "passwords"));
+        let compositor = Profiles::One("compositor".into());
+        let compositor = firewall.access("second", &[], &compositor).unwrap();
+        assert!(compositor.has_all() && compositor.may("p", Action::Event, "view", "click", "a"));
+        let app = |is_ours| App {
+            id: people::APP.into(),
+            program: "/usr/bin/byo-rules".into(),
+            is_ours,
+        };
+        let name = "app-byo-rules-2";
+        let own = firewall.access_for(name, Some(&app(true)), &[], &Profiles::None);
+        let own = own.unwrap();
+        assert!(own.may("p", Action::Ask, "session", "change-rules", "orchestrator"));
+        // Everything else is denied, also to whoever only has this name.
+        let evil = firewall.access_for("app-byo-rules", Some(&app(false)), &[], &Profiles::None);
+        assert!(!evil.unwrap().may("p", Action::Make, "view", "", ""));
+        let files = firewall.access("files", &[], &Profiles::None).unwrap();
+        assert!(!files.may("p", Action::Make, "view", "", ""));
+    }
+
+    #[test]
+    fn people_cant_give_away_what_they_decide_with() {
+        let mut firewall = firewall("");
+        let wide = [
+            "allow all",
+            "allow ask *?*",
+            "allow make *",
+            "allow observe *",
+            "allow handle *?*",
+        ];
+        let owns = wide.map(|rule| person("app-x", rule));
+        assert_eq!(firewall.set_people(&owns), [""; 5]);
+        let access = firewall.access("app-x", &[], &Profiles::None).unwrap();
+        // It gets a lot, but nobody becomes a compositor with it.
+        assert!(access.may("p", Action::Ask, "vaults", "secret", "passwords"));
+        assert!(!access.has_all());
+        for (action, what, part) in [
+            (Action::Ask, "session", "decide"),
+            (Action::Ask, "session", "change-rules"),
+            (Action::Ask, "session", "rules"),
+            (Action::Ask, "session", "refused"),
+            (Action::Make, "on-top", ""),
+            (Action::Make, "permission-question", ""),
+            (Action::Make, "rules-question", ""),
+            (Action::Observe, "rules-question", ""),
+            (Action::Claim, "button", ""),
+            (Action::Claim, "alert", ""),
+            (Action::Handle, "session", "change-rules"),
+        ] {
+            let may = access.may("p", action, what, part, "orchestrator");
+            assert!(!may, "{action:?} {what} {part}");
+        }
+        for rule in [
+            "allow ask session?decide",
+            "allow ask x,session?a,change-rules",
+            "allow claim button",
+            "allow observe @decisions",
+            "allow make on-top",
+            "allow handle session?x",
+        ] {
+            assert!(
+                firewall.check_own(&person("app-x", rule)).is_err(),
+                "{rule}"
+            );
+        }
+        // It is always fine to deny it.
+        let rule = person("app-x", "deny ask session?*");
+        assert!(firewall.check_own(&rule).is_ok());
+    }
+
+    #[test]
+    fn only_the_app_for_rules_can_ask_for_changes() {
+        let firewall = firewall("");
+        let ask = |name: &str, profile: &str, part: &str| {
+            let profile = match profile {
+                "" => Profiles::None,
+                name => Profiles::One(name.into()),
+            };
+            let access = firewall.access(name, &[], &profile).unwrap();
+            access.may("p", Action::Ask, "session", part, "orchestrator")
+        };
+        for part in ["rules", "change-rules", "try-rule", "refused"] {
+            assert!(ask("app-byo-rules", "", part), "{part}");
+            assert!(!ask("app-notes", "", part), "{part}");
+            let profiles = firewall.profiles().keys();
+            for profile in profiles.filter(|p| !matches!(p.as_str(), "rules" | "compositor")) {
+                assert!(!ask("other", profile, part), "{profile} {part}");
+            }
+        }
+        // It can't agree to them itself.
+        assert!(!ask("app-byo-rules", "", "decide"));
+    }
+
+    #[test]
+    fn what_was_refused_is_written_down() {
+        let firewall = firewall("");
+        let access = firewall.access("notes", &[], &Profiles::None).unwrap();
+        access.may("notes", Action::Make, "ime", "", "");
+        access.may("notes", Action::Make, "view", "", "");
+        firewall.journal.want_allowed(true);
+        access.may("notes", Action::Make, "view", "", "");
+        access.may("app-byo-rules", Action::Make, "view", "", "");
+        let (all, _) = firewall.journal.after(0, true);
+        let all: Vec<_> = all.iter().map(|e| (&*e.what, e.allowed)).collect();
+        assert_eq!(all, [("ime", false), ("view", true)]);
     }
 
     #[test]

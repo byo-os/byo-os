@@ -19,7 +19,8 @@ their stdin and stdout.
 | `sandbox` | The name of its [sandbox](SANDBOX.md), unless there is another one for it by its name |
 
 A program that isn't one of ours can't have a name that begins with `byo-`. It is called `app-other-byo-…` then.
-What people have decided about an app, and `?decide`, are in [`PERMISSIONS.md`](PERMISSIONS.md).
+What people have decided about an app, and `?decide`, are in [`PERMISSIONS.md`](PERMISSIONS.md). `?rules`, `?change-rules`,
+`?try-rule` and `?refused` are in [`FIREWALL.md`](FIREWALL.md#for-the-app).
 
 It doesn't start again if it crashes. The answer has an `error` if it can't be started, such as
 `not-allowed`.

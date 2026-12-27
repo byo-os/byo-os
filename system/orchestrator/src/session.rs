@@ -34,6 +34,33 @@ pub enum Ask {
         process: String,
         from: u64,
     },
+    /// All rules, and who has which
+    Rules,
+    /// Have others of people. It has what would be in their file, and which version it was made from.
+    ChangeRules {
+        rules: String,
+        revision: u64,
+    },
+    Try(Trial),
+    /// What programs weren't allowed to do since then
+    Refused {
+        after: u64,
+        /// What they were allowed to do, too
+        with_allowed: bool,
+    },
+}
+
+/// Whether a process may do something, without doing it
+#[derive(Debug, Default, PartialEq)]
+pub struct Trial {
+    pub process: String,
+    /// As in a rule: `event view!click to notes`
+    pub action: String,
+    pub what: String,
+    pub part: String,
+    pub of: String,
+    /// With these rules of people instead of those that count now
+    pub rules: Option<String>,
 }
 
 #[derive(Debug, PartialEq)]
@@ -117,9 +144,38 @@ pub fn ask(command: &Command) -> Option<(String, u64, Result<Ask, &'static str>)
             }),
             None => Err("invalid"),
         },
+        "rules" => Ok(Ask::Rules),
+        "change-rules" => match (value(props, "rules"), whole(props, "revision")) {
+            (Some(rules), Some(revision)) => Ok(Ask::ChangeRules {
+                rules: rules.to_owned(),
+                revision,
+            }),
+            _ => Err("invalid"),
+        },
+        "try-rule" => trial(props).ok_or("invalid").map(Ask::Try),
+        "refused" => Ok(Ask::Refused {
+            after: whole(props, "after").unwrap_or(0),
+            with_allowed: is_set(props, "allowed"),
+        }),
         _ => Err("unhandled"),
     };
     Some((kind.to_string(), *seq, ask))
+}
+
+fn whole(props: &[Prop], name: &str) -> Option<u64> {
+    value(props, name)?.parse().ok()
+}
+
+fn trial(props: &[Prop]) -> Option<Trial> {
+    let get = |key| value(props, key).unwrap_or_default().to_owned();
+    Some(Trial {
+        process: process(props)?,
+        action: value(props, "action")?.to_owned(),
+        what: get("what"),
+        part: get("part"),
+        of: get("to"),
+        rules: value(props, "rules").map(str::to_owned),
+    })
 }
 
 fn decision(props: &[Prop]) -> Option<Decision> {
@@ -290,6 +346,31 @@ mod tests {
             get("?decide 0 session app=app-a permission=calendars answer=yes"),
             Err("invalid")
         );
+        assert_eq!(get("?rules 0 session"), Ok(Ask::Rules));
+        let change = Ask::ChangeRules {
+            rules: "[[rule]]\n".into(),
+            revision: 3,
+        };
+        let asked = get("?change-rules 0 session rules=\"[[rule]]\\n\" revision=3");
+        assert_eq!(asked, Ok(change));
+        assert_eq!(get("?change-rules 0 session rules=x"), Err("invalid"));
+        let trial = Trial {
+            process: "notes".into(),
+            action: "event".into(),
+            what: "view".into(),
+            part: "click".into(),
+            of: "mail".into(),
+            rules: None,
+        };
+        let asked =
+            get("?try-rule 0 session process=notes action=event what=view part=click to=mail");
+        assert_eq!(asked, Ok(Ask::Try(trial)));
+        assert_eq!(get("?try-rule 0 session process=notes"), Err("invalid"));
+        let refused = Ask::Refused {
+            after: 7,
+            with_allowed: true,
+        };
+        assert_eq!(get("?refused 0 session after=7 allowed"), Ok(refused));
         assert_eq!(get("?dance 0 session"), Err("unhandled"));
         let end = Ask::End {
             process: Some("app-a".into()),

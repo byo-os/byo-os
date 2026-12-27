@@ -20,7 +20,7 @@ installed. For daemons, programs from a terminal and those that attach themselve
 | `passwords`     | All requests to `vaults` and `vault`                                   | asks, each time that the app starts |
 | `notifications` | Having a `notification`                                                | asks |
 | `shortcuts`     | Having a `shortcut`, which works wherever the focus is                 | asks |
-| `clipboard`     | `clipboard?paste` and `drag?paste`, and [having it pasted](FIREWALL.md#pasting) into a field of its own, such as with `.paste` | asks, unless someone has clicked in the app or pressed a key with ⌘ or Ctrl in the last 5 seconds |
+| `clipboard`     | `clipboard?paste` and `drag?paste`, and [having it pasted](FIREWALL.md#pasting) into a field of its own, such as with `.paste` | asks, unless someone has clicked in the app or pressed a key with ⌘ or Ctrl in the last 5 seconds. [Apps of other computers](FIREWALL.md#apps-of-other-computers) always have to ask |
 | `nearby`        | `network` and `bluetooth-device` objects. Their names say where someone is | asks |
 | `files`         | Everything in the home folder, for apps in a [sandbox](SANDBOX.md)     | is off, only in Settings |
 | `network`       | Internet and local network, for apps in a sandbox                      | is off, only in Settings |
@@ -81,6 +81,9 @@ after that). While someone thinks about it:
 
 There is one question for an app and a permission, however often and with however many processes it asks. If
 all of those end, the question goes away.
+
+It also shows `rules-question` objects, which are about [other rules](FIREWALL.md#why-no-program-can-add-one), and answers them in
+the same way. Only its own answer counts for these, and there is no `once`.
 
 An app can't answer it, or trick someone into that:
 
