@@ -5,6 +5,7 @@
 //! for hover/press visual states and synthesizes semantic events
 //! (`press`, `change`, `input`) for apps.
 
+mod alert;
 mod bars;
 mod customize;
 mod expand;
@@ -27,6 +28,7 @@ use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use tracing::{debug, info};
 
+use crate::alert::Alerts;
 use crate::bars::{Answer, Bars};
 use crate::expand::{
     expand_button, expand_checkbox, expand_scroll_view, expand_scrollbar, expand_slider,
@@ -53,6 +55,7 @@ struct StdinHandler {
     lists: Lists,
     selects: Selects,
     forms: Forms,
+    alerts: Alerts,
     bars: Bars,
     tabs: Tabs,
     stdout: Box<dyn Write>,
@@ -100,6 +103,7 @@ impl StdinHandler {
             lists: Lists::default(),
             selects: Selects::default(),
             forms: Forms::default(),
+            alerts: Alerts::default(),
             bars: Bars::default(),
             tabs: Tabs::default(),
             stdout: Box::new(stdout),
@@ -178,6 +182,7 @@ impl StdinHandler {
                     && !self.bars.destroy(&mut self.stdout, &mut self.daemon, &id)?
                     && !self.selects.destroy(&mut self.stdout, &id)?
                     && !self.forms.destroy(&mut self.stdout, &id)?
+                    && !self.alerts.destroy(&mut self.stdout, &id)?
                 {
                     self.handle_destroy(&id)?;
                 }
@@ -213,6 +218,11 @@ impl StdinHandler {
         if prop_map.get("kind").is_some_and(|k| Forms::is_ours(k)) {
             return self
                 .forms
+                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
+        if prop_map.get("kind").is_some_and(|k| Alerts::is_ours(k)) {
+            return self
+                .alerts
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         if prop_map.get("kind").is_some_and(|k| Tabs::is_ours(k)) {
@@ -260,6 +270,9 @@ impl StdinHandler {
             && let Some(place) = self.bars.join(&source_qid, name, &prop_map)
         {
             toolbar::put_at(&mut prop_map, place);
+            if self.bars.is_solid(&source_qid) {
+                prop_map.insert(toolbar::SOLID.to_owned(), String::new());
+            }
         }
 
         // Update existing state or create new.
@@ -305,6 +318,16 @@ impl StdinHandler {
         props: &[Prop],
     ) -> io::Result<()> {
         debug!("received event {}({seq}) target={id}", kind.as_str());
+
+        if let Some(owner) = self.alerts.owner_of(id) {
+            let name = kind.as_str();
+            let handled =
+                self.alerts
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            let handled = handled.to_string();
+            return Emitter::new(&mut self.stdout)
+                .frame(|em| byo_write!(em, !ack {name} {seq} handled={handled}));
+        }
 
         if let Some(owner) = self.tabs.owner_of(id) {
             let name = kind.as_str();
@@ -853,6 +876,12 @@ impl StdinHandler {
             return ack_only(&mut self.stdout, ack_kind, ack_seq);
         }
         match state.kind() {
+            ControlKind::Button if self.alerts.owner_of(source_qid).is_some() => {
+                let owner = self.alerts.owner_of(source_qid).unwrap_or_default();
+                self.alerts
+                    .on_event(&mut self.stdout, &mut self.daemon, "press", &owner, props)?;
+                ack_only(&mut self.stdout, ack_kind, ack_seq)?;
+            }
             // It is in the expansion of another control.
             ControlKind::Button if self.forms.owner_of(source_qid).is_some() => {
                 let owner = self.forms.owner_of(source_qid).unwrap_or_default();
@@ -888,6 +917,15 @@ impl StdinHandler {
             }
             ControlKind::Checkbox => {
                 self.handle_checkbox_click(ack_kind, ack_seq, source_qid)?;
+                if let Some(owner) = self.alerts.owner_of(source_qid) {
+                    self.alerts.on_event(
+                        &mut self.stdout,
+                        &mut self.daemon,
+                        "press",
+                        &owner,
+                        props,
+                    )?;
+                }
             }
             ControlKind::ButtonGroup
             | ControlKind::Slider
@@ -1631,7 +1669,7 @@ fn main() {
                 #claim list-view, grid-view, list-item, select
                 #claim switch, radio-group, segmented, tabs, stepper, progress-bar, share-bar
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
-                #claim tab-view, tab
+                #claim tab-view, tab, alert
                 #handle tab-view?step, tab-view?overview
                 #handle toolbar?customize
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
@@ -2081,6 +2119,24 @@ mod tests {
     }
 
     #[test]
+    fn selects_with_icons() {
+        let mut t = Test::new();
+        let props =
+            "kind=select options=\"a=First\nb\nc=Third\" icons=\"app:x sf:app\n\n$img(app:3)\"";
+        let out = t.send(&format!("?expand 0 app:s {props} default-value=a"));
+        has(&out, "+icon app_-s-icon name=\"app:x sf:app\" size=16");
+        let out = t.send("!pointerdown 0 app_-s-root button=0");
+        has(&out, "label=First type=radio checked icon=\"app:x sf:app\"");
+        has(&out, "label=b type=radio\n");
+        has(&out, "icon=$img(app:3)");
+        // One without an icon has no space for it.
+        let out = t.send("!activate 0 app_-s-option1");
+        has(&out, "+view app_-s-sign class=hidden");
+        let out = t.send("!activate 1 app_-s-option2");
+        has(&out, "background-image=$img(app:3)");
+    }
+
+    #[test]
     fn grids() {
         let mut t = Test::new();
         t.send("?expand 0 app:g kind=grid-view count=10 item-width=100 item-height=100 selected=0");
@@ -2453,5 +2509,112 @@ mod tests {
         assert!(out.contains("!select 0 app:c seat=c:s"), "{out}");
         assert!(out.contains("-text-field app_-v-tv-find"), "{out}");
         assert!(out.contains(".focus app_-v-tv-root seat=c:s"), "{out}");
+    }
+
+    impl Test {
+        /// An alert that has been laid out: the words, and the buttons next to each other
+        fn alert(&mut self, props: &str, (width, height): (u32, u32), row: u32) -> String {
+            self.send(&format!("?expand 0 app:ask kind=alert title=Hm {props}"));
+            let out = self.send(&format!(
+                "!resize 0 app_-ask-al-try-column width={width} height={height}"
+            ));
+            has_not(&out, "+app-window");
+            self.send(&format!(
+                "!resize 1 app_-ask-al-try-row width={row} height=28"
+            ))
+        }
+    }
+
+    /// The labels of the buttons, in the order in which they are drawn, and the space between them
+    fn row(out: &str) -> Vec<&str> {
+        let lines = out.lines().filter_map(|l| {
+            if l.contains("-al-space") {
+                return Some("-");
+            }
+            let label = l.strip_prefix("+button ")?.split_once("label=")?.1;
+            Some(label.split(' ').next().unwrap_or(label))
+        });
+        lines.collect()
+    }
+
+    #[test]
+    fn alerts_have_their_buttons_where_they_belong() {
+        let three = "buttons='no=No\ncancel=Cancel\nsave=Save'";
+        for (props, expected) in [
+            (
+                format!("{three} danger=no default=save"),
+                vec!["No", "-", "Cancel", "Save"],
+            ),
+            (
+                "buttons='cancel=Cancel\ndelete=Delete' danger=delete".to_owned(),
+                vec!["Delete", "-", "Cancel"],
+            ),
+            (
+                "buttons='go=Go\ncancel=Cancel'".to_owned(),
+                vec!["-", "Cancel", "Go"],
+            ),
+            (String::new(), vec!["-", "OK"]),
+        ] {
+            let out = Test::new().alert(&props, (260, 60), 200);
+            assert_eq!(row(&out), expected, "{props}");
+        }
+        // They don't fit.
+        let out = Test::new().alert(&format!("{three} danger=no"), (260, 60), 500);
+        assert_eq!(row(&out), ["Save", "No", "Cancel"]);
+        // Three buttons with space between, the words, and what is around them
+        has(&out, &format!("height={}", 40 + 60 + 16 + 3 * 28 + 2 * 8));
+    }
+
+    #[test]
+    fn alerts_are_as_large_as_what_is_in_them() {
+        let mut t = Test::new();
+        let out = t.alert("parent=w", (350, 60), 200);
+        has(&out, "parent=app:w");
+        has(&out, "width=391 height=144");
+        has(&out, "-view app_-ask-al-try");
+        let out = t.send("!resize 2 app_-ask-al-column width=351 height=80");
+        has(&out, "width=391 height=164");
+        has(&t.send("-alert app:ask"), "-app-window app_-ask-al-window");
+    }
+
+    #[test]
+    fn keys_in_alerts() {
+        let mut t = Test::new();
+        t.alert(
+            "buttons='delete=Delete\ncancel=Cancel' danger=delete",
+            (260, 60),
+            200,
+        );
+        let body = "app_-ask-al-body";
+        // Enter does nothing dangerous.
+        let out = t.send(&format!("!keydown 0 {body} key=Enter seat=c:s"));
+        has(&out, "!press 0 app:ask button=cancel seat=c:s");
+        let out = t.send(&format!("!keydown 1 {body} key=Escape"));
+        has(&out, "button=cancel");
+        // One can go there, though.
+        has(&t.send(&format!("!keydown 2 {body} key=d")), "ring-accent");
+        let out = t.send(&format!("!keydown 3 {body} key=Enter"));
+        has(&out, "button=delete");
+        t.send(&format!("!keydown 4 {body} key=Tab"));
+        let out = t.send(&format!("!keydown 5 {body} key=' '"));
+        has(&out, "button=cancel");
+    }
+
+    #[test]
+    fn alerts_say_what_was_typed_and_checked() {
+        let mut t = Test::new();
+        let props = "buttons='go=Go\ncancel=Cancel' field='' required check=Always";
+        has(&t.alert(props, (260, 100), 200), "disabled");
+        let enter = "app_-ask-al-body key=Enter target=text:controls_-app_-ask-al-field-root";
+        has_not(&t.send(&format!("!keydown 0 {enter}")), "!press");
+        t.send("!input 0 app_-ask-al-field value='a b'");
+        t.send("?expand 1 controls:app_-ask-al-check kind=checkbox label=Always");
+        t.send("!click 0 controls_-app_-ask-al-check-root");
+        let out = t.send(&format!("!keydown 1 {enter}"));
+        has(&out, r#"!press 0 app:ask button=go text="a b" checked"#);
+        // And with the pointer
+        t.send("?expand 2 controls:app_-ask-al-b1 kind=button label=Cancel");
+        let out = t.send("!click 1 controls_-app_-ask-al-b1-root seat=c:s");
+        has(&out, "!press 1 app:ask button=cancel");
     }
 }

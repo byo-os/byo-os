@@ -114,11 +114,11 @@ fn everything_is_shown() {
         &["content=Computer", "content=toolbars", "content=appearance"],
     );
     let out = t.send("!change 0 warned value=false unset");
-    has_all(&out, &["+app-window sheet", "Wrong values can break"]);
-    let out = t.send("!press 0 do-ok");
+    has_all(&out, &["+alert question", "Wrong values can break"]);
+    let out = t.send("!press 0 question button=ok");
     has_all(
         &out,
-        &[".set warned value=true type=bool", "-app-window sheet"],
+        &[".set warned value=true type=bool", "-alert question"],
     );
 
     let mut t = Test::new();
@@ -255,10 +255,10 @@ fn names_and_new_keys() {
     t.select("size");
     let out = t.key("key=F2");
     has_all(&out, &["Rename “size”"]);
-    let out = t.send("!change 0 sheet-name value=edge entered");
+    let out = t.send("!press 0 question button=ok text=edge");
     has_all(&out, &["There is a key with this name"]);
-    let out = t.send("!change 1 sheet-name value=width entered");
-    has_all(&out, &["key=size to=width", "-app-window sheet"]);
+    let out = t.send("!press 1 question button=ok text=width");
+    has_all(&out, &["key=size to=width", "-alert question"]);
     assert_eq!(t.0.selected, key(&["width"]));
 
     t.enter("edge");
@@ -273,7 +273,7 @@ fn names_and_new_keys() {
     // The table that is shown gets another name.
     t.0.selected = None;
     t.key("key=F2");
-    let out = t.send("!change 2 sheet-name value=border entered");
+    let out = t.send("!press 2 question button=ok text=border");
     has_all(&out, &["key=edge to=border"]);
     assert_eq!(t.address(), "Computer › dock › border");
     let out = t.send("!press 0 do-reset");

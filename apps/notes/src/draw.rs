@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
@@ -840,39 +841,13 @@ pub fn styles_menu(format: &Format, seat: &str, page: &mut Page) {
 
 /// Ask about what can't be undone.
 pub fn ask(question: &str, page: &mut Page) {
-    let window = [
-        val("title", question),
-        val("app-id", APP),
-        val("parent", "w"),
-        val("width", "340"),
-        val("height", "140"),
-        flag("fixed"),
-        flag("modal"),
-        flag("sheet"),
-    ];
-    let class = "w-full h-full flex-col gap-2 p-4 bg-surface rounded-concentric overflow-clip";
-    let body = [
-        val("class", class),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
-    page.put_with("app-window", "ask", &window, |page| {
-        page.put_with("view", "ask-body", &body, |page| {
-            let class = "text-base font-semibold text-fg w-full";
-            page.text("ask-title", question, class);
-            let class = "text-sm text-fg-muted w-full";
-            page.text("ask-note", "This can’t be undone.", class);
-            page.view("ask-space", "flex-1", |_| ());
-            let class = "w-full shrink-0 flex-row justify-end gap-2";
-            page.view("ask-row", class, |page| {
-                let props = [val("label", "Cancel")];
-                page.put("button", "do-unsure", &props);
-                let props = [val("label", "Delete"), val("variant", "danger")];
-                page.put("button", "do-sure", &props);
-            });
-        });
-    });
-    page.focus("ask-body", "");
+    Alert::new(question)
+        .text("This can’t be undone.")
+        .danger("delete", "Delete")
+        .cancel()
+        .with("app-id", APP)
+        .parent("w")
+        .put("ask", page);
 }
 
 /// What is at the pointer while someone drags a note

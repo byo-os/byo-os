@@ -29,6 +29,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::out::{SharedOut, base64, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -1295,7 +1296,7 @@ impl App {
             ("add" | "registry", _) => {
                 self.act(name, seat);
             }
-            ("no", _) => self.close_sheet(),
+            ("no" | "cancel", _) => self.close_sheet(),
             _ => {}
         }
     }
@@ -1372,6 +1373,7 @@ impl App {
             }
             ("w", "activate") => self.focus(seat),
             ("sheet", "close") => self.close_sheet(),
+            ("sure", "press") => self.sheet_act(Answer::of(props).button, seat),
             ("sheet", "configure") => {
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -1683,7 +1685,7 @@ impl App {
             // It can mean something to the program there.
             ("Escape", Some(Sheet::Terminal { .. })) => return false,
             ("Escape", _) => self.close_sheet(),
-            ("Enter", Some(Sheet::New { .. } | Sheet::Quit)) => self.sheet_act("yes", seat),
+            ("Enter", Some(Sheet::New { .. })) => self.sheet_act("yes", seat),
             _ => return false,
         }
         true

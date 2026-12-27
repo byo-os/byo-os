@@ -1,5 +1,6 @@
 //! What the window looks like.
 
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 
@@ -157,41 +158,15 @@ pub fn file_dialog(page: &mut Page) {
 }
 
 /// Whether a font should really go
-pub fn question(name: &str, page: &mut Page) {
-    let title = format!("Remove “{}”?", cut(name, 40));
-    let window = [
-        val("title", title.as_str()),
-        val("app-id", APP),
-        val("parent", "w"),
-        val("width", "380"),
-        val("height", "150"),
-        flag("fixed"),
-        flag("modal"),
-        flag("sheet"),
-    ];
-    let body = [
-        val(
-            "class",
-            "w-full h-full flex-col gap-2 p-4 bg-surface rounded-concentric overflow-clip",
-        ),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
-    page.put_with("app-window", "sure", &window, |page| {
-        page.put_with("view", "sure-body", &body, |page| {
-            page.text("sure-title", &title, "text-base font-semibold text-fg");
-            let note =
-                "All of its styles go to the trash, and other programs can’t use it any more.";
-            page.text("sure-note", note, "text-sm text-fg-muted");
-            page.view("sure-space", "flex-1", |_| ());
-            page.view("sure-row", "w-full flex-row justify-end gap-2", |page| {
-                let no = [val("label", "Cancel"), val("variant", "default")];
-                page.put("button", "do-remove-no", &no);
-                let yes = [val("label", "Remove"), val("variant", "primary")];
-                page.put("button", "do-remove-yes", &yes);
-            });
-        });
-    });
+pub fn question(name: &str, seat: &str, page: &mut Page) {
+    Alert::new(&format!("Remove “{}”?", cut(name, 40)))
+        .text("All of its styles go to the trash, and other programs can’t use it any more.")
+        .button("remove", "Remove")
+        .cancel()
+        .with("app-id", APP)
+        .with("seat", seat)
+        .parent("w")
+        .put("sure", page);
 }
 
 /// Whether there is something to do for an item of the menu.

@@ -24,6 +24,7 @@ use std::time::{Duration, Instant};
 
 use backs::Back;
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::icons::Picture;
 use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
@@ -503,19 +504,18 @@ impl App {
         self.close_sheet("");
         self.let_go();
         self.sheet = Some(sheet);
-        self.page(|page| {
-            draw::open(self, sheet, page);
-            page.focus("sheet-body", "");
-        });
+        self.page(|page| draw::open(self, sheet, page));
         self.draw(false);
     }
 
     fn close_sheet(&mut self, seat: &str) {
-        if self.sheet.take().is_none() {
-            return;
-        }
+        let (kind, id) = match self.sheet.take() {
+            Some(Sheet::Again) => ("alert", "again"),
+            Some(Sheet::Help) => ("app-window", "sheet"),
+            None => return,
+        };
         self.page(|page| {
-            page.remove("app-window", "sheet");
+            page.remove(kind, id);
             page.focus("body", seat);
         });
     }
@@ -543,16 +543,6 @@ impl App {
             let mut page = Page::new(());
             draw::backs(self, &mut page);
             page.send(&self.out);
-        }
-    }
-
-    /// Do what the sheet is about.
-    fn confirm(&mut self, seat: &str) {
-        let sheet = self.sheet;
-        self.close_sheet(seat);
-        match sheet {
-            Some(Sheet::Again) => self.deal(cards::new_seed()),
-            Some(Sheet::Help) | None => {}
         }
     }
 
@@ -1037,10 +1027,10 @@ impl App {
                 true
             }
             ("w", "activate") => {
-                let place = if self.sheet.is_some() {
-                    "sheet-body"
-                } else {
-                    "body"
+                let place = match self.sheet {
+                    Some(Sheet::Again) => return (true, false),
+                    Some(Sheet::Help) => "sheet-body",
+                    None => "body",
                 };
                 self.page(|page| page.focus(place, seat));
                 true
@@ -1053,8 +1043,11 @@ impl App {
                 self.close_sheet(seat);
                 true
             }
-            ("sheet", "press") if rest == "yes" => {
-                self.confirm(seat);
+            ("again", "press") => {
+                self.close_sheet(seat);
+                if Answer::of(props).button == "yes" {
+                    self.deal(cards::new_seed());
+                }
                 true
             }
             ("sheet", "press") => {
@@ -1062,12 +1055,8 @@ impl App {
                 true
             }
             ("sheet", "keydown") => match get(props, "key").unwrap_or_default() {
-                "Escape" => {
+                "Escape" | "Enter" => {
                     self.close_sheet(seat);
-                    true
-                }
-                "Enter" => {
-                    self.confirm(seat);
                     true
                 }
                 _ => false,

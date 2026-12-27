@@ -25,6 +25,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -577,16 +578,19 @@ impl Manager {
     }
 
     fn close_sheet(&mut self) {
-        if self.sheet.take().is_some() {
-            self.page(|page| page.remove("app-window", "sheet"));
-            self.focus("");
-        }
+        let (kind, id) = match self.sheet.take() {
+            Some(Sheet::Info) => ("app-window", "sheet"),
+            Some(Sheet::End { .. }) => ("alert", "ask"),
+            None => return,
+        };
+        self.page(|page| page.remove(kind, id));
+        self.focus("");
     }
 
     /// Someone has said yes.
     fn confirm(&mut self, seat: &str) {
         let sheet = self.sheet.take();
-        self.page(|page| page.remove("app-window", "sheet"));
+        self.page(|page| page.remove("alert", "ask"));
         if let Some(Sheet::End { targets, force }) = sheet {
             for target in targets {
                 self.end(target, force, seat);
@@ -984,7 +988,8 @@ impl Manager {
             ("main", _) => return self.app_event(kind, props, seat),
             ("w", "close") => self.is_open = false,
             ("w", "activate") => match self.sheet {
-                Some(_) => self.page(|page| page.focus("sheet-body", seat)),
+                Some(Sheet::Info) => self.page(|page| page.focus("sheet-body", seat)),
+                Some(_) => {}
                 None => self.focus(seat),
             },
             ("w" | "sheet", "configure") => {
@@ -998,14 +1003,13 @@ impl Manager {
                 }
             }
             ("sheet", "activate") => self.page(|page| page.focus("sheet-body", seat)),
-            ("sheet", "close") | ("sheet-no", "press") => self.close_sheet(),
-            ("sheet-yes", "press") => self.confirm(seat),
+            ("sheet", "close") | ("sheet-done", "press") => self.close_sheet(),
+            ("ask", "press") => match Answer::of(props).button {
+                "yes" => self.confirm(seat),
+                _ => self.close_sheet(),
+            },
             ("sheet-body", "keydown") => match get(props, "key").unwrap_or_default() {
-                "Escape" => self.close_sheet(),
-                "Enter" if self.sheet == Some(Sheet::Info) => self.close_sheet(),
-                "Enter" if matches!(self.sheet, Some(Sheet::End { force: false, .. })) => {
-                    self.confirm(seat);
-                }
+                "Escape" | "Enter" => self.close_sheet(),
                 _ => return false,
             },
             ("body", "keydown") => return self.key(props, seat),

@@ -448,12 +448,12 @@ fn deleting() {
 
     t.send("!select 1 files:v1-p1 selected=2");
     let out = t.send("!keydown 2 files:v1-root key=Delete mod-shift");
-    assert!(out.contains("+button v1-say-yes"), "{out}");
-    let out = t.send("!press 0 files:v1-say-no");
-    assert!(out.contains("-view v1-status"), "{out}");
+    assert!(out.contains("+alert v1-sure"), "{out}");
+    let out = t.send("!press 0 files:v1-sure button=cancel");
+    assert!(out.contains("-alert v1-sure"), "{out}");
     assert!(t.folder.join("n2.txt").exists());
     t.send("!keydown 3 files:v1-root key=Delete mod-shift");
-    t.send("!press 1 files:v1-say-yes");
+    t.send("!press 1 files:v1-sure button=yes");
     t.wait_for("count=3");
     assert!(!t.folder.join("n2.txt").exists());
 }

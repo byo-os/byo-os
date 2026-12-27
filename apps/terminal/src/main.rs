@@ -18,6 +18,7 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
 use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::{Page, cut, flag_if};
@@ -48,12 +49,6 @@ const MAX_PASTE: u64 = 16 * 1024 * 1024;
 const LIST: &str = "text/uri-list";
 
 const TEXT: &str = "text/plain;charset=utf-8,text/plain";
-
-/// Has the fonts that there are.
-const FONTS: &str = "fonts:all";
-
-/// More than that isn't a list of fonts.
-const MAX_FONTS: u64 = 4 * 1024 * 1024;
 
 /// How long to wait for the settings before the first window
 const PATIENCE: Duration = Duration::from_millis(100);
@@ -152,8 +147,6 @@ enum Asked {
     Paste(u64, Source),
     /// What was written to the console that a terminal shows
     Output(u64),
-    /// Which fonts there are for terminals
-    Fonts,
 }
 
 /// What to paste, or what was dropped
@@ -427,29 +420,6 @@ impl Terminal {
                 page.patch("tty", &format!("tty{id}"), &props);
             }
         });
-    }
-
-    fn show_settings(&mut self, seat: &str) {
-        self.settings.show(seat, &self.out);
-        let kind = [val("category", "monospace")];
-        self.ask("fonts", FONTS, &kind, Asked::Fonts);
-    }
-
-    /// The answer is a table with names in the first line, or a file with one.
-    fn got_fonts(&mut self, props: &[Prop]) {
-        let file = || byo::memory::read(get(props, "path")?, MAX_FONTS).ok();
-        let table = match get(props, "text") {
-            Some(text) => text.to_owned(),
-            None => String::from_utf8_lossy(&file().unwrap_or_default()).into_owned(),
-        };
-        let mut lines = table.lines();
-        let names = lines.next().unwrap_or_default();
-        let Some(at) = names.split('\t').position(|name| name == "family") else {
-            return;
-        };
-        let families = lines.filter_map(|line| line.split('\t').nth(at));
-        let families = families.filter(|f| !f.is_empty()).map(|f| (f, f));
-        self.settings.offer("font-family", families, &self.out);
     }
 
     /// What people want new windows to have
@@ -755,48 +725,29 @@ impl Terminal {
             return;
         };
         let was_asking = window.asking.replace(what).is_some();
-        let active = window.active;
-        let verb = match busy.len() {
-            1 => "is still running. It ends if you close this.",
-            _ => "are still running. They end if you close this.",
+        let (title, text) = match &busy[..] {
+            [one] => (
+                format!("Close while “{one}” is running?"),
+                "It ends then.".into(),
+            ),
+            all => (
+                format!("Close while {} programs are running?", all.len()),
+                format!("They end then: {}", cut(&all.join(", "), 120)),
+            ),
         };
-        let text = cut(&format!("{} {verb}", busy.join(", ")), 120);
         self.page(|page| {
+            let id = format!("ask{n}");
             if was_asking {
-                page.remove("view", &format!("ask{n}"));
+                page.remove("alert", &id);
             }
-            page.patch_with("view", &format!("body{n}"), |page| {
-                let props = [
-                    val(
-                        "class",
-                        "absolute left-0 top-0 w-full h-full flex items-center justify-center \
-                         bg-black/50",
-                    ),
-                    val("events", "pointerdown"),
-                ];
-                page.put_with("view", &format!("ask{n}"), &props, |page| {
-                    let class = "flex flex-col gap-3 p-4 w-80 max-w-full rounded-card bg-raised \
-                                 border border-line shadow-xl";
-                    page.view(&format!("askcard{n}"), class, |page| {
-                        page.text(&format!("asktext{n}"), &text, "text-sm text-fg");
-                        let class = "flex flex-row gap-2 justify-end";
-                        page.view(&format!("askrow{n}"), class, |page| {
-                            let buttons =
-                                [("no", "Cancel", "secondary"), ("yes", "Close", "danger")];
-                            for (id, label, variant) in buttons {
-                                let props = [
-                                    val("label", label),
-                                    val("variant", variant),
-                                    val("events", "press"),
-                                ];
-                                page.put("button", &format!("{id}{n}"), &props);
-                            }
-                        });
-                    });
-                });
-            });
-            // Enter and Escape are for it now.
-            page.focus(&format!("term{active}"), seat);
+            Alert::new(&title)
+                .text(&text)
+                .danger("yes", "Close")
+                .cancel()
+                .with("app-id", APP)
+                .with("seat", seat)
+                .parent(&format!("w{n}"))
+                .put(&id, page);
         });
     }
 
@@ -805,9 +756,12 @@ impl Terminal {
         let Some(what) = what else {
             return;
         };
-        self.page(|page| page.remove("view", &format!("ask{n}")));
+        self.page(|page| page.remove("alert", &format!("ask{n}")));
         if is_yes {
-            self.close_now(n, what, seat);
+            return self.close_now(n, what, seat);
+        }
+        if let Some(active) = self.window(n).map(|w| w.active) {
+            self.page(|page| page.focus(&format!("term{active}"), seat));
         }
     }
 
@@ -815,6 +769,10 @@ impl Terminal {
         match what {
             Close::Everything => self.has_ended = true,
             Close::Window => {
+                // Its programs can end by themselves, too.
+                if self.window(n).is_some_and(|w| w.asking.is_some()) {
+                    self.page(|page| page.remove("alert", &format!("ask{n}")));
+                }
                 let gone = self.sessions.extract_if(|_, s| s.window == n);
                 let gone: Vec<_> = gone.collect();
                 for (id, session) in &gone {
@@ -1214,7 +1172,6 @@ impl Terminal {
             }
             Some(Asked::Paste(id, source)) => self.take_pasted(id, source, props, now),
             Some(Asked::Output(id)) => self.got_output(id, props),
-            Some(Asked::Fonts) => self.got_fonts(props),
             None => {}
         }
     }
@@ -1261,7 +1218,7 @@ impl Terminal {
                 self.settings.set("font-size", &size.to_string(), &self.out);
                 self.show_look();
             }
-            "settings" => self.show_settings(seat),
+            "settings" => self.settings.show(seat, &self.out),
             "previous" | "next" => {
                 let Some(window) = self.window(n) else {
                     return;
@@ -1292,12 +1249,6 @@ impl Terminal {
         let (modes, has_ended, size) = (session.modes, session.has_ended, session.size);
         let key = get(props, "key").unwrap_or_default();
         let mods = Mods::from_props(props);
-        if self.window(n).is_some_and(|w| w.asking.is_some()) {
-            if matches!(key, "Enter" | "Escape") {
-                self.answered(n, key == "Enter", seat);
-            }
-            return true;
-        }
         if let Some(name) = shortcut(key, mods, self.style) {
             self.perform(n, name, seat, now);
             return true;
@@ -1476,7 +1427,9 @@ impl Terminal {
             }
             "activate" => self.open_window(self.usual()),
             "action" if get(props, "name") == Some("new") => self.open_window(self.usual()),
-            "action" if get(props, "name") == Some("settings") => self.show_settings(seat),
+            "action" if get(props, "name") == Some("settings") => {
+                self.settings.show(seat, &self.out)
+            }
             "open" => {
                 for path in get(props, "paths").unwrap_or_default().lines() {
                     self.open_window(at(path.into()));
@@ -1610,8 +1563,9 @@ impl Terminal {
                     self.page(|page| page.focus(&format!("term{active}"), &seat));
                 }
             }
-            ("yes" | "no", "press") => self.answered(n, part == "yes", &seat),
-            ("ask", _) => {}
+            ("ask", "press") => {
+                self.answered(n, Answer::of(props).button == "yes", &seat);
+            }
             ("context", "close") => self.page(|page| page.remove("popup", "context")),
             ("tty", "grid") => self.resized(n, props),
             ("tty", _) => self.told(n, kind, props, &seat),
@@ -1936,7 +1890,7 @@ fn main() {
     };
     if words == ["--settings"] {
         terminal.is_for_consoles = true;
-        terminal.show_settings("");
+        terminal.settings.show("", &terminal.out);
     } else {
         let mut programs = programs(words);
         terminal.is_for_consoles = programs.iter().all(|p| p.console.is_some());

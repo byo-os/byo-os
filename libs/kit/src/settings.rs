@@ -55,6 +55,14 @@ pub enum Control {
     Field(&'static str),
     /// A folder, and what is said if none was chosen
     Folder(&'static str),
+    /// A font and its size, with the panel for that. `size` is the key of another setting, which is [`Control::Hidden`],
+    /// and `category` which fonts there are, as in `FONTS.md`. All of them if it is empty
+    Font {
+        size: &'static str,
+        category: &'static str,
+    },
+    /// It has no row of its own, as another one changes it, too.
+    Hidden,
 }
 
 /// A setting of the app, which has to have the same `default` wherever it is read. `note` can be empty.
@@ -80,6 +88,10 @@ impl Setting {
     pub const fn of(mut self, domain: &'static str) -> Self {
         self.domain = domain;
         self
+    }
+
+    fn is_shown(&self) -> bool {
+        !matches!(self.control, Control::Hidden)
     }
 }
 
@@ -264,8 +276,10 @@ impl Settings {
     }
 
     fn window(&self, page: &mut Page) {
-        let rows =
-            |c: &Card| 49 * c.settings.len() as u32 + if c.title.is_empty() { 28 } else { 56 };
+        let rows = |c: &Card| {
+            let count = c.settings.iter().filter(|s| s.is_shown()).count() as u32;
+            49 * count + if c.title.is_empty() { 28 } else { 56 }
+        };
         let height = 40 + self.own + self.cards.iter().map(rows).sum::<u32>();
         let width = WIDTH.to_string();
         let window = [
@@ -280,7 +294,7 @@ impl Settings {
         let body = [
             val(
                 "class",
-                "w-full h-full flex flex-col bg-surface overflow-clip",
+                "w-full h-full flex flex-col bg-surface rounded-b-concentric overflow-clip",
             ),
             val("events", "keydown"),
             flag("focusable"),
@@ -314,7 +328,7 @@ impl Settings {
                     let id = format!("preferences-card-{i}");
                     card(&id, c.title, page, |page| {
                         let mut rows = Rows::new(id.clone());
-                        for s in c.settings {
+                        for s in c.settings.iter().filter(|s| s.is_shown()) {
                             rows.next(page);
                             self.row(s, page);
                         }
@@ -370,6 +384,20 @@ impl Settings {
                     let props = [val("label", "Choose…"), val("size", "sm")];
                     page.put("button", &id, &props);
                 }
+                Control::Font { size, category } => {
+                    let mut props = vec![
+                        val("family", value),
+                        val("size", self.get(size)),
+                        val("parts", "search size preview"),
+                        val("label", s.label),
+                        val("class", "w-44 shrink-0"),
+                    ];
+                    if !category.is_empty() {
+                        props.push(val("category", category));
+                    }
+                    page.put("font-well", &id, &props);
+                }
+                Control::Hidden => {}
             }
         });
     }
@@ -452,6 +480,9 @@ impl Settings {
         let of = |start| name.strip_prefix(start).and_then(|key| self.find(key));
         if let Some(s) = of("in-") {
             return match (kind, s.control) {
+                ("change", Control::Font { size, .. }) => self.change_font(s.key, size, props, out),
+                // It is saved once someone has typed all of the size.
+                ("input", Control::Font { .. }) => Heard::Window,
                 ("change", _) => self.change(s.key, get(props, "checked").unwrap_or(value), out),
                 ("press", Control::Folder(_)) => {
                     self.ask_folder(s.key, out);
@@ -464,6 +495,23 @@ impl Settings {
             Some(s) => self.change(s.key, "", out),
             None => Heard::Nothing,
         }
+    }
+
+    /// These are two settings, but the app only hears about one of them.
+    fn change_font(
+        &mut self,
+        key: &'static str,
+        size: &'static str,
+        props: &[Prop],
+        out: &SharedOut,
+    ) -> Heard {
+        let mut heard = Heard::Window;
+        for (name, key) in [("size", size), ("family", key)] {
+            if let Some(value) = get(props, name).filter(|v| *v != self.get(key)) {
+                heard = self.change(key, value, out);
+            }
+        }
+        heard
     }
 
     fn change(&mut self, key: &'static str, value: &str, out: &SharedOut) -> Heard {
@@ -519,6 +567,56 @@ mod tests {
             ],
         },
     ];
+
+    #[test]
+    fn a_font() {
+        static CARDS: [Card; 1] = [Card {
+            title: "",
+            settings: &[
+                setting(
+                    "font",
+                    "",
+                    "Font",
+                    "",
+                    Control::Font {
+                        size: "font-size",
+                        category: "monospace",
+                    },
+                ),
+                setting("font-size", "14", "", "", Control::Hidden),
+            ],
+        }];
+        let (out, take) = test_out();
+        let mut s = Settings::new("notes", "org.byo.Notes", "Notes", &CARDS);
+        s.start(&out);
+        assert!(take().contains("key=font-size default=14"));
+        s.show("", &out);
+        let said = take();
+        assert!(
+            said.contains("+font-well preference-in-font family=\"\" size=14"),
+            "{said}"
+        );
+        assert!(!said.contains("preference-in-font-size"), "{said}");
+        let mut send =
+            |kind: &str, props: &[Prop]| s.event(kind, "preference-in-font", props, &out);
+        let props = [val("family", "Hack"), val("size", "16")];
+        assert_eq!(send("input", &props), Heard::Window);
+        assert!(take().is_empty());
+        let changed = |key| Heard::Changed {
+            key,
+            is_first: false,
+        };
+        assert_eq!(send("change", &props), changed("font"));
+        let said = take();
+        assert!(said.contains(".set preference-font value=Hack type=string"));
+        assert!(
+            said.contains(".set preference-font-size value=16"),
+            "{said}"
+        );
+        let props = [val("family", "Hack"), val("size", "18")];
+        assert_eq!(send("change", &props), changed("font-size"));
+        assert_eq!(send("change", &props), Heard::Window);
+    }
 
     #[test]
     fn a_window() {

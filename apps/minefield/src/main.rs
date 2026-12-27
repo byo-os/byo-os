@@ -18,6 +18,7 @@ use std::time::{Duration, Instant};
 
 use board::{Board, Level, Size, State};
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -109,8 +110,6 @@ struct App {
     sheet: Option<Sheet>,
     /// What is chosen in the sheet about a field of one's own
     draft: Size,
-    /// The name for the best times
-    typed: String,
 
     now: Instant,
     next_second: Option<Instant>,
@@ -151,7 +150,6 @@ impl App {
             piece: 0,
             board,
             draft: saved.custom,
-            typed: saved.name.clone(),
             saved,
             path,
             stored,
@@ -318,31 +316,23 @@ impl App {
         self.press = None;
         self.holds = None;
         self.draft = self.saved.custom;
-        self.typed.clone_from(&self.saved.name);
         self.sheet = Some(sheet);
-        self.page(|page| {
-            draw::open(self, sheet, page);
-            page.focus(self.sheet_focus(), "");
-        });
+        self.page(|page| draw::open(self, sheet, page));
         self.draw_sizes();
         self.draw();
     }
 
-    fn sheet_focus(&self) -> &'static str {
-        match self.sheet {
-            Some(Sheet::Name(_)) => "best-name",
-            _ => "sheet-body",
-        }
-    }
-
     fn close_sheet(&mut self, seat: &str) {
-        if self.sheet.take().is_some() {
-            self.parts.sizes.clear();
-            self.page(|page| {
-                page.remove("app-window", "sheet");
-                page.focus("body", seat);
-            });
-        }
+        let (kind, id) = match self.sheet.take() {
+            Some(Sheet::Name(_)) => ("alert", "name"),
+            Some(_) => ("app-window", "sheet"),
+            None => return,
+        };
+        self.parts.sizes.clear();
+        self.page(|page| {
+            page.remove(kind, id);
+            page.focus("body", seat);
+        });
     }
 
     fn draw_sizes(&mut self) {
@@ -353,42 +343,37 @@ impl App {
         }
     }
 
-    /// Someone leaves it without an OK. A time is worth keeping even then.
-    fn dismiss(&mut self, seat: &str) {
-        match self.sheet {
-            Some(Sheet::Name(_)) => self.confirm(seat),
-            _ => self.close_sheet(seat),
-        }
-    }
-
     fn confirm(&mut self, seat: &str) {
         let sheet = self.sheet;
         self.close_sheet(seat);
-        match sheet {
-            Some(Sheet::Custom) => {
-                self.saved.custom = self.draft;
-                self.start(Level::Custom);
-            }
-            Some(Sheet::Name(level)) => {
-                let name = saved::clean_name(&self.typed);
-                self.saved.name.clone_from(&name);
-                let name = if name.is_empty() {
-                    saved::NOBODY.into()
-                } else {
-                    name
-                };
-                let seconds = self.board.seconds;
-                let all = Level::TIMED.iter().zip(&mut self.saved.best);
-                for (_, best) in all.filter(|(l, _)| **l == level) {
-                    *best = Best {
-                        seconds,
-                        name: name.clone(),
-                    };
-                }
-                self.open(Sheet::Best);
-            }
-            Some(Sheet::Best | Sheet::Help) | None => {}
+        if sheet == Some(Sheet::Custom) {
+            self.saved.custom = self.draft;
+            self.start(Level::Custom);
         }
+    }
+
+    /// Someone has said who was that fast. It is worth keeping even without a name.
+    fn remember(&mut self, typed: &str, seat: &str) {
+        let Some(Sheet::Name(level)) = self.sheet else {
+            return;
+        };
+        self.close_sheet(seat);
+        let name = saved::clean_name(typed);
+        self.saved.name.clone_from(&name);
+        let name = if name.is_empty() {
+            saved::NOBODY.into()
+        } else {
+            name
+        };
+        let seconds = self.board.seconds;
+        let all = Level::TIMED.iter().zip(&mut self.saved.best);
+        for (_, best) in all.filter(|(l, _)| **l == level) {
+            *best = Best {
+                seconds,
+                name: name.clone(),
+            };
+        }
+        self.open(Sheet::Best);
     }
 
     fn learn(&mut self, key: &str) {
@@ -801,11 +786,8 @@ impl App {
                 self.draw_sizes();
                 true
             }
-            ("best", "input" | "change") => {
-                value.clone_into(&mut self.typed);
-                if has(props, "entered") {
-                    self.confirm(seat);
-                }
+            ("name", "press") => {
+                self.remember(Answer::of(props).text, seat);
                 true
             }
             ("w" | "sheet", "configure") => {
@@ -823,14 +805,15 @@ impl App {
             }
             ("w", "activate") => {
                 let place = match self.sheet {
-                    Some(_) => self.sheet_focus(),
+                    Some(Sheet::Name(_)) => return (true, false),
+                    Some(_) => "sheet-body",
                     None => "body",
                 };
                 self.page(|page| page.focus(place, seat));
                 true
             }
             ("sheet", "activate") => {
-                self.page(|page| page.focus(self.sheet_focus(), seat));
+                self.page(|page| page.focus("sheet-body", seat));
                 true
             }
             ("sheet", "press") if rest == "yes" => {
@@ -843,12 +826,12 @@ impl App {
                 true
             }
             ("sheet", "press" | "close") => {
-                self.dismiss(seat);
+                self.close_sheet(seat);
                 true
             }
             ("sheet", "keydown") => match get(props, "key").unwrap_or_default() {
                 "Escape" => {
-                    self.dismiss(seat);
+                    self.close_sheet(seat);
                     true
                 }
                 "Enter" => {

@@ -1,10 +1,12 @@
 //! What windows look like, and the tabs in them.
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
 use crate::doc::{self, Kind, LISTED};
+use crate::settings::MONO;
 use crate::styles::{BLOCKS, Block, STYLES};
 use crate::windows::Window;
 use crate::{APP, Ask, MENUS, Settings, Tab, text};
@@ -86,7 +88,7 @@ fn places(n: u64, page: &mut Page) {
     page.view(&format!("foot{n}"), class, |_| ());
 }
 
-pub fn tab(n: u64, tab: &mut Tab, settings: Settings, page: &mut Page) {
+pub fn tab(n: u64, tab: &mut Tab, settings: &Settings, page: &mut Page) {
     let label = label(tab);
     if label != tab.shown.label {
         let mut props = label.clone();
@@ -114,7 +116,7 @@ pub fn window(
     n: u64,
     window: &mut Window,
     tab: &Tab,
-    settings: Settings,
+    settings: &Settings,
     recent: &[String],
     page: &mut Page,
 ) {
@@ -144,7 +146,7 @@ fn title(window: &mut Window, tab: &Tab, page: &mut Page) {
     }
 }
 
-fn menus(n: u64, tab: &Tab, settings: Settings, recent: &[String]) -> Vec<Part> {
+fn menus(n: u64, tab: &Tab, settings: &Settings, recent: &[String]) -> Vec<Part> {
     let document = &tab.document;
     let (is_rich, is_large) = (document.is_rich(), document.is_large());
     let is_plain = !is_rich && !is_large;
@@ -153,12 +155,13 @@ fn menus(n: u64, tab: &Tab, settings: Settings, recent: &[String]) -> Vec<Part> 
         "share" => !document.content.text.is_empty(),
         "revert" => document.path.is_some() && !document.is_gone,
         "find-next" | "find-previous" => !tab.find.text.is_empty(),
+        "fonts" => !is_large,
         "wrap" | "mono" | "larger" | "smaller" | "usual" => is_plain,
         _ => true,
     };
     let is_checked = |name: &str| match name {
         "wrap" => Some(settings.wraps),
-        "mono" => Some(settings.is_mono),
+        "mono" => Some(settings.family == MONO),
         "in-tabs" => Some(settings.in_tabs),
         _ => None,
     };
@@ -405,7 +408,7 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
 }
 
 /// The field, or the lines of what is too large for one
-fn stage(n: u64, tab: &mut Tab, settings: Settings, page: &mut Page) {
+fn stage(n: u64, tab: &mut Tab, settings: &Settings, page: &mut Page) {
     let new = tab.stage(n);
     let place = format!("stage{n}");
     let is_new = tab.shown.stage.as_ref() != Some(&new);
@@ -439,17 +442,23 @@ fn stage(n: u64, tab: &mut Tab, settings: Settings, page: &mut Page) {
         }
         kind => {
             let is_rich = matches!(kind, Kind::Rich(_));
-            let family = if settings.is_mono { "font-mono" } else { "" };
+            // What a document has itself counts more.
+            let family = match kind {
+                Kind::Rich(base) => &base.font,
+                _ => &settings.family,
+            };
+            let mono = if family == MONO { "font-mono" } else { "" };
             let wraps = is_rich || settings.wraps;
             let is_prose = is_rich || is_prose(&document.name);
             let class = match is_rich {
-                true => String::new(),
-                false => format!("{family} text-[{}px]", settings.size),
+                true => mono.to_owned(),
+                false => format!("{mono} text-[{}px]", settings.size),
             };
             let look = vec![
                 val("wrap", if wraps { "on" } else { "off" }),
                 val("spelling", if is_prose { "on" } else { "off" }),
                 val("text-class", class),
+                val("font-family", family_of(family)),
             ];
             if is_new {
                 let mut props = vec![
@@ -473,6 +482,35 @@ fn stage(n: u64, tab: &mut Tab, settings: Settings, page: &mut Page) {
         }
     }
     tab.shown.stage = Some(new);
+}
+
+/// For `font-family`. It is empty for the fonts of the system, and for a name that would mean something else there.
+fn family_of(name: &str) -> String {
+    let is_usable = name != MONO && !name.is_empty();
+    match is_usable && !name.contains([',', '"', '\'', '$', '\\']) {
+        true => format!("\"{name}\""),
+        false => String::new(),
+    }
+}
+
+/// The panel to choose the font of a text. In rich text, that is the one of all that has no other one.
+pub fn fonts(n: u64, tab: &Tab, settings: &Settings, page: &mut Page) {
+    let (family, title, parts) = match &tab.document.kind {
+        Kind::Rich(base) => (&base.font, "Font of the text", "search preview"),
+        _ => (
+            &settings.family,
+            "Font of plain text",
+            "search size preview",
+        ),
+    };
+    let props = [
+        val("title", title),
+        val("parent", format!("w{}", tab.window)),
+        val("parts", parts),
+        val("family", &**family),
+        val("size", settings.size.to_string()),
+    ];
+    page.put("font-dialog", &format!("fonts{n}"), &props);
 }
 
 /// Whether it is for people rather than for programs, and words can be wrong
@@ -562,42 +600,34 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
 
 // -- asking ---------------------------------------------------------------------------------------
 
-/// The name, label and variant of a button. The last one is what Enter does.
-type Answer = (&'static str, &'static str, &'static str);
-
-const CANCEL: Answer = ("cancel", "Cancel", "default");
-
-pub fn answers(ask: &Ask) -> Vec<Answer> {
+fn buttons(ask: &Ask, alert: Alert) -> Alert {
     match ask {
-        Ask::Unsaved => vec![
-            ("discard", "Don’t save", "danger"),
-            CANCEL,
-            ("save", "Save", "primary"),
-        ],
-        Ask::Changed(_) => vec![
-            ("load", "Load the new one", "default"),
-            ("keep", "Keep what is here", "primary"),
-        ],
-        Ask::Conflict => vec![
-            ("yes", "Replace it", "danger"),
-            ("load", "Load the new one", "default"),
-            CANCEL,
-        ],
-        Ask::Loses => vec![
-            ("yes", "Save anyway", "default"),
-            CANCEL,
-            ("other", "Save as…", "primary"),
-        ],
-        Ask::Encoding(_) => vec![CANCEL, ("yes", "Save as UTF-8", "primary")],
-        Ask::Plain => vec![CANCEL, ("yes", "Make plain text", "primary")],
-        Ask::Revert => vec![("load", "Load the file", "danger"), CANCEL],
-        Ask::Link => vec![
-            ("remove", "No link", "default"),
-            CANCEL,
-            ("yes", "Use it", "primary"),
-        ],
-        Ask::Line => vec![CANCEL, ("yes", "Go there", "primary")],
-        Ask::Error(..) => vec![("ok", "OK", "primary")],
+        Ask::Unsaved => alert
+            .danger("discard", "Don’t save")
+            .button("save", "Save")
+            .cancel(),
+        Ask::Changed(_) => alert
+            .button("keep", "Keep what is here")
+            .button("load", "Load the new one"),
+        Ask::Conflict => alert
+            .danger("yes", "Replace it")
+            .button("load", "Load the new one")
+            .cancel()
+            // Both of the others lose something.
+            .with("default", "cancel"),
+        Ask::Loses => alert
+            .button("other", "Save as…")
+            .button("yes", "Save anyway")
+            .cancel(),
+        Ask::Encoding(_) => alert.button("yes", "Save as UTF-8").cancel(),
+        Ask::Plain => alert.button("yes", "Make plain text").cancel(),
+        Ask::Revert => alert.danger("load", "Load the file").cancel(),
+        Ask::Link => alert
+            .button("yes", "Use it")
+            .button("remove", "No link")
+            .cancel(),
+        Ask::Line => alert.button("yes", "Go there").cancel(),
+        Ask::Error(..) => alert,
     }
 }
 
@@ -659,64 +689,15 @@ fn question(tab: &Tab, ask: &Ask) -> (String, String) {
 }
 
 pub fn ask(n: u64, tab: &Tab, ask: &Ask, page: &mut Page) {
-    let number = tab.asked;
     let (title, note) = question(tab, ask);
-    let hint = match ask {
-        Ask::Link => Some("https://"),
-        Ask::Line => Some("1"),
-        _ => None,
+    let alert = Alert::new(&title)
+        .text(&note)
+        .with("app-id", APP)
+        .parent(&format!("w{}", tab.window));
+    let alert = match ask {
+        Ask::Link => alert.field(&tab.look.link, "https://"),
+        Ask::Line => alert.field(&tab.place.0.to_string(), "1"),
+        _ => alert,
     };
-    // About as many letters fit into a line.
-    let lines = |text: &str, most: usize| text.chars().count().div_ceil(most).max(1);
-    let height = 32 + 24 * lines(&title, 42) + 8 + 20 * lines(&note, 50) + 16 + 24;
-    let height = height + if hint.is_some() { 42 } else { 0 };
-    let props = [
-        val("title", &*title),
-        val("app-id", APP),
-        val("parent", format!("w{}", tab.window)),
-        val("width", "400"),
-        val("height", height.to_string()),
-        flag("fixed"),
-        flag("modal"),
-        flag("sheet"),
-    ];
-    page.put_with("app-window", &format!("ask{n}-{number}"), &props, |page| {
-        let body = [
-            val(
-                "class",
-                "w-full h-full flex-col gap-2 p-4 bg-surface rounded-concentric overflow-clip",
-            ),
-            val("events", "keydown"),
-            flag("focusable"),
-            // The text still knows what is selected then.
-            flag("focus-over"),
-        ];
-        page.put_with("view", &format!("askbody{n}-{number}"), &body, |page| {
-            let class = "text-base font-semibold text-fg w-full";
-            page.text(&format!("asktitle{n}"), &title, class);
-            page.text(
-                &format!("asknote{n}"),
-                &note,
-                "text-sm text-fg-muted w-full",
-            );
-            if let Some(hint) = hint {
-                let props = [
-                    val("default-value", &*tab.typed),
-                    val("placeholder", hint),
-                    val("spelling", "off"),
-                    val("events", "input"),
-                    val("class", "w-full"),
-                ];
-                page.put("text-field", &format!("typed{n}-{number}"), &props);
-            }
-            page.view(&format!("askspace{n}"), "flex-1", |_| ());
-            let class = "w-full shrink-0 flex-row justify-end gap-2";
-            page.view(&format!("askrow{n}"), class, |page| {
-                for (answer, label, variant) in answers(ask) {
-                    let props = [val("label", label), val("variant", variant)];
-                    page.put("button", &format!("answer{n}-{number}-{answer}"), &props);
-                }
-            });
-        });
-    });
+    buttons(ask, alert).put(&format!("ask{n}-{}", tab.asked), page);
 }

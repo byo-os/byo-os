@@ -26,6 +26,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop, mime};
+use byo_kit::alert::Answer;
 use byo_kit::icons::Picture;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -776,19 +777,27 @@ impl App {
             self.look_for_keys();
         }
         self.sheet = Some(sheet);
-        self.page(|page| draw::sheet(sheet, page));
+        self.page(match sheet {
+            Sheet::Export => draw::sheet,
+            Sheet::Unsaved => draw::unsaved,
+        });
         self.draw();
-        self.page(|page| page.focus("sheet-body", ""));
+        if sheet == Sheet::Export {
+            self.page(|page| page.focus("sheet-body", ""));
+        }
     }
 
     fn close_sheet(&mut self, seat: &str) {
-        if self.sheet.take().is_some() {
-            self.parts.forget_sheet();
-            self.page(|page| {
-                page.remove("app-window", "sheet");
-                page.focus("body", seat);
-            });
-        }
+        let (kind, id) = match self.sheet.take() {
+            Some(Sheet::Export) => ("app-window", "sheet"),
+            Some(Sheet::Unsaved) => ("alert", "unsaved"),
+            None => return,
+        };
+        self.parts.forget_sheet();
+        self.page(|page| {
+            page.remove(kind, id);
+            page.focus("body", seat);
+        });
     }
 
     /// Have only what is possible.
@@ -1666,7 +1675,7 @@ impl App {
                 self.close_sheet(seat);
                 self.go_on();
             }
-            (Some(_), "no") => {
+            (Some(_), "no" | "cancel") => {
                 self.close_sheet(seat);
                 self.then = None;
             }
@@ -1700,13 +1709,14 @@ impl App {
             ("sheet", "close") => return self.sheet_button("no", seat),
             ("sheet", "configure") => {
                 let most = number(props, "max-height").unwrap_or(f64::MAX);
-                let (width, height) = draw::sheet_size(self.sheet);
+                let (width, height) = draw::SHEET;
                 let size = [
                     val("width", width.to_string()),
                     val("height", height.min(most).to_string()),
                 ];
                 self.page(|page| page.patch("app-window", "sheet", &size));
             }
+            ("unsaved", "press") => return self.sheet_button(Answer::of(props).button, seat),
             ("sheet-body", "keydown") => {
                 return match get(props, "key") {
                     Some("Escape") => self.sheet_button("no", seat),

@@ -17,6 +17,7 @@ use std::path::Path as FilePath;
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -767,9 +768,10 @@ impl App {
     }
 
     fn close_sheet(&mut self) {
-        if self.sheet.take().is_some() {
+        if let Some(sheet) = self.sheet.take() {
+            let (kind, id) = sheet.object();
             self.parts.sheet.clear();
-            self.page(|page| page.remove("app-window", "sheet"));
+            self.page(|page| page.remove(kind, id));
             self.save_draft();
         }
     }
@@ -781,6 +783,12 @@ impl App {
             let field = Field::new(self.number(), &value);
             self.show_sheet(About::Edit(path), "", Some(field));
         }
+    }
+
+    /// What Enter does
+    fn accept_usual(&mut self, seat: &str) {
+        let adds = self.sheet.as_ref().is_some_and(|s| s.adds(&self.domains));
+        self.accept(adds, seat);
     }
 
     /// Someone has pressed the button of a sheet. `adds` is for the one that keeps other keys.
@@ -812,12 +820,16 @@ impl App {
             (None, Ok(value)) => value,
             (mistake, value) => {
                 sheet.mistake = mistake.map(str::to_owned).or(value.err());
+                if sheet.is_alert() {
+                    self.page(|page| sheet.window(page));
+                }
                 self.sheet = Some(sheet);
                 return self.draw();
             }
         };
+        let (kind, id) = sheet.object();
         self.parts.sheet.clear();
-        self.page(|page| page.remove("app-window", "sheet"));
+        self.page(|page| page.remove(kind, id));
         self.save_draft();
         match sheet.about {
             About::Warning => {
@@ -1170,16 +1182,27 @@ impl App {
             }
             ("sheet-body", "keydown") => match get(props, "key").unwrap_or_default() {
                 "Escape" => self.close_sheet(),
-                "Enter" => self.accept(false, seat),
+                "Enter" => self.accept_usual(seat),
                 _ => return false,
             },
+            ("question", "press") => {
+                let answer = Answer::of(props);
+                if let Some(sheet) = &mut self.sheet {
+                    answer.text.clone_into(&mut sheet.name);
+                    sheet.mistake = None;
+                }
+                match answer.button {
+                    "ok" => self.accept(false, seat),
+                    _ => self.close_sheet(),
+                }
+            }
             ("sheet-name", "input" | "change") => {
                 if let Some(sheet) = &mut self.sheet {
                     value.clone_into(&mut sheet.name);
                     sheet.mistake = None;
                 }
                 if has(props, "entered") {
-                    self.accept(false, seat);
+                    self.accept_usual(seat);
                 } else {
                     // There can be settings in it already.
                     self.draw();

@@ -246,7 +246,10 @@ impl Editor {
         remove_draft(&mut tab);
         if tab.ask.is_some() {
             let sheet = format!("ask{n}-{}", tab.asked);
-            self.page(|page| page.remove("app-window", &sheet));
+            self.page(|page| page.remove("alert", &sheet));
+        }
+        if tab.has_fonts {
+            self.page(|page| page.remove("font-dialog", &format!("fonts{n}")));
         }
         let next = self.take_out(n, tab.window);
         self.clear(n, tab.window, next.is_none());

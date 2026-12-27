@@ -370,8 +370,8 @@ fn winning() {
     let out = t.click(Pile::Stock, 0);
     assert!(out.contains("-buffer traces"), "{out}");
     assert!(out.contains("You have won!"), "{out}");
-    let out = t.send("!press 0 sheet-yes");
-    assert!(out.contains("-app-window sheet"), "{out}");
+    let out = t.send("!press 0 again button=yes");
+    assert!(out.contains("-alert again"), "{out}");
     assert!(t.app.game.is_new());
 }
 

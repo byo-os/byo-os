@@ -277,17 +277,17 @@ fn for_good() {
     t.send("!select 1 rows selected=0");
     let out = t.send("!press 0 do-delete");
     assert!(
-        out.contains("+app-window sheet") && !out.contains("?delete"),
+        out.contains("+alert forever") && !out.contains("?delete"),
         "{out}"
     );
-    let out = t.send("!press 1 sheet-yes");
+    let out = t.send("!press 1 forever button=yes");
     assert!(out.contains("?delete") && out.contains("forever"), "{out}");
     let out = t.send("!activate 0 menu-empty");
     assert!(
         out.contains("all 2 messages") && !out.contains("?empty"),
         "{out}"
     );
-    let out = t.send("!press 2 sheet-cancel");
+    let out = t.send("!press 2 forever button=cancel");
     assert!(!out.contains("?empty"), "{out}");
 }
 

@@ -3,6 +3,7 @@
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
@@ -46,11 +47,11 @@ pub struct Window {
 }
 
 /// Someone wants to remove the app.
-#[derive(Default)]
-pub struct Removal {
-    pub with_data: bool,
-    pub is_waiting: bool,
-    pub error: Option<String>,
+#[derive(Clone, Copy, PartialEq)]
+enum Removal {
+    Asking,
+    /// What it has stored is being deleted.
+    Waiting,
 }
 
 /// What an answer is for
@@ -203,26 +204,19 @@ impl WebApp {
         }
     }
 
-    fn draw_removal(&self) {
-        if let Some(removal) = &self.removal {
-            self.page(|page| draw::removal(self, removal, page));
-        }
-    }
-
     fn end_removal(&mut self) {
         if self.removal.take().is_some() {
-            self.page(|page| page.remove("app-window", "removal"));
+            self.page(|page| page.remove("alert", "removal"));
         }
     }
 
     /// First what it has stored, as nobody could delete that later.
-    fn remove(&mut self) {
-        let Some(removal) = self.removal.as_mut().filter(|r| !r.is_waiting) else {
+    fn remove(&mut self, with_data: bool) {
+        if self.removal != Some(Removal::Asking) {
             return;
-        };
-        (removal.error, removal.is_waiting) = (None, true);
-        if removal.with_data {
-            self.draw_removal();
+        }
+        if with_data {
+            self.removal = Some(Removal::Waiting);
             let target = format!("page-{MAIN}");
             return self.request("forget", &target, &[], Asked::Forgotten);
         }
@@ -237,10 +231,8 @@ impl WebApp {
     }
 
     fn complain(&mut self, error: String) {
-        if let Some(removal) = &mut self.removal {
-            (removal.error, removal.is_waiting) = (Some(error), false);
-        }
-        self.draw_removal();
+        self.removal = Some(Removal::Asking);
+        self.page(|page| draw::removal(self, Some(&error), page));
     }
 
     // What someone does
@@ -262,9 +254,8 @@ impl WebApp {
                 return true;
             }
             "remove" if n == MAIN => {
-                self.removal = Some(Removal::default());
-                self.draw_removal();
-                self.page(|page| page.focus("removal-body", seat));
+                self.removal = Some(Removal::Asking);
+                self.page(|page| draw::removal(self, None, page));
                 return true;
             }
             "start" if n == MAIN => {
@@ -503,31 +494,12 @@ impl WebApp {
         let seat = seat.as_str();
         match (id, kind) {
             ("main", _) => return self.app_event(kind, props),
-            ("removal", "close") | ("keep", "press") => {
-                self.end_removal();
-                return true;
-            }
-            ("removal", "activate") => {
-                self.page(|page| page.focus("removal-body", seat));
-                return true;
-            }
-            ("removal", "configure") => return true,
-            ("removal-body", "keydown") => {
-                match get(props, "key") {
-                    Some("Escape") => self.end_removal(),
-                    _ => return false,
+            ("removal", "press") => {
+                let answer = Answer::of(props);
+                match answer.button {
+                    "remove" => self.remove(answer.is_checked),
+                    _ => self.end_removal(),
                 }
-                return true;
-            }
-            ("with-data", "change") => {
-                if let Some(removal) = &mut self.removal {
-                    removal.with_data = get(props, "checked") == Some("true");
-                }
-                self.draw_removal();
-                return true;
-            }
-            ("remove", "press") => {
-                self.remove();
                 return true;
             }
             _ => {}

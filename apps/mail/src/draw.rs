@@ -3,12 +3,13 @@
 use std::collections::HashMap;
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::props::get;
 
 use super::words::{self, Line};
-use super::{APP, Account, Attached, Finds, Folder, MAILS, Mail, Open, Place, Sheet, Side, Step};
+use super::{APP, Account, Attached, Finds, Folder, MAILS, Mail, Open, Place, Side, Step};
 
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;
@@ -1260,28 +1261,25 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
 
 pub const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0";
 
-/// How wide the smaller sheets are
+/// How wide the one about a link is
 pub const SHEET: u32 = 460;
 
-pub fn sheet(sheet: &Sheet, height: u32, page: &mut Page) {
-    let title = match sheet {
-        Sheet::Link(_) => LINK,
-        Sheet::Forever(..) => "Delete for good?",
-    };
-    sheet_window("sheet", title, (SHEET, height), page, |page| match sheet {
-        Sheet::Link(url) => link(url, page),
-        Sheet::Forever(_, what) => {
-            page.text("sheet-title", title, TITLE);
-            let say = format!("This deletes {what} here and on the server. Nobody can undo that.");
-            page.text("sheet-note", &say, "text-sm text-fg-muted w-full flex-1");
-            buttons(
-                "sheet",
-                &[("cancel", "Cancel", "default"), ("yes", "Delete", "danger")],
-                page,
-            );
-        }
-    });
+pub fn link_sheet(url: &str, height: u32, page: &mut Page) {
+    sheet_window("sheet", LINK, (SHEET, height), page, |page| link(url, page));
     page.focus("sheet-body", "");
+}
+
+/// `what` is what would be deleted.
+pub fn forever(what: &str, page: &mut Page) {
+    Alert::new("Delete for good?")
+        .text(&format!(
+            "This deletes {what} here and on the server. Nobody can undo that."
+        ))
+        .danger("yes", "Delete")
+        .cancel()
+        .with("app-id", APP)
+        .parent("w")
+        .put("forever", page);
 }
 
 pub fn sheet_window(

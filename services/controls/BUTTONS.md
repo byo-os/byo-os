@@ -25,8 +25,15 @@ In a [`toolbar`](TOOLBARS.md), buttons are bubbles by themselves.
 
 With `variant=bubble`, a button is a [bubble](../../system/compositor/RELIEF.md#bubbles), as in the toolbar of Files. If it
 is `disabled`, there is only the outline of that. `tone=accent` or `tone=danger` gives it a color, and
-`tone=quiet` makes it darker, for what is less important than those next to it. A [`select`](CONTROLS.md)
-a `text-field` and a [`color-well`](../pickers/PICKERS.md#colors) can have `variant=bubble`, too, to be next to them. Several that belong together share one in a `button-group`:
+`tone=quiet` makes it darker, for what is less important than those next to it. A [`select`](CONTROLS.md),
+a `text-field`, a [`color-well`](../pickers/PICKERS.md#colors) and a [`font-well`](../fonts/FONTS.md#choosing-one) can have `variant=bubble`, too, to be next to them. Several that belong together share one in a `button-group`.
+
+On top of pictures, maps and so on, all of these need `solid`, or one can hardly see them. They are nearly opaque then.
+A gradient below them, such as `bg-linear-to-b from-control/70 via-control/70 via-67% to-control/0`, also makes the buttons of the window readable. It is as strong everywhere behind
+the bar, and only fades below it, so it should be half as high again.
+A [`toolbar`](TOOLBARS.md) with `solid` does that for the buttons and groups in it.
+
+A group:
 
 ```
 +button-group past separators {

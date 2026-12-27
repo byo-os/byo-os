@@ -239,11 +239,8 @@ fn removing() {
         "Remove this torrent?",
     );
     assert_eq!(t.wishes(), []);
-    has(
-        &t.send("!change 0 option-trash checked=true"),
-        "checked=true",
-    );
-    t.send("!press 0 sheet-yes");
+    let out = t.send("!press 0 remove button=remove checked");
+    has(&out, "-alert remove");
     let wish = Wish::Remove {
         hash: HASH.into(),
         with_files: true,

@@ -19,6 +19,7 @@ use std::time::{Duration, Instant};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -1125,26 +1126,31 @@ impl Mail {
 
     fn ask_first(&mut self, sheet: Sheet) {
         self.end_sheet();
-        if let Sheet::Link(url) = &sheet {
-            let mut page = Page::new(());
-            draw::link(url, &mut page);
-            self.measure(fitting::What::Link, draw::SHEET, 230.0, &page);
-        } else {
-            self.page(|page| draw::sheet(&sheet, 190, page));
+        match &sheet {
+            Sheet::Link(url) => {
+                let mut page = Page::new(());
+                draw::link(url, &mut page);
+                self.measure(fitting::What::Link, draw::SHEET, 230.0, &page);
+            }
+            Sheet::Forever(_, what) => self.page(|page| draw::forever(what, page)),
         }
         self.sheet = Some(sheet);
     }
 
     fn show_link(&self, height: f64) {
-        if let Some(sheet) = &self.sheet {
-            self.page(|page| draw::sheet(sheet, height as u32, page));
+        if let Some(Sheet::Link(url)) = &self.sheet {
+            self.page(|page| draw::link_sheet(url, height as u32, page));
         }
     }
 
     fn end_sheet(&mut self) {
         let is_hidden = self.end_fitting(fitting::What::Link);
-        if self.sheet.take().is_some() && !is_hidden {
-            self.page(|page| page.remove("app-window", "sheet"));
+        match self.sheet.take() {
+            Some(Sheet::Link(_)) if !is_hidden => {
+                self.page(|page| page.remove("app-window", "sheet"));
+            }
+            Some(Sheet::Forever(..)) => self.page(|page| page.remove("alert", "forever")),
+            _ => {}
         }
     }
 
@@ -1620,6 +1626,7 @@ impl Mail {
                 }
             }
             ("sheet", "close") => self.end_sheet(),
+            ("forever", "press") => return self.answer_sheet(Answer::of(props).button, seat),
             ("sheet-body", "keydown") => {
                 return match get(props, "key") {
                     Some("Escape") => self.answer_sheet("cancel", seat),

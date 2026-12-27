@@ -357,10 +357,10 @@ fn it_is_there_the_next_time() {
     // It was never saved, so a new one asks first.
     let out = t.act("new");
     assert!(out.contains("Save this project first?"), "{out}");
-    t.send("!press 0 sheet-no");
+    t.send("!press 0 unsaved button=cancel");
     assert_eq!(t.ids(), [1, 2]);
     t.act("new");
-    let out = t.send("!press 1 sheet-go");
+    let out = t.send("!press 1 unsaved button=go");
     assert!(out.contains("+file-dialog ask"), "{out}");
     let file = t.app.folder.join("trip");
     t.send(&format!(

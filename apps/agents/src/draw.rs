@@ -3,6 +3,7 @@
 use std::collections::{BTreeSet, HashMap};
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::number;
@@ -94,7 +95,8 @@ pub struct View {
     composer: Parts,
     menus: Parts,
     sheet: Parts,
-    has_sheet: bool,
+    /// The type and ID of what is open
+    has_sheet: Option<(&'static str, &'static str)>,
     /// By the numbers of the items
     drawn: HashMap<u64, Drawn>,
     pictures: Pictures,
@@ -768,10 +770,11 @@ fn menus(app: &App) -> Vec<Part> {
 
 fn sheet(app: &mut App, page: &mut Page) {
     let is_new = std::mem::take(&mut app.is_sheet_new);
-    if app.view.has_sheet && (is_new || app.sheet.is_none()) {
-        page.remove("app-window", "sheet");
+    let old = app.view.has_sheet;
+    if let Some((kind, id)) = old.filter(|_| is_new || app.sheet.is_none()) {
+        page.remove(kind, id);
         app.view.sheet.clear();
-        app.view.has_sheet = false;
+        app.view.has_sheet = None;
     }
     let Some(sheet) = &app.sheet else {
         return;
@@ -784,9 +787,21 @@ fn sheet(app: &mut App, page: &mut Page) {
         Sheet::Registry { .. } => ("Add from the registry", (520, 540), "reg-find"),
         Sheet::Agents => ("Agents", (460, 460), "sheet-body"),
         Sheet::Address(_) => ("Open a link", (460, 260), "sheet-body"),
-        Sheet::Quit => ("End anyway?", (420, 190), "sheet-body"),
+        Sheet::Quit => {
+            if app.view.has_sheet.is_none() {
+                Alert::new("End anyway?")
+                    .text("An agent still works. It is stopped if you end this now.")
+                    .danger("yes", "End")
+                    .cancel()
+                    .with("app-id", APP)
+                    .parent("w")
+                    .put("sure", page);
+                app.view.has_sheet = Some(("alert", "sure"));
+            }
+            return;
+        }
     };
-    let is_first = !app.view.has_sheet;
+    let is_first = app.view.has_sheet.is_none();
     if is_first {
         let window = [
             val("title", title),
@@ -807,7 +822,7 @@ fn sheet(app: &mut App, page: &mut Page) {
             ];
             page.put("view", "sheet-body", &body);
         });
-        app.view.has_sheet = true;
+        app.view.has_sheet = Some(("app-window", "sheet"));
     }
     let mut parts = vec![text(
         "sheet-title",
@@ -835,13 +850,7 @@ fn sheet(app: &mut App, page: &mut Page) {
         } => registry_sheet(found.as_ref(), query, chosen.as_ref()),
         Sheet::Agents => agents_sheet(app),
         Sheet::Address(address) => address_sheet(address),
-        Sheet::Quit => {
-            let note = "An agent still works. It is stopped if you end this now.";
-            vec![
-                text("sheet-note", note, &format!("{NOTE} flex-1")),
-                buttons(&[("no", "Cancel", "default"), ("yes", "End", "danger")]),
-            ]
-        }
+        Sheet::Quit => Vec::new(),
     });
     app.view.sheet.update("sheet-body", parts, page);
     if is_first {
@@ -1227,8 +1236,8 @@ fn address_sheet(address: &str) -> Vec<Part> {
         text("sheet-note", note, NOTE),
         all,
         buttons(&[
-            ("no", "Cancel", "default"),
             ("copy", "Copy", "default"),
+            ("no", "Cancel", "default"),
             ("yes", "Open", yes),
         ]),
     ]

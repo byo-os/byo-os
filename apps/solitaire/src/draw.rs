@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
@@ -441,6 +442,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
             inside(page);
         });
     });
+    page.focus("sheet-body", "");
 }
 
 fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
@@ -538,18 +540,13 @@ fn again(app: &App, page: &mut Page) {
     if game.rules.is_timed {
         lines.push(format!("Time: {} seconds", game.seconds));
     }
-    sheet("You have won!", (320, 190), page, |page| {
-        page.view("lines", "w-full flex-1 min-h-0 flex-col gap-1", |page| {
-            for (i, line) in lines.iter().enumerate() {
-                page.text(&format!("line-{i}"), line, "text-sm text-fg-muted");
-            }
-        });
-        let all = [
-            ("no", "Not now", "default"),
-            ("yes", "Deal again", "primary"),
-        ];
-        buttons(&all, page);
-    });
+    Alert::new("You have won!")
+        .text(&lines.join("\n"))
+        .button("yes", "Deal again")
+        .button("cancel", "Not now")
+        .with("app-id", APP)
+        .parent("w")
+        .put("again", page);
 }
 
 const HELP: [&str; 6] = [

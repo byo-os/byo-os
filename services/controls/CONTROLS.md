@@ -1,7 +1,7 @@
 # Controls
 
 The controls daemon draws these for every app, so they look and work the same everywhere. There
-is more about [buttons](BUTTONS.md), [lists and tables](LISTS.md), and the [tabs of a window's documents](TABS.md).
+is more about [alerts and confirmations](ALERTS.md), [buttons](BUTTONS.md), [lists and tables](LISTS.md), and the [tabs of a window's documents](TABS.md).
 
 ```
 +switch wifi label="Wi-Fi" checked

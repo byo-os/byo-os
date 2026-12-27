@@ -20,6 +20,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -697,7 +698,7 @@ impl Notes {
 
     /// The answer to whether something should be deleted for good
     fn answered(&mut self, is_sure: bool) {
-        self.page(|page| page.remove("app-window", "ask"));
+        self.page(|page| page.remove("alert", "ask"));
         let Some(sure) = self.sure.take().filter(|_| is_sure) else {
             return;
         };
@@ -1201,7 +1202,6 @@ impl Notes {
                 self.sure = Some(Sure::All);
                 self.page(|page| draw::ask("Delete all of these notes for good?", page));
             }
-            "sure" | "unsure" => self.answered(name == "sure"),
             "find" => {
                 let field = format!("find-{}", self.finder);
                 self.page(|page| page.focus(&field, seat));
@@ -1415,12 +1415,7 @@ impl Notes {
                 page.send(&self.out);
             }
             ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
-            ("ask", "close") => self.answered(false),
-            ("ask-body", "keydown") => match get(props, "key") {
-                Some("Escape") => self.answered(false),
-                Some("Enter") => self.answered(true),
-                _ => return false,
-            },
+            ("ask", "press") => self.answered(Answer::of(props).button == "delete"),
             ("import" | "export", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", id));
                 let paths = get(props, "paths").unwrap_or_default().lines();

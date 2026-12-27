@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 
@@ -161,8 +162,8 @@ pub fn all(app: &mut App, page: &mut Page) {
     let parts = stage(app);
     app.drawn.stage.update("stage", parts, page);
     rows(app, page);
-    if app.sheet.is_some() {
-        let parts = sheet_parts(app);
+    if app.sheet == Some(Sheet::Ask) {
+        let parts = ask(app);
         app.drawn.sheet.update("sheet-body", parts, page);
         ask_rows(app, page);
     }
@@ -715,20 +716,16 @@ fn peer_row(index: usize, details: &Details) -> Part {
 
 // -- Sheets -------------------------------------------------------------------
 
-pub fn sheet(sheet: &Sheet, page: &mut Page) {
-    let (title, width, height) = match sheet {
-        Sheet::Ask => ("Download this?", 540, 520),
-        Sheet::Link { .. } => ("Add a link", 480, 220),
-        Sheet::Remove { .. } => ("Remove this torrent?", 420, 220),
-    };
+/// The one that asks about something new
+pub fn sheet(page: &mut Page) {
     let window = [
-        val("title", title),
+        val("title", "Download this?"),
         val("app-id", APP),
         val("parent", "w"),
         flag("sheet"),
         flag("modal"),
-        val("width", width.to_string()),
-        val("height", height.to_string()),
+        val("width", "540"),
+        val("height", "520"),
     ];
     let class = "w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip";
     let body = [
@@ -760,15 +757,6 @@ fn buttons(all: &[(&str, &str, &str)]) -> Part {
             }
         });
     })
-}
-
-fn sheet_parts(app: &App) -> Vec<Part> {
-    match &app.sheet {
-        None => Vec::new(),
-        Some(Sheet::Ask) => ask(app),
-        Some(Sheet::Link { text, is_wrong }) => link(text, *is_wrong),
-        Some(Sheet::Remove { hash, with_files }) => remove(app, hash, *with_files),
-    }
 }
 
 /// A path that can be changed
@@ -872,7 +860,7 @@ fn ask_rows(app: &mut App, page: &mut Page) {
     let Some(ask) = app.asks.front() else {
         return;
     };
-    if app.sheet != Some(Sheet::Ask) || ask.new.files.is_empty() {
+    if ask.new.files.is_empty() {
         return;
     }
     let row = |i: usize| {
@@ -894,55 +882,35 @@ fn ask_rows(app: &mut App, page: &mut Page) {
         .update_in("list-view", "ask-files", items, page);
 }
 
-fn link(value: &str, is_wrong: bool) -> Vec<Part> {
-    let field = Part::new("text-field", "link", |id, page| {
-        let props = [
-            val("placeholder", "magnet:?xt=urn:btih:…"),
-            val("spelling", "off"),
-            val("events", "input,change"),
-            val("class", "w-full shrink-0"),
-        ];
-        page.put("text-field", id, &props);
-    });
-    let (note, class) = match is_wrong {
-        true => (
-            "This isn’t a link of a torrent. They start with “magnet:”.",
-            "text-sm text-danger w-full flex-1",
-        ),
-        false => (
-            "Websites have links that start with “magnet:”. For files, download them first, and open them here.",
-            "text-sm text-fg-muted w-full flex-1",
-        ),
+/// Ask for a link. If the one before wasn’t one of a torrent, it says so.
+pub fn link(is_wrong: bool, page: &mut Page) {
+    let note = match is_wrong {
+        true => "This isn’t a link of a torrent. They start with “magnet:”.",
+        false => {
+            "Websites have links that start with “magnet:”. For files, download them first, and open \
+             them here."
+        }
     };
-    let variant = if value.trim().is_empty() {
-        ""
-    } else {
-        "primary"
-    };
-    vec![
-        text("sheet-title", "Add a link", TITLE),
-        field,
-        text("sheet-note", note, class),
-        buttons(&[("cancel", "Cancel", "default"), ("yes", "Add", variant)]),
-    ]
+    Alert::new("Add a link")
+        .text(note)
+        .field("", "magnet:?xt=urn:btih:…")
+        .button("add", "Add")
+        .cancel()
+        .with("app-id", APP)
+        .parent("w")
+        .put("link", page);
 }
 
-fn remove(app: &App, hash: &str, with_files: bool) -> Vec<Part> {
-    let name = app.find(hash).map(|t| cut(&shown(&t.name), 120));
-    let note = format!("“{}” is taken from the list.", name.unwrap_or_default());
-    let trash = Part::new("checkbox", "option-trash", |id, page| {
-        let props = [
-            val("label", "Move its files to the trash, too"),
-            val("checked", with_files.to_string()),
-        ];
-        page.put("checkbox", id, &props);
-    });
-    vec![
-        text("sheet-title", "Remove this torrent?", TITLE),
-        text("sheet-note", &note, "text-sm text-fg-muted w-full flex-1"),
-        trash,
-        buttons(&[("cancel", "Cancel", "default"), ("yes", "Remove", "danger")]),
-    ]
+pub fn remove(name: &str, page: &mut Page) {
+    let note = format!("“{}” is taken from the list.", cut(&shown(name), 120));
+    Alert::new("Remove this torrent?")
+        .text(&note)
+        .check("Move its files to the trash, too")
+        .danger("remove", "Remove")
+        .cancel()
+        .with("app-id", APP)
+        .parent("w")
+        .put("remove", page);
 }
 
 fn menus(app: &App) -> Vec<Part> {

@@ -1,5 +1,6 @@
 //! What is asked in a sheet, such as for the new value of a key.
 
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use toml_edit::Value;
@@ -94,6 +95,28 @@ impl Sheet {
         !matches!(self.about, About::Warning | About::Edit(_))
     }
 
+    /// The type and ID of its object
+    pub fn object(&self) -> (&'static str, &'static str) {
+        match self.about {
+            About::Warning | About::NewDomain | About::Rename(_) => ("alert", "question"),
+            _ => ("app-window", "sheet"),
+        }
+    }
+
+    pub fn is_alert(&self) -> bool {
+        self.object().0 == "alert"
+    }
+
+    /// Whether Enter adds what is imported to what is there, instead of replacing that
+    pub fn adds(&self, domains: &Domains) -> bool {
+        matches!(self.about, About::Import(_)) && self.is_there(domains)
+    }
+
+    fn is_there(&self, domains: &Domains) -> bool {
+        let own = domains.get(self.name.trim());
+        own.is_some_and(|d| d.own.is_some())
+    }
+
     /// The path of what is changed
     pub fn path(&self) -> Option<&Path> {
         match &self.about {
@@ -113,12 +136,9 @@ impl Sheet {
 
     fn title(&self) -> &'static str {
         match self.about {
-            About::Warning => "Be careful",
-            About::NewDomain => "New domain",
             About::NewKey(_) => "New key",
             About::Edit(_) => "Edit",
-            About::Rename(_) => "Rename",
-            About::Import(_) => "Import",
+            _ => "Import",
         }
     }
 
@@ -133,15 +153,30 @@ impl Sheet {
         let has_lines = self.field.as_ref().is_some_and(|f| f.shape.has_lines());
         let lines = if has_lines { 90 } else { 0 };
         match self.about {
-            About::Warning | About::NewDomain => 190,
             About::NewKey(_) => 250 + lines,
             About::Edit(_) => 280 + lines,
-            About::Rename(_) => 160,
-            About::Import(_) => 210,
+            _ => 210,
         }
     }
 
+    /// A question with one field at most. If something is wrong with that, it is put again.
+    fn alert(&self, page: &mut Page) {
+        let (title, text, ok) = self.words(false);
+        let lines = [Some(text.as_str()), self.mistake.as_deref()];
+        let lines = lines.into_iter().flatten().filter(|l| !l.is_empty());
+        let alert = Alert::new(&title).text(&lines.collect::<Vec<_>>().join("\n"));
+        let alert = match self.about {
+            About::Warning => alert,
+            About::NewDomain => alert.field(&self.given, "Domain").cancel(),
+            _ => alert.field(&self.given, "Name").cancel(),
+        };
+        alert.button("ok", ok).parent("w").put("question", page);
+    }
+
     pub fn window(&self, page: &mut Page) {
+        if self.is_alert() {
+            return self.alert(page);
+        }
         let window = [
             val("title", self.title()),
             val("parent", "w"),
@@ -164,8 +199,7 @@ impl Sheet {
 
     /// What is in it
     pub fn rows(&self, domains: &Domains) -> Vec<Part> {
-        let own = domains.get(self.name.trim());
-        let is_there = own.is_some_and(|d| d.own.is_some());
+        let is_there = self.is_there(domains);
         let (title, text, ok) = self.words(is_there);
         let mut all = vec![Part::new("text", "sheet-title", |id, page| {
             page.text(id, &title, "text-base font-semibold text-fg");
@@ -178,7 +212,7 @@ impl Sheet {
         if self.has_name() {
             all.push(Part::new("text-field", "sheet-name", |id, page| {
                 let hint = match self.about {
-                    About::NewDomain | About::Import(_) => "Domain",
+                    About::Import(_) => "Domain",
                     _ => "Name",
                 };
                 let props = [
@@ -200,21 +234,21 @@ impl Sheet {
                 page.text(id, mistake, "text-xs text-danger");
             }));
         }
-        let is_import = matches!(self.about, About::Import(_));
-        let mut buttons = Vec::new();
-        if !matches!(self.about, About::Warning) {
-            buttons.push(("cancel", "Cancel", "default"));
-        }
-        if is_import && is_there {
-            buttons.push(("add", "Add", "default"));
-        }
-        buttons.push(("ok", ok, "primary"));
+        let cancel = ("cancel", "Cancel", "default");
+        let buttons = match self.adds(domains) {
+            true => vec![("ok", ok, "danger"), cancel, ("add", "Add", "primary")],
+            false => vec![cancel, ("ok", ok, "primary")],
+        };
         all.push(Part::new("view", "sheet-foot", |id, page| {
             let class = "w-full mt-auto flex-row items-center justify-end gap-2";
             page.view(id, class, |page| {
                 for (name, label, variant) in &buttons {
                     let props = [val("label", *label), val("variant", *variant)];
                     page.put("button", &format!("do-{name}"), &props);
+                    // Nobody should hit it instead of another one.
+                    if *variant == "danger" {
+                        page.view("sheet-space", "flex-1", |_| ());
+                    }
                 }
             });
         }));

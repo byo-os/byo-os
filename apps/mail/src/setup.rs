@@ -686,7 +686,10 @@ fn row_of_buttons(setup: &Setup) -> Part {
     let variant = if setup.can_go_on() { variant } else { "" };
     let mut buttons = vec![("cancel", "Cancel", "default")];
     match setup.stage {
-        Stage::Servers | Stage::Certificate | Stage::Remove => {
+        // It throws away what was entered so far, so it isn't next to what goes on.
+        Stage::Start => buttons.push(("-", "", "")),
+        Stage::Servers => buttons.extend([("-", "", ""), ("back", "Back", "default")]),
+        Stage::Certificate | Stage::Remove => {
             buttons.insert(0, ("back", "Back", "default"));
         }
         // Not next to the others, as it is about something else.
@@ -696,7 +699,14 @@ fn row_of_buttons(setup: &Setup) -> Part {
         }
         _ => {}
     }
-    buttons.push(("next", label, variant));
+    let next = ("next", label, variant);
+    if matches!(setup.stage, Stage::Certificate | Stage::Remove) {
+        // Nobody should hit what is dangerous instead of the others.
+        buttons.insert(0, ("-", "", ""));
+        buttons.insert(0, next);
+    } else {
+        buttons.push(next);
+    }
     Part::new("view", "setup-buttons", |_, page| {
         draw::buttons("setup", &buttons, page)
     })

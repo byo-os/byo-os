@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use byo::Prop;
+use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{flag, val};
 use byo_kit::page::shorten;
 use byo_kit::props::{get, has};
@@ -331,6 +332,7 @@ impl View {
         }
         match &self.status {
             None => {}
+            Some(Status::Ask(..)) => page.remove("alert", &format!("{}-sure", self.prefix)),
             Some(status) if status.fields().is_empty() => {
                 page.remove("view", &format!("{}-status", self.prefix));
             }
@@ -338,6 +340,7 @@ impl View {
         }
         self.status = status;
         self.draw_login(page);
+        self.draw_ask(page);
         let root = format!("{}-root", self.prefix);
         page.patch_with("view", &root, |page| {
             self.draw_status(page);
@@ -411,6 +414,22 @@ impl View {
         });
     }
 
+    /// What can't be undone is asked in front of the window, so nobody misses it.
+    fn draw_ask(&self, page: &mut Page) {
+        let Some(Status::Ask(title, _)) = &self.status else {
+            return;
+        };
+        let alert = Alert::new(title)
+            .text("This can’t be undone.")
+            .danger("yes", "Delete")
+            .cancel();
+        let alert = match self.settings.window.as_deref() {
+            Some(window) => alert.parent(window),
+            None => alert,
+        };
+        alert.put(&format!("{}-sure", self.prefix), page);
+    }
+
     /// Something happened to the window that asks for a password.
     pub(crate) fn login_event(
         &mut self,
@@ -446,10 +465,7 @@ impl View {
             None => return,
             Some(Status::Busy(text)) => (text, &[("stop", "Stop", "default")]),
             Some(Status::Error(text)) => (text, &[("no", "OK", "default")]),
-            Some(Status::Ask(text, _)) => (
-                text,
-                &[("no", "Cancel", "default"), ("yes", "Delete", "danger")],
-            ),
+            Some(Status::Ask(..)) => return,
             Some(status) if !status.fields().is_empty() => return,
             Some(Status::Question(Question { text, .. })) => (
                 text,
@@ -481,15 +497,12 @@ impl View {
     }
 
     pub(crate) fn ask_to_delete(&mut self, paths: Vec<PathBuf>, page: &mut Page) {
-        let text = match &paths[..] {
+        let title = match &paths[..] {
             [] => return,
-            [path] => {
-                let name = place::name_of(path);
-                format!("Delete “{name}”? It can't be brought back.")
-            }
-            all => format!("Delete {} files? They can't be brought back.", all.len()),
+            [path] => format!("Delete “{}”?", shorten(&place::name_of(path), 60)),
+            all => format!("Delete {} files?", all.len()),
         };
-        self.say(Some(Status::Ask(text, Job::Delete(paths))), page);
+        self.say(Some(Status::Ask(title, Job::Delete(paths))), page);
     }
 
     // -- What is dropped --------------------------------------------------------
@@ -582,14 +595,21 @@ impl View {
             ("close", "menu") => told.push(act(Act::CloseMenu)),
             ("press", "say-stop") => told.push(act(Act::Stop)),
             ("press", "say-no") => self.dismiss(seat, page, told),
-            ("press", "say-yes") => match self.status.clone() {
-                Some(Status::Ask(_, job)) => {
-                    self.say(None, page);
+            ("press", "say-yes") => {
+                if let Some(Status::Question(q)) = &self.status {
+                    told.push(act(Act::Reply(q.number, true)));
+                }
+            }
+            ("press", "sure") => {
+                let Some(Status::Ask(_, job)) = self.status.clone() else {
+                    return Some(false);
+                };
+                self.say(None, page);
+                self.focus(seat, page);
+                if Answer::of(props).button == "yes" {
                     told.push(Told::Run(job));
                 }
-                Some(Status::Question(q)) => told.push(act(Act::Reply(q.number, true))),
-                _ => {}
-            },
+            }
             ("input" | "change", "say-name" | "say-password") => {
                 let value = get(props, "value").unwrap_or_default();
                 match part {

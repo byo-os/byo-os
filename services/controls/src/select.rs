@@ -8,6 +8,7 @@ use byo::protocol::Prop;
 
 use crate::expand::{SHADED, control_height, control_text};
 use crate::state::{Daemon, expansion_prefix};
+use crate::toolbar::SOLID;
 
 struct Select {
     prefix: String,
@@ -58,7 +59,9 @@ impl Select {
         let get = |name| self.props.get(name).map_or("", String::as_str);
         let is_active = self.is_open || self.hover;
         if get("variant") == "bubble" {
+            let is_solid = self.props.get(SOLID).is_some_and(|v| v != "false");
             let look = match (self.is_disabled(), is_active) {
+                (false, false) if is_solid => "bg-raised/90 shadow-md bubble mirror-160 film-60",
                 (true, _) => "border border-line/60",
                 (_, true) => "bg-control-hover/60 bubble mirror-160 film-60",
                 _ => "bg-control/50 bubble mirror-160 film-60",

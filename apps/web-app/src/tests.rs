@@ -145,17 +145,16 @@ fn windows_of_pages() {
 fn it_can_go_away() {
     let (mut test, _) = Test::new("removal");
     let out = test.send("!activate 0 menu-remove-0");
-    assert!(out.contains("+app-window removal"), "{out}");
-    let out = test.send("!press 0 keep");
-    assert!(out.contains("-app-window removal"), "{out}");
+    assert!(out.contains("+alert removal"), "{out}");
+    let out = test.send("!press 0 removal button=cancel");
+    assert!(out.contains("-alert removal"), "{out}");
     test.send("!activate 1 menu-remove-0");
-    test.send("!change 0 with-data checked=true");
-    let out = test.send("!press 1 remove");
+    let out = test.send("!press 1 removal button=remove checked");
     assert!(out.contains("?forget 1 page-0"), "{out}");
     // If that doesn't work, it stays, as nobody could do it later.
     let out = test.send(".forget 1 error=busy");
     assert!(out.contains("busy") && !test.app.is_over(), "{out}");
     assert!(test.store.load(&test.id).is_some());
-    test.send("!press 2 remove .forget 2");
+    test.send("!press 2 removal button=remove checked .forget 2");
     assert!(test.app.is_over() && test.store.load(&test.id).is_none());
 }

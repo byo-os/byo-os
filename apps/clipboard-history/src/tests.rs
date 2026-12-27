@@ -165,7 +165,7 @@ fn settings_and_questions() {
     let out = t.send("!activate 0 menu-clear-all");
     has(&out, "can’t be undone");
     has(
-        &t.send("!press 0 sheet-clear"),
+        &t.send("!press 0 sure button=clear"),
         ".clear clipboard:history all",
     );
 }

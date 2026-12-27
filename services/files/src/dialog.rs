@@ -225,8 +225,8 @@ impl Dialog {
                     page.view(&id("ask-space"), space, |page| {
                         page.text(&id("ask-text"), &text, class);
                     });
-                    self.button(page, "no", "Keep it", "default", true);
                     self.button(page, "yes", "Replace", "danger", true);
+                    self.button(page, "no", "Keep it", "default", true);
                 }
                 Question::NewFolder => {
                     page.view(&id("ask-box"), "flex-1", |page| {

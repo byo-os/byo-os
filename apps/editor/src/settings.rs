@@ -3,29 +3,20 @@
 
 use byo_kit::settings::{Card, Control, setting};
 
-const SIZES: Control = Control::Select(&[
-    ("10", "10"),
-    ("12", "12"),
-    ("14", "14"),
-    ("16", "16"),
-    ("18", "18"),
-    ("20", "20"),
-    ("24", "24"),
-    ("32", "32"),
-]);
+/// The monospaced font of the system, as `font-well` calls it. The other one is an empty text.
+pub const MONO: &str = "monospace";
+
+const FONT: Control = Control::Font {
+    size: "font-size",
+    category: "",
+};
 
 pub static CARDS: [Card; 2] = [
     Card {
         title: "Plain text",
         settings: &[
-            setting(
-                "monospace",
-                "true",
-                "Monospaced font",
-                "All letters are as wide as each other",
-                Control::Switch,
-            ),
-            setting("font-size", "14", "Size", "", SIZES),
+            setting("font-family", MONO, "Font", "", FONT),
+            setting("font-size", "14", "", "", Control::Hidden),
             setting("wrap", "true", "Wrap lines", "", Control::Switch),
         ],
     },

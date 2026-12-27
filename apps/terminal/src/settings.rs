@@ -4,18 +4,10 @@ use byo_kit::settings::{Card, Control, setting};
 
 pub const DOMAIN: &str = "terminal";
 
-/// `byo-fonts` says which ones there are.
-const FONTS: Control = Control::Select(&[("", "Usual one")]);
-
-const SIZES: Control = Control::Select(&[
-    ("10", "10"),
-    ("12", "12"),
-    ("14", "14"),
-    ("16", "16"),
-    ("18", "18"),
-    ("20", "20"),
-    ("24", "24"),
-]);
+const FONT: Control = Control::Font {
+    size: "font-size",
+    category: "monospace",
+};
 
 /// The compositor doesn't keep more.
 const LINES: Control = Control::Select(&[
@@ -29,8 +21,8 @@ pub static CARDS: [Card; 2] = [
     Card {
         title: "",
         settings: &[
-            setting("font-family", "", "Font", "", FONTS),
-            setting("font-size", "14", "Size", "", SIZES),
+            setting("font-family", "", "Font", "", FONT),
+            setting("font-size", "14", "", "", Control::Hidden),
             setting(
                 "scrollback",
                 "10000",

@@ -311,9 +311,8 @@ fn best_times() {
     let mut t = ready_for_chord();
     t.wait(2000);
     let out = t.click(1, "button=1");
-    assert!(out.contains("+text-field best-name"), "{out}");
-    let out =
-        t.send("!input 0 best-name value=\"Ana\" !change 0 best-name value=\"Ana M\" entered");
+    assert!(out.contains("+alert name"), "{out}");
+    let out = t.send("!press 9 name button=ok text=\"Ana M\"");
     assert!(
         out.contains("\"3 seconds\"") && out.contains("\"Ana M\""),
         "{out}"
@@ -333,8 +332,8 @@ fn best_times() {
     t.play("*........ ......... ......... ......... *.......*");
     t.click(1, "button=0");
     let out = t.click(5, "button=0");
-    assert!(out.contains("default-value=\"Ana M\""), "{out}");
-    t.send("!change 0 best-name value=\"\" !keydown 0 sheet-body key=Escape");
+    assert!(out.contains("field=\"Ana M\""), "{out}");
+    t.send("!press 8 name button=ok text=\"\"");
     let best = Best {
         seconds: 1,
         name: saved::NOBODY.into(),

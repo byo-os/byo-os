@@ -14,6 +14,7 @@ use std::sync::mpsc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::find::rank;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -505,7 +506,7 @@ impl Book {
 
     fn end_question(&mut self) {
         if std::mem::take(&mut self.is_asking) {
-            self.page(|page| page.remove("app-window", "sure"));
+            self.page(|page| page.remove("alert", "sure"));
         }
     }
 
@@ -539,14 +540,8 @@ impl Book {
             "remove" => {
                 let name = self.family().unwrap_or_default().to_owned();
                 self.is_asking = true;
-                self.page(|page| draw::question(&name, page));
-                self.page(|page| page.focus("sure-body", seat));
+                self.page(|page| draw::question(&name, seat, page));
             }
-            "remove-yes" => {
-                self.end_question();
-                self.change("remove");
-            }
-            "remove-no" => self.end_question(),
             "copy" => return self.copy(seat),
             "find" => {
                 let place = match self.tab.as_str() {
@@ -702,12 +697,12 @@ impl Book {
                 }
             }
             ("w", "activate") => self.page(|page| page.focus(list, seat)),
-            ("sure", "close") => self.end_question(),
-            ("sure-body", "keydown") => match get(props, "key") {
-                Some("Escape") => self.end_question(),
-                Some("Enter") => return self.act("remove-yes", seat),
-                _ => return false,
-            },
+            ("sure", "press") => {
+                self.end_question();
+                if Answer::of(props).button == "remove" {
+                    self.change("remove");
+                }
+            }
             ("body", "keydown") => return self.key(props, seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);

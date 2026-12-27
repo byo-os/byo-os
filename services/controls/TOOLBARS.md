@@ -26,6 +26,7 @@ Its `class` says how large it is, and what is around it. The one above is at the
 | `name` | What changes to it are saved as. All with the same name have the same things in them. Without it, nobody can change it |
 | `window` | The window that it is in, for the one to change it |
 | `class` | |
+| `solid` | It is on top of a picture, a map or so, so its buttons are nearly opaque. It has to be there from the start |
 
 ## What is in it
 

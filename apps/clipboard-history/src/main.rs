@@ -15,6 +15,7 @@ use byo::{Command, Prop, memory};
 use byo_clipboard::look::{Content, PICTURE};
 use byo_clipboard::row::{Kind, Row};
 use byo_clipboard::settings::{self, Settings};
+use byo_kit::alert::Answer;
 use byo_kit::icons;
 use byo_kit::keys::KeyStyle;
 use byo_kit::out::{Image, SharedOut, flag, val};
@@ -62,7 +63,7 @@ struct App {
     picture: Option<(u64, Image)>,
     range: (usize, usize),
     /// It asks whether to forget everything.
-    has_sheet: bool,
+    is_asking: bool,
     asked: HashMap<u64, Asked>,
     next: u64,
     /// In seconds since 1970
@@ -77,7 +78,6 @@ struct Drawn {
     side: Parts,
     items: Parts,
     stage: Parts,
-    sheet: Parts,
     menus: Parts,
 }
 
@@ -117,7 +117,7 @@ impl App {
             content: None,
             picture: None,
             range: (0, 0),
-            has_sheet: false,
+            is_asking: false,
             asked: HashMap::new(),
             next: 0,
             clock: clock(),
@@ -146,8 +146,8 @@ impl App {
         self.show_picture(None);
         self.page(|page| {
             page.remove("menu", "bar");
-            if self.has_sheet {
-                page.remove("app-window", "sheet");
+            if self.is_asking {
+                page.remove("alert", "sure");
             }
             page.remove("app-window", "w");
         });
@@ -310,17 +310,14 @@ impl App {
     }
 
     fn ask_to_clear(&mut self) {
-        self.close_sheet();
-        self.has_sheet = true;
-        self.page(draw::sheet);
-        self.draw();
-        self.page(|page| page.focus("sheet-body", ""));
+        self.close_question();
+        self.is_asking = true;
+        self.page(draw::question);
     }
 
-    fn close_sheet(&mut self) {
-        if std::mem::take(&mut self.has_sheet) {
-            self.drawn.sheet.clear();
-            self.page(|page| page.remove("app-window", "sheet"));
+    fn close_question(&mut self) {
+        if std::mem::take(&mut self.is_asking) {
+            self.page(|page| page.remove("alert", "sure"));
         }
     }
 
@@ -370,18 +367,18 @@ impl App {
             }
             ("main", _) => return false,
             ("w", "close") => self.close(),
-            ("w" | "sheet", "configure") => {
+            ("w", "configure") => {
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", id, &size));
                 }
             }
             ("w", "activate") => self.page(|page| page.focus("find", seat)),
-            ("sheet", "close") | ("sheet-done", "press") => self.close_sheet(),
-            ("sheet-body", "keydown") if get(props, "key") == Some("Escape") => self.close_sheet(),
-            ("sheet-clear", "press") => {
-                self.tell("clear", &[flag("all")]);
-                self.close_sheet();
+            ("sure", "press") => {
+                if Answer::of(props).button == "clear" {
+                    self.tell("clear", &[flag("all")]);
+                }
+                self.close_question();
             }
             ("body", "keydown") => return self.key(props, seat),
             ("body", "resize") => {

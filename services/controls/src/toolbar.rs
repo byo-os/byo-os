@@ -19,6 +19,9 @@ const HIDDEN: &str = "bar:hidden";
 const IN_BAR: &str = "bar:in";
 const HELD: &str = "bar:held";
 
+/// It is on top of a picture or so, and has to stand out from anything.
+pub const SOLID: &str = "solid";
+
 /// It is only to look at.
 const SAMPLE: &str = "bar:sample";
 
@@ -31,6 +34,14 @@ fn look(is_disabled: bool) -> &'static str {
     match is_disabled {
         false => "bubble mirror-160 film-60",
         true => "border border-line/60",
+    }
+}
+
+/// What is behind one with the prop `solid`
+pub fn solid(is_disabled: bool) -> &'static str {
+    match is_disabled {
+        false => "bg-raised/90 shadow-md",
+        true => "bg-raised/70",
     }
 }
 
@@ -106,6 +117,7 @@ fn group_class(group: &ControlState) -> String {
     let look = look(group.disabled);
     // What is selected has to stand out from it.
     let back = match (group.disabled, is_set(&group.props, "separators")) {
+        _ if is_set(&group.props, SOLID) => solid(group.disabled),
         (true, _) => "",
         (_, true) => "bg-control/50",
         _ => "bg-hover",
@@ -196,6 +208,7 @@ pub fn root_class(button: &ControlState) -> String {
         (true, Some("accent")) => "bg-accent mirror-60 film-20",
         (true, Some("danger")) => "bg-danger mirror-60 film-20",
         // Deeper than the others
+        _ if is_alone && is_set(props, SOLID) => solid(button.disabled),
         (true, Some("quiet")) => "bg-black/15 dark:bg-black/45 mirror-50 film-20",
         (true, _) => "bg-control/50",
         (false, _) => "",

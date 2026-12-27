@@ -411,6 +411,10 @@ impl Form {
                 })
             };
             button(em, "less", -1.0)?;
+            // There is a field next to it that shows the number.
+            if self.is("plain") {
+                return button(em, "more", 1.0);
+            }
             let look = [class("flex-1 min-w-10 px-1 items-center justify-center")];
             em.upsert_with("view", &self.part("box"), &look, |em| {
                 let value = format!("{}{}", show(self.amount()), self.get("unit"));

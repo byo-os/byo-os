@@ -564,7 +564,7 @@ fn quitting() {
     t.write("wait");
     let out = t.send("!quit 0 main");
     assert!(!t.app.is_ending && out.contains("End anyway?"), "{out}");
-    t.send("!press 0 sheet-yes");
+    t.send("!press 0 sure button=yes");
     assert!(t.app.is_ending);
 }
 

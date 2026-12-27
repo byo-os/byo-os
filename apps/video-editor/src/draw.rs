@@ -3,6 +3,7 @@
 use std::mem::take;
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 
@@ -1556,27 +1557,18 @@ fn sound_piece(app: &App) -> Option<Part> {
 
 // -- Sheets ------------------------------------------------------------------------------------------
 
-pub fn sheet_size(sheet: Option<Sheet>) -> (f64, f64) {
-    match sheet {
-        Some(Sheet::Unsaved) => (400.0, 180.0),
-        _ => (460.0, 560.0),
-    }
-}
+/// The size of the one for the export
+pub const SHEET: (f64, f64) = (460.0, 560.0);
 
-pub fn sheet(sheet: Sheet, page: &mut Page) {
-    let title = match sheet {
-        Sheet::Export => "Export",
-        Sheet::Unsaved => "Save this project first?",
-    };
-    let (width, height) = sheet_size(Some(sheet));
+pub fn sheet(page: &mut Page) {
     let window = [
-        val("title", title),
+        val("title", "Export"),
         val("app-id", APP),
         val("parent", "w"),
         flag("sheet"),
         flag("modal"),
-        val("width", width.to_string()),
-        val("height", height.to_string()),
+        val("width", SHEET.0.to_string()),
+        val("height", SHEET.1.to_string()),
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let body = [
@@ -1589,34 +1581,27 @@ pub fn sheet(sheet: Sheet, page: &mut Page) {
         ];
         page.put_with("view", "sheet-body", &body, |page| {
             let class = "text-base font-semibold text-fg truncate w-full shrink-0";
-            page.text("sheet-title", title, class);
+            page.text("sheet-title", "Export", class);
             let class = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
-            page.view("sheet-rows", class, |page| {
-                if sheet == Sheet::Unsaved {
-                    let words = "It was never saved. Without that, your cuts are gone. The videos \
-                                 themselves stay as they are.";
-                    page.text(
-                        "sheet-text",
-                        words,
-                        "text-sm text-fg-muted w-full break-words",
-                    );
-                }
-            });
+            page.view("sheet-rows", class, |_| ());
             let class = "w-full shrink-0 flex-row items-center justify-end gap-2";
-            page.view("sheet-buttons", class, |page| {
-                if sheet == Sheet::Unsaved {
-                    for (name, label, variant) in [
-                        ("leave", "Don’t save", "danger"),
-                        ("no", "Cancel", "default"),
-                        ("go", "Save…", "primary"),
-                    ] {
-                        let props = [val("label", label), val("variant", variant)];
-                        page.put("button", &format!("sheet-{name}"), &props);
-                    }
-                }
-            });
+            page.view("sheet-buttons", class, |_| ());
         });
     });
+}
+
+pub fn unsaved(page: &mut Page) {
+    Alert::new("Save this project first?")
+        .text(
+            "It was never saved. Without that, your cuts are gone. The videos themselves stay as \
+             they are.",
+        )
+        .danger("leave", "Don’t save")
+        .button("go", "Save…")
+        .cancel()
+        .with("app-id", APP)
+        .parent("w")
+        .put("unsaved", page);
 }
 
 fn export_buttons(app: &App) -> Vec<Part> {

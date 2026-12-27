@@ -235,10 +235,10 @@ fn deleting() {
     // For good
     t.send("!select 1 folders selected=3");
     let out = t.send("!press 0 do-delete");
-    assert!(out.contains("+app-window ask"), "{out}");
-    t.send("!press 1 do-unsure");
+    assert!(out.contains("+alert ask"), "{out}");
+    t.send("!press 1 ask button=cancel");
     assert!(t.has("Recently deleted/Old.md"));
-    t.send("!press 2 do-empty !press 3 do-sure");
+    t.send("!press 2 do-empty !press 3 ask button=delete");
     assert!(!t.has("Recently deleted/Old.md"));
     assert!(t.notes.open.is_none() && t.titles().is_empty());
 }

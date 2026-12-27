@@ -12,7 +12,7 @@ use byo::protocol::Prop;
 
 use crate::customize::Dialog;
 use crate::state::{Daemon, expansion_prefix, number};
-use crate::toolbar;
+use crate::toolbar::{self, SOLID};
 
 pub type Out<'a> = &'a mut dyn Write;
 pub type Em = Emitter<Vec<u8>>;
@@ -165,6 +165,10 @@ impl Bar {
 
     pub fn part(&self, name: &str) -> String {
         format!("{}-{name}", self.prefix)
+    }
+
+    fn is_solid(&self) -> bool {
+        self.props.get(SOLID).is_some_and(|v| v != "false")
     }
 
     pub fn item(&self, name: &str) -> Option<&Item> {
@@ -336,6 +340,7 @@ impl Bar {
             Prop::val("icon", "sf:chevron.right.2 fd:pan-end sf:ellipsis"),
             Prop::val("label", "More"),
             Prop::val("variant", "bubble"),
+            Prop::val(SOLID, self.is_solid().to_string()),
         ];
         // Menus open next to views.
         let place = [
@@ -526,6 +531,12 @@ impl Bars {
             })
         })?;
         self.arrange(out, daemon, id)
+    }
+
+    /// Whether something is in a toolbar that is on top of a picture or so
+    pub fn is_solid(&self, id: &str) -> bool {
+        let bar = self.places.get(id).and_then(|bar| self.bars.get(bar));
+        bar.is_some_and(Bar::is_solid)
     }
 
     /// Something is in a toolbar, or not any more. Returns where in it, if it is.

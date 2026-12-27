@@ -248,7 +248,7 @@ fn changing_what_is_in_it() {
     // There is no trash, so one is asked.
     let out = t.send("!keydown 0 files:v1-root key=Delete");
     assert!(out.contains("Delete “x.txt”?"), "{out}");
-    t.send("!press 0 files:v1-say-yes");
+    t.send("!press 0 files:v1-sure button=yes");
     let remove = t.asked("remove");
     assert_eq!(remove.prop("places"), format!("{place}/x.txt"));
     t.answer("remove", &remove, "error=denied");

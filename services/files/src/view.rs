@@ -1354,7 +1354,7 @@ impl View {
     /// What isn't in the view itself goes with it.
     pub fn end(&mut self, page: &mut Page) {
         self.close_peek(page);
-        if matches!(self.status, Some(Status::Question(_))) {
+        if matches!(self.status, Some(Status::Question(_) | Status::Ask(..))) {
             self.set_status(None, page);
         }
     }

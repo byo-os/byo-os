@@ -240,18 +240,18 @@ fn windows_and_tabs() {
     has_all(&out, &[".focus term2", "active=tab1-2"]);
     // Something runs in this one.
     let out = test.send("!close 0 w1");
-    has_all(&out, &["+view ask1", "sh is still running"]);
+    has_all(&out, &["+alert ask1", "“sh” is running"]);
     assert!(
-        test.send("!keydown 2 term2 key=Escape")
-            .contains("-view ask1")
+        test.send("!press 1 ask1 button=cancel")
+            .contains("-alert ask1")
     );
     // Not in this one, as it has never started.
     let out = test.send("!close 0 tab1-3");
     has_all(&out, &["-tab tab1-3", "active=tab1-2 order=tab1-2 "]);
     let out = test.send("!quit 0 main");
-    has_all(&out, &["+view ask1", "!ack quit 0 handled=true"]);
+    has_all(&out, &["+alert ask1", "!ack quit 0 handled=true"]);
     assert!(!test.terminal.has_ended);
-    test.send("!press 0 yes1");
+    test.send("!press 2 ask1 button=yes");
     assert!(test.terminal.has_ended);
 }
 
@@ -431,19 +431,13 @@ fn settings() {
         &[
             "+app-window preferences",
             "title=\"Terminal Settings\"",
-            "?fonts",
-            "fonts:all",
+            "+font-well preference-in-font-family family=\"\" size=14",
+            "category=monospace",
         ],
     );
-    let seq = out.split("?fonts ").nth(1).unwrap();
-    let seq = seq.split(' ').next().unwrap();
-    let out = t.send(&format!(
-        ".fonts {seq} text=\"styles\\tfamily\\n1\\tFira Code\\n1\\tHack\""
-    ));
-    has_all(&out, &["Fira Code=Fira Code", "Hack=Hack"]);
 
     // All tabs get it, also those that aren't in front.
-    let out = t.send("!change 0 preference-in-font-family value=\"Fira Code\"");
+    let out = t.send("!change 0 preference-in-font-family family=\"Fira Code\" size=14");
     has_all(&out, &["@tty tty2 ", "@tty tty3 ", "Fira Code"]);
     let out = t.send("!activate 0 do1-larger");
     has_all(&out, &[".set preference-font-size value=15"]);

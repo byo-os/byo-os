@@ -24,6 +24,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -113,6 +114,7 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("quote", "Quote", "Ctrl+Shift+9"),
             ("code-block", "Code block", ""),
             LINE,
+            ("fonts", "Font…", ""),
             ("convert", "Make rich text", "Ctrl+Shift+T"),
         ],
     ),
@@ -135,10 +137,11 @@ const MENUS: [(&str, &[Item]); 5] = [
 ];
 
 /// How plain text looks, and where files are opened
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 struct Settings {
     wraps: bool,
-    is_mono: bool,
+    /// As `font-well` says it
+    family: String,
     size: i64,
     /// In a tab of the window that was used last, and not in one of their own
     in_tabs: bool,
@@ -220,10 +223,12 @@ struct Tab {
     ask: Option<Ask>,
     /// Counts what was asked.
     asked: u64,
-    /// What was typed there
-    typed: String,
     then: Then,
     is_saving: bool,
+    /// The panel with fonts is about this text.
+    has_fonts: bool,
+    /// Another font was chosen since it was saved last. That isn't part of the content.
+    has_new_font: bool,
     /// Someone has said that what isn't saved can go.
     is_lost: bool,
     /// Where to save it, if someone has chosen another place
@@ -267,9 +272,10 @@ impl Tab {
             find: Find::default(),
             ask: None,
             asked: 0,
-            typed: String::new(),
             then: Then::Nothing,
             is_saving: false,
+            has_fonts: false,
+            has_new_font: false,
             is_lost: false,
             target: None,
             may_lose: false,
@@ -372,7 +378,7 @@ impl Editor {
     fn new(out: SharedOut, sender: Sender<Input>, drafts: PathBuf) -> Self {
         let settings = Settings {
             wraps: true,
-            is_mono: true,
+            family: settings::MONO.to_owned(),
             size: SIZE,
             in_tabs: false,
         };
@@ -421,11 +427,11 @@ impl Editor {
             return;
         };
         let mut page = Page::new(());
-        draw::tab(n, tab, self.settings, &mut page);
+        draw::tab(n, tab, &self.settings, &mut page);
         // The title and the menus are about the one that is shown.
         let window = self.windows.get_mut(&tab.window);
         if let Some(window) = window.filter(|w| w.active == n) {
-            draw::window(n, window, tab, self.settings, &self.recent, &mut page);
+            draw::window(n, window, tab, &self.settings, &self.recent, &mut page);
         }
         page.send(&self.out);
     }
@@ -612,11 +618,6 @@ impl Editor {
         let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        tab.typed = match ask {
-            Ask::Link => tab.look.link.clone(),
-            Ask::Line => tab.place.0.to_string(),
-            _ => String::new(),
-        };
         tab.asked += 1;
         let mut page = Page::new(());
         draw::ask(n, tab, &ask, &mut page);
@@ -629,18 +630,15 @@ impl Editor {
         let tab = self.tabs.get_mut(&n)?;
         let ask = tab.ask.take()?;
         let id = format!("ask{n}-{}", tab.asked);
-        self.page(|page| page.remove("app-window", &id));
+        self.page(|page| page.remove("alert", &id));
         Some(ask)
     }
 
-    fn answer(&mut self, n: u64, answer: &str, seat: &str) {
+    /// `typed` is what is in the field, if there is one.
+    fn answer(&mut self, n: u64, answer: &str, typed: &str, seat: &str) {
         let Some(ask) = self.end_ask(n) else {
             return;
         };
-        let Some(tab) = self.tabs.get_mut(&n) else {
-            return;
-        };
-        let typed = std::mem::take(&mut tab.typed);
         self.focus(n);
         let Some(tab) = self.tabs.get_mut(&n) else {
             return;
@@ -685,7 +683,7 @@ impl Editor {
             (Ask::Plain, "yes") => self.convert(n),
             (Ask::Link, "yes" | "remove") => {
                 let link = match answer {
-                    "yes" => whole_address(&typed),
+                    "yes" => whole_address(typed),
                     _ => String::new(),
                 };
                 self.format(n, val("link", link), seat);
@@ -740,6 +738,7 @@ impl Editor {
         let expected = document.stamp.filter(|_| !is_other && !tab.may_replace);
         let content = document.content.clone();
         tab.is_saving = true;
+        tab.has_new_font = false;
         let title = format!("Saving “{}”", doc::name_of(&path));
         self.work(title, move || {
             let result = doc::save(&path, &bytes, expected);
@@ -761,7 +760,8 @@ impl Editor {
                 document.name = doc::name_of(&path);
                 document.folder = path.parent().map(Path::to_owned);
                 document.path = Some(path.clone());
-                document.saved = Some(content);
+                // One can choose a font while it is written.
+                document.saved = (!tab.has_new_font).then_some(content);
                 document.stamp = Some(stamp);
                 document.is_gone = false;
                 document.loses.clear();
@@ -944,6 +944,10 @@ impl Editor {
             let mut document = tab.document.clone();
             document.convert();
             self.replace(n, document);
+            // The panel is about something else then.
+            if let Some(tab) = self.tabs.get(&n).filter(|t| t.has_fonts) {
+                self.page(|page| draw::fonts(n, tab, &self.settings, page));
+            }
         }
     }
 
@@ -1183,8 +1187,17 @@ impl Editor {
                 self.set("wrap", &wraps.to_string());
             }
             "mono" => {
-                let is_mono = !self.settings.is_mono;
-                self.set("monospace", &is_mono.to_string());
+                let family = match self.settings.family == settings::MONO {
+                    true => "",
+                    false => settings::MONO,
+                };
+                self.set("font-family", family);
+            }
+            "fonts" if !is_large => {
+                self.page(|page| draw::fonts(n, tab, &self.settings, page));
+                if let Some(tab) = self.tabs.get_mut(&n) {
+                    tab.has_fonts = true;
+                }
             }
             "larger" => self.resize(self.settings.size + 1),
             "smaller" => self.resize(self.settings.size - 1),
@@ -1212,6 +1225,40 @@ impl Editor {
         self.set("font-size", &size.to_string());
     }
 
+    /// Someone has chosen it in the panel.
+    fn choose_font(&mut self, n: u64, props: &[Prop]) {
+        let family = get(props, "family").unwrap_or_default();
+        let Some(tab) = self.tabs.get_mut(&n) else {
+            return;
+        };
+        let Kind::Rich(base) = &mut tab.document.kind else {
+            let size = number(props, "size").map(|s| s.round() as i64);
+            if let Some(size) = size.filter(|s| *s != self.settings.size) {
+                self.resize(size);
+            }
+            if family != self.settings.family {
+                self.set("font-family", family);
+            }
+            return;
+        };
+        // Other programs don't know what the fonts of our system are.
+        let family = match family {
+            "" => "Helvetica",
+            settings::MONO => "Courier New",
+            family => family,
+        };
+        if base.font == family {
+            return;
+        }
+        family.clone_into(&mut base.font);
+        tab.has_new_font = true;
+        // The file has another one now.
+        tab.document.saved = None;
+        tab.is_drafted = false;
+        tab.is_lost = false;
+        self.draw(n);
+    }
+
     fn set(&mut self, key: &'static str, value: &str) {
         self.preferences.set(key, value, &self.out);
         self.follow_settings();
@@ -1221,7 +1268,7 @@ impl Editor {
         let size = self.preferences.number("font-size").round() as i64;
         self.settings = Settings {
             wraps: self.preferences.is("wrap"),
-            is_mono: self.preferences.is("monospace"),
+            family: self.preferences.get("font-family").trim().to_owned(),
             size: size.clamp(*SIZES.start(), *SIZES.end()),
             in_tabs: self.preferences.is("open-in-tabs"),
         };
@@ -1357,10 +1404,7 @@ impl Editor {
         // What was asked or shown before may still say something.
         let is_current = match part {
             "text" | "lines" => rest == tab.round.to_string(),
-            "ask" | "askbody" | "answer" | "typed" => {
-                let number = rest.split('-').next().unwrap_or_default();
-                tab.ask.is_some() && number == tab.asked.to_string()
-            }
+            "ask" => tab.ask.is_some() && rest == tab.asked.to_string(),
             _ => true,
         };
         if !is_current {
@@ -1444,31 +1488,15 @@ impl Editor {
                     .batch(|em| em.request("paste", seq, &drag, &[val("type", LIST)]));
                 self.pasting.insert(seq, drag);
             }
-            ("ask", "configure") => self.take_size(id, props),
-            ("ask", "activate") => {
-                let has_field = matches!(tab.ask, Some(Ask::Link | Ask::Line));
-                let part = if has_field { "typed" } else { "askbody" };
-                let part = format!("{part}{n}-{rest}");
-                self.page(|page| page.focus(&part, seat));
+            ("ask", "press") => {
+                let answer = Answer::of(props);
+                self.answer(n, answer.button, answer.text, seat);
             }
-            ("ask", "close") => self.answer(n, "cancel", seat),
-            ("askbody", "keydown") => {
-                let answers = tab.ask.as_ref().map(draw::answers).unwrap_or_default();
-                let answer = match get(props, "key") {
-                    Some("Escape") => "cancel",
-                    // The last one is what most want.
-                    Some("Enter") => answers.last().map_or("cancel", |a| a.0),
-                    _ => return false,
-                };
-                self.answer(n, answer, seat);
-            }
-            ("answer", "press") => {
-                let answer = rest.split_once('-').map_or("", |(_, answer)| answer);
-                self.answer(n, answer, seat);
-            }
-            ("typed", "input") => {
-                let text = get(props, "value").unwrap_or_default();
-                text.clone_into(&mut tab.typed);
+            ("fonts", "input") => {}
+            ("fonts", "change") => self.choose_font(n, props),
+            ("fonts", "close") => {
+                tab.has_fonts = false;
+                self.page(|page| page.remove("font-dialog", id));
             }
             ("share", "done" | "close") => self.page(|page| page.remove("share", id)),
             ("from" | "to", "select" | "close") => {

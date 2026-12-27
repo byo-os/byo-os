@@ -3,6 +3,7 @@
 use byo_clipboard::keys;
 use byo_clipboard::look::{self, Content};
 use byo_clipboard::row::Kind;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
@@ -121,9 +122,6 @@ pub fn all(app: &mut App, page: &mut Page) {
     list(app, page);
     let stage = stage(app);
     app.drawn.stage.update("stage", stage, page);
-    if app.has_sheet {
-        app.drawn.sheet.update("sheet-body", question(), page);
-    }
     let menus = menus(app);
     app.drawn.menus.update_in("menu", "bar", menus, page);
 }
@@ -282,50 +280,14 @@ fn empty(app: &App) -> Part {
     })
 }
 
-pub fn sheet(page: &mut Page) {
-    let window = [
-        val("title", "Forget everything that was copied?"),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", "380"),
-        val("height", "170"),
-    ];
-    let class = "w-full h-full flex-col gap-3 p-5 bg-surface rounded-concentric overflow-clip";
-    let body = [
-        val("class", class),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
-    page.put_with("app-window", "sheet", &window, |page| {
-        page.put("view", "sheet-body", &body);
-    });
-}
-
-const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0";
-
-fn buttons(all: &'static [(&str, &str, &str)]) -> Part {
-    Part::new("view", "sheet-buttons", |id, page| {
-        page.view(id, "w-full shrink-0 flex-row justify-end gap-2", |page| {
-            for (id, label, variant) in all {
-                let props = [val("label", *label), val("variant", *variant)];
-                page.put("button", id, &props);
-            }
-        });
-    })
-}
-
-fn question() -> Vec<Part> {
-    let note = "Also what is pinned. This can’t be undone.";
-    vec![
-        text("sheet-title", "Forget everything that was copied?", TITLE),
-        text("sheet-note", note, "text-sm text-fg-muted w-full flex-1"),
-        buttons(&[
-            ("sheet-done", "Cancel", "default"),
-            ("sheet-clear", "Forget everything", "danger"),
-        ]),
-    ]
+pub fn question(page: &mut Page) {
+    Alert::new("Forget everything that was copied?")
+        .text("Also what is pinned. This can’t be undone.")
+        .danger("clear", "Forget everything")
+        .cancel()
+        .with("app-id", APP)
+        .parent("w")
+        .put("sure", page);
 }
 
 fn menus(app: &App) -> Vec<Part> {

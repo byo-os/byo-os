@@ -273,11 +273,11 @@ fn removing_asks_first() {
     has(&out, "label=Enable");
     has(&t.send("!press 0 do-toggle"), "?enable ");
     has(&t.send("!press 1 do-remove"), "Remove “Lato”?");
-    let out = t.send("!keydown 0 sure-body key=Escape");
-    has(&out, "-app-window sure");
+    let out = t.send("!press 9 sure button=cancel");
+    has(&out, "-alert sure");
     assert!(!out.contains("?remove"), "{out}");
     t.send("!press 2 do-remove");
-    let out = t.send("!press 3 do-remove-yes");
+    let out = t.send("!press 3 sure button=remove");
     has(&out, "?remove ");
     // It is gone afterwards.
     let out = t.send("@font-library fonts:all version=2");

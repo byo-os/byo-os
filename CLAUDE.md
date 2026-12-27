@@ -669,6 +669,10 @@ and `@md:flex-row` depend on that, too.
 The documents of a window are tabs of a `tab-view`, which can also be at the side, and has an overview of them. See
 [`services/controls/TABS.md`](services/controls/TABS.md).
 
+Questions, confirmations and errors are an `alert`, which makes its own window, and has its buttons in the same places
+everywhere: `+alert ask parent=w title=… text=… buttons="delete=Delete\ncancel=Cancel" danger=delete`, answered with
+`!press`. See [`services/controls/ALERTS.md`](services/controls/ALERTS.md). In Rust, there is `byo_kit::alert`.
+
 ### Lists
 
 `list-view` and `grid-view` of the controls daemon place items and handle selecting them. The
@@ -903,7 +907,8 @@ Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, in
 ### Fonts
 
 `byo-fonts` knows which fonts there are, and installs those of the user: `?fonts 0 fonts:all category=serif`. A `font` object
-shows a file that isn't installed, with `font-family="$font(id)"`. The app is `byo-font-book`. See
+shows a file that isn't installed, with `font-family="$font(id)"`. The app is `byo-font-book`. People choose fonts
+with a `font-well`, which opens the `font-dialog`: one panel for each app, or a sheet with `modal`. See
 [`services/fonts/FONTS.md`](services/fonts/FONTS.md).
 
 ### Input methods

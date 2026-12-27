@@ -1,0 +1,746 @@
+//! `alert`: a question with buttons, and perhaps one field. All of them look the same and use the same
+//! keys, wherever they are from. See `ALERTS.md`.
+
+use std::collections::HashMap;
+use std::io::{self, Write};
+
+use byo::emitter::Emitter;
+use byo::protocol::Prop;
+
+use crate::state::{Daemon, expansion_prefix, number};
+
+/// How narrow and wide it can be
+const WIDTH: (f64, f64) = (300.0, 420.0);
+/// The space around everything, and that above the buttons
+const AROUND: f64 = 20.0;
+const ABOVE: f64 = 16.0;
+/// Between two buttons
+const GAP: f64 = 8.0;
+
+type Out<'a> = &'a mut dyn Write;
+type Em = Emitter<Vec<u8>>;
+
+struct Button {
+    /// Where the app has it, which is what its ID is from
+    number: usize,
+    name: String,
+    label: String,
+    is_danger: bool,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+struct Shape {
+    width: f64,
+    height: f64,
+    /// The buttons don't fit next to each other.
+    is_stacked: bool,
+}
+
+struct Alert {
+    prefix: String,
+    /// The client that it is from
+    client: String,
+    props: HashMap<String, String>,
+    /// What is in the field
+    text: String,
+    is_checked: bool,
+    /// The button that the keyboard is on, by its place on the screen
+    current: Option<usize>,
+    /// It is laid out where nobody sees it, to know how large it is.
+    is_trying: bool,
+    /// The sizes of what is above the buttons, and of the buttons next to each other
+    column: Option<(f64, f64)>,
+    row: Option<(f64, f64)>,
+    /// What the window has, once there is one
+    shape: Option<Shape>,
+    /// How high the screen, or the window behind it, lets it be
+    limit: f64,
+}
+
+#[derive(Default)]
+pub struct Alerts {
+    alerts: HashMap<String, Alert>,
+    /// By the start of the IDs of their parts
+    prefixes: HashMap<String, String>,
+}
+
+fn class(class: impl Into<String>) -> Prop {
+    Prop::val("class", class.into())
+}
+
+fn get<'a>(props: &'a [Prop], name: &str) -> &'a str {
+    let value = props.iter().find_map(|p| match p {
+        Prop::Value { key, value } if key == name => Some(value.as_ref()),
+        _ => None,
+    });
+    value.unwrap_or_default()
+}
+
+fn has(props: &[Prop], name: &str) -> bool {
+    props.iter().any(|p| match p {
+        Prop::Value { key, value } => key == name && value != "false",
+        Prop::Boolean { key } => key == name,
+        Prop::Remove { .. } => false,
+    })
+}
+
+fn frame(out: Out, write: impl FnOnce(&mut Em) -> io::Result<()>) -> io::Result<()> {
+    let mut em = Emitter::new(Vec::new());
+    write(&mut em)?;
+    let commands = em.into_inner();
+    if commands.is_empty() {
+        return Ok(());
+    }
+    Emitter::new(out).frame(|em| em.raw(&commands))
+}
+
+fn text(em: &mut Em, id: &str, content: &str, look: &str) -> io::Result<()> {
+    let props = [Prop::val("content", content.to_owned()), class(look)];
+    em.upsert("text", id, &props)
+}
+
+impl Alert {
+    fn get(&self, name: &str) -> &str {
+        self.props.get(name).map_or("", String::as_str)
+    }
+
+    fn is(&self, name: &str) -> bool {
+        self.props.get(name).is_some_and(|v| v != "false")
+    }
+
+    /// Even with nothing in it yet
+    fn has_field(&self) -> bool {
+        self.props.contains_key("field")
+    }
+
+    fn part(&self, name: &str) -> String {
+        format!("{}-{name}", self.prefix)
+    }
+
+    fn cancel(&self) -> &str {
+        match self.get("cancel") {
+            "" => "cancel",
+            name => name,
+        }
+    }
+
+    /// As the app says them
+    fn buttons(&self) -> Vec<Button> {
+        let mut lines: Vec<&str> = self.get("buttons").lines().collect();
+        lines.retain(|l| !l.is_empty());
+        if lines.is_empty() {
+            lines.push("ok=OK");
+        }
+        let dangers: Vec<&str> = self.get("danger").split_whitespace().collect();
+        let buttons = lines.into_iter().enumerate().map(|(number, line)| {
+            let (name, label) = line.split_once('=').unwrap_or((line, line));
+            Button {
+                number,
+                name: name.to_owned(),
+                label: label.to_owned(),
+                is_danger: dangers.contains(&name),
+            }
+        });
+        buttons.collect()
+    }
+
+    /// The button that Enter means. It is only a dangerous one if the app says so.
+    fn main(&self) -> String {
+        let buttons = self.buttons();
+        let is_there = |name: &str| buttons.iter().any(|b| b.name == name);
+        let said = self.get("default");
+        if is_there(said) {
+            return said.to_owned();
+        }
+        let is_usual = |b: &&Button| !b.is_danger && b.name != self.cancel();
+        let usual = buttons.iter().find(is_usual).map(|b| b.name.clone());
+        usual.unwrap_or_else(|| self.way_out())
+    }
+
+    /// What Escape means. If there is only one button, it is that.
+    fn way_out(&self) -> String {
+        match &self.buttons()[..] {
+            [only] => only.name.clone(),
+            _ => self.cancel().to_owned(),
+        }
+    }
+
+    /// From left to right, or from top to bottom, whatever order the app has them in
+    fn order(&self, is_stacked: bool) -> Vec<Button> {
+        let (main, cancel) = (self.main(), self.cancel().to_owned());
+        let rank = |b: &Button| match is_stacked {
+            // What people want most is on top, and the way out below everything.
+            true if b.name == cancel => 3,
+            true if b.is_danger => 2,
+            true => usize::from(b.name != main),
+            false if b.is_danger => 0,
+            false if b.name == main => 3,
+            false => 1 + usize::from(b.name == cancel),
+        };
+        let mut buttons = self.buttons();
+        buttons.sort_by_key(rank);
+        buttons
+    }
+
+    fn is_stacked(&self) -> bool {
+        self.shape.is_some_and(|s| s.is_stacked)
+    }
+
+    /// The field has to have something in it first.
+    fn is_disabled(&self, name: &str) -> bool {
+        self.is("required") && self.text.trim().is_empty() && name == self.main()
+    }
+
+    // -- How large it is ------------------------------------------------------
+
+    /// The same as in the window, but without anything that does something
+    fn draw_trial(&self, em: &mut Em) -> io::Result<()> {
+        let look = "absolute left-0 top-0 opacity-0 pointer-events-none flex-col items-start";
+        em.upsert_with("view", &self.part("try"), &[class(look)], |em| {
+            let (min, max) = (WIDTH.0 - 2.0 * AROUND, WIDTH.1 - 2.0 * AROUND);
+            let look = format!("flex-row gap-4 min-w-[{min}px] max-w-[{max}px]");
+            let props = [class(look), Prop::val("events", "resize")];
+            em.upsert_with("view", &self.part("try-column"), &props, |em| {
+                self.draw_column(em, "try-", |em| {
+                    if self.has_field() {
+                        em.upsert(
+                            "view",
+                            &self.part("try-field"),
+                            &[class("w-full h-control")],
+                        )?;
+                    }
+                    if !self.get("check").is_empty() {
+                        let look = "flex-row items-center gap-group";
+                        em.upsert_with("view", &self.part("try-check"), &[class(look)], |em| {
+                            em.upsert("view", &self.part("try-box"), &[class("w-check h-check")])?;
+                            let label = self.get("check");
+                            text(em, &self.part("try-label"), label, "text-sm")
+                        })?;
+                    }
+                    Ok(())
+                })
+            })?;
+            let props = [
+                class("shrink-0 flex-row items-center gap-2"),
+                Prop::val("events", "resize"),
+            ];
+            em.upsert_with("view", &self.part("try-row"), &props, |em| {
+                let buttons = self.order(false);
+                if buttons.iter().any(|b| b.is_danger) && buttons.len() > 1 {
+                    em.upsert("view", &self.part("try-space"), &[class("w-4 shrink-0")])?;
+                }
+                for button in &buttons {
+                    let look = "min-w-[72px] h-control px-control shrink-0 border flex-row \
+                                items-center justify-center";
+                    let id = self.part(&format!("try-b{}", button.number));
+                    em.upsert_with("view", &id, &[class(look)], |em| {
+                        let look = "text-sm font-medium whitespace-nowrap";
+                        text(em, &format!("{id}-label"), &button.label, look)
+                    })?;
+                }
+                Ok(())
+            })
+        })
+    }
+
+    /// The icon, and what is next to it. `more` is what comes below the words.
+    fn draw_column(
+        &self,
+        em: &mut Em,
+        start: &str,
+        more: impl FnOnce(&mut Em) -> io::Result<()>,
+    ) -> io::Result<()> {
+        if !self.get("icon").is_empty() {
+            let id = self.part(&format!("{start}icon"));
+            // It takes its space also if nobody draws it.
+            em.upsert_with("view", &id, &[class("w-10 h-10 shrink-0")], |em| {
+                if start.is_empty() {
+                    let props = [
+                        Prop::val("name", self.get("icon").to_owned()),
+                        Prop::val("size", "40"),
+                    ];
+                    em.upsert("icon", &self.part("picture"), &props)?;
+                }
+                Ok(())
+            })?;
+        }
+        // How wide it is depends on the words only as long as nobody sees it.
+        let look = match start {
+            "" => "flex-1 min-w-0 flex-col gap-2",
+            _ => "min-w-0 flex-col gap-2",
+        };
+        em.upsert_with(
+            "view",
+            &self.part(&format!("{start}main")),
+            &[class(look)],
+            |em| {
+                let look = "text-base font-semibold text-fg break-words";
+                let id = self.part(&format!("{start}title"));
+                text(em, &id, self.get("title"), look)?;
+                if !self.get("text").is_empty() {
+                    let look = "text-sm text-fg-muted break-words";
+                    text(
+                        em,
+                        &self.part(&format!("{start}text")),
+                        self.get("text"),
+                        look,
+                    )?;
+                }
+                more(em)
+            },
+        )
+    }
+
+    /// `None` until both parts have been laid out
+    fn measured(&self) -> Option<Shape> {
+        let ((width, height), (row_width, row_height)) = self.column.zip(self.row)?;
+        let is_stacked = row_width + 2.0 * AROUND > WIDTH.1;
+        let row_width = if is_stacked { 0.0 } else { row_width };
+        let buttons = match is_stacked {
+            true => {
+                let count = self.buttons().len() as f64;
+                count * row_height + (count - 1.0) * GAP
+            }
+            false => row_height,
+        };
+        // Words that are a bit wider than their space would need another line.
+        let width = (width.max(row_width) + 1.0).ceil() + 2.0 * AROUND;
+        Some(Shape {
+            width: width.clamp(WIDTH.0, WIDTH.1),
+            height: (height + ABOVE + buttons).ceil() + 2.0 * AROUND,
+            is_stacked,
+        })
+    }
+
+    // -- What one sees --------------------------------------------------------
+
+    fn size(&self, shape: Shape) -> [Prop; 2] {
+        [
+            Prop::val("width", shape.width.to_string()),
+            Prop::val("height", shape.height.min(self.limit).to_string()),
+        ]
+    }
+
+    fn draw_window(&self, em: &mut Em, shape: Shape) -> io::Result<()> {
+        let mut window = vec![
+            Prop::val("title", self.get("title").to_owned()),
+            Prop::flag("fixed"),
+        ];
+        window.extend(self.size(shape));
+        let corners = match self.get("parent") {
+            "" => {
+                window.push(Prop::val("buttons", "close"));
+                "rounded-b-concentric"
+            }
+            parent => {
+                // IDs in props belong to whoever says them.
+                let parent = match parent.contains(':') || self.client.is_empty() {
+                    true => parent.to_owned(),
+                    false => format!("{}:{parent}", self.client),
+                };
+                window.extend([
+                    Prop::val("parent", parent),
+                    Prop::flag("modal"),
+                    Prop::flag("sheet"),
+                ]);
+                "rounded-concentric"
+            }
+        };
+        if !self.get("app-id").is_empty() {
+            window.push(Prop::val("app-id", self.get("app-id").to_owned()));
+        }
+        if self.is("only-people") {
+            window.push(Prop::flag("only-people"));
+        }
+        em.upsert_with("app-window", &self.part("window"), &window, |em| {
+            let look = format!(
+                "w-full h-full flex-col gap-[{ABOVE}px] p-[{AROUND}px] bg-surface overflow-clip {corners}"
+            );
+            let body = [
+                class(look),
+                Prop::val("events", "keydown"),
+                Prop::flag("focusable"),
+                // What is behind it still knows what is selected.
+                Prop::flag("focus-over"),
+            ];
+            em.upsert_with("view", &self.part("body"), &body, |em| {
+                // Many words can be scrolled, but the buttons are always there.
+                let look = "w-full flex-1 min-h-0 flex-col overflow-y-scroll";
+                em.upsert_with("view", &self.part("scroll"), &[class(look)], |em| {
+                    let props = [
+                        class("w-full shrink-0 flex-row gap-4"),
+                        Prop::val("events", "resize"),
+                    ];
+                    em.upsert_with("view", &self.part("column"), &props, |em| {
+                        self.draw_column(em, "", |em| self.draw_input(em))
+                    })
+                })?;
+                self.draw_buttons(em, shape.is_stacked)
+            })
+        })
+    }
+
+    fn draw_input(&self, em: &mut Em) -> io::Result<()> {
+        if self.has_field() {
+            let mut props = vec![
+                Prop::val("default-value", self.get("field").to_owned()),
+                Prop::val("spelling", "off"),
+                Prop::val("events", "input"),
+                class("w-full"),
+            ];
+            for name in ["placeholder", "purpose"] {
+                let value = self.get(name);
+                props.extend((!value.is_empty()).then(|| Prop::val(name, value.to_owned())));
+            }
+            em.upsert("text-field", &self.part("field"), &props)?;
+        }
+        if !self.get("check").is_empty() {
+            let mut props = vec![Prop::val("label", self.get("check").to_owned())];
+            props.extend(self.is_checked.then(|| Prop::flag("default-checked")));
+            em.upsert("checkbox", &self.part("check"), &props)?;
+        }
+        Ok(())
+    }
+
+    fn draw_buttons(&self, em: &mut Em, is_stacked: bool) -> io::Result<()> {
+        let (id, look) = match is_stacked {
+            true => ("stack", "w-full shrink-0 flex-col gap-2"),
+            false => ("row", "w-full shrink-0 flex-row items-center gap-2"),
+        };
+        let main = self.main();
+        let is_calm = main == self.cancel() && self.buttons().len() > 1;
+        em.upsert_with("view", &self.part(id), &[class(look)], |em| {
+            let buttons = self.order(is_stacked);
+            let dangers = buttons.iter().filter(|b| b.is_danger).count();
+            // All that isn't dangerous is at the right, and a button that is alone, too.
+            let left = if dangers == buttons.len() { 0 } else { dangers };
+            for (at, button) in buttons.iter().enumerate() {
+                if !is_stacked && at == left {
+                    em.upsert("view", &self.part("space"), &[class("flex-1")])?;
+                }
+                let variant = match button.is_danger {
+                    true => "danger",
+                    false if button.name == main && !is_calm => "primary",
+                    false => "default",
+                };
+                let width = if is_stacked { "w-full" } else { "min-w-[72px]" };
+                let ring = match self.current == Some(at) {
+                    true => " ring-3 ring-accent/70",
+                    false => "",
+                };
+                let mut props = vec![
+                    Prop::val("label", button.label.clone()),
+                    Prop::val("variant", variant),
+                    class(format!("{width} shrink-0{ring}")),
+                ];
+                if self.is_disabled(&button.name) {
+                    props.push(Prop::flag("disabled"));
+                }
+                em.upsert("button", &self.part(&format!("b{}", button.number)), &props)?;
+            }
+            Ok(())
+        })
+    }
+
+    fn focus(&self, em: &mut Em, seat: &[Prop]) -> io::Result<()> {
+        let is_in_field = self.has_field() && self.current.is_none();
+        let part = if is_in_field { "field" } else { "body" };
+        em.message("focus", &self.part(part), seat)
+    }
+
+    /// Go to the next button, or back, with Tab also to the field.
+    fn step(&mut self, is_back: bool, with_field: bool) {
+        let count = self.buttons().len();
+        let stops = count + usize::from(with_field && self.has_field());
+        // The field is after the last button, and so before the first one.
+        let last = stops - 1;
+        let at = match self.current {
+            Some(at) if is_back => at.checked_sub(1).unwrap_or(last),
+            Some(at) => (at + 1) % stops,
+            None if is_back => count - 1,
+            None => 0,
+        };
+        self.current = (at < count).then_some(at);
+    }
+
+    /// Go to the next button that begins with this. Returns whether there is one.
+    fn go_to(&mut self, letter: &str) -> bool {
+        let letter = letter.to_lowercase();
+        let buttons = self.order(self.is_stacked());
+        let after = self.current.map_or(0, |at| at + 1);
+        let mut places = (after..buttons.len()).chain(0..after);
+        let is_it = |at: &usize| buttons[*at].label.to_lowercase().starts_with(&letter);
+        let found = places.find(is_it);
+        self.current = found.or(self.current);
+        found.is_some()
+    }
+}
+
+/// What a key does
+enum Key {
+    Press(String),
+    /// Another button, or the field, has the keyboard now.
+    Move,
+    Nothing,
+}
+
+impl Alert {
+    fn key(&mut self, props: &[Prop]) -> Key {
+        let mods = ["mod-ctrl", "mod-meta", "mod-alt"].map(|m| has(props, m));
+        let has_mods = mods.contains(&true);
+        // Someone may have clicked into it.
+        let is_in_field = get(props, "target").contains(&self.part("field"));
+        if is_in_field {
+            self.current = None;
+        }
+        let on = |alert: &Self| {
+            let at = alert.current?;
+            let mut buttons = alert.order(alert.is_stacked()).into_iter();
+            buttons.nth(at).map(|b| b.name)
+        };
+        match get(props, "key") {
+            // It could still be held from what has opened this.
+            "Enter" | " " if has(props, "repeat") && !is_in_field => Key::Nothing,
+            "Enter" => Key::Press(on(self).unwrap_or_else(|| self.main())),
+            " " if !is_in_field => on(self).map_or(Key::Nothing, Key::Press),
+            "Escape" => Key::Press(self.way_out()),
+            "." if mods[0] || mods[1] => Key::Press(self.way_out()),
+            "Tab" if !has_mods => {
+                self.step(has(props, "mod-shift"), true);
+                Key::Move
+            }
+            "ArrowLeft" | "ArrowUp" if !is_in_field && !has_mods => {
+                self.step(true, false);
+                Key::Move
+            }
+            "ArrowRight" | "ArrowDown" if !is_in_field && !has_mods => {
+                self.step(false, false);
+                Key::Move
+            }
+            key if !is_in_field && !has_mods && key.chars().count() == 1 => match self.go_to(key) {
+                true => Key::Move,
+                false => Key::Nothing,
+            },
+            _ => Key::Nothing,
+        }
+    }
+}
+
+impl Alerts {
+    pub fn is_ours(kind: &str) -> bool {
+        kind == "alert"
+    }
+
+    /// Nothing is drawn in its place. The window comes once it is known how large it has to be.
+    pub fn expand(
+        &mut self,
+        out: Out,
+        seq: u64,
+        id: &str,
+        props: HashMap<String, String>,
+    ) -> io::Result<()> {
+        Emitter::new(&mut *out).frame(|em| em.expanded_with(seq, |_| Ok(())))?;
+        let is_new = !self.alerts.contains_key(id);
+        let alert = self.alerts.entry(id.to_owned()).or_insert_with(|| Alert {
+            // Apps have objects such as `ask` and `ask-body`, which mustn't be taken for a part of this.
+            prefix: format!("{}-al", expansion_prefix(id)),
+            client: id.split_once(':').map_or("", |i| i.0).to_owned(),
+            props: HashMap::new(),
+            text: String::new(),
+            is_checked: false,
+            current: None,
+            is_trying: false,
+            column: None,
+            row: None,
+            shape: None,
+            limit: f64::MAX,
+        });
+        if alert.props == props {
+            return Ok(());
+        }
+        let old = std::mem::replace(&mut alert.props, props);
+        if old.get("field") != alert.props.get("field") {
+            alert.text = alert.get("field").to_owned();
+        }
+        if is_new {
+            alert.is_checked = alert.is("checked");
+        }
+        if old.get("buttons") != alert.props.get("buttons") {
+            alert.current = None;
+        }
+        // Sizes are only told if they change, so those of before still count if it is there.
+        if !std::mem::replace(&mut alert.is_trying, true) {
+            (alert.column, alert.row) = (None, None);
+        }
+        self.prefixes.insert(alert.prefix.clone(), id.to_owned());
+        frame(out, |em| alert.draw_trial(em))
+    }
+
+    /// The alert that a part belongs to, and the name of the part
+    pub fn owner_of(&self, part: &str) -> Option<(String, String)> {
+        let part = part.rsplit(':').next().unwrap_or(part);
+        let mut ends = part.match_indices("-al-").map(|(at, _)| at + 3);
+        ends.find_map(|end| {
+            let owner = self.prefixes.get(&part[..end])?;
+            Some((owner.clone(), part[end + 1..].to_owned()))
+        })
+    }
+
+    /// Returns whether it was handled.
+    pub fn on_event(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        kind: &str,
+        (id, part): &(String, String),
+        props: &[Prop],
+    ) -> io::Result<bool> {
+        let Some(alert) = self.alerts.get_mut(id) else {
+            return Ok(false);
+        };
+        let seat: Vec<Prop> = match get(props, "seat") {
+            "" => Vec::new(),
+            seat => vec![Prop::val("seat", seat.to_owned())],
+        };
+        let size = || Some((number(get(props, "width"))?, number(get(props, "height"))?));
+        match (part.as_str(), kind) {
+            ("try-column", "resize") if alert.is_trying => {
+                alert.column = size();
+                alert.show(out)?;
+            }
+            ("try-row", "resize") if alert.is_trying => {
+                alert.row = size();
+                alert.show(out)?;
+            }
+            // Fonts can have changed since.
+            ("column", "resize") if !alert.is_trying => {
+                alert.column = size();
+                if let (Some(mut shape), Some(new)) = (alert.shape, alert.measured())
+                    && (shape.height - new.height).abs() >= 1.0
+                {
+                    shape.height = new.height;
+                    alert.shape = Some(shape);
+                    let size = alert.size(shape);
+                    frame(out, |em| {
+                        em.patch("app-window", &alert.part("window"), &size)
+                    })?;
+                }
+            }
+            ("window", "configure") => {
+                if let Some(limit) = number(get(props, "max-height")).filter(|l| *l > 0.0) {
+                    alert.limit = limit;
+                }
+                if let Some(shape) = alert.shape {
+                    let size = alert.size(shape);
+                    frame(out, |em| {
+                        em.patch("app-window", &alert.part("window"), &size)
+                    })?;
+                }
+            }
+            ("window", "activate") => frame(out, |em| alert.focus(em, &seat))?,
+            ("window", "close") => alert.press(out, daemon, id, &alert.way_out(), seat)?,
+            ("field", "input" | "change") => {
+                let was_disabled = alert.is_disabled(&alert.main());
+                get(props, "value").clone_into(&mut alert.text);
+                if was_disabled != alert.is_disabled(&alert.main()) {
+                    frame(out, |em| alert.draw_buttons(em, alert.is_stacked()))?;
+                }
+            }
+            ("check", "press") => alert.is_checked = !alert.is_checked,
+            ("body", "keydown") => match alert.key(props) {
+                Key::Press(name) => alert.press(out, daemon, id, &name, seat)?,
+                Key::Move => frame(out, |em| {
+                    alert.draw_buttons(em, alert.is_stacked())?;
+                    alert.focus(em, &seat)
+                })?,
+                Key::Nothing => return Ok(false),
+            },
+            (part, "press") => {
+                let number = part.strip_prefix('b').and_then(|n| n.parse::<usize>().ok());
+                let mut buttons = alert.buttons().into_iter();
+                let Some(button) = number.and_then(|n| buttons.nth(n)) else {
+                    return Ok(false);
+                };
+                alert.press(out, daemon, id, &button.name, seat)?;
+            }
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+
+    pub fn destroy(&mut self, out: Out, id: &str) -> io::Result<bool> {
+        let Some(alert) = self.alerts.remove(id) else {
+            return Ok(false);
+        };
+        self.prefixes.remove(&alert.prefix);
+        frame(out, |em| {
+            if alert.is_trying {
+                em.destroy("view", &alert.part("try"))?;
+            }
+            if alert.shape.is_some() {
+                em.destroy("app-window", &alert.part("window"))?;
+            }
+            Ok(())
+        })?;
+        Ok(true)
+    }
+}
+
+impl Alert {
+    /// Open the window as soon as its size is known, or change it.
+    fn show(&mut self, out: Out) -> io::Result<()> {
+        let Some(shape) = self.measured() else {
+            return Ok(());
+        };
+        let old = self.shape.replace(shape);
+        self.is_trying = false;
+        let seat = self.get("seat");
+        let seat = (!seat.is_empty()).then(|| Prop::val("seat", seat.to_owned()));
+        frame(out, |em| {
+            em.destroy("view", &self.part("try"))?;
+            if let Some(old) = old {
+                let gone = if old.is_stacked { "stack" } else { "row" };
+                // Those that are the same get new places, and others may not be there any more.
+                em.destroy("view", &self.part(gone))?;
+            }
+            self.draw_window(em, shape)?;
+            match old {
+                Some(_) => Ok(()),
+                None => {
+                    self.focus(em, seat.as_slice())?;
+                    if self.text.is_empty() {
+                        return Ok(());
+                    }
+                    // So that what one types replaces it, such as a name.
+                    let mut props = vec![Prop::val("by", "all")];
+                    props.extend(seat);
+                    em.message("select", &self.part("field"), &props)
+                }
+            }
+        })
+    }
+
+    /// Tell the app, which destroys the alert then.
+    fn press(
+        &self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        name: &str,
+        seat: Vec<Prop>,
+    ) -> io::Result<()> {
+        if self.is_disabled(name) {
+            return Ok(());
+        }
+        let mut props = vec![Prop::val("button", name.to_owned())];
+        if self.has_field() {
+            props.push(Prop::val("text", self.text.clone()));
+        }
+        if self.is_checked {
+            props.push(Prop::flag("checked"));
+        }
+        props.extend(seat);
+        let seq = daemon.next_seq("press");
+        frame(out, |em| em.event("press", seq, id, &props))
+    }
+}

@@ -200,7 +200,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.parts.bottom.update("bottom", parts, page);
     let parts = menus(app);
     app.parts.titles.update_in("menu", "bar", parts, page);
-    if let Some(sheet) = &app.sheet {
+    if let Some(sheet) = app.sheet.as_ref().filter(|s| !s.is_alert()) {
         let parts = sheet.rows(&app.domains);
         app.parts.sheet.update("sheet-body", parts, page);
     }

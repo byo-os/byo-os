@@ -1,11 +1,12 @@
 //! What the windows look like.
 
 use byo::Prop;
-use byo_kit::out::{flag, val};
+use byo_kit::alert::Alert;
+use byo_kit::out::val;
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_webview::address;
 
-use crate::app::{MAIN, Removal, WebApp, Window};
+use crate::app::{MAIN, WebApp, Window};
 use crate::manifest::Display;
 
 /// How high the bar at the top is
@@ -295,48 +296,17 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
     all.collect()
 }
 
-/// The question whether it should be removed
-pub fn removal(app: &WebApp, removal: &Removal, page: &mut Page) {
-    let window = [
-        val("title", "Remove this app?"),
-        val("parent", format!("w-{MAIN}")),
-        flag("sheet"),
-        flag("modal"),
-        val("width", "380"),
-        val(
-            "height",
-            if removal.error.is_some() {
-                "220"
-            } else {
-                "180"
-            },
-        ),
-    ];
-    page.put_with("app-window", "removal", &window, |page| {
-        let class = "w-full h-full flex-col gap-3 p-4 bg-surface rounded-concentric overflow-clip";
-        let body = [val("class", class), val("events", "keydown"), flag("focusable")];
-        page.put_with("view", "removal-body", &body, |page| {
-            let title = format!("Remove “{}”?", app.app.name);
-            page.text("removal-title", &title, "text-sm font-semibold text-fg");
-            let text = "The website itself stays as it is. You can make an app from it again in the browser.";
-            page.text("removal-text", text, "text-sm text-fg-muted");
-            let label = "Also delete what it has stored here, such as that you are logged in";
-            let mut props = vec![val("label", label)];
-            flag_if(&mut props, "checked", removal.with_data);
-            page.put("checkbox", "with-data", &props);
-            // It is always there, as this replaces what was there before.
-            let (error, class) = match &removal.error {
-                Some(error) => (error.as_str(), "text-sm text-danger"),
-                None => ("", "hidden"),
-            };
-            page.text("removal-error", error, class);
-            let class = "w-full mt-auto flex-row justify-end gap-2";
-            page.view("removal-buttons", class, |page| {
-                page.put("button", "keep", &[val("label", "Cancel")]);
-                let mut props = vec![val("label", "Remove"), val("variant", "danger")];
-                flag_if(&mut props, "disabled", removal.is_waiting);
-                page.put("button", "remove", &props);
-            });
-        });
-    });
+/// The question whether it should be removed, and why that didn’t work before
+pub fn removal(app: &WebApp, error: Option<&str>, page: &mut Page) {
+    let text = error.unwrap_or(
+        "The website itself stays as it is. You can make an app from it again in the browser. What it has \
+         stored here is, for example, that you are logged in.",
+    );
+    Alert::new(&format!("Remove “{}”?", app.app.name))
+        .text(text)
+        .check("Also delete what it has stored here")
+        .danger("remove", "Remove")
+        .cancel()
+        .parent(&format!("w-{MAIN}"))
+        .put("removal", page);
 }

@@ -21,6 +21,7 @@ use std::time::{Duration, Instant};
 
 use byo::mime::{self, TEXT};
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::find::simplify;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -85,14 +86,9 @@ struct Ask {
 enum Sheet {
     /// About the first of `asks`
     Ask,
-    Link {
-        text: String,
-        is_wrong: bool,
-    },
-    Remove {
-        hash: String,
-        with_files: bool,
-    },
+    Link,
+    /// The torrent with this hash
+    Remove(String),
 }
 
 type StartEngine = Box<dyn FnOnce(Options)>;
@@ -557,22 +553,33 @@ impl App {
 
     fn show_sheet(&mut self, sheet: Sheet) {
         self.close_sheet();
-        self.page(|page| draw::sheet(&sheet, page));
-        let focus = match sheet {
-            Sheet::Link { .. } => "link",
-            _ => "sheet-body",
-        };
+        self.page(|page| match &sheet {
+            Sheet::Ask => draw::sheet(page),
+            Sheet::Link => draw::link(false, page),
+            Sheet::Remove(hash) => {
+                let name = self.find(hash).map_or("", |t| &t.name);
+                draw::remove(name, page);
+            }
+        });
+        let is_ask = sheet == Sheet::Ask;
         self.sheet = Some(sheet);
         self.draw();
-        self.page(|page| page.focus(focus, ""));
+        if is_ask {
+            self.page(|page| page.focus("sheet-body", ""));
+        }
     }
 
     fn close_sheet(&mut self) {
-        if self.sheet.take().is_some() {
-            self.drawn.sheet.clear();
-            self.drawn.ask_rows.clear();
-            self.ranges.remove("ask-files");
-            self.page(|page| page.remove("app-window", "sheet"));
+        match self.sheet.take() {
+            Some(Sheet::Ask) => {
+                self.drawn.sheet.clear();
+                self.drawn.ask_rows.clear();
+                self.ranges.remove("ask-files");
+                self.page(|page| page.remove("app-window", "sheet"));
+            }
+            Some(Sheet::Link) => self.page(|page| page.remove("alert", "link")),
+            Some(Sheet::Remove(_)) => self.page(|page| page.remove("alert", "remove")),
+            None => {}
         }
     }
 
@@ -587,18 +594,14 @@ impl App {
         }
     }
 
-    fn add_link(&mut self) {
-        let Some(Sheet::Link { text, is_wrong }) = &mut self.sheet else {
-            return;
-        };
-        let new = source::from_magnet(text);
-        *is_wrong = new.is_none();
-        match new {
+    fn add_link(&mut self, text: &str) {
+        match source::from_magnet(text) {
             Some(new) => {
                 self.close_sheet();
                 self.add(new);
             }
-            None => self.draw(),
+            // What was typed stays.
+            None => self.page(|page| draw::link(true, page)),
         }
     }
 
@@ -688,10 +691,7 @@ impl App {
         let hashes = hash.clone().into_iter().collect::<Vec<_>>();
         match (name, hash, one) {
             ("add", ..) => self.ask_for_files(),
-            ("add-link", ..) => self.show_sheet(Sheet::Link {
-                text: String::new(),
-                is_wrong: false,
-            }),
+            ("add-link", ..) => self.show_sheet(Sheet::Link),
             ("pause-all", ..) => self.wish(Wish::Stop(all(Torrent::is_active))),
             ("resume-all", ..) => self.wish(Wish::Start(all(|t| !t.is_active()))),
             ("settings", ..) => self.settings.show(seat, &self.out),
@@ -725,10 +725,7 @@ impl App {
                 let link = self.details.as_ref().map(|d| d.link.clone());
                 self.copy(link.unwrap_or_default(), seat);
             }
-            ("remove", Some(hash), _) => self.show_sheet(Sheet::Remove {
-                hash,
-                with_files: false,
-            }),
+            ("remove", Some(hash), _) => self.show_sheet(Sheet::Remove(hash)),
             ("want-all", ..) => self.want(None, true),
             ("want-none", ..) => self.want(None, false),
             _ => return false,
@@ -763,11 +760,6 @@ impl App {
         match (name, self.sheet.clone()) {
             ("cancel", _) => self.cancel_sheet(),
             ("yes", Some(Sheet::Ask)) => self.answer(true),
-            ("yes", Some(Sheet::Link { .. })) => self.add_link(),
-            ("yes", Some(Sheet::Remove { hash, with_files })) => {
-                self.wish(Wish::Remove { hash, with_files });
-                self.cancel_sheet();
-            }
             ("all", _) => {
                 if let Some(ask) = self.asks.front_mut() {
                     ask.unwanted.clear();
@@ -897,14 +889,16 @@ impl App {
                 self.page(|page| page.remove("file-dialog", id));
                 self.files_chosen(id, get(props, "paths").unwrap_or_default());
             }
-            ("link", "input" | "change") => {
-                if let Some(Sheet::Link { text, is_wrong }) = &mut self.sheet {
-                    value.clone_into(text);
-                    *is_wrong = false;
-                }
-                match has(props, "entered") {
-                    true => self.add_link(),
-                    false => self.draw(),
+            ("link" | "remove", "press") => {
+                let answer = Answer::of(props);
+                match (answer.button, self.sheet.clone()) {
+                    ("add", Some(Sheet::Link)) => self.add_link(answer.text.trim()),
+                    ("remove", Some(Sheet::Remove(hash))) => {
+                        let with_files = answer.is_checked;
+                        self.wish(Wish::Remove { hash, with_files });
+                        self.cancel_sheet();
+                    }
+                    _ => self.cancel_sheet(),
                 }
             }
             _ => return self.part_event(kind, id, props),
@@ -950,9 +944,8 @@ impl App {
                 self.draw();
             }
             ("option", "change") => {
-                match (name, &mut self.sheet, self.asks.front_mut()) {
+                match (name, &self.sheet, self.asks.front_mut()) {
                     ("starts", Some(Sheet::Ask), Some(ask)) => ask.starts = is_on,
-                    ("trash", Some(Sheet::Remove { with_files, .. }), _) => *with_files = is_on,
                     _ => return false,
                 }
                 self.draw();

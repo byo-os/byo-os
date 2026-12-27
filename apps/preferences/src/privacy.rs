@@ -298,8 +298,8 @@ impl Privacy {
         page.view("privacy-end", class, |page| {
             let text = "It has to be ended for that.";
             page.text("privacy-end-t", text, "flex-1 text-sm text-warning");
-            button("privacy-cancel", "Cancel", "default", page);
             button("privacy-quit", "End it", "danger", page);
+            button("privacy-cancel", "Cancel", "default", page);
         });
     }
 

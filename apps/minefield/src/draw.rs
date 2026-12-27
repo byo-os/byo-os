@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::get;
@@ -390,6 +391,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
             inside(page);
         });
     });
+    page.focus("sheet-body", "");
 }
 
 fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
@@ -398,6 +400,10 @@ fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
         for (name, label, variant) in all {
             let props = [val("label", *label), val("variant", *variant)];
             page.put("button", &format!("sheet-{name}"), &props);
+            // Nobody should hit it instead of another one.
+            if *variant == "danger" {
+                page.view("sheet-space", "flex-1", |_| ());
+            }
         }
     });
 }
@@ -409,29 +415,20 @@ pub fn open(app: &App, which: Sheet, page: &mut Page) {
             let all = [("no", "Cancel", "default"), ("yes", "OK", "primary")];
             buttons(&all, page);
         }),
-        Sheet::Name(level) => sheet("The best time so far!", (300, 190), page, |page| {
+        Sheet::Name(level) => {
             let text = format!(
                 "{}: {} seconds. Who was that?",
                 level.label(),
                 app.board.seconds
             );
-            page.view("asks", "w-full flex-1 min-h-0 flex-col gap-3", |page| {
-                page.text(
-                    "question",
-                    &text,
-                    "text-sm text-fg-muted w-full break-words",
-                );
-                let field = [
-                    val("default-value", &*app.typed),
-                    val("placeholder", crate::saved::NOBODY),
-                    val("spelling", "off"),
-                    val("events", "input,change"),
-                    class("w-full"),
-                ];
-                page.put("text-field", "best-name", &field);
-            });
-            buttons(&[("yes", "OK", "primary")], page);
-        }),
+            Alert::new("The best time so far!")
+                .text(&text)
+                .with("field", &app.saved.name)
+                .with("placeholder", crate::saved::NOBODY)
+                .with("app-id", APP)
+                .parent("w")
+                .put("name", page);
+        }
         Sheet::Best => best(app, page),
         Sheet::Help => help(page),
     }

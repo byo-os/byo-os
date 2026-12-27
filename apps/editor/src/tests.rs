@@ -149,15 +149,15 @@ fn closing_asks_first() {
     t.editor.tick(Instant::now());
     let w = t.window(n);
     let out = t.send(&format!("!close 0 w{w}"));
-    has(&out, &format!("+app-window ask{n}-1"));
+    has(&out, &format!("+alert ask{n}-1"));
     has(&out, "Save the changes to “Untitled”?");
-    let out = t.send(&format!("!keydown 0 askbody{n}-1 key=Escape seat=c:s"));
-    has(&out, &format!("-app-window ask{n}-1"));
+    let out = t.send(&format!("!press 9 ask{n}-1 button=cancel seat=c:s"));
+    has(&out, &format!("-alert ask{n}-1"));
     has(&out, &format!(".focus text{n}-0 seat=c:s"));
 
     // It has no name yet.
     t.send(&format!("!close 1 w{w}"));
-    let out = t.send(&format!("!press 0 answer{n}-2-save seat=c:s"));
+    let out = t.send(&format!("!press 0 ask{n}-2 button=save seat=c:s"));
     has(&out, &format!("+file-dialog to{n}"));
     has(&out, "name=Untitled.txt");
     let path = t.folder.join("new.txt");
@@ -179,17 +179,17 @@ fn quitting_asks_for_each() {
         "!input 0 text{a}-0 value=a !input 1 text{c}-0 value=c"
     ));
     let out = t.send("!quit 0 main");
-    has(&out, &format!("+app-window ask{a}-1"));
-    has_not(&out, &format!("+app-window ask{c}"));
-    let out = t.send(&format!("!press 0 answer{a}-1-discard"));
-    has(&out, &format!("+app-window ask{c}-1"));
+    has(&out, &format!("+alert ask{a}-1"));
+    has_not(&out, &format!("+alert ask{c}"));
+    let out = t.send(&format!("!press 0 ask{a}-1 button=discard"));
+    has(&out, &format!("+alert ask{c}-1"));
     // Nothing is closed then, whatever was said before.
-    let out = t.send(&format!("!press 1 answer{c}-1-cancel"));
+    let out = t.send(&format!("!press 1 ask{c}-1 button=cancel"));
     has_not(&out, "-app-window w");
     assert!(t.goes_on && t.editor.closing == Closing::Nothing);
     assert_eq!(t.editor.tabs.keys().copied().collect::<Vec<_>>(), [a, b, c]);
     t.send(&format!(
-        "!quit 1 main !press 2 answer{a}-2-discard !press 3 answer{c}-2-discard"
+        "!quit 1 main !press 2 ask{a}-2 button=discard !press 3 ask{c}-2 button=discard"
     ));
     assert!(!t.goes_on);
 }
@@ -275,18 +275,18 @@ fn closing_a_window_asks_for_each_tab() {
     ));
     t.send(&format!("!select 0 tab{w}-{b}"));
     let out = t.send(&format!("!close 0 w{w}"));
-    has(&out, &format!("+app-window ask{a}-1"));
+    has(&out, &format!("+alert ask{a}-1"));
     // One sees what it is about.
     has(&out, &format!("active=tab{w}-{a}"));
-    let out = t.send(&format!("!press 0 answer{a}-1-discard"));
-    has(&out, &format!("+app-window ask{c}-1"));
-    t.send(&format!("!press 1 answer{c}-1-cancel"));
+    let out = t.send(&format!("!press 0 ask{a}-1 button=discard"));
+    has(&out, &format!("+alert ask{c}-1"));
+    t.send(&format!("!press 1 ask{c}-1 button=cancel"));
     assert_eq!(t.editor.windows[&w].tabs, [a, b, c]);
     // What was typed isn't lost after all.
     let out = t.send(&format!("!close 1 tab{w}-{a}"));
-    has(&out, &format!("+app-window ask{a}-2"));
-    t.send(&format!("!press 2 answer{a}-2-discard !close 2 w{w}"));
-    let out = t.send(&format!("!press 3 answer{c}-2-discard"));
+    has(&out, &format!("+alert ask{a}-2"));
+    t.send(&format!("!press 2 ask{a}-2 button=discard !close 2 w{w}"));
+    let out = t.send(&format!("!press 3 ask{c}-2 button=discard"));
     has(&out, &format!("-app-window w{w}"));
     assert_eq!(t.only(), other);
 }
@@ -370,7 +370,7 @@ fn others_change_the_file() {
     t.editor.tick(Instant::now());
     let out = t.wait();
     has(&out, "“a.txt” is another one now");
-    let out = t.send(&format!("!press 0 answer{n}-1-load"));
+    let out = t.send(&format!("!press 0 ask{n}-1 button=load"));
     has(&out, &format!("-text-field text{n}-0"));
     has(&out, &format!("+text-field text{n}-1 value=newer"));
     // An event for the old one
@@ -384,7 +384,7 @@ fn others_change_the_file() {
     let out = t.send(&format!("!activate 0 do{n}-save-m"));
     has(&out, "Do you want to replace that?");
     assert_eq!(t.read("a.txt"), "theirs");
-    t.send(&format!("!press 1 answer{n}-2-yes"));
+    t.send(&format!("!press 1 ask{n}-2 button=yes"));
     assert_eq!(t.read("a.txt"), "mine");
 
     std::fs::remove_file(&path).unwrap();
@@ -407,12 +407,12 @@ fn what_can_not_be_saved() {
     let out = t.send(&format!("!activate 0 do{n}-save-m"));
     has(&out, "alignment, pictures");
     assert_eq!(t.read("a.rtf"), rtf);
-    t.send(&format!("!press 0 answer{n}-1-yes"));
+    t.send(&format!("!press 0 ask{n}-1 button=yes"));
     has(&t.read("a.rtf"), "{\\b a}bc");
     // There is nothing more to lose.
     t.send(&format!("!input 1 text{n}-0 value=abcd"));
     let out = t.send(&format!("!activate 1 do{n}-save-m"));
-    has_not(&out, "+app-window ask");
+    has_not(&out, "+alert ask");
     has(&t.read("a.rtf"), "abcd");
 
     let path = t.file("b.txt", b"caf\xe9");
@@ -422,7 +422,7 @@ fn what_can_not_be_saved() {
     t.send(&format!("!input 0 text{n}-0 value=café日"));
     let out = t.send(&format!("!activate 0 do{n}-save-m"));
     has(&out, "“日” can’t be saved in this file");
-    t.send(&format!("!press 0 answer{n}-1-yes"));
+    t.send(&format!("!press 0 ask{n}-1 button=yes"));
     assert_eq!(t.read("b.txt"), "café日");
 
     let path = t.file("c.bin", b"\0\x01\x02");
@@ -451,9 +451,8 @@ fn styles_and_kinds() {
     has(&out, "paragraph=code");
 
     let out = t.send(&format!("!activate 2 do{n}-link-m seat=c:s"));
-    has(&out, &format!("+text-field typed{n}-1"));
-    let typed =
-        format!("!input 0 typed{n}-1 value=byo.org !keydown 0 askbody{n}-1 key=Enter seat=c:s");
+    has(&out, &format!("+alert ask{n}-1"));
+    let typed = format!("!press 9 ask{n}-1 button=yes text=byo.org seat=c:s");
     let out = t.send(&typed);
     has(&out, &format!(".format text{n}-0 link="));
     has(&out, "https://byo.org");
@@ -465,7 +464,7 @@ fn styles_and_kinds() {
         "!keydown 1 body{n} key=T mod-ctrl mod-shift seat=c:s"
     ));
     has(&out, "Make plain text?");
-    let out = t.send(&format!("!press 2 answer{n}-2-yes"));
+    let out = t.send(&format!("!press 2 ask{n}-2 button=yes"));
     has(&out, &format!("-toolbar bar{n}"));
     has(&out, &format!("+text-field text{n}-1 value=\"a\\nb\""));
     // Nothing to format there
@@ -534,9 +533,7 @@ fn where_one_is() {
     has(&out, "Line 2, column 10");
     has(&out, "2 words and 9 characters selected");
     t.send(&format!("!keydown 0 body{n} key=l mod-ctrl seat=c:s"));
-    let out = t.send(&format!(
-        "!input 0 typed{n}-1 value=3 !press 0 answer{n}-1-yes seat=c:s"
-    ));
+    let out = t.send(&format!("!press 0 ask{n}-1 button=yes text=3 seat=c:s"));
     has(&out, &format!(".select text{n}-0 from=14 to=19 seat=c:s"));
 }
 
@@ -610,7 +607,11 @@ fn a_window_for_settings() {
     let out = t.send(&format!("!keydown 0 body{n} key=\",\" mod-ctrl seat=c:s"));
     has(&out, "+app-window preferences");
     has(&out, "title=\"Text Editor Settings\"");
-    let out = t.send("!change 0 preference-in-font-size value=20");
+    has(
+        &out,
+        "+font-well preference-in-font-family family=monospace size=14",
+    );
+    let out = t.send("!change 0 preference-in-font-family family=monospace size=20");
     has(&out, ".set preference-font-size value=20");
     has(&out, "text-[20px]");
     // The menu changes the same.
@@ -637,6 +638,53 @@ fn a_window_for_settings() {
     assert!(t.goes_on);
     t.send("!close 0 preferences");
     assert!(!t.goes_on);
+}
+
+#[test]
+fn fonts() {
+    let mut t = Test::new("fonts");
+    let n = t.editor.create(false);
+    let w = t.window(n);
+    t.wait();
+    let out = t.send(&format!("!activate 0 do{n}-fonts-m"));
+    has(&out, &format!("+font-dialog fonts{n} title="));
+    has(&out, &format!("parent=w{w}"));
+    has(&out, "family=monospace size=14");
+    let out = t.send(&format!("!change 0 fonts{n} family=\"Fira Code\" size=16"));
+    has(&out, ".set preference-font-family value=\"Fira Code\"");
+    has(&out, ".set preference-font-size value=16");
+    has(&out, "font-family='\"Fira Code\"'");
+    // The menu goes back to that of the system.
+    let out = t.send(&format!("!activate 1 do{n}-mono-m"));
+    has(&out, ".set preference-font-family value=monospace");
+    has(
+        &out,
+        "text-class=\"font-mono text-[16px]\" font-family=\"\"",
+    );
+    let out = t.send(&format!("!close 0 fonts{n}"));
+    has(&out, &format!("-font-dialog fonts{n}"));
+
+    // A document has its own.
+    let n = t.editor.create(true);
+    t.wait();
+    t.send(&format!("!input 0 text{n}-0 value=One seat=c:s"));
+    let out = t.send(&format!("!activate 2 do{n}-fonts-m"));
+    has(&out, "family=Helvetica");
+    let out = t.send(&format!("!change 1 fonts{n} family=Inter"));
+    has(&out, "font-family='\"Inter\"'");
+    has_not(&out, ".set");
+    let Kind::Rich(base) = &t.editor.tabs[&n].document.kind else {
+        panic!("it is rich");
+    };
+    assert_eq!(base.font, "Inter");
+    assert!(t.editor.tabs[&n].document.is_changed());
+    t.send(&format!("!change 2 fonts{n} family=monospace"));
+    let bytes = t.editor.tabs[&n].document.bytes().unwrap();
+    assert!(
+        String::from_utf8(bytes)
+            .unwrap()
+            .contains("\\f0\\fnil\\fcharset0 Courier New;")
+    );
 }
 
 #[test]

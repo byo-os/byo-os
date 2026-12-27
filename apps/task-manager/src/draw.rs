@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
@@ -473,48 +474,26 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
     });
 }
 
-fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
-    let class = "w-full shrink-0 flex-row justify-end gap-2";
-    page.view("sheet-buttons", class, |page| {
-        for (name, label, variant) in all {
-            let props = [val("label", *label), val("variant", *variant)];
-            page.put("button", &format!("sheet-{name}"), &props);
-        }
-    });
-}
-
 /// Ask before something ends.
 pub fn ask(names: &[String], force: bool, has_system: bool, page: &mut Page) {
     let what = match names {
         [name] => format!("“{}”", byo_kit::page::shorten(name, 40)),
         names => format!("{} programs", names.len()),
     };
-    let (title, note, button) = match (force, has_system) {
-        (false, _) => (
-            format!("End {what}?"),
-            "It is asked to end, so it can still save something, or ask you what to do.",
-            ("yes", "End", "primary"),
-        ),
-        (true, false) => (
-            format!("Force {what} to end?"),
-            "It ends at once. What isn’t saved is lost.",
-            ("yes", "Force to end", "danger"),
-        ),
-        (true, true) => (
-            format!("Force {what} to end?"),
+    let note = match (force, has_system) {
+        (false, _) => "It is asked to end, so it can still save something, or ask you what to do.",
+        (true, false) => "It ends at once. What isn’t saved is lost.",
+        (true, true) => {
             "It is a part of BYO/OS. Most of them start again by themselves, but without some of \
-             them, such as the compositor, all apps end and what isn’t saved is lost.",
-            ("yes", "Force to end", "danger"),
-        ),
+             them, such as the compositor, all apps end and what isn’t saved is lost."
+        }
     };
-    let height = if has_system { 196 } else { 160 };
-    sheet(&title, (420, height), page, |page| {
-        let class = "text-base font-semibold text-fg break-words w-full";
-        page.text("sheet-title", &title, class);
-        let class = "text-sm text-fg-muted break-words w-full flex-1";
-        page.text("sheet-note", note, class);
-        buttons(&[("no", "Cancel", "default"), button], page);
-    });
+    let alert = match force {
+        true => Alert::new(&format!("Force {what} to end?")).danger("yes", "Force to end"),
+        false => Alert::new(&format!("End {what}?")).button("yes", "End"),
+    };
+    let alert = alert.text(note).cancel().with("app-id", APP);
+    alert.parent("w").put("ask", page);
 }
 
 fn describe_moment(seconds: u64) -> String {
@@ -569,7 +548,11 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
                 });
             }
         });
-        buttons(&[("no", "Done", "primary")], page);
+        let class = "w-full shrink-0 flex-row justify-end";
+        page.view("sheet-buttons", class, |page| {
+            let props = [val("label", "Done"), val("variant", "primary")];
+            page.put("button", "sheet-done", &props);
+        });
     });
 }
 

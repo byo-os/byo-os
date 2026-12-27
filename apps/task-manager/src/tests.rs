@@ -157,16 +157,16 @@ fn apps() {
         out.contains("End “Web”?") && !out.contains("?quit"),
         "{out}"
     );
-    let out = t.send("!press 1 sheet-yes seat=c:s");
+    let out = t.send("!press 1 ask button=yes seat=c:s");
     assert!(out.contains("?quit 0 apps:web seat=c:s"), "{out}");
-    assert!(out.contains("-app-window sheet"), "{out}");
+    assert!(out.contains("-alert ask"), "{out}");
     assert!(t.victims().is_empty());
     t.send(".quit 0 error=not-found");
     assert_eq!(t.victims(), [(10, false)], "it has to be done here then");
 
     let at = t.place("odd");
     t.send(&format!("!select 1 list1 selected={at} !press 2 do-end"));
-    let out = t.send("!keydown 2 sheet-body key=Enter");
+    let out = t.send("!press 3 ask button=yes");
     let end = "?end 0 orchestrator:session process=orchestrator:app-odd";
     assert!(out.contains(end), "{out}");
 }
@@ -177,7 +177,7 @@ fn parts_of_the_system() {
     t.sample(|_| ());
     let at = t.place("BYO/OS");
     let out = t.send(&format!("!select 0 list1 selected={at} !press 0 do-force"));
-    assert!(!out.contains("+app-window"), "not all at once: {out}");
+    assert!(!out.contains("+alert"), "not all at once: {out}");
     t.send(&format!("!open 0 list1 index={at}"));
     assert_eq!(t.names().last(), Some(&"BYO/OS"));
     t.send(&format!("!open 1 list1 index={at}"));
@@ -186,9 +186,8 @@ fn parts_of_the_system() {
     assert!(!t.manager.can_end(false) && t.manager.can_end(true));
     let out = t.send("!activate 0 menu-force");
     assert!(out.contains("part of BYO/OS"), "{out}");
-    let out = t.send("!keydown 0 sheet-body key=Enter");
-    assert!(!out.contains("-app-window"), "not by accident: {out}");
-    t.send("!press 1 sheet-yes");
+    assert!(out.contains("danger=yes"), "not by accident: {out}");
+    t.send("!press 1 ask button=yes");
     assert_eq!(t.victims(), [(30, true)]);
 }
 
@@ -206,7 +205,7 @@ fn processes() {
     let out = t.sample(|all| all[3].cpu = 0.0);
     let at = t.place("bash");
     assert!(at == 0 || out.contains(&format!("selected={at}")), "{out}");
-    t.send("!press 0 do-force !press 1 sheet-yes");
+    t.send("!press 0 do-force !press 1 ask button=yes");
     assert_eq!(t.victims(), [(20, true)]);
     let out = t.sample(|all| drop(all.remove(3)));
     assert!(
@@ -217,7 +216,7 @@ fn processes() {
     // Not someone else's
     let at = t.place("init");
     let out = t.send(&format!("!select 1 list1 selected={at} !press 2 do-end"));
-    assert!(!out.contains("+app-window sheet"), "{out}");
+    assert!(!out.contains("+alert"), "{out}");
 
     let out = t.send("!input 0 find value=web");
     assert_eq!(t.names().len(), 2);
