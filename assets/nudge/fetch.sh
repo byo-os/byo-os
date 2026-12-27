@@ -1,6 +1,6 @@
 #!/bin/sh
-# Get the Nudge emoji font, icon theme and symbols, and crayons (about 100 MB), and pieces of
-# games and icons for Wine once there are any. They aren't in this repository.
+# Get the Nudge emoji font, icon theme and symbols, crayons, pieces of games
+# and icons for Wine (about 200 MB). They aren't in this repository.
 #
 #   assets/nudge/fetch.sh             the version that is known to work
 #   assets/nudge/fetch.sh <checkout>  what is in a checkout of coreh/emoji-font
@@ -19,10 +19,10 @@ ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
 mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 symbols=5f9a723b248c27e02ac4bb9ce2e7dc4d446cac8004725076549f47d79091813d
 # And these last. Those without a sum aren't published yet, and are left out.
-newest=https://raw.githubusercontent.com/coreh/emoji-font/90e99cb560c147c7820ee2deea5806ef0515c489/dist
+newest=https://raw.githubusercontent.com/coreh/emoji-font/d5ce0a3e399dcf835294ba26e862ebd8d20d1c83/dist
 icons=172e3e594702e8f0a6bebe78deac7af4d3a404015d0152c744fe7d7b9adefc08
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
-games=
+games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
 wine=1f177979160a5d76a7a4d1ca72f60bd8cfe2115c582b5a8bb70e3115e1c370f0
 
 if [ "${1:-}" = --user ]; then

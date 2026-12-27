@@ -198,7 +198,8 @@ in = ["byo-solitaire", "byo-minefield"]
 homepage = "https://github.com/coreh/emoji-font"
 summary = "Cards, and the pieces of a minefield."
 needs = "assets/nudge/games/version"
-texts = ["assets/nudge/games/LICENSE"]
+note = "The court figures are by Adrian Kennard (CC0), after Goodall & Son. The back Sleeve has flags of flag-icons, which has the MIT license, too."
+texts = ["assets/nudge/games/LICENSE", "assets/nudge/games/COURT-CARDS.md", "assets/nudge/games/LICENSE.flag-icons"]
 
 [[entry]]
 name = "Nudge crayons"

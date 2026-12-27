@@ -64,7 +64,9 @@ impl Files {
         let (small, large): (Vec<_>, Vec<_>) = self.0.iter().partition(|(size, _)| *size < height);
         let mut all = large.into_iter().chain(small.into_iter().rev());
         all.find_map(|(_, folder)| {
-            let data = std::fs::read(folder.join(format!("{name}.png"))).ok()?;
+            let read = |ending| std::fs::read(folder.join(format!("{name}.{ending}")));
+            // The large ones are WebP, as they would be huge otherwise.
+            let data = read("png").or_else(|_| read("webp")).ok()?;
             icons::decode(&data, height)
         })
     }
@@ -182,6 +184,14 @@ mod tests {
         assert!(read(20).rgba[2] > 250);
         assert_eq!(read(99).height, 32);
         assert!(files.read("b", 16).is_none());
+        // Large ones are WebP.
+        let mut data = std::io::Cursor::new(Vec::new());
+        let large = image::RgbaImage::from_pixel(32, 64, image::Rgba([0, 255, 0, 255]));
+        large.write_to(&mut data, image::ImageFormat::WebP).unwrap();
+        std::fs::create_dir_all(folder.join("64")).unwrap();
+        std::fs::write(folder.join("64/a.webp"), data.into_inner()).unwrap();
+        let large = Files::of(&folder).read("a", 64).unwrap();
+        assert_eq!((large.height, large.rgba[1]), (64, 255));
 
         let draw = |name: &str, _: Look| {
             let svg = "<svg xmlns='http://www.w3.org/2000/svg' width='5' height='10'>\

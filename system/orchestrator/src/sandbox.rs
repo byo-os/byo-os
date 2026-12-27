@@ -94,7 +94,7 @@ impl Profile {
         let start = |word: &str| match word {
             "$HOME" => home.clone(),
             "$DATA" => data_folder(),
-            "$ASSETS" => std::env::var_os("BYO_ASSETS").map(PathBuf::from),
+            "$ASSETS" => assets(program),
             word => Some(PathBuf::from(word)),
         };
         let folder = |text: &String| {
@@ -127,6 +127,18 @@ impl Profile {
             has_network,
         }
     }
+}
+
+/// Our own pictures and so on, also if the program runs from where it was built
+fn assets(program: &Path) -> Option<PathBuf> {
+    let built = || {
+        let program = program.canonicalize().ok()?;
+        let mut all = program.ancestors().map(|f| f.join("assets"));
+        all.find(|f| f.join("nudge").is_dir())
+    };
+    std::env::var_os("BYO_ASSETS")
+        .map(PathBuf::from)
+        .or_else(built)
 }
 
 fn make_folder(path: &Path) -> io::Result<()> {
@@ -849,6 +861,15 @@ mod tests {
         assert!(folder.join("calculator").is_dir());
         let plan = profile.plan(program, true, true);
         assert!(plan.write.len() > 1 && plan.has_network);
+        // Where it was built
+        std::fs::create_dir_all(folder.join("assets/nudge")).unwrap();
+        std::fs::create_dir_all(folder.join("target/release")).unwrap();
+        let built = folder.join("target/release/byo-solitaire");
+        std::fs::write(&built, "").unwrap();
+        if std::env::var_os("BYO_ASSETS").is_none() {
+            let wanted = folder.canonicalize().unwrap().join("assets");
+            assert_eq!(assets(&built), Some(wanted));
+        }
         std::fs::remove_dir_all(folder).unwrap();
         if let Some(data) = data_folder() {
             let variable = "$DATA/byo-os/none-$NAME".to_owned();

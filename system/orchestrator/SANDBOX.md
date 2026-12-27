@@ -5,7 +5,7 @@ An app in a sandbox only gets to files of the system, its own folder, and us. Th
 
 ```toml
 [sandbox.small]
-read = ["$ASSETS"]
+read = ["$ASSETS", "$DATA/byo-os/games"]
 write = ["$DATA/byo-os/$NAME"]
 
 [[match]]
@@ -13,7 +13,7 @@ process = "app-byo-calculator*"
 sandbox = "small"
 ```
 
-`$HOME`, `$DATA` (`$XDG_DATA_HOME`) and `$ASSETS` can be at the start of a folder, and `$NAME` anywhere in it: what
+`$HOME`, `$DATA` (`$XDG_DATA_HOME`) and `$ASSETS` (`$BYO_ASSETS`, or `assets` where the program was built) can be at the start of a folder, and `$NAME` anywhere in it: what
 the program is called without `byo-`. Folders in `write` are made before it starts.
 
 A `[[process]]` can have `sandbox = "small"`, and `?start` too, which is for an entry `X-BYO-Sandbox=small` in
