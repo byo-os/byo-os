@@ -62,6 +62,15 @@ impl On {
             .then(|| val("screen", self.id.clone()))
     }
 
+    /// The dock isn't on any of them now.
+    pub fn forget(&mut self, page: &mut Page) {
+        for id in &self.edges {
+            let key = id.rsplit(':').next().unwrap_or_default();
+            page.remove("view", &format!("{EDGE}{key}"));
+        }
+        *self = Self::default();
+    }
+
     pub fn comes_at(&self) -> Option<Instant> {
         self.pushed.as_ref().map(|(_, at)| *at)
     }

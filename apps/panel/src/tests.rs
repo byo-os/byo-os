@@ -1059,3 +1059,217 @@ fn what_the_clock_shows() {
     clock.set("clock-date", "false");
     assert_eq!(clock.show(&time), "14:05:59");
 }
+
+/// A phone where nothing has happened yet
+fn phone(now: Instant) -> Panel<Vec<u8>> {
+    let mut panel = panel();
+    let all = "+appearance s:look device=phone color-scheme=light
+        +audio-device h:out chosen direction=output volume=0.5
+        +radio h:wifi kind=wifi on +network h:n kind=wifi name=Home state=connected
+        +battery h:b level=87 state=discharging
+        +capture-tool capture:capture";
+    let out = feed(&mut panel, all, now);
+    let expected = [
+        "-view bar",
+        "+view phone-bar order=656000",
+        "+reserve space top=44 safe",
+        "h-[44px]",
+        "content=\"87%\"",
+        "background-image=\"$img(10)\"",
+    ];
+    for expected in expected {
+        assert!(out.contains(expected), "no {expected} in {out}");
+    }
+    assert!(!out.contains("+view title-"), "{out}");
+    feed(
+        &mut panel,
+        "!resize 0 phone-bar width=390 height=44 !resize 1 phone-over width=390 height=844",
+        now,
+    );
+    panel
+}
+
+/// A finger that moves from one place to another in so many milliseconds. Returns what the release does.
+fn pull(
+    panel: &mut Panel<Vec<u8>>,
+    view: &str,
+    from: (u32, u32),
+    to: (u32, u32),
+    start: Instant,
+    ms: u64,
+) -> String {
+    let event = |kind, (x, y): (u32, u32)| {
+        format!("!{kind} 0 {view} client-x={x} client-y={y} pointer-id=3 seat=c:s")
+    };
+    feed(panel, &event("pointerdown", from), start);
+    let end = start + Duration::from_millis(ms);
+    let moved = feed(panel, &event("pointermove", to), end);
+    moved + &feed(panel, &event("pointerup", to), end)
+}
+
+#[test]
+fn a_phone_has_a_status_bar() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    let out = feed(&mut panel, "!activate 0 menu-key", now);
+    assert!(!out.contains("+popup"), "{out}");
+    // The microphone, and someone who records the screen
+    let out = feed(
+        &mut panel,
+        "+audio-stream h:s direction=input +tray-item capture:sign status=active",
+        now,
+    );
+    assert!(out.contains("+view phone-sign-14 "), "{out}");
+    assert!(out.contains("+view phone-records "), "{out}");
+    let out = feed(
+        &mut panel,
+        "+screen c:one main safe-area=\"59 0 34 0\"",
+        now,
+    );
+    assert!(out.contains("+reserve space top=59 safe"), "{out}");
+
+    let out = feed(&mut panel, "@appearance s:look ~device", now);
+    for expected in [
+        "-view phone-bar",
+        "+view bar ",
+        "+view notes order=549500",
+        "+reserve space top=32",
+        "+view time ",
+        "#unobserve audio-stream",
+    ] {
+        assert!(out.contains(expected), "no {expected} in {out}");
+    }
+}
+
+#[test]
+fn the_status_bar_fits_what_is_below() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    // Nobody knows the wallpaper, so it is white, and then black on a bright one.
+    assert!(panel.is_status_white());
+    let out = feed(&mut panel, "+desktop-picture d:picture names=dark", now);
+    assert!(out.contains("whitespace-nowrap text-black"), "{out}");
+    feed(
+        &mut panel,
+        "+window-info w:1 window=a:w active status-bar=light",
+        now,
+    );
+    assert!(panel.is_status_white());
+    // Without it, the scheme counts.
+    feed(&mut panel, "@window-info w:1 ~status-bar", now);
+    assert!(!panel.is_status_white());
+    feed(&mut panel, "@appearance s:look color-scheme=dark", now);
+    assert!(panel.is_status_white());
+    feed(&mut panel, "+window-manager w:manager home", now);
+    assert!(!panel.is_status_white());
+}
+
+#[test]
+fn notifications_come_down_from_the_left() {
+    let start = Instant::now();
+    let mut panel = phone(start);
+    let at = |ms| start + Duration::from_millis(ms);
+    let notes = "+notification a:n summary=Hi default +notification a:o summary=Ho";
+    let out = feed(&mut panel, notes, start);
+    // They come as cards below the bar first.
+    assert!(out.contains("+view swipe-"), "{out}");
+
+    // Not far enough
+    pull(&mut panel, "phone-bar", (60, 20), (60, 90), at(100), 400);
+    assert!(panel.phone.is_open && panel.phone.closes_at.is_some());
+    let out = feed(&mut panel, "!ack x 0", at(1200));
+    assert!(
+        out.contains("bg-black/40 pointer-events-auto hidden"),
+        "{out}"
+    );
+
+    let from = (60, 20);
+    let out = pull(&mut panel, "phone-bar", from, (60, 400), at(2000), 300);
+    assert!(
+        out.contains("translate-y=-444.0 transition=\"none\""),
+        "{out}"
+    );
+    assert!(out.contains("+view phone-day "), "{out}");
+    assert!(out.contains("?events "), "{out}");
+    assert!(out.contains("translate-y=0.0"), "{out}");
+    let out = feed(
+        &mut panel,
+        "!resize 0 phone-sheet width=390 height=500",
+        at(3000),
+    );
+    assert!(!out.contains("-view swipe-"), "{out}");
+
+    // One of them is moved away.
+    let note = format!("swipe-{}", panel.numbers["a:n"]);
+    let out = pull(&mut panel, &note, (300, 300), (100, 304), at(3000), 100);
+    assert!(
+        out.contains(&format!(".capture {note} pointer-id=3")),
+        "{out}"
+    );
+    assert!(out.contains("translate-x=-200.0"), "{out}");
+    assert!(
+        out.contains("!close 0 a:n reason=dismissed seat=c:s"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "-notification a:n", at(3200));
+    assert!(out.contains(&format!("-view {note}")), "{out}");
+
+    // Pushed up again
+    pull(
+        &mut panel,
+        "phone-grip",
+        (200, 490),
+        (200, 300),
+        at(4000),
+        200,
+    );
+    assert!(panel.phone.closes_at.is_some());
+    feed(&mut panel, "!ack x 0", at(5000));
+    assert!(!panel.phone.is_open);
+}
+
+#[test]
+fn controls_come_down_from_the_right() {
+    let start = Instant::now();
+    let mut panel = phone(start);
+    let at = |ms| start + Duration::from_millis(ms);
+    let players = "+media-player a:p title=Song artist=Ana status=playing can='pause next'";
+    feed(&mut panel, players, start);
+    let out = pull(&mut panel, "phone-bar", (300, 20), (300, 300), at(0), 100);
+    for expected in [
+        "+view phone-wifi ",
+        "content=Home",
+        "+slider ctl-volume ",
+        "content=Song",
+    ] {
+        assert!(out.contains(expected), "no {expected} in {out}");
+    }
+    let out = feed(&mut panel, "!click 0 phone-wifi seat=c:s", at(500));
+    assert!(out.contains(".set h:wifi on=false"), "{out}");
+    let out = feed(&mut panel, "!input 0 ctl-volume value=0.8", at(500));
+    assert!(out.contains(".set h:out volume=0.8"), "{out}");
+    let out = feed(&mut panel, "!click 1 phone-dark", at(500));
+    assert!(out.contains(".set s:look color-scheme=dark"), "{out}");
+    let out = feed(&mut panel, "!click 2 phone-quiet", at(500));
+    assert!(out.contains(".set quiet value=true"), "{out}");
+    let out = feed(&mut panel, "!click 3 phone-picture seat=c:s", at(500));
+    assert!(
+        out.contains(".show capture:capture mode=screen seat=c:s"),
+        "{out}"
+    );
+    // The sheet would be on the picture.
+    assert!(panel.phone.closes_at.is_some());
+
+    feed(&mut panel, "!ack x 0", at(2000));
+    pull(
+        &mut panel,
+        "phone-bar",
+        (300, 20),
+        (300, 300),
+        at(2000),
+        100,
+    );
+    assert!(panel.phone.is_open);
+    feed(&mut panel, "!pointerdown 0 phone-behind", at(3000));
+    assert!(panel.phone.closes_at.is_some());
+}

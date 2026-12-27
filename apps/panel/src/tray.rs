@@ -321,6 +321,13 @@ impl Tray {
         self.is_holding = false;
     }
 
+    /// There is no bar any more, and no icons in it.
+    pub fn leave(&mut self) {
+        self.forget_bar();
+        self.card.clear();
+        self.area = None;
+    }
+
     fn clock(&self) -> f64 {
         self.widths.get("time").copied().unwrap_or(CLOCK)
     }

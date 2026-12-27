@@ -41,6 +41,7 @@ What is here applies to all of them:
 | `window-info`                 | [Open windows](windows/WINDOWS.md#panels) | `wlr-foreign-toplevel` for Wayland |
 | `window-manager`              | [Showing all windows, or the desktop](windows/WINDOWS.md) |                 |
 | `dock-place`                  | [Where minimized windows go](windows/WINDOWS.md) |                     |
+| `desktop-picture`             | On a phone, the wallpaper: `names=light` or `dark` says which text can be read on it |  |
 | `screen-recording`            | [Recording the screen](capture/CAPTURE.md) |                      |
 
 There is no type for these, as they exist already:

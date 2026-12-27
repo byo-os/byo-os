@@ -704,7 +704,7 @@ pub fn often(launcher: &Launcher) -> Vec<Part> {
 }
 
 /// An icon with the name below it
-fn cell(id: &str, app: &Object, page: &mut Page) {
+pub fn cell(id: &str, app: &Object, page: &mut Page) {
     let class = "w-full h-full flex-col items-center justify-center gap-1.5 pointer-events-none";
     page.view(&format!("{id}-in"), class, |page| {
         icon(&format!("{id}-icon"), Some(app), "w-12 h-12 shrink-0", page);

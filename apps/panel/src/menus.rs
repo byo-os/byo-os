@@ -75,6 +75,19 @@ impl Floating {
 }
 
 impl<W: Write> Panel<W> {
+    /// Menus are somewhere else now. Returns how to get rid of what floats.
+    pub fn leave_menus(&mut self) -> String {
+        let mut out = String::new();
+        for gone in std::mem::take(&mut self.floating.drawn) {
+            let _ = writeln!(out, "-popup {}", gone.id);
+        }
+        if self.floating.placed.contains("+reserve") {
+            out += "-reserve menu-space\n";
+        }
+        self.floating.placed.clear();
+        out
+    }
+
     pub fn says(&self, name: &str) -> &str {
         self.look().map_or("", |l| text(l, name))
     }

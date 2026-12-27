@@ -204,6 +204,22 @@ fn color_of<'a>(event: &Event, tree: &'a ObjectTree) -> &'a str {
     colors.next().filter(|c| !c.is_empty()).unwrap_or("#3478f6")
 }
 
+/// Only what comes next, if there is anything
+pub fn upcoming(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> Option<Part> {
+    if calendar.shown().is_empty() {
+        return None;
+    }
+    let commands = format!(
+        "+view cal-next-up class=\"flex flex-col w-full p-3 pointer-events-auto {}\" {{ {} }}",
+        look.card,
+        events(calendar, tree, look)
+    );
+    Some(Part {
+        keeps: true,
+        ..Part::new("cal-next-up", commands)
+    })
+}
+
 /// Always as many rows, as they are changed where they are
 fn events(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
     let (shown, today) = (calendar.shown(), calendar.now.date());

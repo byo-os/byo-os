@@ -25,6 +25,9 @@ const ORDER: &str = "-900";
 const FROM_WEB: &str = "wallpaper";
 const WEB: &str = "wallpapers";
 
+/// Our object that says which color can be read on the picture of the main screen, for those who draw right on it
+const PICTURE: &str = "desktop-picture";
+
 /// What can be done with one of those: names, and labels
 const WEB_ITEMS: [(&str, &str); 4] = [
     ("about", "About This Picture"),
@@ -151,7 +154,11 @@ struct Shown {
 impl Shown {
     /// What color names have
     fn names(&self) -> Prop {
-        val("desktop", if self.is_bright { "dark" } else { "light" })
+        val("desktop", self.tone())
+    }
+
+    fn tone(&self) -> &'static str {
+        if self.is_bright { "dark" } else { "light" }
     }
 }
 
@@ -273,6 +280,9 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted, wall: &str) {
         page.remove("view", &format!("{wall}{old}"));
     }
     let names = shown.names();
+    if wall == wall_of("") {
+        page.put(PICTURE, "picture", &[val("names", shown.tone())]);
+    }
     if let Some(files) = &mut shown.files
         && let Some(prop) = files.iter_mut().find(|p| p.key() == "desktop")
         && *prop != names
@@ -359,8 +369,13 @@ impl Desktop {
         desktop
     }
 
+    /// On a phone, there is the home screen instead.
     fn has_files(&self) -> bool {
-        self.settings["icons"] != "false"
+        self.settings["icons"] != "false" && !self.is_phone()
+    }
+
+    fn is_phone(&self) -> bool {
+        self.look.get("device").is_some_and(|d| d == "phone")
     }
 
     /// What the menu bar has while no window is active
@@ -579,6 +594,15 @@ impl Desktop {
     }
 
     fn update_look(&mut self, props: &[Prop]) {
+        let was_phone = self.is_phone();
+        self.keep_look(props);
+        if self.is_phone() != was_phone {
+            self.draw_files();
+            self.draw_menus();
+        }
+    }
+
+    fn keep_look(&mut self, props: &[Prop]) {
         for prop in props {
             let key = prop.key();
             if ![
@@ -586,6 +610,7 @@ impl Desktop {
                 "desktop-look",
                 "desktop-picture",
                 "backdrop",
+                "device",
             ]
             .contains(&key)
             {
@@ -755,7 +780,11 @@ impl Desktop {
         match command {
             Command::Upsert { kind, id, props } => match &*kind {
                 "appearance" => {
-                    self.look.clear();
+                    // What it doesn't say any more is gone.
+                    let is_there = |key: &String| props.iter().any(|p| p.key() == key);
+                    let gone = self.look.keys().filter(|key| !is_there(key));
+                    let gone: Vec<Prop> = gone.map(|key| Prop::remove(key.clone())).collect();
+                    let props: Vec<Prop> = gone.into_iter().chain(props).collect();
                     self.update_look(&props);
                 }
                 "opener" => self.opener = Some(id.to_string()),
@@ -1061,6 +1090,27 @@ mod tests {
     }
 
     #[test]
+    fn a_phone_has_no_files_on_its_wallpaper() {
+        let (out, take) = test_out();
+        let mut desktop = Desktop::new(out);
+        take();
+        let send = |desktop: &mut Desktop, text: &str| {
+            for command in parse(text).unwrap() {
+                desktop.update(command);
+            }
+            take()
+        };
+        let out = send(&mut desktop, "+reserve p:space top=32");
+        assert!(out.contains("+file-view files "), "{out}");
+        let out = send(&mut desktop, "+appearance s:look device=phone");
+        assert!(out.contains("-file-view files"), "{out}");
+        let out = send(&mut desktop, "+reserve p:space top=44 safe");
+        assert!(!out.contains("+file-view"), "{out}");
+        let out = send(&mut desktop, "+appearance s:look color-scheme=dark");
+        assert!(out.contains("+file-view files "), "{out}");
+    }
+
+    #[test]
     fn wallpaper_and_files() {
         let (out, take) = test_out();
         let mut desktop = Desktop::new(out);
@@ -1084,6 +1134,7 @@ mod tests {
         };
         let all = send(&mut desktop, "!resize 0 all width=32 height=18 scale=2");
         let all = wait(all, "+view wall1 ");
+        assert!(all.contains("+desktop-picture picture names="), "{all}");
         assert!(
             all.contains("s=64,v=36"),
             "as many pixels as the screen has"

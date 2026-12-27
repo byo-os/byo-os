@@ -42,6 +42,20 @@ impl Screens {
 }
 
 impl<W: Write> Panel<W> {
+    /// There are no bars any more. Returns how to get rid of those of other screens.
+    pub fn leave_screens(&mut self) -> String {
+        let mut out = String::new();
+        for (number, old) in std::mem::take(&mut self.screens).others {
+            if old.contains(&format!("+view {OTHER}")) {
+                let _ = writeln!(out, "-view {OTHER}{number}");
+            }
+            if old.contains("+reserve") {
+                let _ = writeln!(out, "-reserve space-{number}");
+            }
+        }
+        out
+    }
+
     /// All of them if there are several, the main one first
     fn several(&self) -> Vec<Screen> {
         let all = self.tree.objects_of_type("screen");

@@ -410,7 +410,7 @@ pub fn tray_item(object: &Object, number: u32, is_open: bool, is_faint: bool, lo
     Part::new(id, commands)
 }
 
-fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look: &Look) -> Part {
+pub fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look: &Look) -> Part {
     let id = format!("note-{number}");
     let mut inside = String::new();
     // What it is about says more than which program it is from.

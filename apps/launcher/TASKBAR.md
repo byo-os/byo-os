@@ -3,6 +3,7 @@
 A bar all along an edge of the screen with a button for each window, instead of the dock. It is another way to draw what
 `byo-launcher` knows anyway, so everything else is the same: the menu with all apps, folders, the order of apps that are kept
 there, and dropping files. People choose it with “Style” in Settings › Dock and Menu Bar.
+On a phone, there is neither, but a [home screen](HOME.md).
 
 From its start to its end, it has:
 

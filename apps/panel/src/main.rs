@@ -6,6 +6,7 @@ mod calendar;
 mod controls;
 mod draw;
 mod menus;
+mod phone;
 mod screens;
 mod system;
 mod taskbar;
@@ -129,6 +130,7 @@ struct Panel<W: Write> {
     screens: screens::Screens,
     tray: tray::Tray,
     floating: menus::Floating,
+    phone: phone::Phone,
     /// The logo has its colors, instead of that of the text.
     is_colorful: bool,
 }
@@ -161,6 +163,7 @@ impl<W: Write> Panel<W> {
             screens: screens::Screens::default(),
             tray: tray::Tray::default(),
             floating: menus::Floating::default(),
+            phone: phone::Phone::default(),
             is_colorful: false,
         }
     }
@@ -288,7 +291,8 @@ impl<W: Write> Panel<W> {
                     let goes_on = is_icon && is_left || is_slot && !is_left;
                     let handled = !goes_on && !matches!(kind, EventKind::Scroll);
                     let handled = handled.to_string();
-                    let captures = is_slot && is_left;
+                    let is_grip = name == "pointerdown" && self.phone.captures(view);
+                    let captures = (is_slot || is_grip) && is_left;
                     self.batch(|em| {
                         byo_write!(em, !ack {&name} {seq} handled={handled}
                             if captures { capture="true" })
@@ -414,6 +418,9 @@ impl<W: Write> Panel<W> {
         let view = view.rsplit(':').next().unwrap_or(view);
         let seat = prop(props, "seat");
         let button = prop(props, "button").unwrap_or("0");
+        if self.phone_event(kind, view, props, now) {
+            return;
+        }
         if kind == "pointerdown" && matches!(view, "behind" | "bar") {
             self.close_menu(seat);
             return self.close_cards();
@@ -640,7 +647,8 @@ impl<W: Write> Panel<W> {
 
     /// Say whether the weather can be seen, as nobody asks for it otherwise, and get the newest one.
     pub fn follow_weather(&mut self) {
-        let is_needed = self.forecast.is_needed(&self.tree);
+        // It isn't in the status bar of a phone.
+        let is_needed = !self.phone.is_on && self.forecast.is_needed(&self.tree);
         if self.forecast.is_viewed != is_needed {
             self.forecast.is_viewed = is_needed;
             self.batch(|em| match is_needed {
@@ -855,6 +863,7 @@ impl<W: Write> Panel<W> {
         self.controls.expire(now);
         self.tray.settle(now);
         self.move_bar(now);
+        self.phone.settle(now);
         let is_over = |p: &Popup| p.until.is_some_and(|until| until <= now);
         let over = self.popups.iter().filter(|(_, p)| is_over(p));
         let over: Vec<_> = over.map(|(id, _)| id.clone()).collect();
@@ -876,12 +885,17 @@ impl<W: Write> Panel<W> {
             self.controls.next_expiry(),
             self.next_move(),
             self.tray.next_move(),
+            self.phone.next_move(),
         ];
         popups.chain(others.into_iter().flatten()).min()
     }
 
     /// Send what is different from what is on the screen.
     fn draw(&mut self) {
+        self.follow_phone();
+        if self.phone.is_on {
+            return self.draw_phone();
+        }
         self.follow_taskbar();
         self.show_menu();
         self.draw_programs(false);

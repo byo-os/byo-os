@@ -51,7 +51,7 @@ pub struct Windows {
 }
 
 impl<W: Write> Panel<W> {
-    fn manager(&self) -> Option<&Object> {
+    pub fn manager(&self) -> Option<&Object> {
         self.tree.objects_of_type("window-manager").pop()
     }
 
@@ -72,7 +72,7 @@ impl<W: Write> Panel<W> {
     }
 
     /// The window that one uses
-    fn active_window(&self) -> Option<&Object> {
+    pub fn active_window(&self) -> Option<&Object> {
         let windows = self.tree.objects_of_type("window-info").into_iter();
         windows.filter(|w| is(w, "active")).next_back()
     }
@@ -109,6 +109,9 @@ impl<W: Write> Panel<W> {
 
     /// What the bar takes on the main screen
     pub fn write_reserve(&mut self) {
+        if self.phone.is_on {
+            return self.write_phone_reserve();
+        }
         let is_over = self.windows.is_over && !self.is_elsewhere();
         let over = if is_over {
             format!(" over={HEIGHT}")
@@ -256,6 +259,17 @@ impl<W: Write> Panel<W> {
         let all = format!("{gone}{commands}");
         self.windows.placed = commands;
         self.batch(|em| em.raw(all.as_bytes()));
+    }
+
+    /// There is no bar any more. Returns how to get rid of what else belongs to it.
+    pub fn leave_bar(&mut self) -> &'static str {
+        self.close_windows_menu();
+        let had_edge = self.windows.placed.contains("+view edge");
+        self.windows = Windows {
+            hide: self.windows.hide,
+            ..Windows::default()
+        };
+        if had_edge { "-view edge\n" } else { "" }
     }
 
     fn close_windows_menu(&mut self) {

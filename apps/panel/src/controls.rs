@@ -67,22 +67,22 @@ fn set(target: &Object, name: &str, value: impl Into<String>) -> Order {
     }
 }
 
-fn device<'a>(tree: &'a ObjectTree, direction: &str) -> Option<&'a Object> {
+pub fn device<'a>(tree: &'a ObjectTree, direction: &str) -> Option<&'a Object> {
     let mut devices = tree.objects_of_type("audio-device").into_iter();
     devices.find(|d| is(d, "chosen") && text(d, "direction") == direction)
 }
 
-fn first<'a>(tree: &'a ObjectTree, kind: &str) -> Option<&'a Object> {
+pub fn first<'a>(tree: &'a ObjectTree, kind: &str) -> Option<&'a Object> {
     tree.objects_of_type(kind).into_iter().next()
 }
 
-fn radio<'a>(tree: &'a ObjectTree, kind: &str) -> Option<&'a Object> {
+pub fn radio<'a>(tree: &'a ObjectTree, kind: &str) -> Option<&'a Object> {
     let mut radios = tree.objects_of_type("radio").into_iter();
     radios.find(|r| text(r, "kind") == kind)
 }
 
 /// The network that everything goes through
-fn network(tree: &ObjectTree) -> Option<&Object> {
+pub fn network(tree: &ObjectTree) -> Option<&Object> {
     let networks = tree.objects_of_type("network").into_iter();
     let used = networks.filter(|n| matches!(text(n, "state"), "connected" | "connecting"));
     used.min_by_key(|n| match text(n, "kind") {
@@ -92,7 +92,7 @@ fn network(tree: &ObjectTree) -> Option<&Object> {
     })
 }
 
-fn volume_icon(level: f64, is_muted: bool) -> &'static str {
+pub fn volume_icon(level: f64, is_muted: bool) -> &'static str {
     match level {
         _ if is_muted => "sf:speaker.slash.fill fd:audio-volume-muted",
         ..0.01 => "sf:speaker.fill fd:audio-volume-low",
@@ -115,7 +115,7 @@ fn battery_icon(battery: &Object) -> &'static str {
 }
 
 /// How long the battery lasts or takes, for people
-fn battery_text(battery: &Object) -> String {
+pub fn battery_text(battery: &Object) -> String {
     let time = text(battery, "left").parse::<f64>().ok().map(|s| {
         let minutes = (s / 60.0).round() as u64;
         match (minutes / 60, minutes % 60) {
@@ -136,7 +136,7 @@ fn battery_text(battery: &Object) -> String {
 
 impl Controls {
     /// How loud or bright something is, or is about to be
-    fn level(&self, object: &Object, name: &str) -> f64 {
+    pub fn level(&self, object: &Object, name: &str) -> f64 {
         match self.wanted.get(&object.id) {
             Some((level, _)) => *level,
             None => text(object, name).parse().unwrap_or(0.0),
@@ -230,6 +230,11 @@ impl Controls {
     }
 }
 
+pub fn is_low(battery: &Object) -> bool {
+    let level: f64 = text(battery, "level").parse().unwrap_or(100.0);
+    level <= 20.0 && text(battery, "state") == "discharging"
+}
+
 /// What the button can have icons for on this computer: names in the settings and for people, and an icon
 pub fn icons(tree: &ObjectTree) -> Vec<(&'static str, &'static str, &'static str)> {
     let has_network = network(tree).is_some() || radio(tree, "wifi").is_some();
@@ -275,10 +280,6 @@ pub fn button(
         let level = controls.level(output, "volume");
         icons.push(volume_icon(level, is(output, "muted")));
     }
-    let is_low = |b: &&Object| {
-        let level: f64 = text(b, "level").parse().unwrap_or(100.0);
-        level <= 20.0 && text(b, "state") == "discharging"
-    };
     let battery = first(tree, "battery").filter(|b| is_shown("battery", is_low(b)));
     icons.extend(battery.map(battery_icon));
     let has_light = first(tree, "backlight").is_some();
@@ -300,7 +301,7 @@ pub fn button(
     for (i, icon) in icons.iter().enumerate() {
         let _ = writeln!(inside, "+icon ctl-i{i} name=\"{icon}\" size=18");
     }
-    if let Some(battery) = battery.filter(is_low) {
+    if let Some(battery) = battery.filter(|b| is_low(b)) {
         let level = text(battery, "level");
         let _ = writeln!(
             inside,
@@ -342,7 +343,7 @@ fn switch(id: &str, icon: &str, label: &str, note: &str, is_on: bool, look: &Loo
     )
 }
 
-fn slider(id: &str, level: f64) -> String {
+pub fn slider(id: &str, level: f64) -> String {
     format!(
         "+view {id}-box class=\"flex flex-col flex-1 min-w-0\" {{
             +slider {id} min=0 max=1 step=0.01 value={level} plain events=\"input,change\" }}"

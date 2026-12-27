@@ -422,7 +422,48 @@ impl Launcher {
         is_new
     }
 
+    /// There is a home screen instead of all this, so nothing of it stays.
+    pub fn leave_dock(&mut self, page: &mut Page) {
+        self.preview.cancel();
+        self.draw_preview(&[], &[], page);
+        self.place.has_icons = false;
+        self.draw_icons(page);
+        let place = &mut self.place;
+        for number in place.places.keys() {
+            page.remove("dock-place", &format!("place-{number}"));
+        }
+        for number in place.covers.keys() {
+            page.remove("view", &format!("cover-{number}"));
+        }
+        for view in ["edge", "tasks"] {
+            if place.sent.contains(&format!("+view {view} ")) {
+                page.remove("view", view);
+            }
+        }
+        place.on.forget(page);
+        page.remove("view", "bar");
+        page.remove("reserve", "space");
+        // What people have chosen is still so.
+        let old = std::mem::take(place);
+        self.place = Place {
+            wanted: old.wanted,
+            hides: old.hides,
+            is_bare: old.is_bare,
+            into_app: old.into_app,
+            ..Place::default()
+        };
+        self.taskbar.forget();
+        self.tell_status(page);
+        self.dock.clear();
+        self.carried = None;
+        (self.hovered, self.hovered_stack, self.hovered_mini) = (None, None, None);
+        self.is_all_hovered = false;
+    }
+
     pub fn reserve(&self) {
+        if self.home.is_on {
+            return;
+        }
         let side = self.place.side;
         let space = match self.place.hides || self.place.has_icons {
             true => val("side", side.name()),

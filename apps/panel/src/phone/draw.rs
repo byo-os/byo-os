@@ -1,0 +1,529 @@
+//! What the status bar and all that comes from it looks like.
+
+use std::fmt::Write;
+use std::time::Instant;
+
+use byo_kit::motion::SOFT;
+
+use super::{Kind, Phone};
+use crate::controls::{self, device, first, network, radio, slider};
+use crate::draw::{Look, Part, Places, notification, quote};
+use crate::{Object, Panel, calendar, is, tasks, text};
+
+/// The bar is in front of everything but the lock screen, also of windows in the full screen, and so is what comes from it.
+/// Notifications that have just come are below the bar.
+pub const FRAME: &str = "
++view phone-over order=655000 events=resize
+  class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
++view phone-bar order=656000 events=\"pointerdown, resize\" touch-action=none class=hidden {
+  +view phone-left class=\"flex flex-row items-center pointer-events-none\"
+  +view phone-right class=\"flex flex-row items-center justify-end pointer-events-none\"
+}
+@view notes order=654000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
+@view hints order=657000
+  class=\"absolute left-0 top-[56px] w-full flex flex-row justify-center pointer-events-none\"
+";
+
+/// How many notifications there are at once
+const BANNERS: usize = 3;
+const LISTED: usize = 30;
+
+/// The first number of our pictures, after the logos
+const FIRST: usize = 10;
+
+/// In white and in black
+const SIGNS: [[&str; 2]; 4] = [
+    [
+        include_str!("wifi-white.b64"),
+        include_str!("wifi-black.b64"),
+    ],
+    [
+        include_str!("bluetooth-white.b64"),
+        include_str!("bluetooth-black.b64"),
+    ],
+    [
+        include_str!("microphone-white.b64"),
+        include_str!("microphone-black.b64"),
+    ],
+    [
+        include_str!("moon-white.b64"),
+        include_str!("moon-black.b64"),
+    ],
+];
+
+/// One of these, by its place there
+#[derive(Clone, Copy)]
+enum Sign {
+    Wifi,
+    Bluetooth,
+    Microphone,
+    Moon,
+}
+
+/// All pictures with their numbers
+pub fn signs() -> impl Iterator<Item = (usize, &'static str)> {
+    let all = SIGNS.iter().flatten().enumerate();
+    all.map(|(i, sign)| (FIRST + i, *sign))
+}
+
+/// A part that is changed where it is
+fn kept(id: &str, commands: String) -> Part {
+    Part {
+        keeps: true,
+        ..Part::new(id, commands)
+    }
+}
+
+/// How things move that nobody holds: with a spring, and as fast as the finger was
+fn moves(axis: &str, speed: Option<f64>) -> String {
+    match speed {
+        Some(speed) => format!("translate-{axis} {} velocity({speed:.3})", SOFT.name()),
+        None => format!("translate-{axis} {}", SOFT.name()),
+    }
+}
+
+/// Not -0, which is written like that
+fn pixels(value: f64) -> String {
+    let value = if value.abs() < 0.05 { 0.0 } else { value };
+    format!("{value:.1}")
+}
+
+pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Places {
+    let phone = &panel.phone;
+    let banners = format!(
+        "+view notes-in class=\"absolute left-0 top-[{}px] w-full flex flex-col gap-2 px-2 pointer-events-none\"",
+        phone.top + 4.0
+    );
+    // What is in each notification
+    let mut inside = Places::new();
+    let (banner, content) = match (phone.is_open, phone.kind) {
+        (false, _) => (notes(panel, false, look, &mut inside), Vec::new()),
+        (true, Kind::Notes) => (Vec::new(), notes(panel, true, look, &mut inside)),
+        (true, Kind::Controls) => (Vec::new(), tiles(panel, look)),
+    };
+    let hint = controls::hint(&panel.controls, &panel.tree, look);
+    let places = [
+        ("phone-over", sheet(phone, now)),
+        ("notes", vec![kept("notes-in", banners)]),
+        ("phone-left", vec![clock(panel)]),
+        ("phone-right", vec![status(panel)]),
+        ("notes-in", banner),
+        ("phone-content", content),
+        ("hints", hint.into_iter().collect()),
+    ];
+    let places = places.map(|(place, parts)| (place.to_owned(), parts));
+    places.into_iter().chain(inside).collect()
+}
+
+/// The sheet and what is behind it. Both are always there, as what is in them can go from one place to another.
+fn sheet(phone: &Phone, now: Instant) -> Vec<Part> {
+    let up = phone.up(now);
+    let height = phone.height();
+    let shown = if phone.is_open { "" } else { "hidden" };
+    let is_dragged = phone.is_dragged();
+    // While it slides, only the place where it ends counts.
+    let (up, speed) = match phone.slide {
+        _ if is_dragged || phone.closes_at.is_some() => (up, None),
+        Some(slide) => (0.0, Some(-slide.speed)),
+        None => (up, None),
+    };
+    let transition = match is_dragged || !phone.is_open {
+        true => "none".to_owned(),
+        false => moves("y", speed),
+    };
+    let share = (1.0 - up / height.max(1.0)).clamp(0.0, 1.0);
+    let fades = if is_dragged {
+        "none"
+    } else {
+        "opacity 250ms ease-out"
+    };
+    let auto = if phone.closes_at.is_some() {
+        "pointer-events-none"
+    } else {
+        "pointer-events-auto"
+    };
+    let behind = format!(
+        "+view phone-behind events=pointerdown opacity={share:.2} transition=\"{fades}\"
+            class=\"absolute left-0 top-0 w-full h-full bg-black/40 {auto} {shown}\""
+    );
+    let top = phone.top;
+    let most = (phone.screen - 40.0).max(200.0);
+    let class = format!(
+        "absolute left-0 top-0 w-full max-h-[{most}px] flex flex-col pt-[{top}px] rounded-b-3xl
+            bg-surface/90 contrast-more:bg-surface backdrop-blur-[24px] shadow-lg {auto} {shown}"
+    );
+    let sheet = format!(
+        "+view phone-sheet events=resize translate-y={} transition=\"{transition}\" class=\"{class}\" {{
+            +scroll-view phone-scroll events=none class=\"w-full min-h-0\" {{
+                +view phone-content class=\"w-full shrink-0 self-start flex flex-col gap-3 px-3 pt-1\" }}
+            +view phone-grip events=pointerdown touch-action=none
+                class=\"w-full h-9 shrink-0 flex flex-row items-center justify-center\" {{
+                +view phone-grip-line class=\"w-10 h-[5px] rounded-full bg-fg-muted/50 pointer-events-none\" }} }}",
+        pixels(0.0 - up)
+    );
+    vec![kept("phone-behind", behind), kept("phone-sheet", sheet)]
+}
+
+fn color(is_white: bool) -> &'static str {
+    if is_white { "white" } else { "black" }
+}
+
+fn clock<W: std::io::Write>(panel: &Panel<W>) -> Part {
+    let format = byo_kit::formats::shown("%H:%M");
+    let time = panel.calendar.now.strftime(&format).to_string();
+    let commands = format!(
+        "+view phone-time class=\"flex flex-row items-center\" {{
+            +text phone-clock content={} class=\"text-[15px] font-semibold whitespace-nowrap text-{}\" }}",
+        quote(&time),
+        color(panel.is_status_white())
+    );
+    kept("phone-time", commands)
+}
+
+/// Everything at the right: marks for what goes on, and how the device is
+fn status<W: std::io::Write>(panel: &Panel<W>) -> Part {
+    let tree = &panel.tree;
+    let is_white = panel.is_status_white();
+    let color = color(is_white);
+    let mut inside = String::new();
+    let mut sign = |sign: Sign| {
+        let number = FIRST + sign as usize * 2 + usize::from(!is_white);
+        let _ = writeln!(
+            inside,
+            "+view phone-sign-{number} background-image=\"$img({number})\" class=\"w-[18px] h-[18px] flex-none\""
+        );
+    };
+    if panel.controls.is_quiet {
+        sign(Sign::Moon);
+    }
+    if panel.is_microphone_used() {
+        sign(Sign::Microphone);
+    }
+    let devices = tree.objects_of_type("bluetooth-device");
+    if devices.iter().any(|d| text(d, "state") == "connected") {
+        sign(Sign::Bluetooth);
+    }
+    if network(tree).is_some_and(|n| text(n, "kind") == "wifi" && text(n, "state") == "connected") {
+        sign(Sign::Wifi);
+    }
+    let mut marks = String::new();
+    if panel.recording().is_some() {
+        marks += "+view phone-records class=\"w-[10px] h-[10px] rounded-full rounded-always bg-red-500 flex-none\"\n";
+    }
+    let runs = panel.tree.objects_of_type("task");
+    let runs = runs.into_iter().filter(|t| tasks::runs(t));
+    let shares: Vec<Option<f64>> = runs.map(byo_kit::objects::share).collect();
+    if !shares.is_empty() {
+        let least = shares.iter().flatten().copied().min_by(f64::total_cmp);
+        let width = least.map_or(30.0, |s| (s * 100.0).round());
+        let _ = writeln!(
+            marks,
+            "+view phone-runs class=\"w-6 h-[5px] rounded-full overflow-hidden flex-none bg-{color}/30\" {{
+                +view phone-runs-done class=\"h-full rounded-full bg-{color}\" width=\"{width}%\" }}"
+        );
+    }
+    let battery = first(tree, "battery").map(|b| battery(b, color));
+    let commands = format!(
+        "+view phone-status class=\"flex flex-row items-center gap-[6px]\" {{ {marks} {inside} {} }}",
+        battery.unwrap_or_default()
+    );
+    Part::new("phone-status", commands)
+}
+
+/// A small one that is as full as it is, with its percentage
+fn battery(battery: &Object, color: &str) -> String {
+    let level: f64 = text(battery, "level").parse().unwrap_or(0.0);
+    let level = level.clamp(0.0, 100.0).round();
+    let full = match text(battery, "state") {
+        _ if controls::is_low(battery) => "red-500",
+        "charging" => "green-500",
+        _ => color,
+    };
+    // 20 pixels are inside
+    let width = (level / 5.0).round().max(1.0);
+    format!(
+        "+text phone-level content=\"{level}%\" class=\"text-[13px] font-medium text-{color}\"
+         +view phone-battery class=\"flex flex-row items-center flex-none\" {{
+            +view phone-battery-in
+                class=\"w-[24px] h-[12px] p-px flex flex-row items-stretch rounded-[4px] rounded-always
+                    border border-{color}/50\" {{
+                +view phone-battery-full class=\"w-[{width}px] h-full rounded-[2px] rounded-always bg-{full}\" }}
+            +view phone-battery-end class=\"w-[2px] h-[4px] ml-px rounded-r-[1px] bg-{color}/50\" }}"
+    )
+}
+
+/// Notifications, in the sheet or as they come. What is in each of them is a place of its own in `inside`.
+fn notes<W: std::io::Write>(
+    panel: &Panel<W>,
+    is_sheet: bool,
+    look: &Look,
+    inside: &mut Places,
+) -> Vec<Part> {
+    let number = |o: &Object| panel.numbers.get(&o.id).copied().unwrap_or_default();
+    let is_shown = |o: &&&Object| is_sheet || panel.popups.contains_key(&o.id);
+    let most = if is_sheet { LISTED } else { BANNERS };
+    let mut parts = Vec::new();
+    if is_sheet {
+        let day = byo_kit::formats::shown("%A, %-d %B");
+        let day = panel.calendar.now.strftime(&day).to_string();
+        let commands = format!(
+            "+view phone-day class=\"w-full px-1\" {{
+                +text phone-day-t content={} class=\"text-2xl font-semibold text-fg\" }}",
+            quote(&day)
+        );
+        parts.push(kept("phone-day", commands));
+        parts.extend(calendar::upcoming(&panel.calendar, &panel.tree, look));
+    }
+
+    let all = panel.all("task");
+    let shown = all.iter().rev().filter(is_shown).take(most);
+    let nothing = tasks::Pace::default();
+    let rows = shown.enumerate().map(|(i, o)| {
+        let pace = panel.paces.get(&o.id).unwrap_or(&nothing);
+        let apps = panel.tree.objects_of_type("application");
+        let app = byo_kit::apps::find(apps, o);
+        tasks::row(o, app, number(o), pace, i == 0, look)
+    });
+    let rows: Vec<Part> = rows.collect();
+    parts.push(tasks::list(!rows.is_empty(), look));
+    inside.push((tasks::LIST.to_owned(), rows));
+
+    let all = panel.all("notification");
+    for note in all.iter().rev().filter(is_shown).take(most) {
+        let n = number(note);
+        let actions = note.children.iter().filter_map(|c| panel.tree.get(c));
+        let actions: Vec<_> = actions.map(|a| (number(a), text(a, "label"))).collect();
+        let id = format!("swipe-{n}");
+        let (x, is_held) = panel.swiped(&id);
+        let width = panel.phone.width;
+        let share = 1.0 - (x.abs() / width.max(1.0)).clamp(0.0, 1.0) * 0.8;
+        let transition = match is_held {
+            true => "none".to_owned(),
+            false => format!("{}, opacity 200ms ease-out", moves("x", None)),
+        };
+        let away = if x < 0.0 { 0.0 - width } else { width };
+        // It goes to the side only if someone has moved it there.
+        let exit = match x == 0.0 {
+            true => "opacity-0".to_owned(),
+            false => format!("translate-x-[{away}px] opacity-0"),
+        };
+        let commands = format!(
+            "+view {id} translate-x={} opacity={share:.2} transition=\"{transition}\"
+                enter=\"opacity-0 scale-95\" exit=\"{exit}\" class=\"w-full pointer-events-auto\"
+                events=\"pointerdown, pointermove, pointerup, pointercancel, lostpointercapture\"",
+            pixels(x)
+        );
+        parts.push(kept(&id, commands));
+        inside.push((id, vec![notification(note, n, &actions, look)]));
+    }
+    if is_sheet && all.is_empty() {
+        let commands = "+view phone-none class=\"w-full py-4 flex flex-row justify-center\" {
+            +text phone-none-t content=\"No notifications\" class=\"text-sm text-fg-muted\" }";
+        parts.push(Part::new("phone-none", commands.into()));
+    }
+    parts
+}
+
+/// A large one with what it is connected to
+fn wide(id: &str, icon: &str, label: &str, note: &str, is_on: bool) -> String {
+    let (back, name, more) = match is_on {
+        true => ("bg-accent", "text-on-accent", "text-on-accent opacity-80"),
+        false => ("bg-control", "text-fg", "text-fg-muted"),
+    };
+    format!(
+        "+view {id} events=click
+            class=\"flex-1 min-w-0 basis-0 h-[64px] px-4 flex flex-row items-center gap-3 rounded-3xl {back}\" {{
+            +icon {id}-i name=\"{icon}\" size=26 class=\"flex-none pointer-events-none\"
+            +view {id}-in class=\"flex flex-col flex-1 min-w-0 overflow-clip pointer-events-none\" {{
+                +text {id}-l content={} class=\"text-[14px] font-semibold truncate {name}\"
+                +text {id}-n content={} class=\"text-[12px] truncate {more}\" }} }}\n",
+        quote(label),
+        quote(note)
+    )
+}
+
+/// A small one, for something that is on or off, or that is done at once
+fn small(id: &str, icon: &str, label: &str, is_on: bool) -> String {
+    let (back, name) = match is_on {
+        true => ("bg-accent", "text-on-accent"),
+        false => ("bg-control", "text-fg"),
+    };
+    format!(
+        "+view {id} events=click
+            class=\"flex-1 min-w-0 basis-0 h-[76px] px-1 flex flex-col items-center justify-center gap-1.5
+                rounded-3xl {back}\" {{
+            +icon {id}-i name=\"{icon}\" size=26 class=\"flex-none pointer-events-none\"
+            +text {id}-l content={} class=\"text-[12px] whitespace-nowrap {name}\" }}\n",
+        quote(label)
+    )
+}
+
+fn row(id: &str, inside: &str) -> Part {
+    let commands = format!("+view {id} class=\"w-full flex flex-row gap-3\" {{ {inside} }}");
+    Part::new(id, commands)
+}
+
+/// Something loud or bright, with a slider that is as wide as the screen
+fn level(id: &str, icon: &str, inside: &str) -> Part {
+    let commands = format!(
+        "+view {id} class=\"w-full h-[60px] px-4 flex flex-row items-center gap-4 rounded-3xl bg-control\" {{
+            {icon} {inside} }}"
+    );
+    kept(id, commands)
+}
+
+/// Everything that one can change
+fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
+    let (tree, controls) = (&panel.tree, &panel.controls);
+    let mut parts = Vec::new();
+    let mut radios = String::new();
+    if let Some(wifi) = radio(tree, "wifi") {
+        let is_on = is(wifi, "on");
+        let used = network(tree).filter(|n| text(n, "kind") == "wifi");
+        let note = match used {
+            _ if !is_on => "Off",
+            Some(network) => text(network, "name"),
+            None => "Not connected",
+        };
+        let icon = match is_on {
+            true => "sf:wifi fd:network-wireless",
+            false => "sf:wifi.slash fd:network-wireless",
+        };
+        radios += &wide("phone-wifi", icon, "Wi-Fi", note, is_on);
+    }
+    if let Some(bluetooth) = radio(tree, "bluetooth") {
+        let is_on = is(bluetooth, "on");
+        let devices = tree.objects_of_type("bluetooth-device").into_iter();
+        let mut used = devices.filter(|d| text(d, "state") == "connected");
+        let note = match used.next() {
+            _ if !is_on => "Off",
+            Some(device) => text(device, "name"),
+            None => "On",
+        };
+        let icon = "fd:bluetooth sf:wave.3.right";
+        radios += &wide("phone-bluetooth", icon, "Bluetooth", note, is_on);
+    }
+    if !radios.is_empty() {
+        parts.push(row("phone-radios", &radios));
+    }
+
+    let mut others = small(
+        "phone-dark",
+        "sf:circle.lefthalf.filled fd:weather-clear-night",
+        "Dark Mode",
+        panel.is_dark(),
+    );
+    others += &small(
+        "phone-quiet",
+        "sf:moon.fill fd:notifications-disabled",
+        "Quiet",
+        controls.is_quiet,
+    );
+    if !tree.objects_of_type("capture-tool").is_empty() {
+        let camera = "sf:camera.fill fd:camera-photo";
+        others += &small("phone-picture", camera, "Screenshot", false);
+    }
+    let record = "sf:record.circle fd:media-record";
+    if panel.own_recording().is_some() {
+        others += &small("phone-stop", record, "Stop", true);
+    } else if !tree.objects_of_type("capture-tool").is_empty() {
+        others += &small("phone-video", record, "Record", false);
+    }
+    parts.push(row("phone-switches", &others));
+
+    if let Some(output) = device(tree, "output") {
+        let volume = controls.level(output, "volume");
+        let icon = controls::volume_icon(volume, is(output, "muted"));
+        let icon = format!(
+            "+view ctl-mute events=click class=\"flex-none\" {{
+                +icon ctl-mute-i name=\"{icon}\" size=26 class=\"pointer-events-none\" }}"
+        );
+        parts.push(level("phone-volume", &icon, &slider("ctl-volume", volume)));
+    }
+    if let Some(light) = first(tree, "backlight") {
+        let bright = controls.level(light, "level");
+        let icon = "+icon phone-light-i name=\"sf:sun.max.fill fd:display-brightness\" size=26 class=\"flex-none\"";
+        parts.push(level("phone-light", icon, &slider("ctl-light", bright)));
+    }
+
+    let players = panel.all("media-player");
+    let playing = players.iter().rfind(|p| text(p, "status") == "playing");
+    if let Some(player) = playing.or(players.last()) {
+        parts.push(media(player, panel));
+    }
+
+    let battery = first(tree, "battery").map(|b| {
+        let level = text(b, "level");
+        format!("{level}% · {}", controls::battery_text(b))
+    });
+    let commands = format!(
+        "+view phone-foot class=\"w-full px-1 flex flex-row items-center justify-between\" {{
+            +text phone-power content={} class=\"text-[13px] {}\"
+            +view phone-settings events=click class=\"p-2 rounded-full\" {{
+                +icon phone-settings-i name=\"sf:gearshape.fill fd:preferences-system\" size=26
+                    class=\"pointer-events-none\" }} }}",
+        quote(&battery.unwrap_or_default()),
+        look.faint
+    );
+    parts.push(kept("phone-foot", commands));
+    parts
+}
+
+/// What plays, with its picture and large buttons
+fn media<W: std::io::Write>(player: &Object, panel: &Panel<W>) -> Part {
+    let number = panel.numbers.get(&player.id).copied().unwrap_or_default();
+    let can = |what| {
+        text(player, "can")
+            .split_whitespace()
+            .any(|c: &str| c == what)
+    };
+    let mut inside = String::new();
+    if is(player, "image") {
+        let _ = writeln!(
+            inside,
+            "+view art-{number} background-image={} class=\"w-14 h-14 rounded-xl flex-none pointer-events-none\"",
+            quote(text(player, "image"))
+        );
+    }
+    let title = match text(player, "title") {
+        "" => text(player, "app"),
+        title => title,
+    };
+    let _ = writeln!(
+        inside,
+        "+view raise-{number} events=click class=\"flex flex-col flex-1 min-w-0 overflow-clip\" {{
+            +text title-{number} content={} class=\"text-[15px] font-semibold truncate text-fg pointer-events-none\"
+            +text artist-{number} content={} class=\"text-[13px] truncate text-fg-muted pointer-events-none\" }}",
+        quote(title),
+        quote(text(player, "artist"))
+    );
+    let play = match text(player, "status") {
+        "playing" => (
+            "play",
+            "sf:pause.fill fd:media-playback-pause",
+            can("pause"),
+        ),
+        _ => ("play", "sf:play.fill fd:media-playback-start", can("play")),
+    };
+    let buttons = [
+        (
+            "previous",
+            "sf:backward.fill fd:media-skip-backward",
+            can("previous"),
+        ),
+        play,
+        ("next", "sf:forward.fill fd:media-skip-forward", can("next")),
+    ];
+    for (name, icon, _) in buttons.into_iter().filter(|(.., is_there)| *is_there) {
+        let _ = writeln!(
+            inside,
+            "+view {name}-{number} events=click
+                class=\"w-11 h-11 rounded-full flex flex-none items-center justify-center\" {{
+                +icon {name}-{number}-i name=\"{icon}\" size=24 class=\"pointer-events-none\" }}"
+        );
+    }
+    let commands = format!(
+        "+view phone-media class=\"w-full p-3 flex flex-row items-center gap-2 rounded-3xl bg-control\" {{ {inside} }}"
+    );
+    Part::new("phone-media", commands)
+}

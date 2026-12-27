@@ -63,8 +63,8 @@ A sidebar with few entries is better at the bottom of a phone, where the thumb i
 | `tabs` | The first five entries of the `source-list` in the sidebar are tabs at the bottom, and if there are more, the last tab is More, which opens the sidebar as a page |
 | `auto` | `tabs` if all entries fit, else `pages` |
 
-It only counts on phones. The app gets the same `!select` as from the list. People can choose for each app in Settings > Apps, and it is remembered in `navigation-tabs` of the
-domain `sidebars` as `<app>=tabs` or `pages`, which counts more than what the app says.
+It only counts on phones. The app gets the same `!select` as from the list. People can choose in Settings > Apps for all apps, which is `navigation-tabs` in the
+domain `sidebars`. That counts more than what the app says, and can also have `<app>=tabs` or `pages` for single ones.
 
 ## Sheets
 
@@ -80,7 +80,7 @@ With `detents="medium large"`, it opens at half the height, and can be dragged t
 ## The home screen
 
 There is no desktop, but a home screen with the apps, in pages next to each other. It is always behind the apps. Below the pages there are up to four in the dock, which are
-the first four of the ordinary dock. Holding an app opens its menu, and moving it then puts it somewhere else. Swiping down searches.
+the first four of the ordinary dock. Holding an app opens its menu, and moving it then puts it somewhere else. Swiping down searches. See [`HOME.md`](../apps/launcher/HOME.md).
 
 ## The bar at the bottom
 
@@ -95,9 +95,9 @@ Whether it was far enough depends on where the finger would have come to rest, a
 ## The status bar
 
 It has the clock at the left, and networks, battery and so on at the right, in the color that fits what is below. Pulling down from its left half shows the
-notifications, and from the right half the controls, such as brightness, volume and networks. The dock and the menu bar aren't there.
+notifications, and from the right half the controls, such as brightness, volume and networks. The dock and the menu bar aren't there. See [`PHONE.md`](../apps/panel/PHONE.md).
 
 ## The keyboard
 
 `byo-keyboard` is an ordinary [input method](../system/compositor/INPUT.md): when something that takes text gets the focus on a phone, it comes from below, and says with a `reserve` how much it covers. It has
-letters of the present keyboard layout, numbers and signs, symbols, and what `inputmode` asks for (`numeric`, `email`, `url`). Holding a key offers its variants. A real keyboard hides it.
+letters of the present keyboard layout, numbers and signs, symbols, and what `inputmode` asks for (`numeric`, `email`, `url`). Holding a key offers its variants. A real keyboard hides it. See [`KEYBOARD.md`](keyboard/KEYBOARD.md).

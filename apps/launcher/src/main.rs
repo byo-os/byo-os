@@ -3,6 +3,7 @@
 //! Any other program can do the same, instead of this one or as well.
 
 mod draw;
+mod home;
 mod icons;
 mod place;
 mod preview;
@@ -27,6 +28,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
 use byo_kit::{find, folders};
 
+use home::{FolderDoes, Home};
 use icons::Icons;
 use place::{Place, Side};
 use preview::Preview;
@@ -34,8 +36,9 @@ use reorder::{Carried, Thing};
 use status::Status;
 use taskbar::Taskbar;
 
-const OBSERVED: [&str; 14] = [
+const OBSERVED: [&str; 15] = [
     "appearance",
+    "desktop-picture",
     "reserve",
     "screen",
     "window-manager",
@@ -134,6 +137,8 @@ enum Does {
     Minimize(String),
     /// A setting of the dock, and its new value
     Set(&'static str, &'static str),
+    /// Something with a folder of the home screen
+    Folder(FolderDoes),
 }
 
 struct Launcher {
@@ -199,6 +204,7 @@ struct Launcher {
     taskbar: Taskbar,
     status: Status,
     icons: Icons,
+    home: Home,
     preview: Preview,
     /// Files that fit what is searched for, and the last request for them
     files_found: Vec<(PathBuf, String)>,
@@ -261,6 +267,7 @@ impl Launcher {
             taskbar: Taskbar::default(),
             status: Status::default(),
             icons: Icons::default(),
+            home: Home::default(),
             preview: Preview::default(),
             files_found: Vec::new(),
             asked: None,
@@ -300,6 +307,10 @@ impl Launcher {
             }
             let apps = [val("domain", "dock"), val("key", "apps")];
             em.upsert("setting", "dock-apps", &apps)?;
+            for (name, key) in Home::settings() {
+                let props = [val("domain", "home"), val("key", key)];
+                em.upsert("setting", name, &props)?;
+            }
             em.upsert("shortcut", "key", &[val("keys", KEYS)])
         });
         self.reserve();
@@ -518,6 +529,10 @@ impl Launcher {
         }
         let mut page = Page::new(());
         match is_open {
+            true if self.home.is_on => {
+                self.home_search(&mut page);
+                page.focus("query", seat.unwrap_or_default());
+            }
             true => {
                 let at = self.first_place();
                 draw::screen(self, at, &mut page);
@@ -540,6 +555,7 @@ impl Launcher {
         let seq = self.seq("launch");
         let mut props: Vec<Prop> = action.map(|a| val("action", a)).into_iter().collect();
         props.extend(is_new.then(|| flag("new")));
+        props.extend(self.home_from(app).map(|from| val("from", from)));
         props.extend(seat.map(|s| val("seat", s)));
         self.out
             .batch(|em| em.request("launch", seq, &target, &props));
@@ -620,12 +636,18 @@ impl Launcher {
             if all.last() != Some(&line) {
                 all.push(line.clone());
             }
-            if windows.len() > 1 {
+            if windows.len() > 1 && !self.home.is_on {
                 let label = "Show All Windows".to_owned();
                 all.push((Some(Does::AppWindows), label, false));
             }
-            let is_kept = self.kept.iter().flatten().any(|k| k == app);
-            all.push((Some(Does::Keep(!is_kept)), self.keep_label(), is_kept));
+            if self.home.is_on {
+                all.extend(self.home_dock_item(app));
+                // The dock may have no space for it.
+                all.pop_if(|last| *last == line);
+            } else {
+                let is_kept = self.kept.iter().flatten().any(|k| k == app);
+                all.push((Some(Does::Keep(!is_kept)), self.keep_label(), is_kept));
+            }
         }
         if let Some(known) = known.filter(|a| is(a, "console")) {
             let consoles = self.tree.objects_of_type("console");
@@ -742,6 +764,8 @@ impl Launcher {
                 self.open(false, seat);
                 self.launch(app, action.as_deref(), is_new, seat);
             }
+            Does::Folder(does) => self.do_with_folder(app, does),
+            Does::Keep(is_kept) if self.home.is_on => self.put_into_home_dock(app, is_kept),
             Does::Keep(is_kept) => self.keep(app, is_kept),
             Does::Windows(message) => self.ask_windows(message, seat),
             Does::AppWindows => {
@@ -833,6 +857,9 @@ impl Launcher {
     fn event(&mut self, kind: &str, view: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat");
         let button = get(props, "button").unwrap_or("0");
+        if let Some(handled) = self.home_event(kind, view, props, Instant::now()) {
+            return handled;
+        }
         if self.status_event(kind, view, props) {
             return true;
         }
@@ -1091,6 +1118,7 @@ impl Launcher {
         let found = self.found();
         match get(props, "key").unwrap_or_default() {
             "Escape" => self.open(false, seat),
+            "ArrowDown" if found.is_empty() && self.home.is_on => {}
             "ArrowDown" if found.is_empty() => {
                 let mut page = Page::new(());
                 page.message("select", "grid", &[val("selected", "0")]);
@@ -1181,6 +1209,10 @@ impl Launcher {
         if self.kept.is_none() && !self.tree.objects_of_type("application").is_empty() {
             self.kept = Some(self.choose_kept());
         }
+        self.follow_device();
+        if self.home.is_on {
+            return;
+        }
         if self.choose_look() {
             self.close_stack();
             self.reserve();
@@ -1188,6 +1220,9 @@ impl Launcher {
     }
 
     fn draw(&mut self) {
+        if self.home.is_on {
+            return self.draw_home();
+        }
         let mut page = Page::new(());
         self.notice_screens(Instant::now(), &mut page);
         let items = self.items();
@@ -1281,8 +1316,11 @@ fn main() {
     });
     launcher.draw();
     loop {
-        let wait = launcher
-            .next_move()
+        let next = [launcher.next_move(), launcher.home.next()];
+        let wait = next
+            .into_iter()
+            .flatten()
+            .min()
             .map_or(Duration::from_secs(3600), |at| {
                 at.saturating_duration_since(Instant::now())
             });
@@ -1297,7 +1335,10 @@ fn main() {
             Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => break,
         }
-        launcher.move_dock(Instant::now());
+        match launcher.home.is_on {
+            true => launcher.tick_home(Instant::now()),
+            false => launcher.move_dock(Instant::now()),
+        }
         launcher.draw();
     }
 }
