@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Paint
+GenericName=Image Editor
+Comment=Draw, and edit images
+Keywords=draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp;
+Icon=org.byo.Paint
+X-BYO-Icon=sf:paintpalette.fill
+Exec=byo-paint %F
+Categories=Graphics;2DGraphics;RasterGraphics;
+MimeType=image/png;image/jpeg;image/bmp;image/webp;image/gif;image/tiff;image/x-icon;image/vnd.microsoft.icon;
+StartupWMClass=org.byo.Paint
+X-BYO-Protocol=true
+X-BYO-Share=image/*;
+OnlyShowIn=BYO;
+Actions=new;settings;
+
+[Desktop Action new]
+Name=New Image
+Exec=byo-paint
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-paint --settings
