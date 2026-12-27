@@ -822,7 +822,7 @@ into `apps/licenses/also.toml`. See [`apps/licenses/LICENSES.md`](apps/licenses/
 
 ### Maps
 
-`byo-maps` shows OpenStreetMap, with tiles as views. What it sends to whom is in [`apps/maps/MAPS.md`](apps/maps/MAPS.md).
+`byo-maps` draws a map of its own from the vector tiles of OpenFreeMap (OpenStreetMap data), in a calm style, with labels as `text`. What it sends to whom is in [`apps/maps/MAPS.md`](apps/maps/MAPS.md).
 
 ### Torrents
 

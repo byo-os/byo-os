@@ -3,6 +3,7 @@
 //! All tiles of a zoom level are in one view, and moving or zooming only changes how that one is
 //! placed and scaled.
 
+use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use byo::Prop;
@@ -11,10 +12,13 @@ use byo_kit::page::Page;
 
 use crate::geo::{Camera, Point, SIDE};
 use crate::line::{self, Piece};
+use crate::paint::Part;
 use crate::tiles::{self, Tile};
 
-/// How many pictures are kept in memory. Each has 256 kB.
-const KEPT: usize = 320;
+/// How much pictures may take in memory, in bytes
+const KEPT: usize = 160 << 20;
+/// What each needs besides its pixels, so that empty ones are thrown away, too
+const SMALL: usize = 1 << 10;
 /// The views for levels, from the largest to the smallest tiles
 pub const LEVELS: u8 = 23;
 /// How wide the line of a route is
@@ -23,8 +27,10 @@ const WIDE: f64 = 6.0;
 type At = (f64, f64);
 
 struct Held {
-    /// There is none if the server has none.
+    /// There is none if the server has none, or if there is nothing to see on it.
     image: Option<Image>,
+    /// How large it is in memory
+    size: usize,
     used: u64,
 }
 
@@ -43,13 +49,20 @@ struct Drawn {
     size: At,
 }
 
-#[derive(Default)]
-pub struct Canvas {
+/// Pictures for all of the map. There can be several in front of each other.
+struct Sheet {
+    part: Part,
     images: HashMap<Tile, Held>,
     levels: BTreeMap<u8, Level>,
     /// Their pictures are other ones than before.
     changed: HashSet<Tile>,
     time: u64,
+}
+
+pub struct Canvas {
+    ground: Sheet,
+    houses: Sheet,
+    has_houses: bool,
     line: Vec<Point>,
     drawn: Option<Drawn>,
     pieces: usize,
@@ -61,10 +74,6 @@ fn place(scale: f64, at: At) -> [Prop; 3] {
         val("translate-x", format!("{:.2}", at.0)),
         val("translate-y", format!("{:.2}", at.1)),
     ]
-}
-
-fn view_of(tile: Tile) -> String {
-    format!("t{}_{}_{}", tile.z, tile.x, tile.y)
 }
 
 fn draw_piece(i: usize, piece: &Piece, page: &mut Page) {
@@ -80,45 +89,55 @@ fn draw_piece(i: usize, piece: &Piece, page: &mut Page) {
     page.put("view", &format!("piece{i}"), &props);
 }
 
-impl Canvas {
-    /// The views that all of it is in
-    pub fn window(page: &mut Page) {
-        for level in 0..LEVELS {
-            let props = [val("class", "absolute left-0 top-0 w-0 h-0")];
-            page.put("view", &format!("level{level}"), &props);
+impl Sheet {
+    fn new(part: Part) -> Self {
+        Self {
+            part,
+            images: HashMap::new(),
+            levels: BTreeMap::new(),
+            changed: HashSet::new(),
+            time: 0,
         }
-        let props = [val("class", "absolute left-0 top-0 w-0 h-0")];
-        page.put("view", "route", &props);
     }
 
-    /// A picture has come. Returns the one that it replaces, for when nothing shows it any more.
-    pub fn put(&mut self, tile: Tile, image: Option<Image>) -> Option<Image> {
-        let used = self.time;
-        self.changed.insert(tile);
-        self.images.insert(tile, Held { image, used })?.image
+    fn level_view(&self, level: u8) -> String {
+        match self.part {
+            Part::Ground => format!("level{level}"),
+            Part::Houses => format!("houses{level}"),
+        }
+    }
+
+    fn view(&self, tile: Tile) -> String {
+        let start = match self.part {
+            Part::Ground => 't',
+            Part::Houses => 'h',
+        };
+        format!("{start}{}_{}_{}", tile.z, tile.x, tile.y)
+    }
+
+    fn window(&self, page: &mut Page) {
+        for level in 0..LEVELS {
+            let props = [val("class", "absolute left-0 top-0 w-0 h-0")];
+            page.put("view", &self.level_view(level), &props);
+        }
     }
 
     fn has(&self, tile: Tile) -> bool {
         let held = self.images.get(&tile.wrapped());
+        // Without buildings, there is no reason to show those of another level.
+        held.is_some_and(|h| h.image.is_some() || self.part == Part::Houses)
+    }
+
+    fn has_picture(&self, tile: Tile) -> bool {
+        let held = self.images.get(&tile.wrapped());
         held.is_some_and(|h| h.image.is_some())
     }
 
-    /// All pictures are for something else now.
-    pub fn clear(&mut self) -> Vec<Image> {
-        let all = std::mem::take(&mut self.images);
-        all.into_values().filter_map(|h| h.image).collect()
-    }
-
-    pub fn set_line(&mut self, line: Vec<Point>) {
-        self.line = line;
-        self.drawn = None;
-    }
-
-    pub fn draw(&mut self, camera: &Camera, size: At, most: u8, page: &mut Page) {
+    fn draw(&mut self, visible: &[Tile], camera: &Camera, size: At, page: &mut Page) {
         self.time += 1;
-        let visible = tiles::visible(camera, size, tiles::level(camera.zoom, most));
-        let shown = tiles::shown(&visible, |t| self.has(t));
-        for tile in &shown {
+        let mut shown = tiles::shown(visible, |t| self.has(t));
+        shown.retain(|t| self.has_picture(*t));
+        for tile in visible.iter().chain(&shown) {
             if let Some(held) = self.images.get_mut(&tile.wrapped()) {
                 held.used = self.time;
             }
@@ -134,7 +153,6 @@ impl Canvas {
             self.draw_level(z, wanted, camera, size, page);
         }
         self.changed.clear();
-        self.draw_route(camera, size, page);
     }
 
     fn draw_level(
@@ -145,15 +163,14 @@ impl Canvas {
         size: At,
         page: &mut Page,
     ) {
-        let level = self.levels.entry(z).or_default();
+        let level = self.levels.remove(&z).unwrap_or_default();
         for gone in level.tiles.difference(&wanted) {
-            page.remove("view", &view_of(*gone));
+            page.remove("view", &self.view(*gone));
         }
         if wanted.is_empty() {
-            self.levels.remove(&z);
             return;
         }
-        let id = format!("level{z}");
+        let id = self.level_view(z);
         let origin = tiles::origin(camera, z);
         let placed = tiles::placed(camera, size, z, origin);
         let is_exact = placed.0 == 1.0;
@@ -182,16 +199,89 @@ impl Canvas {
                         val("height", side.to_string()),
                         image.prop("background-image"),
                     ];
-                    page.put("view", &view_of(tile), &props);
+                    page.put("view", &self.view(tile), &props);
                 }
             });
         }
-        *level = Level {
+        let level = Level {
             origin,
             is_exact,
             placed,
             tiles: wanted,
         };
+        self.levels.insert(z, level);
+    }
+}
+
+impl Default for Canvas {
+    fn default() -> Self {
+        Self {
+            ground: Sheet::new(Part::Ground),
+            houses: Sheet::new(Part::Houses),
+            has_houses: false,
+            line: Vec::new(),
+            drawn: None,
+            pieces: 0,
+        }
+    }
+}
+
+impl Canvas {
+    /// The views that all of it is in
+    pub fn window(page: &mut Page) {
+        for part in [Part::Ground, Part::Houses] {
+            Sheet::new(part).window(page);
+        }
+        let props = [val("class", "absolute left-0 top-0 w-0 h-0")];
+        page.put("view", "route", &props);
+    }
+
+    /// A picture has come, with how large it is in memory. Returns the one that it replaces, for when nothing shows
+    /// it any more.
+    pub fn put(&mut self, tile: Tile, part: Part, image: Option<(Image, usize)>) -> Option<Image> {
+        let sheet = match part {
+            Part::Ground => &mut self.ground,
+            Part::Houses => &mut self.houses,
+        };
+        let used = sheet.time;
+        sheet.changed.insert(tile);
+        let (image, size) = image.unzip();
+        let size = size.unwrap_or(0);
+        sheet.images.insert(tile, Held { image, size, used })?.image
+    }
+
+    pub fn show_houses(&mut self, has_houses: bool) {
+        self.has_houses = has_houses;
+    }
+
+    /// All pictures are for something else now.
+    pub fn clear(&mut self) -> Vec<Image> {
+        let sheets = [&mut self.ground, &mut self.houses].into_iter();
+        let all = sheets.flat_map(|s| std::mem::take(&mut s.images));
+        all.filter_map(|(_, held)| held.image).collect()
+    }
+
+    /// They have other colors soon. Until then, those that can be seen stay.
+    pub fn clear_unseen(&mut self) -> Vec<Image> {
+        let sheets = [&mut self.ground, &mut self.houses].into_iter();
+        let gone = sheets.flat_map(|s| {
+            let time = s.time;
+            s.images.extract_if(move |_, held| held.used < time)
+        });
+        gone.filter_map(|(_, held)| held.image).collect()
+    }
+
+    pub fn set_line(&mut self, line: Vec<Point>) {
+        self.line = line;
+        self.drawn = None;
+    }
+
+    pub fn draw(&mut self, camera: &Camera, size: At, most: u8, page: &mut Page) {
+        let visible = tiles::visible(camera, size, tiles::level(camera.zoom, most));
+        self.ground.draw(&visible, camera, size, page);
+        let visible = if self.has_houses { &visible[..] } else { &[] };
+        self.houses.draw(visible, camera, size, page);
+        self.draw_route(camera, size, page);
     }
 
     fn draw_route(&mut self, camera: &Camera, size: At, page: &mut Page) {
@@ -234,23 +324,36 @@ impl Canvas {
         }
     }
 
-    /// Those that haven't been seen for the longest time, if there are too many
-    pub fn forget(&mut self) -> Vec<(Tile, Option<Image>)> {
-        if self.images.len() <= KEPT {
+    /// Those that haven't been seen for the longest time, if they take too much memory
+    pub fn forget(&mut self) -> Vec<(Tile, Part, Option<Image>)> {
+        let sheets = [&self.ground, &self.houses];
+        let sizes = sheets.iter().flat_map(|s| s.images.values());
+        let mut size: usize = sizes.map(|held| held.size + SMALL).sum();
+        if size <= KEPT {
             return Vec::new();
         }
-        let mut old: Vec<(u64, Tile)> = self
-            .images
-            .iter()
-            .filter(|(_, held)| held.used < self.time)
-            .map(|(tile, held)| (held.used, *tile))
-            .collect();
-        old.sort();
-        // Some more, so that this isn't needed for each new one
-        let count = self.images.len() - KEPT * 3 / 4;
-        let old = old.into_iter().take(count);
-        old.filter_map(|(_, tile)| Some((tile, self.images.remove(&tile)?.image)))
-            .collect()
+        let mut old = Vec::new();
+        for sheet in sheets {
+            let unseen = sheet.images.iter().filter(|(_, h)| h.used < sheet.time);
+            let ages = unseen.map(|(tile, h)| (sheet.time - h.used, *tile, sheet.part, h.size));
+            old.extend(ages);
+        }
+        old.sort_by_key(|(age, tile, ..)| (Reverse(*age), *tile));
+        let mut gone = Vec::new();
+        for (_, tile, part, bytes) in old {
+            // Some more, so that this isn't needed for each new one
+            if size <= KEPT / 4 * 3 {
+                break;
+            }
+            size -= bytes + SMALL;
+            let sheet = match part {
+                Part::Ground => &mut self.ground,
+                Part::Houses => &mut self.houses,
+            };
+            let image = sheet.images.remove(&tile).and_then(|h| h.image);
+            gone.push((tile, part, image));
+        }
+        gone
     }
 }
 
@@ -287,7 +390,9 @@ mod tests {
             };
             let image = self.out.lock().upload(&picture);
             (self.take)();
-            self.canvas.put(Tile { z, x, y }, Some(image))
+            let tile = Tile { z, x, y };
+            self.canvas
+                .put(tile, Part::Ground, Some((image, 256 << 10)))
         }
 
         fn draw(&mut self, x: f64, y: f64, zoom: f64) -> String {
@@ -360,16 +465,67 @@ mod tests {
     #[test]
     fn not_too_many() {
         let mut t = Test::new();
-        for x in 0..KEPT as i64 {
-            t.put(9, x, 100);
+        for x in 0..600 {
+            t.put(10, x, 100);
         }
         assert!(t.canvas.forget().is_empty());
+        for x in 600..640 {
+            t.put(10, x, 100);
+        }
         t.put(2, 1, 1);
         t.draw(0.5, 0.375, 2.0);
         let gone = t.canvas.forget();
-        assert!(gone.len() > 50 && gone.iter().all(|(t, _)| t.z == 9));
-        assert!(t.canvas.has(Tile { z: 2, x: 1, y: 1 }));
-        assert_eq!(t.canvas.clear().len(), KEPT + 1 - gone.len());
+        assert!(gone.len() > 50 && gone.iter().all(|(t, ..)| t.z == 10));
+        assert!(t.canvas.ground.has(Tile { z: 2, x: 1, y: 1 }));
+        assert_eq!(t.canvas.clear().len(), 641 - gone.len());
+    }
+
+    #[test]
+    fn buildings_are_in_front() {
+        let mut t = Test::new();
+        let mut page = Page::new(());
+        Canvas::window(&mut page);
+        page.send(&t.out);
+        let out = (t.take)();
+        assert!(
+            out.find("+view level22") < out.find("+view houses0"),
+            "{out}"
+        );
+        assert!(
+            out.find("+view houses22") < out.find("+view route"),
+            "{out}"
+        );
+
+        let picture = Picture {
+            width: 1,
+            height: 1,
+            rgba: vec![0; 4],
+        };
+        let image = t.out.lock().upload(&picture);
+        (t.take)();
+        let tile = Tile { z: 2, x: 1, y: 1 };
+        t.canvas.put(tile, Part::Houses, Some((image, 4)));
+        assert!(!t.draw(0.5, 0.375, 2.0).contains("+view h2_1_1"));
+        t.canvas.show_houses(true);
+        assert!(t.draw(0.5, 0.375, 2.0).contains("+view h2_1_1"));
+        // One level up, there are none, which is different from not knowing that.
+        assert!(!t.draw(0.45, 0.375, 1.0).contains("-view h2_1_1"));
+        for (x, y) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
+            t.canvas.put(Tile { z: 1, x, y }, Part::Houses, None);
+        }
+        assert!(t.draw(0.45, 0.375, 1.0).contains("-view h2_1_1"));
+        t.canvas.show_houses(false);
+        assert_eq!(t.draw(0.45, 0.375, 1.0), "");
+    }
+
+    #[test]
+    fn other_colors() {
+        let mut t = Test::new();
+        t.put(2, 1, 1);
+        t.put(9, 1, 1);
+        t.draw(0.5, 0.375, 2.0);
+        assert_eq!(t.canvas.clear_unseen().len(), 1);
+        assert!(t.canvas.ground.has(Tile { z: 2, x: 1, y: 1 }));
     }
 
     #[test]

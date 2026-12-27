@@ -148,6 +148,15 @@ pub fn language() -> String {
     language_of(&set.unwrap_or_default())
 }
 
+/// Those of a list that the person speaks, without the English that is always at its end. Names on the map are
+/// rather as people there call something than in a language of others.
+pub fn own_languages(all: &str) -> Vec<String> {
+    let base = |l: &str| l.split('-').next().unwrap_or(l).to_owned();
+    let first = base(all);
+    let own = all.split(',').filter(|l| base(l) == first);
+    own.map(str::to_owned).collect()
+}
+
 fn language_of(locale: &str) -> String {
     let name = locale.split(['.', '@']).next().unwrap_or_default();
     let is_plain = |c: char| c.is_ascii_alphanumeric() || c == '_';
@@ -547,6 +556,13 @@ mod tests {
 
     fn place(lat: f64, lon: f64) -> Place {
         Place { lat, lon }
+    }
+
+    #[test]
+    fn languages_of_their_own() {
+        assert_eq!(own_languages("pt-PT,pt,en"), ["pt-PT", "pt"]);
+        assert_eq!(own_languages("en-GB,en"), ["en-GB", "en"]);
+        assert_eq!(own_languages("en"), ["en"]);
     }
 
     #[test]

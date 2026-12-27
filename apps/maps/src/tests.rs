@@ -18,7 +18,8 @@ impl Test {
         let (out, take) = test_out();
         let (web, asked) = mpsc::channel();
         let loader = Loader::new(None, |_| ());
-        let maps = Maps::new(out, None, loader, web, |_| ());
+        let painters = Painters::new(0, |_| ());
+        let maps = Maps::new(out, None, loader, painters, web, |_| ());
         Self {
             maps,
             take: Box::new(take),
@@ -90,9 +91,10 @@ impl Test {
             height: 1,
             rgba: vec![0; 4],
         };
-        self.maps.learn(News::Tile {
+        self.maps.learn_painted(Painted {
             tile,
-            generation: self.maps.generation,
+            part: Part::Ground,
+            generation: self.maps.drawing,
             picture: Some(picture),
         });
         (self.take)()
@@ -269,9 +271,15 @@ fn nobody_is_asked_too_early() {
     assert!(t.maps.loader.wanted().is_empty(), "not without settings");
     assert!(out.contains("OpenStreetMap contributors"), "{out}");
     t.send("!change 0 opt-tiles value=\"https://t.example.org/{z}/{x}/{y}\"");
-    assert_eq!(t.maps.server, "https://t.example.org/{z}/{x}/{y}");
+    t.send("!change 0 opt-vector-tiles value=https://t.example.org/planet");
+    assert!(
+        t.maps.loader.wanted().is_empty(),
+        "it could be another style"
+    );
+    t.send("!change 0 preference-style value=standard");
+    assert_eq!(t.maps.shapes_server, "https://t.example.org/planet");
     assert!(!t.maps.loader.wanted().is_empty());
-    let out = t.send("!change 0 opt-tiles-credit value=\"Someone else\"");
+    let out = t.send("!change 0 opt-vector-tiles-credit value=\"Someone else\"");
     assert!(out.contains("Someone else"), "{out}");
     assert!(t.asked.try_recv().is_err());
 }
@@ -279,7 +287,9 @@ fn nobody_is_asked_too_early() {
 #[test]
 fn moving() {
     let mut t = Test::open();
-    let first = t.maps.loader.wanted()[0];
+    let first = t.maps.painters.wanted()[0];
+    assert_eq!(first.source().z, 1);
+    assert!(t.maps.loader.wanted().contains(&first.source()));
     let out = t.tile(first);
     assert!(out.contains("+view t2_"), "{out}");
     let before = t.maps.mover.camera;
@@ -578,19 +588,19 @@ fn where_i_am() {
 #[test]
 fn dark_and_narrow() {
     let mut t = Test::open();
-    let old = t.maps.generation;
+    let old = t.maps.drawing;
     t.send("@appearance settings:look color-scheme=light");
-    assert_ne!(t.maps.generation, old, "it needs other pictures");
-    let old = t.maps.generation;
+    assert_ne!(t.maps.drawing, old, "it needs other pictures");
+    let old = t.maps.drawing;
     let out = t.send("!activate 0 menu-dark-always");
     assert!(
         out.contains(".set preference-dark-map value=always"),
         "{out}"
     );
-    assert_ne!(t.maps.generation, old);
-    let old = t.maps.generation;
+    assert_ne!(t.maps.drawing, old);
+    let old = t.maps.drawing;
     t.send("@appearance settings:look color-scheme=dark");
-    assert_eq!(t.maps.generation, old);
+    assert_eq!(t.maps.drawing, old);
     let out = t.send("!resize 0 body width=400 height=600");
     assert!(
         out.contains("bottom-0 w-full"),
@@ -675,4 +685,90 @@ fn settings() {
     assert!(t.maps.is_imperial);
     let out = t.send("!keydown 0 preferences-body key=Escape");
     assert!(out.contains("-app-window preferences"), "{out}");
+}
+
+/// Close to the village whose data is there
+fn village() -> Test {
+    let mut t = Test::open();
+    t.maps.open("geo:63.419,-19.005?z=17");
+    t.maps.learn(News::Tile {
+        tile: shapes::tests::TILE,
+        generation: t.maps.generation,
+        content: Some(Content::Shapes(shapes::tests::shapes().into())),
+    });
+    t.send("!press 0 do-side");
+    t
+}
+
+#[test]
+fn points_can_be_clicked() {
+    let mut t = village();
+    let place = Place::new(63.418_054, -19.004_229).unwrap();
+    let mover = &t.maps.mover;
+    let (x, y) = mover.camera.to_screen(place.point(), mover.size);
+    let out = t.send(&format!(
+        "!pointerdown 0 map x={x} y={y} button=0 !pointerup 0 map x={x} y={y}"
+    ));
+    let chosen = t.maps.chosen.as_ref().expect(&out);
+    assert_eq!(chosen.name, "Mineral Shed Museum");
+    assert_eq!(chosen.detail, "Museum");
+}
+
+#[test]
+fn what_is_on_the_map() {
+    let mut t = village();
+    assert!(!t.maps.labels.is_empty());
+    let out = t.send("!activate 0 menu-points-none");
+    assert!(out.contains(".set preference-points value=none"), "{out}");
+    let out = t.send("!activate 1 menu-labels");
+    assert!(out.contains(".set preference-labels value=false"), "{out}");
+    assert!(t.maps.labels.is_empty());
+    let old = t.maps.drawing;
+    t.send("!activate 2 menu-buildings !activate 3 menu-style-quiet");
+    assert!(!t.maps.settings.is("buildings"));
+    assert_ne!(t.maps.drawing, old, "it has other colors");
+    // On a display with more pixels
+    let old = t.maps.drawing;
+    t.send("!resize 0 map width=1000 height=680 scale=2");
+    assert_ne!(t.maps.drawing, old);
+}
+
+#[test]
+fn the_classic_map() {
+    let mut t = village();
+    let old = t.maps.generation;
+    let out = t.send("!activate 0 menu-style-classic");
+    assert_ne!(t.maps.generation, old);
+    assert!(t.maps.labels.is_empty(), "they are in its pictures");
+    assert!(out.contains("\"© OpenStreetMap contributors\""), "{out}");
+    assert_eq!(t.maps.mover.most, 19.0);
+    assert!(t.maps.loader.wanted().iter().any(|t| t.z == 17));
+}
+
+#[test]
+fn without_the_usual_server() {
+    let mut t = Test::open();
+    let trouble = |t: &Test, is_lasting| News::Trouble {
+        text: "The map server is busy.",
+        generation: t.maps.generation,
+        is_lasting,
+    };
+    let news = trouble(&t, false);
+    t.maps.learn(news);
+    assert!(!t.maps.is_classic());
+    let (old, news) = (t.maps.generation, trouble(&t, true));
+    t.maps.learn(news);
+    assert!(t.maps.is_classic());
+    assert_ne!(t.maps.generation, old);
+    assert!((t.take)().contains(INSTEAD));
+    // What the other one still says is late.
+    t.maps.learn(News::Trouble {
+        text: "",
+        generation: old,
+        is_lasting: false,
+    });
+    assert_eq!(t.maps.trouble, INSTEAD);
+    // Whoever chooses it again wants to see it.
+    t.send("!activate 0 menu-style-standard");
+    assert!(!t.maps.is_classic() && t.maps.trouble.is_empty());
 }

@@ -6,12 +6,18 @@ mod consent;
 mod draw;
 mod follow;
 mod geo;
+mod labels;
 mod line;
 mod loader;
 mod locate;
 mod motion;
+mod mvt;
+mod paint;
+mod painters;
 mod saved;
 mod settings;
+mod shapes;
+mod style;
 mod tiles;
 mod web;
 
@@ -37,9 +43,13 @@ use consent::{About, Consent, Service};
 use draw::{Look, Pin, Row};
 use follow::{Position, Way};
 use geo::{Area, Camera, Place, Wanted};
-use loader::{Loader, News, Server};
+use labels::{Labels, Wanted as WantedLabels};
+use loader::{Content, Kind, Loader, News, Server};
 use motion::Mover;
+use paint::{Look as Drawing, Part};
+use painters::{Painted, Painters};
 use saved::Saved;
+use style::{Points, Theme};
 use web::{Mode, Question, Route, Spot};
 
 const APP: &str = "org.byo.Maps";
@@ -48,7 +58,12 @@ const COPYRIGHT: &str = "https://www.openstreetmap.org/copyright";
 const FIX: &str = "https://www.openstreetmap.org/fixthemap";
 
 /// Who is asked for what, unless someone has set something else
-const SETTINGS: [(&str, &str); 5] = [
+const SETTINGS: [(&str, &str); 7] = [
+    ("vector-tiles", "https://tiles.openfreemap.org/planet"),
+    (
+        "vector-tiles-credit",
+        "OpenFreeMap © OpenMapTiles © OpenStreetMap contributors",
+    ),
     ("tiles", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
     ("tiles-credit", "© OpenStreetMap contributors"),
     ("tiles-max-zoom", "19"),
@@ -59,6 +74,11 @@ const SETTINGS: [(&str, &str); 5] = [
     ),
 ];
 
+/// The settings without which nobody knows where to get the map
+const SOURCES: [&str; 3] = ["style", "vector-tiles", "tiles"];
+/// What we draw ourselves can be looked at closer than pictures.
+const CLOSEST: f64 = 20.0;
+const INSTEAD: &str = "The server of the usual map gives nothing, so this is the classic one.";
 /// How close to look at a place that has no size
 const CLOSE: f64 = 16.0;
 /// How far the pointer may move for a click, in pixels
@@ -117,6 +137,7 @@ enum Asked {
 enum Input {
     Commands(Vec<Command>),
     News(News),
+    Painted(Painted),
     Answer(web::Answer),
     Located(Result<locate::Found, String>),
     /// The same while someone follows directions
@@ -128,6 +149,7 @@ struct Maps {
     out: SharedOut,
     path: Option<PathBuf>,
     loader: Loader,
+    painters: Painters,
     web: Sender<Question>,
     /// Finds out where the computer is, if someone asks.
     locate: Box<dyn Fn(locate::Wanted)>,
@@ -136,7 +158,14 @@ struct Maps {
 
     mover: Mover,
     canvas: Canvas,
+    labels: Labels,
+    /// The number of the tiles that are wanted now, and that of the pictures made from them
     generation: u64,
+    drawing: u64,
+    /// How many pixels of the screen one is
+    scale: f64,
+    /// The usual map can't be reached, so the classic one is shown.
+    falls_back: bool,
     /// Whether it was asked when the next frame is
     waits: bool,
     requests: u64,
@@ -187,11 +216,13 @@ struct Maps {
     /// The settings that nothing was heard about yet. Before that, nobody knows whom to ask, and
     /// whether that is allowed.
     waits_for: Vec<&'static str>,
-    /// Whether the settings have said where to get tiles. Until then, nobody is asked, as it could be the
-    /// wrong one.
-    knows_server: bool,
+    /// Where the pictures of the classic map are, who has made them, and how close they go
     server: String,
     credit: String,
+    classic_most: f64,
+    /// The same for the data of the map that we draw
+    shapes_server: String,
+    shapes_credit: String,
     search_server: String,
     route_server: String,
     /// `auto`, `always` or `never`
@@ -225,6 +256,7 @@ impl Maps {
         out: SharedOut,
         path: Option<PathBuf>,
         loader: Loader,
+        painters: Painters,
         web: Sender<Question>,
         locate: impl Fn(locate::Wanted) + 'static,
     ) -> Self {
@@ -251,18 +283,24 @@ impl Maps {
         settings.start(&out);
         let services = [Service::Search, Service::Routes].map(Service::key);
         let waits_for = SETTINGS.iter().map(|(key, _)| *key).chain(services);
+        let waits_for = waits_for.chain(["style"]);
         let waits_for = waits_for.collect();
         let mut maps = Self {
             out,
             path,
             loader,
+            painters,
             web,
             locate: Box::new(locate),
             language: web::language(),
             began: Instant::now(),
             mover: Mover::new(saved::start(&saved)),
             canvas: Canvas::default(),
+            labels: Labels::default(),
             generation: 0,
+            drawing: 0,
+            scale: 1.0,
+            falls_back: false,
             waits: false,
             requests: 0,
             pressed: None,
@@ -295,9 +333,11 @@ impl Maps {
             opener: None,
             is_over: false,
             waits_for,
-            knows_server: false,
             server: default("tiles"),
             credit: default("tiles-credit"),
+            classic_most: 19.0,
+            shapes_server: default("vector-tiles"),
+            shapes_credit: default("vector-tiles-credit"),
             search_server: default("search"),
             route_server: default("routes"),
             dark: settings.get("dark-map").to_owned(),
@@ -428,6 +468,32 @@ impl Maps {
         }
     }
 
+    /// Whether the map is made of pictures from a server, and not drawn here
+    fn is_classic(&self) -> bool {
+        self.falls_back || self.settings.get("style") == "classic"
+    }
+
+    fn theme(&self) -> Theme {
+        Theme {
+            is_dark: self.is_map_dark(),
+            is_quiet: self.settings.get("style") == "quiet",
+        }
+    }
+
+    /// Who has made the map
+    fn credit(&self) -> &str {
+        match self.is_classic() {
+            true => &self.credit,
+            false => &self.shapes_credit,
+        }
+    }
+
+    /// Whether the settings have said where to get tiles. Until then, nobody is asked, as it could be the
+    /// wrong one.
+    fn knows_server(&self) -> bool {
+        !SOURCES.iter().any(|key| self.waits_for.contains(key))
+    }
+
     fn draw(&mut self) {
         self.mover.cover(self.cover());
         let mut page = Page::new(());
@@ -496,22 +562,26 @@ impl Maps {
         let most = self.mover.most as u8;
         let mut page = Page::new(());
         self.canvas.draw(&self.mover.camera, size, most, &mut page);
+        self.draw_labels(most, &mut page);
         let pins = draw::pins(&self.pins_now());
         self.pins.update("pins", pins, &mut page);
         let over = draw::over(self);
         self.over.update("over", over, &mut page);
         page.send(&self.out);
-        for (tile, image) in self.canvas.forget() {
-            self.loader.forget(tile);
+        let is_classic = self.is_classic();
+        for (tile, part, image) in self.canvas.forget() {
+            match is_classic {
+                true => self.loader.forget(tile),
+                false => self.painters.forget(tile, part),
+            }
             if let Some(image) = image {
                 self.out.lock().forget(image);
             }
         }
-        let goal = self.mover.goal();
-        let wanted = tiles::visible(&goal, size, tiles::level(goal.zoom, most));
-        let wanted = wanted.into_iter().map(tiles::Tile::wrapped);
-        if self.knows_server {
-            self.loader.want(wanted.collect());
+        if self.knows_server() {
+            let goal = self.mover.goal();
+            let wanted = tiles::visible(&goal, size, tiles::level(goal.zoom, most));
+            self.want(wanted.into_iter().map(tiles::Tile::wrapped).collect());
         }
         if self.mover.goes_on() && !self.waits {
             self.waits = true;
@@ -521,23 +591,92 @@ impl Maps {
         }
     }
 
-    /// Get the pictures from where the settings say.
+    fn draw_labels(&mut self, most: u8, page: &mut Page) {
+        if self.is_classic() {
+            return self.labels.clear(page);
+        }
+        let wanted = WantedLabels {
+            theme: self.theme(),
+            names: self.settings.is("labels"),
+            points: Points::by_name(self.settings.get("points")),
+            is_still: !self.mover.has_motion,
+        };
+        let (camera, size) = (self.mover.camera, self.mover.size);
+        let data = |tile| self.painters.get(tile);
+        self.labels.draw(&camera, size, most, wanted, data, page);
+    }
+
+    /// Have these loaded, and drawn if they aren't pictures already.
+    fn want(&self, tiles: Vec<tiles::Tile>) {
+        if self.is_classic() {
+            return self.loader.want(tiles);
+        }
+        let mut sources = Vec::new();
+        for source in tiles.iter().map(|t| t.source()) {
+            if !sources.contains(&source) {
+                sources.push(source);
+            }
+        }
+        for gone in self.painters.want(tiles) {
+            self.loader.forget(gone);
+        }
+        self.loader.want(sources);
+    }
+
+    /// Get the map from where the settings say, and have it look like they say.
     fn use_server(&mut self) {
-        if !self.knows_server {
+        if !self.knows_server() {
             return;
         }
-        let is_dark = self.is_map_dark();
-        let generation = self.loader.use_server(Server {
-            url: self.server.clone(),
-            is_dark,
-        });
-        if generation != self.generation {
+        let (is_classic, theme) = (self.is_classic(), self.theme());
+        let most = if is_classic {
+            self.classic_most
+        } else {
+            CLOSEST
+        };
+        if most != self.mover.most {
+            self.mover.most = most;
+            self.mover.resize(self.mover.size);
+        }
+        let has_houses = !is_classic && self.settings.is("buildings");
+        self.canvas.show_houses(has_houses);
+        self.painters.show_houses(has_houses);
+        let server = match is_classic {
+            true => Server {
+                url: self.server.clone(),
+                kind: Kind::Pictures {
+                    is_dark: theme.is_dark,
+                },
+            },
+            false => Server {
+                url: self.shapes_server.clone(),
+                kind: Kind::Shapes {
+                    languages: web::own_languages(&self.language),
+                },
+            },
+        };
+        let generation = self.loader.use_server(server);
+        let is_other = generation != self.generation;
+        if is_other {
             self.generation = generation;
-            let images = self.canvas.clear();
-            self.draw_map();
-            for image in images {
-                self.out.lock().forget(image);
-            }
+            self.painters.clear();
+            self.labels.refresh();
+            self.trouble.clear();
+        }
+        let drawing = self.painters.use_look(Drawing {
+            theme,
+            scale: self.scale as f32,
+        });
+        let is_redrawn = drawing != self.drawing && !is_classic;
+        self.drawing = drawing;
+        let images = match (is_other, is_redrawn) {
+            (true, _) => self.canvas.clear(),
+            (false, true) => self.canvas.clear_unseen(),
+            (false, false) => return,
+        };
+        self.draw_map();
+        for image in images {
+            self.out.lock().forget(image);
         }
     }
 
@@ -546,22 +685,53 @@ impl Maps {
             News::Tile {
                 tile,
                 generation,
-                picture,
+                content,
             } => {
-                if generation == self.generation {
-                    self.learn_tile(tile, picture);
+                if generation != self.generation {
+                    return;
+                }
+                match content {
+                    Some(Content::Picture(picture)) => {
+                        self.learn_picture(tile, Part::Ground, Some(picture));
+                    }
+                    Some(Content::Shapes(shapes)) => {
+                        self.painters.put(tile, shapes);
+                        self.labels.refresh();
+                        self.draw_map();
+                    }
+                    None if self.is_classic() => self.learn_picture(tile, Part::Ground, None),
+                    None => {}
                 }
             }
-            News::Trouble(text) => {
-                text.clone_into(&mut self.trouble);
+            News::Trouble {
+                text,
+                generation,
+                is_lasting,
+            } => {
+                if generation != self.generation {
+                    return;
+                }
+                let gives_up = is_lasting && !self.is_classic();
+                if gives_up {
+                    self.falls_back = true;
+                    self.use_server();
+                }
+                let is_instead = gives_up || self.falls_back && text.is_empty();
+                self.trouble = if is_instead { INSTEAD } else { text }.to_owned();
                 self.draw();
             }
         }
     }
 
-    fn learn_tile(&mut self, tile: tiles::Tile, picture: Option<Picture>) {
-        let image = picture.map(|p| self.out.lock().upload(&p));
-        let old = self.canvas.put(tile, image);
+    fn learn_painted(&mut self, painted: Painted) {
+        if painted.generation == self.drawing && !self.is_classic() {
+            self.learn_picture(painted.tile, painted.part, painted.picture);
+        }
+    }
+
+    fn learn_picture(&mut self, tile: tiles::Tile, part: Part, picture: Option<Picture>) {
+        let image = picture.map(|p| (self.out.lock().upload(&p), p.rgba.len()));
+        let old = self.canvas.put(tile, part, image);
         self.draw_map();
         if let Some(old) = old {
             self.out.lock().forget(old);
@@ -586,16 +756,20 @@ impl Maps {
 
     fn learn_setting(&mut self, key: &str, value: &str) {
         match key {
-            "tiles" => {
-                self.knows_server = true;
-                value.clone_into(&mut self.server);
+            // Whoever changes these wants to see that, also if it didn't work before.
+            "style" => self.falls_back = false,
+            "vector-tiles" => {
+                self.falls_back = false;
+                value.clone_into(&mut self.shapes_server);
             }
+            "vector-tiles-credit" => value.clone_into(&mut self.shapes_credit),
+            "points" | "labels" | "buildings" => {}
+            "tiles" => value.clone_into(&mut self.server),
             "tiles-credit" => value.clone_into(&mut self.credit),
             "tiles-max-zoom" => {
                 let most = value.parse::<f64>().ok().filter(|z| z.is_finite());
                 let highest = f64::from(canvas::LEVELS - 1);
-                self.mover.most = most.unwrap_or(19.0).round().clamp(1.0, highest);
-                self.mover.resize(self.mover.size);
+                self.classic_most = most.unwrap_or(19.0).round().clamp(1.0, highest);
             }
             "search" => value.clone_into(&mut self.search_server),
             "routes" => value.clone_into(&mut self.route_server),
@@ -622,9 +796,9 @@ impl Maps {
                 self.set(key, value);
             }
         }
-        for service in [Service::Search, Service::Routes] {
-            let value = self.settings.get(service.key()).to_owned();
-            self.set(service.key(), &value);
+        for key in [Service::Search.key(), Service::Routes.key(), "style"] {
+            let value = self.settings.get(key).to_owned();
+            self.set(key, &value);
         }
     }
 
@@ -1404,15 +1578,24 @@ impl Maps {
             "toolbar" => {
                 self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]))
             }
-            _ => {
-                let Some(dark) = name.strip_prefix("dark-") else {
-                    return false;
-                };
-                self.settings.set("dark-map", dark, &self.out);
-                self.set("dark-map", dark);
+            "labels" => self.change("labels", &(!self.settings.is("labels")).to_string()),
+            "buildings" => {
+                self.change("buildings", &(!self.settings.is("buildings")).to_string());
             }
+            _ => match name.split_once('-') {
+                Some(("dark", value)) => self.change("dark-map", value),
+                Some(("style", value)) => self.change("style", value),
+                Some(("points", value)) => self.change("points", value),
+                _ => return false,
+            },
         }
         true
+    }
+
+    /// Change a setting, as someone has chosen something in a menu.
+    fn change(&mut self, key: &'static str, value: &str) {
+        self.settings.set(key, value, &self.out);
+        self.set(key, value);
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
@@ -1546,7 +1729,7 @@ impl Maps {
         let far = |pin: &Pin| (pin.at.0 - at.0).hypot(pin.at.1 - at.1);
         let near = pins.iter().filter(|p| far(p) < NEAR);
         let Some(pin) = near.min_by(|a, b| far(a).total_cmp(&far(b))) else {
-            return;
+            return self.click_point(at);
         };
         let number = |start: &str| pin.id.strip_prefix(start)?.parse::<usize>().ok();
         let spot = match (number("found"), number("star")) {
@@ -1562,6 +1745,19 @@ impl Maps {
             return;
         }
         self.choose(spot);
+    }
+
+    /// Such as a station or a museum
+    fn click_point(&mut self, at: (f64, f64)) {
+        let hit = self.labels.hit(at, &self.mover.camera, self.mover.size);
+        let Some(hit) = hit.filter(|_| !self.is_routing || self.asks_end.is_some()) else {
+            return;
+        };
+        self.choose(Spot {
+            name: hit.text,
+            detail: hit.what.to_owned(),
+            ..Spot::at(hit.at.place())
+        });
     }
 
     fn choose_row(&mut self, i: usize) {
@@ -1634,6 +1830,11 @@ impl Maps {
             }
             ("map", "resize") => {
                 self.mover.resize((at("width"), at("height")));
+                let scale = number(props, "scale").unwrap_or(self.scale);
+                if scale != self.scale && (0.25..=8.0).contains(&scale) {
+                    self.scale = scale;
+                    self.use_server();
+                }
                 self.draw_map();
             }
             ("map", "keydown") => return (self.map_key(props), false),
@@ -1839,10 +2040,14 @@ fn main() {
         drop(tell.send(Input::News(news)));
     });
     let tell = sender.clone();
+    let painters = Painters::new(painters::count(), move |painted| {
+        drop(tell.send(Input::Painted(painted)));
+    });
+    let tell = sender.clone();
     let web = web::start(move |answer| drop(tell.send(Input::Answer(answer))));
     let locate = locator(sender.clone());
     let out = SharedOut::new(io::stdout());
-    let mut maps = Maps::new(out, Some(saved::path()), loader, web, locate);
+    let mut maps = Maps::new(out, Some(saved::path()), loader, painters, web, locate);
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         drop(sender.send(Input::End));
@@ -1854,9 +2059,9 @@ fn main() {
         maps.open(&words.join(" "));
     }
     loop {
-        let input = match maps.knows_server && !maps.waits() {
-            true => inputs.recv().map_err(RecvTimeoutError::from),
-            false => inputs.recv_timeout(PATIENCE),
+        let input = match maps.waits() {
+            false => inputs.recv().map_err(RecvTimeoutError::from),
+            true => inputs.recv_timeout(PATIENCE),
         };
         let input = match input {
             Ok(input) => input,
@@ -1873,6 +2078,7 @@ fn main() {
                 }
             }
             Input::News(news) => maps.learn(news),
+            Input::Painted(painted) => maps.learn_painted(painted),
             Input::Answer(answer) => maps.answer(answer),
             Input::Located(found) => maps.located(found),
             Input::Moved(found) => maps.moved(found),

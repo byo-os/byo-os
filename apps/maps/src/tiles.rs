@@ -2,11 +2,13 @@
 
 use std::collections::BTreeSet;
 
-use crate::geo::{Camera, SIDE};
+use crate::geo::{Camera, Point, SIDE};
 
 /// How many levels down to look for smaller pictures of the same place. There are 4 times as many
 /// with each.
 const DOWN: u8 = 2;
+/// The last level with data. Closer ones are made from the same.
+const LAST: u8 = 14;
 
 /// Its column goes on to the left and right of the world, where everything is there again.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -23,6 +25,25 @@ impl Tile {
             x: self.x.rem_euclid(1 << self.z),
             ..self
         }
+    }
+
+    /// The one with the data that this is drawn from. It is one level up, as it has everything for a picture
+    /// that is twice as large as ours, and with that of our own level, there would be far too much on it.
+    pub fn source(self) -> Self {
+        let z = self.z.saturating_sub(1).min(LAST);
+        let up = self.z - z;
+        Self {
+            z,
+            x: self.x >> up,
+            y: self.y >> up,
+        }
+    }
+
+    /// Whether a point of the world is on it
+    pub fn has(self, point: Point) -> bool {
+        let count = f64::from(self.z).exp2();
+        let at = |place: f64| (place * count).floor() as i64;
+        (at(point.x), at(point.y)) == (self.x, self.y)
     }
 
     fn parent(self) -> Option<Self> {
@@ -161,6 +182,16 @@ mod tests {
             let all = visible(&camera(0.4, 0.3, zoom), size, level(zoom, 19));
             assert!(all.len() < 110, "{zoom}: {}", all.len());
         }
+    }
+
+    #[test]
+    fn sources() {
+        assert_eq!(tile(0, 0, 0).source(), tile(0, 0, 0));
+        assert_eq!(tile(10, 551, 335).source(), tile(9, 275, 167));
+        assert_eq!(tile(17, 80, 17).source(), tile(14, 10, 2));
+        assert_eq!(tile(3, -1, 0).source(), tile(2, -1, 0));
+        let point = Point { x: 0.6, y: 0.1 };
+        assert!(tile(2, 2, 0).has(point) && !tile(2, 2, 1).has(point));
     }
 
     #[test]

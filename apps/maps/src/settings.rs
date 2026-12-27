@@ -22,15 +22,44 @@ const SIZES: Control = Control::Select(&[
     ("5000", "5 GB"),
 ]);
 
+const STYLES: Control = Control::Select(&[
+    ("standard", "Standard"),
+    ("quiet", "Quiet"),
+    ("classic", "Classic"),
+]);
+
+const POINTS: Control = Control::Select(&[("none", "None"), ("few", "Few"), ("all", "All")]);
+
 /// The other choice is the name of the server, which isn't always the same.
 const ONLINE: Control = Control::Select(&[(ASK, "Ask first")]);
 
-pub static CARDS: [Card; 2] = [
+pub static CARDS: [Card; 3] = [
+    Card {
+        title: "Map",
+        settings: &[
+            setting(
+                "style",
+                "standard",
+                "Map style",
+                "OpenFreeMap sees which places you look at. With Classic, it is the OpenStreetMap Foundation",
+                STYLES,
+            ),
+            setting("dark-map", "auto", "Dark map", "", DARK),
+            setting(
+                "points",
+                "few",
+                "Points of interest",
+                "Few are stations, hospitals and sights",
+                POINTS,
+            ),
+            setting("buildings", "true", "Buildings", "", Control::Switch),
+            setting("labels", "true", "Labels", "", Control::Switch),
+        ],
+    },
     Card {
         title: "",
         settings: &[
             setting("units", "metric", "Distances", "", UNITS),
-            setting("dark-map", "auto", "Dark map", "", DARK),
             setting(
                 "wheel",
                 "move",

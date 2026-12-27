@@ -57,7 +57,7 @@ pub fn folder_of(cache: &Path, server: &str) -> PathBuf {
     cache.join(format!("{name}-{sum:016x}"))
 }
 
-fn path(folder: &Path, tile: Tile) -> PathBuf {
+pub fn path(folder: &Path, tile: Tile) -> PathBuf {
     folder.join(format!("{}/{}/{}", tile.z, tile.x, tile.y))
 }
 
@@ -104,8 +104,8 @@ impl Facts {
     }
 }
 
-pub fn read(folder: &Path, tile: Tile) -> Option<Cached> {
-    let mut data = fs::read(path(folder, tile)).ok()?;
+pub fn read(path: &Path) -> Option<Cached> {
+    let mut data = fs::read(path).ok()?;
     let end = data.iter().position(|b| *b == b'\n')?;
     let line = std::str::from_utf8(&data[..end]).ok()?;
     let mut parts = line.split('\t');
@@ -122,11 +122,11 @@ pub fn read(folder: &Path, tile: Tile) -> Option<Cached> {
 }
 
 /// Another program that reads it gets either the old one or the new one, never half of it.
-pub fn write(folder: &Path, tile: Tile, facts: &Facts, data: &[u8]) -> io::Result<()> {
-    let path = path(folder, tile);
-    let place = path.parent().unwrap_or(folder);
+pub fn write(path: &Path, facts: &Facts, data: &[u8]) -> io::Result<()> {
+    let place = path.parent().unwrap_or(path);
     fs::create_dir_all(place)?;
-    let new = place.join(format!(".{}-{}", tile.y, std::process::id()));
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let new = place.join(format!(".{name}-{}", std::process::id()));
     let mut file = fs::File::create(&new)?;
     let Facts {
         until,
@@ -220,17 +220,17 @@ mod tests {
             folder_of(&cache, "https://example.org/{z}/{x}-{y}.png")
         );
         let tile = Tile { z: 3, x: 2, y: 1 };
-        assert!(read(&folder, tile).is_none());
+        assert!(read(&path(&folder, tile)).is_none());
         let facts = Facts {
             until: NOW,
             etag: "\"e\"".into(),
             modified: String::new(),
         };
-        write(&folder, tile, &facts, b"one\ntwo").unwrap();
-        let cached = read(&folder, tile).unwrap();
+        write(&path(&folder, tile), &facts, b"one\ntwo").unwrap();
+        let cached = read(&path(&folder, tile)).unwrap();
         assert_eq!((cached.facts, &cached.data[..]), (facts, &b"one\ntwo"[..]));
         fs::write(path(&folder, tile), "something else\n").unwrap();
-        assert!(read(&folder, tile).is_none());
+        assert!(read(&path(&folder, tile)).is_none());
         fs::remove_dir_all(cache).unwrap();
     }
 
@@ -239,12 +239,12 @@ mod tests {
         let cache = test_folder("prune");
         for y in 0..10 {
             let tile = Tile { z: 5, x: 1, y };
-            write(&cache, tile, &Facts::default(), &[0; 1000]).unwrap();
+            write(&path(&cache, tile), &Facts::default(), &[0; 1000]).unwrap();
             let file = fs::File::options().write(true).open(path(&cache, tile));
             let written = UNIX_EPOCH + Duration::from_secs(NOW + y as u64);
             file.unwrap().set_modified(written).unwrap();
         }
-        let is_there = |y| read(&cache, Tile { z: 5, x: 1, y }).is_some();
+        let is_there = |y| read(&path(&cache, Tile { z: 5, x: 1, y })).is_some();
         prune(&cache, 1 << 20);
         assert!((0..10).all(is_there));
         prune(&cache, 6000);

@@ -7,6 +7,7 @@ use byo_kit::page::{Page, Part, cut, flag_if};
 use super::{APP, Maps, STOPS, Shelf};
 use crate::canvas::Canvas;
 use crate::geo;
+use crate::labels::Labels;
 use crate::web::{Mode, Route, Spot};
 
 /// Narrower windows have what is at the side at the bottom.
@@ -49,9 +50,11 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("out", "Zoom out", "Ctrl+-"),
             ("world", "Whole world", "Ctrl+0"),
             LINE,
-            ("dark-auto", "Dark if windows are", ""),
-            ("dark-always", "Always dark", ""),
-            ("dark-never", "Always light", ""),
+            ("style", "Map style", ""),
+            ("points", "Points of interest", ""),
+            ("dark", "Dark map", ""),
+            ("buildings", "Buildings", ""),
+            ("labels", "Labels", ""),
             LINE,
             ("toolbar", "Customize toolbar…", ""),
         ],
@@ -71,6 +74,24 @@ pub const MENUS: [(&str, &[Item]); 4] = [
         ],
     ),
 ];
+
+/// What there is to choose from in an item of the menu
+fn choices(name: &str) -> &'static [(&'static str, &'static str)] {
+    match name {
+        "style" => &[
+            ("standard", "Standard"),
+            ("quiet", "Quiet"),
+            ("classic", "Classic"),
+        ],
+        "points" => &[("none", "None"), ("few", "Few"), ("all", "All")],
+        "dark" => &[
+            ("auto", "If windows are"),
+            ("always", "Always"),
+            ("never", "Never"),
+        ],
+        _ => &[],
+    }
+}
 
 const ABSOLUTE: &str = "absolute flex-row items-center justify-center rounded-full";
 
@@ -110,6 +131,7 @@ pub fn window(page: &mut Page) {
         page.put_with("view", "body", &body, |page| {
             page.put_with("view", "map", &map, |page| {
                 Canvas::window(page);
+                Labels::window(page);
                 page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
                 page.view("over", "hidden", |_| ());
                 // Below the buttons, so that one can read them on anything
@@ -742,7 +764,7 @@ pub fn over(maps: &Maps) -> Vec<Part> {
     let credit = Part::new("view", "link-credit", |id, page| {
         let class = "shrink-0 px-1.5 py-0.5 flex-row rounded-md bg-raised/80";
         page.press(id, class, |page| {
-            page.text("credit-text", &maps.credit, "text-xs text-fg");
+            page.text("credit-text", maps.credit(), "text-xs text-fg");
         });
     });
     let note = match maps.note.is_empty() {
@@ -797,6 +819,8 @@ fn menus(maps: &Maps) -> Vec<Part> {
         "follow" => maps.is_following || maps.route().is_some(),
         "next" | "previous" => maps.is_following,
         "here" => !maps.is_locating,
+        // The classic map has all of that in its pictures.
+        "points" | "buildings" | "labels" => !maps.is_classic(),
         _ => true,
     };
     let menus = MENUS.iter().map(|(title, items)| {
@@ -817,12 +841,25 @@ fn menus(maps: &Maps) -> Vec<Part> {
                     let mut props = vec![val("label", label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                     props.extend(byo_kit::bar::standard(title, name));
-                    if let Some(dark) = name.strip_prefix("dark-") {
-                        props.push(val("type", "radio"));
-                        flag_if(&mut props, "checked", dark == maps.dark);
+                    if matches!(*name, "buildings" | "labels") {
+                        props.push(val("type", "checkbox"));
+                        flag_if(&mut props, "checked", maps.settings.is(name));
                     }
                     flag_if(&mut props, "disabled", !is_possible(name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
+                    let id = format!("menu-{name}");
+                    let choices = choices(name);
+                    if choices.is_empty() {
+                        page.put("menu-item", &id, &props);
+                        continue;
+                    }
+                    let key = if *name == "dark" { "dark-map" } else { *name };
+                    page.put_with("menu-item", &id, &props, |page| {
+                        for (value, label) in choices {
+                            let mut props = vec![val("label", *label), val("type", "radio")];
+                            flag_if(&mut props, "checked", maps.settings.get(key) == *value);
+                            page.put("menu-item", &format!("{id}-{value}"), &props);
+                        }
+                    });
                 }
             });
         })

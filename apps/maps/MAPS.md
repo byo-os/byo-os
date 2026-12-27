@@ -1,7 +1,7 @@
 # Maps
 
 `byo-maps` (`org.byo.Maps`) shows the map that the people of [OpenStreetMap](https://www.openstreetmap.org) make, finds
-places on it, and the way from one to another. It opens `geo:` links, such as those of addresses in Contacts.
+places on it, and the way from one to another. It draws the map itself, from the data that [OpenFreeMap](https://openfreemap.org) gives away. It opens `geo:` links, such as those of addresses in Contacts.
 
 ## What is sent, and to whom
 
@@ -10,10 +10,18 @@ all that is sent afterwards:
 
 | When | What | To |
 |---|---|---|
-| A part of the map can be seen that isn't in the cache, or is old there | The numbers of its tiles, so roughly which place it is, and how close | `tile.openstreetmap.org` |
+| A part of the map can be seen that isn't in the cache, or is old there | The numbers of its tiles, so roughly which place it is, and how close | `tiles.openfreemap.org`, or `tile.openstreetmap.org` with the style *Classic* |
+| The same, once a day | Where the newest tiles are. Nothing about the place | `tiles.openfreemap.org` |
 | Enter in the search field, or a `geo:` link with a text | The text, which languages the names should be in, and what can be seen, rounded to whole degrees | `nominatim.openstreetmap.org` |
 | *What is here?* | Exactly that point, and the languages | `nominatim.openstreetmap.org` |
 | Directions have a start and a destination, or *New route from here* | Exactly these points and the stops in between, and whether it is for a car, a bicycle or on foot | `routing.openstreetmap.de` |
+
+**Who learns which places someone looks at.** That is OpenFreeMap now, a small project of its own, and not the
+OpenStreetMap Foundation, whose pictures the app had before. Its tiles come through the network of Cloudflare, which can see
+the same. OpenFreeMap says that it needs no account and no key, and sets no cookies. With *Settings… › Map style › Classic*, only the Foundation
+is asked, and with `vector-tiles`, any other server. If OpenFreeMap is there but gives nothing, the app
+shows the classic map until it is started again or someone chooses a style, and says so. The Foundation is asked then. That doesn't happen if the
+computer is offline.
 
 **The last three ask first.** Before the first request to one of these servers, a sheet says what would be sent and to whom, and
 nothing is sent before someone presses *Search* or *Get directions*. *Cancel* sends nothing, and it asks again the next time.
@@ -53,9 +61,14 @@ the address on the network.
 They are run by volunteers with donated money, and everyone can use them within these rules, which were read in December 2026.
 They can change, and access can end at any time, so all addresses are [settings](#settings).
 
-**Tiles**, from the [policy of the OpenStreetMap Foundation](https://operations.osmfoundation.org/policies/tiles/):
+**Data**, from [OpenFreeMap](https://openfreemap.org): there are no limits, and no key. It asks to say who has made the map, which is always at the
+bottom right. Its tiles have an address with the date of their data, which changes each week. So the app never
+has it written down, but reads it from the TileJSON file, at most once a day. If that isn't there, an older one is still good. Tiles are kept
+for a week, and then it asks whether there is something newer.
 
-- `© OpenStreetMap contributors` always is at the bottom right, and opens the page about it.
+**Pictures**, from the [policy of the OpenStreetMap Foundation](https://operations.osmfoundation.org/policies/tiles/):
+
+- `© OpenStreetMap contributors` always is at the bottom right, and opens the page about it, whatever the style.
 - The name of the app is in every request.
 - Tiles are kept for as long as the server says, or 7 days if it doesn't, and then it is only asked whether there is something
   newer (`If-None-Match`).
@@ -90,12 +103,18 @@ never asks for another route by itself, only with *New route from here*. Without
 
 ## Settings
 
-In the domain `maps`. The app has a sheet for the last six (Ctrl+,). The servers are set with
+In the domain `maps`. The app has a window for all but the servers (Ctrl+,). Those are set with
 `byo-settings write maps …` or the config editor:
 
 | Key | | Without it |
 |---|---|---|
-| `tiles` | Where tiles are, with `{z}`, `{x}` and `{y}` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` |
+| `style` | `standard`, `quiet` (only gray) or `classic` (pictures from `tiles`), also in the menu *View*, as are the next three | `standard` |
+| `points` | Points of interest: `none`, `few` (stations, airports, hospitals, sights) or `all` | `few` |
+| `buildings` | Whether they are on the map | `true` |
+| `labels` | The same for names | `true` |
+| `vector-tiles` | Where the data of the map is: a TileJSON file, or an address with `{z}`, `{x}` and `{y}` | `https://tiles.openfreemap.org/planet` |
+| `vector-tiles-credit` | Who has made it | `OpenFreeMap © OpenMapTiles © OpenStreetMap contributors` |
+| `tiles` | Where the pictures of the classic map are, with `{z}`, `{x}` and `{y}` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` |
 | `tiles-credit` | Who has made them. Other servers need something else here | `© OpenStreetMap contributors` |
 | `tiles-max-zoom` | The highest level that it has | `19` |
 | `search` | A server with Nominatim | `https://nominatim.openstreetmap.org` |
@@ -107,7 +126,9 @@ In the domain `maps`. The app has a sheet for the last six (Ctrl+,). The servers
 | `search-allowed` | The computer that may be asked for places without a question, or `ask` | `ask` |
 | `routes-allowed` | The same for directions | `ask` |
 
-Tiles have to be pictures (PNG, JPEG or WebP) with 256 pixels on each side, in the usual projection.
+Pictures have to be PNG, JPEG or WebP with 256 pixels on each side, in the usual projection. Data has to be in the
+[format of Mapbox](https://github.com/mapbox/vector-tile-spec) with the layers of [OpenMapTiles](https://openmaptiles.org/schema/),
+up to level 14.
 
 ## With the hands and the keyboard
 
@@ -133,26 +154,50 @@ The map can't be turned, as the names on it would be upside down.
 
 ## How it is drawn
 
-**Pictures instead of shapes.** There also are *vector* tiles, with the shapes and names of what is on the map. With
-those, names are sharp at every size and could have the font of the desktop. But to draw them, one needs a renderer with
-styles, labels that don't cover each other, and all scripts of the world, which is far more than this app. Free ones
-are from [OpenFreeMap](https://openfreemap.org) and `vector.openstreetmap.org`. Pictures are good enough for a map to look
-something up on, but they are a bit blurred between two zoom levels, and on displays with a high density.
+**Tiles** (`mvt.rs`, `shapes.rs`). What comes from the server are shapes: streets, water, parks, houses, and points with names. Only
+what is in a row of `style.rs` is kept. A tile of ours has the data of the level above it, as with that of its own level, there would be too much on
+it. So 4 of them share a file, and from level 15 on, all are made from those of level 14.
+
+**Pictures** (`paint.rs`, `painters.rs`). Up to 4 threads draw them with `tiny-skia`, in as many pixels as the display has,
+and only for whole levels. In between, they are scaled. Houses are in pictures of their own in front of the ground, so they can be hidden or
+drawn again by themselves. Their heights are kept, too, but not used yet. Only the data is on the disk.
+If the colors change, everything is drawn again without asking anyone.
+
+**Style** (`style.rs`). Colors and rows with what there is, from which level on, how wide and how large: whoever wants to change
+the map only has to change these. There are four sets of colors: light, dark, and both of them in gray.
+
+**Names** (`labels.rs`) are `text` objects in front of the pictures, so they are sharp, have the font of the desktop, and are cut off
+nowhere. They are chosen for all that can be seen: the rows of `style.rs` say what is more important, and what would cover something else
+is left out. At most 80 are there. They stay while the map moves, and others fade in at the edges. Streets have theirs along a straight part, if there is one that is
+long enough. The names are in the language of the computer if there are any, and otherwise what people there call it.
+
+- Nobody tells an app how wide a text is before it is drawn, so that is guessed, and a bit more than it needs.
+- The line around them in the color of the ground is the `outline` of the view that all of them are in, as `text` has none.
+- Points can be clicked, and are chosen like something that was looked for. That asks nobody.
 
 **Views instead of a buffer.** Each tile is a `view` with an uploaded image, and all of a zoom level are in one view without a size.
 While the map moves, the app only changes `translate-x`, `translate-y` and `scale` of that one, once per frame
-(`?frame`), and the GPU does the rest. With a [`buffer`](../../system/compositor/BUFFERS.md), the app would have to scale and draw all
-pixels itself each time. That is right for videos and games, but here everything stays the same except for its place.
+(`?frame`), and the GPU does the rest.
 
 - Until a tile is there, the next larger or smaller ones are shown in its place (`tiles.rs`). So there are no holes when zooming.
-- 320 tiles are kept in memory, which is 80 MB, those that were seen last. The compositor has them, not the app.
-- A route is drawn as at most 500 thin, turned views (`line.rs`), with only as many corners as one can see.
-- For a dark map, the pictures are turned from light to dark once when they are loaded, but keep their hue, so water stays blue.
+- 160 MB of pictures are kept in memory, those that were seen last. The compositor has them, not the app. The data of 40 tiles is kept in
+  the app, besides that of what can be seen.
+- A route is drawn as at most 500 thin, turned views (`line.rs`), with only as many corners as one can see. It is below the names.
+- For a dark classic map, the pictures are turned from light to dark once when they are loaded, but keep their hue, so water stays blue.
+
+`BYO_MAPS_PICTURES=/tmp/maps cargo test -p byo-maps how_fast -- --nocapture` says how long drawing takes, and writes
+some pictures there.
 
 **`curl` instead of a library.** It is on every Mac and Linux computer, has HTTP/2, knows the proxies and certificates of the
 system, and gets its own process. All that it is told goes through its stdin, and settings of the user (`~/.curlrc`) don't count.
 
+## Data in the repository
+
+`tests/14-7327-4429.pbf.gz` is a tile with the village Vík in Iceland, for the tests. It isn't in the program. It is
+© OpenStreetMap contributors, under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), from
+OpenFreeMap, with the schema © [OpenMapTiles](https://openmaptiles.org/).
+
 ## What there isn't
 
-Public transport, traffic, a voice that says where to go, opening hours, maps without
+Buildings in 3D, house numbers, public transport, traffic, a voice that says where to go, opening hours, maps without
 a network, changing the map, and suggestions while typing.

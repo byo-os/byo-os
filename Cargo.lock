@@ -2772,8 +2772,10 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "flate2",
  "jiff",
  "serde_json",
+ "tiny-skia 0.12.0",
  "tokio",
  "tracing",
  "tracing-subscriber",

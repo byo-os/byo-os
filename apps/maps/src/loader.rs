@@ -14,6 +14,7 @@ use std::time::{Duration, Instant};
 use byo_kit::icons::Picture;
 
 use crate::cache::{self, Facts};
+use crate::shapes::Shapes;
 use crate::tiles::Tile;
 
 /// Who we are, for those who run the servers. It says nothing about the person who uses it.
@@ -29,13 +30,38 @@ const LARGEST: &str = "2000000";
 const OFFLINE: Duration = Duration::from_secs(10);
 const BUSY: Duration = Duration::from_secs(60);
 const REFUSED: Duration = Duration::from_secs(3600);
+/// The address of tiles with shapes changes each week, with their data. So it is looked up once a day, or a bit
+/// later if that didn't work. In seconds
+const DAY: u64 = 86400;
+const LATER: Duration = Duration::from_secs(600);
+/// They would be good forever, as newer ones have another address.
+const WEEK: u64 = 7 * DAY;
+
+/// What a server gives
+#[derive(Debug, Clone, PartialEq)]
+pub enum Kind {
+    /// Whether to make them dark
+    Pictures { is_dark: bool },
+    /// The languages that names should be in, the best first
+    Shapes { languages: Vec<String> },
+}
+
+impl Default for Kind {
+    fn default() -> Self {
+        Self::Pictures { is_dark: false }
+    }
+}
 
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Server {
-    /// With `{z}`, `{x}` and `{y}`
+    /// With `{z}`, `{x}` and `{y}`, or where a file (TileJSON) is that says this
     pub url: String,
-    /// Whether to make its pictures dark
-    pub is_dark: bool,
+    pub kind: Kind,
+}
+
+pub enum Content {
+    Picture(Picture),
+    Shapes(Arc<Shapes>),
 }
 
 pub enum News {
@@ -43,10 +69,15 @@ pub enum News {
     Tile {
         tile: Tile,
         generation: u64,
-        picture: Option<Picture>,
+        content: Option<Content>,
     },
-    /// Something is wrong, or not any more.
-    Trouble(&'static str),
+    /// Something is wrong, or not any more if the text is empty.
+    Trouble {
+        text: &'static str,
+        generation: u64,
+        /// The server is there, but gives us nothing.
+        is_lasting: bool,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -211,12 +242,20 @@ fn darken(picture: &mut Picture) {
     }
 }
 
-fn decode(data: &[u8], is_dark: bool) -> Option<Picture> {
-    let mut picture = byo_kit::icons::decode(data, 1024)?;
-    if is_dark {
-        darken(&mut picture);
+fn decode(tile: Tile, data: &[u8], kind: &Kind) -> Option<Content> {
+    match kind {
+        Kind::Pictures { is_dark } => {
+            let mut picture = byo_kit::icons::decode(data, 1024)?;
+            if *is_dark {
+                darken(&mut picture);
+            }
+            Some(Content::Picture(picture))
+        }
+        Kind::Shapes { languages } => {
+            let shapes = Shapes::read(tile, data, languages)?;
+            Some(Content::Shapes(shapes.into()))
+        }
     }
-    Some(picture)
 }
 
 /// Looks for tiles in the cache.
@@ -231,16 +270,17 @@ fn look(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
         };
         let (server, generation) = (queue.server.clone(), queue.generation);
         drop(queue);
-        let cached = cache::read(&cache::folder_of(cache, &server.url), tile);
+        let folder = cache::folder_of(cache, &server.url);
+        let cached = cache::read(&cache::path(&folder, tile));
         let is_good = cached
             .as_ref()
             .is_some_and(|c| c.facts.until > cache::now());
-        let picture = cached.and_then(|c| decode(&c.data, server.is_dark));
+        let content = cached.and_then(|c| decode(tile, &c.data, &server.kind));
         let mut queue = lock(shared);
         if queue.generation != generation {
             continue;
         }
-        let state = match (&picture, is_good) {
+        let state = match (&content, is_good) {
             (None, _) => State::Missing,
             (Some(_), true) => State::Done,
             (Some(_), false) => State::Old,
@@ -250,11 +290,11 @@ fn look(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
         if state != State::Done {
             shared.1.notify_all();
         }
-        if picture.is_some() {
+        if content.is_some() {
             tell(News::Tile {
                 tile,
                 generation,
-                picture,
+                content,
             });
         }
     }
@@ -263,6 +303,7 @@ fn look(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
 /// Asks the server for tiles.
 fn load(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
     let mut had_trouble = false;
+    let mut known = None;
     loop {
         let mut queue = lock(shared);
         let tiles = loop {
@@ -287,18 +328,25 @@ fn load(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
         let folder = cache::folder_of(cache, &server.url);
         let old: Vec<Option<Facts>> = tiles
             .iter()
-            .map(|t| cache::read(&folder, *t).map(|c| c.facts))
+            .map(|t| cache::read(&cache::path(&folder, *t)).map(|c| c.facts))
             .collect();
         let mut trouble = None;
         let mut answered = vec![false; tiles.len()];
-        ask(&server, &folder, &tiles, &old, |i, status, place| {
+        let mut went_well = false;
+        let is_packed = matches!(server.kind, Kind::Shapes { .. });
+        let mut learn = |i: usize, status: u16, place: Place| {
             let (Some(tile), Some(answered)) = (tiles.get(i), answered.get_mut(i)) else {
                 return;
             };
             *answered = true;
-            let answer = Answer::of(status);
+            let mut answer = Answer::of(status);
+            let content = take(&server, &folder, *tile, &answer, place);
+            if answer == Answer::New && content.is_none() {
+                // Such as the page of a hotel that wants a password first
+                answer = Answer::Busy;
+            }
+            went_well |= answer.trouble().is_none();
             trouble = answer.trouble().or(trouble);
-            let picture = take(&server, &folder, *tile, &answer, place);
             let mut queue = lock(shared);
             if queue.generation != generation {
                 return;
@@ -308,15 +356,26 @@ fn load(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
                 None => drop(queue.states.insert(*tile, State::Done)),
             }
             drop(queue);
-            if picture.is_some() || answer == Answer::None {
+            if content.is_some() || answer == Answer::None {
                 tell(News::Tile {
                     tile: *tile,
                     generation,
-                    picture,
+                    content,
                 });
             }
-        });
-        if answered.contains(&false) {
+        };
+        let refusal = match address(&server.url, &folder, &mut known) {
+            Ok(url) => {
+                let urls: Vec<String> = tiles.iter().map(|t| url_of(&url, *t)).collect();
+                ask(&urls, is_packed, &folder, &old, &mut learn);
+                None
+            }
+            Err(answer) => Some(answer),
+        };
+        let is_offline = refusal.is_none() && answered.contains(&false);
+        if let Some(answer) = &refusal {
+            trouble = answer.trouble();
+        } else if is_offline {
             // There is no curl, or it has ended early.
             trouble = trouble.or(Answer::Offline.trouble());
         }
@@ -328,13 +387,94 @@ fn load(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
             queue.blocked = trouble.map(|(time, _)| Instant::now() + time);
         }
         drop(queue);
-        match trouble {
-            Some((_, text)) => tell(News::Trouble(text)),
-            None if had_trouble => tell(News::Trouble("")),
-            None => {}
+        let is_lasting = trouble.is_some_and(|(time, _)| time != OFFLINE) && !went_well;
+        if trouble.is_some() || had_trouble {
+            tell(News::Trouble {
+                text: trouble.map_or("", |(_, text)| text),
+                generation,
+                is_lasting,
+            });
         }
         had_trouble = trouble.is_some();
     }
+}
+
+/// Where the tiles are now
+struct Address {
+    server: String,
+    url: String,
+    until: Instant,
+}
+
+/// The first address in a TileJSON file, if it is one that can be used
+fn read_address(data: &[u8]) -> Option<String> {
+    let all: serde_json::Value = serde_json::from_slice(data).ok()?;
+    let url = all.get("tiles")?.get(0)?.as_str()?;
+    let is_whole = ["{z}", "{x}", "{y}"].iter().all(|part| url.contains(part));
+    (is_whole && schemes(url).is_some()).then(|| url.to_owned())
+}
+
+/// The address of tiles, with `{z}` and so on. If it can't be looked up, an older one is still good.
+fn address(server: &str, folder: &Path, known: &mut Option<Address>) -> Result<String, Answer> {
+    if server.contains("{z}") {
+        return Ok(server.to_owned());
+    }
+    let now = Instant::now();
+    if let Some(known) = known
+        .as_ref()
+        .filter(|k| k.server == server && now < k.until)
+    {
+        return Ok(known.url.clone());
+    }
+    let path = folder.join("tiles.json");
+    let cached = cache::read(&path);
+    let is_good = cached
+        .as_ref()
+        .is_some_and(|c| c.facts.until > cache::now());
+    let cached = cached.and_then(|c| read_address(&c.data));
+    let mut answer = Answer::Offline;
+    let mut new = None;
+    if !is_good || cached.is_none() {
+        ask(
+            &[server.to_owned()],
+            false,
+            folder,
+            &[None],
+            |_, status, place| {
+                answer = Answer::of(status);
+                let data = fs::read(place.body).ok().filter(|_| answer == Answer::New);
+                new = data.and_then(|data| Some((read_address(&data)?, data)));
+            },
+        );
+        if let Some((_, data)) = &new {
+            let facts = Facts {
+                until: cache::now() + DAY,
+                ..Facts::default()
+            };
+            if let Err(e) = cache::write(&path, &facts, data) {
+                tracing::warn!("can't keep where the tiles are: {e}");
+            }
+        }
+    }
+    let is_new = is_good || new.is_some();
+    let Some(url) = new.map(|(url, _)| url).or(cached) else {
+        // It isn't what it should be.
+        return Err(match answer.trouble() {
+            Some(_) => answer,
+            None => Answer::Refused,
+        });
+    };
+    let time = if is_new {
+        Duration::from_secs(DAY)
+    } else {
+        LATER
+    };
+    *known = Some(Address {
+        server: server.to_owned(),
+        url: url.clone(),
+        until: now + time,
+    });
+    Ok(url)
 }
 
 /// Where curl puts an answer, and what it was
@@ -350,23 +490,31 @@ fn take(
     tile: Tile,
     answer: &Answer,
     place: Place,
-) -> Option<Picture> {
+) -> Option<Content> {
     let headers = fs::read(place.headers).unwrap_or_default();
-    let facts = || Facts::read(&String::from_utf8_lossy(&headers), cache::now());
+    let facts = || {
+        let now = cache::now();
+        let mut facts = Facts::read(&String::from_utf8_lossy(&headers), now);
+        if matches!(server.kind, Kind::Shapes { .. }) {
+            facts.until = facts.until.min(now + WEEK);
+        }
+        facts
+    };
+    let path = cache::path(folder, tile);
     let store = |facts: &Facts, data: &[u8]| {
-        if let Err(e) = cache::write(folder, tile, facts, data) {
+        if let Err(e) = cache::write(&path, facts, data) {
             tracing::warn!("can't keep a tile: {e}");
         }
     };
     match answer {
         Answer::New => {
             let data = fs::read(place.body).ok()?;
-            let picture = decode(&data, server.is_dark)?;
+            let content = decode(tile, &data, &server.kind)?;
             store(&facts(), &data);
-            Some(picture)
+            Some(content)
         }
         Answer::Same => {
-            let old = cache::read(folder, tile)?;
+            let old = cache::read(&path)?;
             let mut new = facts();
             if new.etag.is_empty() && new.modified.is_empty() {
                 (new.etag, new.modified) = (old.facts.etag, old.facts.modified);
@@ -404,16 +552,12 @@ pub fn schemes(url: &str) -> Option<&'static str> {
 }
 
 /// What curl should do, in the format of its settings. It says how each one went at once, with its
-/// place in the list, on stderr, as it doesn't wait there until there is more.
-fn config(
-    server: &str,
-    scheme: &str,
-    work: &Path,
-    tiles: &[Tile],
-    old: &[Option<Facts>],
-) -> String {
+/// place in the list, on stderr, as it doesn't wait there until there is more. Nothing if one of them isn't
+/// encrypted
+fn config(urls: &[String], is_packed: bool, work: &Path, old: &[Option<Facts>]) -> Option<String> {
     let mut all = String::new();
-    for (i, (tile, old)) in tiles.iter().zip(old).enumerate() {
+    for (i, (url, old)) in urls.iter().zip(old).enumerate() {
+        let scheme = schemes(url)?;
         if i > 0 {
             all += "next\n";
         }
@@ -429,13 +573,17 @@ fn config(
             format!("proto = {}", quoted(scheme)),
             format!("proto-redir = {}", quoted(scheme)),
             format!("user-agent = {}", quoted(AGENT)),
-            format!("url = {}", quoted(&url_of(server, *tile))),
+            format!("url = {}", quoted(url)),
             format!("output = {}", file("body")),
             format!("dump-header = {}", file("head")),
             format!("write-out = \"%{{stderr}}{i} %{{http_code}}\\n\""),
         ];
         all += &lines.join("\n");
         all.push('\n');
+        if is_packed {
+            // They are kept as they come, so `compressed`, with which curl unpacks them, isn't the right thing.
+            all += "header = \"Accept-Encoding: gzip\"\n";
+        }
         let facts = old.iter().flat_map(|f| {
             [
                 ("If-None-Match", &f.etag),
@@ -446,20 +594,20 @@ fn config(
             all += &format!("header = {}\n", quoted(&format!("{name}: {value}")));
         }
     }
-    all
+    Some(all)
 }
 
 fn ask(
-    server: &Server,
+    urls: &[String],
+    is_packed: bool,
     folder: &Path,
-    tiles: &[Tile],
     old: &[Option<Facts>],
     mut tell: impl FnMut(usize, u16, Place),
 ) {
-    let Some(scheme) = schemes(&server.url) else {
+    let work = folder.join(format!(".new-{}", std::process::id()));
+    let Some(config) = config(urls, is_packed, &work, old) else {
         return tracing::warn!("the address of the map server isn't encrypted");
     };
-    let work = folder.join(format!(".new-{}", std::process::id()));
     if let Err(e) = fs::create_dir_all(&work) {
         return tracing::warn!("can't write to {}: {e}", work.display());
     }
@@ -475,7 +623,6 @@ fn ask(
         Err(e) => return tracing::warn!("can't start curl: {e}"),
     };
     if let Some(mut stdin) = child.stdin.take() {
-        let config = config(&server.url, scheme, &work, tiles, old);
         drop(stdin.write_all(config.as_bytes()));
     }
     if let Some(stderr) = child.stderr.take() {
@@ -564,7 +711,10 @@ mod tests {
         let work = Path::new("/tmp/a b");
         let old = [None, Some(facts)];
         let server = "https://example.org/{z}/{x}/{y}.png";
-        let config = config(server, "=https", work, &[tile(1), tile(2)], &old);
+        let urls = [1, 2].map(|x| url_of(server, tile(x)));
+        let packed = config(&urls, true, work, &old).unwrap();
+        assert_eq!(packed.matches("Accept-Encoding: gzip").count(), 2);
+        let config = config(&urls, false, work, &old).unwrap();
         let (first, second) = config.split_once("next\n").unwrap();
         assert!(first.contains("url = \"https://example.org/4/1/0.png\"\n"));
         assert!(first.contains("output = \"/tmp/a b/0.body\"\n"));
@@ -589,6 +739,39 @@ mod tests {
         ] {
             assert_eq!(schemes(wrong), None, "{wrong}");
         }
+    }
+
+    #[test]
+    fn where_the_tiles_are() {
+        let file = |url: &str| format!(r#"{{"tiles":["{url}"],"maxzoom":14}}"#).into_bytes();
+        let url = "https://example.org/20261220/{z}/{x}/{y}.pbf";
+        assert_eq!(read_address(&file(url)).as_deref(), Some(url));
+        assert_eq!(read_address(&file("http://example.org/{z}/{x}/{y}")), None);
+        assert_eq!(read_address(&file("https://example.org/{z}")), None);
+        assert_eq!(read_address(b"<html>"), None);
+
+        let folder = std::env::temp_dir().join(format!("byo-maps-address-{}", std::process::id()));
+        let facts = |until| Facts {
+            until,
+            ..Facts::default()
+        };
+        let path = folder.join("tiles.json");
+        cache::write(&path, &facts(cache::now() + 1000), &file(url)).unwrap();
+        let mut known = None;
+        let server = "https://example.org/planet";
+        assert_eq!(address(server, &folder, &mut known).unwrap(), url);
+        // An older one is better than none. Without encryption, nobody is asked.
+        let server = "http://example.org/planet";
+        cache::write(&path, &facts(0), &file(url)).unwrap();
+        assert_eq!(address(server, &folder, &mut known).unwrap(), url);
+        fs::remove_dir_all(&folder).unwrap();
+        assert_eq!(
+            address(server, &folder, &mut known).unwrap(),
+            url,
+            "it is known"
+        );
+        assert_eq!(address(server, &folder, &mut None), Err(Answer::Offline));
+        drop(fs::remove_dir_all(&folder));
     }
 
     #[test]
