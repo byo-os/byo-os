@@ -475,6 +475,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
     if replace {
         node.order_prop = None;
         node.class_order = None;
+        node.z = 0;
     }
     for prop in props {
         let value = match prop {
@@ -484,6 +485,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         match prop.key() {
             "order" => node.order_prop = value.and_then(|v| v.parse().ok()),
             "class" => node.class_order = value.and_then(class_order),
+            "z" => node.z = value.and_then(|v| v.parse().ok()).unwrap_or(0),
             _ => {}
         }
     }
@@ -493,6 +495,8 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
     // Objects without a parent aren't laid out with others, but may cover them.
     if is_root && world.get::<Node>(entity).is_some() {
         world.entity_mut(entity).insert(ZIndex(order));
+    } else if !is_root {
+        tree::lift(world, entity);
     }
     match kind.as_str() {
         "view" => set_component::<ViewProps>(world, entity, props, replace),

@@ -41,6 +41,8 @@ pub struct ByoNode {
     pub order: i32,
     pub order_prop: Option<i32>,
     pub class_order: Option<i32>,
+    /// Those with more are in front of their siblings, wherever they are in the layout.
+    pub z: i32,
     pub parent: Option<Entity>,
     /// Children in document order.
     pub children: Vec<Entity>,
@@ -54,6 +56,7 @@ impl ByoNode {
             order: 0,
             order_prop: None,
             class_order: None,
+            z: 0,
             parent: None,
             children: Vec::new(),
         }
@@ -110,6 +113,19 @@ fn container(world: &World, parent: Entity, child: Entity) -> Entity {
     }
 }
 
+/// Put something in a parent in front of its siblings, or behind them, as its `z` says.
+pub fn lift(world: &mut World, entity: Entity) {
+    let z = world.get::<ByoNode>(entity).map_or(0, |n| n.z);
+    let had = world.get::<ZIndex>(entity).map_or(0, |z| z.0);
+    if z == had || world.get::<Node>(entity).is_none() {
+        return;
+    }
+    match z {
+        0 => world.entity_mut(entity).remove::<ZIndex>(),
+        z => world.entity_mut(entity).insert(ZIndex(z)),
+    };
+}
+
 /// Make `child` the last child of `parent`, taking it out of the parent it has.
 /// The caller makes sure that `parent` isn't inside `child`.
 pub fn attach(world: &mut World, child: Entity, parent: Entity) {
@@ -126,6 +142,7 @@ pub fn attach(world: &mut World, child: Entity, parent: Entity) {
         .entity_mut(child)
         .remove::<ZIndex>()
         .insert(ChildOf(container));
+    lift(world, child);
     place_layer(world, child);
 }
 

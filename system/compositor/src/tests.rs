@@ -1038,6 +1038,23 @@ fn order_at_the_top_level_decides_what_is_on_top() {
 }
 
 #[test]
+fn in_front_of_siblings() {
+    let mut app = app();
+    send(&mut app, "+view p { +view a z=1 +view b +layer l z=2 }");
+    let z = |app: &App, id: &str| {
+        let entity = app.world().resource::<IdMap>().get_entity(id).unwrap();
+        app.world().get::<ZIndex>(entity).map(|z| z.0)
+    };
+    assert_eq!((z(&app, "a"), z(&app, "b")), (Some(1), None));
+    // It is still the first one in the layout.
+    assert_eq!(show(&app, "p"), "p(a b l)");
+    send(&mut app, "@view a ~z");
+    assert_eq!(z(&app, "a"), None);
+    send(&mut app, "@view a z=3 +view q { +view a z=3 }");
+    assert_eq!(z(&app, "a"), Some(3));
+}
+
+#[test]
 fn order_from_class() {
     let mut app = app();
     send(
