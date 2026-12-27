@@ -49,7 +49,7 @@ pub const MENUS: [(&str, &[Entry]); 4] = [
             ("refresh", "Refresh", "Ctrl+R"),
             LINE,
             ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("full", "Enter Full Screen", "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -772,7 +772,11 @@ fn entries(app: &App, start: &str, title: &str, entries: &[Entry], page: &mut Pa
             page.put("menu-item", &format!("line-{start}-{title}-{i}"), &line);
             continue;
         }
-        let mut props = vec![val("label", *label)];
+        let label = match *name {
+            "full" if app.is_full => "Exit Full Screen",
+            _ => label,
+        };
+        let mut props = vec![val("label", label)];
         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
         // “Delete” would say less.
         props.extend(byo_kit::bar::standard(title, name).filter(|_| *name != "delete"));

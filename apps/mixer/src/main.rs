@@ -111,7 +111,7 @@ struct App {
     /// What someone has started this for
     first_mode: Option<Mode>,
     is_open: bool,
-    is_full: bool,
+    pub is_full: bool,
     /// The first stream of each app whose streams are shown one by one
     open: HashSet<String>,
 

@@ -42,7 +42,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("channels", "Show Channels", "Ctrl+Shift+E"),
             LINE,
             ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("full", "Enter Full Screen", "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -703,7 +703,11 @@ fn titles(app: &App) -> Vec<Part> {
                         page.put("menu-item", &format!("line-{title}-{i}"), &line);
                         continue;
                     }
-                    let mut props = vec![val("label", *label)];
+                    let label = match *name {
+                        "full" if app.is_full => "Exit Full Screen",
+                        _ => label,
+                    };
+                    let mut props = vec![val("label", label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                     if let Some(is_on) = is_on(app, name) {
                         let is_mode = Mode::by_name(name).is_some();

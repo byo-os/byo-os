@@ -80,7 +80,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("refresh", "Refresh", "F5"),
             LINE,
             ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("full", "Enter Full Screen", "Ctrl+Alt+F"),
         ],
     ),
 ];

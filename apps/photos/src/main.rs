@@ -1762,7 +1762,7 @@ impl App {
             return;
         };
         self.page(|page| {
-            Alert::new("Rename Place")
+            Alert::new("Rename this place")
                 .field(&group.name, "Name")
                 .button("rename", "Rename")
                 .cancel()

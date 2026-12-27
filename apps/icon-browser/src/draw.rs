@@ -39,7 +39,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         &[
             ("copy-name", "Copy Name", "Ctrl+C"),
             ("copy-line", "Copy as Command", "Ctrl+Shift+C"),
-            ("copy-picture", "Copy Image", "Ctrl+P"),
+            ("copy-picture", "Copy Image", "Ctrl+Alt+C"),
             LINE,
             ("find", "Find…", "Ctrl+F"),
         ],
@@ -61,7 +61,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
 const POPUP: [Item; 8] = [
     ("copy-name", "Copy Name", "Ctrl+C"),
     ("copy-line", "Copy as Command", "Ctrl+Shift+C"),
-    ("copy-picture", "Copy Image", "Ctrl+P"),
+    ("copy-picture", "Copy Image", "Ctrl+Alt+C"),
     ("save", "Save Image…", "Ctrl+S"),
     ("share", share::LABEL, ""),
     LINE,
@@ -280,7 +280,7 @@ fn bar(app: &App) -> Vec<Part> {
     all.push(hidden(
         "save",
         "sf:square.and.arrow.down fd:document-save",
-        "Save Image",
+        "Save Image…",
     ));
     all.push(hidden(
         "folder",
@@ -314,7 +314,7 @@ fn top(app: &App) -> Vec<Part> {
         }),
     ];
     if app.is_narrow() && !app.text.is_empty() {
-        let label = format!("Show {} icons", thousands(app.shown.len()));
+        let label = format!("Show {} Icons", thousands(app.shown.len()));
         all.push(Part::new("button", "do-results", |_, page| {
             do_button("results", &label, app.shown.is_empty(), page);
         }));

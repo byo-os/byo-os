@@ -148,7 +148,7 @@ fn copying() {
     );
     assert!(parse(line).is_ok());
 
-    let out = t.send("!keydown 2 body key=p mod-meta seat=c:s");
+    let out = t.send("!keydown 2 body key=c code=KeyC mod-meta mod-alt seat=c:s");
     has_all(&out, &["?picture ", "size=128"]);
     let out = t.answer(&out, "?picture", "type=image/png data=\"iVBORw0KGgo=\"");
     has_all(&out, &["types=image/png", "name=doc.on.doc.png"]);

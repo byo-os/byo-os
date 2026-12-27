@@ -93,7 +93,7 @@ struct App {
     /// In seconds
     now: i64,
     is_open: bool,
-    is_full: bool,
+    pub is_full: bool,
     width: f64,
     lists: Lists,
     store: Store,
