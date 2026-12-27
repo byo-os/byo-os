@@ -85,7 +85,11 @@ pub fn question(of: &Question, page: &mut Page) {
                 1 => "There is one more question.".to_owned(),
                 n => format!("There are {n} more questions."),
             };
-            page.text(&format!("more-{number}"), &more, PROGRAM);
+            // An empty text would still be as high as a line.
+            let class = if of.more == 0 { "hidden" } else { "" };
+            page.view(&format!("more-box-{number}"), class, |page| {
+                page.text(&format!("more-{number}"), &more, PROGRAM);
+            });
         });
     });
 }

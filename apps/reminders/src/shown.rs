@@ -335,7 +335,7 @@ impl View<'_> {
             Some((byo_kit::find::rank(&texts, self.text)?, i))
         };
         let mut found: Vec<_> = (0..self.todos.len()).filter_map(find).collect();
-        found.sort_by_key(|(rank, i)| (self.todos[*i].is_done, *rank));
+        found.sort_by_key(|(rank, i)| (self.todos[*i].is_done, std::cmp::Reverse(*rank)));
         let row = |(_, at)| Row::Todo { at, depth: 0 };
         found.into_iter().map(row).collect()
     }

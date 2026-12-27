@@ -599,3 +599,12 @@ fn crashes() {
         "-notification crash4",
     );
 }
+
+#[test]
+fn panels_are_not_apps_that_run() {
+    let mut t = Test::new();
+    let out = t.send("+window-info w:1 window=other:1 app-id=org.a.Own order=1 unlisted");
+    has_no(&out, "running");
+    let out = t.send("+window-info w:2 window=other:2 app-id=org.a.Own order=2");
+    has(&out, "running");
+}

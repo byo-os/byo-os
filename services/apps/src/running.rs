@@ -177,10 +177,11 @@ impl Apps {
         said.or_else(placed).or_else(|| self.started_app(object))
     }
 
-    /// The `window-info` objects of an app, the one in front last. Dialogs aren't windows.
+    /// The `window-info` objects of an app, the one in front last. Dialogs aren't windows, and
+    /// neither are panels that belong to another app.
     fn windows_of(&self, app: &str) -> Vec<&ObjectState> {
         let mut windows = self.tree.objects_of_type("window-info");
-        windows.retain(|w| text(w, "parent").is_empty());
+        windows.retain(|w| text(w, "parent").is_empty() && !w.props.contains_key("unlisted"));
         windows.retain(|w| self.app_of(w).as_deref() == Some(app));
         windows.sort_by_key(|w| text(w, "order").parse::<i64>().unwrap_or(0));
         windows
@@ -717,7 +718,10 @@ impl Apps {
         let mut news = Vec::new();
         let objects = ["window-info", "app"].map(|kind| self.tree.objects_of_type(kind));
         let objects = objects.iter().flatten();
-        let there: HashSet<String> = objects.filter_map(|o| self.app_of(o)).collect();
+        let there: HashSet<String> = objects
+            .filter(|o| !o.props.contains_key("unlisted"))
+            .filter_map(|o| self.app_of(o))
+            .collect();
         // A window may say that it is another app than the one that has started it.
         let is_new = self.started.iter().any(|s| !s.has_shown);
         let infos = self.tree.objects_of_type("window-info");
