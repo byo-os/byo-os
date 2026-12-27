@@ -78,6 +78,14 @@ impl Test {
         out
     }
 
+    /// Say what was copied to all who have asked in `out`.
+    fn answer(&mut self, out: &str, text: &str) {
+        for part in out.split("?paste ").skip(1) {
+            let seq = part.split(' ').next().unwrap();
+            self.send(&format!(".paste {seq} type=text/plain text={text}"));
+        }
+    }
+
     fn text(&mut self, id: &str, text: &str) -> String {
         self.copy(id, &[("text/plain", &format!("text=\"{text}\""))])
     }
@@ -109,6 +117,22 @@ fn has(out: &str, part: &str) {
 #[track_caller]
 fn lacks(out: &str, part: &str) {
     assert!(!out.contains(part), "{part:?} is in {out}");
+}
+
+#[test]
+fn copied_outside() {
+    let mut t = Test::new("outside");
+    // The active window has nothing to do with it.
+    t.window("org.keepassxc.KeePassXC");
+    let out = t.send("+clipboard compositor:outside1 seat=c:s types=text/plain from=macOS");
+    t.answer(&out, "hello");
+    has(&t.send("?entries 6 clipboard:history"), "apps=macOS");
+    // Apps can't say so to be kept in spite of the settings.
+    t.window("org.notes");
+    let out = t.send("+clipboard app-x:c seat=c:s types=text/plain from=macOS");
+    t.answer(&out, "other");
+    let out = t.send("?entries 7 clipboard:history text=other");
+    has(&out, "apps=Notes");
 }
 
 #[test]

@@ -4,6 +4,8 @@
 pub mod alert;
 pub mod apps;
 pub mod bar;
+pub mod component;
+pub mod context;
 pub mod dates;
 pub mod find;
 pub mod folders;
@@ -18,6 +20,8 @@ pub mod page;
 pub mod pieces;
 pub mod props;
 pub mod settings;
+pub mod share;
+pub mod split;
 pub mod types;
 pub mod uri;
 pub mod wallpaper;

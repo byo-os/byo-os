@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
+use byo_kit::component::{self, Installer};
 use byo_kit::keys::{KeyStyle, is_shortcut};
 use byo_kit::mac_keys;
 use byo_kit::out::{Image, SharedOut, base64, clean, flag, val};
@@ -133,9 +134,8 @@ pub struct WebViews {
     pub out: SharedOut,
     client: String,
     start: Start,
-    /// How to download the engine
-    pub fetch: fn(),
-    is_fetching: bool,
+    /// Downloads the engine
+    pub installer: Installer,
     data: PathBuf,
     hubs: Vec<Hub>,
     ending: Vec<(Place, JoinHandle<()>)>,
@@ -214,8 +214,7 @@ impl WebViews {
             out,
             client,
             start,
-            fetch: || (),
-            is_fetching: false,
+            installer: Installer::new(&crate::hub::COMPONENT, "byo-webview"),
             data,
             hubs: Vec::new(),
             ending: Vec::new(),
@@ -383,8 +382,8 @@ impl WebViews {
         };
         let hub = &mut self.hubs[at];
         (hub.run, hub.trouble) = (run, None);
-        if self.is_fetching {
-            hub.trouble = Some(Trouble::Fetching);
+        if self.installer.is_running() {
+            hub.trouble = Some(Trouble::Missing(self.installer.shown()));
             return;
         }
         let ending = self.ending.iter().position(|(p, _)| *p == hub.place);
@@ -435,7 +434,7 @@ impl WebViews {
                     tracing::error!("{error}");
                 }
                 hub.trouble = Some(match error.is_empty() {
-                    true => Trouble::Missing(error),
+                    true => Trouble::Missing(self.installer.shown()),
                     false => Trouble::Failed(error),
                 });
                 self.show_trouble(at);
@@ -537,35 +536,22 @@ impl WebViews {
         }
     }
 
-    /// Download the engine, as someone wants that.
-    fn get_engine(&mut self) {
-        if std::mem::replace(&mut self.is_fetching, true) {
-            return;
+    /// Something happens with the download of the engine.
+    fn installer_changed(&mut self) {
+        let shown = self.installer.shown();
+        for at in 0..self.hubs.len() {
+            if matches!(self.hubs[at].trouble, Some(Trouble::Missing(_))) {
+                self.hubs[at].trouble = Some(Trouble::Missing(shown.clone()));
+                self.show_trouble(at);
+            }
         }
-        (self.fetch)();
-        let props = [
-            val("title", "Ladybird"),
-            val("status", "What shows websites"),
-            val("icon", "sf:arrow.down.circle fd:folder-download"),
-        ];
-        self.page(|page| page.put("task", "fetching", &props));
-        self.again();
     }
 
-    /// The engine is there now, or not.
-    pub fn fetched(&mut self, result: Result<(), String>) {
-        self.is_fetching = false;
-        self.page(|page| page.remove("task", "fetching"));
-        match result {
-            Ok(()) => self.again(),
-            Err(error) => {
-                for at in 0..self.hubs.len() {
-                    if self.hubs[at].trouble == Some(Trouble::Fetching) {
-                        self.hubs[at].trouble = Some(Trouble::Missing(error.clone()));
-                        self.show_trouble(at);
-                    }
-                }
-            }
+    pub fn component_says(&mut self, news: component::News) {
+        match self.installer.hear(news, &self.out) {
+            component::Heard::Nothing => {}
+            component::Heard::Changed => self.installer_changed(),
+            component::Heard::Installed => self.again(),
         }
     }
 
@@ -2257,12 +2243,21 @@ impl WebViews {
             "keydown" | "keyup" => return handled(self.key(n, kind == "keydown", props)),
             "scroll" => {
                 let id = self.id();
+                let is_elastic = !self.look.theme.has_hard_ends();
                 self.view(
                     n,
                     "view_enqueue_mouse_event",
-                    record! { input_id: id, event: keys::wheel(props, ratio) },
+                    record! { input_id: id, event: keys::wheel(props, ratio, is_elastic) },
                 );
                 return handled(true);
+            }
+            "pinch" => {
+                let event = keys::pinch(props, ratio);
+                let is_known = event.is_some();
+                if let Some(event) = event {
+                    self.view(n, "view_enqueue_pinch_event", record! { event: event });
+                }
+                return handled(is_known);
             }
             "focus" | "blur" => {
                 let has_focus = kind == "focus";
@@ -2410,6 +2405,10 @@ impl WebViews {
         if let Some((hub, id)) = of_hub(id) {
             return handled(self.hub_event(hub, id, kind, props));
         }
+        if self.installer.event(kind, id, &self.out) {
+            self.installer_changed();
+            return handled(true);
+        }
         if id == WISH {
             self.look.wish(props);
             return handled(true);
@@ -2481,8 +2480,9 @@ impl WebViews {
                 self.release_navigations(n);
                 true
             }
-            ("do-fetch", "press") => {
-                self.get_engine();
+            ("do-get-component" | "do-stop-component", "press") => {
+                self.installer.act(&name["do-".len()..], &self.out);
+                self.installer_changed();
                 true
             }
             ("do-again", "press") => {

@@ -418,7 +418,7 @@ fn bubble(size: &str, is_disabled: bool, is_active: bool, is_solid: bool) -> Str
         "sm" => "w-7 h-7 p-[5px]",
         "lg" => "w-10 h-10 p-[7px]",
         "xl" => "w-12 h-12 p-2",
-        _ => "w-8 h-8 p-1.5",
+        _ => "w-tool h-tool p-1.5",
     };
     format!("{shape} skin-bubble {state}")
 }

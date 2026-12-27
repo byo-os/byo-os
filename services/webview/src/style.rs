@@ -28,6 +28,7 @@ pub struct Theme {
     /// The classes of each skin
     skins: Props,
     has_bars: bool,
+    has_hard_ends: bool,
 }
 
 /// Keep what an object says. `is_new` is for `+`, which has all that there is.
@@ -60,12 +61,13 @@ impl Theme {
                 }
             }
             "appearance" => {
-                let value = props.iter().find(|p| p.key() == "scroll-bars");
-                match value {
-                    Some(Prop::Value { value, .. }) => self.has_bars = &**value == "always",
-                    None if !is_new => {}
-                    _ => self.has_bars = false,
-                }
+                let is = |name: &str, wanted: &str| match props.iter().find(|p| p.key() == name) {
+                    Some(Prop::Value { value, .. }) => Some(&**value == wanted),
+                    None if !is_new => None,
+                    _ => Some(false),
+                };
+                self.has_bars = is("scroll-bars", "always").unwrap_or(self.has_bars);
+                self.has_hard_ends = is("overscroll", "off").unwrap_or(self.has_hard_ends);
             }
             _ => {}
         }
@@ -84,6 +86,11 @@ impl Theme {
         self.has_bars
     }
 
+    /// Nothing goes further than its ends, and springs back.
+    pub fn has_hard_ends(&self) -> bool {
+        self.has_hard_ends
+    }
+
     /// A color of the palette as `0xrrggbbaa`
     pub fn color(&self, name: &str, is_dark: bool) -> Option<u32> {
         let palette = if is_dark { &self.dark } else { &self.light };
@@ -98,7 +105,7 @@ impl Theme {
         })
     }
 
-    fn prop(&self, name: &str) -> Option<&str> {
+    pub fn prop(&self, name: &str) -> Option<&str> {
         let value = self.light.get(name).or_else(|| self.dark.get(name));
         value.map(String::as_str)
     }
@@ -966,12 +973,13 @@ mod tests {
     fn a_theme_can_go_away() {
         let mut all = classic();
         all += " @theme compositor:theme-light ~effects ~corners control-radius=6 -skin settings:skin-button \
-                 +appearance settings:look scroll-bars=always";
+                 +appearance settings:look scroll-bars=always overscroll=off";
         let there = theme(&all);
-        assert!(there.has_bars() && !there.has_edges());
+        assert!(there.has_bars() && there.has_hard_ends() && !there.has_edges());
+        assert!(theme(&(all.clone() + " @appearance settings:look accent=red")).has_hard_ends());
         let gone =
             theme(&(all + " @appearance settings:look accent=red +appearance settings:look"));
-        assert!(!gone.has_bars());
+        assert!(!gone.has_bars() && !gone.has_hard_ends());
         assert_eq!(gone.color("accent", false), Some(0xff00_00ff));
     }
 

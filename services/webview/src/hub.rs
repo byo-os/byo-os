@@ -11,6 +11,8 @@ use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use byo_kit::component::{Component, Download};
+
 use crate::extension::Extension;
 use crate::platform;
 use crate::record;
@@ -243,25 +245,25 @@ fn read(
     tell(None);
 }
 
-/// Downloads the engine, which takes a while, and says then whether it is there.
-pub fn fetch(done: impl FnOnce(Result<(), String>) + Send + 'static) {
-    std::thread::spawn(move || {
-        let script = Command::new("sh")
-            .arg("-c")
-            .arg(include_str!("../engine/fetch.sh"))
-            .stdin(std::process::Stdio::null())
-            .output();
-        done(match script {
-            Ok(output) if output.status.success() => Ok(()),
-            Ok(output) => {
-                let said = String::from_utf8_lossy(&output.stderr).trim().to_owned();
-                tracing::error!("can't download the engine: {said}");
-                Err(said.lines().last().unwrap_or("It didn’t work.").to_owned())
-            }
-            Err(error) => Err(error.to_string()),
-        });
-    });
-}
+/// What the engine is, and where it is from. `engine/fetch.sh` has the checksums.
+pub static COMPONENT: Component = Component {
+    name: "Ladybird",
+    why: "It is the engine that draws websites. It is still an early version, so don’t rely on it for what matters.",
+    from: "ladybird.org",
+    license: "BSD 2-Clause",
+    size: "about 100 MB",
+    download: Some(Download {
+        script: include_str!("../engine/fetch.sh"),
+        arguments: &[],
+        systems: &[
+            ("linux", "x86_64"),
+            ("linux", "aarch64"),
+            ("macos", "aarch64"),
+        ],
+    }),
+    // Its own packages are of other versions, which we can't talk to.
+    packages: &[],
+};
 
 /// What the hub has to know from the start
 pub fn info(look: &Look, shortcuts: &[&str]) -> Value {
@@ -283,5 +285,9 @@ pub fn info(look: &Look, shortcuts: &[&str]) -> Value {
         supports_private_browsing_windows: true,
         supports_client_side_window_decorations: true,
         preferred_languages: languages,
+        // As the compositor says in `phase` of `!scroll`. Otherwise, the engine does it by itself after the fingers.
+        reports_scroll_momentum: cfg!(target_os = "macos"),
+        // It never asks again, so `keys::wheel` sees to it that it isn't if the setting is off.
+        scrolls_elastically: true,
     }
 }

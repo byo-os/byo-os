@@ -37,6 +37,8 @@ pub struct Settings {
     pub autofocus: Option<Prop>,
     /// For the view around it, as they are
     pub outside: Vec<Prop>,
+    /// Paddings, which scroll with the characters
+    pub inside: String,
 }
 
 impl Settings {
@@ -44,7 +46,11 @@ impl Settings {
         let names = ["width", "height"];
         let outside = props.iter().filter(|p| names.contains(&p.key())).cloned();
         let class = get(props, "class").unwrap_or("w-full h-full");
-        let class = val("class", format!("relative flex-col {class}"));
+        let paddings = ["p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-"];
+        let (inside, around): (Vec<&str>, Vec<&str>) = class
+            .split_whitespace()
+            .partition(|c| paddings.iter().any(|p| c.starts_with(p)));
+        let class = val("class", format!("relative flex-col {}", around.join(" ")));
         let size = get(props, "size").and_then(|s| s.parse().ok());
         Self {
             category: get(props, "category").map(str::to_owned),
@@ -53,6 +59,7 @@ impl Settings {
             is_draggable: true,
             autofocus: props.iter().find(|p| p.key() == "autofocus").cloned(),
             outside: outside.chain([class]).collect(),
+            inside: inside.join(" "),
         }
     }
 }
@@ -208,7 +215,10 @@ impl View {
             val("count", self.items.len().to_string()),
             val("item-width", &*size),
             val("item-height", &*size),
-            val("class", "w-full flex-1 min-h-0"),
+            val(
+                "class",
+                format!("w-full flex-1 min-h-0 {}", self.settings.inside),
+            ),
         ];
         flag_if(&mut props, "draggable", self.settings.is_draggable);
         props.extend(self.settings.autofocus.clone());

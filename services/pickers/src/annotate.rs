@@ -569,7 +569,7 @@ impl Annotate {
             ];
             page.put_with("view", id, &props, |page| {
                 let class =
-                    "flex-col gap-3 p-4 rounded-xl border border-line-faint bg-raised shadow-xl";
+                    "flex-col gap-3 p-card rounded-xl border border-line-faint bg-raised shadow-xl";
                 page.view(&part("pad-box"), class, |page| {
                     let class = "text-sm text-fg-muted";
                     page.text(&part("pad-title"), "Sign here", class);

@@ -10,7 +10,7 @@ use crate::wire::Value;
 /// What a page is told about. Input methods only see those that take text.
 pub fn input(takes_text: bool, is_secret: bool) -> Vec<Prop> {
     let mut events = String::from(
-        "pointerdown,pointerup,pointermove,pointerleave,scroll,keydown,keyup,focus,blur",
+        "pointerdown,pointerup,pointermove,pointerleave,scroll,pinch,keydown,keyup,focus,blur",
     );
     if takes_text {
         events += ",textinput,composition";
@@ -39,8 +39,8 @@ pub fn card(prefix: &str, t: u64, url: &str, ask: &Ask, page: &mut Page) {
         let body = byo_kit::page::cut(&ask.body(), 1500);
         if !body.is_empty() {
             // Lines are a part of what it says.
-            let class = "w-full min-h-0 max-h-[240px]";
-            page.scroll(&id("card-body"), class, "flex-col", |page| {
+            let class = "min-h-0 max-h-[240px] -mx-4";
+            page.scroll(&id("card-body"), class, "flex-col px-4", |page| {
                 for (i, line) in body.lines().enumerate() {
                     let line = if line.is_empty() { " " } else { line };
                     let class = "text-sm text-fg-muted w-full break-words";

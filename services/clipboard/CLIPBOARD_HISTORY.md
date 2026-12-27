@@ -34,7 +34,8 @@ The history gets the types of a `clipboard` that are worth it: files, a color, p
 there is nothing else. If the same thing is copied again, it comes to the front.
 
 Which app it is from is known for our own ones. Others copy through `byo-wayland` or the text daemon, so it is the app of
-the active window then, which can be wrong if a program copies something in the background.
+the active window then, which can be wrong if a program copies something in the background. What was copied outside, where BYO/OS
+runs in a window of another system, is from that system.
 
 These are never kept:
 
@@ -66,6 +67,7 @@ In the domain `clipboard`. Ctrl+, shows them.
 | `paste` | `true` | whether what is chosen is pasted at once |
 | `menu-bar` | `true` | whether there is an icon |
 | `shortcut` | | the keys that open the panel, such as `Meta+Shift+V`. The usual ones if it is empty |
+| `share-with-host` | `true` | whether the clipboard is the same as that of the system that BYO/OS runs in a window of. The compositor does that, see [`CLIPBOARD.md`](../../system/compositor/CLIPBOARD.md#outside) |
 | `ignore` | | the `app-id` of apps to leave out, with spaces between them |
 
 ## For the app

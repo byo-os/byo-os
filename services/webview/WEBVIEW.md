@@ -77,7 +77,7 @@ There is no message to run scripts in a page: the engine has none that says what
 - Menus of the right button and of a `select`, dialogs for files, and the clipboard.
 - Downloads are `task` objects, notifications are `notification`, and what plays is a `media-player`.
 - Input methods. Those don't see what is typed into fields for passwords.
-- If there is no engine, it says so, and offers to download it. If the engine crashes, the pages are loaded again, unless that
+- If there is no engine, it says so, and offers to [download it](../COMPONENTS.md), also as a `task` that can be stopped. If the engine crashes, the pages are loaded again, unless that
   happens three times in a minute.
 - If the daemon itself crashes, views with a `url` go on at the address where they were. What was typed is lost, and private views
   begin anew.
@@ -197,6 +197,16 @@ The messages are the same, but nearly everything around them is not. All of that
 
 `src/platform/message.rs` has the layout of the messages, and is also tested on Linux. If a page stays white, look at what the
 daemon or the browser writes to stderr: "the hub: …" is about the connection, "a picture can't be shared" about the copies.
+
+## Fingers
+
+- A `!pinch`, also of a wheel with Ctrl or ⌘, goes to the engine. If the page doesn't want it, such as for a map of its own, the engine
+  makes everything up to five times larger around the fingers, as Safari does. That isn't the `zoom` of `!state`, which lays out the page
+  again. The engine has nothing for a double tap with two fingers.
+- The engine itself does the bounce at the ends of a page, and of what scrolls in it, so it also works for websites that are fixed to the
+  window. It needs the `phase` of `!scroll` for that, so there is none with a wheel, nor with X11. With `overscroll=off` in the domain
+  `appearance`, which some themes have, the engine doesn't get to know the phase, and stops at the ends.
+- Where the system has no momentum of its own, which is everywhere but on a Mac, the engine goes on by itself after the fingers.
 
 ## Buttons, fields and scroll bars in pages
 

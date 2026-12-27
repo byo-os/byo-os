@@ -10,17 +10,6 @@ use std::thread::JoinHandle;
 
 use byo_capture::program;
 
-/// What to say if it isn't there
-pub const MISSING: &str = match cfg!(target_os = "macos") {
-    true => {
-        "Recording the screen needs ffmpeg, which isn't installed. In a terminal: brew install ffmpeg"
-    }
-    false => {
-        "Recording the screen needs ffmpeg, which isn't installed. Get it with your package manager, \
-         such as with: sudo apt install ffmpeg"
-    }
-};
-
 /// Those that we know, the best first, and how to get a good picture from them
 const ENCODERS: [(&str, &[&str]); 4] = [
     // In the hardware of Macs. Text needs more than what it takes for films.
@@ -60,7 +49,7 @@ pub struct Encoder {
 }
 
 fn command() -> Result<Command, String> {
-    let program = program::find("ffmpeg").ok_or(MISSING)?;
+    let program = program::find("ffmpeg").ok_or_else(|| program::FFMPEG.hint())?;
     let mut command = Command::new(program);
     command.args(["-hide_banner", "-loglevel", "error"]);
     Ok(command)

@@ -50,7 +50,42 @@ pub fn parts<E: Engine>(view: &View<E>) -> Vec<Part> {
             parts.push(controls(view, is_small));
         }
     }
+    parts.extend(settings.shows_title.then(|| bar(view)));
+    let is_file = view.has_video() && settings.path.starts_with('/');
+    if settings.shows_title && view.shows_controls && is_file {
+        parts.push(document(view));
+    }
     parts
+}
+
+/// What stands for the file is above that, as it can be dragged and has a menu. The window daemon draws it.
+fn document<E: Engine>(view: &View<E>) -> Part {
+    let (path, title) = (view.settings.path.clone(), view.playing.title.clone());
+    Part::new("view", view.id("document"), |id, page| {
+        let class = "absolute left-0 right-0 top-0 h-safe-top-or-11 px-safe-top-or-4 flex items-center \
+                     justify-center pointer-events-none";
+        page.view(id, class, |page| {
+            let props = [
+                val("path", path),
+                val("title", title),
+                flag("on-dark"),
+                val("class", "pointer-events-auto"),
+            ];
+            page.put("document-title", &view.id("title"), &props);
+        });
+    })
+}
+
+/// Next to the buttons of the window, also without a title. What happens there is for the window,
+/// which can be moved with it. See `event` in `view.rs`.
+fn bar<E: Engine>(view: &View<E>) -> Part {
+    Part::new("view", view.id("bar"), |id, page| {
+        let mut props = vec![val("class", "absolute left-0 right-0 top-0 h-safe-top")];
+        if !view.shows_controls {
+            props.push(val("cursor", "none"));
+        }
+        page.put("view", id, &props);
+    })
 }
 
 /// How round the view is, for what fills it
@@ -184,12 +219,14 @@ fn start<E: Engine>(view: &View<E>) -> Part {
 /// At the top, next to the buttons of the window
 fn title<E: Engine>(view: &View<E>) -> Part {
     let (title, back) = match view.has_video() {
+        // Files have it above this.
+        true if view.settings.path.starts_with('/') => (String::new(), "bg-black/40"),
         true => (view.playing.title.clone(), "bg-black/40"),
         false => (String::new(), ""),
     };
     Part::new("view", view.id("top"), |id, page| {
         let class = format!(
-            "absolute left-0 right-0 top-0 h-safe-top-or-11 px-safe-top-or-4 flex items-center \
+            "absolute left-0 right-0 top-0 h-safe-top-or-toolbar-sm px-safe-top-or-4 flex items-center \
              {back} {}",
             corners(view)
         );

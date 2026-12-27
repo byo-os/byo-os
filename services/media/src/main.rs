@@ -55,9 +55,6 @@ impl Engine for Mpv {
     fn command(&self, words: &[&str]) {
         Mpv::command(self, words);
     }
-    fn get(&self, name: &str) -> Option<String> {
-        Mpv::get(self, name)
-    }
     fn resize(&self, size: (u32, u32)) {
         self.frames().resize(size);
     }
@@ -159,10 +156,11 @@ impl<E: Engine> Media<E> {
         if kind == "release" {
             let frame = number(props, "frame").unwrap_or(0.0) as u64;
             let view = split(target).and_then(|(number, _)| self.view_of(number));
-            if let Some(error) = get(props, "error") {
-                tracing::warn!("the compositor can't show a picture: {error}");
-            }
+            // Without the view, nobody misses it.
             if let Some(view) = view {
+                if let Some(error) = get(props, "error") {
+                    tracing::warn!("the compositor can't show a picture: {error}");
+                }
                 view.release(frame);
             }
             return;
@@ -244,8 +242,8 @@ impl<E: Engine> Media<E> {
 }
 
 /// The options of libmpv
-fn options(state: &str) -> Vec<(&'static str, &str)> {
-    vec![
+fn options(state: &str) -> Vec<(&'static str, String)> {
+    let all = [
         ("config", "no"),
         ("terminal", "no"),
         ("vo", "libmpv"),
@@ -262,7 +260,8 @@ fn options(state: &str) -> Vec<(&'static str, &str)> {
         ("audio-display", "embedded-first"),
         ("watch-later-dir", state),
         ("watch-later-options", "start,aid,sid"),
-    ]
+    ];
+    all.map(|(name, value)| (name, value.to_owned())).into()
 }
 
 fn main() {
@@ -275,13 +274,11 @@ fn main() {
     let make: Maker<Mpv> = {
         let (out, sender) = (out.clone(), sender.clone());
         Rc::new(move |number| {
-            let mut mpv = Mpv::new(&options(&state.to_string_lossy()))?;
             let sender = sender.clone();
-            mpv.listen(&WATCHED, move |event| {
-                sender.send(Input::Player(number, event)).is_ok()
-            });
-            mpv.draw(out.clone(), format!("m{number}-video"));
-            Ok(mpv)
+            let tell = move |event| sender.send(Input::Player(number, event)).is_ok();
+            let options = options(&state.to_string_lossy());
+            let id = format!("m{number}-video");
+            Mpv::new(options, &WATCHED, tell, out.clone(), id)
         })
     };
     std::thread::spawn(move || {

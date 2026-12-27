@@ -195,6 +195,7 @@ parent.
 | `window`   | The `app-window`                                                      |
 | `app-id`   | Or, without `window`, that of all windows with this `app-id`          |
 | `priority` | A number, 0 without it. Only the menu bar with the highest is shown   |
+| `desktop`  | A flag: `window` isn't one, but what is behind all of them. It is shown while no window is active. `byo-desktop` has such a menu bar |
 | `standard` | `app`, `edit` or `window`: it isn't a menu bar, but a single menu that every app has, before, between or after the others. `label` is what it is called |
 
 Keys still go to the app, as `shortcut` only says what to show. A title with the flag `submenu`
@@ -287,7 +288,11 @@ theirs in the window, too.
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |
 | `icon-theme`     | The name of a folder with an icon theme                |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
-| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `pixel-fonts` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |
+| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `overscroll`     | With `off`, what is scrolled stops at its ends, instead of going a bit further and coming back |
+| `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |
+| `dialog-padding`, `list-padding` | How much space the theme wants around what is in an `alert`, or around the items of a list, for those who have to calculate with it |
 | `pointer-size`   | How much larger the mouse pointer is, up to `4`        |
 | `pointer-color`  | Its color. Otherwise it is black, with a white outline |
 | `pointer-shake`  | With `off`, it doesn't get larger when it is shaken    |

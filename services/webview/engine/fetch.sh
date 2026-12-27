@@ -2,6 +2,8 @@
 # Download the engine for websites, which is a release of Ladybird (https://ladybird.org), to
 # ~/.local/share/byo/ladybird-<version>, or the folder that is given. The version has to be the one of the schema next to
 # this file, as others speak another language. This is for Linux, and for macOS on Apple silicon.
+#
+# While it downloads, it writes `progress <done> <all>`, in bytes.
 set -eu
 
 version=2026.52.0
@@ -43,7 +45,11 @@ fi
 mkdir -p "$(dirname "$folder")"
 new=$(mktemp -d "$folder.XXXXXX")
 is_open=
+curl=
 clean() {
+  if [ -n "$curl" ]; then
+    kill "$curl" 2>/dev/null || true
+  fi
   # The disk image on macOS. If it can't be closed, what is in it must not be removed.
   if [ -n "$is_open" ]; then
     hdiutil detach -quiet "$new/disk" || hdiutil detach -quiet -force "$new/disk" || return 0
@@ -52,7 +58,23 @@ clean() {
 }
 trap clean EXIT
 trap 'exit 1' INT TERM
-curl -fsSL --retry 3 -o "$new/ladybird" "$url"
+# Without an answer, nobody knows how much it is, but that is no reason not to try.
+all=$(curl -fsSLI --connect-timeout 30 "$url" 2>/dev/null | tr -d '\r' |
+  awk 'tolower($1) == "content-length:" { all = $2 } END { print all + 0 }')
+curl -fsSL --retry 3 --connect-timeout 30 -o "$new/ladybird" "$url" &
+curl=$!
+while kill -0 "$curl" 2>/dev/null; do
+  if [ "$all" -gt 0 ] && [ -e "$new/ladybird" ]; then
+    echo "progress $(($(wc -c <"$new/ladybird"))) $all"
+  fi
+  sleep 1
+done
+if ! wait "$curl"; then
+  curl=
+  echo "It can't be downloaded from $(echo "$url" | cut -d / -f 3)" >&2
+  exit 1
+fi
+curl=
 if ! echo "$sum  $new/ladybird" | $check -c - >/dev/null 2>&1; then
   echo "What was downloaded isn't what it should be" >&2
   exit 1

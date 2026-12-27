@@ -227,7 +227,7 @@ impl Picker {
         self.items.update_in("list-view", &list, items, page);
         let start = self.id("p");
         let side = match self.row() {
-            Some(row) => look::preview(&start, row, content, picture, SPACE, now),
+            Some(row) => look::preview(&start, row, content, picture, SPACE, "2.5", now),
             None => vec![Part::new("view", format!("{start}-none"), |id, page| {
                 let class = "w-full h-full flex-col items-center justify-center p-4";
                 page.view(id, class, |page| {

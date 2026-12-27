@@ -89,16 +89,19 @@ fn fit(content: &Content, space: (f64, f64)) -> (f64, f64) {
 }
 
 /// What is in it, and where it is from. `start` is what all IDs start with, and `picture` the prop with the
-/// image, if there is one. It gets as large as fits into `space`.
+/// image, if there is one. It gets as large as fits into `space`. What scrolls goes over the padding `around` it,
+/// such as `6` for `px-6`, so that its bar is at the edge.
 pub fn preview(
     start: &str,
     row: &Row,
     content: &Content,
     picture: Option<Prop>,
     space: (f64, f64),
+    around: &str,
     now: i64,
 ) -> Vec<Part> {
     let id = |name: &str| format!("{start}-{name}");
+    let outside = format!("flex-1 min-h-0 -mx-{around}");
     let what = match row.kind {
         Kind::Picture => Part::new("view", id("picture"), |id, page| {
             let (width, height) = fit(content, space);
@@ -128,7 +131,8 @@ pub fn preview(
         }),
         Kind::Files => Part::new("scroll-view", id("files-scroll"), |_, page| {
             let id = id("files");
-            page.scroll(&id, "w-full flex-1 min-h-0", "flex-col gap-1.5", |page| {
+            let class = format!("flex-col gap-1.5 px-{around}");
+            page.scroll(&id, &outside, &class, |page| {
                 let count = content.text.lines().count();
                 for (i, path) in content.text.lines().take(MOST_FILES).enumerate() {
                     file(&format!("{id}-{i}"), path, page);
@@ -141,7 +145,8 @@ pub fn preview(
         }),
         Kind::Text | Kind::Link => Part::new("scroll-view", id("text-scroll"), |_, page| {
             let id = id("text");
-            page.scroll(&id, "w-full flex-1 min-h-0", "flex-col", |page| {
+            let class = format!("flex-col px-{around}");
+            page.scroll(&id, &outside, &class, |page| {
                 let mut text = clean(&content.text.replace('\t', "    "), MOST_TEXT);
                 if content.is_cut {
                     text.push('…');

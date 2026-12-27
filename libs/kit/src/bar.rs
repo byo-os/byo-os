@@ -85,9 +85,16 @@ pub fn window(tree: &ObjectTree) -> Option<&Object> {
     Some(window)
 }
 
-/// The menus of a window, also those that aren't shown
-fn menus<'a>(tree: &'a ObjectTree, window: &Object) -> Vec<&'a Object> {
-    let (target, app) = (text(window, "window"), text(window, "app-id"));
+/// The menu bar of whoever is behind all windows, which is shown while none of them is active
+pub fn desktop(tree: &ObjectTree) -> Option<&Object> {
+    let menus = tree.objects_of_type("menu").into_iter();
+    menus
+        .filter(|m| is(m, "desktop") && is(m, "window"))
+        .min_by(|a, b| a.id.cmp(&b.id))
+}
+
+/// The menus of the window `target` of an app, also those that aren't shown
+fn menus<'a>(tree: &'a ObjectTree, target: &str, app: &str) -> Vec<&'a Object> {
     let mut menus = tree.objects_of_type("menu");
     menus.sort_by(|a, b| a.id.cmp(&b.id));
     let of_window = |m: &Object| is(m, "window") && whole(text(m, "window"), m) == target;
@@ -124,7 +131,13 @@ pub fn items<'a>(tree: &'a ObjectTree, menu: &Object) -> Vec<&'a Object> {
 
 /// The titles that a menu bar for `window` has of its own, or one that was written for it
 pub fn own_titles<'a>(tree: &'a ObjectTree, window: &Object) -> Vec<&'a Object> {
-    let mut menus = menus(tree, window);
+    own(
+        tree,
+        menus(tree, text(window, "window"), text(window, "app-id")),
+    )
+}
+
+fn own<'a>(tree: &'a ObjectTree, mut menus: Vec<&'a Object>) -> Vec<&'a Object> {
     menus.retain(|m| !is(m, "standard"));
     let mut items = menus.last().map(|m| items(tree, m)).unwrap_or_default();
     items.retain(|i| !text(i, "label").is_empty());
@@ -132,10 +145,11 @@ pub fn own_titles<'a>(tree: &'a ObjectTree, window: &Object) -> Vec<&'a Object> 
 }
 
 pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
-    let Some(window) = window(tree) else {
-        return Vec::new();
+    let menus = match (window(tree), desktop(tree)) {
+        (Some(window), _) => menus(tree, text(window, "window"), text(window, "app-id")),
+        (None, Some(bar)) => menus(tree, &whole(text(bar, "window"), bar), ""),
+        (None, None) => return Vec::new(),
     };
-    let menus = menus(tree, window);
     let standard = |name: &str| {
         let menu = menus.iter().find(|m| text(m, "standard") == name)?;
         Some(Title {
@@ -145,7 +159,7 @@ pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
             object: menu,
         })
     };
-    let own = own_titles(tree, window).into_iter();
+    let own = own(tree, menus.clone()).into_iter();
     let mut own: Vec<Title> = own
         .map(|item| Title {
             id: item.id.clone(),
@@ -213,6 +227,14 @@ mod tests {
         let edit = items(&all, all.get(&"m:edit".to_owned()).unwrap());
         let edit: Vec<_> = edit.iter().map(|i| text(i, "label")).collect();
         assert_eq!(edit, ["Paste", "Mix"]);
+        // Without an active window, there are those of the desktop.
+        let behind = "+menu d:bar window=all desktop { +menu-item d:go label=Go }
+            +menu m:window window=d:all standard=window label=Window";
+        let mut all = tree(&format!("{OWN} {behind}"));
+        assert_eq!(labels(&all), ["a:file", "a:view", "a:edit", "a:window"]);
+        let gone = parse("@window-info w:1 ~active").unwrap();
+        all.apply(&gone, str::to_owned, |_, _| ());
+        assert_eq!(labels(&all), ["d:go", "m:window"]);
         // One that says nothing about it
         let other = "+menu a:bar window=w { +menu-item a:f label=Game +menu-item a:v label=View }";
         let other = tree(&format!("{other} {standard}"));

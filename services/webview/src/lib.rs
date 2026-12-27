@@ -29,6 +29,7 @@ use std::sync::{LazyLock, OnceLock};
 use std::thread::JoinHandle;
 
 use byo::Command;
+use byo_kit::component;
 use byo_kit::out::SharedOut;
 use extension::Extension;
 use hub::Engine;
@@ -42,7 +43,8 @@ enum Input {
     Started(u64, Result<Started, String>),
     /// What an engine says, with the number that it was started with
     Hub(u64, Option<(String, Value)>),
-    Fetched(Result<(), String>),
+    /// About downloading the engine
+    Component(component::News),
     End,
 }
 
@@ -144,7 +146,7 @@ pub fn main() {
     };
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "webview".into());
     let mut views = WebViews::new(out, client, data, Box::new(start_one));
-    views.fetch = || hub::fetch(|result| tell(Input::Fetched(result)));
+    views.installer.tell(|news| tell(Input::Component(news)));
     loop {
         let wait = views.tick();
         match inputs.recv_timeout(wait) {
@@ -152,7 +154,7 @@ pub fn main() {
             Ok(Input::Started(run, result)) => views.started(run, result),
             Ok(Input::Hub(run, Some((name, value)))) => views.heard(run, &name, &value),
             Ok(Input::Hub(run, None)) => views.lost(run),
-            Ok(Input::Fetched(result)) => views.fetched(result),
+            Ok(Input::Component(news)) => views.component_says(news),
             Err(RecvTimeoutError::Timeout) => {}
             Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
         }

@@ -6,9 +6,23 @@ use crate::page::Page;
 
 /// A group with a title, if that isn't empty. All in it has to be in rows, which have lines between them.
 pub fn card(id: &str, title: &str, page: &mut Page, rows: impl FnOnce(&mut Page)) {
+    card_with_note(id, title, "", page, rows);
+}
+
+/// The same with an explanation of all of it, below the title
+pub fn card_with_note(
+    id: &str,
+    title: &str,
+    note: &str,
+    page: &mut Page,
+    rows: impl FnOnce(&mut Page),
+) {
     let mut props = vec![val("class", "w-full shrink-0 mb-3")];
     if !title.is_empty() {
         props.push(val("title", title));
+    }
+    if !note.is_empty() {
+        props.push(val("note", note));
     }
     page.put_with("form-group", id, &props, rows);
 }

@@ -469,6 +469,8 @@ impl Root {
         if self.is_sheet() {
             props.push(Prop::flag("sheet"));
         }
+        // The client draws each size itself.
+        props.push(Prop::flag("picture"));
         if !self.is_framed {
             props.push(Prop::val("decorations", "none"));
             let start = self.geometry.loc;

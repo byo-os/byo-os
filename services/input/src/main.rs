@@ -23,9 +23,9 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use byo::Command;
+use byo_kit::component::Job;
 use byo_kit::out::SharedOut;
 
-use fetch::Fetch;
 use service::{Progress, Service, Work};
 use words::Opened;
 
@@ -57,7 +57,7 @@ fn is_last(number: u64, count: &AtomicU64) -> bool {
 struct Worker {
     inputs: Sender<Input>,
     counts: Counts,
-    fetch: Option<Fetch>,
+    fetch: Option<Job>,
 }
 
 /// Where data of all programs is
@@ -86,7 +86,7 @@ impl Work for Worker {
     fn fetch(&mut self) {
         let number = next(&self.counts.fetches);
         let (inputs, end) = (self.inputs.clone(), self.inputs.clone());
-        let started = Fetch::start(
+        let started = fetch::start(
             move |progress| drop(inputs.send(Input::Fetched(number, progress))),
             move |result| drop(end.send(Input::FetchEnded(number, result))),
         );

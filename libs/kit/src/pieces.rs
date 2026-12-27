@@ -79,11 +79,16 @@ pub struct Look {
     pub is_gray: bool,
 }
 
+/// Reads a picture as it should be in the dark, by its name and height.
+pub type Dark = fn(&Files, &str, u32) -> Option<Picture>;
+
 /// Pictures that are uploaded once someone needs them
 pub struct Pieces {
     files: Files,
     /// Our own, as SVG, or nothing if there is none by that name
     draw: fn(&str, Look) -> Option<String>,
+    /// See [`Pieces::with_dark`]
+    dark: Option<Dark>,
     look: Look,
     images: HashMap<(String, u32), Image>,
     /// These are still shown until the next page is sent.
@@ -95,10 +100,17 @@ impl Pieces {
         Self {
             files,
             draw,
+            dark: None,
             look: Look::default(),
             images: HashMap::new(),
             old: Vec::new(),
         }
+    }
+
+    /// The files are for light windows only, so this gets them for dark ones.
+    pub fn with_dark(mut self, dark: Dark) -> Self {
+        self.dark = Some(dark);
+        self
     }
 
     pub fn look(&self) -> Look {
@@ -120,7 +132,11 @@ impl Pieces {
     /// How high it is in pixels is its longest side.
     pub fn picture(&self, name: &str, height: u32) -> Option<Picture> {
         let own = || icons::decode((self.draw)(name, self.look)?.as_bytes(), height);
-        let mut picture = self.files.read(name, height).or_else(own)?;
+        let read = match self.dark.filter(|_| self.look.is_dark) {
+            Some(dark) => dark(&self.files, name, height),
+            None => self.files.read(name, height),
+        };
+        let mut picture = read.or_else(own)?;
         if self.look.is_gray {
             for pixel in picture.rgba.chunks_exact_mut(4) {
                 let [r, g, b] = [pixel[0], pixel[1], pixel[2]].map(f32::from);

@@ -266,7 +266,16 @@ impl Service {
         if is_secret || !self.knows() || !self.settings.is_on() {
             return;
         }
-        let (source, app_id) = self.source(owner);
+        // The compositor has what was copied outside, which the active window has nothing to do with.
+        let outside = get(props, "from").filter(|_| !owner.starts_with("app-"));
+        let (source, app_id) = match outside {
+            Some(name) => {
+                let app = name.to_owned();
+                let icon = String::new();
+                (Source { app, icon }, String::new())
+            }
+            None => self.source(owner),
+        };
         if self.settings.ignores(&app_id) || self.settings.ignores(owner) {
             return;
         }

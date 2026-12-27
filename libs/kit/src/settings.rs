@@ -301,12 +301,12 @@ impl Settings {
         ];
         page.put_with("app-window", WINDOW, &window, |page| {
             page.put_with("view", BODY, &body, |page| {
-                let class = "w-full flex-1 min-h-0 flex flex-col p-5 overflow-y-scroll";
+                let class = "w-full flex-1 min-h-0 flex flex-col p-page overflow-y-scroll";
                 page.view("preferences-all", class, |page| {
                     if self.own > 0 {
-                        page.view(OWN, "w-full shrink-0 flex flex-col gap-2 pb-4", |_| ());
+                        page.view(OWN, "w-full shrink-0 flex flex-col gap-stack pb-4", |_| ());
                     }
-                    let class = "w-full shrink-0 flex flex-col gap-2";
+                    let class = "w-full shrink-0 flex flex-col gap-stack";
                     page.view("preferences-cards", class, |_| ());
                 });
             });
@@ -324,7 +324,7 @@ impl Settings {
     fn draw_in(&mut self, page: &mut Page) {
         let cards = self.cards.iter().enumerate().map(|(i, c)| {
             Part::new("view", format!("preferences-group-{i}"), |id, page| {
-                page.view(id, "w-full shrink-0 flex flex-col gap-2", |page| {
+                page.view(id, "w-full shrink-0 flex flex-col gap-stack", |page| {
                     let id = format!("preferences-card-{i}");
                     card(&id, c.title, page, |page| {
                         for s in c.settings.iter().filter(|s| s.is_shown()) {

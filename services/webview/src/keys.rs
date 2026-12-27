@@ -211,13 +211,37 @@ pub fn pointer(kind: &str, props: &[Prop], ratio: f64, clicks: i32) -> Value {
     }
 }
 
-/// Scrolling, also a `Web::MouseEvent`
-pub fn wheel(props: &[Prop], ratio: f64) -> Value {
+/// Fingers that move apart or together, or a wheel with Ctrl or ⌘: a `Web::PinchEvent`. The page can take it, or else the
+/// engine makes everything larger around the fingers. There is none for a double tap.
+pub fn pinch(props: &[Prop], ratio: f64) -> Option<Value> {
+    let phase = get(props, "phase")?;
+    if phase == "double-tap" {
+        return None;
+    }
+    let delta = number(props, "delta").filter(|d| d.is_finite() && *d > 0.0);
+    Some(record! {
+        position: at(props, ["x", "y"], ratio),
+        modifiers: modifiers(props),
+        scale_delta: delta.unwrap_or(1.0) - 1.0,
+        // Only the first one asks the page whether it wants all of them.
+        continues_gesture: phase != "start",
+    })
+}
+
+/// Scrolling, also a `Web::MouseEvent`. With `is_elastic`, one can go a bit further than the ends, for which the engine has to
+/// know when the fingers are gone.
+pub fn wheel(props: &[Prop], ratio: f64, is_elastic: bool) -> Value {
+    let phase = match get(props, "phase").filter(|_| is_elastic) {
+        Some("move") => "Ongoing",
+        Some("momentum") => "Momentum",
+        Some("end") => "Ended",
+        _ => "None",
+    };
     // We say how far the content moves, and it wants to know how far what is seen of it does.
     let delta = |name| number(props, name).map_or(0.0, |delta| -delta);
     let (mut x, mut y) = (delta("delta-x"), delta("delta-y"));
     let is_step = |v: f64| (v / STEP).fract() == 0.0;
-    let is_wheel = is_step(x) && is_step(y);
+    let is_wheel = is_step(x) && is_step(y) && !has(props, "phase");
     if is_wheel && x == 0.0 && has(props, "mod-shift") {
         (x, y) = (y, x);
     }
@@ -236,7 +260,7 @@ pub fn wheel(props: &[Prop], ratio: f64) -> Value {
         wheel_tick_120ths_x: x * ticks,
         wheel_tick_120ths_y: y * ticks,
         wheel_delta_precision: if is_wheel { "Discrete" } else { "Precise" },
-        scroll_gesture_phase: "None",
+        scroll_gesture_phase: phase,
     }
 }
 
@@ -371,7 +395,7 @@ mod tests {
             ),
             (21.0, 2.0)
         );
-        let step = wheel(&props("delta-y=-20"), 1.0);
+        let step = wheel(&props("delta-y=-20"), 1.0, true);
         check("Web::MouseEvent", &step);
         assert_eq!(
             (
@@ -381,7 +405,7 @@ mod tests {
             (120.0, 120.0)
         );
         assert!(step.get("wheel_delta_precision").text() == "Discrete");
-        let side = wheel(&props("delta-y=-20 mod-shift"), 1.0);
+        let side = wheel(&props("delta-y=-20 mod-shift"), 1.0, true);
         assert_eq!(
             (
                 side.get("wheel_delta_x").number(),
@@ -389,7 +413,7 @@ mod tests {
             ),
             (120.0, 0.0)
         );
-        let smooth = wheel(&props("delta-y=7.5"), 1.0);
+        let smooth = wheel(&props("delta-y=7.5"), 1.0, true);
         assert_eq!(
             (
                 smooth.get("wheel_delta_y").number(),
@@ -397,5 +421,30 @@ mod tests {
             ),
             (-7.5, -22.5)
         );
+    }
+
+    #[test]
+    fn fingers() {
+        let phase = |text: &str, is_elastic| {
+            let event = wheel(&props(text), 1.0, is_elastic);
+            check("Web::MouseEvent", &event);
+            let precision = event.get("wheel_delta_precision").text();
+            assert_eq!(precision == "Discrete", !text.contains("phase"));
+            event.get("scroll_gesture_phase").text().to_owned()
+        };
+        assert_eq!(phase("delta-y=-20 phase=move", true), "Ongoing");
+        assert_eq!(phase("delta-y=-3 phase=momentum", true), "Momentum");
+        assert_eq!(phase("delta-y=0 phase=end", true), "Ended");
+        assert_eq!(phase("delta-y=-20 phase=move", false), "None");
+        assert_eq!(phase("delta-y=-20", true), "None");
+
+        let start = pinch(&props("phase=start delta=1 x=10 y=20"), 2.0).unwrap();
+        check("Web::PinchEvent", &start);
+        assert_eq!(start.get("position").get("y").number(), 40.0);
+        assert!(!start.get("continues_gesture").flag());
+        let more = pinch(&props("phase=move delta=1.25 x=10 y=20"), 1.0).unwrap();
+        assert_eq!(more.get("scale_delta").number(), 0.25);
+        assert!(more.get("continues_gesture").flag());
+        assert!(pinch(&props("phase=double-tap"), 1.0).is_none());
     }
 }

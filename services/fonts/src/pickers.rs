@@ -207,7 +207,7 @@ impl Object {
             (true, ..) => "skin-bubble",
         };
         let shape = match is_bubble {
-            true => "h-8 px-3.5",
+            true => "h-tool px-3.5",
             false => "h-control px-field",
         };
         let class = format!(
@@ -343,7 +343,7 @@ impl Panel {
             ];
             page.put_with("view", id, &props, |page| {
                 let class = format!(
-                    "w-full h-[{BAR}px] shrink-0 flex-row items-center justify-end px-safe-top-or-3"
+                    "w-full h-[{BAR}px] shrink-0 flex-row items-center justify-end px-safe-top-or-toolbar"
                 );
                 page.view(&self.id("bar"), &class, |page| {
                     if let Some(kinds) = kinds {

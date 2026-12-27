@@ -28,13 +28,12 @@ const SCHEMES: [&str; 14] = [
 /// What does the work. Tests have none.
 pub trait Engine {
     fn command(&self, words: &[&str]);
-    fn get(&self, name: &str) -> Option<String>;
     fn resize(&self, size: (u32, u32));
     fn release(&self, frame: u64);
 }
 
-/// Makes one for the view with this number, or says why that doesn't work.
-pub type Maker<E> = Rc<dyn Fn(u64) -> Result<E, String>>;
+/// Makes one for the view with this number. If that doesn't work, it says so with an event.
+pub type Maker<E> = Rc<dyn Fn(u64) -> E>;
 
 /// What the app says
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -110,6 +109,32 @@ pub struct Track {
     id: String,
     label: String,
     is_chosen: bool,
+}
+
+impl Track {
+    /// All of a file, from what `get` says about them. That isn't for videos.
+    pub fn all(get: impl Fn(&str) -> Option<String>) -> Vec<Self> {
+        let text = |name: &str| get(name).unwrap_or_default();
+        let count = text("track-list/count").parse().unwrap_or(0);
+        let tracks = (0..count).map(|i: usize| {
+            let get = |name: &str| text(&format!("track-list/{i}/{name}"));
+            let (id, title, language) = (get("id"), get("title"), get("lang"));
+            let label = match (title.is_empty(), language.is_empty()) {
+                (true, true) => format!("Track {id}"),
+                (true, false) => language,
+                (false, true) => title,
+                (false, false) => format!("{title} ({language})"),
+            };
+            Self {
+                kind: get("type"),
+                id,
+                // Each is a line.
+                label: label.replace(char::is_control, " "),
+                is_chosen: get("selected") == "yes",
+            }
+        });
+        tracks.filter(|t| t.kind != "video").collect()
+    }
 }
 
 /// What plays, and how
@@ -404,14 +429,7 @@ impl<E: Engine> View<E> {
             return;
         }
         if self.engine.is_none() {
-            match (self.make)(self.number) {
-                Ok(engine) => self.engine = Some(engine),
-                Err(e) => {
-                    tracing::warn!("{e}");
-                    self.playing.error = Some(e);
-                    return;
-                }
-            }
+            self.engine = Some((self.make)(self.number));
             let p = &self.playing;
             self.put("volume", &format!("{:.0}", p.volume));
             self.put("mute", if p.is_mute { "yes" } else { "no" });
@@ -532,9 +550,18 @@ impl<E: Engine> View<E> {
     /// What the engine says
     pub fn player_event(&mut self, event: Event) {
         match event {
-            Event::Loaded => {
+            Event::Loaded(tracks) => {
                 self.stage = Stage::Loaded;
-                self.read_tracks();
+                self.playing.tracks = tracks;
+            }
+            Event::Failed(error) => {
+                tracing::warn!("{error}");
+                // The next file gets another one, as someone may have installed it by then.
+                self.engine = None;
+                if self.stage == Stage::Loading {
+                    self.stage = Stage::Idle;
+                    self.playing.error = Some(error);
+                }
             }
             Event::Ended(Some(error)) => {
                 self.playing.error = Some(format!("It can’t be played: {error}"));
@@ -611,34 +638,13 @@ impl<E: Engine> View<E> {
         }
     }
 
-    fn read_tracks(&mut self) {
-        let get = |name: String| {
-            let engine = self.engine.as_ref();
-            engine.and_then(|e| e.get(&name)).unwrap_or_default()
-        };
-        let count = get("track-list/count".into()).parse().unwrap_or(0);
-        let tracks = (0..count).map(|i| {
-            let get = |name: &str| get(format!("track-list/{i}/{name}"));
-            let (id, title, language) = (get("id"), get("title"), get("lang"));
-            let label = match (title.is_empty(), language.is_empty()) {
-                (true, true) => format!("Track {id}"),
-                (true, false) => language,
-                (false, true) => title,
-                (false, false) => format!("{title} ({language})"),
-            };
-            Track {
-                kind: get("type"),
-                id,
-                // Each is a line.
-                label: label.replace(char::is_control, " "),
-                is_chosen: get("selected") == "yes",
-            }
-        });
-        self.playing.tracks = tracks.filter(|t| t.kind != "video").collect();
-    }
-
     /// Something that happened to a part of it. Returns whether it was handled.
     pub fn event(&mut self, part: &str, kind: &str, props: &[Prop]) -> bool {
+        // The window can be moved there, like next to the buttons of any other.
+        let target = get(props, "target").unwrap_or_default();
+        // The window daemon draws the title of a file.
+        let is_title = target.starts_with("windows:");
+        let is_at_bar = is_title || target.rsplit(':').next() == Some(&*self.id("bar"));
         match (part, kind) {
             ("root", "resize") => {
                 let side = |name| number(props, name).unwrap_or(0.0);
@@ -649,6 +655,7 @@ impl<E: Engine> View<E> {
             ("root", "pointerleave") => {
                 self.moved = Instant::now().checked_sub(REST).unwrap_or(self.moved);
             }
+            ("root", _) if is_at_bar => return false,
             ("root", "click") => self.toggle(),
             ("root", "dblclick") => {
                 // The first click has already changed that.

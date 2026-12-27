@@ -1,4 +1,4 @@
-//! Moving a file of ours to the trash of the home folder, where Files finds it again.
+//! Moving a file of ours to the trash of the home folder, where Files finds it again, and back.
 
 use std::fs::{self, File};
 use std::io::{self, Write as _};
@@ -56,11 +56,33 @@ fn put_into(trash: &Path, file: &Path, time: &str) -> io::Result<PathBuf> {
     Err(io::ErrorKind::AlreadyExists.into())
 }
 
+/// Get a file back from where `put` said that it is. Nothing may be at `to`, unless `replaces`.
+pub fn take_back(from: &Path, to: &Path, replaces: bool) -> io::Result<()> {
+    if !replaces && fs::symlink_metadata(to).is_ok() {
+        return Err(io::ErrorKind::AlreadyExists.into());
+    }
+    if let Some(folder) = to.parent() {
+        fs::create_dir_all(folder)?;
+    }
+    move_to(from, to)?;
+    // It would be about something else that gets this name later.
+    let trash = from.parent().filter(|p| p.ends_with("files"));
+    if let (Some(trash), Some(name)) = (trash.and_then(Path::parent), from.file_name()) {
+        let mut name = name.to_owned();
+        name.push(".trashinfo");
+        let _ = fs::remove_file(trash.join("info").join(name));
+    }
+    Ok(())
+}
+
 fn move_to(from: &Path, to: &Path) -> io::Result<()> {
     match fs::rename(from, to) {
         // It is on another disk.
         Err(e) if e.kind() == io::ErrorKind::CrossesDevices => {
             fs::copy(from, to)?;
+            // Many are sorted by it.
+            let date = fs::metadata(from)?.modified()?;
+            File::options().write(true).open(to)?.set_modified(date)?;
             fs::remove_file(from)
         }
         result => result,
@@ -87,6 +109,14 @@ mod tests {
         assert!(info.contains("/a%20b.wav\n"), "{info}");
         assert!(put_into(&trash, &file, "").is_err(), "it is gone");
         assert!(!trash.join("info/a b (3).wav.trashinfo").exists());
+
+        let (first, second) = (trash.join("files/a b.wav"), trash.join("files/a b (2).wav"));
+        take_back(&first, &file, false).unwrap();
+        assert!(file.exists() && !trash.join("info/a b.wav.trashinfo").exists());
+        assert!(take_back(&second, &file, false).is_err(), "one is there");
+        assert!(second.exists() && trash.join("info/a b (2).wav.trashinfo").exists());
+        take_back(&second, &file, true).unwrap();
+        assert!(take_back(&second, &file, true).is_err(), "it is empty");
         fs::remove_dir_all(&folder).unwrap();
     }
 }

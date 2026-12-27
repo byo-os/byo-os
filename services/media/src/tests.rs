@@ -5,7 +5,7 @@ use byo::parser::parse;
 use byo_kit::out::test_out;
 
 use super::*;
-use crate::view::{REST, name_of, time};
+use crate::view::{REST, Track, name_of, time};
 
 #[derive(Default, Clone)]
 struct Fake(Rc<RefCell<Vec<String>>>);
@@ -14,27 +14,29 @@ impl Engine for Fake {
     fn command(&self, words: &[&str]) {
         self.0.borrow_mut().push(words.join(" "));
     }
-    fn get(&self, name: &str) -> Option<String> {
-        let value = match name {
-            "track-list/count" => "3",
-            "track-list/0/type" => "video",
-            "track-list/1/type" => "audio",
-            "track-list/1/lang" => "en",
-            "track-list/1/selected" => "yes",
-            "track-list/2/type" => "sub",
-            "track-list/2/title" => "Director",
-            "track-list/2/lang" => "de",
-            _ if name.ends_with("/id") => "1",
-            _ => return None,
-        };
-        Some(value.to_owned())
-    }
     fn resize(&self, size: (u32, u32)) {
         self.command(&["size", &size.0.to_string(), &size.1.to_string()]);
     }
     fn release(&self, frame: u64) {
         self.command(&["release", &frame.to_string()]);
     }
+}
+
+/// What libmpv says about the tracks of a film
+fn film(name: &str) -> Option<String> {
+    let value = match name {
+        "track-list/count" => "3",
+        "track-list/0/type" => "video",
+        "track-list/1/type" => "audio",
+        "track-list/1/lang" => "en",
+        "track-list/1/selected" => "yes",
+        "track-list/2/type" => "sub",
+        "track-list/2/title" => "Director",
+        "track-list/2/lang" => "de",
+        _ if name.ends_with("/id") => "1",
+        _ => return None,
+    };
+    Some(value.to_owned())
 }
 
 struct Test {
@@ -47,12 +49,8 @@ impl Test {
     fn new() -> Self {
         let fake = Fake::default();
         let its = fake.clone();
-        Self::with(fake, Rc::new(move |_| Ok(its.clone())))
-    }
-
-    fn with(fake: Fake, make: Maker<Fake>) -> Self {
         let (out, take) = test_out();
-        let media = Media::new(out, make);
+        let media = Media::new(out, Rc::new(move |_| its.clone()));
         let take = Box::new(take);
         Self { media, fake, take }
     }
@@ -74,7 +72,7 @@ impl Test {
     }
 
     fn loaded(&mut self) -> String {
-        self.media.player_event(1, Event::Loaded);
+        self.media.player_event(1, Event::Loaded(Track::all(film)));
         (self.take)()
     }
 
@@ -160,6 +158,13 @@ fn a_video() {
     );
     let out = t.send("!pointerdown 1 media:m1-root");
     assert!(out.contains("!ack pointerdown 1 handled=true"), "{out}");
+    t.done();
+    let bar = "media:m1-root target=media:m1-bar";
+    let out = t.send(&format!(
+        "!pointerdown 2 {bar} !click 0 {bar} !dblclick 1 {bar}"
+    ));
+    assert_eq!(out.matches("handled=false").count(), 3, "{out}");
+    assert_eq!(t.done(), "", "that is for the window");
 
     t.done();
     t.send("-media-view app:m");
@@ -270,14 +275,24 @@ fn music() {
 
 #[test]
 fn what_is_missing() {
-    let make: Maker<Fake> = Rc::new(|_| Err("Install it".to_owned()));
-    let mut t = Test::with(Fake::default(), make);
+    let mut t = Test::new();
     let out = t.send(&format!("?expand 0 app:m {FILM} autoplay events=state"));
+    assert!(
+        out.contains("m1-still") && out.contains("state=loading"),
+        "{out}"
+    );
+    let missing = Event::Failed("Install it".to_owned());
+    t.media.player_event(1, missing);
+    let out = t.send("");
     assert!(
         out.contains("m1-note") && out.contains("error=\"Install it\""),
         "{out}"
     );
-    assert!(out.contains("m1-still"), "the picture stays: {out}");
+    assert!(!out.contains("-view m1-still"), "the picture stays: {out}");
+    // It is tried again.
+    t.done();
+    t.send(".play app:m");
+    assert!(t.done().contains("loadfile"));
     let mut t = Test::new();
     let out = t.send("?expand 0 app:m path=\"av://lavfi:x\" autoplay events=state");
     assert!(out.contains("state=error") && t.done().is_empty(), "{out}");

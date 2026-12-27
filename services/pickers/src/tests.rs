@@ -129,7 +129,7 @@ fn a_well_that_opens() {
 fn a_well_that_is_a_bubble() {
     let mut t = start();
     let out = t.send("?expand 0 app:c kind=color-well value=\"#ff0000\" variant=bubble");
-    has(&out, "w-8 h-8 p-1.5 skin-bubble");
+    has(&out, "w-tool h-tool p-1.5 skin-bubble");
     let out = t.send("!click 0 p1-well");
     has(&out, "skin-well-bubble-active");
     let out = t.send("?expand 1 app:c kind=color-well variant=bubble size=sm disabled");

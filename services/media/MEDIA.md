@@ -18,7 +18,7 @@ quick previews and in any other app, and no app needs a decoder. libmpv does the
 | `volume`, `muted` | From 0 to 1, which it is without this |
 | `speed`, `loop` | 1 is as it was recorded |
 | `resume` | It goes on where it was when it was closed the last time |
-| `show-title` | The title is at the top, next to the [buttons of the window](../windows/WINDOWS.md#our-buttons-on-your-content) |
+| `show-title` | The title is at the top, next to the [buttons of the window](../windows/WINDOWS.md#our-buttons-on-your-content). Clicks at that height are for the window, which can be moved there |
 | `buttons` | What else there is in the bar: `"previous next list full"`. The app gets `!press` for these |
 | `events` | Which of those below it wants |
 | `class`, `width`, `height`, `order` | as on views. Corners that are `rounded` are so for the video, too |
@@ -81,7 +81,8 @@ shown (see [`FILES.md`](../files/FILES.md#previews)).
 
 libmpv is loaded when the first file is played. Without it, the view says what to install: `mpv` on macOS
 (`brew install mpv`), `libmpv2` on Debian and Ubuntu. It is tried again for each file, so nothing has to be
-restarted after that.
+restarted after that. Loading it can take a second or more, which is why that isn't done in the loop that
+answers events, but in a thread for each view. What the view wants from it meanwhile waits there.
 
 Each view has an instance of libmpv, which draws into shared memory for a [`buffer`](../../system/compositor/BUFFERS.md).
 Decoding is done by the GPU, if it can. Videos that are shown much smaller than they are also get smaller pictures.

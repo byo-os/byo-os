@@ -73,7 +73,7 @@ pub fn question(of: &Question, page: &mut Page) {
             "w-[{CARD}px] max-w-full min-w-0 max-h-full min-h-0 rounded-window bg-raised \
              border border-line shadow-2xl"
         );
-        let inside = "flex-col items-center gap-3 p-5";
+        let inside = "flex-col items-center gap-3 p-dialog";
         page.scroll(&format!("card-{number}"), &class, inside, |page| {
             picture(of, page);
             let title = format!("“{}” would like to {}.", cut(&of.name, 60), of.question);

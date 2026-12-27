@@ -1,6 +1,7 @@
 //! What is in front of everything while someone chooses, and afterwards.
 
 use byo::Prop;
+use byo_capture::program;
 use byo_capture::sound::Input;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
@@ -210,7 +211,7 @@ fn bar(tool: &Tool, settings: &Settings) -> Part {
             if is_missing {
                 let props = panel("max-w-md px-3 py-2");
                 page.put_with("view", "missing", &props, |page| {
-                    page.text("missing-text", encoder::MISSING, "text-sm text-fg");
+                    page.text("missing-text", &program::FFMPEG.hint(), "text-sm text-fg");
                 });
             }
             let class = "max-w-full flex-row flex-wrap items-center justify-center gap-2 p-2";

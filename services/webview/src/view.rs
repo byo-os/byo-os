@@ -5,6 +5,7 @@ use std::rc::Rc;
 use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::component;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has, number};
@@ -116,9 +117,8 @@ impl Settings {
 /// Why there is no page to see
 #[derive(Debug, Clone, PartialEq)]
 pub enum Trouble {
-    /// The engine isn't there, with what went wrong if someone has tried to download it
-    Missing(String),
-    Fetching,
+    /// The engine isn't there, or on its way.
+    Missing(component::Shown),
     Failed(String),
 }
 
@@ -375,44 +375,29 @@ impl View {
     }
 
     fn note(&self, trouble: &Trouble) -> Part {
-        let (title, text, button) = match trouble {
-            Trouble::Missing(error) => {
-                let text = "Websites are drawn by Ladybird, which isn’t a part of BYO/OS. It is about 100 MB, and comes \
-                            from ladybird.org.";
-                let text = match error.is_empty() {
-                    true => text.to_owned(),
-                    false => format!("{text} The last time, it didn’t work: {error}"),
-                };
-                (
-                    "One part is missing",
-                    text,
-                    Some(("fetch", "Download it", "primary")),
-                )
-            }
-            Trouble::Fetching => (
-                "Downloading…",
-                "The page is shown once the engine is there.".to_owned(),
-                None,
-            ),
-            Trouble::Failed(error) => (
-                "The page can’t be shown",
-                error.clone(),
-                Some(("again", "Try again", "default")),
-            ),
-        };
+        const PLACE: &str =
+            "absolute inset-0 flex-col items-center justify-center gap-3 p-6 bg-surface";
         let n = self.n;
+        let error = match trouble {
+            Trouble::Missing(shown) => {
+                return Part::new("view", format!("trouble-{n}"), |id, page| {
+                    page.view(id, PLACE, |page| shown.draw(&format!("-{n}"), page));
+                });
+            }
+            Trouble::Failed(error) => error,
+        };
         Part::new("view", format!("trouble-{n}"), |id, page| {
-            let class =
-                "absolute inset-0 flex-col items-center justify-center gap-3 p-6 bg-surface";
-            page.view(id, class, |page| {
+            page.view(id, PLACE, |page| {
                 let class = "text-base font-semibold text-fg text-center";
-                page.text(&format!("trouble-title-{n}"), title, class);
+                page.text(
+                    &format!("trouble-title-{n}"),
+                    "The page can’t be shown",
+                    class,
+                );
                 let class = "text-sm text-fg-muted text-center max-w-md";
-                page.text(&format!("trouble-text-{n}"), &text, class);
-                if let Some((name, label, variant)) = button {
-                    let props = [val("label", label), val("variant", variant)];
-                    page.put("button", &format!("do-{name}-{n}"), &props);
-                }
+                page.text(&format!("trouble-text-{n}"), error, class);
+                let props = [val("label", "Try again")];
+                page.put("button", &format!("do-again-{n}"), &props);
             });
         })
     }
@@ -463,7 +448,7 @@ impl View {
             val("zoom", format!("{:.2}", self.zoom)),
         ];
         let error = match &self.trouble {
-            Some(Trouble::Missing(_) | Trouble::Fetching) => Some("no-engine"),
+            Some(Trouble::Missing(_)) => Some("no-engine"),
             Some(Trouble::Failed(_)) => Some("failed"),
             None if matches!(self.asks.front(), Some(Ask::Crashed)) => Some("crashed"),
             None => None,

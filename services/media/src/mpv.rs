@@ -5,13 +5,36 @@
 
 use std::ffi::{CStr, CString, c_char, c_int, c_void};
 use std::io;
+use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Condvar, Mutex};
-use std::thread::JoinHandle;
+use std::time::Duration;
 
 use byo::memory::Shared;
+use byo_kit::component::{Component, Manager, Package};
 use byo_kit::out::{SharedOut, val};
 use libloading::Library;
 use memmap2::{MmapMut, MmapOptions};
+
+use crate::view::Track;
+
+/// The project itself has no builds for Linux, and on macOS only those of others.
+static MPV: Component = Component {
+    name: "mpv",
+    why: "This free program plays videos and music.",
+    from: "mpv.io",
+    license: "GPL 2 or LGPL 2.1, depending on how it was built",
+    size: "",
+    download: None,
+    packages: &[
+        Package::new(Manager::Apt, "libmpv2"),
+        Package::new(Manager::Dnf, "mpv-libs"),
+        Package::new(Manager::Pacman, "mpv"),
+        Package::new(Manager::Zypper, "libmpv2"),
+        Package::new(Manager::Apk, "mpv-libs"),
+        Package::new(Manager::Brew, "mpv"),
+        Package::new(Manager::Nix, "mpv"),
+    ],
+};
 
 /// macOS doesn't look for libraries where Homebrew and MacPorts put them.
 const NAMES: [&str; 6] = [
@@ -27,8 +50,10 @@ const NAMES: [&str; 6] = [
 #[derive(Debug, Clone, PartialEq)]
 pub enum Event {
     Changed(String, Option<String>),
-    /// A file is open, and one can ask for what is in it.
-    Loaded,
+    /// A file is open, with what there is to choose from.
+    Loaded(Vec<Track>),
+    /// It can't play anything, for example because it isn't installed.
+    Failed(String),
     /// It is over, with an error if it couldn't be played.
     Ended(Option<String>),
 }
@@ -123,10 +148,7 @@ impl Functions {
         let library = NAMES
             .iter()
             .find_map(|name| unsafe { Library::new(name).ok() });
-        let library = library.ok_or(match cfg!(target_os = "macos") {
-            true => "To play this, install mpv: brew install mpv",
-            false => "To play this, install libmpv (libmpv2 on Debian and Ubuntu, else mpv).",
-        })?;
+        let library = library.ok_or_else(|| MPV.hint())?;
         macro_rules! function {
             ($name:literal) => {
                 // SAFETY: The types are those of the headers.
@@ -170,37 +192,12 @@ unsafe impl Send for Core {}
 unsafe impl Sync for Core {}
 
 /// Something that plays files. It ends when this is dropped, without waiting for that.
+///
+/// All that may take long is in threads: loading libmpv the first time, starting it, and what it does
+/// while it opens a file. Meanwhile, someone may move the pointer over the view.
 pub struct Mpv {
-    core: Arc<Core>,
-    /// Those that listen and draw
-    listens: Option<JoinHandle<()>>,
-    draws: Option<JoinHandle<()>>,
-}
-
-impl Drop for Mpv {
-    fn drop(&mut self) {
-        let core = self.core.clone();
-        let (listens, draws) = (self.listens.take(), self.draws.take());
-        // The sound may take a moment to stop.
-        std::thread::spawn(move || {
-            core.frames.change(|s| s.is_over = true);
-            let wait_for = |thread: Option<JoinHandle<()>>| {
-                // One that has panicked is over, too.
-                let _ = thread.map(JoinHandle::join);
-            };
-            wait_for(draws);
-            // SAFETY: Nobody draws any more, and this has to come before the end of the rest. It
-            // isn't told about new pictures after that.
-            unsafe {
-                (core.functions.end_render)(core.render);
-                drop(Box::from_raw(core.data));
-            }
-            core.command(&["quit"]);
-            wait_for(listens);
-            // SAFETY: Only this thread has the handle now.
-            unsafe { (core.functions.end)(core.handle) };
-        });
-    }
+    frames: Frames,
+    commands: Sender<Vec<String>>,
 }
 
 /// What the thread that draws waits for
@@ -239,6 +236,11 @@ impl Frames {
     }
 }
 
+/// How many pictures of other sizes may wait for the compositor
+const MOST_OLD: usize = 4;
+/// How long the last pictures stay after the end, for a compositor that is about to open them
+const GRACE: Duration = Duration::from_secs(1);
+
 /// Our side of that: pieces of memory, and the last frame that was in each
 struct Memory {
     shared: Shared,
@@ -251,7 +253,41 @@ fn text(text: &str) -> CString {
 }
 
 impl Mpv {
-    pub fn new(options: &[(&str, &str)]) -> Result<Self, String> {
+    /// It tells about the properties with these `names`, for as long as `tell` says so, and draws all
+    /// pictures into the `buffer` with this ID.
+    pub fn new(
+        options: Vec<(&'static str, String)>,
+        names: &'static [&'static str],
+        tell: impl Fn(Event) -> bool + Send + 'static,
+        out: SharedOut,
+        id: String,
+    ) -> Self {
+        let frames = Frames::default();
+        let (commands, queue) = mpsc::channel();
+        let its = frames.clone();
+        std::thread::spawn(move || match Core::new(&options, its) {
+            Ok(core) => Arc::new(core).run(names, tell, &queue, out, id),
+            Err(e) => {
+                tell(Event::Failed(e));
+            }
+        });
+        Self { frames, commands }
+    }
+
+    pub fn frames(&self) -> &Frames {
+        &self.frames
+    }
+
+    /// Have it do something, once it has started.
+    pub fn command(&self, words: &[&str]) {
+        let words = words.iter().map(|w| (*w).to_owned()).collect();
+        // If it didn't start, it has said so.
+        let _ = self.commands.send(words);
+    }
+}
+
+impl Core {
+    fn new(options: &[(&str, String)], frames: Frames) -> Result<Self, String> {
         let functions = Functions::get()?;
         // SAFETY: The strings live until each call is over, and `handle` until the end.
         unsafe {
@@ -283,77 +319,77 @@ impl Mpv {
                 (functions.end)(handle);
                 return Err("this libmpv can't draw into memory".into());
             }
-            let frames = Frames::default();
             let data = Box::into_raw(Box::new(frames.clone()));
             (functions.on_update)(render, is_new, data.cast());
-            let core = Arc::new(Core {
+            Ok(Self {
                 functions,
                 handle,
                 render,
                 frames,
                 data,
-            });
-            Ok(Self {
-                core,
-                listens: None,
-                draws: None,
             })
         }
     }
 
-    pub fn frames(&self) -> Frames {
-        self.core.frames.clone()
-    }
-
-    pub fn command(&self, words: &[&str]) {
-        self.core.command(words);
-    }
-
-    pub fn get(&self, name: &str) -> Option<String> {
-        self.core.get(name)
-    }
-
-    /// Tell about these from now on, in a thread of its own, for as long as `tell` says so.
-    pub fn listen(&mut self, names: &[&str], tell: impl Fn(Event) -> bool + Send + 'static) {
+    /// Do what is in the queue until nobody can add to it any more, and end it then.
+    fn run(
+        self: Arc<Self>,
+        names: &[&str],
+        tell: impl Fn(Event) -> bool + Send + 'static,
+        queue: &Receiver<Vec<String>>,
+        out: SharedOut,
+        id: String,
+    ) {
         for name in names {
             // SAFETY: It copies the name.
             unsafe {
                 let name = text(name);
-                (self.core.functions.observe)(self.core.handle, 0, name.as_ptr(), FORMAT_STRING);
+                (self.functions.observe)(self.handle, 0, name.as_ptr(), FORMAT_STRING);
             }
         }
-        let core = self.core.clone();
-        self.listens = Some(std::thread::spawn(move || {
+        let core = self.clone();
+        let listens = std::thread::spawn(move || {
             while let Some(event) = core.next() {
                 if event.is_some_and(|event| !tell(event)) {
                     break;
                 }
             }
-        }));
-    }
-
-    /// Draw all pictures into a `buffer`, in a thread of its own.
-    pub fn draw(&mut self, out: SharedOut, id: String) {
-        let core = self.core.clone();
-        self.draws = Some(std::thread::spawn(move || {
+        });
+        let core = self.clone();
+        let draws = std::thread::spawn(move || {
             if let Err(e) = core.draw_all(&out, &id) {
                 tracing::error!("can't draw: {e}");
             }
-        }));
+        });
+        for words in queue {
+            self.command(&words);
+        }
+        self.frames.change(|s| s.is_over = true);
+        // One that has panicked is over, too.
+        let _ = draws.join();
+        // SAFETY: Nobody draws any more, and this has to come before the end of the rest. It
+        // isn't told about new pictures after that.
+        unsafe {
+            (self.functions.end_render)(self.render);
+            drop(Box::from_raw(self.data));
+        }
+        self.command(&["quit"]);
+        // The sound may take a moment to stop.
+        let _ = listens.join();
+        // SAFETY: Only this thread has the handle now.
+        unsafe { (self.functions.end)(self.handle) };
     }
-}
 
-impl Core {
     /// Have it do something. It isn't done yet when this returns.
-    fn command(&self, words: &[&str]) {
-        let words: Vec<CString> = words.iter().map(|w| text(w)).collect();
+    fn command(&self, words: &[impl AsRef<str>]) {
+        let words: Vec<CString> = words.iter().map(|w| text(w.as_ref())).collect();
         let mut args: Vec<*const c_char> = words.iter().map(|w| w.as_ptr()).collect();
         args.push(std::ptr::null());
         // SAFETY: It copies the words.
         unsafe { (self.functions.command_async)(self.handle, 0, args.as_ptr()) };
     }
 
-    /// Ask for something about what plays.
+    /// Ask for something about what plays. This can take a while.
     fn get(&self, name: &str) -> Option<String> {
         // SAFETY: It is a string that ends with a zero, and ours until we free it.
         unsafe {
@@ -375,7 +411,7 @@ impl Core {
             let event = &*(self.functions.wait)(self.handle, -1.0);
             Some(match event.id {
                 event::SHUTDOWN => return None,
-                event::FILE_LOADED => Some(Event::Loaded),
+                event::FILE_LOADED => Some(Event::Loaded(Track::all(|name| self.get(name)))),
                 event::END_FILE => {
                     let end = &*event.data.cast::<RawEnd>();
                     let error = (end.reason == event::ERROR).then(|| {
@@ -400,8 +436,8 @@ impl Core {
 
     fn draw_all(&self, out: &SharedOut, id: &str) -> io::Result<()> {
         let (mut memory, mut current): (Vec<Memory>, _) = (Vec::new(), (0, 0));
-        // The compositor may not have opened the last one of these yet.
-        let mut _old = Vec::new();
+        // Of other sizes, which the compositor hasn't opened yet. Without us, there is nothing to open.
+        let mut old: Vec<Memory> = Vec::new();
         let mut frame = 0;
         let (state, wake) = &*self.frames.0;
         // There is a picture that wasn't drawn yet.
@@ -414,6 +450,15 @@ impl Core {
                         if frame > 0 {
                             out.batch(|em| em.destroy("buffer", id));
                         }
+                        old.append(&mut memory);
+                        old.retain(|m| m.frame > state.released);
+                        if !old.is_empty() {
+                            // Nobody tells us about it any more. The rest doesn't have to wait.
+                            std::thread::spawn(move || {
+                                std::thread::sleep(GRACE);
+                                drop(old);
+                            });
+                        }
                         return Ok(());
                     }
                     if std::mem::take(&mut state.is_new) {
@@ -422,7 +467,10 @@ impl Core {
                     }
                     is_due |= std::mem::take(&mut state.again);
                     let is_free = |m: &Memory| m.frame <= state.released;
-                    let has_space = state.size != current || memory.iter().any(is_free);
+                    let has_space = match state.size == current {
+                        true => memory.iter().any(is_free),
+                        false => old.iter().filter(|m| !is_free(m)).count() < MOST_OLD,
+                    };
                     if is_due && has_space && state.size.0 > 0 {
                         break (state.size, state.released);
                     }
@@ -431,9 +479,10 @@ impl Core {
             };
             is_due = false;
             let stride = (size.0 as usize * 4).next_multiple_of(64);
+            old.retain(|m| m.frame > released);
             if size != current {
                 current = size;
-                _old = std::mem::take(&mut memory);
+                old.extend(memory.drain(..).filter(|m| m.frame > released));
                 memory = (0..3)
                     .map(|_| {
                         let length = stride * size.1 as usize;

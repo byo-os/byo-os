@@ -77,13 +77,14 @@ fn it_says_what_it_does() {
 #[test]
 fn a_view_of_a_category() {
     let mut t = start();
-    let out =
-        t.send("?expand 3 app:x kind=character-view category=block-2190 size=40 class=flex-1");
+    let props = "category=block-2190 size=40 class=\"flex-1 px-3\"";
+    let out = t.send(&format!("?expand 3 app:x kind=character-view {props}"));
     has(&out, ".expand 3 {");
     has(
         &out,
         "+grid-view v1-grid count=112 item-width=40 item-height=40",
     );
+    has(&out, "class=\"w-full flex-1 min-h-0 px-3\"");
     has(&out, "+list-item v1-i0 index=0");
     has(&out, "content=→");
     has(

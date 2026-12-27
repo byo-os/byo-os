@@ -422,18 +422,38 @@ fn it_isnt_installed() {
     test.views.started(run, Err(String::new()));
     let out = (test.take)();
     assert!(
-        out.contains("error=no-engine") && out.contains("+button do-fetch-1"),
+        out.contains("error=no-engine") && out.contains("Ladybird isn’t installed"),
         "{out}"
     );
-    let out = test.send("!press 0 do-fetch-1");
+    let script = hub::COMPONENT.download.as_ref().unwrap();
+    test.views.installer.way = component::Way::Download(script);
+    let out = test.send("!press 0 do-get-component-1");
     assert!(
-        out.contains("+task fetching") && lock(&test.starts).is_empty(),
+        out.contains("+task component-task") && out.contains("+button do-stop-component-1"),
         "{out}"
     );
-    test.views.fetched(Ok(()));
+    let failed = component::What::Ended(Err("No network".into()));
+    test.views.component_says(component::News {
+        run: 1,
+        what: failed,
+    });
     let out = (test.take)();
     assert!(
-        out.contains("-task fetching") && out.contains("+view page-1"),
+        out.contains("No network") && out.contains("+button do-get-component-1"),
+        "{out}"
+    );
+    let out = test.send("!press 0 do-get-component-1");
+    assert!(
+        out.contains("+task component-task") && lock(&test.starts).is_empty(),
+        "{out}"
+    );
+    test.views.component_says(component::News {
+        run: 2,
+        what: component::What::Ended(Ok(())),
+    });
+    let out = (test.take)();
+    assert!(
+        out.contains("-task component-task") && out.contains("+view page-1"),
         "{out}"
     );
     test.run();

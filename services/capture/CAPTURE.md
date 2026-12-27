@@ -72,8 +72,7 @@ A red sign is in the menu bar as long as something is recorded, and a click on i
 Where a window fills the screen, and there is no menu bar, there is a red dot at the top. Around a part of the screen, there is
 a red line, which isn't on the video. If the screen is locked, nothing is recorded until it is open again.
 
-Videos need the program `ffmpeg`: `brew install ffmpeg` on macOS, or the package of the distribution. The bar says so if it
-isn't there. We use the program and not its libraries, as
+Videos need the program `ffmpeg`. The bar says [how to get it](../COMPONENTS.md) if it isn't there. We use the program and not its libraries, as
 
 - nothing has to be built or linked, and it works the same on Linux and macOS;
 - it has whatever the computer has: VideoToolbox on a Mac, else x264, OpenH264 or MPEG-4, in this order;
