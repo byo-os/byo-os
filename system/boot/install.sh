@@ -36,13 +36,9 @@ install -Dm644 system/boot/byo-portals.conf \
   "$root/usr/share/xdg-desktop-portal/byo-portals.conf"
 install -Dm644 services/dbus/byo.portal \
   "$root/usr/share/xdg-desktop-portal/portals/byo.portal"
-for name in explorer preferences terminal viewer agenda agents screenshot audio-recorder browser keyring player calculator solitaire minefield editor notes reminders forecast remote-apps remote-desktop clipboard-history torrents containers disk-utility machines maps color-meter video-editor mailbox font-book icon-browser character-map task-manager disk-usage config-editor rules device-info licenses; do
-  install -Dm644 "apps/$name/byo-$name.desktop" "$root/usr/share/applications/byo-$name.desktop"
-done
-install -Dm644 apps/contacts/byo-address-book.desktop "$root/usr/share/applications/byo-address-book.desktop"
-# What isn't a program, but something that the window manager does
-for name in all-windows show-desktop; do
-  install -Dm644 "apps/launcher/entries/byo-$name.desktop" "$root/usr/share/applications/byo-$name.desktop"
+# With what isn't a program, but something that the window manager does
+for file in apps/*/*.desktop apps/launcher/entries/*.desktop; do
+  install -Dm644 "$file" "$root/usr/share/applications/$(basename "$file")"
 done
 # Only programs in our sessions find these, see byo-session.
 mkdir -p "$root/usr/lib/byo-os/bin"
