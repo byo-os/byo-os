@@ -64,3 +64,4 @@ For a button that shows one of several values, the controls daemon has `select`:
 `options` has one per line: a value, and what it is called. The app sets `value` to the new one.
 Without `value`, `default-value` is the first one, and the control remembers what is chosen.
 `placeholder`, `disabled`, `width` and `class` are as for others.
+`icons` has a line with the icon of each, see [`CONTROLS.md`](../controls/CONTROLS.md#icons).

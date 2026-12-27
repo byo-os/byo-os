@@ -18,10 +18,10 @@ auto=As it is outside" value=auto
 | `checkbox`, `switch` | `label`, `checked`. A switch does something at once | `!change checked=` |
 | `radio-group` | `options`, `value`, and `inline` to have them next to each other | `!change value=` |
 | `segmented` | the same, for a few short ones | `!change value=` |
-| `select` | the same, as a menu, with a `placeholder` | `!change value=` |
+| `select` | the same, as a menu, with a `placeholder` and [`icons`](#icons) | `!change value=` |
 | `tabs` | the same. Each page is in a slot with the name of its value | `!change value=` |
 | `slider` | `min`, `max`, `step`, `value`, `label`, `plain` without a text | `!input` and `!change value=` |
-| `stepper` | `min`, `max`, `step`, `value`, and a `unit` such as `" px"` | `!change value=` |
+| `stepper` | `min`, `max`, `step`, `value`, and a `unit` such as `" px"`. `plain` without the number, next to a field that has it | `!change value=` |
 | `progress-bar` | `value`, `max` (1), `label`, `detail`, `state=paused` or `error`. Without a `value`, it only shows that something goes on | |
 | `share-bar` | `options`, `total`, `legend`, `label`, `detail`, `size` (`sm`, `md`, `lg`), `selectable`, `value`. See [below](#shares) | `!change value=` |
 
@@ -34,6 +34,19 @@ Otherwise they remember by themselves, and begin with `default-value` or `defaul
 
 The new ones can be used with the keyboard: Space for switches, arrows for what has several, and
 Page Up and Down, Home and End for steppers.
+
+## Icons
+
+The options of a `select` can have icons, which are in the menu and next to the one that is chosen:
+
+```
++select web value=a:browser options="a:browser=Browser
+a:other=Other" icons="app:browser sf:app.fill
+app:other sf:app.fill"
+```
+
+`icons` has a line for each option, in the same order, which is empty if it has none. In it are names as for an
+[`icon`](../icons/ICONS.md), or a picture such as `$img(3)`. They are 16 px large.
 
 ## Shares
 

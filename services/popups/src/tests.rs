@@ -250,3 +250,19 @@ fn items_of_another_menu() {
     // There is a single line above it.
     has(&t.send("!click 0 p1-l0-i2"), "!activate 0 a:mix");
 }
+
+#[test]
+fn icons() {
+    let mut t = start();
+    let out = t.send(
+        "+popup a:p x=1 y=1 {
+            +menu-item a:one label=One icon=\"$img(a:3)\"
+            +menu-item a:two label=Two icon=\"app:x sf:app\"
+            +menu-item a:three label=Three
+        }",
+    );
+    has(&out, "background-image=$img(a:3)");
+    has(&out, "+icon p1-l0-i1-icon name=\"app:x sf:app\" size=16");
+    // Its text begins where the others do.
+    has(&out, "+view p1-l0-i2-icon class=\"w-4 h-4 shrink-0\"");
+}

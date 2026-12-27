@@ -8,7 +8,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{Rows, card, select, thing};
+use crate::parts::{Rows, card, row, select_with_icons};
 
 struct Kind {
     name: &'static str,
@@ -255,23 +255,29 @@ impl Defaults {
                 rows.next(page);
                 let first = apps[0].0;
                 let id = format!("default-{}", kind.name);
-                let local = first.rsplit(':').next().unwrap_or(first);
-                let icon = format!("app:{local} sf:app.fill fd:application-x-executable");
                 let note = if self.failed[i] {
                     "That didn't work"
                 } else {
                     ""
                 };
-                thing(&format!("{id}-r"), &icon, kind.label, note, page, |page| {
+                row(&format!("{id}-r"), kind.label, note, page, |page| {
                     let options = apps
                         .iter()
                         .map(|(id, name)| format!("{id}={}", one_line(name)));
                     let options: Vec<_> = options.collect();
-                    select(&id, &options.join("\n"), first, page);
+                    let icons: Vec<_> = apps.iter().map(|(id, _)| icon_of(id)).collect();
+                    let (options, icons) = (options.join("\n"), icons.join("\n"));
+                    select_with_icons(&id, &options, &icons, first, page);
                 });
             }
         });
     }
+}
+
+/// The names for the icon of an app
+fn icon_of(id: &str) -> String {
+    let local = id.rsplit(':').next().unwrap_or(id);
+    format!("app:{local} sf:app.fill fd:application-x-executable")
 }
 
 /// Names come from files of others, and lines are between options.

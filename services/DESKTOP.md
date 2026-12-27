@@ -166,7 +166,8 @@ It should do the same if there is only a menu to show after `!activate`.
 - An item with the flag `alternate` is only there while someone holds Alt or ⌥, in the place of the
   one before it: “Delete for good…” for “Move to trash”. With `alternate=more`, it is there as well.
 - `disabled` ones are shown, but can't be chosen.
-- `icon` and `shortcut` are only there to be shown.
+- `icon` and `shortcut` are only there to be shown. An `icon` is a picture such as `$img(3)`, or names as for an
+  [`icon`](icons/ICONS.md).
 - Items in an item are a submenu. If it should be filled only once it is opened, it is empty
   and has the flag `submenu`, and gets `!open-menu` as well.
 

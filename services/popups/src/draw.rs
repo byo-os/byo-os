@@ -170,10 +170,18 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
             });
         }
         if has_icons {
-            let mut props = vec![val("class", "w-4 h-4 shrink-0")];
-            let icon = Some(text(item, "icon")).filter(|i| !i.is_empty());
-            props.extend(icon.map(|i| val("background-image", i)));
-            page.put("view", &format!("{id}-icon"), &props);
+            let icon = text(item, "icon");
+            let faint = if is_disabled { " opacity-50" } else { "" };
+            let class = val("class", format!("w-4 h-4 shrink-0{faint}"));
+            let id = format!("{id}-icon");
+            match icon {
+                "" => page.put("view", &id, &[class]),
+                // A picture that someone has uploaded, or the name of an icon
+                image if image.starts_with('$') => {
+                    page.put("view", &id, &[class, val("background-image", image)]);
+                }
+                name => page.put("icon", &id, &[val("name", name), val("size", "16"), class]),
+            }
         }
         let class = format!("text-sm whitespace-nowrap shrink-0 {color}");
         let label = cut(text(item, "label"), 60);

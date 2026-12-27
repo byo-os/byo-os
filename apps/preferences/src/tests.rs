@@ -225,9 +225,10 @@ fn default_apps() {
     let out = t.send(&answers);
     has(
         &out,
-        "+select default-web options=\"a:web=Web\\na:other=Other\" value=a:web",
+        "+select default-web options=\"a:web=Web\\na:other=Other\" icons=\"app:web sf:app.fill",
     );
-    has(&out, "name=\"app:mail ");
+    has(&out, "icons=\"app:mail ");
+    has(&out, "value=a:web placeholder=");
     has_not(&out, "default-music");
     has(&out, "?apps 10 a:opener");
     let answers = answers.replace(".apps ", ".apps 1");

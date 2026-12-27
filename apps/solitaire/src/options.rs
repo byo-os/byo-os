@@ -31,34 +31,7 @@ impl Default for Options {
     }
 }
 
-#[cfg(test)]
-const KEYS: [&str; 8] = [
-    "draw",
-    "scoring",
-    "timed",
-    "cumulative",
-    "turn",
-    "status-bar",
-    "outline",
-    "back",
-];
-
 impl Options {
-    pub fn get(&self, key: &str) -> String {
-        match key {
-            "draw" if self.rules.draws_three => "3".into(),
-            "draw" => "1".into(),
-            "scoring" => self.rules.scoring.name().into(),
-            "timed" => self.rules.is_timed.to_string(),
-            "cumulative" => self.is_cumulative.to_string(),
-            "turn" => self.turns.to_string(),
-            "status-bar" => self.has_status.to_string(),
-            "outline" => self.has_outline.to_string(),
-            "back" => self.back.clone(),
-            _ => String::new(),
-        }
-    }
-
     /// What makes no sense changes nothing.
     pub fn set(&mut self, key: &str, value: &str) {
         let is_on = value == "true";
@@ -87,37 +60,41 @@ mod tests {
     #[test]
     fn the_same_defaults() {
         let all = byo_kit::settings::Settings::new(DOMAIN, "", "", &crate::settings::CARDS);
-        let shown = KEYS.iter().filter(|key| **key != "back");
-        assert!(
-            shown
-                .clone()
-                .all(|key| all.get(key) == Options::default().get(key))
-        );
-        let count = crate::settings::CARDS.iter().map(|c| c.settings.len());
-        assert_eq!(count.sum::<usize>(), shown.count());
+        let mut options = Options {
+            rules: Rules {
+                draws_three: false,
+                scoring: Scoring::None,
+                is_timed: false,
+            },
+            is_cumulative: true,
+            turns: false,
+            has_status: false,
+            has_outline: true,
+            back: String::new(),
+        };
+        for key in [
+            "draw",
+            "scoring",
+            "timed",
+            "cumulative",
+            "turn",
+            "status-bar",
+            "outline",
+        ] {
+            options.set(key, all.get(key));
+        }
+        assert_eq!(options, Options::default());
     }
 
     #[test]
-    fn there_and_back() {
-        let mut old = Options::default();
-        for (key, value) in [
-            ("draw", "1"),
-            ("scoring", "vegas"),
-            ("timed", "false"),
-            ("cumulative", "true"),
-            ("turn", "false"),
-            ("status-bar", "false"),
-            ("outline", "true"),
-            ("back", "fish"),
-        ] {
-            assert_ne!(old.get(key), value);
-            old.set(key, value);
-            assert_eq!(old.get(key), value);
-        }
-        let mut new = Options::default();
-        KEYS.iter().for_each(|key| new.set(key, &old.get(key)));
-        assert_eq!(new, old);
-        new.set("scoring", "else");
-        assert_eq!(new, old);
+    fn what_makes_no_sense() {
+        let mut options = Options::default();
+        options.set("scoring", "vegas");
+        options.set("scoring", "else");
+        assert_eq!(options.rules.scoring, Scoring::Vegas);
+        options.set("draw", "1");
+        options.set("back", "fish");
+        assert!(!options.rules.draws_three);
+        assert_eq!(options.back, "fish");
     }
 }

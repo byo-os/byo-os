@@ -56,6 +56,19 @@ pub fn select(id: &str, options: &str, value: &str, page: &mut Page) {
     select_as_wide(id, options, value, WIDTH, page);
 }
 
+/// The same with a line for the icon of each, see `CONTROLS.md`
+pub fn select_with_icons(id: &str, options: &str, icons: &str, value: &str, page: &mut Page) {
+    let props = [
+        val("options", options),
+        val("icons", icons),
+        val("value", value),
+        val("placeholder", "Choose…"),
+        val("class", WIDTH),
+        val("events", "change"),
+    ];
+    page.put("select", id, &props);
+}
+
 /// `(from, to, step)`
 pub fn slider(id: &str, range: (f64, f64, f64), value: f64, page: &mut Page) {
     let props = [

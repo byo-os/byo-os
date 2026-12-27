@@ -35,6 +35,13 @@ impl Select {
         lines.map(|l| l.split_once('=').unwrap_or((l, l))).collect()
     }
 
+    /// The icon of an option, if it has one. There is a line in `icons` for each.
+    fn icon(&self, index: usize) -> Option<&str> {
+        let icons = self.props.get("icons")?;
+        let icon = icons.split('\n').nth(index)?.trim();
+        (!icon.is_empty()).then_some(icon)
+    }
+
     fn value(&self) -> &str {
         self.props.get("value").unwrap_or(&self.value)
     }
@@ -90,9 +97,35 @@ impl Select {
         props
     }
 
+    /// The icon of the one that is chosen. `chosen` is where that is.
+    fn draw_icon(&self, em: &mut Emitter<Vec<u8>>, chosen: Option<usize>) -> io::Result<()> {
+        let icon = chosen.and_then(|i| self.icon(i));
+        let class = match icon {
+            None => "hidden",
+            Some(_) if self.is_disabled() => "w-4 h-4 shrink-0 opacity-50 pointer-events-none",
+            Some(_) => "w-4 h-4 shrink-0 pointer-events-none",
+        };
+        let class = [Prop::val("class", class)];
+        em.upsert_with("view", &self.part("sign"), &class, |em| match icon {
+            Some(image) if image.starts_with('$') => {
+                let props = [
+                    Prop::val("class", "w-4 h-4"),
+                    Prop::val("background-image", image.to_owned()),
+                ];
+                em.upsert("view", &self.part("icon"), &props)
+            }
+            Some(name) => {
+                let props = [Prop::val("name", name.to_owned()), Prop::val("size", "16")];
+                em.upsert("icon", &self.part("icon"), &props)
+            }
+            None => Ok(()),
+        })
+    }
+
     fn draw(&self, em: &mut Emitter<Vec<u8>>) -> io::Result<()> {
         let options = self.options();
-        let chosen = options.iter().find(|(v, _)| *v == self.value());
+        let at = options.iter().position(|(v, _)| *v == self.value());
+        let chosen = at.map(|i| &options[i]);
         let text = match chosen {
             Some((_, label)) => label,
             None => self.props.get("placeholder").map_or("", String::as_str),
@@ -103,6 +136,9 @@ impl Select {
             _ => "text-fg",
         };
         em.upsert_with("view", &self.part("root"), &self.root_props(), |em| {
+            if self.props.contains_key("icons") {
+                self.draw_icon(em, at)?;
+            }
             let class = [Prop::val("class", "flex-1 min-w-0 overflow-clip")];
             em.upsert_with("view", &self.part("box"), &class, |em| {
                 let size = match self.props.get("variant").is_some_and(|v| v == "bubble") {
@@ -218,6 +254,9 @@ impl Selects {
                             ];
                             if *value == select.value() {
                                 props.push(Prop::flag("checked"));
+                            }
+                            if let Some(icon) = select.icon(i) {
+                                props.push(Prop::val("icon", icon.to_owned()));
                             }
                             em.upsert("menu-item", &select.part(&format!("option{i}")), &props)?;
                         }
