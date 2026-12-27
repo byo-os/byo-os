@@ -1,0 +1,16 @@
+name = "mpv"
+to = "play videos and music"
+from = "mpv.io"
+license = "GPL 2 or LGPL 2.1, depending on how it was built"
+used-by = ["Player", "Video Editor", "Files"]
+# As in services/media/src/mpv.rs
+libraries = ["libmpv.so.2", "libmpv.so.1", "libmpv.2.dylib"]
+
+[packages]
+apt = "libmpv2"
+dnf = "mpv-libs"
+pacman = "mpv"
+zypper = "libmpv2"
+apk = "mpv-libs"
+brew = "mpv"
+nix = "mpv"

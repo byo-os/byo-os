@@ -1,0 +1,1293 @@
+# Dictionaries that `byo-dictionary` looks words up in, see services/dictionary/DICTIONARY.md. The arguments are those of
+# scripts/lexicon.sh: the folder, the bytes of all, what it is, the name, the languages, the license and the website, and then
+# a checksum and a URL for each file. The ID is the same as that of the folder.
+
+[[component]]
+id = "wordnet-en"
+name = "Open English WordNet"
+to = "look up words"
+why = "It has definitions, examples, synonyms and antonyms."
+from = "en-word.net"
+license = "CC BY 4.0"
+size = "9.6 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/wordnet-en"
+files = ["lexicon/wordnet-en"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "wordnet-en",
+  "9618697",
+  "zip",
+  "Open English WordNet",
+  "en",
+  "en",
+  "CC BY 4.0",
+  "https://en-word.net",
+  "73355e48f8117a24ca9ebc23ed75b35434e6cd21cc9dd3984e80aff5a5f63636",
+  "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.zip",
+]
+
+[[component]]
+id = "thesaurus-ca"
+name = "Catalan thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "CC BY 4.0"
+size = "11 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-ca"
+files = ["lexicon/thesaurus-ca"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-ca",
+  "11290212",
+  "files",
+  "Catalan Thesaurus",
+  "ca",
+  "ca",
+  "CC BY 4.0",
+  "https://github.com/LibreOffice/dictionaries",
+  "33a66900244b8d7d0f51becfec690c0cff37d888357d737bc5ecb11c51714891",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/ca/dictionaries/th_ca_ES_v3.dat",
+  "c76c2459952c69734c9f40caee3ca688bae733a2b86278a34a29f86913d2c541",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/ca/README_thes_ca.txt",
+]
+
+[[component]]
+id = "thesaurus-fr"
+name = "French thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "LGPL 2.1"
+size = "4.8 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-fr"
+files = ["lexicon/thesaurus-fr"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-fr",
+  "4803661",
+  "files",
+  "French Thesaurus",
+  "fr",
+  "fr",
+  "LGPL 2.1",
+  "https://github.com/LibreOffice/dictionaries",
+  "52efa736c37f98d7f0abfe5dd4345b6f712880ca0ca664c15a8168d9475a0b46",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/fr_FR/dictionaries/thes_fr.dat",
+  "431a690c5be7741eeaa0e9654aeb75ed2b0af337492e622e8393d090b4612b3e",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/fr_FR/dictionaries/README_thes_fr.txt",
+]
+
+[[component]]
+id = "thesaurus-de"
+name = "German thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "LGPL 2.1"
+size = "32 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-de"
+files = ["lexicon/thesaurus-de"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-de",
+  "31690183",
+  "files",
+  "German Thesaurus",
+  "de",
+  "de",
+  "LGPL 2.1",
+  "https://github.com/LibreOffice/dictionaries",
+  "cae18340c59738350b8abe7d7822edb76a8f26d177c3f7cdc68fb0187ca25693",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/de/th_de_DE_v2.dat",
+  "405accab10106f6d09152f2f5865ec3545fbcf40817b5416b4b99a077f303a87",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/de/README_thesaurus.txt",
+]
+
+[[component]]
+id = "thesaurus-hu"
+name = "Hungarian thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "GPL 2"
+size = "2.2 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-hu"
+files = ["lexicon/thesaurus-hu"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-hu",
+  "2164822",
+  "files",
+  "Hungarian Thesaurus",
+  "hu",
+  "hu",
+  "GPL 2",
+  "https://github.com/LibreOffice/dictionaries",
+  "af2d830d91eabaf8238c0bd7656ee09f80491d9c95620d41154c6db5b3f668d7",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/hu_HU/th_hu_HU_v2.dat",
+  "41ac75c804e93bd3335dcfef7a4d86838b8b8082b1c877f63194b31702b44c73",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/hu_HU/README_th_hu_HU_v2.txt",
+]
+
+[[component]]
+id = "thesaurus-it"
+name = "Italian thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "GPL 3"
+size = "2.2 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-it"
+files = ["lexicon/thesaurus-it"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-it",
+  "2170158",
+  "files",
+  "Italian Thesaurus",
+  "it",
+  "it",
+  "GPL 3",
+  "https://github.com/LibreOffice/dictionaries",
+  "96af44562d73ec56dbaacce04588f6a3b7569d581542d9518f64b7c5b1926bcf",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/it_IT/th_it_IT_v2.dat",
+  "07cd83b0d7664ebc620f589524069549f6ead33bccedb7f27d04ed0311e62905",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/it_IT/README_th_it_IT.txt",
+]
+
+[[component]]
+id = "thesaurus-pt"
+name = "Portuguese thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "CC BY 3.0"
+size = "3.1 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-pt"
+files = ["lexicon/thesaurus-pt"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-pt",
+  "3078915",
+  "files",
+  "Portuguese Thesaurus",
+  "pt",
+  "pt",
+  "CC BY 3.0",
+  "https://github.com/LibreOffice/dictionaries",
+  "daa89fee61347f401f005f3efd17fa8878eeeabd903ff4e684ab4bc1a53df2fd",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/pt_PT/th_pt_PT.dat",
+  "4a7ae3ba634478c8af6f3fbdc5cd27aa150d0bb653e4bb0b2c226d6068175771",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/pt_PT/README_th_pt_PT.txt",
+]
+
+[[component]]
+id = "thesaurus-ru"
+name = "Russian thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "LGPL 2.1"
+size = "2.8 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-ru"
+files = ["lexicon/thesaurus-ru"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-ru",
+  "2832289",
+  "files",
+  "Russian Thesaurus",
+  "ru",
+  "ru",
+  "LGPL 2.1",
+  "https://github.com/LibreOffice/dictionaries",
+  "b1993e269c5d631ce8777bd29f16069ff520605fdce5d07982c5a17d5c26ceec",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/ru_RU/th_ru_RU_M_aot_and_v2.dat",
+  "faf06127db60c80b4deefc26a86b3c8a18e1ba46e89d29db8f232501ea850b69",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/ru_RU/README_thes_ru_RU_M_aot_and_v2.txt",
+]
+
+[[component]]
+id = "thesaurus-es"
+name = "Spanish thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "LGPL 2.1"
+size = "2.9 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-es"
+files = ["lexicon/thesaurus-es"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-es",
+  "2877535",
+  "files",
+  "Spanish Thesaurus",
+  "es",
+  "es",
+  "LGPL 2.1",
+  "https://github.com/LibreOffice/dictionaries",
+  "ee0b7ad7dfede636aa5d5509cbbcbab59bef4cb8cbdff01f9528b15bd139b889",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/es/th_es_v2.dat",
+  "874580e808ffd19bd28b9b6bddc3c1c1b691fd092287cc26bacf29060a0faa83",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/es/README_th_es.txt",
+]
+
+[[component]]
+id = "thesaurus-sv"
+name = "Swedish thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "Synlex license"
+size = "0.5 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-sv"
+files = ["lexicon/thesaurus-sv"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-sv",
+  "504018",
+  "files",
+  "Swedish Thesaurus",
+  "sv",
+  "sv",
+  "Synlex license",
+  "https://github.com/LibreOffice/dictionaries",
+  "cde2b2041f721d88441a756ce9b58e70bee47594132a33d9013e5e9a9750a7fc",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/sv_SE/th_sv_SE.dat",
+  "adf528037993e89c7c892798a5f857fd075ccdcc4b7d84fb317bc6f0fd3c8ee9",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/sv_SE/README_th_sv_SE.txt",
+]
+
+[[component]]
+id = "thesaurus-uk"
+name = "Ukrainian thesaurus"
+to = "find synonyms"
+from = "github.com/LibreOffice/dictionaries"
+license = "GPL 2, LGPL 2.1 or MPL 1.1"
+size = "1.0 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/thesaurus-uk"
+files = ["lexicon/thesaurus-uk"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "thesaurus-uk",
+  "1032974",
+  "files",
+  "Ukrainian Thesaurus",
+  "uk",
+  "uk",
+  "GPL 2, LGPL 2.1 or MPL 1.1",
+  "https://github.com/LibreOffice/dictionaries",
+  "2b03a9db86edd727ae1328a54b94d448db1eacf8a877642f0b38fba300141fbb",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/uk_UA/th_uk_UA.dat",
+  "29aed1f76c8552b9ba22b00f9f3a5f8316498f95b50f5c1aad3a9743a560ba6c",
+  "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/uk_UA/README_th_uk_UA.txt",
+]
+
+[[component]]
+id = "ara-eng"
+name = "Arabic – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "1.5 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/ara-eng"
+files = ["lexicon/ara-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "ara-eng",
+  "1494972",
+  "tar",
+  "Arabic – English",
+  "ar",
+  "en",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "ec55e1303e3e3cbbf602d804a181ea2e8f794b11c9a08cb7520075592b14c682",
+  "https://download.freedict.org/dictionaries/ara-eng/0.6.3/freedict-ara-eng-0.6.3.dictd.tar.xz",
+]
+
+[[component]]
+id = "nld-eng"
+name = "Dutch – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.5 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/nld-eng"
+files = ["lexicon/nld-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "nld-eng",
+  "536380",
+  "tar",
+  "Dutch – English",
+  "nl",
+  "en",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "5da41fea53c6bcced205776a369040c46d2c99c46a365ebeee75fc67ac64dc96",
+  "https://download.freedict.org/dictionaries/nld-eng/0.2/freedict-nld-eng-0.2.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-ara"
+name = "English – Arabic dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "1.6 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-ara"
+files = ["lexicon/eng-ara"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-ara",
+  "1617020",
+  "tar",
+  "English – Arabic",
+  "en",
+  "ar",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "a705d418a4c04f9c1c851b987fdd6c4488f5ab831e2259cd97f8df9bf21233e0",
+  "https://download.freedict.org/dictionaries/eng-ara/0.6.3/freedict-eng-ara-0.6.3.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-zho"
+name = "English – Chinese dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "1.1 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-zho"
+files = ["lexicon/eng-zho"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-zho",
+  "1091500",
+  "tar",
+  "English – Chinese",
+  "en",
+  "zh",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "37e6c1f3467e3efddadc37688ee84e3f05d9ddcd52f06682a94b1aa6b3866cd4",
+  "https://download.freedict.org/dictionaries/eng-zho/2026.12.07/freedict-eng-zho-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-ces"
+name = "English – Czech dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "2.5 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-ces"
+files = ["lexicon/eng-ces"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-ces",
+  "2542496",
+  "tar",
+  "English – Czech",
+  "en",
+  "cs",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "7537cb41ca7648bc9de74851d0ac17c4f6467a62713efab064abd5615d8cfa4d",
+  "https://download.freedict.org/dictionaries/eng-ces/0.1.3/freedict-eng-ces-0.1.3.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-nld"
+name = "English – Dutch dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.2 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-nld"
+files = ["lexicon/eng-nld"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-nld",
+  "233112",
+  "tar",
+  "English – Dutch",
+  "en",
+  "nl",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "4ab7ab6e961d350caba85b8c865f3029909231a816755b88bd8d1717b4b5e4a2",
+  "https://download.freedict.org/dictionaries/eng-nld/0.2/freedict-eng-nld-0.2.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-fin"
+name = "English – Finnish dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "4.4 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-fin"
+files = ["lexicon/eng-fin"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-fin",
+  "4444344",
+  "tar",
+  "English – Finnish",
+  "en",
+  "fi",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "c34d27d7f32a11a1384948872f5b0a9899751617264d7d60bd5aabc9557e33f7",
+  "https://download.freedict.org/dictionaries/eng-fin/2026.12.07/freedict-eng-fin-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-fra"
+name = "English – French dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.2 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-fra"
+files = ["lexicon/eng-fra"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-fra",
+  "203684",
+  "tar",
+  "English – French",
+  "en",
+  "fr",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "c31d26ec21d7c12133637494726b0d9203fd6f12d8ee5059ede360daf63100e2",
+  "https://download.freedict.org/dictionaries/eng-fra/0.1.6/freedict-eng-fra-0.1.6.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-deu"
+name = "English – German dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 3 or AGPL 3"
+size = "19 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-deu"
+files = ["lexicon/eng-deu"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-deu",
+  "19145688",
+  "tar",
+  "English – German",
+  "en",
+  "de",
+  "GPL 3 or AGPL 3",
+  "https://freedict.org",
+  "64c1ba7d6a0a4fc9f5742dc34415d0609d3a1f27845ad70310d6226e557145e2",
+  "https://download.freedict.org/dictionaries/eng-deu/1.9-fd1/freedict-eng-deu-1.9-fd1.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-hun"
+name = "English – Hungarian dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "3.6 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-hun"
+files = ["lexicon/eng-hun"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-hun",
+  "3628072",
+  "tar",
+  "English – Hungarian",
+  "en",
+  "hu",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "3b376706bf9aeb4ecff6fbbf361a8f933daa6dc6bd64a75aec629827934a28fa",
+  "https://download.freedict.org/dictionaries/eng-hun/0.2.1/freedict-eng-hun-0.2.1.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-ita"
+name = "English – Italian dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "2.9 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-ita"
+files = ["lexicon/eng-ita"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-ita",
+  "2877068",
+  "tar",
+  "English – Italian",
+  "en",
+  "it",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "3b81a41c7049ae0270cd846630eec945d8086aa124dd006bc803293f5095c0b2",
+  "https://download.freedict.org/dictionaries/eng-ita/2026.12.07/freedict-eng-ita-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-jpn"
+name = "English – Japanese dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "2.3 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-jpn"
+files = ["lexicon/eng-jpn"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-jpn",
+  "2263964",
+  "tar",
+  "English – Japanese",
+  "en",
+  "ja",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "54a8d84dafb7cc94996d8d22d7deeddab2fcfbc1c76df4c57986cbc83801dc69",
+  "https://download.freedict.org/dictionaries/eng-jpn/2026.12.07/freedict-eng-jpn-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-pol"
+name = "English – Polish dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 3 or GFDL 1.2"
+size = "0.6 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-pol"
+files = ["lexicon/eng-pol"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-pol",
+  "587412",
+  "tar",
+  "English – Polish",
+  "en",
+  "pl",
+  "GPL 3 or GFDL 1.2",
+  "https://freedict.org",
+  "ddfac0cd9aa9b94ef5f285c929503c960446f2037a9df446d79043cb87470529",
+  "https://download.freedict.org/dictionaries/eng-pol/0.2.1/freedict-eng-pol-0.2.1.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-por"
+name = "English – Portuguese dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.4 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-por"
+files = ["lexicon/eng-por"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-por",
+  "399668",
+  "tar",
+  "English – Portuguese",
+  "en",
+  "pt",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "2ded8ba6e82a312ebdc01c5a025ce7ec6275a6d38274aa1c6bf79dba2ef60c7a",
+  "https://download.freedict.org/dictionaries/eng-por/0.3/freedict-eng-por-0.3.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-rus"
+name = "English – Russian dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "3.9 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-rus"
+files = ["lexicon/eng-rus"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-rus",
+  "3944404",
+  "tar",
+  "English – Russian",
+  "en",
+  "ru",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "39fe1323ff0d2709f5c89f584fe035953c6bb05f618665f55837c2ce700b0124",
+  "https://download.freedict.org/dictionaries/eng-rus/2026.12.07/freedict-eng-rus-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-spa"
+name = "English – Spanish dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "3.7 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-spa"
+files = ["lexicon/eng-spa"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-spa",
+  "3662544",
+  "tar",
+  "English – Spanish",
+  "en",
+  "es",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "452d41eee10f9b5fe10a530c5788112cfeae622538afc0de180f2c64263b3bfb",
+  "https://download.freedict.org/dictionaries/eng-spa/2026.12.07/freedict-eng-spa-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-swe"
+name = "English – Swedish dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "2.4 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-swe"
+files = ["lexicon/eng-swe"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-swe",
+  "2426908",
+  "tar",
+  "English – Swedish",
+  "en",
+  "sv",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "8cca2fd33d99af68040fcfc6c97156477ae16eb895e9ee6341f759af23ca9a41",
+  "https://download.freedict.org/dictionaries/eng-swe/2026.12.07/freedict-eng-swe-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "eng-tur"
+name = "English – Turkish dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "2.2 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/eng-tur"
+files = ["lexicon/eng-tur"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "eng-tur",
+  "2186532",
+  "tar",
+  "English – Turkish",
+  "en",
+  "tr",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "a733b4ea8703beb43879fb236f36c577ebdd4d9f00aa0fb571701dafacb05abd",
+  "https://download.freedict.org/dictionaries/eng-tur/0.3/freedict-eng-tur-0.3.dictd.tar.xz",
+]
+
+[[component]]
+id = "fin-eng"
+name = "Finnish – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "2.7 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/fin-eng"
+files = ["lexicon/fin-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "fin-eng",
+  "2674044",
+  "tar",
+  "Finnish – English",
+  "fi",
+  "en",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "05bca2003fd2649b7879593f1c7279dc20af9d853cc2684ca942ddf0e2ad83c4",
+  "https://download.freedict.org/dictionaries/fin-eng/2026.12.07/freedict-fin-eng-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "fra-eng"
+name = "French – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.2 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/fra-eng"
+files = ["lexicon/fra-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "fra-eng",
+  "210100",
+  "tar",
+  "French – English",
+  "fr",
+  "en",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "29779196b78e8863fad73392f8faed3d242aa4ae4230bd13b71cfb9fcbbff4bb",
+  "https://download.freedict.org/dictionaries/fra-eng/0.4.1/freedict-fra-eng-0.4.1.dictd.tar.xz",
+]
+
+[[component]]
+id = "fra-deu"
+name = "French – German dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "2.1 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/fra-deu"
+files = ["lexicon/fra-deu"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "fra-deu",
+  "2089548",
+  "tar",
+  "French – German",
+  "fr",
+  "de",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "b40ae65d9409ffd1d05785808e7038c190a12224046c3080ee7d28c809c6eb8c",
+  "https://download.freedict.org/dictionaries/fra-deu/2026.12.07/freedict-fra-deu-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "fra-spa"
+name = "French – Spanish dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "2.0 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/fra-spa"
+files = ["lexicon/fra-spa"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "fra-spa",
+  "2000816",
+  "tar",
+  "French – Spanish",
+  "fr",
+  "es",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "2eba5008558f4a253faa5af269db138e0adbf36f4ecf2e64b27e3432f882231a",
+  "https://download.freedict.org/dictionaries/fra-spa/2026.12.07/freedict-fra-spa-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "deu-eng"
+name = "German – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 3 or AGPL 3"
+size = "21 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/deu-eng"
+files = ["lexicon/deu-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "deu-eng",
+  "20967808",
+  "tar",
+  "German – English",
+  "de",
+  "en",
+  "GPL 3 or AGPL 3",
+  "https://freedict.org",
+  "8d30a9414a90bcaf657a55c349371b06c286add71275e5f3423b7a2df48748f1",
+  "https://download.freedict.org/dictionaries/deu-eng/1.9-fd1/freedict-deu-eng-1.9-fd1.dictd.tar.xz",
+]
+
+[[component]]
+id = "deu-fra"
+name = "German – French dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "4.5 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/deu-fra"
+files = ["lexicon/deu-fra"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "deu-fra",
+  "4533680",
+  "tar",
+  "German – French",
+  "de",
+  "fr",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "409b6101d184f3df229baadca1cc544789e3b65e31c75cae41ce1ac20bbc5f0c",
+  "https://download.freedict.org/dictionaries/deu-fra/2026.12.07/freedict-deu-fra-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "deu-pol"
+name = "German – Polish dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "1.9 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/deu-pol"
+files = ["lexicon/deu-pol"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "deu-pol",
+  "1922008",
+  "tar",
+  "German – Polish",
+  "de",
+  "pl",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "ba6a1d8e8ab5f605296b8cea4cdfc8b46fb3c4bfa928bfaae942ced582d1c089",
+  "https://download.freedict.org/dictionaries/deu-pol/2026.12.07/freedict-deu-pol-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "deu-rus"
+name = "German – Russian dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "2.4 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/deu-rus"
+files = ["lexicon/deu-rus"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "deu-rus",
+  "2363052",
+  "tar",
+  "German – Russian",
+  "de",
+  "ru",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "84fbf081b352726f9b7c4bb627daa6bd375283845d1a9e4b60e0d67c76b2d8df",
+  "https://download.freedict.org/dictionaries/deu-rus/2026.12.07/freedict-deu-rus-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "deu-spa"
+name = "German – Spanish dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "2.9 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/deu-spa"
+files = ["lexicon/deu-spa"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "deu-spa",
+  "2898028",
+  "tar",
+  "German – Spanish",
+  "de",
+  "es",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "0c3185769dd4fa981b2277fddb34a340599ba3bb0f15b6c6a8fc83ac0e293586",
+  "https://download.freedict.org/dictionaries/deu-spa/2026.12.07/freedict-deu-spa-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "hun-eng"
+name = "Hungarian – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "4.6 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/hun-eng"
+files = ["lexicon/hun-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "hun-eng",
+  "4648104",
+  "tar",
+  "Hungarian – English",
+  "hu",
+  "en",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "5d9a4b5ee18139e9a5a0ada2b7c7476f8f15c87a20aea7736073ed071a37239b",
+  "https://download.freedict.org/dictionaries/hun-eng/0.4.1/freedict-hun-eng-0.4.1.dictd.tar.xz",
+]
+
+[[component]]
+id = "ita-eng"
+name = "Italian – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "0.9 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/ita-eng"
+files = ["lexicon/ita-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "ita-eng",
+  "943796",
+  "tar",
+  "Italian – English",
+  "it",
+  "en",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "4bf477485ec5a2cddf9d4d6a8226b8398a87e3fe960ba402d7977ecab65396f7",
+  "https://download.freedict.org/dictionaries/ita-eng/2026.12.07/freedict-ita-eng-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "pol-eng"
+name = "Polish – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "3.0 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/pol-eng"
+files = ["lexicon/pol-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "pol-eng",
+  "3033716",
+  "tar",
+  "Polish – English",
+  "pl",
+  "en",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "5ffba3bd02bf42ca97a0545b330f2d39d4dd65d5a0560240ef7463c64d1692a1",
+  "https://download.freedict.org/dictionaries/pol-eng/2026.12.07/freedict-pol-eng-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "por-eng"
+name = "Portuguese – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.3 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/por-eng"
+files = ["lexicon/por-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "por-eng",
+  "267676",
+  "tar",
+  "Portuguese – English",
+  "pt",
+  "en",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "49466585be940f1b79c4fa6f6abf94c9e023cffa4ec180a0256573e55d9b7781",
+  "https://download.freedict.org/dictionaries/por-eng/0.2/freedict-por-eng-0.2.dictd.tar.xz",
+]
+
+[[component]]
+id = "rus-eng"
+name = "Russian – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "1.5 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/rus-eng"
+files = ["lexicon/rus-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "rus-eng",
+  "1544944",
+  "tar",
+  "Russian – English",
+  "ru",
+  "en",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "fbb60abd03b2bd4b0a593cfd32dc34bb2c7f40f4bf85f53641b7ec2f5d0fe309",
+  "https://download.freedict.org/dictionaries/rus-eng/2026.12.07/freedict-rus-eng-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "spa-eng"
+name = "Spanish – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.1 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/spa-eng"
+files = ["lexicon/spa-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "spa-eng",
+  "118276",
+  "tar",
+  "Spanish – English",
+  "es",
+  "en",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "dc1677832e4ffade077ec39a71da770a043c84df9d0c59a6c1e4ca3ff387ab1d",
+  "https://download.freedict.org/dictionaries/spa-eng/0.3.1/freedict-spa-eng-0.3.1.dictd.tar.xz",
+]
+
+[[component]]
+id = "spa-fra"
+name = "Spanish – French dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "CC BY-SA 4.0"
+size = "0.9 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/spa-fra"
+files = ["lexicon/spa-fra"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "spa-fra",
+  "911952",
+  "tar",
+  "Spanish – French",
+  "es",
+  "fr",
+  "CC BY-SA 4.0",
+  "https://freedict.org",
+  "7f02ba0a6b6545be712c151059d747ab9508482d8f13544a405db4effe4839fb",
+  "https://download.freedict.org/dictionaries/spa-fra/2026.12.07/freedict-spa-fra-2026.12.07.dictd.tar.xz",
+]
+
+[[component]]
+id = "spa-deu"
+name = "Spanish – German dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.5 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/spa-deu"
+files = ["lexicon/spa-deu"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "spa-deu",
+  "461356",
+  "tar",
+  "Spanish – German",
+  "es",
+  "de",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "06841370e80b5457f0b2c6b7885c3dbf36c38a8e083a2f9c1c7bd423295a89ea",
+  "https://download.freedict.org/dictionaries/spa-deu/0.1/freedict-spa-deu-0.1.dictd.tar.xz",
+]
+
+[[component]]
+id = "swe-eng"
+name = "Swedish – English dictionary"
+to = "translate words"
+from = "freedict.org"
+license = "GPL 2 or later"
+size = "0.1 MB"
+kind = "dictionary"
+used-by = ["Dictionary"]
+there = "lexicon/swe-eng"
+files = ["lexicon/swe-eng"]
+
+[component.download]
+script = "lexicon"
+arguments = [
+  "swe-eng",
+  "119724",
+  "tar",
+  "Swedish – English",
+  "sv",
+  "en",
+  "GPL 2 or later",
+  "https://freedict.org",
+  "63f72f8767c1378328f53f1ed1ca36864d41cb9c3d54a7ce89bb531e182ffa8e",
+  "https://download.freedict.org/dictionaries/swe-eng/0.2/freedict-swe-eng-0.2.dictd.tar.xz",
+]

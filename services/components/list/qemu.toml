@@ -1,0 +1,17 @@
+name = "QEMU"
+to = "run virtual machines"
+why = "It runs separately, and only for this app."
+from = "qemu.org"
+license = "GPL 2"
+used-by = ["Virtual Machines"]
+programs = ["qemu-system-x86_64", "qemu-system-aarch64"]
+
+# For machines with the processor of this computer. `arm` is for 64-bit Arm, `name` for all others.
+[packages]
+apt = { name = "qemu-system-x86", arm = "qemu-system-arm" }
+dnf = { name = "qemu-system-x86", arm = "qemu-system-aarch64" }
+pacman = { name = "qemu-desktop", arm = "qemu-system-aarch64" }
+zypper = { name = "qemu-x86", arm = "qemu-arm" }
+apk = { name = "qemu-system-x86_64", arm = "qemu-system-aarch64" }
+brew = "qemu"
+nix = "qemu"

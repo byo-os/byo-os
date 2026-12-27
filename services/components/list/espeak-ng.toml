@@ -1,0 +1,17 @@
+name = "eSpeak NG"
+to = "hear text read aloud"
+why = "eSpeak NG is a small speech engine for more than 100 languages. It works offline and sounds like a robot."
+from = "github.com/espeak-ng/espeak-ng"
+license = "GPL 3"
+used-by = ["Speech"]
+# A Mac has voices of its own.
+systems = ["linux"]
+programs = ["espeak-ng"]
+
+[packages]
+apt = "espeak-ng"
+dnf = "espeak-ng"
+pacman = "espeak-ng"
+zypper = "espeak-ng"
+apk = "espeak-ng"
+nix = "espeak-ng"

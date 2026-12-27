@@ -1,0 +1,15 @@
+name = "Whisper"
+to = "dictate text"
+why = "The program whisper.cpp turns speech into text on this computer. It works offline, and nothing you say is sent anywhere."
+from = "github.com/ggml-org/whisper.cpp"
+license = "MIT"
+used-by = ["Dictation"]
+programs = ["whisper-cli"]
+
+# The package of Fedora only has the library.
+[packages]
+apt = { name = "whisper.cpp-tools", note = "Older versions of Debian and Ubuntu don’t have this package." }
+pacman = "whisper-cpp"
+apk = "whisper.cpp"
+brew = "whisper.cpp"
+nix = "whisper-cpp"

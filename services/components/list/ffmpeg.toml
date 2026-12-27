@@ -1,0 +1,16 @@
+name = "ffmpeg"
+to = "read and create videos"
+why = "It only runs when needed."
+from = "ffmpeg.org"
+license = "LGPL or GPL, depending on how it was built"
+used-by = ["Video Editor", "Screenshot", "Audio Recorder"]
+programs = ["ffmpeg"]
+
+[packages]
+apt = "ffmpeg"
+dnf = { name = "ffmpeg-free", note = "The version from RPM Fusion is called “ffmpeg” and supports more formats." }
+pacman = "ffmpeg"
+zypper = "ffmpeg"
+apk = "ffmpeg"
+brew = "ffmpeg"
+nix = "ffmpeg"

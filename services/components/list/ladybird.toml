@@ -1,0 +1,15 @@
+name = "Ladybird"
+to = "browse the web"
+why = "Ladybird is the engine that displays websites. It’s still an early version, so don’t rely on it for anything important."
+from = "ladybird.org"
+license = "BSD 2-Clause"
+size = "about 100 MB"
+used-by = ["Browser", "Mail"]
+# Its own packages are of other versions, which we can't talk to. The version has to be that in fetch.sh.
+there = "ladybird-2026.52.0"
+# Also those of before
+files = ["ladybird-*"]
+
+[download]
+script = "ladybird"
+systems = ["linux x86_64", "linux aarch64", "macos aarch64"]

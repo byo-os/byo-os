@@ -1,0 +1,15 @@
+name = "Piper"
+to = "use downloaded voices"
+why = "Piper is a speech engine that works offline."
+from = "github.com/rhasspy/piper"
+license = "MIT, with eSpeak NG under GPL 3"
+size = "26 MB"
+used-by = ["Speech"]
+# On a Mac, the system has better voices, and the project has nothing that runs there.
+systems = ["linux"]
+there = "piper/piper"
+files = ["piper"]
+
+[download]
+script = "piper"
+systems = ["linux x86_64", "linux aarch64"]

@@ -1,0 +1,17 @@
+# Some have it in a package of its own.
+name = "QEMU Disk Tools"
+to = "create virtual machines"
+why = "The program “qemu-img” is part of QEMU."
+from = "qemu.org"
+license = "GPL 2"
+used-by = ["Virtual Machines"]
+programs = ["qemu-img"]
+
+[packages]
+apt = "qemu-utils"
+dnf = "qemu-img"
+pacman = "qemu-img"
+zypper = "qemu-tools"
+apk = "qemu-img"
+brew = "qemu"
+nix = "qemu"

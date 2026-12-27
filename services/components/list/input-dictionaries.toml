@@ -1,0 +1,12 @@
+name = "Japanese and Chinese dictionaries"
+to = "type Japanese and Chinese"
+from = "Mozc, jieba, open-gram and others"
+license = "Several free licenses, including CC BY-SA 3.0"
+size = "80 MB"
+kind = "dictionary"
+used-by = ["Keyboard"]
+there = "input/version"
+files = ["input"]
+
+[download]
+script = "input-dictionaries"

@@ -1,0 +1,16 @@
+name = "Transmission"
+to = "download torrents"
+why = "It runs separately, and only for this app."
+from = "transmissionbt.com"
+license = "GPL 2 or 3"
+used-by = ["Torrents"]
+programs = ["transmission-daemon"]
+
+[packages]
+apt = { name = "transmission-daemon", note = "This also starts a system-wide service, which isn’t used here. To turn it off: sudo systemctl disable --now transmission-daemon" }
+dnf = "transmission-daemon"
+pacman = "transmission-cli"
+zypper = "transmission-daemon"
+apk = "transmission-daemon"
+brew = "transmission-cli"
+nix = "transmission_4"

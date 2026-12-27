@@ -1,0 +1,50 @@
+# Models for whisper.cpp, which `byo-dictation` uses. All of them know about 100 languages. They are those that the project
+# itself offers, as they were at one commit.
+
+[[component]]
+id = "speech-model-fast"
+name = "Fast speech model"
+to = "dictate text"
+why = "It makes more mistakes than larger models, but also works well on older computers."
+from = "huggingface.co/ggerganov/whisper.cpp"
+license = "MIT"
+kind = "model"
+used-by = ["Dictation"]
+
+[component.download]
+to = "speech-models/fast"
+files = [
+  { url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-q5_1.bin", sha256 = "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898", bytes = 59707625, name = "model.bin" },
+]
+
+[[component]]
+id = "speech-model-balanced"
+name = "Balanced speech model"
+to = "dictate text"
+why = "It works well on most computers."
+from = "huggingface.co/ggerganov/whisper.cpp"
+license = "MIT"
+kind = "model"
+used-by = ["Dictation"]
+
+[component.download]
+to = "speech-models/balanced"
+files = [
+  { url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin", sha256 = "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb", bytes = 190085487, name = "model.bin" },
+]
+
+[[component]]
+id = "speech-model-accurate"
+name = "Accurate speech model"
+to = "dictate text"
+why = "It makes the fewest mistakes, but needs a fast computer and about 1 GB of memory."
+from = "huggingface.co/ggerganov/whisper.cpp"
+license = "MIT"
+kind = "model"
+used-by = ["Dictation"]
+
+[component.download]
+to = "speech-models/accurate"
+files = [
+  { url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin", sha256 = "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes = 574041195, name = "model.bin" },
+]

@@ -1,0 +1,16 @@
+name = "firewalld"
+to = "choose what others can connect to"
+why = "It blocks connections from other computers, except to services and ports that you allow."
+from = "firewalld.org"
+license = "GPL 2 or later"
+used-by = ["Firewall"]
+systems = ["linux"]
+# A part of the system. Without it, everything could be open.
+keep = true
+programs = ["firewalld"]
+
+[packages]
+apt = "firewalld"
+dnf = "firewalld"
+pacman = "firewalld"
+zypper = "firewalld"

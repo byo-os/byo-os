@@ -1,0 +1,15 @@
+name = "Xwayland"
+to = "open X11 apps"
+from = "x.org"
+license = "MIT"
+used-by = ["X11 apps"]
+systems = ["linux"]
+programs = ["Xwayland"]
+keep = true
+
+[packages]
+apt = "xwayland"
+dnf = "xorg-x11-server-Xwayland"
+pacman = "xorg-xwayland"
+zypper = "xwayland"
+apk = "xwayland"

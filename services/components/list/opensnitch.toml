@@ -1,0 +1,12 @@
+name = "OpenSnitch"
+to = "control what apps connect to"
+why = "When an app connects to a new server, you’re asked whether to allow it."
+from = "github.com/evilsocket/opensnitch"
+license = "GPL 3"
+used-by = ["Firewall"]
+systems = ["linux"]
+programs = ["opensnitchd"]
+
+[packages]
+apt = "opensnitch"
+pacman = "opensnitch"

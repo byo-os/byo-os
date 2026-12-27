@@ -1,0 +1,17 @@
+name = "man"
+to = "read manual pages"
+why = "Most programs for the terminal come with manual pages."
+from = "man-db.nongnu.org"
+license = "GPL 2 or later"
+used-by = ["Help"]
+# A part of macOS and of most Linux systems
+keep = true
+programs = ["man"]
+
+[packages]
+apt = "man-db"
+dnf = "man-db"
+pacman = "man-db"
+zypper = "man"
+apk = "mandoc"
+nix = "man-db"

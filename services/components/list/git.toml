@@ -1,0 +1,16 @@
+name = "Git"
+to = "browse versions"
+why = "It keeps the history of the files in a project."
+from = "git-scm.com"
+license = "GPL 2"
+used-by = ["Files"]
+programs = ["git"]
+
+[packages]
+apt = "git"
+dnf = "git"
+pacman = "git"
+zypper = "git"
+apk = "git"
+brew = "git"
+nix = "git"

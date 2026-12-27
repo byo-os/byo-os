@@ -1,0 +1,16 @@
+name = "Mercurial"
+to = "browse versions"
+why = "It keeps the history of the files in a project."
+from = "mercurial-scm.org"
+license = "GPL 2 or later"
+used-by = ["Files"]
+programs = ["hg"]
+
+[packages]
+apt = "mercurial"
+dnf = "mercurial"
+pacman = "mercurial"
+zypper = "mercurial"
+apk = "mercurial"
+brew = "mercurial"
+nix = "mercurial"

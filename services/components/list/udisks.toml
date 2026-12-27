@@ -1,0 +1,16 @@
+name = "UDisks"
+to = "manage disks"
+from = "storaged.org"
+license = "GPL 2 or later"
+used-by = ["Disk Utility"]
+systems = ["linux"]
+# A part of the system. Others use it without saying so.
+keep = true
+programs = ["udisksctl"]
+
+[packages]
+apt = "udisks2"
+dnf = "udisks2"
+pacman = "udisks2"
+zypper = "udisks2"
+apk = "udisks2"
