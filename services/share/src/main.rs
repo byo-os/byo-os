@@ -25,7 +25,7 @@ use byo_kit::types::FOLDER;
 use crate::choices::{Choices, Person, Recent, read_list};
 use crate::content::{Content, LINK};
 use crate::give::{Clip, Job};
-use crate::sheet::{Item, Moving, Offer, Sheet, Stage, key_of, moved_to, step};
+use crate::sheet::{Item, Offer, Sheet, Stage, key_of, step};
 use crate::target::{Does, Target};
 
 /// Of others. Who has copied something is only there to know when ours isn't what would be pasted any more.
@@ -414,7 +414,7 @@ impl Share {
         let numbers: Vec<u64> = self.sheets.keys().copied().collect();
         for number in numbers {
             let sheet = &self.sheets[&number];
-            if sheet.is_over || sheet.moving.is_some() {
+            if sheet.is_over {
                 continue;
             }
             let offer = self.offer(sheet);
@@ -559,44 +559,22 @@ impl Share {
         self.refresh();
     }
 
-    fn grip(&mut self, number: u64, kind: &str, key: &str, props: &[Prop]) -> Answer {
-        let Some(y) = byo_kit::props::number(props, "client-y") else {
-            return Answer::No;
-        };
+    /// Someone has put something at another place. The others of that kind are in this order, too.
+    fn reorder(&mut self, number: u64, props: &[Prop]) {
         let Some(sheet) = self.sheets.get_mut(&number) else {
-            return Answer::No;
+            return;
         };
-        match kind {
-            "pointerdown" => {
-                if get(props, "button").is_some_and(|b| b != "0") {
-                    return Answer::No;
-                }
-                let every = &sheet.offer.every;
-                let Some(at) = every.iter().position(|t| key_of(&t.id) == key) else {
-                    return Answer::No;
-                };
-                let is_action = every[at].is_action();
-                let same = every[..at].iter().filter(|t| t.is_action() == is_action);
-                sheet.moving = Some(Moving {
-                    key: key.to_owned(),
-                    y,
-                    from: same.count(),
-                });
-                self.update(number);
-                return Answer::Capture;
-            }
-            "pointermove" => {
-                if let Some(moving) = sheet.moving.clone() {
-                    self.put_at(number, key, |_, count| moved_to(&moving, y, count));
-                }
-            }
-            "pointerup" if sheet.moving.take().is_some() => self.keep_order(number),
-            _ => {
-                sheet.moving = None;
-                self.refresh();
-            }
-        }
-        Answer::Yes
+        let order = get(props, "order").unwrap_or_default();
+        let ids: Vec<String> = order.lines().map(str::to_owned).collect();
+        let place = |sheet: &Sheet, t: &Target| {
+            let id = sheet.id(&format!("i-{}", key_of(&t.id)));
+            ids.iter().position(|i| *i == id)
+        };
+        let mut every = std::mem::take(&mut sheet.offer.every);
+        // Those of the other kind have no place here, and stay as they are.
+        every.sort_by_cached_key(|t| (t.is_action(), place(sheet, t)));
+        sheet.offer.every = every;
+        self.keep_order(number);
     }
 
     // -- Input --------------------------------------------------------------
@@ -761,6 +739,7 @@ impl Share {
                     self.choose(number, &current);
                 }
             }
+            ("all-apps" | "all-actions", "reorder") => self.reorder(number, props),
             ("recent-switch", "change") => {
                 self.choices.keeps_order = !is_checked;
                 self.save_choice("recent-first");
@@ -774,8 +753,6 @@ impl Share {
                     if let Some(Item::Target(target)) = item {
                         self.turn(&target, is_checked);
                     }
-                } else if let Some(key) = part.strip_prefix("grip-") {
-                    return self.grip(number, kind, key, props);
                 } else {
                     return Answer::No;
                 }

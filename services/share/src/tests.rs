@@ -289,15 +289,18 @@ fn choosing_which_there_are() {
     let out = t.send(&format!("!press 0 share:s{n}-change"));
     lacks(&out, "label=Cancel");
     // Also those that can't take a text, and those that are off
-    has_all(&out, &["Paint", "content=Z", "+switch"]);
+    has_all(&out, &["Paint", "label=Z", "+switch"]);
     let z = key_of("file:z");
     let out = t.send(&format!("!change 0 share:s{n}-on-{z} checked=true"));
     has_all(&out, &[".set set-shown value=file:z type=list"]);
-    let grip = format!("share:s{n}-grip-{z}");
-    let out = t.send(&format!("!pointerdown 0 {grip} client-y=500 button=0"));
-    has_all(&out, &["capture=true"]);
-    t.send(&format!("!pointermove 0 {grip} client-y=0"));
-    let out = t.send(&format!("!pointerup 0 {grip} client-y=0"));
+    let every = t.share.sheets[&n].offer.every.iter();
+    let others = every.filter(|t| !t.is_action() && t.id != "file:z");
+    let mut order = vec![format!("s{n}-i-{z}")];
+    order.extend(others.map(|t| format!("s{n}-i-{}", key_of(&t.id))));
+    let out = t.send(&format!(
+        "!reorder 0 share:s{n}-all-apps order=\"{}\" item=s{n}-i-{z}",
+        order.join("\\n")
+    ));
     has_all(&out, &[".set set-order value=\"file:z"]);
     // With the keyboard, too
     t.share.sheets.get_mut(&n).unwrap().current = Some(z.clone());

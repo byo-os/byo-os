@@ -102,7 +102,7 @@ pub static SETTINGS: [Setting; 76] = [
     ("dock", "bar-hide-r", "Automatically hide the menu bar", "show full screen panel autohide"),
     ("dock", "bar-logo-r", "Show logo in color", "with its colors menu bar"),
     ("dock", "bar-week-r", "First day of the week", "calendar monday sunday"),
-    ("dock", "kept-r", "Order of apps in the dock", "the move arrange rearrange icons"),
+    ("dock", "kept-apps", "Order of apps in the dock", "the move arrange rearrange icons"),
     ("dock", "tray-r", "Menu bar icons", "in the tray show hide order move clipboard weather tasks sound battery"),
     ("windows", "window-buttons-r", "Window button position", "buttons of windows side left right close minimize title bar"),
     ("windows", "window-handle-r", "Gesture bar", "at the bottom of windows touch handle finger swipe home"),

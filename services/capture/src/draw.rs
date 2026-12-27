@@ -221,7 +221,7 @@ fn bar(tool: &Tool, settings: &Settings) -> Part {
             let class = "max-w-full flex-row flex-wrap items-center justify-center gap-2 p-2";
             page.put_with("view", "bar", &panel(class), |page| {
                 let close = [
-                    val("icon", "sf:xmark fd:window-close"),
+                    val("sign", "close"),
                     val("label", "Close"),
                     val("variant", "bubble"),
                 ];

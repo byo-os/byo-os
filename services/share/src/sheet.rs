@@ -76,15 +76,6 @@ pub struct Offer {
     pub every: Vec<Target>,
 }
 
-/// A target that is being moved to another place in the list
-#[derive(Debug, Clone, PartialEq)]
-pub struct Moving {
-    pub key: String,
-    /// Where the pointer and the target were at first
-    pub y: f64,
-    pub from: usize,
-}
-
 pub struct Sheet {
     pub number: u64,
     /// What the app has made
@@ -106,7 +97,6 @@ pub struct Sheet {
     pub found: Vec<Person>,
     /// The most people that there were while someone looked for them, up to `ROWS`
     rows: usize,
-    pub moving: Option<Moving>,
     /// How high it can be
     pub limit: f64,
     pub since: Instant,
@@ -194,7 +184,6 @@ impl Sheet {
             query: String::new(),
             found: Vec::new(),
             rows: 0,
-            moving: None,
             limit: HIGHEST,
             since: now,
             is_over: false,
@@ -247,7 +236,6 @@ impl Sheet {
     pub fn go(&mut self, stage: Stage, found: Vec<Person>) {
         self.stage = stage;
         self.current = None;
-        self.moving = None;
         self.query.clear();
         self.rows = found.len().min(ROWS);
         self.found = found;
@@ -579,21 +567,18 @@ impl Sheet {
             page.view(&self.id(name), class, |page| {
                 for (key, item) in all {
                     let id = self.id(&format!("i-{key}"));
-                    let is_moving = self.moving.as_ref().is_some_and(|m| m.key == *key);
-                    let look = if is_moving { "bg-highlight" } else { self.look(key) };
                     let class = format!(
-                        "w-full h-8 shrink-0 flex-row items-center gap-2.5 px-2 rounded-concentric {look}"
+                        "w-full h-8 shrink-0 flex-row items-center gap-2.5 px-2 rounded-concentric {}",
+                        self.look(key)
                     );
                     let (label, icon) = match item {
                         Item::Target(target) => (target.name.clone(), target.icon.as_str()),
                         Item::Person(person) => (person.name.clone(), "sf:person.crop.circle"),
                         _ => ("All Apps…".to_owned(), "sf:ellipsis.circle fd:view-more"),
                     };
-                    // There, it is the switch that one clicks on.
-                    let events = if self.stage == Stage::Edit { "" } else { "click" };
                     let props = [
                         val("class", class),
-                        val("events", events),
+                        val("events", "click"),
                         val("label", label.as_str()),
                     ];
                     page.put_with("view", &id, &props, |page| {
@@ -647,30 +632,13 @@ impl Sheet {
         let (actions, apps): (Vec<_>, Vec<_>) = all
             .into_iter()
             .partition(|(_, item)| matches!(item, Item::Target(t) if t.is_action()));
-        let end = |key: &str, item: &Item, page: &mut Page| {
-            let Item::Target(target) = item else {
-                return;
-            };
-            self.switch(&format!("on-{key}"), self.choices.is_on(target), page);
-            let props = [
-                val("class", "w-6 h-6 shrink-0 items-center justify-center"),
-                val("events", "pointerdown,pointermove,pointerup,pointercancel"),
-                val("cursor", "grab"),
-                val("label", format!("Move {}", target.name)),
-            ];
-            let id = self.id(&format!("grip-{key}"));
-            page.put_with("view", &id, &props, |page| {
-                let name = "sf:line.3.horizontal fd:open-menu-symbolic";
-                self.icon(&format!("{id}-icon"), name, 14, page);
-            });
-        };
         for (name, label, all) in [
             ("all-apps", "Apps", apps),
             ("all-actions", "Actions", actions),
         ] {
             if !all.is_empty() {
                 self.label(name, label, page);
-                self.list(name, &all, page, end);
+                self.targets(name, &all, page);
             }
         }
         let class = "w-full h-4 shrink-0 px-5";
@@ -678,6 +646,41 @@ impl Sheet {
             let text = "To add more, put files in ~/.config/byo-os/share";
             page.text(&self.id("hint"), text, "text-xs text-fg-faint");
         });
+    }
+
+    /// All that there are of a kind, to put them into another order and turn them on or off
+    fn targets(&self, name: &str, all: &[(String, Item)], page: &mut Page) {
+        page.view(
+            &self.id(&format!("{name}-box")),
+            "w-full shrink-0 px-3",
+            |page| {
+                let row = |key: &String| self.id(&format!("i-{key}"));
+                let order: Vec<_> = all.iter().map(|(key, _)| row(key)).collect();
+                let class = "w-full p-1 rounded-card border border-line-faint bg-raised";
+                let props = [
+                    flag("plain"),
+                    val("order", order.join("\n")),
+                    val("class", class),
+                ];
+                page.put_with("form-group", &self.id(name), &props, |page| {
+                    for (key, item) in all {
+                        let Item::Target(target) = item else {
+                            continue;
+                        };
+                        let class = format!("px-2 rounded-concentric {}", self.look(key));
+                        let props = [
+                            val("label", target.name.as_str()),
+                            val("icon", target.icon.as_str()),
+                            flag("movable"),
+                            val("class", class),
+                        ];
+                        page.put_with("form-row", &row(key), &props, |page| {
+                            self.switch(&format!("on-{key}"), self.choices.is_on(target), page);
+                        });
+                    }
+                });
+            },
+        );
     }
 
     fn switch(&self, name: &str, is_on: bool, page: &mut Page) {
@@ -709,12 +712,6 @@ impl Sheet {
             self.label("nobody", "No results", page);
         }
     }
-}
-
-/// The place that something is dragged to, among `count` in a list
-pub fn moved_to(moving: &Moving, y: f64, count: usize) -> usize {
-    let by = ((y - moving.y) / LINE).round();
-    (moving.from as f64 + by).clamp(0.0, count.saturating_sub(1) as f64) as usize
 }
 
 #[cfg(test)]
@@ -792,18 +789,5 @@ mod tests {
         assert_eq!(sheet.size().1, many);
         sheet.go(Stage::People, Vec::new());
         assert!(sheet.size().1 < one);
-    }
-
-    #[test]
-    fn dragging() {
-        let moving = Moving {
-            key: "a".into(),
-            y: 100.0,
-            from: 2,
-        };
-        assert_eq!(moved_to(&moving, 110.0, 5), 2);
-        assert_eq!(moved_to(&moving, 140.0, 5), 3);
-        assert_eq!(moved_to(&moving, 900.0, 5), 4);
-        assert_eq!(moved_to(&moving, 0.0, 5), 0);
     }
 }

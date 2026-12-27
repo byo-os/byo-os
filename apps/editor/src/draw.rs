@@ -387,7 +387,13 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
             page.put("checkbox", &format!("case{n}"), &case);
             button(page, "find-previous", "sf:chevron.up fd:go-up", "Previous");
             button(page, "find-next", "sf:chevron.down fd:go-down", "Next");
-            button(page, "find-end", "sf:xmark fd:window-close", "Done");
+            let done = [
+                val("label", "Done"),
+                val("sign", "close"),
+                val("variant", "bubble"),
+                val("size", "sm"),
+            ];
+            page.put("button", &format!("do{n}-find-end"), &done);
         });
     });
     let mut all = vec![first];

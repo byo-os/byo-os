@@ -345,16 +345,23 @@ impl App {
 
     /// Whether something can be seen, as many rows depend on others, or on what the computer has
     fn is_there(&self, found: &Found) -> bool {
-        if !self.has(found.page) {
-            return false;
-        }
-        let Some(row) = found.row else {
-            return true;
-        };
+        self.has(found.page)
+            && found
+                .row
+                .is_none_or(|row| self.place(found.page, row).is_some())
+    }
+
+    /// The object for something on a page, which is a row or a whole group, if it is there
+    fn place(&self, on: &str, row: &str) -> Option<(&'static str, String)> {
         let mut page = Page::new(());
-        self.draw_page(found.page, &mut page);
-        let start = format!("+form-row {row}-row ");
-        String::from_utf8_lossy(&page.commands).contains(&start)
+        self.draw_page(on, &mut page);
+        let all = String::from_utf8_lossy(&page.commands);
+        let places = [
+            ("form-row", format!("{row}-row")),
+            ("form-group", row.to_owned()),
+        ];
+        let is_there = |(kind, id): &(_, _)| all.contains(&format!("+{kind} {id} "));
+        places.into_iter().find(is_there)
     }
 
     fn go(&mut self, name: &str) {
@@ -382,11 +389,15 @@ impl App {
         };
         self.current = i;
         self.go(found.page);
-        let Some(row) = found.row.filter(|_| self.is_there(&found)) else {
+        let Some((kind, row)) = found.row.and_then(|row| self.place(found.page, row)) else {
             return;
         };
+        if kind == "form-group" {
+            return self
+                .out
+                .batch(|em| em.message("reveal", &row, &[] as &[Prop]));
+        }
         self.is_marked = true;
-        let row = format!("{row}-row");
         self.out.batch(|em| {
             em.patch_with("form-row", &row, &[], |em| {
                 let class = "absolute -left-2 -right-2 inset-y-0 rounded-lg bg-accent/15 \

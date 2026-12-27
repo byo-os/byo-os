@@ -1,6 +1,7 @@
 //! What is around the map.
 
 use byo::Prop;
+use byo_kit::form::remove;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
@@ -418,7 +419,7 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
                         page.text("name", &spot.name, class);
                     }
                 }
-                tool("side-back", "sf:xmark fd:window-close", "Close", page);
+                close(page);
             });
             if !spot.detail.is_empty() {
                 page.text("address", &spot.detail, "text-sm text-fg-muted w-full");
@@ -450,42 +451,58 @@ fn tool(id: &str, icon: &str, label: &str, page: &mut Page) {
     page.put("button", id, &props);
 }
 
-/// A place of the route. With several, it can go further to the front, or away.
+/// The cross that closes what is in the panel
+fn close(page: &mut Page) {
+    let props = [
+        val("sign", "close"),
+        val("label", "Close"),
+        val("variant", "bubble"),
+        val("size", "sm"),
+        val("class", "shrink-0"),
+    ];
+    page.put("button", "side-back", &props);
+}
+
+/// A place of the route. With several, one can be put elsewhere or away.
 fn stop(maps: &Maps, i: usize, page: &mut Page) {
-    let count = maps.ends.len();
+    let (count, id) = (maps.ends.len(), maps.end_ids[i]);
     let hint = match i {
         0 => "From",
         i if i + 1 == count => "To",
         _ => "Stop",
     };
     let name = maps.ends[i].as_ref().map_or("", |s| &*s.name);
-    let class = "w-full flex-row items-center gap-1";
-    page.view(&format!("place-{i}"), class, |page| {
-        let props = [
-            val("placeholder", hint),
-            val("value", name),
-            val("spelling", "off"),
-            val("events", "change"),
-            val("class", "flex-1 min-w-0"),
-        ];
-        page.put("text-field", &format!("stop-{i}"), &props);
-        if count == 2 {
-            return;
-        }
-        match i {
-            // The buttons of the others should be in columns.
-            0 => page.view("up-none", "w-7 h-7 shrink-0", |_| ()),
-            _ => tool(&format!("up-{i}"), "sf:arrow.up fd:go-up", "Move Up", page),
-        }
-        let icon = "sf:xmark fd:window-close";
-        tool(&format!("drop-{i}"), icon, "Remove", page);
+    let mut row = vec![val("aria-label", hint)];
+    flag_if(&mut row, "movable", count > 2);
+    page.put_with("form-row", &format!("place-{id}"), &row, |page| {
+        let class = "w-full flex-row items-center gap-1";
+        page.view(&format!("place-{id}-in"), class, |page| {
+            let props = [
+                val("placeholder", hint),
+                val("value", name),
+                val("spelling", "off"),
+                val("events", "change"),
+                val("class", "flex-1 min-w-0"),
+            ];
+            page.put("text-field", &format!("stop-{id}"), &props);
+            if count > 2 {
+                remove(&format!("drop-{id}"), "Stop", false, page);
+            }
+        });
     });
 }
 
 fn places(maps: &Maps) -> Part {
     Part::new("view", "route-places", |id, page| {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
-            page.view("places", "flex-1 min-w-0 flex-col gap-2", |page| {
+            let ids = maps.end_ids.iter().map(|id| format!("place-{id}"));
+            let order: Vec<_> = ids.collect();
+            let props = [
+                flag("plain"),
+                val("order", order.join("\n")),
+                val("class", "flex-1 min-w-0"),
+            ];
+            page.put_with("form-group", "places", &props, |page| {
                 (0..maps.ends.len()).for_each(|i| stop(maps, i, page));
             });
             let icon = "sf:arrow.up.arrow.down fd:object-flip-vertical";
@@ -516,7 +533,7 @@ fn directions(maps: &Maps) -> Vec<Part> {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
             let class = "flex-1 min-w-0 text-base font-semibold text-fg truncate";
             page.text("route-title", "Directions", class);
-            tool("side-back", "sf:xmark fd:window-close", "Close", page);
+            close(page);
         });
     });
     let mode = Part::new("segmented", "mode", |id, page| {

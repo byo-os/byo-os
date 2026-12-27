@@ -624,7 +624,15 @@ fn find(n: u64, text: &str, tab: &Tab) -> Vec<Part> {
         count,
         button("find-previous", "sf:chevron.up fd:go-up", "Previous"),
         button("find-next", "sf:chevron.down fd:go-down", "Next"),
-        button("find-end", "sf:xmark fd:window-close", "Done"),
+        Part::new("button", format!("do-find-end-{n}"), |id, page| {
+            let props = [
+                val("label", "Done"),
+                val("sign", "close"),
+                val("variant", "bubble"),
+                val("size", "sm"),
+            ];
+            page.put("button", id, &props);
+        }),
     ]
 }
 

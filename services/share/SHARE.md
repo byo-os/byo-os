@@ -67,7 +67,7 @@ height with that.
 
 Arrow keys, Home, End and the first letter of a name choose something, and Enter takes it. Escape goes back.
 
-*Edit actions…* turns targets on and off. They can be dragged to another place, or moved with Alt and the arrow keys. That is in the
+*Edit Actions* turns targets on and off. They can be dragged to another place by their grips, or moved with Alt and the arrow keys. That is in the
 domain `share` of the [settings](../settings/SETTINGS.md):
 
 | Key | |

@@ -219,16 +219,15 @@ fn icons_in_the_menu_bar_and_the_dock() {
     let rows = rows.map(|r| out.find(&format!("+form-row {r} ")).unwrap());
     assert!(rows.is_sorted(), "{out}");
     has(&out, "note=\"In “Controls”\"");
-    has(&out, "+button tray-3-last");
-    has_not(&out, "+button tray-5-last");
-    has(&out, "label=\"Move X Down\"");
+    has(&out, "order=\"tray-3-row\\ntray-2-row\\ntray-4-row\"");
+    has(&out, "with=tray-4-row");
 
-    let out = t.send("!press 0 tray-3-last");
+    let new = "order=\"tray-2-row\\ntray-3-row\\ntray-4-row\" item=tray-3-row";
+    let out = t.send(&format!("!reorder 0 tray-icons {new}"));
     has(
         &out,
         ".set set-panel-tray-order value=\"gone\\ntasks\\norg.x\\ncontrols\" type=list",
     );
-    has_not(&t.send("!press 1 tray-4-last"), ".set ");
     let out = t.send("!change 1 tray-2-mode value=hide");
     has(
         &out,
@@ -236,7 +235,7 @@ fn icons_in_the_menu_bar_and_the_dock() {
     );
     let out = t.send("!change 2 tray-5-mode value=needed !change 3 tray-2-mode value=show");
     has(&out, "value=\"sound=needed\" type=list");
-    let out = t.send("!press 2 kept-1-first");
+    let out = t.send("!reorder 1 kept-apps order=\"kept-1-row\\nkept-0-row\" item=kept-1-row");
     has(&out, ".set set-dock-apps value=\"web\\nfiles\" type=list");
     let out = t.send("!press 3 tray-usual");
     has(&out, ".set set-panel-tray-order value=\"\" type=list");
@@ -492,7 +491,9 @@ fn languages() {
         "{out}"
     );
     assert!(!out.contains("typing-shift-switches"), "{out}");
-    let out = send("!press 0 source-up-japanese");
+    let out = send(
+        "!reorder 0 input order=\"source-japanese-row\\nsource-abc-row\" item=source-japanese-row",
+    );
     assert!(out.contains("value=\"japanese\\nabc\""), "{out}");
     let out = send("!press 1 source-remove-abc");
     assert!(out.contains("value=japanese type=list"), "{out}");

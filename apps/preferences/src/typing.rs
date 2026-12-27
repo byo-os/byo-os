@@ -1,6 +1,7 @@
 //! Which languages someone types, on the page “Keyboard”: the domain `input`, which `byo-input` reads.
 
 use byo::{Command, Prop};
+use byo_kit::form::{Moves, card_in_order, movable_row, remove, reordered};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
@@ -114,7 +115,9 @@ impl Typing {
         if self.methods.is_none() {
             return;
         }
-        card("input", "Languages", page, |page| {
+        let mut order: Vec<_> = self.sources.iter().map(|s| format!("source-{s}")).collect();
+        order.extend(["source-add-r".to_owned(), "input-words".to_owned()]);
+        card_in_order("input", "Languages", &order, page, |page| {
             for (i, source) in self.sources.iter().enumerate() {
                 let found = self.available().find(|(id, _)| id == source);
                 let name = found.map_or(source.as_str(), |(_, name)| name);
@@ -124,27 +127,11 @@ impl Typing {
                     }
                     _ => "",
                 };
-                row(&format!("source-{source}"), name, note, page, |page| {
-                    let buttons = [
-                        ("up", "↑", i > 0),
-                        ("down", "↓", i + 1 < self.sources.len()),
-                        ("remove", "Remove", self.sources.len() > 1),
-                    ];
-                    page.view(
-                        &format!("source-{source}-do"),
-                        "flex flex-row gap-1",
-                        |page| {
-                            for (what, label, is_usable) in buttons {
-                                let mut props = vec![
-                                    val("label", label),
-                                    val("size", "sm"),
-                                    val("variant", "ghost"),
-                                ];
-                                flag_if(&mut props, "disabled", !is_usable);
-                                page.put("button", &format!("source-{what}-{source}"), &props);
-                            }
-                        },
-                    );
+                let is_only = self.sources.len() == 1;
+                let moves = if is_only { Moves::No } else { Moves::Yes };
+                let id = format!("source-{source}");
+                movable_row(&id, moves, ("", name, note), page, |page| {
+                    remove(&format!("source-remove-{source}"), name, is_only, page);
                 });
             }
             let others = self
@@ -215,6 +202,12 @@ impl Typing {
                 self.sources.push(value.to_owned());
                 self.set_sources(out);
             }
+            ("reorder", "input") => {
+                let (order, _) = reordered(props);
+                let sources = order.iter().filter_map(|id| id.strip_prefix("source-"));
+                self.sources = sources.map(str::to_owned).collect();
+                self.set_sources(out);
+            }
             ("press", "input-fetch" | "input-forget") => {
                 if let Some((object, _)) = &self.methods {
                     let what = id.trim_start_matches("input-");
@@ -222,22 +215,13 @@ impl Typing {
                 }
             }
             ("press", _) => {
-                let Some((what, source)) = id
-                    .strip_prefix("source-")
-                    .and_then(|rest| rest.split_once('-'))
-                else {
+                let Some(source) = id.strip_prefix("source-remove-") else {
                     return false;
                 };
-                let Some(at) = self.sources.iter().position(|s| s == source) else {
-                    return true;
-                };
-                match what {
-                    "up" if at > 0 => self.sources.swap(at, at - 1),
-                    "down" if at + 1 < self.sources.len() => self.sources.swap(at, at + 1),
-                    "remove" if self.sources.len() > 1 => drop(self.sources.remove(at)),
-                    _ => return true,
+                if self.sources.len() > 1 {
+                    self.sources.retain(|s| s != source);
+                    self.set_sources(out);
                 }
-                self.set_sources(out);
             }
             ("change", id) => {
                 let ours = id.strip_prefix("typing-");

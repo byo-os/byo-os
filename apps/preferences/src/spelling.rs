@@ -8,7 +8,7 @@ use byo_kit::page::Page;
 use byo_kit::props::get;
 
 use crate::dictionaries::{Dictionaries, Said, language_of};
-use crate::parts::{button, card, row, select, switch};
+use crate::parts::{card, row, select, switch};
 
 const LANGUAGES: [(&str, &str); 46] = [
     ("af", "Afrikaans"),
@@ -207,7 +207,8 @@ impl Spelling {
             // Anything can be in the setting, but not in an ID.
             for (i, code) in chosen.iter().enumerate() {
                 row(&format!("spell-{i}"), &name_of(code), "", page, |page| {
-                    button(&format!("spell-remove-{i}"), "Remove", "ghost", page);
+                    let id = format!("spell-remove-{i}");
+                    byo_kit::form::remove(&id, &name_of(code), false, page);
                 });
             }
             let others = self

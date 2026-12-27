@@ -521,18 +521,17 @@ fn several_ways_and_stops() {
     let out = t.send("!press 1 side-add-stop");
     assert!(out.contains("placeholder=Stop"), "{out}");
     assert!(t.is_quiet(), "nothing is different yet");
-    t.send("!change 1 stop-1 value=\"40, -8\" entered");
+    t.send("!change 1 stop-2 value=\"40, -8\" entered");
     let url = t.asked.try_recv().unwrap().url;
     let places = "-9.140000,38.720000;-8.000000,40.000000;-8.610000,41.150000?";
     assert!(url.contains(places), "{url}");
-    t.send("!press 0 up-1");
+    t.send("!reorder 0 places order=\"place-2\\nplace-0\\nplace-1\" item=place-2");
     let url = t.asked.try_recv().unwrap().url;
     assert!(url.contains("/-8.000000,40.000000;-9.140000"), "{url}");
-    t.send("!press 0 drop-0");
+    t.send("!press 0 drop-2");
     let url = t.asked.try_recv().unwrap().url;
     assert!(url.contains("/-9.140000,38.720000;-8.610000"), "{url}");
     assert!(t.send("!press 1 drop-0").contains("handled=false"));
-    assert!(t.send("!press 1 up-0").contains("handled=false"));
 }
 
 #[test]

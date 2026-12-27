@@ -1,15 +1,16 @@
 //! Which icons there are in the menu bar, and their order, and that of the apps in the dock. The panel and the dock say
-//! what there is, with `tray-entry` and `dock-entry` objects. Both can also be dragged there. This is for the keyboard.
+//! what there is, with `tray-entry` and `dock-entry` objects. Both can also be dragged there.
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::form::{Moves, card_in_order, movable_row, reordered};
 use byo_kit::objects::{Object, text};
 use byo_kit::order;
-use byo_kit::out::{SharedOut, val};
-use byo_kit::page::{Page, cut, flag_if};
+use byo_kit::out::SharedOut;
+use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
 
-use crate::parts::{button, card, row, row_with_icon, select};
+use crate::parts::{button, row, select};
 use crate::settings::Settings;
 
 const ICON: &str = "tray-entry";
@@ -74,15 +75,11 @@ impl Lists {
         if all.is_empty() {
             return;
         }
-        card("kept-apps", "Apps in the dock", page, |page| {
-            let note = "You can also drag apps in the dock to rearrange them";
-            row("kept-r", "Order", note, page, |_| ());
-            for (i, app) in all.iter().enumerate() {
-                let name = text(app, "name");
-                let icon = format!("app:{name} {UNKNOWN}");
-                self.entry("kept", app, &icon, "", page, |id, label, page| {
-                    movers(id, label, i, all.len(), page);
-                });
+        let order = self.ids("kept", &all);
+        card_in_order("kept-apps", "Apps in the dock", &order, page, |page| {
+            for app in &all {
+                let icon = format!("app:{} {UNKNOWN}", text(app, "name"));
+                self.entry("kept", app, None, &icon, page, |_, _| ());
             }
         });
     }
@@ -92,26 +89,20 @@ impl Lists {
         if all.is_empty() {
             return;
         }
-        let movable = self.movable(ICON);
-        card("tray-icons", "Menu bar icons", page, |page| {
-            let note = "If there isn’t enough space, icons at the top are hidden first. You can also drag \
-                        icons in the menu bar to rearrange them.";
+        let order = self.ids("tray", &all);
+        card_in_order("tray-icons", "Menu bar icons", &order, page, |page| {
+            let note = "If there isn’t enough space, icons at the top are hidden first";
             row("tray-r", "Order", note, page, |page| {
                 button("tray-usual", "Restore Defaults", "default", page);
             });
             for entry in &all {
                 let of = all.iter().find(|e| text(e, "name") == text(entry, "of"));
-                let note = of.map_or(String::new(), |o| format!("In “{}”", text(o, "label")));
                 let icon = match text(entry, "icon") {
                     // Pictures have no name.
                     icon if icon.is_empty() || icon.starts_with('$') => UNKNOWN,
                     icon => icon,
                 };
-                let at = movable.iter().position(|n| n == text(entry, "name"));
-                self.entry("tray", entry, icon, &note, page, |id, label, page| {
-                    if let Some(at) = at.filter(|_| of.is_none()) {
-                        movers(id, label, at, movable.len(), page);
-                    }
+                self.entry("tray", entry, of.copied(), icon, page, |id, page| {
                     let modes = text(entry, "modes").split(' ').filter_map(|mode| {
                         let label = match mode {
                             "show" => "Show",
@@ -129,107 +120,98 @@ impl Lists {
         });
     }
 
-    /// A row for one of them. `controls` gets the start of their IDs and what it is called.
+    /// The start of the IDs of what is about one of them
+    fn id(&self, start: &str, entry: &Object) -> Option<String> {
+        let name = text(entry, "name");
+        let number = self.names.iter().position(|n| n == name)?;
+        Some(format!("{start}-{number}"))
+    }
+
+    fn ids(&self, start: &str, all: &[&Object]) -> Vec<String> {
+        let own = all.iter().filter(|e| text(e, "of").is_empty());
+        own.filter_map(|e| self.id(start, e)).collect()
+    }
+
+    /// A row for one of them, which moves with the one that it is a part `of`. `controls` gets the start of their IDs.
     fn entry(
         &self,
         start: &str,
         entry: &Object,
+        of: Option<&Object>,
         icon: &str,
-        note: &str,
         page: &mut Page,
-        controls: impl FnOnce(&str, &str, &mut Page),
+        controls: impl FnOnce(&str, &mut Page),
     ) {
-        let name = text(entry, "name");
-        let Some(number) = self.names.iter().position(|n| n == name) else {
+        let Some(id) = self.id(start, entry) else {
             return;
         };
-        let id = format!("{start}-{number}");
         let label = match text(entry, "label") {
-            "" => name,
+            "" => text(entry, "name"),
             label => label,
         };
         let label = cut(label, 60);
-        row_with_icon(&id, icon, &label, note, page, |page| {
-            controls(&id, &label, page);
+        let note = of.map_or(String::new(), |o| format!("In “{}”", text(o, "label")));
+        let of = of.and_then(|of| self.id(start, of));
+        let moves = of.as_deref().map_or(Moves::Yes, Moves::With);
+        movable_row(&id, moves, (icon, &label, &note), page, |page| {
+            controls(&id, page);
         });
+    }
+
+    /// What a row is about
+    fn name(&self, id: &str) -> Option<&String> {
+        let (_, number) = id.split_once('-')?;
+        self.names.get(number.parse::<usize>().ok()?)
     }
 
     /// Returns whether it was about them.
     pub fn event(
         &self,
-        kind: &str,
+        event: &str,
         id: &str,
         props: &[Prop],
         settings: &mut Settings,
         out: &SharedOut,
     ) -> bool {
-        if (kind, id) == ("press", "tray-usual") {
+        if (event, id) == ("press", "tray-usual") {
             settings.set_list(ICONS, &[], out);
             settings.set_list(MODES, &[], out);
             return true;
         }
-        let mut parts = id.splitn(3, '-');
-        let (start, number, what) = (parts.next(), parts.next(), parts.next());
-        let number = number.and_then(|n| n.parse::<usize>().ok());
+        let list = match id {
+            "tray-icons" => Some((ICON, ICONS)),
+            "kept-apps" => Some((APP, APPS)),
+            _ => None,
+        };
+        if let Some((kind, setting)) = list.filter(|_| event == "reorder") {
+            let (order, item) = reordered(props);
+            let order: Vec<String> = order.iter().filter_map(|r| self.name(r)).cloned().collect();
+            if let Some(item) = self.name(&item) {
+                let mut all = order::merged(&lines(settings.get(setting)), &self.movable(kind));
+                order::follow(&mut all, item, &order);
+                settings.set_list(setting, &all, out);
+            }
+            return true;
+        }
+        let id = id
+            .strip_prefix("tray-")
+            .and_then(|id| id.strip_suffix("-mode"));
+        let number = id.and_then(|n| n.parse::<usize>().ok());
         let Some(name) = number.and_then(|n| self.names.get(n)) else {
             return false;
         };
-        match (kind, start, what) {
-            ("press", Some(start @ ("tray" | "kept")), Some(way @ ("first" | "last"))) => {
-                let (kind, setting) = match start {
-                    "tray" => (ICON, ICONS),
-                    _ => (APP, APPS),
-                };
-                let shown = self.movable(kind);
-                let at = shown.iter().position(|n| n == name);
-                let is_after = way == "last";
-                let next = at.and_then(|at| match is_after {
-                    true => shown.get(at + 1),
-                    false => shown.get(at.checked_sub(1)?),
-                });
-                if let Some(next) = next {
-                    let mut all = order::merged(&lines(settings.get(setting)), &shown);
-                    order::put(&mut all, name, next, is_after);
-                    settings.set_list(setting, &all, out);
-                }
-            }
-            ("change", Some("tray"), Some("mode")) => {
-                let mode = get(props, "value").unwrap_or_default();
-                let mut all = lines(settings.get(MODES));
-                all.retain(|l| l.rsplit_once('=').is_none_or(|(n, _)| n != name));
-                let entries = self.all(ICON);
-                let entry = entries.iter().find(|e| text(e, "name") == name);
-                if entry.is_none_or(|e| text(e, "usual") != mode) {
-                    all.push(format!("{name}={mode}"));
-                }
-                settings.set_list(MODES, &all, out);
-            }
-            _ => return false,
+        if event != "change" {
+            return false;
         }
+        let mode = get(props, "value").unwrap_or_default();
+        let mut all = lines(settings.get(MODES));
+        all.retain(|l| l.rsplit_once('=').is_none_or(|(n, _)| n != name));
+        let entries = self.all(ICON);
+        let entry = entries.iter().find(|e| text(e, "name") == name);
+        if entry.is_none_or(|e| text(e, "usual") != mode) {
+            all.push(format!("{name}={mode}"));
+        }
+        settings.set_list(MODES, &all, out);
         true
     }
-}
-
-/// Buttons that put something one place further to the start or end
-fn movers(id: &str, label: &str, at: usize, count: usize, page: &mut Page) {
-    let group = [val("size", "sm"), val("class", "shrink-0")];
-    page.put_with("button-group", &format!("{id}-move"), &group, |page| {
-        let buttons = [
-            ("first", "sf:chevron.up fd:go-up", "Up", at == 0),
-            (
-                "last",
-                "sf:chevron.down fd:go-down",
-                "Down",
-                at + 1 == count,
-            ),
-        ];
-        for (name, icon, way, is_there) in buttons {
-            let mut props = vec![
-                val("icon", icon),
-                val("label", format!("Move {label} {way}")),
-            ];
-            flag_if(&mut props, "disabled", is_there);
-            page.put("button", &format!("{id}-{name}"), &props);
-        }
-    });
 }

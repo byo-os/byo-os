@@ -213,6 +213,9 @@ struct Maps {
     is_routing: bool,
     /// The start, the stops and the destination, at least two
     ends: Vec<Option<Spot>>,
+    /// What they are called in the panel, where people can put them into another order
+    end_ids: Vec<usize>,
+    last_end_id: usize,
     mode: Mode,
     /// Several ways to get there, and which one is shown
     routes: Vec<Route>,
@@ -350,6 +353,8 @@ impl Maps {
             chosen: None,
             is_routing: false,
             ends: vec![None, None],
+            end_ids: Vec::new(),
+            last_end_id: 0,
             mode: Mode::default(),
             routes: Vec::new(),
             picked: 0,
@@ -534,6 +539,11 @@ impl Maps {
     }
 
     fn draw(&mut self) {
+        while self.end_ids.len() < self.ends.len() {
+            let id = self.new_end_id();
+            self.end_ids.push(id);
+        }
+        self.end_ids.truncate(self.ends.len());
         self.mover.cover(self.cover());
         let mut page = Page::new(());
         draw::all(self, &mut page);
@@ -1367,14 +1377,37 @@ impl Maps {
         }
     }
 
-    fn act_on_end(&mut self, name: &str, i: usize) -> bool {
-        let count = self.ends.len();
-        match name {
-            "up" if (1..count).contains(&i) => self.change_ends(|ends| ends.swap(i - 1, i)),
-            "drop" if i < count && count > 2 => self.change_ends(|ends| drop(ends.remove(i))),
-            _ => return false,
+    fn new_end_id(&mut self) -> usize {
+        self.last_end_id += 1;
+        self.last_end_id - 1
+    }
+
+    /// Which of the places in the panel something is about, such as `stop-2`
+    fn end_of(&self, id: &str) -> Option<usize> {
+        let id: usize = id.rsplit_once('-')?.1.parse().ok()?;
+        self.end_ids.iter().position(|i| *i == id)
+    }
+
+    fn drop_end(&mut self, at: usize) -> bool {
+        let can = self.ends.len() > 2;
+        if can {
+            self.end_ids.remove(at);
+            self.change_ends(|ends| drop(ends.remove(at)));
         }
-        true
+        can
+    }
+
+    /// The places in the order that someone has put them into
+    fn reorder_ends(&mut self, order: &str) -> bool {
+        let order: Vec<usize> = order.lines().filter_map(|id| self.end_of(id)).collect();
+        let mut all = order.clone();
+        all.sort_unstable();
+        let is_all = all.into_iter().eq(0..self.ends.len());
+        if is_all {
+            self.end_ids = order.iter().map(|at| self.end_ids[*at]).collect();
+            self.change_ends(|ends| *ends = order.iter().map(|at| ends[*at].clone()).collect());
+        }
+        is_all
     }
 
     fn can_add_stop(&self) -> bool {
@@ -1386,6 +1419,8 @@ impl Maps {
         if !self.can_add_stop() {
             return false;
         }
+        let id = self.new_end_id();
+        self.end_ids.insert(self.ends.len() - 1, id);
         self.change_ends(|ends| ends.insert(ends.len() - 1, spot));
         true
     }
@@ -2243,23 +2278,27 @@ impl Maps {
             }
             ("list", "open") => {}
             ("do-compass", _) => return self.hold_compass(kind, props, point),
+            ("places", "reorder") => {
+                let order = get(props, "order").unwrap_or_default();
+                return (self.reorder_ends(order), false);
+            }
             ("link-credit", "pointerdown") => return (self.open_link(COPYRIGHT), false),
             ("link-fix", "pointerdown") => return (self.open_link(FIX), false),
             _ => match (id.split_once('-'), kind) {
                 (Some(("opt", key)), "change") => self.set(key, value),
-                (Some(("stop", i)), _) => {
-                    if let Ok(i) = i.parse::<usize>()
+                (Some(("stop", _)), _) => {
+                    if let Some(i) = self.end_of(id)
                         && entered
                     {
-                        match value.trim().is_empty() && i < self.ends.len() {
+                        match value.trim().is_empty() {
                             true => self.change_ends(|ends| ends[i] = None),
                             false => self.search(value, Some(i)),
                         }
                     }
                 }
-                (Some((name @ ("up" | "drop"), i)), "press") => {
-                    let i = i.parse().unwrap_or(usize::MAX);
-                    return (self.act_on_end(name, i), false);
+                (Some(("drop", _)), "press") => {
+                    let end = self.end_of(id);
+                    return (end.is_some_and(|i| self.drop_end(i)), false);
                 }
                 (Some(("do" | "side" | "menu" | "pop", name)), "press" | "activate") => {
                     return (self.act(name, seat), false);
