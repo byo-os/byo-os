@@ -259,7 +259,6 @@ fn percent(volume: f64) -> String {
 fn volume(scope: &str, volume: f64, is_muted: bool, page: &mut Page) {
     let mute = [
         val("label", if is_muted { "Unmute" } else { "Mute" }),
-        val("variant", "ghost"),
         val("size", "sm"),
         val("class", "w-16 shrink-0"),
     ];

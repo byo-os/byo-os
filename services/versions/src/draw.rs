@@ -284,7 +284,7 @@ fn stage(window: &Window) -> Vec<Part> {
         all.push(empty("loading", "", "Loading…"));
         return all;
     };
-    all.push(match (window.is_diff, &look.diff, &look.preview) {
+    all.push(match (window.is_diff(), &look.diff, &look.preview) {
         (true, Some(diff), _) if diff.hunks.is_empty() => {
             empty("same", "", "No changes to the content")
         }
@@ -317,7 +317,11 @@ fn head(window: &Window, item: &Item) -> Part {
             (title, describe(change))
         }
     };
-    let mode = if window.is_diff { "changes" } else { "preview" };
+    let mode = if window.is_diff() {
+        "changes"
+    } else {
+        "preview"
+    };
     Part::new("view", "head", |id, page| {
         let class = "w-full shrink-0 flex-row items-center gap-3 px-5 pt-1 pb-3";
         page.view(id, class, |page| {

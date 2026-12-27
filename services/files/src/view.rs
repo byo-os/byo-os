@@ -1046,7 +1046,7 @@ impl View {
             }
             let class = match self.search() {
                 Some(_) => "hidden",
-                None => "flex-row flex-1 items-center px-2 gap-1 overflow-clip",
+                None => "flex-row flex-1 min-w-0 items-center px-2 gap-1 overflow-clip",
             };
             page.view(&id("trail"), class, |page| {
                 if self.search().is_some() {
@@ -1543,8 +1543,7 @@ impl View {
         page.put_with("view", &id(""), &props, |page| {
             let icon = "sf:arrow.triangle.branch fd:vcs-branch fd:git-branch";
             page.named(&id("-icon"), icon, 14, "pointer-events-none");
-            let class = "text-xs text-fg-muted whitespace-nowrap";
-            page.text(&id("-name"), branch, class);
+            page.text(&id("-name"), branch, "text-xs text-fg-muted truncate");
         });
     }
 

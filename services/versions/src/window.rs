@@ -48,8 +48,8 @@ pub struct Window {
     pub stage: Stage,
     pub chosen: Option<usize>,
     pub look: Option<Look>,
-    /// It shows what has changed instead of the whole file.
-    pub is_diff: bool,
+    /// Whether it should show what has changed instead of the whole file, if someone has said that
+    wants_diff: Option<bool>,
     /// What happened last
     pub note: Option<Result<String, String>>,
     is_asking: bool,
@@ -75,7 +75,7 @@ impl Window {
             stage: Stage::Loading,
             chosen: None,
             look: None,
-            is_diff: false,
+            wants_diff: None,
             note: None,
             is_asking: false,
             width: 0.0,
@@ -104,6 +104,14 @@ impl Window {
         self.loaded()?.items.get(self.chosen?)
     }
 
+    /// Whether what has changed is shown. In a folder, that is what people are looking for, if it is text.
+    pub fn is_diff(&self) -> bool {
+        let diff = self.look.as_ref().and_then(|l| l.diff.as_ref());
+        let has_changes = diff.is_some_and(|d| !d.hunks.is_empty());
+        let is_change = matches!(self.item(), Some(Item::Change(_)));
+        self.wants_diff.unwrap_or(is_change && has_changes)
+    }
+
     fn version(&self) -> Option<&Version> {
         match self.item() {
             Some(Item::Version(version)) => Some(version),
@@ -126,7 +134,7 @@ impl Window {
     pub fn show(&mut self, path: &Path, out: &SharedOut, jobs: &mut Vec<Job>) {
         path.clone_into(&mut self.path);
         self.from = None;
-        self.is_diff = false;
+        self.wants_diff = None;
         let title = draw::title(path);
         let mut page = Page::new(());
         if self.is_open {
@@ -441,7 +449,7 @@ impl Window {
             }
             ("list", "open") => return self.act("versions", out, jobs),
             ("mode", "change") => {
-                self.is_diff = get(props, "value") == Some("changes");
+                self.wants_diff = Some(get(props, "value") == Some("changes"));
                 self.draw(out);
             }
             (id, "press") => match id.strip_prefix("do-") {
