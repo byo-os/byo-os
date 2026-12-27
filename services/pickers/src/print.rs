@@ -314,7 +314,8 @@ impl Print {
         let part = |name: &str| format!("p{}-{name}", self.number);
         let has_sheet = error.is_none() && count > 0;
         Part::new("view", part("preview"), |id, page| {
-            let class = "flex-1 min-w-0 h-full flex-col items-center justify-center gap-3 p-6 bg-control/30";
+            let class =
+                "flex-1 min-w-0 h-full flex-col items-center justify-center gap-3 p-6 skin-canvas";
             page.view(id, class, |page| {
                 if let Some((image, (width, height))) = image.filter(|_| has_sheet) {
                     let scale = (space.0 / width).min(space.1 / height);

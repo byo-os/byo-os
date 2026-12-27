@@ -138,6 +138,8 @@ const WIDGETS: &[(&str, &str)] = &[
         "bubble-quiet",
         "bg-black/15 dark:bg-black/45 mirror-50 film-20",
     ),
+    // Around a picture or page that one looks at or works on
+    ("canvas", "bg-control/30"),
     // What a notification offers
     ("card-button", "rounded bg-control inside-fg-normal"),
     ("card-button-label", "text-fg"),

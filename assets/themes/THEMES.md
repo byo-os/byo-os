@@ -389,6 +389,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected` |
 | The list of pages at the side of a window | `source-list` `sidebar` (all of the pane at the side, where `pt-safe` makes it begin below a toolbar) `side-item` `side-item-selected` |
 | With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
+| Around a picture or page that one looks at or works on, such as in Paint | `canvas` |
 | Buttons in notifications | `card-button` `card-button-label` |
 | Pictures to choose from, such as themes in Settings | `picture` `picture-chosen` |
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |

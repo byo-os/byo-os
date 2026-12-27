@@ -384,7 +384,7 @@ pub fn frame(editor: &Editor) -> Part {
             let stage = [
                 val(
                     "class",
-                    "relative flex-1 min-w-0 h-full overflow-clip bg-control/30",
+                    "relative flex-1 min-w-0 h-full overflow-clip skin-canvas",
                 ),
                 val(
                     "events",

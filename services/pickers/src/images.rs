@@ -484,7 +484,7 @@ impl ImagePicker {
             let props = [
                 val(
                     "class",
-                    "relative w-full flex-1 min-h-0 overflow-clip bg-control/30",
+                    "relative w-full flex-1 min-h-0 overflow-clip skin-canvas",
                 ),
                 val(
                     "events",
