@@ -3,6 +3,8 @@
 //! Requests are buffered in PreUpdate (by `process_commands`) and processed
 //! in PostUpdate after layout, so responses contain current-frame dimensions.
 
+mod fit;
+
 use bevy::prelude::*;
 use bevy::text::ComputedTextBlock;
 use bevy::ui::{CalculatedClip, UiGlobalTransform, UiSystems};
@@ -22,8 +24,12 @@ pub struct MeasurePlugin;
 
 impl Plugin for MeasurePlugin {
     fn build(&self, app: &mut App) {
-        app.add_message::<MeasureRequest>()
-            .add_systems(PostUpdate, respond_to_measures.after(UiSystems::PostLayout));
+        app.add_message::<MeasureRequest>().add_systems(
+            PostUpdate,
+            (respond_to_measures, fit::respond)
+                .chain()
+                .after(UiSystems::PostLayout),
+        );
     }
 }
 
@@ -34,6 +40,8 @@ pub struct MeasureRequest {
     pub seq: u64,
     /// Not about all of a text, but the caret before this character
     pub index: Option<usize>,
+    /// Not how large it is, but how large it would have to be to show all that is in it
+    pub is_fit: bool,
 }
 
 /// PostUpdate system: responds to buffered `?measure` requests with
@@ -59,7 +67,7 @@ fn respond_to_measures(
     )>,
     emitter: Res<StdoutEmitter>,
 ) {
-    for req in requests.read() {
+    for req in requests.read().filter(|r| !r.is_fit) {
         if let Some(index) = req.index {
             let text = id_map
                 .get_entity(&req.target)

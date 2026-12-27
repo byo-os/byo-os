@@ -399,7 +399,8 @@ the settings:
 An app can draw its own text instead. The compositor helps with what depends on the
 layout: `?text-hit` says which character is at a point (`client-x`, `client-y`),
 `?measure` where an object is, with the flag `hidden` if nothing of it can be seen, and
-`.reveal` scrolls until one can be seen.
+`.reveal` scrolls until one can be seen. With the flag `fit`, `?measure` answers with the `width` and `height` that an
+object would need to show all that can be scrolled in it, or with an `error` if there is nothing like that.
 
 ## Focus over focus
 

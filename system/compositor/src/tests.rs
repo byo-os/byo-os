@@ -217,6 +217,60 @@ fn count<T: Component>(app: &mut App) -> usize {
 
 // -- messages ----------------------------------------------------------------
 
+/// Zoom asks how large a window should be for what is in it.
+#[test]
+fn measure_says_what_would_fit() {
+    let (mut app, out) = app_with_output();
+    queue(
+        &mut app,
+        "+view a:w class=\"flex flex-row w-[400px] h-[300px]\" {
+           +view a:side class=\"h-full w-[100px] flex-col\" { +view a:top class=\"h-[40px] shrink-0\"
+             +view a:list class=\"flex-1 min-h-0 overflow-y-scroll\" { +view a:rows class=\"h-[120px] shrink-0\" } }
+           +view a:main class=\"flex-1 h-full flex-col min-w-0\" { +view a:bar class=\"h-[50px] shrink-0\"
+             +view a:rest class=\"relative flex-1 min-h-0\" {
+               +view a:all class=\"absolute inset-0 overflow-y-scroll overflow-x-scroll flex-col\" {
+                 +view a:long class=\"w-[360px] h-[700px] shrink-0\" } } } }",
+    );
+    app.update();
+    app.update();
+    out.take();
+    queue(
+        &mut app,
+        "?measure 0 a:w fit ?measure 1 a:side fit ?measure 2 a:bar fit",
+    );
+    app.update();
+    let text = out.take();
+    // 60 pixels of the long one are hidden at the right.
+    assert!(
+        text.contains(".measure 0 width=460.0 height=750.0"),
+        "{text}"
+    );
+    assert!(
+        text.contains(".measure 1 width=100.0 height=160.0"),
+        "{text}"
+    );
+    assert!(text.contains(".measure 2 error=unknown"), "{text}");
+    // Nothing has changed, also if there is another layout.
+    queue(
+        &mut app,
+        "+view a:other ?measure 3 a:w ?measure 4 a:all ?measure 5 a:side",
+    );
+    app.update();
+    let text = out.take();
+    assert!(
+        text.contains(".measure 3 width=400.0 height=300.0"),
+        "{text}"
+    );
+    assert!(
+        text.contains(".measure 4 width=300.0 height=250.0"),
+        "{text}"
+    );
+    assert!(
+        text.contains(".measure 5 width=100.0 height=300.0"),
+        "{text}"
+    );
+}
+
 #[test]
 fn measure_answers_with_the_layout_of_this_frame() {
     let (mut app, output) = app_with_output();
