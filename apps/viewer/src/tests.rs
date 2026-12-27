@@ -313,16 +313,16 @@ fn closing_asks_first() {
     t.send("!change 0 marks1-1-0 data=one");
     let out = t.send("!close 0 w1");
     assert!(
-        out.contains("+app-window question1") && out.contains("sheet"),
+        out.contains("+alert question1") && out.contains("parent=w1"),
         "{out}"
     );
-    let out = t.send("!keydown 0 questionbody1 key=Escape");
+    let out = t.send("!press 0 question1 button=cancel");
     assert!(
-        out.contains("-app-window question1") && !out.contains("-app-window w1"),
+        out.contains("-alert question1") && !out.contains("-app-window w1"),
         "{out}"
     );
     t.send("!close 1 w1");
-    let out = t.send("!press 1 answer1-save");
+    let out = t.send("!press 1 question1 button=save");
     assert!(out.contains("read-only"), "{out}");
     let seq = asked(&t);
     let out = t.send(&format!(".save {seq} error=\"There is no space\""));
@@ -330,16 +330,16 @@ fn closing_asks_first() {
         out.contains("There is no space") && !out.contains("-app-window w1"),
         "{out}"
     );
-    t.send("!press 2 answer1-cancel !quit 0 main");
+    t.send("!press 2 question1 button=cancel !quit 0 main");
     assert!(t.2, "it still asks");
-    t.send("!press 3 answer1-save");
+    t.send("!press 3 question1 button=save");
     let seq = asked(&t);
     let out = t.send(&format!(".save {seq} path=\"/none/a.png\" flattened"));
     assert!(out.contains("-app-window w1") && !t.2, "{out}");
 
     let mut t = marking(Path::new("/none/a.png"));
     t.send("!change 0 marks1-1-0 data=one !quit 0 main");
-    let out = t.send("!press 1 answer1-discard");
+    let out = t.send("!press 1 question1 button=discard");
     assert!(out.contains("-state kept1-1") && !t.2, "{out}");
 }
 
@@ -384,8 +384,8 @@ fn other_files_and_copies() {
     assert!(!out.contains("title="), "{out}");
     t.send("!change 1 marks1-1-0 data=two");
     let out = t.send("!press 1 do1-next");
-    assert!(out.contains("+app-window question1"), "{out}");
-    let out = t.send("!press 2 answer1-discard");
+    assert!(out.contains("+alert question1"), "{out}");
+    let out = t.send("!press 2 question1 button=discard");
     assert!(
         out.contains("title=b.gif") && out.contains("+file-preview pic1-2-0"),
         "{out}"
@@ -416,7 +416,7 @@ fn marks_from_before_a_crash() {
         "{out}"
     );
     let out = t.send("!close 0 w2");
-    assert!(out.contains("+app-window question2"), "{out}");
+    assert!(out.contains("+alert question2"), "{out}");
     // Another file has that window already.
     let mut t = Test::new();
     t.0.open(vec!["/none/c.pdf".into()]);
@@ -471,11 +471,11 @@ fn cropping() {
     );
     let out = t.send(&select);
     assert!(
-        out.contains("-image-picker crop1") && out.contains("+app-window question1"),
+        out.contains("-image-picker crop1") && out.contains("+alert question1"),
         "{out}"
     );
     assert_eq!(std::fs::read(&path).unwrap(), b"old");
-    let out = t.send("!press 1 answer1-replace");
+    let out = t.send("!press 1 question1 button=replace");
     assert_eq!(std::fs::read(&path).unwrap(), b"new");
     assert!(!new.exists());
     assert!(
@@ -486,7 +486,7 @@ fn cropping() {
     std::fs::write(&new, "newer").unwrap();
     t.send("!keydown 1 body1 key=k mod-ctrl");
     t.send(&select);
-    let out = t.send("!press 2 answer1-copy");
+    let out = t.send("!press 2 question1 button=copy");
     assert!(out.contains("name=\"a copy.png\""), "{out}");
     let copy = folder.join("a copy.png");
     let out = t.send(&format!("!select 1 save1 paths=\"{}\"", copy.display()));

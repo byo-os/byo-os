@@ -142,6 +142,8 @@ struct Maps {
     requests: u64,
     /// Where the pointer was pressed, if it hasn't moved since
     pressed: Option<(f64, f64)>,
+    /// Where that was last. Buttons in front of the map don't count.
+    last_press: Option<(f64, f64)>,
     /// What the menu is about
     point: Option<Place>,
 
@@ -199,11 +201,16 @@ struct Maps {
     is_imperial: bool,
 
     width: f64,
+    is_side_hidden: bool,
+    /// How high the panel with the list is
+    side_height: f64,
+    /// The same for the toolbar
+    bar_height: f64,
     selected: Option<usize>,
     range: (usize, usize),
     /// What the list and the views around the map were told last
     list: Option<(usize, Option<usize>)>,
-    look: Option<(String, &'static str, &'static str)>,
+    look: Option<draw::Shape>,
     settings: Settings,
     bar: Parts,
     top: Parts,
@@ -259,6 +266,7 @@ impl Maps {
             waits: false,
             requests: 0,
             pressed: None,
+            last_press: None,
             point: None,
             saved,
             shelf: Shelf::Favorites,
@@ -297,6 +305,9 @@ impl Maps {
             wheel_zooms: false,
             is_imperial: false,
             width: 0.0,
+            is_side_hidden: false,
+            side_height: 0.0,
+            bar_height: 0.0,
             selected: None,
             range: (0, 0),
             list: None,
@@ -393,7 +404,32 @@ impl Maps {
 
     // -- Drawing ----------------------------------------------------------------
 
+    /// How much of the map is covered at the top, right, bottom and left
+    fn cover(&self) -> [f64; 4] {
+        let (bottom, left) = match (self.is_side_hidden, self.is_narrow()) {
+            (true, _) => (0.0, 0.0),
+            // After the window got narrow, it takes a moment until this is known.
+            (false, true) => (self.side_height.min(self.mover.size.1 * 0.75), 0.0),
+            (false, false) => (0.0, draw::SIDE),
+        };
+        [self.bar_height, 0.0, bottom, left]
+    }
+
+    /// What is in the panel matters now.
+    fn show_side(&mut self) {
+        self.is_side_hidden = false;
+    }
+
+    fn is_map_dark(&self) -> bool {
+        match self.dark.as_str() {
+            "always" => true,
+            "never" => false,
+            _ => self.is_dark,
+        }
+    }
+
     fn draw(&mut self) {
+        self.mover.cover(self.cover());
         let mut page = Page::new(());
         draw::all(self, &mut page);
         page.send(&self.out);
@@ -490,11 +526,7 @@ impl Maps {
         if !self.knows_server {
             return;
         }
-        let is_dark = match self.dark.as_str() {
-            "always" => true,
-            "never" => false,
-            _ => self.is_dark,
-        };
+        let is_dark = self.is_map_dark();
         let generation = self.loader.use_server(Server {
             url: self.server.clone(),
             is_dark,
@@ -757,9 +789,10 @@ impl Maps {
     fn view_area(&self) -> Option<Area> {
         let size = self.mover.size;
         let corner = |at| self.mover.camera.to_world(at, size).place();
+        let (from, to) = self.mover.corners();
         let area = Area {
-            from: corner((0.0, size.1)),
-            to: corner((size.0, 0.0)),
+            from: corner((from.0, to.1)),
+            to: corner((to.0, from.1)),
         };
         // All of the world, or across the date line, says nothing.
         (area.from.lon < area.to.lon && self.mover.camera.zoom > 4.0).then_some(area)
@@ -820,8 +853,7 @@ impl Maps {
     }
 
     fn show(&mut self, area: Area) {
-        let camera = Camera::showing(area, self.mover.size, CLOSE + 1.0);
-        self.mover.go(camera);
+        self.mover.show(area, CLOSE + 1.0);
     }
 
     fn show_spot(&mut self, spot: &Spot) {
@@ -829,7 +861,7 @@ impl Maps {
             Some(area) => self.show(area),
             None => {
                 let zoom = self.mover.camera.zoom.max(CLOSE);
-                self.mover.go(Camera::at(spot.place, zoom));
+                self.mover.look_at(Camera::at(spot.place, zoom));
             }
         }
     }
@@ -849,6 +881,7 @@ impl Maps {
             }
             return self.find_route();
         }
+        self.show_side();
         self.show_spot(&spot);
         self.chosen = Some(spot);
         // The others are still on the map, but not in the list.
@@ -918,6 +951,7 @@ impl Maps {
             return;
         }
         self.is_routing = true;
+        self.show_side();
         self.drop_wish();
         self.results = None;
         self.asks_end = None;
@@ -986,6 +1020,7 @@ impl Maps {
         self.results = None;
         self.asks_end = None;
         self.is_following = true;
+        self.show_side();
         self.position = None;
         self.note.clear();
         (self.locate)(locate::Wanted::Follow);
@@ -1013,7 +1048,7 @@ impl Maps {
         };
         self.selected = Some(i);
         let zoom = self.mover.camera.zoom.max(CLOSE);
-        self.mover.go(Camera::at(place, zoom));
+        self.mover.look_at(Camera::at(place, zoom));
         self.draw();
     }
 
@@ -1037,21 +1072,21 @@ impl Maps {
         match found {
             Ok(found) => {
                 // If someone looks at something else, the map stays there.
-                let size = self.mover.size;
-                let can_see = |place: Place| {
-                    let at = self.mover.camera.to_screen_near(place.point(), size);
-                    (0.0..size.0).contains(&at.0) && (0.0..size.1).contains(&at.1)
-                };
+                let can_see = |place: Place| self.mover.shows(place.point());
                 let goes_along =
                     found.accuracy <= VAGUE && self.here.is_none_or(|h| can_see(h.place));
                 self.here = Some(found);
                 self.arrived(found);
                 if goes_along {
                     let zoom = self.mover.camera.zoom.max(CLOSE);
-                    self.mover.go(Camera::at(found.place, zoom));
+                    self.mover.look_at(Camera::at(found.place, zoom));
                 }
             }
-            Err(text) => self.note = format!("{text} You can go from step to step yourself."),
+            Err(why) => {
+                tracing::info!("no position to follow: {why}");
+                self.note =
+                    "Your position isn’t known here, so go from step to step yourself.".into();
+            }
         }
         self.draw();
     }
@@ -1149,6 +1184,7 @@ impl Maps {
                         ..spot
                     };
                     self.note.clear();
+                    self.show_side();
                     self.chosen = Some(spot);
                     self.draw();
                 }
@@ -1174,7 +1210,7 @@ impl Maps {
                 self.note.clear();
                 self.here = Some(found);
                 let zoom = self.mover.camera.zoom.max(CLOSE - 1.0);
-                self.mover.go(Camera::at(found.place, zoom));
+                self.mover.look_at(Camera::at(found.place, zoom));
                 if self.is_routing && self.ends[0].is_none() {
                     self.set_end(0, from_here(found.place));
                 }
@@ -1211,7 +1247,7 @@ impl Maps {
     }
 
     fn store(&mut self) {
-        let camera = self.mover.goal();
+        let camera = self.mover.seen();
         self.saved.last = Some((camera.place(), camera.zoom));
         let Some(path) = &self.path else {
             return;
@@ -1268,10 +1304,11 @@ impl Maps {
     /// A `geo:` link that someone has opened, or something to search for
     fn open(&mut self, text: &str) {
         self.leave();
+        self.show_side();
         match geo::read_link(text) {
             Some(Wanted::At(place, zoom)) => {
                 self.chosen = Some(Spot::at(place));
-                self.mover.go(Camera::at(place, zoom.unwrap_or(CLOSE)));
+                self.mover.look_at(Camera::at(place, zoom.unwrap_or(CLOSE)));
                 self.draw();
             }
             Some(Wanted::Search(text)) => self.search_for(&text),
@@ -1289,26 +1326,31 @@ impl Maps {
     // -- What people do ---------------------------------------------------------
 
     fn act(&mut self, name: &str, seat: &str) -> bool {
-        let size = self.mover.size;
-        let middle = (size.0 / 2.0, size.1 / 2.0);
+        let middle = self.mover.middle();
         let place = match &self.chosen {
             Some(spot) => spot.place,
-            None => self.mover.camera.place(),
+            None => self.mover.seen().place(),
         };
         match name {
             "find" => {
                 if self.is_routing {
                     self.leave();
                 }
+                self.show_side();
+                self.draw();
                 self.page(|page| page.focus("find", seat));
+            }
+            "side" => {
+                self.is_side_hidden = !self.is_side_hidden;
+                self.draw();
             }
             "in" | "out" => {
                 self.mover.zoom_step(name == "in", middle);
                 self.draw_map();
             }
             "world" => {
-                let camera = self.mover.camera;
-                self.mover.go(Camera {
+                let camera = self.mover.seen();
+                self.mover.look_at(Camera {
                     y: 0.5,
                     zoom: 0.0,
                     ..camera
@@ -1390,8 +1432,7 @@ impl Maps {
         {
             return false;
         }
-        let size = self.mover.size;
-        let middle = (size.0 / 2.0, size.1 / 2.0);
+        let middle = self.mover.middle();
         let key = get(props, "key").unwrap_or_default();
         if self.is_following {
             match key {
@@ -1446,6 +1487,7 @@ impl Maps {
             "pointerdown" => match get(props, "button").unwrap_or("0") {
                 "0" => {
                     self.pressed = Some(at);
+                    self.last_press = Some(at);
                     self.mover.grab(at, now);
                     return (true, true);
                 }
@@ -1491,6 +1533,11 @@ impl Maps {
             }
         }
         (true, false)
+    }
+
+    fn was_pressed_at(&self, at: (f64, f64)) -> bool {
+        let far = |last: (f64, f64)| (last.0 - at.0).hypot(last.1 - at.1);
+        self.last_press.is_some_and(|last| far(last) < 2.0 * STILL)
     }
 
     /// The pin there, if any
@@ -1577,6 +1624,14 @@ impl Maps {
                 self.width = at("width");
                 self.draw();
             }
+            ("side-place", "resize") => {
+                self.side_height = at("height");
+                self.draw();
+            }
+            ("bar-place", "resize") => {
+                self.bar_height = at("height");
+                self.draw();
+            }
             ("map", "resize") => {
                 self.mover.resize((at("width"), at("height")));
                 self.draw_map();
@@ -1592,6 +1647,8 @@ impl Maps {
                 }
                 self.draw_map();
             }
+            // The buttons in front of the map can be pressed twice, too.
+            ("map", "dblclick") if !self.was_pressed_at(point) => return (false, false),
             ("map", "dblclick") => {
                 self.mover.zoom_step(!has(props, "mod-shift"), point);
                 self.draw_map();
@@ -1706,6 +1763,7 @@ impl Maps {
                 self.is_dark = get(&props, "color-scheme") != Some("light");
                 self.mover.has_motion = !has(&props, "reduced-motion");
                 self.use_server();
+                self.draw();
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
                 for prop in &props {
@@ -1719,6 +1777,7 @@ impl Maps {
                     }
                 }
                 self.use_server();
+                self.draw();
             }
             _ => {}
         }

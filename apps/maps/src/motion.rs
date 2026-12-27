@@ -1,6 +1,6 @@
 //! How the map moves: with fingers, and by itself afterwards. All times are seconds.
 
-use crate::geo::{Camera, Point};
+use crate::geo::{Area, Camera, Point};
 
 /// How fast it gets slower after it was let go
 const SLOWS: f64 = 0.325;
@@ -45,9 +45,24 @@ enum Motion {
     },
 }
 
+/// What should be in the middle of the part that nothing covers
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Aim {
+    Place(Camera),
+    /// All of it, and how close at most
+    Area(Area, f64),
+}
+
 pub struct Mover {
+    /// What is in the middle of the window, which something can cover
     pub camera: Camera,
     pub size: At,
+    /// How much is covered at the top, right, bottom and left
+    cover: [f64; 4],
+    /// Until someone moves the map
+    aim: Option<Aim>,
+    /// Nobody has seen it anywhere yet.
+    is_fresh: bool,
     /// The highest zoom
     pub most: f64,
     /// Whether it may move by itself
@@ -66,6 +81,9 @@ impl Mover {
         Self {
             camera,
             size: (0.0, 0.0),
+            cover: [0.0; 4],
+            aim: Some(Aim::Place(camera)),
+            is_fresh: true,
             most: 19.0,
             has_motion: true,
             motion: Motion::Still,
@@ -84,11 +102,112 @@ impl Mover {
     pub fn resize(&mut self, size: At) {
         self.size = size;
         let (least, most) = self.limits();
+        if let Some(aimed) = self.aim.map(|aim| self.aimed(aim)) {
+            match &mut self.motion {
+                Motion::Flying { to, .. } => {
+                    *to = aimed;
+                    return;
+                }
+                Motion::Still => {
+                    self.camera = aimed;
+                    return;
+                }
+                _ => {}
+            }
+        }
         self.camera.zoom = self.camera.zoom.clamp(least, most);
         self.put(self.camera);
-        if let Motion::Flying { to, .. } = &mut self.motion {
-            to.zoom = to.zoom.clamp(least, most);
-            *to = to.within(size);
+    }
+
+    /// Something covers the map at its edges. What someone looks at stays in the middle of the rest.
+    pub fn cover(&mut self, cover: [f64; 4]) {
+        if cover == self.cover {
+            return;
+        }
+        self.cover = cover;
+        let Some(aimed) = self.aim.map(|aim| self.aimed(aim)) else {
+            return;
+        };
+        match self.motion {
+            Motion::Still if self.is_fresh => self.camera = aimed,
+            Motion::Still | Motion::Flying { .. } => self.go(aimed),
+            _ => {}
+        }
+    }
+
+    /// How large the part is that nothing covers
+    fn free(&self) -> At {
+        let [top, right, bottom, left] = self.cover;
+        let free = |size: f64, covered: f64| (size - covered).max(1.0);
+        (
+            free(self.size.0, left + right),
+            free(self.size.1, top + bottom),
+        )
+    }
+
+    /// Where its middle is
+    pub fn middle(&self) -> At {
+        let [top, .., left] = self.cover;
+        let free = self.free();
+        (left + free.0 / 2.0, top + free.1 / 2.0)
+    }
+
+    /// From the middle of the window to that one
+    fn offset(&self) -> At {
+        if self.size.0 < 1.0 || self.size.1 < 1.0 {
+            return (0.0, 0.0);
+        }
+        let middle = self.middle();
+        (middle.0 - self.size.0 / 2.0, middle.1 - self.size.1 / 2.0)
+    }
+
+    fn aimed(&self, aim: Aim) -> Camera {
+        let camera = match aim {
+            Aim::Place(camera) => camera,
+            Aim::Area(area, most) => Camera::showing(area, self.free(), most),
+        };
+        let (least, most) = self.limits();
+        let zoom = camera.zoom.clamp(least, most);
+        // The copy of the world that is the closest
+        let x = camera.x + (self.camera.x - camera.x).round();
+        let camera = Camera { x, zoom, ..camera };
+        camera.moved(self.offset()).within(self.size)
+    }
+
+    /// What is, or will be, in the middle of the part that nothing covers
+    pub fn seen(&self) -> Camera {
+        let (x, y) = self.offset();
+        self.goal().moved((-x, -y))
+    }
+
+    /// The corners of that part: at the top left, and at the bottom right
+    pub fn corners(&self) -> (At, At) {
+        let [top, right, bottom, left] = self.cover;
+        ((left, top), (self.size.0 - right, self.size.1 - bottom))
+    }
+
+    /// Whether something is in that part
+    pub fn shows(&self, point: Point) -> bool {
+        let at = self.camera.to_screen_near(point, self.size);
+        let (from, to) = self.corners();
+        (from.0..to.0).contains(&at.0) && (from.1..to.1).contains(&at.1)
+    }
+
+    /// Go there, so that it is in the middle of that part.
+    pub fn look_at(&mut self, camera: Camera) {
+        self.aim_at(Aim::Place(camera));
+    }
+
+    /// Show all of it in that part.
+    pub fn show(&mut self, area: Area, most: f64) {
+        self.aim_at(Aim::Area(area, most));
+    }
+
+    fn aim_at(&mut self, aim: Aim) {
+        self.aim = Some(aim);
+        self.go(self.aimed(aim));
+        if self.size.0 >= 1.0 {
+            self.is_fresh = false;
         }
     }
 
@@ -120,6 +239,7 @@ impl Mover {
     // The pointer
 
     pub fn grab(&mut self, at: At, now: f64) {
+        self.aim = None;
         self.motion = Motion::Dragged(vec![(now, at)]);
     }
 
@@ -155,6 +275,7 @@ impl Mover {
     }
 
     pub fn move_by(&mut self, by: At) {
+        self.aim = None;
         self.motion = Motion::Still;
         self.put(self.camera.moved(by));
     }
@@ -162,6 +283,7 @@ impl Mover {
     // Fingers
 
     pub fn pinch(&mut self, at: At) {
+        self.aim = None;
         self.motion = Motion::Pinched {
             from: at,
             was: self.camera,
@@ -213,6 +335,7 @@ impl Mover {
     pub fn zoom_to(&mut self, goal: f64, at: At) {
         let (least, most) = self.limits();
         let goal = goal.clamp(least, most);
+        self.aim = None;
         if !self.has_motion {
             self.motion = Motion::Still;
             return self.put(self.camera.zoomed(goal, at, at, self.size));
@@ -224,7 +347,7 @@ impl Mover {
         self.motion = Motion::Zooming { goal, at, last };
     }
 
-    pub fn go(&mut self, to: Camera) {
+    fn go(&mut self, to: Camera) {
         let (least, most) = self.limits();
         let zoom = to.zoom.clamp(least, most);
         // The shorter way around the world
@@ -397,6 +520,55 @@ mod tests {
         mover.zoom_by(-100.0, at);
         assert!(!mover.goes_on());
         assert_eq!(mover.camera.zoom, Camera::least(mover.size));
+    }
+
+    #[test]
+    fn something_is_in_front() {
+        let mut mover = mover();
+        // At the start, it is just there.
+        mover.cover([50.0, 0.0, 0.0, 300.0]);
+        assert!(!mover.goes_on());
+        assert_eq!(mover.middle(), (550.0, 325.0));
+        let near = |a: Camera, b: Camera| {
+            assert!((a.x - b.x).abs() < 1e-9 && (a.y - b.y).abs() < 1e-9);
+        };
+        let place = Camera {
+            x: 0.51,
+            y: 0.49,
+            zoom: 6.0,
+        };
+        mover.look_at(place);
+        near(mover.seen(), place);
+        run(&mut mover);
+        let point = Point { x: 0.51, y: 0.49 };
+        let (x, y) = mover.camera.to_screen(point, mover.size);
+        assert!((x - 550.0).abs() < 1e-6 && (y - 325.0).abs() < 1e-6);
+        assert!(mover.shows(point));
+
+        // It stays in the middle of what is free.
+        mover.cover([50.0, 0.0, 0.0, 0.0]);
+        run(&mut mover);
+        let (x, _) = mover.camera.to_screen(point, mover.size);
+        assert!((x - 400.0).abs() < 1e-6);
+        mover.resize((1000.0, 600.0));
+        let (x, _) = mover.camera.to_screen(point, mover.size);
+        assert!((x - 500.0).abs() < 1e-6);
+
+        // Not if someone has moved it
+        mover.move_by((30.0, 0.0));
+        let camera = mover.camera;
+        mover.cover([50.0, 0.0, 0.0, 300.0]);
+        assert_eq!(mover.camera, camera);
+
+        let area = Area {
+            from: Point { x: 0.4, y: 0.52 }.place(),
+            to: Point { x: 0.6, y: 0.48 }.place(),
+        };
+        mover.has_motion = false;
+        mover.show(area, 17.0);
+        let (from, to) = mover.corners();
+        assert_eq!((from, to), ((300.0, 50.0), (1000.0, 600.0)));
+        assert!(mover.shows(area.from.point()) && mover.shows(area.to.point()));
     }
 
     #[test]

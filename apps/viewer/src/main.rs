@@ -17,6 +17,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use byo::{Command, Prop};
+use byo_kit::alert::Answer;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
@@ -443,7 +444,12 @@ impl Viewer {
             page.put_with("app-window", &format!("w{n}"), &window, |page| {
                 let class =
                     "relative w-full h-full flex-col bg-surface rounded-concentric overflow-clip";
-                let props = [val("class", class), val("events", "keydown")];
+                let props = [
+                    val("class", class),
+                    val("events", "keydown"),
+                    // Pictures would stick out at the round corners.
+                    val("clip-corners", "true"),
+                ];
                 page.put_with("view", &format!("body{n}"), &props, |page| {
                     page.view(&format!("rest{n}"), "w-full h-full flex-row", |page| {
                         page.view(&format!("side{n}"), "hidden", |_| ());
@@ -469,10 +475,15 @@ impl Viewer {
                         val("events", "resize"),
                     ];
                     page.put_with("view", &format!("top{n}"), &top, |page| {
+                        // Below both bars, so that one can read them on anything
+                        let shade = "absolute left-0 top-0 w-full h-[150%] pointer-events-none \
+                                     bg-linear-to-b from-control/70 via-control/70 via-67% to-control/0";
+                        page.view(&format!("shade{n}"), shade, |_| ());
                         let bar = [
                             val("name", APP),
                             val("window", format!("w{n}")),
                             val("class", "w-full h-safe-top-or-12 px-safe-top-or-3 shrink-0"),
+                            flag("solid"),
                         ];
                         page.put("toolbar", &format!("bar{n}"), &bar);
                         page.view(&format!("tools{n}"), "hidden", |_| ());
@@ -1497,22 +1508,17 @@ impl Viewer {
         }
     }
 
-    fn dialog_event(&mut self, n: u64, part: &str, kind: &str, rest: &str, props: &[Prop]) -> bool {
-        let Some(dialog) = self.windows.get(&n).and_then(|w| w.dialog.as_ref()) else {
+    fn dialog_event(&mut self, n: u64, part: &str, kind: &str, props: &[Prop]) -> bool {
+        if self.windows.get(&n).is_none_or(|w| w.dialog.is_none()) {
             return false;
-        };
+        }
         let answer = match (part, kind) {
             ("save" | "crop", "select") => {
                 let path = get(props, "path").or_else(|| get(props, "paths")?.lines().next());
                 path.filter(|p| !p.is_empty())
             }
-            ("answer", "press") => Some(rest),
-            ("questionbody", "keydown") => match (get(props, "key"), dialog) {
-                (Some("Escape"), _) => None,
-                (Some("Enter"), Dialog::Ask(question)) => question.answers().last().map(|a| a.0),
-                _ => return false,
-            },
-            ("save" | "crop" | "print" | "share" | "question", "close")
+            ("question", "press") => Some(Answer::of(props).button),
+            ("save" | "crop" | "print" | "share", "close")
             | ("print", "print")
             | ("share", "done") => None,
             _ => return false,
@@ -1666,16 +1672,12 @@ impl Viewer {
             ("color" | "width", "change") => {
                 self.set_pen(n, part, get(props, "value").unwrap_or_default());
             }
-            ("question", "activate") => {
-                self.page(|page| page.focus(&format!("questionbody{n}"), seat));
-            }
-            ("save" | "crop" | "print" | "share" | "answer" | "questionbody", _)
-            | ("question", "close") => {
-                return self.dialog_event(n, part, kind, rest, props);
+            ("save" | "crop" | "print" | "share" | "question", _) => {
+                return self.dialog_event(n, part, kind, props);
             }
             ("w", "close") => self.leave(n, After::Close),
-            ("w" | "question", "configure") => {
-                if let Some(window) = self.windows.get_mut(&n).filter(|_| part == "w") {
+            ("w", "configure") => {
+                if let Some(window) = self.windows.get_mut(&n) {
                     window.is_full = get(props, "mode") == Some("fullscreen");
                 }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
@@ -1897,7 +1899,7 @@ fn draw_menus(n: u64, page: &mut Page) {
 }
 
 /// Text is in one like those of the buttons, as anything can be below it.
-const BUBBLE: &str = "flex-row items-center h-8 px-3.5 shrink-0 rounded-full overflow-clip bg-control/50 bubble \
+const BUBBLE: &str = "flex-row items-center h-8 px-3.5 shrink-0 rounded-full overflow-clip bg-raised/90 shadow-md bubble \
                       mirror-160 film-60";
 
 fn draw_bar(n: u64, window: &Window, page: &mut Page) {

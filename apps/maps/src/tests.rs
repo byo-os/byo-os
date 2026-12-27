@@ -40,7 +40,8 @@ impl Test {
         let mut t = Self::new();
         t.send("+appearance settings:look reduced-motion");
         t.maps.use_defaults();
-        t.send("!resize 0 body width=1000 height=680 !resize 1 map width=700 height=600");
+        t.send("!resize 0 body width=1000 height=680 !resize 1 map width=1000 height=680");
+        t.send("!resize 2 side-place width=280 height=680 !resize 3 bar-place width=720 height=52");
         t.send("!range 0 list first=0 last=20");
         t
     }
@@ -301,6 +302,12 @@ fn moving() {
     t.send("!pinch 3 map phase=move source=wheel scale=0.5 delta=0.5 x=300 y=300");
     assert!((t.maps.mover.camera.zoom - zoom).abs() < 1e-9);
     t.send("!dblclick 0 map x=1 y=1");
+    assert!(
+        (t.maps.mover.camera.zoom - zoom).abs() < 1e-9,
+        "that was a button"
+    );
+    t.send("!pointerdown 1 map x=1 y=1 button=0 !pointerup 1 map x=1 y=1");
+    t.send("!dblclick 1 map x=1 y=1");
     assert_eq!(t.maps.mover.camera.zoom, zoom + 1.0);
     t.send("!keydown 0 map key=-");
     assert_eq!(t.maps.mover.camera.zoom, zoom);
@@ -394,8 +401,8 @@ fn favorites() {
         out.contains("count=1") && out.contains("At “home”"),
         "{out}"
     );
-    // Its pin is in the middle.
-    t.send("!pointerdown 0 map x=352 y=298 button=0 !pointerup 0 map x=352 y=298");
+    // Its pin is in the middle of what is next to the panel.
+    t.send("!pointerdown 0 map x=640 y=364 button=0 !pointerup 0 map x=640 y=364");
     assert!(t.maps.chosen.is_some());
     t.send("!activate 0 menu-favorite");
     assert!(t.maps.saved.favorites.is_empty());
@@ -434,7 +441,7 @@ fn routes() {
     let url = t.asked.recv().unwrap().url;
     assert!(url.contains("routed-foot/route/v1/driving/-8.61"), "{url}");
     let out = t.send("!keydown 0 body key=Escape");
-    assert!(out.contains("-view place-0"), "{out}");
+    assert!(out.contains("-view route-places"), "{out}");
 }
 
 #[test]
@@ -442,6 +449,15 @@ fn several_ways_and_stops() {
     let mut t = Test::routed();
     assert_eq!(t.maps.routes.len(), 2);
     assert!(t.maps.rows()[1].title.contains("right onto Rua B"));
+    let shown = draw::top(&t.maps);
+    let mut page = Page::new(());
+    shown.into_iter().for_each(|part| part.draw(&mut page));
+    page.send(&t.maps.out);
+    let out = (t.take)();
+    assert!(
+        out.contains("10 min · 2.2 km · A 1") && out.contains("20 min · 1.1 km · N 2"),
+        "{out}"
+    );
     let out = t.send("!change 0 alternative value=1");
     assert!(out.contains("By way of N 2"), "{out}");
     assert!(out.contains("Start on Rua C"), "{out}");
@@ -512,7 +528,7 @@ fn following_without_a_position() {
     t.send("!keydown 0 body key=r mod-ctrl mod-shift");
     t.maps.moved(Err("No.".into()));
     let out = (t.take)();
-    assert!(out.contains("No. You can go from step to step"), "{out}");
+    assert!(out.contains("Your position isn’t known here"), "{out}");
     assert!(!out.contains("side-again"), "{out}");
     let out = t.send("!press 1 side-next");
     assert!(out.contains("Step 2 of 3"), "{out}");
@@ -576,7 +592,40 @@ fn dark_and_narrow() {
     t.send("@appearance settings:look color-scheme=dark");
     assert_eq!(t.maps.generation, old);
     let out = t.send("!resize 0 body width=400 height=600");
-    assert!(out.contains("flex-col-reverse"), "{out}");
+    assert!(
+        out.contains("bottom-0 w-full"),
+        "the panel is at the bottom: {out}"
+    );
+    t.send("!resize 1 map width=400 height=600 !resize 2 side-place width=400 height=200");
+    assert_eq!(t.maps.mover.middle(), (200.0, 226.0));
+}
+
+#[test]
+fn hiding_the_panel() {
+    let mut t = Test::open();
+    t.maps.open("geo:38.7,-9.1?z=12");
+    let at = |t: &Test| {
+        let place = Place::new(38.7, -9.1).unwrap();
+        let (x, y) = t
+            .maps
+            .mover
+            .camera
+            .to_screen(place.point(), t.maps.mover.size);
+        (x.round(), y.round())
+    };
+    assert_eq!(at(&t), (640.0, 366.0));
+    let out = t.send("!press 0 do-side");
+    assert!(out.contains("@view side-place class=hidden"), "{out}");
+    assert!(out.contains("Show sidebar"), "{out}");
+    assert_eq!(at(&t), (500.0, 366.0));
+    // There is no other place for this now.
+    t.maps.located(Err("No.".into()));
+    assert!((t.take)().contains("+view over-note"));
+    // Whoever looks for something needs it.
+    let out = t.send("!keydown 0 body key=f mod-ctrl");
+    assert!(out.contains("w-[280px]"), "{out}");
+    assert!(out.contains(".focus find"), "{out}");
+    assert!(!t.maps.is_side_hidden);
 }
 
 #[test]

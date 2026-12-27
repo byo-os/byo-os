@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 
-use byo_kit::out::{flag, val};
+use byo_kit::alert::Alert;
 use byo_kit::page::Page;
 
 /// What to do once nothing can be lost any more
@@ -40,7 +40,7 @@ impl Dialog {
     /// The type and ID of its object
     pub fn object(&self, n: u64) -> (&'static str, String) {
         match self {
-            Self::Ask(_) => ("app-window", format!("question{n}")),
+            Self::Ask(_) => ("alert", format!("question{n}")),
             Self::SaveMarks(_) | Self::SaveCrop(_) => ("file-dialog", format!("save{n}")),
             Self::Print => ("print-dialog", format!("print{n}")),
             Self::Share => ("share", format!("share{n}")),
@@ -49,79 +49,26 @@ impl Dialog {
     }
 }
 
-/// The name, label and variant of a button. The last one is what Enter does.
-type Answer = (&'static str, &'static str, &'static str);
-
-const CANCEL: Answer = ("cancel", "Cancel", "default");
-
 impl Question {
-    pub fn answers(&self) -> Vec<Answer> {
+    fn alert(&self, name: &str) -> Alert {
         match self {
-            Self::Unsaved(_) => vec![
-                ("discard", "Don’t save", "danger"),
-                CANCEL,
-                ("save", "Save", "primary"),
-            ],
-            Self::Crop(_) => vec![
-                ("replace", "Replace it", "danger"),
-                CANCEL,
-                ("copy", "Save a copy…", "primary"),
-            ],
-            Self::Error(..) => vec![("cancel", "OK", "primary")],
-        }
-    }
-
-    fn text(&self, name: &str) -> (String, String) {
-        match self {
-            Self::Unsaved(_) => (
-                format!("Save what you have drawn on “{name}”?"),
-                "It is lost otherwise.".into(),
-            ),
-            Self::Crop(_) => (
-                format!("Replace “{name}”?"),
-                "What isn’t on the cropped picture is gone then.".into(),
-            ),
-            Self::Error(title, why) => (title.clone(), why.clone()),
+            Self::Unsaved(_) => Alert::new(&format!("Save what you have drawn on “{name}”?"))
+                .text("It is lost otherwise.")
+                .danger("discard", "Don’t save")
+                .button("save", "Save")
+                .cancel(),
+            Self::Crop(_) => Alert::new(&format!("Replace “{name}”?"))
+                .text("What isn’t on the cropped picture is gone then.")
+                .danger("replace", "Replace it")
+                .button("copy", "Save a copy…")
+                .cancel(),
+            Self::Error(title, why) => Alert::new(title).text(why).button("cancel", "OK"),
         }
     }
 
     pub fn draw(&self, n: u64, app: &str, name: &str, page: &mut Page) {
-        let (title, note) = self.text(name);
-        // About as many letters fit into a line.
-        let lines = |text: &str, most: usize| text.chars().count().div_ceil(most).max(1);
-        let height = 32 + 24 * lines(&title, 42) + 8 + 20 * lines(&note, 50) + 16 + 24;
-        let props = [
-            val("title", &*title),
-            val("app-id", app),
-            val("parent", format!("w{n}")),
-            val("width", "400"),
-            val("height", height.to_string()),
-            flag("fixed"),
-            flag("modal"),
-            flag("sheet"),
-        ];
-        page.put_with("app-window", &format!("question{n}"), &props, |page| {
-            let class =
-                "w-full h-full flex-col gap-2 p-4 bg-surface rounded-concentric overflow-clip";
-            let body = [
-                val("class", class),
-                val("events", "keydown"),
-                flag("focusable"),
-            ];
-            page.put_with("view", &format!("questionbody{n}"), &body, |page| {
-                let class = "text-base font-semibold text-fg w-full";
-                page.text(&format!("questiontitle{n}"), &title, class);
-                let class = "text-sm text-fg-muted w-full";
-                page.text(&format!("questionnote{n}"), &note, class);
-                page.view(&format!("questionspace{n}"), "flex-1", |_| ());
-                let class = "w-full shrink-0 flex-row justify-end gap-2";
-                page.view(&format!("questionrow{n}"), class, |page| {
-                    for (answer, label, variant) in self.answers() {
-                        let props = [val("label", label), val("variant", variant)];
-                        page.put("button", &format!("answer{n}-{answer}"), &props);
-                    }
-                });
-            });
-        });
+        let alert = self.alert(name).with("app-id", app);
+        let alert = alert.parent(&format!("w{n}"));
+        alert.put(&format!("question{n}"), page);
     }
 }

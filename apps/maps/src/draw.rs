@@ -11,6 +11,8 @@ use crate::web::{Mode, Route, Spot};
 
 /// Narrower windows have what is at the side at the bottom.
 pub const NARROW: f64 = 640.0;
+/// How much of the map the panel at the side covers
+pub const SIDE: f64 = 280.0;
 
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
@@ -41,6 +43,8 @@ pub const MENUS: [(&str, &[Item]); 4] = [
     (
         "View",
         &[
+            ("side", "Hide sidebar", "Ctrl+B"),
+            LINE,
             ("in", "Zoom in", "Ctrl++"),
             ("out", "Zoom out", "Ctrl+-"),
             ("world", "Whole world", "Ctrl+0"),
@@ -56,7 +60,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
         "Go",
         &[
             ("directions", "Directions", "Ctrl+R"),
-            ("swap", "Turn the route around", ""),
+            ("swap", "Swap", ""),
             ("add-stop", "Add a stop", ""),
             LINE,
             ("follow", "Follow the route", "Ctrl+Shift+R"),
@@ -84,15 +88,17 @@ pub fn window(page: &mut Page) {
     let body = [
         val(
             "class",
-            "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip",
+            "relative w-full h-full bg-surface rounded-concentric overflow-clip",
         ),
+        // Tiles would stick out at the round corners of the window.
+        val("clip-corners", "true"),
         val("events", "keydown,resize"),
         flag("focusable"),
     ];
     let map = [
         val(
             "class",
-            "relative w-full flex-1 min-h-0 overflow-clip bg-control/30",
+            "absolute left-0 top-0 w-full h-full overflow-clip bg-control/30",
         ),
         val(
             "events",
@@ -102,27 +108,46 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
-                page.view("top", "w-full flex-col shrink-0 px-3 gap-2 pb-2", |_| ());
-                let list = [
-                    val("count", "0"),
-                    val("item-height", "48"),
-                    val("class", "w-full flex-1 min-h-0"),
-                ];
-                page.put("list-view", "list", &list);
+            page.put_with("view", "map", &map, |page| {
+                Canvas::window(page);
+                page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
+                page.view("over", "hidden", |_| ());
+                // Below the buttons, so that one can read them on anything
+                let shade = "absolute left-0 top-0 w-full h-20 pointer-events-none bg-linear-to-b \
+                             from-control/70 via-control/70 via-67% to-control/0";
+                page.view("shade", shade, |_| ());
+                // It is in the map, so what is between its buttons still is the map. Bubbles only mirror
+                // what comes before them.
+                let place = [val("class", "hidden"), val("events", "resize")];
+                page.put_with("view", "bar-place", &place, |page| {
+                    let class = "w-full h-safe-top-or-13 px-safe-top-or-3";
+                    let bar = [
+                        val("name", APP),
+                        val("window", "w"),
+                        val("class", class),
+                        flag("solid"),
+                    ];
+                    page.put("toolbar", "bar-top", &bar);
+                });
             });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                page.put_with("view", "map", &map, |page| {
-                    Canvas::window(page);
-                    page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
-                    page.view(
-                        "over",
-                        "absolute left-0 bottom-0 w-full flex-row items-end justify-between gap-2",
-                        |_| (),
-                    );
+            // Next to the buttons of the window, wherever they are, it can be dragged.
+            for (name, class) in [
+                ("left", "left-0 pl-safe-top"),
+                ("right", "right-0 pr-safe-top"),
+            ] {
+                let class = format!("absolute top-0 h-safe-top {class}");
+                page.view(&format!("handle-{name}"), &class, |_| ());
+            }
+            let place = [val("class", "hidden"), val("events", "resize")];
+            page.put_with("view", "side-place", &place, |page| {
+                page.view("side", "hidden", |page| {
+                    page.view("top", "w-full flex-col shrink-0 px-3 gap-2 pb-2", |_| ());
+                    let list = [
+                        val("count", "0"),
+                        val("item-height", "48"),
+                        val("class", "w-full flex-1 min-h-0"),
+                    ];
+                    page.put("list-view", "list", &list);
                 });
             });
         });
@@ -130,38 +155,74 @@ pub fn window(page: &mut Page) {
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
+/// Where the panel, the toolbar, and the scale are
+#[derive(Debug, Clone, PartialEq)]
+pub struct Shape {
+    place: &'static str,
+    side: String,
+    bar: String,
+    corners: &'static str,
+    over: String,
+}
+
+impl Shape {
+    fn of(maps: &Maps, is_empty: bool) -> Self {
+        let is_shown = !maps.is_side_hidden;
+        let is_narrow = maps.is_narrow();
+        let place = match (is_shown, is_narrow, is_empty) {
+            (false, ..) => "hidden",
+            (_, false, _) => {
+                "absolute left-0 top-0 w-[280px] h-full flex-col bg-raised border-r border-line-faint"
+            }
+            (_, true, true) => {
+                "absolute left-0 bottom-0 w-full flex-col bg-raised border-t border-line-faint"
+            }
+            (_, true, false) => {
+                "absolute left-0 bottom-0 w-full h-[50%] flex-col bg-raised border-t border-line-faint"
+            }
+        };
+        let [_, _, bottom, left] = maps.cover();
+        // The panel has made that space already.
+        let space = match bottom > 0.0 {
+            true => "p-2",
+            false => "p-2 pb-safe-or-2",
+        };
+        // With nothing in the list, it is only as high as what is above that.
+        let height = match is_narrow && is_empty {
+            true => "shrink-0",
+            false => "flex-1 min-h-0",
+        };
+        Self {
+            place,
+            side: format!("w-full flex-col pb-safe {height}"),
+            bar: format!("absolute left-[{left:.0}px] right-0 top-0 flex-col"),
+            // The buttons of the window are over the panel then.
+            corners: match left > 0.0 {
+                true => "0 inherit inherit inherit",
+                false => "inherit",
+            },
+            over: format!(
+                "absolute left-[{left:.0}px] right-0 bottom-[{bottom:.0}px] flex-row items-end \
+                 justify-between gap-2 {space}"
+            ),
+        }
+    }
+}
+
 /// All but the map
 pub fn all(maps: &mut Maps, page: &mut Page) {
-    let is_narrow = maps.is_narrow();
-    let class = match is_narrow {
-        true => "flex-col-reverse",
-        false => "flex-row",
-    };
-    let class =
-        format!("relative w-full h-full {class} bg-surface rounded-concentric overflow-clip");
     let rows = maps.rows();
-    let side = match (is_narrow, rows.is_empty()) {
-        (false, _) => {
-            "w-[300px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-        (true, true) => "w-full shrink-0 flex-col border-t border-line-faint bg-raised pb-safe",
-        (true, false) => "w-full h-[45%] shrink-0 flex-col border-t border-line-faint bg-raised",
-    };
-    let (right, corners) = match is_narrow {
-        true => ("w-full flex-1 min-h-0 flex-col", "inherit"),
-        // The buttons of the window are over the side.
-        false => (
-            "flex-1 min-w-0 h-full flex-col",
-            "0 inherit inherit inherit",
-        ),
-    };
-    let look = (class, side, right);
-    if maps.look.as_ref() != Some(&look) {
-        page.patch("view", "body", &[val("class", &*look.0)]);
-        page.patch("view", "side", &[val("class", look.1)]);
-        let right = [val("class", look.2), val("safe-corners", corners)];
-        page.patch("view", "right", &right);
-        maps.look = Some(look);
+    let shape = Shape::of(maps, rows.is_empty());
+    if maps.look.as_ref() != Some(&shape) {
+        page.patch("view", "side-place", &[val("class", shape.place)]);
+        page.patch("view", "side", &[val("class", &*shape.side)]);
+        let bar = [
+            val("class", &*shape.bar),
+            val("safe-corners", shape.corners),
+        ];
+        page.patch("view", "bar-place", &bar);
+        page.patch("view", "over", &[val("class", &*shape.over)]);
+        maps.look = Some(shape);
     }
     let bar = bar(maps);
     maps.bar.update_in("toolbar", "bar-top", bar, page);
@@ -175,6 +236,8 @@ pub fn all(maps: &mut Maps, page: &mut Page) {
 fn icon_button(name: &str, icon: &str, label: &str, is_disabled: bool) -> Part {
     let mut props = vec![val("name", name), val("label", label), val("icon", icon)];
     flag_if(&mut props, "disabled", is_disabled);
+    // There would be no way to get it back.
+    flag_if(&mut props, "always", name == "side");
     Part::new("button", format!("do-{name}"), |id, page| {
         page.put("button", id, &props);
     })
@@ -189,6 +252,7 @@ fn bar(maps: &Maps) -> Vec<Part> {
         false => "sf:star fd:non-starred",
     };
     vec![
+        icon_button("side", "sf:sidebar.left fd:sidebar-show", "Sidebar", false),
         space,
         icon_button(
             "here",
@@ -226,9 +290,9 @@ fn field(id: &str, hint: &str, value: Option<&str>) -> Part {
 }
 
 /// What is above the list
-fn top(maps: &Maps) -> Vec<Part> {
+pub fn top(maps: &Maps) -> Vec<Part> {
     let space = match maps.is_narrow() {
-        true => "w-full h-1 shrink-0",
+        true => "w-full h-3 shrink-0",
         false => "w-full h-safe-top-or-3 shrink-0",
     };
     let mut all = vec![Part::new("view", "space", |id, page| {
@@ -322,8 +386,20 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
     })
 }
 
-/// A place of the route, which can go further to the front or away
-fn stop(maps: &Maps, i: usize) -> Part {
+/// A small button in the panel
+fn tool(id: &str, icon: &str, label: &str, page: &mut Page) {
+    let props = [
+        val("icon", icon),
+        val("label", label),
+        val("variant", "bubble"),
+        val("size", "sm"),
+        val("class", "shrink-0"),
+    ];
+    page.put("button", id, &props);
+}
+
+/// A place of the route. With several, it can go further to the front, or away.
+fn stop(maps: &Maps, i: usize, page: &mut Page) {
     let count = maps.ends.len();
     let hint = match i {
         0 => "From",
@@ -331,34 +407,50 @@ fn stop(maps: &Maps, i: usize) -> Part {
         _ => "Stop",
     };
     let name = maps.ends[i].as_ref().map_or("", |s| &*s.name);
-    Part::new("view", format!("place-{i}"), |id, page| {
-        page.view(id, "w-full flex-row items-center gap-1", |page| {
-            let props = [
-                val("placeholder", hint),
-                val("value", name),
-                val("spelling", "off"),
-                val("events", "change"),
-                val("class", "flex-1 min-w-0"),
-            ];
-            page.put("text-field", &format!("stop-{i}"), &props);
-            // The first one can't, but the others should be in a column.
-            let mut buttons = vec![("up", "sf:arrow.up fd:go-up", "Earlier", i == 0)];
-            if count > 2 {
-                buttons.push(("drop", "sf:xmark fd:window-close", "Remove", false));
-            }
-            for (name, icon, label, is_disabled) in buttons {
-                let mut props = vec![
-                    val("icon", icon),
-                    val("label", label),
-                    val("variant", "ghost"),
-                    val("size", "sm"),
-                    val("class", "shrink-0"),
-                ];
-                flag_if(&mut props, "disabled", is_disabled);
-                page.put("button", &format!("{name}-{i}"), &props);
-            }
+    let class = "w-full flex-row items-center gap-1";
+    page.view(&format!("place-{i}"), class, |page| {
+        let props = [
+            val("placeholder", hint),
+            val("value", name),
+            val("spelling", "off"),
+            val("events", "change"),
+            val("class", "flex-1 min-w-0"),
+        ];
+        page.put("text-field", &format!("stop-{i}"), &props);
+        if count == 2 {
+            return;
+        }
+        match i {
+            // The buttons of the others should be in columns.
+            0 => page.view("up-none", "w-7 h-7 shrink-0", |_| ()),
+            _ => tool(&format!("up-{i}"), "sf:arrow.up fd:go-up", "Earlier", page),
+        }
+        let icon = "sf:xmark fd:window-close";
+        tool(&format!("drop-{i}"), icon, "Remove", page);
+    });
+}
+
+fn places(maps: &Maps) -> Part {
+    Part::new("view", "route-places", |id, page| {
+        page.view(id, "w-full flex-row items-center gap-2", |page| {
+            page.view("places", "flex-1 min-w-0 flex-col gap-2", |page| {
+                (0..maps.ends.len()).for_each(|i| stop(maps, i, page));
+            });
+            let icon = "sf:arrow.up.arrow.down fd:object-flip-vertical";
+            tool("side-swap", icon, "Swap", page);
         });
     })
+}
+
+/// What one can tell the ways apart by
+fn way(route: &Route, is_imperial: bool) -> String {
+    let time = geo::duration(route.time);
+    let length = geo::distance(route.length, is_imperial);
+    match route.via.is_empty() {
+        true => format!("{time} · {length}"),
+        // Each has a line of its own.
+        false => format!("{time} · {length} · {}", cut(&route.via, 24)),
+    }
 }
 
 fn directions(maps: &Maps) -> Vec<Part> {
@@ -368,21 +460,27 @@ fn directions(maps: &Maps) -> Vec<Part> {
         val("value", maps.mode.name()),
         val("class", "w-full"),
     ];
-    let mut all: Vec<Part> = (0..maps.ends.len()).map(|i| stop(maps, i)).collect();
-    all.push(Part::new("segmented", "mode", |id, page| {
+    let head = Part::new("view", "route-head", |id, page| {
+        page.view(id, "w-full flex-row items-center gap-2", |page| {
+            let class = "flex-1 min-w-0 text-base font-semibold text-fg truncate";
+            page.text("route-title", "Directions", class);
+            tool("side-back", "sf:xmark fd:window-close", "Close", page);
+        });
+    });
+    let mode = Part::new("segmented", "mode", |id, page| {
         page.put("segmented", id, &modes);
-    }));
+    });
+    let mut all = vec![head, places(maps), mode];
     if maps.routes.len() > 1 {
-        // Which one is faster says more than where it goes, which is below.
-        let line = |(i, route): (usize, &Route)| format!("{i}={}", geo::duration(route.time));
+        let line = |(i, route): (usize, &Route)| format!("{i}={}", way(route, maps.is_imperial));
         let options: Vec<String> = maps.routes.iter().enumerate().map(line).collect();
         let props = [
             val("options", options.join("\n")),
             val("value", maps.picked.to_string()),
             val("class", "w-full"),
         ];
-        all.push(Part::new("segmented", "alternative", |id, page| {
-            page.put("segmented", id, &props);
+        all.push(Part::new("radio-group", "alternative", |id, page| {
+            page.put("radio-group", id, &props);
         }));
     }
     if let Some(route) = maps.route() {
@@ -413,8 +511,6 @@ fn directions(maps: &Maps) -> Vec<Part> {
         (can_follow, "follow", "Follow", "primary"),
         (can_ask, "route", "Get directions", "primary"),
         (can_add, "add-stop", "Add a stop", "default"),
-        (true, "swap", "Turn around", "ghost"),
-        (true, "back", "Close", "ghost"),
     ];
     all.push(Part::new("view", "route-buttons", |id, page| {
         page.view(id, "w-full flex-row flex-wrap gap-2", |page| {
@@ -633,7 +729,7 @@ pub fn over(maps: &Maps) -> Vec<Part> {
     let meters = maps.mover.camera.meters();
     let (label, width) = geo::scale_bar(meters, 100.0, maps.is_imperial);
     let scale = Part::new("view", "scale", |id, page| {
-        let class = "m-2 px-1.5 py-1 flex-col gap-0.5 rounded-md bg-raised/80";
+        let class = "shrink-0 px-1.5 py-1 flex-col gap-0.5 rounded-md bg-raised/80";
         page.view(id, class, |page| {
             page.text("scale-text", &label, "text-xs text-fg");
             let props = [
@@ -644,12 +740,29 @@ pub fn over(maps: &Maps) -> Vec<Part> {
         });
     });
     let credit = Part::new("view", "link-credit", |id, page| {
-        let class = "px-1.5 py-0.5 flex-row rounded-tl-md bg-raised/80";
+        let class = "shrink-0 px-1.5 py-0.5 flex-row rounded-md bg-raised/80";
         page.press(id, class, |page| {
             page.text("credit-text", &maps.credit, "text-xs text-fg");
         });
     });
-    vec![scale, credit]
+    let note = match maps.note.is_empty() {
+        true => &maps.trouble,
+        false => &maps.note,
+    };
+    // Usually it is in the panel.
+    let note = Some(note).filter(|n| maps.is_side_hidden && !n.is_empty());
+    let note = note.map(|note| {
+        Part::new("view", "over-note", |id, page| {
+            let class = "min-w-0 px-2 py-1 flex-row rounded-md bg-raised/90";
+            page.view(id, class, |page| {
+                page.text("over-note-text", note, "text-xs text-fg");
+            });
+        })
+    });
+    [Some(scale), note, Some(credit)]
+        .into_iter()
+        .flatten()
+        .collect()
 }
 
 /// What can be done with a point of the map
@@ -698,6 +811,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
                     let label = match *name {
                         "favorite" if maps.is_favorite() => "Remove from favorites",
                         "follow" if maps.is_following => "Stop following",
+                        "side" if maps.is_side_hidden => "Show sidebar",
                         _ => *label,
                     };
                     let mut props = vec![val("label", label)];

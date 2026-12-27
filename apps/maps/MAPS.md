@@ -78,7 +78,7 @@ servers of their own.
 ## Directions
 
 They have a start, a destination, and up to 6 stops in between, which can be moved, removed, and added from the map, too. If there are
-several ways, one can choose, but only without stops, as the server doesn't look for others then. All of it is one request.
+several ways, one can choose by time, distance and roads, but only without stops, as the server doesn't look for others then. All of it is one request.
 
 Each step has an arrow, the name and number of the road, and how far it goes on. Roundabouts have the number of the exit, motorways
 that of theirs and what is on the signs. Ferries, stops and pushing a bicycle are steps, too. A click shows where it is.
@@ -119,7 +119,15 @@ Tiles have to be pictures (PNG, JPEG or WebP) with 256 pixels on each side, in t
 | Ctrl+F, Ctrl+D, Ctrl+R, Ctrl+L | Search, favorite, directions, where I am |
 | Ctrl+Shift+R, Ctrl+], Ctrl+[ | Follow the route or stop that, next step, previous step |
 | Ctrl+C, Ctrl+Shift+C | Copy the coordinates of the chosen place, or of the middle, or a `geo:` link |
+| Ctrl+B | Hide the sidebar with the list, or show it |
 | Escape | Back |
+
+The map goes up to the edges of the window, and also below the toolbar. The sidebar, the buttons, the scale and who made the map are in front of it. What counts as the middle is
+that of the part that nothing covers: places, routes and *Where I am* are shown there. If someone hides the sidebar or changes the
+size of the window, that stays so until they move the map (`motion.rs`). Narrow windows have the sidebar at the bottom.
+
+What is between the buttons of the toolbar is the map, and dragging it moves the map. To move the window, drag it next to its own
+buttons, or at the top of the sidebar, which is as high as the toolbar. The bar for fingers and Super with dragging work as everywhere.
 
 The map can't be turned, as the names on it would be upside down.
 

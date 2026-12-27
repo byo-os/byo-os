@@ -406,8 +406,9 @@ fn field(size: &str, is_disabled: bool, is_active: bool) -> String {
 }
 
 /// How it looks next to buttons that are bubbles, which are as large. The bubble is a ring around the color.
-fn bubble(size: &str, is_disabled: bool, is_active: bool) -> String {
+fn bubble(size: &str, is_disabled: bool, is_active: bool, is_solid: bool) -> String {
     let look = match (is_disabled, is_active) {
+        (false, false) if is_solid => "bg-raised/90 shadow-md bubble mirror-160 film-60",
         (true, _) => "border border-line/60 opacity-50",
         (_, true) => "bg-control-hover/60 bubble mirror-160 film-60 ring-2 ring-accent",
         _ => "bg-control/50 bubble mirror-160 film-60",
@@ -442,7 +443,13 @@ impl Well {
         let is_active = self.open.is_some() || self.is_active;
         let size = get(&self.props, "size").unwrap_or_default();
         let (shape, inside) = match get(&self.props, "variant") {
-            Some("bubble") => (bubble(size, is_disabled, is_active), "rounded-full"),
+            Some("bubble") => {
+                let is_solid = has(&self.props, "solid");
+                (
+                    bubble(size, is_disabled, is_active, is_solid),
+                    "rounded-full",
+                )
+            }
             _ => (field(size, is_disabled, is_active), "rounded-concentric-sm"),
         };
         let class = format!(

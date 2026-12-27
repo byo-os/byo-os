@@ -108,68 +108,76 @@ pub fn draw(n: u64, pen: &Pen, can: &Can) -> Part {
     let is_disabled = !can.draw;
     Part::new("toolbar", format!("pens{n}"), |id, page| {
         let class = "w-full h-12 px-2 shrink-0";
-        page.put_with("toolbar", id, &[val("class", class)], |page| {
-            let space = [flag("flexible")];
-            page.put("toolbar-space", &format!("before{n}"), &space);
-            let abouts = [("Drawing", 4), ("Shapes", 1), ("Text", 2), ("Hiding", 0)];
-            for (i, (tools, (label, priority))) in TOOLS.iter().zip(abouts).enumerate() {
-                let props = about(label, priority);
-                page.put_with("button-group", &format!("group{n}-{i}"), &props, |page| {
-                    for (name, icon, label) in *tools {
-                        let flags = [("selected", pen.tool == *name), ("disabled", is_disabled)];
-                        button(page, &format!("tool{n}-{name}"), icon, label, &flags);
+        page.put_with(
+            "toolbar",
+            id,
+            &[val("class", class), flag("solid")],
+            |page| {
+                let space = [flag("flexible")];
+                page.put("toolbar-space", &format!("before{n}"), &space);
+                let abouts = [("Drawing", 4), ("Shapes", 1), ("Text", 2), ("Hiding", 0)];
+                for (i, (tools, (label, priority))) in TOOLS.iter().zip(abouts).enumerate() {
+                    let props = about(label, priority);
+                    page.put_with("button-group", &format!("group{n}-{i}"), &props, |page| {
+                        for (name, icon, label) in *tools {
+                            let flags =
+                                [("selected", pen.tool == *name), ("disabled", is_disabled)];
+                            button(page, &format!("tool{n}-{name}"), icon, label, &flags);
+                        }
+                    });
+                }
+                let item = [val("label", "Color"), val("priority", "5")];
+                page.put_with("toolbar-item", &format!("item{n}-color"), &item, |page| {
+                    let mut props = vec![
+                        val("value", pen.color()),
+                        val("variant", "bubble"),
+                        flag("solid"),
+                        flag("alpha"),
+                        val("label", "Color"),
+                    ];
+                    flag_if(&mut props, "disabled", is_disabled);
+                    page.put("color-well", &format!("color{n}"), &props);
+                });
+                let item = [val("label", "Width"), val("priority", "5")];
+                page.put_with("toolbar-item", &format!("item{n}-width"), &item, |page| {
+                    let mut props = vec![
+                        val("options", WIDTHS),
+                        val("variant", "bubble"),
+                        flag("solid"),
+                        val("value", &*pen.width),
+                        val("label", "Width"),
+                    ];
+                    flag_if(&mut props, "disabled", is_disabled);
+                    page.put("select", &format!("width{n}"), &props);
+                });
+                let props = about("Filled shapes", 1);
+                page.put_with("button-group", &format!("group{n}-fill"), &props, |page| {
+                    let icon = "sf:square.fill fd:fill-color";
+                    let flags = [("selected", pen.is_filled), ("disabled", is_disabled)];
+                    button(page, &format!("do{n}-fill"), icon, "Filled shapes", &flags);
+                });
+                let mut props = about("Undo", 3);
+                props.push(flag("separators"));
+                page.put_with("button-group", &format!("group{n}-past"), &props, |page| {
+                    let undo = "sf:arrow.uturn.backward fd:edit-undo";
+                    let redo = "sf:arrow.uturn.forward fd:edit-redo";
+                    let bin = "sf:trash fd:edit-delete";
+                    for (name, icon, label, can) in [
+                        ("undo", undo, "Undo", can.undo),
+                        ("redo", redo, "Redo", can.redo),
+                        ("delete", bin, "Delete the mark", can.delete),
+                    ] {
+                        button(
+                            page,
+                            &format!("do{n}-{name}"),
+                            icon,
+                            label,
+                            &[("disabled", !can)],
+                        );
                     }
                 });
-            }
-            let item = [val("label", "Color"), val("priority", "5")];
-            page.put_with("toolbar-item", &format!("item{n}-color"), &item, |page| {
-                let mut props = vec![
-                    val("value", pen.color()),
-                    val("variant", "bubble"),
-                    flag("alpha"),
-                    val("label", "Color"),
-                ];
-                flag_if(&mut props, "disabled", is_disabled);
-                page.put("color-well", &format!("color{n}"), &props);
-            });
-            let item = [val("label", "Width"), val("priority", "5")];
-            page.put_with("toolbar-item", &format!("item{n}-width"), &item, |page| {
-                let mut props = vec![
-                    val("options", WIDTHS),
-                    val("variant", "bubble"),
-                    val("value", &*pen.width),
-                    val("label", "Width"),
-                ];
-                flag_if(&mut props, "disabled", is_disabled);
-                page.put("select", &format!("width{n}"), &props);
-            });
-            let props = about("Filled shapes", 1);
-            page.put_with("button-group", &format!("group{n}-fill"), &props, |page| {
-                let icon = "sf:square.fill fd:fill-color";
-                let flags = [("selected", pen.is_filled), ("disabled", is_disabled)];
-                button(page, &format!("do{n}-fill"), icon, "Filled shapes", &flags);
-            });
-            let mut props = about("Undo", 3);
-            props.push(flag("separators"));
-            page.put_with("button-group", &format!("group{n}-past"), &props, |page| {
-                let undo = "sf:arrow.uturn.backward fd:edit-undo";
-                let redo = "sf:arrow.uturn.forward fd:edit-redo";
-                let bin = "sf:trash fd:edit-delete";
-                for (name, icon, label, can) in [
-                    ("undo", undo, "Undo", can.undo),
-                    ("redo", redo, "Redo", can.redo),
-                    ("delete", bin, "Delete the mark", can.delete),
-                ] {
-                    button(
-                        page,
-                        &format!("do{n}-{name}"),
-                        icon,
-                        label,
-                        &[("disabled", !can)],
-                    );
-                }
-            });
-            page.put("toolbar-space", &format!("after{n}"), &space);
-        });
+                page.put("toolbar-space", &format!("after{n}"), &space);
+            },
+        );
     })
 }
