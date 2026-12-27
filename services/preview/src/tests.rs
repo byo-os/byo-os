@@ -71,6 +71,33 @@ fn thumbnails() {
 }
 
 #[test]
+fn thumbnails_that_fill_a_square() {
+    let pixels = |all: &[u8]| all.iter().flat_map(|n| [*n, 0, 0, 255]).collect();
+    let picture = |width, height, all: &[u8]| Picture {
+        width,
+        height,
+        rgba: pixels(all),
+    };
+    let wide = picture(4, 2, &[1, 2, 3, 4, 5, 6, 7, 8]);
+    assert_eq!(make::square(wide), picture(2, 2, &[2, 3, 6, 7]));
+    let high = picture(1, 3, &[1, 2, 3]);
+    assert_eq!(make::square(high), picture(1, 1, &[2]));
+
+    let mut t = Test::new();
+    t.send("?expand 0 app:t kind=thumbnail path=/a.png size=64 fill");
+    let job = t.jobs().remove(0);
+    assert!(job.fill);
+    // Small ones are made larger, too.
+    t.previews
+        .made(&job, Some(Made::Picture(picture(1, 1, &[1]))));
+    let out = (t.take)();
+    assert!(
+        out.contains("width=64.0") && out.contains("height=64.0"),
+        "{out}"
+    );
+}
+
+#[test]
 fn previews_of_text() {
     let folder = std::env::temp_dir().join(format!("byo-text-{}", std::process::id()));
     std::fs::create_dir_all(&folder).unwrap();
@@ -84,6 +111,7 @@ fn previews_of_text() {
         page: 1,
         detail: None,
         turn: 0,
+        fill: false,
         tells: false,
     };
     let text = Made::Text("one    two\nthree".into());

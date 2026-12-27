@@ -26,7 +26,7 @@ type Item = (&'static str, &'static str, &'static str);
 /// How long after doing something someone still waits for what comes of it
 const SOON: Duration = Duration::from_secs(5);
 
-const FILES: [Item; 20] = [
+const FILES: [Item; 21] = [
     ("open", "Open", "Enter"),
     ("tab", "Open in New Tab", "Ctrl+Enter"),
     ("with", "Open With", ""),
@@ -46,10 +46,11 @@ const FILES: [Item; 20] = [
     ("trash", "Move to Trash", "Delete"),
     ("*delete", "Delete Immediately", "Shift+Delete"),
     ("info", "Show Info", "Ctrl+I"),
+    ("versions", "Browse Versions", ""),
     ("favor", "Add to Sidebar", ""),
 ];
 
-const FOLDER: [Item; 10] = [
+const FOLDER: [Item; 11] = [
     ("folder", "New Folder", "Ctrl+Shift+N"),
     ("paste", "Paste", "Ctrl+V"),
     ("*move-here", "Move Item Here", "Ctrl+Alt+V"),
@@ -60,6 +61,7 @@ const FOLDER: [Item; 10] = [
     ("column", "Show Columns", ""),
     ("hidden", "Show Hidden Files", "Ctrl+H"),
     ("info", "Show Info", "Ctrl+I"),
+    ("changes", "Show Changes", ""),
 ];
 
 /// Files that a source shows, such as those in an archive
@@ -756,6 +758,10 @@ impl View {
             "extract" => told.push(Told::Run(Job::Extract(selected, None))),
             "share" if self.can_share() => told.push(act(Act::Share(selected))),
             "extract-to" => told.push(act(Act::ExtractTo(selected))),
+            "versions" if selected.len() == 1 => {
+                told.extend(selected.into_iter().map(|p| act(Act::Versions(p))));
+            }
+            "changes" => told.push(act(Act::Versions(self.here().to_owned()))),
             "compress" | "compress-tar" if !selected.is_empty() => {
                 let kind = if name == "compress" { ZIP } else { TAR };
                 let here = self.here().to_owned();
@@ -797,6 +803,8 @@ impl View {
                     told.push(act(Act::Favor(vec![path], false)));
                 } else if let Some(size) = number("size") {
                     told.extend(self.change(seat, folders, page, |v| v.set_size(size as u32)));
+                } else if let Some(name) = name.strip_prefix("own-") {
+                    told.push(Told::Own(name.to_owned(), seat.to_owned()));
                 } else if let Some(name) = name.strip_prefix("stack-") {
                     let shown = self.here().to_owned();
                     self.group(Grouping::parse(name));
@@ -940,6 +948,11 @@ impl View {
         }
     }
 
+    fn has_versions(&self, page: &Page) -> bool {
+        let file = self.single().filter(|e| !e.is_folder);
+        file.is_some_and(|e| page.icons.versions.has_versions(&e.path))
+    }
+
     /// What can be done, as a menu. Apps for "Open With" come later.
     pub fn draw_menu(&self, at: &[Prop], for_files: bool, can_paste: bool, page: &mut Page) {
         let is_trash = ops::is_in_trash(self.here());
@@ -971,6 +984,8 @@ impl View {
                         continue;
                     }
                     "favor" if !self.settings.is_browser || !is_folder => continue,
+                    "versions" if !(is_file && self.has_versions(page)) => continue,
+                    "changes" if !page.icons.versions.is_in_repository(self.here()) => continue,
                     "size" if self.mode != Mode::Grid => continue,
                     "column" if !matches!(self.mode, Mode::List | Mode::Tree) => continue,
                     // There is no place for it on the desktop.
@@ -1034,6 +1049,16 @@ impl View {
                     }),
                     _ => page.put("menu-item", &id, &props),
                 }
+            }
+            let own = &self.settings.own_items;
+            if for_files || is_trash || own.is_empty() {
+                return;
+            }
+            let line = [val("type", "separator")];
+            page.put("menu-item", &format!("{}-own-line", self.prefix), &line);
+            for (name, label) in own {
+                let id = format!("{}-do-own-{name}", self.prefix);
+                page.put("menu-item", &id, &[val("label", &**label)]);
             }
         });
     }

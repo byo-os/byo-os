@@ -116,6 +116,8 @@ pub struct Settings {
     pub has_info: bool,
     /// Whether the app has tabs, so that folders can be opened in others
     pub has_tabs: bool,
+    /// What the app has in the menu of the folder: names and labels
+    pub own_items: Vec<(String, String)>,
     /// What the toolbar is called, if people can change it, and the window that it is in
     pub toolbar: Option<String>,
     pub window: Option<String>,
@@ -179,6 +181,7 @@ impl Settings {
             size: get("icon-size").and_then(|s| s.parse().ok()),
             has_info: is("info"),
             has_tabs: is("tabs"),
+            own_items: own_items(get("menu").unwrap_or_default()),
             toolbar: get("toolbar").map(str::to_owned),
             window: get("window").map(str::to_owned),
             class: get("class").unwrap_or_default().to_owned(),
@@ -187,6 +190,18 @@ impl Settings {
                 .collect(),
         }
     }
+}
+
+/// `name=Label` in each line. Names are a part of IDs.
+fn own_items(lines: &str) -> Vec<(String, String)> {
+    let is_good = |name: &str| {
+        let is_plain = |c: char| c.is_ascii_alphanumeric() || c == '-';
+        !name.is_empty() && name.chars().all(is_plain)
+    };
+    let all = lines.lines().filter_map(|l| l.split_once('='));
+    all.filter(|(name, _)| is_good(name))
+        .map(|(name, label)| (name.to_owned(), label.to_owned()))
+        .collect()
 }
 
 /// Folders that aren't called what their path says
@@ -270,6 +285,8 @@ pub enum Act {
     ExtractTo(Vec<PathBuf>),
     /// Have people choose who gets these files.
     Share(Vec<PathBuf>),
+    /// Show what was in a file before, or what has changed in a folder.
+    Versions(PathBuf),
     /// Answer a question of a source, or don't.
     Reply(u64, bool),
 }
@@ -302,6 +319,8 @@ pub enum Told {
     Act(Act, String),
     /// It shows files in another way.
     Options,
+    /// A seat has chosen something of the app in the menu.
+    Own(String, String),
     /// It wants to know how large these are, until the flag is set.
     Measure(Vec<PathBuf>, Arc<AtomicBool>),
     /// It wants to know when files have arrived in the stacks that they go to.
@@ -417,6 +436,8 @@ pub struct View {
     pub(crate) grouping: Grouping,
     /// If it is the desktop, it places files itself.
     pub(crate) desk: Option<Box<Desk>>,
+    /// The branch that is in the bar
+    branch: Option<String>,
 }
 
 impl View {
@@ -461,6 +482,7 @@ impl View {
             naming: None,
             status: None,
             over: None,
+            branch: None,
         };
         view.start();
         view
@@ -1069,6 +1091,7 @@ impl View {
                         page.text(&id(&format!("trail{i}-after")), "›", class);
                     }
                 }
+                self.draw_branch(page);
             });
             page.commands.extend(b"\n}");
             let mut props = vec![val("name", "search")];
@@ -1371,6 +1394,8 @@ impl View {
                 let color = self.settings.color_on_desktop().unwrap_or(color);
                 let class = format!("text-xs text-center break-words w-full {color}");
                 page.text(&part("n"), &shorten(name, 30), &class);
+                let place = "absolute top-1 right-2 px-1 rounded bg-surface";
+                self.draw_badge(&part("v"), entry, place, page);
             }
             Mode::Columns => {
                 page.icon(&part("i"), entry, SMALL);
@@ -1381,6 +1406,7 @@ impl View {
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 26), &class);
                 });
+                self.draw_badge(&part("v"), entry, "shrink-0", page);
                 let sign = self.leads_to(entry).map_or("", |_| "›");
                 page.text(&part("a"), sign, "text-sm text-fg-faint");
             }
@@ -1398,6 +1424,7 @@ impl View {
                     }
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 80), &class);
+                    self.draw_badge(&part("v"), entry, "shrink-0 pl-1", page);
                 };
                 page.slot("name", |page| {
                     let class = "w-full flex-row items-center gap-1";
@@ -1422,6 +1449,91 @@ impl View {
                 }
             }
         });
+    }
+
+    // -- Version control --------------------------------------------------------
+
+    /// Those that `byo-versions` is asked about
+    pub fn folders_with_badges(&self) -> Vec<PathBuf> {
+        if !self.settings.is_editable || self.settings.is_desktop {
+            return Vec::new();
+        }
+        let folders = self
+            .panes
+            .iter()
+            .flat_map(|p| p.open.iter().chain([&p.folder]));
+        let folders = folders.filter(|f| search_of(f).is_none() && place::is_local(f));
+        folders.cloned().collect()
+    }
+
+    fn draw_badge(&self, id: &str, entry: &Entry, place: &str, page: &mut Page) {
+        let versions = &page.icons.versions;
+        if !versions.is_used || !self.settings.is_editable || self.settings.is_desktop {
+            return;
+        }
+        let badge = versions.badge(&entry.path);
+        let (letter, color) = badge.unwrap_or_default();
+        let class = format!("text-xs font-medium {color} {place}");
+        let mut props = vec![val("content", letter), val("class", class)];
+        flag_if(&mut props, "hidden", badge.is_none());
+        page.put("text", id, &props);
+    }
+
+    pub fn redraw_badges(&self, files: &HashSet<PathBuf>, page: &mut Page) {
+        if files.is_empty() || self.folders_with_badges().is_empty() {
+            return;
+        }
+        for pane in &self.panes {
+            let is_other = |i: &usize| {
+                let row = &pane.rows[*i];
+                row.stack.is_none()
+                    && files.contains(&row.entry.path)
+                    && !self.is_renaming(&row.entry)
+                    && pane.made.contains(&pane.item(*i))
+            };
+            let rows: Vec<usize> = (0..pane.rows.len()).filter(is_other).collect();
+            if !rows.is_empty() {
+                page.patch_with(self.list_kind(), &self.pane_id(pane), |page| {
+                    rows.iter().for_each(|i| self.draw_row(pane, *i, page));
+                });
+            }
+        }
+    }
+
+    /// After the path: the branch that the folder is on. It opens what has changed.
+    fn draw_branch(&self, page: &mut Page) {
+        let Some(branch) = &self.branch else { return };
+        let id = |part: &str| format!("{}-branch{part}", self.prefix);
+        let class = "flex-row items-center gap-1 ml-2 px-1 rounded min-w-0 overflow-clip";
+        let props = [
+            val("class", class),
+            val("events", "pointerdown"),
+            val("cursor", "pointer"),
+        ];
+        page.put_with("view", &id(""), &props, |page| {
+            let icon = "sf:arrow.triangle.branch fd:vcs-branch fd:git-branch";
+            page.named(&id("-icon"), icon, 14, "pointer-events-none");
+            let class = "text-xs text-fg-muted whitespace-nowrap";
+            page.text(&id("-name"), branch, class);
+        });
+    }
+
+    pub fn update_branch(&mut self, page: &mut Page) {
+        let branch = page.icons.versions.branch(self.here());
+        if branch == self.branch.as_deref() {
+            return;
+        }
+        self.branch = branch.map(str::to_owned);
+        if !self.settings.is_browser || self.search().is_some() {
+            return;
+        }
+        match self.branch {
+            Some(_) => {
+                let trail = format!("{}-trail", self.prefix);
+                page.patch_with("view", &trail, |page| self.draw_branch(page));
+            }
+            None => page.remove("view", &format!("{}-branch", self.prefix)),
+        }
     }
 
     /// Several files in a row like that of a folder
@@ -2129,6 +2241,11 @@ impl View {
                 let mut all = vec![val("key", key)];
                 all.extend(mods.iter().map(|m| flag(m)));
                 self.key(&all, &seat, folders, page, told);
+                return true;
+            }
+            ("branch", _) => {
+                let here = self.here().to_owned();
+                told.push(Told::Act(Act::Versions(here), seat));
                 return true;
             }
             ("back", _) => self.change(&seat, folders, page, Self::back),

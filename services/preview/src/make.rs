@@ -159,6 +159,23 @@ fn parse_pages(text: &str) -> Vec<(u32, u32)> {
     pages
 }
 
+/// The middle of it, as wide as it is high
+pub fn square(picture: Picture) -> Picture {
+    let (width, height) = (picture.width as usize, picture.height as usize);
+    let side = width.min(height);
+    if width == height || side == 0 {
+        return picture;
+    }
+    let (left, top) = ((width - side) / 2, (height - side) / 2);
+    let rows = picture.rgba.chunks_exact(width * 4).skip(top).take(side);
+    let rgba = rows.flat_map(|row| &row[left * 4..(left + side) * 4]);
+    Picture {
+        width: side as u32,
+        height: side as u32,
+        rgba: rgba.copied().collect(),
+    }
+}
+
 /// Turn it to the right, by 90, 180 or 270 degrees.
 pub fn turn(picture: Picture, degrees: u32) -> Picture {
     let (width, height) = (picture.width as usize, picture.height as usize);

@@ -119,6 +119,8 @@ pub struct Field {
     pub told: HashMap<String, (usize, usize, usize)>,
     /// What the app has marked, such as what was searched for
     pub marked: Vec<Range<usize>>,
+    /// The word that is being read aloud
+    pub spoken: Option<Range<usize>>,
 }
 
 /// IDs of all parts are in the namespace of the daemon, so they have to say which
@@ -163,6 +165,7 @@ impl Field {
             formats: HashMap::new(),
             told: HashMap::new(),
             marked: Vec::new(),
+            spoken: None,
         }
     }
 
@@ -541,6 +544,18 @@ impl Field {
                     let from = shift(count(part.start), true);
                     let to = shift(count(part.end), false);
                     marks.push(format!("{from}-{to} bg-warning/40 rounded-sm"));
+                }
+            }
+            let spoken = self
+                .spoken
+                .iter()
+                .filter(|w| w.start < end && w.end > start);
+            for word in spoken {
+                let part = word.start.max(start)..word.end.min(end);
+                if text.get(start..part.start).is_some() && text.get(start..part.end).is_some() {
+                    let from = shift(count(part.start), true);
+                    let to = shift(count(part.end), false);
+                    marks.push(format!("{from}-{to} bg-accent/25 rounded-sm"));
                 }
             }
             let block = self.editor.block(start);

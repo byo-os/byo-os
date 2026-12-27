@@ -35,6 +35,7 @@ programs, and others can take their place by claiming the same types.
 | `info` | There is a panel with a picture of the file that is selected, and what there is to know about it |
 | `editable` | Files can be renamed, copied, moved and deleted, see [below](#changing-files) |
 | `stacks` | Files that have something in common are together in a [stack](#stacks), until someone opens that. The value says what: `kind` (also without a value), `opened`, `added`, `modified`, `created`, `size`, `name`, `tags`, `app` or `none` |
+| `menu` | More items for the menu of the folder, as `name=Label` in each line. Choosing one is `!do` with its `name` |
 | `desktop` | It is what is behind all windows: folders give `!open`, and names are `light` or `dark`, whichever can be seen on the picture. It [never scrolls](#where-files-are-on-it) |
 | `tabs` | The app has tabs, so folders can be opened in new ones, see `!new-tab` |
 | `class`, `width`, `height`, `autofocus` | as on views |
@@ -49,6 +50,7 @@ another value. What is selected stays if the view changes.
 | `!navigate` | `path`: another folder is shown, and `name`: what to call it |
 | `!new-tab` | `path`, `name`: someone wants a folder in a new tab, one event for each. That is the middle button on a folder, Ctrl or ⌘ on a place at the side or in the bar, Ctrl+Enter, and an item in the menu |
 | `!options` | someone shows files in another way: `view`, `sort`, `descending`, `columns`, `widths`, `icon-size`, `info` and `stacks`. An app that wants to keep that gives it to its next view |
+| `!do` | `name`: someone has chosen this item of the app's own `menu` |
 
 Messages: `.open path=` (as if it was double-clicked), `.back`, `.forward`, `.up`, `.navigate path=`, `.reveal path=` (shows where a file
 is), `.new-folder name=` and `.focus`. `.drop drag=` puts what was dropped on something that stands for the view, such as
@@ -123,7 +125,7 @@ Its settings are in the [domain](../settings/SETTINGS.md) `desktop`:
 
 | Key | |
 |---|---|
-| `wallpaper` | The path of a picture. Without one, it draws bubbles |
+| `wallpaper` | The path of a picture. Without one, it draws bubbles. While there is one [from the web](../wallpapers/WALLPAPERS.md), that is shown instead |
 | `wallpaper-dark` | Another one for when everything is dark |
 | `fit` | `cover` (default), `contain`, `center` or `tile` |
 | `color` | What is around the picture, or all there is without one, as `#rrggbb` |
@@ -240,7 +242,8 @@ nothing. `byo-icons` draws them (see [`ICONS.md`](../icons/ICONS.md)), so withou
 
 What is in a `thumbnail` is shown until there is a picture, and stays if there is none. Without
 a program that claims the type, it is all there is. `type` can be given if it is known.
-`modified` can be anything that is different when the file is.
+`modified` can be anything that is different when the file is. With the flag `fill`, the picture fills
+the whole square, and what is longer is cut off at both ends, as in a grid of photos.
 
 Thumbnails are shared with other programs, in `~/.cache/thumbnails`. Pictures are read by
 `byo-preview` itself, videos and rare kinds of pictures with `ffmpeg`, and PDFs with
@@ -262,6 +265,13 @@ A `file-preview` can show more than the first page, for apps such as `byo-viewer
 | `turn`   | 90, 180 or 270 degrees to the right                                         |
 | `autoplay` | Videos and music play at once                                       |
 | `events` | With `load`, it says what there is: `!load 0 p type=application/pdf pages=2 sizes="794x1123,794x1123"`. The sizes are in pixels, without zoom. Text and so on has no pages |
+
+## Version control
+
+If [`byo-versions`](../versions/VERSIONS.md) runs, views that are `editable` have a letter next to files that aren't as in the last commit of Git,
+Jujutsu or Mercurial: M (modified), A (added), U (untracked), R (renamed), ! (conflict), and a dot at folders with something like that in them. After the
+path is the branch, which opens the changes in the folder. “Browse Versions” in the menu of a file has what was in it before, and “Show Changes” is in the menu of the
+folder. Menus of apps get them with `.do name=versions` and `.do name=changes`. Nothing ever waits for that: badges come when they are known.
 
 ## Archives
 

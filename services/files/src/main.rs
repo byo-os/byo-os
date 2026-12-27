@@ -22,6 +22,7 @@ mod peek;
 mod place;
 mod sources;
 mod transfer;
+mod versions;
 mod view;
 mod work;
 
@@ -107,7 +108,7 @@ struct Files {
 const FOUND: &str = "300";
 
 /// What others make that matters here
-const OBSERVED: [&str; 7] = [
+const OBSERVED: [&str; 9] = [
     "application",
     "opener",
     "clipboard",
@@ -115,6 +116,8 @@ const OBSERVED: [&str; 7] = [
     "file-source",
     "file-mount",
     "file-progress",
+    "versions",
+    "repository",
 ];
 
 /// Whether opening an archive extracts it or goes into it
@@ -161,6 +164,7 @@ impl Files {
         self.out.batch(|em| {
             em.claim_many(&TYPES)?;
             em.observe_many(&OBSERVED)?;
+            em.observe(byo_kit::formats::OBSERVED)?;
             let archives = [
                 val("domain", "files"),
                 val("key", OPEN_ARCHIVES),
@@ -218,6 +222,7 @@ impl Files {
             Input::End => {}
         }
         self.ask_for_places();
+        self.show_versions();
         let shown = &self.objects;
         self.folders.keep(|path| {
             shown.values().any(|o| match o {
@@ -237,6 +242,7 @@ impl Files {
         self.each_view(|id, view, page| {
             view.ask(id, &questions, page);
             view.update_banner(page);
+            view.update_branch(page);
         });
         self.tell_actions();
     }
@@ -249,6 +255,16 @@ impl Files {
             }
         }
         page.send(&self.out);
+    }
+
+    /// Have badges for the folders that people can change files in.
+    fn show_versions(&mut self) {
+        let views = self.objects.values().filter_map(|o| match o {
+            Object::View(view) => Some(view),
+            _ => None,
+        });
+        let folders = views.flat_map(|v| v.folders_with_badges()).collect();
+        self.icons.versions.show(folders, &self.out);
     }
 
     /// What sources have, or say about it, is something else now.
@@ -320,6 +336,7 @@ impl Files {
     }
 
     fn show_changes(&mut self, path: &Path) {
+        self.icons.versions.changed(path);
         let mut told = Vec::new();
         for (id, object) in &mut self.objects {
             let mut page = Page::new(&mut self.icons);
@@ -385,6 +402,10 @@ impl Files {
             } => match kind.as_str() {
                 "paste" => self.answer_paste(seq, &props),
                 "search" => self.found(seq, &props),
+                "file-states" => {
+                    let files = self.icons.versions.answered(seq, &props);
+                    self.each_view(|_, view, page| view.redraw_badges(&files, page));
+                }
                 "measure" => self.place_found(seq, &props),
                 "apps" => self.answer_apps(&props),
                 kind if sources::REQUESTS.contains(&kind) => self.sources.answered(seq, props),
@@ -401,6 +422,16 @@ impl Files {
             Command::Destroy { kind, id } if sources::KINDS.contains(&&*kind) => {
                 let change = self.sources.forget(&kind, &id);
                 self.sources_changed(change);
+            }
+            Command::Upsert { kind, id, props } if versions::KINDS.contains(&&*kind) => {
+                self.icons.versions.observe(&kind, &id, &props, false);
+            }
+            Command::Patch { kind, id, props } if versions::KINDS.contains(&&*kind) => {
+                self.icons.versions.observe(&kind, &id, &props, true);
+            }
+            Command::Destroy { kind, id } if versions::KINDS.contains(&&*kind) => {
+                let files = self.icons.versions.forget(&kind, &id);
+                self.each_view(|_, view, page| view.redraw_badges(&files, page));
             }
             Command::Upsert { kind, id, .. } if kind == "search" => {
                 self.finder = Some(id.to_string());
@@ -629,7 +660,7 @@ impl Files {
                 let Some((key, mods)) = edit::keys_of(name) else {
                     // These have no keys.
                     let mut told = Vec::new();
-                    let is_right = matches!(name, "open" | "share")
+                    let is_right = matches!(name, "open" | "share" | "versions" | "changes")
                         || ["stack-", "by-"].iter().any(|s| name.starts_with(s))
                         || edit::ARCHIVES.contains(&name) && view.settings.is_editable;
                     if is_right {
@@ -707,6 +738,11 @@ impl Files {
                         let options = view.options();
                         self.emit("options", id, &options);
                     }
+                }
+                Told::Own(name, seat) => {
+                    let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                    let props: Vec<_> = std::iter::once(val("name", name)).chain(seat).collect();
+                    self.emit("do", id, &props);
                 }
                 Told::Measure(paths, stop) => self.measure(id, paths, stop),
                 Told::Settle => {

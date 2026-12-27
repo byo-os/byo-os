@@ -511,14 +511,22 @@ pub fn describe_time(time: Option<SystemTime>, now: &jiff::Zoned) -> String {
     };
     let day = time.date();
     if day == now.date() {
-        return time.strftime("Today at %H:%M").to_string();
+        return time
+            .strftime(&byo_kit::formats::shown("Today at %H:%M"))
+            .to_string();
     }
     if Some(day) == now.date().yesterday().ok() {
-        return time.strftime("Yesterday at %H:%M").to_string();
+        return time
+            .strftime(&byo_kit::formats::shown("Yesterday at %H:%M"))
+            .to_string();
     }
     match day.year() == now.year() {
-        true => time.strftime("%-d %b %H:%M").to_string(),
-        false => time.strftime("%-d %b %Y").to_string(),
+        true => time
+            .strftime(&byo_kit::formats::shown("%-d %b %H:%M"))
+            .to_string(),
+        false => time
+            .strftime(&byo_kit::formats::shown("%-d %b %Y"))
+            .to_string(),
     }
 }
 

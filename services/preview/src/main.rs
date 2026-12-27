@@ -50,6 +50,8 @@ struct Job {
     /// How many pixels the longer side should have, instead of all that fits
     detail: Option<u32>,
     turn: u32,
+    /// All of the square is filled, so what is longer is cut off at both ends. Only for thumbnails
+    fill: bool,
     /// Whoever wants it is told what there is.
     tells: bool,
 }
@@ -136,6 +138,9 @@ impl Shown {
     fn fitted(&self, width: u32, height: u32) -> (f64, f64) {
         let (width, height) = (f64::from(width), f64::from(height));
         let space = self.job.size.map_or(self.space, |s| (s.into(), s.into()));
+        if self.job.fill {
+            return space;
+        }
         let most = match self.job.detail {
             Some(_) => f64::INFINITY,
             None => 1.0,
@@ -177,7 +182,13 @@ fn make(job: &Job) -> Option<Made> {
         None => make::kind_of(&job.path).to_owned(),
     };
     if let Some(size) = job.size {
-        return make::thumbnail(&job.path, &kind, size * 2).map(Made::Picture);
+        // Most pictures are at most half as long again as they are wide, so these are still sharp.
+        let detail = if job.fill { size * 3 } else { size * 2 };
+        let picture = make::thumbnail(&job.path, &kind, detail)?;
+        return Some(Made::Picture(match job.fill {
+            true => make::square(picture).shrink(size * 2),
+            false => picture,
+        }));
     }
     let size = job.detail.unwrap_or(PREVIEW);
     if let Some(picture) = make::picture(&job.path, &kind, size, job.page) {
@@ -415,6 +426,7 @@ impl Previews {
             page: number(props, "page").map_or(1, |p| (p as u32).max(1)),
             detail: number(props, "detail").map(|d| (d as u32).clamp(16, MOST)),
             turn: number(props, "turn").map_or(0, |t| (t as i64).rem_euclid(360) as u32),
+            fill: is_thumbnail && has(props, "fill"),
             tells: get(props, "events").is_some_and(|e| e.contains("load")),
         };
         let class = get(props, "class").unwrap_or_default().to_owned();

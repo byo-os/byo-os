@@ -667,6 +667,21 @@ fn tile_of(out: &str, content: &str) -> String {
 }
 
 #[test]
+fn what_the_app_has_in_the_menu() {
+    let (mut t, _) = desktop("own", "menu=\"next=Next Picture\\nb d=No\"");
+    let out = t.send(
+        "!pointerdown 0 files:v1-root button=2 client-x=5 client-y=6 seat=c:s target=files:v1-p1",
+    );
+    assert!(
+        out.contains("+menu-item v1-do-own-next label=\"Next Picture\""),
+        "{out}"
+    );
+    assert!(!out.contains("label=No\n"), "{out}");
+    let out = t.send("!activate 0 files:v1-do-own-next seat=c:s");
+    assert!(out.contains("!do 0 app:f name=next seat=c:s"), "{out}");
+}
+
+#[test]
 fn stacks_on_the_desktop() {
     let (mut t, out) = desktop("stacks", "stacks");
     // Two folders, and all texts in one
@@ -1211,4 +1226,42 @@ fn dialogs_about_other_computers() {
         Path::new("remote://office/home")
     );
     assert_eq!(of("/").view.here(), Path::new("remote://office"));
+}
+
+#[test]
+fn badges_of_version_control() {
+    let mut t = Test::new("versions");
+    let out = t.open("file-browser", "editable");
+    assert!(!out.contains("version-viewer"), "{out}");
+    let out = t.send("+versions versions:all");
+    assert!(out.contains("+version-viewer versions1 path="), "{out}");
+    assert!(out.contains("?file-states 2 versions:all path="), "{out}");
+
+    // The answer comes after that, so there is nothing to ask again.
+    let out = t.send("+repository versions:r1 path=\"/x\" version=1 branch=main ahead=2 behind=0");
+    assert!(!out.contains("?file-states"), "{out}");
+    let out =
+        t.send(r#".file-states 2 repository=r1 names="n2.txt\nb" states="modified\nchanged""#);
+    assert!(out.contains("content=M"), "{out}");
+    assert!(out.contains("•") && !out.contains("n10.txt"), "{out}");
+    assert!(
+        out.contains("+view v1-branch") && out.contains("main ↑2"),
+        "{out}"
+    );
+
+    let out = t.send("!pointerdown 0 files:v1-branch button=0");
+    assert!(out.contains(".show versions:all path="), "{out}");
+    t.send("!select 0 files:v1-p1 selected=2");
+    let out = t.send(".do app:f name=versions");
+    assert!(out.contains("n2.txt"), "{out}");
+    assert!(out.contains(".show versions:all path="), "{out}");
+
+    let out = t.send("@repository versions:r1 version=2");
+    assert!(out.contains("?file-states 3 versions:all"), "{out}");
+    let out = t.send(r#".file-states 3 repository=r1 names="n2.txt" states=modified"#);
+    assert!(out.contains("hidden") && !out.contains("n2.txt"), "{out}");
+
+    let out = t.send("-repository versions:r1");
+    assert!(out.contains("-view v1-branch"), "{out}");
+    assert!(!out.contains("content=M"), "{out}");
 }

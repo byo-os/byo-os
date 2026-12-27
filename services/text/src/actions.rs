@@ -5,6 +5,7 @@ use std::io;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
+use crate::speech::Can;
 use crate::verb::{STANDARD, Verb};
 use crate::{Daemon, prop};
 
@@ -36,9 +37,16 @@ impl Daemon {
             Verb::Delete { .. } => can_change && has_selected,
             _ => has_text,
         };
+        let [on, off] = self.speech.standards(Can {
+            speak: has_text && !is_secret,
+            has_selected,
+            dictate: can_change && !is_secret,
+        });
         let list = |wanted: bool| {
             let names = STANDARD.iter().filter(|(_, verb)| can(*verb) == wanted);
-            names.map(|(name, _)| *name).collect::<Vec<_>>().join(" ")
+            let more = if wanted { &on } else { &off };
+            let names = names.map(|(name, _)| *name).chain(more.iter().copied());
+            names.collect::<Vec<_>>().join(" ")
         };
         let mut props = vec![Prop::val("for", id)];
         for (name, value) in [("names", list(true)), ("disabled", list(false))] {
@@ -107,16 +115,17 @@ impl Daemon {
     pub fn choose_action(&mut self, id: &str, props: &[Prop]) -> io::Result<bool> {
         let id = id.split_once(':').map_or(id, |(_, id)| id);
         let name = prop(props, "name").unwrap_or_default();
-        let verb = STANDARD.iter().find(|(n, _)| *n == name);
-        let actions = self.actions.iter().find(|a| a.id == id);
-        let (Some((_, verb)), Some(actions)) = (verb, actions) else {
+        let Some(actions) = self.actions.iter().find(|a| a.id == id) else {
             return Ok(false);
         };
-        let seat = [Prop::val("seat", actions.seat.clone())];
         if prop(props, "seat").is_some_and(|s| s != actions.seat) {
             return Ok(false);
         }
-        let field = actions.field.clone();
+        let (field, seat) = (actions.field.clone(), actions.seat.clone());
+        let Some((_, verb)) = STANDARD.iter().find(|(n, _)| *n == name) else {
+            return self.choose_speech(name, &field, &seat, false);
+        };
+        let seat = [Prop::val("seat", seat)];
         self.verb(*verb, &field, &seat)?;
         Ok(true)
     }

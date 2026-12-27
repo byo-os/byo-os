@@ -10,6 +10,7 @@ mod field;
 mod html;
 mod menu;
 mod rich;
+mod speech;
 mod spelling;
 mod verb;
 mod vim;
@@ -32,6 +33,7 @@ use crate::actions::Actions;
 use crate::edit::{Composition, Step, parse_spans};
 use crate::field::{Field, id_prefix};
 use crate::menu::Menu;
+use crate::speech::Speech;
 use crate::spelling::Spelling;
 use crate::verb::{Keys, Verb};
 use crate::vim::{Copied, Input, Register};
@@ -172,6 +174,9 @@ struct Daemon {
     actions: Vec<Actions>,
     next_actions: u64,
     tools: Tools,
+    /// The object that looks up words, if `byo-dictionary` is there
+    dictionary: Option<String>,
+    speech: Speech,
 }
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -251,6 +256,8 @@ impl Daemon {
             actions: Vec::new(),
             next_actions: 0,
             tools: Tools::default(),
+            dictionary: None,
+            speech: Speech::default(),
         }
     }
 
@@ -276,6 +283,20 @@ impl Daemon {
             Command::Destroy { kind, id } if kind == "writing-tools" => {
                 self.set_tools(&id, &[]);
                 Ok(())
+            }
+            Command::Upsert { kind, id, .. } if kind == "dictionary" => {
+                self.dictionary = Some(id.to_string());
+                Ok(())
+            }
+            Command::Destroy { kind, .. } if kind == "dictionary" => {
+                self.dictionary = None;
+                Ok(())
+            }
+            Command::Upsert { kind, id, props } if kind == "speech" || kind == "dictation" => {
+                self.set_speech(&kind, &id, Some(&props))
+            }
+            Command::Destroy { kind, id } if kind == "speech" || kind == "dictation" => {
+                self.set_speech(&kind, &id, None)
             }
             // Someone has copied something elsewhere.
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
@@ -363,6 +384,14 @@ impl Daemon {
                     return self.acknowledge(&kind, seq, handled);
                 }
                 let field = self.field_of(&id);
+                // What is read aloud has got to another word, or to the end.
+                if matches!(kind.as_str(), "speaking" | "spoken") {
+                    match (kind.as_str(), &field) {
+                        ("speaking", Some(field)) => self.show_spoken(field, &props)?,
+                        _ => self.end_speaking()?,
+                    }
+                    return self.acknowledge(&kind, seq, Handled::Yes);
+                }
                 let handled = match field {
                     Some(field) => self.event(&kind, &field, &props, seq)?,
                     None => Handled::No,
@@ -1427,7 +1456,7 @@ fn main() {
                 #claim text-field
                 +setting spelling domain=text key=spelling default=auto
                 +setting learned domain=text key=learned default=""
-                #observe clipboard,key-bindings,writing-tools
+                #observe clipboard,key-bindings,writing-tools,dictionary,speech,dictation
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
             for name in verb::NAMES {

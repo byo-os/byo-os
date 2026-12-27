@@ -10,6 +10,7 @@ use crate::folder::Entry;
 use crate::origin::Question;
 use crate::place;
 use crate::sources::Sources;
+use crate::versions::Versions;
 
 /// Files of sources that are larger than that aren't copied only to show a picture of them.
 const MAX_SMALL: u64 = 16 << 20;
@@ -23,6 +24,8 @@ pub struct Icons {
     pub sources: Sources,
     /// Icons that something waits for the places of
     pub questions: Vec<Question>,
+    /// Which files are different from the last commit
+    pub versions: Versions,
 }
 
 /// What is worth a look at small size.
@@ -37,6 +40,7 @@ impl Icons {
             special,
             sources,
             questions: Vec::new(),
+            versions: Versions::default(),
         }
     }
 

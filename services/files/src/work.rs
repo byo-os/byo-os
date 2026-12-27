@@ -499,6 +499,7 @@ impl Files {
             Act::DragFolder => self.drag(object, seat, vec![here]),
             Act::ExtractTo(files) => self.ask_where(object, files),
             Act::Share(files) => self.share(object, &files, seat),
+            Act::Versions(path) => self.icons.versions.open(&path, seat, &self.out),
             Act::Reply(number, is_yes) => self.reply(object, number, is_yes),
             Act::Favor(paths, is_shown) => self.favor(object, &paths, is_shown),
             Act::RestorePlaces => self.places_changed(object, Bookmarks::restore()),

@@ -757,6 +757,98 @@ fn where_writing_tools_are() {
 }
 
 #[test]
+fn looking_up() {
+    let mut t = Test::new("default-value=\"The dog, barks\"");
+    // Nobody does that.
+    has_not(&t.event("keydown", "key=ContextMenu"), "Look Up");
+    t.send("!close 0 app_-f-menu reason=done");
+    t.send("+dictionary dictionary:all version=1");
+    t.send(".select app:f from=5 to=5 seat=c:s");
+    let out = t.event("keydown", "key=ContextMenu");
+    has(
+        &out,
+        "+menu-item app_-f-menu-look-up label=\"Look Up “dog”\"",
+    );
+    t.send("!close 0 app_-f-menu reason=done");
+    has(
+        &choose(&mut t, "look-up"),
+        ".look-up dictionary:all text=dog seat=c:s at=text:app_-f-t0 index=4",
+    );
+    // More than one word, without what is around them
+    t.send(".select app:f from=3 to=14 seat=c:s");
+    has(&choose(&mut t, "look-up"), "text=\"dog, barks\"");
+    t.send("-dictionary dictionary:all");
+    has_not(&choose(&mut t, "look-up"), ".look-up");
+
+    let mut t = Test::new("default-value=secret purpose=password");
+    t.send("+dictionary dictionary:all");
+    has_not(&t.event("keydown", "key=ContextMenu"), "Look Up");
+}
+
+#[test]
+fn reading_aloud() {
+    let mut t = Test::new("default-value=\"Ä one two\"");
+    has_not(&t.event("keydown", "key=ContextMenu"), "Speak");
+    t.send("!close 0 app_-f-menu reason=done");
+    let out = t.send("+speech speech:main");
+    has(&out, "names=\"select-all speak\"");
+    has(&out, "stop-speaking\"");
+    has(
+        &t.event("keydown", "key=ContextMenu"),
+        "label=\"Speak Text\"",
+    );
+    t.send("!close 0 app_-f-menu reason=done");
+    t.send(".select app:f from=2 to=9 seat=c:s");
+    has(
+        &t.event("keydown", "key=ContextMenu"),
+        "label=\"Speak Selection\"",
+    );
+    t.send("!close 0 app_-f-menu reason=done");
+    has(
+        &choose(&mut t, "speak"),
+        ".speak speech:main text=\"one two\" for=text:app_-f-root seat=c:s",
+    );
+    let out = t.send("+speech speech:main speaking");
+    has(&out, "names=\"cut copy delete select-all stop-speaking\"");
+    let out = t.send(&format!("!speaking 0 {ROOT} from=4 to=7"));
+    has(&out, "6-9 bg-accent/25 rounded-sm");
+    has(&out, "!ack speaking 0 handled=true");
+    has(
+        &choose(&mut t, "stop-speaking"),
+        ".stop speech:main seat=c:s",
+    );
+    has_not(&t.send(&format!("!spoken 0 {ROOT}")), "bg-accent/25");
+    // The text has changed since then.
+    choose(&mut t, "speak");
+    t.event("textinput", "text=x");
+    has_not(
+        &t.send(&format!("!speaking 1 {ROOT} from=0 to=3")),
+        "bg-accent/25",
+    );
+    // From the menu Edit
+    let out = t.send("!activate-action 0 actions0 name=speak seat=c:s");
+    has(&out, ".speak speech:main text=\"Ä x\"");
+}
+
+#[test]
+fn dictating() {
+    let mut t = Test::new("");
+    has(&t.send("+dictation dictation:main"), "names=dictate");
+    has(&choose(&mut t, "dictate"), ".start dictation:main seat=c:s");
+    let out = t.send("-dictation dictation:main");
+    has_not(&out, "dictate");
+
+    for props in ["read-only value=a", "purpose=password", "disabled"] {
+        let mut t = Test::new(props);
+        t.send("+speech speech:main +dictation dictation:main");
+        has_not(&t.event("keydown", "key=ContextMenu"), "Dictation");
+    }
+    let mut t = Test::new("default-value=secret purpose=password");
+    t.send("+speech speech:main");
+    has_not(&choose(&mut t, "speak"), ".speak");
+}
+
+#[test]
 fn words_that_are_wrong() {
     let mut t = Test::new("default-value=\"wrod ok\"");
     t.0.spelling = Rc::new(Spelling::with("SET UTF-8\nTRY word\n", "2\nword\nok\n"));
