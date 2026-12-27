@@ -137,6 +137,8 @@ up to level 14.
 |---|---|
 | Move | Drag, two fingers on a touchpad, or the arrow keys. It goes on for a bit if it was fast |
 | Zoom | Two fingers apart, Ctrl or ⌘ with the wheel, a double click, `+` and `-`. What is between the fingers stays there |
+| Turn and tilt | Drag with another mouse button, or with Ctrl. Two fingers that turn also turn it. Shift with the arrow keys, or the menu *View*. Only with a GPU |
+| The compass | Back to the north at the top, seen from above. It is only there if that isn't so |
 | Another mouse button | *What is here?*, directions from, by way of and to there, and its coordinates |
 | Ctrl+F, Ctrl+D, Ctrl+R, Ctrl+L | Search, favorite, directions, where I am |
 | Ctrl+Shift+R, Ctrl+], Ctrl+[ | Follow the route or stop that, next step, previous step |
@@ -151,9 +153,30 @@ size of the window, that stays so until they move the map (`motion.rs`). Narrow 
 What is between the buttons of the toolbar is the map, and dragging it moves the map. To move the window, drag it next to its own
 buttons, or at the top of the sidebar, which is as high as the toolbar. The bar for fingers and Super with dragging work as everywhere.
 
-The map can't be turned, as the names on it would be upside down.
+The map can be tilted by up to 60°. The names stay upright, further ones are smaller, and the furthest aren't there. Those of streets
+go along with them. Zooming, turning and tilting are around the pointer or the middle, and what is there stays there.
 
 ## How it is drawn
+
+There are two ways: with the GPU, or without one. Both use the same data, colors, names and pins.
+
+**With a GPU** (`stage.rs`, `gpu.rs`, `map.wgsl`, `handover.rs`). All but the names and pins is one picture, which a thread draws with `wgpu`.
+
+- The ground is the pictures of tiles that are described below, but as textures, with smaller versions for what is far away. Houses are meshes (`mesh.rs`) with triangles for
+  the roofs and a line for each wall. Up to 192 MB of all that are kept. The painters make one for each file with data, and the GPU gets it once. After that, moving the map
+  only changes a few numbers for each tile, also while houses grow.
+- Walls are lit from the north west of the map. Shadows are drawn into a picture of their own with half as many pixels, and put on the ground a bit blurred. Each pixel is the average of 4 points.
+- If the map is tilted, tiles further away are of lower levels (`tiles::seen`), so there are never more than 256. The colors fade towards the horizon, which 60° never show.
+- One matrix is behind all of it (`geo.rs`): for the GPU, for names and pins, and back from the pointer to the place there.
+- Names, pins and the compass are sent in the same batch as the new picture, for the camera that it was drawn with. So they never move against each
+  other. No other picture is started before that and the answer to `?frame`, and then it is for the newest camera. If nothing has changed, nothing is drawn.
+- On Linux, the picture stays in the memory of the GPU (`dmabuf`), if the compositor uses the same one and has a modifier in common with it. Otherwise, and on a Mac, it is copied
+  into shared memory. If the compositor can't read what it gets, it is copied, too, and if that doesn't help, there is no GPU any more.
+- If something fails, now or later, the map goes on without a GPU, from above. The log says why.
+- `BYO_MAPS_RENDERER=cpu` never uses the GPU. With `gpu`, it can also be one that is only software, such as lavapipe, which isn't used otherwise, as our own drawing is
+  faster.
+
+**Without a GPU** the map is flat, made of views, and houses with walls are drawn by the processor. This is what the rest is about, unless it says something else.
 
 **Tiles** (`mvt.rs`, `shapes.rs`). What comes from the server are shapes: streets, water, parks, houses, and points with names. Only
 what is in a row of `style.rs` is kept. A tile of ours has the data of the level above it, as with that of its own level, there would be too much on
@@ -167,7 +190,7 @@ If the colors change, everything is drawn again without asking anyone.
 **Style** (`style.rs`). Colors and rows with what there is, from which level on, how wide and how large: whoever wants to change
 the map only has to change these. There are four sets of colors: light, dark, and both of them in gray.
 
-**Houses with walls** (`solid.rs`, `skyline.rs`). From zoom 15.5 on they grow out of the ground, and have their whole height at 16. One looks down on
+**Houses with walls without a GPU** (`solid.rs`, `skyline.rs`). From zoom 15.5 on they grow out of the ground, and have their whole height at 16. One looks down on
 the middle of the part of the map that nothing covers, so roofs move away from there.
 Very high ones are drawn a bit lower than they are, or they would cover everything. With reduced motion, all roofs are moved up instead,
 so they don't move against each other.
@@ -189,7 +212,7 @@ long enough. The names are in the language of the computer if there are any, and
 - The line around them in the color of the ground is the `outline` of the view that all of them are in, as `text` has none.
 - Points can be clicked, and are chosen like something that was looked for. That asks nobody.
 
-**Views instead of a buffer.** Each tile is a `view` with an uploaded image, and all of a zoom level are in one view without a size.
+**Views without a GPU.** Each tile is a `view` with an uploaded image, and all of a zoom level are in one view without a size.
 While the map moves, the app only changes `translate-x`, `translate-y` and `scale` of that one, once per frame
 (`?frame`), and the GPU does the rest.
 
@@ -200,7 +223,7 @@ While the map moves, the app only changes `translate-x`, `translate-y` and `scal
 - For a dark classic map, the pictures are turned from light to dark once when they are loaded, but keep their hue, so water stays blue.
 
 `BYO_MAPS_PICTURES=/tmp/maps cargo test -p byo-maps how_fast -- --nocapture` says how long drawing takes, and writes
-some pictures there, also of houses with walls.
+some pictures there, also of houses with walls, and from the GPU if there is any.
 
 **`curl` instead of a library.** It is on every Mac and Linux computer, has HTTP/2, knows the proxies and certificates of the
 system, and gets its own process. All that it is told goes through its stdin, and settings of the user (`~/.curlrc`) don't count.
@@ -213,5 +236,5 @@ OpenFreeMap, with the schema © [OpenMapTiles](https://openmaptiles.org/).
 
 ## What there isn't
 
-A map that is tilted or turned, roofs that aren't flat, shadows on other houses, house numbers, public transport, traffic, a
+Roofs that aren't flat, shadows on other houses, trees and hills, house numbers, public transport, traffic, a
 voice that says where to go, opening hours, maps without a network, changing the map, and suggestions while typing.

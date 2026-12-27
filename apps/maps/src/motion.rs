@@ -16,6 +16,14 @@ const RECENT: f64 = 0.1;
 /// Beyond this many times the window, it doesn't fly, as nobody would see where.
 const FAR: f64 = 4.0;
 
+/// How many degrees the map is turned and tilted with each pixel that the pointer moves
+const TURNS: f64 = 0.4;
+const TILTS: f64 = 0.3;
+/// Fingers that zoom always turn a bit, too, which doesn't count, in degrees.
+const UNSTEADY: f64 = 10.0;
+/// If it is almost north that is at the top, it becomes that.
+const ALMOST: f64 = 6.0;
+
 type At = (f64, f64);
 
 #[derive(Debug, Clone, PartialEq)]
@@ -25,6 +33,11 @@ enum Motion {
     Dragged(Vec<(f64, At)>),
     /// Fingers hold it: where they and it were at first.
     Pinched {
+        from: At,
+        was: Camera,
+    },
+    /// The pointer turns and tilts it: where they were at first.
+    Turned {
         from: At,
         was: Camera,
     },
@@ -67,6 +80,8 @@ pub struct Mover {
     pub most: f64,
     /// Whether it may move by itself
     pub has_motion: bool,
+    /// Whether it can be turned and tilted, which needs a GPU
+    pub can_turn: bool,
     motion: Motion,
 }
 
@@ -86,6 +101,7 @@ impl Mover {
             is_fresh: true,
             most: 19.0,
             has_motion: true,
+            can_turn: false,
             motion: Motion::Still,
         }
     }
@@ -163,7 +179,15 @@ impl Mover {
 
     fn aimed(&self, aim: Aim) -> Camera {
         let camera = match aim {
-            Aim::Place(camera) => camera,
+            Aim::Place(camera) => {
+                let Camera { bearing, pitch, .. } = self.goal();
+                Camera {
+                    bearing,
+                    pitch,
+                    ..camera
+                }
+            }
+            // All of something is best seen from above.
             Aim::Area(area, most) => Camera::showing(area, self.free(), most),
         };
         let (least, most) = self.limits();
@@ -171,13 +195,17 @@ impl Mover {
         // The copy of the world that is the closest
         let x = camera.x + (self.camera.x - camera.x).round();
         let camera = Camera { x, zoom, ..camera };
-        camera.moved(self.offset()).within(self.size)
+        let (x, y) = (self.size.0 / 2.0, self.size.1 / 2.0);
+        let by = self.offset();
+        let aimed = camera.dragged((x, y), (x + by.0, y + by.1), self.size);
+        aimed.within(self.size)
     }
 
     /// What is, or will be, in the middle of the part that nothing covers
     pub fn seen(&self) -> Camera {
-        let (x, y) = self.offset();
-        self.goal().moved((-x, -y))
+        let (x, y) = (self.size.0 / 2.0, self.size.1 / 2.0);
+        let by = self.offset();
+        self.goal().dragged((x + by.0, y + by.1), (x, y), self.size)
     }
 
     /// The corners of that part: at the top left, and at the bottom right
@@ -220,8 +248,9 @@ impl Mover {
         )
     }
 
-    pub fn is_dragged(&self) -> bool {
-        matches!(self.motion, Motion::Dragged(_))
+    /// Whether the pointer has it, to move or to turn it
+    pub fn is_held(&self) -> bool {
+        matches!(self.motion, Motion::Dragged(_) | Motion::Turned { .. })
     }
 
     /// Where it will be, as far as that is known: tiles on the way there aren't worth loading.
@@ -250,7 +279,7 @@ impl Mover {
         let last = places.last().map_or(at, |(_, at)| *at);
         places.retain(|(time, _)| now - time < RECENT);
         places.push((now, at));
-        self.put(self.camera.moved((at.0 - last.0, at.1 - last.1)));
+        self.put(self.camera.dragged(last, at, self.size));
     }
 
     /// It goes on for a bit if it was fast.
@@ -274,6 +303,47 @@ impl Mover {
         self.motion = Motion::Still;
     }
 
+    /// The pointer turns it to the side, and tilts it up and down.
+    pub fn grab_to_turn(&mut self, at: At) {
+        self.aim = None;
+        self.motion = Motion::Turned {
+            from: at,
+            was: self.camera,
+        };
+    }
+
+    pub fn turn_with(&mut self, at: At) {
+        let Motion::Turned { from, was } = self.motion else {
+            return;
+        };
+        let bearing = was.bearing + (at.0 - from.0) * TURNS;
+        let pitch = was.pitch - (at.1 - from.1) * TILTS;
+        self.put(was.turned(bearing, pitch, self.middle(), self.size));
+    }
+
+    /// Several of these add up. The first number is to the right, and the second one to the horizon, in degrees.
+    pub fn turn_by(&mut self, bearing: f64, pitch: f64) {
+        if !self.can_turn {
+            return;
+        }
+        let goal = self.goal();
+        self.turn_to(goal.bearing + bearing, goal.pitch + pitch);
+    }
+
+    pub fn turn_to(&mut self, bearing: f64, pitch: f64) {
+        self.aim = None;
+        let to = self.goal().turned(bearing, pitch, self.middle(), self.size);
+        self.go(to);
+    }
+
+    /// It can't be turned any more.
+    pub fn flatten(&mut self) {
+        self.can_turn = false;
+        self.motion = Motion::Still;
+        let flat = self.camera.turned(0.0, 0.0, self.middle(), self.size);
+        self.put(flat);
+    }
+
     pub fn move_by(&mut self, by: At) {
         self.aim = None;
         self.motion = Motion::Still;
@@ -290,13 +360,21 @@ impl Mover {
         };
     }
 
-    /// `scale` is since they came.
-    pub fn pinch_to(&mut self, scale: f64, at: At) {
+    /// Both are since they came: how much larger it is, and how far it is turned to the right.
+    pub fn pinch_to(&mut self, scale: f64, turned: f64, at: At) {
         let Motion::Pinched { from, was } = self.motion else {
             return;
         };
         let zoom = stretch(was.zoom + scale.max(1e-6).log2(), self.limits());
-        self.put(was.zoomed(zoom, from, at, self.size));
+        let by = turned.signum() * (turned.abs() - UNSTEADY).max(0.0);
+        let by = if self.can_turn { by } else { 0.0 };
+        let bearing = (was.bearing - by + 180.0).rem_euclid(360.0) - 180.0;
+        let new = Camera {
+            zoom,
+            bearing,
+            ..was
+        };
+        self.put(was.held(new, from, at, self.size));
     }
 
     pub fn end_pinch(&mut self, at: At) {
@@ -308,6 +386,8 @@ impl Mover {
         let goal = self.camera.zoom.clamp(least, most);
         if goal != self.camera.zoom {
             self.zoom_to(goal, at);
+        } else if self.camera.bearing != 0.0 && self.camera.bearing.abs() < ALMOST {
+            self.turn_to(0.0, self.camera.pitch);
         }
     }
 
@@ -352,14 +432,23 @@ impl Mover {
         let zoom = to.zoom.clamp(least, most);
         // The shorter way around the world
         let x = to.x + (self.camera.x - to.x).round();
-        let to = Camera { x, zoom, ..to }.within(self.size);
+        let bearing = self.camera.bearing;
+        // The shorter way to turn, too
+        let bearing = bearing + (to.bearing - bearing + 180.0).rem_euclid(360.0) - 180.0;
+        let to = Camera {
+            x,
+            zoom,
+            bearing,
+            ..to
+        }
+        .within(self.size);
         let point = Point { x: to.x, y: to.y };
         let (x, y) = self.camera.to_screen(point, self.size);
         let way = (x - self.size.0 / 2.0).hypot(y - self.size.1 / 2.0);
         let is_far = way > FAR * self.size.0.max(self.size.1);
         if !self.has_motion || is_far || (to.zoom - self.camera.zoom).abs() > 5.0 {
             self.motion = Motion::Still;
-            self.camera = to;
+            self.camera = to.upright();
             return;
         }
         self.motion = Motion::Flying {
@@ -375,7 +464,7 @@ impl Mover {
             let goal = self.goal();
             if self.goes_on() {
                 self.motion = Motion::Still;
-                self.camera = goal;
+                self.camera = goal.upright();
             }
             return;
         };
@@ -413,7 +502,7 @@ impl Mover {
                 let part = part * part * (3.0 - 2.0 * part);
                 let (from, to) = (*from, *to);
                 if part >= 1.0 {
-                    self.camera = to;
+                    self.camera = to.upright();
                     self.motion = Motion::Still;
                     return;
                 }
@@ -422,6 +511,8 @@ impl Mover {
                     x: along(from.x, to.x),
                     y: along(from.y, to.y),
                     zoom: along(from.zoom, to.zoom),
+                    bearing: along(from.bearing, to.bearing),
+                    pitch: along(from.pitch, to.pitch),
                 });
             }
             _ => {}
@@ -438,6 +529,7 @@ mod tests {
             x: 0.5,
             y: 0.5,
             zoom: 5.0,
+            ..Camera::default()
         });
         mover.resize((800.0, 600.0));
         mover
@@ -484,7 +576,7 @@ mod tests {
         let mut mover = mover();
         let held = mover.camera.to_world((300.0, 200.0), mover.size);
         mover.pinch((300.0, 200.0));
-        mover.pinch_to(2.0, (320.0, 220.0));
+        mover.pinch_to(2.0, 0.0, (320.0, 220.0));
         assert!((mover.camera.zoom - 6.0).abs() < 1e-9);
         let (x, y) = mover.camera.to_screen(held, mover.size);
         assert!((x - 320.0).abs() < 1e-6 && (y - 220.0).abs() < 1e-6);
@@ -493,11 +585,53 @@ mod tests {
 
         // Too large: it follows less, and goes back.
         mover.pinch((300.0, 200.0));
-        mover.pinch_to(2f64.powi(20), (300.0, 200.0));
+        mover.pinch_to(2f64.powi(20), 0.0, (300.0, 200.0));
         assert!(mover.camera.zoom > 19.0 && mover.camera.zoom < 22.0);
         mover.end_pinch((300.0, 200.0));
         assert!(run(&mut mover) > 3);
         assert_eq!(mover.camera.zoom, 19.0);
+    }
+
+    #[test]
+    fn turning() {
+        let mut mover = mover();
+        mover.turn_by(15.0, 10.0);
+        assert!(!mover.goes_on(), "only with a GPU");
+        mover.can_turn = true;
+        mover.turn_by(15.0, 10.0);
+        mover.turn_by(15.0, 10.0);
+        assert!(run(&mut mover) > 10);
+        let Camera { bearing, pitch, .. } = mover.camera;
+        assert!((bearing - 30.0).abs() < 1e-9 && (pitch - 20.0).abs() < 1e-9);
+        // It stays like that at another place.
+        mover.look_at(Camera {
+            x: 0.51,
+            y: 0.49,
+            zoom: 6.0,
+            ..Camera::default()
+        });
+        run(&mut mover);
+        assert!((mover.camera.bearing - 30.0).abs() < 1e-9);
+
+        mover.grab_to_turn((400.0, 300.0));
+        mover.turn_with((500.0, 1000.0));
+        assert!(mover.is_held() && mover.camera.pitch == 0.0);
+        assert!((mover.camera.bearing - 30.0 - 100.0 * TURNS).abs() < 1e-9);
+        mover.stop();
+
+        // Fingers that only zoom don't turn it.
+        let before = mover.camera.bearing;
+        mover.pinch((300.0, 200.0));
+        mover.pinch_to(1.0, UNSTEADY - 1.0, (300.0, 200.0));
+        assert!((mover.camera.bearing - before).abs() < 1e-9);
+        mover.pinch_to(1.0, before + UNSTEADY - 2.0, (300.0, 200.0));
+        assert!((mover.camera.bearing - 2.0).abs() < 1e-9);
+        mover.end_pinch((300.0, 200.0));
+        run(&mut mover);
+        assert_eq!(mover.camera.bearing, 0.0, "it was almost north");
+        mover.turn_by(-20.0, 90.0);
+        mover.flatten();
+        assert!(mover.camera.is_flat());
     }
 
     #[test]
@@ -536,6 +670,7 @@ mod tests {
             x: 0.51,
             y: 0.49,
             zoom: 6.0,
+            ..Camera::default()
         };
         mover.look_at(place);
         near(mover.seen(), place);
@@ -578,6 +713,7 @@ mod tests {
             x: 0.51,
             y: 0.49,
             zoom: 6.0,
+            ..Camera::default()
         };
         // The same place, seen from another copy of the world
         mover.go(Camera { x: 7.51, ..near });
@@ -589,6 +725,7 @@ mod tests {
             x: 0.1,
             y: 0.2,
             zoom: 6.0,
+            ..Camera::default()
         });
         assert!(!mover.goes_on(), "too far to fly");
         mover.go(Camera {

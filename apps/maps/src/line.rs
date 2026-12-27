@@ -142,6 +142,7 @@ mod tests {
             x: 0.5,
             y: 0.5,
             zoom: 2.0,
+            ..Camera::default()
         }
     }
 

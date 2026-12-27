@@ -9,6 +9,7 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 
 use byo_kit::icons::Picture;
 
+use crate::mesh::Mesh;
 use crate::paint::{self, Look, Part};
 use crate::shapes::Shapes;
 use crate::style::HOUSES_FROM;
@@ -26,6 +27,8 @@ pub struct Painted {
     pub generation: u64,
     /// There is none if there is nothing to see.
     pub picture: Option<Picture>,
+    /// The same for [`Part::Walls`]
+    pub walls: Option<Mesh>,
 }
 
 struct Held {
@@ -36,7 +39,8 @@ struct Held {
 #[derive(Default)]
 struct Work {
     look: Look,
-    has_houses: bool,
+    /// Which part has them
+    houses: Option<Part>,
     generation: u64,
     visible: Vec<Tile>,
     data: HashMap<Tile, Held>,
@@ -56,15 +60,19 @@ struct Job {
 impl Work {
     /// The ground of all tiles is first.
     fn next(&mut self) -> Option<Job> {
-        let parts = [Part::Ground, Part::Houses].into_iter();
-        let parts = parts.filter(|p| *p == Part::Ground || self.has_houses);
+        let parts = [Some(Part::Ground), self.houses].into_iter().flatten();
         let all = parts.flat_map(|part| self.visible.iter().map(move |tile| (*tile, part)));
         let (tile, part, shapes) = { all }.find_map(|(tile, part)| {
-            let is_empty = part == Part::Houses && tile.z < HOUSES_FROM;
-            if is_empty || self.done.contains(&(tile, part)) {
+            if part != Part::Ground && tile.z < HOUSES_FROM {
                 return None;
             }
-            Some((tile, part, self.data.get(&tile.source())?.shapes.clone()))
+            let source = tile.source();
+            // There is one mesh for all tiles that are made from the same data.
+            let tile = if part == Part::Walls { source } else { tile };
+            if self.done.contains(&(tile, part)) {
+                return None;
+            }
+            Some((tile, part, self.data.get(&source)?.shapes.clone()))
         })?;
         self.done.insert((tile, part));
         Some(Job {
@@ -116,10 +124,11 @@ impl Painters {
         work.generation
     }
 
-    pub fn show_houses(&self, has_houses: bool) {
+    /// `part` says how, if at all.
+    pub fn show_houses(&self, part: Option<Part>) {
         let mut work = lock(&self.shared);
-        if work.has_houses != has_houses {
-            work.has_houses = has_houses;
+        if work.houses != part {
+            work.houses = part;
             self.shared.1.notify_all();
         }
     }
@@ -138,7 +147,10 @@ impl Painters {
         let old = work.data.insert(source, Held { shapes, used });
         // If it was only thrown away in the meantime, the pictures are still good.
         if old.is_some() {
-            work.done.retain(|(tile, _)| tile.source() != source);
+            work.done.retain(|(tile, part)| match part {
+                Part::Walls => *tile != source,
+                _ => tile.source() != source,
+            });
         }
         self.shared.1.notify_all();
     }
@@ -177,6 +189,12 @@ impl Painters {
         gone
     }
 
+    /// None of the pictures is in memory any more.
+    pub fn forget_all(&self) {
+        lock(&self.shared).done.clear();
+        self.shared.1.notify_all();
+    }
+
     /// Its picture isn't in memory any more.
     pub fn forget(&self, tile: Tile, part: Part) {
         lock(&self.shared).done.remove(&(tile, part));
@@ -198,12 +216,17 @@ fn work(shared: &Shared, tell: impl Fn(Painted)) {
             }
         };
         drop(work);
-        let picture = paint::draw(job.part, &job.shapes, job.tile, job.look);
+        let is_mesh = job.part == Part::Walls;
+        let picture = match is_mesh {
+            true => None,
+            false => paint::draw(job.part, &job.shapes, job.tile, job.look),
+        };
         tell(Painted {
             tile: job.tile,
             part: job.part,
             generation: job.generation,
             picture,
+            walls: is_mesh.then(|| Mesh::new(&job.shapes.houses)),
         });
     }
 }
@@ -225,14 +248,14 @@ mod tests {
     #[test]
     fn what_comes_next() {
         let painters = Painters::new(0, |_| ());
-        painters.show_houses(true);
+        painters.show_houses(Some(Part::Houses));
         painters.want(vec![tile(16, 0), tile(16, 9), tile(16, 1)]);
         assert_eq!(take(&painters), None, "there is no data yet");
         painters.put(tile(14, 0), Arc::default());
         assert_eq!(take(&painters), Some((tile(16, 0), Part::Ground)));
         assert_eq!(take(&painters), Some((tile(16, 1), Part::Ground)));
         assert_eq!(take(&painters), Some((tile(16, 0), Part::Houses)));
-        painters.show_houses(false);
+        painters.show_houses(None);
         assert_eq!(take(&painters), None);
 
         painters.forget(tile(16, 1), Part::Ground);
@@ -247,6 +270,21 @@ mod tests {
         let old = painters.use_look(Look::default());
         assert_ne!(painters.use_look(look), old);
         assert_eq!(take(&painters), Some((tile(16, 0), Part::Ground)));
+    }
+
+    #[test]
+    fn one_mesh_for_all_with_the_same_data() {
+        let painters = Painters::new(0, |_| ());
+        painters.show_houses(Some(Part::Walls));
+        painters.want(vec![tile(16, 0), tile(16, 1), tile(14, 0)]);
+        painters.put(tile(14, 0), Arc::default());
+        let all: Vec<_> = std::iter::from_fn(|| take(&painters)).collect();
+        let ground = [tile(16, 0), tile(16, 1)].map(|t| (t, Part::Ground));
+        assert_eq!(all, [ground[0], ground[1], (tile(14, 0), Part::Walls)]);
+        painters.put(tile(14, 0), Arc::default());
+        assert_eq!(std::iter::from_fn(|| take(&painters)).count(), 3);
+        painters.forget_all();
+        assert_eq!(std::iter::from_fn(|| take(&painters)).count(), 3);
     }
 
     #[test]

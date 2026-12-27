@@ -37,6 +37,8 @@ impl Default for Look {
 pub enum Part {
     Ground,
     Houses,
+    /// Those are meshes for the GPU, one for all that is made from the same data.
+    Walls,
 }
 
 /// Where a tile is in the one with its data
@@ -250,6 +252,7 @@ pub fn draw(part: Part, shapes: &Shapes, tile: Tile, look: Look) -> Option<Pictu
     match part {
         Part::Ground => ground(shapes, tile, look),
         Part::Houses => houses(shapes, tile, look),
+        Part::Walls => None,
     }
 }
 

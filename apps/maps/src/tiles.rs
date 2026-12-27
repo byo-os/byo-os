@@ -46,6 +46,15 @@ impl Tile {
         (at(point.x), at(point.y)) == (self.x, self.y)
     }
 
+    /// Going around to the right, from the left and the top
+    fn corners(self) -> [Point; 4] {
+        let count = f64::from(self.z).exp2();
+        [(0, 0), (1, 0), (1, 1), (0, 1)].map(|(x, y)| Point {
+            x: (self.x + x) as f64 / count,
+            y: (self.y + y) as f64 / count,
+        })
+    }
+
     fn parent(self) -> Option<Self> {
         Some(Self {
             z: self.z.checked_sub(1)?,
@@ -88,6 +97,68 @@ pub fn visible(camera: &Camera, size: (f64, f64), level: u8) -> Vec<Tile> {
         ((x * x + y * y) * 1000.0) as i64
     });
     all
+}
+
+/// More than this are never needed at once.
+const MOST: usize = 256;
+
+/// The same for a camera that may be tilted. What is further away has tiles of lower levels, as they are smaller there.
+/// `around` is how much around the window counts, in pixels.
+pub fn seen(camera: &Camera, size: (f64, f64), around: f64, most: u8) -> Vec<Tile> {
+    if size.0 < 1.0 || size.1 < 1.0 {
+        return Vec::new();
+    }
+    if camera.is_flat() {
+        let wide = (size.0 + 2.0 * around, size.1 + 2.0 * around);
+        return visible(camera, wide, level(camera.zoom, most));
+    }
+    let (left, right) = (-around, size.0 + around);
+    let (top, bottom) = (-around, size.1 + around);
+    let corners = [(left, top), (right, top), (right, bottom), (left, bottom)];
+    let corners = corners.map(|at| camera.to_world(at, size));
+    let nearest = corners.map(|c| camera.nearness_of(c, size));
+    let nearest = nearest.into_iter().fold(0.0, f64::max);
+    let ends = corners.map(|c| c.x);
+    let first = ends.into_iter().fold(f64::MAX, f64::min).floor() as i64;
+    let last = ends.into_iter().fold(f64::MIN, f64::max).floor() as i64;
+    let mut rest: Vec<Tile> = (first..=last).map(|x| Tile { z: 0, x, y: 0 }).collect();
+    let mut all = Vec::new();
+    while let Some(tile) = rest.pop() {
+        let square = tile.corners();
+        if !touches(&square, &corners) {
+            continue;
+        }
+        // The closest part of it counts, as that is the largest on the screen.
+        let near = square.map(|c| camera.nearness_of(c, size));
+        let near = near.into_iter().fold(0.0, f64::max).min(nearest);
+        if tile.z < level(camera.zoom + near.max(1e-3).log2(), most) {
+            rest.extend(tile.children());
+        } else {
+            all.push(tile);
+        }
+    }
+    let far = |tile: &Tile| {
+        let count = f64::from(tile.z).exp2();
+        let along = |at: i64, middle: f64| (at as f64 + 0.5) / count - middle;
+        along(tile.x, camera.x).hypot(along(tile.y, camera.y))
+    };
+    all.sort_by(|a, b| far(a).total_cmp(&far(b)).then(a.cmp(b)));
+    all.truncate(MOST);
+    all
+}
+
+/// Whether a square of the world is, at least in part, in an area with four corners that go around to the right
+fn touches(square: &[Point; 4], area: &[Point; 4]) -> bool {
+    let is_apart = |one: &[Point; 4], other: &[Point; 4]| {
+        (0..4).any(|i| {
+            let (from, to) = (one[i], one[(i + 1) % 4]);
+            // All of the other one is outside of this side.
+            other
+                .iter()
+                .all(|p| (to.x - from.x) * (p.y - from.y) - (to.y - from.y) * (p.x - from.x) <= 0.0)
+        })
+    };
+    !is_apart(square, area) && !is_apart(area, square)
 }
 
 /// What to show for those that can be seen, with what is there: those themselves, or else larger or
@@ -157,7 +228,12 @@ mod tests {
     }
 
     fn camera(x: f64, y: f64, zoom: f64) -> Camera {
-        Camera { x, y, zoom }
+        Camera {
+            x,
+            y,
+            zoom,
+            ..Camera::default()
+        }
     }
 
     #[test]
@@ -182,6 +258,42 @@ mod tests {
             let all = visible(&camera(0.4, 0.3, zoom), size, level(zoom, 19));
             assert!(all.len() < 110, "{zoom}: {}", all.len());
         }
+    }
+
+    #[test]
+    fn a_tilted_map() {
+        let size = (1920.0, 1080.0);
+        let flat = camera(0.4, 0.3, 16.2);
+        assert_eq!(seen(&flat, size, 0.0, 19), visible(&flat, size, 16));
+        for bearing in [0.0, 30.0, 180.0, -100.0] {
+            for zoom in [1.0, 8.4, 16.2, 20.0] {
+                let tilted = Camera {
+                    zoom,
+                    bearing,
+                    pitch: 60.0,
+                    ..flat
+                };
+                let all = seen(&tilted, size, 0.0, 19);
+                assert!(all.len() < MOST, "{zoom}: {}", all.len());
+                // Something is everywhere, and nothing twice.
+                for at in [(1.0, 1.0), (1900.0, 5.0), (960.0, 540.0), (3.0, 1070.0)] {
+                    let point = tilted.to_world(at, size);
+                    if (0.0..1.0).contains(&point.y) {
+                        let count = all.iter().filter(|t| t.has(point)).count();
+                        assert_eq!(count, 1, "{zoom} {bearing} {at:?}");
+                    }
+                }
+            }
+        }
+        let tilted = Camera {
+            pitch: 60.0,
+            ..flat
+        };
+        let all = seen(&tilted, size, 0.0, 19);
+        let highest = all.iter().map(|t| t.y).min();
+        let farthest = all.iter().find(|t| Some(t.y) == highest).unwrap();
+        let levels = all.iter().map(|t| t.z);
+        assert!(farthest.z < levels.max().unwrap(), "{all:?}");
     }
 
     #[test]
@@ -232,6 +344,7 @@ mod tests {
             x: 0.876_543,
             y: 0.345_678,
             zoom: 18.3,
+            ..Camera::default()
         };
         let from = origin(&far, 18);
         let (_, at) = placed(&far, SIZE, 18, from);

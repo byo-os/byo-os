@@ -6,10 +6,13 @@ mod consent;
 mod draw;
 mod follow;
 mod geo;
+mod gpu;
+mod handover;
 mod labels;
 mod line;
 mod loader;
 mod locate;
+mod mesh;
 mod motion;
 mod mvt;
 mod paint;
@@ -19,6 +22,7 @@ mod settings;
 mod shapes;
 mod skyline;
 mod solid;
+mod stage;
 mod style;
 mod tiles;
 mod web;
@@ -45,6 +49,8 @@ use consent::{About, Consent, Service};
 use draw::{Look, Pin, Row};
 use follow::{Position, Way};
 use geo::{Area, Camera, Place, Wanted};
+use gpu::Shot;
+use handover::Formats;
 use labels::{Labels, Wanted as WantedLabels};
 use loader::{Content, Kind, Loader, News, Server};
 use motion::Mover;
@@ -53,6 +59,7 @@ use painters::{Painted, Painters};
 use saved::Saved;
 use skyline::Skyline;
 use solid::Scene;
+use stage::{Drawn, Renderer, Stage};
 use style::{Points, Theme};
 use web::{Mode, Question, Route, Spot};
 
@@ -92,6 +99,11 @@ const NEAR: f64 = 16.0;
 /// How many favorites the map shows at once
 const PINS: usize = 60;
 const STEP: f64 = 80.0;
+/// How far keys and menus turn and tilt the map, in degrees
+const TURN: f64 = 15.0;
+const TILT: f64 = 10.0;
+/// The color of a route until we know the one that people have chosen
+const ACCENT: [u8; 3] = [0x3b, 0x82, 0xf6];
 const HERE: &str = "Where I am";
 /// How many places a route can have
 const STOPS: usize = 8;
@@ -143,6 +155,7 @@ enum Input {
     News(News),
     Painted(Painted),
     Skyline(io::Result<skyline::Picture>),
+    Stage(stage::News),
     Answer(web::Answer),
     Located(Result<locate::Found, String>),
     /// The same while someone follows directions
@@ -164,6 +177,9 @@ struct Maps {
     mover: Mover,
     canvas: Canvas,
     skyline: Skyline,
+    /// The same with a GPU, instead of both
+    stage: Stage,
+    accent: [u8; 3],
     labels: Labels,
     /// The number of the tiles that are wanted now, and that of the pictures made from them
     generation: u64,
@@ -179,6 +195,8 @@ struct Maps {
     pressed: Option<(f64, f64)>,
     /// Where that was last. Buttons in front of the map don't count.
     last_press: Option<(f64, f64)>,
+    /// The menu comes when the button is released, unless the map was turned with it.
+    opens_popup: bool,
     /// What the menu is about
     point: Option<Place>,
 
@@ -255,6 +273,7 @@ struct Maps {
     titles: Parts,
     pins: Parts,
     over: Parts,
+    compass: Parts,
 }
 
 impl Maps {
@@ -274,7 +293,7 @@ impl Maps {
                 .unwrap_or_default()
         };
         out.batch(|em| {
-            em.observe_many(&["appearance", "opener"])?;
+            em.observe_many(&["appearance", "opener", "theme"])?;
             for (key, value) in SETTINGS {
                 let props = [
                     val("domain", DOMAIN),
@@ -303,6 +322,8 @@ impl Maps {
             mover: Mover::new(saved::start(&saved)),
             canvas: Canvas::default(),
             skyline: Skyline::default(),
+            stage: Stage::default(),
+            accent: ACCENT,
             labels: Labels::default(),
             generation: 0,
             drawing: 0,
@@ -312,6 +333,7 @@ impl Maps {
             requests: 0,
             pressed: None,
             last_press: None,
+            opens_popup: false,
             point: None,
             saved,
             shelf: Shelf::Favorites,
@@ -366,6 +388,7 @@ impl Maps {
             titles: Parts::default(),
             pins: Parts::default(),
             over: Parts::default(),
+            compass: Parts::default(),
         };
         maps.offer(Service::Search);
         maps.offer(Service::Routes);
@@ -509,8 +532,14 @@ impl Maps {
         self.draw_map();
     }
 
+    /// The camera for what is on the screen, and how large the window is there. With a GPU, it is a bit behind.
+    fn view(&self) -> (Camera, (f64, f64)) {
+        let now = (self.mover.camera, self.mover.size);
+        self.stage.shown().unwrap_or(now)
+    }
+
     fn pins_now(&self) -> Vec<Pin> {
-        let (camera, size) = (self.mover.camera, self.mover.size);
+        let (camera, size) = self.view();
         let mut pins = Vec::new();
         let mut add = |id: String, place: Place, look: Look| {
             let at = camera.to_screen_near(place.point(), size);
@@ -568,15 +597,62 @@ impl Maps {
         }
         let most = self.mover.most as u8;
         let mut page = Page::new(());
-        self.canvas.draw(&self.mover.camera, size, most, &mut page);
-        self.draw_skyline(most, &mut page);
-        self.draw_labels(most, &mut page);
-        let pins = draw::pins(&self.pins_now());
-        self.pins.update("pins", pins, &mut page);
-        let over = draw::over(self);
-        self.over.update("over", over, &mut page);
+        if self.stage.is_on() {
+            // Without a picture, there is nothing that they could be in front of.
+            if self.stage.shown().is_some() {
+                self.draw_front(&mut page);
+            }
+        } else {
+            self.canvas.draw(&self.mover.camera, size, most, &mut page);
+            self.draw_skyline(most, &mut page);
+            self.draw_front(&mut page);
+        }
         page.send(&self.out);
+        // Otherwise, the next frame is for what is new.
+        if self.stage.is_on() && !self.waits {
+            self.want_scene();
+        }
+        self.forget_pictures();
+        if self.knows_server() {
+            let wanted = tiles::seen(&self.mover.goal(), size, 0.0, most);
+            self.want(wanted.into_iter().map(tiles::Tile::wrapped).collect());
+        }
+        if self.mover.goes_on() && !self.stage.is_drawing() {
+            self.ask_frame();
+        }
+    }
+
+    /// Whatever is in front of the map and moves with it
+    fn draw_front(&mut self, page: &mut Page) {
+        self.draw_labels(page);
+        let pins = draw::pins(&self.pins_now());
+        self.pins.update("pins", pins, page);
+        let over = draw::over(self);
+        self.over.update("over", over, page);
+        let compass = draw::compass(self);
+        self.compass.update("compass", compass, page);
+    }
+
+    /// Have us told when the next one is.
+    fn ask_frame(&mut self) {
+        if self.waits {
+            return;
+        }
+        self.waits = true;
+        self.requests += 1;
+        let (seq, none) = (self.requests, [] as [Prop; 0]);
+        self.out.batch(|em| em.request("frame", seq, "map", &none));
+    }
+
+    /// Those that take too much memory
+    fn forget_pictures(&mut self) {
         let is_classic = self.is_classic();
+        for (tile, part) in self.stage.forget() {
+            match is_classic {
+                true => self.loader.forget(tile),
+                false => self.painters.forget(tile, part),
+            }
+        }
         for (tile, part, image) in self.canvas.forget() {
             match is_classic {
                 true => self.loader.forget(tile),
@@ -586,17 +662,76 @@ impl Maps {
                 self.out.lock().forget(image);
             }
         }
-        if self.knows_server() {
-            let goal = self.mover.goal();
-            let wanted = tiles::visible(&goal, size, tiles::level(goal.zoom, most));
-            self.want(wanted.into_iter().map(tiles::Tile::wrapped).collect());
-        }
-        if self.mover.goes_on() && !self.waits {
-            self.waits = true;
+    }
+
+    // With a GPU
+
+    /// Find out what the compositor can use. With the answer, the GPU is prepared.
+    fn use_stage(&mut self, stage: Stage) {
+        self.stage = stage;
+        if self.stage.waits() {
             self.requests += 1;
             let (seq, none) = (self.requests, [] as [Prop; 0]);
-            self.out.batch(|em| em.request("frame", seq, "map", &none));
+            self.out
+                .batch(|em| em.request("buffer-formats", seq, "map", &none));
         }
+    }
+
+    fn want_scene(&mut self) {
+        let has_houses = !self.is_classic() && self.settings.is("buildings");
+        let shot = Shot {
+            camera: self.mover.camera,
+            size: self.mover.size,
+            scale: self.scale,
+            theme: self.theme(),
+            accent: self.accent,
+            has_heights: has_houses && self.settings.is("buildings-3d"),
+            is_slanted: !self.mover.has_motion,
+            ground: Vec::new(),
+            walls: Vec::new(),
+            version: 0,
+        };
+        self.stage.want(shot, self.mover.most as u8, has_houses);
+    }
+
+    fn learn_stage(&mut self, news: stage::News) {
+        match news {
+            stage::News::Failed(error) => self.stop_stage(&error),
+            // It may be late.
+            _ if !self.stage.is_on() => {}
+            stage::News::Ready => {
+                self.mover.can_turn = true;
+                self.draw();
+            }
+            stage::News::Drawn(drawn) => self.show_drawn(&drawn),
+        }
+    }
+
+    /// What is in front of it changes together with it.
+    fn show_drawn(&mut self, drawn: &Drawn) {
+        let mut page = Page::new(());
+        self.stage.show(drawn, &mut page);
+        self.draw_front(&mut page);
+        page.send(&self.out);
+        self.ask_frame();
+    }
+
+    /// Go on without a GPU.
+    fn stop_stage(&mut self, error: &str) {
+        if !self.stage.is_on() {
+            return;
+        }
+        tracing::info!("the map is drawn without a GPU: {error}");
+        let mut page = Page::new(());
+        self.stage.stop(&mut page);
+        page.send(&self.out);
+        self.mover.flatten();
+        self.painters.forget_all();
+        if self.is_classic() {
+            self.loader.forget_all();
+        }
+        self.use_server();
+        self.draw();
     }
 
     /// Houses with walls. The flat ones are shown wherever there are none yet.
@@ -620,7 +755,7 @@ impl Maps {
         self.canvas.hide_flat(covers_all, page);
     }
 
-    fn draw_labels(&mut self, most: u8, page: &mut Page) {
+    fn draw_labels(&mut self, page: &mut Page) {
         if self.is_classic() {
             return self.labels.clear(page);
         }
@@ -630,7 +765,8 @@ impl Maps {
             points: Points::by_name(self.settings.get("points")),
             is_still: !self.mover.has_motion,
         };
-        let (camera, size) = (self.mover.camera, self.mover.size);
+        let (camera, size) = self.view();
+        let most = self.mover.most as u8;
         let data = |tile| self.painters.get(tile);
         self.labels.draw(&camera, size, most, wanted, data, page);
     }
@@ -669,7 +805,11 @@ impl Maps {
         }
         let has_houses = !is_classic && self.settings.is("buildings");
         self.canvas.show_houses(has_houses);
-        self.painters.show_houses(has_houses);
+        let houses = match self.stage.is_on() {
+            true => Part::Walls,
+            false => Part::Houses,
+        };
+        self.painters.show_houses(has_houses.then_some(houses));
         let server = match is_classic {
             true => Server {
                 url: self.server.clone(),
@@ -699,8 +839,14 @@ impl Maps {
         let is_redrawn = drawing != self.drawing && !is_classic;
         self.drawing = drawing;
         let images = match (is_other, is_redrawn) {
-            (true, _) => self.canvas.clear(),
-            (false, true) => self.canvas.clear_unseen(),
+            (true, _) => {
+                self.stage.clear();
+                self.canvas.clear()
+            }
+            (false, true) => {
+                self.stage.clear_unseen();
+                self.canvas.clear_unseen()
+            }
             (false, false) => return,
         };
         self.draw_map();
@@ -753,8 +899,16 @@ impl Maps {
     }
 
     fn learn_painted(&mut self, painted: Painted) {
-        if painted.generation == self.drawing && !self.is_classic() {
-            self.learn_picture(painted.tile, painted.part, painted.picture);
+        if painted.generation != self.drawing || self.is_classic() {
+            return;
+        }
+        match painted.walls {
+            Some(walls) if self.stage.is_on() => {
+                self.stage.put_houses(painted.tile, walls);
+                self.draw_map();
+            }
+            Some(_) => {}
+            None => self.learn_picture(painted.tile, painted.part, painted.picture),
         }
     }
 
@@ -767,6 +921,10 @@ impl Maps {
     }
 
     fn learn_picture(&mut self, tile: tiles::Tile, part: Part, picture: Option<Picture>) {
+        if self.stage.is_on() {
+            self.stage.put_picture(tile, picture);
+            return self.draw_map();
+        }
         let image = picture.map(|p| (self.out.lock().upload(&p), p.rgba.len()));
         let old = self.canvas.put(tile, part, image);
         self.draw_map();
@@ -1115,7 +1273,12 @@ impl Maps {
         self.way = None;
         self.position = None;
         self.selected = None;
-        self.canvas.set_line(Vec::new());
+        self.set_line(Vec::new());
+    }
+
+    fn set_line(&mut self, line: Vec<geo::Point>) {
+        self.stage.set_route(line.clone());
+        self.canvas.set_line(line);
     }
 
     fn find_route(&mut self) {
@@ -1140,7 +1303,7 @@ impl Maps {
         let line = route.line.iter().map(|p| p.point()).collect();
         let area = Area::around(&route.line);
         self.way = Some(Way::new(route));
-        self.canvas.set_line(line);
+        self.set_line(line);
         self.picked = i;
         self.position = None;
         self.selected = None;
@@ -1560,12 +1723,21 @@ impl Maps {
                 self.draw_map();
             }
             "world" => {
+                self.turn_to_north();
                 let camera = self.mover.seen();
                 self.mover.look_at(Camera {
                     y: 0.5,
                     zoom: 0.0,
                     ..camera
                 });
+                self.draw_map();
+            }
+            "tilt-more" => return self.turn((0.0, TILT)),
+            "tilt-less" => return self.turn((0.0, -TILT)),
+            "turn-left" => return self.turn((-TURN, 0.0)),
+            "turn-right" => return self.turn((TURN, 0.0)),
+            "north" => {
+                self.turn_to_north();
                 self.draw_map();
             }
             "favorite" => return self.favorite(),
@@ -1633,6 +1805,22 @@ impl Maps {
         true
     }
 
+    /// How far to the right, and how far to the horizon. Returns whether that is possible.
+    fn turn(&mut self, by: (f64, f64)) -> bool {
+        if self.mover.can_turn {
+            self.mover.turn_by(by.0, by.1);
+            self.draw_map();
+        }
+        self.mover.can_turn
+    }
+
+    /// As maps usually are
+    fn turn_to_north(&mut self) {
+        if !self.mover.goal().is_flat() {
+            self.mover.turn_to(0.0, 0.0);
+        }
+    }
+
     /// Change a setting, as someone has chosen something in a menu.
     fn change(&mut self, key: &'static str, value: &str) {
         self.settings.set(key, value, &self.out);
@@ -1658,6 +1846,15 @@ impl Maps {
         }
         let middle = self.mover.middle();
         let key = get(props, "key").unwrap_or_default();
+        if has(props, "mod-shift") && self.mover.can_turn {
+            match key {
+                "ArrowLeft" => return self.turn((-TURN, 0.0)),
+                "ArrowRight" => return self.turn((TURN, 0.0)),
+                "ArrowUp" => return self.turn((0.0, TILT)),
+                "ArrowDown" => return self.turn((0.0, -TILT)),
+                _ => {}
+            }
+        }
         if self.is_following {
             match key {
                 "ArrowRight" | "ArrowDown" | "PageDown" | " " => return self.turn_page(true),
@@ -1696,7 +1893,8 @@ impl Maps {
             "start" => self.mover.pinch(at),
             "move" => {
                 let scale = number(props, "scale").unwrap_or(1.0);
-                self.mover.pinch_to(scale, at);
+                let turned = number(props, "rotation").unwrap_or(0.0);
+                self.mover.pinch_to(scale, turned, at);
             }
             _ => self.mover.end_pinch(at),
         }
@@ -1709,22 +1907,26 @@ impl Maps {
         let now = self.now();
         match kind {
             "pointerdown" => match get(props, "button").unwrap_or("0") {
+                button @ ("0" | "2")
+                    if self.mover.can_turn && (button == "2" || has(props, "mod-ctrl")) =>
+                {
+                    self.pressed = Some(at);
+                    self.last_press = Some(at);
+                    self.opens_popup = button == "2";
+                    self.mover.grab_to_turn(at);
+                    return (true, true);
+                }
                 "0" => {
                     self.pressed = Some(at);
                     self.last_press = Some(at);
                     self.mover.grab(at, now);
                     return (true, true);
                 }
-                "2" => {
-                    let point = self.mover.camera.to_world(at, self.mover.size);
-                    self.point = Some(point.place());
-                    let can_add = self.can_add_stop();
-                    self.page(|page| draw::popup(props, can_add, page));
-                }
+                "2" => self.open_popup(props, at),
                 _ => return (false, false),
             },
             "pointermove" => {
-                if !self.mover.is_dragged() {
+                if !self.mover.is_held() {
                     return (false, false);
                 }
                 if let Some(from) = self.pressed
@@ -1733,17 +1935,23 @@ impl Maps {
                     return (true, false);
                 }
                 self.pressed = None;
+                // One of them holds it.
                 self.mover.drag(at, now);
+                self.mover.turn_with(at);
                 self.draw_map();
             }
             "pointerup" => {
-                if !self.mover.is_dragged() {
+                if !self.mover.is_held() {
                     return (false, false);
                 }
+                let opens_popup = std::mem::take(&mut self.opens_popup);
                 match self.pressed.take() {
                     Some(at) => {
                         self.mover.stop();
-                        self.click(at);
+                        match opens_popup {
+                            true => self.open_popup(props, at),
+                            false => self.click(at),
+                        }
                     }
                     None => {
                         self.mover.release(now);
@@ -1753,12 +1961,21 @@ impl Maps {
             }
             "pointercancel" => {
                 self.pressed = None;
+                self.opens_popup = false;
                 self.mover.stop();
             }
             // Such as that it has got the pointer
             _ => {}
         }
         (true, false)
+    }
+
+    /// What can be done with this point
+    fn open_popup(&mut self, props: &[Prop], at: (f64, f64)) {
+        let (camera, size) = self.view();
+        self.point = Some(camera.to_world(at, size).place());
+        let can_add = self.can_add_stop();
+        self.page(|page| draw::popup(props, can_add, page));
     }
 
     fn was_pressed_at(&self, at: (f64, f64)) -> bool {
@@ -1792,7 +2009,8 @@ impl Maps {
 
     /// Such as a station or a museum
     fn click_point(&mut self, at: (f64, f64)) {
-        let hit = self.labels.hit(at, &self.mover.camera, self.mover.size);
+        let (camera, size) = self.view();
+        let hit = self.labels.hit(at, &camera, size);
         let Some(hit) = hit.filter(|_| !self.is_routing || self.asks_end.is_some()) else {
             return;
         };
@@ -1936,6 +2154,7 @@ impl Maps {
                 }
             }
             ("list", "open") => {}
+            ("do-compass", "pointerdown") => return (self.act("north", seat), false),
             ("link-credit", "pointerdown") => return (self.open_link(COPYRIGHT), false),
             ("link-fix", "pointerdown") => return (self.open_link(FIX), false),
             _ => match (id.split_once('-'), kind) {
@@ -1981,6 +2200,21 @@ impl Maps {
             Command::Response { kind, props, .. } if kind.as_str() == "frame" => {
                 self.frame(number(&props, "time"));
             }
+            Command::Response { kind, props, .. } if kind.as_str() == "buffer-formats" => {
+                self.stage.begin(Formats::read(&props));
+            }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if kind.as_str() == "release" && target == stage::BUFFER => {
+                if let Err(error) = self.stage.release(&props) {
+                    self.stop_stage(&error);
+                } else if has(&props, "error") {
+                    self.draw_map();
+                }
+            }
             Command::Message { kind, props, .. } if kind.as_str() == "release" => {
                 self.skyline.release(&props);
                 // The flat ones may be needed again.
@@ -2010,6 +2244,13 @@ impl Maps {
             Command::Upsert { kind, id, .. } if kind == "opener" => {
                 self.opener = Some(id.to_string());
             }
+            Command::Upsert { kind, props, .. } if kind == "theme" => {
+                let accent = get(&props, "accent").filter(|_| has(&props, "current"));
+                if let Some(accent) = accent.and_then(read_color) {
+                    self.accent = accent;
+                    self.draw_map();
+                }
+            }
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.is_dark = get(&props, "color-scheme") != Some("light");
                 self.mover.has_motion = !has(&props, "reduced-motion");
@@ -2034,6 +2275,13 @@ impl Maps {
         }
         true
     }
+}
+
+/// `#rrggbb`
+fn read_color(text: &str) -> Option<[u8; 3]> {
+    let digits = text.strip_prefix('#')?.get(..6)?;
+    let [_, r, g, b] = u32::from_str_radix(digits, 16).ok()?.to_be_bytes();
+    Some([r, g, b])
 }
 
 fn from_here(place: Place) -> Spot {
@@ -2096,11 +2344,17 @@ fn main() {
     let tell = sender.clone();
     let skyline = Skyline::new(move |picture| drop(tell.send(Input::Skyline(picture))));
     let tell = sender.clone();
+    let renderer = std::env::var("BYO_MAPS_RENDERER").unwrap_or_default();
+    let stage = Stage::new(Renderer::by_name(&renderer), move |news| {
+        drop(tell.send(Input::Stage(news)));
+    });
+    let tell = sender.clone();
     let web = web::start(move |answer| drop(tell.send(Input::Answer(answer))));
     let locate = locator(sender.clone());
     let out = SharedOut::new(io::stdout());
     let mut maps = Maps::new(out, Some(saved::path()), loader, painters, web, locate);
     maps.skyline = skyline;
+    maps.use_stage(stage);
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         drop(sender.send(Input::End));
@@ -2133,6 +2387,7 @@ fn main() {
             Input::News(news) => maps.learn(news),
             Input::Painted(painted) => maps.learn_painted(painted),
             Input::Skyline(picture) => maps.learn_skyline(picture),
+            Input::Stage(news) => maps.learn_stage(news),
             Input::Answer(answer) => maps.answer(answer),
             Input::Located(found) => maps.located(found),
             Input::Moved(found) => maps.moved(found),

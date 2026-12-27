@@ -403,6 +403,7 @@ mod tests {
                 x: (TILE.x as f64 + 0.11) / count,
                 y: (TILE.y as f64 + 0.23) / count,
                 zoom,
+                ..Camera::default()
             },
             size: SIZE,
             middle: (200.0, 150.0),

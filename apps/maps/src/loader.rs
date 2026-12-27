@@ -223,6 +223,13 @@ impl Loader {
         lock(&self.shared).states.remove(&tile);
     }
 
+    /// None of the pictures is.
+    pub fn forget_all(&self) {
+        let is_there = |state: &State| matches!(state, State::Done | State::Old);
+        lock(&self.shared).states.retain(|_, s| !is_there(s));
+        self.shared.1.notify_all();
+    }
+
     #[cfg(test)]
     pub fn wanted(&self) -> Vec<Tile> {
         lock(&self.shared).visible.clone()

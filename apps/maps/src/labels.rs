@@ -27,6 +27,13 @@ const AROUND: f64 = 160.0;
 const FAR: f64 = 120.0;
 /// The same for zooming
 const ZOOMED: f64 = 0.25;
+/// The same for turning and for tilting, in degrees
+const TURNED: f64 = 12.0;
+const TILTED: f64 = 8.0;
+/// On a tilted map, what is further away is smaller. If it is smaller than this, it is left out, and most of it is
+/// as large as usual, so that one can read it.
+const FARTHEST: f64 = 0.5;
+const SMALLEST: f64 = 0.75;
 /// How far the same name has to be away from itself
 const APART: f64 = 260.0;
 /// Numbers of roads are needed less often.
@@ -57,10 +64,27 @@ struct Shown {
     text: String,
     rank: f32,
     at: Point,
-    /// In degrees
+    /// In degrees, on a flat map with the north at the top
     turn: f64,
     /// How large the text is
     size: f64,
+}
+
+/// Where something is on the screen, and how it is turned and scaled there
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Pose {
+    at: At,
+    turn: f64,
+    scale: f64,
+}
+
+/// So that nobody has to read it upside down
+fn upright(turn: f64) -> f64 {
+    match turn {
+        t if t > 90.0 => t - 180.0,
+        t if t <= -90.0 => t + 180.0,
+        t => t,
+    }
 }
 
 /// What they were chosen for
@@ -118,8 +142,28 @@ impl Shown {
         width(&self.text, self.size)
     }
 
-    /// The space that it takes, if it is at this place of the screen. What is turned takes several small ones.
-    fn rects(&self, at: At) -> Vec<Rect> {
+    fn pose(&self, camera: &Camera, size: At) -> Pose {
+        let at = camera.to_screen_near(self.at, size);
+        let scale = camera.nearness(self.at, size).clamp(SMALLEST, 1.0);
+        let turn = match self.shape() {
+            Shape::Along if !camera.is_flat() => {
+                // A bit further along the street
+                let (sin, cos) = self.turn.to_radians().sin_cos();
+                let way = 10.0 / camera.scale();
+                let next = Point {
+                    x: self.at.x + cos * way,
+                    y: self.at.y + sin * way,
+                };
+                let next = camera.to_screen_near(next, size);
+                upright((next.1 - at.1).atan2(next.0 - at.0).to_degrees())
+            }
+            _ => self.turn,
+        };
+        Pose { at, turn, scale }
+    }
+
+    /// The space that it takes there. What is turned takes several small ones.
+    fn rects(&self, Pose { at, turn, scale }: Pose) -> Vec<Rect> {
         let around = |at: At, wide: f64, high: f64| {
             [
                 at.0 - wide / 2.0,
@@ -129,14 +173,15 @@ impl Shown {
             ]
         };
         let (wide, high) = (self.width() + 8.0, self.size * 1.3 + 4.0);
+        let (wide, high, dot) = (wide * scale, high * scale, DOT * scale);
         match self.shape() {
             Shape::Dot(_) => {
-                let below = (at.0, at.1 + DOT / 2.0 + high / 2.0);
-                vec![around(at, DOT + 6.0, DOT + 6.0), around(below, wide, high)]
+                let below = (at.0, at.1 + dot / 2.0 + high / 2.0);
+                vec![around(at, dot + 6.0, dot + 6.0), around(below, wide, high)]
             }
             Shape::Along => {
                 let count = (wide / high).ceil().max(1.0);
-                let (sin, cos) = self.turn.to_radians().sin_cos();
+                let (sin, cos) = turn.to_radians().sin_cos();
                 let part = |i: f64| {
                     let along = ((i + 0.5) / count - 0.5) * wide;
                     around((at.0 + along * cos, at.1 + along * sin), high, high)
@@ -157,17 +202,20 @@ impl Shown {
         (self.width() * 1.3 + 12.0, high + dot)
     }
 
-    /// Where its view has to be, for something at this place
-    fn place(&self, at: At) -> [Prop; 2] {
+    /// Where its view has to be. It is turned and scaled around its middle.
+    fn place(&self, Pose { at, turn, scale }: Pose) -> [Prop; 4] {
         let (wide, high) = self.extent();
-        let above = match self.shape() {
-            Shape::Dot(_) => DOT / 2.0,
-            _ => high / 2.0,
+        // From the place that it is about to the middle of its view
+        let down = match self.shape() {
+            Shape::Dot(_) => (high - DOT) / 2.0 * scale,
+            _ => 0.0,
         };
-        place((at.0 - wide / 2.0, at.1 - above))
+        let [x, y] = place((at.0 - wide / 2.0, at.1 + down - high / 2.0));
+        let turn = val("rotate", format!("{turn:.1}"));
+        [x, y, turn, val("scale", format!("{scale:.3}"))]
     }
 
-    fn draw(&self, at: At, wanted: &Wanted, page: &mut Page) {
+    fn draw(&self, pose: Pose, wanted: &Wanted, page: &mut Page) {
         let row = &NAMES[self.row];
         let (wide, high) = self.extent();
         let id = format!("label{}", self.id);
@@ -180,9 +228,8 @@ impl Shown {
             val("class", class),
             val("width", format!("{wide:.0}")),
             val("height", format!("{high:.0}")),
-            val("rotate", format!("{:.1}", self.turn)),
         ];
-        props.extend(self.place(at));
+        props.extend(self.place(pose));
         if !wanted.is_still {
             props.extend([val("enter", "opacity-0"), val("exit", "opacity-0")]);
         }
@@ -239,7 +286,7 @@ struct Candidate {
     /// Whether it is there already
     was: bool,
     /// On the screen
-    screen: At,
+    pose: Pose,
 }
 
 /// Where a name can be along the straight parts of a line, with how it is turned there
@@ -250,13 +297,7 @@ fn along(parts: &[(Point, Point)], wide: f64, scale: f64) -> Vec<(Point, f64)> {
         if length < wide {
             return Vec::new();
         }
-        let turn = y.atan2(x).to_degrees();
-        // So that nobody has to read it upside down
-        let turn = match turn {
-            t if t > 90.0 => t - 180.0,
-            t if t <= -90.0 => t + 180.0,
-            t => t,
-        };
+        let turn = upright(y.atan2(x).to_degrees());
         let count = (length / EVERY).floor().clamp(1.0, 1000.0);
         let at = |i: u32| {
             let part = (f64::from(i) + 0.5) / count;
@@ -320,7 +361,7 @@ impl Labels {
         }
         let same = |c: &Chosen| c.level == level && c.wanted.theme == wanted.theme;
         let is_same = self.chosen.as_ref().is_some_and(same) && self.placed.is_some();
-        let new = self.choose(camera, size, level, wanted, data);
+        let new = self.choose(camera, size, most, wanted, data);
         let old = std::mem::take(&mut self.shown);
         for gone in old.iter().filter(|o| new.iter().all(|n| n.id != o.id)) {
             page.remove("view", &format!("label{}", gone.id));
@@ -339,7 +380,7 @@ impl Labels {
         if !changed.is_empty() {
             page.patch_with("view", "labels-at", |page| {
                 for label in changed {
-                    label.draw(base.to_screen_near(label.at, size), &wanted, page);
+                    label.draw(label.pose(&base, size), &wanted, page);
                 }
             });
         }
@@ -365,6 +406,8 @@ impl Labels {
             (chosen.size, chosen.level, chosen.wanted) == (size, level, wanted)
                 && far < FAR
                 && (chosen.camera.zoom - camera.zoom).abs() < ZOOMED
+                && (chosen.camera.pitch - camera.pitch).abs() < TILTED
+                && (chosen.camera.bearing - camera.bearing).abs() < TURNED
         })
     }
 
@@ -375,11 +418,14 @@ impl Labels {
         };
         let corner = placed.to_world((0.0, 0.0), size);
         let mut moved = camera.to_screen(corner, size);
+        // Only then can all of them be moved together. A tilted map changes everywhere in another way.
+        let is_same = (placed.zoom, placed.bearing) == (camera.zoom, camera.bearing)
+            && (placed.pitch, camera.pitch) == (0.0, 0.0);
         // Numbers lose precision if they are large.
-        if placed.zoom != camera.zoom || moved.0.abs() > 5000.0 || moved.1.abs() > 5000.0 {
+        let is_far = moved.0.abs() > 5000.0 || moved.1.abs() > 5000.0;
+        if placed != *camera && (!is_same || is_far) {
             for label in &self.shown {
-                let at = camera.to_screen_near(label.at, size);
-                let to = label.place(at);
+                let to = label.place(label.pose(camera, size));
                 page.patch("view", &format!("label{}", label.id), &to);
             }
             self.placed = Some(*camera);
@@ -398,10 +444,11 @@ impl Labels {
         &self,
         camera: &Camera,
         size: At,
-        level: u8,
+        most: u8,
         wanted: Wanted,
         data: impl Fn(Tile) -> Option<Arc<Shapes>>,
     ) -> Vec<Candidate> {
+        let level = tiles::level(camera.zoom, most);
         let scale = SIDE * f64::from(level).exp2();
         let text_size = |row: usize| f64::from(style::at(NAMES[row].size, f32::from(level)));
         let is_there = |row: usize, rank: f32| {
@@ -425,27 +472,27 @@ impl Labels {
         let mut all = Vec::new();
         let mut add = |label: &Label, text: &str, at: Point, turn: f64| {
             let screen = camera.to_screen_near(at, size);
-            if !is_near(screen) {
+            if !is_near(screen) || camera.nearness(at, size) < FARTHEST {
                 return;
             }
             let old = old(label.row, text, screen);
             let kept = old.filter(|_| is_same_level);
+            let new = Shown {
+                id: old.map_or(u64::MAX, |s| s.id),
+                row: label.row,
+                text: text.to_owned(),
+                rank: label.rank,
+                at: kept.map_or(at, |s| s.at),
+                turn: kept.map_or(turn, |s| s.turn),
+                size: text_size(label.row),
+            };
             all.push(Candidate {
                 was: old.is_some(),
-                screen: kept.map_or(screen, |s| camera.to_screen_near(s.at, size)),
-                label: Shown {
-                    id: old.map_or(u64::MAX, |s| s.id),
-                    row: label.row,
-                    text: text.to_owned(),
-                    rank: label.rank,
-                    at: kept.map_or(at, |s| s.at),
-                    turn: kept.map_or(turn, |s| s.turn),
-                    size: text_size(label.row),
-                },
+                pose: new.pose(camera, size),
+                label: new,
             });
         };
-        let wide = (size.0 + 2.0 * AROUND, size.1 + 2.0 * AROUND);
-        let mut sources: Vec<Tile> = tiles::visible(camera, wide, level)
+        let mut sources: Vec<Tile> = tiles::seen(camera, size, AROUND, most)
             .into_iter()
             .map(|t| t.wrapped().source())
             .collect();
@@ -473,13 +520,14 @@ impl Labels {
         // Until the data is there, nothing has to go.
         for label in self.shown.iter().filter(|s| is_there(s.row, s.rank)) {
             if missing.iter().any(|t| t.has(label.at)) {
+                let label = Shown {
+                    size: text_size(label.row),
+                    ..label.clone()
+                };
                 all.push(Candidate {
                     was: true,
-                    screen: camera.to_screen_near(label.at, size),
-                    label: Shown {
-                        size: text_size(label.row),
-                        ..label.clone()
-                    },
+                    pose: label.pose(camera, size),
+                    label,
                 });
             }
         }
@@ -497,15 +545,15 @@ impl Labels {
         &mut self,
         camera: &Camera,
         size: At,
-        level: u8,
+        most: u8,
         wanted: Wanted,
         data: impl Fn(Tile) -> Option<Arc<Shapes>>,
     ) -> Vec<Shown> {
         let mut chosen: Vec<(Shown, At)> = Vec::new();
         let mut taken: Vec<Rect> = Vec::new();
         for Candidate {
-            mut label, screen, ..
-        } in self.candidates(camera, size, level, wanted, data)
+            mut label, pose, ..
+        } in self.candidates(camera, size, most, wanted, data)
         {
             if chosen.len() >= MOST {
                 break;
@@ -519,9 +567,9 @@ impl Labels {
                 other.id == label.id && label.id != u64::MAX
                     || other.text == label.text
                         && other.shape() == label.shape()
-                        && distance(*at, screen) < apart
+                        && distance(*at, pose.at) < apart
             });
-            let rects = label.rects(screen);
+            let rects = label.rects(pose);
             if is_twice || rects.iter().any(|r| taken.iter().any(|t| covers(r, t))) {
                 continue;
             }
@@ -530,7 +578,7 @@ impl Labels {
                 label.id = self.next;
                 self.next += 1;
             }
-            chosen.push((label, screen));
+            chosen.push((label, pose.at));
         }
         chosen.into_iter().map(|(label, _)| label).collect()
     }
@@ -544,7 +592,7 @@ impl Labels {
     pub fn hit(&self, at: At, camera: &Camera, size: At) -> Option<Hit> {
         let is_hit = |label: &&Shown| {
             let [x, y] = [at.0, at.1];
-            let rects = label.rects(camera.to_screen_near(label.at, size));
+            let rects = label.rects(label.pose(camera, size));
             let is_in = |r: &Rect| (r[0]..r[2]).contains(&x) && (r[1]..r[3]).contains(&y);
             matches!(label.shape(), Shape::Dot(_)) && rects.iter().any(is_in)
         };
@@ -634,7 +682,7 @@ mod tests {
         assert!(out.contains("rotate="), "{out}");
         assert!(!t.texts().is_empty() && t.labels.shown.len() < MOST);
         // None covers another.
-        let place = |l: &Shown| l.rects(camera(16.0).to_screen_near(l.at, SIZE));
+        let place = |l: &Shown| l.rects(l.pose(&camera(16.0), SIZE));
         let rects: Vec<_> = t.labels.shown.iter().map(place).collect();
         for (i, a) in rects.iter().enumerate() {
             for b in &rects[i + 1..] {
@@ -673,6 +721,44 @@ mod tests {
         let out = t.draw(&zoomed, WANTED);
         assert!(!out.contains("+view"), "{out}");
         assert!(out.matches("@view label").count() > 2, "{out}");
+    }
+
+    #[test]
+    fn a_tilted_map() {
+        let mut t = Test::new();
+        t.draw(&camera(16.0), WANTED);
+        let tilted = Camera {
+            bearing: 90.0,
+            pitch: 60.0,
+            ..camera(16.0)
+        };
+        let out = t.draw(&tilted, WANTED);
+        assert!(!t.labels.shown.is_empty(), "{out}");
+        for label in &t.labels.shown {
+            let pose = label.pose(&tilted, SIZE);
+            assert!((-90.0..=90.0).contains(&pose.turn), "one can read it");
+            assert!((SMALLEST..=1.0).contains(&pose.scale));
+            if !matches!(label.shape(), Shape::Along) {
+                assert_eq!(pose.turn, 0.0);
+            }
+        }
+        // They all move, each in another way.
+        let near = tilted.moved((20.0, 0.0));
+        let out = t.draw(&near, WANTED);
+        assert!(
+            out.contains("@view label") && !out.contains("@view labels-at"),
+            "{out}"
+        );
+        assert_eq!(t.draw(&near, WANTED), "");
+        // A street to the east goes up now.
+        let mut street = t.labels.shown[0].clone();
+        street.row = NAMES.iter().position(|n| n.shape == Shape::Along).unwrap();
+        street.at = Point {
+            x: tilted.x,
+            y: tilted.y,
+        };
+        street.turn = 0.0;
+        assert!(street.pose(&tilted, SIZE).turn.abs() > 89.0);
     }
 
     #[test]

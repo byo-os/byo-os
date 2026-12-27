@@ -8,6 +8,7 @@ use super::{APP, Maps, STOPS, Shelf};
 use crate::canvas::Canvas;
 use crate::geo;
 use crate::labels::Labels;
+use crate::stage;
 use crate::web::{Mode, Route, Spot};
 
 /// Narrower windows have what is at the side at the bottom.
@@ -49,6 +50,12 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("in", "Zoom in", "Ctrl++"),
             ("out", "Zoom out", "Ctrl+-"),
             ("world", "Whole world", "Ctrl+0"),
+            LINE,
+            ("tilt-more", "Tilt more", ""),
+            ("tilt-less", "Tilt less", ""),
+            ("turn-left", "Turn left", ""),
+            ("turn-right", "Turn right", ""),
+            ("north", "North at the top, from above", ""),
             LINE,
             ("style", "Map style", ""),
             ("points", "Points of interest", ""),
@@ -94,6 +101,10 @@ fn choices(name: &str) -> &'static [(&'static str, &'static str)] {
     }
 }
 
+/// How large the compass is, and how far from the edges
+const COMPASS: f64 = 36.0;
+const SPACE: f64 = 8.0;
+
 const ABSOLUTE: &str = "absolute flex-row items-center justify-center rounded-full";
 
 pub fn window(page: &mut Page) {
@@ -131,10 +142,12 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             page.put_with("view", "map", &map, |page| {
+                page.view(stage::VIEW, "absolute left-0 top-0 w-0 h-0", |_| ());
                 Canvas::window(page);
                 Labels::window(page);
                 page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
                 page.view("over", "hidden", |_| ());
+                page.view("compass", "absolute left-0 top-0 w-0 h-0", |_| ());
                 // Behind the buttons, so that one can read them on anything. It ends just below them.
                 let shade = "absolute left-0 top-0 w-full h-12 pointer-events-none bg-linear-to-b \
                              from-control/70 via-control/70 via-67% to-control/0";
@@ -754,7 +767,7 @@ pub fn pins(pins: &[Pin]) -> Vec<Part> {
 
 /// The scale, and who has made the map, which always has to be there
 pub fn over(maps: &Maps) -> Vec<Part> {
-    let meters = maps.mover.camera.meters();
+    let meters = maps.view().0.meters();
     let (label, width) = geo::scale_bar(meters, 100.0, maps.is_imperial);
     let scale = Part::new("view", "scale", |id, page| {
         let class = "shrink-0 px-1.5 py-1 flex-col gap-0.5 rounded-md bg-raised/80";
@@ -793,6 +806,39 @@ pub fn over(maps: &Maps) -> Vec<Part> {
         .collect()
 }
 
+/// Where the north is. It is only there if that isn't at the top, or if one doesn't look down, and changes both back.
+pub fn compass(maps: &Maps) -> Vec<Part> {
+    let (camera, size) = maps.view();
+    if camera.is_flat() {
+        return Vec::new();
+    }
+    let props = [
+        val(
+            "class",
+            format!("{ABSOLUTE} bg-raised/90 border border-line-faint shadow-md"),
+        ),
+        val("left", format!("{:.0}", size.0 - COMPASS - SPACE)),
+        val("top", format!("{:.0}", maps.bar_height + SPACE)),
+        val("width", COMPASS.to_string()),
+        val("height", COMPASS.to_string()),
+        val("events", "pointerdown"),
+        val("cursor", "pointer"),
+    ];
+    let turn = val("rotate", format!("{:.1}", -camera.bearing));
+    vec![Part::new("view", "do-compass", |id, page| {
+        page.put_with("view", id, &props, |page| {
+            let class = val("class", "flex-row items-center justify-center");
+            page.put_with("view", "compass-needle", &[class, turn], |page| {
+                let icon = [
+                    val("name", "sf:location.north.fill fd:compass"),
+                    val("size", "20"),
+                ];
+                page.put("icon", "compass-icon", &icon);
+            });
+        });
+    })]
+}
+
 /// What can be done with a point of the map
 pub fn popup(event: &[Prop], can_add: bool, page: &mut Page) {
     let get = |name| byo_kit::props::get(event, name);
@@ -827,6 +873,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
         "here" => !maps.is_locating,
         // The classic map has all of that in its pictures.
         "points" | "buildings" | "labels" => !maps.is_classic(),
+        "tilt-more" | "tilt-less" | "turn-left" | "turn-right" | "north" => maps.mover.can_turn,
         "buildings-3d" => !maps.is_classic() && maps.settings.is("buildings"),
         _ => true,
     };

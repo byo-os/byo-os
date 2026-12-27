@@ -107,14 +107,14 @@ impl Sheet {
     fn level_view(&self, level: u8) -> String {
         match self.part {
             Part::Ground => format!("level{level}"),
-            Part::Houses => format!("houses{level}"),
+            Part::Houses | Part::Walls => format!("houses{level}"),
         }
     }
 
     fn view(&self, tile: Tile) -> String {
         let start = match self.part {
             Part::Ground => 't',
-            Part::Houses => 'h',
+            Part::Houses | Part::Walls => 'h',
         };
         format!("{start}{}_{}_{}", tile.z, tile.x, tile.y)
     }
@@ -248,7 +248,7 @@ impl Canvas {
     pub fn put(&mut self, tile: Tile, part: Part, image: Option<(Image, usize)>) -> Option<Image> {
         let sheet = match part {
             Part::Ground => &mut self.ground,
-            Part::Houses => &mut self.houses,
+            Part::Houses | Part::Walls => &mut self.houses,
         };
         let used = sheet.time;
         sheet.changed.insert(tile);
@@ -367,7 +367,7 @@ impl Canvas {
             size -= bytes + SMALL;
             let sheet = match part {
                 Part::Ground => &mut self.ground,
-                Part::Houses => &mut self.houses,
+                Part::Houses | Part::Walls => &mut self.houses,
             };
             let image = sheet.images.remove(&tile).and_then(|h| h.image);
             gone.push((tile, part, image));
@@ -416,7 +416,12 @@ mod tests {
 
         fn draw(&mut self, x: f64, y: f64, zoom: f64) -> String {
             let mut page = Page::new(());
-            let camera = Camera { x, y, zoom };
+            let camera = Camera {
+                x,
+                y,
+                zoom,
+                ..Camera::default()
+            };
             self.canvas.draw(&camera, SIZE, 19, &mut page);
             page.send(&self.out);
             (self.take)()
@@ -457,6 +462,7 @@ mod tests {
                 x: 0.45,
                 y: 0.375,
                 zoom: 2.6,
+                ..Camera::default()
             },
             SIZE,
             3,

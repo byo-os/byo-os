@@ -35,11 +35,34 @@ pub struct Area {
 
 /// What can be seen: what is in the middle, and how large it is. With each zoom level, everything
 /// is twice as large.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Camera {
     pub x: f64,
     pub y: f64,
     pub zoom: f64,
+    /// Which direction is at the top, in degrees: 90 is the east
+    pub bearing: f64,
+    /// How far it is tilted, in degrees. From above, it is 0.
+    pub pitch: f64,
+}
+
+/// More would show the horizon.
+pub const STEEPEST: f64 = 60.0;
+/// What is closer than this share of the way to the middle of the map can't be drawn.
+const CLOSEST: f64 = 0.05;
+/// The same for what is further away than so many times that way
+const FARTHEST: f64 = 10.0;
+
+/// How far above the map one looks at it from, in pixels. If this were less for narrow windows, one would see the
+/// horizon in them.
+pub fn eye(size: Size) -> f64 {
+    (size.0.hypot(size.1) * 1.1).max(size.1 * 1.5).max(1.0)
+}
+
+/// Something that is turned around the middle: how far it is to the right and to the bottom
+fn turned((x, y): (f64, f64), degrees: f64) -> (f64, f64) {
+    let (sin, cos) = degrees.to_radians().sin_cos();
+    (x * cos - y * sin, x * sin + y * cos)
 }
 
 type Size = (f64, f64);
@@ -100,15 +123,90 @@ impl Camera {
 
     pub fn at(place: Place, zoom: f64) -> Self {
         let Point { x, y } = place.point();
-        Self { x, y, zoom }
+        Self {
+            x,
+            y,
+            zoom,
+            ..Self::default()
+        }
+    }
+
+    /// Whether it is an ordinary map, with the north at the top
+    pub fn is_flat(&self) -> bool {
+        self.bearing == 0.0 && self.pitch == 0.0
+    }
+
+    /// How far something on the ground is away, compared to what is in the middle of the window. It is counted from
+    /// there, in pixels of a flat map.
+    fn far(&self, down: f64, size: Size) -> f64 {
+        1.0 - down * self.pitch.to_radians().sin() / eye(size)
+    }
+
+    /// Where something on the ground is that is so many pixels from the middle of a flat map with the north at the top
+    fn project(&self, at: (f64, f64), size: Size) -> (f64, f64) {
+        if self.is_flat() {
+            return (at.0 + size.0 / 2.0, at.1 + size.1 / 2.0);
+        }
+        let (x, y) = turned(at, -self.bearing);
+        let near = 1.0 / self.far(y, size).max(CLOSEST);
+        let y = y * self.pitch.to_radians().cos();
+        (x * near + size.0 / 2.0, y * near + size.1 / 2.0)
+    }
+
+    /// The other way around. What is at the horizon or above it counts as being just below.
+    fn unproject(&self, at: (f64, f64), size: Size) -> (f64, f64) {
+        let at = (at.0 - size.0 / 2.0, at.1 - size.1 / 2.0);
+        if self.is_flat() {
+            return at;
+        }
+        let (sin, cos) = self.pitch.to_radians().sin_cos();
+        let eye = eye(size);
+        // This is how much closer the ground is there.
+        let near = (cos + at.1 * sin / eye).max(cos / FARTHEST);
+        let y = at.1 / near;
+        turned((at.0 * cos / near, y), self.bearing)
+    }
+
+    /// The same as `to_screen` for the GPU. It takes how far something is to the right, to the bottom and
+    /// above the middle of a flat map in pixels, and 1. The columns come first.
+    pub fn matrix(&self, size: Size) -> [[f64; 4]; 4] {
+        let (sin, cos) = self.bearing.to_radians().sin_cos();
+        let (lean, flat) = self.pitch.to_radians().sin_cos();
+        let eye = eye(size);
+        let (right, up) = (2.0 / size.0, 2.0 / size.1);
+        // From 0 to 1, from the closest to the farthest
+        let deep = FARTHEST / (FARTHEST - CLOSEST);
+        // How far to the right, the bottom and away each of them goes
+        let column = |x: f64, y: f64, far: f64| [x * right, -y * up, far * deep, far];
+        [
+            column(cos, -sin * flat, sin * lean / eye),
+            column(sin, cos * flat, -cos * lean / eye),
+            column(0.0, -lean, -flat / eye),
+            [0.0, 0.0, deep * (1.0 - CLOSEST), 1.0],
+        ]
+    }
+
+    /// How much larger something at a place looks than in the middle of the window
+    pub fn nearness(&self, point: Point, size: Size) -> f64 {
+        if self.pitch == 0.0 {
+            return 1.0;
+        }
+        let x = point.x + (self.x - point.x).round();
+        self.nearness_of(Point { x, ..point }, size)
+    }
+
+    /// The same, for exactly this copy of the world
+    pub fn nearness_of(&self, point: Point, size: Size) -> f64 {
+        let scale = self.scale();
+        let at = ((point.x - self.x) * scale, (point.y - self.y) * scale);
+        let (_, down) = turned(at, -self.bearing);
+        1.0 / self.far(down, size).max(CLOSEST)
     }
 
     pub fn to_screen(&self, point: Point, size: Size) -> (f64, f64) {
         let scale = self.scale();
-        (
-            (point.x - self.x) * scale + size.0 / 2.0,
-            (point.y - self.y) * scale + size.1 / 2.0,
-        )
+        let at = ((point.x - self.x) * scale, (point.y - self.y) * scale);
+        self.project(at, size)
     }
 
     /// The same, for the copy of the world that is the closest
@@ -119,31 +217,64 @@ impl Camera {
 
     pub fn to_world(&self, at: (f64, f64), size: Size) -> Point {
         let scale = self.scale();
+        let (x, y) = self.unproject(at, size);
         Point {
-            x: self.x + (at.0 - size.0 / 2.0) / scale,
-            y: self.y + (at.1 - size.1 / 2.0) / scale,
+            x: self.x + x / scale,
+            y: self.y + y / scale,
         }
     }
 
-    /// Move what is shown by some pixels.
+    /// Move what is in the middle by some pixels.
     pub fn moved(&self, by: (f64, f64)) -> Self {
+        let by = (by.0, by.1 / self.pitch.to_radians().cos());
+        let (x, y) = turned(by, self.bearing);
         let scale = self.scale();
         Self {
-            x: self.x - by.0 / scale,
-            y: self.y - by.1 / scale,
-            zoom: self.zoom,
+            x: self.x - x / scale,
+            y: self.y - y / scale,
+            ..*self
+        }
+    }
+
+    /// Move what is at `from` to `to`.
+    pub fn dragged(&self, from: (f64, f64), to: (f64, f64), size: Size) -> Self {
+        match self.pitch == 0.0 {
+            true => self.moved((to.0 - from.0, to.1 - from.1)),
+            false => self.zoomed(self.zoom, from, to, size),
         }
     }
 
     /// Another zoom, with what is at `from` now at `to` then
     pub fn zoomed(&self, zoom: f64, from: (f64, f64), to: (f64, f64), size: Size) -> Self {
+        self.held(Self { zoom, ..*self }, from, to, size)
+    }
+
+    /// Turned and tilted around what is at `at`
+    pub fn turned(&self, bearing: f64, pitch: f64, at: (f64, f64), size: Size) -> Self {
+        let new = Self {
+            bearing,
+            pitch: pitch.clamp(0.0, STEEPEST),
+            ..*self
+        };
+        self.held(new.upright(), at, at, size)
+    }
+
+    /// The same, with the direction as a number from -180 to 180
+    pub fn upright(self) -> Self {
+        let bearing = (self.bearing + 180.0).rem_euclid(360.0) - 180.0;
+        // Numbers are rounded, but north is north.
+        let bearing = if bearing.abs() < 1e-6 { 0.0 } else { bearing };
+        Self { bearing, ..self }
+    }
+
+    /// `new`, but moved so that what is at `from` now is at `to` then
+    pub fn held(&self, new: Self, from: (f64, f64), to: (f64, f64), size: Size) -> Self {
         let held = self.to_world(from, size);
-        let new = Self { zoom, ..*self };
         let now = new.to_world(to, size);
         Self {
             x: new.x + held.x - now.x,
             y: new.y + held.y - now.y,
-            zoom,
+            ..new
         }
     }
 
@@ -177,6 +308,7 @@ impl Camera {
             x: (from.x + to.x) / 2.0,
             y: (from.y + to.y) / 2.0,
             zoom: zoom.clamp(Self::least(size), most.max(Self::least(size))),
+            ..Self::default()
         };
         camera.within(size)
     }
@@ -381,6 +513,111 @@ mod tests {
         assert!(close(near.0, 400.0));
     }
 
+    /// Tilted and turned, with the east at the top
+    fn tilted() -> Camera {
+        Camera {
+            bearing: 90.0,
+            pitch: STEEPEST,
+            ..Camera::at(Place::new(50.0, 10.0).unwrap(), 7.5)
+        }
+    }
+
+    #[test]
+    fn turned_and_tilted() {
+        let camera = Camera {
+            pitch: 0.0,
+            ..tilted()
+        };
+        let middle = (SIZE.0 / 2.0, SIZE.1 / 2.0);
+        let east = Point {
+            x: camera.x + 100.0 / camera.scale(),
+            y: camera.y,
+        };
+        let at = camera.to_screen(east, SIZE);
+        assert!(
+            close(at.0, middle.0) && close(at.1, middle.1 - 100.0),
+            "{at:?}"
+        );
+        let camera = tilted();
+        let far = camera.to_screen(east, SIZE).1;
+        assert!(
+            far < middle.1 && far > middle.1 - 50.0,
+            "it is seen from the side"
+        );
+        assert!(camera.nearness(east, SIZE) < 1.0);
+
+        // From the screen to the world and back, in all corners
+        for at in [(0.0, 0.0), (SIZE.0, 0.0), (0.0, SIZE.1), SIZE, middle] {
+            let point = camera.to_world(at, SIZE);
+            let back = camera.to_screen(point, SIZE);
+            assert!(
+                close(back.0, at.0) && close(back.1, at.1),
+                "{at:?} {back:?}"
+            );
+        }
+        let (from, to) = ((100.0, 80.0), (300.0, 500.0));
+        let point = camera.to_world(from, SIZE);
+        let moved = camera.dragged(from, to, SIZE).to_screen(point, SIZE);
+        assert!(close(moved.0, to.0) && close(moved.1, to.1));
+        let turned = camera.turned(200.0, 20.0, from, SIZE);
+        assert_eq!((turned.bearing, turned.pitch), (-160.0, 20.0));
+        let now = turned.to_screen(point, SIZE);
+        assert!(close(now.0, from.0) && close(now.1, from.1), "{now:?}");
+    }
+
+    #[test]
+    fn no_horizon() {
+        // However narrow the window is, there is ground at its top.
+        for size in [SIZE, (300.0, 1200.0), (2000.0, 400.0)] {
+            let camera = tilted();
+            let top = camera.to_world((size.0 / 2.0, 0.0), size);
+            let near = camera.nearness(top, size);
+            assert!(near > 0.4, "{size:?}: {near}");
+        }
+        // Above it, there is an end, too.
+        let sky = tilted().to_world((400.0, -1e6), SIZE);
+        assert!(sky.x.is_finite() && sky.y.is_finite());
+        // What is behind us isn't in front of us.
+        let camera = tilted();
+        let behind = Point {
+            x: camera.x - 5000.0 / camera.scale(),
+            y: camera.y,
+        };
+        assert!(camera.to_screen(behind, SIZE).1 > SIZE.1);
+    }
+
+    #[test]
+    fn the_same_for_the_gpu() {
+        for camera in [
+            Camera {
+                bearing: 33.0,
+                pitch: 40.0,
+                ..tilted()
+            },
+            tilted(),
+        ] {
+            let matrix = camera.matrix(SIZE);
+            let times = |v: [f64; 4]| {
+                [0, 1, 2, 3].map(|row| (0..4).map(|i| matrix[i][row] * v[i]).sum::<f64>())
+            };
+            let [x, y] = [120.0, -70.0];
+            let [right, up, deep, far] = times([x, y, 0.0, 1.0]);
+            let scale = camera.scale();
+            let point = Point {
+                x: camera.x + x / scale,
+                y: camera.y + y / scale,
+            };
+            let at = camera.to_screen(point, SIZE);
+            assert!(close((right / far + 1.0) / 2.0 * SIZE.0, at.0));
+            assert!(close((1.0 - up / far) / 2.0 * SIZE.1, at.1));
+            assert!(close(1.0 / far, camera.nearness(point, SIZE)));
+            assert!((0.0..1.0).contains(&(deep / far)));
+            // What is above that is further up on the screen, and closer.
+            let [_, high_up, high_deep, high_far] = times([x, y, 50.0, 1.0]);
+            assert!(high_up / high_far > up / far && high_deep / high_far < deep / far);
+        }
+    }
+
     #[test]
     fn edges() {
         assert!(close(Camera::least((900.0, 1024.0)), 2.0));
@@ -389,6 +626,7 @@ mod tests {
             x: 0.2,
             y: 0.01,
             zoom: 2.0,
+            ..Camera::default()
         };
         let within = camera.within((900.0, 512.0));
         assert!(close(within.y, 0.25) && close(within.x, 0.2));

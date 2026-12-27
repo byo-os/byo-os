@@ -96,6 +96,7 @@ impl Test {
             part: Part::Ground,
             generation: self.maps.drawing,
             picture: Some(picture),
+            walls: None,
         });
         (self.take)()
     }
@@ -757,6 +758,96 @@ fn buildings_with_walls() {
     assert!(wanted(&t).is_some());
     t.maps.open("geo:63.419,-19.005?z=15");
     assert!(wanted(&t).is_none(), "from far away, they are flat");
+}
+
+/// The village, with a GPU that draws when the test says so
+fn with_gpu() -> Test {
+    let mut t = village();
+    t.maps.stage = Stage::idle();
+    t.maps.learn_stage(stage::News::Ready);
+    (t.take)();
+    t
+}
+
+impl Test {
+    /// Give it the picture that it wants, and then the next frame.
+    fn drawn(&mut self) -> String {
+        let shot = self.maps.stage.wanted().expect("it wants one").clone();
+        let props = vec![val("frame", "1")];
+        let drawn = Drawn { shot, props };
+        self.maps.learn_stage(stage::News::Drawn(drawn));
+        let out = (self.take)();
+        self.send(".frame 100 time=1000000 refresh=16666");
+        out
+    }
+}
+
+#[test]
+fn turning() {
+    let mut t = with_gpu();
+    let out = t.drawn();
+    assert!(out.contains("+buffer scene-pixels"), "{out}");
+    assert!(out.contains("?frame "), "{out}");
+    assert!(!out.contains("do-compass"), "{out}");
+    assert!(!t.maps.stage.is_drawing(), "nothing has changed");
+    let out = t.send("!pointerdown 0 map x=500 y=300 button=2");
+    assert!(out.contains("handled=true capture=true"), "{out}");
+    let out = t.send("!pointermove 0 map x=600 y=200");
+    assert!(!out.contains("do-compass"), "it isn't drawn yet: {out}");
+    let camera = t.maps.mover.camera;
+    assert!((camera.bearing - 40.0).abs() < 1e-6 && (camera.pitch - 30.0).abs() < 1e-6);
+    let out = t.drawn();
+    assert!(out.contains("+view do-compass"), "together with it: {out}");
+    let out = t.send("!pointerup 0 map x=600 y=200 button=2");
+    assert!(!out.contains("+popup"), "{out}");
+    t.send("!pointerdown 1 do-compass");
+    assert!(t.maps.mover.camera.is_flat());
+    assert!(t.drawn().contains("-view do-compass"));
+
+    let out = t.send("!pointerdown 2 map x=500 y=300 button=2 client-x=1 client-y=1");
+    assert!(!out.contains("+popup"), "{out}");
+    let out = t.send("!pointerup 1 map x=501 y=300 button=2 client-x=1 client-y=1");
+    assert!(out.contains("+popup popup"), "{out}");
+    t.send("!keydown 0 map key=ArrowUp mod-shift !activate 0 menu-turn-right");
+    let camera = t.maps.mover.camera;
+    assert!((camera.pitch - TILT).abs() < 1e-6 && (camera.bearing - TURN).abs() < 1e-6);
+}
+
+#[test]
+fn if_the_gpu_fails() {
+    let mut t = with_gpu();
+    t.drawn();
+    t.send("!activate 0 menu-tilt-more");
+    let failed = stage::News::Failed("it is gone".into());
+    t.maps.learn_stage(failed);
+    let out = (t.take)();
+    assert!(out.contains("-buffer scene-pixels"), "{out}");
+    assert!(t.maps.mover.camera.is_flat() && !t.maps.mover.can_turn);
+    assert!(t.maps.skyline.wanted().is_some());
+    // As it was
+    let out = t.send("!pointerdown 0 map x=500 y=300 button=2");
+    assert!(out.contains("+popup popup"), "{out}");
+    t.send("!activate 1 menu-tilt-more");
+    assert!(t.maps.mover.camera.is_flat());
+
+    let mut t = with_gpu();
+    t.drawn();
+    let error = "error=not-found";
+    for i in 0..4 {
+        assert!(t.maps.stage.is_on());
+        t.send(&format!(".release scene-pixels frame={i} {error}"));
+    }
+    assert!(!t.maps.stage.is_on());
+}
+
+#[test]
+fn colors() {
+    assert_eq!(read_color("#3b82f6"), Some(ACCENT));
+    assert_eq!(read_color("#3b82f680"), Some(ACCENT));
+    assert_eq!(read_color("red"), None);
+    let mut t = Test::new();
+    t.send("+theme c:light accent='#ff0000' +theme c:dark accent='#010203' current");
+    assert_eq!(t.maps.accent, [1, 2, 3]);
 }
 
 #[test]

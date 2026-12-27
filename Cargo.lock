@@ -2770,16 +2770,19 @@ dependencies = [
 name = "byo-maps"
 version = "0.1.0"
 dependencies = [
+ "ash",
  "byo",
  "byo-kit",
  "flate2",
  "jiff",
+ "libc",
  "memmap2",
  "serde_json",
  "tiny-skia 0.12.0",
  "tokio",
  "tracing",
  "tracing-subscriber",
+ "wgpu",
  "zbus",
 ]
 
@@ -8386,6 +8389,7 @@ dependencies = [
  "smallvec",
  "static_assertions",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
  "web-sys",
  "wgpu-core",
  "wgpu-hal",

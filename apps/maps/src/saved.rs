@@ -143,6 +143,7 @@ pub fn start(saved: &Saved) -> Camera {
             x: 0.5,
             y: 0.36,
             zoom: 2.0,
+            ..Camera::default()
         },
     }
 }

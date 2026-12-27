@@ -7,7 +7,8 @@
 use std::ops::Range;
 use std::sync::{Arc, Mutex};
 
-use crate::geo::Camera;
+use crate::geo::{self, Camera};
+use crate::mesh::{around, is_cut};
 use crate::mvt::EXTENT;
 use crate::shapes::{House, Shapes};
 use crate::style::{Ink, SHADOWS, Theme};
@@ -20,17 +21,15 @@ pub const FROM: f64 = 15.5;
 const GROWN: f64 = 16.0;
 /// How much is drawn around the window, so that it is there already while the map moves
 pub const MARGIN: f64 = 64.0;
-/// How far above the ground one looks from, compared to how far the corners of the window are from each other
-const EYE: f64 = 1.1;
 /// How far roofs are moved for each bit that they are high, if all are moved the same way
-const SLANT: f32 = 0.4;
+pub const SLANT: f32 = 0.4;
 /// The same for shadows, to the right and to the bottom
-const SHADOW: f32 = 0.3;
+pub const SHADOW: f32 = 0.3;
 /// A shadow is drawn in squares of so many pixels, and blurred.
 const CELL: f64 = 2.0;
 /// How wide the edge of a roof is, in pixels. Those of houses that are smaller than the second one would only be a blot.
-const LINE: f64 = 0.8;
-const SMALL: f64 = 5.0;
+pub const LINE: f64 = 0.8;
+pub const SMALL: f64 = 5.0;
 /// So many rows of the picture are drawn at a time.
 const ROWS: usize = 32;
 const THREADS: usize = 4;
@@ -79,6 +78,12 @@ impl Quality {
     }
 }
 
+/// How much of their height houses have already
+pub fn growth(zoom: f64) -> f64 {
+    let share = ((zoom - FROM) / (GROWN - FROM)).clamp(0.0, 1.0);
+    share * share * (3.0 - 2.0 * share)
+}
+
 impl Scene {
     /// How large the picture is in its own pixels
     pub fn pixels(&self, quality: Quality) -> (usize, usize) {
@@ -101,15 +106,8 @@ impl Scene {
         self.scale / f64::from(quality.divider)
     }
 
-    /// How much of their height houses have already
-    fn growth(&self) -> f64 {
-        let share = (self.camera.zoom - FROM) / (GROWN - FROM);
-        let share = share.clamp(0.0, 1.0);
-        share * share * (3.0 - 2.0 * share)
-    }
-
     fn eye(&self) -> f64 {
-        (self.size.0.hypot(self.size.1) * EYE).max(1.0)
+        geo::eye(self.size)
     }
 }
 
@@ -129,7 +127,7 @@ impl Projection {
         Self {
             middle: [along(scene.middle.0), along(scene.middle.1)],
             eye: (eye * density) as f32,
-            meter: (scene.growth() / scene.camera.meters() / eye) as f32,
+            meter: (growth(scene.camera.zoom) / scene.camera.meters() / eye) as f32,
             slant: scene
                 .is_slanted
                 .then_some([0.0, -SLANT * (eye * density) as f32]),
@@ -291,12 +289,6 @@ fn fill(
 
 fn solid([r, g, b]: [u8; 3]) -> u32 {
     u32::from_be_bytes([255, r, g, b])
-}
-
-/// Whether this isn't really where a house ends, but where the data of a tile does
-fn is_cut(from: [i16; 2], to: [i16; 2]) -> bool {
-    let is_outside = |at: i16| !(0.0..=EXTENT).contains(&f64::from(at));
-    (0..2).any(|i| from[i] == to[i] && is_outside(from[i]))
 }
 
 /// The shadow on the ground. Its squares stay where they are on the map while that moves, or its edges would tremble.
@@ -519,12 +511,6 @@ impl Builder {
     }
 }
 
-/// The lines between the points of a ring, also the one back to its start
-fn around(ring: &[[i16; 2]]) -> impl Iterator<Item = ([i16; 2], [i16; 2])> {
-    let next = ring.iter().cycle().skip(1);
-    ring.iter().copied().zip(next.copied())
-}
-
 /// The memory that a thread needs for some rows
 struct Band {
     /// How high it is at each sample, and its color
@@ -705,6 +691,7 @@ mod tests {
                 x: at(x),
                 y: at(y),
                 zoom: 17.0,
+                ..Camera::default()
             },
             size: (400.0, 300.0),
             middle: (200.0, 150.0),
@@ -833,11 +820,11 @@ mod tests {
     #[test]
     fn they_grow() {
         let mut scene = scene(2048.0, 2048.0);
-        assert_eq!(scene.growth(), 1.0);
+        assert_eq!(growth(scene.camera.zoom), 1.0);
         scene.camera.zoom = 15.75;
-        assert_eq!(scene.growth(), 0.5);
+        assert_eq!(growth(scene.camera.zoom), 0.5);
         scene.camera.zoom = FROM;
-        assert_eq!(scene.growth(), 0.0);
+        assert_eq!(growth(scene.camera.zoom), 0.0);
         let data = [(
             TILE,
             tile_of(vec![house(&[&square([2348, 1948, 2648, 2148])], 60.0)]),
@@ -883,6 +870,7 @@ mod tests {
                         x: (VILLAGE.x as f64 + 0.11) / count,
                         y: (VILLAGE.y as f64 + 0.23) / count,
                         zoom,
+                        ..Camera::default()
                     },
                     size: (1000.0, 680.0),
                     middle: (500.0, 340.0),
