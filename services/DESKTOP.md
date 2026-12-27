@@ -195,8 +195,9 @@ apps are in the list `apps` of the domain `dock`, and `dock-entry` objects have 
 ```
 
 - `type` is `separator`, `checkbox` or `radio`, the latter two with `checked` if they are.
+- One can press where a menu opens, move to an item, and release there, or click both.
 - An item with the flag `alternate` is only there while someone holds Alt or ⌥, in the place of the
-  one before it: “Delete for good…” for “Move to trash”. With `alternate=more`, it is there as well.
+  one before it: “Delete Immediately” for “Move to Trash”. With `alternate=more`, it is there as well.
 - `disabled` ones are shown, but can't be chosen.
 - `icon` and `shortcut` are only there to be shown. An `icon` is a picture such as `$img(3)`, or names as for an
   [`icon`](icons/ICONS.md).
@@ -240,7 +241,7 @@ none, which anyone can write. Those of apps with GTK and Qt come from
 ### Edit and Window
 
 [`byo-menus`](menus/MENUS.md) makes these two for every app, so no app has to write them. Edit has Undo, Redo, Cut, Copy, Paste,
-Paste and match style, Delete, Select all, and Emoji and symbols. Window has the size and place of the window, spaces, tabs, and
+Paste and Match Style, Delete, Select All, and Emoji & Symbols. Window has the size and place of the window, spaces, tabs, and
 all windows of the app. An app that has something to add names its own titles with `standard`, and what takes the place of
 an item that is there anyway:
 
@@ -365,8 +366,8 @@ answers with an event. So it can also be on another machine, or not be allowed t
 files:
 
 ```
-+file-dialog open mode=open title="Open a picture" filters="Pictures:*.png *.jpg;All:*"
-!select 0 open paths="/home/ana/a.png" filter=Pictures
++file-dialog open mode=open title="Open Image" filters="Images:*.png *.jpg;All files:*"
+!select 0 open paths="/home/ana/a.png" filter=Images
 ```
 
 `byo-files` claims the type. It also has views of folders for apps. See

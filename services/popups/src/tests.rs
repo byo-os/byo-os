@@ -290,3 +290,47 @@ fn icons() {
     // Its text begins where the others do.
     has(&out, "+view p1-l0-i2-icon class=\"w-4 h-4 shrink-0\"");
 }
+
+#[test]
+fn press_move_and_release() {
+    let at = |x: i32, y: i32| format!("client-x={x} client-y={y}");
+    // Straight to an item
+    let mut t = start();
+    t.send(MENU);
+    t.send(&format!("!pointermove 0 p1 {}", at(100, 195)));
+    t.send(&format!("!pointerenter 0 p1-l0-i0 {}", at(110, 215)));
+    let out = t.send(&format!("!pointerup 0 p1-l0-i0 {}", at(110, 215)));
+    has(&out, "!activate 0 a:one");
+
+    // Released where it was pressed, or on what can't be chosen: it stays.
+    let mut t = start();
+    t.send(MENU);
+    t.send(&format!("!pointerenter 0 p1-l0-i0 {}", at(101, 205)));
+    let out = t.send(&format!("!pointerup 0 p1-l0-i0 {}", at(102, 205)));
+    has_not(&out, "!activate");
+    let out = t.send(&format!("!pointerup 1 p1-l0-i2 {}", at(130, 250)));
+    has_not(&out, "!activate");
+    // A click after that is only one.
+    let click = "!pointerdown 0 p1-l0-i0 !pointerup 2 p1-l0-i0 !click 0 p1-l0-i0";
+    let out = t.send(click);
+    assert_eq!(out.matches("!activate").count(), 1, "{out}");
+
+    // Pressed on one, and released on another, or after a while
+    let mut t = start();
+    t.send(MENU);
+    let out = t.send("!pointerdown 0 p1-l0-i0 !pointerup 0 p1-l0-i4");
+    has(&out, "!activate 0 a:two");
+    let mut t = start();
+    t.send(MENU);
+    t.send(&format!("!pointerenter 0 p1-l0-i0 {}", at(101, 205)));
+    t.now += HOLD;
+    let out = t.send(&format!("!pointerup 0 p1-l0-i0 {}", at(101, 205)));
+    has(&out, "!activate 0 a:one");
+
+    // Next to it
+    let mut t = start();
+    t.send(MENU);
+    t.send(&format!("!pointermove 0 p1 {}", at(100, 195)));
+    let out = t.send(&format!("!pointerup 0 p1 {}", at(500, 195)));
+    has(&out, "!close 0 a:p");
+}

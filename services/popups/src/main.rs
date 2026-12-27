@@ -23,6 +23,10 @@ use place::{Point, Rect};
 /// so long, they mean that.
 const PATIENCE: Duration = Duration::from_millis(300);
 
+/// Someone who holds a button for so long, or moves so far, wants to choose something by releasing it.
+const HOLD: Duration = Duration::from_millis(300);
+const STILL: f64 = 5.0;
+
 /// Where the pointer was so long ago says where it is going.
 const TRAIL: Duration = Duration::from_millis(100);
 
@@ -76,6 +80,10 @@ struct Popup {
     next: Option<(Instant, usize, usize)>,
     /// Where the pointer was lately
     trail: VecDeque<(Instant, Point)>,
+    /// When and where the pointer was here first
+    first: Option<(Instant, Point)>,
+    /// The item that a button was pressed on
+    pressed: Option<(usize, usize)>,
     /// The menus next to it if it is one of a menu bar, and where their names are.
     bar: Vec<(String, Option<Rect>)>,
     /// Which of them it is
@@ -227,6 +235,8 @@ impl Popups {
             is_closed: false,
             next: None,
             trail: VecDeque::new(),
+            first: None,
+            pressed: None,
             bar: bar.clone(),
             at: at.clone(),
         });
@@ -321,12 +331,51 @@ impl Popups {
             byo_kit::props::number(props, "client-y")?,
         );
         let popup = self.popup(number)?;
+        popup.first.get_or_insert((now, point));
         // One that has been there for long is as good as one that came just now.
         while popup.trail.len() > 1 && now.duration_since(popup.trail[1].0) >= TRAIL {
             popup.trail.pop_front();
         }
         popup.trail.push_back((now, point));
         Some(point)
+    }
+
+    /// A button was released that opened the menu when it was pressed, and was held since. Without a movement or some time, it
+    /// was a click, after which the menu stays.
+    fn is_held(&mut self, number: u32, props: &[Prop], now: Instant) -> Option<Point> {
+        let to = self.follow(number, props, now)?;
+        let (since, from) = self.popup(number)?.first?;
+        let has_moved = (to.0 - from.0).hypot(to.1 - from.1) > STILL;
+        (has_moved || now.duration_since(since) >= HOLD).then_some(to)
+    }
+
+    /// Choose what the button was released on, unless it was also pressed there. That is a click, which comes next.
+    fn release(&mut self, number: u32, at: (usize, usize), props: &[Prop], now: Instant) {
+        let pressed = self.popup(number).and_then(|p| p.pressed.take());
+        let is_drag = match pressed {
+            Some(pressed) => pressed != at,
+            None => self.is_held(number, props, now).is_some(),
+        };
+        if is_drag {
+            self.choose(number, at.0, at.1);
+        }
+    }
+
+    /// The button was released next to the menu. It stays if that was where it was opened.
+    fn release_outside(&mut self, number: u32, props: &[Prop], now: Instant) {
+        let pressed = self.popup(number).and_then(|p| p.pressed.take());
+        let Some(point) = self.is_held(number, props, now) else {
+            return;
+        };
+        let Some(popup) = self.popup(number) else {
+            return;
+        };
+        let bar = popup.bar.iter().filter_map(|(_, r)| *r);
+        let opener = popup.levels.first().and_then(|l| l.anchor);
+        let is_there = bar.chain(opener).any(|r| r.has(point));
+        if pressed.is_none() && !is_there {
+            self.close(number, "dismissed");
+        }
     }
 
     /// Show the menu next to it in the menu bar.
@@ -430,6 +479,15 @@ impl Popups {
         match (kind, level, index) {
             ("keyup", ..) => {}
             ("pointerdown", None, _) => self.close(popup, "dismissed"),
+            ("pointerdown", Some(level), Some(index)) => {
+                if let Some(open) = self.popup(popup) {
+                    open.pressed = Some((level, index));
+                }
+            }
+            ("pointerup", Some(level), Some(index)) => {
+                self.release(popup, (level, index), props, now);
+            }
+            ("pointerup", None, _) => self.release_outside(popup, props, now),
             ("pointermove", None, _) => {
                 let point = self.follow(popup, props, now);
                 let open = self.popup(popup);
