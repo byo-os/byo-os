@@ -2,8 +2,8 @@
 //!
 //! The buttons are three dots, until someone points at them. Then they grow into a cross, a
 //! triangle and a circle on a tray: bad, elsewhere and good, in the colors of our logo. The
-//! triangle points to where a window goes, which is the dock. The bar at the bottom turns into
-//! the same tray, with places for the window.
+//! triangle points to where a window goes, which is the dock. Only windows in the full screen have the
+//! bar at the bottom, see `swipe.rs`.
 
 use std::io::{self, Write};
 
@@ -49,10 +49,6 @@ const YELLOW: Ink = Ink {
 const GREEN: Ink = Ink {
     dark: "[#00e600]",
     light: "[#00a82d]",
-};
-const PLAIN: Ink = Ink {
-    dark: "white",
-    light: "zinc-700",
 };
 
 impl Ink {
@@ -150,9 +146,45 @@ pub struct Look {
     /// Also windows with our buttons on top of their content have a title bar instead.
     pub has_titlebars: bool,
     pub sizes: Sizes,
-    /// There is a bar at the bottom.
+    pub toolbars: Toolbars,
+    /// There is a bar at the bottom in the full screen.
     pub has_handle: bool,
     pub dock: Side,
+}
+
+/// How high the toolbars of apps are, in whole pixels
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Toolbars([u16; 3]);
+
+/// What apps call these in `bar-height`. Themes add `-size`.
+const TOOLBARS: [&str; 3] = ["toolbar", "toolbar-md", "toolbar-sm"];
+
+impl Default for Toolbars {
+    fn default() -> Self {
+        // The same as in the compositor
+        Self([52, 48, 44])
+    }
+}
+
+impl Toolbars {
+    /// Which one an app means
+    pub fn kind(name: &str) -> Option<usize> {
+        TOOLBARS.iter().position(|n| *n == name)
+    }
+
+    pub fn height(self, kind: usize) -> f64 {
+        self.0[kind].into()
+    }
+
+    fn read(size: impl Fn(&str) -> Option<f64>) -> Self {
+        let mut all = Self::default();
+        for (height, name) in all.0.iter_mut().zip(TOOLBARS) {
+            if let Some(size) = size(&format!("{name}-size")) {
+                *height = size.clamp(24.0, 200.0).round() as u16;
+            }
+        }
+        all
+    }
 }
 
 /// How large what there is around the content is, in whole pixels
@@ -240,6 +272,10 @@ impl Look {
             buttons,
             signs,
             sizes: Sizes::read(signs, number),
+            toolbars: Toolbars::read(|name| {
+                let size = text(appearance?, name).parse::<f64>().ok();
+                size.filter(|n| n.is_finite())
+            }),
             title_left: value("window-title") == "left",
             has_titlebars: value("titlebars") == "always",
             ..Self::default()
@@ -272,6 +308,12 @@ impl Look {
         self.signs != Signs::Dots
     }
 
+    /// The sides of the frame are there to move the window, like its title bar. It is resized at the
+    /// corners.
+    pub fn frame_moves(&self) -> bool {
+        self.signs == Signs::Boxes
+    }
+
     /// Whether the frames of windows have the same parts. Then only props of these change.
     pub fn is_built_like(&self, other: &Self) -> bool {
         let parts = |look: &Self| {
@@ -295,7 +337,7 @@ pub struct Group {
     tray: &'static str,
     is_right: bool,
     /// From left to right
-    buttons: Vec<&'static str>,
+    pub buttons: Vec<&'static str>,
 }
 
 /// What someone does with the controls of a window
@@ -311,22 +353,11 @@ pub struct Use {
     pub skips_click: bool,
     /// The button that the pointer is at is pressed.
     pub is_down: bool,
-    /// The bar at the bottom has turned into buttons.
-    pub has_menu: bool,
     /// Someone has clicked where the content does nothing with it.
     pub was_clicked: bool,
     /// Another window was active when something in this one was pressed.
     pub was_behind: bool,
 }
-
-/// The names of the buttons in the menu, which are others than those at the top
-pub const MENU: [(&str, &str); 5] = [
-    ("menuclose", "close"),
-    ("menuminimize", "minimize"),
-    ("menumaximize", "maximize"),
-    ("menuleft", "left"),
-    ("menuright", "right"),
-];
 
 /// How much of the edges and corners is covered
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -367,21 +398,25 @@ impl Window {
             buttons: buttons.iter().copied().filter(|b| self.shows(b)).collect(),
         };
         match self.look.buttons {
-            // An app only leaves a single place for them.
+            // An app only leaves a single place for them, which is at the right then.
             Buttons::Split if !self.has_place() => {
+                let others = match self.look.signs {
+                    Signs::Squares => ["minimize", "maximize"],
+                    _ => ["maximize", "minimize"],
+                };
                 let mut groups = vec![
                     group("buttons", "tray", false, &["close"]),
-                    group("buttons2", "tray2", true, &["maximize", "minimize"]),
+                    group("buttons2", "tray2", true, &others),
                 ];
                 groups.retain(|group| !group.buttons.is_empty());
                 groups
             }
             // As far from the edge as they are dangerous
-            Buttons::Right => {
+            Buttons::Right | Buttons::Split => {
                 let buttons = ["minimize", "maximize", "close"];
                 vec![group("buttons", "tray", true, &buttons)]
             }
-            _ => {
+            Buttons::Left => {
                 let buttons = ["close", "minimize", "maximize"];
                 vec![group("buttons", "tray", false, &buttons)]
             }
@@ -396,14 +431,14 @@ impl Window {
 
     /// The app draws the title bar, and has left a place in it for our buttons.
     pub fn has_place(&self) -> bool {
-        (self.is_undecorated() || self.is_sheet()) && self.place.is_some()
+        (self.is_undecorated() || self.is_sheet()) && self.place.is_some() && !self.has_full_bar()
     }
 
-    /// The height of the part at the top of the content where our buttons usually are. Windows can be
-    /// dragged there, and sheets hang below it.
+    /// The height of the part at the top of the content where our buttons usually are. Sheets hang
+    /// below it.
     pub fn toolbar(&self) -> f64 {
         match self.decorations == Decorations::Overlay && self.mode != Mode::Fullscreen {
-            true => self.bar_height,
+            true => self.bar_height(),
             false => 0.0,
         }
     }
@@ -420,12 +455,26 @@ impl Window {
     pub fn has_handle(&self) -> bool {
         self.look.has_handle
             && self.decorations == Decorations::Overlay
+            && self.mode == Mode::Fullscreen
             && self.size.w >= HANDLE_FITS
+    }
+
+    /// In the full screen, it has a title bar for as long as the menu bar is shown, right below that.
+    pub fn has_full_bar(&self) -> bool {
+        self.below > 0.0 && self.mode == Mode::Fullscreen && !self.is_sheet()
+    }
+
+    /// The height of what the buttons are in, or 0 if they aren't shown
+    fn around_buttons(&self) -> f64 {
+        match self.has_full_bar() {
+            true => self.look.bar(),
+            false => self.bar().max(self.strip()),
+        }
     }
 
     /// How far the buttons are from the edge above them
     fn inset(&self) -> f64 {
-        let height = self.bar().max(self.strip());
+        let height = self.around_buttons();
         let (_, button) = self.look.button();
         ((height - button) / 2.0).floor().max(0.0)
     }
@@ -443,7 +492,7 @@ impl Window {
 
     /// How far they are from the edge at the side
     fn side_inset(&self) -> f64 {
-        match self.bar() > 0.0 {
+        match self.bar() > 0.0 || self.has_full_bar() {
             true if self.look.signs == Signs::Boxes => 4.0,
             // Small buttons in a high title bar would leave no space for the title otherwise.
             true => self.inset().min(MOST_ASIDE),
@@ -500,6 +549,7 @@ impl Window {
     /// The part that the buttons are in
     pub fn controls_in(&self) -> Option<&'static str> {
         match self.decorations {
+            _ if self.has_full_bar() => Some("fullbar"),
             _ if self.bar() > 0.0 => Some("bar"),
             Decorations::Overlay => Some("root"),
             _ if self.has_place() => Some("root"),
@@ -542,7 +592,7 @@ impl Window {
             ),
             None => (aside - left, inset - up),
         };
-        let hidden = match place.is_some() || self.bar().max(self.strip()) > 0.0 {
+        let hidden = match place.is_some() || self.around_buttons() > 0.0 {
             true => "",
             false => "hidden",
         };
@@ -611,7 +661,7 @@ impl Window {
                 false => -(i as f64),
             };
             let shift = if is_open { 0.0 } else { steps * (CELL - DOTS) };
-            self.draw_button(em, button, button, shift)?;
+            self.draw_button(em, button, shift)?;
         }
         Ok(())
     }
@@ -620,20 +670,17 @@ impl Window {
     fn draw_button<W: Write>(
         &self,
         em: &mut Emitter<W>,
-        name: &str,
         action: &str,
         shift: f64,
     ) -> io::Result<()> {
-        let part = |rest: &str| format!("{}-{name}{rest}", self.prefix);
-        let is_menu = name != action;
-        let is_open = self.usage.is_open || is_menu;
+        let part = |rest: &str| format!("{}-{action}{rest}", self.prefix);
+        let is_open = self.usage.is_open;
         let is_at = self.usage.at == Some(action) && is_open;
         // The one that the pointer is at gets a bubble in its color, which gets stronger when it is pressed.
         let color = match action {
             "close" => PINK,
             "minimize" => YELLOW,
-            "maximize" => GREEN,
-            _ => PLAIN,
+            _ => GREEN,
         };
         let back = match (is_at, self.usage.is_down) {
             (true, false) => format!("{} bubble", color.class("bg", 20)),
@@ -644,10 +691,7 @@ impl Window {
         let cell = [
             Prop::val(
                 "class",
-                format!(
-                    "relative {} h-full shrink-0 items-center justify-center",
-                    if is_menu { "w-7" } else { "w-[22px]" }
-                ),
+                "relative w-[22px] h-full shrink-0 items-center justify-center",
             ),
             Prop::val(
                 "events",
@@ -656,29 +700,24 @@ impl Window {
         ];
         let moves = "transition-all duration-200 ease-out pointer-events-none";
         em.upsert_with("view", &part(""), &cell, |em| {
-            let place = match is_menu {
-                true => "left-0 top-0 w-7 h-7",
-                false => "left-px top-[2px] w-5 h-5",
-            };
             let class = format!(
-                "absolute {place} rounded-full {back} transition-all duration-100 pointer-events-none"
+                "absolute left-px top-[2px] w-5 h-5 rounded-full {back} transition-all duration-100 \
+                 pointer-events-none"
             );
             em.upsert("view", &part("back"), &[Prop::val("class", class)])?;
-            if !is_menu {
-                let color = match self.active {
-                    _ if is_open => "scale-0 bg-fg-muted/0",
-                    true => "skin-window-dot skin-window-dot-active",
-                    false => "skin-window-dot",
-                };
-                let dot = [
-                    Prop::val(
-                        "class",
-                        format!("absolute left-[7px] top-2 w-2 h-2 rounded-full {color} {moves}"),
-                    ),
-                    Prop::val("translate-x", shift.to_string()),
-                ];
-                em.upsert("view", &part("dot"), &dot)?;
-            }
+            let look = match self.active {
+                _ if is_open => "scale-0 bg-fg-muted/0",
+                true => "skin-window-dot skin-window-dot-active",
+                false => "skin-window-dot",
+            };
+            let dot = [
+                Prop::val(
+                    "class",
+                    format!("absolute left-[7px] top-2 w-2 h-2 rounded-full {look} {moves}"),
+                ),
+                Prop::val("translate-x", shift.to_string()),
+            ];
+            em.upsert("view", &part("dot"), &dot)?;
             let turned = match action {
                 "minimize" => self.look.dock.angle(),
                 _ => 0,
@@ -710,7 +749,6 @@ impl Window {
     pub fn draw_handle<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let is_shown = self.has_handle();
-        let is_open = self.usage.has_menu && is_shown;
         let hidden = if is_shown { "" } else { "hidden" };
         let around = [Prop::val(
             "class",
@@ -720,47 +758,33 @@ impl Window {
         )];
         em.upsert_with("view", &part("swipe"), &around, |em| {
             // Fingers need more than what one sees.
-            let (class, events) = match is_open {
-                true => ("w-52 h-full pb-2", "pointerdown"),
-                false => ("w-44 h-6 pb-[7px]", "pointerdown,click,pointerenter"),
-            };
             let handle = [
                 Prop::val(
                     "class",
-                    format!("flex-row items-end justify-center pointer-events-auto {class}"),
+                    "flex-row items-end justify-center pointer-events-auto w-44 h-6 pb-[7px]",
                 ),
-                Prop::val("events", events),
+                Prop::val(
+                    "events",
+                    "pointerdown,pointerenter,pointermove,pointerup,lostpointercapture",
+                ),
             ];
             em.upsert_with("view", &part("handle"), &handle, |em| {
-                let look = match is_open {
-                    true => format!("w-[204px] h-9 p-1 {TRAY_LOOK}"),
-                    // It can be seen on anything, but doesn't have to be all the time.
-                    false => {
-                        let color = match self.rests {
-                            true => "skin-window-handle skin-window-handle-resting",
-                            false => "skin-window-handle",
-                        };
-                        format!("w-32 h-[5px] p-0 {color} bubble-0 mirror-0")
-                    }
+                // It can be seen on anything, but doesn't have to be all the time.
+                let look = match self.rests {
+                    true => "skin-window-handle skin-window-handle-resting",
+                    false => "skin-window-handle",
                 };
                 let line = if self.rests { "0.12" } else { "0.4" };
                 let pill = [
-                    Prop::val("class", format!("flex-row justify-center gap-2 rounded-full overflow-clip transition-all duration-200 ease-out {look}")),
+                    Prop::val(
+                        "class",
+                        format!(
+                            "w-32 h-[5px] rounded-full transition-all duration-200 ease-out {look}"
+                        ),
+                    ),
                     Prop::val("outline", format!("hairline rgba(0,0,0,{line})")),
                 ];
-                em.upsert_with("view", &part("pill"), &pill, |em| {
-                    let shown = if is_open { "" } else { "hidden" };
-                    let props = [Prop::val("class", format!("flex-row gap-2 h-7 shrink-0 {shown}"))];
-                    em.upsert_with("view", &part("menu"), &props, |em| {
-                        for (name, action) in MENU {
-                            let can = self.resizable || matches!(action, "close" | "minimize");
-                            if can {
-                                self.draw_button(em, name, action, 0.0)?;
-                            }
-                        }
-                        Ok(())
-                    })
-                })
+                em.upsert("view", &part("pill"), &pill)
             })
         })
     }
@@ -810,29 +834,13 @@ fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
                 line("c", 16.0, (-x, up + y), 60),
             ]
         }
-        "maximize" => {
+        _ => {
             vec![class(
                 "a",
                 &format!(
                     "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-2 {border} {fades}"
                 ),
             )]
-        }
-        // Half of a screen
-        side => {
-            let at = if side == "left" { "left-0" } else { "right-0" };
-            vec![
-                class(
-                    "a",
-                    &format!(
-                        "absolute left-[-3px] top-0 w-[18px] h-3 rounded-[3px] border-[1.5px] {border}"
-                    ),
-                ),
-                class(
-                    "b",
-                    &format!("absolute top-[3px] w-[5px] h-[6px] rounded-[1px] {fill} {at}"),
-                ),
-            ]
         }
     }
 }

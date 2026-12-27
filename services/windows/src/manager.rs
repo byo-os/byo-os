@@ -26,12 +26,16 @@ const MENU: &str = "window-menu";
 const HOVERS: Duration = Duration::from_millis(1000);
 const PRESSES: Duration = Duration::from_millis(450);
 
-/// The corners of the screen, as in the names of their settings, and where they are
+/// How long the buttons of a window stay after their menu is closed, as the pointer may still be there
+const STAYS: Duration = Duration::from_millis(150);
+
+/// The corners of the screen, as in the names of their settings, and where they are. They begin outside of it,
+/// as the pointer can be at exactly 0, and a view doesn't get what is right on its own edge.
 const CORNERS: [(&str, &str); 4] = [
-    ("top-left", "left-0 top-0"),
-    ("top-right", "right-0 top-0"),
-    ("bottom-left", "left-0 bottom-0"),
-    ("bottom-right", "right-0 bottom-0"),
+    ("top-left", "left-[-2px] top-[-2px]"),
+    ("top-right", "right-[-2px] top-[-2px]"),
+    ("bottom-left", "left-[-2px] bottom-[-2px]"),
+    ("bottom-right", "right-[-2px] bottom-[-2px]"),
 ];
 
 /// All windows are out of the way, so that one sees the desktop.
@@ -39,8 +43,6 @@ const CORNERS: [(&str, &str); 4] = [
 pub struct Peek {
     /// The space that one was in
     pub from: u64,
-    /// A finger has swiped up, so they weren't there before.
-    pub is_home: bool,
 }
 
 #[derive(Default)]
@@ -49,6 +51,13 @@ pub struct Manager {
     told: Option<Vec<Prop>>,
     /// The window that a menu is open for
     menu: Option<String>,
+    /// The window whose buttons stay as they are while their menu is open, and whether the pointer isn't at
+    /// them any more
+    shown: Option<(String, bool)>,
+    /// When they become dots again
+    hides: Option<(String, Instant)>,
+    /// The window in the full screen whose title bar the pointer is at
+    full_bar: Option<String>,
     /// The window whose menu opens soon, who it is for, and when
     opens: Option<(String, String, Instant)>,
     /// What the corners do, in the order of [`CORNERS`]
@@ -69,6 +78,7 @@ impl Daemon {
             "show-desktop" => self.toggle_desktop(seat)?,
             "next-space" => self.step_space(1, seat)?,
             "previous-space" => self.step_space(-1, seat)?,
+            "deactivate" => self.deactivate()?,
             "new-space" => {
                 let space = self.add_desktop();
                 self.look_at_space(space, seat)?;
@@ -92,6 +102,17 @@ impl Daemon {
         all.find(|w| self.windows[*w].active).cloned()
     }
 
+    /// Someone uses what is behind all windows.
+    pub fn deactivate(&mut self) -> io::Result<()> {
+        let active = self.stack.iter().filter(|w| self.windows[*w].active);
+        for w in active.cloned().collect::<Vec<_>>() {
+            self.windows.get_mut(&w).expect("it is there").active = false;
+            self.write_position(&w)?;
+            self.configure(&w, None)?;
+        }
+        Ok(())
+    }
+
     /// Show all windows, or those of the active app, or go back if they are shown.
     fn toggle_overview(&mut self, of_app: bool, seat: &str) -> io::Result<()> {
         let is_shown = self.overview.as_ref().map(|o| o.app.is_some());
@@ -108,6 +129,10 @@ impl Daemon {
             if self.spaces.list.iter().any(|s| s.id == peek.from) {
                 self.spaces.current = peek.from;
             }
+            // Someone has used the desktop in between.
+            if self.active().is_none() {
+                self.activate_next(seat)?;
+            }
             return Ok(());
         }
         if self.overview.is_some() {
@@ -117,21 +142,19 @@ impl Daemon {
                 self.emit("activate", &active, &seat_prop(seat))?;
             }
         }
-        self.end_swipe()?;
+        self.end_swipe();
         let from = self.spaces.current;
         self.spaces.current = self.spaces.desktop_near(from);
-        self.peek = Some(Peek {
-            from,
-            is_home: false,
-        });
+        self.peek = Some(Peek { from });
         Ok(())
     }
 
     /// Have an object that takes messages for all windows, and says what is shown.
     pub fn tell_manager(&mut self, em: &mut Emitter<&mut Vec<u8>>) -> io::Result<()> {
         let mut props = Vec::new();
-        flag_if(&mut props, "overview", self.overview.is_some());
+        flag_if(&mut props, "overview", self.is_overview_open());
         flag_if(&mut props, "desktop-shown", self.peek.is_some());
+        flag_if(&mut props, "title-bar-used", self.uses_full_bar());
         if self.manager.told.as_ref() != Some(&props) {
             em.upsert("window-manager", MANAGER, &props)?;
             self.manager.told = Some(props);
@@ -159,7 +182,7 @@ impl Daemon {
         }
         action.clone_into(&mut self.manager.corners[at]);
         let id = format!("hot-{corner}");
-        let class = format!("absolute w-[2px] h-[2px] {}", CORNERS[at].1);
+        let class = format!("absolute w-[4px] h-[4px] {}", CORNERS[at].1);
         Emitter::new(&mut self.out).frame(|em| match action {
             "" => em.destroy("view", &id),
             _ => {
@@ -185,7 +208,45 @@ impl Daemon {
         self.manager.opens.as_ref().map(|(.., at)| *at)
     }
 
+    /// The pointer is at the buttons of a window, or not any more. Returns whether they stay as they are.
+    pub fn keeps_buttons(&mut self, id: &str, is_at: bool) -> bool {
+        if is_at {
+            self.manager.hides = None;
+        }
+        match &mut self.manager.shown {
+            Some((window, is_away)) if window == id => {
+                *is_away = !is_at;
+                true
+            }
+            _ => false,
+        }
+    }
+
+    pub fn buttons_hide(&self) -> Option<Instant> {
+        self.manager.hides.as_ref().map(|(_, at)| *at)
+    }
+
+    /// The pointer is at the title bar that is shown in the full screen, or not any more.
+    pub fn use_full_bar(&mut self, id: Option<&str>) {
+        self.manager.full_bar = id.map(str::to_owned);
+    }
+
+    /// The menu bar has to stay as long as this is so.
+    fn uses_full_bar(&self) -> bool {
+        let mut used = [&self.manager.full_bar, &self.manager.menu]
+            .into_iter()
+            .flatten();
+        used.any(|id| self.windows.get(id).is_some_and(|w| w.has_full_bar()))
+    }
+
     pub fn wake_menu(&mut self, now: Instant) -> io::Result<()> {
+        if let Some((id, _)) = self.manager.hides.take_if(|(_, at)| *at <= now) {
+            self.use_controls(&id, |u| {
+                if !u.by_touch {
+                    (u.is_open, u.at, u.is_down) = (false, None, false);
+                }
+            })?;
+        }
         if self.menu_opens().is_none_or(|at| at > now) {
             return Ok(());
         }
@@ -201,14 +262,18 @@ impl Daemon {
     }
 
     /// What one can do with a window: names of [`Self::choose_in_menu`], what they are called, and
-    /// whether they are checked. Those without a name are lines.
-    fn window_menu(&self, id: &str) -> Vec<(&'static str, &'static str, bool)> {
+    /// whether they are checked. Those without a name are lines. The menu of the button for the size, with
+    /// `at_button`, doesn't have what this one and those next to it do already.
+    fn window_menu(&self, id: &str, at_button: bool) -> Vec<(&'static str, &'static str, bool)> {
         let window = &self.windows[id];
         let is = |mode| window.mode == mode;
         let line = ("", "", false);
         let mut all = vec![("fullscreen", "Full screen", is(Mode::Fullscreen))];
         if window.resizable {
-            all.extend([("maximize", "Maximized", is(Mode::Maximized)), line]);
+            if !at_button {
+                all.push(("maximize", "Maximized", is(Mode::Maximized)));
+            }
+            all.push(line);
             let tiles = [
                 ("left", "Left half"),
                 ("right", "Right half"),
@@ -230,13 +295,14 @@ impl Daemon {
             }
             all.push(("space-new", "Move to new desktop", false));
         }
-        all.extend([
-            line,
-            ("windows", "Show all windows", false),
-            line,
-            ("minimize", "Minimize", false),
-            ("close", "Close", false),
-        ]);
+        all.extend([line, ("windows", "Show all windows", false)]);
+        if !at_button {
+            all.extend([
+                line,
+                ("minimize", "Minimize", false),
+                ("close", "Close", false),
+            ]);
+        }
         all
     }
 
@@ -254,7 +320,8 @@ impl Daemon {
         props.extend(seat_prop(seat));
         let mut page = Page::new(());
         page.put_with("popup", MENU, &props, |page| {
-            for (i, (name, label, is_checked)) in self.window_menu(&id).into_iter().enumerate() {
+            let items = self.window_menu(&id, at.is_none());
+            for (i, (name, label, is_checked)) in items.into_iter().enumerate() {
                 if name.is_empty() {
                     let props = [val("type", "separator")];
                     page.put("menu-item", &format!("{MENU}-line-{i}"), &props);
@@ -267,7 +334,11 @@ impl Daemon {
                 page.put("menu-item", &format!("{MENU}-{name}"), &props);
             }
         });
-        self.manager.menu = Some(id);
+        self.manager.menu = Some(id.clone());
+        self.manager.shown = at.is_none().then(|| (id.clone(), false));
+        if at.is_none() {
+            self.use_controls(&id, |u| u.is_open = true)?;
+        }
         Emitter::new(&mut self.out).frame(|em| em.raw(&page.commands))
     }
 
@@ -311,6 +382,9 @@ impl Daemon {
         match (kind, rest.strip_prefix('-')) {
             ("close", None) => {
                 self.manager.menu = None;
+                if let Some((id, _)) = self.manager.shown.take().filter(|(_, is_away)| *is_away) {
+                    self.manager.hides = Some((id, Instant::now() + STAYS));
+                }
                 Emitter::new(&mut self.out).frame(|em| em.destroy("popup", MENU))?;
             }
             ("activate", Some(name)) => {

@@ -45,8 +45,13 @@ impl Test {
     }
 
     fn pointer(&mut self, kind: &str, part: &str, x: i32, y: i32) -> String {
+        let buttons = if kind == "pointermove" {
+            "buttons=1"
+        } else {
+            ""
+        };
         self.send(&format!(
-            "!{kind} 0 {part} client-x={x} client-y={y} button=0 seat=c:s"
+            "!{kind} 0 {part} client-x={x} client-y={y} button=0 {buttons} seat=c:s"
         ))
     }
 
@@ -131,15 +136,14 @@ fn moving_and_snapping() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300 x=100 y=136");
     assert_eq!(t.at("a"), (100.0, 100.0));
-    has(
-        &t.pointer("pointerdown", "app_-a-bar", 150, 110),
-        ".capture app_-a-root",
-    );
-    t.pointer("pointermove", "app_-a-root", 150, 110);
-    has(
-        &t.pointer("pointermove", "app_-a-root", 160, 130),
-        "left=110 top=120",
-    );
+    // It may still be a click.
+    let out = t.pointer("pointerdown", "app_-a-bar", 150, 110);
+    assert!(!out.contains(".capture"), "{out}");
+    t.pointer("pointermove", "app_-a-root", 150, 112);
+    assert_eq!(t.at("a"), (100.0, 100.0));
+    let out = t.pointer("pointermove", "app_-a-root", 160, 130);
+    has(&out, ".capture app_-a-root");
+    has(&out, "left=110 top=120");
     has(
         &t.pointer("pointerup", "app_-a-root", 160, 130),
         "x=110 y=156",
@@ -160,6 +164,85 @@ fn moving_and_snapping() {
     let out = t.pointer("pointermove", "app_-a-root", 500, 40);
     has(&out, "width=400 height=300");
     assert_eq!(t.at("a"), (300.0, 22.0));
+}
+
+#[test]
+fn windows_get_smaller_below_the_pointer() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.pointer("dblclick", "app_-a-bar", 150, 110);
+    assert_eq!(t.window("a").mode, Mode::Maximized);
+    t.open("a", "width=1000 height=764 x=100 y=136");
+    t.later(1000);
+    t.later(2000);
+    assert!(t.window("a").morph.is_none());
+
+    t.pointer("pointerdown", "app_-a-bar", 500, 10);
+    t.pointer("pointermove", "app_-a-root", 500, 40);
+    // It is where it was, but for what the pointer has moved, until the app has drawn it.
+    let from = |t: &Test| {
+        let shift = t.window("a").shift;
+        assert!(shift.is_direct);
+        (shift.x, shift.y)
+    };
+    assert_eq!((t.at("a"), from(&t)), ((300.0, 22.0), (-300.0, 8.0)));
+    t.pointer("pointermove", "app_-a-root", 600, 140);
+    assert_eq!((t.at("a"), from(&t)), ((400.0, 122.0), (-300.0, 8.0)));
+    let out = t.open("a", "width=400 height=300 x=100 y=136");
+    has(&out, "width spring(500,44) 40ms");
+    assert!(!out.contains("left physics-spring"), "{out}");
+    from(&t);
+    // Now it gets to the pointer, which goes on moving it.
+    has(&t.later(100), "translate-x=0.0");
+    t.pointer("pointermove", "app_-a-root", 610, 140);
+    assert_eq!(t.at("a"), (410.0, 122.0));
+    assert_eq!(t.window("a").shift, Default::default());
+    t.pointer("pointerup", "app_-a-root", 610, 140);
+    t.later(1000);
+    t.later(2000);
+    assert!(t.window("a").morph.is_none() && !t.window("a").is_torn);
+}
+
+#[test]
+fn edges_stop_where_they_meet() {
+    let start = || {
+        let mut t = Test::new();
+        t.open("b", "width=300 height=300 x=600 y=136");
+        t.open("a", "width=300 height=300 x=200 y=136");
+        t
+    };
+    let moved = |t: &mut Test, x: i32, flags: &str| {
+        t.send(&format!(
+            "!pointermove 0 app_-a-root client-x={x} client-y=110 buttons=1 seat=c:s {flags}"
+        ))
+    };
+    let mut t = start();
+    t.pointer("pointerdown", "app_-a-bar", 250, 110);
+    for (x, flags, at) in [
+        (345, "", 295.0),
+        (352, "", 300.0),
+        (356, "", 306.0),
+        (340, "", 290.0),
+        (352, "mod-meta", 302.0),
+    ] {
+        moved(&mut t, x, flags);
+        assert_eq!(t.at("a").0, at, "{x} {flags}");
+    }
+
+    let mut t = start();
+    t.pointer("pointerdown", "app_-a-right", 500, 110);
+    moved(&mut t, 500, "");
+    has(&moved(&mut t, 602, ""), "width=400 height=300");
+    has(&moved(&mut t, 602, "mod-meta"), "width=402 height=300");
+    // In proportion, and then around the middle
+    has(&moved(&mut t, 530, "mod-shift"), "width=330 height=330");
+    has(&moved(&mut t, 550, "mod-alt"), "width=400 height=300");
+    assert_eq!(t.at("a"), (200.0, 100.0));
+    t.open("a", "width=400 height=300 x=200 y=136");
+    assert_eq!(t.at("a"), (150.0, 100.0));
+    has(&moved(&mut t, 550, ""), "width=350 height=300");
+    t.open("a", "width=350 height=300 x=200 y=136");
+    assert_eq!(t.at("a"), (200.0, 100.0));
 }
 
 #[test]
@@ -485,6 +568,11 @@ fn controls_over_the_content() {
     let dblclick = |t: &mut Test| t.pointer("dblclick", "app_-a-content", 150, 130);
     dblclick(&mut t);
     assert_eq!(t.window("a").mode, Mode::Floating);
+    // Something else was clicked there before.
+    t.pointer("click", "app_-a-content", 150, 130);
+    t.pointer("pointerdown", "app_-a-root", 150, 130);
+    dblclick(&mut t);
+    assert_eq!(t.window("a").mode, Mode::Floating);
     t.pointer("click", "app_-a-content", 150, 130);
     has(&dblclick(&mut t), "mode=maximized safe-area=");
     let out = t.send(".fullscreen app:a");
@@ -502,8 +590,7 @@ fn fingers_get_a_bar() {
         ))
     };
     // The first one shows what the buttons are.
-    let out = touch(&mut t, "pointerdown", "root", 120);
-    has(&out, "safe-area=\"36 0 20 0\"");
+    touch(&mut t, "pointerdown", "root", 120);
     touch(&mut t, "pointerdown", "close", 120);
     assert!(!touch(&mut t, "click", "close", 120).contains("!close"));
     touch(&mut t, "pointerleave", "buttons", 120);
@@ -511,35 +598,68 @@ fn fingers_get_a_bar() {
     touch(&mut t, "pointerdown", "close", 120);
     has(&touch(&mut t, "click", "close", 120), "!close 0 app:a");
 
-    // The bar opens, and closes when something else is pressed.
-    touch(&mut t, "pointerdown", "handle", 390);
-    touch(&mut t, "pointerup", "root", 390);
-    has(&touch(&mut t, "click", "handle", 390), "app_-a-menuleft ");
-    t.send("!pointerdown 0 app_-a-root target=windows:app_-a-menuleft button=0 seat=c:s");
-    assert!(t.window("a").usage.has_menu, "it was in it");
-    let out = t.send("!pointerdown 0 app_-a-root target=app:x button=0 seat=c:s");
-    assert!(!t.window("a").usage.has_menu, "{out}");
-    touch(&mut t, "click", "handle", 390);
-    has(&touch(&mut t, "click", "menuleft", 390), "mode=left");
-
-    // Swiping up puts it away if it fills the screen.
-    touch(&mut t, "pointerdown", "handle", 790);
-    has(
-        &touch(&mut t, "pointermove", "root", 750),
-        "translate-y=-28.0 scale=0.9200",
-    );
-    touch(&mut t, "pointerup", "root", 750);
-    assert_eq!(t.at("a").1, 0.0);
-    touch(&mut t, "pointerdown", "handle", 790);
-    touch(&mut t, "pointermove", "root", 600);
-    touch(&mut t, "pointerup", "root", 600);
-    assert!(t.window("a").minimized && t.at("a").1 == 0.0);
+    // The bar at the bottom is only there in the full screen.
+    assert!(!t.window("a").has_handle());
+    t.send(".fullscreen app:a");
+    let out = t.open("a", "width=1000 height=800 decorations=overlay");
+    has(&out, "safe-area=\"0 0 20 0\"");
 
     // One can want it always, never, or the buttons on the other side.
     let out = t.send("!change 0 windows:handle value=never");
-    has(&out, "safe-area=\"36 0 0 0\"");
+    has(&out, "safe-area=\"0 0 0 0\"");
+    t.send(".unfullscreen app:a");
     let out = t.send("!change 0 windows:buttons value=right");
     has(&out, "safe-corners=\"0 80 0 0\"");
+}
+
+#[test]
+fn a_quick_click_on_the_title_bar_is_no_drag() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=100");
+    let leave = "!pointerleave 0 app_-a-root client-x=600 client-y=400 seat=c:s";
+    // Nobody says that the button was released, as nothing has the pointer yet.
+    t.pointer("pointerdown", "app_-a-bar", 300, 110);
+    assert!(!t.send(leave).contains(".capture"));
+    t.pointer("pointermove", "app_-a-root", 600, 400);
+    assert_eq!(t.window("a").at.x, 100.0);
+    // With the button, it is a fast drag.
+    t.pointer("pointerdown", "app_-a-bar", 300, 110);
+    has(
+        &t.send(&format!("{leave} buttons=1")),
+        ".capture app_-a-root",
+    );
+    assert_eq!(t.window("a").at.x, 400.0);
+}
+
+/// The menu bar comes to the front of a window in the full screen, and the title bar with it.
+#[test]
+fn a_title_bar_in_the_full_screen() {
+    let mut t = Test::new();
+    t.send("+reserve panel:space top=32");
+    t.open("a", "width=400 height=300 title=A");
+    t.open("b", "width=400 height=300 title=B decorations=overlay");
+    for (name, look) in [("a", ""), ("b", "decorations=overlay")] {
+        t.send(&format!(".fullscreen app:{name}"));
+        t.open(name, &format!("width=1000 height=800 {look}"));
+        let out = t.send("@reserve panel:space over=32");
+        has(&out, &format!("+view app_-{name}-fullbar "));
+        assert!(!out.contains("!configure"), "{out}");
+        assert_eq!(out.matches("-fullbar ").count(), 1, "{out}");
+        has(&out, "top=32 height=36");
+        has(&out, &format!("+view app_-{name}-buttons "));
+        // The menu bar stays while the pointer is at it.
+        let bar = format!("app_-{name}-fullbar");
+        has(&t.pointer("pointerenter", &bar, 500, 50), "title-bar-used");
+        let out = t.pointer("pointerleave", &bar, 500, 100);
+        has(&out, "+window-manager manager");
+        assert!(!out.contains("title-bar-used"), "{out}");
+        has(
+            &t.send("@reserve panel:space ~over"),
+            &format!("-view app_-{name}-fullbar"),
+        );
+        t.send(&format!(".unfullscreen app:{name}"));
+        t.open(name, &format!("width=400 height=300 {look}"));
+    }
 }
 
 /// What is minimized goes to the dock.
@@ -594,14 +714,32 @@ fn files_in_the_title_bar() {
         "width=400 height=300 x=100 y=100 path=\"/tmp/a b.txt\"",
     );
     has(&out, "+file-icon app_-a-file path=\"/tmp/a b.txt\"");
-    t.pointer("pointerdown", "app_-a-proxy", 200, 80);
+    // It has to be pressed for a moment. Otherwise, that moves the window.
+    let press = |t: &mut Test| {
+        has(
+            &t.pointer("pointerdown", "app_-a-proxy", 200, 80),
+            "handled=false",
+        );
+        t.pointer("pointerdown", "app_-a-bar", 200, 80);
+    };
+    press(&mut t);
     let moved = |t: &mut Test, x: i32| {
         t.send(&format!(
             "!pointermove 0 app_-a-proxy client-x={x} client-y=80 buttons=1 seat=c:s"
         ))
     };
+    let out = moved(&mut t, 210);
+    assert!(
+        out.contains("handled=false") && !out.contains("+drag"),
+        "{out}"
+    );
+    t.pointer("pointermove", "app_-a-root", 210, 80);
+    t.pointer("pointerup", "app_-a-root", 210, 80);
+    press(&mut t);
+    std::thread::sleep(proxy::HOLD);
     assert!(!moved(&mut t, 202).contains("+drag"));
     has(&moved(&mut t, 210), "+drag file1 types=");
+    assert!(t.0.drags.is_empty() && !t.window("a").is_grabbed);
     assert!(!moved(&mut t, 220).contains("+drag"));
     let out = t.send("?paste 0 windows:file1 type=text/uri-list");
     has(&out, "text=\"file:///tmp/a%20b.txt");
@@ -610,6 +748,97 @@ fn files_in_the_title_bar() {
         "handled=true",
     );
     has(&t.send(".dropped windows:file1 action=copy"), "-drag file1");
+}
+
+#[test]
+fn menus_of_titles_have_the_folders() {
+    let mut t = Test::new();
+    t.send("+application apps:byo-explorer app-id=org.byo.Explorer");
+    t.open("a", "width=400 height=300 x=100 y=100 path=/tmp/a.txt");
+    let out = t.send("!pointerdown 0 app_-a-clip client-x=200 client-y=80 button=2 seat=c:s");
+    has(&out, "+popup path-menu x=200 y=80 seat=c:s");
+    has(&out, "+menu-item path-menu-0 label=a.txt");
+    has(&out, "+menu-item path-menu-1 label=tmp");
+    has(&out, "+menu-item path-menu-2 label=Computer");
+    let out = t.send("!activate 0 path-menu-1 seat=c:s");
+    has(&out, "?launch 0 apps:byo-explorer paths=\"/tmp\" seat=c:s");
+    has(&t.send("!close 0 path-menu"), "-popup path-menu");
+
+    // ⌘ does that, too, as long as the window isn't moved with it.
+    for (x, opens) in [(200, true), (300, false)] {
+        t.send(
+            "!pointerdown 0 app_-a-root client-x=200 client-y=80 button=0 mod-meta seat=c:s \
+             target=windows:app_-a-title",
+        );
+        for x in [200, x] {
+            t.send(&format!(
+                "!pointermove 0 app_-a-root client-x={x} client-y=80 buttons=1 seat=c:s"
+            ));
+        }
+        let out = t.pointer("pointerup", "app_-a-root", x, 80);
+        assert_eq!(out.contains("+popup path-menu"), opens, "{out}");
+    }
+}
+
+#[test]
+fn titles_in_toolbars() {
+    let mut t = Test::new();
+    let out = t.send(
+        "?expand 1 app:t kind=document-title path=/tmp/a.png title=a.png note=\"3 of 4\" edited",
+    );
+    has(&out, "+file-icon title1-file path=\"/tmp/a.png\"");
+    has(&out, "content=\"3 of 4  ·  Edited\"");
+    let out = t.send("!pointerdown 0 title1-texts client-x=5 client-y=5 button=2 seat=c:s");
+    has(&out, "+popup path-menu");
+    // It keeps its IDs.
+    let out = t.send("?expand 2 app:t kind=document-title title=New");
+    assert!(
+        out.contains("+text title1-name content=New") && !out.contains("+file-icon"),
+        "{out}"
+    );
+    t.send("-document-title app:t");
+    has(
+        &t.send("!pointerdown 0 title1-texts button=2 seat=c:s"),
+        "handled=false",
+    );
+}
+
+#[test]
+fn windows_come_out_of_what_was_opened() {
+    let mut t = Test::new();
+    let opened = ".opens manager app=apps:viewer paths=/tmp/a.png from=\"10 20 64 64\"";
+    t.send(opened);
+    // Something else that opens at the same time isn't from there.
+    let out = t.open("other", "width=400 height=300 path=/tmp/b.png");
+    assert!(!out.contains("opacity=0"), "{out}");
+    let out = t.open("a", "width=400 height=364 x=300 y=200 path=/tmp/a.png");
+    has(&out, "scale=0.1600 opacity=0");
+    let out = t.later(60);
+    has(&out, "scale=1.0000 opacity=1");
+    assert!(!out.contains("exit="), "{out}");
+    // It only counts once.
+    let out = t.open("again", "width=400 height=300 path=/tmp/a.png");
+    assert!(!out.contains("opacity=0"), "{out}");
+    // One that takes too long appears as always.
+    t.send(opened);
+    t.0.expect_window(&[], Instant::now() + Duration::from_secs(3));
+    let out = t.open("late", "width=400 height=300 path=/tmp/a.png");
+    assert!(!out.contains("opacity=0"), "{out}");
+}
+
+#[test]
+fn windows_go_back_to_where_they_are_from() {
+    let mut t = Test::new();
+    let props = "width=400 height=364 x=300 y=200";
+    let out = t.open("a", &format!("{props} from=\"10 20 64 64\""));
+    has(&out, "scale=0.1600 opacity=0");
+    has(&out, "exit=\"translate-x-[-458.0]");
+    // The icon was scrolled away.
+    let out = t.open("a", &format!("{props} from=\"\""));
+    has(
+        &out,
+        "exit=\"translate-x-[0.0] translate-y-[0.0] scale-x-[0.9500]",
+    );
 }
 
 #[test]
@@ -731,10 +960,12 @@ fn overview_of_windows() {
     t.open("b", "width=600 height=500 x=300 y=200");
     let out = t.send("!activate 0 w:show-all seat=c:s");
     has(&out, ".focus overview seat=c:s");
+    // What is behind them gets out of focus from nothing on.
+    has(&out, "backdrop-blur=0.00");
     assert!(!out.contains("-label"));
     let (a, b) = (t.window("a").shift, t.window("b").shift);
     assert!(a.scale < 0.8 && a.scale == b.scale);
-    has(&t.later(100), "@view overview opacity=1");
+    has(&t.later(100), "~backdrop-blur ~background-color");
     has(&t.later(400), "+view app_-a-label");
     // What is in the windows doesn't get anything.
     has(
@@ -744,6 +975,7 @@ fn overview_of_windows() {
     let out = t.pointer("pointerup", "app_-a-root", 200, 300);
     has(&out, "app:a seat=c:s");
     has(&out, "-view overview-front");
+    has(&out, "backdrop-blur=0.00");
     assert_eq!(t.window("a").shift, Default::default());
     has(&t.later(400), "-view overview\n");
 
@@ -784,38 +1016,34 @@ fn swiping_up_from_the_bottom() {
     let mut t = Test::new();
     t.0.set("handle", "always").unwrap();
     t.open("a", "width=400 height=300 decorations=overlay");
-    t.open("b", "width=400 height=300 decorations=overlay");
-    t.send(".maximize app:b");
-    t.open("b", "width=1000 height=800 decorations=overlay");
-    let swipe = |t: &mut Test, x: i32| {
-        t.pointer("pointerdown", "app_-b-handle", 500, 790);
-        t.send("!pointermove 0 app_-b-root client-x=500 client-y=780 buttons=1 seat=c:s");
-        t.send(&format!(
-            "!pointermove 0 app_-b-root client-x={x} client-y=600 buttons=1 seat=c:s"
-        ));
-    };
-    swipe(&mut t, 500);
-    assert!(t.window("b").shift.scale < 0.9 && t.window("b").shift.is_direct);
-    // Staying there shows all.
-    has(&t.later(500), "+view overview ");
-    t.pointer("pointerup", "app_-b-root", 500, 600);
+    t.send(".fullscreen app:a");
+    t.open("a", "width=1000 height=800 decorations=overlay");
+    let down = |t: &mut Test| t.pointer("pointerdown", "app_-a-handle", 500, 790);
+    has(&down(&mut t), ".capture app_-a-handle");
+    // All windows are shown bit by bit, as far as the finger goes.
+    let out = t.pointer("pointermove", "app_-a-handle", 500, 630);
+    has(&out, "backdrop-blur=7.00");
+    has(&out, "opacity=0.500");
+    let halfway = t.window("a").shift;
+    assert!(halfway.is_direct && halfway.scale < 1.0);
+    assert!(!t.0.is_overview_open());
+    let out = t.pointer("pointerup", "app_-a-handle", 500, 630);
+    has(&out, ".focus overview seat=c:s");
+    has(&out, "~backdrop-blur");
+    assert!(t.0.is_overview_open() && t.window("a").shift.scale < halfway.scale);
     t.send("!keydown 0 w:overview key=Escape seat=c:s");
-    // At a side, it fills that half, and one picks something for the other.
-    swipe(&mut t, 100);
-    has(&t.later(500), "+view snap-hint");
+    t.later(1000);
+
+    // The finger goes back, and so does everything else.
+    down(&mut t);
+    t.pointer("pointermove", "app_-a-handle", 500, 630);
+    t.pointer("pointermove", "app_-a-handle", 500, 795);
     has(
-        &t.pointer("pointerup", "app_-b-root", 100, 600),
-        "mode=left",
+        &t.pointer("pointerup", "app_-a-handle", 500, 795),
+        "backdrop-blur=0.00",
     );
-    t.pointer("pointerdown", "app_-a-root", 500, 500);
-    t.pointer("pointerup", "app_-a-root", 500, 500);
-    assert_eq!(t.window("a").mode.name(), "right");
-    // Without waiting, it is put away.
-    t.send(".maximize app:b");
-    t.send(".activate app:b");
-    swipe(&mut t, 500);
-    t.pointer("pointerup", "app_-b-root", 500, 600);
-    assert!(t.window("b").minimized);
+    assert!(t.0.overview.is_none() && !t.window("a").minimized);
+    assert_eq!(t.window("a").shift.scale, 1.0);
 }
 
 #[test]
@@ -838,8 +1066,14 @@ fn sheets_hang_below_the_bar_of_their_window() {
     let out = t.open("b", "width=300 height=200 parent=a sheet modal");
     // The bar is 36 high.
     assert_eq!(t.at("b"), (250.0, 136.0));
-    // It slides out of that and back.
+    // It slides out of that and back, and only gets narrower for that if it is wider than its window.
     has(&out, "+view app_-b-clip ");
+    has(&out, "emerge-flat=true");
+    has(
+        &t.open("wide", "width=800 height=200 parent=a sheet"),
+        "emerge-flat=false",
+    );
+    t.send("-app-window app:wide");
     has(&out, "enter=emerge-0 exit=emerge-0");
     assert!(!out.contains("app_-b-bar") && !out.contains("app_-b-close"));
     has(&out, "app_-b-content");
@@ -871,6 +1105,38 @@ fn sheets_hang_below_the_bar_of_their_window() {
     // One that has no parent is an ordinary window.
     let out = t.open("d", "width=300 height=200 parent=nobody sheet");
     has(&out, "app_-d-bar");
+}
+
+#[test]
+fn windows_with_sheets_can_be_moved() {
+    let mut t = Test::new();
+    let overlay = "width=600 height=400 x=100 y=100 decorations=overlay bar-height=44";
+    t.open("a", overlay);
+    t.open("b", "width=300 height=200 parent=a sheet modal");
+    assert_eq!(t.at("b"), (250.0, 144.0));
+    let press = |t: &mut Test, y: i32| {
+        t.send(&format!(
+            "!pointerdown 0 app_-a-root button=0 seat=c:s target=app:x client-x=150 client-y={y}"
+        ))
+    };
+    // What is in it waits, but not the window itself.
+    let out = press(&mut t, 200);
+    has(&out, "handled=true");
+    assert!(!out.contains(".capture"), "{out}");
+    let out = press(&mut t, 120);
+    has(&out, "handled=true");
+    has(&out, ".capture app_-a-root");
+    t.pointer("pointermove", "app_-a-root", 150, 120);
+    t.pointer("pointermove", "app_-a-root", 160, 130);
+    assert_eq!((t.at("a"), t.at("b")), ((110.0, 110.0), (260.0, 154.0)));
+    t.pointer("pointerup", "app_-a-root", 160, 130);
+    // The sheet stays in the middle while someone drags an edge.
+    t.pointer("pointerdown", "app_-a-right", 710, 200);
+    t.pointer("pointermove", "app_-a-root", 710, 200);
+    let out = t.pointer("pointermove", "app_-a-root", 750, 200);
+    has(&out, "width=640 height=400");
+    t.open("a", &overlay.replace("600", "640"));
+    assert_eq!(t.at("b"), (280.0, 154.0));
 }
 
 #[test]
@@ -930,21 +1196,47 @@ fn messages_for_all_windows() {
         ))
     };
     has(&press(&mut t, "bar"), "+popup window-menu x=5 y=6 seat=c:s");
-    has(
-        &press(&mut t, "maximize"),
-        "+popup window-menu at=app_-a-maximize",
-    );
+    let out = press(&mut t, "bar");
+    has(&out, "window-menu-close");
+    has(&out, "window-menu-maximize");
+    // What the buttons do isn't in their menu.
+    let out = press(&mut t, "maximize");
+    has(&out, "+popup window-menu at=app_-a-maximize");
+    has(&out, "window-menu-fullscreen");
+    for name in ["close", "minimize", "maximize"] {
+        assert!(!out.contains(&format!("window-menu-{name}")), "{out}");
+    }
+    // They stay open below it, although the pointer isn't at them any more.
+    t.pointer("pointerleave", "app_-a-buttons", 0, 0);
+    assert!(t.window("a").usage.is_open);
     let out = t.send("!activate 0 windows:window-menu-fullscreen seat=c:s");
     has(&out, "mode=fullscreen");
     has(
         &t.send("!close 0 windows:window-menu"),
         "-popup window-menu",
     );
+    t.later(1000);
+    assert!(!t.window("a").usage.is_open);
     // Only pointing at the button is enough, if one waits.
     t.pointer("pointerenter", "app_-a-maximize", 0, 0);
     has(&t.later(1100), "+popup window-menu ");
     t.pointer("pointerleave", "app_-a-maximize", 0, 0);
     assert!(!t.later(2500).contains("+popup"));
+}
+
+#[test]
+fn the_desktop_is_in_front() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    let out = t.send(".deactivate windows:manager seat=c:s");
+    assert!(!t.window("a").active, "{out}");
+    t.send("!pointerdown 0 app_-a-root button=0 client-x=5 client-y=6 seat=c:s");
+    assert!(t.window("a").active);
+    // It is again, too, once all of them are back.
+    t.send(".show-desktop windows:manager seat=c:s");
+    t.send(".deactivate windows:manager seat=c:s");
+    t.send(".show-desktop windows:manager seat=c:s");
+    assert!(t.window("a").active);
 }
 
 #[test]
@@ -987,9 +1279,34 @@ fn the_desktop_and_back() {
 }
 
 #[test]
-fn windows_grow_from_where_they_were() {
+fn windows_get_another_size_step_by_step() {
     let mut t = Test::new();
     t.open("a", "width=400 height=364 x=100 y=136");
+    // The app hasn't drawn anything yet, so the frame stays where it is.
+    has(&t.send(".maximize app:a"), "left=100 top=100 ");
+    let out = t.open("a", "width=1000 height=764 x=100 y=136");
+    has(&out, "left=0 top=0 width=1000 height=800");
+    has(&out, "width physics-spring(500,44)");
+    has(&out, "left physics-spring(500,44)");
+    // Nothing is stretched.
+    let shift = t.window("a").shift;
+    assert!(shift.scale == 1.0 && shift.stretch == (1.0, 1.0));
+
+    // It goes back before it is there. An app that is slow doesn't hold it up forever.
+    has(&t.send(".unmaximize app:a"), "left=0 top=0 ");
+    has(&t.later(300), "left=100 top=100 ");
+    t.later(1000);
+    let out = t.later(1600);
+    assert!(t.window("a").morph.is_none());
+    has(&out, "app_-a-root");
+    assert!(!out.contains("width physics-spring"), "{out}");
+}
+
+/// Those are pictures that other programs draw.
+#[test]
+fn pictures_grow_from_where_they_were() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=364 x=100 y=136 picture");
     let before = t.window("a").frame();
     let seen = |t: &Test| {
         let window = t.window("a");
@@ -999,7 +1316,7 @@ fn windows_grow_from_where_they_were() {
     // The app hasn't drawn anything yet, so it looks like before.
     let shift = t.window("a").shift;
     assert!(shift.is_direct && shift.stretch == (1.0, 1.0));
-    t.open("a", "width=1000 height=764 x=100 y=136");
+    t.open("a", "width=1000 height=764 x=100 y=136 picture");
     let near = |a: f64, b: f64| (a - b).abs() < 0.01;
     let from = seen(&t);
     assert!(near(from.at.x, before.at.x) && near(from.at.y, before.at.y));
@@ -1007,10 +1324,6 @@ fn windows_grow_from_where_they_were() {
     has(&t.later(100), "scale-x=1.0000 scale-y=1.0000");
     t.later(1000);
     assert!(t.window("a").morph.is_none());
-    // One that is dragged is where the pointer is.
-    t.send(".unmaximize app:a");
-    t.pointer("pointerdown", "app_-a-bar", 150, 110);
-    assert_eq!(t.window("a").shift, Default::default());
 }
 
 #[test]
@@ -1036,43 +1349,34 @@ fn docks_say_where_windows_go() {
 }
 
 #[test]
-fn swiping_between_windows() {
+fn swiping_between_spaces() {
     let mut t = Test::new();
     t.0.set("handle", "always").unwrap();
-    for name in ["a", "b", "c"] {
-        t.open(name, "width=400 height=300 decorations=overlay");
-        t.send(&format!(".maximize app:{name}"));
-        t.open(name, "width=1000 height=800 decorations=overlay");
-    }
-    t.send(".minimize app:b");
-    t.send(".activate app:a");
-    t.send(".activate app:c");
-    // It follows from the first pixel, and the one that was used before is next to it.
-    t.pointer("pointerdown", "app_-c-handle", 500, 790);
-    let moved = |t: &mut Test, name: &str, x: i32| {
-        t.send(&format!(
-            "!pointermove 0 app_-{name}-root client-x={x} client-y=790 buttons=1 seat=c:s"
-        ))
+    t.open("a", "width=400 height=300 decorations=overlay");
+    t.send(".fullscreen app:a");
+    t.open("a", "width=1000 height=800 decorations=overlay");
+    let (desktop, its) = (t.0.space_beside(-1), t.0.spaces.current);
+    assert!(desktop.is_some());
+    let swipe = |t: &mut Test, x: i32| {
+        t.pointer("pointerdown", "app_-a-handle", 500, 790);
+        t.pointer("pointermove", "app_-a-handle", x, 780);
     };
-    moved(&mut t, "c", 502);
-    assert_eq!(t.window("c").shift.x, 2.0);
-    moved(&mut t, "c", 800);
-    assert_eq!(
-        (t.window("c").shift.x, t.window("a").shift.x),
-        (300.0, -740.0)
-    );
-    let out = t.pointer("pointerup", "app_-c-root", 800, 790);
-    has(&out, "+view swipe-catch");
-    assert!(t.window("a").active && t.window("a").shift.speed.is_some());
-    // While that is on its way, one can go on to the next one, although it was put away.
-    t.pointer("pointerdown", "swipe-catch", 500, 790);
-    moved(&mut t, "a", 501);
-    assert!(t.window("a").shift.is_direct && t.window("a").shift.x < -300.0);
-    moved(&mut t, "a", 1600);
-    t.pointer("pointerup", "app_-a-root", 1600, 790);
-    assert!(t.window("b").active && !t.window("b").minimized);
-    has(&t.later(1000), "-view swipe-catch");
-    assert_eq!(t.window("b").shift, Default::default());
+    swipe(&mut t, 600);
+    let shift = t.window("a").shift;
+    assert!(shift.is_direct && shift.x == 100.0);
+    // The finger goes back.
+    t.pointer("pointermove", "app_-a-handle", 495, 780);
+    t.pointer("pointerup", "app_-a-handle", 495, 780);
+    assert_eq!((t.0.spaces.current, t.window("a").shift.x), (its, 0.0));
+    // Nothing is there, so it only gives way a bit.
+    swipe(&mut t, 100);
+    assert!((-120.0..0.0).contains(&t.window("a").shift.x));
+    t.pointer("pointerup", "app_-a-handle", 100, 780);
+    assert_eq!(t.0.spaces.current, its);
+    swipe(&mut t, 800);
+    t.pointer("pointerup", "app_-a-handle", 800, 780);
+    assert_eq!(Some(t.0.spaces.current), desktop);
+    assert_eq!(t.window("a").shift.x, 1040.0);
 }
 
 #[test]
@@ -1209,13 +1513,16 @@ fn title_bars_for_all_windows() {
     has(&out, "+view app_-a-bar ");
     has(&out, "safe-area=\"0 0 0 0\" safe-corners=\"0 0 0 0\"");
     has(&out, "height=336");
-    // Its toolbar still moves it.
-    let toolbar = "!pointerdown 0 app_-a-content client-x=300 client-y=230 button=0 seat=c:s";
-    has(&t.send(toolbar), "handled=true");
+    // The title bar moves it now, and not its toolbar.
+    let out = t.pointer("pointerdown", "app_-a-content", 300, 230);
+    has(&out, "handled=false");
+    assert!(t.0.drags.is_empty());
+    t.pointer("click", "app_-a-content", 300, 230);
+    t.pointer("dblclick", "app_-a-content", 300, 230);
+    assert_eq!(t.window("a").mode, Mode::Floating);
+    t.pointer("pointerdown", "app_-a-bar", 300, 170);
     assert!(!t.0.drags.is_empty());
-    t.pointer("pointerup", "app_-a-root", 300, 230);
-    let below = "!pointerdown 0 app_-a-content client-x=300 client-y=260 button=0 seat=c:s";
-    has(&t.send(below), "handled=false");
+    t.pointer("pointerup", "app_-a-root", 300, 170);
 
     // Sheets hang below the toolbar, where they were.
     t.open("s", "width=200 height=100 parent=a sheet");
@@ -1288,6 +1595,65 @@ fn buttons_with_signs() {
     let out = t.send("-appearance settings:look");
     has(&out, "+view app_-a-tray ");
     assert!(!out.contains("+view app_-a-buttons2"), "{out}");
+}
+
+#[test]
+fn toolbars_as_high_as_the_theme_says() {
+    let mut t = Test::new();
+    let look = "width=400 height=300 decorations=overlay bar-height=toolbar-sm";
+    has(&t.open("a", look), "safe-area=\"44 0 0 0\"");
+    let out = t.send("+appearance settings:look toolbar-size=36 toolbar-sm-size=32");
+    has(&out, "safe-area=\"32 0 0 0\"");
+    assert_eq!(t.window("a").toolbar(), 32.0);
+    let out = t.send("-appearance settings:look");
+    has(&out, "safe-area=\"44 0 0 0\"");
+}
+
+#[test]
+fn buttons_with_signs_at_any_side() {
+    let mut t = Test::new();
+    let look = |t: &mut Test, theme: &str, side: &str| {
+        let theme = theme.replace(" window-buttons=right", "");
+        t.send(&format!(
+            "+appearance settings:look {theme} window-buttons={side}"
+        ))
+    };
+    look(&mut t, SQUARES, "right");
+    t.open("a", "width=400 height=300 icon=\"$img(1)\"");
+    let names = |t: &Test| -> Vec<Vec<&'static str>> {
+        let groups = t.window("a").groups();
+        groups.into_iter().map(|g| g.buttons).collect()
+    };
+    assert_eq!(names(&t), [["minimize", "maximize", "close"]]);
+    // The icon and the title come after them.
+    let out = look(&mut t, SQUARES, "left");
+    has(&out, "top=0 left=0 width=70 height=26");
+    has(&out, "pl-[74px] pr-[8px]");
+    assert_eq!(names(&t), [["close", "minimize", "maximize"]]);
+    look(&mut t, SQUARES, "split");
+    assert_eq!(names(&t), [vec!["close"], vec!["minimize", "maximize"]]);
+    look(&mut t, BOXES, "split");
+    assert_eq!(names(&t), [vec!["close"], vec!["maximize", "minimize"]]);
+    for side in ["left", "right"] {
+        let out = look(&mut t, BOXES, side);
+        assert_eq!(names(&t).len(), 1);
+        has(&out, "app_-a-lineleft ");
+        has(&out, "app_-a-lineright ");
+    }
+}
+
+#[test]
+fn frames_that_move_windows() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=200");
+    let out = t.send(&format!("+appearance settings:look {BOXES}"));
+    has(&out, "cursor=default events=pointerdown order=-1");
+    has(&out, "cursor=nwse-resize events=pointerdown order=-1");
+    t.pointer("pointerdown", "app_-a-left", 96, 300);
+    assert!(t.window("a").is_grabbed && !t.window("a").resizing);
+    t.pointer("pointerup", "app_-a-root", 96, 300);
+    t.pointer("pointerdown", "app_-a-topleft", 96, 170);
+    assert!(t.window("a").resizing);
 }
 
 #[test]

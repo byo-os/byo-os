@@ -7,17 +7,21 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
-use crate::controls::{Look, Use};
+use crate::controls::{Look, Toolbars, Use};
+use crate::edges::Pull;
 use crate::growth::Growth;
 use crate::morph::Morph;
+use crate::origin::Origin;
 use crate::tiles::Tile;
-use crate::views::{Shift, Speed};
+use crate::views::Shift;
 use crate::{flag, number, prop};
 
 /// Height of the title bar, if a theme doesn't say anything else
 pub const BAR: f64 = 36.0;
 /// How far from the edge a window can be grabbed to resize it.
 const GRIP: f64 = 6.0;
+/// How long the corners of a frame are that is there to move the window
+const CORNER: f64 = 20.0;
 /// No window gets smaller than this by dragging.
 const MIN_SIZE: Size = Size { w: 120.0, h: 60.0 };
 
@@ -109,6 +113,10 @@ impl Edges {
             bottom: has("bottom"),
         }
     }
+
+    pub fn is_corner(self) -> bool {
+        (self.left || self.right) && (self.top || self.bottom)
+    }
 }
 
 /// The parts of the frame that resize, with the mouse cursor over them. There is no dash in
@@ -179,6 +187,8 @@ pub struct Window {
     pub decorations: Decorations,
     /// How high the part with the buttons is, if they are on top of the content.
     pub bar_height: f64,
+    /// The kind of toolbar that this is as high as instead
+    pub toolbar_kind: Option<usize>,
     /// Where our buttons go in a title bar that the app draws: left, top, width and height
     pub place: Option<[f64; 4]>,
     /// The buttons that there are, if not all
@@ -188,6 +198,8 @@ pub struct Window {
     /// What it looks like if we don't draw the frame.
     pub shape: Shape,
     pub resizable: bool,
+    /// What is in it is a picture of its size that another program draws.
+    pub is_picture: bool,
     /// It should be a sheet, if its parent is there.
     pub wants_sheet: bool,
     /// Its parent waits for it.
@@ -198,6 +210,8 @@ pub struct Window {
     max: Size,
     /// Top left corner of the frame.
     pub at: Point,
+    /// The one that it was drawn at last. See `drawn_at` in `morph.rs`.
+    pub shown_at: Point,
     /// Whether it has been put somewhere.
     pub is_placed: bool,
     /// Where the app wanted it to be.
@@ -214,9 +228,13 @@ pub struct Window {
     pub minimized: bool,
     pub active: bool,
     pub resizing: bool,
+    /// What it is opened from, if the app says that. It goes back there when it is closed.
+    pub origin: Option<Origin>,
+    /// It is drawn where it comes from, until then.
+    pub arrival: Option<(Origin, Instant)>,
     /// The edges that are or were dragged. What is opposite of them stays. The app may
     /// only get to draw the last size after that has ended.
-    pub dragged: Option<Edges>,
+    pub dragged: Option<Pull>,
     /// When that has ended.
     pub dropped: Option<Instant>,
     /// The size that its content should have, until the app draws again.
@@ -238,14 +256,22 @@ pub struct Window {
     pub comes_at: Option<Instant>,
     /// The dock shows it, much smaller, while it is minimized.
     pub in_dock: bool,
-    /// How fast a finger has thrown it to the dock
-    pub thrown: Option<Speed>,
+    /// Where that is
+    pub dock_at: Option<Area>,
     /// It gets larger or smaller.
     pub morph: Option<Morph>,
+    /// It does so while it follows a pointer, which has dragged it out of the place that it filled.
+    pub is_torn: bool,
+    /// It is a sheet, and its window gets somewhere else bit by bit.
+    pub follows: bool,
+    /// It is a sheet that is wider than its window, so it has to squeeze to come out of that.
+    pub is_wider: bool,
     /// Its frame is on its way to another size.
     pub growth: Option<Growth>,
     /// The size that a sheet should have, as the one that the app has drawn is too large
     pub limit: Option<Size>,
+    /// The menu bar is shown over windows in the full screen, and this high. The title bar is below it then.
+    pub below: f64,
     /// Nobody has used the bar at the bottom for a while.
     pub rests: bool,
     /// Something in it was pressed that can be dragged, so it isn't in front yet.
@@ -273,18 +299,21 @@ impl Window {
             parent: None,
             decorations: Decorations::Bar,
             bar_height: BAR,
+            toolbar_kind: None,
             place: None,
             buttons: None,
             look: Look::default(),
             usage: Use::default(),
             shape: Shape::Own,
             resizable: true,
+            is_picture: false,
             wants_sheet: false,
             modal: false,
             size: Size::default(),
             min: MIN_SIZE,
             max: Size::default(),
             at: Point::default(),
+            shown_at: Point::default(),
             is_placed: false,
             asked: None,
             is_restored: false,
@@ -295,6 +324,8 @@ impl Window {
             minimized: false,
             active: false,
             resizing: false,
+            origin: None,
+            arrival: None,
             dragged: None,
             dropped: None,
             wanted: None,
@@ -308,10 +339,14 @@ impl Window {
             gone_at: None,
             comes_at: None,
             in_dock: false,
-            thrown: None,
+            dock_at: None,
             morph: None,
+            is_torn: false,
+            follows: false,
+            is_wider: false,
             growth: None,
             limit: None,
+            below: 0.0,
             rests: false,
             raises_on_click: false,
             in_overview: false,
@@ -337,6 +372,7 @@ impl Window {
         window.mode = Mode::parse(prop(saved, "mode").unwrap_or_default());
         window.mode_before = Mode::parse(prop(saved, "mode-before").unwrap_or_default());
         window.minimized = flag(saved, "minimized");
+        window.shown_at = window.at;
         window.is_gone = window.minimized;
         window.home = value("space").max(1.0) as u64;
         window.space = window.home;
@@ -395,6 +431,7 @@ impl Window {
         self.app = prop(props, "app-id").unwrap_or_default().to_owned();
         self.pid = prop(props, "pid").and_then(|p| p.parse().ok());
         self.icon = prop(props, "icon").map(str::to_owned);
+        self.origin = prop(props, "from").map(Origin::parse);
         self.is_unlisted = flag(props, "unlisted");
         // The app means one of its own.
         let client = id.split_once(':').map_or("", |(client, _)| client);
@@ -407,6 +444,7 @@ impl Window {
             Some("overlay") => Decorations::Overlay,
             _ => Decorations::Bar,
         };
+        self.toolbar_kind = prop(props, "bar-height").and_then(Toolbars::kind);
         self.bar_height = number(props, "bar-height")
             .unwrap_or(BAR)
             .clamp(24.0, 200.0);
@@ -423,6 +461,7 @@ impl Window {
         };
         self.wants_sheet = flag(props, "sheet") && self.parent.is_some();
         self.resizable = !flag(props, "fixed");
+        self.is_picture = flag(props, "picture");
         self.modal = flag(props, "modal");
         let size = |w, h| Size {
             w: number(props, w).unwrap_or(0.0).max(0.0),
@@ -435,20 +474,16 @@ impl Window {
             h: min.h.max(MIN_SIZE.h),
         };
 
-        let old = std::mem::replace(&mut self.size, size("width", "height"));
+        self.size = size("width", "height");
         self.wanted = None;
         if self.dropped.is_some_and(|d| d.elapsed() > LAST_SIZE) {
             // Now it changes for other reasons.
             (self.dragged, self.dropped) = (None, None);
         }
         // It grows to where it is dragged.
-        if let Some(edges) = self.dragged {
-            if edges.left {
-                self.at.x += old.w - self.size.w;
-            }
-            if edges.top {
-                self.at.y += old.h - self.size.h;
-            }
+        if let Some(pull) = &mut self.dragged {
+            let by = pull.moves(self.size);
+            (self.at.x, self.at.y) = (self.at.x + by.x, self.at.y + by.y);
         }
         let asked = number(props, "x").zip(number(props, "y"));
         let asked = asked.map(|(x, y)| Point { x, y });
@@ -503,18 +538,25 @@ impl Window {
     /// Where a sheet of this size goes that belongs to this window
     pub fn place_for_sheet(&self, size: Size, free: Area) -> Point {
         let bar = match (self.decorations, self.place) {
-            (Decorations::Overlay, _) => self.bar() + self.bar_height,
+            (Decorations::Overlay, _) => self.bar() + self.bar_height(),
             // The buttons are in the middle of it.
             (Decorations::None, Some([_, top, _, height])) => 2.0 * top + height,
             (Decorations::None, _) if self.mode != Mode::Fullscreen => OWN_BAR,
             _ => self.bar(),
         };
-        let x = self.at.x + (self.size.w - size.w) / 2.0;
+        let at = self.drawn_at();
+        let x = at.x + (self.size.w - size.w) / 2.0;
         let end = free.at.x + (free.size.w - size.w).max(0.0);
         Point {
             x: x.min(end).max(free.at.x).round(),
-            y: (self.at.y + bar).round(),
+            y: (at.y + bar).round(),
         }
+    }
+
+    /// How high the part with the buttons is, if they are on top of the content
+    pub fn bar_height(&self) -> f64 {
+        let kind = self.toolbar_kind;
+        kind.map_or(self.bar_height, |kind| self.look.toolbars.height(kind))
     }
 
     /// The height of the title bar, if there is one.
@@ -551,6 +593,22 @@ impl Window {
             w: limit(size.w, self.min.w, self.max.w),
             h: limit(size.h, self.min.h, self.max.h),
         }
+    }
+
+    /// The same, but in the proportions of `size`: that, `scale` times as large
+    pub fn clamp_scaled(&self, size: Size, scale: f64) -> Size {
+        let Size { w, h } = size;
+        let most = |max: f64, size: f64| match max > 0.0 {
+            true => max / size.max(1.0),
+            false => f64::INFINITY,
+        };
+        let largest = most(self.max.w, w).min(most(self.max.h, h));
+        let smallest = (self.min.w / w.max(1.0)).max(self.min.h / h.max(1.0));
+        let scale = scale.min(largest).max(smallest);
+        self.clamp(Size {
+            w: w * scale,
+            h: h * scale,
+        })
     }
 
     /// Put it where at least a part of the bar can be reached.
@@ -613,7 +671,7 @@ impl Window {
                 "pointerdown capture, keydown capture, pointermove capture, pointerup capture, pointerenter, lostpointercapture"
             }
             true => {
-                "pointerdown capture, keydown capture, pointermove, pointerup, lostpointercapture"
+                "pointerdown capture, keydown capture, pointermove, pointerup, pointerleave, lostpointercapture"
             }
             false if self.raises_on_click => "pointerdown capture, keydown capture, click capture",
             false => "pointerdown capture, keydown capture",
@@ -638,7 +696,7 @@ impl Window {
     }
 
     /// It has a frame around it, instead of a shadow and lines.
-    fn has_frame(&self) -> bool {
+    pub fn has_frame(&self) -> bool {
         self.look.has_frame() && !self.is_undecorated()
     }
 
@@ -658,8 +716,8 @@ impl Window {
             // It isn't far above its window.
             true if self.is_sheet() => "0 6px 18px rgba(0,0,0,0.35)",
             false if self.is_sheet() => "0 4px 12px rgba(0,0,0,0.25)",
-            true => "0 22px 70px rgba(0,0,0,0.7)",
-            false => "0 10px 30px rgba(0,0,0,0.5)",
+            true => "0 22px 70px rgba(0,0,0,0.8)",
+            false => "0 10px 30px rgba(0,0,0,0.58)",
         };
         let shape = match self.mode {
             _ if self.has_frame() => Shape::Own,
@@ -765,18 +823,26 @@ impl Window {
         let mut shift = self.shift;
         let below = room.h + SHEET_BELOW - size.h;
         shift.y -= (1.0 - shift.scale * shift.stretch.1) * below / 2.0;
-        props.extend(shift.props());
+        props.extend(
+            shift
+                .props()
+                .into_iter()
+                .filter(|p| p.key() != "transition"),
+        );
+        let moves = self.gliding(&shift.transition(), &["left", "top"]);
+        props.push(Prop::val("transition", moves));
         props
     }
 
     /// How large the frame of a sheet is, and how it gets there
-    fn sheet_props(&self) -> [Prop; 3] {
+    fn sheet_props(&self) -> [Prop; 4] {
         let size = self.drawn();
         let moves = self.growing("emerge 350ms ease-in-out", &["width", "height"]);
         [
             length("width", size.w),
             length("height", size.h),
             Prop::val("transition", moves),
+            Prop::val("emerge-flat", if self.is_wider { "false" } else { "true" }),
         ]
     }
 
@@ -800,6 +866,7 @@ impl Window {
         props.retain(|p| p.key() != "transition");
         let places = ["width", "height", "left", "top"];
         let moves = self.growing(&self.shift.transition(), &places);
+        let moves = self.gliding(&moves, &places);
         props.push(Prop::val("transition", moves));
         props
     }
@@ -817,7 +884,8 @@ impl Window {
             false => self.corners(),
         };
         // Where a smaller content ends already, one would see through the window.
-        let cut = match self.is_cut() {
+        let is_cut = self.is_cut() || self.glides();
+        let cut = match is_cut {
             true => "overflow-clip skin-window-content",
             false => "",
         };
@@ -825,7 +893,7 @@ impl Window {
         [
             Prop::val("class", class),
             length("top", self.bar()),
-            Prop::val("clip-corners", if self.is_cut() { "true" } else { "false" }),
+            Prop::val("clip-corners", if is_cut { "true" } else { "false" }),
         ]
     }
 
@@ -836,6 +904,12 @@ impl Window {
         // The content stays below the title bar until both are drawn again.
         let [class, _, cut] = self.mask_props();
         em.patch("view", &format!("{}-mask", self.prefix), &[class, cut])
+    }
+
+    /// Where it goes when it is closed, if it was opened from something
+    fn exit(&self) -> Option<Prop> {
+        let origin = self.origin.filter(|_| !self.is_sheet())?;
+        Some(origin.exit(self.frame()))
     }
 
     pub fn write_position<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
@@ -856,13 +930,17 @@ impl Window {
             return self.write_lines(em);
         }
         let class = self.frame_class();
-        let (x, y) = (format!("{}", self.at.x), format!("{}", self.at.y));
+        let at = self.drawn_at();
+        let (x, y) = (format!("{}", at.x), format!("{}", at.y));
         let (order, events) = (self.drawn_order().to_string(), self.events());
         byo_write!(em,
             @view {root.as_str()} class={class} left={x} top={y} order={order} events={events}
         )?;
         em.patch("view", &root, &[self.matte()])?;
         em.patch("view", &root, &self.moves())?;
+        if let Some(exit) = self.exit() {
+            em.patch("view", &root, &[exit])?;
+        }
         self.write_mask(em)?;
         em.patch("view", &root, &self.edges())?;
         self.write_lines(em)?;
@@ -883,7 +961,9 @@ impl Window {
         let place = match self.decorations {
             // A sheet gets wider on both sides.
             Decorations::Sheet => "self-center",
-            _ => "left-0",
+            _ if self.has_mask() => "left-0",
+            // It is laid out again whenever the frame has another size, see `morph.rs`.
+            _ => "left-0 right-0 bottom-0",
         };
         // Below a title bar, it isn't round at the top. What is in it asks the closest view that is round.
         let has_bar = self.decorations == Decorations::Overlay && self.bar() > 0.0;
@@ -923,13 +1003,13 @@ impl Window {
 
     fn expand_frame<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
-        let bar = self.bar();
+        let (bar, at) = (self.bar(), self.drawn_at());
         let mut root = vec![
             Prop::val("class", self.frame_class()),
             Prop::val("order", self.drawn_order().to_string()),
             Prop::val("events", self.events()),
-            length("left", self.at.x),
-            length("top", self.at.y),
+            length("left", at.x),
+            length("top", at.y),
             length("width", self.size.w),
             length("height", self.size.h + bar),
         ];
@@ -944,14 +1024,18 @@ impl Window {
             ]);
         } else {
             root.extend(self.moves());
+            root.extend(self.exit());
         }
         root.extend(self.edges());
         root.push(self.matte());
-        let mut content = vec![
-            length("top", if self.has_mask() { 0.0 } else { bar }),
-            length("width", self.size.w),
-            length("height", self.size.h),
-        ];
+        let mut content = match self.has_mask() {
+            true => vec![
+                length("top", 0.0),
+                length("width", self.size.w),
+                length("height", self.size.h),
+            ],
+            false => vec![length("top", bar)],
+        };
         content.extend(self.content_props());
         em.upsert_with("view", &part("root"), &root, |em| {
             if bar > 0.0 {
@@ -969,8 +1053,10 @@ impl Window {
             }
             em.upsert("view", &part("line"), &self.line_props())?;
             em.upsert("view", &part("inner"), &self.inner_props())?;
-            if self.controls_in() == Some("root") {
-                self.draw_buttons(em)?;
+            match self.controls_in() {
+                Some("root") => self.draw_buttons(em)?,
+                Some("fullbar") => self.draw_full_bar(em)?,
+                _ => {}
             }
             if self.decorations == Decorations::Overlay {
                 self.draw_handle(em)?;
@@ -982,8 +1068,9 @@ impl Window {
         })
     }
 
-    /// What one can resize it with, with their props
-    pub fn grips(&self) -> Vec<(&'static str, [Prop; 7])> {
+    /// What one can resize it with, with their props. In some themes, only the corners are for that, and
+    /// what is between them moves the window.
+    pub fn grips(&self) -> Vec<(&'static str, [Prop; 8])> {
         let is_framed = !self.is_sheet() && !self.is_undecorated();
         if !self.resizable || !is_framed || self.mode != Mode::Floating {
             return Vec::new();
@@ -993,14 +1080,26 @@ impl Window {
             true => self.look.frame().0.max(GRIP),
             false => GRIP,
         };
+        // Corners are larger then, but only in the frame, as they are below what is in it.
+        let is_moved = self.look.frame_moves();
+        let (corner, order) = match is_moved {
+            true => (CORNER, "-1"),
+            false => (GRIP, "0"),
+        };
         let grips = GRIPS.into_iter().map(|(name, cursor)| {
             let edges = Edges::parse(name);
+            let cursor = match is_moved && !edges.is_corner() {
+                true => "default",
+                false => cursor,
+            };
             // Most of it is outside, where it doesn't cover any content. With a frame, that is enough at
             // the top, as the buttons there are small.
             let along = |before: bool, after: bool, size: f64, start: f64| match (before, after) {
+                _ if is_moved && before && edges.is_corner() => (-outside, outside + corner),
+                _ if is_moved && after && edges.is_corner() => (size - corner, corner + outside),
                 (true, _) => (-outside, outside + start),
                 (_, true) => (size - GRIP / 2.0, outside + GRIP / 2.0),
-                _ => (GRIP, (size - GRIP * 2.0).max(0.0)),
+                _ => (corner, (size - corner * 2.0).max(0.0)),
             };
             let top = if self.has_frame() { 0.0 } else { GRIP / 2.0 };
             let (x, width) = along(edges.left, edges.right, w, GRIP / 2.0);
@@ -1013,6 +1112,7 @@ impl Window {
                 length("height", height),
                 Prop::val("cursor", cursor),
                 Prop::val("events", "pointerdown"),
+                Prop::val("order", order),
             ];
             (name, props)
         });

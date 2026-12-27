@@ -8,10 +8,11 @@ use byo::protocol::Prop;
 use byo_kit::objects::{is, text};
 use byo_kit::out::val;
 
+use crate::Daemon;
 use crate::controls::Side;
+use crate::morph::Morph;
 use crate::motion::{FIRM, SOFT};
 use crate::window::{Area, Point, Size, Window};
-use crate::{Daemon, SWIPE};
 
 /// How long it takes a window to get somewhere
 pub const MOVES: Duration = Duration::from_millis(320);
@@ -41,6 +42,9 @@ pub struct Shift {
     pub opacity: f64,
     /// It is there at once, as it follows a pointer.
     pub is_direct: bool,
+    /// It is in the dock, which gets larger or smaller, and moves together with it: how long that
+    /// takes, in milliseconds.
+    pub takes: Option<u32>,
     /// Someone has let go of it while it had this speed.
     pub speed: Option<Speed>,
     /// It fades while it arrives, not when it starts.
@@ -58,6 +62,7 @@ impl Default for Shift {
             stretch: (1.0, 1.0),
             opacity: 1.0,
             is_direct: false,
+            takes: None,
             speed: None,
             fades_late: false,
             is_lifted: false,
@@ -85,6 +90,20 @@ impl Shift {
             scale: 1.0,
             stretch: (width, height),
             ..Self::between(from, to)
+        }
+    }
+
+    /// A part of the way from here to another one, which someone moves with a finger
+    pub fn towards(self, to: Self, part: f64) -> Self {
+        let mix = |a: f64, b: f64| a + (b - a) * part;
+        Self {
+            x: mix(self.x, to.x),
+            y: mix(self.y, to.y),
+            scale: mix(self.scale, to.scale),
+            opacity: mix(self.opacity, to.opacity),
+            is_direct: true,
+            is_lifted: to.is_lifted,
+            ..Self::default()
         }
     }
 
@@ -118,6 +137,11 @@ impl Shift {
         let corners = "border-radius 200ms ease-out";
         if self.is_direct {
             return corners.into();
+        }
+        if let Some(ms) = self.takes {
+            let moves = ["translate-x", "translate-y", "scale", "opacity"];
+            let moves = moves.map(|name| format!("{name} {ms}ms ease-out"));
+            return format!("{}, {corners}", moves.join(", "));
         }
         let moves = |name: &str, speed: Option<f64>| match speed {
             Some(speed) => format!("{name} {} velocity({speed:.3})", SOFT.name()),
@@ -188,6 +212,28 @@ struct Place {
     area: Area,
     /// The window stays visible there.
     shows: bool,
+    /// How long it takes to get there from where the place was before, or nothing if it is there at once
+    takes: Option<u32>,
+}
+
+/// How a window that is in the dock gets to `new`, if it was drawn at `old` until now. It only takes time if
+/// the dock moves bit by bit, too. `has_moved` says whether its place is another one.
+fn within_dock(old: Shift, new: Shift, has_moved: bool, takes: Option<u32>) -> Shift {
+    let is_same = |shift: Shift| Shift {
+        is_direct: old.is_direct,
+        takes: old.takes,
+        ..shift
+    };
+    if is_same(new) == old {
+        // It may still be on its way.
+        return old;
+    }
+    let takes = takes.filter(|_| has_moved);
+    Shift {
+        is_direct: takes.is_none(),
+        takes,
+        ..new
+    }
 }
 
 impl Daemon {
@@ -206,8 +252,11 @@ impl Daemon {
                 h: value("height")?.max(1.0),
             },
         };
-        let shows = is(place, "shows");
-        Some(Place { area, shows })
+        Some(Place {
+            area,
+            shows: is(place, "shows"),
+            takes: text(place, "takes").parse().ok().filter(|ms| *ms <= 2000),
+        })
     }
 
     /// Where a window goes that is minimized
@@ -221,11 +270,7 @@ impl Daemon {
             return shift.follow(parent.frame(), window.frame());
         }
         let frame = window.frame();
-        let shift = Shift {
-            speed: window.thrown,
-            ..Shift::default()
-        };
-        if let Some(Place { area, shows }) = self.place_in_dock(id) {
+        if let Some(Place { area, shows, .. }) = self.place_in_dock(id) {
             let (from, to) = (frame.center(), area.center());
             let width = area.size.w / frame.size.w.max(1.0);
             let height = area.size.h / frame.size.h.max(1.0);
@@ -235,7 +280,7 @@ impl Daemon {
                 scale: width.min(height).min(1.0),
                 opacity: if shows { 1.0 } else { 0.0 },
                 fades_late: !shows,
-                ..shift
+                ..Shift::default()
             };
         }
         let Size { w, h } = self.screen;
@@ -252,7 +297,7 @@ impl Daemon {
             scale: 0.1,
             opacity: 0.0,
             fades_late: true,
-            ..shift
+            ..Shift::default()
         }
     }
 
@@ -284,51 +329,49 @@ impl Daemon {
             let shift = self.wanted_shift(&parent);
             return shift.follow(self.windows[&parent].frame(), window.frame());
         }
-        if let Some(shift) = self.swipe_shift(id) {
-            return shift;
-        }
         if window.comes_at.is_some() {
             return self.at_dock(id);
         }
+        if let Some((origin, _)) = window.arrival {
+            return origin.shift(window.frame());
+        }
         if window.minimized {
             let shown = self.overview_shift(id).filter(|_| self.is_picked_from(id));
-            return shown.unwrap_or_else(|| self.at_dock(id));
+            let at_dock = self.at_dock(id);
+            return shown.map_or(at_dock, |shift| self.pulled(at_dock, shift));
         }
         let spaces = &self.spaces;
         if window.space != spaces.current {
             let far = spaces.index(window.space) as f64 - spaces.index(spaces.current) as f64;
-            return Shift {
+            return self.slid(Shift {
                 x: far * (self.screen.w + BETWEEN),
                 ..Shift::default()
-            };
+            });
         }
-        if let Some(peek) = &self.peek {
-            return Shift {
-                opacity: if peek.is_home { 0.0 } else { 1.0 },
-                ..self.aside(id)
-            };
+        if self.peek.is_some() {
+            return self.aside(id);
         }
-        let shift = self.overview_shift(id).or_else(|| self.morph_shift(id));
-        shift.unwrap_or_default()
+        if let Some(shift) = self.overview_shift(id) {
+            return self.pulled(Shift::default(), shift);
+        }
+        self.slid(self.morph_shift(id).unwrap_or_default())
     }
 
     /// Have all windows drawn where they should be now.
     pub fn move_views(&mut self, now: Instant) -> io::Result<()> {
         for id in self.stack.clone() {
             let root = self.with_sheet(&id);
-            let is_swiped = self.is_swiped(&root);
             // Some are shown although they are minimized.
             let is_picked = self.is_picked_from(&root);
-            let shows = self
-                .place_in_dock(&self.group(&id))
-                .is_some_and(|p| p.shows);
-            let can_morph = self.can_morph(&id);
+            let place = self.place_in_dock(&self.group(&id));
+            let shows = place.as_ref().is_some_and(|p| p.shows);
+            let (can_morph, is_dragged) = (self.can_morph(&id), self.is_dragged(&id));
             let in_overview = self.overview.is_some();
             let window = self.windows.get_mut(&id).expect("it is there");
             let was_gone = window.is_gone;
             let was_in_dock = window.in_dock;
-            let had_growth = window.growth.is_some();
-            if window.minimized && !is_swiped && !is_picked {
+            let was_moving = (window.growth.is_some(), window.morph.is_some());
+            if window.minimized && !is_picked {
                 window.comes_at = None;
                 if shows {
                     (window.is_gone, window.gone_at) = (false, None);
@@ -337,25 +380,34 @@ impl Daemon {
                 }
             } else {
                 window.gone_at = None;
-                if std::mem::take(&mut window.is_gone) && !is_swiped {
+                if std::mem::take(&mut window.is_gone) {
                     window.comes_at = Some(now + FRAME);
                 }
             }
-            window.in_dock = shows && window.minimized && !is_swiped && !is_picked;
-            if !window.minimized {
-                window.thrown = None;
-            }
+            window.in_dock = shows && window.minimized && !is_picked;
             if !can_morph {
-                window.morph = None;
+                // A frame that is on its way gets there, whatever else happens, unless someone has grabbed it.
+                let goes_on = |m: &Morph| matches!(m, Morph::Moves { .. } | Morph::Settles { .. });
+                let goes_on = |m: &Morph| !window.is_picture && !is_dragged && goes_on(m);
+                window.morph = window.morph.filter(goes_on);
+            }
+            if !can_morph || window.is_grabbed {
                 // A sheet only gets larger or smaller within its window, wherever that is.
                 window.growth = window.growth.filter(|_| window.is_sheet());
             }
-            let has_stopped = had_growth && window.growth.is_none();
+            window.is_torn &= window.morph.is_some();
+            let has_stopped = was_moving != (window.growth.is_some(), window.morph.is_some());
             let (is_gone, in_dock) = (window.is_gone, window.in_dock);
             let events = window.in_overview != in_overview;
             window.in_overview = in_overview;
-            let shift = self.wanted_shift(&id);
+            let mut shift = self.wanted_shift(&id);
             let window = self.windows.get_mut(&id).expect("it is there");
+            let dock_at = place.as_ref().filter(|_| in_dock).map(|p| p.area);
+            let has_moved = std::mem::replace(&mut window.dock_at, dock_at) != dock_at;
+            if was_in_dock && in_dock {
+                let takes = place.and_then(|p| p.takes);
+                shift = within_dock(window.shift, shift, has_moved, takes);
+            }
             let old = std::mem::replace(&mut window.shift, shift);
             if old != shift
                 || was_gone != is_gone
@@ -374,18 +426,20 @@ impl Daemon {
         let windows = self.windows.values();
         let windows = windows.flat_map(|w| {
             let growth = w.growth.map(|g| g.until);
-            [w.gone_at, w.comes_at, w.morph.map(|m| m.next()), growth]
+            let arrival = w.arrival.map(|(_, until)| until);
+            let morph = w.morph.map(|m| m.next());
+            [w.gone_at, w.comes_at, morph, growth, arrival]
         });
-        let drags = self.drags.values().map(|d| d.holds_at);
         let others = [
             self.back_fades,
             self.switcher_shows(),
             self.overview_settles(),
             self.swipe_ends(),
             self.menu_opens(),
+            self.buttons_hide(),
             self.handles_rest,
         ];
-        windows.chain(drags).chain(others).flatten().min()
+        windows.chain(others).flatten().min()
     }
 
     pub fn wake(&mut self, now: Instant) -> io::Result<()> {
@@ -394,6 +448,9 @@ impl Daemon {
         for (id, window) in &mut self.windows {
             if is_due(window.comes_at) {
                 window.comes_at = None;
+            }
+            if is_due(window.arrival.map(|(_, until)| until)) {
+                window.arrival = None;
             }
             if is_due(window.gone_at) {
                 (window.gone_at, window.is_gone) = (None, true);
@@ -411,49 +468,39 @@ impl Daemon {
             self.back_fades = None;
             self.fade_back()?;
         }
-        self.wake_morphs(now);
+        self.wake_morphs(now)?;
         self.wake_overview(now);
         self.wake_switcher(now)?;
         self.wake_menu(now)?;
-        if is_due(self.swipe_ends()) {
-            self.end_swipe()?;
-        }
+        self.wake_swipe(now);
         if is_due(self.handles_rest) {
             self.rest_handles(true)?;
         }
-        let held: Vec<_> = (self.drags.iter())
-            .filter(|(_, d)| is_due(d.holds_at))
-            .map(|(seat, _)| seat.clone())
-            .collect();
-        for seat in held {
-            self.hold(&seat)?;
-        }
         self.finish(now)
-    }
-
-    /// A finger has swiped up from the bar at the bottom, and stays there: at a side for half of
-    /// the screen, or else for the overview.
-    fn hold(&mut self, seat: &str) -> io::Result<()> {
-        let Some(drag) = self.drags.get_mut(seat) else {
-            return Ok(());
-        };
-        drag.holds_at = None;
-        let (id, at) = (drag.window.clone(), drag.pointer);
-        if self.lifted(seat) < SWIPE {
-            return Ok(());
-        }
-        if self.show_split(&id, seat, at)? {
-            return Ok(());
-        }
-        self.drags.remove(seat);
-        self.let_go(&id);
-        self.open_overview(None, seat)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn places_in_the_dock_change() {
+        let at = |x: f64| Shift {
+            x,
+            ..Shift::default()
+        };
+        // It is on its way there, whatever else happens.
+        assert_eq!(within_dock(at(5.0), at(5.0), false, Some(300)), at(5.0));
+        let along = within_dock(at(5.0), at(9.0), true, Some(300));
+        assert!(along.transition().contains("translate-x 300ms ease-out"));
+        assert_eq!(within_dock(along, at(9.0), false, Some(300)), along);
+        // The dock is somewhere else, or the window has another frame.
+        for (has_moved, takes) in [(true, None), (false, Some(300))] {
+            let direct = within_dock(along, at(20.0), has_moved, takes);
+            assert!(direct.is_direct && direct.x == 20.0 && direct.takes.is_none());
+        }
+    }
 
     #[test]
     fn dialogs_follow_their_window() {

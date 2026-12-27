@@ -38,8 +38,6 @@ const LAYOUTS: [&[&str]; 5] = [
 
 /// How close to the edge of the screen a window has to be dragged to fill a part of it
 const EDGE: f64 = 6.0;
-/// How much of the screen at each side is for one half, when swiping up
-const SIDE: f64 = 0.3;
 /// How far from the top the picker appears
 const NEAR: f64 = 24.0;
 /// How far from the top one sees that there is one, and how much of it
@@ -59,9 +57,6 @@ const SEAM: f64 = 4.0;
 pub struct Tile(u8);
 
 impl Tile {
-    pub const LEFT: Self = Self(0);
-    pub const RIGHT: Self = Self(1);
-
     pub fn parse(name: &str) -> Option<Self> {
         let i = TILES.iter().position(|(n, _)| *n == name)?;
         Some(Self(i as u8))
@@ -221,12 +216,6 @@ pub struct Snap {
     seat: String,
 }
 
-impl Snap {
-    pub fn is_for(&self, seat: &str) -> bool {
-        self.mode.is_some() && self.seat == seat
-    }
-}
-
 fn place(area: Area) -> [Prop; 4] {
     [
         ("left", area.at.x),
@@ -286,23 +275,6 @@ impl Daemon {
             seat: seat.to_owned(),
         };
         self.draw_snap(id, snap)
-    }
-
-    /// Show that a window would fill one half, if a finger is at that side. Returns whether it is.
-    pub fn show_split(&mut self, id: &str, seat: &str, pointer: Point) -> io::Result<bool> {
-        let free = self.free();
-        let tile = match (pointer.x - free.at.x) / free.size.w.max(1.0) {
-            part if part < SIDE => Tile::LEFT,
-            part if part > 1.0 - SIDE => Tile::RIGHT,
-            _ => return Ok(false),
-        };
-        let snap = Snap {
-            mode: Some(Mode::Tile(tile)),
-            seat: seat.to_owned(),
-            ..Snap::default()
-        };
-        self.draw_snap(id, snap)?;
-        Ok(true)
     }
 
     /// Nobody drags it any more. Returns what it should fill.

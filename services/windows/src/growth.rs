@@ -1,7 +1,7 @@
 //! Sheets, and windows that people can't resize, that get another size because their app wants that,
 //! such as for the next step of a wizard. The app has drawn it already, so what is in the frame has its
 //! final size at once, at the top. Only the frame goes there bit by bit, and uncovers or covers it.
-//! So unlike in `morph.rs`, nothing is stretched. The compositor moves the frame, from wherever it is,
+//! So unlike in `morph.rs`, nothing is laid out again on the way. The compositor moves the frame, from wherever it is,
 //! and at once for people who want less motion.
 
 use std::time::{Duration, Instant};

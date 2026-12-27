@@ -15,7 +15,8 @@ other object:
 | Prop                        | Meaning                                                    |
 |-----------------------------|------------------------------------------------------------|
 | `title`                     |                                                            |
-| `path`                      | The file that it shows. Its icon is next to the title, and can be dragged to a folder or another app |
+| `path`                      | The file that it shows. [Its icon](#files-in-titles) is next to the title |
+| `from`                      | `x y width height` on the screen, which it [comes out of](#where-windows-come-from), and goes back into when it is closed. If it is empty, the window fades |
 | `width`, `height`           | Size of the content, without the frame                     |
 | `min-width`, `min-height`, `max-width`, `max-height` | Limits for resizing               |
 | `fixed`                     | It can't be resized                                        |
@@ -26,8 +27,9 @@ other object:
 | `modal`                     | The parent waits for it, so it gets the focus in its place |
 | `sheet`                     | With a `parent`: it is a [sheet](#sheets)                  |
 | `decorations=overlay`       | There is no title bar, unless a [theme](#themes) wants one. [Our buttons](#our-buttons-on-your-content) are on top of the content |
-| `bar-height`                | With that: how high the part with the buttons is. 36 without it |
+| `bar-height`                | With that: how high the part with the buttons is. 36 without it. With `toolbar`, `toolbar-md` or `toolbar-sm`, it is as high as the theme wants (52, 48 and 44 without one), as is `h-safe-top-or-toolbar` and so on in classes |
 | `decorations=none`          | The app draws the frame itself                             |
+| `picture`                   | A flag: a program draws the content by itself, in a [buffer](../../system/compositor/BUFFERS.md), so it can't be laid out again [on the way](#how-windows-move) to another size. `byo-wayland` says that |
 | `controls`                  | With that: a place in it for our buttons, as `"x y width height"` |
 | `buttons`                   | Which there are, if not all of `"close,minimize,maximize"` |
 | `shape`                     | With `decorations=none`: `rect` if it fills its whole size, or `alpha` if it has the shape of what is drawn. It gets a shadow and an outline like that. Without it, the app draws its own |
@@ -67,6 +69,8 @@ and Escape should do that, too.
 
 - With `modal`, nothing else in the window can be used. Without it, everything can, such as the toolbar while that is
   changed.
+- It only gets narrower on the way out, like a page through a slot, if it is wider than its window (`emerge-flat` in
+  [`LAYERS.md`](../../system/compositor/LAYERS.md)). Otherwise it keeps its width.
 - It can't be moved, maximized or minimized by itself. That is done to its window instead.
 - `max-height` in `!configure` is how much space there is below the bar. A sheet that is higher is asked to be smaller, and
   cut off there until it is.
@@ -108,9 +112,9 @@ any of this, such as those for X11. With `decorations=overlay`, the content fill
 window, and our buttons are on top of it, so that they can be in the toolbar of the app:
 
 ```
-+app-window files title="Files" width=800 height=500 decorations=overlay bar-height=44 {
++app-window files title="Files" width=800 height=500 decorations=overlay bar-height=toolbar-sm {
   +view body class="w-full h-full flex-col rounded-concentric overflow-clip bg-surface" {
-    +view bar class="w-full h-safe-top-or-11 px-safe-top-or-2 shrink-0"
+    +view bar class="w-full h-safe-top-or-toolbar-sm px-safe-top-or-2 shrink-0"
     +view rest class="w-full flex-1 pb-safe"
   }
 }
@@ -121,22 +125,23 @@ window, and our buttons are on top of it, so that they can be in the toolbar of 
   It changes with the mode, the settings and when someone starts to use touch, so don't count on
   any numbers.
 - What the app does nothing with at the height of the buttons is for the window: it can be dragged
-  there, and a double click makes it larger. Buttons of the app work as always.
+  there, and a double click makes it larger. Buttons of the app work as always. A `text-field` with
+  `variant=bubble` lets it be dragged as well, until it has the focus.
 - `title` is still there for docks and so on.
 
 The buttons are three dots, until the pointer is there, or a finger touches them. Then they
 become ×, ▽ and ○ on a tray, which is a [bubble](../../system/compositor/RELIEF.md#bubbles). The triangle points to the dock.
 
-For fingers, there is a bar at the bottom as well. It moves the window. Tapping it opens the same
-buttons, and those for the halves of the screen. If the window fills the screen, swiping up
-minimizes it. Usually it is only there once someone has used touch.
+In the full screen, there is a [bar at the bottom for fingers](#for-fingers) as well. Usually it is only there
+once someone has used touch.
 
 `byo-settings write windows buttons right` puts the buttons on the other side, and `handle` is `auto`,
 `always` or `never`, for the bar.
 
 The button for the size has a menu with the full screen, halves and other desktops. It opens with the
-second button of the pointer, by holding the first one, or by pointing at it for a second. The title
-bar has the same menu, as does the strip with our buttons, if the content does nothing with that click.
+second button of the pointer, by holding the first one, or by pointing at it for a second. The buttons stay
+as they are while it is open. The title bar has the same menu, as does the strip with our buttons, if the
+content does nothing with that click. Only there, it also has what the buttons do: maximize, minimize and close.
 
 ## Themes
 
@@ -146,12 +151,13 @@ them, everything is as described above:
 
 | | |
 |---|---|
-| `titlebars=always` | Windows with `decorations=overlay` also have a title bar, above their content. Nothing is on top of that then, so its safe area is 0, and its toolbar is an ordinary row |
-| `window-buttons=left`, `right` or `split` | Where the buttons are. With `split`, the one that closes the window is on the left, and the others on the right. It counts instead of the setting `buttons` |
+| `titlebars=always` | Windows with `decorations=overlay` also have a title bar, above their content. Nothing is on top of that then, so its safe area is 0, and its toolbar is an ordinary row, which doesn't move the window |
+| `window-buttons=left`, `right` or `split` | Where the buttons are. With `split`, the one that closes the window is on the left, and the others on the right. It counts instead of the setting `buttons`. What someone has chosen in the settings counts more than what the theme says |
 | `window-title=center` or `left` | With `left`, the icon of the app is before the title |
-| `window-signs=dots`, `squares` or `boxes` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. Both always show what they do |
+| `window-signs=dots`, `squares` or `boxes` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. Both always show what they do. With `boxes`, the frame moves the window, too, and only its corners resize it |
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
 | `window-button-width`, `window-button-height` | Of squares and boxes, from 11 to 24, and lower than the title bar. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
+| `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are, for windows that say so in `bar-height` |
 | `window-frame-width`, `window-frame-top` | How wide the frame around windows is, and how high above the title bar, from 2 to 8 |
 
 Sizes that are too small or too large get the closest one that works.
@@ -185,6 +191,31 @@ The setting `buttons` still counts if a theme says nothing about buttons and sig
 | `snap`, `snap-picker`, `snap-tile` (`-other`, `-chosen`) | what is shown when someone drags a window to an edge |
 | `drag-file` | the file that someone drags out of a title bar |
 
+## Files in titles
+
+The icon of the `path` stands for the file. It can be dragged to a folder or another app, once it was pressed for
+a moment. Whoever moves it at once moves the window. The second button on it or on the title, or a click with ⌘, opens
+a menu with the folders that the file is in, which open in Files.
+
+Apps with `decorations=overlay` have the same in their toolbar, with a `document-title`:
+
+```
++toolbar-item title label="Title" min-width=90 flexible always {
+  +document-title doc path="/home/ana/a.png" note="3 of 12"
+}
+```
+
+| Prop | |
+|---|---|
+| `path` | The file or folder. Without one, there is only text |
+| `title` | Usually, it is the name of the file |
+| `note` | Small, below the title |
+| `edited` | There are changes that aren't saved, which the note says then |
+| `on-dark` | It is on a picture, so it is white |
+| `class` | |
+
+What it does nothing with, such as moving the window, is for whatever it is in. See `proxy.rs`.
+
 ## Other events
 
 - `!close`: someone wants to close it. The app destroys the window, or asks first.
@@ -207,6 +238,16 @@ it on.
 `.move` and `.resize` follow the pointer until its button is released, so they are for apps
 that draw their own title bar: send them when it is pressed.
 
+### Moving and resizing
+
+- An edge that gets to that of another window, the dock, the menu bar or the screen stays there for the next 5 pixels
+  that the pointer moves. So does one that gets in line with a window next to it. Not if the pointer is fast, or while ⌘
+  (Super) is held.
+- With ⌥ (Alt), both sides of a window move, so its middle stays where it is. With ⇧, its content keeps its
+  proportions. Both count from the next movement of the pointer on.
+- A window that fills the screen or a part of it gets its old size below the pointer if it is dragged away.
+- A window that waits for a sheet or another dialog can still be moved and resized. Its sheets go along.
+
 ## Panels
 
 A bar or dock that windows shouldn't cover makes an object that says how much space it
@@ -221,6 +262,11 @@ The flag `dock` is for the one that minimized windows go to. If it doesn't take 
 hidden, `side` says where it is: `left`, `top`, `right` or `bottom`. With the flag `always`, windows
 don't cover the panel in the full screen either.
 
+A panel at the top that comes to the front of a window in the full screen, as the pointer is at that edge, says
+how high it is with `over=32` for as long as it is there. The window then has a title bar right below it, with its buttons,
+on top of its content, which stays where it is. While someone uses that, the [`window-manager`](#all-windows-at-once) has
+the flag `title-bar-used`, so the panel should stay.
+
 A dock can say where exactly each window goes, in pixels of the screen:
 
 ```
@@ -231,10 +277,14 @@ With `shows`, the window doesn't fade there. It is drawn that small for as long 
 one still sees what happens in it. It has an `order` from 651000 to 652000, so what the dock draws over
 it, or whatever should get clicks there, needs a higher one.
 
+If the place of such a window changes, it is at the new one at once, as when the dock gets to another edge. With `takes=300`,
+it takes 300 ms to get there, and slows down (`ease-out`), such as if the dock does the same to make space for another window.
+
 Where ours are is a setting. In the domain `dock`, `position` is `bottom`, `left` or `right`, `autohide`
 hides the dock until the pointer is at that edge, and with `minimize-into-app`, windows that are minimized
 are only in the icon of their app. In the domain `panel`, `hide` is `never`, `fullscreen` or `always`: when
 the menu bar is only there if the pointer is at the top. Both can be reached like that in the full screen.
+The key for the menu bar (⌘F10) shows it, too.
 
 What has to be in front of everything, such as the candidates of an input method, should have
 an `order` of more than 1000000.
@@ -289,8 +339,10 @@ something else, such as the Mac that the desktop runs on. There is one object th
 | `.show-desktop`     | Moves all windows out of the way, or back to exactly where they were |
 | `.next-space`, `.previous-space` | Goes to the space there                                 |
 | `.new-space`        | Adds a desktop, and goes there                                       |
+| `.deactivate`       | Has no window be the active one, as someone uses the desktop. `byo-desktop` sends it |
 
-The flags `overview` and `desktop-shown` say what is shown now. The active window stays active while
+The flags `overview` and `desktop-shown` say what is shown now, and `title-bar-used` that someone uses the
+title bar of a window [in the full screen](#panels). The active window stays active while
 the desktop is shown. As soon as another one is used, all of them are back.
 
 `byo-panel` has a menu for this, and `byo-launcher` the menu of the dock and two
@@ -301,29 +353,46 @@ Corners of the screen can do it, too. `corner-top-left`, `corner-top-right`, `co
 
 ## How windows move
 
-`left`, `top` and the size are where a window is. Everything that is seen on the way there, or
-in the overview, is only `translate-x`, `translate-y`, `scale-x` and `scale-y`, so nothing has to be laid
+`left`, `top` and the size are where a window is. What is seen in the overview, in the dock or while the space
+changes is only `translate-x`, `translate-y`, `scale-x` and `scale-y`, so nothing has to be laid
 out again (see `views.rs`). They are springs of the compositor, which go on from where they are if
 there is a new target. People who want less motion see everything jump.
 
 If a window gets another size at once, such as when it is maximized, it stays what it was until the
-app has drawn that size, but at most for 250 ms. Then the new one starts as large as the old one was,
-and grows (`morph.rs`).
+app has drawn that size, but at most for 250 ms. Then its edges move to where they belong, with springs, and
+what is in it is laid out again for every step. The app gets only one `!configure`, with the size at the end. If there
+is another size before that is over, the edges go on from where they are. Windows with the flag `picture` can't
+do that: the new picture starts as large as the old one was, stretched, and grows. See `morph.rs`.
+
+What is behind the windows in the overview gets out of focus and darker, bit by bit, and back the same way.
+
+### Where windows come from
+
+A window that someone opens from an icon grows out of that. Whoever has the icon asks where it is with
+`?measure`, and says so with `from="x y width height"` in `?open` or `?launch`. `byo-apps` tells this daemon, but not
+the app:
+
+```
+.opens windows:manager app=apps:org_byo_Viewer paths="/home/ana/a.png" from="100 200 64 64"
+```
+
+The next window with one of these as `path`, or of that app without any `path`, comes from there. So all that apps
+have to do is to say the `path` of their windows at once. After 2 seconds, windows appear as always.
+
+A window with a `from` of its own also goes back there. As the icon may be somewhere else by then, patch it before you
+destroy the window, in a batch of its own. That is how `byo-files` looks into files. See `origin.rs`.
 
 ## For fingers
 
-If a window fills the screen, it follows a finger on the bar at the bottom from the first pixel, and
-gets smaller around it:
+Windows in the full screen have a bar at the bottom, as there is nothing else of the desktop to touch then. It
+does what one sees while the finger moves:
 
-- Up puts it away, and shows the desktop.
-- Up, and staying there for a moment, shows the overview. At the left or right, the window fills that
-  half instead, and one picks what goes into the other.
-- To the right is the window that was used before, and to the left the one after it. All that fill the
-  screen take part, also those that were put away.
+- Up shows all windows, which get smaller as the finger goes up.
+- Sideways goes to the space there, which is next to this one. Where there is none, it only gives way a bit.
 
-What counts is where the finger would have come to rest, so a short and fast swipe is as good as a long
-one. The window goes on with the speed that it had. Until it has arrived, one can grab it again, or
-swipe on to the next one. The bar fades if nobody has used it for 3 seconds. See `swipe.rs`.
+Whether it was far enough depends on where the finger would have come to rest, so a short and fast swipe is as good
+as a long one. If it wasn't, everything goes back. The bar does nothing else, and fades if nobody has used
+it for 3 seconds. See `swipe.rs`.
 
 ## Keys
 

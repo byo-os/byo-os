@@ -6,7 +6,8 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
-use crate::controls::Buttons;
+use crate::Daemon;
+use crate::controls::{Buttons, Use};
 use crate::signs::Signs;
 use crate::window::{Mode, Window, length};
 
@@ -14,6 +15,45 @@ use crate::window::{Mode, Window, length};
 const AROUND: f64 = 8.0;
 /// Windows that are narrower don't have the title in their middle, but between the buttons.
 const NARROW: f64 = 300.0;
+
+impl Daemon {
+    /// Show title bars in the full screen as long as the menu bar is there, or take them away.
+    pub fn update_full_bars(&mut self) -> io::Result<()> {
+        let is_busy = self.overview.is_some() || self.swipe.is_some();
+        let over = self.reserved.iter().map(|r| r.over).fold(0.0, f64::max);
+        let current = self.spaces.current;
+        for window in self.windows.values_mut() {
+            let has_one = !is_busy
+                && window.mode == Mode::Fullscreen
+                && window.space == current
+                && !window.minimized;
+            let below = if has_one { over } else { 0.0 };
+            let old = std::mem::replace(&mut window.below, below);
+            if old == below {
+                continue;
+            }
+            let part = |name: &str| format!("{}-{name}", window.prefix);
+            if below > 0.0 {
+                let none: [Prop; 0] = [];
+                Emitter::new(&mut self.out).frame(|em| {
+                    em.patch_with("view", &part("root"), &none, |em| window.draw_full_bar(em))
+                })?;
+                continue;
+            }
+            window.usage = Use::default();
+            Emitter::new(&mut self.out).frame(|em| {
+                em.destroy("view", &part("fullbar"))?;
+                // Those of the content were in it.
+                window.draw_controls(em)
+            })?;
+        }
+        if over == 0.0 {
+            // Nobody says that the pointer has left what is gone.
+            self.use_full_bar(None);
+        }
+        Ok(())
+    }
+}
 
 /// How a title bar is divided
 struct Paddings {
@@ -42,6 +82,11 @@ impl Window {
         let around = match self.look.signs {
             Signs::Boxes => AROUND / 2.0,
             _ => AROUND,
+        };
+        // What comes first doesn't touch the buttons before it.
+        let left = match look.title_left && left > 0.0 {
+            true => left + AROUND / 2.0,
+            false => left,
         };
         let (left, right) = (left.max(around), right.max(around));
         if is_narrow || look.title_left {
@@ -168,9 +213,23 @@ impl Window {
                     em.upsert("file-icon", &part("file"), &icon)
                 })?;
             }
-            byo_write!(em, +view {clip} class="min-w-0 overflow-hidden pointer-events-none" {
-                +text {title_id} content={title} class={class}
-            })?;
+            // The title of a file has a menu. Everything else is for the title bar.
+            let around = match self.path.is_empty() {
+                true => vec![Prop::val(
+                    "class",
+                    "min-w-0 overflow-hidden pointer-events-none",
+                )],
+                false => vec![
+                    Prop::val("class", "min-w-0 overflow-hidden"),
+                    Prop::val("events", "pointerdown"),
+                ],
+            };
+            em.upsert_with(
+                "view",
+                &clip,
+                &around,
+                |em| byo_write!(em, +text {title_id} content={title} class={class}),
+            )?;
             for (name, class) in after {
                 em.upsert("view", &part(name), &[class])?;
             }
@@ -194,11 +253,53 @@ impl Window {
         }
     }
 
+    /// The title bar of a window in the full screen, which slides in from the menu bar above it. Its content
+    /// stays where it is.
+    pub fn draw_full_bar<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let height = self.look.bar();
+        let class = format!(
+            "absolute left-0 w-full flex-row items-center justify-center translate-y-0 \
+             transition-transform duration-200 ease-out {} skin-titlebar skin-titlebar-active",
+            self.paddings().class
+        );
+        // It has further to go than the menu bar, which it is behind, so one never sees it above that.
+        let hidden = format!("translate-y-[-{}px]", self.below + height + 4.0);
+        let bar = [
+            Prop::val("class", class),
+            length("top", self.below),
+            length("height", height),
+            Prop::val("order", "1"),
+            Prop::val("surface", "chrome"),
+            Prop::val("events", "pointerdown,dblclick,pointerenter,pointerleave"),
+            Prop::val("enter", hidden.clone()),
+            Prop::val("exit", hidden),
+        ];
+        em.upsert_with("view", &part("fullbar"), &bar, |em| {
+            let class = "min-w-0 overflow-hidden pointer-events-none";
+            em.upsert_with(
+                "view",
+                &part("fullclip"),
+                &[Prop::val("class", class)],
+                |em| {
+                    let class = "whitespace-nowrap skin-titlebar-text skin-titlebar-text-active";
+                    let title = [
+                        Prop::val("content", self.title.clone()),
+                        Prop::val("class", class),
+                    ];
+                    em.upsert("text", &part("fulltitle"), &title)
+                },
+            )?;
+            self.draw_buttons(em)
+        })
+    }
+
     /// The parts of the frame that are made again if the theme wants others: the title bar with all
     /// that is in it, or only the buttons
     pub fn built(&self) -> Vec<&'static str> {
         match self.controls_in() {
             Some("bar") => vec!["bar"],
+            Some("fullbar") => vec!["fullbar"],
             Some(_) => self.groups().iter().map(|group| group.name).collect(),
             None => Vec::new(),
         }

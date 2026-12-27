@@ -208,7 +208,7 @@ impl Daemon {
         // In front of everything
         let around = [val("class", class), val("order", "1500000")];
         page.put_with("view", "switcher", &around, |page| {
-            let class = "flex-row flex-wrap justify-center max-w-[90%] p-3 gap-1 \
+            let class = "flex-row flex-wrap justify-center max-w-[90%] p-switcher gap-1 \
                          skin-switcher";
             page.view("switcher-all", class, |page| {
                 for (i, w) in switcher.windows.iter().enumerate() {
@@ -225,7 +225,7 @@ impl Daemon {
                     };
                     let id = format!("switcher-{i}");
                     let class = format!(
-                        "flex-col items-center gap-1.5 w-28 pt-3 pb-2 px-2 skin-switcher-item {back}"
+                        "flex-col items-center gap-1.5 w-28 pt-switcher pb-switcher-item px-switcher-item skin-switcher-item {back}"
                     );
                     page.view(&id, &class, |page| {
                         let icon = self.icon_of(w);

@@ -4,10 +4,12 @@
 //! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
 
 mod controls;
+mod edges;
 mod growth;
 mod manager;
 mod morph;
 mod motion;
+mod origin;
 mod overview;
 mod proxy;
 mod signs;
@@ -35,12 +37,13 @@ use byo::tree::ObjectTree;
 use byo_kit::objects::{is, text};
 use byo_kit::page::Parts;
 
-use controls::{Look, MENU, Side, Use};
+use controls::{Look, Side, Use};
+use edges::{Course, Held, Pull};
 use manager::{Manager, Peek};
 use overview::Overview;
 use signs::Signs;
 use spaces::Spaces;
-use swipe::Swipe;
+use swipe::{Swipe, Thrown};
 use switcher::Switcher;
 use tiles::{Snap, Tile, by_key, towards};
 use window::{Area, BAR, Decorations, Edges, Mode, Point, Size, Window};
@@ -69,13 +72,6 @@ const CASCADE: f64 = 32.0;
 
 /// How far a pointer moves before it isn't a click any more
 const CLICK: f64 = 4.0;
-
-/// How far up a finger has to move to put a window that fills the screen away
-const SWIPE: f64 = 80.0;
-
-/// How long it has to stay there to do something else, and how far it may move meanwhile
-const HOLD: Duration = Duration::from_millis(250);
-const STILL: f64 = 6.0;
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
     props.iter().find_map(|p| match p {
@@ -108,12 +104,8 @@ struct Drag {
     pointer: Point,
     /// It may still be a click on something.
     is_pending: bool,
-    /// It was grabbed at the bar at the bottom.
-    by_handle: bool,
-    /// When a finger that has swiped up counts as staying where it is
-    holds_at: Option<Instant>,
-    /// Where it has been since
-    still: Option<Point>,
+    /// Where it stops from left to right, and from top to bottom
+    courses: [Course; 2],
 }
 
 /// What is added to the order of windows that hide panels, which have up to 500000.
@@ -128,6 +120,7 @@ fn point(props: &[Prop]) -> Point {
 }
 
 /// What a panel wants for itself at the edges
+#[derive(Clone, Copy, PartialEq)]
 struct Reserve {
     /// How much space, at the left, top, right and bottom
     sides: [f64; 4],
@@ -137,6 +130,8 @@ struct Reserve {
     side: Option<Side>,
     /// It keeps its space in the full screen, too.
     always: bool,
+    /// It is at the top, and this high, over a window in the full screen, for as long as someone wants that.
+    over: f64,
 }
 
 struct Daemon {
@@ -168,6 +163,8 @@ struct Daemon {
     opener: Option<String>,
     quits: u64,
     proxies: proxy::Proxies,
+    /// Files that no window shows yet
+    opened: Vec<origin::Opened>,
     snap: Snap,
     spaces: Spaces,
     overview: Option<Overview>,
@@ -179,6 +176,8 @@ struct Daemon {
     /// All windows are out of the way.
     peek: Option<Peek>,
     swipe: Option<Swipe>,
+    /// A finger has let go of all spaces.
+    thrown: Option<Thrown>,
     /// When the bars at the bottom of windows fade
     handles_rest: Option<Instant>,
     manager: Manager,
@@ -239,6 +238,7 @@ impl Daemon {
     fn finish(&mut self, now: Instant) -> io::Result<()> {
         self.update_overview()?;
         self.move_views(now)?;
+        self.update_full_bars()?;
         self.tell()
     }
 
@@ -263,6 +263,7 @@ impl Daemon {
             opener: None,
             quits: 0,
             proxies: proxy::Proxies::default(),
+            opened: Vec::new(),
             snap: Snap::default(),
             spaces: Spaces::default(),
             overview: None,
@@ -271,6 +272,7 @@ impl Daemon {
             switcher: None,
             peek: None,
             swipe: None,
+            thrown: None,
             handles_rest: None,
             manager: Manager::default(),
             others: ObjectTree::new(),
@@ -313,7 +315,10 @@ impl Daemon {
             } => {
                 let target = targets.first().map(ByteStr::as_ref).unwrap_or_default();
                 if kind == RequestKind::Expand {
-                    return self.expand(seq, target, &props);
+                    return match prop(&props, "kind") {
+                        Some("document-title") => self.expand_title(seq, target, &props),
+                        _ => self.expand(seq, target, &props),
+                    };
                 }
                 let kind = kind.as_str();
                 if let Some(answer) = self.give_file(target, &props).filter(|_| kind == "paste") {
@@ -355,6 +360,10 @@ impl Daemon {
                 }
                 match self.windows.contains_key(&id) {
                     true => self.message(kind.as_str(), &id, &props),
+                    false if Self::is_manager(&id) && kind.as_str() == "opens" => {
+                        self.expect_window(&props, Instant::now());
+                        Ok(())
+                    }
                     false if Self::is_manager(&id) => {
                         let seat = prop(&props, "seat").unwrap_or_default();
                         self.act(kind.as_str(), seat).map(|_| ())
@@ -362,6 +371,10 @@ impl Daemon {
                     false if kind.as_str() == "activate" => self.activate_space(&id, &props),
                     false => Ok(()),
                 }
+            }
+            Command::Destroy { kind, id } if kind == "document-title" => {
+                self.forget_title(&id);
+                Ok(())
             }
             Command::Destroy { id, .. } => self.destroy(&id),
             _ => Ok(()),
@@ -485,7 +498,8 @@ impl Daemon {
     }
 
     fn write_position(&mut self, id: &str) -> io::Result<()> {
-        let window = &self.windows[id];
+        let window = self.windows.get_mut(id).expect("it is there");
+        window.shown_at = window.drawn_at();
         Emitter::new(&mut self.out).frame(|em| window.write_position(em))?;
         self.hang_sheets(id)
     }
@@ -582,8 +596,12 @@ impl Daemon {
                 self.enter_full(id);
             }
         }
+        if !was_placed {
+            self.arrive(id, Instant::now());
+        }
         self.read_icon(id);
-        let window = &self.windows[id];
+        let window = self.windows.get_mut(id).expect("just added");
+        window.shown_at = window.drawn_at();
         let is_placed = window.is_placed;
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
         self.hang_sheets(id)?;
@@ -624,8 +642,13 @@ impl Daemon {
             is_dock: is(panel, "dock"),
             side: Side::parse(text(panel, "side")),
             always: is(panel, "always"),
+            over: text(panel, "over").parse().unwrap_or(0.0_f64).max(0.0),
         });
-        self.reserved = reserves.collect();
+        let old = std::mem::replace(&mut self.reserved, reserves.collect());
+        let is_same = |(a, b): (&Reserve, &Reserve)| Reserve { over: a.over, ..*b } == *a;
+        if old.len() == self.reserved.len() && old.iter().zip(&self.reserved).all(is_same) {
+            return Ok(());
+        }
         self.update_look()?;
         self.resize_screen(self.screen)
     }
@@ -679,7 +702,9 @@ impl Daemon {
         let window = &self.windows[id];
         let parent = self.windows.get(window.parent.as_ref()?)?;
         let at = parent.place_for_sheet(window.size, free);
-        self.windows.get_mut(id)?.at = at;
+        let is_wider = window.size.w > parent.size.w;
+        let window = self.windows.get_mut(id)?;
+        (window.at, window.is_wider) = (at, is_wider);
         let window = &self.windows[id];
         let most = self.most(window);
         let is_too_large = window.size.w > most.w || window.size.h > most.h;
@@ -701,13 +726,18 @@ impl Daemon {
 
     /// A window is somewhere else, so its sheets are, too.
     fn hang_sheets(&mut self, id: &str) -> io::Result<()> {
+        let window = &self.windows[id];
+        let glides = window.glides() && !window.is_torn;
         for sheet in self.sheets_of(id) {
             let place = |daemon: &Self| {
                 let window = &daemon.windows[&sheet];
-                (window.at, window.limit)
+                (window.at, window.limit, window.is_wider, window.follows)
             };
             let before = place(self);
             let size = self.hang(&sheet);
+            if let Some(window) = self.windows.get_mut(&sheet) {
+                window.follows = glides;
+            }
             if let Some(window) = self.windows.get_mut(&sheet).filter(|w| w.limit.is_some()) {
                 window.limit = size;
             }
@@ -866,9 +896,7 @@ impl Daemon {
         let id = id.as_str();
         self.close_overview()?;
         self.peek = None;
-        if !self.swipe_leads_to(id) {
-            self.end_swipe()?;
-        }
+        self.end_swipe();
         self.show_handles()?;
         let space = self.windows[id].space;
         if self.spaces.current != space {
@@ -984,7 +1012,7 @@ impl Daemon {
             window.mode_before = window.mode;
         }
         let was_full = window.mode == Mode::Fullscreen;
-        window.mode = mode;
+        (window.mode, window.is_torn) = (mode, false);
         match (was_full, mode) {
             (false, Mode::Fullscreen) => self.enter_full(id),
             (true, _) => self.leave_full(id),
@@ -1018,6 +1046,7 @@ impl Daemon {
         }
         let mode = match self.windows[id].mode {
             Mode::Floating => Mode::Maximized,
+            Mode::Fullscreen => self.windows[id].mode_before,
             _ => Mode::Floating,
         };
         self.set_mode(id, mode)
@@ -1082,7 +1111,8 @@ impl Daemon {
         }
         window.is_grabbed = true;
         window.resizing = edges.is_some();
-        (window.dragged, window.dropped) = (edges, None);
+        let pull = edges.map(|edges| Pull::new(edges, window.size));
+        (window.dragged, window.dropped) = (pull, None);
         let drag = Drag {
             window: id.to_owned(),
             edges,
@@ -1091,9 +1121,7 @@ impl Daemon {
             size: window.size,
             pointer: pending.unwrap_or_default(),
             is_pending: pending.is_some(),
-            by_handle: false,
-            holds_at: None,
-            still: None,
+            courses: Default::default(),
         };
         self.drags.insert(seat.to_owned(), drag);
         let root = format!("{}-root", window.prefix);
@@ -1106,10 +1134,8 @@ impl Daemon {
         })
     }
 
-    fn drag(&mut self, seat: &str, to: Point) -> io::Result<()> {
+    fn drag(&mut self, seat: &str, to: Point, held: Held) -> io::Result<()> {
         let free = self.free();
-        self.move_swipe(seat, to);
-        let lifted = self.lifted(seat);
         let Some(drag) = self.drags.get_mut(seat) else {
             return Ok(());
         };
@@ -1128,33 +1154,12 @@ impl Daemon {
             let root = format!("{}-root", window.prefix);
             Emitter::new(&mut self.out).frame(|em| em.message("capture", &root, &[] as &[Prop]))?;
         }
-        if drag.by_handle && window.mode != Mode::Floating {
-            // Like an app on a phone, it goes up with the finger. See `swipe.rs`.
-            let still = drag.still.get_or_insert(to);
-            if (to.x - still.x).hypot(to.y - still.y) > STILL || drag.holds_at.is_none() {
-                *still = to;
-                drag.holds_at = (lifted >= SWIPE).then(|| Instant::now() + HOLD);
-            }
-            if self.snap.is_for(seat) && !self.show_split(&id, seat, to)? {
-                self.end_snap(seat)?;
-            }
-            return Ok(());
-        }
-        if let Some(edges) = drag.edges {
-            if window.mode != Mode::Floating {
-                // It has got another one meanwhile.
-                return Ok(());
-            }
-            let along = |before: bool, after: bool, d: f64| match (before, after) {
-                (true, _) => -d,
-                (_, true) => d,
-                _ => 0.0,
+        if drag.edges.is_some() {
+            // It may have got another mode meanwhile.
+            return match window.mode {
+                Mode::Floating => self.pull(seat, Point { x: dx, y: dy }, held),
+                _ => Ok(()),
             };
-            let size = window.clamp(Size {
-                w: drag.size.w + along(edges.left, edges.right, dx),
-                h: drag.size.h + along(edges.top, edges.bottom, dy),
-            });
-            return self.configure(&id, Some(size));
         }
         if window.mode != Mode::Floating {
             if dx.abs().max(dy.abs()) < 8.0 {
@@ -1163,25 +1168,29 @@ impl Daemon {
             // It gets smaller, and stays below the pointer.
             let size = window.floating.1;
             let part = ((to.x - window.at.x) / window.size.w.max(1.0)).clamp(0.0, 1.0);
-            drag.at = Point {
+            let at = Point {
                 x: from.x - size.w * part,
                 y: from.y - BAR / 2.0,
             };
-            window.mode = Mode::Floating;
-            window.at = drag.at;
+            drag.at = at;
+            self.tear_off(&id, at);
             self.leave_full(&id);
             self.restack()?;
             self.configure(&id, (size.w > 0.0).then_some(size))?;
         }
-        let window = self.windows.get_mut(&id).expect("it is there");
-        let drag = &self.drags[seat];
-        window.at = Point {
-            x: (drag.at.x + dx).round(),
-            // The bar has to stay within reach.
-            y: (drag.at.y + dy)
-                .round()
-                .clamp(free.at.y, free.at.y + (free.size.h - BAR).max(0.0)),
+        let start = self.drags[seat].at;
+        let to_there = Point {
+            x: start.x + dx,
+            y: start.y + dy,
         };
+        let at = self.stop_at_edges(seat, to_there, held);
+        // The bar has to stay within reach.
+        let lowest = free.at.y + (free.size.h - BAR).max(0.0);
+        let window = self.windows.get_mut(&id).expect("it is there");
+        window.drag_to(Point {
+            x: at.x.round(),
+            y: at.y.round().clamp(free.at.y, lowest),
+        });
         let snaps = window.resizable;
         self.write_position(&id)?;
         match snaps {
@@ -1212,21 +1221,7 @@ impl Daemon {
         };
         if drag.is_pending {
             // It has hardly moved.
-            if drag.by_handle {
-                self.end_swipe()?;
-            }
             return self.write_position(&id);
-        }
-        if drag.by_handle && window.mode != Mode::Floating {
-            if let Some(mode) = self.end_snap(seat)? {
-                let seen = self.seen(&id, Instant::now());
-                self.end_swipe()?;
-                self.set_mode_from(&id, mode, seen)?;
-                let is_left = mode == Mode::Tile(Tile::LEFT);
-                let other = if is_left { Tile::RIGHT } else { Tile::LEFT };
-                return self.fill_other_half(Mode::Tile(other), seat);
-            }
-            return self.release_swipe(&id, seat);
         }
         let was_resizing = drag.edges.is_some();
         let has_moved = drag.from.is_some_and(|from| from != drag.pointer);
@@ -1301,6 +1296,8 @@ impl Daemon {
         let window = self.windows.get_mut(id).expect("it is there");
         let (old, bar) = (window.built(), window.usual_bar());
         window.look = look;
+        // It is made again if it is still needed.
+        window.below = 0.0;
         let by = bar - window.usual_bar();
         window.move_frame(by);
         window.floating.0.y = window.floating.0.y.max(free.at.y);
@@ -1313,7 +1310,9 @@ impl Daemon {
         };
         self.read_icon(id);
         let window = &self.windows[id];
+        let window_at = window.drawn_at();
         Emitter::new(&mut self.out).frame(|em| window.build_again(em, &old))?;
+        self.windows.get_mut(id).expect("it is there").shown_at = window_at;
         self.hang_sheets(id)?;
         self.save(id)?;
         self.configure(id, size)
@@ -1358,14 +1357,10 @@ impl Daemon {
 
     /// Someone has pressed one of the buttons.
     fn press(&mut self, id: &str, button: &str, seat: &str) -> io::Result<()> {
-        let mode = self.windows.get(id).map(|w| w.mode).unwrap_or_default();
-        let half = |half| if mode == half { Mode::Floating } else { half };
         match button {
             "close" => self.emit("close", id, &[]),
             "minimize" => self.minimize(id, seat),
             "maximize" => self.toggle_maximized(id),
-            "left" => self.set_mode(id, half(Mode::Tile(Tile::LEFT))),
-            "right" => self.set_mode(id, half(Mode::Tile(Tile::RIGHT))),
             _ => Ok(()),
         }
     }
@@ -1380,10 +1375,8 @@ impl Daemon {
     ) -> io::Result<Option<bool>> {
         let seat = prop(props, "seat").unwrap_or_default();
         let is_touch = prop(props, "pointer-type") == Some("touch");
-        let in_menu = MENU.iter().find(|(name, _)| *name == part);
         let buttons = ["close", "minimize", "maximize"];
-        let button = buttons.into_iter().find(|b| *b == part);
-        let action = button.or(in_menu.map(|(_, action)| *action));
+        let action = buttons.into_iter().find(|b| *b == part);
         let is_primary = prop(props, "button").is_none_or(|b| b == "0");
         // The menu of the button for the size opens if one points at it for long enough.
         match (kind, part) {
@@ -1405,13 +1398,20 @@ impl Daemon {
                 }
             }
             (EventKind::PointerEnter, "buttons" | "buttons2") => {
+                self.keeps_buttons(id, true);
                 self.use_controls(id, |u| u.is_open = true)?
             }
-            (EventKind::PointerLeave, "buttons" | "buttons2") => self.use_controls(id, |u| {
-                if !u.by_touch {
-                    (u.is_open, u.at, u.is_down) = (false, None, false);
-                }
-            })?,
+            (EventKind::PointerLeave, "buttons" | "buttons2") => {
+                // Their menu is about them, so they stay with it.
+                let stays = self.keeps_buttons(id, false);
+                self.use_controls(id, |u| {
+                    if !u.by_touch {
+                        (u.is_open, u.at, u.is_down) = (stays, None, false);
+                    }
+                })?
+            }
+            (EventKind::PointerEnter, "fullbar") => self.use_full_bar(Some(id)),
+            (EventKind::PointerLeave, "fullbar") => self.use_full_bar(None),
             (EventKind::PointerEnter, _) if action.is_some() => {
                 self.use_controls(id, |u| (u.at, u.is_down) = (action, false))?;
             }
@@ -1430,7 +1430,7 @@ impl Daemon {
                         // Themes can hide those of windows that aren't active.
                         Signs::Boxes => u.was_behind,
                     };
-                    u.skips_click = was_hidden && is_touch && button.is_some() && !u.by_touch;
+                    u.skips_click = was_hidden && is_touch && !u.by_touch;
                     if u.skips_click {
                         (u.is_open, u.by_touch) = (true, true);
                     }
@@ -1454,47 +1454,30 @@ impl Daemon {
                 if prop(props, "button") != Some("0") {
                     return Ok(Some(false));
                 }
-                if self.windows.get(id).is_some_and(|w| w.usage.has_menu) {
-                    return Ok(Some(true));
-                }
                 self.emit_activate(id, seat)?;
-                self.grab(id, seat, None, Some(point(props)))?;
-                if let Some(drag) = self.drags.get_mut(seat) {
-                    drag.by_handle = true;
-                }
                 self.show_handles()?;
-                if self
-                    .windows
-                    .get(id)
-                    .is_some_and(|w| w.mode != Mode::Floating)
-                {
-                    self.begin_swipe(id, seat, point(props))?;
-                }
+                self.begin_swipe(id, seat, point(props))?;
             }
             (EventKind::PointerEnter, "handle") => self.show_handles()?,
-            (EventKind::Click, "handle") => self.use_controls(id, |u| u.has_menu = true)?,
             _ => return Ok(None),
         }
         Ok(Some(true))
     }
 
-    /// Close what someone has opened with a finger or at the bottom, unless this is in it.
+    /// Close what someone has opened with a finger, unless this is in it.
     fn close_controls(&mut self, target: &str) -> io::Result<()> {
         let target = target.split_once(':').map_or(target, |(_, id)| id);
         let part = self.split(target);
         let is_in = part.is_some_and(|(_, p)| {
             p == "buttons"
                 || p == "buttons2"
-                || p == "handle"
-                || p == "pill"
-                || p == "menu"
-                || ["menu", "close", "minimize", "maximize"]
+                || ["close", "minimize", "maximize"]
                     .iter()
                     .any(|b| p.starts_with(b))
         });
         let within = part.filter(|_| is_in).map(|(prefix, _)| prefix.to_owned());
         let opened: Vec<_> = (self.windows.iter())
-            .filter(|(_, w)| w.usage.has_menu || w.usage.by_touch)
+            .filter(|(_, w)| w.usage.by_touch)
             .filter(|(_, w)| Some(&w.prefix) != within.as_ref())
             .map(|(id, _)| id.clone())
             .collect();
@@ -1517,12 +1500,13 @@ impl Daemon {
         if let Some(handled) = self.drag_event(kind, part, props) {
             return handled;
         }
-        if part == "swipe-catch" && *kind == EventKind::PointerDown {
-            let seat = prop(props, "seat").unwrap_or_default();
-            self.catch_swipe(seat, point(props))?;
-            return Ok(true);
+        if let Some(handled) = self.swipe_event(kind, part, props)? {
+            return Ok(handled);
         }
         if let Some(handled) = self.overview_event(kind, part, props)? {
+            return Ok(handled);
+        }
+        if let Some(handled) = self.title_event(kind, part, props)? {
             return Ok(handled);
         }
         let Some((prefix, part)) = part.split_once("-").and_then(|_| self.split(part)) else {
@@ -1544,12 +1528,19 @@ impl Daemon {
                 self.close_controls(prop(props, "target").unwrap_or_default())?;
                 if let Some(window) = self.windows.get_mut(&id) {
                     window.usage.was_behind = !window.active;
+                    // A button may get this one, which we don't know about then.
+                    window.usage.was_clicked = false;
                 }
             }
         }
+        // What the app does nothing with next to our buttons is for the window, unless there is a title
+        // bar for that.
+        let is_at_top = {
+            let window = &self.windows[&id];
+            window.bar() == 0.0 && point(props).y - window.content().y < window.toolbar()
+        };
         // What waits for a dialog doesn't get clicks. Its buttons work, and it can be moved.
         let waits = !matches!(part.as_str(), "close" | "minimize" | "maximize" | "handle")
-            && !part.starts_with("menu")
             && !flag(props, "mod-meta")
             && self.waits_for(&id) != id;
         if *kind == EventKind::PointerDown && waits {
@@ -1561,30 +1552,28 @@ impl Daemon {
                 .split(target)
                 .is_some_and(|(p, _)| p == self.windows[&id].prefix);
             if part == "root" {
+                if !is_ours && is_at_top && is_primary {
+                    self.grab(&id, seat, None, None)?;
+                }
                 return Ok(!is_ours);
             }
         }
-        if part == "proxy" {
-            return self.proxy_event(kind, &id, props);
+        if matches!(part.as_str(), "proxy" | "clip") {
+            let window = &self.windows[&id];
+            let (prefix, path) = (window.prefix.clone(), window.path.clone());
+            return self.proxy_event(kind, (&prefix, &part), &path, props);
         }
         if let Some(handled) = self.control_event(kind, &id, &part, props)? {
             return Ok(handled);
         }
-        // What the app does nothing with next to our buttons is for the window.
-        let is_in_strip = part == "content" && {
-            let window = &self.windows[&id];
-            point(props).y - window.content().y < window.toolbar()
-        };
-        let has_menu = part == "bar" || is_in_strip;
+        let is_in_strip = part == "content" && is_at_top;
+        let has_menu = part == "bar" || part == "fullbar" || is_in_strip;
         match (kind, part.as_str()) {
             (EventKind::PointerDown, _) if has_menu && prop(props, "button") == Some("2") => {
                 self.open_window_menu(&id, seat, Some(point(props)))?;
                 Ok(true)
             }
             (EventKind::PointerDown, "content") if is_primary && is_in_strip => {
-                if let Some(window) = self.windows.get_mut(&id) {
-                    window.usage.was_clicked = false;
-                }
                 self.emit_activate(&id, seat)?;
                 self.grab(&id, seat, None, Some(point(props)))?;
                 Ok(true)
@@ -1605,6 +1594,7 @@ impl Daemon {
             (_, "content") => Ok(false),
             (EventKind::PointerDown, "root") if is_primary && flag(props, "mod-meta") => {
                 // Any part of it will do, and it stays behind others.
+                self.press_title(prop(props, "target"), seat, point(props));
                 self.grab(&id, seat, None, None)?;
                 Ok(true)
             }
@@ -1632,15 +1622,22 @@ impl Daemon {
             }
             (EventKind::PointerDown, "bar") if is_primary => {
                 self.emit_activate(&id, seat)?;
-                self.grab(&id, seat, None, None)?;
+                self.grab(&id, seat, None, Some(point(props)))?;
                 Ok(true)
             }
-            (EventKind::DblClick, "bar") => {
+            (EventKind::PointerDown, "fullbar") => Ok(true),
+            (EventKind::DblClick, "bar" | "fullbar") => {
                 self.toggle_maximized(&id)?;
                 Ok(true)
             }
             (EventKind::PointerDown, edges) if is_primary => {
-                self.grab(&id, seat, Some(Edges::parse(edges)), None)?;
+                let edges = Edges::parse(edges);
+                if self.look.frame_moves() && !edges.is_corner() {
+                    self.emit_activate(&id, seat)?;
+                    self.grab(&id, seat, None, Some(point(props)))?;
+                    return Ok(true);
+                }
+                self.grab(&id, seat, Some(edges), None)?;
                 Ok(true)
             }
             (EventKind::PointerMove, "root") if self.drags.contains_key(seat) => {
@@ -1649,7 +1646,18 @@ impl Daemon {
                     // Whoever got to know that the button was released hasn't told us.
                     self.drop(seat)?;
                 } else {
-                    self.drag(seat, point(props))?;
+                    self.drag(seat, point(props), Held::read(props))?;
+                }
+                Ok(true)
+            }
+            // It was so fast that nothing else says that it has moved.
+            (EventKind::PointerLeave, "root")
+                if self.drags.get(seat).is_some_and(|d| d.is_pending) =>
+            {
+                match prop(props, "buttons") {
+                    Some(_) => self.drag(seat, point(props), Held::read(props))?,
+                    // It was only a click.
+                    None => self.drop(seat)?,
                 }
                 Ok(true)
             }
@@ -1663,7 +1671,12 @@ impl Daemon {
                     }
                 };
                 let handled = seat.as_ref().is_some_and(|s| self.drags.contains_key(s));
-                self.drop(&seat.unwrap_or_default())?;
+                let seat = seat.unwrap_or_default();
+                let title = self.clicked_title(&seat);
+                self.drop(&seat)?;
+                if let Some((path, at)) = title.filter(|_| *kind == EventKind::PointerUp) {
+                    self.open_path_menu(&path, &seat, at)?;
+                }
                 Ok(handled)
             }
             (EventKind::KeyDown, "root") => self.key(&id, seat, props),
@@ -1705,7 +1718,7 @@ impl Daemon {
         let (alt, meta) = (flag(props, "mod-alt"), flag(props, "mod-meta"));
         let ctrl = flag(props, "mod-ctrl");
         let key = prop(props, "key").unwrap_or_default();
-        if key == "Escape" && self.peek.is_some_and(|p| !p.is_home) {
+        if key == "Escape" && self.peek.is_some() {
             self.act("show-desktop", seat)?;
             return Ok(true);
         }
@@ -1811,7 +1824,7 @@ fn main() {
     let mut daemon = Daemon::new(io::stdout());
     Emitter::new(io::stdout())
         .frame(|em| {
-            em.claim("app-window")?;
+            em.claim_many(&["app-window", "document-title"])?;
             for name in MESSAGES {
                 em.handle(&format!("app-window?{name}"))?;
             }

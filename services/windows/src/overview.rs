@@ -35,6 +35,12 @@ const AROUND: f64 = 40.0;
 /// The windows that are minimized are below the others, at most this large.
 const AWAY: Size = Size { w: 160.0, h: 90.0 };
 
+/// What is behind the windows is blurred that much, and gets that dark, which `skin-overview` says as well.
+/// These are only for the way there, and what the skin says counts once all windows are shown.
+const BLUR: f64 = 14.0;
+const DARK: f64 = 0.4;
+const BACK_MOVES: &str = "backdrop-blur 300ms ease-out, background-color 300ms ease-out";
+
 /// How far one has to scroll to the side to get to another space
 const SCROLLS: f64 = 40.0;
 /// Without scrolling for this long, one can go on to the next one.
@@ -45,8 +51,8 @@ pub struct Overview {
     seat: String,
     /// Only the windows of the app that this one is from
     pub app: Option<String>,
-    /// What the window that is picked fills, next to another one
-    fill: Option<Mode>,
+    /// A finger is about to open it, and has come this far, from 0 to 1.
+    pull: Option<f64>,
     places: HashMap<String, Area>,
     /// The window that Enter picks
     chosen: Option<String>,
@@ -159,6 +165,17 @@ fn height(items: &[(String, Area)], row: &[usize]) -> f64 {
     heights.fold(1.0, f64::max)
 }
 
+/// What is behind the windows, if `part` of it is there
+fn back_look(part: f64) -> [Prop; 2] {
+    [
+        val("backdrop-blur", format!("{:.2}", BLUR * part)),
+        val(
+            "background-color",
+            format!("rgba(0,0,0,{:.3})", DARK * part),
+        ),
+    ]
+}
+
 impl Daemon {
     /// The `application` that a window is from
     pub fn app_of(&self, id: &str) -> Option<&Object> {
@@ -257,50 +274,113 @@ impl Daemon {
         overview.is_some_and(|o| o.places.contains_key(id))
     }
 
+    /// All windows are shown, or will be, whatever a finger does.
+    pub fn is_overview_open(&self) -> bool {
+        self.overview.as_ref().is_some_and(|o| o.pull.is_none())
+    }
+
     /// Show all windows, or those of the app that one is from.
     pub fn open_overview(&mut self, app: Option<String>, seat: &str) -> io::Result<()> {
-        self.peek = None;
-        self.end_swipe()?;
-        let is_new = self.overview.is_none();
-        let seat = seat.to_owned();
+        self.end_swipe();
+        let was_there = self.overview.is_some();
+        let was_open = self.is_overview_open();
         self.overview = Some(Overview {
-            seat: seat.clone(),
+            seat: seat.to_owned(),
             app,
             ..Overview::default()
         });
-        self.back_fades = None;
-        if !is_new {
-            return Ok(());
+        match (was_there, was_open) {
+            (_, true) => Ok(()),
+            (true, false) => self.settle_overview(seat),
+            (false, false) => {
+                self.draw_overview("1")?;
+                self.restack()?;
+                // It is there first, so that it can get out of focus.
+                self.back_fades = Some(Instant::now() + FRAME);
+                let seat = seat_prop(seat);
+                Emitter::new(&mut self.out).frame(|em| em.message("focus", "overview", &seat))
+            }
         }
-        self.restack()?;
-        let class = "absolute left-0 top-0 w-full h-full skin-overview \
-                     transition-opacity duration-300";
-        let back = [
-            val("class", class),
+    }
+
+    /// What is behind and in front of the windows, before one sees anything of it
+    fn draw_overview(&mut self, opacity: &str) -> io::Result<()> {
+        self.peek = None;
+        self.back_fades = None;
+        let mut back = vec![
+            val("class", "absolute left-0 top-0 w-full h-full skin-overview"),
             val("order", BACK),
-            val("opacity", "0"),
             val("events", "pointerdown,keydown,scroll"),
+            val("transition", BACK_MOVES),
             flag("focusable"),
         ];
+        back.extend(back_look(0.0));
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
-        let front = [val("class", class), val("order", FRONT)];
+        let front = [
+            val("class", class),
+            val("order", FRONT),
+            val("opacity", opacity),
+        ];
         self.front.clear();
-        // It is there first, so that it can fade in.
-        self.back_fades = Some(Instant::now() + FRAME);
         Emitter::new(&mut self.out).frame(|em| {
             em.upsert("view", "overview", &back)?;
-            em.upsert("view", "overview-front", &front)?;
-            em.message("focus", "overview", &seat_prop(&seat))
+            em.upsert("view", "overview-front", &front)
         })
     }
 
-    /// Let someone pick what goes next to a window that fills one half.
-    pub fn fill_other_half(&mut self, mode: Mode, seat: &str) -> io::Result<()> {
-        self.open_overview(None, seat)?;
-        if let Some(overview) = &mut self.overview {
-            overview.fill = Some(mode);
+    /// A finger starts to open it. All follows it from now on, with [`Self::move_overview`].
+    pub fn pull_overview(&mut self, seat: &str) -> io::Result<()> {
+        self.overview = Some(Overview {
+            seat: seat.to_owned(),
+            pull: Some(0.0),
+            ..Overview::default()
+        });
+        self.draw_overview("0")
+    }
+
+    /// The finger has come this far, from 0 to 1.
+    pub fn move_overview(&mut self, part: f64) -> io::Result<()> {
+        let Some(overview) = self.overview.as_mut().filter(|o| o.pull.is_some()) else {
+            return Ok(());
+        };
+        overview.pull = Some(part);
+        let mut back = back_look(part).to_vec();
+        back.push(val("transition", "none"));
+        let front = [
+            val("opacity", format!("{part:.3}")),
+            val("transition", "none"),
+        ];
+        Emitter::new(&mut self.out).frame(|em| {
+            em.patch("view", "overview", &back)?;
+            em.patch("view", "overview-front", &front)
+        })
+    }
+
+    /// Where something is while a finger opens it, on the way from one place to the one in it
+    pub fn pulled(&self, from: Shift, to: Shift) -> Shift {
+        match self.overview.as_ref().and_then(|o| o.pull) {
+            Some(part) => from.towards(to, part),
+            None => to,
         }
-        Ok(())
+    }
+
+    /// The finger has come far enough, so all goes on by itself.
+    pub fn settle_overview(&mut self, seat: &str) -> io::Result<()> {
+        if let Some(overview) = &mut self.overview {
+            overview.pull = None;
+            overview.settles_at = Some(Instant::now() + MOVES);
+        }
+        self.back_fades = None;
+        self.restack()?;
+        self.fade_back()?;
+        let front = [
+            val("opacity", "1"),
+            val("transition", "opacity 200ms ease-out"),
+        ];
+        Emitter::new(&mut self.out).frame(|em| {
+            em.patch("view", "overview-front", &front)?;
+            em.message("focus", "overview", &seat_prop(seat))
+        })
     }
 
     /// Everything goes back to where it was. Whoever calls this activates something.
@@ -313,11 +393,9 @@ impl Daemon {
         self.restack()?;
         Emitter::new(&mut self.out).frame(|em| {
             em.destroy("view", "overview-front")?;
-            em.patch(
-                "view",
-                "overview",
-                &[val("opacity", "0"), val("events", "")],
-            )
+            let mut back = back_look(0.0).to_vec();
+            back.extend([val("transition", BACK_MOVES), val("events", "")]);
+            em.patch("view", "overview", &back)
         })
     }
 
@@ -325,7 +403,12 @@ impl Daemon {
     pub fn fade_back(&mut self) -> io::Result<()> {
         let is_open = self.overview.is_some();
         Emitter::new(&mut self.out).frame(|em| match is_open {
-            true => em.patch("view", "overview", &[val("opacity", "1")]),
+            // Now it is as its skin says.
+            true => {
+                let mut back = vec![val("transition", BACK_MOVES)];
+                back.extend(["backdrop-blur", "background-color"].map(Prop::remove));
+                em.patch("view", "overview", &back)
+            }
             false => em.destroy("view", "overview"),
         })
     }
@@ -336,12 +419,8 @@ impl Daemon {
             return Ok(());
         };
         let of_app = overview.app.as_ref().map(|w| self.same_app(w));
-        let is_filling = overview.fill.is_some();
         let shown = self.shown_in(self.spaces.current);
         let shown = shown.filter(|w| of_app.as_ref().is_none_or(|a| a.contains(w)));
-        // The one that fills the other half stays there.
-        let shown =
-            shown.filter(|w| !is_filling || !matches!(self.windows[*w].mode, Mode::Tile(_)));
         // Sheets are parts of their windows.
         let shown = shown.filter(|w| !self.windows[*w].is_sheet());
         let with_frame = |w: &String| (w.clone(), self.windows[w].frame());
@@ -437,7 +516,7 @@ impl Daemon {
                 });
             }));
         }
-        if held.is_none() && overview.settles_at.is_none() {
+        if held.is_none() && overview.settles_at.is_none() && overview.pull.is_none() {
             if let Some(place) = overview
                 .chosen
                 .as_ref()
@@ -523,12 +602,7 @@ impl Daemon {
 
     /// Use a window, and close the overview.
     fn pick(&mut self, id: &str, seat: &str) -> io::Result<()> {
-        let fill = self.overview.as_ref().and_then(|o| o.fill);
-        self.activate(id, seat)?;
-        match fill {
-            Some(mode) => self.set_mode(id, mode),
-            None => Ok(()),
-        }
+        self.activate(id, seat)
     }
 
     pub fn cancel_overview(&mut self, seat: &str) -> io::Result<()> {

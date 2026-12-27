@@ -147,7 +147,7 @@ impl Daemon {
     pub fn show_space(&mut self, space: u64, seat: &str) -> io::Result<()> {
         self.spaces.current = space;
         self.peek = None;
-        self.end_swipe()?;
+        self.end_swipe();
         self.activate_next(seat)
     }
 
@@ -157,12 +157,7 @@ impl Daemon {
         if let Some(top) = top {
             return self.activate(&top, seat);
         }
-        let active = self.stack.iter().filter(|w| self.windows[*w].active);
-        for w in active.cloned().collect::<Vec<_>>() {
-            self.windows.get_mut(&w).expect("it is there").active = false;
-            self.write_position(&w)?;
-            self.configure(&w, None)?;
-        }
+        self.deactivate()?;
         if seat.is_empty() {
             return Ok(());
         }
@@ -172,6 +167,14 @@ impl Daemon {
 
     /// Go to the space before or after this one.
     pub fn step_space(&mut self, by: isize, seat: &str) -> io::Result<()> {
+        match self.space_beside(by) {
+            Some(space) => self.look_at_space(space, seat),
+            None => Ok(()),
+        }
+    }
+
+    /// The one before this one if `by` is -1, or after it if it is 1
+    pub fn space_beside(&self, by: isize) -> Option<u64> {
         let mut at = self.spaces.index(self.spaces.current);
         while let Some(space) = at
             .checked_add_signed(by)
@@ -179,11 +182,11 @@ impl Daemon {
         {
             let is_away = |w: &String| self.windows.get(w).is_none_or(|w| w.minimized);
             if !space.full.as_ref().is_some_and(is_away) {
-                return self.look_at_space(space.id, seat);
+                return Some(space.id);
             }
             at = at.saturating_add_signed(by);
         }
-        Ok(())
+        None
     }
 
     /// `.activate` for a `space`
@@ -317,6 +320,6 @@ impl Daemon {
     pub fn covers_panels(&self, id: &str) -> bool {
         let window = &self.windows[id];
         let is_full = window.mode == Mode::Fullscreen || self.spaces.is_full(window.space);
-        is_full && !window.minimized && self.overview.is_none()
+        is_full && !window.minimized && !self.is_overview_open()
     }
 }
