@@ -181,7 +181,7 @@ impl<W: Write> Panel<W> {
                 &[Prop::val("top", draw::HEIGHT.to_string())],
             )?;
             // Apps don't have to show theirs themselves then.
-            em.upsert("menu-bar", "menus", &[])?;
+            em.upsert("menu-bar", "menu-bar", &[])?;
             // Others can have its items, too.
             em.raw(system::menu().as_bytes())?;
             let keys = [Prop::val("keys", "Meta+F10 Ctrl+F2")];

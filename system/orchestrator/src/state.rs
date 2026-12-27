@@ -725,6 +725,8 @@ impl ObjectTree {
         if let Some(obj) = self.objects.get(id)
             && obj.kind != kind
         {
+            // Mostly it is a mistake: two things in a program have the same ID, and the first one is gone.
+            tracing::warn!("{id} was a {:?}, and is now a {kind:?}", obj.kind);
             if parent.is_none() || parent == obj.parent.as_ref() {
                 let old_parent = obj.parent.clone();
                 let index = self.siblings(id).iter().position(|s| s == id);

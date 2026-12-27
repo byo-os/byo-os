@@ -193,7 +193,7 @@ pub fn window(page: &mut Page) {
                         val("class", "relative w-full h-full flex-col"),
                         val("events", "pointerdown"),
                     ];
-                    page.put_with("view", "main", &main, |_| ());
+                    page.put_with("view", "middle", &main, |_| ());
                 });
             });
         });
@@ -299,7 +299,7 @@ impl Drawn {
             // They go with the old one.
             self.items.clear();
         }
-        self.stage.update("main", parts, page);
+        self.stage.update("middle", parts, page);
         if app.count() > 0 {
             let last = (app.range.1 + 1).min(app.count());
             let items = (app.range.0.min(last)..last).map(|i| item(app, i));

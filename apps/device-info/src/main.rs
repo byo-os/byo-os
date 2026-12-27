@@ -340,7 +340,7 @@ impl App {
                 val("summary", "Couldn’t save the report"),
                 val("body", e.to_string()),
             ];
-            self.page(|page| page.put("notification", "note", &props));
+            self.page(|page| page.put("notification", "not-saved", &props));
         }
     }
 

@@ -179,7 +179,7 @@ impl Service {
                 val("events", "resize"),
             ];
             page.put("view", "screen", &screen);
-            page.put("view", "all", &[val("order", ORDER), val("class", all)]);
+            page.put("view", "panels", &[val("order", ORDER), val("class", all)]);
         });
         (self.work)(Job::Scan);
     }

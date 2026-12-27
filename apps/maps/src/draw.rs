@@ -344,7 +344,7 @@ pub fn top(maps: &Maps) -> Vec<Part> {
         true => "w-full h-3 shrink-0",
         false => "w-full h-safe-top-or-3 shrink-0",
     };
-    let mut all = vec![Part::new("view", "space", |id, page| {
+    let mut all = vec![Part::new("view", "top-space", |id, page| {
         page.view(id, space, |_| ());
     })];
     match (maps.is_routing, &maps.chosen) {

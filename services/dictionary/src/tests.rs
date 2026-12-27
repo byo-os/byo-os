@@ -201,7 +201,7 @@ fn from_a_menu() {
     let (number, text) = t.asked();
     assert_eq!(text, "Dog");
     let out = t.answer(number, "dog");
-    check(&out, "@view all {\n+view p3 ");
+    check(&out, "@view panels {\n+view p3 ");
     check(&out, "top-[76px]");
     check(&out, "about dog");
     check(&out, "label=\"Open in Dictionary\"");

@@ -101,7 +101,7 @@ pub fn window(map: &Map, page: &mut Page) {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
-                    page.view("main", "flex-1 min-h-0 w-full flex-row", |page| {
+                    page.view("middle", "flex-1 min-h-0 w-full flex-row", |page| {
                         let props = [
                             val("category", &*map.category),
                             val("size", SIZES[map.size].to_string()),
@@ -128,7 +128,7 @@ pub fn all(map: &mut Map, page: &mut Page) {
         false => "flex-col",
     };
     let main = val("class", format!("flex-1 min-h-0 w-full {main}"));
-    page.patch("view", "main", &[main]);
+    page.patch("view", "middle", &[main]);
     let info = match (map.has_info, is_wide) {
         (false, _) => "hidden",
         (_, true) => "w-[290px] h-full shrink-0",

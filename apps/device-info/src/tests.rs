@@ -954,7 +954,7 @@ fn copying_and_saving() {
     assert_eq!(std::fs::read_dir(&folder.0).unwrap().count(), 2);
     let missing = folder.0.join("missing/c.txt");
     let out = t.send(&format!("!select 2 ask paths=\"{}\"", missing.display()));
-    has_all(&out, &["+notification note"]);
+    has_all(&out, &["+notification not-saved"]);
 }
 
 #[test]

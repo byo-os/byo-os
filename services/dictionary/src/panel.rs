@@ -99,7 +99,7 @@ impl Panel {
             val("events", "keydown capture, pointerdown"),
             flag("focus-over"),
         ];
-        page.patch_with("view", "all", |page| {
+        page.patch_with("view", "panels", |page| {
             page.put_with("view", &panel.id, &root, |page| {
                 page.put("view", &panel.part("panel"), &panel.props(screen));
             });
