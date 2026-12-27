@@ -197,7 +197,9 @@ can also move a tab to a new window, and those of all windows into one.
 
 - `mode` is `open`, `save` or `folder`. `name` and `folder` are what to suggest, `filter` the
   name of the filter to begin with, and `accept` what the button says.
-- `parent` is the window that waits for it. The dialog is a [sheet](../windows/WINDOWS.md#sheets) of it.
+- `parent` is the window that waits for it. The dialog is a [sheet](../windows/WINDOWS.md#sheets) of it,
+  and nothing else can be done in the window until then. With the flag `modeless`, the dialog is a window of its own above that one, and
+  both can be used. The app can leave it open after `!select`, for more files. Without a `parent`, it is never modal.
 - `!select` has the paths, one per line, and `!close` means that nothing was chosen. The app
   destroys the object after either.
 - For `save`, people were asked already if they want to replace a file.

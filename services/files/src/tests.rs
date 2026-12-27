@@ -283,6 +283,21 @@ fn opening() {
 }
 
 #[test]
+fn not_modal() {
+    for (props, is_modal) in [("", true), ("modeless", false)] {
+        let mut t = Test::new("modeless");
+        let folder = t.folder.display().to_string();
+        let out = t.send(&format!(
+            "?expand 0 app:d kind=file-dialog folder=\"{folder}\" parent=main {props}"
+        ));
+        let window = out.lines().find(|l| l.contains("+app-window")).unwrap();
+        assert!(window.contains("parent=app:main"), "{window}");
+        assert_eq!(window.contains(" modal"), is_modal, "{window}");
+        assert_eq!(window.contains(" sheet"), is_modal, "{window}");
+    }
+}
+
+#[test]
 fn saving() {
     let mut t = Test::new("save");
     dialog(&mut t, "mode=save name=n2.txt");

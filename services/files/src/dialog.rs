@@ -42,6 +42,8 @@ pub struct Dialog {
     /// What the button says that ends it.
     accept: String,
     parent: Option<String>,
+    /// Its parent can be used while it is open.
+    is_modeless: bool,
     size: (f64, f64),
     has_corners: bool,
     /// The names and patterns to choose from, and which one it is.
@@ -99,6 +101,7 @@ impl Dialog {
             title: get(props, "title").unwrap_or(title).to_owned(),
             accept: get(props, "accept").unwrap_or(accept).to_owned(),
             parent,
+            is_modeless: has(props, "modeless"),
             size: (820.0, 520.0),
             has_corners: true,
             filters,
@@ -122,7 +125,10 @@ impl Dialog {
             val("min-height", "320"),
         ];
         if let Some(parent) = &self.parent {
-            props.extend([val("parent", &**parent), flag("modal"), flag("sheet")]);
+            props.push(val("parent", &**parent));
+            if !self.is_modeless {
+                props.extend([flag("modal"), flag("sheet")]);
+            }
         }
         page.put("app-window", &self.id("window"), &props);
         page.commands.extend(b" {");
