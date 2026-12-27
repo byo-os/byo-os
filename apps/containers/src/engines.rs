@@ -4,10 +4,10 @@ use std::collections::HashSet;
 use std::os::unix::fs::FileTypeExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
-use byo_kit::component::{Component, Manager, Package, program};
+use byo_kit::component::{Component, list, program};
 use byo_kit::folders;
 use serde_json::Value;
 
@@ -19,24 +19,7 @@ use crate::link::{Link, Remote};
 use crate::tool;
 
 /// What we offer to install if there is nothing
-pub static COMPONENT: Component = Component {
-    name: "Podman",
-    to: "run containers",
-    why: "Docker, OrbStack, Colima, Rancher Desktop and Apple’s container also work.",
-    from: "podman.io",
-    license: "Apache 2.0",
-    size: "",
-    download: None,
-    packages: &[
-        Package::new(Manager::Apt, "podman"),
-        Package::new(Manager::Dnf, "podman"),
-        Package::new(Manager::Pacman, "podman"),
-        Package::new(Manager::Zypper, "podman"),
-        Package::new(Manager::Apk, "podman"),
-        Package::new(Manager::Brew, "podman"),
-        Package::new(Manager::Nix, "podman"),
-    ],
-};
+pub static COMPONENT: LazyLock<&Component> = LazyLock::new(|| list::component("podman"));
 
 /// The first start of something may have to get a virtual machine.
 const LONG: Duration = Duration::from_secs(1800);

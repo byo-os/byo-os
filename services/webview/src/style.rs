@@ -605,10 +605,14 @@ impl Sheet<'_> {
         self.state(MENU, ":disabled", disabled);
 
         let fields = format!("textarea,{LIST},{INPUT}");
+        let text = match self.theme.ink("on-field") {
+            Some(_) => "on-field",
+            None => "fg",
+        };
         let field = round(self.colors(&[
             ("background-color", "field", 1.0),
             ("border-color", "line", 1.0),
-            ("color", "fg", 1.0),
+            ("color", text, 1.0),
         ]));
         self.state(&fields, "", field);
         let focus = self.colors(&[("border-color", "accent", 1.0)]);

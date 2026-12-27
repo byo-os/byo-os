@@ -37,9 +37,16 @@ cp apps/*/*.desktop apps/launcher/entries/*.desktop "$entries/"
 
 # What programs look for in the folders of the system, as system/boot/install.sh does
 data=target/share/byo-os
-mkdir -p "$data/menus" "$data/share"
+mkdir -p "$data/menus" "$data/share" "$data/help"
 cp services/menus/menus/*.toml "$data/menus/"
 cp services/share/targets/*.toml "$data/share/"
+# The pages of Help: one next to each app, and those about everything else
+rm -f "$data/help/"*.md
+cp apps/help/pages/*.md "$data/help/"
+for page in apps/*/HELP.md; do
+  name=${page%/HELP.md}
+  cp "$page" "$data/help/${name##*/}.md"
+done
 
 echo "==> Licenses"
 "target/$profile/byo-licenses-collect" || echo "The app Licenses shows an older list." >&2

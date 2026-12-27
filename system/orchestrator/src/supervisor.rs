@@ -26,6 +26,7 @@ use crate::config::ProcessConfig;
 use crate::console::{Console, Told};
 use crate::firewall::{Access, Action, Firewall, Place, Profiles, Says, is_kept};
 use crate::journal::Entries;
+use crate::log::Log;
 use crate::people::{self, Difference, Own};
 use crate::permissions::{self, App, find_program};
 #[cfg(unix)]
@@ -150,9 +151,26 @@ fn crash_id(process: ProcessId) -> String {
     format!("crash{}", process.0)
 }
 
+/// What the object of a crash says about it
+fn crash_props(name: &str, exit: &Exit, system_id: Option<u32>) -> Vec<Prop> {
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
+    let mut props = vec![
+        Prop::val("process", format!("orchestrator:{name}")),
+        Prop::val("reason", exit.reason.clone()),
+        Prop::val("time", now.map_or(0, |t| t.as_secs()).to_string()),
+    ];
+    let number = |name: &'static str, n: Option<i32>| n.map(|n| Prop::val(name, n.to_string()));
+    props.extend(number("signal", exit.signal));
+    props.extend(number("code", exit.code));
+    props.extend(system_id.map(|p| Prop::val("pid", p.to_string())));
+    props
+}
+
 struct Service {
     config: ProcessConfig,
     console: Option<Console>,
+    /// If it has no console
+    log: Option<Arc<Log>>,
     state: State,
     /// In a row.
     crashes: u32,
@@ -170,6 +188,7 @@ impl Service {
         Self {
             config,
             console: None,
+            log: None,
             state: State::Waiting { start_at },
             crashes: 0,
         }
@@ -204,6 +223,8 @@ pub struct Supervisor {
     written: (Sender<Told>, Receiver<Told>),
     /// Those of programs that have ended, the last one at the end
     old_consoles: VecDeque<(ProcessId, String, Console)>,
+    /// What services wrote that have crashed, and how they ended
+    old_logs: VecDeque<(ProcessId, String, Arc<Log>)>,
     #[cfg(unix)]
     door: Option<(Door, Profiles)>,
     /// Those that came through it, and how many there were
@@ -245,6 +266,7 @@ impl Supervisor {
             environment: Environment::default(),
             written: channel(16),
             old_consoles: VecDeque::new(),
+            old_logs: VecDeque::new(),
             #[cfg(unix)]
             door: None,
             attached: Vec::new(),
@@ -630,6 +652,12 @@ impl Supervisor {
                 console.wait(seq, *from);
                 let answers = console.answers();
                 self.answer_all(&kind, answers, router);
+                continue;
+            }
+            if let Ok(Ask::Output { process, from }) = &asked
+                && let Some(props) = self.old_log(process, *from)
+            {
+                self.answer_all(&kind, vec![(seq, props)], router);
                 continue;
             }
             let sender = router.who_asked(self.id, &kind, seq);
@@ -1193,10 +1221,24 @@ impl Supervisor {
         let Some((service, is_ending, system_id)) = service else {
             return;
         };
+        let name = service.config.name.clone();
         let Some(mut console) = service.console.take() else {
+            let mut props = crash_props(&name, exit, system_id);
+            if service.config.app.is_none() {
+                props.push(Prop::flag("service"));
+            }
+            if service.config.restart {
+                props.push(Prop::flag("restarts"));
+            }
+            let log = service.log.take();
+            if let Some(log) = log.filter(|_| !exit.success && !is_ending) {
+                if let Some(pid) = system_id.filter(|_| exit.has_core) {
+                    log.clone().trace(pid);
+                }
+                self.keep_log(exit, props, log, router);
+            }
             return;
         };
-        let name = service.config.name.clone();
         // What it wrote last may still be on its way.
         while let Ok((id, news)) = self.written.1.try_recv() {
             match id == exit.process {
@@ -1216,15 +1258,7 @@ impl Supervisor {
         let answers = console.answers();
         self.answer_all("output", answers, router);
         if !is_done {
-            let mut props = vec![
-                Prop::val("process", format!("orchestrator:{name}")),
-                Prop::val("reason", exit.reason.clone()),
-            ];
-            let number =
-                |name: &'static str, n: Option<i32>| n.map(|n| Prop::val(name, n.to_string()));
-            props.extend(number("signal", exit.signal));
-            props.extend(number("code", exit.code));
-            props.extend(system_id.map(|p| Prop::val("pid", p.to_string())));
+            let props = crash_props(&name, exit, system_id);
             let id = crash_id(exit.process);
             self.announce(router, byo_vec! { +crash {id.as_str()} {..props} });
         }
@@ -1235,6 +1269,27 @@ impl Supervisor {
             let id = crash_id(process);
             self.announce(router, byo_vec! { -crash {id.as_str()} });
         }
+    }
+
+    /// Say that a service has crashed, and keep what it wrote for a while.
+    fn keep_log(&mut self, exit: &Exit, props: Vec<Prop>, log: Arc<Log>, router: &mut Router) {
+        let id = crash_id(exit.process);
+        self.announce(router, byo_vec! { +crash {id.as_str()} {..props} });
+        self.old_logs
+            .push_back((exit.process, exit.reason.clone(), log));
+        if self.old_logs.len() > OLD_CONSOLES
+            && let Some((process, ..)) = self.old_logs.pop_front()
+        {
+            let id = crash_id(process);
+            self.announce(router, byo_vec! { -crash {id.as_str()} });
+        }
+    }
+
+    /// What a service wrote before the crash with this ID
+    fn old_log(&self, crash: &str, from: u64) -> Option<Vec<Prop>> {
+        let mut logs = self.old_logs.iter();
+        let (_, reason, log) = logs.find(|(id, ..)| crash_id(*id) == crash)?;
+        Some(log.answer(from, reason))
     }
 
     fn exited(&mut self, exit: Exit, now: Instant) {
@@ -1333,6 +1388,16 @@ impl Supervisor {
             }
             None => (None, None),
         };
+        let (log, terminal) = match terminal {
+            None if !config.foreign => match Log::open() {
+                Ok((log, terminal)) => (Some(log), Some(terminal)),
+                Err(e) => {
+                    warn!("what '{}' writes isn't kept: {e}", config.name);
+                    (None, None)
+                }
+            },
+            terminal => (None, terminal),
+        };
         // A compositor that starts again would open its window in the display that it shows itself.
         let is_compositor = config.profile.has("compositor");
         let environment = self.environment.all().filter(|_| !is_compositor);
@@ -1377,6 +1442,7 @@ impl Supervisor {
                     since: now,
                     is_ending: false,
                 };
+                service.log = log;
                 let name = service.config.name.clone();
                 let mut props: Vec<Prop> = Vec::new();
                 props.extend(system_id.map(|p| Prop::val("pid", p.to_string())));
@@ -1475,6 +1541,48 @@ mod tests {
         let written = std::fs::read_to_string(&log).unwrap();
         std::fs::remove_file(&log).unwrap();
         (end, written)
+    }
+
+    #[test]
+    fn crashes_of_services_leave_a_log() {
+        let processes = Config::parse(&shell("a", "exit 1", "")).unwrap().process;
+        let (tx, _rx) = tracked_unbounded_channel("router", 1024, 512);
+        let mut supervisor = Supervisor::new(processes, FAST, 1, tx);
+        let mut router = Router::new();
+        let mut end = |id: u32, code: i32| {
+            let log = Arc::new(Log::default());
+            log.add(b"why\n");
+            let process = ProcessId(id);
+            let service = &mut supervisor.services[0];
+            service.log = Some(log);
+            service.state = State::Running {
+                id: process,
+                system_id: None,
+                since: Instant::now(),
+                is_ending: false,
+            };
+            let exit = Exit {
+                process,
+                success: code == 0,
+                reason: format!("exit status: {code}"),
+                code: Some(code),
+                signal: None,
+                has_core: false,
+            };
+            supervisor.end_console(&exit, &mut router);
+            supervisor.old_log(&crash_id(process), 0)
+        };
+        assert!(end(1000, 0).is_none());
+        let props = end(1001, 1).unwrap();
+        let next = Prop::val("next", "4");
+        assert!(props.contains(&next), "{props:?}");
+        // Only the last ones are kept.
+        for id in 0..OLD_CONSOLES as u32 {
+            assert!(end(2000 + id, 1).is_some());
+        }
+        assert!(supervisor.old_log("crash1001", 0).is_none());
+        let ended = supervisor.old_log("crash2001", 4).unwrap();
+        assert_eq!(ended, [Prop::val("ended", "exit status: 1")]);
     }
 
     #[tokio::test]
@@ -2141,6 +2249,7 @@ mod tests {
         let mut service = Service {
             config,
             console: None,
+            log: None,
             state,
             crashes: 0,
         };

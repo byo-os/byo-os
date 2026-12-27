@@ -11,36 +11,75 @@ to get it: `byo_kit::component`.
 | Podman | [`byo-containers`](../apps/containers/CONTAINERS.md), if there is no other engine | a package |
 | UDisks | [`byo-disk-utility`](../apps/disk-utility/DISK-UTILITY.md) on Linux | a package |
 | ffmpeg | `byo-video-editor`, `byo-capture` for videos, `byo-audio-recorder` for other formats than WAV | a package |
+| Git, Jujutsu, Mercurial | [`byo-versions`](versions/VERSIONS.md), whichever a folder is made with | a package |
+| man | [`byo-help`](../apps/help/HELP-APP.md) for manual pages | macOS and most Linux systems have it. Otherwise, a package |
 | libmpv | [`byo-media`](media/MEDIA.md) | a package |
+| Piper, eSpeak NG and voices | [`byo-speech`](speech/SPEECH.md) on Linux. macOS has its own | downloads, and a package for eSpeak NG |
+| whisper.cpp and models | [`byo-dictation`](dictation/DICTATION.md) | a package, and downloads for the models |
 | Dictionaries | [`byo-input`](input/INPUT_METHODS.md) for Japanese and Chinese | a download |
+| Dictionaries to look up words | [`byo-dictionary`](dictionary/DICTIONARY.md). `byo-lexicon` offers them | downloads, one for each |
 | Dictionaries for spelling | the text daemon. [`byo-preferences`](../system/compositor/INPUT.md#spelling) offers them | downloads, one for each language |
 | libarchive | [`byo-archives`](archives/ARCHIVES.md) for RAR and CAB | macOS and most Linux systems have it. It only says that it is missing |
+| firewalld, OpenSnitch | [`byo-rules`](network-firewall/NETWORK-FIREWALL.md) on Linux | a package. `byo-network-firewall` installs it, as the app is in a sandbox |
+| Xwayland | `byo-wayland` on Linux, for X11 apps | a package |
 | Coding agents | [`byo-agents`](../apps/agents/AGENTS-APP.md) | they have a list of their own, which people can add to |
 
 ## Describing one
 
-```rust
-pub static COMPONENT: Component = Component {
-    name: "Transmission",
-    // “Install Transmission to …”
-    to: "download torrents",
-    why: "It runs separately, and only for this app.",
-    from: "transmissionbt.com",
-    license: "GPL 2 or 3",
-    size: "",
-    download: None,
-    packages: &[
-        Package::new(Manager::Apt, "transmission-daemon"),
-        Package::new(Manager::Brew, "transmission-cli"),
-    ],
-};
+All of them are in one list: the files in [`components/list`](components/list), with one file for each, or several `[[component]]` with an
+`id`. They become a part of the programs, so nobody can change what is downloaded, or what runs as root. The name of the file is the
+ID. To add one, write the file, and add its name to `FILES` in `libs/kit/src/component/list.rs`. Tests check what is in it.
+
+```toml
+name = "Transmission"
+to = "download torrents"            # “Install Transmission to …”
+why = "It runs separately."         # behind More Info, can be left out
+from = "transmissionbt.com"
+license = "GPL 2 or 3"
+used-by = ["Torrents"]              # names of our apps
+kind = "program"                    # or dictionary, voice, model, font: where it is in the settings
+systems = ["linux"]                 # if it makes no sense on others
+keep = true                         # a part of the system, which we never remove
+programs = ["transmission-daemon"]  # it is there if one of these is,
+libraries = ["libmpv.so.2"]         # or one of these
+
+[packages]                          # apt, dnf, pacman, zypper, apk, brew, nix
+apt = "transmission-daemon"
+brew = { name = "transmission-cli", note = "What else to know" }
+dnf = { name = "for-others", arm = "for-64-bit-arm" }
 ```
 
-- A **download** has a script for `sh`, with the addresses and a SHA-256 for each, and the systems that there are downloads for. It
-  gets the `arguments`, writes `progress <done> <all>` in bytes, and puts everything into the folder of the user, only once it is
-  complete and checked. If it is stopped, it removes what is there. Only what the project offers itself is downloaded, never builds
-  of others.
-- The first **package** counts whose package manager is there. One that we can start counts more than one whose command has to be typed.
+**Files** with checksums that only have to be downloaded, such as a dictionary or a voice, need no script. They go into a folder of their
+own in `~/.local/share/byo`. Put the license next to them, as one more file:
+
+```toml
+[download]
+to = "voices/amy"
+files = [
+    { url = "https://example.org/amy.onnx", sha256 = "…", bytes = 63201294, name = "amy.onnx" },
+    { url = "https://example.org/LICENSE", sha256 = "…", bytes = 1071, name = "LICENSE" },
+]
+```
+
+`list::own_folder().join("voices/amy")` is where they are then, all of them or none.
+
+**Anything else** has a script for `sh` (`script = "name"`, from `SCRIPTS` in `list.rs`), with the addresses and a SHA-256 for each. It gets
+the `arguments`, writes `progress <done> <all>` in bytes, and puts everything into the folder of the user, only once it is complete and
+checked. If it is stopped, it removes what is there. `systems = ["linux x86_64"]` in `[download]` says what there are downloads for,
+`there` is the file or folder in `~/.local/share/byo` that says that it is installed, and `files` is all that belongs to it there. Only what
+the project offers itself is downloaded, never builds of others.
+
+If there is a download for this computer, it counts first, and then the first package whose package manager is there, in the order above.
+One that we can start counts more than one whose command has to be typed.
+
+In a program:
+
+```rust
+pub static COMPONENT: LazyLock<&Component> = LazyLock::new(|| list::component("transmission"));
+let installer = Installer::new(&COMPONENT, APP);
+```
+
+`list::find("transmission")` has the rest, such as `is_there()`.
 
 ## What happens
 
@@ -60,13 +99,51 @@ polkit, whose question [`byo-permissions`](permissions/POLKIT.md) shows, or that
    PackageKit simulate what would happen, says how many packages that are and how large, and installs them. If others would have to be
    removed, or one isn't signed by someone whom the system trusts, it ends there.
 2. **`pkexec`** with the package manager: `pkexec --disable-internal-agent /usr/bin/apt-get -y --no-remove … install <name>`. Both are only
-   taken from the folders of the system, and only if nobody but root can change them. All arguments are from a table in
-   `component.rs`, without a shell. How far it is, only apt says.
+   taken from the folders of the system, and only if nobody but root can change them. All arguments are from tables in our
+   programs, without a shell. How far it is, only apt says.
 3. **Nix** needs no such rights, and runs as it is.
 4. Otherwise, there is only the command.
 
 No checks of a package manager are turned off anywhere, also not after something failed. Once packages are being installed, it can be too late
 to stop that. What runs as root doesn't listen to us at all, and the button says so.
+
+## The service
+
+`byo-components` knows which of them are there, how large they are, and what would still need them. **Settings > Components** shows that, and
+is where they can be removed. An app that offers something itself runs the same code of `byo_kit`, and tells the service when it is done.
+
+The object is `components:components`, of type `components`. Its `version` is another one whenever something has changed, and while something is
+on its way, it has `busy=<id>`, `doing=install` or `remove`, `progress` from 0 to 100 if that is known, and `status`.
+
+| Request | |
+|---|---|
+| `?components 0 components:components` | Looks at the computer, which can take a second, and answers with one line for each in `ids`, `names`, `kinds`, `to`, `used-by`, `from`, `licenses`, `sizes`, `versions`, and with those below |
+
+| | |
+|---|---|
+| `states` | `missing`, `installed`, or `old` if there are only files of an older version |
+| `by` | Who has installed it: `download`, `apt`, `brew` and so on, or `other` if that isn't known, such as something that was built here |
+| `removable` | `yes` or `no` |
+| `ways` | How a missing one can be installed: `install`, `type` if someone has to type the command, or `none` |
+| `commands` | The command for that |
+
+| Message | |
+|---|---|
+| `.install components:components id=ffmpeg` | One after the other, each with a `task` |
+| `.remove components:components id=ffmpeg` | Asks first. `parent` is the window that the question is about |
+| `.stop components:components id=ffmpeg` | Ends the installation, or takes it out of the queue |
+| `.look components:components` | Something may have changed. Everyone may send this, the others need the profile `components` |
+
+## Removing
+
+- A **download** is a folder of our own in `~/.local/share/byo`. What is removed is exactly what is in `files`, also of older versions.
+- A **package** is only removed if its package manager says that nothing else needs it: `apt-get -s remove`, `rpm -q --whatrequires`,
+  `pacman -Qi`, `apk info -r` or `brew uses --installed`. That is asked again right before the question, and if something needs it, the
+  answer says what. Without an answer, nothing is removed.
+- What does it then is a command that refuses as well if something needs the package, so nothing can go wrong in between:
+  `dpkg --remove`, `rpm -e`, `pacman -R`, `apk del`, `brew uninstall`. They run like those that install, with `pkexec`.
+- Only the package itself is removed. What was installed along with it stays, as others may use it by now without saying so.
+- What has `keep`, or isn't from a package manager that we know, can't be removed here.
 
 To try it without installing anything: `target/debug/byo-install-package bash` says that it is there already, by ending without an error.
 

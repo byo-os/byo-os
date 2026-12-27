@@ -31,11 +31,11 @@ const TABS: [&str; 5] = [
     "merge-windows",
 ];
 
-/// The props of a title in the menu bar of an app. Edit and Window are the standard ones, which the
+/// The props of a title in the menu bar of an app. Edit, Window and Help are the standard ones, which the
 /// items of the app are added to.
 pub fn title(label: &str) -> Vec<Prop> {
     let mut props = vec![val("label", label)];
-    if let "Edit" | "Window" = label {
+    if let "Edit" | "Window" | "Help" = label {
         props.push(val("standard", label.to_lowercase()));
     }
     props
@@ -69,10 +69,21 @@ pub fn whole(id: &str, of: &Object) -> String {
     }
 }
 
+/// The whole IDs in a prop that is a list of them
+fn all<'a>(ids: &'a str, of: &'a Object) -> impl Iterator<Item = String> + 'a {
+    ids.split_whitespace().map(|id| whole(id, of))
+}
+
 /// The window whose menus are shown: the active one, or that which it is a dialog of.
 pub fn window(tree: &ObjectTree) -> Option<&Object> {
     let windows = tree.objects_of_type("window-info");
-    let mut window = *windows.iter().find(|w| is(w, "active"))?;
+    let active = *windows.iter().find(|w| is(w, "active"))?;
+    Some(owner(tree, active))
+}
+
+/// The window that `window` is a dialog of, or itself
+pub fn owner<'a>(tree: &'a ObjectTree, mut window: &'a Object) -> &'a Object {
+    let windows = tree.objects_of_type("window-info");
     // There could be a circle.
     for _ in 0..8 {
         let parent = text(window, "parent");
@@ -82,7 +93,7 @@ pub fn window(tree: &ObjectTree) -> Option<&Object> {
             _ => break,
         }
     }
-    Some(window)
+    window
 }
 
 /// The menu bar of whoever is behind all windows, which is shown while none of them is active
@@ -97,9 +108,14 @@ pub fn desktop(tree: &ObjectTree) -> Option<&Object> {
 fn menus<'a>(tree: &'a ObjectTree, target: &str, app: &str) -> Vec<&'a Object> {
     let mut menus = tree.objects_of_type("menu");
     menus.sort_by(|a, b| a.id.cmp(&b.id));
-    let of_window = |m: &Object| is(m, "window") && whole(text(m, "window"), m) == target;
+    let of_window = |m: &Object| all(text(m, "window"), m).any(|id| id == target);
+    let client = target.split_once(':').map(|(client, _)| client);
     let of_app = |m: &Object| {
-        !is(m, "window") && !app.is_empty() && text(m, "app-id").eq_ignore_ascii_case(app)
+        let is_same = !app.is_empty() && text(m, "app-id").eq_ignore_ascii_case(app);
+        // One that only says that it is a menu bar is for all windows of the program that made it.
+        let is_own = is(m, "bar") && !is(m, "app-id");
+        let is_theirs = || m.id.split_once(':').map(|(of, _)| of) == client;
+        !is(m, "window") && (is_same || is_own && is_theirs())
     };
     menus.retain(|m| of_window(m) || of_app(m));
     // Only one of them is shown, or there would be two that are called File.
@@ -144,12 +160,18 @@ fn own<'a>(tree: &'a ObjectTree, mut menus: Vec<&'a Object>) -> Vec<&'a Object> 
     items
 }
 
+/// The menus of the window that is active, or of the desktop
 pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
-    let menus = match (window(tree), desktop(tree)) {
-        (Some(window), _) => menus(tree, text(window, "window"), text(window, "app-id")),
-        (None, Some(bar)) => menus(tree, &whole(text(bar, "window"), bar), ""),
-        (None, None) => return Vec::new(),
-    };
+    match (window(tree), desktop(tree)) {
+        (Some(window), _) => titles_of(tree, text(window, "window"), text(window, "app-id")),
+        (None, Some(bar)) => titles_of(tree, &whole(text(bar, "window"), bar), ""),
+        (None, None) => Vec::new(),
+    }
+}
+
+/// The menus of the window `target` of an app
+pub fn titles_of<'a>(tree: &'a ObjectTree, target: &str, app: &str) -> Vec<Title<'a>> {
+    let menus = menus(tree, target, app);
     let standard = |name: &str| {
         let menu = menus.iter().find(|m| text(m, "standard") == name)?;
         Some(Title {
@@ -174,6 +196,10 @@ pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
     if last.is_some() {
         own.retain(|t| !is_for(t, "window"));
     }
+    let help = standard("help");
+    if help.is_some() {
+        own.retain(|t| !is_for(t, "help"));
+    }
     if let Some(edit) = standard("edit") {
         match own.iter().position(|t| is_for(t, "edit")) {
             Some(at) => own[at] = edit,
@@ -181,7 +207,8 @@ pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
             None => own.insert(own.len().min(1), edit),
         }
     }
-    standard("app").into_iter().chain(own).chain(last).collect()
+    let first = standard("app").into_iter();
+    first.chain(own).chain(last).chain(help).collect()
 }
 
 #[cfg(test)]
@@ -206,6 +233,28 @@ mod tests {
         }
         +menu-item a:window label=Window standard=window { +menu-item a:float label=Float }
     }";
+
+    #[test]
+    fn menus_for_several_windows() {
+        let ids = |menus: &str, window: &str| -> Vec<String> {
+            let tree = tree(menus);
+            let titles = titles_of(&tree, window, "x");
+            titles.iter().map(|t| t.id.clone()).collect()
+        };
+        let some = "+menu a:bar window=\"w v\" { +menu-item a:file label=File }";
+        assert_eq!(ids(some, "a:w"), ["a:file"]);
+        assert_eq!(ids(some, "a:v"), ["a:file"]);
+        assert!(ids(some, "a:u").is_empty());
+        let all = "+menu a:bar bar { +menu-item a:file label=File }";
+        assert_eq!(ids(all, "a:u"), ["a:file"]);
+        assert!(ids(all, "b:u").is_empty());
+        // Others that aren't menu bars
+        assert!(ids("+menu a:tray { +menu-item a:quit label=Quit }", "a:w").is_empty());
+        // A window can have one of its own.
+        let both = format!("{all} +menu a:bar2 window=v {{ +menu-item a:game label=Game }}");
+        assert_eq!(ids(&both, "a:v"), ["a:game"]);
+        assert_eq!(ids(&both, "a:w"), ["a:file"]);
+    }
 
     #[test]
     fn standard_menus_take_the_place_of_own_ones() {
@@ -235,6 +284,17 @@ mod tests {
         let gone = parse("@window-info w:1 ~active").unwrap();
         all.apply(&gone, str::to_owned, |_, _| ());
         assert_eq!(labels(&all), ["d:go", "m:window"]);
+        // Help comes last, and has the items of the app in it.
+        let own_help = "+menu-item a:help label=Help standard=help";
+        let bar = OWN.replace(
+            "+menu-item a:view",
+            &format!("{own_help} +menu-item a:view"),
+        );
+        let without = tree(&format!("{bar} {standard}"));
+        assert!(labels(&without).contains(&"a:help".to_owned()));
+        let help = "+menu m:help window=a:w standard=help label=Help";
+        let with = tree(&format!("{bar} {standard} {help}"));
+        assert_eq!(labels(&with)[4..], ["m:window", "m:help"]);
         // One that says nothing about it
         let other = "+menu a:bar window=w { +menu-item a:f label=Game +menu-item a:v label=View }";
         let other = tree(&format!("{other} {standard}"));

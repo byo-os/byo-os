@@ -225,14 +225,25 @@ parent.
 
 | Prop       | Meaning                                                               |
 |------------|-----------------------------------------------------------------------|
-| `window`   | The `app-window`                                                      |
+| `window`   | The `app-window`, or several with spaces in between                   |
+| `bar`      | A flag, instead of `window` and `app-id`: it is for all windows of the same program |
 | `app-id`   | Or, without `window`, that of all windows with this `app-id`          |
 | `priority` | A number, 0 without it. Only the menu bar with the highest is shown   |
 | `desktop`  | A flag: `window` isn't one, but what is behind all of them. It is shown while no window is active. `byo-desktop` has such a menu bar |
-| `standard` | `app`, `edit` or `window`: it isn't a menu bar, but a single menu that every app has, before, between or after the others. `label` is what it is called |
+| `standard` | `app`, `edit`, `window` or `help`: it isn't a menu bar, but a single menu that every app has, before, between or after the others. `label` is what it is called |
 
 Keys still go to the app, as `shortcut` only says what to show. A title with the flag `submenu`
-gets `!open-menu` before it is shown.
+gets `!open-menu` before it is shown. `!activate` has the `window` that the menu was shown for, so an app with several of them can have
+one menu bar for all.
+
+Where menu bars are is up to people and themes, with these keys of `appearance`. Apps do nothing for it:
+
+| Key | |
+|---|---|
+| `menu-bar=global` | In the panel at the top of the screen, as without it |
+| `menu-bar=window` | In each window, below its title bar. `byo-windows` [shows them](windows/WINDOWS.md#menus-in-windows), and the panel only what belongs to the computer. `window-info` has the flag `menu-bar` if the window has its menus itself |
+| `menu-bar=vertical` | `byo-panel` shows them as a panel at the top left of the screen, one title below the other. Submenus open next to it. One that is dragged by its title is torn off: it stays until someone closes it, and is there again when the app is active again. Maximized windows leave space for the panel |
+| `menu-bar-style=button` | All titles are in one menu behind a button. In windows, that is in the title bar if there is one |
 
 The standard menus come from [`byo-menus`](menus/MENUS.md), and so do menu bars for apps that have
 none, which anyone can write. Those of apps with GTK and Qt come from
@@ -261,8 +272,11 @@ can't be chosen.
 
 | In    | Names for `standard`                                                              |
 |-------|-----------------------------------------------------------------------------------|
-| Edit  | `undo`, `redo`, `cut`, `copy`, `paste`, `paste-plain`, `delete`, `select-all`, and those that are only there if someone knows them: `find`, `find-next`, `find-previous`, `replace` |
+| Edit  | `undo`, `redo`, `cut`, `copy`, `paste`, `paste-plain`, `delete`, `select-all`, and those that are only there if someone knows them: `find`, `find-next`, `find-previous`, `replace`, and `speak`, `stop-speaking` and `dictate` of [fields](speech/SPEECH.md#in-fields) |
 | Window | `previous-tab`, `next-tab`, `all-tabs`, `detach-tab`, `merge-windows`, only for apps with tabs |
+
+An app that was made for BYO/OS also has a menu Help after Window, which opens [its page](../apps/help/HELP-APP.md) in the app Help. What the app has in a
+title with `standard=help` is added to it. One that is called Help without that stays as it is.
 
 A program in Rust gets these props from `byo_kit::bar::title` and `standard`. The menus are there if the app has such a title, or
 is `native`. Others, such as those with GTK, keep the Edit that they have.
@@ -322,7 +336,7 @@ theirs in the window, too.
 | `icon-theme`     | The name of a folder with an icon theme                |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
 | `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |
-| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts`, `dock-look`, `taskbar-height` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `window-frame-corners`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-close-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts`, `dock-look`, `taskbar-height`, `start-look`, `titlebar-shape`, `titlebar-raise`, `window-frame-bottom`, `menu-bar`, `menu-bar-style`, `menu-bar-height`, `panel-look`, `scroll-bar-side`, `dock-side` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
 | `overscroll`     | With `off`, what is scrolled stops at its ends, instead of going a bit further and coming back |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |
 | `dialog-padding`, `list-padding` | How much space the theme wants around what is in an `alert`, or around the items of a list, for those who have to calculate with it |

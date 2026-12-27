@@ -118,6 +118,23 @@ click.
 `deny make agent-sessions,writing-tools` is for everyone but `byo-assistant`. The text daemon sends what someone has selected to the
 `writing-tools` object, and `byo-agents` what they write to agents, so nobody else may have one.
 
+### The firewall for the network
+
+`deny make network-firewall`, `deny observe network-firewall` and `deny ask network-firewall?*` are for everyone but
+[`byo-network-firewall`](../../services/network-firewall/NETWORK-FIREWALL.md) and `byo-rules`, as it says which program connects to what, and
+opens ports.
+
+### Speech
+
+`deny make speech,dictation` keeps others from getting text that is meant to be read aloud. `deny ask dictation?*` keeps them from turning on the
+microphone with [`byo-dictation`](../../services/dictation/DICTATION.md). Only the text daemon may do that, once someone has chosen it in a menu. Everyone may
+have something [read aloud](../../services/speech/SPEECH.md).
+
+### What is installed for apps
+
+`deny make components` and `deny ask components?components,install,remove,stop` are for everyone but `byo-components` and Settings, see
+[COMPONENTS.md](../../services/COMPONENTS.md#the-service). Our apps can say that they have installed something, with `.look`.
+
 ### What someone drags
 
 `deny make hold,drag-watcher` is for everyone but `byo-shelf`. A [`drag-watcher`](../compositor/CLIPBOARD.md#holding) hears of all
@@ -140,19 +157,24 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
 | `calendar`   | Knows what is in calendars and lists of reminders, and changes them              |
 | `weather`    | Shows the weather, and changes for which places                                  |
+| `wallpapers` | Has another [picture from the web](../../services/wallpapers/WALLPAPERS.md) shown |
+| `versions`   | Knows which files are under [version control](../../services/versions/VERSIONS.md), what has changed, and what was in them before |
 | `agent-sessions` | Shows [what agents do](../../services/assistant/ASSISTANT.md#sessions) and says what they should do. Only for `byo-agents` |
+| `components` | Installs and removes [what our apps use](../../services/COMPONENTS.md). Only for Settings |
+| `dictionaries` | Removes [dictionaries](../../services/dictionary/DICTIONARY.md), and says which count. Only for `byo-lexicon`. Everyone may look up words |
 | `writing-tools` | Has text [rewritten, translated and so on](../../services/assistant/ASSISTANT.md#writing-tools) |
 | `contacts`   | Knows who is in address books, and changes them                                  |
 | `people`     | Only finds whom someone means, their pictures and birthdays                      |
 | `clipboard-history` | Shows what was copied before                                               |
 | `permissions`| Asks people what apps may do, and changes that                                   |
-| `rules`      | Shows all of these rules and what was refused, and asks for [changes](#rules-of-people). Only for `byo-rules` |
+| `rules`      | Shows all of these rules and what was refused, and asks for [changes](#rules-of-people). Also shows and changes the [firewall for the network](../../services/network-firewall/NETWORK-FIREWALL.md). Only for `byo-rules` |
 | `passwords`  | Gets to know passwords once their file is unlocked, and changes them             |
 | `fonts`      | Installs, removes and disables fonts                                             |
 | `file-source`| Shows files of other places in Files, such as what is in archives                |
 | `hardware`   | Changes the volume, brightness and so on, and knows and joins networks           |
 | `lock`       | Locks the screen, and opens it again                                             |
 | `console`    | Shows [consoles](SESSION.md#consoles) of apps, and types there                  |
+| `feedback`   | Reads what programs have written, for [reports](../../apps/feedback/FEEDBACK.md) about crashes. Only for `byo-feedback` |
 | `computers`  | Shows the other computers of `byo-remote`, connects to them and opens their apps |
 | `remote`     | [Apps of other computers](#apps-of-other-computers). Only what the profile says  |
 | `compositor` | May do everything                                                                |
@@ -190,7 +212,7 @@ Those that attach themselves (see [`SESSION.md`](SESSION.md)) are called `attach
 
 ## Rules of people
 
-People can add rules with [Protocol Firewall](../../apps/rules/RULES.md) (`byo-rules`), or by hand. They are in
+People can add rules with [Firewall](../../apps/rules/RULES.md) (`byo-rules`), or by hand. They are in
 `~/.config/byo-os/rules.toml`, and `system.toml` stays as it is:
 
 ```toml
@@ -256,7 +278,7 @@ These are for `orchestrator:session`, with the profile `rules`:
 
 ## What happens to the rest
 
-It is in the log: `'notes' may not: ask view?capture to mail`, and in Protocol Firewall under “Activity”. To see what a program needs,
+It is in the log: `'notes' may not: ask view?capture to mail`, and in Firewall under “Activity”. To see what a program needs,
 `log-only = true` at the top of `system.toml` allows everything, and only writes that. Mistakes
 in rules of `system.toml` are found at the start, and nothing starts then.
 

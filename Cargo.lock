@@ -2475,6 +2475,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-components"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-compositor"
 version = "0.1.0"
 dependencies = [
@@ -2612,6 +2622,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-dictation"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-capture",
+ "byo-kit",
+ "byo-speech",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-dictionary"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "flate2",
+ "serde",
+ "toml 0.8.23",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-disk-usage"
 version = "0.1.0"
 dependencies = [
@@ -2658,6 +2693,17 @@ dependencies = [
  "byo",
  "byo-kit",
  "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-feedback"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-about",
+ "byo-kit",
  "tracing-subscriber",
 ]
 
@@ -2725,6 +2771,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-help"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-icon-browser"
 version = "0.1.0"
 dependencies = [
@@ -2777,12 +2833,23 @@ dependencies = [
  "image",
  "jiff",
  "resvg",
+ "toml 0.8.23",
  "tracing",
  "ttf-parser",
 ]
 
 [[package]]
 name = "byo-launcher"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-lexicon"
 version = "0.1.0"
 dependencies = [
  "byo",
@@ -2933,6 +3000,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-mixer"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "memmap2",
+ "tiny-skia 0.12.0",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-network-firewall"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "futures-util",
+ "libc",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
 name = "byo-notes"
 version = "0.1.0"
 dependencies = [
@@ -2957,6 +3052,22 @@ dependencies = [
  "shlex",
  "tokio",
  "toml 0.8.23",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-paint"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-kit",
+ "image",
+ "memmap2",
+ "parley",
+ "swash",
+ "tiny-skia 0.12.0",
  "tracing",
  "tracing-subscriber",
 ]
@@ -3016,6 +3127,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-photos"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "image",
+ "jiff",
+ "memmap2",
+ "rustix 1.1.3",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-pickers"
 version = "0.1.0"
 dependencies = [
@@ -3063,6 +3188,7 @@ dependencies = [
  "byo",
  "byo-about",
  "byo-kit",
+ "jiff",
  "tracing-subscriber",
 ]
 
@@ -3178,8 +3304,11 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "byo-network-firewall",
  "byo-orchestrator",
  "jiff",
+ "serde_json",
+ "tracing",
  "tracing-subscriber",
 ]
 
@@ -3254,6 +3383,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-speech"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "cpal",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-stocks"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "serde",
+ "serde_json",
+ "tiny-skia 0.12.0",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-task-manager"
 version = "0.1.0"
 dependencies = [
@@ -3322,6 +3476,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-versions"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "notify",
+ "rustix 1.1.3",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-video-editor"
 version = "0.1.0"
 dependencies = [
@@ -3340,6 +3507,19 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-wallpapers"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "serde",
+ "serde_json",
  "tracing",
  "tracing-subscriber",
 ]

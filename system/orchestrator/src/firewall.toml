@@ -9,7 +9,7 @@ pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,pin
 # What ends up on the screen, or in a field
 shown = "view,text,layer,window,tty,buffer,text-field,G"
 # What the computer has. Networks say where someone is.
-hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlight"
+hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlight,network-system,system-clock,system-language,print-system,printer,print-job,user-account,storage,host-settings"
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 # Only those who draw them say what someone has done with them.
@@ -73,12 +73,23 @@ rules = [
   # They tell when something is dragged anywhere, and keep it from being dropped.
   "deny  make    hold,drag-watcher",
   "deny  ask     hold?*",
+  # What is behind everything, also behind the field for the password while the screen is locked
+  "deny  make    wallpaper,wallpapers",
+  "deny  ask     wallpapers?*",
   "deny  observe weather,weather-place",
+  # Which projects someone has, and what is in their files, also in older versions
+  "deny  make    versions,repository,version-viewer",
+  "deny  observe repository",
+  "deny  ask     versions?*",
   "deny  ask     weather,weather-place?*",
   "deny  ask     contacts,address-book?*",
   "deny  ask     vaults,vault?*",
   "deny  observe mail,mail-account,mail-folder",
   "deny  ask     mail,mail-account,mail-folder?*",
+  # What programs connect to says a lot about someone, and changing the firewall lets others in.
+  "deny  make    network-firewall",
+  "deny  observe network-firewall",
+  "deny  ask     network-firewall?*",
   # What agents do for someone, which can be anything that the agents can. Only `byo-assistant` has such objects:
   # others could get the text that is meant for it.
   "deny  make    agent-sessions,writing-tools",
@@ -86,6 +97,15 @@ rules = [
   "deny  ask     agent-sessions?*",
   # These send text to whomever someone has chosen, and could cost them something.
   "deny  ask     writing-tools?*",
+  # What is spoken into the microphone. People should know why it is on, so only their choice in a menu begins it.
+  "deny  make    speech,dictation",
+  "deny  ask     dictation?*",
+  # What is installed for our apps, and installing and removing it. Everyone may say that something has changed.
+  "deny  make    components",
+  "deny  ask     components?components,install,remove,stop",
+  # Which dictionaries there are. Everyone may look up words.
+  "deny  make    dictionary",
+  "deny  ask     dictionary?remove,arrange,use",
   # All that was copied
   "deny  make    clipboard-history",
   "deny  observe clipboard-history",
@@ -169,6 +189,18 @@ rules = [
 [profile.clipboard-history]
 rules = ["allow observe clipboard-history", "allow ask clipboard-history?*"]
 
+# Knows which files are in Git and so on, what has changed in them, and what they were like before
+[profile.versions]
+rules = [
+  "allow make    version-viewer",
+  "allow observe repository",
+  "allow ask     versions?*",
+]
+
+# Has another picture from the web shown, see services/wallpapers/WALLPAPERS.md
+[profile.wallpapers]
+rules = ["allow ask wallpapers?*"]
+
 # Shows the weather, and changes for which places
 [profile.weather]
 rules = [
@@ -180,6 +212,14 @@ rules = [
 # Shows the sessions of agents and says what they should do. Only `byo-agents` has it.
 [profile.agent-sessions]
 rules = ["allow observe agent-sessions", "allow ask agent-sessions?*"]
+
+# Changes which dictionaries words are looked up in, see services/dictionary/DICTIONARY.md
+[profile.dictionaries]
+rules = ["allow ask dictionary?*"]
+
+# Installs and removes what our apps use, see services/COMPONENTS.md
+[profile.components]
+rules = ["allow ask components?*"]
 
 # Has text rewritten, translated and so on
 [profile.writing-tools]
@@ -213,9 +253,13 @@ rules = [
 ]
 
 # Shows these rules, tries them out, and asks for changes, which someone has to agree to in a question of
-# `byo-permissions`. Only `byo-rules` has it.
+# `byo-permissions`. It is also the window of `byo-network-firewall`. Only `byo-rules` has it.
 [profile.rules]
-rules = ["allow ask session?rules,change-rules,try-rule,refused"]
+rules = [
+  "allow ask session?rules,change-rules,try-rule,refused",
+  "allow observe network-firewall",
+  "allow ask     network-firewall?*",
+]
 
 # Gets to know passwords once their file is unlocked, and changes them
 [profile.passwords]
@@ -232,6 +276,10 @@ rules = ["allow make lock", "allow ask seat?idle,active"]
 # Shows consoles of apps
 [profile.console]
 rules = ["allow ask session?output,type,size"]
+
+# Puts what a program wrote before it crashed into a report. Only `byo-feedback` has it.
+[profile.feedback]
+rules = ["allow ask session?output"]
 
 [profile.compositor]
 rules = ["allow all"]
@@ -417,13 +465,26 @@ process = "app-byo-minefield*"
 sandbox = "small"
 
 [[match]]
+process = "app-byo-mixer*"
+sandbox = "small"
+profile = "hardware"
+
+[[match]]
 process = "app-byo-character-map*"
 sandbox = "small"
+
+[[match]]
+process = "app-byo-lexicon*"
+profile = "dictionaries"
 
 [[match]]
 process = "app-byo-reminders*"
 sandbox = "small"
 profile = "calendar"
+
+[[match]]
+process = "app-byo-feedback*"
+profile = "feedback"
 
 [[match]]
 process = "app-byo-forecast*"
@@ -465,4 +526,4 @@ profile = "remote"
 
 [[match]]
 process = "app-byo-preferences*"
-profile = ["permissions", "screen-count", "writing-tools"]
+profile = ["permissions", "screen-count", "writing-tools", "components", "wallpapers"]

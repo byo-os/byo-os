@@ -695,8 +695,8 @@ The compositor makes them dark or light, as the `appearance` object says. See
 
 What common controls, menus, windows and so on look like are names such as `skin-button skin-button-pressed`, which the
 compositor knows the classes of. A theme is a TOML file that gives them others, and other colors and sizes. `byo-settings` makes
-`skin` and `palette` objects from it. Without one, all looks as described here. If you change how a common control looks, change the
-skin, and look at it in the other themes, too. See [`system/compositor/THEMES.md`](system/compositor/THEMES.md) and
+`skin` and `palette` objects from it, with the colors that people choose for it if it has `[colors]`. Without one, all looks as described here. If you change how a common control looks, change the
+skin, and look at it in the other themes, too. Skins can also have images from the folder of the theme (`[images]`), and windows of `glass`, see [`LAYERS.md`](system/compositor/LAYERS.md#glass). See [`system/compositor/THEMES.md`](system/compositor/THEMES.md) and
 [`assets/themes/THEMES.md`](assets/themes/THEMES.md).
 
 ### Scale
@@ -752,7 +752,7 @@ See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 A dialog about one window is a `sheet` of it, which hangs below its toolbar, or is a window or box of its own if the theme wants that
 (`sheet-look`). Apps don't have to know, but have to take `!close` like Cancel.
 
-What windows go to is a dock, or a taskbar with a button for each (`style` in the domain `dock`, or `dock-look` of the theme). Both have
+What windows go to is a dock, a taskbar with a button for each, or icons on the desktop for those that are minimized (`style` in the domain `dock`, or `dock-look` of the theme). The first two have
 live previews of windows. See [`apps/launcher/TASKBAR.md`](apps/launcher/TASKBAR.md). Any view can show another one with
 `background-image="$view(id)"`, if it may, see [`LAYERS.md`](system/compositor/LAYERS.md#pictures-of-views).
 
@@ -799,6 +799,7 @@ on pictures and PDFs, and a `print-dialog`. `byo-color-meter` shows the color of
 What programs tell the desktop are ordinary objects that others observe: `notification`,
 `task` (whatever takes long, with how far it is), `tray-item`, `menu`, `media-player` and `appearance`, which says whether everything should be
 dark. `byo-panel` shows them, and the menu bar of the active window (a `menu` with `window`).
+With `menu-bar` in `appearance`, menus are in windows (drawn by `byo-windows`) or a panel whose submenus can be torn off. Apps do nothing for it.
 The menus Edit and Window are the same everywhere. What has the focus says in `app-actions` what can be done, and apps only add
 what is special, with `standard`.
 `byo-popups` draws all menus. `byo-commands` finds what is in them, and what apps have in
@@ -819,13 +820,16 @@ than those, `services/toolkits` needs it, too. See [`services/toolkits/TOOLKITS.
 edit. A `setting` object is told about one with `!change`, and `.set` changes it. `appearance` and
 `key-bindings` (whether ⌘ is used as on a Mac) are made from them. `byo-config-editor` shows and changes all of them, with
 `?read` and `?edit`. See
-[`services/settings/SETTINGS.md`](services/settings/SETTINGS.md).
+[`services/settings/SETTINGS.md`](services/settings/SETTINGS.md). Times, dates, temperatures and distances for people follow the `region` object: in
+Rust, write them with `byo_kit::formats`, such as `strftime(&formats::shown("%-d %B %Y at %H:%M"))`.
 
 ### Sound, networks and power
 
 `byo-hardware` has objects for loudspeakers, networks, Bluetooth, the battery and brightness, from PipeWire,
-NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` and `?connect`. See
-[`services/hardware/HARDWARE.md`](services/hardware/HARDWARE.md).
+NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` and `?connect`. It also has the clock, the language,
+printers, users and disks, and `?configure` for networks, which goes back by itself if that cuts someone off. See
+[`services/hardware/HARDWARE.md`](services/hardware/HARDWARE.md). `byo-mixer` (Audio Mixer) has the volume and device of each app, and a switchboard
+where people drag cables between apps and devices, with `.link` and `.unlink`. See [`apps/mixer/MIXER.md`](apps/mixer/MIXER.md).
 
 ### Calendars
 
@@ -839,6 +843,18 @@ them is `byo-agenda`. It also has reminders, in `reminder-list` objects, and ans
 someone has allowed it, and only while a `weather-viewer` shows it. The app is `byo-forecast`. See
 [`services/weather/WEATHER.md`](services/weather/WEATHER.md).
 
+### Wallpapers from the web
+
+`byo-wallpapers` gets pictures for the desktop from Wikimedia Commons, the Art Institute of Chicago or The Met, once someone chooses one
+of them, and another one every hour, day or week. They are `wallpaper` objects, with who made them, which has to be shown. See
+[`services/wallpapers/WALLPAPERS.md`](services/wallpapers/WALLPAPERS.md).
+
+### Stocks
+
+`byo-stocks` shows prices of shares, funds, currencies and crypto. Each kind has a source in `sources/`, which is one file and can be
+exchanged. Nothing is asked before someone has allowed it for that source, and shares need a key that people get themselves. See
+[`apps/stocks/STOCKS.md`](apps/stocks/STOCKS.md).
+
 ### Contacts
 
 `byo-contacts` reads and writes folders of vCard files, and answers `?contacts`, `?complete` and `?birthdays`. Only programs with
@@ -850,6 +866,12 @@ the profile `contacts` or `people` may ask. The app is `byo-address-book`. See
 `byo-mail` gets, keeps and sends mail with IMAP and SMTP, also offline, and answers only programs with the profile `mail`. The
 app is `byo-mailbox`, which shows HTML in an `untrusted` `web-view`. See [`services/mail/MAIL.md`](services/mail/MAIL.md).
 
+### Help
+
+`byo-help` shows our pages of help, which are Markdown files (`apps/<app>/HELP.md`, and `apps/help/pages` for everything else), and the manual
+pages of the system, in the same way. Addresses are `help:notes#write-a-note` and `man:ls(1)`. The Help menu of our apps opens their page by
+itself. If you change what an app can do, change its page, too. See [`apps/help/HELP-APP.md`](apps/help/HELP-APP.md).
+
 ### Small apps
 
 `byo-notes` keeps Markdown files in folders. `byo-editor` changes text files, plain or `.rtf`. Both use the `text-field` of the
@@ -857,7 +879,14 @@ text daemon. `byo-calculator` has a decimal type of its own, so 0.1 + 0.2 is 0.3
 computer is, and all `task` objects, and ends programs. `byo-device-info` shows what is in the computer.
 `byo-disk-usage` shows what takes space on a disk, as a list and as a map in a `buffer`, see [`apps/disk-usage/DISK-USAGE.md`](apps/disk-usage/DISK-USAGE.md).
 `byo-video-editor` cuts, crops, combines and converts videos with the program `ffmpeg`, and plays them with `media-view`.
+`byo-paint` draws and changes images, in a `buffer` of its own with all pixels that one sees, see [`apps/paint/PAINT.md`](apps/paint/PAINT.md).
 `byo-solitaire` and `byo-minefield` are games, with pieces from `byo-os/games` or their own drawings.
+
+### Feedback and crashes
+
+`byo-feedback` (Feedback Assistant) makes reports about problems and crashes, which people see and can change. It sends nothing itself: it opens a
+new issue on GitHub with the text, or saves a file. `byo-feedback:new?app=byo-notes` opens it for an app. The orchestrator has `crash`
+objects, also for services, and `byo-apps` shows the notifications. See [`apps/feedback/FEEDBACK.md`](apps/feedback/FEEDBACK.md).
 
 ### Licenses
 
@@ -868,6 +897,12 @@ into `apps/licenses/also.toml`. See [`apps/licenses/LICENSES.md`](apps/licenses/
 ### Maps
 
 `byo-maps` draws a map of its own from the vector tiles of OpenFreeMap (OpenStreetMap data), in a calm style, with labels as `text`. What it sends to whom is in [`apps/maps/MAPS.md`](apps/maps/MAPS.md).
+
+### Photos
+
+`byo-photos` shows the pictures and videos in folders by time, by place and in albums, and changes them without touching the files: what
+was changed is a recipe, and the result a copy in its own folder. `byo-preview` makes all small pictures, with `fill` for squares. See
+[`apps/photos/PHOTOS.md`](apps/photos/PHOTOS.md).
 
 ### Torrents
 
@@ -904,11 +939,23 @@ the window. What they write is only data, and what they ask for is only done if 
 They are off until someone chooses a provider, and nothing is sent to others before someone has agreed to who gets it. See
 [`services/assistant/ASSISTANT.md`](services/assistant/ASSISTANT.md).
 
+### Reading aloud, and dictation
+
+`byo-speech` reads text with voices that work offline: `.speak speech:main text=…`, with `for=<object>` to hear which word it is at. `byo-dictation` writes what
+someone says into the field that has the focus, as an input method, with whisper.cpp. Both need nobody else's server. See
+[`services/speech/SPEECH.md`](services/speech/SPEECH.md) and [`services/dictation/DICTATION.md`](services/dictation/DICTATION.md).
+
 ### Pictures and sound that are recorded
 
 `byo-capture` takes pictures and videos of the screen (⇧⌘3 to ⇧⌘5), with `?screenshot` of the compositor and the program `ffmpeg`. Apps
 can only ask for its bar, with `.show capture:capture mode=area`. `byo_capture::sound` records from microphones, also for
 `byo-audio-recorder`. See [`services/capture/CAPTURE.md`](services/capture/CAPTURE.md).
+
+### Components
+
+Programs and data of others that something here needs, such as ffmpeg, are described in `services/components/list`, with one file for each. Apps
+offer them with `byo_kit::component`. `byo-components` lists, installs and removes them for Settings. See
+[`services/COMPONENTS.md`](services/COMPONENTS.md).
 
 ### Passwords
 
@@ -940,9 +987,15 @@ The orchestrator has rules for what each program may do to others, such as `deny
 for others, see what they show, or claim types without a dot. A new daemon needs a rule for what
 it claims there. See [`system/orchestrator/FIREWALL.md`](system/orchestrator/FIREWALL.md).
 
-`byo-rules` (Protocol Firewall) shows these rules, tries them out, and shows what was blocked. People can add their own, in
+`byo-rules` (Firewall) shows these rules, tries them out, and shows what was blocked. People can add their own, in
 `~/.config/byo-os/rules.toml`. Programs can only ask for that, and `byo-permissions` has someone agree. See
 [`apps/rules/RULES.md`](apps/rules/RULES.md).
+
+### The firewall for the network
+
+`byo-rules` also shows what others can connect to, and what programs connect to. `byo-network-firewall` knows and changes that: with
+firewalld, ufw, or as the window of OpenSnitch, whose questions it asks. On a Mac, it only shows the state of the firewall. See
+[`services/network-firewall/NETWORK-FIREWALL.md`](services/network-firewall/NETWORK-FIREWALL.md).
 
 ### Permissions and sandboxes
 
@@ -991,6 +1044,12 @@ with a `font-well`, which opens the `font-dialog`: one panel for each app, or a 
 words for what was typed. Its dictionaries are a download of their own. See
 [`services/input/INPUT_METHODS.md`](services/input/INPUT_METHODS.md).
 
+### Dictionaries
+
+`byo-dictionary` looks words up in dictionaries on this computer (WordNet, thesauri, FreeDict): `?define 0 dictionary:all text=dog`. “Look Up” in the
+menu of text fields and ⌃⌘D show a small panel next to the word. The app is `byo-lexicon`, which also gets dictionaries. See
+[`services/dictionary/DICTIONARY.md`](services/dictionary/DICTIONARY.md).
+
 ### Characters
 
 `byo-characters` knows all characters of Unicode, and has a `character-view` of them for everyone. ⌃⌘Space opens a small one
@@ -1010,6 +1069,12 @@ music. `byo-media` does the playing, as `media-view`, with libmpv, also in a `fi
 Files can also be from a *source*: another program with a `file-source`, which `byo-files` asks for lists and copies, so
 paths can be places such as `archive:/home/ana/a.zip/docs`. `byo-archives` is one, for zip, tar, 7z and rar. See “Sources” in
 FILES.md and [`services/archives/ARCHIVES.md`](services/archives/ARCHIVES.md).
+
+### Version control
+
+`byo-versions` knows what Git, Jujutsu and Mercurial know about files: which have changed, on which branch, and what was in them before. It has the
+window for that, too, and Files shows the rest. It runs these programs with everything off that a repository could start by its own config, so
+nobody else should run them on folders of people. See [`services/versions/VERSIONS.md`](services/versions/VERSIONS.md).
 
 ### Other computers
 

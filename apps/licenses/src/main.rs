@@ -13,12 +13,14 @@ use std::sync::mpsc::{self, Sender};
 use std::time::Duration;
 
 use byo::{Command, Prop};
+use byo_kit::component::list;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_licenses::catalog::{
     Catalog, Counts, Filter, License, Origin, Package, Place, Source, Text,
 };
+use byo_licenses::components;
 use byo_licenses::data::{self, Shipped};
 use byo_licenses::{flow, installed, spdx, texts};
 use rows::{Row, What};
@@ -152,8 +154,13 @@ fn words(app_id: &str) -> String {
 fn read_shipped(sender: Sender<Message>) {
     std::thread::spawn(move || {
         let all = data::find().and_then(|path| match Shipped::read(&path) {
-            Ok(shipped) => {
+            Ok(mut shipped) => {
                 let folder = data::user_folder();
+                let there = list::all().iter();
+                let there: Vec<_> = there
+                    .filter(|e| e.is_for(std::env::consts::OS) && e.is_there())
+                    .collect();
+                components::add(&mut shipped, &there, &list::own_folder());
                 let mut all = Catalog::default();
                 all.add_shipped(shipped, |file| {
                     let path = folder.join(file);

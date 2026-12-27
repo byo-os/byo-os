@@ -10,6 +10,7 @@ pub mod id;
 pub mod images;
 pub mod journal;
 pub mod liveness;
+pub mod log;
 pub mod people;
 pub mod permissions;
 pub mod process;

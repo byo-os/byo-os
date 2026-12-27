@@ -619,6 +619,47 @@ fn crashes() {
 }
 
 #[test]
+fn reports_about_crashes() {
+    let mut t = Test::new();
+    let ours = |name: &str| format!("Name={name}\nExec={name} %u\nX-BYO-Protocol=true");
+    let all = [
+        ("byo-notes", ours("Notes")),
+        ("byo-feedback", ours("Feedback")),
+    ];
+    let all = all.map(|(id, content)| (object_id(id), app(id, &content).unwrap()));
+    t.apps.show(all.into());
+    t.send("+app app-f:main app-id=byo-feedback");
+    t.send("?launch 0 byo-notes");
+    let process = "orchestrator:app-byo-notes";
+    t.send(&format!("+process {process} .start 0 process={process}"));
+    let out = t.send(&format!(
+        "+crash orchestrator:crash1 process={process} code=101 reason=x -process {process}"
+    ));
+    has(&out, "+action crash1-report");
+    has(&out, "+action crash1-reopen");
+    has_no(&out, "crash1-details");
+    let out = t.send("!activate 0 crash1");
+    has(&out, "!open 0 app-f:main");
+    has(&out, "byo-feedback:crash1?app=byo-notes");
+    has(&out, "-notification crash1");
+
+    // A part of the desktop is only told about once, if it crashes again and again.
+    let service = |n: u32, more: &str| {
+        format!(
+            "+crash orchestrator:crash{n} process=orchestrator:text code=101 reason=x service {more}"
+        )
+    };
+    let out = t.send(&service(2, "restarts"));
+    has(&out, "The service “text” was restarted.");
+    has(&out, "+action crash2-report");
+    has_no(&t.send(&service(3, "restarts")), "+notification");
+    has(&t.send("!activate 1 crash2-report"), "byo-feedback:crash2");
+    // We have only heard of this one now, as we weren't there.
+    let old = service(4, "time=1000").replace(":text", ":files");
+    has_no(&t.send(&old), "+notification");
+}
+
+#[test]
 fn panels_are_not_apps_that_run() {
     let mut t = Test::new();
     let out = t.send("+window-info w:1 window=other:1 app-id=org.a.Own order=1 unlisted");

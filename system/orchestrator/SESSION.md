@@ -65,7 +65,7 @@ If one has crashed, there is an object for it as long as its console can be read
 observes them. `process` can be the ID of that, too, as another one may have the name by now:
 
 ```
-+crash crash19 process=orchestrator:app-notes pid=1377 signal=11 reason="signal: 11 (SIGSEGV)"
++crash crash19 process=orchestrator:app-notes pid=1377 signal=11 reason="signal: 11 (SIGSEGV)" time=1798372800
 ?output 2 orchestrator:session process=orchestrator:crash19 from=0
 ```
 
@@ -74,7 +74,11 @@ thread. It takes a moment to find out, so `ended` only comes after that. Where a
 the program, and stays, only the script is known here, so there is no stack.
 
 Instead of `signal`, there is a `code` if it ended itself, with something else than 0. It isn't a
-crash if someone has ended it with `?end`.
+crash if someone has ended it with `?end`. `time` is in seconds since 1970.
+
+The programs of `system.toml` have no console, as what they write goes to the log. The last 64 KB of that are
+kept, though (`log.rs`). If one crashes, there is such an object for it, too, with the flag `service`, and `restarts` if it is
+started again. `?output` with the ID of the crash then has what it wrote. The last 8 are kept, as with consoles.
 
 This takes the profile `console`, see [`FIREWALL.md`](FIREWALL.md), as anything can be written
 there. [`byo-apps`](../../services/apps/APPS.md#consoles) shows and hides them.

@@ -680,7 +680,7 @@ impl Apps {
 
     /// Do what it is time for, and tell everyone what runs.
     pub fn refresh(&mut self, now: Instant) {
-        self.tell_crashes();
+        self.tell_crashes(now);
         self.place_windows();
         let mut started = std::mem::take(&mut self.started);
         started.retain(|s| self.runs(&s.process));

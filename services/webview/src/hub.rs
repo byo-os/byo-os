@@ -8,10 +8,10 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::sync::mpsc::{self, Receiver, Sender};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, LazyLock, Mutex};
 use std::time::Duration;
 
-use byo_kit::component::{Component, Download};
+use byo_kit::component::{Component, list};
 
 use crate::extension::Extension;
 use crate::platform;
@@ -245,26 +245,8 @@ fn read(
     tell(None);
 }
 
-/// What the engine is, and where it is from. `engine/fetch.sh` has the checksums.
-pub static COMPONENT: Component = Component {
-    name: "Ladybird",
-    to: "browse the web",
-    why: "Ladybird is the engine that displays websites. It’s still an early version, so don’t rely on it for anything important.",
-    from: "ladybird.org",
-    license: "BSD 2-Clause",
-    size: "about 100 MB",
-    download: Some(Download {
-        script: include_str!("../engine/fetch.sh"),
-        arguments: &[],
-        systems: &[
-            ("linux", "x86_64"),
-            ("linux", "aarch64"),
-            ("macos", "aarch64"),
-        ],
-    }),
-    // Its own packages are of other versions, which we can't talk to.
-    packages: &[],
-};
+/// What the engine is, and where it is from: `services/components/list/ladybird.toml`
+pub static COMPONENT: LazyLock<&Component> = LazyLock::new(|| list::component("ladybird"));
 
 /// What the hub has to know from the start
 pub fn info(look: &Look, shortcuts: &[&str]) -> Value {

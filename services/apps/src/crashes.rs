@@ -1,7 +1,7 @@
 //! Says that an app has crashed, and offers to open it again. See "Crashes" in `APPS.md`.
 
 use std::collections::HashSet;
-use std::time::Instant;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo::Prop;
 use byo::tree::ObjectState;
@@ -10,10 +10,32 @@ use super::running::{Started, Wish, text};
 use super::{Apps, exe};
 use byo_kit::out::{flag, val};
 
+/// The app for reports, see `FEEDBACK.md`
+const FEEDBACK: &str = "byo-feedback";
+
+/// A service that crashes again and again is only told about once in this time.
+const QUIET: Duration = Duration::from_secs(600);
+
+/// We may have crashed ourselves, and hear of all that has crashed before then.
+const NEWS: u64 = 60;
+
 /// What the panel shows about it
 pub struct Notice {
     pub app: String,
+    /// The process, if it is a part of the desktop
+    service: String,
+    since: Instant,
+    /// Reports can be made about our own programs. This is what `byo-feedback` opens.
+    report: Option<String>,
     is_shown: bool,
+}
+
+/// Whether that was a moment ago
+fn is_news(crash: &ObjectState) -> bool {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH);
+    let now = now.map_or(0, |t| t.as_secs());
+    let time: Option<u64> = text(crash, "time").parse().ok();
+    time.is_none_or(|t| t + NEWS > now)
 }
 
 /// Whether nobody wanted it to end like this. Many programs have an exit status without meaning
@@ -35,7 +57,7 @@ fn is_unexpected(signal: Option<i32>, code: Option<i32>, has_shown: bool, is_win
 
 impl Apps {
     /// Tell people about crashes that are new. `started` has to have those that have just ended.
-    pub fn tell_crashes(&mut self) {
+    pub fn tell_crashes(&mut self, now: Instant) {
         let crashes = self.tree.objects_of_type("crash");
         // Anyone can make such objects, but only one knows.
         let crashes = crashes
@@ -44,11 +66,22 @@ impl Apps {
         let crashes: Vec<(&str, &ObjectState)> = crashes.collect();
         let there: HashSet<&str> = crashes.iter().map(|(id, _)| *id).collect();
         let mut new = Vec::new();
+        let mut services = Vec::new();
         for (id, crash) in crashes
             .iter()
             .filter(|(id, _)| !self.notices.contains_key(*id))
         {
             let process = text(crash, "process");
+            if crash.props.contains_key("service") {
+                let restarts = crash.props.contains_key("restarts");
+                services.push((
+                    (*id).to_owned(),
+                    process.to_owned(),
+                    restarts,
+                    is_news(crash),
+                ));
+                continue;
+            }
             let started = self.started.iter().find(|s| s.process == process);
             let number = |name| text(crash, name).parse().ok();
             let has_shown = started.is_some_and(|s| s.has_shown);
@@ -81,8 +114,65 @@ impl Apps {
                 old.iter().for_each(|id| self.close_notice(id));
                 self.show_notice(&id, &app, has_shown);
             }
-            self.notices.insert(id, Notice { app, is_shown });
+            let notice = Notice {
+                report: self.report_of(&id, &app),
+                app,
+                service: String::new(),
+                since: now,
+                is_shown,
+            };
+            self.notices.insert(id, notice);
         }
+        for (id, service, restarts, is_news) in services {
+            let mut same = self.notices.values().filter(|n| n.service == service);
+            let is_told = same.any(|n| now.duration_since(n.since) < QUIET);
+            let is_shown = is_news && !is_told;
+            let report = self.shown.contains_key(FEEDBACK);
+            let report = report.then(|| format!("{FEEDBACK}:{id}"));
+            if is_shown {
+                self.show_service_notice(&id, &service, restarts, report.is_some());
+            }
+            let notice = Notice {
+                app: String::new(),
+                service,
+                since: now,
+                report,
+                is_shown,
+            };
+            self.notices.insert(id, notice);
+        }
+    }
+
+    /// What `byo-feedback` opens for a crash of one of our apps
+    fn report_of(&self, id: &str, app: &str) -> Option<String> {
+        let shown = self.shown.get(app)?;
+        let is_ours = shown.app.is_native && app.starts_with("byo-");
+        let can_report = is_ours && self.shown.contains_key(FEEDBACK);
+        can_report.then(|| format!("{FEEDBACK}:{id}?app={app}"))
+    }
+
+    /// A part of the desktop has crashed. Nothing has to be done, so this goes away by itself.
+    fn show_service_notice(&self, id: &str, service: &str, restarts: bool, can_report: bool) {
+        let name = service.rsplit(':').next().unwrap_or(service);
+        let body = match restarts {
+            true => format!("The service “{name}” was restarted."),
+            false => format!("The service “{name}” is no longer running."),
+        };
+        let mut props = vec![
+            val("app", "BYO/OS"),
+            val("summary", "A part of the desktop quit unexpectedly"),
+            val("body", body),
+        ];
+        props.extend(can_report.then(|| flag("default")));
+        self.out.batch(|em| {
+            em.upsert_with("notification", id, &props, |em| {
+                if !can_report {
+                    return Ok(());
+                }
+                let report = [val("label", "Report…")];
+                em.upsert("action", &format!("{id}-report"), &report)
+            })
+        });
     }
 
     /// How it ended is only in the details, as that means nothing to most people.
@@ -101,10 +191,15 @@ impl Apps {
             flag("default"),
         ];
         props.extend(shown.icon.as_ref().map(|i| i.prop("icon")));
+        let can_report = self.report_of(id, app).is_some();
         self.out.batch(|em| {
             em.upsert_with("notification", id, &props, |em| {
                 let again = [val("label", again)];
                 em.upsert("action", &format!("{id}-reopen"), &again)?;
+                if can_report {
+                    let report = [val("label", "Report…")];
+                    return em.upsert("action", &format!("{id}-report"), &report);
+                }
                 let details = [val("label", "Show Details")];
                 em.upsert("action", &format!("{id}-details"), &details)
             })
@@ -124,11 +219,22 @@ impl Apps {
         let Some(notice) = self.notices.get(id).filter(|n| n.is_shown) else {
             return false;
         };
+        let report = notice.report.clone();
+        // A click on the notification itself leads to where one can do more about it.
+        let action = match (&report, action) {
+            (Some(_), "details") => "report",
+            (_, action) => action,
+        };
         let mut wish = Wish::ours(notice.app.clone());
         wish.seat = byo_kit::props::get(props, "seat").map(str::to_owned);
         let result = match (kind, action) {
             ("close", _) => Ok(()),
             ("activate", "reopen") => self.wish(wish, now),
+            ("activate", "report") => {
+                wish.app = FEEDBACK.to_owned();
+                wish.items.extend(report);
+                self.wish(wish, now)
+            }
             ("activate", "details") => self.show_console(format!("orchestrator:{id}"), wish),
             _ => return false,
         };

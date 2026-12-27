@@ -5,6 +5,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::protocol::Command;
+use byo_kit::component::SERVICE;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has, number};
@@ -112,6 +113,8 @@ pub struct Service {
     is_loading: bool,
     /// Whether they were looked for since something needed them
     was_loaded: bool,
+    /// The `version` of the object of `byo-components`, which can install and remove dictionaries, too
+    components: Option<String>,
     /// How far the download is, if there is one, and whether it has a `task`
     fetching: Option<Progress>,
     trouble: Option<String>,
@@ -230,6 +233,7 @@ impl Service {
             words: Words::default(),
             is_loading: false,
             was_loaded: false,
+            components: None,
             fetching: None,
             trouble: None,
             people: BTreeMap::new(),
@@ -249,7 +253,7 @@ impl Service {
 
     pub fn start(&mut self) {
         self.out.batch(|em| {
-            em.observe("seat")?;
+            em.observe_many(&["seat", "components"])?;
             for (key, default) in SETTINGS {
                 let props = [
                     val("domain", "input"),
@@ -854,7 +858,10 @@ impl Service {
         }
         match result {
             Ok(()) => {
-                self.out.batch(|em| em.destroy("task", "fetching"));
+                self.out.batch(|em| {
+                    em.destroy("task", "fetching")?;
+                    em.message("look", SERVICE, &[] as &[Prop])
+                });
                 self.load();
             }
             Err(trouble) => {
@@ -1082,6 +1089,13 @@ impl Service {
                 }
                 Command::Upsert { kind, id, .. } if kind == "seat" => self.arrive(&id),
                 Command::Destroy { kind, id } if kind == "seat" => self.leave(&id),
+                Command::Upsert { kind, props, .. } if kind == "components" => {
+                    let version = get(&props, "version").map(str::to_owned);
+                    let old = std::mem::replace(&mut self.components, version);
+                    if old.is_some() && old != self.components && self.was_loaded {
+                        self.load();
+                    }
+                }
                 // From before we were started again
                 Command::Upsert { kind, props, .. } if kind == "state" => {
                     let source = |name| get(&props, name).and_then(sources::find);

@@ -262,6 +262,44 @@ homepage = "https://www.met.no/en"
 summary = "Forecasts, which Weather gets online once someone has allowed it."
 note = "They are not a part of BYO/OS. They are shown rounded, and put together to days."
 
+[[entry]]
+name = "Pictures from Wikimedia Commons and museums"
+group = "data"
+in = ["byo-wallpapers"]
+homepage = "https://commons.wikimedia.org"
+summary = "Wallpapers from Wikimedia Commons, the Art Institute of Chicago and The Met, once someone has chosen one of them."
+note = "They are not a part of BYO/OS. Each has a license of its own, which “About This Picture” in the menu of the desktop shows."
+
+[[entry]]
+name = "Crypto prices from CoinGecko"
+group = "data"
+license = ""
+in = ["byo-stocks"]
+authors = ["CoinGecko"]
+homepage = "https://www.coingecko.com/en/api_terms"
+summary = "Prices, which Stocks gets online once someone has allowed it."
+note = "They are not a part of BYO/OS, and have terms of their own instead of a license."
+
+[[entry]]
+name = "Euro foreign exchange reference rates"
+group = "data"
+license = ""
+in = ["byo-stocks"]
+authors = ["European Central Bank"]
+homepage = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+summary = "Exchange rates, which Stocks gets online once someone has allowed it."
+note = "They are not a part of BYO/OS. They are published for information purposes only. Rates between two other currencies are computed from them."
+
+[[entry]]
+name = "Share prices from Alpha Vantage"
+group = "data"
+license = ""
+in = ["byo-stocks"]
+authors = ["Alpha Vantage Inc."]
+homepage = "https://www.alphavantage.co/terms_of_service/"
+summary = "Prices, which Stocks gets online with a key that people get themselves."
+note = "They are not a part of BYO/OS. The terms allow personal, non-commercial use."
+
 # These are downloads: they are only shown if they are there. `downloads` are files in ~/.local/share.
 
 [[entry]]
@@ -313,21 +351,4 @@ summary = "Which Chinese words follow each other."
 note = "It was changed: sequences of three words are left out, and numbers are rounded. It is a file of its own, which has to stay under this license."
 downloads = ["byo/input/licences/open-gram.txt"]
 
-# What our programs work with, but which isn't in the installation
-
-[[entry]]
-name = "Ladybird"
-version = "2026.52.0"
-group = "extra"
-in = ["byo-browser", "byo-webview"]
-homepage = "https://ladybird.org"
-summary = "The engine of the browser."
-note = "It is a download of its own, exactly as Ladybird has released it. Its license isn’t part of what we have. The website says more."
-
-[[entry]]
-name = "libmpv"
-group = "extra"
-in = ["byo-media"]
-homepage = "https://mpv.io"
-summary = "Plays videos and music."
-note = "It isn’t a part of BYO/OS. If mpv is installed on this computer, it is used, and its license is with the installed software."
+# What our programs work with, but which isn't in the installation, is in services/components/list.

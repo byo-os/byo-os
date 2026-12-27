@@ -610,7 +610,7 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 pub type Folders = Vec<(PathBuf, u32)>;
 
 /// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 26] = [
+const APPS: [(&str, &str); 32] = [
     ("org.byo.Agents", "applications-development"),
     ("org.byo.AudioRecorder", "audio-input-microphone"),
     ("org.byo.CharacterMap", "accessories-character-map"),
@@ -622,12 +622,17 @@ const APPS: [(&str, &str); 26] = [
     ("org.byo.Contacts", "x-office-address-book"),
     ("org.byo.Containers", "package-x-generic"),
     ("org.byo.DeviceInfo", "computer"),
+    ("org.byo.Dictionary", "accessories-dictionary"),
     ("org.byo.DiskUtility", "drive-harddisk"),
+    ("org.byo.Feedback", "tools-report-bug"),
     ("org.byo.Mail", "internet-mail"),
     ("org.byo.Maps", "applications-internet"),
     ("org.byo.Minefield", "applications-games"),
+    ("org.byo.Mixer", "multimedia-volume-control"),
     ("org.byo.Notes", "accessories-text-editor"),
+    ("org.byo.Paint", "applications-graphics"),
     ("org.byo.Passwords", "dialog-password"),
+    ("org.byo.Photos", "multimedia-photo-manager"),
     ("org.byo.Reminders", "appointment-soon"),
     ("org.byo.RemoteApps", "network-server"),
     (
@@ -637,6 +642,7 @@ const APPS: [(&str, &str); 26] = [
     ("org.byo.Rules", "security-high"),
     ("org.byo.Screenshot", "applets-screenshooter"),
     ("org.byo.Solitaire", "applications-games"),
+    ("org.byo.Stocks", "x-office-spreadsheet"),
     ("org.byo.Torrents", "folder-download"),
     ("org.byo.VideoEditor", "video-x-generic"),
     ("org.byo.Viewer", "image-x-generic"),

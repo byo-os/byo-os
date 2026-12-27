@@ -16,7 +16,7 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files archives remote remote-run remote-helper remote-host remote-apps remote-desktop icons hardware search capture contacts permissions pickers share shelf mail mailbox preview media characters input conversion-build wayland dbus install-package calendar weather assistant passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast address-book clipboard-history torrents containers disk-utility machines maps color-meter video-editor agents screenshot audio-recorder browser webview web-app keyring calculator solitaire minefield editor notes font-book icon-browser character-map task-manager disk-usage config-editor rules device-info licenses open; do
+for name in orchestrator attach compositor controls text clipboard windows files archives remote remote-run remote-helper remote-host remote-apps remote-desktop icons hardware search capture contacts permissions pickers share shelf mail mailbox preview media characters dictionary input speech dictation conversion-build wayland dbus install-package calendar weather network-firewall wallpapers versions components assistant passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast stocks feedback address-book clipboard-history torrents containers disk-utility machines maps color-meter video-editor agents screenshot audio-recorder browser webview web-app keyring calculator photos solitaire minefield mixer editor notes paint font-book help icon-browser character-map lexicon task-manager disk-usage config-editor rules device-info licenses open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 # Who has made what is in it, for the app that shows that
@@ -46,6 +46,8 @@ ln -sfn ../../../bin/byo-open "$root/usr/lib/byo-os/bin/xdg-open"
 ln -sfn ../../../bin/byo-open "$root/usr/lib/byo-os/bin/open"
 install -Dm644 system/boot/byo-mimeapps.list "$root/usr/share/applications/byo-mimeapps.list"
 mkdir -p "$root/usr/share/byo-os"
+# What it was built from, for reports about problems
+git rev-parse HEAD >"$root/usr/share/byo-os/revision" 2>/dev/null || rm -f "$root/usr/share/byo-os/revision"
 cp -R assets "$root/usr/share/byo-os/"
 # The look of Qt apps, for each Qt that can be built for
 for qt in 5 6; do
@@ -90,5 +92,12 @@ done
 ln -sfn assets/themes "$root/usr/share/byo-os/themes"
 mkdir -p "$root/usr/share/byo-os/menus"
 cp services/menus/menus/*.toml "$root/usr/share/byo-os/menus/"
+# The pages of Help: one next to each app, and those about everything else
+mkdir -p "$root/usr/share/byo-os/help"
+cp apps/help/pages/*.md "$root/usr/share/byo-os/help/"
+for page in apps/*/HELP.md; do
+  name=${page%/HELP.md}
+  cp "$page" "$root/usr/share/byo-os/help/${name##*/}.md"
+done
 mkdir -p "$root/usr/share/byo-os/share"
 cp services/share/targets/*.toml "$root/usr/share/byo-os/share/"

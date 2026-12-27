@@ -8,12 +8,13 @@ use std::net::TcpListener;
 use std::os::unix::fs::{DirBuilderExt as _, OpenOptionsExt as _};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
+use std::sync::LazyLock;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use byo_kit::component::{self, Component, Manager, Package};
+use byo_kit::component::{self, Component, list};
 use serde_json::{Value, json};
 
 use crate::model::{DETAILS, Details, FIELDS, Torrent, is_hash};
@@ -98,29 +99,7 @@ pub enum Said {
 }
 
 /// Where it is from. It has no programs to download for Linux, and only an app for macOS, so package managers have to do it.
-pub static COMPONENT: Component = Component {
-    name: "Transmission",
-    to: "download torrents",
-    why: "It runs separately, and only for this app.",
-    from: "transmissionbt.com",
-    license: "GPL 2 or 3",
-    size: "",
-    download: None,
-    packages: &[
-        Package {
-            manager: Manager::Apt,
-            name: "transmission-daemon",
-            note: "This also starts a system-wide service, which isn’t used here. To turn it off: \
-                   sudo systemctl disable --now transmission-daemon",
-        },
-        Package::new(Manager::Dnf, "transmission-daemon"),
-        Package::new(Manager::Pacman, "transmission-cli"),
-        Package::new(Manager::Zypper, "transmission-daemon"),
-        Package::new(Manager::Apk, "transmission-daemon"),
-        Package::new(Manager::Brew, "transmission-cli"),
-        Package::new(Manager::Nix, "transmission_4"),
-    ],
-};
+pub static COMPONENT: LazyLock<&Component> = LazyLock::new(|| list::component("transmission"));
 
 /// What Transmission reads when it starts. Newer versions write the names with other lines in them, and read both.
 fn settings(options: &Options, port: u16, password: &str) -> Value {

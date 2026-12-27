@@ -1,32 +1,12 @@
 //! Programs of others that we use.
 
 use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
 
-use byo_kit::component::{Component, Manager, Package};
+use byo_kit::component::{Component, list};
 
 /// What makes and reads videos and most kinds of sound. The project itself only has its source code.
-pub static FFMPEG: Component = Component {
-    name: "ffmpeg",
-    to: "read and create videos",
-    why: "It only runs when needed.",
-    from: "ffmpeg.org",
-    license: "LGPL or GPL, depending on how it was built",
-    size: "",
-    download: None,
-    packages: &[
-        Package::new(Manager::Apt, "ffmpeg"),
-        Package {
-            manager: Manager::Dnf,
-            name: "ffmpeg-free",
-            note: "The version from RPM Fusion is called “ffmpeg” and supports more formats.",
-        },
-        Package::new(Manager::Pacman, "ffmpeg"),
-        Package::new(Manager::Zypper, "ffmpeg"),
-        Package::new(Manager::Apk, "ffmpeg"),
-        Package::new(Manager::Brew, "ffmpeg"),
-        Package::new(Manager::Nix, "ffmpeg"),
-    ],
-};
+pub static FFMPEG: LazyLock<&Component> = LazyLock::new(|| list::component("ffmpeg"));
 
 /// Where a program is, if it is installed. Those that aren't started by a terminal don't find the
 /// ones of Homebrew on macOS in `PATH`.

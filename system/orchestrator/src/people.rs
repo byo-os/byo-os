@@ -23,7 +23,7 @@ const MOST: usize = 500;
 const LONGEST: usize = 500;
 
 const HEADER: &str = "\
-# Your own rules for what programs may do to each other, from Protocol Firewall. The last one that fits counts.
+# Your own rules for what programs may do to each other, from the app Firewall. The last one that fits counts.
 # If something doesn't work any more, `byo-orchestrator --safe` starts without them. See FIREWALL.md.
 
 ";
@@ -227,15 +227,16 @@ impl Difference {
 
 /// What a change can lead to, the worst first: `all` allows everything, `passwords` gives away those
 /// of the person, `typing` has to do with what someone types or clicks, `screen` with what one sees,
-/// `clipboard` with what was copied, `programs` starts, ends or changes others, `everyone` is
-/// for more than one program, and `desktop` could keep parts of the desktop from working.
-pub const RISKS: [&str; 8] = [
+/// `clipboard` with what was copied, `programs` starts, ends or changes others, `network` changes
+/// the firewall of the computer, `everyone` is for more than one program, and `desktop` could keep parts of the desktop from working.
+pub const RISKS: [&str; 9] = [
     "all",
     "passwords",
     "typing",
     "screen",
     "clipboard",
     "programs",
+    "network",
     "everyone",
     "desktop",
 ];
@@ -249,6 +250,7 @@ pub fn in_words(risk: &str) -> &'static str {
         "screen" => "Allows seeing what’s on your screen.",
         "clipboard" => "Allows reading what you’ve copied.",
         "programs" => "Allows starting, quitting or changing other programs.",
+        "network" => "Allows changing what others can connect to on this computer.",
         "everyone" => "Applies to more than one program.",
         _ => "Parts of the desktop may stop working.",
     }
@@ -351,6 +353,9 @@ pub fn risks(rule: &Rule) -> Vec<&'static str> {
         || what(Ask, &["agent-sessions"])
     {
         risks.push("programs");
+    }
+    if what(Ask, &["network-firewall"]) {
+        risks.push("network");
     }
     risks
 }
@@ -464,6 +469,7 @@ mod tests {
             ("app-a", "allow observe @shown", &["screen"]),
             ("app-a", "allow ask capture-tool?pixels", &["screen"]),
             ("app-a", "allow start foot", &["programs"]),
+            ("app-a", "allow ask network-firewall?change", &["network"]),
             ("app-a", "allow ask clipboard?paste", &["clipboard"]),
             ("app-a", "allow make notification", &[]),
             ("app-*", "allow make notification", &[]),
@@ -477,7 +483,14 @@ mod tests {
             assert_eq!(risks, expected, "{process}: {rule}");
         }
         let all = risks_of(&own("app-a", "allow ask *?*"), true, &firewall);
-        let expected = ["passwords", "typing", "screen", "clipboard", "programs"];
+        let expected = [
+            "passwords",
+            "typing",
+            "screen",
+            "clipboard",
+            "programs",
+            "network",
+        ];
         assert_eq!(all, expected);
     }
 

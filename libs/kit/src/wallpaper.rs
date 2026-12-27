@@ -17,6 +17,9 @@ pub enum Fit {
     Center,
     /// Next to each other, again and again
     Tile,
+    /// A painting: all of it can be seen, with a calm border that has a bit of its colors. It only fills the
+    /// screen if hardly anything has to be cut off.
+    Frame,
 }
 
 impl Fit {
@@ -25,6 +28,7 @@ impl Fit {
             "contain" => Self::Contain,
             "center" => Self::Center,
             "tile" => Self::Tile,
+            "frame" => Self::Frame,
             _ => Self::Cover,
         }
     }
@@ -32,13 +36,18 @@ impl Fit {
 
 /// Whether something dark can be seen better on it than something bright.
 pub fn is_bright(rgba: &[u8]) -> bool {
+    light(rgba) > 150.0
+}
+
+/// How bright it is on average, from 0 to 255
+pub fn light(rgba: &[u8]) -> f32 {
     // Some pixels say enough.
     let some = rgba.as_chunks::<4>().0.iter().step_by(97);
     let count = some.len().max(1) as f32;
     let light = |[r, g, b, _]: &[u8; 4]| {
         0.299 * f32::from(*r) + 0.587 * f32::from(*g) + 0.114 * f32::from(*b)
     };
-    some.map(light).sum::<f32>() / count > 150.0
+    some.map(light).sum::<f32>() / count
 }
 
 type Color = [f32; 3];
@@ -61,10 +70,19 @@ pub fn of_file(path: &Path, size: (u32, u32), fit: Fit, back: [u8; 3]) -> Option
         image.apply_orientation(turned);
     }
     let (width, height) = size;
+    let (fit, back) = match fit {
+        Fit::Frame if fills(&image, size) => (Fit::Cover, back),
+        Fit::Frame => (Fit::Frame, tinted(back, &image)),
+        fit => (fit, back),
+    };
     let image = match fit {
         Fit::Cover => image.resize_to_fill(width, height, FilterType::Lanczos3),
         Fit::Contain => image.resize(width, height, FilterType::Lanczos3),
         Fit::Center | Fit::Tile => image,
+        Fit::Frame => {
+            let (width, height) = framed((image.width(), image.height()), size);
+            image.resize(width, height, FilterType::Lanczos3)
+        }
     }
     .to_rgba8();
     let [r, g, b] = back;
@@ -79,6 +97,34 @@ pub fn of_file(path: &Path, size: (u32, u32), fit: Fit, back: [u8; 3]) -> Option
     // Nothing is behind it.
     all.pixels_mut().for_each(|p| p.0[3] = 255);
     Some(image::DynamicImage::from(all).into())
+}
+
+/// How much of the screen a painting with a border has at most in each direction
+const FRAMED: f64 = 0.8;
+/// How much larger it gets than it is. With more, one would see its pixels.
+const LARGER: f64 = 1.5;
+
+/// Whether a painting has almost the shape of the screen, and enough pixels for it
+fn fills(image: &image::DynamicImage, (width, height): (u32, u32)) -> bool {
+    let ratio = |w: u32, h: u32| f64::from(w) / f64::from(h.max(1));
+    let shape = ratio(image.width(), image.height()) / ratio(width, height).max(0.01);
+    (0.88..=1.14).contains(&shape) && f64::from(image.width()) * LARGER >= f64::from(width)
+}
+
+/// How large a painting of a size is with a border around it
+fn framed((width, height): (u32, u32), screen: (u32, u32)) -> (u32, u32) {
+    let share = |all: u32, own: u32| f64::from(all) * FRAMED / f64::from(own.max(1));
+    let scale = share(screen.0, width).min(share(screen.1, height));
+    let scale = scale.min(LARGER);
+    let side = |own: u32| (f64::from(own) * scale).round().max(1.0) as u32;
+    (side(width), side(height))
+}
+
+/// The color of a border, with some of what the picture has on average
+fn tinted(back: [u8; 3], image: &image::DynamicImage) -> [u8; 3] {
+    let own = image.thumbnail_exact(1, 1).to_rgb8().get_pixel(0, 0).0;
+    let one = |i: usize| (f32::from(back[i]) * 0.8 + f32::from(own[i]) * 0.2).round() as u8;
+    [one(0), one(1), one(2)]
 }
 
 /// Where a cloud of color is, how large, and which color. From 0 to 1 of the screen.
@@ -236,6 +282,30 @@ mod tests {
         std::fs::remove_file(path).unwrap();
         assert_eq!(parse_color("#ff8000"), Some([255, 128, 0]));
         assert_eq!(parse_color("red"), None);
+    }
+
+    #[test]
+    fn paintings_have_a_border() {
+        assert_eq!(Fit::parse("frame"), Fit::Frame);
+        // It isn't made much larger than it is.
+        assert_eq!(framed((100, 50), (1000, 1000)), (150, 75));
+        assert_eq!(framed((4000, 3000), (2000, 1000)), (1067, 800));
+        let path = std::env::temp_dir().join(format!("byo-painting-{}.png", std::process::id()));
+        let save = |width, height| {
+            let red = image::RgbImage::from_pixel(width, height, image::Rgb([200, 0, 0]));
+            red.save(&path).unwrap();
+        };
+        let at = |x: usize, y: usize| {
+            let picture = of_file(&path, (40, 20), Fit::Frame, [100; 3]).unwrap();
+            assert_eq!((picture.width, picture.height), (40, 20));
+            [0, 1, 2].map(|c| picture.rgba[(y * 40 + x) * 4 + c])
+        };
+        save(20, 20);
+        assert_eq!((at(0, 0), at(20, 10)), ([120, 80, 80], [200, 0, 0]));
+        // Almost as wide as the screen
+        save(38, 20);
+        assert_eq!(at(0, 0), [200, 0, 0]);
+        std::fs::remove_file(path).unwrap();
     }
 
     #[test]

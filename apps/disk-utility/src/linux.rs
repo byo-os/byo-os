@@ -6,10 +6,10 @@ use std::fs::File;
 use std::io::{self, Read, Write};
 use std::os::fd::OwnedFd;
 use std::path::Path;
-use std::sync::Mutex;
+use std::sync::{LazyLock, Mutex};
 use std::time::{Duration, Instant};
 
-use byo_kit::component::{Component, Manager, Package};
+use byo_kit::component::{Component, list};
 use futures_util::StreamExt as _;
 use rustix::fs::OFlags;
 use tokio::runtime::{Builder, Runtime};
@@ -20,22 +20,7 @@ use crate::around::{self, Around};
 use crate::model::{Abilities, Disk, FORMATS, Format, Health, Lock, MIB, Place, Scheme, Volume};
 use crate::work::{Secret, Sink, System, Trouble};
 
-pub static COMPONENT: Component = Component {
-    name: "UDisks",
-    to: "manage disks",
-    why: "",
-    from: "storaged.org",
-    license: "GPL 2 or later",
-    size: "",
-    download: None,
-    packages: &[
-        Package::new(Manager::Apt, "udisks2"),
-        Package::new(Manager::Dnf, "udisks2"),
-        Package::new(Manager::Pacman, "udisks2"),
-        Package::new(Manager::Zypper, "udisks2"),
-        Package::new(Manager::Apk, "udisks2"),
-    ],
-};
+pub static COMPONENT: LazyLock<&Component> = LazyLock::new(|| list::component("udisks"));
 
 const NAME: &str = "org.freedesktop.UDisks2";
 const ROOT: &str = "/org/freedesktop/UDisks2";

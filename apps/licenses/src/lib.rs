@@ -7,6 +7,7 @@ pub mod brew;
 pub mod cargo;
 pub mod catalog;
 pub mod collect;
+pub mod components;
 pub mod data;
 pub mod debian;
 pub mod flow;

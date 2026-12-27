@@ -196,15 +196,12 @@ fn questions_go_away_and_others_cant_ask() {
 #[test]
 fn other_rules() {
     let mut t = Test::new();
-    t.send("+application apps:byo-rules name='Protocol Firewall' icon='$img(7)'");
+    t.send("+application apps:byo-rules name='Firewall' icon='$img(7)'");
     let ask = "+rules-question orchestrator:rules-question3 app=app-byo-rules program='/usr/bin/byo-rules'
         added='app-a: allow all\napp-b: deny make ime' removed='' moved risks=all
         warnings='Allows everything.'";
     let out = t.send(ask);
-    has(
-        &out,
-        "Allow “Protocol Firewall” to change your firewall rules?",
-    );
+    has(&out, "Allow “Firewall” to change your firewall rules?");
     has(&out, "\"app-a: allow all\"");
     has(&out, "\"app-b: deny make ime\"");
     has(&out, "Allows everything.");

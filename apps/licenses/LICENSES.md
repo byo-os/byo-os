@@ -79,6 +79,9 @@ texts = ["assets/fonts/LICENSE-Inter.txt"]
 | `needs` | another file that has to be there, if something is a download |
 | `downloads` | files below `~/.local/share` that the user may have downloaded. It is only shown if the first one is there |
 
+What can be installed for our apps, such as ffmpeg or a dictionary, isn't in this file but in the
+[list of components](../../services/COMPONENTS.md#describing-one). `byo-licenses` adds those that are there when it starts.
+
 A `[[crate]]` changes what cargo says about a package: `license`, `note`, and `skip` for folders in it that we don't use.
 
 `[project]` is about BYO/OS itself, with `license` and `copyright`. The windows about our apps show the latter.

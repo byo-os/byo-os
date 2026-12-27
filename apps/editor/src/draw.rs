@@ -83,7 +83,7 @@ fn places(n: u64, page: &mut Page) {
         flag("focus-over"),
     ];
     page.put_with("view", &format!("over{n}"), &over, |_| ());
-    let class = "w-full flex-1 min-h-0 flex-col bg-field";
+    let class = "w-full flex-1 min-h-0 flex-col bg-field inside-fg-on-field";
     page.view(&format!("stage{n}"), class, |_| ());
     let class = "w-full h-7 px-status gap-4 shrink-0 flex-row items-center skin-status-bar";
     page.view(&format!("foot{n}"), class, |_| ());

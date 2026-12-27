@@ -10,5 +10,6 @@ base64 = "0.22"
 image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"] }
 jiff = "0.2"
 resvg = { version = "0.51", default-features = false }
+toml.workspace = true
 tracing.workspace = true
 ttf-parser = "0.25"

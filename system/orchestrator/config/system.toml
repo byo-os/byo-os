@@ -28,7 +28,7 @@ rules = ["allow set *"]
 name = "settings"
 command = "cargo run -p byo-settings"
 rules = [
-  "allow handle setting,appearance,key-bindings,display-settings?*",
+  "allow handle setting,appearance,key-bindings,display-settings,region?*",
   "allow make skin,palette,desktop-theme,display-settings,screen-settings",
 ]
 
@@ -41,7 +41,7 @@ rules = ["allow claim alert,button,button-group,checkbox,slider,scrollbar,scroll
 name = "text"
 command = "cargo run -p byo-text"
 profile = "writing-tools"
-rules = ["allow claim text-field"]
+rules = ["allow claim text-field", "allow ask dictation?start,stop"]
 
 [[process]]
 name = "windows"
@@ -53,6 +53,13 @@ rules = ["allow claim app-window,document-title", "allow tap view!pointerdown", 
 name = "files"
 command = "cargo run -p byo-files"
 rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask search,file-source?*", "allow observe file-mount,file-progress"]
+profile = "versions"
+
+# What Git, Jujutsu and Mercurial know about files, for byo-files and others
+[[process]]
+name = "versions"
+command = "cargo run -p byo-versions"
+rules = ["allow make versions,repository"]
 
 # What is in archives, for byo-files
 [[process]]
@@ -145,11 +152,31 @@ command = "cargo run -p byo-characters"
 profile = "input"
 rules = ["allow claim character-view"]
 
+# Looks up words in dictionaries on this computer, also where someone types
+[[process]]
+name = "dictionary"
+command = "cargo run -p byo-dictionary"
+profile = "input"
+rules = ["allow make dictionary"]
+
 # Korean, Japanese and Chinese
 [[process]]
 name = "input"
 command = "cargo run -p byo-input"
 profile = "input"
+
+# Reads text aloud
+[[process]]
+name = "speech"
+command = "cargo run -p byo-speech"
+rules = ["allow make speech"]
+
+# Writes what someone says. The microphone is only on after someone has allowed that, and while there is a panel for it.
+[[process]]
+name = "dictation"
+command = "cargo run -p byo-dictation"
+profile = "input"
+rules = ["allow make dictation"]
 
 # Wayland and X11 apps. After `--` is what it starts itself.
 [[process]]
@@ -208,6 +235,18 @@ command = "cargo run -p byo-calendar"
 name = "weather"
 command = "cargo run -p byo-weather"
 
+# Programs and data of others that our apps use, for Settings. It does nothing before someone wants that.
+[[process]]
+name = "components"
+command = "cargo run -p byo-components"
+rules = ["allow make components"]
+
+# What others may connect to on this computer, and what programs connect to. Its questions have to be above everything else.
+[[process]]
+name = "network-firewall"
+command = "cargo run -p byo-network-firewall"
+rules = ["allow make network-firewall,on-top"]
+
 # The sessions of agents, and writing tools. It sends nothing before someone has allowed it.
 [[process]]
 name = "assistant"
@@ -243,9 +282,16 @@ command = "cargo run -p byo-panel"
 rules = ["allow start *", "allow end *"]
 profile = ["hardware", "calendar", "weather"]
 
+# Pictures from the web for the desktop. It asks nobody before someone has chosen a source.
+[[process]]
+name = "wallpapers"
+command = "cargo run -p byo-wallpapers"
+rules = ["allow make wallpaper,wallpapers", "allow observe network"]
+
 # The wallpaper, and the files in the folder Desktop
 [[process]]
 name = "desktop"
+profile = "wallpapers"
 command = "cargo run -p byo-desktop"
 
 # Finds what the active app can do, with a key

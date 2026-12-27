@@ -17,7 +17,7 @@ impl Test {
         );
         t.answer(&out, "?read", "domain=dock", DOCK);
         t.send("!change 0 warned value=true");
-        t.send("!range 0 tree first=0 last=50");
+        t.send("!range 0 tree first=0 last=80");
         t.node("dock");
         t.range();
         t
@@ -38,7 +38,7 @@ impl Test {
 
     fn range(&mut self) -> String {
         let list = self.0.list_id();
-        self.send(&format!("!range 0 {list} first=0 last=50"))
+        self.send(&format!("!range 0 {list} first=0 last=80"))
     }
 
     /// Answer the request in `out` that has `part` in it.
@@ -107,7 +107,7 @@ fn has_all(out: &str, parts: &[&str]) {
 #[test]
 fn everything_is_shown() {
     let mut t = Test::empty();
-    let out = t.send("!range 0 tree first=0 last=50");
+    let out = t.send("!range 0 tree first=0 last=80");
     // Known ones are there before anything answers.
     has_all(
         &out,

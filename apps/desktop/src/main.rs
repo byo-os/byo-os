@@ -3,7 +3,7 @@
 //! The files are a `file-view` of the files daemon, which does everything that one can do with
 //! them.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::io;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
@@ -11,6 +11,7 @@ use std::sync::{Arc, Mutex};
 use byo::protocol::ResponseKind;
 use byo::screens::Screens;
 use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
 use byo_kit::folders;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, flag_if};
@@ -19,6 +20,18 @@ use byo_kit::wallpaper::{self, Fit};
 
 /// Behind everything that others have
 const ORDER: &str = "-900";
+
+/// What `byo-wallpapers` has for pictures from the web, and whom to ask for other ones
+const FROM_WEB: &str = "wallpaper";
+const WEB: &str = "wallpapers";
+
+/// What can be done with one of those: names, and labels
+const WEB_ITEMS: [(&str, &str); 4] = [
+    ("about", "About This Picture"),
+    ("next", "Next Picture"),
+    ("keep", "Keep This Picture"),
+    ("hide", "Don’t Show Again"),
+];
 
 /// The settings in the domain `desktop`, and what they are by default
 const SETTINGS: [(&str, &str); 11] = [
@@ -171,6 +184,11 @@ struct Desktop {
     reserved: HashMap<String, ([f64; 4], String)>,
     opener: Option<String>,
     requests: u64,
+    /// The pictures from the web that there are now, by the IDs of their objects, and who has them
+    from_web: BTreeMap<String, Vec<Prop>>,
+    web: Option<String>,
+    /// What people are told about a picture that they want to know more about
+    about: Vec<Prop>,
     /// Takes messages for all windows
     manager: Option<String>,
     /// The folders in the menu Go
@@ -251,6 +269,20 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted, wall: &str) {
     }
 }
 
+/// Minimized windows can be icons on the desktop, which only files have to leave free. The sides are as in `reserved`.
+fn make_space_for_icons(sides: &mut [f64; 4], props: &[Prop]) {
+    let Some(icons) = number(props, "icons") else {
+        return;
+    };
+    let at = match get(props, "side") {
+        Some("top") => 0,
+        Some("right") => 1,
+        Some("left") => 3,
+        _ => 2,
+    };
+    sides[at] = sides[at].max(icons);
+}
+
 impl Desktop {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
@@ -260,6 +292,8 @@ impl Desktop {
                 "opener",
                 "window-manager",
                 "screen",
+                FROM_WEB,
+                WEB,
             ])?;
             for (name, default) in SETTINGS {
                 let props = [
@@ -296,6 +330,9 @@ impl Desktop {
             reserved: HashMap::new(),
             opener: None,
             requests: 0,
+            from_web: BTreeMap::new(),
+            web: None,
+            about: Vec::new(),
             manager: None,
             places,
             menus: Vec::new(),
@@ -319,6 +356,11 @@ impl Desktop {
         page.put_with("menu", "app", &app, |page| {
             let label = [val("label", "Change Wallpaper…")];
             page.put("menu-item", "do-wallpaper", &label);
+            if self.main_from_web().is_some() {
+                for (name, label) in WEB_ITEMS {
+                    page.put("menu-item", &format!("web-{name}"), &[val("label", label)]);
+                }
+            }
         });
         let bar = [val("window", "all"), flag("desktop")];
         page.put_with("menu", "bar", &bar, |page| {
@@ -386,6 +428,9 @@ impl Desktop {
             }
             return;
         }
+        if let Some(name) = item.strip_prefix("web-") {
+            return self.do_with_picture(name);
+        }
         match item.strip_prefix("do-") {
             Some("window") => self.open(vec![val("paths", home().to_string_lossy())]),
             Some("wallpaper") => self.open(vec![val("url", "byo-settings:desktop")]),
@@ -396,6 +441,65 @@ impl Desktop {
             }
             _ => {}
         }
+    }
+
+    /// The picture from the web that is on a screen, if there is one
+    fn of_web(&self, screen: &str) -> Option<&Vec<Prop>> {
+        let on = |props: &Vec<Prop>| get(props, "screen").map(str::to_owned);
+        let mut own = self.from_web.values();
+        let own = own.find(|p| on(p).as_deref() == Some(screen));
+        own.or_else(|| self.from_web.values().find(|p| on(p).is_none()))
+    }
+
+    fn main_from_web(&self) -> Option<&Vec<Prop>> {
+        self.of_web(self.screens.main().map_or("", |s| s.id.as_str()))
+    }
+
+    /// Something in the menu about the picture from the web on the main screen
+    fn do_with_picture(&mut self, name: &str) {
+        let Some(picture) = self.main_from_web().cloned() else {
+            return;
+        };
+        if name == "about" {
+            return self.tell_about(picture);
+        }
+        let Some(web) = self.web.clone() else {
+            return;
+        };
+        let of = |name| Some(val(name, get(&picture, name)?));
+        let props: Vec<_> = [of("picture"), of("screen")]
+            .into_iter()
+            .flatten()
+            .collect();
+        let seq = self.requests;
+        self.requests += 1;
+        self.out.batch(|em| em.request(name, seq, &web, &props));
+    }
+
+    /// Who made it, and what one may do with it
+    fn tell_about(&mut self, picture: Vec<Prop>) {
+        let of = |name| get(&picture, name).unwrap_or_default();
+        let by = match of("date") {
+            "" => of("by").to_owned(),
+            date => format!("{}, {date}", of("by")),
+        };
+        let lines = [&*by, of("source"), of("license")];
+        let lines: Vec<_> = lines.into_iter().filter(|l| !l.is_empty()).collect();
+        let is_link = |name| of(name).starts_with("https://");
+        let mut alert = Alert::new(of("title"))
+            .text(&lines.join("\n"))
+            .button("ok", "OK")
+            .with("default", "ok");
+        if is_link("url") {
+            alert = alert.button("url", "Show Web Page");
+        }
+        if is_link("license-url") {
+            alert = alert.button("license-url", "Show License");
+        }
+        let mut page = Page::new(());
+        alert.put("about", &mut page);
+        page.send(&self.out);
+        self.about = picture;
     }
 
     /// Have an app open something.
@@ -423,7 +527,17 @@ impl Desktop {
         }
     }
 
-    fn wanted(&self, size: (u32, u32)) -> Wanted {
+    /// `screen` is its ID.
+    fn wanted(&self, size: (u32, u32), screen: &str) -> Wanted {
+        if let Some(picture) = self.of_web(screen) {
+            return Wanted {
+                size,
+                path: get(picture, "path").map(PathBuf::from),
+                fit: Fit::parse(get(picture, "fit").unwrap_or_default()),
+                color: None,
+                is_light: self.is_light,
+            };
+        }
         let set = |name: &str| Some(&*self.settings[name]).filter(|v| !v.is_empty());
         let dark = set("wallpaper-dark").filter(|_| !self.is_light);
         Wanted {
@@ -491,10 +605,17 @@ impl Desktop {
         page.send(&self.out);
         // The files leave space for the panels of the main one, which may be another one now.
         self.draw_files();
+        // So may the picture on it.
+        self.draw_walls();
+        self.draw_menus();
     }
 
     fn draw_wall(&self, key: &str, size: (u32, u32), shown: &Arc<Mutex<Shown>>) {
-        let wanted = self.wanted(size);
+        let screen = match key {
+            "" => self.screens.main(),
+            key => self.screens.iter().find(|s| s.key() == key),
+        };
+        let wanted = self.wanted(size, screen.map_or("", |s| s.id.as_str()));
         if wanted.size.0 == 0 || wanted.size.1 == 0 {
             return;
         }
@@ -544,6 +665,10 @@ impl Desktop {
             if self.settings["stacks"] == "true" {
                 props.push(val("stacks", &*self.settings["stack-by"]));
             }
+            if self.main_from_web().is_some() {
+                let items = WEB_ITEMS.map(|(name, label)| format!("{name}={label}"));
+                props.push(val("menu", items.join("\n")));
+            }
             wanted = Some(props);
         }
         if shown.files == wanted {
@@ -560,6 +685,17 @@ impl Desktop {
         shown.files = wanted;
     }
 
+    /// Another picture from the web, or none any more
+    fn update_web(&mut self, id: String, props: Option<Vec<Prop>>) {
+        match props {
+            Some(props) => drop(self.from_web.insert(id, props)),
+            None => drop(self.from_web.remove(&id)),
+        }
+        self.draw_walls();
+        self.draw_files();
+        self.draw_menus();
+    }
+
     fn update(&mut self, command: Command) {
         if self.screens.apply(&command) {
             return self.update_screens();
@@ -571,10 +707,13 @@ impl Desktop {
                     self.draw_walls();
                 }
                 "opener" => self.opener = Some(id.to_string()),
+                FROM_WEB => self.update_web(id.to_string(), Some(props)),
+                WEB => self.web = Some(id.to_string()),
                 "window-manager" => self.manager = Some(id.to_string()),
                 "reserve" => {
                     let sides = ["top", "right", "bottom", "left"];
-                    let sides = sides.map(|s| number(&props, s).unwrap_or(0.0));
+                    let mut sides = sides.map(|s| number(&props, s).unwrap_or(0.0));
+                    make_space_for_icons(&mut sides, &props);
                     let screen = get(&props, "screen").unwrap_or_default().to_owned();
                     self.reserved.insert(id.to_string(), (sides, screen));
                     self.draw_files();
@@ -593,6 +732,7 @@ impl Desktop {
                         for (i, side) in ["top", "right", "bottom", "left"].iter().enumerate() {
                             all[i] = number(&props, side).unwrap_or(all[i]);
                         }
+                        make_space_for_icons(all, &props);
                     }
                     self.draw_files();
                 }
@@ -603,6 +743,23 @@ impl Desktop {
                 self.draw_files();
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Destroy { kind, id } if kind == FROM_WEB => {
+                self.update_web(id.to_string(), None);
+            }
+            Command::Destroy { kind, .. } if kind == WEB => self.web = None,
+            Command::Response { kind, props, .. }
+                if matches!(kind.as_str(), "next" | "hide" | "keep") =>
+            {
+                match get(&props, "error") {
+                    // Our own words, or those of the orchestrator
+                    Some("unhandled") => self.notify("Online images aren’t available"),
+                    Some(error) => self.notify(error),
+                    None if kind.as_str() == "keep" => {
+                        self.notify("The image was saved to your pictures");
+                    }
+                    None => {}
+                }
+            }
             Command::Destroy { kind, .. } if kind == "window-manager" => self.manager = None,
             Command::Response { kind, props, .. } if kind == ResponseKind::Other("open".into()) => {
                 if has(&props, "error") {
@@ -693,6 +850,18 @@ impl Desktop {
                 self.open(what);
             }
             ("files", "options") => self.keep_options(props),
+            ("files", "do") => self.do_with_picture(get(props, "name").unwrap_or_default()),
+            ("about", "press") => {
+                let mut page = Page::new(());
+                page.remove("alert", "about");
+                page.send(&self.out);
+                let picture = std::mem::take(&mut self.about);
+                if let name @ ("url" | "license-url") = Answer::of(props).button
+                    && let Some(url) = get(&picture, name)
+                {
+                    self.open(vec![val("url", url)]);
+                }
+            }
             ("note", "close") => self.out.batch(|em| em.destroy("notification", "note")),
             (name, "change") => {
                 let Some(value) = self.settings.get_mut(name) else {
@@ -772,6 +941,77 @@ mod tests {
     }
 
     #[test]
+    fn pictures_from_the_web() {
+        let (out, take) = test_out();
+        let mut desktop = Desktop::new(out);
+        take();
+        let send = |desktop: &mut Desktop, text: &str| {
+            for command in parse(text).unwrap() {
+                desktop.update(command);
+            }
+            take()
+        };
+        send(
+            &mut desktop,
+            "+opener a:opener +screen c:dp-1 x=0 y=0 width=32 height=18 scale=1 main
+             +screen c:dp-2 x=32 y=0 width=16 height=9 scale=1
+             !change 0 wallpaper value='/own.png'",
+        );
+        let path = |desktop: &Desktop, screen: &str| {
+            let wanted = desktop.wanted((32, 18), screen);
+            (wanted.path.unwrap(), wanted.fit)
+        };
+        assert_eq!(path(&desktop, "c:dp-1"), ("/own.png".into(), Fit::Cover));
+        let out = send(
+            &mut desktop,
+            "+wallpapers w:all state=ok +wallpaper w:now path='/web.jpg' fit=frame \
+             picture=met-1 title=Wheat by=Vincent date=1889 source='The Met' license='Public domain' \
+             url='https://a.org/1' license-url='https://b.org/2'",
+        );
+        assert!(
+            out.contains("+menu-item web-next label=\"Next Picture\""),
+            "{out}"
+        );
+        assert!(
+            out.contains(" menu=\"about=About This Picture\\nnext="),
+            "{out}"
+        );
+        for screen in ["c:dp-1", "c:dp-2"] {
+            assert_eq!(path(&desktop, screen), ("/web.jpg".into(), Fit::Frame));
+        }
+        let out = send(&mut desktop, "!activate 0 web-hide");
+        assert!(out.contains("?hide 0 w:all picture=met-1"), "{out}");
+        let out = send(&mut desktop, "!do 0 files name=about");
+        assert!(out.contains("+alert about title=Wheat"), "{out}");
+        assert!(
+            out.contains("Vincent, 1889\\nThe Met\\nPublic domain"),
+            "{out}"
+        );
+        let out = send(&mut desktop, "!press 0 about button=url");
+        assert!(out.contains("-alert about"), "{out}");
+        assert!(
+            out.contains("?open 1 a:opener url=\"https://a.org/1\"")
+                || out.contains("?open 1 a:opener url=https://a.org/1"),
+            "{out}"
+        );
+        let out = send(&mut desktop, ".next 0 error='The Met is busy'");
+        assert!(
+            out.contains("+notification note") && out.contains("The Met is busy"),
+            "{out}"
+        );
+        // One of them has its own.
+        send(
+            &mut desktop,
+            "+wallpaper w:now-dp-2 path='/b.jpg' fit=cover screen=c:dp-2",
+        );
+        assert_eq!(path(&desktop, "c:dp-2").0, PathBuf::from("/b.jpg"));
+        assert_eq!(path(&desktop, "c:dp-1").0, PathBuf::from("/web.jpg"));
+        let out = send(&mut desktop, "-wallpaper w:now -wallpaper w:now-dp-2");
+        assert!(!out.contains("web-next"), "{out}");
+        assert_eq!(path(&desktop, "c:dp-1").0, PathBuf::from("/own.png"));
+    }
+
+    #[test]
     fn wallpaper_and_files() {
         let (out, take) = test_out();
         let mut desktop = Desktop::new(out);
@@ -812,6 +1052,14 @@ mod tests {
         );
         assert!(
             out.contains("+file-view files ") && out.contains("bottom-[80px]"),
+            "{out}"
+        );
+        let out = send(
+            &mut desktop,
+            "+reserve l:space side=left dock icons=90 @reserve l:space side=left icons=174",
+        );
+        assert!(
+            out.contains("left-[178px]") && out.contains("bottom-[4px]"),
             "{out}"
         );
         let out = send(&mut desktop, "!change 0 stacks value=true type=bool");

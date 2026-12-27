@@ -118,6 +118,10 @@ had nothing to show yet, it says that the app couldn't be opened. Many programs 
 other than 0 without meaning anything by it, so that only counts then. It says nothing about those
 that someone has ended, also with `kill`.
 
+If it is one of our own, there is “Report…” instead of “Show Details”. That opens [`byo-feedback`](../../apps/feedback/FEEDBACK.md)
+with `byo-feedback:crash19?app=byo-notes`. A part of the desktop that has crashed is told about in the same way, with “Report…” only, as it
+starts again by itself, and not more often than every ten minutes.
+
 Wine writes where a program has crashed to its console. `wine start` gets `/wait`, as nobody would
 hear of the crash otherwise.
 

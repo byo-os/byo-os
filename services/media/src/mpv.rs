@@ -6,11 +6,11 @@
 use std::ffi::{CStr, CString, c_char, c_int, c_void};
 use std::io;
 use std::sync::mpsc::{self, Receiver, Sender};
-use std::sync::{Arc, Condvar, Mutex};
+use std::sync::{Arc, Condvar, LazyLock, Mutex};
 use std::time::Duration;
 
 use byo::memory::Shared;
-use byo_kit::component::{Component, Manager, Package};
+use byo_kit::component::{Component, list};
 use byo_kit::out::{SharedOut, val};
 use libloading::Library;
 use memmap2::{MmapMut, MmapOptions};
@@ -18,24 +18,7 @@ use memmap2::{MmapMut, MmapOptions};
 use crate::view::Track;
 
 /// The project itself has no builds for Linux, and on macOS only those of others.
-static MPV: Component = Component {
-    name: "mpv",
-    to: "play videos and music",
-    why: "",
-    from: "mpv.io",
-    license: "GPL 2 or LGPL 2.1, depending on how it was built",
-    size: "",
-    download: None,
-    packages: &[
-        Package::new(Manager::Apt, "libmpv2"),
-        Package::new(Manager::Dnf, "mpv-libs"),
-        Package::new(Manager::Pacman, "mpv"),
-        Package::new(Manager::Zypper, "libmpv2"),
-        Package::new(Manager::Apk, "mpv-libs"),
-        Package::new(Manager::Brew, "mpv"),
-        Package::new(Manager::Nix, "mpv"),
-    ],
-};
+static MPV: LazyLock<&Component> = LazyLock::new(|| list::component("mpv"));
 
 /// macOS doesn't look for libraries where Homebrew and MacPorts put them.
 const NAMES: [&str; 6] = [

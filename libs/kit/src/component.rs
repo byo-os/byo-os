@@ -4,6 +4,10 @@
 //! Nothing here has the rights of an administrator, or asks for a password: a download goes into the folder of the user, and
 //! its script checks what it gets. Packages are installed by the package manager of the system, which checks where they are
 //! from, and whether someone may do that. People also see the command for it.
+//!
+//! What there is stands in the [`list`]. `byo-components` shows it all in Settings, and removes things again.
+
+pub mod list;
 
 use std::io::{BufRead as _, BufReader, Read, Result};
 use std::os::unix::process::CommandExt as _;
@@ -38,6 +42,9 @@ const PACKAGEKIT: &str = "/usr/share/dbus-1/system-services/org.freedesktop.Pack
 /// The task while something is on its way. Each program has at most one.
 const TASK: &str = "component-task";
 
+/// The object of `byo-components`
+pub const SERVICE: &str = "components:components";
+
 /// Where a program is, if it is installed
 pub fn program(name: &str) -> Option<PathBuf> {
     let paths = std::env::var_os("PATH").unwrap_or_default();
@@ -57,7 +64,7 @@ fn is_program(path: &Path) -> bool {
 }
 
 /// A program that nobody but the system itself could have put there
-fn system_program(name: &str) -> Option<PathBuf> {
+pub fn system_program(name: &str) -> Option<PathBuf> {
     use std::os::unix::fs::MetadataExt as _;
     let mut paths = SYSTEM_FOLDERS.iter().map(|f| Path::new(f).join(name));
     paths.find(|path| {
@@ -176,7 +183,31 @@ pub enum Manager {
 }
 
 impl Manager {
-    fn program(self) -> &'static str {
+    /// In the order in which they are tried
+    pub const ALL: [Self; 7] = [
+        Self::Apt,
+        Self::Dnf,
+        Self::Pacman,
+        Self::Zypper,
+        Self::Apk,
+        Self::Brew,
+        Self::Nix,
+    ];
+
+    /// What it is called in the list
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Brew => "brew",
+            Self::Apt => "apt",
+            Self::Dnf => "dnf",
+            Self::Pacman => "pacman",
+            Self::Zypper => "zypper",
+            Self::Apk => "apk",
+            Self::Nix => "nix",
+        }
+    }
+
+    pub fn program(self) -> &'static str {
         match self {
             Self::Brew => "brew",
             Self::Apt => "apt-get",
@@ -433,7 +464,7 @@ fn understand(line: &str) -> Option<What> {
 fn why(errors: &str) -> String {
     // What `pkexec` says if nobody has entered the password, or nothing could ask for it
     if errors.contains("Request dismissed") {
-        return "The installation wasn’t authorized.".to_owned();
+        return "The change wasn’t authorized.".to_owned();
     }
     if errors.contains("No authentication agent found") {
         return "Your system has no way to ask for a password here.".to_owned();
@@ -553,6 +584,25 @@ impl Installer {
         self.shown().command()
     }
 
+    /// How much of 100 is done, if that is known
+    pub fn percent(&self) -> Option<u8> {
+        match self.state {
+            State::Runs { done, all, .. } if all > 0 => {
+                Some((done.saturating_mul(100) / all).min(100) as u8)
+            }
+            State::Runs { percent, .. } => percent,
+            _ => None,
+        }
+    }
+
+    /// Why it failed the last time
+    pub fn trouble(&self) -> Option<&str> {
+        match &self.state {
+            State::Failed(why) => Some(why),
+            _ => None,
+        }
+    }
+
     pub fn shown(&self) -> Shown {
         Shown {
             component: self.component,
@@ -591,6 +641,11 @@ impl Installer {
                 let mut command = Command::new("sh");
                 command.args(["-c", download.script, "component"]);
                 command.args(download.arguments);
+                // One of our own programs makes the dictionaries. It doesn't have to be in the `PATH`.
+                let own = std::env::current_exe().map(|p| p.with_file_name("byo-conversion-build"));
+                if let Some(own) = own.ok().filter(|p| is_program(p)) {
+                    command.env("BYO_CONVERSION_BUILD", own);
+                }
                 command
             }
             Way::Brew(brew, package) => {
@@ -684,6 +739,8 @@ impl Installer {
             What::Does(_) => {}
             What::Ended(Ok(())) => {
                 self.end(State::Rests, out);
+                // It has a list of what is there.
+                out.batch(|em| em.message("look", SERVICE, &[] as &[Prop]));
                 return Heard::Installed;
             }
             What::Ended(Err(_)) if *stop == Stop::Stops => {
@@ -1096,7 +1153,7 @@ mod tests {
         let end = "\n\nThis incident has been reported.\n";
         assert_eq!(
             why(&format!("{pkexec}Request dismissed{end}")),
-            "The installation wasn’t authorized."
+            "The change wasn’t authorized."
         );
         assert!(why(&format!("{pkexec}Not authorized{end}")).ends_with("Not authorized"));
     }
