@@ -15,8 +15,9 @@ use crate::words;
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;
 
-/// There is space for all about one next to the others from here on.
-pub const WIDE: f64 = 900.0;
+/// There is space for all about one next to the others from here on. Themes with small text open the window
+/// at 875, which still has to be enough.
+pub const WIDE: f64 = 860.0;
 
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
@@ -324,10 +325,12 @@ fn pages(reminders: &Reminders) -> &'static str {
 impl Drawn {
     pub fn update(&mut self, reminders: &Reminders, page: &mut Page) {
         self.patch("navigation-view", "nav", &navigation(Some(reminders)), page);
-        let pages = [
-            val("panes", pages(reminders)),
-            val("title", title_of_place(reminders)),
-        ];
+        // It is above the list otherwise.
+        let title = match reminders.is_stepping() {
+            true => title_of_place(reminders),
+            false => "",
+        };
+        let pages = [val("panes", pages(reminders)), val("title", title)];
         self.patch("navigation-view", "pages", &pages, page);
         // The title is in the toolbar if there isn't space for everything.
         let (head_class, entry_class) = match reminders.is_stepping() {

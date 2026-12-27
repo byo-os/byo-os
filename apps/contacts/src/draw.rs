@@ -15,8 +15,9 @@ use crate::card::{self, Card, KINDS, NAMES, PARTS, Person, Row};
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;
 
-/// There is space for groups, people and a card from here on.
-pub const WIDE: f64 = 900.0;
+/// There is space for groups, people and a card from here on. Themes with small text open the window
+/// at 875, which still has to be enough.
+pub const WIDE: f64 = 860.0;
 
 /// What the menu of labels says for one that someone writes
 pub const OWN: &str = "+own";

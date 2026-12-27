@@ -13,8 +13,9 @@ use super::{APP, Map, Row, SIZES};
 /// Narrower windows have either the list or the characters.
 pub const NARROW: f64 = 620.0;
 
-/// In wider ones, what there is to know is at the right, and not below.
-const WIDE: f64 = 900.0;
+/// In wider ones, what there is to know is at the right, and not below. Themes with small text open the window
+/// at 893, which still has to be enough.
+const WIDE: f64 = 860.0;
 
 /// The menu bar, as in Files: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
