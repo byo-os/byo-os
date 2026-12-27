@@ -354,6 +354,9 @@ impl Share {
             self.openers.remove(&number);
         }
         sheet.screen = self.screen;
+        if is_new {
+            sheet.guess_limit();
+        }
         if sheet.content.is_empty() {
             // The app would wait for something that nobody can see.
             self.out.batch(|em| em.expanded_with(seq, |_| Ok(())));

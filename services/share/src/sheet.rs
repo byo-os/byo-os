@@ -15,23 +15,31 @@ pub const WIDTH: f64 = 360.0;
 /// It scrolls if there is more.
 const HIGHEST: f64 = 640.0;
 
+/// How much of the screen a sheet can have before the window daemon has said how much space there is
+const SHARE_OF_SCREEN: f64 = 0.75;
+
 /// Between it and the edges of the screen, and what it is next to
 const EDGE: f64 = 8.0;
 const GAP: f64 = 4.0;
 
 /// Between the upper edge and what there is to choose
-const TOP: f64 = 14.0;
+const TOP: f64 = 12.0;
 /// The title of the other pages, with and without a note
 const TITLE: f64 = 48.0;
 const NOTED: f64 = 66.0;
 /// With what is shared, next to two buttons, or with only one
 const FOOT: f64 = 80.0;
 const LOW_FOOT: f64 = 52.0;
-const CELLS: f64 = 88.0;
+const CELLS: f64 = 72.0;
+/// Five and a half of these are as wide as the sheet, so one sees that there are more.
+const CELL: f64 = 64.0;
 const LINE: f64 = 32.0;
 const LABEL: f64 = 26.0;
 const FIELD: f64 = 40.0;
 const SPACE: f64 = 10.0;
+
+/// With fewer people than these, they are in one row with the apps.
+const OWN_ROW: usize = 3;
 
 /// How many people are shown before they scroll
 const ROWS: usize = 6;
@@ -202,6 +210,16 @@ impl Sheet {
         if is_cut { &all[..OPENERS] } else { all }
     }
 
+    /// Whether there are enough people for a row of their own
+    fn has_own_row(&self) -> bool {
+        self.offer.has_people && self.offer.people.len() >= OWN_ROW
+    }
+
+    /// Whether there is a row with the apps, and maybe with people in front of them
+    fn has_apps_row(&self) -> bool {
+        !self.offer.apps.is_empty() || (self.offer.has_people && !self.has_own_row())
+    }
+
     /// What can be chosen, in lines, with a key for each
     pub fn lines(&self) -> Vec<Vec<(String, Item)>> {
         let person = |p: &Person| {
@@ -212,12 +230,21 @@ impl Sheet {
         let mut lines = Vec::new();
         match self.stage {
             Stage::Choose => {
-                if self.offer.has_people {
-                    let someone = ("someone".to_owned(), Item::Someone);
-                    let people = self.offer.people.iter().map(person);
-                    lines.push(people.chain([someone]).collect());
+                let mut people: Vec<_> = self.offer.people.iter().map(person).collect();
+                let mut apps: Vec<_> = self.offer.apps.iter().map(target).collect();
+                let someone = ("someone".to_owned(), Item::Someone);
+                match (self.offer.has_people, people.len()) {
+                    (false, _) => people.clear(),
+                    // Next to nobody, it isn't what most look for first.
+                    (true, 0) => apps.push(someone),
+                    (true, _) => people.push(someone),
                 }
-                lines.push(self.offer.apps.iter().map(target).collect());
+                if self.has_own_row() {
+                    lines.push(people);
+                } else {
+                    apps.splice(0..0, people);
+                }
+                lines.push(apps);
                 lines.extend(self.offer.actions.iter().map(|t| vec![target(t)]));
                 let openers = self.openers();
                 lines.extend(openers.iter().map(|t| vec![target(t)]));
@@ -277,8 +304,8 @@ impl Sheet {
                 let openers = self.openers().len();
                 let more = usize::from(openers < offer.openers.len());
                 let label = if openers > 0 { LABEL } else { 0.0 };
-                cells(offer.has_people)
-                    + cells(!offer.apps.is_empty())
+                cells(self.has_own_row())
+                    + cells(self.has_apps_row())
                     + list(offer.actions.len())
                     + label
                     + list(openers + more)
@@ -307,6 +334,11 @@ impl Sheet {
             Stage::Edit => (NOTED, LOW_FOOT),
             Stage::People => (TITLE, FOOT),
         }
+    }
+
+    /// Until the window daemon says how much space there is, or it is known where the panel goes
+    pub fn guess_limit(&mut self) {
+        self.limit = HIGHEST.min(self.screen.1 * SHARE_OF_SCREEN);
     }
 
     pub fn size(&self) -> (f64, f64) {
@@ -518,8 +550,8 @@ impl Sheet {
 
     /// People or apps next to each other
     fn cells(&self, name: &str, all: &[(String, Item)], page: &mut Page) {
-        let class = "w-full h-[88px] shrink-0 flex-row gap-1 px-3 overflow-x-scroll";
-        page.view(&self.id(name), class, |page| {
+        let class = format!("w-full h-[{CELLS}px] shrink-0 flex-row px-3 overflow-x-scroll");
+        page.view(&self.id(name), &class, |page| {
             for (key, item) in all {
                 let id = self.id(&format!("i-{key}"));
                 let (label, picture) = match item {
@@ -528,7 +560,7 @@ impl Sheet {
                     _ => ("Contacts…", "sf:person.badge.plus fd:contact-new"),
                 };
                 let class = format!(
-                    "w-[72px] h-[88px] shrink-0 flex-col items-center justify-center gap-1.5 px-1 rounded-xl {}",
+                    "w-[{CELL}px] h-[{CELLS}px] shrink-0 flex-col items-center justify-center gap-1 px-0.5 rounded-xl {}",
                     self.look(key)
                 );
                 let props = [
@@ -538,13 +570,16 @@ impl Sheet {
                 ];
                 page.put_with("view", &id, &props, |page| {
                     // Symbols are smaller than icons of apps, which fill all of it.
-                    let is_symbol = picture.starts_with("sf:");
-                    let class = "w-12 h-12 shrink-0 items-center justify-center";
+                    let size = match item {
+                        Item::Person(_) => 36,
+                        _ if picture.starts_with("sf:") => 28,
+                        _ => 40,
+                    };
+                    let class = "w-10 h-10 shrink-0 items-center justify-center";
                     page.view(&format!("{id}-box"), class, |page| {
-                        let size = if is_symbol { 36 } else { 48 };
                         self.icon(&format!("{id}-icon"), picture, size, page);
                     });
-                    let class = "w-full text-xs text-fg text-center truncate";
+                    let class = "w-full text-[11px] text-fg text-center truncate";
                     page.text(&format!("{id}-name"), label, class);
                 });
             }
@@ -602,12 +637,12 @@ impl Sheet {
 
     fn choose(&self, page: &mut Page) {
         let mut lines = self.lines().into_iter();
-        if self.offer.has_people
+        if self.has_own_row()
             && let Some(people) = lines.next()
         {
             self.cells("who", &people, page);
         }
-        if !self.offer.apps.is_empty()
+        if self.has_apps_row()
             && let Some(apps) = lines.next()
         {
             self.cells("apps", &apps, page);
@@ -758,6 +793,41 @@ mod tests {
     }
 
     #[test]
+    fn few_people_are_next_to_the_apps() {
+        let person = |i: usize| Person {
+            name: format!("P{i}"),
+            address: format!("p{i}@x.org"),
+        };
+        let mut sheet = Sheet::new(1, "app:s", Instant::now());
+        sheet.offer.apps = crate::target::actions()[..2].to_vec();
+        let rows = |sheet: &Sheet| {
+            let name = |(_, item): (String, Item)| match item {
+                Item::Person(person) => person.name,
+                Item::Target(_) => "app".to_owned(),
+                _ => "+".to_owned(),
+            };
+            let line = |line: Vec<_>| line.into_iter().map(name).collect::<Vec<_>>().join(" ");
+            sheet.lines().into_iter().map(line).collect::<Vec<_>>()
+        };
+        assert_eq!(rows(&sheet), ["app app"]);
+        sheet.offer.has_people = true;
+        let low = sheet.size().1;
+        assert_eq!(rows(&sheet), ["app app +"]);
+        sheet.offer.people = (0..2).map(person).collect();
+        assert_eq!(rows(&sheet), ["P0 P1 + app app"]);
+        assert_eq!(sheet.size().1, low);
+        sheet.offer.people = (0..3).map(person).collect();
+        assert_eq!(rows(&sheet), ["P0 P1 P2 +", "app app"]);
+        assert_eq!(sheet.size().1, low + CELLS + SPACE);
+        // Nobody can be written to without a program for mail.
+        sheet.offer.has_people = false;
+        assert_eq!(rows(&sheet), ["app app"]);
+        sheet.offer.has_people = true;
+        sheet.offer.apps.clear();
+        assert_eq!(rows(&sheet), ["P0 P1 P2 +"]);
+    }
+
+    #[test]
     fn as_high_as_what_is_in_it() {
         let people = |count: usize| {
             let all = (0..count).map(|i| Person {
@@ -789,5 +859,10 @@ mod tests {
         assert_eq!(sheet.size().1, many);
         sheet.go(Stage::People, Vec::new());
         assert!(sheet.size().1 < one);
+        // The buttons are on a low screen, too, before anyone has said how much space there is.
+        sheet.go(Stage::Choose, Vec::new());
+        sheet.screen = (1280.0, 720.0);
+        sheet.guess_limit();
+        assert_eq!(sheet.size().1, 540.0);
     }
 }

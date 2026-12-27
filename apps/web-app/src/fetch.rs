@@ -63,6 +63,7 @@ pub fn plain(page: &Url, title: &str) -> Manifest {
         start: page.clone(),
         scope: page.join("/").unwrap_or_else(|| page.beside()),
         display: Display::default(),
+        is_overlay: false,
         theme: None,
         background: None,
         icons: Vec::new(),

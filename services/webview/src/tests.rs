@@ -650,6 +650,75 @@ mod of_installed_apps {
     }
 
     #[test]
+    fn pages_below_the_buttons_of_the_window() {
+        let bar = |more: &str| format!("{APP} title-bar=\"36 80 0\" {more}");
+        let (mut test, run) = Test::with(&bar(""));
+        let own = "https://a.org/app/";
+        test.views.script_says(run, said(own, What::Opened));
+        let told = |test: &Test| -> Vec<_> { lock(&test.told).drain(..).collect() };
+        let message = json!({ "kind": "title-bar", "height": 36.0, "left": 80.0, "right": 0.0 });
+        assert_eq!(told(&test), [(5, message)]);
+
+        let at = |test: &mut Test, kind: &str, x: u32, y: u32| {
+            let out = test.send(&format!("!{kind} 0 page-1 x={x} y={y} button=0 seat=c:s"));
+            out.contains(" handled=true")
+        };
+        // Next to our buttons, and at the upper edge as long as the page says nothing
+        assert!(!at(&mut test, "pointerdown", 70, 30));
+        assert!(
+            !at(&mut test, "pointerup", 300, 200),
+            "the window has that one, too"
+        );
+        assert!(at(&mut test, "pointerup", 300, 200));
+        assert!(!at(&mut test, "dblclick", 200, 5));
+        assert!(at(&mut test, "pointerdown", 200, 20));
+        assert!(at(&mut test, "click", 200, 20));
+        let drag = |places: &[(u32, u32)]| said(own, What::Drag(places.to_vec()));
+        test.views.script_says(run, drag(&[(80, 20), (180, 60)]));
+        test.sent();
+        assert!(!at(&mut test, "pointerdown", 200, 20));
+        assert!(!at(&mut test, "click", 200, 20));
+        assert!(!test.has("view_enqueue_mouse_event"));
+        assert!(at(&mut test, "pointerdown", 150, 5));
+        // A page can't have more of it than the title bar, nor nothing at all.
+        test.views.script_says(run, drag(&[(0, 400)]));
+        assert!(at(&mut test, "pointerdown", 200, 36));
+        test.views.script_says(run, drag(&[]));
+        assert!(!at(&mut test, "pointerdown", 200, 5));
+
+        // Everything in a page that is larger is at another place.
+        test.views.script_says(run, drag(&[(100, 50)]));
+        let state = record! { displayed_url: own, title: "A", zoom_level: 2.0 };
+        let state = record! { view_id: PAGE, state: state };
+        test.hear(run, "view_state_changed", state);
+        assert_eq!(told(&test)[0].1["height"], 18.0);
+        assert!(!at(&mut test, "pointerdown", 250, 20));
+        assert!(at(&mut test, "pointerdown", 120, 20));
+
+        // It has a title bar again.
+        test.send(&format!("?expand 1 app:v kind=web-view {APP}"));
+        assert_eq!(told(&test), [(5, json!({ "kind": "title-bar" }))]);
+        assert!(at(&mut test, "pointerdown", 20, 20));
+        test.send(&format!(
+            "?expand 2 app:v kind=web-view {}",
+            bar("fullscreen")
+        ));
+        assert!(told(&test).is_empty());
+    }
+
+    #[test]
+    fn title_bars_are_checked() {
+        let (mut test, run) = Test::with(&format!("{APP} title-bar=\"900 80 0\""));
+        test.views
+            .script_says(run, said("https://a.org/app/", What::Opened));
+        assert!(lock(&test.told).is_empty(), "nothing is that high");
+        // Only for installed apps
+        let (mut test, _) = Test::with("url=\"https://a.org/\" title-bar=\"36 80 0\"");
+        let out = test.send("!pointerdown 0 page-1 x=5 y=5 button=0");
+        assert!(out.contains("handled=true"), "{out}");
+    }
+
+    #[test]
     fn files_for_the_next_page() {
         let (mut test, run) = Test::with(APP);
         let mut file = byo::memory::anonymous().unwrap();

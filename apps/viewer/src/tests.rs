@@ -536,6 +536,19 @@ fn settings() {
     let out = t.send("!change 1 preference-in-pages checked=false");
     assert!(out.contains(".set preference-pages value=false"), "{out}");
     assert!(!t.0.windows[&1].has_sidebar());
+    // For all windows, and the next time
+    let out = t.send("!activate 0 do1-checks-m");
+    assert!(out.contains(".set preference-checks value=false"), "{out}");
+    assert!(out.contains("checks=false"), "{out}");
+    assert!(
+        out.contains("@menu-item do1-checks-m checked=false"),
+        "{out}"
+    );
+    let out = t.send("!activate 1 do1-checks-m");
+    assert!(
+        out.contains("+file-preview") && !out.contains("checks=false"),
+        "{out}"
+    );
     t.send("!close 0 preferences !press 1 do1-close");
     assert!(!t.2);
     std::fs::remove_dir_all(folder).unwrap();

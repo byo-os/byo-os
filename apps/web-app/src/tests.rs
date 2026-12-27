@@ -96,6 +96,102 @@ fn a_window_without_a_browser() {
     assert!(test.app.is_over());
 }
 
+/// The window daemon says where its buttons are.
+const COVERED: &str = "width=1000 height=720 safe-area=\"28 0 0 0\" safe-corners=\"72 0 0 0\"";
+
+#[test]
+fn buttons_to_go_back() {
+    let (mut test, shown) = Test::new("navigation");
+    // Only a title, as low as others
+    assert!(shown.contains("bar-height=28"), "{shown}");
+    assert!(!shown.contains("+button do-back-0"), "{shown}");
+    let out = test.send("!activate 0 menu-navigation-0");
+    assert!(
+        out.contains("bar-height=toolbar-sm") && out.contains("+button-group steps-0"),
+        "{out}"
+    );
+    assert!(out.contains("+button do-forward-0"), "{out}");
+    let out = test.send("!press 0 do-forward-0");
+    assert!(out.contains(".forward page-0"), "{out}");
+    assert_eq!(test.store.memory(&test.id).navigation, Some(true));
+    let out = test.send("!activate 1 menu-navigation-0");
+    assert!(
+        out.contains("bar-height=28") && !out.contains("+button"),
+        "{out}"
+    );
+    // At a page of others, one can always go back.
+    let out = test.send("!state 0 page-0 url=\"https://login.org/\" title=X back");
+    assert!(
+        out.contains("+button do-back-0") && out.contains("+text site-0"),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_page_that_fills_the_window() {
+    let (mut test, _) = Test::new("overlay");
+    test.send(&format!("!configure 0 w-0 {COVERED}"));
+    let out = test.send("!activate 0 menu-hide-title-0");
+    assert!(
+        out.contains("bar-height=36") && out.contains("-view bar-0"),
+        "{out}"
+    );
+    // There is more around our buttons in a higher bar.
+    assert!(out.contains("title-bar=\"36 80 0\""), "{out}");
+    assert!(
+        out.contains("+view left-0") && !out.contains("+view right-0"),
+        "{out}"
+    );
+    assert_eq!(test.store.memory(&test.id).hides_title, Some(true));
+    // Whose page it is can always be seen.
+    let own = "url=\"https://www.a.org/notes/\" title=Notes";
+    let out = test.send("!state 0 page-0 url=\"https://login.org/\" title=X");
+    assert!(
+        out.contains("+text site-0") && !out.contains("title-bar="),
+        "{out}"
+    );
+    assert!(out.contains("-view left-0"), "{out}");
+    let out = test.send(&format!("!state 1 page-0 {own}"));
+    assert!(out.contains("title-bar="), "{out}");
+    let out = test.send("!window 0 page-0 page=17 url=\"https://www.a.org/notes/x\" popup");
+    assert!(
+        out.contains("+view bar-1") && !out.contains("title-bar="),
+        "{out}"
+    );
+    // With a title bar, there is nothing on top of the page.
+    let bare = "width=1000 height=700 safe-area=\"0 0 0 0\" safe-corners=\"0 0 0 0\"";
+    let out = test.send(&format!("!configure 1 w-0 {bare}"));
+    assert!(
+        out.contains("+web-view page-0") && !out.contains("title-bar="),
+        "{out}"
+    );
+    test.send(&format!("!configure 2 w-0 {COVERED}"));
+    // Only one of both is possible.
+    let out = test.send("!activate 1 menu-navigation-0");
+    assert!(
+        out.contains("+button do-back-0") && !out.contains("title-bar="),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_website_that_is_made_to_fill_it() {
+    let (mut test, _) = Test::new("made-for-overlay");
+    test.send(&format!("!configure 0 w-0 {COVERED}"));
+    let mut found = found();
+    found.manifest.is_overlay = true;
+    test.app.done(Done::Checked(Ok(found)));
+    let out = (test.take)();
+    assert!(out.contains("title-bar=\"36 80 0\""), "{out}");
+    // Nobody has to like that.
+    let out = test.send("!activate 0 menu-hide-title-0");
+    assert!(
+        out.contains("+view bar-0") && !out.contains("title-bar="),
+        "{out}"
+    );
+    assert_eq!(test.store.memory(&test.id).hides_title, Some(false));
+}
+
 #[test]
 fn links_to_elsewhere() {
     let (mut test, _) = Test::new("links");

@@ -17,9 +17,10 @@ const SHORTCUTS: usize = 8;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Display {
     Fullscreen,
-    #[default]
     Standalone,
-    /// With buttons to go back and to load it again
+    /// With buttons to go back and to load it again. Also for a website that says nothing, or that it is for a browser, as
+    /// it may have no way back of its own.
+    #[default]
     MinimalUi,
 }
 
@@ -37,6 +38,9 @@ impl Display {
         all.into_iter().find(|d| d.name() == name)
     }
 }
+
+/// What `display_override` calls a page that is below the buttons of its window
+pub const OVERLAY: &str = "window-controls-overlay";
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Icon {
@@ -61,6 +65,8 @@ pub struct Manifest {
     pub start: Url,
     pub scope: Url,
     pub display: Display,
+    /// It is made to fill the window, with our buttons on top of it.
+    pub is_overlay: bool,
     /// Red, green and blue
     pub theme: Option<u32>,
     pub background: Option<u32>,
@@ -162,8 +168,13 @@ impl Manifest {
                 .unwrap_or_else(|| start.clone())
                 .to_string(),
         };
-        let fallbacks = all["display_override"].as_array().into_iter().flatten();
-        let mut displays = fallbacks.filter_map(Value::as_str).chain([text("display")]);
+        let first = all["display_override"].as_array().into_iter().flatten();
+        let mut first = first.filter_map(Value::as_str);
+        let mut displays = first.clone().chain([text("display")]);
+        // Only the first one that we know counts.
+        let is_known =
+            |name: &&str| [OVERLAY, "browser"].contains(name) || Display::of(name).is_some();
+        let is_overlay = first.find(is_known) == Some(OVERLAY);
         let shortcut = |shortcut: &Value| {
             let url = own(url.join(shortcut["url"].as_str()?))?;
             Some(Shortcut {
@@ -180,6 +191,7 @@ impl Manifest {
             name: name(text("name")).or_else(|| name(text("short_name")))?,
             id,
             display: displays.find_map(Display::of).unwrap_or_default(),
+            is_overlay,
             theme: color(text("theme_color")),
             background: color(text("background_color")),
             icons: icons(&all["icons"], url),
@@ -238,6 +250,7 @@ mod tests {
         assert_eq!(app.start, url("https://a.org/notes/?source=app"));
         assert_eq!(app.scope, url("https://a.org/notes/"));
         assert_eq!(app.display, Display::MinimalUi);
+        assert!(app.is_overlay);
         assert_eq!(
             (app.theme, app.background),
             (Some(0x11_aaff), Some(0x11_2233))
@@ -269,7 +282,8 @@ mod tests {
         assert_eq!(app.start, url("https://a.org/notes/list?x=1"));
         assert_eq!(app.scope, url("https://a.org/notes/"));
         assert_eq!(app.id, app.start.to_string());
-        assert_eq!(app.display, Display::Standalone);
+        assert_eq!(app.display, Display::MinimalUi);
+        assert!(!app.is_overlay);
         // Another website can't be opened as this one, and a scope has to have the start in it.
         let text = r#"{"name": "N", "start_url": "https://b.org/", "scope": "/other/", "id": "https://b.org/"}"#;
         let app = parse(text).unwrap();
@@ -287,6 +301,27 @@ mod tests {
             assert_eq!(parse(text), None, "{text}");
         }
         assert!(parse("\u{feff}{\"name\": \"N\"}").is_some());
+    }
+
+    #[test]
+    fn how_much_is_around_it() {
+        let look = |text: &str| {
+            let app = parse(&format!(r#"{{"name": "N", {text}}}"#)).unwrap();
+            (app.display, app.is_overlay)
+        };
+        let alone = Display::Standalone;
+        assert_eq!(look(r#""display": "standalone""#), (alone, false));
+        assert_eq!(look(r#""display": "browser""#), (Display::MinimalUi, false));
+        let own = r#""display": "standalone", "display_override": "#;
+        for (list, is_overlay) in [
+            (r#"["window-controls-overlay"]"#, true),
+            (r#"["tabbed", 5, "window-controls-overlay"]"#, true),
+            (r#"["standalone", "window-controls-overlay"]"#, false),
+            (r#"["browser", "window-controls-overlay"]"#, false),
+            (r#""window-controls-overlay""#, false),
+        ] {
+            assert_eq!(look(&format!("{own}{list}")), (alone, is_overlay), "{list}");
+        }
     }
 
     #[test]

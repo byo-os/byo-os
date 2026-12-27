@@ -18,6 +18,7 @@ use std::sync::{Arc, Condvar, Mutex};
 
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
+use byo_kit::checks::{self, Checks};
 use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::props::{get, has, number};
@@ -36,6 +37,10 @@ const SHARP: u32 = 3200;
 
 /// The largest picture that can be asked for
 const MOST: u32 = 8192;
+
+/// How wide the squares behind pictures are that one can see through, small and large
+const SMALL_SQUARE: f64 = 4.0;
+const SQUARE: f64 = 8.0;
 
 /// What has to be made.
 #[derive(Debug, Clone, PartialEq)]
@@ -59,6 +64,8 @@ struct Job {
 #[derive(Debug, PartialEq)]
 enum Made {
     Picture(Picture),
+    /// One that is easier to see with squares behind it
+    SeeThrough(Picture),
     Text(String),
     /// What it is, for those that can't be shown
     Facts(String),
@@ -93,6 +100,8 @@ struct Shown {
     grabbed: Option<(f64, f64)>,
     /// Someone has made it larger, so there should be a sharper picture.
     sharp: Option<Job>,
+    /// Whether there may be squares behind it
+    checks: bool,
 }
 
 impl Shown {
@@ -111,9 +120,29 @@ impl Shown {
         is_picture && self.job.size.is_none() && self.job.detail.is_none()
     }
 
+    fn has_checks(&self) -> bool {
+        self.checks && matches!(self.content, Some(Content::Picture { checks: true, .. }))
+    }
+
+    /// The squares stay as large as they are, however large the picture is made.
+    fn square(&self) -> f64 {
+        match self.job.size {
+            Some(_) => SMALL_SQUARE,
+            None => SQUARE / self.zoom.scale,
+        }
+    }
+
+    fn picture_class(&self) -> &'static str {
+        match self.has_checks() {
+            // They would stick out of round corners.
+            true => "relative shrink-0",
+            false => "rounded-concentric-sm shrink-0",
+        }
+    }
+
     /// How the picture is scaled and moved
     fn transform(&self) -> [Prop; 4] {
-        let class = "rounded-concentric-sm shrink-0";
+        let class = self.picture_class();
         let class = match self.is_settling {
             true => format!("{class} transition-transform duration-200"),
             false => class.to_owned(),
@@ -129,7 +158,7 @@ impl Shown {
     /// How large the picture is without that
     fn size(&self) -> Option<(f64, f64)> {
         match self.content {
-            Some(Content::Picture(_, width, height)) => Some(self.fitted(width, height)),
+            Some(Content::Picture { width, height, .. }) => Some(self.fitted(width, height)),
             _ => None,
         }
     }
@@ -162,7 +191,13 @@ impl Shown {
 }
 
 enum Content {
-    Picture(Image, u32, u32),
+    Picture {
+        image: Image,
+        width: u32,
+        height: u32,
+        /// One can see through it.
+        checks: bool,
+    },
     Text(String),
     Facts(String),
 }
@@ -174,6 +209,20 @@ struct Previews {
     next: u64,
     /// The number of the next event
     events: u64,
+    /// The squares that are behind some pictures
+    checks: Checks,
+}
+
+/// For a thumbnail, squares are only there if it could hardly be seen otherwise, so that icons stay as they are.
+fn with_checks(picture: Picture, is_small: bool) -> Made {
+    let needs_checks = match is_small {
+        true => checks::is_hard_to_see(&picture),
+        false => checks::is_see_through(&picture),
+    };
+    match needs_checks {
+        true => Made::SeeThrough(picture),
+        false => Made::Picture(picture),
+    }
 }
 
 fn make(job: &Job) -> Option<Made> {
@@ -185,14 +234,15 @@ fn make(job: &Job) -> Option<Made> {
         // Most pictures are at most half as long again as they are wide, so these are still sharp.
         let detail = if job.fill { size * 3 } else { size * 2 };
         let picture = make::thumbnail(&job.path, &kind, detail)?;
-        return Some(Made::Picture(match job.fill {
+        let picture = match job.fill {
             true => make::square(picture).shrink(size * 2),
             false => picture,
-        }));
+        };
+        return Some(with_checks(picture, true));
     }
     let size = job.detail.unwrap_or(PREVIEW);
     if let Some(picture) = make::picture(&job.path, &kind, size, job.page) {
-        return Some(Made::Picture(make::turn(picture, job.turn)));
+        return Some(with_checks(make::turn(picture, job.turn), false));
     }
     let start = make::start_of(&job.path, TEXT_LENGTH);
     if !start.is_empty() && types::is_text(&start) {
@@ -366,18 +416,26 @@ impl Previews {
             tells: false,
             ..shown.job.clone()
         };
-        let Some(Content::Picture(_, width, height)) = shown.content else {
+        let Some(Content::Picture { width, height, .. }) = shown.content else {
             return [true, false];
         };
         // Smaller ones have all that there is already.
         let is_limited = width.max(height) >= PREVIEW;
         let is_new = shown.sharp.is_none() && shown.held.is_none() && shown.zoom.is_larger();
         let (id, transform) = (format!("p{}-picture", shown.number), shown.transform());
+        let square = shown.has_checks().then(|| shown.square());
         if is_new && is_limited {
             shown.sharp = Some(sharper.clone());
             self.push(sharper);
         }
-        self.out.batch(|em| em.patch("view", &id, &transform));
+        let squares = square.map(|side| self.checks.props(&self.out, side));
+        self.out.batch(|em| {
+            em.patch("view", &id, &transform)?;
+            match &squares {
+                Some(squares) => em.patch("view", &format!("{id}-checks"), squares),
+                None => Ok(()),
+            }
+        });
         [true, false]
     }
 
@@ -395,7 +453,7 @@ impl Previews {
             return;
         };
         shown.space = (side("width"), side("height"));
-        if let Some(Content::Picture(_, width, height)) = shown.content {
+        if let Some(Content::Picture { width, height, .. }) = shown.content {
             if let Some(size) = shown.size() {
                 shown.zoom = shown.zoom.settled(size, shown.space);
             }
@@ -409,7 +467,7 @@ impl Previews {
     }
 
     fn forget(&self, content: Option<Content>) {
-        if let Some(Content::Picture(image, ..)) = content {
+        if let Some(Content::Picture { image, .. }) = content {
             self.out.lock().forget(image);
         }
     }
@@ -458,9 +516,11 @@ impl Previews {
             held: None,
             grabbed: None,
             sharp,
+            checks: get(props, "checks") != Some("false"),
         };
+        let squares = squares(&mut self.checks, &self.out, &shown);
         self.out
-            .batch(|em| em.expanded_with(seq, |em| draw(em, &shown)));
+            .batch(|em| em.expanded_with(seq, |em| draw(em, &shown, &squares)));
         self.shown.insert(id.to_owned(), shown);
         if is_new && job.path.is_absolute() {
             self.push(job);
@@ -498,14 +558,20 @@ impl Previews {
         };
         // It is shown in the same size, only with more pixels.
         let same = sharp.and_then(|s| match s.content {
-            Some(Content::Picture(_, width, height)) => Some((width, height)),
+            Some(Content::Picture { width, height, .. }) => Some((width, height)),
             _ => None,
         });
+        let checks = matches!(made, Made::SeeThrough(_));
         let content = match made {
-            Made::Picture(picture) => {
+            Made::Picture(picture) | Made::SeeThrough(picture) => {
                 let image = self.out.lock().upload(&picture);
                 let (width, height) = same.unwrap_or((picture.width, picture.height));
-                Content::Picture(image, width, height)
+                Content::Picture {
+                    image,
+                    width,
+                    height,
+                    checks,
+                }
             }
             Made::Text(text) => Content::Text(text),
             Made::Facts(facts) => Content::Facts(facts),
@@ -515,18 +581,29 @@ impl Previews {
         };
         let before = shown.content.replace(content);
         let shown = &self.shown[&job.id];
+        let squares = squares(&mut self.checks, &self.out, shown);
         let (kind, place) = shown.place();
         self.out.batch(|em| {
             em.destroy("view", &format!("p{}", shown.number))?;
-            em.patch_with(kind, &place, &[] as &[Prop], |em| draw_content(em, shown))
+            em.patch_with(kind, &place, &[] as &[Prop], |em| {
+                draw_content(em, shown, &squares)
+            })
         });
         self.forget(before);
     }
 }
 
+/// What the view behind a picture has, if there is one
+fn squares(checks: &mut Checks, out: &SharedOut, shown: &Shown) -> Vec<Prop> {
+    match shown.has_checks() {
+        true => checks.props(out, shown.square()).to_vec(),
+        false => Vec::new(),
+    }
+}
+
 type Em<'a, W> = &'a mut byo::emitter::Emitter<W>;
 
-fn draw<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
+fn draw<W: Write>(em: Em<W>, shown: &Shown, squares: &[Prop]) -> io::Result<()> {
     let class = match shown.job.size {
         Some(_) => "relative items-center justify-center shrink-0".to_owned(),
         None => format!(
@@ -547,7 +624,7 @@ fn draw<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
     }
     em.upsert_with("view", &format!("p{}-root", shown.number), &props, |em| {
         let Some(is_at_once) = shown.plays else {
-            return draw_content(em, shown);
+            return draw_content(em, shown, squares);
         };
         let mut props = vec![
             val("path", shown.job.path.to_string_lossy()),
@@ -562,11 +639,12 @@ fn draw<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
         }
         let (kind, id) = shown.place();
         // The content is what one sees until it plays, or if nobody can play it.
-        em.upsert_with(kind, &id, &props, |em| draw_content(em, shown))
+        em.upsert_with(kind, &id, &props, |em| draw_content(em, shown, squares))
     })
 }
 
-fn draw_content<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
+/// `squares` is what is behind a picture that one can see through.
+fn draw_content<W: Write>(em: Em<W>, shown: &Shown, squares: &[Prop]) -> io::Result<()> {
     let id = format!("p{}", shown.number);
     let center = [val("class", "items-center justify-center w-full h-full")];
     match &shown.content {
@@ -575,15 +653,38 @@ fn draw_content<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
             em.slot_push("_")?;
             em.pop()
         }),
-        Some(Content::Picture(image, width, height)) => {
-            let mut props = vec![image.prop("background-image")];
-            props.extend(shown.fit(*width, *height));
+        Some(Content::Picture {
+            image,
+            width,
+            height,
+            ..
+        }) => {
+            let image = image.prop("background-image");
+            let mut props = shown.fit(*width, *height).to_vec();
             match shown.zoom.is_larger() {
                 true => props.extend(shown.transform()),
-                false => props.push(val("class", "rounded-concentric-sm shrink-0")),
+                false => props.push(val("class", shown.picture_class())),
             }
+            let id_of_picture = format!("{id}-picture");
             em.upsert_with("view", &id, &center, |em| {
-                em.upsert("view", &format!("{id}-picture"), &props)
+                if squares.is_empty() {
+                    props.insert(0, image);
+                    return em.upsert("view", &id_of_picture, &props);
+                }
+                // Both are as large as the picture, one on top of the other.
+                let class = |more: &str| {
+                    val(
+                        "class",
+                        format!("absolute left-0 top-0 w-full h-full {more}"),
+                    )
+                };
+                em.upsert_with("view", &id_of_picture, &props, |em| {
+                    let mut behind = vec![class(checks::CLASS)];
+                    behind.extend_from_slice(squares);
+                    em.upsert("view", &format!("{id_of_picture}-checks"), &behind)?;
+                    let props = [class(""), image];
+                    em.upsert("view", &format!("{id_of_picture}-front"), &props)
+                })
             })
         }
         Some(Content::Text(text)) => {
@@ -655,6 +756,7 @@ fn main() {
         shown: HashMap::new(),
         next: 0,
         events: 0,
+        checks: Checks::default(),
     };
     previews
         .out

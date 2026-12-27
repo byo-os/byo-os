@@ -4,6 +4,7 @@
 pub mod alert;
 pub mod apps;
 pub mod bar;
+pub mod checks;
 pub mod component;
 pub mod context;
 pub mod dates;

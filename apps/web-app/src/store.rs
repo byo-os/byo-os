@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 
 use crate::fetch::Found;
 use crate::handlers::Handlers;
-use crate::manifest::{Display, Manifest, Shortcut};
+use crate::manifest::{Display, Manifest, OVERLAY, Shortcut};
 
 /// What the names of our `.desktop` files begin with
 const PREFIX: &str = "org.byo.WebApp.";
@@ -28,6 +28,7 @@ pub struct App {
     pub start: Url,
     pub scope: Url,
     pub display: Display,
+    pub is_overlay: bool,
     pub theme: Option<u32>,
     pub background: Option<u32>,
     pub shortcuts: Vec<Shortcut>,
@@ -43,6 +44,10 @@ pub struct Memory {
     refused: Option<u64>,
     /// Someone doesn't want to be asked whether the website gets what is opened with it.
     pub may_open: bool,
+    /// Whether someone wants buttons to go back and so on, if not what the website says
+    pub navigation: Option<bool>,
+    /// The same for a page that fills the window
+    pub hides_title: Option<bool>,
 }
 
 /// What a website wants to change that someone has to agree to
@@ -100,6 +105,7 @@ impl App {
             start: manifest.start.clone(),
             scope: manifest.scope.clone(),
             display: manifest.display,
+            is_overlay: manifest.is_overlay,
             theme: manifest.theme,
             background: manifest.background,
             shortcuts: manifest.shortcuts.clone(),
@@ -130,6 +136,9 @@ impl App {
             "background_color": color(self.background),
             "shortcuts": shortcuts.collect::<Vec<Value>>(),
         });
+        if self.is_overlay {
+            all["display_override"] = json!([OVERLAY]);
+        }
         for (key, value) in self.handlers.write() {
             all[key] = value;
         }
@@ -288,6 +297,8 @@ impl Store {
             checked: all["checked"].as_u64().unwrap_or(0),
             refused: all["refused"].as_u64(),
             may_open: all["may_open"].as_bool().unwrap_or(false),
+            navigation: all["navigation"].as_bool(),
+            hides_title: all["hides_title"].as_bool(),
         }
     }
 
@@ -297,6 +308,8 @@ impl Store {
             "checked": memory.checked,
             "refused": memory.refused,
             "may_open": memory.may_open,
+            "navigation": memory.navigation,
+            "hides_title": memory.hides_title,
         });
         if let Err(error) = store(&self.folder(id).join("memory.json"), format!("{all:#}\n")) {
             tracing::warn!("can't write what the app remembers: {error}");
@@ -406,6 +419,7 @@ pub mod tests {
         let page = Url::parse("https://www.a.org/notes/").unwrap();
         let mut manifest = plain(&page, "Notes");
         manifest.scope = page.clone();
+        manifest.display = Display::Standalone;
         manifest.theme = Some(0x00_1020);
         manifest.shortcuts = vec![Shortcut {
             name: "New\\note".into(),
@@ -478,9 +492,20 @@ pub mod tests {
 
         assert_eq!(store.update(&app, &found).unwrap(), (app.clone(), None));
         found.manifest.theme = Some(0x11_2233);
+        found.manifest.is_overlay = true;
         found.manifest.handlers = Handlers::default();
         let (app, wish) = store.update(&app, &found).unwrap();
         assert_eq!((app.theme, wish), (Some(0x11_2233), None));
+        assert_eq!(store.load(&app.id).as_ref(), Some(&app));
+        assert!(app.is_overlay);
+        // What someone has chosen stays.
+        let memory = Memory {
+            navigation: Some(true),
+            hides_title: Some(false),
+            ..store.memory(&app.id)
+        };
+        store.remember(&app.id, &memory);
+        assert_eq!(store.memory(&app.id), memory);
         let entry = std::fs::read_to_string(store.entry(&app.id)).unwrap();
         assert!(!entry.contains("MimeType") && !entry.contains("--open"));
         assert!(entry.contains("icon.png"));

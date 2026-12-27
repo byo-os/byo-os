@@ -284,6 +284,16 @@ impl WebViews {
         if let Some(props) = news {
             self.tell_app(n, "state", &props);
         }
+        self.tell_bar(n);
+    }
+
+    /// The page of an installed app gets to know what of it is below the buttons of its window.
+    fn tell_bar(&mut self, n: u64) {
+        let news = self.views.get_mut(&n).and_then(View::bar_news);
+        let engine = self.hub_of(n).and_then(|h| h.engine.as_ref());
+        if let Some(((port, message), engine)) = news.zip(engine) {
+            engine.tell_page(port, &message);
+        }
     }
 
     // Engines
@@ -1104,7 +1114,7 @@ impl WebViews {
             News::Said(said) => said,
             News::Gone => {
                 let views = self.views.values_mut().filter(|v| v.place == place);
-                views.for_each(|v| v.port = None);
+                views.for_each(|v| (v.port, v.places) = (None, None));
                 return;
             }
         };
@@ -1115,14 +1125,19 @@ impl WebViews {
             return;
         };
         if said.what == What::Closed {
-            view.port.take_if(|port| *port == said.port);
+            if view.port.take_if(|port| *port == said.port).is_some() {
+                view.places = None;
+            }
             return;
         }
         // The engine only runs our scripts there, but this is what counts.
         if !view.is_of_app(&said.url) {
             return;
         }
-        view.port = Some(said.port);
+        if view.port.replace(said.port) != Some(said.port) {
+            // It is another page.
+            view.places = None;
+        }
         match said.what {
             What::Opened => {
                 let launch = view.launch.take_if(|l| l.meets(&said.url));
@@ -1130,7 +1145,9 @@ impl WebViews {
                 if let Some(launch) = launch {
                     self.give(&id, said.port, &launch);
                 }
+                self.tell_bar(n);
             }
+            What::Drag(places) => view.places = Some(places),
             What::Badge(badge) => {
                 let props = match badge {
                     Badge::None => Vec::new(),
@@ -2344,6 +2361,18 @@ impl WebViews {
         };
         let ratio = view.ratio;
         let seat = get(props, "seat").unwrap_or_default().to_owned();
+        match kind {
+            "pointerdown" => {
+                view.is_for_window = view.is_for_window_at(props);
+                if view.is_for_window {
+                    // What nobody takes at the top of a window moves it.
+                    return handled(false);
+                }
+            }
+            "pointerup" if std::mem::take(&mut view.is_for_window) => return handled(false),
+            "click" | "dblclick" => return handled(!view.is_for_window_at(props)),
+            _ => {}
+        }
         let mouse = match kind {
             "pointerdown" => "MouseDown",
             "pointerup" => "MouseUp",

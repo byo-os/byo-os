@@ -14,11 +14,12 @@ use crate::theme::Look;
 use crate::url::Url;
 
 const MANIFEST: &str = include_str!("../extension/manifest.json");
-const FILES: [(&str, &str); 5] = [
+const FILES: [(&str, &str); 6] = [
     ("background.js", include_str!("../extension/background.js")),
     ("relay.js", include_str!("../extension/relay.js")),
     ("bridge.js", include_str!("../extension/bridge.js")),
     ("app.js", include_str!("../extension/app.js")),
+    ("titlebar.js", include_str!("../extension/titlebar.js")),
     ("offer.js", include_str!("../extension/offer.js")),
 ];
 
@@ -53,20 +54,21 @@ impl Role {
 
     fn manifest(&self) -> String {
         let mut all: Value = serde_json::from_str(MANIFEST).unwrap_or_default();
-        let script = match self {
+        let files: &[&str] = match self {
             Self::Plain => return MANIFEST.to_owned(),
-            Self::Browser => "offer.js",
-            Self::App { .. } => "app.js",
+            Self::Browser => &["offer.js"],
+            // The second one adds to what the first one has made.
+            Self::App { .. } => &["app.js", "titlebar.js"],
         };
         // The engine starts our program only for this name.
         all["browser_specific_settings"] = json!({ "gecko": { "id": bridge::EXTENSION } });
         all["permissions"] = json!(["scripting", "nativeMessaging"]);
         all["background"] = json!({ "scripts": ["background.js", "relay.js"] });
-        let scripts = [("ISOLATED", "bridge.js"), ("MAIN", script)];
-        let scripts = scripts.map(|(world, file)| {
+        let scripts = [("ISOLATED", &["bridge.js"][..]), ("MAIN", files)];
+        let scripts = scripts.map(|(world, files)| {
             json!({
                 "matches": self.pages(),
-                "js": [file],
+                "js": files,
                 "run_at": "document_start",
                 "world": world,
             })
@@ -192,7 +194,7 @@ mod tests {
             // Only at the top, which is what the engine does if nothing is said about it
             assert!(script.get("all_frames").is_none());
         }
-        assert_eq!(scripts[1]["js"], json!(["app.js"]));
+        assert_eq!(scripts[1]["js"], json!(["app.js", "titlebar.js"]));
         assert_eq!(app("fullscreen").script("\"@DISPLAY@\""), "\"fullscreen\"");
         assert_eq!(app("\";x").script("\"@DISPLAY@\""), "\"standalone\"");
         assert!(!Role::Browser.manifest().contains("app.js"));

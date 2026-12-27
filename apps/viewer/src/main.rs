@@ -86,6 +86,7 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("left", "Rotate Left", "Ctrl+Shift+R"),
             LINE,
             ("sidebar", "Sidebar", "Ctrl+B"),
+            ("checks", "Transparency Grid", ""),
             ("toolbar", "Customize Toolbar…", ""),
             ("full", "Full Screen", "Ctrl+Shift+F"),
         ],
@@ -227,6 +228,8 @@ struct Window {
     /// `lists_pages`.
     sidebar: Option<bool>,
     lists_pages: bool,
+    /// Whether there are squares behind pictures that one can see through
+    checks: bool,
     /// The items of the sidebar that it wants
     range: (usize, usize),
     pages: Parts,
@@ -492,7 +495,7 @@ impl Viewer {
                     });
                 });
             });
-            draw_menus(n, page);
+            draw_menus(n, self.settings.is("checks"), page);
         });
         let window = Window {
             files,
@@ -504,6 +507,7 @@ impl Viewer {
             scroll: (0.0, 0.0),
             sidebar: None,
             lists_pages: self.settings.is("pages"),
+            checks: self.settings.is("checks"),
             range: (0, 0),
             pages: Parts::default(),
             list: None,
@@ -869,10 +873,16 @@ impl Viewer {
     fn set(&mut self, key: &str, is_first: bool) {
         let all: Vec<u64> = self.windows.keys().copied().collect();
         let lists_pages = self.settings.is("pages");
+        let checks = self.settings.is("checks");
         let is_actual = self.settings.get("zoom") == "actual";
         for n in all {
             match key {
                 "pages" => self.change(n, |w| w.lists_pages = lists_pages),
+                "checks" => {
+                    self.change(n, |w| w.checks = checks);
+                    let props = [val("checked", checks.to_string())];
+                    self.page(|page| page.patch("menu-item", &format!("do{n}-checks-m"), &props));
+                }
                 "zoom" if is_first && is_actual => self.change(n, |w| w.zoom = Zoom::Times(1.0)),
                 _ => {}
             }
@@ -911,6 +921,11 @@ impl Viewer {
             "sidebar" => {
                 let is_shown = window.has_sidebar();
                 self.change(n, |w| w.sidebar = Some(!is_shown));
+            }
+            "checks" => {
+                let checks = !self.settings.is("checks");
+                self.settings.set("checks", &checks.to_string(), &self.out);
+                self.set("checks", false);
             }
             "full" => {
                 let is_full = window.is_full;
@@ -1882,7 +1897,7 @@ fn draw_tools(n: u64, window: &mut Window, page: &mut Page) {
     window.tools.update(&id, bar.into_iter().collect(), page);
 }
 
-fn draw_menus(n: u64, page: &mut Page) {
+fn draw_menus(n: u64, checks: bool, page: &mut Page) {
     let bar = [val("window", format!("w{n}"))];
     page.put_with("menu", &format!("menu{n}"), &bar, |page| {
         for (title, items) in MENUS {
@@ -1896,6 +1911,9 @@ fn draw_menus(n: u64, page: &mut Page) {
                     }
                     let mut props = vec![val("label", *label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    if *name == "checks" {
+                        props.push(val("checked", checks.to_string()));
+                    }
                     page.put("menu-item", &format!("do{n}-{name}-m"), &props);
                 }
             });
@@ -2168,13 +2186,14 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
     let version = window.version(window.path());
     let has_marks = window.has_marks() && !window.document.pages.is_empty();
     let can_draw = window.can().draw;
-    let (marks, pen) = (&window.marks, &window.pen);
+    let (marks, pen, checks) = (&window.marks, &window.pen, window.checks);
     let picture = |page: &mut Page, index: usize, more: &[Prop]| {
         let mut props = vec![val("path", &*path), val("class", "w-full h-full")];
         props.extend(version.clone());
         props.extend_from_slice(more);
         if !has_marks {
             props.extend((index == 0).then(|| val("events", "load")));
+            props.extend((!checks).then(|| val("checks", "false")));
             page.put("file-preview", &format!("pic{n}-{round}-{index}"), &props);
             return;
         }

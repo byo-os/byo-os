@@ -45,8 +45,34 @@ pub struct Window {
     pub outside: Option<(String, bool)>,
     /// There is someone who shows it, and answers.
     is_there: bool,
+    /// What the buttons of the window cover, once that is known
+    pub covered: Option<Covered>,
     closing: Option<Instant>,
     shown: draw::Shown,
+}
+
+/// The part of a window at the top that its buttons are in, and how wide the corners with them are
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Covered {
+    /// 0 if there is a title bar, or if the window fills the screen
+    pub top: f64,
+    pub left: f64,
+    pub right: f64,
+}
+
+impl Covered {
+    fn read(props: &[Prop]) -> Option<Self> {
+        let first = |name, at| {
+            let side = get(props, name)?.split_whitespace().nth(at)?;
+            let side = side.parse::<f64>().ok();
+            side.filter(|side| (0.0..=1000.0).contains(side))
+        };
+        Some(Self {
+            top: first("safe-area", 0)?,
+            left: first("safe-corners", 0)?,
+            right: first("safe-corners", 1)?,
+        })
+    }
 }
 
 /// Someone wants to remove the app.
@@ -112,6 +138,9 @@ pub struct WebApp {
     pub windows: Vec<(u64, Window)>,
     /// Someone wants to see other websites here, such as to log in with one.
     pub follows: bool,
+    /// What someone has chosen for the top of the window, see [`crate::store::Memory`]
+    navigation: Option<bool>,
+    hides_title: Option<bool>,
     /// Only until it is back at its own pages
     is_visiting: bool,
     removal: Option<Removal>,
@@ -148,12 +177,15 @@ impl WebApp {
             em.observe("opener")?;
             em.upsert("app", "main", &[val("app-id", app.app_id())])
         });
+        let memory = store.memory(&app.id);
         let mut new = Self {
             out,
             store,
             app,
             windows: Vec::new(),
             follows: false,
+            navigation: memory.navigation,
+            hides_title: memory.hides_title,
             is_visiting: false,
             removal: None,
             opener: None,
@@ -218,7 +250,7 @@ impl WebApp {
     }
 
     fn open(&mut self, n: u64, size: (f64, f64), window: Window) {
-        self.page(|page| draw::window(n, self, size, page));
+        self.page(|page| draw::window(n, self, &window, size, page));
         self.windows.push((n, window));
         self.draw(n);
     }
@@ -230,6 +262,37 @@ impl WebApp {
         let mut shown = std::mem::take(&mut self.windows[at].1.shown);
         self.page(|page| draw::all(self, n, &self.windows[at].1, &mut shown, page));
         self.windows[at].1.shown = shown;
+    }
+
+    // What is at the top of the window
+
+    /// Whether the page should fill the window
+    pub fn wants_no_title(&self) -> bool {
+        let is_made_for_it = self.app.is_overlay && self.navigation != Some(true);
+        self.hides_title.unwrap_or(is_made_for_it)
+    }
+
+    /// Whether there should be buttons to go back and so on
+    pub fn wants_navigation(&self) -> bool {
+        let is_usual = self.app.display == Display::MinimalUi;
+        !self.wants_no_title() && self.navigation.unwrap_or(is_usual)
+    }
+
+    /// Whether the page fills the window now. Only those of the app itself may, as nobody could see whose another one is. If
+    /// there is something above the page, or the window has a title bar, there is nothing to gain.
+    pub fn has_no_title(&self, n: u64, window: &Window) -> bool {
+        let is_alone = window.finding.is_none() && window.outside.is_none();
+        let is_own = n == MAIN && !window.is_elsewhere;
+        let has_space = !window.is_full && window.covered.is_none_or(|c| c.top > 0.0);
+        self.wants_no_title() && is_own && is_alone && has_space
+    }
+
+    fn choose_top(&mut self, navigation: Option<bool>, hides_title: Option<bool>) {
+        (self.navigation, self.hides_title) = (navigation, hides_title);
+        let mut memory = self.store.memory(&self.app.id);
+        (memory.navigation, memory.hides_title) = (navigation, hides_title);
+        self.store.remember(&self.app.id, &memory);
+        self.draw_all();
     }
 
     /// Something for the page in a window
@@ -363,6 +426,10 @@ impl WebApp {
             return;
         }
         self.app = app;
+        self.draw_all();
+    }
+
+    fn draw_all(&mut self) {
         let all: Vec<u64> = self.windows.iter().map(|(n, _)| *n).collect();
         all.into_iter().for_each(|n| self.draw(n));
     }
@@ -487,6 +554,17 @@ impl WebApp {
                 self.follows = !self.follows;
                 self.is_visiting = false;
                 self.draw(n);
+                return true;
+            }
+            "navigation" => {
+                let shows = !self.wants_navigation();
+                // There is no space for them on top of a page.
+                let hides_title = if shows { Some(false) } else { self.hides_title };
+                self.choose_top(Some(shows), hides_title);
+                return true;
+            }
+            "hide-title" => {
+                self.choose_top(self.navigation, Some(!self.wants_no_title()));
                 return true;
             }
             "here" => {
@@ -673,6 +751,7 @@ impl WebApp {
                     return false;
                 };
                 (window.is_full, window.is_small) = (is_full, is_small);
+                window.covered = Covered::read(props).or(window.covered);
                 if let Some((width, height)) = size {
                     let size = [
                         val("width", width.to_string()),

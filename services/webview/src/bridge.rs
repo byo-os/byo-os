@@ -37,6 +37,9 @@ const LONGEST: u32 = 64 * 1024;
 /// How many messages a view can send at once, and in a second. `bridge.js` never sends that many.
 const BURST: f64 = 30.0;
 const PACE: f64 = 10.0;
+/// How many places to drag a window there can be in a page, and how far from its left edge they can end
+const PLACES: usize = 16;
+const WIDEST: u32 = 100_000;
 
 /// Copy between the engine and the socket, if that is what we were started for. Returns whether it was, once that is over.
 /// Has to be the first thing that a program does.
@@ -89,12 +92,14 @@ pub enum Badge {
     Count(u64),
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum What {
     /// A page is there.
     Opened,
     Closed,
     Badge(Badge),
+    /// Where nothing in the page takes clicks at the height of the title bar: where each of these begins, and how wide it is
+    Drag(Vec<(u32, u32)>),
     /// It wants to be installed.
     Install,
 }
@@ -118,6 +123,19 @@ pub enum News {
     Gone,
 }
 
+/// `[x, width, x, width …]`. All of it is wrong if anything is.
+fn places(at: &Value) -> Option<Vec<(u32, u32)>> {
+    let numbers = at.as_array().filter(|all| all.len() <= 2 * PLACES)?;
+    let numbers = numbers.iter().map(|n| u32::try_from(n.as_u64()?).ok());
+    let numbers: Vec<u32> = numbers.collect::<Option<_>>()?;
+    let (pairs, []) = numbers.as_chunks::<2>() else {
+        return None;
+    };
+    let is_fine = |[x, width]: &[u32; 2]| x.checked_add(*width).is_some_and(|end| end <= WIDEST);
+    let places = pairs.iter().map(|[x, width]| (*x, *width));
+    pairs.iter().all(is_fine).then(|| places.collect())
+}
+
 impl Said {
     fn parse(data: &[u8]) -> Option<Self> {
         let all: Value = serde_json::from_slice(data).ok()?;
@@ -132,6 +150,7 @@ impl Said {
                         0 => Badge::None,
                         count => Badge::Count(count),
                     }),
+                    "drag" => What::Drag(places(&says["at"])?),
                     "install" => What::Install,
                     _ => return None,
                 }
@@ -348,6 +367,24 @@ mod tests {
         assert_eq!(says(r#"{"kind":"install"}"#), Some(What::Install));
         assert_eq!(says(r#"{"kind":"badge","count":"3 more"}"#), None);
         assert_eq!(says(r#"{"kind":"badge","count":-1}"#), None);
+        let drag = |at: &str| says(&format!(r#"{{"kind":"drag","at":{at}}}"#));
+        assert_eq!(
+            drag("[80,20,200,300]"),
+            Some(What::Drag(vec![(80, 20), (200, 300)]))
+        );
+        assert_eq!(drag("[]"), Some(What::Drag(Vec::new())));
+        let many = format!("[{}]", ["1"; 34].join(","));
+        for at in [
+            "5",
+            "[1]",
+            "[-1,2]",
+            "[1,\"2\"]",
+            "[1.5,2]",
+            "[1,4294967295]",
+            &many,
+        ] {
+            assert_eq!(drag(at), None, "{at}");
+        }
         for text in ["", "5", "{}", r#"{"kind":"load"}"#, r#"{"kind":5}"#] {
             assert_eq!(says(text), None, "{text}");
         }

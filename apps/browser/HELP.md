@@ -27,6 +27,9 @@ To have the tabs at the side, choose *View › Show Tabs in Sidebar*.
 - To use a website like an app, with its own window and icon, choose *File › Install as App…*. Some websites
   have a button for this, too.
 
+In a web app, choose *View › Show Navigation Buttons* for buttons to go back and forward, or *View › Hide Title Bar* to have the website fill
+the whole window. To move such a window, drag an empty place at the top. If you can’t find one, drag the upper edge.
+
 Installed web apps can show a number at their icon, open files and be in the Share menu, if the website supports it. When you open a file
 with one, the website gets a copy. It can’t change the file itself: to keep changes, download the new version.
 

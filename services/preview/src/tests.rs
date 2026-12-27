@@ -18,6 +18,7 @@ impl Test {
             shown: HashMap::new(),
             next: 0,
             events: 0,
+            checks: Checks::default(),
         };
         let take = Box::new(take);
         Self { previews, take }
@@ -246,6 +247,65 @@ fn fingers_make_it_larger() {
     assert!(out.contains("scale=1.0000 translate-x=0.0"), "{out}");
     let out = t.send("!dblclick 1 preview:p1-root x=5 y=5");
     assert!(out.contains("handled=false"), "{out}");
+}
+
+#[test]
+fn squares_behind_what_one_can_see_through() {
+    let half = |color: [u8; 4], count: usize| Picture {
+        width: 100,
+        height: 100,
+        rgba: (0..100 * 100)
+            .flat_map(|i| if i < count { color } else { [0; 4] })
+            .collect(),
+    };
+    let white = || half([255; 4], 4000);
+    let red = || half([200, 0, 0, 255], 4000);
+    let is_checked = |made: Made| matches!(made, Made::SeeThrough(_));
+    // An icon is small, and stays as it is. When someone looks at it closely, one sees where it ends.
+    assert!(is_checked(with_checks(white(), true)));
+    assert!(!is_checked(with_checks(red(), true)));
+    assert!(is_checked(with_checks(red(), false)));
+
+    let mut t = Test::new();
+    t.send("?expand 0 app:t kind=thumbnail path=/a.png size=100");
+    let job = t.jobs().remove(0);
+    t.previews.made(&job, Some(Made::SeeThrough(white())));
+    let out = (t.take)();
+    assert!(
+        out.contains("+view p1-picture width=100.0 height=100.0 class=\"relative shrink-0\" {"),
+        "{out}"
+    );
+    // The picture was there first, and is on top.
+    let (checks, front) = (out.find("p1-picture-checks"), out.find("p1-picture-front"));
+    assert!(checks.is_some() && checks < front, "{out}");
+    assert!(
+        out.contains("$img(2 @8.000x)") && out.contains("background-image-repeat=tile"),
+        "{out}"
+    );
+
+    t.send("?expand 1 app:p kind=file-preview path=/a.png");
+    let job = t.jobs().remove(0);
+    t.previews.made(&job, Some(Made::SeeThrough(red())));
+    let out = (t.take)();
+    assert!(
+        out.contains("$img(2 @4.000x)"),
+        "the same tile, but larger: {out}"
+    );
+    // They stay as large as they are.
+    t.send("!resize 0 preview:p2-root width=100 height=100");
+    t.send("!pinch 0 preview:p2-root phase=start x=50 y=50");
+    let out = t.send("!pinch 1 preview:p2-root phase=move scale=2 x=50 y=50");
+    assert!(
+        out.contains("@view p2-picture-checks") && out.contains("@8.000x"),
+        "{out}"
+    );
+    // Nobody has to have them.
+    let out = t.send("?expand 2 app:p kind=file-preview path=/a.png checks=false");
+    assert!(
+        out.contains("+view p2-picture background-image=") && !out.contains("p2-picture-checks"),
+        "{out}"
+    );
+    assert!(t.jobs().is_empty(), "it is the same picture");
 }
 
 #[test]

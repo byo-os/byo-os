@@ -29,6 +29,7 @@ What is inside of the `web-view` is shown until there is something of the page t
 | `scope`          | An address. Pages that don't begin with it aren't opened here, but told with `!link`           |
 | `app-scope`      | An address: the view is an [installed app](#apps-from-websites), and pages that begin with this belong to it |
 | `display`        | With `app-scope`: what such pages hear for `display-mode`, `standalone`, `minimal-ui` or `fullscreen` |
+| `title-bar`      | With `app-scope`: `height left right` in pixels, if the page is [below the buttons of its window](#pages-below-the-buttons-of-the-window). The height is 64 at most |
 | `page`           | A number from `!window`, instead of a `url`: the page that another one has opened              |
 | `hidden`         | A flag: nobody sees it now. The page is told, and draws nothing                                |
 | `fullscreen`     | A flag: it fills the screen. Escape leaves that                                                |
@@ -277,7 +278,8 @@ with `app-scope`, and the offer to install a website for [`byo-browser`](../../a
 |-------------------------|--------------------------|------------------------------------------------------------------|
 | `app.js`                | in the page, before it   | `setAppBadge`, `clearAppBadge`, `matchMedia` for `display-mode`, `navigator.standalone`, `launchQueue` |
 | `offer.js`              | the same, in the browser | `beforeinstallprompt`, `appinstalled`                            |
-| `bridge.js`             | next to the page         | Passes on what is known, and nothing else, at most four badges per second |
+| `titlebar.js`           | in the page, after `app.js` | `navigator.windowControlsOverlay`, `titlebar-area-…` in style sheets, and where the window can be dragged |
+| `bridge.js`             | next to the page         | Passes on what is known, and nothing else, at most four of a kind per second |
 | `relay.js`              | in the extension         | Adds which view, frame and address it is from, as the engine says |
 
 ```
@@ -291,17 +293,48 @@ the engine that we have started. The description, `org.byo.webapps.json`, has to
 `~/.config/Ladybird/NativeMessagingHosts`, or `~/Library/Application Support/Ladybird/NativeMessagingHosts` on macOS. For a
 Ladybird that someone has installed, it does nothing.
 
+### Pages below the buttons of the window
+
+With `title-bar`, a page fills its window, and the buttons of the window are on top of it (*window controls overlay*). The buttons are
+those of the [window daemon](../windows/WINDOWS.md) as always, so the page neither draws nor covers them. What an app like `byo-web-app` has to do:
+`decorations=overlay`, and `title-bar` from the `safe-area` and `safe-corners` of `!configure`.
+
+The engine knows nothing of this, so `titlebar.js` adds it:
+
+- `navigator.windowControlsOverlay` with `visible`, `getTitlebarAreaRect()` and `geometrychange`, and `matchMedia("(display-mode: window-controls-overlay)")`.
+- `env(titlebar-area-x)`, `-y`, `-width` and `-height`. The engine keeps names that it doesn't know, so the script makes `var(--titlebar-area-x)` of
+  them, right in the rules. Fallbacks work as usual. It does the same for `@media (display-mode: …)` while the page is below the buttons.
+- `app-region: drag` and `no-drag`, also with `-webkit-`. The engine drops these when it reads a sheet, so they are taken from its text.
+
+What it can't do:
+
+- Sheets from **another website** can only be read if that allows it (CORS), and `app-region` in them is never found. `env()` in a `style` attribute and in shadow trees isn't replaced either. Pages can
+  use `--titlebar-area-x` and so on, which are always there, and `--app-region: drag`, which counts everywhere.
+- Rules are replaced once the sheet is there, so the first picture of a page can still be without them.
+
+**Dragging the window.** The page says where, as numbers. If it has something with `app-region: drag`, only that is meant. Otherwise it is all
+of the strip where nothing takes clicks: no link, button, field, `canvas`, something with a `tabindex` or `role`, or with another pointer than the arrow. Something
+that only has a listener looks like nothing, so it needs `app-region: no-drag`. If less than 40 px are left, or the page says nothing, the upper 8 px
+move the window. The view then doesn't take what is pressed there, so the window daemon does what it does for any toolbar: it moves the window, a
+double click makes it larger, and the right button opens its menu.
+
 ### What a hostile page could do
 
 It can say anything, and change all that `app.js` has added, as that is in the page. So nothing that it says is trusted:
 
 - Which view a message is from, its address, and whether it is the page at the top are what the *engine* says, which knows it without asking the process of the page.
   We look for our own view with that number, and compare the address with the `app-scope`. A page can't speak for another view or website.
-- What it can say is one of three things: a number, a dot, or that it wants to be installed. Everything else is thrown away. No words of a page
+- What it can say is one of four things: a number, a dot, that it wants to be installed, or at most 16 places to drag its window by. Everything else is thrown away. No words of a page
   get anywhere, so nothing has to be escaped.
 - Messages are 4 kB at most, and 10 per second for each view. What is more is lost.
 
-So the most that a hostile app can do is to show a wrong number at its own icon, and the most for a website in the browser is to have the card *Install as
+- Places to drag only count in the strip of `title-bar`, and only for its own window. The corners with the buttons always belong to the window, whatever the page says,
+  and so does the upper edge if it leaves nothing else.
+- A page can draw a title of its own below the buttons, as it can anywhere else in its window. So `byo-web-app` only leaves out the bar for pages in the scope
+  of the app: at all others, there is a bar with the address. The name of the app is still in the menu bar, the dock and the switcher, and a website can't change it
+  without asking.
+
+So the most that a hostile app can do is to show a wrong number at its own icon, or to make its own window hard to move, and the most for a website in the browser is to have the card *Install as
 App* appear once after each click on the page, which it could only do by drawing something of its own before.
 Files only get to pages of the app, only when someone opens or shares them with it. After that, the website has them, and can send them anywhere.
 
@@ -313,7 +346,7 @@ taken over by someone, it can pretend to be another page of the same app, which 
 
 Looked up in the sources of 2026.52.0:
 
-- **`display-mode` in style sheets** is always `browser`: it is a fixed word in `Libraries/LibWeb/Rust/src/css/media_features.rs`, and
+- **`display-mode` in style sheets** is always `browser`, unless the page is [below the buttons](#pages-below-the-buttons-of-the-window): it is a fixed word in `Libraries/LibWeb/Rust/src/css/media_features.rs`, and
   nothing sets it. Only scripts hear something else, from our `matchMedia`. It doesn't change in full screen, either.
 - **Handles of files that can be written, or kept**: the engine only has those for its own storage of a website. One of these would look as if it could
   be saved, and lose everything. So ours are objects of our own that can only be read: `createWritable()` fails with `NotAllowedError`,

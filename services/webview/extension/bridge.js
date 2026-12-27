@@ -7,7 +7,9 @@
   const IS_APP = "@ROLE@" === "app";
   const UP = "byo-to-desktop";
   const DOWN = "byo-from-desktop";
-  // How often a badge can change, in milliseconds
+  // How many numbers say where a window can be dragged
+  const PLACES = 32;
+  // How often a badge and so on can change, in milliseconds
   const PACE = 250;
   // How often it is tried again in a page, and how long after the first time, in milliseconds. The first pages are often
   // there before `relay.js` is, and it takes twice as long each time.
@@ -16,8 +18,8 @@
 
   let port = null;
   let tries = 0;
-  // What the page has last said about its badge, for whoever comes after a connection that is gone
-  let shown = null;
+  // What the page has last said about each of these, for whoever comes after a connection that is gone
+  const shown = new Map();
 
   const hear = (message) =>
     document.dispatchEvent(new CustomEvent(DOWN, { detail: JSON.stringify(message) }));
@@ -38,7 +40,7 @@
   }
 
   function again() {
-    if (port === null && connect() !== null && shown !== null) tell(shown);
+    if (port === null && connect() !== null) shown.forEach(tell);
   }
 
   function tell(message) {
@@ -47,20 +49,28 @@
     else own.postMessage(JSON.stringify(message));
   }
 
-  // Only the last one counts.
-  let badge = null;
-  let isWaiting = false;
-  function showBadge() {
-    isWaiting = badge !== null;
-    if (!isWaiting) return;
-    shown = badge;
-    badge = null;
-    tell(shown);
-    setTimeout(showBadge, PACE);
+  // Only the last one of a kind counts.
+  const next = new Map();
+  const waiting = new Set();
+  function show(kind) {
+    const message = next.get(kind);
+    if (message === undefined) return waiting.delete(kind);
+    next.delete(kind);
+    shown.set(kind, message);
+    waiting.add(kind);
+    tell(message);
+    setTimeout(show, PACE, kind);
   }
 
+  function take(message) {
+    next.set(message.kind, message);
+    if (!waiting.has(message.kind)) show(message.kind);
+  }
+
+  const isNumber = (value) => Number.isSafeInteger(value) && value >= 0;
+
   document.addEventListener(UP, (event) => {
-    if (typeof event.detail !== "string" || event.detail.length > 200) return;
+    if (typeof event.detail !== "string" || event.detail.length > 500) return;
     let said;
     try {
       said = JSON.parse(event.detail);
@@ -69,9 +79,12 @@
     }
     if (IS_APP && said?.kind === "badge") {
       const { count } = said;
-      if (count !== undefined && !(Number.isSafeInteger(count) && count >= 0)) return;
-      badge = count === undefined ? { kind: "badge" } : { kind: "badge", count };
-      if (!isWaiting) showBadge();
+      if (count !== undefined && !isNumber(count)) return;
+      take(count === undefined ? { kind: "badge" } : { kind: "badge", count });
+    } else if (IS_APP && said?.kind === "drag") {
+      const { at } = said;
+      if (!Array.isArray(at) || at.length > PLACES || !at.every(isNumber)) return;
+      take({ kind: "drag", at });
     } else if (!IS_APP && said?.kind === "install") {
       tell({ kind: "install" });
     }

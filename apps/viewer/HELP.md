@@ -13,6 +13,8 @@ Look at pictures and PDFs, mark them up, sign and print them.
 | ⌘B | Show the sidebar |
 | ⌘R | Rotate to the right |
 
+Behind images with transparent parts, there is a grid. To hide it, choose *View › Transparency Grid*.
+
 ## Mark up
 
 Press ⇧⌘A to show the tools for drawing, highlighting, text, arrows and shapes. To make something unreadable, use Black Out. Blurred or pixelated text can sometimes be guessed.

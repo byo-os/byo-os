@@ -252,6 +252,11 @@ such as HEIC, CoreGraphics PDFs, and Quick Look videos and documents. Files that
 cloud there aren't downloaded for that. If there is no picture of a file that should have one,
 the reason is in the log, once for each file.
 
+One can see through some pictures. In a `file-preview`, there are squares behind those, which are as large as before however large the
+picture is made. A `thumbnail` only has them if hardly anything of it could be seen otherwise: it is mostly transparent, or all of it is nearly
+white or nearly black. Other icons stay as they are. `checks=false` leaves them out. They have the color `control` of the theme, and aren't part of
+the pictures in `~/.cache/thumbnails`, so older ones there needn't be made again.
+
 A `file-preview` of a video or of music has a [`media-view`](../media/MEDIA.md) in it, which
 plays it. With `autoplay`, it does so at once, as when someone looks into a file with Space. If
 nobody claims that type, the picture stays.

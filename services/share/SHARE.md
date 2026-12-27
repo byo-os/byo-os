@@ -57,13 +57,14 @@ was copied. Passwords and other secrets aren't offered.
 
 From top to bottom:
 
-1. **People**: who got something last, and *Someone…*, which looks for them in the [contacts](../contacts/CONTACTS.md). They get it as mail.
+1. **People**: who got something last, and *Contacts…*, which looks for others in the [contacts](../contacts/CONTACTS.md). They get it as mail.
 2. **Apps** of ours that take it, and targets from files, see below. The three that were used last come first.
+   With fewer than three people, there is only one row: the people, *Contacts…*, and then the apps. Without anybody, *Contacts…* is at its end.
 3. **Actions**: *Copy*, *Copy link*, *Save to files…*, *Print…* for pictures and PDFs, and *Set as wallpaper* for a picture.
 4. **Open with**: all other apps that can open every one of the files, or the link.
 
-Below that is a row that doesn't scroll, with what is shared, and *Edit actions…* and *Cancel* next to it. The sheet is as high as what is in it, and changes its
-height with that.
+Below that is a row that doesn't scroll, with what is shared, and *Edit Actions…* and *Cancel* next to it. The sheet is as high as what is in it, and changes its
+height with that. It is never higher than the space that there is, and what is above that row scrolls then.
 
 Arrow keys, Home, End and the first letter of a name choose something, and Enter takes it. Escape goes back.
 

@@ -34,6 +34,42 @@ const EDITS: [&str; 7] = [
 /// The same for a document of someone else, where nothing can be typed
 const READS: [&str; 2] = ["copy", "select-all"];
 
+/// What the buttons of the window cover at the top, all in our pixels
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TitleBar {
+    pub height: f64,
+    /// How wide the corners with buttons are
+    pub left: f64,
+    pub right: f64,
+}
+
+impl TitleBar {
+    /// The highest one that makes sense. What is below it is always for the page.
+    const HIGHEST: f64 = 64.0;
+
+    /// `height left right`
+    fn parse(text: &str) -> Option<Self> {
+        let sides = text.split_whitespace().map(|s| s.parse::<f64>().ok());
+        let sides: Vec<f64> = sides.collect::<Option<_>>()?;
+        let [height, left, right] = sides[..] else {
+            return None;
+        };
+        let is_fine = |side: f64| (0.0..=1000.0).contains(&side);
+        let is_bar = height > 0.0 && height <= Self::HIGHEST && is_fine(left) && is_fine(right);
+        is_bar.then_some(Self {
+            height,
+            left,
+            right,
+        })
+    }
+}
+
+/// If the page has nothing to drag its window by, or hasn't said so, this much of the upper edge is for that.
+const THIN: f64 = 8.0;
+
+/// It has to be at least that wide, or it doesn't count.
+const WIDE: u32 = 40;
+
 /// What the app says
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Settings {
@@ -61,6 +97,8 @@ pub struct Settings {
     pub app_id: String,
     /// Keys that the page doesn't get
     pub keys: Vec<String>,
+    /// The page of an installed app is below the buttons of its window.
+    pub title_bar: Option<TitleBar>,
     class: String,
     layout: Vec<Prop>,
     events: Vec<String>,
@@ -99,6 +137,7 @@ impl Settings {
             app: text("app-name"),
             app_id: text("app-id"),
             keys: words("own-keys"),
+            title_bar: get(props, "title-bar").and_then(TitleBar::parse),
             class: text("class"),
             layout: layout.collect(),
             events: words("events"),
@@ -191,6 +230,12 @@ pub struct View {
     pub trouble: Option<Trouble>,
     /// The page of an installed app that is there, for [`bridge`](crate::bridge)
     pub port: Option<u64>,
+    /// Where that page has nothing that takes clicks at the height of the title bar, in its own pixels
+    pub places: Option<Vec<(u32, u32)>>,
+    /// What it was told about the title bar, and by which port
+    pub told_bar: Option<(u64, serde_json::Value)>,
+    /// What was pressed is for the window, so the page doesn't hear about the rest of it.
+    pub is_for_window: bool,
     /// What the next page of it gets
     pub launch: Option<Launch>,
     press: Option<(Instant, (f64, f64), i32)>,
@@ -259,6 +304,9 @@ impl View {
             refused: String::new(),
             trouble: None,
             port: None,
+            places: None,
+            told_bar: None,
+            is_for_window: false,
             launch: None,
             press: None,
             parts: Parts::default(),
@@ -271,6 +319,61 @@ impl View {
         let is_app = self.place.keeps() && self.settings.role() != Role::Plain;
         let scope = self.settings.app_scope.as_ref().filter(|_| is_app);
         scope.is_some_and(|scope| Url::parse(url).is_some_and(|url| url.is_within(scope)))
+    }
+
+    /// The title bar that the page is below, if it is one of an installed app
+    fn title_bar(&self) -> Option<TitleBar> {
+        let is_bare = self.settings.app_scope.is_some() && !self.settings.is_full;
+        self.settings.title_bar.filter(|_| is_bare)
+    }
+
+    /// How much larger the page is than usual
+    fn times(&self) -> f64 {
+        if self.zoom > 0.1 { self.zoom } else { 1.0 }
+    }
+
+    /// Whether what someone does there is for the window. That is only so next to its buttons, and at their height, so
+    /// a page can't get more of it, nor keep all of it to itself.
+    pub fn is_for_window_at(&self, props: &[Prop]) -> bool {
+        let side = |name| number(props, name).unwrap_or(-1.0);
+        let (x, y) = (side("x"), side("y"));
+        let Some(bar) = self.title_bar().filter(|b| (0.0..b.height).contains(&y)) else {
+            return false;
+        };
+        if x < bar.left || x >= self.space.0 - bar.right {
+            return true;
+        }
+        let places = self.places.iter().flatten();
+        let is_wide = places.clone().map(|(_, width)| width).sum::<u32>() >= WIDE;
+        let x = x / self.times();
+        let mut places = places.map(|(at, width)| (f64::from(*at), f64::from(*at + *width)));
+        match is_wide {
+            true => places.any(|(from, to)| x >= from && x < to),
+            false => y < THIN,
+        }
+    }
+
+    /// What the page has to hear about the title bar, if that is something new
+    pub fn bar_news(&mut self) -> Option<(u64, serde_json::Value)> {
+        let (port, bar) = (self.port?, self.title_bar());
+        if bar.is_none() && self.told_bar.is_none() {
+            // It never had any.
+            return None;
+        }
+        let times = self.times();
+        let side = |side: f64| (side / times * 100.0).round() / 100.0;
+        let message = match bar {
+            Some(bar) => serde_json::json!({
+                "kind": "title-bar",
+                "height": side(bar.height),
+                "left": side(bar.left),
+                "right": side(bar.right),
+            }),
+            None => serde_json::json!({ "kind": "title-bar" }),
+        };
+        let news = Some((port, message)).filter(|news| self.told_bar.as_ref() != Some(news))?;
+        self.told_bar = Some(news.clone());
+        Some(news)
     }
 
     pub fn pixels(&self) -> String {
@@ -353,7 +456,14 @@ impl View {
                 flag("focusable"),
                 val("cursor", &*self.cursor),
             ];
-            let input = cards::input(self.takes_text(), self.is_secret());
+            let mut input = cards::input(self.takes_text(), self.is_secret());
+            if self.title_bar().is_some() {
+                // The window would take these for its own at this height.
+                let events = get(&input, "events").unwrap_or_default();
+                let events = val("events", format!("{events},click,dblclick"));
+                input.retain(|p| p.key() != "events");
+                input.push(events);
+            }
             props.extend(
                 input
                     .into_iter()

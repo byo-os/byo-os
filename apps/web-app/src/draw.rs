@@ -2,18 +2,19 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
-use byo_kit::out::val;
+use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::share;
 use byo_webview::address;
 
 use crate::app::{MAIN, WebApp, Window};
-use crate::manifest::Display;
 use crate::open::Launch;
 use crate::store::Wish;
 
-/// How high the bar at the top is
+/// How high the top of a window is, where our buttons are: with only a title, with others next to it, and on top of a page
+const TITLE: &str = "28";
 const BAR: &str = "toolbar-sm";
+const OVERLAY: f64 = 36.0;
 
 /// A name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
@@ -51,6 +52,9 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("zoom-out", "Zoom Out", "Ctrl+-"),
             ("zoom-none", "Actual Size", "Ctrl+0"),
             LINE,
+            ("navigation", "Show Navigation Buttons", ""),
+            ("hide-title", "Hide Title Bar", ""),
+            LINE,
             ("follow", "Open Other Websites Here", ""),
             ("mute", "Mute", ""),
             ("full", "Full Screen", "F11"),
@@ -64,6 +68,7 @@ pub struct Shown {
     body: Parts,
     menus: Parts,
     title: String,
+    height: Option<String>,
 }
 
 fn hex(color: u32) -> String {
@@ -76,18 +81,32 @@ fn is_light(color: u32) -> bool {
     part(16) * 0.299 + part(8) * 0.587 + part(0) * 0.114 > 150.0
 }
 
+/// Whether there are buttons to go back and so on. Who is at a page of others can't rely on what is in it.
+fn has_buttons(app: &WebApp, n: u64, window: &Window) -> bool {
+    window.is_elsewhere || (app.wants_navigation() && !app.has_no_title(n, window))
+}
+
+fn height(app: &WebApp, n: u64, window: &Window) -> String {
+    match has_buttons(app, n, window) {
+        _ if app.has_no_title(n, window) => OVERLAY.to_string(),
+        true => BAR.to_owned(),
+        false => TITLE.to_owned(),
+    }
+}
+
 /// The window without anything in it
-pub fn window(n: u64, app: &WebApp, size: (f64, f64), page: &mut Page) {
+pub fn window(n: u64, app: &WebApp, new: &Window, size: (f64, f64), page: &mut Page) {
     let mut window = vec![
         val("title", &*app.app.name),
         val("app-id", app.app.app_id()),
         val("zoom", "fill"),
         val("width", size.0.to_string()),
         val("height", size.1.to_string()),
+        Prop::flag("keep-size"),
         val("min-width", "320"),
         val("min-height", "220"),
         val("decorations", "overlay"),
-        val("bar-height", BAR),
+        val("bar-height", height(app, n, new)),
     ];
     // What belongs to the main one is above it.
     window.extend((n != MAIN).then(|| val("parent", format!("w-{MAIN}"))));
@@ -107,8 +126,15 @@ pub fn all(app: &WebApp, n: u64, window: &Window, shown: &mut Shown, page: &mut 
         let props = [val("title", &*title)];
         page.patch("app-window", &format!("w-{n}"), &props);
     }
+    let height = height(app, n, window);
+    let old = shown.height.replace(height.clone());
+    if old.is_some_and(|old| old != height) {
+        let props = [val("bar-height", height)];
+        page.patch("app-window", &format!("w-{n}"), &props);
+    }
+    let has_no_title = app.has_no_title(n, window);
     let mut parts = Vec::new();
-    if !window.is_full {
+    if !window.is_full && !has_no_title {
         parts.push(bar(app, n, window, &title));
     }
     if let Some(text) = &window.finding {
@@ -118,6 +144,11 @@ pub fn all(app: &WebApp, n: u64, window: &Window, shown: &mut Shown, page: &mut 
         parts.push(outside(n, app, url, *is_opened));
     }
     parts.push(view(app, n, window));
+    if has_no_title {
+        let (left, right) = corners(window);
+        parts.extend(behind(format!("left-{n}"), "left-[2px]", left));
+        parts.extend(behind(format!("right-{n}"), "right-[2px]", right));
+    }
     shown.title = title;
     shown.body.update(&format!("body-{n}"), parts, page);
     let menus = menus(app, n, window);
@@ -138,10 +169,38 @@ fn title(app: &WebApp, n: u64, window: &Window) -> String {
     }
 }
 
+/// How wide the corners with our buttons are on top of a page
+fn corners(window: &Window) -> (f64, f64) {
+    let Some(covered) = window.covered else {
+        return (0.0, 0.0);
+    };
+    // If they were in a lower bar when we have heard that, there is more around them now.
+    let more = (OVERLAY - covered.top).max(0.0);
+    let wide = |side: f64| {
+        if side > 0.0 {
+            (side + more).ceil()
+        } else {
+            0.0
+        }
+    };
+    (wide(covered.left), wide(covered.right))
+}
+
+/// What is behind our buttons in a corner, as the page there can have any color, also that of the buttons
+fn behind(id: String, side: &str, width: f64) -> Option<Part> {
+    let (width, height) = (width - 4.0, OVERLAY - 4.0);
+    let class = format!(
+        "absolute top-[2px] {side} w-[{width}px] h-[{height}px] rounded-full bg-surface/90 border border-line-faint \
+         pointer-events-none"
+    );
+    let part = |id: &str, page: &mut Page| page.view(id, &class, |_| ());
+    (width > 0.0).then(|| Part::new("view", id, part))
+}
+
 /// The top, in the color of the app
 fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
     Part::new("view", format!("bar-{n}"), |id, page| {
-        let has_buttons = app.app.display == Display::MinimalUi || window.is_elsewhere;
+        let has_buttons = has_buttons(app, n, window);
         // With only the title, it isn't there if the window has a title bar, which says the same.
         let height = match has_buttons {
             true => "h-safe-top-or-toolbar-sm",
@@ -160,23 +219,25 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
         };
         page.put_with("view", id, &props, |page| {
             if has_buttons {
-                let mut button = |name: &str, label: &str, icon: &str, is_on: bool| {
-                    let mut props = vec![
-                        val("label", label),
-                        val("icon", icon),
-                        val("variant", "bubble"),
-                    ];
-                    flag_if(&mut props, "disabled", !is_on);
-                    page.put("button", &format!("do-{name}-{n}"), &props);
-                };
-                button(
-                    "back",
-                    "Back",
-                    "sf:chevron.left fd:go-previous",
-                    window.can_back,
-                );
-                let icon = "sf:arrow.clockwise fd:view-refresh";
-                button("reload", "Reload", icon, true);
+                let (back, forward) = (window.can_back, window.can_forward);
+                let steps = [
+                    ("back", "Back", "sf:chevron.left fd:go-previous", back),
+                    ("forward", "Forward", "sf:chevron.right fd:go-next", forward),
+                ];
+                let props = [val("label", "Back and Forward"), flag("separators")];
+                page.put_with("button-group", &format!("steps-{n}"), &props, |page| {
+                    for (name, label, icon, is_on) in steps {
+                        let mut props = vec![val("label", label), val("icon", icon)];
+                        flag_if(&mut props, "disabled", !is_on);
+                        page.put("button", &format!("do-{name}-{n}"), &props);
+                    }
+                });
+                let props = [
+                    val("label", "Reload"),
+                    val("icon", "sf:arrow.clockwise fd:view-refresh"),
+                    val("variant", "bubble"),
+                ];
+                page.put("button", &format!("do-reload-{n}"), &props);
                 let mut props = share::props(!address::is_blank(&window.url));
                 props.push(val("variant", "bubble"));
                 page.put("button", &format!("do-share-{n}"), &props);
@@ -244,8 +305,14 @@ fn outside(n: u64, app: &WebApp, url: &str, is_opened: bool) -> Part {
 
 fn view(app: &WebApp, n: u64, window: &Window) -> Part {
     Part::new("web-view", format!("page-{n}"), |id, page| {
+        let has_no_title = app.has_no_title(n, window);
+        let corners_of_it = match has_no_title {
+            true => "rounded-concentric",
+            false => "rounded-b-concentric",
+        };
+        let class = format!("w-full flex-1 min-h-0 {corners_of_it}");
         let mut props: Vec<Prop> = vec![
-            val("class", "w-full flex-1 min-h-0 rounded-b-concentric"),
+            val("class", class),
             val("window", format!("w-{n}")),
             val("app-name", &*app.app.name),
             val("app-id", app.app.app_id()),
@@ -264,11 +331,16 @@ fn view(app: &WebApp, n: u64, window: &Window) -> Part {
         if window.page.is_none() && !app.follows {
             props.push(val("scope", app.app.scope.to_string()));
         }
+        if has_no_title && window.covered.is_some() {
+            // The page and what is dragged there have to know.
+            let (left, right) = corners(window);
+            props.push(val("title-bar", format!("{OVERLAY} {left} {right}")));
+        }
         flag_if(&mut props, "fullscreen", window.is_full);
         flag_if(&mut props, "hidden", window.is_small);
         page.put_with("web-view", id, &props, |page| {
             let color = app.app.background.map(|c| val("background-color", hex(c)));
-            let class = "absolute inset-0 rounded-b-concentric";
+            let class = format!("absolute inset-0 {corners_of_it}");
             let mut props = vec![val("class", class)];
             props.extend(color);
             page.put("view", &format!("still-{n}"), &props);
@@ -282,6 +354,8 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
         "forward" => window.can_forward,
         "browser" | "share" => !address::is_blank(&window.url),
         "start" | "remove" | "follow" => n == MAIN,
+        // If it has a title bar anyway, that can't be hidden here.
+        "hide-title" => n == MAIN && window.covered.is_none_or(|c| c.top > 0.0),
         _ => true,
     };
     let all = MENUS.iter().map(|(title, items)| {
@@ -295,6 +369,8 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
                     }
                     let mut props = vec![val("label", *label)];
                     let is_on = match *name {
+                        "navigation" => Some(app.wants_navigation()),
+                        "hide-title" => Some(app.wants_no_title()),
                         "follow" => Some(app.follows),
                         "mute" => Some(window.is_muted),
                         "full" => Some(window.is_full),

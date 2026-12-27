@@ -59,7 +59,7 @@ The engine doesn't tell us about manifests. So when someone chooses that, and on
 | `name`, `short_name`                            | The name, which can be changed before installing                               |
 | `icons`                                         | The best one. Those that are `maskable` are cut to our shape, small ones are put on a square |
 | `start_url`, `scope`, `id`                      | Only on the same website. Without a `scope`, it is the folder of the start page |
-| `display`, `display_override`                   | `standalone`, `minimal-ui` (buttons to go back and load again) and `fullscreen`. Everything else is `standalone` |
+| `display`, `display_override`                   | `standalone`, `minimal-ui` (buttons to go back, forward and load again) and `fullscreen`. Everything else is `minimal-ui`, as such a website may have no way back of its own. With `window-controls-overlay`, the page fills the window |
 | `theme_color`, `background_color`               | The top of the window, and what is there until the page is. Only as `#rrggbb` and the like |
 | `shortcuts`                                     | Actions of the app                                                             |
 | `file_handlers`                                 | The app can open files of these types. The page gets them in `launchQueue`, to read |
@@ -68,6 +68,12 @@ The engine doesn't tell us about manifests. So when someone chooses that, and on
 
 Websites without a manifest work, too. Everything on the same website belongs to the app then, and the icon is that for phones or tabs.
 
+- **The top of the window** is as low as an ordinary title bar if there is only a title. *View › Show Navigation Buttons* adds buttons to go back, forward,
+  load again and share, or takes them away. *View › Hide Title Bar* has the page fill the window, with our buttons on top of it. Both work for any app, count more than its
+  manifest, and are remembered for each. Only one of them can be on.
+- **While something else than the app is shown**, there is always the bar, with these buttons and the address. So it is with the bar for finding text, in windows that
+  pages open, and in themes in which all windows have a title bar. How pages get to know what is covered, and how the window is dragged, is in
+  [`WEBVIEW.md`](../../services/webview/WEBVIEW.md#pages-below-the-buttons-of-the-window).
 - **Links** that lead out of the scope open in the browser. For logging in with another website, there is *Open Here* in
   the bar that appears then, until the app is back at its own pages, or *View › Open Other Websites Here* for good. While something else is
   shown, its address is at the top.
@@ -80,7 +86,7 @@ How the pages of an app get what the engine doesn't have, and why that is safe, 
 [`WEBVIEW.md`](../../services/webview/WEBVIEW.md#apps-from-websites). In short:
 
 - **Badges** (`navigator.setAppBadge`) are at the icon in the dock and taskbar while the app runs.
-- **Scripts know that they are in an app**, by `matchMedia("(display-mode: standalone)")` and `navigator.standalone`. Style sheets don't.
+- **Scripts know that they are in an app**, by `matchMedia("(display-mode: standalone)")` and `navigator.standalone`. Style sheets only do if the page fills the window.
 - **Files** that someone opens are read by `byo-web-app`, up to 32 MB, and the website gets a copy. So someone has to agree first,
   each time or once for the app. It doesn't hear where they are, and can't change them.
 - An app from a website is only used to open something if no other app can, or someone has chosen it in the settings.
@@ -98,12 +104,12 @@ What doesn't work, as the engine has nothing for it, or doesn't tell us:
 - **Push messages**, and notifications while the app isn't open.
 - **Working without a network** isn't something to rely on. Whether a service worker answers is only up to the engine. We neither start
   one before the app is opened, nor know whether there is one. Nothing is fetched in advance.
-- `display-mode: standalone` in **style sheets**, so websites that hide something with that still show it.
+- `display-mode: standalone` in **style sheets**, so websites that hide something with that still show it. Only `window-controls-overlay` works there.
 - **Saving** a file that was opened with the app. It can only be read, so saving is a download.
 - **Badges** from a service worker, and while the app isn't open.
 - `launch_handler`: what is opened always goes to the window that is there. Files with the `launch_type` `multiple-clients` do, too.
 - A form with `share_target` can be refused by the website itself, if its `form-action` policy doesn't have its own address.
-- Drawing next to the buttons of the window (`window-controls-overlay`), `related_applications` and `getInstalledRelatedApps()`.
+- `related_applications` and `getInstalledRelatedApps()`.
 
 ## How it fits in
 

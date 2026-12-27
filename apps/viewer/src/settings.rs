@@ -17,5 +17,12 @@ pub static CARDS: [Card; 1] = [Card {
             "",
             Control::Switch,
         ),
+        setting(
+            "checks",
+            "true",
+            "Show a grid behind transparent images",
+            "",
+            Control::Switch,
+        ),
     ],
 }];
