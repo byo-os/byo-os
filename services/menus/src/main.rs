@@ -642,7 +642,7 @@ impl Menus {
             let shows = |keys| [val("shortcut", keys)];
             let minimize = tell("minimize");
             making.item(page, "window-min", "Minimize", &keys("Super+M"), minimize);
-            let zoom = tell("toggle-maximize");
+            let zoom = tell("zoom");
             making.item(page, "window-max", "Zoom", &on(is_max), zoom);
             let fill = tell("maximize").filter(|_| !is_max);
             let shortcut = shows("Control+Alt+Enter");

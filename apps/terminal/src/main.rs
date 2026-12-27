@@ -465,6 +465,7 @@ impl Terminal {
         let mut props = vec![
             val("title", "Terminal"),
             val("app-id", APP),
+            val("zoom", "fill"),
             val("width", size.0.to_string()),
             val("height", size.1.to_string()),
             val("min-width", "240"),

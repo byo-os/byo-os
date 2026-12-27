@@ -81,6 +81,7 @@ pub fn window(page: &mut Page) {
     let window = [
         val("title", "Virtual Machines"),
         val("app-id", APP),
+        val("zoom", "fill"),
         val("width", "1080"),
         val("height", "720"),
         val("decorations", "overlay"),

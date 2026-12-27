@@ -109,7 +109,7 @@ type Made = (
     &'static str,
     &'static [(&'static str, &'static str)],
 );
-const MADE: [Made; 4] = [
+const MADE: [Made; 5] = [
     (
         "scroll-bars",
         "Scroll bars",
@@ -133,6 +133,11 @@ const MADE: [Made; 4] = [
             ("fade", "Fade"),
             ("none", "None"),
         ],
+    ),
+    (
+        "window-zoom",
+        "Zoom button",
+        &[("fit", "Fit to content"), ("fill", "Fill screen")],
     ),
 ];
 

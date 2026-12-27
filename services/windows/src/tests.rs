@@ -171,6 +171,7 @@ fn windows_get_smaller_below_the_pointer() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300 x=100 y=136");
     t.pointer("dblclick", "app_-a-bar", 150, 110);
+    t.send(".measure 1 error=unknown");
     assert_eq!(t.window("a").mode, Mode::Maximized);
     t.open("a", "width=1000 height=764 x=100 y=136");
     t.later(1000);
@@ -592,7 +593,11 @@ fn controls_over_the_content() {
     dblclick(&mut t);
     assert_eq!(t.window("a").mode, Mode::Floating);
     t.pointer("click", "app_-a-content", 150, 130);
-    has(&dblclick(&mut t), "mode=maximized safe-area=");
+    has(&dblclick(&mut t), "?measure 1 ");
+    has(
+        &t.send(".measure 1 error=unknown"),
+        "mode=maximized safe-area=",
+    );
     let out = t.send(".fullscreen app:a");
     has(&out, "safe-area=\"0 0 0 0\" safe-corners=\"0 0 0 0\"");
 }
@@ -2109,4 +2114,43 @@ fn a_screen_vanishes_and_comes_back() {
     // All that is on a screen moves with it.
     t.send("+screen c:dp-2 name=Right x=-600 y=0 width=600 height=500 scale=1");
     assert_eq!(t.at("a"), (-500.0, 100.0));
+}
+
+#[test]
+fn zoom_fits_a_window_to_its_content() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look color-scheme=light");
+    t.open("a", "width=400 height=300 x=100 y=136 title=A");
+    let content = format!("{}-content", t.window("a").prefix);
+    let out = t.send(".zoom app:a");
+    has(&out, &format!("?measure 1 {content} fit"));
+    // It has more than there is space for, so it goes up.
+    let out = t.send(".measure 1 width=460 height=700.4");
+    has(&out, "width=460 height=700 ");
+    assert!(t.window("a").at.y < 136.0 && t.window("a").at.x == 100.0);
+    t.open("a", "width=460 height=700 title=A");
+    // The next time, it is as before.
+    let out = t.send(".zoom app:a");
+    has(&out, "width=400 height=300 ");
+    assert_eq!(t.window("a").at.x, 100.0);
+    t.open("a", "width=400 height=300 title=A");
+
+    // All of it can be seen already.
+    t.send(".zoom app:a");
+    assert!(
+        !t.send(".measure 2 width=400 height=300")
+            .contains("!configure")
+    );
+    // What doesn't scroll fills the screen.
+    t.send(".zoom app:a");
+    t.send(".measure 3 error=unknown");
+    assert_eq!(t.window("a").mode, Mode::Maximized);
+    t.send(".zoom app:a");
+    assert_eq!(t.window("a").mode, Mode::Floating);
+    // Also a map, and in some themes, all windows.
+    t.open("b", "width=400 height=300 zoom=fill");
+    t.send(".zoom app:b");
+    assert_eq!(t.window("b").mode, Mode::Maximized);
+    t.send("+appearance settings:look color-scheme=light window-zoom=fill .zoom app:a");
+    assert_eq!(t.window("a").mode, Mode::Maximized);
 }

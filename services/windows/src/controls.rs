@@ -14,6 +14,7 @@ use byo_kit::objects::{Object, text};
 
 use crate::signs::{Reach, Signs};
 use crate::window::{BAR, Decorations, Mode, Window};
+use crate::zoom::Zoom;
 
 /// One of the buttons in the tray
 const CELL: f64 = 22.0;
@@ -166,6 +167,7 @@ pub struct Look {
     pub signs: Signs,
     pub sheets: Sheets,
     pub opening: Opening,
+    pub zoom: Zoom,
     /// The title is on the left, after the icon of the app.
     pub title_left: bool,
     /// Also windows with our buttons on top of their content have a title bar instead.
@@ -307,6 +309,10 @@ impl Look {
                 "none" => Opening::None,
                 "fade" => Opening::Fade,
                 _ => Opening::Zoom,
+            },
+            zoom: match value("window-zoom") {
+                "fill" => Zoom::Fill,
+                _ => Zoom::Fit,
             },
             sizes: Sizes::read(signs, number),
             toolbars: Toolbars::read(|name| {

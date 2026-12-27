@@ -57,6 +57,7 @@ pub fn window(page: &mut Page) {
     let window = [
         val("title", ""),
         val("app-id", APP),
+        val("zoom", "fill"),
         val("width", SIZE.0.to_string()),
         val("height", SIZE.1.to_string()),
         val("decorations", "overlay"),

@@ -137,6 +137,7 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
     let mut window = vec![
         val("title", "Browser"),
         val("app-id", APP),
+        val("zoom", "fill"),
         val("width", size.0.to_string()),
         val("height", size.1.to_string()),
         val("decorations", "overlay"),

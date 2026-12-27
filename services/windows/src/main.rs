@@ -21,6 +21,7 @@ mod tiles;
 mod titlebar;
 mod views;
 mod window;
+mod zoom;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
@@ -50,7 +51,7 @@ use tiles::{Snap, Tile, by_key, towards};
 use window::{Area, BAR, Decorations, Edges, Mode, Point, Size, Window};
 
 /// What other clients can ask for.
-const MESSAGES: [&str; 13] = [
+const MESSAGES: [&str; 14] = [
     "to-space",
     "to-screen",
     "tile",
@@ -64,6 +65,7 @@ const MESSAGES: [&str; 13] = [
     "activate",
     "close",
     "toggle-maximize",
+    "zoom",
 ];
 
 /// The objects of others that we have to know as they are
@@ -183,6 +185,7 @@ struct Daemon {
     /// Of `byo-apps`, and how often it was asked to end one
     opener: Option<String>,
     quits: u64,
+    zooms: zoom::Zooms,
     proxies: proxy::Proxies,
     /// Files that no window shows yet
     opened: Vec<origin::Opened>,
@@ -302,6 +305,7 @@ impl Daemon {
             has_touch: false,
             opener: None,
             quits: 0,
+            zooms: Default::default(),
             proxies: proxy::Proxies::default(),
             opened: Vec::new(),
             snap: Snap::default(),
@@ -367,6 +371,9 @@ impl Daemon {
                 Emitter::new(&mut self.out)
                     .frame(|em| byo_write!(em, .{kind} {seq} error=unhandled))
             }
+            Command::Response {
+                kind, seq, props, ..
+            } if kind.as_str() == "measure" => self.measured(seq, &props),
             Command::Event {
                 kind,
                 seq,
@@ -467,6 +474,7 @@ impl Daemon {
             "maximize" => self.set_mode(id, Mode::Maximized),
             "unmaximize" if mode != Mode::Fullscreen => self.set_mode(id, Mode::Floating),
             "toggle-maximize" => self.toggle_maximized(id),
+            "zoom" => self.zoom(id),
             "fullscreen" => self.set_mode(id, Mode::Fullscreen),
             "unfullscreen" if mode == Mode::Fullscreen => {
                 let mode = self.windows[id].mode_before;
@@ -931,6 +939,7 @@ impl Daemon {
         let Some(window) = self.windows.remove(id) else {
             return Ok(());
         };
+        self.forget_zoom(id);
         self.prefixes.remove(&window.prefix);
         self.stack.retain(|w| w != id);
         self.drags.retain(|_, d| d.window != id);
@@ -1561,7 +1570,7 @@ impl Daemon {
         match button {
             "close" => self.emit("close", id, &[]),
             "minimize" => self.minimize(id, seat),
-            "maximize" => self.toggle_maximized(id),
+            "maximize" => self.zoom(id),
             _ => Ok(()),
         }
     }
@@ -1799,7 +1808,7 @@ impl Daemon {
             (EventKind::DblClick, "content")
                 if is_in_strip && self.windows[&id].usage.was_clicked =>
             {
-                self.toggle_maximized(&id)?;
+                self.zoom(&id)?;
                 Ok(true)
             }
             (_, "content") => Ok(false),
@@ -1838,7 +1847,7 @@ impl Daemon {
             }
             (EventKind::PointerDown, "fullbar") => Ok(true),
             (EventKind::DblClick, "bar" | "fullbar") => {
-                self.toggle_maximized(&id)?;
+                self.zoom(&id)?;
                 Ok(true)
             }
             (EventKind::PointerDown, edges) if is_primary => {

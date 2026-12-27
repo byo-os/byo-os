@@ -79,6 +79,7 @@ pub fn window(n: u64, app: &WebApp, size: (f64, f64), page: &mut Page) {
     let mut window = vec![
         val("title", &*app.app.name),
         val("app-id", app.app.app_id()),
+        val("zoom", "fill"),
         val("width", size.0.to_string()),
         val("height", size.1.to_string()),
         val("min-width", "320"),

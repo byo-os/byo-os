@@ -225,6 +225,8 @@ pub struct Window {
     pub modal: bool,
     /// Its content begins with the title, so a title bar shouldn't have it, too.
     has_heading: bool,
+    /// Its content is as large as it can be, such as a map, so Zoom fills the screen.
+    pub fills: bool,
     /// How large the content is, as the app says.
     pub size: Size,
     min: Size,
@@ -345,6 +347,7 @@ impl Window {
             flashes: None,
             modal: false,
             has_heading: false,
+            fills: false,
             size: Size::default(),
             min: MIN_SIZE,
             max: Size::default(),
@@ -510,6 +513,7 @@ impl Window {
         self.is_picture = flag(props, "picture");
         self.modal = flag(props, "modal");
         self.has_heading = flag(props, "heading");
+        self.fills = prop(props, "zoom") == Some("fill");
         let size = |w, h| Size {
             w: number(props, w).unwrap_or(0.0).max(0.0),
             h: number(props, h).unwrap_or(0.0).max(0.0),

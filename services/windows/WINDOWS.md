@@ -34,6 +34,7 @@ other object:
 | `picture`                   | A flag: a program draws the content by itself, in a [buffer](../../system/compositor/BUFFERS.md), so it can't be laid out again [on the way](#how-windows-move) to another size. `byo-wayland` says that |
 | `controls`                  | With that: a place in it for our buttons, as `"x y width height"` |
 | `buttons`                   | Which there are, if not all of `"close,minimize,maximize"` |
+| `zoom=fill`                 | Its content is as large as it can be, such as a map or a terminal, so [Zoom](#zoom) fills the screen |
 | `shape`                     | With `decorations=none`: `rect` if it fills its whole size, or `alpha` if it has the shape of what is drawn. It gets a shadow and an outline like that. Without it, the app draws its own |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
 
@@ -117,7 +118,7 @@ while one is open, only its frame does. What is in it should be fine with all fo
 
 ## The menu Window
 
-Every app has it, from [`byo-menus`](../menus/MENUS.md): Minimize, Zoom (as large as it can be, and back), Fill, Center, halves,
+Every app has it, from [`byo-menus`](../menus/MENUS.md): Minimize, Zoom (as large as its content, and back), Fill, Center, halves,
 quarters and thirds, Return to Previous Size, Full Screen, other spaces, Close, tabs, Bring All to Front, and a list of its windows. Those that are
 minimized or in another space are in the list, too, and say so. `.activate` brings them back, or goes there. It is made of the objects
 and [messages](#messages) on this page, so nothing here is only for that menu. Apps can
@@ -176,6 +177,7 @@ them, everything is as described above:
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
 | `sheet-look=sheet`, `window` or `box` | What [sheets](#in-themes-without-sheets) are |
 | `window-animation=zoom`, `fade` or `none` | How windows come and go that aren't opened from an icon. With `zoom`, they also start and end a little smaller. That is also what they do if nothing says anything |
+| `window-zoom=fit` or `fill` | What the button for the size does, and two clicks on the title, see [Zoom](#zoom) |
 | `window-button-width`, `window-button-height` | Of squares and boxes, from 11 to 24, and lower than the title bar. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are, for windows that say so in `bar-height` |
 | `window-frame-width`, `window-frame-top` | How wide the frame around windows is, and how high above the title bar, from 2 to 8 |
@@ -255,7 +257,7 @@ only gone in the full screen. If the connection is lost, the content is covered 
 ## Messages
 
 Anyone can send these to a window: `.move`, `.resize edges=bottom-right`, `.maximize`,
-`.unmaximize`, `.toggle-maximize`, `.tile to=left-third`, `.fullscreen`, `.unfullscreen`, `.minimize`, `.activate`
+`.unmaximize`, `.toggle-maximize`, `.zoom`, `.tile to=left-third`, `.fullscreen`, `.unfullscreen`, `.minimize`, `.activate`
 and `.close`.
 
 `.tile` lets a window fill a part of the screen: `left`, `right`, `top`, `bottom`, `top-left`,
@@ -434,6 +436,14 @@ have to do is to say the `path` of their windows at once. After 2 seconds, windo
 
 A window with a `from` of its own also goes back there. As the icon may be somewhere else by then, patch it before you
 destroy the window, in a batch of its own. That is how `byo-files` looks into files. See `origin.rs`.
+
+## Zoom
+
+As on a Mac, the button for the size makes a window as large as what is in it, so that as little as possible has to be scrolled,
+and then as it was before. The app doesn't have to do anything for that: the compositor does the layout of the content once more
+without anything that scrolls (`?measure` with `fit`, see [`INPUT.md`](../../system/compositor/INPUT.md)). The width only changes if
+something is hidden at the right. If nothing scrolls, or the window has `zoom=fill`, it fills the screen instead,
+as always with `window-zoom=fill`. Fill in the menu Window does that for all. See `zoom.rs`.
 
 ## For fingers
 

@@ -8,12 +8,13 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 60] = [
+const KEYS: [(&str, &str, &str); 61] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
     ("appearance", "titlebars", ""),
     ("appearance", "window-animation", ""),
+    ("appearance", "window-zoom", ""),
     ("appearance", "window-buttons", ""),
     ("desktop", "wallpaper", ""),
     ("desktop", "wallpaper-dark", ""),

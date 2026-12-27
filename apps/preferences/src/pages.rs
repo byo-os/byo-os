@@ -77,7 +77,7 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 84] = [
+pub static SETTINGS: [Setting; 85] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
@@ -86,6 +86,7 @@ pub static SETTINGS: [Setting; 84] = [
     ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stop none"),
     ("looks", "titlebars-r", "Title bars", "windows always caption"),
     ("looks", "window-animation-r", "Window animations", "open close effects zoom fade none"),
+    ("looks", "window-zoom-r", "Zoom button", "maximize green fit content fill screen double-click title bar"),
     ("looks", "scale", "Text size", "font larger smaller scale zoom"),
     ("looks", "contrast-r", "Increase contrast", "more high accessibility"),
     ("looks", "reduced-motion-r", "Reduce motion", "less animations accessibility"),
@@ -155,7 +156,7 @@ pub static SETTINGS: [Setting; 84] = [
     ("clipboard", "clipboard-save-r", "Save clipboard history to disk", "keep the on"),
     ("clipboard", "clipboard-share-with-host-r", "Share clipboard with host system", "outside mac window copy paste"),
     ("writing", "writing-provider-r", "Writing Tools provider", "ai language model who local ollama agent claude codex"),
-    ("writing", "writing-add-r", "Languages for translation", "translate add language"),
+    ("writing", "writing-languages-r", "Languages in Translate menu", "translate add language"),
     ("lock", "lock-after-r", "Lock the screen automatically", "by itself minutes idle time"),
     ("lock", "lock-sleep-r", "Lock the screen before sleep", "sleeping suspend"),
     ("lock", "passwords-r", "Lock passwords automatically", "by themselves minutes keyring time"),

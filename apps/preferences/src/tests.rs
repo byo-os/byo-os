@@ -458,7 +458,7 @@ fn all_pages() {
     t.send(ENTRIES);
     t.send("!activate 0 to-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
-    t.send("+writing-tools a:writing");
+    t.send("+writing-tools a:writing !change 0 write-provider value=engine:ollama");
     t.send("+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\"");
     t.send(
         "!change 0 input-sources value=\"abc\\njapanese\"

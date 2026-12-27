@@ -462,6 +462,7 @@ pub fn screen(viewer: &Viewer, page: &mut Page) {
     let window = [
         val("title", cut(viewer.computer.title(), 80)),
         val("app-id", APP),
+        val("zoom", "fill"),
         val("width", "1100"),
         val("height", "740"),
         val("decorations", "overlay"),
