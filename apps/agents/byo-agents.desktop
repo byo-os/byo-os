@@ -2,8 +2,8 @@
 Type=Application
 Name=Agents
 GenericName=Coding Agents
-Comment=Work with Claude Code, Codex, Antigravity, Grok Build and other coding agents
-Keywords=ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;
+Comment=Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents
+Keywords=ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode;
 Icon=org.byo.Agents
 X-BYO-Icon=sf:sparkles
 Exec=byo-agents %F

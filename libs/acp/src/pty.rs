@@ -16,6 +16,7 @@ use std::time::Duration;
 use byo::Prop;
 use byo::pty::{Size, check, open, set_size};
 use byo_kit::props::{get, has};
+use serde::{Deserialize, Serialize};
 
 use crate::rpc::Launch;
 
@@ -41,7 +42,7 @@ pub enum Output {
     Ended(Exit),
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Exit {
     pub code: Option<i32>,
     pub signal: Option<i32>,
@@ -216,6 +217,12 @@ impl Tail {
             self.data.drain(..more);
             self.is_cut = true;
         }
+    }
+
+    /// The last ones, or `None` if so many aren't there any more
+    pub fn last(&self, count: u64) -> Option<Vec<u8>> {
+        let from = self.data.len().checked_sub(usize::try_from(count).ok()?)?;
+        Some(self.data.range(from..).copied().collect())
     }
 
     pub fn bytes(&self) -> Vec<u8> {

@@ -1,26 +1,14 @@
-//! Talks to agents that run as programs on this computer, with the Agent Client Protocol.
+//! Shows what agents do that run as programs on this computer, and lets people talk to them.
 //!
-//! An agent does what it wants on its own: it is a program with all rights of the person. What it asks us for,
-//! though, is only done if someone has allowed it, and everything it says is only data here. See
-//! `AGENTS-APP.md`.
+//! The agents themselves belong to `byo-assistant`, so they go on without this app. It also decides what they get.
+//! Everything that they say is only data here. See `AGENTS-APP.md`.
 
-mod agents;
-mod asks;
-mod compose;
-mod diff;
 mod draw;
-mod link;
 mod markdown;
-mod paths;
-mod pty;
-mod rpc;
-mod session;
 mod settings;
 mod stage;
-mod store;
-mod words;
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, HashMap};
 use std::io;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
@@ -29,7 +17,9 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
-use byo_kit::alert::Answer;
+use byo_acp::news::{self, Head, Link, Login, News, Notice, State, Wish};
+use byo_acp::{agents, asks, compose, is_website, paths, pty, session, words};
+use byo_kit::diff;
 use byo_kit::out::{SharedOut, base64, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -38,10 +28,8 @@ use byo_kit::settings::{Heard, Settings};
 use agents::{Agent, Entry};
 use asks::{Ask, Entered};
 use compose::{Attachment, Message, Sign};
-use link::{Link, Terminal};
-use pty::{Output, Pty};
+use pty::{Exit, Tail};
 use session::{Setting, Talk};
-use store::{Known, Store};
 
 const APP: &str = "org.byo.Agents";
 
@@ -51,56 +39,40 @@ const LIST: &str = "text/uri-list";
 /// It isn't drawn more often than that, however fast an agent writes.
 const FRAME: Duration = Duration::from_millis(50);
 
-/// What is over sooner isn't worth a `task`.
-const MOMENT: Duration = Duration::from_secs(2);
-
 /// How long the list of files in a folder is used
 const FRESH: Duration = Duration::from_secs(30);
 
-/// How long it can take until something is saved
-const SAVED: Duration = Duration::from_secs(3);
+/// How long to wait before asking again for news, if something went wrong
+const LATER: Duration = Duration::from_secs(2);
 
 /// Larger things aren't pasted.
 const LARGEST_PASTE: u64 = 20 << 20;
+
+const NO_SERVICE: &str = "The service for agents isn’t running";
 
 /// So many are offered while someone writes.
 const MOST_OFFERS: usize = 8;
 
 enum Input {
     Commands(Vec<Command>),
-    Agent(u64, rpc::Event),
-    /// Of a command that runs for an agent
-    Output(u64, Output),
-    /// Of the terminal for signing in
-    SignIn(u64, Output),
+    #[cfg(test)]
+    Happening(byo_acp::engine::Happening),
     Files(PathBuf, Vec<String>),
     Registry(Result<Vec<Entry>, String>),
     /// Nobody is there any more.
     End,
 }
 
-#[derive(Debug, Clone, PartialEq)]
-enum State {
-    /// It is only known here. The agent doesn't have it open.
-    Asleep,
-    Starting,
-    Ready,
-    Working,
-    /// Someone has to sign in to the agent.
-    SignedOut,
-    /// It doesn't go on, and why
-    Broken(String),
-}
-
 /// A session
 struct Chat {
+    /// Whether the service knows it, too, and what was written for it
+    is_known: bool,
+    has_kept: bool,
     agent: String,
     folder: PathBuf,
     /// Its name at the agent
     session: Option<String>,
     link: Option<u64>,
-    /// The link that it was opened with
-    live: Option<u64>,
     state: State,
     /// Since when it does what it does
     since: Instant,
@@ -118,12 +90,8 @@ struct Chat {
     round: u64,
     first: String,
 
-    queue: Vec<Message>,
-    sent: Option<Message>,
-    /// What is always allowed in this session
-    rules: BTreeSet<String>,
-    /// A command that someone has just allowed
-    approved: Option<String>,
+    /// What is sent once the agent is done
+    queue: Vec<String>,
     /// How many items are shown
     shown: usize,
     /// Whether someone has opened the plan again after it was worked on
@@ -133,11 +101,12 @@ struct Chat {
 impl Chat {
     fn new(agent: String, folder: PathBuf) -> Self {
         Self {
+            is_known: false,
+            has_kept: false,
             agent,
             folder,
             session: None,
             link: None,
-            live: None,
             state: State::Asleep,
             since: Instant::now(),
             talk: Talk::default(),
@@ -151,12 +120,40 @@ impl Chat {
             round: 0,
             first: String::new(),
             queue: Vec::new(),
-            sent: None,
-            rules: BTreeSet::new(),
-            approved: None,
             shown: stage::SHOWN,
             shows_plan: false,
         }
+    }
+
+    /// What the service says about it
+    fn learn(&mut self, head: Head) {
+        if self.state != head.state {
+            let ago = u64::try_from(milliseconds() - head.since).unwrap_or(0);
+            let since = Instant::now().checked_sub(Duration::from_millis(ago));
+            self.since = since.unwrap_or_else(Instant::now);
+            // It is folded again when something new begins.
+            self.shows_plan &= head.state != State::Working;
+        }
+        self.has_kept = !head.draft.is_empty();
+        if !self.is_known && self.draft.is_empty() && self.has_kept {
+            self.draft = head.draft;
+            self.renew_field();
+        }
+        self.is_known = true;
+        self.agent = head.agent;
+        self.folder = head.folder;
+        self.session = head.session;
+        self.link = head.link;
+        self.state = head.state;
+        self.title = head.title;
+        self.time = head.time;
+        self.is_unread = head.is_unread;
+        self.is_stopping = head.is_stopping;
+        self.queue = head.queue;
+        self.talk.plans = head.plans;
+        self.talk.offers = head.offers;
+        self.talk.knobs = head.knobs;
+        self.talk.usage = head.usage;
     }
 
     /// Have the field show what the draft is now.
@@ -196,9 +193,7 @@ enum Sheet {
         is_waiting: bool,
     },
     Terminal {
-        link: u64,
         command: String,
-        pty: Pty,
         has_app_cursor: bool,
     },
     Add {
@@ -216,7 +211,35 @@ enum Sheet {
     Agents,
     /// Before a link is opened
     Address(String),
-    Quit,
+}
+
+/// A command that runs for an agent, or that did, as far as it is known here
+struct Terminal {
+    command: String,
+    exit: Option<Exit>,
+    tail: Tail,
+    /// What isn't shown yet
+    pending: Vec<u8>,
+}
+
+impl Terminal {
+    /// What is new for the one that shows it, or everything if nothing was there before
+    fn take(&mut self, is_new: bool) -> Vec<u8> {
+        let pending = std::mem::take(&mut self.pending);
+        match is_new {
+            true => self.tail.bytes(),
+            false => pending,
+        }
+    }
+}
+
+/// Who runs the agents
+enum Service {
+    /// `byo-assistant`, once it is there: the ID of its object
+    Daemon(Option<String>),
+    /// Without anything in between, but in the same words
+    #[cfg(test)]
+    Here(Box<byo_acp::engine::Engine>),
 }
 
 /// What the list on the side shows
@@ -234,6 +257,9 @@ enum Asked {
     Pasted(String),
     /// Which link was clicked
     Link,
+    /// What is new about the sessions
+    News,
+    Wish,
     Nothing,
 }
 
@@ -241,7 +267,14 @@ struct App {
     out: SharedOut,
     client: String,
     sender: Sender<Input>,
-    store: Store,
+    service: Service,
+    /// The number of the last news, and when to ask again if that failed
+    known: u64,
+    retries: Option<Instant>,
+    /// Drafts from before a crash, until it is known which sessions there are
+    drafts: Option<Vec<(String, Vec<Prop>)>>,
+    /// Which session the service thinks that someone looks at
+    looks: Option<(Option<u64>, bool)>,
     agents: Vec<Agent>,
     links: BTreeMap<u64, Link>,
     chats: BTreeMap<u64, Chat>,
@@ -249,11 +282,11 @@ struct App {
     /// What someone shares, text and files, until there is a session
     shared: Vec<(String, Vec<PathBuf>)>,
     terminals: BTreeMap<u64, Terminal>,
+    /// What the terminal for signing in should show
+    login_data: Vec<u8>,
     /// For numbers of all of these
     next: u64,
     current: Option<u64>,
-    /// An agent has to start before it can be asked for its earlier sessions.
-    wants_earlier: Option<(String, Option<PathBuf>)>,
     /// What is wrong with a form
     form_error: Option<(u64, String)>,
 
@@ -280,25 +313,17 @@ struct App {
     is_sheet_new: bool,
     /// The file dialog is for the folder of a new session.
     picks_folder: bool,
-    /// Sessions with a `task`, and with a notification
-    tasks: BTreeMap<u64, Vec<Prop>>,
-    notes: BTreeSet<u64>,
     view: draw::View,
     is_dirty: bool,
     is_ending: bool,
-    /// Something has happened since then that may have to be saved.
-    is_unsaved: bool,
-    saved: Instant,
 }
 
 fn now() -> i64 {
     jiff::Timestamp::now().as_second()
 }
 
-/// Whether it can be opened in the browser. Others could start programs.
-fn is_website(address: &str) -> bool {
-    let start = address.split_once("://").map(|(s, _)| s.to_lowercase());
-    matches!(start.as_deref(), Some("http" | "https"))
+fn milliseconds() -> i64 {
+    jiff::Timestamp::now().as_millisecond()
 }
 
 fn has_files(props: &[Prop]) -> bool {
@@ -316,29 +341,31 @@ fn pasted(props: &[Prop]) -> Vec<u8> {
 }
 
 impl App {
-    fn new(out: SharedOut, client: String, sender: Sender<Input>, folder: PathBuf) -> Self {
+    fn new(out: SharedOut, client: String, sender: Sender<Input>, service: Service) -> Self {
         out.batch(|em| {
-            em.observe_many(&["opener", "clipboard"])?;
+            em.observe_many(&["opener", "clipboard", news::TYPE])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Agents", &settings::CARDS);
         settings.start(&out);
-        let mut store = Store::new(folder);
-        let known = store.sessions();
         let mut app = Self {
             out,
             client,
             sender,
-            agents: store.agents(),
-            store,
+            service,
+            known: 0,
+            retries: None,
+            drafts: Some(Vec::new()),
+            looks: None,
+            agents: Vec::new(),
             links: BTreeMap::new(),
             chats: BTreeMap::new(),
             asks: Vec::new(),
             shared: Vec::new(),
             terminals: BTreeMap::new(),
+            login_data: Vec::new(),
             next: 0,
             current: None,
-            wants_earlier: None,
             form_error: None,
             asked: HashMap::new(),
             seq: 0,
@@ -358,17 +385,273 @@ impl App {
             sheet: None,
             is_sheet_new: false,
             picks_folder: false,
-            tasks: BTreeMap::new(),
-            notes: BTreeSet::new(),
             view: draw::View::default(),
             is_dirty: true,
             is_ending: false,
-            is_unsaved: false,
-            saved: Instant::now(),
         };
-        known.into_iter().for_each(|k| app.remember(k));
-        app.offer_agents();
+        app.ask_news();
         app
+    }
+
+    // The service
+
+    /// Have it do something. This has to be the last thing that a function does with sessions, as there can be
+    /// news at once.
+    fn wish(&mut self, wish: Wish) {
+        match &mut self.service {
+            Service::Daemon(Some(place)) => {
+                let place = place.clone();
+                match serde_json::to_string(&wish) {
+                    Ok(data) => self.ask("act", &place, &[val("data", data)], Asked::Wish),
+                    Err(e) => tracing::error!("can't say what is wanted: {e}"),
+                }
+            }
+            Service::Daemon(None) => self.tell(NO_SERVICE, ""),
+            #[cfg(test)]
+            Service::Here(engine) => {
+                engine.wish(wish);
+                self.ask_news();
+            }
+        }
+    }
+
+    /// Ask for what is new. The answer comes when there is something.
+    fn ask_news(&mut self) {
+        self.retries = None;
+        match &mut self.service {
+            Service::Daemon(Some(place)) => {
+                let place = place.clone();
+                let known = [val("known", self.known.to_string())];
+                self.ask("news", &place, &known, Asked::News);
+            }
+            Service::Daemon(None) => {}
+            #[cfg(test)]
+            Service::Here(engine) => {
+                engine.tick();
+                let news = serde_json::to_string(&engine.news(self.known)).unwrap();
+                self.learn(serde_json::from_str(&news).unwrap());
+            }
+        }
+    }
+
+    /// The service is there, or gone. It ends all agents with it.
+    fn set_service(&mut self, place: Option<String>) {
+        match &mut self.service {
+            Service::Daemon(old) if *old == place => return,
+            Service::Daemon(old) => *old = place,
+            #[cfg(test)]
+            Service::Here(_) => return,
+        }
+        self.known = 0;
+        self.looks = None;
+        self.is_dirty = true;
+        self.asks.clear();
+        self.links.clear();
+        for chat in self.chats.values_mut() {
+            chat.link = None;
+            if matches!(chat.state, State::Working | State::Starting | State::Ready) {
+                chat.state = State::Asleep;
+            }
+        }
+        self.ask_news();
+    }
+
+    fn learn(&mut self, news: News) {
+        self.known = news.number;
+        self.is_dirty = true;
+        if news.is_all {
+            let is_there = |key: &u64| news.chats.iter().any(|c| c.key == *key);
+            // Those that weren't told to the service yet are only here.
+            self.chats
+                .retain(|key, chat| !chat.is_known || is_there(key));
+            self.terminals.clear();
+        }
+        for key in &news.gone {
+            self.chats.remove(key);
+        }
+        for new in news.chats {
+            let Some(chat) = self.chats.get_mut(&new.key) else {
+                let Some(head) = new.head else {
+                    continue;
+                };
+                let mut chat = Chat::new(head.agent.clone(), head.folder.clone());
+                chat.learn(head);
+                chat.talk.learn(new.items, true);
+                self.chats.insert(new.key, chat);
+                continue;
+            };
+            if let Some(head) = new.head {
+                chat.learn(head);
+            }
+            chat.talk.learn(new.items, new.is_all);
+        }
+        for new in news.terminals {
+            let is_new = new.is_all || !self.terminals.contains_key(&new.number);
+            if is_new {
+                self.view.written.remove(&new.number);
+                let terminal = Terminal {
+                    command: new.command,
+                    exit: None,
+                    tail: Tail::new(None),
+                    pending: Vec::new(),
+                };
+                self.terminals.insert(new.number, terminal);
+            }
+            if let Some(terminal) = self.terminals.get_mut(&new.number) {
+                terminal.exit = new.exit;
+                terminal.tail.push(&new.data);
+                terminal.pending.extend(new.data);
+                // Nobody could read all of that, anyway.
+                if let Some(more @ 1..) = terminal.pending.len().checked_sub(pty::MOST_KEPT) {
+                    terminal.pending.drain(..more);
+                }
+            }
+        }
+        for number in &news.gone_terminals {
+            self.terminals.remove(number);
+        }
+        if let Some(links) = news.links {
+            self.links = links;
+        }
+        if let Some(asks) = news.asks {
+            // What was entered in those that are here already is only known here.
+            let old = std::mem::take(&mut self.asks);
+            let known = |new: Ask| old.iter().find(|a| a.id == new.id).cloned().unwrap_or(new);
+            self.asks = asks.into_iter().map(known).collect();
+        }
+        if let Some(agents) = news.agents {
+            self.agents = agents;
+            self.offer_agents();
+        }
+        if news.has_login {
+            self.show_login(news.login);
+        }
+        self.login_data.extend(news.login_data);
+        // From here on, there can be other news in between.
+        if self
+            .current
+            .is_some_and(|key| !self.chats.contains_key(&key))
+        {
+            self.choose(None);
+        }
+        if let Some(drafts) = self.drafts.take() {
+            self.begin_with(drafts);
+        }
+        for notice in news.notices {
+            self.heed(notice);
+        }
+        self.look();
+    }
+
+    /// Now it is known which sessions and agents there are.
+    fn begin_with(&mut self, drafts: Vec<(String, Vec<Prop>)>) {
+        for (id, props) in drafts {
+            self.restore_draft(&id, &props);
+        }
+        let folder = match &self.sheet {
+            Some(Sheet::New { folder, .. }) => Some(paths::from_text(folder)),
+            _ => None,
+        };
+        let folder = folder.filter(|f| !f.as_os_str().is_empty());
+        if self.is_open && (folder.is_some() || (self.chats.is_empty() && self.sheet.is_none())) {
+            self.new_session(folder);
+        }
+    }
+
+    /// The sheet for signing in, unless there is another one
+    fn show_login(&mut self, login: Option<Login>) {
+        let is_ours = matches!(
+            self.sheet,
+            Some(Sheet::SignIn { .. } | Sheet::Terminal { .. })
+        );
+        let Some(login) = login else {
+            if is_ours {
+                self.sheet = None;
+                self.focus("");
+            }
+            return;
+        };
+        if self.sheet.is_some() && !is_ours {
+            return;
+        }
+        // Another one is drawn from the beginning.
+        self.is_sheet_new |= match &self.sheet {
+            Some(Sheet::SignIn { link, .. }) => login.command.is_some() || *link != login.link,
+            _ => true,
+        };
+        self.login_data.clear();
+        let Login { link, error, .. } = login;
+        self.sheet = Some(match login.command {
+            Some(command) => Sheet::Terminal {
+                command,
+                has_app_cursor: false,
+            },
+            None => Sheet::SignIn {
+                link,
+                error,
+                is_waiting: login.is_waiting,
+            },
+        });
+    }
+
+    fn heed(&mut self, notice: Notice) {
+        match notice {
+            Notice::Tell(title, body) => self.tell(&title, &body),
+            Notice::Returned(key, messages) => {
+                let Some(chat) = self.chats.get_mut(&key) else {
+                    return;
+                };
+                for message in messages {
+                    let texts = [message.text.trim(), chat.draft.trim()];
+                    let texts: Vec<_> = texts.into_iter().filter(|t| !t.is_empty()).collect();
+                    chat.draft = texts.join("\n\n");
+                    chat.with.extend(message.with);
+                }
+                chat.renew_field();
+                self.keep_draft(key);
+            }
+            Notice::Show(key) => {
+                self.open();
+                if self.chats.contains_key(&key) {
+                    if matches!(self.sheet, Some(Sheet::New { .. })) {
+                        self.close_sheet();
+                    }
+                    self.choose(Some(key));
+                }
+            }
+        }
+    }
+
+    /// Tell the service about a session that was made here.
+    fn make(&mut self, key: u64) {
+        let has_service = !matches!(self.service, Service::Daemon(None));
+        let chat = self.chats.get_mut(&key);
+        let Some(chat) = chat.filter(|c| has_service && !c.is_known) else {
+            return;
+        };
+        chat.is_known = true;
+        let wish = Wish::Make {
+            key,
+            agent: chat.agent.clone(),
+            folder: chat.folder.clone(),
+            session: chat.session.clone(),
+        };
+        self.wish(wish);
+    }
+
+    fn begin(&mut self, key: u64) {
+        self.make(key);
+        self.wish(Wish::Begin(key));
+    }
+
+    /// Say which session someone looks at, if that has changed.
+    fn look(&mut self) {
+        let is_open = self.is_open && !self.is_minimized;
+        let looks = (self.current.filter(|_| is_open), is_open && self.is_active);
+        if self.looks != Some(looks) && !matches!(self.service, Service::Daemon(None)) {
+            self.looks = Some(looks);
+            self.wish(Wish::Look(looks.0, looks.1));
+        }
     }
 
     /// Those that new sessions can always be with
@@ -416,11 +699,6 @@ impl App {
         self.chats.get_mut(&self.current?)
     }
 
-    /// Whether someone looks at it
-    fn is_seen(&self, key: u64) -> bool {
-        self.is_open && self.is_active && !self.is_minimized && self.current == Some(key)
-    }
-
     fn is_busy(&self) -> bool {
         let is_it = |c: &Chat| matches!(c.state, State::Working | State::Starting);
         self.chats.values().any(is_it)
@@ -438,32 +716,6 @@ impl App {
         self.page(|page| page.put("notification", "note", &note));
     }
 
-    /// Say that an agent waits, if nobody looks at it.
-    fn announce(&mut self, ask: &Ask) {
-        if !self.settings.is("notify") {
-            return;
-        }
-        let Some(key) = ask.session.filter(|key| !self.is_seen(*key)) else {
-            return;
-        };
-        let Some(chat) = self.chats.get(&key) else {
-            return;
-        };
-        let title = format!(
-            "{} is waiting for your answer",
-            self.agent_name(&chat.agent)
-        );
-        let note = [
-            val("app", "Agents"),
-            val("app-id", APP),
-            val("summary", title),
-            val("body", format!("{}\n{}", chat.name(), ask.summary())),
-            flag("default"),
-        ];
-        self.notes.insert(key);
-        self.page(|page| page.put("notification", &format!("asks-{key}"), &note));
-    }
-
     // Windows
 
     fn open(&mut self) {
@@ -473,41 +725,50 @@ impl App {
         self.is_open = true;
         self.is_active = true;
         self.page(draw::window);
-        if self.chats.is_empty() {
+        // Before the service has said which sessions there are, nobody knows whether there is one.
+        if self.chats.is_empty() && self.drafts.is_none() {
             self.new_session(None);
         }
         if let Some(chat) = self.chat_mut() {
             chat.renew_field();
         }
         self.is_dirty = true;
+        self.look();
     }
 
     fn close(&mut self) {
-        self.is_open = false;
         self.settings.close(&self.out);
-        self.sheet = None;
+        self.close_sheet();
+        self.is_open = false;
         self.offers = None;
         self.view.reset();
         self.page(|page| {
             page.remove("menu", "bar");
             page.remove("app-window", "w");
         });
-        // Agents go on with what they do, and those that have nothing to do can go.
-        if !self.is_busy() {
-            self.is_ending = true;
+        // Agents go on with what they do without us.
+        let chats = self.chats.iter();
+        let drafts = chats.filter(|(_, c)| c.has_kept || !c.draft.is_empty());
+        let drafts: Vec<_> = drafts.map(|(key, c)| (*key, c.draft.clone())).collect();
+        for (key, draft) in drafts {
+            self.make(key);
+            self.wish(Wish::Draft(key, draft));
         }
+        self.is_ending = true;
     }
 
     fn draw(&mut self) {
         self.is_dirty = false;
-        self.show_tasks();
         if self.is_open {
             let mut page = Page::new(());
             draw::all(self, &mut page);
             page.send(&self.out);
         }
-        // They go on without a window, too.
         self.show_terminals();
+        if matches!(self.sheet, Some(Sheet::Terminal { .. })) {
+            let data = std::mem::take(&mut self.login_data);
+            self.show_output("login", &data);
+        }
     }
 
     /// Give a terminal what it should show. It goes only there, as nothing in it is a command for us.
@@ -535,61 +796,13 @@ impl App {
         }
     }
 
-    /// A `task` for each session that works
-    fn show_tasks(&mut self) {
-        let works = |c: &Chat| c.state == State::Working && c.since.elapsed() >= MOMENT;
-        let mut new = BTreeMap::new();
-        for (key, chat) in self.chats.iter().filter(|(_, c)| works(c)) {
-            let waits = self.asks.iter().find(|a| a.session == Some(*key));
-            let status = match (waits, chat.talk.doing()) {
-                (Some(ask), _) => ask.summary(),
-                (None, Some(tool)) => words::line(&tool.title, 120),
-                (None, None) => String::new(),
-            };
-            let state = if waits.is_some() {
-                "waiting"
-            } else {
-                "running"
-            };
-            let title = format!("{}: {}", self.agent_name(&chat.agent), chat.name());
-            let props = vec![
-                val("title", title),
-                val("status", status),
-                val("state", state),
-                val("app-id", APP),
-                val("can", "cancel"),
-                flag("default"),
-            ];
-            new.insert(*key, props);
-        }
-        let old = std::mem::take(&mut self.tasks);
-        let has_ask = |key: &u64| self.asks.iter().any(|a| a.session == Some(*key));
-        let (notes, gone) = std::mem::take(&mut self.notes)
-            .into_iter()
-            .partition::<BTreeSet<u64>, _>(has_ask);
-        self.notes = notes;
-        self.page(|page| {
-            for key in old.keys().filter(|k| !new.contains_key(*k)) {
-                page.remove("task", &format!("task-{key}"));
-            }
-            for (key, props) in new.iter().filter(|(k, p)| old.get(*k) != Some(*p)) {
-                page.put("task", &format!("task-{key}"), props);
-            }
-            for key in gone {
-                page.remove("notification", &format!("asks-{key}"));
-            }
-        });
-        self.tasks = new;
-    }
-
     fn close_sheet(&mut self) {
         match self.sheet.take() {
-            Some(Sheet::SignIn { link, .. }) => self.cancel_sign_in(link),
+            Some(Sheet::SignIn { .. } | Sheet::Terminal { .. }) => self.wish(Wish::NoSignIn),
             Some(_) => {}
             None => return,
         }
         self.is_dirty = true;
-        self.tidy_links();
         self.focus("");
     }
 
@@ -631,23 +844,7 @@ impl App {
             chat.is_unread = false;
         }
         self.is_dirty = true;
-    }
-
-    /// One that there was, unless it is there already
-    fn remember(&mut self, known: Known) {
-        let is_it = |c: &&mut Chat| c.agent == known.agent && c.session.as_ref() == Some(&known.id);
-        if let Some(chat) = self.chats.values_mut().find(is_it) {
-            if chat.title.is_empty() {
-                chat.title = known.title;
-            }
-            return;
-        }
-        self.next += 1;
-        let mut chat = Chat::new(known.agent, known.folder);
-        chat.session = Some(known.id);
-        chat.title = known.title;
-        chat.time = known.time;
-        self.chats.insert(self.next, chat);
+        self.look();
     }
 
     /// Ask with which agent, and where.
@@ -670,9 +867,14 @@ impl App {
         });
     }
 
+    /// A number that no other session has, also not one that the service has and we don't know yet
+    fn new_key(&self) -> u64 {
+        let last = self.chats.keys().last().map_or(1, |key| key + 1);
+        last.max(u64::try_from(milliseconds()).unwrap_or(1))
+    }
+
     fn start(&mut self, agent: String, folder: PathBuf) {
-        self.next += 1;
-        let key = self.next;
+        let key = self.new_key();
         self.chats.insert(key, Chat::new(agent, folder));
         self.choose(Some(key));
         self.add_shared();
@@ -703,6 +905,10 @@ impl App {
     }
 
     fn send(&mut self) {
+        // What someone has written isn't lost.
+        if matches!(self.service, Service::Daemon(None)) {
+            return self.tell(NO_SERVICE, "");
+        }
         let Some(key) = self.current else {
             return;
         };
@@ -717,12 +923,12 @@ impl App {
             chat.draft = message.text;
             return;
         }
-        chat.queue.push(message);
         chat.renew_field();
         self.offers = None;
         self.view.follow();
         self.keep_draft(key);
-        self.pump(key);
+        self.make(key);
+        self.wish(Wish::Send(key, message));
         self.focus("");
     }
 
@@ -804,20 +1010,24 @@ impl App {
     }
 
     fn restore_draft(&mut self, id: &str, props: &[Prop]) {
+        if let Some(drafts) = &mut self.drafts {
+            return drafts.push((id.to_owned(), props.to_vec()));
+        }
         self.page(|page| page.remove("state", id));
         let text = |name: &str| get(props, name).unwrap_or_default().to_owned();
         let (agent, session, draft) = (text("agent"), get(props, "session"), text("text"));
-        let is_it = |c: &Chat| c.agent == agent && c.session.as_deref() == session;
-        let found = self
-            .chats
-            .iter()
-            .find(|(_, c)| session.is_some() && is_it(c));
-        let key = found.map(|(key, _)| *key).unwrap_or_else(|| {
-            self.next += 1;
+        let old: Option<u64> = id.rsplit('-').next().and_then(|key| key.parse().ok());
+        let is_it = |(key, c): &(&u64, &Chat)| {
+            let is_same = session.is_some() && c.session.as_deref() == session;
+            c.agent == agent && (is_same || (c.is_known && Some(**key) == old))
+        };
+        let found = self.chats.iter().find(is_it).map(|(key, _)| *key);
+        let key = found.unwrap_or_else(|| {
+            let key = self.new_key();
             let mut chat = Chat::new(agent.clone(), text("folder").into());
             chat.session = session.map(str::to_owned);
-            self.chats.insert(self.next, chat);
-            self.next
+            self.chats.insert(key, chat);
+            key
         });
         if let Some(chat) = self.chats.get_mut(&key) {
             chat.draft = draft;
@@ -828,29 +1038,6 @@ impl App {
         }
         self.choose(Some(key));
         self.keep_draft(key);
-    }
-
-    fn save(&mut self) {
-        let known = |c: &Chat| {
-            Some(Known {
-                agent: c.agent.clone(),
-                id: c.session.clone()?,
-                folder: c.folder.clone(),
-                title: c.title.clone(),
-                time: c.time,
-            })
-        };
-        // Those in which nothing was said yet aren't worth it.
-        let is_used = |c: &&Chat| !c.title.is_empty();
-        let all: Vec<_> = self
-            .chats
-            .values()
-            .filter(is_used)
-            .filter_map(known)
-            .collect();
-        self.store.save_sessions(&all);
-        self.saved = Instant::now();
-        self.is_unsaved = false;
     }
 
     /// In groups by folder and agent. What was used last comes first.
@@ -1098,6 +1285,32 @@ impl App {
                     self.open_sheet(Sheet::Address(address));
                 }
             }
+            Some(Asked::News) => {
+                let news = get(props, "data").map(serde_json::from_str::<News>);
+                match news {
+                    Some(Ok(news)) => {
+                        self.learn(news);
+                        self.ask_news();
+                    }
+                    // Another version of the service, or none at all
+                    other => {
+                        if let Some(Err(e)) = other {
+                            tracing::error!("can't read the news: {e}");
+                        }
+                        self.known = 0;
+                        self.retries = Some(Instant::now() + LATER);
+                    }
+                }
+            }
+            Some(Asked::Wish) => {
+                if let Some(e) = get(props, "error") {
+                    tracing::warn!("the service didn't do something: {e}");
+                    self.tell(
+                        "That couldn’t be done",
+                        "The service for agents didn’t answer.",
+                    );
+                }
+            }
             Some(Asked::Nothing) | None => {}
         }
         self.is_dirty = true;
@@ -1121,7 +1334,7 @@ impl App {
                     return false;
                 };
                 let (agent, folder) = (chat.agent.clone(), chat.folder.clone());
-                self.list_earlier(&agent, Some(folder));
+                self.wish(Wish::Earlier(agent, folder));
             }
             "attach" => {
                 if self.current.is_none() {
@@ -1135,9 +1348,10 @@ impl App {
                 let Some(key) = self.current else {
                     return false;
                 };
-                self.let_go(key);
                 self.page(|page| page.remove("state", &format!("draft-{key}")));
                 self.choose(None);
+                self.chats.remove(&key);
+                self.wish(Wish::Forget(key));
             }
             "close" => self.close(),
             "copy-answer" => {
@@ -1163,7 +1377,7 @@ impl App {
                 let Some(key) = self.current else {
                     return false;
                 };
-                self.stop(key);
+                self.wish(Wish::Stop(key));
             }
             "go-on" => {
                 let Some(key) = self.current else {
@@ -1193,13 +1407,13 @@ impl App {
                     return false;
                 };
                 self.sheet = None;
-                self.sign_in(link);
+                self.wish(Wish::SignIn(link));
             }
             "sign-out" => {
                 let Some(link) = self.chat().and_then(|c| c.link) else {
                     return false;
                 };
-                self.sign_out(link);
+                self.wish(Wish::SignOut(link));
             }
             "add" => self.open_sheet(Sheet::Add {
                 name: String::new(),
@@ -1295,7 +1509,6 @@ impl App {
                 self.close_sheet();
                 self.copy(address, seat);
             }
-            ("yes", Some(Sheet::Quit)) => self.is_ending = true,
             ("add" | "registry", _) => {
                 self.act(name, seat);
             }
@@ -1317,9 +1530,8 @@ impl App {
 
     fn save_agents(&mut self) {
         self.offer_agents();
-        if let Err(e) = self.store.save_agents(&self.agents) {
-            self.tell("The list of agents can’t be saved", &e.to_string());
-        }
+        let own = self.agents.iter().filter(|a| a.is_own).cloned();
+        self.wish(Wish::Agents(own.collect()));
     }
 
     /// Returns whether it was handled.
@@ -1349,14 +1561,8 @@ impl App {
                 self.open();
                 return self.act(get(props, "name").unwrap_or_default(), seat);
             }
-            ("main", "quit") => {
-                if !self.is_busy() {
-                    self.is_ending = true;
-                    return true;
-                }
-                self.open();
-                self.open_sheet(Sheet::Quit);
-            }
+            // Agents go on with what they do. Whoever wants to stop them can do that, also in the list of tasks.
+            ("main", "quit") => self.close(),
             ("note", "close" | "activate") => {
                 self.page(|page| page.remove("notification", "note"));
             }
@@ -1364,11 +1570,7 @@ impl App {
             ("w", "configure") => {
                 self.is_active = has(props, "active");
                 self.is_minimized = has(props, "minimized");
-                if let Some(key) = self.current.filter(|key| self.is_seen(*key))
-                    && let Some(chat) = self.chats.get_mut(&key)
-                {
-                    chat.is_unread = false;
-                }
+                self.look();
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", "w", &size));
@@ -1376,7 +1578,6 @@ impl App {
             }
             ("w", "activate") => self.focus(seat),
             ("sheet", "close") => self.close_sheet(),
-            ("sure", "press") => self.sheet_act(Answer::of(props).button, seat),
             ("sheet", "configure") => {
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -1460,22 +1661,6 @@ impl App {
         match (start, kind) {
             ("do" | "menu", "press" | "activate") => return self.act(rest, seat),
             ("sheet", "press") => self.sheet_act(rest, seat),
-            ("asks", "activate") => {
-                self.open();
-                self.choose(at(0).filter(|key| self.chats.contains_key(key)));
-                let seat = [val("seat", seat)];
-                self.page(|page| page.message("activate", "w", &seat));
-            }
-            ("asks", "close") => {
-                let key = at(0).unwrap_or(0);
-                self.notes.remove(&key);
-                self.page(|page| page.remove("notification", id));
-            }
-            ("task", "activate") => {
-                self.open();
-                self.choose(at(0).filter(|key| self.chats.contains_key(key)));
-            }
-            ("task", "cancel") => self.stop(at(0).unwrap_or(0)),
             ("say", "input") => {
                 let (Some(key), Some(round)) = (at(0), at(1)) else {
                     return false;
@@ -1507,6 +1692,7 @@ impl App {
                     return false;
                 };
                 let knob = self.chat().and_then(|c| c.talk.knobs.get(i));
+                let name = knob.and_then(|k| k.id.clone());
                 let new = match knob.map(|k| &k.setting) {
                     Some(Setting::One { choices, .. }) => {
                         let chosen = value.parse().ok().and_then(|i: usize| choices.get(i));
@@ -1519,7 +1705,7 @@ impl App {
                     None => None,
                 };
                 if let Some(new) = new {
-                    self.set_knob(key, i, &new);
+                    self.wish(Wish::Set(key, name, new));
                 }
             }
             ("plans", "pointerdown") => {
@@ -1566,7 +1752,7 @@ impl App {
             ("fch", "change") => self.check(at(0).unwrap_or(0), place(1), place(2), is_on(props)),
             ("way", "press") => {
                 if let Some(Sheet::SignIn { link, .. }) = self.sheet {
-                    self.sign_in_with(link, place(0));
+                    self.wish(Wish::SignInWith(link, place(0)));
                 }
             }
             ("unadd", "press") => {
@@ -1582,14 +1768,8 @@ impl App {
             ("tty", "grid") => {
                 let size = |name| number(props, name).unwrap_or(0.0).clamp(1.0, 1000.0) as u16;
                 let (cols, rows) = (size("cols"), size("rows"));
-                match (&self.sheet, at(0)) {
-                    (Some(Sheet::Terminal { pty, .. }), None) => pty.resize(cols, rows),
-                    (_, Some(number)) => {
-                        if let Some(terminal) = self.terminals.get(&number) {
-                            terminal.resize(cols, rows);
-                        }
-                    }
-                    _ => {}
+                if rest == "login" || at(0).is_some() {
+                    self.wish(Wish::Resize(at(0), cols, rows));
                 }
             }
             ("tty", "mode") if rest == "login" => {
@@ -1598,28 +1778,56 @@ impl App {
                 }
             }
             ("term", "keydown") => {
-                let Some(Sheet::Terminal {
-                    pty,
-                    has_app_cursor,
-                    ..
-                }) = &self.sheet
-                else {
+                let Some(Sheet::Terminal { has_app_cursor, .. }) = &self.sheet else {
                     return false;
                 };
                 let Some(data) = pty::key(props, *has_app_cursor) else {
                     return false;
                 };
-                pty.write(data);
+                self.wish(Wish::Type(data));
             }
             ("term", "textinput") => {
-                if let Some(Sheet::Terminal { pty, .. }) = &self.sheet {
+                if matches!(self.sheet, Some(Sheet::Terminal { .. })) {
                     let text = get(props, "text").unwrap_or_default();
-                    pty.write(text.replace('\n', "\r").into_bytes());
+                    self.wish(Wish::Type(text.replace('\n', "\r").into_bytes()));
                 }
             }
             _ => return false,
         }
         true
+    }
+
+    /// Someone has filled in something.
+    fn entered(&mut self, id: u64, at: usize, entered: Entered) {
+        let ask = self.asks.iter_mut().find(|a| a.id == id);
+        if let Some(asks::About::Form { fields, .. }) = ask.map(|a| &mut a.about)
+            && let Some(field) = fields.get_mut(at)
+        {
+            field.entered = entered;
+        }
+    }
+
+    /// Someone has pressed one of the buttons of what an agent asks. The service does what is allowed.
+    fn answer(&mut self, id: u64, choice: usize) {
+        let Some(ask) = self.asks.iter().find(|a| a.id == id) else {
+            return;
+        };
+        let mut entered = Vec::new();
+        match &ask.about {
+            asks::About::Form { fields, .. } if choice == 0 => {
+                if let Err(e) = asks::content(fields) {
+                    self.form_error = Some((id, e));
+                    return;
+                }
+                entered = fields.iter().map(|f| f.entered.clone()).collect();
+            }
+            asks::About::Website { address, .. } if choice == 0 => {
+                let address = address.clone();
+                self.open_website(&address);
+            }
+            _ => {}
+        }
+        self.wish(Wish::Answer(id, choice, entered));
     }
 
     /// One of several in a form
@@ -1745,6 +1953,7 @@ impl App {
             }
             Command::Upsert { kind, id, props } => match &*kind {
                 "opener" => self.opener = Some(id.to_string()),
+                news::TYPE => self.set_service(Some(id.to_string())),
                 "clipboard" => self.clipboard(&id, &props),
                 "state" => self.restore_draft(&id, &props),
                 _ => {}
@@ -1753,6 +1962,7 @@ impl App {
                 self.clips.retain(|_, (clip, _)| *clip != *id);
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Destroy { kind, .. } if kind == news::TYPE => self.set_service(None),
             _ => {}
         }
     }
@@ -1773,19 +1983,16 @@ impl App {
     }
 
     fn input(&mut self, input: Input) {
-        self.is_unsaved = true;
         match input {
             Input::Commands(commands) => {
                 return commands.into_iter().for_each(|c| self.command(c));
             }
-            Input::Agent(link, event) => self.agent_event(link, event),
-            Input::Output(number, output) => self.output(number, output),
-            Input::SignIn(link, output) => {
-                // What it writes needs a place first.
-                if self.is_sheet_new {
-                    self.draw();
+            #[cfg(test)]
+            Input::Happening(what) => {
+                if let Service::Here(engine) = &mut self.service {
+                    engine.hear(what);
                 }
-                self.sign_in_output(link, output);
+                self.ask_news();
             }
             Input::Files(folder, files) => {
                 self.files.insert(folder, (Instant::now(), Arc::new(files)));
@@ -1799,20 +2006,14 @@ impl App {
             Input::End => self.is_ending = true,
         }
         self.is_dirty = true;
-        // It only went on for what was still to be done.
-        if !self.is_open && !self.is_busy() {
-            self.is_ending = true;
-        }
     }
 
     /// How long nothing has to be done
     fn wait(&self, drawn: Instant) -> Duration {
         if self.is_dirty {
             FRAME.saturating_sub(drawn.elapsed())
-        } else if self.is_busy() {
+        } else if self.is_busy() || self.retries.is_some() {
             Duration::from_secs(1)
-        } else if self.is_unsaved {
-            SAVED
         } else {
             Duration::from_secs(3600)
         }
@@ -1821,8 +2022,8 @@ impl App {
     fn tick(&mut self) {
         // How long it works is shown.
         self.is_dirty |= self.is_busy();
-        if self.is_unsaved && self.saved.elapsed() >= SAVED {
-            self.save();
+        if self.retries.is_some_and(|time| time <= Instant::now()) {
+            self.ask_news();
         }
     }
 }
@@ -1839,7 +2040,7 @@ fn main() {
     let (sender, inputs) = mpsc::channel();
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "agents".into());
     let out = SharedOut::new(io::stdout());
-    let mut app = App::new(out, client, sender.clone(), Store::folder());
+    let mut app = App::new(out, client, sender.clone(), Service::Daemon(None));
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         let _ = sender.send(Input::End);
@@ -1870,7 +2071,6 @@ fn main() {
             drawn = Instant::now();
         }
     }
-    app.save();
 }
 
 #[cfg(test)]

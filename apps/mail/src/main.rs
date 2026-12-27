@@ -186,6 +186,8 @@ enum Asked {
     File,
     Saved,
     Open,
+    /// A summary, which the writing tools show by themselves
+    Summary,
     /// A new draft, and the files that it gets
     Begin(Vec<String>),
     /// One that is opened again
@@ -216,6 +218,8 @@ struct Mail {
     service: Option<(String, String)>,
     contacts: Option<String>,
     opener: Option<String>,
+    /// What can summarize mails, if someone has turned that on
+    writing: Option<String>,
     tree: ObjectTree,
     accounts: Vec<Account>,
     folders: Vec<Folder>,
@@ -289,6 +293,7 @@ impl Mail {
     fn new(out: SharedOut, client: String, now: Zoned) -> Self {
         out.batch(|em| {
             em.observe_many(&["mail", "mail-account", "mail-folder", "contacts", "opener"])?;
+            em.observe_many(&["writing-tools"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Mail", &settings::CARDS);
@@ -304,6 +309,7 @@ impl Mail {
             service: None,
             contacts: None,
             opener: None,
+            writing: None,
             tree: ObjectTree::new(),
             accounts: Vec::new(),
             folders: Vec::new(),
@@ -617,6 +623,9 @@ impl Mail {
             |tree: &ObjectTree, kind: &str| tree.objects_of_type(kind).pop().map(|o| o.id.clone());
         self.opener = first(&self.tree, "opener");
         self.contacts = first(&self.tree, "contacts");
+        let writing = self.tree.objects_of_type("writing-tools").into_iter();
+        let mut writing = writing.filter(|o| o.props.contains_key("available"));
+        self.writing = writing.next().map(|o| o.id.clone());
         let service = self.tree.objects_of_type("mail").pop();
         let service = service.map(|s| (s.id.clone(), text(s, "version").to_owned()));
         let accounts = self.tree.objects_of_type("mail-account").into_iter();
@@ -790,6 +799,17 @@ impl Mail {
                     error => error,
                 };
                 self.tell("This item couldn’t be opened", error);
+            }
+            Asked::Summary => {
+                let why = match error {
+                    "cancelled" | "empty" => return,
+                    "too-long" => "It’s too long.",
+                    "off" => "Writing tools are turned off in Settings.",
+                    _ => {
+                        "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+                    }
+                };
+                self.tell("The message couldn’t be summarized", why);
             }
             Asked::File => self.tell("The attachment couldn’t be opened", error),
             Asked::Saved => self.tell("The attachment couldn’t be saved", error),
@@ -1387,6 +1407,14 @@ impl Mail {
                     Asked::Begin(Vec::new()),
                 );
             }
+            "summarize" => {
+                let text = self.open.as_ref().map(|o| o.text.clone());
+                if let (Some(text), Some(writing)) = (text, self.writing.clone()) {
+                    let mut props = vec![val("action", "summarize"), val("text", text)];
+                    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                    self.ask_who(&writing, "write", &props, Asked::Summary);
+                }
+            }
             "edit" => {
                 let ids = self.chosen.clone();
                 ids.iter().for_each(|id| self.edit_draft(id));
@@ -1911,7 +1939,12 @@ impl Mail {
             | Command::Destroy { kind, .. } => {
                 matches!(
                     &**kind,
-                    "mail" | "mail-account" | "mail-folder" | "contacts" | "opener"
+                    "mail"
+                        | "mail-account"
+                        | "mail-folder"
+                        | "contacts"
+                        | "opener"
+                        | "writing-tools"
                 )
             }
             _ => false,

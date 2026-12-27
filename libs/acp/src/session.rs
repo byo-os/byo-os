@@ -4,6 +4,7 @@
 
 use std::path::PathBuf;
 
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::words;
@@ -14,14 +15,14 @@ const LONGEST: usize = 2 << 20;
 /// So many things that were said or done are kept.
 const MOST_ITEMS: usize = 5000;
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Picture {
     pub kind: String,
     /// In base64
     pub data: String,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Piece {
     Text(String),
     Picture(Picture),
@@ -37,7 +38,7 @@ pub enum Piece {
     Terminal(String),
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum Status {
     #[default]
     Pending,
@@ -65,7 +66,7 @@ impl Status {
 }
 
 /// Something that the agent does
-#[derive(Debug, Clone, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Tool {
     pub id: String,
     pub title: String,
@@ -192,7 +193,7 @@ fn piece(value: &Value) -> Option<Piece> {
     })
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Content {
     /// What someone has asked, and what was attached to it
     Question {
@@ -209,7 +210,7 @@ pub enum Content {
     Note(String, bool),
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Item {
     pub id: u64,
     /// Another one whenever it has changed
@@ -222,6 +223,24 @@ pub struct Item {
 }
 
 impl Item {
+    /// About how many bytes it has
+    pub(crate) fn size(&self) -> usize {
+        let piece = |p: &Piece| match p {
+            Piece::Text(text) | Piece::Terminal(text) => text.len(),
+            Piece::Picture(picture) => picture.data.len(),
+            Piece::Link(name, uri) => name.len() + uri.len(),
+            Piece::Diff { old, new, .. } => old.as_ref().map_or(0, String::len) + new.len(),
+        };
+        let pieces = |all: &[Piece]| all.iter().map(piece).sum::<usize>();
+        100 + match &self.content {
+            Content::Question { text, .. } | Content::Thought(text) | Content::Note(text, _) => {
+                text.len()
+            }
+            Content::Answer { text, pieces: all } => text.len() + pieces(all),
+            Content::Tool(tool) => pieces(&tool.pieces) + 1000,
+        }
+    }
+
     pub fn shows_all(&self) -> bool {
         self.is_open.unwrap_or(match &self.content {
             Content::Tool(tool) => tool.is_interesting(),
@@ -230,20 +249,20 @@ impl Item {
     }
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Step {
     pub text: String,
     pub status: Status,
     pub is_important: bool,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Plan {
     Steps(Vec<Step>),
     Text(String),
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Offer {
     pub name: String,
     pub about: String,
@@ -254,14 +273,14 @@ pub struct Offer {
 /// What can be chosen: a value, its name and what it means
 pub type Choice = (String, String, String);
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Setting {
     One { value: String, choices: Vec<Choice> },
     Flag(bool),
 }
 
 /// An option of the session, such as the model
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Knob {
     /// `None` is for the modes that older agents have.
     pub id: Option<String>,
@@ -270,7 +289,7 @@ pub struct Knob {
     pub setting: Setting,
 }
 
-#[derive(Debug, Clone, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Usage {
     pub used: u64,
     pub size: u64,
@@ -292,6 +311,8 @@ pub struct Talk {
     /// The next message is a new one, even if it is of the same kind as the last.
     is_new: bool,
     next: u64,
+    /// How often items were taken away
+    cuts: u64,
 }
 
 fn steps(value: &Value) -> Vec<Step> {
@@ -405,8 +426,71 @@ impl Talk {
         });
         if self.items.len() > MOST_ITEMS {
             self.items.drain(..MOST_ITEMS / 10);
+            self.cuts += 1;
         }
         self.next
+    }
+
+    /// Everything is told again.
+    pub fn clear(&mut self) {
+        self.items.clear();
+        self.plans.clear();
+        self.cuts += 1;
+    }
+
+    /// Without the last question, and what came after it
+    pub fn take_back(&mut self) {
+        self.cuts += 1;
+        while let Some(item) = self.items.pop() {
+            if matches!(item.content, Content::Question { .. }) {
+                break;
+            }
+        }
+    }
+
+    pub fn cuts(&self) -> u64 {
+        self.cuts
+    }
+
+    /// It is another one after each change of an item.
+    pub fn version(&self) -> u64 {
+        self.next
+    }
+
+    /// Items that have changed since then, the oldest change first, and up to which version these are. There are
+    /// more if it would be much more than `most` bytes.
+    pub fn changes(&self, since: u64, most: usize) -> (Vec<Item>, u64) {
+        let mut new: Vec<&Item> = self.items.iter().filter(|i| i.version > since).collect();
+        new.sort_unstable_by_key(|i| i.version);
+        let (mut all, mut size, mut version) = (Vec::new(), 0, since);
+        for item in new {
+            if size > most {
+                return (all, version);
+            }
+            size += item.size();
+            version = item.version;
+            all.push(item.clone());
+        }
+        (all, self.next)
+    }
+
+    /// The other side of that: these are from the `Talk` of someone else.
+    pub fn learn(&mut self, items: Vec<Item>, is_all: bool) {
+        if is_all {
+            self.items.clear();
+        }
+        for mut item in items {
+            // Versions are our own, as something may have been opened here in the meantime.
+            self.next = self.next.max(item.id) + 1;
+            item.version = self.next;
+            match self.items.binary_search_by_key(&item.id, |i| i.id) {
+                Ok(at) => {
+                    item.is_open = self.items[at].is_open;
+                    self.items[at] = item;
+                }
+                Err(at) => self.items.insert(at, item),
+            }
+        }
     }
 
     pub fn ask(&mut self, text: String, with: Vec<String>) {
@@ -677,6 +761,36 @@ mod tests {
     fn say(talk: &mut Talk, kind: &str, text: &str) {
         let content = json!({"type": "text", "text": text});
         talk.update(&json!({"sessionUpdate": kind, "content": content}));
+    }
+
+    #[test]
+    fn telling_someone_else() {
+        let mut talk = Talk::default();
+        talk.ask("Hi".into(), vec![]);
+        say(&mut talk, "agent_message_chunk", "Hel");
+        let mut other = Talk::default();
+        let (items, version) = talk.changes(0, usize::MAX);
+        let items: Vec<Item> =
+            serde_json::from_str(&serde_json::to_string(&items).unwrap()).unwrap();
+        other.learn(items, true);
+        assert_eq!(other.to_text(), talk.to_text());
+        let answer = other.items[1].id;
+        other.change(answer, |i| i.is_open = Some(true));
+        let old = other.items[1].version;
+        say(&mut talk, "agent_message_chunk", "lo");
+        let (items, version) = talk.changes(version, usize::MAX);
+        assert_eq!(items.len(), 1);
+        other.learn(items, false);
+        assert_eq!(other.last_answer(), Some("Hello"));
+        assert!(other.items[1].is_open == Some(true) && other.items[1].version > old);
+        assert!(talk.changes(version, usize::MAX).0.is_empty());
+        // Only as much as wanted, but at least one
+        let (items, version) = talk.changes(0, 0);
+        assert_eq!((items.len(), items[0].id), (1, 1));
+        assert_eq!(talk.changes(version, 0).0.len(), 1);
+        let cuts = talk.cuts();
+        talk.take_back();
+        assert!(talk.items.is_empty() && talk.cuts() > cuts);
     }
 
     #[test]

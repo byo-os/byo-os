@@ -28,7 +28,7 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "notify",
                 "true",
-                "Notify when an agent is waiting",
+                "Notify when an agent is done or waiting",
                 "Only if its session isn’t visible",
                 Control::Switch,
             ),

@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use byo_kit::out::base64;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 /// So many files of a folder can be found.
@@ -14,11 +15,11 @@ const MOST_FILES: usize = 20_000;
 /// Larger pictures are only mentioned.
 const LARGEST_PICTURE: u64 = 5 << 20;
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Attachment {
-    File(PathBuf),
+    File(#[serde(with = "crate::news::lossy")] PathBuf),
     /// One that was pasted: its type, and what is in it
-    Picture(String, Vec<u8>),
+    Picture(String, #[serde(with = "crate::news::bytes")] Vec<u8>),
 }
 
 impl Attachment {
@@ -30,7 +31,7 @@ impl Attachment {
     }
 }
 
-#[derive(Debug, Clone, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Message {
     pub text: String,
     pub with: Vec<Attachment>,

@@ -1,4 +1,6 @@
-//! What is different between two texts, line by line.
+//! What is different between two texts, line by line or word by word.
+
+use std::ops::Range;
 
 /// Lines around a change that are shown, too
 const AROUND: usize = 3;
@@ -125,9 +127,122 @@ pub fn diff(old: &str, new: &str) -> Diff {
     out
 }
 
+/// Words, and each sign and space between them
+fn words(text: &str) -> Vec<&str> {
+    // Those of Chinese and Japanese have no spaces between them.
+    let is_letter = |c: char| (c.is_alphanumeric() && c < '\u{2e80}') || matches!(c, '\'' | '’');
+    let mut all = Vec::new();
+    let mut start = 0;
+    for (at, c) in text.char_indices() {
+        if !is_letter(c) {
+            all.extend((start < at).then(|| &text[start..at]));
+            start = at + c.len_utf8();
+            all.push(&text[at..start]);
+        }
+    }
+    all.extend((start < text.len()).then(|| &text[start..]));
+    all
+}
+
+/// The two texts in parts that are in both, or only in one of them. What is left out comes before what is there
+/// instead of it.
+pub fn by_word(old: &str, new: &str) -> Vec<(Kind, String)> {
+    let (old, new) = (words(old), words(new));
+    let (mut i, mut j) = (0, 0);
+    let mut all: Vec<(Kind, String)> = Vec::new();
+    // What is new since the last word that is in both
+    let mut added = String::new();
+    let add = |all: &mut Vec<(Kind, String)>, kind, text: &str| match all.last_mut() {
+        Some((last, before)) if *last == kind => before.push_str(text),
+        _ => all.push((kind, text.to_owned())),
+    };
+    for kind in compare(&old, &new) {
+        match kind {
+            Kind::Old => add(&mut all, kind, old[i]),
+            Kind::New => added += new[j],
+            Kind::Same => {
+                if !added.is_empty() {
+                    add(&mut all, Kind::New, &std::mem::take(&mut added));
+                }
+                add(&mut all, kind, old[i]);
+            }
+        }
+        i += usize::from(kind != Kind::New);
+        j += usize::from(kind != Kind::Old);
+    }
+    if !added.is_empty() {
+        add(&mut all, Kind::New, &added);
+    }
+    all
+}
+
+/// What has to be replaced to make the new text out of the old one: where, in characters of the old one, and what
+/// comes there. From start to end.
+pub fn edits(old: &str, new: &str) -> Vec<(Range<usize>, String)> {
+    let mut all: Vec<(Range<usize>, String)> = Vec::new();
+    let mut at = 0;
+    for (kind, text) in by_word(old, new) {
+        let count = text.chars().count();
+        match kind {
+            Kind::Same => at += count,
+            Kind::Old => {
+                all.push((at..at + count, String::new()));
+                at += count;
+            }
+            Kind::New => match all.last_mut() {
+                Some((range, there)) if range.end == at && there.is_empty() => *there = text,
+                _ => all.push((at..at, text)),
+            },
+        }
+    }
+    all
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn word_by_word() {
+        assert_eq!(
+            words("I’m  a b, 中文"),
+            ["I’m", " ", " ", "a", " ", "b", ",", " ", "中", "文"]
+        );
+        let part = |kind, text: &str| (kind, text.to_owned());
+        let all = by_word("This are a test", "This is a small test");
+        let expected = [
+            part(Kind::Same, "This "),
+            part(Kind::Old, "are"),
+            part(Kind::New, "is"),
+            part(Kind::Same, " a"),
+            part(Kind::New, " small"),
+            part(Kind::Same, " test"),
+        ];
+        assert_eq!(all, expected);
+        assert!(by_word("", "").is_empty());
+        assert_eq!(by_word("", "a b"), [part(Kind::New, "a b")]);
+    }
+
+    #[test]
+    fn replacing() {
+        let all = [
+            ("This are a test", "This is a small test"),
+            ("äöü ß 中文", "äöu ß 中国文"),
+            ("", "new"),
+            ("gone", ""),
+            ("a b c", "c b a"),
+            ("same", "same"),
+        ];
+        for (old, new) in all {
+            let mut text: Vec<char> = old.chars().collect();
+            for (range, with) in edits(old, new).into_iter().rev() {
+                text.splice(range, with.chars());
+            }
+            assert_eq!(text.into_iter().collect::<String>(), new);
+        }
+        assert!(edits("same", "same").is_empty());
+        assert_eq!(edits("a b", "a c"), [(2..3, "c".to_owned())]);
+    }
 
     /// As `diff -u` writes it
     fn show(old: &str, new: &str) -> String {

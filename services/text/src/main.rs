@@ -13,6 +13,7 @@ mod rich;
 mod spelling;
 mod verb;
 mod vim;
+mod writing;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
@@ -34,6 +35,7 @@ use crate::menu::Menu;
 use crate::spelling::Spelling;
 use crate::verb::{Keys, Verb};
 use crate::vim::{Copied, Input, Register};
+use crate::writing::Tools;
 
 /// Why the compositor was asked for the character at a point.
 struct Hit {
@@ -169,6 +171,7 @@ struct Daemon {
     /// What the standard Edit menu knows, by the field and seat
     actions: Vec<Actions>,
     next_actions: u64,
+    tools: Tools,
 }
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -247,6 +250,7 @@ impl Daemon {
             menus: HashMap::new(),
             actions: Vec::new(),
             next_actions: 0,
+            tools: Tools::default(),
         }
     }
 
@@ -264,6 +268,14 @@ impl Daemon {
             }
             Command::Destroy { kind, .. } if kind == "key-bindings" => {
                 self.set_keys(Keys::default())
+            }
+            Command::Upsert { kind, id, props } if kind == "writing-tools" => {
+                self.set_tools(&id, &props);
+                Ok(())
+            }
+            Command::Destroy { kind, id } if kind == "writing-tools" => {
+                self.set_tools(&id, &[]);
+                Ok(())
             }
             // Someone has copied something elsewhere.
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
@@ -332,6 +344,10 @@ impl Daemon {
                     let handled = self.menu_event(&kind, &id, &props)?.into();
                     return self.acknowledge(&kind, seq, handled);
                 }
+                if Self::is_problem(&id) {
+                    self.close_problem(&props)?;
+                    return self.acknowledge(&kind, seq, Handled::Yes);
+                }
                 if kind == EventKind::Change
                     && let id @ ("spelling" | "learned") = id.as_ref()
                 {
@@ -365,6 +381,12 @@ impl Daemon {
                 props,
                 ..
             } if kind == "text-hit" => self.hit(seq, &props),
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } if kind == "write" => self.take_answer(seq, &props),
             Command::Response {
                 kind: ResponseKind::Other(kind),
                 seq,
@@ -490,6 +512,7 @@ impl Daemon {
                     return Ok(());
                 };
                 self.prefixes.remove(&id_prefix(&id));
+                self.stop_tools(&id)?;
                 Emitter::new(&mut self.out).frame(|em| em.destroy("state", &field.state_id()))
             }
             _ => Ok(()),
@@ -1364,6 +1387,7 @@ impl Daemon {
                         }
                         None => field.editor.select_word(seat, position),
                     }
+                    self.tools.is_guess = true;
                 }
             }
             HitKind::Paragraph => field.editor.select_paragraph(seat, position),
@@ -1403,7 +1427,7 @@ fn main() {
                 #claim text-field
                 +setting spelling domain=text key=spelling default=auto
                 +setting learned domain=text key=learned default=""
-                #observe clipboard,key-bindings
+                #observe clipboard,key-bindings,writing-tools
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
             for name in verb::NAMES {

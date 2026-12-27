@@ -88,6 +88,7 @@ impl Test {
             "attachment" => matches!(asked, Asked::File | Asked::Saved),
             "paste" => matches!(asked, Asked::Dropped(..)),
             "search" => matches!(asked, Asked::Search(_)),
+            "write" => matches!(asked, Asked::Summary),
             "move" | "delete" => matches!(asked, Asked::Change(_)),
             _ => matches!(asked, Asked::Setup(..)),
         };
@@ -118,6 +119,27 @@ impl Test {
         self.0.tick(Instant::now() + Duration::from_secs(seconds));
         (self.1)()
     }
+}
+
+#[test]
+fn a_summary() {
+    let mut t = Test::new();
+    t.tea();
+    // Nobody has turned the writing tools on.
+    t.send("+writing-tools a:writing");
+    let out = t.send("!activate 0 menu-summarize");
+    assert!(!out.contains("?write"), "{out}");
+    t.send("+writing-tools a:writing available");
+    let out = t.send("!activate 1 menu-summarize");
+    assert!(
+        out.contains("?write") && out.contains("action=summarize") && out.contains("At five?"),
+        "{out}"
+    );
+    let out = t.reply("write", "error=cancelled");
+    assert!(!out.contains("summarized"), "{out}");
+    t.send("!activate 2 menu-summarize");
+    let out = t.reply("write", "error=too-long");
+    assert!(out.contains("couldn’t be summarized"), "{out}");
 }
 
 #[test]

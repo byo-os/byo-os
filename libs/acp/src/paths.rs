@@ -188,7 +188,7 @@ pub fn from_text(text: &str) -> PathBuf {
 }
 
 /// A folder for a test, which is gone with it
-#[cfg(test)]
+#[doc(hidden)]
 pub mod testing {
     use std::ops::Deref;
     use std::path::{Path, PathBuf};

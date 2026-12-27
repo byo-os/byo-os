@@ -652,6 +652,110 @@ fn vim_keys() {
     has(&t.event("keydown", "key=d"), "handled=false");
 }
 
+const TOOLS: &str =
+    "+writing-tools assistant:writing available provider=Ollama languages=\"German\\nFrench\"";
+
+/// Open the menu with the keyboard, and choose something in it.
+fn choose(t: &mut Test, name: &str) -> String {
+    t.event("keydown", "key=ContextMenu");
+    let out = t.send(&format!("!activate 0 app_-f-menu-{name} seat=c:s"));
+    t.send("!close 0 app_-f-menu reason=done");
+    out
+}
+
+#[test]
+fn writing_tools() {
+    let mut t = Test::new("default-value=\"one two\" multiline");
+    // Nobody has chosen who does it.
+    has_not(&t.event("keydown", "key=ContextMenu"), "Writing Tools");
+    t.send("!close 0 app_-f-menu reason=done");
+    t.send(TOOLS);
+    let out = t.event("keydown", "key=ContextMenu");
+    has(
+        &out,
+        "+menu-item app_-f-menu-writing label=\"Writing Tools\" {",
+    );
+    has(&out, "+menu-item app_-f-menu-write-to1 label=French");
+    t.send("!close 0 app_-f-menu reason=done");
+
+    // Nothing is selected, so it is about everything.
+    let out = choose(&mut t, "write-shorten");
+    has(
+        &out,
+        "?write 0 assistant:writing action=shorten text=\"one two\" seat=c:s can-replace can-insert at=",
+    );
+    has(&out, " index=7");
+    has_not(&t.send(".write 0 error=cancelled"), "!input");
+    choose(&mut t, "write-to0");
+    let out = t.send(".write 1 how=replace text=eins");
+    has(&out, "!input 0 app:f value=eins seat=c:s");
+    t.event("keydown", "key=z mod-ctrl");
+    assert_eq!(t.text(), "one two");
+
+    // Only what is selected
+    t.send(".select app:f from=4 to=7 seat=c:s");
+    has(
+        &choose(&mut t, "write-to0"),
+        "action=translate text=two seat=c:s language=German",
+    );
+    // It is somewhere else by now.
+    t.send(".select app:f from=0 to=0 seat=c:s");
+    t.event("textinput", "text=\"at \"");
+    t.send(".write 2 how=replace text=zwei");
+    assert_eq!(t.text(), "at one zwei");
+    // Nobody asked for this.
+    t.send(".write 2 how=replace text=drei");
+    assert_eq!(t.text(), "at one zwei");
+}
+
+#[test]
+fn writing_tools_dont_replace_something_else() {
+    let mut t = Test::new("default-value=\"one two\" multiline");
+    t.send(TOOLS);
+    t.send(".select app:f from=4 to=7 seat=c:s");
+    choose(&mut t, "write-rewrite");
+    t.event("keydown", "key=Backspace");
+    let out = t.send(".write 0 how=replace text=three");
+    assert_eq!(t.text(), "one ");
+    has(
+        &out,
+        "+alert writing-problem title=\"The text has changed\"",
+    );
+    let out = t.send("!press 0 writing-problem button=copy seat=c:s");
+    has(&out, "-alert writing-problem");
+    has(&out, "+clipboard copy");
+    // It is only looked at for something that is gone.
+    choose(&mut t, "write-summarize");
+    let out = t.send("-text-field app:f");
+    has(&out, ".stop assistant:writing seat=c:s");
+}
+
+#[test]
+fn where_writing_tools_are() {
+    let mut t = Test::new("default-value=secret purpose=password");
+    t.send(TOOLS);
+    has_not(&t.event("keydown", "key=ContextMenu"), "Writing Tools");
+    has_not(&choose(&mut t, "write-rewrite"), "?write");
+
+    let mut t = Test::new("value=\"only this\" read-only");
+    t.send(TOOLS);
+    let out = t.event("keydown", "key=ContextMenu");
+    has(&out, "label=Summarize");
+    has(&out, "label=German");
+    has_not(&out, "label=Rewrite");
+    t.send("!close 0 app_-f-menu reason=done");
+    has_not(&choose(&mut t, "write-summarize"), "can-replace");
+
+    // A word that is only selected because someone has clicked on it doesn't count.
+    let mut t = Test::new("default-value=\"one two\"");
+    t.send(TOOLS);
+    t.event("pointerdown", "button=2 client-x=9 client-y=8");
+    t.send(".text-hit 0 target=text:app_-f-t0 index=5");
+    let out = t.send("!activate 0 app_-f-menu-write-rewrite seat=c:s");
+    has(&out, "text=\"one two\"");
+    has_not(&out, "can-insert");
+}
+
 #[test]
 fn words_that_are_wrong() {
     let mut t = Test::new("default-value=\"wrod ok\"");

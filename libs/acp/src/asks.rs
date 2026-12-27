@@ -3,6 +3,7 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Value, json};
 
 use crate::rpc::Launch;
@@ -10,7 +11,7 @@ use crate::session::{Piece, Tool};
 use crate::words;
 
 /// What a `PermissionOption` does
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Kind {
     Allow,
     AllowAlways,
@@ -18,7 +19,7 @@ pub enum Kind {
     RejectAlways,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Choice {
     pub id: String,
     pub name: String,
@@ -52,7 +53,7 @@ impl Choice {
     }
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum About {
     /// It asks before it does something itself.
     Tool {
@@ -61,11 +62,13 @@ pub enum About {
     },
     /// It wants something from us that it doesn't get without asking.
     Read {
+        #[serde(with = "crate::news::lossy")]
         path: PathBuf,
         line: Option<u64>,
         limit: Option<u64>,
     },
     Write {
+        #[serde(with = "crate::news::lossy")]
         path: PathBuf,
         text: String,
         /// What is there now
@@ -88,7 +91,7 @@ pub enum About {
 }
 
 /// Something that waits. `request` is what the answer has to have as its ID.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Ask {
     pub id: u64,
     pub connection: u64,
@@ -217,7 +220,16 @@ pub fn input_of(tool: &Tool) -> Vec<(String, String)> {
 
 // -- Forms ----------------------------------------------------------------------
 
-#[derive(Debug, Clone, PartialEq)]
+/// JSON has no infinite numbers, so they are `null` there.
+fn least<'de, D: Deserializer<'de>>(from: D) -> Result<f64, D::Error> {
+    Ok(Option::deserialize(from)?.unwrap_or(f64::NEG_INFINITY))
+}
+
+fn most<'de, D: Deserializer<'de>>(from: D) -> Result<f64, D::Error> {
+    Ok(Option::deserialize(from)?.unwrap_or(f64::INFINITY))
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Shape {
     Text {
         least: usize,
@@ -225,7 +237,9 @@ pub enum Shape {
     },
     Number {
         is_whole: bool,
+        #[serde(deserialize_with = "least")]
         least: f64,
+        #[serde(deserialize_with = "most")]
         most: f64,
     },
     Flag,
@@ -238,7 +252,7 @@ pub enum Shape {
     },
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Entered {
     Text(String),
     Flag(bool),
@@ -246,7 +260,7 @@ pub enum Entered {
     Chosen(BTreeSet<usize>),
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Field {
     pub name: String,
     pub title: String,

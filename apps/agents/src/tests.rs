@@ -1,10 +1,11 @@
 use std::sync::mpsc::Receiver;
 
 use byo::parser::parse;
+use byo_acp::engine::{Engine, Tell};
+use byo_acp::paths::testing::Folder;
 use byo_kit::out::test_out;
 
 use super::*;
-use crate::paths::testing::Folder;
 
 /// It tells this program that it is the agent. The value is what it should do.
 const FAKE: &str = "BYO_AGENTS_FAKE";
@@ -71,7 +72,12 @@ mod fake {
                 let error = json!({"code": -32603, "message": "The network is down"});
                 return write(&json!({"jsonrpc": "2.0", "id": id, "error": error}));
             }
-            ("wait", _) => {
+            ("wait" | "plan", _) => {
+                if text == "plan" {
+                    let step = |text: &str, status: &str| json!({"content": text, "priority": "medium", "status": status});
+                    let entries = [step("Read", "completed"), step("Fix", "in_progress")];
+                    update(json!({"sessionUpdate": "plan", "entries": entries}));
+                }
                 say("Thinking");
                 lines.find(|v| v["method"] == "session/cancel").unwrap();
                 return answer(id, json!({"stopReason": "cancelled"}));
@@ -200,8 +206,13 @@ impl Test {
         let (out, take) = test_out();
         let (sender, inputs) = mpsc::channel();
         let (folder, data) = (Folder::new(), Folder::new());
-        let mut app = App::new(out, "app".into(), sender, data.to_path_buf());
-        app.agents = vec![fake(way)];
+        let to_app = sender.clone();
+        let tell: Tell = Arc::new(move |what| to_app.send(Input::Happening(what)).is_ok());
+        let engine = Engine::new(out.clone(), tell, data.to_path_buf(), true);
+        let service = Service::Here(Box::new(engine));
+        let mut app = App::new(out, "app".into(), sender, service);
+        app.agents.push(fake(way));
+        app.save_agents();
         Self {
             app,
             take: Box::new(take),
@@ -221,6 +232,13 @@ impl Test {
         t.app.start("fake".into(), t.folder.to_path_buf());
         t.until(|app| app.chat().is_some_and(|c| c.state != State::Starting));
         t
+    }
+
+    fn engine(&mut self) -> &mut Engine {
+        match &mut self.app.service {
+            Service::Here(engine) => engine,
+            Service::Daemon(_) => panic!("it isn't in between"),
+        }
     }
 
     fn drawn(&mut self) -> String {
@@ -433,7 +451,10 @@ fn agents_that_do_not_fit() {
     assert!(why.contains("version 9"), "{why}");
 
     let mut t = Test::new("");
-    t.app.agents[0].ways = vec![vec!["surely-not-there".into()]];
+    for agent in &mut t.app.agents {
+        agent.ways = vec![vec!["surely-not-there".into()]];
+    }
+    t.app.save_agents();
     t.app.open();
     t.app.start("fake".into(), t.folder.to_path_buf());
     let out = t.drawn();
@@ -457,7 +478,7 @@ fn earlier_sessions() {
     t.until(|app| app.chat().unwrap().state == State::Ready);
     assert_eq!(t.app.chat().unwrap().talk.to_text(), "> Before\n\nLong ago");
     // They are remembered without what was said.
-    t.app.save();
+    t.engine().save();
     let saved = std::fs::read_to_string(t.data.join("sessions.json")).unwrap();
     assert!(
         saved.contains("An old one") && !saved.contains("Long ago"),
@@ -562,10 +583,51 @@ fn links_are_shown_first() {
 fn quitting() {
     let mut t = Test::started("");
     t.write("wait");
-    let out = t.send("!quit 0 main");
-    assert!(!t.app.is_ending && out.contains("Quit Agents?"), "{out}");
-    t.send("!press 0 sure button=yes");
+    let (key, round) = (t.app.current.unwrap(), t.app.chat().unwrap().round);
+    t.send(&format!("!input 0 say-{key}-{round} value=\"for later\""));
+    t.send("!quit 0 main");
     assert!(t.app.is_ending);
+    // The agent goes on, and another window has all of it.
+    assert!(t.engine().is_busy());
+    let news = t.engine().news(0);
+    let head = news.chats[0].head.as_ref().unwrap();
+    assert_eq!(
+        (&head.state, head.draft.as_str()),
+        (&State::Working, "for later")
+    );
+}
+
+#[test]
+fn from_a_notification() {
+    let mut t = Test::started("");
+    t.ask("hello");
+    let key = t.app.current.unwrap();
+    t.app.choose(None);
+    let event = t.engine().event("activate", &format!("done-{key}"));
+    assert_eq!(event, Some(true));
+    t.app.ask_news();
+    assert_eq!(t.app.current, Some(key));
+}
+
+#[test]
+fn without_the_service() {
+    let mut t = Test::new("");
+    t.app.service = Service::Daemon(None);
+    t.app.open();
+    t.app.start("fake".into(), t.folder.to_path_buf());
+    let (key, round) = (t.app.current.unwrap(), t.app.chat().unwrap().round);
+    t.send(&format!("!input 0 say-{key}-{round} value=hello"));
+    let out = t.send("!press 0 do-send");
+    // Nothing that was written is lost.
+    assert!(out.contains(NO_SERVICE), "{out}");
+    assert_eq!(t.app.chat().unwrap().draft, "hello");
+    // It is there now, and is asked for everything.
+    let out = t.send("+agent-sessions assistant:sessions");
+    assert!(out.contains("?news 1 assistant:sessions known=0"), "{out}");
+    let out = t.send(".news 1 error=unhandled");
+    assert!(!out.contains("?news") && t.app.retries.is_some(), "{out}");
+    let out = t.send("!press 1 do-send");
+    assert!(out.contains("?act") && out.contains("Make"), "{out}");
 }
 
 /// What the compositor does: it tells how large the conversation is, and where it has scrolled to.
@@ -614,11 +676,8 @@ fn scrolling_comes_to_rest() {
 #[test]
 fn a_plan_that_was_left() {
     let mut t = Test::started("");
-    let step = |text: &str, status: &str| serde_json::json!({"content": text, "priority": "medium", "status": status});
-    let entries = [step("Read", "completed"), step("Fix", "in_progress")];
-    let plan = serde_json::json!({"sessionUpdate": "plan", "entries": entries});
-    t.app.chat_mut().unwrap().talk.update(&plan);
-    t.write("wait");
+    t.write("plan");
+    t.until(|app| app.chat().unwrap().talk.last_answer() == Some("Thinking"));
     assert!(t.all.contains("content=Fix") && t.all.contains("sf:hourglass"));
     t.send("!activate 0 menu-stop");
     let out = t.until(|app| app.chat().unwrap().state == State::Ready);

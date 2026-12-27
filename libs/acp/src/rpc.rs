@@ -12,6 +12,7 @@ use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 /// Longer messages would only fill the memory.
@@ -94,11 +95,13 @@ pub fn read(line: &str) -> Option<Message> {
 }
 
 /// What to start
-#[derive(Debug, Clone, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Launch {
+    #[serde(with = "crate::news::lossy")]
     pub program: PathBuf,
     pub words: Vec<String>,
     pub variables: Vec<(String, String)>,
+    #[serde(with = "crate::news::lossy_option")]
     pub folder: Option<PathBuf>,
 }
 

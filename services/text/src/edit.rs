@@ -7,12 +7,17 @@
 use std::collections::BTreeMap;
 use std::ops::Range;
 
+use byo_kit::diff;
+
 use crate::html::{self, Pasted};
 use crate::rich::{Block, Look, Run, Runs, clean_link};
 use unicode_segmentation::{GraphemeCursor, UnicodeSegmentation};
 
 /// How many edits can be undone, by all seats together.
 const MAX_HISTORY: usize = 1000;
+
+/// If more than that is different, a text is replaced as a whole.
+const MOST_EDITS: usize = 200;
 
 /// What a part of unfinished text is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -616,6 +621,54 @@ impl Editor {
         self.edit_with(seat, whole, &text, &runs);
     }
 
+    /// Do something that isn't undone together with what was typed around it.
+    fn apart(&mut self, seat: &str, act: impl FnOnce(&mut Self)) {
+        let had_group = self.groups.remove(seat).is_some();
+        self.grouped(seat, act);
+        if had_group {
+            self.begin_group(seat);
+        }
+    }
+
+    /// Put another version of a text in its place, which is selected then. Only what is different is changed, so
+    /// that the rest keeps its styles.
+    pub fn rewrite(&mut self, seat: &str, range: Range<usize>, new: &str) {
+        let new = clean(new, self.is_multiline);
+        let old = self.text[range.clone()].to_owned();
+        let edits = match self.is_rich {
+            true => diff::edits(&old, &new),
+            false => vec![(0..old.chars().count(), new.clone())],
+        };
+        let edits = match edits.len() > MOST_EDITS {
+            true => vec![(0..old.chars().count(), new.clone())],
+            false => edits,
+        };
+        let place = |at: usize| old.char_indices().nth(at).map_or(old.len(), |(i, _)| i);
+        self.apart(seat, |e| {
+            // From the end, so that those before stay where they are
+            for (chars, text) in edits.iter().rev() {
+                let bytes = range.start + place(chars.start)..range.start + place(chars.end);
+                e.edit(seat, bytes, text);
+            }
+        });
+        self.put_caret(seat, range.start, false);
+        self.put_caret(seat, range.start + new.len(), true);
+    }
+
+    /// Put a text into paragraphs of its own after the one that this ends in, and select it.
+    pub fn insert_below(&mut self, seat: &str, range: Range<usize>, new: &str) {
+        let new = clean(new, self.is_multiline);
+        let ends_line = self.text[range.clone()].ends_with('\n');
+        let (at, text) = match ends_line {
+            true => (range.end, format!("{new}\n")),
+            false => (self.paragraph(range.end).end, format!("\n{new}")),
+        };
+        let start = at + usize::from(!ends_line);
+        self.apart(seat, |e| e.edit(seat, at..at, &text));
+        self.put_caret(seat, start, false);
+        self.put_caret(seat, start + new.len(), true);
+    }
+
     pub fn edit(&mut self, seat: &str, range: Range<usize>, inserted: &str) {
         let one_line = (!self.is_multiline).then(|| clean(inserted, false));
         let inserted = one_line.as_deref().unwrap_or(inserted);
@@ -1062,6 +1115,38 @@ mod tests {
         e.undo("a");
         assert_eq!(e.text(), "é one\ntwo one one");
         assert_eq!(e.places("0-1, 1-2"), [0..2, 2..3]);
+    }
+
+    #[test]
+    fn other_versions() {
+        let text = "é This are bold.\nNext";
+        let mut e = Editor::new(text, true);
+        e.is_rich = true;
+        e.put_caret("a", 3, false);
+        e.put_caret("a", 7, true);
+        e.toggle("a", 1);
+        let styles = e.styles();
+        // Something that was typed before, in a group that still goes on
+        e.begin_group("a");
+        e.put_caret("a", text.len(), false);
+        e.insert("a", "!", 0, 0);
+        e.rewrite("a", 0..17, "é This is bold.");
+        assert_eq!(e.text(), "é This is bold.\nNext!");
+        assert_eq!(e.seat("a").range(), 0..16);
+        // What stays has its style.
+        assert_eq!(e.styles().0, styles.0);
+        e.undo("a");
+        assert_eq!(e.text(), "é This are bold.\nNext!");
+
+        e.insert_below("a", 0..3, "Sum");
+        assert_eq!(e.text(), "é This are bold.\nSum\nNext!");
+        assert_eq!(e.seat("a").range(), 18..21);
+        e.undo("a");
+        e.insert_below("a", 0..18, "Sum");
+        assert_eq!(e.text(), "é This are bold.\nSum\nNext!");
+        let mut e = editor("one two");
+        e.rewrite("a", 4..7, "a\nb");
+        assert_eq!(e.text(), "one a b");
     }
 
     #[test]

@@ -65,6 +65,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("read", "Read", "Ctrl+Shift+U"),
             ("flag", "Flagged", "Ctrl+Shift+L"),
+            ("summarize", "Summarize", ""),
             LINE,
             ("archive", "Archive", "Ctrl+Shift+A"),
             ("junk", "Junk", "Ctrl+Shift+B"),
@@ -1115,6 +1116,12 @@ pub fn can(mail: &Mail, name: &str) -> bool {
     match name.split_once('-').map_or(name, |(first, _)| first) {
         "new" | "sync" => has_account,
         "reply" | "forward" => is_open && mail.chosen.len() <= 1,
+        "summarize" => {
+            let has_text = |o: &super::Open| o.is_there && !o.text.trim().is_empty();
+            mail.writing.is_some()
+                && mail.chosen.len() <= 1
+                && mail.open.as_ref().is_some_and(has_text)
+        }
         "edit" => is_draft,
         "delete" => is_draft || has_mails,
         "archive" => has_mails && mail.role() != "archive",

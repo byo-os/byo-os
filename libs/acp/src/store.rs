@@ -1,6 +1,7 @@
 //! What is kept on the disk: which agents someone has added, and which sessions there were. What was said in
 //! them is only with the agents.
 
+use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::io::{self, Write};
 use std::os::unix::fs::OpenOptionsExt;
@@ -16,13 +17,20 @@ const MOST: usize = 500;
 /// A session that there was
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Known {
+    /// Its number here, or 0 if it has none yet
+    pub key: u64,
     pub agent: String,
     pub id: String,
     pub folder: PathBuf,
     pub title: String,
     /// In seconds since 1970
     pub time: i64,
+    /// The agent was at it when this was saved.
+    pub is_working: bool,
 }
+
+/// What was chosen for each agent, by the IDs of its options
+pub type Chosen = BTreeMap<String, BTreeMap<String, Value>>;
 
 pub struct Store {
     folder: PathBuf,
@@ -35,6 +43,8 @@ pub fn write_sessions(sessions: &[Known]) -> String {
     sessions.sort_by_key(|s| std::cmp::Reverse(s.time));
     let one = |s: &&Known| {
         json!({
+            "key": s.key,
+            "working": s.is_working,
             "agent": s.agent,
             "id": s.id,
             "folder": s.folder.to_string_lossy(),
@@ -51,6 +61,8 @@ pub fn read_sessions(text: &str) -> Vec<Known> {
     let one = |v: &Value| {
         let text = |name: &str| Some(v[name].as_str()?.to_owned());
         Some(Known {
+            key: v["key"].as_u64().unwrap_or(0),
+            is_working: v["working"] == true,
             agent: text("agent")?,
             id: text("id")?,
             folder: text("folder")?.into(),
@@ -119,6 +131,17 @@ impl Store {
         read_sessions(&self.sessions)
     }
 
+    pub fn chosen(&self) -> Chosen {
+        serde_json::from_str(&self.load("options.json")).unwrap_or_default()
+    }
+
+    pub fn save_chosen(&self, chosen: &Chosen) {
+        let text = format!("{:#}\n", json!(chosen));
+        if let Err(e) = save(&self.folder.join("options.json"), &text) {
+            tracing::warn!("can't save the options of agents: {e}");
+        }
+    }
+
     pub fn save_sessions(&mut self, all: &[Known]) {
         let text = write_sessions(all);
         if text == self.sessions || (all.is_empty() && self.sessions.is_empty()) {
@@ -150,6 +173,8 @@ mod tests {
             folder: "/a b".into(),
             title: "“x”\n".into(),
             time,
+            key: 7,
+            is_working: time == 2,
         };
         store.save_sessions(&[one("a", 1), one("b", 2)]);
         let found = Store::new(folder.join("deep")).sessions();

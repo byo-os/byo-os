@@ -8,11 +8,10 @@ use byo_kit::page::{Page, Part, cut};
 
 use crate::asks::{self, About, Ask, Entered, Field, Kind, Shape};
 use crate::diff::{self, Kind as Line};
-use crate::link::Terminal;
 use crate::markdown::{self, Block, Rich};
 use crate::session::{Content, Item, Picture, Piece, Plan, Status, Step, Tool, path_of};
 use crate::words;
-use crate::{App, State, paths};
+use crate::{App, State, Terminal, paths};
 
 /// So many items are there at first, and more for each time that someone wants to see earlier ones.
 pub const SHOWN: usize = 60;
@@ -523,7 +522,7 @@ fn tool_body(
             Piece::Link(name, uri) => page.text(&id, &show_uri(name, uri), SMALL),
             Piece::Diff { path, old, new } => changes(&id, path, old.as_deref(), new, page),
             Piece::Terminal(name) => {
-                let number = App::terminal_number(name);
+                let number = byo_acp::terminal_number(name);
                 drawn.terminals.extend(terminal(&id, number, cx, page));
             }
         }
@@ -997,7 +996,9 @@ pub fn ask(all: &[&Ask], name: &str, error: Option<&str>) -> Option<Part> {
     let count = all.len() - 1;
     Some(Part::new("view", format!("ask-{}", ask.id), |id, page| {
         let class = "w-full flex-col gap-3 p-card rounded-xl border border-line bg-raised";
-        page.view(id, class, |page| {
+        // No program can answer for someone.
+        let props = [val("class", class), flag("only-people")];
+        page.put_with("view", id, &props, |page| {
             page.view("ask-head", "w-full flex-row items-center gap-2", |page| {
                 icon(
                     "ask-icon",

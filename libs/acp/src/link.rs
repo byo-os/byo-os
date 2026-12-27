@@ -1,21 +1,21 @@
 //! Talking to agents that run: starting them, what they answer, and what they want from us.
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
-use std::time::Instant;
 
 use serde_json::{Value, json};
 
 use crate::agents::{self, Agent};
 use crate::asks::{self, About, Ask, Entered};
 use crate::compose::Message;
+use crate::engine::{Chat, Engine, Happening, seconds};
+use crate::news::{self, Abilities, Method, Notice, State};
 use crate::paths::{self, Place};
 use crate::pty::{self, Exit, Output, Pty, Tail};
 use crate::rpc::{self, Connection, Event, Failure, Launch};
-use crate::session::{Content, Setting, Tool};
+use crate::session::{Setting, Tool};
 use crate::store::Known;
 use crate::words;
-use crate::{App, Input, Sheet, State};
 
 /// The version of the protocol. Agents answer with the one that they speak.
 const VERSION: u64 = 1;
@@ -26,29 +26,9 @@ const MOST_EARLIER: usize = 200;
 /// Updates about sessions that we don't know yet
 const MOST_EARLY: usize = 100;
 
-/// A way to sign in
-#[derive(Debug, Clone, PartialEq)]
-pub struct Method {
-    pub id: String,
-    pub name: String,
-    pub about: String,
-    /// More arguments and variables for the agent, which asks in a terminal then
-    pub terminal: Option<(Vec<String>, Vec<(String, String)>)>,
-}
-
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub struct Abilities {
-    pub loads: bool,
-    pub resumes: bool,
-    pub lists: bool,
-    pub closes: bool,
-    pub pictures: bool,
-    pub signs_out: bool,
-}
-
 /// What a request was for
 #[derive(Debug, Clone, PartialEq)]
-pub enum Wanted {
+pub(crate) enum Wanted {
     Begin,
     New(u64),
     Load(u64),
@@ -56,13 +36,15 @@ pub enum Wanted {
     Prompt(u64),
     Mode(u64, String),
     Knob(u64),
-    Earlier(Option<PathBuf>, usize),
+    /// Options are chosen as they were before, one after the other. These are done.
+    Choice(u64, BTreeSet<String>),
+    Earlier(PathBuf, usize),
     SignIn,
     SignOut,
 }
 
 /// An agent that runs, for all sessions with it
-pub struct Link {
+pub(crate) struct Link {
     pub agent: String,
     connection: Connection,
     pub is_ready: bool,
@@ -74,45 +56,91 @@ pub struct Link {
     launch: Launch,
 }
 
+impl Link {
+    /// What others see of it
+    pub fn show(&self) -> news::Link {
+        news::Link {
+            agent: self.agent.clone(),
+            can: self.can,
+            methods: self.methods.clone(),
+        }
+    }
+}
+
 /// A command that runs for an agent, or that did
-pub struct Terminal {
+pub(crate) struct Terminal {
     pub link: u64,
     pub chat: u64,
     pub command: String,
     pty: Option<Pty>,
-    tail: Tail,
+    pub tail: Tail,
+    /// How many bytes it has written so far
+    pub total: u64,
     pub exit: Option<Exit>,
     /// Requests that want to know when it ends
     waiting: Vec<Value>,
-    /// What isn't shown yet
-    pending: Vec<u8>,
     /// How much of it still holds up the program
     held: usize,
     is_released: bool,
 }
 
 impl Terminal {
-    /// What is new for the one that shows it, or everything if nothing was there before
-    pub fn take(&mut self, is_new: bool) -> Vec<u8> {
+    /// The program can go on. This isn't said at once, or one that writes all the time would keep us busy.
+    pub fn breathe(&mut self) {
+        let held = std::mem::take(&mut self.held);
         if let Some(pty) = &self.pty {
-            pty.arrived(std::mem::take(&mut self.held));
-        }
-        let pending = std::mem::take(&mut self.pending);
-        match is_new {
-            true => self.tail.bytes(),
-            false => pending,
+            pty.arrived(held);
         }
     }
 
-    pub fn resize(&self, cols: u16, rows: u16) {
-        if let Some(pty) = &self.pty {
-            pty.resize(cols, rows);
-        }
+    pub fn is_held(&self) -> bool {
+        self.held > 0
+    }
+
+    pub fn is_over(&self) -> bool {
+        self.exit.is_some()
     }
 
     fn exit_status(&self) -> Value {
         let exit = self.exit.unwrap_or_default();
         json!({"exitCode": exit.code, "signal": exit.signal.map(|s| s.to_string())})
+    }
+}
+
+/// Someone is signing in to an agent.
+pub(crate) struct SignIn {
+    pub link: u64,
+    pub error: String,
+    pub is_waiting: bool,
+    pub terminal: Option<LoginTerminal>,
+}
+
+/// The agent asks there.
+pub(crate) struct LoginTerminal {
+    pub command: String,
+    pty: Pty,
+    tail: Tail,
+    /// What wasn't told yet
+    pending: Vec<u8>,
+    held: usize,
+}
+
+impl SignIn {
+    pub fn breathe(&mut self) {
+        if let Some(terminal) = &mut self.terminal {
+            terminal.pty.arrived(std::mem::take(&mut terminal.held));
+        }
+    }
+}
+
+impl LoginTerminal {
+    /// What is new, or everything
+    pub fn take(&mut self, is_all: bool) -> Vec<u8> {
+        let pending = std::mem::take(&mut self.pending);
+        match is_all {
+            true => self.tail.bytes(),
+            false => pending,
+        }
     }
 }
 
@@ -188,7 +216,7 @@ fn wrong(what: &str) -> Failure {
     Failure::new(rpc::WRONG, what)
 }
 
-impl App {
+impl Engine {
     // Starting
 
     /// Have the agent run. Returns the number of its link.
@@ -208,10 +236,9 @@ impl App {
             };
             return Err(format!("{name} isn’t installed.{more}"));
         };
-        self.next += 1;
-        let link = self.next;
-        let sender = self.sender.clone();
-        let tell = move |event| sender.send(Input::Agent(link, event)).is_ok();
+        let link = self.number();
+        let tell = self.tell.clone();
+        let tell = move |event| tell(Happening::Agent(link, event));
         let connection = Connection::start(&launch, tell).map_err(|e| e.to_string())?;
         let new = Link {
             agent: id.to_owned(),
@@ -254,8 +281,7 @@ impl App {
             chat.state = State::Broken(format!("The folder “{folder}” doesn’t exist."));
             return;
         }
-        chat.state = State::Starting;
-        chat.since = Instant::now();
+        chat.enter(State::Starting);
         let agent = chat.agent.clone();
         let link = self.connect(&agent);
         let Some(chat) = self.chats.get_mut(&key) else {
@@ -298,8 +324,7 @@ impl App {
             }
             self.request(number, "session/resume", params, Wanted::Resume(key));
         } else if can.loads {
-            chat.talk.items.clear();
-            chat.talk.plans.clear();
+            chat.talk.clear();
             chat.talk.is_loading = true;
             self.request(number, "session/load", params, Wanted::Load(key));
         } else {
@@ -337,11 +362,9 @@ impl App {
         let with = message.with.iter().map(|a| a.name()).collect();
         chat.talk.ask(message.text.trim().to_owned(), with);
         chat.sent = Some(message);
-        chat.state = State::Working;
+        chat.enter(State::Working);
         chat.is_stopping = false;
-        chat.shows_plan = false;
-        chat.since = Instant::now();
-        chat.time = crate::now();
+        chat.time = seconds();
         let params = json!({"sessionId": session, "prompt": blocks});
         self.request(link, "session/prompt", params, Wanted::Prompt(key));
     }
@@ -352,13 +375,6 @@ impl App {
             return;
         };
         let waiting: Vec<Message> = chat.queue.drain(..).collect();
-        for message in waiting {
-            let texts = [message.text.trim(), chat.draft.trim()];
-            let texts: Vec<_> = texts.into_iter().filter(|t| !t.is_empty()).collect();
-            chat.draft = texts.join("\n\n");
-            chat.with.extend(message.with);
-        }
-        chat.renew_field();
         let link = chat.link;
         match chat.state {
             State::Working => {
@@ -377,15 +393,15 @@ impl App {
             }
             _ => {}
         }
+        if !waiting.is_empty() {
+            self.notice(Notice::Returned(key, waiting));
+        }
     }
 
     /// End agents that nobody needs any more.
     pub fn tidy_links(&mut self) {
         let is_used = |number: &u64| self.chats.values().any(|c| c.link == Some(*number));
-        let is_signing_in = |number: &u64| match &self.sheet {
-            Some(Sheet::SignIn { link, .. } | Sheet::Terminal { link, .. }) => link == number,
-            _ => false,
-        };
+        let is_signing_in = |n: &u64| self.login.as_ref().is_some_and(|l| l.link == *n);
         let is_asked = |l: &Link| {
             let is_next = self
                 .wants_earlier
@@ -457,34 +473,34 @@ impl App {
             .take_if(|(a, _)| *a == old.agent)
             .is_some()
         {
-            self.tell("Earlier sessions can’t be listed", &words::reveal(why));
+            self.say("Earlier sessions can’t be listed", why);
         }
         self.asks.retain(|a| a.connection != link);
         self.terminals
             .retain(|_, t| t.link != link || t.exit.is_some());
         let why = words::reveal(why);
-        for chat in self.chats.values_mut().filter(|c| c.link == Some(link)) {
-            chat.link = None;
-            chat.talk.end();
-            chat.sent = None;
-            chat.state = State::Broken(why.clone());
-            chat.is_unread = true;
+        let mut failed = Vec::new();
+        for (key, chat) in &mut self.chats {
+            if chat.link == Some(link) {
+                failed.extend((chat.state != State::Ready).then_some(*key));
+                chat.link = None;
+                chat.talk.end();
+                chat.sent = None;
+                chat.state = State::Broken(why.clone());
+                chat.is_unread = true;
+            }
         }
-        if let Some(Sheet::SignIn {
-            link: l,
-            error,
-            is_waiting,
-        }) = &mut self.sheet
-            && *l == link
-        {
-            *error = why;
-            *is_waiting = false;
+        for key in failed {
+            self.announce("done", key, "stopped working", &words::line(&why, 200));
+        }
+        if self.login.as_ref().is_some_and(|l| l.link == link) {
+            self.login_failed(why);
         }
     }
 
     fn chat_of(&self, link: u64, session: &Value) -> Option<u64> {
         let session = session.as_str()?;
-        let is_it = |c: &crate::Chat| c.link == Some(link) && c.session.as_deref() == Some(session);
+        let is_it = |c: &Chat| c.link == Some(link) && c.session.as_deref() == Some(session);
         self.chats
             .iter()
             .find(|(_, c)| is_it(c))
@@ -528,7 +544,16 @@ impl App {
         for (session, update) in early.unwrap_or_default() {
             self.update(link, &json!({"sessionId": session, "update": update}));
         }
-        self.pump(key);
+        self.choose_again(key, BTreeSet::new());
+    }
+
+    /// Have a session use what was chosen for the last one with this agent, such as the model. Then it can begin.
+    fn choose_again(&mut self, key: u64, mut done: BTreeSet<String>) {
+        let Some((id, value)) = self.next_choice(key, &done) else {
+            return self.pump(key);
+        };
+        done.insert(id.clone());
+        self.set_option(key, &id, &value, Wanted::Choice(key, done));
     }
 
     fn answered(&mut self, link: u64, wanted: Wanted, result: Result<Value, Failure>) {
@@ -565,6 +590,13 @@ impl App {
                     chat.talk.set_knobs(&result["configOptions"]);
                 }
             }
+            (Wanted::Choice(key, done), result) => {
+                // If it can't be chosen any more, it stays as it is.
+                if let (Ok(result), Some(chat)) = (result, self.chats.get_mut(&key)) {
+                    chat.talk.set_knobs(&result["configOptions"]);
+                }
+                self.choose_again(key, done);
+            }
             (Wanted::Mode(key, _) | Wanted::Knob(key), Err(e)) => {
                 if let Some(chat) = self.chats.get_mut(&key) {
                     chat.talk.note(words::plain(&e.message), true);
@@ -574,21 +606,15 @@ impl App {
                 self.earlier(link, folder, count, &result);
             }
             (Wanted::Earlier(..), Err(e)) => {
-                self.tell("Earlier sessions can’t be listed", &e.message);
+                self.say("Earlier sessions can’t be listed", &e.message);
                 self.tidy_links();
             }
             (Wanted::SignIn, Ok(_)) => self.signed_in(),
             (Wanted::SignIn, Err(e)) => {
-                if let Some(Sheet::SignIn {
-                    error, is_waiting, ..
-                }) = &mut self.sheet
-                {
-                    *error = words::reveal(&e.message);
-                    *is_waiting = false;
-                }
+                self.login_failed(words::reveal(&e.message));
             }
-            (Wanted::SignOut, Ok(_)) => self.tell("Signed out", ""),
-            (Wanted::SignOut, Err(e)) => self.tell("Couldn’t sign out", &e.message),
+            (Wanted::SignOut, Ok(_)) => self.say("Signed out", ""),
+            (Wanted::SignOut, Err(e)) => self.say("Couldn’t sign out", &e.message),
         }
     }
 
@@ -605,18 +631,14 @@ impl App {
         if let Some(sent) = chat.sent.take() {
             // It is sent again afterwards.
             chat.queue.insert(0, sent);
-            while let Some(item) = chat.talk.items.pop() {
-                if matches!(item.content, Content::Question { .. }) {
-                    break;
-                }
-            }
+            chat.talk.take_back();
         }
         chat.talk.end();
         chat.state = State::SignedOut;
-        let is_seen = self.current == Some(*key) && self.is_open;
-        if is_seen && self.sheet.is_none() {
+        if self.is_shown(*key) && self.login.is_none() {
             self.sign_in(link);
         }
+        self.announce("done", *key, "needs you to sign in", "");
         true
     }
 
@@ -635,7 +657,7 @@ impl App {
             link.can = read_abilities(&result["agentCapabilities"]);
             link.methods = read_methods(&result["authMethods"]);
         }
-        let is_waiting = |c: &crate::Chat| c.link == Some(link) && c.state == State::Starting;
+        let is_waiting = |c: &Chat| c.link == Some(link) && c.state == State::Starting;
         let waiting = self.chats.iter().filter(|(_, c)| is_waiting(c));
         for key in waiting.map(|(k, _)| *k).collect::<Vec<_>>() {
             self.open_session(key);
@@ -659,8 +681,13 @@ impl App {
         chat.sent = None;
         chat.approved = None;
         chat.state = State::Ready;
-        chat.time = crate::now();
+        chat.time = seconds();
         chat.is_unread = !is_seen;
+        let was_stopped = chat.is_stopping;
+        let error = match &result {
+            Err(e) if !was_stopped => Some(words::line(&words::reveal(&e.message), 200)),
+            _ => None,
+        };
         match result {
             Ok(result) => {
                 let note = match result["stopReason"].as_str().unwrap_or_default() {
@@ -678,15 +705,23 @@ impl App {
             Err(e) => chat.talk.note(words::reveal(&e.message), true),
         }
         chat.is_stopping = false;
+        let answer = chat.talk.last_answer().unwrap_or_default();
+        let answer = words::line(&words::reveal(answer), 200);
+        let is_over = chat.queue.is_empty();
         self.pump(key);
+        match error {
+            Some(why) => self.announce("done", key, "couldn’t finish", &why),
+            None if is_over && !was_stopped => self.announce("done", key, "is done", &answer),
+            None => {}
+        }
     }
 
     // Earlier sessions
 
-    pub fn list_earlier(&mut self, agent: &str, folder: Option<PathBuf>) {
+    pub fn list_earlier(&mut self, agent: &str, folder: PathBuf) {
         let link = match self.connect(agent) {
             Ok(link) => link,
-            Err(e) => return self.tell("Earlier sessions can’t be listed", &e),
+            Err(e) => return self.say("Earlier sessions can’t be listed", &e),
         };
         let Some(found) = self.links.get(&link) else {
             return;
@@ -696,20 +731,17 @@ impl App {
             return;
         }
         if !found.can.lists {
-            self.tell(
+            self.say(
                 "Earlier sessions can’t be listed",
                 "This agent doesn’t support it.",
             );
             return self.tidy_links();
         }
-        let params = match &folder {
-            Some(folder) => json!({"cwd": folder.to_string_lossy()}),
-            None => json!({}),
-        };
+        let params = json!({"cwd": folder.to_string_lossy()});
         self.request(link, "session/list", params, Wanted::Earlier(folder, 0));
     }
 
-    fn earlier(&mut self, link: u64, folder: Option<PathBuf>, count: usize, result: &Value) {
+    fn earlier(&mut self, link: u64, folder: PathBuf, count: usize, result: &Value) {
         let Some(agent) = self.links.get(&link).map(|l| l.agent.clone()) else {
             return;
         };
@@ -729,19 +761,17 @@ impl App {
                 folder: cwd.into(),
                 title: words::line(session["title"].as_str().unwrap_or_default(), 80),
                 time,
+                ..Known::default()
             });
         }
         match result["nextCursor"].as_str() {
             Some(cursor) if count < MOST_EARLIER => {
-                let mut params = json!({"cursor": cursor});
-                if let Some(folder) = &folder {
-                    params["cwd"] = json!(folder.to_string_lossy());
-                }
+                let params = json!({"cursor": cursor, "cwd": folder.to_string_lossy()});
                 self.request(link, "session/list", params, Wanted::Earlier(folder, count));
             }
             _ => {
                 if count == 0 {
-                    self.tell("No earlier sessions", "");
+                    self.say("No earlier sessions", "");
                 }
                 self.tidy_links();
             }
@@ -750,84 +780,120 @@ impl App {
 
     // Signing in
 
+    fn login_changed(&mut self) {
+        self.logins += 1;
+    }
+
     /// Show the ways to do that.
     pub fn sign_in(&mut self, link: u64) {
-        self.sheet = Some(Sheet::SignIn {
+        if !self.links.contains_key(&link) {
+            return;
+        }
+        self.login = Some(SignIn {
             link,
             error: String::new(),
             is_waiting: false,
+            terminal: None,
         });
-        self.is_sheet_new = true;
+        self.login_changed();
+    }
+
+    /// It didn't work. The ways are shown again, with why.
+    fn login_failed(&mut self, why: String) {
+        if let Some(login) = &mut self.login {
+            login.error = why;
+            login.is_waiting = false;
+            login.terminal = None;
+            self.login_changed();
+        }
     }
 
     pub fn sign_in_with(&mut self, number: u64, at: usize) {
-        let Some(link) = self.links.get(&number) else {
+        let (Some(link), Some(login)) = (self.links.get(&number), &mut self.login) else {
             return;
         };
-        let Some(method) = link.methods.get(at).cloned() else {
+        let Some(method) = link.methods.get(at).filter(|_| login.link == number) else {
             return;
         };
-        let Some((words, variables)) = method.terminal else {
+        let Some((words, variables)) = method.terminal.clone() else {
+            login.error.clear();
+            login.is_waiting = true;
             let params = json!({"methodId": method.id});
             self.request(number, "authenticate", params, Wanted::SignIn);
-            if let Some(Sheet::SignIn {
-                error, is_waiting, ..
-            }) = &mut self.sheet
-            {
-                error.clear();
-                *is_waiting = true;
-            }
-            return;
+            return self.login_changed();
         };
         let mut launch = link.launch.clone();
         launch.words.extend(words);
         launch.variables.extend(variables);
-        let sender = self.sender.clone();
-        let tell = move |output| sender.send(Input::SignIn(number, output)).is_ok();
-        let command = asks::command_of(&launch);
+        let tell = self.tell.clone();
+        let tell = move |output| tell(Happening::SignIn(number, output));
         match Pty::start(&launch, pty::SIZE, tell) {
             Ok(pty) => {
-                self.sheet = Some(Sheet::Terminal {
-                    link: number,
-                    command,
+                login.terminal = Some(LoginTerminal {
+                    command: asks::command_of(&launch),
                     pty,
-                    has_app_cursor: false,
+                    tail: Tail::new(None),
+                    pending: Vec::new(),
+                    held: 0,
                 });
-                self.is_sheet_new = true;
+                self.login_changed();
             }
-            Err(e) => {
-                if let Some(Sheet::SignIn { error, .. }) = &mut self.sheet {
-                    *error = e.to_string();
-                }
-            }
+            Err(e) => self.login_failed(e.to_string()),
         }
     }
 
-    pub fn cancel_sign_in(&mut self, number: u64) {
-        self.cancel_asks(|ask| ask.connection == number && ask.session.is_none());
-        let Some(link) = self.links.get_mut(&number) else {
+    /// Someone doesn't want to, or is done.
+    pub fn no_sign_in(&mut self) {
+        let Some(login) = self.login.take() else {
             return;
         };
-        let waiting = link.waiting.iter().find(|(_, w)| **w == Wanted::SignIn);
-        if let Some(id) = waiting.map(|(id, _)| *id) {
-            link.waiting.remove(&id);
-            let params = json!({"requestId": id});
-            link.connection.notify("$/cancel_request", params);
+        self.login_changed();
+        let number = login.link;
+        self.cancel_asks(|ask| ask.connection == number && ask.session.is_none());
+        if let Some(link) = self.links.get_mut(&number) {
+            let waiting = link.waiting.iter().find(|(_, w)| **w == Wanted::SignIn);
+            if let Some(id) = waiting.map(|(id, _)| *id) {
+                link.waiting.remove(&id);
+                let params = json!({"requestId": id});
+                link.connection.notify("$/cancel_request", params);
+            }
+        }
+        self.tidy_links();
+    }
+
+    pub fn type_for_login(&mut self, data: Vec<u8>) {
+        if let Some(terminal) = self.login.as_ref().and_then(|l| l.terminal.as_ref()) {
+            terminal.pty.write(data);
+        }
+    }
+
+    pub fn resize(&mut self, number: Option<u64>, cols: u16, rows: u16) {
+        let pty = match number {
+            Some(number) => self.terminals.get(&number).and_then(|t| t.pty.as_ref()),
+            None => {
+                let terminal = self.login.as_ref().and_then(|l| l.terminal.as_ref());
+                terminal.map(|t| &t.pty)
+            }
+        };
+        if let Some(pty) = pty {
+            pty.resize(cols.clamp(1, 1000), rows.clamp(1, 1000));
         }
     }
 
     /// What the terminal for it shows, and its end
     pub fn sign_in_output(&mut self, number: u64, output: Output) {
-        let Some(Sheet::Terminal { link, pty, .. }) = &self.sheet else {
+        let login = self.login.as_mut().filter(|l| l.link == number);
+        let Some(terminal) = login.and_then(|l| l.terminal.as_mut()) else {
             return;
         };
-        if *link != number {
-            return;
-        }
         match output {
             Output::Data(data) => {
-                pty.arrived(data.len());
-                self.show_output("login", &data);
+                terminal.held += data.len();
+                terminal.tail.push(&data);
+                terminal.pending.extend(data);
+                if let Some(more @ 1..) = terminal.pending.len().checked_sub(pty::MOST_KEPT) {
+                    terminal.pending.drain(..more);
+                }
             }
             Output::Ended(exit) if exit.code == Some(0) => {
                 // It only looks at who is signed in when it starts.
@@ -844,21 +910,15 @@ impl App {
                 }
                 self.links.remove(&number);
                 self.asks.retain(|a| a.connection != number);
-                self.close_sheet();
-                self.retry();
+                self.signed_in();
             }
-            Output::Ended(_) => {
-                self.sign_in(number);
-                if let Some(Sheet::SignIn { error, .. }) = &mut self.sheet {
-                    "Signing in failed or was canceled".clone_into(error);
-                }
-            }
+            Output::Ended(_) => self.login_failed("Signing in failed or was canceled".to_owned()),
         }
     }
 
     fn signed_in(&mut self) {
-        if matches!(self.sheet, Some(Sheet::SignIn { .. })) {
-            self.close_sheet();
+        if self.login.take().is_some() {
+            self.login_changed();
         }
         self.retry();
     }
@@ -880,33 +940,38 @@ impl App {
 
     // Options
 
-    pub fn set_knob(&mut self, key: u64, at: usize, value: &Setting) {
+    /// Choose an option, or the mode if there is no ID.
+    pub fn set_knob(&mut self, key: u64, id: Option<&str>, value: &Setting) {
+        if let Some(id) = id {
+            self.keep_choice(key, id, value);
+            return self.set_option(key, id, value, Wanted::Knob(key));
+        }
         let Some(chat) = self.chats.get(&key) else {
             return;
         };
-        let (Some(link), Some(knob)) = (chat.link, chat.talk.knobs.get(at)) else {
+        if let (Some(link), Setting::One { value, .. }) = (chat.link, value) {
+            let params = json!({"sessionId": chat.session, "modeId": value});
+            let wanted = Wanted::Mode(key, value.clone());
+            self.request(link, "session/set_mode", params, wanted);
+        }
+    }
+
+    fn set_option(&mut self, key: u64, id: &str, value: &Setting, wanted: Wanted) {
+        let Some(chat) = self.chats.get(&key) else {
             return;
         };
-        let session = &chat.session;
-        match (&knob.id, value) {
-            (None, Setting::One { value, .. }) => {
-                let params = json!({"sessionId": session, "modeId": value});
-                let wanted = Wanted::Mode(key, value.clone());
-                self.request(link, "session/set_mode", params, wanted);
+        let Some(link) = chat.link else {
+            return;
+        };
+        let mut params = json!({"sessionId": chat.session, "configId": id});
+        match value {
+            Setting::One { value, .. } => params["value"] = json!(value),
+            Setting::Flag(on) => {
+                params["type"] = json!("boolean");
+                params["value"] = json!(on);
             }
-            (Some(id), value) => {
-                let mut params = json!({"sessionId": session, "configId": id});
-                match value {
-                    Setting::One { value, .. } => params["value"] = json!(value),
-                    Setting::Flag(on) => {
-                        params["type"] = json!("boolean");
-                        params["value"] = json!(on);
-                    }
-                }
-                self.request(link, "session/set_config_option", params, Wanted::Knob(key));
-            }
-            (None, Setting::Flag(_)) => {}
         }
+        self.request(link, "session/set_config_option", params, wanted);
     }
 
     // What they want
@@ -936,19 +1001,19 @@ impl App {
     }
 
     fn put_ask(&mut self, connection: u64, session: Option<u64>, request: &Value, about: About) {
-        self.next += 1;
         let ask = Ask {
-            id: self.next,
+            id: self.number(),
             connection,
             session,
             request: request.clone(),
             about,
         };
-        self.announce(&ask);
+        let summary = ask.summary();
         self.asks.push(ask);
-        let shows_login = matches!(self.sheet, Some(Sheet::SignIn { .. }));
-        if session.is_none() && !shows_login {
-            self.sign_in(connection);
+        match session {
+            Some(key) => self.announce("asks", key, "is waiting for your answer", &summary),
+            None if self.login.is_none() => self.sign_in(connection),
+            None => {}
         }
     }
 
@@ -1110,10 +1175,9 @@ impl App {
                 Ok(json!({}))
             }
             About::Run { launch, limit } => {
-                self.next += 1;
-                let number = self.next;
-                let sender = self.sender.clone();
-                let tell = move |output| sender.send(Input::Output(number, output)).is_ok();
+                let number = self.number();
+                let tell = self.tell.clone();
+                let tell = move |output| tell(Happening::Output(number, output));
                 let pty = Pty::start(launch, pty::SIZE, tell).map_err(|e| trouble(&e))?;
                 let terminal = Terminal {
                     link,
@@ -1121,9 +1185,9 @@ impl App {
                     command: asks::command_of(launch),
                     pty: Some(pty),
                     tail: Tail::new(*limit),
+                    total: 0,
                     exit: None,
                     waiting: Vec::new(),
-                    pending: Vec::new(),
                     held: 0,
                     is_released: false,
                 };
@@ -1134,14 +1198,8 @@ impl App {
         }
     }
 
-    pub fn terminal_number(id: &str) -> Option<u64> {
-        id.strip_prefix('t')?.parse().ok()
-    }
-
     fn terminal_for(&mut self, key: u64, id: &Value, what: &str, params: &Value) -> Answer {
-        let number = params["terminalId"]
-            .as_str()
-            .and_then(Self::terminal_number);
+        let number = params["terminalId"].as_str().and_then(terminal_number);
         let terminal = number.and_then(|n| self.terminals.get_mut(&n));
         let Some(terminal) = terminal.filter(|t| t.chat == key) else {
             return Err(Failure::new(
@@ -1194,12 +1252,8 @@ impl App {
         match output {
             Output::Data(data) => {
                 terminal.held += data.len();
+                terminal.total += data.len() as u64;
                 terminal.tail.push(&data);
-                terminal.pending.extend(data);
-                // Nobody could read all of that, anyway.
-                if let Some(more @ 1..) = terminal.pending.len().checked_sub(pty::MOST_KEPT) {
-                    terminal.pending.drain(..more);
-                }
             }
             Output::Ended(exit) => {
                 terminal.exit = Some(exit);
@@ -1224,7 +1278,7 @@ impl App {
         let about = match params["mode"].as_str() {
             Some("url") => {
                 let address = params["url"].as_str().unwrap_or_default();
-                if !crate::is_website(address) {
+                if !is_website(address) {
                     return Err(wrong("This address can’t be opened"));
                 }
                 About::Website {
@@ -1254,11 +1308,16 @@ impl App {
         }
     }
 
-    /// Someone has pressed one of the buttons of what was asked.
-    pub fn answer(&mut self, id: u64, choice: usize) {
+    /// Someone has pressed one of the buttons of what was asked, after they have entered something above them.
+    pub fn answer(&mut self, id: u64, choice: usize, entered: Vec<Entered>) {
         let Some(at) = self.asks.iter().position(|a| a.id == id) else {
             return;
         };
+        if let About::Form { fields, .. } = &mut self.asks[at].about {
+            for (field, entered) in fields.iter_mut().zip(entered) {
+                field.entered = entered;
+            }
+        }
         let refused = || Failure::new(rpc::FAILED, "The user doesn’t allow this");
         let ask = self.asks[at].clone();
         let chat = ask.session.and_then(|key| self.chats.get_mut(&key));
@@ -1275,16 +1334,11 @@ impl App {
             }
             (About::Form { fields, .. }, 0) => match asks::content(fields) {
                 Ok(content) => Ok(content),
-                Err(e) => {
-                    self.form_error = Some((id, e));
-                    return;
-                }
+                // Whoever shows it says so.
+                Err(_) => return,
             },
-            (About::Website { address, .. }, 0) => {
-                let address = address.clone();
-                self.open_website(&address);
-                Ok(json!({"action": "accept"}))
-            }
+            // Whoever shows it opens it.
+            (About::Website { .. }, 0) => Ok(json!({"action": "accept"})),
             (About::Form { .. } | About::Website { .. }, _) => Ok(json!({"action": "decline"})),
             (about, 0 | 1) => {
                 if let (1, Some(chat), Some(rule)) = (choice, chat, ask.rule()) {
@@ -1314,16 +1368,17 @@ impl App {
             }
         }
     }
+}
 
-    /// Someone has filled in something.
-    pub fn entered(&mut self, id: u64, at: usize, entered: Entered) {
-        let ask = self.asks.iter_mut().find(|a| a.id == id);
-        if let Some(About::Form { fields, .. }) = ask.map(|a| &mut a.about)
-            && let Some(field) = fields.get_mut(at)
-        {
-            field.entered = entered;
-        }
-    }
+/// The number of a terminal that an agent knows by this name
+pub fn terminal_number(id: &str) -> Option<u64> {
+    id.strip_prefix('t')?.parse().ok()
+}
+
+/// Whether it can be opened in the browser. Others could start programs.
+pub fn is_website(address: &str) -> bool {
+    let start = address.split_once("://").map(|(s, _)| s.to_lowercase());
+    matches!(start.as_deref(), Some("http" | "https"))
 }
 
 /// The answer to a request, or `None` if it comes later

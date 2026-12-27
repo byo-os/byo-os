@@ -4,6 +4,7 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use crate::rpc::Launch;
@@ -15,7 +16,7 @@ pub const REGISTRY: &str = "https://cdn.agentclientprotocol.com/registry/v1/late
 /// Much larger than it is
 const LARGEST: usize = 8 << 20;
 
-#[derive(Debug, Clone, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Agent {
     /// It is never used for another one.
     pub id: String,
@@ -71,6 +72,12 @@ pub fn known() -> Vec<Agent> {
             &["grok agent stdio", "npx -y @xai-official/grok agent stdio"],
             "https://docs.x.ai/build/cli/headless-scripting",
         ),
+        agent(
+            "opencode",
+            "OpenCode",
+            &["opencode acp"],
+            "https://opencode.ai/docs/acp/",
+        ),
     ]
 }
 
@@ -88,6 +95,8 @@ fn folders() -> Vec<PathBuf> {
         ".bun/bin",
         ".cargo/bin",
         ".volta/bin",
+        ".opencode/bin",
+        ".lmstudio/bin",
     ];
     let more = more.iter().map(|f| home.join(f));
     let system = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"];

@@ -3,7 +3,6 @@
 use std::collections::{BTreeSet, HashMap};
 
 use byo::Prop;
-use byo_kit::alert::Alert;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::number;
@@ -573,7 +572,7 @@ fn foot(app: &App) -> Vec<Part> {
     let error = error.map(|(_, e)| e.as_str());
     all.extend(stage::ask(&asks, app.agent_name(&chat.agent), error));
     if !chat.queue.is_empty() {
-        let first = words::line(&chat.queue[0].text, 100);
+        let first = words::line(&chat.queue[0], 100);
         let note = match chat.queue.len() {
             1 => format!("Will be sent when the agent is done: {first}"),
             n => format!("{n} messages will be sent when the agent is done. Next: {first}"),
@@ -785,19 +784,6 @@ fn sheet(app: &mut App, page: &mut Page) {
         Sheet::Registry { .. } => ("Add from Registry", (520, 540), "reg-find"),
         Sheet::Agents => ("Agents", (460, 460), "sheet-body"),
         Sheet::Address(_) => ("Open Link", (460, 260), "sheet-body"),
-        Sheet::Quit => {
-            if app.view.has_sheet.is_none() {
-                Alert::new("Quit Agents?")
-                    .text("An agent is still working. It will be stopped if you quit now.")
-                    .danger("yes", "Quit")
-                    .cancel()
-                    .with("app-id", APP)
-                    .parent("w")
-                    .put("sure", page);
-                app.view.has_sheet = Some(("alert", "sure"));
-            }
-            return;
-        }
     };
     let is_first = app.view.has_sheet.is_none();
     if is_first {
@@ -848,7 +834,6 @@ fn sheet(app: &mut App, page: &mut Page) {
         } => registry_sheet(found.as_ref(), query, chosen.as_ref()),
         Sheet::Agents => agents_sheet(app),
         Sheet::Address(address) => address_sheet(address),
-        Sheet::Quit => Vec::new(),
     });
     app.view.sheet.update("sheet-body", parts, page);
     if is_first {
@@ -1002,7 +987,7 @@ fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<P
     all
 }
 
-fn way_to_sign_in(i: usize, method: &crate::link::Method, page: &mut Page) {
+fn way_to_sign_in(i: usize, method: &crate::news::Method, page: &mut Page) {
     page.view(
         &format!("ways-{i}"),
         "w-full shrink-0 flex-col gap-1",

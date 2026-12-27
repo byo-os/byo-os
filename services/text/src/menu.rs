@@ -9,7 +9,7 @@ use byo::protocol::{EventKind, Prop};
 
 use crate::field::id_prefix;
 use crate::verb::Verb;
-use crate::{Daemon, flag, prop};
+use crate::{Daemon, flag, prop, writing};
 
 /// An open menu
 pub struct Menu {
@@ -18,6 +18,8 @@ pub struct Menu {
     /// The word that is wrong, and what could be meant
     word: Range<usize>,
     suggestions: Vec<String>,
+    /// Nobody has selected something before.
+    is_guess: bool,
 }
 
 /// Name, label, shortcut and verb of what is always there
@@ -59,6 +61,8 @@ impl Daemon {
         };
         let (is_secret, is_empty) = (field.is_secret(), field.editor.text().is_empty());
         let can_change = !field.has_flag("disabled");
+        let can_rewrite = can_change && !field.editor.is_read_only;
+        let is_guess = std::mem::take(&mut self.tools.is_guess);
         let can_paste = self.clipboards.contains_key(&(seat.to_owned(), false));
         let prefix = id_prefix(id);
         let popup = format!("{prefix}-menu");
@@ -95,7 +99,10 @@ impl Daemon {
                             if !is_on { disabled }
                     )?;
                 }
-                Ok(())
+                match is_secret || is_empty {
+                    true => Ok(()),
+                    false => writing::write_menu(em, &popup, &self.tools, can_rewrite),
+                }
             })
         })?;
         let menu = Menu {
@@ -103,6 +110,7 @@ impl Daemon {
             seat: seat.to_owned(),
             word: word.unwrap_or_default(),
             suggestions,
+            is_guess,
         };
         self.menus.insert(prefix, menu);
         Ok(())
@@ -129,6 +137,7 @@ impl Daemon {
         if prop(props, "seat").is_some_and(|s| s != seat) || flag(props, "tap") {
             return Ok(false);
         }
+        let is_guess = menu.is_guess;
         let fix = name.strip_prefix("fix").and_then(|i| i.parse().ok());
         let fix = fix.and_then(|i: usize| menu.suggestions.get(i).cloned());
         let Some(field) = self.fields.get_mut(&id) else {
@@ -153,6 +162,8 @@ impl Daemon {
                 ];
                 Emitter::new(&mut self.out).frame(|em| em.message("set", "learned", &value))?;
             }
+        } else if let Some(tool) = name.strip_prefix("write-") {
+            self.choose_tool(tool, &id, &seat, is_guess)?;
         } else if let Some((.., verb)) = ITEMS.iter().find(|(n, ..)| *n == name) {
             self.perform(*verb, &id, &seat, None)?;
         } else {

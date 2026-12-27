@@ -1,8 +1,9 @@
 # Agents
 
 `byo-agents` talks to coding agents that run as programs on this computer: Claude Code, Codex, Antigravity (`agy`),
-Grok Build, and any other that speaks the [Agent Client Protocol](https://agentclientprotocol.com) (ACP). The app is
-the client. It starts the agent, and both send JSON-RPC over stdin and stdout, one message per line.
+Grok Build, OpenCode, and any other that speaks the [Agent Client Protocol](https://agentclientprotocol.com) (ACP). The client is
+[`byo-assistant`](../../services/assistant/ASSISTANT.md#sessions), a service, so sessions go on without this app. It starts the agent, and both send
+JSON-RPC over stdin and stdout, one message per line. The app shows what there is, and says what someone wants.
 
 (This file isn't called `AGENTS.md`, as tools would read that as instructions.)
 
@@ -17,6 +18,7 @@ sheet for a new session says so and shows the command before anything starts.
 | Codex | `codex-acp`, or `npx -y @agentclientprotocol/codex-acp` | [README of the adapter](https://github.com/agentclientprotocol/codex-acp) |
 | Antigravity | `agy acp` | [its documentation](https://antigravity.google/docs/cli/acp) |
 | Grok Build | `grok agent stdio`, or `npx -y @xai-official/grok agent stdio` | [its documentation](https://docs.x.ai/build/cli/headless-scripting), and the registry for `npx` |
+| OpenCode | `opencode acp` | [its documentation](https://opencode.ai/docs/acp/) |
 
 These are from their documentation in December 2026. None of them was started with this app yet.
 
@@ -37,18 +39,29 @@ Version 1, from [the specification](https://agentclientprotocol.com/protocol/v1/
 - all of `session/update`: messages, thoughts, tools, plans, commands, modes, options, titles and usage
 - `session/request_permission`, `fs/*`, `terminal/*`, and `elicitation/create` with forms and addresses
 
-There is one process for each agent, for all of its sessions. It ends when no session needs it.
+There is one process for each agent, for all of its sessions. It ends when no session needs it, or the app is closed and none is working.
+
+Below the text field are the options that the agent has, such as the model and how much effort it takes. What was chosen last for each agent is used for new sessions, too, except for
+the mode, as that can say that an agent may do everything.
 
 Not there: MCP servers of our own, deleting sessions at the agent, sound, and version 2, which is a draft.
 
+## Without the window
+
+Closing the window or quitting doesn't stop agents. While one works, there is a task for its session in the panel, where it can be stopped, and once it is done, has failed or waits for an
+answer, there is a notification. Both open the session when clicked. If the service ends, such as when someone logs out, agents end, too. Their
+sessions are still in the list, and say so.
+
 ## What is allowed
 
-An agent is a program with all rights of the person who starts it. The app can only decide about what the agent asks it
+These checks are done by the service, whether the app is there or not. Without anyone to answer, a question waits.
+
+An agent is a program with all rights of the person who starts it. We can only decide about what the agent asks it
 for, and says so when a session begins.
 
 - What it asks permission for is shown completely: the command, files, changes, and whatever else it was given. Its own
   title is marked as its own words. Characters that one can't see are shown as `⟨U+202E⟩`. Nothing is answered by itself.
-  If the agent offers "always", it remembers that itself. No key allows something.
+  If the agent offers "always", it remembers that itself. No key allows something, and no other program can press these buttons.
 - It can read and write files in the folder of the session. Everything else is asked about, and links count as what they
   point to. Files that say what programs may do, such as `.git`, `.vscode` or `.envrc`, can only be written after asking.
 - Commands that it has us run are asked about, unless someone has just allowed exactly the same one, in the folder and
@@ -62,8 +75,8 @@ agents write to stderr is logged.
 ## What is saved
 
 In `$XDG_DATA_HOME/byo-os/agents`, or `~/.local/share/byo-os/agents`: `agents.json` has the agents that someone has added,
-and `sessions.json` which sessions there were, with their titles. What was said is only with the agent, which tells it
-again if it can. Text that wasn't sent is in `state` objects, so it survives a crash.
+`sessions.json` which sessions there were, with their titles, and `options.json` which model and effort were chosen for each agent. What was said is only with the agent, which tells it
+again if it can. Text that wasn't sent is in `state` objects, so it survives a crash, and the service keeps it while the app is closed.
 
 ## Settings
 
@@ -74,20 +87,29 @@ again if it can. Text that wasn't sent is in `state` objects, so it survives a c
 | `agent` | | the ID of the agent for new sessions. If it is empty, it is the one of the last session |
 | `folder` | | the folder for them, in the same way |
 | `thoughts` | `false` | whether what agents think is shown at once |
-| `notify` | `true` | whether there is a notification if an agent waits for an answer, and its session can't be seen |
+| `notify` | `true` | whether there is a notification if an agent is done or waits for an answer, and its session can't be seen |
 
 Nothing here can allow an agent something.
 
 ## The code
 
+The parts without a window are in `libs/acp`, which `byo-assistant` uses, too:
+
 | File | |
 |---|---|
+| `engine.rs`, `news.rs` | All sessions, tasks and notifications, and what the app is told |
 | `rpc.rs` | JSON-RPC with a process |
 | `link.rs` | What agents want, and what we want from them |
 | `session.rs` | A conversation, from its updates |
 | `asks.rs` | Permissions and forms |
-| `paths.rs`, `diff.rs`, `markdown.rs`, `words.rs`, `compose.rs` | Files, changes and text |
+| `paths.rs`, `words.rs`, `compose.rs` | Files and text |
 | `pty.rs` | Commands in terminals |
 | `agents.rs`, `store.rs` | Which agents there are, and what is saved |
-| `stage.rs`, `draw.rs` | What it looks like |
+
+Here:
+
+| File | |
+|---|---|
+| `main.rs` | What someone does, and asking the service |
+| `stage.rs`, `draw.rs`, `markdown.rs` | What it looks like. `byo_kit::diff` finds the changes |
 | `tests.rs` | The whole app with a small agent, which is the test program itself |
