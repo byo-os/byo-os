@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Dictionary
+GenericName=Dictionary and Thesaurus
+Comment=Look up definitions, synonyms and translations
+Keywords=dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon;
+Icon=org.byo.Dictionary
+Exec=byo-lexicon %u
+Categories=Office;Dictionary;
+MimeType=x-scheme-handler/dict;
+StartupWMClass=org.byo.Dictionary
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=dictionaries;
+
+[Desktop Action dictionaries]
+Name=Dictionaries
+Exec=byo-lexicon --dictionaries
