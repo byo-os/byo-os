@@ -19,8 +19,14 @@ const HIGHEST: f64 = 640.0;
 const EDGE: f64 = 8.0;
 const GAP: f64 = 4.0;
 
-const HEAD: f64 = 72.0;
-const FOOT: f64 = 52.0;
+/// Between the upper edge and what there is to choose
+const TOP: f64 = 14.0;
+/// The title of the other pages, with and without a note
+const TITLE: f64 = 48.0;
+const NOTED: f64 = 66.0;
+/// With what is shared, next to two buttons, or with only one
+const FOOT: f64 = 80.0;
+const LOW_FOOT: f64 = 52.0;
 const CELLS: f64 = 88.0;
 const LINE: f64 = 32.0;
 const LABEL: f64 = 26.0;
@@ -302,11 +308,22 @@ impl Sheet {
             Stage::People if self.rows == 0 => FIELD + LABEL,
             Stage::People => FIELD + list(self.rows),
         };
-        HEAD + rest + FOOT + 2.0
+        let (above, below) = self.around();
+        above + rest + below + 2.0
+    }
+
+    /// What is above and below that which scrolls
+    fn around(&self) -> (f64, f64) {
+        match self.stage {
+            Stage::Choose => (TOP, FOOT),
+            Stage::Edit => (NOTED, LOW_FOOT),
+            Stage::People => (TITLE, FOOT),
+        }
     }
 
     pub fn size(&self) -> (f64, f64) {
-        let most = self.limit.min(HIGHEST).max(HEAD + LINE + FOOT);
+        let (above, below) = self.around();
+        let most = self.limit.min(HIGHEST).max(above + LINE + below);
         (WIDTH, self.content_height().min(most).round())
     }
 
@@ -406,58 +423,58 @@ impl Sheet {
         });
     }
 
-    fn button(&self, name: &str, label: &str, page: &mut Page) {
-        let props = [val("label", label), val("class", "shrink-0")];
+    fn button(&self, name: &str, label: &str, class: &str, page: &mut Page) {
+        let props = [val("label", label), val("class", class)];
         page.put("button", &self.id(name), &props);
     }
 
-    /// What is for all of it. On the left is what leads to another page, on the right what ends this one.
+    /// What is shared, next to what is for all of the sheet
     fn foot(&self, page: &mut Page) {
-        let class =
-            "w-full h-[52px] shrink-0 flex-row items-center gap-2 px-3 border-t border-line-faint";
-        page.view(&self.id("foot"), class, |page| {
-            match self.stage {
-                Stage::Choose => self.button("change", "Edit actions…", page),
-                Stage::Edit => {}
-                Stage::People => self.button("back", "Back", page),
-            }
-            page.view(&self.id("foot-space"), "flex-1", |_| ());
-            match self.stage {
-                Stage::Edit => self.button("back", "Done", page),
-                _ => self.button("close", "Cancel", page),
-            }
+        let height = self.around().1;
+        let class = format!(
+            "w-full h-[{height}px] shrink-0 flex-row items-center gap-3 px-4 border-t border-line-faint"
+        );
+        page.view(&self.id("foot"), &class, |page| {
+            let other = match self.stage {
+                Stage::Choose => ("change", "Edit actions…"),
+                Stage::People => ("back", "Back"),
+                Stage::Edit => {
+                    page.view(&self.id("foot-space"), "flex-1", |_| ());
+                    return self.button("back", "Done", "shrink-0", page);
+                }
+            };
+            self.picture(page);
+            self.lines_of("about", &self.content.name(), &self.content.note(), page);
+            page.view(&self.id("buttons"), "shrink-0 flex-col gap-2", |page| {
+                self.button(other.0, other.1, "w-full", page);
+                self.button("close", "Cancel", "w-full", page);
+            });
         });
     }
 
-    /// What is shared
+    /// The title of a page. The first one needs none.
     fn head(&self, page: &mut Page) {
-        let class = "w-full h-[72px] shrink-0 flex-row items-center gap-3 px-4";
-        page.view(&self.id("head"), class, |page| {
-            let title = match self.stage {
-                Stage::Choose => self.content.name(),
-                Stage::Edit => "Edit actions".to_owned(),
-                Stage::People => "Send to…".to_owned(),
-            };
-            let note = match self.stage {
-                Stage::Choose => self.content.note(),
-                Stage::Edit => "Drag them to where you want them.".to_owned(),
-                Stage::People => self.content.name(),
-            };
-            if self.stage == Stage::Choose {
-                self.picture(page);
+        let height = self.around().0;
+        let class = format!("w-full h-[{height}px] shrink-0 flex-row items-center px-4");
+        page.view(&self.id("head"), &class, |page| match self.stage {
+            Stage::Choose => {}
+            Stage::Edit => {
+                let note = "Drag them to where you want them.";
+                self.lines_of("page", "Edit actions", note, page);
             }
-            page.view(
-                &self.id("about"),
-                "flex-1 min-w-0 flex-col gap-0.5",
-                |page| {
-                    let class = "w-full text-sm font-semibold text-fg truncate";
-                    page.text(&self.id("title"), &title, class);
-                    if !note.is_empty() {
-                        let class = "w-full text-xs text-fg-muted truncate";
-                        page.text(&self.id("note"), &note, class);
-                    }
-                },
-            );
+            Stage::People => self.lines_of("page", "Send to…", "", page),
+        });
+    }
+
+    fn lines_of(&self, name: &str, title: &str, note: &str, page: &mut Page) {
+        let class = "flex-1 min-w-0 flex-col gap-0.5";
+        page.view(&self.id(name), class, |page| {
+            let class = "w-full text-sm font-semibold text-fg truncate";
+            page.text(&self.id(&format!("{name}-title")), title, class);
+            if !note.is_empty() {
+                let class = "w-full text-xs text-fg-muted truncate";
+                page.text(&self.id(&format!("{name}-note")), note, class);
+            }
         });
     }
 

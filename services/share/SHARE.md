@@ -50,7 +50,7 @@ From top to bottom:
 3. **Actions**: *Copy*, *Copy link*, *Save to files…*, *Print…* for pictures and PDFs, and *Set as wallpaper* for a picture.
 4. **Open with**: all other apps that can open every one of the files, or the link.
 
-Below that is a row that doesn't scroll, with *Edit actions…* and *Cancel*. The sheet is as high as what is in it, and changes its
+Below that is a row that doesn't scroll, with what is shared, and *Edit actions…* and *Cancel* next to it. The sheet is as high as what is in it, and changes its
 height with that.
 
 Arrow keys, Home, End and the first letter of a name choose something, and Enter takes it. Escape goes back.
