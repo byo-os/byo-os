@@ -521,8 +521,7 @@ impl Service {
 }
 
 fn draw_bar(id: &str, reading: &Reading, page: &mut Page) {
-    let class = "pointer-events-auto flex-row items-center gap-2 pl-4 pr-2 py-2 rounded-menu bg-raised \
-                 border border-line shadow-lg";
+    let class = "pointer-events-auto flex-row items-center gap-2 pl-4 pr-2 py-2 skin-floating";
     // Nothing below it should get those.
     let props = [val("class", class), val("events", "pointerdown")];
     page.put_with("view", id, &props, |page| {

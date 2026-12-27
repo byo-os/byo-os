@@ -461,6 +461,18 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("font-well-disabled", "opacity-50 relief-0 shadow-none"),
     (
+        "floating",
+        "rounded-menu bg-raised border border-line shadow-lg",
+    ),
+    (
+        "floating-list",
+        "rounded-xl bg-raised border border-line shadow-xl",
+    ),
+    (
+        "prompt",
+        "rounded-2xl bg-raised border border-line shadow-xl",
+    ),
+    (
         "popover",
         "rounded-menu border border-line-faint bg-raised shadow-xl",
     ),

@@ -965,7 +965,7 @@ fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
         let class = "absolute left-0 top-0 w-full h-full flex-col items-center bg-black/25 rounded-b-concentric pointer-events-auto p-4 pt-10";
         let props = [val("class", class), val("events", "pointerdown")];
         page.put_with("view", id, &props, |page| {
-            let class = "w-[380px] max-w-full flex-col gap-3 p-card rounded-2xl bg-raised border border-line shadow-xl";
+            let class = "w-[380px] max-w-full flex-col gap-3 p-card skin-prompt";
             let props = [
                 val("class", class),
                 val("events", "keydown"),
@@ -1049,7 +1049,7 @@ fn guesses(n: u64, window: &Window, bar: f64) -> Part {
         let props = [
             val(
                 "class",
-                "absolute flex-col p-1.5 rounded-xl bg-raised border border-line shadow-xl pointer-events-auto",
+                "absolute flex-col p-1.5 skin-floating-list pointer-events-auto",
             ),
             val("left", format!("{left:.0}")),
             val("top", format!("{:.0}", bar - 6.0)),

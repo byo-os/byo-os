@@ -35,8 +35,7 @@ fn bar_id(i: usize) -> String {
 
 pub fn panel(shown: &Shown) -> Part {
     Part::new("view", "panel", |id, page| {
-        let class = "pointer-events-auto flex-row items-center gap-3 h-12 px-4 rounded-menu bg-raised border \
-                     border-line shadow-lg";
+        let class = "pointer-events-auto flex-row items-center gap-3 h-12 px-4 skin-floating";
         // Nothing below it should get those.
         let props = [val("class", class), val("events", "pointerdown")];
         page.put_with("view", id, &props, |page| {

@@ -27,7 +27,7 @@ pub fn input(takes_text: bool, is_secret: bool) -> Vec<Prop> {
 /// `prefix` is what these IDs begin with.
 pub fn card(prefix: &str, t: u64, url: &str, ask: &Ask, page: &mut Page) {
     let id = |name: &str| format!("{prefix}{name}-{t}");
-    let class = "w-[380px] max-w-full flex-col gap-3 p-4 rounded-2xl bg-raised border border-line shadow-xl";
+    let class = "w-[380px] max-w-full flex-col gap-3 p-4 skin-prompt";
     let props = [
         val("class", class),
         val("events", "keydown"),

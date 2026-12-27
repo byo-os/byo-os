@@ -345,6 +345,9 @@ separator = "bg-line-faint"
 alert = "bg-raised"
 sheet = "bg-raised border border-line-strong"
 popover = "rounded-menu bg-raised border border-line shadow-md"
+floating = "rounded-menu bg-raised border border-line shadow-md"
+floating-list = "rounded-menu bg-raised border border-line shadow-md"
+prompt = "rounded-menu bg-raised border border-line shadow-md"
 
 # Menus
 menu = "p-menu bg-field border border-line shadow-md inside-fg-normal"

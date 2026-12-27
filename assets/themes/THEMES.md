@@ -394,7 +394,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Buttons in notifications | `card-button` `card-button-label` |
 | Pictures to choose from, such as themes in Settings | `picture` `picture-chosen` |
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
-| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which can be `hidden` if there is a title bar) `popover` |
+| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which can be `hidden` if there is a title bar) `popover` `floating` (small bars over everything, such as what is read aloud) `floating-list` (suggestions below a field) `prompt` (a question over a page of the browser) |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `pulldown` `pulldown-active` (its titles, on top of `menu-bar-item`) `pulldown-sign` (after each of them) `panel-corner` (on top of `menu-bar`) |
 | Dock and launcher | `dock` `dock-item` `launcher` `launcher-main` (around the list of apps, for space next to it) `launcher-item` `launcher-item-selected` (kinds of apps in it) |

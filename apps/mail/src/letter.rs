@@ -350,10 +350,7 @@ fn found(c: &Composer) -> Part {
         let Some(found) = &c.found else { return };
         let at = rows(c).position(|name| name == found.field).unwrap_or(0);
         let props = [
-            val(
-                "class",
-                "absolute left-20 right-4 flex-col rounded-menu bg-raised border border-line shadow-lg",
-            ),
+            val("class", "absolute left-20 right-4 flex-col skin-floating"),
             val("top", (ABOVE + (at + 1) * ROW).to_string()),
             val("height", (found.people.len() * 28 + 14).to_string()),
             // The field still has the keyboard.

@@ -356,6 +356,9 @@ separator = "bg-line-faint"
 alert = "bg-raised"
 sheet = "bg-raised border border-line-strong"
 popover = "rounded-menu bg-raised border border-line shadow-md"
+floating = "rounded-menu bg-raised border border-line shadow-md"
+floating-list = "rounded-menu bg-raised border border-line shadow-md"
+prompt = "rounded-menu bg-raised border border-line shadow-md"
 
 # Menus
 menu = "p-menu bg-surface border border-[#979797] edge-[#f5f5f5] shadow-md"

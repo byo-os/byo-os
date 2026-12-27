@@ -277,7 +277,7 @@ impl Characters {
         let look = details::look(item, self.used.tone);
         self.page(|page| {
             page.put_with("drag", &id, &props, |page| {
-                let class = "px-2 py-1 rounded-lg bg-raised border border-line shadow-lg";
+                let class = "px-2 py-1 skin-drag-file";
                 page.view(&format!("{id}-box"), class, |page| {
                     page.text(&format!("{id}-text"), look.text(), "text-2xl text-fg");
                 });
