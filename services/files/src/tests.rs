@@ -17,6 +17,8 @@ pub(super) struct Test {
     pub(super) folder: PathBuf,
     /// All that `take` has returned
     pub(super) log: Rc<RefCell<String>>,
+    /// What the compositor answers when it is asked where an icon is
+    pub(super) place: &'static str,
 }
 
 impl Drop for Test {
@@ -58,6 +60,7 @@ impl Test {
             take: Box::new(take),
             folder,
             log,
+            place: "error=unhandled",
         }
     }
 
@@ -67,20 +70,34 @@ impl Test {
 
     pub(super) fn send(&mut self, commands: &str) -> String {
         self.files.update(Input::Commands(parse(commands).unwrap()));
-        (self.take)()
+        self.taken()
+    }
+
+    /// What was written, also after answers to where icons are
+    fn taken(&mut self) -> String {
+        let mut all = (self.take)();
+        let mut at = 0;
+        while let Some(i) = all[at..].find("?measure ") {
+            at += i + "?measure ".len();
+            let seq = all[at..].split(' ').next().unwrap_or_default();
+            let answer = format!(".measure {seq} {}", self.place);
+            self.files.update(Input::Commands(parse(&answer).unwrap()));
+            all += &(self.take)();
+        }
+        all
     }
 
     /// Until something with that in it was written, as folders are read in the background.
     #[track_caller]
     pub(super) fn wait_for(&mut self, part: &str) -> String {
         let end = Instant::now() + Duration::from_secs(10);
-        let mut all = (self.take)();
+        let mut all = self.taken();
         while !all.contains(part) {
             let left = end.saturating_duration_since(Instant::now());
             let input = self.inputs.recv_timeout(left);
             self.files
                 .update(input.unwrap_or_else(|_| panic!("no {part:?} in {all}")));
-            all += &(self.take)();
+            all += &self.taken();
         }
         all
     }
@@ -218,6 +235,33 @@ fn changes_on_the_disk() {
     assert!(out.contains("count=4"), "{out}");
     let out = t.send("-file-view app:f");
     assert!(out.is_empty() && t.files.numbers.is_empty(), "{out}");
+}
+
+#[test]
+fn what_is_opened_comes_from_its_icon() {
+    let mut t = Test::new("from");
+    t.open("file-view", "");
+    t.place = "x=10 y=20 width=32 height=32";
+    let from = "from=\"10.0 20.0 32.0 32.0\"";
+    let out = t.send("!open 0 files:v1-p1 index=2");
+    let open = &out[out.find("!open 0 app:f").expect("the app opens it")..];
+    assert!(out.contains("?measure 0 v1-p1-r"), "{out}");
+    assert!(open.contains(from), "{out}");
+
+    t.send("!select 0 files:v1-p1 selected=2");
+    let out = t.send("!keydown 0 files:v1-root key=\" \"");
+    let look = &out[out.find("+app-window v1-peek").expect("it is shown")..];
+    assert!(look.contains(from), "{out}");
+    // It goes back there, and has to know that before it is closed.
+    let out = t.send("!keydown 1 files:v1-root key=Escape");
+    let back = out.find("@app-window v1-peek from=").expect("it goes back");
+    let gone = out.find("-app-window v1-peek").expect("it is closed");
+    assert!(back < gone && out[back..].contains(from), "{out}");
+    // The icon was scrolled away meanwhile.
+    t.send("!keydown 2 files:v1-root key=\" \"");
+    t.place = "x=10 y=-90 width=32 height=32 hidden";
+    let out = t.send("!keydown 3 files:v1-root key=Escape");
+    assert!(out.contains("@app-window v1-peek from=\"\""), "{out}");
 }
 
 #[test]
@@ -664,7 +708,7 @@ fn stacks_on_the_desktop() {
     t.send(&format!("!pointerup 3 {press}"));
     let out = t.send(&format!("!click 3 {press}"));
     assert!(out.contains(&format!("+view {file} ")), "{out}");
-    assert!(!out.contains("enter="), "{out}");
+    assert!(!out.contains("enter=\"translate-x"), "{out}");
     std::thread::sleep(Duration::from_millis(320));
     t.send(&format!("!pointerdown 4 {press}"));
     t.send(&format!("!pointerup 4 {press}"));
@@ -702,6 +746,142 @@ fn ways_to_stack() {
     t.send("!keydown 0 files:v1-root key=1 mod-ctrl");
     let out = t.send(".do app:f name=stack-size");
     assert!(out.contains("Up to 1 KB (2)"), "{out}");
+}
+
+#[test]
+fn stacks_in_a_window() {
+    let mut t = editable("fly");
+    t.send("!keydown 0 files:v1-root key=1 mod-ctrl");
+    let pane = "files:v1-p2";
+    let out = t.send(".do app:f name=stack-size");
+    // The files keep their items, and fly into the stack in row 2.
+    assert!(out.contains("Up to 1 KB (2)"), "{out}");
+    let stack = tile_of(&out, "\"Up to 1 KB (2)\"");
+    assert!(out.contains("index=2 class=\"flex-col items-center p-2 gap-1 scale-"));
+    let out = t.wait_for("-list-item");
+    assert!(!out.contains("moves="), "{out}");
+
+    // One after the other, and out of it
+    let out = t.send(&format!("!open 0 {pane} index=2"));
+    let (first, second) = (
+        tile_of(&out, "content=n2.txt"),
+        tile_of(&out, "content=n10.txt"),
+    );
+    let item = |id: &str| {
+        let start = out.rfind(&format!("+list-item {id} ")).unwrap();
+        out[start..].split('{').next().unwrap().to_owned()
+    };
+    assert!(item(&first).contains("ease-out 0ms") && item(&first).contains("from=2"));
+    assert!(item(&second).contains("ease-out 20ms") && item(&second).contains("index=4"));
+    assert!(out.contains(&format!("-list-item {stack}")), "{out}");
+    assert!(out.contains("sf:chevron.down"), "{out}");
+    // The names of items aren't those of rows.
+    let press = format!("target=files:{second} button=2 seat=c:s");
+    t.send(&format!("!select 0 {pane} selected=4"));
+    let out = t.send(&format!("!pointerdown 0 files:v1-root {press}"));
+    assert!(out.contains("+menu-item v1-do-rename"), "{out}");
+}
+
+#[test]
+fn stacks_in_lists() {
+    let mut t = Test::new("rows");
+    t.open("file-view", "view=list editable multiple");
+    let out = t.send(".do app:f name=stack-size");
+    assert!(
+        out.contains("Up to 1 KB (2)") && out.contains("count=3"),
+        "{out}"
+    );
+    assert!(out.contains('▸') && out.contains("4 bytes"), "{out}");
+    let key = |t: &mut Test, key: &str| t.send(&format!("!keydown 0 files:v1-root key={key}"));
+
+    // It stands for its files, not for a path of its own.
+    let out = t.send("!select 0 files:v1-p1 selected=2");
+    let both = format!("paths=\"{}\\n{}\"", t.path("n2.txt"), t.path("n10.txt"));
+    assert!(out.contains(&both), "{both} in {out}");
+    let out = key(&mut t, "ArrowRight");
+    assert!(out.contains("count=5") && out.contains('▾'), "{out}");
+    assert!(out.contains("+view v1-p1-r3-d width=16"), "{out}");
+    let out = key(&mut t, "ArrowRight");
+    assert!(out.contains(".select v1-p1 selected=3"), "{out}");
+    let one = t.path("n2.txt");
+    assert!(out.contains(&one) && !out.contains("n10.txt"), "{out}");
+
+    // A file in it is the real one.
+    let out = t.send(".do app:f name=rename");
+    assert!(out.contains("+text-field v1-p1-r3-e value=n2.txt"), "{out}");
+    t.send("!change 0 files:v1-p1-r3-e value=new.txt");
+    t.wait_for("content=new.txt");
+    assert!(t.folder.join("new.txt").exists() && !t.folder.join("n2.txt").exists());
+
+    // First to the stack, and then that closes.
+    t.send("!select 1 files:v1-p1 selected=4");
+    let out = key(&mut t, "ArrowLeft");
+    assert!(out.contains(".select v1-p1 selected=2"), "{out}");
+    let out = key(&mut t, "ArrowLeft");
+    assert!(out.contains("count=3"), "{out}");
+
+    // What was selected in one that closes can still be seen.
+    let sign = "!pointerdown 0 files:v1-p1-r2-t button=0";
+    assert!(t.send(sign).contains("count=5"));
+    t.send("!select 2 files:v1-p1 selected=3");
+    let out = t.send(sign);
+    assert!(
+        out.contains("count=3") && out.contains(".select v1-p1 selected=2"),
+        "{out}"
+    );
+    assert!(!t.log.borrow().contains('\0'));
+}
+
+#[test]
+fn stacks_in_trees() {
+    let mut t = Test::new("branches");
+    for name in ["b/x1.txt", "b/x2.txt"] {
+        std::fs::write(t.folder.join(name), "").unwrap();
+    }
+    let out = t.open("file-view", "view=tree stacks=size");
+    assert!(
+        out.contains("Up to 1 KB (2)") && out.contains("count=3"),
+        "{out}"
+    );
+    t.send("!pointerdown 0 files:v1-p1-r1-t button=0");
+    let out = t.wait_for("Up to 1 KB (3)");
+    assert!(out.contains("count=5"), "{out}");
+    // Only that in the folder opens, although both have the same name.
+    let out = t.send("!pointerdown 1 files:v1-p1-r3-t button=0");
+    assert!(
+        out.contains("count=8") && out.contains("+view v1-p1-r4-d width=32"),
+        "{out}"
+    );
+    assert!(out.contains("Up to 1 KB (2)"), "{out}");
+}
+
+#[test]
+fn stacks_in_columns() {
+    let mut t = Test::new("beside");
+    t.open("file-view", "view=columns stacks=size multiple");
+    let out = t.send("!select 0 files:v1-p1 selected=2");
+    assert!(out.contains("+list-view v1-p2 count=2"), "{out}");
+    assert!(
+        out.contains("content=n2.txt") && !out.contains("!navigate"),
+        "{out}"
+    );
+    let key = |t: &mut Test, key: &str| t.send(&format!("!keydown 0 files:v1-root key={key}"));
+    let out = key(&mut t, "ArrowRight");
+    assert!(out.contains(".select v1-p2 selected=0"), "{out}");
+    assert!(out.contains("+file-preview"), "{out}");
+    let out = key(&mut t, "ArrowLeft");
+    assert!(out.contains(".select v1-p1 selected=2"), "{out}");
+    assert!(
+        out.contains("-view v1-p2-pane") && out.contains("+list-view v1-p3"),
+        "{out}"
+    );
+    // Without stacks, there is no such column.
+    let out = t.send(".do app:f name=stack-none");
+    assert!(
+        out.contains("-view v1-p3-pane") && out.contains("count=4"),
+        "{out}"
+    );
+    assert!(!t.log.borrow().contains('\0'));
 }
 
 #[test]
@@ -892,6 +1072,16 @@ fn folders_for_other_tabs() {
     let out = t.send("!pointerdown 1 files:v1-place0 button=0 mod-ctrl seat=c:s");
     assert!(out.contains("!new-tab 1 app:f"), "{out}");
     assert!(!out.contains("!navigate"), "{out}");
+    // Without it, it is up to the list, which says so then.
+    let out = t.send("!pointerdown 2 files:v1-place0-in button=0 seat=c:s");
+    assert!(out.contains("!ack pointerdown 2 handled=false"), "{out}");
+    let out = t.send("!pointerdown 3 files:v1-place0-in button=2 seat=c:s");
+    assert!(out.contains("Remove from sidebar"), "{out}");
+    let out = t.send("!pointerdown 4 files:v1-places button=2 seat=c:s");
+    assert!(
+        out.contains("Restore default folders") && !out.contains("Remove from sidebar"),
+        "{out}"
+    );
     // What is selected
     t.send("!select 0 files:v1-p1 selected=0-2");
     let out = t.send(".do app:f name=tab");

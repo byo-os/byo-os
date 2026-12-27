@@ -421,9 +421,53 @@ impl Menus {
         self.shown = new;
     }
 
+    /// Edit and Window for whoever is behind all windows, while none of them is active
+    fn desktop(&self, does: &mut HashMap<String, Does>) -> Option<Vec<(&'static str, Vec<u8>)>> {
+        let bar = byo_kit::bar::desktop(&self.tree)?;
+        let spaces = self.tree.objects_of_type("space");
+        let here = spaces.iter().find(|s| is(s, "current"));
+        let target = whole(text(bar, "window"), bar);
+        // As if that were a window
+        let mut desktop = bar.clone();
+        desktop.children.clear();
+        desktop.props = [
+            ("window", target.clone()),
+            ("space", here.map_or("", |s| text(s, "number")).to_owned()),
+        ]
+        .map(|(name, value)| (name.to_owned(), PropValue::Str(value)))
+        .into_iter()
+        .collect();
+        let standard = Standard::new(&self.tree, &desktop, &desktop);
+        let mut windows = self.tree.objects_of_type("window-info");
+        windows.retain(|w| !is(w, "parent") && !is(w, "unlisted"));
+        windows.sort_by(|a, b| a.id.cmp(&b.id));
+        let mut making = Making {
+            window: &desktop,
+            actions: None,
+            does,
+        };
+        let props = |name: &str, label: &str| {
+            let window = val("window", &*target);
+            [window, val("standard", name), val("label", label)]
+        };
+        let mut edit = Page::new(());
+        let characters = self.tree.objects_of_type("characters");
+        edit.put_with("menu", "edit", &props("edit", "Edit"), |page| {
+            making.edit(page, &standard, characters.first().copied());
+        });
+        let mut window = Page::new(());
+        window.put_with("menu", "window", &props("window", "Window"), |page| {
+            making.rest_of_window(page, &standard);
+            making.windows(page, &windows, &spaces);
+        });
+        Some(vec![("edit", edit.commands), ("window", window.commands)])
+    }
+
     fn menus(&self, does: &mut HashMap<String, Does>) -> Option<Vec<(&'static str, Vec<u8>)>> {
         let windows = self.tree.objects_of_type("window-info");
-        let active = *windows.iter().find(|w| is(w, "active"))?;
+        let Some(active) = windows.iter().find(|w| is(w, "active")).copied() else {
+            return self.desktop(does);
+        };
         // A dialog has those of the window that it is about.
         let parent = windows
             .iter()

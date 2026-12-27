@@ -154,9 +154,41 @@ impl Grouping {
     }
 }
 
+/// How long after the first file the last one comes out of a stack at most, and how long after each
+/// other they do with few of them, in milliseconds
+const LATEST: usize = 250;
+const APART: usize = 20;
+
+/// When one of `count` files begins to move, so that they come out of a stack one after the other. They
+/// go back in the other order.
+pub fn delay(at: usize, count: usize) -> usize {
+    match count.saturating_sub(1) {
+        0 => 0,
+        // With very many, some begin at the same time.
+        last => at * (APART * last).min(LATEST) / last,
+    }
+}
+
+/// The `transition` of files that get somewhere else. They slow down, and don't go too far.
+pub fn moving(places: &[&str], delay: usize) -> String {
+    let places = places.iter().chain(&["scale"]);
+    let moves = places.map(|name| format!("{name} 280ms ease-out {delay}ms"));
+    let moves = moves.collect::<Vec<_>>().join(", ");
+    format!("{moves}, opacity 120ms ease-out {delay}ms")
+}
+
 /// What stands for a stack where paths of files are expected. No file can have that.
 pub fn path_of(label: &str) -> PathBuf {
     PathBuf::from(format!("\0{label}"))
+}
+
+/// That of a stack in a folder. Several can be shown in a tree, with stacks of the same name.
+pub fn path_in(folder: &Path, label: &str) -> PathBuf {
+    let mut path = std::ffi::OsString::from("\0");
+    path.push(folder);
+    path.push("\0");
+    path.push(label);
+    path.into()
 }
 
 pub fn is_stack(path: &Path) -> bool {
@@ -226,6 +258,16 @@ mod tests {
     }
 
     #[test]
+    fn one_after_the_other() {
+        assert_eq!([0, 1, 2].map(|i| delay(i, 3)), [0, 20, 40]);
+        assert_eq!(
+            (delay(0, 1), delay(99, 100), delay(999, 1000)),
+            (0, 250, 250)
+        );
+        assert!(moving(&["left"], 40).starts_with("left 280ms ease-out 40ms, scale "));
+    }
+
+    #[test]
     fn names_of_groupings() {
         for (grouping, name, _) in GROUPINGS {
             assert_eq!(Grouping::parse(name), grouping);
@@ -234,5 +276,7 @@ mod tests {
         assert_eq!(Grouping::parse("true"), Grouping::Kind);
         assert_eq!(Grouping::parse("false"), Grouping::None);
         assert!(is_stack(&path_of("Today")) && !is_stack("/a".as_ref()));
+        let [a, b] = ["/a", "/b"].map(|f| path_in(f.as_ref(), "Today"));
+        assert!(is_stack(&a) && a != b);
     }
 }

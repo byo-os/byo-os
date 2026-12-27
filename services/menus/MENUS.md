@@ -6,6 +6,7 @@
 - [Edit](../DESKTOP.md#edit-and-window), for what has the focus. Apps that weren't made for BYO/OS only have it if something there says
   what it can do, and if they have no menu with this name themselves
 - [Window](../windows/WINDOWS.md#the-menu-window), with all of its windows
+- Edit, and a Window with all windows, for the [desktop](../DESKTOP.md#menu-bars), while no window is active
 - Menu bars that someone has written for apps that have none, or not the one that they want
 
 Apps with menu bars of their own can [add items](../DESKTOP.md#edit-and-window) to the last two, or have others in the place of

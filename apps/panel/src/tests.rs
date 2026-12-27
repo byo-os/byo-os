@@ -491,6 +491,31 @@ fn the_bar_hides() {
 }
 
 #[test]
+fn the_bar_over_the_full_screen() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed =
+        |commands: &str, ms: u64| feed(&mut panel, commands, now + Duration::from_millis(ms));
+    feed("+space w:space-2 number=2 order=0 window=a:b current", 0);
+    // The pointer goes out of the window that the desktop is in, so it was at the edge.
+    feed("!pointerenter 0 edge client-x=5 client-y=1", 10);
+    let out = feed("!pointerleave 0 edge client-x=0 client-y=0", 20);
+    assert!(out.contains("translate-y=0 "), "{out}");
+    // Whoever draws the window knows about it, and it stays while someone uses that.
+    assert!(out.contains("@reserve space over=32"), "{out}");
+    feed("+window-manager w:manager title-bar-used", 30);
+    let out = feed("!ack x 0", 5000);
+    assert!(!out.contains("translate-y=-36"), "{out}");
+    feed("+window-manager w:manager", 5010);
+    let out = feed("!ack x 0", 6000);
+    assert!(out.contains("translate-y=-36"), "{out}");
+    assert!(out.contains("@reserve space ~over"), "{out}");
+    // With the key, it is there at once, as the menu goes next to it.
+    let out = feed("!activate 0 menu-key seat=c:s", 6010);
+    let (bar, menu) = (out.find("transition=\"none\""), out.find("+popup drop-"));
+    assert!(bar.is_some() && bar < menu, "{out}");
+}
+
+#[test]
 fn do_not_disturb() {
     let (mut panel, now) = (panel(), Instant::now());
     let out = feed(&mut panel, "!change 0 quiet value=true", now);

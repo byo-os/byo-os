@@ -46,7 +46,7 @@ const FILES: [Item; 20] = [
     ("trash", "Move to trash", "Delete"),
     ("*delete", "Delete for good…", "Shift+Delete"),
     ("info", "Information", "Ctrl+I"),
-    ("favor", "Add to the sidebar", ""),
+    ("favor", "Add to sidebar", ""),
 ];
 
 const FOLDER: [Item; 10] = [
@@ -185,11 +185,16 @@ impl View {
         if self.is_desk() {
             return Some((pane, row, self.tile_id(path)?));
         }
-        let id = format!("{}-r{row}", self.pane_id(&self.panes[pane]));
-        self.panes[pane]
-            .made
-            .contains(&row)
-            .then_some((pane, row, id))
+        let shown = &self.panes[pane];
+        let item = shown.item(row);
+        let id = format!("{}-r{item}", self.pane_id(shown));
+        let is_there = shown.made.contains(&item);
+        is_there.then_some((pane, row, id))
+    }
+
+    /// The ID of the icon of a file, if there is one now
+    pub(crate) fn icon_of(&self, path: &Path) -> Option<String> {
+        self.row_of(path).map(|(.., id)| format!("{id}-i"))
     }
 
     /// What will be there soon is to be selected, and gets a name if a seat wants that.
@@ -516,7 +521,10 @@ impl View {
         let part = parts.next();
         let row = match self.is_desk() {
             true => part.and_then(|t| self.row_at(t.strip_prefix('f')?.parse().ok()?)),
-            false => part.and_then(|r| r.strip_prefix('r')?.parse().ok()),
+            false => part.and_then(|r| {
+                let item = r.strip_prefix('r')?.parse().ok()?;
+                self.panes[pane].row_with(item)
+            }),
         };
         let row = row.filter(|r| *r < self.panes[pane].rows.len());
         Some((pane, row))
@@ -531,14 +539,15 @@ impl View {
     /// The folder that something would get into there, and the object that is for it.
     pub fn drop_at(&self, target: &str) -> Option<(PathBuf, (&'static str, String))> {
         let id = target.split_once(':').map_or(target, |(_, id)| id);
-        if let Some(rest) = id.strip_prefix(&format!("{}-place", self.prefix)) {
-            let number = rest.split('-').next()?.parse::<usize>().ok()?;
-            let path = self.places.get(number)?.path.clone();
-            return Some((path, ("view", format!("{}-place{number}", self.prefix))));
-        }
         // Next to the places, it becomes one.
         if id == format!("{}-places", self.prefix) {
             return Some((PathBuf::new(), ("view", id.to_owned())));
+        }
+        if let Some(rest) = id.strip_prefix(&format!("{}-place", self.prefix)) {
+            let number = rest.split('-').next()?.parse::<usize>().ok()?;
+            let path = self.places.get(number)?.path.clone();
+            let item = format!("{}-place{number}", self.prefix);
+            return Some((path, ("source-item", item)));
         }
         let (pane, row) = self.at(target)?;
         let pane = &self.panes[pane];
@@ -551,7 +560,10 @@ impl View {
                 let tile = self.tile_id(&pane.rows[row].entry.path)?;
                 (path, ("view", tile))
             }
-            Some((row, path)) => (path, ("list-item", format!("{id}-r{row}"))),
+            Some((row, path)) => {
+                let item = pane.item(row);
+                (path, ("list-item", format!("{id}-r{item}")))
+            }
             None => (pane.folder.clone(), ("view", format!("{id}-pane"))),
         })
     }
@@ -647,8 +659,10 @@ impl View {
             ("pointerdown", part)
                 if get(props, "button") == Some("2") && part.starts_with("place") =>
             {
-                let index = part["place".len()..].parse().ok()?;
-                told.extend(self.place_menu(index, props, seat));
+                // Next to them, it is only about all of them.
+                let index = part["place".len()..].split('-').next();
+                let index = index.and_then(|i| i.parse().ok());
+                told.push(self.place_menu(index, props, seat));
             }
             // The folder that is shown can be dragged by its name.
             ("pointerdown", "trail0") => self.holds_name = true,
@@ -682,9 +696,12 @@ impl View {
                 let Some((pane, row)) = at else {
                     return Some(false);
                 };
-                let row = row.map(|r| self.panes[pane].rows[r].files());
-                let is_for_files = row.is_some_and(|files| {
-                    !files.is_empty() && files.iter().all(|f| self.selected.contains(&f.path))
+                let row = row.map(|r| &self.panes[pane].rows[r]);
+                let is_for_files = row.is_some_and(|row| {
+                    let mut files = row.files().iter();
+                    // An open stack stands for its files if it is selected.
+                    self.in_hand() == Some(&*row.entry.path)
+                        || !row.files().is_empty() && files.all(|f| self.selected.contains(&f.path))
                 });
                 self.active = pane;
                 let place = [("x", "client-x"), ("y", "client-y")];
@@ -761,6 +778,7 @@ impl View {
             }
             "info" => self.toggle_panel(page, told),
             "favor" => told.push(act(Act::Favor(selected, true))),
+            "restore-places" => told.push(act(Act::RestorePlaces)),
             "by-hand" => {
                 self.set_by_hand(true);
                 self.reload_all(folders, page);
@@ -775,8 +793,16 @@ impl View {
                 } else if let Some(size) = number("size") {
                     told.extend(self.change(seat, folders, page, |v| v.set_size(size as u32)));
                 } else if let Some(name) = name.strip_prefix("stack-") {
+                    let shown = self.here().to_owned();
                     self.group(Grouping::parse(name));
                     self.reload_all(folders, page);
+                    // Columns with stacks are gone.
+                    if selected != self.selected {
+                        told.push(Told::Selected);
+                    }
+                    if shown != self.here() {
+                        told.push(Told::Moved);
+                    }
                 } else if let Some(name) = name.strip_prefix("column-") {
                     let sort = Sort::parse(name);
                     told.extend(self.change(seat, folders, page, |v| v.toggle_column(sort)));
@@ -940,7 +966,7 @@ impl View {
                         continue;
                     }
                     "favor" if !self.settings.is_browser || !is_folder => continue,
-                    "size" | "stacks" if self.mode != Mode::Grid => continue,
+                    "size" if self.mode != Mode::Grid => continue,
                     "column" if !matches!(self.mode, Mode::List | Mode::Tree) => continue,
                     // There is no place for it on the desktop.
                     "info" if self.settings.is_desktop => continue,

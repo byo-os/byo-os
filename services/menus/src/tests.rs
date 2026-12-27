@@ -325,3 +325,26 @@ fn settings_of_ours() {
     has(&out, "+menu-item app-start-0 label=Settings…");
     assert!(!out.contains("shortcut=\"Ctrl+,\""), "{out}");
 }
+
+#[test]
+fn the_desktop_has_some() {
+    let mut t = start("desktop");
+    t.send(
+        "+space w:s number=1 name=One current
+        +menu desktop:bar window=all desktop { +menu-item desktop:go label=Go }
+        +window-info w:1 window=p:main title=One app-id=org.x.Paint space=1 active
+        +app-actions files:a for=desktop:files names=paste seat=c:s",
+    );
+    let out = t.send("@window-info w:1 ~active");
+    has(&out, "-menu app");
+    has(
+        &out,
+        "+menu edit window=desktop:all standard=edit label=Edit",
+    );
+    has(&out, "+menu window window=desktop:all standard=window");
+    has(&out, "+menu-item window-to-0 label=One type=radio\n");
+    let out = t.send("!activate 0 edit-paste seat=c:s");
+    has(&out, "!activate-action 0 files:a name=paste");
+    let out = t.send("!activate 1 window-to-0 seat=c:s");
+    has(&out, ".activate p:main");
+}

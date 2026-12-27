@@ -499,11 +499,13 @@ impl Files {
             Act::Share(files) => self.share(object, &files, seat),
             Act::Reply(number, is_yes) => self.reply(object, number, is_yes),
             Act::Favor(paths, is_shown) => self.favor(object, &paths, is_shown),
+            Act::RestorePlaces => self.places_changed(object, Bookmarks::restore()),
             Act::PlaceMenu(mut at, index) => {
                 at.extend((!seat.is_empty()).then(|| val("seat", seat)));
                 let mut page = Page::new(&mut self.icons);
                 if let Some(Object::View(view)) = self.objects.get(object) {
-                    view.draw_place_menu(&at, index, &mut page);
+                    let can_restore = Bookmarks::read().has_hidden();
+                    view.draw_place_menu(&at, index, can_restore, &mut page);
                 }
                 page.send(&self.out);
             }
@@ -609,6 +611,11 @@ impl Files {
     /// Have folders at the side of all views, or not any more.
     fn favor(&mut self, object: &str, paths: &[PathBuf], is_shown: bool) {
         let done = paths.iter().try_for_each(|p| Bookmarks::set(p, is_shown));
+        self.places_changed(object, done);
+    }
+
+    /// Show the places as they are now, in all views and dialogs.
+    fn places_changed(&mut self, object: &str, done: std::io::Result<()>) {
         if let Err(e) = done {
             let text = format!("The sidebar can't be changed: {e}");
             self.say(object, Some(Status::Error(text)));
@@ -1076,7 +1083,7 @@ impl Files {
     }
 
     /// Something is dragged over a view. Returns what would be done with it, if it can be.
-    pub fn dragged_over(&mut self, object: &str, props: &[Prop]) -> Option<String> {
+    pub fn dragged_over(&mut self, object: &str, id: &str, props: &[Prop]) -> Option<String> {
         let Some(Object::View(view)) = self.objects.get_mut(object) else {
             return None;
         };
@@ -1085,6 +1092,8 @@ impl Files {
             .split_once(':')
             .and_then(|(_, id)| self.work.drags.get(id));
         let target = view.drop_at(get(props, "target").unwrap_or_default());
+        // What is next to the places belongs to the list, so only we know that this is meant.
+        let target = target.or_else(|| view.drop_at(id).filter(|_| id.ends_with("-places")));
         // Archives also open if nothing can be put into them.
         let archive = target
             .clone()

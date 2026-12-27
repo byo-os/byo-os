@@ -4,7 +4,7 @@
 //! that. It gets another size for each picture, around the same middle.
 
 use std::io::Read;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use byo::Prop;
 use byo_kit::icons;
@@ -32,6 +32,8 @@ pub struct Peek {
     most: Size,
     /// Where it is, once the window daemon has said so
     place: Option<Size>,
+    /// The file that it shows
+    pub path: PathBuf,
 }
 
 /// As large as a picture is, if there is space for that
@@ -71,6 +73,7 @@ impl Default for Peek {
             picture: None,
             most: MOST,
             place: None,
+            path: PathBuf::new(),
         }
     }
 }
@@ -87,11 +90,13 @@ impl Peek {
         props
     }
 
-    /// Show a file, or another one. `content` draws what is in it.
+    /// Show a file, or another one. `content` draws what is in it, and `from` is where its icon is, to come
+    /// from there.
     pub fn draw(
         &mut self,
         id: &str,
         parent: Option<&str>,
+        from: Option<&str>,
         entry: &Entry,
         page: &mut Page,
         content: impl FnOnce(&mut Page),
@@ -104,6 +109,7 @@ impl Peek {
             *y = (*y + (self.size.1 - size.1) / 2.0).round();
         }
         self.size = size;
+        self.path = entry.path.clone();
         let mut props = vec![
             val("title", &*entry.name),
             val("path", entry.path.to_string_lossy()),
@@ -113,6 +119,7 @@ impl Peek {
             flag("unlisted"),
         ];
         props.extend(parent.map(|p| val("parent", p)));
+        props.extend(from.map(|f| val("from", f)));
         props.extend(self.props());
         page.put_with("app-window", id, &props, |page| {
             let class = "w-full h-full skin-window-content rounded-b-concentric overflow-clip \

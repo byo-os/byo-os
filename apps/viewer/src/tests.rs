@@ -233,14 +233,14 @@ fn drawing_on_pages() {
         out.contains("+state kept1-1 path=\"/none/a.pdf\" page=1 data=one"),
         "{out}"
     );
-    assert!(out.contains("data=one") && out.contains("Edited"), "{out}");
+    assert!(out.contains("data=one") && out.contains(" edited"), "{out}");
     t.send("!change 1 marks1-1-1 data=two undo");
     // Undoing goes from page to page.
     let out = t.send("!keydown 0 body1 key=z mod-ctrl");
     assert!(out.contains("data=\"+page _ number=2\""), "{out}");
     let out = t.send("!activate 0 do1-undo-m");
     assert!(out.contains("data=\"+page _ number=1\""), "{out}");
-    assert!(!out.contains("Edited"), "{out}");
+    assert!(!out.contains(" edited"), "{out}");
     let out = t.send("!keydown 1 body1 key=z mod-ctrl");
     assert!(out.contains("!ack keydown 1 handled=false"), "{out}");
     t.send("!press 1 do1-redo !press 2 do1-redo");
@@ -375,7 +375,7 @@ fn other_files_and_copies() {
     ));
     assert!(out.contains("-state kept1-1"), "{out}");
     assert!(
-        out.contains("data=one") && !out.contains("Edited"),
+        out.contains("data=one") && !out.contains(" edited"),
         "it can still be seen: {out}"
     );
 
@@ -450,7 +450,7 @@ fn printing() {
         out.contains("+print-dialog print1") && out.contains(" path=\"/tmp/x.pdf\""),
         "{out}"
     );
-    assert!(out.contains("Edited"), "it isn't saved: {out}");
+    assert!(out.contains(" edited"), "it isn't saved: {out}");
 }
 
 #[test]
@@ -518,7 +518,7 @@ fn sharing() {
     let out = t.send(&format!(".save {seq} path=\"/tmp/x.pdf\""));
     let share = "+share share1 parent=w1 paths=/tmp/x.pdf name=a.pdf";
     assert!(out.replace('"', "").contains(share), "{out}");
-    assert!(out.contains("Edited"), "it isn't saved: {out}");
+    assert!(out.contains(" edited"), "it isn't saved: {out}");
 }
 
 #[test]

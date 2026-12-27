@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 
-use crate::place::Side;
+use crate::place::{Cover, GAP, Side, Slot};
 use crate::{Does, Found, Item, Launcher, Object, is, local, text};
 
 /// How much space the dock takes at the bottom of the screen.
@@ -22,17 +22,48 @@ fn bar_class(side: Side) -> String {
     format!("absolute left-0 top-0 w-full h-full flex-col {at} pointer-events-none")
 }
 
+/// The space between things is a part of their slots, so there is some of it at both ends, too.
 fn dock_class(side: Side) -> &'static str {
     match side.is_bottom() {
-        true => "flex-row items-end gap-1",
-        false => "flex-col items-center gap-1",
+        true => "flex-row items-end -mx-0.5",
+        false => "flex-col items-center -my-0.5",
     }
+}
+
+/// How long the dock takes to get larger or smaller, in milliseconds
+pub const GROWS: u32 = 300;
+
+/// A place in the dock, with the space around it. It opens and closes bit by bit, unless the dock is
+/// `resting`: then it is somewhere else, and is there at once.
+fn slot(
+    id: &str,
+    slot: Slot,
+    (side, is_resting): (Side, bool),
+    f: impl FnOnce(&str, &mut Page),
+) -> Part {
+    Part::new("view", format!("slot-{id}"), |slot_id, page| {
+        let length = slot.length(side) + GAP;
+        let (class, away) = match side.is_bottom() {
+            true => (format!("w-[{length}px] h-[60px]"), "w-0"),
+            false => (format!("w-[52px] h-[{length}px]"), "h-0"),
+        };
+        let class = format!("shrink-0 items-center justify-center {class}");
+        let away = format!("{away} opacity-0 scale-50");
+        let mut props = vec![val("class", class), val("exit", &*away)];
+        if !is_resting {
+            let moves = ["width", "height", "opacity", "scale"];
+            let moves = moves.map(|name| format!("{name} {GROWS}ms ease-out"));
+            props.extend([val("enter", &*away), val("transition", moves.join(", "))]);
+        }
+        page.put_with("view", slot_id, &props, |page| f(id, page));
+    })
 }
 
 fn glass_class(side: Side, is_bare: bool) -> String {
     // As large as it is with a background, so that nothing moves
     let look = if is_bare { "p-1.5" } else { "skin-dock" };
-    format!("{} pointer-events-auto {look}", dock_class(side))
+    let way = if side.is_bottom() { "row" } else { "col" };
+    format!("flex-{way} pointer-events-auto {look}")
 }
 
 /// Everything that is always there. The dock is in front of windows, and what is above it is
@@ -45,7 +76,7 @@ pub fn frame(page: &mut Page) {
         val("events", "resize"),
     ];
     page.put_with("view", "bar", &props, |page| {
-        let events = "dragover, pointerdown, pointerenter, pointerleave";
+        let events = "dragover, pointerdown, pointerenter, pointerleave, resize";
         let glass = [
             val("class", glass_class(side, false)),
             val("events", events),
@@ -69,12 +100,13 @@ pub fn bar(side: Side, is_bare: bool, moved: &[Prop], page: &mut Page) {
     page.patch("view", "dock", &[val("class", dock_class(side))]);
 }
 
-/// What brings the dock back if the pointer goes there
+/// What brings the dock back if the pointer goes there. It begins outside of the screen: the pointer can be
+/// at exactly 0, and a view doesn't get what is right on its own edge.
 pub fn edge(side: Side, page: &mut Page) {
     let at = match side {
-        Side::Bottom => "left-0 bottom-0 w-full h-[3px]",
-        Side::Left => "left-0 top-0 w-[3px] h-full",
-        Side::Right => "right-0 top-0 w-[3px] h-full",
+        Side::Bottom => "left-0 bottom-[-2px] w-full h-[5px]",
+        Side::Left => "left-[-2px] top-0 w-[5px] h-full",
+        Side::Right => "right-[-2px] top-0 w-[5px] h-full",
     };
     let props = [
         val("order", "700000"),
@@ -86,8 +118,9 @@ pub fn edge(side: Side, page: &mut Page) {
 
 /// The window daemon draws a minimized window in the dock, and this is what is over it, with the
 /// icon of its app in a corner.
-pub fn cover(number: usize, area: [f64; 4], icon: Option<&str>, moved: &[Prop]) -> Part {
-    let [x, y, width, height] = area;
+pub fn cover(number: usize, cover: &Cover, moved: &[Prop]) -> Part {
+    let [x, y, width, height] = cover.area;
+    let icon = Some(&*cover.icon);
     Part::new("view", format!("cover-{number}"), |id, page| {
         let mut props = vec![
             val("class", "absolute"),
@@ -96,6 +129,7 @@ pub fn cover(number: usize, area: [f64; 4], icon: Option<&str>, moved: &[Prop]) 
             val("width", format!("{width}")),
             val("height", format!("{height}")),
             val("events", "click, pointerdown, pointerenter, pointerleave"),
+            val("enter", "opacity-0"),
         ];
         props.extend(moved.iter().cloned());
         page.put_with("view", id, &props, |page| {
@@ -109,12 +143,15 @@ pub fn cover(number: usize, area: [f64; 4], icon: Option<&str>, moved: &[Prop]) 
 }
 
 /// Between two parts of the dock
-fn line(id: &str, side: Side, page: &mut Page) {
-    let class = match side.is_bottom() {
-        true => "w-px h-10 mx-1 mb-3 skin-separator",
-        false => "h-px w-10 my-1 skin-separator",
+///
+/// If there is nothing behind the icons, a line would hang in the air, so there is only its space.
+fn line(id: &str, how: (Side, bool), is_bare: bool) -> Part {
+    let class = match how.0.is_bottom() {
+        _ if is_bare => "",
+        true => "w-px h-10 mx-1 mb-3 shrink-0 self-end skin-separator",
+        false => "h-px w-10 my-1 shrink-0 skin-separator",
     };
-    page.view(id, class, |_| ());
+    slot(id, Slot::Line, how, |id, page| page.view(id, class, |_| ()))
 }
 
 fn icon(id: &str, object: Option<&Object>, class: &str, page: &mut Page) {
@@ -126,33 +163,61 @@ fn icon(id: &str, object: Option<&Object>, class: &str, page: &mut Page) {
     page.put("view", id, &props);
 }
 
-pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) -> Vec<Part> {
-    let side = launcher.place.side;
-    let mut parts = vec![Part::new("view", "all", |id, page| {
-        let class = "flex-col items-center p-1 gap-1 skin-dock-item";
-        let props = [val("class", class), val("events", "click")];
-        page.put_with("view", id, &props, |page| {
-            let class = format!(
-                "{ICON} bg-control flex-row flex-wrap items-center \
-                                 justify-center content-center gap-1 p-2"
-            );
-            page.view("all-icon", &class, |page| {
-                for i in 0..9 {
-                    page.view(
-                        &format!("all-{i}"),
-                        "w-1.5 h-1.5 rounded-full rounded-always bg-fg-muted",
-                        |_| (),
+/// The icon of the button with all apps: that of the theme, or else a tile with small ones on it
+///
+/// The tile is as large as icons are without the space around them. All numbers are whole pixels.
+fn all_icon(page: &mut Page) {
+    const COLORS: [&str; 9] = [
+        "red-400",
+        "orange-400",
+        "amber-400",
+        "green-400",
+        "teal-400",
+        "sky-400",
+        "blue-500",
+        "violet-500",
+        "pink-400",
+    ];
+    let props = [val("name", "fd:org.byo.Launcher"), val("size", "44")];
+    page.put_with("icon", "all-icon", &props, |page| {
+        page.view("all-space", "relative w-11 h-11 shrink-0", |page| {
+            let class = "absolute left-[3px] top-[3px] w-[38px] h-[38px] rounded-[9px] rounded-always \
+                         bg-zinc-100 bg-linear-to-b from-white to-zinc-200 dark:bg-zinc-700 \
+                         dark:from-zinc-600 dark:to-zinc-800 relief-1";
+            page.view("all-tile", class, |page| {
+                for (i, color) in COLORS.iter().enumerate() {
+                    let [left, top] = [i % 3, i / 3].map(|n| 5 + 10 * n);
+                    let class = format!(
+                        "absolute left-[{left}px] top-[{top}px] w-[8px] h-[8px] rounded-[2px] \
+                         rounded-always bg-{color}"
                     );
+                    page.view(&format!("all-{i}"), &class, |_| ());
                 }
             });
+        });
+    });
+}
+
+pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) -> Vec<Part> {
+    let side = launcher.place.side;
+    let how = (side, launcher.place.is_resting());
+    let is_bare = launcher.place.is_bare;
+    let mut parts = vec![slot("all", Slot::Other, how, |id, page| {
+        let class = "relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item";
+        let events = "click, pointerenter, pointerleave";
+        let props = [val("class", class), val("events", events)];
+        page.put_with("view", id, &props, |page| {
+            all_icon(page);
             page.view("all-dot", "w-1 h-1", |_| ());
+            let has_tip = launcher.is_all_hovered && !launcher.is_open;
+            tip(id, "All apps", has_tip, side, page);
         });
     })];
     let mut was_kept = true;
     for item in items {
         if was_kept && !item.is_kept {
             was_kept = false;
-            parts.push(Part::new("view", "line", |id, page| line(id, side, page)));
+            parts.push(line("line", how, is_bare));
         }
         let number = launcher.number(&item.app);
         let app = launcher.app(&item.app).filter(|_| item.is_known);
@@ -164,7 +229,14 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         let dot = match (runs, is_active) {
             (false, _) => "",
             (_, true) => "bg-accent",
+            // Nobody knows how bright the wallpaper is there.
+            _ if is_bare => "bg-white",
             _ => "bg-fg-muted",
+        };
+        let edge = match (is_bare && runs, is_active) {
+            (false, _) => None,
+            (_, true) => Some("0 0 0 1px rgba(255,255,255,0.9), 0 1px 3px rgba(0,0,0,0.6)"),
+            _ => Some("0 0 0 1px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.6)"),
         };
         // Windows may have one if the app isn't known, as those of Wine do.
         let with_icon = |o: &&&Object| !text(o, "icon").is_empty();
@@ -177,8 +249,9 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         };
         let progress = launcher.progress(app, &item.app);
         let is_starting = app.is_some_and(|a| is(a, "starting"));
-        parts.push(Part::new("view", format!("app-{number}"), |id, page| {
-            let class = "relative flex-col items-center p-1 gap-1 skin-dock-item";
+        let id = format!("app-{number}");
+        parts.push(slot(&id, Slot::App(number), how, |id, page| {
+            let class = "relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item";
             let events = "click, auxclick, pointerdown, pointerenter, pointerleave, dragover";
             let props = [val("class", class), val("events", events)];
             page.put_with("view", id, &props, |page| {
@@ -190,7 +263,9 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                 let class = format!("{ICON} transition-opacity duration-500 {look}");
                 icon(&format!("{id}-icon"), pictured, &class, page);
                 let class = format!("w-1 h-1 rounded-full rounded-always {dot}");
-                page.view(&format!("{id}-dot"), &class, |_| ());
+                let mut props = vec![val("class", class)];
+                props.extend(edge.map(|e| val("box-shadow", e)));
+                page.put("view", &format!("{id}-dot"), &props);
                 if let Some(share) = progress {
                     let class = "absolute left-[8px] bottom-[14px] w-[36px] h-[6px] rounded-full \
                                  overflow-hidden bg-surface border border-line shadow";
@@ -207,20 +282,19 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         }));
     }
     if !launcher.stacks.is_empty() || !minis.is_empty() {
-        parts.push(Part::new("view", "stack-line", |id, page| {
-            line(id, side, page)
-        }));
+        parts.push(line("stack-line", how, is_bare));
         for (number, window) in minis {
             let title = launcher.tree.get(window).map_or("", |w| text(w, "title"));
             let is_hovered = launcher.hovered_mini == Some(*number);
-            parts.push(Part::new("view", format!("mini-{number}"), |id, page| {
+            let id = format!("mini-{number}");
+            parts.push(slot(&id, Slot::Mini(*number), how, |id, page| {
                 // Only the space for it
                 let width = if side.is_bottom() {
                     "w-[76px]"
                 } else {
                     "w-[52px]"
                 };
-                page.view(id, &format!("relative {width} h-[60px]"), |page| {
+                page.view(id, &format!("relative shrink-0 {width} h-[60px]"), |page| {
                     tip(id, title, is_hovered, side, page);
                 });
             }));
@@ -228,7 +302,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         for (i, path) in launcher.stacks.iter().enumerate() {
             let is_hovered = launcher.hovered_stack == Some(i);
             let is_open = launcher.stack == Some(i);
-            parts.push(stack(i, path, is_hovered, is_open, side));
+            parts.push(stack(i, path, is_hovered && !is_open, how));
         }
     }
     parts
@@ -236,6 +310,28 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
 
 /// What everything that opens above the dock looks like
 const PANEL: &str = "overflow-clip skin-launcher";
+
+/// How something that opens from the dock comes out of its place there, and goes back into it. `at` is
+/// where that is along the dock, `middle` where the middle of the panel is, and `far` how far away
+/// that is from the edge of the screen.
+fn emerging(side: Side, at: f64, middle: f64, far: f64) -> [Prop; 3] {
+    let along = (at - middle).round();
+    // To the middle of the icons
+    let across = (far - f64::from(side.space()) / 2.0).round();
+    let (x, y) = match side {
+        Side::Bottom => (along, across),
+        Side::Left => (0.0 - across, along),
+        Side::Right => (across, along),
+    };
+    let away = format!("translate-x-[{x}px] translate-y-[{y}px] scale-[0.1] opacity-0");
+    let moves = ["translate-x", "translate-y", "scale", "opacity"];
+    let moves = moves.map(|name| format!("{name} 200ms ease-out"));
+    [
+        val("enter", &*away),
+        val("exit", &*away),
+        val("transition", moves.join(", ")),
+    ]
+}
 
 /// The kinds of apps: a name, an icon, and the categories that they have in their files
 pub const KINDS: [(&str, &str, &[&str]); 9] = [
@@ -258,9 +354,23 @@ pub const KINDS: [(&str, &str, &[&str]); 9] = [
     ),
 ];
 
-/// The menu with all apps, where one can search
-pub fn screen(launcher: &Launcher, page: &mut Page) {
+/// The menu with all apps, where one can search. `at` is where its button is in the dock.
+pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
+    const SIZE: (f64, f64) = (720.0, 540.0);
     let side = launcher.place.side.space();
+    // As the classes below have it
+    let start = f64::from(side) + 6.0;
+    let (middle, long) = match launcher.place.side.is_bottom() {
+        true => (
+            launcher.width / 2.0,
+            SIZE.1.min(launcher.height - start - 40.0),
+        ),
+        false => (
+            launcher.height / 2.0,
+            SIZE.0.min(launcher.width - start - 8.0),
+        ),
+    };
+    let emerging = emerging(launcher.place.side, at, middle, start + long.max(0.0) / 2.0);
     let props = [
         launcher.panel_order(),
         val(
@@ -283,7 +393,8 @@ pub fn screen(launcher: &Launcher, page: &mut Page) {
     ];
     let class = format!("w-[720px] max-w-full h-[540px] max-h-full flex-col {PANEL}");
     page.put_with("view", "screen", &props, |page| {
-        let menu = [val("class", class), val("events", "pointerdown")];
+        let mut menu = vec![val("class", class), val("events", "pointerdown")];
+        menu.extend(emerging);
         page.put_with("view", "start", &menu, |page| {
             page.view("start-top", "w-full shrink-0 p-3", |page| {
                 let props = [
@@ -489,8 +600,8 @@ pub fn grid(launcher: &Launcher) -> Vec<Part> {
         Part::new("list-item", name, |id, page| {
             let props = [val("index", i.to_string()), val("class", "px-1")];
             page.put_with("list-item", id, &props, |page| {
-                // The list only cares about the first button.
-                let props = [val("class", "w-full h-full"), val("events", "pointerdown")];
+                let events = "click, pointerdown";
+                let props = [val("class", "w-full h-full"), val("events", events)];
                 let pick = format!("pick-{}", local(&app.id));
                 page.put_with("view", &pick, &props, |page| cell(id, app, page));
             });
@@ -500,19 +611,13 @@ pub fn grid(launcher: &Launcher) -> Vec<Part> {
 }
 
 /// A folder in the dock
-pub fn stack(
-    number: usize,
-    path: &std::path::Path,
-    is_hovered: bool,
-    is_open: bool,
-    side: Side,
-) -> Part {
+pub fn stack(number: usize, path: &std::path::Path, has_tip: bool, how: (Side, bool)) -> Part {
     let name = match is_trash(path) {
         true => "Trash".to_owned(),
         false => file_name(path),
     };
-    Part::new("view", format!("stack-{number}"), |id, page| {
-        let class = "relative flex-col items-center p-1 gap-1 skin-dock-item";
+    slot(&format!("stack-{number}"), Slot::Other, how, |id, page| {
+        let class = "relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item";
         let events = "click, pointerdown, pointerenter, pointerleave, dragover";
         let props = [val("class", class), val("events", events)];
         page.put_with("view", id, &props, |page| {
@@ -530,7 +635,7 @@ pub fn stack(
                 }
             }
             page.view(&format!("{id}-dot"), "w-1 h-1", |_| ());
-            tip(id, &name, is_hovered && !is_open, side, page);
+            tip(id, &name, has_tip, how.0, page);
         });
     })
 }
@@ -554,6 +659,8 @@ pub fn open_stack(
     let own = if side.is_bottom() { WIDTH } else { TALL };
     let start = (at - own / 2.0).min(length - own - 8.0).max(8.0);
     let far = side.space() + 6;
+    let deep = if side.is_bottom() { TALL } else { WIDTH };
+    let emerging = emerging(side, at, start + own / 2.0, f64::from(far) + deep / 2.0);
     let place = match side {
         Side::Bottom => format!("left-[{start:.0}px] bottom-[{far}px]"),
         Side::Left => format!("left-[{far}px] top-[{start:.0}px]"),
@@ -568,7 +675,8 @@ pub fn open_stack(
     page.put_with("view", "stack", &props, |page| {
         let class =
             format!("absolute {place} w-[{WIDTH}px] h-[{TALL}px] max-w-full flex-col {PANEL}");
-        let props = [val("class", class), val("events", "pointerdown")];
+        let mut props = vec![val("class", class), val("events", "pointerdown")];
+        props.extend(emerging);
         page.put_with("view", "stack-panel", &props, |page| {
             let class = "w-full shrink-0 flex-row items-center justify-between pl-4 pr-3 py-2.5";
             page.view("stack-top", class, |page| {

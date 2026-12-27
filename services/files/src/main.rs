@@ -10,10 +10,12 @@ mod desk;
 mod dialog;
 mod edit;
 mod facts;
+mod flight;
 mod folder;
 mod groups;
 mod layout;
 mod ops;
+mod origin;
 mod page;
 mod panel;
 mod peek;
@@ -92,6 +94,8 @@ struct Files {
     /// The object that finds files, and what it was asked for
     finder: Option<String>,
     searches: HashMap<u64, PathBuf>,
+    /// What waits for the place of an icon
+    measuring: HashMap<u64, origin::Then>,
     sources: Sources,
     /// Our own dialogs, the views that they are for, and what is to be extracted to what someone
     /// chooses in them
@@ -143,6 +147,7 @@ impl Files {
             extracting: HashMap::new(),
             finder: None,
             searches: HashMap::new(),
+            measuring: HashMap::new(),
             sender,
             objects: HashMap::new(),
             numbers: HashMap::new(),
@@ -212,6 +217,7 @@ impl Files {
             }
             Input::End => {}
         }
+        self.ask_for_places();
         let shown = &self.objects;
         self.folders.keep(|path| {
             shown.values().any(|o| match o {
@@ -379,6 +385,7 @@ impl Files {
             } => match kind.as_str() {
                 "paste" => self.answer_paste(seq, &props),
                 "search" => self.found(seq, &props),
+                "measure" => self.place_found(seq, &props),
                 "apps" => self.answer_apps(&props),
                 kind if sources::REQUESTS.contains(&kind) => self.sources.answered(seq, props),
                 _ => {}
@@ -506,7 +513,7 @@ impl Files {
             let object = number.and_then(|(n, _)| self.numbers.get(&n.parse().ok()?));
             let object = object.cloned().unwrap_or_default();
             let action = match kind {
-                "dragover" => self.dragged_over(&object, props),
+                "dragover" => self.dragged_over(&object, local, props),
                 "drop" => {
                     self.dropped(&object, props);
                     return vec![val("handled", "true")];
@@ -621,7 +628,8 @@ impl Files {
                 let Some((key, mods)) = edit::keys_of(name) else {
                     // These have no keys.
                     let mut told = Vec::new();
-                    let is_right = name.starts_with("stack-")
+                    let is_right = name == "open"
+                        || ["stack-", "by-"].iter().any(|s| name.starts_with(s))
                         || edit::ARCHIVES.contains(&name) && view.settings.is_editable;
                     if is_right {
                         view.choose_item(name, seat, folders, &mut page, &mut told);
@@ -729,7 +737,11 @@ impl Files {
         let is_ours = is_editable && !(is_desktop && self.folders.browses);
         match mount.filter(|_| is_ours) {
             Some(mount) => self.open_archive(id, path, mount, ""),
-            None => self.emit("open", id, &[val("path", path.to_string_lossy())]),
+            None => {
+                let icon = view.icon_of(&path);
+                let then = origin::Then::Open(id.to_owned(), path);
+                self.icons.questions.push((icon, then));
+            }
         }
     }
 

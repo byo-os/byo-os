@@ -20,7 +20,7 @@ use crate::folder::{Entry, Folders};
 use crate::groups::{self, Grouping};
 use crate::layout::{Grid, Item, Layout, Point, Spot, What, arrange};
 use crate::page::{Files as _, Page};
-use crate::view::{Act, IN_STACK, Mode, OPEN_STACK, Pane, Row, Told, View};
+use crate::view::{Act, IN_STACK, Mode, Pane, Row, Told, View, draw_open};
 
 /// How long files take at most to get into a stack. They are removed after that.
 pub const SETTLE: Duration = Duration::from_millis(700);
@@ -345,18 +345,24 @@ impl View {
             && files.all(|f| selected.contains(&f.path))
     }
 
-    /// The props of a tile. They always have the same names, so that a patch covers all.
-    fn tile_props(&self, grid: &Grid, (x, y): Point, look: &str, is_stack: bool) -> Vec<Prop> {
+    /// The props of a tile. They always have the same names, so that a patch covers all. If it has to go
+    /// somewhere else, it waits for `delay` milliseconds.
+    fn tile_props(
+        &self,
+        grid: &Grid,
+        (x, y): Point,
+        look: &str,
+        is_stack: bool,
+        delay: usize,
+    ) -> Vec<Prop> {
         let space = if grid.is_tight {
             "p-1 gap-0.5"
         } else {
             "p-2 gap-1"
         };
         let is_leaving = look == LEAVING;
-        let class = format!(
-            "absolute left-0 top-0 flex-col items-center rounded-lg transition-transform \
-             ease-physics-spring-stiff {space} {look}"
-        );
+        let class =
+            format!("absolute left-0 top-0 flex-col items-center rounded-lg {space} {look}");
         let mut props = vec![
             val("class", class),
             val("width", grid.tile.0.to_string()),
@@ -365,6 +371,10 @@ impl View {
             val("translate-y", y.to_string()),
             val("scale", if is_leaving { SMALL } else { "1" }),
             val("events", if is_stack { STACK_EVENTS } else { FILE_EVENTS }),
+            val(
+                "transition",
+                groups::moving(&["translate-x", "translate-y"], delay),
+            ),
         ];
         flag_if(&mut props, "draggable", self.settings.is_editable);
         props
@@ -397,6 +407,7 @@ impl View {
         // Those that had a tile, and are in a stack now, fly there.
         let is_in_stack = |p: &PathBuf| desk.homes.get(p).is_some_and(|(_, is_in)| *is_in);
         desk.leaving.retain(|p, _| is_in_stack(p));
+        let mut goes = Vec::new();
         for old in &desk.drawn {
             if let Drawing::File { picture, .. } = &old.content
                 && is_in_stack(&old.path)
@@ -404,9 +415,25 @@ impl View {
             {
                 let entry = (picture.file.clone(), Instant::now());
                 desk.leaving.insert(old.path.clone(), entry);
+                goes.push(&old.path);
                 desk.is_restless = true;
             }
         }
+        // One after the other, and the last one is the first to go back.
+        let was_in = |p: &PathBuf| before.get(p).is_some_and(|(_, was_in)| *was_in);
+        let comes = things.iter().filter_map(|thing| match &thing.kind {
+            ThingKind::File(file) => Some(&file.path).filter(|p| was_in(p)),
+            ThingKind::Stack { .. } => None,
+        });
+        let comes: Vec<&PathBuf> = comes.collect();
+        goes.reverse();
+        let mut delays: HashMap<PathBuf, usize> = HashMap::new();
+        for some in [comes, goes] {
+            let count = some.len();
+            let some = some.into_iter().enumerate();
+            delays.extend(some.map(|(i, path)| (path.clone(), groups::delay(i, count))));
+        }
+        let delay = |path: &Path| delays.get(path).copied().unwrap_or(0);
         let color = self.settings.color_on_desktop().unwrap_or("text-fg");
         let look = |is_selected: bool| match (is_selected, desk.has_focus) {
             (true, true) => "bg-selected",
@@ -436,7 +463,7 @@ impl View {
             let corner = desk.homes[&path].0;
             files.push(Drawn {
                 number: desk.number_of(&path),
-                props: self.tile_props(&grid, corner, LEAVING, false),
+                props: self.tile_props(&grid, corner, LEAVING, false, delay(&path)),
                 content: Drawing::File {
                     picture: Picture {
                         file,
@@ -457,7 +484,8 @@ impl View {
                     if !before.is_empty() {
                         let from = match before.get(&thing.path) {
                             Some(((x, y), true)) => {
-                                format!("translate-x-[{x}] translate-y-[{y}] scale-[{SMALL}]")
+                                let there = format!("translate-x-[{x}] translate-y-[{y}]");
+                                format!("{there} scale-[{SMALL}] opacity-0")
                             }
                             Some(((x, y), false)) => {
                                 format!("translate-x-[{x}] translate-y-[{y}]")
@@ -468,7 +496,13 @@ impl View {
                     }
                     files.push(Drawn {
                         number,
-                        props: self.tile_props(&grid, thing.corner, look, false),
+                        props: self.tile_props(
+                            &grid,
+                            thing.corner,
+                            look,
+                            false,
+                            delay(&thing.path),
+                        ),
                         content: Drawing::File {
                             label: shorten(&file.name, most),
                             color,
@@ -505,7 +539,7 @@ impl View {
                     };
                     stacks.push(Drawn {
                         number,
-                        props: self.tile_props(&grid, thing.corner, look, true),
+                        props: self.tile_props(&grid, thing.corner, look, true, 0),
                         content: Drawing::Stack {
                             pictures: match is_open {
                                 true => Vec::new(),
@@ -658,9 +692,7 @@ impl View {
                 ];
                 page.put_with("view", &part("s"), &props, |page| {
                     if *is_open {
-                        page.view(&part("o"), OPEN_STACK, |page| {
-                            page.text(&part("os"), "▾", "text-2xl text-white");
-                        });
+                        draw_open(&part("o"), *size, page);
                     }
                     let places = &IN_STACK[IN_STACK.len() - pictures.len()..];
                     for ((number, picture), place) in pictures.iter().zip(places) {
@@ -678,6 +710,7 @@ impl View {
 
     /// Files that were on the way into stacks are there.
     pub fn settle(&mut self, page: &mut Page) {
+        self.land(page);
         if let Some(desk) = &mut self.desk {
             let leaving = std::mem::take(&mut desk.leaving);
             let (gone, rest): (HashMap<_, _>, HashMap<_, _>) = leaving
@@ -695,9 +728,11 @@ impl View {
 
     /// Have someone say when that is so.
     pub fn tell_desk(&mut self, told: &mut Vec<Told>) {
-        if let Some(desk) = &mut self.desk
-            && std::mem::take(&mut desk.is_restless)
-        {
+        let is_restless = match &mut self.desk {
+            Some(desk) => std::mem::take(&mut desk.is_restless),
+            None => self.is_restless(),
+        };
+        if is_restless {
             told.push(Told::Settle);
         }
     }

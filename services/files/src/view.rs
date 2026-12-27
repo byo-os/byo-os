@@ -14,12 +14,14 @@ use byo_kit::out::{flag, val};
 
 use crate::banner::Banner;
 use crate::desk::Desk;
+use crate::flight::Flights;
 use crate::folder::{
     Content, Entry, Folders, Place, Sort, compare, describe_kind, describe_size, describe_time,
     home, matches, search_of, search_path,
 };
 use crate::groups::{self, Grouping};
 use crate::ops::Job;
+use crate::origin::Then;
 use crate::page::{Files as _, Page};
 use crate::panel::{Hover, Panel};
 use crate::peek::Peek;
@@ -234,7 +236,9 @@ pub enum Act {
     /// Have folders at the side, or not any more.
     Favor(Vec<PathBuf>, bool),
     /// What can be done with one of the places, and where to show that
-    PlaceMenu(Vec<Prop>, usize),
+    PlaceMenu(Vec<Prop>, Option<usize>),
+    /// Have the folders at the side again that are there at first.
+    RestorePlaces,
     /// Stop what is being done.
     Stop,
     /// Show what can be done. The props say where, and the flag whether it is for files.
@@ -314,14 +318,19 @@ impl Row {
 pub(crate) struct Pane {
     pub(crate) number: u64,
     pub(crate) folder: PathBuf,
-    /// Those in a tree that are.
+    /// Those in a tree that are, and stacks.
     pub(crate) open: HashSet<PathBuf>,
+    /// If it is a column with the files of a stack in `folder`: what stands for that
+    pub(crate) stack: Option<PathBuf>,
     pub(crate) rows: Vec<Row>,
+    /// Whether some of them are stacks.
+    pub(crate) has_stacks: bool,
     /// What to say if there are none.
     pub(crate) note: Option<String>,
-    /// The items that the list wants, and those that there are.
+    /// The rows that the list wants, and the items that there are.
     pub(crate) range: (usize, usize),
     pub(crate) made: HashSet<usize>,
+    pub(crate) flights: Flights,
 }
 
 pub struct View {
@@ -341,6 +350,9 @@ pub struct View {
     /// The number of what is in the middle.
     pub(crate) body: u64,
     pub(crate) selected: Vec<PathBuf>,
+    /// The stack that was selected instead of single files, and what that selected. It isn't any more if
+    /// something else is. Grids only know files.
+    at_stack: Option<(PathBuf, Vec<PathBuf>)>,
     pub(crate) peek: Option<Peek>,
     /// Who has the keyboard in it, whether that is only over something else, and the number of the pane
     pub(crate) seats: Vec<(String, bool, u64)>,
@@ -379,6 +391,8 @@ pub struct View {
     pub(crate) login: (String, String),
     /// The archive that someone looks into, and what is in it once that is known
     pub(crate) inside: Option<(PathBuf, Option<Rc<Content>>)>,
+    /// Someone wants to look into a file. That waits until it is known where its icon is.
+    pub(crate) waits_to_look: bool,
     /// What files are together in stacks
     pub(crate) grouping: Grouping,
     /// If it is the desktop, it places files itself.
@@ -409,12 +423,14 @@ impl View {
             banner: None,
             login: Default::default(),
             inside: None,
+            waits_to_look: false,
             settings,
             panes: Vec::new(),
             active: 0,
             next: 0,
             body: 0,
             selected: Vec::new(),
+            at_stack: None,
             peek: None,
             seats: Vec::new(),
             last: None,
@@ -491,10 +507,13 @@ impl View {
             number: self.next,
             folder,
             open: HashSet::new(),
+            stack: None,
             rows: Vec::new(),
+            has_stacks: false,
             note: None,
             range: (0, FIRST - 1),
             made: HashSet::new(),
+            flights: Flights::default(),
         }
     }
 
@@ -502,6 +521,7 @@ impl View {
     fn start(&mut self) {
         let pane = self.new_pane(self.path.clone());
         self.panes = vec![pane];
+        self.at_stack = None;
         self.active = 0;
         self.body += 1;
     }
@@ -511,9 +531,19 @@ impl View {
     fn load(&self, pane: &mut Pane, folders: &mut Folders) {
         pane.rows.clear();
         pane.note = self.load_folder(pane, &pane.folder.clone(), 0, folders);
-        if self.grouping != Grouping::None && self.mode == Mode::Grid {
-            self.stack(pane);
+        if let Some(path) = &pane.stack {
+            let row = pane.rows.iter().find(|r| r.entry.path == *path);
+            let stack = row.and_then(|r| r.stack.clone());
+            let files = stack.iter().flat_map(|s| s.files.iter().cloned());
+            let files = files.map(|entry| Row {
+                entry,
+                depth: 0,
+                stack: None,
+            });
+            pane.rows = files.collect();
         }
+        pane.has_stacks = pane.rows.iter().any(|r| r.stack.is_some());
+        self.name_new_items(pane);
         if self.settings.is_desktop {
             pane.note = None;
         } else if pane.note.is_none() && pane.rows.is_empty() {
@@ -528,38 +558,39 @@ impl View {
         }
     }
 
-    /// Put files together that have something in common. Folders and what is alone stay as they are.
-    fn stack(&self, pane: &mut Pane) {
-        let rows = std::mem::take(&mut pane.rows);
-        let (folders, files): (Vec<_>, Vec<_>) = rows.into_iter().partition(|r| r.entry.is_folder);
+    /// Put files of a folder together that have something in common. Folders stay as they are, and come first.
+    fn stacks(&self, entries: Vec<Rc<Entry>>) -> (Vec<Rc<Entry>>, Vec<Group>) {
+        if self.grouping == Grouping::None {
+            return (entries, Vec::new());
+        }
+        let (folders, files): (Vec<_>, Vec<_>) = entries.into_iter().partition(|e| e.is_folder);
         let now = jiff::Zoned::now();
         let book = self.desk.as_ref().map(|d| &d.book);
-        let mut stacks: Vec<((u32, String), Vec<Row>)> = Vec::new();
-        for row in files {
-            let added = book.and_then(|b| b.added(&row.entry.name));
-            let name = self.grouping.stack_of(&row.entry, added, &now);
+        let mut stacks: Vec<Group> = Vec::new();
+        for file in files {
+            let added = book.and_then(|b| b.added(&file.name));
+            let name = self.grouping.stack_of(&file, added, &now);
             match stacks.iter_mut().find(|(n, _)| *n == name) {
-                Some((_, all)) => all.push(row),
-                None => stacks.push((name, vec![row])),
+                Some((_, all)) => all.push(file),
+                None => stacks.push((name, vec![file])),
             }
         }
         stacks.sort_by(|a, b| a.0.cmp(&b.0));
-        pane.rows = folders;
-        for ((_, name), all) in stacks {
-            if all.len() < 2 {
-                pane.rows.extend(all);
-                continue;
-            }
-            let path = groups::path_of(&name);
-            let is_open = pane.open.contains(&path);
-            let files = all.iter().map(|r| r.entry.clone()).collect();
-            let entry = Entry::group(&name, path);
-            pane.rows.push(Row {
-                entry: Rc::new(entry),
-                depth: 0,
-                stack: Some(Rc::new(Stack { files, is_open })),
-            });
-            pane.rows.extend(all.into_iter().filter(|_| is_open));
+        (folders, stacks)
+    }
+
+    /// The row of a file, and those of what is in it if it is a folder that is open
+    fn load_entry(&self, pane: &mut Pane, entry: Rc<Entry>, depth: usize, folders: &mut Folders) {
+        // Links can lead back to where they are.
+        let inside = self.leads_to(&entry);
+        let inside = inside.filter(|p| depth < 64 && pane.open.contains(p));
+        pane.rows.push(Row {
+            entry,
+            depth,
+            stack: None,
+        });
+        if let Some(inside) = inside {
+            self.load_folder(pane, &inside, depth + 1, folders);
         }
     }
 
@@ -590,17 +621,29 @@ impl View {
         if search_of(path).is_none() || self.sort != Default::default() {
             entries.sort_by(|a, b| compare(a, b, sort, is_down));
         }
+        let (entries, stacks) = self.stacks(entries);
         for entry in entries {
-            // Links can lead back to where they are.
-            let inside = self.leads_to(&entry);
-            let inside = inside.filter(|p| depth < 64 && pane.open.contains(p));
-            pane.rows.push(Row {
-                entry,
-                depth,
-                stack: None,
-            });
-            if let Some(inside) = inside {
-                self.load_folder(pane, &inside, depth + 1, folders);
+            self.load_entry(pane, entry, depth, folders);
+        }
+        for ((_, name), files) in stacks {
+            // What is alone stays as it is.
+            let mut depth = depth;
+            let mut is_open = true;
+            if files.len() > 1 {
+                let stack = groups::path_in(path, &name);
+                is_open = pane.open.contains(&stack);
+                pane.rows.push(Row {
+                    entry: Rc::new(Entry::group(&name, stack)),
+                    depth,
+                    stack: Some(Rc::new(Stack {
+                        files: files.clone(),
+                        is_open,
+                    })),
+                });
+                depth += 1;
+            }
+            for file in files.into_iter().filter(|_| is_open) {
+                self.load_entry(pane, file, depth, folders);
             }
         }
         None
@@ -638,6 +681,7 @@ impl View {
             }
         }
         let before = self.selected.len();
+        self.forget_stacks(page);
         let is_there = |p: &PathBuf| {
             let is_it = |r: &Row| r.entry.path == *p || r.files().iter().any(|f| f.path == *p);
             let is_shown = |pane: &Pane| pane.rows.iter().any(is_it);
@@ -664,6 +708,9 @@ impl View {
         }
         let before = std::mem::take(&mut pane.rows);
         let was = (self.chosen(&before), pane.note.clone());
+        self.name_items(&mut pane, &before);
+        let had_names = pane.flights.has_names();
+        let had_stacks = pane.has_stacks;
         self.load(&mut pane, folders);
         let chosen = self.chosen(&pane.rows);
         let id = self.pane_id(&pane);
@@ -675,8 +722,15 @@ impl View {
                 new.get(*i).is_some()
                     && (is_stack(old, *i) != is_stack(new, *i) || is_stack(new, *i) == Some(true))
             };
-            for i in pane.made.extract_if(|i| is_other(i)) {
-                page.remove("list-item", &format!("{id}-r{i}"));
+            match pane.flights.has_names() {
+                true => self.fly(&mut pane, &before, page),
+                // Without stacks, they get other names, or have no space for signs.
+                false => {
+                    let are_other = had_names || had_stacks != pane.has_stacks;
+                    for i in pane.made.extract_if(|i| are_other || is_other(i)) {
+                        page.remove("list-item", &format!("{id}-r{i}"));
+                    }
+                }
             }
             let count = [val("count", pane.rows.len().to_string())];
             page.patch(self.list_kind(), &id, &count);
@@ -689,6 +743,56 @@ impl View {
             page.message("select", &id, &[val("selected", chosen)]);
         }
         self.panes.insert(index, pane);
+    }
+
+    /// The stack that is selected, if it is only that
+    pub(crate) fn in_hand(&self) -> Option<&Path> {
+        let (stack, files) = self.at_stack.as_ref()?;
+        (*files == self.selected).then_some(stack.as_path())
+    }
+
+    /// Some stacks may be gone, as files are together in another way now. Their columns go with them.
+    fn forget_stacks(&mut self, page: &mut Page) {
+        let has = |panes: &[Pane], stack: &Path| {
+            let mut rows = panes.iter().flat_map(|p| &p.rows);
+            rows.any(|r| r.entry.path == stack)
+        };
+        let is_lost = |i: &usize| {
+            let stack = self.panes[*i].stack.as_ref();
+            stack.is_some_and(|s| !has(&self.panes[..*i], s))
+        };
+        let lost = (0..self.panes.len()).find(is_lost);
+        let is_gone = |(stack, _): &(PathBuf, Vec<PathBuf>)| !has(&self.panes, stack);
+        let was_at_it = self.at_stack.as_ref().is_some_and(is_gone);
+        if let Some(lost) = lost {
+            let before = self.shown_path().to_owned();
+            for old in self.panes.split_off(lost) {
+                page.remove("view", &format!("{}-p{}-pane", self.prefix, old.number));
+            }
+            self.active = self.active.min(self.panes.len().saturating_sub(1));
+            // What nobody sees any more shouldn't be selected.
+            let rows = self.panes.iter().flat_map(|p| &p.rows);
+            let seen: HashSet<&PathBuf> = rows
+                .filter(|r| r.stack.is_none())
+                .map(|r| &r.entry.path)
+                .collect();
+            self.selected.retain(|p| seen.contains(p));
+            page.remove("view", &format!("{}-look", self.prefix));
+            page.patch_with("view", &format!("{}-row", self.body_id()), |page| {
+                self.draw_look(page);
+            });
+            if before != self.shown_path() {
+                self.redraw_bar(page);
+            }
+        }
+        if was_at_it {
+            self.at_stack = None;
+        }
+        if was_at_it || lost.is_some() {
+            for pane in 0..self.panes.len() {
+                self.show_chosen(pane, page);
+            }
+        }
     }
 
     /// Have a list look as if what is selected were selected in it.
@@ -704,6 +808,7 @@ impl View {
     /// Which rows are selected, in the way that lists say it.
     pub(crate) fn chosen(&self, rows: &[Row]) -> String {
         let selected: HashSet<&PathBuf> = self.selected.iter().collect();
+        let in_hand = self.in_hand();
         let mut text = String::new();
         let mut start = None;
         for i in 0..=rows.len() {
@@ -711,11 +816,19 @@ impl View {
                 // In columns, those that lead to the next one
                 let is_open = || {
                     let to = self.leads_to(&r.entry);
-                    to.is_some_and(|to| self.panes.iter().any(|p| p.folder == to))
+                    let is_it = |p: &Pane| match &p.stack {
+                        Some(stack) => *stack == r.entry.path,
+                        None => to.as_ref() == Some(&p.folder),
+                    };
+                    self.panes.iter().any(is_it)
                 };
                 let mut files = r.files().iter();
-                !r.files().is_empty() && files.all(|f| selected.contains(&f.path))
-                    || self.mode == Mode::Columns && is_open()
+                let is_chosen = match in_hand {
+                    // Its files are, too, but one only sees that at the stack.
+                    Some(stack) => r.entry.path == stack,
+                    None => !r.files().is_empty() && files.all(|f| selected.contains(&f.path)),
+                };
+                is_chosen || self.mode == Mode::Columns && is_open()
             });
             match (is_in, start) {
                 (true, None) => start = Some(i),
@@ -777,16 +890,31 @@ impl View {
             &[val("class", "flex-row flex-1 min-h-0")],
         );
         page.commands.extend(b" {");
+        let class = match self.settings.is_browser {
+            true => "w-full flex-1 min-h-0 flex-col",
+            false => "flex-col flex-1 min-w-0 h-full",
+        };
         if self.settings.is_browser {
-            self.draw_places(page);
+            let nav = [
+                val("name", "org.byo.Files"),
+                val("sidebar-width", "176"),
+                val("panes", "both"),
+                flag("collapsible"),
+                val("class", "flex-1 min-w-0 h-full"),
+            ];
+            page.put("navigation-view", &id("nav"), &nav);
+            page.commands.extend(b" {");
+            page.slot("sidebar", |page| self.draw_places(page));
         }
         self.banner = self.banner_now(page);
-        let class = "flex-col flex-1 min-w-0 h-full";
         page.put("view", &id("main"), &[val("class", class)]);
         page.commands.extend(b" {");
         self.draw_banner(page);
         self.draw_body(page);
         page.commands.extend(b"\n}");
+        if self.settings.is_browser {
+            page.commands.extend(b"\n}");
+        }
         self.draw_panel(page);
         page.commands.extend(b"\n}");
         if self.settings.is_browser {
@@ -800,7 +928,8 @@ impl View {
     fn draw_bar(&self, page: &mut Page) {
         let id = |part: &str| format!("{}-{part}", self.prefix);
         // In a window without a title bar, the buttons are next to it.
-        let class = "w-full h-safe-top-or-12 px-safe-top-or-3 border-b border-line-faint";
+        let class =
+            "w-full h-safe-top-or-toolbar-md px-safe-top-or-toolbar border-b border-line-faint";
         let mut bar = vec![val("class", class)];
         if let Some(name) = &self.settings.toolbar {
             bar.push(val("name", &**name));
@@ -814,6 +943,10 @@ impl View {
                     page.put("button", &id(name), &props);
                 };
             let unless = |can: bool| (!can).then(|| flag("disabled"));
+            // It works without us.
+            let toggles = vec![val("name", "sidebar"), val("toggles", id("nav"))];
+            let look = ["sf:sidebar.left fd:sidebar-show", "Sidebar"];
+            button(page, "side", look, toggles);
             let (back, forward) = (!self.past.is_empty(), !self.future.is_empty());
             let mut props = vec![
                 val("name", "past"),
@@ -959,28 +1092,44 @@ impl View {
 
     pub(crate) fn draw_places(&self, page: &mut Page) {
         let id = |part: &str| format!("{}-{part}", self.prefix);
-        let class =
-            "flex-col w-44 h-full p-2 gap-px shrink-0 border-r border-line-faint overflow-clip";
-        page.view(&id("places"), class, |page| {
-            for (i, place) in self.places.iter().enumerate() {
-                let is_here = place.path == self.path;
-                let back = if is_here {
-                    "skin-side-item-selected"
-                } else {
-                    ""
-                };
-                let class = format!(
-                    "flex-row items-center gap-2 px-2 h-7 skin-side-item rounded-md {back}"
-                );
-                page.press(&id(&format!("place{i}")), &class, |page| {
+        // Something can also be dropped next to the places, and has a menu there.
+        let events = match self.settings.is_editable {
+            true => "dragover, pointerdown",
+            false => "pointerdown",
+        };
+        let class = "w-full h-full flex-col";
+        let props = [val("class", class), val("events", events)];
+        page.put_with("view", &id("places"), &props, |page| {
+            let list = [
+                self.here_at_side(),
+                val("focusable", "controls"),
+                val("class", "w-full flex-1 min-h-0"),
+            ];
+            page.put_with("source-list", &id("list"), &list, |page| {
+                for (i, place) in self.places.iter().enumerate() {
                     let names: Vec<_> = place.icons.iter().map(|n| format!("mime:{n}")).collect();
-                    page.named(&id(&format!("place{i}-icon")), &names.join(" "), SMALL, "");
-                    let class = "text-sm text-fg whitespace-nowrap";
-                    let label = shorten(&place.label, 18);
-                    page.text(&id(&format!("place{i}-label")), &label, class);
-                });
-            }
+                    let props = [
+                        val("index", i.to_string()),
+                        val("label", shorten(&place.label, 80)),
+                        val("icon", names.join(" ")),
+                    ];
+                    let id = id(&format!("place{i}"));
+                    page.put_with("source-item", &id, &props, |page| {
+                        let over = [
+                            val("class", "absolute inset-0"),
+                            val("events", "pointerdown"),
+                        ];
+                        page.put("view", &format!("{id}-in"), &over);
+                    });
+                }
+            });
         });
+    }
+
+    /// Which of the places is shown, if any
+    fn here_at_side(&self) -> Prop {
+        let at = self.places.iter().position(|p| p.path == self.path);
+        val("selected", at.map_or(String::new(), |i| i.to_string()))
     }
 
     pub(crate) fn body_id(&self) -> String {
@@ -1103,12 +1252,13 @@ impl View {
             outer.push(val("width", COLUMN.to_string()));
         }
         pane.made.clear();
+        pane.flights.stop();
         page.put_with("view", &format!("{id}-pane"), &outer, |page| {
             page.put_with(self.list_kind(), &id, &props, |page| {
                 let rows = pane.range.0..(pane.range.1 + 1).min(pane.rows.len());
                 for i in rows {
                     self.draw_row(pane, i, page);
-                    pane.made.insert(i);
+                    pane.made.insert(pane.item(i));
                 }
             });
             self.put_note(pane, page);
@@ -1130,26 +1280,34 @@ impl View {
     }
 
     /// Make the items that the list wants, and none that it doesn't.
-    fn fill(&self, pane: &mut Pane, page: &mut Page, is_new: bool) {
+    pub(crate) fn fill(&self, pane: &mut Pane, page: &mut Page, is_new: bool) {
         let wanted = pane.range.0..(pane.range.1 + 1).min(pane.rows.len());
         let id = self.pane_id(pane);
+        let items: HashSet<usize> = wanted.clone().map(|i| pane.item(i)).collect();
         let mut gone: Vec<usize> = pane.made.iter().copied().collect();
-        gone.retain(|i| !wanted.contains(i));
+        gone.retain(|i| !items.contains(i) && !pane.flights.is_leaving(*i));
         gone.sort_unstable();
         for i in gone {
             page.remove("list-item", &format!("{id}-r{i}"));
             pane.made.remove(&i);
         }
-        let new: Vec<usize> = wanted
-            .filter(|i| is_new || !pane.made.contains(i))
+        let mut new: Vec<usize> = wanted
+            .filter(|i| is_new || !pane.made.contains(&pane.item(*i)))
             .collect();
+        if pane.flights.has_names() {
+            // Files come out from behind their stacks.
+            new.sort_by_key(|i| pane.rows[*i].stack.is_some());
+        }
         if new.is_empty() {
             return;
         }
         page.patch_with(self.list_kind(), &id, |page| {
+            if is_new {
+                self.draw_leaving(pane, page);
+            }
             for i in new {
                 self.draw_row(pane, i, page);
-                pane.made.insert(i);
+                pane.made.insert(pane.item(i));
             }
         });
     }
@@ -1160,7 +1318,8 @@ impl View {
             return self.draw_stack(pane, index, stack, page);
         }
         let entry = &*row.entry;
-        let id = format!("{}-r{index}", self.pane_id(pane));
+        let item = pane.item(index);
+        let id = format!("{}-r{item}", self.pane_id(pane));
         let part = |name: &str| format!("{id}-{name}");
         let name = &entry.name;
         let color = if entry.is_hidden {
@@ -1174,6 +1333,7 @@ impl View {
             _ => "",
         };
         let mut props = vec![val("index", index.to_string()), val("class", class)];
+        props.extend(pane.flights.props(item));
         props.extend(self.is_renaming(entry).then(|| flag("editing")));
         page.put_with("list-item", &id, &props, |page| match self.mode {
             Mode::Grid if self.is_renaming(entry) => {
@@ -1200,21 +1360,11 @@ impl View {
             }
             Mode::List | Mode::Tree => {
                 let in_name = |page: &mut Page| {
-                    if self.mode == Mode::Tree {
-                        let space = [
-                            val("width", (row.depth * 16).to_string()),
-                            val("class", "shrink-0"),
-                        ];
-                        page.put("view", &part("d"), &space);
-                        let sign = match self.leads_to(entry) {
-                            None => "",
-                            Some(to) if pane.open.contains(&to) => "▾",
-                            Some(_) => "▸",
-                        };
-                        let class = "w-4 h-5 items-center justify-center shrink-0";
-                        page.press(&part("t"), class, |page| {
-                            page.text(&part("ts"), sign, "text-base text-fg-muted");
-                        });
+                    if self.mode == Mode::Tree || pane.has_stacks {
+                        // In a list, only stacks open where they are.
+                        let to = self.leads_to(entry).filter(|_| self.mode == Mode::Tree);
+                        let is_open = to.map(|to| pane.open.contains(&to));
+                        draw_sign(&id, row.depth, is_open, page);
                     }
                     page.icon(&part("i"), entry, SMALL);
                     if self.is_renaming(entry) {
@@ -1248,24 +1398,73 @@ impl View {
         });
     }
 
-    /// Several files on top of each other
-    fn draw_stack(&self, pane: &Pane, index: usize, stack: &Stack, page: &mut Page) {
+    /// Several files in a row like that of a folder
+    fn draw_stack_row(&self, pane: &Pane, index: usize, stack: &Stack, page: &mut Page) {
+        let row = &pane.rows[index];
         let id = format!("{}-r{index}", self.pane_id(pane));
         let part = |name: &str| format!("{id}-{name}");
-        let class = "flex-col items-center p-2 gap-1";
+        let is_column = self.mode == Mode::Columns;
+        let class = match is_column {
+            true => "flex-row items-center px-2 gap-2",
+            false => "",
+        };
+        let icon = |page: &mut Page| {
+            let names = "sf:square.stack.3d.up.fill fd:folder";
+            page.named(&part("i"), names, SMALL, "shrink-0");
+        };
+        let name = |page: &mut Page| {
+            let label = format!("{} ({})", row.entry.name, stack.files.len());
+            page.text(&part("n"), &label, "text-sm whitespace-nowrap text-fg");
+        };
         let props = [val("index", index.to_string()), val("class", class)];
         page.put_with("list-item", &id, &props, |page| {
-            page.view(&part("s"), "relative w-16 h-16 shrink-0", |page| {
+            if is_column {
+                icon(page);
+                page.view(&part("m"), "flex-1 min-w-0 overflow-clip", name);
+                page.text(&part("a"), "›", "text-sm text-fg-faint");
+                return;
+            }
+            page.slot("name", |page| {
+                let class = "w-full flex-row items-center gap-1";
+                page.view(&part("m"), class, |page| {
+                    draw_sign(&id, row.depth, Some(stack.is_open), page);
+                    icon(page);
+                    name(page);
+                });
+            });
+            if self.columns_shown().contains(&Sort::Size) {
+                let size: u64 = stack.files.iter().map(|f| f.size).sum();
+                page.slot(Sort::Size.name(), |page| {
+                    let class = "text-xs text-fg-muted whitespace-nowrap";
+                    page.text(&part(Sort::Size.name()), &describe_size(size), class);
+                });
+            }
+        });
+    }
+
+    /// Several files on top of each other
+    fn draw_stack(&self, pane: &Pane, index: usize, stack: &Stack, page: &mut Page) {
+        if self.mode != Mode::Grid {
+            return self.draw_stack_row(pane, index, stack, page);
+        }
+        let item = pane.item(index);
+        let id = format!("{}-r{item}", self.pane_id(pane));
+        let part = |name: &str| format!("{id}-{name}");
+        let class = "flex-col items-center p-2 gap-1";
+        let mut props = vec![val("index", index.to_string()), val("class", class)];
+        props.extend(pane.flights.props(item));
+        page.put_with("list-item", &id, &props, |page| {
+            let size = self.size;
+            let space = format!("relative w-[{size}px] h-[{size}px] shrink-0");
+            page.view(&part("s"), &space, |page| {
                 if stack.is_open {
-                    return page.view(&part("o"), OPEN_STACK, |page| {
-                        page.text(&part("os"), "▾", "text-2xl text-white");
-                    });
+                    return draw_open(&part("o"), size, page);
                 }
                 let shown = stack.files.len().min(IN_STACK.len());
                 let files = stack.files[..shown].iter().rev();
                 for (i, (file, class)) in files.zip(&IN_STACK[3 - shown..]).enumerate() {
                     page.view(&part(&format!("f{i}")), class, |page| {
-                        page.icon(&part(&format!("f{i}i")), file, LARGE);
+                        page.icon(&part(&format!("f{i}i")), file, size);
                     });
                 }
             });
@@ -1292,9 +1491,41 @@ impl View {
 
     /// A window that shows what is in the chosen file, or none
     pub(crate) fn show_peek(&mut self, is_on: bool, folders: &mut Folders, page: &mut Page) {
-        let id = format!("{}-peek", self.prefix);
-        let Some(entry) = self.single().filter(|_| is_on).cloned() else {
+        let Some(entry) = self.single().filter(|_| is_on) else {
             return self.close_peek(page);
+        };
+        if self.peek.is_some() {
+            return self.draw_peek(None, folders, page);
+        }
+        let path = entry.path.clone();
+        // Whoever presses it twice at once wants none.
+        self.waits_to_look = !self.waits_to_look;
+        if self.waits_to_look {
+            let icon = self.icon_of(&path);
+            let then = Then::Look(self.prefix.clone(), path);
+            page.icons.questions.push((icon, then));
+        }
+    }
+
+    /// It is known where the icon of a file is that someone wants to look into, if one can see it.
+    pub(crate) fn look(
+        &mut self,
+        path: &Path,
+        from: Option<&str>,
+        folders: &mut Folders,
+        page: &mut Page,
+    ) {
+        if std::mem::take(&mut self.waits_to_look) {
+            // Another file could be selected by now.
+            let is_same = self.single().is_some_and(|e| e.path == path);
+            self.draw_peek(from.filter(|_| is_same), folders, page);
+        }
+    }
+
+    fn draw_peek(&mut self, from: Option<&str>, folders: &mut Folders, page: &mut Page) {
+        let id = format!("{}-peek", self.prefix);
+        let Some(entry) = self.single().cloned() else {
+            return;
         };
         let was_inside = self.inside.take().is_some();
         self.inside = entry.mount.clone().map(|place| {
@@ -1307,7 +1538,7 @@ impl View {
         }
         let mut peek = self.peek.take().unwrap_or_default();
         let parent = self.settings.window.as_deref();
-        peek.draw(&id, parent, &entry, page, |page| match &self.inside {
+        peek.draw(&id, parent, from, &entry, page, |page| match &self.inside {
             Some((_, content)) => self.draw_inside(&entry, content.as_deref(), page),
             None => {
                 let plays = [flag("autoplay")];
@@ -1319,8 +1550,11 @@ impl View {
 
     fn close_peek(&mut self, page: &mut Page) {
         self.inside = None;
-        if self.peek.take().is_some() {
-            page.remove("app-window", &format!("{}-peek", self.prefix));
+        self.waits_to_look = false;
+        // It goes back to where the icon is now.
+        if let Some(peek) = self.peek.take() {
+            let then = Then::Close(self.prefix.clone());
+            page.icons.questions.push((self.icon_of(&peek.path), then));
         }
     }
 
@@ -1331,7 +1565,7 @@ impl View {
                 let mut files = r.stack.iter().flat_map(|s| &s.files);
                 r.entry.path == path || files.any(|f| f.path == path)
             });
-            if let Some(row) = row.filter(|r| pane.made.contains(r)) {
+            if let Some(row) = row.filter(|r| pane.made.contains(&pane.item(*r))) {
                 page.patch_with(self.list_kind(), &self.pane_id(pane), |page| {
                     self.draw_row(pane, row, page);
                 });
@@ -1359,7 +1593,9 @@ impl View {
 
     /// What isn't in the view itself goes with it.
     pub fn end(&mut self, page: &mut Page) {
-        self.close_peek(page);
+        if self.peek.take().is_some() {
+            page.remove("app-window", &format!("{}-peek", self.prefix));
+        }
         if matches!(self.status, Some(Status::Question(_) | Status::Ask(..))) {
             self.set_status(None, page);
         }
@@ -1378,15 +1614,10 @@ impl View {
         for kind in ["view", "scroll-view"] {
             page.remove(kind, &format!("{}-b{old}", self.prefix));
         }
-        page.patch_with("view", &format!("{}-mid", self.prefix), |page| {
-            if self.settings.is_browser {
-                self.draw_places(page);
-            }
-            page.patch("view", &format!("{}-main", self.prefix), &[]);
-            if self.panel.is_some() {
-                page.patch("view", &format!("{}-info", self.prefix), &[]);
-            }
-        });
+        if self.settings.is_browser {
+            let list = format!("{}-list", self.prefix);
+            page.patch("source-list", &list, &[self.here_at_side()]);
+        }
         page.patch_with("view", &format!("{}-main", self.prefix), |page| {
             self.draw_body(page);
         });
@@ -1469,6 +1700,7 @@ impl View {
         for i in 0..self.panes.len() {
             self.reload(i, folders, page);
         }
+        self.forget_stacks(page);
     }
 
     /// The other way around if it is sorted by that already
@@ -1494,6 +1726,7 @@ impl View {
     /// Have other files be together. What was opened isn't there any more.
     pub(crate) fn group(&mut self, grouping: Grouping) {
         self.grouping = grouping;
+        self.at_stack = None;
         for pane in &mut self.panes {
             pane.open.retain(|p| !groups::is_stack(p));
         }
@@ -1787,7 +2020,7 @@ impl View {
                 let is_first = matches!(get(props, "button"), None | Some("0"));
                 return kind == "pointerdown"
                     && is_first
-                    && row.is_some_and(|r| self.toggle(pane, r as usize, None, folders, page));
+                    && row.is_some_and(|r| self.press_sign(pane, r as usize, folders, page, told));
             }
             return self.list_event(kind, pane, props, &seat, folders, page, told);
         }
@@ -1836,6 +2069,19 @@ impl View {
         {
             told.push(Told::Tab(path));
             return true;
+        }
+        // Keys and presses choose one of the places.
+        if (kind, part) == ("select", "list") {
+            let at = get(props, "selected").and_then(|s| s.parse::<usize>().ok());
+            let path = at.and_then(|at| Some(self.places.get(at)?.path.clone()));
+            let Some(path) = path else {
+                return false;
+            };
+            told.extend(self.change(&seat, folders, page, |v| v.navigate(path)));
+            return true;
+        }
+        if first.starts_with("place") {
+            return false;
         }
         // Those in the bar are controls.
         let is_pressed = kind == "pointerdown" && matches!(get(props, "button"), None | Some("0"));
@@ -1907,17 +2153,16 @@ impl View {
                 self.select(pane, ranges(text), folders, page, told);
             }
             "open" => {
-                let row = number("index").and_then(|i| self.panes[pane].rows.get(i));
-                let Some(row) = row else {
+                let index = number("index").unwrap_or(usize::MAX);
+                let Some(row) = self.panes[pane].rows.get(index) else {
                     return false;
                 };
                 let entry = row.entry.clone();
                 if row.stack.is_some() {
-                    let open = &mut self.panes[pane].open;
-                    if !open.remove(&entry.path) {
-                        open.insert(entry.path.clone());
+                    // In columns, its files are next to it already.
+                    if self.mode != Mode::Columns {
+                        self.toggle(pane, index, None, folders, page);
                     }
-                    self.reload(pane, folders, page);
                     return true;
                 }
                 let to = self.leads_to(&entry);
@@ -1955,6 +2200,18 @@ impl View {
         told: &mut Vec<Told>,
     ) {
         let all = &self.panes[pane].rows;
+        let alone = match rows[..] {
+            [(first, last)] if first == last && self.mode != Mode::Grid => all.get(first),
+            _ => None,
+        };
+        // Such a row stands for all files in it, whether it is open or not.
+        let at_stack: Option<(PathBuf, Vec<PathBuf>)> = alone.and_then(|row| {
+            let files = row.stack.as_ref()?.files.iter();
+            Some((
+                row.entry.path.clone(),
+                files.map(|f| f.path.clone()).collect(),
+            ))
+        });
         let rows = rows.into_iter().flat_map(|(first, last)| {
             let end = last.saturating_add(1).min(all.len());
             all.get(first..end).unwrap_or_default()
@@ -1962,6 +2219,10 @@ impl View {
         let files = rows.flat_map(Row::files);
         let mut selected: Vec<PathBuf> = files.map(|f| f.path.clone()).collect();
         selected.dedup();
+        if let Some((_, files)) = &at_stack {
+            selected.clone_from(files);
+        }
+        self.at_stack = at_stack;
         if selected == self.selected && self.mode != Mode::Columns {
             return;
         }
@@ -1979,8 +2240,14 @@ impl View {
             page.remove("view", &format!("{}-p{}-pane", self.prefix, old.number));
         }
         let folder = self.single().and_then(|e| self.leads_to(e));
+        let stack = self.at_stack.as_ref().map(|(stack, _)| stack.clone());
+        let folder = match &stack {
+            Some(_) => Some(self.panes[pane].folder.clone()),
+            None => folder,
+        };
         let mut new = folder.map(|p| self.new_pane(p));
         if let Some(pane) = &mut new {
+            pane.stack = stack;
             self.load(pane, folders);
         }
         page.remove("view", &format!("{}-look", self.prefix));
@@ -1998,7 +2265,31 @@ impl View {
         }
     }
 
-    /// Open or close a folder in a tree. Returns whether there was something to do.
+    /// Someone presses the sign next to a folder in a tree, or a stack.
+    fn press_sign(
+        &mut self,
+        pane: usize,
+        row: usize,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        let stack = self.panes[pane].rows.get(row).and_then(|r| r.stack.clone());
+        if !self.toggle(pane, row, None, folders, page) {
+            return false;
+        }
+        // What was selected in it can't be seen any more, so one sees at the stack that something is.
+        let was_in = |s: &Rc<Stack>| {
+            let selected: HashSet<&PathBuf> = self.selected.iter().collect();
+            s.is_open && s.files.iter().any(|f| selected.contains(&f.path))
+        };
+        if self.in_hand().is_none() && stack.as_ref().is_some_and(was_in) {
+            self.choose(pane, row, folders, page, told);
+        }
+        true
+    }
+
+    /// Open or close a folder in a tree, or a stack. Returns whether there was something to do.
     pub(crate) fn toggle(
         &mut self,
         pane: usize,
@@ -2007,20 +2298,29 @@ impl View {
         folders: &mut Folders,
         page: &mut Page,
     ) -> bool {
-        let Some(entry) = self.panes[pane].rows.get(row).map(|r| r.entry.clone()) else {
+        let Some(row) = self.panes[pane].rows.get(row).cloned() else {
             return false;
         };
-        let Some(to) = self.leads_to(&entry) else {
+        let to = match (&row.stack, self.mode) {
+            (Some(_), _) => Some(row.entry.path.clone()),
+            (None, Mode::Tree) => self.leads_to(&row.entry),
+            _ => None,
+        };
+        let Some(to) = to else {
             return false;
         };
         let is_open = self.panes[pane].open.contains(&to);
         if open == Some(is_open) {
             return false;
         }
+        // Archives can be open in a stack.
+        let files = row.stack.iter().flat_map(|s| &s.files);
+        let mut closed: Vec<PathBuf> = files.filter_map(|f| self.leads_to(f)).collect();
+        closed.push(to.clone());
         let set = &mut self.panes[pane].open;
         match is_open {
             // Those in it, too. Otherwise nobody would see that they are still watched.
-            true => set.retain(|p| !place::is_inside(p, &to)),
+            true => set.retain(|p| !closed.iter().any(|c| place::is_inside(p, c))),
             false => drop(set.insert(to)),
         }
         self.reload(pane, folders, page);
@@ -2162,7 +2462,7 @@ impl View {
         page.message("select", &id, &[val("selected", row.to_string())]);
     }
 
-    /// Left and right go to other columns, and open and close folders in trees.
+    /// Left and right go to other columns, and open and close folders in trees, and stacks.
     fn sideways(
         &mut self,
         is_right: bool,
@@ -2182,19 +2482,27 @@ impl View {
                 self.focus(seat, page);
             }
             (Mode::Columns, false) if active > 0 => {
-                let from = self.panes[active].folder.clone();
+                let from = &self.panes[active];
                 let rows = &self.panes[active - 1].rows;
-                let leads = |r: &Row| self.leads_to(&r.entry).as_ref() == Some(&from);
+                let leads = |r: &Row| match &from.stack {
+                    Some(stack) => r.entry.path == *stack,
+                    None => self.leads_to(&r.entry).as_ref() == Some(&from.folder),
+                };
                 if let Some(row) = rows.iter().position(leads) {
                     self.choose(active - 1, row, folders, page, told);
                 }
                 self.active = active - 1;
                 self.focus(seat, page);
             }
-            (Mode::Tree, _) => {
+            (Mode::Tree | Mode::List, _) if self.mode == Mode::Tree || self.panes[0].has_stacks => {
                 let rows = &self.panes[0].rows;
                 let last = self.selected.last();
-                let Some(at) = rows.iter().position(|r| Some(&r.entry.path) == last) else {
+                let in_hand = self.in_hand();
+                let is_it = |r: &Row| match in_hand {
+                    Some(stack) => r.entry.path == stack,
+                    None => last.is_some() && r.files().last().map(|f| &f.path) == last,
+                };
+                let Some(at) = rows.iter().position(is_it) else {
                     return false;
                 };
                 if self.toggle(0, at, Some(is_right), folders, page) {
@@ -2216,6 +2524,27 @@ impl View {
     }
 }
 
+/// Files that have something in common: the place among others and the name of that
+type Group = ((u32, String), Vec<Rc<Entry>>);
+
+/// The space before something in a tree, and the sign that opens or closes it, if it can be
+fn draw_sign(id: &str, depth: usize, is_open: Option<bool>, page: &mut Page) {
+    let space = [
+        val("width", (depth * 16).to_string()),
+        val("class", "shrink-0"),
+    ];
+    page.put("view", &format!("{id}-d"), &space);
+    let sign = match is_open {
+        None => "",
+        Some(true) => "▾",
+        Some(false) => "▸",
+    };
+    let class = "w-4 h-5 items-center justify-center shrink-0";
+    page.press(&format!("{id}-t"), class, |page| {
+        page.text(&format!("{id}-ts"), sign, "text-base text-fg-muted");
+    });
+}
+
 /// How files are on top of each other in a stack. The last one is at the top.
 pub(crate) const IN_STACK: [&str; 3] = [
     "absolute left-0 top-0 translate-x-2 -translate-y-1 rotate-6 scale-90",
@@ -2223,9 +2552,25 @@ pub(crate) const IN_STACK: [&str; 3] = [
     "absolute left-0 top-0 translate-y-1",
 ];
 
-/// What is there instead while it is open
-pub(crate) const OPEN_STACK: &str =
-    "absolute left-2 top-2 right-2 bottom-2 rounded-xl bg-black/25 items-center justify-center";
+/// What is in the place of its files while it is open: a quiet tile, about as large as icons are, with a
+/// sign that a click closes it. One can see it on any wallpaper.
+pub(crate) fn draw_open(id: &str, size: u32, page: &mut Page) {
+    let space = size / 8;
+    let corners = size / 6;
+    let class = format!(
+        "absolute left-[{space}px] top-[{space}px] right-[{space}px] bottom-[{space}px] \
+         rounded-[{corners}px] bg-raised/80 border border-line items-center justify-center"
+    );
+    let props = [
+        val("class", class),
+        val("enter", "scale-75 opacity-0"),
+        val("transition", "scale 150ms ease-out, opacity 150ms ease-out"),
+    ];
+    page.put_with("view", id, &props, |page| {
+        let sign = "sf:chevron.down fd:pan-down";
+        page.named(&format!("{id}s"), sign, size * 3 / 8, "opacity-60");
+    });
+}
 
 /// What lists show besides names, unless someone wants something else
 const SHOWN: [Sort; 3] = [Sort::Size, Sort::Modified, Sort::Kind];

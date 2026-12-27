@@ -115,11 +115,17 @@ impl Window {
         });
     }
 
+    /// What the window is about
+    pub fn names(&self) -> [Prop; 2] {
+        let tab = self.tab();
+        let path = val("path", tab.path.to_string_lossy());
+        [val("title", tab.title.as_str()), path]
+    }
+
     /// Other tabs are there, or another one is shown.
     fn renew(&self, page: &mut Page) {
         page.patch("tab-view", &self.id(), &self.props());
-        let title = [val("title", self.tab().title.as_str())];
-        page.patch("app-window", &format!("w{}", self.number), &title);
+        page.patch("app-window", &format!("w{}", self.number), &self.names());
     }
 }
 
@@ -346,8 +352,11 @@ impl Explorer {
                 let id = format!("tab{}-{}", window.number, tab.number);
                 page.patch("tab", &id, &tab.label());
             }
-            let title = [val("title", window.tab().title.as_str())];
-            page.patch("app-window", &format!("w{}", window.number), &title);
+            page.patch(
+                "app-window",
+                &format!("w{}", window.number),
+                &window.names(),
+            );
         });
     }
 

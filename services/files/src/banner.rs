@@ -132,9 +132,10 @@ impl View {
                     });
                 },
             );
-            let list = [val("class", "flex-1 min-h-0 w-full")];
+            // It goes over the padding around it, so that its bar is at the edge.
+            let list = [val("class", "flex-1 min-h-0 -mx-4 -mb-4")];
             page.put_with("scroll-view", &id("list"), &list, |page| {
-                page.view(&id("rows"), "flex-col w-full", |page| {
+                page.view(&id("rows"), "flex-col w-full px-4 pb-4", |page| {
                     for (i, file) in files.iter().take(MOST).enumerate() {
                         self.draw_file_inside(&id(&format!("r{i}")), file, page);
                     }

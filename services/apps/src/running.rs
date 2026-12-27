@@ -41,6 +41,8 @@ pub struct Wish {
     /// A new window, if there is one already
     pub is_new: bool,
     pub seat: Option<String>,
+    /// Where the icon of what is opened is on the screen
+    pub from: Option<String>,
 }
 
 impl Wish {
@@ -55,6 +57,7 @@ impl Wish {
             share: Vec::new(),
             is_new: false,
             seat: None,
+            from: None,
         }
     }
 
@@ -223,6 +226,7 @@ impl Apps {
             return self.tell_windows(&app.message, &wish);
         }
         let (is_native, has_bus) = (app.is_native, app.has_bus);
+        self.tell_origin(&wish);
         let can_share = !app.shares.is_empty();
         if let Some(action) = &wish.action
             && !app.actions.iter().any(|a| a.id == *action)
@@ -289,7 +293,26 @@ impl Apps {
         self.start(wish)
     }
 
-    /// Someone who was asked says how it went.
+    /// The window daemon gets to know where the window comes from. The app doesn't, as it is none of its
+    /// business where something is on the screen.
+    fn tell_origin(&self, wish: &Wish) {
+        let managers = self.tree.objects_of_type("window-manager");
+        let (Some(from), Some(manager)) = (&wish.from, managers.first()) else {
+            return;
+        };
+        if wish.items.is_empty() {
+            return;
+        }
+        let paths = wish.items.iter().map(|i| super::desktop::as_path(i));
+        let props = [
+            val("app", format!("apps:{}", wish.app)),
+            val("paths", paths.collect::<Vec<_>>().join("\n")),
+            val("from", from.as_str()),
+        ];
+        self.out
+            .batch(|em| em.message("opens", &manager.id, &props));
+    }
+
     /// Have the window daemon do something. Nothing is started, so nothing runs afterwards.
     fn tell_windows(&self, message: &str, wish: &Wish) -> Result<(), String> {
         let managers = self.tree.objects_of_type("window-manager");
@@ -300,6 +323,7 @@ impl Apps {
         Ok(())
     }
 
+    /// Someone who was asked says how it went.
     pub fn done(&self, wish: &Wish, process: Option<&str>) {
         let process = process.map(|p| val("process", p));
         let mut props: Vec<Prop> = process.into_iter().collect();

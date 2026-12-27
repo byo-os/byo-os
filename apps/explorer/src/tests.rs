@@ -22,8 +22,14 @@ fn windows() {
     assert!(late.contains("@file-browser files1 icon-size=96"), "{late}");
     let (out, _) = send(&mut explorer, "!navigate 0 files1 path=\"/\"");
     assert!(out.contains("@app-window w1 title=Computer"), "{out}");
-    let (out, _) = send(&mut explorer, "!open 0 files1 path=\"/a b\"");
-    assert!(out.contains("?open 0 apps:opener paths=\"/a b\""), "{out}");
+    let (out, _) = send(
+        &mut explorer,
+        "!open 0 files1 path=\"/a b\" from=\"1 2 3 4\"",
+    );
+    assert!(
+        out.contains("?open 0 apps:opener paths=\"/a b\" from=\"1 2 3 4\""),
+        "{out}"
+    );
     let (out, _) = send(&mut explorer, ".open 0 error=no-app");
     assert!(out.contains("+notification note"), "{out}");
     let (out, _) = send(&mut explorer, "!keydown 0 body1 key=n mod-ctrl");
@@ -121,7 +127,10 @@ fn new_and_closed_tabs() {
     assert!(out.contains("@app-window w1 title=bin"), "{out}");
     let out = send(&mut explorer, "!select 0 tab1-1 seat=c:s");
     assert!(out.contains("active=tab1-1"), "{out}");
-    assert!(out.contains("@app-window w1 title=etc"), "{out}");
+    assert!(
+        out.contains("@app-window w1 title=etc path=\"/etc\""),
+        "{out}"
+    );
     assert!(out.contains(".focus files1 seat=c:s"), "{out}");
 
     // A folder from it comes next to it.

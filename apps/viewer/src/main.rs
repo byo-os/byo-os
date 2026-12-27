@@ -436,7 +436,7 @@ impl Viewer {
             val("width", SIZE.0),
             val("height", SIZE.1),
             val("decorations", "overlay"),
-            val("bar-height", "48"),
+            val("bar-height", "toolbar-md"),
             val("min-width", "420"),
             val("min-height", "260"),
         ];
@@ -463,6 +463,8 @@ impl Viewer {
                                 val("class", "w-full h-full bg-control/30"),
                                 val("direction", "both"),
                                 val("events", "scroll,resize"),
+                                // Its bars begin below the toolbar.
+                                flag("covered"),
                             ];
                             page.put_with("scroll-view", &format!("stage{n}"), &stage, |page| {
                                 page.view(&format!("all{n}"), "w-full h-full", |_| ());
@@ -475,14 +477,14 @@ impl Viewer {
                         val("events", "resize"),
                     ];
                     page.put_with("view", &format!("top{n}"), &top, |page| {
-                        // Below both bars, so that one can read them on anything
-                        let shade = "absolute left-0 top-0 w-full h-full pointer-events-none \
-                                     bg-linear-to-b from-control/70 via-control/70 via-67% to-control/0";
+                        // Below both bars, so that one can read them on anything. It goes on a bit after them.
+                        let shade = "absolute left-0 top-0 w-full h-[150%] pointer-events-none \
+                                     skin-toolbar-shade";
                         page.view(&format!("shade{n}"), shade, |_| ());
                         let bar = [
                             val("name", APP),
                             val("window", format!("w{n}")),
-                            val("class", "w-full h-safe-top-or-12 px-safe-top-or-3 shrink-0"),
+                            val("class", "w-full h-safe-top-or-toolbar-md px-safe-top-or-toolbar shrink-0"),
                             flag("solid"),
                         ];
                         page.put("toolbar", &format!("bar{n}"), &bar);
@@ -1898,7 +1900,7 @@ fn draw_menus(n: u64, page: &mut Page) {
     });
 }
 
-/// Text is in one like those of the buttons, as anything can be below it.
+/// How large it is shown is in one like those of the buttons.
 const BUBBLE: &str = "flex-row items-center h-8 px-3.5 shrink-0 rounded-full overflow-clip bg-raised/90 shadow-md bubble \
                       mirror-160 film-60";
 
@@ -1957,20 +1959,12 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                 let line = if note.is_empty() { "" } else { "  ·  " };
                 note += &format!("{line}{width} × {height}");
             }
-            if window.marks.is_changed() {
-                let line = if note.is_empty() { "" } else { "  ·  " };
-                note += &format!("{line}Edited");
-            }
-            let class = format!("max-w-full min-w-0 gap-2 {BUBBLE}");
-            page.view(&format!("title{n}"), &class, |page| {
-                let class = "min-w-0 text-sm font-semibold text-fg truncate";
-                page.text(&format!("name{n}"), &name_of(window.path()), class);
-                let class = match note.is_empty() {
-                    true => "hidden",
-                    false => "min-w-0 text-xs text-fg-muted truncate",
-                };
-                page.text(&format!("note{n}"), &note, class);
-            });
+            let mut title = vec![
+                val("path", window.path().to_string_lossy()),
+                val("note", note),
+            ];
+            flag_if(&mut title, "edited", window.marks.is_changed());
+            page.put("document-title", &format!("title{n}"), &title);
         });
         let percent = window.percent();
         let zoom = [
@@ -2193,6 +2187,9 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
             &props,
         );
     };
+    // Both bars at the top are on top of it.
+    let safe = format!("{} inherit inherit", window.document.top);
+    page.patch("view", &format!("hold{n}"), &[val("safe-area", safe)]);
     let all = format!("all{n}");
     if window.document.pages.is_empty() {
         // Nobody knows yet how large it is, or it isn't something with a size.

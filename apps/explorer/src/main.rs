@@ -316,12 +316,13 @@ impl Explorer {
         let n = self.next;
         let mut props = vec![
             val("title", tab.title.as_str()),
+            val("path", tab.path.to_string_lossy()),
             val("app-id", APP),
             val("width", SIZE.0),
             val("height", SIZE.1),
             val("decorations", "overlay"),
             // As high as the bar of the browser
-            val("bar-height", "48"),
+            val("bar-height", "toolbar-md"),
             val("min-width", "560"),
             val("min-height", "300"),
         ];
@@ -633,13 +634,14 @@ impl Explorer {
                 }
             }
             ("files", "open") => {
-                let path = val("paths", get(props, "path").unwrap_or_default());
+                let mut what = vec![val("paths", get(props, "path").unwrap_or_default())];
+                // Its window comes out of the icon.
+                what.extend(get(props, "from").map(|f| val("from", f)));
                 match self.opener.clone() {
                     Some(opener) => {
                         let seq = self.requests;
                         self.requests += 1;
-                        self.out
-                            .batch(|em| em.request("open", seq, &opener, &[path]));
+                        self.out.batch(|em| em.request("open", seq, &opener, &what));
                     }
                     None => self.notify("Nothing here opens files. Is byo-apps running?"),
                 }

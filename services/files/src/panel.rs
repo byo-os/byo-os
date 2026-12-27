@@ -298,6 +298,8 @@ impl View {
     ) -> Vec<Told> {
         // The rest of a list stands for the folder that is shown already.
         let place = place.filter(|(path, id)| !id.ends_with("-pane") && *path != self.path);
+        // Next to the places at the side, there is nothing to open.
+        let place = place.filter(|(path, _)| !path.as_os_str().is_empty());
         let Some((path, id)) = place else {
             self.hover = None;
             return Vec::new();
@@ -349,27 +351,36 @@ impl View {
 
     // -- Places -----------------------------------------------------------------
 
-    pub(crate) fn place_menu(&mut self, index: usize, props: &[Prop], seat: &str) -> Option<Told> {
-        self.places.get(index)?;
+    /// The menu for one of the places, or for the sidebar itself
+    pub(crate) fn place_menu(&mut self, index: Option<usize>, props: &[Prop], seat: &str) -> Told {
         let place = [("x", "client-x"), ("y", "client-y")];
         let place = place.map(|(n, from)| val(n, get(props, from).unwrap_or("0")));
-        Some(Told::Act(
-            Act::PlaceMenu(place.into(), index),
-            seat.to_owned(),
-        ))
+        let act = Act::PlaceMenu(place.into(), index);
+        Told::Act(act, seat.to_owned())
     }
 
-    pub fn draw_place_menu(&self, at: &[Prop], index: usize, page: &mut Page) {
+    /// With `can_restore`, some folders are missing that are there at first.
+    pub fn draw_place_menu(
+        &self,
+        at: &[Prop],
+        index: Option<usize>,
+        can_restore: bool,
+        page: &mut Page,
+    ) {
         let id = |name: &str| format!("{}-do-{name}", self.prefix);
+        let place = index.and_then(|i| Some((i, self.places.get(i)?)));
         page.put_with("popup", &format!("{}-menu", self.prefix), at, |page| {
-            page.put(
-                "menu-item",
-                &id(&format!("at{index}")),
-                &[val("label", "Open")],
-            );
-            let mut props = vec![val("label", "Remove from the sidebar")];
-            flag_if(&mut props, "disabled", !self.places[index].can_go);
-            page.put("menu-item", &id(&format!("unfavor{index}")), &props);
+            if let Some((index, place)) = place {
+                let open = [val("label", "Open")];
+                page.put("menu-item", &id(&format!("at{index}")), &open);
+                let mut props = vec![val("label", "Remove from sidebar")];
+                flag_if(&mut props, "disabled", !place.can_go);
+                page.put("menu-item", &id(&format!("unfavor{index}")), &props);
+                page.put("menu-item", &id("line"), &[val("type", "separator")]);
+            }
+            let mut props = vec![val("label", "Restore default folders")];
+            flag_if(&mut props, "disabled", !can_restore);
+            page.put("menu-item", &id("restore-places"), &props);
         });
     }
 
@@ -391,14 +402,9 @@ impl View {
         self.add_places(&page.icons.sources);
         if self.settings.is_browser {
             page.remove("view", &format!("{}-places", self.prefix));
-            page.patch_with("view", &format!("{}-mid", self.prefix), |page| {
-                self.draw_places(page);
-                let kind = if self.mode == Mode::Columns {
-                    "scroll-view"
-                } else {
-                    "view"
-                };
-                page.patch(kind, &self.body_id(), &[]);
+            let nav = format!("{}-nav", self.prefix);
+            page.patch_with("navigation-view", &nav, |page| {
+                page.slot("sidebar", |page| self.draw_places(page));
             });
         }
     }

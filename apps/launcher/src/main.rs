@@ -152,8 +152,12 @@ struct Launcher {
     kind: usize,
     /// Folders in the dock, the one that is open, and the one that the pointer is at
     stacks: Vec<PathBuf>,
+    /// A file that is opened once it is known where its icon is: the request for that, and by whom
+    opening: Option<(u64, PathBuf, Option<String>)>,
     stack: Option<usize>,
     hovered_stack: Option<usize>,
+    /// The same for the button with all apps
+    is_all_hovered: bool,
     /// The same for windows that are minimized
     hovered_mini: Option<usize>,
     /// Where something is held over the dock, and since when
@@ -207,8 +211,10 @@ impl Launcher {
                 usual.push(folders::trash_files());
                 usual
             }),
+            opening: None,
             stack: None,
             hovered_stack: None,
+            is_all_hovered: false,
             hovered_mini: None,
             held: None,
             dropped: HashMap::new(),
@@ -466,7 +472,8 @@ impl Launcher {
         let mut page = Page::new(());
         match is_open {
             true => {
-                draw::screen(self, &mut page);
+                let at = self.first_place();
+                draw::screen(self, at, &mut page);
                 page.focus("query", seat.unwrap_or_default());
             }
             false => page.remove("view", "screen"),
@@ -685,7 +692,7 @@ impl Launcher {
             }
             Does::OpenFolder(at) => {
                 if let Some(path) = self.stacks.get(at).cloned() {
-                    self.open_file(&path, seat);
+                    self.open_file(&path, seat, None);
                 }
             }
             Does::DropFolder(at) => {
@@ -743,11 +750,15 @@ impl Launcher {
     }
 
     fn choose(&mut self, found: &Found, seat: Option<&str>) {
+        if let Found::File(path, _) = found {
+            // That closes this, too.
+            return self.open_found(path, seat);
+        }
         self.open(false, seat);
         match found {
             Found::App(id) => self.launch(local(id), None, false, seat),
             Found::Window(id) => self.tell_window("activate", id, seat),
-            Found::File(path, _) => self.open_file(path, seat),
+            Found::File(..) => {}
         }
     }
 
@@ -755,6 +766,13 @@ impl Launcher {
     fn event(&mut self, kind: &str, view: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat");
         let button = get(props, "button").unwrap_or("0");
+        if let (Some(app), "click") = (view.strip_prefix("pick-"), kind) {
+            // As with what is used often, and what was found, one click is enough.
+            if button == "0" && self.is_open {
+                self.choose(&Found::App(app.to_owned()), seat);
+            }
+            return true;
+        }
         if let (Some(app), "pointerdown") = (view.strip_prefix("pick-"), kind) {
             if button == "2" {
                 let at = ["x", "y"].map(|n| {
@@ -792,6 +810,10 @@ impl Launcher {
                 let side = |name| get(props, name).and_then(|v| v.parse().ok());
                 self.width = side("width").unwrap_or(self.width);
                 self.height = side("height").unwrap_or(self.height);
+            }
+            ("resize", "glass", _) => {
+                let side = |name| get(props, name).and_then(|v| v.parse().ok());
+                self.place.measure(side("width"), side("height"));
             }
             ("pointerdown", "glass", _) if button == "2" => self.open_dock_menu(props, seat),
             ("pointerdown", "glass", _) => return false,
@@ -835,7 +857,7 @@ impl Launcher {
             ("click", "place", Some(at)) => {
                 if let Some(path) = self.places.get(at).cloned() {
                     self.open(false, seat);
-                    self.open_file(&path, seat);
+                    self.open_file(&path, seat, None);
                 }
             }
             ("click", "foot", _) if view == "foot-settings" => {
@@ -855,6 +877,9 @@ impl Launcher {
             }
             ("activate", "key", _) => self.open(!self.is_open, seat),
             ("click", "all", _) if button == "0" => self.open(!self.is_open, seat),
+            ("pointerenter" | "pointerleave", "all", _) => {
+                self.is_all_hovered = kind == "pointerenter";
+            }
             ("pointerdown", "screen", _) => self.open(false, seat),
             ("pointerdown", "box", _) => {}
             ("pointerenter", "app", _) => self.hovered = number,
@@ -902,13 +927,13 @@ impl Launcher {
             ("press", "stack", _) => {
                 if let Some(path) = self.stack.and_then(|at| self.stacks.get(at)).cloned() {
                     self.close_stack();
-                    self.open_file(&path, seat);
+                    self.open_file(&path, seat, None);
                 }
             }
             ("open", "stack", _) => {
                 if let Some(path) = get(props, "path").map(PathBuf::from) {
                     self.close_stack();
-                    self.open_file(&path, seat);
+                    self.open_file(&path, seat, get(props, "from"));
                 }
             }
             ("auxclick", "app", _) => return false,
@@ -945,6 +970,8 @@ impl Launcher {
                 let side = |name| get(props, name).and_then(|n| n.parse().ok()).unwrap_or(0);
                 self.range = (side("first"), side("last") + 1);
             }
+            // The second click of a double one may come when all is closed already.
+            ("open", "grid", _) if !self.is_open => {}
             ("open", "grid", _) => {
                 let index: Option<usize> = get(props, "index").and_then(|i| i.parse().ok());
                 let app = index.and_then(|i| self.shown_apps().get(i).map(|a| a.id.clone()));
@@ -1014,6 +1041,11 @@ impl Launcher {
                 }
                 Command::Response {
                     kind, seq, props, ..
+                } if kind.as_str() == "measure" => {
+                    self.icon_measured(seq, &props);
+                }
+                Command::Response {
+                    kind, seq, props, ..
                 } if kind.as_str() == "search" => {
                     self.take_found(seq, &props);
                 }
@@ -1045,6 +1077,7 @@ impl Launcher {
         let mut page = Page::new(());
         let items = self.items();
         let minis = self.minis();
+        self.notice_place(Instant::now());
         let parts = draw::dock(self, &items, &minis);
         self.dock.update("dock", parts, &mut page);
         self.draw_place(&items, &minis, &mut page);

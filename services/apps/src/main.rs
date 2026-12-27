@@ -420,6 +420,7 @@ impl Apps {
             share: Vec::new(),
             is_new: props.iter().any(|p| p.key() == "new"),
             seat: get(props, "seat").map(str::to_owned),
+            from: get(props, "from").map(str::to_owned),
         };
         let paths = get(props, "paths").unwrap_or_default().lines();
         let items = paths.chain(get(props, "url")).filter(|i| !i.is_empty());

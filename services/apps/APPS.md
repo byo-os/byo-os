@@ -137,6 +137,9 @@ If it doesn't matter with which app:
 .open 1 process=orchestrator:app-firefox app=apps:firefox
 ```
 
+With `from="x y width height"`, which `?launch` has, too, its window [comes out of the icon](../windows/WINDOWS.md#where-windows-come-from)
+that is there on the screen. The app isn't told about that.
+
 The answer is `error=no-app` if there is none for it. Those that there are, the best first, are
 for menus such as "Open with":
 

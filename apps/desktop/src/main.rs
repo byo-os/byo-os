@@ -34,6 +34,72 @@ const SETTINGS: [(&str, &str); 11] = [
     ("folder", ""),
 ];
 
+/// Names, labels and keys of items. The names are those of `.do` in `FILES.md`, and there is a line for each
+/// empty one.
+type Item = (&'static str, &'static str, &'static str);
+
+/// What can be done with the files
+const MENUS: [(&str, &[Item]); 3] = [
+    (
+        "File",
+        &[
+            ("folder", "New folder", "Ctrl+Shift+N"),
+            ("window", "New window of Files", ""),
+            ("", "", ""),
+            ("open", "Open", "Enter"),
+            ("peek", "Look inside", "Space"),
+            ("", "", ""),
+            ("rename", "Rename…", "F2"),
+            ("duplicate", "Duplicate", "Ctrl+D"),
+            ("compress", "Compress", ""),
+            ("trash", "Move to trash", "Delete"),
+        ],
+    ),
+    (
+        "Edit",
+        &[
+            // All others are what the files say, see `DESKTOP.md`.
+            ("copy-path", "Copy as path", "Ctrl+Alt+C"),
+            ("move-here", "Move here", "Ctrl+Alt+V"),
+        ],
+    ),
+    (
+        "View",
+        &[
+            ("sort", "Sort by", ""),
+            ("stacks", "Stacks", ""),
+            ("", "", ""),
+            ("larger", "Larger icons", "Ctrl++"),
+            ("smaller", "Smaller icons", "Ctrl+-"),
+            ("usual-size", "Usual size", "Ctrl+0"),
+            ("", "", ""),
+            ("hidden", "Hidden files", "Ctrl+H"),
+        ],
+    ),
+];
+
+const SORTS: [(&str, &str); 5] = [
+    ("by-hand", "By hand"),
+    ("by-name", "Name"),
+    ("by-size", "Size"),
+    ("by-modified", "Modified"),
+    ("by-kind", "Kind"),
+];
+
+/// As `byo-files` calls them
+const STACKS: [(&str, &str); 10] = [
+    ("none", "No stacks"),
+    ("kind", "Kind"),
+    ("opened", "Date last opened"),
+    ("added", "Date added"),
+    ("modified", "Date modified"),
+    ("created", "Date created"),
+    ("size", "Size"),
+    ("name", "Name"),
+    ("tags", "Tags"),
+    ("app", "App that it is from"),
+];
+
 /// All that a picture depends on
 #[derive(Debug, Clone, PartialEq, Default)]
 struct Wanted {
@@ -82,6 +148,12 @@ struct Desktop {
     reserved: HashMap<String, [f64; 4]>,
     opener: Option<String>,
     requests: u64,
+    /// Takes messages for all windows
+    manager: Option<String>,
+    /// The folders in the menu Go
+    places: Vec<PathBuf>,
+    /// The menus as they were drawn
+    menus: Vec<u8>,
 }
 
 fn home() -> PathBuf {
@@ -159,7 +231,7 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted) {
 impl Desktop {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
-            em.observe_many(&["appearance", "reserve", "opener"])?;
+            em.observe_many(&["appearance", "reserve", "opener", "window-manager"])?;
             for (name, default) in SETTINGS {
                 let props = [
                     val("domain", "desktop"),
@@ -174,13 +246,17 @@ impl Desktop {
         let props = [
             val("class", "absolute inset-0"),
             val("order", ORDER),
-            val("events", "resize"),
+            // Whoever uses the files uses the desktop, too.
+            val("events", "resize, pointerdown capture"),
         ];
         page.put_with("view", "all", &props, |page| {
             page.view("wall", "absolute inset-0 pointer-events-none", |_| ());
         });
         page.send(&out);
-        Self {
+        let mut places = vec![home()];
+        places.extend(folders::special().into_iter().map(|(path, _)| path));
+        places.push("/".into());
+        let mut desktop = Self {
             out,
             settings: SETTINGS.map(|(k, v)| (k, v.to_owned())).into(),
             is_light: false,
@@ -189,6 +265,130 @@ impl Desktop {
             reserved: HashMap::new(),
             opener: None,
             requests: 0,
+            manager: None,
+            places,
+            menus: Vec::new(),
+        };
+        desktop.draw_menus();
+        desktop
+    }
+
+    fn has_files(&self) -> bool {
+        self.settings["icons"] != "false"
+    }
+
+    /// What the menu bar has while no window is active
+    fn draw_menus(&mut self) {
+        let mut page = Page::new(());
+        let app = [
+            val("window", "all"),
+            val("standard", "app"),
+            val("label", "Desktop"),
+        ];
+        page.put_with("menu", "app", &app, |page| {
+            let label = [val("label", "Change wallpaper…")];
+            page.put("menu-item", "do-wallpaper", &label);
+        });
+        let bar = [val("window", "all"), flag("desktop")];
+        page.put_with("menu", "bar", &bar, |page| {
+            for (title, items) in MENUS {
+                let props = byo_kit::bar::title(title);
+                page.put_with("menu-item", &format!("title-{title}"), &props, |page| {
+                    for (i, item) in items.iter().enumerate() {
+                        self.draw_item(&format!("line-{title}-{i}"), item, page);
+                    }
+                });
+            }
+            page.put_with("menu-item", "title-Go", &[val("label", "Go")], |page| {
+                for (i, path) in self.places.iter().enumerate() {
+                    let name = path.file_name().map(|n| n.to_string_lossy());
+                    let label = match i {
+                        0 => "Home".into(),
+                        _ => name.unwrap_or("Computer".into()),
+                    };
+                    page.put("menu-item", &format!("go-{i}"), &[val("label", label)]);
+                }
+            });
+        });
+        if page.commands != self.menus {
+            self.menus.clone_from(&page.commands);
+            page.send(&self.out);
+        }
+    }
+
+    fn draw_item(&self, line: &str, (name, label, keys): &Item, page: &mut Page) {
+        if name.is_empty() {
+            return page.put("menu-item", line, &[val("type", "separator")]);
+        }
+        let mut props = vec![val("label", *label)];
+        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+        let is_off = !self.has_files() && *name != "window";
+        flag_if(&mut props, "disabled", is_off);
+        let id = format!("do-{name}");
+        match *name {
+            "sort" => page.put_with("menu-item", &id, &props, |page| {
+                for (by, label) in SORTS {
+                    page.put("menu-item", &format!("do-{by}"), &[val("label", label)]);
+                }
+            }),
+            "stacks" => page.put_with("menu-item", &id, &props, |page| {
+                let now = match &*self.settings["stacks"] {
+                    "true" => &*self.settings["stack-by"],
+                    _ => "none",
+                };
+                for (by, label) in STACKS {
+                    let mut props = vec![val("label", label), val("type", "radio")];
+                    flag_if(&mut props, "checked", by == now);
+                    page.put("menu-item", &format!("do-stack-{by}"), &props);
+                }
+            }),
+            _ => page.put("menu-item", &id, &props),
+        }
+    }
+
+    /// Someone has chosen an item of a menu.
+    fn choose(&mut self, item: &str, seat: &str) {
+        if let Some(place) = item.strip_prefix("go-") {
+            let place = place.parse().ok().and_then(|i: usize| self.places.get(i));
+            if let Some(path) = place.map(|p| p.to_string_lossy().into_owned()) {
+                self.open(vec![val("paths", path)]);
+            }
+            return;
+        }
+        match item.strip_prefix("do-") {
+            Some("window") => self.open(vec![val("paths", home().to_string_lossy())]),
+            Some("wallpaper") => self.open(vec![val("url", "byo-settings:desktop")]),
+            Some(name) if self.has_files() => {
+                let mut props = vec![val("name", name)];
+                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                self.out.batch(|em| em.message("do", "files", &props));
+            }
+            _ => {}
+        }
+    }
+
+    /// Have an app open something.
+    fn open(&mut self, what: Vec<Prop>) {
+        let Some(opener) = self.opener.clone() else {
+            return self.notify("Nothing here opens files. Is byo-apps running?");
+        };
+        let seq = self.requests;
+        self.requests += 1;
+        self.out.batch(|em| em.request("open", seq, &opener, &what));
+    }
+
+    /// Someone pressed something here, so no window is the active one any more.
+    fn come_to_front(&self, seat: &str) {
+        let seat_prop = (!seat.is_empty()).then(|| val("seat", seat));
+        if let Some(manager) = &self.manager {
+            self.out
+                .batch(|em| em.message("deactivate", manager, seat_prop.as_slice()));
+        }
+        // Files take the focus themselves.
+        if !self.has_files() {
+            let mut page = Page::new(());
+            page.focus("all", seat);
+            page.send(&self.out);
         }
     }
 
@@ -223,7 +423,7 @@ impl Desktop {
     fn draw_files(&mut self) {
         let mut shown = self.shown.lock().expect("nobody panics with it");
         let mut wanted = None;
-        if self.settings["icons"] != "false" {
+        if self.has_files() {
             let folder = match &*self.settings["folder"] {
                 "" => desktop_folder(),
                 folder => expand(folder),
@@ -276,6 +476,7 @@ impl Desktop {
                     self.draw_wall();
                 }
                 "opener" => self.opener = Some(id.to_string()),
+                "window-manager" => self.manager = Some(id.to_string()),
                 "reserve" => {
                     let sides = ["top", "right", "bottom", "left"];
                     let sides = sides.map(|s| number(&props, s).unwrap_or(0.0));
@@ -306,6 +507,7 @@ impl Desktop {
                 self.draw_files();
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Destroy { kind, .. } if kind == "window-manager" => self.manager = None,
             Command::Response { kind, props, .. } if kind == ResponseKind::Other("open".into()) => {
                 if has(&props, "error") {
                     self.notify("There is no app that can open this file");
@@ -359,6 +561,7 @@ impl Desktop {
             self.settings.insert(name, value.to_owned());
         }
         self.draw_files();
+        self.draw_menus();
     }
 
     /// Returns whether it was handled.
@@ -370,16 +573,19 @@ impl Desktop {
                 self.size = (side("width"), side("height"));
                 self.draw_wall();
             }
+            ("all", "pointerdown") => {
+                self.come_to_front(get(props, "seat").unwrap_or_default());
+                // It is for what is below the pointer.
+                return false;
+            }
+            (item, "activate") => {
+                self.choose(item, get(props, "seat").unwrap_or_default());
+            }
             ("files", "open") => {
-                let path = val("paths", get(props, "path").unwrap_or_default());
-                let Some(opener) = self.opener.clone() else {
-                    self.notify("Nothing here opens files. Is byo-apps running?");
-                    return true;
-                };
-                let seq = self.requests;
-                self.requests += 1;
-                self.out
-                    .batch(|em| em.request("open", seq, &opener, &[path]));
+                let mut what = vec![val("paths", get(props, "path").unwrap_or_default())];
+                // Its window comes out of the icon.
+                what.extend(get(props, "from").map(|f| val("from", f)));
+                self.open(what);
             }
             ("files", "options") => self.keep_options(props),
             ("note", "close") => self.out.batch(|em| em.destroy("notification", "note")),
@@ -390,6 +596,7 @@ impl Desktop {
                 get(props, "value").unwrap_or_default().clone_into(value);
                 self.draw_wall();
                 self.draw_files();
+                self.draw_menus();
             }
             _ => return false,
         }
@@ -480,8 +687,27 @@ mod tests {
         );
         assert!(out.contains(".set stacks value=false"), "{out}");
         assert!(!out.contains(" stacks="), "{out}");
-        let out = send(&mut desktop, "!open 0 files path=\"/a b\"");
-        assert!(out.contains("?open 0 a:opener paths=\"/a b\""), "{out}");
+        let out = send(&mut desktop, "!open 0 files path=\"/a b\" from=\"1 2 3 4\"");
+        assert!(
+            out.contains("?open 0 a:opener paths=\"/a b\" from=\"1 2 3 4\""),
+            "{out}"
+        );
+        let out = send(
+            &mut desktop,
+            "+window-manager w:m !pointerdown 0 all target=files:v1-p1 seat=c:s",
+        );
+        assert!(out.contains(".deactivate w:m seat=c:s"), "{out}");
+        assert!(out.contains("!ack pointerdown 0 handled=false"), "{out}");
+        let out = send(&mut desktop, "!activate 0 do-stack-size seat=c:s");
+        assert!(out.contains(".do files name=stack-size seat=c:s"), "{out}");
+        let out = send(&mut desktop, "!options 2 files stacks=size");
+        assert!(
+            out.contains("+menu bar window=all desktop")
+                && out.contains("+menu-item do-stack-size label=Size type=radio checked"),
+            "{out}"
+        );
+        let out = send(&mut desktop, "!activate 1 go-0");
+        assert!(out.contains("?open 1 a:opener paths="), "{out}");
         let out = send(&mut desktop, "!change 1 icons value=false type=bool");
         assert!(out.contains("-file-view files"), "{out}");
     }

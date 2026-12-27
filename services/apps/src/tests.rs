@@ -279,6 +279,24 @@ fn has_no(out: &str, part: &str) {
 }
 
 #[test]
+fn only_the_window_daemon_knows_where_files_are_opened_from() {
+    let mut t = Test::new();
+    t.send(
+        "+window-manager windows:manager +process orchestrator:app-own
+            +app app-own:main app-id=org.a.Own",
+    );
+    let out = t.send("?launch 0 org_a_Own paths=\"/a b\" from=\"1 2 64 64\"");
+    has(
+        &out,
+        ".opens windows:manager app=apps:org_a_Own paths=\"/a b\" from=\"1 2 64 64\"",
+    );
+    let open = &out[out.find("!open").expect("it is told")..];
+    has_no(open, "from=");
+    has_no(&t.send("?launch 1 org_a_Own paths=/c"), ".opens");
+    has_no(&t.send("?launch 2 org_a_Own from=\"1 2 64 64\""), ".opens");
+}
+
+#[test]
 fn our_apps_run_only_once() {
     let mut t = Test::new();
     has(&t.send("?launch 0 org_a_Own"), "?start 0");

@@ -518,7 +518,7 @@ impl<W: Write> Panel<W> {
                 self.close_menu(seat);
                 self.open_menu(id, seat);
             }
-            ("tray", "scroll", _) => {
+            ("tray", "scroll", _) if prop(props, "phase") != Some("momentum") => {
                 let delta = prop(props, "delta-y").and_then(|d| d.parse::<f64>().ok());
                 self.scrolled += delta.unwrap_or(0.0);
                 let steps = (self.scrolled / STEP).trunc();
@@ -644,6 +644,9 @@ impl<W: Write> Panel<W> {
 
     /// Open one of the menus in the bar, instead of the one that is open.
     fn open_title(&mut self, id: Option<String>, seat: Option<&str>) {
+        if id.is_some() {
+            self.reveal_bar();
+        }
         let old = self.open.take();
         let number = |id: &String| match id.as_str() {
             system::ID => Some(system::NUMBER),

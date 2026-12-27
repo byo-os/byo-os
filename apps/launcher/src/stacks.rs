@@ -6,10 +6,10 @@ use std::time::{Duration, Instant};
 use byo::{Prop, byo_write};
 use byo_kit::out::val;
 use byo_kit::page::Page;
-use byo_kit::props::get;
+use byo_kit::props::{get, place_in};
 use byo_kit::uri;
 
-use crate::{Launcher, draw, text, write};
+use crate::{Found, Launcher, draw, text, write};
 
 /// How long something is held over a folder until that opens
 const HOLD: Duration = Duration::from_millis(600);
@@ -43,8 +43,9 @@ impl Launcher {
         self.stack = Some(at);
     }
 
-    /// Open a file or folder with the app that is there for it.
-    pub fn open_file(&mut self, path: &Path, seat: Option<&str>) {
+    /// Open a file or folder with the app that is there for it. `from` is where its icon is, which the window
+    /// comes out of.
+    pub fn open_file(&mut self, path: &Path, seat: Option<&str>, from: Option<&str>) {
         let opener = self.tree.objects_of_type("opener").pop();
         let Some(opener) = opener.map(|o| o.id.clone()) else {
             return;
@@ -52,8 +53,31 @@ impl Launcher {
         let seq = self.seq("open");
         let mut props = vec![val("paths", path.to_string_lossy())];
         props.extend(seat.map(|s| val("seat", s)));
+        props.extend(from.map(|f| val("from", f)));
         self.out
             .batch(|em| em.request("open", seq, &opener, &props));
+    }
+
+    /// Open a file that was found, once it is known where its icon is. That is gone afterwards.
+    pub fn open_found(&mut self, path: &Path, seat: Option<&str>) {
+        let is_it = |f: &Found| matches!(f, Found::File(p, _) if p == path);
+        let Some(at) = self.found().iter().position(is_it) else {
+            self.open(false, seat);
+            return self.open_file(path, seat, None);
+        };
+        let seq = self.seq("measure");
+        self.opening = Some((seq, path.to_owned(), seat.map(str::to_owned)));
+        let icon = format!("result-{at}-icon");
+        self.out
+            .batch(|em| em.request("measure", seq, &icon, &[] as &[Prop]));
+    }
+
+    /// `.measure`
+    pub fn icon_measured(&mut self, seq: u64, props: &[Prop]) {
+        if let Some((_, path, seat)) = self.opening.take_if(|(s, ..)| *s == seq) {
+            self.open(false, seat.as_deref());
+            self.open_file(&path, seat.as_deref(), place_in(props).as_deref());
+        }
     }
 
     /// Ask for files that fit what someone types. They come later.

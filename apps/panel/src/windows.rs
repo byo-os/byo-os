@@ -40,8 +40,12 @@ pub struct Windows {
     /// When it comes or goes
     comes_at: Option<Instant>,
     goes_at: Option<Instant>,
+    /// It comes at once, as something that belongs to it opens.
+    is_hasty: bool,
     /// Where the bar is, as it was sent
     placed: String,
+    /// Windows in the full screen know that it is over them.
+    is_over: bool,
     scrolled: f64,
     scrolled_at: Option<Instant>,
 }
@@ -90,11 +94,13 @@ impl<W: Write> Panel<W> {
             _ => Hide::Fullscreen,
         };
         let height = Prop::val("top", HEIGHT.to_string());
-        let props = match self.windows.hide {
+        let mut props = match self.windows.hide {
             Hide::Never => vec![height, Prop::flag("always")],
             Hide::Fullscreen => vec![height],
             Hide::Always => vec![Prop::val("side", "top")],
         };
+        let is_over = self.windows.is_over;
+        props.extend(is_over.then(|| Prop::val("over", HEIGHT.to_string())));
         self.batch(|em| em.upsert("reserve", "space", &props));
     }
 
@@ -107,6 +113,17 @@ impl<W: Write> Panel<W> {
             || self.calendar.is_open
             || self.menu.is_some()
             || self.open.is_some()
+            // The title bar of a window in the full screen is below the bar then.
+            || self.manager().is_some_and(|m| is(m, "title-bar-used"))
+    }
+
+    /// The bar has to be there now, as a key has opened something in it that is placed next to it.
+    pub fn reveal_bar(&mut self) {
+        if self.can_hide() && !self.windows.is_revealed {
+            (self.windows.is_revealed, self.windows.is_hasty) = (true, true);
+            self.windows.goes_at = Some(Instant::now() + STAYS);
+            self.place_bar();
+        }
     }
 
     pub fn next_move(&self) -> Option<Instant> {
@@ -134,20 +151,35 @@ impl<W: Write> Panel<W> {
     pub fn place_bar(&mut self) {
         let can_hide = self.can_hide();
         let is_hidden = can_hide && !self.windows.is_revealed;
-        // Windows in the full screen are above 600000.
-        let is_above = self.is_full() && !is_hidden;
-        let above = if is_above { 100_000 } else { 0 };
+        // Windows in the full screen are above 600000. The bar is always above those, so that one sees how it
+        // goes away.
+        let is_full = self.is_full();
+        let is_over = is_full && !is_hidden && self.can_hide();
+        let above = if is_full && !is_hidden { 100_000 } else { 0 };
+        let bar = if is_full { 650_000 } else { 550_000 };
         let up = if is_hidden { -(HEIGHT as i32) - 4 } else { 0 };
+        self.windows.is_hasty &= !is_hidden;
+        let moves = match self.windows.is_hasty {
+            true => "none",
+            false => "translate-y 220ms ease-out",
+        };
         let mut commands = format!(
-            "@view bar order={} translate-y={up} transition=\"translate-y 220ms ease-out\"
+            "@view bar order={bar} translate-y={up} transition=\"{moves}\"
              @view under order={} @view notes order={}\n",
-            550_000 + above,
             549_000 + above,
             549_500 + above
         );
         if can_hide {
             commands += "+view edge order=700000 events=\"pointerenter, pointerleave, pointerdown\"
-                class=\"absolute left-0 top-0 w-full h-[3px]\"\n";
+                class=\"absolute left-0 top-[-2px] w-full h-[5px]\"\n";
+        }
+        if self.windows.is_over != is_over {
+            self.windows.is_over = is_over;
+            let over = match is_over {
+                true => Prop::val("over", HEIGHT.to_string()),
+                false => Prop::remove("over"),
+            };
+            self.batch(|em| em.patch("reserve", "space", &[over]));
         }
         if self.windows.placed == commands {
             return;
@@ -261,9 +293,14 @@ impl<W: Write> Panel<W> {
                 self.windows.goes_at = None;
             }
             ("pointerleave", "edge") => {
-                self.windows.comes_at = None;
+                // One that has left the window of the desktop at the top, such as on a Mac, would have stopped
+                // at the edge of a screen.
+                let y = prop(props, "client-y").and_then(|y| y.parse::<f64>().ok());
+                let is_out = self.windows.comes_at.is_some() && y.is_some_and(|y| y <= 0.0);
+                self.windows.comes_at = is_out.then_some(now);
                 // The pointer may go on to the bar.
-                self.windows.goes_at = Some(now + STAYS);
+                let stays = if is_out { 4 * STAYS } else { STAYS };
+                self.windows.goes_at = Some(now + stays);
             }
             // A finger doesn't wait there.
             ("pointerdown", "edge") => {
@@ -298,6 +335,10 @@ impl<W: Write> Panel<W> {
             let delta = prop(props, name).and_then(|d| d.parse::<f64>().ok());
             delta.unwrap_or(0.0)
         };
+        // Only fingers choose another one.
+        if prop(props, "phase") == Some("momentum") {
+            return;
+        }
         let (x, y) = (delta("delta-x"), delta("delta-y"));
         let last = self.windows.scrolled_at.replace(now);
         if last.is_none_or(|last| now.saturating_duration_since(last) > PAUSE) {

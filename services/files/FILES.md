@@ -33,7 +33,7 @@ programs, and others can take their place by claiming the same types.
 | `icon-size` | With `view=grid`: 64 px by default |
 | `info` | There is a panel with a picture of the file that is selected, and what there is to know about it |
 | `editable` | Files can be renamed, copied, moved and deleted, see [below](#changing-files) |
-| `stacks` | With `view=grid`: files that have something in common are together in a [stack](#stacks), until someone opens that. The value says what: `kind` (also without a value), `opened`, `added`, `modified`, `created`, `size`, `name`, `tags`, `app` or `none` |
+| `stacks` | Files that have something in common are together in a [stack](#stacks), until someone opens that. The value says what: `kind` (also without a value), `opened`, `added`, `modified`, `created`, `size`, `name`, `tags`, `app` or `none` |
 | `desktop` | It is what is behind all windows: folders give `!open`, and names are `light` or `dark`, whichever can be seen on the picture. It [never scrolls](#where-files-are-on-it) |
 | `tabs` | The app has tabs, so folders can be opened in new ones, see `!new-tab` |
 | `class`, `width`, `height`, `autofocus` | as on views |
@@ -44,7 +44,7 @@ another value. What is selected stays if the view changes.
 | Event | Meaning |
 |---|---|
 | `!select` | `paths`: all files that are selected now, one per line |
-| `!open` | `path`: a file was double-clicked, or Enter pressed. Folders open by themselves |
+| `!open` | `path`: a file was double-clicked, or Enter pressed. Folders open by themselves. If its icon can be seen, `from` says where that is: pass it on with `?open`, and the [window comes from there](../windows/WINDOWS.md#where-windows-come-from) |
 | `!navigate` | `path`: another folder is shown, and `name`: what to call it |
 | `!new-tab` | `path`, `name`: someone wants a folder in a new tab, one event for each. That is the middle button on a folder, Ctrl or ⌘ on a place at the side or in the bar, Ctrl+Enter, and an item in the menu |
 | `!options` | someone shows files in another way: `view`, `sort`, `descending`, `columns`, `widths`, `icon-size`, `info` and `stacks`. An app that wants to keep that gives it to its next view |
@@ -53,7 +53,7 @@ Messages: `.open path=` (as if it was double-clicked), `.back`, `.forward`, `.up
 is), `.new-folder name=` and `.focus`. `.drop drag=` puts what was dropped on something that stands for the view, such as
 its tab, into its folder. It takes the props of `!drop`. `.do name=` is for the menus of an app: it does what the
 keys below do, and `name` is one of `cut`, `copy`, `paste`, `duplicate`, `undo`, `redo`,
-`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`, `tab` for `!new-tab`, `stack-kind` and so on for stacks,
+`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`, `tab` for `!new-tab`, `stack-kind` and so on for stacks, `by-name`, `by-size`, `by-modified` and `by-kind` for sorting, `open`,
 and for [archives](#archives) `contents`, `extract`, `extract-to`, `compress` and `compress-tar`.
 
 Folders are watched, so what changes on the disk changes on the screen. The lists are those of
@@ -62,7 +62,7 @@ the [controls daemon](../controls/LISTS.md), so folders can have any number of f
 | Key | |
 |---|---|
 | Letters | go to the file that begins with them |
-| Space | look into the file, in a window of its own, and close that again. The arrow keys still go to the next one |
+| Space | look into the file, in a window of its own, and close that again. It comes out of the icon, and goes back there. The arrow keys still go to the next one |
 | Backspace, Alt+Up | the folder that this one is in |
 | Alt+Left, Alt+Right | back and forward |
 | Left, Right | in trees, close and open folders. In columns, go to the next |
@@ -78,8 +78,13 @@ With `toolbar=org.byo.Explorer`, people can change what is in the [toolbar](../c
 which is saved under that name. `window` is the one that it is in.
 
 A `file-browser` has the folders of `user-dirs.dirs` at the side, and those that people put there: by
-dragging them to it, or with the menu of a folder. That of a place removes it. They are in
-`~/.config/gtk-3.0/bookmarks`, so GTK apps have the same ones.
+dragging them to it, or with “Add to sidebar” in the menu of a folder. They are in
+`~/.config/gtk-3.0/bookmarks`, so GTK apps have the same ones. The menu of a place removes it, but never the folder. That goes for
+all places, also “Home” and “Trash”. Those of us that were removed are in `~/.config/byo-os/hidden-places`, so new ones of a later
+version still appear. “Restore default folders” in the menu of the sidebar has them again.
+
+The sidebar is a [`source-list`](../controls/LISTS.md#lists-of-a-sidebar) in a
+[`navigation-view`](../controls/CONTROLS.md#navigation), so it can be made wider, and closed with the button in the bar.
 
 The name of the folder in the bar at the top stands for it, and can be dragged, too.
 
@@ -99,9 +104,15 @@ What files can have in common, and where that comes from:
 
 The menu has only those that at least one file knows about, in “Stacks”.
 
-On the desktop, a stack shows its first few files. A click opens it, and files fly from it to their places. Another click
+A stack shows its first few files, and an open one a sign instead. A click on the desktop, or a double click in a window, opens it, and
+files fly from it to their places, one after the other. Doing that again
 closes it, also while they still do that. With two fingers, one goes through the files in it without opening it: the one at the
 top changes, with its name, and a click opens that file.
+
+In lists and trees, a stack is a row with a sign in front of it, how many files it has, and their size. The sign, a double click or
+→ opens it, with its files below, and ← closes it. Folders come first, and in a tree, each has stacks of its own. In columns, the files
+of a stack are in the next one. Files are sorted within their stack. If only a stack is selected, that means all files in it, for menus,
+keys and dragging. Apps never get to know about stacks: `!select` has the paths of the files.
 
 ## On the desktop
 
@@ -121,7 +132,8 @@ Its settings are in the [domain](../settings/SETTINGS.md) `desktop`:
 | `sort`, `descending` | As for views |
 | `folder` | Another folder |
 
-The menu of the desktop changes those about files, too.
+The menu of the desktop changes those about files, too, and so does its [menu bar](../DESKTOP.md#menu-bars), which is there while
+no window is active. A click on the desktop is enough for that.
 
 ### Where files are on it
 

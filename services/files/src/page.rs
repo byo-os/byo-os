@@ -7,6 +7,7 @@ use byo_kit::out::val;
 use byo_kit::types::{self, FOLDER};
 
 use crate::folder::Entry;
+use crate::origin::Question;
 use crate::place;
 use crate::sources::Sources;
 
@@ -20,6 +21,8 @@ pub struct Icons {
     special: HashMap<std::path::PathBuf, &'static str>,
     /// Those know about places, and have copies of files for whoever shows what is in them.
     pub sources: Sources,
+    /// Icons that something waits for the places of
+    pub questions: Vec<Question>,
 }
 
 /// What is worth a look at small size.
@@ -30,7 +33,11 @@ fn has_thumbnail(kind: &str) -> bool {
 impl Icons {
     pub fn new(sources: Sources) -> Self {
         let special = crate::folder::special_folders().into_iter().collect();
-        Self { special, sources }
+        Self {
+            special,
+            sources,
+            questions: Vec::new(),
+        }
     }
 
     /// The icon of an archive that is shown like a folder, of a server and so on

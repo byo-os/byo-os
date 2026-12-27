@@ -533,7 +533,7 @@ pub struct Place {
 #[derive(Debug, Default, PartialEq)]
 pub struct Bookmarks {
     shown: Vec<(PathBuf, String)>,
-    /// Those of `user-dirs.dirs` that someone doesn't want at the side. Only we know about these.
+    /// Those of `default_places` that someone doesn't want at the side. Only we know about these.
     hidden: Vec<PathBuf>,
 }
 
@@ -569,10 +569,38 @@ impl Bookmarks {
         }
     }
 
+    /// Whether something is missing that is there at first
+    pub fn has_hidden(&self) -> bool {
+        !self.hidden.is_empty()
+    }
+
+    /// Have all of these at the side again.
+    pub fn restore() -> io::Result<()> {
+        let [_, hidden] = Self::files();
+        match std::fs::remove_file(hidden) {
+            Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
+            _ => Ok(()),
+        }
+    }
+
+    /// The default places without those that someone has removed, and their own ones in the middle
+    fn arrange(self, [folders, rest]: [Vec<Place>; 2]) -> Vec<Place> {
+        let is_default = |path: &Path| folders.iter().chain(&rest).any(|p| p.path == path);
+        let own = self.shown.into_iter().filter(|(path, _)| !is_default(path));
+        let own: Vec<Place> = own
+            .map(|(path, label)| place(&label, path, "folder"))
+            .collect();
+        let hidden = self.hidden;
+        let mut all: Vec<Place> = folders.into_iter().chain(own).chain(rest).collect();
+        all.retain(|p| !hidden.contains(&p.path));
+        all
+    }
+
     /// Change the files so that a folder is at the side, or isn't.
     pub fn set(path: &Path, is_shown: bool) -> io::Result<()> {
         let [shown_file, hidden_file] = Self::files();
-        let is_special = special_folders().iter().any(|(p, _)| p == path);
+        let is_special = special_folders().iter().any(|(p, _)| p == path)
+            || default_places().iter().flatten().any(|p| p.path == path);
         let file = if is_special { hidden_file } else { shown_file };
         let old = match std::fs::read_to_string(&file) {
             Ok(old) => old,
@@ -619,47 +647,46 @@ fn changed_lines(old: &str, path: &Path, is_special: bool, is_shown: bool) -> St
     lines.iter().map(|l| format!("{l}\n")).collect()
 }
 
-pub fn places() -> Vec<Place> {
-    let bookmarks = Bookmarks::read();
-    let place = |label: &str, path: PathBuf, icon: &str| Place {
-        can_go: false,
+fn place(label: &str, path: PathBuf, icon: &str) -> Place {
+    Place {
         label: label.to_owned(),
         path,
         icons: vec![icon.to_owned(), "folder".to_owned()],
+        can_go: true,
+    }
+}
+
+/// What is at the side until someone changes that: the folders of the user, and what comes after
+/// the ones they have chosen themselves
+fn default_places() -> [Vec<Place>; 2] {
+    let name = |path: &Path| {
+        let name = path.file_name().unwrap_or_default();
+        name.to_string_lossy().into_owned()
     };
-    let mut all = vec![place("Home", home(), "user-home")];
-    let special = special_folders().into_iter();
-    for (path, icon) in special.filter(|(p, _)| p.is_dir() && !bookmarks.hidden.contains(p)) {
-        let label = path.file_name().unwrap_or_default().to_string_lossy();
-        all.push(Place {
-            can_go: true,
-            ..place(&label, path.clone(), icon)
-        });
-    }
-    for (path, label) in bookmarks.shown {
-        let is_there = all.iter().any(|p| p.path == path);
-        if !is_there && path.is_dir() {
-            all.push(Place {
-                can_go: true,
-                ..place(&label, path, "folder")
-            });
-        }
-    }
+    let mut folders = vec![place("Home", home(), "user-home")];
+    let special = special_folders().into_iter().filter(|(p, _)| p.is_dir());
+    folders.extend(special.map(|(path, icon)| place(&name(&path), path, icon)));
+
+    let mut rest = Vec::new();
     let trash = crate::ops::trash_files();
     if trash.is_dir() || std::fs::create_dir_all(&trash).is_ok() {
-        all.push(place("Trash", trash, "user-trash"));
+        rest.push(place("Trash", trash, "user-trash"));
     }
-    all.push(place("Computer", "/".into(), "folder-root"));
+    rest.push(place("Computer", "/".into(), "folder-root"));
     let user = std::env::var("USER").unwrap_or_default();
     let roots = ["/run/media", "/media"].map(|r| Path::new(r).join(&user));
     for root in roots.into_iter().chain(["/Volumes".into()]) {
         let disks = std::fs::read_dir(root).into_iter().flatten().flatten();
-        for path in disks.map(|d| d.path()).filter(|p| p.is_dir()) {
-            let label = path.file_name().unwrap_or_default().to_string_lossy();
-            all.push(place(&label, path.clone(), "drive-harddisk"));
-        }
+        let disks = disks.map(|d| d.path()).filter(|p| p.is_dir());
+        rest.extend(disks.map(|path| place(&name(&path), path, "drive-harddisk")));
     }
-    all
+    [folders, rest]
+}
+
+pub fn places() -> Vec<Place> {
+    let mut bookmarks = Bookmarks::read();
+    bookmarks.shown.retain(|(path, _)| path.is_dir());
+    bookmarks.arrange(default_places())
 }
 
 #[cfg(test)]
@@ -687,6 +714,31 @@ mod tests {
         let hidden = changed_lines("/x\n", "/m".as_ref(), true, false);
         assert_eq!(hidden, "/x\n/m\n");
         assert_eq!(changed_lines(&hidden, "/m".as_ref(), true, true), "/x\n");
+    }
+
+    #[test]
+    fn default_places_can_go() {
+        let folders = || {
+            vec![
+                place("Home", "/h".into(), "user-home"),
+                place("Music", "/h/m".into(), "folder-music"),
+            ]
+        };
+        let rest = || vec![place("Trash", "/t".into(), "user-trash")];
+        let paths = |shown: &str, hidden: &str| {
+            let all = Bookmarks::parse(shown, hidden).arrange([folders(), rest()]);
+            let paths = all.iter().map(|p| p.path.to_string_lossy().into_owned());
+            paths.collect::<Vec<_>>().join(" ")
+        };
+        assert_eq!(paths("", ""), "/h /h/m /t");
+        assert_eq!(paths("file:///own\n", ""), "/h /h/m /own /t");
+        // Something new of a later version isn't in the file, so it is there.
+        assert_eq!(paths("file:///own\n", "/h\n/t\n"), "/h/m /own");
+        // Another program has it, too, but it is still the one that was removed.
+        assert_eq!(paths("file:///h/m\n", "/h/m\n"), "/h /t");
+        assert!(Bookmarks::parse("", "/h\n").has_hidden());
+        let back = changed_lines("/h\n/t\n", "/h".as_ref(), true, true);
+        assert_eq!(paths("", &back), "/h /h/m");
     }
 
     #[test]

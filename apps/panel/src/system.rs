@@ -132,7 +132,7 @@ impl<W: std::io::Write> Panel<W> {
                 let End(_, question, more, button, _) = &ENDS[i];
                 self.system.asked = Some(i);
                 let commands = format!(
-                    "+app-window ask unlisted title={button} width=400 height=150 resizable=false {{
+                    "+app-window ask unlisted title={button} width=400 height=150 fixed {{
                         +view ask-body {BODY} {{
                             +text ask-q content={} class=\"text-base font-semibold text-fg\"
                             +text ask-m content={} class=\"text-sm text-fg-muted\"

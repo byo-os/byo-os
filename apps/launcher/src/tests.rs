@@ -54,7 +54,7 @@ fn the_dock_has_what_is_kept_and_what_runs() {
     t.send("+window-info w:5 window=panel:force title=Quit order=5 unlisted");
     assert_eq!(t.dock(), "f0 a1 b1 unknown1");
     let out = t.send("-window-info w:2 -window-info w:4");
-    has(&out, "-view app-");
+    has(&out, "-view slot-app-");
     assert_eq!(t.dock(), "f0 a1 unknown1");
     t.launcher.keep("b", true);
     t.launcher.keep("f", false);
@@ -228,8 +228,11 @@ fn folders_in_the_dock() {
     has(&out, "+file-view stack-view path=\"/x/Downloads\"");
     has(&out, "left-[532px]");
     assert!(!t.send("!pointerdown 0 stack-panel").contains("-view stack"));
-    let out = t.send("!open 0 stack-view path=/x/Downloads/a.png");
-    has(&out, "?open 0 apps:opener paths=\"/x/Downloads/a.png\"");
+    let out = t.send("!open 0 stack-view path=/x/Downloads/a.png from=\"1 2 3 4\"");
+    has(
+        &out,
+        "?open 0 apps:opener paths=\"/x/Downloads/a.png\" from=\"1 2 3 4\"",
+    );
     has(&out, "-view stack");
 
     // A folder that is dropped on the dock stays there.
@@ -280,9 +283,13 @@ fn searching_for_files() {
     has(&out, "content=\"/x: in the alps\"");
     // Apps come first.
     assert_eq!(t.launcher.found().len(), 4);
+    // The window comes out of its icon, which is gone once this is closed.
+    let out = t.send("!click 0 result-3 seat=c:s");
+    has(&out, "?measure 0 result-3-icon");
+    assert!(t.launcher.is_open && !out.contains("?open"), "{out}");
     has(
-        &t.send("!click 0 result-3 seat=c:s"),
-        "?open 0 apps:opener paths=\"/x/b.txt\"",
+        &t.send(".measure 0 x=5 y=6 width=36 height=36"),
+        "?open 0 apps:opener paths=\"/x/b.txt\" seat=c:s from=\"5.0 6.0 36.0 36.0\"",
     );
 }
 
@@ -360,4 +367,109 @@ fn the_active_app_while_one_sees_the_desktop() {
     let a = t.launcher.number("a");
     let out = t.send(&format!("!click 0 app-{a} button=0 seat=c:s"));
     has(&out, ".activate x:1 seat=c:s");
+}
+
+#[test]
+fn how_the_dock_gets_larger() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800");
+    t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1");
+    t.send("+window-info w:2 window=x:2 app-id=org.x.alpha order=2 minimized");
+    let past = Instant::now().checked_sub(Duration::from_secs(1));
+    t.launcher.place.rests_until = past;
+    // Now something has its place bit by bit, and what is there already moves with the dock.
+    let out = t.send("@window-info w:1 minimized");
+    has(&out, "enter=\"w-0 opacity-0 scale-50\"");
+    has(&out, "width 300ms ease-out");
+    has(&out, "shows takes=300");
+    // At another side, everything is there at once.
+    let out = t.send("!change 0 dock-position value=left");
+    has(&out, "+dock-place place-");
+    assert!(!out.contains("takes="), "{out}");
+    assert!(!out.contains("enter=\"h-0"), "{out}");
+    assert!(!out.contains("left 300ms"), "{out}");
+    t.send("!change 1 dock-position value=bottom");
+    // So it is if a theme has less space around everything.
+    let out = t.send("!resize 0 glass width=400 height=60");
+    has(&out, " y=736 ");
+    assert!(!out.contains("takes="), "{out}");
+}
+
+#[test]
+fn it_hides_at_every_edge() {
+    let away = [
+        ("left", "translate-x=-84 translate-y=0", "left-[-2px]"),
+        ("right", "translate-x=84 translate-y=0", "right-[-2px]"),
+        ("bottom", "translate-x=0 translate-y=92", "bottom-[-2px]"),
+    ];
+    for (side, moved, edge) in away {
+        let mut t = start();
+        t.send(&format!("!change 0 dock-position value={side}"));
+        let out = t.send("!change 1 dock-autohide value=true");
+        has(&out, moved);
+        // The pointer can get to the very edge.
+        has(&out, "+view edge ");
+        has(&out, edge);
+        let now = Instant::now();
+        t.send("!pointerenter 0 edge");
+        t.launcher.move_dock(now + Duration::from_secs(1));
+        has(&t.send("!ack x 0"), "translate-x=0 translate-y=0");
+        t.send("!pointerenter 1 glass");
+        t.send("!pointerleave 0 glass");
+        t.launcher.move_dock(now + Duration::from_secs(5));
+        has(&t.send("!ack x 0"), moved);
+    }
+}
+
+#[test]
+fn panels_come_out_of_the_dock() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800");
+    let out = t.send("!activate 0 key seat=c:s");
+    has(&out, "exit=\"translate-x-[");
+    t.launcher.stacks = vec!["/x/Downloads".into()];
+    let out = t.send("!click 0 stack-0 client-x=500 button=0");
+    // Right above its place, and from the middle of the icons
+    has(
+        &out,
+        "enter=\"translate-x-[0px] translate-y-[238px] scale-[0.1] opacity-0\"",
+    );
+}
+
+#[test]
+fn a_dock_without_a_background() {
+    let mut t = start();
+    t.send("+window-info w:1 window=x:1 app-id=unknown order=1");
+    assert!(!t.send("!ack x 0").contains("box-shadow"));
+    let out = t.send("!change 0 dock-background value=false");
+    has(&out, "bg-white");
+    has(&out, "box-shadow=");
+    has(&out, "+view line class=\"\"");
+}
+
+#[test]
+fn one_click_is_enough_for_an_app() {
+    let mut t = start();
+    let mut out = t.send("!activate 0 key seat=c:s");
+    out += &t.send("!range 0 grid first=0 last=5");
+    has(&out, "+view pick-b ");
+    let out = t.send("!click 0 pick-b button=0 seat=c:s");
+    has(&out, "?launch 0 apps:b seat=c:s");
+    // It may have been a double click.
+    let out = t.send("!open 0 grid index=0 seat=c:s");
+    assert!(!out.contains("?launch"), "{out}");
+}
+
+#[test]
+fn the_button_with_all_apps() {
+    let mut t = start();
+    let out = t.send("!pointerenter 0 all");
+    has(&out, "+icon all-icon name=fd:org.byo.Launcher size=44");
+    // If the theme has none
+    has(&out, "+view all-tile ");
+    has(&out, "+view all-tip class=\"flex ");
+    has(
+        &t.send("!pointerleave 0 all"),
+        "+view all-tip class=\"hidden ",
+    );
 }
