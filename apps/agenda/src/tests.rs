@@ -70,7 +70,7 @@ fn a_month() {
     );
     let out = t.send("!keydown 0 body key=Delete");
     assert!(
-        out.contains("?remove") && out.contains("+scroll-view calendars-scroll"),
+        out.contains("?remove") && out.contains("+source-list calendars"),
         "{out}"
     );
     let out = t.send("!dblclick 0 days x=20 y=20");

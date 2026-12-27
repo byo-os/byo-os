@@ -7,6 +7,7 @@ use byo_kit::alert::Alert;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::number;
+use byo_kit::split::{self, Panes};
 
 use crate::agents::{Agent, Entry};
 use crate::asks;
@@ -190,7 +191,7 @@ pub fn window(page: &mut Page) {
         val("width", "1000"),
         val("height", "700"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "400"),
     ];
@@ -203,34 +204,36 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
-                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
+            let side = |page: &mut Page| {
+                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
                 page.view("side-top", class, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", "44"),
-                    val("class", "w-full flex-1 min-h-0"),
+                    val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
                 page.put("list-view", "list", &list);
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                let talk = [
-                    val("class", "w-full flex-1 min-h-0"),
-                    val("events", "scroll,resize"),
-                ];
-                page.put_with("scroll-view", "talk", &talk, |page| {
-                    let class =
-                        "w-full max-w-3xl mx-auto self-start shrink-0 flex-col gap-2 px-5 pt-1";
-                    page.view("items", class, |_| ());
-                });
-                let class = "w-full max-w-3xl mx-auto shrink-0 flex-col gap-2 px-5 pb-4";
-                page.view("foot", class, |page| {
-                    page.view("foot-top", "w-full flex-col gap-2", |_| ());
-                    let props = [val("class", "hidden"), val("events", "keydown capture")];
-                    page.put("view", "composer", &props);
+            };
+            split::split(page, APP, 270, side, |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    let talk = [
+                        val("class", "w-full flex-1 min-h-0"),
+                        val("events", "scroll,resize"),
+                    ];
+                    page.put_with("scroll-view", "talk", &talk, |page| {
+                        let class =
+                            "w-full max-w-3xl mx-auto self-start shrink-0 flex-col gap-2 px-5 pt-1";
+                        page.view("items", class, |_| ());
+                    });
+                    let class = "w-full max-w-3xl mx-auto shrink-0 flex-col gap-2 px-5 pb-4";
+                    page.view("foot", class, |page| {
+                        page.view("foot-top", "w-full flex-col gap-2", |_| ());
+                        let props = [val("class", "hidden"), val("events", "keydown capture")];
+                        page.put("view", "composer", &props);
+                    });
                 });
             });
         });
@@ -243,29 +246,11 @@ pub fn all(app: &mut App, page: &mut Page) {
         app.out.lock().forget(image);
     }
     let has_one = app.chat().is_some();
-    let side_class = match (app.is_narrow(), has_one) {
-        (true, true) => "hidden",
-        (true, false) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[270px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-    };
-    app.view
-        .keep("view", "side", &[val("class", side_class)], page);
-    let is_alone = side_class == "hidden";
-    let class = match app.is_narrow() && !is_alone {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = match is_alone {
-        true => "inherit",
-        false => "0 inherit inherit inherit",
-    };
-    let right = [val("class", class), val("safe-corners", corners)];
-    app.view.keep("view", "right", &right, page);
+    let is_narrow = app.is_narrow();
+    let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
+    split::show(page, panes);
 
-    let bar = bar(app);
+    let bar = split::with_toggle(bar(app), panes);
     app.view.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(app);
     app.view.side.update("side-top", side, page);
@@ -404,7 +389,7 @@ fn list(app: &mut App, page: &mut Page) {
     let range = shared.range.0.min(rows.len())..shared.range.1.min(rows.len());
     let items = range.map(|i| {
         Part::new("list-item", format!("item-{i}"), |id, page| {
-            let class = "w-full h-full flex-row items-center px-3 gap-2";
+            let class = "w-full h-full flex-row items-center px-side-item gap-2";
             let props = [val("index", i.to_string()), val("class", class)];
             page.put_with("list-item", id, &props, |page| match &rows[i] {
                 Row::Group(agent, folder) => {
@@ -598,7 +583,7 @@ fn offers(offers: &crate::Offers) -> Part {
         val("count", count.to_string()),
         val("item-height", "32"),
         val("selected", offers.at.to_string()),
-        val("class", format!("{class} h-[{}px]", 32 * count + 2)),
+        val("class", format!("{class} h-[{}px]", 32 * count + 14)),
     ];
     Part::new("list-view", "offers", |id, page| {
         page.put_with("list-view", id, &props, |page| {
@@ -815,7 +800,7 @@ fn sheet(app: &mut App, page: &mut Page) {
         ];
         page.put_with("app-window", "sheet", &window, |page| {
             let class =
-                "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip";
+                "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
             let body = [
                 val("class", class),
                 val("events", "keydown"),
@@ -988,7 +973,7 @@ fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<P
             all.push(text("sheet-none", note, NOTE));
         }
         all.push(Part::new("scroll-view", "ways-scroll", |_, page| {
-            page.scroll("ways", "w-full flex-1 min-h-0", "flex-col gap-3", |page| {
+            page.scroll("ways", SCROLLED, "flex-col gap-3 px-dialog", |page| {
                 for (i, method) in methods.iter().enumerate() {
                     way_to_sign_in(i, method, page);
                 }
@@ -1168,20 +1153,18 @@ fn registry_list(shown: &[&Entry], at: Option<usize>) -> Part {
     })
 }
 
+/// What scrolls in a sheet goes over the padding of that, so that its bar is at the edge.
+const SCROLLED: &str = "flex-1 min-h-0 -mx-dialog";
+
 fn agents_sheet(app: &App) -> Vec<Part> {
     let list = Part::new("scroll-view", "agents-scroll", |_, page| {
-        page.scroll(
-            "agents",
-            "w-full flex-1 min-h-0",
-            "flex-col gap-3",
-            |page| {
-                for (i, agent) in app.agents.iter().enumerate() {
-                    let id = format!("agent-{i}");
-                    let class = "w-full shrink-0 flex-row items-center gap-3";
-                    page.view(&id, class, |page| agent_row(&id, i, agent, page));
-                }
-            },
-        );
+        page.scroll("agents", SCROLLED, "flex-col gap-3 px-dialog", |page| {
+            for (i, agent) in app.agents.iter().enumerate() {
+                let id = format!("agent-{i}");
+                let class = "w-full shrink-0 flex-row items-center gap-3";
+                page.view(&id, class, |page| agent_row(&id, i, agent, page));
+            }
+        });
     });
     vec![
         list,
@@ -1226,7 +1209,7 @@ fn address_sheet(address: &str) -> Vec<Part> {
         false => "The agent has written this link. It isn’t a website, so it can only be copied:",
     };
     let all = Part::new("scroll-view", "address-scroll", |_, page| {
-        page.scroll("address", "w-full flex-1 min-h-0", "flex-col", |page| {
+        page.scroll("address", SCROLLED, "flex-col px-dialog", |page| {
             let props = [val("content", words::reveal(address)), val("class", MONO)];
             page.put("text", "address-text", &props);
         });

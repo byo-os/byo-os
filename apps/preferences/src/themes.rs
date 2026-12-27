@@ -73,7 +73,14 @@ impl Themes {
     }
 
     /// What to change in the `appearance` object
-    pub fn event(&self, kind: &str, id: &str) -> Option<Prop> {
+    pub fn event(&self, kind: &str, id: &str, look: &[Prop]) -> Option<Prop> {
+        if kind == "pointerdown"
+            && let Some(i) = id.strip_prefix("theme-accent-")
+        {
+            let all = accents(self.of(look)?);
+            let [id, ..] = all.get(i.parse::<usize>().ok()?)?;
+            return Some(val("theme-accent", *id));
+        }
         let i: usize = id.strip_prefix("style-")?.parse().ok()?;
         match (kind, i.checked_sub(1)) {
             ("pointerdown", None) => Some(Prop::remove("theme")),
@@ -84,6 +91,16 @@ impl Themes {
             _ => None,
         }
     }
+}
+
+/// The accent colors that a theme has: their IDs, colors and names
+pub fn accents(theme: &[Prop]) -> Vec<[&str; 3]> {
+    let lines = get(theme, "accents").unwrap_or_default().lines();
+    let all = lines.filter_map(|line| {
+        let mut parts = line.splitn(3, ' ');
+        Some([parts.next()?, parts.next()?, parts.next()?])
+    });
+    all.collect()
 }
 
 /// Our look, as if it was a theme. The colors have to be here, as another theme may be on now.

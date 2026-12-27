@@ -10,6 +10,7 @@ mod options;
 mod rpc;
 mod settings;
 mod source;
+#[allow(dead_code)] // Nothing is taken back from there here.
 #[path = "../../../services/capture/src/trash.rs"]
 mod trash;
 
@@ -22,6 +23,7 @@ use std::time::{Duration, Instant};
 use byo::mime::{self, TEXT};
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::component::{self, Installer};
 use byo_kit::find::simplify;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -52,6 +54,8 @@ const MOST_TASKS: usize = 20;
 enum Input {
     Commands(Vec<Command>),
     Said(Said),
+    /// About installing Transmission
+    Component(component::News),
     /// The orchestrator has gone.
     Gone,
 }
@@ -101,6 +105,7 @@ struct App {
     began: Instant,
     told: HashSet<String>,
     engine: Engine,
+    installer: Installer,
     settings: Settings,
     /// What they mean
     options: Options,
@@ -169,6 +174,8 @@ impl App {
         });
         let settings = Settings::new(options::DOMAIN, APP, "Torrents", &settings::CARDS);
         settings.start(&out);
+        let mut installer = Installer::new(&engine::COMPONENT, APP);
+        installer.can_copy = true;
         Self {
             out,
             wishes,
@@ -176,6 +183,7 @@ impl App {
             began: Instant::now(),
             told: HashSet::new(),
             engine: Engine::Starting,
+            installer,
             settings,
             options: Options::default(),
             is_open: false,
@@ -278,7 +286,8 @@ impl App {
     fn end_if_idle(&mut self) {
         let is_loading = self.torrents.iter().any(Torrent::is_loading);
         let is_adding = self.adding > 0 && matches!(self.engine, Engine::Starting | Engine::Runs);
-        let is_busy = is_loading || is_adding || !self.notes.is_empty();
+        let is_busy =
+            is_loading || is_adding || self.installer.is_running() || !self.notes.is_empty();
         if !self.is_open && !is_busy {
             self.end();
         }
@@ -338,6 +347,23 @@ impl App {
     }
 
     // -- What Transmission says -----------------------------------------------
+
+    fn start_again(&mut self) {
+        self.engine = Engine::Starting;
+        self.wish(Wish::Again);
+    }
+
+    /// What is said while Transmission is being installed
+    fn heard(&mut self, news: component::News) {
+        match self.installer.hear(news, &self.out) {
+            component::Heard::Nothing => return,
+            component::Heard::Changed => {}
+            component::Heard::Installed => self.start_again(),
+        }
+        self.draw();
+        // The window may have been closed in the meantime.
+        self.end_if_idle();
+    }
 
     fn said(&mut self, said: Said) {
         match said {
@@ -701,10 +727,15 @@ impl App {
                 self.page(|page| page.message("customize", "bar-top", props.as_slice()));
             }
             ("again", ..) => {
-                self.engine = Engine::Starting;
-                self.wish(Wish::Again);
+                self.installer.look_again();
+                self.start_again();
             }
-            ("copy-command", ..) => self.copy(engine::how_to_install().0.to_owned(), seat),
+            ("get-component" | "stop-component", ..) => {
+                self.installer.act(name, &self.out);
+            }
+            ("copy-command", ..) => {
+                self.copy(self.installer.command().unwrap_or_default(), seat);
+            }
             ("hide-problem", ..) => self.problem.clear(),
             ("back", ..) => self.choose(None),
             ("close", ..) => self.close(),
@@ -816,6 +847,10 @@ impl App {
                 self.follow_setting(key);
                 return true;
             }
+        }
+        if self.installer.event(kind, id, &self.out) {
+            self.draw();
+            return true;
         }
         match (id, kind) {
             (_, "ping") => {}
@@ -1059,6 +1094,9 @@ fn main() {
         });
     });
     let mut app = App::new(SharedOut::new(io::stdout()), wishes, start);
+    let news = sender.clone();
+    app.installer
+        .tell(move |said| drop(news.send(Input::Component(said))));
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         let _ = sender.send(Input::Gone);
@@ -1084,6 +1122,7 @@ fn main() {
         match inputs.recv_timeout(wait) {
             Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| app.command(c)),
             Ok(Input::Said(said)) => app.said(said),
+            Ok(Input::Component(news)) => app.heard(news),
             Ok(Input::Gone) => app.end(),
             Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => break,

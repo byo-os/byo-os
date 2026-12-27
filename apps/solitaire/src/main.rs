@@ -29,7 +29,7 @@ use byo_kit::icons::Picture;
 use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
-use byo_kit::pieces::{Files, Pieces};
+use byo_kit::pieces::{Files, Look, Pieces};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, OWN, Settings};
 use fall::{Canvas, Fall};
@@ -184,11 +184,17 @@ impl App {
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(options::DOMAIN, APP, "Solitaire", &settings::CARDS);
-        let settings = settings.with_own(draw::BACKS);
+        let settings = settings.with_own(draw::space_of_backs(backs.len()));
         settings.start(&out);
+        let mut pieces = Pieces::new(files, art::draw).with_dark(art::dark);
+        // It is dark until someone says otherwise.
+        pieces.set_look(Look {
+            is_dark: true,
+            is_gray: false,
+        });
         let mut app = Self {
             out,
-            pieces: Pieces::new(files, art::draw),
+            pieces,
             piece: 0,
             game,
             bank,
@@ -878,16 +884,32 @@ impl App {
 
     // What others say
 
+    fn set_dark(&mut self, is_dark: bool) {
+        let look = Look {
+            is_dark,
+            ..self.pieces.look()
+        };
+        if look != self.pieces.look() {
+            self.pieces.set_look(look);
+            self.draw(false);
+            self.draw_backs();
+        }
+    }
+
     /// Returns whether to go on.
     fn update(&mut self, command: Command, now: Instant) -> bool {
         self.now = now;
         match command {
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.has_motion = !has(&props, "reduced-motion");
+                self.set_dark(get(&props, "color-scheme") != Some("light"));
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
                 if let Some(prop) = props.iter().find(|p| p.key() == "reduced-motion") {
                     self.has_motion = matches!(prop, Prop::Remove { .. });
+                }
+                if let Some(scheme) = get(&props, "color-scheme") {
+                    self.set_dark(scheme != "light");
                 }
             }
             Command::Request { kind, seq, .. } => {

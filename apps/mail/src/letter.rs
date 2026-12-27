@@ -67,7 +67,7 @@ pub fn window(c: &Composer, page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "360"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
     ];
     let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
     // Files can be dropped anywhere.
@@ -80,7 +80,7 @@ pub fn window(c: &Composer, page: &mut Page) {
     page.put_with("app-window", &id, &window, |page| {
         page.put_with("view", &c.name("body"), &body, |page| {
             let class =
-                "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0 border-b border-line-faint";
+                "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";
             let bar = [
                 val("name", format!("{APP}.Compose")),
                 val("window", &*id),

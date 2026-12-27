@@ -103,6 +103,45 @@ fn themes() {
 }
 
 #[test]
+fn accents_of_a_theme() {
+    let mut t = Test::with_settings();
+    t.send(
+        "+desktop-theme s:theme-a theme=a name=Alpha accent='#000080' \
+         accents='sea #000080 Deep sea\\nmoss #004000 Moss'",
+    );
+    let out = t.send("@appearance s:look theme=a accent='#000080'");
+    has(&out, "note=\"Deep sea\"");
+    has(&out, "aria-label=Moss");
+    has_not(&out, "+view accent-1");
+    let out = t.send("!pointerdown 0 theme-accent-1 !pointerdown 1 theme-accent-2");
+    has(&out, ".set s:look theme-accent=moss");
+    let out = t.send("@appearance s:look theme-accent=moss accent='#004000'");
+    has(&out, "note=Moss");
+    has(&t.send("@appearance s:look ~theme"), "+view accent-1");
+}
+
+#[test]
+fn buttons_of_windows_with_a_theme() {
+    let mut t = Test::with_settings();
+    t.send("+desktop-theme s:theme-a theme=a name=Alpha window-buttons=split");
+    let out = t.send("!activate 0 to-windows");
+    has(&out, "+view window-side-right");
+    has_not(&out, "+view window-side-usual");
+    let out = t.send("!pointerdown 1 window-side-right !pointerdown 2 window-side-left");
+    has(&out, ".set s:look window-buttons=right");
+    has(&out, ".set set-windows-buttons value=right");
+    has(&out, ".set s:look ~window-buttons");
+
+    // With a theme, what is chosen counts more, and one can go back.
+    let out = t.send("@appearance s:look theme=a window-buttons=split");
+    has(&out, "As the theme says");
+    has(&out, "+view window-side-split");
+    let out = t.send("!pointerdown 3 window-side-left !pointerdown 4 window-side-usual");
+    has(&out, ".set s:look window-buttons=left");
+    has(&out, ".set s:look ~window-buttons");
+}
+
+#[test]
 fn how_things_are_made() {
     let mut t = Test::with_settings();
     let out = t.send("+desktop-theme s:theme-a theme=a name=Alpha titlebars=always");
@@ -121,12 +160,15 @@ fn how_things_are_made() {
     );
     let out = t.send("!change 3 titlebars value=auto");
     has(&out, ".set s:look titlebars=auto");
+    let out = t.send("!change 4 overscroll value=off !change 5 overscroll value=usual");
+    has(&out, ".set s:look overscroll=off");
+    has(&out, ".set s:look ~overscroll");
 }
 
 #[test]
 fn keys_and_pointer() {
     let mut t = Test::with_settings();
-    has(&t.send("!pointerdown 0 go-pointer"), "+slider pointer-size");
+    has(&t.send("!activate 0 to-pointer"), "+slider pointer-size");
     let out = t.send(
         "!change 1 pointer-shake checked=false !pointerdown 4 pointer-color-2 \
          !pointerdown 5 pointer-color-0 !change 2 pointer-theme checked=true",
@@ -138,7 +180,7 @@ fn keys_and_pointer() {
     // Those of the system are as they are.
     let out = t.send("@appearance s:look pointer-theme=system");
     has(&out, "-slider pointer-size");
-    t.send("!pointerdown 1 go-keys");
+    t.send("!activate 1 to-keys");
     has(
         &t.send("!change 1 key-style value=pc"),
         ".set s:keys style=pc",
@@ -158,7 +200,7 @@ fn keys_and_pointer() {
 #[test]
 fn desktop_dock_and_windows() {
     let mut t = Test::with_settings();
-    let out = t.send("!pointerdown 3 go-desktop");
+    let out = t.send("!activate 3 to-desktop");
     has(&out, "-view page-looks");
     has(&out, "showing=content");
     has(&out, ".scroll-to content-scroll y=0");
@@ -189,7 +231,7 @@ fn desktop_dock_and_windows() {
     has(&out, "72=72 px");
     has_not(&out, ".set ");
 
-    t.send("!pointerdown 5 go-dock");
+    t.send("!activate 5 to-dock");
     let out = t.send("!pointerdown 6 pick-dock-position-left !change 4 bar-logo checked=true");
     has(&out, ".set set-dock-position value=left");
     has(&out, "border-accent");
@@ -198,7 +240,7 @@ fn desktop_dock_and_windows() {
     has(&out, ".set set-dock-autohide value=true");
     has(&out, "+switch opt-dock-autohide checked=true");
 
-    t.send("!pointerdown 7 go-windows");
+    t.send("!activate 7 to-windows");
     has_not(&t.send(""), "corner-top-left-mark");
     let out = t.send("!change 6 opt-windows-corner-top-left value=windows");
     has(&out, ".set set-windows-corner-top-left value=windows");
@@ -211,8 +253,8 @@ fn searching() {
     t.send(HARDWARE);
     let out = t.send("!input 0 find value=dock");
     has(&out, "@text-field find value=dock");
-    has(&out, "-view go-looks");
-    has(&out, "content=\"Position of the dock\"");
+    has(&out, "-source-item go-looks");
+    has(&out, "label=\"Position of the dock\"");
     let at =
         t.0.found
             .iter()
@@ -222,16 +264,20 @@ fn searching() {
     has(&out, "!ack keydown 0 handled=true");
     has(&out, "!ack keydown 1\n");
     assert_eq!(t.0.current, 1);
-    let out = t.send(&format!("!pointerdown 0 open-{}", at.unwrap()));
+    let out = t.send(&format!("!select 0 side selected={}", at.unwrap()));
     has(&out, "+view page-dock");
     has(&out, "@form-row dock-autohide-r-row {");
     has(&out, ".reveal dock-autohide-r-row");
-    has_not(&out, "-view found-0");
+    has_not(&out, "-source-item found-0");
     let out = t.send("!fire 0 marked-time !fire 1 marked-time");
     assert_eq!(out.matches("-view marked").count(), 1, "{out}");
     let out = t.send("!keydown 2 find-box key=Escape");
     has(&out, "@text-field find value=\"\"");
-    has(&out, "+view go-looks");
+    has(&out, "+source-item go-looks");
+    let at = side::place_of(&t.0.pages(), "keys").unwrap();
+    let out = t.send(&format!("!select 1 side selected={at}"));
+    has(&out, "+view page-keys");
+    has(&out, &format!("@source-list side selected={at}"));
     has(
         &t.send("!keydown 3 find-box key=ArrowDown"),
         "!ack keydown 3\n",
@@ -267,7 +313,7 @@ fn addresses() {
 #[test]
 fn default_apps() {
     let mut t = Test::new();
-    has(&t.send("!pointerdown 0 go-apps"), "Is byo-apps running?");
+    has(&t.send("!activate 0 to-apps"), "Is byo-apps running?");
     let out = t.send(APPS);
     has(&out, "?apps 0 a:opener type=x-scheme-handler/https");
     // Others come while it waits for answers, so it asks again after them.
@@ -306,7 +352,7 @@ fn one_app_for_all_windows() {
     has(&out, ".activate settings seat=c:s");
     let out = t.send("!activate 1 settings seat=c:s");
     has(&out, ".focus body seat=c:s");
-    let out = t.send("!pointerdown 0 go-about !press 0 launch-device seat=c:s");
+    let out = t.send("!activate 0 to-about !press 0 launch-device seat=c:s");
     has(&out, "+form-row about-fact-1-row");
     has(&out, "?launch 0 apps:byo-device-info seat=c:s");
     t.send("!keydown 9 about-body key=w mod-meta");
@@ -322,7 +368,7 @@ fn all_pages() {
     t.send(HARDWARE);
     t.send(APPS);
     t.send("+desktop-theme settings:theme-old theme=old name=Old");
-    t.send("!pointerdown 0 go-apps");
+    t.send("!activate 0 to-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
     t.send("+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\"");
     t.send(
@@ -367,7 +413,7 @@ fn languages() {
     };
     send(
         "+appearance s:look color-scheme=dark +key-bindings s:keys style=mac
-         !pointerdown 0 go-keys",
+         !activate 0 to-keys",
     );
     let out = send(
         "+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\\nkorean=Korean\" missing=Japanese",
@@ -418,10 +464,10 @@ fn hardware_pages() {
          +audio-device h:sound3 name=Loud direction=output volume=0.5 chosen",
     );
     assert!(
-        out.contains("+view go-network") && !out.contains("go-power"),
+        out.contains("+source-item go-network") && !out.contains("go-power"),
         "{out}"
     );
-    let out = send("!pointerdown 0 go-network");
+    let out = send("!activate 0 to-network");
     assert!(
         out.contains(".scan h:wifi") && out.contains("content=Home"),
         "{out}"
@@ -441,7 +487,7 @@ fn hardware_pages() {
     assert!(send("!press 1 disconnect-net1").contains(".disconnect h:net1"));
 
     // A slider stays where it is until the new value is known.
-    send("!pointerdown 1 go-sound");
+    send("!activate 1 to-sound");
     let out = send("!input 1 level-sound3 value=0.8");
     assert!(
         out.contains(".set h:sound3 volume=0.8") && out.contains("80 %"),
@@ -474,9 +520,9 @@ const PERMISSIONS: &str =
 fn privacy() {
     let mut t = Test::with_settings();
     has_not(&t.send("+view x"), "go-privacy");
-    has(&t.send(PERMISSIONS), "+view go-privacy");
+    has(&t.send(PERMISSIONS), "+source-item go-privacy");
     t.send("+application apps:notes name=Notes");
-    let out = t.send("!pointerdown 0 go-privacy");
+    let out = t.send("!activate 0 to-privacy");
     has(&out, " only-people");
     has(&out, "+switch choice-app-notes-calendars checked=true");
     has(&out, "+switch choice-app-other-calendars checked=false");
@@ -502,7 +548,7 @@ fn privacy() {
 fn sandboxes() {
     let mut t = Test::with_settings();
     t.send(PERMISSIONS);
-    let out = t.send("!pointerdown 0 go-privacy");
+    let out = t.send("!activate 0 to-privacy");
     has(&out, "+switch choice-app-notes-network checked=false");
     has(&out, "It is in its sandbox");
     t.send("!change 0 choice-app-notes-network checked=true");
@@ -532,7 +578,7 @@ fn notifications_and_the_clipboard() {
             permission=notifications program='/usr/bin/notes' allowed=true
          +application apps:notes name=Notes",
     );
-    let out = t.send("!pointerdown 0 go-notifications");
+    let out = t.send("!activate 0 to-notifications");
     has(&out, " only-people");
     has(&out, "+switch choice-app-notes-notifications checked=true");
     let out = t.send("!change 0 opt-panel-do-not-disturb checked=true");
@@ -540,9 +586,11 @@ fn notifications_and_the_clipboard() {
     let out = t.send("!change 1 choice-app-notes-notifications checked=false");
     has(&out, "app=app-notes permission=notifications answer=deny");
 
-    let out = t.send("!pointerdown 1 go-clipboard");
+    let out = t.send("!activate 1 to-clipboard");
     has(&out, "+select opt-clipboard-days");
-    let out = t.send("!change 2 opt-clipboard-history checked=false");
+    let out = t.send("!change 2 opt-clipboard-share-with-host checked=false");
+    has(&out, ".set set-clipboard-share-with-host value=false");
+    let out = t.send("!change 3 opt-clipboard-history checked=false");
     has(&out, ".set set-clipboard-history value=false");
     has_not(&out, "+select opt-clipboard-days");
 }
@@ -556,8 +604,8 @@ fn settings_of_apps() {
         "+application apps:maps name=Maps { +action apps:maps_settings label=S name=settings }
          +application apps:notes name=Notes",
     );
-    has(&out, "+view go-programs");
-    let out = t.send("!pointerdown 0 go-programs");
+    has(&out, "+source-item go-programs");
+    let out = t.send("!activate 0 to-programs");
     has(&out, "+button program-set-maps");
     has(&out, "+button allowed-notes");
     has_not(&out, "+button program-set-notes");

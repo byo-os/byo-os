@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::split::{self, Panes};
 
 use super::catalog::{Icon, Set};
 use super::{APP, About, App, NAME, Place, SIZES};
@@ -101,7 +102,7 @@ pub fn window(page: &mut Page) {
         val("width", "1080"),
         val("height", "700"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "380"),
     ];
@@ -114,24 +115,22 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
-                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
+            let side = |page: &mut Page| {
+                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
                 page.view("side-top", class, |_| ());
-                let list = [
-                    val("count", "0"),
-                    val("item-height", "28"),
-                    val("class", "w-full flex-1 min-h-0 px-2"),
-                ];
-                page.put("list-view", "rows", &list);
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
-                    let middle = [val("class", "hidden"), val("events", "pointerdown")];
-                    page.put_with("view", "middle", &middle, |_| ());
-                    page.scroll("details", "hidden", "", |_| ());
+                let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+                page.put("source-list", "rows", &list);
+            };
+            split::split(page, APP, 220, side, |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
+                        let middle = [val("class", "hidden"), val("events", "pointerdown")];
+                        page.put_with("view", "middle", &middle, |_| ());
+                        page.scroll("details", "hidden", "", |_| ());
+                    });
                 });
             });
         });
@@ -142,25 +141,8 @@ pub fn window(page: &mut Page) {
 pub fn all(app: &mut App, page: &mut Page) {
     let has_side = app.is_seen(Place::Side);
     let has_right = app.is_seen(Place::Grid) || app.is_seen(Place::Details);
-    let class = match (has_side, has_right) {
-        (false, _) => "hidden",
-        (_, false) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[220px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-    };
-    page.patch("view", "side", &[val("class", class)]);
-    let class = match has_right {
-        true => "flex-1 min-w-0 h-full flex-col",
-        false => "hidden",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = match has_side {
-        true => "0 inherit inherit inherit",
-        false => "inherit",
-    };
-    let right = [val("class", class), val("safe-corners", corners)];
-    page.patch("view", "right", &right);
+    let panes = Panes::of(has_side, has_right);
+    split::show(page, panes);
     let class = match app.is_seen(Place::Grid) {
         true => "flex-1 min-w-0 h-full flex-col",
         false => "hidden",
@@ -173,7 +155,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     };
     page.patch_scroll("details", class, "flex-col gap-3 px-4 pt-1 pb-6");
 
-    let parts = bar(app);
+    let parts = split::with_toggle(bar(app), panes);
     app.parts.bar.update_in("toolbar", "bar-top", parts, page);
     let parts = top(app);
     app.parts.top.update("side-top", parts, page);
@@ -339,28 +321,24 @@ fn rows(app: &mut App, page: &mut Page) {
         val("count", rows.len().to_string()),
         val("selected", at.map_or(String::new(), |i| i.to_string())),
     ];
-    page.patch("list-view", "rows", &props);
+    page.patch("source-list", "rows", &props);
     let (first, end) = app.side_range;
     let range = first.min(rows.len())..end.min(rows.len());
     let items = range.map(|i| {
         let row = &rows[i];
-        Part::new("list-item", format!("r-{i}"), |id, page| {
-            let (space, look) = match &row.choice.group {
-                Some(_) => ("pl-6", "text-sm text-fg"),
-                None => ("pl-2", "text-sm font-semibold text-fg"),
-            };
-            let class = format!("w-full h-full flex-row items-center gap-2 pr-2 {space}");
-            let props = [val("index", i.to_string()), val("class", class)];
-            page.put_with("list-item", id, &props, |page| {
-                let look = format!("{look} flex-1 min-w-0 truncate");
-                page.text(&format!("{id}-label"), &row.label, &look);
-                let look = "text-xs text-fg-faint shrink-0";
-                page.text(&format!("{id}-count"), &thousands(row.count), look);
-            });
+        Part::new("source-item", format!("r-{i}"), |id, page| {
+            let level = if row.choice.group.is_some() { "1" } else { "0" };
+            let props = [
+                val("index", i.to_string()),
+                val("level", level),
+                val("label", &*row.label),
+                val("count", thousands(row.count)),
+            ];
+            page.put("source-item", id, &props);
         })
     });
     let items = items.collect();
-    app.parts.rows.update_in("list-view", "rows", items, page);
+    app.parts.rows.update_in("source-list", "rows", items, page);
 }
 
 /// An icon, or a small picture of a file

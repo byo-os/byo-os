@@ -164,7 +164,7 @@ fn filters_and_chips() {
         &out,
         &[
             "+button chip-license label=\"Permissive  ×\"",
-            "content=Apache-2.0",
+            "label=Apache-2.0",
         ],
     );
     t.row("Apache-2.0");

@@ -67,21 +67,13 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     ),
 ];
 
-/// The size of the window without the tape. The keys of the simple one are round then.
+/// The size of the window without the tape. It always has that, as the keys of the simple one are round then,
+/// and those of the others as wide as they should be.
 pub fn size(mode: Mode) -> (f64, f64) {
     match mode {
-        Mode::Regular => (244.0, 384.0),
+        Mode::Regular => (244.0, 391.0),
         Mode::Scientific => (500.0, 300.0),
         Mode::Programmer => (400.0, 540.0),
-    }
-}
-
-/// The smallest one
-pub fn least(mode: Mode) -> (f64, f64) {
-    match mode {
-        Mode::Regular => (236.0, 340.0),
-        Mode::Scientific => (460.0, 280.0),
-        Mode::Programmer => (380.0, 500.0),
     }
 }
 
@@ -94,7 +86,8 @@ pub fn window(app: &App, page: &mut Page) {
         val("title", "Calculator"),
         val("app-id", APP),
         val("decorations", "overlay"),
-        val("bar-height", "44"),
+        val("bar-height", "toolbar-sm"),
+        flag("fixed"),
     ];
     window.extend(app.size_props());
     let body = [
@@ -108,7 +101,7 @@ pub fn window(app: &App, page: &mut Page) {
             let bar = [
                 val("name", APP),
                 val("window", "w"),
-                class("w-full h-safe-top-or-11 px-safe-top-or-3 shrink-0"),
+                class("w-full h-safe-top-or-toolbar-sm px-safe-top-or-toolbar shrink-0"),
             ];
             page.put("toolbar", "bar", &bar);
             page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
@@ -473,7 +466,7 @@ fn pad(app: &mut App, page: &mut Page) {
 }
 
 fn tape(app: &mut App, page: &mut Page) {
-    let look = match app.shows_tape() {
+    let look = match app.has_tape {
         true => format!("w-[{TAPE}px] h-full shrink-0 flex-col border-l border-line-faint"),
         false => "hidden".into(),
     };

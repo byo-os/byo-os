@@ -8,7 +8,7 @@ use crate::pages::{Found, Info, find};
 /// The field to search in. It stays, while what is below it changes.
 pub fn draw_field(page: &mut Page) {
     let props = [
-        val("class", "w-full shrink-0 p-2"),
+        val("class", "w-full shrink-0 px-sidebar pt-2"),
         // The arrows lead to what was found.
         val("events", "keydown capture"),
     ];
@@ -23,85 +23,90 @@ pub fn draw_field(page: &mut Page) {
     });
 }
 
-/// A line that can be pressed. While there is only the sidebar, nothing is shown next to it, so none is marked.
-fn entry(id: &str, icon: &str, is_chosen: bool, page: &mut Page, text: impl FnOnce(&mut Page)) {
-    let back = if is_chosen {
-        "@2xl:skin-side-item-selected"
-    } else {
-        ""
-    };
-    let class = format!(
-        "w-full shrink-0 flex flex-row items-center gap-2.5 px-2 py-1 min-h-10 @2xl:min-h-8 \
-         skin-side-item {back}"
-    );
-    page.press(id, &class, |page| {
-        let props = [
-            val("name", icon),
-            val("size", "20"),
-            val("class", "flex-none"),
-        ];
-        page.put("icon", &format!("{id}-i"), &props);
-        page.view(&format!("{id}-w"), "flex-1 min-w-0 flex flex-col", text);
-    });
+/// The ID of the list, for all pages as well as for what was found
+pub const LIST: &str = "side";
+
+pub fn draw_list(page: &mut Page) {
+    let props = [
+        // The keyboard stays in the field, or on the page.
+        val("focusable", "controls"),
+        val("class", "w-full flex-1 min-h-0"),
+    ];
+    page.put("source-list", LIST, &props);
 }
 
-pub fn pages(all: &[&Info], shown: &str) -> Vec<Part> {
-    let mut parts = Vec::new();
+/// The pages in their groups, with what is above each of these
+fn rows<'a>(all: &[&'a Info]) -> Vec<Result<&'a Info, &'static str>> {
+    let mut rows = Vec::new();
     let mut group = "";
     for info in all {
         if info.group != group {
             group = info.group;
-            parts.push(Part::new("view", format!("group-{group}"), |id, page| {
-                page.view(id, "w-full shrink-0 px-2 pt-3 pb-1", |page| {
-                    let class = "text-xs font-semibold text-fg-muted";
-                    page.text(&format!("{id}-t"), group, class);
-                });
-            }));
+            rows.push(Err(group));
         }
-        parts.push(Part::new(
-            "view",
-            format!("go-{}", info.name),
-            |id, page| {
-                entry(id, info.icon, info.name == shown, page, |page| {
-                    page.text(&format!("{id}-t"), info.title, "text-sm text-fg");
-                });
-            },
-        ));
+        rows.push(Ok(*info));
     }
-    parts
+    rows
 }
 
-pub fn found(all: &[Found], current: usize) -> Vec<Part> {
+/// The page at a place in the list
+pub fn page_at(all: &[&Info], index: usize) -> Option<&'static str> {
+    rows(all).get(index)?.ok().map(|info| info.name)
+}
+
+pub fn place_of(all: &[&Info], name: &str) -> Option<usize> {
+    let mut rows = rows(all).into_iter();
+    rows.position(|row| row.is_ok_and(|info| info.name == name))
+}
+
+fn heading(id: &str, index: usize, label: &str, page: &mut Page) {
+    let props = [
+        val("index", index.to_string()),
+        val("label", label),
+        flag("heading"),
+    ];
+    page.put("source-item", id, &props);
+}
+
+pub fn pages(all: &[&Info]) -> Vec<Part> {
+    let rows = rows(all).into_iter().enumerate();
+    let parts = rows.map(|(i, row)| match row {
+        Err(group) => Part::new("source-item", format!("group-{group}"), |id, page| {
+            heading(id, i, group, page);
+        }),
+        Ok(info) => Part::new("source-item", format!("go-{}", info.name), |id, page| {
+            let props = [
+                val("index", i.to_string()),
+                val("label", info.title),
+                val("icon", info.icon),
+            ];
+            page.put("source-item", id, &props);
+        }),
+    });
+    parts.collect()
+}
+
+pub fn found(all: &[Found]) -> Vec<Part> {
     if all.is_empty() {
-        let nothing = Part::new("view", "found-none", |id, page| {
-            page.view(id, "w-full shrink-0 px-2 py-1", |page| {
-                page.text("found-none-t", "Nothing found", "text-sm text-fg-muted");
-            });
-        });
-        return vec![nothing];
+        return vec![Part::new("source-item", "found-none", |id, page| {
+            heading(id, 0, "Nothing found", page);
+        })];
     }
     let parts = all.iter().enumerate().filter_map(|(i, found)| {
         let info = find(found.page)?;
-        Some(Part::new("view", format!("found-{i}"), |id, page| {
-            // The one that Enter leads to is marked in a narrow window as well.
-            let class = if i == current {
-                "skin-side-item-selected"
-            } else {
-                ""
-            };
-            page.view(
-                id,
-                &format!("w-full shrink-0 skin-side-item {class}"),
-                |page| {
-                    entry(&format!("open-{i}"), info.icon, false, page, |page| {
-                        page.text(&format!("{id}-t"), found.label, "text-sm text-fg");
-                        if found.row.is_some() {
-                            page.text(&format!("{id}-p"), info.title, "text-xs text-fg-muted");
-                        }
-                    });
-                },
-            );
-        }))
+        Some(Part::new(
+            "source-item",
+            format!("found-{i}"),
+            |id, page| {
+                let mut props = vec![
+                    val("index", i.to_string()),
+                    val("label", found.label),
+                    val("icon", info.icon),
+                ];
+                props.extend(found.row.map(|_| val("detail", info.title)));
+                page.put("source-item", id, &props);
+            },
+        ))
     });
     parts.collect()
 }

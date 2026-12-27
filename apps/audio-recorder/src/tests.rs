@@ -88,7 +88,7 @@ fn the_list_and_one_of_it() {
         let button = out[start..].split(['\n', '+', '}']).nth(1);
         button.unwrap().contains(" disabled")
     };
-    for name in ["cut", "show", "export", "delete"] {
+    for name in ["cut", "show", "export", "delete", "share"] {
         assert!(is_disabled(&out, name), "{name}: {out}");
     }
     assert!(!t.app.act("export", "") && !t.app.act("show", ""));
@@ -122,8 +122,13 @@ fn playing_and_scrubbing() {
     assert!(out.contains(".toggle media-1"), "{out}");
     let out = t.send("!state 0 media-1 state=playing position=1.0");
     assert!(out.contains("media-playback-pause"), "{out}");
+    // The line goes on until the next time that we hear where it is.
+    assert!(out.contains("left=16.500%"), "{out}");
+    assert!(out.contains("transition=\"left 650ms linear\""), "{out}");
     let out = t.send("!pointerdown 0 wave button=0 x=500 y=10");
     assert!(out.contains(".seek media-1 position=5.00"), "{out}");
+    assert!(out.contains("left=50.000%"), "{out}");
+    assert!(!out.contains("left 650ms"), "{out}");
     assert!(out.contains("capture=true"), "{out}");
     t.send("!position 0 media-1 position=1.5");
     assert_eq!(t.app.playing.position, 5.0, "the pointer still has it");
@@ -234,6 +239,64 @@ fn others_get_the_file() {
     assert!(out.contains("error=unhandled"), "{out}");
 }
 
+#[cfg(not(target_os = "macos"))]
+#[test]
+fn what_was_deleted_or_trimmed_comes_back() {
+    let trash = std::env::temp_dir().join(format!("byo-recorder-trash-{}", std::process::id()));
+    // SAFETY: only this test moves something there.
+    unsafe { std::env::set_var("XDG_DATA_HOME", &trash) };
+    let (mut t, _) = Test::new("undo");
+    let folder = t.app.folder.clone();
+    assert!(!t.app.act("undo", ""), "nothing was done");
+    t.choose();
+    t.app.act("cut", "");
+    let part = Selection {
+        end: 4.0,
+        ..t.app.selection.unwrap()
+    };
+    t.app.selection = Some(part);
+    t.app.act("cut-done", "");
+    let out = t.wait(|i| matches!(i, Input::Cut(..)));
+    assert!(out.contains("label=\"Undo trim\""), "{out}");
+    assert_eq!(t.app.recordings[0].seconds, 4.0);
+
+    let out = t.send("!keydown 0 body key=Backspace mod-ctrl");
+    assert!(out.contains("label=\"Undo move to trash\""), "{out}");
+    assert!(t.app.recordings.is_empty());
+    let info = trash.join("Trash/info/Talk.wav.trashinfo");
+    let origin = format!(
+        "Path={}\n",
+        uri::encode(folder.join("Talk.wav").as_os_str().as_encoded_bytes())
+    );
+    assert!(std::fs::read_to_string(&info).unwrap().contains(&origin));
+
+    // Another one has the name meanwhile.
+    record(&folder, "Talk", 2);
+    t.send("!keydown 1 body key=z mod-ctrl");
+    assert!(!info.exists());
+    assert_eq!(t.app.chosen, Some(folder.join("Talk 2.wav")));
+    assert_eq!(t.app.current().unwrap().seconds, 4.0);
+    // The trim is about the same recording, which has another name now.
+    t.send("!keydown 2 body key=z mod-ctrl");
+    assert_eq!(t.app.current().unwrap().seconds, 10.0);
+    assert_eq!(t.app.selection, Some(part));
+    assert!(!t.app.act("undo", ""));
+
+    t.send("!keydown 3 body key=z mod-ctrl mod-shift");
+    t.wait(|i| matches!(i, Input::Cut(..)));
+    assert_eq!(t.app.current().unwrap().seconds, 4.0);
+    t.send("!keydown 4 body key=z mod-ctrl mod-shift");
+    assert_eq!(t.app.recordings.len(), 1);
+    // In the title, it is about the text.
+    assert!(
+        t.send("!keydown 5 body key=z mod-ctrl target=title-3")
+            .contains("handled=false")
+    );
+    std::fs::remove_dir_all(&trash).unwrap();
+    t.send("!keydown 6 body key=z mod-ctrl");
+    assert!(t.app.problem.contains("isn't in the trash any more"));
+}
+
 #[test]
 fn where_to_export() {
     let to = |path: &str, filter: &str| {
@@ -257,6 +320,16 @@ fn sharing() {
         "{out}"
     );
     assert!(t.send("!close 0 share").contains("-share share"));
+    let menu = "!pointerdown 0 list-box button=2 client-x=5 client-y=6 target=";
+    let out = t.send(&format!("{menu}controls:x"));
+    assert!(!out.contains("+popup"), "{out}");
+    let out = t.send(&format!("{menu}audio-recorder:item-0"));
+    assert!(out.contains("+menu-item pop-share label=Share…"), "{out}");
+    let out = t.send("!activate 1 pop-share !close 0 popup");
+    assert!(
+        out.contains("+share share") && out.contains("-popup popup"),
+        "{out}"
+    );
 }
 
 #[test]

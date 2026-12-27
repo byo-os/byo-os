@@ -786,7 +786,7 @@ fn draw_frame(page: &mut Page) {
                 page.put("select", "side-menu", &[val("class", "w-full")]);
             },
         );
-        let class = "flex-col gap-4 p-5 pb-safe-or-5";
+        let class = "flex-col gap-4 p-page pb-safe-or-page";
         page.scroll("res-main", "flex-1 min-w-0 min-h-0", class, |_| ());
     });
 }

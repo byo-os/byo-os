@@ -26,7 +26,9 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop, mime};
+use byo_capture::program;
 use byo_kit::alert::Answer;
+use byo_kit::component::{self, Installer};
 use byo_kit::icons::Picture;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -65,6 +67,8 @@ enum Input {
     /// The orchestrator has gone.
     Gone,
     Abilities(Result<Abilities, String>),
+    /// About installing ffmpeg
+    Component(component::News),
     /// What is in some files, and what that is for
     Read(Purpose, Vec<(PathBuf, Result<Media, String>)>),
     /// Where a file can be cut without encoding
@@ -173,6 +177,7 @@ struct App {
     changed: Option<Instant>,
     /// Nothing until it is known
     abilities: Option<Result<Abilities, String>>,
+    installer: Installer,
     /// The clip that is selected
     chosen: Option<u64>,
     preview: Preview,
@@ -248,6 +253,7 @@ impl App {
             file: None,
             changed: None,
             abilities: None,
+            installer: Installer::new(&program::FFMPEG, APP),
             chosen: None,
             preview: Preview::default(),
             timeline: Timeline::default(),
@@ -1463,7 +1469,11 @@ impl App {
             "share" => self.share(seat),
             "hide-problem" => self.problem.clear(),
             "hide-finished" => self.finished = None,
-            "look-again" => {
+            "get-component" | "stop-component" => {
+                self.installer.act(name, &self.out);
+            }
+            "look-again" | "again" => {
+                self.installer.look_again();
                 self.abilities = None;
                 self.look_for_tools();
             }
@@ -1522,7 +1532,7 @@ impl App {
     }
 
     fn is_over(&self) -> bool {
-        self.is_closing && self.running.is_none()
+        self.is_closing && self.running.is_none() && !self.installer.is_running()
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
@@ -1689,6 +1699,10 @@ impl App {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
         let is_checked = get(props, "checked").map_or(has(props, "checked"), |c| c == "true");
+        if self.installer.event(kind, id, &self.out) {
+            self.draw();
+            return true;
+        }
         match (id, kind) {
             // Whether this still runs
             (_, "ping") => {}
@@ -1878,6 +1892,14 @@ impl App {
                 self.fit_options();
                 self.draw();
             }
+            Input::Component(news) => {
+                match self.installer.hear(news, &self.out) {
+                    component::Heard::Nothing => return,
+                    component::Heard::Changed => {}
+                    component::Heard::Installed => self.look_for_tools(),
+                }
+                self.draw();
+            }
             Input::Read(purpose, all) => self.were_read(purpose, all),
             Input::Keys(path, keys) => {
                 match keys {
@@ -2000,7 +2022,10 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = channel();
     let commands = sender.clone();
+    let news = sender.clone();
     let mut app = App::new(SharedOut::new(io::stdout()), sender, store::folder());
+    app.installer
+        .tell(move |said| drop(news.send(Input::Component(said))));
     std::thread::spawn(move || {
         byo_kit::input::read(|all| drop(commands.send(Input::Commands(all))));
         let _ = commands.send(Input::Gone);

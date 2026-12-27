@@ -559,8 +559,17 @@ fn the_engine_may_crash_or_not_be_there() {
     browser.start();
     let n = browser.open_window(false);
     browser.open(n, None, "");
-    assert!(take().contains("Download it"));
-    browser.fetched(Err("No network".into()));
+    assert!(take().contains("Ladybird isn’t installed"));
+    let script = hub::COMPONENT.download.as_ref().unwrap();
+    browser.installer.way = component::Way::Download(script);
+    for command in parse(&format!("!press 0 do-get-component-{n}")).unwrap() {
+        browser.command(command);
+    }
+    assert!(take().contains("+task component-task"));
+    browser.component_says(component::News {
+        run: 1,
+        what: component::What::Ended(Err("No network".into())),
+    });
     assert!(take().contains("No network"));
 }
 

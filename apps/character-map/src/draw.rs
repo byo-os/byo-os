@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has};
+use byo_kit::split::{self, Panes};
 
 use super::{APP, Map, Row, SIZES};
 
@@ -69,7 +70,7 @@ pub fn window(map: &Map, page: &mut Page) {
         val("width", "1000"),
         val("height", "660"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "360"),
         val("min-height", "420"),
     ];
@@ -82,23 +83,25 @@ pub fn window(map: &Map, page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
+            let side = |page: &mut Page| {
                 page.view("side-top", "w-full h-safe-top-or-3 shrink-0", |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
-                page.put("list-view", "cats", &list);
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                page.view("main", "flex-1 min-h-0 w-full flex-row", |page| {
-                    let props = [
-                        val("category", &*map.category),
-                        val("size", SIZES[map.size].to_string()),
-                        val("class", "flex-1 min-w-0 min-h-0 px-3 pb-2"),
-                    ];
-                    page.put("character-view", "chars", &props);
-                    page.scroll("info", "hidden", "", |_| ());
+                page.put("source-list", "cats", &list);
+            };
+            split::split(page, APP, 230, side, |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    page.view("main", "flex-1 min-h-0 w-full flex-row", |page| {
+                        let props = [
+                            val("category", &*map.category),
+                            val("size", SIZES[map.size].to_string()),
+                            val("class", "flex-1 min-w-0 min-h-0 px-3 pb-2"),
+                        ];
+                        page.put("character-view", "chars", &props);
+                        page.scroll("info", "hidden", "", |_| ());
+                    });
                 });
             });
         });
@@ -108,26 +111,8 @@ pub fn window(map: &Map, page: &mut Page) {
 
 pub fn all(map: &mut Map, page: &mut Page) {
     let is_narrow = map.is_narrow();
-    let side = match (is_narrow, map.has_side) {
-        (true, false) => "hidden",
-        (true, true) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[230px] h-full shrink-0 flex-col border-r border-line-faint bg-raised \
-             rounded-l-concentric"
-        }
-    };
-    page.patch("view", "side", &[val("class", side)]);
-    let right = match is_narrow && map.has_side {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = match side {
-        "hidden" => "inherit",
-        _ => "0 inherit inherit inherit",
-    };
-    let right = [val("class", right), val("safe-corners", corners)];
-    page.patch("view", "right", &right);
+    let panes = Panes::of(!is_narrow || map.has_side, !is_narrow || !map.has_side);
+    split::show(page, panes);
     let is_wide = map.width >= WIDE;
     let main = match is_wide {
         true => "flex-row",
@@ -146,7 +131,7 @@ pub fn all(map: &mut Map, page: &mut Page) {
     };
     page.patch_scroll("info", info, inside);
 
-    let parts = bar(map);
+    let parts = split::with_toggle(bar(map), panes);
     map.bar.update_in("toolbar", "bar-top", parts, page);
     categories(map, page);
     let parts = info_parts(map);
@@ -252,58 +237,39 @@ fn categories(map: &mut Map, page: &mut Page) {
         val("count", rows.len().to_string()),
         val("selected", selected),
     ];
-    page.patch("list-view", "cats", &props);
+    page.patch("source-list", "cats", &props);
     let end = map.range.1.min(rows.len());
     let range = map.range.0.min(end)..end;
-    let items = range.map(|i| {
-        Part::new("list-item", format!("cat-{i}"), |id, page| {
-            // All of a heading is for opening it.
-            let class = match &rows[i] {
-                Row::Heading(..) => "",
-                Row::One(_) => "flex-row items-center gap-2 px-2",
-            };
-            let props = [val("index", i.to_string()), val("class", class)];
-            page.put_with("list-item", id, &props, |page| match &rows[i] {
-                Row::Heading(group, is_open) => heading(group, *is_open, page),
-                Row::One(at) => {
-                    let category = &map.categories[*at];
-                    let class = "w-5 h-full shrink-0 flex-row items-center justify-center";
+    let items = range.map(|i| match &rows[i] {
+        Row::Heading(group, is_open) => {
+            Part::new("source-item", format!("head-{group}"), |id, page| {
+                let mut props = vec![
+                    val("index", i.to_string()),
+                    val("label", &**group),
+                    flag("heading"),
+                    flag("collapsible"),
+                ];
+                flag_if(&mut props, "collapsed", !is_open);
+                page.put("source-item", id, &props);
+            })
+        }
+        Row::One(at) => Part::new("source-item", format!("cat-{i}"), |id, page| {
+            let category = &map.categories[*at];
+            let props = [val("index", i.to_string()), val("label", &*category.label)];
+            page.put_with("source-item", id, &props, |page| {
+                page.slot("start", |page| {
+                    let class = "w-5 shrink-0 flex-row items-center justify-center \
+                                     pointer-events-none";
                     page.view(&format!("{id}-box"), class, |page| {
                         let class = "text-sm leading-none text-fg whitespace-nowrap";
                         page.text(&format!("{id}-glyph"), &category.glyph, class);
                     });
-                    let class = "text-sm text-fg truncate flex-1";
-                    page.text(&format!("{id}-label"), &category.label, class);
-                }
+                });
             });
-        })
+        }),
     });
     let items = items.collect();
-    map.side.update_in("list-view", "cats", items, page);
-}
-
-/// The name of a group, which opens and closes it
-fn heading(group: &str, is_open: bool, page: &mut Page) {
-    let props = [
-        val("class", "w-full h-full flex-row items-center gap-1 px-2"),
-        // The list would take a second click for one that opens it, too.
-        val("events", "pointerdown,click"),
-        val("cursor", "pointer"),
-    ];
-    page.put_with("view", &format!("head-{group}"), &props, |page| {
-        let class = "text-xs font-semibold text-fg-muted flex-1";
-        page.text(&format!("name-{group}"), group, class);
-        let look = match is_open {
-            true => "sf:chevron.down fd:pan-down",
-            false => "sf:chevron.right fd:pan-end",
-        };
-        let icon = [
-            val("name", look),
-            val("size", "14"),
-            val("class", "opacity-60"),
-        ];
-        page.put("icon", &format!("arrow-{group}"), &icon);
-    });
+    map.side.update_in("source-list", "cats", items, page);
 }
 
 /// `1F44B-1F3FD` as text
@@ -347,6 +313,25 @@ fn note(id: &str, title: &str, text: String) -> Part {
     })
 }
 
+/// What the character looks like when it is large
+pub(crate) fn picture_class(details: &[Prop]) -> &'static str {
+    // One that was chosen in its block is told as a character, not as an emoji.
+    let code = get(details, "code").and_then(|c| u32::from_str_radix(c, 16).ok());
+    let is_in_block = matches!(
+        code,
+        Some(0x1f300..=0x1f6ff | 0x1f900..=0x1f9ff | 0x1fa70..=0x1faff)
+    );
+    if has(details, "invisible") {
+        "text-2xl font-mono text-fg-faint"
+    } else if has(details, "version") || is_in_block {
+        // Emoji are pictures with 128 pixels, 109 of them for the size of the font. They are
+        // sharp up to this size on a display with two pixels per point.
+        "text-[54.5px] leading-none text-fg whitespace-nowrap"
+    } else {
+        "text-[84px] leading-none text-fg whitespace-nowrap"
+    }
+}
+
 fn info_parts(map: &Map) -> Vec<Part> {
     let Some(details) = &map.details else {
         let text = "Choose a character to find out more about it.";
@@ -359,11 +344,7 @@ fn info_parts(map: &Map) -> Vec<Part> {
         Part::new("view", "picture", |id, page| {
             let class = format!("{CARD} h-[150px] flex-row items-center justify-center");
             page.view(id, &class, |page| {
-                let class = match has(details, "invisible") {
-                    true => "text-2xl font-mono text-fg-faint",
-                    false => "text-[84px] leading-none text-fg whitespace-nowrap",
-                };
-                page.text("picture-text", of("shown"), class);
+                page.text("picture-text", of("shown"), picture_class(details));
             });
         }),
         Part::new("view", "names", |id, page| {

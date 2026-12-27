@@ -3,6 +3,7 @@
 mod about;
 mod defaults;
 mod desktop;
+mod dictionaries;
 mod dock;
 mod hardware;
 mod keys;
@@ -24,6 +25,7 @@ mod windows;
 
 use std::collections::BTreeSet;
 use std::io;
+use std::sync::mpsc;
 
 use byo::{Command, Prop};
 use byo_kit::out::{Image, SharedOut, flag, val};
@@ -32,6 +34,7 @@ use byo_kit::props::{get, has};
 
 use about::Facts;
 use defaults::Defaults;
+use dictionaries::Said;
 use hardware::Hardware;
 use pages::{Found, Info, PAGES};
 use privacy::Privacy;
@@ -68,6 +71,18 @@ impl Domain {
             out.batch(|em| em.message("set", id, &[prop]));
         }
     }
+}
+
+enum Input {
+    Commands(Vec<Command>),
+    /// About a dictionary that is being downloaded
+    Dictionary(Said),
+    /// The orchestrator has gone.
+    Gone,
+}
+
+fn dictionaries() -> Vec<String> {
+    spelling::installed(&byo_kit::types::data_folders())
 }
 
 struct App {
@@ -135,7 +150,7 @@ impl App {
             themes: Themes::default(),
             hardware: Hardware::default(),
             typing,
-            spelling: Spelling::new(spelling::installed(&byo_kit::types::data_folders())),
+            spelling: Spelling::new(dictionaries()),
             defaults: Defaults::default(),
             privacy: Privacy::default(),
             programs: Programs::default(),
@@ -191,6 +206,7 @@ impl App {
                 let nav = [
                     val("title", PAGES[0].title),
                     val("showing", "sidebar"),
+                    val("name", APP),
                     val("sidebar-width", "220"),
                     val("class", "w-full h-full"),
                 ];
@@ -198,11 +214,10 @@ impl App {
                     page.slot("sidebar", |page| {
                         page.view("side-all", "w-full h-full flex flex-col", |page| {
                             side::draw_field(page);
-                            let inside = "flex flex-col gap-0.5 px-2 pb-2";
-                            page.scroll("side", "w-full flex-1 min-h-0", inside, |_| ());
+                            side::draw_list(page);
                         });
                     });
-                    page.scroll("content", "w-full h-full", "flex flex-col p-5", |_| ());
+                    page.scroll("content", "w-full h-full", "flex flex-col p-page", |_| ());
                 });
             });
         });
@@ -247,13 +262,15 @@ impl App {
                 self.defaults.refresh(&self.out);
             }
         }
-        let side = match self.query.trim() {
-            "" => side::pages(&pages, shown.name),
+        let (side, chosen) = match self.query.trim() {
+            "" => (side::pages(&pages), side::place_of(&pages, shown.name)),
             query => {
                 // Something can have come or gone.
                 self.found = pages::search(query, |found| self.is_there(found));
                 self.current = self.current.min(self.found.len().saturating_sub(1));
-                side::found(&self.found, self.current)
+                // The one that Enter leads to
+                let chosen = (!self.found.is_empty()).then_some(self.current);
+                (side::found(&self.found), chosen)
             }
         };
         let content = Part::new("view", format!("page-{}", shown.name), |id, page| {
@@ -272,7 +289,10 @@ impl App {
         };
         let nav = [val("title", shown.title), val("showing", showing)];
         page.patch("navigation-view", "nav", &nav);
-        self.side.update("side", side, &mut page);
+        let chosen = chosen.map_or(String::new(), |i| i.to_string());
+        page.patch("source-list", side::LIST, &[val("selected", chosen)]);
+        self.side
+            .update_in("source-list", side::LIST, side, &mut page);
         self.parts.update("content", vec![content], &mut page);
         let menu = side::menu(&pages, shown.name);
         self.menu
@@ -304,7 +324,7 @@ impl App {
             "pointer" => pointer::draw(&self.look.props, page),
             "desktop" => desktop::draw(&self.settings, page),
             "dock" => dock::draw(&self.settings, page),
-            "windows" => windows::draw(&self.settings, page),
+            "windows" => windows::draw(self.themes.of(&self.look.props), &self.settings, page),
             "keys" => {
                 keys::draw(&self.keys.props, page);
                 self.spelling.draw(self.settings.get("text-spelling"), page);
@@ -408,9 +428,8 @@ impl App {
         }
         self.draw();
         if !self.found.is_empty() {
-            let id = format!("found-{}", self.current);
-            self.out
-                .batch(|em| em.message("reveal", &id, &[] as &[Prop]));
+            let at = val("index", self.current.to_string());
+            self.out.batch(|em| em.message("reveal", side::LIST, &[at]));
         }
         true
     }
@@ -434,6 +453,9 @@ impl App {
     /// The settings of one of the pages. Returns whether it was about one.
     fn change(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let out = &self.out;
+        if self.spelling.dictionaries.event(kind, id, out) {
+            return true;
+        }
         let spelling = self.settings.get("text-spelling");
         if let Some(new) = self.spelling.event(kind, id, props, spelling) {
             self.settings.set("text-spelling", &new, out);
@@ -446,6 +468,17 @@ impl App {
             || desktop::event(kind, id, props, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
             || self.settings.event(kind, id, props, out)
+    }
+
+    /// Something about a dictionary. Returns whether to go on, as it could have been what kept us from ending.
+    fn heard(&mut self, said: Said) -> bool {
+        let value = self.settings.get("text-spelling");
+        let new = self.spelling.hear(said, value, dictionaries, &self.out);
+        if let Some(new) = new {
+            self.settings.set("text-spelling", &new, &self.out);
+        }
+        self.draw();
+        !self.windows.is_empty() || self.spelling.dictionaries.is_busy()
     }
 
     /// Something from the menu bar or a key
@@ -468,7 +501,13 @@ impl App {
             self.draw();
             return true;
         }
-        let new = self.themes.event(kind, id);
+        let theme = self.themes.of(&self.look.props);
+        if let Some(new) = windows::event(kind, id, theme, &mut self.settings, &self.out) {
+            self.look.set(new, &self.out);
+            self.draw();
+            return true;
+        }
+        let new = self.themes.event(kind, id, &self.look.props);
         let new = new.or_else(|| looks::event(kind, id, props, &self.out));
         if let Some(new) = new.or_else(|| pointer::event(kind, id, props, &self.out)) {
             self.look.set(new, &self.out);
@@ -480,11 +519,17 @@ impl App {
         }
         match (kind, id) {
             ("keydown", _) => return self.key(id, props),
-            ("pointerdown", id) => {
-                if let Some(name) = id.strip_prefix("go-") {
-                    self.go(name);
-                } else if let Some(i) = id.strip_prefix("open-").and_then(|i| i.parse().ok()) {
-                    self.go_to(i);
+            ("select", side::LIST) => {
+                let at = get(props, "selected").and_then(|i| i.parse::<usize>().ok());
+                let is_finding = !self.query.trim().is_empty();
+                match at {
+                    Some(at) if is_finding => self.go_to(at),
+                    Some(at) => {
+                        if let Some(name) = side::page_at(&self.pages(), at) {
+                            self.go(name);
+                        }
+                    }
+                    None => {}
                 }
             }
             ("input", "find") => self.look_for(get(props, "value").unwrap_or_default()),
@@ -497,7 +542,10 @@ impl App {
                 self.is_in_page = false;
                 self.draw();
             }
-            ("quit", "main") => return false,
+            ("quit", "main") => {
+                self.spelling.dictionaries.stop(&self.out);
+                return false;
+            }
             ("configure", "settings") => {
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -595,7 +643,7 @@ impl App {
             }
             Ok(())
         });
-        !self.windows.is_empty()
+        !self.windows.is_empty() || self.spelling.dictionaries.is_busy()
     }
 
     /// Returns whether to go on.
@@ -713,9 +761,26 @@ fn main() {
             app.open("settings", None);
         }
     }
-    byo_kit::input::read(|commands| {
-        if !app.update(commands) {
-            std::process::exit(0);
-        }
+    let (sender, inputs) = mpsc::channel();
+    let said = sender.clone();
+    app.spelling
+        .dictionaries
+        .tell(move |what| drop(said.send(Input::Dictionary(what))));
+    std::thread::spawn(move || {
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        let _ = sender.send(Input::Gone);
     });
+    for input in inputs {
+        let goes_on = match input {
+            Input::Commands(commands) => app.update(commands),
+            Input::Dictionary(said) => app.heard(said),
+            Input::Gone => {
+                app.spelling.dictionaries.stop(&app.out);
+                false
+            }
+        };
+        if !goes_on {
+            break;
+        }
+    }
 }

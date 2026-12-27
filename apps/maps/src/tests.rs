@@ -319,8 +319,8 @@ fn moving() {
         (t.maps.mover.camera.zoom - zoom).abs() < 1e-9,
         "that was a button"
     );
-    t.send("!pointerdown 1 map x=1 y=1 button=0 !pointerup 1 map x=1 y=1");
-    t.send("!dblclick 1 map x=1 y=1");
+    t.send("!pointerdown 1 map x=1 y=101 button=0 !pointerup 1 map x=1 y=101");
+    t.send("!dblclick 1 map x=1 y=101");
     assert_eq!(t.maps.mover.camera.zoom, zoom + 1.0);
     t.send("!keydown 0 map key=-");
     assert_eq!(t.maps.mover.camera.zoom, zoom);
@@ -329,6 +329,48 @@ fn moving() {
     assert!((t.maps.mover.camera.x - x).abs() < 1e-9);
     t.send("!change 0 preference-wheel value=zoom !scroll 1 map delta-x=0 delta-y=40 x=1 y=1");
     assert_eq!(t.maps.mover.camera.zoom, zoom + 1.0);
+}
+
+#[test]
+fn between_the_buttons_of_the_toolbar() {
+    let mut t = Test::open();
+    let before = t.maps.mover.camera;
+    for button in [0, 2] {
+        let out = t.send(&format!("!pointerdown 0 map x=500 y=51 button={button}"));
+        assert!(out.contains("handled=false"), "it is for the window: {out}");
+        assert!(!out.contains("+popup"), "{out}");
+    }
+    let out = t.send("!pointermove 0 map x=600 y=51 !dblclick 0 map x=500 y=51");
+    assert!(!out.contains("handled=true"), "{out}");
+    assert_eq!(t.maps.mover.camera, before);
+    assert!(
+        t.send("!pointerdown 1 map x=500 y=52 button=0")
+            .contains("handled=true")
+    );
+    t.send("!pointerup 0 map x=500 y=52");
+    // There is nothing to move.
+    t.send("!configure 0 w mode=fullscreen");
+    assert!(
+        t.send("!pointerdown 2 map x=500 y=51 button=0")
+            .contains("handled=true")
+    );
+}
+
+#[test]
+fn the_buttons_stay_while_following() {
+    let mut t = Test::routed();
+    t.maps.routes[0].steps[1].text = "Turn right onto Rua de ".to_owned() + &"Nossa ".repeat(30);
+    let out = t.send("!press 0 side-follow !press 1 side-next");
+    let what = out.rsplit_once("+view follow-what ").expect(&out).1;
+    assert!(what.starts_with("class=\"w-full h-12 "), "{what}");
+    assert!(what.contains('…'), "{what}");
+    // At the last step, there is no other one, but still the space for it.
+    let out = t.send("!press 2 side-next");
+    assert!(
+        out.contains("+view follow-next class=\"w-full h-5 "),
+        "{out}"
+    );
+    assert!(!out.contains("Then:"), "{out}");
 }
 
 #[test]
@@ -788,21 +830,44 @@ fn turning() {
     let out = t.drawn();
     assert!(out.contains("+buffer scene-pixels"), "{out}");
     assert!(out.contains("?frame "), "{out}");
-    assert!(!out.contains("do-compass"), "{out}");
+    assert!(out.contains("+view do-compass"), "{out}");
+    assert!(out.contains("+button do-tilt label=3D"), "{out}");
     assert!(!t.maps.stage.is_drawing(), "nothing has changed");
     let out = t.send("!pointerdown 0 map x=500 y=300 button=2");
     assert!(out.contains("handled=true capture=true"), "{out}");
     let out = t.send("!pointermove 0 map x=600 y=200");
-    assert!(!out.contains("do-compass"), "it isn't drawn yet: {out}");
+    assert!(
+        !out.contains("+view do-compass"),
+        "it isn't drawn yet: {out}"
+    );
     let camera = t.maps.mover.camera;
     assert!((camera.bearing - 40.0).abs() < 1e-6 && (camera.pitch - 30.0).abs() < 1e-6);
     let out = t.drawn();
     assert!(out.contains("+view do-compass"), "together with it: {out}");
     let out = t.send("!pointerup 0 map x=600 y=200 button=2");
     assert!(!out.contains("+popup"), "{out}");
-    t.send("!pointerdown 1 do-compass");
+    let out = t.send("!pointerdown 1 do-compass x=16 y=2 button=0");
+    assert!(out.contains("handled=true capture=true"), "{out}");
+    t.send("!pointerup 2 do-compass x=16 y=3 button=0");
     assert!(t.maps.mover.camera.is_flat());
-    assert!(t.drawn().contains("-view do-compass"));
+    t.drawn();
+
+    // From the top to the right
+    t.send("!pointerdown 3 do-compass x=16 y=2 button=0 !pointermove 1 do-compass x=30 y=16");
+    assert!((t.maps.mover.camera.bearing + 90.0).abs() < 1e-6);
+    t.send("!pointerup 3 do-compass x=30 y=16 button=0");
+    t.drawn();
+    let out = t.send("!press 0 do-tilt");
+    let camera = t.maps.mover.camera;
+    assert!((camera.pitch - LEAN).abs() < 1e-6 && (camera.bearing + 90.0).abs() < 1e-6);
+    assert!(out.contains("+button do-tilt label=2D"), "{out}");
+    t.drawn();
+    t.send("!press 1 do-tilt");
+    assert_eq!(t.maps.mover.camera.pitch, 0.0);
+    t.drawn();
+    t.send("!activate 1 menu-north");
+    assert!(t.maps.mover.camera.is_flat());
+    t.drawn();
 
     let out = t.send("!pointerdown 2 map x=500 y=300 button=2 client-x=1 client-y=1");
     assert!(!out.contains("+popup"), "{out}");
@@ -822,6 +887,7 @@ fn if_the_gpu_fails() {
     t.maps.learn_stage(failed);
     let out = (t.take)();
     assert!(out.contains("-buffer scene-pixels"), "{out}");
+    assert!(out.contains("-view do-compass"), "{out}");
     assert!(t.maps.mover.camera.is_flat() && !t.maps.mover.can_turn);
     assert!(t.maps.skyline.wanted().is_some());
     // As it was

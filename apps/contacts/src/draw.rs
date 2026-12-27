@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::split::{self, Panes};
 
 use super::{APP, Contacts, Form, LARGE, Place, SMALL, Side, Step, VCARD};
 use crate::card::{self, Card, KINDS, NAMES, PARTS, Person, Row};
@@ -112,6 +113,8 @@ pub const FOR_ENTRY: [Item; 2] = [("openvalue", "Open", ""), ("copyvalue", "Copy
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
+    /// Which of the two lists there is space for
+    panes: Option<Panes>,
     props: HashMap<&'static str, Vec<Prop>>,
     bar: Parts,
     places: Parts,
@@ -130,7 +133,7 @@ pub fn window(page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "360"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
     ];
     let body = [
         val(
@@ -148,7 +151,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
-                "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0 border-b border-line-faint";
+                "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.put_with("view", "rest", &rest, |page| {
@@ -164,17 +167,13 @@ pub fn window(page: &mut Page) {
 
 /// The two lists
 fn sidebar(page: &mut Page) {
-    page.view("side", "w-full h-full flex-row", |page| {
-        let places = [val("class", places_class(None))];
-        page.put_with("view", "places-box", &places, |page| {
-            let list = [
-                val("count", "0"),
-                val("item-height", "32"),
-                val("class", "w-full flex-1 min-h-0"),
-            ];
-            page.put("list-view", "places", &list);
-            let class = "w-full px-2 pt-1 pb-safe-or-2 shrink-0 flex-row";
-            page.view("places-end", class, |page| {
+    let places = |page: &mut Page| {
+        let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+        page.put("source-list", "places", &list);
+        let class = "w-full px-sidebar pt-1 pb-safe-or-2 shrink-0 flex-row";
+        page.view("places-end", class, |page| {
+            // Such a button only has a label. The icon is above it, and lets clicks through.
+            page.view("newgroup-box", "relative flex-row", |page| {
                 let props = [
                     val("label", "New group"),
                     val("variant", "ghost"),
@@ -182,22 +181,18 @@ fn sidebar(page: &mut Page) {
                     val("class", "pl-6"),
                 ];
                 page.put("button", "do-newgroup", &props);
-                // Such a button only has a label. The icon is above it, and lets clicks through.
-                let class = "absolute left-4 top-1 h-control-sm flex-row items-center";
+                let class = "absolute left-2 top-0 h-control-sm flex-row items-center";
                 let props = [val("class", class), val("pointer-events", "none")];
                 page.put_with("view", "newgroup-sign", &props, |page| {
-                    icon(
-                        "newgroup-icon",
-                        "sf:plus fd:list-add",
-                        "12",
-                        "shrink-0",
-                        page,
-                    );
+                    let id = "newgroup-icon";
+                    icon(id, "sf:plus fd:list-add", "12", "shrink-0", page);
                 });
             });
         });
+    };
+    split::split_below(page, APP, 190, places, |page| {
         let people = [
-            val("class", people_class(None)),
+            val("class", "w-full h-full flex-col"),
             // Files with contacts can be dropped anywhere in the list.
             val("events", "dragover"),
         ];
@@ -216,47 +211,36 @@ fn sidebar(page: &mut Page) {
     });
 }
 
-fn navigation(contacts: Option<&Contacts>) -> [Prop; 4] {
+fn navigation(contacts: Option<&Contacts>) -> [Prop; 6] {
     let shows_card = contacts.is_some_and(|c| c.step == Step::Card);
     let is_stepping = contacts.is_some_and(Contacts::is_stepping);
     [
         val("title", "Contacts"),
         val("class", "w-full h-full"),
         val("showing", if shows_card { "content" } else { "sidebar" }),
+        val(
+            "name",
+            format!("{APP}/{}", if is_stepping { "list" } else { "lists" }),
+        ),
         val("sidebar-width", if is_stepping { "280" } else { "470" }),
+        val("min-sidebar-width", if is_stepping { "220" } else { "390" }),
     ]
-}
-
-fn places_class(contacts: Option<&Contacts>) -> &'static str {
-    match contacts.filter(|c| c.is_stepping()) {
-        None => {
-            "w-[190px] h-full shrink-0 flex-col bg-raised rounded-b-concentric border-r border-line-faint"
-        }
-        Some(contacts) if contacts.step == Step::Groups => {
-            "w-full h-full flex-col bg-raised rounded-b-concentric"
-        }
-        Some(_) => "hidden",
-    }
-}
-
-fn people_class(contacts: Option<&Contacts>) -> &'static str {
-    let is_away = contacts.is_some_and(|c| c.is_stepping() && c.step == Step::Groups);
-    match is_away {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col border-r border-line-faint",
-    }
 }
 
 impl Drawn {
     pub fn update(&mut self, contacts: &Contacts, page: &mut Page) {
         self.patch("navigation-view", "nav", &navigation(Some(contacts)), page);
-        let class = [val("class", places_class(Some(contacts)))];
-        self.patch("view", "places-box", &class, page);
-        let class = [val("class", people_class(Some(contacts)))];
-        self.patch("view", "people-box", &class, page);
+        let panes = match contacts.is_stepping() {
+            true => Panes::of(contacts.step == Step::Groups, contacts.step != Step::Groups),
+            false => Panes::Both,
+        };
+        if self.panes != Some(panes) {
+            self.panes = Some(panes);
+            split::show_below(page, panes);
+        }
 
-        self.bar
-            .update_in("toolbar", "bar-top", toolbar(contacts), page);
+        let bar = split::with_toggle(toolbar(contacts), panes);
+        self.bar.update_in("toolbar", "bar-top", bar, page);
         self.place_list(contacts, page);
         self.head.update("head", head(contacts), page);
         self.people_list(contacts, page);
@@ -276,11 +260,11 @@ impl Drawn {
         let here = Side::Place(contacts.place.clone());
         let at = sides.iter().position(|s| *s == here);
         let at = at.map_or(String::new(), |i| i.to_string());
-        self.patch("list-view", "places", &list(sides.len(), at), page);
+        self.patch("source-list", "places", &list(sides.len(), at), page);
         let range = contacts.side_range;
         let range = range.0.min(sides.len())..range.1.min(sides.len());
         let items = range.map(|i| side(contacts, i, &sides[i])).collect();
-        self.places.update_in("list-view", "places", items, page);
+        self.places.update_in("source-list", "places", items, page);
     }
 
     fn people_list(&mut self, contacts: &Contacts, page: &mut Page) {
@@ -431,29 +415,33 @@ fn side(contacts: &Contacts, i: usize, side: &Side) -> Part {
     let place = match side {
         Side::Place(place) => place,
         Side::Heading(label) => {
-            return Part::new("list-item", id, |id, page| {
-                heading(id, i, label, page, |_| ());
+            return Part::new("source-item", id, |id, page| {
+                let props = [
+                    val("index", i.to_string()),
+                    val("label", *label),
+                    flag("heading"),
+                    flag("collapsible"),
+                ];
+                page.put("source-item", id, &props);
             });
         }
-    };
-    let look = match contacts.over == Some(i) {
-        true => "bg-highlight",
-        false => "",
     };
     let is_renamed = match place {
         Place::Group(group) => contacts.renaming.as_ref() == Some(group),
         _ => false,
     };
     let (label, name) = about(contacts, place);
-    Part::new("list-item", id, |id, page| {
-        let mut props = vec![val("index", i.to_string()), val("class", "w-full h-full")];
+    Part::new("source-item", id, |id, page| {
+        let mut props = vec![
+            val("index", i.to_string()),
+            val("label", label),
+            val("icon", name),
+        ];
         flag_if(&mut props, "editing", is_renamed);
-        page.put_with("list-item", id, &props, |page| {
-            let class = format!("w-full h-full flex-row items-center gap-2 px-2 rounded-lg {look}");
-            let inside = [val("class", class), val("events", "dragover,pointerdown")];
-            page.put_with("view", &format!("{id}-in"), &inside, |page| {
-                icon(&format!("{id}-icon"), name, "16", "shrink-0", page);
-                if is_renamed {
+        flag_if(&mut props, "highlighted", contacts.over == Some(i));
+        page.put_with("source-item", id, &props, |page| {
+            if is_renamed {
+                page.slot("label", |page| {
                     let props = [
                         val("value", contacts.refused.as_deref().unwrap_or(label)),
                         val("variant", "inline"),
@@ -461,11 +449,15 @@ fn side(contacts: &Contacts, i: usize, side: &Side) -> Part {
                         val("events", "change"),
                         val("class", "flex-1 min-w-0"),
                     ];
-                    return page.put("text-field", "place-name", &props);
-                }
-                let class = "text-sm text-fg truncate flex-1 min-w-0";
-                page.text(&format!("{id}-label"), label, class);
-            });
+                    page.put("text-field", "place-name", &props);
+                });
+                return;
+            }
+            let over = [
+                val("class", "absolute inset-0"),
+                val("events", "dragover,pointerdown"),
+            ];
+            page.put("view", &format!("{id}-in"), &over);
         });
     })
 }

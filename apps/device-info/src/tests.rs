@@ -830,7 +830,7 @@ fn the_window() {
     has_all(
         &out,
         &[
-            "+list-item section-overview index=0",
+            "+source-item section-overview index=0",
             "+list-view rows-overview count=3",
             "+text picture-title content=Sample",
             "+list-item rows-overview-1 index=1",
@@ -950,11 +950,17 @@ fn copying_and_saving() {
 fn narrow_windows() {
     let mut t = Test::full();
     let out = t.send("!resize 1 body width=400 height=600");
-    has_all(&out, &["@view right class=hidden"]);
+    has_all(&out, &["@navigation-view split panes=sidebar"]);
     let out = t.send("!select 0 sections selected=0 current=0");
-    has_all(&out, &["@view side class=hidden", "+button do-back"]);
+    has_all(
+        &out,
+        &["@navigation-view split panes=content", "+button do-back"],
+    );
     let out = t.send("!press 0 do-back seat=c:s");
-    has_all(&out, &["@view right class=hidden", ".focus sections"]);
+    has_all(
+        &out,
+        &["@navigation-view split panes=sidebar", ".focus sections"],
+    );
 }
 
 #[test]

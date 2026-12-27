@@ -10,7 +10,7 @@ use crate::backs;
 use crate::game::{COLUMNS, FOUNDATIONS, Move, Pile, Scoring};
 use crate::layout::{Layout, Rect, SHAPE};
 
-/// How high the toolbar and the status bar are
+/// How high the toolbar and the status bar are, until the window says how much space there is
 pub const BAR: f64 = 44.0;
 pub const STATUS: f64 = 28.0;
 
@@ -73,7 +73,7 @@ pub fn window(page: &mut Page) {
         val("title", "Solitaire"),
         val("app-id", APP),
         val("decorations", "overlay"),
-        val("bar-height", BAR.to_string()),
+        val("bar-height", "toolbar-sm"),
         number("width", SIZE.0),
         number("height", SIZE.1),
         number("min-width", LEAST.0),
@@ -90,7 +90,7 @@ pub fn window(page: &mut Page) {
             let bar = [
                 val("name", APP),
                 val("window", "w"),
-                class("w-full h-safe-top-or-11 px-safe-top-or-3 shrink-0"),
+                class("w-full h-safe-top-or-toolbar-sm px-safe-top-or-toolbar shrink-0"),
             ];
             page.put("toolbar", "bar", &bar);
             let table = [
@@ -438,7 +438,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let body = [
-            class("w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip"),
+            class("w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip"),
             val("events", "keydown"),
             flag("focusable"),
         ];
@@ -469,10 +469,22 @@ pub fn open(app: &App, sheet: Sheet, page: &mut Page) {
 }
 
 /// How high a back is among those to choose from
-const SMALL: f64 = 104.0;
+const SMALL: f64 = 88.0;
 
-/// How much space the backs have in the window with the settings
-pub const BACKS: u32 = 344;
+/// How many are next to each other in the window with the settings, which always has the same width, and how
+/// high each is with its name
+const IN_ROW: usize = 5;
+const ROW: u32 = 118;
+
+/// All of them can be seen, as it is the window that scrolls. A theme may have a border around them.
+fn height_of_backs(count: usize) -> u32 {
+    count.div_ceil(IN_ROW).max(1) as u32 * ROW + 4
+}
+
+/// The same with the title, and the menu for the skin tone
+pub fn space_of_backs(count: usize) -> u32 {
+    height_of_backs(count) + 72
+}
 
 /// Where the backs are there
 pub fn places_of_backs(app: &App, page: &mut Page) {
@@ -480,12 +492,21 @@ pub fn places_of_backs(app: &App, page: &mut Page) {
     let at = app.back_index().map_or(String::new(), |i| i.to_string());
     let grid = [
         val("count", app.backs.len().to_string()),
-        val("item-width", "100"),
-        val("item-height", "136"),
+        // Five also fit next to a scroll bar.
+        val("item-width", "80"),
+        val("item-height", ROW.to_string()),
         val("selected", at),
-        class("w-full h-[272px] shrink-0"),
+        val("height", height_of_backs(app.backs.len()).to_string()),
+        class("w-full"),
     ];
-    page.put("grid-view", "backs", &grid);
+    // It isn't at the edge of the window, so it doesn't need any space for what covers that.
+    let space = [
+        class("w-full shrink-0"),
+        val("safe-area", "0 inherit 0 inherit"),
+    ];
+    page.put_with("view", "backs-box", &space, |page| {
+        page.put("grid-view", "backs", &grid);
+    });
     page.view("tones", "w-full shrink-0 flex-row items-center", |_| ());
 }
 

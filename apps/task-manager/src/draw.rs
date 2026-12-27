@@ -97,7 +97,7 @@ pub fn window(page: &mut Page) {
         val("width", "920"),
         val("height", "640"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "520"),
         val("min-height", "320"),
     ];
@@ -112,7 +112,7 @@ pub fn window(page: &mut Page) {
         ];
         page.put_with("view", "body", &body, |page| {
             let class =
-                "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0 border-b border-line-faint";
+                "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.view("stage", "w-full flex-1 min-h-0 flex-col", |_| ());
@@ -296,7 +296,7 @@ pub fn table(manager: &Manager, list: &str, page: &mut Page) {
         ];
         page.put("list-view", list, &props);
     });
-    let class = "w-full shrink-0 px-4 py-1.5 pb-safe-or-1.5 skin-status-bar";
+    let class = "w-full shrink-0 px-status py-1.5 pb-safe-or-1.5 skin-status-bar";
     page.view(&format!("{list}-foot"), class, |page| {
         let field = "w-full flex-row items-center skin-status-field";
         page.view(&format!("{list}-field"), field, |page| {
@@ -468,7 +468,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let class =
-            "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip";
+            "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
         let body = [
             val("class", class),
             val("events", "keydown"),
@@ -540,8 +540,9 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
     sheet(&details.name, (520, 440), page, |page| {
         let class = "text-base font-semibold text-fg truncate w-full shrink-0";
         page.text("sheet-title", &details.name, class);
-        let class = "w-full flex-1 min-h-0";
-        page.scroll("sheet-rows", class, "flex-col gap-2", |page| {
+        // It goes over the padding of the sheet, so that its bar is at the edge.
+        let class = "flex-1 min-h-0 -mx-dialog";
+        page.scroll("sheet-rows", class, "flex-col gap-2 px-dialog", |page| {
             for (i, (label, value)) in rows.iter().filter(|(_, v)| !v.is_empty()).enumerate() {
                 let id = format!("fact-{i}");
                 page.view(&id, "w-full shrink-0 flex-row gap-3", |page| {

@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
+use byo_kit::component::{self, Installer};
 use byo_kit::keys::{KeyStyle, is_shortcut};
 use byo_kit::mac_keys;
 use byo_kit::out::{SharedOut, flag, val};
@@ -123,11 +124,9 @@ pub struct Browser {
     engine: Option<Box<dyn Engine>>,
     /// Why there is none
     pub trouble: Option<String>,
-    /// It was never there, and is being downloaded.
+    /// It isn't installed.
     pub is_missing: bool,
-    pub is_fetching: bool,
-    /// How to download it
-    pub fetch: fn(),
+    pub installer: Installer,
     /// How to ask a website what it would be as an app: with a number, its address and its title
     pub examine: fn(u64, String, String),
     /// Where apps that were made from websites are
@@ -211,8 +210,7 @@ impl Browser {
             engine: None,
             trouble: None,
             is_missing: false,
-            is_fetching: false,
-            fetch: || (),
+            installer: Installer::new(&crate::hub::COMPONENT, APP),
             examine: |_, _, _| (),
             store: Store::of_user(),
             crashes: Vec::new(),
@@ -265,6 +263,7 @@ impl Browser {
             || self.settings.is_open()
             || self.picking.is_some()
             || self.downloads.are_running()
+            || self.installer.is_running()
     }
 
     pub fn window(&mut self, n: u64) -> Option<&mut Window> {
@@ -929,6 +928,12 @@ impl Browser {
         self.is_changed = true;
     }
 
+    /// How high the toolbar is, which themes can change
+    pub fn bar_height(&self) -> f64 {
+        let size = self.look.theme.prop("toolbar-size");
+        size.and_then(|s| s.parse().ok()).unwrap_or(draw::BAR)
+    }
+
     fn draw_all(&mut self) {
         for n in self.windows.iter().map(|(n, _)| *n).collect::<Vec<_>>() {
             self.draw(n);
@@ -1294,17 +1299,8 @@ impl Browser {
             }
             "install" => {}
             "again" => self.again(),
-            "fetch" => {
-                if !std::mem::replace(&mut self.is_fetching, true) {
-                    (self.fetch)();
-                    let props = [
-                        val("title", "Ladybird"),
-                        val("status", "The engine of the browser"),
-                        val("app-id", APP),
-                        val("icon", "sf:arrow.down.circle fd:folder-download"),
-                    ];
-                    self.page(|page| page.put("task", "fetching", &props));
-                }
+            "get-component" | "stop-component" => {
+                self.installer.act(name, &self.out);
                 self.draw_all();
             }
             "undo" | "redo" | "cut" | "copy" | "paste" if edit(name, &[]) => {}
@@ -1363,16 +1359,12 @@ impl Browser {
         true
     }
 
-    /// The engine is there now, or not.
-    pub fn fetched(&mut self, result: Result<(), String>) {
-        self.is_fetching = false;
-        self.page(|page| page.remove("task", "fetching"));
-        match result {
-            Ok(()) => self.again(),
-            Err(error) => {
-                self.trouble = Some(error);
-                self.draw_all();
-            }
+    /// Something happens with the download of the engine.
+    pub fn component_says(&mut self, news: component::News) {
+        match self.installer.hear(news, &self.out) {
+            component::Heard::Nothing => {}
+            component::Heard::Changed => self.draw_all(),
+            component::Heard::Installed => self.again(),
         }
     }
 
@@ -2315,7 +2307,7 @@ impl Browser {
                         {
                             let size = [
                                 val("width", format!("{width:.0}")),
-                                val("height", format!("{:.0}", height + draw::BAR)),
+                                val("height", format!("{:.0}", height + self.bar_height())),
                             ];
                             self.page(|page| page.patch("app-window", &format!("w-{n}"), &size));
                         }
@@ -2902,12 +2894,21 @@ impl Browser {
             "keydown" | "keyup" => return handled(self.key(t, kind, props)),
             "scroll" => {
                 let id = self.id();
+                let is_elastic = !self.look.theme.has_hard_ends();
                 self.view(
                     t,
                     "view_enqueue_mouse_event",
-                    record! { input_id: id, event: keys::wheel(props, ratio) },
+                    record! { input_id: id, event: keys::wheel(props, ratio, is_elastic) },
                 );
                 return handled(true);
+            }
+            "pinch" => {
+                let event = keys::pinch(props, ratio);
+                let is_known = event.is_some();
+                if let Some(event) = event {
+                    self.view(t, "view_enqueue_pinch_event", record! { event: event });
+                }
+                return handled(is_known);
             }
             "focus" => {
                 if let Some(window) = self.window(n)
@@ -2999,6 +3000,10 @@ impl Browser {
                 self.follow_settings();
                 return handled(true);
             }
+        }
+        if self.installer.event(kind, id, &self.out) {
+            self.draw_all();
+            return handled(true);
         }
         match (id, kind) {
             ("main", _) => return handled(self.app_event(kind, props, seat)),

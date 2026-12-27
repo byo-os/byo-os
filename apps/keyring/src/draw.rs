@@ -5,6 +5,7 @@ use std::time::Instant;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::split::{self, Panes};
 
 use super::{APP, Details, Entry, Form, Keyring};
 
@@ -67,7 +68,7 @@ pub fn window(page: &mut Page) {
         val("width", "900"),
         val("height", "600"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "360"),
     ];
@@ -81,25 +82,27 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
+            let side = |page: &mut Page| {
                 page.view(
                     "side-top",
-                    "w-full flex-col shrink-0 px-3 gap-2 pb-2",
+                    "w-full flex-col shrink-0 px-sidebar gap-2 pb-2",
                     |_| (),
                 );
                 let list = [
                     val("count", "0"),
                     val("item-height", "52"),
-                    val("class", "w-full flex-1 min-h-0"),
+                    val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
                 page.put("list-view", "list", &list);
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                let stage = [val("class", "w-full flex-1 min-h-0"), val("events", "none")];
-                page.put("scroll-view", "stage", &stage);
+            };
+            split::split(page, APP, 280, side, |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    let stage = [val("class", "w-full flex-1 min-h-0"), val("events", "none")];
+                    page.put("scroll-view", "stage", &stage);
+                });
             });
         });
     });
@@ -109,28 +112,11 @@ pub fn window(page: &mut Page) {
 pub fn all(keyring: &mut Keyring, page: &mut Page) {
     let is_locked = keyring.is_locked();
     let has_one = keyring.chosen.is_some() || keyring.form.is_some();
-    let class = match (is_locked, keyring.is_narrow(), has_one) {
-        (true, ..) | (_, true, true) => "hidden",
-        (_, true, false) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[280px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-    };
-    page.patch("view", "side", &[val("class", class)]);
-    let is_alone = class == "hidden";
-    let class = match keyring.is_narrow() && !is_alone {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = if is_alone {
-        "inherit"
-    } else {
-        "0 inherit inherit inherit"
-    };
-    let right = [val("class", class), val("safe-corners", corners)];
-    page.patch("view", "right", &right);
-    let bar = bar(keyring);
+    let is_narrow = keyring.is_narrow();
+    let has_side = !is_locked && (!is_narrow || !has_one);
+    let panes = Panes::of(has_side, is_locked || !is_narrow || has_one);
+    split::show(page, panes);
+    let bar = split::with_toggle(bar(keyring), panes);
     keyring.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(keyring);
     keyring.side.update("side-top", side, page);
@@ -319,7 +305,7 @@ fn list(keyring: &mut Keyring, page: &mut Page) {
     let items = range.map(|i| {
         let entry = shown[i];
         Part::new("list-item", format!("item-{i}"), |id, page| {
-            let class = "w-full h-full flex-row items-center px-3 gap-2.5";
+            let class = "w-full h-full flex-row items-center px-side-item gap-2.5";
             let props = [val("index", i.to_string()), val("class", class)];
             page.put_with("list-item", id, &props, |page| {
                 badge(&format!("{id}-badge"), title_of(entry), "sm", page);

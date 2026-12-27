@@ -16,6 +16,7 @@ use crate::preview::Slot;
 use crate::project::{Clip, LOUDEST};
 use crate::time::Time;
 use crate::timeline::{BAR, GAP, MARGIN, PICTURES, PIECE, RULER, SOUND, TRACK, WAVE, bars};
+use crate::tools::MISSING;
 
 /// Narrower windows show either the picture or what there is to change about it.
 pub const NARROW: f64 = 640.0;
@@ -241,7 +242,7 @@ pub fn window(page: &mut Page) {
         val("width", "1080"),
         val("height", "700"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "460"),
     ];
@@ -256,7 +257,7 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
+            let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.view("middle", "w-full flex-1 min-h-0 flex-row", |page| {
@@ -326,7 +327,9 @@ pub fn all(app: &mut App, page: &mut Page) {
         None if app.project.is_empty() => "Video editor".to_owned(),
         None => "New project".to_owned(),
     };
-    page.patch("app-window", "w", &[val("title", title)]);
+    let path = app.file.as_ref().map(|f| f.to_string_lossy());
+    let path = val("path", path.unwrap_or_default());
+    page.patch("app-window", "w", &[val("title", title), path]);
     drawn.bar.update_in("toolbar", "bar-top", bar(app), page);
     drawn.menus.update_in("menu", "bar", menus(app), page);
     middle(app, &mut drawn, page);
@@ -522,9 +525,23 @@ fn bar(app: &App) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    let space = Part::new("toolbar-space", "space", |id, page| {
-        page.put("toolbar-space", id, &[flag("flexible")]);
-    });
+    let space = match &app.file {
+        Some(file) => Part::new("toolbar-item", "title", |id, page| {
+            let props = [
+                val("label", "Title"),
+                val("min-width", "90"),
+                flag("flexible"),
+                flag("always"),
+            ];
+            page.put_with("toolbar-item", id, &props, |page| {
+                let path = val("path", file.to_string_lossy());
+                page.put("document-title", "document", &[path]);
+            });
+        }),
+        None => Part::new("toolbar-space", "space", |id, page| {
+            page.put("toolbar-space", id, &[flag("flexible")]);
+        }),
+    };
     let details = "sf:slider.horizontal.3 fd:preferences-other";
     vec![
         space,
@@ -557,7 +574,7 @@ fn bar(app: &App) -> Vec<Part> {
         icon("details", details, "Details", app.has_details),
         icon(
             "export",
-            "sf:square.and.arrow.up fd:document-send",
+            "sf:arrow.up.doc fd:document-export fd:document-save-as",
             "Export",
             false,
         ),
@@ -1190,7 +1207,14 @@ fn message(id: &'static str, icon: &str, words: &str, buttons: Vec<Part>) -> Par
 fn notes(app: &App) -> Vec<Part> {
     const WARNING: &str = "sf:exclamationmark.triangle fd:dialog-warning";
     let mut all = Vec::new();
-    if let Some(Err(e)) = &app.abilities {
+    if app.abilities == Some(Err(MISSING.to_owned())) {
+        let shown = app.installer.shown();
+        all.push(Part::new("view", "no-ffmpeg", |id, page| {
+            let class = "w-full flex-col items-center gap-2 p-4 shrink-0 bg-raised border-t \
+                         border-line-faint";
+            page.view(id, class, |page| shown.draw("", page));
+        }));
+    } else if let Some(Err(e)) = &app.abilities {
         let again = button("look-again", "Try again", "default", false);
         all.push(message("no-ffmpeg", WARNING, e, vec![again]));
     }
@@ -1578,7 +1602,7 @@ pub fn sheet(page: &mut Page) {
         let body = [
             val(
                 "class",
-                "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip",
+                "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip",
             ),
             val("events", "keydown"),
             flag("focusable"),
@@ -1586,8 +1610,9 @@ pub fn sheet(page: &mut Page) {
         page.put_with("view", "sheet-body", &body, |page| {
             let class = "text-base font-semibold text-fg truncate w-full shrink-0";
             page.text("sheet-title", "Export", class);
-            let class = "w-full flex-1 min-h-0";
-            page.scroll("sheet-rows", class, "flex-col gap-3", |_| ());
+            // It goes over the padding around it, so that its bar is at the edge.
+            let class = "flex-1 min-h-0 -mx-dialog";
+            page.scroll("sheet-rows", class, "flex-col gap-3 px-dialog", |_| ());
             let class = "w-full shrink-0 flex-row items-center justify-end gap-2";
             page.view("sheet-buttons", class, |_| ());
         });

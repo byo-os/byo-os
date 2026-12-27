@@ -1,7 +1,8 @@
 # Torrents
 
 `byo-torrents` downloads and shares files over BitTorrent. [Transmission](https://transmissionbt.com) does that, a program
-that has to be installed. The app is only its window.
+that has to be installed. The app is only its window. If it isn't there, the window offers to
+[install it](../../services/COMPONENTS.md), with Homebrew by itself, and otherwise with a command to type.
 
 ## Why Transmission
 

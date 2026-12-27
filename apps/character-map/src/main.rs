@@ -296,7 +296,7 @@ impl Map {
             self.groups.insert(group.to_owned());
         }
         self.draw();
-        // The list has selected the heading.
+        // It has another place in the list now.
         let row = self.row().map_or(String::new(), |r| r.to_string());
         self.page(|page| page.message("select", "cats", &[val("selected", row)]));
     }
@@ -499,8 +499,7 @@ impl Map {
             (Some(("copy", name)), "press") => return self.copy(name, seat),
             (Some(("tone", code)), "press") => self.choose(code),
             (Some(("rel", code)), "press") => self.reveal(code),
-            (Some(("head", _)), "pointerdown") => {}
-            (Some(("head", group)), "click") => self.toggle(group),
+            (Some(("head", group)), "change") => self.toggle(group),
             _ => return false,
         }
         true

@@ -732,7 +732,10 @@ fn a_narrow_window() {
     let out = t.send("!back 0 nav");
     assert!(out.contains("showing=sidebar"), "{out}");
     let out = t.send("!press 0 do-places");
-    assert!(out.contains("places-box class=\"w-full"), "{out}");
+    assert!(
+        out.contains("@navigation-view split panes=sidebar"),
+        "{out}"
+    );
 }
 
 #[test]

@@ -3,6 +3,7 @@
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::split::{self, Panes};
 
 use super::fonts::{Details, Family, Style, quoted, script_name, scripts_of};
 use super::texts::{self, Reading, sample};
@@ -104,7 +105,7 @@ pub fn window(page: &mut Page) {
         val("width", "1040"),
         val("height", "680"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "360"),
     ];
@@ -118,28 +119,28 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
+            let side = |page: &mut Page| {
                 page.view("side-space", "w-full h-safe-top-or-3 shrink-0", |_| ());
-                let kinds = [
-                    val("count", "0"),
-                    val("item-height", "30"),
-                    val("class", "w-full flex-1 min-h-0"),
-                ];
-                page.put("list-view", "kinds", &kinds);
-            });
-            page.view("left", "hidden", |page| {
-                page.view(
-                    "left-top",
-                    "w-full flex-col shrink-0 px-3 gap-2 pb-2",
-                    |_| (),
-                );
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                page.view("head", "w-full shrink-0 flex-col gap-3 px-6 pb-3", |_| ());
-                page.view("stage", "w-full flex-1 min-h-0 flex-col", |_| ());
+                let kinds = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+                page.put("source-list", "kinds", &kinds);
+            };
+            split::split(page, APP, 196, side, |page| {
+                page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
+                    page.view("left", "hidden", |page| {
+                        page.view(
+                            "left-top",
+                            "w-full flex-col shrink-0 px-3 gap-2 pb-2",
+                            |_| (),
+                        );
+                    });
+                    page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
+                        let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                        let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                        page.put("toolbar", "bar-top", &bar);
+                        page.view("head", "w-full shrink-0 flex-col gap-3 px-6 pb-3", |_| ());
+                        page.view("stage", "w-full flex-1 min-h-0 flex-col", |_| ());
+                    });
+                });
             });
         });
     });
@@ -202,14 +203,8 @@ pub fn all(book: &mut Book, page: &mut Page) {
     let has_list = book.has_list();
     let is_beside = book.is_beside_grid();
 
-    // The buttons of the window are over the first of these that is there.
-    let class = match has_side {
-        true => {
-            "w-[196px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-        false => "hidden",
-    };
-    page.patch("view", "side", &[val("class", class)]);
+    let panes = Panes::of(has_side, true);
+    split::show(page, panes);
     let class = match (has_list, is_narrow, has_side) {
         (true, false, true) if is_beside => "flex-1 min-w-0 h-full flex-col",
         (true, false, false) if is_beside => {
@@ -222,22 +217,23 @@ pub fn all(book: &mut Book, page: &mut Page) {
             "w-[260px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
         }
     };
-    let corners = |is_first: bool| match is_first {
-        true => val("safe-corners", "inherit"),
-        false => val("safe-corners", "0 inherit inherit inherit"),
-    };
-    page.patch("view", "left", &[val("class", class), corners(!has_side)]);
+    page.patch("view", "left", &[val("class", class)]);
     let class = match (is_narrow && !has_one, is_beside, has_side) {
         (true, ..) => "hidden",
         (_, true, true) => "w-[380px] h-full shrink-0 flex-col border-l border-line-faint",
         (_, true, false) => "w-[320px] h-full shrink-0 flex-col border-l border-line-faint",
         _ => "flex-1 min-w-0 h-full flex-col",
     };
-    let right = [val("class", class), corners(!has_side && !has_list)];
+    // If the buttons of the window aren't over the sidebar, they are over the first of these two.
+    let corners = match has_list {
+        true => "0 inherit inherit inherit",
+        false => "inherit",
+    };
+    let right = [val("class", class), val("safe-corners", corners)];
     page.patch("view", "right", &right);
 
     fonts(book, page);
-    let bar = bar(book);
+    let bar = split::with_toggle(bar(book), panes);
     book.bar.update_in("toolbar", "bar-top", bar, page);
     if has_side {
         side(book, page);
@@ -357,24 +353,11 @@ pub fn side_kinds(book: &Book) -> Vec<Option<String>> {
 
 fn side(book: &mut Book, page: &mut Page) {
     let row = |id: String, index: usize, icon: Option<&str>, label: &str, count: Option<usize>| {
-        Part::new("list-item", id, |id, page| {
-            let class = "w-full h-full flex-row items-center px-2 gap-2";
-            let props = [val("index", index.to_string()), val("class", class)];
-            page.put_with("list-item", id, &props, |page| {
-                if let Some(icon) = icon {
-                    let icon = [
-                        val("name", icon),
-                        val("size", "16"),
-                        val("class", "shrink-0"),
-                    ];
-                    page.put("icon", &format!("{id}-icon"), &icon);
-                }
-                let class = "flex-1 min-w-0 text-sm text-fg truncate";
-                page.text(&format!("{id}-label"), label, class);
-                if let Some(count) = count {
-                    page.text(&format!("{id}-count"), &count.to_string(), NOTE);
-                }
-            });
+        Part::new("source-item", id, |id, page| {
+            let mut props = vec![val("index", index.to_string()), val("label", label)];
+            props.extend(icon.map(|icon| val("icon", icon)));
+            props.extend(count.map(|count| val("count", count.to_string())));
+            page.put("source-item", id, &props);
         })
     };
     let rows = side_kinds(book);
@@ -385,13 +368,14 @@ fn side(book: &mut Book, page: &mut Page) {
         .collect();
     if rows.len() > items.len() {
         let index = items.len();
-        items.push(Part::new("list-item", "scripts-title", |id, page| {
-            let class = "w-full h-full flex-row items-end px-2 pb-1";
-            let props = [val("index", index.to_string()), val("class", class)];
-            page.put_with("list-item", id, &props, |page| {
-                let class = "text-xs font-semibold text-fg-muted";
-                page.text("scripts-label", "Languages", class);
-            });
+        items.push(Part::new("source-item", "scripts-title", |id, page| {
+            let props = [
+                val("index", index.to_string()),
+                val("label", "Languages"),
+                flag("heading"),
+                flag("collapsible"),
+            ];
+            page.put("source-item", id, &props);
         }));
         for (code, count) in scripts_of(&book.families) {
             let (id, index) = (format!("script-{code}"), items.len());
@@ -402,8 +386,8 @@ fn side(book: &mut Book, page: &mut Page) {
         val("count", rows.len().to_string()),
         val("selected", chosen.map_or(String::new(), |i| i.to_string())),
     ];
-    page.patch("list-view", "kinds", &props);
-    book.kinds.update_in("list-view", "kinds", items, page);
+    page.patch("source-list", "kinds", &props);
+    book.kinds.update_in("source-list", "kinds", items, page);
 }
 
 fn select(id: &str, options: &str, value: &str, page: &mut Page) {
@@ -418,7 +402,7 @@ fn select(id: &str, options: &str, value: &str, page: &mut Page) {
 /// What is above the list
 fn top(book: &Book) -> Vec<Part> {
     let space = Part::new("view", "left-space", |id, page| {
-        let class = match book.has_side() {
+        let class = match book.has_side() && !book.is_side_closed {
             true => "w-full h-1 shrink-0",
             false => "w-full h-safe-top-or-3 shrink-0",
         };

@@ -92,13 +92,13 @@ fn going_somewhere_else() {
     has(&out, ".navigate chars category=arrows text=\"\"");
     let out = t.send("!navigate 1 chars category=arrows name=Arrows count=618");
     has(&out, "content=\"618 characters\"");
-    let out = t.send("!click 0 head-Blocks seat=c:s");
+    let out = t.send("!change 0 head-Blocks collapsed=false seat=c:s");
     has(&out, "count=7");
     has(&out, ".select cats selected=4");
-    t.send("!click 1 head-Blocks seat=c:s");
+    t.send("!change 1 head-Blocks collapsed=true seat=c:s");
     // Whatever leads there opens the group.
     let out = t.send("!navigate 2 chars category=block-2190 name=Arrows count=112");
-    has(&out, "@list-view cats count=7 selected=6");
+    has(&out, "@source-list cats count=7 selected=6");
     has(&out, ".reveal cats index=6");
 }
 
@@ -151,6 +151,11 @@ fn what_is_known_about_one() {
         has(&out, part);
     }
     lacks(&out, "row-script");
+    has(&out, "text-[84px]");
+    for (name, value) in [("version", "1.0"), ("code", "1F600")] {
+        let class = crate::draw::picture_class(&[val(name, value)]);
+        assert!(class.contains("text-[54.5px]"), "{name}");
+    }
     has(
         &t.send("!press 0 rel-21D2 seat=c:s"),
         ".reveal chars code=21D2",
@@ -194,12 +199,12 @@ fn copying() {
 fn narrow_windows() {
     let mut t = start();
     let out = t.send("!resize 0 body width=400 height=600");
-    has(&out, "@view side class=hidden");
+    has(&out, "@navigation-view split panes=content");
     has(&out, "+button do-side");
     let out = t.send("!press 0 do-side seat=c:s");
-    has(&out, "@view right class=hidden");
+    has(&out, "@navigation-view split panes=sidebar");
     let out = t.send("!select 0 cats selected=4 seat=c:s");
-    has(&out, "@view side class=hidden");
+    has(&out, "@navigation-view split panes=content");
 }
 
 #[test]

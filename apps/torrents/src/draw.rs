@@ -4,9 +4,9 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::split::{self, Panes};
 
 use super::{APP, App, Engine, Sheet, Tab};
-use crate::engine;
 use crate::model::{Details, Filter, Torrent, percent, size, speed};
 use crate::names::shown;
 use crate::source::Source;
@@ -90,7 +90,7 @@ pub fn window(page: &mut Page) {
         val("width", "960"),
         val("height", "600"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "360"),
         val("min-height", "400"),
     ];
@@ -103,22 +103,24 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
-                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
+            let side = |page: &mut Page| {
+                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
                 page.view("side-top", class, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", ROW.to_string()),
-                    val("class", "w-full flex-1 min-h-0"),
+                    val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
                 page.put("list-view", "list", &list);
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-4";
-                page.view("stage", class, |_| ());
+            };
+            split::split(page, APP, 360, side, |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-4";
+                    page.view("stage", class, |_| ());
+                });
             });
         });
     });
@@ -135,27 +137,10 @@ fn patch(app: &mut App, kind: &str, id: &'static str, props: Vec<Prop>, page: &m
 
 pub fn all(app: &mut App, page: &mut Page) {
     let has_one = app.torrent().is_some();
-    let class = match (app.is_narrow(), has_one) {
-        (true, true) => "hidden",
-        (true, false) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[360px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-    };
-    patch(app, "view", "side", vec![val("class", class)], page);
-    let is_alone = class == "hidden";
-    let class = match app.is_narrow() && !is_alone {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = match is_alone {
-        true => "inherit",
-        false => "0 inherit inherit inherit",
-    };
-    let right = vec![val("class", class), val("safe-corners", corners)];
-    patch(app, "view", "right", right, page);
-    let parts = bar(app);
+    let is_narrow = app.is_narrow();
+    let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
+    split::show(page, panes);
+    let parts = split::with_toggle(bar(app), panes);
     app.drawn.bar.update_in("toolbar", "bar-top", parts, page);
     let parts = side(app);
     app.drawn.side.update("side-top", parts, page);
@@ -357,45 +342,25 @@ const EMPTY: &str = "Open a torrent or a link, or drop files here.";
 
 /// Transmission isn't there, or doesn't work.
 fn trouble(app: &App) -> Part {
-    let (command, more) = engine::how_to_install();
     let (title, note) = match &app.engine {
-        Engine::Missing => (
-            "Transmission isn’t installed",
-            "Torrents uses the free program Transmission to download. Type this in a terminal, and then try again:"
-                .to_owned(),
-        ),
         Engine::Failed(why) => ("Transmission doesn’t run", shown(&cut(why, 400))),
         _ => ("", "Transmission starts…".to_owned()),
     };
-    let is_missing = app.engine == Engine::Missing;
     Part::new("view", "trouble", |id, page| {
         let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-4";
         page.view(id, class, |page| {
+            if app.engine == Engine::Missing {
+                return app.installer.shown().draw("", page);
+            }
             if !title.is_empty() {
                 let class = "text-lg font-semibold text-fg text-center";
                 page.text("trouble-title", title, class);
             }
             let class = "text-sm text-fg-muted text-center max-w-md";
             page.text("trouble-note", &note, class);
-            if is_missing {
-                let class = "max-w-full px-3 py-2 rounded-card bg-field border border-line";
-                page.view("trouble-command", class, |page| {
-                    page.text("trouble-code", command, "font-mono text-sm text-fg");
-                });
-                if !more.is_empty() {
-                    let class = "text-xs text-fg-muted text-center max-w-md";
-                    page.text("trouble-more", more, class);
-                }
-            }
             if !title.is_empty() {
-                page.view("trouble-buttons", "flex-row gap-2", |page| {
-                    if is_missing {
-                        let props = [val("label", "Copy")];
-                        page.put("button", "do-copy-command", &props);
-                    }
-                    let props = [val("label", "Try again"), val("variant", "primary")];
-                    page.put("button", "do-again", &props);
-                });
+                let props = [val("label", "Try again"), val("variant", "primary")];
+                page.put("button", "do-again", &props);
             }
         });
     })
@@ -511,6 +476,9 @@ fn list_of(id: &str, count: usize, height: u32) -> Part {
     })
 }
 
+/// What scrolls goes over the paddings around it, so that its bar is at the edge.
+const SCROLLED: &str = "flex-1 min-h-0 -mx-6 -mb-4";
+
 fn general(torrent: &Torrent, details: &Details) -> Part {
     let limit = |text: &str| cut(&shown(text), 500);
     let mut facts = vec![
@@ -547,8 +515,8 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
         facts.push(("comment", "Comment", limit(&details.comment)));
     }
     Part::new("scroll-view", "general-scroll", |_, page| {
-        page.scroll("general", "w-full flex-1 min-h-0", "flex-col gap-3", |page| {
-            let class = "w-full shrink-0 flex-col rounded-card bg-raised border border-line-faint px-4 py-1";
+        page.scroll("general", SCROLLED, "flex-col gap-3 px-6 pb-4", |page| {
+            let class = "w-full shrink-0 flex-col rounded-card bg-raised border border-line-faint px-card py-1";
             page.view("facts", class, |page| {
                 for (name, label, value) in &facts {
                     let class = "w-full shrink-0 flex-row gap-4 py-1.5";
@@ -603,13 +571,13 @@ fn peers(details: &Details) -> Part {
 
 fn trackers(details: &Details) -> Part {
     Part::new("scroll-view", "trackers-scroll", |_, page| {
-        page.scroll("trackers", "w-full flex-1 min-h-0", "flex-col gap-2", |page| {
+        page.scroll("trackers", SCROLLED, "flex-col gap-2 px-6 pb-4", |page| {
             if details.trackers.is_empty() {
                 let note = "It has none. People are found through others instead.";
                 page.text("trackers-none", note, "text-sm text-fg-muted w-full");
             }
             for (i, tracker) in details.trackers.iter().take(100).enumerate() {
-                let class = "w-full shrink-0 flex-col rounded-card bg-raised border border-line-faint px-4 py-2";
+                let class = "w-full shrink-0 flex-col rounded-card bg-raised border border-line-faint px-card py-2";
                 page.view(&format!("tracker-{i}"), class, |page| {
                     let address = cut(&shown(&tracker.address), 200);
                     let class = "text-sm text-fg truncate w-full";
@@ -726,8 +694,7 @@ pub fn sheet(page: &mut Page) {
         val("width", "540"),
         val("height", "520"),
     ];
-    let class =
-        "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip";
+    let class = "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown"),

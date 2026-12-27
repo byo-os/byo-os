@@ -73,7 +73,7 @@ pub fn clean(title: &str) -> String {
 }
 
 /// A path with this title that nothing else has. `own` may have it already.
-fn free(folder: &Path, title: &str, own: Option<&Path>) -> PathBuf {
+pub fn free(folder: &Path, title: &str, own: Option<&Path>) -> PathBuf {
     let mut names = (1_u32..).map(|n| match n {
         1 => title.to_owned(),
         n => format!("{title} {n}"),

@@ -24,7 +24,50 @@ const UNSTEADY: f64 = 10.0;
 /// If it is almost north that is at the top, it becomes that.
 const ALMOST: f64 = 6.0;
 
+/// Closer to the middle of the compass than this, one can't say in which direction, in pixels.
+const INNER: f64 = 4.0;
+/// How far the pointer may move for a click on it
+const STILL: f64 = 4.0;
+
 type At = (f64, f64);
+
+/// Someone holds the compass. All places are from its middle.
+pub struct Spin {
+    from: At,
+    /// Where the pointer was last, going around to the right
+    angle: Option<f64>,
+    turned: f64,
+    /// It hasn't moved yet.
+    pub is_click: bool,
+}
+
+impl Spin {
+    pub fn new(at: At) -> Self {
+        Self {
+            from: at,
+            angle: Self::angle(at),
+            turned: 0.0,
+            is_click: true,
+        }
+    }
+
+    fn angle((x, y): At) -> Option<f64> {
+        (x.hypot(y) >= INNER).then(|| y.atan2(x).to_degrees())
+    }
+
+    /// Returns how far it was turned to the right in all, in degrees, which can be more than once around.
+    pub fn turn(&mut self, at: At) -> Option<f64> {
+        let far = (at.0 - self.from.0).hypot(at.1 - self.from.1);
+        if self.is_click && far < STILL {
+            return None;
+        }
+        self.is_click = false;
+        let now = Self::angle(at)?;
+        let last = self.angle.replace(now).unwrap_or(now);
+        self.turned += (now - last + 180.0).rem_euclid(360.0) - 180.0;
+        Some(self.turned)
+    }
+}
 
 #[derive(Debug, Clone, PartialEq)]
 enum Motion {
@@ -312,6 +355,27 @@ impl Mover {
         };
     }
 
+    /// It was grabbed at the compass, which has been turned so far to the right since then, in degrees.
+    pub fn spin(&mut self, turned: f64) {
+        if let Motion::Turned { was, .. } = self.motion {
+            let bearing = was.bearing - turned;
+            self.put(was.turned(bearing, was.pitch, self.middle(), self.size));
+        }
+    }
+
+    pub fn end_spin(&mut self) {
+        if matches!(self.motion, Motion::Turned { .. }) {
+            self.motion = Motion::Still;
+            self.snap_to_north();
+        }
+    }
+
+    fn snap_to_north(&mut self) {
+        if self.camera.bearing != 0.0 && self.camera.bearing.abs() < ALMOST {
+            self.turn_to(0.0, self.camera.pitch);
+        }
+    }
+
     pub fn turn_with(&mut self, at: At) {
         let Motion::Turned { from, was } = self.motion else {
             return;
@@ -386,8 +450,8 @@ impl Mover {
         let goal = self.camera.zoom.clamp(least, most);
         if goal != self.camera.zoom {
             self.zoom_to(goal, at);
-        } else if self.camera.bearing != 0.0 && self.camera.bearing.abs() < ALMOST {
-            self.turn_to(0.0, self.camera.pitch);
+        } else {
+            self.snap_to_north();
         }
     }
 
@@ -632,6 +696,31 @@ mod tests {
         mover.turn_by(-20.0, 90.0);
         mover.flatten();
         assert!(mover.camera.is_flat());
+    }
+
+    #[test]
+    fn the_compass() {
+        let mut spin = Spin::new((0.0, -14.0));
+        assert_eq!(spin.turn((1.0, -14.0)), None, "it could be a click");
+        assert!(spin.is_click);
+        let mut turned = |at| spin.turn(at).map(f64::round);
+        assert_eq!(turned((14.0, 0.0)), Some(90.0));
+        assert_eq!(turned((0.0, 1.0)), None, "too close to the middle");
+        assert_eq!(turned((0.0, 14.0)), Some(180.0));
+        assert_eq!(turned((-14.0, 0.0)), Some(270.0));
+        assert_eq!(turned((0.0, -14.0)), Some(360.0));
+
+        let mut mover = mover();
+        mover.can_turn = true;
+        mover.grab_to_turn((0.0, 0.0));
+        mover.spin(30.0);
+        assert!((mover.camera.bearing + 30.0).abs() < 1e-9);
+        mover.spin(ALMOST - 1.0);
+        mover.end_spin();
+        run(&mut mover);
+        assert_eq!(mover.camera.bearing, 0.0, "it was almost north");
+        mover.spin(30.0);
+        assert_eq!(mover.camera.bearing, 0.0, "nobody holds it");
     }
 
     #[test]

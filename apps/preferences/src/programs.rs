@@ -3,9 +3,10 @@
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::objects::{Object, is, text};
+use byo_kit::out::val;
 use byo_kit::page::{Page, cut};
 
-use crate::parts::{button, card, row_with_icon};
+use crate::parts::{app_icon, card, row_with_icon};
 use crate::privacy::Privacy;
 
 pub const NAME: &str = "programs";
@@ -70,7 +71,7 @@ impl Programs {
         card("programs", "Settings of apps", page, |page| {
             for app in all {
                 let name = local(app);
-                let icon = format!("app:{name} sf:app.fill fd:application-x-executable");
+                let icon = app_icon(name);
                 let label = cut(text(app, "name"), 60);
                 row_with_icon(
                     &format!("program-{name}"),
@@ -79,11 +80,20 @@ impl Programs {
                     "",
                     page,
                     |page| {
+                        // As wide as each other, so that they are below each other in all rows
+                        let mut button = |id: String, label| {
+                            let props = [
+                                val("label", label),
+                                val("size", "sm"),
+                                val("class", "w-28 shrink-0"),
+                            ];
+                            page.put("button", &id, &props);
+                        };
                         if privacy.knows(name) {
-                            button(&format!("allowed-{name}"), "Permissions", "ghost", page);
+                            button(format!("allowed-{name}"), "Permissions…");
                         }
                         if self.action(app).is_some() {
-                            button(&format!("program-set-{name}"), "Settings…", "default", page);
+                            button(format!("program-set-{name}"), "Settings…");
                         }
                     },
                 );
@@ -97,6 +107,6 @@ impl Programs {
         let mut all = self.tree.objects_of_type("application").into_iter();
         let app = all.find(|a| local(a) == name)?;
         let action = self.action(app)?;
-        Some((app.id.clone(), byo_kit::out::val("action", action)))
+        Some((app.id.clone(), val("action", action)))
     }
 }

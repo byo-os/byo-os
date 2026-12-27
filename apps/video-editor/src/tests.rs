@@ -106,8 +106,12 @@ fn nothing_in_it_yet() {
     );
     let out = t.send("!close 0 ask");
     assert!(out.contains("-file-dialog ask"), "{out}");
+    t.app.installer.way = component::Way::Type(&program::FFMPEG.packages[0]);
     let out = t.input(Input::Abilities(Err(tools::MISSING.to_owned())));
-    assert!(out.contains("needs ffmpeg"), "{out}");
+    assert!(out.contains("ffmpeg isn’t installed"), "{out}");
+    assert!(out.contains("sudo apt install ffmpeg"), "{out}");
+    assert!(out.contains("+button do-again"), "{out}");
+    let out = t.input(Input::Abilities(Err("It doesn’t work".to_owned())));
     assert!(out.contains("do-look-again"), "{out}");
 }
 

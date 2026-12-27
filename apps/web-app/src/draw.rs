@@ -10,7 +10,7 @@ use crate::app::{MAIN, WebApp, Window};
 use crate::manifest::Display;
 
 /// How high the bar at the top is
-const BAR: &str = "44";
+const BAR: &str = "toolbar-sm";
 
 /// A name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
@@ -136,7 +136,7 @@ fn title(app: &WebApp, n: u64, window: &Window) -> String {
 /// The top, in the color of the app
 fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
     Part::new("view", format!("bar-{n}"), |id, page| {
-        let class = "relative w-full h-safe-top-or-11 px-safe-top-or-3 shrink-0 flex-row items-center gap-1";
+        let class = "relative w-full h-safe-top-or-toolbar-sm px-safe-top-or-toolbar shrink-0 flex-row items-center gap-1";
         let mut props = vec![val("class", class)];
         let color = app.app.theme;
         props.extend(color.map(|c| val("background-color", hex(c))));

@@ -239,7 +239,7 @@ fn a_folder_with_pictures() {
     let found = t.messages.recv_timeout(Duration::from_secs(20)).unwrap();
     assert!(t.app.message(found));
     let out = (t.take)();
-    has_all(&out, &["+thumbnail i-0-pic", "content=small", "2 icons"]);
+    has_all(&out, &["+thumbnail i-0-pic", "label=small", "2 icons"]);
     let path = root.join("a.svg").to_string_lossy().into_owned();
     let out = t.select(&path);
     assert!(!out.contains("?icon"), "{out}");

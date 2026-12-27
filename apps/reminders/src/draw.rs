@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::split;
 
 use super::{APP, Details, List, Over, Place, Reminders, Row, Side, TEXT, Todo};
 use crate::shown::Sort;
@@ -188,7 +189,7 @@ pub fn window(page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "360"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
     ];
     let body = [
         val(
@@ -206,7 +207,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
-                "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0 border-b border-line-faint";
+                "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.put_with("view", "rest", &rest, |page| {
@@ -221,18 +222,14 @@ pub fn window(page: &mut Page) {
 }
 
 fn sidebar(page: &mut Page) {
-    let class = "w-full h-full flex-col bg-raised rounded-b-concentric border-r border-line-faint";
+    let class = "w-full h-full flex-col bg-raised rounded-bl-concentric";
     page.view("side", class, |page| {
-        let list = [
-            val("count", "0"),
-            val("item-height", "34"),
-            val("class", "w-full flex-1 min-h-0"),
-        ];
-        page.put("list-view", "places", &list);
-        page.view(
-            "side-end",
-            "w-full px-2 pt-1 pb-safe-or-2 shrink-0 flex-row",
-            |page| {
+        let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+        page.put("source-list", "places", &list);
+        let class = "w-full px-sidebar pt-1 pb-safe-or-2 shrink-0 flex-row";
+        page.view("side-end", class, |page| {
+            // Such a button only has a label. The icon is above it, and lets clicks through.
+            page.view("newlist-box", "relative flex-row", |page| {
                 let props = [
                     val("label", "New list"),
                     val("variant", "ghost"),
@@ -240,20 +237,14 @@ fn sidebar(page: &mut Page) {
                     val("class", "pl-6"),
                 ];
                 page.put("button", "do-newlist", &props);
-                // Such a button only has a label. The icon is above it, and lets clicks through.
-                let class = "absolute left-4 top-1 h-control-sm flex-row items-center";
+                let class = "absolute left-2 top-0 h-control-sm flex-row items-center";
                 let props = [val("class", class), val("pointer-events", "none")];
                 page.put_with("view", "newlist-sign", &props, |page| {
-                    icon(
-                        "newlist-icon",
-                        "sf:plus fd:list-add",
-                        "12",
-                        "shrink-0",
-                        page,
-                    );
+                    let id = "newlist-icon";
+                    icon(id, "sf:plus fd:list-add", "12", "shrink-0", page);
                 });
-            },
-        );
+            });
+        });
     });
 }
 
@@ -282,13 +273,15 @@ fn content(page: &mut Page) {
     page.put_with("view", "info", &[val("class", "hidden")], |_| ());
 }
 
-fn navigation(reminders: Option<&Reminders>) -> [Prop; 4] {
+fn navigation(reminders: Option<&Reminders>) -> [Prop; 6] {
     let is_choosing = reminders.is_none_or(|r| r.is_choosing);
     [
         val("title", "Reminders"),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
+        val("name", APP),
         val("sidebar-width", "220"),
+        flag("collapsible"),
     ]
 }
 
@@ -341,11 +334,11 @@ impl Drawn {
         let sides = reminders.sides();
         let here = Side::Place(reminders.place.clone());
         let at = sides.iter().position(|s| *s == here);
-        self.patch("list-view", "places", &list(sides.len(), at), page);
+        self.patch("source-list", "places", &list(sides.len(), at), page);
         let range = reminders.side_range;
         let range = range.0.min(sides.len())..range.1.min(sides.len());
         let items = range.map(|i| side(reminders, i, &sides[i])).collect();
-        self.sides.update_in("list-view", "places", items, page);
+        self.sides.update_in("source-list", "places", items, page);
     }
 
     fn todo_list(&mut self, reminders: &Reminders, page: &mut Page) {
@@ -412,7 +405,9 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
         });
     });
     let is_flagged = reminders.chosen().is_some_and(|t| t.is_flagged);
-    vec![
+    // In a narrow window, there is only the sidebar or the rest.
+    let toggle = (!reminders.is_narrow()).then(|| split::toggle("nav"));
+    let rest = [
         button("new", "sf:plus fd:list-add", "New reminder", false),
         button("flag", "sf:flag fd:emblem-important", "Flag", is_flagged),
         button("delete", "sf:trash fd:edit-delete", "Delete", false),
@@ -420,7 +415,8 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
         search,
-    ]
+    ];
+    toggle.into_iter().chain(rest).collect()
 }
 
 // -- The lists ------------------------------------------------------------------
@@ -450,7 +446,7 @@ fn badge(reminders: &Reminders, id: &str, place: &Place, is_large: bool, page: &
     };
     let (class, size, own) = match is_large {
         true => ("w-9 h-9", "20", "28"),
-        false => ("w-[22px] h-[22px]", "12", "18"),
+        false => ("w-[22px] h-[22px] pointer-events-none", "12", "18"),
     };
     let class = format!("{class} shrink-0 rounded-full flex-row items-center justify-center");
     let Some(list) = list else {
@@ -471,17 +467,17 @@ fn side(reminders: &Reminders, i: usize, side: &Side) -> Part {
     let place = match side {
         Side::Place(place) => place,
         Side::Heading(label) => {
-            return Part::new("list-item", format!("place-{i}"), |id, page| {
-                let class = "w-full h-full flex-row items-end px-2 pb-1";
-                let props = [val("index", i.to_string()), val("class", class)];
-                page.put_with("list-item", id, &props, |page| {
-                    let class = "text-xs font-semibold text-fg-muted";
-                    page.text(&format!("{id}-label"), label, class);
-                });
+            return Part::new("source-item", format!("place-{i}"), |id, page| {
+                let props = [
+                    val("index", i.to_string()),
+                    val("label", *label),
+                    flag("heading"),
+                    flag("collapsible"),
+                ];
+                page.put("source-item", id, &props);
             });
         }
     };
-    let is_over = reminders.over == Some(Over::Side(i));
     let is_renamed = match place {
         Place::List(list) => reminders.renaming.as_ref() == Some(list),
         _ => false,
@@ -490,21 +486,20 @@ fn side(reminders: &Reminders, i: usize, side: &Side) -> Part {
     let count = reminders.count(place);
     // How many were done isn't known without asking for all of them.
     let has_count = *place != Place::Completed && count > 0;
-    Part::new("list-item", format!("place-{i}"), |id, page| {
-        let mut props = vec![val("index", i.to_string()), val("class", "w-full h-full")];
+    Part::new("source-item", format!("place-{i}"), |id, page| {
+        let mut props = vec![val("index", i.to_string()), val("label", label)];
+        if has_count && !is_renamed {
+            props.push(val("count", count.to_string()));
+        }
         flag_if(&mut props, "editing", is_renamed);
-        page.put_with("list-item", id, &props, |page| {
-            let look = if is_over { "bg-highlight" } else { "" };
-            let inside = [
-                val(
-                    "class",
-                    format!("w-full h-full flex-row items-center gap-2 px-2 rounded-lg {look}"),
-                ),
-                val("events", "dragover,pointerdown"),
-            ];
-            page.put_with("view", &format!("{id}-in"), &inside, |page| {
+        let is_over = reminders.over == Some(Over::Side(i));
+        flag_if(&mut props, "highlighted", is_over);
+        page.put_with("source-item", id, &props, |page| {
+            page.slot("start", |page| {
                 badge(reminders, &format!("{id}-badge"), place, false, page);
-                if is_renamed {
+            });
+            if is_renamed {
+                page.slot("label", |page| {
                     let props = [
                         val("value", label),
                         val("variant", "inline"),
@@ -512,15 +507,15 @@ fn side(reminders: &Reminders, i: usize, side: &Side) -> Part {
                         val("events", "change"),
                         val("class", "flex-1 min-w-0"),
                     ];
-                    return page.put("text-field", "place-name", &props);
-                }
-                let class = "text-sm text-fg truncate flex-1 min-w-0";
-                page.text(&format!("{id}-label"), label, class);
-                if has_count {
-                    let class = "text-xs text-fg-muted shrink-0";
-                    page.text(&format!("{id}-count"), &count.to_string(), class);
-                }
-            });
+                    page.put("text-field", "place-name", &props);
+                });
+                return;
+            }
+            let over = [
+                val("class", "absolute inset-0"),
+                val("events", "dragover,pointerdown"),
+            ];
+            page.put("view", &format!("{id}-in"), &over);
         });
     })
 }

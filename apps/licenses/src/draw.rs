@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::props::get;
+use byo_kit::split::{self, Panes};
 use byo_licenses::catalog::{License, Package, Place, Source};
 use byo_licenses::data;
 use byo_licenses::spdx::Kind;
@@ -104,7 +105,7 @@ pub fn window(page: &mut Page) {
         val("width", "1120"),
         val("height", "720"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "380"),
     ];
@@ -117,28 +118,28 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
-                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
+            let side = |page: &mut Page| {
+                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
                 page.view("side-top", class, |_| ());
                 let list = [
                     val("count", "0"),
-                    val("item-height", "28"),
-                    // Several can be chosen at once, one of each kind. The app decides which.
-                    val("selection", "multiple"),
-                    val("class", "w-full flex-1 min-h-0 px-2"),
+                    // Several can be chosen at once, one of each kind.
+                    val("class", "w-full flex-1 min-h-0"),
                 ];
-                page.put("list-view", "rows", &list);
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
-                    page.view("middle", "hidden", |page| {
-                        page.view("middle-top", "w-full shrink-0 flex-col", |_| ());
-                        page.view("middle-rest", "w-full flex-1 min-h-0 flex-col", |_| ());
+                page.put("source-list", "rows", &list);
+            };
+            split::split(page, APP, 232, side, |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
+                        page.view("middle", "hidden", |page| {
+                            page.view("middle-top", "w-full shrink-0 flex-col", |_| ());
+                            page.view("middle-rest", "w-full flex-1 min-h-0 flex-col", |_| ());
+                        });
+                        page.view("details", "hidden", |_| ());
                     });
-                    page.view("details", "hidden", |_| ());
                 });
             });
         });
@@ -149,25 +150,8 @@ pub fn window(page: &mut Page) {
 pub fn all(app: &mut App, page: &mut Page) {
     let has_side = app.is_seen(Pane::Side);
     let has_right = app.is_seen(Pane::List) || app.is_seen(Pane::Details);
-    let class = match (has_side, has_right) {
-        (false, _) => "hidden",
-        (_, false) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[232px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-    };
-    page.patch("view", "side", &[val("class", class)]);
-    let class = match has_right {
-        true => "flex-1 min-w-0 h-full flex-col",
-        false => "hidden",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = match has_side {
-        true => "0 inherit inherit inherit",
-        false => "inherit",
-    };
-    let right = [val("class", class), val("safe-corners", corners)];
-    page.patch("view", "right", &right);
+    let panes = Panes::of(has_side, has_right);
+    split::show(page, panes);
     let class = match (app.is_seen(Pane::List), app.is_wide()) {
         (false, _) => "hidden",
         (_, true) => "w-[320px] shrink-0 h-full flex-col border-r border-line-faint",
@@ -180,7 +164,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     };
     page.patch("view", "details", &[val("class", class)]);
 
-    let parts = bar(app);
+    let parts = split::with_toggle(bar(app), panes);
     app.parts.bar.update_in("toolbar", "bar-top", parts, page);
     let parts = top(app);
     app.parts.top.update("side-top", parts, page);
@@ -325,40 +309,31 @@ fn rows(app: &mut App, page: &mut Page) {
         val("count", app.rows.len().to_string()),
         val("selected", selected(app)),
     ];
-    page.patch("list-view", "rows", &props);
+    page.patch("source-list", "rows", &props);
     let count = app.rows.len();
     let range = app.side_range.0.min(count)..app.side_range.1.min(count);
     let items = range.map(|i| {
         let row = &app.rows[i];
-        Part::new("list-item", format!("r-{i}"), |id, page| {
+        Part::new("source-item", format!("r-{i}"), |id, page| {
             // What belongs to something else is below its name, not its icon.
-            let space = match (&row.what, row.depth) {
-                (What::Place(Place::Source(_)), _) => "pl-6",
-                (What::License(License::Id(_)) | What::AllHolders, _) => "pl-8",
-                _ => "pl-2",
+            let level = match &row.what {
+                What::Place(Place::Source(_)) => "1",
+                What::License(License::Id(_)) | What::AllHolders => "2",
+                _ => "0",
             };
-            let look = match &row.what {
-                What::Heading => "text-xs font-semibold text-fg-muted",
-                What::AllHolders => "text-sm text-fg-muted",
-                _ => "text-sm text-fg",
-            };
-            let class = format!("w-full h-full flex-row items-center gap-2 pr-2 {space}");
-            let props = [val("index", i.to_string()), val("class", class)];
-            page.put_with("list-item", id, &props, |page| {
-                if let Some(name) = icon_of_row(app, row) {
-                    icon(&format!("{id}-icon"), &name, 16, page);
-                }
-                let look = format!("{look} flex-1 min-w-0 truncate");
-                page.text(&format!("{id}-label"), &row.label, &look);
-                if let Some(count) = row.count {
-                    let look = "text-xs text-fg-faint shrink-0";
-                    page.text(&format!("{id}-count"), &thousands(count), look);
-                }
-            });
+            let mut props = vec![
+                val("index", i.to_string()),
+                val("level", level),
+                val("label", &*row.label),
+            ];
+            flag_if(&mut props, "heading", row.what == What::Heading);
+            props.extend(icon_of_row(app, row).map(|name| val("icon", name)));
+            props.extend(row.count.map(|count| val("count", thousands(count))));
+            page.put("source-item", id, &props);
         })
     });
     let items = items.collect();
-    app.parts.rows.update_in("list-view", "rows", items, page);
+    app.parts.rows.update_in("source-list", "rows", items, page);
 }
 
 /// The color of a kind of licenses, as a class and for a `share-bar`
@@ -436,7 +411,8 @@ fn icon_of_source(source: Source) -> &'static str {
         Source::Art => "sf:photo.on.rectangle.angled fd:image-x-generic",
         Source::Data => "sf:books.vertical.fill fd:x-office-address-book",
         Source::Extra => "sf:puzzlepiece.extension.fill",
-        Source::Homebrew => "sf:mug.fill fd:package-x-generic",
+        // What one brews
+        Source::Homebrew => "emoji:🍺",
         _ => "sf:shippingbox.fill fd:package-x-generic",
     }
 }

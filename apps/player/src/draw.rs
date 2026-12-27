@@ -57,7 +57,7 @@ pub fn window(page: &mut Page) {
         val("width", SIZE.0.to_string()),
         val("height", SIZE.1.to_string()),
         val("decorations", "overlay"),
-        val("bar-height", "44"),
+        val("bar-height", "toolbar-sm"),
         val("min-width", "420"),
         val("min-height", "240"),
     ];

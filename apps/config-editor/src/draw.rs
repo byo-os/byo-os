@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::get;
+use byo_kit::split::{self, Panes};
 
 use super::{APP, App, NAME, known};
 use crate::domain::{Domain, Origin};
@@ -122,7 +123,7 @@ pub fn window(page: &mut Page) {
         val("width", "980"),
         val("height", "660"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "380"),
     ];
@@ -140,25 +141,23 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
-                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-1";
+            let side = |page: &mut Page| {
+                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-1";
                 page.view("side-top", class, |_| ());
                 page.put_with("view", "tree-box", &with_menu, |page| {
-                    let list = [
-                        val("count", "0"),
-                        val("item-height", "24"),
-                        val("class", "w-full flex-1 min-h-0"),
-                    ];
-                    page.put("list-view", "tree", &list);
+                    let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+                    page.put("source-list", "tree", &list);
                 });
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                page.view("notice", "w-full shrink-0 flex-col", |_| ());
-                page.put_with("view", "middle", &with_menu, |_| ());
-                page.view("bottom", "w-full shrink-0 flex-col", |_| ());
+            };
+            split::split(page, APP, 260, side, |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    page.view("notice", "w-full shrink-0 flex-col", |_| ());
+                    page.put_with("view", "middle", &with_menu, |_| ());
+                    page.view("bottom", "w-full shrink-0 flex-col", |_| ());
+                });
             });
         });
     });
@@ -168,27 +167,10 @@ pub fn window(page: &mut Page) {
 pub fn all(app: &mut App, page: &mut Page) {
     let has_side = !app.is_narrow() || !app.is_in_content;
     let has_right = !app.is_narrow() || app.is_in_content;
-    let class = match (has_side, has_right) {
-        (false, _) => "hidden",
-        (_, false) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[260px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-    };
-    page.patch("view", "side", &[val("class", class)]);
-    let class = match has_right {
-        true => "flex-1 min-w-0 h-full flex-col",
-        false => "hidden",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = match has_side {
-        true => "0 inherit inherit inherit",
-        false => "inherit",
-    };
-    let right = [val("class", class), val("safe-corners", corners)];
-    page.patch("view", "right", &right);
+    let panes = Panes::of(has_side, has_right);
+    split::show(page, panes);
 
-    let parts = bar(app);
+    let parts = split::with_toggle(bar(app), panes);
     app.parts.bar.update_in("toolbar", "bar-top", parts, page);
     let parts = side(app);
     app.parts.side.update("side-top", parts, page);
@@ -300,7 +282,7 @@ fn tree(app: &mut App, page: &mut Page) {
         val("count", app.nodes.len().to_string()),
         val("selected", at.map_or(String::new(), |i| i.to_string())),
     ];
-    page.patch("list-view", "tree", &props);
+    page.patch("source-list", "tree", &props);
     let (first, end) = app.tree_range;
     let range = first.min(app.nodes.len())..end.min(app.nodes.len());
     let items = range.map(|i| {
@@ -309,52 +291,57 @@ fn tree(app: &mut App, page: &mut Page) {
             Place::Domain(name) => app.domains.get(name),
             _ => None,
         };
-        Part::new("list-item", format!("t-{i}"), |id, page| {
-            let class = "w-full h-full flex-row items-center px-1.5 gap-1.5";
-            let props = [val("index", i.to_string()), val("class", class)];
-            page.put_with("list-item", id, &props, |page| {
+        Part::new("source-item", format!("t-{i}"), |id, page| {
+            let props = [val("index", i.to_string()), val("label", &*node.name)];
+            page.put_with("source-item", id, &props, |page| {
                 draw_node(i, id, node, domain, page);
             });
         })
     });
     let items = items.collect();
-    app.parts.tree.update_in("list-view", "tree", items, page);
+    app.parts.tree.update_in("source-list", "tree", items, page);
 }
 
 fn draw_node(i: usize, id: &str, node: &Node, domain: Option<&Domain>, page: &mut Page) {
-    // Lines show which folder something is in, below the chevrons of those around it.
-    page.view(&format!("{id}-start"), "h-full flex-row shrink-0", |page| {
-        for depth in 0..node.depth {
-            let class = "w-4 h-full flex-row justify-center shrink-0";
-            page.view(&format!("{id}-g{depth}"), class, |page| {
-                page.view(&format!("{id}-l{depth}"), "w-px h-full bg-line", |_| ());
-            });
-        }
-        let class = "w-4 h-full items-center justify-center shrink-0";
-        match node.is_open {
-            Some(is_open) => page.press(&format!("tw-{i}"), class, |page| {
-                let sign = if is_open { "▾" } else { "▸" };
-                page.text(&format!("tws-{i}"), sign, "text-base text-fg-muted");
-            }),
-            None => page.view(&format!("{id}-none"), class, |_| ()),
+    page.slot("start", |page| {
+        // Lines show which folder something is in, below the chevrons of those around it.
+        let class = "self-stretch flex-row items-center gap-1.5 shrink-0";
+        page.view(&format!("{id}-start"), class, |page| {
+            for depth in 0..node.depth {
+                let class = "w-4 self-stretch flex-row justify-center shrink-0";
+                page.view(&format!("{id}-g{depth}"), class, |page| {
+                    let class = "w-px self-stretch bg-line";
+                    page.view(&format!("{id}-l{depth}"), class, |_| ());
+                });
+            }
+            let class = "w-4 self-stretch items-center justify-center shrink-0";
+            match node.is_open {
+                Some(is_open) => page.press(&format!("tw-{i}"), class, |page| {
+                    let sign = if is_open { "▾" } else { "▸" };
+                    page.text(&format!("tws-{i}"), sign, "text-base text-fg-muted");
+                }),
+                None => page.view(&format!("{id}-none"), class, |_| ()),
+            }
+            let name = match (&node.place, node.is_open) {
+                (Place::Root, _) => "sf:desktopcomputer fd:computer",
+                (_, Some(true)) => "fd:folder-open fd:folder",
+                _ => "fd:folder",
+            };
+            picture(&format!("{id}-icon"), name, page);
+        });
+    });
+    page.slot("label", |page| {
+        let color = match domain {
+            Some(domain) => color(has_file(domain)),
+            None => "text-fg",
+        };
+        let class = format!("text-sm truncate flex-1 min-w-0 {color}");
+        page.text(&format!("{id}-name"), &node.name, &class);
+        if domain.is_some_and(|d| d.mistake.is_some()) {
+            let name = "sf:exclamationmark.triangle fd:dialog-warning";
+            picture(&format!("{id}-mistake"), name, page);
         }
     });
-    let name = match (&node.place, node.is_open) {
-        (Place::Root, _) => "sf:desktopcomputer fd:computer",
-        (_, Some(true)) => "fd:folder-open fd:folder",
-        _ => "fd:folder",
-    };
-    picture(&format!("{id}-icon"), name, page);
-    let color = match domain {
-        Some(domain) => color(has_file(domain)),
-        None => "text-fg",
-    };
-    let class = format!("text-sm truncate flex-1 min-w-0 {color}");
-    page.text(&format!("{id}-name"), &node.name, &class);
-    if domain.is_some_and(|d| d.mistake.is_some()) {
-        let name = "sf:exclamationmark.triangle fd:dialog-warning";
-        picture(&format!("{id}-mistake"), name, page);
-    }
 }
 
 fn picture(id: &str, name: &str, page: &mut Page) {

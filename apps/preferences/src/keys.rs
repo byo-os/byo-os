@@ -15,7 +15,12 @@ pub fn draw(keys: &[Prop], page: &mut Page) {
             _ => "Ctrl+C copies, Alt+F4 quits and Alt+Tab switches",
         };
         row("keys", "Shortcuts", note, page, |page| {
-            select("key-style", "mac=As on a Mac\npc=As on a PC", style, page);
+            select(
+                "key-style",
+                "mac=Cupertino style\npc=Redmond style",
+                style,
+                page,
+            );
         });
         let is_on = has(keys, "keyboard-navigation");
         let note = match is_on {

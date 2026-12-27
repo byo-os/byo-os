@@ -84,7 +84,7 @@ fn places(n: u64, page: &mut Page) {
     page.put_with("view", &format!("over{n}"), &over, |_| ());
     let class = "w-full flex-1 min-h-0 flex-col bg-field";
     page.view(&format!("stage{n}"), class, |_| ());
-    let class = "w-full h-7 px-4 gap-4 shrink-0 flex-row items-center skin-status-bar";
+    let class = "w-full h-7 px-status gap-4 shrink-0 flex-row items-center skin-status-bar";
     page.view(&format!("foot{n}"), class, |_| ());
 }
 

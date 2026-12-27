@@ -5,7 +5,7 @@ use crate::board::Size;
 /// How large cells are at first, and how small and large they can get
 pub const CELL: f64 = 28.0;
 pub const LEAST: f64 = 12.0;
-const MOST: f64 = 96.0;
+pub const MOST: f64 = 96.0;
 
 /// The frame around them
 pub const FRAME: f64 = 8.0;

@@ -139,7 +139,7 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
         val("width", size.0.to_string()),
         val("height", size.1.to_string()),
         val("decorations", "overlay"),
-        val("bar-height", BAR.to_string()),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "260"),
     ];
@@ -185,7 +185,7 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
     );
 }
 
-const BAR_CLASS: &str = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
+const BAR_CLASS: &str = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
 const TABS_CLASS: &str = "w-full flex-1 min-h-0";
 
 /// The ID of a tab has the window in it, as it is another object in another window. What is in it
@@ -447,7 +447,7 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
     let guesses = if window.guesses.is_empty() {
         Vec::new()
     } else {
-        vec![guesses(n, window)]
+        vec![guesses(n, window, browser.bar_height())]
     };
     shown.over.update(&format!("over-{n}"), guesses, page);
     shown.menus.update_in(
@@ -644,30 +644,13 @@ fn no_engine(browser: &Browser, n: u64, trouble: &str) -> Vec<Part> {
     let picture = Part::new("icon", format!("trouble-icon-{n}"), |id, page| {
         icon(id, "sf:globe fd:web-browser", 64, "opacity-60", page)
     });
-    if browser.is_fetching {
-        return vec![
-            picture,
-            text("trouble-title", "Downloading the engine…", big),
-            text("trouble-note", "Pages are shown once it is there.", small),
-        ];
-    }
     if browser.is_missing {
-        let note = "Pages are drawn by Ladybird, which isn’t a part of BYO/OS. It is about 100 MB, and comes from ladybird.org. \
-                    It is still an early version, so don’t rely on it for what matters.";
-        let mut all = vec![
-            picture,
-            text("trouble-title", "One part is missing", big),
-            text("trouble-note", note, small),
-        ];
-        if !trouble.is_empty() {
-            all.push(text(
-                "trouble-why",
-                trouble,
-                "text-xs text-danger text-center max-w-md",
-            ));
-        }
-        all.push(button("fetch", "Download it", "primary"));
-        return all;
+        let shown = browser.installer.shown();
+        let class = "w-full flex-col items-center gap-3";
+        let missing = Part::new("view", format!("component-{n}"), |id, page| {
+            page.view(id, class, |page| shown.draw(&format!("-{n}"), page));
+        });
+        return vec![picture, missing];
     }
     vec![
         picture,
@@ -967,7 +950,7 @@ fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
         let class = "absolute left-0 top-0 w-full h-full flex-col items-center bg-black/25 rounded-b-concentric pointer-events-auto p-4 pt-10";
         let props = [val("class", class), val("events", "pointerdown")];
         page.put_with("view", id, &props, |page| {
-            let class = "w-[380px] max-w-full flex-col gap-3 p-4 rounded-2xl bg-raised border border-line shadow-xl";
+            let class = "w-[380px] max-w-full flex-col gap-3 p-card rounded-2xl bg-raised border border-line shadow-xl";
             let props = [
                 val("class", class),
                 val("events", "keydown"),
@@ -1039,7 +1022,7 @@ fn hint(n: u64, text: &str) -> Part {
     })
 }
 
-fn guesses(n: u64, window: &Window) -> Part {
+fn guesses(n: u64, window: &Window, bar: f64) -> Part {
     Part::new("view", format!("guesses-{n}"), |id, page| {
         let (left, width) = window.field.unwrap_or_default();
         // Until it is known where the field is
@@ -1054,7 +1037,7 @@ fn guesses(n: u64, window: &Window) -> Part {
                 "absolute flex-col p-1.5 rounded-xl bg-raised border border-line shadow-xl pointer-events-auto",
             ),
             val("left", format!("{left:.0}")),
-            val("top", format!("{:.0}", BAR - 6.0)),
+            val("top", format!("{:.0}", bar - 6.0)),
             val("width", format!("{:.0}", width.max(280.0))),
             val("events", "pointerdown"),
         ];

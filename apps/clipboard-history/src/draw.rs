@@ -6,13 +6,14 @@ use byo_clipboard::row::Kind;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::split::{self, Panes};
 
 use super::{APP, App};
 
 /// Narrower windows have either the list or what is in one.
 pub const NARROW: f64 = 600.0;
 
-/// The width of the list, and what is around a picture next to it
+/// The usual width of the list, and what is around a picture next to it
 const SIDE: f64 = 300.0;
 const AROUND: f64 = 50.0;
 
@@ -59,7 +60,7 @@ pub fn window(page: &mut Page) {
         val("width", "840"),
         val("height", "540"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "340"),
         val("min-height", "360"),
     ];
@@ -72,22 +73,28 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
-                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
+            let side = |page: &mut Page| {
+                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
                 page.view("side-top", class, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", look::ROW.to_string()),
-                    val("class", "w-full flex-1 min-h-0"),
+                    val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
                 page.put("list-view", "list", &list);
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-4";
-                page.view("stage", class, |_| ());
+            };
+            split::split(page, APP, SIDE as u32, side, |page| {
+                let props = [
+                    val("class", "w-full flex-1 min-h-0 flex-col"),
+                    val("events", "resize"),
+                ];
+                page.put_with("view", "right", &props, |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-4";
+                    page.view("stage", class, |_| ());
+                });
             });
         });
     });
@@ -96,27 +103,10 @@ pub fn window(page: &mut Page) {
 
 pub fn all(app: &mut App, page: &mut Page) {
     let has_one = app.chosen.is_some();
-    let class = match (app.is_narrow(), has_one) {
-        (true, true) => "hidden",
-        (true, false) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[300px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-    };
-    page.patch("view", "side", &[val("class", class)]);
-    let is_alone = class == "hidden";
-    let class = match app.is_narrow() && !is_alone {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = match is_alone {
-        true => "inherit",
-        false => "0 inherit inherit inherit",
-    };
-    let right = [val("class", class), val("safe-corners", corners)];
-    page.patch("view", "right", &right);
-    let bar = bar(app);
+    let is_narrow = app.is_narrow();
+    let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
+    split::show(page, panes);
+    let bar = split::with_toggle(bar(app), panes);
     app.drawn.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(app);
     app.drawn.side.update("side-top", side, page);
@@ -237,10 +227,19 @@ fn stage(app: &App) -> Vec<Part> {
     let picture = picture.map(|(_, image)| image.prop("background-image"));
     let width = match (app.width, app.is_narrow()) {
         (0.0, _) => 480.0,
+        _ if app.rest > AROUND => app.rest - AROUND,
         (width, true) => width - AROUND,
         (width, false) => width - SIDE - AROUND,
     };
-    look::preview("one", row, &content, picture, (width, 380.0), app.clock)
+    look::preview(
+        "one",
+        row,
+        &content,
+        picture,
+        (width, 380.0),
+        "6",
+        app.clock,
+    )
 }
 
 fn empty(app: &App) -> Part {

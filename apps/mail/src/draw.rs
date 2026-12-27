@@ -7,6 +7,7 @@ use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::split::{self, Panes};
 
 use super::words::{self, Line};
 use super::{APP, Account, Attached, Finds, Folder, MAILS, Mail, Open, Place, Side, Step};
@@ -113,6 +114,8 @@ pub const FOR_PLACE: [Item; 2] = [
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
+    /// Which of the two lists there is space for
+    panes: Option<Panes>,
     props: HashMap<&'static str, Vec<Prop>>,
     bar: Parts,
     places: Parts,
@@ -138,7 +141,7 @@ pub fn window(page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "360"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
     ];
     let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
     let body = [val("class", class), val("events", "keydown,resize")];
@@ -151,7 +154,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
-                "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0 border-b border-line-faint";
+                "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.put_with("view", "rest", &rest, |page| {
@@ -170,16 +173,13 @@ pub fn window(page: &mut Page) {
 
 /// The two lists
 fn sidebar(page: &mut Page) {
-    page.view("side", "w-full h-full flex-row", |page| {
-        page.view("places-box", places_class(None), |page| {
-            let list = [
-                val("count", "0"),
-                val("item-height", "30"),
-                val("class", "w-full flex-1 min-h-0"),
-            ];
-            page.put("list-view", "places", &list);
-        });
-        page.view("list-box", list_class(None), |page| {
+    let places = |page: &mut Page| {
+        let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+        page.put("source-list", "places", &list);
+    };
+    split::split_below(page, APP, 200, places, |page| {
+        let class = "relative w-full h-full flex-col";
+        page.view("list-box", class, |page| {
             let class = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
             page.view("head", class, |_| ());
             let list = [
@@ -197,47 +197,36 @@ fn sidebar(page: &mut Page) {
     });
 }
 
-fn navigation(mail: Option<&Mail>) -> [Prop; 4] {
+fn navigation(mail: Option<&Mail>) -> [Prop; 6] {
     let shows_mail = mail.is_some_and(|m| m.step == Step::Mail);
     let is_stepping = mail.is_some_and(Mail::is_stepping);
     [
         val("title", "Mail"),
         val("class", "w-full h-full"),
         val("showing", if shows_mail { "content" } else { "sidebar" }),
+        val(
+            "name",
+            format!("{APP}/{}", if is_stepping { "list" } else { "lists" }),
+        ),
         val("sidebar-width", if is_stepping { "310" } else { "520" }),
+        val("min-sidebar-width", if is_stepping { "220" } else { "420" }),
     ]
-}
-
-fn places_class(mail: Option<&Mail>) -> &'static str {
-    match mail.filter(|m| m.is_stepping()) {
-        None => {
-            "w-[200px] h-full shrink-0 flex-col bg-raised rounded-b-concentric border-r border-line-faint"
-        }
-        Some(mail) if mail.step == Step::Places => {
-            "w-full h-full flex-col bg-raised rounded-b-concentric"
-        }
-        Some(_) => "hidden",
-    }
-}
-
-fn list_class(mail: Option<&Mail>) -> &'static str {
-    let is_away = mail.is_some_and(|m| m.is_stepping() && m.step == Step::Places);
-    match is_away {
-        true => "hidden",
-        false => "relative flex-1 min-w-0 h-full flex-col border-r border-line-faint",
-    }
 }
 
 impl Drawn {
     pub fn update(&mut self, mail: &Mail, page: &mut Page) {
         self.patch("navigation-view", "nav", &navigation(Some(mail)), page);
-        let class = [val("class", places_class(Some(mail)))];
-        self.patch("view", "places-box", &class, page);
-        let class = [val("class", list_class(Some(mail)))];
-        self.patch("view", "list-box", &class, page);
+        let panes = match mail.is_stepping() {
+            true => Panes::of(mail.step == Step::Places, mail.step != Step::Places),
+            false => Panes::Both,
+        };
+        if self.panes != Some(panes) {
+            self.panes = Some(panes);
+            split::show_below(page, panes);
+        }
 
-        self.bar
-            .update_in("toolbar", "bar-top", toolbar(mail), page);
+        let bar = split::with_toggle(toolbar(mail), panes);
+        self.bar.update_in("toolbar", "bar-top", bar, page);
         self.place_list(mail, page);
         self.head.update("head", head(mail), page);
         self.mail_list(mail, page);
@@ -260,11 +249,11 @@ impl Drawn {
         let here = Side::Place(mail.place.clone());
         let at = sides.iter().position(|s| *s == here);
         let at = at.map_or(String::new(), |i| i.to_string());
-        self.patch("list-view", "places", &list(sides.len(), at), page);
+        self.patch("source-list", "places", &list(sides.len(), at), page);
         let range = mail.side_range;
         let range = range.0.min(sides.len())..range.1.min(sides.len());
         let items = range.map(|i| side(mail, i, &sides[i])).collect();
-        self.places.update_in("list-view", "places", items, page);
+        self.places.update_in("source-list", "places", items, page);
     }
 
     fn mail_list(&mut self, mail: &Mail, page: &mut Page) {
@@ -499,14 +488,20 @@ fn account_row(mail: &Mail, id: String, i: usize, account: &str) -> Part {
         Some((_, (what, _))) => format!("{label}: {what}"),
         None => label.to_owned(),
     };
-    Part::new("list-item", id, |id, page| {
-        let class = "w-full h-full flex-row items-center gap-2 px-2 pt-1";
-        let props = [val("index", i.to_string()), val("class", class)];
-        page.put_with("list-item", id, &props, |page| {
-            let class = "text-xs font-semibold text-fg-muted flex-1 min-w-0 truncate";
-            page.text(&format!("{id}-label"), &label, class);
+    Part::new("source-item", id, |id, page| {
+        let props = [
+            val("index", i.to_string()),
+            val("label", &*label),
+            flag("heading"),
+            flag("collapsible"),
+        ];
+        page.put_with("source-item", id, &props, |page| {
             if let Some((account, (_, todo))) = trouble {
-                small_button(&format!("do-fix-{account}"), todo, "default", page);
+                page.slot("end", |page| {
+                    page.view(&format!("{id}-end"), "ml-auto shrink-0", |page| {
+                        small_button(&format!("do-fix-{account}"), todo, "default", page);
+                    });
+                });
             }
         });
     })
@@ -518,34 +513,32 @@ fn side(mail: &Mail, i: usize, side: &Side) -> Part {
         Side::Place(place) => place,
         Side::Heading(account) => return account_row(mail, id, i, account),
     };
-    let look = match mail.over == Some(i) {
-        true => "bg-highlight",
-        false => "",
-    };
     let (label, name, count, depth) = about(mail, place);
     let is_shelf = mail.is_shelf(place);
-    Part::new("list-item", id, |id, page| {
-        let props = [val("index", i.to_string()), val("class", "w-full h-full")];
-        page.put_with("list-item", id, &props, |page| {
-            let class = format!("w-full h-full flex-row items-center gap-2 px-2 rounded-lg {look}");
-            let inside = [val("class", class), val("events", "dragover,pointerdown")];
-            page.put_with("view", &format!("{id}-in"), &inside, |page| {
-                if depth > 0 {
-                    let props = [
-                        val("class", "shrink-0"),
-                        val("width", (depth * 12).to_string()),
-                    ];
-                    page.put("view", &format!("{id}-far"), &props);
-                }
-                icon(&format!("{id}-icon"), name, "16", "shrink-0", page);
-                let color = if is_shelf { "text-fg-muted" } else { "text-fg" };
-                let class = format!("text-sm {color} truncate flex-1 min-w-0");
-                page.text(&format!("{id}-label"), &label, &class);
-                if count > 0 {
-                    let class = "text-xs text-fg-muted shrink-0 tabular-nums";
-                    page.text(&format!("{id}-count"), &count.to_string(), class);
-                }
-            });
+    Part::new("source-item", id, |id, page| {
+        let mut props = vec![
+            val("index", i.to_string()),
+            val("label", &*label),
+            val("icon", name),
+            val("level", depth.to_string()),
+        ];
+        if count > 0 {
+            props.push(val("count", count.to_string()));
+        }
+        flag_if(&mut props, "highlighted", mail.over == Some(i));
+        page.put_with("source-item", id, &props, |page| {
+            let over = [
+                val("class", "absolute inset-0"),
+                val("events", "dragover,pointerdown"),
+            ];
+            page.put("view", &format!("{id}-in"), &over);
+            if is_shelf {
+                page.slot("label", |page| {
+                    let class = "text-sm text-fg-muted truncate flex-1 min-w-0 \
+                                 pointer-events-none";
+                    page.text(&format!("{id}-label"), &label, class);
+                });
+            }
         });
     })
 }
@@ -1298,8 +1291,7 @@ pub fn sheet_window(
         val("width", width.to_string()),
         val("height", height.to_string()),
     ];
-    let class =
-        "w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip";
+    let class = "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
     let body = [
         val("class", class),
         val("events", "keydown"),

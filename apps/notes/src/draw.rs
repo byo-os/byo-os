@@ -7,6 +7,7 @@ use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::split::{self, Panes};
 
 use super::{APP, Format, Notes, Open, Place, Row, Step};
 use crate::store::Note;
@@ -114,6 +115,8 @@ const FOR_DELETED: [Item; 3] = [
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
+    /// Which of the two lists there is space for
+    panes: Option<Panes>,
     props: HashMap<&'static str, Vec<Prop>>,
     bar: Parts,
     head: Parts,
@@ -132,7 +135,7 @@ pub fn window(page: &mut Page) {
         val("min-width", "380"),
         val("min-height", "360"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
     ];
     // It can't have the focus itself, or a press on the toolbar would take that from the text.
     let body = [
@@ -151,7 +154,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
-                "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0 border-b border-line-faint";
+                "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.put_with("view", "rest", &rest, |page| {
@@ -167,21 +170,17 @@ pub fn window(page: &mut Page) {
 
 /// The two lists
 fn sidebar(page: &mut Page) {
-    page.view("side", "w-full h-full flex-row", |page| {
-        let folders = [
-            val("class", folders_class(None)),
-            val("events", "dragover,pointerdown"),
-        ];
-        page.put_with("view", "folders-box", &folders, |page| {
-            let list = [
-                val("count", "0"),
-                val("item-height", "32"),
-                val("class", "w-full flex-1 min-h-0"),
-            ];
-            page.put("list-view", "folders", &list);
+    let folders = |page: &mut Page| {
+        let class = val("class", "w-full flex-1 min-h-0 flex-col");
+        let props = [class, val("events", "dragover,pointerdown")];
+        page.put_with("view", "folders-box", &props, |page| {
+            let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+            page.put("source-list", "folders", &list);
         });
+    };
+    split::split_below(page, APP, 200, folders, |page| {
         let notes = [
-            val("class", notes_class(None)),
+            val("class", "w-full h-full flex-col"),
             val("events", "pointerdown"),
         ];
         page.put_with("view", "notes-box", &notes, |page| {
@@ -198,47 +197,36 @@ fn sidebar(page: &mut Page) {
     });
 }
 
-fn navigation(notes: Option<&Notes>) -> [Prop; 4] {
+fn navigation(notes: Option<&Notes>) -> [Prop; 6] {
     let shows_note = notes.is_some_and(|n| n.step == Step::Note);
     let is_stepping = notes.is_some_and(Notes::is_stepping);
     [
         val("title", "Notes"),
         val("class", "w-full h-full"),
         val("showing", if shows_note { "content" } else { "sidebar" }),
+        val(
+            "name",
+            format!("{APP}/{}", if is_stepping { "list" } else { "lists" }),
+        ),
         val("sidebar-width", if is_stepping { "280" } else { "480" }),
+        val("min-sidebar-width", if is_stepping { "220" } else { "400" }),
     ]
-}
-
-fn folders_class(notes: Option<&Notes>) -> &'static str {
-    match notes.filter(|n| n.is_stepping()) {
-        None => {
-            "w-[200px] h-full shrink-0 flex-col pt-2 bg-raised rounded-b-concentric border-r border-line-faint"
-        }
-        Some(notes) if notes.step == Step::Folders => {
-            "w-full h-full flex-col pt-2 bg-raised rounded-b-concentric"
-        }
-        Some(_) => "hidden",
-    }
-}
-
-fn notes_class(notes: Option<&Notes>) -> &'static str {
-    let is_away = notes.is_some_and(|n| n.is_stepping() && n.step == Step::Folders);
-    match is_away {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col",
-    }
 }
 
 impl Drawn {
     pub fn update(&mut self, notes: &Notes, page: &mut Page) {
         self.patch("navigation-view", "nav", &navigation(Some(notes)), page);
-        let class = [val("class", folders_class(Some(notes)))];
-        self.patch("view", "folders-box", &class, page);
-        let class = [val("class", notes_class(Some(notes)))];
-        self.patch("view", "notes-box", &class, page);
+        let panes = match notes.is_stepping() {
+            true => Panes::of(notes.step == Step::Folders, notes.step != Step::Folders),
+            false => Panes::Both,
+        };
+        if self.panes != Some(panes) {
+            self.panes = Some(panes);
+            split::show_below(page, panes);
+        }
 
-        self.bar
-            .update_in("toolbar", "bar-top", toolbar(notes), page);
+        let bar = split::with_toggle(toolbar(notes), panes);
+        self.bar.update_in("toolbar", "bar-top", bar, page);
         self.folder_list(notes, page);
         self.head.update("head", head(notes), page);
         self.note_list(notes, page);
@@ -256,11 +244,12 @@ impl Drawn {
     fn folder_list(&mut self, notes: &Notes, page: &mut Page) {
         let rows = notes.rows();
         let at = rows.iter().position(|r| r.place == notes.place);
-        self.patch("list-view", "folders", &list(rows.len(), at), page);
+        self.patch("source-list", "folders", &list(rows.len(), at), page);
         let range = notes.folder_range;
         let range = range.0.min(rows.len())..range.1.min(rows.len());
         let items = range.map(|i| folder(notes, i, &rows[i])).collect();
-        self.folders.update_in("list-view", "folders", items, page);
+        self.folders
+            .update_in("source-list", "folders", items, page);
     }
 
     fn note_list(&mut self, notes: &Notes, page: &mut Page) {
@@ -428,7 +417,6 @@ fn is_paragraph(format: &Format, name: &str) -> bool {
 // -- The lists ------------------------------------------------------------------
 
 fn folder(notes: &Notes, i: usize, row: &Row) -> Part {
-    let is_over = notes.over == Some(i);
     let name = match &row.place {
         Place::All => "sf:tray.full fd:folder-documents",
         Place::Folder(_) => "sf:folder fd:folder",
@@ -438,33 +426,34 @@ fn folder(notes: &Notes, i: usize, row: &Row) -> Part {
         Place::Folder(folder) => notes.renaming.as_ref() == Some(folder),
         _ => false,
     };
-    Part::new("list-item", format!("folder-{i}"), |id, page| {
-        let look = if is_over { "bg-highlight" } else { "" };
-        let class = format!("w-full h-full flex-row items-center gap-2 pr-3 rounded-lg {look}");
-        let mut props = vec![val("index", i.to_string()), val("class", class)];
+    Part::new("source-item", format!("folder-{i}"), |id, page| {
+        let mut props = vec![
+            val("index", i.to_string()),
+            val("label", &*row.label),
+            val("icon", name),
+            val("level", row.depth.min(8).to_string()),
+        ];
+        if !is_renamed {
+            props.push(val("count", row.count.to_string()));
+        }
         flag_if(&mut props, "editing", is_renamed);
-        page.put_with("list-item", id, &props, |page| {
-            // Its place in the tree
-            let inside = [
-                val("class", "shrink-0 h-full"),
-                val("width", (8 + 14 * row.depth.min(8)).to_string()),
-            ];
-            page.put("view", &format!("{id}-in"), &inside);
-            icon(&format!("{id}-icon"), name, "16", "shrink-0", page);
+        flag_if(&mut props, "highlighted", notes.over == Some(i));
+        page.put_with("source-item", id, &props, |page| {
             if is_renamed {
-                let props = [
-                    val("value", &*row.label),
-                    val("variant", "inline"),
-                    val("spelling", "off"),
-                    val("events", "change"),
-                    val("class", "flex-1 min-w-0"),
-                ];
-                return page.put("text-field", "folder-name", &props);
+                page.slot("label", |page| {
+                    let props = [
+                        val("value", &*row.label),
+                        val("variant", "inline"),
+                        val("spelling", "off"),
+                        val("events", "change"),
+                        val("class", "flex-1 min-w-0"),
+                    ];
+                    page.put("text-field", "folder-name", &props);
+                });
+                return;
             }
-            let class = "text-sm text-fg truncate flex-1 min-w-0";
-            page.text(&format!("{id}-label"), &row.label, class);
-            let class = "text-xs text-fg-muted shrink-0";
-            page.text(&format!("{id}-count"), &row.count.to_string(), class);
+            // What is dropped or pressed there is for this folder. The box around the list hears of it.
+            page.view(&format!("{id}-in"), "absolute inset-0", |_| ());
         });
     })
 }

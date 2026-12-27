@@ -263,7 +263,7 @@ fn folders() {
         format!("drag=app:{drag} types=text/markdown actions=\"copy,move\" target=folder-3-label");
     let out = t.send(&format!("!dragover 0 folders-box {over}"));
     assert!(
-        out.contains("handled=true action=move") && out.contains("bg-highlight"),
+        out.contains("handled=true action=move") && out.contains("highlighted"),
         "{out}"
     );
     let out = t.send(&format!("!drop 0 folders-box {over}"));

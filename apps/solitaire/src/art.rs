@@ -6,7 +6,8 @@
 use std::fmt::Write as _;
 
 use crate::cards::{Card, Suit};
-use byo_kit::pieces::Look;
+use byo_kit::icons::Picture;
+use byo_kit::pieces::{Files, Look};
 
 /// How wide and high all drawings are
 const SIZE: (f64, f64) = (284.0, 384.0);
@@ -48,6 +49,20 @@ pub fn draw(name: &str, _: Look) -> Option<String> {
         _ => return None,
     };
     Some(svg(&inner))
+}
+
+/// A picture of Nudge in the dark: cards stay as they are, but places without any are darker, like the table.
+pub fn dark(files: &Files, name: &str, height: u32) -> Option<Picture> {
+    const PARTS: [f32; 3] = [0.4, 0.55, 0.56];
+    let mut picture = files.read(name, height)?;
+    if name.starts_with("slot-") {
+        for pixel in picture.rgba.chunks_exact_mut(4) {
+            for (color, part) in pixel.iter_mut().zip(PARTS) {
+                *color = (f32::from(*color) * part).round() as u8;
+            }
+        }
+    }
+    Some(picture)
 }
 
 fn svg(inner: &str) -> String {

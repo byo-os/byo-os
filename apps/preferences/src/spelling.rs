@@ -3,9 +3,11 @@
 use std::path::Path;
 
 use byo::Prop;
+use byo_kit::out::SharedOut;
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
+use crate::dictionaries::{Dictionaries, Said, language_of};
 use crate::parts::{button, card, row, select, switch};
 
 const LANGUAGES: [(&str, &str); 46] = [
@@ -72,7 +74,7 @@ fn name_of(code: &str) -> String {
 pub fn installed(folders: &[impl AsRef<Path>]) -> Vec<String> {
     let mut all = Vec::new();
     for folder in folders {
-        for place in ["hunspell", "myspell/dicts", "myspell"] {
+        for place in ["hunspell", "myspell/dicts", "myspell", "byo/dictionaries"] {
             let entries = folder.as_ref().join(place).read_dir();
             for entry in entries.into_iter().flatten().flatten() {
                 let path = entry.path();
@@ -91,8 +93,46 @@ pub fn installed(folders: &[impl AsRef<Path>]) -> Vec<String> {
     all
 }
 
+/// The languages of the system, as the text daemon finds them
+fn system_languages() -> Vec<String> {
+    let vars = ["LANGUAGE", "LC_ALL", "LC_CTYPE", "LANG"];
+    let all: Vec<String> = vars.iter().filter_map(|v| std::env::var(v).ok()).collect();
+    let mut found: Vec<String> = Vec::new();
+    for name in all.join(":").split(':') {
+        let name = name
+            .split(['.', '@'])
+            .next()
+            .unwrap_or(name)
+            .replace('-', "_");
+        if !matches!(name.as_str(), "" | "C" | "POSIX") && !found.contains(&name) {
+            found.push(name);
+        }
+    }
+    if found.is_empty() {
+        found.push("en_US".into());
+    }
+    found
+}
+
+/// Which dictionaries the text daemon takes for `auto`
+fn for_languages(languages: &[String], installed: &[String]) -> Vec<String> {
+    let mut all: Vec<String> = Vec::new();
+    for wanted in languages {
+        let is_same = |n: &&String| language_of(n) == language_of(wanted);
+        let exact = installed.iter().find(|n| *n == wanted);
+        let close = || installed.iter().find(|n| n.starts_with(wanted.as_str()));
+        let found = exact
+            .or_else(close)
+            .or_else(|| installed.iter().find(is_same));
+        all.extend(found.filter(|n| !all.contains(n)).cloned());
+    }
+    all
+}
+
 pub struct Spelling {
     installed: Vec<String>,
+    languages: Vec<String>,
+    pub dictionaries: Dictionaries,
     /// What it was before someone turned it off
     before: String,
 }
@@ -109,16 +149,53 @@ impl Spelling {
     pub fn new(installed: Vec<String>) -> Self {
         Self {
             installed,
+            languages: system_languages(),
+            dictionaries: Dictionaries::default(),
             before: "auto".into(),
         }
     }
 
+    /// Something about a download. If one has arrived, this returns what the setting should be now, so that it counts.
+    pub fn hear(
+        &mut self,
+        said: Said,
+        value: &str,
+        find: impl FnOnce() -> Vec<String>,
+        out: &SharedOut,
+    ) -> Option<String> {
+        let code = self.dictionaries.hear(said, out)?;
+        self.installed = find();
+        self.with(code, value)
+    }
+
+    /// What the setting should be to use another dictionary, too
+    fn with(&self, code: &str, value: &str) -> Option<String> {
+        let mut all: Vec<String> = match value {
+            "off" | "false" => return None,
+            "auto" | "true" | "" => for_languages(&self.languages, &self.installed),
+            value => value.split_whitespace().map(str::to_owned).collect(),
+        };
+        if all.iter().any(|c| c == code) {
+            return None;
+        }
+        all.push(code.to_owned());
+        Some(all.join(" "))
+    }
+
     pub fn draw(&self, value: &str, page: &mut Page) {
+        self.draw_languages(value, page);
+        if !matches!(value, "off" | "false") {
+            self.dictionaries
+                .draw(&self.languages, &self.installed, page);
+        }
+    }
+
+    fn draw_languages(&self, value: &str, page: &mut Page) {
         let is_on = !matches!(value, "off" | "false");
         card("spell", "Spelling", page, |page| {
             let note = match self.installed.is_empty() {
                 true => {
-                    "There are no dictionaries on this computer. They are packages such as hunspell-en-us"
+                    "There are no dictionaries on this computer yet. They can be downloaded below"
                 }
                 false => "Words that aren't in a dictionary are underlined",
             };
@@ -211,6 +288,27 @@ mod tests {
         assert_eq!(name_of("de_DE"), "German (DE)");
         assert_eq!(name_of("eo"), "Esperanto");
         assert_eq!(name_of("xx_YY"), "xx_YY");
+    }
+
+    #[test]
+    fn new_ones_count() {
+        let list = |text: &str| {
+            text.split_whitespace()
+                .map(str::to_owned)
+                .collect::<Vec<_>>()
+        };
+        let with = |languages: &str, installed: &str, code: &str, value: &str| {
+            let mut spelling = Spelling::new(list(installed));
+            spelling.languages = list(languages);
+            spelling.with(code, value)
+        };
+        // The text daemon takes it by itself.
+        assert_eq!(with("de_DE", "de_DE", "de_DE", "auto"), None);
+        assert_eq!(with("fr_FR", "fr", "fr", "auto"), None);
+        let both = Some("en_US de_DE".to_owned());
+        assert_eq!(with("en_US", "de_DE en_US", "de_DE", "auto"), both);
+        assert_eq!(with("en_US", "de_DE en_US", "de_DE", "en_US"), both);
+        assert_eq!(with("en_US", "de_DE en_US", "de_DE", "off"), None);
     }
 
     #[test]

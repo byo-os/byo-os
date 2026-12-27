@@ -4,6 +4,7 @@
 
 mod art;
 mod board;
+mod dark;
 mod draw;
 mod layout;
 // It is shared with Solitaire, which needs more of it.
@@ -23,7 +24,7 @@ use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::pieces::{Files, Look, Pieces};
-use byo_kit::props::{get, has, number};
+use byo_kit::props::{get, has, number, toolbar_height};
 use byo_kit::settings::{Heard, Settings};
 use layout::Layout;
 use saved::{Best, Saved};
@@ -93,6 +94,8 @@ struct App {
 
     /// Of what is around the field
     space: (f64, f64),
+    /// How high the toolbar is, which themes can change
+    bar: f64,
     scale: f64,
     /// The window has said these.
     is_placed: bool,
@@ -137,12 +140,12 @@ impl App {
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Minefield", &settings::CARDS);
         settings.start(&out);
-        let mut pieces = Pieces::new(files, art::draw);
+        let mut pieces = Pieces::new(files, art::draw).with_dark(dark::draw);
         pieces.set_look(Look {
             is_dark: true,
             is_gray: false,
         });
-        let (width, height) = draw::window_size(size, layout::CELL);
+        let (width, height) = draw::window_size(size, layout::CELL, draw::BAR);
         let mut app = Self {
             out,
             settings,
@@ -156,6 +159,7 @@ impl App {
             has_questions: true,
             has_color: true,
             space: (width, height - draw::BAR - draw::HEAD),
+            bar: draw::BAR,
             // Until the window says how it is
             scale: 1.0,
             is_placed: false,
@@ -280,13 +284,14 @@ impl App {
 
     /// Make the window as large as the field needs, with cells as they were.
     fn fit(&mut self, cell: f64) {
-        let mut props = draw::least_props(self.board.size).to_vec();
+        let mut props = draw::limit_props(self.board.size, self.bar).to_vec();
         if self.is_floating {
-            let (width, height) = draw::window_size(self.board.size, cell.clamp(16.0, 48.0));
+            let cell = cell.clamp(16.0, 48.0);
+            let (width, height) = draw::window_size(self.board.size, cell, self.bar);
             let most = self.most.unwrap_or((f64::MAX, f64::MAX));
             let size = (width.min(most.0), height.min(most.1));
             props.extend(draw::size_props(size));
-            self.space = (size.0, size.1 - draw::BAR - draw::HEAD);
+            self.space = (size.0, size.1 - self.bar - draw::HEAD);
         }
         self.page(|page| page.patch("app-window", "w", &props));
     }
@@ -649,10 +654,19 @@ impl App {
     /// Returns whether to go on.
     fn update(&mut self, command: Command, now: Instant) -> bool {
         self.now = now;
+        let is_new = matches!(command, Command::Upsert { .. });
         match command {
             Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
                 if kind == "appearance" =>
             {
+                let bar = toolbar_height(&props, "toolbar-sm", is_new);
+                if let Some(bar) = bar.filter(|bar| *bar != self.bar) {
+                    // The cells stay as large as they are.
+                    let cell = self.layout().cell;
+                    self.bar = bar;
+                    self.fit(cell);
+                    self.draw();
+                }
                 if let Some(scheme) = get(&props, "color-scheme") {
                     self.set_look(scheme != "light");
                     self.draw();

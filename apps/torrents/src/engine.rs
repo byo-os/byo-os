@@ -13,6 +13,7 @@ use std::time::{Duration, Instant};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
+use byo_kit::component::{self, Component, Manager, Package};
 use serde_json::{Value, json};
 
 use crate::model::{DETAILS, Details, FIELDS, Torrent, is_hash};
@@ -96,60 +97,29 @@ pub enum Said {
     Ended,
 }
 
-/// Where programs are that aren't in the `PATH` of a desktop
-const FOLDERS: [&str; 7] = [
-    "/usr/bin",
-    "/usr/sbin",
-    "/usr/local/bin",
-    "/usr/local/sbin",
-    "/opt/homebrew/bin",
-    "/opt/local/bin",
-    "/home/linuxbrew/.linuxbrew/bin",
-];
-
-fn find() -> Option<PathBuf> {
-    let paths = std::env::var_os("PATH").unwrap_or_default();
-    let paths: Vec<_> = std::env::split_paths(&paths).collect();
-    let all = paths.into_iter().chain(FOLDERS.map(PathBuf::from));
-    all.filter(|p| p.is_absolute())
-        .map(|p| p.join(PROGRAM))
-        .find(|p| p.is_file())
-}
-
-/// How to install it here: a command, and what else there is to know
-pub fn how_to_install() -> (&'static str, &'static str) {
-    if cfg!(target_os = "macos") {
-        return ("brew install transmission-cli", "This needs Homebrew.");
-    }
-    how_on(&fs::read_to_string("/etc/os-release").unwrap_or_default())
-}
-
-fn how_on(release: &str) -> (&'static str, &'static str) {
-    let get = |key: &str| {
-        let line = release.lines().find_map(|l| l.strip_prefix(key));
-        line.and_then(|l| l.strip_prefix('='))
-            .unwrap_or_default()
-            .trim_matches('"')
-    };
-    let mut names = get("ID").split(' ').chain(get("ID_LIKE").split(' '));
-    let known = names.find_map(|name| match name {
-        "debian" | "ubuntu" => Some((
-            "sudo apt install transmission-daemon",
-            "This also starts one for the whole computer, which isn’t used here. To turn that off: \
-             sudo systemctl disable --now transmission-daemon",
-        )),
-        "fedora" | "rhel" => Some(("sudo dnf install transmission-daemon", "")),
-        "arch" => Some(("sudo pacman -S transmission-cli", "")),
-        "suse" | "opensuse" => Some(("sudo zypper install transmission-daemon", "")),
-        "alpine" => Some(("sudo apk add transmission-daemon", "")),
-        "nixos" => Some(("nix profile install nixpkgs#transmission_4", "")),
-        _ => None,
-    });
-    known.unwrap_or((
-        "transmission-daemon",
-        "Install the package with this program, which is called that or “transmission-cli”.",
-    ))
-}
+/// Where it is from. It has no programs to download for Linux, and only an app for macOS, so package managers have to do it.
+pub static COMPONENT: Component = Component {
+    name: "Transmission",
+    why: "Torrents uses this free program to download and share. It runs on its own, and only for this app.",
+    from: "transmissionbt.com",
+    license: "GPL 2 or 3",
+    size: "",
+    download: None,
+    packages: &[
+        Package {
+            manager: Manager::Apt,
+            name: "transmission-daemon",
+            note: "This also starts one for the whole computer, which isn’t used here. To turn that off: \
+                   sudo systemctl disable --now transmission-daemon",
+        },
+        Package::new(Manager::Dnf, "transmission-daemon"),
+        Package::new(Manager::Pacman, "transmission-cli"),
+        Package::new(Manager::Zypper, "transmission-daemon"),
+        Package::new(Manager::Apk, "transmission-daemon"),
+        Package::new(Manager::Brew, "transmission-cli"),
+        Package::new(Manager::Nix, "transmission_4"),
+    ],
+};
 
 /// What Transmission reads when it starts. Newer versions write the names with other lines in them, and read both.
 fn settings(options: &Options, port: u16, password: &str) -> Value {
@@ -318,7 +288,7 @@ pub fn run(folder: &Path, mut options: Options, wishes: &Receiver<Wish>, say: im
     // What was wanted before it runs
     let mut early = Vec::new();
     loop {
-        let result = match find() {
+        let result = match component::program(PROGRAM) {
             None => Err(Said::Missing),
             Some(program) => Daemon::start(&program, folder, &options)
                 .map_err(|e| Said::Failed(format!("Transmission doesn’t start: {e}"))),
@@ -642,14 +612,5 @@ mod tests {
         // Nothing answers there.
         assert!(Daemon::left_over(&folder).is_none());
         fs::remove_dir_all(&folder).unwrap();
-    }
-
-    #[test]
-    fn installing_it() {
-        let ubuntu = "NAME=\"Ubuntu\"\nID=ubuntu\nID_LIKE=debian\n";
-        assert!(how_on(ubuntu).0.starts_with("sudo apt"));
-        let suse = "ID=\"opensuse-tumbleweed\"\nID_LIKE=\"opensuse suse\"";
-        assert!(how_on(suse).0.starts_with("sudo zypper"));
-        assert_eq!(how_on("").0, "transmission-daemon");
     }
 }

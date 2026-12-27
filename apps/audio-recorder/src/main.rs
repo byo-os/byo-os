@@ -6,6 +6,7 @@ mod export;
 mod library;
 mod record;
 mod settings;
+mod undo;
 mod wav;
 mod wave;
 
@@ -22,10 +23,11 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::uri;
+use byo_kit::{context, share, uri};
 
 use crate::library::Recording;
 use crate::record::{Quality, Recorder, Said};
+use crate::undo::Step;
 use crate::wave::{End, Selection};
 
 const APP: &str = "org.byo.AudioRecorder";
@@ -51,8 +53,8 @@ enum Input {
     Said(Said),
     Inputs(Vec<sound::Input>),
     Peaks(PathBuf, Vec<f32>),
-    /// The one with this path was cut.
-    Cut(PathBuf, Result<(), String>),
+    /// The one with this path was cut to this part, and where the whole one is now. It may be done again.
+    Cut(PathBuf, Selection, bool, Result<PathBuf, String>),
     /// The one with this number
     Exported(u64, Result<(), String>),
 }
@@ -79,6 +81,8 @@ struct Playing {
     is_playing: bool,
     /// In seconds
     position: f64,
+    /// It isn't where it would be by itself, so nothing should move there.
+    has_jumped: bool,
     /// It can't be played, and why
     error: String,
 }
@@ -119,6 +123,8 @@ struct App {
     /// It is being cut.
     is_cutting: bool,
     held: Option<Held>,
+    /// What can be undone
+    history: undo::History,
     /// What went wrong, until something else is done
     problem: String,
     inputs: Vec<sound::Input>,
@@ -165,6 +171,7 @@ impl App {
             selection: None,
             is_cutting: false,
             held: None,
+            history: undo::History::default(),
             problem: String::new(),
             inputs: Vec::new(),
             exports: Vec::new(),
@@ -284,7 +291,18 @@ impl App {
         self.peaks.clear();
         self.selection = None;
         self.held = None;
-        let Some(path) = self.current().map(|r| r.path.clone()) else {
+        let path = self.current().map(|r| r.path.clone());
+        // What the window is about
+        let shown = val(
+            "path",
+            path.as_ref()
+                .map(|p| p.to_string_lossy())
+                .unwrap_or_default(),
+        );
+        if self.is_open {
+            self.page(|page| page.patch("app-window", "w", &[shown]));
+        }
+        let Some(path) = path else {
             return;
         };
         let number = self.number();
@@ -323,6 +341,7 @@ impl App {
             return;
         };
         self.playing.position = to.clamp(0.0, length);
+        self.playing.has_jumped = true;
         let position = format!("{:.2}", self.playing.position);
         self.say("seek", &[val("position", position)]);
         self.draw();
@@ -337,6 +356,7 @@ impl App {
         if self.held != Some(Held::Position)
             && let Some(position) = byo_kit::props::number(props, "position")
         {
+            self.playing.has_jumped = (position - self.playing.position).abs() > 1.5;
             self.playing.position = position;
         }
         if kind == "state" {
@@ -413,6 +433,7 @@ impl App {
                 for old in self.titles.values_mut().filter(|p| **p == path) {
                     old.clone_from(&new);
                 }
+                self.history.moved(&path, &new);
                 self.reload();
                 if self.chosen.as_ref() == Some(&path) {
                     self.choose(Some(new));
@@ -431,30 +452,49 @@ impl App {
             self.selection = None;
             return;
         }
+        self.trim(path, selection, false);
+    }
+
+    /// `is_again` if that was undone before.
+    fn trim(&mut self, path: PathBuf, part: Selection, is_again: bool) {
         self.say("pause", &[]);
         self.is_cutting = true;
         let sender = self.sender.clone();
         std::thread::spawn(move || {
             // The whole one can still be had from there.
+            let mut whole = PathBuf::new();
             let keep = |path: &Path| {
-                let copy = path.with_extension("whole.wav");
-                std::fs::copy(path, &copy)?;
-                trash::put(&copy).map(drop)
+                whole = undo::keep(path)?;
+                Ok(())
             };
-            let result = library::cut(&path, selection.start, selection.end, keep);
-            let result = result.map_err(|e| e.to_string());
-            let _ = sender.send(Input::Cut(path, result));
+            let result = library::cut(&path, part.start, part.end, keep);
+            let result = result.map(|()| whole).map_err(|e| e.to_string());
+            let _ = sender.send(Input::Cut(path, part, is_again, result));
         });
     }
 
-    fn delete(&mut self) {
+    /// Move what is chosen to the trash.
+    fn put_away(&mut self, is_again: bool) {
         let Some(path) = self.chosen.clone() else {
             return;
         };
         let at = self.recordings.iter().position(|r| r.path == path);
-        if let Err(e) = trash::put(&path) {
-            self.problem = format!("This can't be moved to the trash: {e}");
-            return;
+        let trashed = match trash::put(&path) {
+            Ok(trashed) => trashed,
+            Err(e) => {
+                self.problem = format!("This can't be moved to the trash: {e}");
+                return;
+            }
+        };
+        let part = self.selection;
+        let step = Step::Deleted {
+            path,
+            trashed,
+            part,
+        };
+        match is_again {
+            true => self.history.undo.push(step),
+            false => self.history.done(step),
         }
         self.reload();
         // The one after it is there now.
@@ -484,9 +524,8 @@ impl App {
         let Some(path) = &self.chosen else {
             return;
         };
-        let mut props = vec![val("parent", "w"), val("paths", path.to_string_lossy())];
-        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        self.page(|page| page.put("share", "share", &props));
+        let what = vec![val("paths", path.to_string_lossy())];
+        self.page(|page| share::ask("share", "w", what, seat, page));
     }
 
     fn export(&mut self, to: &str, filter: &str) {
@@ -724,7 +763,10 @@ impl App {
                     .batch(|em| em.request("launch", seq, "apps:byo-explorer", &paths));
             }
             "copy" => self.copy(seat),
-            "delete" => self.delete(),
+            "delete" => self.put_away(false),
+            "undo" | "redo" if !self.can_undo(name) => return false,
+            "undo" => self.undo(),
+            "redo" => self.redo(),
             "return" => self.choose(None),
             "hide-problem" => self.problem.clear(),
             "toolbar" => {
@@ -759,7 +801,8 @@ impl App {
         let found =
             items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
         if let Some((name, _, keys)) = found
-            && !(is_in_field && (!keys.contains("Ctrl") || *name == "delete"))
+            && !(is_in_field
+                && (!keys.contains("Ctrl") || ["delete", "undo", "redo"].contains(name)))
         {
             return self.act(name, seat);
         }
@@ -821,6 +864,26 @@ impl App {
                 self.choose(path);
             }
             ("list", "open") => return self.act("play", seat),
+            // The list has chosen it already.
+            ("list-box", "pointerdown") => {
+                let is_one = get(props, "target").is_some_and(|t| local(t).starts_with("item-"));
+                if get(props, "button") != Some("2") || !is_one || self.current().is_none() {
+                    return false;
+                }
+                let can = self.live.is_none();
+                self.page(|page| {
+                    let all = [
+                        ("rename", "Rename", can),
+                        ("export", "Export…", can),
+                        ("share", share::LABEL, can),
+                        ("show", "Show in Files", can),
+                        ("-", "", true),
+                        ("delete", "Move to trash", can),
+                    ];
+                    context::open("popup", props, &all, page);
+                });
+            }
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
             ("list", "dragstart") => {
                 self.drag(number(props, "index").unwrap_or(0.0) as usize, seat);
             }
@@ -847,7 +910,7 @@ impl App {
                 self.draw();
             }
             _ => match (id.split_once('-'), kind) {
-                (Some(("do" | "menu", name)), "press" | "activate") => {
+                (Some(("do" | "menu" | "pop", name)), "press" | "activate") => {
                     return self.act(name, seat);
                 }
                 (Some(("title", number)), "change") => {
@@ -929,13 +992,21 @@ impl App {
                     self.draw();
                 }
             }
-            Input::Cut(path, result) => {
+            Input::Cut(path, part, is_again, result) => {
                 self.is_cutting = false;
                 self.reload();
-                if let Err(e) = result {
-                    self.problem = format!("This can't be cut: {e}");
-                } else if self.chosen.as_ref() == Some(&path) {
-                    self.load();
+                match result {
+                    Err(e) => self.problem = format!("This can't be cut: {e}"),
+                    Ok(whole) => {
+                        if self.chosen.as_ref() == Some(&path) {
+                            self.load();
+                        }
+                        let step = Step::Trimmed { path, whole, part };
+                        match is_again {
+                            true => self.history.undo.push(step),
+                            false => self.history.done(step),
+                        }
+                    }
                 }
                 self.draw();
             }

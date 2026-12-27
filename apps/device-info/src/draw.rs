@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
+use byo_kit::split::{self, Panes};
 
 use crate::model::{Group, Line, SECTIONS, Shown, place_of};
 use crate::{APP, App};
@@ -89,7 +90,7 @@ pub fn window(page: &mut Page) {
         val("width", "860"),
         val("height", "600"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "380"),
         val("min-height", "320"),
     ];
@@ -103,21 +104,23 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
-            page.view("side", "hidden", |page| {
-                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
+            let side = |page: &mut Page| {
+                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
                 page.view("side-top", class, |_| ());
-                let list = [
-                    val("count", "0"),
-                    val("item-height", "34"),
-                    val("class", "w-full flex-1 min-h-0"),
+                let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+                page.put("source-list", "sections", &list);
+            };
+            split::split(page, APP, SIDE as u32, side, |page| {
+                let props = [
+                    val("class", "@container w-full flex-1 min-h-0 flex-col"),
+                    val("events", "resize"),
                 ];
-                page.put("list-view", "sections", &list);
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar", &bar);
-                page.view("stage", "w-full flex-1 min-h-0 flex-col", |_| ());
+                page.put_with("view", "right", &props, |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar", &bar);
+                    page.view("stage", "w-full flex-1 min-h-0 flex-col", |_| ());
+                });
             });
         });
     });
@@ -163,34 +166,9 @@ pub fn all(
         true => (!app.is_in_page, app.is_in_page),
         false => (true, true),
     };
-    let class = match (has_side, has_stage) {
-        (false, _) => "hidden".to_owned(),
-        (_, false) => "w-full h-full flex-col bg-raised rounded-concentric".to_owned(),
-        _ => format!(
-            "w-[{SIDE}px] h-full shrink-0 flex-col border-r border-line-faint bg-raised \
-             rounded-l-concentric"
-        ),
-    };
-    look.patch("view", "side", &[val("class", class)], page);
-    // The buttons of the window are over the side, if it is there.
-    let right = [
-        val(
-            "class",
-            match has_stage {
-                true => "@container flex-1 min-w-0 h-full flex-col",
-                false => "hidden",
-            },
-        ),
-        val(
-            "safe-corners",
-            match has_side {
-                true => "0 inherit inherit inherit",
-                false => "inherit",
-            },
-        ),
-    ];
-    look.patch("view", "right", &right, page);
-    let new = bar(app, shown, has_side);
+    let panes = Panes::of(has_side, has_stage);
+    split::show(page, panes);
+    let new = split::with_toggle(bar(app, shown, has_side), panes);
     look.bar.update_in("toolbar", "bar", new, page);
     look.top.update("side-top", top(app), page);
     side(look, app, sections, page);
@@ -288,28 +266,22 @@ fn side(look: &mut Look, app: &App, sections: &[(&'static str, Vec<Group>)], pag
         val("count", sections.len().to_string()),
         val("selected", at.map_or(String::new(), |i| i.to_string())),
     ];
-    look.patch("list-view", "sections", &props, page);
+    look.patch("source-list", "sections", &props, page);
     // There are only a few, so all of them are there.
     let items = sections.iter().enumerate().map(|(i, (name, _))| {
         let (_, title, icon) = SECTIONS[place_of(name).unwrap_or(0)];
-        Part::new("list-item", format!("section-{name}"), |id, page| {
-            let class = "w-full h-full flex-row items-center px-3 gap-2.5";
-            let props = [val("index", i.to_string()), val("class", class)];
-            page.put_with("list-item", id, &props, |page| {
-                let icon = [
-                    val("name", icon),
-                    val("size", "18"),
-                    val("class", "shrink-0"),
-                ];
-                page.put("icon", &format!("{id}-i"), &icon);
-                let class = "text-sm text-fg truncate flex-1 min-w-0";
-                page.text(&format!("{id}-t"), title, class);
-            });
+        Part::new("source-item", format!("section-{name}"), |id, page| {
+            let props = [
+                val("index", i.to_string()),
+                val("icon", icon),
+                val("label", title),
+            ];
+            page.put("source-item", id, &props);
         })
     });
     let items = items.collect();
     look.sections
-        .update_in("list-view", "sections", items, page);
+        .update_in("source-list", "sections", items, page);
 }
 
 fn stage(
@@ -431,9 +403,14 @@ fn item(index: usize, line: &Line, shown: &[Shown], list: &str) -> Part {
     })
 }
 
-/// How many characters of a value fit next to its label
-pub fn fitting(width: f64, is_narrow: bool) -> usize {
-    let width = if is_narrow { width } else { width - SIDE };
+/// How many characters of a value fit next to its label. `rest` is the width of what is next to the sidebar, if that is
+/// known.
+pub fn fitting(width: f64, rest: f64, is_narrow: bool) -> usize {
+    let width = match (rest > 0.0, is_narrow) {
+        (true, _) => rest,
+        (_, true) => width,
+        _ => width - SIDE,
+    };
     let label = if width < 512.0 { 112.0 } else { 192.0 };
     // Two paddings and the gap. Most letters are narrower than this.
     let space = width - label - 64.0;

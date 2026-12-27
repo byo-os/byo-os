@@ -11,7 +11,9 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
 
-use crate::parts::{button, card, plain_row, row, switch};
+use crate::parts::{
+    app_icon, button, card, card_with_note, icon, label, plain_row, row_with_icon, switch,
+};
 
 pub const NAME: &str = "privacy";
 
@@ -53,6 +55,25 @@ fn ago(at: i64, now: i64) -> String {
         n @ ..60 => some(n, "a minute", "minutes"),
         n @ ..1440 => some(n / 60, "an hour", "hours"),
         n => some(n / 1440, "a day", "days"),
+    }
+}
+
+/// The notes say what an app can do that has asked: "It can read …". Here they are below a heading.
+fn what_it_does(note: &str) -> String {
+    let note = note.strip_suffix('.').unwrap_or(note);
+    let what = note.strip_prefix("It can ").unwrap_or(note);
+    let what = what.replacen("It gets ", "get ", 1);
+    let mut letters = what.chars();
+    let first = letters.next().map(|c| c.to_uppercase().to_string());
+    first.unwrap_or_default() + letters.as_str()
+}
+
+/// That of the app that something is about, if it isn't clear already
+fn icon_of(object: &Object, has_icon: bool) -> String {
+    let app = text(object, "app");
+    match has_icon {
+        true => app_icon(app.strip_prefix("app-").unwrap_or(app)),
+        false => String::new(),
     }
 }
 
@@ -150,19 +171,26 @@ impl Privacy {
 
     fn draw_permissions(&self, choices: &[&Object], page: &mut Page) {
         for permission in self.permissions() {
-            self.draw_permission(permission, choices, page);
+            self.draw_permission(permission, choices, false, page);
         }
         self.draw_sandboxes(page);
+        self.draw_others(choices, page);
     }
 
     /// Only who may do one thing, for the page that is about it
     pub fn draw_one(&self, name: &str, page: &mut Page) {
         if let Some(permission) = self.permission(name) {
-            self.draw_permission(permission, &self.choices(), page);
+            self.draw_permission(permission, &self.choices(), true, page);
         }
     }
 
-    fn draw_permission(&self, permission: &Object, choices: &[&Object], page: &mut Page) {
+    fn draw_permission(
+        &self,
+        permission: &Object,
+        choices: &[&Object],
+        is_alone: bool,
+        page: &mut Page,
+    ) {
         let id = local(permission);
         let name = id.strip_prefix("permission-").unwrap_or(id);
         let its = choices.iter().filter(|c| text(c, "permission") == name);
@@ -171,24 +199,43 @@ impl Privacy {
         if its.is_empty() && is(permission, "sandbox") {
             return;
         }
-        card(id, text(permission, "label"), page, |page| {
-            let note = text(permission, "note");
-            plain_row(&format!("{id}-about"), page, |page| {
-                page.view(
-                    &format!("{id}-texts"),
-                    "w-full flex flex-col gap-2",
-                    |page| {
-                        page.text(&format!("{id}-note"), note, "text-xs skin-form-note");
-                        if its.is_empty() {
-                            let none = "No app has asked for this.";
-                            page.text(&format!("{id}-none"), none, "text-sm text-fg-muted");
-                        }
-                    },
-                );
-            });
+        // Those that nobody has asked for are together at the end.
+        if its.is_empty() && !is_alone {
+            return;
+        }
+        let what = what_it_does(text(permission, "note"));
+        card_with_note(id, text(permission, "label"), &what, page, |page| {
+            if its.is_empty() {
+                plain_row(&format!("{id}-none-row"), page, |page| {
+                    let none = "No app has asked for this";
+                    page.text(&format!("{id}-none"), none, "text-sm text-fg-muted");
+                });
+            }
             for choice in its {
                 let app = self.name(text(choice, "app"));
-                self.draw_choice(choice, &app, page);
+                self.draw_choice(choice, &app, true, page);
+            }
+        });
+    }
+
+    /// What apps could ask for, but none has yet
+    fn draw_others(&self, choices: &[&Object], page: &mut Page) {
+        let mut others = self.permissions();
+        others.retain(|p| {
+            let name = local(p).strip_prefix("permission-").unwrap_or_default();
+            !is(p, "sandbox") && !choices.iter().any(|c| text(c, "permission") == name)
+        });
+        if others.is_empty() {
+            return;
+        }
+        let note = "They are asked for when an app needs them for the first time.";
+        card_with_note("others", "Not asked for yet", note, page, |page| {
+            for permission in others {
+                let what = what_it_does(text(permission, "note"));
+                let id = format!("other-{}", local(permission));
+                plain_row(&id, page, |page| {
+                    label(&id, text(permission, "label"), &what, page);
+                });
             }
         });
     }
@@ -220,18 +267,23 @@ impl Privacy {
             let its: Vec<_> = its.collect();
             let program = its.first().copied().copied().or(self.sandbox(app));
             let program = program.map(|o| text(o, "program")).unwrap_or_default();
-            card(&format!("of-{app}"), &self.name(app), page, |page| {
-                plain_row(&format!("of-{app}-about"), page, |page| {
-                    let class = "text-xs text-fg-faint break-words";
-                    page.text(&format!("of-{app}-p"), &cut(program, 200), class);
+            let short = app.strip_prefix("app-").unwrap_or(app);
+            let is_installed = self.tree.get(&format!("apps:{short}")).is_some();
+            card(&format!("of-{app}"), "", page, |page| {
+                let id = format!("of-{app}-about");
+                plain_row(&id, page, |page| {
+                    icon(&format!("{id}-i"), &app_icon(short), page);
+                    // Which file it is only matters if nobody knows it.
+                    let note = if is_installed { "" } else { &cut(program, 200) };
+                    label(&id, &self.name(app), note, page);
                 });
                 for choice in its {
                     let permission = self.permission(text(choice, "permission"));
                     let label = permission.map(|p| text(p, "label")).unwrap_or_default();
-                    self.draw_choice(choice, label, page);
+                    self.draw_choice(choice, label, false, page);
                 }
                 if let Some(sandbox) = self.sandbox(app) {
-                    self.draw_sandbox(sandbox, "Sandbox", page);
+                    self.draw_sandbox(sandbox, "Sandbox", false, page);
                 }
             });
         }
@@ -243,19 +295,16 @@ impl Privacy {
             return;
         }
         all.sort_by_cached_key(|s| self.name(text(s, "app")).to_lowercase());
-        card("sandboxes", "Sandboxes", page, |page| {
-            let note = "Apps in a sandbox only get to their own files, and to nothing else that isn't \
-                        allowed above.";
-            plain_row("sandboxes-about", page, |page| {
-                page.text("sandboxes-note", note, "text-xs skin-form-note");
-            });
+        let note = "Apps in a sandbox only get to their own files, and to nothing else that isn't allowed \
+                    above.";
+        card_with_note("sandboxes", "Sandboxes", note, page, |page| {
             for sandbox in all {
-                self.draw_sandbox(sandbox, &self.name(text(sandbox, "app")), page);
+                self.draw_sandbox(sandbox, &self.name(text(sandbox, "app")), true, page);
             }
         });
     }
 
-    fn draw_choice(&self, choice: &Object, label: &str, page: &mut Page) {
+    fn draw_choice(&self, choice: &Object, label: &str, has_icon: bool, page: &mut Page) {
         let id = local(choice);
         let permission = self.permission(text(choice, "permission"));
         let is_once = permission.is_some_and(|p| is(p, "once"));
@@ -272,7 +321,8 @@ impl Privacy {
         }
         let may_ask = allowed == "false" && !is_once && !is(choice, "ours");
         let is_outside = permission.is_some_and(|p| is(p, "sandbox"));
-        row(id, label, &notes.join(" · "), page, |page| {
+        let icon = icon_of(choice, has_icon);
+        row_with_icon(id, &icon, label, &notes.join(" · "), page, |page| {
             if may_ask && !is_outside {
                 button(&format!("ask-{id}"), "Ask again", "ghost", page);
             }
@@ -281,7 +331,7 @@ impl Privacy {
         self.draw_change(id, page);
     }
 
-    fn draw_sandbox(&self, sandbox: &Object, label: &str, page: &mut Page) {
+    fn draw_sandbox(&self, sandbox: &Object, label: &str, has_icon: bool, page: &mut Page) {
         let id = local(sandbox);
         let is_wanted = text(sandbox, "wanted") != "false";
         let lacks = describe_lacks(text(sandbox, "lacks"));
@@ -292,7 +342,10 @@ impl Privacy {
             "none" => "This computer can't have sandboxes, so it can reach everything".to_owned(),
             _ => "From when it starts the next time".to_owned(),
         };
-        row(id, label, &note, page, |page| switch(id, is_wanted, page));
+        let icon = icon_of(sandbox, has_icon);
+        row_with_icon(id, &icon, label, &note, page, |page| {
+            switch(id, is_wanted, page)
+        });
         self.draw_change(id, page);
     }
 

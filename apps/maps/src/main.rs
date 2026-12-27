@@ -53,7 +53,7 @@ use gpu::Shot;
 use handover::Formats;
 use labels::{Labels, Wanted as WantedLabels};
 use loader::{Content, Kind, Loader, News, Server};
-use motion::Mover;
+use motion::{Mover, Spin};
 use paint::{Look as Drawing, Part};
 use painters::{Painted, Painters};
 use saved::Saved;
@@ -102,6 +102,8 @@ const STEP: f64 = 80.0;
 /// How far keys and menus turn and tilt the map, in degrees
 const TURN: f64 = 15.0;
 const TILT: f64 = 10.0;
+/// How far the button for it does
+const LEAN: f64 = 50.0;
 /// The color of a route until we know the one that people have chosen
 const ACCENT: [u8; 3] = [0x3b, 0x82, 0xf6];
 const HERE: &str = "Where I am";
@@ -195,6 +197,8 @@ struct Maps {
     pressed: Option<(f64, f64)>,
     /// Where that was last. Buttons in front of the map don't count.
     last_press: Option<(f64, f64)>,
+    /// Someone holds the compass.
+    spin: Option<Spin>,
     /// The menu comes when the button is released, unless the map was turned with it.
     opens_popup: bool,
     /// What the menu is about
@@ -261,6 +265,7 @@ struct Maps {
     side_height: f64,
     /// The same for the toolbar
     bar_height: f64,
+    is_fullscreen: bool,
     selected: Option<usize>,
     range: (usize, usize),
     /// What the list and the views around the map were told last
@@ -333,6 +338,7 @@ impl Maps {
             requests: 0,
             pressed: None,
             last_press: None,
+            spin: None,
             opens_popup: false,
             point: None,
             saved,
@@ -377,6 +383,7 @@ impl Maps {
             is_side_hidden: false,
             side_height: 0.0,
             bar_height: 0.0,
+            is_fullscreen: false,
             selected: None,
             range: (0, 0),
             list: None,
@@ -1734,6 +1741,7 @@ impl Maps {
             }
             "tilt-more" => return self.turn((0.0, TILT)),
             "tilt-less" => return self.turn((0.0, -TILT)),
+            "tilt" => return self.lean(),
             "turn-left" => return self.turn((-TURN, 0.0)),
             "turn-right" => return self.turn((TURN, 0.0)),
             "north" => {
@@ -1809,6 +1817,17 @@ impl Maps {
     fn turn(&mut self, by: (f64, f64)) -> bool {
         if self.mover.can_turn {
             self.mover.turn_by(by.0, by.1);
+            self.draw_map();
+        }
+        self.mover.can_turn
+    }
+
+    /// To the side, or back to looking down. Returns whether that is possible.
+    fn lean(&mut self) -> bool {
+        if self.mover.can_turn {
+            let goal = self.mover.goal();
+            let pitch = if goal.pitch > 0.0 { 0.0 } else { LEAN };
+            self.mover.turn_to(goal.bearing, pitch);
             self.draw_map();
         }
         self.mover.can_turn
@@ -1901,11 +1920,63 @@ impl Maps {
         self.draw_map();
     }
 
+    /// Whether that is between the buttons of the toolbar, where the window is dragged and not the map. In the full
+    /// screen, there is nothing to drag.
+    fn is_in_bar(&self, at: (f64, f64)) -> bool {
+        at.1 < self.bar_height && !self.is_fullscreen
+    }
+
+    /// The pointer on the compass, which turns with it, and the map does, too. A click makes both as they usually are.
+    /// Returns the same as for the map.
+    fn hold_compass(&mut self, kind: &str, props: &[Prop], at: (f64, f64)) -> (bool, bool) {
+        let middle = draw::COMPASS / 2.0;
+        let from_middle = (at.0 - middle, at.1 - middle);
+        match kind {
+            "pointerdown" => {
+                if !self.mover.can_turn || get(props, "button").unwrap_or("0") != "0" {
+                    return (false, false);
+                }
+                self.mover.grab_to_turn(at);
+                self.spin = Some(Spin::new(from_middle));
+                return (true, true);
+            }
+            "pointermove" => {
+                let Some(spin) = &mut self.spin else {
+                    return (false, false);
+                };
+                if let Some(turned) = spin.turn(from_middle) {
+                    self.mover.spin(turned);
+                    self.draw_map();
+                }
+            }
+            "pointerup" => {
+                let Some(spin) = self.spin.take() else {
+                    return (false, false);
+                };
+                if spin.is_click {
+                    self.mover.stop();
+                    self.turn_to_north();
+                } else {
+                    self.mover.end_spin();
+                }
+                self.draw_map();
+            }
+            "pointercancel" => {
+                self.spin = None;
+                self.mover.stop();
+            }
+            _ => {}
+        }
+        (true, false)
+    }
+
     /// The pointer on the map. Returns whether it was handled, and whether it is needed until it is
     /// released.
     fn point_at(&mut self, kind: &str, props: &[Prop], at: (f64, f64)) -> (bool, bool) {
         let now = self.now();
         match kind {
+            // The window gets it then.
+            "pointerdown" if self.is_in_bar(at) => return (false, false),
             "pointerdown" => match get(props, "button").unwrap_or("0") {
                 button @ ("0" | "2")
                     if self.mover.can_turn && (button == "2" || has(props, "mod-ctrl")) =>
@@ -2069,6 +2140,7 @@ impl Maps {
             ("main", "activate") => self.page(|page| page.message("activate", "w", &[])),
             ("main", "quit") | ("w", "close") => self.is_over = true,
             ("w", "configure") => {
+                self.is_fullscreen = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", "w", &size));
@@ -2110,7 +2182,9 @@ impl Maps {
                 self.draw_map();
             }
             // The buttons in front of the map can be pressed twice, too.
-            ("map", "dblclick") if !self.was_pressed_at(point) => return (false, false),
+            ("map", "dblclick") if self.is_in_bar(point) || !self.was_pressed_at(point) => {
+                return (false, false);
+            }
             ("map", "dblclick") => {
                 self.mover.zoom_step(!has(props, "mod-shift"), point);
                 self.draw_map();
@@ -2154,7 +2228,7 @@ impl Maps {
                 }
             }
             ("list", "open") => {}
-            ("do-compass", "pointerdown") => return (self.act("north", seat), false),
+            ("do-compass", _) => return self.hold_compass(kind, props, point),
             ("link-credit", "pointerdown") => return (self.open_link(COPYRIGHT), false),
             ("link-fix", "pointerdown") => return (self.open_link(FIX), false),
             _ => match (id.split_once('-'), kind) {

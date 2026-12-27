@@ -1,7 +1,8 @@
 //! What pages are made of: cards with rows, and the controls in them.
 
 pub use byo_kit::form::{
-    card, label, plain_row, row, row_with_icon, select_as_wide, switch, wide_row, with_own,
+    card, card_with_note, label, plain_row, row, row_with_icon, select_as_wide, switch, wide_row,
+    with_own,
 };
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
@@ -20,6 +21,11 @@ pub fn icon(id: &str, names: &str, page: &mut Page) {
         val("class", "flex-none"),
     ];
     page.put("icon", id, &props);
+}
+
+/// That of an app, whose name is that of its `application` object
+pub fn app_icon(name: &str) -> String {
+    format!("app:{name} sf:app.fill fd:application-x-executable")
 }
 
 pub fn button(id: &str, label: &str, variant: &str, page: &mut Page) {

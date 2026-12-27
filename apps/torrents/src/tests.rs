@@ -1,6 +1,7 @@
 use std::sync::mpsc::Receiver;
 
 use byo::parser::parse;
+use byo_kit::component::Way;
 use byo_kit::out::test_out;
 
 use super::*;
@@ -251,12 +252,37 @@ fn removing() {
 #[test]
 fn without_transmission() {
     let mut t = Test::new();
+    t.app.installer.way = Way::Type(&engine::COMPONENT.packages[0]);
     let out = t.said(Said::Missing);
     has(&out, "Transmission isn’t installed");
     has(&out, "+button do-copy-command");
+    has(&t.send("!press 0 do-copy-command"), "+clipboard copy1");
     has(&t.send("!press 0 do-again"), "Transmission starts…");
     assert_eq!(t.wishes(), [Wish::Again]);
     has(&t.said(Said::Failed("no <port>".into())), "no <port>");
+}
+
+#[test]
+fn installing_transmission() {
+    let mut t = Test::new();
+    let brew = &engine::COMPONENT.packages[5];
+    assert_eq!(brew.command(), "brew install transmission-cli");
+    t.app.installer.way = Way::Brew("/opt/homebrew/bin/brew".into(), brew);
+    has(&t.said(Said::Missing), "+button do-get-component");
+    let out = t.send("!press 0 do-get-component");
+    has(&out, "+task component-task");
+    has(&out, "+button do-stop-component");
+    // It goes on without a window.
+    t.send("!close 0 w");
+    assert!(!t.app.is_ending);
+    t.app.open();
+    t.wishes();
+    let what = component::What::Ended(Ok(()));
+    t.app.heard(component::News { run: 1, what });
+    has(&(t.take)(), "-task component-task");
+    assert_eq!(t.wishes(), [Wish::Again]);
+    // It is there now, but something else is wrong.
+    has(&t.said(Said::Failed("no port".into())), "no port");
 }
 
 #[test]

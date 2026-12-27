@@ -1,8 +1,13 @@
 //! “Windows”: their buttons, and what the corners of the screen do. `byo-windows` reads that.
 
+use byo::Prop;
+use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
+use byo_kit::props::get;
 
-use crate::parts::{card, mark, picture, plain_row, row, screen, select, select_as_wide, wide_row};
+use crate::parts::{
+    card, card_with_note, mark, picture, plain_row, row, screen, select, select_as_wide, wide_row,
+};
 use crate::settings::Settings;
 
 const ACTIONS: &str = "none=Nothing\nwindows=All windows\napp-windows=App windows\ndesktop=Desktop";
@@ -19,20 +24,70 @@ const CORNERS: [[(&str, &str); 2]; 2] = [
     ],
 ];
 
-pub fn draw(settings: &Settings, page: &mut Page) {
+/// Where the buttons can be, and what that is called. The first one is only there with a theme.
+const SIDES: [(&str, &str); 4] = [
+    (USUAL, "As the theme says"),
+    ("left", "Left"),
+    ("right", "Right"),
+    ("split", "Both sides"),
+];
+const USUAL: &str = "usual";
+
+/// The one of [`SIDES`] that counts. What someone has chosen is in the domain `appearance`, as it counts
+/// more than the theme. Without that, and without a theme, it is what `byo-windows` reads.
+fn side(settings: &Settings, has_theme: bool) -> &str {
+    match settings.get("appearance-window-buttons") {
+        own @ ("left" | "right" | "split") => own,
+        _ if has_theme => USUAL,
+        _ => settings.get("windows-buttons"),
+    }
+}
+
+/// `theme` is the one that is on, if any. Returns what to change in the `appearance` object.
+pub fn event(
+    kind: &str,
+    id: &str,
+    theme: Option<&[Prop]>,
+    settings: &mut Settings,
+    out: &SharedOut,
+) -> Option<Prop> {
+    let name = id.strip_prefix("window-side-")?;
+    let (side, _) = SIDES.iter().find(|(side, _)| *side == name)?;
+    if kind != "pointerdown" {
+        return None;
+    }
+    // GTK and others read this one.
+    if matches!(*side, "left" | "right") {
+        settings.set("windows-buttons", side, out);
+    }
+    // As it is without a theme, it stays unset, so that a theme can still decide about it.
+    let is_usual = *side == USUAL || (theme.is_none() && *side == "left");
+    Some(match is_usual {
+        true => Prop::remove("window-buttons"),
+        false => val("window-buttons", *side),
+    })
+}
+
+/// `theme` is the one that is on, if any.
+pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     card("frames", "Windows", page, |page| {
         wide_row("window-buttons-r", "Buttons", "", page, |page| {
             page.view(
                 "window-sides",
                 "flex flex-row flex-wrap gap-3 pt-1",
                 |page| {
-                    let sides = [
-                        ("left", "Left", "justify-start"),
-                        ("right", "Right", "justify-end"),
-                    ];
-                    for (side, label, place) in sides {
-                        let is_chosen = settings.get("windows-buttons") == side;
-                        let id = format!("pick-windows-buttons-{side}");
+                    let chosen = side(settings, theme.is_some());
+                    let usual = theme.and_then(|t| get(t, "window-buttons"));
+                    for (side, label) in SIDES {
+                        let is_chosen = chosen == side;
+                        if theme.is_none() && !is_chosen && matches!(side, USUAL | "split") {
+                            continue;
+                        }
+                        let place = match side {
+                            USUAL => usual.unwrap_or("left"),
+                            side => side,
+                        };
+                        let id = format!("window-side-{side}");
                         picture(&id, label, "p-1.5", is_chosen, page, |page| {
                             window(&id, place, mark(is_chosen), page);
                         });
@@ -40,26 +95,27 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 },
             );
         });
-        let note = "To move them with a finger";
+        let note =
+            "In the full screen, for fingers: up shows all windows, sideways another desktop";
         row("window-handle-r", "Bar at the bottom", note, page, |page| {
             let options = "auto=With touch\nalways=Always\nnever=Never";
             let handle = settings.get("windows-handle");
             select("opt-windows-handle", options, handle, page);
         });
     });
-    card("corners", "Corners of the screen", page, |page| {
+    let note = "What the pointer does when it gets there";
+    card_with_note("corners", "Corners of the screen", note, page, |page| {
         plain_row("corners-r-row", page, |page| {
-            page.view("corners-all", "w-full flex flex-col gap-2", |page| {
-                let text = "What the pointer does when it gets there";
-                page.text("corners-r-label", text, "text-xs skin-form-note");
+            page.view("corners-all", "w-full flex flex-col", |page| {
                 draw_corners(settings, page);
             });
         });
     });
 }
 
-/// A window with its three buttons at one side
-fn window(id: &str, place: &str, color: &str, page: &mut Page) {
+/// A window with its three buttons at one side, or the first one at the other
+fn window(id: &str, side: &str, color: &str, page: &mut Page) {
+    let place = if side == "right" { "justify-end" } else { "" };
     let class = "w-full h-full rounded border border-line bg-surface flex flex-col overflow-clip";
     page.view(&format!("{id}-window"), class, |page| {
         let class = format!(
@@ -69,6 +125,9 @@ fn window(id: &str, place: &str, color: &str, page: &mut Page) {
             for i in 0..3 {
                 let class = format!("w-1 h-1 rounded-full {color}");
                 page.view(&format!("{id}-dot{i}"), &class, |_| ());
+                if side == "split" && i == 0 {
+                    page.view(&format!("{id}-space"), "flex-1", |_| ());
+                }
             }
         });
     });

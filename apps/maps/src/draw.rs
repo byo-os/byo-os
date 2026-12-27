@@ -101,8 +101,8 @@ fn choices(name: &str) -> &'static [(&'static str, &'static str)] {
     }
 }
 
-/// How large the compass is, and how far from the edges
-const COMPASS: f64 = 36.0;
+/// How large the compass and the button below it are, and how far from each other and the edges
+pub const COMPASS: f64 = 32.0;
 const SPACE: f64 = 8.0;
 
 const ABSOLUTE: &str = "absolute flex-row items-center justify-center rounded-full";
@@ -114,7 +114,7 @@ pub fn window(page: &mut Page) {
         val("width", "1000"),
         val("height", "680"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "360"),
         val("min-height", "360"),
     ];
@@ -148,15 +148,16 @@ pub fn window(page: &mut Page) {
                 page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
                 page.view("over", "hidden", |_| ());
                 page.view("compass", "absolute left-0 top-0 w-0 h-0", |_| ());
-                // Behind the buttons, so that one can read them on anything. It ends just below them.
-                let shade = "absolute left-0 top-0 w-full h-12 pointer-events-none bg-linear-to-b \
-                             from-control/70 via-control/70 via-67% to-control/0";
+                // Behind the buttons, so that one can read them on anything. It is half as high again as
+                // the bar, and fades below that.
+                let shade =
+                    "absolute left-0 top-0 w-full h-20 pointer-events-none skin-toolbar-shade";
                 page.view("shade", shade, |_| ());
-                // It is in the map, so what is between its buttons still is the map. Bubbles only mirror
-                // what comes before them.
+                // It is in the map, as bubbles only mirror what comes before them. What is between its buttons
+                // moves the window, as the map leaves that alone.
                 let place = [val("class", "hidden"), val("events", "resize")];
                 page.put_with("view", "bar-place", &place, |page| {
-                    let class = "w-full h-safe-top-or-13 px-safe-top-or-3";
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar";
                     let bar = [
                         val("name", APP),
                         val("window", "w"),
@@ -166,14 +167,6 @@ pub fn window(page: &mut Page) {
                     page.put("toolbar", "bar-top", &bar);
                 });
             });
-            // Next to the buttons of the window, wherever they are, it can be dragged.
-            for (name, class) in [
-                ("left", "left-0 pl-safe-top"),
-                ("right", "right-0 pr-safe-top"),
-            ] {
-                let class = format!("absolute top-0 h-safe-top {class}");
-                page.view(&format!("handle-{name}"), &class, |_| ());
-            }
             let place = [val("class", "hidden"), val("events", "resize")];
             page.put_with("view", "side-place", &place, |page| {
                 page.view("side", "hidden", |page| {
@@ -564,6 +557,14 @@ fn directions(maps: &Maps) -> Vec<Part> {
     all
 }
 
+/// About how many letters fit on the two lines that a step has, as nobody says how wide a text is
+fn most_letters(maps: &Maps) -> usize {
+    let width = if maps.is_narrow() { maps.width } else { SIDE };
+    // Without what is around them. Some of the first line is empty, if a long word doesn't fit there.
+    let line = (width - 24.0).max(95.0) / 9.5;
+    (line * 1.75) as usize
+}
+
 /// One step, large enough to see it at a glance
 fn follow(maps: &Maps) -> Vec<Part> {
     let Some((i, step)) = maps.step() else {
@@ -581,10 +582,13 @@ fn follow(maps: &Maps) -> Vec<Part> {
         _ => String::new(),
     };
     let then = steps.get(i + 1).map(|s| format!("Then: {}", s.text));
+    let what = cut(&step.text, most_letters(maps));
     let count = format!("Step {} of {}", i + 1, steps.len());
-    let buttons = [
-        (true, "previous", "Back", "default", i == 0),
-        (true, "next", "Next", "primary", i + 1 == steps.len()),
+    let pages = [
+        ("previous", "Back", "default", i == 0),
+        ("next", "Next", "primary", i + 1 == steps.len()),
+    ];
+    let others = [
         (
             maps.here.is_some(),
             "again",
@@ -594,6 +598,13 @@ fn follow(maps: &Maps) -> Vec<Part> {
         ),
         (true, "follow", "Stop following", "ghost", false),
     ];
+    let button = |name: &str, label: &str, look: [Prop; 2], is_disabled: bool, page: &mut Page| {
+        let mut props = vec![val("label", label)];
+        props.extend(look);
+        flag_if(&mut props, "disabled", is_disabled);
+        page.put("button", &format!("side-{name}"), &props);
+    };
+    // Everything above the buttons has the same height at each step, so that they stay where they are.
     let card = Part::new("view", "follow", |id, page| {
         let props = [
             val("class", "w-full flex-col gap-2 pt-1"),
@@ -601,27 +612,51 @@ fn follow(maps: &Maps) -> Vec<Part> {
             flag("keep-awake"),
         ];
         page.put_with("view", id, &props, |page| {
-            page.view("follow-row", "w-full flex-row items-center gap-3", |page| {
-                let icon = [
-                    val("name", step.icon),
-                    val("size", "48"),
-                    val("class", "shrink-0"),
-                ];
-                page.put("icon", "follow-icon", &icon);
-                let class = "flex-1 min-w-0 text-2xl font-semibold text-fg";
-                page.text("follow-when", &when, class);
+            page.view(
+                "follow-row",
+                "w-full h-12 shrink-0 flex-row items-center gap-3",
+                |page| {
+                    let icon = [
+                        val("name", step.icon),
+                        val("size", "48"),
+                        val("class", "shrink-0"),
+                    ];
+                    page.put("icon", "follow-icon", &icon);
+                    let class = "flex-1 min-w-0 truncate text-2xl font-semibold text-fg";
+                    page.text("follow-when", &when, class);
+                },
+            );
+            page.view(
+                "follow-what",
+                "w-full h-12 shrink-0 overflow-clip",
+                |page| {
+                    page.text("follow-text", &what, "text-lg leading-tight text-fg w-full");
+                },
+            );
+            page.view(
+                "follow-next",
+                "w-full h-5 shrink-0 flex-row items-center",
+                |page| {
+                    let class = "flex-1 min-w-0 truncate text-sm text-fg-muted";
+                    page.text("follow-then", then.as_deref().unwrap_or_default(), class);
+                },
+            );
+            page.text(
+                "follow-count",
+                &count,
+                "text-xs text-fg-faint w-full truncate",
+            );
+            page.view("follow-pages", "w-full shrink-0 flex-row gap-2", |page| {
+                for (name, label, variant, is_disabled) in pages {
+                    let look = [val("variant", variant), val("class", "flex-1")];
+                    button(name, label, look, is_disabled, page);
+                }
             });
-            page.text("follow-text", &step.text, "text-xl text-fg w-full");
-            if let Some(then) = &then {
-                page.text("follow-then", then, "text-sm text-fg-muted w-full");
-            }
-            page.text("follow-count", &count, "text-xs text-fg-faint w-full");
             let class = "w-full flex-row flex-wrap gap-2";
             page.view("follow-buttons", class, |page| {
-                for (_, name, label, variant, is_disabled) in buttons.into_iter().filter(|b| b.0) {
-                    let mut props = vec![val("label", label), val("variant", variant)];
-                    flag_if(&mut props, "disabled", is_disabled);
-                    page.put("button", &format!("side-{name}"), &props);
+                for (_, name, label, variant, is_disabled) in others.into_iter().filter(|b| b.0) {
+                    let look = [val("variant", variant), val("class", "shrink-0")];
+                    button(name, label, look, is_disabled, page);
                 }
             });
         });
@@ -806,37 +841,73 @@ pub fn over(maps: &Maps) -> Vec<Part> {
         .collect()
 }
 
-/// Where the north is. It is only there if that isn't at the top, or if one doesn't look down, and changes both back.
+/// Where the north is, which also turns the map, and a button that tilts it. They are at the right, below the toolbar,
+/// and only there if the map can do that.
 pub fn compass(maps: &Maps) -> Vec<Part> {
-    let (camera, size) = maps.view();
-    if camera.is_flat() {
+    if !maps.mover.can_turn {
         return Vec::new();
     }
+    let (camera, size) = maps.view();
+    let left = val("left", format!("{:.0}", size.0 - COMPASS - SPACE));
+    let top = |row: f64| {
+        let top = maps.bar_height + SPACE + row * (COMPASS + SPACE);
+        val("top", format!("{top:.0}"))
+    };
     let props = [
         val(
             "class",
-            format!("{ABSOLUTE} bg-raised/90 border border-line-faint shadow-md"),
+            "absolute flex-row items-center justify-center skin-bubble skin-bubble-solid",
         ),
-        val("left", format!("{:.0}", size.0 - COMPASS - SPACE)),
-        val("top", format!("{:.0}", maps.bar_height + SPACE)),
+        left.clone(),
+        top(0.0),
         val("width", COMPASS.to_string()),
         val("height", COMPASS.to_string()),
-        val("events", "pointerdown"),
+        val("events", "pointerdown,pointermove,pointerup,pointercancel"),
         val("cursor", "pointer"),
+        val("aria-label", "Compass"),
     ];
-    let turn = val("rotate", format!("{:.1}", -camera.bearing));
-    vec![Part::new("view", "do-compass", |id, page| {
+    // Not the negative number, as that would make -0 of 0.
+    let turn = val("rotate", format!("{:.1}", 0.0 - camera.bearing));
+    let compass = Part::new("view", "do-compass", |id, page| {
         page.put_with("view", id, &props, |page| {
-            let class = val("class", "flex-row items-center justify-center");
-            page.put_with("view", "compass-needle", &[class, turn], |page| {
-                let icon = [
-                    val("name", "sf:location.north.fill fd:compass"),
-                    val("size", "20"),
-                ];
-                page.put("icon", "compass-icon", &icon);
-            });
+            let class = "flex-row items-center justify-center pointer-events-none";
+            page.put_with(
+                "view",
+                "compass-needle",
+                &[val("class", class), turn],
+                |page| {
+                    let icon = [
+                        val("name", "sf:location.north.fill fd:compass"),
+                        val("size", "20"),
+                        flag("accent"),
+                    ];
+                    page.put("icon", "compass-icon", &icon);
+                },
+            );
         });
-    })]
+    });
+    // It says what one gets, as the map shows what there is.
+    let label = match maps.mover.goal().pitch > 0.0 {
+        true => "2D",
+        false => "3D",
+    };
+    let tilt = Part::new("view", "tilt-place", |id, page| {
+        page.put_with(
+            "view",
+            id,
+            &[val("class", "absolute"), left, top(1.0)],
+            |page| {
+                let props = [
+                    val("label", label),
+                    val("variant", "bubble"),
+                    val("class", "w-8 px-0"),
+                    flag("solid"),
+                ];
+                page.put("button", "do-tilt", &props);
+            },
+        );
+    });
+    vec![compass, tilt]
 }
 
 /// What can be done with a point of the map

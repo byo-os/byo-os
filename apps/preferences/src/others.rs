@@ -134,6 +134,11 @@ pub fn draw_clipboard(settings: &Settings, page: &mut Page) {
         });
     };
     let has_history = settings.is("clipboard-history");
+    card("outside", "", page, |page| {
+        let label = "Share with the system outside";
+        let note = "If BYO/OS runs in a window, what is copied there can be pasted here, and the other way round";
+        toggle("share-with-host", label, note, page);
+    });
     card("history", "History", page, |page| {
         let note = "Turning this off forgets everything";
         toggle("history", "Keep what is copied", note, page);

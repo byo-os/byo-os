@@ -657,11 +657,12 @@ fn draw(setup: &Setup, is_measured: bool) -> Vec<Part> {
         Stage::Remove => remove(setup),
     };
     all.push(Part::new("scroll-view", "setup-form-scroll", |_, page| {
+        // It goes over the padding of the sheet, so that its bar is at the edge.
         let class = match is_measured {
-            true => "w-full shrink-0",
-            false => "w-full flex-1 min-h-0",
+            true => "shrink-0 -mx-dialog",
+            false => "flex-1 min-h-0 -mx-dialog",
         };
-        page.scroll("setup-form", class, "flex-col gap-3", |page| {
+        page.scroll("setup-form", class, "flex-col gap-3 px-dialog", |page| {
             inside.into_iter().for_each(|part| part.draw(page))
         });
     }));

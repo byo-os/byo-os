@@ -5,14 +5,6 @@ use std::process::{Command, Stdio};
 
 use byo_capture::program;
 
-pub const MISSING: &str = match cfg!(target_os = "macos") {
-    true => "This format needs ffmpeg, which isn't installed. In a terminal: brew install ffmpeg",
-    false => {
-        "This format needs ffmpeg, which isn't installed. Get it with your package manager, or \
-         save it as WAV."
-    }
-};
-
 /// What it can be saved as, and how
 const FORMATS: [(&str, &[&str]); 4] = [
     ("m4a", &["-c:a", "aac", "-b:a", "192k", "-f", "ipod"]),
@@ -44,7 +36,10 @@ pub fn export(from: &Path, to: &Path) -> Result<(), String> {
 }
 
 fn convert(from: &Path, to: &Path, options: &[&str]) -> Result<(), String> {
-    let program = program::find("ffmpeg").ok_or(MISSING)?;
+    let program = program::find("ffmpeg").ok_or_else(|| {
+        let hint = program::FFMPEG.hint();
+        format!("{hint} WAV works without it.")
+    })?;
     let output = Command::new(program)
         .args(["-hide_banner", "-loglevel", "error", "-y", "-i"])
         .arg(from)

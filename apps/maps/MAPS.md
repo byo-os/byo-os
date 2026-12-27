@@ -98,7 +98,7 @@ that of theirs and what is on the signs. Ferries, stops and pushing a bicycle ar
 
 *Follow* (Ctrl+Shift+R) shows one step after the other, large. The arrow keys, Space, and Page Up and Down go from one to another. If
 the system says where the computer is, the next step comes by itself, with how far it still is, and the map goes along as long as one
-can see the position (`follow.rs`). More than 50 m away from the route, or twice as far as the position is exact, the app says so. It
+can see the position (`follow.rs`). *Back* and *Next* stay where they are: a step has two lines, and what is longer is cut off there. More than 50 m away from the route, or twice as far as the position is exact, the app says so. It
 never asks for another route by itself, only with *New route from here*. Without a position, all but that works by hand.
 
 ## Settings
@@ -138,7 +138,8 @@ up to level 14.
 | Move | Drag, two fingers on a touchpad, or the arrow keys. It goes on for a bit if it was fast |
 | Zoom | Two fingers apart, Ctrl or ⌘ with the wheel, a double click, `+` and `-`. What is between the fingers stays there |
 | Turn and tilt | Drag with another mouse button, or with Ctrl. Two fingers that turn also turn it. Shift with the arrow keys, or the menu *View*. Only with a GPU |
-| The compass | Back to the north at the top, seen from above. It is only there if that isn't so |
+| The compass, at the right below the toolbar | Drag it around to turn the map. A click brings the north back to the top, seen from above |
+| *3D* and *2D* below it | Look from the side, and from above again |
 | Another mouse button | *What is here?*, directions from, by way of and to there, and its coordinates |
 | Ctrl+F, Ctrl+D, Ctrl+R, Ctrl+L | Search, favorite, directions, where I am |
 | Ctrl+Shift+R, Ctrl+], Ctrl+[ | Follow the route or stop that, next step, previous step |
@@ -150,8 +151,8 @@ The map goes up to the edges of the window, and also below the toolbar. The side
 that of the part that nothing covers: places, routes and *Where I am* are shown there. If someone hides the sidebar or changes the
 size of the window, that stays so until they move the map (`motion.rs`). Narrow windows have the sidebar at the bottom.
 
-What is between the buttons of the toolbar is the map, and dragging it moves the map. To move the window, drag it next to its own
-buttons, or at the top of the sidebar, which is as high as the toolbar. The bar for fingers and Super with dragging work as everywhere.
+What is between the buttons of the toolbar shows the map, but is for the window: dragging it moves the window, and a double click makes it
+larger, as at the top of the sidebar. In the full screen, it moves the map. The bar for fingers and Super with dragging work as everywhere.
 
 The map can be tilted by up to 60°. The names stay upright, further ones are smaller, and the furthest aren't there. Those of streets
 go along with them. Zooming, turning and tilting are around the pointer or the middle, and what is there stays there.

@@ -74,12 +74,13 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 70] = [
-    ("looks", "theme", "Theme", "style skin retro classic ninety-eight platinum"),
+pub static SETTINGS: [Setting; 73] = [
+    ("looks", "theme", "Theme", "style skin retro classic redmond cupertino"),
     ("looks", "scheme", "Dark or light", "colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
     ("looks", "icons", "Icons", "theme"),
     ("looks", "scroll-bars-r", "Scroll bars", "always show hide scrolling overlay"),
+    ("looks", "overscroll-r", "At the end when scrolling", "overscroll bounce rubber band spring stop"),
     ("looks", "titlebars-r", "Title bars", "windows always caption"),
     ("looks", "scale", "Text size", "font larger smaller scale zoom"),
     ("looks", "contrast-r", "More contrast", "accessibility"),
@@ -109,6 +110,7 @@ pub static SETTINGS: [Setting; 70] = [
     ("keys", "text-editing-r", "Editing text", "emacs vim keys"),
     ("keys", "spelling-r", "Check spelling", "mistakes dictionary"),
     ("keys", "spell-add-r", "Languages of the spelling", "dictionary"),
+    ("keys", "dictionaries-more-r", "Dictionaries for the spelling", "download install languages hunspell"),
     ("keys", "source-add-r", "Languages for typing", "input method layout japanese chinese korean"),
     ("keys", "typing-learn-r", "Remember what is chosen", "japanese chinese input"),
     ("pointer", "pointer-size", "Size of the mouse pointer", "cursor larger accessibility"),
@@ -139,6 +141,7 @@ pub static SETTINGS: [Setting; 70] = [
     ("clipboard", "clipboard-days-r", "For how long the clipboard is kept", "days history"),
     ("clipboard", "clipboard-pictures-r", "Pictures in the clipboard history", "images"),
     ("clipboard", "clipboard-save-r", "Keep the clipboard on the disk", "save history"),
+    ("clipboard", "clipboard-share-with-host-r", "Share the clipboard with the system outside", "host mac window copy paste"),
     ("lock", "lock-after-r", "Lock the screen by itself", "minutes idle time automatically"),
     ("lock", "lock-sleep-r", "Lock the screen before sleeping", "suspend"),
     ("lock", "passwords-r", "Lock passwords by themselves", "minutes keyring time"),

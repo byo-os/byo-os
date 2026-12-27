@@ -3,6 +3,8 @@
 use byo_capture::sound::PERMISSION;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
+use byo_kit::share;
+use byo_kit::split::{self, Panes};
 use jiff::tz::TimeZone;
 
 use super::{APP, App, BARS, TYPES};
@@ -38,6 +40,9 @@ pub static MENUS: [(&str, &[Item]); 4] = [
     (
         "Edit",
         &[
+            ("undo", "Undo", "Ctrl+Z"),
+            ("redo", "Redo", "Ctrl+Shift+Z"),
+            LINE,
             ("copy", "Copy", "Ctrl+C"),
             LINE,
             ("rename", "Rename", "Ctrl+R"),
@@ -63,7 +68,7 @@ pub fn window(page: &mut Page) {
         val("width", "820"),
         val("height", "520"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "340"),
         val("min-height", "380"),
     ];
@@ -81,25 +86,34 @@ pub fn window(page: &mut Page) {
             // What plays, which has nothing to show
             let class = "absolute left-0 top-0 w-1 h-1 overflow-clip pointer-events-none";
             page.view("sound", class, |_| ());
-            page.view("side", "hidden", |page| {
+            let side = |page: &mut Page| {
                 page.view("side-top", "w-full h-safe-top-or-3 shrink-0", |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", "48"),
                     flag("draggable"),
-                    val("class", "w-full flex-1 min-h-0"),
+                    val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
-                page.put("list-view", "list", &list);
+                // It opens the menu for what the list has chosen.
+                let around = [
+                    val("class", "w-full flex-1 min-h-0 flex-col"),
+                    val("events", "pointerdown"),
+                ];
+                page.put_with("view", "list-box", &around, |page| {
+                    page.put("list-view", "list", &list);
+                });
                 let class = "w-full flex-col items-center gap-2 shrink-0 p-3 border-t \
                              border-line-faint";
                 page.view("side-record", class, |_| ());
-            });
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
-                let bar = [val("name", APP), val("window", "w"), val("class", class)];
-                page.put("toolbar", "bar-top", &bar);
-                let stage = [val("class", "w-full flex-1 min-h-0"), val("events", "none")];
-                page.put("scroll-view", "stage", &stage);
+            };
+            split::split(page, APP, 260, side, |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                    let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                    page.put("toolbar", "bar-top", &bar);
+                    let stage = [val("class", "w-full flex-1 min-h-0"), val("events", "none")];
+                    page.put("scroll-view", "stage", &stage);
+                });
             });
         });
     });
@@ -108,27 +122,10 @@ pub fn window(page: &mut Page) {
 
 pub fn all(app: &mut App, page: &mut Page) {
     let has_one = app.chosen.is_some() || app.live.is_some();
-    let class = match (app.is_narrow(), has_one) {
-        (true, true) => "hidden",
-        (true, false) => "w-full h-full flex-col bg-raised rounded-concentric",
-        _ => {
-            "w-[260px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-    };
-    page.patch("view", "side", &[val("class", class)]);
-    let is_alone = class == "hidden";
-    let class = match app.is_narrow() && !is_alone {
-        true => "hidden",
-        false => "flex-1 min-w-0 h-full flex-col",
-    };
-    // The buttons of the window are over the side, if it is there.
-    let corners = match is_alone {
-        true => "inherit",
-        false => "0 inherit inherit inherit",
-    };
-    let right = [val("class", class), val("safe-corners", corners)];
-    page.patch("view", "right", &right);
-    let bar = bar(app);
+    let is_narrow = app.is_narrow();
+    let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
+    split::show(page, panes);
+    let bar = split::with_toggle(bar(app), panes);
     app.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(app);
     app.side.update("side-record", side, page);
@@ -163,22 +160,40 @@ fn bar(app: &App) -> Vec<Part> {
         let name = "sf:chevron.left fd:go-previous";
         all.push(icon("return", name, "Back", false));
     }
-    all.push(Part::new("toolbar-space", "space", |id, page| {
-        page.put("toolbar-space", id, &[flag("flexible")]);
-    }));
+    all.push(match app.current().filter(|_| app.live.is_none()) {
+        Some(recording) => Part::new("toolbar-item", "title", |id, page| {
+            let props = [
+                val("label", "Title"),
+                val("min-width", "90"),
+                flag("flexible"),
+                flag("always"),
+            ];
+            page.put_with("toolbar-item", id, &props, |page| {
+                let props = [
+                    val("path", recording.path.to_string_lossy()),
+                    val("title", &*recording.title),
+                ];
+                page.put("document-title", "document", &props);
+            });
+        }),
+        None => Part::new("toolbar-space", "space", |id, page| {
+            page.put("toolbar-space", id, &[flag("flexible")]);
+        }),
+    });
     let is_disabled = app.current().is_none() || app.live.is_some();
     for (name, icons, label) in [
         ("cut", "sf:scissors fd:edit-cut", "Trim"),
         ("show", "sf:folder fd:folder", "Show in Files"),
         (
             "export",
-            "sf:square.and.arrow.up fd:document-send",
+            "sf:arrow.up.doc fd:document-export fd:document-save-as",
             "Export",
         ),
         ("delete", "sf:trash fd:user-trash", "Move to trash"),
     ] {
         all.push(icon(name, icons, label, is_disabled));
     }
+    all.push(share::button("do-share", !is_disabled));
     all
 }
 
@@ -259,7 +274,7 @@ fn list(app: &mut App, page: &mut Page) {
     let items = range.map(|i| {
         let recording = &app.recordings[i];
         Part::new("list-item", format!("item-{i}"), |id, page| {
-            let class = "w-full h-full flex-col justify-center px-3";
+            let class = "w-full h-full flex-col justify-center px-side-item";
             let props = [val("index", i.to_string()), val("class", class)];
             page.put_with("list-item", id, &props, |page| {
                 let class = "text-sm font-medium text-fg truncate w-full";
@@ -558,24 +573,40 @@ fn cutting(app: &App, selection: &Selection) -> Part {
     })
 }
 
+/// How far the line moves on by itself, in seconds. It is a bit more than the time between two events, so
+/// that it never has to wait for one.
+const AHEAD: f64 = 0.65;
+
 /// What the wave is made of
 fn wave(app: &App) -> Vec<Part> {
     let length = app.current().map_or(0.0, |r| r.seconds).max(0.001);
     let place = |at: f64| (at / length * 100.0).clamp(0.0, 100.0);
+    let now = app.playing.position;
+    // We only hear where it is about twice a second. The compositor goes on from there until the next time.
+    let (is_moving, next) = match app.playing.is_playing && !app.playing.has_jumped {
+        true => (true, (now + AHEAD).min(length)),
+        false => (false, now),
+    };
     let mut all = Vec::with_capacity(BARS + 3);
     for i in 0..BARS {
         let peak = app.peaks.get(i).copied().unwrap_or(0.0);
         let at = (i as f64 + 0.5) / BARS as f64 * length;
         let color = match app.selection {
             Some(s) if at < s.start || at > s.end => "bg-fg/15",
-            _ if at <= app.playing.position => "bg-accent",
+            _ if at <= next => "bg-accent",
             _ => "bg-fg/40",
         };
         let height = (height(peak) * 100.0).max(2.0);
         let class =
             format!("flex-1 min-w-0 h-[{height:.0}%] rounded-full {color} pointer-events-none");
+        let mut props = vec![val("class", class)];
+        if is_moving && at > now && at <= next {
+            let wait = (at - now) * 1000.0;
+            let turns = format!("background-color 60ms linear {wait:.0}ms");
+            props.push(val("transition", turns));
+        }
         all.push(Part::new("view", format!("bar-{i}"), |id, page| {
-            page.view(id, &class, |_| ());
+            page.put("view", id, &props);
         }));
     }
     let line = |id: &str, at: f64, look: &str| {
@@ -591,7 +622,18 @@ fn wave(app: &App) -> Vec<Part> {
         let look = "w-1 -ml-1 rounded-full bg-warning";
         all.push(line("cut-end", s.end, look));
     }
-    all.push(line("head", app.playing.position, "w-px bg-accent"));
+    let class = "absolute top-0 h-full w-px bg-accent pointer-events-none";
+    let mut props = vec![
+        val("class", class),
+        val("left", format!("{:.3}%", place(next))),
+    ];
+    if is_moving {
+        let time = (next - now) * 1000.0;
+        props.push(val("transition", format!("left {time:.0}ms linear")));
+    }
+    all.push(Part::new("view", "head", |id, page| {
+        page.put("view", id, &props);
+    }));
     all
 }
 
@@ -625,10 +667,12 @@ fn menus(app: &App) -> Vec<Part> {
     let is_possible = |name: &str| match name {
         "settings" | "record" | "close" | "toolbar" => true,
         "play" => has_one || app.live.is_some(),
+        "undo" | "redo" => app.can_undo(name),
         _ => has_one,
     };
     let label = |name: &str, label: &'static str| match name {
         "record" if app.live.is_some() => "Stop recording",
+        "undo" | "redo" => app.history.label(name),
         _ => label,
     };
     let menus = MENUS.iter().map(|(title, items)| {

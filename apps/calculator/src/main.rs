@@ -173,27 +173,15 @@ impl App {
         (width + self.tape_width(), height)
     }
 
-    /// If the window can't be as large as it should, the keys are more important.
-    fn shows_tape(&self) -> bool {
-        let (least, _) = draw::least(self.calculator.mode);
-        self.has_tape && self.size.0 >= least + draw::TAPE
-    }
-
     /// Without the tape
     fn main_width(&self) -> f64 {
-        match self.shows_tape() {
-            true => self.size.0 - draw::TAPE,
-            false => self.size.0,
-        }
+        self.size.0 - self.tape_width()
     }
 
     fn size_props(&self) -> Vec<Prop> {
-        let least = draw::least(self.calculator.mode);
         vec![
             val("width", self.size.0.to_string()),
             val("height", self.size.1.to_string()),
-            val("min-width", (least.0 + self.tape_width()).to_string()),
-            val("min-height", least.1.to_string()),
         ]
     }
 

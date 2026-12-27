@@ -64,6 +64,7 @@ pub fn window(page: &mut Page) {
         val("height", "400"),
         val("min-width", "320"),
         val("min-height", "230"),
+        val("max-width", "480"),
     ];
     let body = [
         val(

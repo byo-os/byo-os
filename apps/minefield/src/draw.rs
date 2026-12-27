@@ -66,15 +66,24 @@ fn number(name: &str, value: f64) -> Prop {
     val(name, ((value * 100.0).round() / 100.0).to_string())
 }
 
-/// How large the window is with cells of that size
-pub fn window_size(size: Size, cell: f64) -> (f64, f64) {
+/// How large the window is with cells of that size, and a toolbar that is so high
+pub fn window_size(size: Size, cell: f64, bar: f64) -> (f64, f64) {
     let (width, height) = layout::needed(size, cell);
-    (width.max(LEAST_WINDOW), height + BAR + HEAD)
+    (width.max(LEAST_WINDOW), height + bar + HEAD)
 }
 
-pub fn least_props(size: Size) -> [Prop; 2] {
-    let (width, height) = window_size(size, layout::LEAST);
-    [number("min-width", width), number("min-height", height)]
+/// How small and large it can get, as cells don't get any larger than that
+pub fn limit_props(size: Size, bar: f64) -> [Prop; 4] {
+    let (least, most) = (
+        window_size(size, layout::LEAST, bar),
+        window_size(size, layout::MOST, bar),
+    );
+    [
+        number("min-width", least.0),
+        number("min-height", least.1),
+        number("max-width", most.0),
+        number("max-height", most.1),
+    ]
 }
 
 pub fn size_props((width, height): (f64, f64)) -> [Prop; 2] {
@@ -86,10 +95,11 @@ pub fn window(app: &App, page: &mut Page) {
         val("title", "Minefield"),
         val("app-id", APP),
         val("decorations", "overlay"),
-        val("bar-height", BAR.to_string()),
+        val("bar-height", "toolbar-sm"),
     ];
-    window.extend(size_props(window_size(app.board.size, layout::CELL)));
-    window.extend(least_props(app.board.size));
+    let size = window_size(app.board.size, layout::CELL, app.bar);
+    window.extend(size_props(size));
+    window.extend(limit_props(app.board.size, app.bar));
     let body = [
         class("w-full h-full flex-col skin-window-content rounded-concentric overflow-clip"),
         val("events", "keydown"),
@@ -101,7 +111,7 @@ pub fn window(app: &App, page: &mut Page) {
             let bar = [
                 val("name", APP),
                 val("window", "w"),
-                class("w-full h-safe-top-or-11 px-safe-top-or-3 shrink-0"),
+                class("w-full h-safe-top-or-toolbar-sm px-safe-top-or-toolbar shrink-0"),
             ];
             page.put("toolbar", "bar", &bar);
             let look = "w-full shrink-0 flex-row items-center justify-center";
@@ -319,6 +329,7 @@ fn bar(app: &App) -> Vec<Part> {
             let props = [
                 val("options", options.join("\n")),
                 val("value", level.name()),
+                val("variant", "bubble"),
                 class("w-32 shrink-0"),
             ];
             page.put("select", "level", &props);
@@ -381,7 +392,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let body = [
-            class("w-full h-full flex-col gap-3 p-5 skin-window-content rounded-concentric overflow-clip"),
+            class("w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip"),
             val("events", "keydown"),
             flag("focusable"),
         ];

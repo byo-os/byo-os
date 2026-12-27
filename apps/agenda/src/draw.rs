@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::props::get;
+use byo_kit::split::{self, Panes};
 use jiff::civil::Date;
 
 use super::layout::{self, Event, HOUR, LINE, Shown, after, days_between, minutes, plus};
@@ -86,7 +87,7 @@ pub fn window(page: &mut Page) {
         val("width", "1060"),
         val("height", "680"),
         val("decorations", "overlay"),
-        val("bar-height", "52"),
+        val("bar-height", "toolbar"),
         val("min-width", "420"),
         val("min-height", "360"),
     ];
@@ -99,22 +100,23 @@ pub fn window(page: &mut Page) {
             flag("focusable"),
         ];
         page.put_with("view", "body", &props, |page| {
-            page.view("side", "hidden", |_| ());
-            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let bar = [
-                    val("name", APP),
-                    val("window", "w"),
-                    val(
-                        "class",
-                        "w-full h-safe-top-or-13 px-safe-top-or-3 border-b border-line-faint",
-                    ),
-                ];
-                page.put("toolbar", "bar-top", &bar);
-                let stage = [
-                    val("class", "relative w-full flex-1 min-h-0 overflow-clip"),
-                    val("events", "resize"),
-                ];
-                page.put("view", "stage", &stage);
+            split::split(page, APP, 272, |_| (), |page| {
+                page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
+                    let bar = [
+                        val("name", APP),
+                        val("window", "w"),
+                        val(
+                            "class",
+                            "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar border-b border-line-faint",
+                        ),
+                    ];
+                    page.put("toolbar", "bar-top", &bar);
+                    let stage = [
+                        val("class", "relative w-full flex-1 min-h-0 overflow-clip"),
+                        val("events", "resize"),
+                    ];
+                    page.put("view", "stage", &stage);
+                });
             });
         });
     });
@@ -122,30 +124,12 @@ pub fn window(page: &mut Page) {
 }
 
 pub fn all(agenda: &mut Agenda, page: &mut Page) {
-    let bar = bar(agenda);
-    agenda.bar.update_in("toolbar", "bar-top", bar, page);
     let is_narrow = agenda.width > 0.0 && agenda.width < NARROW;
-    let class = match (is_narrow, agenda.chosen.is_some()) {
-        (false, _) => {
-            "w-[272px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
-        }
-        (true, true) => {
-            "absolute left-0 top-0 w-full h-full flex-col bg-surface rounded-concentric"
-        }
-        (true, false) => "hidden",
-    };
-    let side = [
-        val("class", class),
-        val("order", if is_narrow { "1" } else { "0" }),
-    ];
-    page.patch("view", "side", &side);
-    // The buttons of the window are over the side, if it is there.
-    let corners = if is_narrow {
-        "inherit"
-    } else {
-        "0 inherit inherit inherit"
-    };
-    page.patch("view", "right", &[val("safe-corners", corners)]);
+    let has_one = agenda.chosen.is_some();
+    let panes = Panes::of(!is_narrow || has_one, !is_narrow || !has_one);
+    split::show(page, panes);
+    let bar = split::with_toggle(bar(agenda), panes);
+    agenda.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side_parts(agenda);
     agenda.side.update("side", side, page);
     let is_month = agenda.mode == Mode::Month;
@@ -293,11 +277,11 @@ fn mini(agenda: &Agenda) -> Part {
         agenda.now.date(),
     );
     Part::new("view", "mini-box", |id, page| {
-        page.view(id, "w-full px-3 pb-2 shrink-0 flex flex-col", |page| {
+        page.view(id, "w-full px-sidebar pb-2 shrink-0 flex flex-col", |page| {
             // Next to the buttons of the window
             page.view("mini-top", "w-full h-safe-top-or-3 shrink-0", |_| ());
             let title = agenda.day.strftime("%B %Y").to_string();
-            page.text("mini-title", &title, "text-xs font-semibold text-fg-muted px-1.5 pt-1 pb-1.5");
+            page.text("mini-title", &title, "text-xs font-semibold text-fg-muted px-side-item pt-1 pb-1.5");
             let props = [
                 val("class", "w-full flex flex-col"),
                 val("events", "pointerdown"),
@@ -339,45 +323,72 @@ fn side_parts(agenda: &Agenda) -> Vec<Part> {
 }
 
 fn calendars(agenda: &Agenda) -> Part {
-    Part::new("scroll-view", "calendars-scroll", |_, page| {
-        page.scroll("calendars", "w-full flex-1 min-h-0", "flex-col px-3 pb-3", |page| {
-            let class = "w-full flex flex-row items-center justify-between px-1.5 pt-2 pb-1";
-            page.view("cal-head", class, |page| {
-                page.text("cal-title", "Calendars", "text-xs font-semibold text-fg-muted");
-                let props = [val("label", "New"), val("variant", "ghost"), val("size", "sm")];
-                page.put("button", "do-calendar", &props);
+    Part::new("source-list", "calendars", |id, page| {
+        let props = [val("class", "w-full flex-1 min-h-0")];
+        page.put_with("source-list", id, &props, |page| {
+            let props = [
+                val("index", "0"),
+                val("label", "Calendars"),
+                flag("heading"),
+            ];
+            page.put_with("source-item", "cal-head", &props, |page| {
+                page.slot("end", |page| {
+                    let props = [
+                        val("label", "New"),
+                        val("variant", "ghost"),
+                        val("size", "sm"),
+                        val("class", "ml-auto shrink-0"),
+                    ];
+                    page.put("button", "do-calendar", &props);
+                });
             });
             for (i, calendar) in agenda.calendars.iter().enumerate() {
-                let props = [
-                    val("class", "w-full h-8 shrink-0 rounded-item px-1.5 flex flex-row items-center gap-2.5 hover:bg-hover"),
-                    val("events", "pointerdown"),
-                ];
-                page.put_with("view", &format!("cal-{i}"), &props, |page| {
-                    let fill = if calendar.is_hidden { "" } else { "bg" };
-                    let mut dot = vec![
-                        val("class", "w-3.5 h-3.5 rounded-full border-2 shrink-0"),
-                        val("border-color", &*calendar.color),
-                    ];
-                    dot.extend((fill == "bg").then(|| val("background-color", &*calendar.color)));
-                    page.put("view", &format!("cal-dot-{i}"), &dot);
-                    if agenda.renaming.as_ref() == Some(&calendar.id) {
-                        let props = [
-                            val("value", &*calendar.label),
-                            val("variant", "inline"),
-                            val("spelling", "off"),
-                            val("events", "change"),
-                            val("class", "flex-1 min-w-0"),
-                        ];
-                        page.put("text-field", "cal-name", &props);
-                        return;
-                    }
-                    let color = if calendar.is_hidden { "text-fg-muted" } else { "text-fg" };
-                    let class = format!("text-sm truncate flex-1 min-w-0 {color}");
-                    page.text(&format!("cal-text-{i}"), &calendar.label, &class);
-                });
+                let is_renamed = agenda.renaming.as_ref() == Some(&calendar.id);
+                calendar_row(i, calendar, is_renamed, page);
             }
         });
     })
+}
+
+fn calendar_row(i: usize, calendar: &Calendar, is_renamed: bool, page: &mut Page) {
+    let mut props = vec![
+        val("index", (i + 1).to_string()),
+        val("label", &*calendar.label),
+    ];
+    props.extend(is_renamed.then(|| flag("editing")));
+    page.put_with("source-item", &format!("calendar-{i}"), &props, |page| {
+        // A press shows or hides it, and selects nothing.
+        let props = [
+            val("class", "absolute inset-0"),
+            val("events", "pointerdown"),
+        ];
+        page.put("view", &format!("cal-{i}"), &props);
+        page.slot("start", |page| {
+            let class = "w-3.5 h-3.5 rounded-full border-2 shrink-0 pointer-events-none";
+            let mut dot = vec![val("class", class), val("border-color", &*calendar.color)];
+            if !calendar.is_hidden {
+                dot.push(val("background-color", &*calendar.color));
+            }
+            page.put("view", &format!("cal-dot-{i}"), &dot);
+        });
+        if is_renamed {
+            page.slot("label", |page| {
+                let props = [
+                    val("value", &*calendar.label),
+                    val("variant", "inline"),
+                    val("spelling", "off"),
+                    val("events", "change"),
+                    val("class", "flex-1 min-w-0"),
+                ];
+                page.put("text-field", "cal-name", &props);
+            });
+        } else if calendar.is_hidden {
+            page.slot("label", |page| {
+                let class = "text-sm text-fg-muted truncate flex-1 min-w-0 pointer-events-none";
+                page.text(&format!("cal-text-{i}"), &calendar.label, class);
+            });
+        }
+    });
 }
 
 pub fn calendar_menu(calendar: &Calendar, event: &[Prop], page: &mut Page) {

@@ -7,7 +7,7 @@ use byo_kit::props::{get, has};
 
 use crate::parts::{card, row, select, slider, swatch, switch, wide_row};
 use crate::settings::Settings;
-use crate::themes::Themes;
+use crate::themes::{Themes, accents};
 
 /// Close to those of others, so that apps that only know a few find the right one. The first isn't a color: things keep their own.
 const ACCENTS: [(&str, &str); 9] = [
@@ -54,25 +54,14 @@ pub fn icon_themes() -> Vec<(String, String)> {
     found
 }
 
-/// A circle with a quarter in each of several colors
+/// All hues, around a circle. It ends with the first one, so that one can't see where.
+const WHEEL: &str = "conic-gradient(#ff4d4d, #ff9f1a, #ffe11a, #4cd964, #1ac6e6, #4d7dff, \
+                     #b04dff, #ff4da6, #ff4d4d)";
+
 fn multicolor(id: &str, page: &mut Page) {
-    // A corner can't be rounder than half of a view, so each is a whole circle that is cut.
-    const QUARTERS: [(&str, &str); 4] = [
-        ("left-0 top-0", "bg-pink-500"),
-        ("right-0 top-0", "bg-yellow-400"),
-        ("left-0 bottom-0", "bg-blue-500"),
-        ("right-0 bottom-0", "bg-green-500"),
-    ];
-    page.view(id, "relative w-full h-full pointer-events-none", |page| {
-        for (i, (place, color)) in QUARTERS.into_iter().enumerate() {
-            let class = format!("absolute w-2 h-2 overflow-clip pointer-events-none {place}");
-            page.view(&format!("{id}{i}"), &class, |page| {
-                let class =
-                    format!("absolute w-4 h-4 rounded-full pointer-events-none {place} {color}");
-                page.view(&format!("{id}{i}-c"), &class, |_| {});
-            });
-        }
-    });
+    let class = "w-full h-full rounded-full border border-line pointer-events-none";
+    let props = [val("class", class), val("background-gradient", WHEEL)];
+    page.put("view", id, &props);
 }
 
 /// A small window with the colors of a scheme
@@ -120,11 +109,16 @@ type Made = (
     &'static str,
     [(&'static str, &'static str); 2],
 );
-const MADE: [Made; 2] = [
+const MADE: [Made; 3] = [
     (
         "scroll-bars",
         "Scroll bars",
         [("overlay", "When scrolling"), ("always", "Always")],
+    ),
+    (
+        "overscroll",
+        "At the end when scrolling",
+        [("on", "Bounce"), ("off", "Stop")],
     ),
     (
         "titlebars",
@@ -171,6 +165,8 @@ pub fn draw(
     let only = theme.and_then(|t| get(t, "schemes"));
     let only = only.filter(|s| matches!(*s, "light" | "dark"));
     let has_accent = theme.is_some_and(|t| has(t, "accent"));
+    // Those are instead of ours.
+    let own = theme.map(accents).unwrap_or_default();
     let get = |name| get(look, name).unwrap_or_default();
     card("looks", "Appearance", page, |page| {
         if !themes.is_empty() {
@@ -191,15 +187,25 @@ pub fn draw(
         let accent = get("accent");
         let color = ACCENTS.iter().find(|(a, _)| *a == accent);
         let color = color.map_or(accent, |(_, color)| color);
-        let note = match has_accent {
-            true => format!("{name} has its own"),
-            false => color.to_owned(),
+        let chosen = own.iter().position(|a| a[0] == get("theme-accent"));
+        let chosen = chosen.unwrap_or(0);
+        let note = match own.get(chosen) {
+            Some([_, _, color]) => (*color).to_owned(),
+            None if has_accent => format!("{name} has its own"),
+            None => color.to_owned(),
         };
         wide_row("accent", "Accent color", &note, page, |page| {
-            if has_accent {
+            if has_accent && own.is_empty() {
                 return;
             }
             page.view("accents", "flex flex-row flex-wrap gap-2", |page| {
+                for (i, [_, color, name]) in own.iter().enumerate() {
+                    let id = format!("theme-accent-{i}");
+                    swatch(&id, name, color, i == chosen, page, |_| ());
+                }
+                if !own.is_empty() {
+                    return;
+                }
                 for (i, (color, name)) in ACCENTS.iter().enumerate() {
                     let fill = if *color == "multicolor" { "" } else { color };
                     let id = format!("accent-{i}");

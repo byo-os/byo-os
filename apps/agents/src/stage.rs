@@ -1007,7 +1007,7 @@ pub fn ask(all: &[&Ask], name: &str, error: Option<&str>) -> Option<Part> {
     let ask = all.first()?;
     let count = all.len() - 1;
     Some(Part::new("view", format!("ask-{}", ask.id), |id, page| {
-        let class = "w-full flex-col gap-3 p-4 rounded-xl border border-line bg-raised";
+        let class = "w-full flex-col gap-3 p-card rounded-xl border border-line bg-raised";
         page.view(id, class, |page| {
             page.view("ask-head", "w-full flex-row items-center gap-2", |page| {
                 icon(
@@ -1023,8 +1023,9 @@ pub fn ask(all: &[&Ask], name: &str, error: Option<&str>) -> Option<Part> {
                     page.text("ask-count", &format!("{count} more"), SMALL);
                 }
             });
-            let class = "w-full min-h-0 max-h-72";
-            page.scroll("ask-details", class, "flex-col gap-2", |page| {
+            // Its bar is at the edge of the card.
+            let class = "min-h-0 max-h-72 -mx-card";
+            page.scroll("ask-details", class, "flex-col gap-2 px-card", |page| {
                 details(ask, page);
             });
             if let Some(error) = error {

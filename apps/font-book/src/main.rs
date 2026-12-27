@@ -79,6 +79,8 @@ struct Book {
     is_grid: bool,
     /// Whether one font has taken the place of the grid
     is_full: bool,
+    /// Someone has closed the sidebar, so the buttons of the window are over the list.
+    is_side_closed: bool,
     /// The place in `CARDS`
     card: usize,
     /// What the list and the grid show of each font, one of `draw::SHOWS`
@@ -167,6 +169,7 @@ impl Book {
             shown: Vec::new(),
             is_grid: false,
             is_full: false,
+            is_side_closed: false,
             card: USUAL_CARD,
             shows: ["name".to_owned(), "letters".to_owned()],
             chosen: None,
@@ -727,6 +730,10 @@ impl Book {
             ("glyphs", "open") => return self.copy(seat),
             ("grid", "open") => self.open_card(number(props, "index").unwrap_or(0.0) as usize),
             ("list" | "kinds", "open") => {}
+            ("split", "change") => {
+                self.is_side_closed = get(props, "collapsed") == Some("true");
+                self.draw();
+            }
             (_, "change") if id.starts_with("set-") => self.set(id, value),
             (_, "input" | "change") => return self.typed(id, value),
             _ => match (id.split_once('-'), kind) {

@@ -11,7 +11,7 @@ use std::path::PathBuf;
 use std::process::{Command, ExitStatus, Stdio};
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Condvar, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 pub use byo::pty::Size;
 use byo::pty::{check, local_modes, open, set_size};
@@ -21,6 +21,14 @@ const MOST: usize = 512 * 1024;
 
 /// Read at once
 const PART: usize = 48 * 1024;
+
+/// Programs write what belongs together in pieces, and systems pass on only so much at once. What
+/// comes this soon after the last piece is shown together with it, so that nobody sees a line that
+/// is erased and not written yet. In milliseconds.
+const PAUSE: libc::c_int = 2;
+
+/// But nothing waits longer than that, which is half a frame.
+const LONGEST: Duration = Duration::from_millis(8);
 
 /// How much is on its way, and what to do once some of it has arrived
 type Flow = Arc<(Mutex<usize>, Condvar)>;
@@ -59,6 +67,32 @@ pub struct Pty {
 fn shell() -> OsString {
     let shell = std::env::var_os("SHELL").filter(|s| !s.is_empty());
     shell.unwrap_or_else(|| "/bin/sh".into())
+}
+
+/// Wait for something, and read all that comes with it. Returns how much it is.
+fn gather(reader: &mut File, buffer: &mut [u8]) -> io::Result<usize> {
+    let mut count = reader.read(buffer)?;
+    let start = Instant::now();
+    while (1..buffer.len()).contains(&count) && start.elapsed() < LONGEST && has_more(reader) {
+        // If that was the end, it is found again the next time.
+        match reader.read(&mut buffer[count..]) {
+            Ok(more @ 1..) => count += more,
+            _ => break,
+        }
+    }
+    Ok(count)
+}
+
+/// Whether there is something to read, now or in a moment
+fn has_more(reader: &File) -> bool {
+    let mut one = libc::pollfd {
+        fd: reader.as_raw_fd(),
+        events: libc::POLLIN,
+        revents: 0,
+    };
+    // SAFETY: It gets one of these, which is there until it returns.
+    let count = unsafe { libc::poll(&mut one, 1, PAUSE) };
+    count > 0 && one.revents & libc::POLLIN != 0
 }
 
 impl Pty {
@@ -111,7 +145,7 @@ impl Pty {
         std::thread::spawn(move || {
             let mut buffer = vec![0; PART];
             // The end is an error here once nobody has the other side open.
-            while let Ok(count @ 1..) = reader.read(&mut buffer) {
+            while let Ok(count @ 1..) = gather(&mut reader, &mut buffer) {
                 let (used, changed) = &*reader_flow;
                 let used = used.lock().expect("nobody panics with it");
                 let mut used = changed
@@ -280,6 +314,22 @@ mod tests {
         pty.write("\r");
         read(&pty, &outputs, "c");
         assert!(!pty.is_secret());
+    }
+
+    /// What a program writes in pieces is one thing.
+    #[test]
+    fn pieces_are_put_together() {
+        let (ours, mut theirs) = io::pipe().unwrap();
+        let mut ours = File::from(std::os::fd::OwnedFd::from(ours));
+        let mut buffer = [0; 8];
+        theirs.write_all(b"ab").unwrap();
+        theirs.write_all(b"cd").unwrap();
+        assert_eq!(gather(&mut ours, &mut buffer[..3]).unwrap(), 3);
+        assert_eq!(gather(&mut ours, &mut buffer).unwrap(), 1);
+        theirs.write_all(b"e").unwrap();
+        drop(theirs);
+        assert_eq!(gather(&mut ours, &mut buffer).unwrap(), 1);
+        assert_eq!(gather(&mut ours, &mut buffer).unwrap(), 0);
     }
 
     /// Someone who can't keep up isn't sent more and more.

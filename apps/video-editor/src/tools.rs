@@ -16,16 +16,8 @@ use byo_capture::program;
 use crate::media::{self, Media};
 use crate::time::Time;
 
-pub const MISSING: &str = match cfg!(target_os = "macos") {
-    true => {
-        "This app needs ffmpeg, which isn’t installed. In a terminal: brew install ffmpeg. If there is no \
-         brew yet, it is at brew.sh."
-    }
-    false => {
-        "This app needs ffmpeg, which isn’t installed. In a terminal: sudo apt install ffmpeg (Debian, \
-         Ubuntu), sudo dnf install ffmpeg (Fedora, with RPM Fusion) or sudo pacman -S ffmpeg (Arch)."
-    }
-};
+/// Then the window offers to install it.
+pub const MISSING: &str = "ffmpeg isn’t installed";
 
 /// What to do if it can't do something
 pub const LESS: &str = match cfg!(target_os = "macos") {

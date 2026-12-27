@@ -21,6 +21,7 @@ use std::time::Instant;
 
 use browser::Browser;
 use byo::Command;
+use byo_kit::component;
 use byo_kit::out::SharedOut;
 use byo_web_app::fetch::{Found, look};
 use extension::Extension;
@@ -32,22 +33,14 @@ enum Input {
     Commands(Vec<Command>),
     /// What the engine says, with the number of the process that said it, as there can be a new one
     Hub(u64, Option<(String, Value)>),
-    Fetched(Result<(), String>),
+    /// About downloading the engine
+    Component(component::News),
     /// What a website would be as an app, with the number of the question
     Examined(u64, Result<Found, String>),
     End,
 }
 
 static INPUTS: OnceLock<Sender<Input>> = OnceLock::new();
-
-/// Download the engine, which takes a while.
-fn fetch() {
-    hub::fetch(|result| {
-        if let Some(inputs) = INPUTS.get() {
-            let _ = inputs.send(Input::Fetched(result));
-        }
-    });
-}
 
 /// Ask a website what it would be as an app.
 fn examine(number: u64, url: String, title: String) {
@@ -99,7 +92,11 @@ pub fn main() {
     });
     let client = std::env::var("BYO_CLIENT").unwrap_or_default();
     let mut browser = Browser::new(out, client, places::Places::load(data), Box::new(start));
-    browser.fetch = fetch;
+    browser.installer.tell(|news| {
+        if let Some(inputs) = INPUTS.get() {
+            let _ = inputs.send(Input::Component(news));
+        }
+    });
     browser.examine = examine;
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     let wants_settings = arguments.iter().any(|a| a == "--settings");
@@ -137,7 +134,7 @@ pub fn main() {
                 None => browser.lost(),
             },
             Ok(Input::Hub(..)) | Err(RecvTimeoutError::Timeout) => {}
-            Ok(Input::Fetched(result)) => browser.fetched(result),
+            Ok(Input::Component(news)) => browser.component_says(news),
             Ok(Input::Examined(number, result)) => browser.examined(number, result),
             Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
         }

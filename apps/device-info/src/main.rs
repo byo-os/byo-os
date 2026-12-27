@@ -64,6 +64,8 @@ pub struct App {
     is_open: bool,
     is_minimized: bool,
     width: f64,
+    /// Of what is next to the sidebar, once that is known
+    rest: f64,
     /// What the computer has said, by the place of the section
     found: BTreeMap<usize, Vec<Group>>,
     /// What others have said
@@ -116,6 +118,7 @@ impl App {
             is_minimized: false,
             // As large as the window is at first
             width: 860.0,
+            rest: 0.0,
             found: BTreeMap::new(),
             tree: ObjectTree::new(),
             screen: None,
@@ -202,7 +205,10 @@ impl App {
     }
 
     fn lines(&self, shown: &[Shown]) -> Vec<Line> {
-        model::lines(shown, draw::fitting(self.width, self.is_narrow()))
+        model::lines(
+            shown,
+            draw::fitting(self.width, self.rest, self.is_narrow()),
+        )
     }
 
     fn draw(&mut self) {
@@ -430,6 +436,10 @@ impl App {
             ("body", "keydown") => return self.key(props, seat),
             ("body", "resize") => {
                 self.width = side("width");
+                self.draw();
+            }
+            ("right", "resize") => {
+                self.rest = side("width");
                 self.draw();
             }
             ("screen", "resize") => {

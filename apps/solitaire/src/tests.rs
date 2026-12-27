@@ -318,6 +318,8 @@ fn card_backs() {
     let mut t = Test::new();
     let out = t.send("!activate 0 menu-backs !range 0 backs first=0 last=9");
     assert!(out.contains("+grid-view backs count=5"), "{out}");
+    // Only the window scrolls.
+    assert!(out.contains("height=122"), "{out}");
     assert!(out.contains("+list-item back-4") && !out.contains("+list-item back-5"));
     let out = t.send("!select 0 backs selected=1 current=1 !close 0 preferences");
     assert!(out.contains(".set back value=fish"), "{out}");
@@ -329,6 +331,38 @@ fn card_backs() {
     assert!(!t.app.is_second);
     t.send("+appearance settings:look reduced-motion");
     assert!(t.app.due().is_none());
+}
+
+#[test]
+fn light_and_dark() {
+    let mut t = Test::new();
+    assert!(t.app.pieces.look().is_dark);
+    let out = t.send("+appearance settings:look color-scheme=light");
+    assert_eq!(out.matches("+view slot-").count(), 12, "{out}");
+    assert!(!t.app.pieces.look().is_dark);
+    assert_eq!(t.send("@appearance settings:look accent=red"), "");
+    t.send("+appearance settings:look");
+    assert!(t.app.pieces.look().is_dark);
+}
+
+#[test]
+fn only_places_without_cards_get_darker() {
+    let folder = std::env::temp_dir().join(format!("byo-solitaire-dark-{}", std::process::id()));
+    std::fs::create_dir_all(folder.join("96")).unwrap();
+    let picture = byo_kit::icons::Picture {
+        width: 71,
+        height: 96,
+        rgba: vec![200; 71 * 96 * 4],
+    };
+    for name in ["slot-empty", "spades-a"] {
+        let path = folder.join(format!("96/{name}.png"));
+        std::fs::write(path, picture.to_png().unwrap()).unwrap();
+    }
+    let files = Files::of(&folder);
+    let first = |name: &str| art::dark(&files, name, 96).unwrap().rgba[..4].to_vec();
+    assert_eq!(first("spades-a"), [200; 4]);
+    assert_eq!(first("slot-empty"), [80, 110, 112, 200]);
+    std::fs::remove_dir_all(folder).unwrap();
 }
 
 #[test]

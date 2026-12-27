@@ -47,6 +47,8 @@ struct App {
     out: SharedOut,
     is_open: bool,
     width: f64,
+    /// Of what is next to the list, once that is known
+    rest: f64,
     service: Option<Service>,
     preferences: Preferences,
     /// What they mean, and whether it is paused
@@ -105,6 +107,7 @@ impl App {
             out,
             is_open: false,
             width: 0.0,
+            rest: 0.0,
             service: None,
             preferences,
             settings: Settings::default(),
@@ -383,6 +386,10 @@ impl App {
             ("body", "keydown") => return self.key(props, seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
+                self.draw();
+            }
+            ("right", "resize") => {
+                self.rest = number(props, "width").unwrap_or(0.0);
                 self.draw();
             }
             ("find", "input") => {

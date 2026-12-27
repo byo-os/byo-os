@@ -554,6 +554,11 @@ impl Agenda {
         commands.into_iter().all(|c| self.command(c))
     }
 
+    fn show_or_hide(&self, calendar: &Calendar) {
+        let hidden = [val("hidden", (!calendar.is_hidden).to_string())];
+        self.page(|page| page.message("set", &calendar.object, &hidden));
+    }
+
     /// Look at what the service says about calendars.
     fn learn(&mut self) {
         let service = self.tree.objects_of_type("calendars").pop();
@@ -752,6 +757,14 @@ impl Agenda {
                 let from = layout::month_of(self.day, self.first);
                 self.go(plus(from, row * 7 + column));
             }
+            // Enter in the list, below its heading
+            ("calendars", "open") => {
+                let at = number(props, "index").unwrap_or(0.0) as usize;
+                let calendar = at.checked_sub(1).and_then(|i| self.calendars.get(i));
+                if let Some(calendar) = calendar.cloned() {
+                    self.show_or_hide(&calendar);
+                }
+            }
             ("cal-name", "change") => {
                 if let Some(id) = self.renaming.take()
                     && let Some(object) = self.calendar(&id).map(|c| c.object.clone())
@@ -789,8 +802,7 @@ impl Agenda {
                         self.page(|page| draw::calendar_menu(&calendar, props, page));
                         return true;
                     }
-                    let hidden = [val("hidden", (!calendar.is_hidden).to_string())];
-                    self.page(|page| page.message("set", &calendar.object, &hidden));
+                    self.show_or_hide(&calendar);
                 }
                 (Some(("color", color)), "activate") => {
                     let menu = self.menu.clone().unwrap_or_default();
