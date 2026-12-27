@@ -126,9 +126,11 @@ impl Pty {
             .stdin(Stdio::from(theirs.try_clone()?))
             .stdout(Stdio::from(theirs.try_clone()?))
             .stderr(Stdio::from(theirs));
-        // SAFETY: Both can be called between fork and exec.
+        // SAFETY: All of them can be called between fork and exec.
         unsafe {
             command.pre_exec(|| {
+                // Whoever has started the desktop with `nohup` doesn't mean the programs in terminals.
+                libc::signal(libc::SIGHUP, libc::SIG_DFL);
                 check(libc::setsid())?;
                 check(libc::ioctl(0, libc::TIOCSCTTY as _, 0))?;
                 Ok(())
