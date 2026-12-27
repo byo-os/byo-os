@@ -77,6 +77,8 @@ pub struct Place {
     pub side: Side,
     /// It is only there if the pointer is at the edge.
     pub hides: bool,
+    /// There is nothing behind its icons.
+    pub is_bare: bool,
     /// Minimized windows are only in the icon of their app.
     pub into_app: bool,
     is_revealed: bool,
@@ -193,6 +195,7 @@ impl Launcher {
         match name {
             "dock-position" => self.place.side = Side::parse(value),
             "dock-autohide" => self.place.hides = value == "true",
+            "dock-background" => self.place.is_bare = value == "false",
             "dock-minimize" => self.place.into_app = value == "true",
             _ => return,
         }
@@ -360,7 +363,7 @@ impl Launcher {
 
     fn draw_bar(&mut self, can_hide: bool, moved: &[Prop], page: &mut Page) {
         let mut own = Page::new(());
-        draw::bar(self.place.side, moved, &mut own);
+        draw::bar(self.place.side, self.place.is_bare, moved, &mut own);
         if can_hide {
             draw::edge(self.place.side, &mut own);
         }

@@ -29,8 +29,10 @@ fn dock_class(side: Side) -> &'static str {
     }
 }
 
-fn glass_class(side: Side) -> String {
-    format!("{} pointer-events-auto skin-dock", dock_class(side))
+fn glass_class(side: Side, is_bare: bool) -> String {
+    // As large as it is with a background, so that nothing moves
+    let look = if is_bare { "p-1.5" } else { "skin-dock" };
+    format!("{} pointer-events-auto {look}", dock_class(side))
 }
 
 /// Everything that is always there. The dock is in front of windows, and what is above it is
@@ -44,7 +46,10 @@ pub fn frame(page: &mut Page) {
     ];
     page.put_with("view", "bar", &props, |page| {
         let events = "dragover, pointerdown, pointerenter, pointerleave";
-        let glass = [val("class", glass_class(side)), val("events", events)];
+        let glass = [
+            val("class", glass_class(side, false)),
+            val("events", events),
+        ];
         page.put_with("layer", "glass", &glass, |page| {
             page.view("dock", dock_class(side), |_| ());
         });
@@ -52,11 +57,15 @@ pub fn frame(page: &mut Page) {
 }
 
 /// Put the dock at another side, or out of the way.
-pub fn bar(side: Side, moved: &[Prop], page: &mut Page) {
+pub fn bar(side: Side, is_bare: bool, moved: &[Prop], page: &mut Page) {
     let mut props = vec![val("class", bar_class(side))];
     props.extend(moved.iter().cloned());
     page.patch("view", "bar", &props);
-    page.patch("layer", "glass", &[val("class", glass_class(side))]);
+    page.patch(
+        "layer",
+        "glass",
+        &[val("class", glass_class(side, is_bare))],
+    );
     page.patch("view", "dock", &[val("class", dock_class(side))]);
 }
 

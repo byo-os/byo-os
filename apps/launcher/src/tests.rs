@@ -330,6 +330,13 @@ fn places_of_the_dock() {
     let out = t.send("!change 0 dock-position value=left");
     has(&out, "+reserve space left=76 dock");
     has(&out, "items-start justify-center pl-2");
+    let out = t.send("!change 0 dock-background value=false");
+    has(&out, "@layer glass");
+    assert!(!out.contains("skin-dock\""), "{out}");
+    has(
+        &t.send("!change 1 dock-background value=true"),
+        "skin-dock\"",
+    );
 
     // It hides, and is there while the pointer is.
     let out = t.send("!change 1 dock-autohide value=true");

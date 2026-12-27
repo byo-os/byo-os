@@ -41,10 +41,11 @@ const OBSERVED: [&str; 11] = [
 const KEYS: &str = "Meta Meta+Space";
 
 /// Our objects for settings, their keys in the domain `dock`, and what counts without them
-const SETTINGS: [(&str, &str, &str); 3] = [
+const SETTINGS: [(&str, &str, &str); 4] = [
     ("dock-position", "position", "bottom"),
     ("dock-autohide", "autohide", "false"),
     ("dock-minimize", "minimize-into-app", "false"),
+    ("dock-background", "background", "true"),
 ];
 
 /// How many things are found at most.
@@ -594,6 +595,7 @@ impl Launcher {
         let item = |does, label: &str, is_checked| (Some(does), label.to_owned(), is_checked);
         let line = (None, String::new(), false);
         let (hides, into_app) = (self.place.hides, self.place.into_app);
+        let has_background = !self.place.is_bare;
         let other = |is_set: bool| if is_set { "false" } else { "true" };
         let mut all = vec![
             item(Does::Windows("show-windows"), "All windows", false),
@@ -618,6 +620,11 @@ impl Launcher {
                 Does::Set("dock-autohide", other(hides)),
                 "Hide automatically",
                 hides,
+            ),
+            item(
+                Does::Set("dock-background", other(has_background)),
+                "Background",
+                has_background,
             ),
             item(
                 Does::Set("dock-minimize", other(into_app)),
