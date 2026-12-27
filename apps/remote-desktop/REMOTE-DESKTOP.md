@@ -12,8 +12,8 @@
 
 On a computer with an SSH server and BYO/OS, also the same one:
 
-1. Open Remote Desktop, click Add Computer, enter `localhost` and click Add.
-2. Click Connect. SSH asks for a password if it needs one, and there is a new desktop in the window.
+1. Open Remote Desktop, choose Add Computer, enter `localhost` and choose Add.
+2. Choose Connect. SSH asks for a password if it needs one, and there is a new desktop in the window.
 
 If BYO/OS was only built there and not installed, `byo-remote-host` isn't in its `PATH`. Then the file with the
 [computers](#files) can say where it is: `command = "/home/ana/byo-os/target/debug/byo-remote-host"`. Next to it, there have to be

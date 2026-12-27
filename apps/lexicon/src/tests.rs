@@ -206,6 +206,27 @@ fn without_dictionaries() {
 }
 
 #[test]
+fn in_a_narrow_window() {
+    let mut t = with_one();
+    let out = t.send("!resize 1 body width=400 height=700");
+    // The toolbar already has a title and a button to go back.
+    check(&out, "-toolbar-item title");
+    check(&out, "-button-group past");
+    t.send("!input 0 find value=do seat=c:s");
+    let seq = t.asked(&Asked::Words);
+    t.send(&format!(".words {seq} words=\"do\ndog\""));
+    let out = t.send("!select 0 words selected=1 seat=c:s");
+    check(&out, "title=dog");
+    t.define("dog", "hound");
+    t.send("!pointerdown 0 art1-go0 button=0 seat=c:s");
+    t.define("hound", "dog");
+    // First to the article before, then to the list
+    t.send("!back 0 nav");
+    assert_eq!(t.lexicon.place, Place::Word("dog".to_owned()));
+    check(&t.send("!back 1 nav"), "showing=sidebar");
+}
+
+#[test]
 fn choosing_dictionaries() {
     let mut t = start(&[
         installed("wordnet-en", "WordNet", true),

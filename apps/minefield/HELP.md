@@ -16,7 +16,7 @@ You can only uncover the cells around a number if it has that many flags around 
 
 Right-click a flag to change it to a question mark, for cells that you aren’t sure about. To play without question marks, choose *Game › Question Marks*.
 
-On a touchscreen, tap a cell to uncover it, and hold a cell to flag it.
+On a touchscreen, tap a cell to uncover it, and hold a cell to flag it. On a phone, drag to see the rest of a large field.
 
 ## Choose a level
 

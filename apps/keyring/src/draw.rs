@@ -139,7 +139,7 @@ pub fn all(keyring: &mut Keyring, page: &mut Page) {
     let place = Part::new("view", name, |id, page| {
         let class = match id {
             "empty" => "w-full h-full flex-col items-center justify-center gap-3 p-6",
-            _ => "w-full max-w-2xl mx-auto self-start flex-col gap-3 px-6 pt-1 pb-6",
+            _ => "w-full max-w-2xl mx-auto self-start flex-col gap-3 px-6 pt-1 pb-safe-or-6",
         };
         page.view(id, class, |_| ());
     });

@@ -105,6 +105,8 @@ pub fn window(page: &mut Page) {
                     val("item-width", CARD.0.to_string()),
                     val("item-height", CARD.1.to_string()),
                     val("class", "w-full flex-1 min-h-0 px-3"),
+                    // Nobody double-clicks on a phone.
+                    val("tap", "open"),
                 ];
                 page.put("grid-view", "grid", &grid);
             });
@@ -243,7 +245,7 @@ fn empty() -> Part {
                 "No Computers",
                 "text-lg font-semibold text-fg",
             );
-            let note = "Click Add Computer to view and control the screen of another computer.";
+            let note = "Add a computer to view and control its screen.";
             page.text("empty-note", note, "text-sm text-fg-muted text-center");
             let props = [
                 val("label", "Add Computer…"),

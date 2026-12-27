@@ -355,7 +355,11 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
             val("placeholder", hint),
             val("spelling", "off"),
             val("events", "input"),
-            val("class", "flex-1 min-w-0 max-w-[320px]"),
+            // On a phone, it has a line of its own.
+            val(
+                "class",
+                "flex-1 min-w-0 max-w-[320px] phone:flex-none phone:w-full phone:max-w-none",
+            ),
         ];
         (id, props)
     };
@@ -374,7 +378,7 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
         ];
         page.put("button", &format!("do{n}-{name}"), &props);
     };
-    let row = "w-full flex-row items-center gap-2 px-3 py-1.5";
+    let row = "w-full flex-row phone:flex-wrap items-center gap-2 px-3 py-1.5";
     let first = Part::new("view", format!("row{n}-find"), |id, page| {
         page.view(id, row, |page| {
             let (field_id, props) = field(format!("find{n}"), &find.first.0, "Find");

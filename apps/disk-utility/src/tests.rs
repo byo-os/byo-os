@@ -39,6 +39,19 @@ fn disks() -> Vec<Disk> {
     vec![system, stick]
 }
 
+#[test]
+fn in_a_narrow_window() {
+    let mut t = Test::new();
+    has(
+        &t.send("!resize 1 body width=400 height=700"),
+        "panes=sidebar",
+    );
+    // Without disks, there is only the page that says so.
+    let out = t.said(Said::Disks(Ok((Vec::new(), can()))));
+    has(&out, "panes=content");
+    has(&out, "No Disks");
+}
+
 impl Test {
     fn new() -> Self {
         let (out, take) = test_out();

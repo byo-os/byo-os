@@ -377,6 +377,19 @@ fn logs_are_only_data() {
 }
 
 #[test]
+fn in_a_narrow_window() {
+    let mut t = Test::new(Vec::new());
+    // The toolbar gets the title and the button to go back from the sidebar.
+    let out = t.send("!resize 1 body width=400 height=700");
+    has_part(&out, "toolbar=bar-top");
+    has_part(&out, "-toolbar-item title");
+    has_part(&t.send("!back 0 split"), "panes=sidebar");
+    let out = t.send("!select 0 places selected=1");
+    has_part(&out, "panes=content");
+    has_part(&out, "title=Images");
+}
+
+#[test]
 fn a_new_container() {
     let mut t = Test::new(Vec::new());
     let out = t.send("!press 0 do-run");

@@ -101,6 +101,8 @@ pub fn window(page: &mut Page) {
                     "events",
                     "pointerdown,pointermove,pointerup,dblclick,lostpointercapture,resize",
                 ),
+                // Fingers move cards, however long they are held.
+                val("touch-action", "none"),
             ];
             page.put_with("view", "table", &table, |page| {
                 for name in ["slots", "cards", "marks"] {
@@ -361,7 +363,7 @@ fn status(app: &mut App, page: &mut Page) {
     let look = match app.options.has_status {
         true => {
             "w-full h-7 shrink-0 flex-row items-center gap-4 px-3 bg-surface rounded-b-concentric \
-             skin-status-bar"
+             skin-status-bar phone:h-auto phone:py-1 phone:pb-safe-offset-1"
         }
         false => "hidden",
     };

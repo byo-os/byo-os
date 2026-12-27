@@ -316,3 +316,11 @@ fn a_mac() {
     assert!(out.contains("handled=false"), "{out}");
     assert_eq!(t.0.mode(), Mode::Mixer);
 }
+
+#[test]
+fn a_narrow_board() {
+    let wide = |width: f64| Board::new(&Model::default(), width, false).wide;
+    assert_eq!((wide(0.0), wide(680.0)), (232.0, 232.0));
+    // Both sides and the cables fit into a phone.
+    assert!(2.0 * (wide(390.0) + board::SIDE) + 60.0 < 390.0);
+}

@@ -9,6 +9,7 @@ use std::io;
 use std::sync::mpsc;
 
 use byo::{Command, Prop};
+use byo_kit::device;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -71,6 +72,9 @@ struct Map {
     /// Something to go to as soon as that is possible
     wanted: Option<String>,
     has_info: bool,
+    /// Whether that is wanted as a sheet, on a phone, and whether it is there
+    has_sheet: bool,
+    is_in_sheet: bool,
     /// If there is no space for both, whether it is the list that is shown
     has_side: bool,
     size: usize,
@@ -114,6 +118,8 @@ impl Map {
             copied: None,
             wanted: None,
             has_info: true,
+            has_sheet: false,
+            is_in_sheet: false,
             has_side: false,
             size: 2,
             range: (0, 60),
@@ -143,7 +149,12 @@ impl Map {
 
     fn close(&mut self) {
         self.is_open = false;
+        self.has_sheet = false;
+        let had_sheet = std::mem::take(&mut self.is_in_sheet);
         self.page(|page| {
+            if had_sheet {
+                page.remove("app-window", "details");
+            }
             page.remove("menu", "bar");
             page.remove("app-window", "w");
         });
@@ -339,6 +350,8 @@ impl Map {
                 self.tell("favor", &props);
             }
             "block" => {
+                // It is about to be seen in the grid.
+                self.has_sheet = false;
                 let place = self
                     .detail("group-category")
                     .or(self.detail("block-category"));
@@ -365,6 +378,10 @@ impl Map {
                 };
                 let size = [val("size", SIZES[self.size].to_string())];
                 self.page(|page| page.patch("character-view", "chars", &size));
+                self.draw();
+            }
+            "info" if device::is_phone() => {
+                self.has_sheet = !self.has_sheet && self.chosen.is_some();
                 self.draw();
             }
             "info" => {
@@ -416,12 +433,28 @@ impl Map {
             }
             ("main", "activate") => self.open(),
             ("w", "close") => self.close(),
-            ("w", "configure") => {
+            ("w" | "details", "configure") => {
+                if id == "w" && device::configured(props) {
+                    self.draw();
+                }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
+                    self.page(|page| page.patch("app-window", id, &size));
                 }
             }
+            ("details", "close") => {
+                self.has_sheet = false;
+                self.draw();
+            }
+            ("details-body", "keydown") => {
+                if get(props, "key") != Some("Escape") {
+                    return self.key(props, seat);
+                }
+                self.has_sheet = false;
+                self.draw();
+            }
+            // The keyboard would cover half of them there.
+            ("w", "activate") if device::is_phone() => {}
             ("w", "activate") => self.page(|page| page.focus("find", seat)),
             ("split", "back") => {
                 self.has_side = true;
@@ -476,6 +509,14 @@ impl Map {
                 if let Some(code) = get(props, "code") {
                     self.choose(code);
                 }
+            }
+            // A tap
+            ("chars", "open") if device::is_phone() => {
+                if let Some(code) = get(props, "code") {
+                    self.choose(code);
+                }
+                self.has_sheet = true;
+                self.draw();
             }
             ("chars", "open") => return self.act("copy", seat),
             // From its menu

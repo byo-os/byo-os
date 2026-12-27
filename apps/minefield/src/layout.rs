@@ -7,6 +7,9 @@ pub const CELL: f64 = 28.0;
 pub const LEAST: f64 = 12.0;
 pub const MOST: f64 = 96.0;
 
+/// How small they are on a phone, for fingers. A field that doesn't fit then scrolls.
+pub const FINGER: f64 = 34.0;
+
 /// The frame around them
 pub const FRAME: f64 = 8.0;
 
@@ -30,12 +33,13 @@ pub fn needed(size: Size, cell: f64) -> (f64, f64) {
 }
 
 impl Layout {
-    pub fn new(size: Size, (width, height): (f64, f64)) -> Self {
+    /// `least` is how small cells can get.
+    pub fn new(size: Size, (width, height): (f64, f64), least: f64) -> Self {
         let (around, below) = needed(size, 0.0);
         let cell = ((width - around) / size.width as f64)
             .min((height - below) / size.height as f64)
             .floor()
-            .clamp(LEAST, MOST);
+            .clamp(least, MOST);
         let (all_width, all_height) = needed(size, cell);
         Self {
             size,
@@ -43,6 +47,12 @@ impl Layout {
             left: ((width - all_width) / 2.0).max(0.0).floor() + MARGIN + FRAME,
             top: ((height - all_height) / 2.0).max(0.0).floor() + FRAME,
         }
+    }
+
+    /// How large the field is, which is at least all of the space
+    pub fn whole(&self, (width, height): (f64, f64)) -> (f64, f64) {
+        let (all_width, all_height) = needed(self.size, self.cell);
+        (width.max(all_width), height.max(all_height))
     }
 
     /// Where a cell is
@@ -101,24 +111,35 @@ mod tests {
     fn everything_fits() {
         for level in Level::TIMED {
             let size = level.size().unwrap();
-            let layout = Layout::new(size, needed(size, CELL));
+            let layout = Layout::new(size, needed(size, CELL), LEAST);
             assert_eq!(layout.cell, CELL);
             assert_eq!((layout.left, layout.top), (MARGIN + FRAME, FRAME));
             for (width, height) in [(500.0, 300.0), (1200.0, 700.0), (640.0, 1000.0)] {
-                let layout = Layout::new(size, (width, height));
+                let layout = Layout::new(size, (width, height), LEAST);
                 let [left, top, wide, high] = layout.frame();
                 assert!(left >= 0.0 && left + wide <= width, "{layout:?}");
                 assert!(top >= 0.0 && top + high <= height, "{layout:?}");
             }
         }
         let size = Level::Expert.size().unwrap();
-        assert_eq!(Layout::new(size, (10.0, 10.0)).cell, LEAST);
+        assert_eq!(Layout::new(size, (10.0, 10.0), LEAST).cell, LEAST);
+    }
+
+    #[test]
+    fn fingers_need_large_cells() {
+        let space = (390.0, 600.0);
+        let of = |level: Level| Layout::new(level.size().unwrap(), space, FINGER);
+        let beginner = of(Level::Beginner);
+        assert!(beginner.cell > FINGER && beginner.whole(space) == space);
+        let expert = of(Level::Expert);
+        assert_eq!(expert.cell, FINGER);
+        assert!(expert.whole(space).0 > 1000.0);
     }
 
     #[test]
     fn cells_and_points() {
         let size = Size::new(12, 9, 10);
-        let layout = Layout::new(size, (700.0, 400.0));
+        let layout = Layout::new(size, (700.0, 400.0), LEAST);
         for at in 0..size.count() {
             let (x, y) = layout.place(at);
             assert_eq!(layout.hit((x + 0.5, y + 0.5)), Some(at));
@@ -133,7 +154,7 @@ mod tests {
 
     #[test]
     fn arrows() {
-        let layout = Layout::new(Size::new(10, 9, 10), (700.0, 400.0));
+        let layout = Layout::new(Size::new(10, 9, 10), (700.0, 400.0), LEAST);
         let go = |at, key| layout.go(at, key).unwrap();
         assert_eq!([go(0, "ArrowLeft"), go(0, "ArrowUp")], [0, 0]);
         assert_eq!([go(9, "ArrowRight"), go(12, "ArrowRight")], [9, 13]);

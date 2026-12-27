@@ -14,7 +14,7 @@ use memmap2::{MmapMut, MmapOptions};
 use crate::pixels::{Area, Image, mix};
 use crate::raster;
 
-/// What is around the picture, in logical pixels
+/// What is around the picture at least, in logical pixels
 pub const MARGIN: f64 = 24.0;
 /// How much more is drawn at each side, in logical pixels
 const MORE: f64 = 192.0;
@@ -42,6 +42,8 @@ pub struct Lens {
     /// How large the window is around it, and where it is
     pub space: (f64, f64),
     pub scroll: (f64, f64),
+    /// What is to the left of the picture, and above it
+    pub margin: (f64, f64),
 }
 
 impl Default for Lens {
@@ -51,6 +53,7 @@ impl Default for Lens {
             scale: 1.0,
             space: (0.0, 0.0),
             scroll: (0.0, 0.0),
+            margin: (MARGIN, MARGIN),
         }
     }
 }
@@ -69,24 +72,27 @@ impl Lens {
 
     /// The part that one sees, with so much around it
     fn seen(&self, image: &Image, more: f64) -> Area {
-        let side = |scroll: f64, space: f64| {
-            let from = scroll - MARGIN - more;
+        let side = |scroll: f64, space: f64, margin: f64| {
+            let from = scroll - margin - more;
             (from * self.scale, (from + space + 2.0 * more) * self.scale)
         };
-        let (left, right) = side(self.scroll.0, self.space.0);
-        let (top, bottom) = side(self.scroll.1, self.space.1);
+        let (left, right) = side(self.scroll.0, self.space.0, self.margin.0);
+        let (top, bottom) = side(self.scroll.1, self.space.1, self.margin.1);
         let seen = Area::around(left, top, right, bottom);
         seen.common(&self.whole(image))
     }
 
     /// Where something in the view is in the picture, in pixels
     pub fn point(&self, (x, y): (f64, f64)) -> (f64, f64) {
-        ((x - MARGIN) / self.zoom, (y - MARGIN) / self.zoom)
+        (
+            (x - self.margin.0) / self.zoom,
+            (y - self.margin.1) / self.zoom,
+        )
     }
 
     /// And back
     pub fn place(&self, (x, y): (f64, f64)) -> (f64, f64) {
-        (x * self.zoom + MARGIN, y * self.zoom + MARGIN)
+        (x * self.zoom + self.margin.0, y * self.zoom + self.margin.1)
     }
 
     /// The next larger or smaller size
@@ -116,6 +122,15 @@ impl Lens {
             side(self.scroll.0, old.0, new.0),
             side(self.scroll.1, old.1, new.1),
         )
+    }
+
+    /// Have the picture in the middle, if there is more space than it needs.
+    pub fn center(&mut self, (width, height): (u32, u32)) {
+        let side = |space: f64, size: u32| {
+            let rest = space - f64::from(size) * self.zoom;
+            (rest / 2.0).floor().max(MARGIN)
+        };
+        self.margin = (side(self.space.0, width), side(self.space.1, height));
     }
 
     /// The size at which all of the picture can be seen
@@ -212,6 +227,7 @@ pub struct Screen {
     /// For which size
     ratio: f64,
     whole: Area,
+    margin: (f64, f64),
     look: Look,
     dirty: Area,
 }
@@ -243,7 +259,9 @@ impl Screen {
         let ratio = lens.ratio();
         let whole = lens.whole(image);
         let needed = lens.seen(image, 0.0);
-        let is_there = self.canvas.is_some() && self.part.with(&needed) == self.part;
+        let is_there = self.canvas.is_some()
+            && self.margin == lens.margin
+            && self.part.with(&needed) == self.part;
         if !is_there || self.ratio != ratio || self.whole != whole {
             return self.start_over(now, lens, image, look).map(Some);
         }
@@ -334,6 +352,7 @@ impl Screen {
         self.part = part;
         self.ratio = lens.ratio();
         self.whole = whole;
+        self.margin = lens.margin;
         self.look = look;
         self.dirty = Area::default();
         let props = vec![
@@ -348,8 +367,8 @@ impl Screen {
         ];
         let place = |n: i32| f64::from(n) / lens.scale;
         let rect = [
-            MARGIN + place(part.left),
-            MARGIN + place(part.top),
+            lens.margin.0 + place(part.left),
+            lens.margin.1 + place(part.top),
             place(part.width()),
             place(part.height()),
         ];
@@ -482,6 +501,7 @@ mod tests {
             scale,
             space: (300.0, 200.0),
             scroll: (0.0, 0.0),
+            margin: (MARGIN, MARGIN),
         }
     }
 
@@ -545,6 +565,8 @@ mod tests {
         assert_eq!(lens.fit((100, 100)), 1.0);
         assert_eq!(lens.fit((504, 100)), 0.5);
         assert_eq!(lens.fit((1, 1_000_000)), 0.125);
+        lens.center((100, 400));
+        assert_eq!(lens.margin, (100.0, MARGIN));
     }
 
     #[test]

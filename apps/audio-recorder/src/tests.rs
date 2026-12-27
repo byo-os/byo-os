@@ -350,3 +350,13 @@ fn settings() {
     assert!(out.contains(".set preference-folder"), "{out}");
     assert_eq!(t.app.folder, old);
 }
+
+#[test]
+fn a_phone() {
+    let (mut t, _) = Test::new("phone");
+    let out = t.send("!configure 0 w width=390 height=844 device=phone");
+    assert!(out.contains("-button do-record"), "{out}");
+    assert!(out.contains("+view do-record"), "{out}");
+    let out = t.send("!configure 1 w width=820 height=520");
+    assert!(out.contains("+button do-record"), "{out}");
+}

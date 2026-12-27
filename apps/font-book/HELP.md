@@ -5,7 +5,7 @@ See, compare and install fonts.
 
 ## Install a font
 
-Open a font file (`.ttf` or `.otf`), look at the preview, and click Install. Apps can use the font at once. Some have to be opened again first.
+Open a font file (`.ttf` or `.otf`), look at the preview, and choose Install. Apps can use the font at once. Some have to be opened again first.
 
 ## Find the right font
 

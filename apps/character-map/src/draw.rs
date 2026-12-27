@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has};
@@ -118,6 +119,45 @@ pub fn window(map: &Map, page: &mut Page) {
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
+/// On a phone, what there is to know about a character comes from below.
+fn sheet(page: &mut Page) {
+    let window = [
+        val("title", "Info"),
+        val("parent", "w"),
+        val("width", "360"),
+        val("height", "600"),
+        flag("sheet"),
+    ];
+    page.put_with("app-window", "details", &window, |page| {
+        let body = [
+            val(
+                "class",
+                "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
+            ),
+            val("events", "keydown"),
+            flag("focusable"),
+        ];
+        page.put_with("view", "details-body", &body, |page| {
+            let inside = "flex-col gap-3 px-4 pt-2 pb-4";
+            page.scroll("about", "w-full flex-1 min-h-0", inside, |_| ());
+        });
+    });
+}
+
+/// Where the details are has changed, so all of them are put there again.
+fn place_details(map: &mut Map, page: &mut Page) {
+    let wants = device::is_phone() && map.has_sheet;
+    if wants == map.is_in_sheet {
+        return;
+    }
+    map.is_in_sheet = wants;
+    map.info.clear();
+    match wants {
+        true => sheet(page),
+        false => page.remove("app-window", "details"),
+    }
+}
+
 pub fn all(map: &mut Map, page: &mut Page) {
     let is_narrow = map.is_narrow();
     let panes = Panes::of(!is_narrow || map.has_side, !is_narrow || !map.has_side);
@@ -129,7 +169,7 @@ pub fn all(map: &mut Map, page: &mut Page) {
     };
     let main = val("class", format!("flex-1 min-h-0 w-full {main}"));
     page.patch("view", "middle", &[main]);
-    let info = match (map.has_info, is_wide) {
+    let info = match (map.has_info && !device::is_phone(), is_wide) {
         (false, _) => "hidden",
         (_, true) => "w-[290px] h-full shrink-0",
         (_, false) => "w-full h-[45%] shrink-0 border-t border-line-faint",
@@ -143,8 +183,10 @@ pub fn all(map: &mut Map, page: &mut Page) {
     let parts = split::with_toggle(bar(map), panes);
     map.bar.update_in("toolbar", "bar-top", parts, page);
     categories(map, page);
+    place_details(map, page);
     let parts = info_parts(map);
-    map.info.update("info", parts, page);
+    let place = if map.is_in_sheet { "about" } else { "info" };
+    map.info.update(place, parts, page);
     let parts = menus(map);
     map.titles.update_in("menu", "bar", parts, page);
 }
@@ -209,7 +251,9 @@ fn bar(map: &Map) -> Vec<Part> {
     all.push(icon("copy", look, "Copy", unless(has_one)));
     all.push(share::button("do-share", has_one));
     let look = "sf:info.circle fd:dialog-information";
-    all.push(icon("info", look, "Info", vec![flag("hidden")]));
+    let is_shown = device::is_phone() && has_one;
+    let hidden = (!is_shown).then(|| flag("hidden"));
+    all.push(icon("info", look, "Info", hidden.into_iter().collect()));
     all.push(Part::new("toolbar-item", "search", |id, page| {
         let props = [
             val("label", "Search"),

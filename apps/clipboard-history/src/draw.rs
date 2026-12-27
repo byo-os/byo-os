@@ -96,7 +96,8 @@ pub fn window(page: &mut Page) {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
-                    let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-4";
+                    let class =
+                        "w-full flex-1 min-h-0 flex-col gap-3 px-4 sm:px-6 pt-1 pb-safe-or-4";
                     page.view("stage", class, |_| ());
                 });
             });

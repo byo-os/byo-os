@@ -103,7 +103,10 @@ pub fn window(app: &App, page: &mut Page) {
     window.extend(size_props(size));
     window.extend(limit_props(app.board.size, app.bar));
     let body = [
-        class("w-full h-full flex-col skin-window-content rounded-concentric overflow-clip"),
+        class(
+            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip \
+             phone:pb-safe",
+        ),
         val("events", "keydown"),
         flag("focusable"),
         flag("keep-size"),
@@ -120,25 +123,43 @@ pub fn window(app: &App, page: &mut Page) {
             let look = "w-full shrink-0 flex-row items-center justify-center";
             let head = [class(look), number("height", HEAD)];
             page.put("view", "head", &head);
-            let field = [
-                class("w-full flex-1 min-h-0 overflow-clip"),
-                val(
-                    "events",
-                    "pointerdown,pointermove,pointerup,dblclick,lostpointercapture,resize",
-                ),
+            let stage = [
+                class("w-full flex-1 min-h-0 overflow-scroll"),
+                val("events", "resize"),
             ];
-            page.put_with("view", "field", &field, |page| {
-                for name in ["frame", "cells", "marks"] {
-                    page.view(name, "absolute inset-0 pointer-events-none", |_| ());
-                }
+            page.put_with("view", "stage", &stage, |page| {
+                page.put_with("view", "field", &field(app), |page| {
+                    for name in ["frame", "cells", "marks"] {
+                        page.view(name, "absolute inset-0 pointer-events-none", |_| ());
+                    }
+                });
             });
         });
     });
     page.put("menu", "menus", &[val("window", "w")]);
 }
 
+/// The place for the cells, which is larger than the space for it if they are too large on a phone
+fn field(app: &App) -> Vec<Prop> {
+    let whole = app.layout().whole(app.space);
+    let mut props = vec![
+        class("relative shrink-0"),
+        val(
+            "events",
+            "pointerdown,pointermove,pointerup,pointercancel,dblclick,lostpointercapture",
+        ),
+    ];
+    props.extend(size_props(whole));
+    props
+}
+
 /// Send what is different now.
 pub fn all(app: &mut App, page: &mut Page) {
+    let field = field(app);
+    if field != app.parts.field {
+        page.patch("view", "field", &field);
+        app.parts.field = field;
+    }
     let head = head(app);
     app.parts.head.update("head", head, page);
     let frame = frame(app);
@@ -183,7 +204,9 @@ fn head(app: &mut App) -> Vec<Part> {
         "bg-raised border border-line rounded-card",
         look,
     );
-    panel.push(number("width", layout.frame()[2].max(LEAST_WIDTH)));
+    let most = app.space.0 - 2.0 * layout::MARGIN;
+    let width = layout.frame()[2].min(most).max(LEAST_WIDTH);
+    panel.push(number("width", width));
     panel.push(number("height", HEAD - 8.0));
     let [led, side] = [LED, FACE].map(|length| pixels(app, length));
     let mut counter = |number: i32| {

@@ -1,5 +1,6 @@
 //! What the window looks like.
 
+use byo_kit::device;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
@@ -198,11 +199,16 @@ fn held(app: &Meter) -> Part {
             page.view("held-all", "w-full flex-col p-1.5", |page| {
                 if app.held.is_empty() {
                     let class = "text-sm text-fg-muted text-center w-full p-4";
-                    page.text("held-none", "Press Space to hold a color", class);
+                    let text = match device::is_phone() {
+                        true => "Tap Hold to keep a color",
+                        false => "Press Space to hold a color",
+                    };
+                    page.text("held-none", text, class);
                 }
                 for held in app.held.iter().rev() {
                     let n = held.number;
-                    let class = "w-full h-8 px-1.5 flex-row items-center gap-2.5 shrink-0";
+                    let class =
+                        "w-full h-8 phone:h-11 px-1.5 flex-row items-center gap-2.5 shrink-0";
                     page.view(&format!("held-{n}"), class, |page| {
                         let props = [
                             val("class", "w-9 h-5 shrink-0 rounded-sm border border-line"),

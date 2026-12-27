@@ -1572,6 +1572,7 @@ impl App {
             }
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                byo_kit::device::configured(props);
                 self.is_active = has(props, "active");
                 self.is_minimized = has(props, "minimized");
                 self.look();
@@ -1579,6 +1580,10 @@ impl App {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", "w", &size));
                 }
+            }
+            // On a phone, that would bring up the keyboard, although someone may only want to read.
+            ("w", "activate") if byo_kit::device::is_phone() => {
+                self.page(|page| page.focus("body", seat));
             }
             ("w", "activate") => self.focus(seat),
             ("sheet", "close") => self.close_sheet(),

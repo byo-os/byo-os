@@ -432,3 +432,19 @@ fn a_window_for_settings() {
     t.send("!change 2 preference-in-start value=tasks");
     assert_eq!(t.manager.tab, Tab::Performance);
 }
+
+#[test]
+fn a_narrow_window() {
+    let mut test = Test::new(Tab::Apps);
+    let out = test.send("!configure 0 w width=390 height=844 device=phone");
+    assert!(out.contains("+select page-menu"), "{out}");
+    assert!(out.contains("item-height=44"), "{out}");
+    assert!(
+        out.contains("columns=\"name=Name 214\\ncpu=CPU 72 right\\nmemory=Memory 72 right\""),
+        "{out}"
+    );
+    test.send("!change 0 page-menu value=tasks");
+    assert_eq!(test.manager.tab, Tab::Tasks);
+    let out = test.send("!configure 1 w width=900 height=600");
+    assert!(out.contains("+button-group tabs"), "{out}");
+}

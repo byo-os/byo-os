@@ -11,7 +11,7 @@ When you open Dictionary for the first time, it offers an English dictionary to 
 
 Type a word in the search field, and select it in the list, or press ↩. English words are also found by their other forms: “mice” finds “mouse”.
 
-- Click a word in an entry, such as a synonym, to look it up.
+- Select a word in an entry, such as a synonym, to look it up.
 - Press ⌘[ to go back, and ⌘] to go forward.
 - Press ⌘F to search for another word.
 
@@ -24,7 +24,7 @@ Select the word, and press ⌃⌘D. A small panel shows its meaning. Press ↩ t
 ## Add dictionaries
 
 1. Press ⌘D.
-2. Under Available, choose a dictionary or thesaurus to install. The ones for your languages come first. Click *Show All* to see other languages.
+2. Under Available, choose a dictionary or thesaurus to install. The ones for your languages come first. Choose *Show All* to see other languages.
 
 ## Change the order of dictionaries
 

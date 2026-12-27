@@ -18,6 +18,7 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop, mime};
 use byo_capture::sound::{self, Choice};
+use byo_kit::device;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -841,6 +842,9 @@ impl App {
             }
             ("main", "quit") | ("w", "close") => self.close(),
             ("w", "configure") => {
+                if device::configured(props) {
+                    self.draw();
+                }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", "w", &size));
@@ -908,6 +912,12 @@ impl App {
             ("quality", "change") => {
                 self.settings.set("quality", value, &self.out);
                 self.draw();
+            }
+            // The round one of a phone
+            ("do-record", "click") => {
+                if self.live.as_ref().is_none_or(|l| !l.is_done) {
+                    return self.act("record", seat);
+                }
             }
             _ => match (id.split_once('-'), kind) {
                 (Some(("do" | "menu" | "pop", name)), "press" | "activate") => {

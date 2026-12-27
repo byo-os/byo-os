@@ -5,12 +5,14 @@ use crate::model::{Model, Port};
 
 pub type Point = (f64, f64);
 
-/// How wide a card is, and how high without its channels
+/// How wide a card is, unless there is less space, and how high without its channels
 pub const CARD: (f64, f64) = (232.0, 48.0);
 /// How high the line of a channel is
 pub const ROW: f64 = 22.0;
 /// Between cards, and around all of them
 const GAP: f64 = 12.0;
+/// Between both sides, for the cables
+const BETWEEN: f64 = 64.0;
 pub const SIDE: f64 = 24.0;
 /// Where the first card is, below the titles
 const TOP: f64 = 48.0;
@@ -58,6 +60,8 @@ pub struct Board {
     pub cards: Vec<Card>,
     pub sockets: Vec<Socket>,
     pub cables: Vec<Cable>,
+    /// How wide the cards are
+    pub wide: f64,
     pub height: f64,
 }
 
@@ -100,14 +104,22 @@ fn needs_monitors(model: &Model) -> bool {
 
 impl Board {
     pub fn new(model: &Model, width: f64, has_channels: bool) -> Self {
-        let mut board = Self::default();
+        let space = (width - 2.0 * SIDE - BETWEEN) / 2.0;
+        let wide = match width > 0.0 {
+            true => space.clamp(96.0, CARD.0).floor(),
+            false => CARD.0,
+        };
+        let mut board = Self {
+            wide,
+            ..Self::default()
+        };
         for is_left in [true, false] {
             let mut y = TOP;
             for mut card in cards(model, is_left) {
                 let x = if is_left {
                     SIDE
                 } else {
-                    (width - SIDE - CARD.0).max(SIDE + CARD.0)
+                    (width - SIDE - wide).max(SIDE + wide)
                 };
                 card.at = (x, y);
                 board.add(card, model, has_channels);
@@ -122,7 +134,7 @@ impl Board {
 
     fn add(&mut self, mut card: Card, model: &Model, has_channels: bool) {
         let of = self.cards.len();
-        let x = card.at.0 + if card.is_left { CARD.0 } else { 0.0 };
+        let x = card.at.0 + if card.is_left { self.wide } else { 0.0 };
         let socket = |id: &str, y: f64, label: &str| Socket {
             id: id.to_owned(),
             of,
@@ -195,7 +207,7 @@ impl Board {
         }
         let is_in = |c: &Card| {
             let (x, y) = (at.0 - c.at.0, at.1 - c.at.1);
-            c.is_left == is_out && (0.0..=CARD.0).contains(&x) && (0.0..=c.height).contains(&y)
+            c.is_left == is_out && (0.0..=self.wide).contains(&x) && (0.0..=c.height).contains(&y)
         };
         let card = self.cards.iter().position(is_in)?;
         self.closest(at, |s| s.of == card).map(|(i, _)| i)

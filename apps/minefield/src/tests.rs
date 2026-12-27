@@ -28,7 +28,7 @@ impl Test {
         self.app.board = board(rows);
         let (width, height) = layout::needed(self.app.board.size, layout::CELL);
         self.send(&format!(
-            "!resize 0 field width={width} height={height} scale=1"
+            "!resize 0 stage width={width} height={height} scale=1"
         ));
     }
 
@@ -212,6 +212,31 @@ fn fingers() {
     assert!(t.show().starts_with("F1#"));
     t.click(1, "button=0 pointer-type=touch");
     assert_eq!(t.show(), OPEN);
+}
+
+#[test]
+fn a_phone() {
+    let mut t = Test::new();
+    t.send("!configure 0 w width=390 height=844 mode=maximized device=phone");
+    let out = t.send("!change 0 level value=expert !resize 1 stage width=390 height=600 scale=2");
+    assert!(out.contains("@view field class"), "{out}");
+    let layout = t.app.layout();
+    assert_eq!(layout.cell, layout::FINGER);
+    let (x, y) = layout.place(0);
+    let at = format!("x={} y={}", x + 5.0, y + 5.0);
+    // It may still scroll, and then nothing is pressed.
+    let out = t.send(&format!("!pointerdown 0 field {at} button=0"));
+    assert!(!out.contains("capture=true"), "{out}");
+    t.send("!pointercancel 0 field");
+    assert!(t.app.press.is_none());
+    // It is held, and both sides notice.
+    t.send(&format!("!pointerdown 1 field {at} button=0"));
+    t.wait(500);
+    t.send(&format!(
+        "!pointerdown 2 field {at} button=2 !pointerup 0 field {at} button=2"
+    ));
+    t.send(&format!("!pointerup 1 field {at} button=0"));
+    assert!(t.show().starts_with("F#"));
 }
 
 #[test]

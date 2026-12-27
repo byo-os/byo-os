@@ -14,6 +14,7 @@ Calculate with the buttons or the keyboard.
 ## Use earlier results
 
 Press ⌘B to show the history. Select a calculation, and press ⌥⌘V to use its result.
+On a phone, tap the clock at the top, and then a calculation.
 
 ## Copy
 

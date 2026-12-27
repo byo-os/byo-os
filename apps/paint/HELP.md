@@ -7,6 +7,8 @@ Draw, and make quick changes to images.
 
 Choose a tool at the left. Its sizes and options are below the tools. The left button of the mouse draws with Color 1, the right button with Color 2.
 
+On a phone, the tools are below the image. Draw with one finger, and move or zoom the image with two.
+
 | Keys | Action |
 |---|---|
 | ⇧ while you drag | Straight lines, squares and circles |

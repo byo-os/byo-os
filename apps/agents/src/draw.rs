@@ -226,7 +226,8 @@ pub fn window(page: &mut Page) {
                             "w-full max-w-3xl mx-auto self-start shrink-0 flex-col gap-2 px-5 pt-1";
                         page.view("items", class, |_| ());
                     });
-                    let class = "w-full max-w-3xl mx-auto shrink-0 flex-col gap-2 px-5 pb-4";
+                    let class =
+                        "w-full max-w-3xl mx-auto shrink-0 flex-col gap-2 px-5 pb-safe-or-4";
                     page.view("foot", class, |page| {
                         page.view("foot-top", "w-full flex-col gap-2", |_| ());
                         let props = [val("class", "hidden"), val("events", "keydown capture")];
@@ -586,12 +587,16 @@ fn foot(app: &App) -> Vec<Part> {
 
 fn offers(offers: &crate::Offers) -> Part {
     let count = offers.all.len();
+    let (row, around) = match byo_kit::device::is_phone() {
+        true => (44, 26),
+        false => (32, 14),
+    };
     let class = "w-full rounded-xl border border-line bg-raised overflow-clip";
     let props = [
         val("count", count.to_string()),
-        val("item-height", "32"),
+        val("item-height", row.to_string()),
         val("selected", offers.at.to_string()),
-        val("class", format!("{class} h-[{}px]", 32 * count + 14)),
+        val("class", format!("{class} h-[{}px]", row * count + around)),
     ];
     Part::new("list-view", "offers", |id, page| {
         page.put_with("list-view", id, &props, |page| {

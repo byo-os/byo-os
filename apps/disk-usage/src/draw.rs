@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
-use byo_kit::{split, types};
+use byo_kit::{device, split, types};
 
 use crate::kinds::Kind;
 use crate::layout::{Look, Rect};
@@ -116,7 +116,7 @@ pub fn window(page: &mut Page) {
         val("app-id", APP),
         val("width", "1120"),
         val("height", "720"),
-        val("min-width", "620"),
+        val("min-width", "420"),
         val("min-height", "420"),
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
@@ -339,7 +339,8 @@ pub fn start(volumes: Option<&[Volume]>) -> Vec<Part> {
     });
     let folders = Part::new("form-group", "folders", |id, page| {
         form::card(id, "Folders", page, |page| {
-            let note = plain(&home.to_string_lossy());
+            let most = if device::is_phone() { 26 } else { 60 };
+            let note = shorten(&plain(&home.to_string_lossy()), most);
             let icon = "sf:house fd:user-home";
             form::row_with_icon("home", icon, "Home", &note, page, |page| {
                 page.put("button", "do-home", &[val("label", "Scan")]);
@@ -361,12 +362,15 @@ fn volume_row(index: usize, volume: &Volume, page: &mut Page) {
     );
     let icon = if volume.is_removable { STICK } else { DISK };
     form::row_with_icon(&id, icon, &plain(&volume.name), &note, page, |page| {
-        let bar = [
-            val("value", volume.used().to_string()),
-            val("max", volume.total.to_string()),
-            val("class", "w-36"),
-        ];
-        page.put("progress-bar", &format!("{id}-used"), &bar);
+        // On a phone, the numbers need the space.
+        if !device::is_phone() {
+            let bar = [
+                val("value", volume.used().to_string()),
+                val("max", volume.total.to_string()),
+                val("class", "w-36"),
+            ];
+            page.put("progress-bar", &format!("{id}-used"), &bar);
+        }
         let button = [val("label", "Scan")];
         page.put("button", &format!("volume-{index}"), &button);
     });
@@ -752,6 +756,27 @@ pub fn measure_of(value: &str) -> Measure {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_phone_has_only_the_numbers() {
+        let volumes = [Volume {
+            name: "System".to_owned(),
+            path: "/".into(),
+            total: 100,
+            available: 40,
+            is_removable: false,
+        }];
+        let has_bar = || {
+            let mut page = Page::new(());
+            start(Some(&volumes))
+                .into_iter()
+                .for_each(|p| p.draw(&mut page));
+            String::from_utf8_lossy(&page.commands).contains("progress-bar")
+        };
+        assert!(has_bar());
+        device::set(true);
+        assert!(!has_bar());
+    }
 
     #[test]
     fn levels() {

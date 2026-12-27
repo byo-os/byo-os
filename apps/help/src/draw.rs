@@ -453,6 +453,7 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
             let props = [
                 val("count", rows.len().to_string()),
                 val("item-height", "46"),
+                val("tap", "open"),
                 val("class", "w-full flex-1 min-h-0"),
             ];
             page.put("list-view", id, &props);
@@ -548,7 +549,7 @@ fn place_for(number: u64, document: &Document) -> Part {
         let props = [
             val(
                 "class",
-                "w-full flex-1 min-h-0 flex-col items-center px-8 pt-2 pb-10 skin-document",
+                "w-full flex-1 min-h-0 flex-col items-center px-8 pt-2 pb-safe-or-10 skin-document",
             ),
             val("events", "scroll,resize"),
         ];

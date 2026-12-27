@@ -14,9 +14,14 @@ const GAP: f64 = 0.16;
 const WIDEST_GAP: f64 = 0.42;
 const FAN: f64 = 0.22;
 
-/// These are parts of its height.
-const COVERED: f64 = 0.055;
-const SHOWN: f64 = 0.2;
+/// Narrower tables, such as on a phone, have as large cards as possible, with hardly anything between them
+const NARROW: f64 = 480.0;
+const NARROW_GAP: f64 = 0.07;
+
+/// These are parts of its height: how much one sees of covered cards, and of others
+const STEPS: (f64, f64) = (0.055, 0.2);
+/// There is more than enough space below narrow columns, and fingers need it.
+const NARROW_STEPS: (f64, f64) = (0.1, 0.32);
 
 /// The table should be so many times as high as a card. If a column needs more, its cards get closer.
 const ROWS: f64 = 3.3;
@@ -72,7 +77,8 @@ pub struct Layout {
 impl Layout {
     pub fn new(width: f64, height: f64) -> Self {
         let columns = COLUMNS as f64;
-        let by_width = width / (columns + (columns + 1.0) * GAP);
+        let least = if width < NARROW { NARROW_GAP } else { GAP };
+        let by_width = width / (columns + (columns + 1.0) * least);
         let by_height = height / ROWS * SHAPE.0 / SHAPE.1;
         let card = by_width.min(by_height).clamp(WIDTHS.0, WIDTHS.1).floor();
         let free = (width - columns * card) / (columns + 1.0);
@@ -120,9 +126,13 @@ impl Layout {
     /// How far cards of a column are from those below them, for covered and for others
     fn steps(&self, column: &Column) -> (f64, f64) {
         let high = self.card.1;
+        let (covered, shown) = match self.width < NARROW {
+            true => NARROW_STEPS,
+            false => STEPS,
+        };
         let steps = (
-            (high * COVERED).round().max(2.0),
-            (high * SHOWN).round().max(6.0),
+            (high * covered).round().max(2.0),
+            (high * shown).round().max(6.0),
         );
         let wanted =
             column.hidden as f64 * steps.0 + column.shown().saturating_sub(1) as f64 * steps.1;
@@ -328,12 +338,14 @@ mod tests {
     use crate::cards::{Card, KING, Suit};
     use crate::game::{Game, Move, Rules};
 
-    fn sizes() -> [Layout; 4] {
+    fn sizes() -> [Layout; 5] {
         [
             (300.0, 200.0),
             (680.0, 430.0),
             (2000.0, 500.0),
             (900.0, 1400.0),
+            // A phone
+            (390.0, 680.0),
         ]
         .map(|(w, h)| Layout::new(w, h))
     }
@@ -356,6 +368,7 @@ mod tests {
             assert_eq!(layout.slot(Pile::Foundation(3)).x, x[6]);
         }
         assert!(sizes()[0].card.0 < sizes()[1].card.0);
+        assert_eq!(sizes()[4].card.0, 51.0);
     }
 
     /// Six covered cards, and all from a king to an ace

@@ -10,7 +10,7 @@ use crate::board::Writing;
 use crate::brush::Brush;
 use crate::file::name_of;
 use crate::letters::LEADING;
-use crate::screen::{Lens, MARGIN, ZOOMS};
+use crate::screen::{Lens, ZOOMS};
 use crate::shapes::Fill;
 use crate::tools::{PALETTE, TOLERANCES, TOOLS, Tool, Tools, hex};
 use crate::window::{Ask, Sizing, Window};
@@ -25,6 +25,9 @@ pub struct Common<'a> {
     pub has_grid: bool,
     pub can_paste: bool,
 }
+
+/// Narrower windows have the tools at the bottom. Only phones have those.
+pub const NARROW: f64 = 560.0;
 
 pub const PAPER_EVENTS: &str =
     "pointerdown,pointermove,pointerup,pointercancel,pointerleave,dblclick,resize";
@@ -67,46 +70,97 @@ fn inside(n: u64, page: &mut Page) {
     ];
     page.put("toolbar", &format!("bar{n}"), &bar);
     let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
+        val("class", "w-full flex-1 min-h-0 flex-col phone:pb-safe"),
         val("safe-area", "0 inherit inherit"),
         val("safe-corners", "0 0 inherit inherit"),
     ];
     page.put_with("view", &format!("rest{n}"), &rest, |page| {
-        page.view(&format!("middle{n}"), "w-full flex-1 min-h-0 flex-row", |page| {
-            let class = "w-[88px] h-full shrink-0 flex-col items-center gap-2 py-2 border-r \
-                         border-line-faint overflow-y-scroll";
-            page.view(&format!("side{n}"), class, |page| {
-                let class = "w-[68px] flex-row flex-wrap gap-1 shrink-0";
-                page.view(&format!("tools{n}"), class, |_| ());
-                page.view(&format!("line{n}"), "w-[68px] h-px shrink-0 bg-line-faint", |_| ());
-                let class = "w-[72px] flex-col items-center gap-1 shrink-0";
-                page.view(&format!("options{n}"), class, |_| ());
-            });
-            let hold = [
-                val("class", "flex-1 min-w-0 h-full"),
-                val("events", "pinch"),
-            ];
-            page.put_with("view", &format!("hold{n}"), &hold, |page| {
-                let stage = [
-                    val("class", "w-full h-full skin-canvas"),
-                    val("direction", "both"),
-                    val("events", "scroll,resize"),
+        page.view(
+            &format!("middle{n}"),
+            "w-full flex-1 min-h-0 flex-row",
+            |page| {
+                page.view(&format!("side{n}"), SIDE, |page| {
+                    page.view(&format!("tools{n}"), TOOLBOX, |_| ());
+                    page.view(&format!("line{n}"), SIDE_LINE, |_| ());
+                    page.view(&format!("options{n}"), OPTIONS, |_| ());
+                });
+                let hold = [
+                    val("class", "flex-1 min-w-0 h-full"),
+                    val("events", "pinch"),
                 ];
-                page.put_with("scroll-view", &format!("stage{n}"), &stage, |page| {
-                    page.view(&format!("paper{n}"), "relative shrink-0", |page| {
-                        let class = "absolute pointer-events-none";
-                        page.view(&format!("pic{n}"), class, |_| ());
-                        let class = "absolute inset-0 pointer-events-none";
-                        page.view(&format!("over{n}"), class, |_| ());
+                page.put_with("view", &format!("hold{n}"), &hold, |page| {
+                    let stage = [
+                        val("class", "w-full h-full skin-canvas"),
+                        val("direction", "both"),
+                        val("events", "scroll,resize"),
+                    ];
+                    page.put_with("scroll-view", &format!("stage{n}"), &stage, |page| {
+                        page.view(&format!("paper{n}"), "relative shrink-0", |page| {
+                            let class = "absolute pointer-events-none";
+                            page.view(&format!("pic{n}"), class, |_| ());
+                            let class = "absolute inset-0 pointer-events-none";
+                            page.view(&format!("over{n}"), class, |_| ());
+                        });
                     });
                 });
-            });
-        });
-        let class = "w-full shrink-0 flex-row items-center gap-3 px-3 py-2 border-t border-line-faint \
-                     overflow-clip";
-        page.view(&format!("colors{n}"), class, |_| ());
+            },
+        );
+        page.view(&format!("colors{n}"), COLORS, |_| ());
         let class = "w-full h-7 px-status gap-4 shrink-0 flex-row items-center skin-status-bar";
         page.view(&format!("foot{n}"), class, |_| ());
+    });
+}
+
+const SIDE: &str = "w-[88px] h-full shrink-0 flex-col items-center gap-2 py-2 border-r border-line-faint \
+                    overflow-y-scroll";
+const TOOLBOX: &str = "w-[68px] flex-row flex-wrap gap-1 shrink-0";
+const SIDE_LINE: &str = "w-[68px] h-px shrink-0 bg-line-faint";
+const OPTIONS: &str = "w-[72px] flex-col items-center gap-1 shrink-0";
+const COLORS: &str = "w-full shrink-0 flex-row items-center gap-3 px-3 py-2 border-t border-line-faint \
+                      overflow-clip";
+
+/// Rows that a finger moves to the side
+const SIDE_BELOW: &str = "w-full shrink-0 flex-col gap-1 py-1";
+const ROW_BELOW: &str = "w-full shrink-0 flex-row items-center gap-1 px-2 overflow-x-scroll";
+const COLORS_BELOW: &str = "w-full shrink-0 flex-row items-center gap-3 px-3 py-1.5 border-t border-line-faint \
+                            overflow-x-scroll";
+
+/// Have the tools at the side of the image, or below it: how large that is, the colors, what the tool can do, and all
+/// tools closest to the thumb.
+pub fn arrange(n: u64, is_narrow: bool, page: &mut Page) {
+    let look = |name: &str, class: &str, page: &mut Page| {
+        page.put("view", &format!("{name}{n}"), &[val("class", class)]);
+    };
+    let side = |page: &mut Page| match is_narrow {
+        true => page.view(&format!("side{n}"), SIDE_BELOW, |page| {
+            look("line", "hidden", page);
+            look("options", ROW_BELOW, page);
+            look("tools", ROW_BELOW, page);
+        }),
+        false => page.view(&format!("side{n}"), SIDE, |page| {
+            look("tools", TOOLBOX, page);
+            look("line", SIDE_LINE, page);
+            look("options", OPTIONS, page);
+        }),
+    };
+    page.patch_with("view", &format!("rest{n}"), |page| {
+        page.patch_with("view", &format!("middle{n}"), |page| {
+            if !is_narrow {
+                side(page);
+            }
+            page.patch("view", &format!("hold{n}"), &[]);
+        });
+        match is_narrow {
+            true => {
+                page.patch("view", &format!("foot{n}"), &[]);
+                look("colors", COLORS_BELOW, page);
+                side(page);
+            }
+            false => {
+                look("colors", COLORS, page);
+                page.patch("view", &format!("foot{n}"), &[]);
+            }
+        }
     });
 }
 
@@ -130,7 +184,7 @@ pub fn all(n: u64, window: &mut Window, common: &Common, page: &mut Page) {
         .shown
         .options
         .update(&format!("options{n}"), parts, page);
-    let parts = colors(n, common.tools);
+    let parts = colors(n, window.is_narrow, common.tools);
     window
         .shown
         .colors
@@ -162,6 +216,8 @@ pub fn paper(n: u64, window: &mut Window, tools: &Tools, page: &mut Page) {
             },
         ),
         val("events", PAPER_EVENTS),
+        // One finger draws, and two move the image and make it larger.
+        val("touch-action", "none"),
     ];
     if props != window.shown.paper {
         page.patch("view", &format!("paper{n}"), &props);
@@ -177,10 +233,10 @@ pub fn paper(n: u64, window: &mut Window, tools: &Tools, page: &mut Page) {
 pub fn whole(window: &Window) -> (f64, f64) {
     let lens = &window.lens;
     let size = window.size();
-    let side = |n: u32| (f64::from(n) * lens.zoom + 2.0 * MARGIN).ceil();
+    let side = |n: u32, margin: f64| (f64::from(n) * lens.zoom + 2.0 * margin).ceil();
     (
-        side(size.0).max(lens.space.0),
-        side(size.1).max(lens.space.1),
+        side(size.0, lens.margin.0).max(lens.space.0),
+        side(size.1, lens.margin.1).max(lens.space.1),
     )
 }
 
@@ -411,7 +467,7 @@ fn toolbox(n: u64, tools: &Tools) -> Vec<Part> {
     let cells = TOOLS.iter().map(|(tool, name, icon, label)| {
         Part::new("view", format!("tool{n}-{name}"), |id, page| {
             let is_on = tools.tool == *tool;
-            cell(id, "w-8 h-8 flex-row", label, is_on, page, |page| {
+            cell(id, SQUARE, label, is_on, page, |page| {
                 let props = [val("name", *icon), val("size", "18")];
                 page.put("icon", &format!("{id}-icon"), &props);
             });
@@ -420,8 +476,8 @@ fn toolbox(n: u64, tools: &Tools) -> Vec<Part> {
     cells.collect()
 }
 
-const ROW: &str = "w-[68px] h-6 flex-row";
-const SQUARE: &str = "w-8 h-8 flex-row";
+const ROW: &str = "w-[68px] h-6 phone:w-20 phone:h-9 flex-row";
+const SQUARE: &str = "w-8 h-8 phone:w-10 phone:h-10 flex-row";
 const SMALL: &str = "text-xs text-fg whitespace-nowrap";
 
 /// How the current tool is set up
@@ -476,9 +532,10 @@ fn options(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
         })),
         _ => {}
     }
+    let several = several(window.is_narrow);
     if tools.tool == Tool::Brush {
         parts.push(Part::new("view", format!("brushes{n}"), |id, page| {
-            page.view(id, "w-[68px] flex-row flex-wrap gap-1", |page| {
+            page.view(id, several, |page| {
                 for (brush, name, label) in Brush::ALL {
                     let icon = match brush {
                         Brush::Round => "sf:paintbrush fd:draw-brush",
@@ -514,12 +571,20 @@ fn options(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
             ));
         }
     }
-    parts.extend(sizes(n, tools));
+    parts.extend(sizes(n, several, tools));
     parts
 }
 
+/// The class of a view with several squares
+fn several(is_narrow: bool) -> &'static str {
+    match is_narrow {
+        true => "flex-row shrink-0 gap-1",
+        false => "w-[68px] flex-row flex-wrap gap-1",
+    }
+}
+
 /// How thick lines are, as lines, or how large a tool is, as dots
-fn sizes(n: u64, tools: &Tools) -> Option<Part> {
+fn sizes(n: u64, several: &'static str, tools: &Tools) -> Option<Part> {
     let sizes = tools.tool.sizes();
     if sizes.is_empty() {
         return None;
@@ -530,7 +595,7 @@ fn sizes(n: u64, tools: &Tools) -> Option<Part> {
         _ => "rounded-full",
     };
     Some(Part::new("view", format!("sizes{n}"), |id, page| {
-        page.view(id, "w-[68px] flex-row flex-wrap gap-1", |page| {
+        page.view(id, several, |page| {
             for size in sizes {
                 let id = format!("opt{n}-size-{size}");
                 let label = format!("{size} px");
@@ -553,7 +618,7 @@ fn sizes(n: u64, tools: &Tools) -> Option<Part> {
     }))
 }
 
-fn colors(n: u64, tools: &Tools) -> Vec<Part> {
+fn colors(n: u64, is_narrow: bool, tools: &Tools) -> Vec<Part> {
     let well = |which: usize| {
         Part::new("color-well", format!("ink{n}-{which}"), move |id, page| {
             let label = format!("Color {}", which + 1);
@@ -578,13 +643,20 @@ fn colors(n: u64, tools: &Tools) -> Vec<Part> {
         page.put("button", id, &props);
     });
     let palette = Part::new("view", format!("palette{n}"), |id, page| {
-        page.view(id, "flex-col gap-1 shrink-0", |page| {
+        let class = match is_narrow {
+            true => "flex-row gap-1 shrink-0",
+            false => "flex-col gap-1 shrink-0",
+        };
+        page.view(id, class, |page| {
             for (i, row) in PALETTE.chunks(PALETTE.len() / 2).enumerate() {
                 page.view(&format!("{id}-{i}"), "flex-row gap-1", |page| {
                     for (j, color) in row.iter().enumerate() {
                         let at = i * PALETTE.len() / 2 + j;
                         let props = [
-                            val("class", "w-5 h-5 shrink-0 rounded-sm border border-line"),
+                            val(
+                                "class",
+                                "w-5 h-5 phone:w-9 phone:h-9 shrink-0 rounded-sm border border-line",
+                            ),
                             val("background-color", hex(*color)),
                             val("events", "pointerdown"),
                             val("aria-label", hex(*color)),
@@ -628,7 +700,10 @@ fn foot(n: u64, window: &Window) -> Vec<Part> {
         ("size", format!("{} × {} pixels", size.0, size.1)),
         ("zoom", percent(window.lens.zoom)),
     ];
-    let fields = fields.into_iter().map(|(name, text)| {
+    // There is only space for two, and fingers aren't over anything.
+    let is_shown = |name: &str| !window.is_narrow || matches!(name, "size" | "zoom");
+    let fields = fields.into_iter().filter(|(name, _)| is_shown(*name));
+    let fields = fields.map(|(name, text)| {
         Part::new("view", format!("foot{n}-{name}"), |id, page| {
             let class = "flex-1 min-w-0 flex-row items-center skin-status-field";
             page.view(id, class, |page| {
@@ -689,8 +764,8 @@ fn over(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
             let side = |n: u32| (f64::from(n) * lens.zoom).to_string();
             let props = [
                 val("class", "absolute border border-accent"),
-                val("left", MARGIN.to_string()),
-                val("top", MARGIN.to_string()),
+                val("left", lens.margin.0.to_string()),
+                val("top", lens.margin.1.to_string()),
                 val("width", side(edge.new.0)),
                 val("height", side(edge.new.1)),
             ];

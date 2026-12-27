@@ -292,6 +292,11 @@ impl App {
         self.volume().is_some_and(Volume::is_mounted)
     }
 
+    /// Whether there is nothing to choose
+    fn is_empty(&self) -> bool {
+        self.trouble.is_some() || self.disks.is_empty()
+    }
+
     fn rows(&self) -> Vec<Row<'_>> {
         let mut rows = Vec::new();
         let mut place = None;

@@ -81,25 +81,42 @@ pub fn window(page: &mut Page) {
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.put_with("view", "rest", &rest, |page| {
-                page.put_with("navigation-view", "nav", &navigation(false), |page| {
-                    page.slot("sidebar", |page| {
-                        let class = "w-full h-full flex-col bg-raised rounded-bl-concentric";
-                        page.view("side", class, |page| {
-                            let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
-                            page.put("source-list", "words", &list);
+                page.put_with(
+                    "navigation-view",
+                    "nav",
+                    &navigation(false, "Dictionary"),
+                    |page| {
+                        page.slot("sidebar", |page| {
+                            let class = "w-full h-full flex-col bg-raised rounded-bl-concentric";
+                            page.view("side", class, |page| {
+                                let list =
+                                    [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
+                                page.put("source-list", "words", &list);
+                            });
                         });
-                    });
-                    page.view("right", "w-full h-full flex-col", |_| ());
-                });
+                        page.view("right", "w-full h-full flex-col", |_| ());
+                    },
+                );
             });
         });
     });
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
-fn navigation(has_side: bool) -> [Prop; 6] {
+/// What the page is called
+fn title(lexicon: &Lexicon) -> &str {
+    match &lexicon.place {
+        Place::Word(word) => word,
+        Place::Start => "Dictionary",
+        Place::Dictionaries => "Dictionaries",
+    }
+}
+
+fn navigation(has_side: bool, title: &str) -> [Prop; 8] {
     [
-        val("title", "Dictionary"),
+        val("toolbar", "bar-top"),
+        val("title", title),
+        val("sidebar-title", "Dictionary"),
         val("class", "w-full h-full"),
         val("showing", if has_side { "sidebar" } else { "content" }),
         val("name", APP),
@@ -109,7 +126,11 @@ fn navigation(has_side: bool) -> [Prop; 6] {
 }
 
 pub fn all(lexicon: &mut Lexicon, page: &mut Page) {
-    page.patch("navigation-view", "nav", &navigation(lexicon.has_side));
+    page.patch(
+        "navigation-view",
+        "nav",
+        &navigation(lexicon.has_side, title(lexicon)),
+    );
     let parts = toolbar(lexicon);
     lexicon.bar.update_in("toolbar", "bar-top", parts, page);
     list(lexicon, page);
@@ -129,13 +150,8 @@ fn can(lexicon: &Lexicon, name: &str) -> bool {
     }
 }
 
-fn toolbar(lexicon: &Lexicon) -> Vec<Part> {
-    let mut all = Vec::new();
-    // In a narrow window, there is only the list or the rest.
-    if !lexicon.is_narrow() {
-        all.push(split::toggle("nav"));
-    }
-    all.push(Part::new("button-group", "past", |id, page| {
+fn past(lexicon: &Lexicon) -> Part {
+    Part::new("button-group", "past", |id, page| {
         let props = [
             val("name", "past"),
             val("label", "Back and Forward"),
@@ -151,13 +167,11 @@ fn toolbar(lexicon: &Lexicon) -> Vec<Part> {
                 page.put("button", &format!("do-{name}"), &props);
             }
         });
-    }));
-    let title = match &lexicon.place {
-        Place::Word(word) => word.as_str(),
-        Place::Start => "Dictionary",
-        Place::Dictionaries => "Dictionaries",
-    };
-    all.push(Part::new("toolbar-item", "title", |id, page| {
+    })
+}
+
+fn title_item(lexicon: &Lexicon) -> Part {
+    Part::new("toolbar-item", "title", |id, page| {
         let props = [
             val("label", "Title"),
             val("min-width", "60"),
@@ -167,9 +181,19 @@ fn toolbar(lexicon: &Lexicon) -> Vec<Part> {
         ];
         page.put_with("toolbar-item", id, &props, |page| {
             let class = "text-sm font-semibold text-fg truncate w-full";
-            page.text("title-name", title, class);
+            page.text("title-name", title(lexicon), class);
         });
-    }));
+    })
+}
+
+fn toolbar(lexicon: &Lexicon) -> Vec<Part> {
+    // In a narrow window, there is only the list or the rest, and the toolbar already has the title and a button to go back.
+    let mut all = match lexicon.is_narrow() {
+        true => vec![Part::new("toolbar-space", "space", |id, page| {
+            page.put("toolbar-space", id, &[flag("flexible")]);
+        })],
+        false => vec![split::toggle("nav"), past(lexicon), title_item(lexicon)],
+    };
     all.push(share::button("do-share", can(lexicon, "share")));
     all.push(Part::new("button", "do-dictionaries", |id, page| {
         let mut props = vec![

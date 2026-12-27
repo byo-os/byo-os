@@ -94,7 +94,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 333] = [
+static KEYS: [Known; 334] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -457,6 +457,8 @@ static KEYS: [Known; 333] = [
         "The style of keyboard shortcuts in text fields."),
     key("lock", "after", "10", &[],
         "Lock the screen after this many minutes of inactivity. With 0, it’s never locked automatically."),
+    key("lock", "keys", "'letters'", &["letters", "digits"],
+        "The keys on the lock screen of a phone. It’s the last ones that you used."),
     key("lock", "sleep", "true", &[],
         "Lock the screen before the computer goes to sleep."),
     key(crate::APP, "warned", "false", &[],

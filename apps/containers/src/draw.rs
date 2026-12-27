@@ -168,10 +168,10 @@ pub fn window(page: &mut Page) {
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
-const STAGE: &str = "w-full flex-1 min-h-0 flex-col gap-3 px-4 pt-1 pb-4";
+const STAGE: &str = "w-full flex-1 min-h-0 flex-col gap-3 px-4 pt-1 pb-safe-or-4";
 /// Above logs and terminals
 const STAGE_ABOVE: &str = "w-full shrink-0 flex-col gap-3 px-4 pt-1 pb-3";
-const TERMS: &str = "w-full flex-1 min-h-0 flex-col px-4 pb-4";
+const TERMS: &str = "w-full flex-1 min-h-0 flex-col px-4 pb-safe-or-4";
 
 /// Only if they are others now, as this is drawn again every other second.
 fn patch(app: &mut App, kind: &str, id: &'static str, props: Vec<Prop>, page: &mut Page) {
@@ -185,6 +185,8 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || app.shows_side, !is_narrow || !app.shows_side);
     split::show(page, panes);
+    let props = navigation(app);
+    patch(app, "navigation-view", "split", props, page);
     let (parts, props) = places(app);
     // The items have to be there before the list says which one is selected.
     app.drawn
@@ -315,6 +317,35 @@ fn places(app: &App) -> (Vec<Part>, Vec<Prop>) {
     (all, props)
 }
 
+/// What this kind of page is called
+fn title_of_page(app: &App) -> String {
+    match app.page {
+        Which::Engine => app.engine().map_or("Engine".to_owned(), |e| shown(&e.name)),
+        page => {
+            let found = PAGES.iter().find(|(which, ..)| *which == page);
+            found.map_or(String::new(), |(_, _, label, _)| (*label).to_owned())
+        }
+    }
+}
+
+/// Whether the title and the button to go back are up to the `navigation-view`. It doesn't know about pages in pages.
+fn is_simple(app: &App) -> bool {
+    app.is_narrow() && app.open.is_none()
+}
+
+/// On a phone, what there is at the side is at the bottom.
+fn navigation(app: &App) -> Vec<Prop> {
+    vec![
+        val("compact", "tabs"),
+        match is_simple(app) {
+            true => val("toolbar", "bar-top"),
+            false => Prop::remove("toolbar"),
+        },
+        val("title", cut(&title_of_page(app), 80)),
+        val("sidebar-title", "Containers"),
+    ]
+}
+
 fn bar(app: &App) -> Vec<Part> {
     let mut all = Vec::new();
     let button = |name: &str, icon: &str, label: &str| {
@@ -324,23 +355,23 @@ fn bar(app: &App) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    if app.open.is_some() || app.is_narrow() {
+    if app.open.is_some() {
         all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
     }
-    let title = match app.page {
-        Which::Engine => app.engine().map_or("Engine".to_owned(), |e| shown(&e.name)),
-        page => {
-            let found = PAGES.iter().find(|(which, ..)| *which == page);
-            found.map_or(String::new(), |(_, _, label, _)| (*label).to_owned())
-        }
-    };
-    all.push(Part::new("toolbar-item", "title", |id, page| {
-        let props = [val("label", "Title"), flag("flexible"), flag("always")];
-        page.put_with("toolbar-item", id, &props, |page| {
-            let class = "text-base font-semibold text-fg truncate w-full";
-            page.text("title-text", &cut(&title, 80), class);
-        });
-    }));
+    if is_simple(app) {
+        all.push(Part::new("toolbar-space", "space", |id, page| {
+            page.put("toolbar-space", id, &[flag("flexible")]);
+        }));
+    } else {
+        let title = title_of_page(app);
+        all.push(Part::new("toolbar-item", "title", |id, page| {
+            let props = [val("label", "Title"), flag("flexible"), flag("always")];
+            page.put_with("toolbar-item", id, &props, |page| {
+                let class = "text-base font-semibold text-fg truncate w-full";
+                page.text("title-text", &cut(&title, 80), class);
+            });
+        }));
+    }
     let play = "sf:play fd:media-playback-start";
     let trash = button("delete", "sf:trash fd:edit-delete", "Delete");
     match app.page {
@@ -558,10 +589,10 @@ fn stage(app: &App) -> Vec<Part> {
     let number = app.count();
     if number == 0 {
         let (title, note) = match (app.query.trim(), app.page) {
-            ("", Which::Images) => ("No Images", "Click Pull Image to download one."),
+            ("", Which::Images) => ("No Images", "Pull an image to download it."),
             ("", Which::Volumes) => ("No Volumes", "Volumes keep the data of containers."),
             ("", Which::Networks) => ("No Networks", ""),
-            ("", _) => ("No Containers", "Click Run Image to create one."),
+            ("", _) => ("No Containers", "Run an image to create one."),
             (query, _) => {
                 let title = format!("No results for “{}”", cut(&shown(query), 60));
                 all.push(middle(&title, "", &[]));
@@ -577,13 +608,20 @@ fn stage(app: &App) -> Vec<Part> {
         format!("list-{kind}"),
         |id, page| {
             let class = "w-full flex-1 min-h-0 rounded-card border border-line-faint";
-            let props = [
+            let row = match byo_kit::device::is_phone() {
+                true => 44,
+                false => ROW,
+            };
+            let mut props = vec![
                 val("count", number.to_string()),
-                val("item-height", ROW.to_string()),
+                val("item-height", row.to_string()),
                 val("columns", columns),
                 val("selected", at.map_or(String::new(), |i| i.to_string())),
                 val("class", class),
             ];
+            // That shows all about one. For an image, it would run it at once.
+            let shows_it = app.page == Which::Containers;
+            props.extend(shows_it.then(|| val("tap", "open")));
             page.put("list-view", id, &props);
         },
     ));

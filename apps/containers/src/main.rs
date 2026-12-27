@@ -1646,6 +1646,9 @@ impl App {
             }
             ("w", "close") => self.close(),
             ("w" | "sheet", "configure") => {
+                if id == "w" {
+                    byo_kit::device::configured(props);
+                }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", id, &size));

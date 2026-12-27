@@ -8,7 +8,7 @@ use byo_kit::page::Parts;
 use crate::board::Board;
 use crate::file::{self, Format, Opened, Stamp};
 use crate::pixels::{Image, WHITE};
-use crate::screen::{Lens, Screen};
+use crate::screen::{Lens, MARGIN, Screen};
 
 /// How large a new image is
 pub const SIZE: (u32, u32) = (800, 600);
@@ -173,6 +173,10 @@ pub struct Window {
 
     pub seat: String,
     pub is_full: bool,
+    /// There is no space for tools at the side, so they are at the bottom.
+    pub is_narrow: bool,
+    /// Someone has said how large the image should be shown.
+    pub is_zoomed: bool,
     pub pointer: Option<(i32, i32)>,
     pub edge: Option<Edge>,
     /// Which handle of the selection is dragged, and from where
@@ -217,6 +221,8 @@ impl Window {
             is_lost: false,
             seat: String::new(),
             is_full: false,
+            is_narrow: false,
+            is_zoomed: false,
             pointer: None,
             edge: None,
             grip: None,
@@ -255,6 +261,14 @@ impl Window {
         window
     }
 
+    /// In a narrow window, a small image is in the middle.
+    pub fn center(&mut self) {
+        match self.is_narrow {
+            true => self.lens.center(self.size()),
+            false => self.lens.margin = (MARGIN, MARGIN),
+        }
+    }
+
     /// Another image in the same window
     pub fn replace(&mut self, new: Self) {
         let old = std::mem::replace(self, new);
@@ -270,6 +284,7 @@ impl Window {
         self.round = old.round;
         self.seat = old.seat;
         self.is_full = old.is_full;
+        self.is_narrow = old.is_narrow;
         self.has_fonts = old.has_fonts;
     }
 

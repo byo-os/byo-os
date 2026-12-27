@@ -222,3 +222,17 @@ fn sharing() {
         "{out}"
     );
 }
+
+#[test]
+fn a_phone() {
+    let mut t = Test::new();
+    let out = t.send("!configure 0 w width=390 height=844 mode=maximized device=phone");
+    // The keys are nearly as high as they are wide, and the number has the rest.
+    assert!(out.contains("h-[468px]"), "{out}");
+    t.send("!press 0 key-7 !press 1 key-add !press 2 key-1 !press 3 key-equals");
+    let out = t.send("!press 0 do-tape");
+    assert!(out.contains("@view front class=hidden"), "{out}");
+    let out = t.send("!open 0 tape index=0");
+    assert!(out.contains("@view side class=hidden"), "{out}");
+    assert!(!t.0.has_tape);
+}

@@ -684,6 +684,14 @@ pub fn sentence(entry: &Entry) -> String {
     cut(&pieces(entry).sentence(), 200)
 }
 
+/// How high the rows of tables are
+pub fn row_height() -> &'static str {
+    match byo_kit::device::is_phone() {
+        true => "44",
+        false => "26",
+    }
+}
+
 fn activity(app: &mut App, page: &mut Page) {
     let list = app.list_id();
     let columns = match app.is_narrow() {
@@ -695,7 +703,7 @@ fn activity(app: &mut App, page: &mut Page) {
     let table = Part::new("list-view", list.clone(), |id, page| {
         let props = [
             val("columns", columns),
-            val("item-height", "26"),
+            val("item-height", row_height()),
             val("class", "w-full flex-1 min-h-0"),
         ];
         page.put("list-view", id, &props);

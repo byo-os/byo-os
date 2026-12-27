@@ -16,6 +16,7 @@ use byo_clipboard::look::{Content, PICTURE};
 use byo_clipboard::row::{Kind, Row};
 use byo_clipboard::settings::{self, Settings};
 use byo_kit::alert::Answer;
+use byo_kit::device;
 use byo_kit::icons;
 use byo_kit::keys::KeyStyle;
 use byo_kit::out::{Image, SharedOut, flag, val};
@@ -404,11 +405,14 @@ impl App {
             ("main", _) => return false,
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                device::configured(props);
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", id, &size));
                 }
             }
+            // The keyboard would cover half of them there.
+            ("w", "activate") if device::is_phone() => {}
             ("w", "activate") => self.page(|page| page.focus("find", seat)),
             ("sure", "press") => {
                 if Answer::of(props).button == "clear" {

@@ -3,6 +3,9 @@
 `byo-paint` (`org.byo.Paint`) draws, and changes images. Its toolbox is the one that programs of this kind have had for decades: 16 tools
 in two columns, the options of the current one below them, and colors at the bottom, one for each button of the mouse. All windows share the tools.
 
+Windows narrower than 560 px, which only phones have, have all of that below the image, in rows that one can move to the side, and the image in the
+middle, as large as fits. One finger draws there, and two move the image or change its size.
+
 | File | |
 |---|---|
 | `pixels.rs` | An image in memory, and what is done to all of it: turning, sizes, inverting |

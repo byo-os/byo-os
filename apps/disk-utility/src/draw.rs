@@ -91,7 +91,7 @@ pub fn window(page: &mut Page) {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
-                    let class = "flex-col gap-4 px-6 pt-1 pb-6";
+                    let class = "flex-col gap-4 px-6 pt-1 pb-safe-or-6";
                     page.scroll("stage", "w-full flex-1 min-h-0", class, |_| ());
                 });
             });
@@ -110,7 +110,9 @@ fn patch(app: &mut App, kind: &str, id: &'static str, props: Vec<Prop>, page: &m
 
 pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
-    let panes = Panes::of(!is_narrow || !app.is_looking, !is_narrow || app.is_looking);
+    // Without disks, the page says why there are none.
+    let has_page = app.is_looking || app.is_empty();
+    let panes = Panes::of(!is_narrow || !has_page, !is_narrow || has_page);
     split::show(page, panes);
     side(app, page);
     // While it slides away, it stays as it was.
@@ -207,7 +209,7 @@ fn bar(app: &App) -> Vec<Part> {
         })
     };
     let mut all = Vec::new();
-    if app.is_narrow() {
+    if app.is_narrow() && !app.is_empty() {
         all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
     }
     all.push(Part::new("toolbar-space", "space", |id, page| {
@@ -590,7 +592,7 @@ fn planning(plan: &Plan, chosen: Option<usize>) -> Vec<Part> {
     }
     if !plan.changes.is_empty() {
         all.push(Part::new("form-group", "plan", |id, page| {
-            let note = "Nothing is changed until you click Apply.";
+            let note = "Nothing is changed until you choose Apply.";
             form::card_with_note(id, "Planned changes", note, page, |page| {
                 for (i, change) in plan.changes.iter().enumerate() {
                     form::plain_row(&format!("change-{i}"), page, |page| {

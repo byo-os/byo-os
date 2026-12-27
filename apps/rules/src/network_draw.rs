@@ -351,7 +351,7 @@ fn connections(app: &mut App, page: &mut Page) {
     let table = Part::new("list-view", list.clone(), |id, page| {
         let props = [
             val("columns", columns),
-            val("item-height", "26"),
+            val("item-height", crate::draw::row_height()),
             val("class", "w-full flex-1 min-h-0"),
         ];
         page.put("list-view", id, &props);

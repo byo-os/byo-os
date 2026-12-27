@@ -33,7 +33,7 @@ Press ⌘D to add the selected character to Favorites, or to remove it. Recently
 
 ## Learn more about a character
 
-Select a character to see its name, category, codes and related characters. For some emoji, you can also choose a skin tone there. To show or hide the details, press ⌘I.
+Select a character to see its name, category, codes and related characters. For some emoji, you can also choose a skin tone there. To show or hide the details, press ⌘I. On a phone, tap a character, and pull the details down to close them.
 
 To see the characters next to it in Unicode, press ⇧⌘B.
 

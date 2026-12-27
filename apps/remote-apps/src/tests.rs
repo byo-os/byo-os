@@ -139,6 +139,16 @@ fn apps_of_a_computer() {
 }
 
 #[test]
+fn in_a_narrow_window() {
+    let mut test = Test::new();
+    test.office("state=off added");
+    test.send("!resize 0 body width=400 height=700");
+    test.has(&["toolbar=bar-top title=Office sidebar-title=\"Remote Apps\""]);
+    test.send("!back 0 nav");
+    test.has(&["showing=sidebar"]);
+}
+
+#[test]
 fn commands_and_removing() {
     let mut test = Test::new();
     test.office("state=off added");

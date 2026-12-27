@@ -79,4 +79,4 @@ field with a mouse. It disappears when you use a real keyboard.
 | Switch to another language | Tap the globe, or hold it to see all of them |
 | Hide the keyboard | Tap the button at the bottom right |
 
-To change how it works, open [Config Editor](help:config-editor) and choose “On-screen keyboard”.
+To change its layout, its size or when it appears, open [Keyboard](byo-settings:keys) in Settings.

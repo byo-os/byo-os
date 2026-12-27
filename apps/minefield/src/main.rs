@@ -20,6 +20,7 @@ use std::time::{Duration, Instant};
 use board::{Board, Level, Size, State};
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::device;
 use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -70,6 +71,7 @@ enum Sheet {
 
 #[derive(Default)]
 struct Drawn {
+    field: Vec<Prop>,
     head: Parts,
     frame: Parts,
     marks: Parts,
@@ -237,7 +239,11 @@ impl App {
     }
 
     fn layout(&self) -> Layout {
-        Layout::new(self.board.size, self.space)
+        let least = match device::is_phone() {
+            true => layout::FINGER,
+            false => layout::LEAST,
+        };
+        Layout::new(self.board.size, self.space, least)
     }
 
     fn wanted_piece(&self) -> u32 {
@@ -504,7 +510,7 @@ impl App {
             return false;
         }
         let at = self.layout().hit(point);
-        let is_touch = matches!(get(props, "pointer-type"), Some("touch" | "pen"));
+        let is_touch = device::is_finger(props) || get(props, "pointer-type") == Some("pen");
         let held = number(props, "buttons").unwrap_or(0.0) as u32;
         let is_marking = has(props, "mod-ctrl") || has(props, "mod-meta");
         let action = match get(props, "button").unwrap_or("0") {
@@ -512,6 +518,8 @@ impl App {
             "0" if has(props, "mod-shift") || held & 2 > 0 => Some(Action::Chord),
             "0" => Some(Action::Open),
             "1" => Some(Action::Chord),
+            // That is how the compositor says that a finger is held, which we know already.
+            "2" if self.press.is_some_and(|press| press.is_touch) => return false,
             "2" if self.press.is_some() => Some(Action::Chord),
             "2" => None,
             _ => return self.press.is_some(),
@@ -530,7 +538,8 @@ impl App {
         let holds = is_touch && action == Action::Open && at.is_some();
         self.holds = holds.then(|| self.now + HOLD);
         self.draw();
-        true
+        // It may still scroll, which it can't once it is captured.
+        !(is_touch && self.layout().whole(self.space) != self.space)
     }
 
     fn pull(&mut self, point: (f64, f64)) {
@@ -731,7 +740,7 @@ impl App {
                 self.up(props, point);
                 true
             }
-            ("field", "lostpointercapture") => {
+            ("field", "lostpointercapture" | "pointercancel") => {
                 if self.press.take().is_some() {
                     self.holds = None;
                     self.draw();
@@ -739,7 +748,7 @@ impl App {
                 true
             }
             ("field", "dblclick") => self.double(point),
-            ("field", "resize") => {
+            ("stage", "resize") => {
                 self.resize((at("width"), at("height")), number(props, "scale"));
                 true
             }
@@ -809,6 +818,10 @@ impl App {
                 if let Some(size) = both("width", "height") {
                     let size = draw::size_props(size);
                     self.page(|page| page.patch("app-window", id, &size));
+                }
+                if device::configured(props) {
+                    self.settle();
+                    self.draw();
                 }
                 if id == "w" {
                     self.is_minimized = has(props, "minimized");

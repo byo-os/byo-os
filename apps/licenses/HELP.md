@@ -9,14 +9,14 @@ Press ⌘F, and type a name. Select a package to see its license, its copyright 
 
 ## Show only some packages
 
-Click an item in the sidebar:
+Select an item in the sidebar:
 
 - *BYO/OS* or *This Computer*, for where a package is from
 - A type of license, such as *Permissive* or *Strong copyleft*
 - A copyright holder
 - An app, for what is used in it
 
-You can combine one of each kind with a search. To remove a filter, click it above the list. To remove all, press ⇧⌘F.
+You can combine one of each kind with a search. To remove a filter, select it above the list. To remove all, press ⇧⌘F.
 
 The types of licenses help you find packages. They aren’t legal advice.
 
@@ -38,4 +38,4 @@ Press ⌘I to see how many packages there are for each type of license, and who 
 
 ## See the version of an app
 
-Open the menu with the name of the app, and choose the item *About*. Click *Open Source Credits* to see what the app is made of.
+Open the menu with the name of the app, and choose the item *About*. Choose *Open Source Credits* to see what the app is made of.

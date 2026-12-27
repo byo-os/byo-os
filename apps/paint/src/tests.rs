@@ -306,3 +306,34 @@ fn writing() {
     assert!(out.contains("-view write1-1"), "{out}");
     assert!(t.window().board.writing.is_none());
 }
+
+#[test]
+fn a_narrow_window() {
+    let mut t = Test::with_window();
+    let out = t.send("!configure 0 w1 width=390 height=800 device=phone");
+    // The tools are the last thing in the window now.
+    let below = out.split("@view rest1").nth(1).unwrap();
+    assert!(
+        below.find("+view colors1") < below.find("+view side1"),
+        "{out}"
+    );
+    let out = t.send("!resize 2 stage1 width=390 height=500");
+    assert!(out.contains("42.8%"), "{out}");
+    // All of it can be seen, in the middle.
+    let margin = t.window().lens.margin;
+    assert!(margin.0 == 24.0 && margin.1 > 100.0, "{margin:?}");
+    // Two fingers move it, once it is larger than the window.
+    t.send("!pinch 0 hold1 phase=start source=touch x=200 y=200");
+    t.send("!pinch 1 hold1 phase=move source=touch scale=5 x=200 y=200");
+    let before = t.window().lens.scroll;
+    let out = t.send("!pinch 2 hold1 phase=move source=touch scale=5 x=180 y=190");
+    assert!(out.contains(".scroll-to stage1"), "{out}");
+    let after = t.window().lens.scroll;
+    assert_eq!((after.0 - before.0, after.1 - before.1), (20.0, 10.0));
+    let out = t.send("!configure 1 w1 width=900 height=700");
+    let beside = out.split("@view middle1").nth(1).unwrap();
+    assert!(
+        beside.find("+view side1") < beside.find("@view hold1"),
+        "{out}"
+    );
+}

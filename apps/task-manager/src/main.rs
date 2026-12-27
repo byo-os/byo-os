@@ -26,6 +26,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::device;
 use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -175,6 +176,8 @@ struct Manager {
     tree: ObjectTree,
     is_open: bool,
     is_minimized: bool,
+    /// Of the window, once that is known
+    width: f64,
     tab: Tab,
     is_tree: bool,
     /// Of the lists of what runs, and of that on Energy
@@ -232,6 +235,7 @@ impl Manager {
             tree: ObjectTree::new(),
             is_open: false,
             is_minimized: false,
+            width: 0.0,
             tab: Tab::Apps,
             is_tree: true,
             layouts: [Layout::new(Sort::Cpu), Layout::new(Sort::Energy)],
@@ -266,6 +270,10 @@ impl Manager {
         let mut page = Page::new(());
         f(&mut page);
         page.send(&self.out);
+    }
+
+    fn is_narrow(&self) -> bool {
+        self.width > 0.0 && self.width < draw::NARROW
     }
 
     fn layout(&self) -> &Layout {
@@ -833,6 +841,17 @@ impl Manager {
         }
     }
 
+    /// The window has another width, or is on another device.
+    fn resized(&mut self, width: f64, props: &[Prop]) {
+        let is_other = device::configured(props);
+        let was_narrow = self.is_narrow();
+        let has_changed = std::mem::replace(&mut self.width, width) != width;
+        if is_other || was_narrow != self.is_narrow() || (has_changed && was_narrow) {
+            self.remake_table();
+            self.draw();
+        }
+    }
+
     /// Open or close what is below a row. Returns whether there is something.
     fn turn(&mut self, at: usize, is_open: Option<bool>) -> bool {
         let Some(row) = self.rows.get(at) else {
@@ -948,6 +967,8 @@ impl Manager {
                 self.arrange();
                 self.draw();
             }
+            // They only fit into this window.
+            "columns" if self.is_narrow() => {}
             "columns" => {
                 let widths = get(props, "widths").unwrap_or_default();
                 widths.clone_into(&mut self.layout_mut().widths);
@@ -1009,6 +1030,7 @@ impl Manager {
                 if id == "w" {
                     self.is_minimized = has(props, "minimized");
                     self.watch();
+                    self.resized(number(props, "width").unwrap_or(self.width), props);
                 }
             }
             ("sheet", "activate") => self.page(|page| page.focus("sheet-body", seat)),
@@ -1031,6 +1053,9 @@ impl Manager {
                 self.performance
                     .choose(get(props, "value").unwrap_or_default());
                 self.draw();
+            }
+            ("page-menu", "change") => {
+                return self.act(get(props, "value").unwrap_or_default(), seat);
             }
             ("cpu-mode", "change") => {
                 self.performance.each_core = get(props, "value") == Some("each");

@@ -5,7 +5,7 @@ Keep passwords in an encrypted vault, which one password opens.
 
 ## Create a vault
 
-When you open Passwords for the first time, click Create Vault, and choose a password. **Nobody can open the vault without this password**, so choose one that you can remember, or keep it in a safe place.
+When you open Passwords for the first time, choose Create Vault, and enter a new password. **Nobody can open the vault without this password**, so use one that you can remember, or keep it in a safe place.
 
 ## Add a password
 

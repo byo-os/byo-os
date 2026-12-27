@@ -126,7 +126,7 @@ pub fn window(page: &mut Page) {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
-                    let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-4";
+                    let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-safe-or-4";
                     page.view("stage", class, |_| ());
                 });
             });
@@ -270,6 +270,17 @@ fn side(app: &App) -> Vec<Part> {
     }
     if app.is_narrow() {
         all.extend(problem(app));
+        // The toolbar isn't there then. It has these, too, so they need other names.
+        if app.engine == Engine::Runs {
+            all.push(Part::new("view", "side-buttons", |id, page| {
+                page.view(id, "w-full shrink-0 flex-row gap-2", |page| {
+                    for (name, label) in [("add", "Open Torrent…"), ("add-link", "Add Link…")] {
+                        let props = [val("label", label), val("class", "flex-1 min-w-0")];
+                        page.put("button", &format!("side-{name}"), &props);
+                    }
+                });
+            }));
+        }
     }
     all
 }

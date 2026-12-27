@@ -11,6 +11,7 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop, mime};
+use byo_kit::device;
 use byo_kit::icons::Picture;
 use byo_kit::keys::is_shortcut;
 use byo_kit::out::{Image, SharedOut, base64, val};
@@ -573,6 +574,9 @@ impl Meter {
             ("main", "open" | "activate") => self.open(),
             ("main", "quit") | ("w", "close") => self.is_open = false,
             ("w", "configure") => {
+                if device::configured(props) {
+                    self.draw();
+                }
                 self.is_minimized = has(props, "minimized");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];

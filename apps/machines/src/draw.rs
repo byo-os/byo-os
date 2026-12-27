@@ -118,7 +118,7 @@ pub fn window(page: &mut Page) {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
-                    let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-4";
+                    let class = "w-full flex-1 min-h-0 flex-col gap-3 px-6 pt-1 pb-safe-or-4";
                     page.view("stage", class, |_| ());
                 });
             });
@@ -444,7 +444,7 @@ fn hint(app: &App) -> Part {
     let hint = match (is_paused, app.typing.is_some()) {
         (true, _) => "Paused".to_owned(),
         (_, true) => format!("Press {keys} to release the keyboard"),
-        _ => "Click the screen to use the machine".to_owned(),
+        _ => "Select the screen to use the machine".to_owned(),
     };
     text(
         "hint",

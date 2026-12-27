@@ -756,11 +756,11 @@ fn stage(book: &mut Book, page: &mut Page) {
             name.to_owned(),
         ),
         "pane-about" => (
-            scrolls("flex-col gap-3 px-6 pt-1 pb-6"),
+            scrolls("flex-col gap-3 px-6 pt-1 pb-safe-or-6"),
             format!("{name}-scroll"),
         ),
         _ => (
-            scrolls("flex-col gap-4 px-6 pt-1 pb-6"),
+            scrolls("flex-col gap-4 px-6 pt-1 pb-safe-or-6"),
             format!("{name}-scroll"),
         ),
     };

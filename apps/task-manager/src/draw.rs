@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
@@ -82,7 +83,24 @@ const GUESSED: [Column; 5] = [
     Column(Sort::Pid, "PID", 80, false),
 ];
 
+/// Narrower windows have fewer columns, and a menu instead of buttons for the pages. Only phones have those.
+pub const NARROW: f64 = 520.0;
+
+/// So many columns have space then, and so wide are those with numbers.
+const FEW: usize = 3;
+const FEW_WIDTH: f64 = 72.0;
+/// What the names have besides the text of a row: the edges of the list, and its scroll bar
+const EDGES: f64 = 32.0;
+
 fn columns_of(manager: &Manager) -> &'static [Column] {
+    let all = all_columns(manager);
+    match manager.is_narrow() {
+        true => &all[..FEW],
+        false => all,
+    }
+}
+
+fn all_columns(manager: &Manager) -> &'static [Column] {
     match (manager.tab, manager.is_measured) {
         (Tab::Energy, true) => &MEASURED,
         (Tab::Energy, false) => &GUESSED,
@@ -181,6 +199,9 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
+    if manager.is_narrow() {
+        return narrow_bar(manager);
+    }
     let tabs = Part::new("button-group", "tabs", |id, page| {
         let props = [
             val("name", "tabs"),
@@ -199,22 +220,7 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
     let space = Part::new("toolbar-space", "space", |id, page| {
         page.put("toolbar-space", id, &[flag("flexible")]);
     });
-    let is_table = manager.tab.is_table();
-    let find = Part::new("toolbar-item", "search", |id, page| {
-        let props = [val("label", "Search"), flag("field"), val("priority", "1")];
-        page.put_with("toolbar-item", id, &props, |page| {
-            let mut props = vec![
-                val("placeholder", "Search"),
-                val("purpose", "search"),
-                val("spelling", "off"),
-                val("events", "input"),
-                val("variant", "bubble"),
-                val("class", "w-36 shrink-0"),
-            ];
-            flag_if(&mut props, "disabled", !is_table);
-            page.put("text-field", "find", &props);
-        });
-    });
+    let find = search(manager, "w-36 shrink-0", None);
     let modes = Part::new("button-group", "modes", |id, page| {
         let mut props = vec![
             val("name", "modes"),
@@ -254,8 +260,60 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
     ]
 }
 
+/// The field to search in
+fn search(manager: &Manager, class: &str, more: Option<Prop>) -> Part {
+    let is_table = manager.tab.is_table();
+    Part::new("toolbar-item", "search", |id, page| {
+        let mut props = vec![val("label", "Search"), flag("field"), val("priority", "1")];
+        props.extend(more);
+        page.put_with("toolbar-item", id, &props, |page| {
+            let mut props = vec![
+                val("placeholder", "Search"),
+                val("purpose", "search"),
+                val("spelling", "off"),
+                val("events", "input"),
+                val("variant", "bubble"),
+                val("class", class),
+            ];
+            flag_if(&mut props, "disabled", !is_table);
+            page.put("text-field", "find", &props);
+        });
+    })
+}
+
+/// A menu for the pages, and the search. All else is in the menus of the app.
+fn narrow_bar(manager: &Manager) -> Vec<Part> {
+    let pages = Part::new("toolbar-item", "pages", |id, page| {
+        let props = [val("label", "Pages"), val("priority", "2"), flag("always")];
+        page.put_with("toolbar-item", id, &props, |page| {
+            let options = Tab::ALL.map(|(_, name, label)| format!("{name}={label}"));
+            let props = [
+                val("options", options.join("\n")),
+                val("value", manager.tab.name()),
+                val("variant", "bubble"),
+                val("class", "w-36 shrink-0"),
+            ];
+            page.put("select", "page-menu", &props);
+        });
+    });
+    vec![pages, search(manager, "w-full", Some(flag("flexible")))]
+}
+
 /// The columns, with the widths that someone has given them
 fn columns(manager: &Manager) -> String {
+    if manager.is_narrow() {
+        let lines = columns_of(manager).iter().map(|Column(sort, label, ..)| {
+            let others = (FEW - 1) as f64 * FEW_WIDTH;
+            let (width, side) = match sort {
+                Sort::Name => (manager.width - others - EDGES, ""),
+                _ => (FEW_WIDTH, " right"),
+            };
+            // “Energy impact” would be cut off.
+            let label = label.split(' ').next().unwrap_or_default();
+            format!("{}={label} {width}{side}", sort.name())
+        });
+        return lines.collect::<Vec<_>>().join("\n");
+    }
     let widths = &manager.layout().widths;
     let width_of = |name: &str| {
         let mut all = widths.split_whitespace().filter_map(|w| w.split_once('='));
@@ -286,7 +344,7 @@ pub fn table(manager: &Manager, list: &str, page: &mut Page) {
         }
         let props = [
             val("count", "0"),
-            val("item-height", "28"),
+            val("item-height", if device::is_phone() { "44" } else { "28" }),
             val("selection", "multiple"),
             val("columns", columns(manager)),
             val("class", "w-full flex-1 min-h-0"),

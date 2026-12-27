@@ -827,7 +827,7 @@ fn overview(app: &App) -> Part {
     };
     let share = |n: usize, of: usize| 100.0 * n as f64 / of.max(1) as f64;
     Part::new("scroll-view", "overview-scroll", |_, page| {
-        let class = "flex-col gap-3 px-6 pt-2 pb-6";
+        let class = "flex-col gap-3 px-6 pt-2 pb-safe-or-6";
         page.scroll("overview", "w-full h-full", class, |page| {
             page.view("over-head", "w-full flex-col shrink-0", |page| {
                 let class = "text-2xl font-semibold text-fg";

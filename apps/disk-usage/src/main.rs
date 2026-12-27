@@ -1293,9 +1293,13 @@ impl App {
                 self.page(|page| page.focus(place, seat));
             }
             ("w" | "look", "configure") => {
+                let is_new = id == "w" && byo_kit::device::configured(props);
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", id, &size));
+                }
+                if is_new {
+                    self.draw();
                 }
             }
             ("look", "close") => self.close_look(),

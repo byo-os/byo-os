@@ -19,6 +19,7 @@ use std::path::PathBuf;
 
 use byo::mime::TEXT;
 use byo::{Command, Prop};
+use byo_kit::device;
 use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -76,6 +77,8 @@ struct App {
     pad_mode: Option<Mode>,
     has_switched: bool,
     side_look: String,
+    /// Those of the number, and of what is around the keys
+    fit_look: [String; 3],
     tape_state: (usize, Option<usize>),
     items: Parts,
     tape_buttons: Parts,
@@ -118,6 +121,7 @@ impl App {
             pad_mode: None,
             has_switched: false,
             side_look: "hidden".into(),
+            fit_look: draw::USUAL.map(str::to_owned),
             tape_state: (0, None),
             items: Parts::default(),
             tape_buttons: Parts::default(),
@@ -168,7 +172,10 @@ impl App {
     // The window
 
     fn tape_width(&self) -> f64 {
-        if self.has_tape { draw::TAPE } else { 0.0 }
+        match self.has_tape && !device::is_phone() {
+            true => draw::TAPE,
+            false => 0.0,
+        }
     }
 
     /// How large the window should be for the mode
@@ -327,6 +334,10 @@ impl App {
             "use-result" => {
                 if let Some((value, _)) = self.chosen_value() {
                     self.calculator.insert(&value);
+                }
+                if device::is_phone() {
+                    // Back to the keys
+                    self.has_tape = false;
                 }
                 self.page(|page| page.focus("body", seat));
             }
@@ -558,15 +569,27 @@ impl App {
             }
             ("w", "configure") => {
                 self.is_floating = matches!(get(props, "mode"), None | Some("floating"));
-                if let (Some(width), Some(height)) =
-                    (number(props, "width"), number(props, "height"))
-                {
+                let is_other = device::configured(props);
+                if is_other && device::is_phone() {
+                    // The history would cover the keys at first.
+                    self.has_tape = false;
+                }
+                // On a phone, it fills the screen, but is only told how large that is, as its size is fixed.
+                let size_of = |name: &str| {
+                    let most =
+                        || number(props, &format!("max-{name}")).filter(|_| device::is_phone());
+                    number(props, name).or_else(most)
+                };
+                if let (Some(width), Some(height)) = (size_of("width"), size_of("height")) {
                     self.size = (width, height);
                     let size = [
                         val("width", width.to_string()),
                         val("height", height.to_string()),
                     ];
                     self.page(|page| page.patch("app-window", "w", &size));
+                }
+                if is_other || device::is_phone() {
+                    self.draw();
                 }
                 true
             }

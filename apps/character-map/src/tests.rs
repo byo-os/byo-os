@@ -244,3 +244,22 @@ fn sharing() {
         "+share share parent=w text=⇒ seat=c:s",
     );
 }
+
+#[test]
+fn details_on_a_phone() {
+    let mut t = start();
+    t.send("!configure 0 w width=390 height=844 device=phone");
+    t.send("!resize 1 body width=390 height=844");
+    let out = t.send("!open 0 chars code=2192 text=→ name='Rightwards arrow' seat=c:s");
+    has(&out, "+app-window details title=Info parent=w");
+    has(&out, "@view about");
+    let out = t.send("!configure 1 details width=390 height=600 device=phone");
+    has(&out, "@app-window details width=390 height=600");
+    let out = t.send("!close 0 details");
+    has(&out, "-app-window details");
+    // It is as before if it isn't a phone any more.
+    t.send("!open 1 chars code=2192 text=→ name='Rightwards arrow' seat=c:s");
+    let out = t.send("!configure 2 w width=1000 height=660");
+    has(&out, "-app-window details");
+    has(&out, "@view info");
+}

@@ -322,12 +322,15 @@ fn stage(
             parts.extend(first.map(picture));
         }
         parts.push(Part::new("list-view", &*list, |id, page| {
-            let props = [
+            let is_phone = byo_kit::device::is_phone();
+            let mut props = vec![
                 val("count", lines.len().to_string()),
-                val("item-height", "28"),
+                val("item-height", if is_phone { "44" } else { "28" }),
                 val("selection", "multiple"),
                 val("class", "w-full flex-1 min-h-0"),
             ];
+            // What was found leads to where it is.
+            props.extend(app.is_searching().then(|| val("tap", "open")));
             page.put("list-view", id, &props);
         }));
     }

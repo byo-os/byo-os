@@ -328,6 +328,7 @@ impl App {
                 window.lens.zoom = window.lens.fit(window.size());
                 window.is_stale = true;
             }
+            window.center();
             match std::mem::take(&mut window.is_stale) {
                 true => draw::all(n, window, &common, &mut page),
                 false => draw::paper(n, window, common.tools, &mut page),
@@ -374,7 +375,14 @@ impl App {
             return;
         }
         let scroll = window.lens.scroll_for(zoom, point);
+        let margin = window.lens.margin;
         window.lens.zoom = zoom;
+        window.is_zoomed = true;
+        window.center();
+        let scroll = (
+            scroll.0 + window.lens.margin.0 - margin.0,
+            scroll.1 + window.lens.margin.1 - margin.1,
+        );
         // It can't go further than to the end.
         let whole = draw::whole(window);
         let space = window.lens.space;
@@ -1390,6 +1398,31 @@ impl App {
         true
     }
 
+    /// Scroll so that a point of the image is at a place of the window, such as between two fingers.
+    fn keep_below(&mut self, n: u64, point: (f64, f64), at: (f64, f64)) {
+        let Some(window) = self.windows.get_mut(&n) else {
+            return;
+        };
+        let (whole, space) = (draw::whole(window), window.lens.space);
+        let place = window.lens.place(point);
+        let side = |place: f64, at: f64, whole: f64, space: f64| {
+            (place - at).min(whole - space).max(0.0).round()
+        };
+        let scroll = (
+            side(place.0, at.0, whole.0, space.0),
+            side(place.1, at.1, whole.1, space.1),
+        );
+        if scroll == window.lens.scroll {
+            return;
+        }
+        window.lens.scroll = scroll;
+        let to = [
+            val("x", scroll.0.to_string()),
+            val("y", scroll.1.to_string()),
+        ];
+        self.page(|page| page.message("scroll-to", &format!("stage{n}"), &to));
+    }
+
     /// Two fingers, or the wheel with Ctrl
     fn pinch(&mut self, n: u64, props: &[Prop]) -> bool {
         let Some(window) = self.windows.get_mut(&n) else {
@@ -1413,6 +1446,9 @@ impl App {
                 let nearest = ZOOMS.into_iter().min_by(|a, b| far(*a).total_cmp(&far(*b)));
                 if let Some(zoom) = nearest {
                     self.zoom(n, zoom, Some(point));
+                }
+                if get(props, "source") == Some("touch") {
+                    self.keep_below(n, point, (at("x"), at("y")));
                 }
                 true
             }
@@ -1704,6 +1740,14 @@ impl App {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", id, &size));
                 }
+                let is_narrow = of("width") > 0.0 && of("width") < draw::NARROW;
+                if let Some(window) = self.windows.get_mut(&n)
+                    && window.is_narrow != is_narrow
+                {
+                    window.is_narrow = is_narrow;
+                    window.is_stale = true;
+                    self.page(|page| draw::arrange(n, is_narrow, page));
+                }
             }
             ("w", "close") => self.close(n),
             ("w", "activate") => {
@@ -1716,6 +1760,7 @@ impl App {
             }
             ("stage", "resize") => {
                 window.lens.space = (of("width"), of("height"));
+                window.fits |= window.is_narrow && !window.is_zoomed;
                 window.is_stale = true;
             }
             ("paper", "resize") => {

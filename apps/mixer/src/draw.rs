@@ -95,9 +95,9 @@ pub fn window(page: &mut Page) {
             page.put("toolbar", "bar-top", &bar);
             page.put_with("view", "rest", &rest, |page| {
                 page.view("simple", "hidden", |page| {
-                    let class = "flex-col items-center px-5 pt-5 pb-safe-offset-5";
+                    let class = "flex-col items-center px-3 sm:px-5 pt-5 pb-safe-offset-5";
                     page.scroll("sheet", "w-full h-full", class, |page| {
-                        page.view("all", "w-full max-w-3xl flex-col gap-2 flex-1", |_| ());
+                        page.view("all", "@container w-full max-w-3xl flex-col gap-2 flex-1", |_| ());
                     });
                 });
                 page.view("board", "hidden", |page| {
@@ -251,12 +251,22 @@ fn mixer(app: &App) -> Vec<Part> {
     all
 }
 
+/// A row with a name, a volume and a device, which are below each other if there is little space
+const LINE_CLASS: &str = "w-full flex-col gap-2 @xl:flex-row @xl:items-center @xl:gap-3";
+
 fn percent(volume: f64) -> String {
     format!("{:.0}%", volume * 100.0)
 }
 
 /// The sliders of all rows are below each other. `scope` says what they are for, see [`Model::meant`].
 fn volume(scope: &str, volume: f64, is_muted: bool, page: &mut Page) {
+    let class = "w-full @xl:w-auto shrink-0 flex-row items-center gap-3";
+    page.view(&format!("volume-{scope}"), class, |page| {
+        controls(scope, volume, is_muted, page);
+    });
+}
+
+fn controls(scope: &str, volume: f64, is_muted: bool, page: &mut Page) {
     let mute = [
         val("label", if is_muted { "Unmute" } else { "Mute" }),
         val("size", "sm"),
@@ -276,7 +286,7 @@ fn volume(scope: &str, volume: f64, is_muted: bool, page: &mut Page) {
     ];
     page.view(
         &format!("level-{scope}-box"),
-        "w-36 shrink-0 flex-col",
+        "flex-1 min-w-0 @xl:flex-none @xl:w-36 flex-col",
         |page| {
             page.put("slider", &format!("level-{scope}"), &slider);
         },
@@ -346,11 +356,10 @@ fn device_card(app: &App, is_output: bool) -> Part {
                 return;
             }
             form::plain_row(&format!("{name}-volume"), page, |page| {
-                let row = "w-full flex-row items-center gap-3";
-                page.view(&format!("{name}-line"), row, |page| {
+                page.view(&format!("{name}-line"), LINE_CLASS, |page| {
                     page.view(
                         &format!("{name}-what"),
-                        "flex-1 min-w-0 flex-col gap-1.5",
+                        "w-full @xl:flex-1 min-w-0 flex-col gap-1.5",
                         |page| {
                             page.text(
                                 &format!("{name}-label"),
@@ -390,7 +399,7 @@ fn device_menu(model: &Model, scope: &str, is_output: bool, choice: Option<&str>
         &format!("to-{scope}"),
         &lines,
         choice,
-        "w-44 shrink-0",
+        "w-full @xl:w-44 shrink-0",
         page,
     );
 }
@@ -437,17 +446,19 @@ fn group_row(app: &App, group: &Group, has_more: bool, is_open: bool, page: &mut
         _ => String::new(),
     };
     form::plain_row(&format!("app-{id}"), page, |page| {
-        let row = "w-full flex-row items-center gap-3";
-        page.view(&format!("app-{id}-line"), row, |page| {
-            if has_more {
-                page.row_button(&format!("open-{id}"), (count > 1).then_some(is_open));
-            }
-            icon(&format!("app-{id}-icon"), &first.icon, "24", page);
-            let has_meter = app.hears(first.is_output) && first.is_output;
-            what(&format!("app-{id}"), &first.name, &note, page, |page| {
-                if has_meter {
-                    meter(&format!("all-{id}"), page);
+        page.view(&format!("app-{id}-line"), LINE_CLASS, |page| {
+            let head = "w-full @xl:flex-1 min-w-0 flex-row items-center gap-3";
+            page.view(&format!("app-{id}-head"), head, |page| {
+                if has_more {
+                    page.row_button(&format!("open-{id}"), (count > 1).then_some(is_open));
                 }
+                icon(&format!("app-{id}-icon"), &first.icon, "24", page);
+                let has_meter = app.hears(first.is_output) && first.is_output;
+                what(&format!("app-{id}"), &first.name, &note, page, |page| {
+                    if has_meter {
+                        meter(&format!("all-{id}"), page);
+                    }
+                });
             });
             if !first.is_fixed {
                 let scope = format!("all-{id}");
@@ -467,12 +478,15 @@ fn stream_row(app: &App, stream: &Stream, page: &mut Page) {
         &stream.detail
     };
     form::plain_row(&format!("one-{id}"), page, |page| {
-        let row = "w-full flex-row items-center gap-3 pl-14";
-        page.view(&format!("one-{id}-line"), row, |page| {
-            what(&format!("one-{id}"), &cut(name, 100), "", page, |page| {
-                if app.hears(stream.is_output) && stream.is_output {
-                    meter(id, page);
-                }
+        let row = format!("{LINE_CLASS} pl-6 @xl:pl-14");
+        page.view(&format!("one-{id}-line"), &row, |page| {
+            let head = "w-full @xl:flex-1 min-w-0 flex-row";
+            page.view(&format!("one-{id}-head"), head, |page| {
+                what(&format!("one-{id}"), &cut(name, 100), "", page, |page| {
+                    if app.hears(stream.is_output) && stream.is_output {
+                        meter(id, page);
+                    }
+                });
             });
             volume(id, stream.volume, stream.is_muted, page);
             device_menu(
@@ -562,13 +576,7 @@ fn cards(app: &App) -> Vec<Part> {
             right_side(board, app.size.width)
         };
         Part::new("view", format!("title-of-{side}"), |id, page| {
-            let place = place(
-                x,
-                16.0,
-                board::CARD.0,
-                20.0,
-                "absolute flex-row items-center",
-            );
+            let place = place(x, 16.0, board.wide, 20.0, "absolute flex-row items-center");
             page.put_with("view", id, &place, |page| {
                 page.text(
                     &format!("{id}-text"),
@@ -587,7 +595,7 @@ fn cards(app: &App) -> Vec<Part> {
 
 fn right_side(board: &Board, width: f64) -> f64 {
     let card = board.cards.iter().find(|c| !c.is_left);
-    card.map_or(width - board::SIDE - board::CARD.0, |c| c.at.0)
+    card.map_or(width - board::SIDE - board.wide, |c| c.at.0)
 }
 
 fn card(board: &Board, index: usize, target: Option<usize>) -> Part {
@@ -601,15 +609,13 @@ fn card(board: &Board, index: usize, target: Option<usize>) -> Part {
             "border-line"
         };
         let class = format!("absolute rounded-card border bg-raised {border}");
-        let around = place(card.at.0, card.at.1, board::CARD.0, card.height, &class);
+        let around = place(card.at.0, card.at.1, board.wide, card.height, &class);
         page.put_with("view", id, &around, |page| {
-            let head = place(
-                0.0,
-                0.0,
-                board::CARD.0 - 2.0,
-                board::CARD.1 - 2.0,
-                "absolute flex-row items-center gap-2.5 px-4",
-            );
+            let head_class = match board.wide < 180.0 {
+                true => "absolute flex-row items-center gap-1.5 px-2.5",
+                false => "absolute flex-row items-center gap-2.5 px-4",
+            };
+            let head = place(0.0, 0.0, board.wide - 2.0, board::CARD.1 - 2.0, head_class);
             page.put_with("view", &format!("{id}-head"), &head, |page| {
                 icon(&format!("{id}-icon"), &card.icon, "24", page);
                 page.view(&format!("{id}-what"), "flex-1 min-w-0 flex-col", |page| {
@@ -647,7 +653,7 @@ fn socket(board: &Board, index: usize, is_target: bool, page: &mut Page) {
             "justify-start"
         };
         let class = format!("absolute flex-row items-center px-4 {side}");
-        let wide = board::CARD.0 - 2.0;
+        let wide = board.wide - 2.0;
         let line = place(0.0, y - board::ROW / 2.0, wide, board::ROW, &class);
         page.put_with("view", &format!("{id}-line"), &line, |page| {
             page.text(

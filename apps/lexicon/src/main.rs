@@ -489,15 +489,25 @@ impl Lexicon {
             }
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                byo_kit::device::configured(props);
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", "w", &size));
                 }
             }
-            ("w", "activate") => self.page(|page| page.focus("find", seat)),
+            ("w", "activate") => {
+                // On a phone, that brings up the keyboard, which would be on top of what someone reads.
+                let is_read = byo_kit::device::is_phone() && self.place != Place::Start;
+                let target = if is_read { "body" } else { "find" };
+                self.page(|page| page.focus(target, seat));
+            }
             ("nav", "back") => {
-                self.has_side = true;
-                self.draw();
+                // It is the only button to go back in a narrow window. A word from the list leads back to it, and one from an
+                // article to that one.
+                if self.is_from_list || !self.step(true) {
+                    self.has_side = true;
+                    self.draw();
+                }
             }
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);

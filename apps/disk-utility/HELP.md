@@ -12,7 +12,7 @@ Mount, check, erase and partition disks, and create images of them.
 
 ## Repair a disk
 
-Select the disk, and click First Aid.
+Select the disk, and choose First Aid.
 
 ## Write an image to a USB drive
 

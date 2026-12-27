@@ -138,7 +138,7 @@ pub fn window(page: &mut Page) {
                     ];
                     page.put_with("navigation-view", "pages", &pages, |page| {
                         page.slot("sidebar", |page| {
-                            let inside = "flex-col gap-3 px-4 pt-1 pb-6";
+                            let inside = "flex-col gap-3 px-4 pt-1 pb-safe-offset-6";
                             page.scroll("details", "w-full h-full", inside, |_| ());
                         });
                         let middle = [
@@ -389,7 +389,10 @@ fn middle(app: &mut App, page: &mut Page) {
         page.put(
             "grid-view",
             id,
-            &[val("class", "w-full flex-1 min-h-0 px-2")],
+            &[
+                val("class", "w-full flex-1 min-h-0 px-2"),
+                val("tap", "open"),
+            ],
         );
     });
     if !app.parts.middle.has("grid") {

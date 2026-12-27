@@ -7,7 +7,7 @@ Run and manage containers, images, volumes and networks with Docker, Podman or A
 
 1. Press ⌘N.
 2. Enter an image, such as `docker.io/library/nginx`.
-3. Add the ports and volumes that you need, and click Run.
+3. Add the ports and volumes that you need, and choose Run.
 
 ## See what a container does
 

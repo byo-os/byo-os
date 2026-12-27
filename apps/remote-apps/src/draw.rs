@@ -113,10 +113,13 @@ pub fn window(page: &mut Page) {
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 6] {
+fn navigation(app: Option<&App>) -> [Prop; 8] {
     let is_choosing = app.is_none_or(|a| a.is_choosing);
+    let computer = app.and_then(App::computer);
     [
-        val("title", "Remote Apps"),
+        val("toolbar", "bar-top"),
+        val("title", computer.map_or("Remote Apps", |c| &*c.name)),
+        val("sidebar-title", "Remote Apps"),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -228,7 +231,7 @@ fn content(app: &App) -> Vec<Part> {
         return vec![nothing("The remote apps service isn’t running", "", None)];
     }
     let Some(computer) = app.computer() else {
-        let more = "Click Add Computer to use apps and files over SSH.";
+        let more = "Add a computer to use its apps and files over SSH.";
         return vec![nothing(
             "No Computers",
             more,

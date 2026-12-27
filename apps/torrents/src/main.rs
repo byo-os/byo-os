@@ -995,7 +995,7 @@ impl App {
             return false;
         };
         match (start, kind) {
-            ("do" | "menu" | "pop", "press" | "activate") => return self.act(name, seat),
+            ("do" | "side" | "menu" | "pop", "press" | "activate") => return self.act(name, seat),
             ("sheet", "press") => return self.sheet_press(name),
             ("want", "change") => self.want(index(name), is_on),
             ("askwant", "change") => {

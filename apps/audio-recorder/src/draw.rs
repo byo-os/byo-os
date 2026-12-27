@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo_capture::sound::PERMISSION;
+use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
 use byo_kit::share;
@@ -102,8 +103,8 @@ pub fn window(page: &mut Page) {
                 page.put_with("view", "list-box", &around, |page| {
                     page.put("list-view", "list", &list);
                 });
-                let class = "w-full flex-col items-center gap-2 shrink-0 p-3 border-t \
-                             border-line-faint";
+                let class = "w-full flex-col items-center gap-2 shrink-0 px-3 pt-3 pb-safe-or-3 \
+                             border-t border-line-faint";
                 page.view("side-record", class, |_| ());
             };
             split::split(page, APP, 260, side, |page| {
@@ -201,8 +202,32 @@ fn bar(app: &App) -> Vec<Part> {
 
 /// Recording, and with what
 fn side(app: &App) -> Vec<Part> {
-    let label = if app.live.is_some() { "Stop" } else { "Record" };
+    let is_live = app.live.is_some();
+    let label = if is_live { "Stop" } else { "Record" };
     let is_done = app.live.as_ref().is_some_and(|l| l.is_done);
+    // On a phone, it is where the thumb is, and looks as it does elsewhere.
+    let round = Part::new("view", "do-record", |id, page| {
+        let faint = if is_done { "opacity-40" } else { "" };
+        let class = format!(
+            "w-[72px] h-[72px] shrink-0 flex-row items-center justify-center rounded-full border-4 \
+             border-line {faint}"
+        );
+        let props = [
+            val("class", class),
+            val("events", "click"),
+            val("title", label),
+        ];
+        page.put_with("view", id, &props, |page| {
+            let shape = match is_live {
+                true => "w-7 h-7 rounded-md",
+                false => "w-[56px] h-[56px] rounded-full",
+            };
+            let class = format!("{shape} bg-danger pointer-events-none");
+            let turns = "width 160ms ease-out, height 160ms ease-out";
+            let props = [val("class", class), val("transition", turns)];
+            page.put("view", "record-dot", &props);
+        });
+    });
     let record = Part::new("button", "do-record", |id, page| {
         let mut props = vec![
             val("label", label),
@@ -238,11 +263,12 @@ fn side(app: &App) -> Vec<Part> {
         Part::new("select", id, |id, page| page.put("select", id, &props))
     };
     let qualities = "voice=Speech (mono, 16-bit)\nmusic=Music (stereo, 24-bit)";
-    vec![
-        record,
-        select("input", &options, &chosen),
-        select("quality", qualities, app.settings.get("quality")),
-    ]
+    let input = select("input", &options, &chosen);
+    let quality = select("quality", qualities, app.settings.get("quality"));
+    match device::is_phone() {
+        true => vec![input, quality, round],
+        false => vec![record, input, quality],
+    }
 }
 
 fn date(recording: &Recording) -> String {
@@ -314,7 +340,7 @@ fn stage(app: &mut App, page: &mut Page) {
             "empty" => "w-full h-full flex-col items-center justify-center gap-3 p-6",
             _ => {
                 "w-full min-h-full self-start shrink-0 flex-col justify-center items-center gap-4 \
-                 px-6 pb-8"
+                 px-6 pb-safe-offset-8"
             }
         };
         page.view(id, class, |_| ());
@@ -366,7 +392,10 @@ fn empty(app: &App) -> Vec<Part> {
     let (title, note) = match app.recordings.is_empty() {
         true => (
             "No Recordings",
-            "Click Record to start. Your recording is saved as you go.",
+            match device::is_phone() {
+                true => "Tap the red button to start. Your recording is saved as you go.",
+                false => "Click Record to start. Your recording is saved as you go.",
+            },
         ),
         false => ("No Recording Selected", ""),
     };
