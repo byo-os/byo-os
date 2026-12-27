@@ -42,6 +42,8 @@ A toolbar that is also right where nothing is covered, and what is below it:
 
 - Space is only made once: what is in a view with `pt-safe` isn't covered at the top any more, so
   it can have `pt-safe` as well, without a gap that is twice as large.
+- On a phone, `h-safe-top-or-…` is what is covered and that height below it, with a padding at the top, as nothing can be next to
+  the status bar. So the same toolbar is right there, too.
 - It is about props, not about where something ends up. What isn't at the edge shouldn't use these.
   To have others in it know, such as a `file-browser` below a toolbar, put it into a view with
   `safe-area="0 inherit inherit"`.

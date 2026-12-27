@@ -34,7 +34,8 @@ To try it on a computer, `./run.sh --phone` opens a window with the size of one 
 By default, everything that belongs to all apps changes by itself:
 
 - **Windows** fill the screen, without a frame, buttons or title bar. What they say about their size doesn't count, nor does their smallest
-  size: they are as wide as the screen.
+  size: they are as wide as the screen. Those that know nothing about safe areas are between them, with a row for their title. See
+  [On a phone](windows/WINDOWS.md#on-a-phone).
 - **The content goes below what is at the edges.** The status bar and the bar at the bottom are [safe areas](../system/compositor/SAFE_AREAS.md), as buttons of
   windows are on the desktop. The keyboard is one, too, so what has the focus moves out of its way.
 - **Sizes** are for fingers: a `control-size` of 34 px, 44 px for rows and buttons in toolbars, and text of 16 px. These are the values of the `theme`
@@ -77,10 +78,13 @@ only gives way a bit. A `modal` alert with buttons can't be dragged away.
 
 With `detents="medium large"`, it opens at half the height, and can be dragged to the full one.
 
+All windows with a `parent` are sheets on a phone, also those that are ordinary windows on the desktop, such as Settings.
+
 ## The home screen
 
 There is no desktop, but a home screen with the apps, in pages next to each other. It is always behind the apps. Below the pages there are up to four in the dock, which are
-the first four of the ordinary dock. Holding an app opens its menu, and moving it then puts it somewhere else. Swiping down searches. See [`HOME.md`](../apps/launcher/HOME.md).
+the first four of the ordinary dock. Holding an app opens its menu, and moving it then puts it somewhere else. Swiping down searches. See
+[`HOME.md`](../apps/launcher/HOME.md).
 
 ## The bar at the bottom
 
@@ -90,14 +94,17 @@ It is always there on a phone, in all apps and without fading:
 - **Up, and stop** shows the apps that are open, as cards next to each other. A card that is pushed up is closed, and one that is tapped is opened.
 - **Sideways** goes to the app that was used before, and back.
 
-Whether it was far enough depends on where the finger would have come to rest, as [on the desktop](windows/WINDOWS.md#for-fingers).
+Whether it was far enough depends on where the finger would have come to rest, as [on the desktop](windows/WINDOWS.md#for-fingers). A finger can also catch
+a window that is still on its way. Programs go home with `.go-home windows:manager`, see [On a phone](windows/WINDOWS.md#on-a-phone).
 
 ## The status bar
 
 It has the clock at the left, and networks, battery and so on at the right, in the color that fits what is below. Pulling down from its left half shows the
-notifications, and from the right half the controls, such as brightness, volume and networks. The dock and the menu bar aren't there. See [`PHONE.md`](../apps/panel/PHONE.md).
+notifications, and from the right half the controls, such as brightness, volume and networks. The dock and the menu bar aren't there. See
+[`PHONE.md`](../apps/panel/PHONE.md).
 
 ## The keyboard
 
 `byo-keyboard` is an ordinary [input method](../system/compositor/INPUT.md): when something that takes text gets the focus on a phone, it comes from below, and says with a `reserve` how much it covers. It has
-letters of the present keyboard layout, numbers and signs, symbols, and what `inputmode` asks for (`numeric`, `email`, `url`). Holding a key offers its variants. A real keyboard hides it. See [`KEYBOARD.md`](keyboard/KEYBOARD.md).
+letters of the present keyboard layout, numbers and signs, symbols, and what `inputmode` asks for (`numeric`, `email`, `url`). Holding a key offers its variants. A real keyboard hides it. See
+[`KEYBOARD.md`](keyboard/KEYBOARD.md).

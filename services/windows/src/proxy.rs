@@ -14,7 +14,7 @@ use byo_kit::page::{Page, shorten};
 use byo_kit::uri;
 
 use crate::manager::seat_prop;
-use crate::window::Point;
+use crate::window::{Point, Window};
 use crate::{CLICK, Daemon, flag, point, prop};
 
 /// How far one has to move it until it is dragged
@@ -386,7 +386,7 @@ impl Daemon {
 
     fn has_title_bar(&self, window: Option<&str>) -> bool {
         let window = window.and_then(|w| self.windows.get(w));
-        window.is_some_and(|w| w.title_bar() > 0.0)
+        window.is_some_and(Window::says_title)
     }
 
     /// Titles in toolbars are only there without a title bar. If there is one, it says what they would.
@@ -415,7 +415,9 @@ impl Daemon {
                 continue;
             }
             window.document = document;
-            if window.title_bar() > 0.0 {
+            if window.phone.is_some() {
+                Emitter::new(&mut self.out).frame(|em| window.draw_again(em))?;
+            } else if window.title_bar() > 0.0 {
                 let built = window.built();
                 Emitter::new(&mut self.out).frame(|em| window.build_again(em, &built))?;
             }

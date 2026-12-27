@@ -2858,3 +2858,6 @@ fn screens_show_their_numbers() {
     has(&out, "-view identify0");
     has(&out, "-view identify2");
 }
+
+/// Windows on a phone
+mod phone;

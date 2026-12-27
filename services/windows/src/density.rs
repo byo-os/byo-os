@@ -90,6 +90,10 @@ impl Window {
 impl Daemon {
     /// The sizes of the theme may be others now.
     pub fn read_density(&mut self) -> io::Result<()> {
+        if self.stage.is_some() {
+            // Windows on a phone are as large as it is. The others hear of it when they are back.
+            return Ok(());
+        }
         let themes = self.others.objects_of_type("theme").into_iter();
         let density = Density::read(
             themes
@@ -104,7 +108,7 @@ impl Daemon {
     }
 
     pub fn follow_all(&mut self) -> io::Result<()> {
-        if !self.knows_screen() {
+        if !self.knows_screen() || self.stage.is_some() {
             return Ok(());
         }
         for id in self.stack.clone() {

@@ -154,7 +154,12 @@ pub fn apply_class(props: &mut ViewProps, class: &str) -> bool {
     };
     let area = props.safe;
     if let (Some(edge), "h" | "min-h" | "max-h") = (class.beside, class.name) {
-        let height = Some(ByoVal(class.value_of_edge(&area, edge)));
+        let mut height = Some(ByoVal(class.value_of_edge(&area, edge)));
+        if let Some(covered) = class.is_below(&area) {
+            height = Some(ByoVal(Val::Px(covered + class.least)));
+            let padding = props.padding.get_or_insert(ByoRect(UiRect::ZERO));
+            padding.0.top = Val::Px(covered);
+        }
         match class.name {
             "h" => props.height = height,
             "min-h" => props.min_height = height,
@@ -194,6 +199,16 @@ pub fn apply_class(props: &mut ViewProps, class: &str) -> bool {
 }
 
 impl Class<'_> {
+    /// On a computer, a toolbar is around the buttons of its window, and at least as high as these. The status bar of a
+    /// phone goes across the whole screen, so nothing can be next to it: the toolbar is as high as
+    /// always below it, and has its background behind it. Returns how much is covered then.
+    fn is_below(&self, area: &SafeArea) -> Option<f32> {
+        let covered = area.edges[TOP];
+        let is_toolbar =
+            self.beside == Some(TOP) && matches!(self.name, "h" | "min-h") && self.least > 0.0;
+        (is_toolbar && covered > 0.0 && super::theme::current().is_phone).then_some(covered)
+    }
+
     fn value_of_edge(&self, area: &SafeArea, edge: usize) -> Val {
         Val::Px((area.edges[edge] + self.offset).max(self.least))
     }
@@ -209,6 +224,9 @@ fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
             let Some(class) = Class::parse(class) else {
                 return;
             };
+            if class.is_below(&area).is_some() {
+                area.edges[TOP] = 0.0;
+            }
             for side in 0..4 {
                 if !class.edges().is_some_and(|e| e[side]) {
                     continue;
@@ -368,5 +386,23 @@ mod tests {
         // What it says itself is about what is in it.
         props.safe_area = Some("4 inherit 0 inherit".into());
         assert_eq!(super::inside(&props, AREA).edges, [4.0, 0.0, 0.0, 0.0]);
+    }
+
+    #[test]
+    fn toolbars_are_below_the_status_bar_of_a_phone() {
+        use super::super::theme;
+        let mut phone = theme::current();
+        phone.is_phone = true;
+        theme::set(phone);
+        let bar = with("h-safe-top-or-11 px-safe-top-or-2");
+        assert_eq!(bar.height.as_ref().unwrap().0, Val::Px(80.0));
+        assert_eq!(bar.padding.as_ref().unwrap().0.top, Val::Px(36.0));
+        let props = ViewProps {
+            class: Some("h-safe-top-or-11".into()),
+            ..default()
+        };
+        assert_eq!(super::inside(&props, AREA).edges, [0.0, 0.0, 20.0, 0.0]);
+        // Without a height of its own, it is only what is covered.
+        assert_eq!(with("h-safe-top").height.unwrap().0, Val::Px(36.0));
     }
 }

@@ -216,7 +216,7 @@ fn put_extras(page: &mut Page, all: &[Extra]) {
 impl Window {
     /// The titles that it shows. That of the app isn't one of them, but what is in it has other places.
     fn shown_menus(&self) -> Vec<Shown> {
-        match self.menus() {
+        match self.shown_as() {
             Menus::Button => appmenu::in_button(&self.titles, &self.app_items).0,
             _ => appmenu::in_row(&self.titles, &self.app_items),
         }
@@ -232,9 +232,17 @@ impl Window {
         }
     }
 
+    /// The same as one sees it now. A phone only has buttons, whatever is right on the desktop.
+    fn shown_as(&self) -> Menus {
+        match self.phone.is_some() {
+            true => Menus::Button,
+            false => self.menus(),
+        }
+    }
+
     /// People can choose for each app. The choice is remembered by its name.
     fn can_change_menus(&self) -> bool {
-        self.look.menus == Menus::Auto && is_name(&self.app)
+        self.look.menus == Menus::Auto && self.phone.is_none() && is_name(&self.app)
     }
 
     /// Whether it can have menus of its own. Dialogs don't, and an app that draws its own frame may have
@@ -253,10 +261,13 @@ impl Window {
     }
 
     pub fn has_shown_row(&self) -> bool {
-        self.has_menus_row() && self.mode != Mode::Fullscreen
+        self.phone.is_none() && self.has_menus_row() && self.mode != Mode::Fullscreen
     }
 
     pub fn has_menus_button(&self) -> bool {
+        if self.phone.is_some() {
+            return self.has_row_button();
+        }
         self.can_have_menus()
             && self.menus() == Menus::Button
             && self.mode != Mode::Fullscreen
@@ -270,7 +281,7 @@ impl Window {
 
     /// How many of these titles there are in the row
     fn count_shown(&self, titles: &[Shown]) -> usize {
-        match self.menus() {
+        match self.shown_as() {
             Menus::Rows => fitting(titles, self.drawn().w, self.look.menus_height()),
             _ => 0,
         }
@@ -516,7 +527,9 @@ impl Daemon {
         self.bars.choices = all.collect();
         for id in self.stack.clone() {
             let window = &self.windows[&id];
-            if self.bars.choice(&window.app) != window.chosen_menu_bar {
+            let is_other = self.bars.choice(&window.app) != window.chosen_menu_bar;
+            // Those on a phone find out when they are on the desktop again.
+            if is_other && self.stage.is_none() {
                 self.build_again(&id, self.look)?;
             }
         }
@@ -525,7 +538,7 @@ impl Daemon {
         Ok(())
     }
 
-    fn close_app_menu(&mut self) -> io::Result<()> {
+    pub fn close_app_menu(&mut self) -> io::Result<()> {
         let Some((id, which)) = self.bars.open.take() else {
             return Ok(());
         };
@@ -604,7 +617,7 @@ impl Daemon {
                     }),
                 }
             }
-            let is_button = window.menus() == Menus::Button;
+            let is_button = window.shown_as() == Menus::Button;
             if is_button && which == Which::Rest {
                 let (_, groups) = appmenu::in_button(&window.titles, &window.app_items);
                 put_extras(page, &extras(&popup, &groups));

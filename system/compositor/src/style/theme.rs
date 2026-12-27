@@ -100,6 +100,8 @@ mod shared {
 }
 
 pub use shared::current;
+#[cfg(test)]
+pub use shared::set;
 
 /// Shades of zinc for dark, light, dark with high contrast, and light with that. 0 is white,
 /// and 1000 black.

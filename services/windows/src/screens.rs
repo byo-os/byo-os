@@ -320,6 +320,9 @@ impl Daemon {
     /// Put windows where their modes want them to be, or where one can reach them, as there is more
     /// or less space now.
     pub fn arrange_all(&mut self) -> io::Result<()> {
+        if self.stage.is_some() {
+            return self.lay_out_all();
+        }
         for id in self.stack.clone() {
             self.arrange_again(&id)?;
         }

@@ -450,6 +450,10 @@ impl Daemon {
 
     /// Show another space, with the window that was in front there.
     pub fn show_space(&mut self, space: u64, seat: &str) -> io::Result<()> {
+        if self.stage.is_some() {
+            // There is only one thing at a time.
+            return Ok(());
+        }
         self.spaces.show(space);
         self.peek = None;
         self.end_swipe();
@@ -458,6 +462,9 @@ impl Daemon {
 
     /// Give the focus to the window in front in this space, or to nobody.
     pub fn activate_next(&mut self, seat: &str) -> io::Result<()> {
+        if self.stage.is_some() {
+            return self.activate_shown(seat);
+        }
         let top = self.shown_in(self.spaces.current).next_back().cloned();
         if let Some(top) = top {
             return self.activate(&top, seat);
@@ -672,6 +679,10 @@ impl Daemon {
     /// Whether a window is in front of the panels, as it has the whole screen
     pub fn covers_panels(&self, id: &str) -> bool {
         let window = &self.windows[id];
+        if window.phone.is_some() {
+            // See `move_phone`.
+            return false;
+        }
         let is_full = window.mode == Mode::Fullscreen || self.spaces.is_full(window.space);
         is_full && !window.minimized && !self.is_overview_open()
     }

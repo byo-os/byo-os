@@ -10,6 +10,7 @@ use byo::protocol::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if};
 
+use crate::cards::View;
 use crate::overview::overview_focus;
 use crate::tiles::Tile;
 use crate::window::{Mode, Point};
@@ -94,6 +95,9 @@ pub fn seat_prop(seat: &str) -> Vec<Prop> {
 impl Daemon {
     /// Do something with all windows. Doing it again goes back. Returns whether there is such a thing.
     pub fn act(&mut self, action: &str, seat: &str) -> io::Result<bool> {
+        if self.stage.is_some() {
+            return self.act_on_phone(action, seat);
+        }
         match action {
             "show-windows" => self.toggle_overview(false, seat)?,
             "show-app-windows" => self.toggle_overview(true, seat)?,
@@ -176,7 +180,12 @@ impl Daemon {
     /// Have an object that takes messages for all windows, and says what is shown.
     pub fn tell_manager(&mut self, em: &mut Emitter<&mut Vec<u8>>) -> io::Result<()> {
         let mut props = Vec::new();
-        flag_if(&mut props, "overview", self.is_overview_open());
+        let stage = self.stage.as_ref();
+        let is_home = stage.is_some_and(|s| s.view == View::Home || s.pages.is_empty());
+        flag_if(&mut props, "home", is_home);
+        let has_cards = stage.is_some_and(|s| s.view == View::Cards);
+        let is_open = self.is_overview_open() || has_cards;
+        flag_if(&mut props, "overview", is_open);
         flag_if(&mut props, "desktop-shown", self.peek.is_some());
         flag_if(&mut props, "title-bar-used", self.uses_full_bar());
         // The one that someone uses
@@ -209,8 +218,34 @@ impl Daemon {
             return Ok(());
         }
         action.clone_into(&mut self.manager.corners[at]);
+        match self.stage.is_some() {
+            true => Ok(()),
+            false => self.draw_corner(at),
+        }
+    }
+
+    /// Have the corners do something again, or nothing, as on a phone.
+    pub fn show_corners(&mut self, is_shown: bool) -> io::Result<()> {
+        for at in 0..CORNERS.len() {
+            if self.manager.corners[at].is_empty() {
+                continue;
+            }
+            match is_shown {
+                true => self.draw_corner(at)?,
+                false => {
+                    let id = format!("hot-{}", CORNERS[at].0);
+                    Emitter::new(&mut self.out).frame(|em| em.destroy("view", &id))?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    fn draw_corner(&mut self, at: usize) -> io::Result<()> {
+        let (corner, place) = CORNERS[at];
+        let action = self.manager.corners[at].as_str();
         let id = format!("hot-{corner}");
-        let class = format!("absolute w-[4px] h-[4px] {}", CORNERS[at].1);
+        let class = format!("absolute w-[4px] h-[4px] {place}");
         Emitter::new(&mut self.out).frame(|em| match action {
             "" => em.destroy("view", &id),
             _ => {

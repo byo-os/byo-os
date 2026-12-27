@@ -4,8 +4,10 @@
 //! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
 
 mod appmenu;
+mod cards;
 mod controls;
 mod density;
+mod drag_sheet;
 mod edges;
 mod flights;
 mod growth;
@@ -15,6 +17,7 @@ mod menubar;
 mod morph;
 mod origin;
 mod overview;
+mod phone;
 mod proxy;
 mod remote;
 mod screens;
@@ -45,6 +48,7 @@ use byo::tree::{ObjectState, ObjectTree};
 use byo_kit::objects::{is, text};
 use byo_kit::page::Parts;
 
+use cards::Stage;
 use controls::{Buttons, Look, Side, Use};
 use density::Density;
 use edges::{Course, Held, Pull};
@@ -157,6 +161,10 @@ struct Reserve {
     always: bool,
     /// It is at the top, and this high, over a window in the full screen, for as long as someone wants that.
     over: f64,
+    /// On a phone, windows go on below it, and hear that something is there.
+    is_safe: bool,
+    /// It is a keyboard on the screen, which comes and goes.
+    is_keyboard: bool,
 }
 
 struct Daemon {
@@ -186,6 +194,12 @@ struct Daemon {
     told: HashMap<String, Vec<Prop>>,
     keys: KeyStyle,
     look: Look,
+    /// What windows have on the desktop, while this is a phone
+    desk_look: Look,
+    /// What a phone shows, if this is one
+    stage: Option<Stage>,
+    /// It showed the home screen before the daemon was started again.
+    was_home: bool,
     /// How large windows are in the theme
     density: Density,
     /// The buttons of windows are on the right, as people have set it.
@@ -327,6 +341,9 @@ impl Daemon {
             told: HashMap::new(),
             keys: KeyStyle::default(),
             look: Look::default(),
+            desk_look: Look::default(),
+            stage: None,
+            was_home: false,
             density: Density::default(),
             is_right: false,
             handle: "auto".into(),
@@ -359,6 +376,10 @@ impl Daemon {
         match command {
             Command::Upsert { kind, id, props } if kind == "state" && id == "spaces" => {
                 self.spaces.restore(&props);
+                Ok(())
+            }
+            Command::Upsert { kind, id, props } if kind == "state" && id == "phone" => {
+                self.was_home = flag(&props, "home");
                 Ok(())
             }
             Command::Upsert { kind, props, .. } if kind == "state" => {
@@ -497,6 +518,9 @@ impl Daemon {
 
     fn message(&mut self, kind: &str, id: &str, props: &[Prop]) -> io::Result<()> {
         let seat = prop(props, "seat").unwrap_or_default();
+        if self.stage.is_some() {
+            return self.message_on_phone(kind, id, seat);
+        }
         let mode = self.windows[id].mode;
         match kind {
             "move" => self.grab(id, seat, None, None),
@@ -550,6 +574,9 @@ impl Daemon {
 
     /// Tell the app what its window is like now, and how large its content should be.
     fn configure(&mut self, id: &str, size: Option<Size>) -> io::Result<()> {
+        if self.stage.is_some() {
+            return self.configure_on_phone(id);
+        }
         if let Some(window) = self.windows.get_mut(id).filter(|_| size.is_some()) {
             window.wanted = size;
         }
@@ -596,7 +623,10 @@ impl Daemon {
         let window = self.windows.get_mut(id).expect("it is there");
         window.shown_at = window.drawn_at();
         Emitter::new(&mut self.out).frame(|em| window.write_position(em))?;
-        self.hang_sheets(id)
+        match self.stage.is_some() {
+            true => Ok(()),
+            false => self.hang_sheets(id),
+        }
     }
 
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) -> io::Result<()> {
@@ -608,7 +638,10 @@ impl Daemon {
                 None => Window::new(id),
             };
             self.prefixes.insert(window.prefix.clone(), id.to_owned());
-            window.look = self.look;
+            window.look = match self.stage.is_some() {
+                true => self.desk_look,
+                false => self.look,
+            };
             window.remote = self.remote_of(id);
             self.windows.insert(id.to_owned(), window);
             self.stack.push(id.to_owned());
@@ -618,7 +651,12 @@ impl Daemon {
         let (bar, was_placed) = (window.bar(), window.is_placed);
         let (old_size, was_asked) = (window.size, window.wanted.is_some());
         let (old_drawn, was_sheet) = (window.drawn(), window.is_sheet());
+        // Where it is on the desktop has nothing to do with what the app hears on a phone.
+        let kept = (self.stage.is_some() && !is_new).then_some((window.at, window.is_placed));
         let is_moved = window.set_props(id, props);
+        if let Some(kept) = kept {
+            (window.at, window.is_placed) = kept;
+        }
         window.chosen_menu_bar = self.bars.choice(&window.app);
         window.use_bar();
         (window.limit, window.is_sheet_of) = (None, false);
@@ -632,6 +670,9 @@ impl Daemon {
         window.use_sheet_look();
         // Where the app wants it to be doesn't count, as with a sheet.
         window.is_placed &= !(is_new && window.is_dialog) || was_restored;
+        if self.stage.is_some() {
+            return self.expand_on_phone(seq, id, old_size, (is_new, was_restored));
+        }
         let answers_theme = window.answers_theme();
         // Nobody else wanted that, such as someone who drags an edge.
         let is_own_size = !is_new
@@ -759,6 +800,8 @@ impl Daemon {
             side: Side::parse(text(panel, "side")),
             always: is(panel, "always"),
             over: text(panel, "over").parse().unwrap_or(0.0_f64).max(0.0),
+            is_safe: is(panel, "safe"),
+            is_keyboard: is(panel, "keyboard"),
         });
         let reserves: Vec<Reserve> = reserves.collect();
         let start = |daemon: &Self, w: &Window| daemon.free(w.space).at.x;
@@ -777,7 +820,13 @@ impl Daemon {
         if old.len() == self.reserved.len() && old.iter().zip(&self.reserved).all(is_same) {
             return Ok(());
         }
+        if self.stage.is_some() {
+            return self.lay_out_all();
+        }
         self.update_look()?;
+        if self.stage.is_some() {
+            return self.lay_out_all();
+        }
         self.resize_screen(self.size)?;
         // What wasn't below a panel at the left, such as the one with menus, isn't below a new one either.
         for (id, before) in starts {
@@ -802,7 +851,8 @@ impl Daemon {
 
     /// What is left for windows of the screen that a space is on
     fn free(&self, space: u64) -> Area {
-        self.left_by(space, |_| true)
+        // What only phones have may still be there for a moment.
+        self.left_by(space, |r| !r.is_safe)
     }
 
     /// What is left for a window that has its frame around it, which is outside of where the window is
@@ -1032,6 +1082,9 @@ impl Daemon {
         let Some(window) = self.windows.remove(id) else {
             return Ok(());
         };
+        if self.stage.is_some() {
+            return self.destroy_on_phone(id, window);
+        }
         self.forget_zoom(id);
         self.prefixes.remove(&window.prefix);
         self.stack.retain(|w| w != id);
@@ -1107,6 +1160,9 @@ impl Daemon {
 
     /// Bring a window to the front, and ask its app to take the focus.
     fn activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        if self.stage.is_some() {
+            return self.activate_on_phone(id, seat);
+        }
         let group = self.group(id);
         let mut shown = self.stack.clone();
         shown.retain(|w| self.windows[w].minimized && self.is_in(w, &group));
@@ -1219,6 +1275,9 @@ impl Daemon {
     }
 
     fn set_mode(&mut self, id: &str, mode: Mode) -> io::Result<()> {
+        if self.stage.is_some() {
+            return self.fill_phone(id, mode == Mode::Fullscreen);
+        }
         let from = self.seen(id, Instant::now());
         self.set_mode_from(id, mode, from)
     }
@@ -1297,6 +1356,9 @@ impl Daemon {
     }
 
     fn minimize(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        if self.stage.is_some() {
+            return self.go_home(seat);
+        }
         let id = &self.owner(id);
         let mut hidden = self.stack.clone();
         // Its dialogs can't do without it.
@@ -1547,6 +1609,12 @@ impl Daemon {
             dock: self.dock_side(),
             ..Look::read(appearance, self.is_right)
         };
+        if appearance.is_some_and(|a| text(a, "device") == "phone") {
+            return self.become_phone(look);
+        }
+        if self.stage.is_some() {
+            return self.become_desktop(look);
+        }
         if look.opening != self.look.opening {
             self.end_flights()?;
         }
@@ -1878,6 +1946,9 @@ impl Daemon {
             }
             return Ok(true);
         }
+        if self.stage.is_some() {
+            return self.phone_event(kind, part, props);
+        }
         if let Some(handled) = self.drag_event(kind, part, props) {
             return handled;
         }
@@ -2203,6 +2274,10 @@ impl Daemon {
 
     /// Make windows smaller that are too large since everything is larger, and show all of them.
     fn fit_all(&mut self) -> io::Result<()> {
+        if self.stage.is_some() {
+            // `lay_out_all` has done that.
+            return Ok(());
+        }
         for id in self.stack.clone() {
             let window = &self.windows[&id];
             let free = self.free(window.space);

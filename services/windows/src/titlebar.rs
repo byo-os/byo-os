@@ -20,7 +20,7 @@ const NARROW: f64 = 300.0;
 impl Daemon {
     /// Show title bars in the full screen as long as the menu bar is there, or take them away.
     pub fn update_full_bars(&mut self) -> io::Result<()> {
-        let is_busy = self.overview.is_some() || self.swipe.is_some();
+        let is_busy = self.overview.is_some() || self.swipe.is_some() || self.stage.is_some();
         let over = self.reserved.iter().map(|r| r.over).fold(0.0, f64::max);
         let over_on = |space: u64| {
             let panels = self.reserved.iter();

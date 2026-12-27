@@ -294,7 +294,11 @@ fn only_the_window_daemon_knows_where_files_are_opened_from() {
     let open = &out[out.find("!open").expect("it is told")..];
     has_no(open, "from=");
     has_no(&t.send("?launch 1 org_a_Own paths=/c"), ".opens");
-    has_no(&t.send("?launch 2 org_a_Own from=\"1 2 64 64\""), ".opens");
+    // Without files, any window of the app is meant.
+    has(
+        &t.send("?launch 2 org_a_Own from=\"1 2 64 64\""),
+        ".opens windows:manager app=apps:org_a_Own from=\"1 2 64 64\"",
+    );
 }
 
 #[test]

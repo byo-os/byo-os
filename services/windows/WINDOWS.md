@@ -38,6 +38,9 @@ other object:
 | `zoom=fill`                 | Its content is as large as it can be, such as a map or a terminal, so [Zoom](#zoom) fills the screen |
 | `shape`                     | With `decorations=none`: `rect` if it fills its whole size, or `alpha` if it has the shape of what is drawn. It gets a shadow and an outline like that. Without it, the app draws its own |
 | `keep-size`                 | Flag: its size is that of what is in it, such as the field of a game, so [themes](#sizes-in-themes) don't change it |
+| `status-bar=light` or `dark` | On a [phone](#on-a-phone): the color of what is in the status bar, if it isn't right for what the app has below it. It is passed on in `window-info` |
+| `closable=false`            | A dialog that can't be closed right now, as something would be lost. On a phone, dragging it down only makes it give way a bit |
+| `detents="medium large"`    | On a phone, a sheet opens at half the height of the screen, and can be dragged to the full one |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
 
 ## Sizes
@@ -59,6 +62,7 @@ the same batch. So the frame never has another size than what is in it.
   `decorations=overlay`. `rounded-b-concentric` or `rounded-concentric` does that by itself.
 - `mode` is `floating`, `maximized`, `fullscreen`, `left` or `right`.
 - `active`, `resizing` and `minimized` are flags.
+- `device=phone` and the flag `sheet` are only there on a [phone](#on-a-phone).
 
 ## Sheets
 
@@ -337,6 +341,14 @@ takes at the edges of the screen. Maximized windows stay out of it. Those that a
 +reserve dock bottom=64 dock
 ```
 
+On a [phone](#on-a-phone), what covers something at the edges doesn't make windows smaller. The status bar has the flag `safe`, and a
+keyboard on the screen the flag `keyboard`:
+
+```
++reserve space top=44 safe
++reserve space bottom=273 keyboard
+```
+
 The flag `dock` is for the one that minimized windows go to. If it doesn't take any space, as it is
 hidden, `side` says where it is: `left`, `top`, `right` or `bottom`. With the flag `always`, windows
 don't cover the panel in the full screen either.
@@ -452,12 +464,14 @@ something else, such as the Mac that the desktop runs on. There is one object th
 | `.show-desktop`     | Moves all windows out of the way, or back to exactly where they were |
 | `.next-space`, `.previous-space` | Goes to the space there                                 |
 | `.new-space`        | Adds a desktop, and goes there                                       |
+| `.go-home`          | On a [phone](#on-a-phone): the window goes back into its icon         |
 | `.identify`         | Shows the number and name of [each screen](#which-one-is-which) on it |
 | `.deactivate`       | Has no window be the active one, as someone uses the desktop. `byo-desktop` sends it |
 
 The flags `overview` and `desktop-shown` say what is shown now, and `title-bar-used` that someone uses the
 title bar of a window [in the full screen](#panels). `desktop-used` says that no window is active because someone uses the desktop. The active window stays active while
-the desktop is shown. As soon as another one is used, all of them are back.
+the desktop is shown. As soon as another one is used, all of them are back. On a phone, `home` says that one sees the home screen, and `overview`
+that one sees the cards.
 
 `byo-panel` has a menu for this, and `byo-launcher` the menu of the dock and two
 [entries](../apps/APPS.md#entries-that-send-a-message) among the apps, which can be kept in the dock.
@@ -490,7 +504,8 @@ the app:
 .opens windows:manager app=apps:org_byo_Viewer paths="/home/ana/a.png" from="100 200 64 64"
 ```
 
-The next window with one of these as `path`, or of that app without any `path`, comes from there. So all that apps
+The next window with one of these as `path`, or of that app without any `path`, comes from there. If an app is started without files, there are no
+`paths`, and its next window is meant, whatever it shows. So all that apps
 have to do is to say the `path` of their windows at once. After 2 seconds, windows appear as always, as `window-animation` says.
 
 A window with a `from` of its own also goes back there. As the icon may be somewhere else by then, patch it before you
@@ -534,6 +549,48 @@ does what one sees while the finger moves:
 Whether it was far enough depends on where the finger would have come to rest, so a short and fast swipe is as good
 as a long one. If it wasn't, everything goes back. The bar does nothing else, and fades if nobody has used
 it for 3 seconds. See `swipe.rs`.
+
+## On a phone
+
+If `appearance` has `device=phone` (see [`PHONES.md`](../PHONES.md)), windows are something else. Apps still make the same objects, and get the same events.
+It can change at any time. What a window was on the desktop is kept, so it gets its old place, size and `mode` back.
+
+**Windows** fill the screen, without a frame, buttons or a shadow. `fixed` and the smallest size don't count for that. `!configure` has `device=phone`,
+the size of the content, and `mode=maximized`, or `fullscreen` after `.fullscreen`, when the status bar is covered as well.
+
+| The window | Its content |
+|---|---|
+| `decorations=overlay` | is as large as the screen. The status bar, the bar at the bottom and the keyboard are its [safe area](../../system/compositor/SAFE_AREAS.md): use `pt-safe`, `pb-safe` and so on |
+| with a title bar otherwise | is between the status bar and the bar at the bottom, below a row with the title and a button for the menus of the app. Only the keyboard is a safe area |
+| `decorations=none` | is there, too, but without that row |
+| `fixed`, or a `picture` | is in the middle, and made smaller if it doesn't fit |
+
+A keyboard never changes the size of a window. The safe area at the bottom is as high as the keyboard or the bar, whichever is higher.
+
+**Sheets** come from below, as wide as the screen and as high as what is in them, up to nearly all of it. The app says how high it wants to be with `height`, as always, and is
+asked for the width of the screen. All windows with a `parent` are one, also Settings or a color panel, and so is a question (`heading` and `fixed`) without one, if its app has
+another window. All other windows are pages of their own. What is behind a sheet gets smaller and darker, unless the sheet is small and nothing waits for it.
+
+One closes a sheet by pulling it down: by its grip, by whatever in it doesn't handle `!pointerdown`, or by a list that is at its top, as the `!scroll` that is left bubbles up. That is `!close`, which the app takes like
+Cancel. If the window is still there after 700 ms, it comes back. `closable=false` and `modal` questions only give way.
+
+**The bar at the bottom** is in front of everything, also of the keyboard (`order` 896000), but for menus:
+
+- Up goes home. The window follows the finger, and shrinks into its icon.
+- Up, and stop, shows all windows as cards. They can be moved to the side, tapped, and pushed up, which is `!close`.
+- Sideways goes to the window that was used before, and back.
+
+A finger can catch everything that still moves. The one place where the row of windows is drawn is `Pose` in `cards.rs`. `drag_sheet.rs` has the sheets, and `phone.rs` where windows are.
+
+**Icons** are [`dock-place`](#panels) objects. One with `window` is for that window, and else one with `app` and no `window` for all windows of an app. If there is none, as
+the icon is on another page of the home screen, the window fades.
+
+```
++dock-place home-place-3 app=apps:org_byo_Notes x=20 y=100 width=60 height=60
+```
+
+There are no spaces, no minimized windows, tiles, corners of the screen or menu Window. `.minimize` goes home, `.maximize`, `.move`, `.resize` and `.tile` do nothing, and
+`.show-windows` shows the cards.
 
 ## Keys
 

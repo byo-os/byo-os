@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use byo::protocol::Prop;
 use byo_kit::motion::{FIRM, SOFT};
-use byo_kit::objects::{is, text};
+use byo_kit::objects::{Object, is, text};
 use byo_kit::out::val;
 
 use crate::Daemon;
@@ -200,6 +200,9 @@ impl Area {
 
 impl Window {
     pub fn frame(&self) -> Area {
+        if let Some(on) = &self.phone {
+            return on.place.frame;
+        }
         let Size { w, h } = self.drawn();
         let h = h + self.bar();
         Area {
@@ -207,6 +210,21 @@ impl Window {
             size: Size { w, h },
         }
     }
+}
+
+/// Where a `dock-place` is
+pub fn area_of(place: &Object) -> Option<Area> {
+    let value = |name| text(place, name).parse::<f64>().ok();
+    Some(Area {
+        at: Point {
+            x: value("x")?,
+            y: value("y")?,
+        },
+        size: Size {
+            w: value("width")?.max(1.0),
+            h: value("height")?.max(1.0),
+        },
+    })
 }
 
 /// Where the dock wants a window that is minimized
@@ -258,19 +276,8 @@ impl Daemon {
     pub fn place_in_dock(&self, id: &str) -> Option<Place> {
         let places = self.others.objects_of_type("dock-place").into_iter();
         let place = places.filter(|p| text(p, "window") == id).next_back()?;
-        let value = |name| text(place, name).parse::<f64>().ok();
-        let area = Area {
-            at: Point {
-                x: value("x")?,
-                y: value("y")?,
-            },
-            size: Size {
-                w: value("width")?.max(1.0),
-                h: value("height")?.max(1.0),
-            },
-        };
         Some(Place {
-            area,
+            area: area_of(place)?,
             shows: is(place, "shows"),
             draws: is(place, "draws"),
             takes: text(place, "takes").parse().ok().filter(|ms| *ms <= 2000),
@@ -406,6 +413,9 @@ impl Daemon {
 
     /// Have all windows drawn where they should be now.
     pub fn move_views(&mut self, now: Instant) -> io::Result<()> {
+        if self.stage.is_some() {
+            return self.move_phone(now);
+        }
         let is_still = self.look.opening.is_still();
         for id in self.stack.clone() {
             let root = self.owner(&id);
@@ -498,6 +508,7 @@ impl Daemon {
             self.handles_rest,
             self.flights.next(),
             self.identified.map(|(_, until)| until),
+            self.phone_wakes(),
         ];
         windows.chain(others).flatten().min()
     }
@@ -542,6 +553,7 @@ impl Daemon {
         self.wake_switcher(now)?;
         self.wake_menu(now)?;
         self.wake_swipe(now);
+        self.wake_phone(now)?;
         if is_due(self.handles_rest) {
             self.rest_handles(true)?;
         }

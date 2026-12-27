@@ -82,7 +82,11 @@ impl Origin {
 
     /// The same as classes for `exit`
     pub fn exit(self, frame: Area) -> Prop {
-        let shift = self.shift(frame);
+        Self::exit_to(self.shift(frame))
+    }
+
+    /// Classes for something that is there last, and can't be seen
+    pub fn exit_to(shift: Shift) -> Prop {
         let (x, y) = (shift.x, shift.y);
         let (width, height) = (shift.scale * shift.stretch.0, shift.scale * shift.stretch.1);
         let classes = format!(
@@ -109,7 +113,7 @@ impl Daemon {
         let from = prop(props, "from").map_or(Origin::Hidden, Origin::parse);
         let paths = prop(props, "paths").unwrap_or_default().lines();
         let paths: Vec<String> = paths.map(str::to_owned).collect();
-        if from == Origin::Hidden || paths.is_empty() {
+        if from == Origin::Hidden {
             return;
         }
         self.opened.push(Opened {
@@ -121,7 +125,7 @@ impl Daemon {
     }
 
     /// Where what a new window shows was opened. It counts once.
-    fn origin_of(&mut self, id: &str, now: Instant) -> Option<Origin> {
+    pub fn origin_of(&mut self, id: &str, now: Instant) -> Option<Origin> {
         self.opened.retain(|o| o.until > now);
         if self.opened.is_empty() {
             return None;
@@ -131,11 +135,17 @@ impl Daemon {
             return None;
         }
         let path = window.path.as_str();
-        if path.is_empty() {
+        let shows = |o: &Opened| o.paths.iter().any(|p| p == path);
+        let Some(at) = self.opened.iter().position(shows) else {
             // Many don't say what they show, or only later. Their processes have the names of the apps.
             let app = self.app_of(id).map(|app| app.id.clone());
             let client = id.split(':').next().unwrap_or_default();
+            // What shows another file than those that were opened wasn't meant.
+            let may_be = |o: &Opened| path.is_empty() || o.paths.is_empty();
             let at = self.opened.iter().position(|o| {
+                if !may_be(o) {
+                    return false;
+                }
                 let name = o.app.rsplit(':').next().unwrap_or_default();
                 // The second one has a number after that.
                 let process = client
@@ -145,9 +155,7 @@ impl Daemon {
                 app.as_ref() == Some(&o.app) || (is_its && !name.is_empty())
             })?;
             return Some(self.opened.remove(at).from);
-        }
-        let shows = |o: &Opened| o.paths.iter().any(|p| p == path);
-        let at = self.opened.iter().position(shows)?;
+        };
         let opened = &mut self.opened[at];
         let from = opened.from;
         opened.paths.retain(|p| p != path);

@@ -368,6 +368,16 @@ impl Sizes {
 }
 
 impl Look {
+    /// The same on a phone, where windows have nothing around them that a theme could change
+    pub fn on_phone(self) -> Self {
+        Self {
+            menus: Menus::Button,
+            opening: Opening::Zoom,
+            toolbars: self.toolbars,
+            ..Self::default()
+        }
+    }
+
     /// What the `appearance` object says. It doesn't say anything about it without a theme, and then
     /// the setting counts.
     pub fn read(appearance: Option<&Object>, is_right: bool) -> Self {
@@ -846,6 +856,9 @@ impl Window {
 
     /// Draw the buttons and the bar as they are now.
     pub fn draw_controls<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if self.phone.is_some() {
+            return self.draw_row_button(em);
+        }
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let none: [Prop; 0] = [];
         if let Some(around) = self.controls_in() {

@@ -18,6 +18,7 @@ use crate::growth::Growth;
 use crate::menubar::{MenuTitle, Which};
 use crate::morph::Morph;
 use crate::origin::Origin;
+use crate::phone::OnPhone;
 use crate::proxy::Document;
 use crate::remote::Remote;
 use crate::screens::Return;
@@ -241,7 +242,7 @@ pub struct Window {
     /// It would be a sheet, but the theme has windows or boxes for that.
     pub is_dialog: bool,
     /// What the app says about its frame, which doesn't count for a sheet
-    own: Decorations,
+    pub own: Decorations,
     /// The app says how small it can be, so it can draw other sizes.
     has_least: bool,
     /// What the app is called, for dialogs without a title
@@ -252,7 +253,17 @@ pub struct Window {
     /// Its parent waits for it.
     pub modal: bool,
     /// Its content begins with the title, so a title bar shouldn't have it, too.
-    has_heading: bool,
+    pub has_heading: bool,
+    /// What a phone needs to know: whether the text of the status bar should be `light` or `dark` over it, whether it
+    /// can be closed now if it comes from below, and whether it stops at half the height first
+    pub status_bar: Option<&'static str>,
+    pub is_closable: bool,
+    pub has_detents: bool,
+    /// Where it is on a phone, for as long as it is on one. All else here stays as it was on the desktop then, but for
+    /// the size, which is what the app says.
+    pub phone: Option<OnPhone>,
+    /// The size that it had on the desktop, if it was on a phone before the daemon was started again
+    pub desk: Option<Size>,
     /// Its content is as large as it can be, such as a map, so Zoom fills the screen.
     pub fills: bool,
     /// How large the content is, as the app says.
@@ -398,6 +409,11 @@ impl Window {
             flashes: None,
             modal: false,
             has_heading: false,
+            status_bar: None,
+            is_closable: true,
+            has_detents: false,
+            phone: None,
+            desk: None,
             fills: false,
             size: Size::default(),
             min: MIN_SIZE,
@@ -482,6 +498,8 @@ impl Window {
         window.usual = usual.map(|(w, h)| Size { w, h });
         window.is_inside = !flag(saved, "outside");
         window.old_bar = number(saved, "bar").filter(|_| window.is_placed);
+        let desk = number(saved, "desk-width").zip(number(saved, "desk-height"));
+        window.desk = desk.map(|(w, h)| Size { w, h });
         window
     }
 
@@ -530,6 +548,10 @@ impl Window {
         let returns = self.returns.as_ref();
         props.extend(returns.map(|r| Prop::val("returns", r.text())));
         props.extend((!self.is_placed).then(|| Prop::flag("unplaced")));
+        if let Some(Size { w, h }) = self.phone.as_ref().map(|on| on.desk) {
+            props.push(Prop::val("desk-width", format!("{w}")));
+            props.push(Prop::val("desk-height", format!("{h}")));
+        }
         props
     }
 
@@ -585,6 +607,14 @@ impl Window {
         self.modal = flag(props, "modal");
         self.has_heading = flag(props, "heading");
         self.fills = prop(props, "zoom") == Some("fill");
+        self.status_bar = match prop(props, "status-bar") {
+            Some("light") => Some("light"),
+            Some("dark") => Some("dark"),
+            _ => None,
+        };
+        self.is_closable = prop(props, "closable") != Some("false");
+        let detents = prop(props, "detents").unwrap_or_default();
+        self.has_detents = detents.split_whitespace().any(|d| d == "medium");
         let size = |w, h| Size {
             w: number(props, w).unwrap_or(0.0).max(0.0),
             h: number(props, h).unwrap_or(0.0).max(0.0),
@@ -635,7 +665,8 @@ impl Window {
             ("title", &self.title),
             ("app-id", &self.app),
             ("parent", self.parent.as_deref().unwrap_or_default()),
-            ("mode", self.mode.name()),
+            ("mode", self.shown_mode()),
+            ("status-bar", self.status_bar.unwrap_or_default()),
         ];
         let texts = texts.into_iter().filter(|(_, text)| !text.is_empty());
         let mut props: Vec<Prop> = texts.map(|(k, v)| Prop::val(k, v.to_owned())).collect();
@@ -648,11 +679,19 @@ impl Window {
         let flags = [
             ("menu-bar", self.shows_menus()),
             ("active", self.active),
-            ("minimized", self.minimized),
+            // None is on a phone.
+            ("minimized", self.minimized && self.phone.is_none()),
             ("attention", self.attention && !self.is_noticed),
         ];
         props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
         props
+    }
+
+    /// The mode as others hear it
+    fn shown_mode(&self) -> &'static str {
+        self.phone
+            .as_ref()
+            .map_or(self.mode.name(), OnPhone::mode_name)
     }
 
     /// The app draws the frame itself.
@@ -896,7 +935,7 @@ impl Window {
 
     /// Only what is in the window in front reflects its surroundings. That takes pictures of
     /// them, and shows where one is.
-    fn matte(&self) -> Prop {
+    pub fn matte(&self) -> Prop {
         Prop::val("matte", if self.active { "false" } else { "true" })
     }
 
@@ -1257,6 +1296,9 @@ impl Window {
     }
 
     pub fn write_position<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if self.phone.is_some() {
+            return self.write_on_phone(em);
+        }
         let root = format!("{}-root", self.prefix);
         if self.is_sheet() {
             let props = [
@@ -1347,12 +1389,29 @@ impl Window {
     }
 
     pub fn expand<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        match self.phone.is_some() {
+            true => self.draw_on_phone(em, true),
+            false => self.draw(em, true),
+        }
+    }
+
+    /// Draw all of it again, around content that stays.
+    pub fn draw_again<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        match self.phone.is_some() {
+            true => self.draw_on_phone(em, false),
+            false => self.draw(em, false),
+        }
+    }
+
+    /// The frame with its content. `is_answer` says that this answers `?expand`, so what the app has in the window
+    /// needs a place.
+    fn draw<W: Write>(&self, em: &mut Emitter<W>, is_answer: bool) -> io::Result<()> {
         if !self.is_wrapped() {
-            return self.expand_frame(em);
+            return self.expand_frame(em, is_answer);
         }
         let clip = format!("{}-wrap", self.prefix);
         em.upsert_with("view", &clip, &self.clip_props(), |em| {
-            self.expand_frame(em)?;
+            self.expand_frame(em, is_answer)?;
             em.upsert("view", &format!("{}-shade", self.prefix), &self.shade())
         })
     }
@@ -1365,6 +1424,14 @@ impl Window {
         em.upsert("view", &part("shade"), &self.shade())?;
         em.patch("view", &part("mask"), &self.mask_props())?;
         em.patch("view", &part("content"), &self.content_props())
+    }
+
+    /// The parts of the frame that there can be on a desktop only. Those that there aren't don't matter.
+    pub fn desk_parts(&self) -> Vec<&'static str> {
+        let mut parts = self.built();
+        parts.extend(["line", "inner", "shade", "swipe", "lost", "badge"]);
+        parts.extend(GRIPS.map(|(name, _)| name));
+        parts
     }
 
     fn root_props(&self) -> Vec<Prop> {
@@ -1399,7 +1466,7 @@ impl Window {
         root
     }
 
-    fn expand_frame<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+    fn expand_frame<W: Write>(&self, em: &mut Emitter<W>, is_answer: bool) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let (bar, root) = (self.bar(), self.root_props());
         let mut content = match self.has_mask() {
@@ -1417,12 +1484,7 @@ impl Window {
                 self.expand_bar(em)?;
             }
             self.draw_menus_row(em)?;
-            let draw_content = |em: &mut Emitter<W>| {
-                em.upsert_with("view", &part("content"), &content, |em| {
-                    em.slot_push("_")?;
-                    em.pop()
-                })
-            };
+            let draw_content = |em: &mut Emitter<W>| self.put_content(em, &content, is_answer);
             match self.has_mask() {
                 true => em.upsert_with("view", &part("mask"), &self.mask_props(), draw_content)?,
                 false => draw_content(em)?,
@@ -1443,6 +1505,23 @@ impl Window {
                 em.upsert("view", &part(name), &props)?;
             }
             Ok(())
+        })
+    }
+
+    /// The view that the app draws into. What is in it stays there if it isn't an answer to `?expand`.
+    pub fn put_content<W: Write>(
+        &self,
+        em: &mut Emitter<W>,
+        props: &[Prop],
+        is_answer: bool,
+    ) -> io::Result<()> {
+        let id = format!("{}-content", self.prefix);
+        if !is_answer {
+            return em.upsert("view", &id, props);
+        }
+        em.upsert_with("view", &id, props, |em| {
+            em.slot_push("_")?;
+            em.pop()
         })
     }
 

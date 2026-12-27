@@ -318,15 +318,13 @@ impl Apps {
         let (Some(from), Some(manager)) = (&wish.from, managers.first()) else {
             return;
         };
-        if wish.items.is_empty() {
-            return;
-        }
         let paths = wish.items.iter().map(|i| super::desktop::as_path(i));
-        let props = [
-            val("app", format!("apps:{}", wish.app)),
-            val("paths", paths.collect::<Vec<_>>().join("\n")),
-            val("from", from.as_str()),
-        ];
+        let paths = paths.collect::<Vec<_>>().join("\n");
+        let mut props = vec![val("app", format!("apps:{}", wish.app))];
+        if !paths.is_empty() {
+            props.push(val("paths", paths));
+        }
+        props.push(val("from", from.as_str()));
         self.out
             .batch(|em| em.message("opens", &manager.id, &props));
     }
