@@ -95,6 +95,8 @@ pub struct Writing {
     next: u64,
     /// The last request for models. Older ones don't count.
     asked: u64,
+    /// Someone changes the languages in the menu.
+    edits_languages: bool,
 }
 
 impl Default for Writing {
@@ -109,6 +111,7 @@ impl Default for Writing {
             models: Models::Unknown,
             next: 0,
             asked: 0,
+            edits_languages: false,
         }
     }
 }
@@ -282,7 +285,9 @@ impl Writing {
             }
         });
         self.draw_allowed(page);
-        self.draw_languages(page);
+        if provider != "off" {
+            self.draw_languages(page);
+        }
     }
 
     fn draw_models(&self, page: &mut Page) {
@@ -363,30 +368,39 @@ impl Writing {
     }
 
     fn draw_languages(&self, page: &mut Page) {
-        card(
-            "writing-languages",
-            "Languages for translation",
-            page,
-            |page| {
-                let own: Vec<_> = self.get("languages").lines().collect();
-                for (i, language) in own.iter().enumerate() {
-                    row(
-                        &format!("writing-language-{i}-r"),
-                        language,
-                        "",
-                        page,
-                        |page| {
-                            remove(&format!("writing-drop-{i}"), page);
-                        },
-                    );
+        card("writing-languages", "", page, |page| {
+            let own: Vec<_> = self.get("languages").lines().collect();
+            let note = match (self.edits_languages, own.as_slice()) {
+                (true, _) => String::new(),
+                (_, [first, second, _, more @ ..]) if !more.is_empty() => {
+                    format!("{first}, {second} and {} more", own.len() - 2)
                 }
-                let others = LANGUAGES.iter().filter(|l| !own.contains(*l));
-                let others: Vec<_> = others.map(|l| format!("{l}={l}")).collect();
-                row("writing-add-r", "Add language", "", page, |page| {
-                    select("writing-add", &others.join("\n"), "", page);
+                (_, all) => all.join(", "),
+            };
+            let title = "Languages in Translate menu";
+            row("writing-languages-r", title, &note, page, |page| {
+                let label = if self.edits_languages {
+                    "Done"
+                } else {
+                    "Edit…"
+                };
+                button("writing-languages-edit", label, "default", page);
+            });
+            if !self.edits_languages {
+                return;
+            }
+            for (i, language) in own.iter().enumerate() {
+                let id = format!("writing-language-{i}-r");
+                row(&id, language, "", page, |page| {
+                    remove(&format!("writing-drop-{i}"), page);
                 });
-            },
-        );
+            }
+            let others = LANGUAGES.iter().filter(|l| !own.contains(*l));
+            let others: Vec<_> = others.map(|l| format!("{l}={l}")).collect();
+            row("writing-add-r", "Add language", "", page, |page| {
+                select("writing-add", &others.join("\n"), "", page);
+            });
+        });
     }
 
     fn drop_line(&mut self, key: &'static str, at: &str, out: &SharedOut) {
@@ -444,6 +458,7 @@ impl Writing {
                 wish.extend(get(props, "seat").map(|s| val("seat", s)));
                 self.ask("allow", &wish, out);
             }
+            ("press", "writing-languages-edit") => self.edits_languages = !self.edits_languages,
             ("press", id) => {
                 if let Some(at) = id.strip_prefix("writing-forget-") {
                     self.drop_line("allowed", at, out);
