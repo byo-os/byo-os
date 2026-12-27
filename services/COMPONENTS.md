@@ -7,6 +7,9 @@ to get it: `byo_kit::component`.
 |---|---|---|
 | [Ladybird](webview/WEBVIEW.md#the-engine) | `byo-browser`, `byo-webview` | a download, for Linux and for macOS on Apple silicon |
 | Transmission | [`byo-torrents`](../apps/torrents/TORRENTS.md) | a package |
+| QEMU | [`byo-machines`](../apps/machines/MACHINES.md) | a package, and another one for `qemu-img` on some systems |
+| Podman | [`byo-containers`](../apps/containers/CONTAINERS.md), if there is no other engine | a package |
+| UDisks | [`byo-disk-utility`](../apps/disk-utility/DISK-UTILITY.md) on Linux | a package |
 | ffmpeg | `byo-video-editor`, `byo-capture` for videos, `byo-audio-recorder` for other formats than WAV | a package |
 | libmpv | [`byo-media`](media/MEDIA.md) | a package |
 | Dictionaries | [`byo-input`](input/INPUT_METHODS.md) for Japanese and Chinese | a download |
