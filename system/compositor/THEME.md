@@ -36,6 +36,21 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 Programs that should always look the same use fixed colors such as `bg-zinc-900`. Props such as
 `background-color` only have fixed colors.
 
+### Gradients
+
+Classes for them work as in Tailwind: `bg-linear-to-b from-accent via-white/50 via-30% to-transparent`, `bg-linear-45`,
+`bg-radial` from the middle to the corners, and `bg-conic` around it. They can have the colors above. With more stops, or
+another place for the middle, `background-gradient` takes what CSS does, with fixed colors:
+
+```
++view sky background-gradient="linear-gradient(to top, #fde68a, #38bdf8 40%, #1e3a8a)"
++view spot background-gradient="radial-gradient(circle 40px at 30% 30%, white, transparent), linear-gradient(red, blue)"
+```
+
+A gradient is on top of the background color, and below a `background-image`. There are up to 8 for a view, the first one on top.
+CSS mixes colors in sRGB unless one says `in oklab`, which classes always do. Transitions don't work for gradients, and
+those of something with `relief` or `bubble` can't be seen.
+
 With `reduced-motion`, transitions of sizes, places and so on don't take any time. Those of colors
 and opacity do.
 

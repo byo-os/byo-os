@@ -120,6 +120,8 @@ there are for a logical one.
 |---|---|
 | `pointer` | With the mouse pointer |
 | `area="x y width height"` | Only this part of the view, in logical pixels |
+| `around="17 17"` | Only so many pixels around the pointer, in those of the screen, not logical ones. `x` and `y` in the answer are the one in the middle. At an edge, there are fewer of them. With `x` or `y`, it is there instead of where the pointer is |
+| `last="x y"` | With `around` and `since`: also answer once the pointer isn't there any more |
 | `alone` | Only the view and what is in it, with its shadow, and nothing around it. The `format` is `argb8888`, with colors multiplied by alpha |
 | `bare` | With `alone`: without the shadow |
 | `since` | See below |

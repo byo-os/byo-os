@@ -159,6 +159,7 @@ pub fn take_alone(
         has_pointer: false,
         secrets: secrets.rects(Some(entity)),
         alone: Some(frame),
+        spot: None,
     };
     let scale = windows.single().map_or(1.0, |w| w.scale_factor());
     let parts = Parts::new(vec![part], None, origin, scale);
@@ -382,6 +383,8 @@ pub struct Part {
     /// In physical pixels of the screen
     pub secrets: Vec<Rect>,
     pub alone: Option<Frame>,
+    /// The pixel of the screen that it is around
+    pub spot: Option<IVec2>,
 }
 
 /// A picture that the renderer is done with, and what to do with it
@@ -452,9 +455,14 @@ fn finish(job: &Job) -> Vec<File> {
         };
         let [width, height, stride] = [size.x, size.y, size.x * 4].map(|n| n.to_string());
         let (scale, time) = (job.scale.to_string(), job.time.to_string());
-        job.emitter.frame(|em| {
-            byo::byo_write!(em, .screenshot {seq} path={path} width={width} height={height}
-                stride={stride} format={format} scale={scale} time={time})
+        job.emitter.frame(|em| match part.spot {
+            Some(spot) => {
+                let (x, y) = (spot.x.to_string(), spot.y.to_string());
+                byo::byo_write!(em, .screenshot {seq} path={path} width={width} height={height}
+                    stride={stride} format={format} scale={scale} time={time} x={x} y={y})
+            }
+            None => byo::byo_write!(em, .screenshot {seq} path={path} width={width} height={height}
+                stride={stride} format={format} scale={scale} time={time}),
         });
         files.push(file);
     }
@@ -784,6 +792,7 @@ mod tests {
     #[test]
     fn shadows_are_below_and_around() {
         let shadow = DropShadow {
+            atop: false,
             offset: Vec2::new(0.0, 4.0),
             blur: 3.0,
             color: Color::srgba(0.0, 0.0, 0.0, 0.5),

@@ -56,6 +56,56 @@ pub struct ScreenshotRequest {
     since: Option<u64>,
     /// Only this part of it, in logical pixels
     area: Option<Rect>,
+    around: Option<Around>,
+}
+
+/// Only the pixels around the pointer, so that whoever shows them doesn't have to know where that is before
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Around {
+    /// How many, in physical pixels
+    size: Vec2,
+    /// Another place than that of the pointer, in one direction or both
+    x: Option<i32>,
+    y: Option<i32>,
+    /// Where it was the last time
+    last: Option<IVec2>,
+}
+
+impl Around {
+    /// More than this is a picture of the screen, which has other ways.
+    const MOST: f32 = 256.0;
+
+    fn from_props(props: &[byo::Prop]) -> Option<Self> {
+        let value = |name: &str| {
+            props.iter().find_map(|p| match p {
+                byo::Prop::Value { key, value } if key == name => Some(value.to_string()),
+                _ => None,
+            })
+        };
+        let two = |name: &str| -> Option<[i32; 2]> {
+            let value = value(name)?;
+            let numbers: Option<Vec<i32>> = value.split(' ').map(|n| n.parse().ok()).collect();
+            numbers?.try_into().ok()
+        };
+        let one = |name: &str| value(name)?.parse().ok();
+        let size = IVec2::from_array(two("around")?).as_vec2();
+        Some(Self {
+            size: size.clamp(Vec2::ONE, Vec2::splat(Self::MOST)),
+            x: one("x"),
+            y: one("y"),
+            last: two("last").map(IVec2::from_array),
+        })
+    }
+
+    /// The pixel in the middle
+    fn spot(&self, pointer: IVec2) -> IVec2 {
+        IVec2::new(self.x.unwrap_or(pointer.x), self.y.unwrap_or(pointer.y))
+    }
+
+    fn rect(&self, spot: IVec2) -> Rect {
+        let min = spot.as_vec2() - (self.size / 2.0).floor();
+        Rect::from_corners(min, min + self.size)
+    }
 }
 
 /// Someone has sent `?screenshot`.
@@ -82,6 +132,7 @@ pub fn ask(world: &mut World, target: String, seq: u64, props: &[byo::Prop]) {
         has_pointer: has("pointer"),
         since,
         area: rect_prop(props, "area"),
+        around: Around::from_props(props),
     });
 }
 
@@ -145,6 +196,8 @@ pub struct Screen<'w, 's> {
 #[derive(Resource, Default)]
 pub struct LastPointer {
     at: Option<(IVec2, CursorIcon)>,
+    /// Where it was on the screen, even if it can't be seen or has left
+    spot: Option<IVec2>,
     /// Its picture, by icon and scale. Recordings need the same one again and again.
     picture: Option<(CursorIcon, f32, Option<Arc<Pointer>>)>,
 }
@@ -164,7 +217,13 @@ pub fn take(
             parts.time = Some(screen.drawn.last);
         }
     }
-    let window = screen.windows.single().ok().filter(|w| w.2.visible);
+    let window = screen.windows.single().ok();
+    let spot = window.and_then(|w| w.0.physical_cursor_position());
+    let last = &mut screen.last_pointer.bypass_change_detection().spot;
+    *last = spot.map(|s| s.as_ivec2()).or(*last);
+    let spot = last.or_else(|| Some(window?.0.physical_size().as_ivec2() / 2));
+    let spot = spot.unwrap_or_default();
+    let window = window.filter(|w| w.2.visible);
     let pointer = window.and_then(|(window, icon, _)| {
         let at = window.physical_cursor_position()?.as_ivec2();
         Some((at, icon.cloned().unwrap_or_default()))
@@ -173,7 +232,8 @@ pub fn take(
     let mut parts = Vec::new();
     let is_due = |r: &mut ScreenshotRequest| {
         let is_new = r.since.is_none_or(|since| since < screen.drawn.new);
-        is_new || (r.has_pointer && has_moved)
+        let is_elsewhere = r.around.is_some_and(|a| a.last != Some(a.spot(spot)));
+        is_new || is_elsewhere || (r.has_pointer && has_moved)
     };
     let due: Vec<_> = requests.0.extract_if(.., is_due).collect();
     let is_waiting = requests.0.iter().any(|r| r.since.is_some());
@@ -187,6 +247,7 @@ pub fn take(
         seq,
         has_pointer,
         area,
+        around,
         ..
     } in due
     {
@@ -203,16 +264,22 @@ pub fn take(
         let half = node.size() / 2.0;
         let corners = [-half, half].map(|p| transform.transform_point2(p).max(Vec2::ZERO));
         let whole = Rect::from_corners(corners[0], corners[1]);
-        let part = area.map_or(whole, |area| {
-            let corners = [area.min, area.max].map(|p| whole.min + p * scale);
-            Rect::from_corners(corners[0], corners[1]).intersect(whole)
-        });
+        let spot = around.map(|a| (a.spot(spot), a));
+        let part = match (spot, area) {
+            (Some((spot, around)), _) => around.rect(spot).intersect(whole),
+            (None, Some(area)) => {
+                let corners = [area.min, area.max].map(|p| whole.min + p * scale);
+                Rect::from_corners(corners[0], corners[1]).intersect(whole)
+            }
+            (None, None) => whole,
+        };
         parts.push(Part {
             seq,
             area: Rect::from_corners(part.min.round(), part.max.round()),
             has_pointer,
             secrets: screen.secrets.rects(None),
             alone: None,
+            spot: spot.map(|(spot, _)| spot),
         });
     }
     if !parts.is_empty() {
@@ -268,4 +335,31 @@ pub fn answer(
         time: parts.time.unwrap_or(drawn.last),
         emitter: emitter.clone(),
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn around(props: &str) -> Option<Around> {
+        let commands = byo::parser::parse(&format!("?screenshot 0 v {props}")).unwrap();
+        let byo::Command::Request { props, .. } = &commands[0] else {
+            panic!("a request");
+        };
+        Around::from_props(props)
+    }
+
+    #[test]
+    fn around_the_pointer() {
+        let pointer = IVec2::new(100, 50);
+        assert_eq!(around("area=\"0 0 5 5\""), None);
+        assert_eq!(around("around=9"), None);
+        let free = around("around=\"17 17\" last=\"100 50\"").unwrap();
+        assert_eq!(free.last, Some(free.spot(pointer)));
+        // As many on each side, and the one that counts in the middle
+        assert_eq!(free.rect(pointer), Rect::new(92.0, 42.0, 109.0, 59.0));
+        let held = around("around=\"17 9000\" x=7").unwrap();
+        assert_eq!(held.spot(pointer), IVec2::new(7, 50));
+        assert_eq!(held.size, Vec2::new(17.0, 256.0));
+    }
 }

@@ -80,6 +80,10 @@ pub struct ViewProps {
     pub scale_y: Option<f32>,
     // Background image (e.g. "$img(42)" or "$img(1 @1x, 2 @2x)")
     pub background_image: Option<String>,
+    // Below that image, but on top of the color, as in CSS: "linear-gradient(red, blue)"
+    pub background_gradient: Option<String>,
+    #[prop(skip)]
+    pub tw_gradient: crate::style::gradient::Classes,
     // The part of a buffer to show: "x y width height" in its pixels
     pub background_image_source: Option<String>,
     // 9-slice: border insets in logical px ("16" or "10 16 20 24")

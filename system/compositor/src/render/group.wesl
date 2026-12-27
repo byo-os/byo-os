@@ -1,5 +1,8 @@
 // Puts a group on top of what is behind it. See `group.rs`.
 
+@if(SHADOW_ATOP)
+enable dual_source_blending;
+
 struct VertexOutput {
     @location(0) uv: vec2<f32>,
     @builtin(position) position: vec4<f32>,
@@ -173,8 +176,36 @@ fn emerging(window: vec2<f32>) -> vec3<f32> {
     return vec3<f32>(window + back * moved / select(size, 1.0, abs(size) < 0.000001), lean);
 }
 
+// What a shadow does to what is behind.
+fn shadow_at(window: vec2<f32>) -> f32 {
+    let uv = (window - params.shadow.xy) / params.shadow.zw;
+    return params.shadow_color.a * textureSampleLevel(shadow, shadow_sampler, uv, 0.0).a;
+}
+
+@if(SHADOW_ATOP)
+struct Output {
+    @location(0) @blend_src(0) color: vec4<f32>,
+    // How much of what is behind goes away. The shadow only does that to its color, so there is still nothing
+    // where there was nothing.
+    @location(0) @blend_src(1) hidden: vec4<f32>,
+}
+
+@if(SHADOW_ATOP)
+@fragment
+fn fragment(in: VertexOutput) -> Output {
+    let color = drawn(in);
+    let amount = shadow_at(params.quad.xy + in.uv * params.quad.zw) * params.opacity;
+    let left = (1.0 - color.a) * (1.0 - amount * (1.0 - params.shadow_color.rgb));
+    return Output(color, vec4<f32>(1.0 - left, color.a));
+}
+
+@if(!SHADOW_ATOP)
 @fragment
 fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
+    return drawn(in);
+}
+
+fn drawn(in: VertexOutput) -> vec4<f32> {
     let window = params.quad.xy + in.uv * params.quad.zw;
     if params.emerge <= 0.0 {
         return vec4<f32>(0.0);
@@ -271,9 +302,9 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
         let line = params.outer.a * edge(alpha_around(window, params.line_widths.x));
         color += vec4<f32>(params.outer.rgb, 1.0) * line * (1.0 - color.a);
     }
+    @if(!SHADOW_ATOP)
     if params.shadow_color.a > 0.0 {
-        let uv = (window - params.shadow.xy) / params.shadow.zw;
-        let amount = params.shadow_color.a * textureSampleLevel(shadow, shadow_sampler, uv, 0.0).a;
+        let amount = shadow_at(window);
         color += vec4<f32>(params.shadow_color.rgb, 1.0) * amount * (1.0 - color.a);
     }
     // Colors are multiplied by alpha already.

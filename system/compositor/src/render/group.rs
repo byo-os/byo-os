@@ -36,9 +36,11 @@ use bevy::math::Affine2;
 use bevy::prelude::*;
 use bevy::reflect::structs::Struct;
 use bevy::render::render_resource::{
-    AsBindGroup, BlendState, Extent3d, RenderPipelineDescriptor, ShaderType, TextureDimension,
-    TextureFormat, TextureUsages,
+    AsBindGroup, BlendFactor, BlendState, Extent3d, RenderPipelineDescriptor, ShaderType,
+    TextureDimension, TextureFormat, TextureUsages,
 };
+use bevy::render::renderer::RenderDevice;
+use bevy::render::settings::WgpuFeatures;
 use bevy::shader::ShaderRef;
 use bevy::ui::{
     CalculatedClip, ComputedStackIndex, ComputedUiRenderTargetInfo, ComputedUiTargetCamera,
@@ -79,7 +81,7 @@ const RIPPLES: f32 = 40.0;
 /// How something is put on top of what is behind it.
 ///
 /// Lengths are in logical pixels. New effects go here, into [`GroupParams`] and
-/// into `group.wgsl`.
+/// into `group.wesl`.
 #[derive(Component, Clone, Copy, Debug, PartialEq)]
 pub struct Effects {
     pub opacity: f32,
@@ -116,6 +118,8 @@ pub struct DropShadow {
     /// Standard deviation.
     pub blur: f32,
     pub color: Color,
+    /// It only falls on what is behind in the same drawing, not on what is empty there.
+    pub atop: bool,
 }
 
 /// Lines that take no space.
@@ -313,7 +317,9 @@ pub struct ShadowBlur {
 
 /// Puts a group into the drawing of its parent.
 #[derive(Asset, TypePath, AsBindGroup, Clone)]
+#[bind_group_data(GroupKey)]
 pub struct GroupMaterial {
+    shadow_atop: bool,
     #[uniform(0)]
     params: GroupParams,
     #[texture(1)]
@@ -331,7 +337,21 @@ pub struct GroupMaterial {
     reflection: Option<Handle<Image>>,
 }
 
-/// All in physical pixels of the window. The same as in `group.wgsl`.
+/// What needs another pipeline
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct GroupKey {
+    shadow_atop: bool,
+}
+
+impl From<&GroupMaterial> for GroupKey {
+    fn from(material: &GroupMaterial) -> Self {
+        Self {
+            shadow_atop: material.shadow_atop,
+        }
+    }
+}
+
+/// All in physical pixels of the window. The same as in `group.wesl`.
 #[derive(ShaderType, Clone, Copy, Debug, Default, PartialEq)]
 struct GroupParams {
     /// What the stand-in covers.
@@ -373,14 +393,22 @@ struct GroupParams {
 
 impl UiMaterial for GroupMaterial {
     fn fragment_shader() -> ShaderRef {
-        "embedded://byo_compositor/render/group.wgsl".into()
+        "embedded://byo_compositor/render/group.wesl".into()
     }
 
-    fn specialize(descriptor: &mut RenderPipelineDescriptor, _: UiMaterialKey<Self>) {
+    fn specialize(descriptor: &mut RenderPipelineDescriptor, key: UiMaterialKey<Self>) {
         // Drawing onto a transparent texture leaves colors multiplied by alpha.
-        let targets = descriptor.fragment.iter_mut().flat_map(|f| &mut f.targets);
-        for target in targets.flatten() {
-            target.blend = Some(BlendState::PREMULTIPLIED_ALPHA_BLENDING);
+        let mut blend = BlendState::PREMULTIPLIED_ALPHA_BLENDING;
+        let Some(fragment) = &mut descriptor.fragment else {
+            return;
+        };
+        if key.bind_group_data.shadow_atop {
+            fragment.shader_defs.push("SHADOW_ATOP".into());
+            blend.color.dst_factor = BlendFactor::OneMinusSrc1;
+            blend.alpha.dst_factor = BlendFactor::OneMinusSrc1Alpha;
+        }
+        for target in fragment.targets.iter_mut().flatten() {
+            target.blend = Some(blend);
         }
     }
 }
@@ -477,6 +505,7 @@ pub fn update_groups(
             ))
             .id();
         let material = materials.add(GroupMaterial {
+            shadow_atop: false,
             params: GroupParams::default(),
             content: image.clone(),
             backdrop: None,
@@ -580,7 +609,7 @@ pub fn arrange_groups(
             &InheritedVisibility,
             Option<&CalculatedClip>,
             (Option<&BoxShadow>, Option<&Outline>),
-            Option<&BackgroundColor>,
+            (Option<&BackgroundColor>, Option<&BackgroundGradient>),
             Option<&BorderColor>,
             Has<Text>,
             Has<ImageNode>,
@@ -613,6 +642,7 @@ pub fn arrange_groups(
     >,
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<GroupMaterial>>,
+    device: Option<Res<RenderDevice>>,
     mut commands: Commands,
     mut had_groups: Local<bool>,
 ) {
@@ -661,7 +691,7 @@ pub fn arrange_groups(
             visible,
             clip,
             (shadow, outline),
-            color,
+            (color, gradient),
             border,
             text,
             image,
@@ -672,6 +702,7 @@ pub fn arrange_groups(
             let draws = text
                 || image
                 || color.is_some_and(|c| !c.is_fully_transparent())
+                || gradient.is_some_and(|g| !g.0.is_empty())
                 || border.is_some_and(|c| !c.is_fully_transparent())
                 || outline.is_some()
                 || shadow.is_some_and(|s| !s.is_empty());
@@ -1033,6 +1064,11 @@ pub fn arrange_groups(
             commands.entity(group.stand_in).remove::<ShadowBlur>();
         }
         let is_shaped = shadow.is_some();
+        // Without this, it falls on everything.
+        let can_be_atop = device
+            .as_ref()
+            .is_some_and(|d| d.features().contains(WgpuFeatures::DUAL_SOURCE_BLENDING));
+        let shadow_atop = can_be_atop && effects.drop_shadow.is_some_and(|s| s.atop);
         let line = |line: Option<Line>| match line.filter(|_| is_shaped) {
             Some(line) => (as_linear(line.color), line.width.physical(scale)),
             None => (Vec4::ZERO, 0.0),
@@ -1085,10 +1121,14 @@ pub fn arrange_groups(
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);
-        if (recreated || new_backdrop || new_shadow || old.is_none_or(|m| m.params != params))
+        if (recreated
+            || new_backdrop
+            || new_shadow
+            || old.is_none_or(|m| m.params != params || m.shadow_atop != shadow_atop))
             && let Some(mut material) = materials.get_mut(&group.material)
         {
             material.params = params;
+            material.shadow_atop = shadow_atop;
             material.reflection = backdrop.as_ref().map(|b| match &b.reflection {
                 Some((image, _)) => image.clone(),
                 None => b.image.clone(),

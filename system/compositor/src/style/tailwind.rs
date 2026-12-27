@@ -1151,8 +1151,28 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         return;
     }
 
+    // Gradients: bg-linear-to-b from-{value} via-{value} to-{value}
+    for (prefix, stop) in [
+        ("from-", &mut props.tw_gradient.from),
+        ("via-", &mut props.tw_gradient.via),
+        ("to-", &mut props.tw_gradient.to),
+    ] {
+        let Some(rest) = class.strip_prefix(prefix) else {
+            continue;
+        };
+        if let Some(at) = rest.strip_suffix('%') {
+            stop.at = parse_f32(at).or(stop.at);
+        } else {
+            stop.color = parse_color_class(rest).or(stop.color);
+        }
+        return;
+    }
+
     // Background color: bg-{value}
     if let Some(rest) = class.strip_prefix("bg-") {
+        if props.tw_gradient.shape(rest) {
+            return;
+        }
         if let Some(color) = parse_color_class(rest) {
             props.background_color = Some(ByoColor(color));
         }
@@ -2052,6 +2072,34 @@ mod tests {
     }
 
     // ── Display ───────────────────────────────────────────────────────
+
+    #[test]
+    fn gradients() {
+        use bevy::ui::{Gradient, LinearGradient};
+        let build = |class| props_from(class).tw_gradient.build();
+        let g = build("bg-linear-to-b from-transparent via-red-500/50 via-30% to-black/40");
+        let Some(Gradient::Linear(g)) = g else {
+            panic!("{g:?}")
+        };
+        assert_eq!(g.angle, LinearGradient::TO_BOTTOM);
+        assert_eq!(g.stops.len(), 3);
+        assert_eq!(g.stops[1].point, Val::Percent(30.0));
+        assert!(matches!(
+            build("bg-radial from-white"),
+            Some(Gradient::Radial(_))
+        ));
+        assert!(matches!(
+            build("bg-conic-45 to-white"),
+            Some(Gradient::Conic(_))
+        ));
+        assert_eq!(build("from-white to-black"), None);
+        assert_eq!(build("bg-gradient-to-r from-white bg-none"), None);
+        assert!(
+            props_from("bg-linear-to-b bg-white")
+                .background_color
+                .is_some()
+        );
+    }
 
     #[test]
     fn display_flex() {

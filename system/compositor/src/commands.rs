@@ -549,6 +549,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 BackgroundColor::default(),
                 BorderColor::default(),
                 BoxShadow::default(),
+                BackgroundGradient::default(),
                 Effects::default(),
                 ActiveTransitions::default(),
             ));
@@ -618,6 +619,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 BackgroundColor(Color::NONE),
                 BorderColor::default(),
                 BoxShadow::default(),
+                BackgroundGradient::default(),
                 Effects::default(),
                 ActiveTransitions::default(),
             ));

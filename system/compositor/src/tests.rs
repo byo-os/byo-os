@@ -832,10 +832,13 @@ fn removed_props_are_reset() {
         &mut app,
         "+view v background-color=red rotate=45 translate-x=10 scale=2
             box-shadow=\"0 0 4px red\" flex-direction=column
+            background-gradient=\"linear-gradient(red, blue)\"
          +text t content=hi color=red font-size=30 text-align=center white-space=nowrap line-height=2
          +layer l width=100 height=50 metallic=1 base-color=red order=5 translate-x=9",
     );
+    assert_eq!(get::<BackgroundGradient>(&app, "v").0.len(), 1);
     send(&mut app, "+view v +text t +layer l");
+    assert!(get::<BackgroundGradient>(&app, "v").0.is_empty());
     assert_eq!(get::<BackgroundColor>(&app, "v").0, Color::NONE);
     assert_eq!(*get::<UiTransform>(&app, "v"), UiTransform::default());
     assert!(get::<BoxShadow>(&app, "v").0.is_empty());

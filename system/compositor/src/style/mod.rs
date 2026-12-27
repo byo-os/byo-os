@@ -4,6 +4,7 @@
 pub mod breakpoint;
 pub mod color;
 pub mod concentric;
+pub mod gradient;
 pub mod palette;
 pub mod safe;
 pub mod shadow;
@@ -117,6 +118,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         tw_transition_easing,
         tw_transition_delay,
         background_image,
+        background_gradient,
         background_image_slice,
         background_image_repeat,
         events,
@@ -185,6 +187,7 @@ fn resolve_shadow_alone(resolved: &ViewProps) -> Vec<ByoShadow> {
 pub struct NodeStyle {
     node: &'static mut Node,
     background: &'static mut BackgroundColor,
+    gradient: &'static mut BackgroundGradient,
     border_color: &'static mut BorderColor,
     box_shadow: &'static mut BoxShadow,
     transform: &'static mut UiTransform,
@@ -481,6 +484,11 @@ fn style_node(
     }
 
     // What isn't animatable.
+    let gradients = match &r.background_gradient {
+        Some(css) => gradient::parse(css),
+        None => r.tw_gradient.build().into_iter().collect(),
+    };
+    style.gradient.set_if_neq(BackgroundGradient(gradients));
     let drop_shadow = r.drop_shadow.as_deref().and_then(shadow::parse_drop_shadow);
     style.effects.drop_shadow = drop_shadow;
     let outlines = r.outline.as_deref().map(shadow::parse_outline);

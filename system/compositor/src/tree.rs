@@ -157,11 +157,19 @@ pub fn place_layer(world: &mut World, layer: Entity) {
                 BackgroundColor::default(),
                 BorderColor::default(),
                 BoxShadow::default(),
+                BackgroundGradient::default(),
                 Effects::default(),
                 ActiveTransitions::default(),
             ));
         } else {
-            entity.remove::<(NestedLayer, Group, Effects, ImageNode, BoxShadow)>();
+            entity.remove::<(
+                NestedLayer,
+                Group,
+                Effects,
+                ImageNode,
+                BoxShadow,
+                BackgroundGradient,
+            )>();
             entity.remove_with_requires::<Node>();
             entity.insert(ActiveTransitions::default());
             let props = world.get::<LayerProps>(layer).cloned();

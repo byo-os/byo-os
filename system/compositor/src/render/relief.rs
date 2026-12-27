@@ -182,11 +182,40 @@ mod tests {
         assert!(near.x > 0.2 && near.x < 1.0 && near.y == 0.0, "{near}");
     }
 
+    /// Without what is after an `@if` that isn't true
+    fn with(code: &str, name: &str, is_set: bool) -> String {
+        let (yes, no) = (format!("@if({name})"), format!("@if(!{name})"));
+        let mut lines = code.lines();
+        let mut left = String::new();
+        while let Some(line) = lines.next() {
+            let is_true = match line.trim() {
+                l if l == yes => is_set,
+                l if l == no => !is_set,
+                _ => {
+                    left += line;
+                    left += "\n";
+                    continue;
+                }
+            };
+            let mut depth = 0;
+            while !is_true && let Some(line) = lines.next() {
+                depth += line.matches('{').count();
+                depth -= line.matches('}').count();
+                if depth == 0 && line.ends_with(['}', ';']) {
+                    break;
+                }
+            }
+        }
+        left
+    }
+
     #[test]
     fn shaders_can_be_read() {
+        let group = include_str!("group.wesl");
         for (name, code) in [
             ("relief", include_str!("relief.wgsl")),
-            ("group", include_str!("group.wgsl")),
+            ("group", &with(group, "SHADOW_ATOP", false)),
+            ("group with atop", &with(group, "SHADOW_ATOP", true)),
             ("blur", include_str!("blur.wgsl")),
             ("reduce", include_str!("reduce.wgsl")),
         ] {

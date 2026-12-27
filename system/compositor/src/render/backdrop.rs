@@ -39,7 +39,7 @@ pub struct GroupPlugin;
 
 impl Plugin for GroupPlugin {
     fn build(&self, app: &mut App) {
-        embedded_asset!(app, "group.wgsl");
+        embedded_asset!(app, "group.wesl");
         embedded_asset!(app, "blur.wgsl");
         embedded_asset!(app, "reduce.wgsl");
         embedded_asset!(app, "relief.wgsl");

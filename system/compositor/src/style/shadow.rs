@@ -33,8 +33,9 @@ pub fn parse_box_shadow(value: &str) -> Vec<ByoShadow> {
 }
 
 /// Parse a `drop-shadow`, which is written like a `box-shadow`. There is one, and all lengths
-/// are in pixels.
+/// are in pixels. With `atop`, it only falls on what is behind, not on what is empty.
 pub fn parse_drop_shadow(value: &str) -> Option<DropShadow> {
+    let atop = value.split_whitespace().any(|word| word == "atop");
     let shadow = parse_box_shadow(value).into_iter().find(|s| !s.inset)?;
     let px = |val| match val {
         Val::Px(px) if f32::is_finite(px) => px,
@@ -44,6 +45,7 @@ pub fn parse_drop_shadow(value: &str) -> Option<DropShadow> {
         offset: Vec2::new(px(shadow.x_offset), px(shadow.y_offset)),
         blur: px(shadow.blur_radius).clamp(0.0, 200.0) / 2.0,
         color: shadow.color,
+        atop,
     })
 }
 
@@ -74,7 +76,7 @@ pub fn parse_outline(value: &str) -> Outlines {
 }
 
 /// Split by comma, but not inside parentheses.
-fn split_respecting_parens(s: &str) -> Vec<&str> {
+pub(super) fn split_respecting_parens(s: &str) -> Vec<&str> {
     let mut parts = Vec::new();
     let mut start = 0;
     let mut depth = 0u32;
@@ -131,7 +133,7 @@ fn parse_single_shadow(s: &str) -> Option<ByoShadow> {
 }
 
 /// Tokenize a shadow string, keeping function calls like `rgb(...)` as single tokens.
-fn tokenize_shadow(s: &str) -> Vec<&str> {
+pub(super) fn tokenize_shadow(s: &str) -> Vec<&str> {
     let mut tokens = Vec::new();
     let bytes = s.as_bytes();
     let len = bytes.len();
@@ -191,6 +193,13 @@ fn try_parse_length(token: &str) -> Option<Val> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_on_what_is_behind() {
+        let atop = parse_drop_shadow("atop 0 2px 10px black").unwrap();
+        assert!(atop.atop && atop.blur == 5.0 && atop.offset.y == 2.0);
+        assert!(!parse_drop_shadow("0 2px 10px black").unwrap().atop);
+    }
 
     #[test]
     fn outlines() {

@@ -64,6 +64,11 @@ corners. They cost next to nothing, so they are the ones to use if that is its s
 `drop-shadow` finds out the shape from what is drawn, for which the view has to be drawn into a
 texture. Lengths mean the same in both.
 
+`drop-shadow="atop 0 2px 10px black"` only falls on what the same drawing has behind it, and leaves empty space alone. So
+several views in a `layer` look as if one was right in front of the other, as with the crayons in a color picker. Its color
+is multiplied with what is there. In a window without a `layer` around them, everything is on something, so there it is an
+ordinary shadow.
+
 `outline="hairline black, inset hairline white"` is a line around the edge and one inside of it.
 They take no space. `hairline` is a single pixel of the screen whatever its scale, and other
 widths are in `px`. Without a `drop-shadow`, a view only has the first of the two, and what is in
@@ -106,7 +111,7 @@ A view whose own `scale` is below that becomes a group for as long as it is.
 - This is only so for groups. A view that is just scaled is drawn as it is.
 
 To add an effect, add a field to `Effects`, pass it on in `GroupParams`, and use
-it in `group.wgsl`.
+it in `group.wesl`.
 
 ## Limits
 
