@@ -22,7 +22,7 @@ use crate::theme::Look;
 use crate::url::Url;
 use crate::view::{Settings, Trouble, View};
 use crate::wire::Value;
-use crate::{address, cards, frames, html, keys, platform, record, theme};
+use crate::{address, cards, extension, frames, html, keys, platform, record, theme};
 
 /// How long an engine stays that nobody needs any more
 const REST: Duration = Duration::from_secs(20);
@@ -146,6 +146,8 @@ pub struct WebViews {
     /// The numbers of the next events, by their kind
     sequences: HashMap<String, u64>,
     look: Look,
+    /// What pages look like now
+    worn: Look,
     keys: KeyStyle,
     opener: Option<String>,
     /// Keys that a page has now, which are for the app if it doesn't want them
@@ -158,6 +160,9 @@ pub struct WebViews {
     /// Dialogs for where to save something: which engine, and which of its requests
     saving: HashMap<u64, (u64, u64)>,
 }
+
+/// The object for whether pages should look like the desktop, which is a setting of the browser
+const WISH: &str = "wish-look";
 
 /// `page-3` is `page` for the view 3.
 fn split(id: &str) -> Option<(&str, u64)> {
@@ -188,7 +193,20 @@ impl WebViews {
     pub fn new(out: SharedOut, client: String, data: PathBuf, start: Start) -> Self {
         out.batch(|em| {
             em.claim("web-view")?;
-            em.observe_many(&["appearance", "key-bindings", "clipboard", "opener"])?;
+            em.observe_many(&[
+                "appearance",
+                "theme",
+                "skin",
+                "key-bindings",
+                "clipboard",
+                "opener",
+            ])?;
+            let wish = [
+                val("domain", "browser"),
+                val("key", "page-controls"),
+                val("default", "theme"),
+            ];
+            em.upsert("setting", WISH, &wish)?;
             let messages = MESSAGES.map(|name| format!("web-view?{name}"));
             em.handle_many(&messages.each_ref().map(String::as_str))
         });
@@ -207,6 +225,7 @@ impl WebViews {
             next: 0,
             sequences: HashMap::new(),
             look: Look::default(),
+            worn: Look::default(),
             keys: KeyStyle::default(),
             opener: None,
             pressed: HashMap::new(),
@@ -401,12 +420,15 @@ impl WebViews {
                     "set_scripting_enabled",
                     record! { enabled: !place.is_document() },
                 );
+                // It may be different since the engine was started.
+                engine.set_sheet(&self.look.sheet());
                 (hub.engine, hub.temporary) = (Some(started.engine), started.temporary);
                 hub.trouble = None;
                 for n in self.views_of(&place) {
                     self.create(n);
                     self.settle(n);
                 }
+                self.show_look();
             }
             Err(error) => {
                 if !error.is_empty() {
@@ -573,6 +595,7 @@ impl WebViews {
 
     /// From time to time. Returns when to come back.
     pub fn tick(&mut self) -> Duration {
+        self.wear();
         self.ending.retain(|(_, thread)| !thread.is_finished());
         let now = Instant::now();
         let late: Vec<u64> = self
@@ -633,7 +656,7 @@ impl WebViews {
             is_private: if view.place.keeps() { "No" } else { "Yes" },
             device_pixel_ratio: view.ratio,
             maximum_frames_per_second: 60.0,
-            system_theme: theme::theme(look.is_dark, look.accent),
+            system_theme: theme::theme(&look),
             is_tab: true,
         };
         let engine = self.hub_of(n).and_then(|h| h.engine.as_ref());
@@ -1088,10 +1111,11 @@ impl WebViews {
                 "release" => self.release(&target, &props),
                 kind => self.message(kind, &target, &props),
             },
-            Command::Upsert { kind, id, props } | Command::Patch { kind, id, props } => {
-                self.observed(&kind, &id, &props);
-            }
+            Command::Upsert { kind, id, props } => self.observed(&kind, &id, &props, true),
+            Command::Patch { kind, id, props } => self.observed(&kind, &id, &props, false),
             Command::Destroy { kind, id } => match &*kind {
+                "skin" => self.look.theme.forget(&kind, &id),
+                "appearance" | "theme" => {}
                 "clipboard" => self.others.retain(|o| *o.id != *id),
                 "opener" => self.opener = None,
                 _ => self.drop_view(&id),
@@ -1126,7 +1150,7 @@ impl WebViews {
     }
 
     /// An object of someone else, or what we have saved before a crash
-    fn observed(&mut self, kind: &str, id: &str, props: &[Prop]) {
+    fn observed(&mut self, kind: &str, id: &str, props: &[Prop], is_new: bool) {
         match kind {
             "state" => {
                 if let (Some(of), Some((_, n))) = (get(props, "for"), split(id)) {
@@ -1141,7 +1165,8 @@ impl WebViews {
                     self.next = self.next.max(n);
                 }
             }
-            "appearance" => self.look_at(props),
+            // There are many of these, so pages only hear about them in `wear`.
+            "appearance" | "theme" | "skin" => self.look.learn(kind, id, props, is_new),
             "key-bindings" => {
                 if has(props, "style") {
                     self.keys = KeyStyle::from_props(props);
@@ -1173,22 +1198,51 @@ impl WebViews {
         }
     }
 
-    fn look_at(&mut self, props: &[Prop]) {
-        self.look.learn(props);
-        let Look { is_dark, accent } = self.look;
-        for hub in self.hubs.iter().filter(|h| !h.place.is_document()) {
-            hub.tell(
-                "ui_info_changed",
-                record! { info: crate::hub::info(is_dark, &[]) },
-            );
+    fn show_look(&self) {
+        // Documents are black on white, whatever everything else is.
+        let paper = Look {
+            is_dark: false,
+            ..self.look.clone()
+        };
+        for hub in &self.hubs {
+            let look = match hub.place.is_document() {
+                true => &paper,
+                false => &self.look,
+            };
+            let info = crate::hub::info(look, &[]);
+            hub.tell("ui_info_changed", record! { info: info });
         }
         for view in self.views.values().filter(|v| !v.place.is_document()) {
             self.view(
                 view.n,
                 "view_set_system_theme",
-                record! { theme: theme::theme(is_dark, accent) },
+                record! { theme: theme::theme(&self.look) },
             );
             self.view(view.n, "view_update_interface_color_scheme", record! {});
+        }
+    }
+
+    /// Have pages look like the desktop, if that is different now.
+    fn wear(&mut self) {
+        if self.worn == self.look {
+            return;
+        }
+        let before = std::mem::replace(&mut self.worn, self.look.clone());
+        self.show_look();
+        let sheet = self.look.sheet();
+        if sheet == before.sheet() {
+            return;
+        }
+        let is_open = |n: &u64| self.views.get(n).is_some_and(|v| v.view.is_some());
+        for hub in &self.hubs {
+            let engine = hub.engine.as_ref();
+            if engine.is_some_and(|engine| engine.set_sheet(&sheet))
+                // One is enough, as all of them share the engine.
+                && let Some(n) = self.views_of(&hub.place).iter().find(|n| is_open(n))
+            {
+                let shortcut = record! { shortcut: extension::SIGNAL };
+                self.view(*n, "extension_command_activated", shortcut);
+            }
         }
     }
 
@@ -2355,6 +2409,10 @@ impl WebViews {
         let seat = seat.as_str();
         if let Some((hub, id)) = of_hub(id) {
             return handled(self.hub_event(hub, id, kind, props));
+        }
+        if id == WISH {
+            self.look.wish(props);
+            return handled(true);
         }
         let Some((name, n)) = split(id) else {
             return handled(false);

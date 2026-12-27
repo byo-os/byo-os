@@ -39,8 +39,8 @@ pub fn card(prefix: &str, t: u64, url: &str, ask: &Ask, page: &mut Page) {
         let body = byo_kit::page::cut(&ask.body(), 1500);
         if !body.is_empty() {
             // Lines are a part of what it says.
-            let class = "w-full max-h-[240px] flex-col overflow-y-scroll";
-            page.view(&id("card-body"), class, |page| {
+            let class = "w-full min-h-0 max-h-[240px]";
+            page.scroll(&id("card-body"), class, "flex-col", |page| {
                 for (i, line) in body.lines().enumerate() {
                     let line = if line.is_empty() { " " } else { line };
                     let class = "text-sm text-fg-muted w-full break-words";

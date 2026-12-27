@@ -31,6 +31,12 @@ impl Engine for Fake {
         lock(&self.sent).push_back((name.into(), values));
     }
 
+    /// Not a message, but among them for the tests
+    fn set_sheet(&self, sheet: &str) -> bool {
+        lock(&self.sent).push_back(("style.css".into(), sheet.into()));
+        true
+    }
+
     fn ask(&self, name: &str, values: Value) -> Option<Value> {
         self.send(name, values);
         let mut views = self.views.lock().unwrap();
@@ -486,4 +492,37 @@ fn what_is_stored_can_go_away() {
     assert_eq!(test.got("view_load").get("url").text(), "https://a.org/");
     let out = test.send("?forget 5 other:v");
     assert!(out.contains("error=busy"), "{out}");
+}
+
+#[test]
+fn pages_look_like_the_desktop() {
+    let (mut t, _) = Test::with("src=\"https://example.org\"");
+    t.views.tick();
+    t.sent();
+    t.send(
+        "+theme compositor:theme-light fg=\"#111111\" control=\"#dddddd\" accent=\"#ff0000\" \
+                 +theme compositor:theme-dark fg=\"#eeeeee\" control=\"#444444\" accent=\"#ff0000\"",
+    );
+    t.send("+appearance settings:look color-scheme=light scroll-bars=always");
+    t.views.tick();
+    let sent = t.sent();
+    let of = |name: &str| sent.iter().find(|(n, _)| n == name).unwrap().1.clone();
+    assert!(
+        of("style.css")
+            .text()
+            .contains("light-dark(#dddddd,#444444)")
+    );
+    assert_eq!(
+        of("extension_command_activated").get("shortcut").text(),
+        extension::SIGNAL
+    );
+    let info = of("ui_info_changed");
+    assert!(info.get("info").get("scrollbars_always_shown").flag());
+    // Nothing is new.
+    t.views.tick();
+    assert!(t.sent().is_empty());
+
+    t.send("!change 0 wish-look value=plain");
+    t.views.tick();
+    assert!(!t.got("style.css").text().contains("light-dark("));
 }

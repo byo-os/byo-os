@@ -8,12 +8,14 @@ pub mod asks;
 pub mod cards;
 pub mod downloads;
 pub mod exchange;
+pub mod extension;
 pub mod frames;
 mod html;
 pub mod hub;
 pub mod keys;
 mod place;
 pub mod platform;
+pub mod style;
 pub mod theme;
 pub mod url;
 mod view;
@@ -28,6 +30,7 @@ use std::thread::JoinHandle;
 
 use byo::Command;
 use byo_kit::out::SharedOut;
+use extension::Extension;
 use hub::Engine;
 use place::Place;
 use theme::Look;
@@ -82,13 +85,18 @@ fn start(
             (folder.clone(), Some(folder))
         }
     };
-    let arguments = [format!("--profile-path={}", folder.display())];
+    let mut arguments = vec![format!("--profile-path={}", folder.display())];
+    // Private pages and documents never look like the desktop, so nothing is there that could.
+    let extension = place.keeps().then(|| Extension::try_write(&folder, look));
+    let extension = extension.flatten();
+    arguments.extend(extension.as_ref().map(Extension::argument));
     let is_cut_off = !place.has_network() && *CAN_CUT_OFF;
-    let info = hub::info(look.is_dark, &[]);
+    let info = hub::info(look, &[]);
     let said = move |said| tell(Input::Hub(run, said));
     let result = hub::Hub::start(&hub, &arguments, &info, is_cut_off, said)
         .map_err(|e| e.to_string())
-        .and_then(|hub| {
+        .and_then(|mut hub| {
+            hub.extension = extension;
             let state = hub
                 .ask("initialize", record! {})
                 .map_err(|e| e.to_string())?;

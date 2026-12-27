@@ -11,8 +11,10 @@ use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use crate::extension::Extension;
 use crate::platform;
 use crate::record;
+use crate::theme::Look;
 use crate::wire::{Kind, Reader, Schema, Unreadable, Value, Writer};
 
 /// The version that the schema is for. `engine/fetch.sh` downloads it.
@@ -91,6 +93,12 @@ impl std::fmt::Display for Trouble {
 pub trait Engine {
     fn send(&self, name: &str, values: Value);
     fn ask(&self, name: &str, values: Value) -> Option<Value>;
+
+    /// Another [style sheet](crate::style) for pages. Returns whether they can have one. The engine has to be told with
+    /// [`extension::SIGNAL`](crate::extension::SIGNAL) then.
+    fn set_sheet(&self, _sheet: &str) -> bool {
+        false
+    }
 }
 
 impl Engine for Hub {
@@ -103,6 +111,16 @@ impl Engine for Hub {
             .map_err(|error| tracing::warn!("{name}: {error}"))
             .ok()
     }
+
+    fn set_sheet(&self, sheet: &str) -> bool {
+        let Some(extension) = &self.extension else {
+            return false;
+        };
+        extension
+            .set_sheet(sheet)
+            .map_err(|error| tracing::warn!("can't write a style sheet: {error}"))
+            .is_ok()
+    }
 }
 
 /// The connection to it. It ends when this is dropped.
@@ -111,6 +129,8 @@ pub struct Hub {
     link: platform::Sender,
     answers: Mutex<Receiver<(String, Value)>>,
     child: Child,
+    /// Ours in the engine, if it was started with that
+    pub extension: Option<Extension>,
 }
 
 impl Hub {
@@ -153,6 +173,7 @@ impl Hub {
             link,
             answers: Mutex::new(answers),
             child,
+            extension: None,
         })
     }
 
@@ -243,7 +264,7 @@ pub fn fetch(done: impl FnOnce(Result<(), String>) + Send + 'static) {
 }
 
 /// What the hub has to know from the start
-pub fn info(is_dark: bool, shortcuts: &[&str]) -> Value {
+pub fn info(look: &Look, shortcuts: &[&str]) -> Value {
     let languages = std::env::var("LANG").unwrap_or_default();
     let language = languages
         .split('.')
@@ -256,7 +277,8 @@ pub fn info(is_dark: bool, shortcuts: &[&str]) -> Value {
     };
     record! {
         browser_shortcuts: shortcuts.iter().map(|&s| s.into()).collect::<Vec<Value>>(),
-        interface_color_scheme: if is_dark { "Dark" } else { "Light" },
+        interface_color_scheme: if look.is_dark { "Dark" } else { "Light" },
+        scrollbars_always_shown: look.theme.has_bars(),
         supports_selection_clipboard: true,
         supports_private_browsing_windows: true,
         supports_client_side_window_decorations: true,

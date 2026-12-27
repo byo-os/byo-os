@@ -22,7 +22,7 @@ use crate::places::{Mark, Open, Places, Tabs, Visited};
 use crate::tab::{Filling, HISTORY, Installing, Tab};
 use crate::theme::Look;
 use crate::wire::Value;
-use crate::{address, draw, frames, keys, platform, record, settings, theme};
+use crate::{address, draw, extension, frames, keys, platform, record, settings, theme};
 
 pub const APP: &str = "org.byo.Browser";
 const SIZE: (f64, f64) = (1100.0, 720.0);
@@ -138,6 +138,8 @@ pub struct Browser {
     pub tabs: HashMap<u64, Tab>,
     next: u64,
     pub look: Look,
+    /// What pages look like now
+    worn: Look,
     pub keys: KeyStyle,
     pub search: String,
     pub suggests: bool,
@@ -189,7 +191,14 @@ fn lines<'a>(props: &'a [Prop], name: &str) -> Vec<&'a str> {
 impl Browser {
     pub fn new(out: SharedOut, client: String, places: Places, start: Start) -> Self {
         out.batch(|em| {
-            em.observe_many(&["appearance", "key-bindings", "clipboard", "opener"])?;
+            em.observe_many(&[
+                "appearance",
+                "theme",
+                "skin",
+                "key-bindings",
+                "clipboard",
+                "opener",
+            ])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Browser", &settings::CARDS);
@@ -212,6 +221,7 @@ impl Browser {
             tabs: HashMap::new(),
             next: 0,
             look: Look::default(),
+            worn: Look::default(),
             keys: KeyStyle::default(),
             search: "DuckDuckGo".into(),
             suggests: false,
@@ -319,6 +329,7 @@ impl Browser {
                     record! { enabled: self.has_scripts },
                 );
                 self.engine = Some(engine);
+                self.worn = self.look.clone();
                 (self.trouble, self.is_missing) = (None, false);
             }
             Err(error) => {
@@ -671,7 +682,7 @@ impl Browser {
             is_private: if is_private { "Yes" } else { "No" },
             device_pixel_ratio: ratio,
             maximum_frames_per_second: 60.0,
-            system_theme: theme::theme(self.look.is_dark, self.look.accent),
+            system_theme: theme::theme(&self.look),
             is_tab: true,
         };
         let answer = self
@@ -868,6 +879,7 @@ impl Browser {
 
     /// From time to time. Returns when to come back.
     pub fn tick(&mut self) -> Duration {
+        self.wear();
         if std::mem::take(&mut self.is_changed) {
             self.keep();
         }
@@ -1385,6 +1397,7 @@ impl Browser {
         self.suggests = self.settings.is("suggestions");
         self.blocks_popups = self.settings.is("block-pop-ups");
         self.has_scripts = self.settings.is("scripts");
+        self.look.is_plain = self.settings.get("page-controls") == "plain";
         self.has_sidebar = self.settings.is("tabs-at-the-side");
         self.apply();
         self.draw_all();
@@ -3422,28 +3435,50 @@ impl Browser {
         }
     }
 
-    fn look_at(&mut self, props: &[Prop]) {
-        self.look.learn(props);
+    fn show_look(&self) {
         self.tell(
             "ui_info_changed",
-            record! { info: crate::hub::info(self.look.is_dark, &[]) },
+            record! { info: crate::hub::info(&self.look, &[]) },
         );
         for (t, tab) in &self.tabs {
             if tab.view.is_some() {
                 self.view(
                     *t,
                     "view_set_system_theme",
-                    record! { theme: theme::theme(self.look.is_dark, self.look.accent) },
+                    record! { theme: theme::theme(&self.look) },
                 );
                 self.view(*t, "view_update_interface_color_scheme", record! {});
             }
         }
     }
 
+    /// Have pages look like the desktop, if that is different now.
+    fn wear(&mut self) {
+        if self.worn == self.look {
+            return;
+        }
+        let before = std::mem::replace(&mut self.worn, self.look.clone());
+        self.show_look();
+        let sheet = self.look.sheet();
+        let engine = self.engine.as_ref();
+        if sheet == before.sheet() || !engine.is_some_and(|engine| engine.set_sheet(&sheet)) {
+            return;
+        }
+        // Private pages never get it. One of the others is enough, best the oldest, which the engine surely knows.
+        let is_private = |tab: &Tab| self.at(tab.window).is_some_and(|w| w.is_private);
+        let tabs = self.tabs.iter();
+        let open = tabs.filter(|(_, tab)| tab.view.is_some() && !is_private(tab));
+        if let Some(t) = open.map(|(t, _)| *t).min() {
+            let shortcut = record! { shortcut: extension::SIGNAL };
+            self.view(t, "extension_command_activated", shortcut);
+        }
+    }
+
     /// An object of someone else
-    fn observed(&mut self, kind: &str, id: &str, props: &[Prop]) {
+    fn observed(&mut self, kind: &str, id: &str, props: &[Prop], is_new: bool) {
         match kind {
-            "appearance" => self.look_at(props),
+            // There are many of these, so pages only hear about them in `wear`.
+            "appearance" | "theme" | "skin" => self.look.learn(kind, id, props, is_new),
             "key-bindings" => {
                 if has(props, "style") {
                     self.keys = KeyStyle::from_props(props);
@@ -3535,10 +3570,10 @@ impl Browser {
                 let answer = self.event(kind.as_str(), &id, &props);
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
             }
-            Command::Upsert { kind, id, props } | Command::Patch { kind, id, props } => {
-                self.observed(&kind, &id, &props);
-            }
+            Command::Upsert { kind, id, props } => self.observed(&kind, &id, &props, true),
+            Command::Patch { kind, id, props } => self.observed(&kind, &id, &props, false),
             Command::Destroy { kind, id } => match &*kind {
+                "skin" => self.look.theme.forget(&kind, &id),
                 "clipboard" => self.others.retain(|o| *o.id != *id),
                 "opener" => self.opener = None,
                 _ => {}

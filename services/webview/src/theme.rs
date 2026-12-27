@@ -1,4 +1,7 @@
-//! The colors that pages ask for by name, such as `AccentColor`, and that of selected text.
+//! What the desktop looks like, and the colors that the engine has in its own theme.
+//!
+//! This version of it hardly uses them for pages: `ButtonFace`, `AccentColor` and so on are always the same. How controls
+//! look is in [`style`](crate::style).
 
 use std::sync::Arc;
 
@@ -7,6 +10,7 @@ use byo_kit::props::get;
 
 use crate::platform;
 use crate::record;
+use crate::style::{self, Theme};
 use crate::wire::Value;
 
 /// How the desktop looks
@@ -14,6 +18,9 @@ use crate::wire::Value;
 pub struct Look {
     pub is_dark: bool,
     pub accent: u32,
+    pub theme: Theme,
+    /// People want controls in pages to be those of the engine.
+    pub is_plain: bool,
 }
 
 impl Default for Look {
@@ -21,19 +28,34 @@ impl Default for Look {
         Self {
             is_dark: true,
             accent: 0x3b_82f6,
+            theme: Theme::default(),
+            is_plain: false,
         }
     }
 }
 
 impl Look {
-    /// From an `appearance`
-    pub fn learn(&mut self, props: &[Prop]) {
+    /// From an `appearance`, a `theme` or a `skin`. `is_new` is for `+`, not `@`.
+    pub fn learn(&mut self, kind: &str, id: &str, props: &[Prop], is_new: bool) {
+        self.theme.learn(kind, id, props, is_new);
+        if kind != "appearance" {
+            return;
+        }
         if let Some(scheme) = get(props, "color-scheme") {
             self.is_dark = scheme != "light";
         }
         let color = get(props, "accent")
             .and_then(|a| u32::from_str_radix(a.trim_start_matches('#'), 16).ok());
         self.accent = color.unwrap_or(self.accent);
+    }
+
+    /// What people say about `page-controls` in the domain `browser`
+    pub fn wish(&mut self, props: &[Prop]) {
+        self.is_plain = get(props, "value") == Some("plain");
+    }
+
+    pub fn sheet(&self) -> String {
+        style::sheet(&self.theme, !self.is_plain)
     }
 }
 
@@ -76,11 +98,36 @@ const TABLE: [(usize, u32, u32); 32] = [
     (36, 0xffffff00, 0xffffff60), // Yellow
 ];
 
+/// Which of them a palette has, too
+const OF_PALETTE: [(usize, &str); 14] = [
+    (2, "field"),
+    (3, "fg"),
+    (6, "control"),
+    (7, "fg"),
+    (12, "raised"),
+    (13, "selected-inactive"),
+    (18, "fg-faint"),
+    (19, "danger"),
+    (11, "success"),
+    (31, "line"),
+    (32, "raised"),
+    (33, "fg"),
+    (35, "surface"),
+    (36, "warning"),
+];
+
 /// In shared memory, as the processes of the engine all look at it
-pub fn theme(is_dark: bool, accent: u32) -> Value {
+pub fn theme(look: &Look) -> Value {
+    let (is_dark, accent) = (look.is_dark, look.accent);
     let mut colors = [0xff00_0000_u32; COLORS];
     for (at, light, dark) in TABLE {
         colors[at] = if is_dark { dark } else { light };
+    }
+    for (at, name) in OF_PALETTE {
+        if let Some(color) = look.theme.color(name, is_dark) {
+            // From `rrggbbaa` to `aarrggbb`
+            colors[at] = color.rotate_right(8);
+        }
     }
     colors[1] = 0xff00_0000 | accent;
     // Text keeps its color when it is selected.

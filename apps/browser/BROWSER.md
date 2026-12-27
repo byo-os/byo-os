@@ -111,6 +111,14 @@ The settings are in the domain `browser`, and shown with Ctrl+,:
 | `suggestions` | `false` | whether it gets what one types, to suggest how it goes on |
 | `block-pop-ups` | `true` | |
 | `scripts` | `true` | |
+| `page-controls` | `theme` | whether buttons and fields in pages look like the desktop, or, with `plain`, as the engine draws them |
+
+## Our extension
+
+The engine has an extension of ours, "BYO/OS", in the folder `byo-extension` of the profile. It gives pages a style sheet, so buttons, fields and scroll
+bars look like those of the desktop, and does nothing else. It isn't in private windows. Websites can find out which theme someone has from
+that, see [`WEBVIEW.md`](../../services/webview/WEBVIEW.md#what-websites-can-find-out). Only the page `about:extensions` of the
+engine lists it.
 
 ## Tabs
 
@@ -127,5 +135,5 @@ what they are called, and does what it is told.
 
 ## What is missing
 
-Extensions, passkeys, printing, picture-in-picture, translation, asking for the location, checking the spelling in pages,
+Extensions of others, passkeys, printing, picture-in-picture, translation, asking for the location, checking the spelling in pages,
 and dropping files on them.

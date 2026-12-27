@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "BYO/OS",
+  "version": "1",
+  "description": "Has buttons, fields and scroll bars in pages look like those of the desktop.",
+  "incognito": "not_allowed",
+  "permissions": ["scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "scripts": ["background.js"] },
+  "commands": {
+    "dress": {
+      "description": "Read the style sheet again",
+      "suggested_key": { "default": "Ctrl+Shift+F12" }
+    }
+  }
+}

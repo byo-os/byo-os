@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Controls</title>
+<!--
+  Every control in every state, to look at in the browser with each theme. `?dark` and `?light` choose a scheme, otherwise
+  it is that of the desktop. Hovering and pressing have to be tried by hand. Nothing here has a style of its own, except in
+  "Styled in part".
+-->
+<style>
+  body { font: 14px system-ui; margin: 24px; max-width: 1000px; }
+  h2 { font-size: 15px; margin: 24px 0 8px; }
+  table { border-collapse: collapse; }
+  th { font-weight: normal; text-align: start; opacity: 0.7; }
+  th, td { padding: 6px 16px 6px 0; vertical-align: top; }
+  .scroll { width: 220px; height: 90px; overflow: auto; }
+  .scroll div { width: 400px; height: 300px; }
+  .thin { scrollbar-width: thin; }
+  .own { scrollbar-color: crimson pink; }
+  .none { appearance: none; }
+  .background { background: #7a3db8; }
+  .background-color { background-color: #7a3db8; }
+  .color { background: #7a3db8; color: white; }
+  .no-border { border: 0; }
+  .thin-border { border: 1px solid gray; }
+  .thick-border { border: 4px solid green; }
+  .round { border-radius: 12px; }
+  .low { height: 18px; padding: 0 6px; }
+  .link { background: none; border: none; padding: 0; color: blue; text-decoration: underline; }
+  .modern { appearance: none; background: #1a7f37; color: white; border: 0; border-radius: 6px; padding: 8px 16px; }
+  .file::file-selector-button { background: #7a3db8; color: white; border: 0; }
+  .no-outline:focus { outline: none; border-color: red; }
+</style>
+<script>
+  if (location.search) {
+    document.documentElement.style.colorScheme = location.search.slice(1);
+  } else {
+    document.documentElement.style.colorScheme = "light dark";
+  }
+</script>
+</head>
+<body>
+<h1>Controls</h1>
+
+<h2>Buttons</h2>
+<form onsubmit="return false">
+<table>
+<tr><th></th><th>Enabled</th><th>Disabled</th></tr>
+<tr><th>button</th><td><button type="button">Button</button></td><td><button type="button" disabled>Button</button></td></tr>
+<tr><th>submit, the default</th><td><input type="submit" value="Send"></td><td><input type="submit" value="Send" disabled></td></tr>
+<tr><th>reset</th><td><input type="reset"></td><td><input type="reset" disabled></td></tr>
+<tr><th>button with an icon</th><td><button type="button"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="currentColor"/></svg> Two<br>lines</button></td><td><button type="button" disabled><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="currentColor"/></svg> Two<br>lines</button></td></tr>
+<tr><th>empty</th><td><button type="button"></button></td><td><button type="button" disabled></button></td></tr>
+<tr><th>file</th><td><input type="file"></td><td><input type="file" disabled></td></tr>
+<tr><th>files</th><td><input type="file" multiple></td><td><input type="file" multiple disabled></td></tr>
+<tr><th>color</th><td><input type="color" value="#3366cc"></td><td><input type="color" value="#3366cc" disabled></td></tr>
+</table>
+</form>
+
+<h2>Fields</h2>
+<table>
+<tr><th></th><th>With text</th><th>Empty</th><th>Read only</th><th>Disabled</th></tr>
+<tr><th>text</th><td><input type="text" value="Words"></td><td><input type="text" placeholder="Placeholder"></td><td><input type="text" value="Words" readonly></td><td><input type="text" value="Words" disabled></td></tr>
+<tr><th>search</th><td><input type="search" value="Words"></td><td><input type="search" placeholder="Placeholder"></td><td><input type="search" value="Words" readonly></td><td><input type="search" value="Words" disabled></td></tr>
+<tr><th>password</th><td><input type="password" value="secret"></td><td><input type="password" placeholder="Placeholder"></td><td><input type="password" value="secret" readonly></td><td><input type="password" value="secret" disabled></td></tr>
+<tr><th>email</th><td><input type="email" value="ana@example.org"></td><td><input type="email" placeholder="Placeholder"></td><td><input type="email" value="ana@example.org" readonly></td><td><input type="email" value="ana@example.org" disabled></td></tr>
+<tr><th>url</th><td><input type="url" value="https://example.org"></td><td><input type="url" placeholder="Placeholder"></td><td><input type="url" value="https://example.org" readonly></td><td><input type="url" value="https://example.org" disabled></td></tr>
+<tr><th>tel</th><td><input type="tel" value="123"></td><td><input type="tel" placeholder="Placeholder"></td><td><input type="tel" value="123" readonly></td><td><input type="tel" value="123" disabled></td></tr>
+<tr><th>number</th><td><input type="number" value="12"></td><td><input type="number" placeholder="Placeholder"></td><td><input type="number" value="12" readonly></td><td><input type="number" value="12" disabled></td></tr>
+<tr><th>date</th><td><input type="date" value="2026-01-31"></td><td><input type="date" placeholder="Placeholder"></td><td><input type="date" value="2026-01-31" readonly></td><td><input type="date" value="2026-01-31" disabled></td></tr>
+<tr><th>time</th><td><input type="time" value="12:30"></td><td><input type="time" placeholder="Placeholder"></td><td><input type="time" value="12:30" readonly></td><td><input type="time" value="12:30" disabled></td></tr>
+<tr><th>datetime-local</th><td><input type="datetime-local" value="2026-01-31T12:30"></td><td><input type="datetime-local" placeholder="Placeholder"></td><td><input type="datetime-local" value="2026-01-31T12:30" readonly></td><td><input type="datetime-local" value="2026-01-31T12:30" disabled></td></tr>
+<tr><th>month</th><td><input type="month" value="2026-01"></td><td><input type="month" placeholder="Placeholder"></td><td><input type="month" value="2026-01" readonly></td><td><input type="month" value="2026-01" disabled></td></tr>
+<tr><th>week</th><td><input type="week" value="2026-W05"></td><td><input type="week" placeholder="Placeholder"></td><td><input type="week" value="2026-W05" readonly></td><td><input type="week" value="2026-W05" disabled></td></tr>
+<tr><th>with a list</th><td><input list="words" value="On"></td><td><input list="words" placeholder="Placeholder"></td><td></td><td><input list="words" disabled></td></tr>
+<tr><th>textarea</th><td><textarea>Two
+lines</textarea></td><td><textarea placeholder="Placeholder"></textarea></td><td><textarea readonly>Two
+lines</textarea></td><td><textarea disabled>Two
+lines</textarea></td></tr>
+<tr><th>invalid</th><td><input type="email" value="nothing" required></td><td><input required></td><td></td><td></td></tr>
+</table>
+<datalist id="words"><option>One<option>Two<option>Three</datalist>
+<p><input class="focused" value="This has the focus at first" autofocus></p>
+
+<h2>Checkboxes and radio buttons</h2>
+<table>
+<tr><th></th><th>Off</th><th>Off, disabled</th><th>On</th><th>On, disabled</th><th>Neither</th></tr>
+<tr><th>checkbox</th><td><input type="checkbox"></td><td><input type="checkbox" disabled></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked disabled></td><td><input type="checkbox" class="mixed"> <input type="checkbox" class="mixed" disabled></td></tr>
+<tr><th>radio</th><td><input type="radio"></td><td><input type="radio" disabled></td><td><input type="radio" checked></td><td><input type="radio" checked disabled></td><td></td></tr>
+<tr><th>switch</th><td><input type="checkbox" switch></td><td><input type="checkbox" disabled switch></td><td><input type="checkbox" checked switch></td><td><input type="checkbox" checked disabled switch></td><td></td></tr>
+</table>
+
+<h2>Menus and lists</h2>
+<table>
+<tr><th></th><th>Enabled</th><th>Disabled</th></tr>
+<tr><th>select</th><td><select><option>One<option selected>Two<option disabled>Three<optgroup label="More"><option>Four</optgroup></select></td><td><select disabled><option>One<option selected>Two<option disabled>Three<optgroup label="More"><option>Four</optgroup></select></td></tr>
+<tr><th>right to left</th><td><select dir="rtl"><option>One<option selected>Two<option disabled>Three<optgroup label="More"><option>Four</optgroup></select></td><td><select dir="rtl" disabled><option>One<option selected>Two<option disabled>Three<optgroup label="More"><option>Four</optgroup></select></td></tr>
+<tr><th>multiple</th><td><select multiple><option>One<option selected>Two<option disabled>Three<optgroup label="More"><option>Four</optgroup></select></td><td><select multiple disabled><option>One<option selected>Two<option disabled>Three<optgroup label="More"><option>Four</optgroup></select></td></tr>
+<tr><th>size</th><td><select size="3"><option>One<option selected>Two<option disabled>Three<optgroup label="More"><option>Four</optgroup></select></td><td><select size="3" disabled><option>One<option selected>Two<option disabled>Three<optgroup label="More"><option>Four</optgroup></select></td></tr>
+</table>
+
+<h2>Sliders and bars</h2>
+<table>
+<tr><th></th><th>Enabled</th><th>Disabled</th></tr>
+<tr><th>range</th><td><input type="range" value="30"></td><td><input type="range" value="30" disabled></td></tr>
+<tr><th>at the ends</th><td><input type="range" value="0"> <input type="range" value="100"></td><td></td></tr>
+<tr><th>range with ticks</th><td><input type="range" list="ticks"></td><td><input type="range" list="ticks" disabled></td></tr>
+<tr><th>range, vertical</th><td><input type="range" style="writing-mode: vertical-lr"></td><td><input type="range" style="writing-mode: vertical-lr" disabled></td></tr>
+<tr><th>progress</th><td><progress value="0.4"></progress></td><td></td></tr>
+<tr><th>done, and not begun</th><td><progress value="1"></progress> <progress value="0"></progress></td><td></td></tr>
+<tr><th>for how long isn’t known</th><td><progress></progress></td><td></td></tr>
+<tr><th>meter: good, fair, bad</th><td><meter value="0.8" low="0.3" high="0.7" optimum="1"></meter> <meter value="0.5" low="0.3" high="0.7" optimum="1"></meter> <meter value="0.2" low="0.3" high="0.7" optimum="1"></meter></td><td></td></tr>
+</table>
+<datalist id="ticks"><option value="0"><option value="50"><option value="100"></datalist>
+
+<h2>Other things</h2>
+<details open><summary>Details</summary>What is in them</details>
+<details><summary>Closed</summary>What is in them</details>
+<fieldset><legend>A group</legend><label><input type="checkbox" checked> With a label</label></fieldset>
+<fieldset disabled><legend>A disabled group</legend><input value="Words"> <button>Button</button> <select><option>One</select> <input type="file"></fieldset>
+<p><a href="#top">A link</a>, <span class="selected">selected text</span>, and <span contenteditable>text that can be changed</span></p>
+<p><button onclick="document.querySelector('dialog').showModal()">Dialog</button></p>
+<dialog><form method="dialog"><p>A dialog</p><button>Close</button> <input value="Words"></form></dialog>
+
+<h2>Scroll bars</h2>
+<table>
+<tr><th></th><th>Ordinary</th><th>Thin</th><th>With colors of the page</th></tr>
+<tr><th></th><td><div class="scroll " tabindex="0"><div>Both ways</div></div></td><td><div class="scroll thin" tabindex="0"><div>Both ways</div></div></td><td><div class="scroll own" tabindex="0"><div>Both ways</div></div></td></tr>
+</table>
+<p>The page itself has one, too.</p>
+
+<h2>Styled in part</h2>
+<table>
+<tr><th></th><th>button</th><th>field</th><th>select</th><th>checkbox</th><th>range</th><th>progress</th></tr>
+<tr><th>nothing</th><td><button>Button</button></td><td><input value="Words"></td><td><select><option>One</select></td><td><input type="checkbox" checked></td><td><input type="range"></td><td><progress value="0.4"></progress></td></tr>
+<tr><th>background</th><td><button class="background">Button</button></td><td><input class="background" value="Words"></td><td><select class="background"><option>One</select></td><td><input type="checkbox" checked class="background"></td><td><input type="range" class="background"></td><td><progress value="0.4" class="background"></progress></td></tr>
+<tr><th>background-color</th><td><button class="background-color">Button</button></td><td><input class="background-color" value="Words"></td><td><select class="background-color"><option>One</select></td><td><input type="checkbox" checked class="background-color"></td><td><input type="range" class="background-color"></td><td><progress value="0.4" class="background-color"></progress></td></tr>
+<tr><th>background and color</th><td><button class="color">Button</button></td><td><input class="color" value="Words"></td><td><select class="color"><option>One</select></td><td><input type="checkbox" checked class="color"></td><td><input type="range" class="color"></td><td><progress value="0.4" class="color"></progress></td></tr>
+<tr><th>border: 0</th><td><button class="no-border">Button</button></td><td><input class="no-border" value="Words"></td><td><select class="no-border"><option>One</select></td><td><input type="checkbox" checked class="no-border"></td><td><input type="range" class="no-border"></td><td><progress value="0.4" class="no-border"></progress></td></tr>
+<tr><th>background, border: 0</th><td><button class="color no-border">Button</button></td><td><input class="color no-border" value="Words"></td><td><select class="color no-border"><option>One</select></td><td><input type="checkbox" checked class="color no-border"></td><td><input type="range" class="color no-border"></td><td><progress value="0.4" class="color no-border"></progress></td></tr>
+<tr><th>border: 1px</th><td><button class="thin-border">Button</button></td><td><input class="thin-border" value="Words"></td><td><select class="thin-border"><option>One</select></td><td><input type="checkbox" checked class="thin-border"></td><td><input type="range" class="thin-border"></td><td><progress value="0.4" class="thin-border"></progress></td></tr>
+<tr><th>border: 4px</th><td><button class="thick-border">Button</button></td><td><input class="thick-border" value="Words"></td><td><select class="thick-border"><option>One</select></td><td><input type="checkbox" checked class="thick-border"></td><td><input type="range" class="thick-border"></td><td><progress value="0.4" class="thick-border"></progress></td></tr>
+<tr><th>border-radius</th><td><button class="round">Button</button></td><td><input class="round" value="Words"></td><td><select class="round"><option>One</select></td><td><input type="checkbox" checked class="round"></td><td><input type="range" class="round"></td><td><progress value="0.4" class="round"></progress></td></tr>
+<tr><th>a fixed height</th><td><button class="low">Button</button></td><td><input class="low" value="Words"></td><td><select class="low"><option>One</select></td><td><input type="checkbox" checked class="low"></td><td><input type="range" class="low"></td><td><progress value="0.4" class="low"></progress></td></tr>
+<tr><th>like a link</th><td><button class="link">Button</button></td><td><input class="link" value="Words"></td><td><select class="link"><option>One</select></td><td><input type="checkbox" checked class="link"></td><td><input type="range" class="link"></td><td><progress value="0.4" class="link"></progress></td></tr>
+<tr><th>all of it</th><td><button class="modern">Button</button></td><td><input class="modern" value="Words"></td><td><select class="modern"><option>One</select></td><td><input type="checkbox" checked class="modern"></td><td><input type="range" class="modern"></td><td><progress value="0.4" class="modern"></progress></td></tr>
+<tr><th>appearance: none</th><td><button class="none">Button</button></td><td><input class="none" value="Words"></td><td><select class="none"><option>One</select></td><td><input type="checkbox" checked class="none"></td><td><input type="range" class="none"></td><td><progress value="0.4" class="none"></progress></td></tr>
+<tr><th>appearance: none, background-color</th><td><button class="none background-color">Button</button></td><td><input class="none background-color" value="Words"></td><td><select class="none background-color"><option>One</select></td><td><input type="checkbox" checked class="none background-color"></td><td><input type="range" class="none background-color"></td><td><progress value="0.4" class="none background-color"></progress></td></tr>
+</table>
+<p><input type="file" class="file"> <button class="no-outline">No outline</button> <input class="no-outline" value="No outline"></p>
+<p style="accent-color: crimson">With <code>accent-color</code>: <input type="checkbox" checked> <input type="radio" checked> <input type="range"> <progress value="0.4"></progress></p>
+
+<h2>A frame</h2>
+<iframe title="A frame" width="400" height="90" srcdoc="&lt;button&gt;Button&lt;/button&gt; &lt;input value=Words&gt; &lt;progress value=0.4&gt;&lt;/progress&gt;"></iframe>
+
+<script>
+  for (const box of document.querySelectorAll(".mixed")) {
+    box.indeterminate = true;
+  }
+  document.getSelection().selectAllChildren(document.querySelector(".selected"));
+  // What websites could find out about the theme
+  const found = ["button", "input[type=text]", "progress"].map((of) => {
+    const style = getComputedStyle(document.querySelector(of));
+    return `${of}: ${style.color}, ${style.backgroundColor}, ${style.borderRadius}, ${style.fontFamily}`;
+  });
+  const root = getComputedStyle(document.documentElement);
+  found.push(`page: ${root.accentColor}, ${root.scrollbarColor}`);
+  const list = document.createElement("pre");
+  list.textContent = found.join("\n");
+  document.body.append(Object.assign(document.createElement("h2"), { textContent: "What scripts see" }), list);
+</script>
+</body>
+</html>

@@ -10,6 +10,11 @@ const STARTS: Control = Control::Select(&[
     ("page", "The start page"),
 ]);
 
+const LOOKS: Control = Control::Select(&[
+    ("theme", "Like the desktop"),
+    ("plain", "The same everywhere"),
+]);
+
 /// Those in `address::ENGINES`
 const ENGINES: Control = Control::Select(&[
     ("DuckDuckGo", "DuckDuckGo"),
@@ -79,6 +84,13 @@ pub static CARDS: [Card; 3] = [
                 "Allow scripts",
                 "Many websites don’t work without them",
                 Control::Switch,
+            ),
+            setting(
+                "page-controls",
+                "theme",
+                "Buttons and fields",
+                "Websites can find out which theme you have. Private windows never show it",
+                LOOKS,
             ),
         ],
     },

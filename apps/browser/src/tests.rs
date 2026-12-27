@@ -31,6 +31,14 @@ impl hub::Engine for Fake {
         self.sent.borrow_mut().push_back((name.into(), values));
     }
 
+    /// Not a message, but among them for the tests
+    fn set_sheet(&self, sheet: &str) -> bool {
+        self.sent
+            .borrow_mut()
+            .push_back(("style.css".into(), sheet.into()));
+        true
+    }
+
     fn ask(&self, name: &str, values: Value) -> Option<Value> {
         self.send(name, values);
         *self.views.borrow_mut() += 1;
@@ -826,4 +834,43 @@ fn what_was_open_last() {
     let (_, window) = t.browser.windows.last().unwrap();
     assert_eq!(window.tabs.len(), 1);
     assert_eq!(t.browser.tabs[&window.tabs[0]].url, "https://a.org/");
+}
+
+#[test]
+fn pages_look_like_the_desktop_except_private_ones() {
+    let mut t = Test::new();
+    t.go("example.org");
+    t.browser.tick();
+    t.sent();
+    t.send(
+        "+theme compositor:theme-light fg=\"#111111\" control=\"#dddddd\" accent=\"#ff0000\" \
+                 +theme compositor:theme-dark fg=\"#eeeeee\" control=\"#444444\" accent=\"#ff0000\"",
+    );
+    t.browser.tick();
+    let sent = t.sent();
+    let of = |name: &str| sent.iter().find(|(n, _)| n == name).unwrap().1.clone();
+    assert!(
+        of("style.css")
+            .text()
+            .contains("light-dark(#dddddd,#444444)")
+    );
+    // It goes to the page that isn't private.
+    let signal = of("extension_command_activated");
+    assert_eq!(signal.get("view_id").id(), VIEW);
+    assert_eq!(signal.get("shortcut").text(), extension::SIGNAL);
+}
+
+#[test]
+fn private_pages_are_never_told_of_the_theme() {
+    let mut t = Test::new();
+    let n = t.browser.open_window(true);
+    t.browser.open(n, Some("https://example.org"), "");
+    t.send(&format!("!resize 0 stage-{n} width=800 height=600 scale=2"));
+    assert!(t.sent().iter().any(|(name, _)| name == "create_view"));
+    t.send("+theme compositor:theme-light fg=\"#111111\"");
+    t.browser.tick();
+    // The only page that there is
+    let sent = t.sent();
+    let is_told = |(name, _): &(String, Value)| name == "extension_command_activated";
+    assert!(!sent.iter().any(is_told));
 }

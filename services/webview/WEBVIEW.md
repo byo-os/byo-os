@@ -198,6 +198,53 @@ The messages are the same, but nearly everything around them is not. All of that
 `src/platform/message.rs` has the layout of the messages, and is also tested on Linux. If a page stays white, look at what the
 daemon or the browser writes to stderr: "the hub: …" is about the connection, "a picture can't be shared" about the copies.
 
+## Buttons, fields and scroll bars in pages
+
+They look like ours, in the colors and with the edges of the theme, unless a page has its own idea. `style.rs` makes a style sheet from
+the `theme` and `skin` objects, and the engine gets it from a small extension of ours (`extension/`), which has no buttons and does
+nothing else. It is written into the folder of the profile, next to the sheet, and loaded with `--load-extension`. All frames of a page
+get the sheet before anything is drawn. If the theme changes, open pages get the new one at once.
+
+- It is a sheet of the *user*: the rules of the engine count less, and all that a page says counts more. There is no `!important`.
+- **Untrusted documents and private pages never get it**, as the extension isn't in their engine, or not allowed in private windows.
+- With `page-controls=plain` in the domain `browser`, all pages have the look of the engine.
+- The extension costs one more process for each engine.
+
+`tests/controls.html` has all controls in all states, and what happens if pages style them in part. Open it in the browser.
+
+### What we can't change
+
+- **Checkboxes and radio buttons** have the shape and white or dark background of the engine. Only the color is ours (`accent-color`). There is no way to
+  get at the mark in them, and taking the whole look away would leave pages that have rules for all of `input` without a mark.
+- **The fill of a slider** gets its color from the engine itself, so we only turn its hue. With hard edges, there is none.
+- **The arrow of a menu** and the fields of a date are the engine's.
+- **Scroll bars** always lie on top of the page, and only their colors and whether they are always there can be chosen (`scroll-bars` in
+  the domain `appearance`). They have no arrows or edges.
+- `ButtonFace`, `AccentColor` and other colors with names are the same for everyone in this version of the engine.
+
+For scroll bars like ours, we would have to draw them on top of the page. `--disable-scrollbar-painting` turns off those of the page
+itself, but not of what scrolls in it, and no message of the engine says how long a page is or where it is. A script in the extension could
+say it, but some pictures too late.
+
+### Pages that style only a part
+
+| What they have | What it looks like |
+|---|---|
+| only `color` | ours, with their color |
+| `background` or `background-color` | theirs, with our border and corners. The inner lines of hard edges stay if it is only the color |
+| `border: 0` or a thin border | theirs, without the inner lines |
+| `border-radius` | ours, with their corners. Inner lines stay straight |
+| a fixed height | as before, as our sheet has the same sizes |
+| `appearance: none` alone | ours, with the whole width of the border, and a menu without an arrow. With hard edges, the box for it stays |
+| `outline: none` | no ring, as they said |
+| `font` | theirs |
+
+### What websites can find out
+
+A script can ask what a button looks like. So it gets to know the colors, corners and font of the theme, the accent color, and whether the
+scroll bars have colors. Few people have the same accent and theme, so it helps to recognize someone without cookies. Without our sheet,
+they only know dark or light. `plain` takes it all back. Whether scroll bars are always there can't be asked for.
+
 ## What is where
 
 | File           | What it does                                                                     |
@@ -212,6 +259,8 @@ daemon or the browser writes to stderr: "the hub: …" is about the connection, 
 | `platform.rs`  | What depends on the system, with a file for each in `platform/`                  |
 | `frames.rs`    | Turns the memory that pages are drawn to into `buffer` objects                   |
 | `keys.rs`      | Keys, pointers and wheels, as the engine wants them                              |
+| `theme.rs`, `style.rs` | What the desktop looks like, and the style sheet for that                 |
+| `extension.rs` | Writes our extension, which gives pages the sheet                               |
 | `asks.rs`, `cards.rs` | What pages ask for, such as `confirm()` and the camera, and how that looks |
 | `exchange.rs`, `downloads.rs` | The clipboard, files and downloads                                |
 

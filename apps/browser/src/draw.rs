@@ -149,7 +149,7 @@ pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool
     let color = if is_private {
         "bg-raised"
     } else {
-        "bg-surface"
+        "skin-window-content"
     };
     let class = format!("relative w-full h-full flex-col {color} rounded-concentric overflow-clip");
     let body = [val("class", class), val("events", "keydown")];
@@ -417,8 +417,8 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
             history(browser, n),
         ),
         _ if tab.is_ours() => (
-            "absolute left-0 top-0 w-full h-full flex-col items-center overflow-y-scroll px-6 py-8 gap-6",
-            start(browser, n, window),
+            "absolute left-0 top-0 w-full h-full",
+            vec![start_page(browser, n, window)],
         ),
         _ => ("hidden", Vec::new()),
     };
@@ -712,6 +712,18 @@ fn tile(id: &str, title: &str, url: &str, page: &mut Page) {
             });
         },
     );
+}
+
+/// All of the start page, which scrolls if there isn't enough space
+fn start_page(browser: &Browser, n: u64, window: &Window) -> Part {
+    let id = format!("start-{n}");
+    Part::new("scroll-view", format!("{id}-scroll"), |_, page| {
+        let class = "flex-col items-center px-6 py-8 gap-6";
+        page.scroll(&id, "w-full h-full", class, |page| {
+            let parts = start(browser, n, window).into_iter();
+            parts.for_each(|part| part.draw(page));
+        });
+    })
 }
 
 /// What there is instead of a page in a new tab
