@@ -62,6 +62,7 @@ pub fn window(page: &mut Page) {
         val("app-id", APP),
         val("width", "340"),
         val("height", "400"),
+        flag("keep-size"),
         val("min-width", "320"),
         val("min-height", "230"),
         val("max-width", "480"),

@@ -10,7 +10,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::val;
 
 use crate::Daemon;
-use crate::controls::Side;
+use crate::controls::{Opening, Side};
 use crate::morph::Morph;
 use crate::window::{Area, Point, Size, Window};
 
@@ -210,8 +210,8 @@ impl Window {
 }
 
 /// Where the dock wants a window that is minimized
-struct Place {
-    area: Area,
+pub struct Place {
+    pub area: Area,
     /// The window stays visible there.
     shows: bool,
     /// Nobody sees it there, but someone shows what it looks like elsewhere.
@@ -240,9 +240,22 @@ fn within_dock(old: Shift, new: Shift, has_moved: bool, takes: Option<u32>) -> S
     }
 }
 
+/// A window of glass fades on its way to `to`, and doesn't get far.
+fn glides_down(frame: Area, to: Point) -> Shift {
+    let from = frame.center();
+    Shift {
+        x: (to.x - from.x) * 0.5,
+        y: (to.y - from.y) * 0.5,
+        scale: 0.6,
+        stretch: (1.0, 0.85),
+        opacity: 0.0,
+        ..Shift::default()
+    }
+}
+
 impl Daemon {
     /// A `dock-place` for a window, if a dock has made one
-    fn place_in_dock(&self, id: &str) -> Option<Place> {
+    pub fn place_in_dock(&self, id: &str) -> Option<Place> {
         let places = self.others.objects_of_type("dock-place").into_iter();
         let place = places.filter(|p| text(p, "window") == id).next_back()?;
         let value = |name| text(place, name).parse::<f64>().ok();
@@ -275,7 +288,15 @@ impl Daemon {
             return shift.follow(parent.frame(), window.frame());
         }
         let frame = window.frame();
-        if let Some(Place { area, shows, .. }) = self.place_in_dock(id) {
+        let place = self.place_in_dock(id);
+        if self.look.opening == Opening::Glass && !place.as_ref().is_some_and(|p| p.shows) {
+            let to = match &place {
+                Some(place) => place.area.center(),
+                None => self.edge_of_dock(id),
+            };
+            return glides_down(frame, to);
+        }
+        if let Some(Place { area, shows, .. }) = place {
             let (from, to) = (frame.center(), area.center());
             let width = area.size.w / frame.size.w.max(1.0);
             let height = area.size.h / frame.size.h.max(1.0);
@@ -288,7 +309,20 @@ impl Daemon {
                 ..Shift::default()
             };
         }
-        let Area { at, size } = self.screen(window.space);
+        let (from, to) = (frame.center(), self.edge_of_dock(id));
+        Shift {
+            x: to.x - from.x,
+            y: to.y - from.y,
+            scale: 0.1,
+            opacity: 0.0,
+            fades_late: true,
+            ..Shift::default()
+        }
+    }
+
+    /// The middle of the edge of the screen that the dock is at
+    fn edge_of_dock(&self, id: &str) -> Point {
+        let Area { at, size } = self.screen(self.windows[id].space);
         let Size { w, h } = size;
         let to = match self.dock_side() {
             Side::Left => Point { x: 0.0, y: h / 2.0 },
@@ -296,14 +330,9 @@ impl Daemon {
             Side::Right => Point { x: w, y: h / 2.0 },
             Side::Bottom => Point { x: w / 2.0, y: h },
         };
-        let from = frame.center();
-        Shift {
-            x: at.x + to.x - from.x,
-            y: at.y + to.y - from.y,
-            scale: 0.1,
-            opacity: 0.0,
-            fades_late: true,
-            ..Shift::default()
+        Point {
+            x: at.x + to.x,
+            y: at.y + to.y,
         }
     }
 
@@ -377,6 +406,7 @@ impl Daemon {
 
     /// Have all windows drawn where they should be now.
     pub fn move_views(&mut self, now: Instant) -> io::Result<()> {
+        let is_still = self.look.opening.is_still();
         for id in self.stack.clone() {
             let root = self.owner(&id);
             // Some are shown although they are minimized.
@@ -390,19 +420,23 @@ impl Daemon {
             let window = self.windows.get_mut(&id).expect("it is there");
             let was_gone = window.is_gone;
             let was_in_dock = window.in_dock;
+            let is_still = is_still && !fades;
             let was_moving = (window.growth.is_some(), window.morph.is_some());
             if fades || (window.minimized && !is_picked) {
                 window.has_faded = fades;
                 window.comes_at = None;
                 if draws && !fades {
                     (window.is_gone, window.gone_at) = (false, None);
+                } else if is_still {
+                    (window.is_gone, window.gone_at) = (true, None);
                 } else if !window.is_gone && window.gone_at.is_none() {
                     window.gone_at = Some(now + MOVES);
                 }
             } else {
                 window.gone_at = None;
                 if std::mem::take(&mut window.is_gone) {
-                    window.comes_at = Some(now + FRAME);
+                    let at = now + FRAME;
+                    window.comes_at = Some(window.comes_at.map_or(at, |comes| comes.max(at)));
                 }
             }
             window.in_dock = shows && window.minimized && !is_picked;
@@ -429,6 +463,7 @@ impl Daemon {
                 let takes = place.and_then(|p| p.takes);
                 shift = within_dock(window.shift, shift, has_moved, takes);
             }
+            let shift = window.paced(shift);
             let old = std::mem::replace(&mut window.shift, shift);
             if old != shift
                 || was_gone != is_gone
@@ -450,7 +485,8 @@ impl Daemon {
             let arrival = w.arrival.map(|(_, until)| until);
             let morph = w.morph.map(|m| m.next());
             let flash = w.flashes.map(|(_, at)| at);
-            [w.gone_at, w.comes_at, morph, growth, arrival, flash]
+            let pace = w.pace.map(|(_, until)| until);
+            [w.gone_at, w.comes_at, morph, growth, arrival, flash, pace]
         });
         let others = [
             self.back_fades,
@@ -460,6 +496,8 @@ impl Daemon {
             self.menu_opens(),
             self.buttons_hide(),
             self.handles_rest,
+            self.flights.next(),
+            self.identified.map(|(_, until)| until),
         ];
         windows.chain(others).flatten().min()
     }
@@ -473,6 +511,9 @@ impl Daemon {
             }
             if is_due(window.arrival.map(|(_, until)| until)) {
                 window.arrival = None;
+            }
+            if is_due(window.pace.map(|(_, until)| until)) {
+                window.pace = None;
             }
             if is_due(window.gone_at) {
                 (window.gone_at, window.is_gone) = (None, true);
@@ -494,6 +535,8 @@ impl Daemon {
             self.back_fades = None;
             self.fade_back()?;
         }
+        self.wake_flights(now)?;
+        self.wake_identified(now)?;
         self.wake_morphs(now)?;
         self.wake_overview(now);
         self.wake_switcher(now)?;

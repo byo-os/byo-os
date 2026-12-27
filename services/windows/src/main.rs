@@ -3,9 +3,13 @@
 //! Claims `app-window`: a window that people can move, resize and close. The app draws what
 //! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
 
+mod appmenu;
 mod controls;
+mod density;
 mod edges;
+mod flights;
 mod growth;
+mod identify;
 mod manager;
 mod menubar;
 mod morph;
@@ -37,12 +41,14 @@ use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 use byo_kit::keys::KeyStyle;
 
-use byo::tree::ObjectTree;
+use byo::tree::{ObjectState, ObjectTree};
 use byo_kit::objects::{is, text};
 use byo_kit::page::Parts;
 
 use controls::{Buttons, Look, Side, Use};
+use density::Density;
 use edges::{Course, Held, Pull};
+use flights::Way;
 use manager::{Manager, Peek};
 use overview::Overview;
 use signs::Signs;
@@ -50,7 +56,7 @@ use spaces::Spaces;
 use swipe::{Swipe, Thrown};
 use switcher::Switcher;
 use tiles::{Snap, Tile, by_key, towards};
-use window::{Area, BAR, Decorations, Edges, Mode, Point, Size, Window};
+use window::{Area, BAR, Decorations, Edges, Mode, Point, Shape, Size, Window};
 
 /// What other clients can ask for.
 const MESSAGES: [&str; 15] = [
@@ -72,12 +78,13 @@ const MESSAGES: [&str; 15] = [
 ];
 
 /// The objects of others that we have to know as they are
-const OTHERS: [&str; 6] = [
+const OTHERS: [&str; 7] = [
     "application",
     "reserve",
     "dock-place",
     "appearance",
     "display",
+    "theme",
     remote::KIND,
 ];
 
@@ -179,6 +186,8 @@ struct Daemon {
     told: HashMap<String, Vec<Prop>>,
     keys: KeyStyle,
     look: Look,
+    /// How large windows are in the theme
+    density: Density,
     /// The buttons of windows are on the right, as people have set it.
     is_right: bool,
     /// When there is a bar at the bottom of windows: `auto`, `always` or `never`
@@ -189,6 +198,9 @@ struct Daemon {
     opener: Option<String>,
     quits: u64,
     zooms: zoom::Zooms,
+    flights: flights::Flights,
+    /// How many screens show their number, and until when
+    identified: Option<(usize, Instant)>,
     proxies: proxy::Proxies,
     /// Files that no window shows yet
     opened: Vec<origin::Opened>,
@@ -255,6 +267,11 @@ impl Handler for Daemon {
                 {
                     tracing::warn!("can't write: {e}");
                 }
+                if has("theme")
+                    && let Err(e) = self.read_density()
+                {
+                    tracing::warn!("can't write: {e}");
+                }
                 if has("application")
                     && let Err(e) = self.read_icons()
                 {
@@ -310,12 +327,15 @@ impl Daemon {
             told: HashMap::new(),
             keys: KeyStyle::default(),
             look: Look::default(),
+            density: Density::default(),
             is_right: false,
             handle: "auto".into(),
             has_touch: false,
             opener: None,
             quits: 0,
             zooms: Default::default(),
+            flights: Default::default(),
+            identified: None,
             proxies: proxy::Proxies::default(),
             opened: Vec::new(),
             snap: Snap::default(),
@@ -612,13 +632,20 @@ impl Daemon {
         window.use_sheet_look();
         // Where the app wants it to be doesn't count, as with a sheet.
         window.is_placed &= !(is_new && window.is_dialog) || was_restored;
+        let answers_theme = window.answers_theme();
         // Nobody else wanted that, such as someone who drags an edge.
         let is_own_size = !is_new
             && was_placed
             && !was_asked
             && window.dragged.is_none()
             && window.mode == Mode::Floating
-            && window.size != old_size;
+            && window.size != old_size
+            && !answers_theme;
+        if is_own_size {
+            window.stop_following();
+        } else if is_new && !was_restored {
+            window.begin_to_follow();
+        }
         let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
         let mut size = None;
         let keeps_space = was_restored && {
@@ -644,10 +671,15 @@ impl Daemon {
             if !window.is_placed && window.mode == Mode::Floating {
                 size = self.place(id);
             } else if is_moved {
-                size = self.fit(id);
+                size = match is_new && !was_restored {
+                    true => self.fit_theme(id),
+                    false => self.fit(id),
+                };
+                self.see_whether_inside(id, size);
             } else if is_own_size {
                 size = self.fit(id);
                 self.keep_visible(id, old_size, size);
+                self.see_whether_inside(id, size);
             }
         }
         if was_restored {
@@ -758,7 +790,7 @@ impl Daemon {
                 self.write_position(&id)?;
             }
         }
-        Ok(())
+        self.stay_inside()
     }
 
     /// Where minimized windows go
@@ -771,6 +803,26 @@ impl Daemon {
     /// What is left for windows of the screen that a space is on
     fn free(&self, space: u64) -> Area {
         self.left_by(space, |_| true)
+    }
+
+    /// What is left for a window that has its frame around it, which is outside of where the window is
+    fn free_for(&self, window: &Window) -> Area {
+        let Area { at, size } = self.free(window.space);
+        if !window.has_frame() {
+            return Area { at, size };
+        }
+        let (side, top) = window.look.frame();
+        let bottom = window.look.frame_bottom();
+        Area {
+            at: Point {
+                x: at.x + side,
+                y: at.y + top,
+            },
+            size: Size {
+                w: (size.w - 2.0 * side).max(0.0),
+                h: (size.h - top - bottom).max(0.0),
+            },
+        }
     }
 
     /// What is left of it in the full screen
@@ -813,13 +865,17 @@ impl Daemon {
             true => (at.y + h - window.at.y).max(0.0),
             false => (h - window.bar()).max(0.0),
         };
-        let around = match window.is_box() && window.has_frame() {
-            true => 2.0 * window.look.frame_box(),
-            false => 0.0,
+        let look = &window.look;
+        let (around, over) = match window.has_frame() {
+            true if window.is_box() => (look.frame_box(), look.frame_box()),
+            // It hangs below the title bar of another one.
+            true if window.is_sheet() => (0.0, 0.0),
+            true => (look.frame().0, (look.frame().1 + look.frame_bottom()) / 2.0),
+            false => (0.0, 0.0),
         };
         Size {
-            w: (w - around).max(0.0),
-            h: (h - around).max(0.0),
+            w: (w - 2.0 * around).max(0.0),
+            h: (h - 2.0 * over).max(0.0),
         }
     }
 
@@ -941,8 +997,8 @@ impl Daemon {
 
     /// Find a place for a new window. Returns the size that it should get if it is too large.
     fn place(&mut self, id: &str) -> Option<Size> {
-        let new_size = self.fit(id);
-        let (free, bar) = (self.free(self.windows[id].space), self.windows[id].bar());
+        let new_size = self.fit_theme(id);
+        let (free, bar) = (self.free_for(&self.windows[id]), self.windows[id].bar());
         let size = new_size.unwrap_or(self.windows[id].size);
         let parent = self.windows[id].parent.clone();
         let parent = parent.and_then(|p| self.windows.get(&p));
@@ -964,12 +1020,14 @@ impl Daemon {
             x: limit(x, size.w, free.at.x, free.size.w),
             y: limit(y, size.h + bar, free.at.y, free.size.h),
         };
-        window.is_placed = true;
+        (window.is_placed, window.is_inside) = (true, true);
         new_size
     }
 
     fn destroy(&mut self, id: &str) -> io::Result<()> {
         self.saved.remove(id);
+        self.land(id)?;
+        self.fly_home(id);
         self.leave_full(id);
         let Some(window) = self.windows.remove(id) else {
             return Ok(());
@@ -1069,6 +1127,9 @@ impl Daemon {
         self.raise(id)?;
         if !shown.is_empty() {
             self.restack()?;
+            if shown.contains(&group) {
+                self.fly_back(&group, &shown);
+            }
         }
         for w in &shown {
             self.write_position(w)?;
@@ -1201,7 +1262,20 @@ impl Daemon {
                 false => self.place(id),
             };
             size = smaller.or(size);
+            self.keep_inside(id, size);
             self.windows.get_mut(id).expect("it is there").size = old;
+        }
+        if !was_full && mode != Mode::Fullscreen && self.can_morph(id) {
+            let window = &self.windows[id];
+            let Size { w, h } = size.unwrap_or(window.size);
+            let to = Area {
+                at: window.at,
+                size: Size {
+                    w,
+                    h: h + window.bar(),
+                },
+            };
+            self.fly(id, Way::Resizes, from, to);
         }
         self.start_morph(id, from, drawn);
         self.restack()?;
@@ -1228,7 +1302,12 @@ impl Daemon {
         // Its dialogs can't do without it.
         hidden.retain(|w| self.is_in(w, id) && !self.windows[w].minimized);
         let had_active = hidden.iter().any(|w| self.windows[w].active);
+        let now = Instant::now();
+        if hidden.contains(id) {
+            self.fly_away(id, self.seen(id, now));
+        }
         for w in &hidden {
+            self.set_pace(w, Duration::ZERO, now);
             let window = self.windows.get_mut(w).expect("it is there");
             window.minimized = true;
             window.active = false;
@@ -1406,7 +1485,15 @@ impl Daemon {
         let has_moved = drag.from.is_some_and(|from| from != drag.pointer);
         if has_moved {
             window.returns = None;
+            let size = window.wanted;
+            if was_resizing {
+                window.stop_following();
+            }
+            self.see_whether_inside(&id, size);
         }
+        let Some(window) = self.windows.get_mut(&id) else {
+            return Ok(());
+        };
         let snaps = !was_resizing && window.resizable && !window.is_dialog && has_moved;
         if snaps {
             let mode = self.end_snap(seat)?;
@@ -1433,6 +1520,11 @@ impl Daemon {
             "buttons" => self.is_right = value == "right",
             "handle" => value.clone_into(&mut self.handle),
             "menu-bars" => return self.use_menu_bars(value),
+            "spaces" => {
+                self.spaces.is_together = value == "together";
+                self.spaces.align();
+                return Ok(());
+            }
             _ => {
                 if let Some(corner) = name.strip_prefix("corner-") {
                     return self.set_corner(corner, value);
@@ -1455,9 +1547,17 @@ impl Daemon {
             dock: self.dock_side(),
             ..Look::read(appearance, self.is_right)
         };
+        if look.opening != self.look.opening {
+            self.end_flights()?;
+        }
         if look == self.look && self.windows.values().all(|w| w.look == look) {
             return Ok(());
         }
+        let with_opening = Look {
+            opening: look.opening,
+            ..self.look
+        };
+        let only_moves_change = self.look != look && with_opening == look;
         self.look = look;
         self.follow_menus()?;
         for id in self.stack.clone() {
@@ -1466,7 +1566,11 @@ impl Daemon {
                 continue;
             }
             let window = self.windows.get_mut(&id).expect("it is there");
+            let exit = window.exit();
             window.look = look;
+            if only_moves_change && window.exit() == exit {
+                continue;
+            }
             let is_overlay = window.decorations == Decorations::Overlay;
             self.write_position(&id)?;
             if is_overlay {
@@ -1506,7 +1610,11 @@ impl Daemon {
         let mode = window.mode;
         let size = match mode {
             _ if by == 0.0 || !is_known => None,
-            Mode::Floating => self.fit(id),
+            Mode::Floating => {
+                let size = self.fit_theme(id);
+                self.keep_inside(id, size);
+                size
+            }
             _ => window.arrange(whole, free),
         };
         self.read_icon(id);
@@ -1634,6 +1742,11 @@ impl Daemon {
         let is_primary = prop(props, "button").is_none_or(|b| b == "0");
         // The menu of the button for the size opens if one points at it for long enough.
         match (kind, part) {
+            (EventKind::PointerEnter, "maximize") if self.has_pressed_through(point(props)) => {
+                self.use_controls(id, |u| *u = Use::default())?;
+                self.press(id, "maximize", seat)?;
+                return Ok(Some(true));
+            }
             (EventKind::PointerEnter, "maximize") if !is_touch => {
                 self.expect_menu(Some(id), seat, false);
             }
@@ -2165,6 +2278,7 @@ fn main() {
                 +setting corner-top-right domain=windows key=corner-top-right default=none
                 +setting corner-bottom-left domain=windows key=corner-bottom-left default=none
                 +setting menu-bars domain=windows key=menu-bars default=""
+                +setting spaces domain=windows key=spaces default=separate
                 +setting corner-bottom-right domain=windows key=corner-bottom-right default=none
             )?;
             // Only there to know how large the screen is.

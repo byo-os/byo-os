@@ -37,6 +37,7 @@ other object:
 | `buttons`                   | Which there are, if not all of `"close,minimize,maximize"` |
 | `zoom=fill`                 | Its content is as large as it can be, such as a map or a terminal, so [Zoom](#zoom) fills the screen |
 | `shape`                     | With `decorations=none`: `rect` if it fills its whole size, or `alpha` if it has the shape of what is drawn. It gets a shadow and an outline like that. Without it, the app draws its own |
+| `keep-size`                 | Flag: its size is that of what is in it, such as the field of a game, so [themes](#sizes-in-themes) don't change it |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
 
 ## Sizes
@@ -179,7 +180,7 @@ them, everything is as described above:
 | `window-signs=dots`, `squares`, `boxes`, `arrows`, `blocks`, `wedges` or `strip` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. `arrows` and `blocks` touch the ends of the title bar, with triangles down and up, or a small and a large block, usually with `window-buttons=menu`. `wedges` are `squares` with a triangle and a bar for the full size. A `strip` hangs from the upper edge of the frame, and its buttons share the lines between them. All of these always show what they do. With `boxes`, the frame moves the window, too, and only its corners resize it |
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
 | `sheet-look=sheet`, `window` or `box` | What [sheets](#in-themes-without-sheets) are |
-| `window-animation=zoom`, `fade` or `none` | How windows come and go that aren't opened from an icon. With `zoom`, they also start and end a little smaller. That is also what they do if nothing says anything |
+| `window-animation=zoom`, `fade`, `glass`, `outlines`, `minimize-outlines`, `title` or `none` | How windows come and go, see [As themes want it](#as-themes-want-it). It is `zoom` if nothing says anything |
 | `window-zoom=fit` or `fill` | What the button for the size does, and two clicks on the title, see [Zoom](#zoom) |
 | `window-frame-corners=plain`, `notches` or `arms` | Marks at the corners of the frame, where it can be resized to both sides: lines across it, or two bars. They are only there to be seen |
 | `window-button-width`, `window-button-height`, `window-close-width` | Of squares and boxes, from 11 to 48 wide, 11 to 24 high, and lower than the title bar. The one that closes can be wider than the others, up to 64. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
@@ -226,6 +227,22 @@ The setting `buttons` still counts if a theme says nothing about buttons and sig
 | `snap`, `snap-picker`, `snap-tile` (`-other`, `-chosen`) | what is shown when someone drags a window to an edge |
 | `drag-file` | the file that someone drags out of a title bar |
 
+## Sizes in themes
+
+`width` and `height` are for our own sizes of text, buttons, rows and toolbars. If a theme has others, which is in the
+[`theme`](../../system/compositor/THEME.md) object, windows get smaller or larger with them, or there would be a lot of empty space. The width is about the size of text, and
+the height the mean of `font-size`, `control-size`, `item-size` and `toolbar-size`, from 0.6 to 1.5 times as much. The app hears of it as always, with `!configure`,
+and new windows are asked for that size when they open. If the theme changes, windows that are open do so, too, and are as before when it changes back.
+
+- That is only for windows whose size is still up to the app and the theme. As soon as someone drags an edge, or the app wants another size, it stays as it is.
+- Those that fill something get the other size when they don't any more.
+- Never smaller than `min-width` and `min-height`, nor larger than the screen.
+- `fixed` windows, a `picture`, dialogs that belong to a window, and those with `decorations=none` have the size that the app says, and so has one with the flag `keep-size`. That
+  is for windows whose content has a size in pixels.
+
+If all of a window was in the area that panels leave, it stays there: when there are more panels or larger ones, or when its title bar gets higher, it is moved, and gets
+smaller if nobody has resized it. One that someone has put halfway off the screen stays there. See `density.rs`.
+
 ## Menus in windows
 
 With `menu-bar=window` in the `appearance` object, a window has its [menus](../DESKTOP.md#menu-bars) in a row below its title bar. Titles
@@ -236,6 +253,12 @@ With `menu-bar-style=auto`, it depends on the window. If it has a toolbar of its
 bar, with a button for the menus. Others have a title bar and a row. An app can say `menus=bar` or `menus=button` in its `app-window` for what
 fits better. People have the last word: “Menu Bar” is at the end of what the button opens, and in the menu of the row (with the second
 button). It is remembered for each app, in the setting `menu-bars`.
+
+The menu with the name of the app isn't one of them, as desktops with menus in windows have none. What is in it is at the end of the others, after a
+line: Quit in File (or the first menu, if there is no File), Settings in Edit, About in Help, and what hides or shows windows in Window. Everything else is in a menu “Tools”, which
+is only there for that. A menu that is missing is made if it is needed. Behind a button, all of these are at the end of the menu with the titles. What the app has
+in its own menus already, such as “Exit”, isn't there twice. Apps don't have to know about this: the items are found by their names in `byo-menus`, by `standard`, and by
+their keys (`Ctrl+,` and `Ctrl+Q`), and still belong to whoever made them. See `appmenu.rs`.
 
 `.show-menu notes-app:notes seat=compositor:seat` opens the first menu of a window, such as after a key. The panel sends it.
 
@@ -400,6 +423,17 @@ the screen is there again, but for windows that someone has moved since then. Se
 The overview is on the screen that someone uses, and corners of the screen are those of the main one. Spaces fade instead of moving to the side,
 as there may be another screen.
 
+With `spaces=together` in the domain `windows` (`separate` by default), all screens change space at the same time: the first desktops of all of them are one set, and so are the
+second ones, and so on. All screens have as many desktops then, and show those of the same set. `.next-space`, swipes and the overview are still those of the screen that someone
+uses, and the others follow. Windows stay on their screen, also with `.to-space`. A window that gets the full screen has a space on its own screen only, next to its desktop, and
+the other ones go on showing theirs. One sees it again whenever one goes to that set. Adding or removing a desktop does that on all screens, and if a screen vanishes, its windows
+are in the same set on the main one.
+
+### Which one is which
+
+`.identify windows:manager` shows a card in the middle of each screen for 3 seconds, with its number and name. The main one is number 1, and the others are ordered by their IDs,
+as in Settings > Display, which has a button for it. Screens that nobody at the computer sees have none. See `identify.rs`.
+
 ## All windows at once
 
 What people do with all windows can be done by any program, as many of the keys for it belong to
@@ -418,6 +452,7 @@ something else, such as the Mac that the desktop runs on. There is one object th
 | `.show-desktop`     | Moves all windows out of the way, or back to exactly where they were |
 | `.next-space`, `.previous-space` | Goes to the space there                                 |
 | `.new-space`        | Adds a desktop, and goes there                                       |
+| `.identify`         | Shows the number and name of [each screen](#which-one-is-which) on it |
 | `.deactivate`       | Has no window be the active one, as someone uses the desktop. `byo-desktop` sends it |
 
 The flags `overview` and `desktop-shown` say what is shown now, and `title-bar-used` that someone uses the
@@ -460,6 +495,25 @@ have to do is to say the `path` of their windows at once. After 2 seconds, windo
 
 A window with a `from` of its own also goes back there. As the icon may be somewhere else by then, patch it before you
 destroy the window, in a batch of its own. That is how `byo-files` looks into files. See `origin.rs`.
+
+### As themes want it
+
+`window-animation` in the `appearance` object says how windows appear and vanish:
+
+| | |
+|---|---|
+| `zoom` | As described above. Windows that don't come from an icon fade, and start and end a little smaller |
+| `fade` | The same, but these only fade |
+| `glass` | They fade in while they get as large as they are, from 0.9 of that, and a bit lower at first, as if they were tilted. Closing them does the reverse. Minimized ones get smaller, and are gone halfway to the taskbar. Icons don't matter |
+| `outlines` | Four outlines follow each other from the icon to the window, which is there when they are. Closing and minimizing it does the reverse. Without an icon, a window opens and closes at once, and it is always maximized at once |
+| `minimize-outlines` | The same, but only for windows that are minimized or come back from that. Everything else happens at once |
+| `title` | A title bar flies from the window to its button in the taskbar, and back, and to where a window is maximized. Windows open and close at once |
+| `none` | Nothing moves |
+
+With the last four, windows themselves never move by themselves. The outlines and title bars are views in front of all windows (`flights.rs`), which nothing
+depends on: whatever happens meanwhile, a window is where it would be without them. A second flight of the same window ends the first one. With
+`reduced-motion`, `glass` is `fade`, and those with something that flies are `none`. Views can't be tilted, as only layers are in 3D, so `glass` only makes windows a bit
+less high than wide on the way.
 
 ## Zoom
 

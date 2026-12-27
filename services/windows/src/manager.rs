@@ -72,6 +72,10 @@ pub struct Manager {
     shown: Option<(String, bool)>,
     /// The window whose button for the menu was pressed, when, and where. A second press closes it.
     pressed: Option<(String, Instant, Point)>,
+    /// The menu is that of the button for the size.
+    is_at_size: bool,
+    /// When and where someone has pressed next to that menu. If it was at the button, that is pressed.
+    dismissed: Option<(Instant, Point)>,
     /// When they become dots again
     hides: Option<(String, Instant)>,
     /// The window in the full screen whose title bar the pointer is at
@@ -97,6 +101,7 @@ impl Daemon {
             "next-space" => self.step_space(1, seat)?,
             "previous-space" => self.step_space(-1, seat)?,
             "deactivate" => self.deactivate()?,
+            "identify" => self.identify()?,
             "new-space" => {
                 let space = self.add_desktop();
                 self.look_at_space(space, seat)?;
@@ -328,6 +333,14 @@ impl Daemon {
         all
     }
 
+    /// Whether the pointer is over the button for the size because a press there has closed its menu, which was above
+    /// everything.
+    pub fn has_pressed_through(&mut self, at: Point) -> bool {
+        self.manager.dismissed.take().is_some_and(|(since, point)| {
+            since.elapsed() < DOUBLE && (point.x - at.x).hypot(point.y - at.y) <= NEAR
+        })
+    }
+
     /// Open the menu of a window: at a point, or else at the button for its size.
     pub fn open_window_menu(&mut self, id: &str, seat: &str, at: Option<Point>) -> io::Result<()> {
         self.open_menu_at(id, seat, at.map_or(At::Size, At::Point))
@@ -342,6 +355,7 @@ impl Daemon {
 
     fn open_menu_at(&mut self, id: &str, seat: &str, at: At) -> io::Result<()> {
         self.manager.opens = None;
+        self.manager.is_at_size = at == At::Size;
         let id = self.owner(id);
         let part = |name: &str| format!("{}-{name}", self.windows[&id].prefix);
         let mut props = match at {
@@ -438,6 +452,10 @@ impl Daemon {
                 Emitter::new(&mut self.out).frame(|em| em.destroy("popup", MENU))?;
                 // Whoever presses the button again while its menu is open presses what is around that.
                 let (x, y) = (number(props, "x"), number(props, "y"));
+                self.manager.dismissed = x.zip(y).and_then(|(x, y)| {
+                    let is_at_size = self.manager.is_at_size;
+                    is_at_size.then(|| (Instant::now(), Point { x, y }))
+                });
                 if let Some((id, since, at)) = self.manager.pressed.take()
                     && let (Some(x), Some(y)) = (x, y)
                     && since.elapsed() < DOUBLE

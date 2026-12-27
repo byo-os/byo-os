@@ -270,6 +270,18 @@ impl Making<'_> {
         }
         desktops.sort_by_key(|s| number(s, "order"));
         let here = text(self.window, "space");
+        // Several screens can have one of the same name. This is about the one that the window is on.
+        let its = desktops.iter().find(|s| text(s, "number") == here);
+        let screen = its
+            .map(|s| text(s, "screen").to_owned())
+            .unwrap_or_default();
+        let on_it: Vec<_> = (desktops.iter())
+            .filter(|s| text(s, "screen") == screen)
+            .map(|s| text(s, "name").to_owned())
+            .collect();
+        desktops.retain(|s| {
+            text(s, "screen") == screen || !on_it.iter().any(|name| name == text(s, "name"))
+        });
         let is_full = text(self.window, "mode") == "fullscreen";
         let target = text(self.window, "window").to_owned();
         let to = |space: &str| {

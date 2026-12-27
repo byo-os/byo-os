@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 use byo::protocol::Prop;
 
 use crate::controls::Opening;
+use crate::flights::Way;
 use crate::views::{FRAME, Shift};
 use crate::window::{Area, Point, Size};
 use crate::{Daemon, prop};
@@ -18,6 +19,8 @@ const COUNTS: Duration = Duration::from_secs(2);
 const FADED: f64 = 0.95;
 /// The same for one that has nothing to do with an icon. One should hardly notice it.
 const USUAL: f64 = 0.97;
+/// One of glass: how large it is, how much lower, and how much less high besides
+const GLASS: (f64, f64, f64) = (0.9, 10.0, 0.95);
 
 /// Where a window comes from, and goes to when it is closed
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -52,6 +55,15 @@ impl Origin {
         let icon = match self {
             Self::Icon(icon) => icon,
             Self::Hidden => return faded,
+            // As if its upper edge were a bit further away
+            Self::Usual(Opening::Glass) => {
+                return Shift {
+                    y: GLASS.1,
+                    scale: GLASS.0,
+                    stretch: (1.0, GLASS.2),
+                    ..faded
+                };
+            }
             Self::Usual(opening) => {
                 let scale = if opening == Opening::Zoom { USUAL } else { 1.0 };
                 return Shift { scale, ..faded };
@@ -70,9 +82,11 @@ impl Origin {
 
     /// The same as classes for `exit`
     pub fn exit(self, frame: Area) -> Prop {
-        let Shift { x, y, scale, .. } = self.shift(frame);
+        let shift = self.shift(frame);
+        let (x, y) = (shift.x, shift.y);
+        let (width, height) = (shift.scale * shift.stretch.0, shift.scale * shift.stretch.1);
         let classes = format!(
-            "translate-x-[{x:.1}] translate-y-[{y:.1}] scale-x-[{scale:.4}] scale-y-[{scale:.4}] opacity-0"
+            "translate-x-[{x:.1}] translate-y-[{y:.1}] scale-x-[{width:.4}] scale-y-[{height:.4}] opacity-0"
         );
         Prop::val("exit", classes)
     }
@@ -150,17 +164,44 @@ impl Daemon {
         if !is_seen || !self.knows_screen() || !self.spaces.is_shown(window.space) {
             return;
         }
-        let is_still = window.is_wrapped() || self.look.opening == Opening::None;
+        let opening = self.look.opening;
+        let is_glass = opening == Opening::Glass && !window.is_wrapped();
+        let has_none = window.is_wrapped() || opening == Opening::None;
         let origin = window.origin.or_else(|| self.origin_of(id, now));
-        let usual = (!is_still).then_some(Origin::Usual(self.look.opening));
-        let origin = origin.or(usual);
+        let usual = (!has_none).then_some(Origin::Usual(opening));
+        if opening.is_still() {
+            return self.arrive_with_outlines(id, origin, now);
+        }
+        // Panes of glass don't care about icons.
+        let origin = origin.filter(|_| !is_glass).or(usual);
+        self.set_pace(id, Duration::ZERO, now);
         let Some(window) = self.windows.get_mut(id).filter(|_| origin.is_some()) else {
             return;
         };
         window.arrival = origin.map(|origin| (origin, now + FRAME));
         let shift = self.wanted_shift(id);
         if let Some(window) = self.windows.get_mut(id) {
-            window.shift = shift;
+            window.shift = window.paced(shift);
+        }
+    }
+
+    /// The window is there at once, or when the outlines that come out of an icon have become as large as it.
+    fn arrive_with_outlines(&mut self, id: &str, origin: Option<Origin>, now: Instant) {
+        let Some(Origin::Icon(icon)) = origin else {
+            return;
+        };
+        let frame = self.windows[id].frame();
+        let Some(takes) = self.fly(id, Way::Opens, icon, frame) else {
+            return;
+        };
+        self.set_pace(id, takes, now);
+        let usual = Origin::Usual(self.look.opening);
+        if let Some(window) = self.windows.get_mut(id) {
+            window.arrival = Some((usual, now + takes));
+        }
+        let shift = self.wanted_shift(id);
+        if let Some(window) = self.windows.get_mut(id) {
+            window.shift = window.paced(shift);
         }
     }
 }

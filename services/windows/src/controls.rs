@@ -10,7 +10,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
-use byo_kit::objects::{Object, text};
+use byo_kit::objects::{Object, is, text};
 
 use crate::signs::{Reach, STRIP_ASIDE, Signs};
 use crate::window::{BAR, Decorations, Mode, Window};
@@ -196,12 +196,22 @@ pub enum Sheets {
 /// How windows come and go, if they aren't opened from an icon
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Opening {
-    /// At once
+    /// At once, as nobody has said yet what someone wants. What has an icon still comes out of that.
     #[default]
     None,
+    /// Nothing moves at all.
+    Still,
     Fade,
     /// They also get a little larger or smaller.
     Zoom,
+    /// Outlines fly between icons and windows.
+    Outlines,
+    /// The same, but only for windows that are minimized, and come back from that
+    MinimizeOutlines,
+    /// A title bar flies between windows and the taskbar, or to where a window is maximized.
+    Title,
+    /// They fade while they come a bit closer, and go down to the taskbar.
+    Glass,
 }
 
 /// What is the same for the controls of all windows
@@ -362,6 +372,8 @@ impl Look {
     /// the setting counts.
     pub fn read(appearance: Option<&Object>, is_right: bool) -> Self {
         let value = |name| appearance.map_or("", |a| text(a, name));
+        // Someone wants less motion.
+        let is_calm = appearance.is_some_and(|a| is(a, "reduced-motion"));
         let signs = match value("window-signs") {
             "squares" => Signs::Squares,
             "boxes" => Signs::Boxes,
@@ -414,8 +426,14 @@ impl Look {
             // Until it is known what someone wants, nothing moves.
             opening: match value("window-animation") {
                 _ if appearance.is_none() => Opening::None,
-                "none" => Opening::None,
+                "none" => Opening::Still,
                 "fade" => Opening::Fade,
+                "glass" if is_calm => Opening::Fade,
+                "glass" => Opening::Glass,
+                "outlines" | "minimize-outlines" | "title" if is_calm => Opening::Still,
+                "outlines" => Opening::Outlines,
+                "minimize-outlines" => Opening::MinimizeOutlines,
+                "title" => Opening::Title,
                 _ => Opening::Zoom,
             },
             zoom: match value("window-zoom") {

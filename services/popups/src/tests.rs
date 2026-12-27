@@ -448,3 +448,38 @@ fn menus_are_torn_off() {
         "!close 0 w:q reason=dismissed",
     );
 }
+
+#[test]
+fn items_of_others_come_after_those_of_a_menu() {
+    let mut t = start();
+    let out = t.send(
+        "+menu m:app { +menu-item m:quit label=Quit }
+        +menu a:file { +menu-item a:new label=New }
+        +popup w:p menu=a:file x=20 y=40 seat=c:s {
+            +menu-item w:line type=separator
+            +menu-item w:quit type=item from=m:quit
+            +menu-item w:line2 type=separator
+            +menu-item w:gone type=item from=m:gone
+        }",
+    );
+    has(&out, "content=New");
+    has(&out, "content=Quit");
+    assert_eq!(t.popups.items(&t.popups.popups[0].levels[0]).len(), 3);
+    // Whoever has made it hears about it.
+    has(&t.send("!click 0 p1-l0-i2 seat=c:s"), "!activate 0 m:quit");
+
+    // The same in a submenu
+    let mut t = start();
+    t.send(
+        "+menu m:app { +menu-item m:quit label=Quit }
+        +menu a:file { +menu-item a:new label=New }
+        +popup w:p x=20 y=40 seat=c:s {
+            +menu-item w:more label=File type=menu from=a:file {
+                +menu-item w:quit type=item from=m:quit
+            }
+        }",
+    );
+    let out = t.send("!pointerenter 0 p1-l0-i0 seat=c:s");
+    has(&out, "content=New");
+    has(&out, "content=Quit");
+}

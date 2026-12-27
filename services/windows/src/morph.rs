@@ -186,6 +186,18 @@ impl Daemon {
 
     /// An app has drawn another size. `from` is where one saw the window before.
     pub fn morph_is_drawn(&mut self, id: &str, from: Area) {
+        let is_still = self.look.opening.is_still();
+        let Some(window) = self.windows.get_mut(id) else {
+            return;
+        };
+        if is_still && window.morph.take().is_some() {
+            // It is there now.
+            let shift = self.wanted_shift(id);
+            if let Some(window) = self.windows.get_mut(id) {
+                window.shift = shift;
+            }
+            return;
+        }
         let window = &self.windows[id];
         if window.morph.is_some() {
             let morph = Morph::starts(from, Instant::now(), window.is_transformed());
@@ -283,9 +295,12 @@ impl Daemon {
 
     pub fn wake_morphs(&mut self, now: Instant) -> io::Result<()> {
         let mut changed = Vec::new();
+        let is_still = self.look.opening.is_still();
         for (id, window) in &mut self.windows {
             let (is_picture, starts) = (window.is_picture, window.is_transformed());
             let new = window.morph.and_then(|m| m.after(now, is_picture, starts));
+            // Nothing moves in some themes.
+            let new = new.filter(|m| !is_still || matches!(m, Morph::Waits { .. }));
             if std::mem::replace(&mut window.morph, new) != new && !window.is_picture {
                 changed.push(id.clone());
             }

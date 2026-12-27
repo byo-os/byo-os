@@ -66,6 +66,8 @@ fn is_usable(item: &Object) -> bool {
 struct Level {
     /// The object with the items
     menu: String,
+    /// Another one whose own items come after those
+    after: Option<String>,
     /// What it is next to, once we know.
     anchor: Option<Rect>,
     size: Option<(f64, f64)>,
@@ -206,10 +208,23 @@ impl Popups {
 
     /// The items of a level. Lines that nothing is between are one, as apps hide what is there.
     fn items(&self, level: &Level) -> Vec<&Object> {
-        let menu = self.tree.get(&level.menu);
-        let items = menu.map(|m| byo_kit::bar::items(&self.tree, m));
+        let menus = [Some(&level.menu), level.after.as_ref()];
+        let menus = menus.into_iter().flatten();
+        let menus = menus.filter_map(|id| self.tree.get(id));
+        let items = menus.flat_map(|m| byo_kit::bar::items(&self.tree, m));
+        let items = items.filter_map(|item| match text(item, "type") {
+            // Whoever has made it may have removed it since.
+            "item" => {
+                let from = byo_kit::bar::whole(text(item, "from"), item);
+                let found = self.tree.get(&from)?;
+                let is_real = found.kind.as_type() == Some("menu-item")
+                    && !matches!(text(found, "type"), "item" | "items");
+                is_real.then_some(found)
+            }
+            _ => Some(item),
+        });
         let mut shown: Vec<&Object> = Vec::new();
-        for item in items.unwrap_or_default() {
+        for item in items {
             let is_line = |o: &Object| text(o, "type") == "separator";
             match (is(item, "alternate"), self.has_alt) {
                 (true, false) => continue,
@@ -301,6 +316,7 @@ impl Popups {
         };
         let at = at.map(|at| whole(&at));
         let menu = of("menu").map_or(id.clone(), whole);
+        let after = (menu != *id).then(|| id.clone());
         let bar = text(object, "bar").split_whitespace();
         let bar: Vec<_> = bar.map(|b| (whole(b), None)).collect();
         let window = of("window").map(whole);
@@ -319,6 +335,7 @@ impl Popups {
             seat: seat.clone(),
             levels: vec![Level {
                 menu: menu.clone(),
+                after,
                 anchor,
                 ..Level::default()
             }],
@@ -513,9 +530,12 @@ impl Popups {
         let Some(item) = item.filter(|i| opens && is_usable(i) && has_more(i)) else {
             return;
         };
-        let menu = match is_elsewhere(&item) {
-            true => byo_kit::bar::whole(text(&item, "from"), &item),
-            false => item.id,
+        let (menu, after) = match is_elsewhere(&item) {
+            true => {
+                let menu = byo_kit::bar::whole(text(&item, "from"), &item);
+                (menu, Some(item.id))
+            }
+            false => (item.id, None),
         };
         // Those that aren't items are always filled.
         let kind = self.tree.get(&menu).and_then(|m| m.kind.as_type());
@@ -524,6 +544,7 @@ impl Popups {
         }
         let deeper = Level {
             menu,
+            after,
             ..Level::default()
         };
         self.popup(number)

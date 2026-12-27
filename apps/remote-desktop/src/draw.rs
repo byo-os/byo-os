@@ -463,6 +463,7 @@ pub fn screen(viewer: &Viewer, page: &mut Page) {
         val("height", "740"),
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
+        flag("keep-size"),
         val("min-width", "420"),
         val("min-height", "320"),
     ];

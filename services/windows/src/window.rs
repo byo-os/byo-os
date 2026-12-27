@@ -9,9 +9,11 @@ use byo::protocol::Prop;
 
 pub use byo_kit::motion::Point;
 
+use crate::appmenu::AppItem;
 use crate::controls::Opening;
 use crate::controls::{Corners, Look, Sheets, Toolbars, Use};
 use crate::edges::Pull;
+use crate::flights::Pace;
 use crate::growth::Growth;
 use crate::menubar::{MenuTitle, Which};
 use crate::morph::Morph;
@@ -224,6 +226,16 @@ pub struct Window {
     pub is_picture: bool,
     /// It should be a sheet, if its parent is there.
     pub wants_sheet: bool,
+    /// The app says that its size has nothing to do with the theme.
+    pub keeps_size: bool,
+    /// The size that the app wanted, as long as the theme decides what becomes of that
+    pub usual: Option<Size>,
+    /// What it has become
+    pub followed: Option<Size>,
+    /// Where its content is as it had to be on the screen after the theme has changed, and where it was
+    pub pushed: Option<(Point, Point)>,
+    /// All of it is in the area that panels leave, and should stay there.
+    pub is_inside: bool,
     /// It is, so the theme decides what that looks like.
     pub is_sheet_of: bool,
     /// It would be a sheet, but the theme has windows or boxes for that.
@@ -304,6 +316,8 @@ pub struct Window {
     pub dock_at: Option<Area>,
     /// It gets larger or smaller.
     pub morph: Option<Morph>,
+    /// How it gets where it is until then, if the theme wants something else than usual
+    pub pace: Option<(Pace, Instant)>,
     /// It does so while it follows a pointer, which has dragged it out of the place that it filled.
     pub is_torn: bool,
     /// It is a sheet, and its window gets somewhere else bit by bit.
@@ -324,6 +338,8 @@ pub struct Window {
     pub in_overview: bool,
     /// The menus of its app, if it shows them itself, and which of them is open
     pub titles: Vec<MenuTitle>,
+    /// What is in the menu with the name of the app, which windows show at the end of others
+    pub app_items: Vec<AppItem>,
     /// What a `document-title` in its toolbar says
     pub document: Option<Document>,
     /// Whether the app wants them next to each other, and whether someone has chosen that for it
@@ -369,6 +385,11 @@ impl Window {
             resizable: true,
             is_picture: false,
             wants_sheet: false,
+            keeps_size: false,
+            usual: None,
+            followed: None,
+            pushed: None,
+            is_inside: false,
             is_sheet_of: false,
             is_dialog: false,
             own: Decorations::Bar,
@@ -412,6 +433,7 @@ impl Window {
             in_dock: false,
             dock_at: None,
             morph: None,
+            pace: None,
             is_torn: false,
             follows: false,
             is_wider: false,
@@ -422,6 +444,7 @@ impl Window {
             raises_on_click: false,
             in_overview: false,
             titles: Vec::new(),
+            app_items: Vec::new(),
             open_title: None,
             tab: 0.0,
             tab_width: 0.0,
@@ -455,6 +478,9 @@ impl Window {
         window.order = value("order") as i64;
         window.is_placed = !flag(saved, "unplaced");
         window.is_restored = window.is_placed;
+        let usual = number(saved, "usual-width").zip(number(saved, "usual-height"));
+        window.usual = usual.map(|(w, h)| Size { w, h });
+        window.is_inside = !flag(saved, "outside");
         window.old_bar = number(saved, "bar").filter(|_| window.is_placed);
         window
     }
@@ -495,6 +521,11 @@ impl Window {
         ] {
             props.push(Prop::val(name, format!("{value}")));
         }
+        if let Some(Size { w, h }) = self.usual {
+            props.push(Prop::val("usual-width", format!("{w}")));
+            props.push(Prop::val("usual-height", format!("{h}")));
+        }
+        props.extend((!self.is_inside).then(|| Prop::flag("outside")));
         props.extend(self.minimized.then(|| Prop::flag("minimized")));
         let returns = self.returns.as_ref();
         props.extend(returns.map(|r| Prop::val("returns", r.text())));
@@ -550,6 +581,7 @@ impl Window {
         self.wants_sheet = flag(props, "sheet") && self.parent.is_some();
         self.resizable = !flag(props, "fixed");
         self.is_picture = flag(props, "picture");
+        self.keeps_size = flag(props, "keep-size");
         self.modal = flag(props, "modal");
         self.has_heading = flag(props, "heading");
         self.fills = prop(props, "zoom") == Some("fill");
@@ -1211,15 +1243,17 @@ impl Window {
     }
 
     /// Where it goes when it is closed: what it was opened from, or just a bit further away
-    fn exit(&self) -> Option<Prop> {
+    pub fn exit(&self) -> Option<Prop> {
         if self.is_wrapped() {
             return None;
         }
-        let usual = match self.look.opening {
-            Opening::None => None,
-            opening => Some(Origin::Usual(opening)),
+        let origin = match self.look.opening {
+            Opening::None => self.origin,
+            opening if opening.is_still() => None,
+            Opening::Glass => Some(Origin::Usual(Opening::Glass)),
+            opening => self.origin.or(Some(Origin::Usual(opening))),
         };
-        Some(self.origin.or(usual)?.exit(self.frame()))
+        Some(origin?.exit(self.frame()))
     }
 
     pub fn write_position<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {

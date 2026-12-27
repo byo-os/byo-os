@@ -75,6 +75,7 @@ pub fn window(page: &mut Page) {
         number("width", SIZE.0),
         number("height", SIZE.1),
         number("min-width", LEAST.0),
+        flag("keep-size"),
         number("min-height", LEAST.1),
     ];
     let body = [

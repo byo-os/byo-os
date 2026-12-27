@@ -166,6 +166,8 @@ impl Daemon {
         if new == self.displays {
             return Ok(false);
         }
+        // Their numbers may be others now.
+        self.stop_identifying()?;
         let had_several = self.has_several();
         let old = std::mem::replace(&mut self.displays, new);
         self.has_other_scale |= self.has_several()
@@ -182,6 +184,7 @@ impl Daemon {
         for display in &self.displays {
             self.spaces.give_back(&display.key);
         }
+        self.spaces.align();
         let is_there = |key: &str| self.displays.iter().any(|d| d.key == key);
         let gone = self.spaces.screens();
         let gone: Vec<String> = gone.into_iter().filter(|key| !is_there(key)).collect();
@@ -259,7 +262,15 @@ impl Daemon {
             window.returns.get_or_insert(place);
             self.move_by(&id, by);
         }
-        if let Some(gone) = self.spaces.take_from(key, &main.key) {
+        if let Some(others) = self.spaces.merge(key, &main.key) {
+            for window in self.windows.values_mut() {
+                for space in [&mut window.space, &mut window.home] {
+                    if let Some((_, other)) = others.iter().find(|(gone, _)| gone == space) {
+                        *space = *other;
+                    }
+                }
+            }
+        } else if let Some(gone) = self.spaces.take_from(key, &main.key) {
             for window in self.windows.values_mut() {
                 for space in [&mut window.space, &mut window.home] {
                     if *space == gone {
@@ -296,7 +307,10 @@ impl Daemon {
                     // It has got the full screen since then, where it is now.
                     continue;
                 }
-                let desktop = self.spaces.desktop_near(self.spaces.shown_on(&display.key));
+                let desktop = match self.spaces.is_together {
+                    true => self.spaces.counterpart(window.space, &display.key),
+                    false => self.spaces.desktop_near(self.spaces.shown_on(&display.key)),
+                };
                 (window.space, window.home) = (desktop, desktop);
             }
             self.move_by(&id, minus(to, at));
@@ -416,7 +430,10 @@ impl Daemon {
         if to.key == self.display(space).key {
             return Ok(());
         }
-        let desktop = self.spaces.desktop_near(self.spaces.shown_on(&to.key));
+        let desktop = match self.spaces.is_together {
+            true => self.spaces.counterpart(space, &to.key),
+            false => self.spaces.desktop_near(self.spaces.shown_on(&to.key)),
+        };
         if self.spaces.is_full(space) {
             // Its space comes along.
             self.spaces.move_to(space, &to.key);

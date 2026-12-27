@@ -2,6 +2,7 @@
 //! gets its old size back the next time. The compositor knows how large that is, see `?measure` with `fit`.
 
 use super::*;
+use crate::flights::Way;
 
 /// Smaller differences don't count.
 const ABOUT: f64 = 2.0;
@@ -21,8 +22,8 @@ pub struct Zooms {
     next: u64,
     /// The windows that the compositor was asked about
     asked: HashMap<u64, String>,
-    /// Where they were, and what they became
-    zoomed: HashMap<String, (Area, Size)>,
+    /// Where they were, what they became, and the size that they had for the theme
+    zoomed: HashMap<String, (Area, Size, Option<Size>)>,
 }
 
 fn is_about(a: Size, b: Size) -> bool {
@@ -38,11 +39,17 @@ impl Daemon {
             return self.toggle_maximized(id);
         }
         let size = window.wanted.unwrap_or(window.size);
-        if let Some((old, zoomed)) = self.zooms.zoomed.remove(id)
+        if let Some((mut old, zoomed, usual)) = self.zooms.zoomed.remove(id)
             && is_about(size, zoomed)
         {
+            self.windows.get_mut(id).expect("it is there").usual = usual;
+            // The theme may be another one since.
+            if let Some(size) = self.size_in_theme(id) {
+                old.size = size;
+            }
             return self.set_area(id, old);
         }
+        let window = &self.windows[id];
         self.zooms.next += 1;
         self.zooms.asked.insert(self.zooms.next, id.to_owned());
         let content = format!("{}-content", window.prefix);
@@ -87,7 +94,10 @@ impl Daemon {
             y: shift(at.y, new.h + bar, free.at.y, free.size.h),
         };
         let old = Area { at, size };
-        self.zooms.zoomed.insert(id.clone(), (old, new));
+        let window = self.windows.get_mut(&id).expect("it is there");
+        let usual = window.usual;
+        window.stop_following();
+        self.zooms.zoomed.insert(id.clone(), (old, new, usual));
         self.set_area(
             &id,
             Area {
@@ -103,6 +113,14 @@ impl Daemon {
         let drawn = self.windows[id].frame().size;
         let window = self.windows.get_mut(id).expect("checked by the caller");
         window.at = to.at;
+        let frame = Area {
+            at: to.at,
+            size: Size {
+                w: to.size.w,
+                h: to.size.h + self.windows[id].bar(),
+            },
+        };
+        self.fly(id, Way::Resizes, from, frame);
         self.start_morph(id, from, drawn);
         self.write_position(id)?;
         self.save(id)?;

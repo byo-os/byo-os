@@ -1,6 +1,6 @@
 //! The menus of an app in its windows, if a theme or someone wants them there: next to each other below the
 //! title bar, or behind a button. They are ordinary `menu` objects, see "Menu bars" in `DESKTOP.md`, and `byo-popups` shows
-//! what is in them.
+//! what is in them. The menu with the name of the app isn't there, see [`appmenu`](crate::appmenu).
 
 use std::collections::BTreeMap;
 use std::io::{self, Write};
@@ -13,6 +13,7 @@ use byo_kit::objects::text;
 use byo_kit::out::val;
 use byo_kit::page::Page;
 
+use crate::appmenu::{self, AppItem, Shown};
 use crate::controls::{MENUS_BUTTON as SIDE, Menus};
 use crate::manager::seat_prop;
 use crate::window::{Decorations, Mode, Window, length};
@@ -35,8 +36,10 @@ const OBSERVED: [&str; 2] = ["menu", "menu-item"];
 pub struct MenuTitle {
     pub id: String,
     pub label: String,
-    /// It is what all apps have, with the name of the app.
+    /// It is what all apps have, with the name of the app. Windows don't show it, but what is in it.
     pub is_app: bool,
+    /// Which of those that are the same everywhere it is, such as `edit`
+    pub standard: String,
 }
 
 /// Which of the menus of a window is open
@@ -114,19 +117,21 @@ impl MenuBars {
         self.is_old = true;
     }
 
-    /// The menus of a window as they are now. `old` is what there was before, and `name` that of its app.
-    fn titles(&self, id: &str, app: &str, name: &str, old: &[MenuTitle]) -> Vec<MenuTitle> {
+    /// The menus of a window as they are now, and what is in that of the app. `name` is that of its app.
+    fn titles(&self, id: &str, window: &Window, name: &str) -> (Vec<MenuTitle>, Vec<AppItem>) {
+        let (app, old) = (window.app.as_str(), &window.titles[..]);
         let title = |t: bar::Title| MenuTitle {
-            id: t.id.clone(),
             label: t.label.to_owned(),
             is_app: t.is_app,
+            standard: text(t.object, "standard").to_owned(),
+            id: t.id,
         };
         let new = bar::titles_of(&self.tree, id, app).into_iter();
         let new: Vec<_> = new.map(title).collect();
         // Only the window that one uses has the standard ones. The others look as they did when they were that.
         let has_standard = |titles: &[MenuTitle]| titles.iter().any(|t| t.is_app);
         match (has_standard(&new), has_standard(old)) {
-            (false, true) => old.to_vec(),
+            (false, true) => (old.to_vec(), window.app_items.clone()),
             // Nobody has used it since windows have menus.
             (false, false) if !name.is_empty() => {
                 let all = bar::titles_before(&self.tree, id, app).into_iter();
@@ -144,15 +149,20 @@ impl MenuBars {
                             id,
                             label,
                             is_app: true,
+                            standard: "app".to_owned(),
                         },
                     );
                 }
                 for title in all.iter_mut().filter(|t| t.is_app) {
                     title.label = name.to_owned();
                 }
-                all
+                let items = appmenu::items_before(&self.tree, &all);
+                (all, items)
             }
-            _ => new,
+            _ => {
+                let items = appmenu::items(&self.tree, &new);
+                (new, items)
+            }
         }
     }
 }
@@ -164,22 +174,54 @@ fn is_name(app: &str) -> bool {
 }
 
 /// How many titles fit into a row, which is known well enough without measuring text. `high` is how high the row is.
-fn fitting(titles: &[MenuTitle], width: f64, high: f64) -> usize {
+fn fitting(titles: &[Shown], width: f64, high: f64) -> usize {
     let letter = high / 3.0;
-    let of = |title: &MenuTitle| title.label.chars().count() as f64 * letter + 2.0 * letter;
+    let of = |title: &Shown| title.label.chars().count() as f64 * letter + 2.0 * letter;
     let all: f64 = titles.iter().map(of).sum();
     if all <= width {
         return titles.len();
     }
     let mut left = width - 4.0 * letter;
-    let fits = |title: &&MenuTitle| {
+    let fits = |title: &&Shown| {
         left -= of(title);
         left >= 0.0
     };
     titles.iter().take_while(fits).count()
 }
 
+/// What is in a popup of ours: the ID of an item, and which other one it stands for. Lines stand for nothing.
+type Extra = (String, Option<String>);
+
+/// Items of the menu of the app in the popup or item `parent`, with a line before each group
+fn extras(parent: &str, groups: &[Vec<String>]) -> Vec<Extra> {
+    let mut all = Vec::new();
+    for (g, group) in groups.iter().enumerate() {
+        all.push((format!("{parent}-line{g}"), None));
+        let of = |(i, from): (usize, &String)| (format!("{parent}-app{g}-{i}"), Some(from.clone()));
+        all.extend(group.iter().enumerate().map(of));
+    }
+    all
+}
+
+fn put_extras(page: &mut Page, all: &[Extra]) {
+    for (id, from) in all {
+        let props = match from {
+            Some(from) => vec![val("type", "item"), val("from", from.clone())],
+            None => vec![val("type", "separator")],
+        };
+        page.put("menu-item", id, &props);
+    }
+}
+
 impl Window {
+    /// The titles that it shows. That of the app isn't one of them, but what is in it has other places.
+    fn shown_menus(&self) -> Vec<Shown> {
+        match self.menus() {
+            Menus::Button => appmenu::in_button(&self.titles, &self.app_items).0,
+            _ => appmenu::in_row(&self.titles, &self.app_items),
+        }
+    }
+
     /// How this one has its menus. Without a toolbar of its own, there is nothing that a row would be in the way of.
     fn menus(&self) -> Menus {
         let is_row = self.chosen_menu_bar.or(self.wants_menu_bar);
@@ -226,10 +268,10 @@ impl Window {
         self.has_shown_row() || self.has_menus_button()
     }
 
-    /// How many titles there are in the row
-    fn shown_titles(&self) -> usize {
+    /// How many of these titles there are in the row
+    fn count_shown(&self, titles: &[Shown]) -> usize {
         match self.menus() {
-            Menus::Rows => fitting(&self.titles, self.drawn().w, self.look.menus_height()),
+            Menus::Rows => fitting(titles, self.drawn().w, self.look.menus_height()),
             _ => 0,
         }
     }
@@ -251,7 +293,6 @@ impl Window {
         name: &str,
         which: Which,
         label: &str,
-        is_app: bool,
     ) -> io::Result<()> {
         let id = format!("{}-{name}", self.prefix);
         let props = [
@@ -259,8 +300,7 @@ impl Window {
             val("events", "pointerdown"),
         ];
         em.upsert_with("view", &id, &props, |em| {
-            let weight = if is_app { " font-semibold" } else { "" };
-            let class = format!("text-sm whitespace-nowrap{weight} skin-menu-bar-label");
+            let class = "text-sm whitespace-nowrap skin-menu-bar-label";
             let text = [val("content", label), val("class", class)];
             em.upsert("text", &format!("{id}text"), &text)?;
             let sign = [val("class", "shrink-0 skin-pulldown-sign")];
@@ -282,13 +322,14 @@ impl Window {
             val("events", "pointerdown"),
         ];
         em.upsert_with("view", &format!("{}-{MENUS}", self.prefix), &props, |em| {
-            let shown = self.shown_titles();
-            for (n, title) in self.titles.iter().take(shown).enumerate() {
+            let titles = self.shown_menus();
+            let shown = self.count_shown(&titles);
+            for (n, title) in titles.iter().take(shown).enumerate() {
                 let name = format!("{MENUS}{n}");
-                self.draw_title(em, &name, Which::Title(n), &title.label, title.is_app)?;
+                self.draw_title(em, &name, Which::Title(n), &title.label)?;
             }
-            match shown < self.titles.len() {
-                true => self.draw_title(em, MORE, Which::Rest, "»", false),
+            match shown < titles.len() {
+                true => self.draw_title(em, MORE, Which::Rest, "»"),
                 false => Ok(()),
             }
         })
@@ -335,9 +376,10 @@ impl Window {
         if !self.has_shown_row() {
             return Ok(());
         }
-        let shown = self.shown_titles();
+        let all = self.shown_menus();
+        let shown = self.count_shown(&all);
         let titles = (0..shown).map(|n| (format!("{MENUS}{n}"), Which::Title(n)));
-        let more = (shown < self.titles.len()).then(|| (MORE.to_owned(), Which::Rest));
+        let more = (shown < all.len()).then(|| (MORE.to_owned(), Which::Rest));
         for (name, which) in titles.chain(more) {
             let class = [val("class", self.menu_title_class(which))];
             em.patch("view", &format!("{}-{name}", self.prefix), &class)?;
@@ -360,6 +402,7 @@ impl Daemon {
             self.bars.tree = ObjectTree::new();
             for window in self.windows.values_mut() {
                 window.titles.clear();
+                window.app_items.clear();
             }
         }
         Emitter::new(&mut self.out).frame(|em| match follows {
@@ -377,16 +420,22 @@ impl Daemon {
         if !std::mem::take(&mut self.bars.is_old) || !self.bars.follows {
             return Ok(());
         }
-        for id in &self.stack {
-            let name = self.app_of(id).map_or("", |app| text(app, "name"));
-            let window = &self.windows[id];
-            let titles = self.bars.titles(id, &window.app, name, &window.titles);
-            if titles == window.titles {
+        for id in self.stack.clone() {
+            let name = self.app_of(&id).map_or("", |app| text(app, "name"));
+            let window = &self.windows[&id];
+            let (titles, items) = self.bars.titles(&id, window, name);
+            if titles == window.titles && items == window.app_items {
                 continue;
             }
-            let window = self.windows.get_mut(id).expect("it was there");
-            window.titles = titles;
-            if !window.has_shown_row() {
+            let before = window.shown_menus();
+            let window = self.windows.get_mut(&id).expect("it was there");
+            (window.titles, window.app_items) = (titles, items);
+            let labels =
+                |all: &[Shown]| -> Vec<String> { all.iter().map(|t| t.label.clone()).collect() };
+            let after = window.shown_menus();
+            let is_same = labels(&before) == labels(&after);
+            if is_same || !window.has_shown_row() {
+                self.refresh_app_menu(&id, &before, &after)?;
                 continue;
             }
             let part = |name: &str| format!("{}-{name}", window.prefix);
@@ -396,8 +445,50 @@ impl Daemon {
                     window.draw_menus_row(em)
                 })
             })?;
+            self.refresh_app_menu(&id, &before, &after)?;
         }
         Ok(())
+    }
+
+    /// The menus of a window have changed while one of them may be open.
+    fn refresh_app_menu(&mut self, id: &str, before: &[Shown], after: &[Shown]) -> io::Result<()> {
+        let open = self.bars.open.as_ref().filter(|(window, _)| window == id);
+        // Those behind something else name the menus that they open, which are still there.
+        let Some(&(_, Which::Title(n))) = open else {
+            return Ok(());
+        };
+        let Some(old) = before.get(n) else {
+            return Ok(());
+        };
+        if after
+            .get(n)
+            .is_some_and(|new| (&new.id, &new.label) == (&old.id, &old.label))
+        {
+            let popup = Which::Title(n).popup();
+            let (old, new) = (
+                extras(&popup, &old.groups),
+                extras(&popup, &after[n].groups),
+            );
+            if old == new {
+                return Ok(());
+            }
+            let mut page = Page::new(());
+            put_extras(&mut page, &new);
+            return Emitter::new(&mut self.out).frame(|em| {
+                for (id, _) in old
+                    .iter()
+                    .filter(|(id, _)| new.iter().all(|(i, _)| i != id))
+                {
+                    em.destroy("menu-item", id)?;
+                }
+                em.patch_with("popup", &popup, &[] as &[Prop], |em| em.raw(&page.commands))
+            });
+        }
+        let seat = self.windows[id].seat.clone();
+        match after.iter().position(|t| t.label == old.label) {
+            Some(to) => self.open_app_menu(id, Which::Title(to), &seat),
+            None => self.close_app_menu(),
+        }
     }
 
     /// Have a row instead of a button in the windows of an app, or the other way around.
@@ -429,6 +520,8 @@ impl Daemon {
                 self.build_again(&id, self.look)?;
             }
         }
+        // A button and a row don't have the same titles.
+        self.bars.is_old |= self.bars.follows;
         Ok(())
     }
 
@@ -450,7 +543,7 @@ impl Daemon {
         let Some(window) = self.windows.get(&id).filter(|w| w.shows_menus()) else {
             return Ok(false);
         };
-        let which = match window.shown_titles() {
+        let which = match window.count_shown(&window.shown_menus()) {
             0 => Which::Rest,
             _ => Which::Title(0),
         };
@@ -461,7 +554,8 @@ impl Daemon {
     fn open_app_menu(&mut self, id: &str, which: Which, seat: &str) -> io::Result<()> {
         self.close_app_menu()?;
         let window = &self.windows[id];
-        let shown = window.shown_titles();
+        let titles = window.shown_menus();
+        let shown = window.count_shown(&titles);
         let part = |name: String| format!("{}-{name}", window.prefix);
         let rest = match window.has_menus_button() {
             true => MENUS_BUTTON,
@@ -470,17 +564,19 @@ impl Daemon {
         let mut props = Vec::new();
         match which {
             Which::Title(n) => {
-                let Some(title) = window.titles.get(n).filter(|_| n < shown) else {
+                let Some(title) = titles.get(n).filter(|_| n < shown) else {
                     return Ok(());
                 };
-                props.push(val("menu", title.id.clone()));
+                if !title.id.is_empty() {
+                    props.push(val("menu", title.id.clone()));
+                }
                 props.push(val("at", part(format!("{MENUS}{n}"))));
             }
             Which::Rest => props.push(val("at", part(rest.to_owned()))),
             Which::Choice => props.push(val("at", part(MENUS.to_owned()))),
         }
         if shown > 0 {
-            let more = (shown < window.titles.len()).then(|| MORE.to_owned());
+            let more = (shown < titles.len()).then(|| MORE.to_owned());
             let all = (0..shown).map(|n| format!("{MENUS}{n}")).chain(more);
             let all: Vec<_> = all.map(part).collect();
             props.push(val("bar", all.join(" ")));
@@ -490,14 +586,28 @@ impl Daemon {
         let popup = which.popup();
         let mut page = Page::new(());
         page.put_with("popup", &popup, &props, |page| {
-            let rest = window.titles.iter().enumerate().skip(shown);
+            if let Which::Title(n) = which {
+                put_extras(page, &extras(&popup, &titles[n].groups));
+            }
+            let rest = titles.iter().enumerate().skip(shown);
             for (n, title) in rest.filter(|_| which == Which::Rest) {
-                let props = [
-                    val("label", title.label.clone()),
-                    val("type", "menu"),
-                    val("from", title.id.clone()),
-                ];
-                page.put("menu-item", &format!("{popup}-{n}"), &props);
+                let mut props = vec![val("label", title.label.clone())];
+                if !title.id.is_empty() {
+                    props.extend([val("type", "menu"), val("from", title.id.clone())]);
+                }
+                let id = format!("{popup}-{n}");
+                let extras = extras(&id, &title.groups);
+                match extras.is_empty() {
+                    true => page.put("menu-item", &id, &props),
+                    false => page.put_with("menu-item", &id, &props, |page| {
+                        put_extras(page, &extras);
+                    }),
+                }
+            }
+            let is_button = window.menus() == Menus::Button;
+            if is_button && which == Which::Rest {
+                let (_, groups) = appmenu::in_button(&window.titles, &window.app_items);
+                put_extras(page, &extras(&popup, &groups));
             }
             let has_change = which == Which::Choice || which == Which::Rest && shown == 0;
             if !has_change || !window.can_change_menus() {
@@ -589,10 +699,10 @@ mod tests {
 
     #[test]
     fn as_many_as_fit() {
-        let title = |label: &str| MenuTitle {
+        let title = |label: &str| Shown {
             id: String::new(),
             label: label.into(),
-            is_app: false,
+            groups: Vec::new(),
         };
         let titles = ["File", "Edit", "View", "Window"].map(title);
         // 48 for each, and 64 for the last one

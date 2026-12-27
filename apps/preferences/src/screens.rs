@@ -14,10 +14,14 @@ use crate::display::{self, Real};
 use crate::parts::{button, card, card_with_note, plain_row, row, select, wide_row};
 use crate::settings::Settings;
 
-pub const OBSERVED: &str = "screen";
+/// The displays, and `byo-windows`, which shows their numbers on them
+pub const OBSERVED: &str = "screen,window-manager";
 
 /// The setting, by its domain and key
 const SETTING: &str = "display-screens";
+
+/// Whether all of them change spaces at the same time, which `byo-windows` reads
+const SPACES: &str = "windows-spaces";
 
 /// How large the picture of all of them is
 const CANVAS: (f64, f64) = (300.0, 180.0);
@@ -34,6 +38,10 @@ pub struct Displays {
     /// Where they are, the main one first, or where they will be in a moment. They have the keys of the screens.
     places: Vec<(String, Place)>,
     drag: Option<Drag>,
+    /// The value of [`SPACES`], or nothing if nobody has changed it
+    spaces: String,
+    /// The object of `byo-windows`, which can show the numbers
+    manager: Option<String>,
 }
 
 struct Drag {
@@ -121,13 +129,30 @@ fn store(all: &[Wanted], settings: &mut Settings, out: &SharedOut) {
 impl Displays {
     /// Returns whether it was about them.
     pub fn update(&mut self, command: &Command) -> bool {
+        match command {
+            Command::Upsert { kind, id, .. } if &**kind == "window-manager" => {
+                return self.manager.replace(id.to_string()).is_none();
+            }
+            Command::Destroy { kind, .. } if &**kind == "window-manager" => {
+                return self.manager.take().is_some();
+            }
+            // The settings hear of it, too.
+            Command::Event {
+                kind, id, props, ..
+            } if kind.as_str() == "change" && id.ends_with(&format!("set-{SPACES}")) => {
+                self.spaces = get(props, "value").unwrap_or_default().to_owned();
+                return false;
+            }
+            _ => {}
+        }
         if !self.known.apply(command) {
             return false;
         }
         // Those that someone else sees aren't here.
         let main = self.known.main().map(|s| s.id.clone());
         let mut own: Vec<_> = self.known.iter().filter(|s| s.of.is_none()).collect();
-        own.sort_by_key(|s| Some(&s.id) != main.as_ref());
+        // `byo-windows` numbers them in the same way.
+        own.sort_by_key(|&s| (Some(&s.id) != main.as_ref(), s.key()));
         self.places = own.iter().map(|s| (s.key().to_owned(), s.place)).collect();
         self.drag = None;
         true
@@ -167,6 +192,32 @@ impl Displays {
                     let main = &self.places[0].0;
                     select("screens-main", &options.join("\n"), main, page);
                 });
+                row(
+                    "windows-spaces-r",
+                    "Spaces",
+                    "Shared ones switch on all displays at once",
+                    page,
+                    |page| {
+                        let options = "separate=Separate\ntogether=Shared";
+                        let value = match self.spaces.as_str() {
+                            "together" => "together",
+                            _ => "separate",
+                        };
+                        select(&format!("opt-{SPACES}"), options, value, page);
+                    },
+                );
+                if self.manager.is_some() {
+                    let note = "Shows the number and name of each display on it";
+                    row(
+                        "screens-identify-r",
+                        "Display numbers",
+                        note,
+                        page,
+                        |page| {
+                            button("screens-identify", "Identify", "default", page);
+                        },
+                    );
+                }
             });
         }
         if self.known.iter().any(|s| s.is_window) {
@@ -206,6 +257,8 @@ impl Displays {
                                          border-line pointer-events-none";
                             page.view(&format!("{id}-bar"), class, |_| ());
                         }
+                        let class = "text-lg font-semibold text-fg pointer-events-none";
+                        page.text(&format!("{id}-number"), &(i + 1).to_string(), class);
                         let class = "max-w-full truncate px-1 text-xs text-fg pointer-events-none";
                         page.text(&format!("{id}-name"), self.name(key), class);
                     });
@@ -320,6 +373,17 @@ impl Displays {
                 }
                 return true;
             }
+            ("press", "screens-identify") => {
+                if let Some(manager) = &self.manager {
+                    out.batch(|em| em.message("identify", manager, &[]));
+                }
+                return true;
+            }
+            // Whoever keeps the settings changes it.
+            ("change", id) if id.strip_prefix("opt-") == Some(SPACES) => {
+                value.clone_into(&mut self.spaces);
+                return false;
+            }
             ("change", "screens-main") => {
                 let Some(at) = self.places.iter().position(|(key, _)| key == value) else {
                     return true;
@@ -432,6 +496,39 @@ mod tests {
                 .drag("pointerdown", "other", &[], &mut Settings::default(), &out)
                 .is_none()
         );
+    }
+
+    #[test]
+    fn numbers_and_spaces() {
+        let (out, take) = test_out();
+        let (mut displays, mut settings) = (two(), Settings::default());
+        let draw = |displays: &Displays| {
+            let mut page = Page::new(());
+            displays.draw(&mut page);
+            String::from_utf8(page.commands).unwrap()
+        };
+        let drawn = draw(&displays);
+        assert!(
+            drawn.contains("screen-box-dp-2-number content=2"),
+            "{drawn}"
+        );
+        // Nobody could show them.
+        assert!(!drawn.contains("screens-identify"));
+        let manager = parse("+window-manager w:manager").unwrap();
+        assert!(displays.update(&manager[0]) && !displays.update(&manager[0]));
+        assert!(draw(&displays).contains("+button screens-identify"));
+        assert!(displays.event("press", "screens-identify", &[], &mut settings, &out));
+        assert!(take().contains(".identify w:manager"));
+
+        let value = [val("value", "together")];
+        let id = "opt-windows-spaces";
+        assert!(!displays.event("change", id, &value, &mut settings, &out));
+        assert!(settings.event("change", id, &value, &out));
+        assert!(take().contains(".set set-windows-spaces value=together"));
+        assert!(draw(&displays).contains("value=together"));
+        let change = parse("!change 0 set-windows-spaces value=separate").unwrap();
+        assert!(!displays.update(&change[0]));
+        assert!(!draw(&displays).contains("value=together"));
     }
 
     #[test]

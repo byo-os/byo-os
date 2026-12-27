@@ -468,6 +468,7 @@ impl Terminal {
             val("zoom", "fill"),
             val("width", size.0.to_string()),
             val("height", size.1.to_string()),
+            flag("keep-size"),
             val("min-width", "240"),
             val("min-height", "120"),
         ];

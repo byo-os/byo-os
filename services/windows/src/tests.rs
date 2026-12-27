@@ -1297,6 +1297,25 @@ fn messages_for_all_windows() {
 }
 
 #[test]
+fn a_press_on_the_button_counts_although_its_menu_is_open() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=200");
+    t.pointer("pointerenter", "app_-a-maximize", 300, 170);
+    has(&t.later(1100), "+popup window-menu ");
+    // The menu is above everything.
+    t.send("!close 0 windows:window-menu reason=dismissed x=300 y=170");
+    let out = t.pointer("pointerenter", "app_-a-maximize", 300, 170);
+    has(&out, "?measure");
+
+    // Pressed somewhere else, it only closes.
+    t.pointer("pointerenter", "app_-a-maximize", 300, 170);
+    has(&t.later(1100), "+popup window-menu ");
+    t.send("!close 1 windows:window-menu reason=dismissed x=700 y=500");
+    let out = t.pointer("pointerenter", "app_-a-maximize", 300, 170);
+    assert!(!out.contains("?measure"), "{out}");
+}
+
+#[test]
 fn the_desktop_is_in_front() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300");
@@ -1651,10 +1670,10 @@ fn windows_that_fill_something_get_another_size_with_a_theme() {
     let place = t.window("a").floating.0;
     assert_eq!((place.x, place.y), (100.0, 174.0));
 
-    // One at the top can't go further up, so its content goes down, once.
+    // One at the top can't go further up, so its content goes down, once, by the frame and the title bar.
     let mut t = Test::new();
     t.open("b", "width=400 height=300 x=100 y=0 decorations=overlay");
-    for y in [26.0, 26.0] {
+    for y in [30.0, 30.0] {
         t.send(&format!("+appearance settings:look {SQUARES}"));
         assert_eq!(t.window("b").content().y, y);
         t.send("-appearance settings:look");
@@ -2482,6 +2501,62 @@ fn menus_in_windows() {
     assert_eq!(t.window("a").usual_bar(), 0.0);
 }
 
+const STANDARD: &str = "+menu m:app window=app:a standard=app label=Notes {
+        +menu-item m:app-about label='About Notes'
+        +menu-item m:app-start-0 label=Settings… shortcut='Ctrl+,'
+        +menu-item m:app-hide label='Hide Notes'
+        +menu-item m:app-quit label='Quit Notes'
+    }
+    +menu m:edit window=app:a standard=edit label=Edit
+    +menu m:window window=app:a standard=window label=Window
+    +menu m:help window=app:a standard=help label=Help";
+
+#[test]
+fn the_menu_of_the_app_is_in_the_others() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look menu-bar=window");
+    t.open("a", "width=600 height=300 x=100 y=200");
+    t.send(APP_MENUS);
+    let out = t.send(STANDARD);
+    // File, Edit, View, Window and Help
+    has(&out, "+view app_-a-menus4 ");
+    assert!(!out.contains("-menus5") && !out.contains("=Notes"), "{out}");
+    let out = t.pointer("pointerdown", "app_-a-menus0", 110, 190);
+    has(&out, "+popup app-menu-0 menu=app:file ");
+    has(&out, "+menu-item app-menu-0-line0 type=separator");
+    has(
+        &out,
+        "+menu-item app-menu-0-app0-0 type=item from=m:app-quit",
+    );
+    // What comes while it is open
+    let out = t.send("@menu m:app { +menu-item m:app-own-0 label=Sync }");
+    has(&out, "content=Tools");
+    let out = t.send("@menu-item app:file { +menu-item app:exit label=Exit }");
+    has(&out, "-menu-item app-menu-0-app0-0");
+    t.send("!close 0 app-menu-0");
+    let out = t.pointer("pointerdown", "app_-a-menus3", 110, 190);
+    has(&out, "+popup app-menu-3 at=");
+    has(&out, "type=item from=m:app-own-0");
+    // It looks the same while others are used.
+    t.send("-menu m:app -menu m:edit -menu m:window -menu m:help");
+    assert_eq!(t.window("a").app_items.len(), 4);
+
+    let mut t = Test::new();
+    t.send("+appearance settings:look menu-bar=window menu-bar-style=button");
+    t.open(
+        "a",
+        "width=600 height=300 decorations=overlay bar-height=44",
+    );
+    t.send(&format!("{APP_MENUS} {STANDARD}"));
+    let out = t.pointer("pointerdown", "app_-a-menusbutton", 110, 190);
+    has(&out, "label=Help type=menu from=m:help");
+    has(
+        &out,
+        "+menu-item app-menu-more-app2-1 type=item from=m:app-quit",
+    );
+    assert!(!out.contains("from=m:app\n") && !out.contains("from=m:app "));
+}
+
 #[test]
 fn menus_depend_on_the_window() {
     let mut t = Test::new();
@@ -2544,4 +2619,242 @@ fn menus_behind_a_button() {
     has(&t.send("!close 0 app-menu-more"), "-popup app-menu-more");
     let out = t.send("+appearance settings:look");
     has(&out, "-view app_-a-menusbutton");
+}
+
+const SMALL: &str =
+    "+theme c:theme-dark current font-size=11 control-size=23 item-size=20 toolbar-size=36";
+const USUAL: &str =
+    "+theme c:theme-dark current font-size=14 control-size=24 item-size=28 toolbar-size=52";
+
+#[test]
+fn windows_follow_the_sizes_of_a_theme() {
+    let mut t = Test::new();
+    t.send(USUAL);
+    t.open("a", "width=600 height=400 x=100 y=136");
+    let out = t.send(SMALL);
+    has(&out, "width=536 height=315 x=100 y=136");
+    t.open("a", "width=536 height=315 x=100 y=136");
+    // It only draws something else.
+    t.open("a", "width=536 height=315 x=100 y=136 title=B");
+    let out = t.send(USUAL);
+    has(&out, "width=600 height=400 x=100 y=136");
+    t.open("a", "width=600 height=400 x=100 y=136");
+
+    // New ones are like that from the start.
+    t.send(SMALL);
+    has(&t.open("b", "width=400 height=300"), "width=357 height=236");
+    let out = t.open("c", "width=400 height=300 keep-size");
+    assert!(!out.contains("width=357"), "{out}");
+    let out = t.open("d", "width=400 height=300 fixed");
+    assert!(!out.contains("width=357"), "{out}");
+    // Never smaller than the app can be
+    let out = t.open("e", "width=400 height=300 min-width=380 min-height=290");
+    has(&out, "width=380 height=290");
+}
+
+#[test]
+fn windows_that_someone_has_resized_stay_as_they_are() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.pointer("pointerdown", "app_-a-right", 500, 200);
+    t.pointer("pointermove", "app_-a-root", 500, 200);
+    t.pointer("pointermove", "app_-a-root", 560, 200);
+    t.open("a", "width=460 height=300 x=100 y=136");
+    t.pointer("pointerup", "app_-a-root", 560, 200);
+    assert_eq!(t.window("a").usual, None);
+    assert!(!t.send(SMALL).contains("!configure"));
+
+    // The app has changed its mind.
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.open("a", "width=500 height=300 x=100 y=136");
+    assert!(!t.send(SMALL).contains("!configure"));
+
+    // One that fills the screen has the other size afterwards.
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400 x=100 y=136");
+    t.send(".maximize app:a");
+    t.open("a", "width=1000 height=764 x=100 y=136");
+    assert!(!t.send(SMALL).contains("!configure"));
+    has(&t.send(".unmaximize app:a"), "width=536 height=315");
+}
+
+#[test]
+fn windows_from_before_the_panels_get_out_of_their_way() {
+    let mut t = Test::new();
+    // It is as high as the screen.
+    t.open("a", "width=400 height=900");
+    t.open("a", "width=400 height=764");
+    // Someone has put this one there.
+    t.open("b", "width=400 height=300 x=100 y=700");
+    let out = t.send("+reserve w:panels top=30 bottom=80");
+    has(&out, "width=400 height=654");
+    assert_eq!(t.at("a").1, 30.0);
+    assert_eq!(t.at("b").1, 664.0);
+}
+
+#[test]
+fn title_bars_fly_to_the_taskbar() {
+    let mut t = Test::new();
+    t.send(&format!(
+        "+appearance settings:look {SQUARES} window-animation=title"
+    ));
+    let out = t.open("a", "width=400 height=300 x=100 y=136 title=Cats");
+    // It opens at once.
+    assert!(
+        !out.contains("opacity=0") && !out.contains("exit="),
+        "{out}"
+    );
+    t.send("+dock-place d:a window=app:a x=300 y=770 width=160 height=28");
+    let out = t.send(".minimize app:a");
+    has(&out, "+view flight1-0 ");
+    has(&out, "content=Cats");
+    has(&out, "left=300.0 top=771.0 width=160.0 height=26.0");
+    assert!(t.window("a").is_gone);
+    has(&t.later(400), "-view flight1-0");
+    // It is there again when the title bar is.
+    let out = t.send(".activate app:a");
+    has(&out, "+view flight2-0 ");
+    assert_eq!(t.window("a").shift.opacity, 0.0);
+    // Whatever happens meanwhile, it is where it belongs.
+    has(&t.send(".minimize app:a"), "-view flight2-0");
+    assert!(t.window("a").is_gone);
+    t.send(".activate app:a");
+    t.later(2000);
+    let window = t.window("a");
+    assert_eq!((window.shift, window.pace), (views::Shift::default(), None));
+    assert!(!window.is_gone && t.0.flights.next().is_none());
+
+    has(&t.send(".maximize app:a"), "+view flight");
+    t.open("a", "width=1000 height=774 title=Cats");
+    assert!(t.window("a").morph.is_none());
+    // Someone doesn't want that.
+    t.send(&format!(
+        "+appearance settings:look {SQUARES} window-animation=title reduced-motion"
+    ));
+    let out = t.send(".minimize app:a");
+    assert!(!out.contains("flight") && t.window("a").is_gone, "{out}");
+}
+
+#[test]
+fn outlines_come_out_of_icons() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look window-animation=outlines");
+    let props = "width=400 height=300 x=300 y=200";
+    let out = t.open("a", &format!("{props} from=\"10 20 64 64\""));
+    has(&out, "+view flight1-3 ");
+    has(&out, "translate-x-[-290.0px]");
+    has(&out, "opacity=0");
+    has(&t.later(600), "opacity=1");
+    let out = t.send("-app-window app:a");
+    has(&out, "+view flight2-0 ");
+    has(&out, "left=10.0 top=20.0 width=64.0 height=64.0");
+    has(&t.later(600), "-view flight2-3");
+    // Without an icon, there is nothing that they could come from.
+    assert!(!t.open("b", props).contains("flight"));
+
+    let mut t = Test::new();
+    t.send("+appearance settings:look window-animation=minimize-outlines");
+    let out = t.open("a", &format!("{props} from=\"10 20 64 64\""));
+    assert!(!out.contains("flight"), "{out}");
+    has(&t.send(".minimize app:a"), "+view flight1-0 ");
+}
+
+#[test]
+fn windows_of_glass_come_closer() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look window-animation=glass");
+    let out = t.open("a", "width=400 height=300 from=\"10 20 64 64\"");
+    has(&out, "scale=0.9000 opacity=0");
+    has(&out, "scale-x-[0.9000] scale-y-[0.8550] opacity-0");
+    has(&t.later(60), "opacity 250ms ease-out");
+    t.send(".minimize app:a");
+    assert_eq!(t.window("a").shift.scale, 0.6);
+    has(&t.later(400), "class=\"absolute hidden");
+    t.send(".activate app:a");
+    t.later(2000);
+    assert_eq!(t.window("a").shift, views::Shift::default());
+}
+
+/// What each screen shows, by the name of its desktop
+fn shown(t: &Test) -> Vec<String> {
+    let spaces = &t.0.spaces;
+    let shown = t.0.displays.iter().map(|d| spaces.shown_on(&d.key));
+    let of = |id| spaces.list.iter().find(|s| s.id == id).unwrap();
+    shown.map(|id| t.0.space_name(of(id))).collect()
+}
+
+#[test]
+fn all_screens_change_spaces_together() {
+    let mut t = two_screens();
+    t.open("a", "width=300 height=200 x=100 y=136 title=A");
+    t.open("b", "width=300 height=200 x=1100 y=136 title=B");
+    // Each has its own ones without the setting.
+    t.send(".new-space w:manager");
+    assert_eq!(t.0.spaces.list.len(), 3);
+    t.send("!change 0 windows:spaces value=together");
+    assert_eq!(t.0.spaces.list.len(), 4);
+    assert_eq!(shown(&t), ["Desktop 2", "Desktop 2"]);
+    t.later(1000);
+    assert!(t.window("a").is_gone && t.window("b").is_gone);
+    t.send(".previous-space w:manager seat=c:s");
+    assert_eq!(shown(&t), ["Desktop 1", "Desktop 1"]);
+
+    // A window goes to another set, on its own screen.
+    t.send(".activate app:b");
+    t.send(".to-space app:b to=next");
+    assert_eq!(shown(&t), ["Desktop 2", "Desktop 2"]);
+    assert_eq!(t.0.display(t.window("b").space).key, "dp-2");
+    let other = t.window("b").space;
+    t.send(&format!(".to-space app:a to={other}"));
+    assert_eq!(t.0.display(t.window("a").space).key, "dp-1");
+
+    // One in the full screen is a part of its set.
+    t.send(".fullscreen app:b");
+    assert_eq!(shown(&t), ["Desktop 2", "B"]);
+    t.send(".activate app:a");
+    t.send(".previous-space w:manager");
+    assert_eq!(shown(&t), ["Desktop 1", "Desktop 1"]);
+    t.send(".next-space w:manager");
+    assert_eq!(shown(&t), ["Desktop 2", "B"]);
+    t.send(".unfullscreen app:b");
+    assert_eq!(shown(&t), ["Desktop 2", "Desktop 2"]);
+
+    // Without the other screen, its windows are in the same set.
+    t.send("-screen c:dp-2");
+    assert_eq!(t.0.spaces.list.len(), 2);
+    assert_eq!(t.window("b").space, t.window("a").space);
+    t.send(TWO);
+    assert_eq!(shown(&t), ["Desktop 2", "Desktop 2"]);
+    assert_eq!(t.0.display(t.window("b").space).key, "dp-2");
+    assert_eq!(t.at("b").0, 1100.0);
+
+    // All of a set is removed.
+    let last = t.window("a").space;
+    t.0.remove_desktop(last, "").unwrap();
+    assert_eq!(t.0.spaces.list.len(), 2);
+    assert_eq!(shown(&t), ["Desktop 1", "Desktop 1"]);
+    assert!(t.0.spaces.is_shown(t.window("b").space));
+}
+
+#[test]
+fn screens_show_their_numbers() {
+    let mut t = Test::new();
+    // The order in which they come doesn't matter.
+    t.send(
+        "+screen c:dp-2 name=Right x=1000 y=0 width=600 height=500 scale=1 \
+         +screen c:hdmi-1 name=Beamer x=1600 y=0 width=600 height=500 scale=1 \
+         +screen c:dp-1 name=Left x=0 y=0 width=1000 height=800 scale=1 main \
+         +screen c:virtual-a-v name=Remote x=0 y=900 width=600 height=500 scale=1 of=a:v",
+    );
+    let out = t.send(".identify w:manager");
+    has(&out, "+view identify0 ");
+    has(&out, "left=360.0 top=290.0 width=280.0 height=220.0");
+    has(&out, "+text identify1-name content=Right");
+    has(&out, "+text identify2-name content=Beamer");
+    assert!(!out.contains("Remote"), "{out}");
+    assert!(!t.later(2000).contains("identify"));
+    let out = t.later(4000);
+    has(&out, "-view identify0");
+    has(&out, "-view identify2");
 }

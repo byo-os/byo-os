@@ -106,6 +106,7 @@ pub fn window(app: &App, page: &mut Page) {
         class("w-full h-full flex-col skin-window-content rounded-concentric overflow-clip"),
         val("events", "keydown"),
         flag("focusable"),
+        flag("keep-size"),
         flag("autofocus"),
     ];
     page.put_with("app-window", "w", &window, |page| {

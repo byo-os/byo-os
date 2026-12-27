@@ -41,6 +41,18 @@ destroys it. To show it again, make it again with `+`.
 An item with `type=menu from=file` opens the menu or item that `from` names, wherever that is and whoever made it. What is
 chosen there is told to the owner of the item, as always. The button that stands for a whole menu bar has such items.
 
+One with `type=item from=quit` is the item that `from` names, as it is now, and choosing it is told to that one's owner. If it is
+gone, nothing is there. A popup with `menu`, and an item with `type=menu`, can have items of their own, too, which come after those of the menu:
+
+```
++popup file-menu menu=notes:file at=file-title {
+  +menu-item line type=separator
+  +menu-item quit type=item from=menus:app-quit
+}
+```
+
+`byo-windows` has the items of the menu with the name of the app at the end of others with that.
+
 Arrow keys, Home, End, Enter and Escape work, as do first letters.
 
 To get to an open submenu, the pointer goes over other items, as few people go straight to the
