@@ -684,7 +684,6 @@ impl State {
 
     /// Show its popup at the caret, or not at all.
     fn show_candidates(&mut self, id: &str) {
-        let screen = self.screen;
         let Some(method) = self.method(id) else {
             return;
         };
@@ -692,6 +691,9 @@ impl State {
             return;
         };
         let caret = method.caret.filter(|_| method.active_for.is_some());
+        let around = self.outputs.around(caret.unwrap_or_default());
+        let (start, screen) = (around.place.loc, around.place.size);
+        let end = start + screen;
         let Some(root) = self.roots.iter_mut().find(|r| r.surface == surface) else {
             return;
         };
@@ -700,11 +702,11 @@ impl State {
             let size = crate::content::Content::of(&surface, |c| c.size);
             let below = caret.loc.y + caret.size.h + 4.0;
             let above = caret.loc.y - size.h - 4.0;
-            let y = match below + size.h > screen.h && above >= 0.0 {
+            let y = match below + size.h > end.y && above >= start.y {
                 true => above,
                 false => below,
             };
-            let x = caret.loc.x.min(screen.w - size.w).max(0.0);
+            let x = caret.loc.x.min(end.x - size.w).max(start.x);
             root.at = (x, y).into();
             let mut on_popup = caret.to_i32_round::<i32>();
             on_popup.loc -= root.at.to_i32_round();

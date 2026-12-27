@@ -12,6 +12,7 @@ use std::io::{self, Write};
 
 use byo::Prop;
 use byo::emitter::Emitter;
+use smithay::output::Output;
 use smithay::reexports::wayland_protocols::xdg::shell::server::xdg_toplevel::State as WindowState;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::utils::{Logical, Point, Rectangle, Size};
@@ -136,7 +137,9 @@ pub struct Root {
     /// The app wants the pointer to stay where it is.
     pub is_locked: bool,
     /// The window can have that until it is there: sent as messages then.
-    pub wishes: Vec<&'static str>,
+    pub wishes: Vec<(&'static str, Vec<Prop>)>,
+    /// The one that a panel belongs to
+    pub output: Option<Output>,
     pub input: Rectangle<f64, Logical>,
     /// What was sent, to not repeat it.
     frame_sent: Vec<Prop>,
@@ -178,6 +181,7 @@ impl Root {
             handles: Vec::new(),
             is_locked: false,
             wishes: Vec::new(),
+            output: None,
             input: Rectangle::default(),
             frame_sent: Vec::new(),
             body_sent: String::new(),
@@ -579,20 +583,14 @@ impl Root {
     }
 
     fn write_surface<W: Write>(&self, em: &mut Emitter<W>, placed: &Placed) -> io::Result<()> {
-        let Rectangle { loc, size } = placed.rect;
         let mut class = String::from("absolute pointer-events-none");
-        // The frame has round corners.
-        if self.radius > 0.0 && placed.surface == self.surface {
-            let _ = write!(class, " rounded-b-[{}px]", self.radius);
-        }
-        let mut props = vec![
-            Prop::val("class", class),
-            length("left", loc.x),
-            length("top", loc.y),
-            length("width", size.w),
-            length("height", size.h),
-        ];
         Content::of(&placed.surface, |c| {
+            // The frame has round corners.
+            if self.radius > 0.0 && placed.surface == self.surface {
+                let _ = write!(class, " rounded-{}-[{}px]", c.bottom(), self.radius);
+            }
+            let mut props = vec![Prop::val("class", class)];
+            props.extend(c.placed(placed.rect));
             props.extend(c.picture());
             if c.keeps_awake > 0 {
                 props.push(Prop::flag("keep-awake"));

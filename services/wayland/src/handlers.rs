@@ -23,7 +23,6 @@ use smithay::wayland::idle_inhibit::IdleInhibitHandler;
 use smithay::wayland::keyboard_shortcuts_inhibit::{
     KeyboardShortcutsInhibitHandler, KeyboardShortcutsInhibitState,
 };
-use smithay::wayland::output::OutputHandler;
 use smithay::wayland::pointer_constraints::PointerConstraintsHandler;
 use smithay::wayland::seat::WaylandFocus;
 use smithay::wayland::selection::data_device::{
@@ -110,7 +109,7 @@ impl State {
             let id = root.id.clone();
             self.out.message(what, &id, props);
         } else {
-            root.wishes.push(what);
+            root.wishes.push((what, props.to_vec()));
         }
     }
 
@@ -237,7 +236,8 @@ impl XdgShellHandler for State {
         self.ask(toplevel.wl_surface(), "unmaximize", &[]);
     }
 
-    fn fullscreen_request(&mut self, toplevel: ToplevelSurface, _: Option<WlOutput>) {
+    fn fullscreen_request(&mut self, toplevel: ToplevelSurface, output: Option<WlOutput>) {
+        self.go_to_output(toplevel.wl_surface(), output.as_ref());
         self.ask(toplevel.wl_surface(), "fullscreen", &[]);
     }
 
@@ -451,8 +451,6 @@ impl wlr_data_control::DataControlHandler for State {
         &self.wlr_data_control
     }
 }
-
-impl OutputHandler for State {}
 
 impl BufferHandler for State {
     // The compositor may still read it. The descriptor stays open for that.

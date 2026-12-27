@@ -110,5 +110,4 @@ see [`INPUT.md`](INPUT.md#a-mouse-somewhere-else).
 
 - The pictures of all screens are one, so a screen with `scale=1` next to one with 2 costs four times as many pixels as it would need. The picture
   can't be larger than the GPU allows. Everything is drawn with fewer pixels then.
-- Wayland apps are told of a single output, with the size of the main screen. Their windows can be on any.
 - All screens are drawn at the same time, so if they have different refresh rates, nobody promises which one counts.

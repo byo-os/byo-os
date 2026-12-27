@@ -363,22 +363,17 @@ pub fn arrange(
     };
 
     let highest = windows.iter().filter_map(|w| Some(w.2?.0)).max();
-    let mut next = highest.unwrap_or(0);
     let has_primary = windows.iter().any(|w| w.4);
-    let mut order: Vec<(u32, Entity)> = windows
-        .iter()
-        .map(|(entity, _, number, ..)| {
-            let number = number.map_or_else(
-                || {
-                    next += 1;
-                    commands.entity(entity).insert(WindowNumber(next));
-                    next
-                },
-                |n| n.0,
-            );
-            (number, entity)
-        })
-        .collect();
+    let numbered = windows.iter().filter_map(|w| Some((w.2?.0, w.0)));
+    let mut order: Vec<(u32, Entity)> = numbered.collect();
+    // Bevy says in no particular order which there are.
+    let new = windows.iter().filter(|w| w.2.is_none());
+    let mut new: Vec<_> = new.map(|w| (!w.4, w.0)).collect();
+    new.sort_unstable();
+    for ((_, entity), number) in new.into_iter().zip(highest.unwrap_or(0) + 1..) {
+        commands.entity(entity).insert(WindowNumber(number));
+        order.push((number, entity));
+    }
     order.sort_unstable();
     if let Some((_, first)) = order.first().filter(|_| !has_primary) {
         // The one that everyone asks for is gone.

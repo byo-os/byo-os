@@ -592,6 +592,10 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
     let mut pixels = tiny_skia::Pixmap::new(width, height).ok_or("too large")?;
     let transform = tiny_skia::Transform::from_scale(scale, scale);
     resvg::render(&tree, transform, &mut pixels.as_mut());
+    // Such as one that is only text, which isn't drawn. Something else is better than nothing.
+    if pixels.pixels().iter().all(|pixel| pixel.alpha() == 0) {
+        return Err("nothing in it can be drawn".into());
+    }
     let rgba = pixels.pixels().iter().flat_map(|pixel| {
         let c = pixel.demultiply();
         match is_symbolic {
@@ -861,6 +865,16 @@ mod tests {
         assert_eq!(context("/x/breeze/mimetypes/22"), "mimetypes");
         assert_eq!(context("/x/hicolor/symbolic/apps"), "apps");
         assert_eq!(context("/x/hicolor/48x48@2x/Mimes"), "mimetypes");
+    }
+
+    #[test]
+    fn icons_with_nothing_but_text() {
+        let icon = |body: &str| {
+            let of = r#"xmlns="http://www.w3.org/2000/svg" width="48" height="48""#;
+            decode(format!("<svg {of}>{body}</svg>").as_bytes(), 48)
+        };
+        assert!(icon("<text y='20'>X</text>").is_none());
+        assert!(icon("<rect width='9' height='9'/>").is_some());
     }
 
     #[test]

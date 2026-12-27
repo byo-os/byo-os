@@ -6,14 +6,13 @@
 use smithay::input::Seat;
 use smithay::reexports::wayland_server::protocol::wl_data_source::WlDataSource;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
-use smithay::utils::{IsAlive, Logical, Point};
+use smithay::utils::{IsAlive, Logical, Point, Rectangle};
 use smithay::wayland::compositor::{SurfaceAttributes, with_states};
 use smithay::wayland::selection::data_device::{ClientDndGrabHandler, ServerDndGrabHandler};
 
 use byo::Prop;
 
 use crate::content::Content;
-use crate::out::length;
 use crate::root::Root;
 use crate::state::State;
 
@@ -131,11 +130,8 @@ impl State {
             let mut props = vec![
                 Prop::val("class", "absolute pointer-events-none"),
                 Prop::val("order", ORDER),
-                length("left", at.x),
-                length("top", at.y),
-                length("width", content.size.w),
-                length("height", content.size.h),
             ];
+            props.extend(content.placed(Rectangle::new(at, content.size)));
             props.extend(content.picture());
             self.out.batch(|em| {
                 content.write_buffer(em)?;

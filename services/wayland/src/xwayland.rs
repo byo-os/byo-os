@@ -135,7 +135,7 @@ impl State {
             }
         };
         self.x11.client = Some(client);
-        self.set_output();
+        self.tell_outputs();
         let result = self
             .handle
             .insert_source(xwayland, |event, _, state| match event {
@@ -219,6 +219,9 @@ impl State {
         self.listen_x11(xdnd, |x11| x11.xdnd.is_some());
         tracing::info!("X11 apps can use DISPLAY=:{number}");
         self.scale_x11();
+        if self.outputs.has_several() {
+            self.tell_x11_main();
+        }
         self.share_clipboard_with_x11();
         self.start_program();
     }
@@ -259,6 +262,40 @@ impl State {
         if let Err(e) = wm.set_xsettings(settings.into_iter().chain(texts)) {
             tracing::warn!("can't tell X11 apps about the scale: {e}");
         }
+    }
+
+    /// Say which screen is the main one. X11 apps open there if they don't know better.
+    pub fn tell_x11_main(&mut self) {
+        let main = self.outputs.main().output.clone();
+        if let Some(wm) = self.x11.wm()
+            && let Err(e) = wm.set_randr_primary_output(Some(&main))
+        {
+            // It is also an error if that is so already.
+            tracing::debug!("can't say which screen is the main one for X11: {e}");
+        }
+    }
+
+    /// 0 is somewhere else for X11 apps, as there is another screen at the left or top. Their windows
+    /// stay where one sees them.
+    pub fn shift_x11(&mut self) {
+        let corner = self.outputs.corner();
+        let mut managed = Vec::new();
+        let mut others = Vec::new();
+        for root in &mut self.roots {
+            match &root.role {
+                // Menus and so on are only where their apps want them to be.
+                Role::X11(window) if window.is_override_redirect() => {
+                    root.at = (window.geometry().loc + corner).to_f64();
+                    others.push(root.id.clone());
+                }
+                Role::X11(window) => managed.push((window.clone(), root.at.to_i32_round())),
+                _ => {}
+            }
+        }
+        for (window, at) in managed {
+            self.configure_x11(&window, at, None);
+        }
+        others.iter().for_each(|id| self.refresh(id));
     }
 
     /// Send Xwayland what Smithay has only queued. It forgets to do that for the clipboard,
@@ -422,6 +459,7 @@ impl State {
         has_any
     }
 
+    /// `at` is on the plane of all screens.
     pub fn configure_x11(
         &mut self,
         window: &X11Surface,
@@ -429,6 +467,7 @@ impl State {
         size: Option<Size<i32, Logical>>,
     ) {
         let old = window.geometry();
+        let at = at - self.outputs.corner();
         let mut new = Rectangle::new(at, size.unwrap_or(old.size));
         if let Some(extra) = &mut self.x11.extra {
             if extra.resize_later(window, size) {
@@ -458,7 +497,7 @@ impl State {
         let result = self.handle.insert_source(timer, move |_, _, state| {
             let extra = state.x11.extra.as_mut();
             if let Some(size) = extra.and_then(|x| x.give_up(&window, value)) {
-                let at = window.geometry().loc;
+                let at = window.geometry().loc + state.outputs.corner();
                 state.configure_x11(&window, at, Some(size));
             }
             TimeoutAction::Drop
@@ -510,14 +549,26 @@ impl XWaylandShellHandler for State {
         if self.x11_root(&window).is_some() {
             return;
         }
-        let at = window.geometry().loc.to_f64();
-        let wishes = [
-            (window.is_fullscreen(), "fullscreen"),
-            (window.is_maximized(), "maximize"),
-        ];
+        let geometry = window.geometry();
+        let at = geometry.loc + self.outputs.corner();
+        let mut wishes = Vec::new();
+        if window.is_fullscreen() {
+            // Games put their window on the screen that they want to fill. Without a place, it is at 0.
+            let place = Rectangle::new(at, geometry.size).to_f64();
+            let screen = &self.outputs.around(place).id;
+            if self.outputs.has_several() && geometry.loc != Point::default() && !screen.is_empty()
+            {
+                let to = Prop::val("to", screen.as_str());
+                wishes.push(("to-screen", vec![to]));
+            }
+            wishes.push(("fullscreen", Vec::new()));
+        }
+        if window.is_maximized() {
+            wishes.push(("maximize", Vec::new()));
+        }
         let root = self.add_root(Role::X11(window.clone()), surface);
-        root.at = at;
-        root.wishes = wishes.iter().filter(|w| w.0).map(|w| w.1).collect();
+        root.at = at.to_f64();
+        root.wishes = wishes;
         root.is_menu = window.is_override_redirect()
             && matches!(
                 window.window_type(),
@@ -594,12 +645,13 @@ impl XwmHandler for State {
         if let Err(e) = window.configure(geometry) {
             tracing::warn!("can't configure an X11 window: {e}");
         }
+        let at = geometry.loc + self.outputs.corner();
         if let Some(root) = id.and_then(|id| self.root(&id))
             && root.is_mapped
             && (x.is_some() || y.is_some())
-            && geometry.loc.to_f64() != root.at
+            && at.to_f64() != root.at
         {
-            root.asked = Some(geometry.loc);
+            root.asked = Some(at);
             let id = root.id.clone();
             self.refresh(&id);
         }
@@ -612,11 +664,12 @@ impl XwmHandler for State {
         geometry: Rectangle<i32, Logical>,
         _: Option<u32>,
     ) {
+        let at = geometry.loc + self.outputs.corner();
         if window.is_override_redirect()
             && let Some(id) = self.x11_root(&window)
             && let Some(root) = self.root(&id)
         {
-            root.at = geometry.loc.to_f64();
+            root.at = at.to_f64();
             self.refresh(&id);
         }
     }

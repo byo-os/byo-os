@@ -25,6 +25,7 @@ mod layer;
 mod lock;
 mod menus;
 mod out;
+mod outputs;
 mod relay;
 mod root;
 mod sandbox;
@@ -34,6 +35,7 @@ mod taskbar;
 mod text_input;
 mod timing;
 mod toplevel_drag;
+mod turned;
 mod x11;
 mod xdnd;
 mod xsettings;
@@ -69,6 +71,19 @@ impl State {
     }
 
     fn command(&mut self, command: Command) {
+        if self.outputs.read(&command) {
+            return;
+        }
+        if let Command::Upsert { kind, id, .. }
+        | Command::Patch { kind, id, .. }
+        | Command::Destroy { kind, id, .. } = &command
+            && &**kind == "reserve"
+        {
+            if !self.is_own(id) {
+                self.outputs.read_panel(command);
+            }
+            return;
+        }
         match command {
             Command::Event {
                 kind,
@@ -303,7 +318,10 @@ impl Handler for State {
             .map_err(|e| e.to_string())
             .and_then(|p| parse(p).map_err(|e| e.to_string()));
         match commands {
-            Ok(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Ok(commands) => {
+                commands.into_iter().for_each(|c| self.command(c));
+                self.update_outputs();
+            }
             Err(e) => tracing::warn!("can't parse: {e}"),
         }
     }
@@ -350,11 +368,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         has_primary,
     );
 
-    // Only there to know how large the screen is.
+    // The view is only there to know how large the screen is.
     state.out.batch(|em| {
         byo_write!(em,
             #observe clipboard #observe {"menu-bar"} #observe {"key-bindings"} #observe {"toolkit-theme"} #observe {"appearance"}
-            #observe {"display"}
+            #observe {"display"} #observe {"screen"} #observe {"reserve"}
             +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"
                 order="-1000" events="resize"
         )

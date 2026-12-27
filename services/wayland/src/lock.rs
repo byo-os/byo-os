@@ -17,7 +17,6 @@ impl State {
     /// Lock the pointers of those who have the focus where the app wants it. There is
     /// no event if it doesn't want that any more.
     pub fn update_locks(&mut self) {
-        let screen = self.screen.to_i32_round();
         for who in 0..self.people.len() {
             let person = &self.people[who];
             let hover = person.hover.clone();
@@ -26,8 +25,10 @@ impl State {
             let root = hover
                 .as_ref()
                 .and_then(|id| self.roots.iter().find(|r| r.id == *id));
-            // The pointer can't be kept in a part of the screen.
-            let fills_screen = root.is_some_and(|r| r.geometry.size == screen);
+            // The pointer can't be kept in a part of the screen, or on one of several.
+            let screen = self.outputs.main().area().size;
+            let is_only = !self.outputs.has_several();
+            let fills_screen = is_only && root.is_some_and(|r| r.geometry.size == screen);
             let placed = root.zip(surface.as_ref());
             let placed = placed.and_then(|(r, s)| r.surfaces.iter().find(|p| p.surface == *s));
             let is_locked = placed.is_some_and(|placed| {

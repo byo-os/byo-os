@@ -6,14 +6,14 @@ use std::time::Duration;
 
 use byo::Prop;
 use smithay::input::{Seat, SeatState};
-use smithay::output::{self, Output, PhysicalProperties, Scale, Subpixel};
+use smithay::output::Output;
 use smithay::reexports::calloop::LoopHandle;
 use smithay::reexports::calloop::timer::{TimeoutAction, Timer};
 use smithay::reexports::wayland_protocols::wp::presentation_time::server::wp_presentation_feedback::Kind;
 use smithay::reexports::wayland_protocols::xdg::shell::server::xdg_toplevel::State as WindowState;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::reexports::wayland_server::{Client, DisplayHandle, Resource};
-use smithay::utils::{Logical, Physical, Point, Rectangle, Size, Transform};
+use smithay::utils::{Logical, Point, Rectangle, Size, Transform};
 use smithay::wayland::compositor::{
     self, CompositorClientState, CompositorState, get_parent, is_sync_subsurface,
     send_surface_state, with_states, with_surface_tree_upward,
@@ -54,6 +54,7 @@ use crate::input::Person;
 use crate::input_method::{self, InputMethods};
 use crate::menus::{self, MenuBars};
 use crate::out::{Out, flag, number, prop};
+use crate::outputs::Outputs;
 use crate::root::{Role, Root};
 use crate::sandbox::is_trusted;
 use crate::taskbar::Taskbars;
@@ -97,17 +98,11 @@ pub struct State {
     pub activation: XdgActivationState,
     pub shortcuts_inhibit: KeyboardShortcutsInhibitState,
 
-    pub output: Output,
-    pub screen: Size<f64, Logical>,
-    /// The one that clients draw at. It is always whole.
+    pub outputs: Outputs,
+    /// The one that clients draw at. It is always whole, and the same for all screens.
     pub scale: f64,
-    /// The real pixels of the display, and how many of them there are for a logical one. Pictures of
-    /// the screen have these.
-    pub pixels: Option<(Size<i32, Physical>, f64)>,
     /// The time between two frames.
     pub refresh: Duration,
-    /// What panels leave of it.
-    pub free: Rectangle<i32, Logical>,
 
     /// Those that were active last are at the end.
     pub roots: Vec<Root>,
@@ -175,16 +170,7 @@ impl State {
         SecurityContextState::new::<Self, _>(d, is_trusted);
         VirtualKeyboardManagerState::new::<Self, _>(d, is_trusted);
         OutputManagerState::new_with_xdg_output::<Self>(d);
-        let output = Output::new(
-            "BYO-1".into(),
-            PhysicalProperties {
-                size: (0, 0).into(),
-                subpixel: Subpixel::Unknown,
-                make: "BYO/OS".into(),
-                model: "Screen".into(),
-            },
-        );
-        output.create_global::<Self>(d);
+        let outputs = Outputs::new(d);
         use smithay::reexports::wayland_protocols_misc::server_decoration::server::org_kde_kwin_server_decoration_manager::Mode;
         let primary_selection =
             PrimarySelectionState::new_with_filter::<Self, _>(d, move |_| has_primary);
@@ -206,12 +192,9 @@ impl State {
             primary_selection,
             activation: XdgActivationState::new::<Self>(d),
             shortcuts_inhibit: KeyboardShortcutsInhibitState::new::<Self>(d),
-            output,
-            screen: (1280.0, 800.0).into(),
+            outputs,
             scale: 1.0,
-            pixels: None,
             refresh: Duration::from_micros(16_667),
-            free: Rectangle::default(),
             roots: Vec::new(),
             next_root: 0,
             surfaces: HashMap::new(),
@@ -240,70 +223,20 @@ impl State {
         };
         timing::create_globals(&state);
         // Until we know better.
-        state.set_output();
+        state.tell_outputs();
         state.person("compositor:seat");
         state
     }
 
-    // -- The screen --------------------------------------------------------------
+    // -- Windows -----------------------------------------------------------------
 
-    pub fn set_screen(&mut self, props: &[Prop]) {
-        let size = number(props, "width").zip(number(props, "height"));
-        self.screen = size.map_or(self.screen, Size::from);
-        self.scale = number(props, "scale").unwrap_or(self.scale);
-        self.set_output();
-        self.send_capture_size();
-        self.scale_x11();
-        let surfaces: Vec<_> = self.surfaces.values().cloned().collect();
-        for surface in surfaces {
-            self.send_scale(&surface);
-        }
-        self.arrange_layers(None);
-    }
-
-    /// From the `display` object of the compositor
-    pub fn set_display(&mut self, props: &[Prop]) {
-        let size = number(props, "width").zip(number(props, "height"));
-        self.pixels = size.zip(number(props, "scale")).map(|(size, scale)| {
-            let size: Size<f64, Physical> = size.into();
-            (size.to_i32_round(), scale)
-        });
-        self.send_capture_size();
-    }
-
-    pub fn set_output(&mut self) {
-        // It is only sent again to X11 if this has changed before.
-        if let Some(client) = &self.x11.client {
-            client_state(client).set_client_scale(self.scale);
-        }
-        let pixels = self.screen.upscale(self.scale).to_i32_round();
-        let mode = output::Mode {
-            size: (pixels.w, pixels.h).into(),
-            // In thousandths of a hertz.
-            refresh: (1e12 / self.refresh.as_nanos().max(1) as f64).round() as i32,
-        };
-        for old in self.output.modes() {
-            if old != mode {
-                self.output.delete_mode(old);
-            }
-        }
-        self.output.change_current_state(
-            Some(mode),
-            Some(Transform::Normal),
-            Some(Scale::Fractional(self.scale)),
-            Some((0, 0).into()),
-        );
-        self.output.set_preferred(mode);
-    }
-
+    /// All screens have the same, as the compositor draws everything into one picture.
     pub fn send_scale(&self, surface: &WlSurface) {
         with_states(surface, |states| {
             send_surface_state(surface, states, self.scale.ceil() as i32, Transform::Normal);
             with_fractional_scale(states, |s| s.set_preferred_scale(self.scale));
         });
     }
-
-    // -- Windows -----------------------------------------------------------------
 
     pub fn root(&mut self, id: &str) -> Option<&mut Root> {
         self.roots.iter_mut().find(|r| r.id == id)
@@ -358,7 +291,7 @@ impl State {
         self.finish(|id| id == view);
         root.surfaces
             .iter()
-            .for_each(|p| self.output.leave(&p.surface));
+            .for_each(|p| self.leave_outputs(&p.surface));
         if !root.was_sent() {
             return;
         }
@@ -394,13 +327,16 @@ impl State {
             return positioner.get_geometry();
         };
         let origin = self.origin(&parent.id).to_i32_round();
-        let screen = Rectangle::new(origin.upscale(-1), self.screen.to_i32_round());
+        // Whatever it belongs to can be on another screen than most of the window.
+        let mut anchor = positioner.anchor_rect;
+        anchor.loc += origin;
+        let mut screen = self.outputs.around(anchor.to_f64()).area();
+        screen.loc -= origin;
         positioner.get_unconstrained_geometry(screen)
     }
 
     /// `!configure`: what the window daemon says about a window.
     pub fn configure(&mut self, id: &str, props: &[Prop]) {
-        let screen = self.screen.to_i32_round();
         let Some(index) = self.roots.iter().position(|r| r.id == id) else {
             return;
         };
@@ -409,6 +345,8 @@ impl State {
         let was_active = root.is_active;
         let place = number(props, "x").zip(number(props, "y"));
         root.at = place.map_or(root.at, Point::from);
+        let here = Rectangle::new(root.at, root.geometry.size.to_f64());
+        let screen = self.outputs.around(here).area().size;
         let size = number(props, "width").zip(number(props, "height"));
         let size = size.map(|(w, h)| Size::<i32, Logical>::from((w as i32, h as i32)));
         let most = number(props, "max-width").zip(number(props, "max-height"));
@@ -488,6 +426,9 @@ impl State {
         if has_new_look {
             self.refresh(id);
         }
+        if place.is_some() {
+            self.window_moved(id);
+        }
     }
 
     /// Send what has changed about a window.
@@ -506,7 +447,7 @@ impl State {
         if !root.is_mapped {
             if was_mapped {
                 self.unmap(&mut root);
-                gone.iter().for_each(|s| self.output.leave(s));
+                gone.iter().for_each(|s| self.leave_outputs(s));
                 self.out.batch(|em| {
                     let mut gone = gone.iter().filter(|s| s.is_alive());
                     gone.try_for_each(|s| Content::of(s, |c| c.hide(em)))
@@ -520,10 +461,8 @@ impl State {
         if is_new && let Role::X11(window) = &root.role {
             root.is_grabbing = self.has_to_get_keys(window);
         }
-        // It ignores those that it knows.
-        let surfaces = root.surfaces.iter().map(|p| &p.surface);
-        surfaces.for_each(|s| self.output.enter(s));
-        gone.iter().for_each(|s| self.output.leave(s));
+        self.enter_outputs(&root);
+        gone.iter().for_each(|s| self.leave_outputs(s));
         let view = Content::of(&root.surface, |c| c.view_id());
         for waiting in &callbacks.barriers {
             self.signal_later(waiting);
@@ -549,8 +488,8 @@ impl State {
             self.out.message("focus", &format!("{id}-input"), &[]);
         }
         let wishes = std::mem::take(&mut root.wishes);
-        for wish in wishes.iter().filter(|_| is_new) {
-            self.out.message(wish, id, &[]);
+        for (wish, props) in wishes.iter().filter(|_| is_new) {
+            self.out.message(wish, id, props);
         }
         self.roots.insert(index, root);
     }
@@ -579,7 +518,7 @@ impl State {
             self.drag_icon_changed(surface);
             return;
         }
-        let screen = self.screen.to_i32_round();
+        let screen = self.output_in_use().area().size;
         let Some(root) = self.root_of(surface) else {
             return;
         };
@@ -699,16 +638,25 @@ impl State {
                 let old = self.refresh.as_secs_f64();
                 self.refresh = Duration::from_micros(us as u64);
                 if (self.refresh.as_secs_f64() / old - 1.0).abs() > 0.01 {
-                    self.set_output();
+                    self.tell_outputs();
                 }
                 Refresh::fixed(self.refresh)
             }
             None => Refresh::Unknown,
         };
-        self.answer(callbacks, Duration::from_micros(time as u64), refresh);
+        let time = Duration::from_micros(time as u64);
+        self.answer(callbacks, &self.output_of(&view), time, refresh);
     }
 
-    fn answer(&mut self, callbacks: Callbacks, time: Duration, refresh: Refresh) {
+    /// The output that shows a view
+    fn output_of(&self, view: &str) -> Output {
+        let is_it = |r: &&Root| Content::of(&r.surface, |c| c.view_id()) == view;
+        let root = self.roots.iter().find(is_it);
+        let shown = root.map(|r| self.outputs.around(self.place_of(r)));
+        shown.unwrap_or(self.outputs.main()).output.clone()
+    }
+
+    fn answer(&mut self, callbacks: Callbacks, output: &Output, time: Duration, refresh: Refresh) {
         for callback in callbacks.frame {
             callback.done(time.as_millis() as u32);
         }
@@ -716,7 +664,7 @@ impl State {
             self.signal(waiting);
         }
         for feedback in callbacks.feedback {
-            feedback.presented(&self.output, time, refresh, 0, Kind::Vsync);
+            feedback.presented(output, time, refresh, 0, Kind::Vsync);
         }
     }
 
@@ -729,7 +677,8 @@ impl State {
         let timer = Timer::from_duration(Duration::from_millis(16));
         let result = self.handle.insert_source(timer, move |_, _, state| {
             if let Some(callbacks) = callbacks.take() {
-                state.answer(callbacks, now(), Refresh::Unknown);
+                let output = state.outputs.main().output.clone();
+                state.answer(callbacks, &output, now(), Refresh::Unknown);
             }
             TimeoutAction::Drop
         });

@@ -382,7 +382,7 @@ impl State {
                 visit.leave();
                 let _ = xdnd.start_other(who, &visit.id, &visit.kinds);
             }
-            let at = at.upscale(self.scale);
+            let at = (at - self.outputs.corner().to_f64()).upscale(self.scale);
             let _ = xdnd.over(who, x11, (at.x.round() as i16, at.y.round() as i16));
             if x11.is_some() {
                 let mut answer = Answer::from(xdnd.accepts());

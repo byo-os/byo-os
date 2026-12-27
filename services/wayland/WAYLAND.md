@@ -21,8 +21,10 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | Modal dialog (`xdg-dialog`, `gtk_shell1`, `_NET_WM_STATE_MODAL`) | A [sheet](../windows/WINDOWS.md#sheets) of its parent |
 | `xdg-foreign`             | `handles` in the `window-bus`, and `parent`                   |
 | `xdg_popup`               | A `view` in that of its parent                                |
-| Layer surface             | A `view` at the top level, and `reserve` for its space        |
+| Layer surface             | A `view` at the top level, and `reserve` for its space. It keeps out of what our panels take |
+| `wl_output`               | A `screen`, see [below](#several-screens)                     |
 | `wl_surface`              | A `view`, whose background is its `buffer`                    |
+| Turned or mirrored buffer | The view is turned (`rotate`, `scale-x`), so nothing is copied |
 | Shared memory             | The same memory, through `/proc/<pid>/fd`. Nothing is copied before it gets to the GPU |
 | Memory of the GPU (`linux-dmabuf`) | The same memory. Waiting for the GPU happens here, with explicit or implicit sync |
 | Frame callback, `wp_presentation` | `?frame`, with the time at which it was shown         |
@@ -41,6 +43,19 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 
 A window has one `input` view in front of its surfaces that gets all events. The daemon finds
 out which surface is meant.
+
+## Several screens
+
+Each [`screen`](../../system/compositor/SCREENS.md) is an output with its name, place and size. Apps hear which ones their window is on, and
+one that asks for fullscreen on an output gets it there. Panels and wallpapers are on the output that they ask for, or else on
+that with the active window. Menus stay on the screen of what they belong to, and pictures are only of the output that was asked for.
+
+- All outputs have the same scale, that of the plane, as the compositor draws all screens into one picture. They also have the same
+  refresh rate, as they are drawn at the same time.
+- On the plane, 0 is the corner of the main screen, so others can have negative places. X11 can't have those. What apps hear
+  starts at the left upper corner of all screens instead, also in Wayland.
+- An output that is gone can still be asked for during 10 seconds, as an app may not have heard of that yet. Panels on it are closed.
+- With one screen, its size is that of a view which fills it, and it is called `BYO-1`. It keeps the name if others are added later.
 
 ## Keyboards
 
@@ -67,6 +82,8 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 
 - `lib.rs`: the loop, and what the orchestrator says
 - `state.rs`: windows, surfaces and frames
+- `outputs.rs`: screens, and what is on which
+- `turned.rs`: buffers that are turned or mirrored
 - `root.rs`: how a window or popup looks to the compositor
 - `content.rs`, `shm.rs`, `dmabuf.rs`: the buffer of a surface
 - `input.rs`, `keys.rs`, `text_input.rs`: pointers, keyboards and text
@@ -87,6 +104,9 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 ## What is missing
 
 - Touch and tablets, as the compositor doesn't have them
-- More than one screen
-- Buffers that are rotated or mirrored (`wl_surface.set_buffer_transform`)
-- The mouse pointer in recordings apart from the picture
+- The mouse pointer in recordings apart from the picture (cursor sessions): `?screenshot` can only draw it into the picture, and nobody
+  says what it looks like
+- Mouse pointers that are turned or mirrored, and memory of the GPU that is upside down (`y_invert`)
+- Menus that follow by themselves if their window moves (`set_reactive`), and keep away from panels
+- For X11 apps: where they want a new window to be, `_NET_WORKAREA`, and that a window is minimized (`_NET_WM_STATE_HIDDEN`)
+- Keeping the pointer inside a window (`zwp_confined_pointer_v1`), unless it fills the only screen

@@ -621,7 +621,7 @@ impl State {
     // -- Menus -------------------------------------------------------------------
 
     /// The window that a menu belongs to, or the window itself.
-    fn window_of<'a>(&'a self, id: &'a str) -> &'a str {
+    pub fn window_of<'a>(&'a self, id: &'a str) -> &'a str {
         let mut id = id;
         while let Some(root) = self.roots.iter().find(|r| r.id == id && r.is_popup())
             && let Some(parent) = &root.parent

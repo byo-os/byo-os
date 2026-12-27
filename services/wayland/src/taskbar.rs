@@ -5,6 +5,7 @@ use std::collections::HashMap;
 
 use byo::Prop;
 use smithay::input::Seat;
+use smithay::output::Output;
 use smithay::reexports::wayland_protocols_wlr::foreign_toplevel::v1::server::{
     zwlr_foreign_toplevel_handle_v1::{
         self, State as WindowState, ZwlrForeignToplevelHandleV1 as Handle,
@@ -12,6 +13,7 @@ use smithay::reexports::wayland_protocols_wlr::foreign_toplevel::v1::server::{
     zwlr_foreign_toplevel_manager_v1::{self, ZwlrForeignToplevelManagerV1 as Manager},
 };
 use smithay::reexports::wayland_server::backend::ClientId;
+use smithay::reexports::wayland_server::protocol::wl_output::WlOutput;
 use smithay::reexports::wayland_server::{
     Client, DataInit, Dispatch, DisplayHandle, GlobalDispatch, New, Resource,
 };
@@ -30,10 +32,11 @@ struct Info {
     app: String,
     parent: Option<String>,
     states: Vec<WindowState>,
+    outputs: Vec<Output>,
 }
 
 impl Info {
-    fn of(root: &Root) -> Self {
+    fn of(root: &Root, outputs: Vec<Output>) -> Self {
         let states = [
             (root.mode == "maximized", WindowState::Maximized),
             (root.is_minimized, WindowState::Minimized),
@@ -45,6 +48,7 @@ impl Info {
             app: root.app.clone(),
             parent: root.parent.clone(),
             states: states.iter().filter(|s| s.0).map(|s| s.1).collect(),
+            outputs,
         }
     }
 }
@@ -91,6 +95,17 @@ impl Taskbars {
             let states = states.filter(|s| has_fullscreen || **s != WindowState::Fullscreen);
             handle.state(states.flat_map(|s| (*s as u32).to_ne_bytes()).collect());
         }
+        if let Some(client) = handle.client() {
+            let was = old.map(|o| o.outputs.as_slice()).unwrap_or_default();
+            let new = info.outputs.iter().filter(|o| !was.contains(o));
+            for output in new.flat_map(|o| o.client_outputs(&client)) {
+                handle.output_enter(&output);
+            }
+            let left = was.iter().filter(|o| !info.outputs.contains(o));
+            for output in left.flat_map(|o| o.client_outputs(&client)) {
+                handle.output_leave(&output);
+            }
+        }
         if handle.version() >= 3
             && old.map_or(info.parent.is_some(), |o| o.parent != info.parent)
             && let Some(client) = handle.client()
@@ -107,7 +122,9 @@ impl State {
     pub fn update_taskbars(&mut self) {
         let shown = |r: &&Root| r.is_mapped && r.kind() == "app-window";
         let infos = self.roots.iter().filter(shown);
-        let infos: Vec<_> = infos.map(|r| (r.id.clone(), Info::of(r))).collect();
+        let infos: Vec<_> = infos
+            .map(|r| (r.id.clone(), Info::of(r, self.outputs_of(r))))
+            .collect();
         let bars = &mut self.taskbars;
         let is_gone = |id: &String| !infos.iter().any(|(i, _)| i == id);
         let gone: Vec<_> = bars
@@ -152,6 +169,18 @@ impl State {
 }
 
 impl State {
+    /// A panel knows another output now, so it can hear which windows are on that.
+    pub fn taskbar_output_bound(&self, output: &Output, resource: &WlOutput) {
+        let windows = self.taskbars.windows.values();
+        for window in windows.filter(|w| w.info.outputs.contains(output)) {
+            let theirs = |h: &&Handle| h.id().same_client_as(&resource.id());
+            for handle in window.handles.iter().filter(theirs) {
+                handle.output_enter(resource);
+                handle.done();
+            }
+        }
+    }
+
     fn show_window(&mut self, panel: &Manager, id: &str) {
         let Some(client) = panel.client() else {
             return;
@@ -163,9 +192,6 @@ impl State {
             return;
         };
         panel.toplevel(&handle);
-        for output in self.output.client_outputs(&client) {
-            handle.output_enter(&output);
-        }
         let bars = &mut self.taskbars;
         let info = bars.windows[id].info.clone();
         bars.send(&handle, &info, None);
@@ -242,7 +268,14 @@ impl Dispatch<Handle, String> for State {
                 "activate"
             }
             Request::Close => "close",
-            Request::SetFullscreen { .. } => "fullscreen",
+            Request::SetFullscreen { output } => {
+                let screen = state.screen_of(output.as_ref());
+                if let Some(screen) = screen.filter(|_| state.taskbars.windows.contains_key(id)) {
+                    let to = [Prop::val("to", screen)];
+                    state.out.message("to-screen", id, &to);
+                }
+                "fullscreen"
+            }
             Request::UnsetFullscreen => "unfullscreen",
             _ => return,
         };

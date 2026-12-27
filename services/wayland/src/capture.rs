@@ -52,6 +52,9 @@ const STILL: Duration = Duration::from_secs(1);
 /// What the app has got before, to see whether anything is new.
 type Last = Arc<Mutex<Known>>;
 
+/// The same for each view that fills an output
+type Lasts = Arc<Mutex<HashMap<String, Last>>>;
+
 #[derive(Default)]
 struct Known {
     picture: Vec<u8>,
@@ -68,6 +71,9 @@ enum Frame {
 struct Wish {
     frame: Frame,
     buffer: WlBuffer,
+    /// What it is a picture of, how large that is, and which part it gets
+    view: String,
+    whole: Size<i32, Physical>,
     area: Area,
     last: Last,
     has_pointer: bool,
@@ -83,7 +89,7 @@ pub struct Captures {
     /// What the compositor was asked for wishes that got the same picture again. The next
     /// wish waits for that instead of asking once more.
     asked: HashMap<u64, (Last, bool)>,
-    sessions: Vec<Session>,
+    sessions: Vec<(Session, Option<Output>)>,
 }
 
 pub fn create_globals(display: &DisplayHandle) {
@@ -118,6 +124,28 @@ impl Picture {
             size: (width as i32, height as i32).into(),
             stride: stride as usize,
         })
+    }
+
+    /// Places of screens don't always end at whole pixels, so a picture can have one more or less than
+    /// we know of. The last ones are repeated then.
+    fn fitted(self, size: Size<i32, Physical>) -> Self {
+        let is_near = |a: i32, b: i32| (a - b).abs() <= 1;
+        let old = self.size;
+        let can_fit = is_near(old.w, size.w) && is_near(old.h, size.h) && !old.is_empty();
+        if old == size || !can_fit {
+            return self;
+        }
+        let stride = size.w as usize * 4;
+        let mut data = Vec::with_capacity(stride * size.h as usize);
+        for y in 0..size.h {
+            let from = y.min(old.h - 1) as usize * self.stride;
+            let row = &self.data[from..][..old.w as usize * 4];
+            data.extend_from_slice(&row[..row.len().min(stride)]);
+            if row.len() < stride {
+                data.extend_from_slice(&row[row.len() - 4..]);
+            }
+        }
+        Self { data, size, stride }
     }
 
     /// The rows of a part of it, without gaps.
@@ -188,13 +216,6 @@ impl Wish {
 }
 
 impl State {
-    /// That of the display, which can have fewer pixels than what clients draw for it
-    fn screen_area(&self) -> Area {
-        let mode = || self.output.current_mode().map(|m| m.size);
-        let size = self.pixels.map(|(size, _)| size).or_else(mode);
-        Area::from_size(size.unwrap_or_default())
-    }
-
     fn capture(&mut self, wish: Wish) {
         let since = {
             let last = wish.last.lock().expect("nobody panics with it");
@@ -212,7 +233,7 @@ impl State {
                 props.extend(wish.has_pointer.then(|| Prop::flag("pointer")));
                 props.extend(since.map(|time| Prop::val("since", time)));
                 self.out
-                    .batch(|em| em.request("screenshot", seq, "screen", &props));
+                    .batch(|em| em.request("screenshot", seq, &wish.view, &props));
                 seq
             },
             |(seq, _)| seq,
@@ -262,7 +283,7 @@ impl State {
             return;
         }
         let part = match Picture::open(props) {
-            Ok(picture) => picture.part(wish.area),
+            Ok(picture) => picture.fitted(wish.whole).part(wish.area),
             Err(e) => {
                 tracing::warn!("can't take a screenshot: {e}");
                 return wish.fail(FailureReason::Unknown);
@@ -295,11 +316,21 @@ impl State {
 
     /// Those that record the screen need other memory if it has another size.
     pub fn send_capture_size(&mut self) {
-        let size = self.screen_area().size;
-        self.captures.sessions.retain(Resource::is_alive);
-        for session in &self.captures.sessions {
-            send_size(session, size);
-        }
+        let mut sessions = std::mem::take(&mut self.captures.sessions);
+        sessions.retain(|(session, output)| {
+            if !session.is_alive() {
+                return false;
+            }
+            match self.pictures_of(output.as_ref()) {
+                Some(pictures) => send_size(session, pictures.size),
+                None => {
+                    session.stopped();
+                    return false;
+                }
+            }
+            true
+        });
+        self.captures.sessions = sessions;
     }
 }
 
@@ -322,6 +353,8 @@ fn fits(buffer: &WlBuffer, size: Size<i32, Physical>) -> bool {
 
 pub struct WlrFrameData {
     has_pointer: bool,
+    view: String,
+    whole: Size<i32, Physical>,
     area: Area,
     last: Last,
     is_used: AtomicBool,
@@ -336,7 +369,7 @@ impl GlobalDispatch<WlrManager, ()> for State {
         _: &(),
         data_init: &mut DataInit<'_, Self>,
     ) {
-        data_init.init(manager, Last::default());
+        data_init.init(manager, Lasts::default());
     }
 
     fn can_view(client: Client, _: &()) -> bool {
@@ -344,24 +377,23 @@ impl GlobalDispatch<WlrManager, ()> for State {
     }
 }
 
-impl Dispatch<WlrManager, Last> for State {
+impl Dispatch<WlrManager, Lasts> for State {
     fn request(
         state: &mut Self,
         _: &Client,
         _: &WlrManager,
         request: zwlr_screencopy_manager_v1::Request,
-        last: &Last,
+        lasts: &Lasts,
         _: &DisplayHandle,
         data_init: &mut DataInit<'_, Self>,
     ) {
         use zwlr_screencopy_manager_v1::Request;
-        let screen = state.screen_area();
-        let (frame, area, overlay_cursor) = match request {
+        let (frame, output, region, overlay_cursor) = match request {
             Request::CaptureOutput {
                 frame,
                 overlay_cursor,
-                ..
-            } => (frame, screen, overlay_cursor),
+                output,
+            } => (frame, output, None, overlay_cursor),
             Request::CaptureOutputRegion {
                 frame,
                 overlay_cursor,
@@ -369,21 +401,32 @@ impl Dispatch<WlrManager, Last> for State {
                 y,
                 width,
                 height,
-                ..
+                output,
             } => {
                 let [x, y] = [x, y].map(|n| n.clamp(-1_000_000, 1_000_000));
                 let [width, height] = [width, height].map(|n| n.clamp(0, 1_000_000));
                 let area = Rectangle::<i32, Logical>::new((x, y).into(), (width, height).into());
-                let scale = state.pixels.map_or(state.scale, |(_, scale)| scale);
-                let area = area.to_f64().to_physical(scale).to_i32_round();
-                let area = area.intersection(screen).unwrap_or_default();
-                (frame, area, overlay_cursor)
+                (frame, output, Some(area), overlay_cursor)
             }
             _ => return,
         };
-        let last = last.clone();
+        let pictures = state.pictures_of(Output::from_resource(&output).as_ref());
+        // Without any, the area is empty.
+        let (view, whole, scale) =
+            pictures.map_or_else(Default::default, |p| (p.view, p.size, p.scale));
+        let screen = Area::from_size(whole);
+        let area = region.map_or(screen, |area| {
+            let area = area.to_f64().to_physical(scale).to_i32_round();
+            area.intersection(screen).unwrap_or_default()
+        });
+        let last = {
+            let mut lasts = lasts.lock().expect("nobody panics with it");
+            lasts.entry(view.clone()).or_default().clone()
+        };
         let data = WlrFrameData {
             has_pointer: overlay_cursor != 0,
+            view,
+            whole,
             area,
             last,
             is_used: AtomicBool::new(false),
@@ -432,6 +475,8 @@ impl Dispatch<WlrFrame, WlrFrameData> for State {
         state.capture(Wish {
             frame: Frame::Wlr { frame, has_damage },
             buffer,
+            view: data.view.clone(),
+            whole: data.whole,
             area: data.area,
             last: data.last.clone(),
             has_pointer: data.has_pointer,
@@ -510,6 +555,8 @@ impl GlobalDispatch<Manager, ()> for State {
 /// What belongs to a session.
 #[derive(Default)]
 pub struct SessionData {
+    /// What it records. The only one, if it is `None`
+    output: Option<Output>,
     has_pointer: bool,
     last: Last,
     /// There may only be one at a time.
@@ -529,16 +576,23 @@ impl Dispatch<Manager, ()> for State {
         use ext_image_copy_capture_manager_v1::{Options, Request};
         match request {
             Request::CreateSession {
-                session, options, ..
+                session,
+                options,
+                source,
             } => {
+                let output = source.data::<Option<Output>>().cloned().flatten();
                 let options = options.into_result().unwrap_or(Options::empty());
                 let data = SessionData {
+                    output: output.clone(),
                     has_pointer: options.contains(Options::PaintCursors),
                     ..Default::default()
                 };
                 let session = data_init.init(session, data);
-                send_size(&session, state.screen_area().size);
-                state.captures.sessions.push(session);
+                let Some(pictures) = state.pictures_of(output.as_ref()) else {
+                    return session.stopped();
+                };
+                send_size(&session, pictures.size);
+                state.captures.sessions.push((session, output));
             }
             Request::CreatePointerCursorSession { session, .. } => {
                 // It never enters. The pointer can only be a part of the picture.
@@ -567,6 +621,7 @@ impl Dispatch<CursorSession, ()> for State {
 }
 
 pub struct ExtFrameData {
+    output: Option<Output>,
     has_pointer: bool,
     last: Last,
     buffer: Mutex<Option<WlBuffer>>,
@@ -586,6 +641,7 @@ impl Dispatch<Session, SessionData> for State {
         use ext_image_copy_capture_session_v1::{Error, Request};
         if let Request::CreateFrame { frame } = request {
             let new = ExtFrameData {
+                output: data.output.clone(),
                 has_pointer: data.has_pointer,
                 last: data.last.clone(),
                 buffer: Mutex::default(),
@@ -626,14 +682,18 @@ impl Dispatch<ExtFrame, ExtFrameData> for State {
                     return;
                 };
                 *is_captured = true;
-                let area = state.screen_area();
-                if !fits(&buffer, area.size) {
+                let Some(pictures) = state.pictures_of(data.output.as_ref()) else {
+                    return frame.failed(FailureReason::Stopped);
+                };
+                if !fits(&buffer, pictures.size) {
                     return frame.failed(FailureReason::BufferConstraints);
                 }
                 state.capture(Wish {
                     frame: Frame::Ext(frame.clone()),
                     buffer,
-                    area,
+                    view: pictures.view,
+                    whole: pictures.size,
+                    area: Area::from_size(pictures.size),
                     last: data.last.clone(),
                     has_pointer: data.has_pointer,
                     waits_for_change: true,
@@ -673,5 +733,23 @@ mod tests {
         let part = picture.part(area(1, 1, 2, 1)).unwrap();
         assert_eq!(part, [20, 21, 22, 23, 24, 25, 26, 27]);
         assert!(picture.part(area(2, 0, 2, 1)).is_none());
+    }
+
+    #[test]
+    fn a_pixel_more_or_less() {
+        let picture = || Picture {
+            data: (0..32).collect(),
+            size: (3, 2).into(),
+            stride: 16,
+        };
+        let sized = |w, h| Area::from_size((w, h).into());
+        let more = picture().fitted((4, 3).into()).part(sized(4, 3)).unwrap();
+        assert_eq!(more.len(), 48);
+        assert_eq!(more[8..20], [8, 9, 10, 11, 8, 9, 10, 11, 16, 17, 18, 19]);
+        assert_eq!(more[16..32], more[32..]);
+        let less = picture().fitted((2, 1).into()).part(sized(2, 1)).unwrap();
+        assert_eq!(less, [0, 1, 2, 3, 4, 5, 6, 7]);
+        // The screen has another size.
+        assert_eq!(picture().fitted((5, 2).into()).size.w, 3);
     }
 }

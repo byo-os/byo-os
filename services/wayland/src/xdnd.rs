@@ -605,7 +605,8 @@ impl State {
             Role::X11(window) => Some(window.window_id()),
             _ => None,
         });
-        let at = self.people[who].last.upscale(self.scale);
+        let at = self.people[who].last - self.outputs.corner().to_f64();
+        let at = at.upscale(self.scale);
         if let Err(e) = xdnd.over(who, window, (at.x.round() as i16, at.y.round() as i16)) {
             tracing::debug!("can't drag over an X11 window: {e}");
         }

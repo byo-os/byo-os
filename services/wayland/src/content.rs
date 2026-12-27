@@ -12,6 +12,7 @@ use smithay::backend::allocator::dmabuf::Dmabuf;
 use smithay::reexports::calloop::RegistrationToken;
 use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
 use smithay::reexports::wayland_server::protocol::wl_callback::WlCallback;
+use smithay::reexports::wayland_server::protocol::wl_output::Transform;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::reexports::wayland_server::{Client, Resource};
 use smithay::utils::{Logical, Rectangle, Size};
@@ -31,6 +32,7 @@ use crate::color::Colors;
 use crate::dmabuf;
 use crate::shm::ShmBuffer;
 use crate::timing::{self, Waiting};
+use crate::turned;
 
 /// Cursors can't be larger.
 pub const MAX_CURSOR: i32 = 256;
@@ -121,6 +123,8 @@ pub struct Content {
     damage: Vec<Rectangle<i32, Logical>>,
     /// Pixels per unit.
     scale: i32,
+    /// How the client has turned what is in the buffer
+    transform: Transform,
     /// How large it is on the screen.
     pub size: Size<f64, Logical>,
     /// Which part of the buffer is shown, in pixels.
@@ -150,6 +154,7 @@ impl Content {
             is_shown: false,
             damage: Vec::new(),
             scale: 1,
+            transform: Transform::Normal,
             size: Size::default(),
             source: None,
             colors: Colors::default(),
@@ -200,6 +205,7 @@ impl Content {
         let mut attributes = states.cached_state.get::<SurfaceAttributes>();
         let attributes = attributes.current();
         self.scale = attributes.buffer_scale.max(1);
+        self.transform = attributes.buffer_transform;
         let viewport = *states.cached_state.get::<ViewportCachedState>().current();
         let is_attached = match attributes.buffer.take() {
             Some(BufferAssignment::NewBuffer(buffer)) => {
@@ -230,7 +236,10 @@ impl Content {
         };
         let scale = self.scale as f64 * client_scale;
         let (width, height) = attached.size();
-        let full = Size::<f64, Logical>::from((width as f64 / scale, height as f64 / scale));
+        let transform = self.transform;
+        let upright = turned::size(transform, (width as f64, height as f64).into());
+        let full = upright.downscale(scale);
+        // Both are in pixels of the upright picture.
         // Smithay only converts the size of the surface for X11 apps, and not this.
         let source = viewport.src.map(|src| {
             let scale = self.scale as f64;
@@ -241,7 +250,9 @@ impl Content {
             Some(size) => size.to_f64(),
             None => pixels.size.downscale(scale),
         };
-        self.source = viewport.src.map(|_| pixels);
+        self.source = viewport
+            .src
+            .map(|_| turned::to_buffer(transform, pixels, upright));
 
         if is_attached {
             self.frame += 1;
@@ -269,7 +280,8 @@ impl Content {
                         };
                         let loc = (limit(loc.0.floor()) - margin, limit(loc.1.floor()) - margin);
                         let end = (limit(end.0.ceil()) + margin, limit(end.1.ceil()) + margin);
-                        Rectangle::from_extremities(loc, end)
+                        let rect = Rectangle::<i32, Logical>::from_extremities(loc, end);
+                        turned::to_buffer(transform, rect.to_f64(), upright).to_i32_round()
                     }
                 };
                 // `None` if it is outside.
@@ -378,6 +390,16 @@ impl Content {
             true => em.destroy("buffer", &self.buffer_id()),
             false => Ok(()),
         }
+    }
+
+    /// Props that put its view somewhere, upright.
+    pub fn placed(&self, rect: Rectangle<f64, Logical>) -> Vec<Prop> {
+        turned::place(self.transform, rect)
+    }
+
+    /// The side of its view that is at the bottom
+    pub fn bottom(&self) -> char {
+        turned::bottom(self.transform)
     }
 
     /// Props that make a view show it.
