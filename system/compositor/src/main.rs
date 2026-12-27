@@ -14,6 +14,8 @@ mod io;
 mod kitty_gfx;
 mod locked;
 mod measure;
+#[cfg(target_os = "macos")]
+mod menu_mac;
 mod plugin;
 mod pointer;
 mod props;
@@ -66,8 +68,10 @@ fn main() {
         unsafe { std::env::set_var("DBUS_SESSION_BUS_ADDRESS", "disabled:") };
     }
     let fonts = font::system_fonts();
-    App::new()
-        .insert_resource(fonts)
+    let mut app = App::new();
+    #[cfg(target_os = "macos")]
+    app.add_systems(Update, menu_mac::free_keys);
+    app.insert_resource(fonts)
         .add_plugins(
             DefaultPlugins
                 .set(WindowPlugin {

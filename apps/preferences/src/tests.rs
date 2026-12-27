@@ -157,7 +157,7 @@ fn desktop_dock_and_windows() {
     let out = t.send("!pointerdown 3 go-desktop");
     has(&out, "-view page-looks");
     has(&out, "showing=content");
-    has(&out, ".scroll-to content y=0");
+    has(&out, ".scroll-to content-scroll y=0");
     has(
         &t.send("!press 0 wall-choose"),
         "+file-dialog file-wallpaper mode=open",
