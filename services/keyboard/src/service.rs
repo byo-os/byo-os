@@ -469,7 +469,11 @@ impl Service {
         if old != new.source {
             let source = new.source.unwrap_or("abc");
             self.source = Some(source.to_owned());
-            let props = [val("source", source), val("seat", self.field_seat())];
+            // Whoever has pressed a key here may not be in a field.
+            let seats = [self.field_seat(), self.seat.clone()];
+            let seat = seats.into_iter().find(|s| !s.is_empty());
+            let mut props = vec![val("source", source)];
+            props.extend(seat.map(|seat| val("seat", seat)));
             let methods = "input:methods";
             self.out.batch(|em| em.message("use", methods, &props));
         }

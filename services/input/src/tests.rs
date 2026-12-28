@@ -432,6 +432,11 @@ fn shift_alone() {
     has(&out, "!ack keyup 0 handled=false");
     has(&t.key("n", ""), "handled=false");
     has(&shift(&mut t), "title=\"简 Chinese\"");
+    // Whoever holds it does something else.
+    t.key("Shift", "mod-shift");
+    std::thread::sleep(std::time::Duration::from_millis(320));
+    let out = t.send("!keyup 0 method-1 key=Shift code=ShiftLeft target=a:f seat=c:s");
+    lacks(&out, "title=");
     // With a letter in between, it isn't alone.
     t.key("Shift", "mod-shift");
     t.key("n", "mod-shift");

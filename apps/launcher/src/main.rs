@@ -1322,6 +1322,11 @@ impl Launcher {
         let mut page = Page::new(());
         self.notice_screens(Instant::now(), &mut page);
         let items = self.items();
+        let hovered = self.hovered.and_then(|n| self.numbers.get(n));
+        if hovered.is_some_and(|app| !items.iter().any(|i| i.app == *app)) {
+            // The pointer can't leave what isn't there any more.
+            self.hovered = None;
+        }
         let minis = self.minis();
         self.notice_place(Instant::now());
         self.plan_taskbar(&items);

@@ -134,12 +134,15 @@ struct Person {
     size: Option<(f64, f64)>,
     is_above: bool,
     scrolled: f64,
-    /// Shift is down, and nothing else was pressed since.
-    has_only_shift: bool,
+    /// Since when Shift is down, if nothing else was pressed since
+    shift_since: Option<Instant>,
     /// The right Alt key is down.
     has_right_alt: bool,
     flash: Option<Flash>,
 }
+
+/// Shift that is held for longer isn't a tap.
+const TAP: Duration = Duration::from_millis(300);
 
 /// What an answer is about
 struct Question {
@@ -164,6 +167,8 @@ pub struct Service {
     out: SharedOut,
     work: Box<dyn Work>,
     sources: Vec<&'static Source>,
+    /// What those who aren't there right now have typed with
+    left: HashMap<String, &'static Source>,
     options: Options,
     is_fuzzy: bool,
     words: Words,
@@ -256,7 +261,7 @@ impl Person {
             size: None,
             is_above: false,
             scrolled: 0.0,
-            has_only_shift: false,
+            shift_since: None,
             has_right_alt: false,
             flash: None,
         }
@@ -295,6 +300,7 @@ impl Service {
             out,
             work,
             sources: vec![&SOURCES[0]],
+            left: HashMap::new(),
             options: Options::default(),
             is_fuzzy: false,
             words: Words::default(),
@@ -388,6 +394,11 @@ impl Service {
 
     /// Someone has just come.
     fn arrive(&mut self, seat: &str) {
+        // The compositor may have started again.
+        let before = self.left.remove(seat);
+        if let Some(before) = before.filter(|b| self.sources.iter().any(|s| s.id == b.id)) {
+            return self.switch(seat, before, false);
+        }
         let first = self.sources[0];
         if self.person(seat).source.is_plain() && !first.is_plain() {
             self.switch(seat, first, false);
@@ -701,9 +712,10 @@ impl Service {
         };
         let held = ["mod-ctrl", "mod-alt", "mod-meta"].map(|m| has(props, m));
         let person = self.person(seat);
-        person.has_only_shift = false;
+        person.shift_since = None;
         if is_modifier(name) {
-            person.has_only_shift = name == "Shift" && held == [false; 3] && !has(props, "repeat");
+            let is_alone = name == "Shift" && held == [false; 3] && !has(props, "repeat");
+            person.shift_since = is_alone.then(Instant::now);
             person.has_right_alt |= get(props, "code") == Some("AltRight");
             return false;
         }
@@ -767,7 +779,9 @@ impl Service {
         if get(props, "code") == Some("AltRight") {
             person.has_right_alt = false;
         }
-        let is_alone = std::mem::take(&mut person.has_only_shift);
+        // Whoever holds it selects something with the pointer, which we don't hear about.
+        let since = person.shift_since.take();
+        let is_alone = since.is_some_and(|since| since.elapsed() < TAP);
         let target = get(props, "target");
         let (true, Some("Shift"), Some(target)) = (is_alone, get(props, "key"), target) else {
             return;
@@ -802,7 +816,7 @@ impl Service {
         let person = self.person(seat);
         person.targets.retain(|t| t != target);
         // Whoever has the focus next may be told that they are released.
-        (person.has_only_shift, person.has_right_alt) = (false, false);
+        (person.shift_since, person.has_right_alt) = (None, false);
         if person
             .composing
             .take_if(|(t, _)| t.as_str() == target)
@@ -1275,6 +1289,7 @@ impl Service {
         let Some(person) = self.people.remove(seat) else {
             return;
         };
+        self.left.insert(seat.to_owned(), person.source);
         let id = format!("person-{}", plain_id(seat));
         self.out.batch(|em| {
             if person.has_ime {
