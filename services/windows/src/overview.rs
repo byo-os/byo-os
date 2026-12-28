@@ -325,13 +325,15 @@ impl Daemon {
         if self.has_several() {
             back.extend(self.screen(self.spaces.current).props());
         }
+        back.extend(self.desk_device());
         back.extend(back_look(0.0));
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
-        let front = [
+        let mut front = vec![
             val("class", class),
             val("order", FRONT),
             val("opacity", opacity),
         ];
+        front.extend(self.desk_device());
         self.front.clear();
         Emitter::new(&mut self.out).frame(|em| {
             em.upsert("view", "overview", &back)?;
@@ -690,7 +692,7 @@ impl Daemon {
                 }
             }
             (EventKind::Click, "space-new") => {
-                self.add_desktop();
+                self.add_desktop(self.spaces.current);
             }
             _ => {
                 let Some((prefix, "root")) = self.split(part) else {
@@ -754,7 +756,7 @@ impl Daemon {
                 } else if let Some(i) = cards.iter().position(|c| c.contains(at)) {
                     let space = match self.spaces.here().get(i) {
                         Some(space) => space.id,
-                        None => self.add_desktop(),
+                        None => self.add_desktop(self.spaces.current),
                     };
                     self.move_to_space(&held.window, space)?;
                 }

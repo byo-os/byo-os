@@ -234,6 +234,8 @@ pub struct Look {
     /// There is a bar at the bottom in the full screen.
     pub has_handle: bool,
     pub dock: Side,
+    /// Windows say that they are on a desktop, as the main screen is a phone.
+    pub says_device: bool,
 }
 
 /// How high the toolbars of apps are, in whole pixels
@@ -567,7 +569,7 @@ impl Look {
                 look.title_left,
                 look.has_titlebars,
                 (split, look.has_menu_button(), look.shape, look.menus),
-                look.sizes,
+                (look.sizes, look.says_device),
             )
         };
         parts(self) == parts(other)

@@ -156,6 +156,9 @@ A [`reserve`](../windows/WINDOWS.md#panels) with the flag `keyboard` belongs to 
 stays above it. If it says `candidates=44`, so much of its height at the top is for candidates: they are next to each other there, and
 a finger can move them. They have no numbers, as there are no keys for those.
 
+With several [screens](../../system/compositor/SCREENS.md), such as a phone next to a monitor, that is only so for fields on the `screen` of the `reserve`.
+What someone types elsewhere has its candidates at the caret, on the screen that this is on.
+
 ## What is kept
 
 - What someone is composing goes to the app only, and is in no log.

@@ -22,7 +22,7 @@ impl Daemon {
     /// Show title bars in the full screen as long as the menu bar is there, or take them away. Windows with a
     /// toolbar at the top of their content only get further down.
     pub fn update_full_bars(&mut self, now: Instant) -> io::Result<()> {
-        let is_busy = self.overview.is_some() || self.swipe.is_some() || self.stage.is_some();
+        let is_busy = self.overview.is_some() || self.swipe.is_some();
         self.draw_full_edges(is_busy)?;
         let mut is_any = false;
         let over_on = |space: u64| {
@@ -39,7 +39,7 @@ impl Daemon {
         let mut pushed = Vec::new();
         for (id, window) in &mut self.windows {
             let over = shown.iter().find(|(space, _)| *space == window.space);
-            let has_one = !is_busy && window.mode == Mode::Fullscreen && !window.minimized;
+            let has_one = !is_busy && window.is_full_on_desk() && !window.minimized;
             let over = over.filter(|_| has_one);
             let below = over.map(|(_, over)| *over);
             is_any |= below.is_some();

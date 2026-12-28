@@ -6,14 +6,17 @@ The same desktop and the same apps also work on a phone. A small window and a ph
   `@md:flex-row` follow the space. An app that is right in a narrow window is right on a phone, and has to do nothing else.
 - **Which device it is** decides about what fits fingers and thumbs, and what surrounds the apps. Few apps need to know.
 
+A phone can have a monitor, whose windows work like on any desktop. So this is about each screen, and all that is on it. See [`DEVICES.md`](DEVICES.md).
+
 ## Which device it is
 
 ```
 byo-settings write appearance device phone
 ```
 
-`device` is `auto`, `desktop` or `phone`. With `auto`, it is a phone if the shorter side of the main screen has less than 500 px. The `appearance`
-object always says what it is:
+`device` is `auto`, `desktop` or `phone`, for the main screen. With `auto`, it is a phone if the shorter side of that has less than 500 px. Each other screen has its own, in the list
+`screens` of the domain `display` (`dp-2 device=desktop`), or goes by its size in the same way. People choose all of them in Settings > Display. The `screen`
+objects say what comes out of that, and `appearance` what the main one is:
 
 ```
 +appearance settings:look color-scheme=dark device=phone
@@ -21,7 +24,8 @@ object always says what it is:
 
 without a `device` on a desktop, so that nobody has to know about this. `byo-settings` decides, and nobody else.
 
-To try it on a computer, `./run.sh --phone` opens a window with the size of one (`byo-compositor --size 390x844`).
+To try it on a computer, `./run.sh --phone` opens a window with the size of one (`byo-compositor --size 390x844`), and
+`./run.sh --phone-and-desktop` one more for a desktop next to it.
 
 ## What apps can do
 
@@ -29,7 +33,12 @@ To try it on a computer, `./run.sh --phone` opens a window with the size of one 
 |---|---|
 | `phone:hidden`, `desktop:flex` | Classes for one of the two only, as `dark:` and `md:` are for others. They can be combined: `phone:pb-2`, `phone:@md:flex-row` |
 | `device=phone` in `!configure` | for those who draw by themselves, or show something else |
-| `byo_kit::device` | the same in Rust |
+| `byo_kit::device` | the same in Rust, for each window: `configured(window, props)` remembers what `!configure` said, and says whether that is new. `is_phone(window)` and `is_finger(window, props)` answer |
+| `device=phone` in `?expand` | for daemons that draw objects. It belongs to that object, and they are asked again if it changes. In Rust, `device::says_phone(props)` |
+
+An app can have a window on each of the two, and a window can be [handed over](DEVICES.md#handing-over) while it is open. So nothing should remember a device for
+the whole program, and `appearance` is only a guess until the first `!configure` (`device::expect`). An app that shows something else on a phone draws a window again when
+`configured` says that it is new.
 
 By default, everything that belongs to all apps changes by itself:
 
@@ -50,7 +59,8 @@ By default, everything that belongs to all apps changes by itself:
 
 ## Pages, and going back
 
-A finger that moves right from the left edge of the screen goes back, wherever the finger is on that edge. That is the `!back` of the innermost
+A finger that moves right from the left edge of the screen goes back, wherever the finger is on that edge. That is the edge of the phone's screen, which isn't at 0 if there is
+a monitor: `device::from_left(props)` knows it, for those who observe `screen`. That is the `!back` of the innermost
 [`navigation-view`](controls/CONTROLS.md#navigation) that can. If there is none, nothing happens: it never leaves the app.
 
 ## With a mouse or a touchpad
@@ -104,6 +114,9 @@ It is always there on a phone, in all apps and without fading:
 - **Up, and stop** shows the apps that are open, as cards next to each other. A card that is pushed up is closed, and one that is tapped is opened.
 - **Sideways** goes to the app that was used before, and back.
 
+If the phone has a monitor, the app that is in front there is a small card at the edge of the others, with a small display at its icon. Pressing it brings the app to the phone. See
+[Handing over](windows/WINDOWS.md#handing-over).
+
 Whether it was far enough depends on where the finger would have come to rest, as [on the desktop](windows/WINDOWS.md#for-fingers). A finger can also catch
 a window that is still on its way. Programs go home with `.go-home windows:manager`, see [On a phone](windows/WINDOWS.md#on-a-phone).
 
@@ -117,6 +130,6 @@ the notifications, too. The dock and the menu bar aren't there. See
 
 ## The keyboard
 
-`byo-keyboard` is an ordinary [input method](../system/compositor/INPUT.md): when something that takes text gets the focus on a phone, it comes from below, and says with a `reserve` how much it covers. It has
+`byo-keyboard` is an ordinary [input method](../system/compositor/INPUT.md): when something that takes text gets the focus on the screen of a phone, it comes from below there, and says with a `reserve` how much it covers. It has
 letters of the present keyboard layout, numbers and signs, symbols, and what `inputmode` asks for (`numeric`, `email`, `url`). Holding a key offers its variants. A real keyboard hides it. See
 [`KEYBOARD.md`](keyboard/KEYBOARD.md).

@@ -295,7 +295,7 @@ impl Daemon {
         let window = self.windows.get(id);
         let space = window.map_or(self.spaces.current, |w| w.space);
         let (whole, free) = (self.whole(space), self.free(space));
-        let snap = &self.snap;
+        let (snap, device) = (&self.snap, self.desk_device());
         let mut first = Page::new(());
         let mut page = Page::new(());
         match snap.mode.zip(self.windows.get(id)) {
@@ -311,6 +311,7 @@ impl Daemon {
                         val("enter", "opacity-0"),
                         val("exit", "opacity-0 scale-95"),
                     ]);
+                    props.extend(device.clone());
                     first.put_with("view", "snap-hint", &props, |page| {
                         let class = format!("absolute left-[{INSET}px] top-[{INSET}px] right-[{INSET}px] bottom-[{INSET}px]");
                         page.view("snap-inset", &class, |page| {
@@ -342,6 +343,7 @@ impl Daemon {
                 val("enter", "opacity-0 translate-y-[-80px]"),
                 val("exit", "opacity-0 translate-y-[-80px]"),
             ]);
+            props.extend(device);
             page.put_with("view", "snap-picker", &props, |page| {
                 for (n, (i, tile, area)) in choices().enumerate() {
                     let look = match snap.chosen {

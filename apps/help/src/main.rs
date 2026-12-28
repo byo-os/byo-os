@@ -764,7 +764,7 @@ impl App {
             ("main", _) => return false,
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                byo_kit::device::configured("w", props);
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", "w", &size));
@@ -774,7 +774,7 @@ impl App {
                 let place = match self.is_narrow() && self.is_in_page {
                     true => "body",
                     // On a phone, that would bring up the keyboard, and hide half of the topics.
-                    false if byo_kit::device::is_phone() => "topics",
+                    false if byo_kit::device::is_phone("w") => "topics",
                     false => "search",
                 };
                 self.page(|page| page.focus(place, seat));

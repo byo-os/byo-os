@@ -122,7 +122,7 @@ fn end_of(end: f64, half: f64, height: f64, can_close: bool) -> End {
 impl Daemon {
     /// The finger on a sheet, if there is one
     fn sheet_pull(&mut self) -> Option<&mut Pull> {
-        self.stage.as_mut()?.pull.as_mut()
+        self.stages.iter_mut().find_map(|stage| stage.pull.as_mut())
     }
 
     /// What someone does with a sheet. `None` if it is about something else.
@@ -172,7 +172,8 @@ impl Daemon {
         self.release_pull(false)?;
         let on = self.windows.get(id).and_then(|w| w.phone.as_ref());
         let start = on.map_or(0.0, |on| on.y_now(now));
-        let (Some(stage), from) = (self.stage.as_mut(), point(props)) else {
+        let from = point(props);
+        let Some(stage) = self.stage_of(id).map(|s| &mut self.stages[s]) else {
             return Ok(());
         };
         let mut track = Track::default();
@@ -302,7 +303,8 @@ impl Daemon {
     /// The finger is gone. If `is_done` is false, something else has taken it away.
     fn release_pull(&mut self, is_done: bool) -> io::Result<()> {
         let now = Instant::now();
-        let Some(pull) = self.stage.as_mut().and_then(|stage| stage.pull.take()) else {
+        let mut stages = self.stages.iter_mut();
+        let Some(pull) = stages.find_map(|stage| stage.pull.take()) else {
             return Ok(());
         };
         let id = pull.window;
@@ -350,7 +352,7 @@ impl Daemon {
 
     /// A window is gone, or a finger does something else in it.
     pub fn forget_drag(&mut self, id: &str) {
-        if let Some(stage) = &mut self.stage {
+        for stage in &mut self.stages {
             stage.pull.take_if(|pull| pull.window == id);
         }
     }
@@ -358,7 +360,7 @@ impl Daemon {
     pub fn sheets_wake(&self) -> Option<Instant> {
         let windows = self.windows.values().filter_map(|w| w.phone.as_ref());
         let windows = windows.flat_map(|on| [on.closing, on.glide.map(|g| g.since + SETTLES)]);
-        let pull = self.stage.as_ref().and_then(|stage| stage.pull.as_ref());
+        let pull = self.stages.iter().find_map(|stage| stage.pull.as_ref());
         let pull = pull.filter(|pull| pull.state == State::Scrolls);
         windows
             .chain([pull.map(|pull| pull.heard + QUIET)])

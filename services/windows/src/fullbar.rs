@@ -10,7 +10,7 @@ use byo::protocol::Prop;
 use byo_kit::out::val;
 
 use crate::Daemon;
-use crate::window::{Area, Mode, Point, Size};
+use crate::window::{Area, Point, Size};
 
 /// The start of the IDs of the strips. The number of the space comes after it.
 const EDGE: &str = "full-edge-";
@@ -48,7 +48,7 @@ impl Daemon {
             let mut windows = self.windows.values();
             !is_busy
                 && self.spaces.is_shown(space)
-                && windows.any(|w| w.space == space && w.mode == Mode::Fullscreen && !w.minimized)
+                && windows.any(|w| w.space == space && w.is_full_on_desk() && !w.minimized)
         };
         let shown = self.full_edges.shown.filter(|(space, _)| is_full(*space));
         let comes = self.full_edges.comes.filter(|(space, _)| is_full(*space));

@@ -137,7 +137,7 @@ impl Daemon {
     pub fn fly(&mut self, id: &str, way: Way, from: Area, to: Area) -> Option<Duration> {
         let now = Instant::now();
         let body = self.look.opening.body(way)?;
-        let window = self.windows.get(id)?;
+        let window = self.windows.get(id).filter(|w| w.phone.is_none())?;
         let is_seen = self.knows_screen()
             && self.overview.is_none()
             && self.peek.is_none()
@@ -181,6 +181,7 @@ impl Daemon {
             from.size.w,
             from.size.h,
         );
+        let device = self.desk_device();
         let written = Emitter::new(&mut self.out).frame(|em| {
             for i in 0..count {
                 let (class, takes, later) = match body {
@@ -205,6 +206,7 @@ impl Daemon {
                     val("transition", moves.join(", ")),
                 ];
                 props.extend(to.props());
+                props.extend(device.clone());
                 let part = format!("{view}-{i}");
                 em.upsert_with("view", &part, &props, |em| {
                     if body == Body::Outlines {

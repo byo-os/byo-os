@@ -48,9 +48,25 @@ Some apps show their sections as tabs at the bottom. To change this, open [Apps]
 
 The keyboard appears when you select a text field. See [Keyboard shortcuts](help:keyboard). To change its layout or size, open [On-Screen Keyboard](byo-settings:screen-keys) in Settings.
 
+## Connect a display
+
+When you connect a display to your phone, it works like a computer, with a dock, a menu bar and windows. The phone stays a phone, and you can use both at the same time.
+
+What you open from the dock opens on the display, and what you open from the home screen opens on the phone. Apps that are already open stay where they are.
+
+To continue with an app on the other screen:
+
+- **On the display:** Choose the app with a small phone on its icon, at the end of the dock. It is also the last one when you press ⌘Tab.
+- **On the phone:** Swipe up from the bottom and hold, and then press the small card at the edge, with a small display on its icon.
+- **With the menu:** Open the Window menu of the app and choose “Move to” with the name of the screen.
+
+You can’t drag windows between the two. When you disconnect the display, its windows move to the phone. When you connect it again, they go back.
+
+The on-screen keyboard only appears on the phone. To type in a window on the display, use a keyboard.
+
 ## Use a small computer as a phone
 
-Whether the computer is a phone depends on the size of the screen. To choose this yourself, open [Display](byo-settings:display) in Settings, and choose a device.
+Whether the computer is a phone depends on the size of the screen. To choose this yourself, open [Display](byo-settings:display) in Settings, and choose Phone or Desktop next to “Use as”. With several displays, you can choose it for each.
 
 With a mouse, drag instead of swiping, and hold the button instead of touching and holding. On a trackpad, you can also swipe with two fingers on the home screen and between open apps.
 Swipe up on an app there to close it.

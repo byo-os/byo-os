@@ -7,6 +7,7 @@ mod appmenu;
 mod cards;
 mod controls;
 mod density;
+mod devices;
 mod drag_sheet;
 mod edges;
 mod flights;
@@ -197,12 +198,17 @@ struct Daemon {
     told: HashMap<String, Vec<Prop>>,
     keys: KeyStyle,
     look: Look,
-    /// What windows have on the desktop, while this is a phone
-    desk_look: Look,
-    /// What a phone shows, if this is one
-    stage: Option<Stage>,
-    /// It showed the home screen before the daemon was started again.
-    was_home: bool,
+    /// What each phone shows, if there are any
+    stages: Vec<Stage>,
+    /// The phones that showed the home screen before the daemon was started again, by their screens. One without a name was
+    /// the only one.
+    were_home: Vec<String>,
+    /// Someone has said about a screen which device it is.
+    has_devices: bool,
+    /// A window that is about to be on another device
+    handing: Option<devices::Handing>,
+    /// Where someone has asked for something that no window shows yet
+    asked: Vec<origin::Asked>,
     /// How large windows are in the theme
     density: Density,
     /// The buttons of windows are on the right, as people have set it.
@@ -292,6 +298,9 @@ impl Handler for Daemon {
                 {
                     tracing::warn!("can't write: {e}");
                 }
+                if has("application") {
+                    self.follow_asked();
+                }
                 if has("application")
                     && let Err(e) = self.read_icons()
                 {
@@ -348,9 +357,11 @@ impl Daemon {
             told: HashMap::new(),
             keys: KeyStyle::default(),
             look: Look::default(),
-            desk_look: Look::default(),
-            stage: None,
-            was_home: false,
+            stages: Vec::new(),
+            were_home: Vec::new(),
+            has_devices: false,
+            handing: None,
+            asked: Vec::new(),
             density: Density::default(),
             is_right: false,
             handle: "auto".into(),
@@ -387,8 +398,11 @@ impl Daemon {
                 self.spaces.restore(&props);
                 Ok(())
             }
-            Command::Upsert { kind, id, props } if kind == "state" && id == "phone" => {
-                self.was_home = flag(&props, "home");
+            Command::Upsert { kind, id, props } if kind == "state" && Self::is_view_state(&id) => {
+                if flag(&props, "home") {
+                    let on = prop(&props, "on").unwrap_or_default();
+                    self.were_home.push(on.to_owned());
+                }
                 Ok(())
             }
             Command::Upsert { kind, props, .. } if kind == "state" => {
@@ -487,7 +501,8 @@ impl Daemon {
                     }
                     false if Self::is_manager(&id) => {
                         let seat = prop(&props, "seat").unwrap_or_default();
-                        self.act(kind.as_str(), seat).map(|_| ())
+                        let screen = prop(&props, "screen").unwrap_or_default();
+                        self.act_on(kind.as_str(), screen, seat).map(|_| ())
                     }
                     false if kind.as_str() == "activate" => self.activate_space(&id, &props),
                     false => Ok(()),
@@ -508,9 +523,7 @@ impl Daemon {
     fn tell(&mut self) -> io::Result<()> {
         let mut commands = Vec::new();
         let mut em = Emitter::new(&mut commands);
-        let screens: HashMap<String, Prop> = (self.windows.iter())
-            .filter_map(|(id, w)| Some((id.clone(), self.screen_prop(w.space)?)))
-            .collect();
+        let place = self.where_it_is();
         let (windows, told) = (&self.windows, &mut self.told);
         let name = |id: &str| format!("{}-info", window::id_prefix(id));
         for id in told.keys().filter(|id| !windows.contains_key(*id)) {
@@ -519,7 +532,7 @@ impl Daemon {
         told.retain(|id, _| windows.contains_key(id));
         for id in &self.stack {
             let mut info = windows[id].info(id);
-            info.extend(screens.get(id).cloned());
+            info.extend(place(id, &windows[id]));
             if told.get(id) != Some(&info) {
                 em.upsert("window-info", &name(id), &info)?;
                 told.insert(id.clone(), info);
@@ -535,7 +548,10 @@ impl Daemon {
 
     fn message(&mut self, kind: &str, id: &str, props: &[Prop]) -> io::Result<()> {
         let seat = prop(props, "seat").unwrap_or_default();
-        if self.stage.is_some() {
+        if matches!(kind, "activate" | "to-screen") {
+            self.has_shown(id);
+        }
+        if self.windows[id].phone.is_some() && kind != "to-screen" {
             return self.message_on_phone(kind, id, seat);
         }
         let mode = self.windows[id].mode;
@@ -557,7 +573,7 @@ impl Daemon {
             },
             "to-space" => {
                 let to = prop(props, "to").unwrap_or_default();
-                if let Some(space) = self.space_named(to) {
+                if let Some(space) = self.space_named(id, to) {
                     self.move_to_space(id, space)?;
                     // Whoever has moved it goes on with it.
                     if self.windows[id].active {
@@ -588,7 +604,7 @@ impl Daemon {
 
     /// Tell the app what its window is like now, and how large its content should be.
     fn configure(&mut self, id: &str, size: Option<Size>) -> io::Result<()> {
-        if self.stage.is_some() {
+        if self.windows.get(id).is_some_and(|w| w.phone.is_some()) {
             return self.configure_on_phone(id);
         }
         if let Some(window) = self.windows.get_mut(id).filter(|_| size.is_some()) {
@@ -637,7 +653,7 @@ impl Daemon {
         let window = self.windows.get_mut(id).expect("it is there");
         window.shown_at = window.drawn_at();
         Emitter::new(&mut self.out).frame(|em| window.write_position(em))?;
-        match self.stage.is_some() {
+        match window.phone.is_some() {
             true => Ok(()),
             false => self.hang_sheets(id),
         }
@@ -652,10 +668,7 @@ impl Daemon {
                 None => Window::new(id),
             };
             self.prefixes.insert(window.prefix.clone(), id.to_owned());
-            window.look = match self.stage.is_some() {
-                true => self.desk_look,
-                false => self.look,
-            };
+            window.look = self.look;
             window.remote = self.remote_of(id);
             self.windows.insert(id.to_owned(), window);
             self.stack.push(id.to_owned());
@@ -666,7 +679,8 @@ impl Daemon {
         let (old_size, was_asked) = (window.size, window.wanted.is_some());
         let (old_drawn, was_sheet) = (window.drawn(), window.is_sheet());
         // Where it is on the desktop has nothing to do with what the app hears on a phone.
-        let kept = (self.stage.is_some() && !is_new).then_some((window.at, window.is_placed));
+        let was_on_phone = window.phone.is_some();
+        let kept = was_on_phone.then_some((window.at, window.is_placed));
         let is_moved = window.set_props(id, props);
         if let Some(kept) = kept {
             (window.at, window.is_placed) = kept;
@@ -684,7 +698,24 @@ impl Daemon {
         window.use_sheet_look();
         // Where the app wants it to be doesn't count, as with a sheet.
         window.is_placed &= !(is_new && window.is_dialog) || was_restored;
-        if self.stage.is_some() {
+        let keeps_space = was_restored && {
+            let space = window.space;
+            self.spaces.list.iter().any(|s| s.id == space)
+        };
+        if is_new && !keeps_space {
+            let space = self.space_for(id);
+            let window = self.windows.get_mut(id).expect("just added");
+            (window.space, window.home) = (space, self.spaces.desktop_near(space));
+        }
+        let on_phone = match is_new {
+            true => self.display(self.windows[id].space).is_phone(),
+            false => was_on_phone,
+        };
+        let is_mixed = self.is_mixed();
+        let window = self.windows.get_mut(id).expect("just added");
+        if on_phone {
+            // Where the app wants it is on the desktop next to it, if at all.
+            window.is_placed &= !(is_new && is_mixed) || was_restored;
             return self.expand_on_phone(seq, id, old_size, (is_new, was_restored));
         }
         let answers_theme = window.answers_theme();
@@ -703,15 +734,7 @@ impl Daemon {
         }
         let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
         let mut size = None;
-        let keeps_space = was_restored && {
-            let space = window.space;
-            self.spaces.list.iter().any(|s| s.id == space)
-        };
-        if is_new && !keeps_space {
-            let space = self.space_for(id);
-            let window = self.windows.get_mut(id).expect("just added");
-            (window.space, window.home) = (space, self.spaces.desktop_near(space));
-        } else if is_moved {
+        if is_moved && (!is_new || keeps_space) {
             self.follow_place(id);
         }
         let window = self.windows.get_mut(id).expect("just added");
@@ -822,6 +845,7 @@ impl Daemon {
         let windows = self.windows.iter();
         let starts: Vec<(String, f64)> = windows
             .filter(|(_, w)| w.mode == Mode::Floating && w.is_placed && !w.is_sheet())
+            .filter(|(_, w)| w.phone.is_none())
             .map(|(id, w)| (id.clone(), start(self, w)))
             .collect();
         let old = std::mem::replace(&mut self.reserved, reserves);
@@ -834,11 +858,8 @@ impl Daemon {
         if old.len() == self.reserved.len() && old.iter().zip(&self.reserved).all(is_same) {
             return Ok(());
         }
-        if self.stage.is_some() {
-            return self.lay_out_all();
-        }
         self.update_look()?;
-        if self.stage.is_some() {
+        if !self.has_desk() {
             return self.lay_out_all();
         }
         self.resize_screen(self.size)?;
@@ -1097,7 +1118,7 @@ impl Daemon {
         let Some(window) = self.windows.remove(id) else {
             return Ok(());
         };
-        if self.stage.is_some() {
+        if window.phone.is_some() {
             return self.destroy_on_phone(id, window);
         }
         self.forget_zoom(id);
@@ -1114,10 +1135,22 @@ impl Daemon {
                 Some(parent) if self.overview.is_none() => self.activate(&parent, &window.seat),
                 // One can go on choosing.
                 _ if self.overview.is_some() => Ok(()),
-                _ => self.activate_next(&window.seat),
+                _ => {
+                    self.stay_on_desk(window.space);
+                    self.activate_next(&window.seat)
+                }
             };
         }
         Ok(())
+    }
+
+    /// Someone has used a window in this space, so what comes next is on the same device, also if they have touched the
+    /// phone next to it.
+    fn stay_on_desk(&mut self, space: u64) {
+        if self.display(self.spaces.current).is_phone() && !self.display(space).is_phone() {
+            let shown = self.spaces.shown_on(&self.display(space).key);
+            self.spaces.show(shown);
+        }
     }
 
     /// The window itself, or a dialog that it waits for.
@@ -1175,7 +1208,7 @@ impl Daemon {
 
     /// Bring a window to the front, and ask its app to take the focus.
     fn activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
-        if self.stage.is_some() {
+        if self.windows.get(id).is_some_and(|w| w.phone.is_some()) {
             return self.activate_on_phone(id, seat);
         }
         let group = self.group(id);
@@ -1290,7 +1323,7 @@ impl Daemon {
     }
 
     fn set_mode(&mut self, id: &str, mode: Mode) -> io::Result<()> {
-        if self.stage.is_some() {
+        if self.windows[id].phone.is_some() {
             return self.fill_phone(id, mode == Mode::Fullscreen);
         }
         let from = self.seen(id, Instant::now());
@@ -1377,8 +1410,8 @@ impl Daemon {
     }
 
     fn minimize(&mut self, id: &str, seat: &str) -> io::Result<()> {
-        if self.stage.is_some() {
-            return self.go_home(seat);
+        if self.windows[id].phone.is_some() {
+            return self.leave_page(id, seat);
         }
         let id = &self.owner(id);
         let mut hidden = self.stack.clone();
@@ -1405,6 +1438,7 @@ impl Daemon {
         if !had_active {
             return Ok(());
         }
+        self.stay_on_desk(self.windows[id].space);
         let current = self.spaces.current;
         if self.shown_in(current).next().is_none() {
             // There is nothing in the space of a window that had the screen for itself.
@@ -1628,28 +1662,35 @@ impl Daemon {
                 _ => self.has_touch,
             },
             dock: self.dock_side(),
+            says_device: self.desk_says_device(),
             ..Look::read(appearance, self.is_right)
         };
-        if appearance.is_some_and(|a| text(a, "device") == "phone") {
-            return self.become_phone(look);
-        }
-        if self.stage.is_some() {
-            return self.become_desktop(look);
-        }
         if look.opening != self.look.opening {
             self.end_flights()?;
         }
-        if look == self.look && self.windows.values().all(|w| w.look == look) {
+        let old = std::mem::replace(&mut self.look, look);
+        // The `appearance` can also be what says that this is a phone.
+        self.update_devices()?;
+        let look = Look {
+            says_device: self.desk_says_device(),
+            ..look
+        };
+        self.look = look;
+        // Those on a phone find out when they are on a desktop again.
+        let is_old = |w: &Window| w.phone.is_none() && w.look != look;
+        if look == old && !self.windows.values().any(is_old) {
             return Ok(());
         }
         let with_opening = Look {
             opening: look.opening,
-            ..self.look
+            ..old
         };
-        let only_moves_change = self.look != look && with_opening == look;
-        self.look = look;
+        let only_moves_change = old != look && with_opening == look;
         self.follow_menus()?;
         for id in self.stack.clone() {
+            if !is_old(&self.windows[&id]) {
+                continue;
+            }
             if !self.windows[&id].look.is_built_like(&look) {
                 self.build_again(&id, look)?;
                 continue;
@@ -1783,6 +1824,9 @@ impl Daemon {
             return Ok(());
         }
         for id in self.stack.clone() {
+            if self.windows[&id].phone.is_some() {
+                continue;
+            }
             let old = self.windows[&id].app_icon.clone();
             self.read_icon(&id);
             let window = &self.windows[&id];
@@ -1967,7 +2011,12 @@ impl Daemon {
             }
             return Ok(true);
         }
-        if self.stage.is_some() {
+        if let Some(handled) = self.stage_event(kind, part, props)? {
+            return Ok(handled);
+        }
+        let window = self.split(part).and_then(|(p, _)| self.prefixes.get(p));
+        let on_phone = window.is_some_and(|w| self.windows[w].phone.is_some());
+        if on_phone || !self.has_desk() {
             return self.phone_event(kind, part, props);
         }
         if let Some(handled) = self.drag_event(kind, part, props) {
@@ -2251,7 +2300,11 @@ impl Daemon {
                     return Ok(true);
                 }
                 "h" | "q" if meta && !ctrl && !flag(props, "mod-shift") => {
-                    for w in self.same_app(id) {
+                    let on_phone = |w: &String| self.windows[w].phone.is_some();
+                    let mut all = self.same_app(id);
+                    let is_here = self.windows.get(id).map(|w| w.phone.is_some());
+                    all.retain(|w| key == "q" || Some(on_phone(w)) == is_here);
+                    for w in all {
                         match key {
                             "h" => self.minimize(&w, seat)?,
                             _ => self.emit("close", &w, &[])?,
@@ -2304,14 +2357,11 @@ impl Daemon {
 
     /// Make windows smaller that are too large since everything is larger, and show all of them.
     fn fit_all(&mut self) -> io::Result<()> {
-        if self.stage.is_some() {
-            // `lay_out_all` has done that.
-            return Ok(());
-        }
         for id in self.stack.clone() {
             let window = &self.windows[&id];
             let free = self.free(window.space);
-            if window.is_box() || !window.is_placed {
+            // `lay_out_all` has done that on a phone.
+            if window.is_box() || !window.is_placed || window.phone.is_some() {
                 continue;
             }
             let Some(size) = self.fit(&id) else {
@@ -2336,11 +2386,20 @@ impl Daemon {
     /// There are more or fewer screens, or they are somewhere else.
     fn change_screens(&mut self) -> io::Result<()> {
         if self.read_screens()? {
+            self.follow_screens()?;
             self.arrange_all()?;
         }
         match std::mem::take(&mut self.has_other_scale) {
             true => self.fit_all(),
             false => Ok(()),
+        }
+    }
+
+    /// What each screen is may be something else, or the main one another one.
+    fn follow_screens(&mut self) -> io::Result<()> {
+        match self.look.says_device == self.desk_says_device() {
+            true => self.update_devices(),
+            false => self.update_look(),
         }
     }
 
@@ -2351,7 +2410,9 @@ impl Daemon {
         }
         let is_first = !self.knows_screen();
         self.size = size;
-        self.read_screens()?;
+        if self.read_screens()? {
+            self.follow_screens()?;
+        }
         self.arrange_all()?;
         // Until there was a screen, nobody could have the focus.
         match is_first {

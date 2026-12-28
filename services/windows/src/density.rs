@@ -90,7 +90,7 @@ impl Window {
 impl Daemon {
     /// The sizes of the theme may be others now.
     pub fn read_density(&mut self) -> io::Result<()> {
-        if self.stage.is_some() {
+        if !self.has_desk() {
             // Windows on a phone are as large as it is. The others hear of it when they are back.
             return Ok(());
         }
@@ -108,11 +108,13 @@ impl Daemon {
     }
 
     pub fn follow_all(&mut self) -> io::Result<()> {
-        if !self.knows_screen() || self.stage.is_some() {
+        if !self.knows_screen() {
             return Ok(());
         }
         for id in self.stack.clone() {
-            self.follow_theme(&id)?;
+            if self.windows[&id].phone.is_none() {
+                self.follow_theme(&id)?;
+            }
         }
         Ok(())
     }
@@ -158,7 +160,7 @@ impl Daemon {
 
     /// Make a window as large as the theme needs it, and keep it on the screen. Its content stays where it is
     /// if it can, and gets back to where it was with the next theme if it couldn't.
-    fn follow_theme(&mut self, id: &str) -> io::Result<()> {
+    pub fn follow_theme(&mut self, id: &str) -> io::Result<()> {
         let window = &self.windows[id];
         if !window.is_placed || window.is_grabbed || window.is_sheet() || window.is_box() {
             return Ok(());
@@ -242,7 +244,7 @@ impl Daemon {
         }
         for id in self.stack.clone() {
             let window = &self.windows[&id];
-            if window.mode != Mode::Floating || !window.is_placed {
+            if window.mode != Mode::Floating || !window.is_placed || window.phone.is_some() {
                 continue;
             }
             let (at, old) = (window.at, window.wanted.unwrap_or(window.size));

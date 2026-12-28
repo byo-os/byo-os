@@ -265,6 +265,8 @@ pub struct Window {
     pub phone: Option<OnPhone>,
     /// The size that it had on the desktop, if it was on a phone before the daemon was started again
     pub desk: Option<Size>,
+    /// It had all of the phone that it was on last, also the status bar.
+    pub fills_phone: bool,
     /// Its content is as large as it can be, such as a map, so Zoom fills the screen.
     pub fills: bool,
     /// How large the content is, as the app says.
@@ -417,6 +419,7 @@ impl Window {
             has_detents: false,
             phone: None,
             desk: None,
+            fills_phone: false,
             fills: false,
             size: Size::default(),
             min: MIN_SIZE,
@@ -689,6 +692,11 @@ impl Window {
         ];
         props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
         props
+    }
+
+    /// It fills the whole screen of a desktop now.
+    pub fn is_full_on_desk(&self) -> bool {
+        self.mode == Mode::Fullscreen && self.phone.is_none()
     }
 
     /// The mode as others hear it
@@ -1425,7 +1433,9 @@ impl Window {
             return self.expand_frame(em, is_answer);
         }
         let clip = format!("{}-wrap", self.prefix);
-        em.upsert_with("view", &clip, &self.clip_props(), |em| {
+        let mut around = self.clip_props().to_vec();
+        around.extend(self.device());
+        em.upsert_with("view", &clip, &around, |em| {
             self.expand_frame(em, is_answer)?;
             em.upsert("view", &format!("{}-shade", self.prefix), &self.shade())
         })
@@ -1434,7 +1444,9 @@ impl Window {
     /// Draw a dialog as something else, a sheet or not, around content that stays.
     pub fn wrap_again<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
-        em.upsert("view", &part("wrap"), &self.clip_props())?;
+        let mut around = self.clip_props().to_vec();
+        around.extend(self.device());
+        em.upsert("view", &part("wrap"), &around)?;
         em.upsert("view", &part("root"), &self.root_props())?;
         em.upsert("view", &part("shade"), &self.shade())?;
         em.patch("view", &part("mask"), &self.mask_props())?;
@@ -1447,6 +1459,13 @@ impl Window {
         parts.extend(["line", "inner", "shade", "swipe", "lost", "badge"]);
         parts.extend(GRIPS.map(|(name, _)| name));
         parts
+    }
+
+    /// What says that it is on a desktop, if the main screen isn't one
+    fn device(&self) -> Option<Prop> {
+        self.look
+            .says_device
+            .then(|| Prop::val("device", "desktop"))
     }
 
     fn root_props(&self) -> Vec<Prop> {
@@ -1476,6 +1495,8 @@ impl Window {
         if self.is_dialog {
             root.push(Prop::val("pointer-events", "auto"));
         }
+        // What is around a dialog says it for that.
+        root.extend(self.device().filter(|_| !self.is_wrapped()));
         root.extend(self.edges());
         root.push(self.matte());
         root

@@ -11,11 +11,11 @@ fn phone() -> Test {
 }
 
 fn view(t: &Test) -> View {
-    t.0.stage.as_ref().expect("it is a phone").view
+    t.0.stages.first().expect("it is a phone").view
 }
 
 fn current(t: &Test) -> Option<String> {
-    t.0.stage.as_ref().and_then(|stage| stage.current.clone())
+    t.0.stages.first().and_then(|stage| stage.current.clone())
 }
 
 /// One that knows about what covers its content

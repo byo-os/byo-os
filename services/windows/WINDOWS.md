@@ -441,6 +441,10 @@ front of others. `view` is the ID of the view that it is drawn in, which is one 
 orchestrator, such as those of Wayland, the window says its process as `pid`. It can have an `icon` too, such as `$img(3)`, which docks show if
 nobody knows the app. The [messages](#messages) go to the `window`: `.activate notes-app:notes`.
 
+`screen` is the object of the screen that it is on, and `device` what that is, unless it is a desktop. Exactly one window of each screen has the flag `front`: the
+topmost one there, or none, if there are none or the home screen of a phone is shown. It is the window itself, even if a dialog of it is on top. Only one window of
+all is `active`.
+
 ## Spaces
 
 A space has its own windows. There is at least one desktop, and people can add more. A window that
@@ -467,7 +471,7 @@ space is on, which is the one that the pointer drags it to. It fills, or has as 
 [reserve](#panels) counts for the one in their `screen`, or for the main one without that.
 
 New windows open on the screen that someone uses: the one with the active window, or where something was pressed last. If an app says `x` and `y`, they are
-in the plane of all screens. If there are several, `space` and `window-info` have a `screen`, too, and so has the
+in the plane of all screens. `space` and `window-info` have a `screen`. If there are several, so has the
 `window-manager`, for the one that someone uses. The flag `shown` is on all spaces that a screen shows, but `current` only on one.
 
 `.to-screen notes-app:notes to=compositor:dp-1` moves a window to a screen, or `to=next` or `previous`, as do the menu Window, the menu of the title bar and
@@ -484,6 +488,23 @@ second ones, and so on. All screens have as many desktops then, and show those o
 uses, and the others follow. Windows stay on their screen, also with `.to-space`. A window that gets the full screen has a space on its own screen only, next to its desktop, and
 the other ones go on showing theirs. One sees it again whenever one goes to that set. Adding or removing a desktop does that on all screens, and if a screen vanishes, its windows
 are in the same set on the main one.
+
+### Handing over
+
+A [phone](#on-a-phone) can have a monitor, and a computer a small screen that is used as a phone. Each `screen` says what it is with `device`, and windows are what fits the one that they
+are on. See [`DEVICES.md`](../DEVICES.md) and [`devices.rs`](src/devices.rs). All that is about several desktops, such as spaces that change together, snapping, the overview, and `next` and `previous`,
+ignores phones and what is on them. Nothing can be dragged from one device to another, as windows work so differently there.
+
+Instead, `.to-screen notes-app:notes to=compositor:dp-1` hands a window over: it fades out with its sheets, dialogs and panels, and comes up on the other device, with the focus if it
+had that. `!configure` comes again, with or without `device=phone`. A window remembers its place, size and `mode` for each device, and gets them back.
+
+New windows open on the screen where someone has asked for them, which `screen` in [`.opens`](#where-windows-come-from) says, and otherwise where the active window of their app is. If a screen goes
+away, its windows are on another one, if possible one of the same kind, and go back when it is there again. The same happens if someone changes what a screen is used as.
+
+The window at the front of the other device is where people change apps: as a small card at the edge of the [cards](#on-a-phone) on the phone, and last in what ⌘Tab shows on the
+desktop. A small display or phone at its icon says where it is, and choosing it hands it over. Those with `decorations=none` or `unlisted` aren't there.
+
+What is drawn at the top level says its `device` if it isn't that of the main screen, so it is also `desktop` if the main one is a phone.
 
 ### Which one is which
 
@@ -514,8 +535,10 @@ something else, such as the Mac that the desktop runs on. There is one object th
 
 The flags `overview` and `desktop-shown` say what is shown now, and `title-bar-used` that someone uses the
 title bar of a window [in the full screen](#panels). `desktop-used` says that no window is active because someone uses the desktop. The active window stays active while
-the desktop is shown. As soon as another one is used, all of them are back. On a phone, `home` says that one sees the home screen, and `overview`
-that one sees the cards.
+the desktop is shown. As soon as another one is used, all of them are back. On a phone, `home` says that one sees the home screen, and `cards`
+that one sees the cards. `overview` is there with the cards as well, but next to a desktop, it is only about that one.
+
+If there are a phone and a desktop, these messages are about the one that someone uses, or that of `screen=<id>`.
 
 `byo-panel` has a menu for this, and `byo-launcher` the menu of the dock and two
 [entries](../apps/APPS.md#entries-that-send-a-message) among the apps, which can be kept in the dock.
@@ -553,6 +576,10 @@ The next window with one of these as `path`, or of that app without any `path`, 
 have to do is to say the `path` of their windows at once. After 2 seconds, windows appear as always, as `window-animation` says.
 With `client=notes-app` instead of `app`, it is the next window of that program. That is how a [tab](../controls/TABS.md#dragging-tabs) that was
 dragged out of a window becomes one.
+
+`screen=<id>` says where it should open if there are [a phone and a desktop](#handing-over), with or without `from`. That has nothing to do with the 2 seconds: it counts for the next window without a `parent`
+that the app shows, however long that takes. It is forgotten if the app ends, the screen goes away, someone opens something else in that app, or the app is asked to show a window that it
+already has.
 
 A window with a `from` of its own also goes back there. As the icon may be somewhere else by then, patch it before you
 destroy the window, in a batch of its own. That is how `byo-files` looks into files. See `origin.rs`.
@@ -614,7 +641,7 @@ it for 3 seconds. See `swipe.rs`.
 
 ## On a phone
 
-If `appearance` has `device=phone` (see [`PHONES.md`](../PHONES.md)), windows are something else. Apps still make the same objects, and get the same events.
+If the screen has `device=phone` (see [`PHONES.md`](../PHONES.md)), windows are something else on it. If no screen says what it is, `appearance` does. Apps still make the same objects, and get the same events.
 It can change at any time. What a window was on the desktop is kept, so it gets its old place, size and `mode` back.
 
 **Windows** fill the screen, without a frame, buttons or a shadow. `fixed` and the smallest size don't count for that. `!configure` has `device=phone`,
@@ -642,6 +669,8 @@ Cancel. If the window is still there after 700 ms, it comes back. `closable=fals
 - Up, and stop, shows all windows as cards. They can be moved to the side, tapped, and pushed up, which is `!close`.
   Two fingers on a touchpad move them, too, and push up the one below the pointer. A wheel goes from one to the next.
 - Sideways goes to the window that was used before, and back.
+
+Several phones have a home screen, cards and a bar each. Next to a desktop, the window at the front there is a small card at the edge, see [Handing over](#handing-over).
 
 A finger can catch everything that still moves. The one place where the row of windows is drawn is `Pose` in `cards.rs`. `drag_sheet.rs` has the sheets, and `phone.rs` where windows are.
 

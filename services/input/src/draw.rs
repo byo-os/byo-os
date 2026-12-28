@@ -1,6 +1,7 @@
 //! What is shown at the caret: candidates, which way to type it is now, or that there is no dictionary.
 
 use byo::Prop;
+use byo::screens::Place;
 use byo_kit::out::{clean, val};
 use byo_kit::page::{Page, Part, cut};
 
@@ -22,6 +23,8 @@ pub struct Shown {
     pub lang: &'static str,
     /// Where it is, once that is known
     pub at: Option<(f64, f64)>,
+    /// What the screen is that it is on, if that isn't the main one
+    pub device: Option<&'static str>,
 }
 
 pub fn window_id(number: u32) -> String {
@@ -36,18 +39,28 @@ const MOST: usize = 60;
 pub struct Strip {
     pub y: f64,
     pub height: f64,
+    /// Where the screen begins, and how wide it is, if there are several
+    pub across: Option<(f64, f64)>,
+    /// What that is, if it isn't the main one
+    pub device: Option<&'static str>,
 }
 
 /// Candidates next to each other, which a finger moves and presses. The keyboard is what is behind them.
 pub fn strip(shown: &Shown, at: Strip) -> Part {
     Part::new("view", window_id(shown.number), |id, page| {
-        let Strip { y, height } = at;
+        let Strip { y, height, .. } = at;
+        let (left, width) = match at.across {
+            Some((x, width)) => (format!("left-[{x:.0}px]"), format!("w-[{width:.0}px]")),
+            None => ("left-0".to_owned(), "w-full".to_owned()),
+        };
         let class = format!(
-            "absolute pointer-events-auto left-0 top-[{y:.0}px] w-full h-[{height:.0}px] flex-row items-center \
+            "absolute pointer-events-auto {left} top-[{y:.0}px] {width} h-[{height:.0}px] flex-row items-center \
              px-1 overflow-x-scroll"
         );
         // Without `events`, as it only scrolls.
-        page.view(id, &class, |page| match &shown.content {
+        let mut props = vec![val("class", class)];
+        props.extend(at.device.map(|d| val("device", d)));
+        page.put_with("view", id, &props, |page| match &shown.content {
             Content::Choices(choices) => {
                 let end = choices.shown().end.max(MOST).min(choices.items.len());
                 for (index, item) in choices.items[..end].iter().enumerate() {
@@ -81,6 +94,21 @@ pub fn parse_id(id: &str) -> Option<(u32, Option<usize>)> {
     let number = parts.next()?.strip_prefix('c')?.parse().ok()?;
     let index = parts.next().and_then(|i| i.strip_prefix('i')?.parse().ok());
     Some((number, index))
+}
+
+/// Have what everything is in be as large as all screens together, or as the main one.
+pub fn cover(all: Option<Place>, page: &mut Page) {
+    let place = match all {
+        Some(Place {
+            x,
+            y,
+            width,
+            height,
+        }) => format!("left-[{x:.0}px] top-[{y:.0}px] w-[{width:.0}px] h-[{height:.0}px]"),
+        None => "left-0 top-0 w-full h-full".to_owned(),
+    };
+    let class = format!("absolute {place} pointer-events-none");
+    page.patch("view", "all", &[val("class", class)]);
 }
 
 pub fn frame(page: &mut Page) {
@@ -121,11 +149,12 @@ pub fn window(shown: &Shown) -> Part {
             "absolute pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] flex-col p-1 rounded-menu bg-raised \
              border border-line shadow-lg overflow-clip {look}"
         );
-        let props: [Prop; 2] = [
+        let mut props: Vec<Prop> = vec![
             val("class", class),
             // Nothing below it should get those.
             val("events", "resize, pointerdown, scroll"),
         ];
+        props.extend(shown.device.map(|d| val("device", d)));
         page.put_with("view", id, &props, |page| match &shown.content {
             Content::Choices(choices) => draw_choices(id, choices, shown.lang, page),
             content => draw_line(id, content, shown.lang, page),

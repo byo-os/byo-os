@@ -402,7 +402,8 @@ impl Window {
 impl Daemon {
     /// Windows show menus now, or not any more.
     pub fn follow_menus(&mut self) -> io::Result<()> {
-        let follows = self.look.menus != Menus::Elsewhere;
+        // On a phone, they are behind a button in each window.
+        let follows = self.look.menus != Menus::Elsewhere || self.has_phone();
         self.bars.is_old |= follows;
         if self.bars.follows == follows {
             return Ok(());
@@ -529,7 +530,7 @@ impl Daemon {
             let window = &self.windows[&id];
             let is_other = self.bars.choice(&window.app) != window.chosen_menu_bar;
             // Those on a phone find out when they are on the desktop again.
-            if is_other && self.stage.is_none() {
+            if is_other && window.phone.is_none() {
                 self.build_again(&id, self.look)?;
             }
         }

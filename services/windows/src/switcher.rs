@@ -7,10 +7,10 @@ use std::time::{Duration, Instant};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 use byo_kit::keys::KeyStyle;
-use byo_kit::objects::text;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 
+use crate::cards::{PHONE_SIGN, app_icon};
 use crate::{Daemon, prop};
 
 /// Whoever only wants the last one doesn't see anything.
@@ -76,14 +76,19 @@ impl Daemon {
             ("activate", "switch-next" | "switch-right") => self.switch(1)?,
             ("activate", "switch-previous" | "switch-left") => self.switch(-1)?,
             ("activate", "switch-cancel") => drop(self.end_switcher()?),
-            ("release", "switch-next" | "switch-previous") => {
-                if let Some(window) = self.end_switcher()? {
-                    self.activate(&window, &seat)?;
+            ("release", "switch-next" | "switch-previous") => match self.end_switcher()? {
+                Some(window) if self.is_beside_desk(&window) => {
+                    self.bring_over(&window, &seat)?;
                 }
-            }
+                Some(window) => self.activate(&window, &seat)?,
+                None => {}
+            },
             ("activate", "switch-window") => {
                 let active = self.stack.iter().rev().find(|w| self.windows[*w].active);
-                let others = active.map(|w| self.same_app(w)).unwrap_or_default();
+                let mut others = active.map(|w| self.same_app(w)).unwrap_or_default();
+                // None on another device
+                let is_beside = active.is_some_and(|w| self.is_beside_desk(w));
+                others.retain(|w| self.is_beside_desk(w) == is_beside);
                 // The one that has been at the back for the longest, so that all have their turn
                 let next = others.into_iter().find(|w| !self.windows[w].minimized);
                 if let Some(next) = next {
@@ -100,17 +105,25 @@ impl Daemon {
         Ok(true)
     }
 
-    /// The window that was used last of each app, that of the current app first
+    /// Whether a window is on a phone that is connected to a desktop
+    fn is_beside_desk(&self, id: &str) -> bool {
+        let window = self.windows.get(id);
+        window.is_some_and(|w| w.phone.is_some()) && self.has_desk()
+    }
+
+    /// The window that was used last of each app, that of the current app first. The one in front on a phone next to a
+    /// desktop is the last.
     fn latest(&self) -> Vec<String> {
         let mut found: Vec<String> = Vec::new();
         let mut seen: Vec<String> = Vec::new();
         for w in self.stack.iter().rev() {
-            if seen.contains(w) || self.windows[w].is_unlisted {
+            if seen.contains(w) || self.windows[w].is_unlisted || self.is_beside_desk(w) {
                 continue;
             }
             let group = self.group(w);
             let mut all = self.same_app(&group);
             all.push(group.clone());
+            all.retain(|w| !self.is_beside_desk(w));
             seen.extend(
                 self.stack
                     .iter()
@@ -128,6 +141,7 @@ impl Daemon {
         if let Some(at) = found.iter().position(|w| self.windows[w].active) {
             found[..=at].rotate_right(1);
         }
+        found.extend(self.other_front(false));
         found
     }
 
@@ -206,18 +220,17 @@ impl Daemon {
         let class = "absolute left-0 top-0 w-full h-full flex-row items-center justify-center \
                      pointer-events-none";
         // In front of everything
-        let around = [val("class", class), val("order", "1500000")];
+        let mut around = vec![val("class", class), val("order", "1500000")];
+        around.extend(self.desk_screen());
         page.put_with("view", "switcher", &around, |page| {
             let class = "flex-row flex-wrap justify-center max-w-[90%] p-switcher gap-1 \
                          skin-switcher";
             page.view("switcher-all", class, |page| {
                 for (i, w) in switcher.windows.iter().enumerate() {
-                    let Some(window) = self.windows.get(w) else {
+                    if !self.windows.contains_key(w) {
                         continue;
-                    };
-                    let app = self.app_of(w).map(|app| text(app, "name").to_owned());
-                    let app = app.filter(|name| !name.is_empty());
-                    let name = app.unwrap_or_else(|| window.title.clone());
+                    }
+                    let name = self.app_name(w);
                     let is_chosen = i == switcher.at;
                     let (back, strong) = match is_chosen {
                         true => ("skin-switcher-item-active", "skin-switcher-text-active"),
@@ -229,10 +242,15 @@ impl Daemon {
                     );
                     page.view(&id, &class, |page| {
                         let icon = self.icon_of(w);
-                        let look = if icon.is_some() { "" } else { "rounded-2xl bg-control" };
-                        let mut props = vec![val("class", format!("w-16 h-16 {look}"))];
-                        props.extend(icon.map(|icon| val("background-image", icon)));
-                        page.put("view", &format!("{id}-icon"), &props);
+                        let icon_id = format!("{id}-icon");
+                        if self.is_beside_desk(w) {
+                            app_icon(&icon_id, icon, 64, PHONE_SIGN, page);
+                        } else {
+                            let look = if icon.is_some() { "" } else { "rounded-2xl bg-control" };
+                            let mut props = vec![val("class", format!("w-16 h-16 {look}"))];
+                            props.extend(icon.map(|icon| val("background-image", icon)));
+                            page.put("view", &icon_id, &props);
+                        }
                         let class = format!("whitespace-nowrap skin-switcher-text {strong}");
                         let clip = "max-w-full overflow-hidden";
                         page.view(&format!("{id}-clip"), clip, |page| {

@@ -225,7 +225,8 @@ impl Daemon {
         if rests {
             self.handles_rest = None;
         }
-        for window in self.windows.values_mut().filter(|w| w.rests != rests) {
+        let windows = self.windows.values_mut().filter(|w| w.phone.is_none());
+        for window in windows.filter(|w| w.rests != rests) {
             window.rests = rests;
             if window.has_handle() {
                 Emitter::new(&mut self.out).frame(|em| window.draw_controls(em))?;

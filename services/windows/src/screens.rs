@@ -1,5 +1,6 @@
 //! Several screens, each with its own spaces. A window is on the screen that its space is on. If a
-//! screen vanishes, what is on it goes to the main one, and back once it is there again.
+//! screen vanishes, what is on it goes to the main one, and back once it is there again. What is special about phones is
+//! in `devices.rs`.
 
 use std::io;
 
@@ -24,6 +25,8 @@ pub struct Display {
     pub name: String,
     pub area: Area,
     scale: f64,
+    /// What it is on, such as `phone`. Empty for a desktop.
+    pub device: String,
 }
 
 /// Where a window was on a screen that has vanished
@@ -77,6 +80,7 @@ fn displays(known: &Screens, size: Size) -> Vec<Display> {
             },
         },
         scale: if several { s.scale } else { 0.0 },
+        device: s.device.clone().unwrap_or_default(),
     };
     let mut all: Vec<_> = known.iter().map(display).collect();
     all.sort_by_key(|d| Some(d.id.as_str()) != main);
@@ -121,28 +125,33 @@ impl Daemon {
     }
 
     /// The one that shows a point, or the closest one
-    fn display_at(&self, at: Point) -> &Display {
+    pub fn display_at(&self, at: Point) -> &Display {
+        self.closest(at, |_| true).unwrap_or(&self.displays[0])
+    }
+
+    /// The same among desktops, as nothing gets from there to a phone by dragging it
+    pub fn desk_at(&self, at: Point) -> &Display {
+        let desk = self.closest(at, |d| !d.is_phone());
+        desk.unwrap_or_else(|| self.display_at(at))
+    }
+
+    fn closest(&self, at: Point, counts: impl Fn(&Display) -> bool) -> Option<&Display> {
         let far = |d: &&Display| {
             let Area { at: from, size } = d.area;
             let away = |v: f64, start: f64, all: f64| (start - v).max(v - start - all).max(0.0);
             let (x, y) = (away(at.x, from.x, size.w), away(at.y, from.y, size.h));
             x * x + y * y
         };
-        let mut all = self.displays.iter();
-        let inside = all.find(|d| d.area.contains(at));
-        let near = || {
-            self.displays
-                .iter()
-                .min_by(|a, b| far(a).total_cmp(&far(b)))
-        };
-        inside.or_else(near).unwrap_or(&self.displays[0])
+        let all = || self.displays.iter().filter(|d| counts(d));
+        let inside = all().find(|d| d.area.contains(at));
+        inside.or_else(|| all().min_by(|a, b| far(a).total_cmp(&far(b))))
     }
 
     /// The desktop that one sees on the screen at this point, or would see without a window in the
     /// full screen
     pub fn desktop_at(&self, at: Point) -> u64 {
-        let key = self.display_at(at).key.clone();
-        self.spaces.desktop_near(self.spaces.shown_on(&key))
+        let key = &self.desk_at(at).key;
+        self.spaces.desktop_near(self.spaces.shown_on(key))
     }
 
     /// Someone has pressed something on a screen, so that is the one where new windows go.
@@ -153,16 +162,17 @@ impl Daemon {
         }
     }
 
-    /// `screen` for others, if there are several
+    /// `screen` for others, if it is known
     pub fn screen_prop(&self, space: u64) -> Option<Prop> {
-        let id = || Prop::val("screen", self.display(space).id.clone());
-        self.has_several().then(id)
+        let id = &self.display(space).id;
+        (!id.is_empty()).then(|| Prop::val("screen", id.clone()))
     }
 
     /// The screens are others now, or somewhere else. Windows stay where they are on theirs.
     /// Returns whether that is so.
     pub fn read_screens(&mut self) -> io::Result<bool> {
-        let new = displays(&self.known, self.size);
+        let mut new = displays(&self.known, self.size);
+        self.read_devices(&mut new);
         if new == self.displays {
             return Ok(false);
         }
@@ -170,6 +180,8 @@ impl Daemon {
         self.stop_identifying()?;
         let had_several = self.has_several();
         let old = std::mem::replace(&mut self.displays, new);
+        // Those that are gone still count, as what is there goes somewhere else.
+        self.set_apart(&old);
         self.has_other_scale |= self.has_several()
             && had_several
             && self.displays.iter().any(|d| {
@@ -181,6 +193,9 @@ impl Daemon {
         }
         // Until now, nobody had said what the only one is called.
         self.spaces.rename("", &self.displays[0].key);
+        for stage in self.stages.iter_mut().filter(|s| s.screen.is_empty()) {
+            stage.screen.clone_from(&self.displays[0].key);
+        }
         for display in &self.displays {
             self.spaces.give_back(&display.key);
         }
@@ -196,8 +211,10 @@ impl Daemon {
         }
         for key in gone {
             let was = old.iter().find(|o| o.key == key);
-            self.take_from(&key, was.map(|o| o.area.at).unwrap_or_default());
+            self.take_from(&key, &was.cloned().unwrap_or_default());
         }
+        self.set_apart(&[]);
+        self.follow_asked();
         for display in self.displays.clone() {
             self.give_back(&display);
         }
@@ -220,7 +237,7 @@ impl Daemon {
         Ok(true)
     }
 
-    fn move_by(&mut self, id: &str, by: Point) {
+    pub fn move_by(&mut self, id: &str, by: Point) {
         let Some(window) = self.windows.get_mut(id) else {
             return;
         };
@@ -242,15 +259,23 @@ impl Daemon {
     }
 
     /// A screen is gone. What one has seen on it goes to the desktop that one sees on the main one,
-    /// and its other spaces are next to those of that.
-    fn take_from(&mut self, key: &str, corner: Point) {
-        let main = self.displays[0].clone();
+    /// and its other spaces are next to those of that. If the main one is a phone, and there is still another desktop,
+    /// what was on a desktop goes there.
+    fn take_from(&mut self, key: &str, was: &Display) {
+        let corner = was.area.at;
+        let mut others = self.displays.iter();
+        let main = others.find(|d| d.is_phone() == was.is_phone());
+        let main = main.unwrap_or(&self.displays[0]).clone();
         let to = self.spaces.desktop_near(self.spaces.shown_on(&main.key));
         let by = minus(main.area.at, corner);
         let its = |daemon: &Self, w: &String| daemon.spaces.screen(daemon.windows[w].space) == key;
         let windows = self.stack.iter().filter(|w| its(self, w));
         for id in windows.cloned().collect::<Vec<_>>() {
             let window = self.windows.get_mut(&id).expect("it is there");
+            if !window.is_placed && window.phone.is_some() {
+                // It has never been on a desktop.
+                window.at = corner;
+            }
             let at = match window.mode {
                 Mode::Floating => window.at,
                 _ => window.floating.0,
@@ -320,16 +345,16 @@ impl Daemon {
     /// Put windows where their modes want them to be, or where one can reach them, as there is more
     /// or less space now.
     pub fn arrange_all(&mut self) -> io::Result<()> {
-        if self.stage.is_some() {
-            return self.lay_out_all();
-        }
+        self.lay_out_all()?;
         for id in self.stack.clone() {
-            self.arrange_again(&id)?;
+            if self.windows[&id].phone.is_none() {
+                self.arrange_again(&id)?;
+            }
         }
         Ok(())
     }
 
-    fn arrange_again(&mut self, id: &str) -> io::Result<()> {
+    pub fn arrange_again(&mut self, id: &str) -> io::Result<()> {
         let space = self.windows[id].space;
         let (whole, free) = (self.whole(space), self.free(space));
         let window = self.windows.get_mut(id).expect("it is there");
@@ -380,7 +405,7 @@ impl Daemon {
         if !self.has_several() {
             return false;
         }
-        let to = self.display_at(pointer).key.clone();
+        let to = self.desk_at(pointer).key.clone();
         let space = self.windows[id].space;
         if self.spaces.screen(space) == to {
             return false;
@@ -393,7 +418,7 @@ impl Daemon {
     }
 
     /// A window and its dialogs are in this space now, and don't go back to where they were.
-    fn belongs_to(&mut self, id: &str, space: u64) {
+    pub fn belongs_to(&mut self, id: &str, space: u64) {
         let group = self.group(id);
         for w in self.stack.clone() {
             if self.is_in(&w, &group) {
@@ -433,6 +458,9 @@ impl Daemon {
         if to.key == self.display(space).key {
             return Ok(());
         }
+        if to.is_phone() || self.display(space).is_phone() {
+            return self.hand_over(&group, &to.key, seat);
+        }
         let desktop = match self.spaces.is_together {
             true => self.spaces.counterpart(space, &to.key),
             false => self.spaces.desktop_near(self.spaces.shown_on(&to.key)),
@@ -454,12 +482,16 @@ impl Daemon {
     }
 
     fn screen_named(&self, space: u64, name: &str) -> Option<Display> {
-        let count = self.displays.len();
-        let here = &self.display(space).key;
-        let at = self.displays.iter().position(|d| d.key == *here)?;
+        let here = self.display(space);
+        // A phone isn't next to anything.
+        let like_it = self.displays.iter();
+        let like_it = like_it.filter(|d| d.is_phone() == here.is_phone());
+        let like_it: Vec<&Display> = like_it.collect();
+        let count = like_it.len();
+        let at = like_it.iter().position(|d| d.key == here.key)?;
         let found = match name {
-            "next" => self.displays.get((at + 1) % count),
-            "previous" => self.displays.get((at + count - 1) % count),
+            "next" => like_it.get((at + 1) % count).copied(),
+            "previous" => like_it.get((at + count - 1) % count).copied(),
             _ => self.displays.iter().find(|d| d.id == name || d.key == name),
         };
         found.cloned()

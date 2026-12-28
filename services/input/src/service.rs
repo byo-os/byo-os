@@ -5,6 +5,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::protocol::Command;
+use byo::screens::{Place, Screen, Screens};
 use byo_kit::component::SERVICE;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, flag_if};
@@ -21,6 +22,41 @@ const SETTLED: Duration = Duration::from_millis(30);
 
 /// How long it says what is typed with
 const BRIEF: Duration = Duration::from_millis(1200);
+
+/// All screens together, if a phone is among them. What is on the main screen can't be seen on that otherwise.
+fn around_all(screens: &Screens) -> Option<Place> {
+    let is_apart = screens.len() > 1 && screens.iter().any(Screen::is_phone);
+    let mut all = screens.iter().filter(|_| is_apart).map(|s| s.place);
+    let first = all.next()?;
+    Some(all.fold(first, |a, b| {
+        let (x, y) = (a.x.min(b.x), a.y.min(b.y));
+        let right = (a.x + a.width).max(b.x + b.width);
+        let bottom = (a.y + a.height).max(b.y + b.height);
+        Place::new(x, y, right - x, bottom - y)
+    }))
+}
+
+/// The screen that the keyboard is on, or the main one
+fn screen_of<'a>(screens: &'a Screens, keyboard: Option<&Keyboard>) -> Option<&'a Screen> {
+    let its = keyboard.and_then(|k| screens.get(&k.screen));
+    its.or_else(|| screens.main())
+}
+
+/// Where a screen is. If there is only one, its size is `main`.
+fn area_of(screens: &Screens, screen: Option<&Screen>, main: (f64, f64)) -> Place {
+    match screen.filter(|_| screens.len() > 1) {
+        Some(screen) => screen.place,
+        None => Place::new(0.0, 0.0, main.0, main.1),
+    }
+}
+
+/// What a screen is, if that is something else than the main one, which decides about what doesn't say anything
+fn device_of(screens: &Screens, screen: Option<&Screen>) -> Option<&'static str> {
+    let main = screens.main()?;
+    let screen = screen.filter(|s| s.is_phone() != main.is_phone())?;
+    let device = screen.device.as_deref().and_then(byo::screens::device);
+    Some(device.unwrap_or("desktop"))
+}
 
 /// One step of a wheel
 const STEP: f64 = 20.0;
@@ -114,6 +150,8 @@ struct Question {
 struct Keyboard {
     /// Of its `reserve`
     id: String,
+    /// The object of the screen that it is on, or nothing for the main one
+    screen: String,
     height: f64,
     /// So much of that at its top is for candidates. It can be 0.
     strip: f64,
@@ -141,9 +179,14 @@ pub struct Service {
     has_menu: bool,
     seqs: HashMap<&'static str, u64>,
     questions: HashMap<(&'static str, u64), Question>,
+    /// How large the main screen is
     screen: (f64, f64),
+    /// All that there are. With only one, how large that is is enough.
+    screens: Screens,
     keyboard: Option<Keyboard>,
     has_frame: bool,
+    /// All screens together, if what is on one of them can't be seen on another
+    around: Option<Place>,
     shortcuts: BTreeSet<&'static str>,
     tray: Option<Vec<Prop>>,
     told: Vec<Prop>,
@@ -262,8 +305,10 @@ impl Service {
             seqs: HashMap::new(),
             questions: HashMap::new(),
             screen: (0.0, 0.0),
+            screens: Screens::default(),
             keyboard: None,
             has_frame: false,
+            around: None,
             shortcuts: BTreeSet::new(),
             tray: None,
             told: Vec::new(),
@@ -273,7 +318,7 @@ impl Service {
 
     pub fn start(&mut self) {
         self.out.batch(|em| {
-            em.observe_many(&["seat", "components", "reserve"])?;
+            em.observe_many(&["seat", "components", "reserve", "screen"])?;
             for (key, default) in SETTINGS {
                 let props = [
                     val("domain", "input"),
@@ -797,7 +842,9 @@ impl Service {
         let Some(question) = self.questions.remove(&(kind, seq)) else {
             return;
         };
-        let screen = self.screen;
+        // Where nobody knows it, it is most likely what the keyboard is for.
+        let screen = screen_of(&self.screens, self.keyboard.as_ref());
+        let area = area_of(&self.screens, screen, self.screen);
         let Some(person) = self.people.get_mut(&question.seat) else {
             return;
         };
@@ -838,7 +885,10 @@ impl Service {
         person.rect = Some(match rect {
             Some(rect) if is_whole => rect.last_line(),
             Some(rect) => rect,
-            None => Rect::bottom_of(screen),
+            None => {
+                let rect = Rect::bottom_of((area.width, area.height));
+                rect.moved(area.x, area.y)
+            }
         });
     }
 
@@ -1122,6 +1172,9 @@ impl Service {
 
     pub fn update(&mut self, commands: Vec<Command>) {
         for command in commands {
+            if self.screens.apply(&command) {
+                continue;
+            }
             match command {
                 Command::Event {
                     kind,
@@ -1158,7 +1211,13 @@ impl Service {
                         let side = |name| number(&props, name).unwrap_or(0.0);
                         let (height, strip) = (side("bottom"), side("candidates"));
                         let id = id.to_string();
-                        self.keyboard = Some(Keyboard { id, height, strip });
+                        let screen = get(&props, "screen").unwrap_or_default().to_owned();
+                        self.keyboard = Some(Keyboard {
+                            id,
+                            screen,
+                            height,
+                            strip,
+                        });
                     }
                 }
                 Command::Destroy { kind, id } if kind == "reserve" => {
@@ -1246,23 +1305,39 @@ impl Service {
         if !self.has_frame {
             return;
         }
+        let (screens, main) = (&self.screens, self.screen);
+        let all = around_all(screens);
+        let corner = all.map_or((0.0, 0.0), |a| (a.x, a.y));
+        let is_moved = std::mem::replace(&mut self.around, all) != all;
         let keyboard = self.keyboard.as_ref();
-        // What is below a keyboard can't be seen.
-        let bottom = self.screen.1 - keyboard.map_or(0.0, |k| k.height);
-        let screen = (self.screen.0, bottom.max(0.0));
+        let on = screen_of(screens, keyboard);
+        let has_several = screens.len() > 1;
+        let covered = keyboard.map_or(0.0, |k| k.height);
+        let area = area_of(screens, on, main);
         let strip = keyboard.filter(|k| k.strip > 0.0).map(|k| Strip {
-            y: screen.1,
+            y: area.y + (area.height - covered).max(0.0) - corner.1,
             height: k.strip,
+            across: has_several.then_some((area.x - corner.0, area.width)),
+            device: device_of(screens, on),
         });
+        // The one that a caret is on, if that can be another one than that of the keyboard
+        let around = |rect: Rect| match has_several {
+            true => screens.at(rect.x, rect.y),
+            false => on,
+        };
+        let is_there = |rect: Option<Rect>| match rect {
+            Some(rect) => around(rect).map(|s| &s.id) == on.map(|s| &s.id),
+            None => !has_several,
+        };
         // What someone types with is only shown for a moment, also then.
-        let is_in_strip = |content: &Content| {
+        let is_in_strip = |content: &Content, rect: Option<Rect>| {
             let is_brief = matches!(content, Content::Source(..));
-            strip.filter(|_| !is_brief)
+            strip.filter(|_| !is_brief && is_there(rect))
         };
         let contents = self.people.iter().filter_map(|(seat, person)| {
             let content = self.content(person)?;
             // It would only jump from somewhere else.
-            let has_place = person.rect.is_some() || is_in_strip(&content).is_some();
+            let has_place = person.rect.is_some() || is_in_strip(&content, person.rect).is_some();
             has_place.then(|| (seat.clone(), content))
         });
         let mut contents: HashMap<String, Content> = contents.collect();
@@ -1273,7 +1348,7 @@ impl Service {
                 (person.size, person.is_above) = (None, false);
                 continue;
             };
-            if let Some(place) = is_in_strip(&content) {
+            if let Some(place) = is_in_strip(&content, person.rect) {
                 (person.size, person.is_above) = (None, false);
                 let current = match &content {
                     Content::Choices(choices) => choices.current.unwrap_or(0),
@@ -1287,6 +1362,7 @@ impl Service {
                     content,
                     lang: person.source.lang,
                     at: None,
+                    device: None,
                 };
                 windows.push(draw::strip(&shown, place));
                 continue;
@@ -1295,19 +1371,30 @@ impl Service {
             let Some(rect) = person.rect else {
                 continue;
             };
+            let area = area_of(screens, around(rect), main);
+            // What is below a keyboard can't be seen.
+            let bottom = match is_there(Some(rect)) {
+                true => (area.height - covered).max(0.0),
+                false => area.height,
+            };
             let at = person.size.map(|size| {
-                let (x, y, is_above) = at_caret(rect, size, screen, person.is_above);
+                let rect = rect.moved(-area.x, -area.y);
+                let (x, y, is_above) = at_caret(rect, size, (area.width, bottom), person.is_above);
                 person.is_above = is_above;
-                (x, y)
+                (x + area.x - corner.0, y + area.y - corner.1)
             });
             windows.push(draw::window(&Shown {
                 number: person.number,
                 content,
                 lang: person.source.lang,
                 at,
+                device: device_of(screens, around(rect)),
             }));
         }
         let mut page = Page::new(());
+        if is_moved {
+            draw::cover(all, &mut page);
+        }
         self.drawn.update("all", windows, &mut page);
         for candidate in &revealed {
             page.message("reveal", candidate, &[]);

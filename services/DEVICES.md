@@ -63,14 +63,19 @@ Choosing the ordinary icon of an app that is only open on the other device opens
 | Object | |
 |---|---|
 | `screen` | `device`, unless it is a desktop, and `cutout="x y width height"` if there is one, on the screen |
-| `screen-settings` | `device`, `cutout` as someone has chosen them; from `screens = ["dsi-1 device=phone"]` in the domain `display` |
-| `window-info` | `screen=<id>`, always, and `device`, unless it is a desktop |
+| `screen-settings` | `device`, `cutout` as someone has chosen them; from `screens = ["dsi-1 device=phone cutout=130,0,130,40"]` in the domain `display`. `appearance device` counts more for the main screen |
+| `window-info` | `screen=<id>`, always, and `device`, unless it is a desktop. `front` for the topmost one that its screen shows, which is none on a home screen |
 | `space` | `screen=<id>` |
+| `window-manager` | `home` and `cards` for what a phone shows, `overview` for the desktop. Its messages take `screen=<id>`, and are about the one that someone uses without it |
+| `reserve` | `screen=<id>`, the only one that it counts on |
 | `appearance` | `device` of the main screen |
+| `?launch`, `?open` | `screen=<id>`, where the window should be. `byo-apps` passes it on in `.opens <manager> app=… screen=<id>`, with or without `from` |
 | anything that is drawn | `device`, inherited by all that is in it. `device=desktop` ends that |
 | `?expand` | `device`, from the closest object around that has one, or else from its `screen` |
 
 ## In which order
+
+The first three are done. `./run.sh --phone-and-desktop` shows them.
 
 1. `device` on screens and in Settings, inheriting it in the compositor, and in `?expand`. Nobody sees a difference with one screen.
 2. A manager for each screen in `byo-windows`, and windows that change when they are handed over.

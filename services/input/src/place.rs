@@ -28,6 +28,14 @@ impl Rect {
         }
     }
 
+    pub fn moved(self, x: f64, y: f64) -> Self {
+        Self {
+            x: self.x + x,
+            y: self.y + y,
+            ..self
+        }
+    }
+
     /// Where nothing is known at all
     pub fn bottom_of((w, h): (f64, f64)) -> Self {
         Self {

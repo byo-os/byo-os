@@ -10,7 +10,7 @@ use byo::protocol::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if};
 
-use crate::cards::View;
+use crate::cards::{Stage, View};
 use crate::overview::overview_focus;
 use crate::tiles::Tile;
 use crate::window::{Mode, Point};
@@ -86,6 +86,10 @@ pub struct Manager {
     opens: Option<(String, String, Instant)>,
     /// What the corners do, in the order of [`CORNERS`]
     corners: [String; 4],
+    /// The screen that they are in, or `None` if there is no desktop. Without a prop, it is the main one.
+    corners_in: Option<Option<Prop>>,
+    /// That is known.
+    has_corners: bool,
 }
 
 pub fn seat_prop(seat: &str) -> Vec<Prop> {
@@ -94,10 +98,33 @@ pub fn seat_prop(seat: &str) -> Vec<Prop> {
 }
 
 impl Daemon {
-    /// Do something with all windows. Doing it again goes back. Returns whether there is such a thing.
+    /// The same as [`Self::act`] on a screen, for messages that say which one they mean.
+    pub fn act_on(&mut self, action: &str, screen: &str, seat: &str) -> io::Result<bool> {
+        let mut displays = self.displays.iter();
+        let display = displays.find(|d| d.id == screen || d.key == screen);
+        let Some(display) = display.filter(|_| !screen.is_empty()) else {
+            return self.act(action, seat);
+        };
+        if let Some(s) = self.stage_at(&display.key) {
+            return self.act_on_phone(s, action, seat);
+        }
+        let shown = self.spaces.shown_on(&display.key);
+        if self.overview.is_none() && self.peek.is_none() {
+            self.spaces.show(shown);
+        }
+        self.act(action, seat)
+    }
+
+    /// Do something with all windows on the screen that someone uses. Doing it again goes back. Returns whether there is
+    /// such a thing.
     pub fn act(&mut self, action: &str, seat: &str) -> io::Result<bool> {
-        if self.stage.is_some() {
-            return self.act_on_phone(action, seat);
+        let current = self.stage_on(self.spaces.current);
+        // Only phones have a home screen.
+        let first = || (action == "go-home" && self.has_phone()).then_some(0);
+        // While all windows of a desktop are shown, it is about those.
+        let current = current.filter(|_| self.overview.is_none() && self.peek.is_none());
+        if let Some(s) = current.or_else(first).filter(|s| *s < self.stages.len()) {
+            return self.act_on_phone(s, action, seat);
         }
         match action {
             "show-windows" => self.toggle_overview(false, seat)?,
@@ -108,7 +135,7 @@ impl Daemon {
             "deactivate" => self.deactivate()?,
             "identify" => self.identify()?,
             "new-space" => {
-                let space = self.add_desktop();
+                let space = self.add_desktop(self.spaces.current);
                 self.look_at_space(space, seat)?;
             }
             _ => return Ok(false),
@@ -181,11 +208,16 @@ impl Daemon {
     /// Have an object that takes messages for all windows, and says what is shown.
     pub fn tell_manager(&mut self, em: &mut Emitter<&mut Vec<u8>>) -> io::Result<()> {
         let mut props = Vec::new();
-        let stage = self.stage.as_ref();
-        let is_home = stage.is_some_and(|s| s.view == View::Home || s.pages.is_empty());
-        flag_if(&mut props, "home", is_home);
-        let has_cards = stage.is_some_and(|s| s.view == View::Cards);
-        let is_open = self.is_overview_open() || has_cards;
+        let is_home = |s: &Stage| match s.view {
+            View::Home => true,
+            View::Page => s.pages.is_empty(),
+            View::Cards => false,
+        };
+        flag_if(&mut props, "home", self.stages.iter().any(is_home));
+        let has_cards = self.stages.iter().any(|s| s.view == View::Cards);
+        flag_if(&mut props, "cards", has_cards && self.has_desk());
+        // Next to a desktop, it is about that.
+        let is_open = self.is_overview_open() || (has_cards && !self.has_desk());
         flag_if(&mut props, "overview", is_open);
         flag_if(&mut props, "desktop-shown", self.peek.is_some());
         flag_if(&mut props, "title-bar-used", self.uses_full_bar());
@@ -219,19 +251,28 @@ impl Daemon {
             return Ok(());
         }
         action.clone_into(&mut self.manager.corners[at]);
-        match self.stage.is_some() {
-            true => Ok(()),
-            false => self.draw_corner(at),
+        match self.has_desk() {
+            true => self.draw_corner(at),
+            false => Ok(()),
         }
     }
 
-    /// Have the corners do something again, or nothing, as on a phone.
-    pub fn show_corners(&mut self, is_shown: bool) -> io::Result<()> {
+    /// Have the corners where they do something: on the main screen, or a desktop next to it if that is a phone, or
+    /// nowhere.
+    pub fn place_corners(&mut self) -> io::Result<()> {
+        let new = self.has_desk().then(|| self.desk_screen());
+        let had = std::mem::replace(&mut self.manager.has_corners, true);
+        let old = std::mem::replace(&mut self.manager.corners_in, new);
+        // They are on the main screen as long as nobody knows anything.
+        let old = if had { old } else { Some(None) };
+        if old == self.manager.corners_in {
+            return Ok(());
+        }
         for at in 0..CORNERS.len() {
             if self.manager.corners[at].is_empty() {
                 continue;
             }
-            match is_shown {
+            match self.manager.corners_in.is_some() {
                 true => self.draw_corner(at)?,
                 false => {
                     let id = format!("hot-{}", CORNERS[at].0);
@@ -247,15 +288,17 @@ impl Daemon {
         let action = self.manager.corners[at].as_str();
         let id = format!("hot-{corner}");
         let class = format!("absolute w-[4px] h-[4px] {place}");
+        let screen = self.desk_screen();
         Emitter::new(&mut self.out).frame(|em| match action {
             "" => em.destroy("view", &id),
             _ => {
                 // In front of everything that is there most of the time
-                let props = [
+                let mut props = vec![
                     val("class", class),
                     val("order", "800000"),
                     val("events", "pointerenter"),
                 ];
+                props.extend(screen);
                 em.upsert("view", &id, &props)
             }
         })
@@ -475,7 +518,11 @@ impl Daemon {
             let action = at.map(|at| self.manager.corners[at].clone());
             // Whoever drags something there wants something else.
             if let Some(action) = action.filter(|_| self.drags.is_empty()) {
-                self.act(&action, seat)?;
+                let desk = self.desk_in_use().map_or("", |d| d.key.as_str()).to_owned();
+                match self.is_mixed() {
+                    true => self.act_on(&action, &desk, seat)?,
+                    false => self.act(&action, seat)?,
+                };
             }
             return Ok(true);
         }

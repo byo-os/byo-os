@@ -550,3 +550,44 @@ fn a_keyboard_on_the_screen() {
     t.send("-reserve launcher:dock");
     has(&t.send("-reserve keyboard:space"), "-view c1");
 }
+
+#[test]
+fn candidates_are_on_the_screen_of_the_field() {
+    let mut t = start("pinyin");
+    t.service.loaded(words());
+    // A phone that is connected to a monitor, with a keyboard on it
+    let out = t.send(
+        "+screen c:a x=0 y=0 width=1000 height=800 main
+         +screen c:b x=3000 y=0 width=390 height=844 device=phone
+         +reserve keyboard:space screen=c:b bottom=300 keyboard candidates=44",
+    );
+    // What is on the main screen can't be seen on the other one.
+    has(&out, "absolute left-[0px] top-[0px] w-[3390px] h-[844px]");
+    t.focus();
+    lacks(&t.type_in("ni"), "+view c1");
+    // It is on the monitor, so that has nothing to do with the keyboard.
+    let out = t.place([0, 0]);
+    has(&out, "left-[100px] top-[226px]");
+    lacks(&out, "device=");
+    t.key("Escape", "");
+
+    // Now it is on the phone.
+    let mut t = start("pinyin");
+    t.service.loaded(words());
+    t.send(
+        "+screen c:a x=0 y=0 width=1000 height=800 main
+         +screen c:b x=3000 y=0 width=390 height=844 device=phone
+         +reserve keyboard:space screen=c:b bottom=300 keyboard candidates=44",
+    );
+    t.focus();
+    t.type_in("ni");
+    t.send(".text-context 0 before=x selected='' after='' caret=t:t0 caret-index=4");
+    let out = t.send(".measure 0 x=3100 y=200 width=1 height=20");
+    has(&out, "left-[3000px] top-[544px] w-[390px] h-[44px]");
+    has(&out, "device=phone");
+    // Without the keyboard, it is at the caret there.
+    let out = t.send("-reserve keyboard:space") + &t.send("!resize 1 c1 width=300 height=40");
+    // It doesn't go over the edge.
+    has(&out, "left-[3082px] top-[226px]");
+    has(&out, "device=phone");
+}

@@ -377,6 +377,9 @@ impl Daemon {
                 false => self.at_dock(id),
             };
         }
+        if let Some(shift) = self.leaving_shift(id) {
+            return shift;
+        }
         if let Some((origin, _)) = window.arrival {
             return origin.shift(window.frame());
         }
@@ -413,11 +416,12 @@ impl Daemon {
 
     /// Have all windows drawn where they should be now.
     pub fn move_views(&mut self, now: Instant) -> io::Result<()> {
-        if self.stage.is_some() {
-            return self.move_phone(now);
-        }
+        self.move_phone(now)?;
         let is_still = self.look.opening.is_still();
         for id in self.stack.clone() {
+            if self.windows[&id].phone.is_some() {
+                continue;
+            }
             let root = self.owner(&id);
             // Some are shown although they are minimized.
             let is_picked = self.is_picked_from(&root);
@@ -512,6 +516,7 @@ impl Daemon {
             self.flights.next(),
             self.identified.map(|(_, until)| until),
             self.phone_wakes(),
+            self.handing_ends(),
             self.full_edges_wake(),
         ];
         windows.chain(others).flatten().min()
@@ -558,6 +563,7 @@ impl Daemon {
         self.wake_menu(now)?;
         self.wake_swipe(now);
         self.wake_phone(now)?;
+        self.wake_handing(now)?;
         self.wake_full_edges(now);
         self.wake_pushed(now)?;
         if is_due(self.handles_rest) {

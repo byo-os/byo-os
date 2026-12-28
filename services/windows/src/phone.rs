@@ -9,8 +9,9 @@ use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
 use byo_kit::out::{flag, val};
 
-use crate::cards::{Stage, View};
-use crate::controls::{Covered, Look, Use};
+use crate::cards::View;
+use crate::controls::{Covered, Use};
+use crate::density::Density;
 use crate::drag_sheet::Glide;
 use crate::menubar::MENUS_BUTTON;
 use crate::origin::Origin;
@@ -42,6 +43,8 @@ const DIM_PART: &str = "dim";
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Space {
     pub screen: Area,
+    /// What it is, such as `phone`
+    device: &'static str,
     /// The status bar
     pub top: f64,
     /// The bar at the bottom
@@ -69,6 +72,9 @@ pub enum Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Place {
     pub kind: Kind,
+    /// What it is on, such as `phone`, and how high the screen of that is
+    pub device: &'static str,
+    screen: f64,
     /// All of it, on the screen. A sheet goes on below that.
     pub frame: Area,
     /// Where the content is in it, before it is scaled around its middle
@@ -98,12 +104,14 @@ impl Place {
 #[derive(Debug, Clone, PartialEq)]
 pub struct OnPhone {
     pub place: Place,
+    /// How large windows were in the theme when it came here
+    pub density: Density,
     /// The window that a sheet belongs to
     pub host: Option<String>,
     /// How large its content was on the desktop, or would be there
     pub desk: Size,
     /// It has never been on the desktop.
-    is_new: bool,
+    pub is_new: bool,
     /// How large the app wants a sheet to be
     natural: Size,
     /// The size that it was asked for last
@@ -111,7 +119,7 @@ pub struct OnPhone {
     /// All that it has heard last
     heard: Vec<Prop>,
     /// It wants the whole screen, such as for a video.
-    is_full: bool,
+    pub is_full: bool,
     /// A sheet that can be half as high as the screen is as high as it can be.
     pub is_large: bool,
     /// Where someone holds a sheet, from where it is if all of it can be seen
@@ -131,9 +139,10 @@ pub struct OnPhone {
 }
 
 impl OnPhone {
-    fn new(desk: Size, is_new: bool) -> Self {
+    pub fn new(desk: Size, is_new: bool, density: Density) -> Self {
         Self {
             place: Place::default(),
+            density,
             host: None,
             desk,
             is_new,
@@ -214,6 +223,8 @@ impl Window {
         };
         let page = Place {
             kind: Kind::Page,
+            device: space.device,
+            screen: all.h,
             frame: space.screen,
             content: whole,
             scale: 1.0,
@@ -275,6 +286,8 @@ impl Window {
         };
         let sheet = |high: f64, half: f64| Place {
             kind: Kind::Sheet,
+            device: space.device,
+            screen: all.h,
             frame: Area {
                 at: Point {
                     x: space.screen.at.x,
@@ -351,13 +364,12 @@ impl Window {
         let Some(on) = &self.phone else {
             return false;
         };
-        let screen = on.place.frame.at.y + on.place.height();
-        let is_high = on.place.height() - on.place.lower > screen * SMALL;
+        let is_high = on.place.height() - on.place.lower > on.place.screen * SMALL;
         self.modal || self.wants_sheet || self.is_question() || is_high
     }
 
     /// The parts of the frame that depend on what a window is on a phone
-    fn phone_parts(&self) -> Vec<&'static str> {
+    pub fn phone_parts(&self) -> Vec<&'static str> {
         let Some(on) = &self.phone else {
             return Vec::new();
         };
@@ -373,9 +385,10 @@ impl Window {
     }
 
     /// It is only there for the order, as the frame has a place of its own.
-    fn phone_wrap(&self, on: &OnPhone) -> [Prop; 2] {
+    fn phone_wrap(&self, on: &OnPhone) -> [Prop; 3] {
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
-        [val("class", class), self.phone_order(on)]
+        let device = val("device", on.place.device);
+        [val("class", class), self.phone_order(on), device]
     }
 
     fn phone_root(&self, on: &OnPhone) -> Vec<Prop> {
@@ -413,6 +426,7 @@ impl Window {
             val("events", events),
             val("box-shadow", shadow),
             val("clip-corners", clips),
+            val("device", on.place.device),
             self.matte(),
         ];
         root.extend(on.place.frame.props());
@@ -625,7 +639,7 @@ impl Window {
     }
 
     /// Forget what only made sense where it was until now, such as that it is on its way to another size.
-    fn settle(&mut self) {
+    pub fn settle(&mut self) {
         (self.growth, self.limit, self.morph, self.pace) = (None, None, None, None);
         (self.arrival, self.gone_at, self.comes_at) = (None, None, None);
         (self.dragged, self.dropped, self.flashes) = (None, None, None);
@@ -638,16 +652,17 @@ impl Window {
 }
 
 impl Daemon {
-    /// What covers the screen of a phone
-    pub fn phone_space(&self) -> Space {
-        let here = self.spaces.current;
+    /// What covers the screen of the phone that a space is on
+    pub fn phone_space(&self, here: u64) -> Space {
         let most = |side: usize, is_keyboard: bool| {
             let panels = self.reserved.iter();
             let panels = panels.filter(|r| r.is_keyboard == is_keyboard && self.is_beside(r, here));
             panels.map(|r| r.sides[side]).fold(0.0, f64::max)
         };
+        let device = byo::screens::device(&self.display(here).device);
         Space {
             screen: self.screen(here),
+            device: device.unwrap_or("phone"),
             top: most(1, false),
             bottom: most(3, false).max(HOME),
             keyboard: most(3, true),
@@ -671,7 +686,8 @@ impl Daemon {
             return Some(old);
         }
         let client = id.split(':').next();
-        let pages = self.stage.iter().flat_map(|stage| stage.pages.iter().rev());
+        let stage = self.stage_of(id).map(|s| &self.stages[s]);
+        let pages = stage.into_iter().flat_map(|stage| stage.pages.iter().rev());
         let mut its = pages.filter(|p| *p != id && p.split(':').next() == client);
         its.next().cloned()
     }
@@ -700,8 +716,8 @@ impl Daemon {
     }
 
     /// Find out where a window belongs. Returns whether that is somewhere else than before.
-    fn find_place(&mut self, id: &str) -> bool {
-        let (host, space) = (self.host_of(id), self.phone_space());
+    pub fn find_place(&mut self, id: &str) -> bool {
+        let (host, space) = (self.host_of(id), self.phone_space(self.windows[id].space));
         let Some(window) = self.windows.get_mut(id) else {
             return false;
         };
@@ -730,7 +746,7 @@ impl Daemon {
     }
 
     /// Draw a window again. `old` are the parts that it had, of which it may not need all.
-    fn draw_instead(&mut self, id: &str, old: &[&'static str]) -> io::Result<()> {
+    pub fn draw_instead(&mut self, id: &str, old: &[&'static str]) -> io::Result<()> {
         let window = &self.windows[id];
         let new = window.phone_parts();
         Emitter::new(&mut self.out).frame(|em| {
@@ -741,10 +757,12 @@ impl Daemon {
         })
     }
 
-    /// Something else covers the screen, or it has another size.
+    /// Something else covers the screen of a phone, or it has another size.
     pub fn lay_out_all(&mut self) -> io::Result<()> {
         for id in self.stack.clone() {
-            self.lay_out(&id)?;
+            if self.windows[&id].phone.is_some() {
+                self.lay_out(&id)?;
+            }
         }
         self.aim();
         Ok(())
@@ -785,7 +803,7 @@ impl Daemon {
         }
         props.extend(window.active.then(|| flag("active")));
         props.extend(on.is_sheet().then(|| flag("sheet")));
-        props.push(val("device", "phone"));
+        props.push(val("device", place.device));
         if asks.is_none() && on.heard == props {
             return Ok(());
         }
@@ -853,16 +871,10 @@ impl Daemon {
 
     /// A window is there for the first time, or again after a crash.
     fn begin_on_phone(&mut self, id: &str, was_restored: bool) {
-        let its = self.windows[id].space;
-        if !was_restored || !self.spaces.list.iter().any(|s| s.id == its) {
-            let space = self.space_for(id);
-            let home = self.spaces.desktop_near(space);
-            let window = self.windows.get_mut(id).expect("just added");
-            (window.space, window.home) = (space, home);
-        }
+        let density = self.density;
         let window = self.windows.get_mut(id).expect("just added");
         let desk = window.desk.take().unwrap_or(window.size);
-        window.phone = Some(OnPhone::new(desk, !was_restored));
+        window.phone = Some(OnPhone::new(desk, !was_restored, density));
         window.is_gone = false;
         if was_restored {
             // Those that come back get into their old order.
@@ -879,21 +891,24 @@ impl Daemon {
         self.forget_drag(id);
         let state = format!("{}-state", window.prefix);
         Emitter::new(&mut self.out).frame(|em| em.destroy("state", &state))?;
-        self.close_page(id);
+        let stage = self.stage_on(window.space);
+        if let Some(s) = stage {
+            self.close_page(s, id);
+        }
         self.sync_pages();
         self.lay_out_all()?;
         self.sync_pages();
         self.restack()?;
-        if !window.active {
+        let Some(s) = stage.filter(|_| window.active) else {
             return Ok(());
-        }
+        };
         let host = window.phone.and_then(|on| on.host);
         match host.filter(|host| self.windows.contains_key(host)) {
             // One may be somewhere else by now.
             Some(host) if self.shows_page(&self.page_of(&host)) => {
                 self.activate(&host, &window.seat)
             }
-            _ => self.activate_shown(&window.seat),
+            _ => self.activate_shown(s, &window.seat),
         }
     }
 
@@ -902,11 +917,19 @@ impl Daemon {
         match kind {
             "fullscreen" => self.fill_phone(id, true),
             "unfullscreen" => self.fill_phone(id, false),
-            "minimize" if self.shows_page(&self.page_of(id)) => self.go_home(seat),
+            "minimize" if self.shows_page(&self.page_of(id)) => self.leave_page(id, seat),
             "show-menu" => self.open_first_menu(id, seat).map(|_| ()),
             "activate" => self.activate(id, seat),
             "close" => self.emit("close", id, &[]),
             _ => Ok(()),
+        }
+    }
+
+    /// Go home from a window.
+    pub fn leave_page(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        match self.stage_of(id) {
+            Some(s) => self.go_home(s, seat),
+            None => Ok(()),
         }
     }
 
@@ -922,6 +945,8 @@ impl Daemon {
 
     /// Show a window, or what it waits for, and ask its app to take the focus.
     pub fn activate_on_phone(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        // That was on a desktop next to it.
+        self.close_overview()?;
         let group = self.group(id);
         let mut hidden = self.stack.clone();
         // They are used, so they are also there again on the desktop.
@@ -952,17 +977,22 @@ impl Daemon {
         self.emit("activate", id, &seat.into_iter().collect::<Vec<_>>())
     }
 
-    /// Give the focus to what one sees, or to nobody.
-    pub fn activate_shown(&mut self, seat: &str) -> io::Result<()> {
-        let shown = self.stage.as_ref().filter(|s| s.view == View::Page);
-        let page = shown.and_then(|stage| stage.current.clone());
+    /// Give the focus to what one sees on this phone, or to nobody.
+    pub fn activate_shown(&mut self, s: usize, seat: &str) -> io::Result<()> {
+        let stage = &self.stages[s];
+        let has_cards = stage.view == View::Cards;
+        let page = stage.current.clone().filter(|_| stage.view == View::Page);
         if let Some(page) = page {
             let mut top = self.stack.iter().rev();
             let top = top.find(|w| self.page_of(w) == page).cloned();
             return self.activate(&top.unwrap_or(page), seat);
         }
+        let mut active = self.stack.iter().filter(|w| self.windows[*w].active);
+        if active.any(|w| self.stage_of(w) != Some(s)) {
+            // Someone goes on using the desktop next to it.
+            return Ok(());
+        }
         self.deactivate()?;
-        let has_cards = self.stage.as_ref().is_some_and(|s| s.view == View::Cards);
         if seat.is_empty() || has_cards {
             return Ok(());
         }
@@ -1004,46 +1034,8 @@ impl Daemon {
         old != new
     }
 
-    /// Someone uses a phone from now on, or already does.
-    pub fn become_phone(&mut self, desk: Look) -> io::Result<()> {
-        self.desk_look = desk;
-        self.look = desk.on_phone();
-        if self.stage.is_some() {
-            return Ok(());
-        }
-        self.leave_desktop()?;
-        self.follow_menus()?;
-        self.show_corners(false)?;
-        self.stage = Some(Stage::new(self.was_home));
-        for id in self.stack.clone() {
-            let window = self.windows.get_mut(&id).expect("it is there");
-            let old = window.desk_parts();
-            window.settle();
-            let usual = window.wanted.take().unwrap_or(window.size);
-            let desk = window.desk.take().unwrap_or(usual);
-            window.phone = Some(OnPhone::new(desk, false));
-            let prefix = &window.prefix;
-            Emitter::new(&mut self.out).frame(|em| {
-                let mut old = old.iter();
-                old.try_for_each(|name| em.destroy("view", &format!("{prefix}-{name}")))
-            })?;
-        }
-        // Which of them are pages decides where questions belong, so that comes first.
-        for id in self.stack.clone() {
-            self.find_place(&id);
-        }
-        self.begin_stage()?;
-        for id in self.stack.clone() {
-            self.find_place(&id);
-            self.draw_instead(&id, &[])?;
-            self.configure_on_phone(&id)?;
-            self.save(&id)?;
-        }
-        self.restack()
-    }
-
     /// Whatever people do on a desktop has ended.
-    fn leave_desktop(&mut self) -> io::Result<()> {
+    pub fn leave_desktop(&mut self) -> io::Result<()> {
         for seat in self.drags.keys().cloned().collect::<Vec<_>>() {
             self.end_snap(&seat)?;
         }
@@ -1061,54 +1053,9 @@ impl Daemon {
         Ok(())
     }
 
-    /// It is a desktop again, so all windows are where they were there.
-    pub fn become_desktop(&mut self, look: Look) -> io::Result<()> {
-        let was_home = !self.stage.as_ref().is_some_and(|s| s.view == View::Page);
-        self.close_app_menu()?;
-        self.end_stage()?;
-        self.look = look;
-        self.follow_menus()?;
-        self.show_corners(true)?;
-        let mut all = Vec::new();
-        for id in self.stack.clone() {
-            let window = self.windows.get_mut(&id).expect("it is there");
-            let old = window.phone_parts();
-            let Some(on) = window.phone.take() else {
-                continue;
-            };
-            window.settle();
-            window.is_gone = window.minimized;
-            window.wanted = None;
-            if window.resizable {
-                window.size = on.desk;
-            }
-            // The theme may be another one than before.
-            let bar = window.usual_bar();
-            window.look = look;
-            window.chosen_menu_bar = self.bars.choice(&window.app);
-            window.use_sheet_look();
-            window.move_frame(bar - window.usual_bar());
-            if on.is_new {
-                window.begin_to_follow();
-            }
-            all.push((id, old));
-        }
-        // Sheets hang below their windows, so those have to be there first.
-        all.sort_by_key(|(id, _)| self.windows[id].is_sheet());
-        for (id, old) in all {
-            self.put_back(&id, &old)?;
-        }
-        self.restack()?;
-        self.read_density()?;
-        match was_home {
-            true => self.activate_next(""),
-            false => Ok(()),
-        }
-    }
-
     /// Put a window where it was on the desktop, or somewhere if it has never been there. `old` are the parts that it had
     /// on the phone.
-    fn put_back(&mut self, id: &str, old: &[&'static str]) -> io::Result<()> {
+    pub fn put_back(&mut self, id: &str, old: &[&'static str]) -> io::Result<()> {
         let space = self.windows[id].space;
         let (whole, free) = (self.whole(space), self.free(space));
         let window = self.windows.get_mut(id).expect("it is there");
@@ -1142,16 +1089,13 @@ impl Daemon {
         self.configure(id, size.or(desk))
     }
 
-    /// What people do with windows on a phone. Returns whether it was handled.
+    /// What people do with windows on a phone. Returns whether it was handled. The bar and the cards had their turn.
     pub fn phone_event(
         &mut self,
         kind: &EventKind,
         part: &str,
         props: &[Prop],
     ) -> io::Result<bool> {
-        if let Some(handled) = self.stage_event(kind, part, props)? {
-            return Ok(handled);
-        }
         if let Some(handled) = self.title_event(kind, part, props)? {
             return Ok(handled);
         }

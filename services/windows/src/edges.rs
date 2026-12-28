@@ -199,6 +199,7 @@ impl Daemon {
             let is_there = window.is_placed
                 && !window.minimized
                 && !window.is_unlisted
+                && window.phone.is_none()
                 && self.spaces.is_shown(window.space);
             if !is_there || self.with_sheet(other) == id {
                 continue;

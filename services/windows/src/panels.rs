@@ -5,6 +5,7 @@ use byo_kit::floating::Rect;
 
 use super::*;
 use crate::phone::HOME;
+use crate::screens::Display;
 use crate::window::{id_prefix, length, window_skin};
 
 /// The type of these objects
@@ -120,6 +121,8 @@ impl Spot {
 
 /// What the daemon knows about where a panel is
 struct Around {
+    /// What it is on, if that isn't clear otherwise
+    device: Option<Prop>,
     order: i64,
     is_hidden: bool,
     /// It isn't known yet where it belongs.
@@ -396,13 +399,14 @@ impl Panel {
     ) -> io::Result<()> {
         let hidden = if around.is_hidden { " hidden" } else { "" };
         let class = format!("absolute left-0 top-0 w-full h-full pointer-events-none{hidden}");
-        let wrap = [
+        let mut wrap = vec![
             Prop::val("class", class),
             Prop::val("order", around.order.to_string()),
             // What it is for can still get text then.
             Prop::flag("focus-over"),
             length("opacity", if around.is_unseen { 0.0 } else { 1.0 }),
         ];
+        wrap.extend(around.device.clone());
         em.upsert_with("view", &self.part("wrap"), &wrap, |em| {
             for (i, screen) in around.screens.iter().enumerate() {
                 let props = [
@@ -470,12 +474,28 @@ impl Daemon {
         within(free, side + edge, top + edge, bottom + edge)
     }
 
+    /// A space of the screen that a panel is on: that of its window, or else of what it is next to
+    fn space_of_panel(&self, panel: &Panel) -> u64 {
+        if let Some(window) = self.window_of_panel(panel).1 {
+            return self.windows[window].space;
+        }
+        let anchor = panel.anchor.map(|a| Point {
+            x: a.x + a.width / 2.0,
+            y: a.y + a.height / 2.0,
+        });
+        match panel.moved.or(anchor).filter(|_| self.is_mixed()) {
+            Some(at) => self.spaces.shown_on(&self.display_at(at).key),
+            None => self.spaces.current,
+        }
+    }
+
     fn spot(&self, panel: &Panel) -> Spot {
         let bar = panel.bar();
         let height = panel.height.map(|h| h + bar);
         let wanted = height.or(panel.max_height.map(|h| h + bar));
-        if self.stage.is_some() {
-            let space = self.phone_space();
+        let space = self.space_of_panel(panel);
+        if self.display(space).is_phone() {
+            let space = self.phone_space(space);
             let Area { at, size } = space.screen;
             let foot = if space.keyboard > 0.0 { 0.0 } else { HOME };
             let most = (size.h - space.top - ABOVE - space.keyboard).max(HEAD_ON_PHONE);
@@ -529,8 +549,6 @@ impl Daemon {
             spot.height = height.map(|h| h.min(spot.most));
             return spot;
         }
-        let parent = self.window_of_panel(panel).1;
-        let space = parent.map_or(self.spaces.current, |p| self.windows[p].space);
         let (side, over, under) = panel.outside();
         let free = within(self.free(space), side + EDGE, over + EDGE, under + EDGE);
         let width = panel.width.min(free.size.w);
@@ -562,12 +580,18 @@ impl Daemon {
     }
 
     fn around_panel(&self, index: usize, panel: &Panel) -> Around {
-        let is_phone = self.stage.is_some();
-        let (is_bound, window) = self.window_of_panel(panel);
-        let window = window.map(|id| &self.windows[id]);
+        let space = self.space_of_panel(panel);
+        let is_phone = self.display(space).is_phone();
+        let (is_bound, id) = self.window_of_panel(panel);
+        let window = id.map(|id| &self.windows[id]);
         let is_shown = |w: &Window| {
             let is_there = !w.minimized && self.spaces.is_shown(w.space);
             is_phone || (is_there && self.overview.is_none())
+        };
+        // It is one of a window that one doesn't see, as someone uses another one on that phone.
+        let is_behind = |w: &String| {
+            let page = self.page_of(w);
+            is_phone && self.has_desk() && !self.shows_page(&page)
         };
         // On a phone, there is only one app at a time.
         let order = match window.filter(|_| is_bound && !is_phone) {
@@ -576,13 +600,26 @@ impl Daemon {
         };
         let catches = panel.is_transient && (is_phone || panel.moved.is_none());
         let screens: Vec<Area> = match catches {
-            true => self.displays.iter().map(|d| d.area).collect(),
+            true => {
+                let here = self.display(space);
+                let is_near = |d: &&Display| match is_phone {
+                    true => d.key == here.key,
+                    false => !d.is_phone(),
+                };
+                let near = self.displays.iter().filter(is_near);
+                near.map(|d| d.area).collect()
+            }
             false => Vec::new(),
         };
-        let has_keyboard = is_phone && self.phone_space().keyboard > 0.0;
+        let has_keyboard = is_phone && self.phone_space(space).keyboard > 0.0;
+        let device = match is_phone {
+            true => Some(Prop::val("device", self.display(space).device.clone())),
+            false => self.desk_device(),
+        };
         Around {
+            device,
             order,
-            is_hidden: is_bound && !window.is_some_and(is_shown),
+            is_hidden: is_bound && (!window.is_some_and(is_shown) || id.is_some_and(is_behind)),
             is_unseen: panel.is_waiting || !self.knows_screen(),
             screens,
             screen: self.size.h,
@@ -678,7 +715,12 @@ impl Daemon {
 
     /// Give a panel the frame that windows have now. Returns whether that is another one.
     fn look_at_panel(&mut self, index: usize) -> bool {
-        let (look, on_phone) = (self.look.small(), self.stage.is_some());
+        let space = self.space_of_panel(&self.panels.list[index]);
+        let on_phone = self.display(space).is_phone();
+        let look = match on_phone {
+            true => self.look.on_phone().small(),
+            false => self.look.small(),
+        };
         let panel = &mut self.panels.list[index];
         let is_other = panel.frame.look != look || panel.on_phone != on_phone;
         (panel.frame.look, panel.on_phone) = (look, on_phone);

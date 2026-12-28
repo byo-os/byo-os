@@ -5,9 +5,11 @@
 use std::time::{Duration, Instant};
 
 use byo::protocol::Prop;
+use byo_kit::objects::is;
 
 use crate::controls::Opening;
 use crate::flights::Way;
+use crate::screens::Display;
 use crate::views::{FRAME, Shift};
 use crate::window::{Area, Point, Size};
 use crate::{Daemon, prop};
@@ -96,16 +98,63 @@ impl Origin {
     }
 }
 
-/// Files that someone has opened, and that no window shows yet
-#[derive(Debug)]
-pub struct Opened {
+/// What someone has opened, and which app has to show it
+#[derive(Debug, Clone, PartialEq)]
+struct Wanted {
     /// The `application`
     app: String,
     /// The program itself, if what opens comes out of one of its own windows, such as a tab
     client: String,
     paths: Vec<String>,
+}
+
+impl Wanted {
+    fn read(props: &[Prop]) -> Self {
+        let value = |name| prop(props, name).unwrap_or_default().to_owned();
+        Self {
+            app: value("app"),
+            client: value("client"),
+            paths: value("paths").lines().map(str::to_owned).collect(),
+        }
+    }
+
+    fn has(&self, path: &str) -> bool {
+        self.paths.iter().any(|p| p == path)
+    }
+
+    /// Whether a program shows it. `app` is the `application` of that, if it is known.
+    fn is_for(&self, client: &str, app: Option<&str>) -> bool {
+        if !self.client.is_empty() {
+            return self.client == client;
+        }
+        // Processes have the names of the apps.
+        let name = self.app.rsplit(':').next().unwrap_or_default();
+        // The second one has a number after that.
+        let process = client
+            .strip_prefix("app-")
+            .and_then(|p| p.strip_prefix(name));
+        let is_its = process.is_some_and(|rest| rest.is_empty() || rest.starts_with('-'));
+        app == Some(&*self.app) || (is_its && !name.is_empty())
+    }
+}
+
+/// Files that someone has opened, and that no window shows yet
+#[derive(Debug)]
+pub struct Opened {
+    what: Wanted,
     from: Origin,
+    /// It only decides what that looks like, so it doesn't count for long.
     until: Instant,
+}
+
+/// Where someone has asked for something. However long the app takes, its next window is there.
+#[derive(Debug)]
+pub struct Asked {
+    what: Wanted,
+    /// The object of the screen
+    screen: String,
+    /// The app was there at some time since then, so it has ended if it isn't any more.
+    has_run: bool,
 }
 
 impl Daemon {
@@ -113,17 +162,66 @@ impl Daemon {
     pub fn expect_window(&mut self, props: &[Prop], now: Instant) {
         self.opened.retain(|o| o.until > now);
         let from = prop(props, "from").map_or(Origin::Hidden, Origin::parse);
-        let paths = prop(props, "paths").unwrap_or_default().lines();
-        let paths: Vec<String> = paths.map(str::to_owned).collect();
-        if from == Origin::Hidden {
-            return;
+        let what = Wanted::read(props);
+        let screen = prop(props, "screen").map(str::to_owned);
+        let screen = screen.or_else(|| match from {
+            Origin::Icon(icon) => Some(self.display_at(icon.center()).id.clone()),
+            _ => None,
+        });
+        // Between desktops, people can just drag it.
+        if let Some(screen) = screen.filter(|_| self.is_mixed()) {
+            let is_same = |a: &Asked| (&a.what.app, &a.what.client) == (&what.app, &what.client);
+            self.asked.retain(|a| !is_same(a));
+            self.asked.push(Asked {
+                what: what.clone(),
+                screen,
+                has_run: false,
+            });
+            self.follow_asked();
         }
-        self.opened.push(Opened {
-            app: prop(props, "app").unwrap_or_default().to_owned(),
-            client: prop(props, "client").unwrap_or_default().to_owned(),
-            paths,
-            from,
-            until: now + COUNTS,
+        if from != Origin::Hidden {
+            let until = now + COUNTS;
+            self.opened.push(Opened { what, from, until });
+        }
+    }
+
+    /// The screen where someone has asked for a new window of an app. It counts once.
+    pub fn asked_screen(&mut self, id: &str) -> Option<String> {
+        let path = self.windows[id].path.clone();
+        let client = id.split(':').next().unwrap_or_default();
+        let app = self.app_of(id).map(|app| app.id.as_str());
+        let shows = self.asked.iter().position(|a| a.what.has(&path));
+        let next = || self.asked.iter().position(|a| a.what.is_for(client, app));
+        let at = shows.or_else(next)?;
+        let asked = &mut self.asked[at];
+        let screen = asked.screen.clone();
+        asked.what.paths.retain(|p| *p != path);
+        // The others may get windows of their own.
+        if shows.is_none() || asked.what.paths.is_empty() {
+            self.asked.remove(at);
+        }
+        Some(screen)
+    }
+
+    /// An app shows a window that it already has instead.
+    pub fn has_shown(&mut self, id: &str) {
+        let client = id.split(':').next().unwrap_or_default();
+        let app = self.app_of(id).map(|app| app.id.clone());
+        let app = app.as_deref();
+        self.asked.retain(|a| !a.what.is_for(client, app));
+    }
+
+    /// An app may have ended without showing anything, or the screen may be gone.
+    pub fn follow_asked(&mut self) {
+        let apps = self.others.objects_of_type("application");
+        let displays = &self.displays;
+        self.asked.retain_mut(|asked| {
+            let app = apps.iter().find(|a| a.id == asked.what.app);
+            let runs = app.is_some_and(|a| is(a, "running") || is(a, "starting"));
+            let has_ended = asked.has_run && !runs;
+            asked.has_run |= runs;
+            let is_there = |d: &Display| d.id == asked.screen || d.key == asked.screen;
+            !has_ended && displays.iter().any(is_there)
         });
     }
 
@@ -138,34 +236,20 @@ impl Daemon {
             return None;
         }
         let path = window.path.as_str();
-        let shows = |o: &Opened| o.paths.iter().any(|p| p == path);
-        let Some(at) = self.opened.iter().position(shows) else {
-            // Many don't say what they show, or only later. Their processes have the names of the apps.
-            let app = self.app_of(id).map(|app| app.id.clone());
-            let client = id.split(':').next().unwrap_or_default();
-            // What shows another file than those that were opened wasn't meant.
-            let may_be = |o: &Opened| path.is_empty() || o.paths.is_empty();
-            let at = self.opened.iter().position(|o| {
-                if !may_be(o) {
-                    return false;
-                }
-                if !o.client.is_empty() {
-                    return o.client == client;
-                }
-                let name = o.app.rsplit(':').next().unwrap_or_default();
-                // The second one has a number after that.
-                let process = client
-                    .strip_prefix("app-")
-                    .and_then(|p| p.strip_prefix(name));
-                let is_its = process.is_some_and(|rest| rest.is_empty() || rest.starts_with('-'));
-                app.as_ref() == Some(&o.app) || (is_its && !name.is_empty())
-            })?;
+        let client = id.split(':').next().unwrap_or_default();
+        let app = self.app_of(id).map(|app| app.id.as_str());
+        let Some(at) = self.opened.iter().position(|o| o.what.has(path)) else {
+            // Many don't say what they show, or only later. What shows another file than those that were opened wasn't
+            // meant.
+            let may_be = |w: &Wanted| path.is_empty() || w.paths.is_empty();
+            let is_it = |o: &Opened| may_be(&o.what) && o.what.is_for(client, app);
+            let at = self.opened.iter().position(is_it)?;
             return Some(self.opened.remove(at).from);
         };
         let opened = &mut self.opened[at];
         let from = opened.from;
-        opened.paths.retain(|p| p != path);
-        if opened.paths.is_empty() {
+        opened.what.paths.retain(|p| p != path);
+        if opened.what.paths.is_empty() {
             self.opened.remove(at);
         }
         Some(from)

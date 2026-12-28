@@ -3082,6 +3082,8 @@ fn screens_show_their_numbers() {
     has(&out, "-view identify2");
 }
 
+/// Phones next to desktops
+mod devices;
 /// Small panels next to something
 mod panels;
 /// Windows on a phone
