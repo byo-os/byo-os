@@ -1,9 +1,9 @@
 //! The history on a disk, if someone has chosen that. Each is a file of its own, which only that person can
 //! read: a line of JSON that says what it is, and then its forms one after the other.
 
-use std::fs::{self, DirBuilder, OpenOptions};
+use std::fs::{self, OpenOptions};
 use std::io::{self, Write as _};
-use std::os::unix::fs::{DirBuilderExt as _, OpenOptionsExt as _};
+use std::os::unix::fs::OpenOptionsExt as _;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
@@ -24,10 +24,7 @@ fn path_of(folder: &Path, id: u64) -> PathBuf {
 }
 
 pub fn save(folder: &Path, entry: &Entry) -> io::Result<()> {
-    DirBuilder::new()
-        .recursive(true)
-        .mode(0o700)
-        .create(folder)?;
+    byo_kit::folders::make_private(folder)?;
     let forms: Vec<_> = entry
         .forms
         .iter()

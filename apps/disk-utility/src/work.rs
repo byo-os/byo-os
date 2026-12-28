@@ -10,6 +10,8 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use byo_kit::formats;
+
 use crate::guard::{self, CHANGED, What};
 use crate::image;
 use crate::model::{Abilities, Disk, Format, Lock, Scheme, Volume};
@@ -438,9 +440,9 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
             if size > space {
                 return Err(format!(
                     "The image is {}, which is larger than “{}” ({}).",
-                    crate::words::size(size),
+                    formats::bytes(size),
                     op.title(),
-                    crate::words::size(space)
+                    formats::bytes(space)
                 ));
             }
             release(system, all, tell)?;

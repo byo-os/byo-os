@@ -14,7 +14,8 @@ pub fn items(photos: usize, videos: usize) -> String {
 }
 
 pub fn day(date: DateTime) -> String {
-    date.strftime("%B %-d, %Y").to_string()
+    date.strftime(&byo_kit::formats::shown("%-d %B %Y"))
+        .to_string()
 }
 
 pub fn month(date: DateTime) -> String {
@@ -22,7 +23,8 @@ pub fn month(date: DateTime) -> String {
 }
 
 pub fn time(date: DateTime) -> String {
-    date.strftime("%A, %B %-d, %Y, %H:%M").to_string()
+    date.strftime(&byo_kit::formats::shown("%A, %-d %B %Y, %H:%M"))
+        .to_string()
 }
 
 /// `1:05`, or `1:01:05`
@@ -51,19 +53,6 @@ pub fn short(number: f64) -> String {
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }
 
-pub fn size(bytes: u64) -> String {
-    let units = ["bytes", "KB", "MB", "GB", "TB"];
-    let (mut size, mut at) = (bytes as f64, 0);
-    while size >= 999.5 && at + 1 < units.len() {
-        size /= 1000.0;
-        at += 1;
-    }
-    match at {
-        0 | 1 => format!("{size:.0} {}", units[at]),
-        at => format!("{size:.1} {}", units[at]),
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -82,12 +71,8 @@ mod tests {
             ("1/250 s".into(), "2.5 s".into())
         );
         assert_eq!((short(35.0), short(1.8)), ("35".into(), "1.8".into()));
-        assert_eq!(
-            (size(999), size(2_400_000)),
-            ("999 bytes".into(), "2.4 MB".into())
-        );
         let date = "2024-06-02T14:03:22".parse().unwrap();
-        assert_eq!(day(date), "June 2, 2024");
-        assert_eq!(time(date), "Sunday, June 2, 2024, 14:03");
+        assert_eq!(day(date), "2 June 2024");
+        assert_eq!(time(date), "Sunday, 2 June 2024, 14:03");
     }
 }

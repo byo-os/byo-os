@@ -138,24 +138,9 @@ fn is_same_file(a: &Path, b: &Path) -> bool {
     a == b || std::fs::canonicalize(a).is_ok_and(|a| std::fs::canonicalize(b).is_ok_and(|b| a == b))
 }
 
-/// Have what is in one file in another as well. That keeps its permissions, and links to it stay links. Nothing is
-/// lost if it goes wrong.
+/// Have what is in one file in another as well. Nothing is lost if it goes wrong.
 fn write_over(from: &Path, to: &Path) -> io::Result<()> {
-    let data = std::fs::read(from)?;
-    let to = std::fs::canonicalize(to).unwrap_or_else(|_| to.to_owned());
-    let new = to.with_file_name(format!(".{}.{}.new", name_of(&to), std::process::id()));
-    let write = || {
-        std::fs::write(&new, data)?;
-        if let Ok(old) = std::fs::metadata(&to) {
-            std::fs::set_permissions(&new, old.permissions())?;
-        }
-        std::fs::rename(&new, &to)
-    };
-    let written = write();
-    if written.is_err() {
-        let _ = std::fs::remove_file(&new);
-    }
-    written
+    byo_kit::files::write(to, std::fs::read(from)?)
 }
 
 /// The pictures in the folder of one, as one sees them there, and which it is

@@ -408,7 +408,7 @@ fn linux() {
             "Cores: 2\nThreads: 2\n",
             "Maximum frequency: 4.70 GHz, 3.40 GHz\n",
             "In use: 38%\n",
-            "L1 data: 2 × 48 kB\nL3: 18 MB\n",
+            "L1 data: 2 × 48 KB\nL3: 18 MB\n",
             "Core 1: 3.40 GHz, 50%\nCore 2: 800 MHz, 25%\n",
             "Supported: fpu sse sse2 avx2\n",
         ],
@@ -446,9 +446,9 @@ fn linux() {
     has_all(
         &storage,
         &[
-            "[System]\nIn use: 375 GB of 500 GB\nAvailable: 125 GB\n",
+            "[System]\nIn use: 375 of 500 GB\nAvailable: 125 GB\n",
             "[Samsung SSD 980 PRO 500GB]\nKind: SSD (NVMe)\nSize: 512 GB\n",
-            "Partition nvme0n1p1: 1.07 GB\n",
+            "Partition nvme0n1p1: 1.1 GB\n",
         ],
     );
     assert!(
@@ -461,7 +461,7 @@ fn linux() {
         &network,
         &[
             "[Wi-Fi (wlan0)]\nStatus: Connected\nAddresses: 192.0.2.20\nRouter: 192.0.2.1\n",
-            "Signal: -56 dBm\nReceived: 1.5 MB\nSent: 20 kB\n",
+            "Signal: -56 dBm\nReceived: 1.5 MB\nSent: 20.0 KB\n",
             "Device: Wi-Fi 6 AX200\nManufacturer: Intel Corporation\nDriver: iwlwifi\n",
             "DNS servers: 192.0.2.53\n",
         ],
@@ -598,7 +598,7 @@ fn a_mac() {
     has_all(
         &storage,
         &[
-            "[Macintosh HD]\nIn use: 375 GB of 500 GB\n",
+            "[Macintosh HD]\nIn use: 375 of 500 GB\n",
             "[APPLE SSD AP0512Z]\nKind: SSD (NVMe)\nSize: 500 GB\nHealth: Verified\n",
             "[Portable SSD T7]\nKind: SSD\nLocation: External\n",
         ],
@@ -684,10 +684,6 @@ fn newer_usb() {
 
 #[test]
 fn how_values_are_written() {
-    assert_eq!(model::bytes(0), "0 bytes");
-    assert_eq!(model::bytes(999), "999 bytes");
-    assert_eq!(model::bytes(999_999), "1 MB");
-    assert_eq!(model::bytes(494_384_795_648), "494 GB");
     assert_eq!(model::memory(1536 << 20), "1.5 GB");
     assert_eq!(model::hertz(3_400_000_000), "3.40 GHz");
     assert_eq!(model::duration(59), "Less than a minute");
@@ -738,7 +734,7 @@ fn finding_and_copying() {
     let shown = model::show("storage", &sections[1].1);
     let lines = model::lines(&shown, 40);
     assert_eq!(lines.len(), 5);
-    let copy = |text: &str| model::copy(&shown, &lines, &model::ranges(text, lines.len()));
+    let copy = |text: &str| model::copy(&shown, &lines, &byo_kit::ranges::read(text, lines.len()));
     assert_eq!(copy("2"), "ext4");
     assert_eq!(copy("1-2"), "In use: 1 GB of 2 GB\nFormat: ext4\n");
     assert_eq!(copy("0"), "System\nIn use: 1 GB of 2 GB\nFormat: ext4\n");

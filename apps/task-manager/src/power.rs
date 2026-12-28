@@ -5,10 +5,11 @@
 
 use std::collections::HashSet;
 use std::path::Path;
-use std::process::{Command, Stdio};
+use std::process::Command;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
+use byo_kit::programs;
 use serde_json::Value;
 
 use crate::gpu::number_of;
@@ -86,11 +87,7 @@ pub fn watch(orders: &Receiver<bool>, tell: impl Fn(Power)) {
 }
 
 fn run(name: &str, arguments: &[&str]) -> Option<String> {
-    let mut command = Command::new(name);
-    command.args(arguments).stdin(Stdio::null());
-    let output = command.stderr(Stdio::null()).output().ok()?;
-    let is_fine = output.status.success();
-    is_fine.then(|| String::from_utf8_lossy(&output.stdout).into_owned())
+    programs::ask(Command::new(name).args(arguments), Duration::from_secs(10))
 }
 
 #[derive(Default)]

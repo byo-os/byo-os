@@ -2,6 +2,8 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::empty::{Empty, MIDDLE};
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
@@ -9,7 +11,7 @@ use byo_kit::split::{self, Panes};
 use byo_kit::titles;
 
 use super::{APP, App, Engine, Sheet, Tab};
-use crate::model::{Details, Filter, Torrent, percent, size, speed};
+use crate::model::{Details, Filter, Torrent, percent, speed};
 use crate::names::shown;
 use crate::source::Source;
 
@@ -366,28 +368,16 @@ const EMPTY: &str = "Open a torrent file or link, or drop files here.";
 
 /// Transmission isn't there, or doesn't work.
 fn trouble(app: &App) -> Part {
-    let (title, note) = match &app.engine {
-        Engine::Failed(why) => ("Transmission isn’t running", shown(&cut(why, 400))),
-        _ => ("", "Starting Transmission…".to_owned()),
-    };
-    Part::new("view", "trouble", |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-4";
-        page.view(id, class, |page| {
-            if app.engine == Engine::Missing {
-                return app.installer.shown().draw("", page);
-            }
-            if !title.is_empty() {
-                let class = "text-lg font-semibold text-fg text-center";
-                page.text("trouble-title", title, class);
-            }
-            let class = "text-sm text-fg-muted text-center max-w-md";
-            page.text("trouble-note", &note, class);
-            if !title.is_empty() {
-                let props = [val("label", "Try Again"), val("variant", "primary")];
-                page.put("button", "do-again", &props);
-            }
-        });
-    })
+    match &app.engine {
+        Engine::Missing => Part::new("view", "trouble", |id, page| {
+            page.view(id, MIDDLE, |page| app.installer.shown().draw("", page));
+        }),
+        Engine::Failed(why) => Empty::new("Transmission isn’t running")
+            .note(shown(&cut(why, 400)))
+            .button("do-again", "Try Again", "primary")
+            .part("trouble"),
+        _ => Empty::line("Starting Transmission…").part("trouble"),
+    }
 }
 
 fn stage(app: &App) -> Vec<Part> {
@@ -400,25 +390,13 @@ fn stage(app: &App) -> Vec<Part> {
         return all;
     }
     let Some(torrent) = app.torrent() else {
-        let note = match app.torrents.is_empty() {
-            true => EMPTY,
-            false => "No Torrent Selected",
+        let empty = match app.torrents.is_empty() {
+            true => Empty::new("No Torrents")
+                .icon("sf:arrow.down.circle fd:folder-download")
+                .note(EMPTY),
+            false => Empty::new("No Torrent Selected"),
         };
-        all.push(Part::new("view", "empty", |id, page| {
-            let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
-            page.view(id, class, |page| {
-                if app.torrents.is_empty() {
-                    let icon = [
-                        val("name", "sf:arrow.down.circle fd:folder-download"),
-                        val("size", "56"),
-                        val("class", "opacity-60"),
-                    ];
-                    page.put("icon", "empty-icon", &icon);
-                }
-                let class = "text-sm text-fg-muted text-center";
-                page.text("empty-note", note, class);
-            });
-        }));
+        all.push(empty.part("empty"));
         return all;
     };
     all.push(Part::new("view", "head", |id, page| {
@@ -469,7 +447,7 @@ fn wanted(details: &Details) -> String {
 }
 
 fn count_of(count: usize, all: usize, bytes: u64) -> String {
-    format!("{count} of {all} files, {}", size(bytes))
+    format!("{count} of {all} files, {}", formats::bytes(bytes))
 }
 
 /// How much is chosen, and buttons for all and none
@@ -506,12 +484,16 @@ const SCROLLED: &str = "flex-1 min-h-0 -mx-6 -mb-4";
 fn general(torrent: &Torrent, details: &Details) -> Part {
     let limit = |text: &str| cut(&shown(text), 500);
     let mut facts = vec![
-        ("size", "Size", size(torrent.size)),
-        ("got", "Downloaded", size(torrent.downloaded)),
+        ("size", "Size", formats::bytes(torrent.size)),
+        ("got", "Downloaded", formats::bytes(torrent.downloaded)),
         (
             "sent",
             "Uploaded",
-            format!("{}, ratio {:.2}", size(torrent.uploaded), torrent.ratio),
+            format!(
+                "{}, ratio {:.2}",
+                formats::bytes(torrent.uploaded),
+                torrent.ratio
+            ),
         ),
         (
             "speed",
@@ -529,7 +511,11 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
         ("folder", "Folder", limit(&torrent.folder)),
     ];
     if torrent.total != torrent.size {
-        facts[0].2 = format!("{} of {}", size(torrent.size), size(torrent.total));
+        facts[0].2 = format!(
+            "{} of {}",
+            formats::bytes(torrent.size),
+            formats::bytes(torrent.total)
+        );
     }
     if details.is_private {
         let note = "Yes, peers are only found through its trackers";
@@ -574,7 +560,7 @@ fn pieces(details: &Details, page: &mut Page) {
         }
     });
     let count = details.piece_count;
-    let note = format!("{count} pieces of {}", size(details.piece_size));
+    let note = format!("{count} pieces of {}", formats::bytes(details.piece_size));
     page.text("pieces-note", &note, "text-xs text-fg-muted w-full");
 }
 
@@ -633,11 +619,11 @@ fn rows(app: &mut App, page: &mut Page) {
         let row = |i: usize| {
             let file = &details.files[i];
             let note = match file.have {
-                have if have >= file.size => size(file.size),
+                have if have >= file.size => formats::bytes(file.size),
                 have => format!(
                     "{} of {}",
                     percent(have as f64 / file.size as f64),
-                    size(file.size)
+                    formats::bytes(file.size)
                 ),
             };
             file_row("want", i, &file.name, &note, file.is_wanted)
@@ -859,7 +845,7 @@ fn ask_rows(app: &mut App, page: &mut Page) {
             "askwant",
             i,
             name,
-            &size(*bytes),
+            &formats::bytes(*bytes),
             !ask.unwanted.contains(&i),
         )
     };

@@ -87,7 +87,8 @@ pub fn due((due, is_all_day): (DateTime, bool), today: Date) -> String {
 
 /// For a field, which has space for all of it
 pub fn long_day(day: Date) -> String {
-    day.strftime("%-d %b %Y").to_string()
+    day.strftime(&byo_kit::formats::shown("%-d %b %Y"))
+        .to_string()
 }
 
 /// How often something is, without when it ends

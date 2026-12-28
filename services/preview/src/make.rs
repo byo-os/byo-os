@@ -3,11 +3,12 @@
 use std::collections::HashSet;
 use std::io::{BufReader, Read};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
 use std::sync::{LazyLock, Mutex};
-use std::time::{Duration, Instant, SystemTime};
+use std::time::{Duration, SystemTime};
 
 use byo_kit::icons::{self, Picture};
+use byo_kit::programs;
 use byo_kit::types;
 use md5::{Digest, Md5};
 
@@ -330,63 +331,21 @@ fn run(
     icons::decode(&data, size).ok_or_else(|| format!("{name} can't read it"))
 }
 
-/// Where a program is. Apps that aren't started by a terminal don't find those of Homebrew on
-/// macOS.
-fn program(name: &str) -> PathBuf {
-    let folders = ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"];
-    let is_in_path = std::env::var_os("PATH")
-        .is_some_and(|path| std::env::split_paths(&path).any(|p| p.join(name).is_file()));
-    let mut others = folders.iter().map(|f| Path::new(f).join(name));
-    match cfg!(target_os = "macos") && !is_in_path {
-        true => others.find(|p| p.is_file()).unwrap_or_else(|| name.into()),
-        false => name.into(),
-    }
-}
-
 /// What a program writes about a file
 fn output(name: &str, before: &[&str], path: &Path, after: &[&str]) -> Result<Vec<u8>, String> {
     let failed = |e: std::io::Error| match e.kind() {
         std::io::ErrorKind::NotFound => format!("{name} isn't installed"),
+        std::io::ErrorKind::TimedOut => format!("{name} takes too long"),
         _ => format!("can't run {name}: {e}"),
     };
     // A name that begins with a dash or `http:` isn't an option or an address.
     let path = std::path::absolute(path).map_err(failed)?;
-    let mut child = Command::new(program(name))
-        .args(before)
-        .arg(path)
-        .args(after)
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(failed)?;
-    let mut output = child.stdout.take().ok_or("it has no output")?;
-    let reader = std::thread::spawn(move || {
-        let mut data = Vec::new();
-        output.by_ref().take(MAX_FILE).read_to_end(&mut data)?;
-        std::io::Result::Ok(data)
-    });
-    let start = Instant::now();
-    let mut is_late = false;
-    loop {
-        match child.try_wait() {
-            Ok(None) if start.elapsed() < PATIENCE => {
-                std::thread::sleep(Duration::from_millis(10));
-            }
-            Ok(Some(_)) => break,
-            _ => {
-                is_late = true;
-                let _ = child.kill();
-                let _ = child.wait();
-                break;
-            }
-        }
-    }
-    let data = reader.join().map_err(|_| format!("{name} failed"))?;
-    match is_late {
-        true => Err(format!("{name} takes too long")),
-        false => data.map_err(failed),
-    }
+    // It is looked for by its name if we don't know where it is, so that the error says that it isn't there.
+    let program = byo_kit::component::program(name).unwrap_or_else(|| name.into());
+    let mut command = Command::new(program);
+    command.args(before).arg(path).args(after);
+    let done = programs::run(&mut command, PATIENCE).map_err(failed)?;
+    Ok(done.output)
 }
 
 /// Where a thumbnail is, as in the thumbnail specification of freedesktop.org.
@@ -401,10 +360,7 @@ impl Cache {
         let folder = SHARED.iter().find(|(s, _)| *s >= size)?.1;
         let modified = std::fs::metadata(path).ok()?.modified().ok()?;
         let modified = modified.duration_since(SystemTime::UNIX_EPOCH).ok()?;
-        let root = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-        let root = root.filter(|r| r.is_absolute());
-        let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(".cache"));
-        let root = root.or_else(home)?.join("thumbnails");
+        let root = byo_kit::folders::cache().join("thumbnails");
         // No pictures of these pictures
         if path.starts_with(&root) {
             return None;

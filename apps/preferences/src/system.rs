@@ -26,14 +26,6 @@ fn setting(id: &str, label: &str, name: &str, options: &str, settings: &Settings
     });
 }
 
-fn size(bytes: f64) -> String {
-    match bytes / 1e9 {
-        ..100.0 => format!("{:.1} GB", bytes / 1e9),
-        ..1000.0 => format!("{:.0} GB", bytes / 1e9),
-        _ => format!("{:.2} TB", bytes / 1e12),
-    }
-}
-
 /// How everything looks with what is chosen
 fn example(now: &jiff::Zoned) -> String {
     let formats = formats::now();
@@ -229,8 +221,8 @@ impl Hardware {
                 for job in own {
                     let id = local(job);
                     let label = format!("Document from {}", text(job, "user"));
-                    let bytes: f64 = text(job, "size").parse().unwrap_or(0.0);
-                    let note = format!("{:.1} MB", bytes / 1e6);
+                    let bytes: u64 = text(job, "size").parse().unwrap_or(0);
+                    let note = formats::bytes(bytes);
                     row(id, &label, &note, page, |page| {
                         button(&format!("cancel-{id}"), "Cancel Printing", "ghost", page);
                     });
@@ -285,7 +277,11 @@ impl Hardware {
                         val("label", text(disk, "name")),
                         val(
                             "detail",
-                            format!("{} available of {}", size(free), size(all)),
+                            format!(
+                                "{} available of {}",
+                                formats::bytes(free as u64),
+                                formats::bytes(all as u64)
+                            ),
                         ),
                         val(
                             "value",
@@ -327,7 +323,7 @@ impl Hardware {
                 let disks = self.all("storage");
                 let disk = disks.iter().find(|d| is(d, "system")).or(disks.first());
                 let free = disk.and_then(|d| text(d, "free").parse().ok());
-                free.map(|free| format!("{} available", size(free)))
+                free.map(|free| format!("{} available", formats::bytes(free)))
             }
             "clock" => self.first("system-clock").map(|clock| {
                 let zone = text(clock, "zone").rsplit('/').next();
@@ -483,15 +479,4 @@ pub fn draw_accessibility(look: &[Prop], keys: &[Prop], page: &mut Page) {
             },
         );
     });
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn sizes() {
-        let all = [12.34e9, 512.4e9, 2e12].map(size);
-        assert_eq!(all, ["12.3 GB", "512 GB", "2.00 TB"]);
-    }
 }

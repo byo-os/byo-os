@@ -770,9 +770,7 @@ fn helper() -> Option<PathBuf> {
 
 /// The prefixes that exist, from a setting with one in each line
 pub fn prefixes(setting: &str) -> Vec<PathBuf> {
-    let home = std::env::var_os("HOME")
-        .map(PathBuf::from)
-        .unwrap_or_default();
+    let home = byo_kit::folders::home();
     let paths = setting.lines().map(|line| match line.strip_prefix("~/") {
         Some(rest) => home.join(rest),
         None => PathBuf::from(line),

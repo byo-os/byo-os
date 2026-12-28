@@ -2,6 +2,9 @@
 
 use std::fs::read_to_string;
 use std::process::Command;
+use std::time::Duration;
+
+use byo_kit::programs;
 
 /// What something is called, and what it is, if anyone knows
 type Fact = (&'static str, Option<String>);
@@ -25,11 +28,10 @@ pub fn facts() -> Facts {
             "kern.osproductversion",
             "kern.osrelease",
         ];
-        let answer = Command::new("/usr/sbin/sysctl").args(names).output();
-        mac(&answer.map_or_else(
-            |_| String::new(),
-            |a| String::from_utf8_lossy(&a.stdout).into(),
-        ))
+        // Even if it doesn't know one of them, it says the others.
+        let mut sysctl = Command::new("/usr/sbin/sysctl");
+        let answer = programs::run(sysctl.args(names), Duration::from_secs(5));
+        mac(&answer.map_or(String::new(), |a| a.text()))
     } else {
         linux()
     };

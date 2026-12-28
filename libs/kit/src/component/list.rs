@@ -7,7 +7,7 @@ use std::sync::LazyLock;
 use toml::{Table, Value};
 
 use super::{Component, Download, Manager, Package, program};
-use crate::folders;
+use crate::{folders, formats};
 
 macro_rules! files {
     ($($name:literal),* $(,)?) => {
@@ -364,7 +364,7 @@ fn read_download(table: &Table, of: &mut Entry) -> Read<()> {
             of.there = to;
             of.files = vec![to].leak();
             if of.component.size.is_empty() {
-                of.component.size = leak(&megabytes(bytes));
+                of.component.size = leak(&formats::bytes(bytes));
             }
             ("files", arguments)
         }
@@ -408,17 +408,6 @@ fn file_arguments(to: &'static str, files: &[Value]) -> Read<(&'static [&'static
     arguments.extend(all);
     let arguments: &'static [&'static str] = arguments.leak();
     Ok((arguments, sum))
-}
-
-/// Such as `1.3 MB` or `80 MB`
-pub fn megabytes(bytes: u64) -> String {
-    let mega = bytes as f64 / 1e6;
-    match mega {
-        1000.0.. => format!("{:.1} GB", mega / 1000.0),
-        10.0.. => format!("{mega:.0} MB"),
-        0.1.. => format!("{mega:.1} MB"),
-        _ => format!("{:.0} KB", (bytes as f64 / 1e3).ceil()),
-    }
 }
 
 #[cfg(test)]
@@ -616,9 +605,7 @@ mod tests {
     }
 
     #[test]
-    fn sizes() {
-        let all = [900, 1_300_000, 80_687_359, 2_340_000_000].map(megabytes);
-        assert_eq!(all, ["1 KB", "1.3 MB", "81 MB", "2.3 GB"]);
+    fn what_can_be_in_a_path() {
         assert!(is_plain("ladybird-") && !is_plain("") && !is_plain("a//b") && !is_plain(".."));
     }
 }

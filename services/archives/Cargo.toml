@@ -6,7 +6,7 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-kit.workspace = true
+byo-kit = { workspace = true, features = ["watch"] }
 bzip2 = "0.6"
 chardetng = "0.1"
 crc32fast = "1"
@@ -15,7 +15,6 @@ flate2 = "1"
 jiff = "0.2"
 libloading = "0.8"
 lzma-rust2 = { version = "0.27", default-features = false, features = ["std", "xz"] }
-notify = "8"
 rustix = { version = "1", features = ["fs", "process"] }
 ruzstd = "0.9"
 sevenz-rust2 = { version = "0.30", default-features = false, features = ["aes256", "bzip2", "ppmd"] }

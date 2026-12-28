@@ -20,7 +20,7 @@ use byo_kit::icons::{self, Picture};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::props::get;
 use byo_kit::types::{self, FOLDER};
-use notify::{RecursiveMode, Watcher};
+use byo_kit::watch::Watch;
 
 use defaults::Defaults;
 use desktop::App;
@@ -698,25 +698,17 @@ fn kinds_of(item: &str) -> Vec<String> {
     types::with_parents(kind)
 }
 
-fn watch(sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    let watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        if event.is_ok_and(|e| !e.kind.is_access()) {
-            let _ = sender.send(Input::Changed);
-        }
-    });
-    let mut watcher = watcher
-        .inspect_err(|e| tracing::warn!("can't see changes: {e}"))
-        .ok()?;
+fn watch(sender: Sender<Input>) -> Option<Watch> {
+    let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
     // That of the user has to be there, or else we wouldn't see the first app that is put there.
     let own = types::data_folders().pop();
     if let Some(own) = own {
         let _ = std::fs::create_dir_all(own.join("applications"));
     }
     for folder in types::data_folders() {
-        // Many of these don't exist.
-        let _ = watcher.watch(&folder.join("applications"), RecursiveMode::Recursive);
+        watch.tree(&folder.join("applications"));
     }
-    Some(watcher)
+    Some(watch)
 }
 
 fn main() {

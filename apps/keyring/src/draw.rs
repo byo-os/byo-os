@@ -3,6 +3,7 @@
 use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
@@ -136,7 +137,7 @@ pub fn all(keyring: &mut Keyring, page: &mut Page) {
     }
     let place = Part::new("view", name, |id, page| {
         let class = match id {
-            "empty" => "w-full h-full flex-col items-center justify-center gap-3 p-6",
+            "empty" => "w-full h-full flex-col",
             _ => "w-full max-w-2xl mx-auto self-start flex-col gap-3 px-6 pt-1 pb-safe-or-6",
         };
         page.view(id, class, |_| ());
@@ -355,50 +356,31 @@ fn stage(keyring: &Keyring) -> (&'static str, Vec<Part>) {
 }
 
 fn empty(keyring: &Keyring) -> Vec<Part> {
-    let text = |id: &'static str, text: &str, class: &str| {
-        Part::new("text", id, |id, page| page.text(id, text, class))
-    };
-    let icon = |name: &str| {
-        Part::new("icon", "empty-icon", |id, page| {
-            let props = [
-                val("name", name),
-                val("size", "64"),
-                val("class", "opacity-60"),
-            ];
-            page.put("icon", id, &props);
-        })
-    };
-    let big = "text-lg font-semibold text-fg text-center";
-    let small = "text-sm text-fg-muted text-center max-w-sm";
     if keyring.service.is_none() {
         return Vec::new();
     }
-    match keyring.current() {
-        None => vec![
-            icon("sf:key.fill fd:dialog-password"),
-            text("empty-title", "Keep your passwords in one place", big),
-            text(
-                "empty-note",
+    let key = "sf:key.fill fd:dialog-password";
+    let empty = match keyring.current() {
+        None => Empty::new("Keep your passwords in one place")
+            .icon(key)
+            .note(
                 "Your passwords are kept in an encrypted file on this computer that only you can \
                  unlock. Other apps that support KeePass files can use it, too.",
-                small,
-            ),
-            button("vault", "Create Vault", "primary", false),
-            button("add", "Open Existing File…", "ghost", false),
-        ],
-        Some(vault) if vault.is_locked => vec![
-            icon("sf:lock.fill fd:dialog-password"),
-            text("empty-title", &format!("“{}” is locked", vault.label), big),
-            button("unlock", "Unlock", "primary", false),
-        ],
-        Some(_) if keyring.entries.is_empty() && keyring.text.is_empty() => vec![
-            icon("sf:key.fill fd:dialog-password"),
-            text("empty-title", "No Passwords", big),
-            button("new-too", "New Password", "primary", false),
-            button("import", "Import Passwords…", "ghost", false),
-        ],
-        Some(_) => vec![text("empty-note", "No Password Selected", small)],
-    }
+            )
+            .button("do-vault", "Create Vault", "primary")
+            .button("do-add", "Open Existing File…", "ghost"),
+        Some(vault) if vault.is_locked => Empty::new(format!("“{}” is locked", vault.label))
+            .icon("sf:lock.fill fd:dialog-password")
+            .button("do-unlock", "Unlock", "primary"),
+        Some(_) if keyring.entries.is_empty() && keyring.text.is_empty() => {
+            Empty::new("No Passwords")
+                .icon(key)
+                .button("do-new-too", "New Password", "primary")
+                .button("do-import", "Import Passwords…", "ghost")
+        }
+        Some(_) => Empty::new("No Password Selected"),
+    };
+    vec![empty.part("nothing")]
 }
 
 /// Digits and symbols look different, so that nobody mistakes them for letters.

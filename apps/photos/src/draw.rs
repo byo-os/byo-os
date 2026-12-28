@@ -3,6 +3,8 @@
 use std::path::Path;
 
 use byo::Prop;
+use byo_kit::empty::Empty;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{form, share, split, titles};
@@ -457,7 +459,7 @@ fn tools_of_one(app: &App) -> Vec<Part> {
     };
     let mut info = Vec::new();
     flag_if(&mut info, "selected", app.has_info);
-    let detail = photo.taken.strftime("%H:%M").to_string();
+    let detail = photo.taken.strftime(&formats::shown("%H:%M")).to_string();
     let mut all = vec![
         tool("back", BACK, "Back", &[flag("always")]),
         titles::item("w", Some(&photo.path), &words::day(photo.taken), &detail),
@@ -572,28 +574,11 @@ fn notice(app: &App) -> Option<Part> {
 
 fn empty(app: &App) -> Part {
     let nothing = app.nothing();
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full flex-1 min-h-0 flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            icon("nothing-icon", PHOTOS, "56", "opacity-50", page);
-            page.text(
-                "nothing-title",
-                nothing.title,
-                "text-base font-semibold text-fg text-center",
-            );
-            if !nothing.text.is_empty() {
-                let class = "text-sm text-fg-muted text-center max-w-sm";
-                page.text("nothing-text", nothing.text, class);
-            }
-            if !nothing.buttons.is_empty() {
-                page.view("nothing-buttons", "flex-row gap-2", |page| {
-                    for (name, label) in nothing.buttons {
-                        button(&format!("do-{name}"), label, "", page);
-                    }
-                });
-            }
-        });
-    })
+    let mut empty = Empty::new(nothing.title).icon(PHOTOS).note(nothing.text);
+    for (name, label) in nothing.buttons {
+        empty = empty.button(&format!("do-{name}"), label, "");
+    }
+    empty.part("nothing")
 }
 
 /// There is nothing to see, and what one can do about it.
@@ -849,7 +834,7 @@ fn info(
     });
     let mut file = Vec::new();
     file.extend(size.map(|(w, h)| ("Dimensions", format!("{w} × {h}"))));
-    file.push(("Size", words::size(photo.size)));
+    file.push(("Size", formats::bytes(photo.size)));
     file.extend(photo.length.map(|l| ("Duration", words::length(l))));
     let folder = photo.path.parent().map(|f| shorten(&name_of(f), 24));
     file.extend(folder.map(|f| ("Folder", f)));

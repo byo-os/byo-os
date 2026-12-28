@@ -72,34 +72,6 @@ impl Line {
     }
 }
 
-/// `"0-4 7"`, or `all`
-pub fn read_ranges(text: &str, count: usize) -> Vec<usize> {
-    if text == "all" {
-        return (0..count).collect();
-    }
-    let read = |part: &str| {
-        let (from, to) = part.split_once('-').unwrap_or((part, part));
-        let (from, to): (usize, usize) = (from.parse().ok()?, to.parse().ok()?);
-        Some(from..to.saturating_add(1).min(count))
-    };
-    text.split_whitespace().filter_map(read).flatten().collect()
-}
-
-pub fn show_ranges(all: &[usize]) -> String {
-    let mut ranges: Vec<(usize, usize)> = Vec::new();
-    for i in all {
-        match ranges.last_mut() {
-            Some((_, last)) if *last + 1 == *i => *last = *i,
-            _ => ranges.push((*i, *i)),
-        }
-    }
-    let show = |(from, to): &(usize, usize)| match from == to {
-        true => from.to_string(),
-        false => format!("{from}-{to}"),
-    };
-    ranges.iter().map(show).collect::<Vec<_>>().join(" ")
-}
-
 /// Short for a list: the time today, a day in this year, or else with the year
 pub fn short_date(seconds: i64, now: &Zoned) -> String {
     let Some(date) = zoned(seconds, now.time_zone()) else {
@@ -128,14 +100,6 @@ pub fn long_date(seconds: i64, zone: &TimeZone) -> String {
 fn zoned(seconds: i64, zone: &TimeZone) -> Option<Zoned> {
     let at = Timestamp::from_second(seconds).ok()?;
     (seconds > 0).then(|| at.to_zoned(zone.clone()))
-}
-
-pub fn size(bytes: u64) -> String {
-    match bytes {
-        0..1000 => format!("{bytes} bytes"),
-        1000..1_000_000 => format!("{} kB", bytes.div_ceil(1000)),
-        _ => format!("{:.1} MB", bytes as f64 / 1e6),
-    }
 }
 
 /// What a `mailto:` link wants. Only what is harmless counts: nothing can attach files or send anything.
@@ -363,10 +327,6 @@ mod tests {
             long_date(at("2026-12-24T09:05Z"), now.time_zone()),
             "Thursday, 24 December 2026 at 09:05"
         );
-        assert_eq!(
-            (size(5), size(1001), size(2_340_000)),
-            ("5 bytes".into(), "2 kB".into(), "2.3 MB".into())
-        );
     }
 
     #[test]
@@ -441,10 +401,6 @@ mod tests {
 
     #[test]
     fn selections() {
-        assert_eq!(read_ranges("0-1 4", 9), [0, 1, 4]);
-        assert_eq!(read_ranges("all", 2), [0, 1]);
-        assert_eq!(read_ranges("5-99999999999", 7), [5, 6]);
-        assert_eq!(show_ranges(&[0, 1, 4]), "0-1 4");
         assert_eq!(read_own("byo-mail:message/a1-5"), Some(("message", "a1-5")));
         assert_eq!(read_own("byo-mail:outbox"), Some(("outbox", "")));
     }

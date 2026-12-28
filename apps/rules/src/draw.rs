@@ -1,5 +1,7 @@
 //! What the window looks like.
 
+use byo_kit::empty::Empty;
+use byo_kit::find::simplify;
 use byo_kit::form;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{flag, val};
@@ -331,17 +333,11 @@ fn notice(app: &App) -> Vec<Part> {
 
 /// Something in the middle of an empty page
 pub fn empty(title: &str, more: &str) -> Part {
-    Part::new("view", "empty", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-1 p-6";
-        page.view(id, class, |page| {
-            let class = "text-sm text-fg-muted text-center";
-            page.text("empty-title", title, class);
-            if !more.is_empty() {
-                let class = "text-xs text-fg-faint text-center max-w-80";
-                page.text("empty-more", more, class);
-            }
-        });
-    })
+    Empty::new(title).note(more).part("empty")
+}
+
+pub fn loading() -> Part {
+    Empty::line("Loading…").part("empty")
 }
 
 fn middle(app: &mut App, page: &mut Page) {
@@ -349,7 +345,7 @@ fn middle(app: &mut App, page: &mut Page) {
         return network_draw::middle(app, page);
     }
     let nothing = match (&app.report, &app.place) {
-        (None, _) if app.trouble.is_none() => Some(empty("Loading…", "")),
+        (None, _) if app.trouble.is_none() => Some(loading()),
         (None, _) => Some(empty("No Rules", "")),
         (_, Place::Activity) if app.shown.is_empty() => Some(match app.query.trim() {
             "" => empty("No Activity", "Actions that rules block appear here."),
@@ -405,7 +401,7 @@ fn source(from: &Source) -> (String, String) {
 fn rules(app: &App) -> Vec<Part> {
     let groups = app.groups();
     let mut all = vec![head(app)];
-    let words = app.query.to_lowercase();
+    let words = simplify(&app.query);
     let mut has_any = false;
     for (n, (from, lines)) in groups.iter().enumerate() {
         let lines: Vec<&Line> = lines.iter().filter(|l| finds(&l.rule, &words)).collect();
@@ -441,7 +437,7 @@ fn rules(app: &App) -> Vec<Part> {
 
 /// Whether a rule has all of what someone searches for in it, also in words
 pub fn finds(rule: &str, words: &str) -> bool {
-    let all = format!("{rule} {}", Pieces::read(rule).sentence()).to_lowercase();
+    let all = simplify(&format!("{rule} {}", Pieces::read(rule).sentence()));
     words.split_whitespace().all(|w| all.contains(w))
 }
 
@@ -651,7 +647,9 @@ pub fn when(at: i64) -> String {
     let time = jiff::Timestamp::from_second(at).ok();
     let zone = jiff::tz::TimeZone::system();
     time.map_or(String::new(), |t| {
-        t.to_zoned(zone).strftime("%H:%M:%S").to_string()
+        t.to_zoned(zone)
+            .strftime(&byo_kit::formats::shown("%H:%M:%S"))
+            .to_string()
     })
 }
 

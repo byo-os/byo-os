@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{form, split};
@@ -215,15 +216,13 @@ pub fn state_of(computer: &Computer) -> &'static str {
 
 fn content(app: &App) -> Vec<Part> {
     if !app.is_there {
-        return vec![nothing("The remote apps service isn’t running", "", None)];
+        return vec![nothing("The remote apps service isn’t running").part("nothing")];
     }
     let Some(computer) = app.computer() else {
-        let more = "Add a computer to use its apps and files over SSH.";
-        return vec![nothing(
-            "No Computers",
-            more,
-            Some(("do-add", "Add Computer…")),
-        )];
+        let nothing = nothing("No Computers")
+            .note("Add a computer to use its apps and files over SSH.")
+            .button("do-add", "Add Computer…", "primary");
+        return vec![nothing.part("nothing")];
     };
     let mut all = vec![head(computer)];
     let running: Vec<&Running> = app.running_here().collect();
@@ -235,36 +234,14 @@ fn content(app: &App) -> Vec<Part> {
     if !entries.is_empty() {
         all.push(apps(computer, entries));
     } else if is_connected(computer) && computer.helper == "installed" {
-        all.push(nothing(
-            "No Apps",
-            "Only apps that work with BYO/OS are shown.",
-            None,
-        ));
+        let nothing = nothing("No Apps").note("Only apps that work with BYO/OS are shown.");
+        all.push(nothing.part("nothing"));
     }
     all
 }
 
-/// Something in the middle, with a button if there is something to do
-fn nothing(text: &str, more: &str, action: Option<(&str, &str)>) -> Part {
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            let props = [
-                val("name", COMPUTER),
-                val("size", "56"),
-                val("class", "opacity-50"),
-            ];
-            page.put("icon", "nothing-icon", &props);
-            page.text("nothing-text", text, "text-sm text-fg text-center");
-            if !more.is_empty() {
-                let class = "text-xs text-fg-muted text-center max-w-sm";
-                page.text("nothing-more", more, class);
-            }
-            if let Some((id, label)) = action {
-                button(id, label, "", "", page);
-            }
-        });
-    })
+fn nothing(title: &str) -> Empty {
+    Empty::new(title).icon(COMPUTER)
 }
 
 fn head(computer: &Computer) -> Part {

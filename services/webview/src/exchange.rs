@@ -183,8 +183,8 @@ pub fn chosen_files(paths: &str) -> Vec<Value> {
 }
 
 pub fn downloads_folder() -> PathBuf {
-    let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
-    std::env::var_os("XDG_DOWNLOAD_DIR").map_or_else(|| home.join("Downloads"), PathBuf::from)
+    let usual = || byo_kit::folders::home().join("Downloads");
+    std::env::var_os("XDG_DOWNLOAD_DIR").map_or_else(usual, PathBuf::from)
 }
 
 /// Whatever we don't do needs an answer, too, as something waits for that.

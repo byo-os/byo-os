@@ -1,6 +1,8 @@
 //! Changes to partitions, which are only collected at first. Each is checked against what the disk would look
 //! like after those before it, and all of them again right before they are done.
 
+use byo_kit::formats;
+
 use crate::model::{Disk, Format, MBR_END, Part, Scheme, Volume, align_down, align_up};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -230,8 +232,8 @@ impl Plan {
                     true => Ok(()),
                     false => Err(format!(
                         "The size must be between {} and {}.",
-                        crate::words::size(least),
-                        crate::words::size(most)
+                        formats::bytes(least),
+                        formats::bytes(most)
                     )),
                 }
             }
@@ -274,14 +276,13 @@ pub fn needs_gpt(format: &Format) -> String {
 
 /// Whether a file system can have this size
 pub fn check_size(size: u64, format: &Format) -> Result<(), String> {
-    use crate::words;
     if size < format.least {
-        let least = words::size(format.least);
+        let least = formats::bytes(format.least);
         return Err(format!("{} requires at least {least}.", format.label));
     }
     // The end of a disk can be a bit before that.
     if size > format.most {
-        let most = words::size(MBR_END.min(format.most));
+        let most = formats::bytes(MBR_END.min(format.most));
         return Err(format!("{} can have up to {most}.", format.label));
     }
     Ok(())

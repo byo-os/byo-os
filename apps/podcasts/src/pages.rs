@@ -4,6 +4,7 @@ use std::path::PathBuf;
 
 use byo_feeds::Item;
 use byo_feeds::transcript::Line;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{form, formats};
@@ -150,34 +151,9 @@ fn button(id: &str, label: &str, variant: &str, page: &mut Page) {
     page.put("button", id, &props);
 }
 
-/// Something in the middle of an empty page, with a button if there is something to do
-fn nothing(
-    p: &str,
-    (icon, text, more): (&str, &str, &str),
-    action: Option<(&str, &str)>,
-    page: &mut Page,
-) {
-    let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
-    page.view(&format!("{p}-nothing"), class, |page| {
-        let props = [
-            val("name", icon),
-            val("size", "56"),
-            val("class", "opacity-50"),
-        ];
-        page.put("icon", &format!("{p}-nothing-icon"), &props);
-        page.text(
-            &format!("{p}-nothing-text"),
-            text,
-            "text-sm text-fg text-center",
-        );
-        if !more.is_empty() {
-            let class = "text-xs text-fg-muted text-center max-w-sm";
-            page.text(&format!("{p}-nothing-more"), more, class);
-        }
-        if let Some((name, label)) = action {
-            button(&format!("{p}-do-{name}"), label, "", page);
-        }
-    });
+/// An empty page of the pane `p`
+fn nothing(p: &str, icon: &str, nothing: Empty, page: &mut Page) {
+    nothing.icon(icon).draw(&format!("{p}-nothing"), page);
 }
 
 /// How much of something is left, or how long it is
@@ -216,8 +192,8 @@ fn progress(app: &App, number: u64) -> (String, Option<f64>, &'static str) {
     };
     let count = download.files.len();
     let how_much = match (count, download.total) {
-        (1, 0) => words::size(download.done),
-        (1, total) => format!("{} of {}", words::size(download.done), words::size(total)),
+        (1, 0) => formats::bytes(download.done),
+        (1, total) => formats::part(download.done, total),
         (count, _) => format!("{} of {count} files", download.at),
     };
     match &download.state {
@@ -478,12 +454,12 @@ pub fn draw(app: &App, pane: &Pane, numbers: &mut Numbers) -> Part {
                 }
                 match pane.list.is_empty() {
                     true => {
-                        let text = if app.busy.contains(number) {
-                            "Loading…"
+                        let empty = if app.busy.contains(number) {
+                            Empty::line("Loading…")
                         } else {
-                            "No Episodes"
+                            Empty::new("No Episodes")
                         };
-                        nothing(&p, (PODCASTS, text, ""), None, page);
+                        nothing(&p, PODCASTS, empty, page);
                     }
                     false => put_list(app, pane, page),
                 }
@@ -505,37 +481,34 @@ pub fn draw(app: &App, pane: &Pane, numbers: &mut Numbers) -> Part {
 
 fn empty(app: &App, p: &str, view: &View, page: &mut Page) {
     let has_shows = !app.library.shows().is_empty();
-    let follow = Some(("follow", "Follow a Podcast"));
     match view {
         View::Books => {
             let folder = app.books_folder();
             let folder = folder.file_name().unwrap_or_default().to_string_lossy();
             let more =
                 format!("Put audiobooks into the folder “{folder}”, or open them from elsewhere.");
-            let text = if app.is_scanning {
-                "Loading…"
+            let empty = if app.is_scanning {
+                Empty::line("Loading…")
             } else {
-                "No Audiobooks"
+                Empty::new("No Audiobooks").note(more)
             };
-            nothing(
-                p,
-                (BOOKS, text, &more),
-                Some(("open", "Open Audiobook…")),
-                page,
-            );
+            let empty = empty.button(&format!("{p}-do-open"), "Open Audiobook…", "primary");
+            nothing(p, BOOKS, empty, page);
         }
-        View::Downloads => nothing(p, (DOWNLOADS, "No Downloads", ""), None, page),
+        View::Downloads => nothing(p, DOWNLOADS, Empty::new("No Downloads"), page),
         View::Latest if has_shows => {
-            let text = if app.busy.is_empty() {
-                "No Episodes"
+            let empty = if app.busy.is_empty() {
+                Empty::new("No Episodes")
             } else {
-                "Loading…"
+                Empty::line("Loading…")
             };
-            nothing(p, (PODCASTS, text, ""), None, page);
+            nothing(p, PODCASTS, empty, page);
         }
         _ => {
-            let more = "New episodes of the podcasts you follow appear here.";
-            nothing(p, (PODCASTS, "No Podcasts", more), follow, page);
+            let empty = Empty::new("No Podcasts")
+                .note("New episodes of the podcasts you follow appear here.")
+                .button(&format!("{p}-do-follow"), "Follow a Podcast", "primary");
+            nothing(p, PODCASTS, empty, page);
         }
     }
 }
@@ -607,7 +580,7 @@ fn queue(app: &App, p: &str, numbers: &mut Numbers, page: &mut Page) {
     if all.is_empty() {
         let more = "Add episodes from their menu. They play one after the other.";
         let icon = "sf:list.bullet fd:view-list";
-        return nothing(p, (icon, "Nothing Up Next", more), None, page);
+        return nothing(p, icon, Empty::new("Nothing Up Next").note(more), page);
     }
     let ids = all
         .iter()
@@ -693,12 +666,8 @@ fn play_button(app: &App, p: &str, what: &What, is_begun: bool, page: &mut Page)
 
 fn episode(app: &App, p: &str, id: &str, page: &mut Page) {
     let Some((show, item)) = app.library.find(id) else {
-        return nothing(
-            p,
-            (PODCASTS, "This episode is no longer available", ""),
-            None,
-            page,
-        );
+        let empty = Empty::new("This episode is no longer available");
+        return nothing(p, PODCASTS, empty, page);
     };
     let what = What::Episode(id.to_owned());
     let mark = app.library.mark(id);
@@ -912,12 +881,8 @@ fn show_transcript(app: &App, p: &str, id: &str, page: &mut Page) {
 
 fn book(app: &App, p: &str, path: &str, page: &mut Page) {
     let Some(book) = app.books.find(path) else {
-        return nothing(
-            p,
-            (BOOKS, "This audiobook is no longer available", ""),
-            None,
-            page,
-        );
+        let empty = Empty::new("This audiobook is no longer available");
+        return nothing(p, BOOKS, empty, page);
     };
     let what = What::Book(path.to_owned());
     let mark = app.books.mark(path);

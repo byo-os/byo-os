@@ -359,34 +359,6 @@ impl View<'_> {
     }
 }
 
-/// Indexes as lists have them: `0-4 7`
-pub fn ranges(indexes: &[usize]) -> String {
-    let mut ranges: Vec<(usize, usize)> = Vec::new();
-    for index in indexes {
-        match ranges.last_mut() {
-            Some((_, last)) if *last + 1 == *index => *last = *index,
-            _ => ranges.push((*index, *index)),
-        }
-    }
-    let show = |(first, last): &(usize, usize)| match first == last {
-        true => first.to_string(),
-        false => format!("{first}-{last}"),
-    };
-    ranges.iter().map(show).collect::<Vec<_>>().join(" ")
-}
-
-pub fn parse_ranges(text: &str, count: usize) -> Vec<usize> {
-    if text == "all" {
-        return (0..count).collect();
-    }
-    let parts = text.split_whitespace().filter_map(|part| {
-        let (first, last) = part.split_once('-').unwrap_or((part, part));
-        let last = last.parse::<usize>().ok()?.min(count.checked_sub(1)?);
-        Some(first.parse().ok()?..=last)
-    });
-    parts.flatten().collect()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -576,15 +548,5 @@ mod tests {
         assert_eq!(update(&processes), before);
         processes[4].weight = 7.0;
         assert_eq!(update(&processes)[..3], ["web-page", "notes", "web"]);
-    }
-
-    #[test]
-    fn indexes() {
-        assert_eq!(ranges(&[0, 1, 2, 7]), "0-2 7");
-        assert_eq!(ranges(&[]), "");
-        assert_eq!(parse_ranges("0-2 7", 8), [0, 1, 2, 7]);
-        assert_eq!(parse_ranges("1-99", 3), [1, 2]);
-        assert_eq!(parse_ranges("all", 2), [0, 1]);
-        assert_eq!(parse_ranges("3", 0), [0usize; 0]);
     }
 }

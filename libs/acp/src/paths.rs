@@ -1,8 +1,8 @@
 //! Which files an agent may have without anyone being asked.
 
 use std::fs::{self, File};
-use std::io::{self, Read, Write};
-use std::os::unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt};
+use std::io::{self, Read};
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Component, Path, PathBuf};
 
 /// Larger files aren't text that anyone works with.
@@ -95,10 +95,11 @@ pub fn place(folder: &Path, path: &Path) -> io::Result<Place> {
     })
 }
 
-fn open(options: &mut fs::OpenOptions, path: &Path) -> io::Result<File> {
+fn open(path: &Path) -> io::Result<File> {
     // The path was looked at already, so a link there now is a new one.
-    let options = options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
-    let file = options.open(path)?;
+    let mut options = File::options();
+    options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
+    let file = options.read(true).open(path)?;
     match file.metadata()?.is_file() {
         true => Ok(file),
         false => Err(io::Error::other("it isn’t a file")),
@@ -108,7 +109,7 @@ fn open(options: &mut fs::OpenOptions, path: &Path) -> io::Result<File> {
 /// The text of a file, or some of its lines. `line` is the first one, from 1.
 pub fn read(path: &Path, line: Option<u64>, limit: Option<u64>) -> io::Result<String> {
     let mut data = Vec::new();
-    let file = open(File::options().read(true), path)?;
+    let file = open(path)?;
     file.take(LARGEST + 1).read_to_end(&mut data)?;
     if data.len() as u64 > LARGEST {
         return Err(io::Error::other("the file is too large"));
@@ -126,43 +127,15 @@ pub fn read(path: &Path, line: Option<u64>, limit: Option<u64>) -> io::Result<St
 
 /// Write a file so that there is either the old or the new one, whatever happens.
 pub fn write(path: &Path, text: &str) -> io::Result<()> {
-    let folder = path.parent().ok_or(io::ErrorKind::InvalidInput)?;
-    let name = path.file_name().ok_or(io::ErrorKind::InvalidInput)?;
-    fs::create_dir_all(folder)?;
-    let old = match path.symlink_metadata() {
-        Ok(old) if !old.is_file() => return Err(io::Error::other("it isn’t a file")),
-        Ok(old) => Some(old),
-        Err(_) => None,
-    };
-    if old.as_ref().is_some_and(|o| o.permissions().readonly()) {
+    if let Some(folder) = path.parent() {
+        fs::create_dir_all(folder)?;
+    }
+    let old = path.symlink_metadata();
+    if old.is_ok_and(|o| o.permissions().readonly()) {
         return Err(io::Error::other("it can only be read"));
     }
-    // One with several names has to stay the same file.
-    if old.as_ref().is_some_and(|o| o.nlink() > 1) {
-        return open(File::options().write(true).truncate(true), path)?.write_all(text.as_bytes());
-    }
-    let new = folder.join(format!(
-        ".{}.{}.new",
-        name.to_string_lossy(),
-        std::process::id()
-    ));
-    let mode = old.map(|o| o.permissions().mode() & 0o7777);
-    let result = File::options()
-        .write(true)
-        .create_new(true)
-        .open(&new)
-        .and_then(|mut file| {
-            if let Some(mode) = mode {
-                file.set_permissions(fs::Permissions::from_mode(mode))?;
-            }
-            file.write_all(text.as_bytes())?;
-            file.sync_all()
-        })
-        .and_then(|()| fs::rename(&new, path));
-    if result.is_err() {
-        let _ = fs::remove_file(&new);
-    }
-    result
+    // The path was looked at already, so a link there now is a new one.
+    byo_kit::files::write_unlinked(path, text)
 }
 
 /// As people write it, with `~` for the home folder
@@ -223,7 +196,7 @@ pub mod testing {
 
 #[cfg(test)]
 mod tests {
-    use std::os::unix::fs::symlink;
+    use std::os::unix::fs::{PermissionsExt, symlink};
 
     use super::testing::Folder;
     use super::*;
@@ -274,6 +247,8 @@ mod tests {
         assert_eq!(found, Place::Inside(work.join("a")));
         // One that takes the place of a file after it was looked at
         assert!(read(&work.join("file"), None, None).is_err());
+        assert!(write(&work.join("file"), "y").is_err());
+        assert_eq!(fs::read(all.join("secret")).unwrap(), b"x");
     }
 
     #[test]

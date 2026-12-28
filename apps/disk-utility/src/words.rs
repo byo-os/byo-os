@@ -1,32 +1,12 @@
 //! Sizes and sentences for people. See `services/WORDING.md`.
 
+use byo_kit::formats;
 use byo_kit::page::cut;
 
 use crate::guard::What;
 use crate::model::{Disk, Lock, Scheme, Volume, label_of};
 use crate::plan::Change;
 use crate::work::{Act, Op, Outcome};
-
-pub fn size(bytes: u64) -> String {
-    let mut value = bytes as f64;
-    if value < 1000.0 {
-        return format!("{bytes} B");
-    }
-    let mut unit = "";
-    for next in ["kB", "MB", "GB", "TB", "PB"] {
-        // Otherwise, it would be “1000 kB”.
-        if value < 999.95 {
-            break;
-        }
-        value /= 1000.0;
-        unit = next;
-    }
-    let text = match value {
-        v if v < 99.95 => format!("{v:.1}"),
-        v => format!("{v:.0}"),
-    };
-    format!("{} {unit}", text.strip_suffix(".0").unwrap_or(&text))
-}
 
 /// What someone has typed, such as `20`, `1.5 TB` or `500mb`. Without a unit, it is GB.
 pub fn parse_size(text: &str) -> Option<u64> {
@@ -58,7 +38,11 @@ fn name(text: &str) -> String {
 
 /// Which disk it is, so that nobody takes it for another one
 pub fn which(disk: &Disk) -> String {
-    let mut all = vec![name(disk.title()), size(disk.size), disk.device.clone()];
+    let mut all = vec![
+        name(disk.title()),
+        formats::bytes(disk.size),
+        disk.device.clone(),
+    ];
     if !disk.serial.is_empty() {
         all.push(format!("serial number {}", name(&disk.serial)));
     }
@@ -74,8 +58,8 @@ fn content(volume: &Volume) -> String {
         (_, format) => facts.push(label_of(format).to_owned()),
     }
     facts.push(match volume.used {
-        Some(used) => format!("{} of {} used", size(used), size(volume.size)),
-        None => size(volume.size),
+        Some(used) => format!("{} used", formats::part(used, volume.size)),
+        None => formats::bytes(volume.size),
     });
     format!("“{}” ({})", name(volume.title()), facts.join(", "))
 }
@@ -169,20 +153,30 @@ pub fn planned(change: &Change) -> String {
     match change {
         Change::Delete {
             name: n, size: s, ..
-        } => format!("Delete “{}” ({})", name(n), size(*s)),
+        } => format!("Delete “{}” ({})", name(n), formats::bytes(*s)),
         Change::Add {
             size: s,
             format,
             name: n,
             ..
         } => match &**n {
-            "" => format!("Add a partition ({}, {})", format.label, size(*s)),
-            n => format!("Add “{}” ({}, {})", name(n), format.label, size(*s)),
+            "" => format!("Add a partition ({}, {})", format.label, formats::bytes(*s)),
+            n => format!(
+                "Add “{}” ({}, {})",
+                name(n),
+                format.label,
+                formats::bytes(*s)
+            ),
         },
         Change::Resize {
             name: n, from, to, ..
         } => {
-            format!("Resize “{}” from {} to {}", name(n), size(*from), size(*to))
+            format!(
+                "Resize “{}” from {} to {}",
+                name(n),
+                formats::bytes(*from),
+                formats::bytes(*to)
+            )
         }
     }
 }
@@ -275,11 +269,6 @@ mod tests {
 
     #[test]
     fn sizes() {
-        assert_eq!(size(500), "500 B");
-        assert_eq!(size(1_000_000), "1 MB");
-        assert_eq!(size(21_474_836_480), "21.5 GB");
-        assert_eq!(size(500_107_862_016), "500 GB");
-        assert_eq!(size(999_999_999_999), "1 TB");
         assert_eq!(parse_size("20"), Some(20_000_000_000));
         assert_eq!(parse_size(" 1,5 TB "), Some(1_500_000_000_000));
         assert_eq!(parse_size("500mb"), Some(500_000_000));
@@ -305,7 +294,7 @@ mod tests {
         assert_eq!(button, "Restore");
         for part in [
             "Example Stick, 107 GB, /dev/b, serial number S1",
-            "“Name b1” (ext4, 5.4 GB of 21.5 GB used)",
+            "“Name b1” (ext4, 5.4 of 21.5 GB used)",
             "“Name b2” (ext4, 10.7 GB)",
             "unmounted first",
             "can’t undo",

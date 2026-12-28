@@ -14,20 +14,24 @@ pub fn draw(document: &[u8], size: u32) -> Result<Picture, String> {
 
 #[cfg(not(target_os = "macos"))]
 pub fn page(path: &std::path::Path, size: u32, number: u32) -> Result<Picture, String> {
-    use std::process::{Command, Stdio};
+    use std::process::Command;
+    use std::time::Duration;
+
+    use byo_kit::programs;
     // A name with a dash at its start would be an option.
     let path = std::path::absolute(path).map_err(|e| e.to_string())?;
     let (number, size) = (number.to_string(), size.to_string());
-    let output = Command::new("pdftoppm")
-        .args(["-png", "-singlefile", "-f", &number, "-l", &number])
-        .args(["-scale-to", &size])
-        .arg(path)
-        .stdin(Stdio::null())
-        .output()
-        .map_err(|_| "Showing PDFs requires “pdftoppm”, which is part of Poppler".to_owned())?;
-    let picture = byo_kit::icons::decode(&output.stdout, u32::MAX);
+    let mut command = Command::new("pdftoppm");
+    command.args(["-png", "-singlefile", "-f", &number, "-l", &number]);
+    command.args(["-scale-to", &size]).arg(path);
+    let done = programs::run(&mut command, Duration::from_secs(30));
+    let done = done.map_err(|e| match e.kind() {
+        std::io::ErrorKind::TimedOut => "This page can’t be shown",
+        _ => "Showing PDFs requires “pdftoppm”, which is part of Poppler",
+    })?;
+    let picture = byo_kit::icons::decode(&done.output, u32::MAX);
     picture
-        .filter(|_| output.status.success())
+        .filter(|_| done.is_right())
         .ok_or_else(|| "This page can’t be shown".into())
 }
 

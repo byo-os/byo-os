@@ -12,7 +12,7 @@ use byo::protocol::ResponseKind;
 use byo::screens::{Screens, is_phone};
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::folders;
+use byo_kit::folders::{self, home};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has, number};
@@ -215,10 +215,6 @@ struct Desktop {
     places: Vec<PathBuf>,
     /// The menus as they were drawn
     menus: Vec<u8>,
-}
-
-fn home() -> PathBuf {
-    std::env::var_os("HOME").map_or("/".into(), PathBuf::from)
 }
 
 fn expand(path: &str) -> PathBuf {

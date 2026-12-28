@@ -1,9 +1,11 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::letters::Sections;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
+use byo_kit::ranges;
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
@@ -288,7 +290,7 @@ impl Drawn {
 
     fn people_list(&mut self, contacts: &Contacts, page: &mut Page) {
         let count = contacts.rows.len();
-        let selected = card::show_ranges(&contacts.at());
+        let selected = ranges::show(&contacts.at());
         let mut sections = Sections::default();
         for (i, row) in contacts.rows.iter().enumerate() {
             if let Row::Heading(letter) = row {
@@ -621,14 +623,8 @@ fn paper(contacts: &Contacts) -> Part {
 }
 
 fn nothing(text: &str) -> Part {
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            let name = "sf:person.crop.circle fd:x-office-address-book";
-            icon("nothing-icon", name, "56", "opacity-50", page);
-            page.text("nothing-text", text, "text-sm text-fg-muted text-center");
-        });
-    })
+    let nothing = Empty::new(text).icon("sf:person.crop.circle fd:x-office-address-book");
+    nothing.part("nothing")
 }
 
 fn several(contacts: &Contacts) -> Part {

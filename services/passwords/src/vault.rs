@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 use std::io::Write;
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
 use base64::Engine;
@@ -368,8 +368,7 @@ impl Vault {
         let path = self.path.canonicalize().unwrap_or(self.path.clone());
         let folder = path.parent().unwrap_or(Path::new("."));
         if !folder.exists() {
-            let mut builder = std::fs::DirBuilder::new();
-            builder.recursive(true).mode(0o700).create(folder)?;
+            byo_kit::folders::make_private(folder)?;
         }
         let name = path.file_name().unwrap_or_default().to_string_lossy();
         let new = folder.join(format!(".{name}.new"));

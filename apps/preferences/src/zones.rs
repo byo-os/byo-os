@@ -2,6 +2,8 @@
 
 use std::sync::OnceLock;
 
+use byo_kit::find::simplify;
+
 const FOLDER: &str = "/usr/share/zoneinfo";
 
 #[derive(Debug, PartialEq)]
@@ -88,13 +90,13 @@ pub fn search(query: &str, most: usize) -> Vec<(usize, &'static Zone)> {
 }
 
 fn find<'a>(all: &'a [Zone], query: &str, most: usize) -> Vec<(usize, &'a Zone)> {
-    let query = query.trim().to_lowercase();
+    let query = simplify(query.trim());
     let fits = |zone: &Zone| {
-        let text = format!("{} {} {}", zone.city, zone.country, zone.name).to_lowercase();
+        let text = simplify(&format!("{} {} {}", zone.city, zone.country, zone.name));
         query.split_whitespace().all(|word| text.contains(word))
     };
     let mut found: Vec<_> = all.iter().enumerate().filter(|(_, z)| fits(z)).collect();
-    found.sort_by_key(|(_, z)| !z.city.to_lowercase().starts_with(&query));
+    found.sort_by_key(|(_, z)| !simplify(&z.city).starts_with(&query));
     found.truncate(most);
     found
 }

@@ -731,7 +731,7 @@ impl Screen {
                 .insert(person.user.clone(), session.id.clone().into());
         }
         let text = serde_json::Value::from(self.chosen.clone()).to_string();
-        if let Err(e) = std::fs::write(memory, text) {
+        if let Err(e) = byo_kit::files::write(memory, text) {
             tracing::warn!("can't remember who it was: {e}");
         }
     }
@@ -870,7 +870,7 @@ impl Screen {
             .filter(|_| !self.is_light)
             .or(set("wallpaper"));
         let path = path.map(|p| match p.strip_prefix("~/") {
-            Some(rest) => PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(rest),
+            Some(rest) => byo_kit::folders::home().join(rest),
             None => p.into(),
         });
         let wall = Wall {

@@ -9,7 +9,7 @@ aes = "0.8"
 argon2 = "0.5"
 base64 = "0.22"
 byo.workspace = true
-byo-kit.workspace = true
+byo-kit = { workspace = true, features = ["watch"] }
 cbc = { version = "0.1", features = ["alloc"] }
 chacha20 = "0.9"
 flate2 = "1"
@@ -17,7 +17,6 @@ getrandom = "0.3"
 hmac = "0.12"
 jiff = "0.2"
 quick-xml = "0.37"
-notify = "8"
 rustix = { version = "1", features = ["process"] }
 salsa20 = "0.10"
 sha1 = "0.10"

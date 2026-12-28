@@ -4,12 +4,17 @@ version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 
+[features]
+# Hearing of changes in folders
+watch = ["dep:notify"]
+
 [dependencies]
 byo.workspace = true
 base64 = "0.22"
 encoding_rs = "0.8"
 image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"] }
 jiff = "0.2"
+notify = { version = "8", optional = true }
 resvg = { version = "0.51", default-features = false }
 rustix = { version = "1", features = ["fs", "process"] }
 spellbook = "0.4.2"

@@ -85,19 +85,6 @@ pub fn kept(folder: &Path) -> Draft {
     }
 }
 
-/// Where a file can be written without replacing another one
-pub fn free(path: PathBuf) -> PathBuf {
-    let is_there = |p: &Path| std::fs::symlink_metadata(p).is_ok();
-    if !is_there(&path) {
-        return path;
-    }
-    let stem = path.file_stem().unwrap_or_default().to_string_lossy();
-    let kind = path.extension().unwrap_or_default().to_string_lossy();
-    let mut others = (2_u32..).map(|n| path.with_file_name(format!("{stem} {n}.{kind}")));
-    let other = others.find(|p| !is_there(p));
-    other.unwrap_or_else(|| path.clone())
-}
-
 /// The name that someone has chosen, with the right ending. If that makes it another one, nobody was asked whether
 /// it may be replaced, so it is one that there isn't yet.
 pub fn with_ending(path: &Path, ending: &str, known: &[&str]) -> PathBuf {
@@ -117,7 +104,8 @@ pub fn with_ending(path: &Path, ending: &str, known: &[&str]) -> PathBuf {
             path.with_file_name(format!("{name}.{ending}"))
         }
     };
-    free(new)
+    let folder = new.parent().unwrap_or(Path::new("/"));
+    files::free(folder, new.file_name().unwrap_or_default())
 }
 
 #[cfg(test)]

@@ -13,13 +13,14 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime};
 
 use byo::Prop;
+use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::types::{self, FOLDER};
 use byo_kit::uri;
 
 use crate::Input;
-use crate::folder::{Entry, describe_size};
+use crate::folder::Entry;
 use crate::ops::Progress;
 use crate::place;
 use crate::view::join_paths;
@@ -523,10 +524,7 @@ impl Sources {
 // -- Folders for copies -----------------------------------------------------------
 
 fn copies_folder() -> PathBuf {
-    let cache = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from);
-    let cache = cache.filter(|c| c.is_absolute());
-    let cache = cache.unwrap_or_else(|| crate::folder::home().join(".cache"));
-    cache.join("byo-os/files")
+    byo_kit::folders::cache().join("byo-os/files")
 }
 
 fn own_folder() -> PathBuf {
@@ -752,7 +750,7 @@ impl<'a> Asker<'a> {
             let progress = progress.map(|(done, total)| Progress {
                 text: match done {
                     0 => format!("{}…", self.what),
-                    done => format!("{}, {} so far…", self.what, describe_size(done)),
+                    done => format!("{}, {} so far…", self.what, formats::bytes(done)),
                 },
                 done,
                 total: total.max(done),

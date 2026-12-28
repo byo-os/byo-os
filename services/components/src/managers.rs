@@ -2,9 +2,14 @@
 //! something has all of its arguments from here and from the list, without a shell.
 
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
+use std::time::Duration;
 
 use byo_kit::component::{Manager, Package, program, system_program};
+use byo_kit::programs;
+
+/// They only look something up, but some read long lists for that.
+const PATIENCE: Duration = Duration::from_secs(60);
 
 /// What a program has written, and whether it says that it worked
 #[derive(Debug, Clone, PartialEq)]
@@ -18,7 +23,7 @@ pub trait Programs {
     fn find(&self, name: &str) -> Option<PathBuf>;
     /// Only one of the system, see `byo_kit::component`
     fn find_system(&self, name: &str) -> Option<PathBuf>;
-    /// `None` if it can't be started
+    /// `None` if it can't be started or takes too long
     fn run(&self, program: &Path, arguments: &[&str]) -> Option<Reply>;
 }
 
@@ -39,13 +44,12 @@ impl Programs for Here {
         command.args(arguments).env("LC_ALL", "C");
         command.env("HOMEBREW_NO_AUTO_UPDATE", "1");
         command.env("HOMEBREW_NO_ENV_HINTS", "1");
-        let output = command.stdin(Stdio::null()).output();
-        let output = output
+        let done = programs::run(&mut command, PATIENCE)
             .inspect_err(|e| tracing::warn!("can't run {}: {e}", program.display()))
             .ok()?;
         Some(Reply {
-            is_ok: output.status.success(),
-            text: String::from_utf8_lossy(&output.stdout).into_owned(),
+            is_ok: done.is_right(),
+            text: done.text(),
         })
     }
 }

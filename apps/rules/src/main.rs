@@ -18,6 +18,7 @@ use std::io;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::find::simplify;
 use byo_kit::objects::Object;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -160,7 +161,7 @@ fn is_same(a: &Entry, b: &Entry) -> bool {
 impl App {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
-            em.observe_many(&["process", "application", KIND])?;
+            em.observe_many(&["process", "application", KIND, byo_kit::formats::OBSERVED])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let mut trial = Trial::default();
@@ -240,7 +241,7 @@ impl App {
     /// Work out what is shown, after something has changed, and show it.
     fn refresh(&mut self) {
         self.rows = self.find_rows();
-        let query = self.query.to_lowercase();
+        let query = simplify(&self.query);
         let finds = |entry: &Entry| {
             let all = format!(
                 "{} {} {}",
@@ -248,7 +249,7 @@ impl App {
                 self.title_of(&entry.process),
                 draw::sentence(entry)
             );
-            let all = all.to_lowercase();
+            let all = simplify(&all);
             (self.has_allowed || !entry.allowed)
                 && query.split_whitespace().all(|w| all.contains(w))
         };
@@ -287,12 +288,12 @@ impl App {
     }
 
     fn find_rows(&self) -> Vec<Row> {
-        let words = self.filter.to_lowercase();
+        let words = simplify(&self.filter);
         let finds = |place: &Place| {
             let (Place::Program(name) | Place::Profile(name)) = place else {
                 return words.trim().is_empty();
             };
-            let all = format!("{name} {}", draw::title(self, place)).to_lowercase();
+            let all = simplify(&format!("{name} {}", draw::title(self, place)));
             words.split_whitespace().all(|w| all.contains(w))
         };
         let programs = |is_running: bool| {
@@ -1037,6 +1038,8 @@ impl App {
                 let rules = get(&props, "rules").unwrap_or_default();
                 self.restored = Some(people::read(rules).0);
             }
+            // Times are written in another way.
+            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
             _ => {}
         }
         self.is_open

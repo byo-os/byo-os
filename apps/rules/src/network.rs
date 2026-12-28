@@ -4,7 +4,7 @@
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::component::Installer;
-use byo_kit::find::rank;
+use byo_kit::find::{rank, simplify};
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has, number};
 use byo_network_firewall::{
@@ -105,9 +105,9 @@ impl Network {
 
     /// The connections with all words of `query` in them
     pub fn connections(&self, query: &str) -> Vec<&Connection> {
-        let query = query.to_lowercase();
+        let query = simplify(query);
         let finds = |c: &&Connection| {
-            let all = format!("{} {} {} {}", c.program, c.to, c.port, c.protocol).to_lowercase();
+            let all = simplify(&format!("{} {} {} {}", c.program, c.to, c.port, c.protocol));
             query.split_whitespace().all(|w| all.contains(w))
         };
         let all = self.apps().into_iter().flat_map(|a| &a.connections);
@@ -115,9 +115,9 @@ impl Network {
     }
 
     pub fn app_rules(&self, query: &str) -> Vec<&AppRule> {
-        let query = query.to_lowercase();
+        let query = simplify(query);
         let finds = |r: &&AppRule| {
-            let all = format!("{} {} {}", r.program, r.more, r.name).to_lowercase();
+            let all = simplify(&format!("{} {} {}", r.program, r.more, r.name));
             query.split_whitespace().all(|w| all.contains(w))
         };
         let all = self.apps().into_iter().flat_map(|a| &a.rules);

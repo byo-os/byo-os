@@ -11,6 +11,7 @@ use std::time::Duration;
 
 use byo::Prop;
 use byo_kit::out::{clean, flag, val};
+use byo_kit::programs;
 use byo_kit::props::get;
 use serde_json::Value;
 use tokio::sync::mpsc::UnboundedSender;
@@ -570,10 +571,12 @@ fn work(tasks: &Receiver<Task>) {
         {
             let mut command = Command::new(program);
             command.args(&arguments);
-            command.stdin(Stdio::null()).stdout(Stdio::null());
-            match command.status() {
-                Ok(status) if status.success() => {}
-                Ok(status) => tracing::warn!("{program} {}: {status}", arguments.join(" ")),
+            match programs::run(&mut command, Duration::from_secs(10)) {
+                Ok(done) if done.is_right() => {}
+                Ok(done) => {
+                    let problem = done.problem().unwrap_or("it failed");
+                    tracing::warn!("{program} {}: {problem}", arguments.join(" "));
+                }
                 Err(e) => tracing::warn!("can't run {program}: {e}"),
             }
         }

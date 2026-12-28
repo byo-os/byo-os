@@ -23,7 +23,7 @@ use std::{io, thread};
 
 use byo::Command;
 use byo_kit::out::{SharedOut, val};
-use notify::{RecommendedWatcher, RecursiveMode, Watcher};
+use byo_kit::watch::Watch as Watcher;
 use service::{Service, Watch};
 use store::{Store, cache_folder, clean_up};
 
@@ -84,14 +84,8 @@ fn handle(service: &Arc<Service>, out: &SharedOut, command: Command) {
 
 /// Look again at the archives that are shown when something in their folders has changed.
 fn watch_folders(service: &Service, sender: Sender<Watch>, told: &Receiver<Watch>) {
-    let watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        // Reading is no change, and we do it ourselves.
-        if event.is_ok_and(|e| !e.kind.is_access()) {
-            let _ = sender.send(Watch::Changed);
-        }
-    });
-    let Ok(mut watcher) = watcher else {
-        tracing::warn!("can't see when archives change");
+    let watcher = Watcher::new(move |_| drop(sender.send(Watch::Changed)));
+    let Some(mut watcher) = watcher else {
         return;
     };
     let mut watched: Vec<PathBuf> = Vec::new();
@@ -111,14 +105,12 @@ fn watch_folders(service: &Service, sender: Sender<Watch>, told: &Receiver<Watch
     }
 }
 
-fn follow(watcher: &mut RecommendedWatcher, watched: &mut Vec<PathBuf>, new: Vec<PathBuf>) {
+fn follow(watcher: &mut Watcher, watched: &mut Vec<PathBuf>, new: Vec<PathBuf>) {
     for folder in watched.iter().filter(|f| !new.contains(f)) {
-        let _ = watcher.unwatch(folder);
+        watcher.forget(folder);
     }
     for folder in new.iter().filter(|f| !watched.contains(f)) {
-        if let Err(e) = watcher.watch(folder, RecursiveMode::NonRecursive) {
-            tracing::warn!("can't watch {}: {e}", folder.display());
-        }
+        watcher.folder(folder);
     }
     *watched = new;
 }

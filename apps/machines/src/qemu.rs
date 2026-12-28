@@ -4,9 +4,10 @@
 //! commas doubled, and nothing of a machine is ever an option by itself.
 
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
+use std::time::Duration;
 
-use byo_kit::component;
+use byo_kit::{component, programs};
 use serde_json::json;
 
 use crate::disk;
@@ -80,13 +81,9 @@ impl Found {
 impl Program {
     fn look(path: PathBuf, arch: Arch) -> Option<Self> {
         let ask = |words: &[&str]| {
-            let output = Command::new(&path)
-                .args(words)
-                .stdin(Stdio::null())
-                .stderr(Stdio::null())
-                .output();
-            let output = output.map(|o| o.stdout).unwrap_or_default();
-            String::from_utf8_lossy(&output).into_owned()
+            let mut command = Command::new(&path);
+            let done = programs::run(command.args(words), Duration::from_secs(20));
+            done.map_or(String::new(), |d| d.text())
         };
         let version = version(&ask(&["--version"]))?;
         tracing::debug!("{} is QEMU {version}", path.display());

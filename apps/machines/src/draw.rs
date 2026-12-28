@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::split::{self, Panes};
@@ -325,32 +326,22 @@ fn item(index: usize, entry: &Entry) -> Part {
 /// What is there if no machine is
 fn nothing(app: &App) -> Part {
     let has_qemu = app.found.as_ref().is_some_and(|f| !f.archs().is_empty());
-    Part::new("view", "empty", |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-4";
-        page.view(id, class, |page| {
-            let note = "text-sm text-fg-muted text-center max-w-md";
-            if app.found.is_none() || !app.is_known {
-                return page.text("empty-note", "Looking for machines…", note);
-            }
-            if !has_qemu || app.tool().is_none() {
-                return app.installer.shown().draw("", page);
-            }
-            if !app.entries.is_empty() {
-                return page.text("empty-note", "No Machine Selected", note);
-            }
-            let icon = [
-                val("name", MACHINE),
-                val("size", "56"),
-                val("class", "opacity-60"),
-            ];
-            page.put("icon", "empty-icon", &icon);
-            page.text("empty-note", EMPTY, note);
-            if !app.is_narrow() {
-                let props = [val("label", "New Machine…"), val("variant", "primary")];
-                page.put("button", "do-new-first", &props);
-            }
+    if app.found.is_none() || !app.is_known {
+        return Empty::line("Looking for machines…").part("empty");
+    }
+    if !has_qemu || app.tool().is_none() {
+        return Part::new("view", "empty", |id, page| {
+            page.view(id, MIDDLE, |page| app.installer.shown().draw("", page));
         });
-    })
+    }
+    if !app.entries.is_empty() {
+        return Empty::new("No Machine Selected").part("empty");
+    }
+    let mut nothing = Empty::new("No Machines").icon(MACHINE).note(EMPTY);
+    if !app.is_narrow() {
+        nothing = nothing.button("do-new-first", "New Machine…", "primary");
+    }
+    nothing.part("empty")
 }
 
 fn stage(app: &App, is_covered: bool) -> Vec<Part> {
@@ -632,7 +623,8 @@ fn storage(app: &App, entry: &Entry, machine: &Machine, page: &mut Page) {
 fn date(seconds: i64) -> String {
     let time = jiff::Timestamp::from_second(seconds).unwrap_or_default();
     let time = time.to_zoned(jiff::tz::TimeZone::system());
-    time.strftime("%-d %b %Y, %H:%M").to_string()
+    time.strftime(&byo_kit::formats::shown("%-d %b %Y, %H:%M"))
+        .to_string()
 }
 
 fn snapshots(app: &App, entry: &Entry, page: &mut Page) {

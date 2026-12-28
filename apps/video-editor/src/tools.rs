@@ -12,9 +12,13 @@ use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
 use byo_capture::program;
+use byo_kit::programs;
 
 use crate::media::{self, Media};
 use crate::time::Time;
+
+/// How long `ffmpeg` may take to say something that it doesn't have to read a whole file for
+const PATIENCE: Duration = Duration::from_secs(60);
 
 /// Then the window offers to install it.
 pub const MISSING: &str = "ffmpeg isn’t installed";
@@ -55,12 +59,9 @@ impl Abilities {
             return Err(MISSING.to_owned());
         }
         let ask = |what: &str| -> Result<String, String> {
-            let output = command("ffmpeg")?
-                .args(["-hide_banner", what])
-                .stdin(Stdio::null())
-                .output()
-                .map_err(|e| failed_to_start(&e))?;
-            Ok(String::from_utf8_lossy(&output.stdout).into_owned())
+            let mut command = command("ffmpeg")?;
+            let done = programs::run(command.args(["-hide_banner", what]), PATIENCE);
+            Ok(done.map_err(|e| failed_to_start(&e))?.text())
         };
         let encoders = names(&ask("-encoders")?);
         if encoders.is_empty() {
@@ -100,15 +101,17 @@ pub fn probe(path: &Path) -> Result<Media, String> {
     if !path.is_file() {
         return Err("The file can’t be found.".to_owned());
     }
-    let output = command("ffprobe")?
-        .args(media::PROBE)
-        .args(FILES_ONLY)
-        .arg("-i")
-        .arg(path)
-        .stdin(Stdio::null())
-        .output()
-        .map_err(|e| failed_to_start(&e))?;
-    Media::parse(path, &String::from_utf8_lossy(&complete(output)?))
+    let mut command = command("ffprobe")?;
+    command.args(media::PROBE).args(FILES_ONLY);
+    let done = programs::run(command.arg("-i").arg(path), PATIENCE);
+    let done = done.map_err(|e| match e.kind() {
+        std::io::ErrorKind::TimedOut => "Reading the file took too long.".to_owned(),
+        _ => failed_to_start(&e),
+    })?;
+    match done.is_right() {
+        true => Media::parse(path, &done.text()),
+        false => Err(why(&done.errors)),
+    }
 }
 
 /// Find out where a file can be cut without encoding. This reads all of it.

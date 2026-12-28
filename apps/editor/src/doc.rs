@@ -1,11 +1,11 @@
 //! What is open, and how it gets from files and back.
 
-use std::fs::{self, File, Metadata, OpenOptions};
-use std::io::{self, Read, Write};
-use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+use std::fs::{self, File, Metadata};
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
+use byo_kit::files;
 use byo_kit::uri::{decode, encode};
 
 use crate::rtf::{self, Base};
@@ -344,62 +344,9 @@ pub fn save(path: &Path, bytes: &[u8], expected: Option<Stamp>) -> Result<Stamp,
     if expected.is_some() && now.is_some() && now != expected {
         return Err(Problem::Changed);
     }
-    // A link goes on leading there.
-    let path = fs::canonicalize(path).unwrap_or_else(|_| path.to_owned());
-    replace(&path, bytes).map_err(other)?;
-    let data = fs::metadata(&path).map_err(other)?;
+    files::write(path, bytes).map_err(other)?;
+    let data = fs::metadata(path).map_err(other)?;
     Ok(Stamp::new(&data))
-}
-
-fn replace(path: &Path, bytes: &[u8]) -> io::Result<()> {
-    // `None` if there isn't anything yet, or only a link that leads nowhere
-    let old = match fs::symlink_metadata(path) {
-        Ok(data) if data.is_symlink() => return fs::write(path, bytes),
-        Ok(data) => Some(data),
-        Err(e) if e.kind() == io::ErrorKind::NotFound => None,
-        Err(e) => return Err(e),
-    };
-    // Someone who can't write to it shouldn't be able to replace it either.
-    if old.is_some() {
-        OpenOptions::new().write(true).open(path)?;
-    }
-    let new = path.with_file_name(format!(".{}-{}.new", name_of(path), std::process::id()));
-    let mut file = match OpenOptions::new().write(true).create_new(true).open(&new) {
-        Ok(file) => file,
-        // One can change some files without being allowed to make others next to them.
-        Err(e) if old.is_some() && e.kind() == io::ErrorKind::PermissionDenied => {
-            return write_into(path, bytes);
-        }
-        Err(e) => return Err(e),
-    };
-    let result = (|| -> io::Result<bool> {
-        if let Some(old) = &old {
-            let data = file.metadata()?;
-            // Another file couldn't have the same owner, or wouldn't be the one that other names lead to.
-            if (data.uid(), data.gid()) != (old.uid(), old.gid()) || old.nlink() > 1 {
-                return Ok(false);
-            }
-            file.set_permissions(old.permissions())?;
-        }
-        file.write_all(bytes)?;
-        file.sync_all()?;
-        fs::rename(&new, path)?;
-        Ok(true)
-    })();
-    if !matches!(result, Ok(true)) {
-        drop(fs::remove_file(&new));
-    }
-    match result {
-        Ok(false) => write_into(path, bytes),
-        result => result.map(drop),
-    }
-}
-
-/// If this fails in the middle, there still is a draft.
-fn write_into(path: &Path, bytes: &[u8]) -> io::Result<()> {
-    let mut file = OpenOptions::new().write(true).truncate(true).open(path)?;
-    file.write_all(bytes)?;
-    file.sync_all()
 }
 
 // -- drafts ---------------------------------------------------------------------------------------
@@ -410,17 +357,7 @@ pub fn drafts_folder() -> PathBuf {
 }
 
 pub fn write_draft(path: &Path, document: &Document) -> io::Result<()> {
-    if let Some(folder) = path.parent() {
-        fs::create_dir_all(folder)?;
-    }
-    let new = path.with_extension("new");
-    let mut options = OpenOptions::new();
-    // Others on this computer have no business with it.
-    let options = options.write(true).create(true).truncate(true).mode(0o600);
-    let mut file = options.open(&new)?;
-    file.write_all(&document.to_draft())?;
-    file.sync_data()?;
-    fs::rename(new, path)
+    files::store(path, document.to_draft())
 }
 
 /// All that were left behind, the oldest first

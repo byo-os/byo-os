@@ -6,6 +6,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
+use byo_kit::files::free;
+
 use crate::content::file_name;
 
 /// How often to say how far something is
@@ -36,21 +38,6 @@ impl Source {
             Self::Text(text) => Box::new(text.as_bytes()),
         })
     }
-}
-
-/// A name that isn't taken in a folder
-fn free(folder: &Path, name: &str) -> PathBuf {
-    let path = folder.join(name);
-    if std::fs::symlink_metadata(&path).is_err() {
-        return path;
-    }
-    let (start, end) = match name.rfind('.') {
-        Some(dot) if dot > 0 => name.split_at(dot),
-        _ => (name, ""),
-    };
-    let names = (2..).map(|n| folder.join(format!("{start} {n}{end}")));
-    let mut free = names.filter(|p| std::fs::symlink_metadata(p).is_err());
-    free.next().expect("there are enough numbers")
 }
 
 fn is_same(a: &Path, b: &Path) -> bool {
@@ -135,26 +122,7 @@ pub fn keep_picture(path: &Path, folder: &Path) -> io::Result<PathBuf> {
 #[cfg(target_os = "macos")]
 pub fn shortcuts() -> Vec<String> {
     let mut command = Command::new("/usr/bin/shortcuts");
-    let command = command.arg("list").stdin(Stdio::null());
-    let Ok(mut child) = command.stdout(Stdio::piped()).stderr(Stdio::null()).spawn() else {
-        return Vec::new();
-    };
-    let out = child.stdout.take();
-    let reading = std::thread::spawn(move || {
-        let mut text = String::new();
-        let read = out.map(|o| o.take(1024 * 1024).read_to_string(&mut text));
-        read.is_some_and(|r| r.is_ok()).then_some(text)
-    });
-    let since = Instant::now();
-    while matches!(child.try_wait(), Ok(None)) {
-        if since.elapsed() > LISTING {
-            drop(child.kill());
-            drop(child.wait());
-            return Vec::new();
-        }
-        std::thread::sleep(Duration::from_millis(50));
-    }
-    let text = reading.join().ok().flatten().unwrap_or_default();
+    let text = byo_kit::programs::ask(command.arg("list"), LISTING).unwrap_or_default();
     // It would be an option otherwise.
     let names = text
         .lines()

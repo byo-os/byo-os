@@ -252,7 +252,9 @@ fn free_path(folder: &Path, name: &Path) -> PathBuf {
         folder.join(format!("{stem} ({i}){end}"))
     });
     let mut all = std::iter::once(path).chain(others);
-    all.find(|p| !p.exists()).expect("there are many numbers")
+    // A link that leads nowhere is something, too.
+    let free = all.find(|p| std::fs::symlink_metadata(p).is_err());
+    free.expect("there are many numbers")
 }
 
 fn titled(mode: &'static str, title: &str) -> Vec<Prop> {

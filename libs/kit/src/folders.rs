@@ -1,6 +1,9 @@
 //! Folders that mean the same to all programs.
 
-use std::path::PathBuf;
+use std::fs::{self, DirBuilder, Permissions};
+use std::io;
+use std::os::unix::fs::{DirBuilderExt as _, PermissionsExt as _};
+use std::path::{Path, PathBuf};
 
 pub fn home() -> PathBuf {
     let home = std::env::var_os("HOME").map(PathBuf::from);
@@ -21,7 +24,7 @@ pub fn special() -> Vec<(PathBuf, &'static str)> {
     ];
     let home = home();
     let config = config();
-    let names = std::fs::read_to_string(config.join("user-dirs.dirs")).unwrap_or_default();
+    let names = fs::read_to_string(config.join("user-dirs.dirs")).unwrap_or_default();
     let folders = ALL.map(|(key, default, icon)| {
         let start = format!("XDG_{key}_DIR=\"");
         let set = names.lines().find_map(|l| l.trim().strip_prefix(&start));
@@ -44,7 +47,7 @@ fn of_user(variable: &str, usual: &str) -> PathBuf {
     set.unwrap_or_else(|| home().join(usual))
 }
 
-/// Where settings of programs are. Ours are in `byo-os`, also in the next two.
+/// Where settings of programs are. Ours are in `byo-os`, also in the next three.
 pub fn config() -> PathBuf {
     of_user("XDG_CONFIG_HOME", ".config")
 }
@@ -54,9 +57,31 @@ pub fn data() -> PathBuf {
     of_user("XDG_DATA_HOME", ".local/share")
 }
 
+/// What they remember, but nobody would miss on another computer
+pub fn state() -> PathBuf {
+    of_user("XDG_STATE_HOME", ".local/state")
+}
+
 /// Where they have what can be made or fetched again
 pub fn cache() -> PathBuf {
     of_user("XDG_CACHE_HOME", ".cache")
+}
+
+/// Make a folder that only this person can look into, if it isn't there yet.
+pub fn make_private(folder: &Path) -> io::Result<()> {
+    DirBuilder::new().recursive(true).mode(0o700).create(folder)
+}
+
+/// The same, and nobody else can look into one that is there already. A link isn't followed for that, as whoever made it
+/// may share the folder that it leads to.
+pub fn keep_private(folder: &Path) -> io::Result<()> {
+    make_private(folder)?;
+    let old = fs::symlink_metadata(folder)?;
+    let mode = old.permissions().mode();
+    match old.is_dir() && mode & 0o077 != 0 {
+        true => fs::set_permissions(folder, Permissions::from_mode(mode & 0o700)),
+        false => Ok(()),
+    }
 }
 
 /// Where what was deleted at home is.
@@ -72,5 +97,30 @@ pub fn trash_files() -> PathBuf {
     match cfg!(target_os = "macos") {
         true => trash_folder(),
         false => trash_folder().join("files"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn nobody_else_can_look_into_them() {
+        let all = std::env::temp_dir().join(format!("byo-kit-folders-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&all);
+        let mode = |path: &Path| fs::metadata(path).unwrap().permissions().mode() & 0o777;
+        keep_private(&all.join("new/own")).unwrap();
+        assert_eq!(mode(&all.join("new/own")), 0o700);
+        let old = all.join("old");
+        fs::create_dir(&old).unwrap();
+        fs::set_permissions(&old, Permissions::from_mode(0o755)).unwrap();
+        let link = all.join("link");
+        std::os::unix::fs::symlink("old", &link).unwrap();
+        keep_private(&link).unwrap();
+        make_private(&old).unwrap();
+        assert_eq!(mode(&old), 0o755);
+        keep_private(&old).unwrap();
+        assert_eq!(mode(&old), 0o700);
+        fs::remove_dir_all(all).unwrap();
     }
 }

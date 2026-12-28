@@ -442,17 +442,3 @@ pub fn clean_up(own: &Path) {
         }
     }
 }
-
-pub fn describe_size(bytes: u64) -> String {
-    const UNITS: [&str; 5] = ["bytes", "KB", "MB", "GB", "TB"];
-    let mut size = bytes as f64;
-    let mut unit = 0;
-    while size >= 999.5 && unit + 1 < UNITS.len() {
-        size /= 1000.0;
-        unit += 1;
-    }
-    match unit > 0 && size < 9.95 {
-        true => format!("{size:.1} {}", UNITS[unit]),
-        false => format!("{size:.0} {}", UNITS[unit]),
-    }
-}

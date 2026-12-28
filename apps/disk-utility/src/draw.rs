@@ -4,7 +4,9 @@ use std::path::Path;
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::split::{self, Panes};
@@ -316,29 +318,19 @@ fn banner(app: &App) -> Option<Part> {
 }
 
 fn nothing(app: &App) -> Part {
-    let (title, note) = match &app.trouble {
-        Some(Trouble::Failed(why)) => ("The disks couldn’t be read", cut(why, 400)),
-        _ if !app.is_known => ("", "Loading…".to_owned()),
-        _ => ("", "No Disks".to_owned()),
+    let empty = match &app.trouble {
+        Some(Trouble::Missing) => {
+            return Part::new("view", "nothing", |id, page| {
+                page.view(id, MIDDLE, |page| app.installer.shown().draw("", page));
+            });
+        }
+        Some(Trouble::Failed(why)) => Empty::new("The disks couldn’t be read")
+            .note(cut(why, 400))
+            .button("do-again", "Try Again", "primary"),
+        _ if !app.is_known => Empty::line("Loading…"),
+        _ => Empty::new("No Disks"),
     };
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-4";
-        page.view(id, class, |page| {
-            if app.trouble == Some(Trouble::Missing) {
-                return app.installer.shown().draw("", page);
-            }
-            if !title.is_empty() {
-                let class = "text-lg font-semibold text-fg text-center";
-                page.text("nothing-title", title, class);
-            }
-            let class = "text-sm text-fg-muted text-center max-w-md";
-            page.text("nothing-note", &note, class);
-            if !title.is_empty() {
-                let props = [val("label", "Try Again"), val("variant", "primary")];
-                page.put("button", "do-again", &props);
-            }
-        });
-    })
+    empty.part("nothing")
 }
 
 fn progress(id: u64, running: &Running) -> Part {
@@ -378,12 +370,12 @@ fn head(disk: &Disk, volume: Option<&Volume>) -> Part {
     let mut about = Vec::new();
     match volume {
         Some(volume) => {
-            about.push(words::size(volume.size));
+            about.push(formats::bytes(volume.size));
             about.extend(format_shown(volume));
             about.push(format!("on {}", name(disk.title())));
         }
         None => {
-            about.push(words::size(disk.size));
+            about.push(formats::bytes(disk.size));
             about.extend((!disk.bus.is_empty()).then(|| disk.bus.clone()));
             about.push(disk.device.clone());
         }
@@ -441,7 +433,7 @@ fn shares(disk: &Disk, chosen: Option<Option<usize>>) -> Option<Part> {
     let option = |(i, part): (usize, &Piece)| {
         // Even the smallest can be seen.
         let amount = part.size().max(disk.size / 40);
-        let size = words::size(part.size());
+        let size = formats::bytes(part.size());
         match part {
             Piece::Volume(volume) => {
                 format!("p{i}={amount} auto {}, {size}", name(volume.title()))
@@ -471,8 +463,8 @@ fn fullness(volume: &Volume) -> Option<Part> {
     let free = volume.size.saturating_sub(used);
     let options = format!(
         "used={used} blue Used, {}\nfree={free} gray Available, {}",
-        words::size(used),
-        words::size(free)
+        formats::bytes(used),
+        formats::bytes(free)
     );
     let props = [
         val("options", options),
@@ -514,7 +506,7 @@ fn about_disk(disk: &Disk) -> Vec<Fact<'_>> {
     };
     let count = disk.partitions().len();
     let mut all = vec![
-        ("Capacity", words::size(disk.size)),
+        ("Capacity", formats::bytes(disk.size)),
         ("Partition map", words::scheme(disk).to_owned()),
         ("Partitions", count.to_string()),
         ("Type", kind.to_owned()),
@@ -540,13 +532,13 @@ fn about_volume(disk: &Disk, volume: &Volume) -> Vec<Fact<'static>> {
         (true, true) => "Not mounted".to_owned(),
         _ => mounts.join(", "),
     };
-    let size = |bytes: Option<u64>| bytes.map(words::size).unwrap_or_default();
+    let size = |bytes: Option<u64>| bytes.map(formats::bytes).unwrap_or_default();
     let free = volume.used.map(|used| volume.size.saturating_sub(used));
     let mut all = vec![
         ("Mount point", mount),
         ("Format", format_shown(volume).unwrap_or_default()),
         ("Type", volume.kind.clone()),
-        ("Capacity", words::size(volume.size)),
+        ("Capacity", formats::bytes(volume.size)),
         ("Used", size(volume.used)),
         ("Available", size(free)),
         ("Disk", name(disk.title())),
@@ -612,7 +604,7 @@ fn planning(plan: &Plan, chosen: Option<usize>) -> Vec<Part> {
 }
 
 fn chosen_part(plan: &Plan, part: &Piece) -> Part {
-    let size = words::size(part.size());
+    let size = formats::bytes(part.size());
     Part::new("form-group", "part", |id, page| {
         form::card(id, "", page, |page| match part {
             Piece::Free { .. } => {
@@ -724,7 +716,7 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
                     });
                 }
                 Kind::Add { most, .. } => {
-                    let note = format!("Up to {}", words::size(*most));
+                    let note = format!("Up to {}", formats::bytes(*most));
                     form::row("sheet-size", "Size", &note, page, |page| {
                         field("sheet-size", &sheet.drawn_size, "20 GB", page);
                     });
@@ -787,11 +779,11 @@ pub fn ask(ask: &Ask, problem: &str, page: &mut Page) {
             most,
             ..
         } => {
-            let (least, most) = (words::size(*least), words::size(*most));
+            let (least, most) = (formats::bytes(*least), formats::bytes(*most));
             let range = format!("Enter a size from {least} to {most}.");
             Alert::new(&format!("Resize “{}”", name(title)))
                 .text(&with_problem(&range))
-                .field(&words::size(*size), "20 GB")
+                .field(&formats::bytes(*size), "20 GB")
                 .button("yes", "Resize")
         }
     };

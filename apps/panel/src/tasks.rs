@@ -4,6 +4,7 @@
 use std::fmt::Write;
 use std::time::{Duration, Instant};
 
+use byo_kit::formats;
 use byo_kit::objects::{is, share, text};
 
 use crate::Object;
@@ -87,39 +88,6 @@ impl Pace {
     }
 }
 
-/// As people say it. Nobody can know it exactly.
-fn describe_time(seconds: f64) -> Option<String> {
-    let several = |count: f64, what: &str| match count {
-        1.0 => format!("1 {what} remaining"),
-        count => format!("{count} {what}s remaining"),
-    };
-    Some(match seconds {
-        s if !s.is_finite() || s > 60.0 * 86400.0 => return None,
-        ..5.5 => "a few seconds remaining".to_owned(),
-        ..55.0 => several((seconds / 5.0).ceil() * 5.0, "second"),
-        ..3300.0 => several((seconds / 60.0).round().max(1.0), "minute"),
-        ..86400.0 => {
-            let minutes = (seconds / 300.0).round() * 5.0;
-            match (minutes / 60.0).floor() {
-                hours if minutes % 60.0 == 0.0 => several(hours, "hour"),
-                hours => format!("{hours} h {} min remaining", minutes % 60.0),
-            }
-        }
-        _ => several((seconds / 86400.0).round(), "day"),
-    })
-}
-
-fn describe_size(bytes: f64) -> String {
-    let units = ["bytes", "KB", "MB", "GB", "TB"];
-    let power = (bytes.max(1.0).log10() / 3.0) as usize;
-    let power = power.min(units.len() - 1);
-    let value = bytes / 1000f64.powi(power as i32);
-    match value {
-        value if power == 0 || value >= 100.0 => format!("{value:.0} {}", units[power]),
-        value => format!("{value:.1} {}", units[power]),
-    }
-}
-
 /// The line below the bar
 fn details(task: &Object, pace: &Pace) -> String {
     match text(task, "state") {
@@ -131,20 +99,17 @@ fn details(task: &Object, pace: &Pace) -> String {
     let is_size = text(task, "unit") == "bytes";
     let known = |name| text(task, name).parse::<f64>().ok();
     let show = |count: f64| match is_size {
-        true => describe_size(count),
+        true => formats::bytes(count as u64),
         false => count.to_string(),
     };
     match (known("done"), known("total").filter(|t| *t > 0.0)) {
+        (Some(done), Some(total)) if is_size => {
+            parts.push(formats::part(done as u64, total as u64));
+        }
         (Some(done), Some(total)) => {
-            let unit = match (is_size, text(task, "unit")) {
-                (true, _) | (_, "") => String::new(),
-                (_, unit) => format!(" {unit}"),
-            };
-            // Only one unit, if it is the same
-            let (done, total) = (show(done), show(total));
-            let done = match (done.split_once(' '), total.split_once(' ')) {
-                (Some((number, a)), Some((_, b))) if a == b => number.to_owned(),
-                _ => done,
+            let unit = match text(task, "unit") {
+                "" => String::new(),
+                unit => format!(" {unit}"),
             };
             parts.push(format!("{done} of {total}{unit}"));
         }
@@ -156,9 +121,9 @@ fn details(task: &Object, pace: &Pace) -> String {
         "waiting" => parts.push("waiting".to_owned()),
         _ => {
             if let Some((_, rate)) = pace.rate.filter(|(_, r)| is_size && *r >= 1.0) {
-                parts.push(format!("{}/s", describe_size(rate)));
+                parts.push(format!("{}/s", formats::bytes(rate as u64)));
             }
-            parts.extend(pace.left(task).and_then(describe_time));
+            parts.extend(pace.left(task).and_then(formats::left));
         }
     }
     parts.join(" · ")
@@ -344,24 +309,5 @@ pub fn row(
         id,
         commands,
         keeps: true,
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn times() {
-        let is = |seconds, text: &str| assert_eq!(describe_time(seconds).as_deref(), Some(text));
-        is(2.0, "a few seconds remaining");
-        is(31.0, "35 seconds remaining");
-        is(57.0, "1 minute remaining");
-        is(200.0, "3 minutes remaining");
-        is(3600.0, "1 hour remaining");
-        is(5000.0, "1 h 25 min remaining");
-        is(2e5, "2 days remaining");
-        assert_eq!(describe_time(f64::INFINITY), None);
-        assert_eq!(describe_size(1234567.0), "1.2 MB");
     }
 }

@@ -26,6 +26,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::watch::Watch;
 use jiff::{Timestamp, Zoned};
 
 use markdown::Rich;
@@ -1677,18 +1678,10 @@ enum Input {
     End,
 }
 
-fn watch(root: &Path, sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    use notify::Watcher;
-    let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        if event.is_ok_and(|e| !e.kind.is_access()) {
-            let _ = sender.send(Input::Changed);
-        }
-    })
-    .ok()?;
-    if let Err(e) = watcher.watch(root, notify::RecursiveMode::Recursive) {
-        tracing::warn!("can't watch {}: {e}", root.display());
-    }
-    Some(watcher)
+fn watch(root: &Path, sender: Sender<Input>) -> Option<Watch> {
+    let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
+    watch.tree(root);
+    Some(watch)
 }
 
 fn main() {

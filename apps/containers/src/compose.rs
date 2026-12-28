@@ -6,9 +6,9 @@ use std::process::Command;
 use std::time::Duration;
 
 use byo_kit::component::program;
+use byo_kit::programs;
 
 use crate::model::{Compose, Container};
-use crate::tool;
 
 /// What `docker compose up` should do
 #[derive(Debug, Clone, PartialEq)]
@@ -96,11 +96,11 @@ pub fn find() -> Option<Tool> {
     let docker = program("docker").map(|p| Tool(p, &["compose"]));
     let docker = docker.filter(|tool| {
         let mut command = Command::new(&tool.0);
-        let done = tool::run(
+        let done = programs::run(
             command.args(["compose", "version"]),
             Duration::from_secs(20),
         );
-        done.is_ok_and(|d| d.is_right)
+        done.is_ok_and(|d| d.is_right())
     });
     docker.or_else(|| program("docker-compose").map(|p| Tool(p, &[])))
 }

@@ -22,6 +22,7 @@ use byo_kit::opening::asked_by;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::watch::Watch;
 
 use define::{Bars, Item};
 use keys::Keys;
@@ -756,26 +757,14 @@ impl Menus {
 }
 
 /// Read definitions again when someone changes them.
-fn watch(folders: &[PathBuf], sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    use notify::Watcher;
-    let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        if event.is_ok_and(|e| !e.kind.is_access()) {
-            let _ = sender.send(Input::Changed);
-        }
-    })
-    .ok()?;
-    for (i, folder) in folders.iter().enumerate() {
-        if i == 0 {
-            // So that one can start to write some without starting anything again.
-            let _ = std::fs::create_dir_all(folder);
-        }
-        if folder.is_dir()
-            && let Err(e) = watcher.watch(folder, notify::RecursiveMode::NonRecursive)
-        {
-            tracing::warn!("can't watch {}: {e}", folder.display());
-        }
+fn watch(folders: &[PathBuf], sender: Sender<Input>) -> Option<Watch> {
+    let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
+    // So that one can start to write some without starting anything again.
+    if let Some(own) = folders.first() {
+        let _ = std::fs::create_dir_all(own);
     }
-    Some(watcher)
+    folders.iter().for_each(|f| watch.folder(f));
+    Some(watch)
 }
 
 fn main() {

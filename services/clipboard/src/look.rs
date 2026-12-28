@@ -1,10 +1,11 @@
 //! What one of them looks like, in the list and next to it. The panel and the app use the same.
 
 use byo::Prop;
+use byo_kit::formats;
 use byo_kit::out::{clean, val};
 use byo_kit::page::{Page, Part};
 
-use crate::row::{Kind, Row, ago, size};
+use crate::row::{Kind, Row, ago};
 
 /// More of a text than this isn't shown. Nobody reads that much there.
 pub const MOST_TEXT: usize = 5000;
@@ -220,7 +221,7 @@ fn details(row: &Row, content: &Content, now: i64) -> String {
         _ => {}
     }
     if row.kind != Kind::Files && row.kind != Kind::Color {
-        parts.push(size(row.bytes));
+        parts.push(formats::bytes(row.bytes));
     }
     parts.join(" · ")
 }

@@ -20,6 +20,7 @@ use byo_kit::formats::{self, Formats};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::watch::Watch;
 
 use store::{Domain, Edit, Setting, Store, kind_of};
 use themes::Themes;
@@ -660,26 +661,14 @@ impl Settings {
     }
 }
 
-fn watch(folders: [&[PathBuf]; 2], sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    use notify::Watcher;
-    let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        if event.is_ok_and(|e| !e.kind.is_access()) {
-            let _ = sender.send(Input::Changed);
-        }
-    })
-    .ok()?;
+fn watch(folders: [&[PathBuf]; 2], sender: Sender<Input>) -> Option<Watch> {
+    let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
     // Those of the person are the first ones. Something can be put there later.
     for folder in folders.iter().filter_map(|f| f.first()) {
         let _ = std::fs::create_dir_all(folder);
     }
-    for folder in folders.into_iter().flatten() {
-        if folder.is_dir()
-            && let Err(e) = watcher.watch(folder, notify::RecursiveMode::NonRecursive)
-        {
-            tracing::warn!("can't watch {}: {e}", folder.display());
-        }
-    }
-    Some(watcher)
+    folders.into_iter().flatten().for_each(|f| watch.folder(f));
+    Some(watch)
 }
 
 fn run(store: Store) {

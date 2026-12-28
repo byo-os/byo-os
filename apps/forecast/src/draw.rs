@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::weather::{Day, Hour, Now, Weather, degrees};
@@ -279,13 +280,17 @@ fn side(app: &App, i: usize, place: &Spot) -> Part {
 
 fn content(app: &App) -> Vec<Part> {
     if !app.is_there() {
-        return vec![nothing(PIN, "The weather service isn’t running", "", None)];
+        return vec![
+            Empty::new("The weather service isn’t running")
+                .icon(PIN)
+                .part("nothing"),
+        ];
     }
     if app.is_adding || app.places.is_empty() {
         return adding(app);
     }
     let Some(weather) = app.weather() else {
-        return vec![nothing(UNKNOWN, "Loading…", "", None)];
+        return vec![Empty::line("Loading…").icon(UNKNOWN).part("nothing")];
     };
     let Some(now) = &weather.now else {
         return vec![head(app, weather, None), without(app, weather)];
@@ -303,44 +308,28 @@ fn content(app: &App) -> Vec<Part> {
     all
 }
 
-/// Something in the middle, with a button if there is something to do
-fn nothing(name: &str, text: &str, more: &str, action: Option<(&str, &str)>) -> Part {
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            icon("nothing-icon", name, "56", "opacity-50", page);
-            page.text("nothing-text", text, "text-sm text-fg text-center");
-            if !more.is_empty() {
-                let class = "text-xs text-fg-muted text-center max-w-sm";
-                page.text("nothing-more", more, class);
-            }
-            if let Some((id, label)) = action {
-                button(id, label, "", "", page);
-            }
-        });
-    })
-}
-
 /// There is no forecast for a place.
 fn without(app: &App, weather: &Weather) -> Part {
-    let trouble = words::trouble(&weather.trouble);
-    match &*weather.state {
-        "not-allowed" => {
-            let more = "Forecasts come from an online server. You have to allow this first.";
-            let action = Some(("do-allow", "Get Forecast…"));
-            nothing(UNKNOWN, "No Forecast", more, action)
-        }
+    let nothing = match &*weather.state {
+        "not-allowed" => Empty::new("No Forecast")
+            .icon(UNKNOWN)
+            .note("Forecasts come from an online server. You have to allow this first.")
+            .button("do-allow", "Get Forecast…", "primary"),
         "trouble" => {
-            let more = app.next_try(weather);
-            let action = can(app, "refresh").then_some(("do-refresh-now", "Try Again"));
             let name = match &*weather.trouble {
                 "offline" => OFFLINE,
                 _ => UNKNOWN,
             };
-            nothing(name, trouble, &more, action)
+            let nothing = Empty::new(words::trouble(&weather.trouble)).icon(name);
+            let nothing = nothing.note(app.next_try(weather));
+            match can(app, "refresh") {
+                true => nothing.button("do-refresh-now", "Try Again", "primary"),
+                false => nothing,
+            }
         }
-        _ => nothing(UNKNOWN, "Loading forecast…", "", None),
-    }
+        _ => Empty::line("Loading forecast…").icon(UNKNOWN),
+    };
+    nothing.part("nothing")
 }
 
 /// The place, and how it is there now

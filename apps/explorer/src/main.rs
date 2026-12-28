@@ -13,6 +13,7 @@ use std::time::Instant;
 
 use byo::protocol::ResponseKind;
 use byo::{Command, Prop};
+use byo_kit::folders::home;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
@@ -107,10 +108,6 @@ const STACKS: [(&str, &str); 10] = [
     ("tags", "Tags"),
     ("app", "Application"),
 ];
-
-fn home() -> PathBuf {
-    std::env::var_os("HOME").map_or("/".into(), PathBuf::from)
-}
 
 fn draw_menus(n: u64, page: &mut Page) {
     let bar = [val("window", format!("w{n}"))];
@@ -250,9 +247,8 @@ fn is_place(path: &std::path::Path) -> bool {
 }
 
 fn title_of(path: &std::path::Path) -> String {
-    let is_home = std::env::var_os("HOME").is_some_and(|h| path == h);
     match path.file_name() {
-        _ if is_home => "Home".to_owned(),
+        _ if path == home() => "Home".to_owned(),
         Some(name) => name.to_string_lossy().into_owned(),
         None => "Computer".to_owned(),
     }

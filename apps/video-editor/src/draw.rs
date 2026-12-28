@@ -4,6 +4,8 @@ use std::mem::take;
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::empty::Empty;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::{device, share};
@@ -483,17 +485,6 @@ fn slider(
     })
 }
 
-/// A size of a file, for people
-pub fn size(bytes: f64) -> String {
-    let megabytes = bytes / 1e6;
-    match megabytes {
-        ..0.95 => format!("{:.0} KB", (bytes / 1000.0).ceil()),
-        ..100.0 => format!("{megabytes:.1} MB"),
-        ..1000.0 => format!("{megabytes:.0} MB"),
-        _ => format!("{:.1} GB", megabytes / 1000.0),
-    }
-}
-
 // -- The toolbar and the menus -------------------------------------------------------------------
 
 /// Whether something can be done now
@@ -933,19 +924,13 @@ fn empty(app: &App) -> Part {
     let is_reading = app.reading > 0;
     let is_wanted = app.drop_at.is_some();
     Part::new("view", "empty", |id, page| {
-        let class = "absolute left-0 top-0 w-full h-full p-4";
+        let class = "absolute left-0 top-0 w-full h-full p-4 pb-safe-or-4";
         page.view(id, class, |page| {
             let look = if is_wanted { "bg-selected" } else { "" };
             let class = format!(
                 "w-full h-full flex-col items-center justify-center gap-3 rounded-card {look}"
             );
             page.view("empty-box", class.trim_end(), |page| {
-                let icon = [
-                    val("name", "sf:film fd:video-x-generic"),
-                    val("size", "64"),
-                    val("class", "opacity-60"),
-                ];
-                page.put("icon", "empty-icon", &icon);
                 let title = if is_reading {
                     "Opening…"
                 } else if device::is_phone("w") {
@@ -953,21 +938,14 @@ fn empty(app: &App) -> Part {
                 } else {
                     "Drop videos here"
                 };
-                let class = "text-lg font-semibold text-fg text-center";
-                page.text("empty-title", title, class);
                 let note = "Cut, combine and crop videos, and convert them to other formats. \
                             The original files aren’t changed.";
-                let class = "text-sm text-fg-muted text-center max-w-sm";
-                page.text("empty-note", note, class);
-                page.view(
-                    "empty-buttons",
-                    "flex-row flex-wrap justify-center gap-2",
-                    |page| {
-                        let props = [val("label", "Add Videos…"), val("variant", "primary")];
-                        page.put("button", "do-add-first", &props);
-                        button("open", "Open Project…", "default", false).draw(page);
-                    },
-                );
+                Empty::new(title)
+                    .icon("sf:film fd:video-x-generic")
+                    .note(note)
+                    .button("do-add-first", "Add Videos…", "primary")
+                    .button("do-open", "Open Project…", "default")
+                    .draw_inside("empty", page);
             });
         });
     })
@@ -1230,7 +1208,7 @@ fn notes(app: &App) -> Vec<Part> {
     all.extend(progress(app));
     if let Some(finished) = &app.finished {
         let name = shorten(&name_of(&finished.path), 50);
-        let words = format!("Exported “{name}” ({})", size(finished.bytes as f64));
+        let words = format!("Exported “{name}” ({})", formats::bytes(finished.bytes));
         let buttons = vec![
             button("watch", "Play", "default", false),
             button("show", "Show in Files", "default", false),
@@ -1627,7 +1605,7 @@ fn export_buttons(app: &App) -> Vec<Part> {
     let size = export::estimate(&app.project, &app.library, &app.options);
     let words = match is_blocked {
         true => String::new(),
-        false => format!("About {}", self::size(size)),
+        false => format!("About {}", formats::bytes(size as u64)),
     };
     let button = |name: &str, label: &str, variant: &str, is_disabled: bool| {
         let mut props = vec![val("label", label), val("variant", variant)];
@@ -1889,11 +1867,7 @@ mod tests {
     }
 
     #[test]
-    fn sizes() {
-        assert_eq!(size(900.0), "1 KB");
-        assert_eq!(size(2_340_000.0), "2.3 MB");
-        assert_eq!(size(234_000_000.0), "234 MB");
-        assert_eq!(size(2_340_000_000.0), "2.3 GB");
+    fn options_of_a_select() {
         assert_eq!(options([("a".to_owned(), "x=\ny")]), "a=x  y");
     }
 }

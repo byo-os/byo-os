@@ -66,7 +66,7 @@ In the domain `torrents`. Ctrl+, shows them.
 | Key | Default | Meaning |
 |---|---|---|
 | `folder` | that for downloads | where to save, can start with `~` |
-| `down`, `up` | `0` | the highest speeds in kB/s, 0 for no limit |
+| `down`, `up` | `0` | the highest speeds in KB/s, 0 for no limit |
 | `ratio` | `2` | how many times as much is shared as was downloaded, 0 for no limit |
 | `downloads`, `seeds` | `5`, `10` | how many at once, 0 for no limit. Others wait |
 | `open-port` | `true` | whether the router is asked to let others connect (UPnP, NAT-PMP) |

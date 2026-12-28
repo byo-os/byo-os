@@ -14,7 +14,6 @@ use std::time::{Duration, SystemTime};
 use crate::formats::{self, Format, read_target};
 use crate::job::Job;
 use crate::names::alternatives;
-use crate::store::describe_size;
 use crate::tree::{Kind, ROOT, Tree};
 use crate::trouble::{Result, Trouble};
 
@@ -197,7 +196,7 @@ impl Extraction<'_> {
     }
 
     fn full(&self, size: u64) -> Trouble {
-        let size = describe_size(size);
+        let size = byo_kit::formats::bytes(size);
         Trouble::with(
             "full",
             format!("Not enough disk space. The contents need {size}."),
@@ -205,8 +204,8 @@ impl Extraction<'_> {
     }
 
     fn strange(&self, size: u64) -> Trouble {
-        let (name, size) = (self.source.name, describe_size(size));
-        let small = describe_size(self.source.bytes);
+        let (name, size) = (self.source.name, byo_kit::formats::bytes(size));
+        let small = byo_kit::formats::bytes(self.source.bytes);
         let text = format!(
             "“{name}” is only {small}, but its contents need {size} or more. It might have been \
              made to fill the disk."

@@ -1,7 +1,11 @@
 //! Printers of CUPS, which Linux and macOS both have. Its programs are asked, in English.
 
+use std::io::ErrorKind;
 use std::path::Path;
-use std::process::{Command, Stdio};
+use std::process::Command;
+use std::time::Duration;
+
+use byo_kit::programs;
 
 use crate::sheets::{PAPERS, Settings, Sides};
 
@@ -146,20 +150,26 @@ pub fn options(settings: &Settings, printer: &str, title: &str) -> Vec<String> {
     all
 }
 
+const SILENT: &str = "The print service isn’t responding";
+
 fn run(program: &str, arguments: &[&str]) -> Result<String, String> {
-    let output = Command::new(program)
-        .args(arguments)
-        .env("LC_ALL", "C")
-        .stdin(Stdio::null())
-        .output()
-        .map_err(|e| format!("{program}: {e}"))?;
-    if output.status.success() {
-        return Ok(String::from_utf8_lossy(&output.stdout).into_owned());
+    let mut command = Command::new(program);
+    command.args(arguments).env("LC_ALL", "C");
+    // Large documents take a while to be handed over.
+    let patience = Duration::from_secs(if program == "lp" { 600 } else { 30 });
+    let done = programs::run(&mut command, patience).map_err(|e| match e.kind() {
+        ErrorKind::TimedOut => SILENT.to_owned(),
+        _ => format!("{program}: {e}"),
+    })?;
+    if done.is_right() {
+        return Ok(done.text());
     }
-    let error = String::from_utf8_lossy(&output.stderr);
-    let error = error.trim().trim_start_matches(&format!("{program}: "));
+    let error = done
+        .errors
+        .trim()
+        .trim_start_matches(&format!("{program}: "));
     Err(match error {
-        "" => "The print service isn’t responding".to_owned(),
+        "" => SILENT.to_owned(),
         error => error.to_owned(),
     })
 }

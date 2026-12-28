@@ -1,7 +1,9 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::split::{self, Panes};
@@ -9,7 +11,7 @@ use byo_kit::split::{self, Panes};
 use crate::backend::Error;
 use crate::engines::{Engine, Place, Status};
 use crate::model::{
-    Container, Details, Mount, Port, Row, State, ago, count, rows, safe, short, shown, size,
+    Container, Details, Mount, Port, Row, State, ago, count, rows, safe, short, shown,
 };
 use crate::{APP, App, Health, Page as Which, Picked, Sheet, Tab, sheets};
 
@@ -471,24 +473,12 @@ fn problem(app: &App) -> Option<Part> {
 
 /// Something in the middle: a title, what it means, and buttons with what they do
 fn middle(title: &str, note: &str, buttons: &[(String, String, bool)]) -> Part {
-    Part::new("view", "middle", |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            if !title.is_empty() {
-                let class = "text-lg font-semibold text-fg text-center";
-                page.text("middle-title", title, class);
-            }
-            if !note.is_empty() {
-                let class = "text-sm text-fg-muted text-center max-w-md";
-                page.text("middle-note", note, class);
-            }
-            for (id, label, is_primary) in buttons {
-                let look = if *is_primary { "primary" } else { "default" };
-                let props = [val("label", label.as_str()), val("variant", look)];
-                page.put("button", id, &props);
-            }
-        });
-    })
+    let mut empty = Empty::new(title).note(note);
+    for (id, label, is_primary) in buttons {
+        let look = if *is_primary { "primary" } else { "default" };
+        empty = empty.button(id, label, look);
+    }
+    empty.part("middle")
 }
 
 /// There is no engine that runs.
@@ -512,8 +502,7 @@ fn trouble(app: &App) -> Part {
         }
         if starters.is_empty() {
             return Part::new("view", "middle", |id, page| {
-                let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
-                page.view(id, class, |page| app.installer.shown().draw("", page));
+                page.view(id, MIDDLE, |page| app.installer.shown().draw("", page));
             });
         }
         return middle(
@@ -665,7 +654,7 @@ fn items(app: &mut App, page: &mut Page) {
                 };
                 let cells = [
                     ("name", name, true),
-                    ("size", size(image.size), false),
+                    ("size", formats::bytes(image.size), false),
                     ("created", ago(image.created, app.now()), false),
                     ("users", users(&image.users(&app.containers)), false),
                 ];
@@ -687,7 +676,7 @@ fn items(app: &mut App, page: &mut Page) {
                     ("name", name, true),
                     (
                         "size",
-                        known.or(volume.size).map_or("–".into(), size),
+                        known.or(volume.size).map_or("–".into(), formats::bytes),
                         false,
                     ),
                     ("created", ago(volume.created, app.now()), false),
@@ -867,7 +856,7 @@ fn container_row(app: &App, index: usize, row: &Row, is_chosen: bool) -> Part {
                     });
                 });
                 page.slot("memory", |page| {
-                    let memory = usage.map_or(String::new(), |u| size(u.memory));
+                    let memory = usage.map_or(String::new(), |u| formats::bytes(u.memory));
                     page.text(&format!("{id}-memory"), &memory, &less);
                 });
             }
@@ -907,7 +896,7 @@ fn one(app: &App, container: &Container) -> Vec<Part> {
                 {
                     let cpu = usage.cpu_label();
                     facts.extend((!cpu.is_empty()).then(|| format!("CPU {cpu}")));
-                    facts.push(format!("Memory {}", size(usage.memory)));
+                    facts.push(format!("Memory {}", formats::bytes(usage.memory)));
                 }
                 let class = "text-sm text-fg-muted truncate w-full";
                 page.text("head-facts", &cut(&facts.join(" · "), 300), class);
@@ -1023,7 +1012,7 @@ fn info(app: &App, container: &Container) -> Part {
         fact(
             "memory",
             "Memory limit",
-            limit((details.most_memory > 0).then(|| size(details.most_memory))),
+            limit((details.most_memory > 0).then(|| formats::bytes(details.most_memory))),
         ),
         fact(
             "cpus",
@@ -1158,7 +1147,7 @@ fn engine_page(app: &App) -> Part {
             "Memory",
             match info.memory {
                 0 => String::new(),
-                bytes => size(bytes),
+                bytes => formats::bytes(bytes),
             },
         ),
         fact("place", "Connection", place),
@@ -1171,7 +1160,7 @@ fn engine_page(app: &App) -> Part {
         fact(
             "images",
             "Images",
-            format!("{}, {}", app.images.len(), size(images)),
+            format!("{}, {}", app.images.len(), formats::bytes(images)),
         ),
     ];
     Part::new("scroll-view", "engine-scroll", |_, page| {

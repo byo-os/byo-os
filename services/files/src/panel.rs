@@ -8,11 +8,12 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::get;
 
-use crate::folder::{Entry, Folders, Place, describe_kind, describe_size, describe_time};
+use crate::folder::{Entry, Folders, Place, describe_kind, describe_time};
 use crate::groups::GROUPINGS;
 use crate::page::{Files as _, Page};
 use crate::place::{self, describe as short_path};
@@ -492,7 +493,7 @@ fn size_and_count(measured: Option<&Measured>, paths: &[PathBuf]) -> String {
         return "…".to_owned();
     };
     let more = if measured.is_done { "" } else { "…" };
-    let size = describe_size(measured.size);
+    let size = formats::bytes(measured.size);
     match paths {
         [path] if !path.is_dir() && measured.files <= 1 => size,
         _ if measured.files == 1 => format!("{size}, 1 file{more}"),

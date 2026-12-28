@@ -17,6 +17,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 use byo_kit::uri::{decode, encode};
+use byo_kit::watch::Watch;
 use dialog::{Dialog, Kind};
 use kdbx::Key;
 use vault::{Change, Entry, Failure, Vault};
@@ -592,7 +593,7 @@ impl Passwords {
                 }
                 link = self.root.join(format!("{stem} {i}.kdbx"));
             }
-            std::fs::create_dir_all(&self.root).map_err(|e| e.to_string())?;
+            byo_kit::folders::make_private(&self.root).map_err(|e| e.to_string())?;
             std::os::unix::fs::symlink(&path, link).map_err(|e| e.to_string())?;
             self.look();
             self.tell();
@@ -800,19 +801,14 @@ impl Passwords {
     }
 }
 
-fn watch(root: &Path, sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    use notify::Watcher;
-    let _ = std::fs::create_dir_all(root);
-    let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        if event.is_ok_and(|e| !e.kind.is_access()) {
-            let _ = sender.send(Input::Changed);
-        }
-    })
-    .ok()?;
-    if let Err(e) = watcher.watch(root, notify::RecursiveMode::NonRecursive) {
-        tracing::warn!("can't watch {}: {e}", root.display());
+fn watch(root: &Path, sender: Sender<Input>) -> Option<Watch> {
+    // Nobody else has to know which files there are. Those that we made before could be seen by others.
+    if let Err(e) = byo_kit::folders::keep_private(root) {
+        tracing::warn!("others may see what is in {}: {e}", root.display());
     }
-    Some(watcher)
+    let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
+    watch.folder(root);
+    Some(watch)
 }
 
 fn folder() -> PathBuf {

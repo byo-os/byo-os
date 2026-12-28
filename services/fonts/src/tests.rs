@@ -37,7 +37,7 @@ impl Folder {
         Folders {
             user: self.0.join("fonts"),
             disabled: self.0.join("disabled"),
-            trash: self.0.join("trash"),
+            trash: self.0.join("Trash"),
             others: vec![(assets(), Owner::Byo)],
         }
     }
@@ -207,17 +207,17 @@ fn installing_disabling_and_removing() {
         assert!(folders.trash.join("files/Felipa-Regular.ttf").exists());
     }
 
-    library::restore("Felipa", &folders, &mut removed).unwrap();
+    library::restore("Felipa", &mut removed).unwrap();
     assert!(folders.user.join("Felipa-Regular.ttf").exists());
     let info = folders.trash.join("info/Felipa-Regular.ttf.trashinfo");
     assert!(!info.exists());
     let restored = scanner.scan(&folders);
     let family = restored.find("Felipa").unwrap();
-    assert!(library::restore("Felipa", &folders, &mut removed).is_err());
+    assert!(library::restore("Felipa", &mut removed).is_err());
     // Another one has its place now.
     library::remove(family, &folders, &mut removed).unwrap();
     library::install(&file, &folders).unwrap();
-    assert!(library::restore("Felipa", &folders, &mut removed).is_err());
+    assert!(library::restore("Felipa", &mut removed).is_err());
 }
 
 /// The daemon, doing its work when it is told to

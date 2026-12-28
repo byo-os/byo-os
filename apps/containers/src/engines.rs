@@ -8,7 +8,7 @@ use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use byo_kit::component::{Component, list, program};
-use byo_kit::folders;
+use byo_kit::{folders, programs};
 use serde_json::Value;
 
 use crate::apple::Apple;
@@ -332,11 +332,11 @@ impl Starter {
     pub fn start(&self) -> Result<(), String> {
         let run = |words: &[String]| -> Result<Vec<u8>, String> {
             let (program, arguments) = words.split_first().ok_or("Nothing to start")?;
-            let done = tool::run(Command::new(program).args(arguments), LONG);
+            let done = programs::run(Command::new(program).args(arguments), LONG);
             let done = done.map_err(|e| e.to_string())?;
-            match done.is_right {
+            match done.is_right() {
                 true => Ok(done.output),
-                false => Err(done.problem()),
+                false => Err(tool::problem(&done)),
             }
         };
         let podman = |program: &Path, words: &[&str]| {

@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use byo::Prop;
 use byo::memory::Shared;
+use byo_kit::formats;
 use byo_kit::out::val;
 use memmap2::{MmapMut, MmapOptions};
 
@@ -13,7 +14,6 @@ use crate::layout::{Look, Map, Rect, Wish};
 use crate::paint::{self, Style};
 use crate::scan::Scan;
 use crate::tree::{ROOT, Sums, Tree};
-use crate::words;
 
 /// Where there is space for a name, and for a size below it, in logical pixels
 const NAME: (f32, f32) = (64.0, 24.0);
@@ -122,7 +122,7 @@ fn labels(tree: &Tree, map: &Map, wish: &Wish) -> Vec<Label> {
                 rect,
                 name: tree.title(tile.node),
                 size: if has_size {
-                    words::size(size)
+                    formats::bytes(size)
                 } else {
                     String::new()
                 },

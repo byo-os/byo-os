@@ -3,10 +3,11 @@
 
 use std::rc::Rc;
 
+use byo_kit::formats;
 use byo_kit::out::val;
 use byo_kit::page::shorten;
 
-use crate::folder::{Content, Entry, Sort, compare, describe_size};
+use crate::folder::{Content, Entry, Sort, compare};
 use crate::page::{Files as _, Page};
 use crate::place;
 use crate::sources::{Mount, Sources};
@@ -26,10 +27,10 @@ impl Banner {
     fn text(&self) -> String {
         let facts = [
             Some(self.mount.note.clone()).filter(|n| !n.is_empty()),
-            self.mount.size.map(describe_size),
+            self.mount.size.map(formats::bytes),
             self.mount
                 .free
-                .map(|f| format!("{} free", describe_size(f))),
+                .map(|f| format!("{} free", formats::bytes(f))),
             (self.changes == Some(false)).then(|| "read-only".to_owned()),
         ];
         let facts: Vec<String> = facts.into_iter().flatten().collect();
@@ -115,8 +116,8 @@ impl View {
             (None, _) => "…".to_owned(),
             (Some(Err(e)), _) => e.clone(),
             (_, 0) => "Empty".to_owned(),
-            (_, 1) => format!("1 item, {}", describe_size(entry.size)),
-            (_, count) => format!("{count} items, {}", describe_size(entry.size)),
+            (_, 1) => format!("1 item, {}", formats::bytes(entry.size)),
+            (_, count) => format!("{count} items, {}", formats::bytes(entry.size)),
         };
         page.view(&id("in"), "w-full h-full flex-col gap-3 p-4", |page| {
             page.view(
@@ -159,7 +160,7 @@ impl View {
             });
             if !file.is_folder {
                 let class = "text-xs text-fg-muted whitespace-nowrap";
-                page.text(&format!("{id}-s"), &describe_size(file.size), class);
+                page.text(&format!("{id}-s"), &formats::bytes(file.size), class);
             }
         });
     }

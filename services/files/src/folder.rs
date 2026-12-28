@@ -12,7 +12,7 @@ use std::time::{Duration, SystemTime};
 
 pub use byo_kit::find::compare_names;
 use byo_kit::types::{self, FOLDER};
-use notify::{RecursiveMode, Watcher};
+use byo_kit::watch::Watch;
 
 use crate::Input;
 use crate::facts::Facts;
@@ -155,7 +155,7 @@ pub type Content = Result<Vec<Rc<Entry>>, String>;
 pub struct Folders {
     known: HashMap<PathBuf, Known>,
     sender: Sender<Input>,
-    watcher: Option<notify::RecommendedWatcher>,
+    watcher: Option<Watch>,
     sources: Sources,
     /// Opening an archive goes into it.
     pub browses: bool,
@@ -174,23 +174,15 @@ struct Known {
 impl Folders {
     pub fn new(sender: Sender<Input>, sources: Sources) -> Self {
         let changes = sender.clone();
-        let watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-            let Ok(event) = event else {
-                return;
-            };
-            if !event.kind.is_access() {
-                for path in event.paths {
-                    let _ = changes.send(Input::Changed(path));
-                }
+        let watcher = Watch::new(move |paths| {
+            for path in paths {
+                let _ = changes.send(Input::Changed(path));
             }
         });
-        if let Err(e) = &watcher {
-            tracing::warn!("can't watch folders: {e}");
-        }
         Self {
             known: HashMap::new(),
             sender,
-            watcher: watcher.ok(),
+            watcher,
             sources,
             browses: false,
         }
@@ -210,8 +202,8 @@ impl Folders {
 
     fn watch_again(&mut self, path: &Path) {
         if let Some(watcher) = &mut self.watcher {
-            let _ = watcher.unwatch(path);
-            let _ = watcher.watch(path, RecursiveMode::NonRecursive);
+            watcher.forget(path);
+            watcher.folder(path);
         }
     }
 
@@ -222,9 +214,8 @@ impl Folders {
             if search_of(path).is_none()
                 && place::is_local(path)
                 && let Some(watcher) = &mut self.watcher
-                && let Err(e) = watcher.watch(path, RecursiveMode::NonRecursive)
             {
-                tracing::debug!("can't watch {}: {e}", path.display());
+                watcher.folder(path);
             }
             self.start_reading(path);
         }
@@ -406,7 +397,7 @@ impl Folders {
                 && place::is_local(path)
                 && let Some(watcher) = watcher
             {
-                let _ = watcher.unwatch(path);
+                watcher.forget(path);
             }
             keep
         });
@@ -532,20 +523,6 @@ pub fn matches(pattern: &str, name: &str) -> bool {
     pattern[p..].iter().all(|c| *c == '*')
 }
 
-pub fn describe_size(size: u64) -> String {
-    let mut size = size as f64;
-    for unit in ["bytes", "KB", "MB", "GB", "TB"] {
-        if size < 999.5 {
-            return match unit == "bytes" || size >= 99.5 {
-                true => format!("{size:.0} {unit}"),
-                false => format!("{size:.1} {unit}"),
-            };
-        }
-        size /= 1000.0;
-    }
-    format!("{size:.0} PB")
-}
-
 pub fn describe_time(time: Option<SystemTime>, now: &jiff::Zoned) -> String {
     let time = time.and_then(|t| jiff::Timestamp::try_from(t).ok());
     let Some(time) = time.map(|t| t.to_zoned(now.time_zone().clone())) else {
@@ -668,10 +645,8 @@ impl Bookmarks {
         if let Some(folder) = file.parent() {
             std::fs::create_dir_all(folder)?;
         }
-        // Nobody should find only half of it.
-        let next = file.with_extension("new");
-        std::fs::write(&next, new)?;
-        std::fs::rename(next, file)
+        // Others read and change it, too.
+        byo_kit::files::write(&file, new)
     }
 }
 
@@ -821,10 +796,6 @@ mod tests {
 
     #[test]
     fn descriptions() {
-        assert_eq!(describe_size(0), "0 bytes");
-        assert_eq!(describe_size(999), "999 bytes");
-        assert_eq!(describe_size(1500), "1.5 KB");
-        assert_eq!(describe_size(999_999), "1.0 MB");
         let now: jiff::Zoned = "2026-12-25T12:00[UTC]".parse().unwrap();
         let time = |t: &str| {
             let time: jiff::Timestamp = t.parse().unwrap();

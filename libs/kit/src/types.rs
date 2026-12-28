@@ -108,10 +108,9 @@ fn database() -> &'static Database {
 /// Where programs put data for others, the most important last.
 pub fn data_folders() -> Vec<PathBuf> {
     let var = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
-    let home = var("HOME").unwrap_or_default();
     let shared = var("XDG_DATA_DIRS").unwrap_or("/usr/local/share:/usr/share".into());
     let mut roots: Vec<PathBuf> = shared.split(':').rev().map(PathBuf::from).collect();
-    roots.push(var("XDG_DATA_HOME").map_or(PathBuf::from(home).join(".local/share"), Into::into));
+    roots.push(crate::folders::data());
     roots
 }
 

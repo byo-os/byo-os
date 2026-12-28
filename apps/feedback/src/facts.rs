@@ -17,7 +17,7 @@ pub struct Facts {
 pub fn find() -> Facts {
     let variable = |name| std::env::var(name).ok().filter(|v: &String| !v.is_empty());
     let mut names = Names {
-        home: variable("HOME").unwrap_or_default(),
+        home: byo_kit::folders::home().to_string_lossy().into_owned(),
         user: variable("USER")
             .or_else(|| variable("LOGNAME"))
             .unwrap_or_default(),

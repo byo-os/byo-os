@@ -3,10 +3,11 @@
 
 use std::collections::HashMap;
 
+use byo_kit::formats;
 use serde_json::{Map, Value};
 
 use crate::live::Live;
-use crate::model::{Group, bytes, filled, hertz, memory};
+use crate::model::{Group, filled, hertz, memory};
 
 /// What to ask `system_profiler` for, and which sections have something from that. What people
 /// look at first is first.
@@ -398,7 +399,7 @@ impl Mac {
         let disks = self.all("SPNVMeDataType").iter().flat_map(items);
         let disks = disks.map(|disk| {
             let size = disk.get("size_in_bytes").and_then(Value::as_u64);
-            let size = size.map(bytes).or_else(|| get(disk, "size"));
+            let size = size.map(formats::bytes).or_else(|| get(disk, "size"));
             let name = get(disk, "device_model").or_else(|| name_of(disk));
             Group::new(name.unwrap_or_else(|| "Disk".into()))
                 .row("Kind", "SSD (NVMe)".to_owned())
@@ -481,8 +482,11 @@ impl Mac {
                     "Security",
                     on_air("spairport_security_mode").map(|s| s.replace("Wpa", "WPA")),
                 )
-                .row("Received", is_moving.then(|| bytes(traffic.received)))
-                .row("Sent", is_moving.then(|| bytes(traffic.sent)))
+                .row(
+                    "Received",
+                    is_moving.then(|| formats::bytes(traffic.received)),
+                )
+                .row("Sent", is_moving.then(|| formats::bytes(traffic.sent)))
                 .private(
                     "MAC address",
                     inside("Ethernet", "MAC Address").or(traffic.hardware),

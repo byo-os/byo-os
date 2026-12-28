@@ -1,9 +1,10 @@
 //! Which agents there are, and how each of them is started. See `AGENTS-APP.md` for where that is from.
 
 use std::ffi::OsString;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
+use byo_kit::component::is_program;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -110,12 +111,6 @@ fn folders() -> Vec<PathBuf> {
 
 pub fn search_path() -> OsString {
     std::env::join_paths(folders()).unwrap_or_default()
-}
-
-fn is_program(path: &Path) -> bool {
-    use std::os::unix::fs::PermissionsExt;
-    path.metadata()
-        .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
 }
 
 pub fn find(program: &str) -> Option<PathBuf> {

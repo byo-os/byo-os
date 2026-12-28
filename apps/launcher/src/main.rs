@@ -1381,28 +1381,20 @@ impl Log for u32 {
 
 fn write(file: &PathBuf, content: &str) {
     let folder = file.parent().map_or(Ok(()), std::fs::create_dir_all);
-    if let Err(e) = folder.and_then(|()| std::fs::write(file, content)) {
+    if let Err(e) = folder.and_then(|()| byo_kit::files::write(file, content)) {
         tracing::warn!("can't write {}: {e}", file.display());
     }
 }
 
-fn folder(variable: &str, below_home: &str) -> Option<PathBuf> {
-    let folder = std::env::var_os(variable).map(PathBuf::from);
-    let folder = folder.filter(|f| f.is_absolute());
-    let folder = folder.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(below_home)));
-    folder.map(|f| f.join("byo-os"))
-}
-
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let config = folder("XDG_CONFIG_HOME", ".config");
-    let data = folder("XDG_STATE_HOME", ".local/state");
-    let files = config.zip(data).map(|(config, data)| Files {
+    let config = folders::config().join("byo-os");
+    let files = Files {
         dock: config.join("dock"),
-        counts: data.join("launches"),
+        counts: folders::state().join("byo-os/launches"),
         stacks: config.join("dock-folders"),
-    });
-    let mut launchers = parts::Launchers::new(io::stdout(), files);
+    };
+    let mut launchers = parts::Launchers::new(io::stdout(), Some(files));
     launchers.start();
     let (sender, inputs) = mpsc::channel();
     std::thread::spawn(move || {

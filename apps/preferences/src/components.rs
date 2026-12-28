@@ -3,8 +3,9 @@
 use std::collections::BTreeSet;
 
 use byo::{Command, Prop};
-use byo_kit::component::list::{KINDS, megabytes};
+use byo_kit::component::list::KINDS;
 use byo_kit::form::remove;
+use byo_kit::formats;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -99,7 +100,7 @@ fn total(items: &[&Item]) -> String {
     let bytes: u64 = items.iter().map(|i| i.bytes).sum();
     let size = match bytes {
         0 => String::new(),
-        bytes => megabytes(bytes),
+        bytes => formats::bytes(bytes),
     };
     facts(&[&format!("{} installed", items.len()), &size])
 }

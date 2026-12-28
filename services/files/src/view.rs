@@ -10,14 +10,16 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
+use byo_kit::ranges;
 
 use crate::banner::Banner;
 use crate::desk::Desk;
 use crate::flight::Flights;
 use crate::folder::{
-    Content, Entry, Folders, Place, Sort, compare, describe_kind, describe_size, describe_time,
-    home, matches, search_of, search_path,
+    Content, Entry, Folders, Place, Sort, compare, describe_kind, describe_time, home, matches,
+    search_of, search_path,
 };
 use crate::groups::{self, Grouping};
 use crate::narrow::Space;
@@ -1502,7 +1504,7 @@ impl View {
                 for sort in &self.columns_shown() {
                     let text = match sort {
                         Sort::Size if entry.is_folder => String::new(),
-                        Sort::Size => describe_size(entry.size),
+                        Sort::Size => formats::bytes(entry.size),
                         Sort::Place => {
                             let folder = entry.path.parent().map(short_path);
                             shorten(&folder.unwrap_or_default(), 40)
@@ -1645,7 +1647,7 @@ impl View {
                 let size: u64 = stack.files.iter().map(|f| f.size).sum();
                 page.slot(Sort::Size.name(), |page| {
                     let class = "text-xs text-fg-muted whitespace-nowrap";
-                    page.text(&part(Sort::Size.name()), &describe_size(size), class);
+                    page.text(&part(Sort::Size.name()), &formats::bytes(size), class);
                 });
             }
         });
@@ -2399,12 +2401,12 @@ impl View {
                 let text = get(props, "selected").unwrap_or_default();
                 self.active = pane;
                 told.extend(self.finish_renaming(true, page));
-                if self.adds_tapped(pane, &ranges(text)) {
+                if self.adds_tapped(pane, &ranges::pairs(text).collect::<Vec<_>>()) {
                     self.show_chosen(pane, page);
                     told.push(Told::Selected);
                     return true;
                 }
-                self.select(pane, ranges(text), folders, page, told);
+                self.select(pane, ranges::pairs(text).collect(), folders, page, told);
             }
             "open" => {
                 let index = number("index").unwrap_or(usize::MAX);
@@ -2871,14 +2873,6 @@ pub(crate) fn draw_open(id: &str, size: u32, page: &mut Page) {
 
 /// What lists show besides names, unless someone wants something else
 const SHOWN: [Sort; 3] = [Sort::Size, Sort::Modified, Sort::Kind];
-
-fn ranges(text: &str) -> Vec<(usize, usize)> {
-    let parse = |part: &str| {
-        let (first, last) = part.split_once('-').unwrap_or((part, part));
-        Some((first.parse().ok()?, last.parse().ok()?))
-    };
-    text.split(' ').filter_map(parse).collect()
-}
 
 /// The paths of files, in the way that events have them.
 pub fn join_paths(paths: &[PathBuf]) -> String {

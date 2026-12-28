@@ -299,7 +299,7 @@ fn usual_place() -> PathBuf {
 impl App {
     fn new(out: SharedOut, wishes: Sender<Wish>) -> Self {
         out.batch(|em| {
-            em.observe_many(&["clipboard"])?;
+            em.observe_many(&["clipboard", byo_kit::formats::OBSERVED])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Virtual Machines", &settings::CARDS);
@@ -1705,6 +1705,8 @@ impl App {
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
                 self.someone_copied(&id, &props);
             }
+            // Dates are written in another way.
+            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
             Command::Destroy { kind, id } if kind == "clipboard" => {
                 if self.text_here.as_deref() == Some(&*id) {
                     self.text_here = None;

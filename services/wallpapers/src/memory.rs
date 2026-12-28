@@ -164,8 +164,7 @@ pub fn keep(slot: &Slot, folder: &Path) -> io::Result<PathBuf> {
         .file
         .extension()
         .map_or("jpg".into(), |e| e.to_string_lossy());
-    let names = std::iter::once(format!("{name}.{end}"));
-    let mut names = names.chain((2..1000).map(|n| format!("{name} {n}.{end}")));
+    let mut names = byo_kit::files::names(format!("{name}.{end}"), false);
     let mut from = std::fs::File::open(&slot.file)?;
     let (mut to, path) = loop {
         let Some(name) = names.next() else {

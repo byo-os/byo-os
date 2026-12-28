@@ -3,6 +3,7 @@
 use std::collections::{BTreeSet, HashMap};
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::number;
@@ -512,28 +513,15 @@ fn talk(app: &mut App, page: &mut Page) {
 }
 
 fn empty() -> Vec<Part> {
-    let icon = Part::new("icon", "empty-icon", |id, page| {
-        let props = [
-            val("name", "sf:bubble.left.and.bubble.right fd:user-available"),
-            val("size", "56"),
-            val("class", "opacity-60 mx-auto mt-24"),
-        ];
-        page.put("icon", id, &props);
-    });
-    let title = "text-lg font-semibold text-fg text-center w-full";
-    let note = "text-sm text-fg-muted text-center w-full";
-    let about = "Agents such as Claude Code and Codex work on the files in a folder.";
-    vec![
-        icon,
-        text("empty-title", "Start a Session", title),
-        text("empty-note", about, note),
-        Part::new("view", "empty-buttons", |id, page| {
-            page.view(id, "w-full flex-row justify-center pt-2", |page| {
-                let props = [val("label", "New Session…"), val("variant", "primary")];
-                page.put("button", "do-new-here", &props);
-            });
-        }),
-    ]
+    let empty = Empty::new("Start a Session")
+        .icon("sf:bubble.left.and.bubble.right fd:user-available")
+        .note("Agents such as Claude Code and Codex work on the files in a folder.")
+        .button("do-new-here", "New Session…", "primary");
+    // It is where the conversation would be, which is only as high as what is in it.
+    vec![Part::new("view", "empty", |id, page| {
+        let class = "w-full flex-col items-center gap-3 pt-24";
+        page.view(id, class, |page| empty.draw_inside(id, page));
+    })]
 }
 
 /// What is above the field

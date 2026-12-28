@@ -7,8 +7,13 @@ use std::process::Command;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::Duration;
 
+use byo_kit::programs;
+
 /// Programs have to be started for some, so this isn't as often as for the rest.
 const EVERY: Duration = Duration::from_secs(2);
+
+/// Waking up a card can take a while.
+const PATIENCE: Duration = Duration::from_secs(20);
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Gpu {
@@ -62,19 +67,9 @@ impl Programs {
         if self.has_failed {
             return None;
         }
-        let output = Command::new(name)
-            .args(arguments)
-            .stdin(std::process::Stdio::null())
-            .output();
-        match output {
-            Ok(output) if output.status.success() => {
-                Some(String::from_utf8_lossy(&output.stdout).into_owned())
-            }
-            _ => {
-                self.has_failed = true;
-                None
-            }
-        }
+        let said = programs::ask(Command::new(name).args(arguments), PATIENCE);
+        self.has_failed = said.is_none();
+        said
     }
 
     fn read(&mut self) -> Vec<Gpu> {

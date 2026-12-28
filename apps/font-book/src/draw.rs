@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo_kit::alert::Alert;
+use byo_kit::empty::Empty;
 use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
@@ -747,10 +748,7 @@ fn stage(book: &mut Book, page: &mut Page) {
     let stays =
         |class: &'static str| Part::new("view", name, move |id, page| page.view(id, class, |_| ()));
     let (pane, id) = match name {
-        "empty" => (
-            stays("w-full h-full flex-col items-center justify-center gap-3 p-6"),
-            name.to_owned(),
-        ),
+        "empty" => (stays("w-full h-full flex-col"), name.to_owned()),
         "pane-characters" => (
             stays("w-full flex-1 min-h-0 flex-col gap-2"),
             name.to_owned(),
@@ -780,26 +778,14 @@ fn empty(book: &Book) -> Vec<Part> {
     if book.chosen.is_some() || book.service.is_none() {
         return Vec::new();
     }
-    let icon = Part::new("icon", "empty-icon", |id, page| {
-        let props = [
-            val("name", "sf:textformat fd:preferences-desktop-font"),
-            val("size", "64"),
-            val("class", "opacity-60"),
-        ];
-        page.put("icon", id, &props);
-    });
-    let note = Part::new("text", "empty-note", |id, page| {
-        let text = match book.families.is_empty() {
-            true => "No Fonts",
-            false => "Select a font to preview it",
-        };
-        page.text(id, text, "text-sm text-fg-muted text-center");
-    });
-    vec![
-        icon,
-        note,
-        button("add-too-2", "Install Fonts…", "default", false),
-    ]
+    let title = match book.families.is_empty() {
+        true => "No Fonts",
+        false => "Select a font to preview it",
+    };
+    let empty = Empty::new(title)
+        .icon("sf:textformat fd:preferences-desktop-font")
+        .button("do-add-too-2", "Install Fonts…", "primary");
+    vec![empty.part("nothing")]
 }
 
 /// Text in the chosen style, with the axes as they are now

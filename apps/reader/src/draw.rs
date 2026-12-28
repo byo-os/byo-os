@@ -1,6 +1,7 @@
 //! What the main window looks like: feeds at the side, the articles of one, and one article, or the shelf with books.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{share, split};
@@ -466,19 +467,7 @@ impl Drawn {
                 // The text goes with the view that it is in.
                 app.article.forget();
             }
-            let hint = Part::new("view", "choose", |id, page| {
-                page.view(
-                    id,
-                    "w-full h-full flex-col items-center justify-center",
-                    |page| {
-                        page.text(
-                            "choose-text",
-                            "No Article Selected",
-                            "text-sm text-fg-muted",
-                        );
-                    },
-                );
-            });
+            let hint = Empty::new("No Article Selected").part("choose");
             return self.middle.update("middle", vec![hint], page);
         }
         let around = Part::new("view", "article", |id, page| {
@@ -501,18 +490,16 @@ impl Drawn {
 
     fn shelf(&mut self, app: &mut App, page: &mut Page) {
         if app.shelf.is_empty() {
-            let text = if app.is_scanning {
-                "Looking for books…"
+            let nothing = if app.is_scanning {
+                Empty::line("Looking for books…")
             } else {
-                "No Books"
+                let note = "Add EPUB books, or put them into the folder for books.";
+                Empty::new("No Books").note(note)
             };
-            let nothing = nothing(
-                "no-books",
-                text,
-                "Add EPUB books, or put them into the folder for books.",
-                Some(("now-add-book", "Add Books…")),
-            );
-            return self.shelf.update("books", vec![nothing], page);
+            let nothing = nothing.button("now-add-book", "Add Books…", "primary");
+            return self
+                .shelf
+                .update("books", vec![nothing.part("no-books")], page);
         }
         let count = app.shelf.len();
         let range = app.shelf_range.0.min(count)..app.shelf_range.1.min(count);
@@ -547,26 +534,6 @@ pub fn button(id: &str, label: &str, variant: &str, page: &mut Page) {
     let mut props = vec![val("label", label), val("class", "shrink-0")];
     props.extend((!variant.is_empty()).then(|| val("variant", variant)));
     page.put("button", id, &props);
-}
-
-/// Something in the middle, with a button if there is something to do
-pub fn nothing(id: &str, text: &str, more: &str, action: Option<(&str, &str)>) -> Part {
-    Part::new("view", id, |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            page.text(&format!("{id}-text"), text, "text-sm text-fg text-center");
-            if !more.is_empty() {
-                page.text(
-                    &format!("{id}-more"),
-                    more,
-                    "text-xs text-fg-muted text-center max-w-xs",
-                );
-            }
-            if let Some((action, label)) = action {
-                button(action, label, "", page);
-            }
-        });
-    })
 }
 
 fn toolbar(app: &App) -> Vec<Part> {
@@ -664,25 +631,21 @@ fn empty(app: &App) -> Option<Part> {
         Choice::Feed(id) => app.store.sub(id).map_or("", |s| s.trouble.as_str()),
         _ => "",
     };
-    let (text, more, action) = if app.store.subs().is_empty() {
-        (
-            "No Feeds",
-            "Follow websites to have their new articles here.",
-            Some(("now-add", "Add Feed…")),
-        )
+    let nothing = if app.store.subs().is_empty() {
+        Empty::new("No Feeds")
+            .note("Follow websites to have their new articles here.")
+            .button("now-add", "Add Feed…", "primary")
     } else if !app.typed.trim().is_empty() {
-        ("No Results", "", None)
+        Empty::new("No Results")
     } else if !app.busy.is_empty() {
-        ("Loading…", "", None)
+        Empty::line("Loading…")
     } else {
         match app.choice {
-            Choice::Saved => (
-                "No Saved Articles",
-                "Articles you save are kept here.",
-                None,
-            ),
-            Choice::Unread => ("No Unread Articles", "", None),
-            _ => ("No Articles", trouble, None),
+            Choice::Saved => {
+                Empty::new("No Saved Articles").note("Articles you save are kept here.")
+            }
+            Choice::Unread => Empty::new("No Unread Articles"),
+            _ => Empty::new("No Articles").note(trouble),
         }
     };
     Some(Part::new("view", "no-articles", |id, page| {
@@ -691,17 +654,7 @@ fn empty(app: &App) -> Option<Part> {
             id,
             "absolute inset-0 pt-16 flex-col pointer-events-none",
             |page| {
-                let inner = nothing("no-articles-in", text, more, None);
-                inner.draw(page);
-                if let Some((id, label)) = action {
-                    page.view(
-                        "no-articles-do",
-                        "w-full flex-1 flex-row justify-center pointer-events-auto",
-                        |page| {
-                            button(id, label, "", page);
-                        },
-                    );
-                }
+                nothing.draw("no-articles-in", page);
             },
         );
     }))

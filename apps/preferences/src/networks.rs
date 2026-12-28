@@ -1,5 +1,6 @@
 //! “Wi-Fi” and “Network”: lists of them. What there is to say about one is in a sheet, see `sheet.rs`.
 
+use byo_kit::find::simplify;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
@@ -32,8 +33,8 @@ impl Hardware {
         let is_used = |n: &&Object| matches!(text(n, "state"), "connected" | "connecting");
         let (used, others): (Vec<_>, Vec<_>) = all.into_iter().partition(is_used);
         let has_many = others.len() > FEW;
-        let query = self.query.trim().to_lowercase();
-        let is_found = |n: &&Object| text(n, "name").to_lowercase().contains(&query);
+        let query = simplify(self.query.trim());
+        let is_found = |n: &&Object| simplify(text(n, "name")).contains(&query);
         let others = others.into_iter().filter(is_found);
         let (away, near): (Vec<_>, Vec<_>) = others.partition(|n| text(n, "state") == "away");
         let (known, new): (Vec<_>, Vec<_>) = near.into_iter().partition(|n| is(n, "saved"));

@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::form::{self, select_as_wide};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
@@ -195,21 +196,6 @@ fn toolbar(app: &App) -> Vec<Part> {
     ]
 }
 
-/// Something in the middle, if there is nothing else
-fn nothing(title: &str, text: &str) -> Part {
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-2 p-6";
-        page.view(id, class, |page| {
-            page.text(
-                "nothing-title",
-                title,
-                "text-base font-semibold text-fg text-center",
-            );
-            page.text("nothing-text", text, "text-sm text-fg-muted text-center");
-        });
-    })
-}
-
 // -- The mixer -----------------------------------------------------------------
 
 fn mixer(app: &App) -> Vec<Part> {
@@ -219,7 +205,11 @@ fn mixer(app: &App) -> Vec<Part> {
             true => "The sound service isn’t responding.",
             false => "Audio Mixer requires PipeWire.",
         };
-        return vec![nothing("Sound Isn’t Available", text)];
+        return vec![
+            Empty::new("Sound Isn’t Available")
+                .note(text)
+                .part("nothing"),
+        ];
     }
     let mut all = vec![device_card(app, true), device_card(app, false)];
     let (playing, recording) = (model.groups(true), model.groups(false));

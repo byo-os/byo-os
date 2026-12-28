@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
@@ -298,17 +299,12 @@ fn stage(
     let list = app.list();
     let mut parts = Vec::new();
     if lines.is_empty() {
-        let text = match (app.is_searching(), app.loading.is_some()) {
-            (true, _) => "No results",
-            (_, true) => "Gathering information…",
-            _ => "No information available",
+        let empty = match (app.is_searching(), app.loading.is_some()) {
+            (true, _) => Empty::new("No results"),
+            (_, true) => Empty::line("Gathering information…"),
+            _ => Empty::new("No information available"),
         };
-        parts.push(Part::new("view", "empty", |id, page| {
-            let class = "w-full h-full flex-col items-center justify-center p-6";
-            page.view(id, class, |page| {
-                page.text("empty-text", text, "text-sm text-fg-muted text-center");
-            });
-        }));
+        parts.push(empty.part("empty"));
     } else {
         if app.section == "overview" && !app.is_searching() {
             let groups = sections.iter().find(|(name, _)| *name == "overview");

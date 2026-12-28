@@ -3,9 +3,11 @@
 use std::cmp::Reverse;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
+use std::time::Duration;
 
 use byo_kit::out::base64;
+use byo_kit::programs::{self, Done};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -166,22 +168,13 @@ impl Message {
 }
 
 fn from_git(folder: &Path) -> Option<Vec<String>> {
-    let output = Command::new(crate::agents::find("git")?)
-        // Settings of the folder could make it start other programs.
-        .args([
-            "-c",
-            "core.fsmonitor=false",
-            "ls-files",
-            "-coz",
-            "--exclude-standard",
-        ])
-        .current_dir(folder)
-        .stdin(Stdio::null())
-        .stderr(Stdio::null())
-        .output()
-        .ok()
-        .filter(|o| o.status.success())?;
-    let names = output.stdout.split(|b| *b == 0).filter(|n| !n.is_empty());
+    let mut git = Command::new(crate::agents::find("git")?);
+    // Settings of the folder could make it start other programs.
+    git.args(["-c", "core.fsmonitor=false", "ls-files", "-coz"]);
+    git.arg("--exclude-standard").current_dir(folder);
+    let done = programs::run(&mut git, Duration::from_secs(20)).ok();
+    let done = done.filter(Done::is_right)?;
+    let names = done.output.split(|b| *b == 0).filter(|n| !n.is_empty());
     let names = names.map(|n| String::from_utf8_lossy(n).into_owned());
     Some(names.take(MOST_FILES).collect())
 }

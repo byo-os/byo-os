@@ -5,10 +5,12 @@ use std::io::Write as _;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::Duration;
 
 use byo_kit::component::items::Item;
 use byo_kit::component::list::{Entry, find, own_folder};
 use byo_kit::component::program;
+use byo_kit::programs;
 use byo_speech::language::{self, main_part};
 use byo_speech::wav::{self, Sound};
 
@@ -156,8 +158,8 @@ pub fn installed() -> Vec<Voice> {
 }
 
 fn written(command: &mut Command) -> Option<String> {
-    let output = command.stdin(Stdio::null()).output().ok()?;
-    Some(String::from_utf8_lossy(&output.stdout).into_owned())
+    let done = programs::run(command, Duration::from_secs(20)).ok()?;
+    Some(done.text())
 }
 
 fn piper() -> Option<PathBuf> {

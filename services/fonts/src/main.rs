@@ -16,7 +16,7 @@ mod windows;
 use std::collections::{HashMap, VecDeque};
 use std::fs::File;
 use std::io::{self, Write};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
@@ -28,6 +28,7 @@ use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
+use byo_kit::watch::Watch;
 use library::{Family, Folders, Library, Removed, Scanner};
 use pickers::Pickers;
 use saved::Saved;
@@ -185,7 +186,7 @@ fn change(
             done.answer = Some((kind, seq, result.map(|()| Answer::default())));
         }
         Job::Restore(seq, name) => {
-            let result = library::restore(&name, folders, removed);
+            let result = library::restore(&name, removed);
             done.answer = Some(("restore", seq, result.map(|()| Answer::default())));
         }
     }
@@ -429,28 +430,15 @@ impl Fonts {
 }
 
 /// Watch the folders with fonts. Those that come later are found when something else changes.
-fn watch(folders: &Folders, sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    use notify::Watcher;
+fn watch(folders: &Folders, sender: Sender<Input>) -> Option<Watch> {
     // One that isn't there can't be watched. A component can come at any time.
     let of_components = byo_kit::component::list::own_folder().join("fonts");
     for mine in [&folders.user, &folders.disabled, &of_components] {
         let _ = std::fs::create_dir_all(mine);
     }
-    let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        if event.is_ok_and(|e| !e.kind.is_access()) {
-            let _ = sender.send(Input::Changed);
-        }
-    })
-    .ok()?;
-    let mut add = |folder: &Path| {
-        if folder.is_dir()
-            && let Err(e) = watcher.watch(folder, notify::RecursiveMode::Recursive)
-        {
-            tracing::warn!("can't watch {}: {e}", folder.display());
-        }
-    };
-    folders.all().for_each(&mut add);
-    Some(watcher)
+    let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
+    folders.all().for_each(|f| watch.tree(f));
+    Some(watch)
 }
 
 /// Do all that comes, in a thread of its own, so that nobody waits for it.

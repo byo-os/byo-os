@@ -31,6 +31,7 @@ use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::ranges;
 use byo_kit::settings::{Heard, Settings};
 
 use gpu::Gpu;
@@ -703,7 +704,7 @@ impl Manager {
             .filter_map(|key| self.places.get(key).copied())
             .collect();
         places.sort_unstable();
-        let selected = table::ranges(&places);
+        let selected = ranges::show(&places);
         let sort = draw::sort_props(self.layout().sort, self.layout().is_down);
         // It is changed while the rows look at the rest.
         let Some(mut table) = self.table.take() else {
@@ -939,7 +940,7 @@ impl Manager {
             "select" => {
                 let selected = get(props, "selected").unwrap_or_default();
                 selected.clone_into(&mut table.selected);
-                let places = table::parse_ranges(selected, self.rows.len());
+                let places = ranges::read(selected, self.rows.len());
                 let keys = places.iter().map(|i| self.rows[*i].node.key.clone());
                 self.chosen = keys.collect();
                 self.draw();

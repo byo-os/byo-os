@@ -24,6 +24,7 @@ use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::ranges;
 use byo_kit::settings::{Heard, Settings};
 use jiff::Zoned;
 
@@ -1677,7 +1678,7 @@ impl Mail {
             }
             ("rows", "select") => {
                 let rows = get(props, "selected").unwrap_or_default();
-                let rows = words::read_ranges(rows, self.ids.len());
+                let rows = ranges::read(rows, self.ids.len());
                 let ids: Vec<_> = rows.iter().map(|row| self.ids[*row].clone()).collect();
                 if ids.len() == 1 && self.is_narrow() && !self.has_drafts() {
                     self.step = Step::Mail;

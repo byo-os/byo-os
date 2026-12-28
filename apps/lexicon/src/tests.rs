@@ -233,7 +233,7 @@ fn choosing_dictionaries() {
         installed("system-foldoc", "FOLDOC", false),
     ]);
     let out = t.send("!action 0 main name=dictionaries seat=c:s");
-    check(&out, "en-word.net · CC BY 4.0 · 32 MB");
+    check(&out, "en-word.net · CC BY 4.0 · 32.0 MB");
     check(&out, "+button drop-wordnet-en");
     // That is up to the package manager.
     lacks(&out, "drop-system-foldoc");

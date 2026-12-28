@@ -21,6 +21,7 @@ use std::sync::mpsc::{self, Sender};
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
 use byo_kit::component::{self, Installer};
+use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
@@ -62,12 +63,7 @@ impl Running {
         }
         match self.total {
             0 => self.step.clone(),
-            total => format!(
-                "{}, {} of {}",
-                self.step,
-                words::size(self.done),
-                words::size(total)
-            ),
+            total => format!("{}, {}", self.step, formats::part(self.done, total)),
         }
     }
 
@@ -776,7 +772,7 @@ impl App {
             return self.complain("The programs for creating file systems aren’t installed.");
         };
         let size = match kind {
-            Kind::Add { most, .. } => words::size(most),
+            Kind::Add { most, .. } => formats::bytes(most),
             Kind::Erase { .. } => String::new(),
         };
         self.close_sheet();

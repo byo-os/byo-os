@@ -1,11 +1,13 @@
 //! Reading a whole picture to change it. What we can't read, the system does: `sips` on a Mac, and `ffmpeg` elsewhere.
 
 use std::ffi::OsString;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::time::{Duration, Instant};
+use std::process::Command;
+use std::time::Duration;
 
 use byo_kit::icons::{self, Picture};
+use byo_kit::programs;
 
 const PATIENCE: Duration = Duration::from_secs(60);
 
@@ -72,26 +74,12 @@ fn convert(
     let to = scratch.0.join("picture");
     // A name that begins with a dash isn't an option then.
     let path = std::path::absolute(path).map_err(failed)?;
-    let mut child = Command::new(program)
-        .args(args(&path, &to))
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(failed)?;
-    let start = Instant::now();
-    let is_done = loop {
-        match child.try_wait() {
-            Ok(Some(status)) => break status.success(),
-            Ok(None) if start.elapsed() < PATIENCE => {
-                std::thread::sleep(Duration::from_millis(20));
-            }
-            _ => {
-                let _ = child.kill();
-                let _ = child.wait();
-                break false;
-            }
-        }
+    let mut command = Command::new(program);
+    command.args(args(&path, &to));
+    let is_done = match programs::run(&mut command, PATIENCE) {
+        Ok(done) => done.is_right(),
+        Err(e) if e.kind() == ErrorKind::TimedOut => false,
+        Err(e) => return Err(failed(e)),
     };
     let data = std::fs::read(&to).ok().filter(|_| is_done);
     let picture = data.and_then(|data| icons::decode(&data, u32::MAX));
@@ -129,13 +117,9 @@ mod system {
             all
         };
         convert("ffmpeg", args, path).map_err(|error| {
-            let is_missing = Command::new("ffmpeg")
-                .arg("-version")
-                .stdin(Stdio::null())
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .status()
-                .is_err();
+            let mut ffmpeg = Command::new("ffmpeg");
+            let version = programs::run(ffmpeg.arg("-version"), PATIENCE);
+            let is_missing = version.is_err_and(|e| e.kind() != ErrorKind::TimedOut);
             match is_missing {
                 true => "Install FFmpeg to edit images of this format.".to_owned(),
                 false => error,

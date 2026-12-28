@@ -3,6 +3,7 @@
 use std::path::Path;
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::split::{self, Panes};
@@ -420,21 +421,20 @@ pub fn is_empty(app: &App) -> bool {
 fn middle(app: &mut App, page: &mut Page) {
     let list = app.list_id();
     if is_empty(app) {
-        let text = match (app.service.is_some(), app.is_searching(), app.only_own) {
-            (false, ..) => "Settings aren’t available because byo-settings isn’t running.",
-            (_, true, _) => "No results",
-            (_, _, true) => "No changed settings",
-            _ => "No keys",
+        let empty = match (app.service.is_some(), app.is_searching(), app.only_own) {
+            (false, ..) => {
+                Empty::line("Settings aren’t available because byo-settings isn’t running.")
+            }
+            (_, true, _) => Empty::new("No results"),
+            (_, _, true) => Empty::new("No changed settings"),
+            _ => Empty::new("No keys"),
         };
-        let part = Part::new("view", "empty", |id, page| {
-            let class = "w-full h-full flex-col items-center justify-center p-6";
-            page.view(id, class, |page| {
-                page.text("empty-text", text, "text-sm text-fg-muted text-center");
-            });
-        });
         app.parts.items.clear();
         app.range = (0, 0);
-        return app.parts.middle.update("middle", vec![part], page);
+        return app
+            .parts
+            .middle
+            .update("middle", vec![empty.part("empty")], page);
     }
     let is_searching = app.is_searching();
     let columns = match (is_searching, app.is_narrow()) {

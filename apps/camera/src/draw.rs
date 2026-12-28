@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{device, formats};
@@ -579,24 +580,19 @@ fn empty(app: &App) -> Part {
     let shown = (app.needs_ffmpeg() && is_mac).then(|| app.installer.shown());
     let problem = problem(app);
     Part::new("view", "empty", |id, page| {
-        let class = "absolute inset-0 flex-col items-center justify-center gap-3 p-6";
+        let class =
+            "absolute inset-0 flex-col items-center justify-center gap-3 p-6 pb-safe-offset-6";
         page.view(id, class, |page| {
             if let Some(shown) = shown {
                 shown.draw("", page);
             } else if !title.is_empty() {
-                let icon = [
-                    val("name", "sf:camera fd:camera-photo"),
-                    val("size", "64"),
-                    val("class", "opacity-60"),
-                ];
-                page.put("icon", "empty-icon", &icon);
-                let class = "text-lg font-semibold text-fg text-center";
-                page.text("empty-title", title, class);
-                let class = "text-sm text-fg-muted text-center max-w-sm";
-                page.text("empty-note", note, class);
+                let mut empty = Empty::new(title)
+                    .icon("sf:camera fd:camera-photo")
+                    .note(note);
                 if has_button {
-                    page.put("button", "do-again", &[val("label", "Try Again")]);
+                    empty = empty.button("do-again", "Try Again", "primary");
                 }
+                empty.draw_inside("empty", page);
             }
             if let Some(problem) = problem {
                 problem.draw(page);

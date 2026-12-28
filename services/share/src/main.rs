@@ -18,11 +18,13 @@ use byo::screens::{Screen, Screens};
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::device;
+use byo_kit::find::simplify;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 use byo_kit::types::FOLDER;
+use byo_kit::watch::Watch;
 
 use crate::choices::{Choices, Person, Recent, read_list};
 use crate::content::{Content, LINK};
@@ -677,9 +679,9 @@ impl Share {
             return;
         }
         query.clone_into(&mut sheet.query);
-        let wanted = query.trim().to_lowercase();
+        let wanted = simplify(query.trim());
         let fits = |p: &&Person| {
-            p.name.to_lowercase().contains(&wanted) || p.address.to_lowercase().contains(&wanted)
+            simplify(&p.name).contains(&wanted) || simplify(&p.address).contains(&wanted)
         };
         let known = recent.iter().filter(fits).cloned().collect();
         sheet.find(known);
@@ -973,31 +975,20 @@ fn with_letter(
 }
 
 /// Read files with targets again when someone changes them.
-fn watch(folders: &[PathBuf], sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    use notify::Watcher;
-    let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
+fn watch(folders: &[PathBuf], sender: Sender<Input>) -> Option<Watch> {
+    let mut watch = Watch::new(move |paths| {
         // Others write into some of these folders, such as we ourselves.
-        let is_target = |e: &notify::Event| {
-            let mut paths = e.paths.iter();
-            !e.kind.is_access() && paths.any(|p| p.extension().is_some_and(|e| e == "toml"))
-        };
-        if event.is_ok_and(|e| is_target(&e)) {
+        let is_target = |p: &PathBuf| p.extension().is_some_and(|e| e == "toml");
+        if paths.iter().any(is_target) {
             drop(sender.send(Input::Changed));
         }
-    })
-    .ok()?;
-    for (i, folder) in folders.iter().enumerate() {
-        if i == 0 {
-            // So that one can start to write some without starting anything again.
-            drop(std::fs::create_dir_all(folder));
-        }
-        if folder.is_dir()
-            && let Err(e) = watcher.watch(folder, notify::RecursiveMode::NonRecursive)
-        {
-            tracing::warn!("can't watch {}: {e}", folder.display());
-        }
+    })?;
+    // So that one can start to write some without starting anything again.
+    if let Some(own) = folders.first() {
+        let _ = std::fs::create_dir_all(own);
     }
-    Some(watcher)
+    folders.iter().for_each(|f| watch.folder(f));
+    Some(watch)
 }
 
 fn data_folder() -> PathBuf {

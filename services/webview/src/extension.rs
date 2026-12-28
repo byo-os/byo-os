@@ -139,9 +139,7 @@ impl Extension {
 
     /// The engine never sees half of it.
     pub fn set_sheet(&self, sheet: &str) -> io::Result<()> {
-        let new = self.folder.join("style.new");
-        std::fs::write(&new, sheet)?;
-        std::fs::rename(new, self.folder.join("style.css"))
+        byo_kit::files::store(&self.folder.join("style.css"), sheet)
     }
 
     pub fn argument(&self) -> String {

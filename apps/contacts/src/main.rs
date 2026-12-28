@@ -23,6 +23,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
+use byo_kit::ranges;
 use byo_kit::settings::{Heard, Settings};
 use jiff::Zoned;
 use jiff::civil::Date;
@@ -725,7 +726,7 @@ impl Contacts {
         let here = Side::Place(self.place.clone());
         let side = self.sides().iter().position(|s| *s == here);
         let side = side.map_or(String::new(), |i| i.to_string());
-        let rows = card::show_ranges(&self.at());
+        let rows = ranges::show(&self.at());
         self.page(|page| {
             page.message("select", "places", &[val("selected", side)]);
             page.message("select", "people", &[val("selected", rows)]);
@@ -1585,7 +1586,7 @@ impl Contacts {
             }
             ("people", "select") => {
                 let rows = get(props, "selected").unwrap_or_default();
-                let rows = card::read_ranges(rows, self.rows.len());
+                let rows = ranges::read(rows, self.rows.len());
                 let has_headings = rows.iter().any(|row| self.person_at(*row).is_none());
                 let ids = rows.iter().filter_map(|row| self.person_at(*row));
                 let ids: Vec<_> = ids.map(|p| p.id.clone()).collect();

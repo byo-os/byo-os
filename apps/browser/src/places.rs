@@ -74,16 +74,8 @@ fn private(options: &mut OpenOptions) -> &mut OpenOptions {
 }
 
 fn replace(path: &Path, lines: impl Iterator<Item = Value>) -> io::Result<()> {
-    let new = path.with_extension("new");
-    let mut file =
-        io::BufWriter::new(private(OpenOptions::new().write(true).truncate(true)).open(&new)?);
-    for line in lines {
-        writeln!(file, "{line}")?;
-    }
-    file.into_inner()
-        .map_err(io::IntoInnerError::into_error)?
-        .sync_all()?;
-    std::fs::rename(new, path)
+    let text: String = lines.map(|line| format!("{line}\n")).collect();
+    byo_kit::files::store(path, text)
 }
 
 fn check(result: io::Result<()>) {

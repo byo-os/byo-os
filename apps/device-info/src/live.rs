@@ -2,7 +2,9 @@
 
 use std::collections::BTreeMap;
 
-use crate::model::{Group, bytes, celsius, duration, hertz, memory, percent};
+use byo_kit::formats;
+
+use crate::model::{Group, celsius, duration, hertz, memory, percent};
 
 #[derive(Debug, Clone, Default)]
 pub struct Disk {
@@ -118,10 +120,10 @@ impl Live {
             Group::new(title)
                 .bar(
                     "In use",
-                    format!("{} of {}", bytes(used), bytes(disk.total)),
+                    formats::part(used, disk.total),
                     Some(used as f64 / disk.total as f64),
                 )
-                .row("Available", bytes(disk.available))
+                .row("Available", formats::bytes(disk.available))
                 .row("Format", disk.format.clone())
                 .row("Device", device)
                 .row("Mount point", disk.mount.clone())

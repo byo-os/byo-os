@@ -6,8 +6,9 @@ use std::os::unix::fs::OpenOptionsExt as _;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
+use byo_kit::formats;
+
 use crate::model::Disk;
-use crate::words;
 use crate::work::{Outcome, Tell};
 
 /// How much is copied at once
@@ -113,10 +114,10 @@ fn pump(
         from.read_exact(block).map_err(|e| match e.kind() {
             ErrorKind::UnexpectedEof => format!(
                 "Reading ended after {} of {}.",
-                words::size(done),
-                words::size(size)
+                formats::bytes(done),
+                formats::bytes(size)
             ),
-            _ => format!("Reading failed after {}: {e}", words::size(done)),
+            _ => format!("Reading failed after {}: {e}", formats::bytes(done)),
         })?;
         put(block)?;
         done += most as u64;

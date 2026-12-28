@@ -1,6 +1,7 @@
 //! What the windows look like.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
@@ -554,16 +555,6 @@ fn chips(app: &App) -> Vec<Part> {
     all
 }
 
-fn message(id: &str, text: &str) -> Part {
-    Part::new("view", id, |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center p-6";
-        page.view(id, class, |page| {
-            let look = "text-sm text-fg-muted text-center max-w-sm";
-            page.text(&format!("{id}-text"), text, look);
-        });
-    })
-}
-
 fn license_label(package: &Package) -> String {
     match (package.license.as_str(), package.is_guess) {
         ("", _) => "License unknown".to_owned(),
@@ -581,7 +572,7 @@ fn middle(app: &mut App, page: &mut Page) {
         };
         app.parts.items.clear();
         app.range = (0, 0);
-        let parts = vec![message("nothing", text)];
+        let parts = vec![Empty::line(text).part("nothing")];
         return app.parts.middle.update("middle-rest", parts, page);
     }
     let list = Part::new("list-view", "list", |id, page| {
@@ -665,7 +656,7 @@ fn details(app: &App, package: &Package) -> Vec<Part> {
             true => "This package doesn’t include a license text.",
             false => "The license file can’t be read.",
         };
-        all.push(message("no-text", text));
+        all.push(Empty::line(text).part("no-text"));
         return all;
     };
     let users = package

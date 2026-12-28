@@ -192,11 +192,9 @@ impl Store {
 
     /// Those of the person, of whoever runs the machine, and of the system
     pub fn usual_folders() -> Vec<PathBuf> {
-        let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
-        let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(".config"));
-        let config = config.filter(|c| c.is_absolute()).or_else(home);
         let shared = byo_kit::types::data_folders().into_iter().rev();
-        let all = config.into_iter().chain(["/etc".into()]).chain(shared);
+        let own = [byo_kit::folders::config(), "/etc".into()];
+        let all = own.into_iter().chain(shared);
         all.map(|f| f.join("byo-os/settings")).collect()
     }
 
@@ -432,16 +430,12 @@ impl Store {
     }
 }
 
-/// So that nobody ever finds half of it
+/// It may be a link to where someone keeps all their settings, and stays one.
 fn write(file: &Path, text: &str) -> io::Result<()> {
     if let Some(folder) = file.parent() {
         std::fs::create_dir_all(folder)?;
     }
-    // It may be a link to where someone keeps all their settings.
-    let file = std::fs::canonicalize(file).unwrap_or_else(|_| file.to_owned());
-    let new = file.with_extension(format!("new-{}", std::process::id()));
-    std::fs::write(&new, text)?;
-    std::fs::rename(&new, &file)
+    byo_kit::files::write(file, text)
 }
 
 #[cfg(test)]

@@ -26,6 +26,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::ranges;
 use byo_kit::share;
 
 use draw::{FIRST, Look};
@@ -265,7 +266,7 @@ impl App {
         let lines = self.lines(&shown);
         let chosen = match is_all {
             true => Vec::new(),
-            false => model::ranges(&self.selected, lines.len()),
+            false => ranges::read(&self.selected, lines.len()),
         };
         // Without a selection, it is all that is shown.
         let chosen = match chosen.is_empty() {

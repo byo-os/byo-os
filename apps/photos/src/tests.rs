@@ -64,16 +64,6 @@ impl Test {
 }
 
 #[test]
-fn ranges() {
-    let all = read_ranges("0-2 5 8-99999999999", 10);
-    assert_eq!(all, BTreeSet::from([0, 1, 2, 5, 8, 9]));
-    assert_eq!(show_ranges(&all), "0-2 5 8-9");
-    assert_eq!(read_ranges("all", 3).len(), 3);
-    assert!(read_ranges("x 3-1 7", 5).is_empty());
-    assert_eq!(show_ranges(&BTreeSet::new()), "");
-}
-
-#[test]
 fn the_newest_first() {
     let mut t = Test::new("newest");
     assert_eq!(t.names(), ["d.mp4", "c.gif", "b.jpg", "a.jpg"]);

@@ -24,8 +24,8 @@ use byo::{Command, Prop};
 use byo_kit::component::News;
 use byo_kit::out::{SharedOut, clean, val};
 use byo_kit::props::get;
+use byo_kit::watch::Watch;
 use jiff::Zoned;
-use notify::Watcher as _;
 
 use copies::Copies;
 use look::{Loaded, Look};
@@ -115,7 +115,7 @@ struct Versions {
     out: SharedOut,
     /// Whoever does what takes long
     start: Box<dyn Fn(Job)>,
-    watcher: Option<notify::RecommendedWatcher>,
+    watcher: Option<Watch>,
     /// How many want something watched
     watched: HashMap<PathBuf, usize>,
     /// Who shows folders now, by their objects
@@ -151,7 +151,7 @@ impl Versions {
         out: SharedOut,
         start: impl Fn(Job) + 'static,
         tell: impl Fn(News) + Send + Sync + 'static,
-        watcher: Option<notify::RecommendedWatcher>,
+        watcher: Option<Watch>,
         copies: Copies,
     ) -> Self {
         Self {
@@ -171,7 +171,7 @@ impl Versions {
 
     fn start(&self) {
         self.out.batch(|em| {
-            em.observe_many(&["version-viewer"])?;
+            em.observe_many(&["version-viewer", byo_kit::formats::OBSERVED])?;
             em.upsert("versions", ALL, &[])
         });
     }
@@ -243,9 +243,8 @@ impl Versions {
         *count += 1;
         if *count == 1
             && let Some(watcher) = &mut self.watcher
-            && let Err(e) = watcher.watch(path, notify::RecursiveMode::NonRecursive)
         {
-            tracing::debug!("can't watch {}: {e}", path.display());
+            watcher.folder(path);
         }
     }
 
@@ -257,7 +256,7 @@ impl Versions {
         if *count == 0 {
             self.watched.remove(path);
             if let Some(watcher) = &mut self.watcher {
-                let _ = watcher.unwatch(path);
+                watcher.forget(path);
             }
         }
     }
@@ -538,6 +537,10 @@ impl Versions {
                     self.find(&path);
                 }
             }
+            // Dates are written in another way.
+            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => {
+                self.window.draw(&self.out);
+            }
             Command::Destroy { kind, id } if kind == "version-viewer" => {
                 self.viewers.remove(&*id);
             }
@@ -737,18 +740,12 @@ fn workers(run: Arc<dyn Run>, done: &Sender<Input>) -> Sender<Job> {
     sender
 }
 
-fn watcher(sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    let watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        let Ok(event) = event else { return };
-        if !event.kind.is_access() {
-            for path in event.paths {
-                let _ = sender.send(Input::Changed(path));
-            }
+fn watcher(sender: Sender<Input>) -> Option<Watch> {
+    Watch::new(move |paths| {
+        for path in paths {
+            let _ = sender.send(Input::Changed(path));
         }
-    });
-    watcher
-        .inspect_err(|e| tracing::warn!("can't watch folders: {e}"))
-        .ok()
+    })
 }
 
 fn main() {

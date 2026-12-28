@@ -12,6 +12,7 @@ use std::sync::{Arc, LazyLock, Mutex};
 use std::time::Duration;
 
 use byo_kit::component::{Component, list};
+use byo_kit::programs;
 
 use crate::extension::Extension;
 use crate::platform;
@@ -36,13 +37,10 @@ pub fn schema() -> Schema {
 pub fn find() -> Option<PathBuf> {
     let name = format!("ladybird-{VERSION}");
     let given = std::env::var_os("BYO_LADYBIRD").map(PathBuf::from);
-    let home = std::env::var_os("XDG_DATA_HOME")
-        .map(PathBuf::from)
-        .or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share")));
     let places = given
         .into_iter()
-        .chain(home.map(|data| data.join("byo").join(&name)))
         .chain([
+            byo_kit::folders::data().join("byo").join(&name),
             PathBuf::from("/usr/lib/byo").join(&name),
             PathBuf::from("/usr/local/lib/byo").join(&name),
         ])
@@ -53,8 +51,9 @@ pub fn find() -> Option<PathBuf> {
 }
 
 fn version(hub: &Path) -> Option<String> {
-    let output = Command::new(hub).arg("--version").output().ok()?;
-    String::from_utf8_lossy(&output.stdout)
+    programs::run(Command::new(hub).arg("--version"), PATIENCE)
+        .ok()?
+        .text()
         .split_whitespace()
         .last()
         .map(str::to_owned)

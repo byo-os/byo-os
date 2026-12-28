@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
 use byo::Prop;
+use byo_kit::formats;
 use byo_kit::out::clean;
 use byo_kit::page::{cut, shorten};
 use byo_kit::props::get;
@@ -87,19 +88,6 @@ fn kind_of(path: &Path) -> &'static str {
         let read = file.and_then(|f| f.take(4096).read_to_end(&mut start));
         read.map_or(UNKNOWN, |_| types::by_content(&start))
     })
-}
-
-/// A size as people write it
-pub fn in_words(size: u64) -> String {
-    let mut size = size as f64;
-    for unit in ["bytes", "KB", "MB", "GB"] {
-        if size < 1000.0 {
-            let digits = usize::from(unit != "bytes" && size < 10.0);
-            return format!("{size:.digits$} {unit}");
-        }
-        size /= 1000.0;
-    }
-    format!("{size:.1} TB")
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -233,12 +221,12 @@ impl Content {
                 if !self.title.trim().is_empty() {
                     parts.push(shorten(&file.name(), 40));
                 }
-                parts.push(in_words(size));
+                parts.push(formats::bytes(size));
             }
             files if self.has_folder() => parts.push(format!("{} files", files.len())),
             files => {
                 parts.push(format!("{} files", files.len()));
-                parts.push(in_words(size));
+                parts.push(formats::bytes(size));
             }
         }
         parts.extend(self.url.as_ref().map(|u| cut(u, 90)));
@@ -468,12 +456,5 @@ mod tests {
         let props = [val("paths", &*path), val("name", "123.png")];
         let content = Content::read(&props, &folder.0.join("made"));
         assert_eq!(content.files[0].path, Path::new(&path));
-    }
-
-    #[test]
-    fn sizes() {
-        assert_eq!(in_words(12), "12 bytes");
-        assert_eq!(in_words(1234), "1.2 KB");
-        assert_eq!(in_words(56_000_000), "56 MB");
     }
 }

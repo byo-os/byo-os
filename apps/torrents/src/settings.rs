@@ -4,8 +4,8 @@ use byo_kit::settings::{Card, Control, setting};
 
 const SPEEDS: Control = Control::Select(&[
     ("0", "No limit"),
-    ("100", "100 kB/s"),
-    ("500", "500 kB/s"),
+    ("100", "100 KB/s"),
+    ("500", "500 KB/s"),
     ("1000", "1 MB/s"),
     ("2000", "2 MB/s"),
     ("5000", "5 MB/s"),

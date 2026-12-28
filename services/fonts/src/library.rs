@@ -12,7 +12,8 @@ use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use byo_kit::find::compare_names;
-use byo_kit::folders::home;
+use byo_kit::folders::{self, home};
+use byo_kit::{files, trash};
 
 use crate::face::{self, Style};
 
@@ -67,8 +68,7 @@ fn paths(variable: &str, usual: &str) -> Vec<PathBuf> {
 
 impl Folders {
     pub fn of_user() -> Self {
-        let data = paths("XDG_DATA_HOME", "").into_iter().next();
-        let data = data.unwrap_or_else(|| home().join(".local/share"));
+        let data = folders::data();
         let is_mac = cfg!(target_os = "macos");
         let user = match is_mac {
             true => home().join("Library/Fonts"),
@@ -95,7 +95,7 @@ impl Folders {
         Self {
             user,
             disabled: data.join("byo-os/fonts/disabled"),
-            trash: byo_kit::folders::trash_folder(),
+            trash: folders::trash_folder(),
             others,
         }
     }
@@ -348,34 +348,11 @@ pub fn open(path: &Path) -> Result<BufReader<File>, String> {
     }
 }
 
-/// `Lato.ttf`, `Lato 2.ttf` and so on
-fn numbered(name: &OsStr, number: usize) -> PathBuf {
-    if number == 1 {
-        return name.into();
-    }
-    let path = Path::new(name);
-    let mut new = path.file_stem().unwrap_or(name).to_owned();
-    new.push(format!(" {number}"));
-    if let Some(ending) = path.extension() {
-        new.push(".");
-        new.push(ending);
-    }
-    new.into()
-}
-
-/// The first name that nobody has
-fn free_name(folder: &Path, name: &OsStr) -> PathBuf {
-    (1..)
-        .map(|number| folder.join(numbered(name, number)))
-        .find(|path| fs::symlink_metadata(path).is_err())
-        .expect("folders can't have that many files")
-}
-
 /// Move a file to another place on the same disk, without replacing anything.
 fn move_to(path: &Path, folder: &Path) -> io::Result<PathBuf> {
     let name = path.file_name().ok_or(io::ErrorKind::InvalidInput)?;
     fs::create_dir_all(folder)?;
-    let new = free_name(folder, name);
+    let new = files::free(folder, name);
     match fs::rename(path, &new) {
         Err(e) if e.kind() == io::ErrorKind::CrossesDevices => {
             fs::copy(path, &new)?;
@@ -386,27 +363,8 @@ fn move_to(path: &Path, folder: &Path) -> io::Result<PathBuf> {
     Ok(new)
 }
 
-/// As on other desktops: https://specifications.freedesktop.org/trash-spec/
-///
-/// Returns where it is now.
-fn trash(path: &Path, folders: &Folders) -> io::Result<PathBuf> {
-    if cfg!(target_os = "macos") {
-        return move_to(path, &folders.trash);
-    }
-    let infos = folders.trash.join("info");
-    fs::create_dir_all(&infos)?;
-    let new = move_to(path, &folders.trash.join("files"))?;
-    let time = jiff::Zoned::now().strftime("%Y-%m-%dT%H:%M:%S");
-    let origin = byo_kit::uri::encode(path.as_os_str().as_bytes());
-    let mut info = new.file_name().unwrap_or_default().to_owned();
-    info.push(".trashinfo");
-    let text = format!("[Trash Info]\nPath={origin}\nDeletionDate={time}\n");
-    fs::write(infos.join(info), text)?;
-    Ok(new)
-}
-
 /// Bring a file back from the trash, unless there is another in its place.
-fn take_back(trashed: &Path, path: &Path, folders: &Folders) -> Result<(), String> {
+fn take_back(trashed: &Path, path: &Path) -> Result<(), String> {
     let name = path.file_name().unwrap_or_default();
     let shown = name.to_string_lossy();
     if fs::symlink_metadata(path).is_ok() {
@@ -417,18 +375,7 @@ fn take_back(trashed: &Path, path: &Path, folders: &Folders) -> Result<(), Strin
     }
     let folder = path.parent().unwrap_or(Path::new("/"));
     fs::create_dir_all(folder).map_err(|e| e.to_string())?;
-    match fs::rename(trashed, path) {
-        Err(e) if e.kind() == io::ErrorKind::CrossesDevices => {
-            fs::copy(trashed, path).map_err(|e| e.to_string())?;
-            fs::remove_file(trashed).map_err(|e| e.to_string())?;
-        }
-        result => result.map_err(|e| e.to_string())?,
-    }
-    let mut info = trashed.file_name().unwrap_or_default().to_owned();
-    info.push(".trashinfo");
-    // There is none on a Mac.
-    let _ = fs::remove_file(folders.trash.join("info").join(info));
-    Ok(())
+    trash::take_back(trashed, path).map_err(|e| trash::describe(&e))
 }
 
 /// Install a file for the user, and return the families in it. One with the same name that has
@@ -470,13 +417,13 @@ pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
             if fs::read(&new).is_ok_and(|old| old == data) {
                 return Ok(families);
             }
-            trash(&new, folders).map_err(text)?;
+            trash::put_with(&folders.trash, &new).map_err(text)?;
         }
     }
     if fs::symlink_metadata(&new).is_ok() {
-        new = free_name(&folders.user, &name);
+        new = files::free(&folders.user, &name);
     }
-    byo_kit::files::write(&new, data).map_err(text)?;
+    files::write(&new, data).map_err(text)?;
     Ok(families)
 }
 
@@ -509,7 +456,7 @@ pub fn remove(family: &Family, folders: &Folders, removed: &mut Removed) -> Resu
     let mut gone = Vec::new();
     let files = files_of(family, None)?.into_iter();
     let result = files.map(|file| {
-        gone.push((trash(file, folders)?, file.to_owned()));
+        gone.push((trash::put_with(&folders.trash, file)?, file.to_owned()));
         Ok(())
     });
     let result = result.collect::<io::Result<()>>();
@@ -521,14 +468,14 @@ pub fn remove(family: &Family, folders: &Folders, removed: &mut Removed) -> Resu
 }
 
 /// Bring back what was removed last by this name.
-pub fn restore(name: &str, folders: &Folders, removed: &mut Removed) -> Result<(), String> {
+pub fn restore(name: &str, removed: &mut Removed) -> Result<(), String> {
     let at = removed.0.iter().rposition(|(n, _)| n == name);
     let at = at.ok_or_else(|| format!("“{name}” wasn’t moved to the Trash"))?;
     let (_, files) = removed.0.remove(at);
     let mut result = Ok(());
     // One that is in the way doesn't matter to the others.
     for (trashed, path) in files {
-        result = result.and(take_back(&trashed, &path, folders));
+        result = result.and(take_back(&trashed, &path));
     }
     result
 }

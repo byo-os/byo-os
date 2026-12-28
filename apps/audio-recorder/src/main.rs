@@ -212,7 +212,8 @@ impl App {
         self.is_open = true;
         let recovered = library::recover(&self.folder);
         self.recordings = library::list(&self.folder);
-        self.out.batch(|em| em.observe("clipboard"));
+        self.out
+            .batch(|em| em.observe_many(&["clipboard", byo_kit::formats::OBSERVED]));
         self.page(|page| {
             page.put("app", "main", &[val("app-id", APP)]);
             draw::window(page);
@@ -984,6 +985,8 @@ impl App {
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
                 self.clipboard(&id, &props);
             }
+            // Dates are written in another way.
+            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
             _ => {}
         }
     }
@@ -1093,15 +1096,8 @@ fn export_path(path: &Path, filter: &str) -> PathBuf {
         _ => return path.to_owned(),
     };
     // Nobody was asked whether this one may be replaced.
-    let stem = path.file_stem().unwrap_or_default().to_string_lossy();
-    let kind = path.extension().unwrap_or_default().to_string_lossy();
-    let mut others = (2_u32..).map(|n| path.with_file_name(format!("{stem} {n}.{kind}")));
-    match std::fs::symlink_metadata(&path) {
-        Ok(_) => others
-            .find(|p| std::fs::symlink_metadata(p).is_err())
-            .unwrap_or_else(|| path.clone()),
-        Err(_) => path,
-    }
+    let folder = path.parent().unwrap_or(Path::new("/"));
+    byo_kit::files::free(folder, path.file_name().unwrap_or_default())
 }
 
 fn main() {

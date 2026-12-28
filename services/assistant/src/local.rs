@@ -1,6 +1,7 @@
 //! Models behind an HTTP address: which there are, and having one write something.
 
 use byo_kit::address::Address;
+use byo_kit::formats;
 use serde_json::{Value, json};
 
 use crate::engines::{ENGINES, Engine, Kind};
@@ -28,13 +29,6 @@ pub struct Server {
     pub engine: Option<&'static Engine>,
 }
 
-pub fn bytes(count: u64) -> String {
-    match count {
-        0..1_000_000_000 => format!("{} MB", count / 1_000_000),
-        _ => format!("{:.1} GB", count as f64 / 1e9),
-    }
-}
-
 /// Models that only make numbers out of text
 fn can_write(id: &str) -> bool {
     let id = id.to_lowercase();
@@ -54,7 +48,7 @@ fn read_ollama(value: &Value) -> Option<Vec<Model>> {
             || id.ends_with(":cloud");
         let name = match (is_remote, v["size"].as_u64()) {
             (true, _) => format!("{id} (Ollama Cloud)"),
-            (_, Some(size @ 1..)) => format!("{id} ({})", bytes(size)),
+            (_, Some(size @ 1..)) => format!("{id} ({})", formats::bytes(size)),
             _ => id.clone(),
         };
         can_write(&id).then_some(Model {
@@ -502,6 +496,5 @@ mod tests {
         };
         assert_eq!(ask("ollama"), Err(Trouble::Said("model not found".into())));
         assert_eq!(ask("vllm"), Err(Trouble::Nobody));
-        assert_eq!(bytes(5_200_000_000), "5.2 GB");
     }
 }

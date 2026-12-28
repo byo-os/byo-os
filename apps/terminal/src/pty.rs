@@ -114,11 +114,9 @@ impl Pty {
             }
             None => Command::new(shell()),
         };
-        let home = std::env::var_os("HOME").map(PathBuf::from);
-        let folder = program.folder.clone().filter(|f| f.is_dir()).or(home);
-        if let Some(folder) = folder {
-            command.current_dir(&folder).env("PWD", folder);
-        }
+        let folder = program.folder.clone().filter(|f| f.is_dir());
+        let folder = folder.unwrap_or_else(byo_kit::folders::home);
+        command.current_dir(&folder).env("PWD", folder);
         command
             .env("TERM", "xterm-256color")
             .env("COLORTERM", "truecolor")

@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{share, split};
@@ -799,15 +800,8 @@ fn nothing(reminders: &Reminders) -> Vec<Part> {
         Place::Scheduled => "No Scheduled Reminders",
         _ => "No Reminders",
     };
-    let part = Part::new("view", "nothing", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            let name = "sf:checkmark.circle fd:emblem-default";
-            icon("nothing-icon", name, "56", "opacity-50", page);
-            page.text("nothing-text", text, "text-sm text-fg-muted text-center");
-        });
-    });
-    vec![part]
+    let nothing = Empty::new(text).icon("sf:checkmark.circle fd:emblem-default");
+    vec![nothing.part("nothing")]
 }
 
 // -- All about one --------------------------------------------------------------

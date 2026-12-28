@@ -2,18 +2,19 @@
 //! apart from what it says about the pages, of which we understand both.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::io::Read;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::sync::{LazyLock, mpsc};
+use std::process::Command;
+use std::sync::LazyLock;
 use std::time::Duration;
 
 use byo_kit::component::{self, Component, list};
+use byo_kit::programs;
 
 use crate::man;
 
 /// Pages can be long, but nothing sensible is longer than that.
-const LARGEST: u64 = 32 << 20;
+const LARGEST: usize = 32 << 20;
 
 /// How long `man` can take. Listing everything takes longer than a page.
 const SOON: Duration = Duration::from_secs(20);
@@ -201,7 +202,7 @@ pub fn list(folders: &[PathBuf]) -> Index {
 pub fn folders() -> Vec<PathBuf> {
     let said = component::program("manpath").and_then(|program| {
         let mut command = Command::new(program);
-        run(command.stderr(Stdio::null()), SOON).ok()
+        run(&mut command, SOON).ok()
     });
     let said = said.unwrap_or_default();
     let said = said.trim().split(':').filter(|f| f.starts_with('/'));
@@ -251,7 +252,7 @@ pub fn about() -> Vec<(Name, String)> {
     let Some(mut command) = start() else {
         return Vec::new();
     };
-    command.args(["-k", "."]).stderr(Stdio::null());
+    command.args(["-k", "."]);
     run(&mut command, LATER).map_or(Vec::new(), |text| read_about(&text))
 }
 
@@ -315,7 +316,6 @@ pub fn read(source: &Source) -> Result<String, String> {
         }
         Source::File(_) => return Err("There is no such file".to_owned()),
     }
-    command.stderr(Stdio::null());
     let text = run(&mut command, SOON)?;
     match text.trim().is_empty() {
         true => Err("The page is missing or empty".to_owned()),
@@ -325,19 +325,9 @@ pub fn read(source: &Source) -> Result<String, String> {
 
 /// Run something that only reads, and return what it writes.
 fn run(command: &mut Command, longest: Duration) -> Result<String, String> {
-    command.stdin(Stdio::null()).stdout(Stdio::piped());
-    let mut child = command.spawn().map_err(|e| e.to_string())?;
-    let stdout = child.stdout.take().ok_or("There is no output")?;
-    let (tell, told) = mpsc::channel();
-    std::thread::spawn(move || {
-        let mut data = Vec::new();
-        let read = stdout.take(LARGEST).read_to_end(&mut data);
-        let _ = tell.send(read.map(|_| data).map_err(|e| e.to_string()));
-    });
-    let read = told.recv_timeout(longest);
-    // It has written everything, or takes too long.
-    let _ = child.kill();
-    let _ = child.wait();
-    let data = read.map_err(|_| "It took too long".to_owned())??;
-    Ok(String::from_utf8_lossy(&data).into_owned())
+    let done = programs::run_up_to(command, longest, LARGEST).map_err(|e| match e.kind() {
+        ErrorKind::TimedOut => "It took too long".to_owned(),
+        _ => e.to_string(),
+    })?;
+    Ok(done.text())
 }

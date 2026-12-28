@@ -7,7 +7,9 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 
+use byo_kit::programs;
 use serde_json::Value;
 
 /// Formats of others that a disk can be made from
@@ -118,6 +120,7 @@ impl Tool {
         command
     }
 
+    /// This can work long, for example on a snapshot of a large disk.
     fn run(&self, words: &[&str], rest: &[&OsStr]) -> Result<String, String> {
         let output = self.command(words, rest).output();
         let output = output.map_err(|e| e.to_string())?;
@@ -131,7 +134,13 @@ impl Tool {
     pub fn info(&self, path: &Path, format: Option<&str>) -> Result<Info, String> {
         let mut words = vec!["info", "--output=json", "-U"];
         words.extend(format.into_iter().flat_map(|f| ["-f", f]));
-        let text = self.run(&words, &[path.as_os_str()])?;
+        let mut command = self.command(&words, &[path.as_os_str()]);
+        let done = programs::run(&mut command, Duration::from_secs(20));
+        let done = done.map_err(|e| e.to_string())?;
+        if !done.is_right() {
+            return Err(reason(&done.errors));
+        }
+        let text = done.text();
         Info::parse(&text).ok_or_else(|| "Unknown disk format".to_owned())
     }
 

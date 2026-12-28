@@ -147,16 +147,6 @@ pub fn ago(seconds: i64) -> String {
     }
 }
 
-pub fn size(bytes: u64) -> String {
-    let value = bytes as f64;
-    match value {
-        ..1000.0 if bytes == 1 => "1 byte".to_owned(),
-        ..1000.0 => format!("{bytes} bytes"),
-        ..1e6 => format!("{:.0} KB", value / 1e3),
-        _ => format!("{:.1} MB", value / 1e6),
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -192,8 +182,5 @@ mod tests {
         assert_eq!(ago(61), "1 minute ago");
         assert_eq!(ago(7300), "2 hours ago");
         assert_eq!(ago(86400 * 3), "3 days ago");
-        assert_eq!(size(1), "1 byte");
-        assert_eq!(size(1500), "2 KB");
-        assert_eq!(size(2_340_000), "2.3 MB");
     }
 }

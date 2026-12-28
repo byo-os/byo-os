@@ -333,7 +333,7 @@ impl Mailer {
                 }
                 // Whoever saves several has chosen a folder.
                 if path.is_dir() {
-                    free_name(path, &file.name)
+                    byo_kit::files::free(path, &file.name)
                 } else {
                     path.to_owned()
                 }
@@ -638,22 +638,6 @@ impl Mailer {
         }
         Vec::new()
     }
-}
-
-/// A name in a folder that nothing has yet: `a.txt`, `a 2.txt`
-fn free_name(folder: &Path, name: &str) -> PathBuf {
-    let (stem, end) = match name.rsplit_once('.') {
-        Some((stem, end)) if !stem.is_empty() => (stem, format!(".{end}")),
-        _ => (name, String::new()),
-    };
-    let names = (1..10_000).map(|i| match i {
-        1 => name.to_owned(),
-        _ => format!("{stem} {i}{end}"),
-    });
-    let mut paths = names.map(|n| folder.join(n));
-    paths
-        .find(|p| !p.exists())
-        .unwrap_or_else(|| folder.join(name))
 }
 
 #[cfg(test)]

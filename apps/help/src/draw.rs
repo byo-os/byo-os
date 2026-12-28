@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use byo::Prop;
+use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::markdown::{BOLD, CODE, ITALIC, Rich, STRIKE};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
@@ -408,26 +409,6 @@ fn finder(app: &App) -> Vec<Part> {
 
 // -- What is shown --------------------------------------------------------------
 
-/// A page without anything on it yet: a title, a sentence and a button
-fn empty(title: &str, note: &str, again: Option<(&str, &str)>) -> Part {
-    Part::new("view", "empty", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            if !title.is_empty() {
-                let class = "text-lg font-semibold text-fg text-center";
-                page.text("empty-title", title, class);
-            }
-            if !note.is_empty() {
-                let class = "text-sm text-fg-muted text-center max-w-md";
-                page.text("empty-note", note, class);
-            }
-            if let Some((name, label)) = again {
-                page.put("button", &format!("do-{name}"), &[val("label", label)]);
-            }
-        });
-    })
-}
-
 fn stage(look: &mut Look, app: &App, page: &mut Page) {
     let stage = app.stage();
     let list = match stage {
@@ -439,9 +420,9 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
         Stage::List(rows) if rows.is_empty() => match app.is_searching {
             true => {
                 let title = format!("No results for “{}”", cut(app.text.trim(), 40));
-                empty(&title, "", None)
+                Empty::new(title).part("empty")
             }
-            false => empty("No Pages", "", None),
+            false => Empty::new("No Pages").part("empty"),
         },
         Stage::List(rows) => Part::new("list-view", &*list, |id, page| {
             let props = [
@@ -452,15 +433,16 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
             ];
             page.put("list-view", id, &props);
         }),
-        Stage::Loading => empty("", "Loading…", None),
-        Stage::Nothing(title, note) => empty(
-            title,
-            note,
-            app.can_retry().then_some(("again", "Try Again")),
-        ),
+        Stage::Loading => Empty::line("Loading…").part("empty"),
+        Stage::Nothing(title, note) => {
+            let mut empty = Empty::new(title).note(note);
+            if app.can_retry() {
+                empty = empty.button("do-again", "Try Again", "primary");
+            }
+            empty.part("empty")
+        }
         Stage::Install => Part::new("view", "install", |id, page| {
-            let class = "w-full h-full flex-col items-center justify-center gap-3 p-6";
-            page.view(id, class, |page| app.installer.shown().draw("", page));
+            page.view(id, MIDDLE, |page| app.installer.shown().draw("", page));
         }),
     };
     if look.list != list {

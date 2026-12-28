@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::empty::Empty;
 use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
@@ -224,29 +225,14 @@ fn problem(app: &App) -> Vec<Part> {
 }
 
 fn empty() -> Part {
+    let empty = Empty::new("No Computers")
+        .icon(ICON)
+        .note("Add a computer to view and control its screen.")
+        .button("empty-add", "Add Computer…", "primary");
+    // It is on top of the list.
     Part::new("view", "empty", |id, page| {
-        let class =
-            "absolute inset-0 flex-col items-center justify-center gap-3 p-6 pointer-events-none";
-        page.view(id, class, |page| {
-            let icon = [
-                val("name", ICON),
-                val("size", "64"),
-                val("class", "opacity-60"),
-            ];
-            page.put("icon", "empty-icon", &icon);
-            page.text(
-                "empty-title",
-                "No Computers",
-                "text-lg font-semibold text-fg",
-            );
-            let note = "Add a computer to view and control its screen.";
-            page.text("empty-note", note, "text-sm text-fg-muted text-center");
-            let props = [
-                val("label", "Add Computer…"),
-                val("variant", "primary"),
-                val("class", "pointer-events-auto"),
-            ];
-            page.put("button", "empty-add", &props);
+        page.view(id, "absolute inset-0 pointer-events-none", |page| {
+            empty.draw("empty-in", page);
         });
     })
 }

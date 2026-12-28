@@ -1,7 +1,6 @@
 //! Starts a session that has no screen of its own. It is like any other one, with the same daemons, but its compositor only draws
 //! for whoever is connected. It goes on until someone ends it.
 
-use std::ffi::OsString;
 use std::fs::File;
 use std::io;
 use std::os::fd::AsRawFd as _;
@@ -81,7 +80,7 @@ fn start(folder: &Path) -> io::Result<std::process::Child> {
 
     let orchestrator = programs.join("byo-orchestrator");
     // A desktop of the same person may be open here as well, whose bus has the names already.
-    let mut command = match find("dbus-run-session", &std::env::var_os("PATH")) {
+    let mut command = match byo_kit::component::program("dbus-run-session") {
         Some(bus) => {
             let mut command = Command::new(bus);
             command.arg("--").arg(&orchestrator);
@@ -132,12 +131,6 @@ fn start(folder: &Path) -> io::Result<std::process::Child> {
 fn write(path: &Path, text: &str) -> io::Result<()> {
     std::fs::write(path, text)?;
     std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
-}
-
-fn find(name: &str, paths: &Option<OsString>) -> Option<PathBuf> {
-    let paths = paths.as_ref()?;
-    let mut all = std::env::split_paths(paths).map(|p| p.join(name));
-    all.find(|p| p.is_absolute() && p.is_file())
 }
 
 /// What a desktop here runs: the same as in `byo-session`, or that of the sources if this was only built

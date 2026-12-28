@@ -102,14 +102,8 @@ pub fn describe(place: &Path) -> String {
 
 /// `name`, and then others that are like it: `a.txt`, `a 2.txt`, `a 3.txt`
 pub fn names(name: &str, is_folder: bool) -> impl Iterator<Item = String> {
-    let dot = match name.find(".tar.") {
-        Some(dot) => Some(dot),
-        None => name.rfind('.'),
-    };
-    let dot = dot.filter(|d| *d > 0 && !is_folder).unwrap_or(name.len());
-    let (start, end) = (name[..dot].to_owned(), name[dot..].to_owned());
-    let more = (2..10_000).map(move |i| format!("{start} {i}{end}"));
-    std::iter::once(name.to_owned()).chain(more)
+    // They are as valid as the one that they come from.
+    byo_kit::files::names(name, is_folder).filter_map(|n| n.into_string().ok())
 }
 
 /// The name of an archive without what says that it is one

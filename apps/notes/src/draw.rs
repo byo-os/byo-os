@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
@@ -659,14 +660,8 @@ fn paper(notes: &Notes) -> Vec<Part> {
 }
 
 fn nothing(text: &str) -> Part {
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            let name = "sf:note.text fd:accessories-text-editor";
-            icon("nothing-icon", name, "56", "opacity-50", page);
-            page.text("nothing-text", text, "text-sm text-fg-muted text-center");
-        });
-    })
+    let nothing = Empty::new(text).icon("sf:note.text fd:accessories-text-editor");
+    nothing.part("nothing")
 }
 
 fn deleted_bar() -> Part {

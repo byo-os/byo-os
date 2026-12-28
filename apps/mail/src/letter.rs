@@ -1,12 +1,13 @@
 //! What the windows for writing look like.
 
 use byo::Prop;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 
 use super::compose::{Composer, FIELDS};
 use super::draw::{Item, LINE, icon};
-use super::{APP, Account, words};
+use super::{APP, Account};
 
 /// How high a row with a field is, in pixels
 const ROW: usize = 34;
@@ -305,7 +306,7 @@ fn files(c: &Composer) -> Part {
                     let class = "text-xs text-fg truncate max-w-[220px]";
                     page.text(&format!("{id}-name"), &shorten(&file.name, 60), class);
                     let class = "text-xs text-fg-muted shrink-0 whitespace-nowrap";
-                    page.text(&format!("{id}-size"), &words::size(file.size), class);
+                    page.text(&format!("{id}-size"), &formats::bytes(file.size), class);
                     let props = [
                         val("label", "Remove"),
                         val("variant", "ghost"),

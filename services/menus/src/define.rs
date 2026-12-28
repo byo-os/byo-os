@@ -128,11 +128,8 @@ fn read(file: &Path) -> Result<Bar, String> {
 
 /// Where the definitions are, those of the person before all others.
 pub fn folders() -> Vec<PathBuf> {
-    let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
-    let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(".config"));
-    let config = config.filter(|c| c.is_absolute()).or_else(home);
     let shared = byo_kit::types::data_folders().into_iter().rev();
-    let all = config.into_iter().chain(shared);
+    let all = std::iter::once(byo_kit::folders::config()).chain(shared);
     let mut all: Vec<PathBuf> = all.map(|f| f.join("byo-os/menus")).collect();
     // Those that aren't installed yet, with `cargo run`
     all.extend(std::env::var_os("CARGO_MANIFEST_DIR").map(|f| PathBuf::from(f).join("menus")));

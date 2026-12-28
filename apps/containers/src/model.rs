@@ -537,23 +537,6 @@ pub fn short(id: &str) -> &str {
     id.get(..12).unwrap_or(id)
 }
 
-pub fn size(bytes: u64) -> String {
-    const UNITS: [&str; 5] = ["kB", "MB", "GB", "TB", "PB"];
-    if bytes < 1000 {
-        return format!("{bytes} B");
-    }
-    let mut amount = bytes as f64 / 1000.0;
-    let mut unit = 0;
-    while amount >= 999.5 && unit < UNITS.len() - 1 {
-        amount /= 1000.0;
-        unit += 1;
-    }
-    match amount < 9.95 && unit > 0 {
-        true => format!("{amount:.1} {}", UNITS[unit]),
-        false => format!("{amount:.0} {}", UNITS[unit]),
-    }
-}
-
 /// How long ago something was, both in seconds since 1970
 pub fn ago(then: i64, now: i64) -> String {
     if then <= 0 {
@@ -817,11 +800,6 @@ pub mod tests {
 
     #[test]
     fn words() {
-        assert_eq!(size(999), "999 B");
-        assert_eq!(size(1_500), "2 kB");
-        assert_eq!(size(1_500_000), "1.5 MB");
-        assert_eq!(size(187_000_000), "187 MB");
-        assert_eq!(size(999_900_000), "1.0 GB");
         assert_eq!(count(1, "image") + &count(0, "image"), "1 image0 images");
         assert_eq!(ago(100, 130), "Just now");
         assert_eq!(ago(100, 100 + 7200), "2 hours ago");

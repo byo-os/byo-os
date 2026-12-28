@@ -223,12 +223,12 @@ fn partitions_are_planned() {
     has(&out, "This size isn’t possible");
     has(
         &t.send("!press 1 ask button=yes text=\"30 GB\""),
-        "2. Resize “Name b1” from 21.5 GB to 30 GB",
+        "2. Resize “Name b1” from 21.5 GB to 30.0 GB",
     );
     t.send("!change 2 parts value=p2");
     has(&t.send("!press 3 do-part-add"), "+text-field sheet-size");
     t.send("!input 0 sheet-size value=\"10 GB\" !input 1 sheet-name value=C");
-    has(&t.send("!press 4 sheet-yes"), "3. Add “C” (exFAT, 10 GB)");
+    has(&t.send("!press 4 sheet-yes"), "3. Add “C” (exFAT, 10.0 GB)");
     assert_eq!(t.wishes(), []);
     // Someone looks elsewhere. The changes stay.
     let out = t.send("!select 1 list selected=1");

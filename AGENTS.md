@@ -904,9 +904,13 @@ itself. If you change what an app can do, change its page, too. See [`apps/help/
 ### Shared code
 
 Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` gets things over HTTPS (with `curl`, limits, and only from hosts
-that may be asked; `Fetch` is for tests), `files::store` and `files::write` replace a file as a whole, `folders::config`, `data` and `cache` say
-where files of programs are, `uri::encode_part` is for parts of addresses, `trash` moves files to the trash and back, `undo` takes back what was done to files, and
-`formats::count` and `clock` write “3 items” and “1:02:03”. `menus::draw` makes the menus of an app from a table, and `menus::pressed` says
+that may be asked; `Fetch` is for tests), `files::store` and `files::write` replace a file as a whole (the first is for files of our own, the
+second for those of people), `files::free` and `names` find a name that nothing has yet, `folders::config`, `data`, `state` and `cache` say where files of
+programs are, `component::program` finds a program, `programs::run` runs one with a limit to how long it may take, `watch` (a feature of the crate)
+tells when a folder changes, `uri::encode_part` is for parts of addresses, `trash` moves files to the trash and back, `undo` takes back what was done to files, and
+`formats::count`, `clock`, `bytes` and `left` write “3 items”, “1:02:03”, “1.5 MB” and “7 minutes remaining”. `ranges` reads and writes what is
+selected in a list, `empty::Empty` is a page with nothing in it, and `find::simplify` is for searching, so that accents don't matter.
+`menus::draw` makes the menus of an app from a table, and `menus::pressed` says
 which item a shortcut belongs to. `copied` has text that was copied, `consent` asks before something is sent to a server for the first time, and
 `Page::resize` answers `!configure`. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
 checks words, `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.

@@ -6,10 +6,9 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-kit.workspace = true
+byo-kit = { workspace = true, features = ["watch"] }
 base64 = "0.22"
 jiff = "0.2"
-notify = "8"
 rustix = { version = "1", features = ["fs", "process"] }
 tracing.workspace = true
 tracing-subscriber.workspace = true

@@ -7,15 +7,13 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+use byo_kit::files::names;
 use jiff::civil::DateTime;
 
 use crate::scan::Photo;
 
 /// How often to look for new cards
 const PAUSE: Duration = Duration::from_secs(3);
-
-/// So many can have the same name.
-const MOST: u32 = 10_000;
 
 /// The folder that all cameras put their pictures into
 const CAMERA: &str = "DCIM";
@@ -77,7 +75,7 @@ fn copy(photo: &Photo, folder: &Path) -> io::Result<PathBuf> {
     let name = photo.path.file_name().ok_or(io::ErrorKind::InvalidInput)?;
     let half = folder.join(format!(".byo-import-{}", std::process::id()));
     let result = write(&photo.path, &half).and_then(|()| {
-        let mut names = (1..MOST).map(|n| folder.join(numbered(Path::new(name), n)));
+        let mut names = names(name, false).map(|n| folder.join(n));
         let found = names.find_map(|to| match fs::hard_link(&half, &to) {
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => None,
             Ok(()) => Some(Ok(to)),
@@ -100,23 +98,9 @@ fn write(from: &Path, to: &Path) -> io::Result<()> {
     target.set_modified(modified)
 }
 
-/// `a.jpg`, `a 2.jpg` and so on
-pub fn numbered(name: &Path, number: u32) -> PathBuf {
-    if number == 1 {
-        return name.to_owned();
-    }
-    let mut new = name.file_stem().unwrap_or_default().to_owned();
-    new.push(format!(" {number}"));
-    if let Some(ending) = name.extension() {
-        new.push(".");
-        new.push(ending);
-    }
-    new.into()
-}
-
 /// Copy a file into a folder, with another name if its own is taken.
 pub fn put(from: &Path, name: &Path, folder: &Path) -> io::Result<PathBuf> {
-    let mut names = (1..MOST).map(|n| folder.join(numbered(name, n)));
+    let mut names = names(name, false).map(|n| folder.join(n));
     let found = names.find_map(|to| match File::create_new(&to) {
         Err(e) if e.kind() == io::ErrorKind::AlreadyExists => None,
         Err(e) => Some(Err(e)),
@@ -244,13 +228,6 @@ mod tests {
                     /dev/sdc1 /media/x vfat rw 0 0\n";
         let expected = ["/run/media/ana/My Card", "/media/x"].map(PathBuf::from);
         assert_eq!(mounted(text), expected);
-    }
-
-    #[test]
-    fn names() {
-        assert_eq!(numbered(Path::new("a.b.jpg"), 1), Path::new("a.b.jpg"));
-        assert_eq!(numbered(Path::new("a.b.jpg"), 2), Path::new("a.b 2.jpg"));
-        assert_eq!(numbered(Path::new("a"), 3), Path::new("a 3"));
     }
 
     #[test]

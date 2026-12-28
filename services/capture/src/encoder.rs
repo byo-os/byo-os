@@ -7,6 +7,9 @@ use std::io::{self, Read as _};
 use std::path::Path;
 use std::process::{Child, ChildStdin, Command, Stdio};
 use std::thread::JoinHandle;
+use std::time::Duration;
+
+use byo_kit::programs;
 
 use crate::program;
 
@@ -60,9 +63,8 @@ impl Encoder {
     /// ends too early.
     pub fn start(file: &Path) -> Result<Self, String> {
         let failed = |e: io::Error| format!("ffmpeg couldn’t be started: {e}");
-        let list = command()?.arg("-encoders").stdin(Stdio::null()).output();
-        let list = list.map_err(failed)?.stdout;
-        let (encoder, options) = choose(&String::from_utf8_lossy(&list))
+        let list = programs::run(command()?.arg("-encoders"), Duration::from_secs(20));
+        let (encoder, options) = choose(&list.map_err(failed)?.text())
             .ok_or("The installed version of ffmpeg can’t encode H.264 or MPEG-4")?;
         let mut command = command()?;
         // It doesn't wait to find out more about what we send.

@@ -489,7 +489,7 @@ fn files_in_a_mail() {
         "attach",
         "files=\"a b.txt\" numbers=1 kinds=text/plain sizes=2000",
     );
-    assert!(out.contains("a b.txt") && out.contains("2 kB"), "{out}");
+    assert!(out.contains("a b.txt") && out.contains("2.0 KB"), "{out}");
     let out = t.send(&format!("!press 0 c{n}-do-detach-1"));
     assert!(out.contains("?detach") && out.contains("file=1"), "{out}");
 }

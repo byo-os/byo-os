@@ -2,8 +2,11 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::empty::Empty;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
+use byo_kit::ranges;
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
@@ -287,7 +290,7 @@ impl Drawn {
 
     fn mail_list(&mut self, mail: &Mail, page: &mut Page) {
         let count = mail.ids.len();
-        let selected = words::show_ranges(&mail.at());
+        let selected = ranges::show(&mail.at());
         let mut props = list(count, selected).to_vec();
         props.push(swipe(mail));
         self.sent.patch("list-view", "rows", &props, page);
@@ -794,9 +797,7 @@ fn paper(mail: &Mail) -> Vec<Part> {
             (true, 1) => return vec![draft(mail)],
             _ => "No Message Selected",
         };
-        return vec![middle("nobody", |page| {
-            page.text("nobody-text", say, "text-sm text-fg-muted");
-        })];
+        return vec![Empty::new(say).part("nobody")];
     };
     let mut all = Vec::new();
     if has_thread(mail) {
@@ -1100,7 +1101,7 @@ fn chip(id: &str, i: usize, file: &Attached, page: &mut Page) {
         page.view(&format!("{id}-text"), "min-w-0 shrink flex-col", |page| {
             let class = "text-xs text-fg truncate max-w-[220px]";
             page.text(&format!("{id}-name"), &shorten(&file.name, 60), class);
-            let mut say = words::size(file.size);
+            let mut say = formats::bytes(file.size);
             if file.is_risky {
                 say += ", can run as a program";
             }

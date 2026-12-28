@@ -58,7 +58,8 @@ pub fn program(name: &str) -> Option<PathBuf> {
         .find(|path| is_program(path))
 }
 
-fn is_program(path: &Path) -> bool {
+/// Whether it is a file that can be started
+pub fn is_program(path: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt as _;
     let found = std::fs::metadata(path);
     found.is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)

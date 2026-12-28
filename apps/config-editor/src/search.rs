@@ -1,5 +1,6 @@
 //! Finding keys in all domains.
 
+use byo_kit::find::simplify;
 use toml_edit::Value;
 
 use crate::domain::{Domain, Path};
@@ -24,7 +25,7 @@ struct Search<'a> {
 
 /// All keys with all of the words, wherever these are
 pub fn find<'a>(domains: impl Iterator<Item = &'a Domain>, text: &str) -> Vec<Hit> {
-    let text = text.to_lowercase();
+    let text = simplify(text);
     let mut search = Search {
         words: text.split_whitespace().collect(),
         hits: Vec::new(),
@@ -57,7 +58,7 @@ impl Search<'_> {
             &text,
             about,
         ];
-        let places = places.map(str::to_lowercase);
+        let places = places.map(simplify);
         let has = |places: &[String]| {
             let mut words = self.words.iter();
             words.all(|w| places.iter().any(|p| p.contains(w)))

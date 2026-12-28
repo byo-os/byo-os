@@ -18,6 +18,7 @@ use std::sync::mpsc::Sender;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::{get, has};
+use byo_kit::{files, folders};
 
 /// Where the plugins for GTK are
 const GTK: &str = "/usr/lib/byo-os/gtk";
@@ -125,19 +126,7 @@ pub fn write(path: &Path, text: &str) -> io::Result<()> {
     if std::fs::read_to_string(path).is_ok_and(|old| old == text) {
         return Ok(());
     }
-    if let Some(folder) = path.parent() {
-        std::fs::create_dir_all(folder)?;
-    }
-    let new = path.with_extension(format!("new-{}", std::process::id()));
-    std::fs::write(&new, text)?;
-    std::fs::rename(&new, path)
-}
-
-/// `$XDG_…`, or a folder in the home folder
-fn folder(variable: &str, or: &str) -> Option<PathBuf> {
-    let path = std::env::var_os(variable).map(PathBuf::from);
-    let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(or));
-    path.filter(|p| p.is_absolute()).or_else(home)
+    files::store(path, text)
 }
 
 /// What the mouse pointer should look like
@@ -407,20 +396,17 @@ impl Toolkits {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let data = folder("XDG_DATA_HOME", ".local/share");
-    let (Some(data), Some(config)) = (data, folder("XDG_CONFIG_HOME", ".config")) else {
-        tracing::error!("there is no folder for themes");
-        return;
-    };
-    let runtime = folder("XDG_RUNTIME_DIR", ".cache").unwrap_or_else(|| data.clone());
+    let runtime = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from);
+    let runtime = runtime.filter(|r| r.is_absolute());
+    let runtime = runtime.unwrap_or_else(folders::cache);
     let mut toolkits = Toolkits {
         out: SharedOut::new(io::stdout()),
         look: Look::default(),
         written: Look::default(),
         icon_theme: None,
         text_scale: 1.0,
-        data,
-        config,
+        data: folders::data(),
+        config: folders::config(),
         runtime: runtime.join("byo-os"),
         told: (String::new(), None, 0.0, false, Pointer::new(&[])),
         is_left: true,

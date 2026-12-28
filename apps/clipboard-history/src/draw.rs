@@ -4,6 +4,7 @@ use byo_clipboard::keys;
 use byo_clipboard::look::{self, Content};
 use byo_clipboard::row::Kind;
 use byo_kit::alert::Alert;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
@@ -240,41 +241,24 @@ fn stage(app: &App) -> Vec<Part> {
 }
 
 fn empty(app: &App) -> Part {
-    let keys = keys::shown(&app.settings.shortcut, app.style);
-    let (title, note) = if app.service.is_none() {
-        (
-            "Clipboard history isn’t available",
-            "byo-clipboard isn’t running.".to_owned(),
-        )
+    let icon = "sf:doc.on.clipboard fd:edit-paste";
+    let empty = if app.service.is_none() {
+        Empty::new("Clipboard history isn’t available")
+            .icon(icon)
+            .note("byo-clipboard isn’t running.")
     } else if !app.is_known {
-        ("", String::new())
+        Empty::default()
     } else if !app.rows.is_empty() {
-        ("", "No Selection".to_owned())
+        Empty::new("No Selection")
     } else if !app.text.trim().is_empty() || app.kind.is_some() {
-        ("", "No results".to_owned())
+        Empty::new("No results")
     } else {
-        (
-            "No Items",
-            format!("Items that you copy appear here. Press {keys} in any app to paste them."),
-        )
+        let keys = keys::shown(&app.settings.shortcut, app.style);
+        let note =
+            format!("Items that you copy appear here. Press {keys} in any app to paste them.");
+        Empty::new("No Items").icon(icon).note(note)
     };
-    Part::new("view", "empty", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-2 p-6";
-        page.view(id, class, |page| {
-            if !title.is_empty() {
-                let icon = [
-                    val("name", "sf:doc.on.clipboard fd:edit-paste"),
-                    val("size", "56"),
-                    val("class", "opacity-60"),
-                ];
-                page.put("icon", "empty-icon", &icon);
-                let class = "text-lg font-semibold text-fg text-center";
-                page.text("empty-title", title, class);
-            }
-            let class = "text-sm text-fg-muted text-center max-w-sm";
-            page.text("empty-note", &note, class);
-        });
-    })
+    empty.part("empty")
 }
 
 pub fn question(page: &mut Page) {

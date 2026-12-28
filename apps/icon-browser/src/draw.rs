@@ -3,6 +3,7 @@
 use std::collections::BTreeSet;
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::share;
@@ -354,16 +355,6 @@ fn picture(id: &str, icon: &Icon, size: u32, has_accent: bool, page: &mut Page) 
     page.put("icon", id, &props);
 }
 
-fn message(id: &str, text: &str) -> Part {
-    Part::new("view", id, |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center p-6";
-        page.view(id, class, |page| {
-            let look = "text-sm text-fg-muted text-center max-w-sm";
-            page.text(&format!("{id}-text"), text, look);
-        });
-    })
-}
-
 fn middle(app: &mut App, page: &mut Page) {
     if app.shown.is_empty() {
         let text = match (app.service.is_some(), app.missing > 0, app.text.is_empty()) {
@@ -377,7 +368,7 @@ fn middle(app: &mut App, page: &mut Page) {
         return app
             .parts
             .middle
-            .update("middle", vec![message("no-icons", text)], page);
+            .update("middle", vec![Empty::new(text).part("no-icons")], page);
     }
     let grid = Part::new("grid-view", "grid", |id, page| {
         page.put(
@@ -460,7 +451,7 @@ fn line(id: &str, label: &str, value: &str, button: Option<(&str, &str)>, page: 
 
 fn details(app: &App) -> Vec<Part> {
     let Some(icon) = app.icon() else {
-        return vec![message("none-chosen", "No Icon Selected")];
+        return vec![Empty::new("No Icon Selected").part("none-chosen")];
     };
     let mut all = vec![head(app, icon)];
     all.push(heading("samples", "Common sizes"));

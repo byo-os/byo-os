@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::form;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::{device, split, titles, types};
@@ -250,7 +251,7 @@ pub fn bar(app: &App, state: Option<&State>) -> Vec<Part> {
             let sums = tree.sums(app.zoom);
             let detail = format!(
                 "{} · {}",
-                words::size(sums.size(app.measure())),
+                formats::bytes(sums.size(app.measure())),
                 words::files(sums.files)
             );
             (app.title_of(tree, app.zoom), detail)
@@ -329,8 +330,8 @@ fn volume_row(index: usize, volume: &Volume, page: &mut Page) {
     let id = format!("volume{index}");
     let note = format!(
         "{} available of {}",
-        words::size(volume.available),
-        words::size(volume.total)
+        formats::bytes(volume.available),
+        formats::bytes(volume.total)
     );
     let icon = if volume.is_removable { STICK } else { DISK };
     form::row_with_icon(&id, icon, &plain(&volume.name), &note, page, |page| {
@@ -358,7 +359,7 @@ pub fn top(app: &App, state: &State) -> Vec<Part> {
         let detail = format!(
             "{} · {}",
             words::files(sums.files),
-            words::size(sums.allocated)
+            formats::bytes(sums.allocated)
         );
         let name = app.title_of(&state.tree, ROOT);
         let mut props = vec![
@@ -502,7 +503,7 @@ pub fn row(app: &App, state: &State, index: usize) -> Option<Part> {
                         }
                     });
                 });
-                cell(page, "size", &words::size(size));
+                cell(page, "size", &formats::bytes(size));
                 page.slot("share", |page| {
                     let class = format!("w-full flex-row items-center gap-2 {faint}");
                     page.view(&format!("{row}-s"), &class, |page| {
@@ -551,7 +552,7 @@ pub fn kinds(app: &App, chosen: Option<Kind>) -> Vec<Part> {
     let items = items.map(|(i, (kind, sums))| {
         let detail = format!(
             "{} · {}",
-            words::size(sums.size(measure)),
+            formats::bytes(sums.size(measure)),
             words::files(sums.files)
         );
         let mut props = vec![
@@ -588,7 +589,7 @@ pub fn foot(app: &App, state: &State) -> Vec<Part> {
             let path = shorten(&tree.path(id).to_string_lossy(), 110);
             match look {
                 Look::Rest => (format!("Small files in {path}"), String::new()),
-                _ => (path, words::size(tree.size(id, app.measure()))),
+                _ => (path, formats::bytes(tree.size(id, app.measure()))),
             }
         }
         None => (String::new(), String::new()),

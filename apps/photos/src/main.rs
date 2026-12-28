@@ -36,6 +36,7 @@ use byo_kit::folders;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::ranges;
 use byo_kit::settings::{Heard, OWN, Settings};
 use byo_kit::trash;
 use jiff::civil::Date;
@@ -218,35 +219,6 @@ struct App {
     drawn: draw::Drawn,
 }
 
-/// `0-4 7 12-90`, or `all`
-fn read_ranges(text: &str, count: usize) -> BTreeSet<usize> {
-    if text.trim() == "all" {
-        return (0..count).collect();
-    }
-    let range = |word: &str| {
-        let (first, last) = word.split_once('-').unwrap_or((word, word));
-        let (first, last) = (first.parse::<usize>().ok()?, last.parse::<usize>().ok()?);
-        Some(first..last.saturating_add(1).min(count))
-    };
-    let words = text.split_whitespace().filter_map(range);
-    words.flatten().filter(|i| *i < count).collect()
-}
-
-fn show_ranges(all: &BTreeSet<usize>) -> String {
-    let mut ranges: Vec<(usize, usize)> = Vec::new();
-    for i in all {
-        match ranges.last_mut() {
-            Some((_, last)) if *last + 1 == *i => *last = *i,
-            _ => ranges.push((*i, *i)),
-        }
-    }
-    let word = |(first, last): &(usize, usize)| match first == last {
-        true => first.to_string(),
-        false => format!("{first}-{last}"),
-    };
-    ranges.iter().map(word).collect::<Vec<_>>().join(" ")
-}
-
 /// A moving picture would stand still after that.
 fn can_be_edited(photo: &Photo) -> bool {
     !photo.is_video && !photo.name().to_lowercase().ends_with(".gif")
@@ -270,7 +242,7 @@ impl App {
             .with_own(draw::FOLDERS_HEIGHT);
         settings.start(&out);
         out.batch(|em| {
-            em.observe_many(&["opener", "appearance"])?;
+            em.observe_many(&["opener", "appearance", byo_kit::formats::OBSERVED])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let tell = sender.clone();
@@ -388,7 +360,7 @@ impl App {
         drawn.update(self, &mut page);
         self.drawn = drawn;
         if std::mem::take(&mut self.is_reselected) && self.drawn.has_grid(self.round) {
-            let selected = [val("selected", show_ranges(&self.selected))];
+            let selected = [val("selected", ranges::show(&self.selected))];
             page.message("select", &draw::grid_id(self.round), &selected);
         }
         page.send(&self.out);
@@ -478,7 +450,10 @@ impl App {
             return None;
         }
         Some(match level {
-            Level::Days => photo.taken.strftime("%B %-d").to_string(),
+            Level::Days => photo
+                .taken
+                .strftime(&byo_kit::formats::shown("%-d %B"))
+                .to_string(),
             _ => words::month(photo.taken),
         })
     }
@@ -2017,7 +1992,7 @@ impl App {
             }
             "select" => {
                 let selected = get(props, "selected").unwrap_or_default();
-                self.select(read_ranges(selected, self.count()));
+                self.select(ranges::read(selected, self.count()).into_iter().collect());
                 self.draw();
             }
             "open" => {
@@ -2102,6 +2077,8 @@ impl App {
                 self.opener = Some(id.to_string());
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            // Dates are written in another way.
+            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 device::expect(device::says_phone(&props));
                 self.set_phone(device::is_phone("w"));

@@ -624,10 +624,9 @@ fn check(draft: &Draft) -> Result<Computer, &'static str> {
 
 /// What this computer is called
 fn own_name() -> String {
-    let command = std::process::Command::new("hostname").output();
-    let name = command.map(|o| String::from_utf8_lossy(&o.stdout).trim().to_owned());
-    let name = name.unwrap_or_default();
-    let name = name.trim_end_matches(".local");
+    let mut command = std::process::Command::new("hostname");
+    let name = byo_kit::programs::ask(&mut command, Duration::from_secs(5)).unwrap_or_default();
+    let name = name.trim().trim_end_matches(".local");
     let person = std::env::var("USER").unwrap_or_default();
     match (person.as_str(), name) {
         ("", "") => String::new(),

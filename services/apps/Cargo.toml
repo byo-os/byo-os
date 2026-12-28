@@ -7,8 +7,7 @@ default-run = "byo-apps"
 
 [dependencies]
 byo.workspace = true
-byo-kit.workspace = true
-notify = "8"
+byo-kit = { workspace = true, features = ["watch"] }
 shlex = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true

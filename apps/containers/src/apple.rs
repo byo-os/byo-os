@@ -9,6 +9,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use byo::pty::Size;
+use byo_kit::programs::{self, Done};
 use serde_json::Value;
 
 use crate::backend::{
@@ -307,11 +308,11 @@ impl Apple {
     }
 
     fn call<S: AsRef<std::ffi::OsStr>>(&self, words: &[S], patience: Duration) -> Result<Vec<u8>> {
-        let done = tool::run(&mut self.command(words), patience)?;
-        match done.is_right {
+        let done = programs::run(&mut self.command(words), patience)?;
+        match done.is_right() {
             true => Ok(done.output),
             false if is_off(&done.errors) => Err(Error::Gone),
-            false => Err(Error::new(done.problem())),
+            false => Err(Error::new(tool::problem(&done))),
         }
     }
 
@@ -473,18 +474,18 @@ impl Backend for Apple {
             said.take(1 << 20).read_to_end(&mut data)?;
             errors = String::from_utf8_lossy(&data).into_owned();
         }
-        let is_right = alive.wait(&mut child)?.success();
+        let status = alive.wait(&mut child)?;
         if stop.is_over() {
             return Err(Error::Stopped);
         }
-        let done = tool::Done {
-            is_right,
+        let done = Done {
+            code: status.code(),
             output: Vec::new(),
             errors,
         };
-        match is_right {
+        match done.is_right() {
             true => Ok(()),
-            false => Err(Error::new(done.problem())),
+            false => Err(Error::new(tool::problem(&done))),
         }
     }
 

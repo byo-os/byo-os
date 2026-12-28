@@ -2,9 +2,10 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
-use byo_kit::component::list::megabytes;
 use byo_kit::dictionary::{self, Installed, Size};
+use byo_kit::empty::Empty;
 use byo_kit::form::{self, Moves};
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::{share, split};
@@ -277,15 +278,8 @@ fn content(lexicon: &Lexicon) -> (Part, Vec<String>) {
     }
 }
 
-fn nothing(text: &str) -> Part {
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center p-6 pb-safe-offset-6";
-        page.view(id, class, |page| {
-            if !text.is_empty() {
-                page.text("nothing-text", text, "text-sm text-fg-muted text-center");
-            }
-        });
-    })
+fn nothing(title: &str) -> Part {
+    Empty::new(title).part("nothing")
 }
 
 /// There is no dictionary yet.
@@ -364,7 +358,7 @@ fn dictionaries(lexicon: &Lexicon) -> Part {
 fn about(of: &Installed) -> String {
     let site = of.website.split_once("://").map_or("", |(_, rest)| rest);
     let site = site.split('/').next().unwrap_or_default();
-    let size = megabytes(of.size);
+    let size = formats::bytes(of.size);
     let parts = [site, &*of.license, &*size];
     let parts: Vec<&str> = parts.into_iter().filter(|p| !p.is_empty()).collect();
     parts.join(" · ")

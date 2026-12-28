@@ -5,6 +5,7 @@ use std::path::Path;
 
 use byo::Prop;
 use byo_kit::diff::{Diff, Kind};
+use byo_kit::empty::Empty;
 use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
 use byo_kit::split::{self, Panes};
@@ -48,10 +49,10 @@ pub fn time(seconds: i64, now: &Zoned) -> String {
     let format = match () {
         () if day == now.date() => "today at %H:%M",
         () if now.date().yesterday().is_ok_and(|y| y == day) => "yesterday at %H:%M",
-        () if day.year() == now.year() => "%b %-d at %H:%M",
-        () => "%b %-d, %Y at %H:%M",
+        () if day.year() == now.year() => "%-d %b at %H:%M",
+        () => "%-d %b %Y at %H:%M",
     };
-    time.strftime(format).to_string()
+    time.strftime(&byo_kit::formats::shown(format)).to_string()
 }
 
 /// The same at the start of a line
@@ -447,23 +448,14 @@ fn draw_hunks(diff: &Diff, page: &mut Page) {
 // -- Nothing to show --------------------------------------------------------------
 
 fn empty(id: &str, title: &str, note: &str) -> Part {
-    Part::new("view", format!("empty-{id}"), |id, page| {
-        let class = "w-full flex-1 min-h-0 flex-col items-center justify-center gap-2 p-6";
-        page.view(id, class, |page| {
-            if !title.is_empty() {
-                let class = "text-lg font-semibold text-fg text-center max-w-md";
-                page.text(&format!("{id}-title"), title, class);
-            }
-            let class = "text-sm text-fg-muted text-center max-w-sm";
-            page.text(&format!("{id}-note"), note, class);
-        });
-    })
+    let empty = Empty::new(title).note(note);
+    empty.part(&format!("empty-{id}"))
 }
 
 fn nothing(loaded: &Loaded) -> Part {
     let name = shorten(&title(&loaded.path), 40);
     match (loaded.is_folder, loaded.items.is_empty()) {
-        (_, false) => empty("none", "", "No Selection"),
+        (_, false) => empty("none", "No Selection", ""),
         (true, _) => empty(
             "none",
             "No Changes",
@@ -502,8 +494,8 @@ mod tests {
             time_alone(1_777_799_940 - 86_400, &now),
             "Yesterday at 09:19"
         );
-        assert_eq!(time(1_767_225_600, &now), "Jan 1 at 00:00");
-        assert_eq!(time(0, &now), "Jan 1, 1970 at 00:00");
+        assert_eq!(time(1_767_225_600, &now), "1 Jan at 00:00");
+        assert_eq!(time(0, &now), "1 Jan 1970 at 00:00");
     }
 
     #[test]

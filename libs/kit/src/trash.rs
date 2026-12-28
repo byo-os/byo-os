@@ -3,25 +3,25 @@
 
 use std::fs::{self, File};
 use std::io::{self, Write as _};
-use std::os::unix::ffi::{OsStrExt as _, OsStringExt as _};
-use std::os::unix::fs::{DirBuilderExt as _, MetadataExt as _};
+use std::os::unix::ffi::OsStrExt as _;
+use std::os::unix::fs::MetadataExt as _;
 use std::path::{Component, Path, PathBuf};
 
-use rustix::fs::{CWD, RenameFlags, renameat_with};
-use rustix::io::Errno;
-
-use crate::{folders, uri};
-
-/// So many can have the same name.
-const MOST: u32 = 10_000;
+use crate::files::{names, rename};
+use crate::folders::{self, make_private};
+use crate::uri;
 
 /// Returns where it is now.
 pub fn put(path: &Path) -> io::Result<PathBuf> {
+    put_with(&folders::trash_folder(), path)
+}
+
+/// The same with another folder as the trash of the person, which tests need
+pub fn put_with(own: &Path, path: &Path) -> io::Result<PathBuf> {
     let info = fs::symlink_metadata(path)?;
-    let own = folders::trash_folder();
-    make_private(&own)?;
-    if fs::metadata(&own)?.dev() == info.dev() {
-        return put_into(&own, path, None);
+    make_private(own)?;
+    if fs::metadata(own)?.dev() == info.dev() {
+        return put_into(own, path, None);
     }
     // That of the disk that it is on, as moving it to another could take long.
     let is_on_it = |p: &&Path| fs::metadata(p).is_ok_and(|i| i.dev() == info.dev());
@@ -42,26 +42,10 @@ pub fn put(path: &Path) -> io::Result<PathBuf> {
     put_into(&trash, path, Some(top))
 }
 
-fn make_private(folder: &Path) -> io::Result<()> {
-    let mut builder = fs::DirBuilder::new();
-    builder.recursive(true).mode(0o700).create(folder)
-}
-
-/// A name with a number, before what says which kind of file it is
-fn numbered(name: &[u8], number: u32) -> std::ffi::OsString {
-    let end = name.iter().rposition(|b| *b == b'.').filter(|at| *at > 0);
-    let (stem, end) = name.split_at(end.unwrap_or(name.len()));
-    let bytes = match number {
-        1 => name.to_vec(),
-        number => [stem, format!(" {number}").as_bytes(), end].concat(),
-    };
-    std::ffi::OsString::from_vec(bytes)
-}
-
 /// `top` is where a volume begins that isn't the one of the home folder.
 fn put_into(trash: &Path, path: &Path, top: Option<&Path>) -> io::Result<PathBuf> {
     let name = path.file_name().ok_or(io::ErrorKind::InvalidInput)?;
-    let mut names = (1..MOST).map(|n| numbered(name.as_bytes(), n));
+    let mut names = names(name, fs::symlink_metadata(path)?.is_dir());
     if cfg!(target_os = "macos") {
         for name in names {
             let to = trash.join(name);
@@ -85,13 +69,13 @@ fn put_into(trash: &Path, path: &Path, top: Option<&Path>) -> io::Result<PathBuf
         let to = files.join(&name);
         let info = info_of(&to)?;
         // Whoever makes this file first has the name.
-        let made = File::create_new(&info).and_then(|mut file| file.write_all(text.as_bytes()));
-        match made {
+        let mut file = match File::create_new(&info) {
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => return None,
             Err(e) => return Some(Err(e)),
-            Ok(()) => {}
-        }
-        match rename(path, &to) {
+            Ok(file) => file,
+        };
+        let written = file.write_all(text.as_bytes());
+        match written.and_then(|()| rename(path, &to)) {
             Ok(()) => Some(Ok(to)),
             Err(e) => {
                 let _ = fs::remove_file(&info);
@@ -103,12 +87,29 @@ fn put_into(trash: &Path, path: &Path, top: Option<&Path>) -> io::Result<PathBuf
     found.unwrap_or_else(|| Err(io::ErrorKind::AlreadyExists.into()))
 }
 
-/// Where it says what a file in the trash was. Only for those that have it
+/// Where it says what a file in the trash was. `None` if it isn't in one that has that
 fn info_of(path: &Path) -> Option<PathBuf> {
-    let files = path.parent().filter(|p| p.ends_with("files"))?;
+    let trash = path.parent().filter(|p| p.ends_with("files"))?.parent()?;
+    let is_trash = |name: &str| name == "Trash" || name.starts_with(".Trash");
+    let folder = trash.file_name()?.to_str().filter(|n| is_trash(n));
     let mut name = path.file_name()?.to_owned();
     name.push(".trashinfo");
-    Some(files.parent()?.join("info").join(name))
+    folder.map(|_| trash.join("info").join(name))
+}
+
+/// Where a file in the trash was before
+pub fn origin_of(path: &Path) -> Option<PathBuf> {
+    let text = fs::read_to_string(info_of(path)?).ok()?;
+    let origin = text.lines().find_map(|l| l.strip_prefix("Path="))?;
+    let origin = PathBuf::from(uri::decode(origin));
+    if origin.is_absolute() {
+        return Some(origin);
+    }
+    // Next to the trash of that disk
+    let trash = path.parent()?.parent()?;
+    let is_simple = |c| matches!(c, Component::Normal(_));
+    let is_inside = origin.components().all(is_simple);
+    is_inside.then(|| Some(trash.parent()?.join(origin)))?
 }
 
 /// Get something back from where `put` said that it is. Nothing may be at `to`.
@@ -125,23 +126,12 @@ pub fn take_back_over(from: &Path, to: &Path) -> io::Result<()> {
     Ok(())
 }
 
-/// Something isn't in the trash any more. What is known about it would be about something else that gets this name later.
-fn forget(path: &Path) {
-    if !cfg!(target_os = "macos")
-        && let Some(info) = info_of(path)
+/// Something may not be in the trash any more. What is known about it would be about something else that gets this name later.
+pub fn forget(path: &Path) {
+    if let Some(info) = info_of(path)
+        && fs::symlink_metadata(path).is_err()
     {
         let _ = fs::remove_file(info);
-    }
-}
-
-fn rename(from: &Path, to: &Path) -> io::Result<()> {
-    match renameat_with(CWD, from, CWD, to, RenameFlags::NOREPLACE) {
-        // Not every kind of disk can do that.
-        Err(Errno::INVAL | Errno::NOSYS | Errno::NOTSUP) => match fs::symlink_metadata(to) {
-            Ok(_) => Err(io::ErrorKind::AlreadyExists.into()),
-            Err(_) => fs::rename(from, to),
-        },
-        result => Ok(result?),
     }
 }
 
@@ -200,14 +190,6 @@ mod tests {
     }
 
     #[test]
-    fn names_with_numbers() {
-        assert_eq!(numbered(b"a.txt", 1), "a.txt");
-        assert_eq!(numbered(b"a.txt", 2), "a 2.txt");
-        assert_eq!(numbered(b".hidden", 3), ".hidden 3");
-        assert_eq!(numbered(b"folder", 2), "folder 2");
-    }
-
-    #[test]
     fn there_and_back() {
         let folder = Folder::new();
         let trash = folder.0.join("Trash");
@@ -223,6 +205,8 @@ mod tests {
             let info = info_of(&second).unwrap();
             let text = fs::read_to_string(info).unwrap();
             assert!(text.contains("\nPath=a%20b\n"), "{text}");
+            assert_eq!(origin_of(&second), Some(path.clone()));
+            assert_eq!(origin_of(&first), Some(path.clone()));
         }
         take_back(&first, &path).unwrap();
         assert!(path.join("x").is_file());

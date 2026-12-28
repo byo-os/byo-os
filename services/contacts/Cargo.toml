@@ -7,10 +7,9 @@ license.workspace = true
 [dependencies]
 base64 = "0.22"
 byo.workspace = true
-byo-kit.workspace = true
+byo-kit = { workspace = true, features = ["watch"] }
 encoding_rs = "0.8"
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
 jiff = "0.2"
-notify = "8"
 tracing.workspace = true
 tracing-subscriber.workspace = true

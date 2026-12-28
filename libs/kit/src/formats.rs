@@ -216,11 +216,13 @@ fn of_system(locale: String) -> System {
 /// Apps don't get variables there, and people choose this in System Settings.
 #[cfg(target_os = "macos")]
 fn of_system(locale: String) -> System {
+    use std::time::Duration;
+
+    use crate::programs;
     let read = |key: &str| {
         let mut defaults = std::process::Command::new("/usr/bin/defaults");
-        let answer = defaults.args(["read", "-g", key]).output().ok()?;
-        let text = String::from_utf8_lossy(&answer.stdout).trim().to_owned();
-        (answer.status.success() && !text.is_empty()).then_some(text)
+        let answer = programs::ask(defaults.args(["read", "-g", key]), Duration::from_secs(5))?;
+        Some(answer.trim().to_owned()).filter(|t| !t.is_empty())
     };
     let is_on = |key| read(key).is_some_and(|v| v == "1");
     let has_12_hours = match (
@@ -305,6 +307,53 @@ pub fn count(number: usize, one: &str) -> String {
     }
 }
 
+/// The size of a file and so on: `1 byte`, `1.5 KB` or `234 MB`. A KB is 1000 bytes, as disks are sold.
+pub fn bytes(number: u64) -> String {
+    const UNITS: [&str; 5] = ["KB", "MB", "GB", "TB", "PB"];
+    if number < 1000 {
+        return count(number as usize, "byte");
+    }
+    let mut value = number as f64 / 1000.0;
+    let mut unit = 0;
+    // What would be rounded to 1000 is in the next one.
+    while value >= 999.5 && unit + 1 < UNITS.len() {
+        value /= 1000.0;
+        unit += 1;
+    }
+    let digits = usize::from(value < 99.95);
+    format!("{value:.digits$} {}", UNITS[unit])
+}
+
+/// How much of something is there: `3.1 of 16.0 GB`, with the unit only once if it is the same
+pub fn part(done: u64, total: u64) -> String {
+    let (done, total) = (bytes(done), bytes(total));
+    let done = match (done.split_once(' '), total.split_once(' ')) {
+        (Some((number, a)), Some((_, b))) if a == b => number,
+        _ => &done,
+    };
+    format!("{done} of {total}")
+}
+
+/// How long something still takes, as people say it. Nobody can know it exactly. `None` if it is too long to say
+/// anything.
+pub fn left(seconds: f64) -> Option<String> {
+    let several = |number: f64, what: &str| format!("{} remaining", count(number as usize, what));
+    Some(match seconds {
+        s if !s.is_finite() || s > 60.0 * 86400.0 => return None,
+        ..5.5 => "a few seconds remaining".to_owned(),
+        ..55.0 => several((seconds / 5.0).ceil() * 5.0, "second"),
+        ..3300.0 => several((seconds / 60.0).round().max(1.0), "minute"),
+        ..86400.0 => {
+            let minutes = (seconds / 300.0).round() * 5.0;
+            match (minutes / 60.0).floor() {
+                hours if minutes % 60.0 == 0.0 => several(hours, "hour"),
+                hours => format!("{hours} h {} min remaining", minutes % 60.0),
+            }
+        }
+        _ => several((seconds / 86400.0).round(), "day"),
+    })
+}
+
 /// How long something is, or where one is in it: `2:03`, or `1:02:03`. That is the same everywhere.
 pub fn clock(seconds: u64) -> String {
     let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
@@ -338,6 +387,44 @@ mod tests {
             [0, 1, 2].map(|n| count(n, "key")),
             ["0 keys", "1 key", "2 keys"]
         );
+    }
+
+    #[test]
+    fn sizes() {
+        let all = [
+            (0, "0 bytes"),
+            (1, "1 byte"),
+            (999, "999 bytes"),
+            (1000, "1.0 KB"),
+            (1500, "1.5 KB"),
+            (99_960, "100 KB"),
+            (999_400, "999 KB"),
+            (999_600, "1.0 MB"),
+            (1_234_567, "1.2 MB"),
+            (456_000_000_000, "456 GB"),
+            (2_000_000_000_000_000_000, "2000 PB"),
+        ];
+        for (number, text) in all {
+            assert_eq!(bytes(number), text);
+        }
+        assert_eq!(part(3_100_000_000, 16_000_000_000), "3.1 of 16.0 GB");
+        assert_eq!(part(3_100_000, 16_000_000_000), "3.1 MB of 16.0 GB");
+        // `1 byte` isn't the same unit as `10 bytes`.
+        assert_eq!(part(1, 10), "1 byte of 10 bytes");
+    }
+
+    #[test]
+    fn what_is_left() {
+        let is = |seconds, text: &str| assert_eq!(left(seconds).as_deref(), Some(text));
+        is(2.0, "a few seconds remaining");
+        is(31.0, "35 seconds remaining");
+        is(57.0, "1 minute remaining");
+        is(160.0, "3 minutes remaining");
+        is(3600.0, "1 hour remaining");
+        is(5000.0, "1 h 25 min remaining");
+        is(2e5, "2 days remaining");
+        assert_eq!(left(f64::INFINITY), None);
+        assert_eq!(left(f64::NAN), None);
     }
 
     #[test]

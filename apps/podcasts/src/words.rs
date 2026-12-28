@@ -43,16 +43,6 @@ pub fn speed(speed: f64) -> String {
     format!("{speed}×")
 }
 
-/// `320 MB`
-pub fn size(bytes: u64) -> String {
-    let megabytes = bytes as f64 / 1e6;
-    if megabytes >= 1000.0 {
-        format!("{:.1} GB", megabytes / 1000.0)
-    } else {
-        format!("{:.0} MB", megabytes.max(1.0))
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -62,10 +52,6 @@ mod tests {
         let all = [20.0, 2700.0, 7200.0, 47204.0].map(length);
         assert_eq!(all, ["1 min", "45 min", "2 hr", "13 hr 7 min"]);
         assert_eq!((speed(1.0), speed(1.25)), ("1×".into(), "1.25×".into()));
-        assert_eq!(
-            (size(320_400_000), size(1_300_000_000)),
-            ("320 MB".into(), "1.3 GB".into())
-        );
     }
 
     #[test]

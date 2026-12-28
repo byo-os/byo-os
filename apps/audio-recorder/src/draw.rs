@@ -2,6 +2,8 @@
 
 use byo_capture::sound::PERMISSION;
 use byo_kit::device;
+use byo_kit::empty::Empty;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
@@ -276,17 +278,8 @@ fn date(recording: &Recording) -> String {
     let date = jiff::Timestamp::try_from(recording.date);
     let date = date.map(|d| d.to_zoned(TimeZone::system()));
     date.map_or(String::new(), |d| {
-        d.strftime("%-d %B %Y, %H:%M").to_string()
+        d.strftime(&formats::shown("%-d %B %Y, %H:%M")).to_string()
     })
-}
-
-fn size(bytes: u64) -> String {
-    let megabytes = bytes as f64 / 1_000_000.0;
-    match megabytes {
-        ..0.95 => format!("{:.0} KB", (bytes as f64 / 1000.0).ceil()),
-        ..1000.0 => format!("{megabytes:.1} MB"),
-        _ => format!("{:.1} GB", megabytes / 1000.0),
-    }
 }
 
 fn list(app: &mut App, page: &mut Page) {
@@ -381,32 +374,16 @@ fn problem(app: &App) -> Option<Part> {
 }
 
 fn empty(app: &App) -> Vec<Part> {
-    let mut rows: Vec<_> = problem(app).into_iter().collect();
-    rows.push(Part::new("icon", "empty-icon", |id, page| {
-        let props = [
-            val("name", "sf:waveform fd:audio-input-microphone"),
-            val("size", "64"),
-            val("class", "opacity-60"),
-        ];
-        page.put("icon", id, &props);
-    }));
-    let (title, note) = match app.recordings.is_empty() {
-        true => (
-            "No Recordings",
-            match device::is_phone("w") {
-                true => "Press the red button to start. Your recording is saved as you go.",
-                false => "Choose Record to start. Your recording is saved as you go.",
-            },
-        ),
-        false => ("No Recording Selected", ""),
+    let empty = match app.recordings.is_empty() {
+        true => Empty::new("No Recordings").note(match device::is_phone("w") {
+            true => "Press the red button to start. Your recording is saved as you go.",
+            false => "Choose Record to start. Your recording is saved as you go.",
+        }),
+        false => Empty::new("No Recording Selected"),
     };
-    let class = "text-lg font-semibold text-fg text-center";
-    rows.push(text("empty-title", title, class));
-    if !note.is_empty() {
-        let class = "text-sm text-fg-muted text-center max-w-sm";
-        rows.push(text("empty-note", note, class));
-    }
-    rows
+    let empty = empty.icon("sf:waveform fd:audio-input-microphone");
+    let rows = problem(app).into_iter();
+    rows.chain([empty.part("nothing")]).collect()
 }
 
 fn live(app: &App) -> Vec<Part> {
@@ -517,7 +494,7 @@ fn details(app: &App, recording: &Recording) -> Vec<Part> {
     let about = [
         date(recording),
         time(recording.seconds),
-        size(recording.bytes),
+        formats::bytes(recording.bytes),
     ];
     let class = "text-xs text-fg-muted text-center";
     rows.push(text("about", &about.join(" · "), class));

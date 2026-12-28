@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{form, split};
@@ -385,36 +386,21 @@ fn content(app: &App, pictures: &mut Pictures) -> Vec<Part> {
     all
 }
 
-/// Something in the middle, with a button if there is something to do
-fn nothing(name: &str, text: &str, more: &str, action: Option<(&str, &str)>) -> Part {
-    Part::new("view", "nothing", |id, page| {
-        let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            icon("nothing-icon", name, "56", "opacity-50", page);
-            page.text("nothing-text", text, "text-sm text-fg text-center");
-            if !more.is_empty() {
-                let class = "text-xs text-fg-muted text-center max-w-sm";
-                page.text("nothing-more", more, class);
-            }
-            if let Some((id, label)) = action {
-                button(id, label, "", "", page);
-            }
-        });
-    })
-}
-
 fn no_key() -> Part {
-    let text = "Add an Alpha Vantage key to see share prices";
-    nothing(KEY, text, "", Some(("do-key", "Enter Key…")))
+    let nothing = Empty::new("Add an Alpha Vantage key to see share prices").icon(KEY);
+    nothing
+        .button("do-key", "Enter Key…", "primary")
+        .part("nothing")
 }
 
 /// There are no prices for a symbol.
 fn without(app: &App, source: &dyn Source) -> Part {
     match app.state(source) {
-        State::NotAllowed => {
-            let more = "Prices come from an online server. You have to allow this first.";
-            nothing(CHART, "No Prices", more, Some(("do-allow", "Get Prices…")))
-        }
+        State::NotAllowed => Empty::new("No Prices")
+            .icon(CHART)
+            .note("Prices come from an online server. You have to allow this first.")
+            .button("do-allow", "Get Prices…", "primary")
+            .part("nothing"),
         State::NoKey => no_key(),
         State::Trouble(trouble) => {
             let text = words::trouble(trouble, source.label());
@@ -423,9 +409,13 @@ fn without(app: &App, source: &dyn Source) -> Part {
                 Trouble::Offline => (OFFLINE, Some(("do-refresh-now", "Try Again"))),
                 _ => (CHART, None),
             };
-            nothing(name, &text, &app.next_try(source), action)
+            let mut nothing = Empty::new(text).icon(name).note(app.next_try(source));
+            if let Some((id, label)) = action {
+                nothing = nothing.button(id, label, "primary");
+            }
+            nothing.part("nothing")
         }
-        State::Good => nothing(CHART, "Loading…", "", None),
+        State::Good => Empty::line("Loading…").icon(CHART).part("nothing"),
     }
 }
 

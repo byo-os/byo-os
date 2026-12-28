@@ -6,8 +6,7 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-kit.workspace = true
-notify = "8"
+byo-kit = { workspace = true, features = ["watch"] }
 toml_edit = "0.22"
 tracing.workspace = true
 tracing-subscriber.workspace = true

@@ -1,22 +1,21 @@
 //! Programs of the system that are asked for something. No shell is in between, and what they say is only data.
 
-use std::process::{Command, Stdio};
+use std::process::Command;
 use std::time::Duration;
 
+use byo_kit::programs;
 use tokio::sync::mpsc::UnboundedSender;
 
 use crate::{Input, Shown};
+
+/// `lpstat` waits for printers in the network, for example.
+const PATIENCE: Duration = Duration::from_secs(30);
 
 /// What a program says, in English, or `None` if it isn't there or something went wrong.
 pub fn ask(program: &str, arguments: &[&str]) -> Option<String> {
     let mut command = Command::new(program);
     command.args(arguments).env("LC_ALL", "C");
-    let output = command.stdin(Stdio::null()).output().ok()?;
-    if !output.status.success() {
-        tracing::debug!("{program} says {}", output.status);
-        return None;
-    }
-    Some(String::from_utf8_lossy(&output.stdout).into_owned())
+    programs::ask(&mut command, PATIENCE)
 }
 
 /// Look for something from time to time, on a thread of its own, and tell when it has changed. Returns a sender: with

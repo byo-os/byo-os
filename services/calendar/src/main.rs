@@ -17,6 +17,7 @@ use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::undo::History;
+use byo_kit::watch::Watch;
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::TimeZone;
 use jiff::{ToSpan, Zoned};
@@ -851,19 +852,11 @@ impl Calendars {
     }
 }
 
-fn watch(root: &Path, sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
-    use notify::Watcher;
+fn watch(root: &Path, sender: Sender<Input>) -> Option<Watch> {
     let _ = std::fs::create_dir_all(root);
-    let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        if event.is_ok_and(|e| !e.kind.is_access()) {
-            let _ = sender.send(Input::Changed);
-        }
-    })
-    .ok()?;
-    if let Err(e) = watcher.watch(root, notify::RecursiveMode::Recursive) {
-        tracing::warn!("can't watch {}: {e}", root.display());
-    }
-    Some(watcher)
+    let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
+    watch.tree(root);
+    Some(watch)
 }
 
 fn main() {

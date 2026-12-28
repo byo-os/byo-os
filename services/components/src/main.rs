@@ -13,8 +13,9 @@ use std::sync::mpsc::{self, Sender};
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::component::items::{self, Item};
-use byo_kit::component::list::{self, Entry, megabytes};
+use byo_kit::component::list::{self, Entry};
 use byo_kit::component::{Heard, Installer, Job, News, Package, Way, What};
+use byo_kit::formats;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -210,7 +211,7 @@ fn show(all: &[There], others: &[Others]) -> Vec<Prop> {
 fn row_of_item(from: &Others, item: &Item) -> [String; COLUMNS.len()] {
     let size = match item.bytes {
         0 => String::new(),
-        bytes => megabytes(bytes),
+        bytes => formats::bytes(bytes),
     };
     let bytes = item.bytes.to_string();
     let id = id_of(&from.object, item);
@@ -249,7 +250,7 @@ fn row(t: &There) -> [String; COLUMNS.len()] {
                 // What it would have
                 (By::Nobody, _) => component.size,
                 (_, 0) => "",
-                (_, bytes) => return megabytes(bytes),
+                (_, bytes) => return formats::bytes(bytes),
             },
             "bytes" if t.by != By::Nobody => return t.bytes.to_string(),
             "versions" => return t.version.clone(),

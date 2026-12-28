@@ -1,12 +1,11 @@
 //! Pictures in files.
 
-use std::fs::{self, File, Metadata, OpenOptions};
-use std::io::{self, Read, Write};
-use std::os::unix::fs::MetadataExt;
+use std::fs::{self, File, Metadata};
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use byo_kit::icons;
+use byo_kit::{files, icons};
 use image::codecs::bmp::BmpEncoder;
 use image::codecs::jpeg::JpegEncoder;
 use image::codecs::png::{CompressionType, FilterType, PngEncoder};
@@ -286,62 +285,9 @@ pub fn save(path: &Path, bytes: &[u8], expected: Option<Stamp>) -> Result<Stamp,
     if expected.is_some() && now.is_some() && now != expected {
         return Err(Problem::Changed);
     }
-    // A link goes on leading there.
-    let path = fs::canonicalize(path).unwrap_or_else(|_| path.to_owned());
-    replace(&path, bytes).map_err(other)?;
-    let data = fs::metadata(&path).map_err(other)?;
+    files::write(path, bytes).map_err(other)?;
+    let data = fs::metadata(path).map_err(other)?;
     Ok(Stamp::new(&data))
-}
-
-/// First next to it, so that there always is a whole one.
-fn replace(path: &Path, bytes: &[u8]) -> io::Result<()> {
-    // `None` if there isn't anything yet, or only a link that leads nowhere
-    let old = match fs::symlink_metadata(path) {
-        Ok(data) if data.is_symlink() => return fs::write(path, bytes),
-        Ok(data) => Some(data),
-        Err(e) if e.kind() == io::ErrorKind::NotFound => None,
-        Err(e) => return Err(e),
-    };
-    // Someone who can't write to it shouldn't be able to replace it either.
-    if old.is_some() {
-        OpenOptions::new().write(true).open(path)?;
-    }
-    let new = path.with_file_name(format!(".{}-{}.new", name_of(path), std::process::id()));
-    let mut file = match OpenOptions::new().write(true).create_new(true).open(&new) {
-        Ok(file) => file,
-        // One can change some files without being allowed to make others next to them.
-        Err(e) if old.is_some() && e.kind() == io::ErrorKind::PermissionDenied => {
-            return write_into(path, bytes);
-        }
-        Err(e) => return Err(e),
-    };
-    let result = (|| -> io::Result<bool> {
-        if let Some(old) = &old {
-            let data = file.metadata()?;
-            // Another file couldn't have the same owner, or wouldn't be the one that other names lead to.
-            if (data.uid(), data.gid()) != (old.uid(), old.gid()) || old.nlink() > 1 {
-                return Ok(false);
-            }
-            file.set_permissions(old.permissions())?;
-        }
-        file.write_all(bytes)?;
-        file.sync_all()?;
-        fs::rename(&new, path)?;
-        Ok(true)
-    })();
-    if !matches!(result, Ok(true)) {
-        drop(fs::remove_file(&new));
-    }
-    match result {
-        Ok(false) => write_into(path, bytes),
-        result => result.map(drop),
-    }
-}
-
-fn write_into(path: &Path, bytes: &[u8]) -> io::Result<()> {
-    let mut file = OpenOptions::new().write(true).truncate(true).open(path)?;
-    file.write_all(bytes)?;
-    file.sync_all()
 }
 
 /// What to call it when it is saved: with an ending that says which format it is.

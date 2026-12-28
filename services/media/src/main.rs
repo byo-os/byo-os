@@ -9,7 +9,6 @@ mod view;
 
 use std::collections::HashMap;
 use std::io;
-use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::Duration;
@@ -292,9 +291,7 @@ fn options(state: &str) -> Vec<(&'static str, String)> {
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let out = SharedOut::new(io::stdout());
-    let state = std::env::var_os("XDG_STATE_HOME").map(PathBuf::from);
-    let home = || PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".local/state");
-    let state = state.unwrap_or_else(home).join("byo-os/media");
+    let state = byo_kit::folders::state().join("byo-os/media");
     let (sender, inputs) = mpsc::channel();
     let make: Maker<Mpv> = {
         let (out, sender) = (out.clone(), sender.clone());

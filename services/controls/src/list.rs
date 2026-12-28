@@ -37,11 +37,8 @@ impl Ranges {
             ranges.add(0, count.wrapping_sub(1), count);
             return ranges;
         }
-        for part in text.split([' ', ',']) {
-            let (first, last) = part.split_once('-').unwrap_or((part, part));
-            if let (Ok(first), Ok(last)) = (first.parse(), last.parse()) {
-                ranges.add(first, last, count);
-            }
+        for (first, last) in byo_kit::ranges::pairs(text) {
+            ranges.add(first, last, count);
         }
         ranges
     }

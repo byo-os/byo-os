@@ -1,13 +1,14 @@
 //! What the pages about the network look like.
 
 use byo_kit::component::Installer;
+use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form::{self, plain_row, row, select_as_wide};
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
 use byo_network_firewall::{Connection, Incoming, Kind, Rule, Status, Zone, file_name};
 
 use super::{App, Place};
-use crate::draw::{SMALL, empty, note, scrolling, verdict, when};
+use crate::draw::{SMALL, empty, loading, note, scrolling, verdict, when};
 use crate::network::Add;
 
 pub fn notice(app: &App) -> Vec<Part> {
@@ -24,30 +25,10 @@ pub fn notice(app: &App) -> Vec<Part> {
     all
 }
 
-/// An empty page with a button
-fn offer(title: &str, more: &str, button: Option<(&str, &str)>) -> Part {
-    Part::new("view", "empty", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
-            let class = "text-lg font-semibold text-fg text-center max-w-md";
-            page.text("empty-title", title, class);
-            if !more.is_empty() {
-                let class = "text-sm text-fg-muted text-center max-w-md";
-                page.text("empty-more", more, class);
-            }
-            if let Some((id, label)) = button {
-                let props = [val("label", label), val("variant", "primary")];
-                page.put("button", id, &props);
-            }
-        });
-    })
-}
-
 /// Something that isn't installed
 fn install(app: &App, installer: &Installer) -> Part {
     Part::new("view", "empty", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-3 p-6";
-        page.view(id, class, |page| {
+        page.view(id, MIDDLE, |page| {
             if let Some(name) = &app.network.state.installs {
                 let title = format!("Installing {name}…");
                 let class = "text-lg font-semibold text-fg text-center";
@@ -96,15 +77,16 @@ pub fn middle(app: &mut App, page: &mut Page) {
 
 fn instead_of_incoming(app: &App) -> Option<Part> {
     let Some(incoming) = app.network.incoming() else {
-        return Some(empty("Loading…", ""));
+        return Some(loading());
     };
     if incoming.kind == Kind::None {
         return Some(install(app, &app.network.firewalld));
     }
     if !incoming.trouble.is_empty() {
-        let button = Some(("net-again", "Try Again"));
-        let title = "The firewall’s rules couldn’t be loaded";
-        return Some(offer(title, &incoming.trouble, button));
+        let empty = Empty::new("The firewall’s rules couldn’t be loaded")
+            .note(&*incoming.trouble)
+            .button("net-again", "Try Again", "primary");
+        return Some(empty.part("empty"));
     }
     None
 }
@@ -294,9 +276,12 @@ fn instead_of_apps(app: &App) -> Option<Part> {
     match apps.status {
         Status::Missing => return Some(install(app, &app.network.opensnitch)),
         Status::Waits => {
-            let button = (!app.is_changing()).then_some(("net-start-apps", "Turn On"));
-            let more = "Turn it on to control what apps connect to.";
-            return Some(offer("OpenSnitch Is Off", more, button));
+            let mut empty =
+                Empty::new("OpenSnitch Is Off").note("Turn it on to control what apps connect to.");
+            if !app.is_changing() {
+                empty = empty.button("net-start-apps", "Turn On", "primary");
+            }
+            return Some(empty.part("empty"));
         }
         Status::Taken => {
             let more = "Quit the OpenSnitch app to see its connections and rules here.";

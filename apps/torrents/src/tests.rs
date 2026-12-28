@@ -134,10 +134,10 @@ fn choosing_files_before() {
     has(&out, "content=t/b/c");
     has(
         &t.send("!change 0 askwant-1 checked=false"),
-        "1 of 2 files, 3 B",
+        "1 of 2 files, 3 bytes",
     );
     has(&t.send("!press 0 sheet-none"), "disabled");
-    has(&t.send("!press 1 sheet-all"), "2 of 2 files, 8 B");
+    has(&t.send("!press 1 sheet-all"), "2 of 2 files, 8 bytes");
     t.send("!change 1 askwant-0 checked=false");
     // The next one comes at once.
     let out = t.send("!press 2 sheet-yes");
@@ -157,7 +157,7 @@ fn a_download() {
     let mut one = torrent();
     let out = t.with(one.clone());
     has(&out, "a book");
-    has(&out, "400 B of 1.0 kB");
+    has(&out, "400 bytes of 1.0 KB");
     has(&out, &format!("+task task-{HASH}"));
     has(
         &out,
@@ -208,7 +208,7 @@ fn details_of_one() {
     let out = t.send("!change 0 tab value=files");
     has(&out, "+list-view files count=2");
     has(&out, "+checkbox want-0 checked=true");
-    has(&out, "content=\"50% of 10 B\"");
+    has(&out, "content=\"50% of 10 bytes\"");
     // Nothing that changes the direction of text
     lacks(&out, "\u{202e}");
     has(&t.send("!change 1 want-1 checked=false"), "1 of 2 files");

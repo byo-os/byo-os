@@ -1,16 +1,17 @@
 //! The firewall of macOS. Everyone can read how it is set, but only System Settings and administrators can change it.
 
 use std::process::Command;
+use std::time::Duration;
 
+use byo_kit::programs;
 use byo_network_firewall::{Incoming, Kind, Rule, Zone, file_name};
 
 const PROGRAM: &str = "/usr/libexec/ApplicationFirewall/socketfilterfw";
 const SETTINGS: &str = "x-apple.systempreferences:com.apple.Network-Settings.extension?Firewall";
 
 fn ask(what: &str) -> Result<String, String> {
-    let output = Command::new(PROGRAM).arg(what).output();
-    let output = output.map_err(|e| e.to_string())?;
-    Ok(String::from_utf8_lossy(&output.stdout).into_owned())
+    let done = programs::run(Command::new(PROGRAM).arg(what), Duration::from_secs(10));
+    done.map(|d| d.text()).map_err(|e| e.to_string())
 }
 
 /// It says `Firewall is enabled. (State = 1)`, `Firewall has block all state set to disabled.` or `Firewall stealth mode is on`,

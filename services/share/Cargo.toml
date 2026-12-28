@@ -6,8 +6,7 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-kit.workspace = true
-notify = "8"
+byo-kit = { workspace = true, features = ["watch"] }
 serde.workspace = true
 shlex = "1"
 toml.workspace = true

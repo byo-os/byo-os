@@ -4,9 +4,10 @@
 //! GStreamer reads them, as a program: `gst-launch-1.0` with the plug-in of PipeWire.
 
 use std::path::PathBuf;
-use std::process::{Command, Stdio};
+use std::process::Command;
+use std::time::Duration;
 
-use byo_kit::component;
+use byo_kit::{component, programs};
 
 use super::pipe::Pipe;
 use super::{Backend, Camera, Facing, Feed, Wish};
@@ -22,13 +23,7 @@ fn program() -> Option<PathBuf> {
 /// What `pw-dump` writes, as text. `None` if it isn't there or PipeWire doesn't run
 fn dump() -> Option<String> {
     let mut command = Command::new(component::program("pw-dump")?);
-    let output = command
-        .arg("--no-colors")
-        .stdin(Stdio::null())
-        .output()
-        .ok()?;
-    let is_right = output.status.success();
-    is_right.then(|| String::from_utf8_lossy(&output.stdout).into_owned())
+    programs::ask(command.arg("--no-colors"), Duration::from_secs(5))
 }
 
 /// The cameras in that

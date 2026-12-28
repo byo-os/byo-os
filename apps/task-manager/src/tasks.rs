@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::tree::ObjectTree;
+use byo_kit::formats;
 use byo_kit::objects::{Object, is, share, text};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
@@ -13,7 +14,7 @@ use byo_kit::page::{Page, Part, Parts};
 use crate::groups::local;
 use crate::history::History;
 use crate::plot::{self, Graph, POINTS, Pictures, Size};
-use crate::words::{describe_left, describe_part, describe_rate, describe_size, scale_for};
+use crate::words::{describe_part, describe_rate, describe_size, scale_for};
 
 /// Rates over less than this are only noise.
 const STEP: Duration = Duration::from_millis(500);
@@ -143,7 +144,7 @@ fn describe(task: &Object, pace: &Pace) -> String {
                 .rate
                 .filter(|(_, rate)| !unit.is_empty() && *rate > 0.0);
             parts.extend(rate.map(|(_, rate)| show_rate(rate, unit)));
-            parts.extend(pace.left(task).and_then(describe_left));
+            parts.extend(pace.left(task).and_then(formats::left));
         }
     }
     parts.join(" · ")

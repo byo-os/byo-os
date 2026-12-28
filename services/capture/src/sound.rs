@@ -9,6 +9,7 @@ use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{Sender, channel};
 use std::time::Duration;
 
+use byo_kit::programs;
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, Sample as _, SizedSample};
 use serde_json::Value;
@@ -93,11 +94,9 @@ pub fn inputs() -> Vec<Input> {
 
 /// All that PipeWire has. `None` if it isn't running
 fn objects(dump: &std::path::Path) -> Option<Value> {
-    let output = Command::new(dump)
-        .arg("--no-colors")
-        .stdin(Stdio::null())
-        .output();
-    serde_json::from_slice(&output.ok()?.stdout).ok()
+    let mut command = Command::new(dump);
+    let done = programs::run(command.arg("--no-colors"), Duration::from_secs(5));
+    serde_json::from_slice(&done.ok()?.output).ok()
 }
 
 fn pipewire() -> Option<std::path::PathBuf> {

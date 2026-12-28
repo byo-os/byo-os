@@ -2,6 +2,7 @@
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
+use byo_kit::formats;
 use serde_json::Value;
 
 /// What is asked for all of them, again and again
@@ -194,10 +195,10 @@ impl Torrent {
         }
         match (self.state, self.is_done()) {
             (State::Checking, _) => format!("Verifying, {}", percent(self.checked)),
-            (State::Paused, true) => format!("Completed, {}", size(self.size)),
+            (State::Paused, true) => format!("Completed, {}", formats::bytes(self.size)),
             (State::Paused, false) if !self.has_files() => "Paused".to_owned(),
             (State::Paused, false) => {
-                format!("Paused, {} of {}", size(self.have()), size(self.size))
+                format!("Paused, {}", formats::part(self.have(), self.size))
             }
             (State::Waiting, true) => "Waiting to seed".to_owned(),
             (State::Waiting, false) => "Waiting in queue".to_owned(),
@@ -209,14 +210,14 @@ impl Torrent {
                 format!("Getting the file list from {}", people(self.peers))
             }
             (_, false) => {
-                let mut all = format!("{} of {}", size(self.have()), size(self.size));
+                let mut all = formats::part(self.have(), self.size);
                 if self.down > 0 {
                     all += &format!(" · {}", speed(self.down));
                 } else if self.peers == 0 {
                     all += " · No peers available";
                 }
-                if let Some(eta) = self.eta {
-                    all += &format!(" · {} remaining", time(eta));
+                if let Some(left) = self.eta.and_then(|eta| formats::left(eta as f64)) {
+                    all += &format!(" · {left}");
                 }
                 all
             }
@@ -377,43 +378,14 @@ fn shares(bits: &[u8], count: usize) -> Vec<f64> {
     (0..parts).map(share).collect()
 }
 
-pub fn size(bytes: u64) -> String {
-    let mut value = bytes as f64;
-    if value < 1000.0 {
-        return format!("{bytes} B");
-    }
-    let mut unit = "";
-    for next in ["kB", "MB", "GB", "TB", "PB"] {
-        // Otherwise, it would be “1000 kB”.
-        if value < 999.5 {
-            break;
-        }
-        value /= 1000.0;
-        unit = next;
-    }
-    match value {
-        v if v < 9.95 => format!("{v:.1} {unit}"),
-        v => format!("{v:.0} {unit}"),
-    }
-}
-
 pub fn speed(bytes: u64) -> String {
-    format!("{}/s", size(bytes))
+    format!("{}/s", formats::bytes(bytes))
 }
 
 pub fn percent(share: f64) -> String {
     // Only what is complete is 100 %.
     let value = (share * 100.0).floor() as u32;
     format!("{value}%")
-}
-
-pub fn time(seconds: u64) -> String {
-    match seconds {
-        ..60 => format!("{seconds} s"),
-        ..3600 => format!("{} min", seconds.div_ceil(60)),
-        ..172_800 => format!("{} h {} min", seconds / 3600, seconds / 60 % 60),
-        _ => format!("{} days", seconds / 86400),
-    }
 }
 
 fn people(count: u64) -> String {
@@ -445,16 +417,16 @@ mod tests {
     #[test]
     fn what_it_does() {
         let t = torrent(json!({}));
-        assert_eq!(t.status(), "3.0 GB of 4.0 GB · 2.5 MB/s · 7 min remaining");
+        assert_eq!(t.status(), "3.0 of 4.0 GB · 2.5 MB/s · 7 minutes remaining");
         assert_eq!((t.progress(), t.ratio), (0.75, 0.0));
         assert!(t.is_loading() && Filter::Loading.fits(&t) && !Filter::Done.fits(&t));
         let t = torrent(
             json!({ "status": 6, "leftUntilDone": 0, "rateUpload": 1000, "peersGettingFromUs": 1 }),
         );
-        assert_eq!(t.status(), "Seeding, 1.0 kB/s to 1 peer");
+        assert_eq!(t.status(), "Seeding, 1.0 KB/s to 1 peer");
         assert!(Filter::Seeding.fits(&t) && Filter::Done.fits(&t));
         let t = torrent(json!({ "status": 0 }));
-        assert_eq!(t.status(), "Paused, 3.0 GB of 4.0 GB");
+        assert_eq!(t.status(), "Paused, 3.0 of 4.0 GB");
         let t =
             torrent(json!({ "metadataPercentComplete": 0, "leftUntilDone": 0, "sizeWhenDone": 0 }));
         assert_eq!(t.status(), "Getting the file list from 3 peers");
@@ -503,16 +475,7 @@ mod tests {
 
     #[test]
     fn words() {
-        assert_eq!(
-            (size(999), size(1000), size(999_999)),
-            ("999 B".into(), "1.0 kB".into(), "1.0 MB".into())
-        );
-        assert_eq!(size(15_300_000), "15 MB");
         assert_eq!(percent(0.9999), "99%");
-        assert_eq!(
-            (time(5), time(61), time(3700)),
-            ("5 s".into(), "2 min".into(), "1 h 1 min".into())
-        );
         for (filter, name, _) in Filter::ALL {
             assert_eq!((Filter::from_name(name), filter.name()), (filter, name));
         }

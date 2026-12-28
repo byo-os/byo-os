@@ -2,9 +2,10 @@
 
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{Error, ErrorKind, Result, Write};
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
+use byo_kit::files;
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -37,10 +38,7 @@ pub fn keep(folder: &Path, about: &str, name: &Path, content: &[u8]) -> Result<P
     let mut hash = DefaultHasher::new();
     (about, name).hash(&mut hash);
     let folder = folder.join(format!("{:016x}", hash.finish()));
-    std::fs::DirBuilder::new()
-        .recursive(true)
-        .mode(0o700)
-        .create(&folder)?;
+    byo_kit::folders::make_private(&folder)?;
     let name = name.file_name().ok_or(ErrorKind::InvalidInput)?;
     let path = folder.join(name);
     // A version is always the same.
@@ -64,24 +62,13 @@ fn write_new(path: &Path, content: &[u8], mode: u32) -> Result<()> {
 
 /// Have a file be as it was. All of it is there before the old one goes.
 pub fn replace(path: &Path, content: &[u8]) -> Result<()> {
-    let old = match std::fs::symlink_metadata(path) {
-        Ok(info) if !info.is_file() => return Err(Error::other("It isn’t a file.")),
-        Ok(info) => Some(info.permissions()),
-        Err(e) if e.kind() == ErrorKind::NotFound => None,
-        Err(e) => return Err(e),
-    };
-    let Some(rights) = old else {
-        return write_new(path, content, 0o666);
-    };
-    let folder = path.parent().ok_or(ErrorKind::InvalidInput)?;
-    let new = folder.join(format!(".byo-versions-{}", std::process::id()));
-    write_new(&new, content, 0o600)?;
-    let done = std::fs::set_permissions(&new, rights);
-    let done = done.and_then(|()| std::fs::rename(&new, path));
-    if done.is_err() {
-        let _ = std::fs::remove_file(&new);
+    match std::fs::symlink_metadata(path) {
+        // Someone could make another one in the meantime.
+        Err(e) if e.kind() == ErrorKind::NotFound => write_new(path, content, 0o666),
+        // Links aren't followed, as what they lead to is another file.
+        Ok(info) if !info.is_file() => Err(Error::other("It isn’t a file.")),
+        _ => files::write_unlinked(path, content),
     }
-    done
 }
 
 /// Put it next to the file, with the day in its name. Nothing is ever replaced.
@@ -90,13 +77,8 @@ pub fn put_next_to(path: &Path, day: &str, content: &[u8]) -> Result<PathBuf> {
     let name = name.to_string_lossy();
     let dot = name.rfind('.').filter(|d| *d > 0).unwrap_or(name.len());
     let (start, end) = name.split_at(dot);
-    for i in 1..1000 {
-        let number = if i == 1 {
-            String::new()
-        } else {
-            format!(" {i}")
-        };
-        let new = path.with_file_name(format!("{start} ({day}){number}{end}"));
+    for name in files::names(format!("{start} ({day}){end}"), false) {
+        let new = path.with_file_name(name);
         match write_new(&new, content, 0o666) {
             Err(e) if e.kind() == ErrorKind::AlreadyExists => {}
             done => return done.map(|()| new),

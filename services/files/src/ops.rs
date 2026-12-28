@@ -4,14 +4,12 @@
 
 use std::fs::{self, File};
 use std::io::{self, Read, Write};
-use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::{DirBuilderExt, MetadataExt, PermissionsExt};
+use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
-use rustix::fs::{CWD, RenameFlags, renameat_with};
-use rustix::io::Errno;
+use byo_kit::{formats, trash};
 
 use crate::folder::home;
 use crate::place::{self, names};
@@ -86,10 +84,7 @@ impl Job {
         };
         match size {
             0 => format!("{what}{count}…"),
-            size => format!(
-                "{what}{count}, {} so far…",
-                crate::folder::describe_size(size)
-            ),
+            size => format!("{what}{count}, {} so far…", formats::bytes(size)),
         }
     }
 }
@@ -261,7 +256,7 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
                     let folder = to.parent().ok_or(io::ErrorKind::InvalidInput)?;
                     fs::create_dir_all(folder)?;
                     let new = move_as(from, folder, &name_of(to)?, work)?;
-                    forget_trashed(from);
+                    trash::forget(from);
                     moved.push((new.clone(), from.clone()));
                     Ok(())
                 })
@@ -270,7 +265,7 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
         Job::Trash(all) => {
             done.error = all.iter().find_map(|from| {
                 each(from, &mut |_| {
-                    moved.push((trash(from)?, from.clone()));
+                    moved.push((trash::put(from)?, from.clone()));
                     Ok(())
                 })
             });
@@ -282,7 +277,7 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
                         true => remove_folder(from)?,
                         false => fs::remove_file(from)?,
                     }
-                    forget_trashed(from);
+                    trash::forget(from);
                     Ok(())
                 });
                 // One that can't be deleted doesn't keep the others, unless someone has stopped it.
@@ -574,111 +569,16 @@ fn rename(from: &Path, to: &Path) -> io::Result<()> {
     if from != to && is_same() {
         return fs::rename(from, to);
     }
-    match renameat_with(CWD, from, CWD, to, RenameFlags::NOREPLACE) {
-        // Not every kind of disk can do that.
-        Err(Errno::INVAL | Errno::NOSYS | Errno::NOTSUP) => match fs::symlink_metadata(to) {
-            Ok(_) => Err(io::ErrorKind::AlreadyExists.into()),
-            Err(_) => fs::rename(from, to),
-        },
-        result => Ok(result?),
-    }
+    byo_kit::files::rename(from, to)
 }
 
 // -- Trash ----------------------------------------------------------------------
-// As on other desktops: https://specifications.freedesktop.org/trash-spec/
 
-pub use byo_kit::folders::{trash_files, trash_folder};
-
-fn make_private(folder: &Path) -> io::Result<()> {
-    let mut builder = fs::DirBuilder::new();
-    builder.recursive(true).mode(0o700).create(folder)
-}
-
-/// Returns where it is now.
-fn trash(path: &Path) -> io::Result<PathBuf> {
-    let name = name_of(path)?;
-    let info = fs::symlink_metadata(path)?;
-    let mut trash = trash_folder();
-    // That of the disk that it is on, as moving it to another could take long.
-    let mut top = None;
-    make_private(&trash)?;
-    if fs::metadata(&trash)?.dev() != info.dev() {
-        let is_on_it = |p: &&Path| fs::metadata(p).is_ok_and(|i| i.dev() == info.dev());
-        let folders = path.ancestors().skip(1);
-        let root = folders.take_while(is_on_it).last();
-        let root = root.ok_or_else(|| io::Error::other("this disk has no trash"))?;
-        let user = rustix::process::getuid().as_raw();
-        trash = root.join(format!(".Trash-{user}"));
-        top = Some(root.to_owned());
-        make_private(&trash)
-            .map_err(|_| io::Error::other("a trash folder can’t be created on this disk"))?;
-        let made = fs::symlink_metadata(&trash)?;
-        if !made.is_dir() || made.uid() != user {
-            return Err(io::Error::other(
-                "you don’t have permission to use the trash of this disk",
-            ));
-        }
-    }
-    if cfg!(target_os = "macos") {
-        return with_new_name(&trash, &name, info.is_dir(), |to| rename(path, to));
-    }
-    let (files, infos) = (trash.join("files"), trash.join("info"));
-    make_private(&files)?;
-    make_private(&infos)?;
-    let origin = match &top {
-        Some(top) => path.strip_prefix(top).unwrap_or(path),
-        None => path,
-    };
-    let time = jiff::Zoned::now().strftime("%Y-%m-%dT%H:%M:%S").to_string();
-    let origin = byo_kit::uri::encode(origin.as_os_str().as_bytes());
-    let text = format!("[Trash Info]\nPath={origin}\nDeletionDate={time}\n");
-    with_new_name(&files, &name, info.is_dir(), |to| {
-        // Whoever makes this file first has the name.
-        let info = info_of(to).ok_or(io::ErrorKind::InvalidInput)?;
-        File::create_new(&info)?.write_all(text.as_bytes())?;
-        rename(path, to).inspect_err(|_| {
-            let _ = fs::remove_file(&info);
-        })
-    })
-}
-
-/// Where it says what a file in the trash was. `None` if it isn't in one.
-fn info_of(path: &Path) -> Option<PathBuf> {
-    let files = path.parent()?;
-    let trash = files.parent()?;
-    let name = trash.file_name()?.to_str()?;
-    let is_trash = files.file_name()? == "files" && (name == "Trash" || name.starts_with(".Trash"));
-    let mut info = path.file_name()?.to_owned();
-    info.push(".trashinfo");
-    is_trash.then(|| trash.join("info").join(info))
-}
+pub use byo_kit::folders::trash_files;
+pub use byo_kit::trash::origin_of;
 
 pub fn is_in_trash(path: &Path) -> bool {
     path == trash_files() || path.starts_with(trash_files())
-}
-
-fn forget_trashed(path: &Path) {
-    // Only if it is really gone from there
-    if let Some(info) = info_of(path)
-        && fs::symlink_metadata(path).is_err()
-    {
-        let _ = fs::remove_file(info);
-    }
-}
-
-/// Where a file in the trash was before.
-pub fn origin_of(path: &Path) -> Option<PathBuf> {
-    let text = fs::read_to_string(info_of(path)?).ok()?;
-    let origin = text.lines().find_map(|l| l.strip_prefix("Path="))?;
-    let origin = PathBuf::from(byo_kit::uri::decode(origin));
-    if origin.is_absolute() {
-        return Some(origin);
-    }
-    // Next to the trash of that disk
-    let trash = path.parent()?.parent()?;
-    let is_simple = |c| matches!(c, std::path::Component::Normal(_));
-    let is_inside = origin.components().all(is_simple);
-    is_inside.then(|| Some(trash.parent()?.join(origin)))?
 }
 
 #[cfg(test)]

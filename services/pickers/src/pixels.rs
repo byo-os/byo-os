@@ -1,9 +1,11 @@
 //! Pictures as files: reading what others have made, and writing our own.
 
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
+use std::time::Duration;
 
 use byo_kit::icons::{self, Picture};
+use byo_kit::programs;
 use image::ExtendedColorType::{Rgb8, Rgba8};
 use image::{ImageDecoder as _, ImageEncoder as _};
 
@@ -173,6 +175,9 @@ pub fn read(path: &Path, size: u32) -> Result<Picture, String> {
         .ok_or_else(|| "This image format isn’t supported".into())
 }
 
+/// How long another program may take for a picture
+const PATIENCE: Duration = Duration::from_secs(60);
+
 /// A PNG that another program has made of what we can't read, such as HEIC
 fn converted(path: &Path) -> Option<Vec<u8>> {
     let path = std::path::absolute(path).ok()?;
@@ -180,21 +185,16 @@ fn converted(path: &Path) -> Option<Vec<u8>> {
         let to = temporary("png");
         let mut command = Command::new("/usr/bin/sips");
         command.args(["-s", "format", "png"]).arg(path);
-        let done = command.arg("--out").arg(&to);
-        let done = done.stdout(Stdio::null()).stderr(Stdio::null()).status();
+        let done = programs::run(command.arg("--out").arg(&to), PATIENCE);
         let data = std::fs::read(&to).ok();
         let _ = std::fs::remove_file(&to);
-        return data.filter(|_| done.is_ok_and(|s| s.success()));
+        return data.filter(|_| done.is_ok_and(|d| d.is_right()));
     }
-    let output = Command::new("ffmpeg")
-        .args(["-v", "error", "-nostdin", "-i"])
-        .arg(path)
-        .args(["-frames:v", "1", "-c:v", "png", "-f", "image2pipe", "-"])
-        .stdin(Stdio::null())
-        .stderr(Stdio::null())
-        .output()
-        .ok()?;
-    output.status.success().then_some(output.stdout)
+    let mut command = Command::new("ffmpeg");
+    command.args(["-v", "error", "-nostdin", "-i"]).arg(path);
+    command.args(["-frames:v", "1", "-c:v", "png", "-f", "image2pipe", "-"]);
+    let done = programs::run(&mut command, PATIENCE).ok()?;
+    done.is_right().then_some(done.output)
 }
 
 /// Where results are that apps haven't taken yet. Only this person can look into it.

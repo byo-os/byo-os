@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use byo_kit::alert::Alert;
 use byo_kit::form as rows;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 
@@ -11,7 +12,7 @@ use crate::backend::{Backend, Result};
 use crate::compose::Up;
 use crate::draw::text;
 use crate::form::{Form, WRONG_NAME, list};
-use crate::model::{Heap, Unused, count, shown, size, unused};
+use crate::model::{Heap, Unused, count, shown, unused};
 use crate::{APP, App, Page as Which, Sheet};
 
 /// More names than that don't help anyone.
@@ -179,7 +180,7 @@ pub fn delete(backend: &dyn Backend, wanted: &Found) -> String {
     let mut words = match list(&done) {
         done if done.is_empty() => "Nothing was deleted.".to_owned(),
         done if freed == 0 => format!("Deleted {done}."),
-        done => format!("Deleted {done}, {} in total.", size(freed)),
+        done => format!("Deleted {done}, {} in total.", formats::bytes(freed)),
     };
     if let Some(first) = problems.first() {
         words += &format!(
@@ -533,7 +534,7 @@ fn heap_row(name: &str, label: &str, all: &[Unused], is_wanted: bool, page: &mut
         _ => format!("{label} ({})", all.len()),
     };
     if bytes > 0 {
-        label += &format!(", {}", size(bytes));
+        label += &format!(", {}", formats::bytes(bytes));
     }
     rows::plain_row(&format!("{id}-row"), page, |page| {
         page.view(&format!("{id}-in"), "w-full flex-col gap-1", |page| {
@@ -543,7 +544,9 @@ fn heap_row(name: &str, label: &str, all: &[Unused], is_wanted: bool, page: &mut
                 return;
             }
             for (i, one) in all.iter().take(MOST).enumerate() {
-                let end = one.size.map_or(String::new(), |s| format!(", {}", size(s)));
+                let end = one
+                    .size
+                    .map_or(String::new(), |s| format!(", {}", formats::bytes(s)));
                 let line = cut(&shown(&one.name), 200) + &end;
                 let class = "pl-6 text-xs text-fg-muted break-words w-full";
                 page.text(&format!("{id}-{i}"), &line, class);

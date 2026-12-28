@@ -39,10 +39,7 @@ fn seconds(time: Option<SystemTime>) -> u64 {
 }
 
 fn data_folder() -> PathBuf {
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    data.unwrap_or_else(|| crate::folder::home().join(".local/share"))
-        .join("byo-os/files/desktops")
+    byo_kit::folders::data().join("byo-os/files/desktops")
 }
 
 /// A name for the file about a folder, which is always the same
@@ -129,16 +126,7 @@ impl Book {
     }
 
     pub fn save(&self) {
-        let save = || {
-            if let Some(folder) = self.file.parent() {
-                std::fs::create_dir_all(folder)?;
-            }
-            // Nobody should find only half of it.
-            let next = self.file.with_extension("new");
-            std::fs::write(&next, self.write())?;
-            std::fs::rename(next, &self.file)
-        };
-        if let Err(e) = save() {
+        if let Err(e) = byo_kit::files::store(&self.file, self.write()) {
             tracing::warn!("can't save where files are: {e}");
         }
     }

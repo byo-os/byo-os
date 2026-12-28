@@ -9,6 +9,7 @@ use std::collections::{HashMap, HashSet};
 use std::io;
 
 use byo::protocol::Prop;
+use byo_kit::find::simplify;
 
 use crate::bars::{Answer, Em, Out, frame, get};
 use crate::keys;
@@ -494,8 +495,8 @@ impl View {
     }
 
     fn is_found(&self, tab: &Tab) -> bool {
-        let label = tab.get("label").to_lowercase();
-        let query = self.query.to_lowercase();
+        let label = simplify(tab.get("label"));
+        let query = simplify(&self.query);
         query.split_whitespace().all(|word| label.contains(word))
     }
 

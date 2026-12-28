@@ -6,8 +6,7 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-kit.workspace = true
+byo-kit = { workspace = true, features = ["watch"] }
 jiff = "0.2"
-notify = "8"
 tracing.workspace = true
 tracing-subscriber.workspace = true

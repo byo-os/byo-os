@@ -5,11 +5,12 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use byo_kit::find::compare_names;
+use byo_kit::formats;
 
 use crate::edid::Edid;
 use crate::ids::{Ids, hex};
 use crate::live::Live;
-use crate::model::{Group, bytes, celsius, filled, hertz, memory, percent};
+use crate::model::{Group, celsius, filled, hertz, memory, percent};
 
 pub struct Linux {
     root: PathBuf,
@@ -681,11 +682,11 @@ impl Linux {
             let parts = parts.filter(|p| self.has(&format!("{folder}/{p}/partition")));
             let parts = parts.filter_map(|part| {
                 let size = self.number(&format!("{folder}/{part}/size"))?;
-                Some((part, bytes(size * 512)))
+                Some((part, formats::bytes(size * 512)))
             });
             let group = Group::new(model.unwrap_or_else(|| name.clone()))
                 .row("Kind", kind.to_owned())
-                .row("Size", bytes(size))
+                .row("Size", formats::bytes(size))
                 .row("Manufacturer", read("device/vendor").filter(|v| v != "ATA"))
                 .row("Device", name.clone())
                 .row(
@@ -752,8 +753,11 @@ impl Linux {
                 .private("Router", gateway(&routes, &name))
                 .row("Speed", speed)
                 .row("Signal", signal)
-                .row("Received", is_moving.then(|| bytes(traffic.received)))
-                .row("Sent", is_moving.then(|| bytes(traffic.sent)))
+                .row(
+                    "Received",
+                    is_moving.then(|| formats::bytes(traffic.received)),
+                )
+                .row("Sent", is_moving.then(|| formats::bytes(traffic.sent)))
                 .row("Device", title)
                 .row("Manufacturer", maker)
                 .row("Driver", self.driver(&device))

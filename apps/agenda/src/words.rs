@@ -82,7 +82,8 @@ pub fn time(text: &str) -> Option<Time> {
 }
 
 pub fn show_date(date: Date) -> String {
-    date.strftime("%-d %b %Y").to_string()
+    date.strftime(&byo_kit::formats::shown("%-d %b %Y"))
+        .to_string()
 }
 
 /// When something is, for others. The end of what takes whole days is the day after.

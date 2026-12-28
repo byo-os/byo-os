@@ -4,6 +4,7 @@
 use std::collections::BTreeSet;
 use std::fmt::Write;
 
+use byo_kit::find::simplify;
 use byo_kit::out::clean;
 use serde_json::{Value, json};
 
@@ -162,26 +163,18 @@ fn round(value: f64) -> String {
     }
 }
 
-fn scaled(count: u64, step: f64) -> String {
-    let mut value = count as f64;
-    for unit in ["bytes", "kB", "MB", "GB", "TB"] {
-        // What would be rounded to 1000 is in the next one.
-        if value < step.min(999.5) {
-            return format!("{} {unit}", round(value));
-        }
-        value /= step;
-    }
-    format!("{} PB", round(value))
-}
-
-/// As disks are sold
-pub fn bytes(count: u64) -> String {
-    scaled(count, 1000.0)
-}
-
 /// As memory is sold: 1 GB is 1024 MB
 pub fn memory(count: u64) -> String {
-    scaled(count, 1024.0)
+    const STEP: f64 = 1024.0;
+    let mut value = count as f64;
+    for unit in ["bytes", "KB", "MB", "GB", "TB"] {
+        // What would be rounded to 1000 is in the next one.
+        if value < 999.5 {
+            return format!("{} {unit}", round(value));
+        }
+        value /= STEP;
+    }
+    format!("{} PB", round(value))
 }
 
 pub fn hertz(count: u64) -> String {
@@ -245,15 +238,15 @@ pub fn show(section: &'static str, groups: &[Group]) -> Vec<Shown> {
 
 /// Everything that has all of the words in it, or in the titles above
 pub fn search(sections: &[(&'static str, Vec<Group>)], text: &str) -> Vec<Shown> {
-    let words: Vec<String> = text.split_whitespace().map(str::to_lowercase).collect();
+    let words: Vec<String> = text.split_whitespace().map(simplify).collect();
     let mut found = Vec::new();
     for (section, groups) in sections {
         let section: &'static str = section;
         let title = place_of(section).map_or("", |i| SECTIONS[i].1);
         for (i, group) in groups.iter().enumerate() {
-            let above = format!("{title} {}", group.title).to_lowercase();
+            let above = simplify(&format!("{title} {}", group.title));
             let rows = group.rows.iter().cloned().enumerate().filter(|(_, row)| {
-                let own = format!("{} {}", row.label, row.value).to_lowercase();
+                let own = simplify(&format!("{} {}", row.label, row.value));
                 words.iter().all(|w| own.contains(w) || above.contains(w))
             });
             let rows: Vec<_> = rows.collect();
@@ -339,19 +332,6 @@ pub fn lines(shown: &[Shown], most: usize) -> Vec<Line> {
         }
     }
     lines
-}
-
-/// Ranges as lists say them, such as `0-4 7`
-pub fn ranges(text: &str, count: usize) -> Vec<usize> {
-    if text == "all" {
-        return (0..count).collect();
-    }
-    let parts = text.split([' ', ',']).filter_map(|part| {
-        let (first, last) = part.split_once('-').unwrap_or((part, part));
-        let (first, last): (usize, usize) = (first.parse().ok()?, last.parse().ok()?);
-        Some(first..last.saturating_add(1).min(count))
-    });
-    parts.flatten().collect()
 }
 
 /// The text of some lines. A single value is only that. A title stands for all that is below it.

@@ -5,13 +5,14 @@
 
 use std::collections::HashMap;
 use std::ffi::{OsStr, OsString};
-use std::io::Read;
+use std::io::ErrorKind;
 use std::os::unix::process::CommandExt as _;
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Stdio};
+use std::process::Command;
 use std::sync::Mutex;
-use std::sync::mpsc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+
+use byo_kit::programs;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Tool {
@@ -256,67 +257,22 @@ fn execute(program: &Path, call: &Call) -> Result<Vec<u8>, Trouble> {
     }
     command.env("LC_ALL", "C").env("PAGER", "cat");
     command.envs(call.env.iter().map(|(k, v)| (k, v)));
-    command.stdin(Stdio::null());
-    command.stdout(Stdio::piped()).stderr(Stdio::piped());
     command.process_group(0);
-    let failed = |e: std::io::Error| Trouble::Other(e.to_string());
-    let mut child = command.spawn().map_err(failed)?;
-    let said = listen(child.stdout.take(), call.most as u64 + 1);
-    let errors = listen(child.stderr.take(), 16 * 1024);
-    let end = Instant::now() + call.time;
-    let data = said.recv_timeout(call.time);
-    let is_large = data.as_ref().is_ok_and(|d| d.len() > call.most);
-    let code = match (&data, is_large) {
-        (Ok(_), false) => wait(&mut child, end),
-        _ => None,
-    };
-    let Some(code) = code else {
-        let _ = child.kill();
-        let _ = child.wait();
-        return Err(if is_large {
-            Trouble::Large
-        } else {
-            Trouble::Slow
-        });
-    };
-    let data = data.unwrap_or_default();
-    if code == 0 || code == 1 && call.may_be_empty && data.is_empty() {
-        return Ok(data);
+    let done = programs::run_up_to(&mut command, call.time, call.most);
+    let done = done.map_err(|e| match e.kind() {
+        ErrorKind::TimedOut => Trouble::Slow,
+        ErrorKind::FileTooLarge => Trouble::Large,
+        _ => Trouble::Other(e.to_string()),
+    })?;
+    if done.is_right() || done.code == Some(1) && call.may_be_empty && done.output.is_empty() {
+        return Ok(done.output);
     }
-    let errors = errors.recv_timeout(Duration::from_secs(1));
-    let errors = String::from_utf8_lossy(&errors.unwrap_or_default()).into_owned();
+    let errors = done.errors;
     tracing::debug!("{} in {}: {errors}", program.display(), call.root.display());
     Err(match errors.contains("dubious ownership") {
         true => Trouble::Untrusted,
         false => Trouble::Other(errors),
     })
-}
-
-/// Everything that comes out of a pipe, up to a limit, once that ends
-fn listen(from: Option<impl Read + Send + 'static>, most: u64) -> mpsc::Receiver<Vec<u8>> {
-    let (sender, all) = mpsc::channel();
-    std::thread::spawn(move || {
-        let mut data = Vec::new();
-        let Some(mut from) = from else {
-            return drop(sender.send(data));
-        };
-        let _ = from.by_ref().take(most).read_to_end(&mut data);
-        let _ = sender.send(data);
-        // Whoever says more shouldn't end because of that.
-        let _ = std::io::copy(&mut from, &mut std::io::sink());
-    });
-    all
-}
-
-/// It has said everything, so it should end soon.
-fn wait(child: &mut Child, end: Instant) -> Option<i32> {
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) => return Some(status.code().unwrap_or(-1)),
-            Ok(None) if Instant::now() < end => std::thread::sleep(Duration::from_millis(1)),
-            _ => return None,
-        }
-    }
 }
 
 #[cfg(test)]

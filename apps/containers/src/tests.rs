@@ -441,7 +441,7 @@ fn cleaning_up_deletes_only_what_was_shown() {
     assert!(clean.wanted().is_empty());
     clean.want("containers", true);
     let words = sheets::delete(&fake, &clean.wanted());
-    assert_eq!(words, "Deleted 1 container, 1 kB in total.");
+    assert_eq!(words, "Deleted 1 container, 1.0 KB in total.");
     let did = fake.did.into_inner().unwrap();
     assert_eq!(did, ["Delete { with_volumes: false } old0123456789ab"]);
 }

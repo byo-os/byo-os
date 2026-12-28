@@ -163,9 +163,9 @@ fn chip() -> Chip {
     let mut system = System::new();
     system.refresh_cpu_specifics(CpuRefreshKind::everything());
     let facts = if cfg!(target_os = "macos") {
-        let output = std::process::Command::new("sysctl").arg("hw").output();
-        let text = output.map(|o| String::from_utf8_lossy(&o.stdout).into_owned());
-        machine::chip_of_sysctl(&text.unwrap_or_default())
+        let mut command = std::process::Command::new("sysctl");
+        let done = byo_kit::programs::run(command.arg("hw"), Duration::from_secs(5));
+        machine::chip_of_sysctl(&done.map_or(String::new(), |d| d.text()))
     } else {
         machine::chip_of_files(Path::new("/"))
     };

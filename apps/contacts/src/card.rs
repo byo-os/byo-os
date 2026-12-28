@@ -466,34 +466,6 @@ pub fn read_birthday(text: &str) -> Option<String> {
     Some(Date::new(year, month, day).ok()?.to_string())
 }
 
-/// Sets of items in lists, such as `0-2 7`
-pub fn read_ranges(text: &str, count: usize) -> Vec<usize> {
-    if text == "all" {
-        return (0..count).collect();
-    }
-    let read = |part: &str| {
-        let (from, to) = part.split_once('-').unwrap_or((part, part));
-        let (from, to): (usize, usize) = (from.parse().ok()?, to.parse().ok()?);
-        Some(from..to.saturating_add(1).min(count))
-    };
-    text.split_whitespace().filter_map(read).flatten().collect()
-}
-
-pub fn show_ranges(all: &[usize]) -> String {
-    let mut ranges: Vec<(usize, usize)> = Vec::new();
-    for i in all {
-        match ranges.last_mut() {
-            Some((_, last)) if *last + 1 == *i => *last = *i,
-            _ => ranges.push((*i, *i)),
-        }
-    }
-    let show = |(from, to): &(usize, usize)| match from == to {
-        true => from.to_string(),
-        false => format!("{from}-{to}"),
-    };
-    ranges.iter().map(show).collect::<Vec<_>>().join(" ")
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -618,14 +590,5 @@ mod tests {
         assert_eq!(age("1985-04-12", today), Some(40));
         assert_eq!(age("1985-04-11", today), Some(41));
         assert_eq!(age("--04-12", today), None);
-    }
-
-    #[test]
-    fn ranges() {
-        assert_eq!(read_ranges("0-2 7", 9), [0, 1, 2, 7]);
-        assert_eq!(read_ranges("all", 2), [0, 1]);
-        assert_eq!(read_ranges("5-99", 7), [5, 6]);
-        assert!(read_ranges("", 7).is_empty());
-        assert_eq!(show_ranges(&[0, 1, 2, 7]), "0-2 7");
     }
 }

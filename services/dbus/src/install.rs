@@ -160,13 +160,10 @@ fn step(status: u32) -> Option<&'static str> {
 
 /// Such as `3 packages, 24 MB`
 fn amount(count: usize, bytes: u64) -> String {
-    let packages = match count {
-        1 => "1 package".to_owned(),
-        n => format!("{n} packages"),
-    };
+    let packages = byo_kit::formats::count(count, "package");
     match bytes {
         0 => packages,
-        bytes => format!("{packages}, {:.1} MB", bytes as f64 / 1e6),
+        bytes => format!("{packages}, {}", byo_kit::formats::bytes(bytes)),
     }
 }
 
