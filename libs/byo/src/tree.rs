@@ -5,7 +5,7 @@
 //! state reduction (crash recovery, late-daemon replay) and can be used by
 //! clients (apps, compositor, debug tools) to maintain local state trees.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt::Display;
 use std::hash::Hash;
 
@@ -83,18 +83,25 @@ pub struct ObjectState<K = String, D = ()> {
     /// - `SlotContent` → points to the corresponding `Slot` (expansion-side)
     /// - `Slot` → points to the corresponding `SlotContent` (app-side)
     pub slot_ref: Option<K>,
+    /// Older ones have smaller numbers.
+    number: u64,
 }
 
 /// A tree of objects with parent-child relationships.
 #[derive(Debug)]
 pub struct ObjectTree<K = String, D = ()> {
     objects: HashMap<K, ObjectState<K, D>>,
+    /// Those of each type, by their numbers
+    by_type: HashMap<String, BTreeMap<u64, K>>,
+    next: u64,
 }
 
 impl<K: Eq + Hash + Clone + Display, D: Clone> Default for ObjectTree<K, D> {
     fn default() -> Self {
         Self {
             objects: HashMap::new(),
+            by_type: HashMap::new(),
+            next: 0,
         }
     }
 }
@@ -114,6 +121,15 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
         props: &IndexMap<String, PropValue>,
         data: D,
     ) {
+        let existing = self.objects.get(id);
+        if existing.is_none_or(|o| o.kind != kind) {
+            let number = existing.map_or(self.next, |o| o.number);
+            self.forget_type(id);
+            if let ObjectKind::Type(kind) = &kind {
+                let same = self.by_type.entry(kind.clone()).or_default();
+                same.insert(number, id.clone());
+            }
+        }
         if let Some(existing) = self.objects.get_mut(id) {
             existing.kind = kind;
             existing.props = props.clone();
@@ -129,9 +145,29 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
                     parent: None,
                     data,
                     slot_ref: None,
+                    number: self.next,
                 },
             );
+            self.next += 1;
         }
+    }
+
+    /// It has another type now, or is gone.
+    fn forget_type(&mut self, id: &K) {
+        if let Some(obj) = self.objects.get(id)
+            && let ObjectKind::Type(kind) = &obj.kind
+            && let Some(same) = self.by_type.get_mut(kind)
+        {
+            same.remove(&obj.number);
+            if same.is_empty() {
+                self.by_type.remove(kind);
+            }
+        }
+    }
+
+    fn remove(&mut self, id: &K) {
+        self.forget_type(id);
+        self.objects.remove(id);
     }
 
     /// Patch (merge) props onto an existing object.
@@ -220,9 +256,9 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
 
         // Remove the object and all descendants.
         for desc in &descendants {
-            self.objects.remove(desc);
+            self.remove(desc);
         }
-        self.objects.remove(id);
+        self.remove(id);
     }
 
     /// Get an object by ID.
@@ -242,12 +278,14 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
         }
     }
 
-    /// Get all objects of a given type.
+    /// Get all objects of a given type, in the order in which they came.
     pub fn objects_of_type(&self, kind: &str) -> Vec<&ObjectState<K, D>> {
-        self.objects
-            .values()
-            .filter(|o| matches!(&o.kind, ObjectKind::Type(k) if k == kind))
-            .collect()
+        let same = self
+            .by_type
+            .get(kind)
+            .into_iter()
+            .flat_map(BTreeMap::values);
+        same.filter_map(|id| self.objects.get(id)).collect()
     }
 
     /// Get all root-level IDs (objects with no parent).
@@ -319,7 +357,7 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
             {
                 parent.children.retain(|c| c != id);
             }
-            self.objects.remove(id);
+            self.remove(id);
         }
         matching
     }
@@ -1167,5 +1205,32 @@ mod tests {
         tree.remove_where(|obj| obj.data == 2);
         assert!(tree.get(&key("slot")).is_none());
         assert_eq!(tree.get(&key("content")).unwrap().slot_ref, None);
+    }
+
+    #[test]
+    fn objects_of_a_type_are_in_order() {
+        let mut tree = TestTree::new();
+        let ids: Vec<String> = (0..20).map(|i| format!("v{i}")).collect();
+        for id in &ids {
+            tree.upsert("view".into(), id, &props(&[]), 0);
+        }
+        let of = |tree: &TestTree, kind: &str| -> Vec<String> {
+            let all = tree.objects_of_type(kind).into_iter();
+            all.map(|o| o.id.clone()).collect()
+        };
+        assert_eq!(of(&tree, "view"), ids);
+        // One that becomes something else and back is where it was.
+        tree.upsert("text".into(), &key("v3"), &props(&[]), 0);
+        assert_eq!(
+            (of(&tree, "view").len(), of(&tree, "text")),
+            (19, vec![key("v3")])
+        );
+        tree.upsert("view".into(), &key("v3"), &props(&[]), 0);
+        assert_eq!(of(&tree, "view"), ids);
+        tree.set_parent(&key("v1"), &key("v0"));
+        tree.destroy(&key("v0"));
+        tree.remove_where(|o| o.id == "v2");
+        assert_eq!(of(&tree, "view"), ids[3..]);
+        assert!(of(&tree, "text").is_empty());
     }
 }
