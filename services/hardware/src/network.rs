@@ -545,7 +545,12 @@ pub async fn connect(
             if network.is_secure && password.is_none() {
                 return Err("password".to_owned());
             }
-            let new = settings_for(&network, &props, false)?;
+            let mut new = settings_for(&network, &props, false)?;
+            if let Some(old) = &old
+                && let Ok(old) = profile::load(&connection, old).await
+            {
+                profile::keep(&mut new, old);
+            }
             let (new, active) = add(&connection, &network, new).await.map_err(failed)?;
             (active, Some(new))
         }

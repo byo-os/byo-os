@@ -39,6 +39,25 @@ pub async fn load(connection: &Connection, path: &str) -> zbus::Result<Profile> 
     reply.body().deserialize()
 }
 
+/// Take over what people have chosen in an old profile of the same network, whose password is another one now.
+pub fn keep(new: &mut Profile, mut old: Profile) {
+    const KEPT: [&str; 5] = [
+        "autoconnect",
+        "autoconnect-priority",
+        "metered",
+        "zone",
+        "permissions",
+    ];
+    for name in ["ipv4", "ipv6", "proxy"] {
+        if let Some(section) = old.remove(name) {
+            new.insert(name.to_owned(), section);
+        }
+    }
+    let about = old.remove("connection").unwrap_or_default();
+    let about = about.into_iter().filter(|(n, _)| KEPT.contains(&&**n));
+    new.entry("connection".into()).or_default().extend(about);
+}
+
 /// It keeps the passwords that it has if there are none in `profile`.
 async fn save(connection: &Connection, path: &str, profile: &Profile) -> zbus::Result<()> {
     connection
@@ -539,6 +558,41 @@ mod tests {
         ("dns", "9.9.9.9, 2620:fe::fe"),
         ("search", "home.arpa example.org"),
     ];
+
+    #[test]
+    fn a_new_password_keeps_the_rest() {
+        let section = |all: &[(&str, &str)]| {
+            let mut map = Map::new();
+            all.iter()
+                .for_each(|(n, v)| put(&mut map, n, (*v).to_owned()));
+            map
+        };
+        let mut new = Profile::from([
+            ("connection".to_owned(), section(&[("id", "new")])),
+            (
+                "802-11-wireless-security".to_owned(),
+                section(&[("psk", "new")]),
+            ),
+        ]);
+        let old = Profile::from([
+            (
+                "connection".to_owned(),
+                section(&[("id", "old"), ("uuid", "x"), ("zone", "home")]),
+            ),
+            (
+                "802-11-wireless-security".to_owned(),
+                section(&[("psk", "old")]),
+            ),
+            ("ipv4".to_owned(), section(&[("method", "manual")])),
+        ]);
+        keep(&mut new, old);
+        assert_eq!(new["ipv4"], section(&[("method", "manual")]));
+        assert_eq!(
+            new["connection"],
+            section(&[("id", "new"), ("zone", "home")])
+        );
+        assert_eq!(new["802-11-wireless-security"], section(&[("psk", "new")]));
+    }
 
     #[test]
     fn what_makes_no_sense() {

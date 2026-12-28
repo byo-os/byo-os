@@ -65,6 +65,15 @@ pub enum Input {
     Languages(Vec<String>),
 }
 
+impl Input {
+    /// Whether something can be different after it. Meters ask how loud it is many times a second.
+    fn may_change(&self) -> bool {
+        let is_level =
+            |c: &Command| matches!(c, Command::Request { kind, .. } if kind.as_str() == "level");
+        !matches!(self, Self::Commands(all) if all.iter().all(is_level))
+    }
+}
+
 const NETWORKS: usize = 0;
 const BLUETOOTH: usize = 1;
 const BATTERY: usize = 2;
@@ -743,21 +752,31 @@ async fn main() {
                 let Some(input) = input else {
                     return;
                 };
+                let mut is_new = input.may_change();
                 if !hardware.input(input) {
                     return;
                 }
                 while let Ok(input) = inputs.try_recv() {
+                    is_new |= input.may_change();
                     if !hardware.input(input) {
                         return;
                     }
                 }
+                if !is_new {
+                    continue;
+                }
             }
             // The firmware changes it by itself, too, and doesn't tell anyone.
             _ = often.tick() => {
+                let level = |h: &Hardware| h.backlight.as_ref().map(|l| l.level);
+                let old = level(&hardware);
                 if let Some(light) = &mut hardware.backlight {
                     light.update();
                 }
                 hardware.sound.tidy();
+                if level(&hardware) == old {
+                    continue;
+                }
             }
         }
         hardware.show();

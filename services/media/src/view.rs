@@ -455,8 +455,8 @@ impl<E: Engine> View<E> {
 
     /// Write down where it is, to go on there the next time.
     pub fn save(&self) {
-        if self.settings.resumes && matches!(self.stage, Stage::Loaded | Stage::Shown | Stage::Over)
-        {
+        // What was watched to the end begins at the start again.
+        if self.settings.resumes && matches!(self.stage, Stage::Loaded | Stage::Shown) {
             self.tell_engine(&["write-watch-later-config"]);
         }
     }
@@ -478,6 +478,8 @@ impl<E: Engine> View<E> {
             ..Playing::default()
         };
         self.told = 0.0;
+        // The time line goes while it loads, so nobody says when it is let go.
+        self.is_seeking = false;
         self.moved = Instant::now();
         if !is_allowed(&path) {
             self.playing.error = Some("This isn’t a file or a valid address.".to_owned());
@@ -608,6 +610,8 @@ impl<E: Engine> View<E> {
         match event {
             Event::Loaded(tracks, chapters) => {
                 self.stage = Stage::Loaded;
+                // It was about the one before.
+                self.playing.error = None;
                 self.playing.tracks = tracks;
                 self.playing.chapters = chapters;
             }

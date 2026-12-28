@@ -18,6 +18,8 @@ pub enum Event {
     Unlock,
     /// It waits until it hears that it may.
     Sleep,
+    /// It has slept, so it is another time now.
+    Wake,
 }
 
 pub enum Tell {
@@ -95,7 +97,10 @@ async fn run(tell: impl Fn(Event), mut told: UnboundedReceiver<Tell>) -> zbus::R
                 }
                 match signal.body().deserialize::<bool>()? {
                     true => tell(Event::Sleep),
-                    false => held = hold(&connection).await.ok(),
+                    false => {
+                        held = hold(&connection).await.ok();
+                        tell(Event::Wake);
+                    }
                 }
             }
             Some(Ok(signal)) = sessions.next() => {

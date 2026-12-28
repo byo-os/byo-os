@@ -933,6 +933,7 @@ impl Screen {
             Event::Lock => drop(self.lock()),
             Event::Unlock if self.is_shown => self.open(),
             Event::Unlock => {}
+            Event::Wake => self.draw(),
             Event::Sleep => {
                 if self.settings["sleep"] != "false" && self.lock() {
                     // Nobody should see what was there when it wakes up.
