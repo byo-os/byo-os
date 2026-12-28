@@ -274,6 +274,8 @@ The orchestrator injects the following props during routing:
   object type being expanded
 - `in=<id>` — added to `?expand` requests if the object is directly in another one that the
   same daemon renders, such as a `list-item` in its `list-view`
+- `device=<name>` — added to `?expand` requests if the object is on a phone or so, which the closest object around with `device`
+  says, or else its screen. If it changes, the daemon is asked again
 - `seat` — in events, requests and messages, it is qualified like an ID
 - `tap` — boolean flag on event tap copies, indicating the event
   is a fire-and-forget eavesdrop copy (no ACK expected)

@@ -11,12 +11,15 @@ use bevy::math::Affine2;
 use bevy::prelude::*;
 use bevy::reflect::structs::Struct;
 use bevy::render::render_resource::TextureUsages;
-use bevy::ui::{ComputedUiRenderTargetInfo, ComputedUiTargetCamera, UiGlobalTransform};
+use bevy::ui::{
+    CalculatedClip, ComputedUiRenderTargetInfo, ComputedUiTargetCamera, UiGlobalTransform,
+};
 use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
 
-use super::{Plane, Screen, Screens, Source};
+use super::{BEYOND, Plane, Screen, Screens, Source};
 use crate::plugin::WorldScale;
 use crate::render::detail::{Drawing, Raster};
+use crate::render::group::aabb;
 use crate::render::layer::LayerRender;
 use crate::tree::ByoNode;
 
@@ -312,6 +315,85 @@ pub fn shift(
         // It has come to the main screen, which nobody else has noticed.
         if let Ok(mut transform) = nodes.get_mut(entity) {
             transform.set_changed();
+        }
+    }
+}
+
+/// How far the shadow of something can reach, in logical pixels
+const SHADOW: f32 = 48.0;
+
+/// PostUpdate system: what is on a phone isn't seen on the other screens, nor the other way around, although all of them are
+/// in one picture. See [`Screens::region`].
+///
+/// Bevy has just said how everything else is clipped, and takes back what this says in the next frame. So it is only done
+/// for what would be seen there, which is hardly anything.
+pub fn clip_apart(
+    screens: Res<Screens>,
+    roots: Query<
+        (
+            Entity,
+            &Propagate<ComputedUiTargetCamera>,
+            Option<&ByoNode>,
+            Has<OnAllScreens>,
+        ),
+        With<Node>,
+    >,
+    children: Query<&Children>,
+    mut nodes: Query<(
+        &ComputedNode,
+        &UiGlobalTransform,
+        Option<&mut CalculatedClip>,
+    )>,
+    mut commands: Commands,
+) {
+    let Some(plane) = screens.plane().filter(|_| screens.is_apart()) else {
+        return;
+    };
+    let rect =
+        |node: &ComputedNode, transform: &UiGlobalTransform| aabb(transform, node.size() / 2.0);
+    for (root, camera, node, is_everywhere) in &roots {
+        if camera.0.get() != screens.camera || is_everywhere {
+            continue;
+        }
+        let Ok((computed, transform, _)) = nodes.get(root) else {
+            continue;
+        };
+        let area = rect(computed, transform);
+        let named = node.and_then(|n| n.screen.as_deref());
+        // Windows only say where they are. What covers all screens belongs to none.
+        let screen = named.and_then(|id| screens.get(id)).or_else(|| {
+            let has = |s: &Screen| {
+                let rect = s.drawn(plane.density).inflate(-1.0);
+                area.contains(rect.min) && area.contains(rect.max)
+            };
+            let is_somewhere = !area.is_empty() && !screens.iter().all(has);
+            let screen = screens.at(area.center() / plane.density);
+            screen.filter(|_| is_somewhere)
+        });
+        let Some((left, right)) = screen.and_then(|s| screens.region(s)) else {
+            continue;
+        };
+        let gap = byo::screens::GAP as f32 / 2.0;
+        // Where the next screens begin, a bit earlier because of shadows
+        let seen = [left - gap + SHADOW, right + gap - SHADOW].map(|x| x * plane.density);
+        let clip = Rect::new(left, -BEYOND, right, BEYOND);
+        let clip = Rect::from_corners(clip.min * plane.density, clip.max * plane.density);
+        for entity in std::iter::once(root).chain(children.iter_descendants(root)) {
+            let Ok((computed, transform, old)) = nodes.get_mut(entity) else {
+                continue;
+            };
+            let area = rect(computed, transform);
+            if area.min.x >= seen[0] && area.max.x <= seen[1] {
+                continue;
+            }
+            match old {
+                Some(mut old) => old.push_rect(clip, Affine2::IDENTITY),
+                None => {
+                    let mut new = CalculatedClip::default();
+                    new.push_rect(clip, Affine2::IDENTITY);
+                    commands.entity(entity).try_insert(new);
+                }
+            }
         }
     }
 }

@@ -6,11 +6,11 @@
 
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::get;
 
+use crate::devices;
 use crate::looks::{MADE, Made};
 use crate::parts::{button, card, select_as_wide, wide_row};
 use crate::settings::Settings;
@@ -126,13 +126,13 @@ fn is_shown(key: &str, settings: &Settings) -> bool {
     match key {
         // It is only there if nobody has chosen another one.
         DESKTOP_LOOK => {
-            !device::is_phone()
+            devices::has_desktop()
                 && settings.get("desktop-wallpaper").is_empty()
                 && settings.get("desktop-color").is_empty()
                 && settings.get("wallpapers-source") == "off"
         }
         "scroll-bars" | "scroll-bar-side" | "overscroll" => true,
-        _ => !device::is_phone(),
+        _ => devices::has_desktop(),
     }
 }
 

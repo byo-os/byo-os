@@ -3,7 +3,7 @@
 //!
 //! An app doesn't hear of a finger on something that scrolls before it is clear that it doesn't do that. The
 //! first system finds that out, before the pointers become events, and the second one tells the objects.
-//! On a phone, the mouse is a finger, too, so that one can try things out on a computer.
+//! On the screen of a phone, the mouse is a finger, too, so that one can try things out on a computer.
 
 use bevy::ecs::system::SystemParam;
 use bevy::input::mouse::{MouseScrollUnit, MouseWheel};
@@ -24,7 +24,6 @@ use super::seat::SeatInput;
 use crate::props::view::ViewProps;
 use crate::screens::Screens;
 use crate::scroll::{FLICK_DECAY, FingerPhase, ScrollPhysics, VELOCITY_THRESHOLD};
-use crate::style::theme;
 
 /// How far a finger moves by accident, in logical pixels
 const STILL: f32 = 8.0;
@@ -81,7 +80,7 @@ struct Stroke {
     wish: Option<Wish>,
     /// How far it has scrolled in this frame
     moved: Vec2,
-    /// It may go back from there. What it is on only gets the focus if it doesn't move.
+    /// It is on a phone, and may go back from there. What it is on only gets the focus if it doesn't move.
     is_at_edge: bool,
     /// Where it has been a moment ago
     track: Vec<(f64, Vec2)>,
@@ -240,7 +239,7 @@ impl Stroke {
     }
 
     /// What is scrolled if it has moved so far
-    fn scrolled_by(&self, moved: Vec2, around: &Surroundings, is_phone: bool) -> Option<Entity> {
+    fn scrolled_by(&self, moved: Vec2, around: &Surroundings) -> Option<Entity> {
         let is_sideways = moved.x.abs() > moved.y.abs();
         let [sideways, along] = self.scrolls;
         if self.wish == Some(Wish::Scroll) {
@@ -249,7 +248,7 @@ impl Stroke {
         if !is_sideways {
             return along;
         }
-        let goes_back = is_phone && moved.x > 0.0 && self.start.position.x < EDGE;
+        let goes_back = self.is_at_edge && moved.x > 0.0;
         sideways.filter(|view| !goes_back && around.has_more_at(*view, moved.x))
     }
 
@@ -288,6 +287,7 @@ fn follow_fingers(
     fingers: Res<Fingers>,
     captures: Res<FrameCaptures>,
     physics: Res<ScrollPhysics>,
+    screens: Res<Screens>,
     around: Surroundings,
     time: Res<Time>,
     mut wheels: MessageReader<MouseWheel>,
@@ -299,15 +299,16 @@ fn follow_fingers(
     let gone = strokes.gone.drain(..).map(Tell::Leave);
     strokes.tell.extend(gone);
     strokes.all.retain(|s| s.used != Use::Done);
-    let mut is_phone = None;
-    let mut on_phone = || *is_phone.get_or_insert_with(|| theme::current().is_phone);
     for input in inputs.read() {
         let pointer = input.pointer_id;
         let is_finger = matches!(pointer, PointerId::Touch(_));
         let position = strokes.all.iter().position(|s| s.pointer == pointer);
         match input.action {
             PointerAction::Press(PointerButton::Primary) => {
-                if !(is_finger || on_phone()) || fingers.has(&pointer) || captures.has(&pointer) {
+                let at = input.location.position;
+                let phone = screens.at(at).filter(|s| s.is_phone());
+                let is_finger = is_finger || phone.is_some();
+                if !is_finger || fingers.has(&pointer) || captures.has(&pointer) {
                     continue;
                 }
                 let Some(entity) = gesture::front(&hover, &pointer) else {
@@ -339,8 +340,8 @@ fn follow_fingers(
                     scrolls,
                     wish,
                     moved: Vec2::ZERO,
-                    is_at_edge: on_phone() && input.location.position.x < EDGE,
-                    track: vec![(now, input.location.position)],
+                    is_at_edge: phone.is_some_and(|s| at.x - (s.place.x as f32) < EDGE),
+                    track: vec![(now, at)],
                 };
                 if let Some(view) = moving {
                     stroke.used = Use::Scroll(view);
@@ -368,7 +369,7 @@ fn follow_fingers(
                     continue;
                 }
                 stroke.is_open = false;
-                let scrolled = stroke.scrolled_by(moved, &around, on_phone());
+                let scrolled = stroke.scrolled_by(moved, &around);
                 // An app that says that fingers scroll it means that also if it has captured them, as it does for a
                 // mouse.
                 let is_own = stroke.wish == Some(Wish::Scroll)

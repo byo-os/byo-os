@@ -1227,7 +1227,7 @@ pub fn resolve_tty_props(props: &TtyProps) -> ResolvedTtyProps {
     let class_props = props
         .class
         .as_ref()
-        .map(|c| tailwind::apply_tty_classes(c))
+        .map(|c| tailwind::apply_tty_classes(c, props.widths))
         .unwrap_or_default();
 
     ResolvedTtyProps {
@@ -1272,7 +1272,10 @@ pub fn reconcile_tty_style(
     >,
 ) {
     for (entity, props, cell, computed, mut active, mut style, old_edges) in &mut query {
-        let mut r = ViewProps::default();
+        let mut r = ViewProps {
+            widths: props.widths,
+            ..default()
+        };
         if let Some(ref class) = props.class {
             tailwind::apply_classes(&mut r, class);
         }

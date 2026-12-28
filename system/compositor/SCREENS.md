@@ -17,6 +17,8 @@ The compositor has a `screen` object for each one, also if there is only one:
 | `main`                        | It is the main one. There is always exactly one                                |
 | `window`                      | It is a window of another desktop, so people can add and remove it             |
 | `of`                          | It is the one of this `virtual-screen`, so nobody at this computer sees it     |
+| `device`                      | What it is used as, such as `phone`. There is nothing for a desktop, see [`DEVICES.md`](../../services/DEVICES.md) |
+| `cutout`                      | Where a camera is: `x y width height`, in logical pixels on this screen        |
 
 Others see the ID with the name of the compositor, as in `compositor:dp-1`, and use it like that. In Rust, `byo::screens::Screens` knows
 them all, with one line for each command.
@@ -37,12 +39,26 @@ belongs:
 `left-0`, `w-full`, `h-full` and so on are those of that screen then, and events are still in the plane. If the screen goes away, it is on the main one until
 there is one of that name again. `screen` only counts at the top level, as everything else is where its parent is.
 
-Nothing is cut off at the edge of a screen. What should be on all of them, such as what covers everything while someone chooses something,
+Nothing is cut off at the edge of a screen that has others next to it. What should be on all of them, such as what covers everything while someone chooses something,
 can be as large as all screens together, or have one view for each.
 
 With a single screen, everything is drawn right into its window, as if none of this existed. With several, all of it is drawn into one picture, and
 each window shows a part of that. It has as many pixels as the screen with the largest `scale` needs, so others look like something
 that was scaled down.
+
+## A phone among them
+
+A phone isn't next to anything. It has a part of the plane to the right of the others, or the others are to the right of it if it is the main
+one, always with a gap of 64 px (`byo::screens::settle_apart`). As everything is in one picture, that is only as large as it has to be:
+
+- What is at the top level on one of them ends in the middle of the gap, even if it is larger or has a shadow. That is the screen that it names, or
+  else the one that its middle is on. Something that covers all screens is on all of them. Layers in 3D space aren't cut off.
+- A mouse is only on the other screens, if there are any. If each screen is a window of another desktop, one mouse goes through all of them, and is
+  a finger in that of the phone.
+
+Whether something is on a phone is about that object: the closest view or layer around it with `device`, or else the screen. `phone:` and `desktop:`, and
+sizes for fingers, follow that, also if something is moved. `device=desktop` ends it for what is inside. Texts and terminals can't say it themselves, and what is
+in 3D space, such as the size of a layer there, is as on the main screen.
 
 ## Where they are
 
@@ -60,8 +76,11 @@ and makes an object of each, which the compositor observes:
 ```
 
 Only where they are to each other matters. They are moved so that there is no gap, and none covers another one
-(`byo::screens::settle`). One that isn't in the list is to the right of the others. `scale` is as in [`SCALE.md`](SCALE.md), instead of that for all. The
-name is that of the plug, as we don't get to know which monitor it is: two that are swapped get the settings of each other.
+(`byo::screens::settle`). One that isn't in the list is to the right of the others. `scale` is as in [`SCALE.md`](SCALE.md), instead of that for all.
+
+An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130,40`, with commas as it can have no spaces. Without `device`, `byo-settings` says that a
+screen is a phone if its shorter side has less than 500 px, also for those that have no entry.
+The name is that of the plug, as we don't get to know which monitor it is: two that are swapped get the settings of each other.
 
 ## In a window
 
@@ -72,7 +91,8 @@ name is that of the plug, as we don't get to know which monitor it is: two that 
 .remove compositor:screen-2
 ```
 
-which needs the profile `screen-count`. There can be 8. Closing a window removes its screen, and the desktop ends with the last one.
+which needs the profile `screen-count`. `--screens phone,desktop` opens one with the size of a phone (390x844, or what `--size` says) and one for a desktop. The first one is
+the main one. `./run.sh --phone-and-desktop` does that. There can be 8. Closing a window removes its screen, and the desktop ends with the last one.
 
 With `--fullscreen`, as in the real session, each monitor has a window that fills it, and they come and go with the monitors. If there is only
 one window for all of them, as cage has it, each part of it that is on a monitor is a screen.

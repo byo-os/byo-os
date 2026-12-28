@@ -16,6 +16,7 @@ use byo::protocol::{Command, EventKind, MessageKind, PragmaKind, Prop, RequestKi
 use byo::tree::{PropValue, map_to_props, props_to_map};
 
 use crate::batch::{MAX_EXPANSION_DEPTH, OutputQueue, PendingBatch, PendingExpand};
+use crate::device::{Device, Devices};
 use crate::firewall::{Access, Action, Says};
 use crate::id::QualifiedId;
 use crate::images::{self, Images, Upload};
@@ -23,7 +24,7 @@ use crate::liveness::{Liveness, PING};
 use crate::permissions::{ASKER, Answered, App, Permissions, QUESTION};
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use crate::saved::Saved;
-use crate::state::{Author, Changes, Kind, Object, ObjectTree, Props, apply_patch};
+use crate::state::{Author, Changes, Kind, Object, ObjectTree, Props, Removed, Touch, apply_patch};
 use crate::view::View;
 
 /// How long a daemon may take to answer `?expand` before the app it holds up is
@@ -61,6 +62,10 @@ const NOT_ALLOWED: &str = "not-allowed.";
 /// images and to ones the app passed in its props, which are already global, so
 /// the two must not look alike.
 const FIRST_GLOBAL_IMAGE: u32 = 1 << 24;
+
+/// So often, daemons are asked again in one batch because something is on another device. Two of them could say something
+/// else each time.
+const MOST_ROUNDS: u8 = 8;
 
 /// Messages flowing from process reader tasks to the router.
 #[derive(Debug)]
@@ -151,6 +156,8 @@ pub struct Router {
     expand_seqs: HashMap<ProcessId, u64>,
     /// Batches waiting for expansions.
     pending_batches: Vec<PendingBatch>,
+    /// What there is to be on, when it was looked at last
+    devices: Devices,
     /// The newest `?expand` for each object. Answers to older ones are ignored.
     latest_expand: HashMap<QualifiedId, (ProcessId, u64)>,
     /// Incremented whenever claims change.
@@ -209,6 +216,7 @@ impl Default for Router {
             output_queues: HashMap::new(),
             expand_seqs: HashMap::new(),
             pending_batches: Vec::new(),
+            devices: Devices::default(),
             latest_expand: HashMap::new(),
             claims_epoch: 0,
             claimed: Vec::new(),
@@ -504,6 +512,8 @@ impl Router {
 
     /// Observers that changed their subscriptions get everything anew.
     fn resync(&mut self, from: ProcessId) {
+        // Otherwise, only this one would know what waits for daemons that were asked again.
+        self.publish_held();
         if let Some(view) = self.views.get_mut(&from) {
             let commands = view.reset(&self.state);
             if view.types().is_empty() {
@@ -1182,6 +1192,8 @@ impl Router {
         }
 
         let containers = containers(author, &batch.commands);
+        let expected =
+            (self.devices).expected(&self.state, author, &batch.commands, None, is_claimed);
         let changed = |(id, draft): (_, Option<Draft>)| Some((id, draft.filter(|d| d.changed)?));
         let mut drafts: Vec<(QualifiedId, Draft)> =
             drafts.into_iter().filter_map(changed).collect();
@@ -1193,6 +1205,7 @@ impl Router {
                 let inside = self.inside(&source, daemon, &containers);
                 Some(Planned {
                     daemon,
+                    device: self.devices.of_object(&self.state, &source, &expected),
                     source,
                     kind: draft.kind,
                     props: draft.props,
@@ -1251,15 +1264,17 @@ impl Router {
             props,
             replaced,
             inside,
+            device,
         } = planned;
         let seq = self.next_expand_seq(daemon);
-        // `kind` and `in` are ours; the object's own props of that name can't be passed on.
+        // `kind`, `in` and `device` are ours; the object's own props of that name can't be passed on.
         let mut request = vec![Prop::val("kind", kind.as_str())];
         request.extend(inside.map(|id| Prop::val("in", id.as_str())));
+        request.extend(device.map(|device| Prop::val("device", device)));
         request.extend(
             map_to_props(&props)
                 .into_iter()
-                .filter(|p| !matches!(p.key(), "kind" | "in")),
+                .filter(|p| !matches!(p.key(), "kind" | "in" | "device")),
         );
         self.send_to(
             daemon,
@@ -1277,6 +1292,8 @@ impl Router {
             replaced,
             images: images_in(&props),
             sent_at: Instant::now(),
+            device,
+            is_applied: false,
         });
     }
 
@@ -1321,6 +1338,9 @@ impl Router {
         // The expansion may contain controls itself.
         let author = self.author(from, client);
         let containers = containers(author, &body);
+        let is_claimed = |kind: &str| self.claims.contains_key(kind);
+        let around = Some(expand.device);
+        let expected = (self.devices).expected(&self.state, author, &body, around, is_claimed);
         let nested: Vec<Planned> = body
             .iter()
             .filter_map(|cmd| {
@@ -1331,11 +1351,13 @@ impl Router {
                 let source = author.own_id(id)?;
                 let daemon = *self.claims.get(&**kind)?;
                 let props = props_to_map(props);
+                let device = self.devices.of_object(&self.state, &source, &expected);
                 let current = self.state.get(&source);
                 let same = current.is_some_and(|o| {
                     o.kind.as_type() == Some(&**kind)
                         && o.props == props
-                        && o.expansion.as_ref().is_some_and(|e| e.daemon == daemon)
+                        && (o.expansion.as_ref())
+                            .is_some_and(|e| e.daemon == daemon && e.device == device)
                         && !self.latest_expand.contains_key(&source)
                 });
                 let replaced =
@@ -1348,6 +1370,7 @@ impl Router {
                     kind: kind.to_string(),
                     props,
                     replaced,
+                    device,
                 })
             })
             .collect();
@@ -1379,18 +1402,17 @@ impl Router {
     /// Apply a batch whose expansions have all been resolved, then release the
     /// output that was held back behind it.
     fn finish_batch(&mut self, mut batch: PendingBatch) {
-        let then = std::mem::take(&mut batch.then);
-        let mut changes = Changes::default();
-        // Commands that refer to an object the batch goes on to destroy.
-        let mut early = Vec::new();
-        if let Some(from) = batch.from
+        let mut changes = std::mem::take(&mut batch.changes);
+        if !std::mem::replace(&mut batch.is_applied, true)
+            && let Some(from) = batch.from
             && let Some(name) = self.client_name(from).map(str::to_owned)
         {
-            early = self.precede_destroy(self.author(from, &name), &batch.commands);
+            // Commands that refer to an object the batch goes on to destroy.
+            batch.early = self.precede_destroy(self.author(from, &name), &batch.commands);
             for (cmd, _) in batch
                 .commands
                 .iter()
-                .zip(&early)
+                .zip(&batch.early)
                 .filter(|(_, early)| **early)
             {
                 self.deliver(from, &name, cmd);
@@ -1401,7 +1423,10 @@ impl Router {
 
         // Outer expansions first: they contain the objects that inner ones expand.
         batch.received.sort_by_key(|(expand, _)| expand.depth);
-        for (expand, body) in &batch.received {
+        for (expand, body) in &mut batch.received {
+            if std::mem::replace(&mut expand.is_applied, true) {
+                continue;
+            }
             // A newer request supersedes this one.
             if self.latest_expand.get(&expand.source) != Some(&(expand.daemon, expand.seq)) {
                 continue;
@@ -1415,6 +1440,7 @@ impl Router {
                 Some(obj) if obj.kind.as_type() == Some(&expand.kind) => {
                     self.state
                         .apply_expansion(&expand.source, author, body, &mut changes);
+                    self.state.set_device(&expand.source, expand.device);
                 }
                 // It never came to be, or was destroyed while the daemon was busy.
                 _ => self.send_commands(
@@ -1427,13 +1453,29 @@ impl Router {
             }
         }
 
+        // What a daemon draws around something of others can say what that is on. Nobody should see it as it was.
+        let again = self.on_another_device(&batch, &changes);
+        if batch.rounds < MOST_ROUNDS && !again.is_empty() {
+            batch.rounds += 1;
+            batch.changes = changes;
+            for planned in again {
+                self.request_expansion(&mut batch, planned, 0);
+            }
+            if let Some(queue) = batch.from.and_then(|pid| self.output_queues.get_mut(&pid)) {
+                queue.block();
+            }
+            self.pending_batches.push(batch);
+            return;
+        }
+        let then = std::mem::take(&mut batch.then);
+
         // Types claimed while the batch was waiting.
         if batch.claims_epoch != self.claims_epoch {
             let created: Vec<QualifiedId> = changes.created.clone();
             self.expand_existing(created.iter());
         }
 
-        self.publish(&changes, batch.from);
+        self.publish(changes, batch.from);
 
         for (number, msg) in then {
             match msg {
@@ -1452,7 +1494,7 @@ impl Router {
             for (cmd, _) in batch
                 .commands
                 .iter()
-                .zip(&early)
+                .zip(&batch.early)
                 .filter(|(_, early)| !**early)
             {
                 self.deliver(from, &client, cmd);
@@ -1466,6 +1508,59 @@ impl Router {
                 }
             }
         }
+    }
+
+    /// The objects whose daemons were told that they are on another device than they are, after a batch. What such a daemon
+    /// has made for one isn't among them, as it is asked about that when it answers.
+    fn on_another_device(&mut self, batch: &PendingBatch, changes: &Changes) -> Vec<Planned> {
+        let new = Devices::of(&self.state, &self.devices);
+        let is_other = new != self.devices;
+        self.devices = new;
+        let mut ids: HashSet<&QualifiedId> = HashSet::new();
+        if is_other {
+            let all = self.state.iter().filter(|(_, o)| o.expansion.is_some());
+            ids.extend(all.map(|(id, _)| id));
+        } else {
+            ids.extend(batch.received.iter().map(|(expand, _)| &expand.source));
+            if !self.devices.is_same() {
+                let is_about = |touch: &Touch| match touch {
+                    Touch::Replace => true,
+                    Touch::Patch(names) => names.contains("device") || names.contains("screen"),
+                };
+                let touched = changes.touched.iter().filter(|(_, touch)| is_about(touch));
+                let touched: Vec<_> = touched.map(|(id, _)| id).collect();
+                ids.extend(self.state.region(changes, &touched));
+            }
+        }
+        let planned = |id: &QualifiedId| {
+            let object = self.state.get(id)?;
+            let expansion = object.expansion.as_ref()?;
+            let kind = object.kind.as_type()?;
+            let daemon = expansion.daemon;
+            // Someone else is about to draw it, or it is asked for already.
+            if self.claims.get(kind) != Some(&daemon) || self.latest_expand.contains_key(id) {
+                return None;
+            }
+            let device = self.devices.place(&self.state, id)?;
+            (expansion.device != device).then(|| Planned {
+                daemon,
+                source: id.clone(),
+                kind: kind.to_owned(),
+                props: object.props.clone(),
+                replaced: false,
+                inside: self.inside(id, daemon, &HashMap::new()),
+                device,
+            })
+        };
+        let mut found: Vec<Planned> = ids.into_iter().filter_map(planned).collect();
+        let sources: HashSet<QualifiedId> = found.iter().map(|p| p.source.clone()).collect();
+        found.retain(|planned| {
+            let scope = |id: &QualifiedId| self.state.get(id).and_then(|o| o.scope.clone());
+            let mut scopes = std::iter::successors(scope(&planned.source), scope);
+            !scopes.any(|source| sources.contains(&source))
+        });
+        found.sort_by_cached_key(|p| (self.state.depth(&p.source), p.source.clone()));
+        found
     }
 
     /// For each command, whether it refers to an existing object that a later one
@@ -1532,12 +1627,71 @@ impl Router {
         }
     }
 
-    /// Tell everyone concerned about changes to the tree: observers get their
-    /// updates, owners and daemons hear about objects that `actor` destroyed.
-    fn publish(&mut self, changes: &Changes, actor: Option<ProcessId>) {
+    /// Tell everyone concerned about changes to the tree by `actor`.
+    fn publish(&mut self, changes: Changes, actor: Option<ProcessId>) {
         if changes.is_empty() {
             return;
         }
+        // What is held back is in the tree already, so next to it one can't tell only a part of all that.
+        let tops = match self.pending_batches.iter().any(|b| !b.changes.is_empty()) {
+            true => self.state.tops(&changes),
+            false => HashSet::new(),
+        };
+        let is_near = |held: &PendingBatch| {
+            let is_new = |r: &Removed| self.state.get(&r.id).is_some();
+            held.changes.removed.iter().any(is_new)
+                || !self.state.tops(&held.changes).is_disjoint(&tops)
+        };
+        let mut held = self
+            .pending_batches
+            .iter()
+            .filter(|b| !b.changes.is_empty());
+        let mut all = match held.any(is_near) {
+            true => self.take_held(),
+            false => Vec::new(),
+        };
+        all.push((changes, actor));
+        self.publish_all(&all);
+    }
+
+    /// Tell everyone about batches that are in the tree, but wait for daemons that were asked again.
+    fn publish_held(&mut self) {
+        let held = self.take_held();
+        if !held.is_empty() {
+            self.publish_all(&held);
+        }
+    }
+
+    fn take_held(&mut self) -> Vec<(Changes, Option<ProcessId>)> {
+        let held = self.pending_batches.iter_mut();
+        let held = held.filter(|b| !b.changes.is_empty());
+        held.map(|batch| {
+            // The batch still needs to know what it has made.
+            let rest = Changes {
+                created: batch.changes.created.clone(),
+                ..Changes::default()
+            };
+            (std::mem::replace(&mut batch.changes, rest), batch.from)
+        })
+        .collect()
+    }
+
+    /// The same for changes by several, of which observers hear at once.
+    fn publish_all(&mut self, all: &[(Changes, Option<ProcessId>)]) {
+        match all {
+            [(only, _)] => self.update_views(only),
+            _ => {
+                let mut merged = Changes::default();
+                all.iter().for_each(|(changes, _)| merged.merge(changes));
+                self.update_views(&merged);
+            }
+        }
+        for (changes, actor) in all {
+            self.tell_removed(changes, *actor);
+        }
+    }
+
+    fn update_views(&mut self, changes: &Changes) {
         // Most observers are only interested in a few types, such as `menu` or `clipboard`.
         let concerned = self.state.concerned(changes);
         let updates: Vec<(ProcessId, Vec<Command>)> = self
@@ -1549,7 +1703,10 @@ impl Router {
         for (pid, commands) in updates {
             self.send_commands(pid, commands);
         }
+    }
 
+    /// Owners and daemons hear about objects that `actor` destroyed.
+    fn tell_removed(&mut self, changes: &Changes, actor: Option<ProcessId>) {
         let mut notices: IndexMap<ProcessId, Vec<Command>> = IndexMap::new();
         for removed in &changes.removed {
             let Some(kind) = removed.kind.as_type() else {
@@ -1616,6 +1773,7 @@ impl Router {
                 props: obj.props.clone(),
                 replaced: false,
                 inside: self.inside(id, daemon, &HashMap::new()),
+                device: (self.devices).of_object(&self.state, id, &HashMap::new()),
             };
             self.request_expansion(&mut batch, planned, 0);
         }
@@ -2053,9 +2211,10 @@ impl Router {
 
         self.views.shift_remove(&process);
         self.forwarded_targets.remove(&process);
+        self.publish_held();
         let mut changes = Changes::default();
         self.state.remove_process(process, &mut changes);
-        self.publish(&changes, Some(process));
+        self.publish(changes, Some(process));
 
         self.handlers.retain(|_, pid| *pid != process);
         for tappers in self.taps.values_mut() {
@@ -2799,6 +2958,8 @@ struct Planned {
     replaced: bool,
     /// The object that it is in, if the daemon renders that, too.
     inside: Option<QualifiedId>,
+    /// What it is on
+    device: Device,
 }
 
 /// The objects that the objects of a batch are put into, and their types.

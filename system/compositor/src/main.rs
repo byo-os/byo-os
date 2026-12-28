@@ -63,13 +63,6 @@ const CAMERA_3D_FOV: f32 = FRAC_PI_6;
 /// 96 = Windows/Linux standard; macOS Retina ≈ 127 at default scaling.
 const LOGICAL_PPI: f32 = 96.0;
 
-/// How many screens there should be at the start: `--screens 2`
-fn wanted_screens(args: &[String]) -> usize {
-    let at = args.iter().position(|arg| arg == "--screens");
-    let count = at.and_then(|at| args.get(at + 1)?.parse().ok());
-    count.unwrap_or(1)
-}
-
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let fullscreen = args.iter().any(|arg| arg == "--fullscreen");
@@ -98,7 +91,7 @@ fn main() {
         false => WindowPlugin {
             primary_window: Some(screens::first_window(
                 fullscreen,
-                screens::wanted_size(&args),
+                screens::wanted_windows(&args)[0],
             )),
             ..default()
         },
@@ -117,7 +110,7 @@ fn main() {
         if fullscreen {
             app.insert_resource(screens::FollowsMonitors);
         } else {
-            app.insert_resource(screens::StartScreens(wanted_screens(&args)));
+            app.insert_resource(screens::StartScreens(screens::wanted_windows(&args)));
         }
     }
     // What an appearance has behind everything

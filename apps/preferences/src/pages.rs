@@ -1,10 +1,9 @@
 //! Which pages there are, which of them are inside others, and finding single settings on them.
 
-use byo_kit::device;
 use byo_kit::find::rank;
 
 use crate::parts::app_icon;
-use crate::{home, privacy, programs, speech};
+use crate::{devices, home, privacy, programs, speech};
 
 pub struct Info {
     /// Also in addresses such as `byo-settings:dock`
@@ -127,7 +126,7 @@ impl Info {
     /// Phones have a wallpaper, but no desktop.
     pub fn shown_title(&self) -> &'static str {
         match self.name {
-            "desktop" if device::is_phone() => "Wallpaper",
+            "desktop" if !devices::has_desktop() => "Wallpaper",
             _ => self.title,
         }
     }
@@ -135,7 +134,7 @@ impl Info {
     pub fn parent(&self) -> Option<&'static Info> {
         // The others there aren't for phones, so a page for one alone would only be in the way.
         match self.parent {
-            WORKSPACE if device::is_phone() => None,
+            WORKSPACE if !devices::has_desktop() => None,
             parent => find(parent),
         }
     }
@@ -337,7 +336,7 @@ pub static SETTINGS: [Setting; 125] = [
     ("sound", "input-device", "Input device", "microphone sound"),
     ("display", "display-scale-r", "Display scale", "size of everything larger smaller more space scaling zoom resolution"),
     ("display", "screens-main-r", "Main display", "screens monitors with the dock arrangement identify number spaces separate shared together"),
-    ("display", "device-r", "Device", "phone desktop mode tablet mobile touch"),
+    ("display", "device-r", "Device", "use as phone desktop automatic mode tablet mobile touch"),
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Power mode", "speed low saving high performance balanced fast battery"),

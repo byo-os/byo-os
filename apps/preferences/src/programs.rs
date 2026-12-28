@@ -9,6 +9,7 @@ use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
 
 use crate::defaults::Defaults;
+use crate::devices;
 use crate::parts::{app_icon, button, card, label, link, plain_row, row, select};
 use crate::privacy::Privacy;
 use crate::settings::Settings;
@@ -42,9 +43,9 @@ fn local(object: &Object) -> &str {
     object.id.rsplit(':').next().unwrap_or(&object.id)
 }
 
-/// Where apps show their sidebar on a phone. `look` has the props of the `appearance`, which says if this is one.
-pub fn draw_tabs(look: &[Prop], settings: &Settings, page: &mut Page) {
-    if get(look, "device") != Some("phone") {
+/// Where apps show their sidebar on a phone, if there is one
+pub fn draw_tabs(settings: &Settings, page: &mut Page) {
+    if !devices::has_phone() {
         return;
     }
     card("sidebars", "Navigation", page, |page| {

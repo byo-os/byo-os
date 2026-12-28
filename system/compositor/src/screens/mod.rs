@@ -4,6 +4,9 @@
 //! screen, the main camera draws right into its window, as if there were nothing else. With several,
 //! it draws the [`Plane`] around all of them into a picture, and each window shows its part of that.
 //! So nothing else has to know how many there are, and windows can be between two.
+//!
+//! A phone has its own part of the plane, with a gap, as it isn't next to anything. Nothing goes from there to the other
+//! screens or back: neither a pointer nor what is drawn. See `DEVICES.md`.
 
 mod monitors;
 mod output;
@@ -17,11 +20,11 @@ use bevy::camera::ImageRenderTarget;
 use bevy::prelude::*;
 use bevy::render::renderer::RenderDevice;
 use bevy::window::{Monitor, PrimaryWindow};
-use byo::screens::{Place, settle};
+use byo::screens::{self, Place, settle_apart};
 use byo::{FromProps, Prop};
 
 pub use monitors::{
-    FollowsMonitors, StartScreens, first_window, has_focus, wanted_size, window_of_mouse,
+    FollowsMonitors, StartScreens, first_window, has_focus, wanted_windows, window_of_mouse,
 };
 pub use output::{CopyProps, answer_ack, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
@@ -30,7 +33,7 @@ pub use remote::{RemoteInput, RemoteStep};
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
 use crate::scale::{DisplaySettingsProps, MOST_PIXELS, Scale, whole};
-use crate::style::theme::Made;
+use crate::style::theme::{AppearanceProps, Made};
 use crate::tree::ByoNode;
 
 /// What a `screen-settings` object says about the screen of that name
@@ -44,6 +47,10 @@ pub struct ScreenSettingsProps {
     /// Instead of the one for all
     pub scale: Option<f32>,
     pub main: bool,
+    /// What it is used as, such as `phone`
+    pub device: Option<String>,
+    /// Where a camera is: `x y width height`
+    pub cutout: Option<String>,
 }
 
 /// A `virtual-screen`, which is only a picture for whoever has made it
@@ -82,6 +89,9 @@ pub struct Screen {
     pub shown: f32,
     /// What it shows of the plane, in logical pixels
     pub place: Place,
+    /// Such as `phone`, or nothing if it is a desktop
+    pub device: Option<&'static str>,
+    pub cutout: Option<String>,
 }
 
 /// A window has got a number, which never changes.
@@ -120,6 +130,9 @@ pub enum Wish {
     Add,
     Remove(String),
 }
+
+/// Further away than anything on the plane
+const BEYOND: f32 = 1e6;
 
 #[derive(Resource, Default)]
 pub struct Screens {
@@ -163,10 +176,60 @@ impl Screens {
 
     /// The one that shows a point of the plane, or the closest one
     pub fn at(&self, point: Vec2) -> Option<&Screen> {
+        self.at_among(point, |_| true)
+    }
+
+    /// The same, but only some count.
+    fn at_among(&self, point: Vec2, counts: impl Fn(&Screen) -> bool) -> Option<&Screen> {
         let (x, y) = (f64::from(point.x), f64::from(point.y));
         let far = |s: &&Screen| s.place.distance(x, y);
-        let inside = self.all.iter().find(|s| s.place.contains(x, y));
-        inside.or_else(|| self.all.iter().min_by(|a, b| far(a).total_cmp(&far(b))))
+        let all = || self.all.iter().filter(|s| counts(s));
+        let inside = all().find(|s| s.place.contains(x, y));
+        inside.or_else(|| all().min_by(|a, b| far(a).total_cmp(&far(b))))
+    }
+
+    /// Whether some are on a part of the plane of their own
+    pub fn is_apart(&self) -> bool {
+        self.all.len() > 1 && self.all.iter().any(Screen::is_phone)
+    }
+
+    /// Which part of the plane belongs to a screen and those next to it, from the left to the right, in logical pixels.
+    /// Nothing that is there goes beyond it. `None` if all screens are next to each other.
+    pub fn region(&self, screen: &Screen) -> Option<(f32, f32)> {
+        if !self.is_apart() {
+            return None;
+        }
+        let is_next = |s: &&Screen| s.is_next_to(screen);
+        let (own, others): (Vec<_>, Vec<_>) = self.all.iter().partition(is_next);
+        let left = |s: &&Screen| s.place.x;
+        let right = |s: &&Screen| s.place.right();
+        let from = own.iter().map(left).fold(f64::INFINITY, f64::min);
+        let to = own.iter().map(right).fold(f64::NEG_INFINITY, f64::max);
+        let before = others.iter().map(right).filter(|r| *r <= from);
+        let after = others.iter().map(left).filter(|l| *l >= to);
+        // The middle of the gap. Nobody is beyond the last ones.
+        let start = before.reduce(f64::max).map(|r| (r + from) / 2.0);
+        let end = after.reduce(f64::min).map(|l| (l + to) / 2.0);
+        Some((
+            start.map_or(-BEYOND, |x| x as f32),
+            end.map_or(BEYOND, |x| x as f32),
+        ))
+    }
+
+    /// The closest place that is on a screen, if only some count
+    fn onto(&self, at: Vec2, counts: impl Fn(&Screen) -> bool) -> Vec2 {
+        let Some(screen) = self.at_among(at, counts) else {
+            return at;
+        };
+        let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
+        // The edge itself belongs to the next one.
+        let max = min + Vec2::new(screen.width(), screen.height()) - 1.0;
+        at.clamp(min, max.max(min))
+    }
+
+    /// Whether a mouse has to stay away from phones: there is something else for it.
+    fn is_mouse_apart(&self) -> bool {
+        self.is_apart() && !self.all.iter().all(Screen::is_phone)
     }
 
     /// How many pixels a logical one has at a point
@@ -190,20 +253,30 @@ impl Screens {
         Some(self.mouse? * self.plane.as_ref()?.density)
     }
 
-    /// Something in a window, from its physical pixels to the plane
-    fn from_window(&self, window: Entity, at: Vec2) -> Option<Vec2> {
+    /// Something in a window, from its physical pixels to the plane. Only some of the screens there count.
+    fn from_window(
+        &self,
+        window: Entity,
+        at: Vec2,
+        counts: impl Fn(&Screen) -> bool,
+    ) -> Option<Vec2> {
         let far = |part: &URect| {
             let part = part.as_rect();
             (at - at.clamp(part.min, part.max)).length_squared()
         };
         let parts = self.all.iter().filter_map(|s| match &s.source {
-            Source::Window(entity, part) if *entity == window => Some((s, part)),
+            Source::Window(entity, part) if *entity == window && counts(s) => Some((s, part)),
             _ => None,
         });
         // While someone holds on to something, the pointer can be anywhere outside.
         let (screen, part) = parts.min_by(|a, b| far(a.1).total_cmp(&far(b.1)))?;
         let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
-        Some(min + (at - part.min.as_vec2()) / screen.shown)
+        let mut new = min + (at - part.min.as_vec2()) / screen.shown;
+        if let Some((left, right)) = self.region(screen) {
+            // Not halfway between two, where it would be on both
+            new.x = new.x.clamp(left + 1.0, right - 1.0);
+        }
+        Some(new)
     }
 }
 
@@ -226,6 +299,15 @@ impl Screen {
 
     pub fn height(&self) -> f32 {
         self.place.height as f32
+    }
+
+    pub fn is_phone(&self) -> bool {
+        self.device.is_some_and(screens::is_phone)
+    }
+
+    /// Whether it is this one, or both are arranged with each other. A phone isn't with any.
+    fn is_next_to(&self, other: &Self) -> bool {
+        self.id == other.id || !(self.is_phone() || other.is_phone())
     }
 }
 
@@ -273,6 +355,12 @@ pub fn build(app: &mut App) {
             plane::shift
                 .after(UiSystems::Layout)
                 .before(UiSystems::PostLayout),
+        )
+        .add_systems(
+            PostUpdate,
+            plane::clip_apart
+                .after(bevy::ui::update::update_clipping_system)
+                .in_set(UiSystems::PostLayout),
         )
         .add_systems(
             PostUpdate,
@@ -339,6 +427,7 @@ struct Found {
 pub fn arrange(
     settings: Query<(&DisplaySettingsProps, &Made)>,
     wishes: Query<(&ScreenSettingsProps, &Made)>,
+    appearances: Query<(&AppearanceProps, &Made)>,
     mut windows: Query<(
         Entity,
         &mut Window,
@@ -450,6 +539,8 @@ pub fn arrange(
                 base,
                 shown,
                 place: place(wish, part.size(), shown),
+                device: None,
+                cutout: None,
             };
             found.push(Found {
                 screen,
@@ -489,6 +580,8 @@ pub fn arrange(
                 base: shown,
                 shown,
                 place: place(wish, pixels, shown),
+                device: None,
+                cutout: None,
                 id,
             },
             has_place: wish.is_some_and(|w| w.x.is_some()),
@@ -505,6 +598,18 @@ pub fn arrange(
     let main = main.or_else(|| found.iter().position(is_real)).unwrap_or(0);
     if main < found.len() {
         found[..=main].rotate_right(1);
+    }
+    // Whoever has the settings decides this. Until it has said something about a screen, there is what everyone hears
+    // about the main one.
+    let is_said = wishes.iter().any(|(props, _)| props.device.is_some());
+    let appearance = appearances.iter().max_by_key(|(_, made)| made.0);
+    let of_main = appearance.and_then(|(props, _)| props.device.as_deref());
+    for (i, Found { screen, .. }) in found.iter_mut().enumerate() {
+        let wish = wish(&screen.id);
+        let own = wish.and_then(|w| w.device.as_deref());
+        let device = own.or(of_main.filter(|_| i == 0 && !is_said));
+        screen.device = device.and_then(screens::device);
+        screen.cutout = wish.and_then(|w| w.cutout.clone());
     }
     let mut new = put(found);
 
@@ -580,7 +685,8 @@ fn put(found: Vec<Found>) -> Vec<Screen> {
             right = place.right();
         }
     }
-    settle(&mut places);
+    let is_phone: Vec<bool> = found.iter().map(|f| f.screen.is_phone()).collect();
+    settle_apart(&mut places, &is_phone);
     let screens = found.into_iter().map(|f| f.screen).zip(places);
     screens
         .map(|(screen, place)| Screen { place, ..screen })
@@ -641,6 +747,8 @@ fn tell_screens(
                 Prop::val("pixels", format!("{} {}", screen.pixels.x, screen.pixels.y)),
             ];
             props.extend((i == 0).then(|| Prop::flag("main")));
+            props.extend(screen.device.map(|d| Prop::val("device", d)));
+            props.extend(screen.cutout.as_deref().map(|c| Prop::val("cutout", c)));
             match screen.source {
                 Source::Virtual(entity) => {
                     let node = nodes.get(entity).ok();
@@ -688,6 +796,8 @@ mod tests {
                 base: shown,
                 shown,
                 place,
+                device: None,
+                cutout: None,
             },
             has_place: at.is_some(),
         }
@@ -713,6 +823,34 @@ mod tests {
             found("c", (800, 600), 1.0, None),
         ]);
         assert_eq!(at(&new), [(0.0, 0.0), (2000.0, 0.0), (2800.0, 0.0)]);
+    }
+
+    #[test]
+    fn a_phone_has_its_own_part() {
+        let mut phone = found("p", (800, 1600), 2.0, None);
+        phone.screen.device = Some("phone");
+        let monitor = |id| found(id, (1000, 600), 1.0, None);
+        let screens = Screens {
+            all: put(vec![monitor("a"), phone, monitor("b")]),
+            ..default()
+        };
+        assert_eq!(at(&screens.all), [(0.0, 0.0), (2064.0, 0.0), (1000.0, 0.0)]);
+        let region = |id: &str| screens.region(screens.get(id).unwrap()).unwrap();
+        assert_eq!(region("a"), (-BEYOND, 2032.0));
+        assert_eq!(region("b"), region("a"));
+        assert_eq!(region("p"), (2032.0, BEYOND));
+        assert!(screens.at(Vec2::new(2070.0, 5.0)).unwrap().is_phone());
+        assert!(!screens.at(Vec2::new(2000.0, 5.0)).unwrap().is_phone());
+        assert!(screens.is_mouse_apart());
+        let far = Vec2::new(5000.0, 5.0);
+        let on_desktop = screens.onto(far, |s| !s.is_phone());
+        assert_eq!(on_desktop, Vec2::new(1999.0, 5.0));
+        assert_eq!(screens.onto(far, |_| true), Vec2::new(2463.0, 5.0));
+        let only = Screens {
+            all: put(vec![monitor("a"), monitor("b")]),
+            ..default()
+        };
+        assert!(!only.is_apart() && only.region(&only.all[0]).is_none());
     }
 
     #[test]

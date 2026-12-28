@@ -5,9 +5,11 @@ use std::time::Instant;
 
 use byo::protocol::Command;
 
+use crate::device::Device;
 use crate::id::QualifiedId;
 use crate::process::ProcessId;
 use crate::router::RouterMsg;
+use crate::state::Changes;
 
 /// Maximum nesting of expansions within expansions.
 pub const MAX_EXPANSION_DEPTH: u32 = 64;
@@ -27,6 +29,10 @@ pub struct PendingExpand {
     /// Images in the props, which the expansion may refer to by the same IDs.
     pub images: HashSet<u32>,
     pub sent_at: Instant,
+    /// What the daemon was told that it is on
+    pub device: Device,
+    /// The answer is in the tree already.
+    pub is_applied: bool,
 }
 
 /// Commands from a client that take effect together, once every daemon has said
@@ -45,6 +51,15 @@ pub struct PendingBatch {
     /// What daemons have sent since that is about their expansions in `received`, in order. The numbers
     /// also go up from one batch to the next, as they don't finish in the order in which they began.
     pub then: Vec<(u64, RouterMsg)>,
+    /// Its commands are in the tree already, but some objects turned out to be on another device than their daemons
+    /// thought. These are asked again before anyone hears of it.
+    pub is_applied: bool,
+    /// What nobody has heard of yet
+    pub changes: Changes,
+    /// Which commands were delivered before the others
+    pub early: Vec<bool>,
+    /// How often daemons were asked again
+    pub rounds: u8,
 }
 
 /// Whether that is something that a process has said

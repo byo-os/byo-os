@@ -114,7 +114,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 | `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
 | `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature` and `units`, see below. It is always there |
 | `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md). It is only there if one of them is set |
-|              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main`, see [`SCREENS.md`](../../system/compositor/SCREENS.md) |
+|              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main` or `dsi-1 device=desktop`, and for each other screen that is a phone, see [`SCREENS.md`](../../system/compositor/SCREENS.md) |
 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.
 Booleans are flags, which aren't there if they are `false`.
@@ -133,7 +133,7 @@ These are about [phones](../PHONES.md) and touchscreens:
 
 | Domain, key | |
 |---|---|
-| `appearance device` | `auto`, `desktop` or `phone`. The `appearance` object only has `device=phone`, or nothing |
+| `appearance device` | `auto`, `desktop` or `phone`, for the main screen. It counts more than `device` in the list `screens` of the domain `display`, which the others have. The `appearance` object only has `device=phone`, or nothing |
 | `home pages` | the apps on the [home screen](../../apps/launcher/HOME.md), a list with a line for each page. `byo-settings delete home pages` goes back to how it was at first |
 | `home dock-size` | how many of the apps kept in the dock are there, `0` to `4` |
 | `sidebars navigation-tabs` | where apps show their sidebar on a phone: `tabs` or `pages`, and `org.example.App=tabs` for single apps, with spaces between them |

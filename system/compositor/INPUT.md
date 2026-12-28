@@ -179,8 +179,8 @@ the front with a click, so that one can drag something from a window to one that
 
 ## Fingers and pens
 
-Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`. On a [phone](../../services/PHONES.md), the mouse
-does what a finger does, so that one can try things out on a computer.
+Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`. On the screen of a [phone](../../services/PHONES.md), the mouse
+does what a finger does, so that one can try things out on a computer. On another screen next to it, it is a mouse.
 
 - **Scrolling**: a finger moves what is in views with `overflow-y-scroll` or `overflow-x-scroll`, and they go on when it is
   lifted. While it isn't clear whether it presses something or scrolls, which is at most 120 ms, nobody hears of it. If it scrolls

@@ -4618,6 +4618,134 @@ fn several_screens() {
     assert_eq!(count::<screens::Shows>(&mut app), 0);
 }
 
+/// One can say what a part of everything is on, and all that is in it has the sizes for that.
+#[test]
+fn a_device_for_a_part() {
+    let mut app = app();
+    let inside = "class='w-1 phone:w-2 h-control'";
+    send(
+        &mut app,
+        &format!(
+            "+view out {inside}
+             +view a device=phone {{
+               +view b class='@container w-[300px]' {{ +view c {inside} +text t class='text-sm' }}
+               +view d device=desktop {{ +view e {inside} }}
+             }}"
+        ),
+    );
+    app.update();
+    let size = |app: &App, id: &str| get::<ComputedNode>(app, id).size;
+    let font = |app: &App| get::<TextFont>(app, "t").font_size;
+    let (small, large) = (size(&app, "out"), size(&app, "c"));
+    assert_eq!((small.x, large), (4.0, Vec2::new(8.0, 34.0)));
+    assert!(small.y < 34.0);
+    assert_eq!(size(&app, "e"), small);
+    let for_fingers = font(&app);
+    // It changes, and something comes from elsewhere.
+    let moves = format!("@view a device=desktop {{ +view out {inside} }}");
+    send(&mut app, &moves);
+    assert_eq!(size(&app, "c"), small);
+    assert_ne!(font(&app), for_fingers);
+    send(&mut app, "@view a device=watch");
+    for id in ["c", "out"] {
+        assert_eq!(size(&app, id), large, "{id}");
+    }
+    assert_eq!(size(&app, "e"), small);
+    assert_eq!(font(&app), for_fingers);
+    send(&mut app, "@view a device=toaster");
+    assert_eq!(size(&app, "c"), small);
+    // All of it is a phone, but for what says something else.
+    send(&mut app, "+appearance x device=phone @view a ~device");
+    assert_eq!(size(&app, "c"), large);
+    assert_eq!(size(&app, "e"), small);
+}
+
+/// A phone next to a computer: nothing goes from one to the other.
+#[test]
+fn a_phone_among_screens() {
+    use ButtonState::{Pressed, Released};
+    let (mut app, output) = app_with_output();
+    let inside = "class='w-1 phone:w-2 h-control'";
+    send(
+        &mut app,
+        &format!(
+            "+view a {inside}
+             +view b screen=compositor:screen-2 class='w-full h-full' {{
+               +view c {inside}
+               +view d class='absolute left-[-200px] top-0 w-[300px] h-10'
+               +view list class='absolute top-[100px] w-[200px] h-[100px] overflow-y-scroll' {{
+                 +view long class='w-full h-[400px] shrink-0' events=pointerdown
+               }}
+             }}"
+        ),
+    );
+    let window = second_screen(&mut app);
+    let size = |app: &App, id: &str| get::<ComputedNode>(app, id).size;
+    let small = size(&app, "a");
+    assert_eq!(size(&app, "c"), small);
+    output.take_now();
+    send(
+        &mut app,
+        "+screen-settings s name=screen-2 device=phone cutout='300 0 200 30'",
+    );
+    for _ in 0..3 {
+        app.update();
+    }
+    let told = output.take_now();
+    for part in ["x=1344 y=0", "device=phone", "cutout=\"300 0 200 30\""] {
+        assert!(told.contains(part), "no {part} in {told}");
+    }
+    assert_eq!(size(&app, "a"), small);
+    assert_eq!(size(&app, "c"), Vec2::new(8.0, 34.0));
+
+    // What is beyond the edge isn't on the other screen.
+    let clip = |app: &App, id: &str| {
+        let clip = app
+            .world()
+            .get::<bevy::ui::CalculatedClip>(find(app, id).unwrap());
+        clip.cloned()
+    };
+    let of_leak = clip(&app, "d").unwrap();
+    assert!(of_leak.contains_point(Vec2::new(1350.0, 5.0)));
+    assert!(!of_leak.contains_point(Vec2::new(1200.0, 5.0)));
+    assert!(clip(&app, "c").is_none());
+
+    // The mouse is a finger there.
+    let mut go = |window: Entity, y: f32, state: Option<ButtonState>| {
+        let world = app.world_mut();
+        world.write_message(WindowEvent::from(CursorMoved {
+            window,
+            position: Vec2::new(100.0, y),
+            delta: None,
+        }));
+        if let Some(state) = state {
+            world.write_message(WindowEvent::from(MouseButtonInput {
+                button: MouseButton::Left,
+                state,
+                window,
+            }));
+        }
+        app.update();
+        app.update();
+        scrolled(&app, "list")
+    };
+    go(window, 190.0, None);
+    go(window, 190.0, Some(Pressed));
+    go(window, 150.0, None);
+    assert!(go(window, 120.0, None) > 0.0);
+    go(window, 120.0, Some(Released));
+
+    // As it was
+    send(&mut app, "@screen-settings s ~device");
+    for _ in 0..3 {
+        app.update();
+    }
+    assert_eq!(size(&app, "c"), small);
+    let told = output.take_now();
+    assert!(told.contains("x=1280 y=0"), "{told}");
+    assert!(clip(&app, "d").is_none());
+}
+
 #[test]
 fn a_mouse_from_somewhere_else() {
     let (mut app, output) = app_with_output();

@@ -14,7 +14,7 @@ use std::process::ExitCode;
 use std::sync::mpsc::{self, Sender};
 use std::time::Duration;
 
-use byo::screens::{Screens, Wanted};
+use byo::screens::{self, Screen, Screens, Wanted};
 use byo::{Command, Prop};
 use byo_kit::formats::{self, Formats};
 use byo_kit::out::{SharedOut, flag, val};
@@ -35,11 +35,17 @@ const OBJECTS: [(&str, &str, &str); 4] = [
 /// The key in the domain `display` for where screens are, and so on. Each has an object for it.
 const SCREENS: &str = "screens";
 
-/// What this runs on, in the domain `appearance`: `auto`, `desktop` or `phone`. See `PHONES.md`.
+/// What this runs on, in the domain `appearance`: `auto`, `desktop` or `phone`. It is about the main screen. The others have
+/// it in [`SCREENS`]. See `PHONES.md`.
 const DEVICE: &str = "device";
 
 /// Screens whose shorter side is less than that are those of phones.
 const PHONE_WIDTH: f64 = 500.0;
+
+/// What a screen is used as, if nobody has chosen that. There is nothing for a desktop.
+fn usual_device(screen: &Screen) -> Option<&'static str> {
+    (screen.place.width.min(screen.place.height) < PHONE_WIDTH).then_some("phone")
+}
 
 /// Whether Tab goes to buttons and other controls, too
 const NAVIGATION: &str = "keyboard-navigation";
@@ -76,7 +82,7 @@ struct Settings {
     /// What people have decided about each screen
     shown_screens: BTreeMap<String, Vec<Prop>>,
     wishes: BTreeMap<String, Wish>,
-    /// Which screens there are, to know whether this is a phone
+    /// Which screens there are, to know which of them are phones
     screens: Screens,
     changes: u64,
     /// By their names
@@ -229,16 +235,37 @@ impl Settings {
         }
     }
 
+    /// What a screen is used as, or nothing for a desktop. This is the only place that decides it. `wanted` is what someone
+    /// has chosen for it.
+    fn device_of(&self, screen: &Screen, wanted: Option<&Wanted>) -> Option<&'static str> {
+        // Those who only know of one device change this one, so it counts more.
+        let is_main = self.screens.main().is_some_and(|m| m.id == screen.id);
+        let of_main = self.store.get("appearance", DEVICE).filter(|_| is_main);
+        let of_main = of_main.map(|setting| setting.value);
+        let own = wanted.and_then(|w| w.device.clone());
+        for chosen in of_main.into_iter().chain(own) {
+            match screens::device(&chosen) {
+                None if chosen == "desktop" => return None,
+                None => {}
+                device => return device,
+            }
+        }
+        usual_device(screen)
+    }
+
     /// Nobody else has to know that there is something else than a desktop.
     fn show_device(&self, props: &mut Vec<Prop>) {
-        let is_phone = match get(props, DEVICE) {
-            Some("phone") => true,
-            Some("desktop") => false,
-            _ => (self.screens.main())
-                .is_some_and(|s| s.place.width.min(s.place.height) < PHONE_WIDTH),
+        let chosen = self.store.get("display", SCREENS).map(|s| s.value);
+        let chosen = Wanted::parse_all(&chosen.unwrap_or_default());
+        let device = match self.screens.main() {
+            Some(main) => {
+                let own = chosen.iter().rfind(|w| w.name == main.key());
+                self.device_of(main, own)
+            }
+            None => get(props, DEVICE).and_then(screens::device),
         };
         props.retain(|p| p.key() != DEVICE);
-        props.extend(is_phone.then(|| val(DEVICE, "phone")));
+        props.extend(device.map(|d| val(DEVICE, d)));
     }
 
     /// What the theme has to say about the appearance, and its other objects. `own` are the keys that are chosen.
@@ -289,13 +316,31 @@ impl Settings {
 
     fn show_screens(&mut self, text: &str, page: &mut Page) {
         let mut new = BTreeMap::new();
-        for screen in Wanted::parse_all(text) {
+        let mut all = Wanted::parse_all(text);
+        for screen in &self.screens {
+            let own = all.iter().rposition(|w| w.name == screen.key());
+            let device = self.device_of(screen, own.map(|i| &all[i]));
+            let device = device.map(str::to_owned);
+            match own {
+                Some(i) => all[i].device = device,
+                // The compositor has to know it, too.
+                None if device.is_some() => all.push(Wanted {
+                    name: screen.key().to_owned(),
+                    device,
+                    ..Wanted::default()
+                }),
+                None => {}
+            }
+        }
+        for screen in all {
             let mut props = vec![val("name", &*screen.name)];
             if let Some((x, y)) = screen.at {
                 props.extend([val("x", x.to_string()), val("y", y.to_string())]);
             }
             props.extend(screen.scale.map(|s| val("scale", s.to_string())));
             props.extend(screen.is_main.then(|| flag("main")));
+            props.extend(screen.device.map(|d| val(DEVICE, d)));
+            props.extend(screen.cutout.map(|c| val("cutout", c.to_prop())));
             new.insert(format!("screen-{}", screen.name), props);
         }
         for id in self
@@ -657,6 +702,66 @@ mod tests {
         );
         let out = send("-setting a:x .unset dock:s");
         assert!(!out.contains("a:x"), "{out}");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn a_device_for_each_screen() {
+        let folder = std::env::temp_dir().join(format!("byo-each-screen-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        let has = |out: &str, part: &str| assert!(out.contains(part), "no {part} in {out}");
+        // A desktop alone says nothing.
+        let out = send("+screen c:dp-1 width=1000 height=600 main");
+        assert!(
+            !out.contains(" device=") && !out.contains("screen-settings"),
+            "{out}"
+        );
+        let out = send("+screen c:dsi-1 width=390 height=844");
+        has(
+            &out,
+            "+screen-settings screen-dsi-1 name=dsi-1 device=phone",
+        );
+        assert!(!out.contains("+appearance"), "{out}");
+        // The other one is the main one now.
+        let out = send("@screen c:dp-1 ~main @screen c:dsi-1 main");
+        has(&out, "device=phone");
+        assert!(!out.contains("screen-settings"), "{out}");
+
+        send("+setting p:screens domain=display key=screens");
+        let set = |lines: &str| format!(".set p:screens type=list value=\"{lines}\"");
+        let out = send(&set(
+            "dp-1 device=phone\\ndsi-1 device=desktop cutout=130,0,130,40",
+        ));
+        has(&out, "+screen-settings screen-dp-1 name=dp-1 device=phone");
+        has(
+            &out,
+            "+screen-settings screen-dsi-1 name=dsi-1 cutout=\"130 0 130 40\"",
+        );
+        let looks = |out: &str| {
+            let line = out.lines().find(|l| l.starts_with("+appearance look"));
+            line.expect("the main one has changed").to_owned()
+        };
+        assert!(!looks(&out).contains(" device="), "{out}");
+        // What there was before counts for the main one.
+        let out = send(".set settings:look device=phone");
+        has(&out, "name=dsi-1 device=phone cutout=");
+        let out = send(".set settings:look device=auto");
+        assert!(!looks(&out).contains(" device="), "{out}");
+        let out = send(&set("dp-1 device=watch"));
+        has(&out, "+screen-settings screen-dp-1 name=dp-1 device=watch");
+        has(
+            &out,
+            "+screen-settings screen-dsi-1 name=dsi-1 device=phone",
+        );
+        let out = send("-screen c:dsi-1");
+        has(&out, "-screen-settings screen-dsi-1");
+        has(&out, "device=watch");
         std::fs::remove_dir_all(folder).unwrap();
     }
 

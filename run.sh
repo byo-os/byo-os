@@ -4,6 +4,7 @@
 #   ./run.sh             the way it was built last
 #   ./run.sh --release   or --debug, if there are both
 #   ./run.sh --phone     in a window with the size of a phone, see services/PHONES.md
+#   ./run.sh --phone-and-desktop   both at once, in two windows
 #
 # What it is told otherwise goes to the orchestrator.
 set -eu
@@ -14,7 +15,8 @@ phone=
 while :; do
   case ${1:-} in
     --release | --debug) profile=${1#--} && shift ;;
-    --phone) phone=yes && shift ;;
+    --phone) phone="--size 390x844" && shift ;;
+    --phone-and-desktop) phone="--screens phone,desktop" && shift ;;
     *) break ;;
   esac
 done
@@ -39,7 +41,7 @@ if [ -z "${BYO_CONFIG:-}" ]; then
   export BYO_CONFIG
 fi
 if [ -n "$phone" ]; then
-  sed 's/"byo-compositor"/"byo-compositor --size 390x844"/' "$BYO_CONFIG" >"$bin/phone.toml"
+  sed 's/"byo-compositor"/"byo-compositor '"$phone"'"/' "$BYO_CONFIG" >"$bin/phone.toml"
   BYO_CONFIG=$bin/phone.toml
 fi
 exec "$bin/byo-orchestrator" "$@"

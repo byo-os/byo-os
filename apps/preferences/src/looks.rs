@@ -1,11 +1,11 @@
 //! “Appearance”: what everything looks like. It is in the `appearance` object of `byo-settings`.
 
 use byo::Prop;
-use byo_kit::device;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
+use crate::devices;
 use crate::matching;
 use crate::parts::{card, ring, row, select, slider, swatch, switch, wide_row};
 use crate::settings::Settings;
@@ -148,7 +148,9 @@ pub static MADE: [Made; 5] = [
 fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     for (name, label, values) in &MADE {
         // Windows fill the screen there, without any of this.
-        if device::is_phone() && matches!(*name, "titlebars" | "window-animation" | "window-zoom") {
+        if !devices::has_desktop()
+            && matches!(*name, "titlebars" | "window-animation" | "window-zoom")
+        {
             continue;
         }
         let chosen = matching::effective(name, theme, settings);

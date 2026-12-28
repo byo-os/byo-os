@@ -108,10 +108,18 @@ pub fn send(
         return;
     };
     let window = window.unwrap_or(Entity::PLACEHOLDER);
-    let mut at = screens.mouse.unwrap_or_default();
+    let mut at = screens.mouse.unwrap_or_else(|| {
+        let is_apart = screens.is_mouse_apart();
+        screens.onto(Vec2::ZERO, |s| !(is_apart && s.is_phone()))
+    });
     for step in steps {
         let action = match step {
             RemoteStep::Point(..) | RemoteStep::Move(_) => {
+                // Only someone who says where on a phone gets there.
+                let from = match step {
+                    RemoteStep::Move(_) if screens.is_apart() => screens.at(at),
+                    _ => None,
+                };
                 let new = match step {
                     RemoteStep::Point(to, screen) => {
                         let screen = screen.and_then(|id| screens.get(&id));
@@ -121,7 +129,7 @@ pub fn send(
                     RemoteStep::Move(by) => at + by,
                     _ => at,
                 };
-                let new = onto_screens(&screens, new);
+                let new = screens.onto(new, |s| from.is_none_or(|from| s.is_next_to(from)));
                 let delta = new - at;
                 at = new;
                 moves.write(CursorMoved {
@@ -179,17 +187,6 @@ pub fn send(
         };
         inputs.write(PointerInput::new(PointerId::Mouse, location, action));
     }
-}
-
-/// The closest place that is on a screen
-fn onto_screens(screens: &Screens, at: Vec2) -> Vec2 {
-    let Some(screen) = screens.at(at) else {
-        return at;
-    };
-    let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
-    // The edge itself belongs to the next one.
-    let max = min + Vec2::new(screen.width(), screen.height()) - 1.0;
-    at.clamp(min, max.max(min))
 }
 
 #[cfg(test)]

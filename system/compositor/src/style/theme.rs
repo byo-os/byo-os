@@ -1,6 +1,7 @@
 //! Colors by what they are for, such as `bg-surface` and `text-fg`. What they look like depends
 //! on the `appearance` object: dark or light, the accent color, and so on. See `THEME.md`.
 
+use std::cell::Cell;
 use std::sync::Arc;
 
 use bevy::prelude::*;
@@ -18,6 +19,7 @@ use crate::props::types::ByoColor;
 use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::scale::Scale;
+use crate::screens::Screens;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Theme {
@@ -29,7 +31,8 @@ pub struct Theme {
     /// How much larger all text is
     pub text_scale: f32,
     pub has_reduced_motion: bool,
-    /// Everything is for fingers, see `PHONES.md`.
+    /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
+    /// kind of device, see [`on`].
     pub is_phone: bool,
     /// How many pixels of the display one of ours has
     pub density: f32,
@@ -99,9 +102,32 @@ mod shared {
     }
 }
 
-pub use shared::current;
 #[cfg(test)]
 pub use shared::set;
+
+thread_local!(static ON_PHONE: Cell<Option<bool>> = const { Cell::new(None) });
+
+/// The appearance of what is looked at just now, see [`on`]
+pub fn current() -> Theme {
+    let mut theme = shared::current();
+    if let Some(is_phone) = ON_PHONE.get() {
+        theme.is_phone = is_phone;
+    }
+    theme
+}
+
+/// Until this is dropped, [`current`] is about something on a phone or not, whatever the main screen is.
+pub struct On(Option<bool>);
+
+pub fn on(is_phone: Option<bool>) -> On {
+    On(ON_PHONE.replace(is_phone))
+}
+
+impl Drop for On {
+    fn drop(&mut self) {
+        ON_PHONE.set(self.0);
+    }
+}
 
 /// Shades of zinc for dark, light, dark with high contrast, and light with that. 0 is white,
 /// and 1000 black.
@@ -575,7 +601,7 @@ pub struct AppearanceProps {
     pub pointer_shake: Option<String>,
     /// With `off`, what is scrolled stops at its ends, instead of going further and coming back.
     pub overscroll: Option<String>,
-    /// `phone`, or nothing on a desktop
+    /// What the main screen is on, such as `phone`, or nothing if it is a desktop
     pub device: Option<String>,
 }
 
@@ -598,7 +624,7 @@ impl Theme {
             has_contrast: props.contrast.as_deref() == Some("high"),
             text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
-            is_phone: props.device.as_deref() == Some("phone"),
+            is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             density,
             pixel_fonts: match props.pixel_fonts.as_deref() {
                 Some("always") => PixelFonts::Always,
@@ -626,7 +652,7 @@ pub fn update_theme(
     palettes: Query<(&PaletteProps, &Made)>,
     skins: Query<(&SkinProps, &Made)>,
     changed: Query<(), Or<(Changed<PaletteProps>, Changed<SkinProps>)>>,
-    scale: Res<Scale>,
+    (scale, screens): (Res<Scale>, Option<Res<Screens>>),
     mut gone: (
         RemovedComponents<PaletteProps>,
         RemovedComponents<SkinProps>,
@@ -651,10 +677,14 @@ pub fn update_theme(
     }
     let density = scale.drawn;
     let last = sorted(appearances.iter()).last();
-    let theme = match last {
+    let mut theme = match last {
         Some(props) => Theme::new(props, density, look.clone()),
         None => Theme::new(&AppearanceProps::default(), density, look.clone()),
     };
+    // The appearance only says what is there for everyone. Without a screen, nobody else knows.
+    if let Some(main) = screens.as_ref().and_then(|s| s.main()) {
+        theme.is_phone = main.is_phone();
+    }
     if theme == *shown.get_or_insert(DEFAULT) {
         return;
     }

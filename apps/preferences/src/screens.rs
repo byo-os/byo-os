@@ -2,6 +2,8 @@
 //!
 //! The compositor has a `screen` object for each. What people choose is in the setting `screens` of the domain `display`,
 //! with one in each line, also for those that aren't connected now. See `SCREENS.md` of the compositor.
+//!
+//! A phone isn't next to any of the others, so it isn't in the picture of them. What each is used as can be chosen.
 
 use byo::Command;
 use byo::Prop;
@@ -22,6 +24,10 @@ const SETTING: &str = "display-screens";
 
 /// Whether all of them change spaces at the same time, which `byo-windows` reads
 const SPACES: &str = "windows-spaces";
+
+/// What the main one is used as. Those with only one display have it, and it counts more than what is in [`SETTING`].
+const DEVICE: &str = "appearance-device";
+const AUTO: &str = "auto";
 
 /// How large the picture of all of them is
 const CANVAS: (f64, f64) = (300.0, 180.0);
@@ -119,9 +125,7 @@ fn change(all: &mut Vec<Wanted>, key: &str, f: impl FnOnce(&mut Wanted)) {
 
 fn store(all: &[Wanted], settings: &mut Settings, out: &SharedOut) {
     // One without anything says nothing.
-    let all = all
-        .iter()
-        .filter(|w| w.at.is_some() || w.scale.is_some() || w.is_main);
+    let all = all.iter().filter(|w| w.to_string() != w.name);
     let lines: Vec<String> = all.map(Wanted::to_string).collect();
     settings.set_list(SETTING, &lines, out);
 }
@@ -166,6 +170,28 @@ impl Displays {
         self.places.len() > 1
     }
 
+    fn is_phone(&self, key: &str) -> bool {
+        self.screen(key).is_some_and(Screen::is_phone)
+    }
+
+    /// Those that are next to each other, as phones aren't
+    fn arranged(&self) -> Vec<(String, Place)> {
+        let all = self.places.iter().filter(|(key, _)| !self.is_phone(key));
+        all.cloned().collect()
+    }
+
+    /// What someone has chosen to use one as
+    fn device(&self, key: &str, settings: &Settings) -> String {
+        let is_main = self.places.first().is_none_or(|(main, _)| main == key);
+        let of_main = settings.get(DEVICE);
+        if is_main && !matches!(of_main, "" | AUTO) {
+            return of_main.to_owned();
+        }
+        let all = Wanted::parse_all(settings.get(SETTING));
+        let own = all.into_iter().find(|w| w.name == key);
+        own.and_then(|w| w.device).unwrap_or_else(|| AUTO.into())
+    }
+
     /// How large everything should be on one
     fn size(&self, key: &str, settings: &Settings) -> f64 {
         let own = Wanted::parse_all(settings.get(SETTING));
@@ -182,9 +208,15 @@ impl Displays {
     /// Everything about where they are. Without several, there is only something if one can add more.
     pub fn draw(&self, page: &mut Page) {
         if self.has_several() {
-            let note = "Drag displays to arrange them";
-            card_with_note("screens", "Arrangement", note, page, |page| {
-                plain_row("screens-all", page, |page| self.draw_canvas(page));
+            let is_arranged = self.arranged().len() > 1;
+            let (title, note) = match is_arranged {
+                true => ("Arrangement", "Drag displays to arrange them"),
+                false => ("Displays", ""),
+            };
+            card_with_note("screens", title, note, page, |page| {
+                if is_arranged {
+                    plain_row("screens-all", page, |page| self.draw_canvas(page));
+                }
                 row("screens-main-r", "Main display", "", page, |page| {
                     let options: Vec<String> = (self.places.iter())
                         .map(|(key, _)| format!("{key}={}", self.name(key)))
@@ -230,19 +262,51 @@ impl Displays {
         }
     }
 
+    /// Whether each is a phone or not
+    pub fn draw_devices(&self, settings: &Settings, page: &mut Page) {
+        let options = "auto=Automatic\nphone=Phone\ndesktop=Desktop";
+        if !self.has_several() {
+            let key = self.places.first().map_or("", |(key, _)| key);
+            let device = self.device(key, settings);
+            let note = "Phones have a home screen, and apps that fill the screen";
+            card("device", "", page, |page| {
+                row("device-r", "Use as", note, page, |page| {
+                    select(&format!("opt-{DEVICE}"), options, &device, page);
+                });
+            });
+            return;
+        }
+        let note = "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays.";
+        card_with_note("device", "Use as", note, page, |page| {
+            for (i, (key, _)) in self.places.iter().enumerate() {
+                let id = match i {
+                    0 => "device-r".to_owned(),
+                    _ => format!("device-{key}-r"),
+                };
+                row(&id, self.name(key), "", page, |page| {
+                    let device = self.device(key, settings);
+                    select(&format!("screen-device-{key}"), options, &device, page);
+                });
+            }
+        });
+    }
+
     fn name(&self, key: &str) -> &str {
         let name = self.screen(key).map_or("", |s| s.name.as_str());
         if name.is_empty() { "Display" } else { name }
     }
 
     fn draw_canvas(&self, page: &mut Page) {
-        let canvas = Canvas::new(&self.places);
+        let canvas = Canvas::new(&self.arranged());
         let (width, height) = CANVAS;
         let class = format!("w-full flex flex-row justify-center h-[{height}px]");
         page.view("screens-canvas-place", &class, |page| {
             let class = format!("relative shrink-0 w-[{width}px] h-[{height}px] overflow-clip");
             page.view("screens-canvas", &class, |page| {
                 for (i, (key, place)) in self.places.iter().enumerate() {
+                    if self.is_phone(key) {
+                        continue;
+                    }
                     let id = box_id(key);
                     let props = [
                         val("class", canvas.class(place, (0.0, 0.0))),
@@ -293,7 +357,8 @@ impl Displays {
         out: &SharedOut,
     ) -> Option<bool> {
         let key = id.strip_prefix("screen-box-")?;
-        let place = self.places.iter().find(|(k, _)| k == key)?.1;
+        let arranged = self.arranged();
+        let place = arranged.iter().find(|(k, _)| k == key)?.1;
         let side = |name| get(props, name).and_then(|v| v.parse::<f64>().ok());
         let at = (side("client-x")?, side("client-y")?);
         if kind == "pointerdown" {
@@ -310,7 +375,7 @@ impl Displays {
             return Some(false);
         };
         drag.by = (at.0 - drag.from.0, at.1 - drag.from.1);
-        let (by, canvas) = (drag.by, Canvas::new(&self.places));
+        let (by, canvas) = (drag.by, Canvas::new(&arranged));
         if kind != "pointerup" {
             let class = [val("class", canvas.class(&place, by))];
             out.batch(|em| em.patch("view", id, &class));
@@ -324,7 +389,7 @@ impl Displays {
         }
         // It may be where it was before, and nothing else would put it there again.
         if let Some((_, place)) = self.places.iter().find(|(k, _)| k == key) {
-            let class = Canvas::new(&self.places).class(place, (0.0, 0.0));
+            let class = Canvas::new(&self.arranged()).class(place, (0.0, 0.0));
             out.batch(|em| em.patch("view", id, &[val("class", class)]));
         }
         Some(true)
@@ -337,12 +402,16 @@ impl Displays {
         self.settle();
     }
 
-    /// They are next to each other, and the main one begins at 0.
+    /// They are next to each other, and the first one begins at 0.
     fn settle(&mut self) {
-        let mut places: Vec<Place> = self.places.iter().map(|(_, place)| *place).collect();
+        let arranged = self.arranged();
+        let mut places: Vec<Place> = arranged.iter().map(|(_, place)| *place).collect();
         settle(&mut places);
         let zero = places.first().map_or((0.0, 0.0), |p| (p.x, p.y));
-        for ((_, old), new) in self.places.iter_mut().zip(places) {
+        for ((key, _), new) in arranged.iter().zip(places) {
+            let Some((_, old)) = self.places.iter_mut().find(|(k, _)| k == key) else {
+                continue;
+            };
             *old = Place::new(new.x - zero.0, new.y - zero.1, new.width, new.height);
         }
     }
@@ -350,7 +419,7 @@ impl Displays {
     /// Remember where they are.
     fn keep(&self, settings: &mut Settings, out: &SharedOut) {
         let mut all = Wanted::parse_all(settings.get(SETTING));
-        for (key, place) in &self.places {
+        for (key, place) in &self.arranged() {
             change(&mut all, key, |wanted| wanted.at = Some((place.x, place.y)));
         }
         store(&all, settings, out);
@@ -388,13 +457,23 @@ impl Displays {
                 let Some(at) = self.places.iter().position(|(key, _)| key == value) else {
                     return true;
                 };
+                let old = self.places[0].0.clone();
+                let device = self.device(&old, settings);
                 self.places[..=at].rotate_right(1);
                 self.settle();
                 let mut all = Wanted::parse_all(settings.get(SETTING));
+                // What was said about the main one is about that one, and not about the new one.
+                if !matches!(settings.get(DEVICE), "" | AUTO) {
+                    change(&mut all, &old, |wanted| wanted.device = Some(device));
+                    settings.set(DEVICE, AUTO, out);
+                }
                 all.iter_mut().for_each(|wanted| wanted.is_main = false);
                 for (i, (key, place)) in self.places.iter().enumerate() {
+                    let is_phone = self.is_phone(key);
                     change(&mut all, key, |wanted| {
-                        wanted.at = Some((place.x, place.y));
+                        if !is_phone {
+                            wanted.at = Some((place.x, place.y));
+                        }
                         wanted.is_main = i == 0;
                     });
                 }
@@ -402,6 +481,23 @@ impl Displays {
                 return true;
             }
             _ => {}
+        }
+        if kind == "change" && id.strip_prefix("opt-") == Some(DEVICE) {
+            // Whoever keeps the settings changes it, but nothing else may say something about the only one.
+            if let Some((key, _)) = self.places.first() {
+                self.use_as(key, AUTO, settings, out);
+            }
+            return false;
+        }
+        if let Some(key) = id.strip_prefix("screen-device-") {
+            if kind == "change" {
+                let is_main = self.places.first().is_some_and(|(main, _)| main == key);
+                if is_main && !matches!(settings.get(DEVICE), "" | AUTO) {
+                    settings.set(DEVICE, AUTO, out);
+                }
+                self.use_as(key, value, settings, out);
+            }
+            return true;
         }
         let Some(key) = id.strip_prefix("screen-scale-") else {
             return false;
@@ -429,6 +525,16 @@ impl Displays {
             _ => return false,
         }
         true
+    }
+
+    fn use_as(&self, key: &str, device: &str, settings: &mut Settings, out: &SharedOut) {
+        let mut all = Wanted::parse_all(settings.get(SETTING));
+        let old = all.iter().find(|w| w.name == key);
+        let new = Some(device).filter(|d| *d != AUTO).map(str::to_owned);
+        if old.and_then(|w| w.device.clone()) != new {
+            change(&mut all, key, |wanted| wanted.device = new);
+            store(&all, settings, out);
+        }
     }
 
     /// There is one size for all again, as there is only one display.
@@ -541,6 +647,63 @@ mod tests {
         assert!(displays.event("change", "screens-main", &value, &mut settings, &out));
         let wanted = "dp-9 x=5 y=5\ndp-2 x=0 y=0 main\ndp-1 x=-1000 y=0";
         assert_eq!(settings.get(SETTING), wanted);
+    }
+
+    #[test]
+    fn a_phone_among_them() {
+        let (out, take) = test_out();
+        let (mut displays, mut settings) = (two(), Settings::default());
+        let phone =
+            "+screen c:dsi-1 name=Phone x=1564 y=0 width=390 height=844 scale=1 device=phone";
+        assert!(displays.update(&parse(phone).unwrap()[0]));
+        let draw = |displays: &Displays, settings: &Settings| {
+            let mut page = Page::new(());
+            displays.draw(&mut page);
+            displays.draw_devices(settings, &mut page);
+            String::from_utf8(page.commands).unwrap()
+        };
+        let drawn = draw(&displays, &settings);
+        assert!(drawn.contains("+view screen-box-dp-2"), "{drawn}");
+        assert!(!drawn.contains("screen-box-dsi-1"), "{drawn}");
+        assert_eq!(drawn.matches("+select screen-device-").count(), 3);
+        // The others keep their places next to each other if it is the main one.
+        let choose = |to: &str| [val("value", to)];
+        settings.set(DEVICE, "desktop", &out);
+        assert!(displays.event(
+            "change",
+            "screens-main",
+            &choose("dsi-1"),
+            &mut settings,
+            &out
+        ));
+        let wanted = "dp-1 x=0 y=0 device=desktop\ndsi-1 main\ndp-2 x=1000 y=0";
+        assert_eq!(settings.get(SETTING), wanted);
+        assert_eq!(settings.get(DEVICE), AUTO);
+        take();
+        let id = "screen-device-dp-1";
+        assert!(displays.event("change", id, &choose("auto"), &mut settings, &out));
+        let id = "screen-device-dp-2";
+        assert!(displays.event("change", id, &choose("phone"), &mut settings, &out));
+        let wanted = "dp-1 x=0 y=0\ndsi-1 main\ndp-2 x=1000 y=0 device=phone";
+        assert_eq!(settings.get(SETTING), wanted);
+        assert!(take().contains(".set set-display-screens"));
+        // Only one is left to arrange.
+        let phone = parse("@screen c:dp-2 device=phone").unwrap();
+        assert!(displays.update(&phone[0]));
+        let drawn = draw(&displays, &settings);
+        assert!(!drawn.contains("screen-box-"), "{drawn}");
+        assert!(drawn.contains("+select screens-main"), "{drawn}");
+
+        // With only one, there is a setting of its own.
+        for command in parse("-screen c:dp-1 -screen c:dsi-1").unwrap() {
+            displays.update(&command);
+        }
+        let drawn = draw(&displays, &settings);
+        assert!(drawn.contains("+select opt-appearance-device"), "{drawn}");
+        assert!(drawn.contains("value=phone"), "{drawn}");
+        let id = "opt-appearance-device";
+        assert!(!displays.event("change", id, &choose("auto"), &mut settings, &out));
+        assert!(!settings.get(SETTING).contains("device"));
     }
 
     #[test]

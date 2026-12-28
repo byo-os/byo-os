@@ -778,7 +778,7 @@ fn all_pages() {
     );
     for &(page, row, label, _) in &pages::SETTINGS {
         // Only a phone has it.
-        device::set(page == home::NAME);
+        devices::set(page == home::NAME, page != home::NAME);
         let found = Found {
             place: Place::page(page),
             row: Some(row),
@@ -795,7 +795,7 @@ fn all_pages() {
         });
         assert!(is_there, "{page} has no {row}");
     }
-    device::set(false);
+    devices::set(false, true);
     t.send(PERMISSIONS);
     let singles = t.0.singles().into_iter().map(|(place, _)| place);
     let named = PAGES.iter().map(|info| Place::page(info.name));
@@ -1156,7 +1156,8 @@ fn every_page_can_be_reached() {
             assert!(reached.contains(&place.name()), "{place:?} is lost");
         }
     }
-    device::set(false);
+    device::set(WINDOW, false);
+    devices::set(false, true);
 }
 
 #[test]

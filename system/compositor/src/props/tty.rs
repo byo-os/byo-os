@@ -27,6 +27,9 @@ pub struct TtyProps {
     /// How the place where one writes looks: `block`, `outline` or `none`. Programs can choose
     /// another shape than a block.
     pub caret: Option<String>,
+    /// Only whether it is on a phone, for classes such as `phone:text-lg`
+    #[prop(skip)]
+    pub widths: crate::style::breakpoint::Widths,
 }
 
 /// Defaults applied at resolution time.

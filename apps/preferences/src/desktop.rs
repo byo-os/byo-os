@@ -1,11 +1,11 @@
 //! “Desktop”: the wallpaper, and the files on it. `byo-desktop` reads that.
 
 use byo::Prop;
-use byo_kit::device;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
+use crate::devices;
 use crate::parts::{button, card, row, select, swatch, switch, wide_row, with_own};
 use crate::settings::Settings;
 use crate::wallpapers::Wallpapers;
@@ -112,7 +112,7 @@ pub fn draw(settings: &Settings, web: &Wallpapers, page: &mut Page) {
             });
         }
     });
-    if device::is_phone() {
+    if !devices::has_desktop() {
         // There are none on the home screen.
         return;
     }

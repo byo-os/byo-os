@@ -537,3 +537,156 @@ async fn daemon_uses_its_own_controls() {
     let out = recv_byo_raw(&mut comp_rx);
     byo_assert_eq!(out, +view controls:window { +view controls:done-root });
 }
+
+/// All that a daemon was asked since the last time
+fn asked(rx: &mut crate::TrackedUnboundedReceiver<crate::WriteMsg>) -> Vec<String> {
+    let mut all = Vec::new();
+    while let Some(out) = crate::try_recv_byo(rx) {
+        all.extend(out.trim().lines().map(|line| line.trim().to_owned()));
+    }
+    all
+}
+
+/// With a single phone, each control is on it, wherever it is.
+#[tokio::test]
+async fn everything_is_on_the_only_phone() {
+    let mut router = Router::new();
+    let (compositor, _compositor_rx) = mock_process(1, "compositor");
+    let (controls, mut controls_rx) = mock_process(2, "controls");
+    let (app, _app_rx) = mock_process(3, "app");
+    router.add_process(compositor);
+    router.add_process(controls);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "+screen s main device=phone").await;
+    send_byo(&mut router, pid(2), "#claim list,item,button").await;
+    let batch = "+button top +view v { +list l { +item i } }";
+    send_byo(&mut router, pid(3), batch).await;
+    let expected = [
+        "?expand 0 app:top kind=button device=phone",
+        "?expand 1 app:l kind=list device=phone",
+        "?expand 2 app:i kind=item in=app:l device=phone",
+    ];
+    assert_eq!(asked(&mut controls_rx), expected);
+    // What another control is drawn with
+    send_byo(&mut router, pid(2), ".expand 0 { +view a }").await;
+    send_byo(
+        &mut router,
+        pid(2),
+        ".expand 1 { +view b { +button more ::_ {} } }",
+    )
+    .await;
+    let nested = ["?expand 3 controls:more kind=button device=phone"];
+    assert_eq!(asked(&mut controls_rx), nested);
+    for (seq, id) in [(2, "c"), (3, "d")] {
+        let answer = format!(".expand {seq} {{ +view {id} }}");
+        send_byo(&mut router, pid(2), &answer).await;
+    }
+    assert!(asked(&mut controls_rx).is_empty());
+
+    // It becomes a desktop, and all of them are asked for once. The list asks for its own button.
+    send_byo(&mut router, pid(1), "@screen s ~device").await;
+    let expected = [
+        "?expand 4 app:top kind=button",
+        "?expand 5 app:l kind=list",
+        "?expand 6 app:i kind=item in=app:l",
+    ];
+    assert_eq!(asked(&mut controls_rx), expected);
+    send_byo(
+        &mut router,
+        pid(2),
+        ".expand 5 { +view b { +button more ::_ {} } }",
+    )
+    .await;
+    let nested = ["?expand 7 controls:more kind=button"];
+    assert_eq!(asked(&mut controls_rx), nested);
+    for (seq, id) in [(4, "a"), (6, "c"), (7, "d")] {
+        let answer = format!(".expand {seq} {{ +view {id} }}");
+        send_byo(&mut router, pid(2), &answer).await;
+    }
+    assert!(asked(&mut controls_rx).is_empty());
+
+    // A compositor that starts again changes nothing.
+    router
+        .handle(crate::RouterMsg::Disconnected { process: pid(1) })
+        .await;
+    let (compositor, _compositor_rx) = mock_process(4, "compositor");
+    router.add_process(compositor);
+    send_byo(&mut router, pid(4), "+screen s main").await;
+    assert!(asked(&mut controls_rx).is_empty());
+}
+
+/// With several kinds, it depends on what is around something, also in what other daemons draw.
+#[tokio::test]
+async fn what_is_around_says_the_device() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (controls, mut controls_rx) = mock_process(2, "controls");
+    let (windows, mut windows_rx) = mock_process(3, "windows");
+    let (app, _app_rx) = mock_process(4, "app");
+    for process in [compositor, controls, windows, app] {
+        router.add_process(process);
+    }
+    send_byo(
+        &mut router,
+        pid(1),
+        "#observe view +screen a main +screen b device=phone",
+    )
+    .await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    send_byo(&mut router, pid(3), "#claim app-window").await;
+    let batch = "+button x device=phone
+         +button y screen=compositor:b
+         +view v screen=b { +button z +view w device=desktop { +button q } }
+         +view u device=phone { +button r }";
+    send_byo(&mut router, pid(4), batch).await;
+    let expected = [
+        // Without a screen, it is on the main one. It can't say anything else itself.
+        "?expand 0 app:x kind=button",
+        "?expand 1 app:y kind=button device=phone screen=compositor:b",
+        "?expand 2 app:z kind=button device=phone",
+        "?expand 3 app:q kind=button",
+        "?expand 4 app:r kind=button device=phone",
+    ];
+    assert_eq!(asked(&mut controls_rx), expected);
+    for seq in 0..5 {
+        let answer = format!(".expand {seq} {{ +view e{seq} }}");
+        send_byo(&mut router, pid(2), &answer).await;
+    }
+    asked(&mut compositor_rx);
+
+    // The window daemon puts a window on the phone.
+    let window = "+app-window n { +button ok }";
+    send_byo(&mut router, pid(4), window).await;
+    asked(&mut windows_rx);
+    assert_eq!(asked(&mut controls_rx), ["?expand 5 app:ok kind=button"]);
+    send_byo(&mut router, pid(2), ".expand 5 { +view e5 }").await;
+    let root = ".expand 0 { +view root device=phone { +view body { ::_ {} } } }";
+    send_byo(&mut router, pid(3), root).await;
+    // Nobody sees the one for a desktop first.
+    let again = ["?expand 6 app:ok kind=button device=phone"];
+    assert_eq!(asked(&mut controls_rx), again);
+    assert!(asked(&mut compositor_rx).is_empty());
+    let answer = ".expand 6 { +view e5 class=large }";
+    send_byo(&mut router, pid(2), answer).await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    assert!(out.contains("+view controls:e5 class=large"), "{out}");
+    assert_no_message(&mut compositor_rx);
+
+    // It goes to the desktop, with a command of its own, and its content isn't touched otherwise.
+    send_byo(&mut router, pid(3), "@view root ~device").await;
+    let again = ["?expand 7 app:ok kind=button"];
+    assert_eq!(asked(&mut controls_rx), again);
+    assert!(asked(&mut compositor_rx).is_empty());
+    send_byo(&mut router, pid(2), ".expand 7 { +view e5 }").await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    assert!(out.contains("@view windows:root ~device"), "{out}");
+    assert!(out.contains("@view controls:e5 ~class"), "{out}");
+
+    // Something is moved to something else.
+    send_byo(&mut router, pid(4), "@view v { @button x @button r }").await;
+    assert!(asked(&mut controls_rx).is_empty(), "naming moves nothing");
+    send_byo(&mut router, pid(4), "@view w { +button r }").await;
+    assert_eq!(asked(&mut controls_rx), ["?expand 8 app:r kind=button"]);
+    send_byo(&mut router, pid(2), ".expand 8 { +view e4 }").await;
+    assert!(asked(&mut controls_rx).is_empty());
+}

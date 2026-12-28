@@ -3,6 +3,8 @@
 //! The compositor makes a `screen` object for each. All of them show a part of one plane, whose
 //! coordinates are those of events, of `?measure` and of what is at the top level. The main screen
 //! begins at 0, so others can be at negative ones. See `SCREENS.md` of the compositor.
+//!
+//! Each is also of a kind of device, such as a phone, see `DEVICES.md`.
 
 use crate::protocol::{Command, Prop};
 
@@ -21,6 +23,28 @@ const CLOSE: f64 = 1.0;
 /// Screens next to each other share at least so much of their edges, or the pointer can't get from
 /// one to the other.
 const SHARED: f64 = 40.0;
+
+/// How far a phone is from other screens on the plane, as it isn't next to anything
+pub const GAP: f64 = 64.0;
+
+/// What a `device` can be. A desktop has none.
+const DEVICES: [&str; 4] = ["phone", "tablet", "car", "watch"];
+
+/// The name of a device, or nothing if it is a desktop, or something that nobody knows
+pub fn device(name: &str) -> Option<&'static str> {
+    DEVICES.into_iter().find(|d| *d == name)
+}
+
+/// Whether that says what something is on, also if it is a desktop
+pub fn is_device(name: &str) -> bool {
+    name == "desktop" || device(name).is_some()
+}
+
+/// Whether that works like a phone: one window that fills the screen, for fingers. Those that nobody has done anything for
+/// yet are like what comes closest to them.
+pub fn is_phone(device: &str) -> bool {
+    matches!(device, "phone" | "watch")
+}
 
 impl Place {
     pub fn new(x: f64, y: f64, width: f64, height: f64) -> Self {
@@ -52,6 +76,24 @@ impl Place {
             away(y, self.y, self.bottom()),
         );
         x * x + y * y
+    }
+
+    /// It from `x y width height`, with something between these numbers
+    fn parse(text: &str, between: char) -> Option<Self> {
+        let numbers = text.split(between).map(|n| n.trim().parse::<f64>().ok());
+        let numbers: Vec<f64> = numbers.collect::<Option<_>>()?;
+        let is_good = numbers.iter().all(|n| n.is_finite());
+        match numbers[..] {
+            [x, y, width, height] if is_good && width > 0.0 && height > 0.0 => {
+                Some(Self::new(x, y, width, height))
+            }
+            _ => None,
+        }
+    }
+
+    /// The same as a text, as in the prop `cutout`
+    pub fn to_prop(&self) -> String {
+        format!("{} {} {} {}", self.x, self.y, self.width, self.height)
     }
 
     /// How wide and how high what both have in common is, or how far they are from each other if
@@ -131,6 +173,46 @@ pub fn settle(places: &mut [Place]) {
     }
 }
 
+/// The same if some are those of phones: they aren't next to anything, but have a place of their own to the right of the
+/// others, with a [`GAP`]. If the main one is a phone, the others are to the right of that.
+pub fn settle_apart(places: &mut [Place], is_phone: &[bool]) {
+    let is_phone = |i: usize| is_phone.get(i).copied().unwrap_or_default();
+    let (phones, others): (Vec<usize>, Vec<usize>) = (0..places.len()).partition(|i| is_phone(*i));
+    let mut next: Vec<Place> = others.iter().map(|i| places[*i]).collect();
+    settle(&mut next);
+    for (i, place) in others.iter().zip(next) {
+        places[*i] = place;
+    }
+    let mut groups: Vec<Vec<usize>> = phones.into_iter().map(|i| vec![i]).collect();
+    if !others.is_empty() {
+        groups.insert(0, others);
+    }
+    // The one with the main screen stays.
+    if let Some(at) = groups.iter().position(|g| g.contains(&0)) {
+        groups[..=at].rotate_right(1);
+    }
+    let right = |places: &[Place], group: &[usize]| {
+        let all = group.iter().map(|i| places[*i].right());
+        all.fold(f64::NEG_INFINITY, f64::max)
+    };
+    let mut groups = groups.into_iter();
+    let Some(first) = groups.next() else {
+        return;
+    };
+    let mut end = right(places, &first);
+    let top = places[first[0]].y;
+    for group in groups {
+        let left = group.iter().map(|i| places[*i].x);
+        let left = left.fold(f64::INFINITY, f64::min);
+        let by = (end + GAP - left, top - places[group[0]].y);
+        for i in &group {
+            places[*i].x += by.0;
+            places[*i].y += by.1;
+        }
+        end = right(places, &group);
+    }
+}
+
 /// What a `screen` object says
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Screen {
@@ -150,6 +232,10 @@ pub struct Screen {
     pub of: Option<String>,
     /// It is a window, which people can close
     pub is_window: bool,
+    /// What it is on, such as `phone`. There is nothing for a desktop.
+    pub device: Option<String>,
+    /// Where a camera is, in logical pixels on this screen
+    pub cutout: Option<Place>,
 }
 
 impl Screen {
@@ -158,6 +244,10 @@ impl Screen {
         self.id
             .split_once(':')
             .map_or(self.id.as_str(), |(_, id)| id)
+    }
+
+    pub fn is_phone(&self) -> bool {
+        self.device.as_deref().is_some_and(is_phone)
     }
 
     fn set(&mut self, props: &[Prop]) {
@@ -189,6 +279,8 @@ impl Screen {
                 "main" => self.is_main = is_set,
                 "window" => self.is_window = is_set,
                 "of" => self.of = value.map(str::to_owned),
+                "device" => self.device = value.and_then(device).map(str::to_owned),
+                "cutout" => self.cutout = value.and_then(|v| Place::parse(v, ' ')),
                 _ => {}
             }
         }
@@ -196,7 +288,7 @@ impl Screen {
 }
 
 /// What people have decided about a screen, as it is in the setting `screens` of the domain
-/// `display`: `dp-1 x=0 y=0 scale=1.5 main`
+/// `display`: `dp-1 x=0 y=0 scale=1.5 main`, or `dsi-1 device=phone cutout=130,0,130,40`
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Wanted {
     /// The [`key`](Screen::key) of the screen
@@ -206,6 +298,9 @@ pub struct Wanted {
     /// Instead of the one for all
     pub scale: Option<f64>,
     pub is_main: bool,
+    /// What it should be used as: `desktop`, or one of the others. Without it, that depends on its size.
+    pub device: Option<String>,
+    pub cutout: Option<Place>,
 }
 
 impl Wanted {
@@ -217,9 +312,12 @@ impl Wanted {
             return None;
         }
         let words: Vec<&str> = words.collect();
-        let number = |name: &str| {
+        let value = |name: &str| {
             let mut found = words.iter().filter_map(|w| w.split_once('='));
-            let number: f64 = found.find(|(key, _)| *key == name)?.1.parse().ok()?;
+            Some(found.find(|(key, _)| *key == name)?.1)
+        };
+        let number = |name: &str| {
+            let number: f64 = value(name)?.parse().ok()?;
             number.is_finite().then_some(number)
         };
         Some(Self {
@@ -227,6 +325,9 @@ impl Wanted {
             at: number("x").zip(number("y")),
             scale: number("scale").filter(|s| *s > 0.0),
             is_main: words.contains(&"main"),
+            device: value("device").filter(|d| is_device(d)).map(str::to_owned),
+            // There can be no spaces in it here.
+            cutout: value("cutout").and_then(|v| Place::parse(v, ',')),
         })
     }
 
@@ -247,6 +348,12 @@ impl std::fmt::Display for Wanted {
         }
         if self.is_main {
             write!(f, " main")?;
+        }
+        if let Some(device) = &self.device {
+            write!(f, " device={device}")?;
+        }
+        if let Some(cutout) = &self.cutout {
+            write!(f, " cutout={}", cutout.to_prop().replace(' ', ","))?;
         }
         Ok(())
     }
@@ -307,6 +414,12 @@ impl Screens {
 
     pub fn get(&self, id: &str) -> Option<&Screen> {
         self.0.iter().find(|s| s.id == id)
+    }
+
+    /// Whether the screen of that ID is that of a phone. Without one, or if it is gone, it is about the main one.
+    pub fn is_phone(&self, id: Option<&str>) -> bool {
+        let screen = id.and_then(|id| self.get(id)).or_else(|| self.main());
+        screen.is_some_and(Screen::is_phone)
     }
 
     /// The one that shows a point, or the closest one
@@ -395,6 +508,58 @@ mod tests {
     }
 
     #[test]
+    fn phones_are_next_to_nothing() {
+        let phone = Place::new(0.0, 0.0, 400.0, 800.0);
+        let monitor = Place::new(0.0, 0.0, 1000.0, 600.0);
+        let left = Place::new(-800.0, 100.0, 800.0, 600.0);
+        let mut places = [monitor, left, phone, phone];
+        settle_apart(&mut places, &[false, false, true, true]);
+        let right = [(1064.0, 0.0), (1528.0, 0.0)];
+        assert_eq!(at(&places)[..2], [(0.0, 0.0), (-800.0, 100.0)]);
+        assert_eq!(at(&places)[2..], right);
+        // The main one stays where it is, and the others keep their places next to each other.
+        let mut places = [phone, monitor, left];
+        settle_apart(&mut places, &[true, false, false]);
+        assert_eq!(at(&places), [(0.0, 0.0), (1264.0, 0.0), (464.0, 100.0)]);
+        // As if there were no phones
+        let mut places = [monitor, monitor];
+        let mut same = places;
+        settle_apart(&mut places, &[false, false]);
+        settle(&mut same);
+        assert_eq!(places, same);
+        settle_apart(&mut [], &[]);
+    }
+
+    #[test]
+    fn devices() {
+        let mut screens = Screens::default();
+        let commands = "+screen c:a width=390 height=844 main device=phone cutout=\"130 0 130 40\"
+             +screen c:b width=1000 height=600 +screen c:c device=toaster +screen c:d device=watch";
+        for command in parse(commands).unwrap() {
+            assert!(screens.apply(&command));
+        }
+        let is_phone = ["c:a", "c:b", "c:c", "c:d", "c:e"].map(|id| screens.is_phone(Some(id)));
+        assert_eq!(is_phone, [true, false, false, true, true]);
+        assert!(screens.is_phone(None));
+        let cutout = screens.get("c:a").unwrap().cutout.unwrap();
+        assert_eq!(cutout, Place::new(130.0, 0.0, 130.0, 40.0));
+        assert_eq!(cutout.to_prop(), "130 0 130 40");
+        assert_eq!(screens.get("c:c").unwrap().device, None);
+        for command in parse("@screen c:a ~device ~cutout").unwrap() {
+            assert!(screens.apply(&command));
+        }
+        assert!(!screens.is_phone(None) && screens.get("c:a").unwrap().cutout.is_none());
+        assert_eq!(
+            ["tablet", "car", "desktop"].map(super::is_phone),
+            [false; 3]
+        );
+        assert_eq!(
+            ["car", "desktop", "auto"].map(is_device),
+            [true, true, false]
+        );
+    }
+
+    #[test]
     fn objects() {
         let mut screens = Screens::default();
         let commands = parse(
@@ -427,6 +592,13 @@ mod tests {
         assert_eq!(wanted.at, Some((0.0, -1080.5)));
         assert_eq!((wanted.scale, wanted.is_main), (Some(1.5), true));
         assert_eq!(wanted.to_string(), line);
+        let line = "dsi-1 main device=phone cutout=130,0,130,40";
+        let phone = Wanted::parse(line).unwrap();
+        assert_eq!(phone.device.as_deref(), Some("phone"));
+        assert_eq!(phone.cutout, Some(Place::new(130.0, 0.0, 130.0, 40.0)));
+        assert_eq!(phone.to_string(), line);
+        let odd = Wanted::parse("a device=auto cutout=1,2,0,4").unwrap();
+        assert_eq!(odd.to_string(), "a");
         let few = Wanted::parse("screen-2 x=3 scale=-1").unwrap();
         assert_eq!(few.to_string(), "screen-2");
         assert_eq!(

@@ -6,6 +6,7 @@ mod colors;
 mod components;
 mod defaults;
 mod desktop;
+mod devices;
 mod dictionaries;
 mod display;
 mod dock;
@@ -52,6 +53,7 @@ use byo_kit::split::{self, Panes};
 
 use components::Components;
 use defaults::Defaults;
+use devices::Devices;
 use dictionaries::Said;
 use hardware::Hardware;
 use pages::{Found, Info, PAGES, Place};
@@ -67,6 +69,8 @@ use wallpapers::Wallpapers;
 use writing::Writing;
 
 const APP: &str = "org.byo.Preferences";
+
+const WINDOW: &str = "settings";
 
 /// How long something that was looked for is marked, in milliseconds
 const MARKED: &str = "2000";
@@ -115,6 +119,7 @@ struct App {
     /// What the compositor says about it
     display: Domain,
     screens: Displays,
+    devices: Devices,
     /// The pointer was pressed on something that is dragged.
     is_dragged: bool,
     settings: Settings,
@@ -199,6 +204,7 @@ impl App {
             keys: Domain::default(),
             display: Domain::default(),
             screens: Displays::default(),
+            devices: Devices::default(),
             is_dragged: false,
             settings,
             facts: byo_about::facts(),
@@ -239,7 +245,7 @@ impl App {
 
     /// Open the window, or show it if it is there.
     fn open(&mut self, seat: Option<&str>) {
-        let name = "settings";
+        let name = WINDOW;
         if std::mem::replace(&mut self.is_open, true) {
             let seat: Vec<Prop> = seat.map(|s| val("seat", s)).into_iter().collect();
             return self.out.batch(|em| em.message("activate", name, &seat));
@@ -311,7 +317,7 @@ impl App {
     fn is_wide(&self) -> bool {
         match self.width > 0.0 {
             true => self.width >= WIDE,
-            false => !device::is_phone(),
+            false => !device::is_phone(WINDOW),
         }
     }
 
@@ -331,8 +337,8 @@ impl App {
     fn has(&self, page: &str) -> bool {
         match page {
             // Neither of them is there on a phone, nor the other way around.
-            pages::WORKSPACE | "dock" | "windows" | "pointer" if device::is_phone() => false,
-            home::NAME => device::is_phone(),
+            pages::WORKSPACE | "dock" | "windows" | "pointer" if !devices::has_desktop() => false,
+            home::NAME => devices::has_phone(),
             privacy::SANDBOXES => self.privacy.has_sandboxes(),
             writing::NAME => self.writing.is_there(),
             speech::NAME => self.speech.can_read(),
@@ -428,7 +434,7 @@ impl App {
         split::show_in(&mut page, "nav", self.panes());
         self.draw_steps(&place, &title, &mut page);
         // On a phone, the list is all that one sees then, and a tap opens the same page again.
-        let is_only_list = device::is_phone() && !self.is_in_page && self.query.is_empty();
+        let is_only_list = device::is_phone(WINDOW) && !self.is_in_page && self.query.is_empty();
         let chosen = chosen.filter(|_| !is_only_list);
         let chosen = chosen.map_or(String::new(), |i| i.to_string());
         page.patch("source-list", side::LIST, &[val("selected", &*chosen)]);
@@ -585,7 +591,7 @@ impl App {
             "desktop" => desktop::draw(&self.settings, &self.wallpapers, page),
             "display" => {
                 display::draw(&self.display.props, &self.screens, &self.settings, page);
-                home::draw_device(&self.settings, page);
+                self.screens.draw_devices(&self.settings, page);
             }
             home::NAME => home::draw(&self.settings, page),
             "dock" => {
@@ -609,7 +615,7 @@ impl App {
             privacy::SANDBOXES => self.privacy.draw_sandboxes(page),
             programs::NAME => {
                 self.draw_links(name, page);
-                programs::draw_tabs(&self.look.props, &self.settings, page);
+                programs::draw_tabs(&self.settings, page);
                 self.programs.draw(&self.privacy, &self.defaults, page);
             }
             "notifications" => others::draw_notifications(&self.settings, &self.privacy, page),
@@ -624,7 +630,7 @@ impl App {
             "about" => about::draw(&self.facts, page),
             "clock" => {
                 self.hardware.draw_clock(&self.settings, page);
-                if device::is_phone() {
+                if !devices::has_desktop() {
                     parts::card("weeks", "", page, |page| {
                         dock::draw_week("", &self.settings, page);
                     });
@@ -964,6 +970,9 @@ impl App {
                 return false;
             }
             ("configure", "settings") => {
+                if device::configured(WINDOW, props) {
+                    self.draw();
+                }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     let mut page = Page::new(());
@@ -1066,6 +1075,7 @@ impl App {
         let mut has_changed = self.programs.update(&commands);
         has_changed |= byo_kit::formats::is_new(&commands);
         for command in commands {
+            self.devices.update(&command);
             if self.screens.update(&command) {
                 has_changed = true;
                 continue;
@@ -1213,7 +1223,7 @@ impl App {
             self.defaults.refresh(&self.out);
         }
         if has_changed {
-            device::set(get(&self.look.props, "device") == Some("phone"));
+            self.devices.tell(&self.look.props, WINDOW);
             self.draw();
         }
         true

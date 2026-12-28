@@ -295,17 +295,23 @@ fn expansion(id: &str, props: &BTreeMap<String, String>) -> String {
             } else {
                 String::new()
             },
-            if has("d") {
+            if has("d") || has("device") {
                 format!("+text {x}-second")
             } else {
                 String::new()
             },
         ),
         // Slots with fallbacks that come and go and move, and a nested control.
+        // What is in it can be on something else.
         "dialog" => {
+            let device = match label {
+                "3" | "4" => " device=phone",
+                "5" => " device=desktop",
+                _ => "",
+            };
             let header = format!("::header {{ +text {x}-hdr content='{label}' }}");
             format!(
-                "+view {x}-r {{ {} +view {x}-body {{ {} ::_ {{}} }} {} }}",
+                "+view {x}-r{device} {{ {} +view {x}-body {{ {} ::_ {{}} }} {} }}",
                 if has("b") { "" } else { &header },
                 if has("b") && has("c") { &header } else { "" },
                 if has("d") {
@@ -357,6 +363,13 @@ impl Rng {
                 }
                 _ => {}
             }
+        }
+        match self.below(16) {
+            0 => {
+                let _ = write!(out, " device={}", self.pick(&["phone", "desktop", "x"]));
+            }
+            1 if removals => out.push_str(" ~device"),
+            _ => {}
         }
     }
 
@@ -438,6 +451,16 @@ async fn run(seed: u64, steps: u64) -> Result<(), String> {
                 let index = rng.below(world.asked.len() as u64) as usize;
                 let _ = writeln!(log, "answer {:?}", world.asked[index]);
                 world.answer(index).await;
+            }
+            10 => {
+                let id = rng.below(2);
+                let device = rng.pick(&["", " device=phone", " device=phone main"]);
+                let payload = match rng.below(4) {
+                    0 => format!("-screen s{id}"),
+                    _ => format!("+screen s{id}{device}"),
+                };
+                let _ = writeln!(log, "{payload}");
+                world.app(APPS[1], &payload).await;
             }
             _ => {
                 let app = APPS[(rng.below(4) == 0) as usize];

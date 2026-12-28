@@ -27,6 +27,8 @@ const SKIN_IMAGE: &str = "skin-image-";
 /// with `dark:bg-black`, there is `bg-black` only in the dark, and `md:flex` needs enough space. For
 /// one like `skin-button`, there are those that it stands for.
 pub fn applicable(class_str: &str, widths: Widths, mut apply: impl FnMut(&str)) {
+    // Sizes and so on depend on what it is on, too.
+    let _on = super::theme::on(widths.is_phone);
     let theme = super::theme::current();
     for class in class_str.split_whitespace() {
         let Some(class) = without_variants(class, &theme, widths) else {
@@ -1624,7 +1626,7 @@ fn arbitrary_or(value: &str, other: impl Fn(&str) -> Option<f32>) -> Option<f32>
     arbitrary(value).or_else(|| other(value).filter(|v| v.is_finite()))
 }
 
-/// Apply transform + PBR shorthand classes for windows and layers.
+/// Apply transform + PBR shorthand classes for windows and layers. They are in 3D space, and as on the main screen.
 pub fn apply_transform_classes(style: &mut TransformStyle, class_str: &str) {
     applicable(class_str, Widths::default(), |class| {
         apply_transform_class(style, class);
@@ -2173,9 +2175,9 @@ pub struct TtyClassProps {
 ///
 /// View-layout classes (flex, bg, border, etc.) are ignored here —
 /// they are handled separately by [`apply_classes`].
-pub fn apply_tty_classes(class_str: &str) -> TtyClassProps {
+pub fn apply_tty_classes(class_str: &str, widths: Widths) -> TtyClassProps {
     let mut props = TtyClassProps::default();
-    applicable(class_str, Widths::default(), |class| {
+    applicable(class_str, widths, |class| {
         if let Some(rest) = class.strip_prefix("text-") {
             if let Some(size) = super::theme::current().text_size(rest) {
                 props.font_size = Some(size);

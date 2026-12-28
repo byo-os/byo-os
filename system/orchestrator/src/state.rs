@@ -21,6 +21,7 @@ use indexmap::{IndexMap, IndexSet};
 use byo::protocol::{ANON, Command, Prop};
 use byo::tree::{PropValue, arrange_children, props_to_map};
 
+use crate::device::{Device, said_by};
 use crate::id::{QualifiedId, anonymous_expansion_id, anonymous_id};
 use crate::process::ProcessId;
 
@@ -54,6 +55,8 @@ impl Kind {
 pub struct Expansion {
     pub daemon: ProcessId,
     pub roots: Vec<QualifiedId>,
+    /// What the daemon thinks that the object is on
+    pub device: Device,
 }
 
 #[derive(Debug, Clone)]
@@ -80,7 +83,7 @@ pub enum Touch {
 }
 
 /// An object that was removed from the tree.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Removed {
     pub id: QualifiedId,
     pub kind: Kind,
@@ -105,6 +108,16 @@ pub struct Changes {
 impl Changes {
     pub fn is_empty(&self) -> bool {
         self.structure.is_empty() && self.touched.is_empty() && self.removed.is_empty()
+    }
+
+    /// Add what has happened after that.
+    pub fn merge(&mut self, later: &Self) {
+        self.structure.extend(later.structure.iter().cloned());
+        for (id, touch) in &later.touched {
+            self.touch(id, touch.clone());
+        }
+        self.created.extend(later.created.iter().cloned());
+        self.removed.extend(later.removed.iter().cloned());
     }
 
     fn touch(&mut self, id: &QualifiedId, touch: Touch) {
@@ -170,6 +183,9 @@ pub struct ObjectTree {
     /// What was in an expansion and is gone, more or less the oldest first. A daemon may draw a control once more
     /// before it knows that nobody has it any longer. That would be on the desktop then.
     drawn: IndexSet<QualifiedId>,
+    /// Those of the type `screen`, and those that say what they are on
+    screens: IndexSet<QualifiedId>,
+    saying_device: HashSet<QualifiedId>,
 }
 
 /// How many of those are remembered. The next few moments count, so that is plenty.
@@ -205,6 +221,39 @@ impl ObjectTree {
         &self.roots
     }
 
+    pub fn screens(&self) -> impl Iterator<Item = (&QualifiedId, &Object)> {
+        let all = self.screens.iter();
+        all.filter_map(|id| Some((id, self.objects.get(id)?)))
+    }
+
+    /// Those that say what they and all that is in them are on
+    pub fn saying_device(&self) -> impl Iterator<Item = &Object> {
+        self.saying_device.iter().filter_map(|id| self.get(id))
+    }
+
+    /// Note whether an object whose props have changed is one of these.
+    fn note_device(&mut self, id: &QualifiedId) {
+        let Some(object) = self.objects.get(id) else {
+            return;
+        };
+        if object.kind.as_type() == Some("screen") {
+            self.screens.insert(id.clone());
+        }
+        if said_by(object).is_some() {
+            self.saying_device.insert(id.clone());
+        } else {
+            self.saying_device.remove(id);
+        }
+    }
+
+    /// Remember what a daemon was told that an object is on.
+    pub fn set_device(&mut self, id: &QualifiedId, device: Device) {
+        let object = self.objects.get_mut(id);
+        if let Some(expansion) = object.and_then(|o| o.expansion.as_mut()) {
+            expansion.device = device;
+        }
+    }
+
     /// The types of all objects that observers may see differently after these changes: those that
     /// changed, and all that is in something whose children did. What is somewhere else isn't among
     /// them, so whoever observes none of them has nothing to update.
@@ -216,8 +265,35 @@ impl ObjectTree {
             .filter_map(Kind::as_type)
             .collect();
 
+        let region = self.region(changes, &[]);
+        let region = region.into_iter().filter_map(|id| self.objects.get(id));
+        kinds.extend(region.filter_map(|o| o.kind.as_type()));
+        kinds
+    }
+
+    /// The objects at the top level that these changes are in
+    pub fn tops(&self, changes: &Changes) -> HashSet<QualifiedId> {
+        let ids = changes.structure.iter().flatten().chain(&changes.created);
+        let ids = ids.chain(changes.touched.keys());
+        let top = |id: &QualifiedId| {
+            let mut id = self.objects.get_key_value(id)?.0;
+            while let Some(parent) = &self.objects.get(id)?.parent {
+                id = parent;
+            }
+            Some(id.clone())
+        };
+        ids.filter_map(top).collect()
+    }
+
+    /// All that is in something whose children have changed, or in one of `others`, as observers see it
+    pub fn region<'a>(
+        &'a self,
+        changes: &'a Changes,
+        others: &[&'a QualifiedId],
+    ) -> HashSet<&'a QualifiedId> {
         let mut stack: Vec<&QualifiedId> = Vec::new();
-        for id in changes.structure.iter().flatten().chain(&changes.created) {
+        let changed = changes.structure.iter().flatten().chain(&changes.created);
+        for id in changed.chain(others.iter().copied()) {
             let Some(obj) = self.objects.get(id) else {
                 continue;
             };
@@ -235,15 +311,23 @@ impl ObjectTree {
                 continue;
             };
             match &obj.kind {
-                Kind::Type(name) => {
-                    kinds.insert(name);
-                }
+                Kind::Type(_) => {}
                 Kind::Slot(_) => stack.extend(&obj.scope),
             }
             stack.extend(&obj.children);
             stack.extend(obj.expansion.iter().flat_map(|e| &e.roots));
         }
-        kinds
+        seen
+    }
+
+    /// The object whose content replaces a placeholder's fallback, if any.
+    pub fn filled_by<'t>(&'t self, id: &QualifiedId, slot: &'t Object) -> Option<&'t QualifiedId> {
+        let Kind::Slot(name) = &slot.kind else {
+            return None;
+        };
+        let source = slot.scope.as_ref()?;
+        let is_filled = !self.slot_content(source, name).is_empty();
+        (is_filled && self.placeholder(source, name) == Some(id)).then_some(source)
     }
 
     // -- Applying commands ----------------------------------------------------
@@ -469,6 +553,7 @@ impl ObjectTree {
                 .as_ref()
                 .map(|e| e.roots.clone())
                 .unwrap_or_default(),
+            device: previous.as_ref().and_then(|e| e.device),
         });
         if previous.is_none_or(|e| e.daemon != author.pid) {
             changes.structure.insert(Some(source.clone()));
@@ -597,6 +682,7 @@ impl ObjectTree {
             obj.props = props;
             if !changed.is_empty() {
                 changes.touch(id, Touch::Patch(changed));
+                self.note_device(id);
             }
             return true;
         }
@@ -749,6 +835,7 @@ impl ObjectTree {
                 self.objects.get_mut(id).unwrap().scope = scope.cloned();
                 self.attach(id, parent, usize::MAX, changes);
             }
+            self.note_device(id);
             return Some(moved);
         }
 
@@ -766,6 +853,7 @@ impl ObjectTree {
         );
         // Keeping the order would move thousands of others, for each item of a list that comes back.
         self.drawn.swap_remove(id);
+        self.note_device(id);
         changes.created.push(id.clone());
         match place {
             Some((old_parent, index)) => {
@@ -785,6 +873,7 @@ impl ObjectTree {
         if !props.is_empty() {
             let names = props.iter().map(|p| p.key().to_string()).collect();
             changes.touch(id, Touch::Patch(names));
+            self.note_device(id);
         }
     }
 
@@ -803,6 +892,8 @@ impl ObjectTree {
             let daemon = obj.expansion.as_ref().map(|e| e.daemon);
             stack.extend(obj.expansion.into_iter().flat_map(|e| e.roots).rev());
             changes.touched.shift_remove(&id);
+            self.screens.shift_remove(&id);
+            self.saying_device.remove(&id);
             if obj.scope.is_some() && matches!(obj.kind, Kind::Type(_)) {
                 self.drawn.insert(id.clone());
             }

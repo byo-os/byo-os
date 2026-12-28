@@ -1,5 +1,5 @@
-//! What only a phone has, or what decides whether something is one: the home screen, the keyboard on the screen, and the
-//! device itself. See `services/PHONES.md`.
+//! What only a phone has: the home screen, and the keyboard on the screen. What a display is used as is in `screens.rs`.
+//! See `services/PHONES.md`.
 
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
@@ -29,18 +29,6 @@ const LAYOUTS: [(&str, &str); 12] = [
 ];
 
 const AUTO: &str = "auto";
-
-/// Whether everything is as on a phone, on the page “Display”
-pub fn draw_device(settings: &Settings, page: &mut Page) {
-    let note = "Phones have a home screen, and apps that fill the screen";
-    card("device", "", page, |page| {
-        row("device-r", "Device", note, page, |page| {
-            let options = "auto=Automatic\ndesktop=Desktop\nphone=Phone";
-            let device = settings.get("appearance-device");
-            select("opt-appearance-device", options, device, page);
-        });
-    });
-}
 
 /// The page “Home Screen”
 pub fn draw(settings: &Settings, page: &mut Page) {

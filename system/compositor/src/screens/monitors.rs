@@ -13,9 +13,10 @@ use crate::wake::Waker;
 #[derive(Resource)]
 pub struct FollowsMonitors;
 
-/// Open as many windows at the start. Each is a screen.
+/// Open a window for each of these at the start, of this size, if it is a certain one. Each is a screen. The first one is
+/// there already.
 #[derive(Resource)]
-pub struct StartScreens(pub usize);
+pub struct StartScreens(pub Vec<Option<(u32, u32)>>);
 
 /// Which monitor a window fills
 #[derive(Component, Clone, Debug, PartialEq)]
@@ -79,8 +80,8 @@ pub fn open_and_close(
         let mut count = windows.iter().len();
         if let Some(start) = start {
             commands.remove_resource::<StartScreens>();
-            for number in count + 1..=start.0.min(MOST) {
-                commands.spawn(window(number));
+            for (i, size) in start.0.iter().enumerate().take(MOST).skip(count) {
+                commands.spawn(sized(window(i + 1), *size));
             }
             return;
         }
@@ -189,18 +190,47 @@ pub fn open_and_close(
 
 /// The windows that there are when the app starts. Someone may want one of a certain size.
 pub fn first_window(is_full: bool, size: Option<(u32, u32)>) -> Window {
-    let mut window = match is_full {
+    let window = match is_full {
         true => full_window(MonitorSelection::Current),
         false => window(1),
     };
+    sized(window, size)
+}
+
+fn sized(mut window: Window, size: Option<(u32, u32)>) -> Window {
     if let Some(size) = size {
         window.resolution = size.into();
     }
     window
 }
 
+/// The size of the window for a phone, in logical pixels
+const PHONE: (u32, u32) = (390, 844);
+
+/// The sizes of the windows for `--screens 2`, or `--screens phone,desktop`, and `--size 390x844`, which is for the phone if
+/// there is one, or else for the first one
+pub fn wanted_windows(args: &[String]) -> Vec<Option<(u32, u32)>> {
+    let at = args.iter().position(|arg| arg == "--screens");
+    let wanted = at.and_then(|at| args.get(at + 1));
+    let wanted = wanted.map_or("1", String::as_str);
+    let size = wanted_size(args);
+    if let Ok(count) = wanted.parse::<usize>() {
+        let mut all = vec![None; count.clamp(1, MOST)];
+        all[0] = size;
+        return all;
+    }
+    let is_phone = |name: &str| byo::screens::is_phone(name.trim());
+    let names = || wanted.split(',').take(MOST);
+    let mut all: Vec<_> = names().map(|n| is_phone(n).then_some(PHONE)).collect();
+    if size.is_some() {
+        let at = names().position(is_phone).unwrap_or(0);
+        all[at] = size;
+    }
+    all
+}
+
 /// `--size 390x844`, in logical pixels
-pub fn wanted_size(args: &[String]) -> Option<(u32, u32)> {
+fn wanted_size(args: &[String]) -> Option<(u32, u32)> {
     let at = args.iter().position(|arg| arg == "--size")?;
     let (width, height) = args.get(at + 1)?.split_once('x')?;
     let read = |text: &str| Some(text.parse::<u32>().ok()?.clamp(200, 8192));
@@ -316,7 +346,7 @@ mod tests {
             let mut windows = app.world_mut().query::<&Window>();
             windows.iter(app.world()).count()
         };
-        app.insert_resource(StartScreens(2));
+        app.insert_resource(StartScreens(vec![None; 2]));
         app.update();
         assert_eq!(count(&mut app), 2);
         app.world_mut().resource_mut::<Screens>().wishes = vec![Wish::Add];
@@ -324,5 +354,37 @@ mod tests {
         assert_eq!(count(&mut app), 3);
         app.update();
         assert_eq!(count(&mut app), 3);
+    }
+
+    #[test]
+    fn windows_for_phones() {
+        let wanted = |text: &str| {
+            let args: Vec<String> = text.split(' ').map(str::to_owned).collect();
+            wanted_windows(&args)
+        };
+        let phone = Some(PHONE);
+        assert_eq!(wanted("--fullscreen"), [None]);
+        assert_eq!(wanted("--size 400x700"), [Some((400, 700))]);
+        assert_eq!(
+            wanted("--screens 2 --size 400x700"),
+            [Some((400, 700)), None]
+        );
+        assert_eq!(wanted("--screens 0"), [None]);
+        assert_eq!(wanted("--screens phone,desktop"), [phone, None]);
+        assert_eq!(wanted("--screens desktop,phone"), [None, phone]);
+        assert_eq!(wanted("--screens phone"), [phone]);
+        let sized = wanted("--screens desktop,phone --size 360x640");
+        assert_eq!(sized, [None, Some((360, 640))]);
+
+        let mut app = app();
+        app.insert_resource(StartScreens(wanted("--screens desktop,phone")));
+        app.update();
+        let mut windows = app.world_mut().query::<&Window>();
+        let mut sizes: Vec<_> = windows
+            .iter(app.world())
+            .map(|w| w.physical_size())
+            .collect();
+        sizes.sort_by_key(|s| s.x);
+        assert_eq!(sizes, [UVec2::new(390, 844), UVec2::new(1280, 720)]);
     }
 }

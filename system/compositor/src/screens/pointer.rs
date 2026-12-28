@@ -9,13 +9,14 @@ use bevy::prelude::*;
 use bevy::ui::{CalculatedClip, ComputedUiTargetCamera, UiGlobalTransform, UiStack};
 use bevy::window::{PrimaryWindow, WindowRef};
 
-use super::Screens;
+use super::{FollowsMonitors, Screen, Screens};
 
 /// First system: put what pointers do, and where they are, on the plane.
 pub fn to_plane(
     mut screens: ResMut<Screens>,
     windows: Query<&Window>,
     primary: Query<Entity, With<PrimaryWindow>>,
+    follows: Option<Res<FollowsMonitors>>,
     mut inputs: MessageMutator<PointerInput>,
     mut pointers: Query<(&PointerId, &mut PointerLocation)>,
 ) {
@@ -25,12 +26,23 @@ pub fn to_plane(
     let target = screens
         .plane()
         .map(|plane| NormalizedRenderTarget::Image(plane.target()));
-    let place = |screens: &Screens, location: &Location| {
+    // The phone in someone's hand has fingers, and the mouse belongs to the monitors. If each screen is a window of another
+    // desktop, there is one mouse for all of them.
+    let is_apart = follows.is_some() && screens.is_mouse_apart();
+    let place = |screens: &Screens, location: &Location, is_mouse: bool| {
         let NormalizedRenderTarget::Window(window) = &location.target else {
             return None;
         };
         let scale = windows.get(window.entity()).ok()?.scale_factor();
-        screens.from_window(window.entity(), location.position * scale)
+        let at = location.position * scale;
+        if !is_mouse || !is_apart {
+            return screens.from_window(window.entity(), at, |_| true);
+        }
+        let is_desktop = |s: &Screen| !s.is_phone();
+        let new = screens.from_window(window.entity(), at, is_desktop);
+        // It is in the window of the phone.
+        let new = new.or(screens.mouse).unwrap_or_default();
+        Some(screens.onto(new, is_desktop))
     };
 
     for input in inputs.read() {
@@ -41,7 +53,7 @@ pub fn to_plane(
             Some(_) if is_mouse && !matches!(input.action, PointerAction::Move { .. }) => {
                 screens.mouse
             }
-            Some(_) => place(screens, &input.location),
+            Some(_) => place(screens, &input.location, is_mouse),
         };
         if let (Some(new), PointerId::Touch(id)) = (new, input.pointer_id) {
             screens.fingers.insert(id, new - input.location.position);
@@ -63,13 +75,13 @@ pub fn to_plane(
 
     // Those that don't move have to be right, too, if the number of screens or their size has
     // changed, as well as new fingers.
-    for (_, mut pointer) in &mut pointers {
+    for (id, mut pointer) in &mut pointers {
         let Some(location) = &mut pointer.bypass_change_detection().location else {
             continue;
         };
         match (&target, &location.target) {
             (Some(target), NormalizedRenderTarget::Window(_)) => {
-                if let Some(new) = place(screens, location) {
+                if let Some(new) = place(screens, location, *id == PointerId::Mouse) {
                     location.position = new;
                     location.target = target.clone();
                 }

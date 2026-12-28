@@ -389,7 +389,7 @@ impl View {
         let Some(obj) = tree.get(id) else { return };
         match &obj.kind {
             Kind::Slot(name) if tree.is_placeholder(obj) => {
-                if let Some(source) = self.filled_by(tree, id, obj) {
+                if let Some(source) = tree.filled_by(id, obj) {
                     for child in tree.slot_content(source, name) {
                         self.flatten(tree, child, out);
                     }
@@ -411,21 +411,6 @@ impl View {
         for child in &obj.children {
             self.flatten(tree, child, out);
         }
-    }
-
-    /// The object whose content replaces a placeholder's fallback, if any.
-    fn filled_by<'t>(
-        &self,
-        tree: &'t ObjectTree,
-        id: &QualifiedId,
-        slot: &'t Object,
-    ) -> Option<&'t QualifiedId> {
-        let Kind::Slot(name) = &slot.kind else {
-            return None;
-        };
-        let source = slot.scope.as_ref()?;
-        (!tree.slot_content(source, name).is_empty() && tree.placeholder(source, name) == Some(id))
-            .then_some(source)
     }
 
     /// Find the observed object under which a change to `id`'s children shows.
@@ -463,7 +448,7 @@ impl View {
             }
             if let Kind::Slot(_) = parent.kind
                 && tree.is_placeholder(parent)
-                && self.filled_by(tree, parent_id, parent).is_some()
+                && tree.filled_by(parent_id, parent).is_some()
             {
                 return Anchor::Hidden; // Unused fallback.
             }

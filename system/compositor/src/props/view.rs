@@ -146,7 +146,9 @@ pub struct ViewProps {
     pub safe_corners: Option<String>,
     #[prop(skip)]
     pub safe: crate::style::safe::SafeArea,
-    /// How much space there is around it, for classes such as `md:flex`
+    /// What it and all that is in it is on, such as `phone`, or `desktop`, unless it is as its screen
+    pub device: Option<String>,
+    /// How much space there is around it, for classes such as `md:flex`, and whether it is on a phone
     #[prop(skip)]
     pub widths: crate::style::breakpoint::Widths,
     // Box shadow
