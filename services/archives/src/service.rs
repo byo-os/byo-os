@@ -77,6 +77,12 @@ struct Mounts {
     all: BTreeMap<PathBuf, (String, Vec<Prop>)>,
 }
 
+/// Says how many things couldn't be copied, if there are any
+fn left_out_prop(count: u64) -> Vec<Prop> {
+    let prop = (count > 0).then(|| val("left-out", count.to_string()));
+    prop.into_iter().collect()
+}
+
 impl Service {
     pub fn new(store: Store, out: SharedOut, watch: Sender<Watch>) -> Self {
         Self {
@@ -290,10 +296,7 @@ impl Service {
                 }
             }
         }
-        Ok(match left_out {
-            0 => Vec::new(),
-            count => vec![val("left-out", count.to_string())],
-        })
+        Ok(left_out_prop(left_out))
     }
 
     // -- Changing -----------------------------------------------------------------
@@ -319,12 +322,12 @@ impl Service {
     }
 
     fn edit(&self, path: &Path, edit: &Edit, job: &mut Job) -> Result<Vec<Prop>> {
-        {
+        let left_out = {
             let _editing = lock(&self.editing);
-            edit::edit(path, edit, job)?;
-        }
+            edit::edit(path, edit, job)?
+        };
         self.show_mounts();
-        Ok(Vec::new())
+        Ok(left_out_prop(left_out))
     }
 
     // -- What is shown ------------------------------------------------------------

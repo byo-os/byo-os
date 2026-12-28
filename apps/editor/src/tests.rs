@@ -395,6 +395,19 @@ fn others_change_the_file() {
 }
 
 #[test]
+fn typing_while_the_file_is_loaded_again() {
+    let mut t = Test::new("typing");
+    let path = t.file("a.txt", "old");
+    t.open(&path);
+    let n = t.only();
+    t.file("a.txt", "newer");
+    t.editor.reload(n);
+    let out = t.send(&format!("!input 0 text{n}-0 value=mine"));
+    has(&out, "to the saved version?");
+    has_not(&out, "-text-field");
+}
+
+#[test]
 fn what_can_not_be_saved() {
     let mut t = Test::new("lost");
     let rtf = "{\\rtf1 a{\\pict 00}\\qc b}";

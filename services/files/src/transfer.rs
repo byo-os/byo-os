@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::folder::Entry;
-use crate::ops::{self, Done, Job, Progress};
+use crate::ops::{self, Done, Job, Progress, Seen};
 use crate::place;
 use crate::sources::{Asker, Failure, Scratch, Sources, Who, batches};
 
@@ -282,7 +282,7 @@ impl Work<'_> {
         let names: Vec<String> = files.iter().map(|f| place::name_of(f)).collect();
         let folders: Vec<bool> = files.iter().map(|f| f.is_dir()).collect();
         let names = self.free_names(&names, &folders, to)?;
-        self.asker.write(files, &names, to)?;
+        self.left_out += self.asker.write(files, &names, to)?;
         self.done.made.extend(names.iter().map(|n| to.join(n)));
         self.done.changed.push(to.to_owned());
         Ok(())
@@ -321,16 +321,39 @@ impl Work<'_> {
             self.must(place, "remove")?;
         }
         self.copy(&places, to)?;
-        self.remove(&places)?;
+        // What wasn't copied would be gone.
+        match self.left_out {
+            0 => self.remove(&places)?,
+            _ => self.keep_originals(),
+        }
         if place::is_local(to) {
             return self.on_disk(files, |files| Job::Move(files, to.to_owned()));
         }
+        let before = self.left_out;
+        let seen: Vec<Seen> = files
+            .iter()
+            .map(|f| Seen::of(f))
+            .collect::<io::Result<_>>()?;
         self.copy_in(&files, to)?;
+        if self.left_out > before {
+            self.keep_originals();
+            return Ok(());
+        }
+        for (file, seen) in files.iter().zip(seen) {
+            seen.check(file)
+                .map_err(|e| Failure::with("failed", format!("“{}”: {e}", place::name_of(file))))?;
+        }
         // They are safe now.
         let made = std::mem::take(&mut self.done.made);
         let result = self.on_disk(files, Job::Delete);
         self.done.made = made;
         result
+    }
+
+    /// Some of it couldn't be copied, so it is a copy and not a move.
+    fn keep_originals(&mut self) {
+        let text = "Some items couldn’t be copied, so the originals were kept";
+        self.done.note = Some(text.to_owned());
     }
 
     /// Another name or folder in the same source
@@ -356,9 +379,18 @@ impl Work<'_> {
                 .change(std::slice::from_ref(&from), &names, folder)?;
         } else {
             let scratch = Scratch::new()?;
-            self.left_out += self.asker.read(std::slice::from_ref(&from), &scratch.0)?;
+            let left_out = self.asker.read(std::slice::from_ref(&from), &scratch.0)?;
+            if left_out > 0 {
+                let text = "It contains items that can’t be copied";
+                return Err(Failure::with("failed", text));
+            }
             let copy = scratch.0.join(place::name_of(&from));
-            self.asker.write(&[copy], &names, folder)?;
+            if self.asker.write(&[copy], &names, folder)? > 0 {
+                self.done.made.push(folder.join(&names[0]));
+                self.done.changed.push(folder.to_owned());
+                self.keep_originals();
+                return Ok(());
+            }
             self.asker.remove(std::slice::from_ref(&from))?;
         }
         let new = folder.join(&names[0]);

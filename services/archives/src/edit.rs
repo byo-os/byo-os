@@ -67,7 +67,8 @@ impl Unfinished {
     }
 }
 
-pub fn edit(path: &Path, edit: &Edit, job: &mut Job) -> Result {
+/// Returns how many things were left out.
+pub fn edit(path: &Path, edit: &Edit, job: &mut Job) -> Result<u64> {
     // The archive can be a link to one that is elsewhere, which stays a link.
     let path = &path.canonicalize()?;
     let stamp = Stamp::of(path)?;
@@ -75,9 +76,9 @@ pub fn edit(path: &Path, edit: &Edit, job: &mut Job) -> Result {
     let mut old = entries(&mut archive)?;
     let mut folders = apply(&mut old, edit)?;
     let (unfinished, file) = Unfinished::next_to(path)?;
-    let new: Vec<Item> = match edit {
+    let (new, left_out): (Vec<Item>, u64) = match edit {
         Edit::Write(files) => items(files, &[path, &unfinished.0], job)?,
-        _ => Vec::new(),
+        _ => (Vec::new(), 0),
     };
     // Folders that would be gone with the last thing in them
     let is_there = |folder: &Parts| {
@@ -113,7 +114,7 @@ pub fn edit(path: &Path, edit: &Edit, job: &mut Job) -> Result {
         return Err(Trouble::with("failed", text));
     }
     fs::rename(&unfinished.0, path)?;
-    Ok(())
+    Ok(left_out)
 }
 
 /// What is in it now. Of several with the same name, only the last one can be seen, and the others

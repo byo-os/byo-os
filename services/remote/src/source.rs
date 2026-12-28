@@ -283,8 +283,9 @@ impl Source {
                 let (sftp, folder) = self.find(text("to"))?;
                 let sizes = files.iter().map(|(from, _)| size_here(Path::new(from), 0));
                 job.total = Some(sizes.sum());
+                let mut left_out = 0;
                 for (from, name) in files {
-                    copy_there(
+                    left_out += copy_there(
                         &sftp,
                         Path::new(&from),
                         &place::join(&folder, &name),
@@ -292,6 +293,7 @@ impl Source {
                         job,
                     )?;
                 }
+                return Ok(left_out_prop(left_out));
             }
             "make" => {
                 let (sftp, path) = self.find(text("place"))?;
@@ -413,10 +415,7 @@ impl Source {
                 let _ = removed.or_else(|_| std::fs::remove_file(&path));
             }
         }
-        Ok(match result? {
-            0 => Vec::new(),
-            count => vec![val("left-out", count.to_string())],
-        })
+        Ok(left_out_prop(result?))
     }
 
     // -- What is shown --------------------------------------------------------------------
@@ -547,8 +546,15 @@ fn size_here(path: &Path, depth: usize) -> u64 {
     files.map(|f| size_here(&f.path(), depth + 1)).sum()
 }
 
-/// Copy something of this computer there. If it fails, what is there already goes again.
-fn copy_there(sftp: &Sftp, from: &Path, to: &str, depth: usize, job: &mut Job) -> Result {
+/// Says how many things couldn't be copied, if there are any
+fn left_out_prop(count: u64) -> Vec<Prop> {
+    let prop = (count > 0).then(|| val("left-out", count.to_string()));
+    prop.into_iter().collect()
+}
+
+/// Copy something of this computer there. If it fails, what is there already goes again. Returns how many things were
+/// left out.
+fn copy_there(sftp: &Sftp, from: &Path, to: &str, depth: usize, job: &mut Job) -> Result<u64> {
     job.check()?;
     // Links that someone wants to copy are followed, but not those inside, as they could lead anywhere.
     let facts = match depth {
@@ -556,15 +562,17 @@ fn copy_there(sftp: &Sftp, from: &Path, to: &str, depth: usize, job: &mut Job) -
         _ => from.symlink_metadata(),
     }?;
     if facts.is_file() {
-        return sftp.write(&mut File::open(from)?, to, &mut |bytes| job.go_on(bytes));
+        sftp.write(&mut File::open(from)?, to, &mut |bytes| job.go_on(bytes))?;
+        return Ok(0);
     }
     if !facts.is_dir() || depth >= DEEPEST {
-        return Ok(());
+        return Ok(1);
     }
     if sftp.facts(to, false).is_ok() {
         return Err(Trouble::Exists);
     }
     sftp.make_folder(to)?;
+    let mut left_out = 0;
     let mut paths: Vec<PathBuf> = Vec::new();
     for file in std::fs::read_dir(from)? {
         paths.push(file?.path());
@@ -572,6 +580,7 @@ fn copy_there(sftp: &Sftp, from: &Path, to: &str, depth: usize, job: &mut Job) -
     for path in paths {
         let name = path.file_name().unwrap_or_default().to_string_lossy();
         let result = copy_there(sftp, &path, &place::join(to, &name), depth + 1, job);
+        left_out += *result.as_ref().unwrap_or(&0);
         if let Err(e) = result {
             if depth == 0 {
                 // We have made this folder ourselves, so nothing else is in it.
@@ -588,7 +597,7 @@ fn copy_there(sftp: &Sftp, from: &Path, to: &str, depth: usize, job: &mut Job) -
             return Err(e);
         }
     }
-    Ok(())
+    Ok(left_out)
 }
 
 fn remove(sftp: &Sftp, path: &str, depth: usize, job: &mut Job) -> Result {
@@ -714,6 +723,15 @@ mod tests {
         let paths = val("paths", here.join("ana/docs").to_string_lossy());
         let names = |name: &str| val("names", name);
         let to = val("to", "remote://office/home");
+        // Whoever moves something has to know what didn't get there.
+        std::os::unix::fs::symlink("b.txt", here.join("ana/docs/link")).unwrap();
+        ask(
+            &source,
+            "write",
+            &[paths.clone(), names("less"), to.clone()],
+        );
+        has(&take(), &["left-out=1"]);
+        std::fs::remove_file(here.join("ana/docs/link")).unwrap();
         ask(&source, "write", &[paths.clone(), names("new"), to.clone()]);
         assert!(!take().contains("error"));
         ask(

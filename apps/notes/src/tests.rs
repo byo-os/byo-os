@@ -219,6 +219,31 @@ fn after_a_crash() {
     assert_eq!(t.open(), "Bread");
     t.send("+state draft path=\"/etc/x.md\" base=0 text=x");
     assert_eq!(t.open(), "Bread");
+
+    // It can't be saved at first, as something is in the way.
+    let old = t.read("Bread.md");
+    let path = t.root.join("Bread.md");
+    fs::remove_file(&path).unwrap();
+    fs::create_dir(&path).unwrap();
+    let state = format!(
+        "+state draft path=\"{}\" base={} text=\"Bread\\n\\nHot\\n\"",
+        path.display(),
+        store::hash(&old)
+    );
+    let out = t.send(&state);
+    assert!(out.contains("+notification trouble"), "{out}");
+    assert!(!out.contains("-state draft"), "{out}");
+}
+
+#[test]
+fn pinning_what_others_have_changed() {
+    let mut t = Test::new("pin-others", &FILES);
+    t.send("!select 0 notes selected=1");
+    fs::write(t.root.join("Apples.md"), "Apples\n\nGreen ones\n").unwrap();
+    t.notes.pin();
+    // Whoever goes on writing does that in the new one.
+    assert!((t.take)().contains("Green ones"));
+    assert!(t.read("Apples.md").contains("pinned"));
 }
 
 #[test]

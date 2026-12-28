@@ -363,7 +363,7 @@ hold up the others. There is no time limit.
 | `?list place=` | what is in a folder, see below |
 | `?info places=` | `size` and `files`: how much it is with everything in it, as far as that is known |
 | `?read places= to=` | Copies them into an empty folder on this computer, each with its own last name, and all that is in it. `left-out` is how many things there were that can't be copied |
-| `?write paths= names= to=` | Copies files and folders of this computer into a folder, with these names |
+| `?write paths= names= to=` | Copies files and folders of this computer into a folder, with these names. It also has to say `left-out`, as whoever moves something deletes the originals only if all of it was copied |
 | `?make place=` | a new folder |
 | `?move places= names= to=` | gives them these names in this folder, which can be the one that they are in |
 | `?remove places=` | for good, with all that is in them |

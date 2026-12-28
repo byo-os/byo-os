@@ -446,13 +446,80 @@ fn copy(from: &Path, to: &Path, work: &mut Work, made: &mut Option<PathBuf>) -> 
     Ok(())
 }
 
+/// Everything in a folder, and when it was changed. What is deleted after it was copied has to be what was copied, as
+/// others can put something into it in the meantime.
+#[derive(PartialEq)]
+pub struct Seen(Vec<(PathBuf, Option<[i64; 4]>)>);
+
+impl Seen {
+    pub fn of(path: &Path) -> io::Result<Self> {
+        let mut all = Vec::new();
+        let mut left = vec![path.to_owned()];
+        while let Some(path) = left.pop() {
+            let info = fs::symlink_metadata(&path)?;
+            if info.is_dir() {
+                for entry in fs::read_dir(&path)? {
+                    left.push(entry?.path());
+                }
+            }
+            let (id, size) = (info.ino().cast_signed(), info.len().cast_signed());
+            let state = (!info.is_dir()).then(|| [id, size, info.mtime(), info.mtime_nsec()]);
+            all.push((path, state));
+        }
+        all.sort();
+        Ok(Self(all))
+    }
+
+    /// Whether all is still as it was
+    pub fn check(&self, path: &Path) -> io::Result<()> {
+        match Self::of(path)? == *self {
+            true => Ok(()),
+            false => Err(io::Error::other(
+                "it changed while it was being copied, so the original was kept",
+            )),
+        }
+    }
+}
+
+/// The disk that something is copied to. Some only say that they are full when it is really written.
+struct Disk(#[cfg_attr(not(target_os = "linux"), expect(dead_code))] File);
+
+impl Disk {
+    /// This has to be before the copying, as only errors since then are heard of.
+    fn of(folder: &Path) -> io::Result<Self> {
+        File::open(folder).map(Self)
+    }
+
+    #[cfg(target_os = "linux")]
+    fn sync(&self, _new: &Path) -> io::Result<()> {
+        Ok(rustix::fs::syncfs(&self.0)?)
+    }
+
+    #[cfg(not(target_os = "linux"))]
+    fn sync(&self, new: &Path) -> io::Result<()> {
+        let info = fs::symlink_metadata(new)?;
+        if info.is_dir() {
+            for entry in fs::read_dir(new)? {
+                self.sync(&entry?.path())?;
+            }
+        } else if info.is_file() {
+            rustix::fs::fsync(File::open(new)?)?;
+        }
+        Ok(())
+    }
+}
+
 fn move_as(from: &Path, folder: &Path, name: &str, work: &mut Work) -> io::Result<PathBuf> {
     let is_folder = fs::symlink_metadata(from)?.is_dir();
     let new = with_new_name(folder, name, is_folder, |to| rename(from, to));
     match new {
         // It is on another disk.
         Err(e) if e.kind() == io::ErrorKind::CrossesDevices => {
+            let before = Seen::of(from)?;
+            let disk = Disk::of(folder)?;
             let new = copy_as(from, folder, name, work)?;
+            disk.sync(&new)?;
+            before.check(from)?;
             match is_folder {
                 true => fs::remove_dir_all(from)?,
                 false => fs::remove_file(from)?,
@@ -611,6 +678,42 @@ mod tests {
         assert_eq!(done.error.as_deref(), Some(""));
         assert_eq!(fs::read_dir(&root).unwrap().count(), 1);
         fs::remove_dir_all(root).unwrap();
+    }
+
+    /// Only what was copied is deleted.
+    #[test]
+    fn moving_to_another_disk() {
+        let other = Path::new("/dev/shm");
+        let root = std::env::temp_dir().join(format!("byo-disks-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("a/in")).unwrap();
+        fs::write(root.join("a/in/x"), "hello").unwrap();
+        let disk = |p: &Path| fs::metadata(p).map(|i| i.dev()).ok();
+        if !other.is_dir() || disk(other) == disk(&root) {
+            return fs::remove_dir_all(root).unwrap();
+        }
+        let to = other.join(format!("byo-disks-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&to);
+        fs::create_dir(&to).unwrap();
+        let job = Job::Move(vec![root.join("a")], to.clone());
+
+        // Another program saves something while it is being copied.
+        let done = run(&job, &mut |_| {
+            if to.join("a/in/x").exists() {
+                fs::write(root.join("a/in/new"), "new").unwrap();
+            }
+            true
+        });
+        assert!(done.error.is_some_and(|e| e.contains("original was kept")));
+        assert_eq!(fs::read(root.join("a/in/new")).unwrap(), b"new");
+        assert_eq!(fs::read(root.join("a/in/x")).unwrap(), b"hello");
+
+        let done = go(job);
+        assert_eq!((done.error, done.made), (None, vec![to.join("a 2")]));
+        assert!(!root.join("a").exists());
+        assert_eq!(fs::read(to.join("a 2/in/new")).unwrap(), b"new");
+        fs::remove_dir_all(root).unwrap();
+        fs::remove_dir_all(to).unwrap();
     }
 
     #[test]

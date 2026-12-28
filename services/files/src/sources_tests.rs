@@ -5,6 +5,8 @@ use std::time::{Duration, Instant};
 
 use super::Input;
 use super::tests::Test;
+use crate::ops::Job;
+use crate::transfer;
 use byo::parser::parse;
 
 /// With a source for archives, and one in the folder: a, b, a.zip, n2.txt, n10.txt
@@ -283,6 +285,36 @@ fn changing_what_is_in_it() {
         (file, "n2.txt".to_owned())
     );
     t.answer("write", &write, "");
+}
+
+/// If something wasn't copied, a move must not delete it.
+#[test]
+fn moves_keep_what_was_left_out() {
+    let mut t = with_source("left-out");
+    let from = t.inside("d 0 0 project");
+    let to = t.folder.clone();
+    let job = Job::Move(vec![format!("{from}/project").into()], to.clone());
+    let sources = t.files.sources.clone();
+    let working = std::thread::spawn(move || transfer::run(&job, &sources, "v1", &mut |_| true));
+    let read = t.asked("read");
+    std::fs::create_dir(read.path("to").join("project")).unwrap();
+    t.answer("read", &read, "left-out=1");
+    let done = working.join().unwrap();
+    assert_eq!(done.error, None);
+    assert!(done.note.unwrap().contains("originals were kept"));
+    assert!(to.join("project").is_dir());
+
+    let file = to.join("project");
+    let job = Job::Move(vec![file.clone()], from.into());
+    let sources = t.files.sources.clone();
+    let working = std::thread::spawn(move || transfer::run(&job, &sources, "v1", &mut |_| true));
+    let list = t.asked("list");
+    t.answer("list", &list, "entries=\"\"");
+    let write = t.asked("write");
+    t.answer("write", &write, "left-out=1");
+    let done = working.join().unwrap();
+    assert!(done.note.unwrap().contains("originals were kept"));
+    assert!(file.is_dir());
 }
 
 #[test]

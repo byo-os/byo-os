@@ -504,6 +504,16 @@ fn changing_a_zip() {
     assert_eq!(test.text("out/a.zip/docs/e.txt"), "3");
     assert_eq!(test.text("out/a.zip/docs/newer/link"), "4");
 
+    // The archive itself can't be in it, which whoever moves that folder has to know.
+    let around = [
+        path("paths", &test.path("")),
+        val("names", "all"),
+        val("to", test.place("a.zip")),
+    ];
+    let answer = test.ask("write", &around);
+    assert!(answer.contains("left-out="), "{answer}");
+    ask("remove", &[test.places(&["a.zip/all"])]);
+
     // A folder stays when nothing is in it any more.
     ask("remove", &[test.places(&["a.zip/docs/newer/link"])]);
     ask("remove", &[test.places(&["a.zip/docs/newer/d.txt"])]);

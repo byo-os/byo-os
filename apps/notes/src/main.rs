@@ -559,15 +559,36 @@ impl Notes {
         let text = |name| get(props, name).unwrap_or_default();
         let path = PathBuf::from(text("path"));
         let saved = self.store.recover(&path, text("base"), text("text"));
-        self.page(|page| page.remove("state", "draft"));
         let path = match saved {
             Ok(Saved::Done) => path,
             Ok(Saved::Beside(path)) => {
                 self.tell_beside();
                 path
             }
-            Err(e) => return tracing::warn!("can't save {} again: {e}", path.display()),
+            Err(e) if e.kind() == io::ErrorKind::InvalidInput => {
+                tracing::warn!("can't save {} again: {e}", path.display());
+                return self.page(|page| page.remove("state", "draft"));
+            }
+            // Such as a disk that is full. It is tried again later, and the draft stays until then.
+            Err(e) => {
+                self.tell("The note couldn’t be saved", &e.to_string());
+                self.look();
+                self.load(Some(path));
+                if let Some(open) = &mut self.open {
+                    if store::hash(&open.base) != text("base") {
+                        // Others have changed it, so this goes beside it.
+                        open.base.clear();
+                    }
+                    open.content = Content::read(text("text"));
+                    open.first = open.content.rich.clone();
+                    open.title = note::title(&open.first);
+                    let now = Instant::now();
+                    (open.due, open.since) = (Some(now + RETRY), Some(now));
+                }
+                return self.draw();
+            }
         };
+        self.page(|page| page.remove("state", "draft"));
         self.look();
         self.load(Some(path));
         self.draw();
@@ -777,9 +798,13 @@ impl Notes {
         let result = result.and_then(|()| std::fs::read_to_string(&path));
         match result {
             Ok(text) => {
-                if let Some(open) = &mut self.open {
+                let new = Content::read(&text);
+                if open.content.rich.value() != new.rich.value() {
+                    // Others have changed it, too, and we haven't heard of that yet.
+                    self.load(Some(path));
+                } else if let Some(open) = &mut self.open {
                     // The text field stays as it is.
-                    open.content.front = Content::read(&text).front;
+                    open.content.front = new.front;
                     open.base = text;
                 }
             }

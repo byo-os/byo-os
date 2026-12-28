@@ -272,7 +272,8 @@ impl Store {
     /// The same after a crash, with the [`hash`] of what was in the file
     pub fn recover(&self, path: &Path, base: &str, text: &str) -> io::Result<Saved> {
         if path.strip_prefix(&self.root).is_err() || !is_note(path) {
-            return Err(io::Error::other("This isn’t a note."));
+            let kind = io::ErrorKind::InvalidInput;
+            return Err(io::Error::new(kind, "This isn’t a note."));
         }
         self.save_if(path, |now| hash(now) == base, text)
     }

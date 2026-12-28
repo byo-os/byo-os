@@ -111,6 +111,12 @@ impl From<io::Error> for Failure {
 
 pub type Answer = Result<Vec<Prop>, Failure>;
 
+/// How many things couldn't be copied
+fn left_out(answer: &[Prop]) -> u64 {
+    let count = get(answer, "left-out").and_then(|n| n.parse().ok());
+    count.unwrap_or(0)
+}
+
 /// Who sees questions about something
 #[derive(Debug, Clone, PartialEq)]
 pub enum Who {
@@ -814,10 +820,7 @@ impl<'a> Asker<'a> {
             return Ok(0);
         };
         let props = vec![places_prop(places), val("to", to.to_string_lossy())];
-        let answer = self.ask(first, "read", props)?;
-        Ok(get(&answer, "left-out")
-            .and_then(|n| n.parse().ok())
-            .unwrap_or(0))
+        self.ask(first, "read", props).map(|a| left_out(&a))
     }
 
     /// Copies for others, in the order of `places`
@@ -846,14 +849,20 @@ impl<'a> Asker<'a> {
             .collect())
     }
 
-    /// Copy files of this computer into a folder of a source, under these names.
-    pub fn write(&mut self, files: &[PathBuf], names: &[String], to: &Path) -> Answer {
+    /// Copy files of this computer into a folder of a source, under these names. Returns how many
+    /// things were left out.
+    pub fn write(
+        &mut self,
+        files: &[PathBuf],
+        names: &[String],
+        to: &Path,
+    ) -> Result<u64, Failure> {
         let props = vec![
             val("paths", join_paths(files)),
             val("names", names.join("\n")),
             val("to", to.to_string_lossy()),
         ];
-        self.ask(to, "write", props)
+        self.ask(to, "write", props).map(|a| left_out(&a))
     }
 
     pub fn make(&mut self, place: &Path) -> Answer {

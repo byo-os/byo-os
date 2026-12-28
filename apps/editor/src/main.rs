@@ -335,7 +335,8 @@ struct Work {
 
 enum Done {
     Opened(PathBuf, Result<Document, String>),
-    Reloaded(u64, Result<Document, String>),
+    /// With what was in the tab when it began
+    Reloaded(u64, Content, Result<Document, String>),
     Saved(u64, PathBuf, Content, Result<Stamp, Problem>),
 }
 
@@ -804,12 +805,17 @@ impl Editor {
     }
 
     fn reload(&mut self, n: u64) {
-        let path = self.tabs.get(&n).and_then(|t| t.document.path.clone());
-        let Some(path) = path else {
+        let Some(document) = self.tabs.get(&n).map(|t| &t.document) else {
             return;
         };
+        let Some(path) = document.path.clone() else {
+            return;
+        };
+        let before = document.content.clone();
         let title = format!("Opening “{}”", doc::name_of(&path));
-        self.work(title, move || Done::Reloaded(n, Document::open(&path)));
+        self.work(title, move || {
+            Done::Reloaded(n, before, Document::open(&path))
+        });
     }
 
     /// Whether others have changed a file
@@ -1284,8 +1290,16 @@ impl Editor {
                 }
                 match *done {
                     Done::Opened(path, result) => self.opened(path, result),
-                    Done::Reloaded(n, Ok(document)) => self.replace(n, document),
-                    Done::Reloaded(n, Err(why)) => {
+                    Done::Reloaded(n, before, Ok(document)) => {
+                        // Someone may have gone on typing.
+                        match self.tabs.get(&n) {
+                            Some(tab) if tab.document.content != before => {
+                                self.ask(n, Ask::Revert);
+                            }
+                            _ => self.replace(n, document),
+                        }
+                    }
+                    Done::Reloaded(n, _, Err(why)) => {
                         let title = "The file couldn’t be opened".to_owned();
                         self.ask(n, Ask::Error(title, why));
                     }

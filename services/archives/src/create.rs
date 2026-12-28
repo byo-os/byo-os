@@ -43,17 +43,23 @@ enum ItemKind {
 }
 
 /// All that is in files and folders, which get other names. `skip` is not among them, even if it is
-/// in one of these folders: the archive itself.
-pub fn items(all: &[(PathBuf, Vec<String>)], skip: &[&Path], job: &mut Job) -> Result<Vec<Item>> {
+/// in one of these folders: the archive itself. Also returns how many things were left out.
+pub fn items(
+    all: &[(PathBuf, Vec<String>)],
+    skip: &[&Path],
+    job: &mut Job,
+) -> Result<(Vec<Item>, u64)> {
     let id = |info: &fs::Metadata| (info.dev(), info.ino());
     let skip = skip.iter().filter_map(|p| p.metadata().ok());
     let skip: Vec<_> = skip.map(|i| id(&i)).collect();
     let mut left: Vec<_> = all.iter().rev().cloned().collect();
     let mut items = Vec::new();
+    let mut left_out = 0;
     while let Some((path, parts)) = left.pop() {
         job.go_on(0)?;
         let info = path.symlink_metadata()?;
         if skip.contains(&id(&info)) {
+            left_out += 1;
             continue;
         }
         let kind = match info.file_type() {
@@ -63,7 +69,10 @@ pub fn items(all: &[(PathBuf, Vec<String>)], skip: &[&Path], job: &mut Job) -> R
             }
             t if t.is_dir() => ItemKind::Folder,
             // Nothing else can be in an archive in a way that is of any use.
-            _ => continue,
+            _ => {
+                left_out += 1;
+                continue;
+            }
         };
         if matches!(kind, ItemKind::Folder) {
             let mut children: Vec<_> = fs::read_dir(&path)?.collect::<io::Result<_>>()?;
@@ -88,7 +97,7 @@ pub fn items(all: &[(PathBuf, Vec<String>)], skip: &[&Path], job: &mut Job) -> R
             return Err(too_many());
         }
     }
-    Ok(items)
+    Ok((items, left_out))
 }
 
 /// Make an archive at `to`, where nothing may be yet.
@@ -120,7 +129,7 @@ fn fill(paths: &[PathBuf], file: &mut File, to: &Path, kind: &str, job: &mut Job
         let name = name.ok_or_else(|| Trouble::new("exists"))?;
         all.push((path.clone(), vec![name]));
     }
-    let items = items(&all, &[to], job)?;
+    let (items, _) = items(&all, &[to], job)?;
     match kind {
         ZIP => {
             let mut writer = ZipWriter::new(BufWriter::new(&mut *file));
