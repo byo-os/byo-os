@@ -594,7 +594,7 @@ impl Dispatcher<'_, '_> {
 
     /// The object that has captured a pointer, as of the start of the frame.
     fn captured_by(&self, pointer_id: i64) -> Option<Entity> {
-        let (_, id) = self.captures.0.iter().find(|(p, _)| *p == pointer_id)?;
+        let (_, id) = self.captures.all.iter().find(|(p, _)| *p == pointer_id)?;
         self.id_map.get_entity(id)
     }
 
@@ -811,6 +811,12 @@ impl Dispatcher<'_, '_> {
         if spine.is_empty() && !is_button {
             return;
         }
+        // A click is on what was pressed, such as a button in something that can be dragged, and not on what
+        // has captured the pointer since then.
+        let entity = match kind {
+            EventKind::PointerUp => self.captures.below(pointer.pointer_id).unwrap_or(entity),
+            _ => entity,
+        };
         let clicks = (kind == EventKind::PointerUp).then(|| {
             Box::new(ClickSpines {
                 click: self.spine(entity, &EventKind::Click, &pointer),
@@ -840,17 +846,27 @@ impl Dispatcher<'_, '_> {
 /// Pointer captures as of the start of the frame. The engine changes them at any
 /// time, but the systems that split events between them have to agree.
 #[derive(Resource, Default)]
-pub struct FrameCaptures(Vec<(i64, String)>);
+pub struct FrameCaptures {
+    all: Vec<(i64, String)>,
+    /// What is in front below each captured pointer. Bevy only knows about the object that has captured it.
+    below: Vec<(i64, Entity)>,
+}
 
 impl FrameCaptures {
     pub fn has(&self, pointer: &PointerId) -> bool {
         let id = pointer_id_to_i64(pointer);
-        self.0.iter().any(|(captured, _)| *captured == id)
+        self.all.iter().any(|(captured, _)| *captured == id)
+    }
+
+    fn below(&self, pointer_id: i64) -> Option<Entity> {
+        let found = self.below.iter().find(|(id, _)| *id == pointer_id);
+        found.map(|(_, entity)| *entity)
     }
 }
 
 pub fn update_frame_captures(state: Res<CaptureState>, mut captures: ResMut<FrameCaptures>) {
-    captures.0 = state.snapshot();
+    captures.all = state.snapshot();
+    captures.below.clear();
 }
 
 // ---------------------------------------------------------------------------
@@ -1273,15 +1289,18 @@ fn pointer_id_from_i64(id: i64) -> PointerId {
 /// This is what Bevy's `PointerCaptureMap` does, too, but it drops captures for
 /// the frame of any release. Ours last until all buttons are up.
 pub fn apply_pointer_captures(
-    captures: Res<FrameCaptures>,
+    mut captures: ResMut<FrameCaptures>,
     id_map: Res<IdMap>,
     mut hover_map: ResMut<HoverMap>,
 ) {
-    for (id, target) in &captures.0 {
+    let FrameCaptures { all, below } = &mut *captures;
+    for (id, target) in all.iter() {
         let Some(entity) = id_map.get_entity(target) else {
             continue;
         };
-        only_over(&mut hover_map, pointer_id_from_i64(*id), entity);
+        let pointer = pointer_id_from_i64(*id);
+        below.extend(gesture::front(&hover_map, &pointer).map(|entity| (*id, entity)));
+        only_over(&mut hover_map, pointer, entity);
     }
 }
 
@@ -1296,7 +1315,7 @@ pub(super) fn only_over(hover_map: &mut HoverMap, pointer: PointerId, entity: En
 /// End captures of pointers that aren't pressed. An app may ask for one when the
 /// release has already happened, and it would last forever.
 pub fn release_stale_captures(dispatcher: Dispatcher, touches: Res<Touches>) {
-    for (id, _) in &dispatcher.captures.0 {
+    for (id, _) in &dispatcher.captures.all {
         let Some(entity) = dispatcher.captured_by(*id) else {
             continue;
         };

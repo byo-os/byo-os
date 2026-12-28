@@ -469,6 +469,40 @@ fn locked_pointer() {
     assert_eq!(grab(&mut app), CursorGrabMode::None);
 }
 
+/// Something that can be dragged captures the pointer when it is pressed. What is in it still gets the click, however
+/// long someone presses it.
+#[test]
+fn clicks_are_on_what_was_pressed_and_not_on_what_captured_it() {
+    use ButtonState::{Pressed, Released};
+    const LEFT: MouseButton = MouseButton::Left;
+
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view slot class=flex width=200 height=100 events=pointerdown {
+            +view a width=100 height=100 events=click
+            +view b width=100 height=100 events=click
+        }",
+    );
+    let mut step = |x, button| {
+        mouse(&mut app, x, 50.0, button);
+        let mut sent = answer(&mut app, &output, "handled=true capture=true");
+        sent.retain(|event| !event.contains("pointercapture"));
+        sent
+    };
+    step(50.0, None);
+    assert_eq!(step(50.0, Some((LEFT, Pressed))), ["pointerdown slot x=50"]);
+    step(52.0, None);
+    let sent = step(52.0, Some((LEFT, Released)));
+    assert_eq!(sent, ["pointerup slot x=52", "click a x=52"]);
+
+    // It was dragged.
+    step(50.0, Some((LEFT, Pressed)));
+    step(150.0, None);
+    let sent = step(150.0, Some((LEFT, Released)));
+    assert_eq!(sent, ["pointerup slot x=150"]);
+}
+
 /// The app may only get to ask for the pointer once it is released.
 #[test]
 fn capture_that_came_too_late() {

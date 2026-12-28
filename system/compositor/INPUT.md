@@ -162,6 +162,8 @@ Two fingers that move apart or together, on a touchpad or the screen, or that tu
   `pointerdown` gets a `pointercancel`.
 - The wheel with Ctrl or ⌘ is one as well. Then it isn't scrolling. Objects that don't have `pinch` in their `events` get
   `!scroll` with `mod-ctrl`, as always. A wheel goes in steps, so what is shown may have to move there by itself.
+- A `click` goes to what was pressed, also if something around it has captured the pointer since then. So something with
+  buttons in it can be dragged, and the buttons still work.
 - A double click, or a double tap on the screen, is `dblclick`.
 
 Touchpads can do it on a Mac, and on Linux if the compositor is a window of another Wayland compositor that has
