@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 
 use bevy::ecs::message::MessageCursor;
 use bevy::input::ButtonState;
-use bevy::input::keyboard::{Key, KeyCode, KeyboardInput};
+use bevy::input::keyboard::{Key, KeyCode, KeyboardFocusLost, KeyboardInput};
 use bevy::prelude::*;
 use byo::FromProps;
 use byo::protocol::{EventKind, MessageKind, Prop};
@@ -106,6 +106,8 @@ struct KeyInput {
     modifiers: Modifiers,
     /// It is an accent that waits for the next one.
     accent: Option<Accent>,
+    /// Nobody has released it, but the window doesn't have the focus any more.
+    is_lost: bool,
 }
 
 /// An accent that waits for its letter
@@ -153,6 +155,8 @@ struct Seat {
     current: Option<KeyInput>,
     /// Keys whose press was a shortcut, by keyboard and code. Nobody else hears of them.
     taken: HashSet<(String, String)>,
+    /// Those that are down on keyboards of others, which can go away before they are released
+    down: HashMap<(String, String), KeyInput>,
     /// A modifier that is a shortcut by itself, if nothing else happens until it is released.
     tapped: Option<(String, Entity)>,
     /// A modifier that is down, as long as nothing else was pressed with it.
@@ -224,6 +228,7 @@ pub fn client_name() -> String {
 pub struct Cursors {
     inputs: MessageCursor<SeatInput>,
     keys: MessageCursor<KeyboardInput>,
+    lost: MessageCursor<KeyboardFocusLost>,
 }
 
 pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
@@ -231,6 +236,9 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
     let inputs: Vec<SeatInput> = cursors.inputs.read(inputs).cloned().collect();
     let keys = world.resource::<Messages<KeyboardInput>>();
     let keys: Vec<KeyboardInput> = cursors.keys.read(keys).cloned().collect();
+    // All that is down is released together with this.
+    let lost = world.get_resource::<Messages<KeyboardFocusLost>>();
+    let is_lost = lost.is_some_and(|lost| cursors.lost.read(lost).count() > 0);
 
     world.resource_scope(|world, mut seats: Mut<Seats>| {
         let mut run = Run {
@@ -245,7 +253,7 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
             run.input(input);
         }
         for key in keys {
-            run.window_key(key);
+            run.window_key(key, is_lost);
         }
         run.finish_keys();
         run.start_keys();
@@ -399,6 +407,22 @@ impl Run<'_> {
             let gone = focus.iter().position(|f| self.entity(&f.target).is_none());
             if let Some(level) = gone {
                 self.unfocus(&name, level);
+            }
+            // A keyboard that is gone doesn't hold anything any more.
+            let down = &self.seats.seats[&name].down;
+            let gone = down.keys().filter(|(k, _)| !self.is_a(k, "keyboard"));
+            for held in gone.cloned().collect::<Vec<_>>() {
+                let state = self.state(&name);
+                if let Some(key) = state.down.remove(&held) {
+                    state.queue.push_back(Queued::Key(KeyInput {
+                        down: false,
+                        repeat: false,
+                        text: None,
+                        modifiers: Modifiers::default(),
+                        accent: None,
+                        ..key
+                    }));
+                }
             }
         }
     }
@@ -1085,7 +1109,7 @@ impl Run<'_> {
         }
     }
 
-    fn window_key(&mut self, input: KeyboardInput) {
+    fn window_key(&mut self, input: KeyboardInput, is_lost: bool) {
         let drags = self.world.get_resource::<Drags>();
         if input.key_code == KeyCode::Escape && drags.is_some_and(|d| d.is_cancelled) {
             // It was meant for what was being dragged.
@@ -1116,6 +1140,7 @@ impl Run<'_> {
             code: code_name(&input.key_code),
             text: input.text.map(|t| t.to_string()),
             modifiers,
+            is_lost: is_lost && !down,
             ..KeyInput::default()
         });
     }
@@ -1125,9 +1150,17 @@ impl Run<'_> {
             return;
         };
         self.used.push(seat.clone());
-        let is_real = key.down && key.keyboard == self.seats.own(KEYBOARD);
+        let is_own = key.keyboard == self.seats.own(KEYBOARD);
+        let is_real = key.down && is_own;
         let state = self.state(&seat);
         state.is_touched &= !is_real;
+        if !is_own {
+            let held = (key.keyboard.clone(), key.code.clone());
+            match key.down {
+                true => state.down.insert(held, key.clone()),
+                false => state.down.remove(&held),
+            };
+        }
         let queue = &mut state.queue;
         // Don't go on repeating after the key is up, just because an app is slow.
         let is_behind = queue
@@ -1221,6 +1254,12 @@ impl Run<'_> {
     fn shortcut(&mut self, seat: &str, key: &KeyInput) -> bool {
         let held = (key.keyboard.clone(), key.code.clone());
         let is_modifier = shortcut::is_modifier(&key.key);
+        if key.is_lost {
+            // Such as Meta+Tab of the system around us, which nobody has meant for us
+            let state = self.state(seat);
+            state.tapped = None;
+            (state.alone, state.last_tap) = (None, None);
+        }
         if self.is_twice(seat, key, is_modifier)
             && let Some(found) = shortcut::find_twice(self.world, &key.key)
         {

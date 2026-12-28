@@ -53,8 +53,9 @@ struct CachedRun {
     col: usize,
     cells: usize,
     text: String,
-    fg: AnsiColor,
-    bg: AnsiColor,
+    /// As they are drawn, since programs can change what a color stands for
+    fg: Color,
+    bg: Color,
     looks: Looks,
 }
 
@@ -565,21 +566,21 @@ pub fn reconcile_tty(
                         }
                         state.rendered[i].runs[j].text.clone_from(&new_r.text);
                     }
-                    if state.rendered[i].runs[j].fg != new_r.fg_ansi {
+                    if state.rendered[i].runs[j].fg != new_r.fg_color {
                         if let Ok(mut tc) = text_colors.get_mut(text_entity) {
                             *tc = TextColor(new_r.fg_color);
                         }
-                        state.rendered[i].runs[j].fg = new_r.fg_ansi;
+                        state.rendered[i].runs[j].fg = new_r.fg_color;
                     }
                     let old = &mut state.rendered[i].runs[j];
                     let moved = (old.col, old.cells) != (new_r.col, new_r.cells);
-                    if (old.bg != new_r.bg_ansi || moved)
+                    if (old.bg != new_r.bg_color || moved)
                         && let Ok((mut node, mut background)) = cells.get_mut(cell_entity)
                     {
                         *background = BackgroundColor(new_r.bg_color);
                         *node = run_node(new_r, font.cell);
                     }
-                    old.bg = new_r.bg_ansi;
+                    old.bg = new_r.bg_color;
                     old.col = new_r.col;
                     old.cells = new_r.cells;
                 }
@@ -860,8 +861,8 @@ fn spawn_runs(
                 col: run.col,
                 cells: run.cells,
                 text: run.text.clone(),
-                fg: run.fg_ansi,
-                bg: run.bg_ansi,
+                fg: run.fg_color,
+                bg: run.bg_color,
                 looks: run.looks,
             }
         })

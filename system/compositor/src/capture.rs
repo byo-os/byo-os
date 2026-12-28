@@ -89,6 +89,7 @@ type AloneNode = (
     &'static InheritedVisibility,
     &'static Effects,
     Option<&'static Group>,
+    Has<Alone>,
 );
 
 /// PostUpdate system: pictures of windows alone. This runs after groups have their places.
@@ -118,7 +119,8 @@ pub fn take_alone(
         (_, None) => Some("not-found"),
         _ => None,
     };
-    let (Some((entity, (node, transform, _, effects, group))), None) = (found, error) else {
+    let (Some((entity, (node, transform, _, effects, group, is_marked))), None) = (found, error)
+    else {
         let (seq, error) = (request.seq, error.unwrap_or("not-found"));
         emitter.frame(|em| byo::byo_write!(em, .screenshot {seq} error={error}));
         if let Some(entity) = entity {
@@ -137,7 +139,12 @@ pub fn take_alone(
             request.step = Step::HasTexture(drawn.last);
             return;
         }
-        (Step::Marked, None) | (Step::HasTexture(_), None) => return,
+        // It was made again, so this begins from the start.
+        (Step::Marked | Step::HasTexture(_), None) if !is_marked => {
+            request.step = Step::New;
+            return;
+        }
+        (Step::Marked | Step::HasTexture(_), None) => return,
         (Step::HasTexture(since), Some(_)) if drawn.last <= since => return,
         (Step::HasTexture(_), Some(group)) => group,
     };

@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use bevy::input::ButtonState;
-use bevy::input::keyboard::{Key, KeyboardInput};
+use bevy::input::keyboard::{Key, KeyboardFocusLost, KeyboardInput};
 use bevy::input::mouse::{MouseButtonInput, MouseMotion};
 use bevy::prelude::*;
 use bevy::time::TimeUpdateStrategy;
@@ -1388,6 +1388,33 @@ fn tty_text_and_images_keep_their_order() {
     assert_eq!(placements.column(1, 3), None);
 }
 
+/// Programs can change what a color stands for, also for what is there already.
+#[test]
+fn tty_colors_follow_the_palette() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view p width=500 height=300 { +tty y cols=20 rows=4 }",
+    );
+    app.update();
+    let mut text = |text: &str| {
+        let mut deferred = app.world_mut().resource_mut::<io::DeferredTtyEvents>();
+        deferred.0.push(io::TtyEvent::Text {
+            target: "y".into(),
+            data: text.into(),
+        });
+        app.update();
+        app.update();
+        let world = app.world_mut();
+        let mut all = world.query::<(&Text, &TextColor)>();
+        let found = all.iter(world).find(|(t, _)| t.0.contains("hello"));
+        found.map(|(_, c)| c.0.to_srgba().to_hex())
+    };
+    text("hello\r\n");
+    let changed = text("\x1b]10;#ff0000\x07");
+    assert_eq!(changed.as_deref(), Some("#FF0000"));
+}
+
 // -- live versus late --------------------------------------------------------
 
 /// Random numbers that are the same on every run.
@@ -1870,6 +1897,23 @@ fn seats_have_their_own_focus_and_keyboards() {
     press(&mut app, "b:k2", "z", "z");
     let sent = deliver(&mut app, &output, unhandled);
     assert_eq!(sent, ["textinput a:two z"]);
+
+    // A keyboard that goes away lets go of its keys.
+    send(
+        &mut app,
+        "@view a:two events=\"focus, blur, textinput, keydown, keyup\"",
+    );
+    send(&mut app, ".keydown b:k2 key=ArrowRight code=ArrowRight");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent.len(), 1, "{sent:?}");
+    assert!(sent[0].starts_with("keydown a:two"), "{sent:?}");
+    send(
+        &mut app,
+        ".keyup b:k2 key=ArrowRight code=ArrowRight -keyboard b:k2",
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent.len(), 1, "{sent:?}");
+    assert!(sent[0].starts_with("keyup a:two"), "{sent:?}");
 
     // Bob leaves. That is none of the other's business.
     send(&mut app, "-seat b:bob");
@@ -3220,6 +3264,12 @@ fn what_is_dragged_can_be_held() {
     let transform = app.world().get::<UiTransform>(picture).unwrap();
     assert_eq!(transform.scale, Vec2::splat(0.25));
 
+    // Also with something else next to it
+    send(&mut app, "@hold s:h { +view s:badge }");
+    app.update();
+    assert_eq!(parent(&app), find(&app, "s:h"));
+    send(&mut app, "-view s:badge");
+
     // Dragged on to where nobody wants it, it goes back.
     let carry = |app: &mut App| {
         mouse(app, 25.0, 225.0, press);
@@ -3645,6 +3695,10 @@ fn shortcuts_come_before_the_focus() {
     output.take_now();
     let mut keys = |keys: &str| {
         for key in keys.split(' ') {
+            if key == "lost" {
+                app.world_mut().write_message(KeyboardFocusLost);
+                continue;
+            }
             let (logical_key, key_code) = match &key[1..] {
                 "M" => (Key::Super, KeyCode::SuperLeft),
                 "C" => (Key::Control, KeyCode::ControlLeft),
@@ -3711,7 +3765,15 @@ fn shortcuts_come_before_the_focus() {
     let twice =
         "keydown key=Control, keyup key=Control, keydown key=Control, twice, keyup key=Control";
     assert_eq!(keys("+C -C +C -C"), twice);
+    // Someone goes to another window with Meta+Tab, of which we only hear this.
+    let lost = "keydown key=Meta, keyup key=Meta";
+    assert_eq!(keys("+M") + ", " + &keys("lost -M"), lost);
+    assert_eq!(keys("+C"), "keydown key=Control");
+    assert_eq!(keys("lost -C"), "keyup key=Control");
+    assert_eq!(keys("+C -C"), once);
+    keys("+a -a");
     // The third time begins from the start.
+    assert_eq!(keys("+C -C +C -C"), twice);
     assert_eq!(keys("+C -C"), once);
     assert!(!keys("+a -a +C -C").contains("twice"));
     assert!(!keys("+C +a -a -C +C -C +M -M +C -C").contains("twice"));

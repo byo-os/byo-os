@@ -380,7 +380,8 @@ pub fn sort_children(world: &mut World, parent: Entity) {
         };
         let wanted: Vec<Entity> = current
             .iter()
-            .filter(|c| world.get::<ByoNode>(*c).is_none())
+            // What is dragged can be in here, too, without being one of its objects.
+            .filter(|c| (world.get::<ByoNode>(*c)).is_none_or(|n| n.parent != Some(parent)))
             .chain(
                 sorted
                     .iter()
