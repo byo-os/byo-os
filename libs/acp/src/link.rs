@@ -359,6 +359,11 @@ impl Engine {
         if chat.title.is_empty() {
             chat.title = words::line(&message.text, 80);
         }
+        if chat.title.is_empty()
+            && let Some(one) = message.with.first()
+        {
+            chat.title = words::line(&one.name(), 80);
+        }
         let with = message.with.iter().map(|a| a.name()).collect();
         chat.talk.ask(message.text.trim().to_owned(), with);
         chat.sent = Some(message);
@@ -389,6 +394,10 @@ impl Engine {
             State::Starting => {
                 chat.state = State::Asleep;
                 chat.link = None;
+                if chat.talk.is_loading {
+                    // Only a part of it is there, so it is loaded again the next time.
+                    chat.talk.clear();
+                }
                 self.tidy_links();
             }
             _ => {}
@@ -557,6 +566,13 @@ impl Engine {
     }
 
     fn answered(&mut self, link: u64, wanted: Wanted, result: Result<Value, Failure>) {
+        if let Wanted::New(key) | Wanted::Load(key) | Wanted::Resume(key) = &wanted {
+            let is_waiting = |c: &Chat| c.link == Some(link) && c.state == State::Starting;
+            if !self.chats.get(key).is_some_and(is_waiting) {
+                // It was stopped in the meantime.
+                return;
+            }
+        }
         if let Err(e) = &result
             && e.code == rpc::NEEDS_LOGIN
             && self.needs_login(link, &wanted)

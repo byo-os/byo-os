@@ -155,8 +155,16 @@ impl Tool {
         self.snapshot("-a", id, path)
     }
 
-    pub fn delete_snapshot(&self, path: &Path, id: &str) -> Result<(), String> {
-        self.snapshot("-d", id, path)
+    pub fn delete_snapshot(&self, path: &Path, name: &str) -> Result<(), String> {
+        // It would take the first one.
+        let info = self.info(path, Some("qcow2"))?;
+        if info.snapshots.iter().filter(|s| s.name == name).count() > 1 {
+            return Err(
+                "Several snapshots have this name. Start the machine to delete one of them."
+                    .to_owned(),
+            );
+        }
+        self.snapshot("-d", name, path)
     }
 
     fn snapshot(&self, what: &str, name: &str, path: &Path) -> Result<(), String> {

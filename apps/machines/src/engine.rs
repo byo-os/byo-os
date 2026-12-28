@@ -54,6 +54,7 @@ pub enum Source {
 pub enum Change {
     Take(String),
     Restore(String),
+    /// By its name
     Delete(String),
     Grow(u32),
 }
@@ -475,7 +476,7 @@ fn change_disk(folder: &Path, change: &Change, tool: &Tool) -> Result<(), String
     let (result, what) = match change {
         Change::Take(name) => (tool.take_snapshot(&path, name), "take the snapshot"),
         Change::Restore(id) => (tool.restore(&path, id), "restore the snapshot"),
-        Change::Delete(id) => (tool.delete_snapshot(&path, id), "delete the snapshot"),
+        Change::Delete(name) => (tool.delete_snapshot(&path, name), "delete the snapshot"),
         Change::Grow(size) => (tool.grow(&path, *size), "enlarge the disk"),
     };
     result.map_err(|why| format!("Couldn’t {what}: {}", explain(&why)))

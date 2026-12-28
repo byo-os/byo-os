@@ -1226,12 +1226,28 @@ impl App {
         self.draw();
     }
 
+    /// What a new snapshot is called, which none of the others is
+    fn snapshot_name(&self, text: &str) -> String {
+        let name = match text {
+            "" => "Snapshot".to_owned(),
+            text => cut(text, 60),
+        };
+        let info = self.entry().and_then(|e| e.disk.as_ref()?.as_ref().ok());
+        let is_there =
+            |name: &String| info.is_some_and(|i| i.snapshots.iter().any(|s| s.name == *name));
+        let others = (2..).map(|n| format!("{name} {n}"));
+        let mut all = std::iter::once(name.clone()).chain(others);
+        all.find(|n| !is_there(n)).unwrap_or(name)
+    }
+
     /// Someone has said yes.
     fn do_it(&mut self, ask: Ask, folder: PathBuf, text: &str) {
+        let snapshot = self.snapshot_name(text);
         let Some(run) = self.run_of(&folder) else {
             return match ask {
-                Ask::Snapshot => self.change_disk(folder, Change::Take(snapshot_name(text))),
-                Ask::Forget(id, _) => self.change_disk(folder, Change::Delete(id)),
+                Ask::Snapshot => self.change_disk(folder, Change::Take(snapshot)),
+                // `qemu-img` only knows them by name for that.
+                Ask::Forget(_, name) => self.change_disk(folder, Change::Delete(name)),
                 Ask::Restore(id, _) => self.change_disk(folder, Change::Restore(id)),
                 Ask::Grow => self.grow(folder, text),
                 Ask::Trash => self.wish(Wish::Trash(folder)),
@@ -1241,7 +1257,7 @@ impl App {
         };
         match ask {
             Ask::Snapshot => {
-                let what = json!({ "device": "disk", "name": snapshot_name(text) });
+                let what = json!({ "device": "disk", "name": snapshot });
                 run.send("snapshot", "blockdev-snapshot-internal-sync", what);
             }
             Ask::Forget(id, _) => {
@@ -1729,13 +1745,6 @@ impl App {
         if let Some(path) = paths.first() {
             self.open_file(path);
         }
-    }
-}
-
-fn snapshot_name(text: &str) -> String {
-    match text {
-        "" => "Snapshot".to_owned(),
-        text => cut(text, 60),
     }
 }
 

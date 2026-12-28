@@ -660,9 +660,7 @@ impl Viewer {
     pub fn released(&mut self, number: u32, props: &[Prop], env: &Env) {
         match &mut self.line {
             Line::Ours(line) if number >> 12 == self.epoch => {
-                if let Some(shows) = line.released(number & 0xfff, props) {
-                    self.show_ours(&shows, env);
-                }
+                line.released(number & 0xfff, props);
             }
             Line::Vnc(line) if number == self.epoch => {
                 if let Some(props) = line.released(props) {

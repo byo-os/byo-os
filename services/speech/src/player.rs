@@ -197,7 +197,12 @@ where
                 moment.fill(T::from_sample(queue.next()));
             }
         },
-        move |error: cpal::StreamError| lock(&failed).failure = Some(error.to_string()),
+        move |error: cpal::StreamError| {
+            // It goes on by itself after a gap.
+            if !matches!(error, cpal::StreamError::BufferUnderrun) {
+                lock(&failed).failure = Some(error.to_string());
+            }
+        },
         None,
     )
 }

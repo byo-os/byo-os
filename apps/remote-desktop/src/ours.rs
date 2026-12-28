@@ -63,8 +63,11 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|e| e.into_inner())
 }
 
+type Tell = Arc<dyn Fn(News) + Send + Sync>;
+
 pub struct Ours {
     link: Link,
+    tell: Tell,
     canvas: Shared<Canvas>,
     child: Shared<Child>,
     began: Instant,
@@ -75,8 +78,9 @@ impl Ours {
     pub fn start(
         mut command: Command,
         start: ToHost,
-        tell: impl Fn(News) + Send + 'static,
+        tell: impl Fn(News) + Send + Sync + 'static,
     ) -> Result<Self, Why> {
+        let tell: Tell = Arc::new(tell);
         let mut child = command.spawn().map_err(|e| {
             tracing::error!("can't start ssh: {e}");
             Why::NoSsh
@@ -89,6 +93,7 @@ impl Ours {
         errors.collect(stderr);
         let own = Self {
             link: Link::new(stdin, || ()),
+            tell: tell.clone(),
             canvas: Arc::default(),
             child: Arc::new(Mutex::new(Some(child))),
             began: Instant::now(),
@@ -144,15 +149,18 @@ impl Ours {
             .send(&ToHost::Ping(self.began.elapsed().as_micros() as u64));
     }
 
-    /// `.release` of the `buffer` with this number
-    pub fn released(&self, number: u32, props: &[Prop]) -> Option<Shows> {
+    /// `.release` of the `buffer` with this number. If something new could be shown only now, that comes as [`News::Shows`],
+    /// as an older picture can still be on its way there.
+    pub fn released(&self, number: u32, props: &[Prop]) {
         let mut canvas = lock(&self.canvas);
-        let canvas = canvas.as_mut().filter(|c| c.number == number)?;
-        if !canvas.frames.released(props) {
-            return None;
+        let Some(canvas) = canvas.as_mut().filter(|c| c.number == number) else {
+            return;
+        };
+        if canvas.frames.released(props)
+            && let Some(props) = canvas.frames.show(canvas.decoder.pixels(), &[])
+        {
+            (self.tell)(News::Shows(canvas.shows(props)));
         }
-        let props = canvas.frames.show(canvas.decoder.pixels(), &[])?;
-        Some(canvas.shows(props))
     }
 
     /// What it looks like now
@@ -198,14 +206,14 @@ fn keep(old: Canvas) {
     });
 }
 
-struct Reader<F> {
+struct Reader {
     link: Link,
     canvas: Shared<Canvas>,
     began: Instant,
-    tell: F,
+    tell: Tell,
 }
 
-impl<F: Fn(News)> Reader<F> {
+impl Reader {
     fn read(&mut self, input: &mut impl std::io::Read) {
         loop {
             match ToViewer::receive(input) {
@@ -276,13 +284,13 @@ mod tests {
     use std::io::Write as _;
     use std::sync::mpsc;
 
-    fn reader() -> (Reader<impl Fn(News)>, mpsc::Receiver<News>) {
+    fn reader() -> (Reader, mpsc::Receiver<News>) {
         let (sender, news) = mpsc::channel();
         let reader = Reader {
             link: Link::new(std::io::sink(), || ()),
             canvas: Arc::default(),
             began: Instant::now(),
-            tell: move |n| drop(sender.send(n)),
+            tell: Arc::new(move |n| drop(sender.send(n))),
         };
         (reader, news)
     }

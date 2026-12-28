@@ -298,7 +298,7 @@ fn what_has_happened() {
         panic!("{:?}", heard.wishes);
     };
     assert!(
-        name.starts_with("byo-deny-usr-bin-curl-example-com"),
+        name.starts_with("byo-rule-usr-bin-curl-example-com"),
         "{name}"
     );
 }

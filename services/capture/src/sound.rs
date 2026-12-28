@@ -300,7 +300,12 @@ where
             let samples = data.iter().map(|s| f32::from_sample(*s)).collect();
             let _ = heard.send(Heard::Samples(samples));
         },
-        move |error| drop(failed.send(Heard::Ended(error.to_string()))),
+        move |error| {
+            // It goes on by itself after a gap.
+            if !matches!(error, cpal::StreamError::BufferUnderrun) {
+                let _ = failed.send(Heard::Ended(error.to_string()));
+            }
+        },
         None,
     )
 }

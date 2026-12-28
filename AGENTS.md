@@ -905,7 +905,7 @@ itself. If you change what an app can do, change its page, too. See [`apps/help/
 
 Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` gets things over HTTPS (with `curl`, limits, and only from hosts
 that may be asked; `Fetch` is for tests), `files::store` and `files::write` replace a file as a whole, `folders::config`, `data` and `cache` say
-where files of programs are, `uri::encode_part` is for parts of addresses, `trash` moves files to the trash and back, and
+where files of programs are, `uri::encode_part` is for parts of addresses, `trash` moves files to the trash and back, `undo` takes back what was done to files, and
 `formats::count` and `clock` write “3 items” and “1:02:03”. `menus::draw` makes the menus of an app from a table, and `menus::pressed` says
 which item a shortcut belongs to. `copied` has text that was copied, `consent` asks before something is sent to a server for the first time, and
 `Page::resize` answers `!configure`. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`

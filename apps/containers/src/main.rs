@@ -857,7 +857,14 @@ impl App {
             What::Usage(usage) => self.usage = usage,
             What::Details(details) => {
                 if self.open.as_ref() == Some(&details.id) {
+                    let old = self.details.as_ref().filter(|old| old.id == details.id);
+                    if old.is_some_and(|old| old.started != details.started) {
+                        // It has started again so fast that nobody has seen it stopped. Its log has ended with that.
+                        let id = &details.id;
+                        self.terms.retain(|t| !(t.is_logs() && t.container == *id));
+                    }
                     self.details = Some(*details);
+                    self.follow_tab();
                 }
             }
         }

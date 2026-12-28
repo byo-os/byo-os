@@ -175,8 +175,9 @@ pub fn rule_for(connection: &Connection, is_only_there: bool, allows: bool, last
             host => Operator::simple("dest.host", host),
         });
     }
-    // Two lists of the same things have the same name, so there is only one rule for them.
-    let mut name = if allows { "allow" } else { "deny" }.to_owned();
+    // Two lists of the same things have the same name, so there is only one rule for them. Whether it allows them isn't in
+    // it, as one that denies something would win over a new one that allows it.
+    let mut name = "rule".to_owned();
     for part in &parts {
         name.push('-');
         name.push_str(&part.data);
@@ -356,7 +357,7 @@ mod tests {
             ("/usr/bin/curl".into(), "to example.com".into())
         );
         assert!(
-            rule.name.starts_with("byo-allow-usr-bin-curl-example-com-"),
+            rule.name.starts_with("byo-rule-usr-bin-curl-example-com-"),
             "{}",
             rule.name
         );
