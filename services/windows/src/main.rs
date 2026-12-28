@@ -27,6 +27,7 @@ mod places;
 mod proxy;
 mod pushed;
 mod remote;
+mod samples;
 mod screens;
 mod signs;
 mod spaces;
@@ -230,6 +231,8 @@ struct Daemon {
     identified: Option<(usize, Instant)>,
     proxies: proxy::Proxies,
     panels: panels::Panels,
+    /// Those that only look like windows
+    samples: Vec<samples::Sample>,
     /// Files that no window shows yet
     opened: Vec<origin::Opened>,
     snap: Snap,
@@ -341,6 +344,7 @@ impl Daemon {
         self.update_menus()?;
         self.update_titles()?;
         self.draw_panels()?;
+        self.draw_samples()?;
         self.tell()
     }
 
@@ -381,6 +385,7 @@ impl Daemon {
             identified: None,
             proxies: proxy::Proxies::default(),
             panels: panels::Panels::default(),
+            samples: Vec::new(),
             opened: Vec::new(),
             snap: Snap::default(),
             spaces: Spaces::default(),
@@ -445,6 +450,7 @@ impl Daemon {
                     return match prop(&props, "kind") {
                         Some("document-title") => self.expand_title(seq, target, &props),
                         Some(panels::KIND) => self.expand_panel(seq, target, &props),
+                        Some(samples::KIND) => self.expand_sample(seq, target, &props),
                         _ => self.expand(seq, target, &props),
                     };
                 }
@@ -520,6 +526,10 @@ impl Daemon {
                 Ok(())
             }
             Command::Destroy { kind, id } if kind == panels::KIND => self.close_panel(&id),
+            Command::Destroy { kind, id } if kind == samples::KIND => {
+                self.close_sample(&id);
+                Ok(())
+            }
             Command::Destroy { id, .. } => self.destroy(&id),
             _ => Ok(()),
         }
@@ -1278,6 +1288,12 @@ impl Daemon {
                 self.configure(&id, None)?;
             }
         }
+        // There can be less space below the title bars that they hang from.
+        for id in self.stack.clone() {
+            if !only_moves_change && self.windows[&id].is_sheet() {
+                self.arrange_again(&id)?;
+            }
+        }
         Ok(())
     }
 
@@ -1770,7 +1786,7 @@ fn main() {
     let mut daemon = Daemon::new(io::stdout());
     Emitter::new(io::stdout())
         .frame(|em| {
-            em.claim_many(&["app-window", "document-title", panels::KIND])?;
+            em.claim_many(&["app-window", "document-title", panels::KIND, samples::KIND])?;
             for name in MESSAGES {
                 em.handle(&format!("app-window?{name}"))?;
             }

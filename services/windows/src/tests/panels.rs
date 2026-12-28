@@ -236,3 +236,28 @@ fn panels_come_from_below_on_a_phone() {
     has_no(&out, "!close");
     has(&pull(&mut t, 640), "!close 0 dictionary:p1");
 }
+
+#[test]
+fn samples_have_the_frame_of_windows() {
+    let mut t = Test::new();
+    t.send("+appearance s:look window-signs=squares");
+    let sample = "kind=window-sample width=400 height=300 left=10 title=Files menus=\"File\nEdit\"";
+    let out = t.send(&format!("?expand 1 app:a {sample} window-buttons=left"));
+    has(&out, "+view sample_app_-a-around");
+    has(&out, "+text sample_app_-a-title content=Files");
+    has(&out, "::_");
+    // It is no window.
+    assert!(!out.contains("+window-info"), "{out}");
+    assert!(t.0.windows.is_empty());
+    assert!(!out.contains("content=Edit"), "{out}");
+
+    // It follows the theme, but for what it says itself.
+    let out = t.send("@appearance s:look window-buttons=right window-signs=boxes");
+    has(&out, "+view sample_app_-a-bar");
+    let old = t.0.samples_look();
+    let out = t.send(&format!("?expand 2 app:a {sample} menu-bar=window"));
+    has(&out, "content=Edit");
+    assert_ne!(old, t.0.samples_look());
+    t.send("-window-sample app:a");
+    assert_eq!(t.send("@appearance s:look window-signs=squares"), "");
+}

@@ -8,6 +8,9 @@ use super::{CASCADE, Daemon, Reserve};
 use crate::controls::Side;
 use crate::window::{Area, Mode, Point, Size, Window};
 
+/// Sheets aren't made lower than this only because of where their window is.
+const LEAST_BELOW: f64 = 320.0;
+
 impl Daemon {
     /// A panel wants more or less space, or is gone.
     pub(super) fn read_reserves(&mut self) -> io::Result<()> {
@@ -182,7 +185,11 @@ impl Daemon {
         let window = self.windows.get_mut(id)?;
         (window.at, window.is_wider) = (at, is_wider);
         let window = &self.windows[id];
-        let most = self.most(window);
+        let mut most = self.most(window);
+        // Its buttons are at the lower end, which should be above the dock. If the parent is that far down, people can
+        // move it, but a tiny sheet doesn't help anyone.
+        let below = free.at.y + free.size.h - at.y;
+        most.h = most.h.min(below.max(LEAST_BELOW));
         let is_too_large = window.size.w > most.w || window.size.h > most.h;
         (self.knows_screen() && window.resizable && is_too_large).then(|| {
             window.clamp(Size {

@@ -338,6 +338,24 @@ that draw their own title bar: send them when it is pressed.
 - A window that fills the screen or a part of it gets its old size below the pointer if it is dragged away.
 - A window that waits for a sheet or another dialog can still be moved and resized. Its sheets go along.
 
+## Samples
+
+A `window-sample` only looks like a window, such as in Settings, which show what a theme does. It is in the views of whoever
+makes it, has the frame that windows have now, and nobody can use it. What is in it is below its title bar.
+
+```
++window-sample one width=520 height=340 title=Documents app-id=byo-explorer menus="File\nEdit" active { +view … }
+```
+
+| Prop | Meaning |
+|---|---|
+| `width`, `height` | its size with the frame |
+| `left`, `top` | where it is in what is around it. Otherwise, it takes part in the layout |
+| `title`, `app-id`, `accent`, `decorations` | as for an `app-window` |
+| `active` | whether it looks like the active one |
+| `menus` | the titles of its menus, one in each line. They are only there if windows have menus |
+| `window-buttons`, `menu-bar`, `menu-bar-style` | what it has instead of what `appearance` says |
+
 ## Floating panels
 
 A `floating-panel` is a small one next to something, such as what a word means, or how to write a sentence differently. It has a

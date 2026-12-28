@@ -46,7 +46,7 @@ rules = ["allow make clipboard-history"]
 [[process]]
 name = "windows"
 command = "byo-windows"
-rules = ["allow claim app-window,document-title,floating-panel", "allow make screen-orientation", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
+rules = ["allow claim app-window,document-title,floating-panel,window-sample", "allow make screen-orientation", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
 
 # Views of folders, and dialogs for choosing files
 [[process]]

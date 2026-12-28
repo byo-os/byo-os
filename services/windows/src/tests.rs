@@ -3308,6 +3308,25 @@ fn sheets_fit_on_a_smaller_screen() {
     assert!(t.window("b").limit.is_some_and(|l| l.h < 500.0), "{out}");
 }
 
+#[test]
+fn the_lower_end_of_sheets_is_on_the_screen() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=500 x=100 y=236");
+    let height = |t: &Test| t.window("b").drawn().h;
+    let out = t.open("b", "width=300 height=700 parent=a sheet");
+    let (at, high) = (t.at("b").1, height(&t));
+    has(&out, &format!("width=300 height={high} x=250 y=236"));
+    assert!(high < 700.0 && at + high <= 800.0, "{at} {high}");
+    // With a theme whose title bars are higher, a window at the top gets lower.
+    t.send(".maximize app:a");
+    t.open("a", "width=1000 height=764 x=100 y=236");
+    t.open("b", "width=300 height=790 parent=a sheet");
+    let old = height(&t);
+    let out = t.send("+appearance settings:look titlebars=always titlebar-height=60");
+    let (at, high) = (t.at("b").1, height(&t));
+    assert!(high < old && at + high <= 800.0, "{at} {high} {out}");
+}
+
 /// Windows on a phone
 mod phone;
 

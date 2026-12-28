@@ -46,7 +46,7 @@ rules = ["allow claim text-field", "allow ask dictation?start,stop"]
 [[process]]
 name = "windows"
 command = "cargo run -p byo-windows"
-rules = ["allow claim app-window,document-title,floating-panel", "allow make screen-orientation", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
+rules = ["allow claim app-window,document-title,floating-panel,window-sample", "allow make screen-orientation", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
 
 # Views of folders, dialogs for choosing files, and pictures of what is in them
 [[process]]
