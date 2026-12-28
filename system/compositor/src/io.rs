@@ -500,6 +500,7 @@ pub fn process_deferred_tty(
     mut store: ResMut<KittyGfxImageStore>,
     mut images: ResMut<Assets<Image>>,
     emitter: Res<StdoutEmitter>,
+    limit: Res<crate::hdr::Limit>,
 ) {
     if deferred.0.is_empty() {
         return;
@@ -529,6 +530,7 @@ pub fn process_deferred_tty(
                     &emitter,
                     cursor_pos,
                     &target,
+                    limit.0.is_some(),
                 );
             }
         }

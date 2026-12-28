@@ -4,13 +4,14 @@
 //! [`fit_roots`] says how large the screen of each is, and [`shift`] moves it there afterwards.
 
 use bevy::app::Propagate;
-use bevy::camera::{RenderTarget, RenderTargetInfo};
+use bevy::camera::{Hdr, RenderTarget, RenderTargetInfo};
 use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::ecs::entity::EntityHashMap;
 use bevy::math::Affine2;
+use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
 use bevy::reflect::structs::Struct;
-use bevy::render::render_resource::TextureUsages;
+use bevy::render::render_resource::{TextureFormat, TextureUsages};
 use bevy::ui::{
     CalculatedClip, ComputedUiRenderTargetInfo, ComputedUiTargetCamera, UiGlobalTransform,
 };
@@ -47,6 +48,8 @@ pub struct ShowsPart {
     pub offset: Vec2,
     /// How many of them become one
     pub ratio: f32,
+    /// How bright a pixel of the screen can be, as a multiple of white. 0 if there is nothing to do.
+    pub most: f32,
     /// If the screen is turned, or was. `turn.rs` next to `backdrop.rs` draws it then.
     pub turned: Option<Turned>,
 }
@@ -57,6 +60,11 @@ impl ShowsPart {
             at,
             offset: screen.drawn(plane.density).min - plane.min.as_vec2(),
             ratio: plane.density / screen.shown,
+            most: if plane.is_hdr {
+                screen.light.limit()
+            } else {
+                0.0
+            },
             turned: None,
         }
     }
@@ -76,6 +84,7 @@ pub fn fit_plane(
             &mut Camera,
             Option<&mut RenderTarget>,
             Option<&Drawing>,
+            (Has<Hdr>, Has<Bloom>),
         ),
         With<MainCamera>,
     >,
@@ -86,13 +95,24 @@ pub fn fit_plane(
     mut commands: Commands,
     mut settles: Local<u8>,
 ) {
-    let Ok((entity, mut camera, target, drawing)) = main.single_mut() else {
+    let Ok((entity, mut camera, target, drawing, (is_hdr, has_bloom))) = main.single_mut() else {
         return;
     };
     let screens = screens.bypass_change_detection();
     screens.camera = Some(entity);
     if *settles > 0 {
         *settles -= 1;
+        redraw.write(RequestRedraw);
+    }
+    // Bloom needs it anyway, see `update_effects`.
+    let wants_hdr = has_bloom || screens.plane.as_ref().is_some_and(|p| p.is_hdr);
+    if wants_hdr != is_hdr {
+        let mut camera = commands.entity(entity);
+        match wants_hdr {
+            true => camera.insert(Hdr),
+            false => camera.remove::<Hdr>(),
+        };
+        *settles = SETTLES;
         redraw.write(RequestRedraw);
     }
     let Some(plane) = &mut screens.plane else {
@@ -114,10 +134,12 @@ pub fn fit_plane(
         return;
     };
 
-    let has_size = |image: &Image| image.size() == plane.size;
+    let format = format(plane.is_hdr);
+    let has_size =
+        |image: &Image| image.size() == plane.size && image.texture_descriptor.format == format;
     let is_own = plane.image != Handle::default();
     if !is_own || !images.get(&plane.image).is_some_and(has_size) {
-        plane.image = images.add(picture(plane.size));
+        plane.image = images.add(picture(plane.size, format));
     }
     let is_there = match &target {
         Some(target) => {
@@ -206,9 +228,16 @@ pub fn fit_plane(
     }
 }
 
+fn format(is_hdr: bool) -> TextureFormat {
+    match is_hdr {
+        true => TextureFormat::Rgba16Float,
+        false => TextureFormat::Rgba8UnormSrgb,
+    }
+}
+
 /// What the main camera draws into. It is also copied from, for those who get pictures.
-fn picture(size: UVec2) -> Image {
-    use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
+fn picture(size: UVec2, format: TextureFormat) -> Image {
+    use bevy::render::render_resource::{Extent3d, TextureDimension};
     let size = Extent3d {
         width: size.x.max(1),
         height: size.y.max(1),
@@ -217,7 +246,7 @@ fn picture(size: UVec2) -> Image {
     let mut image = Image::new_uninit(
         size,
         TextureDimension::D2,
-        TextureFormat::Rgba8UnormSrgb,
+        format,
         bevy::asset::RenderAssetUsages::default(),
     );
     image.texture_descriptor.usage = TextureUsages::TEXTURE_BINDING

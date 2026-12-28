@@ -260,13 +260,15 @@ fn drawn(in: VertexOutput) -> vec4<f32> {
             return vec4<f32>(0.0);
         }
         color = content_at(origin.xy);
+        let original = color.rgb;
         // It is dark close to the slot, and shines where it is bent towards the lamp.
         let to_node = mat2x2<f32>(params.to_node.xy, params.to_node.zw);
         let distance = distance_to_edge(to_node * origin.xy + params.to_node_offset);
         let gloss = exp(-pow((origin.z - 0.42) / 0.13, 2.0)) * smoothstep(0.0, 0.42, origin.z);
         let light = (1.0 - params.emerge_flat) * mix(0.06, 0.3, params.is_light) * gloss * clamp(0.5 - distance, 0.0, 1.0);
         color = vec4<f32>(color.rgb * (1.0 - 0.6 * origin.z) + light * color.a, color.a);
-        color = vec4<f32>(min(color.rgb, vec3<f32>(color.a)), color.a);
+        // With HDR, what is brighter than white stays so.
+        color = vec4<f32>(min(color.rgb, max(vec3<f32>(color.a), original)), color.a);
         let is_shadow = smoothstep(1.0, 2.0, distance);
         color *= mix(1.0, smoothstep(0.0, 0.8, params.emerge), is_shadow);
     } else {
@@ -314,7 +316,9 @@ fn drawn(in: VertexOutput) -> vec4<f32> {
         let uv = (seen - params.backdrop.xy) / params.backdrop.zw;
         var behind = textureSampleLevel(backdrop, backdrop_sampler, uv, 0.0);
         let gray = dot(behind.rgb, vec3<f32>(0.2126, 0.7152, 0.0722));
-        behind = vec4<f32>(max(mix(vec3<f32>(gray), behind.rgb, params.saturate), vec3<f32>(0.0)), behind.a);
+        // Only colors that sRGB doesn't have are below 0 already.
+        let least = min(behind.rgb, vec3<f32>(0.0));
+        behind = vec4<f32>(max(mix(vec3<f32>(gray), behind.rgb, params.saturate), least), behind.a);
 
         behind = vec4<f32>(behind.rgb * max(1.0 + 3.0 * shine, 0.0), behind.a);
 

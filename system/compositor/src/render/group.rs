@@ -51,6 +51,7 @@ use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
 use super::detail::{self, Drawing, Raster, TEXTURE_STEP};
 use super::layer::MAX_TEXTURE_SIZE;
 use super::mirror::Mirrored;
+use super::splash::Splash;
 use crate::capture::{self, Alone};
 use crate::props::layer::LayerProps;
 use crate::props::types::ByoTextureFormat;
@@ -690,6 +691,7 @@ pub fn arrange_groups(
                 Option<&BackgroundColor>,
                 Option<&BackgroundGradient>,
                 Has<Edges>,
+                Has<Splash>,
             ),
             Option<&BorderColor>,
             Has<Text>,
@@ -785,7 +787,7 @@ pub fn arrange_groups(
             visible,
             clip,
             (shadow, outline),
-            (color, gradient, has_edges),
+            (color, gradient, has_edges, has_splash),
             border,
             text,
             image,
@@ -796,6 +798,7 @@ pub fn arrange_groups(
             let draws = text
                 || image
                 || has_edges
+                || has_splash
                 || color.is_some_and(|c| !c.is_fully_transparent())
                 || gradient.is_some_and(|g| !g.0.is_empty())
                 || border.is_some_and(|c| !c.is_fully_transparent())

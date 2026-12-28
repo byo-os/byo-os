@@ -11,6 +11,7 @@ mod bridge;
 mod capture;
 mod clipboard;
 mod color;
+mod color_management;
 mod content;
 mod controls;
 mod dmabuf;
@@ -73,6 +74,7 @@ impl State {
 
     fn command(&mut self, command: Command) {
         if self.outputs.read(&command) {
+            self.colors.follow(&self.display, self.outputs.light());
             return;
         }
         if let Command::Upsert { kind, id, .. }

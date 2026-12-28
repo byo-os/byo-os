@@ -122,9 +122,33 @@ fn extract(
 #[derive(ShaderType)]
 struct Params {
     colors: Mat4,
+    primaries: Mat4,
     model: u32,
     swap: u32,
-    padding: UVec2,
+    curve: u32,
+    is_light: u32,
+    light: f32,
+    peak: f32,
+    limit: f32,
+    gamma: f32,
+}
+
+impl Params {
+    fn new(conversion: &Conversion) -> Self {
+        let (format, toning) = (conversion.format, conversion.toning);
+        Self {
+            colors: conversion.colors,
+            primaries: toning.primaries,
+            model: format.model as u32,
+            swap: format.swap.into(),
+            curve: toning.curve,
+            is_light: conversion.is_light.into(),
+            light: toning.light,
+            peak: toning.peak,
+            limit: toning.limit,
+            gamma: toning.gamma,
+        }
+    }
 }
 
 #[derive(Resource)]
@@ -132,6 +156,47 @@ struct ConvertPipeline {
     layout: BindGroupLayoutDescriptor,
     sampler: Sampler,
     pipeline: CachedRenderPipelineId,
+    /// The same for images with light. There is none before one is needed.
+    light: Option<CachedRenderPipelineId>,
+    shader: Handle<Shader>,
+    vertex: VertexState,
+}
+
+impl ConvertPipeline {
+    fn queue(&mut self, cache: &PipelineCache) -> CachedRenderPipelineId {
+        let light = &mut self.light;
+        *light.get_or_insert_with(|| {
+            let (shader, vertex) = (self.shader.clone(), self.vertex.clone());
+            let layout = self.layout.clone();
+            cache.queue_render_pipeline(pipeline(layout, shader, vertex, LIGHT))
+        })
+    }
+}
+
+/// Of images with light
+const LIGHT: TextureFormat = TextureFormat::Rgba16Float;
+
+fn pipeline(
+    layout: BindGroupLayoutDescriptor,
+    shader: Handle<Shader>,
+    vertex: VertexState,
+    format: TextureFormat,
+) -> RenderPipelineDescriptor {
+    RenderPipelineDescriptor {
+        label: Some("byo_buffer".into()),
+        layout: vec![layout],
+        vertex,
+        fragment: Some(FragmentState {
+            shader,
+            targets: vec![Some(ColorTargetState {
+                format,
+                blend: None,
+                write_mask: ColorWrites::ALL,
+            })],
+            ..default()
+        }),
+        ..default()
+    }
 }
 
 fn init_pipeline(
@@ -160,25 +225,17 @@ fn init_pipeline(
         min_filter: FilterMode::Linear,
         ..default()
     });
-    let pipeline = cache.queue_render_pipeline(RenderPipelineDescriptor {
-        label: Some("byo_buffer".into()),
-        layout: vec![layout.clone()],
-        vertex: fullscreen.to_vertex_state(),
-        fragment: Some(FragmentState {
-            shader: load_embedded_asset!(assets.as_ref(), "convert.wgsl"),
-            targets: vec![Some(ColorTargetState {
-                format: TextureFormat::Rgba8Unorm,
-                blend: None,
-                write_mask: ColorWrites::ALL,
-            })],
-            ..default()
-        }),
-        ..default()
-    });
+    let shader: Handle<Shader> = load_embedded_asset!(assets.as_ref(), "convert.wgsl");
+    let vertex = fullscreen.to_vertex_state();
+    let encoded = TextureFormat::Rgba8Unorm;
+    let pipeline = pipeline(layout.clone(), shader.clone(), vertex.clone(), encoded);
     commands.insert_resource(ConvertPipeline {
         layout,
         sampler,
-        pipeline,
+        pipeline: cache.queue_render_pipeline(pipeline),
+        light: None,
+        shader,
+        vertex,
     });
 }
 
@@ -246,7 +303,7 @@ fn convert(
     mut imports: ResMut<Imports>,
     images: Res<RenderAssets<GpuImage>>,
     pipelines: Res<PipelineCache>,
-    convert: Res<ConvertPipeline>,
+    mut convert: ResMut<ConvertPipeline>,
     device: Res<RenderDevice>,
     queue: Res<RenderQueue>,
     releases: Res<Releases>,
@@ -258,6 +315,16 @@ fn convert(
     }
     let Some(pipeline) = pipelines.get_render_pipeline(convert.pipeline) else {
         return;
+    };
+    let light_pipeline = match waiting.conversions.iter().any(|c| c.is_light) {
+        true => {
+            let id = convert.queue(&pipelines);
+            match pipelines.get_render_pipeline(id) {
+                Some(pipeline) => pipeline,
+                None => return,
+            }
+        }
+        false => pipeline,
     };
     let mut done = std::mem::take(&mut waiting.done);
     let waiting = std::mem::take(&mut waiting.conversions);
@@ -317,16 +384,15 @@ fn convert(
         let Some(image) = images.get(&conversion.image) else {
             continue;
         };
+        let (pipeline, target) = match conversion.is_light {
+            true => (light_pipeline, LIGHT),
+            false => (pipeline, TextureFormat::Rgba8Unorm),
+        };
         let target = image.texture.create_view(&TextureViewDescriptor {
-            format: Some(TextureFormat::Rgba8Unorm),
+            format: Some(target),
             ..default()
         });
-        let mut params = UniformBuffer::from(Params {
-            colors: conversion.colors,
-            model: format.model as u32,
-            swap: format.swap.into(),
-            padding: UVec2::ZERO,
-        });
+        let mut params = UniformBuffer::from(Params::new(conversion));
         params.write_buffer(&device, &queue);
         // The shader only looks at those that there are.
         let plane = |i: usize| *views.get(i).unwrap_or(&views[0]);

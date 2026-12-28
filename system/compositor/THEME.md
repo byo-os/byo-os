@@ -53,6 +53,9 @@ another place for the middle, `background-gradient` takes what CSS does, and als
 +view spot background-gradient="radial-gradient(circle 40px at 30% 30%, white, transparent), linear-gradient(red, blue)"
 ```
 
+A `background-image` that is only a shape in white can have a color: `background-image-color=fg` is that of the text around it, and it
+takes all that classes such as `bg-` do.
+
 A gradient is on top of the background color, and below a `background-image`. There are up to 8 for a view, the first one on top.
 CSS mixes colors in sRGB unless one says `in oklab`, which classes always do. Transitions don't work for gradients, and
 those of something with `relief` or `bubble` can't be seen. For lines that repeat, see

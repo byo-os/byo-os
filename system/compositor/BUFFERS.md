@@ -29,6 +29,7 @@ compositor has to run on the same machine, as a user that may open it.
 | `damage`       | What is new in this frame: `x y width height` in pixels, for each part. Everything if left out |
 | `color-matrix` | For YUV: `bt601`, `bt709` or `bt2020`                                      |
 | `color-range`  | For YUV: `limited` (if left out) or `full`                                 |
+| `color`        | What the numbers stand for: `srgb`, `display-p3`, `bt2020-pq`, `bt2020-hlg` or `scrgb-linear`, with `white-luminance` and `max-luminance`. For HDR and other colors, see [`COLOR.md`](COLOR.md#buffers) |
 
 Formats have the names that they have in Wayland and `drm_fourcc.h`. In memory, `argb8888`
 is blue, green, red, alpha.

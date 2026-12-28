@@ -93,6 +93,8 @@ pub struct ViewProps {
     pub scale_y: Option<f32>,
     // Background image (e.g. "$img(42)" or "$img(1 @1x, 2 @2x)")
     pub background_image: Option<String>,
+    // What color it has, if it is only a shape: "fg", or whatever classes can have
+    pub background_image_color: Option<String>,
     // Below that image, but on top of the color, as in CSS: "linear-gradient(red, blue)"
     pub background_gradient: Option<String>,
     #[prop(skip)]
@@ -105,6 +107,9 @@ pub struct ViewProps {
     // One more inside of these, for what has the focus: `edge-dotted`
     #[prop(skip)]
     pub has_dotted_edge: bool,
+    // The color that spreads from where it is pressed: `splash`. See `render/splash.rs`.
+    #[prop(skip)]
+    pub splash: Option<Color>,
     // It keeps its round corners in a theme that has none.
     #[prop(skip)]
     pub is_always_round: bool,

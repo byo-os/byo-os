@@ -91,6 +91,19 @@ whole pixels of the screen if it isn't tilted. `bg-checks` has squares as large 
 There is one of these for a view, on top of its other background. All that look the same are drawn with the same material, so it
 doesn't matter how many there are.
 
+## Ink
+
+With the class `splash`, a color spreads from where someone presses a view until it covers it, stays while it is held, and fades. It is over
+the background and below what is inside, follows round corners, and takes no space. `splash` alone is a bit of `fg`, `splash-white/25` another color, and
+`splash-none` takes it away, such as in the skin of something disabled.
+
+- The app isn't told about it, and does nothing for it. It is only drawn while it is there, so it costs nothing on a list with thousands of rows.
+- The closest view with the class gets it, unless something inside that takes `pointerdown` or `click` itself, and has no ink, was pressed.
+- A finger that turns out to scroll has it fade at once.
+- With `reduced-motion`, there is none. Ours has none in any case, it is for skins.
+
+It has nothing to do with [`ripple`](RELIEF.md#ripples), which bends what is behind a view.
+
 ## Shadows of text and icons
 
 `text-shadow-[1px_1px_0_white]` has the same letters behind a text, 1 px to the right and below, as disabled text has in some themes.

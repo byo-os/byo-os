@@ -24,6 +24,8 @@ pub(super) struct TurnParams {
     /// How many pixels of both pictures become one, how much one sees of the old one, and by how many quarters it is
     /// turned, or -1 while it moves
     rest: Vec4,
+    /// How bright a pixel can be, as a multiple of white, or 0 if there is nothing to do. The others have no use.
+    light: Vec4,
 }
 
 impl TurnParams {
@@ -44,6 +46,7 @@ impl TurnParams {
             old_turn: turn(last, now),
             old_place: place(now, part.offset),
             rest: Vec4::new(part.ratio, part.ratio, 0.0, last),
+            light: Vec4::new(part.most, 0.0, 0.0, 0.0),
         };
         let Some(Going { old, part, is_calm }) = &turned.going else {
             return still;
@@ -172,6 +175,7 @@ mod tests {
             at: URect::new(0, 0, 390, 844),
             offset: Vec2::new(10.0, 20.0),
             ratio: 2.0,
+            most: 0.0,
             turned: None,
         };
         let old = Old {

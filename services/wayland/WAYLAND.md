@@ -30,6 +30,7 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | Frame callback, `wp_presentation` | `?frame`, with the time at which it was shown         |
 | `fifo`, `commit-timing`   | A picture is held back until it is time for it                |
 | `color-representation`    | `color-matrix` and `color-range`                              |
+| `color-management`        | `color`, `white-luminance` and `max-luminance`, see [`COLOR.md`](../../system/compositor/COLOR.md#buffers). Apps only see it once the main screen shows HDR. ICC profiles, and primaries or curves without a name aren't known |
 | `wl_buffer.release`       | `.release`                                                    |
 | `wl_seat`                 | A seat. Each person has their own focus, keyboard and pointer |
 | `zwp_text_input_v3`       | `textinput` and `composition`, so all input methods work. `?text-context` tells them about the text |
@@ -89,7 +90,7 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `content.rs`, `shm.rs`, `dmabuf.rs`: the buffer of a surface
 - `input.rs`, `keys.rs`, `text_input.rs`: pointers, keyboards and text
 - `input_method.rs`: input methods and virtual keyboards
-- `timing.rs`, `color.rs`: for video
+- `timing.rs`, `color.rs`, `color_management.rs`: for video
 - `taskbar.rs`: the list of windows, for panels
 - `capture.rs`: screenshots and recordings of the screen
 - `menus.rs`: where windows have their menu bar

@@ -224,9 +224,11 @@ mod tests {
         for (name, code) in [
             ("relief", include_str!("relief.wgsl")),
             ("edges", include_str!("edges.wgsl")),
+            ("splash", include_str!("splash.wgsl")),
             ("group", &with(group, "SHADOW_ATOP", false)),
             ("group with atop", &with(group, "SHADOW_ATOP", true)),
             ("blur", include_str!("blur.wgsl")),
+            ("buffer", include_str!("../buffer/convert.wgsl")),
             ("reduce", include_str!("reduce.wgsl")),
             ("turn", include_str!("turn.wgsl")),
         ] {

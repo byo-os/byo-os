@@ -38,6 +38,7 @@ use crate::props::window::WindowProps;
 use crate::render::group::{Effects, Pane};
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
 use crate::render::mirror::Mirror;
+use crate::render::splash::{self, Splash};
 use crate::scale::Scale;
 use crate::text::{Cut, Dots, Marks};
 use crate::transition::config::{AnimatableProp, TransitionConfig, build_transition_config};
@@ -669,6 +670,7 @@ pub fn reconcile_views(
             Option<&ScrollPosition>,
             Option<&Edges>,
             Option<&images::Skinned>,
+            Option<&Splash>,
         ),
         Changed<ViewProps>,
     >,
@@ -683,6 +685,7 @@ pub fn reconcile_views(
         existing_scroll,
         old_edges,
         old_image,
+        old_splash,
     ) in &mut query
     {
         let resolved = resolve_view_props(props);
@@ -699,6 +702,7 @@ pub fn reconcile_views(
         let cuts = resolved.clip_corners == Some(true);
         concentric::mark(&mut commands, entity, corners.unwrap_or_default(), cuts);
         edges::mark(&mut commands, entity, &resolved, old_edges);
+        splash::mark(&mut commands, entity, resolved.splash, old_splash);
         images::mark(
             &mut commands,
             entity,
@@ -848,6 +852,15 @@ fn background_image(
     Some((image, mode))
 }
 
+/// What an image is multiplied with. One that is white gets that color. `fg` is that of the text around it.
+fn image_color(props: &ViewProps) -> Color {
+    let Some(name) = props.background_image_color.as_deref() else {
+        return Color::WHITE;
+    };
+    let color = |name| tailwind::color_in(name, props.ink);
+    color(name).or_else(|| color("fg")).unwrap_or(Color::WHITE)
+}
+
 /// Reconcile `background-image` prop → `ImageNode` component.
 ///
 /// Runs over all views, not just those that changed, because images may be
@@ -887,14 +900,19 @@ pub fn reconcile_view_images(
         };
         match shown {
             Some((image, image_mode, rect)) => {
+                let color = image_color(props);
                 let is_same = |e: &ImageNode| {
-                    e.image == image && e.image_mode == image_mode && e.rect == rect
+                    e.image == image
+                        && e.image_mode == image_mode
+                        && e.rect == rect
+                        && e.color == color
                 };
                 if !existing.is_some_and(is_same) {
                     commands.entity(entity).insert(ImageNode {
                         image,
                         image_mode,
                         rect,
+                        color,
                         visual_box: VisualBox::BorderBox,
                         ..default()
                     });

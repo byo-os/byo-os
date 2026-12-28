@@ -21,6 +21,10 @@ libc = "0.2"
 # The version that Bevy uses
 wgpu = { version = "30", default-features = false }
 image = { version = "0.25", default-features = false, features = ["png"] }
+# Pixels of HDR, as in the version that Bevy uses
+half = { version = "2", default-features = false }
+# ICC profiles, as in the version that image uses
+moxcms = "0.7"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # The version that wgpu uses

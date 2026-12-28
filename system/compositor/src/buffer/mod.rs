@@ -20,8 +20,11 @@ use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
 use bevy::render::renderer::{RenderAdapter, RenderDevice};
 use bevy::render::settings::WgpuFeatures;
+use bevy::window::RequestRedraw;
 use byo::{FromProps, ToProps};
 
+use crate::hdr::Limit;
+use crate::hdr::color::{Space, Toning};
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
 use crate::tree::ByoNode;
@@ -50,6 +53,39 @@ pub struct BufferProps {
     pub color_matrix: Option<String>,
     /// For YUV: `full` or `limited`.
     pub color_range: Option<String>,
+    /// What its numbers stand for: `srgb`, `display-p3`, `bt2020-pq`, `bt2020-hlg` or `scrgb-linear`. See `COLOR.md`.
+    pub color: Option<String>,
+    /// How bright white is in it, in cd/m².
+    pub white_luminance: Option<f32>,
+    /// The same for the brightest thing in it.
+    pub max_luminance: Option<f32>,
+}
+
+impl BufferProps {
+    fn space(&self) -> Space {
+        Space::parse(self.color.as_deref())
+    }
+
+    fn toning(&self, limit: Limit) -> Toning {
+        let limit = limit.0.unwrap_or(1.0);
+        Toning::new(
+            self.space(),
+            self.white_luminance,
+            self.max_luminance,
+            limit,
+        )
+    }
+
+    fn yuv_to_rgb(&self, size: UVec2, format: &Format) -> Mat4 {
+        let own = self.color_matrix.as_deref();
+        let matrix = own.or(self.space().is_bt2020().then_some("bt2020"));
+        yuv_to_rgb(
+            matrix,
+            self.color_range.as_deref(),
+            size.y,
+            format.is_rare(),
+        )
+    }
 }
 
 /// What a buffer looks like now.
@@ -61,6 +97,8 @@ pub struct Picture {
     /// The same with its pixels in memory, if it could be a cursor.
     pub small: Option<Image>,
     format: Option<Format>,
+    /// Whether the image has light in floating-point numbers. It only does while a screen shows HDR.
+    is_light: bool,
     frame: Option<u64>,
     /// Whether the last frame was memory of the GPU.
     is_gpu: bool,
@@ -89,6 +127,9 @@ pub struct Conversion {
     release: Option<Release>,
     /// From YUV to RGB, if it is that.
     colors: Mat4,
+    toning: Toning,
+    /// Whether to write light, or the numbers of sRGB
+    is_light: bool,
 }
 
 #[cfg(test)]
@@ -231,19 +272,24 @@ impl KnownImages {
 }
 
 /// A texture that buffers are converted to.
-fn image(size: UVec2) -> Image {
+fn image(size: UVec2, is_light: bool) -> Image {
     let size = Extent3d {
         width: size.x,
         height: size.y,
         depth_or_array_layers: 1,
     };
-    let format = TextureFormat::Rgba8UnormSrgb;
+    let format = match is_light {
+        true => TextureFormat::Rgba16Float,
+        false => TextureFormat::Rgba8UnormSrgb,
+    };
     let usage = RenderAssetUsages::RENDER_WORLD | RenderAssetUsages::MAIN_WORLD;
     let mut image = Image::new_uninit(size, TextureDimension::D2, format, usage);
     image.texture_descriptor.usage =
         TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT | TextureUsages::COPY_SRC;
-    // Colors are written as they are in the buffer, which is encoded already.
-    image.texture_descriptor.view_formats = &[TextureFormat::Rgba8Unorm];
+    if !is_light {
+        // Colors are written as they are in the buffer, which is encoded already.
+        image.texture_descriptor.view_formats = &[TextureFormat::Rgba8Unorm];
+    }
     image
 }
 
@@ -394,7 +440,7 @@ pub fn update(world: &mut World, entity: Entity) {
         return;
     }
     let frame: Option<u64> = props.frame.as_deref().and_then(|f| f.parse().ok());
-    let (old_size, old_format) = (picture.size, picture.format);
+    let (old_size, old_format, was_light) = (picture.size, picture.format, picture.is_light);
     let is_next = frame.is_some() && picture.frame.and_then(|f| f.checked_add(1)) == frame;
     let follows = is_next && !picture.is_gpu;
     let was_gpu = picture.was_gpu || props.modifier.is_some();
@@ -423,19 +469,17 @@ pub fn update(world: &mut World, entity: Entity) {
     let error = match result {
         Ok((format, size, uploads, memory)) => {
             let is_gpu = memory.is_some();
+            let limit = world.get_resource::<Limit>().copied().unwrap_or_default();
+            let is_light = limit.0.is_some() && props.space() != Space::Srgb;
             let old = world.get::<Picture>(entity).and_then(|p| p.image.clone());
             let image = match old {
-                Some(image) if size == old_size => image,
-                _ => world.resource_mut::<Assets<Image>>().add(image(size)),
+                Some(image) if size == old_size && is_light == was_light => image,
+                _ => world
+                    .resource_mut::<Assets<Image>>()
+                    .add(image(size, is_light)),
             };
             let small = small_image(size, &format, &uploads);
-            let matrix = props.color_matrix.as_deref();
-            let colors = yuv_to_rgb(
-                matrix,
-                props.color_range.as_deref(),
-                size.y,
-                format.is_rare(),
-            );
+            let colors = props.yuv_to_rgb(size, &format);
             world.resource_mut::<Conversions>().new.push(Conversion {
                 buffer: entity,
                 image: image.clone(),
@@ -446,12 +490,15 @@ pub fn update(world: &mut World, entity: Entity) {
                 // The GPU has to be done with it first.
                 release: release.clone().filter(|_| was_gpu),
                 colors,
+                toning: props.toning(limit),
+                is_light,
             });
             world.entity_mut(entity).insert(Picture {
                 image: Some(image),
                 size,
                 small,
                 format: Some(format),
+                is_light,
                 frame,
                 is_gpu,
                 was_gpu,
@@ -477,6 +524,50 @@ pub fn update(world: &mut World, entity: Entity) {
     };
     if let Some(release) = release {
         release.send(error);
+    }
+}
+
+/// PostUpdate system: if a screen begins or stops to show HDR, or can show more or less of it, what isn't in sRGB is
+/// converted again. Memory of the GPU isn't there anymore, so that has to wait for the next frame of the program.
+pub fn follow_light(
+    limit: Res<Limit>,
+    mut buffers: Query<(Entity, &BufferProps, &mut Picture)>,
+    mut images: ResMut<Assets<Image>>,
+    mut conversions: ResMut<Conversions>,
+    mut redraw: MessageWriter<RequestRedraw>,
+) {
+    if !limit.is_changed() {
+        return;
+    }
+    for (buffer, props, mut picture) in &mut buffers {
+        let Some(format) = picture.format else {
+            continue;
+        };
+        if picture.is_gpu || props.space() == Space::Srgb {
+            continue;
+        }
+        let is_light = limit.0.is_some();
+        if picture.is_light != is_light {
+            picture.image = Some(images.add(image(picture.size, is_light)));
+            picture.is_light = is_light;
+        }
+        let Some(image) = picture.image.clone() else {
+            continue;
+        };
+        conversions.new.push(Conversion {
+            buffer,
+            image,
+            size: picture.size,
+            format,
+            // The renderer still has them.
+            uploads: Vec::new(),
+            memory: None,
+            release: None,
+            colors: props.yuv_to_rgb(picture.size, &format),
+            toning: props.toning(*limit),
+            is_light,
+        });
+        redraw.write(RequestRedraw);
     }
 }
 

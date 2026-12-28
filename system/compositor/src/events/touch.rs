@@ -22,6 +22,7 @@ use super::gesture::{self, Fingers};
 use super::observers::{self, Dispatcher, FrameCaptures, PointerEnterState, Scrolling};
 use super::seat::SeatInput;
 use crate::props::view::ViewProps;
+use crate::render::splash::Press;
 use crate::screens::Screens;
 use crate::scroll::{FLICK_DECAY, FingerPhase, ScrollPhysics, VELOCITY_THRESHOLD};
 
@@ -521,6 +522,7 @@ fn tell_objects(
     mut enter_state: ResMut<PointerEnterState>,
     dispatcher: Dispatcher,
     mut seats: MessageWriter<SeatInput>,
+    mut presses: MessageWriter<Press>,
     screens: Res<Screens>,
 ) {
     if strokes.tell.is_empty() {
@@ -539,8 +541,16 @@ fn tell_objects(
                 dispatcher.go_to(&mut enter_state, Some(entity), &pointer, at);
                 let button = Some(Button::Primary);
                 dispatcher.tell(entity, EventKind::PointerDown, &pointer, at, button);
+                presses.write(Press::Down {
+                    entity,
+                    pointer,
+                    at,
+                });
             }
-            Tell::Cancel(on) => dispatcher.cancel(on.entity, &on.pointer, on.at),
+            Tell::Cancel(on) => {
+                dispatcher.cancel(on.entity, &on.pointer, on.at);
+                presses.write(Press::Cancel(on.pointer));
+            }
             Tell::Hold(Stroked {
                 entity,
                 pointer,

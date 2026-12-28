@@ -85,6 +85,11 @@ const WIDGETS: &[(&str, &str)] = &[
     ("slider-track", "h-1 my-1.5 rounded-full bg-control"),
     ("slider-fill", "rounded-full bg-accent"),
     ("slider-fill-hover", "bg-accent-hover"),
+    // With `from`, and what is before the knob and after it, for themes with a gap next to it
+    ("slider-fill-part", ""),
+    ("slider-done", "hidden"),
+    ("slider-done-plain", ""),
+    ("slider-rest", "hidden"),
     (
         "slider-knob",
         "self-center w-4 h-4 -ml-2 rounded-full bg-white border border-line-strong/50 shadow-sm",
@@ -245,6 +250,9 @@ const WIDGETS: &[(&str, &str)] = &[
     ("group-first", ""),
     ("group-last", ""),
     ("group-only", ""),
+    // The same for each of them, before these, and for one that is selected, after all others
+    ("group-back", ""),
+    ("group-selected", ""),
     // A page whose title is right below the toolbar: more space where that has a color or an edge of its own
     ("page-top", ""),
     // Back and Forward, with `navigation-look=round`: around both, each of them, and what is around its arrow
@@ -302,6 +310,7 @@ const WIDGETS: &[(&str, &str)] = &[
         "switch-knob",
         "rounded-full bg-white shadow-sm transition-transform duration-150",
     ),
+    ("switch-knob-on", ""),
     (
         "switch-button",
         "rounded-control border bg-control border-control-line relief-[0.1] shadow-sm \
@@ -360,6 +369,9 @@ const WIDGETS: &[(&str, &str)] = &[
         "segmented-selected",
         "bg-raised border-control-line dark:bg-line-strong dark:border-line-strong shadow-sm",
     ),
+    // The one at the start and at the end, on top of these
+    ("segmented-first", ""),
+    ("segmented-last", ""),
     ("segmented-label", "font-medium text-fg-muted"),
     ("segmented-label-hover", "text-fg"),
     ("segmented-label-selected", "text-fg"),
@@ -379,6 +391,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     // Around the selected one, which goes 2 px into its page: with `mb-px`, it only covers one line.
     ("tab-front", ""),
+    ("tab-first", ""),
+    ("tab-last", ""),
     ("tab-label", "font-medium text-fg-muted"),
     ("tab-label-hover", "text-fg"),
     ("tab-label-selected", "text-fg"),
@@ -417,6 +431,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("progress-track", "rounded-full bg-control"),
     ("progress-fill", "rounded-full bg-accent"),
     ("progress-fill-error", "bg-danger"),
+    ("progress-rest", "hidden"),
     ("progress-fill-paused", "bg-fg-faint"),
     ("alert", "bg-surface"),
     ("list", ""),
@@ -599,6 +614,9 @@ const WIDGETS: &[(&str, &str)] = &[
          dark:film-40 ripple shadow-lg",
     ),
     ("dock-item", ""),
+    // Below what runs, and below the active app
+    ("dock-dot", ""),
+    ("dock-dot-active", ""),
     (
         "taskbar",
         "bg-surface/90 dark:bg-surface/95 contrast-more:bg-surface backdrop-blur-[24px] ring-1 \
@@ -670,6 +688,13 @@ const WINDOWS: &[(&str, &str)] = &[
     ("titlebar-active", "bg-titlebar border-line"),
     ("titlebar-text", "text-sm text-fg-faint"),
     ("titlebar-text-active", "text-fg"),
+    // With `window-signs=flat`: what opens the menu of the window, after the title
+    ("titlebar-menu", "rounded-full"),
+    (
+        "titlebar-menu-sign",
+        "w-[7px] h-[7px] border-r-[1.5px] border-b-[1.5px] border-fg-muted rotate-45 -translate-y-px",
+    ),
+    ("titlebar-menu-sign-active", ""),
     ("window-tray", "bg-control/80 bubble film-60 mirror-160"),
     ("window-dot", "bg-control-hover"),
     ("window-dot-active", "bg-fg-muted"),

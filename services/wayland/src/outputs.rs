@@ -23,6 +23,7 @@ use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::utils::{Logical, Physical, Point, Rectangle, Size, Transform};
 use smithay::wayland::output::OutputHandler;
 
+use crate::color_management::Shown;
 use crate::out::number;
 use crate::root::{Role, Root};
 use crate::state::{State, client_state};
@@ -196,6 +197,15 @@ impl Outputs {
         let is_known = self.known.apply(command);
         self.is_stale |= is_known;
         is_known
+    }
+
+    /// What the main screen shows if it has HDR
+    pub fn light(&self) -> Option<Shown> {
+        let main = self.known.main().filter(|s| s.is_hdr)?;
+        Some(Shown {
+            headroom: Some(main.headroom),
+            has_only_p3: main.gamut.as_deref() == Some("display-p3"),
+        })
     }
 
     /// About a `reserve` object of someone else

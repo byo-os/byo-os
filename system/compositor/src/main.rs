@@ -9,6 +9,7 @@ mod cursor_mac;
 mod events;
 mod font;
 mod frame;
+mod hdr;
 mod id_map;
 mod idle;
 mod io;

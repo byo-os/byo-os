@@ -18,6 +18,7 @@ The compositor has a `screen` object for each one, also if there is only one:
 | `window`                      | It is a window of another desktop, so people can add and remove it             |
 | `of`                          | It is the one of this `virtual-screen`, so nobody at this computer sees it     |
 | `device`                      | What it is used as, such as `phone`. There is nothing for a desktop, see [`DEVICES.md`](../../services/DEVICES.md) |
+| `hdr-capable`, `hdr`, `headroom`, `gamut` | Whether it can show more than white, and does, see [`COLOR.md`](COLOR.md#what-programs-hear) |
 | `cutout`                      | Where a camera is: `x y width height`, in logical pixels on this screen        |
 
 Others see the ID with the name of the compositor, as in `compositor:dp-1`, and use it like that. In Rust, `byo::screens::Screens` knows
@@ -43,7 +44,7 @@ Nothing is cut off at the edge of a screen that has others next to it. What shou
 can be as large as all screens together, or have one view for each.
 
 With a single screen, everything is drawn right into its window, as if none of this existed. With several, all of it is drawn into one picture, and
-each window shows a part of that. It has as many pixels as the screen with the largest `scale` needs, so others look like something
+each window shows a part of that. The same is done while a screen shows [HDR](COLOR.md#how-it-is-drawn). It has as many pixels as the screen with the largest `scale` needs, so others look like something
 that was scaled down.
 
 ## A phone among them
@@ -76,7 +77,7 @@ and makes an object of each, which the compositor observes:
 ```
 
 Only where they are to each other matters. They are moved so that there is no gap, and none covers another one
-(`byo::screens::settle`). One that isn't in the list is to the right of the others. `scale` is as in [`SCALE.md`](SCALE.md), instead of that for all.
+(`byo::screens::settle`). One that isn't in the list is to the right of the others. `scale` is as in [`SCALE.md`](SCALE.md), instead of that for all, and so is `hdr` (see [`COLOR.md`](COLOR.md#the-setting)).
 
 An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130,40`, with commas as it can have no spaces. Without `device`, `byo-settings` says that a
 screen is a phone if its shorter side has less than 500 px, also for those that have no entry.

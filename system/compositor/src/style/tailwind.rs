@@ -457,6 +457,11 @@ pub(super) fn any_color(value: &str) -> Option<Color> {
     parse_color(value).or_else(|| parse_color_class(value, None))
 }
 
+/// The same where `fg` may be another one, see `ink.rs`
+pub(super) fn color_in(value: &str, ink: Option<Color>) -> Option<Color> {
+    parse_color(value).or_else(|| parse_color_class(value, ink))
+}
+
 // ---------------------------------------------------------------------------
 // Border radius sizes
 // ---------------------------------------------------------------------------
@@ -1292,6 +1297,17 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         } else {
             stop.color = parse_color_class(rest, ink).or(stop.color);
         }
+        return;
+    }
+
+    // What spreads from where it is pressed: splash, splash-white/25, splash-none
+    if let Some(rest) = class.strip_prefix("splash") {
+        let color = match rest {
+            "" => "fg/12",
+            "-none" => "transparent",
+            _ => rest.strip_prefix('-').unwrap_or_default(),
+        };
+        props.splash = parse_color_class(color, ink).or(props.splash);
         return;
     }
 
@@ -3425,6 +3441,14 @@ mod tests {
         assert_eq!(props_from("ripple").ripple, Some(1.0));
         assert_eq!(props_from("ripple-50").ripple, Some(0.5));
         assert_eq!(props_from("emerge-0").emerge, Some(0.0));
+        assert_eq!(
+            props_from("splash").splash,
+            parse_color_class("fg/12", None)
+        );
+        let white = props_from("splash splash-white/25").splash;
+        assert_eq!(white.map(|c| c.alpha()), Some(0.25));
+        assert_eq!(props_from("splash splash-none").splash, Some(Color::NONE));
+        assert_eq!(props_from("splashing").splash, None);
         assert_eq!(props_from("chrome:relief-2").relief, None);
         let mut props = ViewProps::default();
         props.safe.is_chrome = true;

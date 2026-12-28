@@ -10,6 +10,7 @@ use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
 use byo::{FromProps, Prop};
 
+use crate::hdr::Light;
 use crate::io::StdoutEmitter;
 use crate::render::detail::{Drawing, Raster};
 use crate::render::layer::MAX_TEXTURE_SIZE;
@@ -37,6 +38,8 @@ pub struct DisplaySettingsProps {
     /// `composited` draws everything at a whole scale. Otherwise, only programs with their own
     /// pictures do that.
     pub rendering: Option<String>,
+    /// Whether screens show what is brighter than white: `on`, `auto` while there is a picture with it, or `off`
+    pub hdr: Option<String>,
 }
 
 /// How many pixels there are for a logical one, in each direction
@@ -183,13 +186,13 @@ pub fn tell_display(
     scale: Res<Scale>,
     screens: Res<Screens>,
     emitter: Option<Res<StdoutEmitter>>,
-    mut told: Local<Option<(Scale, UVec2, f32, f32)>>,
+    mut told: Local<Option<(Scale, UVec2, f32, f32, Light)>>,
 ) {
     let (Some(main), Some(emitter)) = (screens.main(), emitter) else {
         return;
     };
     let (pixels, base, shown) = (main.pixels, main.base, main.shown);
-    let new = Some((*scale, pixels, base, shown));
+    let new = Some((*scale, pixels, base, shown, main.light));
     if *told == new {
         return;
     }
@@ -202,6 +205,7 @@ pub fn tell_display(
         Prop::val("drawn-scale", scale.drawn.to_string()),
     ];
     props.extend(scale.is_limited.then(|| Prop::flag("limited")));
+    props.extend(main.light.to_props());
     emitter.frame(|em| em.upsert("display", "display", &props));
 }
 
@@ -216,6 +220,7 @@ mod tests {
         let settings = DisplaySettingsProps {
             scale: Some(size),
             rendering: Some(rendering.to_owned()),
+            ..default()
         };
         Scale::new(base, pixels, &settings)
     }

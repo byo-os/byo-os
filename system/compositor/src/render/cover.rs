@@ -379,10 +379,16 @@ fn prepare(
     pipeline: Res<CoverPipeline>,
     mut pipelines: ResMut<SpecializedRenderPipelines<CoverPipeline>>,
 ) {
-    // It is there before it is needed, as the first picture would have to wait for it otherwise.
-    if kept.pipeline.is_none()
-        && let Some((_, target)) = views.iter().next()
-    {
+    // It is there before it is needed, as the first picture would have to wait for it otherwise. With HDR, it is another.
+    let is_shown = |view: &ExtractedView| {
+        let camera = view.retained_view_entity.main_entity.id();
+        shown.0.as_ref().is_some_and(|shown| shown.camera == camera)
+    };
+    let target = match kept.pipeline {
+        None => views.iter().next(),
+        Some(_) => views.iter().find(|(view, _)| is_shown(view)),
+    };
+    if let Some((_, target)) = target {
         let format = target.main_texture_format();
         kept.pipeline = Some(pipelines.specialize(&cache, &pipeline, format));
     }

@@ -39,6 +39,7 @@ use super::edges::EdgesMaterial;
 use super::group::{Backdrop, GroupMaterial, ShadowBlur, blur_step};
 use super::mirror::{self, Mirrors};
 use super::relief::ReliefMaterial;
+use super::splash::SplashMaterial;
 use super::turn::{self, TurnPipeline};
 use crate::screens::{Shows, ShowsPart};
 
@@ -52,10 +53,12 @@ impl Plugin for GroupPlugin {
         embedded_asset!(app, "turn.wgsl");
         embedded_asset!(app, "relief.wgsl");
         embedded_asset!(app, "edges.wgsl");
+        embedded_asset!(app, "splash.wgsl");
         app.add_plugins((
             UiMaterialPlugin::<GroupMaterial>::default(),
             UiMaterialPlugin::<ReliefMaterial>::default(),
             UiMaterialPlugin::<EdgesMaterial>::default(),
+            UiMaterialPlugin::<SplashMaterial>::default(),
         ));
 
         let Some(render_app) = app.get_sub_app_mut(RenderApp) else {
@@ -425,6 +428,8 @@ pub(super) struct ReduceParams {
     pub ratio: f32,
     /// 1 if colors shouldn't be multiplied by alpha, as in images.
     pub is_straight: f32,
+    /// How bright a pixel can be, as a multiple of white. 0 if there is nothing to do.
+    pub most: f32,
 }
 
 #[derive(Resource)]
@@ -519,11 +524,12 @@ fn prepare_reductions(
         let Some(format) = target.out_texture_view_format() else {
             continue;
         };
-        let uniform = |offset: Vec2, ratio: f32| {
+        let uniform = |offset: Vec2, ratio: f32, most: f32| {
             let mut buffer = UniformBuffer::from(ReduceParams {
                 offset,
                 ratio,
                 is_straight: 0.0,
+                most,
             });
             buffer.write_buffer(&device, &queue);
             buffer.buffer().expect("just written").clone()
@@ -542,12 +548,14 @@ fn prepare_reductions(
                         return (Some(p.at), uniform, Some(turning));
                     }
                     let offset = p.offset - p.at.min.as_vec2() * p.ratio;
-                    (Some(p.at), uniform(offset, p.ratio), None)
+                    (Some(p.at), uniform(offset, p.ratio, p.most), None)
                 };
                 let parts = shows.parts.iter().map(&mut part).collect();
                 (Some(shows.image.id()), parts)
             }
-            (None, Some((offset, ratio))) => (None, vec![(None, uniform(offset, ratio), None)]),
+            (None, Some((offset, ratio))) => {
+                (None, vec![(None, uniform(offset, ratio, 0.0), None)])
+            }
             (None, None) => continue,
         };
         let reduction = Reduction {

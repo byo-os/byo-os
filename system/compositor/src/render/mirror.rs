@@ -23,6 +23,7 @@ use super::detail::{Drawing, Raster};
 use super::group::{Group, aabb, resize, texture};
 use super::layer::MAX_TEXTURE_SIZE;
 use crate::capture::{Secrets, uncovered};
+use crate::hdr::Limit;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::tree::Retired;
@@ -182,7 +183,11 @@ pub fn arrange(
 
 /// The pictures to make of what groups draw, by camera
 #[derive(Resource, Default)]
-pub struct Mirrors(MainEntityHashMap<Vec<Picture>>);
+pub struct Mirrors {
+    by_camera: MainEntityHashMap<Vec<Picture>>,
+    /// As in [`ReduceParams`]. These pictures can't have anything that is brighter than white.
+    most: f32,
+}
 
 struct Picture {
     image: AssetId<Image>,
@@ -191,13 +196,22 @@ struct Picture {
     pipeline: Option<CachedRenderPipelineId>,
 }
 
-pub fn extract(mut mirrors: ResMut<Mirrors>, viewers: Extract<Query<&Mirror, Without<Retired>>>) {
-    mirrors.0.clear();
+pub fn extract(
+    mut mirrors: ResMut<Mirrors>,
+    viewers: Extract<Query<&Mirror, Without<Retired>>>,
+    limit: Extract<Option<Res<Limit>>>,
+) {
+    let is_hdr = limit.as_ref().is_some_and(|limit| limit.0.is_some());
+    mirrors.most = if is_hdr { 1.0 } else { 0.0 };
+    mirrors.by_camera.clear();
     for mirror in &viewers {
         let Some(cut) = mirror.cut.clone() else {
             continue;
         };
-        let pictures = mirrors.0.entry(MainEntity::from(cut.camera)).or_default();
+        let pictures = mirrors
+            .by_camera
+            .entry(MainEntity::from(cut.camera))
+            .or_default();
         pictures.push(Picture {
             image: mirror.image.id(),
             cut,
@@ -215,11 +229,13 @@ pub(super) fn prepare(
     reduce: Res<ReducePipeline>,
     mut pipelines: ResMut<SpecializedRenderPipelines<ReducePipeline>>,
 ) {
-    for picture in mirrors.0.values_mut().flatten() {
+    let most = mirrors.most;
+    for picture in mirrors.by_camera.values_mut().flatten() {
         let mut buffer = UniformBuffer::from(ReduceParams {
             offset: picture.cut.fit.offset,
             ratio: picture.cut.fit.ratio,
             is_straight: 1.0,
+            most,
         });
         buffer.write_buffer(&device, &queue);
         picture.uniform = buffer.buffer().cloned();
@@ -237,7 +253,10 @@ pub(super) fn draw(
     mut ctx: RenderContext,
 ) {
     let (view, target) = view.into_inner();
-    let Some(pictures) = mirrors.0.get(&view.retained_view_entity.main_entity) else {
+    let Some(pictures) = mirrors
+        .by_camera
+        .get(&view.retained_view_entity.main_entity)
+    else {
         return;
     };
     for picture in pictures {

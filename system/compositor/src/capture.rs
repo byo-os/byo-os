@@ -509,22 +509,32 @@ fn picture_of(job: &Job, part: &Part) -> io::Result<(Vec<u8>, UVec2)> {
     Ok((data, size))
 }
 
+fn pixels_of(size: UVec2) -> usize {
+    size.x as usize * size.y as usize
+}
+
 /// A part of a picture, as blue, green, red and alpha, or 255 if there is none
 fn pixels(job: &Job, part: URect, has_alpha: bool) -> io::Result<Vec<u8>> {
     let is_bgra = match job.format {
         TextureFormat::Bgra8Unorm | TextureFormat::Bgra8UnormSrgb => true,
         TextureFormat::Rgba8Unorm | TextureFormat::Rgba8UnormSrgb => false,
+        TextureFormat::Rgba16Float if job.data.len() == pixels_of(job.size) * 8 => false,
         format => {
             let error = format!("the screen has the format {format:?}");
             return Err(io::Error::other(error));
         }
     };
-    let row = job.size.x as usize * 4;
-    let (from, to) = (part.min.x as usize * 4, part.max.x as usize * 4);
+    let is_hdr = job.format == TextureFormat::Rgba16Float;
+    let bytes = if is_hdr { 8 } else { 4 };
+    let row = job.size.x as usize * bytes;
+    let (from, to) = (part.min.x as usize * bytes, part.max.x as usize * bytes);
     let rows = job.data.chunks_exact(row);
     let rows = rows.skip(part.min.y as usize).take(part.height() as usize);
-    let mut data = Vec::with_capacity(part.width() as usize * part.height() as usize * 4);
+    let mut data = Vec::with_capacity(pixels_of(part.size()) * bytes);
     rows.for_each(|row| data.extend_from_slice(&row[from..to]));
+    if is_hdr {
+        data = crate::hdr::color::to_sdr(&data);
+    }
     for pixel in data.as_chunks_mut::<4>().0 {
         if !is_bgra {
             pixel.swap(0, 2);
@@ -726,6 +736,16 @@ mod tests {
         let rgba = pixels(&job(TextureFormat::Rgba8UnormSrgb), part, true).unwrap();
         assert_eq!(rgba, [18, 17, 16, 19, 22, 21, 20, 23]);
         assert!(pixels(&job(TextureFormat::Rgba16Float), part, true).is_err());
+        // Light, where 1 is white
+        let light = [2.0, 2.0, 2.0, 1.0, 0.0, 0.5, 1.0, 1.0].map(half::f16::from_f32);
+        let job = Job {
+            size: UVec2::new(2, 1),
+            data: light.iter().flat_map(|v| v.to_le_bytes()).collect(),
+            ..job(TextureFormat::Rgba16Float)
+        };
+        let all = URect::new(0, 0, 2, 1);
+        let bgra = pixels(&job, all, false).unwrap();
+        assert_eq!(bgra, [255, 255, 255, 255, 255, 188, 0, 255]);
     }
 
     #[test]

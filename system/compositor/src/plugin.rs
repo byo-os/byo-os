@@ -23,6 +23,7 @@ use crate::render::group;
 use crate::render::mirror;
 use crate::render::relief;
 use crate::render::skip::NeedsFrame;
+use crate::render::splash;
 use crate::resize;
 use crate::scale;
 use crate::screens;
@@ -77,6 +78,7 @@ impl Plugin for ByoPlugin {
             .add_plugins(crate::render::rings::RingsPlugin)
             .add_plugins(crate::render::skip::SkipPlugin)
             .add_plugins(crate::render::cover::CoverPlugin)
+            .add_plugins(crate::hdr::SurfacePlugin)
             .add_plugins(crate::screenshot::ScreenshotPlugin)
             .add_plugins(crate::buffer::render::BufferPlugin)
             .add_plugins(scroll_message::ScrollMessagePlugin)
@@ -238,6 +240,13 @@ pub fn add_object_systems(app: &mut App) {
         relief::draw_reliefs
             .after(UiSystems::PostLayout)
             .after(style::concentric::round_corners)
+            .before(AssetEventSystems),
+    )
+    .add_message::<splash::Press>()
+    .add_systems(
+        PostUpdate,
+        splash::draw_splashes
+            .after(UiSystems::PostLayout)
             .before(AssetEventSystems),
     )
     .add_systems(

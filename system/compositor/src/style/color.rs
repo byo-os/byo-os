@@ -1,5 +1,6 @@
 //! CSS color parser — hex, rgb(), rgba(), hsl(), hsla(), and named colors.
 
+use crate::hdr::color::{decode, from_display_p3};
 use crate::props::types::parse_f32;
 use bevy::prelude::*;
 
@@ -33,7 +34,36 @@ pub fn parse_color(s: &str) -> Option<Color> {
         return parse_hsl_values(rest);
     }
 
+    // color(), where other colors than those of sRGB can be
+    if let Some(rest) = s.strip_prefix("color(").and_then(|r| r.strip_suffix(')')) {
+        return parse_in_space(rest);
+    }
+
     None
+}
+
+/// `display-p3 1 0.5 0 / 50%`. In classes, there is `_` instead of spaces. Numbers can be above 1, see `COLOR.md`.
+fn parse_in_space(inner: &str) -> Option<Color> {
+    let inner = inner.replace('_', " ");
+    let mut parts = split_color_args(&inner).into_iter();
+    let space = parts.next()?;
+    let number = |s: &str| match s.strip_suffix('%') {
+        Some(part) => parse_f32(part).map(|v| v / 100.0),
+        None => parse_f32(s),
+    };
+    let mut next = || number(parts.next()?);
+    let color = Vec3::new(next()?, next()?, next()?);
+    let alpha = parts.next().map_or(Some(1.0), parse_alpha_component)?;
+    if parts.next().is_some() {
+        return None;
+    }
+    let light = match space {
+        "srgb" => decode(color),
+        "srgb-linear" => color,
+        "display-p3" => from_display_p3(color),
+        _ => return None,
+    };
+    Some(Color::linear_rgba(light.x, light.y, light.z, alpha))
 }
 
 fn parse_hex(hex: &str) -> Option<Color> {
@@ -369,6 +399,30 @@ mod tests {
                 && (a.alpha - b.alpha).abs() < 0.02,
             "Colors differ: {a:?} vs {b:?}"
         );
+    }
+
+    #[test]
+    fn colors_beyond_srgb() {
+        let light = |s: &str| parse_color(s).map(|c| c.to_linear());
+        let red = light("color(display-p3 1 0 0)").unwrap();
+        assert!(red.red > 1.2 && red.green < -0.03 && red.alpha == 1.0);
+        let half = light("color(display-p3_100%_0_0_/_50%)").unwrap();
+        assert_eq!((half.red, half.alpha), (red.red, 0.5));
+        assert_eq!(
+            light("color(srgb-linear 3 0.5 0)"),
+            Some(LinearRgba::rgb(3.0, 0.5, 0.0))
+        );
+        assert_color_eq(
+            parse_color("color(srgb 1 0.5 0)").unwrap(),
+            Color::srgb(1.0, 0.5, 0.0),
+        );
+        for bad in [
+            "color(display-p3 1 0)",
+            "color(x 1 0 0)",
+            "color(srgb 1 0 0 1 1)",
+        ] {
+            assert_eq!(light(bad), None, "{bad}");
+        }
     }
 
     #[test]

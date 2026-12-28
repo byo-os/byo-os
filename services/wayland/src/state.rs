@@ -48,6 +48,7 @@ use smithay::wayland::xdg_activation::XdgActivationState;
 use crate::bridge::Bridge;
 use crate::capture::Captures;
 use crate::clipboard::Clipboards;
+use crate::color_management::ColorManagement;
 use crate::content::{Callbacks, Content};
 use crate::dmabuf::Gpu;
 use crate::input::Person;
@@ -99,6 +100,7 @@ pub struct State {
     pub shortcuts_inhibit: KeyboardShortcutsInhibitState,
 
     pub outputs: Outputs,
+    pub colors: ColorManagement,
     /// The one that clients draw at. It is always whole, and the same for all screens.
     pub scale: f64,
     /// The time between two frames.
@@ -193,6 +195,7 @@ impl State {
             activation: XdgActivationState::new::<Self>(d),
             shortcuts_inhibit: KeyboardShortcutsInhibitState::new::<Self>(d),
             outputs,
+            colors: ColorManagement::default(),
             scale: 1.0,
             refresh: Duration::from_micros(16_667),
             roots: Vec::new(),

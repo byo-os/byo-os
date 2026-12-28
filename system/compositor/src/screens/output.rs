@@ -20,6 +20,7 @@ use bevy::render::render_asset::RenderAssets;
 use bevy::render::render_resource::{
     Buffer, BufferDescriptor, BufferUsages, CommandEncoderDescriptor, Extent3d, MapMode, Origin3d,
     PollType, TexelCopyBufferInfo, TexelCopyBufferLayout, TexelCopyTextureInfo, TextureAspect,
+    TextureFormat,
 };
 use bevy::render::renderer::{RenderDevice, RenderQueue};
 use bevy::render::texture::GpuImage;
@@ -30,6 +31,7 @@ use byo::{FromProps, Prop};
 use super::{Screens, Source, VirtualScreenProps, window_of_mouse};
 use crate::capture::Secrets;
 use crate::cursor::Shown;
+use crate::hdr::color::to_sdr;
 use crate::io::StdoutEmitter;
 use crate::pointer::Pointer;
 use crate::tree::ByoNode;
@@ -121,6 +123,8 @@ struct Picture {
     state: Arc<AtomicU8>,
     size: UVec2,
     row: usize,
+    /// It has light in floating-point numbers, see [`crate::hdr`]
+    is_hdr: bool,
     taken: Taken,
 }
 
@@ -390,7 +394,8 @@ fn read(
     taken: Taken,
 ) -> Picture {
     let size = part.size();
-    let row = (size.x as usize * 4).next_multiple_of(ROW);
+    let is_hdr = image.texture.format() == TextureFormat::Rgba16Float;
+    let row = (size.x as usize * bytes(is_hdr)).next_multiple_of(ROW);
     let buffer = device.create_buffer(&BufferDescriptor {
         label: Some("byo_screen"),
         size: (row * size.y as usize) as u64,
@@ -437,8 +442,14 @@ fn read(
         state,
         size,
         row,
+        is_hdr,
         taken,
     }
+}
+
+/// For a pixel
+fn bytes(is_hdr: bool) -> usize {
+    if is_hdr { 8 } else { 4 }
 }
 
 // -- The thread ----------------------------------------------------------------------
@@ -536,13 +547,16 @@ fn pixels(picture: &Picture) -> io::Result<Vec<u8>> {
     }
     let mapped = picture.buffer.slice(..).get_mapped_range();
     let mapped = mapped.map_err(|e| io::Error::other(format!("{e:?}")))?;
-    let width = picture.size.x as usize * 4;
+    let width = picture.size.x as usize * bytes(picture.is_hdr);
     let mut data = Vec::with_capacity(width * picture.size.y as usize);
     for row in mapped.chunks_exact(picture.row) {
         data.extend_from_slice(&row[..width]);
     }
     drop(mapped);
     picture.buffer.unmap();
+    if picture.is_hdr {
+        data = to_sdr(&data);
+    }
     for pixel in data.as_chunks_mut::<4>().0 {
         pixel.swap(0, 2);
         pixel[3] = 255;

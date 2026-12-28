@@ -7,10 +7,21 @@ struct ReduceParams {
     ratio: f32,
     // 1 if colors shouldn't be multiplied by alpha, as in images.
     is_straight: f32,
+    // How bright a pixel can be, as a multiple of white, or 0 if there is nothing to do.
+    most: f32,
 }
 
 @group(0) @binding(0) var source: texture_2d<f32>;
 @group(0) @binding(1) var<uniform> params: ReduceParams;
+
+// What is brighter than `most` keeps its color, but gets whiter the brighter it is. The same as in `hdr/color.rs`.
+fn limited(color: vec3<f32>, most: f32) -> vec3<f32> {
+    let high = max(color.r, max(color.g, color.b));
+    if most <= 0.0 || high <= most {
+        return color;
+    }
+    return mix(color / high, vec3<f32>(1.0), 1.0 - most / high) * most;
+}
 
 @fragment
 fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
@@ -31,7 +42,7 @@ fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
     // Colors are multiplied by alpha already, so they can be added.
     let color = sum / (params.ratio * params.ratio);
     if params.is_straight == 0.0 || color.a <= 0.0 {
-        return color;
+        return vec4<f32>(limited(color.rgb, params.most), color.a);
     }
-    return vec4<f32>(color.rgb / color.a, color.a);
+    return vec4<f32>(limited(color.rgb / color.a, params.most), color.a);
 }

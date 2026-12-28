@@ -23,6 +23,7 @@ use crate::props::view::ViewProps;
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::{Effects, Group, NestedLayer};
 use crate::render::layer::{LayerRender, spawn_layer_render};
+use crate::render::splash::{Splash, SplashMaterial, Spreading};
 use crate::style::edges::Edges;
 use crate::style::tailwind::TransformStyle;
 use crate::transition::state::ActiveTransitions;
@@ -194,6 +195,7 @@ pub fn place_layer(world: &mut World, layer: Entity) {
                 BackgroundGradient,
                 Edges,
                 MaterialNode<EdgesMaterial>,
+                (Splash, Spreading, MaterialNode<SplashMaterial>),
             )>();
             entity.remove_with_requires::<Node>();
             entity.insert(ActiveTransitions::default());

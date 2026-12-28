@@ -29,6 +29,7 @@ use smithay::wayland::single_pixel_buffer::get_single_pixel_buffer;
 use smithay::wayland::viewporter::ViewportCachedState;
 
 use crate::color::Colors;
+use crate::color_management::Light;
 use crate::dmabuf;
 use crate::shm::ShmBuffer;
 use crate::timing::{self, Waiting};
@@ -130,6 +131,7 @@ pub struct Content {
     /// Which part of the buffer is shown, in pixels.
     source: Option<Rectangle<f64, Logical>>,
     colors: Colors,
+    light: Light,
     alpha: f32,
     /// Whether the client wants a frame around it, which it can say before it is a window.
     pub is_framed: bool,
@@ -160,6 +162,7 @@ impl Content {
             size: Size::default(),
             source: None,
             colors: Colors::default(),
+            light: Light::default(),
             alpha: 1.0,
             is_framed: false,
             token: String::new(),
@@ -205,6 +208,7 @@ impl Content {
         let mut alpha = states.cached_state.get::<AlphaModifierSurfaceCachedState>();
         self.alpha = alpha.current().multiplier_f32().unwrap_or(1.0);
         self.colors = *states.cached_state.get::<Colors>().current();
+        self.light = *states.cached_state.get::<Light>().current();
         let mut attributes = states.cached_state.get::<SurfaceAttributes>();
         let attributes = attributes.current();
         self.scale = attributes.buffer_scale.max(1);
@@ -366,6 +370,7 @@ impl Content {
         props.push(Prop::val("width", width.to_string()));
         props.push(Prop::val("height", height.to_string()));
         props.extend(self.colors.props());
+        props.extend(self.light.props());
         props.push(Prop::val("frame", self.frame.to_string()));
         if !damage.is_empty() {
             let rects = damage.iter().map(|r| {

@@ -13,6 +13,8 @@ struct TurnParams {
     // How many pixels of both pictures become one, how much one sees of the old one, and by how many quarters it is
     // turned, or -1 while it moves
     rest: vec4<f32>,
+    // How bright a pixel can be, or 0 if there is nothing to do
+    light: vec4<f32>,
 }
 
 @group(0) @binding(0) var now_picture: texture_2d<f32>;
@@ -81,11 +83,22 @@ fn moving(pixel: vec2<f32>) -> vec4<f32> {
     return vec4<f32>(mix(now_sum, old_sum, params.rest.z) * 0.25, 1.0);
 }
 
+// What is brighter than `most` keeps its color, but gets whiter the brighter it is. The same as in `hdr/color.rs`.
+fn limited(color: vec3<f32>, most: f32) -> vec3<f32> {
+    let high = max(color.r, max(color.g, color.b));
+    if most <= 0.0 || high <= most {
+        return color;
+    }
+    return mix(color / high, vec3<f32>(1.0), 1.0 - most / high) * most;
+}
+
 @fragment
 fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
     let pixel = floor(position.xy) - params.at.xy;
     if params.rest.w < 0.0 {
-        return moving(pixel);
+        let color = moving(pixel);
+        return vec4<f32>(limited(color.rgb, params.light.x), color.a);
     }
-    return still(pixel, i32(params.rest.w));
+    let color = still(pixel, i32(params.rest.w));
+    return vec4<f32>(limited(color.rgb, params.light.x), color.a);
 }

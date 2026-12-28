@@ -17,6 +17,7 @@ use crate::components::{ByoLayer, ByoText, ByoView, ByoWindow};
 use crate::events::config::EventSubscriptions;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
+use crate::render::splash::Press;
 use crate::screens::Screens;
 use crate::scroll::FingerPhase;
 
@@ -885,6 +886,7 @@ fn on_pointer_down(
     mut event: On<PointerPress>,
     dispatcher: Dispatcher,
     mut seats: MessageWriter<SeatInput>,
+    mut presses: MessageWriter<Press>,
 ) {
     event.propagate(false);
     let is_primary = event.button == PointerButton::Primary;
@@ -903,6 +905,13 @@ fn on_pointer_down(
         Some(bevy_button(event.button)),
         false,
     );
+    if is_primary {
+        presses.write(Press::Down {
+            entity: event.entity,
+            pointer: event.pointer.id,
+            at: event.pointer.position,
+        });
+    }
 }
 
 fn on_pointer_up(mut event: On<PointerRelease>, dispatcher: Dispatcher) {

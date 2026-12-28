@@ -12,6 +12,7 @@ use super::store::{
     DeletePlacementRequest, KittyGfxImage, KittyGfxImageStore, PendingUpload, PlacementRequest,
 };
 use crate::buffer::memory::Memory;
+use crate::hdr::picture;
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
 
@@ -31,6 +32,7 @@ pub fn process_single(
     emitter: &StdoutEmitter,
     cursor_pos: (usize, usize),
     tty_target: &str,
+    is_hdr: bool,
 ) {
     let cmd = match kitty_gfx::parse(payload) {
         Ok(cmd) => cmd,
@@ -42,7 +44,8 @@ pub fn process_single(
 
     match cmd.action {
         Action::TransmitDisplay | Action::Transmit => {
-            handle_transmit(&cmd, store, images, emitter, cursor_pos, tty_target);
+            let at = (cursor_pos, tty_target);
+            handle_transmit(&cmd, store, images, emitter, at, is_hdr);
         }
         Action::Put => {
             handle_put(&cmd, store, emitter, cursor_pos, tty_target);
@@ -65,8 +68,8 @@ fn handle_transmit(
     store: &mut KittyGfxImageStore,
     images: &mut Assets<Image>,
     emitter: &StdoutEmitter,
-    cursor_pos: (usize, usize),
-    tty_target: &str,
+    (cursor_pos, tty_target): ((usize, usize), &str),
+    is_hdr: bool,
 ) {
     // The start of a new upload means the previous one was given up. (Uploads that
     // clients give up usually don't get here: the orchestrator collects the parts.)
@@ -226,6 +229,8 @@ fn handle_transmit(
             default(),
             RenderAssetUsages::RENDER_WORLD,
         ) {
+            // Otherwise, the screen couldn't show these colors anyway.
+            Ok(img) if is_hdr => picture::as_light(&raw, &img).unwrap_or(img),
             Ok(img) => img,
             Err(e) => {
                 warn!("PNG decode error: {e}");

@@ -106,6 +106,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .init_asset::<render::group::GroupMaterial>()
         .init_asset::<render::relief::ReliefMaterial>()
         .init_asset::<render::edges::EdgesMaterial>()
+        .init_asset::<render::splash::SplashMaterial>()
         .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
             30,
         )))
@@ -1247,6 +1248,27 @@ fn order_from_class() {
     assert_eq!(show(&app, "p"), "p(c b d a)");
     send(&mut app, "@view d ~order @view a ~class");
     assert_eq!(show(&app, "p"), "p(c a b d)");
+}
+
+#[test]
+fn background_images_have_the_color_of_the_text() {
+    let mut app = app();
+    graphics(&mut app, "a=t,f=32,s=1,v=1,i=7,q=2;/////w==");
+    send(
+        &mut app,
+        "+view row { +view v width=9 height=9 background-image=\"$img(7)\" }",
+    );
+    let color = |app: &App| get::<ImageNode>(app, "v").color.to_srgba().to_hex();
+    assert_eq!(color(&app), "#FFFFFF", "as it is");
+    send(&mut app, "@view v background-image-color=fg");
+    let fg = style::theme::current().color("fg").unwrap();
+    assert_eq!(color(&app), fg.to_srgba().to_hex());
+    send(&mut app, "@view row class='inside-fg-[#102030]'");
+    assert_eq!(color(&app), "#102030");
+    send(&mut app, "@view v background-image-color='#ff0000'");
+    assert_eq!(color(&app), "#FF0000");
+    send(&mut app, "@view v ~background-image-color");
+    assert_eq!(color(&app), "#FFFFFF");
 }
 
 #[test]
@@ -3547,6 +3569,52 @@ fn edges_come_and_go() {
 }
 
 #[test]
+fn ink_spreads_from_where_it_is_pressed() {
+    use ButtonState::{Pressed, Released};
+    use bevy::ui_render::prelude::MaterialNode;
+    use render::splash::{SplashMaterial, Spreading};
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view p class=flex {
+           +view a class=splash-white/25 width=100 height=100 events=pointerdown { +view in width=100 height=100 }
+           +view b width=100 height=100 events=pointerdown
+           +view c class=splash width=100 height=100 {
+             +view d width=100 height=100 events=pointerdown
+           }
+         }",
+    );
+    let press = |app: &mut App, x, state| {
+        mouse(app, x, 50.0, None);
+        mouse(app, x, 50.0, Some((MouseButton::Left, state)));
+        answer(app, &output, "handled=true");
+        app.update();
+    };
+    let is_drawn = |app: &App, id: &str| has::<MaterialNode<SplashMaterial>>(app, id);
+    press(&mut app, 50.0, Pressed);
+    assert!(is_drawn(&app, "a") && !is_drawn(&app, "in"));
+    for _ in 0..20 {
+        app.update();
+    }
+    assert!(has::<Spreading>(&app, "a"), "it stays while it is held");
+    press(&mut app, 50.0, Released);
+    for _ in 0..20 {
+        app.update();
+    }
+    assert!(!is_drawn(&app, "a") && !has::<Spreading>(&app, "a"));
+
+    // Nothing without the class, nor below something else that is pressed
+    for (x, id) in [(150.0, "b"), (250.0, "c"), (250.0, "d")] {
+        press(&mut app, x, Pressed);
+        assert!(!has::<Spreading>(&app, id), "{id}");
+        press(&mut app, x, Released);
+    }
+    send(&mut app, "+appearance look reduced-motion");
+    press(&mut app, 50.0, Pressed);
+    assert!(!has::<Spreading>(&app, "a"));
+}
+
+#[test]
 fn shortcuts_come_before_the_focus() {
     let (mut app, output) = app_with_output();
     send(
@@ -4576,6 +4644,74 @@ fn the_size_of_everything() {
     assert_eq!(drawn(&app), (UVec2::new(1280, 720), 1.0));
     assert_eq!(*app.world().resource::<Scale>(), Scale::default());
     assert!(!app.world().entity(main).contains::<Drawing>());
+}
+
+#[test]
+fn a_screen_shows_hdr_while_there_is_some() {
+    use bevy::camera::Hdr;
+    use bevy::render::render_resource::TextureFormat;
+    let (mut app, output) = app_with_output();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
+    let camera = cameras.single(world).unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    let mut windows = world.query_filtered::<Entity, With<PrimaryWindow>>();
+    let window = windows.single(world).unwrap();
+    app.insert_resource(hdr::Lights::for_test(window, 4.0));
+
+    let path = std::env::temp_dir().join(format!("byo-hdr-{}", std::process::id()));
+    std::fs::write(&path, [0; 8]).unwrap();
+    let buffer = format!(
+        "+buffer a:b path=\"{}\" width=2 height=1 format=xrgb2101010 color=bt2020-pq frame=1",
+        path.display()
+    );
+    let state = |app: &App| {
+        let plane = app.world().resource::<screens::Screens>().plane().cloned();
+        let picture = app
+            .world()
+            .get::<buffer::Picture>(find(app, "a:b").unwrap());
+        let image = picture.unwrap().image.clone().unwrap();
+        let images = app.world().resource::<Assets<Image>>();
+        let format = |image: &Handle<Image>| images.get(image).unwrap().texture_descriptor.format;
+        (
+            plane.as_ref().map(|plane| format(&plane.image)),
+            format(&image),
+            app.world().get::<Hdr>(camera).is_some(),
+        )
+    };
+    let off = (None, TextureFormat::Rgba8UnormSrgb, false);
+    let on = (
+        Some(TextureFormat::Rgba16Float),
+        TextureFormat::Rgba16Float,
+        true,
+    );
+    // Without the setting, it is only known that it could.
+    send(&mut app, &buffer);
+    assert_eq!(state(&app), off);
+    let told = output.take_now();
+    assert!(
+        told.contains("hdr-capable headroom=4 gamut=display-p3"),
+        "{told}"
+    );
+    send(&mut app, "+display-settings s:display hdr=auto");
+    app.update();
+    assert_eq!(state(&app), on);
+    let told = output.take_now();
+    assert!(told.contains("hdr-capable hdr headroom=4"), "{told}");
+    send(&mut app, "@buffer a:b color=srgb frame=2");
+    app.update();
+    assert_eq!(state(&app), off);
+    let own = "+screen-settings s:one name=screen-1 hdr=off";
+    send(
+        &mut app,
+        &format!("{own} @display-settings s:display hdr=on @buffer a:b color=scrgb-linear frame=3"),
+    );
+    app.update();
+    assert_eq!(state(&app), off);
+    send(&mut app, "@screen-settings s:one hdr=on");
+    app.update();
+    assert_eq!(state(&app), on);
+    std::fs::remove_file(path).unwrap();
 }
 
 /// Open one more window next to the first one, and have the camera draw both.

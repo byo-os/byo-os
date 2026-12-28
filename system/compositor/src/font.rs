@@ -717,9 +717,19 @@ pub fn system_fonts() -> FontCx {
 /// "BYO Symbols", see `make.py` next to it
 const SYMBOLS: &[u8] = include_bytes!("../../../assets/fonts/symbols/ByoSymbols.ttf");
 
+/// Where fonts are that people have installed for something of ours, such as a theme. See `services/COMPONENTS.md`.
+fn folder_of_components() -> Option<PathBuf> {
+    let of = |name| std::env::var_os(name).map(PathBuf::from);
+    let data = of("XDG_DATA_HOME").filter(|d| d.is_absolute());
+    let data = data.or_else(|| Some(of("HOME")?.join(".local/share")));
+    data.map(|d| d.join("byo/fonts"))
+}
+
 /// The fonts to fall back to. Those of the registry are assets instead.
 fn add_ours(collection: &mut Collection) {
     collection.load_fonts_from_paths(["fonts/noto", "nudge"].map(|f| assets_dir().join(f)));
+    let folder = folder_of_components().filter(|f| f.is_dir());
+    collection.load_fonts_from_paths(folder);
     // What our own programs need doesn't depend on any file.
     collection.register_fonts(SYMBOLS.to_vec().into(), None);
 }

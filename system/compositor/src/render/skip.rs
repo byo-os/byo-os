@@ -37,6 +37,7 @@ use crate::frame::FrameRequests;
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::GroupMaterial;
 use crate::render::relief::ReliefMaterial;
+use crate::render::splash::SplashMaterial;
 use crate::screens;
 use crate::screenshot::{Parts, ScreenshotRequests};
 use crate::wake::Waker;
@@ -247,6 +248,7 @@ fn has_other_picture(world: &World) -> bool {
         || has_messages::<AssetEvent<GroupMaterial>>(world)
         || has_messages::<AssetEvent<ReliefMaterial>>(world)
         || has_messages::<AssetEvent<EdgesMaterial>>(world)
+        || has_messages::<AssetEvent<SplashMaterial>>(world)
         || has_messages::<AssetEvent<TextureAtlasLayout>>(world)
 }
 

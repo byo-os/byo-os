@@ -36,6 +36,7 @@ pub use remote::{RemoteInput, RemoteStep};
 pub use turn::Old;
 pub use turn::{Going, OrientationProps, Turned, Turns, turned_size};
 
+use crate::hdr::{Light, Lights};
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
 use crate::scale::{DisplaySettingsProps, MOST_PIXELS, Scale, whole};
@@ -59,6 +60,8 @@ pub struct ScreenSettingsProps {
     pub cutout: Option<String>,
     /// How what it shows is turned: `portrait`, `landscape` and so on. Without it, that depends on how it is held.
     pub orientation: Option<String>,
+    /// Instead of that for all, see [`crate::hdr`]
+    pub hdr: Option<String>,
 }
 
 /// A `virtual-screen`, which is only a picture for whoever has made it
@@ -104,6 +107,8 @@ pub struct Screen {
     pub orientation: Option<&'static str>,
     /// By how many quarters to the right that is done in the window
     pub turn: u8,
+    /// Whether it can show more than white, and does
+    pub light: Light,
 }
 
 /// A window has got a number, which never changes.
@@ -119,6 +124,8 @@ pub struct Plane {
     pub size: UVec2,
     /// How many pixels are drawn for a logical one
     pub density: f32,
+    /// It has light in floating-point numbers, as some screen shows more than white.
+    pub is_hdr: bool,
 }
 
 impl Plane {
@@ -329,6 +336,7 @@ pub fn build(app: &mut App) {
     use bevy::picking::PickingSystems;
     use bevy::ui::UiSystems;
 
+    crate::hdr::build(app);
     app.init_resource::<Screens>()
         .init_resource::<RemoteInput>()
         .init_resource::<Turns>()
@@ -455,7 +463,7 @@ pub fn arrange(
     copies: Query<(), With<output::CopyProps>>,
     orientations: Query<(&OrientationProps, &Made)>,
     mut turns: ResMut<Turns>,
-    device: Option<Res<RenderDevice>>,
+    (device, lights): (Option<Res<RenderDevice>>, Res<Lights>),
     mut scale: ResMut<Scale>,
     mut screens: ResMut<Screens>,
     mut commands: Commands,
@@ -544,9 +552,12 @@ pub fn arrange(
             let own = DisplaySettingsProps {
                 scale: wish.and_then(|w| w.scale).or(settings.scale),
                 rendering: settings.rendering.clone(),
+                ..default()
             };
             let shown = Scale::new(base, part.size(), &own).shown;
             shown_first.get_or_insert(shown);
+            let hdr = wish.and_then(|w| w.hdr.as_deref());
+            let hdr = hdr.or(settings.hdr.as_deref());
             let screen = Screen {
                 id,
                 name,
@@ -559,6 +570,7 @@ pub fn arrange(
                 cutout: None,
                 orientation: None,
                 turn: 0,
+                light: lights.of(*entity, hdr),
             };
             found.push(Found {
                 screen,
@@ -602,6 +614,7 @@ pub fn arrange(
                 cutout: None,
                 orientation: None,
                 turn: 0,
+                light: Light::default(),
                 id,
             },
             has_place: wish.is_some_and(|w| w.x.is_some()),
@@ -689,7 +702,9 @@ pub fn arrange(
     let mut new = put(found);
 
     let limit = device.map_or(MAX_TEXTURE_SIZE, |d| d.limits().max_texture_dimension_2d);
-    let is_plane = new.len() > 1 || has_virtuals || !copies.is_empty() || turns.needs_picture();
+    let is_hdr = new.iter().any(|s| s.light.is_on);
+    let is_plane =
+        new.len() > 1 || has_virtuals || !copies.is_empty() || turns.needs_picture() || is_hdr;
     let old = screens.plane.take().filter(|_| !has_new_picture);
     if is_plane && !new.is_empty() {
         let is_composited = settings.rendering.as_deref() == Some("composited");
@@ -707,12 +722,14 @@ pub fn arrange(
             min: all.min.as_ivec2(),
             size: all.size().as_uvec2().max(UVec2::ONE),
             density,
+            is_hdr,
         });
         scale.set_if_neq(Scale::of_plane(density, is_limited));
     } else if let Some(only) = new.first() {
         let own = DisplaySettingsProps {
             scale: wish(&only.id).and_then(|w| w.scale).or(settings.scale),
             rendering: settings.rendering,
+            ..default()
         };
         let new = Scale::new(only.base, only.pixels, &own);
         if new.is_limited() && !scale.is_limited() {
@@ -825,6 +842,7 @@ fn tell_screens(
             props.extend(screen.device.map(|d| Prop::val("device", d)));
             props.extend(screen.cutout.as_deref().map(|c| Prop::val("cutout", c)));
             props.extend(screen.orientation.map(|o| Prop::val("orientation", o)));
+            props.extend(screen.light.to_props());
             match screen.source {
                 Source::Virtual(entity) => {
                     let node = nodes.get(entity).ok();
@@ -876,6 +894,7 @@ mod tests {
                 cutout: None,
                 orientation: None,
                 turn: 0,
+                light: Light::default(),
             },
             has_place: at.is_some(),
         }
