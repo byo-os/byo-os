@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use byo_kit::component::items::Item;
 use byo_kit::component::list::{Entry, find, own_folder};
 use byo_kit::component::program;
 use byo_speech::language::{self, main_part};
@@ -121,7 +122,9 @@ pub fn choose<'a>(voices: &'a [Voice], wanted: &str, language: &str) -> Option<&
         return Some(wanted);
     }
     let system = language::system();
-    let language = language::plain(if language.is_empty() {
+    // Without a country, it is that of the system, so that not everything is read with an American voice.
+    let is_general = !language.contains(['-', '_']) && main_part(language) == main_part(&system);
+    let language = language::plain(if language.is_empty() || is_general {
         &system
     } else {
         language
@@ -191,11 +194,55 @@ fn of_piper(folder: &Path) -> Vec<Voice> {
     let voice = |own: &String| {
         let (language, name) = own.split_once('-')?;
         // The list knows how it is written.
-        let entry = find(&format!("voice-{}", own.replace('_', "-")));
+        let entry = find(&component_id(own));
         let name = entry.map_or(name, |e| e.component.name);
         Some(Voice::new(Engine::Piper, own, name, language))
     };
     names.iter().filter_map(voice).collect()
+}
+
+/// The voices in our folder that aren't components, as someone has put them there
+pub fn others() -> Vec<Item> {
+    others_in(&own_folder().join("voices"))
+}
+
+fn others_in(folder: &Path) -> Vec<Item> {
+    let voices = of_piper(folder).into_iter();
+    let voices = voices.filter(|v| find(&component_id(&v.own)).is_none());
+    let size = |own: &str| {
+        let files = folder.join(own).read_dir().into_iter().flatten().flatten();
+        files
+            .filter_map(|f| f.metadata().ok())
+            .map(|m| m.len())
+            .sum::<u64>()
+    };
+    let item = |v: Voice| Item {
+        bytes: size(&v.own),
+        name: v.label(),
+        id: v.own,
+    };
+    voices.map(item).collect()
+}
+
+/// Delete one of [`others`]. What it is a link to stays.
+pub fn remove(id: &str) -> std::io::Result<()> {
+    remove_in(id, &own_folder().join("voices"))
+}
+
+fn remove_in(id: &str, folder: &Path) -> std::io::Result<()> {
+    if !others_in(folder).iter().any(|v| v.id == id) {
+        return Err(std::io::ErrorKind::NotFound.into());
+    }
+    let path = folder.join(id);
+    match path.symlink_metadata()?.is_symlink() {
+        true => std::fs::remove_file(path),
+        false => std::fs::remove_dir_all(path),
+    }
+}
+
+/// What the list calls the voice in a folder of this name
+fn component_id(own: &str) -> String {
+    format!("voice-{}", own.replace('_', "-"))
 }
 
 /// A table with a heading: priority, language, age and gender, name, file, and others
@@ -426,6 +473,17 @@ Samantha            en_US    # Hello! My name is Samantha.
         }
         std::fs::write(folder.join("en_US-kristin/voice.onnx.json"), "{}").unwrap();
         let voices = of_piper(&folder);
+        // That one is a component, and this one isn't.
+        std::fs::create_dir_all(folder.join("en_US-own")).unwrap();
+        std::fs::write(folder.join("en_US-own/voice.onnx.json"), "{}").unwrap();
+        let others = others_in(&folder);
+        assert_eq!((others.len(), others[0].bytes), (1, 2));
+        assert_eq!(others[0].id, "en_US-own");
+        for id in ["en_US-kristin", "half", "..", ""] {
+            assert!(remove_in(id, &folder).is_err(), "{id}");
+        }
+        remove_in("en_US-own", &folder).unwrap();
+        assert!(others_in(&folder).is_empty() && folder.join("half").exists());
         std::fs::remove_dir_all(&folder).unwrap();
         assert_eq!(voices.len(), 1);
         assert_eq!(voices[0].label(), "Kristin (US English)");

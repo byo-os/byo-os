@@ -56,6 +56,56 @@ impl Sound {
     }
 }
 
+/// Speech that is `pace` times as fast, with the same voice: pieces of 40 ms of it, closer to each other or farther away. Each
+/// is taken from where it goes on best from the one before, so that the waves of a voice stay whole.
+pub fn at_pace(samples: &[f32], rate: u32, pace: f64) -> Vec<f32> {
+    if (pace - 1.0).abs() < 0.001 || pace <= 0.0 {
+        return samples.to_vec();
+    }
+    // Half of a piece, which the next one covers
+    let half = (rate as usize / 50).max(4);
+    // Deep voices have waves of about 10 ms.
+    let around = half / 2;
+    // This is precise enough to find them.
+    let stride = (rate as usize / 8000).max(1);
+    let at = |i: usize| samples.get(i).copied().unwrap_or(0.0);
+    let is_close = |from: usize, next: usize| {
+        let (mut both, mut own) = (0.0, 1e-6);
+        for i in (0..half).step_by(stride) {
+            both += at(from + i) * at(next + i);
+            own += at(from + i) * at(from + i);
+        }
+        both / own.sqrt()
+    };
+    let length = (samples.len() as f64 / pace) as usize;
+    let mut out = vec![0.0; length + 2 * half];
+    let mut last = 0;
+    for start in (0..length).step_by(half) {
+        let mut from = 0;
+        if start > 0 {
+            let next = last + half;
+            let middle = (start as f64 * pace) as usize;
+            let places = (middle.saturating_sub(around)..=middle + around).step_by(stride);
+            let places = places.map(|from| (is_close(from, next), from));
+            from = places
+                .max_by(|a, b| a.0.total_cmp(&b.0))
+                .map_or(middle, |p| p.1);
+        }
+        for i in 0..2 * half {
+            let turn = i as f32 / half as f32 * std::f32::consts::PI;
+            // Two of these on top of each other are 1. There is nothing before the first.
+            let share = match start == 0 && i < half {
+                true => 1.0,
+                false => 0.5 - 0.5 * turn.cos(),
+            };
+            out[start + i] += at(from + i) * share;
+        }
+        last = from;
+    }
+    out.truncate(length);
+    out
+}
+
 /// What is in a WAV file, as one channel. `None` if it is something else, or in a format that nobody here uses.
 pub fn read(data: &[u8]) -> Option<Sound> {
     let mut rest = data
@@ -226,6 +276,27 @@ mod tests {
         let mut odd = Resampler::new(44100, 16000);
         let count = odd.push(vec![0.5; 44100]).len();
         assert!((15999..=16000).contains(&count), "{count}");
+    }
+
+    #[test]
+    fn faster_with_the_same_voice() {
+        // A second of 200 Hz
+        let wave = |i: usize| (i as f32 / 8000.0 * 200.0 * std::f32::consts::TAU).sin();
+        let voice: Vec<f32> = (0..8000).map(wave).collect();
+        let waves = |samples: &[f32]| {
+            let ups = samples.windows(2).filter(|w| w[0] < 0.0 && w[1] >= 0.0);
+            ups.count() as f64 / samples.len() as f64
+        };
+        for pace in [0.5, 0.75, 1.25, 2.0, 3.0] {
+            let new = at_pace(&voice, 8000, pace);
+            assert_eq!(new.len(), (8000.0 / pace) as usize);
+            let change = waves(&new) / waves(&voice);
+            assert!((0.9..1.1).contains(&change), "{pace}: {change}");
+            let loudest = new.iter().fold(0.0_f32, |most, s| most.max(s.abs()));
+            assert!((0.8..1.3).contains(&loudest), "{pace}: {loudest}");
+        }
+        assert_eq!(at_pace(&voice, 8000, 1.0), voice);
+        assert!(at_pace(&[], 8000, 2.0).is_empty());
     }
 
     #[test]

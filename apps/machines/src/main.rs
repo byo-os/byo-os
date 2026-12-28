@@ -1343,7 +1343,7 @@ impl App {
                 self.installer.look_again();
                 self.wish(Wish::Find);
             }
-            "get-component" | "stop-component" | "component-info" => {
+            "get-component" | "stop-component" | "component-info" | "show-components" => {
                 self.installer.act(name, &self.out);
             }
             "copy-command" => self.copy(self.installer.command().unwrap_or_default(), seat),

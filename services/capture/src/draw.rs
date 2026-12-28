@@ -228,9 +228,11 @@ fn bar(tool: &Tool, settings: &Settings) -> Part {
                      pointer-events-none";
         page.view(id, class, |page| {
             if is_missing {
-                let props = panel("max-w-md px-3 py-2");
+                let props = panel("max-w-md px-3 py-2 flex-col items-center gap-2");
                 page.put_with("view", "missing", &props, |page| {
                     page.text("missing-text", &program::FFMPEG.hint(), "text-sm text-fg");
+                    let manage = [val("label", "Manage Components…"), val("size", "sm")];
+                    page.put("button", "missing-manage", &manage);
                 });
             }
             let class = "max-w-full flex-row flex-wrap items-center justify-center gap-2 p-2";

@@ -161,7 +161,22 @@ fn looking_again() {
     t.service.scanned(vec![dictionary("a", false)]);
     assert_eq!((t.take)(), "");
     t.service.scanned(vec![dictionary("b", true)]);
-    check(&(t.take)(), "+dictionary all version=2");
+    let out = (t.take)();
+    check(&out, "+dictionary all version=2");
+    // Nobody else knows what this is, so Settings can have it removed here.
+    check(
+        &out,
+        "+installed-items installed kind=dictionary used-by=Dictionary ids=b names=B sizes=1",
+    );
+    let mut known = components::all().iter();
+    let known = known
+        .find_map(|e| e.there.strip_prefix("lexicon/"))
+        .unwrap();
+    t.service
+        .scanned(vec![dictionary("a", false), dictionary(known, true)]);
+    check(&(t.take)(), "ids=\"\"");
+    let out = t.send("?remove 7 dictionary:installed id=a");
+    check(&out, ".remove 7 error=\"This dictionary was installed by");
 }
 
 #[test]

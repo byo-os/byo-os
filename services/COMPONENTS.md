@@ -109,15 +109,15 @@ to stop that. What runs as root doesn't listen to us at all, and the button says
 
 ## The service
 
-`byo-components` knows which of them are there, how large they are, and what would still need them. **Settings > Apps > Components** shows that, and
-is where they can be removed. An app that offers something itself runs the same code of `byo_kit`, and tells the service when it is done.
+`byo-components` knows which of them are there, how large they are, and what would still need them. **Settings > Components** shows that, by kind and
+with sizes, and is where they can be removed. Pages such as “Spelling” or that of an app show those that they use, too. An app that offers something itself runs the same code of `byo_kit`, and tells the service when it is done.
 
 The object is `components:components`, of type `components`. Its `version` is another one whenever something has changed, and while something is
 on its way, it has `busy=<id>`, `doing=install` or `remove`, `progress` from 0 to 100 if that is known, and `status`.
 
 | Request | |
 |---|---|
-| `?components 0 components:components` | Looks at the computer, which can take a second, and answers with one line for each in `ids`, `names`, `kinds`, `to`, `used-by`, `from`, `licenses`, `sizes`, `versions`, and with those below |
+| `?components 0 components:components` | Looks at the computer, which can take a second, and answers with one line for each in `ids`, `names`, `kinds`, `to`, `used-by`, `from`, `licenses`, `sizes`, `bytes`, `versions`, and with those below |
 
 | | |
 |---|---|
@@ -132,7 +132,16 @@ on its way, it has `busy=<id>`, `doing=install` or `remove`, `progress` from 0 t
 | `.install components:components id=ffmpeg` | One after the other, each with a `task` |
 | `.remove components:components id=ffmpeg` | Asks first. `parent` is the window that the question is about |
 | `.stop components:components id=ffmpeg` | Ends the installation, or takes it out of the queue |
-| `.look components:components` | Something may have changed. Everyone may send this, the others need the profile `components` |
+| `.show components:components id=ffmpeg` | Opens the page in Settings, at this one. The ID can also be a kind, such as `voice`. The address is `byo-settings:components/ffmpeg` |
+| `.look components:components` | Something may have changed. Everyone may send this and `.show`, the others need the profile `components` |
+
+### What isn't in the list
+
+People can have others, such as a dictionary that they have copied into its folder. Whoever uses them says so with an object of the type
+`installed-items`: `+installed-items installed kind=dictionary used-by=Dictionary ids="mine" names="My Words" sizes="1200000"`, with a line for each,
+and the size in bytes. `byo_kit::component::items` writes that. `byo-components` puts them into its answer, with IDs such as
+`from-dictionary-mine`. After it has asked, it sends `?remove 0 dictionary:installed id=mine` to the owner, which removes it, or answers with an
+`error`. `byo-dictionary` and `byo-speech` have such objects, which needs `allow make installed-items`. Fonts of people are in Font Book.
 
 ## Removing
 
@@ -153,7 +162,8 @@ An `Installer` has what is shown, and what goes on:
 
 - `installer.tell(…)` says who gets the news from its thread. The main loop gives them to `hear`, which says whether it is there now.
 - `installer.shown().draw("", page)` draws all of it into a view with `flex-col items-center gap-3`.
-- Events go to `event` first, and `do-get-component` and `do-stop-component` to `act`. `do-again` is for the program itself: it
+- Events go to `event` first, and `do-get-component`, `do-stop-component`, `do-component-info` and `do-show-components` to `act`. The last one is
+  “Manage Components…”, which opens the page in Settings. Elsewhere, `component::show(id, out)` does that. `do-again` is for the program itself: it
   calls `look_again` and tries once more.
 
 In a list, each row has what `shown().status()` says and `shown().draw_button("-3", page)`. As there is one task for each program, only

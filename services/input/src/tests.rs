@@ -481,6 +481,20 @@ fn the_menu_of_the_panel() {
 }
 
 #[test]
+fn the_keyboard_on_the_screen_from_the_menu() {
+    let mut t = start("abc japanese");
+    let out = t.send("!open-menu 0 source seat=c:s");
+    has(&out, "+menu-item menu-keyboard label=\"Show Keyboard\"");
+    let out = t.send("!activate 0 menu-keyboard seat=c:s");
+    has(&out, ".set screen-keys value=true");
+    t.send("!close-menu 0 source !change 9 screen-keys value=true");
+    let out = t.send("!open-menu 1 source seat=c:s");
+    has(&out, "label=\"Hide Keyboard\"");
+    let out = t.send("!activate 1 menu-keyboard seat=c:s");
+    has(&out, ".set screen-keys value=false");
+}
+
+#[test]
 fn removed_sources_are_not_used() {
     let mut t = start("abc korean");
     t.send("!activate 0 last seat=c:s");

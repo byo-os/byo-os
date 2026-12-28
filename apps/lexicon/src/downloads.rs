@@ -4,7 +4,7 @@
 use std::sync::{Arc, LazyLock};
 
 use byo_kit::component::list::{self, Entry};
-use byo_kit::component::{Heard, Installer, News};
+use byo_kit::component::{Heard, Installer, News, show};
 use byo_kit::dictionary::Installed;
 use byo_kit::form;
 use byo_kit::out::{SharedOut, val};
@@ -135,6 +135,7 @@ impl Downloads {
         match id {
             "downloads-show" => self.shows_all = !self.shows_all,
             // Those of the page without dictionaries
+            "do-show-components" => show("dictionary", out),
             "do-get-component" | "do-component-info" => {
                 let shown = self.first_shown();
                 self.act(shown, id.trim_start_matches("do-"), out);
@@ -214,6 +215,10 @@ impl Downloads {
                 true => "Show Fewer",
                 false => "Show All",
             };
+            form::row("downloads-manage", "Other downloads", "", page, |page| {
+                let props = [val("label", "Manage Components…")];
+                page.put("button", "do-show-components", &props);
+            });
             form::row("downloads-more", "More languages", "", page, |page| {
                 let props = [val("label", label), val("variant", "ghost")];
                 page.put("button", "downloads-show", &props);

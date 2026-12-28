@@ -5,7 +5,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use byo_speech::wav::Sound;
+use byo_speech::wav::{Sound, at_pace};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, SizedSample};
 
@@ -16,7 +16,10 @@ const OFTEN: Duration = Duration::from_millis(40);
 const IDLE: Duration = Duration::from_secs(2);
 
 enum Wish {
-    Play(u64, usize, Sound),
+    /// The last two are how fast it was made, and how fast it should be.
+    Play(u64, usize, Sound, f64, f64),
+    /// How fast all of it should be from now on
+    Rate(f64),
     Pause,
     Resume,
     Stop,
@@ -25,7 +28,7 @@ enum Wish {
 /// What it says, about a run and the number of a sentence in it
 #[derive(Debug, Clone, PartialEq)]
 pub enum Said {
-    /// So many seconds of it were heard.
+    /// So many seconds of it were heard, as it was made.
     At(u64, usize, f64),
     Played(u64, usize),
     /// There is no sound. The text is for people.
@@ -35,9 +38,64 @@ pub enum Said {
 struct Part {
     run: u64,
     index: usize,
+    /// Samples for each second
     rate: u32,
-    samples: Vec<f32>,
+    /// As it was made, and how fast that was
+    source: Arc<Vec<f32>>,
+    made: f64,
+    /// What is played: the rest of it from `from` on, and how much faster that is
+    samples: Arc<Vec<f32>>,
+    from: f64,
+    pace: f64,
     at: usize,
+}
+
+impl Part {
+    fn new(run: u64, index: usize, rate: u32, samples: Vec<f32>, made: f64) -> Self {
+        let source = Arc::new(samples);
+        Self {
+            run,
+            index,
+            rate,
+            samples: source.clone(),
+            source,
+            made,
+            from: 0.0,
+            pace: 1.0,
+            at: 0,
+        }
+    }
+
+    /// Which sample of the source is heard now
+    fn place(&self) -> f64 {
+        self.from + self.at as f64 * self.pace
+    }
+
+    /// The rest of it at another pace
+    fn paced(&self, pace: f64) -> Paced {
+        let from = (self.place() as usize).min(self.source.len());
+        Paced {
+            key: (self.run, self.index),
+            samples: Arc::new(at_pace(&self.source[from..], self.rate, pace)),
+            from: from as f64,
+            pace,
+        }
+    }
+
+    /// Go on with that. It took a moment to make, and this went on meanwhile.
+    fn set(&mut self, new: Paced) {
+        let at = ((self.place() - new.from) / new.pace).max(0.0) as usize;
+        self.at = at.min(new.samples.len());
+        (self.samples, self.from, self.pace) = (new.samples, new.from, new.pace);
+    }
+}
+
+/// The rest of a sentence, made faster or slower
+struct Paced {
+    key: (u64, usize),
+    samples: Arc<Vec<f32>>,
+    from: f64,
+    pace: f64,
 }
 
 #[derive(Default)]
@@ -65,7 +123,7 @@ impl Queue {
         let mut news = Vec::new();
         while let Some(part) = self.parts.front() {
             if part.at < part.samples.len() {
-                let seconds = part.at as f64 / f64::from(part.rate.max(1));
+                let seconds = part.place() / f64::from(part.rate.max(1));
                 news.push(Said::At(part.run, part.index, seconds));
                 break;
             }
@@ -78,19 +136,44 @@ impl Queue {
     /// The output has another rate than what is there.
     fn change_rate(&mut self, rate: u32) {
         for part in self.parts.iter_mut().filter(|p| p.rate != rate) {
-            let share = part.at as f64 / part.samples.len().max(1) as f64;
+            let place = part.place() * f64::from(rate) / f64::from(part.rate.max(1));
             let sound = Sound {
                 rate: part.rate,
-                samples: std::mem::take(&mut part.samples),
+                samples: part.source.to_vec(),
             };
-            part.samples = sound.at_rate(rate);
-            part.at = (share * part.samples.len() as f64) as usize;
-            part.rate = rate;
+            let new = Part::new(part.run, part.index, rate, sound.at_rate(rate), part.made);
+            let pace = std::mem::replace(part, new).pace;
+            part.at = (place as usize).min(part.samples.len());
+            if pace != 1.0 {
+                let paced = part.paced(pace);
+                part.set(paced);
+            }
+        }
+    }
+
+    fn set(&mut self, new: Paced) {
+        let mut parts = self.parts.iter_mut();
+        if let Some(part) = parts.find(|p| (p.run, p.index) == new.key) {
+            part.set(new);
         }
     }
 }
 
 type Shared = Arc<Mutex<Queue>>;
+
+/// Everything that is still to be heard at another rate. What makes the sound doesn't wait for that.
+fn change_pace(queue: &Shared, rate: f64) {
+    let copy = |p: &Part| Part {
+        source: p.source.clone(),
+        samples: p.samples.clone(),
+        ..*p
+    };
+    let parts: Vec<Part> = lock(queue).parts.iter().map(copy).collect();
+    for part in parts {
+        let new = part.paced(rate / part.made);
+        lock(queue).set(new);
+    }
+}
 
 fn lock(queue: &Shared) -> MutexGuard<'_, Queue> {
     queue.lock().unwrap_or_else(PoisonError::into_inner)
@@ -154,17 +237,16 @@ fn work(wishes: &Receiver<Wish>, tell: impl Fn(Said)) {
             (false, None) => Duration::from_secs(3600),
         };
         match wishes.recv_timeout(wait) {
-            Ok(Wish::Play(run, index, sound)) => {
+            Ok(Wish::Play(run, index, sound, made, wanted)) => {
                 let rate = output.as_ref().map_or(sound.rate, |(_, rate)| *rate);
-                let part = Part {
-                    run,
-                    index,
-                    rate,
-                    samples: sound.at_rate(rate),
-                    at: 0,
-                };
+                let mut part = Part::new(run, index, rate, sound.at_rate(rate), made);
+                if made != wanted {
+                    let paced = part.paced(wanted / made);
+                    part.set(paced);
+                }
                 lock(&queue).parts.push_back(part);
             }
+            Ok(Wish::Rate(rate)) => change_pace(&queue, rate),
             Ok(Wish::Pause) => lock(&queue).is_paused = true,
             Ok(Wish::Resume) => lock(&queue).is_paused = false,
             Ok(Wish::Stop) => *lock(&queue) = Queue::default(),
@@ -213,8 +295,14 @@ impl Player {
         let _ = self.0.send(wish);
     }
 
-    pub fn play(&self, run: u64, index: usize, sound: Sound) {
-        self.wish(Wish::Play(run, index, sound));
+    /// `made` is how fast it was made, and `rate` how fast it should be.
+    pub fn play(&self, run: u64, index: usize, sound: Sound, made: f64, rate: f64) {
+        self.wish(Wish::Play(run, index, sound, made, rate));
+    }
+
+    /// How fast it goes on
+    pub fn set_rate(&self, rate: f64) {
+        self.wish(Wish::Rate(rate));
     }
 
     pub fn pause(&self) {
@@ -236,13 +324,7 @@ mod tests {
     use super::*;
 
     fn part(index: usize, samples: &[f32]) -> Part {
-        Part {
-            run: 1,
-            index,
-            rate: 2,
-            samples: samples.to_vec(),
-            at: 0,
-        }
+        Part::new(1, index, 2, samples.to_vec(), 1.0)
     }
 
     #[test]
@@ -270,5 +352,39 @@ mod tests {
         queue.change_rate(4);
         assert_eq!((queue.parts[0].at, queue.parts[0].samples.len()), (4, 8));
         assert_eq!(queue.news(), [Said::At(1, 0, 1.0)]);
+    }
+
+    #[test]
+    fn another_pace_in_the_middle() {
+        let queue = Shared::default();
+        let samples = vec![0.5; 8000];
+        // One was made at the normal rate, and one is twice as fast already.
+        let parts = [1.0, 2.0].map(|made| Part::new(1, made as usize, 8000, samples.clone(), made));
+        lock(&queue).parts.extend(parts);
+        lock(&queue).parts[0].at = 4000;
+        change_pace(&queue, 2.0);
+        let mut all = lock(&queue);
+        assert_eq!(all.parts[0].samples.len(), 2000);
+        assert_eq!(all.parts[1].samples.len(), 8000);
+        assert_eq!(all.news(), [Said::At(1, 1, 0.5)]);
+        all.parts[0].at = 1000;
+        assert_eq!(all.news(), [Said::At(1, 1, 0.75)]);
+        drop(all);
+        // It goes on from there, also with another output.
+        change_pace(&queue, 0.5);
+        let mut all = lock(&queue);
+        assert_eq!(all.parts[0].samples.len(), 4000);
+        all.change_rate(4000);
+        assert_eq!(all.news(), [Said::At(1, 1, 0.75)]);
+        assert_eq!(all.parts[0].samples.len(), 2000);
+    }
+
+    #[test]
+    fn what_went_on_meanwhile() {
+        let mut part = Part::new(1, 0, 8000, vec![0.5; 8000], 1.0);
+        let new = part.paced(2.0);
+        part.at = 800;
+        part.set(new);
+        assert_eq!((part.at, part.place()), (400, 800.0));
     }
 }

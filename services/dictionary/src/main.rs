@@ -16,6 +16,7 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
+use byo_kit::component::{items, list as components};
 use byo_kit::dictionary::{Installed, url_of, write};
 use byo_kit::floating::{self, Rect};
 use byo_kit::opening;
@@ -29,6 +30,9 @@ use panel::{Panel, Shown};
 
 /// The object that everyone asks
 const ALL: &str = "all";
+
+/// Those that Settings can remove, although it doesn't know them
+const ITEMS: &str = "installed";
 
 const DOMAIN: &str = "dictionary";
 
@@ -181,7 +185,26 @@ impl Service {
             val("version", self.version.to_string()),
             val("count", self.used().len().to_string()),
         ];
-        self.page(|page| page.put("dictionary", ALL, &props));
+        let own = items::write("dictionary", "Dictionary", &self.unknown());
+        self.page(|page| {
+            page.put("dictionary", ALL, &props);
+            page.put(items::TYPE, ITEMS, &own);
+        });
+    }
+
+    /// Those of the user that aren't components, such as one that someone has copied into the folder
+    fn unknown(&self) -> Vec<items::Item> {
+        let is_known = |d: &Dictionary| {
+            let there = format!("lexicon/{}", d.id);
+            components::all().iter().any(|e| e.there == there)
+        };
+        let own = self.installed.iter().filter(|d| d.is_own && !is_known(d));
+        let item = |d: &Dictionary| items::Item {
+            id: d.id.clone(),
+            name: d.name.clone(),
+            bytes: d.size,
+        };
+        own.map(item).collect()
     }
 
     /// All in the order that someone wants. New ones are at the end: first those that say what a word means, then
@@ -284,6 +307,10 @@ impl Service {
     fn request(&mut self, kind: &str, seq: u64, target: &str, props: &[Prop]) {
         let text = get(props, "text").unwrap_or_default().to_owned();
         let answer = match kind {
+            "remove" if local(target) == ITEMS => {
+                let id = get(props, "id").unwrap_or_default();
+                self.remove(id)
+            }
             _ if local(target) != ALL => vec![val("error", "unhandled")],
             "define" => return self.work(Task::Define(text), Wants::Request(seq)),
             "words" => {

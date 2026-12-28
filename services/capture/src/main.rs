@@ -27,6 +27,7 @@ use std::time::{Duration, Instant};
 use byo::screens::Screens;
 use byo::{Command, Prop, memory, mime};
 use byo_capture::sound;
+use byo_kit::component;
 use byo_kit::icons::Picture;
 use byo_kit::opening;
 use byo_kit::out::{Image, SharedOut, flag, val};
@@ -1428,6 +1429,11 @@ impl Capture {
             ("colors", _) => return self.colors_event(kind, props),
             // What is pressed in the bar isn't for the overlay.
             ("bar" | "missing", "pointerdown" | "pointerup") => {}
+            // Settings would be below the overlay.
+            ("missing-manage", "press") => {
+                component::show("ffmpeg", &self.out);
+                self.pressed("close", seat);
+            }
             ("corner", _) => self.corner_event(kind, props),
             ("options", "close") => {
                 self.page(|page| page.remove("popup", "options"));

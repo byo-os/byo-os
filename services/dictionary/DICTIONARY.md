@@ -61,7 +61,8 @@ The files stay on the disk. Only what is needed to find words is in memory, from
 ## Downloads
 
 Those that the app offers are in [`services/components/list/lexicon.toml`](../components/list/lexicon.toml), and
-[`lexicon.sh`](../components/scripts/lexicon.sh) gets them. See [`COMPONENTS.md`](../COMPONENTS.md). They are separate works with licenses of their own, and aren't a part of BYO/OS:
+[`lexicon.sh`](../components/scripts/lexicon.sh) gets them. See [`COMPONENTS.md`](../COMPONENTS.md). They are separate works with licenses of their own, and aren't a part of BYO/OS. Settings can also remove those that people have copied into the folder
+themselves, see [`installed-items`](../COMPONENTS.md#what-isnt-in-the-list).
 
 | What | License |
 |---|---|

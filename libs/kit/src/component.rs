@@ -7,6 +7,7 @@
 //!
 //! What there is stands in the [`list`]. `byo-components` shows it all in Settings, and removes things again.
 
+pub mod items;
 pub mod list;
 
 use std::io::{BufRead as _, BufReader, Read, Result};
@@ -532,6 +533,17 @@ pub struct Shown {
 
 type Tell = Arc<dyn Fn(News) + Send + Sync>;
 
+/// Show the list of all in the settings, at this one, or at one of the [`KINDS`](list::KINDS).
+pub fn show(id: &str, out: &SharedOut) {
+    out.batch(|em| em.message("show", SERVICE, &[val("id", id)]));
+}
+
+fn id_of(component: &'static Component) -> &'static str {
+    let mut all = list::all().iter();
+    let entry = all.find(|e| std::ptr::eq(&e.component, component));
+    entry.map_or("", |e| e.id)
+}
+
 /// Gets a component if someone wants that. Whoever has it passes on events and news, and draws what is `shown`.
 pub struct Installer {
     component: &'static Component,
@@ -619,6 +631,7 @@ impl Installer {
             "get-component" => self.start(out),
             "stop-component" => self.stop(out),
             "component-info" => self.is_detailed = !self.is_detailed,
+            "show-components" => show(id_of(self.component), out),
             _ => return false,
         }
         true
@@ -910,7 +923,7 @@ impl Shown {
             }
         });
         if !self.is_detailed {
-            return;
+            return self.draw_manage(end, page);
         }
         let class = "w-full max-w-md flex-col items-center gap-3 pt-2";
         page.view(&id("component-details"), class, |page| {
@@ -948,6 +961,18 @@ impl Shown {
             let class = "text-xs text-fg-muted text-center";
             page.text(&id("component-facts"), &self.facts(), class);
         });
+        self.draw_manage(end, page);
+    }
+
+    /// The small button that leads to the list of all, which is there for people who want to know what they have
+    /// installed, or remove it
+    fn draw_manage(&self, end: &str, page: &mut Page) {
+        let props = [
+            val("label", "Manage Components…"),
+            val("variant", "ghost"),
+            val("size", "sm"),
+        ];
+        page.put("button", &format!("do-show-components{end}"), &props);
     }
 
     /// What to say of it in a row, where there is little space
@@ -1215,6 +1240,22 @@ mod tests {
         assert_eq!(it.hear(news(2, late.clone()), &out), Heard::Nothing);
         it.act("get-component", &out);
         assert_eq!(it.hear(news(4, late), &out), Heard::Installed);
+    }
+
+    #[test]
+    fn the_list_of_all() {
+        let (out, take) = test_out();
+        let mut it = Installer::new(list::component("ffmpeg"), "app");
+        assert!(drawn(&it).contains("+button do-show-components-1"));
+        assert!(it.act("show-components", &out));
+        let shown = take();
+        assert!(
+            shown.contains(".show components:components id=ffmpeg"),
+            "{shown}"
+        );
+        // It isn't in the list.
+        Installer::new(&TEST, "app").act("show-components", &out);
+        assert!(!take().contains("id=ffmpeg"));
     }
 
     #[test]

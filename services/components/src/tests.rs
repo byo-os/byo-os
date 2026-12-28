@@ -149,6 +149,55 @@ fn what_there_is() {
     has(&t.send("?other 6 components:components"), "error=unhandled");
 }
 
+const VOICE: &str = "+installed-items speech:installed kind=voice used-by=Speech \
+                     ids=\"en_US-own\\nx y\" names=\"Own\\nBad\" sizes=\"2500000\\n1\"";
+
+#[test]
+fn what_others_have() {
+    let mut t = Test::new();
+    has(&(t.take)(), "#observe installed-items");
+    has(&t.send(VOICE), "version=1");
+    t.send("?components 4 components:components");
+    t.did();
+    t.components.looked(vec![there("ladybird", By::Nobody)]);
+    let out = (t.take)();
+    // The ID with a space isn't a good one.
+    has(&out, r#"ids="ladybird\nfrom-speech-en_US-own""#);
+    has(&out, r#"bytes="\n2500000""#);
+    has(&out, r#"removable="no\nyes""#);
+
+    let id = "id=from-speech-en_US-own";
+    let out = t.send(&format!(
+        ".remove components:components {id} parent=preferences:settings"
+    ));
+    has(&out, "+alert ask title=\"Remove “Own”?\"");
+    has(&out, "parent=preferences:settings");
+    let out = t.send("!press 0 components:ask button=cancel");
+    assert!(!out.contains("?remove"), "{out}");
+    t.send(&format!(".remove components:components {id}"));
+    let out = t.send("!press 1 components:ask button=remove");
+    has(&out, "?remove 1 speech:installed id=en_US-own");
+    has(&t.send(".remove 1 error=No"), "Couldn’t remove “Own”");
+    // Nothing of ours has to be done for it.
+    assert!(t.did().is_empty());
+    has(&t.send("-installed-items speech:installed"), "version=");
+    assert!(t.components.item("from-speech-en_US-own").is_none());
+}
+
+#[test]
+fn showing_the_page() {
+    let mut t = Test::new();
+    let show = |id: &str| format!(".show components:components id={id}");
+    assert!(!t.send(&show("ffmpeg")).contains("?open"));
+    t.send("+opener apps:opener");
+    let start = "?open 1 apps:opener url=byo-settings:components/ffmpeg";
+    has(&t.send(&show("ffmpeg")), start);
+    has(&t.send(&show("voice")), "url=byo-settings:components/voice");
+    let out = t.send(&show("'a b'"));
+    has(&out, "url=byo-settings:components");
+    assert!(!out.contains("components/"), "{out}");
+}
+
 #[test]
 fn one_after_the_other() {
     let mut t = Test::new();

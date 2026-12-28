@@ -688,7 +688,7 @@ impl App {
                 self.trouble = None;
                 self.wish(Wish::Look);
             }
-            "get-component" | "stop-component" | "component-info" => {
+            "get-component" | "stop-component" | "component-info" | "show-components" => {
                 self.installer.act(name, &self.out);
             }
             "hide-banner" => {

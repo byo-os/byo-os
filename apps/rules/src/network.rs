@@ -420,6 +420,7 @@ impl App {
                 installer.act("component-info", &self.out);
                 self.draw();
             }
+            "do-show-components" => drop(installer.act("show-components", &self.out)),
             "do-again" => {
                 installer.look_again();
                 self.watch_network(true);

@@ -129,6 +129,9 @@ download it, as do the menu of the panel and the settings. That is a [`task`](..
 The download is done by `libs/conversion/fetch.sh`. It writes how far it is to its stdout, as `progress <done> <total>` in
 bytes, and what went wrong to stderr, the last line of which people get to see.
 
+The menu also has “Show Keyboard”, for the [keyboard on a desktop](../keyboard/KEYBOARD.md#on-a-desktop). It only changes the setting
+`keyboard panel`, which `byo-keyboard` follows.
+
 ## For other programs
 
 There is always one object that says what there is:

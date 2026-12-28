@@ -11,6 +11,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Sender};
 
 use byo::Command;
+use byo_kit::component::items::Item;
 use byo_kit::component::list::Entry;
 use byo_kit::out::SharedOut;
 use byo_speech::setup;
@@ -59,8 +60,12 @@ impl Work for Worker {
         });
     }
 
-    fn play(&mut self, run: u64, index: usize, sound: Sound) {
-        self.player.play(run, index, sound);
+    fn play(&mut self, run: u64, index: usize, sound: Sound, made: f64, rate: f64) {
+        self.player.play(run, index, sound, made, rate);
+    }
+
+    fn set_rate(&mut self, rate: f64) {
+        self.player.set_rate(rate);
     }
 
     fn pause(&mut self) {
@@ -73,6 +78,14 @@ impl Work for Worker {
 
     fn stop(&mut self) {
         self.player.stop();
+    }
+
+    fn others(&self) -> Vec<Item> {
+        engine::others()
+    }
+
+    fn remove(&mut self, id: &str) -> Result<(), String> {
+        engine::remove(id).map_err(|e| e.to_string())
     }
 
     fn needed(&self, language: &str) -> Vec<&'static Entry> {

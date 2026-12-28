@@ -64,6 +64,9 @@ const STEP: f64 = 20.0;
 /// Option is how to type many characters on a Mac. Elsewhere, only the right Alt key is.
 const HAS_OPTION: bool = cfg!(target_os = "macos");
 
+/// The setting for whether the keyboard on a desktop is shown
+const SCREEN_KEYS: &str = "screen-keys";
+
 /// The settings, in the domain `input`, and what they are by default
 const SETTINGS: [(&str, &str); 7] = [
     ("sources", PLAIN),
@@ -177,6 +180,8 @@ pub struct Service {
     /// Who has typed last. The panel shows what they do.
     last_seat: String,
     has_menu: bool,
+    /// The keyboard on a desktop is shown, which `byo-keyboard` does.
+    has_screen_keys: bool,
     seqs: HashMap<&'static str, u64>,
     questions: HashMap<(&'static str, u64), Question>,
     /// How large the main screen is
@@ -302,6 +307,7 @@ impl Service {
             last_number: 0,
             last_seat: String::new(),
             has_menu: false,
+            has_screen_keys: false,
             seqs: HashMap::new(),
             questions: HashMap::new(),
             screen: (0.0, 0.0),
@@ -327,6 +333,12 @@ impl Service {
                 ];
                 em.upsert("setting", &format!("set-{key}"), &props)?;
             }
+            let props = [
+                val("domain", "keyboard"),
+                val("key", "panel"),
+                val("default", "false"),
+            ];
+            em.upsert("setting", SCREEN_KEYS, &props)?;
             Ok(())
         });
         self.tell();
@@ -1050,6 +1062,9 @@ impl Service {
                 let side = |name| number(props, name).unwrap_or(0.0);
                 self.screen = (side("width"), side("height"));
             }
+            ("change", SCREEN_KEYS) => {
+                self.has_screen_keys = get(props, "value") == Some("true");
+            }
             ("change", id) => {
                 if let Some(key) = id.strip_prefix("set-") {
                     self.set(key, get(props, "value").unwrap_or_default());
@@ -1078,6 +1093,10 @@ impl Service {
                         self.switch_letters(&seat, id == "our-letters");
                     }
                     "menu-fetch" => self.fetch(),
+                    "menu-keyboard" => {
+                        let props = [val("value", (!self.has_screen_keys).to_string())];
+                        self.out.batch(|em| em.message("set", SCREEN_KEYS, &props));
+                    }
                     _ => {
                         if let Some(source) = id.strip_prefix("use-").and_then(sources::find) {
                             self.switch(&seat, source, true);
@@ -1130,6 +1149,7 @@ impl Service {
         let sources = self.sources.clone();
         let is_missing = self.missing().next().is_some() && self.was_loaded && !self.is_loading;
         let is_fetching = self.fetching.is_some();
+        let has_screen_keys = self.has_screen_keys;
         let person = self.person(seat);
         let chosen = person.source;
         let modes = person.engine().map(|e| (e.modes(), e.mode()));
@@ -1164,6 +1184,12 @@ impl Service {
                     flag_if(&mut props, "disabled", is_fetching);
                     page.put("menu-item", "menu-fetch", &props);
                 }
+                page.put("menu-item", "line-keyboard", &line);
+                let label = match has_screen_keys {
+                    true => "Hide Keyboard",
+                    false => "Show Keyboard",
+                };
+                page.put("menu-item", "menu-keyboard", &[val("label", label)]);
             });
         });
         page.send(&self.out);

@@ -6,12 +6,13 @@ mod managers;
 #[cfg(test)]
 mod tests;
 
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::io;
 use std::sync::mpsc::{self, Sender};
 
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::component::items::{self, Item};
 use byo_kit::component::list::{self, Entry, megabytes};
 use byo_kit::component::{Heard, Installer, Job, News, Package, Way, What};
 use byo_kit::out::{SharedOut, val};
@@ -26,6 +27,7 @@ const OBJECT: &str = "components";
 
 /// Where people see all of this
 const APP: &str = "org.byo.Preferences";
+const ADDRESS: &str = "byo-settings:components";
 
 /// The question, and the task while something is being removed
 const ASK: &str = "ask";
@@ -118,16 +120,43 @@ enum Busy {
     Removes(&'static Entry),
 }
 
-/// Something that someone has to agree to
-struct Question {
-    entry: &'static Entry,
-    package: Option<&'static Package>,
+/// What is to be removed once someone has agreed to it
+enum Question {
+    Component(&'static Entry, Option<&'static Package>),
+    Item(Named),
+}
+
+/// What someone else has, who also removes it
+struct Others {
+    /// The whole ID of the object
+    object: String,
+    kind: String,
+    used_by: String,
+    items: Vec<Item>,
+}
+
+/// One of these
+struct Named {
+    object: String,
+    item: Item,
+}
+
+/// What we call one of them
+fn id_of(object: &str, item: &Item) -> String {
+    let client = object.split(':').next().unwrap_or_default();
+    format!("from-{client}-{}", item.id)
 }
 
 struct Components {
     out: SharedOut,
     work: Box<dyn Work>,
     all: Vec<There>,
+    others: Vec<Others>,
+    /// Who opens addresses
+    opener: Option<String>,
+    /// The number of the last request, and what those that remove something are about
+    asked: u64,
+    removals: HashMap<u64, String>,
     is_looking: bool,
     /// Something has changed since that began.
     looks_again: bool,
@@ -143,69 +172,114 @@ struct Components {
     told: Vec<Prop>,
 }
 
-/// One value per line, for each of them
-fn lines(name: &str, all: &[There], f: impl Fn(&There) -> String) -> Prop {
-    let one = |t: &There| f(t).replace(['\n', '\r'], " ");
-    let all: Vec<_> = all.iter().map(one).collect();
-    val(name, all.join("\n"))
-}
+/// The names of the props of an answer. The lines of all of them belong together.
+const COLUMNS: [&str; 15] = [
+    "ids",
+    "names",
+    "kinds",
+    "to",
+    "used-by",
+    "from",
+    "licenses",
+    "sizes",
+    "bytes",
+    "versions",
+    "states",
+    "by",
+    "removable",
+    "ways",
+    "commands",
+];
 
 fn local(id: &str) -> &str {
     id.rsplit(':').next().unwrap_or(id)
 }
 
-fn show(all: &[There]) -> Vec<Prop> {
-    let of = |f: fn(&Entry) -> &str| move |t: &There| f(t.entry).to_owned();
-    vec![
-        lines("ids", all, of(|e| e.id)),
-        lines("names", all, of(|e| e.component.name)),
-        lines("kinds", all, of(|e| e.kind)),
-        lines("to", all, of(|e| e.component.to)),
-        lines("used-by", all, |t| names(t.entry.used_by)),
-        lines("from", all, of(|e| e.component.from)),
-        lines("licenses", all, of(|e| e.component.license)),
-        lines("sizes", all, |t| match (t.by, t.bytes) {
-            // What it would have
-            (By::Nobody, _) => t.entry.component.size.to_owned(),
-            (_, 0) => String::new(),
-            (_, bytes) => megabytes(bytes),
-        }),
-        lines("versions", all, |t| t.version.clone()),
-        lines("states", all, |t| {
-            let state = match t.by {
+fn show(all: &[There], others: &[Others]) -> Vec<Prop> {
+    let mut rows: Vec<[String; COLUMNS.len()]> = all.iter().map(row).collect();
+    for from in others {
+        rows.extend(from.items.iter().map(|item| row_of_item(from, item)));
+    }
+    let column = |(i, name): (usize, &&str)| {
+        let lines = rows.iter().map(|r| r[i].replace(['\n', '\r'], " "));
+        val(name, lines.collect::<Vec<_>>().join("\n"))
+    };
+    COLUMNS.iter().enumerate().map(column).collect()
+}
+
+fn row_of_item(from: &Others, item: &Item) -> [String; COLUMNS.len()] {
+    let size = match item.bytes {
+        0 => String::new(),
+        bytes => megabytes(bytes),
+    };
+    let bytes = item.bytes.to_string();
+    let id = id_of(&from.object, item);
+    COLUMNS.map(|column| match column {
+        "ids" => id.clone(),
+        "names" => item.name.clone(),
+        "kinds" => from.kind.clone(),
+        "used-by" => from.used_by.clone(),
+        "sizes" => size.clone(),
+        "bytes" => bytes.clone(),
+        "states" => "installed".to_owned(),
+        "by" => "other".to_owned(),
+        "removable" => "yes".to_owned(),
+        _ => String::new(),
+    })
+}
+
+fn row(t: &There) -> [String; COLUMNS.len()] {
+    let Entry {
+        id,
+        component,
+        kind,
+        ..
+    } = t.entry;
+    let way = way_of(t);
+    COLUMNS.map(|column| {
+        let text = match column {
+            "ids" => *id,
+            "names" => component.name,
+            "kinds" => *kind,
+            "to" => component.to,
+            "used-by" => return names(t.entry.used_by),
+            "from" => component.from,
+            "licenses" => component.license,
+            "sizes" => match (t.by, t.bytes) {
+                // What it would have
+                (By::Nobody, _) => component.size,
+                (_, 0) => "",
+                (_, bytes) => return megabytes(bytes),
+            },
+            "bytes" if t.by != By::Nobody => return t.bytes.to_string(),
+            "versions" => return t.version.clone(),
+            "states" => match t.by {
                 By::Nobody => "missing",
                 By::Download { is_old: true } => "old",
                 _ => "installed",
-            };
-            state.to_owned()
-        }),
-        lines("by", all, |t| {
-            let by = match t.by {
+            },
+            "by" => match t.by {
                 By::Nobody => "",
                 By::Download { .. } => "download",
                 By::Package(package) => package.manager.key(),
                 By::Other => "other",
-            };
-            by.to_owned()
-        }),
-        lines("removable", all, |t| {
-            let is = if t.is_removable { "yes" } else { "no" };
-            is.to_owned()
-        }),
-        lines("ways", all, |t| {
-            let way = match way_of(t) {
+            },
+            "removable" if t.is_removable => "yes",
+            "removable" => "no",
+            "ways" => match &way {
                 None => "",
                 Some(Way::Download(_) | Way::Brew(..) | Way::Install(..)) => "install",
                 Some(Way::Type(_)) => "type",
                 Some(Way::Unknown) => "none",
-            };
-            way.to_owned()
-        }),
-        lines("commands", all, |t| match way_of(t) {
-            Some(Way::Brew(_, p) | Way::Install(_, p) | Way::Type(p)) => p.command(),
-            _ => String::new(),
-        }),
-    ]
+            },
+            "commands" => match &way {
+                Some(Way::Brew(_, p) | Way::Install(_, p) | Way::Type(p)) => return p.command(),
+                _ => "",
+            },
+            _ => "",
+        };
+        text.to_owned()
+    })
 }
 
 /// How something can be installed that isn't there
@@ -220,6 +294,10 @@ impl Components {
             out,
             work,
             all: Vec::new(),
+            others: Vec::new(),
+            opener: None,
+            asked: 0,
+            removals: HashMap::new(),
             is_looking: false,
             looks_again: false,
             waiting: Vec::new(),
@@ -230,6 +308,8 @@ impl Components {
             version: 0,
             told: Vec::new(),
         };
+        new.out
+            .batch(|em| em.observe_many(&[items::TYPE, "opener"]));
         new.tell();
         new
     }
@@ -273,7 +353,7 @@ impl Components {
         if std::mem::take(&mut self.looks_again) {
             return self.look();
         }
-        let answer = show(&all);
+        let answer = show(&all, &self.others);
         let has_changed = std::mem::replace(&mut self.all, all) != self.all;
         let waiting = std::mem::take(&mut self.waiting);
         // Those who have asked know it already, but others may show it, too.
@@ -284,6 +364,52 @@ impl Components {
             self.out.batch(|em| em.response("components", seq, &answer));
         }
         self.tell();
+    }
+
+    /// What someone else has is different.
+    fn others(&mut self, object: &str, props: Option<&[Prop]>) {
+        self.others.retain(|o| o.object != object);
+        if let Some(props) = props {
+            let text = |name| get(props, name).unwrap_or_default().to_owned();
+            self.others.push(Others {
+                object: object.to_owned(),
+                kind: text("kind"),
+                used_by: text("used-by"),
+                items: items::read(props),
+            });
+            self.others.sort_by(|a, b| a.object.cmp(&b.object));
+        }
+        self.version += 1;
+        self.tell();
+    }
+
+    fn item(&self, id: &str) -> Option<Named> {
+        let mut all = self
+            .others
+            .iter()
+            .flat_map(|o| o.items.iter().map(move |i| (&o.object, i)));
+        let (object, item) = all.find(|(object, item)| id_of(object, item) == id)?;
+        Some(Named {
+            object: object.clone(),
+            item: item.clone(),
+        })
+    }
+
+    /// Open the page that shows all of it, at one of them or a kind, or at the start.
+    fn show(&mut self, id: &str) {
+        let Some(opener) = &self.opener else {
+            return;
+        };
+        let is_known = list::find(id).is_some()
+            || list::KINDS.iter().any(|(kind, _)| *kind == id)
+            || self.item(id).is_some();
+        let url = match is_known {
+            true => format!("{ADDRESS}/{id}"),
+            false => ADDRESS.to_owned(),
+        };
+        self.asked += 1;
+        self.out
+            .batch(|em| em.request("open", self.asked, opener, &[val("url", url)]));
     }
 
     // -- Installing -------------------------------------------------------------
@@ -315,7 +441,7 @@ impl Components {
                 (None, Some(command)) => format!("Run this command in a terminal: {command}"),
                 (None, None) => "There is no version for this computer.".to_owned(),
             };
-            self.complain("install", entry, &why, "");
+            self.complain("install", entry.component.name, &why, "");
         }
         self.tell();
     }
@@ -333,7 +459,7 @@ impl Components {
             Heard::Changed if installer.is_running() => return self.tell(),
             Heard::Changed => {
                 if let Some(why) = installer.trouble().map(str::to_owned) {
-                    self.complain("install", entry, &why, "");
+                    self.complain("install", entry.component.name, &why, "");
                 }
             }
             Heard::Installed => {}
@@ -375,7 +501,7 @@ impl Components {
         } = checked;
         let package = match result {
             Ok(package) => package,
-            Err(why) => return self.complain("remove", entry, &why, &parent),
+            Err(why) => return self.complain("remove", entry.component.name, &why, &parent),
         };
         let mut text = format!(
             "It’s used by {} to {}. You can install it again at any time.",
@@ -389,12 +515,24 @@ impl Components {
         if package.is_some() {
             text += " Packages that were installed with it aren’t removed.";
         }
-        self.question = Some(Question { entry, package });
+        self.question = Some(Question::Component(entry, package));
         let alert = Alert::new(&format!("Remove “{}”?", entry.component.name))
             .text(&text)
             .danger("remove", "Remove")
             .cancel();
         self.put(alert, &parent);
+    }
+
+    /// The same for what someone else has
+    fn ask_about(&mut self, named: Named, parent: &str) {
+        let title = format!("Remove “{}”?", named.item.name);
+        let text = "It isn’t one of the components that can be installed here, so you can’t get it back here.";
+        self.question = Some(Question::Item(named));
+        let alert = Alert::new(&title)
+            .text(text)
+            .danger("remove", "Remove")
+            .cancel();
+        self.put(alert, parent);
     }
 
     fn put(&self, alert: Alert, parent: &str) {
@@ -409,26 +547,35 @@ impl Components {
         page.send(&self.out);
     }
 
-    fn complain(&mut self, what: &str, entry: &Entry, why: &str, parent: &str) {
+    fn complain(&mut self, what: &str, name: &str, why: &str, parent: &str) {
         self.question = None;
-        let title = format!("Couldn’t {what} “{}”", entry.component.name);
+        let title = format!("Couldn’t {what} “{name}”");
         self.put(Alert::new(&title).text(why).button("ok", "OK"), parent);
     }
 
     fn answered(&mut self, answer: Answer) {
         self.out.batch(|em| em.destroy("alert", ASK));
         let question = self.question.take();
-        if let Some(Question { entry, package }) = question
-            && answer.button == "remove"
-        {
-            self.remove(entry, package);
+        if answer.button != "remove" {
+            return;
+        }
+        match question {
+            Some(Question::Component(entry, package)) => self.remove(entry, package),
+            Some(Question::Item(Named { object, item })) => {
+                self.asked += 1;
+                self.removals.insert(self.asked, item.name);
+                let id = [val("id", item.id)];
+                self.out
+                    .batch(|em| em.request("remove", self.asked, &object, &id));
+            }
+            None => {}
         }
     }
 
     fn remove(&mut self, entry: &'static Entry, package: Option<&'static Package>) {
         if self.busy.is_some() {
             let why = "Wait until the current installation has finished.";
-            return self.complain("remove", entry, why, "");
+            return self.complain("remove", entry.component.name, why, "");
         }
         self.busy = Some(Busy::Removes(entry));
         let task = [
@@ -448,7 +595,7 @@ impl Components {
         let entry = *entry;
         self.out.batch(|em| em.destroy("task", TASK));
         if let Err(why) = result {
-            self.complain("remove", entry, &why, "");
+            self.complain("remove", entry.component.name, &why, "");
         }
         self.finish();
     }
@@ -460,7 +607,16 @@ impl Components {
             return self.look();
         }
         let id = get(props, "id").unwrap_or_default();
+        if kind == "show" {
+            return self.show(id);
+        }
         let Some(entry) = list::find(id) else {
+            if let Some(named) = self.item(id).filter(|_| kind == "remove") {
+                if self.question.is_none() {
+                    self.ask_about(named, get(props, "parent").unwrap_or_default());
+                }
+                return;
+            }
             tracing::warn!("there is no component {id:?}");
             return;
         };
@@ -507,6 +663,28 @@ impl Components {
                 props,
                 ..
             } if local(&target) == OBJECT => self.message(kind.as_str(), &props),
+            Command::Response {
+                kind, seq, props, ..
+            } if kind.as_str() == "remove" => {
+                // If it is gone, whoever had it says so by itself.
+                if let Some(name) = self.removals.remove(&seq)
+                    && let Some(why) = get(&props, "error")
+                {
+                    let why = match why {
+                        "unhandled" => "The program that uses it isn’t running.",
+                        why => why,
+                    };
+                    self.complain("remove", &name, why, "");
+                }
+            }
+            Command::Upsert { kind, id, .. } if kind == "opener" => {
+                self.opener = Some(id.to_string());
+            }
+            Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Upsert { kind, id, props } if kind == items::TYPE => {
+                self.others(&id, Some(&props));
+            }
+            Command::Destroy { kind, id } if kind == items::TYPE => self.others(&id, None),
             Command::Event {
                 kind,
                 seq,

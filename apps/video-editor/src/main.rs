@@ -1473,7 +1473,7 @@ impl App {
             "share" | "share-it" => self.share(seat),
             "hide-problem" => self.problem.clear(),
             "hide-finished" => self.finished = None,
-            "get-component" | "stop-component" | "component-info" => {
+            "get-component" | "stop-component" | "component-info" | "show-components" => {
                 self.installer.act(name, &self.out);
             }
             "look-again" | "again" => {
