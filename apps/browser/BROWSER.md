@@ -39,7 +39,8 @@ Until then, no other app can get at any of these, as the daemon doesn't have the
 |---------------|-----------------------------------------------------------------------------------|
 | `browser.rs`  | Windows, tabs, and what happens in them                                           |
 | `draw.rs`     | What they look like                                                               |
-| `phone.rs`    | The address at the bottom on a phone, and going back with a finger                |
+| `phone.rs`    | The address at the bottom on a phone, and what is at the edges for fingers        |
+| `swipe.rs`    | Going back and forward with fingers, and pictures of the pages before             |
 | `places.rs`   | History, bookmarks and open tabs, in `~/.local/share/byo-os/browser/*.jsonl`       |
 | `tab.rs`      | What is known about a page                                                        |
 
@@ -136,12 +137,31 @@ The settings are in the domain `browser`, and shown with Ctrl+,:
 | `start` | `new-tab` | what it opens with: `before` is what was open the last time, and `page` the start page, also in new windows |
 | `start-page` | | its address. Private windows never open it |
 | `tabs-at-the-side` | `false` | |
+| `swipe` | `page` | what going back or forward with fingers looks like: the page follows them, or, with `arrow`, an arrow comes from the edge |
 | `downloads` | | the folder that is offered for downloads, if it isn't the usual one |
 | `search` | `DuckDuckGo` | the search engine, by its name |
 | `suggestions` | `false` | whether it gets what one types, to suggest how it goes on |
 | `block-pop-ups` | `true` | |
 | `scripts` | `true` | |
 | `page-controls` | `theme` | whether buttons and fields in pages look like the desktop, or, with `plain`, as the engine draws them |
+
+## Swiping
+
+Two fingers on a touchpad that go to the right go back in the history, and to the left forward. The same goes for a finger on a touchscreen. On a
+phone, the finger has to come from the edge (24 px), also if it is the mouse that stands for one, as pages there have a lot that moves to the side.
+There is only something at an edge if there is a page to go to.
+
+- **Pages come first.** The engine answers the first step of a gesture with `NothingToScroll` if nothing below the pointer can scroll to that
+  side, and the page hasn't taken the event for itself, said so with `overscroll-behavior`, or been made larger with a pinch. Only then it is ours. As
+  only the first step gets that answer, we keep fingers to ourselves for the first 3 px, and then send all of it at once. This needs the `phase` of
+  `!scroll`, so there is none with a wheel, nor with X11 until it has once said that fingers were gone.
+- **Page** (`swipe=page`): the page moves over the one before it, which is at −33 % with a shade over it. Springs and distances are those of a
+  `navigation-view` (`byo_kit::slide` and `motion`). If there is nothing to go to, it gives way by up to 48 px.
+- **Arrow** (`swipe=arrow`): it is full once letting go would do it. Without a page to go to, there is none.
+- **Pictures**: when a page is left, its last frame is kept, at most 1200 px wide, and only in memory: 4 for each tab, and 10 in all. They are found
+  by the step of the history that the engine says (`view_history_step_at_delta`). Without one, there is the icon of the website.
+- The other page stays as a picture until the engine has drawn it. If the engine doesn't go there within 1.5 s and doesn't load, or the page asks
+  something first, the old page comes back.
 
 ## Our extension
 

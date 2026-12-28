@@ -8,6 +8,7 @@ use byo::{Command, Prop};
 use byo_kit::component::{self, Installer};
 use byo_kit::keys::{KeyStyle, is_shortcut};
 use byo_kit::mac_keys;
+use byo_kit::motion::{Point, Track};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -24,6 +25,7 @@ use crate::downloads::{Downloads, Wish};
 use crate::exchange::{self, Item};
 use crate::hub::Engine;
 use crate::places::{Mark, Open, Places, Tabs, Visited};
+use crate::swipe::{self, Begun, Feel, Next, Side, Style, Swipe};
 use crate::tab::{Filling, HISTORY, Installing, Tab};
 use crate::theme::Look;
 use crate::wire::Value;
@@ -62,7 +64,8 @@ pub struct Window {
     pub is_compact: bool,
     /// How far a page was scrolled in the same direction
     pub scrolled: f64,
-    pub swipe: Option<phone::Swipe>,
+    /// The finger at an edge
+    pub edge: Option<phone::Finger>,
     pub size: (f64, f64),
     /// Where pages are, and how many pixels of the screen are one of ours
     pub space: (f64, f64),
@@ -163,6 +166,8 @@ pub struct Browser {
     pub has_scripts: bool,
     /// Tabs are at the side, not above the pages.
     pub has_sidebar: bool,
+    /// What going back with fingers looks like
+    swipes: Style,
     /// Keys that a page has now, which are ours if it doesn't want them
     pressed: HashMap<u64, (u64, Vec<Prop>)>,
     /// What each key was when it was pressed
@@ -246,6 +251,7 @@ impl Browser {
             blocks_popups: true,
             has_scripts: true,
             has_sidebar: false,
+            swipes: Style::default(),
             pressed: HashMap::new(),
             replaced: HashMap::new(),
             asked: HashMap::new(),
@@ -366,6 +372,9 @@ impl Browser {
     pub fn lost(&mut self) {
         self.engine = None;
         self.pressed.clear();
+        for t in self.tabs.keys().copied().collect::<Vec<_>>() {
+            self.end_swipe(t);
+        }
         self.words.forget_hub(0);
         self.tabs.keys().for_each(|t| self.words.forget(*t));
         let now = Instant::now();
@@ -374,6 +383,7 @@ impl Browser {
         self.crashes.push(now);
         for tab in self.tabs.values_mut() {
             tab.view = None;
+            (tab.past, tab.feel) = Default::default();
             tab.asks.clear();
             tab.is_loading = false;
             if let Some(installing) = &mut tab.installing {
@@ -842,12 +852,16 @@ impl Browser {
             if tab.cursor.is_some() {
                 page.remove("buffer", &format!("pointer-{t}"));
             }
+            if let Some(swipe) = &tab.swipe {
+                swipe.forget_buffer(t, page);
+            }
             if tab.picking.is_some() {
                 page.remove("popup", &format!("pick-{t}"));
             }
         });
         let of_app = tab.installing.and_then(|i| i.icon);
-        for icon in tab.icon.into_iter().chain(of_app) {
+        let of_swipe = tab.swipe.and_then(|swipe| swipe.icon);
+        for icon in tab.icon.into_iter().chain(of_app).chain(of_swipe) {
             self.out.lock().forget(icon);
         }
     }
@@ -913,7 +927,9 @@ impl Browser {
         if std::mem::take(&mut self.is_changed) {
             self.keep();
         }
-        Duration::from_secs(3)
+        let wait = self.go_on_swiping(Instant::now());
+        wait.unwrap_or(Duration::from_secs(3))
+            .min(Duration::from_secs(3))
     }
 
     fn restore(&mut self, n: u64, seat: &str) {
@@ -1340,7 +1356,7 @@ impl Browser {
             }
             "install" => {}
             "again" => self.again(),
-            "get-component" | "stop-component" | "component-info" => {
+            "get-component" | "stop-component" | "component-info" | "show-components" => {
                 self.installer.act(name, &self.out);
                 self.draw_all();
             }
@@ -1492,6 +1508,7 @@ impl Browser {
         self.has_scripts = self.settings.is("scripts");
         self.look.is_plain = self.settings.get("page-controls") == "plain";
         self.has_sidebar = self.settings.is("tabs-at-the-side");
+        self.swipes = Style::of(self.settings.get("swipe"));
         self.apply();
         self.draw_all();
     }
@@ -2318,7 +2335,17 @@ impl Browser {
                 let back = tab.frames.present(value);
                 self.give_back(back);
             }
-            "view_accept_presented_backing_store" => self.show_frame(t, value.get("damage_rect")),
+            "view_accept_presented_backing_store" => self.new_frame(t, value.get("damage_rect")),
+            "view_top_level_navigation_commit" => self.leaves(t, true),
+            "view_browser_history_traversal_complete" => {
+                if let Some(swipe) = &mut tab.swipe {
+                    swipe.arrives(false, Instant::now());
+                }
+            }
+            "view_finish_handling_mouse_event" => {
+                let is_free = value.get("result").is("NothingToScroll");
+                self.page_has_scrolled(t, value.get("input_id").id(), is_free);
+            }
             "view_state_changed" => {
                 let state = value.get("state");
                 let old = (tab.takes_text(), tab.is_secret());
@@ -2343,7 +2370,16 @@ impl Browser {
                     tab.is_audible,
                     tab.zoom,
                 );
+                let is_other = before.0 != after.0;
+                let (was_loading, is_loading) = (before.2, after.2);
                 let (takes_text, is_secret) = (tab.takes_text(), tab.is_secret());
+                if is_other && !was_loading && !is_loading {
+                    // It has done that by itself, without a new document.
+                    self.leaves(t, false);
+                }
+                if !is_loading && (was_loading || is_other) {
+                    self.learn_step(t);
+                }
                 if old != (takes_text, is_secret) {
                     self.page(|page| {
                         page.patch(
@@ -2372,7 +2408,11 @@ impl Browser {
             }
             "view_favicon_change" => {
                 let picture = frames::picture(value.get("favicon"));
-                let new = picture.map(|p| self.out.lock().upload(&p.shrink(32)));
+                let picture = picture.map(|p| std::rc::Rc::new(p.shrink(32)));
+                let new = picture.as_ref().map(|p| self.out.lock().upload(p));
+                if let Some(tab) = self.tabs.get_mut(&t) {
+                    tab.icon_picture = picture;
+                }
                 let old = self
                     .tabs
                     .get_mut(&t)
@@ -2425,6 +2465,8 @@ impl Browser {
             "view_request_accept_dialog" => self.decide(t, "yes", ""),
             "view_request_dismiss_dialog" => self.decide(t, "no", ""),
             "view_request_before_unload" => {
+                // It is about this page, not the other one.
+                self.swipe_back(t);
                 self.wonder(t, Ask::Leave(answer));
                 self.show(t);
             }
@@ -2480,6 +2522,7 @@ impl Browser {
             "view_web_content_crashed" => {
                 tab.asks.clear();
                 tab.is_loading = false;
+                self.end_swipe(t);
                 self.words.forget(t);
                 self.wonder(t, Ask::Crashed);
             }
@@ -2574,12 +2617,36 @@ impl Browser {
         self.draw_tab(t);
     }
 
-    fn show_frame(&mut self, t: u64, damage: &Value) {
+    /// A page has drawn something.
+    fn new_frame(&mut self, t: u64, damage: &Value) {
+        let now = Instant::now();
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        let is_new = tab.past.is_new();
+        if let Some(swipe) = &mut tab.swipe
+            && swipe.keeps(now)
+        {
+            swipe.has_frame = true;
+            return;
+        }
+        let is_done = tab.swipe.as_ref().is_some_and(|swipe| swipe.is_done(now));
+        self.show_frame(t, Some(damage));
+        if is_done {
+            self.end_swipe(t);
+        }
+        if is_new {
+            self.learn_step(t);
+        }
+    }
+
+    /// Without `damage`, all of it may be different.
+    fn show_frame(&mut self, t: u64, damage: Option<&Value>) {
         let Some(tab) = self.tabs.get_mut(&t) else {
             return;
         };
         // The first one is new for the compositor, whatever has changed.
-        let damage = tab.has_picture.then_some(damage);
+        let damage = damage.filter(|_| tab.has_picture);
         let Some(props) = tab.frames.show(damage) else {
             return;
         };
@@ -2588,10 +2655,7 @@ impl Browser {
         let is_other = tab.shown.replace((size, ratio)) != Some((size, ratio));
         let id = format!("pixels-{t}");
         let picture = [
-            val(
-                "class",
-                "absolute left-0 top-0 rounded-b-concentric pointer-events-none",
-            ),
+            val("class", swipe::PICTURE),
             val("width", format!("{:.2}", f64::from(size.0) / ratio)),
             val("height", format!("{:.2}", f64::from(size.1) / ratio)),
             val("background-image", format!("$buf({id})")),
@@ -2614,7 +2678,8 @@ impl Browser {
             false => {
                 page.patch("buffer", &id, &props);
                 if is_other {
-                    page.patch("view", &format!("picture-{t}"), &picture);
+                    // Fingers may move it, which its class says.
+                    page.patch("view", &format!("picture-{t}"), &picture[1..]);
                 }
             }
         });
@@ -3156,14 +3221,8 @@ impl Browser {
             "pointerleave" => "MouseLeave",
             "keydown" | "keyup" => return handled(self.key(t, kind, props)),
             "scroll" => {
-                let is_elastic = !self.look.theme.has_hard_ends();
-                if tab.fingers.is_news(props, is_elastic) {
-                    let id = self.id();
-                    self.view(
-                        t,
-                        "view_enqueue_mouse_event",
-                        record! { input_id: id, event: keys::wheel(props, ratio, is_elastic) },
-                    );
+                if !self.scroll(t, props) {
+                    return handled(true);
                 }
                 let by = number(props, "delta-y").unwrap_or(0.0);
                 if self.window(n).is_some_and(|w| w.has_scrolled(by)) {
@@ -3328,7 +3387,8 @@ impl Browser {
         }
         let is_known = match (name, kind) {
             ("page", _) => return self.page_event(n, kind, props),
-            ("edge", _) => return self.edge_event(n, kind, props),
+            ("edge", _) => return self.edge_event(n, Side::Back, kind, props),
+            ("edge-end", _) => return self.edge_event(n, Side::Forward, kind, props),
             ("foot-small", "pointerdown") => {
                 if let Some(window) = self.window(n) {
                     window.expand();
@@ -3539,45 +3599,356 @@ impl Browser {
         handled(is_known)
     }
 
-    /// A finger at the left edge of a page on a phone, which goes back in the history. One that is only pressed there is
-    /// for the page.
-    fn edge_event(&mut self, n: u64, kind: &str, props: &[Prop]) -> Vec<Prop> {
+    /// A finger at an edge of a page on a phone, which goes back or forward in the history. One that is only pressed there
+    /// is for the page.
+    fn edge_event(&mut self, n: u64, side: Side, kind: &str, props: &[Prop]) -> Vec<Prop> {
+        let now = Instant::now();
         let seat = get(props, "seat").unwrap_or_default();
         let at = |name| number(props, name).unwrap_or(0.0);
-        let at = (at("x"), at("y"));
+        let at = Point {
+            x: at("x"),
+            y: at("y"),
+        };
         let mut answer = vec![val("handled", "true")];
         let Some(window) = self.window(n) else {
             return answer;
         };
-        match kind {
-            "pointerdown" => {
-                window.swipe = Some(phone::Swipe::new(at));
-                answer.push(flag("capture"));
-                return answer;
+        let (t, width) = (window.active, window.space.0);
+        if kind == "pointerdown" {
+            window.edge = Some(phone::Finger::new(at));
+            answer.push(flag("capture"));
+            return answer;
+        }
+        let Some(finger) = &mut window.edge else {
+            return answer;
+        };
+        let by = match kind {
+            "pointercancel" => Point::default(),
+            _ => finger.go(at, now),
+        };
+        if finger.is_swiping {
+            self.swipe_by(t, by, now);
+        } else if kind != "pointercancel" && side.is_way(finger.moved) {
+            finger.is_swiping = true;
+            let (moved, track) = (finger.moved, std::mem::take(&mut finger.track));
+            self.begin_swipe(t, side, at.y, moved, track);
+        }
+        if kind == "pointermove" {
+            return answer;
+        }
+        let Some(finger) = self.window(n).and_then(|w| w.edge.take()) else {
+            return answer;
+        };
+        if finger.is_swiping {
+            self.let_go(t, now, kind == "pointerup", seat);
+        } else if kind == "pointerup" && finger.is_press() {
+            // Where that is on the page
+            let start = match side {
+                Side::Back => 0.0,
+                Side::Forward => width - phone::EDGE,
+            };
+            let others = props.iter().filter(|p| p.key() != "x").cloned();
+            let mut props: Vec<Prop> = others.collect();
+            props.push(val("x", (at.x + start).to_string()));
+            for kind in ["pointerdown", "pointerup"] {
+                self.page_event(t, kind, &props);
             }
-            "pointermove" => match &mut window.swipe {
-                Some(swipe) => swipe.to = at,
-                None => return answer,
-            },
-            _ => {
-                let Some(mut swipe) = window.swipe.take() else {
-                    return answer;
+        }
+        answer
+    }
+
+    // Going back and forward with fingers, see `swipe.rs`
+
+    /// The engine hears of something that scrolls. Returns what it will call its answer.
+    fn turn_wheel(&mut self, t: u64, props: &[Prop], is_elastic: bool) -> u64 {
+        let ratio = self.ratio(t);
+        let id = self.id();
+        self.view(
+            t,
+            "view_enqueue_mouse_event",
+            record! { input_id: id, event: keys::wheel(props, ratio, is_elastic) },
+        );
+        id
+    }
+
+    /// Something scrolls in a page, unless fingers go to another one. The page gets the first step to the side, and says
+    /// whether it can do anything with it. Returns whether the content may move.
+    fn scroll(&mut self, t: u64, props: &[Prop]) -> bool {
+        let now = Instant::now();
+        let seat = get(props, "seat").unwrap_or_default();
+        let is_elastic = !self.look.theme.has_hard_ends();
+        let by = |name| number(props, name).unwrap_or(0.0);
+        let by = Point {
+            x: by("delta-x"),
+            y: by("delta-y"),
+        };
+        let Some(tab) = self.tabs.get(&t) else {
+            return false;
+        };
+        // On a phone, a finger has to come from the edge, as pages there have a lot that moves to the side.
+        let is_phone = self.at(tab.window).is_some_and(|w| w.is_phone);
+        let may = tab.view.is_some()
+            && tab.asks.is_empty()
+            && !(is_phone && get(props, "pointer-type") == Some("touch"));
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return false;
+        };
+        let feel = std::mem::take(&mut tab.feel);
+        match (get(props, "phase"), feel) {
+            (Some("move"), Feel::Swipe) => {
+                tab.feel = Feel::Swipe;
+                self.swipe_by(t, by, now);
+                return false;
+            }
+            (Some("end" | "momentum"), Feel::Swipe) => {
+                tab.feel = Feel::Over;
+                self.let_go(t, now, true, seat);
+                return false;
+            }
+            (Some("end" | "momentum"), Feel::Over) => {
+                tab.feel = Feel::Over;
+                return false;
+            }
+            (Some("move"), Feel::Page) => tab.feel = Feel::Page,
+            // They are only put there.
+            (Some("move"), feel) if by == Point::default() => tab.feel = feel,
+            (Some(phase), Feel::Asked(mut begun)) if begun.over.is_none() || phase != "move" => {
+                match phase {
+                    "move" => begun.add(by, now),
+                    _ => begun.over = begun.over.or(Some(now)),
+                }
+                tab.feel = Feel::Asked(begun);
+            }
+            (Some("move"), feel) if may => {
+                let mut begun = match feel {
+                    Feel::Unsure(begun) => begun,
+                    _ => Begun::new(props),
                 };
-                let t = window.active;
-                if kind == "pointerup" {
-                    swipe.to = at;
-                    if swipe.goes_back() {
-                        self.act(n, "back", seat);
-                    } else if swipe.is_press() {
-                        for kind in ["pointerdown", "pointerup"] {
-                            self.page_event(t, kind, props);
+                begun.add(by, now);
+                match begun.is_sideways() {
+                    None => tab.feel = Feel::Unsure(begun),
+                    Some(false) => {
+                        tab.feel = Feel::Page;
+                        self.pass_on(t, &begun.step(), is_elastic);
+                    }
+                    Some(true) => {
+                        tab.fingers.is_news(props, true);
+                        // It only answers to fingers, even if nothing goes further than its ends.
+                        begun.input = self.turn_wheel(t, &begun.step(), true);
+                        if !is_elastic {
+                            self.turn_wheel(t, &begun.end(), true);
+                        }
+                        if let Some(tab) = self.tabs.get_mut(&t) {
+                            tab.feel = Feel::Asked(begun);
                         }
                     }
                 }
+                return true;
+            }
+            // That was all.
+            (Some("end" | "momentum"), Feel::Unsure(begun)) => {
+                self.pass_on(t, &begun.step(), is_elastic)
+            }
+            _ => {}
+        }
+        self.pass_on(t, props, is_elastic);
+        true
+    }
+
+    fn pass_on(&mut self, t: u64, props: &[Prop], is_elastic: bool) {
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        if tab.fingers.is_news(props, is_elastic) {
+            self.turn_wheel(t, props, is_elastic);
+        }
+    }
+
+    /// The answer to a step. If the page `is_free`, nothing in it could go to that side, and it doesn't want it for
+    /// itself either.
+    fn page_has_scrolled(&mut self, t: u64, input: u64, is_free: bool) {
+        let is_elastic = !self.look.theme.has_hard_ends();
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        let begun = match std::mem::take(&mut tab.feel) {
+            Feel::Asked(begun) if begun.input == input => begun,
+            other => {
+                tab.feel = other;
+                return;
+            }
+        };
+        tab.feel = match (is_free, begun.over) {
+            (true, None) => Feel::Swipe,
+            (true, Some(_)) => Feel::Over,
+            (false, None) => Feel::Page,
+            (false, Some(_)) => Feel::Nothing,
+        };
+        if !is_free {
+            return;
+        }
+        if is_elastic && begun.over.is_none() {
+            self.turn_wheel(t, &begun.end(), true);
+        }
+        let (side, y, seat) = (begun.side(), begun.y(), begun.seat());
+        self.begin_swipe(t, side, y, begun.moved, begun.track);
+        if let Some(over) = begun.over {
+            self.let_go(t, over, true, &seat);
+        }
+    }
+
+    fn begin_swipe(&mut self, t: u64, side: Side, y: f64, moved: Point, track: Track) {
+        let Some(tab) = self.tabs.get(&t) else {
+            return;
+        };
+        match tab.swipe.as_ref().map(Swipe::is_going) {
+            // The last one isn't done yet.
+            Some(true) => return,
+            Some(false) => self.end_swipe(t),
+            None => {}
+        }
+        let Some(tab) = self.tabs.get(&t) else {
+            return;
+        };
+        let can = match side {
+            Side::Back => tab.can_back,
+            Side::Forward => tab.can_forward,
+        };
+        let can = can && tab.asks.is_empty();
+        let space = tab.space.or_else(|| {
+            let window = self.at(tab.window)?;
+            Some((window.space, window.ratio))
+        });
+        let width = space.map_or(0.0, |(space, _)| space.0);
+        // Nothing can move that isn't there.
+        let style = match tab.has_picture {
+            true => self.swipes,
+            false => Style::Arrow,
+        };
+        let step = match can && style == Style::Page {
+            true => self.step_at(t, side.delta()),
+            false => None,
+        };
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        let (shot, icon) = step.map_or((None, None), |step| tab.past.find(step));
+        let mut swipe = Swipe::new(side, style, can, (width, y)).with(moved, track);
+        if let Some(icon) = icon.filter(|_| shot.is_none()) {
+            swipe.icon = Some(self.out.lock().upload(&icon));
+        }
+        let mut page = Page::new(());
+        swipe.begin(t, shot.as_deref(), &mut page);
+        page.send(&self.out);
+        tab.swipe = Some(swipe);
+    }
+
+    fn swipe_by(&mut self, t: u64, by: Point, now: Instant) {
+        let swipe = self.tabs.get_mut(&t).and_then(|tab| tab.swipe.as_mut());
+        let Some(swipe) = swipe.filter(|swipe| swipe.is_held()) else {
+            return;
+        };
+        swipe.add(by, now);
+        self.draw_swipe(t);
+    }
+
+    fn draw_swipe(&self, t: u64) {
+        if let Some(swipe) = self.tabs.get(&t).and_then(|tab| tab.swipe.as_ref()) {
+            let is_calm = self.look.theme.is_calm();
+            self.page(|page| swipe.draw(t, is_calm, page));
+        }
+    }
+
+    /// The fingers are gone.
+    fn let_go(&mut self, t: u64, now: Instant, is_meant: bool, seat: &str) {
+        let swipe = self.tabs.get_mut(&t).and_then(|tab| tab.swipe.as_mut());
+        let Some(swipe) = swipe.filter(|swipe| swipe.is_held()) else {
+            return;
+        };
+        let action = swipe.side.action();
+        let goes = swipe.let_go(now, is_meant);
+        self.draw_swipe(t);
+        if goes {
+            self.act_on(t, action, seat);
+        }
+    }
+
+    /// The page stays, after all.
+    fn swipe_back(&mut self, t: u64) {
+        let swipe = self.tabs.get_mut(&t).and_then(|tab| tab.swipe.as_mut());
+        if let Some(swipe) = swipe.filter(|swipe| swipe.is_going()) {
+            swipe.come_back(Instant::now());
+            self.draw_swipe(t);
+        }
+    }
+
+    fn end_swipe(&mut self, t: u64) {
+        let Some(mut swipe) = self.tabs.get_mut(&t).and_then(|tab| tab.swipe.take()) else {
+            return;
+        };
+        if swipe.has_frame {
+            self.show_frame(t, None);
+        }
+        self.page(|page| swipe.end(t, page));
+        if let Some(icon) = swipe.icon.take() {
+            self.out.lock().forget(icon);
+        }
+    }
+
+    /// Returns when there is something to do again.
+    pub fn go_on_swiping(&mut self, now: Instant) -> Option<Duration> {
+        let swiped = self.tabs.iter().filter(|(_, tab)| tab.swipe.is_some());
+        for t in swiped.map(|(t, _)| *t).collect::<Vec<_>>() {
+            let Some(tab) = self.tabs.get_mut(&t) else {
+                continue;
+            };
+            let is_loading = tab.is_loading;
+            match tab.swipe.as_mut().map(|swipe| swipe.next(now, is_loading)) {
+                Some(Next::End) => self.end_swipe(t),
+                Some(Next::ComeBack) => self.swipe_back(t),
+                _ => {}
             }
         }
-        self.draw(n);
-        answer
+        let swipes = self.tabs.values().filter_map(|tab| tab.swipe.as_ref());
+        swipes.filter_map(|swipe| swipe.wait(now)).min()
+    }
+
+    /// Which page of the history is that far from the one that is shown, as the engine counts
+    fn step_at(&self, t: u64, delta: i32) -> Option<i32> {
+        let view = self.tabs.get(&t)?.view?;
+        let engine = self.engine.as_ref()?;
+        let answer = engine.ask(
+            "view_history_step_at_delta",
+            record! { view_id: view, delta: delta },
+        )?;
+        match answer.get("step") {
+            Value::Optional(Some(step)) => Some(step.number() as i32),
+            _ => None,
+        }
+    }
+
+    fn learn_step(&mut self, t: u64) {
+        let step = self.step_at(t, 0);
+        if let Some(tab) = self.tabs.get_mut(&t) {
+            tab.past.is_at(step);
+        }
+    }
+
+    /// A page is about to be replaced by another one. What there is to see now is still the old one.
+    fn leaves(&mut self, t: u64, is_document: bool) {
+        let order = self.id();
+        let has_shots = self.swipes == Style::Page;
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        let shot = (has_shots && tab.has_picture && !tab.past.is_new())
+            .then(|| tab.frames.shot(swipe::WIDEST))
+            .flatten();
+        tab.past.leave(shot, tab.icon_picture.clone(), order);
+        if let Some(swipe) = &mut tab.swipe {
+            swipe.arrives(is_document, Instant::now());
+        }
+        swipe::trim(self.tabs.values_mut().map(|tab| &mut tab.past));
     }
 
     /// Buttons and menus, which have what they do in their names

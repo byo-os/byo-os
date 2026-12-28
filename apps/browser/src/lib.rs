@@ -6,6 +6,7 @@ mod draw;
 mod phone;
 mod places;
 mod settings;
+mod swipe;
 mod tab;
 
 // What the browser and the daemon for `web-view` have in common

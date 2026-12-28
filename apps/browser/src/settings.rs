@@ -12,6 +12,9 @@ const STARTS: Control = Control::Select(&[
 
 const LOOKS: Control = Control::Select(&[("theme", "Match the desktop"), ("plain", "Standard")]);
 
+/// What going back or forward with fingers looks like, see `swipe.rs`
+const SWIPES: Control = Control::Select(&[("page", "Move the page"), ("arrow", "Show an arrow")]);
+
 /// Those in `address::ENGINES`
 const ENGINES: Control = Control::Select(&[
     ("DuckDuckGo", "DuckDuckGo"),
@@ -43,6 +46,7 @@ pub static CARDS: [Card; 3] = [
                 "",
                 Control::Switch,
             ),
+            setting("swipe", "page", "Swipe to go back or forward", "", SWIPES),
             setting(
                 "downloads",
                 "",

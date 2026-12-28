@@ -4,11 +4,12 @@
 //! gets the one before that back, once the compositor has read it.
 
 use std::rc::Rc;
+use std::sync::Arc;
 
 use byo::Prop;
 use byo_kit::out::val;
 
-use crate::platform::Pixels;
+use crate::platform::{self, Pixels};
 use crate::wire::Value;
 
 struct Store {
@@ -242,6 +243,91 @@ impl Frames {
     }
 }
 
+/// What a page looked like, in memory of ours. It is smaller than the page if that has many pixels.
+pub struct Shot {
+    pixels: Pixels,
+    size: (i32, i32),
+    format: &'static str,
+    /// How large the page was, in logical pixels
+    pub space: (f64, f64),
+}
+
+impl Shot {
+    /// The `buffer` with it, as long as this lives
+    pub fn props(&self) -> Option<Vec<Prop>> {
+        Some(vec![
+            self.pixels.prop()?,
+            val("width", self.size.0.to_string()),
+            val("height", self.size.1.to_string()),
+            val("format", self.format),
+            val("frame", "0"),
+        ])
+    }
+
+    /// For tests: a white pixel
+    #[doc(hidden)]
+    pub fn empty() -> Option<Self> {
+        let file = Arc::new(platform::memory(&[255; 4]).ok()?);
+        Some(Self {
+            pixels: Pixels::new(&file, (1, 1))?,
+            size: (1, 1),
+            format: "xrgb8888",
+            space: (1.0, 1.0),
+        })
+    }
+}
+
+/// Every pixel is the average of `every` × `every`. `width` is that of all, and `size` of what is wanted of it.
+fn shrink(bytes: &[u8], width: usize, size: (usize, usize), every: usize) -> Vec<u8> {
+    let count = (every * every) as u32;
+    let mut smaller = Vec::with_capacity(size.0 / every * (size.1 / every) * 4);
+    for y in 0..size.1 / every {
+        for x in 0..size.0 / every {
+            let mut sum = [0_u32; 4];
+            for row in 0..every {
+                let from = ((y * every + row) * width + x * every) * 4;
+                for pixel in bytes[from..from + every * 4].as_chunks::<4>().0 {
+                    (0..4).for_each(|i| sum[i] += u32::from(pixel[i]));
+                }
+            }
+            smaller.extend(sum.map(|sum| (sum / count) as u8));
+        }
+    }
+    smaller
+}
+
+impl Frames {
+    /// What there is to see now, at most `widest` pixels wide
+    pub fn shot(&self, widest: i32) -> Option<Shot> {
+        let store = self.store(self.front?)?;
+        let size = (self.size.0.min(store.size.0), self.size.1.min(store.size.1));
+        let widest = widest.max(1);
+        let every = ((size.0 + widest - 1) / widest).max(1);
+        if size.0 < every || size.1 < every {
+            return None;
+        }
+        let bytes = store.pixels.bytes()?;
+        let side = |side: i32| side as usize;
+        let smaller = shrink(
+            &bytes,
+            side(store.size.0),
+            (side(size.0), side(size.1)),
+            side(every),
+        );
+        let small = (size.0 / every, size.1 / every);
+        let file = Arc::new(platform::memory(&smaller).ok()?);
+        Some(Shot {
+            pixels: Pixels::new(&file, small)?,
+            size: small,
+            format: store.format,
+            space: (
+                f64::from(size.0) / self.ratio.max(0.1),
+                f64::from(size.1) / self.ratio.max(0.1),
+            ),
+        })
+    }
+}
+
 /// A small picture, such as the icon of a page: 4 bytes for each pixel, in the order of `argb8888`
 pub fn picture(image: &Value) -> Option<byo_kit::icons::Picture> {
     let store = store(&Value::Int(0), image)?;
@@ -292,8 +378,6 @@ pub fn cursor(image: &Value) -> Option<(Vec<Prop>, Rc<Pixels>)> {
 
 #[cfg(test)]
 mod tests {
-    use std::sync::Arc;
-
     use super::*;
     use crate::record;
 
@@ -346,6 +430,24 @@ mod tests {
         assert!(frames.released(3).is_empty() && frames.waiting.is_empty());
         frames.retire(&record! { bitmap_ids: vec![Value::from(5)] });
         assert!(frames.show(None).is_none());
+    }
+
+    #[test]
+    fn pictures_of_what_was_there() {
+        let mut frames = Frames::default();
+        assert!(frames.shot(10).is_none());
+        frames.install(&set(&[1, 2]));
+        frames.present(&present(2));
+        // Only what is seen of it
+        let shot = frames.shot(10).unwrap();
+        assert_eq!((shot.size, shot.space), ((3, 3), (3.0, 3.0)));
+        assert!(shot.props().unwrap().contains(&val("width", "3")));
+        assert_eq!(frames.shot(1).unwrap().size, (1, 1));
+
+        let row = |a: u8, b: u8, c: u8| [[a; 4], [b; 4], [c; 4]].concat();
+        let all = [row(0, 10, 99), row(20, 30, 99)].concat();
+        assert_eq!(shrink(&all, 3, (2, 2), 2), [15; 4]);
+        assert_eq!(shrink(&all, 3, (2, 1), 1), [[0; 4], [10; 4]].concat());
     }
 
     #[test]

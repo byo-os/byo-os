@@ -1,7 +1,10 @@
 //! What is different on a phone: the address and the buttons are at the bottom, where a thumb is, there is no bar with
-//! tabs, and a finger from the left edge goes back in the history.
+//! tabs, and a finger from an edge goes back or forward in the history, see `swipe.rs`.
+
+use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::motion::{Point, Track};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
@@ -12,35 +15,47 @@ use crate::tab::Tab;
 
 /// How far someone scrolls until the bar gets smaller, or is back
 const FAR: f64 = 32.0;
-/// How far a finger has to come from the edge to go back
-const BACK: f64 = 72.0;
 /// How far a finger moves by accident
 const STILL: f64 = 8.0;
+/// How wide what is at the edges is, on which a finger has to begin
+pub const EDGE: f64 = 24.0;
 
-/// A finger that came from the left edge
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Swipe {
-    from: (f64, f64),
-    pub to: (f64, f64),
+/// A finger that began at an edge of the page
+#[derive(Debug)]
+pub struct Finger {
+    /// Where it is now
+    pub at: Point,
+    pub moved: Point,
+    pub track: Track,
+    /// It has swiped, and doesn't press anything any more.
+    pub is_swiping: bool,
 }
 
-impl Swipe {
-    pub fn new(at: (f64, f64)) -> Self {
-        Self { from: at, to: at }
+impl Finger {
+    pub fn new(at: Point) -> Self {
+        Self {
+            at,
+            moved: Point::default(),
+            track: Track::default(),
+            is_swiping: false,
+        }
     }
 
-    fn moved(&self) -> (f64, f64) {
-        (self.to.0 - self.from.0, self.to.1 - self.from.1)
-    }
-
-    pub fn goes_back(&self) -> bool {
-        let (x, y) = self.moved();
-        x >= BACK && x > y.abs()
+    /// Returns by how much it has moved.
+    pub fn go(&mut self, to: Point, now: Instant) -> Point {
+        let by = Point {
+            x: to.x - self.at.x,
+            y: to.y - self.at.y,
+        };
+        self.at = to;
+        self.moved.x += by.x;
+        self.moved.y += by.y;
+        self.track.add(now, self.moved);
+        by
     }
 
     pub fn is_press(&self) -> bool {
-        let (x, y) = self.moved();
-        x.abs() <= STILL && y.abs() <= STILL
+        !self.is_swiping && self.moved.x.abs() <= STILL && self.moved.y.abs() <= STILL
     }
 }
 
@@ -167,52 +182,29 @@ pub fn buttons(n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
     ]
 }
 
-/// What a finger from the left edge is put on, and an arrow that follows it. It is in front of the page, which would
+/// What a finger from an edge is put on, where there is something to go to. It is in front of the page, which would
 /// scroll otherwise.
-pub fn edge(n: u64, window: &Window) -> Vec<Part> {
-    let mut parts = vec![Part::new("view", format!("edge-{n}"), |id, page| {
-        let props: [Prop; 3] = [
-            val(
-                "class",
-                "absolute left-0 top-0 w-6 h-full pointer-events-auto",
-            ),
-            val("events", "pointerdown,pointermove,pointerup,pointercancel"),
-            val("touch-action", "none"),
-        ];
-        page.put("view", id, &props);
-    })];
-    let swipe = window.swipe.filter(|s| s.moved().0 > STILL);
-    parts.extend(swipe.map(|swipe| {
-        Part::new("view", format!("edge-sign-{n}"), |id, page| {
-            let look = match swipe.goes_back() {
-                true => "opacity-100",
-                false => "opacity-50",
-            };
-            let class = format!(
-                "absolute w-11 h-11 rounded-full bg-raised border border-line shadow-md \
-                 flex-row items-center justify-center pointer-events-none {look}"
-            );
-            // It comes out of the edge, and stays below the finger.
-            let props = [
+pub fn edges(n: u64, tab: &Tab) -> Vec<Part> {
+    let edge = |name: &str, side: &str| {
+        let class = format!("absolute {side} top-0 w-6 h-full pointer-events-auto");
+        Part::new("view", format!("{name}-{n}"), |id, page| {
+            let props: [Prop; 3] = [
                 val("class", class),
-                val("left", format!("{:.0}", swipe.moved().0.min(BACK) - 52.0)),
-                val("top", format!("{:.0}", (swipe.to.1 - 22.0).max(0.0))),
+                val("events", "pointerdown,pointermove,pointerup,pointercancel"),
+                val("touch-action", "none"),
             ];
-            page.put_with("view", id, &props, |page| {
-                let icon = [
-                    val("name", "sf:chevron.left fd:go-previous"),
-                    val("size", "20"),
-                ];
-                page.put("icon", &format!("edge-icon-{n}"), &icon);
-            });
+            page.put("view", id, &props);
         })
-    }));
-    parts
+    };
+    let back = tab.can_back.then(|| edge("edge", "left-0"));
+    let forward = tab.can_forward.then(|| edge("edge-end", "right-0"));
+    back.into_iter().chain(forward).collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::swipe::Side;
 
     #[test]
     fn the_bar_gets_smaller() {
@@ -231,11 +223,26 @@ mod tests {
 
     #[test]
     fn what_a_finger_at_the_edge_does() {
-        let mut swipe = Swipe::new((5.0, 100.0));
-        assert!(swipe.is_press() && !swipe.goes_back());
-        swipe.to = (90.0, 120.0);
-        assert!(swipe.goes_back() && !swipe.is_press());
-        swipe.to = (90.0, 300.0);
-        assert!(!swipe.goes_back());
+        let now = Instant::now();
+        let to = |x, y| Point { x, y };
+        let mut finger = Finger::new(to(5.0, 100.0));
+        assert!(finger.is_press() && !Side::Back.is_way(finger.moved));
+        assert_eq!(finger.go(to(90.0, 120.0), now), to(85.0, 20.0));
+        assert!(Side::Back.is_way(finger.moved) && !finger.is_press());
+        finger.go(to(90.0, 300.0), now);
+        assert!(!Side::Back.is_way(finger.moved));
+    }
+
+    #[test]
+    fn edges_are_only_where_one_can_go() {
+        let mut tab = Tab::new(1);
+        assert!(edges(1, &tab).is_empty());
+        tab.can_forward = true;
+        let ids = |tab: &Tab| -> Vec<String> {
+            edges(1, tab).iter().map(|p| p.id().to_owned()).collect()
+        };
+        assert_eq!(ids(&tab), ["edge-end-1"]);
+        tab.can_back = true;
+        assert_eq!(ids(&tab), ["edge-1", "edge-end-1"]);
     }
 }

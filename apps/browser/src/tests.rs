@@ -1,6 +1,7 @@
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::rc::Rc;
+use std::time::Duration;
 
 use byo::parser::parse;
 use byo_kit::out::test_out;
@@ -19,6 +20,8 @@ struct Fake {
     sent: Sent,
     told: Told,
     views: RefCell<u64>,
+    /// Where the page is in the history
+    step: Rc<Cell<Option<i32>>>,
 }
 
 impl hub::Engine for Fake {
@@ -47,6 +50,14 @@ impl hub::Engine for Fake {
     }
 
     fn ask(&self, name: &str, values: Value) -> Option<Value> {
+        if name == "view_history_step_at_delta" {
+            // As if there was one before and one after the page
+            let step = self
+                .step
+                .get()
+                .map(|s| s + values.get("delta").number() as i32);
+            return Some(record! { step: step });
+        }
         self.send(name, values);
         *self.views.borrow_mut() += 1;
         Some(record! { view_id: *self.views.borrow() })
@@ -58,6 +69,7 @@ struct Test {
     take: Box<dyn Fn() -> String>,
     sent: Sent,
     told: Told,
+    step: Rc<Cell<Option<i32>>>,
 }
 
 impl Test {
@@ -67,12 +79,15 @@ impl Test {
         let for_engine = sent.clone();
         let told = Told::default();
         let to_pages = told.clone();
+        let step = Rc::new(Cell::new(None));
+        let of_engine = step.clone();
         let start = move |_: &Look| {
             let fake = Fake {
                 schema: hub::schema(),
                 sent: for_engine.clone(),
                 told: to_pages.clone(),
                 views: RefCell::new(100),
+                step: of_engine.clone(),
             };
             Ok(Box::new(fake) as Box<dyn hub::Engine>)
         };
@@ -87,6 +102,7 @@ impl Test {
             take: Box::new(take),
             sent,
             told,
+            step,
         };
         test.send("!resize 0 stage-2 width=800 height=600 scale=2");
         test
@@ -1071,6 +1087,234 @@ fn on_a_phone() {
     let out = t.send("!configure 1 w-1 width=900 height=600 mode=floating");
     assert!(out.contains("-view foot-1"), "{out}");
     assert!(out.contains("+toolbar-item where-to-1"), "{out}");
+}
+
+/// The page draws, which is 4 × 4 pixels in the tests.
+fn paint(t: &mut Test, bitmap: i32) -> String {
+    let file = Value::File(std::sync::Arc::new(platform::memory(&[200; 64]).unwrap()));
+    let size = record! { width: 4, height: 4 };
+    let data = record! { file: file, size: size.clone(), format: 1u32, alpha_type: 0u32 };
+    let store = record! { data: Some(data) };
+    t.hear(
+        "view_install_backing_stores",
+        record! { view_id: VIEW, page_id: 1u64, bitmap_ids: vec![Value::from(bitmap)], backing_stores: vec![store] },
+    );
+    t.hear(
+        "view_present_backing_store",
+        record! { view_id: VIEW, page_id: 1u64, bitmap_id: bitmap, size: size, device_pixel_ratio: 1.0 },
+    );
+    t.hear(
+        "view_accept_presented_backing_store",
+        record! { view_id: VIEW, damage_rect: record! { x: 0, y: 0, width: 4, height: 4 } },
+    )
+}
+
+fn finds(url: &str, can_back: bool, can_forward: bool) -> Value {
+    let state = record! { displayed_url: url, title: "T", zoom_level: 1.0, can_navigate_back: can_back, can_navigate_forward: can_forward };
+    record! { view_id: VIEW, state: state }
+}
+
+/// The answer to the last step that a page got
+fn nothing_to_scroll(t: &mut Test) -> String {
+    let id = t.got("view_enqueue_mouse_event").get("input_id").id();
+    t.hear(
+        "view_finish_handling_mouse_event",
+        record! { view_id: VIEW, input_id: id, result: Value::Choice("NothingToScroll".into(), 4) },
+    )
+}
+
+/// Two pages, of which the second is shown
+fn two_pages() -> Test {
+    let mut t = Test::new();
+    t.go("a.org");
+    t.step.set(Some(0));
+    paint(&mut t, 1);
+    t.hear("view_state_changed", finds("https://a.org/", false, false));
+    t.step.set(Some(1));
+    t.hear(
+        "view_top_level_navigation_commit",
+        record! { view_id: VIEW, commits_load: true },
+    );
+    paint(&mut t, 2);
+    t.hear("view_state_changed", finds("https://b.org/", true, false));
+    t.sent();
+    t
+}
+
+fn traverses(t: &Test) -> Vec<f64> {
+    let sent = t.sent();
+    let all = sent.iter();
+    all.filter(|(n, _)| n == "view_traverse_the_history_by_delta")
+        .map(|(_, v)| v.get("delta").number())
+        .collect()
+}
+
+#[test]
+fn two_fingers_go_back() {
+    let mut t = two_pages();
+    // It isn't clear yet where they go.
+    let out = t.send("!scroll 0 page-2 delta-x=2 delta-y=0 phase=move x=50 y=90");
+    assert!(!out.contains("swipe") && t.sent().is_empty());
+    t.send("!scroll 1 page-2 delta-x=6 delta-y=1 phase=move x=50 y=90");
+    let sent = t.sent();
+    let event = sent.last().unwrap().1.get("event").clone();
+    assert_eq!(event.get("wheel_delta_x").number(), -8.0);
+    assert_eq!(event.get("scroll_gesture_phase").text(), "Ongoing");
+    // The page may need a moment for the answer.
+    t.send("!scroll 2 page-2 delta-x=100 delta-y=0 phase=move x=50 y=90");
+    t.sent();
+    // That is the answer to something else.
+    let id = sent.last().unwrap().1.get("input_id").id();
+    let answer = |id: u64| record! { view_id: VIEW, input_id: id, result: Value::Choice("NothingToScroll".into(), 4) };
+    assert_eq!(
+        t.hear("view_finish_handling_mouse_event", answer(id + 1)),
+        ""
+    );
+    let out = t.hear("view_finish_handling_mouse_event", answer(id));
+    assert!(
+        out.contains("+buffer swipe-pixels-2") && out.contains("$buf(swipe-pixels-2)"),
+        "{out}"
+    );
+    // The page is above the other one, and has moved by 100 of 800.
+    assert!(out.contains("translate-x-[12.50%]"), "{out}");
+    assert!(
+        out.find("+view swipe-other-2").unwrap() < out.find("@view picture-2").unwrap(),
+        "{out}"
+    );
+    // The engine has nothing to do with it any more.
+    let end = t.got("view_enqueue_mouse_event");
+    assert_eq!(end.get("event").get("scroll_gesture_phase").text(), "Ended");
+    t.send("!scroll 3 page-2 delta-x=200 delta-y=0 phase=move x=50 y=90");
+    assert!(t.sent().is_empty());
+    let out = t.send("!scroll 4 page-2 delta-x=0 delta-y=0 phase=end x=50 y=90");
+    assert!(out.contains("translate-x-[100.00%]"), "{out}");
+    assert_eq!(traverses(&t), [-1.0]);
+    t.send("!scroll 5 page-2 delta-x=9 delta-y=0 phase=momentum x=50 y=90");
+    assert!(t.sent().is_empty());
+
+    // The other page is there, but one still sees how the old one moves away.
+    t.step.set(Some(0));
+    t.hear(
+        "view_top_level_navigation_commit",
+        record! { view_id: VIEW, commits_load: true },
+    );
+    let out = paint(&mut t, 3);
+    assert!(!out.contains("pixels-2"), "{out}");
+    let later = Instant::now() + Duration::from_secs(1);
+    t.browser.go_on_swiping(later);
+    let out = (t.take)();
+    assert!(
+        out.contains("@buffer pixels-2") && out.contains("-view swipe-other-2"),
+        "{out}"
+    );
+    assert!(out.contains("-buffer swipe-pixels-2") && out.contains("~transition"));
+}
+
+#[test]
+fn what_scrolls_to_the_side_comes_first() {
+    let mut t = two_pages();
+    t.send("!scroll 0 page-2 delta-x=9 delta-y=0 phase=move x=50 y=90");
+    let id = t.got("view_enqueue_mouse_event").get("input_id").id();
+    let out = t.hear(
+        "view_finish_handling_mouse_event",
+        record! { view_id: VIEW, input_id: id, result: Value::Choice("Handled".into(), 1) },
+    );
+    assert!(!out.contains("swipe"), "{out}");
+    let out = t.send("!scroll 1 page-2 delta-x=300 delta-y=0 phase=move x=50 y=90");
+    assert!(!out.contains("swipe"), "{out}");
+    t.got("view_enqueue_mouse_event");
+    t.send("!scroll 2 page-2 delta-x=0 delta-y=0 phase=end x=50 y=90");
+    assert!(traverses(&t).is_empty());
+}
+
+#[test]
+fn nowhere_to_go() {
+    let mut t = two_pages();
+    t.send("!scroll 0 page-2 delta-x=-300 delta-y=0 phase=move x=50 y=90");
+    let out = nothing_to_scroll(&mut t);
+    // It gives way a bit.
+    assert!(
+        out.contains("@view picture-2") && !out.contains("swipe-other"),
+        "{out}"
+    );
+    let out = t.send("!scroll 1 page-2 delta-x=0 delta-y=0 phase=end x=50 y=90");
+    assert!(out.contains("translate-x-[0.0]"), "{out}");
+    assert!(traverses(&t).is_empty());
+}
+
+#[test]
+fn an_arrow_instead_of_the_page() {
+    let mut t = two_pages();
+    t.send("!change 0 preference-in-swipe value=arrow");
+    t.sent();
+    t.send("!scroll 0 page-2 delta-x=60 delta-y=0 phase=move x=50 y=90");
+    let out = nothing_to_scroll(&mut t);
+    assert!(
+        out.contains("+view swipe-arrow-2") && out.contains("bg-raised"),
+        "{out}"
+    );
+    let out = t.send("!scroll 1 page-2 delta-x=150 delta-y=0 phase=move x=50 y=90");
+    assert!(
+        out.contains("bg-accent") && !out.contains("picture-2"),
+        "{out}"
+    );
+    t.sent();
+    t.send("!scroll 2 page-2 delta-x=0 delta-y=0 phase=end x=50 y=90");
+    assert_eq!(traverses(&t), [-1.0]);
+    t.browser
+        .go_on_swiping(Instant::now() + Duration::from_secs(1));
+    assert!((t.take)().contains("-view swipe-arrow-2"));
+}
+
+#[test]
+fn a_page_that_asks_first_comes_back() {
+    let mut t = two_pages();
+    t.send("!scroll 0 page-2 delta-x=400 delta-y=0 phase=move x=50 y=90");
+    nothing_to_scroll(&mut t);
+    t.send("!scroll 1 page-2 delta-x=0 delta-y=0 phase=end x=50 y=90");
+    assert_eq!(traverses(&t), [-1.0]);
+    let out = t.hear(
+        "view_request_before_unload",
+        record! { view_id: VIEW, answer_id: 5u64 },
+    );
+    assert!(
+        out.contains("translate-x-[0.00%]") && out.contains("Leave this page?"),
+        "{out}"
+    );
+}
+
+#[test]
+fn fingers_at_the_edges_of_a_phone() {
+    let mut t = two_pages();
+    let out = t.send("!configure 0 w-1 width=390 height=844 mode=maximized device=phone");
+    assert!(
+        out.contains("+view edge-1") && !out.contains("+view edge-end-1"),
+        "{out}"
+    );
+    t.sent();
+    // Elsewhere, a finger is for the page.
+    t.send("!scroll 0 page-2 delta-x=300 delta-y=0 phase=move x=50 y=90 pointer-type=touch");
+    let event = t.got("view_enqueue_mouse_event");
+    let out = t.hear(
+        "view_finish_handling_mouse_event",
+        record! { view_id: VIEW, input_id: event.get("input_id").id(), result: Value::Choice("NothingToScroll".into(), 4) },
+    );
+    assert!(!out.contains("swipe"), "{out}");
+    let out = t.send("!pointerdown 0 edge-1 x=5 y=100 button=0");
+    assert!(out.contains("capture"), "{out}");
+    let out = t.send("!pointermove 0 edge-1 x=305 y=110");
+    assert!(out.contains("+view swipe-other-2"), "{out}");
+    t.sent();
+    t.send("!pointerup 0 edge-1 x=505 y=110 button=0");
+    assert_eq!(traverses(&t), [-1.0]);
+    // One that was only put there presses what is below.
+    t.hear("view_state_changed", finds("https://a.org/", false, true));
+    t.sent();
+    t.send("!pointerdown 1 edge-end-1 x=4 y=100 button=0 seat=c:s");
+    t.send("!pointerup 1 edge-end-1 x=4 y=100 button=0 seat=c:s");
+    let event = t.got("view_enqueue_mouse_event");
+    // 800 - 24 + 4, with 2 pixels for each
+    assert_eq!(event.get("event").get("position").get("x").number(), 1560.0);
 }
 
 #[test]

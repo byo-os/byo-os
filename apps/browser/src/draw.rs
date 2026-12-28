@@ -497,8 +497,8 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
     } else if !tab.hint.is_empty() {
         parts.push(hint(n, &tab.hint));
     }
-    if is_phone && tab.can_back && !tab.is_ours() {
-        parts.splice(0..0, phone::edge(n, window));
+    if is_phone && !tab.is_ours() {
+        parts.splice(0..0, phone::edges(n, tab));
     }
     shown.cards.update(&format!("front-{n}"), parts, page);
     let guesses = if window.guesses.is_empty() {

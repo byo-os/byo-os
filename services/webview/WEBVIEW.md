@@ -245,10 +245,11 @@ daemon or the browser writes to stderr: "the hub: …" is about the connection, 
   makes everything up to five times larger around the fingers, as Safari does. That isn't the `zoom` of `!state`, which lays out the page
   again. The engine has nothing for a double tap with two fingers.
 - The engine itself does the bounce at the ends of a page, and of what scrolls in it, so it also works for websites that are fixed to the
-  window. It needs the `phase` of `!scroll` for that, so there is none with a wheel, nor with X11. With `overscroll=off` in the domain
-  `appearance`, which some themes have, the engine doesn't get to know the phase, and stops at the ends.
+  window. It needs the `phase` of `!scroll` for that, so there is none with a wheel, nor with X11. With `overscroll` as `off` or
+  `glow` in the domain `appearance`, or with reduced motion, the engine doesn't get to know the phase, and stops at the ends. With `stretch`, it bounces:
+  it can't do anything else, and doesn't say how far a page was pulled, so we can't draw it either.
 - Where the system has no momentum of its own, which is everywhere but on a Mac, the engine goes on by itself after the fingers. There, it
-  doesn't hear of `phase=momentum`, unless it doesn't know of fingers at all, with `overscroll=off`.
+  doesn't hear of `phase=momentum`, unless it doesn't know of fingers at all, as above.
 - The engine only knows a mouse. What a finger does on the screen, and the mouse on a [phone](../PHONES.md) (`device` in `?expand`), is made into one in `fingers.rs`, also for the browser:
   - Moving it scrolls, as the page has `touch-action=scroll`. The page hears nothing else of that finger, so it can't drag anything itself yet.
   - A short press is told once the finger is gone: `MouseDown` and `MouseUp` at once.

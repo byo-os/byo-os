@@ -5,6 +5,7 @@ use std::rc::Rc;
 use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::icons::Picture;
 use byo_kit::out::Image;
 use byo_web_app::fetch::Found;
 
@@ -13,6 +14,7 @@ use crate::asks::Ask;
 use crate::fingers::Fingers;
 use crate::frames::Frames;
 use crate::platform::Pixels;
+use crate::swipe::{Feel, Past, Swipe};
 use crate::wire::Value;
 
 /// The address of the page with all of the history, which we draw
@@ -62,7 +64,14 @@ pub struct Tab {
     /// Where text would go: `InputMethodState`
     pub ime: Option<Value>,
     pub icon: Option<Image>,
+    /// The same, for when the page is left
+    pub icon_picture: Option<Rc<Picture>>,
     pub frames: Frames,
+    pub past: Past,
+    /// What the fingers are for that scroll in it
+    pub feel: Feel,
+    /// Someone goes back or forward with fingers.
+    pub swipe: Option<Swipe>,
     /// There is something to see.
     pub has_picture: bool,
     /// The size of the last frame, and how many of its pixels are one of ours

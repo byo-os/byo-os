@@ -28,7 +28,9 @@ pub struct Theme {
     /// The classes of each skin
     skins: Props,
     has_bars: bool,
-    has_hard_ends: bool,
+    /// Pages stop at their ends.
+    stops: bool,
+    is_calm: bool,
 }
 
 /// Keep what an object says. `is_new` is for `+`, which has all that there is.
@@ -67,7 +69,17 @@ impl Theme {
                     _ => Some(false),
                 };
                 self.has_bars = is("scroll-bars", "always").unwrap_or(self.has_bars);
-                self.has_hard_ends = is("overscroll", "off").unwrap_or(self.has_hard_ends);
+                // The engine can only bounce, or stop. A light isn't something that moves.
+                let stops = is("overscroll", "off")
+                    .zip(is("overscroll", "glow"))
+                    .map(|(off, glow)| off || glow);
+                self.stops = stops.unwrap_or(self.stops);
+                let is_calm = match props.iter().find(|p| p.key() == "reduced-motion") {
+                    Some(Prop::Boolean { .. } | Prop::Value { .. }) => Some(true),
+                    None if !is_new => None,
+                    _ => Some(false),
+                };
+                self.is_calm = is_calm.unwrap_or(self.is_calm);
             }
             _ => {}
         }
@@ -88,7 +100,12 @@ impl Theme {
 
     /// Nothing goes further than its ends, and springs back.
     pub fn has_hard_ends(&self) -> bool {
-        self.has_hard_ends
+        self.stops || self.is_calm
+    }
+
+    /// Someone wants as little motion as possible.
+    pub fn is_calm(&self) -> bool {
+        self.is_calm
     }
 
     /// A color of the palette as `0xrrggbbaa`
@@ -984,6 +1001,10 @@ mod tests {
         let gone =
             theme(&(all + " @appearance settings:look accent=red +appearance settings:look"));
         assert!(!gone.has_bars() && !gone.has_hard_ends());
+        let with = |props: &str| theme(&format!("+appearance settings:look {props}"));
+        assert!(with("overscroll=glow").has_hard_ends());
+        assert!(!with("overscroll=stretch").has_hard_ends());
+        assert!(with("overscroll=on reduced-motion").has_hard_ends());
         assert_eq!(gone.color("accent", false), Some(0xff00_00ff));
     }
 
