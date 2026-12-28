@@ -173,6 +173,8 @@ struct App {
     library: Library,
     /// Where the project was saved
     file: Option<PathBuf>,
+    /// The last try to save it there didn't work.
+    has_failed: bool,
     /// Since when something isn't saved
     changed: Option<Instant>,
     /// Nothing until it is known
@@ -251,6 +253,7 @@ impl App {
             history: History::default(),
             library: Library::new(),
             file: None,
+            has_failed: false,
             changed: None,
             abilities: None,
             installer: Installer::new(&program::FFMPEG, APP),
@@ -428,7 +431,9 @@ impl App {
         self.changed = None;
         let mut result = self.keep();
         if let Some(file) = &self.file {
-            result = result.and(store::save(file, &self.project));
+            let saved = store::save(file, &self.project);
+            self.has_failed = saved.is_err();
+            result = result.and(saved);
         }
         if let Err(e) = result {
             self.problem = format!("Couldn’t save the project: {e}");
@@ -448,12 +453,16 @@ impl App {
 
     /// Someone would lose it if there was another one now.
     fn is_unsaved(&self) -> bool {
-        self.file.is_none() && !self.project.is_empty()
+        (self.file.is_none() || self.has_failed) && !self.project.is_empty()
     }
 
     /// Have another project. If this one was never saved, ask about that first.
     fn leave(&mut self, then: Then) {
         self.then = Some(then);
+        // Then it is known whether that works.
+        if self.changed.is_some() {
+            self.save();
+        }
         if self.is_unsaved() {
             return self.open_sheet(Sheet::Unsaved);
         }
@@ -499,6 +508,7 @@ impl App {
         self.project = draft.project;
         self.project.repair(&self.library);
         self.file = draft.file;
+        self.has_failed = false;
         self.history.clear();
         self.preview.clear();
         self.timeline.show_all();
@@ -755,12 +765,16 @@ impl App {
             }
             Asking::Open => self.then_open(path),
             Asking::Save => {
-                self.file = Some(store::with_ending(&path, ENDING, &[ENDING]));
+                let new = store::with_ending(&path, ENDING, &[ENDING]);
+                let old = (self.file.replace(new), self.has_failed);
                 self.problem.clear();
                 self.save();
                 match self.problem.is_empty() {
                     true => self.go_on(),
-                    false => self.then = None,
+                    false => {
+                        (self.file, self.has_failed) = old;
+                        self.then = None;
+                    }
                 }
                 self.draw();
             }

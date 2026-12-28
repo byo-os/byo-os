@@ -1478,7 +1478,21 @@ impl App {
         chosen.iter().map(|p| self.library.shown(p).0).collect()
     }
 
+    /// Whether edits of what is chosen aren't in a file yet. Others would get the original then.
+    fn has_to_wait(&self) -> bool {
+        let edit = |p: &&Photo| self.library.edits.get(&p.path);
+        let is_waiting = self.chosen().iter().filter_map(edit).any(|e| !e.is_ready);
+        if is_waiting {
+            let text = "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited.";
+            self.tell("Some edits aren’t finished yet", text);
+        }
+        is_waiting
+    }
+
     fn share(&self, seat: &str) {
+        if self.has_to_wait() {
+            return;
+        }
         let paths = self.shown_paths();
         let paths: Vec<_> = paths.iter().map(|p| p.to_string_lossy()).collect();
         let what = vec![val("paths", paths.join("\n"))];
@@ -1537,6 +1551,9 @@ impl App {
     }
 
     fn ask_export(&mut self) {
+        if self.has_to_wait() {
+            return;
+        }
         let chosen = self.chosen();
         let one = |photo: &&Photo| {
             let (from, _) = self.library.shown(photo);
@@ -1569,6 +1586,9 @@ impl App {
     fn start_drag(&mut self, at: usize, seat: &str) {
         if !self.selected.contains(&at) {
             self.select(BTreeSet::from([at]));
+        }
+        if self.has_to_wait() {
+            return;
         }
         let paths = self.shown_paths();
         let Some(first) = self.chosen().first().copied().cloned() else {

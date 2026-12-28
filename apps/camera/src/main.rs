@@ -108,6 +108,8 @@ struct App {
     installer: Installer,
     has_ffmpeg: bool,
     is_open: bool,
+    /// Videos that weren't finished when the app ended the last time
+    left: Vec<PathBuf>,
     /// The window is closed once everything is saved.
     is_closing: bool,
 
@@ -185,6 +187,7 @@ impl App {
             installer: Installer::new(&program::FFMPEG, APP),
             has_ffmpeg: encoder::is_there(),
             is_open: false,
+            left: Vec::new(),
             is_closing: false,
             cameras: None,
             trouble: None,
@@ -265,11 +268,9 @@ impl App {
         self.look();
         self.away(|| Input::Inputs(sound::inputs()));
         self.find_last();
-        // Before anything new is there
-        let left = videos::unfinished(&self.unfinished);
-        if !left.is_empty() && self.has_ffmpeg {
-            let folder = self.folder();
-            self.away(move || Input::Recovered(videos::recover(left, &folder)));
+        // Before anything new is there. Where they belong is only known once the settings have come.
+        if self.has_ffmpeg {
+            self.left = videos::unfinished(&self.unfinished);
         }
         self.draw();
     }
@@ -719,7 +720,14 @@ impl App {
             }
             "size" if self.live.is_none() && self.grab.is_some() => self.turn_on_again(),
             "effect" => self.update_change(),
-            "folder" => self.find_last(),
+            "folder" => {
+                self.find_last();
+                let left = std::mem::take(&mut self.left);
+                if !left.is_empty() {
+                    let folder = self.folder();
+                    self.away(move || Input::Recovered(videos::recover(left, &folder)));
+                }
+            }
             _ => {}
         }
         self.draw();

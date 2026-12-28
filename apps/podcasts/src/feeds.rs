@@ -573,6 +573,10 @@ impl App {
     /// Remove files that belong to nothing, as we have ended while they came.
     pub fn tidy(&self) {
         let known = self.library.files();
+        if known.is_empty() {
+            // Perhaps the library couldn't be read, and they are all that is left.
+            return;
+        }
         let files = fs::read_dir(self.library.downloads())
             .into_iter()
             .flatten()

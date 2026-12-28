@@ -9,7 +9,7 @@ use byo_kit::folders;
 use crate::wav;
 
 /// What a file is called while something is recorded into it
-const UNFINISHED: &str = "part";
+const UNFINISHED: &str = "byo-part";
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Recording {
@@ -115,7 +115,11 @@ pub fn finish(part: &Path) -> io::Result<PathBuf> {
 pub fn recover(folder: &Path) -> Vec<PathBuf> {
     // What was being cut is still there as a whole.
     for new in files(folder, "new") {
-        let _ = std::fs::remove_file(new);
+        // The folder can be one that others use, too.
+        let name = new.file_name().unwrap_or_default().to_string_lossy();
+        if name.starts_with('.') && name.ends_with(".wav.new") {
+            let _ = std::fs::remove_file(&new);
+        }
     }
     let found = files(folder, UNFINISHED).into_iter();
     let recovered = found.filter_map(|part| match wav::repair(&part) {
@@ -211,7 +215,7 @@ mod tests {
         let part = record(&folder, "Mr. X", 2, true);
         assert!(list(&folder).is_empty(), "not before it is complete");
         let other = new_file(&folder, "Mr. X").unwrap();
-        assert_eq!(other, folder.join("Mr. X 2.part"));
+        assert_eq!(other, folder.join("Mr. X 2.byo-part"));
         let path = finish(&part).unwrap();
         assert_eq!(path, folder.join("Mr. X.wav"));
         let all = list(&folder);
@@ -231,10 +235,14 @@ mod tests {
         let folder = test_folder("crash");
         record(&folder, "long", 3, false);
         record(&folder, "nothing", 0, false);
+        std::fs::write(folder.join(".long.wav.new"), "").unwrap();
+        // These belong to others.
+        std::fs::write(folder.join("thesis.new"), "").unwrap();
+        std::fs::write(folder.join("song.wav.part"), "").unwrap();
         let found = recover(&folder);
         assert_eq!(found, [folder.join("long.wav")]);
         assert_eq!(list(&folder)[0].seconds, 3.0);
-        assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+        assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 3);
         std::fs::remove_dir_all(&folder).unwrap();
     }
 

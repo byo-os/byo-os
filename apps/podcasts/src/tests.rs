@@ -253,6 +253,41 @@ fn it_plays_and_keeps_the_place() {
 }
 
 #[test]
+fn a_connection_that_breaks_off() {
+    let mut t = Test::with_show();
+    let path = "https://a.org/two.mp3";
+    t.app.library.enqueue("1/one", false);
+    t.app.play(&What::Episode("1/two".into()));
+    t.state(path, "playing", 600.0);
+    let out = t.state(path, "ended", 600.0);
+    lacks(&out, "one.mp3");
+    assert!(!t.app.library.mark("1/two").is_played);
+    assert_eq!(t.app.library.mark("1/two").position, 600.0);
+    // It goes on there, and if there really is no more, that was the end.
+    t.app.toggle();
+    has(&(t.take)(), "position=600.00");
+    t.state(path, "loading", 0.0);
+    t.state(path, "playing", 600.0);
+    has(&t.state(path, "ended", 601.0), "one.mp3");
+    assert!(t.app.library.mark("1/two").is_played);
+}
+
+#[test]
+fn the_media_daemon_starts_again() {
+    let mut t = Test::with_show();
+    let path = "https://a.org/two.mp3";
+    t.app.play(&What::Episode("1/two".into()));
+    t.state(path, "playing", 10.0);
+    t.state(path, "playing", 900.0);
+    t.app.pause();
+    t.state(path, "loading", 0.0);
+    let out = t.state(path, "playing", 0.0);
+    has(&out, ".seek media position=900.00");
+    has(&out, ".pause media");
+    assert_eq!(t.app.library.mark("1/two").position, 900.0);
+}
+
+#[test]
 fn up_next() {
     let mut t = Test::with_show();
     t.app.library.enqueue("1/one", false);

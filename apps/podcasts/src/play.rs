@@ -71,6 +71,10 @@ pub struct Now {
     begins: f64,
     has_begun: bool,
     saved: f64,
+    /// Where it was, and whether it was playing, when the media daemon had to open it again
+    returns: Option<(f64, bool)>,
+    /// Where it ended although there should be more
+    cut_at: Option<f64>,
     picture: Option<Image>,
     /// Someone moves the slider.
     pub is_seeking: bool,
@@ -162,8 +166,17 @@ impl App {
 
     fn resume(&mut self) {
         if let Some(now) = &mut self.now {
+            let has_failed = matches!(now.state, State::Failed(_));
+            let (path, position) = (now.path.clone(), now.position);
             now.state = State::Playing;
-            self.say("play", &[]);
+            if has_failed {
+                // It has to be opened again, where it was.
+                now.returns = None;
+                self.page(|page| page.remove("media-view", MEDIA));
+                self.open_media(path, position, true);
+            } else {
+                self.say("play", &[]);
+            }
             self.tell();
             self.draw();
         }
@@ -267,17 +280,21 @@ impl App {
             self.say("seek", &[val("position", format!("{position:.2}"))]);
             self.say(if plays { "play" } else { "pause" }, &[]);
         } else {
-            let mut props = vec![
-                val("path", path),
-                val("position", format!("{position:.2}")),
-                val("speed", self.speed().to_string()),
-                val("events", "state,position,chapters"),
-                val("class", "hidden"),
-            ];
-            props.extend(plays.then(|| flag("autoplay")));
-            self.page(|page| page.put("media-view", MEDIA, &props));
+            self.open_media(path, position, plays);
         }
         self.tell();
+    }
+
+    fn open_media(&self, path: String, position: f64, plays: bool) {
+        let mut props = vec![
+            val("path", path),
+            val("position", format!("{position:.2}")),
+            val("speed", self.speed().to_string()),
+            val("events", "state,position,chapters"),
+            val("class", "hidden"),
+        ];
+        props.extend(plays.then(|| flag("autoplay")));
+        self.page(|page| page.put("media-view", MEDIA, &props));
     }
 
     /// Nothing plays any more.
@@ -476,15 +493,29 @@ impl App {
             now.duration = duration;
         }
         let position = number(props, "position").unwrap_or(0.0);
-        match get(props, "state").unwrap_or_default() {
-            "loading" => return,
+        let state = get(props, "state").unwrap_or_default();
+        if matches!(state, "playing" | "paused")
+            && let Some((to, plays)) = now.returns.take()
+        {
+            self.say("seek", &[val("position", format!("{to:.2}"))]);
+            self.say(if plays { "play" } else { "pause" }, &[]);
+            return;
+        }
+        match state {
+            "loading" => {
+                // The media daemon has started again, and begins where it did at first.
+                if now.has_begun && now.position > 0.0 && now.returns.is_none() {
+                    now.returns = Some((now.position, now.is_playing()));
+                }
+                return;
+            }
             "playing" => now.state = State::Playing,
             "paused" => now.state = State::Paused,
             "error" => {
                 let error = get(props, "error").unwrap_or("This can’t be played.");
                 now.state = State::Failed(error.to_owned());
             }
-            "ended" => return self.ended(),
+            "ended" => return self.ended(position),
             _ => {}
         }
         self.moved(position);
@@ -497,6 +528,9 @@ impl App {
         let Some(now) = &mut self.now else {
             return;
         };
+        if now.returns.is_some() {
+            return;
+        }
         // While it opens, it says 0, although it will begin somewhere else.
         if position <= 0.0 && now.begins > 0.0 && !now.has_begun {
             return;
@@ -521,10 +555,23 @@ impl App {
         self.show_position();
     }
 
-    fn ended(&mut self) {
-        let Some(now) = &self.now else {
+    fn ended(&mut self, position: f64) {
+        let Some(now) = &mut self.now else {
             return;
         };
+        now.position = now.position.max(position);
+        // A connection that breaks off looks like the end. If it ends there again, that is the end, as how long
+        // something is can be wrong.
+        let is_cut = now.path.contains("://")
+            && now.position < now.duration - 30.0
+            && now.cut_at.is_none_or(|at| (at - now.position).abs() > 30.0);
+        if is_cut {
+            now.cut_at = Some(now.position);
+            now.state = State::Failed("The connection was interrupted.".to_owned());
+            self.keep_position();
+            self.tell();
+            return self.draw();
+        }
         let (what, file) = (now.what.clone(), now.file);
         self.keep_position();
         let sleeps = matches!(self.sleep, Some(Sleep::End | Sleep::Part(_)));
@@ -741,6 +788,8 @@ fn blank(what: What, path: String, position: f64) -> Now {
         begins: position,
         has_begun: false,
         saved: position,
+        returns: None,
+        cut_at: None,
         picture: None,
         is_seeking: false,
     }

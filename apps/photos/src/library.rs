@@ -336,6 +336,20 @@ impl Library {
     /// Have other pictures. Those that were only moved keep all that is known about them.
     pub fn replace(&mut self, photos: Vec<Photo>) {
         let old = std::mem::replace(&mut self.photos, photos);
+        let stamps: HashMap<&File, _> = old
+            .iter()
+            .map(|p| (&p.path, (p.size, p.modified)))
+            .collect();
+        for photo in &self.photos {
+            let is_other = stamps
+                .get(&photo.path)
+                .is_some_and(|s| *s != (photo.size, photo.modified));
+            if is_other && let Some(edit) = self.edits.get_mut(&photo.path) {
+                // Another program has changed the file, so it is drawn again from that.
+                edit.is_ready = false;
+                edit.version = now().max(edit.version + 1);
+            }
+        }
         let there: HashSet<&File> = self.photos.iter().map(|p| &p.path).collect();
         let is_marked = |f: &File| {
             self.favorites.contains(f)
