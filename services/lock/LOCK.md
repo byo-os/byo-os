@@ -45,7 +45,7 @@ a minute without use leads back.
 - With several screens, one logs in on the main one. The others have a `lock` with only the wallpaper, and are black without one.
   With a phone next to a monitor, each looks as it does alone. One logs in on the one that was used last, or on the other after pressing it, or
   swiping up on the phone.
-- If `byo-lock` crashes, everything stays black. It starts again, finds `$XDG_RUNTIME_DIR/byo-locked`, and makes a new `lock`.
+- If `byo-lock` crashes, everything stays black. The orchestrator keeps its `lock`, so that is also so if the compositor crashes, too. It starts again, finds `$XDG_RUNTIME_DIR/byo-locked`, and makes a new `lock`.
 - Only the profile `lock` may make one, and nobody else can put anything into it, such as another field for the password.
 - What is typed goes from the text daemon to `byo-lock`, and from there only to PAM. Nobody can tap it, and input methods don't
   get it.

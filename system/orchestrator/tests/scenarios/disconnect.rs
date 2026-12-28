@@ -475,3 +475,43 @@ async fn waiting_ends_with_the_other_side() {
     byo_assert_eq!(out, .frame 8 error=unhandled);
     assert_no_message(&mut app_rx);
 }
+
+/// A `lock` is still there if whoever has made it crashes, as a compositor may start before the next one of that name.
+#[tokio::test]
+async fn a_lock_outlives_its_maker() {
+    let mut router = Router::new();
+    let (lock, _lock_rx) = mock_process(2, "lock");
+    router.add_process(lock);
+    let payload = "+lock one { +view inside } +lock two +view other";
+    send_byo(&mut router, pid(2), payload).await;
+    router
+        .handle(RouterMsg::Disconnected { process: pid(2) })
+        .await;
+
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    router.add_process(compositor);
+    send_byo(&mut router, pid(1), "#observe lock,view").await;
+    let said = recv_byo_raw(&mut compositor_rx);
+    assert!(
+        said.contains("+lock lock:one") && said.contains("+lock lock:two"),
+        "{said}"
+    );
+    assert!(!said.contains("+view"), "{said}");
+
+    // The next one takes over, and only that unlocks it.
+    let (lock, _lock_rx) = mock_process(3, "lock");
+    router.add_process(lock);
+    send_byo(&mut router, pid(3), "+lock one { +view field }").await;
+    let said = recv_byo_raw(&mut compositor_rx);
+    assert!(
+        said.contains("-lock lock:two") && said.contains("+view lock:field"),
+        "{said}"
+    );
+    assert!(!said.contains("-lock lock:one"), "{said}");
+    send_byo(&mut router, pid(3), "@lock one open").await;
+    assert!(recv_byo_raw(&mut compositor_rx).contains("@lock lock:one open"));
+    router
+        .handle(RouterMsg::Disconnected { process: pid(3) })
+        .await;
+    assert!(recv_byo_raw(&mut compositor_rx).contains("-lock lock:one"));
+}

@@ -779,6 +779,27 @@ impl ObjectTree {
         out
     }
 
+    /// Whether it is a `lock` that wasn't opened
+    fn is_locking(&self, id: &QualifiedId) -> bool {
+        let object = self.objects.get(id);
+        object.is_some_and(|o| {
+            let is_lock = o.kind.as_type() == Some("lock") && o.parent.is_none();
+            is_lock && !o.props.contains_key("open")
+        })
+    }
+
+    /// Someone has made a `lock`, so those that are left of a process that crashed aren't needed any more.
+    fn replace_locks(&mut self, new: &QualifiedId, owner: ProcessId, changes: &mut Changes) {
+        let old = self.roots.iter().filter(|id| {
+            let object = &self.objects[*id];
+            let is_lock = object.kind.as_type() == Some("lock");
+            is_lock && object.owner != owner && id.client() == new.client()
+        });
+        for id in old.cloned().collect::<Vec<_>>() {
+            self.remove(&id, changes);
+        }
+    }
+
     /// Drop everything a process has made and rendered.
     pub fn remove_process(&mut self, pid: ProcessId, changes: &mut Changes) {
         // Roots first, in a stable order.
@@ -791,6 +812,13 @@ impl ObjectTree {
         ids.sort();
         let clients: HashSet<String> = ids.iter().map(|(_, id)| id.client().to_owned()).collect();
         for (_, id) in ids {
+            if self.is_locking(&id) {
+                // Only whoever makes it unlocks the screen, also for a compositor that starts before the next one is there.
+                for child in self.objects[&id].children.clone() {
+                    self.remove(&child, changes);
+                }
+                continue;
+            }
             self.remove(&id, changes);
         }
         // The next one of that name knows nothing about them.
@@ -831,6 +859,8 @@ impl ObjectTree {
             return None;
         }
 
+        let is_lock = kind.as_type() == Some("lock");
+
         // An object can't change type: replace it, in the same place.
         let mut place: Option<(Option<QualifiedId>, usize)> = None;
         let mut scope = scope.cloned();
@@ -863,6 +893,9 @@ impl ObjectTree {
                 self.attach(id, parent, usize::MAX, changes);
             }
             self.note_device(id);
+            if is_lock {
+                self.replace_locks(id, owner, changes);
+            }
             return Some(moved);
         }
 
@@ -882,6 +915,9 @@ impl ObjectTree {
         self.drawn.swap_remove(id);
         self.note_device(id);
         changes.created.push(id.clone());
+        if is_lock {
+            self.replace_locks(id, owner, changes);
+        }
         match place {
             Some((old_parent, index)) => {
                 self.attach(id, old_parent.as_ref(), index, changes);
