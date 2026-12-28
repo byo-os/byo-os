@@ -209,6 +209,16 @@ needs = "assets/nudge/icons/version"
 texts = ["assets/nudge/LICENSE"]
 
 [[entry]]
+name = "Nudge Flat"
+group = "art"
+license = "MIT"
+in = ["byo-icons"]
+homepage = "https://github.com/coreh/emoji-font"
+summary = "Flat icons and symbols, for the icon theme Paper."
+needs = "assets/nudge/flat/version"
+texts = ["assets/nudge/flat/icons/NudgeFlat/LICENSE"]
+
+[[entry]]
 name = "Meadow"
 group = "art"
 license = "MIT"

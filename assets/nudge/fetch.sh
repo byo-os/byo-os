@@ -11,26 +11,24 @@
 set -eu
 
 dir=$(cd "$(dirname "$0")" && pwd)
-nudge=https://raw.githubusercontent.com/coreh/emoji-font/ec723794437d41e8b38afe2740cbbae8d70c5e53/dist
-font=f4742b55ac15de21b9d85bd852a9081c17e1ca287b751e6ded4b6f6e334130eb
+nudge=https://raw.githubusercontent.com/coreh/emoji-font/28eef6dca617d09a4521116ecbea157094c2c4d9/dist
+font=c466ca31d4314bbaa29b5352da5299cf1c33832ddc2743e37793248de4ac8e5a
+icons=ee1d2bc32f156633844035969a5b3e9cf24425c8543ea43f58f01cfd5bcb4941
+wine=f983dad4c9b7e5ebcec8c073d677ff2dd6be37a420999097b7ac04fe66c11889
+# Flat icons and symbols, for the icon theme Paper
+flat=20cb5031409224f3e45e312ef7e64ed54fdbd61971b545435de5089331a1293b
 # These came later.
 later=https://raw.githubusercontent.com/coreh/emoji-font/5573c7362ea15a12b031a7d45072ab40bdbfca0a/dist
 ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
 mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
-# And these last. Those without a sum aren't published yet, and are left out.
+# These haven't changed since then.
 newest=https://raw.githubusercontent.com/coreh/emoji-font/bcf0d1c693bdb31eabb9ce7a070d04b523664ec4/dist
 signs=https://raw.githubusercontent.com/coreh/emoji-font/a43d5a1c5f5b6d890678046fed408ce210416c15/dist
 symbols=da091aa23b1528d305b149b77003d10fea99530e980975a379ca2ae3eefc27c1
-apps=https://raw.githubusercontent.com/coreh/emoji-font/a43d5a1c5f5b6d890678046fed408ce210416c15/dist
-icons=cd9e625059509498b897ad4b14f4e366dadecf439acc06bacc1f8f53b1a94b3f
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
-wine=d366f3a85a3cb89575942cd418915e2f889c84758175ef6ec54dd2fdd16e1b32
 looks=https://raw.githubusercontent.com/coreh/emoji-font/b975bbdf478b2fa03e501b4e8f5d0b102e9c5263/dist
 theme=a4d4d0c023c55732a311491b864a2a043b33d8fcd73521bf1d8c9b5a896dab70
-# Flat icons and symbols, for the icon theme Paper. They have no sum yet, as they aren't published.
-flats=$newest
-flat=
 
 if [ "${1:-}" = --user ]; then
   data=${XDG_DATA_HOME:-$HOME/.local/share}
@@ -106,13 +104,24 @@ unpack_theme() {
 }
 
 # unpack_flat <file> <version>
-# Two folders, `icons/NudgeFlat` with an index.theme, and maybe `symbols/NudgeFlat`
+# An icon theme, and symbols in one color, which go where the others are: `icons/NudgeFlat` and `symbols/NudgeFlat`.
+# Those with several colors aren't used here.
 unpack_flat() {
   new=$dir/flat.new
   rm -rf "$new"
-  mkdir -p "$new"
+  mkdir -p "$new/icons" "$new/symbols/NudgeFlat"
   tar -xJf "$1" -C "$new" --no-same-owner
-  [ -f "$new/icons/NudgeFlat/index.theme" ]
+  [ -f "$new/NudgeFlat/index.theme" ]
+  mv "$new/NudgeFlat" "$new/icons/"
+  # People choose Paper, which has these and symbols in the color of the text.
+  theme_file=$new/icons/NudgeFlat/index.theme
+  if ! grep -q ^Hidden= "$theme_file"; then
+    awk '{ print } /^Name=/ && !done { print "Hidden=true"; done = 1 }' "$theme_file" >"$new/index"
+    mv "$new/index" "$theme_file"
+  fi
+  mv "$new/NudgeFlatSymbols/mono" "$new/symbols/NudgeFlat/symbolic"
+  mv "$new/NudgeFlatSymbols/LICENSE" "$new/symbols/NudgeFlat/"
+  rm -rf "$new/NudgeFlatSymbols"
   echo "$2" >"$new/version"
   rm -rf "$dir/flat"
   mv "$new" "$dir/flat"
@@ -177,7 +186,7 @@ if ! is "$font" "$dir/NudgeEmoji.ttf"; then
   mv "$part/NudgeEmoji.ttf" "$dir/NudgeEmoji.ttf"
 fi
 if [ "$(cat "$dir/icons/version" 2>/dev/null)" != "$icons" ]; then
-  get "$icons" NudgeIcons.tar.xz "$apps"
+  get "$icons" NudgeIcons.tar.xz
   unpack "$part/NudgeIcons.tar.xz" "$icons" icons index.theme
 fi
 if [ "$(cat "$dir/symbols/version" 2>/dev/null)" != "$symbols" ]; then
@@ -189,8 +198,10 @@ for file in "$games NudgeGames" "$crayons NudgeCrayons" "$wine NudgeWine"; do
   name=${file#* }
   # shellcheck disable=SC2046 # The folder, and a file in it
   set -- $(part_of "$name")
-  if [ -n "$hash" ] && [ "$(cat "$dir/$1/version" 2>/dev/null)" != "$hash" ]; then
-    get "$hash" "$name.tar.xz" "$newest"
+  if [ "$(cat "$dir/$1/version" 2>/dev/null)" != "$hash" ]; then
+    from=$newest
+    if [ "$name" = NudgeWine ]; then from=$nudge; fi
+    get "$hash" "$name.tar.xz" "$from"
     unpack_part "$part/$name.tar.xz" "$hash" "$@"
   fi
 done
@@ -198,7 +209,7 @@ if [ "$(cat "$dir/themes/version" 2>/dev/null)" != "$theme" ]; then
   get "$theme" NudgeTheme.tar.xz "$looks"
   unpack_theme "$part/NudgeTheme.tar.xz" "$theme"
 fi
-if [ -n "$flat" ] && [ "$(cat "$dir/flat/version" 2>/dev/null)" != "$flat" ]; then
-  get "$flat" NudgeFlat.tar.xz "$flats"
+if [ "$(cat "$dir/flat/version" 2>/dev/null)" != "$flat" ]; then
+  get "$flat" NudgeFlat.tar.xz
   unpack_flat "$part/NudgeFlat.tar.xz" "$flat"
 fi

@@ -68,9 +68,8 @@ Icons of apps, files and folders keep their colors.
 ### Paper
 
 The theme `paper` in `assets/icons/paper` is for our theme of that name, but can be chosen with any. It has no pictures itself: it has
-flat symbols, and gets everything else from `NudgeFlat`, a flat version of the icons of Nudge, and from Nudge where that has nothing. If
-`assets/nudge/fetch.sh` has an archive with `NudgeFlat`, it is in `assets/nudge/flat`, as `icons/NudgeFlat` (an ordinary icon theme) and
-`symbols/NudgeFlat`.
+flat symbols, and gets everything else from `NudgeFlat`, a flat version of the icons of Nudge, and from Nudge where that has nothing. `assets/nudge/fetch.sh`
+gets it to `assets/nudge/flat`, as `icons/NudgeFlat` (an ordinary icon theme) and `symbols/NudgeFlat`.
 
 ## Which there are
 
