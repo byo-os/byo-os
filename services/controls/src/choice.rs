@@ -25,7 +25,7 @@ fn is_too_wide(options: &[(&str, &str)]) -> bool {
 
 impl Form {
     pub(super) fn wants_menu(&self) -> bool {
-        phone::is_on()
+        phone::is_on(&self.props)
             && matches!(self.kind.as_str(), "segmented" | "tabs")
             && is_too_wide(&self.options())
     }
@@ -74,18 +74,6 @@ impl Form {
                 em.upsert("view", &self.part("sign"), &[class(look)])
             })
         })
-    }
-
-    /// What only one of the two ways to draw it has, once it is the other one
-    pub(super) fn drop_other(&self, em: &mut Em) -> io::Result<()> {
-        if self.is_menu {
-            let count = self.options().len();
-            return (0..count)
-                .try_for_each(|i| em.destroy("view", &self.part(&format!("option{i}"))));
-        }
-        em.destroy("view", &self.part("choice"))?;
-        em.destroy("view", &self.part("arrow"))?;
-        self.close_menu(em)
     }
 
     pub(super) fn open_menu(&self, em: &mut Em, seat: Option<Prop>) -> io::Result<()> {

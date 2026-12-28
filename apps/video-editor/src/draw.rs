@@ -959,7 +959,7 @@ fn empty(app: &App) -> Part {
                 page.put("icon", "empty-icon", &icon);
                 let title = if is_reading {
                     "Opening…"
-                } else if device::is_phone() {
+                } else if device::is_phone("w") {
                     "No Videos"
                 } else {
                     "Drop videos here"

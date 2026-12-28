@@ -56,6 +56,8 @@ are stops of their own, as always.
 
 ## On phones
 
+That is about each toolbar by itself, see [`DEVICES.md`](../DEVICES.md#who-hears-it). One that goes to a monitor with its window looks as it does on any desktop.
+
 - Buttons are larger, and more of them go into the menu, so that a title still has space.
 - The button “More” is only there for what has no space. The menus of the app come [from the top of the screen](../PHONES.md#the-status-bar).
 - The button to go back, and the title of the page, are at the start of the toolbar if a

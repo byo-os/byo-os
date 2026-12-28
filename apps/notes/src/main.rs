@@ -1340,7 +1340,7 @@ impl Notes {
                 self.close();
             }
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                byo_kit::device::configured("w", props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -1350,7 +1350,7 @@ impl Notes {
             ("w", "activate") => match &self.open {
                 // On a phone, that would bring up the keyboard.
                 Some(open)
-                    if !open.is_locked && self.shows_note() && !byo_kit::device::is_phone() =>
+                    if !open.is_locked && self.shows_note() && !byo_kit::device::is_phone("w") =>
                 {
                     self.write_in(seat);
                 }

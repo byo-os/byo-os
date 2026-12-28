@@ -144,7 +144,7 @@ pub fn all(app: &WebApp, n: u64, window: &Window, shown: &mut Shown, page: &mut 
         parts.push(outside(n, app, url, *is_opened));
     }
     parts.push(view(app, n, window));
-    if device::is_phone() && !window.is_full {
+    if device::is_phone(&format!("w-{n}")) && !window.is_full {
         parts.push(foot(n, window));
     }
     if has_no_title {
@@ -214,7 +214,8 @@ fn bar_color(app: &WebApp) -> Option<u32> {
 fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
     Part::new("view", format!("bar-{n}"), |id, page| {
         // On a phone, they are at the bottom, but one still has to see whose page it is.
-        let has_row = match device::is_phone() {
+        let is_phone = device::is_phone(&format!("w-{n}"));
+        let has_row = match is_phone {
             true => window.is_elsewhere,
             false => has_buttons(app, n, window),
         };
@@ -237,7 +238,7 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
             None => "text-fg",
         };
         page.put_with("view", id, &props, |page| {
-            if has_row && !device::is_phone() {
+            if has_row && !is_phone {
                 let (back, forward) = (window.can_back, window.can_forward);
                 let steps = [
                     ("back", "Back", "sf:chevron.left fd:go-previous", back),

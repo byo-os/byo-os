@@ -14,13 +14,13 @@ const OBSERVED: [&str; 1] = ["window-info"];
 
 #[derive(Default)]
 pub struct Menus {
-    /// The windows of everyone, as long as this is on a phone
+    /// The windows of everyone, as long as some sidebar is on a phone
     tree: ObjectTree,
     follows: bool,
 }
 
 impl Menus {
-    /// Only on a phone does anyone need them.
+    /// Only sidebars on a phone need them.
     pub fn follow(&mut self, out: Out, follows: bool) -> io::Result<()> {
         if self.follows == follows {
             return Ok(());

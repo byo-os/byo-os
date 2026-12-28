@@ -24,7 +24,8 @@ save or print it. An app only says what there is. The person in front of the scr
 
 It has to be at the top level. A text and a link can be shared together.
 
-On a [phone](../PHONES.md), it comes from below, as wide as the screen, also without a window.
+On a [phone](../PHONES.md), it comes from below, as wide as the screen, also without a window. If that has a monitor, it is
+on the screen with its `anchor`.
 
 | Event | Meaning |
 |---|---|

@@ -266,7 +266,7 @@ fn side(app: &App) -> Vec<Part> {
     let qualities = "voice=Speech (mono, 16-bit)\nmusic=Music (stereo, 24-bit)";
     let input = select("input", &options, &chosen);
     let quality = select("quality", qualities, app.settings.get("quality"));
-    match device::is_phone() {
+    match device::is_phone("w") {
         true => vec![input, quality, round],
         false => vec![record, input, quality],
     }
@@ -393,7 +393,7 @@ fn empty(app: &App) -> Vec<Part> {
     let (title, note) = match app.recordings.is_empty() {
         true => (
             "No Recordings",
-            match device::is_phone() {
+            match device::is_phone("w") {
                 true => "Press the red button to start. Your recording is saved as you go.",
                 false => "Choose Record to start. Your recording is saved as you go.",
             },

@@ -6,7 +6,6 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 
 use crate::folder::Folders;
-use crate::narrow::is_phone;
 use crate::page::Page;
 use crate::place;
 use crate::view::{Settings, Told, View, join_paths, patterns};
@@ -100,8 +99,9 @@ impl Dialog {
             true => p.to_owned(),
             false => format!("{client}:{p}"),
         });
+        let mut view = View::new(prefix.clone(), settings);
+        view.place(props);
         Self {
-            view: View::new(prefix.clone(), settings),
             prefix,
             mode,
             title: get(props, "title").unwrap_or(title).to_owned(),
@@ -109,7 +109,8 @@ impl Dialog {
             parent,
             is_modeless: has(props, "modeless"),
             // On a phone, it is asked to be as high as there is space.
-            size: (820.0, if is_phone() { 1000.0 } else { 520.0 }),
+            size: (820.0, if view.is_phone() { 1000.0 } else { 520.0 }),
+            view,
             has_corners: true,
             filters,
             filter,
@@ -301,7 +302,7 @@ impl Dialog {
     /// What the view says has happened.
     pub fn told(&mut self, told: Vec<Told>, page: &mut Page) -> Option<End> {
         // Someone who can choose several files with taps isn't done with the first one.
-        let has_more = is_phone() && self.view.settings.adds_taps;
+        let has_more = self.view.is_phone() && self.view.settings.adds_taps;
         for one in told {
             match one {
                 Told::Open(_) if has_more => {}
@@ -409,6 +410,10 @@ impl Dialog {
         let end = match (part, kind) {
             ("window", "close") => Some(End::Closed),
             ("window", "configure") => {
+                // The dialog itself isn't in anything, but its window is somewhere.
+                if self.view.place(props) {
+                    self.view.fit(page);
+                }
                 self.configure(props, page);
                 None
             }

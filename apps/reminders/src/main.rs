@@ -1479,7 +1479,7 @@ impl Reminders {
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                byo_kit::device::configured("w", props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -1528,7 +1528,7 @@ impl Reminders {
                     self.is_detailed = true;
                     self.choose(id);
                     // On a phone, that would bring up the keyboard for everyone who only wants to look.
-                    if !byo_kit::device::is_phone() {
+                    if !byo_kit::device::is_phone("w") {
                         self.write_title(seat);
                     }
                 }

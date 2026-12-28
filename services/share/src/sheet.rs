@@ -102,6 +102,8 @@ pub struct Sheet {
     pub screen: (f64, f64),
     /// It comes from below, as wide as the screen.
     pub is_phone: bool,
+    /// The screen that a panel is on, if there are several
+    pub on: Option<String>,
     pub seat: String,
     pub stage: Stage,
     pub offer: Offer,
@@ -192,6 +194,7 @@ impl Sheet {
             anchor: None,
             screen: (1280.0, 800.0),
             is_phone: false,
+            on: None,
             seat: String::new(),
             stage: Stage::default(),
             offer: Offer::default(),
@@ -389,6 +392,7 @@ impl Sheet {
                 val("events", "pointerdown"),
                 flag("focus-over"),
             ]);
+            props.extend(self.on.as_ref().map(|screen| val("screen", &**screen)));
             let at = self.anchor.map(|a| place(a, (width, height), self.screen));
             let panel = at.map(|(x, y)| {
                 Part::new("view", self.id("panel"), |id, page| {

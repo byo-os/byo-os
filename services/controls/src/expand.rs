@@ -1133,7 +1133,7 @@ pub fn expand_scroll_view<W: io::Write>(
     // and forwarded to the viewport via forward() for nested dispatch.
     let scroll_events = format!("scroll forward({id}-viewport)");
     let refreshes = refresh::can(&state.props);
-    let has_more = refreshes && phone::is_on();
+    let has_more = refreshes && phone::is_on(&state.props);
     let sign = refresh::sign(state, 0.0);
     let sign = sign.iter().filter(|p| !matches!(p, Prop::Remove { .. }));
     let sign: Vec<Prop> = sign

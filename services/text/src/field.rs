@@ -266,6 +266,11 @@ impl Field {
         (!seats.is_empty()).then(|| Prop::val("autofocus", seats.join(" ")))
     }
 
+    /// Whether it is on a phone, as the orchestrator says with `?expand`
+    pub fn is_on_phone(&self) -> bool {
+        byo_kit::device::says_phone(&self.props)
+    }
+
     /// One line to search for something
     pub fn is_search(&self) -> bool {
         prop(&self.props, "purpose") == Some("search") && !self.editor.is_multiline

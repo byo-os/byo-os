@@ -756,7 +756,7 @@ impl Agenda {
             ("error", "close") => self.page(|page| page.remove("notification", "error")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                device::configured(props);
+                device::configured("w", props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -972,7 +972,7 @@ impl Agenda {
         match kind {
             // Fingers scroll and swipe there, so they don't draw or move events.
             "pointerdown"
-                if at("button") == 0.0 && (device::is_finger(props) || self.is_small()) =>
+                if at("button") == 0.0 && (device::is_finger("w", props) || self.is_small()) =>
             {
                 self.touched = Some((x, y));
                 self.page(|page| page.focus("body", seat));

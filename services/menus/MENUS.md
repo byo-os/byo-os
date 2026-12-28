@@ -5,7 +5,8 @@
 - A menu with the name of the app: a window about it with its [credits](../../apps/licenses/LICENSES.md), what its `.desktop` file offers, hiding it, and quitting
 - [Edit](../DESKTOP.md#edit-and-window), for what has the focus. Apps that weren't made for BYO/OS only have it if something there says
   what it can do, and if they have no menu with this name themselves
-- [Window](../windows/WINDOWS.md#the-menu-window), with all of its windows
+- [Window](../windows/WINDOWS.md#the-menu-window), with all of its windows. For a window on a phone, it only has what makes sense there. If there is a screen of the
+  other kind, such as the monitor of a [docked phone](../DEVICES.md#handing-over), both have “Move to” with its name
 - [Help](../../apps/help/HELP-APP.md), for apps that were made for BYO/OS, with the page about the app and what the app has in such a menu itself
 - Edit, Help, and a Window with all windows, for the [desktop](../DESKTOP.md#menu-bars), while no window is active
 - Menu bars that someone has written for apps that have none, or not the one that they want

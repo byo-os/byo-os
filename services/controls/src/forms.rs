@@ -852,11 +852,17 @@ impl Forms {
         }
         form.props = props;
         form.is_menu = form.wants_menu();
+        // It is on a desktop now, or its options are others.
+        let closes = form.is_open && !form.is_menu;
         self.prefixes.insert(form.prefix.clone(), id.to_owned());
         frame(out, |em| {
             let mut inside = Emitter::new(Vec::new());
             form.draw(&mut inside)?;
             em.expanded_with(seq, |em| em.raw(&inside.into_inner()))?;
+            if closes {
+                form.close_menu(em)?;
+                form.is_open = false;
+            }
             let timer = form.part("sweep");
             match (swept, form.sweeps()) {
                 (false, true) => arm(em, &timer, 50),
@@ -883,24 +889,6 @@ impl Forms {
                 form.draw_differently(em)?;
             }
             Ok(())
-        })
-    }
-
-    /// This is on a phone now, or not any more.
-    pub fn update_phone(&mut self, out: Out) -> io::Result<()> {
-        let mut forms = self.forms.values_mut();
-        frame(out, |em| {
-            forms.try_for_each(|form| {
-                let is_menu = form.wants_menu();
-                if form.is_menu == is_menu {
-                    return Ok(());
-                }
-                form.is_menu = is_menu;
-                form.draw_again(em)?;
-                form.drop_other(em)?;
-                form.is_open = false;
-                Ok(())
-            })
         })
     }
 

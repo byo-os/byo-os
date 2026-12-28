@@ -19,7 +19,7 @@ With `show` in the domain `keyboard`:
 
 | Value | |
 |---|---|
-| `auto` | On a phone (`device=phone` in `appearance`), whenever something that takes text has the focus. Elsewhere, only if someone has touched the field |
+| `auto` | On a phone (`device=phone`), whenever something that takes text has the focus. Elsewhere, only if someone has touched the field |
 | `always` | Whenever something that takes text has the focus |
 | `never` | It isn't there at all, and nothing is between the keys and the apps |
 
@@ -32,6 +32,14 @@ otherwise, and get that as their safe area at the bottom. It asks the field wher
 pixels of the keyboard have no keys, for the bar with which one goes home.
 
 It is as wide as the screen, but not wider than 760 pixels, in the middle.
+
+## With several screens
+
+If one of them is a phone, such as one that is [connected to a monitor](../DEVICES.md), it asks with `?measure` where what has the focus is, and is on that screen, with
+`screen=<id>` on its views and in its `reserve`. So with `auto`, it comes on the phone for what is on the phone, and never on the monitor, unless a finger
+has touched a field there. If the window goes to another screen (`screen` in `window-info`), it asks again.
+
+With only a phone, or only desktops, it is on the main screen, and asks nobody.
 
 ## Keys
 

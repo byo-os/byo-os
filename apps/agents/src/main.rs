@@ -1572,7 +1572,10 @@ impl App {
             }
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                // Rows have another height there.
+                if byo_kit::device::configured("w", props) {
+                    self.draw();
+                }
                 self.is_active = has(props, "active");
                 self.is_minimized = has(props, "minimized");
                 self.look();
@@ -1582,7 +1585,7 @@ impl App {
                 }
             }
             // On a phone, that would bring up the keyboard, although someone may only want to read.
-            ("w", "activate") if byo_kit::device::is_phone() => {
+            ("w", "activate") if byo_kit::device::is_phone("w") => {
                 self.page(|page| page.focus("body", seat));
             }
             ("w", "activate") => self.focus(seat),

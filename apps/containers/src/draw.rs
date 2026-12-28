@@ -609,7 +609,7 @@ fn stage(app: &App) -> Vec<Part> {
         format!("list-{kind}"),
         |id, page| {
             let class = "w-full flex-1 min-h-0 rounded-card border border-line-faint";
-            let row = match byo_kit::device::is_phone() {
+            let row = match byo_kit::device::is_phone("w") {
                 true => 44,
                 false => ROW,
             };

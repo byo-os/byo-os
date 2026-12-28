@@ -101,7 +101,7 @@ const DISPLAY: &str = "w-full flex-col shrink-0 px-4 pb-1.5";
 /// bottom, and what is left is for the number.
 fn fit(app: &mut App, page: &mut Page) {
     let mode = app.calculator.mode;
-    let look = match device::is_phone() {
+    let look = match device::is_phone("w") {
         false => USUAL.map(str::to_owned),
         true => {
             let rows = keys::of(mode);
@@ -222,7 +222,7 @@ fn bar(app: &App) -> Vec<Part> {
                 val("variant", "bubble"),
                 // Next to it, there is hardly any space in the simple one.
                 class(match mode {
-                    _ if device::is_phone() => "w-36",
+                    _ if device::is_phone("w") => "w-36",
                     Mode::Regular => "w-[88px]",
                     Mode::Scientific => "w-28",
                     Mode::Programmer => "w-36",
@@ -313,7 +313,7 @@ fn display(app: &App) -> Vec<Part> {
     });
     // Programmers have a lot between the number and the keys.
     let is_low = calculator.mode == Mode::Programmer;
-    let (largest, high) = match (device::is_phone(), is_low) {
+    let (largest, high) = match (device::is_phone("w"), is_low) {
         (false, _) => (32.0, "h-9"),
         (true, false) => (72.0, "h-20"),
         (true, true) => (44.0, "h-12"),
@@ -560,13 +560,13 @@ fn pad(app: &mut App, page: &mut Page) {
 fn tape(app: &mut App, page: &mut Page) {
     let look = match app.has_tape {
         // There is only space for one of them.
-        true if device::is_phone() => "w-full h-full flex-col".to_owned(),
+        true if device::is_phone("w") => "w-full h-full flex-col".to_owned(),
         true => format!("w-[{TAPE}px] h-full shrink-0 flex-col border-l border-line-faint"),
         false => "hidden".into(),
     };
     if app.side_look != look {
         page.patch("view", "side", &[class(&*look)]);
-        let is_covered = device::is_phone() && app.has_tape;
+        let is_covered = device::is_phone("w") && app.has_tape;
         let front = if is_covered { "hidden" } else { FRONT };
         page.patch("view", "front", &[class(front)]);
         app.side_look = look;

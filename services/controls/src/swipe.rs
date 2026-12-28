@@ -205,7 +205,8 @@ impl Lists {
             }
             "pointerdown" => {
                 let is_primary = matches!(text(props, "button"), "" | "0");
-                let can = is_primary && phone::is_finger(props) && self.can_swipe(&item);
+                let is_finger = phone::is_finger(self.is_on_phone(&item), props);
+                let can = is_primary && is_finger && self.can_swipe(&item);
                 self.swipes.touch = can.then(|| Touch {
                     pointer: pointer.to_owned(),
                     item,

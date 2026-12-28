@@ -489,7 +489,7 @@ impl Lexicon {
             }
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                byo_kit::device::configured("w", props);
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", "w", &size));
@@ -497,7 +497,7 @@ impl Lexicon {
             }
             ("w", "activate") => {
                 // On a phone, that brings up the keyboard, which would be on top of what someone reads.
-                let is_read = byo_kit::device::is_phone() && self.place != Place::Start;
+                let is_read = byo_kit::device::is_phone("w") && self.place != Place::Start;
                 let target = if is_read { "body" } else { "find" };
                 self.page(|page| page.focus(target, seat));
             }

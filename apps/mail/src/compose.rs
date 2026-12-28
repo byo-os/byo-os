@@ -433,6 +433,7 @@ impl Mail {
         let Some(composer) = self.composers.remove(&number) else {
             return;
         };
+        byo_kit::device::forget(&composer.name(""));
         self.page(|page| {
             page.remove("menu", &composer.name("menus"));
             page.remove("app-window", &composer.name(""));
@@ -749,6 +750,9 @@ impl Mail {
             ("", "close") => self.close_composer(number),
             ("", "configure") => {
                 let window = composer.name("");
+                if byo_kit::device::configured(&window, props) {
+                    self.draw_composer(number);
+                }
                 self.resize(&window, props);
             }
             ("body", "keydown") => return self.composer_key(number, props, seat),

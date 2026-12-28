@@ -191,6 +191,9 @@ impl StdinHandler {
     }
 
     fn dispatch(&mut self, cmd: Command) -> io::Result<()> {
+        if byo_kit::device::learn_screen(&cmd) {
+            return Ok(());
+        }
         match cmd {
             Command::Request {
                 kind: RequestKind::Expand,
@@ -293,7 +296,6 @@ impl StdinHandler {
                     "list-padding",
                     "tool-size",
                     "reduced-motion",
-                    "device",
                 ];
                 let is_gone = |name: &&str| !props.iter().any(|p| p.key() == *name);
                 let gone = names.into_iter().filter(is_gone).map(Prop::remove);
@@ -757,20 +759,10 @@ impl StdinHandler {
         Ok(true)
     }
 
-    /// Whether all of this is on a phone now
-    fn set_phone(&mut self, is_on: bool) -> io::Result<()> {
-        if !phone::set(is_on) {
-            return Ok(());
-        }
-        self.menus.follow(&mut self.stdout, is_on)?;
-        self.lists.update_phone(&mut self.stdout)?;
-        self.sources.update_phone(&mut self.stdout)?;
-        self.forms.update_phone(&mut self.stdout)?;
-        self.bars.update_phone(&mut self.stdout, &mut self.daemon)
-    }
-
     /// What is only there on a phone or in narrow windows, after anything may have changed
     fn update_phone(&mut self) -> io::Result<()> {
+        let has_phone = self.sidebars.has_phone();
+        self.menus.follow(&mut self.stdout, has_phone)?;
         let starts = self
             .sidebars
             .update_tabs(&mut self.stdout, &mut self.sources, &self.menus)?;
@@ -1599,7 +1591,6 @@ impl StdinHandler {
                     let is_still = !matches!(prop, Prop::Remove { .. }) && !is("false");
                     self.sidebars.set_still(&mut self.stdout, is_still)?;
                 }
-                "device" => self.set_phone(is("phone"))?,
                 "scroll-bars" => {
                     self.has_fixed_bars =
                         matches!(prop, Prop::Value { value, .. } if &**value == "always");
@@ -2478,7 +2469,7 @@ fn main() {
                 #claim source-list, source-item
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
                 #claim tab-view, tab, alert, form-group, form-row
-                #observe appearance
+                #observe appearance, screen
                 #handle tab-view?step, tab-view?overview
                 #handle toolbar?customize, navigation-view?toggle
                 #handle source-list?select, source-list?reveal, source-list?focus

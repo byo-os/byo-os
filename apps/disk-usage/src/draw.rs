@@ -329,7 +329,7 @@ pub fn start(volumes: Option<&[Volume]>) -> Vec<Part> {
     });
     let folders = Part::new("form-group", "folders", |id, page| {
         form::card(id, "Folders", page, |page| {
-            let most = if device::is_phone() { 26 } else { 60 };
+            let most = if device::is_phone("w") { 26 } else { 60 };
             let note = shorten(&plain(&home.to_string_lossy()), most);
             let icon = "sf:house fd:user-home";
             form::row_with_icon("home", icon, "Home", &note, page, |page| {
@@ -353,7 +353,7 @@ fn volume_row(index: usize, volume: &Volume, page: &mut Page) {
     let icon = if volume.is_removable { STICK } else { DISK };
     form::row_with_icon(&id, icon, &plain(&volume.name), &note, page, |page| {
         // On a phone, the numbers need the space.
-        if !device::is_phone() {
+        if !device::is_phone("w") {
             let bar = [
                 val("value", volume.used().to_string()),
                 val("max", volume.total.to_string()),
@@ -771,7 +771,7 @@ mod tests {
             String::from_utf8_lossy(&page.commands).contains("progress-bar")
         };
         assert!(has_bar());
-        device::set(true);
+        device::set("w", true);
         assert!(!has_bar());
     }
 

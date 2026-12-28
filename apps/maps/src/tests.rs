@@ -969,6 +969,17 @@ fn without_the_usual_server() {
 }
 
 #[test]
+fn handed_over_to_a_monitor() {
+    let mut t = Test::open();
+    t.send("!resize 0 body width=390 height=844 !resize 1 map width=390 height=844");
+    let out = t.send("!configure 0 w width=390 height=844 device=phone");
+    assert!(out.contains("-button do-in"), "fingers do that: {out}");
+    t.send("@appearance settings:look device=phone");
+    let out = t.send("!configure 1 w width=1000 height=700");
+    assert!(!t.maps.is_phone && out.contains("+button do-in"), "{out}");
+}
+
+#[test]
 fn the_panel_on_a_phone() {
     let mut t = Test::open();
     t.send("!resize 0 body width=390 height=844 !resize 1 map width=390 height=844");

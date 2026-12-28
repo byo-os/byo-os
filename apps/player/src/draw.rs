@@ -103,7 +103,7 @@ const STAGE: &str = "flex-1 min-w-0 h-full";
 
 /// On a phone, the menus are in a toolbar, and the window is there before a file is.
 fn phone(player: &mut Player, page: &mut Page) {
-    let is_empty = player.is_phone && player.files.is_empty();
+    let is_empty = player.files.is_empty();
     let look = (player.is_phone && !player.is_full, is_empty);
     let old = std::mem::replace(&mut player.top, look);
     if old == look {

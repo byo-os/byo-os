@@ -2,11 +2,59 @@
 
 use super::*;
 
-const PHONE: &str = "+appearance settings:look device=phone";
+/// With a window that can be on a phone or a desktop. As the orchestrator does, it says so with each `?expand`, and asks
+/// for all of it again if that changes.
+struct Test {
+    inner: super::Test,
+    is_on_phone: bool,
+    /// The ID and the props of what is there, in the order in which it came
+    asked: Vec<(String, String)>,
+}
+
+impl Test {
+    fn new() -> Self {
+        Self {
+            inner: super::Test::new(),
+            is_on_phone: false,
+            asked: Vec::new(),
+        }
+    }
+
+    fn send(&mut self, payload: &str) -> String {
+        let mut parts = payload.split("?expand ");
+        let mut whole = parts.next().unwrap_or_default().to_owned();
+        for part in parts {
+            let mut words = part.splitn(3, ' ');
+            let seq = words.next().unwrap();
+            let id = words.next().unwrap().to_owned();
+            let props = words.next().unwrap_or_default().trim_end().to_owned();
+            whole += &self.request(seq, &id, &props);
+            match self.asked.iter_mut().find(|(known, _)| *known == id) {
+                Some(old) => old.1 = props,
+                None => self.asked.push((id, props)),
+            }
+        }
+        self.inner.send(&whole)
+    }
+
+    fn request(&self, seq: &str, id: &str, props: &str) -> String {
+        let device = if self.is_on_phone { "device=phone" } else { "" };
+        format!("?expand {seq} {id} {props} {device}\n")
+    }
+
+    /// The window is handed over.
+    fn go_to_phone(&mut self, is_on_phone: bool) -> String {
+        self.is_on_phone = is_on_phone;
+        let all: String = (self.asked.iter())
+            .map(|(id, props)| self.request("90", id, props))
+            .collect();
+        self.inner.send(&all)
+    }
+}
 
 fn on_a_phone() -> Test {
     let mut t = Test::new();
-    t.send(PHONE);
+    t.is_on_phone = true;
     t
 }
 
@@ -48,8 +96,8 @@ fn a_sidebar_becomes_tabs() {
     // The app shows something else, or calls it something else.
     let out = t.send("?expand 9 app:i2 kind=source-item in=app:l index=2 label=New icon=y");
     has(&out, "content=New");
-    // None of it stays if this isn't a phone any more.
-    has(&t.send("+appearance settings:look"), "-view app_-n-tabs");
+    // None of it stays if this isn't on a phone any more.
+    has(&t.go_to_phone(false), "-view app_-n-tabs");
 }
 
 #[test]
@@ -105,6 +153,15 @@ fn swiping_from_the_edge_of_the_screen() {
     let out = t.send(&at("pointermove", 260.0));
     has(&out, "translate-x-[");
     has(&t.send(&at("pointerup", 260.0)), "!back 0 app:n");
+    // The edge is that of its screen, which is somewhere else if there is a monitor.
+    let mut t = on_a_phone();
+    t.send("?expand 0 app:n kind=navigation-view showing=content");
+    t.send("!resize 0 app_-n-root width=390 height=700");
+    t.send("+screen c:big x=0 y=0 width=1920 height=1080 main");
+    t.send("+screen c:phone x=5000 y=0 width=390 height=844 device=phone");
+    t.send(&at("pointerdown", 5010.0));
+    t.send(&at("pointermove", 5030.0));
+    has(&t.send(&at("pointermove", 5260.0)), "translate-x-[");
     // Not from anywhere else
     let mut t = on_a_phone();
     t.send("?expand 0 app:n kind=navigation-view showing=content");
@@ -202,6 +259,51 @@ fn rows_are_chosen_when_the_finger_is_lifted() {
 }
 
 #[test]
+fn each_object_has_its_own_device() {
+    let mut t = Test::new();
+    let ask = |seq: u32, id: &str, device: &str| {
+        format!("?expand {seq} app:{id} kind=toolbar place=bottom class=h-12 {device}")
+    };
+    // The same app has a window on a phone, and one on a monitor.
+    let out = t.send(&ask(0, "a", "device=phone"));
+    has(&out, "h-safe-bottom-offset-toolbar-sm pb-safe");
+    let out = t.send(&ask(1, "b", ""));
+    has_not(&out, "h-safe-bottom-offset-toolbar-sm");
+    // They swap places.
+    has_not(&t.send(&ask(2, "a", "")), "h-safe-bottom-offset-toolbar-sm");
+    let out = t.send(&ask(3, "b", "device=phone"));
+    has(&out, "h-safe-bottom-offset-toolbar-sm");
+    // What the main screen is doesn't matter, and names that nobody knows are desktops.
+    let out = t.send("+appearance settings:look device=phone");
+    has_not(&out, "h-safe-bottom-offset-toolbar-sm");
+    let out = t.send(&ask(4, "b", "device=toaster"));
+    has_not(&out, "h-safe-bottom-offset-toolbar-sm");
+    let out = t.send(&ask(5, "b", "device=watch"));
+    has(&out, "h-safe-bottom-offset-toolbar-sm");
+}
+
+#[test]
+fn rows_that_are_asked_for_before_their_list_go_along() {
+    let mut t = Test::new();
+    with_rows(&mut t, "tap=open");
+    let mouse = |t: &mut Test, kind: &str, row: usize| {
+        t.send(&format!(
+            "!{kind} 0 app_-r{row}-root button=0 pointer-id=0 client-x=300 client-y=60"
+        ))
+    };
+    has(&mouse(&mut t, "pointerdown", 1), "!select 0 app:l");
+    mouse(&mut t, "pointerup", 1);
+    t.asked.reverse();
+    t.go_to_phone(true);
+    // Now it is a finger, which may want to scroll.
+    has_not(&mouse(&mut t, "pointerdown", 1), "!select");
+    mouse(&mut t, "pointerup", 1);
+    t.asked.reverse();
+    t.go_to_phone(false);
+    has(&mouse(&mut t, "pointerdown", 2), "!select");
+}
+
+#[test]
 fn nothing_can_be_swiped_with_a_mouse_on_a_desktop() {
     let mut t = Test::new();
     with_rows(&mut t, SWIPES);
@@ -272,11 +374,11 @@ fn options_that_are_too_wide_are_in_a_menu() {
     has(&out, "!change 0 app:s value=c seat=c:s");
     has(&t.send("!close 0 app_-s-menu"), "-popup app_-s-menu");
     // On a desktop, all of them are next to each other.
-    let out = t.send("+appearance settings:look");
+    let out = t.go_to_phone(false);
     has(&out, "+view app_-s-option0 ");
-    has(&out, "-view app_-s-choice");
-    let out = t.send(PHONE);
-    has(&out, "-view app_-s-option0");
+    has_not(&out, "+view app_-s-choice");
+    let out = t.go_to_phone(true);
+    has_not(&out, "+view app_-s-option0");
     // The same for tabs, whose pages stay.
     let out = t.send(&format!("?expand 1 app:t kind=tabs {wide}"));
     has(&out, "+view app_-t-bar ");
@@ -324,7 +426,7 @@ fn a_toolbar_only_has_more_for_what_does_not_fit() {
     t.send("!close 0 app_-bar-over reason=dismissed");
     // With the keyboard
     has(&t.send(&format!("!click 1 {root} seat=c:s")), "+popup");
-    has(&t.send("+appearance settings:look"), "-view app_-bar-end");
+    has_not(&t.go_to_phone(false), "+view app_-bar-end");
 }
 
 #[test]
@@ -346,10 +448,10 @@ fn a_toolbar_at_the_bottom() {
     let out = t.send(&format!("?expand 0 {bar}"));
     has(&out, "w-full h-safe-top-or-toolbar\"");
     has_not(&out, "order=");
-    let out = t.send(PHONE);
+    let out = t.go_to_phone(true);
     has(&out, "h-safe-bottom-offset-toolbar-sm pb-safe");
     has(&out, "order=1000000");
-    has(&t.send("+appearance settings:look"), "~order");
+    has_not(&t.go_to_phone(false), "order=1000000");
 }
 
 #[test]

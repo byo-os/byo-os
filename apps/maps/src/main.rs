@@ -38,6 +38,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::protocol::Command;
+use byo_kit::device;
 use byo_kit::icons::Picture;
 use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
@@ -2211,6 +2212,10 @@ impl Maps {
             ("main", "activate") => self.page(|page| page.message("activate", "w", &[])),
             ("main", "quit") | ("w", "close") => self.is_over = true,
             ("w", "configure") => {
+                if device::configured("w", props) {
+                    self.set_phone(device::is_phone("w"));
+                    self.draw();
+                }
                 self.is_fullscreen = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -2411,7 +2416,8 @@ impl Maps {
             }
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.is_dark = get(&props, "color-scheme") != Some("light");
-                self.set_phone(get(&props, "device") == Some("phone"));
+                device::expect(device::says_phone(&props));
+                self.set_phone(device::is_phone("w"));
                 self.mover.has_motion = !has(&props, "reduced-motion");
                 self.use_server();
                 self.draw();
@@ -2424,7 +2430,10 @@ impl Maps {
                             self.is_dark = get(&props, "color-scheme") != Some("light");
                         }
                         "reduced-motion" => self.mover.has_motion = is_removed,
-                        "device" => self.set_phone(get(&props, "device") == Some("phone")),
+                        "device" => {
+                            device::expect(device::says_phone(&props));
+                            self.set_phone(device::is_phone("w"));
+                        }
                         _ => {}
                     }
                 }

@@ -843,7 +843,7 @@ impl Manager {
 
     /// The window has another width, or is on another device.
     fn resized(&mut self, width: f64, props: &[Prop]) {
-        let is_other = device::configured(props);
+        let is_other = device::configured("w", props);
         let was_narrow = self.is_narrow();
         let has_changed = std::mem::replace(&mut self.width, width) != width;
         if is_other || was_narrow != self.is_narrow() || (has_changed && was_narrow) {

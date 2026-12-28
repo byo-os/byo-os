@@ -7,6 +7,8 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::protocol::Command;
+use byo::screens::{Screen, Screens};
+use byo_kit::device;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
@@ -46,6 +48,9 @@ const HIDES_AFTER: Duration = Duration::from_millis(90);
 const SETTLED: Duration = Duration::from_millis(90);
 /// How often someone looks whether the caret is elsewhere, as nobody says so
 const LOOKS_AGAIN: Duration = Duration::from_millis(1000);
+
+/// How long a window takes to get to another screen
+const HANDED_OVER: Duration = Duration::from_millis(600);
 
 /// How far a finger moves for the caret to get to the next character or line
 const STEP: (f64, f64) = (9.0, 22.0);
@@ -136,7 +141,14 @@ pub struct Service {
     board: Board,
     // What there is
     screen: (f64, f64),
-    is_phone: bool,
+    /// The main screen is that of a phone.
+    is_main_phone: bool,
+    screens: Screens,
+    /// The screen with what has the focus, if there is a phone next to others
+    on: Option<String>,
+    /// The last question about where that is, and when to ask again, as a window can go to another screen
+    measured: Option<u64>,
+    measures_at: Option<Instant>,
     /// Of the keyboards of the computer, and its language
     xkb: String,
     language: String,
@@ -186,6 +198,10 @@ pub struct Service {
     has_frame: bool,
     has_pad: bool,
     seat: String,
+    /// It has come to another screen since it was last seen.
+    has_jumped: bool,
+    /// The screen that it is on, unless that is the main one
+    placed_on: Option<String>,
     placed: Vec<Prop>,
     padded: Vec<Prop>,
     reserved: Option<Vec<Prop>>,
@@ -242,7 +258,11 @@ impl Service {
             out,
             board: Board::default(),
             screen: (0.0, 0.0),
-            is_phone: false,
+            is_main_phone: false,
+            screens: Screens::default(),
+            on: None,
+            measured: None,
+            measures_at: None,
             xkb,
             language,
             sources: Vec::new(),
@@ -277,6 +297,8 @@ impl Service {
             has_frame: false,
             has_pad: false,
             seat: String::new(),
+            placed_on: None,
+            has_jumped: false,
             placed: Vec::new(),
             padded: Vec::new(),
             reserved: None,
@@ -293,6 +315,8 @@ impl Service {
                 "input-methods",
                 "input-source",
                 "system-language",
+                "screen",
+                "window-info",
             ])?;
             for (key, default) in SETTINGS {
                 let props = [
@@ -331,6 +355,7 @@ impl Service {
         self.above.clear();
         (self.placed, self.padded) = (Vec::new(), Vec::new());
         self.seat.clear();
+        self.placed_on = None;
         self.out.batch(|em| {
             if self.reserved.take().is_some() {
                 em.destroy("reserve", SPACE)?;
@@ -454,11 +479,91 @@ impl Service {
         self.field().map(|f| f.seat.clone()).unwrap_or_default()
     }
 
+    fn is_phone(&self) -> bool {
+        match &self.on {
+            Some(id) => self.screens.is_phone(Some(id)),
+            None => self.is_main_phone,
+        }
+    }
+
+    /// Only a phone next to other screens makes a difference: it has the keyboard for what is on it, and the others don't
+    /// need one.
+    fn has_others(&self) -> bool {
+        self.screens.len() > 1 && self.screens.iter().any(Screen::is_phone)
+    }
+
+    /// Ask where what has the focus is, as that says on which screen the keyboard has to be.
+    fn measure(&mut self) {
+        (self.measured, self.measures_at) = (None, None);
+        let Some(target) = self.field().map(|f| f.target.clone()) else {
+            return;
+        };
+        if !self.has_others() {
+            return self.go_to(None);
+        }
+        self.seq += 1;
+        self.measured = Some(self.seq);
+        let seq = self.seq;
+        self.out
+            .batch(|em| em.request("measure", seq, &target, &[] as &[Prop]));
+    }
+
+    fn hear_place(&mut self, seq: u64, props: &[Prop]) {
+        if self.measured != Some(seq) {
+            return;
+        }
+        self.measured = None;
+        // It is on a page that isn't shown, as after a window came from a monitor. Nobody can type there.
+        if has(props, "hidden") {
+            self.is_dismissed = true;
+            return;
+        }
+        let of = |name| number(props, name);
+        let half = |name| of(name).unwrap_or(0.0) / 2.0;
+        let middle = of("x").zip(of("y"));
+        let middle = middle.map(|(x, y)| (x + half("width"), y + half("height")));
+        let screen = match middle {
+            Some((x, y)) => self.screens.at(x, y),
+            None => self.screens.main(),
+        };
+        self.go_to(screen.map(|s| s.id.clone()));
+    }
+
+    fn go_to(&mut self, on: Option<String>) {
+        if self.on == on {
+            return;
+        }
+        self.drop_fingers();
+        // It hears of the size of another one a bit later.
+        let screen = match &on {
+            Some(id) => self.screens.get(id),
+            None => self.screens.main(),
+        };
+        if let Some(screen) = screen {
+            self.screen = (screen.place.width, screen.place.height);
+        }
+        self.on = on;
+        self.reveals = true;
+    }
+
+    /// Screens are there, gone, or of another kind.
+    fn changed_screens(&mut self) {
+        let is_gone = |id: &String| self.screens.get(id).is_none();
+        if !self.has_others() || self.on.as_ref().is_some_and(is_gone) {
+            self.go_to(None);
+        }
+        self.measure();
+    }
+
     fn is_wanted(&self) -> bool {
+        // Until we know on which screen it has to be, it stays as it is.
+        if self.measured.is_some() && !self.is_shown {
+            return false;
+        }
         let may = match self.show {
             Show::Never => false,
             Show::Always => true,
-            Show::Auto => self.was_touched || (self.is_phone && !self.has_keys),
+            Show::Auto => self.was_touched || (self.is_phone() && !self.has_keys),
         };
         may && !self.is_dismissed && !self.fields.is_empty() && self.screen.0 > 0.0
     }
@@ -503,20 +608,25 @@ impl Service {
         self.is_dismissed = false;
         if is_same {
             // Someone has touched it once more, as they want the keyboard back.
-            return;
+            return self.measure();
         }
         let purpose = Purpose::parse(get(props, "purpose").unwrap_or_default());
         self.fields.retain(|f| f.target != target);
         self.fields.push(Field::new(target, seat, purpose));
         self.changed_field();
+        self.measure();
     }
 
     fn blur(&mut self, props: &[Prop]) {
         let target = get(props, "target").unwrap_or_default();
         let was_last = self.field().is_some_and(|f| f.target == target);
         self.fields.retain(|f| f.target != target);
+        if was_last {
+            (self.measured, self.measures_at) = (None, None);
+        }
         if was_last && !self.fields.is_empty() {
             self.changed_field();
+            self.measure();
         }
     }
 
@@ -788,7 +898,7 @@ impl Service {
         let is_secret = self.field().is_some_and(Field::is_secret);
         Wants {
             screen: self.screen,
-            is_phone: self.is_phone,
+            is_phone: self.is_phone(),
             scale: self.scale,
             layout: self.layout(),
             page: self.page,
@@ -1167,8 +1277,14 @@ impl Service {
     fn object(&mut self, kind: &str, id: &str, props: &[Prop], is_new: bool) {
         match kind {
             "appearance" => {
-                let old = self.is_phone.then(|| "phone".to_owned());
-                self.is_phone = merge(old, props, "device", is_new).as_deref() == Some("phone");
+                let old = self.is_main_phone.then(|| "phone".to_owned());
+                let new = merge(old, props, "device", is_new);
+                self.is_main_phone = new.as_deref().is_some_and(device::is_small);
+            }
+            // A window with the focus can have been handed over, and is there after a moment.
+            "window-info" if has(props, "screen") && self.has_others() => {
+                let has_field = !self.fields.is_empty();
+                self.measures_at = has_field.then(|| self.now + HANDED_OVER);
             }
             "system-language" => {
                 let old = Some(std::mem::take(&mut self.language));
@@ -1198,6 +1314,11 @@ impl Service {
     pub fn update(&mut self, commands: Vec<Command>, now: Instant) {
         self.now = now;
         for command in commands {
+            if self.screens.apply(&command) {
+                self.changed_screens();
+                self.update_board();
+                continue;
+            }
             match command {
                 Command::Event {
                     kind,
@@ -1220,6 +1341,9 @@ impl Service {
                 Command::Response {
                     kind, seq, props, ..
                 } if kind.as_str() == "text-context" => self.answer(seq, &props),
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "measure" => self.hear_place(seq, &props),
                 Command::Request { kind, seq, .. } => {
                     let error = [val("error", "unhandled")];
                     self.out.batch(|em| em.response(kind.as_str(), seq, &error));
@@ -1231,7 +1355,7 @@ impl Service {
                         self.sources.clear();
                         self.update_choices();
                     }
-                    "appearance" => self.is_phone = false,
+                    "appearance" => self.is_main_phone = false,
                     _ => {}
                 },
                 _ => {}
@@ -1254,7 +1378,9 @@ impl Service {
             _ => None,
         };
         let fingers = self.fingers.iter().filter_map(of_finger);
-        let others = [self.hides_at, self.asks_at].into_iter().flatten();
+        let others = [self.hides_at, self.asks_at, self.measures_at]
+            .into_iter()
+            .flatten();
         let lingering = self.lingering.iter().map(|(.., until)| *until);
         fingers.chain(others).chain(lingering).min()
     }
@@ -1283,6 +1409,9 @@ impl Service {
                 }
                 _ => {}
             }
+        }
+        if self.measures_at.is_some_and(|at| at <= now) {
+            self.measure();
         }
         if self.asks_at.is_some_and(|at| at <= now) {
             self.ask();
@@ -1369,6 +1498,7 @@ impl Service {
             if self.board.has_candidates {
                 props.push(val("candidates", format!("{CANDIDATES:.0}")));
             }
+            props.extend(self.on.as_deref().map(|id| val("screen", id)));
             props
         });
         if new == self.reserved {
@@ -1387,6 +1517,17 @@ impl Service {
         }
         self.reserve();
         let mut page = Out::new(());
+        if self.on != self.placed_on {
+            let screen = match &self.on {
+                Some(id) => val("screen", &**id),
+                None => Prop::remove("screen"),
+            };
+            for id in ["screen", "all"] {
+                page.patch("view", id, std::slice::from_ref(&screen));
+            }
+            self.placed_on = self.on.clone();
+            self.has_jumped = true;
+        }
         if !self.has_pad {
             self.has_pad = true;
             // Below the screen, so it can come from there. It has no keys before someone needs them.
@@ -1403,7 +1544,9 @@ impl Service {
             page = Out::new(());
             (self.placed, self.padded) = (start, padded.into());
         }
-        let place = draw::place(&self.board, self.is_shown, true);
+        // One that isn't needed on another screen doesn't leave there either, it never was there.
+        self.has_jumped &= !self.is_shown;
+        let place = draw::place(&self.board, self.is_shown, !self.has_jumped);
         if place != self.placed {
             page.patch("view", "board", &place);
             self.placed = place;

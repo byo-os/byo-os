@@ -354,6 +354,38 @@ fn next_to_a_button() {
 }
 
 #[test]
+fn next_to_a_button_on_a_phone_and_on_its_monitor() {
+    let mut t = Test::new("devices");
+    t.send(
+        "+screen c:phone x=0 y=0 width=390 height=844 main device=phone
+         +screen c:big x=5000 y=0 width=1000 height=800 !resize 0 share:screen width=390 height=844",
+    );
+    t.send("?expand 0 app-x:s kind=share anchor=b text=Hello");
+    let seq = t.share.next;
+    let out = t.send(&format!(".measure {seq} x=5500 y=40 width=40 height=24"));
+    has_all(&out, &["screen=c:big", "left-[340px] top-[68px]"]);
+    t.send("?expand 1 app-x:t kind=share anchor=b text=Hello");
+    let seq = t.share.next;
+    let out = t.send(&format!(".measure {seq} x=100 y=40 width=40 height=24"));
+    has_all(&out, &["screen=c:phone", "left-0 bottom-0 w-full"]);
+}
+
+#[test]
+fn a_sheet_is_where_its_window_is() {
+    let mut t = Test::new("sheet-device");
+    let (n, out) = t.open("text=Hello");
+    lacks(&out, "width=390");
+    let out = t.send(&format!(
+        "!configure 0 share:s{n}-window width=390 height=500 max-height=700 device=phone"
+    ));
+    has_all(&out, &["width=390"]);
+    // The same share, drawn for a monitor again
+    let out = t.send(&format!("!configure 1 share:s{n}-window max-height=700"));
+    lacks(&out, "width=390");
+    has_all(&out, &["+app-window"]);
+}
+
+#[test]
 fn nothing_to_share() {
     let mut t = Test::new("nothing");
     let out = t.send("?expand 0 app-x:s kind=share parent=w");

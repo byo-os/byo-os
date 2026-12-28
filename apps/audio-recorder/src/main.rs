@@ -842,7 +842,7 @@ impl App {
             }
             ("main", "quit") | ("w", "close") => self.close(),
             ("w", "configure") => {
-                if device::configured(props) {
+                if device::configured("w", props) {
                     self.draw();
                 }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {

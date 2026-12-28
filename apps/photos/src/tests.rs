@@ -301,6 +301,17 @@ fn folders_in_the_settings() {
 }
 
 #[test]
+fn a_monitor_next_to_a_phone() {
+    let mut t = Test::new("handed-over");
+    t.send("+appearance settings:look device=phone");
+    assert!(t.app.is_phone);
+    t.send("!configure 0 w width=1000 height=800");
+    assert!(!t.app.is_phone);
+    t.send("!configure 1 w width=390 height=800 device=phone");
+    assert!(t.app.is_phone);
+}
+
+#[test]
 fn on_a_phone() {
     let mut t = Test::new("phone");
     t.send("+appearance settings:look device=phone");

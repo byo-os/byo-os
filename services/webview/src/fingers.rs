@@ -6,7 +6,6 @@
 //! word there, and whoever moves the finger on selects more.
 
 use byo::Prop;
-use byo_kit::device;
 use byo_kit::props::{get, number};
 
 use crate::keys;
@@ -62,6 +61,8 @@ struct Finger {
 /// What the one finger does that isn't scrolling, and what goes on after one that is
 #[derive(Debug, Default)]
 pub struct Fingers {
+    /// The page is on a phone. There, the mouse is a finger, too, so that one can try things out.
+    pub is_phone: bool,
     finger: Option<Finger>,
     /// A menu that the page wants is about text that can still become more.
     has_menu: bool,
@@ -92,7 +93,7 @@ impl Fingers {
         let is_right = number(props, "button") == Some(2.0);
         let is_primary = number(props, "button").unwrap_or(0.0) == 0.0;
         if kind == "pointerdown" && is_primary {
-            if !device::is_finger(props) {
+            if !self.is_phone && get(props, "pointer-type") != Some("touch") {
                 return None;
             }
             // If the last one is still there, nobody has said that it is gone.
@@ -250,13 +251,12 @@ mod tests {
         assert!(fingers.follow("pointerup", &at("5", "0")).is_none());
 
         // On a phone, a mouse does the same.
-        device::set(true);
+        fingers.is_phone = true;
         assert!(steps(fingers.follow("pointerdown", &mouse)).is_empty());
         assert_eq!(steps(fingers.follow("pointerup", &mouse)).len(), 2);
         // It still has a right button.
         let right = [val("x", "5"), val("button", "2")];
         assert!(fingers.follow("pointerdown", &right).is_none());
-        device::set(false);
     }
 
     #[test]

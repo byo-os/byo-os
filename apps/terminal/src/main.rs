@@ -25,7 +25,7 @@ use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::{Page, cut, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::{share, uri};
+use byo_kit::{device, share, uri};
 
 use keys::{Modes, Mods, Mouse, Press};
 use pty::{Console, Output, Program, Pty, Size};
@@ -222,6 +222,8 @@ struct Window {
     tabs: Vec<u64>,
     active: u64,
     size: (f64, f64),
+    /// It has the toolbar and the keys that windows have on a phone.
+    is_phone: bool,
     /// It shows the consoles of other apps, and isn't in lists of windows.
     is_for_consoles: bool,
     /// All tabs are shown at once, and a field to search them has the focus.
@@ -318,7 +320,6 @@ struct Terminal {
     has_ended: bool,
     /// It was only started to show a console, or the settings.
     is_for_consoles: bool,
-    is_phone: bool,
 }
 
 /// `own` is the shell that someone has set, or empty.
@@ -375,7 +376,6 @@ impl Terminal {
             check: None,
             has_ended: false,
             is_for_consoles: false,
-            is_phone: false,
         }
     }
 
@@ -487,6 +487,7 @@ impl Terminal {
             tabs: Vec::new(),
             active: 0,
             size,
+            is_phone: device::is_phone(&format!("w{n}")),
             is_for_consoles,
             has_overview: false,
             has_control: false,
@@ -503,7 +504,7 @@ impl Terminal {
                     });
                 });
             });
-            if self.is_phone {
+            if window.is_phone {
                 touch::draw(n, true, page);
             }
         });
@@ -599,7 +600,7 @@ impl Terminal {
         let title = self.sessions.get(&window.active).map(|s| s.title.as_str());
         let title = title.filter(|t| !t.is_empty()).unwrap_or("Terminal");
         page.patch("app-window", &format!("w{n}"), &[val("title", title)]);
-        if self.is_phone {
+        if window.is_phone {
             page.patch("text", &format!("title{n}"), &[val("content", title)]);
         }
     }
@@ -815,6 +816,7 @@ impl Terminal {
                     self.hide_console(*id, session);
                 }
                 self.windows.retain(|(w, _)| *w != n);
+                device::forget(&format!("w{n}"));
                 self.page(|page| {
                     page.remove("menu", &format!("bar{n}"));
                     page.remove("app-window", &format!("w{n}"));
@@ -1368,10 +1370,10 @@ impl Terminal {
     }
 
     fn wheel(&mut self, id: u64, props: &[Prop], cell: (u16, u16)) {
-        let is_phone = self.is_phone;
         let Some(session) = self.sessions.get_mut(&id) else {
             return;
         };
+        let is_phone = device::is_phone(&format!("w{}", session.window));
         // What is below a finger stays there.
         let is_exact = is_phone && session.modes.mouse == Mouse::None;
         let (step, lines) = match is_phone {
@@ -1645,6 +1647,9 @@ impl Terminal {
             ("share", "done" | "close") => self.page(|page| page.remove("share", id)),
             ("w", "close") => self.close(n, Close::Window, &seat),
             ("w", "configure") => {
+                if device::configured(id, props) {
+                    self.set_phones();
+                }
                 if let (Some(width), Some(height)) =
                     (number(props, "width"), number(props, "height"))
                     && let Some(window) = self.window(n)
@@ -1838,11 +1843,13 @@ impl Terminal {
                 }
             }
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
-                self.set_phone(get(&props, "device") == Some("phone"));
+                device::expect(device::says_phone(&props));
+                self.set_phones();
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
                 if props.iter().any(|p| p.key() == "device") {
-                    self.set_phone(get(&props, "device") == Some("phone"));
+                    device::expect(device::says_phone(&props));
+                    self.set_phones();
                 }
             }
             Command::Upsert { kind, id, props } if kind == "clipboard" => {

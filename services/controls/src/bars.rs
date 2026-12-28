@@ -29,14 +29,14 @@ pub const COMMON: [(&str, &str); 3] = [
 const GAP: f64 = 8.0;
 
 /// What the button for all that has no space needs. On a phone, it is larger, as all are.
-fn more() -> f64 {
-    GAP + if phone::is_on() { 38.0 } else { 32.0 }
+fn more(is_phone: bool) -> f64 {
+    GAP + if is_phone { 38.0 } else { 32.0 }
 }
 
 /// For things without a `min-width` that get smaller by themselves. On a phone, others go sooner, so that one
 /// can still read a title.
-fn least() -> f64 {
-    if phone::is_on() { 120.0 } else { 48.0 }
+fn least(is_phone: bool) -> f64 {
+    if is_phone { 120.0 } else { 48.0 }
 }
 
 /// One thing in a toolbar
@@ -118,12 +118,14 @@ impl Item {
     }
 
     /// How much space it needs, if that is known
-    fn needs(&self) -> f64 {
+    fn needs(&self, is_phone: bool) -> f64 {
         match self.name() {
             "flexible-space" => 0.0,
             "space" => 16.0,
             "separator" => 1.0,
-            _ if self.is("flexible") => number(self.get("min-width")).unwrap_or_else(least),
+            _ if self.is("flexible") => {
+                number(self.get("min-width")).unwrap_or_else(|| least(is_phone))
+            }
             _ => self.width,
         }
     }
@@ -139,10 +141,10 @@ pub struct Head {
 
 impl Head {
     /// How much space the title needs. A long one is cut off before all buttons are gone.
-    fn needs(&self) -> f64 {
+    fn needs(&self, is_phone: bool) -> f64 {
         match self.title.chars().count() {
             0 => 0.0,
-            count => (count as f64 * 9.0 + 8.0).min(if phone::is_on() { 120.0 } else { 100.0 }),
+            count => (count as f64 * 9.0 + 8.0).min(if is_phone { 120.0 } else { 100.0 }),
         }
     }
 }
@@ -195,6 +197,10 @@ impl Bar {
         format!("{}-{name}", self.prefix)
     }
 
+    fn is_on_phone(&self) -> bool {
+        phone::is_on(&self.props)
+    }
+
     fn is_solid(&self) -> bool {
         self.props.get(SOLID).is_some_and(|v| v != "false")
     }
@@ -240,12 +246,13 @@ impl Bar {
         if self.width <= 0.0 {
             return over;
         }
+        let is_phone = self.is_on_phone();
         let needs = |name: &String| match self.item(name) {
-            Some(item) => item.needs(),
+            Some(item) => item.needs(is_phone),
             None if name == "space" => 16.0,
             None => 1.0,
         };
-        let title = (self.head.needs() > 0.0).then(|| self.head.needs());
+        let title = Some(self.head.needs(is_phone)).filter(|t| *t > 0.0);
         let sum = |over: &HashSet<String>| {
             let left = shown.iter().filter(|n| !over.contains(*n));
             let left: Vec<f64> = title.into_iter().chain(left.map(needs)).collect();
@@ -261,7 +268,7 @@ impl Bar {
             .collect();
         items.sort_by(|a, b| a.0.total_cmp(&b.0).then(b.1.cmp(&a.1)));
         for (.., name) in items {
-            if sum(&over) <= self.width - more() + 0.5 {
+            if sum(&over) <= self.width - more(is_phone) + 0.5 {
                 break;
             }
             over.insert(name.to_owned());
@@ -325,7 +332,7 @@ impl Bar {
 
     /// Whether it is below everything else now
     fn is_at_bottom(&self) -> bool {
-        phone::is_on() && self.get("place") == "bottom"
+        self.is_on_phone() && self.get("place") == "bottom"
     }
 
     /// The classes that the app wants. Where it is at the bottom, those about the top aren't right.
@@ -441,7 +448,7 @@ impl Bar {
         let props = [
             Prop::val(
                 "icon",
-                match phone::is_on() {
+                match self.is_on_phone() {
                     true => "sf:ellipsis fd:view-more-symbolic fd:open-menu",
                     false => "sf:chevron.right.2 fd:pan-end sf:ellipsis",
                 },
@@ -808,7 +815,7 @@ impl Bars {
             *name == "flexible-space" || item.is_some_and(|i| i.is("flexible"))
         };
         // On a phone, all buttons are after the title, also those before a flexible space.
-        let has_title = phone::is_on() && !is_open && !bar.head.title.is_empty();
+        let has_title = bar.is_on_phone() && !is_open && !bar.head.title.is_empty();
         let is_left_out = |item: &Item| has_title && item.name() == "flexible-space";
         let has_flexible = shown
             .iter()
@@ -926,31 +933,6 @@ impl Bars {
         bar.head.back.clone()
     }
 
-    /// This is on a phone now, or not any more, and toolbars look different there.
-    pub fn update_phone(&mut self, out: Out, daemon: &mut Daemon) -> io::Result<()> {
-        let ids: Vec<String> = self.bars.keys().cloned().collect();
-        for id in ids {
-            let Some(bar) = self.bars.get_mut(&id) else {
-                continue;
-            };
-            let mut props = bar.root_props();
-            if !bar.is_at_bottom() {
-                props.push(Prop::remove("order"));
-            }
-            // The button has another icon there.
-            let had_more = std::mem::take(&mut bar.has_more);
-            frame(&mut *out, |em| {
-                em.patch("view", &bar.part("root"), &props)?;
-                match had_more {
-                    true => em.destroy("view", &bar.part("end")),
-                    false => Ok(()),
-                }
-            })?;
-            self.arrange(&mut *out, daemon, &id)?;
-        }
-        Ok(())
-    }
-
     fn arrange_all(&mut self, out: Out, daemon: &mut Daemon, name: &str) -> io::Result<()> {
         let bars = self.bars.iter().filter(|(_, b)| b.get("name") == name);
         let bars: Vec<String> = bars.map(|(id, _)| id.clone()).collect();
@@ -1052,7 +1034,8 @@ impl Bars {
         match (kind, part.as_str()) {
             ("resize", "row") => {
                 let width = get(props, "width").and_then(number).unwrap_or(0.0);
-                bar.width = width + if bar.has_more { more() } else { 0.0 };
+                let more = more(bar.is_on_phone());
+                bar.width = width + if bar.has_more { more } else { 0.0 };
                 self.arrange(out, daemon, id)?;
             }
             ("resize", part) => {

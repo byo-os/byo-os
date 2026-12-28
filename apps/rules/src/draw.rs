@@ -687,7 +687,7 @@ pub fn sentence(entry: &Entry) -> String {
 
 /// How high the rows of tables are
 pub fn row_height() -> &'static str {
-    match byo_kit::device::is_phone() {
+    match byo_kit::device::is_phone("w") {
         true => "44",
         false => "26",
     }

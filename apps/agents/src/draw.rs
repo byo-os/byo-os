@@ -579,7 +579,7 @@ fn foot(app: &App) -> Vec<Part> {
 
 fn offers(offers: &crate::Offers) -> Part {
     let count = offers.all.len();
-    let (row, around) = match byo_kit::device::is_phone() {
+    let (row, around) = match byo_kit::device::is_phone("w") {
         true => (44, 26),
         false => (32, 14),
     };

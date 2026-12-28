@@ -15,7 +15,7 @@ mod verb;
 mod vim;
 mod writing;
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap};
 use std::io::{self, Read, Write};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -27,6 +27,7 @@ use byo::parser::parse;
 use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind, ResponseKind};
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
+use byo_kit::device;
 use byo_kit::spelling::Spelling;
 use byo_kit::text_tools::{OBSERVED, TextTools};
 
@@ -151,8 +152,6 @@ struct Daemon {
     fields: HashMap<String, Field>,
     /// What the `appearance` objects say about search fields. There is one, usually.
     looks: BTreeMap<String, Option<SearchSign>>,
-    /// The `appearance` objects that say that this is a phone
-    phones: HashSet<String>,
     /// Fields by the start of the IDs of their expansion.
     prefixes: HashMap<String, String>,
     /// Fields from before a crash that nobody has asked for yet.
@@ -263,7 +262,6 @@ impl Daemon {
             client,
             fields: HashMap::new(),
             looks: BTreeMap::new(),
-            phones: HashSet::new(),
             prefixes: HashMap::new(),
             saved: HashMap::new(),
             hits: HashMap::new(),
@@ -287,6 +285,9 @@ impl Daemon {
     }
 
     fn command(&mut self, command: Command) -> io::Result<()> {
+        if device::learn_screen(&command) {
+            return Ok(());
+        }
         match command {
             // What this process has saved before it crashed.
             Command::Upsert { kind, props, .. } if kind == "state" => {
@@ -298,15 +299,10 @@ impl Daemon {
             Command::Upsert { kind, id, props } if kind == "appearance" => {
                 let sign = prop(&props, "search-sign").and_then(SearchSign::parse);
                 self.looks.insert(id.to_string(), sign);
-                match prop(&props, "device") == Some("phone") {
-                    true => self.phones.insert(id.to_string()),
-                    false => self.phones.remove(&*id),
-                };
                 self.use_look()
             }
             Command::Destroy { kind, id } if kind == "appearance" => {
                 self.looks.remove(&*id);
-                self.phones.remove(&*id);
                 self.use_look()
             }
             Command::Upsert { kind, props, .. } if kind == "key-bindings" => {
@@ -745,8 +741,8 @@ impl Daemon {
             EventKind::PointerDown => {
                 field.pressed.remove(seat);
                 // A finger from the left edge of a phone may go back to the last page.
-                let x = prop(props, "client-x").and_then(|x| x.parse::<f64>().ok());
-                let is_at_edge = !self.phones.is_empty() && x.is_some_and(|x| x < EDGE);
+                let from_left = device::from_left(props).filter(|_| field.is_on_phone());
+                let is_at_edge = from_left.is_some_and(|x| x < EDGE);
                 let waits = is_at_edge || field.waits_for_click() && !field.has(seat);
                 match prop(props, "button") {
                     Some("0") if waits => {
@@ -1509,7 +1505,7 @@ fn main() {
                 #claim text-field
                 +setting spelling domain=text key=spelling default=auto
                 +setting learned domain=text key=learned default=""
-                #observe appearance,clipboard,key-bindings,writing-tools,dictionary,speech,dictation
+                #observe appearance,screen,clipboard,key-bindings,writing-tools,dictionary,speech,dictation
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
             for name in verb::NAMES {

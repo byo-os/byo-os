@@ -7,6 +7,7 @@ use std::io;
 use std::time::Instant;
 
 use byo::protocol::Prop;
+use byo_kit::device;
 use byo_kit::motion::Point;
 
 use crate::bars::{Answer, Em, Head, Out};
@@ -148,6 +149,10 @@ impl Side {
         format!("{}-{name}", self.prefix)
     }
 
+    fn is_on_phone(&self) -> bool {
+        phone::is_on(&self.props)
+    }
+
     fn panes(&self) -> Panes {
         match self.get("panes") {
             "both" => Panes::Both,
@@ -161,7 +166,7 @@ impl Side {
     fn is_narrow(&self) -> bool {
         match self.panes() {
             // A phone is always narrow, unless it says something else.
-            Panes::Auto if self.total <= 0.0 => phone::is_on(),
+            Panes::Auto if self.total <= 0.0 => self.is_on_phone(),
             Panes::Auto => self.total < WIDE,
             Panes::Both => false,
             Panes::Sidebar | Panes::Content => true,
@@ -459,7 +464,7 @@ impl Side {
         let mut root = format!("{around} relative flex {direction} {own} {root}");
         // Pages that move would stick out at the round corners of the window. That needs a drawing of its own, so it is
         // only there meanwhile. On a phone, apps fill the screen, or their windows do it.
-        let cuts = slides && !phone::is_on();
+        let cuts = slides && !self.is_on_phone();
         if cuts && !own.contains("rounded") {
             root += " rounded-concentric";
         }
@@ -666,8 +671,13 @@ impl Sidebars {
         if side.get("name") != name {
             side.width = self.saved.get(&name).and_then(|s| s.width);
         }
-        let before = side.page().filter(|_| !is_new);
+        let is_moved = side.is_on_phone() != phone::is_on(&props);
+        let before = side.page().filter(|_| !is_new && !is_moved);
         side.props = props;
+        // How wide it was on the monitor says nothing here, and it is narrow on any phone.
+        if is_moved && side.is_on_phone() {
+            side.total = 0.0;
+        }
         // The app has gone back, too. Everyone can see that already.
         side.is_ahead &= side.is_narrow() && side.told() != side.first();
         let turns = side.turn(before);
@@ -697,6 +707,11 @@ impl Sidebars {
         let is_ours = matches!(part, "root" | "grip" | "back" | "gone" | "slid" | "shield")
             || Tabs::target(part).is_some();
         is_ours.then(|| (owner.clone(), part.to_owned()))
+    }
+
+    /// Whether any of them is on a phone
+    pub fn has_phone(&self) -> bool {
+        self.sides.values().any(Side::is_on_phone)
     }
 
     /// Whether this is one of our `setting` objects
@@ -901,8 +916,9 @@ impl Sidebars {
         let at = |name| get(props, name).and_then(number);
         let is_primary = get(props, "button").unwrap_or("0") == "0";
         // On a phone, it is the edge of the screen that counts, wherever the view is.
-        let (is_finger, x, edge) = match phone::is_on() {
-            true => (is_primary, at("client-x"), phone::EDGE),
+        let is_on_phone = self.sides.get(id).is_some_and(Side::is_on_phone);
+        let (is_finger, x, edge) = match is_on_phone {
+            true => (is_primary, device::from_left(props), phone::EDGE),
             false => (get(props, "pointer-type") == Some("touch"), at("x"), EDGE),
         };
         let is_at_edge = x.is_some_and(|x| (0.0..edge).contains(&x));
@@ -1276,7 +1292,7 @@ impl Sidebars {
     ) -> io::Result<Vec<(String, usize)>> {
         let chosen = sources.take_chosen();
         let mut starts = Vec::new();
-        if !phone::is_on() && self.sides.values().all(|s| s.tabs.is_none()) {
+        if !self.has_phone() && self.sides.values().all(|s| s.tabs.is_none()) {
             return Ok(starts);
         }
         if self.chosen.is_none() && !self.sides.is_empty() {
@@ -1291,7 +1307,7 @@ impl Sidebars {
         let mut changed = Vec::new();
         for (id, side) in &self.sides {
             let name = side.props.get("tabs").map(String::as_str);
-            let can = phone::is_on() && side.is_narrow();
+            let can = side.is_on_phone() && side.is_narrow();
             let can = can && (name.is_some() || self.may_have_list(id, side));
             let list = sources.list_of(id, name).filter(|_| can);
             let entries = list.and_then(|list| sources.entries(list));

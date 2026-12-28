@@ -574,7 +574,7 @@ impl Meter {
             ("main", "open" | "activate") => self.open(),
             ("main", "quit") | ("w", "close") => self.is_open = false,
             ("w", "configure") => {
-                if device::configured(props) {
+                if device::configured("w", props) {
                     self.draw();
                 }
                 self.is_minimized = has(props, "minimized");

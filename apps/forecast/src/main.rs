@@ -777,7 +777,7 @@ impl App {
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                byo_kit::device::configured("w", props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -861,7 +861,7 @@ impl App {
         let is_adding = self.is_adding || self.places.is_empty();
         let target = match is_adding {
             // On a phone, that would bring up the keyboard before someone has read what this is.
-            true if byo_kit::device::is_phone() && !self.is_adding => "body",
+            true if byo_kit::device::is_phone("w") && !self.is_adding => "body",
             true => &*field,
             false => "places",
         };

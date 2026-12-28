@@ -20,7 +20,7 @@ use crate::folder::{
     home, matches, search_of, search_path,
 };
 use crate::groups::{self, Grouping};
-use crate::narrow::{Space, is_phone};
+use crate::narrow::Space;
 use crate::ops::Job;
 use crate::origin::Then;
 use crate::page::{Files as _, Page};
@@ -2433,7 +2433,11 @@ impl View {
         let &[(first, last)] = rows else {
             return false;
         };
-        if !is_phone() || !self.settings.adds_taps || first != last || self.mode == Mode::Columns {
+        if !self.is_phone()
+            || !self.settings.adds_taps
+            || first != last
+            || self.mode == Mode::Columns
+        {
             return false;
         }
         let row = self.panes[pane].rows.get(first);

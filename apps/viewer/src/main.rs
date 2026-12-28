@@ -387,6 +387,7 @@ struct Viewer {
     /// By the number of the request
     saving: BTreeMap<u64, Saving>,
     has_motion: bool,
+    /// The main screen is a phone, where a dialog has to be in front of a window.
     is_phone: bool,
     /// On a phone, there is a window without a file behind the dialog for choosing one.
     has_start: bool,
@@ -1697,14 +1698,14 @@ impl Viewer {
             Command::Upsert { kind, id, props } if kind == "state" => self.restore(&id, &props),
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.has_motion = !has(&props, "reduced-motion");
-                self.set_phone(get(&props, "device") == Some("phone"));
+                self.set_phone(byo_kit::device::says_phone(&props));
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
                 if let Some(prop) = props.iter().find(|p| p.key() == "reduced-motion") {
                     self.has_motion = matches!(prop, Prop::Remove { .. });
                 }
                 if props.iter().any(|p| p.key() == "device") {
-                    self.set_phone(get(&props, "device") == Some("phone"));
+                    self.set_phone(byo_kit::device::says_phone(&props));
                 }
             }
             // Someone else has copied something.

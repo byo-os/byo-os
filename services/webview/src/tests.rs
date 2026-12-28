@@ -166,7 +166,7 @@ fn a_mouse_is_a_finger_on_a_phone() {
     test.send(release);
     assert_eq!(mouse(&test), ["MouseDown", "MouseMove", "MouseUp"]);
 
-    test.send("+appearance s:look device=phone");
+    test.send("?expand 1 app:v kind=web-view url=\"https://a.org/\" device=phone");
     test.sent();
     let shown = test.send(press);
     assert!(!shown.contains("capture"), "{shown}");

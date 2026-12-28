@@ -162,6 +162,68 @@ fn not_everyone_needs_it() {
     has(&t.set("show", "auto"), "+ime screen-ime on-screen");
 }
 
+/// A phone that is connected to a monitor
+const DOCKED: &str = "+screen c:phone x=5000 y=0 width=390 height=844 device=phone \
+                      +screen c:big x=0 y=0 width=1920 height=1080 main \
+                      +appearance settings:look color-scheme=dark";
+
+/// The answer to the last question where something is
+fn is_at(out: &str, x: u32) -> String {
+    let (_, rest) = out.rsplit_once("?measure ").expect("it asks where that is");
+    let seq = rest.split(' ').next().unwrap();
+    format!(".measure {seq} x={x} y=100 width=200 height=30")
+}
+
+#[test]
+fn it_is_only_on_the_phone_next_to_a_monitor() {
+    let mut t = start();
+    t.send(DOCKED);
+    t.send("!resize 1 screen width=1920 height=1080");
+    // Nobody needs it on the monitor.
+    let out = t.focus("");
+    lacks(&out, "reserve");
+    let out = t.send(&is_at(&out, 300));
+    lacks(&out, "reserve");
+    t.send("!blur 0 screen-ime target=text:f1-root seat=c:s");
+    t.wait(200);
+    // Nor what is on a page that isn't shown.
+    let out = t.focus("");
+    lacks(&t.send(&format!("{} hidden", is_at(&out, 5050))), "reserve");
+    t.send("!blur 1 screen-ime target=text:f1-root seat=c:s");
+    t.wait(200);
+    // On the phone, it is as large as on any other.
+    let out = t.focus("");
+    lacks(&out, "reserve");
+    let out = t.send(&is_at(&out, 5050));
+    has(&out, "+reserve space bottom=273 keyboard screen=c:phone");
+    has(&out, "@view all screen=c:phone");
+    has(&out, "@view screen screen=c:phone");
+    // The window goes to the monitor.
+    let out = t.send("@window-info w:i screen=c:big ~device") + &t.wait(700);
+    let out = t.send(&is_at(&out, 300));
+    has(&out, "-reserve space");
+    has(&out, "translate-y=269 transition=none");
+    // A finger can still bring it there.
+    let out = t.focus("touch");
+    let out = t.send(&is_at(&out, 300));
+    has(&out, "+reserve space bottom=269 keyboard screen=c:big");
+    // The monitor is unplugged.
+    let out = t.send("-screen c:big @appearance settings:look device=phone");
+    has(&out, "+reserve space bottom=273 keyboard");
+    lacks(&out, "screen=c:");
+    has(&out, "@view all ~screen");
+}
+
+#[test]
+fn monitors_next_to_each_other_change_nothing() {
+    let mut t = start();
+    t.send("+screen c:a width=800 height=600 main +screen c:b x=800 width=800 height=600");
+    let out = t.focus("");
+    lacks(&out, "?measure");
+    has(&out, "+reserve space bottom=273 keyboard");
+    lacks(&out, "screen=c:");
+}
+
 #[test]
 fn a_real_keyboard_hides_it() {
     let mut t = start();

@@ -307,6 +307,10 @@ impl List {
         self.kind == "grid-view"
     }
 
+    fn is_on_phone(&self) -> bool {
+        phone::is_on(&self.props)
+    }
+
     fn length(&self, name: &str, default: f64) -> f64 {
         let value = self.props.get(name).and_then(|v| number(v));
         value.filter(|v| *v > 0.0).unwrap_or(default)
@@ -350,7 +354,7 @@ impl List {
     /// Whether all columns can't be next to each other on this phone. Then the first one is a line of its own, and
     /// the next two are below it, without a header.
     fn is_folded(&self) -> bool {
-        if !phone::is_on() || self.columns.len() < 2 {
+        if !self.is_on_phone() || self.columns.len() < 2 {
             return false;
         }
         let space = if self.size.0 > 0.0 {
@@ -823,7 +827,10 @@ impl Lists {
             return Ok(());
         }
 
-        let space = self.usual_space();
+        let is_on_phone = phone::is_on(&props);
+        let old = self.lists.get(id);
+        let is_moved = old.is_some_and(|l| l.is_on_phone() != is_on_phone);
+        let space = self.usual_space(is_on_phone);
         let list = self.lists.entry(id.to_owned()).or_insert_with(|| List {
             columns: Vec::new(),
             resizing: None,
@@ -902,6 +909,9 @@ impl Lists {
                 })
             })
         })?;
+        if is_moved {
+            self.show_items(&mut *out, id)?;
+        }
         self.refresh(out, id)
     }
 
@@ -1026,19 +1036,22 @@ impl Lists {
         self.show_space(out)
     }
 
-    /// What `p-list` is
-    fn usual_space(&self) -> f64 {
+    /// What `p-list` is, on a phone or not
+    fn usual_space(&self, is_on_phone: bool) -> f64 {
         let space = self.space.unwrap_or(USUAL_SPACE);
-        match phone::is_on() {
+        match is_on_phone {
             true => space.max(PHONE_SPACE),
             false => space,
         }
     }
 
     fn show_space(&mut self, out: Out) -> io::Result<()> {
-        let usual = self.usual_space();
+        let usual = [false, true].map(|is_on_phone| self.usual_space(is_on_phone));
         let changed = self.lists.iter_mut();
-        let changed = changed.filter_map(|(id, l)| l.set_space(usual).then(|| id.clone()));
+        let changed = changed.filter_map(|(id, l)| {
+            let usual = usual[usize::from(l.is_on_phone())];
+            l.set_space(usual).then(|| id.clone())
+        });
         for id in changed.collect::<Vec<_>>() {
             let list = &self.lists[&id];
             if list.is_folded() {
@@ -1201,9 +1214,15 @@ impl Lists {
         Ok(Some(true))
     }
 
+    /// Whether a list, or the one that an item is in, is on a phone
+    fn is_on_phone(&self, id: &str) -> bool {
+        let list = self.items.get(id).map_or(id, |i| i.list.as_str());
+        self.lists.get(list).is_some_and(List::is_on_phone)
+    }
+
     /// What an item wants to hear about
     fn item_events(&self, id: &str, is_draggable: bool) -> Prop {
-        let events = match (phone::is_on() || self.can_swipe(id), is_draggable) {
+        let events = match (self.is_on_phone(id) || self.can_swipe(id), is_draggable) {
             (true, _) => "pointerdown, pointermove, pointerup, pointercancel, dblclick",
             (_, true) => "pointerdown, pointermove, pointerup, dblclick",
             _ => "pointerdown, dblclick",
@@ -1232,30 +1251,17 @@ impl Lists {
         })
     }
 
-    /// This is on a phone now, or not any more.
-    pub fn update_phone(&mut self, out: Out) -> io::Result<()> {
-        if self.lists.is_empty() {
-            return Ok(());
-        }
-        self.show_space(&mut *out)?;
+    /// A list is on another device than before, but its items may have been asked for already.
+    fn show_items(&self, out: Out, id: &str) -> io::Result<()> {
+        let is_draggable = self.lists[id].props.contains_key("draggable");
         Emitter::new(&mut *out).frame(|em| {
-            self.items.iter().try_for_each(|(id, item)| {
-                let list = self.lists.get(&item.list);
-                let is_draggable = list.is_some_and(|l| l.props.contains_key("draggable"));
-                let events = self.item_events(id, is_draggable);
-                em.patch("view", &format!("{}-root", item.prefix), &[events])
+            let mut items = self.items.iter().filter(|(_, i)| i.list == id);
+            items.try_for_each(|(item, i)| {
+                let events = self.item_events(item, is_draggable);
+                em.patch("view", &format!("{}-root", i.prefix), &[events])
             })
         })?;
-        let ids: Vec<String> = self.lists.keys().cloned().collect();
-        for id in ids {
-            let list = &self.lists[&id];
-            let height = [px("height", list.height())];
-            let part = format!("{}-content", list.prefix);
-            Emitter::new(&mut *out).frame(|em| em.patch("view", &part, &height))?;
-            self.show_cells(&mut *out, &id)?;
-            self.refresh(&mut *out, &id)?;
-        }
-        Ok(())
+        self.show_cells(out, id)
     }
 
     /// The column `at` has another width.
@@ -1292,7 +1298,8 @@ impl Lists {
             Some(item) => item.list.clone(),
             None => owner.to_owned(),
         };
-        let followed = phone::is_on() || phone::is_finger(props) && self.can_swipe(owner);
+        let is_on_phone = self.is_on_phone(owner);
+        let followed = is_on_phone || phone::is_finger(false, props) && self.can_swipe(owner);
         let Some(list) = self.lists.get_mut(&id) else {
             return Ok(false);
         };

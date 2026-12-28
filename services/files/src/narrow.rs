@@ -1,9 +1,8 @@
 //! What is different with little space, as on a phone: the places at the side are a page of their own, and a finger from
 //! the left edge goes back to the folder before.
 
-use std::cell::Cell;
-
 use byo::Prop;
+use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::props::get;
 
@@ -20,23 +19,12 @@ const CLEAR: f64 = 12.0;
 /// How far it has to go to go back
 const FAR: f64 = 72.0;
 
-// All views are drawn by one thread. Each test has its own.
-thread_local!(static IS_PHONE: Cell<bool> = const { Cell::new(false) });
-
-pub fn is_phone() -> bool {
-    IS_PHONE.get()
-}
-
-/// What `appearance` says about it. Returns whether that is something new.
-pub fn set_phone(look: &[Prop]) -> bool {
-    let is_phone = get(look, "device") == Some("phone");
-    IS_PHONE.replace(is_phone) != is_phone
-}
-
 /// How much space a view has, and what one sees of it if that isn't enough for everything
 #[derive(Default)]
 pub struct Space {
     width: f64,
+    /// It is on a phone, as the orchestrator says with `?expand`, or the window that a dialog has.
+    is_phone: bool,
     /// The places are there instead of the files.
     has_places: bool,
     swipe: Option<Swipe>,
@@ -57,10 +45,30 @@ impl Swipe {
 }
 
 impl View {
+    pub(crate) fn is_phone(&self) -> bool {
+        self.space.is_phone
+    }
+
+    /// `props` say where it is now. Returns whether that is something new. All of it has to be drawn again then, or
+    /// [`Self::fit`] does what is needed.
+    pub(crate) fn place(&mut self, props: &[Prop]) -> bool {
+        let is_phone = device::says_phone(props);
+        if std::mem::replace(&mut self.space.is_phone, is_phone) == is_phone {
+            return false;
+        }
+        self.space.has_places = false;
+        self.space.swipe = None;
+        if is_phone {
+            // How wide it was on a monitor says nothing here.
+            self.space.width = 0.0;
+        }
+        true
+    }
+
     pub(crate) fn is_narrow(&self) -> bool {
         match self.space.width > 0.0 {
             true => self.space.width < NARROW,
-            false => is_phone(),
+            false => self.is_phone(),
         }
     }
 
@@ -80,7 +88,7 @@ impl View {
 
     /// What the files are in hears of fingers before the lists in it do.
     pub(crate) fn main_events(&self) -> Option<Prop> {
-        let is_on = is_phone() && self.is_narrow() && !self.past.is_empty();
+        let is_on = self.is_phone() && self.is_narrow() && !self.past.is_empty();
         let events =
             "pointerdown capture, pointermove capture, pointerup capture, pointercancel capture";
         is_on.then(|| val("events", events))
@@ -132,7 +140,7 @@ impl View {
         }
     }
 
-    /// There is another amount of space, or this is a phone now, or not any more.
+    /// There is another amount of space, or it is on another device.
     pub(crate) fn fit(&mut self, page: &mut Page) {
         self.space.has_places = false;
         if !self.settings.is_browser {
@@ -163,7 +171,7 @@ impl View {
         let pointer = get(props, "pointer-id").unwrap_or_default();
         if kind == "pointerdown" {
             let is_first = matches!(get(props, "button"), None | Some("0"));
-            let is_at_edge = is_first && at.0 < EDGE;
+            let is_at_edge = is_first && device::from_left(props).unwrap_or(0.0) < EDGE;
             self.space.swipe = is_at_edge.then(|| Swipe {
                 pointer: pointer.to_owned(),
                 from: at,

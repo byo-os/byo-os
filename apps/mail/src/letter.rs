@@ -348,7 +348,7 @@ fn body(c: &Composer) -> Part {
 fn found(c: &Composer) -> Part {
     Part::new("view", c.name("found"), |id, page| {
         let Some(found) = &c.found else { return };
-        let (row, around) = match byo_kit::device::is_phone() {
+        let (row, around) = match byo_kit::device::is_phone(&c.name("")) {
             true => (44, 26),
             false => (28, 14),
         };

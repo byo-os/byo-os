@@ -1637,7 +1637,10 @@ impl Mail {
             }
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                // Rows have another height there.
+                if byo_kit::device::configured("w", props) {
+                    self.draw();
+                }
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 self.resize("w", props);
             }

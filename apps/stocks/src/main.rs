@@ -1111,7 +1111,7 @@ impl App {
             ("main", "quit") | ("w", "close") => self.close(),
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                byo_kit::device::configured("w", props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 self.configure("w", props);
             }
@@ -1220,7 +1220,7 @@ impl App {
         let target = match is_adding {
             true if self.lacks_key(sources::of(self.kind)) => "body",
             // On a phone, that would bring up the keyboard before someone has read what this is.
-            true if byo_kit::device::is_phone() && !self.is_adding => "body",
+            true if byo_kit::device::is_phone("w") && !self.is_adding => "body",
             true => &*field,
             false => "items",
         };

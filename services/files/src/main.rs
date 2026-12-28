@@ -110,7 +110,8 @@ const FOUND: &str = "300";
 
 /// What others make that matters here
 const LOOK: &str = "appearance";
-const OBSERVED: [&str; 9] = [
+const OBSERVED: [&str; 10] = [
+    "screen",
     "application",
     "opener",
     "clipboard",
@@ -260,19 +261,6 @@ impl Files {
         page.send(&self.out);
     }
 
-    /// Those with places at the side, which can also be in dialogs
-    fn each_browser(&mut self, f: impl Fn(&mut View, &mut Page)) {
-        let mut page = Page::new(&mut self.icons);
-        for object in self.objects.values_mut() {
-            match object {
-                Object::View(view) => f(view, &mut page),
-                Object::Dialog(dialog) => f(&mut dialog.view, &mut page),
-                Object::Icon => {}
-            }
-        }
-        page.send(&self.out);
-    }
-
     /// Have badges for the folders that people can change files in.
     fn show_versions(&mut self) {
         let views = self.objects.values().filter_map(|o| match o {
@@ -381,6 +369,9 @@ impl Files {
     }
 
     fn command(&mut self, command: Command) {
+        if byo_kit::device::learn_screen(&command) {
+            return;
+        }
         match command {
             Command::Request {
                 kind,
@@ -450,9 +441,6 @@ impl Files {
                 self.each_view(|_, view, page| view.redraw_badges(&files, page));
             }
             Command::Upsert { kind, props, .. } if kind == LOOK => {
-                if narrow::set_phone(&props) {
-                    self.each_browser(View::fit);
-                }
                 if view::set_usual_size(&props) {
                     let mut page = Page::new(&mut self.icons);
                     for object in self.objects.values_mut() {
@@ -473,12 +461,6 @@ impl Files {
             Command::Upsert { kind, id, props } => {
                 if let Some(old) = self.work.observe(&kind, &id, &props) {
                     self.out.batch(|em| em.destroy("clipboard", &old));
-                }
-            }
-            Command::Patch { kind, props, .. } if kind == LOOK => {
-                let is_about = props.iter().any(|p| p.key() == "device");
-                if is_about && narrow::set_phone(&props) {
-                    self.each_browser(View::fit);
                 }
             }
             Command::Patch { kind, id, props } => self.work.patch(&kind, &id, &props),
@@ -541,6 +523,7 @@ impl Files {
                     .insert(id.to_owned(), Object::View(Box::new(view)));
             }
             if let Some(Object::View(view)) = self.objects.get_mut(id) {
+                view.place(props);
                 told = view.draw(&mut self.folders, &mut page);
             }
         }

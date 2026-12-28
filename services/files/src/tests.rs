@@ -1297,8 +1297,7 @@ fn with_little_space() {
 #[test]
 fn with_a_finger() {
     let mut t = Test::new("finger");
-    t.send("+appearance settings:look device=phone");
-    let out = t.open("file-browser", "");
+    let out = t.open("file-browser", "device=phone");
     assert!(out.contains("panes=content"), "{out}");
     t.send("!open 0 files:v1-p1 index=0 seat=c:s");
     let at = |kind: &str, x: u32| {
@@ -1314,10 +1313,45 @@ fn with_a_finger() {
 }
 
 #[test]
+fn a_dialog_is_where_its_window_is() {
+    let mut t = Test::new("dialog-device");
+    dialog(&mut t, "mode=open multiple");
+    let size = "width=390 height=700";
+    let out = t.send(&format!("!configure 0 files:v1-window {size} device=phone"));
+    assert!(out.contains("panes=content"), "{out}");
+    // Each of them takes one more there.
+    let out = t.send("!select 0 files:v1-p1 selected=2 current=2 !open 0 files:v1-p1 index=2");
+    assert!(!out.contains("!select 0 app:d"), "{out}");
+    // On a monitor, that is all.
+    t.send("!resize 0 files:v1-root width=390 height=700");
+    t.send("!configure 1 files:v1-window width=820 height=520");
+    let out = t.send("!resize 1 files:v1-root width=820 height=520");
+    assert!(out.contains("panes=both"), "{out}");
+    let out = t.send("!select 1 files:v1-p1 selected=2 current=2 !open 1 files:v1-p1 index=2");
+    assert!(out.contains("!select 0 app:d"), "{out}");
+}
+
+#[test]
+fn two_views_on_two_devices() {
+    let mut t = Test::new("two-devices");
+    let out = t.open("file-browser", "device=phone");
+    assert!(out.contains("panes=content"), "{out}");
+    let path = t.folder.display().to_string();
+    let out = t.send(&format!(
+        "?expand 1 app:g kind=file-browser path=\"{path}\""
+    ));
+    assert!(out.contains("panes=both"), "{out}");
+    // Handed over
+    let out = t.send(&format!(
+        "?expand 2 app:g kind=file-browser path=\"{path}\" device=phone"
+    ));
+    assert!(out.contains("panes=content"), "{out}");
+}
+
+#[test]
 fn choosing_several_with_a_finger() {
     let mut t = Test::new("several");
-    t.send("+appearance settings:look device=phone");
-    dialog(&mut t, "mode=open multiple");
+    dialog(&mut t, "mode=open multiple device=phone");
     let out = t.send("!select 0 files:v1-p1 selected=2 current=2 !open 0 files:v1-p1 index=2");
     assert!(!out.contains("!select 0 app:d"), "{out}");
     let out = t.send("!select 1 files:v1-p1 selected=3 current=3");

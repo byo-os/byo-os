@@ -189,7 +189,7 @@ fn fingers_from_the_edge_of_a_phone_go_back() {
     let from_edge = "button=0 client-x=6 client-y=5";
     has(&t.event("pointerdown", from_edge), "capture=true");
     t.event("pointerup", "button=0");
-    t.send("+appearance settings:look device=phone");
+    t.send("?expand 1 app:f kind=text-field default-value=\"one two\" device=phone");
     let out = t.event("pointerdown", from_edge);
     has_not(&out, "capture");
     has_not(&out, "?text-hit");
@@ -202,6 +202,11 @@ fn fingers_from_the_edge_of_a_phone_go_back() {
         &t.event("pointerdown", "button=0 client-x=30"),
         "capture=true",
     );
+    t.event("pointerup", "button=0");
+    // Another field can be on a monitor at the same time.
+    t.send("?expand 2 app:g kind=text-field default-value=one");
+    let out = t.send(&format!("!pointerdown 0 app_-g-root seat=c:s {from_edge}"));
+    has(&out, "capture=true");
 }
 
 #[test]

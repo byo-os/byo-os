@@ -191,6 +191,15 @@ fn settings() {
 }
 
 #[test]
+fn handed_over() {
+    let (mut t, _) = Test::new(&["/a.mp3"]);
+    let out = t.send("!configure 0 w width=390 height=844 device=phone");
+    assert!(out.contains("+toolbar phone-bar"), "{out}");
+    let out = t.send("!configure 1 w width=900 height=600");
+    assert!(out.contains("-toolbar phone-bar"), "{out}");
+}
+
+#[test]
 fn without_a_file_on_a_phone() {
     let (mut t, _) = Test::new(&[]);
     t.player.ask();

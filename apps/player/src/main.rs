@@ -15,7 +15,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::{context, share, types};
+use byo_kit::{context, device, share, types};
 
 const APP: &str = "org.byo.Player";
 
@@ -200,6 +200,8 @@ impl Player {
         if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
             return;
         }
+        // There is no space for it next to the video, but there is on a monitor.
+        self.has_list = self.files.len() > 1 && !is_phone;
         if is_phone && self.is_asking && !self.is_open {
             self.page(|page| page.remove("file-dialog", "ask"));
             self.ask();
@@ -505,11 +507,13 @@ impl Player {
                 return self.is_open || self.is_asking || self.settings.is_open();
             }
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
-                self.set_phone(get(&props, "device") == Some("phone"));
+                device::expect(device::says_phone(&props));
+                self.set_phone(device::is_phone("w"));
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
                 if props.iter().any(|p| p.key() == "device") {
-                    self.set_phone(get(&props, "device") == Some("phone"));
+                    device::expect(device::says_phone(&props));
+                    self.set_phone(device::is_phone("w"));
                 }
             }
             _ => {}
@@ -547,6 +551,9 @@ impl Player {
             ("player", kind) => return self.act(kind),
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                if device::configured("w", props) {
+                    self.set_phone(device::is_phone("w"));
+                }
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) =
                     (number(props, "max-width"), number(props, "max-height"))

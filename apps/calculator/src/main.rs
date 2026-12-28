@@ -172,7 +172,7 @@ impl App {
     // The window
 
     fn tape_width(&self) -> f64 {
-        match self.has_tape && !device::is_phone() {
+        match self.has_tape && !device::is_phone("w") {
             true => draw::TAPE,
             false => 0.0,
         }
@@ -335,7 +335,7 @@ impl App {
                 if let Some((value, _)) = self.chosen_value() {
                     self.calculator.insert(&value);
                 }
-                if device::is_phone() {
+                if device::is_phone("w") {
                     // Back to the keys
                     self.has_tape = false;
                 }
@@ -569,15 +569,15 @@ impl App {
             }
             ("w", "configure") => {
                 self.is_floating = matches!(get(props, "mode"), None | Some("floating"));
-                let is_other = device::configured(props);
-                if is_other && device::is_phone() {
+                let is_other = device::configured("w", props);
+                if is_other && device::is_phone("w") {
                     // The history would cover the keys at first.
                     self.has_tape = false;
                 }
                 // On a phone, it fills the screen, but is only told how large that is, as its size is fixed.
                 let size_of = |name: &str| {
                     let most =
-                        || number(props, &format!("max-{name}")).filter(|_| device::is_phone());
+                        || number(props, &format!("max-{name}")).filter(|_| device::is_phone("w"));
                     number(props, name).or_else(most)
                 };
                 if let (Some(width), Some(height)) = (size_of("width"), size_of("height")) {
@@ -588,7 +588,7 @@ impl App {
                     ];
                     self.page(|page| page.patch("app-window", "w", &size));
                 }
-                if is_other || device::is_phone() {
+                if is_other || device::is_phone("w") {
                     self.draw();
                 }
                 true

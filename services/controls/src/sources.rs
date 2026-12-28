@@ -190,7 +190,7 @@ impl Item {
     fn events(&self, is_draggable: bool) -> Prop {
         let events = match is_draggable && !self.is("heading") {
             true => "pointerdown, pointermove, pointerup, pointercancel, dblclick",
-            false => match phone::is_on() {
+            false => match phone::is_on(&self.props) {
                 true => "pointerdown, pointerup, pointercancel, dblclick",
                 false => "pointerdown, dblclick",
             },
@@ -405,17 +405,6 @@ impl Sources {
         })
     }
 
-    /// This is on a phone now, or not any more.
-    pub fn update_phone(&self, out: Out) -> io::Result<()> {
-        frame(out, |em| {
-            self.items.values().try_for_each(|item| {
-                let list = self.lists.get(&item.list);
-                let is_draggable = list.is_some_and(|l| is_set(&l.props, "draggable"));
-                em.patch("view", &item.part("root"), &[item.events(is_draggable)])
-            })
-        })
-    }
-
     /// The list or item that an object of an expansion belongs to, and which part of it that is
     pub fn owner_of(&self, part: &str) -> Option<(String, String)> {
         let part = part.rsplit(':').next().unwrap_or(part);
@@ -546,6 +535,7 @@ impl Sources {
             return Ok(false.into());
         };
         let (id, index) = (item.list.clone(), item.index);
+        let is_on_phone = phone::is_on(&item.props);
         if (kind, part.as_str()) == ("press", "action") {
             let seq = daemon.next_seq("press");
             frame(out, |em| em.event("press", seq, owner, seat.as_slice()))?;
@@ -581,8 +571,8 @@ impl Sources {
                 }
                 return Ok(false.into());
             }
-            "pointerdown" if phone::is_on() => list.touched = Some(index),
-            "pointerup" if phone::is_on() => {
+            "pointerdown" if is_on_phone => list.touched = Some(index),
+            "pointerup" if is_on_phone => {
                 if list.touched.take() == Some(index) {
                     self.choose(out, daemon, &id, index, seat)?;
                 }

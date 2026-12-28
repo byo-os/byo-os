@@ -16,6 +16,7 @@ use std::time::{Duration, Instant};
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Command, Prop};
 use byo_kit::bar::whole;
+use byo_kit::device;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -25,7 +26,7 @@ use keys::Keys;
 use standard::Standard;
 
 const OBSERVED: [&str; 12] = [
-    // Whether this is a phone
+    // Whether the main screen is that of a phone
     "appearance",
     "key-bindings",
     "console",
@@ -659,15 +660,29 @@ impl Menus {
                 making.edit(page, &standard, characters.first().copied());
             });
         }
-        let spaces = self.tree.objects_of_type("space");
+        let screens = self.tree.objects_of_type("screen");
+        let is_of_phone = |s: &&Object| device::is_small(text(s, "device"));
+        let mut spaces = self.tree.objects_of_type("space");
+        // That of a phone is no other desktop. Windows go there with the item for its screen.
+        spaces.retain(|space| {
+            let on = text(space, "screen");
+            !screens
+                .iter()
+                .filter(|s| is_of_phone(s))
+                .any(|s| s.id == on)
+        });
         let listed = siblings.iter().filter(|w| !is(w, "unlisted")).copied();
         let mut listed: Vec<&Object> = listed.collect();
         if listed.is_empty() {
             listed.push(window);
         }
         let props = [val("standard", "window"), val("label", "Window")];
+        // A window that doesn't say where it is is on the main screen.
         let looks = self.tree.objects_of_type("appearance");
-        let is_phone = looks.iter().any(|a| text(a, "device") == "phone");
+        let is_phone = match is(window, "screen") {
+            true => device::is_small(text(window, "device")),
+            false => looks.iter().any(|a| device::is_small(text(a, "device"))),
+        };
         menu("window", &props, &mut |page| {
             let mode = text(window, "mode");
             let (is_full, is_max) = (mode == "fullscreen", mode == "maximized");
@@ -722,7 +737,14 @@ impl Menus {
                 });
                 making.item(page, "window-full", "Full Screen", &props, full);
                 making.spaces(page, &spaces);
-                making.screens(page, &self.tree.objects_of_type("screen"));
+                making.screens(page, &screens);
+            } else {
+                let others: Vec<_> = screens
+                    .iter()
+                    .filter(|s| !is_of_phone(s))
+                    .copied()
+                    .collect();
+                making.screens(page, &others);
             }
             making.item(page, "window-close", "Close", &[], tell("close"));
             making.tabs(page, &standard);

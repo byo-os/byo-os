@@ -344,7 +344,10 @@ pub fn table(manager: &Manager, list: &str, page: &mut Page) {
         }
         let props = [
             val("count", "0"),
-            val("item-height", if device::is_phone() { "44" } else { "28" }),
+            val(
+                "item-height",
+                if device::is_phone("w") { "44" } else { "28" },
+            ),
             val("selection", "multiple"),
             val("columns", columns(manager)),
             val("class", "w-full flex-1 min-h-0"),

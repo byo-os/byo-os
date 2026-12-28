@@ -30,6 +30,7 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::device;
 use byo_kit::drags::Drags;
 use byo_kit::folders;
 use byo_kit::out::{SharedOut, flag, val};
@@ -1868,6 +1869,9 @@ impl App {
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
+                if device::configured("w", props) {
+                    self.set_phone(device::is_phone("w"));
+                }
                 let was_full = self.is_full;
                 self.is_full = get(props, "mode") == Some("fullscreen");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
@@ -2090,11 +2094,13 @@ impl App {
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
-                self.set_phone(get(&props, "device") == Some("phone"));
+                device::expect(device::says_phone(&props));
+                self.set_phone(device::is_phone("w"));
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
                 if props.iter().any(|p| p.key() == "device") {
-                    self.set_phone(get(&props, "device") == Some("phone"));
+                    device::expect(device::says_phone(&props));
+                    self.set_phone(device::is_phone("w"));
                 }
             }
             Command::Request {

@@ -885,6 +885,7 @@ impl WebViews {
         let Some(view) = self.views.get_mut(&n) else {
             return;
         };
+        view.fingers.is_phone = byo_kit::device::says_phone(props);
         let mut page = Page::new(());
         view.expand(&mut page);
         self.out

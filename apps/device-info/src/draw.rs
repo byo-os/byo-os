@@ -323,7 +323,7 @@ fn stage(
             parts.extend(first.map(picture));
         }
         parts.push(Part::new("list-view", &*list, |id, page| {
-            let is_phone = byo_kit::device::is_phone();
+            let is_phone = byo_kit::device::is_phone("w");
             let mut props = vec![
                 val("count", lines.len().to_string()),
                 val("item-height", if is_phone { "44" } else { "28" }),

@@ -810,8 +810,9 @@ impl App {
             ("main", "quit") | ("w", "close") => self.want_to_close(),
             ("sheet", "close") => self.close_sheet(),
             ("w" | "sheet", "configure") => {
-                if id == "w" {
-                    byo_kit::device::configured(props);
+                // Rows have another height there.
+                if id == "w" && byo_kit::device::configured("w", props) {
+                    self.draw();
                 }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];

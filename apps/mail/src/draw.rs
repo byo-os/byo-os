@@ -921,7 +921,7 @@ fn thread(mail: &Mail) -> Part {
     let at = mail.thread.iter().position(|id| Some(id) == open);
     let count = mail.thread.len();
     // The last ones are the newest. More than that can be scrolled.
-    let (row, around) = match byo_kit::device::is_phone() {
+    let (row, around) = match byo_kit::device::is_phone("w") {
         true => (44, 24),
         false => (28, 12),
     };

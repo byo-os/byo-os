@@ -493,6 +493,19 @@ fn keys_of_a_phone() {
 }
 
 #[test]
+fn each_window_has_its_device() {
+    let mut test = Test::new("read x");
+    let out = test.send("!configure 0 w1 width=390 height=844 device=phone");
+    has_all(&out, &["+toolbar top1", "+view key1-esc"]);
+    // Handed over to a monitor
+    let out = test.send("!configure 1 w1 width=900 height=600");
+    has_all(&out, &["-toolbar top1", "-view keys1"]);
+    // It doesn't matter what the main screen is then.
+    let out = test.send("+appearance settings:look device=phone");
+    assert!(!out.contains("+toolbar"), "{out}");
+}
+
+#[test]
 fn a_finger_scrolls_by_lines() {
     let mut test = Test::new("read x");
     test.send("+appearance settings:look device=phone");

@@ -1,6 +1,7 @@
 //! On a phone: a toolbar instead of a title, and the keys that its keyboard doesn't have.
 
 use byo::Prop;
+use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 
@@ -108,14 +109,22 @@ pub fn draw_control(n: u64, is_on: bool, page: &mut Page) {
 }
 
 impl Terminal {
-    pub fn set_phone(&mut self, is_phone: bool) {
-        if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
+    /// Give all windows what they have where they are now.
+    pub fn set_phones(&mut self) {
+        let mut changed = Vec::new();
+        for (n, window) in &mut self.windows {
+            let is_phone = device::is_phone(&format!("w{n}"));
+            if std::mem::replace(&mut window.is_phone, is_phone) != is_phone {
+                changed.push((*n, is_phone));
+            }
+        }
+        if changed.is_empty() {
             return;
         }
         self.page(|page| {
-            for (n, _) in &self.windows {
-                draw(*n, is_phone, page);
-                self.renew(*n, page);
+            for (n, is_phone) in changed {
+                draw(n, is_phone, page);
+                self.renew(n, page);
             }
         });
     }

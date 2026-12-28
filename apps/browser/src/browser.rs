@@ -3106,9 +3106,12 @@ impl Browser {
 
     /// Returns the answer to an event of a page.
     fn page_event(&mut self, t: u64, kind: &str, props: &[Prop]) -> Vec<Prop> {
+        let window = self.tabs.get(&t).and_then(|tab| self.at(tab.window));
+        let is_phone = window.is_some_and(|w| w.is_phone);
         let Some(tab) = self.tabs.get_mut(&t) else {
             return vec![val("handled", "false")];
         };
+        tab.fingers.is_phone = is_phone;
         let Some(outcome) = tab.fingers.follow(kind, props) else {
             return match kind {
                 "pointercancel" => self.mouse_event(t, "pointerup", &keys::cancelled(props), None),
@@ -3679,7 +3682,7 @@ impl Browser {
                 let size = number(props, "width").zip(number(props, "height"));
                 let is_full = get(props, "mode") == Some("fullscreen");
                 let is_small = has(props, "minimized");
-                let is_phone = get(props, "device") == Some("phone");
+                let is_phone = byo_kit::device::says_phone(props);
                 let Some(window) = self.window(n) else {
                     return false;
                 };

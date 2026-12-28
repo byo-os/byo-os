@@ -148,7 +148,7 @@ fn sheet(page: &mut Page) {
 
 /// Where the details are has changed, so all of them are put there again.
 fn place_details(map: &mut Map, page: &mut Page) {
-    let wants = device::is_phone() && map.has_sheet;
+    let wants = device::is_phone("w") && map.has_sheet;
     if wants == map.is_in_sheet {
         return;
     }
@@ -171,7 +171,7 @@ pub fn all(map: &mut Map, page: &mut Page) {
     };
     let main = val("class", format!("flex-1 min-h-0 w-full {main}"));
     page.patch("view", "middle", &[main]);
-    let info = match (map.has_info && !device::is_phone(), is_wide) {
+    let info = match (map.has_info && !device::is_phone("w"), is_wide) {
         (false, _) => "hidden",
         (_, true) => "w-[290px] h-full shrink-0",
         (_, false) => "w-full h-[45%] shrink-0 border-t border-line-faint",
@@ -253,7 +253,7 @@ fn bar(map: &Map) -> Vec<Part> {
     all.push(icon("copy", look, "Copy", unless(has_one)));
     all.push(share::button("do-share", has_one));
     let look = "sf:info.circle fd:dialog-information";
-    let is_shown = device::is_phone() && has_one;
+    let is_shown = device::is_phone("w") && has_one;
     let hidden = (!is_shown).then(|| flag("hidden"));
     all.push(icon("info", look, "Info", hidden.into_iter().collect()));
     all.push(Part::new("toolbar-item", "search", |id, page| {

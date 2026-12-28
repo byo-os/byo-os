@@ -486,6 +486,7 @@ impl WebApp {
 
     fn drop_window(&mut self, n: u64) {
         self.windows.retain(|(id, _)| *id != n);
+        byo_kit::device::forget(&format!("w-{n}"));
         self.page(|page| {
             page.remove("menu", &format!("menu-{n}"));
             page.remove("app-window", &format!("w-{n}"));
@@ -758,7 +759,7 @@ impl WebApp {
             "close" => self.close(n),
             "activate" => self.focus(n, seat),
             "configure" => {
-                byo_kit::device::configured(props);
+                byo_kit::device::configured(&format!("w-{n}"), props);
                 let size = number(props, "width").zip(number(props, "height"));
                 let is_full = get(props, "mode") == Some("fullscreen");
                 let is_small = has(props, "minimized");

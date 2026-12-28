@@ -34,6 +34,9 @@ Otherwise they remember by themselves, and begin with `default-value` or `defaul
 
 All of them can be used with [keys](#keys).
 
+Each object is on a phone or a desktop by itself, as an app can have one window on a phone and another on its monitor. The daemon knows it from `device` in
+`?expand`, and is asked again if that changes, such as when a window is [handed over](../DEVICES.md#handing-over). Apps don't have to say anything.
+
 On a [phone](../PHONES.md), `segmented` and `tabs` whose options don't fit next to each other are a button with a menu of them, like a
 `select`. The app gets the same `!change`.
 
@@ -253,7 +256,7 @@ People can also go back
 - with two fingers on a touchpad that move to the right. The page follows them. If nothing below the pointer can scroll
   sideways any further, that is about pages, and otherwise about what scrolls. A few pixels up or down at the start don't matter.
   Objects with `scroll` in their `events` have to answer `handled=false` for what they don't use.
-- with a finger on the screen, from the left edge of the view. On a [phone](../PHONES.md), it is from the left 24 px of the screen, wherever the
+- with a finger on the screen, from the left edge of the view. On a [phone](../PHONES.md), it is from the left 24 px of its screen, wherever the
   view is, and a mouse can do it, too,
 - with ⌘[ or Ctrl+[, if the focus is in it,
 - with the button at the side of a mouse.

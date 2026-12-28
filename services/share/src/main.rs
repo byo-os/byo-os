@@ -14,8 +14,10 @@ use std::sync::mpsc::{self, Sender};
 use std::time::{Duration, Instant};
 
 use byo::protocol::RequestKind;
+use byo::screens::{Screen, Screens};
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::device;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
@@ -29,7 +31,7 @@ use crate::sheet::{Item, Offer, Sheet, Stage, key_of, step};
 use crate::target::{Does, Target};
 
 /// Of others. Who has copied something is only there to know when ours isn't what would be pasted any more.
-const OBSERVED: [&str; 4] = ["application", "contacts", "clipboard", "appearance"];
+const OBSERVED: [&str; 4] = ["application", "contacts", "clipboard", "screen"];
 
 /// The domain of the settings, and what is in it
 const DOMAIN: &str = "share";
@@ -87,8 +89,9 @@ struct Share {
     data: PathBuf,
     /// Where files are that only exist to be shared
     cache: PathBuf,
+    /// The main one
     screen: (f64, f64),
-    is_phone: bool,
+    screens: Screens,
     sheets: BTreeMap<u64, Sheet>,
     /// By the object that an app has made
     numbers: HashMap<String, u64>,
@@ -141,7 +144,7 @@ impl Share {
             data,
             cache: content::folder(),
             screen: (1280.0, 800.0),
-            is_phone: false,
+            screens: Screens::default(),
             sheets: BTreeMap::new(),
             numbers: HashMap::new(),
             openers: HashMap::new(),
@@ -335,7 +338,10 @@ impl Share {
 
     // -- Sheets -------------------------------------------------------------
 
-    fn expand(&mut self, seq: u64, object: &str, props: Vec<Prop>) {
+    fn expand(&mut self, seq: u64, object: &str, mut props: Vec<Prop>) {
+        // On another device, someone still shares the same.
+        let is_phone = device::says_phone(&props);
+        props.retain(|p| p.key() != "device");
         let number = self.numbers.get(object).copied();
         let number = number.unwrap_or_else(|| {
             self.next += 1;
@@ -355,8 +361,10 @@ impl Share {
             sheet.current = None;
             self.openers.remove(&number);
         }
-        sheet.screen = self.screen;
-        sheet.is_phone = self.is_phone;
+        if sheet.on.is_none() {
+            sheet.screen = self.screen;
+            sheet.is_phone = is_phone;
+        }
         if is_new {
             sheet.guess_limit();
         }
@@ -388,15 +396,11 @@ impl Share {
         }
     }
 
-    fn set_phone(&mut self, look: &[Prop]) {
-        let is_phone = get(look, "device") == Some("phone");
-        if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
-            return;
-        }
-        for sheet in self.sheets.values_mut() {
-            (sheet.is_phone, sheet.screen) = (is_phone, self.screen);
-        }
-        self.refresh();
+    /// The screen that something is on. That only matters if there is a phone next to others.
+    fn screen_at(&self, [x, y, width, height]: [f64; 4]) -> Option<Screen> {
+        let has_phone = self.screens.len() > 1 && self.screens.iter().any(Screen::is_phone);
+        let screen = self.screens.at(x + width / 2.0, y + height / 2.0);
+        screen.filter(|_| has_phone).cloned()
     }
 
     /// Show the panel, now that we know where.
@@ -406,12 +410,23 @@ impl Share {
             let side = |name| of(name).unwrap_or(0.0);
             [x, y, side("width"), side("height")]
         });
+        let on = anchor.and_then(|a| self.screen_at(a));
         let Some(sheet) = self.sheets.get_mut(&number) else {
             return;
         };
-        let middle = (self.screen.1 - sheet.size().1) / 2.0;
-        sheet.anchor = anchor.or(Some([self.screen.0 / 2.0, middle, 0.0, 0.0]));
-        sheet.limit = self.screen.1 - 16.0;
+        let mut anchor = anchor;
+        if let Some(screen) = on {
+            let place = screen.place;
+            // What is on another screen counts from the corner of that one.
+            anchor = anchor.map(|[x, y, w, h]| [x - place.x, y - place.y, w, h]);
+            sheet.screen = (place.width, place.height);
+            sheet.is_phone = screen.is_phone();
+            sheet.on = Some(screen.id);
+        }
+        let screen = sheet.screen;
+        let middle = (screen.1 - sheet.size().1) / 2.0;
+        sheet.anchor = anchor.or(Some([screen.0 / 2.0, middle, 0.0, 0.0]));
+        sheet.limit = screen.1 - 16.0;
         sheet.since = Instant::now();
         let (body, seat) = (sheet.id("body"), sheet.seat.clone());
         self.update(number);
@@ -720,9 +735,14 @@ impl Share {
         let is_checked = get(props, "checked") == Some("true");
         match (part, kind) {
             ("window", "configure") => {
-                let most = byo_kit::props::number(props, "max-height").filter(|m| *m > 0.0);
-                if let (Some(sheet), Some(most)) = (self.sheets.get_mut(&number), most) {
-                    sheet.limit = most;
+                let of = |name| byo_kit::props::number(props, name).filter(|m| *m > 0.0);
+                if let Some(sheet) = self.sheets.get_mut(&number) {
+                    sheet.is_phone = device::says_phone(props);
+                    // It is as wide as the screen there.
+                    if let Some(width) = of("width").filter(|_| sheet.is_phone) {
+                        sheet.screen.0 = width;
+                    }
+                    sheet.limit = of("max-height").unwrap_or(sheet.limit);
                     self.update(number);
                 }
             }
@@ -862,14 +882,6 @@ impl Share {
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
                 self.someone_copied(&id, &props);
             }
-            Command::Upsert { kind, props, .. } if kind == "appearance" => {
-                self.set_phone(&props);
-            }
-            Command::Patch { kind, props, .. } if kind == "appearance" => {
-                if props.iter().any(|p| p.key() == "device") {
-                    self.set_phone(&props);
-                }
-            }
             Command::Destroy { kind, id } if kind == "share" => self.remove(&id),
             _ => {}
         }
@@ -889,6 +901,9 @@ impl Share {
                 };
                 let has_changed = commands.iter().any(is_ours);
                 self.tree.apply(&commands, str::to_owned, |_, _| ());
+                for command in &commands {
+                    self.screens.apply(command);
+                }
                 commands.into_iter().for_each(|c| self.command(c));
                 if has_changed {
                     self.refresh();

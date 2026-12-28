@@ -272,6 +272,32 @@ fn windows_of_a_phone_have_one_place() {
 }
 
 #[test]
+fn windows_go_from_a_phone_to_its_monitor_and_back() {
+    let mut t = start("docked");
+    let out = t.send(&format!(
+        "{APP} +appearance s:look
+         +screen c:big name=Monitor main +screen c:phone name=Phone device=phone
+         +space w:s1 number=1 name=\"Desktop 1\" screen=c:big shown
+         +space w:s2 number=2 name=Phone screen=c:phone shown
+         @window-info w:1 screen=c:phone device=phone space=2"
+    ));
+    has(&out, "+menu-item window-close ");
+    assert!(!out.contains("+menu-item window-max"), "{out}");
+    assert!(!out.contains("window-space"), "{out}");
+    assert!(!out.contains("window-screen-phone"), "{out}");
+    has(item(&out, "window-screen-big"), "label=\"Move to Monitor\"");
+    let out = t.send("!activate 0 window-screen-big seat=c:s");
+    has(&out, ".to-screen app-x:main to=c:big seat=c:s");
+    // Now it is on the monitor.
+    let out = t.send("@window-info w:1 screen=c:big ~device space=1");
+    has(&out, "+menu-item window-max ");
+    has(item(&out, "window-screen-phone"), "label=\"Move to Phone\"");
+    assert!(!out.contains("window-screen-big"), "{out}");
+    has(item(&out, "window-space-1"), "checked");
+    assert!(!out.contains("window-space-2"), "{out}");
+}
+
+#[test]
 fn window_knows_spaces_and_tabs() {
     let mut t = start("window");
     let out = t.send(&format!(

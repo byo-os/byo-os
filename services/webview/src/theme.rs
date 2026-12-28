@@ -6,7 +6,6 @@
 use std::sync::Arc;
 
 use byo::Prop;
-use byo_kit::device;
 use byo_kit::props::get;
 
 use crate::platform;
@@ -36,15 +35,11 @@ impl Default for Look {
 }
 
 impl Look {
-    /// From an `appearance`, a `theme` or a `skin`. `is_new` is for `+`, not `@`. [`device`] knows then whether this is a
-    /// phone.
+    /// From an `appearance`, a `theme` or a `skin`. `is_new` is for `+`, not `@`.
     pub fn learn(&mut self, kind: &str, id: &str, props: &[Prop], is_new: bool) {
         self.theme.learn(kind, id, props, is_new);
         if kind != "appearance" {
             return;
-        }
-        if is_new || props.iter().any(|p| p.key() == "device") {
-            device::set(get(props, "device") == Some("phone"));
         }
         if let Some(scheme) = get(props, "color-scheme") {
             self.is_dark = scheme != "light";

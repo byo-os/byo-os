@@ -249,7 +249,7 @@ daemon or the browser writes to stderr: "the hub: …" is about the connection, 
   `appearance`, which some themes have, the engine doesn't get to know the phase, and stops at the ends.
 - Where the system has no momentum of its own, which is everywhere but on a Mac, the engine goes on by itself after the fingers. There, it
   doesn't hear of `phase=momentum`, unless it doesn't know of fingers at all, with `overscroll=off`.
-- The engine only knows a mouse. What a finger does on the screen, and the mouse on a [phone](../PHONES.md), is made into one in `fingers.rs`, also for the browser:
+- The engine only knows a mouse. What a finger does on the screen, and the mouse on a [phone](../PHONES.md) (`device` in `?expand`), is made into one in `fingers.rs`, also for the browser:
   - Moving it scrolls, as the page has `touch-action=scroll`. The page hears nothing else of that finger, so it can't drag anything itself yet.
   - A short press is told once the finger is gone: `MouseDown` and `MouseUp` at once.
   - Holding it is the right button, with which the engine selects the word there. If the menu would be about text, it waits until the finger is gone,

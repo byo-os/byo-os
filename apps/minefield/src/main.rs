@@ -244,7 +244,7 @@ impl App {
     }
 
     fn layout(&self) -> Layout {
-        let least = match device::is_phone() {
+        let least = match device::is_phone("w") {
             true => layout::FINGER,
             false => layout::LEAST,
         };
@@ -516,7 +516,7 @@ impl App {
             return false;
         }
         let at = self.layout().hit(point);
-        let is_touch = device::is_finger(props) || get(props, "pointer-type") == Some("pen");
+        let is_touch = device::is_finger("w", props) || get(props, "pointer-type") == Some("pen");
         let held = number(props, "buttons").unwrap_or(0.0) as u32;
         let is_marking = has(props, "mod-ctrl") || has(props, "mod-meta");
         let action = match get(props, "button").unwrap_or("0") {
@@ -831,7 +831,7 @@ impl App {
                     let size = draw::size_props(size);
                     self.page(|page| page.patch("app-window", id, &size));
                 }
-                if device::configured(props) {
+                if id == "w" && device::configured("w", props) {
                     self.settle();
                     self.draw();
                 }

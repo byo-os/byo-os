@@ -202,7 +202,7 @@ fn held(app: &Meter) -> Part {
             page.view("held-all", "w-full flex-col p-1.5", |page| {
                 if app.held.is_empty() {
                     let class = "text-sm text-fg-muted text-center w-full p-4";
-                    let text = match device::is_phone() {
+                    let text = match device::is_phone("w") {
                         true => "Choose Hold to keep a color",
                         false => "Press Space to hold a color",
                     };

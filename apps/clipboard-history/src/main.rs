@@ -405,14 +405,14 @@ impl App {
             ("main", _) => return false,
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                device::configured(props);
+                device::configured("w", props);
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
                     self.page(|page| page.patch("app-window", id, &size));
                 }
             }
             // The keyboard would cover half of them there.
-            ("w", "activate") if device::is_phone() => {}
+            ("w", "activate") if device::is_phone("w") => {}
             ("w", "activate") => self.page(|page| page.focus("find", seat)),
             ("sure", "press") => {
                 if Answer::of(props).button == "clear" {

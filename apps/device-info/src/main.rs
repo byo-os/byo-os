@@ -417,7 +417,10 @@ impl App {
             ("loading", "cancel") => self.stop.store(true, Ordering::Relaxed),
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                byo_kit::device::configured(props);
+                // Rows have another height there.
+                if byo_kit::device::configured("w", props) {
+                    self.draw();
+                }
                 self.is_minimized = has(props, "minimized");
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];

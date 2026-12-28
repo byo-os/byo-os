@@ -380,7 +380,7 @@ impl Map {
                 self.page(|page| page.patch("character-view", "chars", &size));
                 self.draw();
             }
-            "info" if device::is_phone() => {
+            "info" if device::is_phone("w") => {
                 self.has_sheet = !self.has_sheet && self.chosen.is_some();
                 self.draw();
             }
@@ -434,7 +434,7 @@ impl Map {
             ("main", "activate") => self.open(),
             ("w", "close") => self.close(),
             ("w" | "details", "configure") => {
-                if id == "w" && device::configured(props) {
+                if id == "w" && device::configured("w", props) {
                     self.draw();
                 }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
@@ -454,7 +454,7 @@ impl Map {
                 self.draw();
             }
             // The keyboard would cover half of them there.
-            ("w", "activate") if device::is_phone() => {}
+            ("w", "activate") if device::is_phone("w") => {}
             ("w", "activate") => self.page(|page| page.focus("find", seat)),
             ("split", "back") => {
                 self.has_side = true;
@@ -511,7 +511,7 @@ impl Map {
                 }
             }
             // A tap
-            ("chars", "open") if device::is_phone() => {
+            ("chars", "open") if device::is_phone("w") => {
                 if let Some(code) = get(props, "code") {
                     self.choose(code);
                 }

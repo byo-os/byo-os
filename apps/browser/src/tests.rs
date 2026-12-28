@@ -1077,7 +1077,7 @@ fn on_a_phone() {
 fn pages_on_a_phone_hear_of_a_press_once_it_is_over() {
     let mut t = Test::new();
     t.go("example.org");
-    t.send("+appearance s:look device=phone");
+    t.send("!configure 0 w-1 width=390 height=844 mode=maximized device=phone");
     t.sent();
     let is_mouse = |(name, _): &(String, Value)| name == "view_enqueue_mouse_event";
     let out = t.send("!pointerdown 0 page-2 x=5 y=5 button=0 seat=c:s");
