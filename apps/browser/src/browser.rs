@@ -1328,12 +1328,8 @@ impl Browser {
                 self.draw_all();
             }
             "full" => {
-                let message = if self.at(n).is_some_and(|w| w.is_full) {
-                    "unfullscreen"
-                } else {
-                    "fullscreen"
-                };
-                self.page(|page| page.message(message, &format!("w-{n}"), &[]));
+                let is_full = self.at(n).is_some_and(|w| w.is_full);
+                self.page(|page| page.toggle_full(&format!("w-{n}"), is_full));
             }
             "toolbar" => {
                 let seat: Vec<Prop> = (!seat.is_empty())

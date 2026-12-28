@@ -1,7 +1,5 @@
 //! What the window looks like.
 
-use std::collections::HashMap;
-
 use byo::Prop;
 use byo_kit::form::{self, select_as_wide};
 use byo_kit::out::{flag, val};
@@ -55,7 +53,7 @@ const DISCONNECT: &str = "sf:scissors fd:edit-cut";
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     bar: Parts,
     all: Parts,
     cards: Parts,
@@ -74,20 +72,12 @@ pub fn window(page: &mut Page) {
         val("bar-height", "toolbar"),
     ];
     let body = [
-        val(
-            "class",
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
+        val("class", byo_kit::page::WINDOW),
         val("events", "keydown"),
         flag("focusable"),
         flag("autofocus"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";
@@ -137,8 +127,8 @@ impl Drawn {
             };
             [val("class", class)]
         };
-        self.patch("view", "simple", &look(!is_board), page);
-        self.patch("view", "board", &look(is_board), page);
+        self.sent.patch("view", "simple", &look(!is_board), page);
+        self.sent.patch("view", "board", &look(is_board), page);
         self.bar.update_in("toolbar", "bar-top", toolbar(app), page);
         self.titles.update_in("menu", "bar", titles(app), page);
         if is_board {
@@ -146,17 +136,11 @@ impl Drawn {
                 "relative w-full flex-1 shrink-0 min-h-[{:.0}px]",
                 app.board.height
             );
-            self.patch("view", "table", &[val("class", class)], page);
+            self.sent
+                .patch("view", "table", &[val("class", class)], page);
             self.cards.update("cards", cards(app), page);
         } else {
             self.all.update("all", mixer(app), page);
-        }
-    }
-
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
         }
     }
 }

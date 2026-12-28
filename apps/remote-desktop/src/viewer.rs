@@ -908,12 +908,8 @@ impl Viewer {
             "fit" => self.set_mode(Mode::Fit, env),
             "actual" => self.set_mode(Mode::Actual, env),
             "full" => {
-                let message = if self.is_full {
-                    "unfullscreen"
-                } else {
-                    "fullscreen"
-                };
-                self.page(env, |page| page.message(message, &window, &[]));
+                let is_full = self.is_full;
+                self.page(env, |page| page.toggle_full(&window, is_full));
             }
             "view-only" => {
                 self.release();

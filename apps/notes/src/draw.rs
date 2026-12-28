@@ -1,7 +1,5 @@
 //! What the window looks like.
 
-use std::collections::HashMap;
-
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
@@ -118,7 +116,7 @@ const FOR_DELETED: [Item; 3] = [
 pub struct Drawn {
     /// Which of the two lists there is space for
     panes: Option<Panes>,
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     bar: Parts,
     head: Parts,
     folders: Parts,
@@ -140,18 +138,10 @@ pub fn window(page: &mut Page) {
     ];
     // It can't have the focus itself, or a press on the toolbar would take that from the text.
     let body = [
-        val(
-            "class",
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
+        val("class", byo_kit::page::WINDOW),
         val("events", "keydown,resize"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
@@ -241,8 +231,10 @@ fn navigation(notes: Option<&Notes>) -> [Prop; 6] {
 impl Drawn {
     pub fn update(&mut self, notes: &Notes, page: &mut Page) {
         let path = notes.open.as_ref().map(|open| open.path.as_path());
-        self.patch("app-window", "w", &[titles::path(path)], page);
-        self.patch("navigation-view", "nav", &navigation(Some(notes)), page);
+        self.sent
+            .patch("app-window", "w", &[titles::path(path)], page);
+        self.sent
+            .patch("navigation-view", "nav", &navigation(Some(notes)), page);
         let panes = match notes.is_stepping() {
             true => Panes::of(notes.step == Step::Folders, notes.step != Step::Folders),
             false => Panes::Both,
@@ -251,29 +243,25 @@ impl Drawn {
             self.panes = Some(panes);
             split::show_below(page, panes);
         }
-        self.patch("navigation-view", "split", &lists(notes), page);
+        self.sent
+            .patch("navigation-view", "split", &lists(notes), page);
 
         let bar = split::with_toggle(toolbar(notes), panes);
         self.bar.update_in("toolbar", "bar-top", bar, page);
         self.folder_list(notes, page);
-        self.patch("view", "head", &[val("class", head_class(notes))], page);
+        self.sent
+            .patch("view", "head", &[val("class", head_class(notes))], page);
         self.head.update("head", head(notes), page);
         self.note_list(notes, page);
         self.paper.update("paper", paper(notes), page);
         self.titles.update_in("menu", "bar", titles(notes), page);
     }
 
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
-        }
-    }
-
     fn folder_list(&mut self, notes: &Notes, page: &mut Page) {
         let rows = notes.rows();
         let at = rows.iter().position(|r| r.place == notes.place);
-        self.patch("source-list", "folders", &list(rows.len(), at), page);
+        self.sent
+            .patch("source-list", "folders", &list(rows.len(), at), page);
         let range = notes.folder_range;
         let range = range.0.min(rows.len())..range.1.min(rows.len());
         let items = range.map(|i| folder(notes, i, &rows[i])).collect();
@@ -285,7 +273,7 @@ impl Drawn {
         let mut props = list(notes.shown.len(), notes.at()).to_vec();
         let has_place = shows_places(notes);
         props.push(val("item-height", if has_place { "74" } else { "56" }));
-        self.patch("list-view", "notes", &props, page);
+        self.sent.patch("list-view", "notes", &props, page);
         let count = notes.shown.len();
         let range = notes.note_range.0.min(count)..notes.note_range.1.min(count);
         let item = |i: usize| item(notes, i, &notes.store.notes[notes.shown[i]]);

@@ -1,6 +1,5 @@
 //! What the window looks like.
 
-use std::collections::HashMap;
 use std::path::Path;
 
 use byo::Prop;
@@ -143,7 +142,7 @@ const PLAY: &str = "sf:play.rectangle fd:media-playback-start";
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     /// The toolbar that is there, as each mode has its own
     bar: Option<&'static str>,
     tools: Parts,
@@ -241,19 +240,20 @@ fn navigation(app: Option<&App>) -> [Prop; 9] {
 impl Drawn {
     pub fn update(&mut self, app: &App, page: &mut Page) {
         let path = [titles::path(app.one_photo().map(|p| &*p.path))];
-        self.patch("app-window", "w", &path, page);
-        self.patch("navigation-view", "nav", &navigation(Some(app)), page);
+        self.sent.patch("app-window", "w", &path, page);
+        self.sent
+            .patch("navigation-view", "nav", &navigation(Some(app)), page);
         self.toolbar(app, page);
         let class = match app.is_bare && app.one.is_some() && app.editor.is_none() {
             true => "hidden",
             false => "w-full shrink-0 flex-col",
         };
-        self.patch("view", "top", &[val("class", class)], page);
+        self.sent.patch("view", "top", &[val("class", class)], page);
         let list = [
             val("count", app.sides.len().to_string()),
             val("selected", selected_side(app)),
         ];
-        self.patch("source-list", "places", &list, page);
+        self.sent.patch("source-list", "places", &list, page);
         let sides = (0..app.sides.len()).map(|i| side(app, i)).collect();
         self.sides.update_in("source-list", "places", sides, page);
         self.main(app, page);
@@ -276,13 +276,6 @@ impl Drawn {
 
     pub fn bar(&self) -> Option<&'static str> {
         self.bar
-    }
-
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
-        }
     }
 
     fn toolbar(&mut self, app: &App, page: &mut Page) {

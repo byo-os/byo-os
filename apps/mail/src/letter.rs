@@ -69,7 +69,7 @@ pub fn window(c: &Composer, page: &mut Page) {
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
     ];
-    let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::WINDOW;
     // Files can be dropped anywhere.
     let body = [val("class", class), val("events", "keydown,dragover")];
     let rest = [

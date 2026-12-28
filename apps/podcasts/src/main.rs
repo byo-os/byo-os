@@ -485,12 +485,8 @@ impl App {
                 self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]));
             }
             "full" => {
-                let message = if self.is_full {
-                    "unfullscreen"
-                } else {
-                    "fullscreen"
-                };
-                self.page(|page| page.message(message, "w", &[]));
+                let is_full = self.is_full;
+                self.page(|page| page.toggle_full("w", is_full));
             }
             _ => return false,
         }

@@ -122,10 +122,7 @@ pub fn window(page: &mut Page) {
         val("bar-height", "toolbar"),
     ];
     let body = [
-        val(
-            "class",
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
+        val("class", byo_kit::page::WINDOW),
         val("events", "keydown"),
         flag("focusable"),
     ];

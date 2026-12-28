@@ -997,12 +997,7 @@ impl Viewer {
             }
             "full" => {
                 let is_full = window.is_full;
-                let message = if is_full {
-                    "unfullscreen"
-                } else {
-                    "fullscreen"
-                };
-                self.page(|page| page.message(message, &format!("w{n}"), &[]));
+                self.page(|page| page.toggle_full(&format!("w{n}"), is_full));
             }
             "toolbar" => {
                 let seat = [val("seat", seat)];

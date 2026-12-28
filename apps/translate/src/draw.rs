@@ -67,18 +67,13 @@ pub fn window(page: &mut Page) {
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
     ];
-    let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::WINDOW;
     let body = [
         val("class", class),
         val("events", "keydown,resize"),
         flag("focusable"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 \

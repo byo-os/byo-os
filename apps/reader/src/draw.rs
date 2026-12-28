@@ -1,7 +1,5 @@
 //! What the main window looks like: feeds at the side, the articles of one, and one article, or the shelf with books.
 
-use std::collections::HashMap;
-
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
@@ -87,7 +85,7 @@ const ROW: usize = 84;
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     bar: Parts,
     places: Parts,
     top: Parts,
@@ -132,19 +130,11 @@ pub fn window(page: &mut Page) {
         val("bar-height", "toolbar"),
     ];
     let body = [
-        val(
-            "class",
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
+        val("class", byo_kit::page::WINDOW),
         val("events", "keydown,resize"),
         flag("focusable"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";
@@ -401,7 +391,7 @@ impl Drawn {
             app.step == Step::Side,
             "220",
         );
-        self.patch("navigation-view", "nav", &nav, page);
+        self.sent.patch("navigation-view", "nav", &nav, page);
         let source = app.shown.as_ref().and_then(|k| app.store.sub(&k.feed));
         let source = source.map_or("", |s| s.name());
         let inner = navigation(
@@ -410,7 +400,7 @@ impl Drawn {
             app.step < Step::Article,
             "320",
         );
-        self.patch("navigation-view", "inner", &inner, page);
+        self.sent.patch("navigation-view", "inner", &inner, page);
         self.bar.update_in("toolbar", "bar-top", toolbar(app), page);
 
         let places = places(app);
@@ -424,7 +414,7 @@ impl Drawn {
                 selected.map_or(String::new(), |i| i.to_string()),
             ),
         ];
-        self.patch("source-list", "places", &list, page);
+        self.sent.patch("source-list", "places", &list, page);
         let rows = places
             .iter()
             .enumerate()
@@ -439,7 +429,7 @@ impl Drawn {
             } else {
                 "w-full h-full flex-col"
             };
-            self.patch("view", id, &[val("class", class)], page);
+            self.sent.patch("view", id, &[val("class", class)], page);
         }
         match is_books {
             true => self.shelf(app, page),
@@ -462,7 +452,7 @@ impl Drawn {
         } else {
             Prop::remove("refreshing")
         });
-        self.patch("list-view", "articles", &list, page);
+        self.sent.patch("list-view", "articles", &list, page);
         let count = app.list.len();
         let range = app.range.0.min(count)..app.range.1.min(count);
         let rows = range.filter_map(|i| row(app, i, &app.list[i])).collect();
@@ -540,13 +530,6 @@ impl Drawn {
             });
         });
         self.shelf.update("books", vec![grid], page);
-    }
-
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
-        }
     }
 }
 

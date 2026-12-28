@@ -1377,12 +1377,8 @@ impl App {
     }
 
     fn toggle_full(&self) {
-        let what = if self.is_full {
-            "unfullscreen"
-        } else {
-            "fullscreen"
-        };
-        self.page(|page| page.message(what, "w", &[]));
+        let is_full = self.is_full;
+        self.page(|page| page.toggle_full("w", is_full));
     }
 
     fn ask_for_file(&mut self, id: &str, title: &str, filters: &str, parent: &str) {

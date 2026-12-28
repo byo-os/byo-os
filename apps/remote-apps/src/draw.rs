@@ -1,7 +1,5 @@
 //! What the window looks like.
 
-use std::collections::HashMap;
-
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
@@ -57,7 +55,7 @@ const UNKNOWN: &str = "sf:app fd:application-x-executable";
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     bar: Parts,
     sides: Parts,
     page: Parts,
@@ -75,18 +73,13 @@ pub fn window(page: &mut Page) {
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
     ];
-    let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::WINDOW;
     let body = [
         val("class", class),
         val("events", "keydown,resize"),
         flag("focusable"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
@@ -130,7 +123,8 @@ fn navigation(app: Option<&App>) -> [Prop; 8] {
 
 impl Drawn {
     pub fn update(&mut self, app: &App, page: &mut Page) {
-        self.patch("navigation-view", "nav", &navigation(Some(app)), page);
+        self.sent
+            .patch("navigation-view", "nav", &navigation(Some(app)), page);
         self.bar.update_in("toolbar", "bar-top", toolbar(app), page);
         let list = [
             val("count", app.computers.len().to_string()),
@@ -139,20 +133,13 @@ impl Drawn {
                 app.at().map_or(String::new(), |i| i.to_string()),
             ),
         ];
-        self.patch("source-list", "computers", &list, page);
+        self.sent.patch("source-list", "computers", &list, page);
         let sides = app.computers.iter().enumerate();
         let sides = sides.map(|(i, computer)| side(i, computer)).collect();
         self.sides
             .update_in("source-list", "computers", sides, page);
         self.page.update("all", content(app), page);
         self.titles.update_in("menu", "bar", titles(app), page);
-    }
-
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
-        }
     }
 }
 

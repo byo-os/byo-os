@@ -1,7 +1,5 @@
 //! What the window looks like.
 
-use std::collections::HashMap;
-
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
@@ -169,7 +167,7 @@ pub const ICONS: [(&str, &str); 18] = [
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     bar: Parts,
     sides: Parts,
     head: Parts,
@@ -192,18 +190,10 @@ pub fn window(page: &mut Page) {
         val("bar-height", "toolbar"),
     ];
     let body = [
-        val(
-            "class",
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
+        val("class", byo_kit::page::WINDOW),
         val("events", "keydown,resize"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
@@ -323,26 +313,29 @@ fn pages(reminders: &Reminders) -> &'static str {
 
 impl Drawn {
     pub fn update(&mut self, reminders: &Reminders, page: &mut Page) {
-        self.patch("navigation-view", "nav", &navigation(Some(reminders)), page);
+        self.sent
+            .patch("navigation-view", "nav", &navigation(Some(reminders)), page);
         // It is above the list otherwise.
         let title = match reminders.is_stepping() {
             true => title_of_place(reminders),
             false => "",
         };
         let pages = [val("panes", pages(reminders)), val("title", title)];
-        self.patch("navigation-view", "pages", &pages, page);
+        self.sent.patch("navigation-view", "pages", &pages, page);
         // The title is in the toolbar if there isn't space for everything.
         let (head_class, entry_class) = match reminders.is_stepping() {
             true => ("hidden", ENTRY_ALONE),
             false => (HEAD, ENTRY),
         };
-        self.patch("view", "head", &[val("class", head_class)], page);
-        self.patch("view", "entry", &[val("class", entry_class)], page);
+        self.sent
+            .patch("view", "head", &[val("class", head_class)], page);
+        self.sent
+            .patch("view", "entry", &[val("class", entry_class)], page);
         let info = match reminders.is_stepping() {
             true => INFO.to_owned(),
             false => format!("{INFO} bg-raised rounded-br-concentric"),
         };
-        self.patch("view", "info", &[val("class", info)], page);
+        self.sent.patch("view", "info", &[val("class", info)], page);
 
         self.bar
             .update_in("toolbar", "bar-top", toolbar(reminders), page);
@@ -357,18 +350,12 @@ impl Drawn {
             .update_in("menu", "bar", titles(reminders), page);
     }
 
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
-        }
-    }
-
     fn side_list(&mut self, reminders: &Reminders, page: &mut Page) {
         let sides = reminders.sides();
         let here = Side::Place(reminders.place.clone());
         let at = sides.iter().position(|s| *s == here);
-        self.patch("source-list", "places", &list(sides.len(), at), page);
+        self.sent
+            .patch("source-list", "places", &list(sides.len(), at), page);
         let range = reminders.side_range;
         let range = range.0.min(sides.len())..range.1.min(sides.len());
         let items = range.map(|i| side(reminders, i, &sides[i])).collect();
@@ -377,7 +364,8 @@ impl Drawn {
 
     fn todo_list(&mut self, reminders: &Reminders, page: &mut Page) {
         let count = reminders.rows.len();
-        self.patch("list-view", "todos", &list(count, reminders.at()), page);
+        self.sent
+            .patch("list-view", "todos", &list(count, reminders.at()), page);
         let range = reminders.range.0.min(count)..reminders.range.1.min(count);
         let items = range.map(|i| row(reminders, i)).collect();
         self.todos.update_in("list-view", "todos", items, page);

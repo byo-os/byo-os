@@ -515,12 +515,8 @@ impl Agenda {
             "week" => self.show(Mode::Week),
             "month" => self.show(Mode::Month),
             "full" => {
-                let message = if self.is_full {
-                    "unfullscreen"
-                } else {
-                    "fullscreen"
-                };
-                self.page(|page| page.message(message, "w", &[]));
+                let is_full = self.is_full;
+                self.page(|page| page.toggle_full("w", is_full));
             }
             "find" => self.page(|page| page.focus("find", seat)),
             "calendars" => {

@@ -1,7 +1,5 @@
 //! What the window looks like.
 
-use std::collections::HashMap;
-
 use byo::Prop;
 use byo_kit::letters::Sections;
 use byo_kit::out::{flag, val};
@@ -117,7 +115,7 @@ pub const FOR_ENTRY: [Item; 2] = [("openvalue", "Open", ""), ("copyvalue", "Copy
 pub struct Drawn {
     /// Which of the two lists there is space for
     panes: Option<Panes>,
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     bar: Parts,
     places: Parts,
     head: Parts,
@@ -138,18 +136,10 @@ pub fn window(page: &mut Page) {
         val("bar-height", "toolbar"),
     ];
     let body = [
-        val(
-            "class",
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
+        val("class", byo_kit::page::WINDOW),
         val("events", "keydown,resize"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
@@ -259,7 +249,8 @@ fn navigation(contacts: Option<&Contacts>) -> [Prop; 6] {
 
 impl Drawn {
     pub fn update(&mut self, contacts: &Contacts, page: &mut Page) {
-        self.patch("navigation-view", "nav", &navigation(Some(contacts)), page);
+        self.sent
+            .patch("navigation-view", "nav", &navigation(Some(contacts)), page);
         let panes = match contacts.is_stepping() {
             true => Panes::of(contacts.step == Step::Groups, contacts.step != Step::Groups),
             false => Panes::Both,
@@ -268,23 +259,18 @@ impl Drawn {
             self.panes = Some(panes);
             split::show_below(page, panes);
         }
-        self.patch("navigation-view", "split", &lists(contacts), page);
+        self.sent
+            .patch("navigation-view", "split", &lists(contacts), page);
 
         let bar = split::with_toggle(toolbar(contacts), panes);
         self.bar.update_in("toolbar", "bar-top", bar, page);
         self.place_list(contacts, page);
-        self.patch("view", "head", &[val("class", head_class(contacts))], page);
+        self.sent
+            .patch("view", "head", &[val("class", head_class(contacts))], page);
         self.head.update("head", head(contacts), page);
         self.people_list(contacts, page);
         self.card.update("paper", vec![paper(contacts)], page);
         self.titles.update_in("menu", "bar", titles(contacts), page);
-    }
-
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
-        }
     }
 
     fn place_list(&mut self, contacts: &Contacts, page: &mut Page) {
@@ -292,7 +278,8 @@ impl Drawn {
         let here = Side::Place(contacts.place.clone());
         let at = sides.iter().position(|s| *s == here);
         let at = at.map_or(String::new(), |i| i.to_string());
-        self.patch("source-list", "places", &list(sides.len(), at), page);
+        self.sent
+            .patch("source-list", "places", &list(sides.len(), at), page);
         let range = contacts.side_range;
         let range = range.0.min(sides.len())..range.1.min(sides.len());
         let items = range.map(|i| side(contacts, i, &sides[i])).collect();
@@ -310,7 +297,7 @@ impl Drawn {
         }
         let [count_of, selected] = list(count, selected);
         let props = [count_of, selected, sections.prop(count)];
-        self.patch("list-view", "people", &props, page);
+        self.sent.patch("list-view", "people", &props, page);
         let range = contacts.range.0.min(count)..contacts.range.1.min(count);
         let items = range.map(|i| row(contacts, i)).collect();
         self.people.update_in("list-view", "people", items, page);

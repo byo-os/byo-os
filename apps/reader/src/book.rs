@@ -857,12 +857,8 @@ impl App {
                 self.page(|page| page.put("file-dialog", &format!("{window}-export"), &props));
             }
             "fullscreen" => {
-                let message = if book.is_full {
-                    "unfullscreen"
-                } else {
-                    "fullscreen"
-                };
-                self.page(|page| page.message(message, &window, &[]));
+                let is_full = book.is_full;
+                self.page(|page| page.toggle_full(&window, is_full));
             }
             _ => {
                 if let Some(color) = name.strip_prefix("highlight-") {
@@ -1190,18 +1186,11 @@ fn draw_window(book: &BookWindow, page: &mut Page) {
         val("bar-height", "toolbar"),
     ];
     let body = [
-        val(
-            "class",
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
+        val("class", byo_kit::page::WINDOW),
         val("events", "keydown"),
         flag("focusable"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", &book.window(), &window, |page| {
         page.put_with("view", &id("body"), &body, |page| {
             let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0 border-b border-line-faint";

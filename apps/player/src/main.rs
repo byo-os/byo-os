@@ -322,12 +322,8 @@ impl Player {
             "subtitles" => set("subtitles", "next"),
             "no-subtitles" => set("subtitles", "no"),
             "full" => {
-                let message = if self.is_full {
-                    "unfullscreen"
-                } else {
-                    "fullscreen"
-                };
-                self.page(|page| page.message(message, "w", &[]));
+                let is_full = self.is_full;
+                self.page(|page| page.toggle_full("w", is_full));
             }
             "size" => {
                 if self.is_full {

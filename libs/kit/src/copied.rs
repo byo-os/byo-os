@@ -11,6 +11,15 @@ use crate::props::get;
 
 const TYPES: [&str; 2] = [TEXT, "text/plain"];
 
+/// The answer to a `?paste` with these props of something that is only text, such as what someone drags
+pub fn give(text: &str, props: &[Prop]) -> Vec<Prop> {
+    let wanted = get(props, "type").unwrap_or("*/*");
+    match mime::choose(&TYPES, wanted) {
+        Some(kind) => vec![val("type", kind), val("text", text)],
+        None => vec![val("error", "no-such-type")],
+    }
+}
+
 #[derive(Default)]
 pub struct Copied {
     count: u64,
@@ -53,11 +62,7 @@ impl Copied {
         if kind != "paste" {
             return None;
         }
-        let wanted = get(props, "type").unwrap_or("*/*");
-        Some(match mime::choose(&TYPES, wanted) {
-            Some(kind) => vec![val("type", kind), val("text", &**text)],
-            None => vec![val("error", "no-such-type")],
-        })
+        Some(give(text, props))
     }
 }
 

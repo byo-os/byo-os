@@ -1,7 +1,5 @@
 //! What the main window looks like.
 
-use std::collections::HashMap;
-
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
@@ -115,7 +113,7 @@ pub const FOR_PLACE: [Item; 2] = [("sync", "Get New Mail", ""), ("empty", "Empty
 pub struct Drawn {
     /// Which of the two lists there is space for
     panes: Option<Panes>,
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     bar: Parts,
     places: Parts,
     head: Parts,
@@ -142,14 +140,9 @@ pub fn window(page: &mut Page) {
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
     ];
-    let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::WINDOW;
     let body = [val("class", class), val("events", "keydown,resize")];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
@@ -252,7 +245,8 @@ fn navigation(mail: Option<&Mail>) -> [Prop; 6] {
 
 impl Drawn {
     pub fn update(&mut self, mail: &Mail, page: &mut Page) {
-        self.patch("navigation-view", "nav", &navigation(Some(mail)), page);
+        self.sent
+            .patch("navigation-view", "nav", &navigation(Some(mail)), page);
         let panes = match mail.is_stepping() {
             true => Panes::of(mail.step == Step::Places, mail.step != Step::Places),
             false => Panes::Both,
@@ -261,12 +255,14 @@ impl Drawn {
             self.panes = Some(panes);
             split::show_below(page, panes);
         }
-        self.patch("navigation-view", "split", &lists(mail), page);
+        self.sent
+            .patch("navigation-view", "split", &lists(mail), page);
 
         let bar = split::with_toggle(toolbar(mail), panes);
         self.bar.update_in("toolbar", "bar-top", bar, page);
         self.place_list(mail, page);
-        self.patch("view", "head", &[val("class", head_class(mail))], page);
+        self.sent
+            .patch("view", "head", &[val("class", head_class(mail))], page);
         self.head.update("head", head(mail), page);
         self.mail_list(mail, page);
         self.empty.update("empty", nothing(mail), page);
@@ -276,19 +272,13 @@ impl Drawn {
         self.titles.update_in("menu", "bar", titles(mail), page);
     }
 
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
-        }
-    }
-
     fn place_list(&mut self, mail: &Mail, page: &mut Page) {
         let sides = mail.sides();
         let here = Side::Place(mail.place.clone());
         let at = sides.iter().position(|s| *s == here);
         let at = at.map_or(String::new(), |i| i.to_string());
-        self.patch("source-list", "places", &list(sides.len(), at), page);
+        self.sent
+            .patch("source-list", "places", &list(sides.len(), at), page);
         let range = mail.side_range;
         let range = range.0.min(sides.len())..range.1.min(sides.len());
         let items = range.map(|i| side(mail, i, &sides[i])).collect();
@@ -300,7 +290,7 @@ impl Drawn {
         let selected = words::show_ranges(&mail.at());
         let mut props = list(count, selected).to_vec();
         props.push(swipe(mail));
-        self.patch("list-view", "rows", &props, page);
+        self.sent.patch("list-view", "rows", &props, page);
         let range = mail.range.0.min(count)..mail.range.1.min(count);
         let items = range.map(|i| row(mail, i)).collect();
         self.rows.update_in("list-view", "rows", items, page);

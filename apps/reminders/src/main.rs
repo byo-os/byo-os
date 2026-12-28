@@ -1166,11 +1166,7 @@ impl Reminders {
         let Some(todo) = own.and_then(|id| self.todo(id)) else {
             return vec![val("error", "failed")];
         };
-        let wanted = get(props, "type").unwrap_or("*/*");
-        match byo::mime::choose(&[TEXT], wanted) {
-            Some(kind) => vec![val("type", kind), val("text", &*todo.title)],
-            None => vec![val("error", "no-such-type")],
-        }
+        byo_kit::copied::give(&todo.title, props)
     }
 
     // -- What people do ---------------------------------------------------------
@@ -1298,11 +1294,8 @@ impl Reminders {
                 self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]));
             }
             "full" => {
-                let message = match self.is_full {
-                    true => "unfullscreen",
-                    false => "fullscreen",
-                };
-                self.page(|page| page.message(message, "w", &[]));
+                let is_full = self.is_full;
+                self.page(|page| page.toggle_full("w", is_full));
             }
             _ => return false,
         }

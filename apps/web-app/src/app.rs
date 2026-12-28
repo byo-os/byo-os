@@ -609,12 +609,8 @@ impl WebApp {
                 return true;
             }
             "full" => {
-                let message = if window.is_full {
-                    "unfullscreen"
-                } else {
-                    "fullscreen"
-                };
-                self.page(|page| page.message(message, &format!("w-{n}"), &[]));
+                let is_full = window.is_full;
+                self.page(|page| page.toggle_full(&format!("w-{n}"), is_full));
                 return true;
             }
             "find-next" => ("next", Vec::new()),

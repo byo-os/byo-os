@@ -1209,11 +1209,7 @@ impl Editor {
             "full" => {
                 let id = format!("w{}", tab.window);
                 let is_full = self.windows.get(&tab.window).is_some_and(|w| w.is_full);
-                let message = match is_full {
-                    true => "unfullscreen",
-                    false => "fullscreen",
-                };
-                self.page(|page| page.message(message, &id, &[]));
+                self.page(|page| page.toggle_full(&id, is_full));
             }
             _ => return false,
         }

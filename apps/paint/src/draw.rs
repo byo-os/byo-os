@@ -47,7 +47,7 @@ pub fn window(n: u64, window: &Window, page: &mut Page) {
         val("bar-height", "toolbar"),
     ];
     page.put_with("app-window", &format!("w{n}"), &props, |page| {
-        let class = "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+        let class = byo_kit::page::WINDOW;
         let body = [
             val("class", class),
             val("events", "keydown, dragover capture"),

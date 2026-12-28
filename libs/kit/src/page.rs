@@ -1,7 +1,22 @@
 //! Commands that are being written, as a program would write a page.
 
+use std::collections::HashMap;
+
 use byo::Prop;
 use byo::emitter::Emitter;
+
+/// The class of all that is in a window with a toolbar at the top
+pub const WINDOW: &str =
+    "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+
+/// The props of what is below that toolbar, which the buttons of the window are no longer on top of
+pub fn below_toolbar() -> [Prop; 3] {
+    [
+        val("class", "w-full flex-1 min-h-0 flex-col"),
+        val("safe-area", "0 inherit inherit"),
+        val("safe-corners", "0 0 inherit inherit"),
+    ]
+}
 
 /// What is in a sheet or dialog that apps draw themselves: the heading, the text, and the buttons at the end
 pub const SHEET: &str =
@@ -13,6 +28,19 @@ pub const SHEET_TITLE: &str =
 
 use crate::out::{SharedOut, flag, val};
 use crate::props::get;
+
+/// The props that objects had when they were patched last, to only send what is different
+#[derive(Debug, Default)]
+pub struct Sent(HashMap<String, Vec<Prop>>);
+
+impl Sent {
+    pub fn patch<I>(&mut self, kind: &str, id: &str, props: &[Prop], page: &mut Page<I>) {
+        if self.0.get(id).is_none_or(|old| old != props) {
+            page.patch(kind, id, props);
+            self.0.insert(id.to_owned(), props.to_vec());
+        }
+    }
+}
 
 /// `icons` is whatever a program needs besides to draw something.
 #[derive(Default)]
@@ -86,6 +114,15 @@ impl<I> Page<I> {
             let size = [val("width", width), val("height", height)];
             self.patch("app-window", window, &size);
         }
+    }
+
+    /// Make a window fill the screen, or no longer if `is_full`.
+    pub fn toggle_full(&mut self, window: &str, is_full: bool) {
+        let message = match is_full {
+            true => "unfullscreen",
+            false => "fullscreen",
+        };
+        self.message(message, window, &[]);
     }
 
     pub fn remove(&mut self, kind: &str, id: &str) {

@@ -1,7 +1,6 @@
 //! What the window looks like: the places at the side, what plays at the bottom, and room for two pages. What is on
 //! those is in `pages.rs`.
 
-use std::collections::HashMap;
 use std::path::PathBuf;
 
 use byo::Prop;
@@ -54,7 +53,7 @@ impl Numbers {
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
-    props: HashMap<&'static str, Vec<Prop>>,
+    sent: byo_kit::page::Sent,
     bar: Parts,
     sides: Parts,
     foot: Parts,
@@ -89,19 +88,11 @@ pub fn window(page: &mut Page) {
         val("bar-height", "toolbar"),
     ];
     let body = [
-        val(
-            "class",
-            "w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
+        val("class", byo_kit::page::WINDOW),
         val("events", "keydown,resize"),
         flag("focusable"),
     ];
-    let rest = [
-        val("class", "w-full flex-1 min-h-0 flex-col"),
-        // The toolbar is below the buttons of the window already.
-        val("safe-area", "0 inherit inherit"),
-        val("safe-corners", "0 0 inherit inherit"),
-    ];
+    let rest = byo_kit::page::below_toolbar();
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class =
@@ -304,7 +295,8 @@ impl Drawn {
     }
 
     pub fn update(&mut self, app: &App, page: &mut Page) {
-        self.patch("navigation-view", "nav", &navigation(Some(app)), page);
+        self.sent
+            .patch("navigation-view", "nav", &navigation(Some(app)), page);
         self.bar.update_in("toolbar", "bar-top", toolbar(app), page);
         let sides = sides(app);
         let place_of = |view: &View| match view {
@@ -324,14 +316,14 @@ impl Drawn {
             val("count", sides.len().to_string()),
             val("selected", at.map_or(String::new(), |i| i.to_string())),
         ];
-        self.patch("source-list", "places", &list, page);
+        self.sent.patch("source-list", "places", &list, page);
         self.sides.update_in("source-list", "places", sides, page);
         self.pages(app, page);
         let area = match app.now {
             Some(_) => val("safe-area", ABOVE_BAR),
             None => Prop::remove("safe-area"),
         };
-        self.patch("view", "stage", &[area], page);
+        self.sent.patch("view", "stage", &[area], page);
         let foot = app.now.iter().map(|now| foot(app, now)).collect();
         self.foot.update("foot", foot, page);
         if app.has_sheet {
@@ -391,13 +383,6 @@ impl Drawn {
         if self.steps != steps {
             page.patch("navigation-view", &format!("steps{n}"), &steps);
             self.steps = steps;
-        }
-    }
-
-    fn patch(&mut self, kind: &str, id: &'static str, props: &[Prop], page: &mut Page) {
-        if self.props.get(id).is_none_or(|old| old != props) {
-            page.patch(kind, id, props);
-            self.props.insert(id, props.to_vec());
         }
     }
 }

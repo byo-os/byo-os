@@ -1159,11 +1159,8 @@ impl App {
                 self.page(|page| page.message("customize", &format!("bar{n}"), &props));
             }
             "full" => {
-                let message = match window.is_full {
-                    true => "unfullscreen",
-                    false => "fullscreen",
-                };
-                self.page(|page| page.message(message, &format!("w{n}"), &[]));
+                let is_full = window.is_full;
+                self.page(|page| page.toggle_full(&format!("w{n}"), is_full));
             }
             _ => return false,
         }
