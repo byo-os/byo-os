@@ -653,6 +653,20 @@ fn the_dock_goes_to_the_screen_where_someone_pushes() {
     has(&out, "-view edge-on-dp-1");
 }
 
+#[test]
+fn small_windows_go_with_the_dock() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800");
+    t.send(
+        "+screen c:dp-1 x=0 y=0 width=1000 height=800 scale=1 main
+        +screen c:dp-2 x=1000 y=0 width=1000 height=800 scale=1",
+    );
+    t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 minimized");
+    // What is over them is somewhere else, although it is at the same place there.
+    let out = t.send("!pointerdown 0 edge-on-dp-2");
+    has(&out, "+view cover-");
+}
+
 impl<F: Fn() -> String> Test<F> {
     /// What it does when nobody has done anything for a second
     fn later(&mut self) -> String {

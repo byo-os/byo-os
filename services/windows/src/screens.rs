@@ -234,6 +234,10 @@ impl Daemon {
                 false => em.untap("view!pointerdown"),
             })?;
         }
+        // Its background is where the screen was.
+        if let Some(seat) = self.overview.as_ref().map(|o| o.seat.clone()) {
+            self.cancel_overview(&seat)?;
+        }
         Ok(true)
     }
 

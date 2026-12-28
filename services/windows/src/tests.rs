@@ -3268,3 +3268,29 @@ fn sheets_fit_on_a_smaller_screen() {
 
 /// Windows on a phone
 mod phone;
+
+#[test]
+fn windows_that_go_while_all_are_shown() {
+    let mut t = Test::new();
+    for id in ["a", "b", "c"] {
+        t.open(id, "width=600 height=500 x=100 y=136 app-id=x.y");
+    }
+    // Those of one app, whose newest window is closed
+    t.0.open_overview(Some("app:c".into()), "c:s").unwrap();
+    t.send("-app-window app:c");
+    let app = |t: &Test| t.0.overview.as_ref().unwrap().app.clone();
+    assert_eq!(app(&t).as_deref(), Some("app:b"));
+    t.send("-app-window app:b -app-window app:a");
+    assert_eq!(app(&t), None);
+}
+
+#[test]
+fn a_window_that_is_dragged_stays_there_in_the_overview() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=500 x=100 y=136");
+    t.pointer("pointerdown", "app_-a-bar", 300, 120);
+    t.pointer("pointermove", "app_-a-bar", 340, 160);
+    assert!(!t.0.drags.is_empty());
+    t.send("!activate 0 w:show-all seat=c:s");
+    assert!(t.0.drags.is_empty());
+}

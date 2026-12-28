@@ -1119,6 +1119,10 @@ impl Daemon {
         self.land(id)?;
         self.fly_home(id);
         self.leave_full(id);
+        // The overview of an app is about its other windows then.
+        let same = (self.overview.as_ref())
+            .filter(|o| o.app.as_deref() == Some(id))
+            .map(|_| self.same_app(id));
         let Some(window) = self.windows.remove(id) else {
             return Ok(());
         };
@@ -1136,6 +1140,12 @@ impl Daemon {
         }
         if let Some(overview) = &mut self.overview {
             overview.let_go(id);
+            if let Some(same) = same {
+                overview.app = same.into_iter().rfind(|w| w != id);
+            }
+        }
+        if self.swipe.as_ref().is_some_and(|s| s.window == id) {
+            self.release_swipe(false)?;
         }
         let state = format!("{}-state", window.prefix);
         Emitter::new(&mut self.out).frame(|em| em.destroy("state", &state))?;

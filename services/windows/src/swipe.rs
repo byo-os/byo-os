@@ -30,6 +30,8 @@ enum Way {
 
 #[derive(Debug)]
 pub struct Swipe {
+    /// The one with the bar
+    pub window: String,
     seat: String,
     from: Point,
     pointer: Point,
@@ -82,6 +84,7 @@ impl Daemon {
         let mut track = Track::default();
         track.add(Instant::now(), at);
         self.swipe = Some(Swipe {
+            window: id.to_owned(),
             seat: seat.to_owned(),
             from: at,
             pointer: at,
@@ -143,7 +146,7 @@ impl Daemon {
     }
 
     /// The finger is gone. If `is_done` is false, something else has taken it away.
-    fn release_swipe(&mut self, is_done: bool) -> io::Result<()> {
+    pub fn release_swipe(&mut self, is_done: bool) -> io::Result<()> {
         let Some(swipe) = self.swipe.take() else {
             return Ok(());
         };

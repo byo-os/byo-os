@@ -241,6 +241,7 @@ pub struct Cover {
     pub area: Area,
     pub icon: String,
     moved: (f64, f64),
+    screen: Option<String>,
 }
 
 /// Something in the dock, in the order in which it is there
@@ -669,6 +670,7 @@ impl Launcher {
                 area: *area,
                 icon: icon.unwrap_or_default().to_owned(),
                 moved: (x, y),
+                screen: self.place.on.id().map(str::to_owned),
             };
             covers.insert(*number, cover);
         }

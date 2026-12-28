@@ -523,6 +523,10 @@ impl Daemon {
     }
 
     pub fn wake(&mut self, now: Instant) -> io::Result<()> {
+        // Everything was drawn after the last commands.
+        if self.next_wake().is_none_or(|at| at > now) {
+            return Ok(());
+        }
         let is_due = |at: Option<Instant>| at.is_some_and(|at| at <= now);
         let mut changed = Vec::new();
         for (id, window) in &mut self.windows {

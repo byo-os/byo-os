@@ -48,7 +48,7 @@ const PAUSE: Duration = Duration::from_millis(200);
 
 #[derive(Debug, Default)]
 pub struct Overview {
-    seat: String,
+    pub seat: String,
     /// Only the windows of the app that this one is from
     pub app: Option<String>,
     /// A finger is about to open it, and has come this far, from 0 to 1.
@@ -293,6 +293,11 @@ impl Daemon {
     /// Show all windows, or those of the app that one is from.
     pub fn open_overview(&mut self, app: Option<String>, seat: &str) -> io::Result<()> {
         self.end_swipe();
+        // What someone drags stays where it is, as its window doesn't hear when the button is released.
+        for seat in self.drags.keys().cloned().collect::<Vec<_>>() {
+            self.end_snap(&seat)?;
+            self.drop(&seat)?;
+        }
         let was_there = self.overview.is_some();
         let was_open = self.is_overview_open();
         self.overview = Some(Overview {
