@@ -13,10 +13,10 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::events::EventSubscriptionSet;
 use byo::protocol::{EventKind, Prop};
+use byo_kit::spelling::Spelling;
 
 use crate::edit::{Editor, SpanKind};
 use crate::rich::{BOLD, Block, CODE, ITALIC, Look, STRIKE, UNDERLINE};
-use crate::spelling::Spelling;
 use crate::verb::{Habit, Keys};
 use crate::vim::Vim;
 use crate::{flag, prop};

@@ -200,14 +200,15 @@ impl Spelling {
         }
     }
 
-    #[cfg(test)]
+    /// With a dictionary that isn't in a file, for tests
     pub fn with(aff: &str, dic: &str) -> Self {
         let spelling = Self::default();
-        let language = Language {
-            dictionary: Dictionary::new(aff, dic).unwrap(),
+        let language = Dictionary::new(aff, dic).ok().map(|dictionary| Language {
+            dictionary,
             scripts: vec![0],
-        };
-        spelling.languages.borrow().set(vec![language]).ok();
+        });
+        let languages = language.into_iter().collect();
+        spelling.languages.borrow().set(languages).ok();
         spelling
     }
 

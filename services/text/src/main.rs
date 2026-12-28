@@ -11,7 +11,6 @@ mod html;
 mod menu;
 mod rich;
 mod speech;
-mod spelling;
 mod verb;
 mod vim;
 mod writing;
@@ -28,13 +27,14 @@ use byo::parser::parse;
 use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind, ResponseKind};
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
+use byo_kit::spelling::Spelling;
+use byo_kit::text_tools::{OBSERVED, TextTools};
 
 use crate::actions::Actions;
 use crate::edit::{Composition, Step, parse_spans};
 use crate::field::{Field, SearchSign, id_prefix};
 use crate::menu::Menu;
 use crate::speech::Speech;
-use crate::spelling::Spelling;
 use crate::verb::{Keys, Verb};
 use crate::vim::{Copied, Input, Register};
 use crate::writing::Tools;
@@ -180,8 +180,8 @@ struct Daemon {
     actions: Vec<Actions>,
     next_actions: u64,
     tools: Tools,
-    /// The object that looks up words, if `byo-dictionary` is there
-    dictionary: Option<String>,
+    /// What there is for its text
+    helpers: TextTools,
     speech: Speech,
 }
 
@@ -281,7 +281,7 @@ impl Daemon {
             actions: Vec::new(),
             next_actions: 0,
             tools: Tools::default(),
-            dictionary: None,
+            helpers: TextTools::default(),
             speech: Speech::default(),
         }
     }
@@ -315,27 +315,22 @@ impl Daemon {
             Command::Destroy { kind, .. } if kind == "key-bindings" => {
                 self.set_keys(Keys::default())
             }
-            Command::Upsert { kind, id, props } if kind == "writing-tools" => {
-                self.set_tools(&id, &props);
+            // They say themselves whether they are there. Only our services can make such objects.
+            Command::Upsert { kind, id, props } if OBSERVED.contains(&&*kind) => {
+                self.helpers.learn(&kind, &id, &props, true);
                 Ok(())
             }
-            Command::Destroy { kind, id } if kind == "writing-tools" => {
-                self.set_tools(&id, &[]);
+            Command::Patch { kind, id, props } if OBSERVED.contains(&&*kind) => {
+                self.helpers.learn(&kind, &id, &props, false);
                 Ok(())
             }
-            Command::Upsert { kind, id, .. } if kind == "dictionary" => {
-                self.dictionary = Some(id.to_string());
-                Ok(())
-            }
-            Command::Destroy { kind, .. } if kind == "dictionary" => {
-                self.dictionary = None;
-                Ok(())
-            }
-            Command::Upsert { kind, id, props } if kind == "speech" || kind == "dictation" => {
-                self.set_speech(&kind, &id, Some(&props))
-            }
-            Command::Destroy { kind, id } if kind == "speech" || kind == "dictation" => {
-                self.set_speech(&kind, &id, None)
+            Command::Destroy { kind, id } if OBSERVED.contains(&&*kind) => {
+                self.helpers.forget(&kind, &id);
+                match self.helpers.reader() {
+                    Some(_) => Ok(()),
+                    // It won't say any more where it is.
+                    None => self.end_speaking(),
+                }
             }
             // Someone has copied something elsewhere.
             Command::Upsert { kind, id, props } if kind == "clipboard" => {

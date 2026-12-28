@@ -4,8 +4,8 @@ use std::io;
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::text_tools::Can;
 
-use crate::speech::Can;
 use crate::verb::{STANDARD, Verb};
 use crate::{Daemon, prop};
 
@@ -37,7 +37,7 @@ impl Daemon {
             Verb::Delete { .. } => can_change && has_selected,
             _ => has_text,
         };
-        let [on, off] = self.speech.standards(Can {
+        let [on, off] = self.helpers.standards(Can {
             speak: has_text && !is_secret,
             has_selected,
             dictate: can_change && !is_secret,

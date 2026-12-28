@@ -13,6 +13,7 @@ use byo_kit::props::{get, has, number};
 use crate::asks::Ask;
 use crate::cards;
 use crate::extension::Role;
+use crate::fingers::Fingers;
 use crate::frames::Frames;
 use crate::launch::Launch;
 use crate::place::Place;
@@ -225,6 +226,12 @@ pub struct View {
     pub has_dialog: bool,
     /// Who has the focus here
     pub seat: Option<String>,
+    /// That seat only has it for something that is on top of others.
+    pub is_over: bool,
+    /// The last `app-actions` for it
+    pub said_actions: Vec<Prop>,
+    /// Where someone last pressed, or let go
+    pub pointer: Option<(f64, f64)>,
     /// The last page that wasn't opened, as it isn't in the scope
     pub refused: String,
     pub trouble: Option<Trouble>,
@@ -236,6 +243,7 @@ pub struct View {
     pub told_bar: Option<(u64, serde_json::Value)>,
     /// What was pressed is for the window, so the page doesn't hear about the rest of it.
     pub is_for_window: bool,
+    pub fingers: Fingers,
     /// What the next page of it gets
     pub launch: Option<Launch>,
     press: Option<(Instant, (f64, f64), i32)>,
@@ -256,14 +264,14 @@ impl View {
         self.edits().contains(&name)
     }
 
-    /// The props of the `app-actions` while a seat has the focus here, see `DESKTOP.md`
-    pub fn actions(&self, seat: &str, is_over: bool) -> Vec<Prop> {
-        let mut props = vec![
-            val("for", &*self.id),
-            val("names", self.edits().join(" ")),
-            val("seat", seat),
-        ];
-        props.extend(is_over.then(|| flag("over")));
+    /// The props of the `app-actions` while a seat has the focus here, see `DESKTOP.md`. `more` and `off` are about
+    /// speech: what is possible now, and what isn't.
+    pub fn actions(&self, seat: &str, [more, off]: [Vec<&str>; 2]) -> Vec<Prop> {
+        let names = [self.edits(), more.as_slice()].concat();
+        let mut props = vec![val("for", &*self.id), val("names", names.join(" "))];
+        props.extend((!off.is_empty()).then(|| val("disabled", off.join(" "))));
+        props.push(val("seat", seat));
+        props.extend(self.is_over.then(|| flag("over")));
         props
     }
 
@@ -301,12 +309,16 @@ impl View {
             is_awake: false,
             has_dialog: false,
             seat: None,
+            is_over: false,
+            said_actions: Vec::new(),
+            pointer: None,
             refused: String::new(),
             trouble: None,
             port: None,
             places: None,
             told_bar: None,
             is_for_window: false,
+            fingers: Fingers::default(),
             launch: None,
             press: None,
             parts: Parts::default(),

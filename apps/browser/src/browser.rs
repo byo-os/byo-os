@@ -16,6 +16,7 @@ use byo_kit::share;
 use byo_web_app::fetch::Found;
 use byo_web_app::store::Store;
 use byo_webview::url::Url;
+use byo_webview::words::{Do, Here, Words};
 
 use crate::asks::Ask;
 use crate::bridge::{News, Said, What};
@@ -105,6 +106,8 @@ enum Asked {
     Entries(u64, String),
     Secret(u64, String),
     Opened(Option<u64>),
+    /// What the writing tools have made, with the number that [`Words`] knows
+    Write(u64),
 }
 
 struct Copy {
@@ -182,6 +185,8 @@ pub struct Browser {
     is_quitting: bool,
     is_changed: bool,
     player: Option<byo_kit::out::Image>,
+    /// Looking up what is in pages, reading it aloud and so on
+    pub words: Words,
     pub now: fn() -> i64,
 }
 
@@ -216,6 +221,7 @@ impl Browser {
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Browser", &settings::CARDS);
         settings.start(&out);
+        let words = Words::new(out.clone(), client.clone());
         Self {
             out,
             settings,
@@ -256,6 +262,7 @@ impl Browser {
             is_quitting: false,
             is_changed: false,
             player: None,
+            words,
             now,
         }
     }
@@ -359,6 +366,8 @@ impl Browser {
     pub fn lost(&mut self) {
         self.engine = None;
         self.pressed.clear();
+        self.words.forget_hub(0);
+        self.tabs.keys().for_each(|t| self.words.forget(*t));
         let now = Instant::now();
         self.crashes
             .retain(|c| now.duration_since(*c) < Duration::from_secs(60));
@@ -805,6 +814,7 @@ impl Browser {
         let Some(tab) = self.tabs.remove(&t) else {
             return;
         };
+        self.words.close(t);
         if let Some(view) = tab.view {
             self.tell("destroy_view", record! { view_id: view });
         }
@@ -1341,10 +1351,70 @@ impl Browser {
                 let Some(t) = front else {
                     return false;
                 };
+                if self.choose_words(t, name, seat, false) {
+                    return true;
+                }
                 return self.act_on(t, name, seat);
             }
         }
         true
+    }
+
+    // What can be done with the text of a page, see `words.rs` of `byo-webview`
+
+    pub fn here(&self, t: u64, seat: &str) -> Option<Here> {
+        let tab = self.tabs.get(&t).filter(|tab| tab.view.is_some())?;
+        Some(Here {
+            t,
+            seat: seat.to_owned(),
+            window: Some(format!("w-{}", tab.window)),
+            can_change: tab.takes_text(),
+            is_private: self.at(tab.window).is_some_and(|w| w.is_private),
+            ime: tab.ime.clone().unwrap_or(Value::Empty),
+        })
+    }
+
+    fn carry_out(&mut self, t: u64, all: Vec<Do>, seat: &str) {
+        for one in all {
+            match one {
+                Do::Page(name, values) => self.view(t, name, values),
+                Do::Write(number, place, props) => {
+                    self.request("write", &place, &props, Asked::Write(number));
+                }
+                Do::Copy(text) => {
+                    let items = vec![(exchange::PLAIN.to_owned(), text.into_bytes())];
+                    self.copy(items, false, seat);
+                }
+            }
+        }
+    }
+
+    /// Something of a menu that is about the text. Returns whether it is known. `is_context` is for the menu of the
+    /// right button.
+    fn choose_words(&mut self, t: u64, name: &str, seat: &str, is_context: bool) -> bool {
+        let Some(here) = self.here(t, seat) else {
+            return false;
+        };
+        let Some(all) = self.words.chosen(&here, name, is_context) else {
+            return false;
+        };
+        if !is_context {
+            self.put_spot_at_text(t);
+        }
+        self.carry_out(t, all, seat);
+        true
+    }
+
+    /// Where the caret is, or else where something was selected
+    fn put_spot_at_text(&self, t: u64) {
+        let Some(tab) = self.tabs.get(&t) else {
+            return;
+        };
+        match tab.pointer {
+            _ if tab.takes_text() => self.put_spot_at_caret(t),
+            Some((x, y)) => self.put_spot(t, x, y, 1.0, 1.0),
+            None => self.put_spot(t, 0.0, 0.0, 1.0, 1.0),
+        }
     }
 
     /// Something for the page itself
@@ -1759,6 +1829,13 @@ impl Browser {
     fn answered(&mut self, asked: Asked, props: &[Prop]) {
         let error = get(props, "error");
         match asked {
+            Asked::Write(number) => {
+                let page = self.words.page_of(number);
+                if let Some(here) = page.and_then(|(t, seat)| self.here(t, &seat)) {
+                    let all = self.words.written(&here, number, props);
+                    self.carry_out(here.t, all, &here.seat);
+                }
+            }
             Asked::Place(n, name) => {
                 let side = |name| number(props, name).unwrap_or(0.0);
                 let (x, width) = (side("x"), side("width"));
@@ -1980,6 +2057,13 @@ impl Browser {
                     record! { view_id: value.get("new_view_id").id() },
                 ),
                 None => self.refuse(view, name, value),
+            }
+            return;
+        }
+        // There is only one engine.
+        if let Some(answer) = self.words.spell(0, name, value) {
+            if let Some((message, values)) = answer {
+                self.tell(message, values);
             }
             return;
         }
@@ -2268,8 +2352,13 @@ impl Browser {
                             &crate::cards::input(takes_text, is_secret),
                         )
                     });
+                    // The engine shows the menu before it says what is typed in the field that was pressed.
+                    let about = self.tabs.get(&t).and_then(|tab| tab.about.as_ref());
+                    if about.is_some_and(|about| about.get("is_editable").flag()) {
+                        self.show_context(t);
+                    }
                 }
-                if before != after {
+                if before != after || old != (takes_text, is_secret) {
                     self.draw(n);
                 }
                 self.go_on_filling(t);
@@ -2391,6 +2480,7 @@ impl Browser {
             "view_web_content_crashed" => {
                 tab.asks.clear();
                 tab.is_loading = false;
+                self.words.forget(t);
                 self.wonder(t, Ask::Crashed);
             }
             "view_request_file_picker" => self.pick_files(t, value),
@@ -2439,6 +2529,12 @@ impl Browser {
             "view_activate_tab" => self.choose(n, t),
             "view_activate_tab_and_window" => self.show(t),
             "view_close" | "view_discard" => self.drop_tab(t),
+            "view_selected_text" => {
+                if let Some(here) = self.here(t, "") {
+                    let all = self.words.selected(&here, value);
+                    self.carry_out(t, all, "");
+                }
+            }
             "view_restore_window" => {
                 self.page(|page| page.message("activate", &format!("w-{n}"), &[]))
             }
@@ -2676,10 +2772,23 @@ impl Browser {
             return;
         };
         tab.about = Some(request.clone());
+        self.show_context(t);
+    }
+
+    fn show_context(&mut self, t: u64) {
+        let about = self.tabs.get(&t).and_then(|tab| tab.about.clone());
+        let Some((request, here)) = about.zip(self.here(t, "")) else {
+            return;
+        };
+        let tab = self.tabs.get_mut(&t);
+        if tab.is_some_and(|tab| tab.fingers.delays(&request)) {
+            return;
+        }
+        let words = self.words.menu(&here, &request);
         let at = [val("at", format!("spot-{t}"))];
         self.page(|page| {
             page.put_with("popup", &format!("context-{t}"), &at, |page| {
-                draw::context(self, t, request, page)
+                draw::context(self, t, &request, &words, page)
             })
         });
     }
@@ -2705,6 +2814,9 @@ impl Browser {
         let Some(about) = self.tabs.get(&t).and_then(|tab| tab.about.clone()) else {
             return false;
         };
+        if self.choose_words(t, name, seat, true) {
+            return true;
+        }
         let (link, thing) = (about.get("link_navigation"), about.get("navigation"));
         let new = |navigation: &Value| record! { navigation: navigation.inner().clone(), activate_tab: "No" };
         let media = |action: &str| record! { action: action };
@@ -2994,6 +3106,36 @@ impl Browser {
 
     /// Returns the answer to an event of a page.
     fn page_event(&mut self, t: u64, kind: &str, props: &[Prop]) -> Vec<Prop> {
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return vec![val("handled", "false")];
+        };
+        let Some(outcome) = tab.fingers.follow(kind, props) else {
+            return match kind {
+                "pointercancel" => self.mouse_event(t, "pointerup", &keys::cancelled(props), None),
+                _ => self.mouse_event(t, kind, props, None),
+            };
+        };
+        // A finger is made into a mouse for the page.
+        for step in outcome.steps {
+            self.mouse_event(t, step.kind, &step.props, step.count);
+        }
+        if outcome.shows_menu {
+            self.show_context(t);
+        }
+        let mut answer = vec![val("handled", "true")];
+        answer.extend(outcome.captures.then(|| flag("capture")));
+        answer
+    }
+
+    /// What someone does in a page, besides what fingers mean. `clicks` is how many presses in a row this is, if that is
+    /// known.
+    fn mouse_event(
+        &mut self,
+        t: u64,
+        kind: &str,
+        props: &[Prop],
+        clicks: Option<i32>,
+    ) -> Vec<Prop> {
         let handled = |is: bool| vec![val("handled", is.to_string())];
         let ratio = self.ratio(t);
         let Some(tab) = self.tabs.get_mut(&t) else {
@@ -3004,14 +3146,6 @@ impl Browser {
             tab.touched = Some(Instant::now());
         }
         let seat = get(props, "seat").unwrap_or_default().to_owned();
-        let away;
-        let (kind, props) = match kind {
-            "pointercancel" => {
-                away = keys::cancelled(props);
-                ("pointerup", away.as_slice())
-            }
-            _ => (kind, props),
-        };
         let mouse = match kind {
             "pointerdown" => "MouseDown",
             "pointerup" => "MouseUp",
@@ -3019,13 +3153,15 @@ impl Browser {
             "pointerleave" => "MouseLeave",
             "keydown" | "keyup" => return handled(self.key(t, kind, props)),
             "scroll" => {
-                let id = self.id();
                 let is_elastic = !self.look.theme.has_hard_ends();
-                self.view(
-                    t,
-                    "view_enqueue_mouse_event",
-                    record! { input_id: id, event: keys::wheel(props, ratio, is_elastic) },
-                );
+                if tab.fingers.is_news(props, is_elastic) {
+                    let id = self.id();
+                    self.view(
+                        t,
+                        "view_enqueue_mouse_event",
+                        record! { input_id: id, event: keys::wheel(props, ratio, is_elastic) },
+                    );
+                }
                 let by = number(props, "delta-y").unwrap_or(0.0);
                 if self.window(n).is_some_and(|w| w.has_scrolled(by)) {
                     self.draw(n);
@@ -3087,12 +3223,20 @@ impl Browser {
             }
             _ => return handled(false),
         };
-        let clicks = match kind {
+        let clicks = clicks.unwrap_or_else(|| match kind {
             "pointerdown" => tab.count(props, Instant::now()),
             "pointerup" => tab.press.map_or(1, |(.., count)| count),
             _ => 0,
-        };
+        });
+        if matches!(kind, "pointerdown" | "pointerup") {
+            tab.pointer = number(props, "x").zip(number(props, "y"));
+        }
         if kind == "pointerdown" {
+            if number(props, "button") == Some(2.0)
+                && let Some(here) = self.here(t, &seat)
+            {
+                self.words.pressed(&here);
+            }
             let is_addressing = self.at(n).is_some_and(|w| w.is_addressing);
             if is_addressing {
                 self.leave_address(n);
@@ -3135,6 +3279,9 @@ impl Browser {
             self.draw_all();
             return handled(true);
         }
+        if self.words.setting(id, props) {
+            return handled(true);
+        }
         match (id, kind) {
             ("main", _) => return handled(self.app_event(kind, props, seat)),
             ("player", _) => {
@@ -3169,6 +3316,10 @@ impl Browser {
         let Some((name, n)) = split(id) else {
             return handled(false);
         };
+        if let Some(all) = self.words.event(name, n, kind, props) {
+            self.carry_out(n, all, seat);
+            return handled(true);
+        }
         if name.starts_with("tab-") {
             return handled(self.tab_event(n, kind, props, seat));
         }
@@ -3674,6 +3825,9 @@ impl Browser {
 
     /// An object of someone else
     fn observed(&mut self, kind: &str, id: &str, props: &[Prop], is_new: bool) {
+        if self.words.learn(kind, id, props, is_new) {
+            return self.draw_all();
+        }
         match kind {
             // There are many of these, so pages only hear about them in `wear`.
             "appearance" | "theme" | "skin" => self.look.learn(kind, id, props, is_new),
@@ -3747,12 +3901,14 @@ impl Browser {
                     .first()
                     .map(|t| t.rsplit(':').next().unwrap_or_default().to_owned())
                     .unwrap_or_default();
+                if let ("text-context", Some(("page", t))) = (kind.as_str(), split(&target)) {
+                    return self.text_context(t, seq, get(&props, "seat").unwrap_or_default());
+                }
                 let answer = match (kind.as_str(), split(&target)) {
                     ("paste", _) => match self.copies.iter().find(|c| c.id == target) {
                         Some(copy) => exchange::paste(&copy.items, &props),
                         None => vec![val("error", "failed")],
                     },
-                    ("text-context", Some(("page", t))) => self.text_context(t),
                     _ => vec![val("error", "unhandled")],
                 };
                 self.out
@@ -3774,29 +3930,25 @@ impl Browser {
                 "skin" => self.look.theme.forget(&kind, &id),
                 "clipboard" => self.others.retain(|o| *o.id != *id),
                 "opener" => self.opener = None,
+                _ if self.words.forget_tool(&kind, &id) => self.draw_all(),
                 _ => {}
             },
             _ => {}
         }
     }
 
-    /// What is around the caret, for input methods
-    fn text_context(&self, t: u64) -> Vec<Prop> {
-        let Some(tab) = self
-            .tabs
-            .get(&t)
-            .filter(|tab| tab.takes_text() && !tab.is_secret())
-        else {
-            return vec![val("error", "unhandled")];
+    /// What is around the caret, for input methods, and what is selected, for dictionaries
+    fn text_context(&mut self, t: u64, seq: u64, seat: &str) {
+        let here = self.here(t, seat);
+        if here.is_some() {
+            self.put_spot_at_text(t);
+        }
+        let answer = match here.map(|here| self.words.context(&here, seq)) {
+            Some(Ok(answer)) => answer,
+            Some(Err(all)) => return self.carry_out(t, all, seat),
+            None => vec![val("error", "unhandled")],
         };
-        self.put_spot_at_caret(t);
-        let ime = tab.ime.as_ref().unwrap_or(&Value::Empty);
-        let text = |name: &str| ime.get(name).text();
-        vec![
-            val("before", text("text_before_cursor")),
-            val("selected", ""),
-            val("after", text("text_after_cursor")),
-            val("caret", format!("{}:spot-{t}", self.client)),
-        ]
+        self.out
+            .batch(|em| em.response("text-context", seq, &answer));
     }
 }

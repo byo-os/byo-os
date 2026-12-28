@@ -7,10 +7,13 @@ license.workspace = true
 [dependencies]
 byo.workspace = true
 base64 = "0.22"
+encoding_rs = "0.8"
 image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"] }
 jiff = "0.2"
 resvg = { version = "0.51", default-features = false }
 rustix = { version = "1", features = ["fs", "process"] }
+spellbook = "0.4.2"
 toml.workspace = true
 tracing.workspace = true
 ttf-parser = "0.25"
+unicode-segmentation = "1.12"

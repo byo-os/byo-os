@@ -636,6 +636,69 @@ fn everything_has_its_own_id() {
 }
 
 #[test]
+fn what_is_selected() {
+    let mut t = Test::new();
+    t.send(
+        "+writing-tools a:writing available languages=German +dictionary d:all +speech s:main \
+         +dictation l:main",
+    );
+    t.go("a.org");
+    let out = t.hear(
+        "view_state_changed",
+        says("https://a.org/", "A", true, false),
+    );
+    for part in [
+        "menu-look-up-1 label=\"Look Up Selection\"",
+        "menu-write-proofread-1",
+        "menu-speak-1 label=\"Start Speaking\" standard=speak",
+        "menu-dictate-1",
+    ] {
+        assert!(out.contains(part), "{part}: {out}");
+    }
+    let request = |is_editable: bool| {
+        let request = record! {
+            kind: "Page", is_editable: is_editable, selected_text: Some("dogs"),
+            widget_position: record! { x: 2, y: 4 },
+        };
+        record! { view_id: VIEW, request: request }
+    };
+    let out = t.hear("view_request_context_menu", request(false));
+    assert!(
+        out.contains("Look Up “dogs”") && out.contains("Search the Web for “dogs”"),
+        "{out}"
+    );
+    let out = t.hear("view_request_context_menu", request(true));
+    assert!(out.contains("ctx-write-proofread-2"), "{out}");
+    t.sent();
+    let out = t.send("!activate 0 menu-write-summarize-1 seat=c:s");
+    // The page doesn't hear what for.
+    assert!(!out.contains("?write"), "{out}");
+    let number = t.got("view_request_selected_text").get("request_id").id();
+    let text = Some(b"dogs".to_vec());
+    let value = record! { view_id: VIEW, request_id: number, text: text };
+    let out = t.hear("view_selected_text", value);
+    assert!(
+        out.contains("a:writing action=summarize text=dogs seat=c:s can-replace at=app:spot-2"),
+        "{out}"
+    );
+
+    // Nothing of a password is for anyone.
+    let out = t.hear(
+        "view_state_changed",
+        says("https://a.org/", "A", true, true),
+    );
+    assert!(!out.contains("+menu-item menu-writing-1"), "{out}");
+    let out = t.hear("view_request_context_menu", request(true));
+    assert!(
+        !out.contains("ctx-writing-2") && !out.contains("ctx-speak-2"),
+        "{out}"
+    );
+    t.sent();
+    t.send("!activate 1 menu-write-summarize-1 seat=c:s");
+    assert!(t.sent().is_empty());
+}
+
+#[test]
 fn a_website_becomes_an_app() {
     use byo_web_app::{fetch, manifest, store::Store};
     use byo_webview::url::Url;
@@ -1008,6 +1071,22 @@ fn on_a_phone() {
     let out = t.send("!configure 1 w-1 width=900 height=600 mode=floating");
     assert!(out.contains("-view foot-1"), "{out}");
     assert!(out.contains("+toolbar-item where-to-1"), "{out}");
+}
+
+#[test]
+fn pages_on_a_phone_hear_of_a_press_once_it_is_over() {
+    let mut t = Test::new();
+    t.go("example.org");
+    t.send("+appearance s:look device=phone");
+    t.sent();
+    let is_mouse = |(name, _): &(String, Value)| name == "view_enqueue_mouse_event";
+    let out = t.send("!pointerdown 0 page-2 x=5 y=5 button=0 seat=c:s");
+    assert!(!out.contains("capture"), "{out}");
+    t.send("!pointercancel 0 page-2 x=5 y=5");
+    assert!(!t.sent().iter().any(is_mouse));
+    t.send("!pointerdown 1 page-2 x=5 y=5 button=0 seat=c:s");
+    t.send("!pointerup 0 page-2 x=6 y=5 button=0 seat=c:s");
+    assert_eq!(t.sent().iter().filter(|s| is_mouse(s)).count(), 2);
 }
 
 #[test]

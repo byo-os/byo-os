@@ -61,7 +61,7 @@ The engine doesn't tell us about manifests. So when someone chooses that, and on
 | `icons`                                         | The best one. Those that are `maskable` are cut to our shape, small ones are put on a square |
 | `start_url`, `scope`, `id`                      | Only on the same website. Without a `scope`, it is the folder of the start page |
 | `display`, `display_override`                   | `standalone`, `minimal-ui` (buttons to go back, forward and load again) and `fullscreen`. Everything else is `minimal-ui`, as such a website may have no way back of its own. With `window-controls-overlay`, the page fills the window |
-| `theme_color`, `background_color`               | The top of the window, and what is there until the page is. Only as `#rrggbb` and the like |
+| `theme_color`, `background_color`               | The top of the window, and what is there until the page is. Only as `#rrggbb` and the like. While everything is dark, a light color doesn't count, unless the page says that it is for that: `<meta name="theme-color" media="(prefers-color-scheme: dark)" …>` |
 | `shortcuts`                                     | Actions of the app                                                             |
 | `file_handlers`                                 | The app can open files of these types. The page gets them in `launchQueue`, to read |
 | `protocol_handlers`                             | It can open `web+…` addresses, and `mailto:`, `tel:`, `sms:`, `geo:`, `im:`, `irc:`, `ircs:`, `magnet:`, `matrix:`, `webcal:` and `xmpp:` |
@@ -117,6 +117,8 @@ What doesn't work, as the engine has nothing for it, or doesn't tell us:
 - **Keys** go to the page first, and to the menus if it doesn't want them, except for a few like ⌘T, ⌘W and ⌘L that no page can
   keep. With `key-bindings style=mac`, ⌘ does what Control does elsewhere.
 - **Text** comes as `textinput` and `composition`, so input methods work. Pages answer `?text-context`, but not for passwords.
+- **What is selected** can be looked up, shared, read aloud and rewritten, and the spelling in fields is checked, as in every
+  [`web-view`](../../services/webview/WEBVIEW.md#text-in-pages). Private windows have no Writing Tools.
 - **Passwords** are those of `byo-passwords`. *Edit › Fill Password…* offers what is saved for the website, and only types into a
   field for passwords of the same website, also if the page has changed in the meantime. Nothing is filled in by itself. The
   engine doesn't say in which frame a field is, though: on a page that shows another website in a frame, such as an ad, look at
@@ -163,5 +165,5 @@ what they are called, and does what it is told.
 
 ## What is missing
 
-Extensions of others, passkeys, printing, picture-in-picture, translation, asking for the location, checking the spelling in pages,
+Extensions of others, passkeys, printing, picture-in-picture, translation, asking for the location,
 and dropping files on them.

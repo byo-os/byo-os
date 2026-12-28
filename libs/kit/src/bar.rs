@@ -7,7 +7,7 @@ use crate::objects::{Object, is, text};
 use crate::out::val;
 
 /// Items of the standard Edit menu that apps can have themselves, see `DESKTOP.md`
-const EDIT: [&str; 12] = [
+const EDIT: [&str; 15] = [
     "undo",
     "redo",
     "cut",
@@ -20,6 +20,9 @@ const EDIT: [&str; 12] = [
     "find-next",
     "find-previous",
     "replace",
+    "speak",
+    "stop-speaking",
+    "dictate",
 ];
 
 /// The same for the tabs in the menu Window
@@ -31,6 +34,10 @@ const TABS: [&str; 5] = [
     "merge-windows",
 ];
 
+/// What the menu with the name of the app has. Apps can have these in File, too, which is where one sees them if there
+/// is no such menu, and nowhere else.
+const APP: [&str; 3] = ["about", "settings", "quit"];
+
 /// The props of a title in the menu bar of an app. Edit, Window and Help are the standard ones, which the
 /// items of the app are added to.
 pub fn title(label: &str) -> Vec<Prop> {
@@ -41,9 +48,11 @@ pub fn title(label: &str) -> Vec<Prop> {
     props
 }
 
-/// The prop of an item in the menu `title` that takes the place of a standard one with that name
+/// The prop of an item in the menu `title` that takes the place of a standard one with that name, or is in the menu of
+/// the app anyway
 pub fn standard(title: &str, name: &str) -> Option<Prop> {
     let names = match title {
+        _ if APP.contains(&name) => &APP[..],
         "Edit" => &EDIT[..],
         "Window" => &TABS[..],
         _ => &[],
@@ -140,8 +149,60 @@ pub fn items<'a>(tree: &'a ObjectTree, menu: &Object) -> Vec<&'a Object> {
         let from = tree.get(&whole(text(item, "from"), item));
         let others = from.map(of).unwrap_or_default().into_iter();
         // What has taken the place of a standard one is there already.
-        all.extend(others.filter(|i| !is(i, "standard") && text(i, "type") != "items"));
+        let is_there = |i: &Object| is(i, "standard") && role(i).is_none();
+        all.extend(others.filter(|i| !is_there(i) && text(i, "type") != "items"));
     }
+    all
+}
+
+/// Which of `about`, `settings` and `quit` an item is. The names of `byo-menus` and of `standard` count first, then keys
+/// that mean the same everywhere.
+pub fn role(item: &Object) -> Option<&'static str> {
+    let name = match text(item, "standard") {
+        "" => item.id.rsplit(':').next().unwrap_or_default(),
+        standard => standard,
+    };
+    let name = name.strip_prefix("app-").unwrap_or(name);
+    let known = APP.into_iter().find(|own| *own == name);
+    known.or(match text(item, "shortcut") {
+        "Ctrl+," | "Super+," => Some("settings"),
+        "Ctrl+Q" | "Super+Q" => Some("quit"),
+        _ => None,
+    })
+}
+
+/// The menu with the name of the app that is shown next to `menu`, if that is one of the same menu bar or in one
+fn app_menu<'a>(tree: &'a ObjectTree, menu: &Object) -> Option<&'a Object> {
+    let mut top = tree.get(&menu.id)?;
+    while let Some(outer) = top.parent.as_ref().and_then(|p| tree.get(p)) {
+        top = outer;
+    }
+    if top.kind.as_type() != Some("menu") {
+        return None;
+    }
+    let client = |id: &str| id.split_once(':').map(|(client, _)| client.to_owned());
+    // The desktop has one, too.
+    let is_beside = |app: &&Object| {
+        let target = whole(text(app, "window"), app);
+        match is(top, "window") {
+            true => all(text(top, "window"), top).any(|id| id == target),
+            false => is(top, "app-id") || is(top, "bar") && client(&top.id) == client(&target),
+        }
+    };
+    let mut menus = tree.objects_of_type("menu").into_iter();
+    menus.find(|m| text(m, "standard") == "app" && m.id != top.id && is_beside(m))
+}
+
+/// The items of a menu that are shown while the menu with the name of the app is next to it: without Settings, Quit and
+/// About, if that has them.
+pub fn items_beside_app<'a>(tree: &'a ObjectTree, menu: &Object) -> Vec<&'a Object> {
+    let mut all = items(tree, menu);
+    let Some(app) = app_menu(tree, menu) else {
+        return all;
+    };
+    let theirs: Vec<_> = items(tree, app).into_iter().filter_map(role).collect();
+    let is_there = |i: &Object| role(i).is_some_and(|r| theirs.contains(&r));
+    all.retain(|i| !i.children.is_empty() || !is_there(i));
     all
 }
 
@@ -272,6 +333,52 @@ mod tests {
         let both = format!("{all} +menu a:bar2 window=v {{ +menu-item a:game label=Game }}");
         assert_eq!(ids(&both, "a:v"), ["a:game"]);
         assert_eq!(ids(&both, "a:w"), ["a:file"]);
+    }
+
+    #[test]
+    fn settings_are_there_once() {
+        let file = "{ +menu-item a:file label=File {
+                +menu-item a:new label=New
+                +menu-item a:prefs label=Settings… shortcut='Ctrl+,'
+                +menu-item a:end label=Exit standard=quit
+                +menu-item a:about label=About { +menu-item a:deep label=Deep }
+            } }";
+        let app = "+menu m:app window=a:w standard=app label=X {
+                +menu-item m:app-about label='About X'
+                +menu-item m:app-start-0 label=Settings… standard=settings
+                +menu-item m:app-quit label='Quit X'
+            }";
+        let labels = |all: &str, id: &str| -> Vec<String> {
+            let tree = tree(all);
+            let items = items_beside_app(&tree, tree.get(&id.to_owned()).unwrap());
+            items.iter().map(|i| text(i, "label").to_owned()).collect()
+        };
+        let all = ["New", "Settings…", "Exit", "About"];
+        // Without a menu of the app, or with that of another window, nothing is missing.
+        assert_eq!(
+            labels(&format!("+menu a:bar window=w {file}"), "a:file"),
+            all
+        );
+        let other = format!("+menu a:bar window=v {file} {app}");
+        assert_eq!(labels(&other, "a:file"), all);
+        let desktop = "+menu desk:app window=all standard=app label=Desktop";
+        for bar in ["window=w", "bar", "app-id=x"] {
+            let both = format!("{desktop} +menu a:bar {bar} {file} {app}");
+            assert_eq!(labels(&both, "a:file"), ["New", "About"], "{bar}");
+            assert_eq!(labels(&both, "m:app"), ["About X", "Settings…", "Quit X"]);
+        }
+        // What an icon in the panel opens has nothing to do with it.
+        let tray = format!("+menu a:tray {file} {app}");
+        assert_eq!(labels(&tray, "a:file"), all);
+        // One without Settings doesn't hide them.
+        let bare = "+menu m:app window=a:w standard=app { +menu-item m:app-quit label=Quit }";
+        let bare = format!("+menu a:bar window=w {file} {bare}");
+        assert_eq!(labels(&bare, "a:file"), ["New", "Settings…", "About"]);
+        assert_eq!(
+            standard("File", "settings"),
+            Some(val("standard", "settings"))
+        );
+        assert_eq!(standard("File", "copy"), None);
     }
 
     #[test]

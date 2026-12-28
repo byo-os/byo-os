@@ -88,6 +88,7 @@ There is no message to run scripts in a page: the engine has none that says what
   front of the page. Only this view waits for them.
 - What the menu [Edit](../DESKTOP.md#edit-and-window) does while a page has the focus. The engine doesn't say whether something is selected,
   so Copy and so on can always be chosen.
+- What can be done [with the text](#text-in-pages) of a page.
 - Menus of the right button and of a `select`, dialogs for files, and the clipboard.
 - Downloads are `task` objects, notifications are `notification`, and what plays is a `media-player`.
 - Input methods. Those don't see what is typed into fields for passwords.
@@ -113,6 +114,32 @@ own folder, so there is nothing that they could share by mistake:
 - What people do in the browser is only known to the [browser](../../apps/browser/BROWSER.md). No app can ask for its cookies.
 - An app can read everything that happens in its views, as it has made them: don't type passwords of others into an app that you
   don't trust. That is so everywhere, which is why logging in should happen in the browser.
+
+## Text in pages
+
+`words.rs` does this, here and in the browser. What it shares with the text daemon is in `libs/kit`: `text_tools.rs` has the items and what
+they send, and `spelling.rs` the dictionaries.
+
+| In the menu of the right button | What for                                    | Who does it                                         |
+|---------------------------------|---------------------------------------------|-----------------------------------------------------|
+| Guesses, Learn and Ignore Spelling | a word in a field that is wrong          | the engine asks us, with the settings of the text daemon |
+| Look Up “…”                     | what is selected, also with ⌃⌘D             | [`byo-dictionary`](../dictionary/DICTIONARY.md)     |
+| Search the Web for “…”          | what is selected                            | the browser, with its search engine; not for private views |
+| Share…                          | what is selected                            | [`byo-share`](../share/SHARE.md)                    |
+| Writing Tools                   | what is selected, or all of a field; other text can only be summarized and translated | [`byo-assistant`](../assistant/ASSISTANT.md#writing-tools) |
+| Speak Selection                 | what is selected, or else all of the page   | [`byo-speech`](../speech/SPEECH.md)                 |
+| Start Dictation                 | fields                                      | [`byo-dictation`](../dictation/DICTATION.md)        |
+
+- **A page can't start any of it.** The engine only says what is selected if it is asked, which is once someone has chosen something in one of
+  our menus, and each answer counts once. That is so for an `untrusted` document, too.
+- **Writing Tools aren't offered** in private views and fields for passwords. Before a text is sent, and before a new one is
+  put in, that is checked again, as someone may be in another field by then. The engine doesn't tell what is in a field for passwords either.
+- **A new text** is put in as if someone had typed it, so it can be undone, and the page gets `input`. That only happens if the old one
+  is still selected. Otherwise, an alert offers to copy it.
+- The word that is read isn't marked in the page. That would need a script of ours in each page, which websites could notice.
+
+`?text-context` also says what is `selected`. If nothing can be typed there, there is `error=read-only` as well, so input methods leave it alone,
+but dictionaries can use it.
 
 ## Documents of others
 
@@ -220,7 +247,13 @@ daemon or the browser writes to stderr: "the hub: …" is about the connection, 
 - The engine itself does the bounce at the ends of a page, and of what scrolls in it, so it also works for websites that are fixed to the
   window. It needs the `phase` of `!scroll` for that, so there is none with a wheel, nor with X11. With `overscroll=off` in the domain
   `appearance`, which some themes have, the engine doesn't get to know the phase, and stops at the ends.
-- Where the system has no momentum of its own, which is everywhere but on a Mac, the engine goes on by itself after the fingers.
+- Where the system has no momentum of its own, which is everywhere but on a Mac, the engine goes on by itself after the fingers. There, it
+  doesn't hear of `phase=momentum`, unless it doesn't know of fingers at all, with `overscroll=off`.
+- The engine only knows a mouse. What a finger does on the screen, and the mouse on a [phone](../PHONES.md), is made into one in `fingers.rs`, also for the browser:
+  - Moving it scrolls, as the page has `touch-action=scroll`. The page hears nothing else of that finger, so it can't drag anything itself yet.
+  - A short press is told once the finger is gone: `MouseDown` and `MouseUp` at once.
+  - Holding it is the right button, with which the engine selects the word there. If the menu would be about text, it waits until the finger is gone,
+    and whoever moves on selects more words. Other menus, such as those of links, are there at once.
 
 ## Buttons, fields and scroll bars in pages
 
@@ -373,6 +406,7 @@ Looked up in the sources of 2026.52.0:
 | `extension.rs` | Writes our extension, which gives pages the sheet, and apps what they expect     |
 | `bridge.rs`    | What pages of installed apps say to us, and we to them                           |
 | `launch.rs`    | Files and forms for such pages                                                   |
+| `words.rs`     | What can be done with the text of a page, and its spelling                       |
 | `asks.rs`, `cards.rs` | What pages ask for, such as `confirm()` and the camera, and how that looks |
 | `exchange.rs`, `downloads.rs` | The clipboard, files and downloads                                |
 

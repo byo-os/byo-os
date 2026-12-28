@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
+use byo_kit::text_tools;
 
 use crate::browser::{APP, Browser, Window};
 use crate::tab::{Installing, Tab};
@@ -92,7 +93,6 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             LINE,
             ("history", "Show All History", "Ctrl+Shift+H"),
             ("restore", "Reopen Tabs from Last Time", ""),
-            ("downloads", "Downloads", "Ctrl+J"),
             LINE,
             ("forget", "Clear History", ""),
         ],
@@ -105,6 +105,8 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             ("next-tab", "Show Next Tab", "Control+Tab"),
             ("all-tabs", "Show All Tabs", "Ctrl+Shift+\\"),
             ("pin", "Pin Tab", ""),
+            LINE,
+            ("downloads", "Downloads", "Ctrl+J"),
         ],
     ),
 ];
@@ -581,16 +583,12 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         });
     });
     let is_marked = browser.places.is_marked(&tab.url);
+    // A star until there is a ribbon. The symbol `bookmark` is one of paper, and looks the same for both.
     let mark = match is_marked {
-        true => alone(
-            "mark",
-            "sf:bookmark.fill fd:starred",
-            "Remove Bookmark",
-            false,
-        ),
+        true => alone("mark", "sf:star.fill fd:starred", "Remove Bookmark", false),
         false => alone(
             "mark",
-            "sf:bookmark fd:bookmark-new",
+            "sf:star fd:non-starred",
             "Bookmark",
             tab.is_ours() || address::is_blank(&tab.url),
         ),
@@ -1186,8 +1184,14 @@ fn guesses(n: u64, window: &Window, bar: f64) -> Part {
     })
 }
 
-/// The menu of the right button in a page
-pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
+/// The menu of the right button in a page. `words` is what comes first and last in it.
+pub fn context(
+    browser: &Browser,
+    t: u64,
+    request: &Value,
+    [first, last]: &[Vec<text_tools::Item>; 2],
+    page: &mut Page,
+) {
     let Some(tab) = browser.tabs.get(&t) else {
         return;
     };
@@ -1275,7 +1279,7 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
         );
         groups.push(vec![
             ("copy", "Copy".into()),
-            ("search", format!("Search for “{words}”")),
+            ("search", format!("Search the Web for “{words}”")),
         ]);
     }
     if groups.is_empty() {
@@ -1290,6 +1294,8 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
             ("source", "Show Page Source"),
         ]));
     }
+    let id_of = |name: &str| format!("ctx-{name}-{t}");
+    text_tools::draw(page, first, &id_of);
     for (i, group) in groups.iter().enumerate() {
         if i > 0 {
             page.put(
@@ -1308,6 +1314,51 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
             flag_if(&mut props, "disabled", is_off);
             page.put("menu-item", &format!("ctx-{name}-{t}"), &props);
         }
+    }
+    text_tools::draw(page, last, &id_of);
+}
+
+/// What can be done with the text of the page, at the end of the menu Edit
+fn text_menu(browser: &Browser, n: u64, window: &Window, page: &mut Page) {
+    let Some(here) = browser.here(window.active, "") else {
+        return;
+    };
+    let tools = browser.words.tools();
+    let id_of = |name: &str| format!("menu-{name}-{n}");
+    let mut items = Vec::new();
+    if tools.dictionary().is_some() {
+        items.push(text_tools::Item::new("look-up", "Look Up Selection"));
+    }
+    if browser.words.can_write(&here) {
+        // The line is only for menus where it comes after something else.
+        items.extend(tools.writing(here.can_change).into_iter().skip(1));
+    }
+    if !items.is_empty() {
+        text_tools::draw(page, &[text_tools::Item::Line("text-line")], &id_of);
+        text_tools::draw(page, &items, &id_of);
+    }
+    if window.is_addressing {
+        // These are about the address then, and it says itself what is possible.
+        return;
+    }
+    let [on, off] = browser.words.standards(&here);
+    let labels = [
+        ("speak", "Start Speaking"),
+        ("stop-speaking", "Stop Speaking"),
+        ("dictate", "Start Dictation"),
+    ];
+    let all = labels.iter();
+    let all: Vec<_> = all
+        .filter(|(name, _)| on.contains(name) || off.contains(name))
+        .collect();
+    if !all.is_empty() {
+        text_tools::draw(page, &[text_tools::Item::Line("speech-line")], &id_of);
+    }
+    for (name, label) in all {
+        let mut props = vec![val("label", *label)];
+        props.extend(byo_kit::bar::standard("Edit", name));
+        flag_if(&mut props, "disabled", off.contains(name));
+        page.put("menu-item", &id_of(name), &props);
     }
 }
 
@@ -1358,6 +1409,9 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
                     props.extend(byo_kit::bar::standard(title, name));
                     flag_if(&mut props, "disabled", !is_possible(name));
                     page.put("menu-item", &format!("menu-{name}-{n}"), &props);
+                }
+                if *title == "Edit" {
+                    text_menu(browser, n, window, page);
                 }
                 if *title == "Bookmarks" && !browser.places.marks.is_empty() {
                     page.put(

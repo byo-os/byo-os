@@ -69,6 +69,8 @@ pub struct Manifest {
     pub is_overlay: bool,
     /// Red, green and blue
     pub theme: Option<u32>,
+    /// The one while everything is dark, which only pages can say
+    pub theme_dark: Option<u32>,
     pub background: Option<u32>,
     /// The best one first
     pub icons: Vec<Icon>,
@@ -193,6 +195,7 @@ impl Manifest {
             display: displays.find_map(Display::of).unwrap_or_default(),
             is_overlay,
             theme: color(text("theme_color")),
+            theme_dark: None,
             background: color(text("background_color")),
             icons: icons(&all["icons"], url),
             shortcuts,

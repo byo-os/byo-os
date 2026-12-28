@@ -145,6 +145,76 @@ fn says(url: &str, title: &str, can_back: bool) -> Value {
     record! { view_id: PAGE, state: state }
 }
 
+/// What the engine was told of the mouse
+fn mouse(test: &Test) -> Vec<String> {
+    let sent = test.sent().into_iter();
+    let events = sent.filter(|(name, _)| name == "view_enqueue_mouse_event");
+    let kinds = events.map(|(_, value)| value.get("event").get("type").text().to_owned());
+    kinds.collect()
+}
+
+#[test]
+fn a_mouse_is_a_finger_on_a_phone() {
+    let (mut test, run) = Test::with("url=\"https://a.org/\"");
+    let press = "!pointerdown 0 page-1 x=5 y=5 button=0 seat=c:s";
+    let release = "!pointerup 0 page-1 x=5 y=5 button=0 seat=c:s";
+    test.sent();
+    // On a computer, it selects text, also outside.
+    let shown = test.send(press);
+    assert!(shown.contains("capture"), "{shown}");
+    test.send("!pointermove 0 page-1 x=9 y=5 buttons=1");
+    test.send(release);
+    assert_eq!(mouse(&test), ["MouseDown", "MouseMove", "MouseUp"]);
+
+    test.send("+appearance s:look device=phone");
+    test.sent();
+    let shown = test.send(press);
+    assert!(!shown.contains("capture"), "{shown}");
+    test.send("!pointermove 0 page-1 x=9 y=5 buttons=1");
+    // It scrolls, so nothing was pressed.
+    test.send("!pointercancel 0 page-1 x=9 y=5");
+    assert!(mouse(&test).is_empty());
+    test.send("!scroll 0 page-1 delta-y=-30 phase=move x=5 y=5");
+    let event = test.got("view_enqueue_mouse_event");
+    assert_eq!(event.get("event").get("wheel_delta_y").number(), 30.0);
+    test.send(press);
+    test.send(release);
+    assert_eq!(mouse(&test), ["MouseDown", "MouseUp"]);
+
+    // Holding text selects a word, and more if the finger moves on.
+    let hold = "!pointerdown 1 page-1 x=5 y=5 button=2 seat=c:s \
+                !pointerup 1 page-1 x=5 y=5 button=2 seat=c:s";
+    test.send(press);
+    test.send(hold);
+    assert_eq!(mouse(&test), ["MouseDown", "MouseUp"]);
+    let shown = test.hear(run, "view_request_context_menu", about("dogs", false));
+    assert!(!shown.contains("+popup"), "{shown}");
+    let shown = test.send("!pointermove 1 page-1 x=60 y=5");
+    assert!(shown.contains("capture"), "{shown}");
+    assert_eq!(mouse(&test), ["MouseDown", "MouseMove"]);
+    test.send(release);
+    assert_eq!(mouse(&test), ["MouseUp", "MouseDown", "MouseUp"]);
+    let shown = test.hear(
+        run,
+        "view_request_context_menu",
+        about("dogs and cats", false),
+    );
+    assert!(shown.contains("+popup context-1"), "{shown}");
+
+    // Without moving, the menu is there once the finger is gone.
+    test.send(press);
+    test.send(hold);
+    let shown = test.hear(run, "view_request_context_menu", about("dogs", false));
+    assert!(!shown.contains("+popup"), "{shown}");
+    let shown = test.send(release);
+    assert!(shown.contains("+popup context-1"), "{shown}");
+    // If there is nothing to select, it is there at once.
+    test.send(press);
+    test.send(hold);
+    let shown = test.hear(run, "view_request_context_menu", about("", false));
+    assert!(shown.contains("+popup context-1"), "{shown}");
+}
+
 #[test]
 fn standard_edit_menu() {
     let (mut test, _) = Test::with("url=\"https://a.org/\"");
@@ -173,6 +243,140 @@ fn standard_edit_menu() {
     assert!(shown.contains("handled=false"), "{shown}");
     let shown = test.send("-web-view app:v");
     assert!(shown.contains("-app-actions edit-1"), "{shown}");
+}
+
+const TOOLS: &str = "+writing-tools a:writing available languages=German +dictionary d:all +speech s:main \
+    +dictation l:main +opener apps:opener";
+
+/// What a menu of the right button is about
+fn about(text: &str, is_editable: bool) -> Value {
+    let place = record! { x: 20, y: 40 };
+    let request = record! {
+        kind: "Page", widget_position: place, is_editable: is_editable, selected_text: Some(text),
+    };
+    record! { view_id: PAGE, request: request }
+}
+
+fn field(is_secret: bool) -> Value {
+    let ime = record! {
+        is_enabled: true, is_sensitive: is_secret, cursor_position: 3, anchor_position: 0,
+        text_before_cursor: "one", text_after_cursor: " two",
+    };
+    record! { view_id: PAGE, state: record! { input_method_state: ime, zoom_level: 1.0 } }
+}
+
+#[test]
+fn what_is_selected() {
+    let (mut test, run) = Test::with("url=\"https://a.org/\"");
+    test.send(TOOLS);
+    let shown = test.hear(run, "view_request_context_menu", about("dogs", false));
+    for part in [
+        "+menu-item ctx-look-up-1 label=\"Look Up “dogs”\"",
+        "+menu-item ctx-search-1 label=\"Search the Web for “dogs”\"",
+        "+menu-item ctx-writing-1",
+        "+menu-item ctx-speak-1 label=\"Speak Selection\"",
+    ] {
+        assert!(shown.contains(part), "{part}: {shown}");
+    }
+    assert!(!shown.contains("proofread"), "{shown}");
+    // A page can't start any of that, whatever it says.
+    assert!(
+        !shown.contains("?write") && !shown.contains(".speak"),
+        "{shown}"
+    );
+    let shown = test.send("!activate 0 ctx-search-1 seat=c:s");
+    assert!(
+        shown.contains("?open") && shown.contains("duckduckgo.com/?q=dogs"),
+        "{shown}"
+    );
+    test.sent();
+    let shown = test.send("!activate 1 ctx-write-summarize-1 seat=c:s");
+    assert!(!shown.contains("?write"), "{shown}");
+    let request = test
+        .got("view_request_selected_text")
+        .get("request_id")
+        .id();
+    let text = Some(b"dogs".to_vec());
+    let value = record! { view_id: PAGE, request_id: request, text: text };
+    let shown = test.hear(run, "view_selected_text", value);
+    assert!(
+        shown.contains("a:writing action=summarize text=dogs seat=c:s at=webview:spot-1"),
+        "{shown}"
+    );
+
+    // Dictionaries ask by themselves with ⌃⌘D.
+    test.send("?text-context 7 webview:page-1 seat=c:s");
+    let request = test
+        .got("view_request_selected_text")
+        .get("request_id")
+        .id();
+    let text = Some(b"dogs".to_vec());
+    let value = record! { view_id: PAGE, request_id: request, text: text };
+    let shown = test.hear(run, "view_selected_text", value);
+    assert!(
+        shown.contains(".text-context 7 error=read-only selected=dogs caret=webview:spot-1"),
+        "{shown}"
+    );
+}
+
+#[test]
+fn rewriting_what_is_in_a_page() {
+    let (mut test, run) = Test::with("url=\"https://a.org/\"");
+    test.send(TOOLS);
+    let shown = test.send("!focus 0 page-1 seat=c:s");
+    assert!(
+        shown.contains("select-all speak\" disabled=\"stop-speaking dictate\""),
+        "{shown}"
+    );
+    // The menu may be there before it is known what is typed.
+    let shown = test.hear(run, "view_request_context_menu", about("one", true));
+    assert!(!shown.contains("ctx-writing-1"), "{shown}");
+    let shown = test.hear(run, "view_state_changed", field(false));
+    assert!(
+        shown.contains("ctx-write-proofread-1") && shown.contains("select-all speak dictate"),
+        "{shown}"
+    );
+    // The press of the right button is about what was selected before.
+    test.send("!pointerdown 0 page-1 seat=c:s button=2 x=5 y=5");
+    test.hear(run, "view_request_context_menu", about("one", true));
+    test.sent();
+    let say = |test: &mut Test, text: &str| {
+        let request = test
+            .got("view_request_selected_text")
+            .get("request_id")
+            .id();
+        let text = Some(text.as_bytes().to_vec());
+        let value = record! { view_id: PAGE, request_id: request, text: text };
+        test.hear(run, "view_selected_text", value)
+    };
+    test.send("!activate 0 ctx-write-rewrite-1 seat=c:s");
+    let shown = say(&mut test, "one");
+    assert!(shown.contains("can-replace"), "{shown}");
+    let seq = shown.split("?write ").nth(1).unwrap();
+    let seq = seq.split(' ').next().unwrap();
+    test.send(&format!(".write {seq} how=replace text=eins"));
+    say(&mut test, "one");
+    let typed = test.got("view_commit_text_from_input_method");
+    assert_eq!(typed.get("text").text(), "eins");
+
+    // Nobody else gets to know what is in there.
+    test.hear(run, "view_state_changed", field(true));
+    let shown = test.hear(run, "view_request_context_menu", about("one", true));
+    for part in ["ctx-writing-1", "ctx-speak-1", "ctx-look-up-1"] {
+        assert!(!shown.contains(part), "{part}: {shown}");
+    }
+    let shown = test.send("?text-context 7 webview:page-1 seat=c:s");
+    assert!(shown.contains(".text-context 7 error=unhandled"), "{shown}");
+
+    let (mut test, run) = Test::with("url=\"https://a.org/\" private");
+    test.send(TOOLS);
+    let shown = test.hear(run, "view_request_context_menu", about("dogs", false));
+    assert!(
+        shown.contains("ctx-look-up-1") && !shown.contains("ctx-writing-1"),
+        "{shown}"
+    );
+    // It would be told to the search engine as someone else.
+    assert!(!shown.contains("ctx-search-1"), "{shown}");
 }
 
 #[test]

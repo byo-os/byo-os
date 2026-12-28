@@ -34,6 +34,9 @@ pub fn hosts() -> PathBuf {
 /// Whether the engine expects ⌘ where others have Control
 pub const HAS_MAC_KEYS: bool = false;
 
+/// Whether something else has to say how a page scrolls on after fingers. If not, the engine does that by itself.
+pub const HAS_MOMENTUM: bool = false;
+
 /// Larger ones are in a file.
 const LARGEST_INLINE: usize = 64 * 1024;
 const HEADER: usize = 12;

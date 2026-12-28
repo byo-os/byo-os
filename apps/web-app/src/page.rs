@@ -9,6 +9,8 @@ pub struct Head {
     pub manifest: Option<Url>,
     pub name: Option<String>,
     pub theme: Option<u32>,
+    /// The color that is only for when everything is dark
+    pub theme_dark: Option<u32>,
     pub icons: Vec<Icon>,
 }
 
@@ -57,6 +59,25 @@ fn char_of(name: &str) -> Option<char> {
     })
 }
 
+/// What a color is for
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Scheme {
+    Any,
+    Light,
+    Dark,
+}
+
+/// From the `media` of a color, if it only depends on whether everything is dark
+fn scheme(media: &str) -> Option<Scheme> {
+    let media: String = media.split_whitespace().collect();
+    match media.to_ascii_lowercase().as_str() {
+        "" | "all" => Some(Scheme::Any),
+        "(prefers-color-scheme:light)" => Some(Scheme::Light),
+        "(prefers-color-scheme:dark)" => Some(Scheme::Dark),
+        _ => None,
+    }
+}
+
 /// Reads one tag after `<`: its name, its attributes, and what comes after it.
 fn tag(text: &str) -> Option<(String, Vec<(String, String)>, &str)> {
     let is_end = |c: char| c.is_ascii_whitespace() || matches!(c, '/' | '>');
@@ -91,6 +112,7 @@ impl Head {
     pub fn read(html: &str, page: &Url) -> Self {
         let mut head = Self::default();
         let mut title = None;
+        let mut light = None;
         let mut base = page.clone();
         let mut rest = html;
         while let Some(at) = rest.find('<') {
@@ -122,9 +144,14 @@ impl Head {
                     (title, rest) = (name(&decoded(text)), after);
                 }
                 "meta" => match get("name").to_ascii_lowercase().as_str() {
-                    // One with `media` is for dark or light only.
-                    "theme-color" if head.theme.is_none() && get("media").is_empty() => {
-                        head.theme = color(get("content"));
+                    "theme-color" => {
+                        let to = match scheme(get("media")) {
+                            Some(Scheme::Any) => &mut head.theme,
+                            Some(Scheme::Light) => &mut light,
+                            Some(Scheme::Dark) => &mut head.theme_dark,
+                            None => continue,
+                        };
+                        *to = to.or_else(|| color(get("content")));
                     }
                     "application-name" | "apple-mobile-web-app-title" => {
                         head.name = head.name.take().or_else(|| name(get("content")));
@@ -161,6 +188,7 @@ impl Head {
             }
         }
         head.name = head.name.or(title);
+        head.theme = light.or(head.theme);
         head
     }
 }
@@ -190,6 +218,16 @@ mod tests {
         assert_eq!(head.manifest, Some(url("https://a.org/x/app.json?a=1&b=2")));
         assert_eq!(head.name.as_deref(), Some("Tom & Jerry's page"));
         assert_eq!(head.theme, Some(0x12_3456));
+        assert_eq!(head.theme_dark, Some(0));
+        let both = read(
+            "<meta name=theme-color media='(prefers-color-scheme:light)' content=#fff>
+             <meta name=theme-color media='(Prefers-Color-Scheme: DARK)' content=#111>
+             <meta name=theme-color media='(max-width: 9px)' content=#222>",
+        );
+        assert_eq!(
+            (both.theme, both.theme_dark),
+            (Some(0xff_ffff), Some(0x11_1111))
+        );
         let icons: Vec<(String, u32)> = head
             .icons
             .iter()

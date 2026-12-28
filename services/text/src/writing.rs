@@ -2,31 +2,20 @@
 //! does the rest, see `ASSISTANT.md`.
 
 use std::collections::HashMap;
-use std::io::{self, Write};
+use std::io;
 use std::ops::Range;
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::text_tools;
 
 use crate::{Daemon, prop};
-
-/// Names and labels. The first ones are only for what can be changed.
-const CHANGES: [(&str, &str); 5] = [
-    ("proofread", "Proofread"),
-    ("rewrite", "Rewrite"),
-    ("shorten", "Make Concise"),
-    ("friendly", "Make Friendly"),
-    ("professional", "Make Professional"),
-];
 
 /// The alert that says why something didn't work
 const PROBLEM: &str = "writing-problem";
 
 #[derive(Default)]
 pub struct Tools {
-    /// The object that takes requests, if someone has chosen who does it
-    place: Option<String>,
-    languages: Vec<String>,
     /// What was asked for, by the numbers of the requests
     waiting: HashMap<u64, Wanted>,
     /// Someone has only clicked into the text, and that has selected a word.
@@ -53,60 +42,7 @@ fn find(text: &str, wanted: &Wanted) -> Option<Range<usize>> {
     all.next().is_none().then(|| at..at + wanted.text.len())
 }
 
-/// The part of the menu for it. `popup` is what its IDs start with.
-pub fn write_menu<W: Write>(
-    em: &mut Emitter<W>,
-    popup: &str,
-    tools: &Tools,
-    can_change: bool,
-) -> io::Result<()> {
-    if tools.place.is_none() {
-        return Ok(());
-    }
-    let item = |em: &mut Emitter<W>, name: &str, label: &str| {
-        em.upsert(
-            "menu-item",
-            &format!("{popup}-write-{name}"),
-            &[Prop::val("label", label)],
-        )
-    };
-    let line = |em: &mut Emitter<W>, name: &str| {
-        let line = [Prop::val("type", "separator")];
-        em.upsert("menu-item", &format!("{popup}-write-{name}"), &line)
-    };
-    line(em, "line")?;
-    let label = [Prop::val("label", "Writing Tools")];
-    em.upsert_with("menu-item", &format!("{popup}-writing"), &label, |em| {
-        if can_change {
-            for (name, label) in CHANGES {
-                item(em, name, label)?;
-            }
-            item(em, "change", "Describe Your Change…")?;
-            line(em, "line2")?;
-        }
-        item(em, "summarize", "Summarize")?;
-        if tools.languages.is_empty() {
-            return Ok(());
-        }
-        let label = [Prop::val("label", "Translate")];
-        em.upsert_with("menu-item", &format!("{popup}-languages"), &label, |em| {
-            for (i, language) in tools.languages.iter().enumerate() {
-                item(em, &format!("to{i}"), language)?;
-            }
-            Ok(())
-        })
-    })
-}
-
 impl Daemon {
-    /// Whether there are writing tools, which they say themselves. Only `byo-assistant` can make that object.
-    pub fn set_tools(&mut self, id: &str, props: &[Prop]) {
-        let is_there = props.iter().any(|p| p.key() == "available");
-        self.tools.place = is_there.then(|| id.to_owned());
-        let languages = prop(props, "languages").unwrap_or_default().lines();
-        self.tools.languages = languages.map(str::to_owned).collect();
-    }
-
     /// Something in that part of the menu was chosen. `is_all` is for the whole text.
     pub fn choose_tool(
         &mut self,
@@ -115,16 +51,8 @@ impl Daemon {
         seat: &str,
         is_all: bool,
     ) -> io::Result<()> {
-        let language = name
-            .strip_prefix("to")
-            .and_then(|i| i.parse::<usize>().ok());
-        let language = language.and_then(|i| self.tools.languages.get(i).cloned());
-        let action = if language.is_some() {
-            "translate"
-        } else {
-            name
-        };
-        let (Some(field), Some(place)) = (self.fields.get_mut(id), self.tools.place.clone()) else {
+        let field = self.fields.get_mut(id);
+        let Some(field) = field.filter(|_| self.helpers.writer().is_some()) else {
             return Ok(());
         };
         // What is in there is nobody else's business.
@@ -141,12 +69,9 @@ impl Daemon {
             return Ok(());
         }
         let can_change = !field.editor.is_read_only && !field.has_flag("disabled");
-        let mut props = vec![
-            Prop::val("action", action),
-            Prop::val("text", text.clone()),
-            Prop::val("seat", seat),
-        ];
-        props.extend(language.map(|l| Prop::val("language", l)));
+        let Some((place, mut props)) = self.helpers.write(name, &text, seat) else {
+            return Ok(());
+        };
         if can_change {
             props.push(Prop::flag("can-replace"));
         }
@@ -174,22 +99,11 @@ impl Daemon {
         let Some(wanted) = self.tools.waiting.remove(&seq) else {
             return Ok(());
         };
-        match prop(props, "error") {
-            None => {}
-            Some("cancelled" | "empty") => return Ok(()),
-            Some("too-long") => {
-                let text = "Select a shorter part of it.";
-                return self.say_problem(&wanted.seat, "The text is too long", text, None);
-            }
-            Some(_) => {
-                let text = "Check the Writing Tools settings.";
-                return self.say_problem(
-                    &wanted.seat,
-                    "Writing Tools aren’t available",
-                    text,
-                    None,
-                );
-            }
+        if let Some(error) = prop(props, "error") {
+            return match text_tools::problem(error) {
+                Some((title, text)) => self.say_problem(&wanted.seat, title, text, None),
+                None => Ok(()),
+            };
         }
         let new = prop(props, "text").unwrap_or_default();
         let (id, seat) = (&wanted.field, &wanted.seat);
@@ -197,8 +111,8 @@ impl Daemon {
         let field = field.filter(|f| !f.editor.is_read_only && !f.has_flag("disabled"));
         let place = field.and_then(|field| Some((find(field.editor.text(), &wanted)?, field)));
         let Some((range, field)) = place else {
-            let text = "The original text has changed since, so it wasn’t replaced.";
-            return self.say_problem(seat, "The text has changed", text, Some(new));
+            let (title, text) = text_tools::CHANGED;
+            return self.say_problem(seat, title, text, Some(new));
         };
         let old = field.editor.snapshot();
         match prop(props, "how") {
@@ -249,7 +163,7 @@ impl Daemon {
     pub fn stop_tools(&mut self, id: &str) -> io::Result<()> {
         let gone = self.tools.waiting.extract_if(|_, w| w.field == id);
         let seats: Vec<_> = gone.map(|(_, w)| w.seat).collect();
-        let Some(place) = &self.tools.place else {
+        let Some(place) = self.helpers.writer() else {
             return Ok(());
         };
         for seat in seats {

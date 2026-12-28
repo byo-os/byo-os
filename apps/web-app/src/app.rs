@@ -9,6 +9,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::share;
+use byo_webview::address;
 use byo_webview::url::Url;
 
 use crate::draw::{self, MENUS};
@@ -138,6 +139,8 @@ pub struct WebApp {
     pub windows: Vec<(u64, Window)>,
     /// Someone wants to see other websites here, such as to log in with one.
     pub follows: bool,
+    /// Everything should be dark now, which it is until someone says something else.
+    pub is_dark: bool,
     /// What someone has chosen for the top of the window, see [`crate::store::Memory`]
     navigation: Option<bool>,
     hides_title: Option<bool>,
@@ -158,6 +161,12 @@ pub struct WebApp {
     is_over: bool,
 }
 
+/// Whether the title of a page is only where it is, or where it was asked for
+fn is_address(title: &str, url: &str) -> bool {
+    let is_whole = title.contains("://") && !title.contains(char::is_whitespace);
+    is_whole || address::is_blank(title) || title == url || title == address::show(url)
+}
+
 /// `do-back-0` is `do-back` for the window 0.
 fn split(id: &str) -> Option<(&str, u64)> {
     let (name, number) = id.rsplit_once('-')?;
@@ -175,6 +184,7 @@ impl WebApp {
     ) -> Self {
         out.batch(|em| {
             em.observe("opener")?;
+            em.observe("appearance")?;
             em.upsert("app", "main", &[val("app-id", app.app_id())])
         });
         let memory = store.memory(&app.id);
@@ -184,6 +194,7 @@ impl WebApp {
             app,
             windows: Vec::new(),
             follows: false,
+            is_dark: true,
             navigation: memory.navigation,
             hides_title: memory.hides_title,
             is_visiting: false,
@@ -641,7 +652,10 @@ impl WebApp {
             return;
         };
         window.is_there = true;
-        window.title = get(props, "title").unwrap_or_default().to_owned();
+        // Until a page has said what it is called, the engine has its address there.
+        let title = get(props, "title").unwrap_or_default().trim();
+        let is_title = !is_address(title, &url);
+        window.title = if is_title { title } else { "" }.to_owned();
         window.can_back = has(props, "back");
         window.can_forward = has(props, "forward");
         window.is_muted = has(props, "muted");
@@ -887,6 +901,16 @@ impl WebApp {
                 self.opener = Some(id.to_string());
             }
             Command::Destroy { kind, .. } if &*kind == "opener" => self.opener = None,
+            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
+                if &*kind == "appearance" =>
+            {
+                let scheme = get(&props, "color-scheme");
+                let is_dark = scheme.map_or(self.is_dark, |s| s != "light");
+                if is_dark != self.is_dark {
+                    self.is_dark = is_dark;
+                    self.draw_all();
+                }
+            }
             _ => {}
         }
     }

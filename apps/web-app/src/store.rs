@@ -30,6 +30,8 @@ pub struct App {
     pub display: Display,
     pub is_overlay: bool,
     pub theme: Option<u32>,
+    /// The one while everything is dark, if there is one for that
+    pub theme_dark: Option<u32>,
     pub background: Option<u32>,
     pub shortcuts: Vec<Shortcut>,
     pub handlers: Handlers,
@@ -107,6 +109,7 @@ impl App {
             display: manifest.display,
             is_overlay: manifest.is_overlay,
             theme: manifest.theme,
+            theme_dark: manifest.theme_dark,
             background: manifest.background,
             shortcuts: manifest.shortcuts.clone(),
             handlers: manifest.handlers.clone(),
@@ -133,6 +136,7 @@ impl App {
             "scope": self.scope.to_string(),
             "display": self.display.name(),
             "theme_color": color(self.theme),
+            "theme_color_dark": color(self.theme_dark),
             "background_color": color(self.background),
             "shortcuts": shortcuts.collect::<Vec<Value>>(),
         });
@@ -155,6 +159,10 @@ impl App {
         if let Some(name) = all["said_name"].as_str().and_then(crate::manifest::name) {
             app.said_name = name;
         }
+        // Manifests of websites have no such thing.
+        app.theme_dark = all["theme_color_dark"]
+            .as_str()
+            .and_then(crate::manifest::color);
         Some(app)
     }
 
@@ -492,10 +500,12 @@ pub mod tests {
 
         assert_eq!(store.update(&app, &found).unwrap(), (app.clone(), None));
         found.manifest.theme = Some(0x11_2233);
+        found.manifest.theme_dark = Some(0x00_0011);
         found.manifest.is_overlay = true;
         found.manifest.handlers = Handlers::default();
         let (app, wish) = store.update(&app, &found).unwrap();
         assert_eq!((app.theme, wish), (Some(0x11_2233), None));
+        assert_eq!(app.theme_dark, Some(0x00_0011));
         assert_eq!(store.load(&app.id).as_ref(), Some(&app));
         assert!(app.is_overlay);
         // What someone has chosen stays.

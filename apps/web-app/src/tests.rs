@@ -96,6 +96,78 @@ fn a_window_without_a_browser() {
     assert!(test.app.is_over());
 }
 
+/// Only what the bar at the top looks like
+fn bar(out: &str) -> &str {
+    let at = out
+        .find("+view bar-0 ")
+        .unwrap_or_else(|| panic!("no bar in {out}"));
+    out[at..].split('{').next().unwrap()
+}
+
+#[test]
+fn the_color_of_the_top() {
+    let (mut test, shown) = Test::new("colors");
+    // A dark one fits both, and the corners are those of the window.
+    let first = bar(&shown);
+    assert!(
+        first.contains("#001020") && first.contains("rounded-t-concentric"),
+        "{first}"
+    );
+    let mut found = found();
+    found.manifest.theme = Some(0xf0_f2f5);
+    test.app.done(Done::Checked(Ok(found.clone())));
+    let out = (test.take)();
+    assert!(
+        !bar(&out).contains("background-color") && out.contains("text-fg"),
+        "{out}"
+    );
+    // It changes while the app runs.
+    let out = test.send("+appearance settings:look color-scheme=light accent=blue");
+    assert!(
+        bar(&out).contains("#f0f2f5") && out.contains("text-black"),
+        "{out}"
+    );
+    // The page is only mentioned, for the order.
+    assert!(!out.contains("+web-view"), "{out}");
+    assert!(
+        !test
+            .send("@appearance settings:look accent=red")
+            .contains("bar-0")
+    );
+    let out = test.send("@appearance settings:look color-scheme=dark");
+    assert!(!bar(&out).contains("background-color"), "{out}");
+    // The website has one for that.
+    found.manifest.theme_dark = Some(0x11_1b21);
+    test.app.done(Done::Checked(Ok(found)));
+    assert!(bar(&(test.take)()).contains("#111b21"));
+}
+
+#[test]
+fn an_address_is_no_title() {
+    let (mut test, _) = Test::new("titles");
+    let url = "url=\"https://www.a.org/notes/\"";
+    assert!(
+        test.send(&format!("!state 0 page-0 {url} title=Mine"))
+            .contains("Mine — Notes")
+    );
+    // The first one is where it was sent from.
+    for title in [
+        "https://a.org/",
+        "https://www.a.org/notes/",
+        "www.a.org/notes/",
+        "about:blank",
+        " ",
+    ] {
+        test.send(&format!("!state 1 page-0 {url} title=Mine"));
+        let out = test.send(&format!("!state 2 page-0 {url} title=\"{title}\""));
+        let out = out.replace('"', "");
+        assert!(
+            out.contains("@app-window w-0 title=Notes"),
+            "{title}: {out}"
+        );
+    }
+}
+
 /// The window daemon says where its buttons are.
 const COVERED: &str = "width=1000 height=720 safe-area=\"28 0 0 0\" safe-corners=\"72 0 0 0\"";
 
@@ -391,6 +463,7 @@ fn it_begins_with_what_is_opened() {
 #[test]
 fn another_name_has_to_be_agreed_to() {
     let (mut test, _) = Test::new("rename");
+    test.send("+appearance settings:look color-scheme=light");
     let mut found = found();
     found.manifest.name = "My Bank".into();
     found.manifest.theme = Some(0xff_ffff);

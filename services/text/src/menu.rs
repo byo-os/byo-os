@@ -6,11 +6,11 @@ use std::ops::Range;
 use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
+use byo_kit::text_tools::{self, Can, Item};
 
 use crate::field::id_prefix;
-use crate::speech::Can;
 use crate::verb::Verb;
-use crate::{Daemon, flag, prop, speech, writing};
+use crate::{Daemon, flag, prop};
 
 /// An open menu
 pub struct Menu {
@@ -24,12 +24,6 @@ pub struct Menu {
     /// What “Look Up” is about, and where that is
     looked_up: Range<usize>,
 }
-
-/// More than this isn't something to look up.
-const LONGEST_WORD: usize = 80;
-
-/// How much of it is in the menu
-const SHOWN_WORD: usize = 24;
 
 /// Name, label, shortcut and verb of what is always there
 const ITEMS: [(&str, &str, &str, Verb); 4] = [
@@ -49,28 +43,6 @@ fn split(id: &str) -> Option<(&str, &str)> {
     let id = id.split_once(':').map_or(id, |(_, id)| id);
     let (start, name) = id.rsplit_once("-menu")?;
     Some((start, name.trim_start_matches('-')))
-}
-
-/// What “Look Up” is for: the words that are selected, or else the one at the caret
-fn looked_up(text: &str, range: Range<usize>) -> Range<usize> {
-    let is_word = |c: char| c.is_alphanumeric() || matches!(c, '-' | '\'' | '’');
-    let range = match range.is_empty() {
-        false => range,
-        true => {
-            let (before, after) = text.split_at(range.start);
-            let end = after.len() - after.trim_start_matches(is_word).len();
-            before.trim_end_matches(is_word).len()..range.start + end
-        }
-    };
-    let is_around = |c: char| !c.is_alphanumeric();
-    let word = &text[range.clone()];
-    let start = range.start + word.len() - word.trim_start_matches(is_around).len();
-    let word = word.trim_matches(is_around);
-    let is_one = !word.contains('\n') && word.chars().count() <= LONGEST_WORD;
-    match is_one {
-        true => start..start + word.len(),
-        false => range.start..range.start,
-    }
 }
 
 impl Daemon {
@@ -95,8 +67,8 @@ impl Daemon {
         let can_rewrite = can_change && !field.editor.is_read_only;
         let is_guess = std::mem::take(&mut self.tools.is_guess);
         let can_paste = self.clipboards.contains_key(&(seat.to_owned(), false));
-        let about = match self.dictionary.is_some() && !is_secret {
-            true => looked_up(field.editor.text(), range.clone()),
+        let about = match self.helpers.dictionary().is_some() && !is_secret {
+            true => text_tools::words_at(field.editor.text(), range.clone()),
             false => 0..0,
         };
         let can = Can {
@@ -104,9 +76,15 @@ impl Daemon {
             has_selected: !range.is_empty() && !is_guess,
             dictate: !is_secret && can_rewrite,
         };
-        let look_up = field.editor.text()[about.clone()].to_owned();
+        let look_up = self.helpers.look_up(&field.editor.text()[about.clone()]);
+        let mut others = match is_secret || is_empty {
+            true => Vec::new(),
+            false => self.helpers.writing(can_rewrite),
+        };
+        others.extend(self.helpers.speech(can));
         let prefix = id_prefix(id);
         let popup = format!("{prefix}-menu");
+        let id_of = |name: &str| format!("{popup}-{name}");
         let mut props = at.to_vec();
         props.push(Prop::val("seat", seat));
         Emitter::new(&mut self.out).frame(|em| {
@@ -127,13 +105,8 @@ impl Daemon {
                         +menu-item {lines[1].as_str()} type=separator
                     )?;
                 }
-                if !look_up.is_empty() {
-                    let (id, line) = (format!("{popup}-look-up"), format!("{popup}-line3"));
-                    let label = format!("Look Up “{}”", byo_kit::page::cut(&look_up, SHOWN_WORD));
-                    byo_write!(em,
-                        +menu-item {id.as_str()} label={label.as_str()} shortcut="Control+Meta+D"
-                        +menu-item {line.as_str()} type=separator
-                    )?;
+                if let Some(look_up) = look_up {
+                    text_tools::write(em, &[look_up, Item::Line("line3")], &id_of)?;
                 }
                 for (name, label, shortcut, _) in ITEMS {
                     let is_on = match name {
@@ -148,10 +121,7 @@ impl Daemon {
                             if !is_on { disabled }
                     )?;
                 }
-                if !is_secret && !is_empty {
-                    writing::write_menu(em, &popup, &self.tools, can_rewrite)?;
-                }
-                speech::write_menu(em, &popup, &self.speech, can)
+                text_tools::write(em, &others, &id_of)
             })
         })?;
         let menu = Menu {
@@ -228,7 +198,8 @@ impl Daemon {
 
     /// `byo-dictionary` shows what a word means, next to it.
     fn look_up(&mut self, id: &str, seat: &str, about: Range<usize>) -> io::Result<()> {
-        let (Some(field), Some(dictionary)) = (self.fields.get(id), &self.dictionary) else {
+        let (Some(field), Some(dictionary)) = (self.fields.get(id), self.helpers.dictionary())
+        else {
             return Ok(());
         };
         // Someone else may have changed the text since then.

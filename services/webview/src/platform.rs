@@ -8,6 +8,7 @@
 //! - `start` runs the hub, and returns a `Sender` and a `Receiver` for messages.
 //! - `cut_off` takes away its network, where `can_cut_off` says that this works.
 //! - `hosts` is where programs are described that it may start for extensions.
+//! - `HAS_MAC_KEYS` and `HAS_MOMENTUM` say what the engine expects there.
 //! - `Handle` is a file or memory that comes with a message.
 //! - `Pixels` is a picture in such memory, which a `buffer` can show.
 

@@ -48,6 +48,9 @@ pub fn hosts() -> PathBuf {
 /// Whether the engine expects ⌘ where others have Control
 pub const HAS_MAC_KEYS: bool = true;
 
+/// Whether something else has to say how a page scrolls on after fingers. If not, the engine does that by itself.
+pub const HAS_MOMENTUM: bool = true;
+
 /// How long it may take until the hub has started. The first time, macOS checks all of it.
 const PATIENCE: Duration = Duration::from_secs(60);
 

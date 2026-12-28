@@ -256,6 +256,13 @@ pub fn app_refusal(name: &str, value: &Value) -> Option<(&'static str, Value)> {
             "translator_language_detected",
             record! { request_id: request },
         ),
+        "spell_checker_check" => ("spell_checker_checked", record! { request_id: request }),
+        "spell_checker_guesses" => ("spell_checker_guessed", record! { request_id: request }),
+        "spell_checker_suggest" => ("spell_checker_suggested", record! { request_id: request }),
+        "spell_checker_find_text_replacement" => (
+            "spell_checker_found_text_replacement",
+            record! { request_id: request },
+        ),
         _ => return None,
     })
 }
@@ -341,6 +348,10 @@ mod tests {
             "extension_install_prompt",
             "extension_permission_prompt",
             "translator_detect_language",
+            "spell_checker_check",
+            "spell_checker_guesses",
+            "spell_checker_suggest",
+            "spell_checker_find_text_replacement",
         ] {
             assert!(schema.client.message(name).is_some(), "{name}");
             check(app_refusal(name, &record! {}));

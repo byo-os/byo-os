@@ -13,12 +13,14 @@ use byo_kit::mac_keys;
 use byo_kit::out::{Image, SharedOut, base64, clean, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::text_tools::{self, Item as MenuItem};
 
 use crate::asks::Ask;
 use crate::bridge::{Badge, News, What};
 use crate::downloads::{Downloads, Wish};
 use crate::exchange::{self, Item};
 use crate::extension::Role;
+use crate::fingers::Outcome;
 use crate::hub::Engine;
 use crate::launch::Launch;
 use crate::place::Place;
@@ -26,6 +28,7 @@ use crate::theme::Look;
 use crate::url::Url;
 use crate::view::{Settings, Trouble, View};
 use crate::wire::Value;
+use crate::words::{Do, Here, Words};
 use crate::{address, cards, extension, frames, html, keys, platform, record, theme};
 
 /// How long an engine stays that nobody needs any more
@@ -112,6 +115,8 @@ enum Asked {
         found: Vec<Value>,
     },
     Opened(Option<(u64, u64)>),
+    /// What the writing tools have made, with the number that [`Words`] knows
+    Write(u64),
 }
 
 struct Copy {
@@ -164,7 +169,14 @@ pub struct WebViews {
     others: Vec<Others>,
     /// Dialogs for where to save something: which engine, and which of its requests
     saving: HashMap<u64, (u64, u64)>,
+    /// Looking up what is in pages, reading it aloud and so on
+    words: Words,
+    /// What to search the web with
+    search: String,
 }
+
+/// What the browser searches with, which is a setting of it, too
+const SEARCH: &str = "wish-search";
 
 /// The object for whether pages should look like the desktop, which is a setting of the browser
 const WISH: &str = "wish-look";
@@ -212,9 +224,16 @@ impl WebViews {
                 val("default", "theme"),
             ];
             em.upsert("setting", WISH, &wish)?;
+            let search = [
+                val("domain", "browser"),
+                val("key", "search"),
+                val("default", address::ENGINES[0].0),
+            ];
+            em.upsert("setting", SEARCH, &search)?;
             let messages = MESSAGES.map(|name| format!("web-view?{name}"));
             em.handle_many(&messages.each_ref().map(String::as_str))
         });
+        let words = Words::new(out.clone(), client.clone());
         Self {
             out,
             client,
@@ -238,6 +257,8 @@ impl WebViews {
             copies: Vec::new(),
             others: Vec::new(),
             saving: HashMap::new(),
+            words,
+            search: address::ENGINES[0].0.into(),
         }
     }
 
@@ -285,6 +306,71 @@ impl WebViews {
             self.tell_app(n, "state", &props);
         }
         self.tell_bar(n);
+        self.tell_actions(n);
+    }
+
+    /// Whoever has the menus gets to know what can be done with a page that has the focus.
+    fn tell_actions(&mut self, n: u64) {
+        let seat = self.views.get(&n).and_then(|v| v.seat.clone());
+        let Some(here) = seat.and_then(|seat| self.here(n, &seat)) else {
+            return;
+        };
+        let standards = self.words.standards(&here);
+        let Some(view) = self.views.get_mut(&n) else {
+            return;
+        };
+        let props = view.actions(&here.seat, standards);
+        if view.said_actions != props {
+            view.said_actions.clone_from(&props);
+            self.page(|page| page.put("app-actions", &format!("edit-{n}"), &props));
+        }
+    }
+
+    /// The same for all of them, as there is something else for texts now
+    fn tell_all_actions(&mut self) {
+        for n in self.views.keys().copied().collect::<Vec<_>>() {
+            self.tell_actions(n);
+        }
+    }
+
+    // What can be done with the text of a page, see `words.rs`
+
+    fn here(&self, n: u64, seat: &str) -> Option<Here> {
+        let view = self.views.get(&n)?;
+        Some(Here {
+            t: n,
+            seat: seat.to_owned(),
+            window: view.settings.window.clone(),
+            can_change: view.takes_text() && !view.settings.is_untrusted,
+            is_private: view.settings.is_private,
+            ime: view.ime.clone(),
+        })
+    }
+
+    fn carry_out(&mut self, n: u64, all: Vec<Do>, seat: &str) {
+        for one in all {
+            match one {
+                Do::Page(name, values) => self.view(n, name, values),
+                Do::Write(number, place, props) => {
+                    self.request("write", &place, &props, Asked::Write(number));
+                }
+                Do::Copy(text) => {
+                    let items = vec![(exchange::PLAIN.to_owned(), text.into_bytes())];
+                    self.copy(items, false, seat);
+                }
+            }
+        }
+    }
+
+    /// Something of a menu that is about the text. Returns whether it is known.
+    fn choose_words(&mut self, n: u64, name: &str, seat: &str, is_context: bool) -> bool {
+        let Some(here) = self.here(n, seat) else {
+            return false;
+        };
+        let all = self.words.chosen(&here, name, is_context);
+        let is_known = all.is_some();
+        self.carry_out(n, all.unwrap_or_default(), seat);
+        is_known
     }
 
     /// The page of an installed app gets to know what of it is below the buttons of its window.
@@ -492,6 +578,8 @@ impl WebViews {
         }
         let has_crashed_often = hub.crashes.len() > 2;
         let (number, place) = (hub.number, hub.place.clone());
+        self.words.forget_hub(number);
+        let hub = &mut self.hubs[at];
         let (player, engine) = (hub.player.take(), hub.engine.take());
         let temporary = hub.temporary.take();
         page.send(&self.out);
@@ -519,6 +607,7 @@ impl WebViews {
 
     /// The page of a view is gone. The last picture of it stays.
     fn forget_page(&mut self, n: u64) {
+        self.words.forget(n);
         self.pressed.retain(|_, (of, _)| *of != n);
         let Some(view) = self.views.get_mut(&n) else {
             return;
@@ -581,6 +670,7 @@ impl WebViews {
         let Some(at) = self.hubs.iter().position(|h| h.number == number) else {
             return;
         };
+        self.words.forget_hub(number);
         let mut hub = self.hubs.remove(at);
         let mut page = Page::new(());
         hub.downloads.clear(&mut page);
@@ -906,6 +996,7 @@ impl WebViews {
         let has_menu = self.views[&n].about.is_some();
         self.release_navigations(n);
         self.leave(n);
+        self.words.close(n);
         let view = self.views.remove(&n);
         let has_focus = view.as_ref().is_some_and(|v| v.seat.is_some());
         let has_dialog = view.is_some_and(|v| v.has_dialog);
@@ -1180,6 +1271,9 @@ impl WebViews {
             } => {
                 let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
                 let own = target.rsplit(':').next().unwrap_or_default();
+                if let ("text-context", Some(("page", n))) = (kind.as_str(), split(own)) {
+                    return self.text_context(n, seq, get(&props, "seat").unwrap_or_default());
+                }
                 let answer = match (kind.as_str(), split(own)) {
                     ("forget", _) => self.forget(&target),
                     ("launch", _) => self.launch(&target, &props),
@@ -1187,7 +1281,6 @@ impl WebViews {
                         Some(copy) => exchange::paste(&copy.items, &props),
                         None => vec![val("error", "failed")],
                     },
-                    ("text-context", Some(("page", n))) => self.text_context(n),
                     _ => vec![val("error", "unhandled")],
                 };
                 self.out
@@ -1227,6 +1320,7 @@ impl WebViews {
                 "appearance" | "theme" => {}
                 "clipboard" => self.others.retain(|o| *o.id != *id),
                 "opener" => self.opener = None,
+                _ if self.words.forget_tool(&kind, &id) => self.tell_all_actions(),
                 _ => self.drop_view(&id),
             },
             _ => {}
@@ -1260,6 +1354,9 @@ impl WebViews {
 
     /// An object of someone else, or what we have saved before a crash
     fn observed(&mut self, kind: &str, id: &str, props: &[Prop], is_new: bool) {
+        if self.words.learn(kind, id, props, is_new) {
+            return self.tell_all_actions();
+        }
         match kind {
             "state" => {
                 if let (Some(of), Some((_, n))) = (get(props, "for"), split(id)) {
@@ -1427,6 +1524,13 @@ impl WebViews {
                 record! { request_id: request, launched: !has(props, "error") },
             ),
             Asked::Opened(None) => {}
+            Asked::Write(number) => {
+                let page = self.words.page_of(number);
+                if let Some(here) = page.and_then(|(n, seat)| self.here(n, &seat)) {
+                    let all = self.words.written(&here, number, props);
+                    self.carry_out(here.t, all, &here.seat);
+                }
+            }
         }
     }
 
@@ -1543,6 +1647,12 @@ impl WebViews {
                         self.tell(hub, message, values);
                     }
                 }
+            }
+            return;
+        }
+        if let Some(answer) = self.words.spell(hub, name, value) {
+            if let Some((message, values)) = answer {
+                self.tell(hub, message, values);
             }
             return;
         }
@@ -1738,7 +1848,25 @@ impl WebViews {
             }
             "view_accept_presented_backing_store" => self.show_frame(n, value.get("damage_rect")),
             "view_navigation_load_start" => self.starts(n, &text("url")),
-            "view_state_changed" => self.learn(n, value.get("state")),
+            "view_state_changed" => {
+                let could_change = view.takes_text();
+                self.learn(n, value.get("state"));
+                let view = self.views.get(&n);
+                // The engine shows the menu before it says what is typed in the field that was pressed.
+                let about = view.and_then(|v| v.about.as_ref());
+                if about.is_some_and(|about| about.get("is_editable").flag())
+                    && view.is_some_and(|v| v.takes_text() != could_change)
+                {
+                    self.show_context(n);
+                }
+            }
+            "view_selected_text" => {
+                let seat = view.seat.clone().unwrap_or_default();
+                if let Some(here) = self.here(n, &seat) {
+                    let all = self.words.selected(&here, value);
+                    self.carry_out(n, all, &seat);
+                }
+            }
             "view_favicon_change" => {
                 let picture = frames::picture(value.get("favicon"));
                 let data = picture.and_then(|p| p.shrink(ICON).to_png());
@@ -1790,6 +1918,7 @@ impl WebViews {
             "view_web_content_crashed" => {
                 view.asks.clear();
                 view.is_loading = false;
+                self.words.forget(n);
                 self.wonder(n, Ask::Crashed);
             }
             "view_request_alert" => self.wonder(n, Ask::Alert(text("message"))),
@@ -2149,11 +2278,33 @@ impl WebViews {
         };
         view.set_spot(request.get("widget_position"));
         view.about = Some(request.clone());
-        let items = menu(view, request);
         self.settle(n);
+        self.show_context(n);
+    }
+
+    fn show_context(&mut self, n: u64) {
+        let about = self.views.get(&n).and_then(|v| v.about.clone());
+        let Some((request, here)) = about.zip(self.here(n, "")) else {
+            return;
+        };
+        let view = self.views.get_mut(&n);
+        if view.is_some_and(|v| v.fingers.delays(&request)) {
+            return;
+        }
+        let [first, last] = self.words.menu(&here, &request);
+        let items = menu(&self.views[&n], &request);
+        let selected = request.get("selected_text").text();
+        let can_search = self.opener.is_some()
+            && !here.is_private
+            && !request.get("is_editable").flag()
+            && !selected.trim().is_empty();
+        let search =
+            can_search.then(|| MenuItem::about("search", "Search the Web for", &selected, ""));
+        let id_of = |name: &str| format!("ctx-{name}-{n}");
         let at = [val("at", format!("spot-{n}"))];
         self.page(|page| {
             page.put_with("popup", &format!("context-{n}"), &at, |page| {
+                text_tools::draw(page, &first, &id_of);
                 for (i, group) in items.iter().enumerate() {
                     if i > 0 {
                         let line = [val("type", "separator")];
@@ -2164,6 +2315,8 @@ impl WebViews {
                         page.put("menu-item", &format!("ctx-{name}-{n}"), &props);
                     }
                 }
+                text_tools::draw(page, search.as_slice(), &id_of);
+                text_tools::draw(page, &last, &id_of);
             })
         });
     }
@@ -2192,6 +2345,14 @@ impl WebViews {
         let Some(about) = about else {
             return false;
         };
+        if name == "search" {
+            let url = address::search(&self.search, &about.get("selected_text").text());
+            self.open_outside(&[val("url", url)], None);
+            return true;
+        }
+        if self.choose_words(n, name, seat, true) {
+            return true;
+        }
         let link = about.get("link_navigation").get("url").text();
         let link = html::link_of(&link).unwrap_or(link);
         let thing = about.get("navigation").get("url").text();
@@ -2229,7 +2390,10 @@ impl WebViews {
     }
 
     /// Something was chosen in the standard Edit menu. Returns whether that is known.
-    fn edit(&mut self, n: u64, name: &str) -> bool {
+    fn edit(&mut self, n: u64, name: &str, seat: &str) -> bool {
+        if matches!(name, "speak" | "stop-speaking" | "dictate") {
+            return self.choose_words(n, name, seat, false);
+        }
         let Some(view) = self.views.get(&n).filter(|v| v.can_do(name)) else {
             return false;
         };
@@ -2359,16 +2523,6 @@ impl WebViews {
         let Some(view) = self.views.get_mut(&n) else {
             return handled(false);
         };
-        let ratio = view.ratio;
-        let seat = get(props, "seat").unwrap_or_default().to_owned();
-        let away;
-        let (kind, props) = match kind {
-            "pointercancel" => {
-                away = keys::cancelled(props);
-                ("pointerup", away.as_slice())
-            }
-            _ => (kind, props),
-        };
         match kind {
             "pointerdown" => {
                 view.is_for_window = view.is_for_window_at(props);
@@ -2377,10 +2531,48 @@ impl WebViews {
                     return handled(false);
                 }
             }
-            "pointerup" if std::mem::take(&mut view.is_for_window) => return handled(false),
+            "pointerup" | "pointercancel" if std::mem::take(&mut view.is_for_window) => {
+                return handled(false);
+            }
             "click" | "dblclick" => return handled(!view.is_for_window_at(props)),
             _ => {}
         }
+        if let Some(outcome) = view.fingers.follow(kind, props) {
+            return self.follow_finger(n, outcome);
+        }
+        match kind {
+            "pointercancel" => self.mouse_event(n, "pointerup", &keys::cancelled(props), None),
+            _ => self.mouse_event(n, kind, props, None),
+        }
+    }
+
+    /// A finger is made into a mouse for the page.
+    fn follow_finger(&mut self, n: u64, outcome: Outcome) -> Vec<Prop> {
+        for step in outcome.steps {
+            self.mouse_event(n, step.kind, &step.props, step.count);
+        }
+        if outcome.shows_menu {
+            self.show_context(n);
+        }
+        let mut answer = handled(true);
+        answer.extend(outcome.captures.then(|| flag("capture")));
+        answer
+    }
+
+    /// What someone does in a page, besides what fingers mean. `clicks` is how many presses in a row this is, if that is
+    /// known.
+    fn mouse_event(
+        &mut self,
+        n: u64,
+        kind: &str,
+        props: &[Prop],
+        clicks: Option<i32>,
+    ) -> Vec<Prop> {
+        let Some(view) = self.views.get_mut(&n) else {
+            return handled(false);
+        };
+        let ratio = view.ratio;
+        let seat = get(props, "seat").unwrap_or_default().to_owned();
         let mouse = match kind {
             "pointerdown" => "MouseDown",
             "pointerup" => "MouseUp",
@@ -2388,8 +2580,11 @@ impl WebViews {
             "pointerleave" => "MouseLeave",
             "keydown" | "keyup" => return handled(self.key(n, kind == "keydown", props)),
             "scroll" => {
-                let id = self.id();
                 let is_elastic = !self.look.theme.has_hard_ends();
+                if !view.fingers.is_news(props, is_elastic) {
+                    return handled(true);
+                }
+                let id = self.id();
                 self.view(
                     n,
                     "view_enqueue_mouse_event",
@@ -2408,20 +2603,17 @@ impl WebViews {
             "focus" | "blur" => {
                 let has_focus = kind == "focus";
                 let had_focus = view.seat.is_some();
-                let actions = has_focus.then(|| view.actions(&seat, has(props, "over")));
                 view.seat = has_focus.then_some(seat);
+                view.is_over = has(props, "over");
                 let page = view.view;
-                match actions {
-                    Some(actions) => {
-                        self.page(|page| page.put("app-actions", &format!("edit-{n}"), &actions));
-                    }
-                    None if had_focus => {
+                if has_focus {
+                    self.tell_actions(n);
+                } else {
+                    view.said_actions.clear();
+                    self.replaced.clear();
+                    if had_focus {
                         self.page(|page| page.remove("app-actions", &format!("edit-{n}")));
                     }
-                    None => {}
-                }
-                if !has_focus {
-                    self.replaced.clear();
                 }
                 self.view(
                     n,
@@ -2456,13 +2648,21 @@ impl WebViews {
             }
             _ => return handled(false),
         };
-        let clicks = match kind {
+        let clicks = clicks.unwrap_or_else(|| match kind {
             "pointerdown" => view.count(props, Instant::now()),
             "pointerup" => view.last_count(),
             _ => 0,
-        };
+        });
+        if matches!(kind, "pointerdown" | "pointerup") {
+            view.pointer = number(props, "x").zip(number(props, "y"));
+        }
         if kind == "pointerdown" {
             let is_document = view.settings.is_untrusted;
+            if number(props, "button") == Some(2.0)
+                && let Some(here) = self.here(n, &seat)
+            {
+                self.words.pressed(&here);
+            }
             self.page(|page| page.focus(&format!("page-{n}"), &seat));
             let delta = match number(props, "button").map(|b| b as i32) {
                 Some(3) => -1,
@@ -2559,12 +2759,26 @@ impl WebViews {
             self.look.wish(props);
             return handled(true);
         }
+        if id == SEARCH {
+            let search = get(props, "value").unwrap_or(address::ENGINES[0].0);
+            search.clone_into(&mut self.search);
+            return handled(true);
+        }
+        if self.words.setting(id, props) {
+            return handled(true);
+        }
         let Some((name, n)) = split(id) else {
             return handled(false);
         };
+        if let Some(all) = self.words.event(name, n, kind, props) {
+            self.carry_out(n, all, seat);
+            return handled(true);
+        }
         let is_known = match (name, kind) {
             ("page", _) => return self.page_event(n, kind, props),
-            ("edit", "activate-action") => self.edit(n, get(props, "name").unwrap_or_default()),
+            ("edit", "activate-action") => {
+                self.edit(n, get(props, "name").unwrap_or_default(), seat)
+            }
             ("root", "resize") => {
                 let side = |name| number(props, name).unwrap_or(0.0);
                 let space = (side("width"), side("height"));
@@ -2676,23 +2890,26 @@ impl WebViews {
         }
     }
 
-    /// What is around the caret, for input methods
-    fn text_context(&mut self, n: u64) -> Vec<Prop> {
-        let view = self.views.get_mut(&n);
-        let Some(view) = view.filter(|v| v.takes_text() && !v.is_secret()) else {
-            return vec![val("error", "unhandled")];
+    /// What is around the caret, for input methods, and what is selected, for dictionaries
+    fn text_context(&mut self, n: u64, seq: u64, seat: &str) {
+        if let Some(view) = self.views.get_mut(&n) {
+            if view.takes_text() {
+                let caret = view.ime.get("caret_rect").clone();
+                view.set_spot(&caret);
+            } else if let Some((x, y)) = view.pointer {
+                view.spot = Some([x, y, 1.0, 1.0]);
+            }
+            self.settle(n);
+        }
+        let is_there = self.views.get(&n).is_some_and(|v| v.view.is_some());
+        let here = self.here(n, seat).filter(|_| is_there);
+        let answer = match here.map(|here| self.words.context(&here, seq)) {
+            Some(Ok(answer)) => answer,
+            Some(Err(all)) => return self.carry_out(n, all, seat),
+            None => vec![val("error", "unhandled")],
         };
-        let caret = view.ime.get("caret_rect").clone();
-        view.set_spot(&caret);
-        let text = |name: &str| view.ime.get(name).text();
-        let answer = vec![
-            val("before", text("text_before_cursor")),
-            val("selected", ""),
-            val("after", text("text_after_cursor")),
-            val("caret", format!("{}:spot-{n}", self.client)),
-        ];
-        self.settle(n);
-        answer
+        self.out
+            .batch(|em| em.response("text-context", seq, &answer));
     }
 }
 

@@ -10,6 +10,7 @@ pub mod cards;
 pub mod downloads;
 pub mod exchange;
 pub mod extension;
+pub mod fingers;
 pub mod frames;
 mod html;
 pub mod hub;
@@ -23,6 +24,7 @@ pub mod url;
 mod view;
 mod webviews;
 pub mod wire;
+pub mod words;
 
 use std::io;
 use std::path::PathBuf;

@@ -10,6 +10,7 @@ use byo_web_app::fetch::Found;
 
 use crate::address;
 use crate::asks::Ask;
+use crate::fingers::Fingers;
 use crate::frames::Frames;
 use crate::platform::Pixels;
 use crate::wire::Value;
@@ -84,6 +85,9 @@ pub struct Tab {
     pub is_audible: bool,
     /// When the last press was, where, and how many there were in a row
     pub press: Option<(Instant, (f64, f64), i32)>,
+    /// Where someone last pressed, or let go
+    pub pointer: Option<(f64, f64)>,
+    pub fingers: Fingers,
     /// When someone last did something in the page that it may react to
     pub touched: Option<Instant>,
 }

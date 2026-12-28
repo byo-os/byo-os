@@ -283,6 +283,9 @@ pub fn info(look: &Look, shortcuts: &[&str]) -> Value {
         supports_private_browsing_windows: true,
         supports_client_side_window_decorations: true,
         preferred_languages: languages,
+        // `words.rs` answers.
+        has_spell_checker: true,
+        spell_checker_learns_for_every_tag: true,
         // As the compositor says in `phase` of `!scroll`. Otherwise, the engine does it by itself after the fingers.
         reports_scroll_momentum: cfg!(target_os = "macos"),
         // It never asks again, so `keys::wheel` sees to it that it isn't if the setting is off.

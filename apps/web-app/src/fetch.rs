@@ -65,6 +65,7 @@ pub fn plain(page: &Url, title: &str) -> Manifest {
         display: Display::default(),
         is_overlay: false,
         theme: None,
+        theme_dark: None,
         background: None,
         icons: Vec::new(),
         shortcuts: Vec::new(),
@@ -97,6 +98,7 @@ fn look_with(web: &dyn Fetch, address: &str, title: &str) -> Result<Found, Strin
     let title = head.name.as_deref().unwrap_or(title);
     let mut manifest = manifest.unwrap_or_else(|| plain(&page, title));
     manifest.theme = manifest.theme.or(head.theme);
+    manifest.theme_dark = head.theme_dark;
     if manifest.icons.is_empty() {
         manifest.icons = head.icons;
     }
@@ -132,7 +134,8 @@ mod tests {
         fn get(&self, request: &Request) -> Result<Reply, Trouble> {
             let body: &[u8] = match request.url.as_str() {
                 "https://a.org/" => {
-                    b"<html><head><title>Page</title><link rel=manifest href=/app/m.json></head></html>"
+                    b"<html><head><title>Page</title><link rel=manifest href=/app/m.json>\
+                    <meta name=theme-color media='(prefers-color-scheme: dark)' content=#123></head></html>"
                 }
                 "https://a.org/app/m.json" => br#"{"name": "The App", "start_url": "/app/"}"#,
                 "https://slow.org/" => return Err(Trouble::Slow),
@@ -149,6 +152,7 @@ mod tests {
         let found = look_with(&Site, "https://a.org/", "Something").unwrap();
         assert!(found.is_app && found.icon.is_none());
         assert_eq!(found.manifest.name, "The App");
+        assert_eq!(found.manifest.theme_dark, Some(0x11_2233));
         assert_eq!(found.manifest.start.to_string(), "https://a.org/app/");
         // One that says nothing can still be an app.
         let found = look_with(&Site, "https://slow.org/", "Slow").unwrap();

@@ -200,6 +200,16 @@ fn behind(id: String, side: &str, width: f64) -> Option<Part> {
     (width > 0.0).then(|| Part::new("view", id, part))
 }
 
+/// The color of the top, if the website has one for now. Next to everything else that is dark, a light one would be
+/// too bright, unless it was made for that.
+fn bar_color(app: &WebApp) -> Option<u32> {
+    let usual = app.app.theme;
+    match app.is_dark {
+        true => (app.app.theme_dark).or(usual.filter(|color| !is_light(*color))),
+        false => usual,
+    }
+}
+
 /// The top, in the color of the app
 fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
     Part::new("view", format!("bar-{n}"), |id, page| {
@@ -213,11 +223,13 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
             true => "h-safe-top-or-toolbar-sm",
             false => "h-safe-top overflow-clip",
         };
+        // What is around it only cuts off a rectangle, and its color would be in the corners of the window.
         let class = format!(
-            "relative w-full {height} px-safe-top-or-toolbar shrink-0 flex-row items-center gap-1"
+            "relative w-full {height} px-safe-top-or-toolbar shrink-0 flex-row items-center gap-1 \
+             rounded-t-concentric"
         );
         let mut props = vec![val("class", class)];
-        let color = app.app.theme;
+        let color = bar_color(app);
         props.extend(color.map(|c| val("background-color", hex(c))));
         let text = match color.map(is_light) {
             Some(true) => "text-black",
