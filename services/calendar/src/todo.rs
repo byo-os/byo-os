@@ -548,18 +548,14 @@ impl Store {
     }
 
     /// Take one out of its list, with all that is about it.
-    fn take_todo(&mut self, id: &str) -> io::Result<Vec<Component>> {
-        let list = self.list_of(id)?;
+    fn take_todo(&mut self, list: usize, id: &str) -> io::Result<()> {
         let calendar = &self.calendars[list];
         let path = calendar.todo_file(id).cloned().unwrap_or_default();
         let mut roots = calendar.files[&path].roots.clone();
-        let mut taken = Vec::new();
         for root in &mut roots {
-            let is_it = |c: &mut Component| is_todo(c) && c.text("UID") == id;
-            taken.extend(root.children.extract_if(.., is_it));
+            root.children.retain(|c| !is_todo(c) || c.text("UID") != id);
         }
-        self.save(list, &path, roots)?;
-        Ok(taken)
+        self.save(list, &path, roots)
     }
 
     /// Those in one, and in those, in this order
@@ -635,9 +631,19 @@ impl Store {
             }
             let to = self.calendars[to].id.clone();
             for id in std::iter::once(id.to_owned()).chain(self.below(id)) {
-                let taken = self.take_todo(&id)?;
+                let from = self.list_of(&id)?;
                 let to = self.writable(Some(&to))?;
-                self.insert_todo(to, taken)?;
+                if from == to {
+                    continue;
+                }
+                let calendar = &self.calendars[from];
+                let path = calendar.todo_file(&id).cloned().unwrap_or_default();
+                let roots = calendar.files[&path].roots.iter();
+                let is_it = |c: &&Component| is_todo(c) && c.text("UID") == id;
+                let copy = roots.flat_map(|r| r.children.iter().filter(is_it));
+                // First there, so that it is never nowhere
+                self.insert_todo(to, copy.cloned().collect())?;
+                self.take_todo(from, &id)?;
             }
         }
         Ok(id.to_owned())
@@ -690,9 +696,9 @@ impl Store {
     pub fn remove_todo(&mut self, id: &str) -> io::Result<()> {
         self.list_of(id)?;
         for id in self.below(id) {
-            self.take_todo(&id)?;
+            self.take_todo(self.list_of(&id)?, &id)?;
         }
-        self.take_todo(id).map(drop)
+        self.take_todo(self.list_of(id)?, id)
     }
 
     /// Have these be in this order.
@@ -763,8 +769,8 @@ impl Store {
             let to = self.calendars[place].id.clone();
             for (id, set) in sets {
                 // It may be in another list already.
-                if self.list_of(&id).is_ok() {
-                    self.take_todo(&id)?;
+                if let Ok(list) = self.list_of(&id) {
+                    self.take_todo(list, &id)?;
                 }
                 let place = self.writable(Some(&to))?;
                 self.insert_todo(place, set)?;

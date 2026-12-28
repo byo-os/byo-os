@@ -49,6 +49,7 @@ pub mod text_tools;
 pub mod titles;
 pub mod trash;
 pub mod types;
+pub mod undo;
 pub mod uri;
 pub mod wallpaper;
 pub mod weather;

@@ -30,7 +30,7 @@ how many there are at most.
 |---|---|
 | `?event` | all about the one with an `id` and `at`: also `notes`, `url`, `repeat` (as an `RRULE`), `zone`, and `remind`, which are minutes before it starts, with spaces between them |
 | `?put` | Without an `id`, a new one with `title`, `start`, `end`, `calendar`, and the same others. With one, it changes only what is mentioned. The answer has the `id` |
-| `?remove` | Delete the one with an `id` |
+| `?remove` | Delete the one with an `id`. If the same one is in several calendars, `from` says which of them is meant, also for `?event` and `?put` |
 | `?import` | Copy what is in the file `path` into a `calendar`. Events that are there already are replaced |
 | `?create` | A new calendar, with a `label` |
 | `?undo`, `?redo` | The last change to events, whoever has made it |

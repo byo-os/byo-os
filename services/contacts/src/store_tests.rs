@@ -115,6 +115,22 @@ fn new_ones() {
     assert!(t.names().is_empty());
 }
 
+/// Google writes them without any IDs.
+#[test]
+fn several_in_the_same_file() {
+    let all: String = ["A", "B", "C", "D"]
+        .map(|n| card(&format!("FN:{n}")))
+        .concat();
+    let mut t = Test::new("several", &[("a/all.vcf", &all)]);
+    t.store.remove("all").unwrap();
+    t.store.remove("all-1").unwrap();
+    assert_eq!(t.names(), ["C", "D"]);
+    let mut t = Test::new("several", &[("a/all.vcf", &all)]);
+    let ids = ["all", "all-1", "all-2"].map(str::to_owned);
+    t.store.merge(&ids).unwrap();
+    assert_eq!(t.names(), ["A", "D"]);
+}
+
 #[test]
 fn others_in_the_same_file_stay() {
     let both = card("FN:Ana\nX-KEPT:1") + &card("FN:Bo\nX-KEPT:2");

@@ -138,7 +138,7 @@ fn new_ones() {
     let id = t.store.add(&change).unwrap();
     // Someone else can read it.
     let mut other = Store::new(t.root.clone());
-    let (moment, details) = other.details(&id, "").unwrap();
+    let (moment, details) = other.details(&id, None, "").unwrap();
     assert_eq!(
         (moment.title.as_str(), details.notes.as_str()),
         ("Lunch", "Two\nlines")
@@ -150,7 +150,7 @@ fn new_ones() {
         time: Some((at("2026-12-25T00:00"), at("2026-12-27T00:00"), true)),
         ..Change::default()
     };
-    other.change(&id, "", Scope::One, &day).unwrap();
+    other.change(&id, None, "", Scope::One, &day).unwrap();
     t.store.update();
     assert_eq!(t.whole(), ["Lunch 12-25-27"]);
 
@@ -161,14 +161,14 @@ fn new_ones() {
         calendar: Some(work.clone()),
         ..Change::default()
     };
-    t.store.change(&id, "", Scope::All, &there).unwrap();
-    let (moment, _) = t.store.details(&id, "").unwrap();
+    t.store.change(&id, None, "", Scope::All, &there).unwrap();
+    let (moment, _) = t.store.details(&id, None, "").unwrap();
     assert_eq!(moment.calendar, work);
     t.store.set(&work, "hidden", "true").unwrap();
     assert!(t.whole().is_empty());
     t.store.set(&work, "hidden", "false").unwrap();
-    t.store.remove(&id, "", Scope::All).unwrap();
-    assert!(t.whole().is_empty() && t.store.remove(&id, "", Scope::All).is_err());
+    t.store.remove(&id, None, "", Scope::All).unwrap();
+    assert!(t.whole().is_empty() && t.store.remove(&id, None, "", Scope::All).is_err());
 }
 
 #[test]
@@ -179,12 +179,13 @@ fn one_of_many() {
     t.store
         .change(
             "a",
+            None,
             &keys[2],
             Scope::One,
             &timed("2026-06-04T10:00", "2026-06-04T11:00"),
         )
         .unwrap();
-    t.store.remove("a", &keys[3], Scope::One).unwrap();
+    t.store.remove("a", None, &keys[3], Scope::One).unwrap();
     assert_eq!(
         t.whole(),
         [
@@ -197,6 +198,7 @@ fn one_of_many() {
     t.store
         .change(
             "a",
+            None,
             &keys[1],
             Scope::One,
             &timed("2026-06-03T07:00", "2026-06-03T07:30"),
@@ -205,8 +207,71 @@ fn one_of_many() {
     assert_eq!(t.whole()[1], "Walk 06-03 07:00-07:30");
     let text = std::fs::read_to_string(t.root.join("a/a.ics")).unwrap();
     assert!(text.contains("X-KEPT:1"), "{text}");
-    t.store.remove("a", &keys[1], Scope::One).unwrap();
+    t.store.remove("a", None, &keys[1], Scope::One).unwrap();
     assert_eq!(t.whole().len(), 2);
+}
+
+/// The end of a series goes with it.
+#[test]
+fn ends_move_too() {
+    let daily = DAILY.replace(";COUNT=4", "");
+    let mut t = Test::new("until", &[("a/a.ics", &daily)]);
+    t.store
+        .remove("a", None, "20260604T080000", Scope::Following)
+        .unwrap();
+    let count = t.whole().len();
+    let earlier = timed("2026-06-01T07:00", "2026-06-01T07:30");
+    t.store
+        .change("a", None, &t.keys()[0], Scope::All, &earlier)
+        .unwrap();
+    assert_eq!(t.whole().len(), count, "{:?}", t.whole());
+    let much_later = timed("2026-06-01T21:00", "2026-06-01T21:30");
+    t.store
+        .change("a", None, &t.keys()[0], Scope::All, &much_later)
+        .unwrap();
+    assert_eq!(t.whole().len(), count, "{:?}", t.whole());
+}
+
+#[test]
+fn the_same_one_in_two_calendars() {
+    let one = "BEGIN:VEVENT\nUID:x\nSUMMARY:Lunch\nDTSTART:20260601T120000\nEND:VEVENT";
+    let mut t = Test::new("two", &[("a/x.ics", one), ("b/x.ics", one)]);
+    let change = Change {
+        title: Some("Dinner".into()),
+        ..Change::default()
+    };
+    let id = t.store.calendars[1].id.clone();
+    let read = |t: &Test, name: &str| std::fs::read_to_string(t.root.join(name));
+    t.store
+        .change("x", Some(&id), "", Scope::All, &change)
+        .unwrap();
+    assert!(read(&t, "a/x.ics").unwrap().contains("Lunch"));
+    assert!(read(&t, "b/x.ics").unwrap().contains("Dinner"));
+    t.store.remove("x", Some(&id), "", Scope::All).unwrap();
+    assert!(read(&t, "a/x.ics").is_ok() && read(&t, "b/x.ics").is_err());
+}
+
+/// If it can't be written there, it stays where it is.
+#[test]
+fn moving_to_where_nothing_can_be_written() {
+    let one = "BEGIN:VEVENT\nUID:x\nSUMMARY:Lunch\nDTSTART:20260601T120000\nEND:VEVENT";
+    let mut t = Test::new("stays", &[("a/x.ics", one), ("b/other.ics", "")]);
+    // Something is in the way.
+    std::fs::create_dir(t.root.join("b/x.ics")).unwrap();
+    let change = Change {
+        calendar: Some(t.store.calendars[1].id.clone()),
+        ..Change::default()
+    };
+    assert!(t.store.change("x", None, "", Scope::All, &change).is_err());
+    assert_eq!(t.whole().len(), 1);
+}
+
+#[test]
+fn letters_that_are_cut() {
+    let line = b"BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:x\r\nSUMMARY:B\xC3\r\n \xBCro\r\nDTSTART:20260601T120000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    let text = ics::decode(line);
+    assert!(text.contains("SUMMARY:Büro\r\n"), "{text}");
+    assert_eq!(ics::decode(b"SUMMARY:B\xFCro\n"), "SUMMARY:Büro\n");
 }
 
 #[test]
@@ -217,7 +282,9 @@ fn all_of_them() {
         title: Some("Swim".into()),
         ..timed("2026-06-04T09:00", "2026-06-04T10:00")
     };
-    t.store.change("a", &keys[2], Scope::All, &change).unwrap();
+    t.store
+        .change("a", None, &keys[2], Scope::All, &change)
+        .unwrap();
     let expected = [
         "Swim 06-01 09:00-10:00",
         "Swim 06-03 18:00-19:00",
@@ -230,7 +297,7 @@ fn all_of_them() {
         ..Change::default()
     };
     t.store
-        .change("a", &t.keys()[0], Scope::All, &never)
+        .change("a", None, &t.keys()[0], Scope::All, &never)
         .unwrap();
     assert_eq!(t.whole(), expected[..1]);
 }
@@ -245,7 +312,7 @@ fn from_one_on() {
     };
     let id = t
         .store
-        .change("a", &keys[2], Scope::Following, &change)
+        .change("a", None, &keys[2], Scope::Following, &change)
         .unwrap();
     assert_ne!(id, "a");
     let expected = [
@@ -256,12 +323,12 @@ fn from_one_on() {
     ];
     assert_eq!(t.whole(), expected);
     t.store
-        .remove(&id, "20260605T080000", Scope::Following)
+        .remove(&id, None, "20260605T080000", Scope::Following)
         .unwrap();
     assert_eq!(t.whole(), expected[..3]);
     t.store.before.clear();
     t.store
-        .remove("a", "20260601T080000", Scope::Following)
+        .remove("a", None, "20260601T080000", Scope::Following)
         .unwrap();
     assert_eq!(t.whole(), expected[2..3]);
     let before = std::mem::take(&mut t.store.before);
@@ -296,7 +363,7 @@ fn days_of_the_week_move() {
         ..Change::default()
     };
     t.store
-        .change("w", "20261022T190000", Scope::All, &change)
+        .change("w", None, "20261022T190000", Scope::All, &change)
         .unwrap();
     assert_eq!(hours(&t), ["Fri 23 20", "Fri 30 20", "Fri 06 20"]);
     let text = std::fs::read_to_string(t.root.join("a/w.ics")).unwrap();

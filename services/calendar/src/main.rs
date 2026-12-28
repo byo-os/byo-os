@@ -16,6 +16,7 @@ use byo::{Command, Prop};
 use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
+use byo_kit::undo::History;
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::TimeZone;
 use jiff::{ToSpan, Zoned};
@@ -28,9 +29,6 @@ const ALL: &str = "all";
 
 /// Reminders can be this long before what they are about.
 const AHEAD: i64 = 32;
-
-/// How many changes can be undone
-const UNDOS: usize = 50;
 
 enum Input {
     Commands(Vec<Command>),
@@ -50,29 +48,6 @@ struct Reminder {
     about: About,
     /// When it comes back
     later: Option<Zoned>,
-}
-
-#[derive(Default)]
-struct History {
-    undo: Vec<Before>,
-    redo: Vec<Before>,
-}
-
-impl History {
-    /// Forget what would bring back an older state of files that have changed since.
-    fn forget(&mut self, changed: &Before) {
-        let is_other = |step: &Before| !step.iter().any(|(p, _)| changed.iter().any(|c| c.0 == *p));
-        self.undo.retain(is_other);
-        self.redo.retain(is_other);
-    }
-
-    fn add(&mut self, before: Before) {
-        self.undo.push(before);
-        self.redo.clear();
-        if self.undo.len() > UNDOS {
-            self.undo.remove(0);
-        }
-    }
 }
 
 struct Calendars {
@@ -102,6 +77,11 @@ fn time(text: &str) -> Option<(DateTime, bool)> {
         true => Some((text.parse().ok()?, false)),
         false => Some((text.parse::<Date>().ok()?.to_datetime(Time::MIN), true)),
     }
+}
+
+/// The calendar with the event that is meant, as the same one can be in several
+fn from(props: &[Prop]) -> Option<&str> {
+    get(props, "from")?.rsplit(':').next()
 }
 
 fn zoned(at: DateTime) -> Option<Zoned> {
@@ -557,7 +537,7 @@ impl Calendars {
         let id = get(props, "id").unwrap_or_default();
         let (moment, details) = self
             .store
-            .details(id, at)
+            .details(id, from(props), at)
             .ok_or("The event doesn’t exist.")?;
         let remind: Vec<_> = details.remind.iter().map(i64::to_string).collect();
         Ok(vec![
@@ -581,14 +561,7 @@ impl Calendars {
             true => &mut self.todos,
             false => &mut self.events,
         };
-        let (from, to) = match is_redo {
-            true => (&mut history.redo, &mut history.undo),
-            false => (&mut history.undo, &mut history.redo),
-        };
-        let Some(before) = from.pop() else {
-            return Err(io::Error::other("There’s nothing to undo."));
-        };
-        to.push(self.store.restore(before)?);
+        history.take_back(is_redo, |before| self.store.restore(before))?;
         Ok(Vec::new())
     }
 
@@ -604,17 +577,21 @@ impl Calendars {
         let is_todo = is_about_todos(kind, props);
         let id = get(props, "id").unwrap_or_default();
         let at = get(props, "at").unwrap_or_default();
+        let from = from(props);
         let calendar = get(props, "calendar").map(|c| c.rsplit(':').next().unwrap_or_default());
         let done = match kind {
             "put" => {
                 let change = change(props)?;
                 let id = match id {
                     "" => self.store.add(&change),
-                    id => self.store.change(id, at, scope(props), &change),
+                    id => self.store.change(id, from, at, scope(props), &change),
                 };
                 id.map(|id| vec![val("id", id)])
             }
-            "remove" => self.store.remove(id, at, scope(props)).map(|()| Vec::new()),
+            "remove" => self
+                .store
+                .remove(id, from, at, scope(props))
+                .map(|()| Vec::new()),
             "import" => {
                 let path = Path::new(get(props, "path").unwrap_or_default());
                 let count = self.store.import(path, calendar);
@@ -640,9 +617,6 @@ impl Calendars {
 
     /// Remember what files were like, to undo that.
     fn changed(&mut self, before: Before, is_todo: bool) {
-        if before.is_empty() {
-            return;
-        }
         let (own, other) = match is_todo {
             true => (&mut self.todos, &mut self.events),
             false => (&mut self.events, &mut self.todos),

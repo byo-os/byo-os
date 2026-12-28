@@ -167,6 +167,24 @@ impl Component {
 /// How many can be in each other. Real files have three.
 const DEEPEST: usize = 16;
 
+/// The text of a file. Lines can be cut in the middle of a letter, so this also joins them.
+pub fn decode(data: &[u8]) -> String {
+    let mut text = Vec::with_capacity(data.len());
+    let mut rest = data;
+    while let Some((byte, after)) = rest.split_first() {
+        if *byte == b'\n' && matches!(after.first(), Some(b' ' | b'\t')) {
+            text.pop_if(|b| *b == b'\r');
+            rest = &after[1..];
+            continue;
+        }
+        text.push(*byte);
+        rest = after;
+    }
+    // Old programs write Latin-1.
+    String::from_utf8(text)
+        .unwrap_or_else(|e| e.as_bytes().iter().map(|b| char::from(*b)).collect())
+}
+
 /// All components at the top, which are calendars in a proper file.
 pub fn parse(text: &str) -> Vec<Component> {
     let mut lines: Vec<String> = Vec::new();

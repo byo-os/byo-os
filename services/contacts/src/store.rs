@@ -42,8 +42,7 @@ pub struct Book {
     files: BTreeMap<PathBuf, File>,
 }
 
-/// What files were like before a change. Those that weren't there have nothing.
-pub type Before = Vec<(PathBuf, Option<Vec<u8>>)>;
+pub use byo_kit::undo::Before;
 
 pub struct Store {
     root: PathBuf,
@@ -524,7 +523,13 @@ impl Store {
             if entry.id == id && !std::mem::replace(&mut is_gone, true) {
                 continue;
             }
-            cards.push(entry.card.clone());
+            let mut card = entry.card.clone();
+            if card.content("UID").is_empty() {
+                // Its ID came from its place in the file, which is another one now.
+                card.upgrade();
+                card.lines.insert(1, Line::text("UID", &entry.id));
+            }
+            cards.push(card);
         }
         self.save(book, &path, cards)
     }

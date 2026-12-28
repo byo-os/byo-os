@@ -405,7 +405,10 @@ fn lists() {
         ..Change::default()
     };
     let id = t.store.add(&change).unwrap();
-    assert_eq!(t.store.details(&id, "").unwrap().0.calendar, "in-both");
+    assert_eq!(
+        t.store.details(&id, None, "").unwrap().0.calendar,
+        "in-both"
+    );
 
     let there = TodoChange {
         list: Some(shop.clone()),

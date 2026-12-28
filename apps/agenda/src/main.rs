@@ -301,7 +301,11 @@ impl Agenda {
 
     fn load_details(&mut self) {
         if let Some(event) = &self.chosen {
-            let which = [val("id", &*event.id), val("at", &*event.at)];
+            let which = [
+                val("id", &*event.id),
+                val("at", &*event.at),
+                val("from", &*event.calendar),
+            ];
             self.ask("event", &which, Asked::Details);
         }
     }
@@ -352,6 +356,7 @@ impl Agenda {
         let mut all = vec![
             val("id", &*event.id),
             val("at", &*event.at),
+            val("from", &*event.calendar),
             val("scope", self.scope),
         ];
         all.extend(props.iter().cloned());
@@ -439,6 +444,7 @@ impl Agenda {
         let which = [
             val("id", &*event.id),
             val("at", &*event.at),
+            val("from", &*event.calendar),
             val(
                 "scope",
                 if event.at.is_empty() {

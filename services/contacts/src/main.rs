@@ -16,6 +16,7 @@ use byo::{Command, Prop};
 use byo_kit::find::{rank, simplify};
 use byo_kit::out::{SharedOut, base64, flag, val};
 use byo_kit::props::{get, number};
+use byo_kit::undo::History;
 use byo_kit::uri::{decode, encode};
 use contact::{Change, Contact, Day, Entry, TEXTS};
 use jiff::civil::Date;
@@ -23,9 +24,6 @@ use store::{Before, Store};
 
 /// Who gets the requests
 const ALL: &str = "all";
-
-/// How many changes can be undone
-const UNDOS: usize = 50;
 
 /// What is larger isn't a photo of someone.
 const LARGEST_PHOTO: u64 = 64 << 20;
@@ -43,8 +41,7 @@ struct Contacts {
     /// What others know about the address books
     told: BTreeMap<String, Vec<Prop>>,
     version: u64,
-    undo: Vec<Before>,
-    redo: Vec<Before>,
+    history: History,
 }
 
 /// One value per line, for each of them
@@ -147,8 +144,7 @@ impl Contacts {
             store,
             told: BTreeMap::new(),
             version: 0,
-            undo: Vec::new(),
-            redo: Vec::new(),
+            history: History::default(),
         }
     }
 
@@ -341,18 +337,6 @@ impl Contacts {
         }
     }
 
-    fn take_back(&mut self, is_redo: bool) -> io::Result<Vec<Prop>> {
-        let (from, to) = match is_redo {
-            true => (&mut self.redo, &mut self.undo),
-            false => (&mut self.undo, &mut self.redo),
-        };
-        let Some(before) = from.pop() else {
-            return Err(io::Error::other("There’s nothing to undo."));
-        };
-        to.push(self.store.restore(before)?);
-        Ok(Vec::new())
-    }
-
     fn request(&mut self, kind: &str, props: &[Prop]) -> Result<Vec<Prop>, String> {
         match kind {
             "contacts" => return Ok(self.contacts(props)),
@@ -407,21 +391,15 @@ impl Contacts {
                 self.store.create(label).map(|id| vec![val("id", id)])
             }
             "undo" | "redo" => {
-                let done = self.take_back(kind == "redo");
+                let restore = |before| self.store.restore(before);
+                let done = self.history.take_back(kind == "redo", restore);
                 self.store.before.clear();
-                done
+                done.map(|()| Vec::new())
             }
             _ => return Err("unhandled".into()),
         };
         // Also what was done before something went wrong
-        let before = std::mem::take(&mut self.store.before);
-        if !before.is_empty() {
-            self.undo.push(before);
-            self.redo.clear();
-            if self.undo.len() > UNDOS {
-                self.undo.remove(0);
-            }
-        }
+        self.history.add(std::mem::take(&mut self.store.before));
         self.tell();
         done.map_err(|e| e.to_string())
     }

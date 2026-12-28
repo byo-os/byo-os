@@ -104,6 +104,17 @@ fn compact(at: DateTime) -> String {
 }
 
 impl Time {
+    /// As the end of a rule
+    fn until(&self) -> String {
+        match &self.clock {
+            Clock::Day | Clock::Anywhere => self.line("UNTIL").value,
+            Clock::In(_) => {
+                let utc = self.zoned().with_time_zone(TimeZone::UTC);
+                compact(utc.datetime()) + "Z"
+            }
+        }
+    }
+
     fn parse(line: &Line) -> Option<Self> {
         let value = line.value.trim();
         if value.len() == 8 {
@@ -499,7 +510,7 @@ impl File {
         Some(Self {
             changed: info.modified().ok(),
             size: info.len(),
-            roots: ics::parse(&String::from_utf8_lossy(&text)),
+            roots: ics::parse(&ics::decode(&text)),
         })
     }
 
@@ -537,8 +548,7 @@ const SYMBOL: &str = "symbol";
 /// As in the specification of such folders
 const ORDER: &str = "order";
 
-/// What files were like before a change. Those that weren't there have nothing.
-pub type Before = Vec<(PathBuf, Option<Vec<u8>>)>;
+pub use byo_kit::undo::Before;
 
 pub struct Store {
     root: PathBuf,
@@ -816,9 +826,17 @@ impl Series {
                 clock: clock.clone(),
             };
             if to != old {
+                let until = rule_of(&self.main, &old.clock).and_then(|r| r.until);
                 let rule = self.main.line("RRULE").map(|l| l.value.clone());
                 if let Some(rule) = rule {
-                    let rule = move_rule(&rule, old.at.date(), to.at.date());
+                    let mut rule = move_rule(&rule, old.at.date(), to.at.date());
+                    if let Some(until) = until {
+                        let until = Time {
+                            at: shift(until, old.at, to.at),
+                            clock: clock.clone(),
+                        };
+                        rule = set_part(&rule, "UNTIL", Some(&until.until()));
+                    }
                     self.main.set(Line::new("RRULE", rule));
                 }
                 let moved = |t: DateTime| Time {
@@ -922,13 +940,7 @@ impl Series {
             .unwrap_or(at),
             clock: clock.clone(),
         };
-        let until = match &clock {
-            Clock::Day | Clock::Anywhere => last.line("UNTIL").value,
-            Clock::In(_) => {
-                let utc = last.zoned().with_time_zone(TimeZone::UTC);
-                compact(utc.datetime()) + "Z"
-            }
-        };
+        let until = last.until();
         if let Some(rule) = self.main.line("RRULE").map(|l| l.value.clone()) {
             let rule = set_part(&rule, "COUNT", None);
             let rule = set_part(&rule, "UNTIL", Some(&until));
@@ -1173,20 +1185,23 @@ impl Store {
 
     /// The text of an event, for searching in it
     pub fn notes(&self, moment: &Moment) -> String {
-        self.details(&moment.id, &moment.at)
+        self.details(&moment.id, Some(&moment.calendar), &moment.at)
             .map(|d| d.1.notes)
             .unwrap_or_default()
     }
 
-    fn get(&self, id: &str) -> Option<(&Calendar, &PathBuf, &File)> {
-        self.calendars.iter().find_map(|c| {
-            let path = c.find(id)?;
-            Some((c, path, c.files.get(path)?))
-        })
+    /// The calendar with an event. The same one can be in several, so `from` says which is meant.
+    fn place_of(&self, id: &str, from: Option<&str>) -> io::Result<usize> {
+        let has = |c: &Calendar| c.find(id).is_some();
+        let all = &self.calendars;
+        let own = all.iter().position(|c| Some(&*c.id) == from && has(c));
+        let place = own.or_else(|| all.iter().position(has));
+        place.ok_or_else(|| not_found("event"))
     }
 
-    pub fn details(&self, id: &str, at: &str) -> Option<(Moment, Details)> {
-        let (calendar, _, file) = self.get(id)?;
+    pub fn details(&self, id: &str, from: Option<&str>, at: &str) -> Option<(Moment, Details)> {
+        let calendar = &self.calendars[self.place_of(id, from).ok()?];
+        let file = calendar.files.get(calendar.find(id)?)?;
         let (_, event) = events(&file.roots).into_iter().find(|e| e.0 == id)?;
         let start = Time::parse(event.main.line("DTSTART")?)?;
         let time = DateTime::strptime("%Y%m%dT%H%M%S", at).unwrap_or(start.at);
@@ -1302,11 +1317,8 @@ impl Store {
         Ok(now)
     }
 
-    fn delete(&mut self, id: &str) -> io::Result<()> {
-        let mut all = self.calendars.iter_mut();
-        let calendar = all
-            .find(|c| c.find(id).is_some())
-            .ok_or_else(|| not_found("event"))?;
+    fn delete(&mut self, place: usize, id: &str) -> io::Result<()> {
+        let calendar = &mut self.calendars[place];
         let path = calendar.find(id).cloned().unwrap_or_default();
         let mut roots = calendar
             .files
@@ -1327,14 +1339,12 @@ impl Store {
         Ok(())
     }
 
-    fn series(&self, id: &str) -> io::Result<(usize, Series)> {
+    fn series(&self, id: &str, from: Option<&str>) -> io::Result<(usize, Series)> {
         let missing = || not_found("event");
-        let place = self
-            .calendars
-            .iter()
-            .position(|c| c.find(id).is_some())
-            .ok_or_else(missing)?;
-        let (_, _, file) = self.get(id).ok_or_else(missing)?;
+        let place = self.place_of(id, from)?;
+        let calendar = &self.calendars[place];
+        let file = calendar.find(id).and_then(|p| calendar.files.get(p));
+        let file = file.ok_or_else(missing)?;
         let (_, event) = events(&file.roots)
             .into_iter()
             .find(|e| e.0 == id)
@@ -1376,11 +1386,12 @@ impl Store {
     pub fn change(
         &mut self,
         id: &str,
+        from: Option<&str>,
         at: &str,
         scope: Scope,
         change: &Change,
     ) -> io::Result<String> {
-        let (place, mut series) = self.series(id)?;
+        let (place, mut series) = self.series(id, from)?;
         let first = series.start()?.at;
         let at = DateTime::strptime("%Y%m%dT%H%M%S", at).unwrap_or(first);
         let is_single = series.main.line("RRULE").is_none() && series.main.line("RDATE").is_none();
@@ -1405,23 +1416,30 @@ impl Store {
         let to = to.map(|to| self.writable(Some(to))).transpose()?;
         match to.filter(|to| *to != place) {
             Some(to) => {
-                self.delete(id)?;
+                // First there, so that it is never nowhere
                 self.insert(to, series.all().collect())?;
+                self.delete(place, id)?;
             }
             None => self.insert(place, series.all().collect())?,
         }
         Ok(id.to_owned())
     }
 
-    pub fn remove(&mut self, id: &str, at: &str, scope: Scope) -> io::Result<()> {
-        let (place, mut series) = self.series(id)?;
+    pub fn remove(
+        &mut self,
+        id: &str,
+        from: Option<&str>,
+        at: &str,
+        scope: Scope,
+    ) -> io::Result<()> {
+        let (place, mut series) = self.series(id, from)?;
         let start = series.start()?;
         let at = DateTime::strptime("%Y%m%dT%H%M%S", at);
         let (Ok(at), true) = (at, scope != Scope::All) else {
-            return self.delete(id);
+            return self.delete(place, id);
         };
         match scope {
-            Scope::Following if at <= start.at => return self.delete(id),
+            Scope::Following if at <= start.at => return self.delete(place, id),
             Scope::Following => series.end_before(at)?,
             _ => {
                 let clock = start.clock;
@@ -1451,6 +1469,9 @@ impl Store {
             series
                 .iter_mut()
                 .for_each(|e| e.set(Line::text("UID", &id)));
+            // One that is there already is changed, wherever that is.
+            let is_there = |c: &Calendar| !c.is_read_only && c.find(&id).is_some();
+            let place = self.calendars.iter().position(is_there).unwrap_or(place);
             // Descriptions of zones that we don't know are lost, but not of those that we do.
             self.insert(place, series)?;
         }
