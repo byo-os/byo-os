@@ -162,7 +162,6 @@ pub fn buttons(n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
             val("name", "tabs"),
             val("label", count.to_string()),
             val("aria-label", "Show All Tabs"),
-            val("class", "min-w-11"),
             flag("always"),
         ];
         page.put("button", id, &props);
@@ -178,7 +177,6 @@ pub fn buttons(n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         share::button(&format!("do-share-{n}"), can_share),
         space(2),
         tabs,
-        space(3),
     ]
 }
 

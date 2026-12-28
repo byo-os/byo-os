@@ -351,7 +351,8 @@ pub fn root_class(button: &ControlState) -> String {
         (true, true) => "w-tool",
         (true, false) if props[GROUP_SIZE] == "sm" => "w-9",
         (true, false) => "w-tool-wide",
-        _ => "px-3",
+        // One with a single digit is as wide as it is high.
+        _ => "px-3 min-w-tool",
     };
     let is_solid = is_set(props, SOLID);
     let mut skins = match tone(button) {
