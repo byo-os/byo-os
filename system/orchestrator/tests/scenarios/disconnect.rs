@@ -413,6 +413,38 @@ async fn daemon_disconnect_mid_expansion_keeps_other_daemon() {
     assert_no_message(&mut daemon_rx);
 }
 
+/// A daemon that comes back while a batch waits for another one only sees the old props at first.
+#[tokio::test]
+async fn new_daemons_get_props_that_were_on_their_way() {
+    let mut router = Router::new();
+    let (comp, mut comp_rx) = mock_process(1, "comp");
+    let (dead, _dead_rx) = mock_process(2, "controls");
+    let (live, _live_rx) = mock_process(3, "charts");
+    let (app, _app_rx) = mock_process(4, "app");
+    for process in [comp, dead, live, app] {
+        router.add_process(process);
+    }
+    send_byo(&mut router, pid(1), "#observe view").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    send_byo(&mut router, pid(3), "#claim chart").await;
+    send_byo(&mut router, pid(4), "+button b label=A").await;
+    send_byo(&mut router, pid(2), ".expand 0 { +view r }").await;
+    recv_byo_raw(&mut comp_rx);
+    send_byo(&mut router, pid(4), "@button b label=B +chart c").await;
+    router
+        .handle(RouterMsg::Disconnected { process: pid(2) })
+        .await;
+    let (daemon, mut daemon_rx) = mock_process(5, "controls");
+    router.add_process(daemon);
+    send_byo(&mut router, pid(5), "#claim button").await;
+    let req = recv_byo_raw(&mut daemon_rx);
+    byo_assert_eq!(req, ?expand 0 app:b kind=button label=A);
+    send_byo(&mut router, pid(5), ".expand 0 { +view r }").await;
+    send_byo(&mut router, pid(3), ".expand 0 { +view c-root }").await;
+    let req = recv_byo_raw(&mut daemon_rx);
+    byo_assert_eq!(req, ?expand 1 app:b kind=button label=B);
+}
+
 /// Whoever waits for an answer from a process that is gone gets one.
 #[tokio::test]
 async fn waiting_ends_with_the_other_side() {

@@ -42,7 +42,12 @@ async fn setup() -> (Router, Rx, Rx, Rx, Rx) {
 #[tokio::test]
 async fn foreign_objects_are_read_only() {
     let (mut router, mut comp, ..) = setup().await;
-    send_byo(&mut router, pid(APP), "+view root class=a { +view child }").await;
+    send_byo(
+        &mut router,
+        pid(APP),
+        "+view root class=a { +view child +view last }",
+    )
+    .await;
     recv_byo_raw(&mut comp);
     for attack in [
         "-view app:child",
@@ -51,6 +56,9 @@ async fn foreign_objects_are_read_only() {
         "+view app:new",
         "+view app:root { +view stray }",
         "+view a:b:c",
+        // Nor can one empty or sort them.
+        "@view app:root { ::_ {} }",
+        "@view app:root { @view app:last @view app:child }",
     ] {
         send_byo(&mut router, pid(EVIL), attack).await;
         assert_no_message(&mut comp);
@@ -395,4 +403,73 @@ async fn what_waits_for_several_batches_stays_in_order() {
         let out = recv_byo_raw(&mut comp);
         assert!(out.contains(active), "{active}: {out}");
     }
+}
+
+/// Whoever puts something into the slot of someone else only takes that along.
+#[tokio::test]
+async fn slots_belong_to_their_object() {
+    let (mut router, mut comp, ..) = setup().await;
+    send_byo(&mut router, pid(APP), "+dialog d { ::end { +view a } }").await;
+    send_byo(&mut router, pid(CTL), ".expand 0 { +view r { ::end {} } }").await;
+    recv_byo_raw(&mut comp);
+    send_byo(
+        &mut router,
+        pid(EVIL),
+        "@dialog app:d { ::end { +view x } }",
+    )
+    .await;
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, @view ctl:r { +view evil:x });
+    router
+        .handle(RouterMsg::Disconnected { process: pid(EVIL) })
+        .await;
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, -view evil:x);
+}
+
+/// One daemon is late, and another one after that. Nothing is lost, in whatever order they answer.
+#[tokio::test]
+async fn a_late_answer_in_a_batch_that_waits_for_more() {
+    let (mut router, mut comp, ..) = setup().await;
+    router.liveness.timing.quiet = Duration::MAX;
+    let (other, _other_rx) = mock_process(5, "charts");
+    router.add_process(other);
+    send_byo(&mut router, pid(5), "#claim chart").await;
+    send_byo(&mut router, pid(APP), "+button a +chart c").await;
+    // Something in the answer needs the first daemon again.
+    std::thread::sleep(Duration::from_millis(50));
+    let half = Instant::now();
+    send_byo(
+        &mut router,
+        pid(5),
+        ".expand 0 { +view c-root { +button in } }",
+    )
+    .await;
+    router.check_timeouts(half + Duration::from_millis(4_990));
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, +view charts:c-root);
+    send_byo(&mut router, pid(CTL), ".expand 0 { +view a-root }").await;
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, +view ctl:a-root);
+    send_byo(&mut router, pid(CTL), ".expand 1 { +view in-root }").await;
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, @view charts:c-root { +view ctl:in-root });
+}
+
+/// What daemons draw around things adds up, but nobody can read more than so many levels.
+#[tokio::test]
+async fn expansions_in_expansions_have_a_limit() {
+    let (mut router, mut comp, ..) = setup().await;
+    let depth = 200;
+    let open: String = (0..depth).map(|i| format!("+dialog d{i} {{ ")).collect();
+    let all = format!("{open} +view last {} +view next", "} ".repeat(depth));
+    send_byo(&mut router, pid(APP), &all).await;
+    for i in 0..depth {
+        let body = format!(".expand {i} {{ +view r{i} {{ +view b{i} {{ ::_ {{}} }} }} }}");
+        send_byo(&mut router, pid(CTL), &body).await;
+    }
+    let out = recv_byo_raw(&mut comp);
+    assert!(byo::parser::parse(&out).is_ok());
+    assert!(out.contains("+view app:next"));
+    assert!(!out.contains("+view app:last"));
 }

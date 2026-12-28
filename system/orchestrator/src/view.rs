@@ -13,11 +13,15 @@
 
 use std::collections::{HashMap, HashSet};
 
+use byo::parser::MAX_DEPTH;
 use byo::protocol::{Command, Prop};
 use byo::tree::{PropValue, map_to_props};
 
 use crate::id::QualifiedId;
 use crate::state::{Changes, Kind, Object, ObjectTree, Touch};
+
+/// How many objects that an observer doesn't have can be around one that it has. This is recursive.
+const MAX_HIDDEN: usize = 1024;
 
 /// An object the observer has.
 #[derive(Debug)]
@@ -176,7 +180,7 @@ impl View {
     fn update_roots(&mut self, tree: &ObjectTree, sent: &mut Sent, out: &mut Vec<Command>) {
         let mut target = Vec::new();
         for id in tree.roots() {
-            self.flatten(tree, id, &mut target);
+            self.flatten(tree, id, 0, &mut target);
         }
         let wanted: HashSet<&QualifiedId> = target.iter().collect();
         self.roots.retain(|id| wanted.contains(id));
@@ -202,7 +206,7 @@ impl View {
         sent: &mut Sent,
         out: &mut Vec<Command>,
     ) {
-        let target = self.children(tree, id);
+        let target = self.children(tree, id, self.level(id));
         if target == old {
             return;
         }
@@ -292,7 +296,8 @@ impl View {
         let obj = tree.get(id).expect("only existing objects are shown");
         out.push(upsert(id, obj));
         sent.insert(id.clone(), true);
-        let children = self.children(tree, id);
+        let level = parent.map_or(0, |p| self.level(p) + 1);
+        let children = self.children(tree, id, level);
         self.shown.insert(
             id.clone(),
             Shown {
@@ -371,34 +376,54 @@ impl View {
 
     // -- Mapping the tree to what is shown ------------------------------------
 
-    /// The children an observed object should have.
-    fn children(&self, tree: &ObjectTree, id: &QualifiedId) -> Vec<QualifiedId> {
+    /// How many objects are around one that the observer has
+    fn level(&self, id: &QualifiedId) -> usize {
+        let up = |id: &QualifiedId| self.shown.get(id).and_then(|s| s.parent.as_ref());
+        let around = std::iter::successors(up(id), |id| up(id));
+        around.take(MAX_DEPTH).count()
+    }
+
+    /// The children an observed object should have, at a level.
+    fn children(&self, tree: &ObjectTree, id: &QualifiedId, level: usize) -> Vec<QualifiedId> {
         let mut out = Vec::new();
+        // What daemons draw around things adds up, but observers can't read more.
+        if level + 1 >= MAX_DEPTH {
+            tracing::warn!("{id} is too deep, so what is in it isn't shown");
+            return out;
+        }
         for child in &tree
             .get(id)
             .expect("only existing objects are shown")
             .children
         {
-            self.flatten(tree, child, &mut out);
+            self.flatten(tree, child, 0, &mut out);
         }
         out
     }
 
     /// Collect the topmost observed objects that `id` stands for.
-    fn flatten(&self, tree: &ObjectTree, id: &QualifiedId, out: &mut Vec<QualifiedId>) {
-        let Some(obj) = tree.get(id) else { return };
+    fn flatten(
+        &self,
+        tree: &ObjectTree,
+        id: &QualifiedId,
+        level: usize,
+        out: &mut Vec<QualifiedId>,
+    ) {
+        let Some(obj) = tree.get(id).filter(|_| level < MAX_HIDDEN) else {
+            return;
+        };
         match &obj.kind {
             Kind::Slot(name) if tree.is_placeholder(obj) => {
                 if let Some(source) = tree.filled_by(id, obj) {
                     for child in tree.slot_content(source, name) {
-                        self.flatten(tree, child, out);
+                        self.flatten(tree, child, level + 1, out);
                     }
                     return;
                 }
             }
             Kind::Type(_) if let Some(expansion) = &obj.expansion => {
                 for root in &expansion.roots {
-                    self.flatten(tree, root, out);
+                    self.flatten(tree, root, level + 1, out);
                 }
                 return;
             }
@@ -409,7 +434,7 @@ impl View {
             _ => {}
         }
         for child in &obj.children {
-            self.flatten(tree, child, out);
+            self.flatten(tree, child, level + 1, out);
         }
     }
 

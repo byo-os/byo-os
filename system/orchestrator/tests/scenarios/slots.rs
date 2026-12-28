@@ -195,6 +195,22 @@ async fn upsert_keeps_the_place() {
     byo_assert_eq!(out, -view app:a @view app:v { +text app:a @view ctl:r });
 }
 
+/// The same for what a daemon draws
+#[tokio::test]
+async fn other_types_stay_in_their_expansion() {
+    let mut e = Env::new().await;
+    e.app("+view v { +button b +view c }").await;
+    e.expand("app:b", "+view r").await;
+    e.out();
+    send_byo(&mut e.router, pid(2), "+text r").await;
+    let out = e.out();
+    byo_assert_eq!(out, -view ctl:r @view app:v { +text ctl:r @view app:c });
+    e.app("+button b label=x").await;
+    e.expand("app:b", "+view other").await;
+    let out = e.out();
+    assert!(out.contains("-text ctl:r"), "{out}");
+}
+
 #[tokio::test]
 async fn blocks_insert_and_reorder() {
     let mut e = Env::new().await;

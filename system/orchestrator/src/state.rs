@@ -441,11 +441,13 @@ impl ObjectTree {
                     let target = match parent {
                         Some(parent) if **name != *"_" || is_placeholder => {
                             let qid = parent.slot(name);
+                            // It belongs to the object, also if others put something into it.
+                            let owner = self.objects.get(&parent).map(|o| o.owner);
                             self.upsert(
                                 &qid,
                                 Kind::Slot(name.to_string()),
                                 Props::new(),
-                                author.pid,
+                                owner.unwrap_or(author.pid),
                                 Some(&parent),
                                 scope.as_ref(),
                                 changes,
@@ -464,12 +466,17 @@ impl ObjectTree {
                     let Some(obj) = self.objects.get_mut(&target) else {
                         continue;
                     };
-                    if arrange_children(&mut obj.children, &block.mentioned) {
+                    let is_own = author.privileged || target.client() == author.name;
+                    let old = (!is_own).then(|| obj.children.clone());
+                    let is_other = arrange_children(&mut obj.children, &block.mentioned);
+                    if is_other && old.is_some_and(|old| !self.keep_order(&target, author, old)) {
+                        tracing::warn!("{}: may not sort what is in '{target}'", author.name);
+                    } else if is_other {
                         changes.structure.insert(Some(target.clone()));
                     }
                     // An explicitly empty slot block clears the slot.
                     if block.empty && block.slot.is_some() {
-                        self.clear_slot(&target, changes);
+                        self.clear_slot(&target, author, changes);
                     }
                 }
                 _ => {}
@@ -513,13 +520,31 @@ impl ObjectTree {
     }
 
     /// Remove what a `::name {}` or `::_ {}` block refers to: everything in a
-    /// named slot, or the bare children of an object.
-    fn clear_slot(&mut self, target: &QualifiedId, changes: &mut Changes) {
+    /// named slot, or the bare children of an object. In those of others, that is only what
+    /// one has put there.
+    fn clear_slot(&mut self, target: &QualifiedId, author: Author, changes: &mut Changes) {
+        let is_own = author.privileged || target.client() == author.name;
         for child in self.objects[target].children.clone() {
-            if matches!(self.objects[&child].kind, Kind::Type(_)) {
+            let object = &self.objects[&child];
+            if matches!(object.kind, Kind::Type(_)) && (is_own || object.owner == author.pid) {
                 self.remove(&child, changes);
             }
         }
+    }
+
+    /// Whether all that isn't the author's is in the same order as before in an object of someone else. If not, the
+    /// old one is put back.
+    fn keep_order(&mut self, id: &QualifiedId, author: Author, old: Vec<QualifiedId>) -> bool {
+        let others = |all: &[QualifiedId]| -> Vec<QualifiedId> {
+            let is_other =
+                |id: &&QualifiedId| self.objects.get(*id).map(|o| o.owner) != Some(author.pid);
+            all.iter().filter(is_other).cloned().collect()
+        };
+        let is_kept = others(&old) == others(&self.objects[id].children);
+        if !is_kept && let Some(object) = self.objects.get_mut(id) {
+            object.children = old;
+        }
+        is_kept
     }
 
     /// Replace a daemon's rendering of `source` with the body of an `.expand`.
@@ -808,6 +833,7 @@ impl ObjectTree {
 
         // An object can't change type: replace it, in the same place.
         let mut place: Option<(Option<QualifiedId>, usize)> = None;
+        let mut scope = scope.cloned();
         if let Some(obj) = self.objects.get(id)
             && obj.kind != kind
         {
@@ -817,6 +843,7 @@ impl ObjectTree {
                 let old_parent = obj.parent.clone();
                 let index = self.siblings(id).iter().position(|s| s == id);
                 place = Some((old_parent, index.unwrap_or(0)));
+                scope = scope.or(self.objects[id].scope.clone());
             }
             self.remove(id, changes);
         }
@@ -828,11 +855,11 @@ impl ObjectTree {
             if !is_slot {
                 changes.touch(id, Touch::Replace);
             }
-            let scope_changed = obj.scope.as_ref() != scope && scope.is_some();
+            let scope_changed = obj.scope != scope && scope.is_some();
             let moved = parent.is_some() && obj.parent.as_ref() != parent;
             if moved || scope_changed {
                 self.detach(id, changes);
-                self.objects.get_mut(id).unwrap().scope = scope.cloned();
+                self.objects.get_mut(id).unwrap().scope = scope;
                 self.attach(id, parent, usize::MAX, changes);
             }
             self.note_device(id);
@@ -848,7 +875,7 @@ impl ObjectTree {
                 parent: None,
                 children: Vec::new(),
                 expansion: None,
-                scope: scope.cloned(),
+                scope,
             },
         );
         // Keeping the order would move thousands of others, for each item of a list that comes back.

@@ -548,7 +548,7 @@ notes-app:sidebar              ← app owns
 
 Each client can only mutate nodes in its own namespace (enforced by
 the orchestrator). It can put its own nodes inside another client's,
-with `@type other:id { ... }` and no props. Nested colons (`a:b:c`) are reserved for future
+with `@type other:id { ... }` and no props, but not sort or clear what others have there. Nested colons (`a:b:c`) are reserved for future
 use.
 
 ### Examples

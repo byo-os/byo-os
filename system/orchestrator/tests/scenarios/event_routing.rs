@@ -202,7 +202,7 @@ async fn ack_with_handled_prop() {
 #[tokio::test]
 async fn event_target_not_found() {
     let mut router = Router::new();
-    let (compositor, mut _compositor_rx) = mock_process(1, "compositor");
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
     let (app, mut app_rx) = mock_process(2, "app");
     router.add_process(compositor);
     router.add_process(app);
@@ -210,8 +210,10 @@ async fn event_target_not_found() {
     // Compositor sends event for an object that doesn't exist.
     send_byo(&mut router, pid(1), "!click 0 app:nonexistent").await;
 
-    // App should NOT receive anything.
+    // App should NOT receive anything, and the compositor shouldn't wait.
     assert_no_message(&mut app_rx);
+    let out = recv_byo_raw(&mut compositor_rx);
+    byo_assert_eq!(out, !ack click 0 handled=false);
 }
 
 /// Test 7: Daemon sends event targeting another daemon's expansion child,

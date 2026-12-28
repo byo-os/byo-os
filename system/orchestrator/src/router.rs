@@ -1423,6 +1423,7 @@ impl Router {
 
         // Outer expansions first: they contain the objects that inner ones expand.
         batch.received.sort_by_key(|(expand, _)| expand.depth);
+        let mut applied: HashSet<QualifiedId> = HashSet::new();
         for (expand, body) in &mut batch.received {
             if std::mem::replace(&mut expand.is_applied, true) {
                 continue;
@@ -1441,6 +1442,7 @@ impl Router {
                     self.state
                         .apply_expansion(&expand.source, author, body, &mut changes);
                     self.state.set_device(&expand.source, expand.device);
+                    applied.insert(expand.source.clone());
                 }
                 // It never came to be, or was destroyed while the daemon was busy.
                 _ => self.send_commands(
@@ -1472,7 +1474,11 @@ impl Router {
         // Types claimed while the batch was waiting.
         if batch.claims_epoch != self.claims_epoch {
             let created: Vec<QualifiedId> = changes.created.clone();
-            self.expand_existing(created.iter());
+            self.expand_existing(created.iter(), false);
+            // Whoever has claimed them has seen the old props.
+            let mut changed: Vec<QualifiedId> = changes.touched.keys().cloned().collect();
+            changed.retain(|id| !applied.contains(id) && !created.contains(id));
+            self.expand_existing(changed.iter(), true);
         }
 
         self.publish(changes, batch.from);
@@ -1740,8 +1746,8 @@ impl Router {
     }
 
     /// Ask for expansions of objects that are already in the tree, without
-    /// holding anyone up.
-    fn expand_existing<'a>(&mut self, ids: impl Iterator<Item = &'a QualifiedId>) {
+    /// holding anyone up. With `again`, also if their daemons were asked before.
+    fn expand_existing<'a>(&mut self, ids: impl Iterator<Item = &'a QualifiedId>, again: bool) {
         let mut batch = PendingBatch {
             claims_epoch: self.claims_epoch,
             ..Default::default()
@@ -1757,13 +1763,9 @@ impl Router {
                 continue;
             };
             // A daemon's own controls are expanded only within its expansions.
-            if (obj.owner == daemon && obj.scope.is_none())
-                || obj.expansion.as_ref().is_some_and(|e| e.daemon == daemon)
-                || self
-                    .latest_expand
-                    .get(id)
-                    .is_some_and(|(pid, _)| *pid == daemon)
-            {
+            let is_asked = self.latest_expand.get(id).map(|(pid, _)| *pid) == Some(daemon);
+            let is_drawn = obj.expansion.as_ref().is_some_and(|e| e.daemon == daemon);
+            if (obj.owner == daemon && obj.scope.is_none()) || (!again && (is_drawn || is_asked)) {
                 continue;
             }
             let planned = Planned {
@@ -1814,17 +1816,22 @@ impl Router {
         let mut finished = Vec::new();
         for mut batch in std::mem::take(&mut self.pending_batches) {
             let is_late = |e: &PendingExpand| now.duration_since(e.sent_at) >= EXPAND_TIMEOUT;
-            if batch.from.is_some() && batch.waiting.iter().any(is_late) {
-                let (expired, waiting) = batch.waiting.into_iter().partition(is_late);
-                batch.waiting = waiting;
-                for expand in &expired {
-                    tracing::warn!("no answer to ?expand {} {}", expand.seq, expand.source);
+            let is_alone = batch.from.is_none()
+                && batch.commands.is_empty()
+                && batch.received.is_empty()
+                && batch.waiting.len() == 1;
+            if !is_alone && batch.waiting.iter().any(is_late) {
+                // All of them, as the other answers are about objects that are only there once this is done.
+                for expand in std::mem::take(&mut batch.waiting) {
+                    if is_late(&expand) {
+                        tracing::warn!("no answer to ?expand {} {}", expand.seq, expand.source);
+                    }
+                    late.push(PendingBatch {
+                        waiting: vec![expand],
+                        claims_epoch: batch.claims_epoch,
+                        ..Default::default()
+                    });
                 }
-                late.push(PendingBatch {
-                    waiting: expired,
-                    claims_epoch: batch.claims_epoch,
-                    ..Default::default()
-                });
             }
             if batch.waiting.is_empty() {
                 finished.push(batch);
@@ -2295,7 +2302,7 @@ impl Router {
             .map(|(id, _)| (self.state.depth(id), id.clone()))
             .collect();
         ids.sort();
-        self.expand_existing(ids.iter().map(|(_, id)| id));
+        self.expand_existing(ids.iter().map(|(_, id)| id), false);
     }
 
     /// Handle a `#unclaim` pragma — release claim on a type (fire-and-forget).
@@ -2478,6 +2485,13 @@ impl Router {
         props
     }
 
+    /// Nobody gets this event, so whoever has sent it shouldn't wait.
+    fn deny_event(&mut self, from: ProcessId, kind: &EventKind, seq: u64) {
+        let kind = kind.as_str();
+        let not_handled = byo_vec! { !ack {kind} {seq} handled=false };
+        self.send_to(from, WriteMsg::Byo(Arc::new(not_handled)));
+    }
+
     fn handle_event(
         &mut self,
         from: ProcessId,
@@ -2520,6 +2534,7 @@ impl Router {
                     "handle_event: {qid} not in state tree (event={} from={client})",
                     kind.as_str()
                 );
+                self.deny_event(from, kind, seq);
                 return;
             }
         };
@@ -2527,6 +2542,7 @@ impl Router {
         // Don't route events back to the sender.
         if target_pid == from {
             tracing::warn!("handle_event: dropping {qid} — target_pid == from ({client})");
+            self.deny_event(from, kind, seq);
             return;
         }
 
@@ -2541,9 +2557,7 @@ impl Router {
                 || self.check(from, Action::Event, kind_of_object, kind.as_str(), of, None)
                     != Verdict::Yes)
         {
-            let kind = kind.as_str();
-            let not_handled = byo_vec! { !ack {kind} {seq} handled=false };
-            self.send_to(from, WriteMsg::Byo(Arc::new(not_handled)));
+            self.deny_event(from, kind, seq);
             return;
         }
 
