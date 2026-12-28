@@ -184,3 +184,22 @@ fn others_can_have_a_picture() {
     );
     assert!(wait(&written).contains("error=no-such-icon"));
 }
+
+#[test]
+fn one_can_be_from_another_theme() {
+    // They are fetched, so there may be none.
+    if icons::file_of("sf:house", 32).is_none() {
+        return;
+    }
+    let (out, written) = test_out();
+    let mut icons = Icons::new(out);
+    say(&mut icons, "?expand 0 a:x kind=icon name=sf:house size=16");
+    assert!(written().contains("i=1,f=32"));
+    let own = "?expand 1 a:y kind=icon name=sf:house size=16 symbol-theme=NudgeMonochrome";
+    say(&mut icons, own);
+    // Another picture, which is only a shape
+    let other = written();
+    assert!(other.contains("i=2,f=32"), "{other}");
+    assert!(other.contains("background-image-color"), "{other}");
+    assert_ne!(icons::chosen_symbols(), "NudgeMonochrome");
+}

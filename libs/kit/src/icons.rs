@@ -1,5 +1,6 @@
 //! Icons, by name, from files, and as pixels.
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, Mutex, OnceLock, RwLock};
@@ -71,7 +72,29 @@ pub fn chosen_symbols() -> String {
     name_in(&SYMBOLS)
 }
 
+thread_local! {
+    /// The names of other themes for this thread, see [`with_themes`]
+    static INSTEAD: RefCell<[Option<String>; 2]> = const { RefCell::new([None, None]) };
+}
+
+/// Find icons in other themes than those that people have chosen, to show what these look like. The first one is for apps
+/// and files, and the second for symbols. This is only so in `f`, and what that does in the same thread.
+pub fn with_themes<T>(themes: &[Option<String>; 2], f: impl FnOnce() -> T) -> T {
+    let is_name = |n: &&String| !n.contains('/') && !n.starts_with('.');
+    let themes = themes
+        .each_ref()
+        .map(|t| t.as_ref().filter(is_name).cloned());
+    let old = INSTEAD.replace(themes);
+    let result = f();
+    INSTEAD.set(old);
+    result
+}
+
 fn name_in(chosen: &RwLock<String>) -> String {
+    let at = usize::from(std::ptr::eq(chosen, &SYMBOLS));
+    if let Some(name) = INSTEAD.with_borrow(|all| all[at].clone()) {
+        return name;
+    }
     let name = chosen.read().map(|c| c.clone()).unwrap_or_default();
     if name.is_empty() {
         DEFAULT.to_owned()

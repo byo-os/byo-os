@@ -38,8 +38,9 @@ const LARGEST: u32 = 1024;
 const OPENING: Duration = Duration::from_secs(5);
 
 /// A name with its prefix, as in `sf:arrow.left`, how large it is on the screen, and whether it
-/// has the accent color
-type Key = (String, u32, bool);
+/// has the accent color. If it isn't from the themes that people have chosen, the names of others
+type Key = (String, u32, bool, Themes);
+type Themes = [Option<String>; 2];
 
 struct Known {
     /// `None` if there is no such icon
@@ -56,6 +57,7 @@ struct Shown {
     names: Vec<String>,
     size: u32,
     has_accent: bool,
+    themes: Themes,
     class: String,
     is_hidden: bool,
 }
@@ -176,7 +178,10 @@ impl Icons {
                 let tint = self.accent.filter(|_| !self.has_own_colors);
                 if self.tint != tint {
                     self.tint = tint;
-                    self.load_again(|(.., has_accent)| *has_accent, |shown| shown.has_accent);
+                    self.load_again(
+                        |(_, _, has_accent, _)| *has_accent,
+                        |shown| shown.has_accent,
+                    );
                 }
             }
             Command::Destroy { kind, id } if kind == "application" => self.app(&id, None),
@@ -252,6 +257,7 @@ impl Icons {
             names: names_of(get(props, "name").unwrap_or_default()),
             size: size.unwrap_or(16u32).clamp(8, 512),
             has_accent: has(props, "accent"),
+            themes: ["icon-theme", "symbol-theme"].map(|n| get(props, n).map(str::to_owned)),
             class: get(props, "class").unwrap_or_default().to_owned(),
             is_hidden: has(props, "hidden"),
         };
@@ -298,7 +304,7 @@ impl Icons {
             val("class", format!("shrink-0 {}", shown.class)),
         ];
         flag_if(&mut props, "hidden", shown.is_hidden);
-        let found = self.find(&shown.names, shown.size, shown.has_accent);
+        let found = self.find(shown);
         let id = format!("i{}", shown.number);
         let key = self.key_of(shown);
         page.put_with("view", &id, &props, |page| {
@@ -344,9 +350,10 @@ impl Icons {
     }
 
     /// The first of the names that there is something for
-    fn find(&mut self, names: &[String], size: u32, has_accent: bool) -> Option<Found> {
+    fn find(&mut self, shown: &Shown) -> Option<Found> {
         self.clock += 1;
-        let mut rest = names;
+        let (size, has_accent) = (shown.size, shown.has_accent);
+        let mut rest = shown.names.as_slice();
         while let [name, others @ ..] = rest {
             rest = others;
             if let Some(emoji) = name.strip_prefix("emoji:") {
@@ -359,7 +366,7 @@ impl Icons {
                         return Some(Found::Picture {
                             image,
                             is_shape: false,
-                            key: (name.clone(), size, false),
+                            key: (name.clone(), size, false, Themes::default()),
                         });
                     }
                     None => continue,
@@ -372,7 +379,7 @@ impl Icons {
                 all = names_joined(name, &others[..count]);
                 rest = &others[count..];
             }
-            if let Some(found) = self.picture((all, size, has_accent)) {
+            if let Some(found) = self.picture((all, size, has_accent, shown.themes.clone())) {
                 return Some(found);
             }
         }
@@ -381,14 +388,15 @@ impl Icons {
 
     fn picture(&mut self, key: Key) -> Option<Found> {
         if !self.known.contains_key(&key) {
-            let (name, size, has_accent) = &key;
+            let (name, size, has_accent, themes) = &key;
             // Twice as large, for screens with a higher resolution
-            let mut picture = icons::by_name(name, size * 2);
+            let (mut picture, is_monochrome) = icons::with_themes(themes, || {
+                (icons::by_name(name, size * 2), icons::is_monochrome())
+            });
             if picture.is_none() {
                 tracing::debug!("there is no icon {name}");
             }
-            let is_shape =
-                icons::is_monochrome() && picture.as_ref().is_some_and(Picture::is_one_color);
+            let is_shape = is_monochrome && picture.as_ref().is_some_and(Picture::is_one_color);
             if is_shape {
                 picture = picture.map(|p| p.painted([255; 3]));
             } else if let (Some(picture), Some(tint), true) = (&mut picture, self.tint, has_accent)
@@ -422,9 +430,7 @@ impl Icons {
         let shown: Vec<_> = self.shown.values().cloned().collect();
         let mut needed = std::collections::HashSet::new();
         for shown in shown {
-            if let Some(Found::Picture { key, .. }) =
-                self.find(&shown.names, shown.size, shown.has_accent)
-            {
+            if let Some(Found::Picture { key, .. }) = self.find(&shown) {
                 needed.insert(key);
             }
         }

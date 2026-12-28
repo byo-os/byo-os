@@ -13,6 +13,7 @@ there are, read files or keep pictures. It is an ordinary client that claims `ic
 | `size` | in px, 16 if it isn't there. It takes up as much space even without a picture |
 | `class` | for the view around it, such as `opacity-50`. `text-white` is the color of [symbols in one color](#symbols-in-one-color) |
 | `accent` | in the accent color, if people have chosen one, as in toolbars |
+| `icon-theme`, `symbol-theme` | other [themes](#themes) for this one, to show what they look like |
 | `hidden` | |
 
 ## Names
