@@ -266,9 +266,27 @@ fn slider_line_class(state: &ControlState) -> &'static str {
 }
 
 fn slider_fill_class(state: &ControlState) -> &'static str {
+    let is_part = state.slider_filled().is_some();
     match !state.disabled && (state.pressed() || state.hover()) {
+        true if is_part => {
+            "relative h-full skin-slider-fill skin-slider-fill-hover skin-slider-fill-part"
+        }
+        false if is_part => "relative h-full skin-slider-fill skin-slider-fill-part",
         true => "h-full skin-slider-fill skin-slider-fill-hover",
         false => "h-full skin-slider-fill",
+    }
+}
+
+/// The line before the knob and after it, for themes that leave a gap next to the knob. The fill goes from another
+/// place than the start with `from`, so neither of them has its color then.
+const SLIDER_REST: &str = "absolute top-0 right-0 h-full pointer-events-none skin-slider-rest";
+
+fn slider_done_class(state: &ControlState) -> &'static str {
+    match state.slider_filled() {
+        Some(_) => {
+            "absolute top-0 left-0 h-full pointer-events-none skin-slider-done skin-slider-done-plain"
+        }
+        None => "absolute top-0 left-0 h-full pointer-events-none skin-slider-done",
     }
 }
 
@@ -354,6 +372,10 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 }
             {
                 +view {format!("{id}-line")} class={slider_line_class(state)} {
+                    +view {format!("{id}-rest")} class={SLIDER_REST} left={format!("{pct:.1}%")}
+                    +view {format!("{id}-done")}
+                        class={slider_done_class(state)}
+                        right={format!("{:.1}%", 100.0 - pct)}
                     +view {format!("{id}-fill")}
                         class={slider_fill_class(state)}
                         width={format!("{length:.1}%")}
@@ -450,6 +472,10 @@ pub fn patch_slider_state<W: io::Write>(
             width={format!("{length:.1}%")}
             if let Some((from, _)) = filled { left={format!("{from:.1}%")} }
         @view {format!("{id}-line")} class={slider_line_class(state)}
+        @view {format!("{id}-rest")} left={format!("{pct:.1}%")}
+        @view {format!("{id}-done")}
+            class={slider_done_class(state)}
+            right={format!("{:.1}%", 100.0 - pct)}
         @view {format!("{id}-knob")} left={format!("{pct:.1}%")}
     )
 }

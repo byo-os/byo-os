@@ -18,6 +18,7 @@ settings.
 | [`redwood-classic.toml`](redwood-classic.toml) | “Redwood Classic”: black and gray, with the menus of an app in a panel at the top left, scroll bars at the left, and the dock at the right |
 | [`menlo-classic.toml`](menlo-classic.toml) | “Menlo Classic”: windows have a yellow tab instead of a title bar |
 | [`ceramic.toml`](ceramic.toml) | “Ceramic”: everything looks glazed, and titles are in a bubble that sticks out of the window |
+| [`paper.toml`](paper.toml) | “Paper”: tonal surfaces of one color, pills whose corners get square while one presses them, and flat buttons in the title bar. It is light and dark |
 
 They are in the manner of desktops of that time, but all is drawn by us. There are no pictures, fonts or names of the originals
 in them. What we looked at for colors, lines and sizes, in this order:
@@ -37,6 +38,21 @@ in them. What we looked at for colors, lines and sizes, in this order:
 - for “Cupertino Vintage”, those of [Mac OS 7.0](https://guidebookgallery.org/screenshots/macos70)
 - for “Mountain View Classic” and “Workstation Classic”, those of [OpenWindows](https://guidebookgallery.org/screenshots/openwindows) and of
   [CDE](https://guidebookgallery.org/screenshots/solaris26), and a [desktop](https://toastytech.com/guis/sol2.html) at Toastytech
+
+“Paper” is in the manner of [Material 3 Expressive](https://m3.material.io/blog/building-with-m3-expressive), with sizes, corners and colors from
+the specs there, and windows as in pictures of the [desktop mode of Android](https://developer.android.com/develop/adaptive-apps/guides/support-desktop-windowing):
+
+- Bars have the color of the window, and how high something is mostly says its tone, not its shadow.
+- Buttons are 40 pixels high (32, 48 and 56 for other sizes) and round. While one is pressed, its corners get 8 pixels, with a spring. Buttons in groups are
+  2 pixels apart, with corners of 8 pixels between them, and the selected one gets round. In toolbars, there is nothing around single ones until the pointer is there.
+- Sliders and progress are thick bars with a gap before what is left. They are never wavy.
+- Each of its `[accents]` has all colors, as they are tones of the same color, made with
+  [material-color-utilities](https://github.com/material-foundation/material-color-utilities) (“tonal spot”). `[colors]` are only for themes with one scheme.
+- What isn't as there: rows of menus are 36 pixels high instead of 44, switches 28 instead of 32, handles of sliders 32 instead of 44, and what is
+  left of a bar is a bit darker, so that one sees it on cards.
+
+It was made for the font Roboto, which the page Appearance in Settings [offers](../../services/COMPONENTS.md). Without it, text has our own. It
+recommends the flat [icons](../../services/icons/ICONS.md#paper) of the same name.
 
 Most have no switches, so those buttons are our own. The pictures of Mac OS 9 have no button that is held down, so its colors are those
 of other pressed things there.
@@ -107,7 +123,7 @@ That needs Xvfb, xdotool, ImageMagick and Vulkan (Mesa has a driver without a gr
 How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
 
 `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
-`menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side` and `desktop-look` are only what the theme recommends. If people choose it in Settings,
+`menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look` and `icon-theme` are only what the theme recommends. If people choose it in Settings,
 these stay as they were, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
 So a theme has to look right without them, too, such as with a dock instead of a taskbar. All others belong to the look, and always count.
 
@@ -115,15 +131,17 @@ So a theme has to look right without them, too, such as with a dock instead of a
 |---|---|
 | `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left. With `menu`, the one at the left opens the menu of the window, and closes it if it is pressed twice, and `menu-only` has no others. `split-minimize` has one that minimizes at the left and one that closes at the right, `split-zoom` one that closes at the left and one that makes the window as large as it can be at the right. A double click on the title does what has no button |
-| `titlebar-shape` | `bar`, `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` |
+| `icon-theme` | the icons that fit to the theme, `Nudge` or `paper`. If someone has chosen others that they have installed, these stay, and nobody is asked |
+| `titlebar-shape` | `bar`, `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` or `flat` |
 | `titlebar-raise` | how far a `bubble` sticks out of the title bar, up to 10 pixels. What `window-frame-top` has of that is on the frame |
 | `menu-bar` | where the menus of apps are: `global` (in the panel), `window` (in each window), or `vertical`, a panel at the top left whose submenus can be torn off. See [there](../../services/DESKTOP.md) |
 | `menu-bar-style` | `titles`, `button`: all menus are behind one button, or `auto`: windows with a toolbar have the button, and the others a row, unless the app or someone wants the other one |
+| `panel-logo` | our logo in the panel: `light` or `dark`, if the skin `menu-bar` has a color that needs it. Otherwise, it follows the color scheme. Text there gets its color from `inside-fg-…` |
 | `search-sign` | where search fields have a magnifying glass: `left`, `right` or `none` |
 | `menu-bar-height` | 18 to 40 pixels, for the menus in windows |
 | `panel-look` | `bar`, `corner`: only as wide as what is in it, at the top right, or `taskbar`: icons and the clock are at the end of the taskbar, and there is nothing at the top. The menu with all apps then touches the taskbar. That needs `menu-bar` to be `window` or `vertical`. Without a taskbar, as people can choose the dock, it is like `corner` |
 | `window-title` | `center` or `left` |
-| `window-signs` | what the buttons are: `dots`, `squares`, `boxes`, or `arrows` and `blocks`, which can be as high as the title bar and touch its ends. `wedges` are `squares` with a bar, and a triangle above it for the full size. A `strip` is one piece that hangs from the upper edge of the window. With `boxes`, one can also move windows by their frame, and resize them at its corners |
+| `window-signs` | what the buttons are: `dots`, `squares`, `flat`, `boxes`, or `arrows` and `blocks`, which can be as high as the title bar and touch its ends. `wedges` are `squares` with a bar, and a triangle above it for the full size. A `strip` is one piece that hangs from the upper edge of the window. With `boxes`, one can also move windows by their frame, and resize them at its corners. `flat` are thin signs with nothing around them until someone points at them. Windows then have round corners and a shadow as with `dots`, instead of a frame, and with `window-title=left`, a small sign after the title opens the menu of the window |
 | `sheet-look` | what a dialog about one window is: a `sheet` below its toolbar, a `window` with a title bar in front of it, or a `box` in the middle of the screen that can't be moved, see [there](../../services/windows/WINDOWS.md#in-themes-without-sheets) |
 | `dock-look` | what the [dock](../../apps/launcher/TASKBAR.md) is, if someone has left that to the theme: `dock`, `taskbar`, or `icons` for minimized windows as icons on the desktop |
 | `launcher-look` | the style of the [menu with all apps](../../apps/launcher/ALL-APPS.md), if someone has left that to the theme: `menu`, `list`, `two-columns` or `full-screen` |
@@ -135,10 +153,10 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `dock-gap` | 0 to 8 pixels between two things in the dock, usually 4. With 0, the tiles touch, and there are no lines between the parts of the dock |
 | `dock-margin` | 0 to 16 pixels between the dock and the edge of the screen, usually 8 |
 | `start-look` | the button for all apps in the taskbar: `label`, an icon with a name, `round`, only the icon in a circle, or `logo`, only our logo in its colors, on a button that is as wide as that needs |
-| `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
+| `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, 40 with `flat`, and otherwise 26. It is higher if larger text needs that |
 | `window-button-gap` | the space between buttons, up to 12 pixels. Otherwise there is only a bit next to the one that closes |
 | `window-close-width` | 11 to 64 pixels, if the button that closes isn't as wide as the others |
-| `window-button-width`, `window-button-height` | 11 to 48 pixels wide and 11 to 24 high, for `squares` (20 by 18) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
+| `window-button-width`, `window-button-height` | 11 to 48 pixels wide and 11 to 32 high, for `squares` (20 by 18), `flat` (32 by 32) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
 | `window-frame-width` | 1 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
 | `window-frame-top` | how much of that is above the title bar, if that is something else. With a `tab`, that is below it, and `titlebar-height` is both together |
 | `window-frame-bottom` | 1 to 12 pixels, if it is wider or narrower below the window |
@@ -160,7 +178,7 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `stepper-look` | `sides`, or `stacked`: a field with two arrows above each other after it |
 | `select-look` | what opens below a `select`: a `menu`, or a `list` right below it, with the skins `select-list` and `select-list-item` |
 
-Text size, contrast, less motion and icons aren't up to themes, only to people.
+Text size, contrast and less motion aren't up to themes, only to people.
 
 ### `[palette]`
 
@@ -270,6 +288,8 @@ in any `class`. It replaces ours completely, so say all that it needs.
 - `bg-[repeating-linear-gradient(to_bottom,#fff_0px_1px,#777_1px_2px)]` has lines, and `bg-checks from-white to-surface` checks. In
   brackets, `_` is a space.
 - `edge-dotted` is one more line of dots, for what has the focus, a pixel inside of the others.
+- `splash` has ink spread from where something is pressed, in a bit of `fg`, or another color, as in `splash-white/25`. `splash-none` takes it away
+  again, so `button-disabled` needs it if `button` has `splash`.
 - Triangles and other shapes are gradients, so they need no pictures. An arrow that points up is
   `w-[7px] h-[4px] bg-[conic-gradient(from_135deg_at_50%_0%,fg_0%_25%,transparent_25%_100%)]`: a quarter of a circle around the middle
   of the top. With `from_315deg_at_50%_100%`, something higher than wide becomes a knob that is pointed at the bottom, and a
@@ -400,7 +420,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-raised` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
 | On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
 | Control Center | `tile` (what one presses) `tile-on` (what is on) `tile-pressed` (on top of these) `tile-button` (round ones) `tile-box` (around a slider), and on a desktop `tile-group` (around rows) `tile-line` (between them). `pull-down` is what they are on on a phone |
-| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-idle` (all buttons in it are disabled) `group-item` `group-line`, on top of `bubble-back` for the buttons at the ends `group-first` `group-last` `group-only`, `toolbar` `toolbar-shade` `toolbar-label` (what is only read there) |
+| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-idle` (all buttons in it are disabled) `group-item` `group-line`, on top of `bubble-back` for the buttons at the ends `group-first` `group-last` `group-only`, for all of them `group-back` (before these) and `group-selected` (after all others), so that each can have a shape of its own, `toolbar` `toolbar-shade` `toolbar-label` (what is only read there) |
 | A page with its title right below the toolbar | `page-top`, for more space where the toolbar has a color or an edge of its own |
 | Back and Forward, with `navigation-look=round` | `navigation` (around both) `navigation-button` `navigation-button-hover` `navigation-button-pressed` `navigation-button-disabled` `navigation-arrow` (around the arrow, for a shadow) `navigation-sign` (its lines) `navigation-sign-disabled` |
 | Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` |
@@ -408,14 +428,14 @@ its line, and the settings show the first one. The rest of the file counts.
 | All controls | `focus-ring` `control-label` `control-label-disabled` `control-disabled` |
 | Check boxes | `checkbox` `checkbox-hover` `checkbox-on` `checkbox-on-hover` `checkbox-disabled` `checkbox-sign` |
 | Radio buttons | `radio` `radio-hover` `radio-on` `radio-on-hover` `radio-sign` |
-| Switches | `switch` `switch-hover` `switch-on` `switch-on-hover` `switch-knob` |
+| Switches | `switch` `switch-hover` `switch-on` `switch-on-hover` `switch-knob` `switch-knob-on` (on top of it) |
 | Signs in buttons instead of a label, such as a cross | `button-sign` `button-sign-disabled` |
 | Switches as buttons, and the light in them | `switch-button` `switch-button-on` `switch-button-pressed` `switch-led` `switch-led-on` |
 | Settings, with a label for each | `form-group` `form-group-title` `form-group-note` `form-row` `form-row-held` `form-grip` `form-separator` `form-label` `form-note` |
 | Choosing from a menu | `select` `select-label` `select-list` `select-list-item` `select-hover` `select-disabled` `select-bubble` (in a toolbar, on top of `bubble`) `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
 | Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
-| Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-mark`, a line at the value that is recommended; `slider-ticks` below it, with one `slider-tick` for each step, `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
-| One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-front` (around the selected one, which is 2 px into its page, or 1 with `mb-px`) `tab-label` `tab-label-hover` `tab-label-selected` |
+| Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-mark`, a line at the value that is recommended; `slider-ticks` below it, with one `slider-tick` for each step. For a gap next to the knob, `slider-done` and `slider-rest` are the line before and after it, instead of `slider-track` and `slider-fill`, with a margin at that side. If a slider begins at another value, `slider-done-plain` is on top of the first, and `slider-fill-part` on top of `slider-fill`. `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` `progress-rest` (what isn't done yet, for the same) |
+| One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-first` `segmented-last` (at the ends, on top of these) `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-first` `tab-last` `tab-front` (around the selected one, which is 2 px into its page, or 1 with `mb-px`) `tab-label` `tab-label-hover` `tab-label-selected` |
 | Tabs at the bottom of a phone | `bottom-bar` `bottom-bar-item` `bottom-bar-item-selected` |
 | Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged` (also the small picture of a window that a dragged tab becomes, so `rounded-full` would look odd). Next to a toolbar, unless `tab-look` is `folder`: `document-tab-bubble` `document-tab-bubble-solid` (behind the active one) `document-tab-bubble-item` `document-tab-bubble-hover` `document-tab-bubble-dragged`. Their buttons are `bubble`, and have no own ones |
 | Lists | `list` `list-header` `list-header-cell` `list-header-cell-selected` (the one that the list is sorted by) `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
@@ -431,13 +451,13 @@ its line, and the settings show the first one. The rest of the file counts.
 | Small panels that people can move, such as the dictionary and the writing tools, unless windows have a frame | `floating-panel` `floating-panel-content` `floating-panel-title` (the bar at the top) `floating-panel-label` (its text) `floating-panel-close` `floating-panel-close-hover` `floating-panel-close-pressed` `floating-panel-sign` (the cross, only on phones; elsewhere they have the dot of windows). With `window-signs`, they have the frame, title bar and close button of windows instead, but a bit smaller, and `window-content` behind what is in them |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `pulldown` `pulldown-active` (its titles, on top of `menu-bar-item`) `pulldown-sign` (after each of them) `panel-corner` (on top of `menu-bar`) |
-| Dock and launcher | `dock` `dock-item` `launcher` `launcher-main` (around the list of apps, for space next to it) `launcher-header` (the name of whoever uses this, with `launcher-look=two-columns`) `launcher-pins` (the column with apps, with that or `list`) `launcher-side` (the column with folders, next to that) `launcher-item` `launcher-item-selected` (kinds of apps in it) |
+| Dock and launcher | `dock` `dock-item` `dock-dot` (below what runs, where one can see the dock) `dock-dot-active` `launcher` `launcher-main` (around the list of apps, for space next to it) `launcher-header` (the name of whoever uses this, with `launcher-look=two-columns`) `launcher-pins` (the column with apps, with that or `list`) `launcher-side` (the column with folders, next to that) `launcher-item` `launcher-item-selected` (kinds of apps in it) |
 | The [keyboard on the screen](../../services/keyboard/KEYBOARD.md) | `keyboard` `keyboard-key`, and on top of it `keyboard-key-special` (keys that type nothing, such as Shift), `keyboard-key-primary` (Return, if it does something else than a new line), and one of `keyboard-key-pressed` and `keyboard-key-primary-pressed`. `keyboard-preview` is the letter above a finger, and what one can choose there |
 | Taskbar | `taskbar` `panel-taskbar` (its end with icons and the clock, with `panel-look=taskbar`) `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-hover` `start-button-pressed` |
 | What people read or write, such as a note or a page of Help, if it fills a part of a window | `document` |
 | Names of files on the desktop, unless the wallpaper is bright, and what is behind each line of them | `desktop-name` `desktop-name-plate` |
 | Icons on the desktop, with `dock-look=icons` | `desktop-icon` `desktop-icon-selected` `desktop-icon-label` (around the title) `desktop-icon-label-selected` `desktop-icon-text` `desktop-icon-text-selected` |
-| Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
+| Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active`, and with `window-signs=flat` `titlebar-menu` (around the sign after the title) `titlebar-menu-sign` `titlebar-menu-sign-active` |
 | Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive`; of a `strip`, `window-sign-line` `window-sign-line-inactive` (around its signs), `window-strip` `window-strip-inactive` (the border around it) and `window-strip-line` `window-strip-line-inactive` (between its buttons) |
 | The button that closes, on top of these | `window-button-close` `window-button-close-inactive` `window-button-close-hover` `window-button-close-pressed` |
 | Behind windows that fill the screen, and around the title | `window-frame-filled` `titlebar-title` `titlebar-title-active`, and with `titlebar-shape=bubble` also `titlebar-bubble` `titlebar-bubble-active` |

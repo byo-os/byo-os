@@ -129,6 +129,9 @@ fn the_system_menu() {
     let mut feed = |commands: &str| feed(&mut panel, commands, now);
     let out = feed("+appearance s:look color-scheme=light");
     assert!(out.contains("$img(3)"), "{out}");
+    let out = feed("@appearance s:look panel-logo=light");
+    assert!(out.contains("$img(2)"), "{out}");
+    feed("@appearance s:look ~panel-logo");
     let out = feed("!change 0 logo value=color type=string");
     assert!(out.contains("$img(1)"), "{out}");
     let out = feed("!pointerdown 0 title-0 button=0 seat=c:s");
@@ -415,6 +418,19 @@ fn volume_and_networks() {
     assert!(out.contains(".set h:wifi on=false"), "{out}");
     let out = feed(&mut panel, "!pointerdown 0 behind", at(1900));
     assert!(out.contains("-view ctl"), "{out}");
+}
+
+#[test]
+fn a_camera_that_is_on() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let use_it = "+camera-use a:on camera=\"HD Webcam\" app-id=org.byo.Camera";
+    let out = feed(&mut panel, use_it, now);
+    assert!(
+        out.contains("+view films title=\"“HD Webcam” is in use\""),
+        "{out}"
+    );
+    let out = feed(&mut panel, "-camera-use a:on", now);
+    assert!(out.contains("-view films"), "{out}");
 }
 
 #[test]
@@ -1172,6 +1188,10 @@ fn a_phone_has_a_status_bar() {
     );
     assert!(out.contains("+view phone-sign-14 "), "{out}");
     assert!(out.contains("+view phone-records "), "{out}");
+    let out = feed(&mut panel, "+camera-use a:on camera=Front", now);
+    assert!(out.contains("+view phone-films "), "{out}");
+    let out = feed(&mut panel, "-camera-use a:on", now);
+    assert!(!out.contains("+view phone-films"), "{out}");
     let out = feed(
         &mut panel,
         "+screen c:one main safe-area=\"59 0 34 0\"",

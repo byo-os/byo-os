@@ -431,7 +431,9 @@ impl Fonts {
 /// Watch the folders with fonts. Those that come later are found when something else changes.
 fn watch(folders: &Folders, sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
     use notify::Watcher;
-    for mine in [&folders.user, &folders.disabled] {
+    // One that isn't there can't be watched. A component can come at any time.
+    let of_components = byo_kit::component::list::own_folder().join("fonts");
+    for mine in [&folders.user, &folders.disabled, &of_components] {
         let _ = std::fs::create_dir_all(mine);
     }
     let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {

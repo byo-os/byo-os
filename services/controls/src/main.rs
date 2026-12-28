@@ -2830,6 +2830,25 @@ mod tests {
         has_not(&out, "skin-stepper-arrow");
     }
 
+    /// What themes with a gap in thick bars need
+    #[test]
+    fn what_is_left_of_a_bar() {
+        let mut t = Test::new();
+        let out = t.send("?expand 0 app:p kind=progress-bar value=3 max=12");
+        has(&out, "skin-progress-rest\" left=25.0%");
+        let out = t.send("?expand 1 app:s kind=slider min=0 max=100 value=30");
+        has(&out, "skin-slider-rest\" left=30.0%");
+        has(&out, "skin-slider-done\" right=70.0%");
+        let out = t.send("?expand 2 app:f kind=slider min=0 max=100 value=30 from=50");
+        has(&out, "skin-slider-done skin-slider-done-plain");
+        has(&out, "skin-slider-fill skin-slider-fill-part");
+        let out = t.send("?expand 3 app:o kind=segmented options=\"a=A\nb=B\nc=C\"");
+        assert_eq!(out.matches("skin-segmented-first").count(), 1, "{out}");
+        assert_eq!(out.matches("skin-segmented-last").count(), 1, "{out}");
+        let out = t.send("?expand 4 app:w kind=switch checked=true");
+        has(&out, "skin-switch-knob skin-switch-knob-on");
+    }
+
     #[test]
     fn progress_in_blocks() {
         let mut t = Test::new();
@@ -3914,12 +3933,12 @@ mod tests {
         let mut t = Test::new();
         t.send("?expand 0 app:past kind=button-group separators");
         let out = t.send("?expand 1 app:back kind=button in=app:past icon='sf:x fd:go-previous'");
-        has(&out, "skin-bubble-back skin-group-only");
+        has(&out, "skin-bubble-back skin-group-back skin-group-only");
         let out = t.send("?expand 2 app:on kind=button in=app:past icon='fd:go-next' disabled");
-        has(&out, "skin-bubble-back skin-group-last");
+        has(&out, "skin-bubble-back skin-group-back skin-group-last");
         // The other one isn't alone any more.
         has(&out, "@view app_-back-back class=");
-        has(&out, "skin-bubble-back skin-group-first");
+        has(&out, "skin-bubble-back skin-group-back skin-group-first");
         t.send("?expand 3 app:steps kind=button-group");
         t.send("?expand 4 app:before kind=button in=app:steps icon='fd:go-previous'");
         t.send("?expand 5 app:today kind=button in=app:steps label=Today");

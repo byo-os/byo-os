@@ -23,9 +23,9 @@ space. Without one, 130 px in the middle stay empty.
 If the screen is wider than high, the bar is 28 px high, and nothing in the middle stays empty. A camera is at the left or right then, and the `reserve` says so with `left` or
 `right`, for windows and the home screen. What comes down is 480 px wide at most: controls at the right, and notifications in the middle.
 
-At the right, from left to right: a red dot while someone records the screen, a line for tasks that run, and signs for Do Not Disturb, a microphone
+At the right, from left to right: a red dot while someone records the screen, a green one while a camera is on, a line for tasks that run, and signs for Do Not Disturb, a microphone
 that is used, a Bluetooth device that is connected, and Wi-Fi. Then the battery, which is red if it is nearly empty.
-Not all of them fit next to the camera. The battery, the red dot and the microphone are always there. The others come in this order, as long as there is space: Wi-Fi, Do Not
+Not all of them fit next to the camera. The battery, both dots and the microphone are always there. The others come in this order, as long as there is space: Wi-Fi, Do Not
 Disturb, tasks, Bluetooth, and the percentage of the battery.
 
 ## Which color it has

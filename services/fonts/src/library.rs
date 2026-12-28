@@ -81,6 +81,8 @@ impl Folders {
         });
         let ours = [assets.join("fonts"), assets.join("nudge")];
         let mut others = ours.map(|f| (f, Owner::Byo)).to_vec();
+        // Those of components, such as the one that a theme was made for
+        others.push((data.join("byo/fonts"), Owner::Byo));
         others.push((home().join(".fonts"), Owner::User));
         let system = match is_mac {
             true => vec!["/Library/Fonts".into(), "/System/Library/Fonts".into()],

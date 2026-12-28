@@ -248,12 +248,14 @@ fn status<W: std::io::Write>(panel: &Panel<W>) -> Part {
     let color = color(is_white);
     let battery = first(tree, "battery");
     let is_recorded = panel.recording().is_some();
+    let is_filmed = first(tree, "camera-use").is_some();
     let is_heard = panel.is_microphone_used();
     let mut space = Space(panel.phone.side() + GAP);
     // How wide each is. People have to know that they are recorded.
     for (width, _) in [
         (27.0, battery.is_some()),
         (10.0, is_recorded),
+        (10.0, is_filmed),
         (18.0, is_heard),
     ]
     .iter()
@@ -291,6 +293,9 @@ fn status<W: std::io::Write>(panel: &Panel<W>) -> Part {
     let mut marks = String::new();
     if is_recorded {
         marks += "+view phone-records class=\"w-[10px] h-[10px] rounded-full rounded-always bg-red-500 flex-none\"\n";
+    }
+    if is_filmed {
+        marks += "+view phone-films class=\"w-[10px] h-[10px] rounded-full rounded-always bg-green-500 flex-none\"\n";
     }
     if has_runs {
         let least = shares.iter().flatten().copied().min_by(f64::total_cmp);

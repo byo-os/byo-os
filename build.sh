@@ -4,18 +4,21 @@
 #
 #   ./build.sh             what is quick to build again after a change
 #   ./build.sh --release   faster programs that take longer to build (also for ./run.sh)
+#   ./build.sh --helpers   also the helper of Remote Apps for all other systems, which is built when it is needed otherwise
 set -eu
 cd "$(dirname "$0")"
 
-profile=debug build=""
-case ${1:-} in
-  "") ;;
-  --release) profile=release build=--release ;;
-  *)
-    sed -n '2,/^set/s/^# \{0,1\}//p' "$0"
-    case $1 in -h | --help) exit ;; *) exit 2 ;; esac
-    ;;
-esac
+profile=debug build="" helpers=""
+for option; do
+  case $option in
+    --release) profile=release build=--release ;;
+    --helpers) helpers=yes ;;
+    *)
+      sed -n '2,/^set/s/^# \{0,1\}//p' "$0"
+      case $option in -h | --help) exit ;; *) exit 2 ;; esac
+      ;;
+  esac
+done
 
 # Programs are started again if they end, so new ones would run next to old ones.
 if pgrep -f 'target/(debug|release)/byo-orchestrator' >/dev/null 2>&1; then
@@ -27,6 +30,14 @@ echo "==> Building everything"
 rm -f "target/$profile/byo-built"
 # shellcheck disable=SC2086 # Nothing, or one word
 cargo build --workspace $build
+
+# Those of an older version would count before the right ones.
+rm -f "target/$profile"/byo-remote-helper-linux-* "target/$profile"/byo-remote-helper-macos-*
+if [ -n "$helpers" ]; then
+  echo "==> The helper for other systems"
+  "target/$profile/byo-remote" --helpers "target/$profile" ||
+    echo "Remote Apps builds those that are missing when someone needs them." >&2
+fi
 
 echo "==> Entries for the launcher"
 entries=target/share/applications
@@ -47,6 +58,10 @@ for page in apps/*/HELP.md; do
   name=${page%/HELP.md}
   cp "$page" "$data/help/${name##*/}.md"
 done
+
+# The icon theme that is in this repository
+mkdir -p target/share/icons
+ln -sfn "$PWD/assets/icons/paper" target/share/icons/paper
 
 echo "==> Licenses"
 "target/$profile/byo-licenses-collect" || echo "The app Licenses shows an older list." >&2

@@ -28,6 +28,9 @@ games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
 wine=d366f3a85a3cb89575942cd418915e2f889c84758175ef6ec54dd2fdd16e1b32
 looks=https://raw.githubusercontent.com/coreh/emoji-font/b975bbdf478b2fa03e501b4e8f5d0b102e9c5263/dist
 theme=a4d4d0c023c55732a311491b864a2a043b33d8fcd73521bf1d8c9b5a896dab70
+# Flat icons and symbols, for the icon theme Paper. They have no sum yet, as they aren't published.
+flats=$newest
+flat=
 
 if [ "${1:-}" = --user ]; then
   data=${XDG_DATA_HOME:-$HOME/.local/share}
@@ -35,6 +38,13 @@ if [ "${1:-}" = --user ]; then
   ln -sfn "$dir/icons/Nudge" "$data/icons/Nudge"
   ln -sfn "$dir/symbols/Nudge" "$data/symbols/Nudge"
   ln -sf "$dir/NudgeEmoji.ttf" "$data/fonts/NudgeEmoji.ttf"
+  # Paper is in this repository, and shows the flat ones if they are there.
+  ln -sfn "${dir%/*}/icons/paper" "$data/icons/paper"
+  for name in icons symbols; do
+    if [ -d "$dir/flat/$name/NudgeFlat" ]; then
+      ln -sfn "$dir/flat/$name/NudgeFlat" "$data/$name/NudgeFlat"
+    fi
+  done
   for name in games crayons wine-icons; do
     if [ -d "$dir/$name" ]; then
       mkdir -p "$data/byo-os"
@@ -95,6 +105,19 @@ unpack_theme() {
   mv "$new" "$dir/themes"
 }
 
+# unpack_flat <file> <version>
+# Two folders, `icons/NudgeFlat` with an index.theme, and maybe `symbols/NudgeFlat`
+unpack_flat() {
+  new=$dir/flat.new
+  rm -rf "$new"
+  mkdir -p "$new"
+  tar -xJf "$1" -C "$new" --no-same-owner
+  [ -f "$new/icons/NudgeFlat/index.theme" ]
+  echo "$2" >"$new/version"
+  rm -rf "$dir/flat"
+  mv "$new" "$dir/flat"
+}
+
 # part_of <name of the archive>: the folder, and a file in it
 part_of() {
   case $1 in
@@ -119,6 +142,9 @@ if [ -n "${1:-}" ]; then
   done
   if [ -f "$1/dist/NudgeTheme.tar.xz" ]; then
     unpack_theme "$1/dist/NudgeTheme.tar.xz" "$1"
+  fi
+  if [ -f "$1/dist/NudgeFlat.tar.xz" ]; then
+    unpack_flat "$1/dist/NudgeFlat.tar.xz" "$1"
   fi
   exit
 fi
@@ -171,4 +197,8 @@ done
 if [ "$(cat "$dir/themes/version" 2>/dev/null)" != "$theme" ]; then
   get "$theme" NudgeTheme.tar.xz "$looks"
   unpack_theme "$part/NudgeTheme.tar.xz" "$theme"
+fi
+if [ -n "$flat" ] && [ "$(cat "$dir/flat/version" 2>/dev/null)" != "$flat" ]; then
+  get "$flat" NudgeFlat.tar.xz "$flats"
+  unpack_flat "$part/NudgeFlat.tar.xz" "$flat"
 fi

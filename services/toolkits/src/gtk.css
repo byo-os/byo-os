@@ -121,7 +121,7 @@ headerbar,
   min-height: 36px;
   padding: 0 8px;
   background: @byo_titlebar;
-  color: @byo_fg;
+  color: @byo_on_titlebar;
   border: none;
   border-bottom: 1px solid @byo_line;
   box-shadow: none;

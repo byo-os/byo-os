@@ -28,7 +28,7 @@ impl ControlKind {
             Self::ButtonGroup => &["root"],
             Self::Checkbox => &["root", "box", "check", "label"],
             Self::Slider => &[
-                "root", "track", "line", "fill", "knob", "header", "label", "value",
+                "root", "track", "line", "rest", "done", "fill", "knob", "header", "label", "value",
             ],
             Self::Scrollbar => &[
                 "root", "track", "thumb", "less", "more", "knob", "start", "end",

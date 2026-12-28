@@ -23,6 +23,8 @@ pub enum Signs {
     Arrows,
     /// The same with a small and a large block
     Blocks,
+    /// A line, a window and a cross without anything around them until someone points at them. Windows have no frame.
+    Flat,
     /// Like squares, but with a bar at the bottom, and a triangle above it for the full size
     Wedges,
     /// One piece that hangs from the upper edge of the window, with squares that share the lines between them. Signs
@@ -89,6 +91,32 @@ fn in_square(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke>
         }
         _ => {
             let length = side + 1.0;
+            let line = stroke((w - length) / 2.0, h / 2.0 - 1.0, length, 2.0);
+            [45, -45].map(|turn| Stroke { turn, ..line }).to_vec()
+        }
+    }
+}
+
+/// The flat signs, which are at most 12 by 12 pixels, however large what one can press is. All lines are two pixels thick.
+fn in_flat(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke> {
+    let side = (h * 0.62).round().min(w - 4.0).min(12.0);
+    let (x, y) = (((w - side) / 2.0).floor(), ((h - side) / 2.0).floor());
+    match button {
+        "minimize" => vec![stroke(x, y + side - 2.0, side, 2.0)],
+        "maximize" if is_floating => sides([x, y, side, side], 2.0).to_vec(),
+        "maximize" => {
+            // One in front of another, of which one sees two sides
+            let by = (side / 4.0).round();
+            let small = side - by;
+            let behind = [
+                stroke(x + by, y, small, 2.0),
+                stroke(x + side - 2.0, y + 2.0, 2.0, small - 2.0),
+            ];
+            let front = sides([x, y + by, small, small], 2.0);
+            behind.into_iter().chain(front).collect()
+        }
+        _ => {
+            let length = side + 2.0;
             let line = stroke((w - length) / 2.0, h / 2.0 - 1.0, length, 2.0);
             [45, -45].map(|turn| Stroke { turn, ..line }).to_vec()
         }
@@ -263,6 +291,11 @@ impl Signs {
         matches!(self, Self::Arrows | Self::Blocks)
     }
 
+    /// Windows have a frame around them, instead of a shadow and lines.
+    pub fn has_frame(self) -> bool {
+        !matches!(self, Self::Dots | Self::Flat)
+    }
+
     /// The space between a button and the one before it
     pub fn gap(self, before: &str, button: &str) -> f64 {
         match self {
@@ -270,6 +303,7 @@ impl Signs {
             // One shouldn't close a window by accident.
             Self::Squares | Self::Wedges if before == "close" || button == "close" => 2.0,
             Self::Squares | Self::Wedges => 0.0,
+            Self::Flat => 4.0,
             Self::Boxes => 3.0,
             Self::Arrows | Self::Blocks | Self::Strip => 0.0,
         }
@@ -279,6 +313,7 @@ impl Signs {
         match self {
             Self::Dots => Vec::new(),
             Self::Squares => in_square(button, is_floating, size),
+            Self::Flat => in_flat(button, is_floating, size),
             Self::Boxes => in_box(button, size),
             Self::Arrows => in_arrow(button, is_floating, size),
             Self::Blocks => in_block(button, is_floating, size),
@@ -384,6 +419,7 @@ impl Window {
             let strokes = signs.strokes(button, self.mode == Mode::Floating, (w, h));
             let count = match (signs, button) {
                 (Signs::Squares | Signs::Arrows, "maximize") => 8,
+                (Signs::Flat, "maximize") => 6,
                 (Signs::Strip, "maximize") => MOST,
                 _ => strokes.len(),
             };
@@ -395,7 +431,7 @@ impl Window {
                 (false, _) => "pointer-events-none skin-window-sign",
             };
             // It goes down with its button, unless that stays where it is.
-            let stays = matches!(signs, Signs::Boxes | Signs::Blocks);
+            let stays = matches!(signs, Signs::Boxes | Signs::Blocks | Signs::Flat);
             let shift = f64::from(u8::from(is_down && !stays));
             let line = match is_inactive {
                 true => "pointer-events-none skin-window-sign-line skin-window-sign-line-inactive",
@@ -423,14 +459,18 @@ mod tests {
 
     #[test]
     fn signs_fit_into_buttons_of_any_size() {
-        for w in 11..=24 {
-            for h in 11..=24 {
+        for w in 11..=32 {
+            for h in 11..=32 {
                 let size = (f64::from(w), f64::from(h));
                 for (signs, button, is_floating) in [
                     (Signs::Squares, "minimize", true),
                     (Signs::Squares, "maximize", true),
                     (Signs::Squares, "maximize", false),
                     (Signs::Squares, "close", true),
+                    (Signs::Flat, "minimize", true),
+                    (Signs::Flat, "maximize", true),
+                    (Signs::Flat, "maximize", false),
+                    (Signs::Flat, "close", true),
                     (Signs::Boxes, "minimize", true),
                     (Signs::Boxes, "maximize", true),
                     (Signs::Arrows, "minimize", true),

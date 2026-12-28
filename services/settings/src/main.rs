@@ -56,6 +56,25 @@ enum Input {
     Changed,
 }
 
+/// Where a program writes down who may get what people say or write. It asks them itself, in its own window, so nobody else
+/// can add something to it.
+const ALLOWED: &str = "allowed";
+const ASKS: [(&str, &str); 2] = [("dictation", "dictation"), ("writing-tools", "assistant")];
+
+/// Whether the object `id` belongs to the program that asks people about that domain
+fn is_of(id: &str, domain: &str) -> bool {
+    let client = id.split(':').next().unwrap_or_default();
+    match ASKS.iter().find(|(of, _)| *of == domain) {
+        Some((_, asks)) => *asks == client,
+        None => true,
+    }
+}
+
+/// Whether there is a line in `new` that wasn't in `old`
+fn has_more(new: &str, old: &str) -> bool {
+    new.lines().any(|line| !old.lines().any(|o| o == line))
+}
+
 /// A `setting` object of someone who wants to know a value
 #[derive(Default)]
 struct Wish {
@@ -212,7 +231,10 @@ impl Settings {
             if domain == "appearance" {
                 all.retain(|(key, setting)| !themes::is_up_to_theme(key, &setting.value));
             }
-            let own: Vec<String> = all.iter().map(|(key, _)| key.clone()).collect();
+            // What is only built in counts less than what a theme says about icons.
+            let is_own = |key: &str| key != "icon-theme" || self.store.is_written(domain, key);
+            let own = all.iter().map(|(key, _)| key).filter(|key| is_own(key));
+            let own: Vec<String> = own.cloned().collect();
             let mut props: Vec<_> = all
                 .into_iter()
                 .filter_map(|(key, setting)| {
@@ -406,6 +428,7 @@ impl Settings {
             props.extend(screen.device.map(|d| val(DEVICE, d)));
             props.extend(screen.cutout.map(|c| val("cutout", c.to_prop())));
             props.extend(screen.orientation.map(|o| val("orientation", o)));
+            props.extend(screen.hdr.map(|h| val("hdr", h)));
             new.insert(format!("screen-{}", screen.name), props);
         }
         for id in self
@@ -511,6 +534,7 @@ impl Settings {
         };
         let (domain, key) = (wish.domain(id).to_owned(), wish.of("key").to_owned());
         let old = self.store.get(&domain, &key);
+        let before = old.as_ref().map_or(String::new(), |o| o.value.clone());
         let new = is_set.then(|| {
             let value = get(props, "value").unwrap_or_default();
             let kind = get(props, "type").and_then(kind_of);
@@ -519,6 +543,12 @@ impl Settings {
             let default = || Setting::guess(get(&wish.props, "default").unwrap_or(value));
             Setting::new(kind.unwrap_or_else(default), value)
         });
+        let is_more = new.as_ref().is_some_and(|n| has_more(&n.value, &before));
+        if key == ALLOWED && is_more && !is_of(id, &domain) {
+            tracing::warn!("{id} may not allow anything in {domain}");
+            wish.told = None;
+            return;
+        }
         // They have shown it already.
         wish.told = Some(new.clone().or_else(|| wish.told.take().flatten()));
         if let Err(e) = self.store.set(&domain, &key, new) {
@@ -779,6 +809,33 @@ mod tests {
         );
         let out = send("-setting a:x .unset dock:s");
         assert!(!out.contains("a:x"), "{out}");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn only_who_asks_people_can_add_what_they_allowed() {
+        let folder = std::env::temp_dir().join(format!("byo-allowed-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        send(
+            "+setting dictation:a domain=dictation key=allowed default=\"\"
+             +setting app:a domain=dictation key=allowed default=\"\"",
+        );
+        let out = send(".set app:a type=list value=evil");
+        assert!(out.contains("app:a value=\"\""), "{out}");
+        assert!(!out.contains("dictation:a"), "{out}");
+        let out = send(".set dictation:a type=list value=\"one\\ntwo\"");
+        assert!(out.contains("app:a value=\"one\\ntwo\""), "{out}");
+        // Everyone can take something away.
+        let out = send(".set app:a type=list value=two");
+        assert!(out.contains("dictation:a value=two"), "{out}");
+        let out = send(".set app:a type=list value=\"two\\nevil\"");
+        assert!(!out.contains("dictation:a"), "{out}");
         std::fs::remove_dir_all(folder).unwrap();
     }
 

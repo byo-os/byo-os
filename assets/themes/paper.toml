@@ -1,0 +1,485 @@
+# In the manner of the expressive version of Material 3, and of how Android has windows on a desktop: tonal surfaces of one color, pills
+# whose corners get square when one presses them, springs, and ink that spreads from there. See THEMES.md for what is in a theme.
+#
+# How high something is mostly says its tone, not a shadow. The colors of each accent are tones of three palettes, made with a tool
+# (tones of a “tonal spot” scheme), so change all of them if you change one. What they are for:
+#
+#   surface       the window, and its bars       raised         containers: cards, menus, groups of settings
+#   hover         higher ones: dialogs           control        the highest: fields, switches
+#   accent        the main color                 accent-light   its container: the main button in a toolbar
+#   selected      the container of the second color: tonal buttons, and what is selected
+
+name = "Paper"
+
+[appearance]
+icon-theme = "paper"
+titlebars = "always"
+titlebar-height = 40
+window-signs = "flat"
+window-buttons = "right"
+window-button-width = 32
+window-button-height = 32
+window-title = "left"
+window-animation = "zoom"
+sheet-look = "sheet"
+panel-look = "bar"
+dock-look = "dock"
+launcher-look = "full-screen"
+scroll-bars = "overlay"
+overscroll = "stretch"
+menu-look = "plain"
+group-look = "card"
+switch-look = "slide"
+tab-look = "pill"
+stepper-look = "sides"
+select-look = "menu"
+search-sign = "left"
+
+[palette]
+control-radius = 12
+check-radius = 2
+item-radius = 12
+menu-radius = 16
+card-radius = 20
+window-radius = 20
+control-size = 40
+control-sm-size = 32
+control-lg-size = 48
+control-xl-size = 56
+check-size = 18
+item-size = 36
+track-size = 16
+control-padding = 16
+control-sm-padding = 12
+control-lg-padding = 24
+control-xl-padding = 24
+field-padding = 12
+item-padding = 12
+menu-padding = 4
+list-padding = 8
+card-padding = 16
+dialog-padding = 24
+tab-padding = 16
+toolbar-padding = 12
+toolbar-size = 64
+toolbar-md-size = 60
+toolbar-sm-size = 56
+tool-size = 40
+tool-wide-size = 44
+tool-padding = 4
+tool-back-padding = 1
+font = "Roboto, Inter"
+font-size = 14
+
+[palette.light]
+backdrop = "#cfbdfe"
+surface = "#fdf7ff"
+raised = "#f2ecf4"
+field = "#fdf7ff"
+titlebar = "#fdf7ff"
+titlebar-inactive = "#fdf7ff"
+tooltip = "#322f35"
+on-tooltip = "#f5eff7"
+control = "#e6e0e9"
+control-hover = "#d6d0d9"
+control-pressed = "#cec8d1"
+control-line = "#cac4cf"
+hover = "#ece6ee"
+line = "#cac4cf"
+line-faint = "#e4dee7"
+line-strong = "#7a757f"
+fg = "#1d1b20"
+fg-muted = "#49454e"
+fg-faint = "#7a757f"
+on-titlebar = "#1d1b20"
+on-titlebar-inactive = "#7a757f"
+selected-inactive = "#e6e0e9"
+selected = "#e8def8"
+highlight = "#e6e0e9"
+accent = "#65558f"
+accent-hover = "#716398"
+accent-pressed = "#77699c"
+on-accent = "#ffffff"
+accent-light = "#e9ddff"
+danger = "#ba1a1a"
+danger-hover = "#c02c2c"
+danger-pressed = "#c23535"
+on-danger = "#ffffff"
+success = "#2a6b2f"
+warning = "#805600"
+
+[palette.dark]
+backdrop = "#36275d"
+surface = "#141218"
+raised = "#211f24"
+field = "#141218"
+titlebar = "#141218"
+titlebar-inactive = "#141218"
+tooltip = "#e6e0e9"
+on-tooltip = "#322f35"
+control = "#36343a"
+control-hover = "#444248"
+control-pressed = "#4b494f"
+control-line = "#49454e"
+hover = "#2b292f"
+line = "#49454e"
+line-faint = "#2f2c33"
+line-strong = "#948f99"
+fg = "#e6e0e9"
+fg-muted = "#cac4cf"
+fg-faint = "#948f99"
+on-titlebar = "#e6e0e9"
+on-titlebar-inactive = "#948f99"
+selected-inactive = "#36343a"
+selected = "#4a4458"
+highlight = "#36343a"
+accent = "#cfbdfe"
+accent-hover = "#c3b1f1"
+accent-pressed = "#bdabeb"
+on-accent = "#36275d"
+accent-light = "#4d3d75"
+danger = "#ffb4ab"
+danger-hover = "#f3a69e"
+danger-pressed = "#ed9e97"
+on-danger = "#690005"
+success = "#8fd694"
+warning = "#f5bd6f"
+
+# All tones of another color
+[accents]
+violet = { name = "Violet" }
+blue = { name = "Blue", light = { backdrop = "#b2c5ff", surface = "#faf8ff", raised = "#eeedf4", field = "#faf8ff", titlebar = "#faf8ff", titlebar-inactive = "#faf8ff", tooltip = "#2f3036", on-tooltip = "#f1f0f7", control = "#e2e2e9", control-hover = "#d2d2d9", control-pressed = "#cacad1", control-line = "#c5c6d0", hover = "#e8e7ef", line = "#c5c6d0", line-faint = "#e0dfe8", line-strong = "#757780", fg = "#1a1b21", fg-muted = "#45464f", fg-faint = "#757780", on-titlebar = "#1a1b21", on-titlebar-inactive = "#757780", selected-inactive = "#e2e2e9", selected = "#dce2f9", highlight = "#e2e2e9", accent = "#495d92", accent-hover = "#586a9b", accent-pressed = "#5f709f", accent-light = "#dae2ff" }, dark = { backdrop = "#172e60", surface = "#121318", raised = "#1e1f25", field = "#121318", titlebar = "#121318", titlebar-inactive = "#121318", tooltip = "#e2e2e9", on-tooltip = "#2f3036", control = "#33343a", control-hover = "#414248", control-pressed = "#48494f", control-line = "#45464f", hover = "#282a2f", line = "#45464f", line-faint = "#2c2d34", line-strong = "#8f909a", fg = "#e2e2e9", fg-muted = "#c5c6d0", fg-faint = "#8f909a", on-titlebar = "#e2e2e9", on-titlebar-inactive = "#8f909a", selected-inactive = "#33343a", selected = "#404659", highlight = "#33343a", accent = "#b2c5ff", accent-hover = "#a6b9f2", accent-pressed = "#9fb3ec", on-accent = "#172e60", accent-light = "#304578" } }
+cyan = { name = "Cyan", light = { backdrop = "#81d3df", surface = "#f5fafb", raised = "#e9eff0", field = "#f5fafb", titlebar = "#f5fafb", titlebar-inactive = "#f5fafb", tooltip = "#2b3132", on-tooltip = "#ecf2f3", control = "#dee4e4", control-hover = "#ced4d4", control-pressed = "#c6cccc", control-line = "#bec8ca", hover = "#e3e9ea", line = "#bec8ca", line-faint = "#dae1e3", line-strong = "#6f797a", fg = "#171d1e", fg-muted = "#3f484a", fg-faint = "#6f797a", on-titlebar = "#171d1e", on-titlebar-inactive = "#6f797a", selected-inactive = "#dee4e4", selected = "#cde7eb", highlight = "#dee4e4", accent = "#006972", accent-hover = "#14757d", accent-pressed = "#1f7b83", accent-light = "#9df0fb" }, dark = { backdrop = "#00363c", surface = "#0e1415", raised = "#1b2122", field = "#0e1415", titlebar = "#0e1415", titlebar-inactive = "#0e1415", tooltip = "#dee4e4", on-tooltip = "#2b3132", control = "#303637", control-hover = "#3e4445", control-pressed = "#454b4c", control-line = "#3f484a", hover = "#252b2c", line = "#3f484a", line-faint = "#272e30", line-strong = "#899294", fg = "#dee4e4", fg-muted = "#bec8ca", fg-faint = "#899294", on-titlebar = "#dee4e4", on-titlebar-inactive = "#899294", selected-inactive = "#303637", selected = "#324b4e", highlight = "#303637", accent = "#81d3df", accent-hover = "#77c6d2", accent-pressed = "#72c0cb", on-accent = "#00363c", accent-light = "#004f56" } }
+green = { name = "Green", light = { backdrop = "#9dd49e", surface = "#f7fbf2", raised = "#ebefe7", field = "#f7fbf2", titlebar = "#f7fbf2", titlebar-inactive = "#f7fbf2", tooltip = "#2d322c", on-tooltip = "#eef2e9", control = "#e0e4db", control-hover = "#d0d4cb", control-pressed = "#c8ccc4", control-line = "#c1c9be", hover = "#e5e9e1", line = "#c1c9be", line-faint = "#dce2d8", line-strong = "#727970", fg = "#181d18", fg-muted = "#424940", fg-faint = "#727970", on-titlebar = "#181d18", on-titlebar-inactive = "#727970", selected-inactive = "#e0e4db", selected = "#d4e8d0", highlight = "#e0e4db", accent = "#37693d", accent-hover = "#47754d", accent-pressed = "#4f7b54", accent-light = "#b8f1b9" }, dark = { backdrop = "#013913", surface = "#101510", raised = "#1c211c", field = "#101510", titlebar = "#101510", titlebar-inactive = "#101510", tooltip = "#e0e4db", on-tooltip = "#2d322c", control = "#313630", control-hover = "#3f443e", control-pressed = "#464b45", control-line = "#424940", hover = "#272b26", line = "#424940", line-faint = "#292f28", line-strong = "#8c9389", fg = "#e0e4db", fg-muted = "#c1c9be", fg-faint = "#8c9389", on-titlebar = "#e0e4db", on-titlebar-inactive = "#8c9389", selected-inactive = "#313630", selected = "#3a4b3a", highlight = "#313630", accent = "#9dd49e", accent-hover = "#91c893", accent-pressed = "#8ac18d", on-accent = "#013913", accent-light = "#1e5128" } }
+olive = { name = "Olive", light = { backdrop = "#c1cd7d", surface = "#fbfaed", raised = "#f0eee2", field = "#fbfaed", titlebar = "#fbfaed", titlebar-inactive = "#fbfaed", tooltip = "#303129", on-tooltip = "#f3f1e4", control = "#e4e3d6", control-hover = "#d4d3c7", control-pressed = "#cccbbf", control-line = "#c8c7b7", hover = "#eae9dc", line = "#c8c7b7", line-faint = "#e2e1d2", line-strong = "#77786a", fg = "#1b1c15", fg-muted = "#47483b", fg-faint = "#77786a", on-titlebar = "#1b1c15", on-titlebar-inactive = "#77786a", selected-inactive = "#e4e3d6", selected = "#e2e5c2", highlight = "#e4e3d6", accent = "#59631f", accent-hover = "#666f31", accent-pressed = "#6d763a", accent-light = "#deea96" }, dark = { backdrop = "#2d3400", surface = "#13140d", raised = "#1f2018", field = "#13140d", titlebar = "#13140d", titlebar-inactive = "#13140d", tooltip = "#e4e3d6", on-tooltip = "#303129", control = "#35352d", control-hover = "#43433b", control-pressed = "#4a4a41", control-line = "#47483b", hover = "#2a2b22", line = "#47483b", line-faint = "#2d2e24", line-strong = "#919283", fg = "#e4e3d6", fg-muted = "#c8c7b7", fg-faint = "#919283", on-titlebar = "#e4e3d6", on-titlebar-inactive = "#919283", selected-inactive = "#35352d", selected = "#45492f", highlight = "#35352d", accent = "#c1cd7d", accent-hover = "#b5c173", accent-pressed = "#afbb6e", on-accent = "#2d3400", accent-light = "#424b07" } }
+orange = { name = "Orange", light = { backdrop = "#ffb68d", surface = "#fff8f6", raised = "#fceae3", field = "#fff8f6", titlebar = "#fff8f6", titlebar-inactive = "#fff8f6", tooltip = "#382e29", on-tooltip = "#ffede5", control = "#f0dfd7", control-hover = "#e0cfc7", control-pressed = "#d7c7c0", control-line = "#d7c2b8", hover = "#f6e5dd", line = "#d7c2b8", line-faint = "#ebddd7", line-strong = "#85746b", fg = "#221a15", fg-muted = "#52443c", fg-faint = "#85746b", on-titlebar = "#221a15", on-titlebar-inactive = "#85746b", selected-inactive = "#f0dfd7", selected = "#ffdbc9", highlight = "#f0dfd7", accent = "#8c4e28", accent-hover = "#955c39", accent-pressed = "#9a6342", accent-light = "#ffdbc9" }, dark = { backdrop = "#532200", surface = "#1a120d", raised = "#271e19", field = "#1a120d", titlebar = "#1a120d", titlebar-inactive = "#1a120d", tooltip = "#f0dfd7", on-tooltip = "#382e29", control = "#3d332e", control-hover = "#4b413c", control-pressed = "#524842", control-line = "#52443c", hover = "#312823", line = "#52443c", line-faint = "#362b25", line-strong = "#9f8d84", fg = "#f0dfd7", fg-muted = "#d7c2b8", fg-faint = "#9f8d84", on-titlebar = "#f0dfd7", on-titlebar-inactive = "#9f8d84", selected-inactive = "#3d332e", selected = "#5c4131", highlight = "#3d332e", accent = "#ffb68d", accent-hover = "#f1aa82", accent-pressed = "#eaa47c", on-accent = "#532200", accent-light = "#6f3813" } }
+red = { name = "Red", light = { backdrop = "#ffb4aa", surface = "#fff8f7", raised = "#fceae7", field = "#fff8f7", titlebar = "#fff8f7", titlebar-inactive = "#fff8f7", tooltip = "#392e2c", on-tooltip = "#ffedea", control = "#f1dedc", control-hover = "#e1cecc", control-pressed = "#d8c6c4", control-line = "#d8c2be", hover = "#f7e4e1", line = "#d8c2be", line-faint = "#ecdddb", line-strong = "#857370", fg = "#231918", fg-muted = "#534341", fg-faint = "#857370", on-titlebar = "#231918", on-titlebar-inactive = "#857370", selected-inactive = "#f1dedc", selected = "#ffdad5", highlight = "#f1dedc", accent = "#904a42", accent-hover = "#995851", accent-pressed = "#9d6059", accent-light = "#ffdad5" }, dark = { backdrop = "#561e18", surface = "#1a1110", raised = "#271d1c", field = "#1a1110", titlebar = "#1a1110", titlebar-inactive = "#1a1110", tooltip = "#f1dedc", on-tooltip = "#392e2c", control = "#3d3231", control-hover = "#4b403f", control-pressed = "#534746", control-line = "#534341", hover = "#322826", line = "#534341", line-faint = "#372a29", line-strong = "#a08c89", fg = "#f1dedc", fg-muted = "#d8c2be", fg-faint = "#a08c89", on-titlebar = "#f1dedc", on-titlebar-inactive = "#a08c89", selected-inactive = "#3d3231", selected = "#5d3f3b", highlight = "#3d3231", accent = "#ffb4aa", accent-hover = "#f1a89e", accent-pressed = "#eba298", on-accent = "#561e18", accent-light = "#73342c" } }
+pink = { name = "Pink", light = { backdrop = "#ffb0ce", surface = "#fff8f8", raised = "#faeaed", field = "#fff8f8", titlebar = "#fff8f8", titlebar-inactive = "#fff8f8", tooltip = "#372e31", on-tooltip = "#fdedf0", control = "#eedfe2", control-hover = "#decfd2", control-pressed = "#d5c7ca", control-line = "#d5c2c7", hover = "#f4e4e8", line = "#d5c2c7", line-faint = "#eadde0", line-strong = "#837378", fg = "#21191c", fg-muted = "#514347", fg-faint = "#837378", on-titlebar = "#21191c", on-titlebar-inactive = "#837378", selected-inactive = "#eedfe2", selected = "#ffd9e5", highlight = "#eedfe2", accent = "#8a4a65", accent-hover = "#935871", accent-pressed = "#986077", accent-light = "#ffd9e5" }, dark = { backdrop = "#531d36", surface = "#191114", raised = "#261d20", field = "#191114", titlebar = "#191114", titlebar-inactive = "#191114", tooltip = "#eedfe2", on-tooltip = "#372e31", control = "#3c3235", control-hover = "#4a4043", control-pressed = "#51474a", control-line = "#514347", hover = "#30282a", line = "#514347", line-faint = "#352a2e", line-strong = "#9d8c91", fg = "#eedfe2", fg-muted = "#d5c2c7", fg-faint = "#9d8c91", on-titlebar = "#eedfe2", on-titlebar-inactive = "#9d8c91", selected-inactive = "#3c3235", selected = "#5a3f49", highlight = "#3c3235", accent = "#ffb0ce", accent-hover = "#f1a4c2", accent-pressed = "#ea9ebc", on-accent = "#531d36", accent-light = "#6e334d" } }
+
+[skins]
+# Buttons are pills. While one is pressed, its corners get nearly square, with a spring. The radius is half the height, not “full”, as one
+# would see nothing of the way from there. Usual ones are tonal, the main one is filled, and those without a background are only text.
+button = "rounded-[24px] bg-selected transition-all ease-physics-spring-stiff splash-fg/12 inside-fg-normal"
+button-hover = "bg-linear-to-b from-fg/8 to-fg/8"
+button-pressed = "rounded-[8px] bg-linear-to-b from-fg/10 to-fg/10"
+button-disabled = "bg-fg/10 splash-none"
+button-focus = "ring-2 ring-fg"
+button-primary = "bg-accent splash-on-accent/20"
+button-primary-hover = "bg-linear-to-b from-on-accent/8 to-on-accent/8"
+button-primary-pressed = "rounded-[8px] bg-linear-to-b from-on-accent/10 to-on-accent/10"
+button-primary-disabled = "bg-fg/10"
+button-danger = "bg-danger splash-on-danger/20"
+button-danger-hover = "bg-linear-to-b from-on-danger/8 to-on-danger/8"
+button-danger-pressed = "rounded-[8px] bg-linear-to-b from-on-danger/10 to-on-danger/10"
+button-danger-disabled = "bg-fg/10"
+button-ghost = "bg-transparent splash-accent/20 inside-fg-inherit"
+button-ghost-hover = "bg-linear-to-b from-accent/8 to-accent/8"
+button-ghost-pressed = "rounded-[8px] bg-linear-to-b from-accent/10 to-accent/10"
+button-ghost-disabled = "bg-transparent"
+button-label = "font-medium text-fg"
+button-label-disabled = "text-fg/40"
+button-primary-label = "text-on-accent"
+button-primary-label-disabled = "text-fg/40"
+button-danger-label = "text-on-danger"
+button-danger-label-disabled = "text-fg/40"
+button-ghost-label = "text-accent"
+button-ghost-label-disabled = "text-fg/40"
+button-sign = "bg-fg"
+button-sign-disabled = "bg-fg/40"
+card-button = "rounded-[20px] bg-selected splash-fg/12 inside-fg-normal"
+card-button-label = "font-medium text-fg"
+focus-ring = "ring-3 ring-accent"
+canvas = "bg-raised"
+
+# Toolbars have the color of the window, without a line or a shadow, so that they are one with the title bar. Buttons in them are only their
+# icons: something is around them below the pointer, and a tonal shape while they are selected. The main one is like a small floating button.
+toolbar = "bg-titlebar"
+toolbar-shade = "bg-transparent"
+toolbar-label = "rounded-full bg-hover inside-fg-normal"
+bubble = "rounded-[20px] bg-transparent splash-fg/12 inside-fg-normal"
+bubble-solid = "bg-raised shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026] inside-fg-normal"
+bubble-disabled = "bg-transparent splash-none"
+bubble-solid-disabled = "bg-raised splash-none"
+bubble-accent = "rounded-[12px] bg-accent-light shadow-[0px_1px_2px_#0000004d,0px_1px_3px_1px_#00000026]"
+bubble-danger = "rounded-[12px] bg-danger shadow-[0px_1px_2px_#0000004d,0px_1px_3px_1px_#00000026] splash-on-danger/20"
+bubble-quiet = "bg-transparent"
+bubble-raised = "rounded-full bg-hover"
+bubble-back = "rounded-[20px] bg-fg/0 transition-all ease-physics-spring-stiff"
+bubble-hover = "bg-fg/8"
+bubble-pressed = "rounded-[8px] bg-fg/12"
+bubble-selected = "rounded-[12px] bg-selected"
+bubble-toned-hover = "rounded-[12px] bg-fg/8"
+bubble-toned-pressed = "rounded-[8px] bg-fg/12"
+bubble-label = "font-medium text-fg"
+bubble-label-disabled = "text-fg/40"
+bubble-accent-label = "text-fg"
+bubble-danger-label = "text-on-danger"
+
+# Groups are buttons that are connected: 2 px between them, and round only at both ends. The one that is selected gets round, and the one that
+# is pressed gets square.
+group = "rounded-[20px] inside-fg-normal"
+group-lines = "bg-transparent"
+group-solid = "bg-raised shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026]"
+group-disabled = "bg-transparent"
+group-solid-disabled = "bg-raised"
+group-item = "rounded-[8px] splash-fg/12"
+group-line = "bg-transparent"
+group-back = "rounded-[8px] bg-hover"
+group-first = "rounded-l-[20px]"
+group-last = "rounded-r-[20px]"
+group-only = "rounded-[20px]"
+group-selected = "rounded-[20px]"
+page-top = "pt-2"
+
+# Control Center
+tile = "bg-control splash-fg/12 inside-fg-normal"
+tile-on = "bg-accent splash-on-accent/20"
+tile-pressed = "bg-fg/10"
+tile-button = "bg-control splash-fg/12 inside-fg-normal"
+tile-box = "bg-control inside-fg-normal"
+tile-group = "px-3 py-1 rounded-card bg-raised inside-fg-normal"
+pull-down = "bg-surface shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+
+# Fields are filled, and get an outline while one writes. A search field in a toolbar is a pill.
+field = "rounded-control bg-control border-2 border-transparent transition-colors duration-200 ease-out inside-fg-normal"
+field-focus = "border-accent"
+field-disabled = "opacity-50"
+field-inline = "rounded-[8px] bg-surface border-2 border-accent inside-fg-normal"
+field-bubble = "rounded-full bg-hover inside-fg-normal"
+field-bubble-focus = "bg-hover ring-2 ring-accent"
+document = "bg-surface inside-fg-normal"
+well = "rounded-control bg-control inside-fg-normal"
+well-active = "ring-2 ring-accent"
+well-disabled = "opacity-50"
+well-bubble-active = "bg-selected ring-2 ring-accent"
+font-well = "rounded-control bg-control splash-fg/12 inside-fg-normal"
+font-well-hover = "bg-linear-to-b from-fg/8 to-fg/8"
+font-well-active = "ring-2 ring-accent"
+font-well-disabled = "opacity-50 splash-none"
+select = "rounded-control bg-control transition-colors duration-200 ease-out splash-fg/12 inside-fg-normal"
+select-hover = "bg-linear-to-b from-fg/8 to-fg/8"
+select-disabled = "opacity-50 splash-none"
+select-focus = "ring-3 ring-accent"
+select-label = "text-fg"
+select-bubble = "rounded-[20px] bg-hover"
+select-bubble-hover = "bg-linear-to-b from-fg/8 to-fg/8"
+select-sign = "w-[7px] h-[7px] border-r-2 border-b-2 border-fg-muted rotate-45 -translate-y-px"
+select-sign-disabled = "opacity-50"
+
+# What one switches
+control-label = "text-fg"
+control-label-disabled = "text-fg/40"
+control-disabled = "opacity-50"
+checkbox = "rounded-check border-2 border-fg-muted transition-colors duration-200 ease-out"
+checkbox-hover = "border-fg"
+checkbox-on = "bg-accent border-accent"
+checkbox-on-hover = "bg-accent-hover border-accent-hover"
+checkbox-disabled = "opacity-50"
+checkbox-sign = "w-[6px] h-[11px] border-r-2 border-b-2 border-on-accent rotate-45 -translate-y-px"
+radio = "rounded-full border-2 border-fg-muted transition-colors duration-200 ease-out"
+radio-hover = "border-fg"
+radio-on = "border-accent"
+radio-on-hover = "border-accent-hover"
+radio-sign = "w-[9px] h-[9px] rounded-full bg-accent"
+
+# The handle is small and gray, and larger once it is on: 14 and 20 of 28 px, as 16 and 24 of 32.
+switch = "w-[48px] h-[28px] rounded-full bg-control border-2 border-line-strong transition-colors duration-200 ease-out"
+switch-hover = "border-fg-muted"
+switch-on = "bg-accent border-accent"
+switch-on-hover = "bg-accent-hover border-accent-hover"
+switch-knob = "w-[14px] h-[14px] mt-[3px] ml-[3px] rounded-full bg-line-strong transition-all ease-physics-spring-stiff"
+switch-knob-on = "w-[20px] h-[20px] mt-0 ml-1 bg-on-accent"
+switch-button = "rounded-control bg-control transition-colors duration-200 ease-out"
+switch-button-on = "bg-accent"
+switch-button-pressed = "bg-control-pressed"
+switch-led = "rounded-full bg-fg/30 transition-colors duration-200 ease-out"
+switch-led-on = "bg-on-accent"
+stepper = "rounded-[20px] bg-control inside-fg-normal"
+stepper-disabled = "opacity-50"
+stepper-button = "rounded-[20px] splash-fg/12"
+stepper-button-hover = "bg-fg/8"
+stepper-sign = "bg-fg"
+stepper-sign-disabled = "bg-fg-faint"
+
+# Thick bars. Next to the handle of a slider, there is a gap of 6 px, and one of 4 px after what is done.
+slider-track = "my-2 rounded-full bg-transparent"
+slider-fill = "bg-transparent"
+slider-fill-hover = "bg-transparent"
+slider-fill-part = "rounded-full bg-accent"
+slider-done = "mr-2 rounded-l-[8px] rounded-r-[2px] bg-accent"
+slider-done-plain = "bg-accent/25"
+slider-rest = "ml-2 rounded-l-[2px] rounded-r-[8px] bg-accent/25"
+slider-knob = "w-1 h-8 -ml-[2px] -mt-2 rounded-full bg-accent"
+progress-track = "h-2 rounded-full bg-transparent"
+progress-fill = "rounded-full bg-accent"
+progress-fill-error = "bg-danger"
+progress-fill-paused = "bg-fg-faint"
+progress-rest = "ml-1 rounded-full bg-accent/25"
+
+# One of several: connected buttons, like groups in a toolbar. Tabs have a line below the one that is chosen.
+segmented = "gap-[2px] inside-fg-normal"
+segmented-item = "rounded-[8px] bg-control transition-all ease-physics-spring-stiff splash-fg/12"
+segmented-hover = "bg-linear-to-b from-fg/8 to-fg/8"
+segmented-selected = "rounded-[20px] bg-accent"
+segmented-first = "rounded-l-[20px]"
+segmented-last = "rounded-r-[20px]"
+segmented-label = "font-medium text-fg-muted"
+segmented-label-hover = "text-fg"
+segmented-label-selected = "text-on-accent"
+tab-bar = "inside-fg-normal"
+tab = "rounded-t-[8px] border-b-[3px] border-line-faint transition-colors duration-200 ease-out splash-fg/12"
+tab-hover = "bg-fg/8"
+tab-selected = "border-accent"
+tab-label = "font-medium text-fg-muted"
+tab-label-hover = "text-fg"
+tab-label-selected = "text-accent"
+bottom-bar = "bg-raised"
+bottom-bar-item = "rounded-[16px] splash-fg/12"
+bottom-bar-item-selected = "bg-selected"
+document-tab-bar = "bg-titlebar inside-fg-normal"
+document-tab-bar-side = "bg-surface inside-fg-normal"
+document-tab = "rounded-[12px] transition-colors duration-200 ease-out splash-fg/12"
+document-tab-hover = "bg-fg/8"
+document-tab-selected = "bg-selected"
+document-tab-button = "rounded-[20px] splash-fg/12"
+document-tab-button-hover = "bg-fg/8"
+document-tab-sign = "rounded-full"
+document-tab-sign-hover = "bg-fg/12"
+document-tab-dragged = "rounded-[12px] bg-selected shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026] inside-fg-normal"
+document-tab-bubble = "rounded-[20px] bg-selected inside-fg-normal"
+document-tab-bubble-solid = "bg-selected shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026] inside-fg-normal"
+document-tab-bubble-item = "rounded-[20px] transition-colors duration-200 ease-out splash-fg/12"
+document-tab-bubble-hover = "bg-fg/8"
+document-tab-bubble-dragged = "rounded-[20px] bg-selected shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026] inside-fg-normal"
+
+# Settings
+form-group = "rounded-card bg-raised px-4 py-1"
+form-group-title = "font-medium text-accent"
+form-group-note = "text-fg-muted"
+form-row = "gap-4 py-2 min-h-[48px]"
+form-row-held = "rounded-[16px] bg-hover shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+form-grip = "bg-fg-faint"
+form-separator = "bg-line-faint"
+form-label = "text-fg"
+form-note = "text-fg-muted"
+picture = "border-line"
+picture-chosen = "border-accent"
+
+# Lists, and what is around others
+list-header = "border-b border-line-faint"
+list-item = "rounded-item splash-fg/12"
+grid-item = "rounded-[16px] splash-fg/12"
+list-selected = "bg-selected"
+list-selected-inactive = "bg-selected-inactive"
+side-item = "rounded-full splash-fg/12"
+side-item-selected = "bg-selected"
+status-bar = "bg-surface"
+card = "rounded-card bg-raised shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026] inside-fg-normal"
+group-box = "rounded-card bg-raised"
+separator = "bg-line-faint"
+tooltip = "rounded-[4px] bg-tooltip inside-fg-on-tooltip"
+alert = "bg-hover"
+sheet = "bg-hover"
+popover = "rounded-[16px] bg-raised shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026]"
+floating = "rounded-[24px] bg-raised shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+floating-list = "rounded-[16px] bg-raised shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026]"
+prompt = "rounded-[28px] bg-hover shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+floating-panel = "rounded-[20px] bg-raised shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+floating-panel-title = "bg-transparent"
+floating-panel-label = "text-fg"
+floating-panel-close = "rounded-full splash-fg/12"
+floating-panel-close-hover = "bg-fg/8"
+floating-panel-close-pressed = "bg-fg/12"
+floating-panel-sign = "bg-fg"
+
+# Menus
+menu = "p-menu rounded-[16px] bg-raised shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026] inside-fg-normal"
+menu-plain = "bg-raised"
+menu-item = "rounded-[12px] splash-fg/12"
+menu-item-active = "bg-highlight"
+menu-item-plain = "bg-highlight"
+menu-item-label = "text-fg"
+menu-item-label-danger = "text-danger"
+menu-item-label-disabled = "text-fg/40"
+menu-item-keys = "text-fg-muted"
+menu-item-keys-disabled = "text-fg/40"
+menu-arrow = "w-[5px] h-[9px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+menu-arrow-active = "w-[5px] h-[9px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+menu-separator = "h-px mx-item my-menu bg-line-faint"
+menu-title = "rounded-[12px] bg-hover"
+menu-title-label = "font-medium text-fg"
+menu-bar = "bg-surface inside-fg-normal"
+menu-bar-item = "rounded-full splash-fg/12"
+menu-bar-item-active = "bg-selected"
+menu-bar-label = "text-fg"
+window-menu-bar = "bg-surface"
+
+# What runs has a short line below it, and the active app a longer one.
+dock = "p-1.5 rounded-[28px] bg-raised shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026]"
+dock-item = "rounded-[16px]"
+dock-dot = "w-[10px] transition-all ease-physics-spring-stiff"
+dock-dot-active = "w-[20px]"
+taskbar = "bg-raised"
+taskbar-button = "rounded-[16px] transition-all ease-physics-spring-stiff splash-fg/12 inside-fg-normal"
+taskbar-button-hover = "bg-fg/8"
+taskbar-button-pressed = "rounded-[12px] bg-selected"
+taskbar-button-attention = "bg-accent-light"
+start-button = "rounded-[16px] transition-all ease-physics-spring-stiff splash-fg/12 inside-fg-normal"
+start-button-hover = "bg-fg/8"
+start-button-pressed = "rounded-[8px] bg-fg/12"
+launcher = "rounded-[28px] bg-raised shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+launcher-item = "rounded-[16px] splash-fg/12"
+launcher-item-selected = "bg-selected"
+
+# Windows
+window = "bg-transparent"
+window-content = "bg-surface"
+titlebar = "bg-titlebar-inactive border-transparent"
+titlebar-active = "bg-titlebar border-transparent"
+titlebar-text = "text-sm font-medium text-on-titlebar-inactive"
+titlebar-text-active = "text-on-titlebar"
+titlebar-menu = "rounded-full splash-fg/12"
+titlebar-menu-sign = "w-[7px] h-[7px] border-r-[1.5px] border-b-[1.5px] border-on-titlebar-inactive rotate-45 -translate-y-px"
+titlebar-menu-sign-active = "border-on-titlebar"
+window-button = "rounded-[16px] bg-on-titlebar/0 transition-all ease-physics-spring-stiff"
+window-button-hover = "bg-on-titlebar/8"
+window-button-pressed = "rounded-[8px] bg-on-titlebar/12"
+window-sign = "bg-on-titlebar"
+window-sign-inactive = "bg-on-titlebar-inactive"
+window-tray = "bg-hover"
+window-dot = "bg-fg-faint"
+window-dot-active = "bg-fg-muted"
+switcher = "rounded-[28px] bg-raised shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+switcher-item = "rounded-[16px]"
+switcher-item-active = "bg-selected"
+switcher-text = "text-xs text-fg-muted"
+switcher-text-active = "text-fg"
+overview-close = "rounded-full bg-hover shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026]"
+overview-title = "rounded-full bg-hover"
+overview-ring = "rounded-[20px] border-[3px] border-accent"
+snap = "rounded-window bg-accent/30"
+snap-picker = "rounded-card bg-raised shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+snap-tile = "rounded-[4px] bg-control"
+snap-tile-other = "bg-accent/25"
+snap-tile-chosen = "bg-accent"
+drag-file = "rounded-[16px] bg-raised shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+shelf = "rounded-card bg-raised shadow-[0px_1px_3px_#0000004d,0px_4px_8px_3px_#00000026]"
+shelf-over = "ring-2 ring-accent"
+shelf-slot = "rounded-[16px] bg-fg/5"
+
+# Scroll bars
+scroll-track = "rounded-full bg-fg/5"
+scroll-track-idle = "bg-transparent"
+scroll-thumb = "rounded-full bg-fg/40 transition-colors duration-200 ease-out"
+scroll-thumb-hover = "bg-fg/55"
+scroll-thumb-pressed = "bg-accent"
+scroll-thumb-hidden = "bg-fg/0"
+
+# The keyboard on the screen
+keyboard = "bg-raised inside-fg-normal"
+keyboard-key = "rounded-[8px] bg-surface dark:bg-control splash-fg/12 inside-fg-normal"
+keyboard-key-special = "bg-selected dark:bg-selected"
+keyboard-key-pressed = "bg-control-pressed dark:bg-control-pressed"
+keyboard-key-primary = "rounded-[20px] bg-accent dark:bg-accent splash-on-accent/20"
+keyboard-key-primary-pressed = "bg-accent-pressed dark:bg-accent-pressed"
+keyboard-preview = "rounded-[16px] bg-hover shadow-[0px_1px_2px_#0000004d,0px_2px_6px_2px_#00000026] inside-fg-normal"

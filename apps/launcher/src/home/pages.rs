@@ -208,10 +208,11 @@ pub fn find(pages: &Pages, key: &str) -> Option<(usize, usize)> {
 }
 
 /// Those that people need the most on a phone, in this order
-const FIRST: [&str; 20] = [
+const FIRST: [&str; 23] = [
     "byo-mailbox",
     "byo-agenda",
     "byo-photos",
+    "byo-camera",
     "byo-maps",
     "byo-forecast",
     "byo-notes",
@@ -219,6 +220,7 @@ const FIRST: [&str; 20] = [
     "byo-address-book",
     "byo-player",
     "byo-stocks",
+    "byo-reader",
     "byo-calculator",
     "byo-keyring",
     "byo-explorer",
@@ -226,6 +228,7 @@ const FIRST: [&str; 20] = [
     "byo-agents",
     "byo-audio-recorder",
     "byo-lexicon",
+    "byo-translate",
     "byo-solitaire",
     "byo-minefield",
     "byo-preferences",

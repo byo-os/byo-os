@@ -112,6 +112,7 @@ impl Window {
         let (left, right) = self.corners_with_buttons();
         let around = match self.look.signs {
             Signs::Boxes => AROUND / 2.0,
+            Signs::Flat => AROUND * 1.5,
             _ => AROUND,
         };
         // What comes first doesn't touch the buttons before it.
@@ -213,11 +214,29 @@ impl Window {
         } else {
             "hidden"
         };
-        let class = format!("w-4 h-4 shrink-0 mr-1.5 pointer-events-none {shown}");
+        let size = match self.look.signs {
+            Signs::Flat => "w-5 h-5 mr-2",
+            _ => "w-4 h-4 mr-1.5",
+        };
+        let class = format!("{size} shrink-0 pointer-events-none {shown}");
         let mut props = vec![Prop::val("class", class)];
         let icon = self.app_icon.iter();
         props.extend(icon.map(|icon| Prop::val("background-image", icon.clone())));
         Some(props)
+    }
+
+    /// The sign after the title, if there is one
+    fn title_sign(&self) -> Option<Prop> {
+        let is_there = self.look.has_title_sign()
+            && !self.is_dialog
+            && !self.is_sheet()
+            && self.buttons.as_ref().is_none_or(|names| !names.is_empty());
+        let look = match self.looks_active() {
+            true => "skin-titlebar-menu-sign skin-titlebar-menu-sign-active",
+            false => "skin-titlebar-menu-sign",
+        };
+        let class = format!("shrink-0 pointer-events-none {look}");
+        is_there.then(|| Prop::val("class", class))
     }
 
     /// How far the title goes beyond the title bar
@@ -335,7 +354,20 @@ impl Window {
             &clip,
             &around,
             |em| byo_write!(em, +text {title_id} content={title.as_str()} class={class}),
-        )
+        )?;
+        let Some(sign) = self.title_sign() else {
+            return Ok(());
+        };
+        let around = [
+            Prop::val(
+                "class",
+                "w-6 h-6 ml-1 shrink-0 items-center justify-center skin-titlebar-menu",
+            ),
+            Prop::val("events", "pointerdown"),
+        ];
+        em.upsert_with("view", &part("menu"), &around, |em| {
+            em.upsert("view", &part("menusign"), &[sign])
+        })
     }
 
     /// Draw a title bar that is there as it is now, without its buttons.
@@ -357,6 +389,9 @@ impl Window {
         em.patch("view", &part("clip"), &class)?;
         for (name, class) in self.stripes() {
             em.patch("view", &part(name), &[class])?;
+        }
+        if let Some(sign) = self.title_sign() {
+            em.patch("view", &part("menusign"), &[sign])?;
         }
         match self.app_icon() {
             Some(icon) => em.patch("view", &part("appicon"), &icon),

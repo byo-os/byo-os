@@ -264,6 +264,13 @@ impl Store {
         })
     }
 
+    /// Whether a key is in a file, and not only built in
+    pub fn is_written(&self, domain: &str, key: &str) -> bool {
+        self.get_only(domain, key)
+            .or_else(|| self.get_only(GLOBAL, key))
+            .is_some()
+    }
+
     /// All keys that a domain has itself or that are built in, in the order of the alphabet
     pub fn all(&self, domain: &str) -> Vec<(String, Setting)> {
         let written = self.documents.iter().filter(|((_, d), _)| d == domain);

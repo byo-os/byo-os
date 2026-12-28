@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
-use byo_kit::icons;
+use byo_kit::icons::{self, Picture};
 use byo_kit::out::{Image, SharedOut, base64, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
@@ -44,6 +44,8 @@ type Key = (String, u32, bool);
 struct Known {
     /// `None` if there is no such icon
     image: Option<Image>,
+    /// It is only a shape, which gets the color of the text around it.
+    is_shape: bool,
     /// When it was last used
     used: u64,
 }
@@ -60,7 +62,11 @@ struct Shown {
 
 /// What a name stands for
 enum Found {
-    Picture(Prop, Key),
+    Picture {
+        image: Prop,
+        is_shape: bool,
+        key: Key,
+    },
     Text(String),
 }
 
@@ -79,6 +85,14 @@ struct Icons {
     version: u64,
     /// The one that others know of
     told: u64,
+}
+
+/// The color that a class says, as in `text-white`. Otherwise it is that of the text around it.
+fn color_of(class: &str) -> &str {
+    let mut colors = class
+        .split_whitespace()
+        .filter_map(|c| c.strip_prefix("text-"));
+    colors.next_back().unwrap_or("fg")
 }
 
 /// The names without those that can't be right
@@ -275,8 +289,14 @@ impl Icons {
             let id = format!("{id}-in");
             let class = "w-full h-full items-center justify-center";
             match found {
-                Some(Found::Picture(image, _)) => {
-                    page.put("view", &id, &[val("class", "w-full h-full"), image]);
+                Some(Found::Picture {
+                    image, is_shape, ..
+                }) => {
+                    let mut props = vec![val("class", "w-full h-full"), image];
+                    if is_shape {
+                        props.push(val("background-image-color", color_of(&shown.class)));
+                    }
+                    page.put("view", &id, &props);
                 }
                 Some(Found::Text(text)) => page.view(&id, class, |page| {
                     // Emoji are a bit wider than the size of their font.
@@ -308,7 +328,11 @@ impl Icons {
                 match self.apps.get(app) {
                     Some(icon) => {
                         let image = val("background-image", &**icon);
-                        return Some(Found::Picture(image, (name.clone(), size, false)));
+                        return Some(Found::Picture {
+                            image,
+                            is_shape: false,
+                            key: (name.clone(), size, false),
+                        });
                     }
                     None => continue,
                 }
@@ -335,16 +359,30 @@ impl Icons {
             if picture.is_none() {
                 tracing::debug!("there is no icon {name}");
             }
-            if let (Some(picture), Some(tint), true) = (&mut picture, self.tint, has_accent) {
+            let is_shape = icons::is_flat() && picture.as_ref().is_some_and(Picture::is_one_color);
+            if is_shape {
+                picture = picture.map(|p| p.painted([255; 3]));
+            } else if let (Some(picture), Some(tint), true) = (&mut picture, self.tint, has_accent)
+            {
                 tint.apply(&mut picture.rgba);
             }
             let image = picture.map(|p| self.out.lock().upload(&p));
-            self.known.insert(key.clone(), Known { image, used: 0 });
+            let known = Known {
+                image,
+                is_shape,
+                used: 0,
+            };
+            self.known.insert(key.clone(), known);
         }
         let known = self.known.get_mut(&key)?;
         known.used = self.clock;
         let image = known.image.as_ref()?.prop("background-image");
-        Some(Found::Picture(image, key))
+        let is_shape = known.is_shape;
+        Some(Found::Picture {
+            image,
+            is_shape,
+            key,
+        })
     }
 
     /// Forget what hasn't been used for the longest time, and isn't shown.
@@ -355,7 +393,7 @@ impl Icons {
         let shown: Vec<_> = self.shown.values().cloned().collect();
         let mut needed = std::collections::HashSet::new();
         for shown in shown {
-            if let Some(Found::Picture(_, key)) =
+            if let Some(Found::Picture { key, .. }) =
                 self.find(&shown.names, shown.size, shown.has_accent)
             {
                 needed.insert(key);

@@ -310,6 +310,7 @@ impl Sizes {
         let (bar, button) = match signs {
             Signs::Dots => (BAR as u16, (CELL as u16, 24)),
             Signs::Squares | Signs::Wedges => (26, (20, 18)),
+            Signs::Flat => (40, (32, 32)),
             Signs::Boxes => (26, (16, 16)),
             Signs::Arrows | Signs::Blocks => (26, (22, 24)),
             Signs::Strip => (22, (28, 18)),
@@ -345,7 +346,7 @@ impl Sizes {
             48.0,
         );
         let width = size("window-button-width", usual.button.0, 11.0, 48.0);
-        let height = size("window-button-height", usual.button.1, 11.0, 24.0);
+        let height = size("window-button-height", usual.button.1, 11.0, 32.0);
         let frame = size("window-frame-width", usual.frame, 1.0, 8.0);
         // Some of them are as high as the title bar.
         let space = if signs.is_flush() { 0 } else { 2 };
@@ -412,6 +413,7 @@ impl Look {
         let is_calm = appearance.is_some_and(|a| is(a, "reduced-motion"));
         let signs = match value("window-signs") {
             "squares" => Signs::Squares,
+            "flat" => Signs::Flat,
             "boxes" => Signs::Boxes,
             "arrows" => Signs::Arrows,
             "strip" => Signs::Strip,
@@ -427,7 +429,7 @@ impl Look {
             ("menu-only", _) => Buttons::MenuOnly,
             ("split-minimize", _) => Buttons::SplitMinimize,
             ("split-zoom", _) => Buttons::SplitZoom,
-            (_, Signs::Squares | Signs::Strip | Signs::Wedges) => Buttons::Right,
+            (_, Signs::Squares | Signs::Flat | Signs::Strip | Signs::Wedges) => Buttons::Right,
             (_, Signs::Boxes) => Buttons::Split,
             (_, Signs::Arrows | Signs::Blocks) => Buttons::Menu,
             _ if is_right => Buttons::Right,
@@ -444,8 +446,8 @@ impl Look {
             buttons,
             signs,
             shape: match value("titlebar-shape") {
-                "tab" if signs != Signs::Dots => BarShape::Tab,
-                "bubble" if signs != Signs::Dots => BarShape::Bubble,
+                "tab" if signs.has_frame() => BarShape::Tab,
+                "bubble" if signs.has_frame() => BarShape::Bubble,
                 _ => BarShape::Bar,
             },
             menus,
@@ -494,6 +496,11 @@ impl Look {
         self.title_left && self.signs != Signs::Boxes
     }
 
+    /// A small sign after the title opens the menu of the window. Others have a button for it, or none.
+    pub fn has_title_sign(&self) -> bool {
+        self.signs == Signs::Flat && self.title_left && !self.has_menu_button()
+    }
+
     /// Height of the title bars
     pub fn bar(&self) -> f64 {
         self.sizes.bar.into()
@@ -538,7 +545,7 @@ impl Look {
 
     /// Windows have a frame around them, instead of a shadow and lines.
     pub fn has_frame(&self) -> bool {
-        self.signs != Signs::Dots
+        self.signs.has_frame()
     }
 
     /// The sides of the frame are there to move the window, like its title bar. It is resized at the
@@ -647,7 +654,9 @@ impl Window {
             // An app only leaves a single place for them, which is at the right then.
             Buttons::Split if !self.has_place() => {
                 let others = match self.look.signs {
-                    Signs::Squares | Signs::Strip | Signs::Wedges => ["minimize", "maximize"],
+                    Signs::Squares | Signs::Flat | Signs::Strip | Signs::Wedges => {
+                        ["minimize", "maximize"]
+                    }
                     _ => ["maximize", "minimize"],
                 };
                 let mut groups = vec![

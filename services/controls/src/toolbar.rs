@@ -406,6 +406,12 @@ fn back_class(button: &ControlState) -> String {
             "absolute inset-0 pointer-events-none skin-navigation-button {state} {ring}"
         );
     }
+    // On top of the others, for themes where each button of a group has a shape of its own
+    let (own, own_selected) = match (is_alone, is_set(&button.props, "selected")) {
+        (true, _) => ("", ""),
+        (false, false) => ("skin-group-back", ""),
+        (false, true) => ("skin-group-back", "skin-group-selected"),
+    };
     let at = match button.props.get(GROUP_AT).map(String::as_str) {
         Some("first") if !is_alone => "skin-group-first",
         Some("last") if !is_alone => "skin-group-last",
@@ -427,7 +433,10 @@ fn back_class(button: &ControlState) -> String {
         (_, true) => "skin-bubble-hover",
         _ => "",
     };
-    format!("absolute {place} pointer-events-none skin-bubble-back {at} {state} {ring}")
+    format!(
+        "absolute {place} pointer-events-none skin-bubble-back {own} {at} {state} {own_selected} \
+         {ring}"
+    )
 }
 
 pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {

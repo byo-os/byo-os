@@ -131,6 +131,25 @@ fn empty_card(id: &str, words: &str, look: &Look) -> Part {
     Part::new(id, commands)
 }
 
+/// A green dot while a camera is on. Nobody can hide it.
+fn filmed<W: std::io::Write>(panel: &Panel<W>) -> Option<Part> {
+    let uses = panel.all("camera-use");
+    let camera = text(uses.last()?, "camera");
+    let title = match camera {
+        "" => "A camera is in use".to_owned(),
+        name => format!("“{name}” is in use"),
+    };
+    Some(Part {
+        keeps: false,
+        id: "films".into(),
+        commands: format!(
+            "+view films title={} class=\"flex items-center justify-center flex-none w-6 h-6\" {{
+                +view films-dot class=\"w-2 h-2 rounded-full rounded-always bg-green-500 pointer-events-none\" }}",
+            quote(&title)
+        ),
+    })
+}
+
 pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &Look) -> Places {
     let number = |o: &Object| panel.numbers.get(&o.id).copied().unwrap_or_default();
     let shows = |what: &str| panel.open.as_ref().is_some_and(|(id, _)| id == what);
@@ -240,7 +259,12 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &
         ("hints", hint.into_iter().collect()),
     ];
     let places = places.map(|(place, parts)| (place.to_owned(), parts));
-    let tray = tray::places(&panel.tray, entries, look, clock);
+    let mut tray = tray::places(&panel.tray, entries, look, clock);
+    let right = tray.iter_mut().find(|(place, _)| place == "right");
+    if let (Some((_, right)), Some(filmed)) = (right, filmed(panel)) {
+        let at = right.iter().position(|p| p.id == "time");
+        right.insert(at.unwrap_or(right.len()), filmed);
+    }
     places.into_iter().chain(tray).collect()
 }
 
@@ -266,7 +290,13 @@ impl<W: std::io::Write> Panel<W> {
 
     /// The number of the image, and its size
     pub fn logo(&self) -> (u32, &'static str) {
-        match (self.is_colorful, self.is_dark()) {
+        // The bar can have another color in a theme.
+        let is_light = match self.look().map(|l| text(l, "panel-logo")) {
+            Some("light") => true,
+            Some("dark") => false,
+            _ => self.is_dark(),
+        };
+        match (self.is_colorful, is_light) {
             (true, _) => (1, "w-[38px] h-[16px] rounded-[3px]"),
             (_, true) => (2, "w-[33px] h-[13px]"),
             (_, false) => (3, "w-[33px] h-[13px]"),

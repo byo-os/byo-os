@@ -39,6 +39,9 @@ fn least(is_phone: bool) -> f64 {
     if is_phone { 120.0 } else { 48.0 }
 }
 
+/// The title has `-1`.
+const BEFORE_HEAD: i32 = -2;
+
 /// One thing in a toolbar
 #[derive(Debug)]
 pub struct Item {
@@ -52,7 +55,7 @@ pub struct Item {
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Place {
-    pub order: Option<usize>,
+    pub order: Option<i32>,
     pub is_hidden: bool,
     /// Someone drags it, so there is only the space for it.
     pub is_held: bool,
@@ -834,6 +837,9 @@ impl Bars {
                 let name = item.name().to_owned();
                 let is_left_out = is_left_out(item);
                 let at = shown.iter().position(|n| *n == name);
+                // What opens the sidebar is next to it, before the title.
+                let is_first = at == Some(0) && item.props.contains_key("toggles");
+                let before = is_first.then_some(BEFORE_HEAD);
                 let place = match is_custom {
                     // The common ones are ours then.
                     true if item.is_common() => Place {
@@ -843,13 +849,13 @@ impl Bars {
                         is_open,
                     },
                     true => Place {
-                        order: at.map(|a| a + 1),
+                        order: before.or(at.map(|a| a as i32 + 1)),
                         is_hidden: at.is_none() || over.contains(&name),
                         is_held: held_name.as_ref() == Some(&name),
                         is_open,
                     },
                     false => Place {
-                        order: None,
+                        order: before,
                         is_hidden: item.is("hidden") || is_left_out || over.contains(&name),
                         is_held: !item.is_common() && held_name.as_ref() == Some(&name),
                         is_open,

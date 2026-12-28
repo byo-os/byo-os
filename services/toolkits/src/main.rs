@@ -38,7 +38,9 @@ fn side(look: &[Prop]) -> Option<bool> {
     match (get(look, SIDES[0]), get(look, SIDES[1])) {
         (Some("left"), _) => Some(true),
         (Some("right" | "split" | "split-minimize" | "split-zoom" | "menu" | "menu-only"), _)
-        | (_, Some("squares" | "boxes" | "arrows" | "blocks" | "strip" | "wedges")) => Some(false),
+        | (_, Some("squares" | "flat" | "boxes" | "arrows" | "blocks" | "strip" | "wedges")) => {
+            Some(false)
+        }
         _ => None,
     }
 }

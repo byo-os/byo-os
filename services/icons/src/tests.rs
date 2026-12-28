@@ -107,6 +107,13 @@ fn icons_with_the_accent_color_change_with_it() {
     assert!(!pink.contains("-view i2-in"), "{pink}");
 }
 
+#[test]
+fn symbols_have_the_color_that_a_class_says() {
+    assert_eq!(color_of("shrink-0 opacity-50"), "fg");
+    assert_eq!(color_of("text-white shrink-0"), "white");
+    assert_eq!(color_of("text-fg text-white/70"), "white/70");
+}
+
 /// Wait for an answer that is made elsewhere.
 fn wait(written: &impl Fn() -> String) -> String {
     let start = std::time::Instant::now();

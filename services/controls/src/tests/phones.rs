@@ -502,6 +502,20 @@ fn a_toolbar_has_the_title_and_the_way_back() {
 }
 
 #[test]
+fn the_button_of_the_sidebar_is_before_the_title() {
+    let mut t = on_a_phone();
+    t.send("?expand 0 app:bar kind=toolbar window=w");
+    let out = t.send(
+        "?expand 8 app:side kind=button in=app:bar name=sidebar toggles=n icon=sf:sidebar.left",
+    );
+    has(&out, "order=-2");
+    has_not(
+        &t.send("?expand 9 app:other kind=button in=app:bar name=other"),
+        "order=",
+    );
+}
+
+#[test]
 fn the_innermost_page_is_in_the_toolbar() {
     let mut t = with_toolbar("showing=content");
     let inner = "app:i kind=navigation-view in=app:n toolbar=bar title=Item sidebar-title=Work";

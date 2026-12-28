@@ -273,7 +273,11 @@ impl Form {
             true => "translate-x-4",
             false => "translate-x-0",
         };
-        let knob = format!("absolute left-[2px] top-[2px] w-4 h-4 {place} skin-switch-knob");
+        let on = match self.is_on() {
+            true => " skin-switch-knob-on",
+            false => "",
+        };
+        let knob = format!("absolute left-[2px] top-[2px] w-4 h-4 {place} skin-switch-knob{on}");
         (track, knob)
     }
 
@@ -370,6 +374,7 @@ impl Form {
             true => "flex-1",
             false => "flex-auto",
         };
+        let count = self.options().len();
         em.upsert_with("view", &self.part(root), &self.active(look), |em| {
             for (i, (_, label)) in self.options().iter().enumerate() {
                 let part = format!("option{i}");
@@ -382,8 +387,15 @@ impl Form {
                     "" => base.to_owned(),
                     _ => format!("{base} {name}{part}{state}"),
                 };
+                // Those at the ends can have other corners, like the first and the last one of a group.
+                let mut place = String::new();
+                for (end, counts) in [("first", i == 0), ("last", i + 1 == count)] {
+                    if counts {
+                        place += &format!(" {name}-{end}");
+                    }
+                }
                 let look = format!(
-                    "{grow} items-center justify-center px-tab {}",
+                    "{grow} items-center justify-center px-tab {}{place}",
                     skins(item, "")
                 );
                 let props = [
@@ -733,6 +745,7 @@ impl Form {
             self.draw_header(em)?;
             let look = "w-full relative h-track overflow-clip skin-progress-track";
             em.upsert_with("view", &self.part("track"), &[class(look)], |em| {
+                em.upsert("view", &self.part("rest"), &self.rest())?;
                 let fill = |em: &mut Em| em.upsert("view", &self.part("fill"), &self.fill());
                 if self.block.is_none() {
                     return fill(em);
@@ -755,6 +768,13 @@ impl Form {
             "width",
             width.unwrap_or_else(|| format!("{:.1}%", done * 100.0)),
         )
+    }
+
+    /// What isn't done yet, for themes that leave a gap before it. All of it is there if nobody knows how far it is.
+    fn rest(&self) -> [Prop; 2] {
+        let look = "absolute top-0 right-0 h-full transition-all duration-300 skin-progress-rest";
+        let left = format!("{:.1}%", self.done().unwrap_or_default() * 100.0);
+        [class(look), Prop::val("left", left)]
     }
 
     fn fill(&self) -> [Prop; 2] {

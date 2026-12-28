@@ -11,7 +11,7 @@ there are, read files or keep pictures. It is an ordinary client that claims `ic
 |---|---|
 | `name` | names of icons, the best first. The first one that there is counts |
 | `size` | in px, 16 if it isn't there. It takes up as much space even without a picture |
-| `class` | for the view around it, such as `opacity-50` |
+| `class` | for the view around it, such as `opacity-50`. `text-white` is the color of [flat symbols](#flat-symbols) |
 | `accent` | in the accent color, if people have chosen one, as in toolbars |
 | `hidden` | |
 
@@ -36,7 +36,41 @@ The same name means different things in different sets, so there are prefixes:
 - `file-icon` is for the icon of a file (see [`FILES.md`](../files/FILES.md)).
 
 The symbols are those of Nudge: only the names are those of Apple, the drawings are original. They are in
-`symbols/<theme>/<size>/<name>.png` in the data folders, like `~/.local/share`. `assets/nudge/fetch.sh` gets them.
+`symbols/<theme>/<size>/<name>.png` in the data folders, like `~/.local/share`. `assets/nudge/fetch.sh` gets them. Instead of a size,
+the folder can be `symbolic`, for SVG files in one color, or `scalable`, for SVG files in their own colors.
+
+## Themes
+
+Whatever the chosen theme doesn't have is looked for in those that it `Inherits` in its `index.theme`, one icon at a time, and then in
+the usual ones. This is the same for `fd:`, `mime:` and `sf:`. The theme Nudge has its own order.
+
+### Flat symbols
+
+With this in the `index.theme` of a theme, symbols have a single color, that of the text around them, also in the selected row of a list
+or on a colored toolbar:
+
+```ini
+X-BYO-Symbols=one-color
+```
+
+- Those of the theme are SVG files in `symbols/<theme>/symbolic`. Only their shape counts.
+- If it has none by a name, that of Nudge is made flat (`in_one_color` in `libs/kit`): an arrow becomes its shape, and in a clock or a
+  sheet of paper, what is light is fainter than what is dark. So a theme looks right before anyone has drawn anything for it.
+- `fd:` names of actions, such as `fd:edit-copy`, are shown as the symbol that means the same (`same_icons` in `libs/kit`), unless
+  the theme has one itself.
+- Icons of other themes for one color, which have `symbolic` in their path, get the color of the text as well.
+- It is the color `fg`, which is another one inside of what says so with `inside-fg-…`. If an app has its own dark color behind an icon,
+  it needs `class="text-white"`, as text does. The accent color doesn't change them.
+- `?picture`, and programs that draw icons themselves, get a gray that can be seen on dark and light.
+
+Icons of apps, files and folders keep their colors.
+
+### Paper
+
+The theme `paper` in `assets/icons/paper` is for our theme of that name, but can be chosen with any. It has no pictures itself: it has
+flat symbols, and gets everything else from `NudgeFlat`, a flat version of the icons of Nudge, and from Nudge where that has nothing. If
+`assets/nudge/fetch.sh` has an archive with `NudgeFlat`, it is in `assets/nudge/flat`, as `icons/NudgeFlat` (an ordinary icon theme) and
+`symbols/NudgeFlat`.
 
 ## Which there are
 

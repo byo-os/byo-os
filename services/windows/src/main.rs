@@ -1897,7 +1897,9 @@ impl Daemon {
         }
         match (kind, part) {
             (EventKind::PointerDown, "menu") => {
-                let at = is_primary.then(|| point(props));
+                // Two presses only close a window at a button that is nothing but its menu.
+                let is_button = self.look.has_menu_button();
+                let at = (is_primary && is_button).then(|| point(props));
                 self.emit_activate(id, seat)?;
                 self.open_button_menu(id, seat, at)?;
             }
@@ -1938,6 +1940,7 @@ impl Daemon {
                     let was_hidden = match signs {
                         Signs::Dots => true,
                         Signs::Squares
+                        | Signs::Flat
                         | Signs::Arrows
                         | Signs::Blocks
                         | Signs::Strip

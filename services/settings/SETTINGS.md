@@ -71,6 +71,9 @@ entry in each line. It is `toml` for tables, dates and so on, which `value` has 
 again, but all others are. If it can't be written, or isn't of that type, `!change` says what it
 is instead.
 
+`allowed` in the domains `dictation` and `writing-tools` says who may get what people say or write. Only the daemon that asks them can add
+something to it. Others can only remove it.
+
 ### Whole domains
 
 A program that shows or changes all that there is, such as `byo-config-editor`, asks the object
@@ -113,7 +116,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 | `appearance` | `appearance settings:look`    | see [Appearance](../DESKTOP.md#appearance) |
 | `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
 | `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature` and `units`, see below. It is always there |
-| `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md). It is only there if one of them is set |
+| `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md), and `hdr`, see [`COLOR.md`](../../system/compositor/COLOR.md). It is only there if one of them is set |
 |              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main` or `dsi-1 device=desktop`, and for each other screen that is a phone, see [`SCREENS.md`](../../system/compositor/SCREENS.md). `.turn` changes its [`orientation`](../../system/compositor/SCREENS.md#orientation) |
 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.

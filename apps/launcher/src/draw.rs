@@ -374,7 +374,12 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                 };
                 let class = format!("{ICON} transition-opacity duration-500 {look}");
                 icon(&format!("{id}-icon"), pictured, &class, page);
-                let class = format!("{} rounded-full rounded-always {dot}", how.dot());
+                let skin = match (runs && !is_bare, is_active) {
+                    (false, _) => "",
+                    (_, true) => "skin-dock-dot skin-dock-dot-active",
+                    _ => "skin-dock-dot",
+                };
+                let class = format!("{} rounded-full rounded-always {dot} {skin}", how.dot());
                 let mut props = vec![val("class", class)];
                 props.extend(edge.map(|e| val("box-shadow", e)));
                 page.put("view", &format!("{id}-dot"), &props);

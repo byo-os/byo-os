@@ -25,7 +25,9 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 31] = [
+const STRUCTURE: [(&str, &[&str]); 33] = [
+    // Those that come with us. People can also choose others.
+    ("icon-theme", &["Nudge", "paper"]),
     ("titlebars", &["auto", "always"]),
     ("titlebar-shape", &["bar", "tab", "bubble"]),
     (
@@ -43,6 +45,7 @@ const STRUCTURE: [(&str, &[&str]); 31] = [
     ("menu-bar", &["global", "window", "vertical"]),
     ("menu-bar-style", &["titles", "button", "auto"]),
     ("search-sign", &["none", "left", "right"]),
+    ("panel-logo", &["light", "dark"]),
     ("panel-look", &["bar", "corner", "taskbar"]),
     ("scroll-bar-side", &["right", "left"]),
     ("dock-side", &["bottom", "left", "right"]),
@@ -50,7 +53,7 @@ const STRUCTURE: [(&str, &[&str]); 31] = [
     (
         "window-signs",
         &[
-            "dots", "squares", "boxes", "arrows", "blocks", "strip", "wedges",
+            "dots", "squares", "flat", "boxes", "arrows", "blocks", "strip", "wedges",
         ],
     ),
     ("window-frame-corners", &["plain", "notches", "arms"]),
@@ -101,7 +104,7 @@ const FRAMES: [(&str, f64, f64); 16] = [
     ("window-button-width", 11.0, 48.0),
     ("window-close-width", 11.0, 64.0),
     ("window-button-gap", 0.0, 12.0),
-    ("window-button-height", 11.0, 24.0),
+    ("window-button-height", 11.0, 32.0),
     ("window-frame-width", 1.0, 8.0),
     ("window-frame-top", 1.0, 8.0),
     ("window-frame-bottom", 1.0, 12.0),
@@ -114,7 +117,8 @@ const FRAMES: [(&str, f64, f64); 16] = [
 
 /// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
 /// can ask what to do about them when someone chooses another theme.
-const CHOICES: [&str; 15] = [
+const CHOICES: [&str; 16] = [
+    "icon-theme",
     "window-buttons",
     "scroll-bars",
     "scroll-bar-side",
@@ -1130,6 +1134,8 @@ impl Theme {
     pub fn apply(&self, props: &mut Vec<Prop>, own: &[String]) {
         for prop in &self.structure {
             if !own.iter().any(|key| key == prop.key()) {
+                // Something can be built in.
+                props.retain(|p| p.key() != prop.key());
                 props.push(prop.clone());
             }
         }
@@ -1235,7 +1241,7 @@ const VARIANTS: [&str; 6] = [
 ];
 
 /// Only looks: whatever comes after them, nothing is hidden or somewhere else.
-const LOOKS: [&str; 25] = [
+const LOOKS: [&str; 26] = [
     "pulldown-sign",
     "bg-",
     "rounded-",
@@ -1253,6 +1259,7 @@ const LOOKS: [&str; 25] = [
     "bevel-",
     "refraction-",
     "ripple-",
+    "splash-",
     "glass",
     "emerge-",
     "backdrop-blur",
@@ -1263,13 +1270,14 @@ const LOOKS: [&str; 25] = [
     "outline-",
 ];
 
-const WORDS_ALONE: [&str; 15] = [
+const WORDS_ALONE: [&str; 16] = [
     "rounded",
     "shadow",
     "border",
     "ring",
     "bubble",
     "ripple",
+    "splash",
     "transition",
     "underline",
     "no-underline",
@@ -1282,12 +1290,14 @@ const WORDS_ALONE: [&str; 15] = [
 ];
 
 /// Those that have only a little in them that someone could miss, so they can be small
-const SMALL: [&str; 25] = [
+const SMALL: [&str; 27] = [
     "pulldown-sign",
     "form-separator",
     "scroll-",
     "slider-",
     "progress-",
+    "dock-dot",
+    "titlebar-menu-sign",
     "switch",
     "checkbox",
     "radio",
@@ -1705,7 +1715,7 @@ pub fn renamed(id: &str) -> Option<&'static str> {
 mod tests {
     use super::*;
 
-    const OURS: [(&str, &str); 11] = [
+    const OURS: [(&str, &str); 12] = [
         (
             "redmond-classic",
             include_str!("../../../assets/themes/redmond-classic.toml"),
@@ -1750,6 +1760,7 @@ mod tests {
             "ceramic",
             include_str!("../../../assets/themes/ceramic.toml"),
         ),
+        ("paper", include_str!("../../../assets/themes/paper.toml")),
     ];
 
     #[test]
@@ -1927,6 +1938,29 @@ mod tests {
     }
 
     #[test]
+    fn icons_are_only_what_a_theme_recommends() {
+        let theme = Theme::read("[appearance]\nicon-theme = \"paper\"\n");
+        assert!(theme.mistakes.is_empty(), "{:?}", theme.mistakes);
+        let shown = |own: &[String]| {
+            let mut props = vec![val("icon-theme", "Nudge")];
+            theme.apply(&mut props, own);
+            let mut all = props.into_iter().filter(|p| p.key() == "icon-theme");
+            (all.next(), all.next())
+        };
+        assert_eq!(shown(&[]), (Some(val("icon-theme", "paper")), None));
+        let own = ["icon-theme".to_owned()];
+        assert_eq!(shown(&own), (Some(val("icon-theme", "Nudge")), None));
+        let (_, listed) = theme.listed("a", "");
+        assert!(listed.contains(&val("icon-theme", "paper")));
+        assert_eq!(
+            Theme::read("[appearance]\nicon-theme = \"../x\"\n")
+                .mistakes
+                .len(),
+            1
+        );
+    }
+
+    #[test]
     fn frames_have_sizes() {
         let theme = Theme::read(
             "[appearance]\ntitlebar-height = 18\nwindow-button-width = \"16\"\nwindow-button-height = 0\n\
@@ -1965,6 +1999,8 @@ mod tests {
                 "bg-[repeating-linear-gradient(45deg,#fff_0px,#ccc_2px)]",
             ),
             ("button", "h-control"),
+            ("button", "splash"),
+            ("list-item", "splash-accent/20"),
             ("button", "ring-1"),
             ("button", "border-0"),
             ("button", "border-b-[2px]"),
@@ -2125,6 +2161,11 @@ mod tests {
     fn combinations_of_ours() {
         for (id, text) in OURS {
             let theme = Theme::read(text);
+            if theme.only_scheme().is_none() {
+                // Its accents are combinations already.
+                assert!(id == "paper" && theme.colors.is_empty(), "{id}");
+                continue;
+            }
             assert!(theme.colors.len() > 2, "{id}");
             assert!(theme.colors[0].own.is_empty(), "{id}");
             assert!(theme.with_colors("").is_none());

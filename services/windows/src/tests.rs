@@ -1870,6 +1870,37 @@ fn buttons_with_signs() {
 }
 
 #[test]
+fn flat_buttons_need_no_frame() {
+    let mut t = Test::new();
+    let theme = "titlebars=always window-title=left window-signs=flat";
+    t.send(&format!("+appearance settings:look {theme}"));
+    let out = t.open("a", "width=400 height=300 icon=\"$img(1)\"");
+    has(&out, "height=40");
+    // Three of 32 pixels, 4 between them, and as much around as above them
+    has(&out, "top=0 right=0 width=112 height=40");
+    has(&out, "left-[4px] top-[4px] w-[32px] h-[32px]");
+    has(&out, "rounded-t-window");
+    assert!(!out.contains("skin-window-frame"), "{out}");
+    has(&out, "+view app_-a-closesign1 ");
+    // The sign after the title opens the menu of the window, and never closes that.
+    has(&out, "+view app_-a-menusign ");
+    for _ in 0..2 {
+        let out = t.pointer("pointerdown", "app_-a-menu", 105, 190);
+        has(&out, "+popup window-menu at=app_-a-menu seat=c:s");
+        let out = t.send("!close 0 windows:window-menu reason=dismissed x=105 y=190");
+        assert!(!out.contains("!close 0 app:a"), "{out}");
+    }
+    // What is pressed stays where it is.
+    let out = t.pointer("pointerenter", "app_-a-close", 0, 0);
+    has(&out, "left=8 top=14 width=16 height=4");
+    let out = t.pointer("pointerdown", "app_-a-close", 0, 0);
+    has(&out, "skin-window-button-close-pressed");
+    has(&out, "left=8 top=14 width=16 height=4");
+    let out = t.open("s", "width=200 height=100 parent=a sheet");
+    assert!(!out.contains("app_-s-menusign"), "{out}");
+}
+
+#[test]
 fn toolbars_as_high_as_the_theme_says() {
     let mut t = Test::new();
     let look = "width=400 height=300 decorations=overlay bar-height=toolbar-sm";
@@ -2041,7 +2072,7 @@ fn sizes_that_make_no_sense() {
     for (value, bar, button, frame) in [
         ("0", 16.0, (11.0, 11.0), 1.0),
         ("-5", 16.0, (11.0, 11.0), 1.0),
-        ("1000000", 48.0, (48.0, 24.0), 8.0),
+        ("1000000", 48.0, (48.0, 32.0), 8.0),
         ("nan", 26.0, (20.0, 18.0), 4.0),
         ("inf", 26.0, (20.0, 18.0), 4.0),
         ("''", 26.0, (20.0, 18.0), 4.0),
