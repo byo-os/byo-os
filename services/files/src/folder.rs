@@ -220,6 +220,12 @@ impl Folders {
         }
         let (sender, path) = (self.sender.clone(), path.to_owned());
         let is_again = known.content.is_some();
+        // Reading a large one takes long, and something may be written into it for a while.
+        let count = known
+            .content
+            .as_ref()
+            .map_or(0, |c| c.as_ref().as_ref().map_or(0, Vec::len));
+        let pause = Duration::from_millis(200 + (count as u64 / 4).min(1300));
         if let Some((text, _)) = search_of(&path) {
             let _ = sender.send(match text.trim().is_empty() {
                 true => Input::Read(path, Ok(Vec::new())),
@@ -233,7 +239,7 @@ impl Folders {
         std::thread::spawn(move || {
             // More changes often follow, as when many files are copied.
             if is_again {
-                std::thread::sleep(Duration::from_millis(200));
+                std::thread::sleep(pause);
             }
             let content = read(&path).map_err(|e| match e.kind() {
                 io::ErrorKind::NotFound => "This folder doesn’t exist".to_owned(),

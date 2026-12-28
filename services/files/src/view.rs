@@ -780,6 +780,7 @@ impl View {
         let had_names = pane.flights.has_names();
         let had_stacks = pane.has_stacks;
         self.load(&mut pane, folders);
+        let mut same = HashSet::new();
         let chosen = self.chosen(&pane.rows);
         let id = self.pane_id(&pane);
         if pane.rows != before {
@@ -798,11 +799,17 @@ impl View {
                     for i in pane.made.extract_if(|i| are_other || is_other(i)) {
                         page.remove("list-item", &format!("{id}-r{i}"));
                     }
+                    // Often only one file is different, such as one that is being downloaded.
+                    let is_same = |(i, (a, b)): &(usize, (&Row, &Row))| {
+                        a == b && pane.made.contains(i) && !self.is_renaming(&b.entry)
+                    };
+                    let all = before.iter().zip(&pane.rows).enumerate();
+                    same.extend(all.filter(is_same).map(|(i, _)| i));
                 }
             }
             let count = [val("count", pane.rows.len().to_string())];
             page.patch(self.list_kind(), &id, &count);
-            self.fill(&mut pane, page, true);
+            self.fill_but(&mut pane, page, &same);
         }
         if was.1 != pane.note {
             self.draw_note(&pane, page);
@@ -1367,6 +1374,15 @@ impl View {
 
     /// Make the items that the list wants, and none that it doesn't.
     pub(crate) fn fill(&self, pane: &mut Pane, page: &mut Page, is_new: bool) {
+        self.fill_with(pane, page, is_new, &HashSet::new());
+    }
+
+    /// Make all of them anew, except for these places, which look the same as before.
+    fn fill_but(&self, pane: &mut Pane, page: &mut Page, same: &HashSet<usize>) {
+        self.fill_with(pane, page, true, same);
+    }
+
+    fn fill_with(&self, pane: &mut Pane, page: &mut Page, is_new: bool, same: &HashSet<usize>) {
         let wanted = pane.range.0..(pane.range.1 + 1).min(pane.rows.len());
         let id = self.pane_id(pane);
         let items: HashSet<usize> = wanted.clone().map(|i| pane.item(i)).collect();
@@ -1379,6 +1395,7 @@ impl View {
         }
         let mut new: Vec<usize> = wanted
             .filter(|i| is_new || !pane.made.contains(&pane.item(*i)))
+            .filter(|i| !same.contains(i))
             .collect();
         if pane.flights.has_names() {
             // Files come out from behind their stacks.
