@@ -496,6 +496,31 @@ fn input_methods() {
 }
 
 #[test]
+fn accents_for_real_keyboards() {
+    let mut t = start();
+    t.send("+input-methods input:methods available=x chosen=\"abc\\nus-international\\nkorean\"");
+    t.send("+input-source input:source-1 seat=c:s source=korean");
+    t.focus("");
+    t.say("");
+    assert!(t.service.has_key("ㅂ"));
+    // The letters are the same, so the globe has them only once.
+    t.send("@input-source input:source-1 source=us-international");
+    assert!(!t.service.has_key("ㅂ"));
+    has(&t.tap("globe"), "source=korean");
+    has(&t.tap("globe"), "source=abc");
+    // Without the other one, it is what one goes back to.
+    t.send("@input-methods input:methods chosen=\"us-international\\nkorean\"");
+    t.send("@input-source input:source-1 source=korean");
+    has(&t.tap("globe"), "source=us-international");
+    // Sentences still begin with a capital letter.
+    let mut t = start();
+    t.send("+input-methods input:methods available=x chosen=us-international");
+    t.focus("");
+    t.say("");
+    assert!(t.service.has_key("Q"));
+}
+
+#[test]
 fn emoji() {
     let mut t = start();
     t.focus("");

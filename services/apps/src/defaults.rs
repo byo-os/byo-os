@@ -6,6 +6,9 @@ use std::path::PathBuf;
 
 use crate::desktop::App;
 
+/// What our own apps are for. It counts less than all files.
+const OWN: &str = include_str!("mimeapps.list");
+
 /// Of one file. Those that come first count more.
 #[derive(Debug, Default)]
 struct List {
@@ -47,7 +50,8 @@ impl Defaults {
     /// Files that may be there or not, the most important first.
     pub fn read(files: &[PathBuf]) -> Self {
         let read = |f| std::fs::read_to_string(f).unwrap_or_default();
-        Self(files.iter().map(|f| List::parse(&read(f))).collect())
+        let lists = files.iter().map(|f| List::parse(&read(f)));
+        Self(lists.chain([List::parse(OWN)]).collect())
     }
 
     /// The apps for something, the best first. `kinds` are its type, and more general ones.

@@ -113,6 +113,7 @@ impl Piece {
             ("inside", shown(has_note && is_etched, "w-full flex pb-1")),
             ("clip", format!("{column} overflow-y-clip")),
             ("rows", format!("{column} {up}")),
+            ("foot", shown(!self.get("footer").is_empty(), "w-full flex")),
         ]
     }
 
@@ -153,6 +154,15 @@ impl Piece {
                         em.pop()
                     })
                 })
+            })?;
+            em.upsert_with("view", &self.part("foot"), &look("foot"), |em| {
+                match self.get("footer") {
+                    "" => Ok(()),
+                    footer => {
+                        let look = "text-xs skin-form-group-note";
+                        text(em, &self.part("foot-text"), footer, look)
+                    }
+                }
             })
         })
     }

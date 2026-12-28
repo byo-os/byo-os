@@ -79,6 +79,21 @@ All have the `seat`.
 
 If the active tab is removed, the one after it takes its place, or else the one before, and gets `!select`.
 
+## Dragging tabs
+
+Within the bar, a tab moves along it, and the others make space. If the view is `detachable`, it leaves the bar once the pointer is 32 px
+away from where it was pressed:
+
+- It grows into a small picture of its window at the pointer, with its title and the page, live. The others close the gap.
+- Over a bar that it can go to, its own or that of another window, it is a tab again, and the others make space for it.
+- Let go there, it is moved with `!move` or `!attach`. The space stays until the app has put it there.
+- Let go elsewhere, there is a `!detach`, and the next window of the app within 2 seconds [comes out of the
+  picture](../windows/WINDOWS.md#where-windows-come-from). The picture stays until the tab is gone from its old view, so there is always something to see.
+- With Escape, it goes back to its place. If the app hasn't done anything with it after 1.5 seconds, too.
+
+Apps do nothing for any of this. They only have to do what they are told at once, best in one batch. With `reduced-motion`, things are where they
+belong at once, and only fade, and with `tab-look=folder`, there is nothing in between.
+
 ## Shared content
 
 With `shared`, the slot `::content` is what is shown for all tabs, and the app changes it with `!select`. This is for

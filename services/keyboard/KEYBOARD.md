@@ -80,6 +80,8 @@ they send are the keys of an American keyboard, which its input methods expect. 
 someone changes them elsewhere. Candidates are above the keys: `candidates=44` in the `reserve` says that there are so many pixels for them, and
 `byo-input` draws them there.
 
+`us-international` is only about real keyboards, and has the same letters here as `abc`: those with accents are there if one holds a key.
+
 ## Other settings
 
 | Key | |

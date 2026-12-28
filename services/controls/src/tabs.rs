@@ -37,6 +37,19 @@ const GLIDES: &str = "180ms ease-out";
 
 const TYPE: &str = "application/x-byo-tab";
 
+/// How long a tab takes to become a small picture of its window once it leaves the bar, and to become a tab again. The
+/// others close the gap, or make space, meanwhile.
+const LIFTS: &str = "180ms ease-out";
+const SLIDES: &str = "150ms ease-out";
+
+/// When a tab that goes back is in the bar again, and how long an app has to put one somewhere else, in milliseconds
+const HOME: &str = "200";
+const WAITS: &str = "1500";
+
+/// The picture is at most this large, and the pointer stays at least this far away from its right edge.
+const SMALL: (f64, f64) = (320.0, 240.0);
+const INSIDE: f64 = 24.0;
+
 /// How long one that is loading gets fainter, and then stronger again
 const PULSE: &str = "600";
 
@@ -87,6 +100,96 @@ impl Tab {
     }
 }
 
+/// What is there instead of a tab that has left the bar: the tab as it was if it is over a bar, and otherwise a small
+/// picture of its window
+#[derive(Debug, Clone, Default)]
+struct Card {
+    /// Where in the tab it was pressed, and how large that is
+    grip: (f64, f64),
+    size: (f64, f64),
+    /// Where the pointer is
+    at: (f64, f64),
+    /// The left upper corner of the tab in the bar
+    home: (f64, f64),
+    is_over: bool,
+    /// It was let go in its own bar, and has its place there.
+    is_dropped: bool,
+}
+
+impl Card {
+    /// Where it is, seen from the pointer, and how large it is, if the picture of a page is as large as `picture`
+    fn look(&self, picture: Option<(f64, f64)>) -> Look {
+        let ((x, y), height) = (self.grip, self.size.1);
+        match picture.filter(|_| !self.is_over) {
+            Some((wide, high)) => Look {
+                at: (-x.min(wide - INSIDE).max(0.0), -y),
+                size: (wide, high + height),
+                is_picture: true,
+            },
+            None => Look {
+                at: (-x, -y),
+                size: self.size,
+                is_picture: false,
+            },
+        }
+    }
+
+    /// As it is in the bar
+    fn at_home(&self) -> Look {
+        Look {
+            at: self.home,
+            size: self.size,
+            is_picture: false,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Look {
+    at: (f64, f64),
+    size: (f64, f64),
+    is_picture: bool,
+}
+
+impl Look {
+    /// The same on the screen, if the pointer is there
+    fn seen_from(self, (x, y): (f64, f64)) -> Self {
+        Self {
+            at: (self.at.0 + x, self.at.1 + y),
+            ..self
+        }
+    }
+
+    /// The same as classes, for where something comes from
+    fn enter(self) -> Prop {
+        let ((x, y), (width, height)) = (self.at, self.size);
+        let classes = format!(
+            "translate-x-[{x:.1}px] translate-y-[{y:.1}px] w-[{width:.1}px] h-[{height:.1}px]"
+        );
+        Prop::val("enter", classes)
+    }
+}
+
+/// A tab that was let go. It is still where that was until the app has put it somewhere else, or on its way back.
+struct Ghost {
+    tab: String,
+    card: Card,
+    step: f64,
+    is_home: bool,
+}
+
+/// How many places further the tab in some place is drawn. One of them may be `away`, whose gap is closed, and there may
+/// be space before the one at `gap`.
+fn moved_by(at: usize, away: Option<usize>, gap: Option<usize>) -> f64 {
+    if away == Some(at) {
+        return 0.0;
+    }
+    let without = |place: usize| place - usize::from(away.is_some_and(|away| away < place));
+    let own = without(at);
+    let is_after = gap.is_some_and(|gap| without(gap) <= own);
+    (own + usize::from(is_after)) as f64 - at as f64
+}
+
 /// A tab that someone has pressed, and maybe moves
 struct Held {
     tab: String,
@@ -104,6 +207,7 @@ struct Held {
     is_moving: bool,
     /// It has left the bar, and can go anywhere.
     is_dragged: bool,
+    card: Card,
 }
 
 impl Held {
@@ -148,8 +252,12 @@ struct View {
     /// The parts that the pointer is on
     hover: HashSet<String>,
     held: Option<Held>,
-    /// Where something would go that is dragged over it
+    /// Where something would go that is dragged over it, and how much space that needs
     gap: Option<usize>,
+    room: f64,
+    /// Someone drags a tab, so the others move to their places.
+    slides: bool,
+    ghost: Option<Ghost>,
     /// The active tab, if someone wants to close it, and who that is
     closing: Option<(String, Option<Prop>)>,
     /// The tab that there is a menu of
@@ -495,7 +603,7 @@ impl View {
     fn draw(&self, em: &mut Em, has_slots: bool) -> io::Result<()> {
         self.draw_bar(em)?;
         let is_below = self.has_bar() && !self.is_vertical();
-        let body = [
+        let mut body = vec![
             // What makes the corners of the pictures round has the same color.
             class(match self.is_open {
                 true => {
@@ -522,6 +630,10 @@ impl View {
                 },
             ),
         ];
+        // A page that is almost as large as it would stick out at the round corners of the window.
+        if self.is_open && self.flight.is_on {
+            body.push(Prop::val("clip-corners", "true"));
+        }
         em.upsert_with("view", &self.part("body"), &body, |em| {
             em.upsert_with("view", &self.part("pages"), &self.pages_props(), |em| {
                 let grid = match self.is_open {
@@ -729,20 +841,21 @@ impl View {
         let Some(at) = at.filter(|_| self.has_glider()) else {
             return em.upsert("view", &self.part("glider"), &[class("hidden")]);
         };
-        let held = self.held.as_ref().filter(|h| h.is_moving);
+        let held = self.sliding();
         let is_held = held.is_some_and(|h| h.tab == name);
-        let shift = held.map_or(0.0, |h| h.shift(at));
+        let shift = self.shift(at);
         let time = match (held, self.glides) {
             // It is where the pointer is.
             _ if is_held => None,
-            (Some(_), _) => Some("150ms ease-out"),
+            (Some(_), _) => Some(SLIDES),
+            _ if self.slides => Some(SLIDES),
             (_, true) => Some(GLIDES),
             _ => None,
         };
         let skins = bubble_skins("document-tab-bubble", false, self.is(SOLID));
-        let faint = match held {
-            Some(h) if is_held && h.is_dragged => "opacity-30",
-            _ => "",
+        let faint = match self.is_away(name) {
+            true => "opacity-0",
+            false => "",
         };
         let look = format!("absolute h-document-tab pointer-events-none {skins} {faint}");
         let is_vertical = self.is_vertical();
@@ -887,7 +1000,7 @@ impl View {
             .any(|p| self.hover.contains(&part(p)));
         let is_pinned = tab.is("pinned");
         let is_small = is_pinned && !is_vertical;
-        let held = self.held.as_ref().filter(|h| h.is_moving);
+        let held = self.sliding();
         let is_held = held.is_some_and(|h| h.tab == tab.name);
         let size = match (is_vertical, is_small) {
             (true, _) => "w-full h-document-tab shrink-0 pl-side-item pr-1",
@@ -907,13 +1020,15 @@ impl View {
             _ => "skin-document-tab".to_owned(),
         };
         let more = match held {
-            Some(h) if is_held && h.is_dragged => "opacity-30",
+            _ if self.is_away(&tab.name) => "opacity-0",
+            _ if self.is_folders && held.is_none() => "",
             // The others make space for it.
             Some(_) if !is_held => "transition-transform duration-150",
+            None if self.slides => "transition-transform duration-150 ease-out",
             _ => "",
         };
         let look = format!("relative flex-row items-center gap-2 {size} {skins} {more}");
-        let shift = held.map_or(0.0, |h| h.shift(at));
+        let shift = self.shift(at);
         let events = "pointerdown,pointermove,pointerup,lostpointercapture,pointerenter,\
                       pointerleave,dragover";
         let props = [
@@ -948,23 +1063,220 @@ impl View {
                 signs,
                 is_dot,
                 (can_close || is_dot, is_seen),
-            )?;
-            // Where something would go that is dragged
-            let count = self.tabs.len();
-            let edge = match (self.gap, is_vertical) {
-                (Some(gap), false) if gap == at => "left-0 top-0.5 bottom-0.5 w-0.5",
-                (Some(gap), true) if gap == at => "top-0 left-0.5 right-0.5 h-0.5",
-                (Some(gap), false) if gap >= count && at + 1 == count => {
-                    "right-0 top-0.5 bottom-0.5 w-0.5"
-                }
-                (Some(gap), true) if gap >= count && at + 1 == count => {
-                    "bottom-0 left-0.5 right-0.5 h-0.5"
-                }
-                _ => "hidden",
-            };
-            let look = format!("absolute rounded-full bg-accent pointer-events-none {edge}");
-            em.upsert("view", &self.part(&part("m")), &[class(look)])
+            )
         })
+    }
+
+    /// The tab that someone moves along the bar
+    fn sliding(&self) -> Option<&Held> {
+        let held = self.held.as_ref();
+        held.filter(|h| h.is_moving && !h.is_dragged)
+    }
+
+    /// The tab that isn't in the bar, and how far it was to the next one
+    fn away(&self) -> Option<(&str, f64)> {
+        let held = self.held.as_ref();
+        let held = held.filter(|h| h.is_dragged && !h.card.is_dropped);
+        let held = held.map(|h| (h.tab.as_str(), h.step));
+        held.or_else(|| self.ghost.as_ref().map(|g| (g.tab.as_str(), g.step)))
+    }
+
+    fn is_away(&self, name: &str) -> bool {
+        self.away().is_some_and(|(away, _)| away == name)
+    }
+
+    /// Where the tab in some place is drawn instead
+    fn shift(&self, at: usize) -> f64 {
+        if let Some(held) = self.sliding() {
+            return held.shift(at);
+        }
+        let away = self.away();
+        let step = away.map_or(self.room, |(_, step)| step);
+        let place = away.and_then(|(name, _)| self.index(name));
+        moved_by(at, place, self.gap) * step
+    }
+
+    fn index(&self, name: &str) -> Option<usize> {
+        self.list().iter().position(|t| t.name == name)
+    }
+
+    /// Where a tab would go that is dragged over a part of the bar. `step` is how much space it needs.
+    fn gap_at(&self, part: &str, step: f64, props: &[Prop]) -> usize {
+        let (place, size) = match self.is_vertical() {
+            true => ("y", "height"),
+            false => ("x", "width"),
+        };
+        let side = |name| get(props, name).and_then(number).unwrap_or(0.0);
+        let (place, tabs) = (side(place), self.list());
+        let below = part.strip_prefix("i-").and_then(|name| self.index(name));
+        match below {
+            // It is still there, though one can't see it.
+            Some(at) if self.is_away(&tabs[at].name) => return self.gap.unwrap_or(at),
+            Some(at) if place > side(size) / 2.0 => return at + 1,
+            Some(at) => return at,
+            None => {}
+        }
+        let pinned = tabs.iter().filter(|t| t.is("pinned")).count();
+        let others = tab_width(self.strip, pinned, tabs.len() - pinned);
+        let (mut end, mut gap) = (0.0, 0);
+        for (at, tab) in tabs.iter().enumerate() {
+            if self.is_away(&tab.name) {
+                continue;
+            }
+            let long = match (self.is_vertical(), tab.is("pinned")) {
+                (true, _) => step - GAP,
+                (_, true) => PINNED,
+                _ => others,
+            };
+            if place > end + long / 2.0 {
+                gap = at + 1;
+            }
+            end += long + GAP;
+        }
+        // The others have just made space there.
+        self.gap.filter(|_| place < end + step).unwrap_or(gap)
+    }
+
+    /// How large the page is in the picture of a window, if that is known
+    fn small(&self) -> Option<(f64, f64)> {
+        let (width, height) = self.size;
+        if width <= 0.0 || height <= 0.0 {
+            return None;
+        }
+        let scale = (SMALL.0 / width).min(SMALL.1 / height).min(1.0);
+        let side = |length: f64| (length * scale).round().max(1.0);
+        Some((side(width), side(height)))
+    }
+
+    /// What is there instead of a tab that has left the bar. `start` is that of its IDs, and `from` what it looks like
+    /// at first.
+    fn draw_card(
+        &self,
+        em: &mut Em,
+        start: &str,
+        tab: &Tab,
+        (card, look): (&Card, Look),
+        from: Option<Look>,
+        more: Vec<Prop>,
+    ) -> io::Result<()> {
+        let part = |name: &str| self.part(&format!("{start}{name}"));
+        let is_bubble = self.is_bubble();
+        // Something in it, which can be seen if this is a picture, or if it isn't
+        let fades = |classes: &str, is_it: fn(Look) -> bool| {
+            let opacity = |look| {
+                if is_it(look) {
+                    "opacity-100"
+                } else {
+                    "opacity-0"
+                }
+            };
+            let mut props = Vec::new();
+            if !self.is_folders {
+                props.push(Prop::val("transition", format!("opacity {SLIDES}")));
+                props.extend(from.map(|from| Prop::val("enter", opacity(from))));
+            }
+            props.push(class(format!(
+                "absolute pointer-events-none {classes} {}",
+                opacity(look)
+            )));
+            props
+        };
+        let mut props = vec![
+            class("absolute left-0 top-0 pointer-events-none"),
+            px("translate-x", look.at.0),
+            px("translate-y", look.at.1),
+            px("width", look.size.0),
+            px("height", look.size.1),
+        ];
+        if !self.is_folders {
+            let moves = format!(
+                "translate-x {LIFTS}, translate-y {LIFTS}, width {LIFTS}, height {LIFTS}, \
+                 opacity {LIFTS}"
+            );
+            props.push(Prop::val("transition", moves));
+            props.extend(from.map(Look::enter));
+        }
+        props.extend(more);
+        em.upsert_with("view", &part(""), &props, |em| {
+            // A bubble becomes a window. Other tabs only grow.
+            let back = "inset-0 skin-document-tab-dragged";
+            let back = match is_bubble {
+                true => fades(back, |look| look.is_picture),
+                false => fades(back, |_| true),
+            };
+            em.upsert_with("view", &part("back"), &back, |em| {
+                let page = match self.is("shared") {
+                    true => self.part("shared"),
+                    false => tab.part("clip"),
+                };
+                let look = "bg-surface rounded-b-concentric";
+                let mut props = fades(look, |look| look.is_picture);
+                props.extend([
+                    // Not on its border
+                    px("left", 1.0),
+                    px("right", 1.0),
+                    px("bottom", 1.0),
+                    px("top", card.size.1),
+                    Prop::val("background-image", format!("$view({page})")),
+                ]);
+                em.upsert("view", &part("page"), &props)
+            })?;
+            if is_bubble {
+                let look = "left-0 top-0 skin-document-tab-bubble-dragged";
+                let mut props = fades(look, |look| !look.is_picture);
+                props.extend([px("width", card.size.0), px("height", card.size.1)]);
+                em.upsert("view", &part("tab"), &props)?;
+            }
+            let row = [
+                class("absolute left-0 top-0 w-full flex-row items-center gap-2 px-document-tab"),
+                px("height", card.size.1),
+            ];
+            em.upsert_with("view", &part("row"), &row, |em| {
+                self.draw_icon(em, start, tab)?;
+                em.upsert_with("view", &part("name"), &[class("flex-1 min-w-0")], |em| {
+                    let look = "text-xs truncate w-full text-fg";
+                    text(em, &part("text"), tab.get("label"), look)
+                })
+            })
+        })
+    }
+
+    /// What follows the pointer. `is_new` if the tab has just left the bar.
+    fn draw_dragged(&self, em: &mut Em, is_new: bool) -> io::Result<()> {
+        let held = self.held.as_ref().filter(|h| h.is_dragged);
+        let Some((held, tab)) = held.and_then(|h| Some((h, self.tab(&h.tab)?))) else {
+            return Ok(());
+        };
+        let look = held.card.look(self.small());
+        // Exactly where the tab was
+        let from = is_new.then(|| held.card.look(None));
+        self.draw_card(em, "card", tab, (&held.card, look), from, Vec::new())
+    }
+
+    /// A tab that was let go. `is_new` if it was still at the pointer until now.
+    fn draw_ghost(&self, em: &mut Em, is_new: bool) -> io::Result<()> {
+        let ghost = self.ghost.as_ref();
+        let Some((ghost, tab)) = ghost.and_then(|g| Some((g, self.tab(&g.tab)?))) else {
+            return Ok(());
+        };
+        let card = &ghost.card;
+        let there = card.look(self.small()).seen_from(card.at);
+        let mut more = vec![Prop::val("order", "800000")];
+        let (look, from, delay) = match ghost.is_home {
+            true => (card.at_home(), is_new.then_some(there), HOME),
+            false => {
+                // The window comes out of it.
+                more.push(Prop::val("exit", "opacity-0"));
+                (there, None, WAITS)
+            }
+        };
+        self.draw_card(em, "ghost", tab, (card, look), from, more)?;
+        em.upsert("timer", &self.part("flown"), &[Prop::val("delay", delay)])
+    }
+
+    fn destroy_ghost(&self, em: &mut Em) -> io::Result<()> {
+        em.destroy("timer", &self.part("flown"))?;
+        em.destroy("view", &self.part("ghost"))
     }
 
     fn axis(&self) -> &'static str {
@@ -1339,6 +1651,9 @@ impl Tabs {
             hover: HashSet::new(),
             held: None,
             gap: None,
+            room: 0.0,
+            slides: false,
+            ghost: None,
             closing: None,
             menu: None,
             is_faint: false,
@@ -1441,6 +1756,13 @@ impl Tabs {
         };
         // The bubble goes with its tab if others make it smaller.
         view.glides &= !is_other;
+        if at.is_none() {
+            // It may be the one that there was space for.
+            view.slides = false;
+            if view.away().is_none() {
+                view.gap = None;
+            }
+        }
         let comes = at.is_none() && view.is_open && !view.is_folders;
         frame(out, |em| {
             if let Some(tab) = view.tab(&name) {
@@ -1472,6 +1794,11 @@ impl Tabs {
         view.hover
             .retain(|h| h.split_once('-').map(|h| h.1) != Some(name));
         let held = view.held.take_if(|h| h.tab == name);
+        let ghost = view.ghost.take_if(|g| g.tab == name);
+        if held.is_some() || ghost.is_some() {
+            view.gap = None;
+        }
+        view.slides = false;
         view.glides = false;
         view.flight.tabs.retain(|t| t != name);
         // The others move up from where they are.
@@ -1481,6 +1808,9 @@ impl Tabs {
         frame(out, |em| {
             if held.is_some_and(|h| h.is_dragged && h.end.is_none()) {
                 em.destroy("drag", &view.part("drag"))?;
+            }
+            if ghost.is_some() {
+                view.destroy_ghost(em)?;
             }
             em.destroy("view", &view.part(&format!("i-{name}")))?;
             view.pulse(em)?;
@@ -1503,6 +1833,9 @@ impl Tabs {
                 }
                 if view.held.as_ref().is_some_and(|h| h.is_dragged) {
                     em.destroy("drag", &view.part("drag"))?;
+                }
+                if view.ghost.is_some() {
+                    view.destroy_ghost(em)?;
                 }
                 if view.is_pulsing {
                     em.destroy("timer", &view.part("pulse"))?;
@@ -1898,6 +2231,7 @@ impl Tabs {
         let tab = view.tab(name).map(|t| t.id.clone());
         view.order = names;
         view.glides = false;
+        view.slides = false;
         frame(out, |em| {
             view.redraw(em)?;
             let Some(tab) = tab.filter(|_| !is_same) else {
@@ -2049,13 +2383,17 @@ impl Tabs {
         };
         let is_vertical = view.is_vertical();
         let can_leave = view.is("detachable");
-        let Some(held) = view.held.as_mut().filter(|h| !h.is_dragged) else {
+        let Some(held) = view.held.as_mut() else {
             return Ok(());
         };
         let place = |name| get(props, name).and_then(number);
         let (Some(x), Some(y)) = (place("client-x"), place("client-y")) else {
             return Ok(());
         };
+        held.card.at = (x, y);
+        if held.is_dragged {
+            return Ok(());
+        }
         let (mut along, mut across) = (x - held.from.0, y - held.from.1);
         if is_vertical {
             std::mem::swap(&mut along, &mut across);
@@ -2063,8 +2401,8 @@ impl Tabs {
         if can_leave && across.abs() > OUT {
             held.is_moving = true;
             held.is_dragged = true;
-            let tab = held.tab.clone();
-            return self.drag(out, id, &tab, props);
+            (view.slides, view.gap) = (true, None);
+            return self.drag(out, id, props);
         }
         held.by = along;
         let begins = !held.is_moving && along.abs() > FAR;
@@ -2072,33 +2410,28 @@ impl Tabs {
         if !held.is_moving {
             return Ok(());
         }
-        let held = view.held.as_ref().expect("it is held");
         frame(out, |em| {
             if begins {
                 return view.draw_bar(em);
             }
             for (at, tab) in view.list().iter().enumerate() {
-                let shift = [px(view.axis(), held.shift(at))];
+                let shift = [px(view.axis(), view.shift(at))];
                 em.patch("view", &view.part(&format!("i-{}", tab.name)), &shift)?;
             }
             view.draw_glider(em)
         })
     }
 
-    fn drag(&mut self, out: Out, id: &str, name: &str, props: &[Prop]) -> io::Result<()> {
+    /// A tab has left the bar. It becomes a small picture of its window at the pointer, and the others close the gap.
+    fn drag(&mut self, out: Out, id: &str, props: &[Prop]) -> io::Result<()> {
         let Some(view) = self.views.get(id) else {
-            return Ok(());
-        };
-        let Some(tab) = view.tab(name) else {
             return Ok(());
         };
         let mut drag = vec![
             Prop::val("types", TYPE),
             Prop::val("actions", "move"),
-            // It leaves a gap that closes at the end.
+            // Nobody else could do anything with it.
             Prop::val("hold", "none"),
-            Prop::val("x", "-40"),
-            Prop::val("y", "-14"),
         ];
         for name in ["seat", "pointer-id"] {
             drag.extend(get(props, name).map(|v| Prop::val(name, v.to_owned())));
@@ -2106,18 +2439,113 @@ impl Tabs {
         frame(out, |em| {
             view.draw_bar(em)?;
             em.upsert_with("drag", &view.part("drag"), &drag, |em| {
-                let skin = match view.is_bubble() {
-                    true => "skin-document-tab-bubble-dragged",
-                    false => "skin-document-tab-dragged",
-                };
-                let look =
-                    format!("max-w-60 h-document-tab flex-row items-center px-document-tab {skin}");
-                em.upsert_with("view", &view.part("dragged"), &[class(look)], |em| {
-                    let look = "text-xs truncate text-fg";
-                    text(em, &view.part("called"), tab.get("label"), look)
-                })
+                view.draw_dragged(em, true)
             })
         })
+    }
+
+    /// A tab was let go somewhere, or someone has pressed Escape.
+    fn end_drag(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        is_taken: bool,
+    ) -> io::Result<()> {
+        let Some(view) = self.views.get_mut(id) else {
+            return Ok(());
+        };
+        let held = view.held.take();
+        let there = held.and_then(|h| Some((view.index(&h.tab)?, h)));
+        let (at, held) = match there {
+            Some((at, held)) if !held.card.is_dropped => (at, held),
+            _ => {
+                return frame(out, |em| {
+                    em.destroy("drag", &view.part("drag"))?;
+                    view.draw_bar(em)
+                });
+            }
+        };
+        // With the escape key, it wasn't released.
+        let (end, seat) = (held.end, held.seat);
+        let is_home = end.is_none();
+        let mut card = held.card;
+        card.at = end.unwrap_or(card.at);
+        // It is on its way back, and needs its place then.
+        view.gap = is_home.then_some(at);
+        view.slides = true;
+        if !(is_home && view.is_folders) {
+            view.ghost = Some(Ghost {
+                tab: held.tab.clone(),
+                card: card.clone(),
+                step: held.step,
+                is_home,
+            });
+        } else {
+            view.gap = None;
+        }
+        frame(&mut *out, |em| {
+            em.destroy("drag", &view.part("drag"))?;
+            view.draw_bar(em)?;
+            view.draw_ghost(em, true)
+        })?;
+        let Some((x, y)) = end.filter(|_| !is_taken) else {
+            return Ok(());
+        };
+        // Nobody wants it, so it gets a window, which comes out of the picture.
+        let look = card.look(view.small()).seen_from(card.at);
+        let Some(tab) = view.tab(&held.tab) else {
+            return Ok(());
+        };
+        let mut place = vec![px("x", x), px("y", y)];
+        place.extend(seat);
+        let seq = daemon.next_seq("detach");
+        frame(out, |em| {
+            if look.is_picture {
+                let ((x, y), (width, height)) = (look.at, look.size);
+                let opens = [
+                    Prop::val("client", client(id).to_owned()),
+                    Prop::val("from", format!("{x:.0} {y:.0} {width:.0} {height:.0}")),
+                ];
+                em.message("opens", "windows:manager", &opens)?;
+            }
+            em.event("detach", seq, &tab.id, &place)
+        })
+    }
+
+    /// A tab is back in the bar, or the app has done nothing with one that was let go, so it goes back now.
+    fn on_flown(&mut self, out: Out, id: &str) -> io::Result<()> {
+        let Some(view) = self.views.get_mut(id) else {
+            return Ok(());
+        };
+        let Some(mut ghost) = view.ghost.take() else {
+            return Ok(());
+        };
+        if ghost.is_home || view.is_folders {
+            (view.gap, view.slides) = (None, false);
+            frame(&mut *out, |em| {
+                view.destroy_ghost(em)?;
+                view.draw_bar(em)
+            })?;
+        } else {
+            view.gap = view.index(&ghost.tab);
+            view.slides = true;
+            ghost.is_home = true;
+            view.ghost = Some(ghost);
+            frame(&mut *out, |em| {
+                view.draw_bar(em)?;
+                view.draw_ghost(em, false)
+            })?;
+        }
+        // Another window may still have space for it.
+        let others = self.views.iter_mut().filter(|(other, view)| {
+            *other != id && client(other) == client(id) && view.away().is_none()
+        });
+        for (_, view) in others.filter(|(_, view)| view.gap.is_some()) {
+            (view.gap, view.slides) = (None, true);
+            frame(&mut *out, |em| view.draw_bar(em))?;
+        }
+        Ok(())
     }
 
     /// Something is dragged over a bar. Returns whether it can go there.
@@ -2134,11 +2562,13 @@ impl Tabs {
         let Some((from, _)) = drag.filter(|(from, _)| client(from) == client(id)) else {
             return Ok(false.into());
         };
-        let held = self
-            .views
-            .get(&from)
-            .and_then(|v| Some((v.held.as_ref()?.tab.clone(), v.get("group").to_owned())));
-        let Some((name, group)) = held else {
+        let held = self.views.get(&from).and_then(|view| {
+            let held = view.held.as_ref()?;
+            let is_pinned = view.tab(&held.tab).is_some_and(|t| t.is("pinned"));
+            let group = view.get("group").to_owned();
+            Some((held.tab.clone(), group, held.step, is_pinned))
+        });
+        let Some((name, group, step, is_pinned)) = held else {
             return Ok(false.into());
         };
         let Some(view) = self.views.get_mut(id) else {
@@ -2148,25 +2578,25 @@ impl Tabs {
         if !is_here && (!view.is("detachable") || view.get("group") != group) {
             return Ok(false.into());
         }
-        let tabs = view.list();
-        let below = part.strip_prefix("i-");
-        let below = below.and_then(|n| tabs.iter().position(|t| t.name == n));
-        let (place, size) = match view.is_vertical() {
-            true => ("y", "height"),
-            false => ("x", "width"),
-        };
-        let side = |name| get(props, name).and_then(number).unwrap_or(0.0);
-        let gap = match below {
-            Some(at) if side(place) > side(size) / 2.0 => at + 1,
-            Some(at) => at,
-            None => tabs.len(),
-        };
+        let gap = (kind != "dragleave").then(|| {
+            // Those that are pinned stay together.
+            let pinned = view.tabs.iter().filter(|t| t.is("pinned")).count();
+            let gap = view.gap_at(part, step, props);
+            if is_pinned {
+                gap.min(pinned)
+            } else {
+                gap.max(pinned)
+            }
+        });
         let is_drop = kind == "drop";
-        let gap = (kind != "dragleave").then_some(gap);
-        let at = tabs.iter().position(|t| t.name == name);
-        let old = std::mem::replace(&mut view.gap, gap.filter(|_| !is_drop));
-        if old != view.gap {
-            frame(out, |em| view.draw_bar(em))?;
+        let at = view.index(&name);
+        let old = std::mem::replace(&mut view.gap, gap);
+        if old != view.gap && !(is_drop && is_here) {
+            (view.room, view.slides) = (step, true);
+            frame(&mut *out, |em| view.draw_bar(em))?;
+        }
+        if !is_drop {
+            self.turn_card(&mut *out, &from)?;
         }
         let Some(gap) = gap else {
             return Ok(true.into());
@@ -2177,6 +2607,12 @@ impl Tabs {
                 // Without it, those after it are one place earlier.
                 Some(at) => {
                     let to = if gap > at { gap - 1 } else { gap };
+                    if let Some(view) = self.views.get_mut(id) {
+                        view.gap = None;
+                        if let Some(held) = &mut view.held {
+                            held.card.is_dropped = true;
+                        }
+                    }
                     self.put(out, daemon, id, &name, to, seat)?;
                 }
                 None => {
@@ -2193,6 +2629,24 @@ impl Tabs {
             captures: false,
             action: Some("move"),
         })
+    }
+
+    /// What is dragged is a tab over a bar, and a picture elsewhere.
+    fn turn_card(&mut self, out: Out, from: &str) -> io::Result<()> {
+        let is_over = self
+            .views
+            .iter()
+            .any(|(id, view)| client(id) == client(from) && view.gap.is_some());
+        let Some(view) = self.views.get_mut(from) else {
+            return Ok(());
+        };
+        match &mut view.held {
+            Some(held) if held.is_dragged && held.card.is_over != is_over => {
+                held.card.is_over = is_over;
+                frame(out, |em| view.draw_dragged(em, false))
+            }
+            _ => Ok(()),
+        }
     }
 
     pub fn on_event(
@@ -2296,23 +2750,10 @@ impl Tabs {
                 return self.on_drag(out, daemon, kind, (id.as_str(), part.as_str()), props);
             }
             ("dragend", "drag") => {
-                let held = view.held.take();
                 let is_taken = get(props, "action").is_some();
-                frame(out, |em| {
-                    em.destroy("drag", &view.part("drag"))?;
-                    view.draw_bar(em)
-                })?;
-                // Released where nobody wants it. With the escape key, it wasn't released.
-                let Some((held, (x, y))) = held.and_then(|h| h.end.map(|end| (h, end))) else {
-                    return Ok(true.into());
-                };
-                if let Some(tab) = view.tab(&held.tab).filter(|_| !is_taken) {
-                    let mut place = vec![px("x", x), px("y", y)];
-                    place.extend(held.seat);
-                    let seq = daemon.next_seq("detach");
-                    frame(out, |em| em.event("detach", seq, &tab.id, &place))?;
-                }
+                self.end_drag(out, daemon, id, is_taken)?;
             }
+            ("fire", "flown") => self.on_flown(out, id)?,
             ("pointerdown", _) => {
                 let button = get(props, "button").unwrap_or("0").to_owned();
                 return self.on_press(out, daemon, (id.as_str(), what, name), &button, props);
@@ -2438,15 +2879,29 @@ impl Tabs {
                     true => "height",
                     false => "width",
                 };
-                let at = view.list().iter().position(|t| t.name == name);
+                // Someone takes it before it is back.
+                if view.ghost.take().is_some() {
+                    (view.gap, view.slides) = (None, false);
+                    frame(&mut *out, |em| {
+                        view.destroy_ghost(em)?;
+                        view.draw_bar(em)
+                    })?;
+                }
+                let at = view.index(name);
+                let place = |x, y| (side(x).unwrap_or(0.0), side(y).unwrap_or(0.0));
+                let (from, grip) = (place("client-x", "client-y"), place("x", "y"));
+                let card = Card {
+                    grip,
+                    size: place("width", "height"),
+                    at: from,
+                    home: (from.0 - grip.0, from.1 - grip.1),
+                    ..Card::default()
+                };
                 let step = side(size).filter(|s| *s > 0.0).unwrap_or(100.0) + GAP;
                 view.held = at.map(|at| Held {
                     tab: name.to_owned(),
                     seat: seat.clone(),
-                    from: (
-                        side("client-x").unwrap_or(0.0),
-                        side("client-y").unwrap_or(0.0),
-                    ),
+                    from,
                     step,
                     at,
                     ends: view.ends(name),
@@ -2454,6 +2909,7 @@ impl Tabs {
                     is_moving: false,
                     is_dragged: false,
                     end: None,
+                    card,
                 });
                 self.select(out, daemon, id, name, seat)?;
                 return Ok(Answer {
@@ -2519,6 +2975,7 @@ mod tests {
             is_moving: true,
             is_dragged: false,
             end: None,
+            card: Card::default(),
         };
         let shifts = |held: &Held| [0, 1, 2, 3].map(|at| held.shift(at));
         assert_eq!(held.to(), 3);
@@ -2527,6 +2984,39 @@ mod tests {
         held.by = -300.0;
         assert_eq!(held.to(), 1);
         assert_eq!(shifts(&held), [0.0; 4]);
+    }
+
+    #[test]
+    fn others_close_the_gap() {
+        let shifts = |away, gap| [0, 1, 2, 3].map(|at| moved_by(at, away, gap));
+        assert_eq!(shifts(Some(1), None), [0.0, 0.0, -1.0, -1.0]);
+        // Over its own place, either side of it is the same.
+        for gap in [1, 2] {
+            assert_eq!(shifts(Some(1), Some(gap)), [0.0; 4]);
+        }
+        assert_eq!(shifts(Some(1), Some(0)), [1.0, 0.0, 0.0, 0.0]);
+        assert_eq!(shifts(Some(1), Some(4)), [0.0, 0.0, -1.0, -1.0]);
+        // One from another window
+        assert_eq!(shifts(None, Some(2)), [0.0, 0.0, 1.0, 1.0]);
+        assert_eq!(shifts(None, None), [0.0; 4]);
+    }
+
+    #[test]
+    fn cards_stay_at_the_pointer() {
+        let mut card = Card {
+            grip: (200.0, 10.0),
+            size: (240.0, 28.0),
+            ..Card::default()
+        };
+        let look = card.look(Some((160.0, 100.0)));
+        assert_eq!((look.at, look.size), ((-136.0, -10.0), (160.0, 128.0)));
+        assert!(look.is_picture);
+        // The pointer is on it where it was on the tab.
+        assert_eq!(card.look(Some((320.0, 100.0))).at, (-200.0, -10.0));
+        card.is_over = true;
+        let look = card.look(Some((160.0, 100.0)));
+        assert_eq!((look.at, look.size), ((-200.0, -10.0), (240.0, 28.0)));
+        assert_eq!(look.seen_from((300.0, 50.0)).at, (100.0, 40.0));
     }
 
     #[test]

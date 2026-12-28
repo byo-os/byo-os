@@ -104,6 +104,45 @@ fn the_best_app_for_something() {
     assert_eq!(found, ["c", "d", "a", "e"]);
 }
 
+/// Whatever more than one of our apps can open has one that does it, and not the first one of the alphabet.
+#[test]
+fn our_apps_agree_on_what_opens_what() {
+    let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../apps");
+    let mut apps = Vec::new();
+    for one in std::fs::read_dir(folder).unwrap().flatten() {
+        for file in std::fs::read_dir(one.path())
+            .into_iter()
+            .flatten()
+            .flatten()
+        {
+            let path = file.path();
+            if path.extension().is_some_and(|e| e == "desktop") {
+                let id = path.file_stem().unwrap().to_string_lossy().into_owned();
+                let content = std::fs::read_to_string(&path).unwrap();
+                let line = |l: &&str| l.starts_with("MimeType=") || l.starts_with("Exec=");
+                let lines: Vec<&str> = content.lines().filter(line).collect();
+                apps.extend(app(&id, &lines.join("\n")));
+            }
+        }
+    }
+    apps.sort_by(|a, b| a.id.cmp(&b.id));
+    let defaults = Defaults::read(&[]);
+    let first = |kind: &str| {
+        let found = defaults.apps(&[kind.to_owned()], &apps);
+        found.first().map(|a| a.id.clone()).unwrap_or_default()
+    };
+    assert_eq!(first(FOLDER), "byo-explorer");
+    assert_eq!(first("image/png"), "byo-viewer");
+    assert_eq!(first("video/mp4"), "byo-player");
+    let kinds = apps.iter().flat_map(|a| a.types.iter());
+    for kind in kinds {
+        let can = apps.iter().filter(|a| a.types.contains(kind)).count();
+        let list = include_str!("mimeapps.list");
+        let is_said = list.lines().any(|l| l.starts_with(&format!("{kind}=")));
+        assert!(can < 2 || is_said, "{kind} needs a line in mimeapps.list");
+    }
+}
+
 #[test]
 fn new_defaults() {
     use defaults::with_default as with;

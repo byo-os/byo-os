@@ -557,3 +557,31 @@ fn holding_something_does_not_choose() {
     let out = t.send("!pointerup 1 p1-l0-i0 client-x=112 client-y=240");
     has(&out, "!activate 0 a:one");
 }
+
+#[test]
+fn settings_are_only_in_the_menu_of_the_app() {
+    let menus = "+menu a:bar window=w {
+            +menu-item a:file label=File {
+                +menu-item a:new label=New
+                +menu-item a:line type=separator
+                +menu-item a:settings label=Settings… standard=settings
+                +menu-item a:line2 type=separator
+                +menu-item a:close label=Close
+            }
+        }
+        +menu m:app window=a:w standard=app label=A {
+            +menu-item m:app-start-0 label=Settings… standard=settings
+        }";
+    let popup = "menu=a:file x=100 y=200 window=a:w seat=c:s";
+    let mut t = start();
+    let out = t.send(&format!("{menus} +popup b:file {popup}"));
+    has(&out, "New");
+    has(&out, "Close");
+    has_not(&out, "Settings");
+    // The two lines are one now.
+    assert_eq!(t.popups.items(&t.popups.popups[0].levels[0]).len(), 3);
+    // Windows with menus don't show that of the app.
+    let mut t = start();
+    let out = t.send(&format!("{menus} +popup b:file {popup} app-items"));
+    has(&out, "Settings");
+}

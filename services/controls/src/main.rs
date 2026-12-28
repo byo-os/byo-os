@@ -3008,6 +3008,8 @@ mod tests {
         has(&out, "skin-form-group\"");
         has(&out, "::_ {");
         has(&out, "-mt-px");
+        let out = t.send("?expand 9 app:h kind=form-group title=Keys footer=Below");
+        assert!(out.find("::_ {") < out.find("content=Below"), "{out}");
         // The ID of a row often begins like that of what is in it.
         let row = "app:wifi-r kind=form-row in=app:g label=Wi-Fi note=Home";
         let out = t.send(&format!("?expand 1 {row}"));
@@ -3314,6 +3316,32 @@ mod tests {
         ));
         has(&out, "handled=false");
         has_not(&out, "@view");
+    }
+
+    #[test]
+    fn swiping_back_over_what_scrolls_down() {
+        let mut t = narrow();
+        t.send("?expand 1 app:s kind=scroll-view");
+        let sizes = "content-width=100 content-height=1000 viewport-width=100 viewport-height=100";
+        let at = "app_-s-viewport phase=move seat=c:s scroll-y=50";
+        // A Mac says that fingers are there before they move, and they tremble a bit.
+        for by in ["delta-x=0 delta-y=0", "delta-x=1 delta-y=-2"] {
+            let out = t.send(&format!("!scroll 0 {at} {by} {sizes}"));
+            has(&out, "handled=true");
+        }
+        let root = "app_-n-root phase=move seat=c:s delta-y=0";
+        t.send(&format!("!scroll 1 {root} delta-x=7"));
+        let out = t.send(&format!("!scroll 2 {root} delta-x=200"));
+        has(&out, "handled=true");
+        has(&out, "translate-x-[50.00%]");
+        // The page is drawn on its own as long as it moves, to be cut off at the corners of the window.
+        has(&out, "clip-corners=true");
+        has(
+            &t.send("!scroll 3 app_-n-shield phase=end seat=c:s"),
+            "!back 0",
+        );
+        t.send("?expand 2 app:n kind=navigation-view showing=sidebar");
+        has(&t.send("!fire 0 app_-n-slid"), "~clip-corners");
     }
 
     #[test]
@@ -4189,6 +4217,121 @@ mod tests {
         out_of(&mut t);
         let out = t.send("!dragend 2 app_-v-tv-drag");
         assert!(!out.contains("!detach"), "{out}");
+    }
+
+    #[test]
+    fn tabs_become_pictures_of_their_windows() {
+        let mut t = Test::new();
+        t.send(TABS);
+        t.send("?expand 4 app:w kind=tab-view detachable ?expand 5 app:d kind=tab in=app:w");
+        t.send("!resize 0 app_-v-tv-body width=800 height=400");
+        let press = "button=0 client-x=130 client-y=40 x=30 y=10 width=96 height=28 seat=c:s";
+        let tear = |t: &mut Test| {
+            t.send(&format!("!pointerdown 0 app_-v-tv-i-b {press}"));
+            t.send("!pointermove 0 app_-v-tv-i-b client-x=140 client-y=90 seat=c:s")
+        };
+        let line = |out: &str, id: &str| {
+            let found = out.lines().rfind(|l| l.contains(id));
+            found
+                .unwrap_or_else(|| panic!("{id} isn't in {out}"))
+                .to_owned()
+        };
+        let out = tear(&mut t);
+        // It grows from the tab to a picture, which is 320 px wide.
+        let card = line(&out, "+view app_-v-tv-card ");
+        has(&card, "width=320.00 height=188.00");
+        has(
+            &card,
+            "enter=\"translate-x-[-30.0px] translate-y-[-10.0px] w-[96.0px] h-[28.0px]\"",
+        );
+        has(&out, "$view(app_-b-tv-clip)");
+        // The one after it closes the gap.
+        has(&line(&out, "+view app_-v-tv-i-c "), "translate-x=-100.00");
+        has(&line(&out, "+view app_-v-tv-i-b "), "opacity-0");
+
+        // Over another bar, it is a tab again, and there is space for it.
+        let over = "drag=controls:app_-v-tv-drag x=10 width=96 seat=c:s";
+        let out = t.send(&format!("!dragover 0 app_-w-tv-i-d {over}"));
+        has(&line(&out, "+view app_-w-tv-i-d "), "translate-x=100.00");
+        let card = line(&out, "+view app_-v-tv-card ");
+        has(&card, "width=96.00 height=28.00");
+        has_not(&card, "enter=");
+        // The pointer is in that space now, which changes nothing.
+        let out = t.send(&format!("!dragover 1 app_-w-tv-tabs {over}"));
+        has_not(&out, "+view");
+        let out = t.send("!dragleave 0 app_-w-tv-i-d drag=controls:app_-v-tv-drag");
+        has(&line(&out, "+view app_-w-tv-i-d "), "translate-x=0.00");
+        has(&line(&out, "+view app_-v-tv-card "), "width=320.00");
+
+        // Let go, it stays there until the app has taken the tab away.
+        t.send("!pointerup 0 app_-v-tv-i-b client-x=500 client-y=400");
+        let out = t.send("!dragend 0 app_-v-tv-drag");
+        has(&out, "-drag app_-v-tv-drag");
+        let ghost = line(&out, "+view app_-v-tv-ghost ");
+        has(&ghost, "translate-x=470.00 translate-y=390.00 width=320.00");
+        has(&ghost, "exit=opacity-0");
+        has(
+            &out,
+            ".opens windows:manager client=app from=\"470 390 320 188\"",
+        );
+        assert!(out.find(".opens") < out.find("!detach"), "{out}");
+        let out = t.send("-tab app:b");
+        has(&out, "-view app_-v-tv-ghost");
+        has(&line(&out, "+view app_-v-tv-i-c "), "translate-x=0.00");
+    }
+
+    #[test]
+    fn tabs_go_back() {
+        let mut t = Test::new();
+        t.send(TABS);
+        t.send("!resize 0 app_-v-tv-body width=800 height=400");
+        let press = "button=0 client-x=130 client-y=40 x=30 y=10 width=96 height=28 seat=c:s";
+        let tear = |t: &mut Test| {
+            t.send(&format!("!pointerdown 0 app_-v-tv-i-b {press}"));
+            t.send("!pointermove 0 app_-v-tv-i-b client-x=140 client-y=90 seat=c:s");
+            t.send("!pointermove 1 app_-v-tv-i-b client-x=300 client-y=300 seat=c:s");
+        };
+        let line = |out: &str, id: &str| {
+            let found = out.lines().rfind(|l| l.contains(id));
+            found
+                .unwrap_or_else(|| panic!("{id} isn't in {out}"))
+                .to_owned()
+        };
+        // Escape: from the pointer to where it was
+        tear(&mut t);
+        let out = t.send("!dragend 0 app_-v-tv-drag");
+        has_not(&out, "!detach");
+        has(
+            &out,
+            "translate-x=100.00 translate-y=30.00 width=96.00 height=28.00",
+        );
+        has(
+            &out,
+            "enter=\"translate-x-[270.0px] translate-y-[290.0px] w-[320.0px] h-[188.0px]\"",
+        );
+        let out = t.send("!fire 0 app_-v-tv-flown");
+        has(&out, "-view app_-v-tv-ghost");
+        has_not(&line(&out, "+view app_-v-tv-i-b "), "opacity-0");
+
+        // The app does nothing.
+        tear(&mut t);
+        t.send("!pointerup 0 app_-v-tv-i-b client-x=300 client-y=300");
+        has(&t.send("!dragend 1 app_-v-tv-drag"), "!detach 0 app:b");
+        let out = t.send("!fire 1 app_-v-tv-flown");
+        has(&out, "+timer app_-v-tv-flown delay=200");
+        has(&out, "translate-x=100.00 translate-y=30.00 width=96.00");
+        has(&t.send("!fire 2 app_-v-tv-flown"), "-view app_-v-tv-ghost");
+
+        // Back into its own bar, in front of the first one
+        tear(&mut t);
+        let over = "drag=controls:app_-v-tv-drag x=10 width=96 seat=c:s";
+        t.send(&format!("!dragover 0 app_-v-tv-i-a {over}"));
+        t.send("!pointerup 1 app_-v-tv-i-b client-x=20 client-y=40");
+        let out = t.send(&format!("!drop 0 app_-v-tv-i-a {over}"));
+        has(&out, "!move 0 app:b index=0 order=\"b a c\"");
+        let out = t.send("!dragend 2 app_-v-tv-drag action=move");
+        has(&out, "-drag app_-v-tv-drag");
+        has_not(&out, "app_-v-tv-ghost");
     }
 
     #[test]

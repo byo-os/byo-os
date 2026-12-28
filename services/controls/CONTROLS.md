@@ -133,7 +133,7 @@ Settings and dialogs are made of groups with rows, which look the same everywher
 
 | Type | Props |
 |---|---|
-| `form-group` | `title`, `note` for all of it, `order`, `plain`, `hidden`, `class` |
+| `form-group` | `title`, `note` for all of it, `footer` for a hint below it, `order`, `plain`, `hidden`, `class` |
 | `form-row` | `label`, `note`, `icon` with names for an [`icon`](../icons/ICONS.md), `hidden`, `disabled`, `stacked`, `movable`, `with`, `class` |
 
 - What is in a row is at the right, and there are lines between rows. One can have several things next to each other. Without a
@@ -245,14 +245,14 @@ An app that knows better than that what there is space for says it with `panes`:
 Then there is only a button to go back with `toolbar`. Other such apps have one in their toolbar, which has to do the same as `!back`.
 
 If there is only space for one, the content slides over the sidebar, and away again, when `showing` or `panes` changes. Nothing
-moves if only the width changes. With reduced motion, the content only fades. The page that is away is hidden, so
+moves if only the width changes. While pages move, they are cut off where the corners of the window are round. With reduced motion, the content only fades. The page that is away is hidden, so
 it gets no focus or pointer, and isn't laid out.
 
 People can also go back
 
 - with two fingers on a touchpad that move to the right. The page follows them. If nothing below the pointer can scroll
-  sideways any further, that is about pages, and otherwise about what scrolls. Objects with `scroll` in their `events` have to answer
-  `handled=false` for what they don't use.
+  sideways any further, that is about pages, and otherwise about what scrolls. A few pixels up or down at the start don't matter.
+  Objects with `scroll` in their `events` have to answer `handled=false` for what they don't use.
 - with a finger on the screen, from the left edge of the view. On a [phone](../PHONES.md), it is from the left 24 px of the screen, wherever the
   view is, and a mouse can do it, too,
 - with ⌘[ or Ctrl+[, if the focus is in it,
@@ -270,7 +270,7 @@ On a phone, the entries of the `source-list` in the sidebar can be tabs at the b
 wants: `pages` (the default), `tabs`, or `auto` for tabs if there are two to five entries that all have an icon.
 
 - Each entry has its `icon`, `label`, and `count` or `badge`. Headings are left out. If there are more than five, or some with a `level`, the first
-  four are tabs, and the last tab is More, which shows the sidebar. What someone chooses there has a button that goes back to it, without a `!back`.
+  four are tabs, and the last tab is More, which shows the sidebar. What someone chooses there has a button that goes back to it, without a `!back`. Going from one tab to another moves nothing; only what comes from More slides in.
 - Pressing a tab sends the `!select` of the list. The tabs follow whatever the app changes in the list, also `selected`. `showing`
   doesn't matter then: the content is there if something is selected.
 - The list is the one directly in the `navigation-view`, or the only one of the app. If there are several, say which with `tabs=<id>`.

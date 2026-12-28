@@ -168,7 +168,8 @@ for menus such as "Open with":
 ?set-default 0 apps:opener type=image/png app=apps:gimp
 ```
 
-Which one is the best is in `mimeapps.list`, as with other desktops, so apps agree on it.
+Which one is the best is in `mimeapps.list`, as with other desktops, so apps agree on it. If nobody has chosen one, our own
+[`mimeapps.list`](src/mimeapps.list) says which of our apps it is, such as Viewer for pictures, and not Paint.
 
 Programs that know nothing of this use `xdg-open`. In our sessions, that is `byo-open`, which asks
 the `opener` over the [socket](../../system/orchestrator/SESSION.md#attaching). `open` is the same.

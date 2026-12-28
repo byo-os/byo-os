@@ -594,15 +594,17 @@ impl Menus {
                     let does = Does::Launch(app.id.clone(), Some(text(action, "name").into()));
                     let id = format!("app-start-{i}");
                     // All of ours have that key.
-                    let has_key = is_ours(&app) && text(action, "name") == "settings";
-                    let keys = has_key.then(|| val("shortcut", "Ctrl+,"));
-                    making.item(
-                        page,
-                        &id,
-                        text(action, "label"),
-                        keys.as_slice(),
-                        Some(does),
-                    );
+                    let name = text(action, "name");
+                    let has_key = is_ours(&app) && name == "settings";
+                    let mut props = Vec::new();
+                    props.extend(has_key.then(|| val("shortcut", "Ctrl+,")));
+                    // Whoever shows menus leaves out what is the same in others.
+                    props.extend(match name {
+                        "settings" | "preferences" => Some(val("standard", "settings")),
+                        "about" => Some(val("standard", "about")),
+                        _ => None,
+                    });
+                    making.item(page, &id, text(action, "label"), &props, Some(does));
                     has_some = true;
                 }
             }

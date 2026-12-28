@@ -240,6 +240,11 @@ impl Side {
         if before == page {
             return false;
         }
+        // From one tab to another, nothing moves. What was opened with More comes from the side.
+        if self.tabs.as_ref().is_some_and(Tabs::has_selected) {
+            self.slide = None;
+            return false;
+        }
         self.go(before, page, 0.0);
         true
     }
@@ -451,11 +456,21 @@ impl Side {
             (Page::Side, false) | (Page::Content, true) => "flex-row",
             _ => "flex-row-reverse",
         };
-        let root = format!("{around} relative flex {direction} {own} {root}");
+        let mut root = format!("{around} relative flex {direction} {own} {root}");
+        // Pages that move would stick out at the round corners of the window. That needs a drawing of its own, so it is
+        // only there meanwhile. On a phone, apps fill the screen, or their windows do it.
+        let cuts = slides && !phone::is_on();
+        if cuts && !own.contains("rounded") {
+            root += " rounded-concentric";
+        }
+        let cuts = match cuts {
+            true => Prop::val("clip-corners", "true"),
+            false => Prop::remove("clip-corners"),
+        };
         vec![
             (
                 "root",
-                vec![class(root), Prop::val("events", self.events())],
+                vec![class(root), Prop::val("events", self.events()), cuts],
             ),
             (
                 "side",
@@ -774,11 +789,12 @@ impl Sidebars {
         })
     }
 
-    /// A scroll-view has scrolled, so fingers aren't about pages until they are gone.
+    /// A scroll-view has scrolled. If that was to the side, or clearly up or down, fingers aren't about pages until
+    /// they are gone.
     pub fn on_scrolled(&mut self, out: Out, daemon: &mut Daemon, props: &[Prop]) -> io::Result<()> {
         let who = get(props, "seat").unwrap_or_default();
         match get(props, "phase") {
-            Some("move") => self.gestures.taken(who, Instant::now()),
+            Some("move") => self.gestures.scrolled(who, moved_by(props), Instant::now()),
             // They may have been on it when they started to swipe.
             Some("end") => {
                 self.let_go(out, daemon, who, true, props)?;
@@ -797,15 +813,8 @@ impl Sidebars {
         props: &[Prop],
     ) -> io::Result<bool> {
         let who = get(props, "seat").unwrap_or_default();
-        let delta = |name| get(props, name).and_then(number).unwrap_or(0.0);
         match get(props, "phase") {
-            Some("move") => {
-                let by = Point {
-                    x: delta("delta-x"),
-                    y: delta("delta-y"),
-                };
-                self.swipe(out, id, who, by)
-            }
+            Some("move") => self.swipe(out, id, who, moved_by(props)),
             Some("end") => self.let_go(out, daemon, who, true, props),
             // A wheel, or nobody is there any more
             _ => Ok(false),
@@ -1342,6 +1351,15 @@ impl Sidebars {
             frame(out, |em| em.destroy("timer", &side.part("gone")))?;
         }
         Ok(true)
+    }
+}
+
+/// How far fingers on a touchpad have moved something
+fn moved_by(props: &[Prop]) -> Point {
+    let delta = |name| get(props, name).and_then(number).unwrap_or(0.0);
+    Point {
+        x: delta("delta-x"),
+        y: delta("delta-y"),
     }
 }
 

@@ -78,12 +78,15 @@ fn more_has_the_rest() {
     has_not(&out, "+view app_-n-tab5 ");
     has(&out, "+view app_-n-tabmore ");
     let out = t.send("!click 0 app_-n-tabmore seat=c:s");
-    has(&out, "physics-spring");
+    has(&out, "+text app_-n-tabmore-label content=More");
+    // It is a tab like the others, and what comes from it slides in.
+    has_not(&out, "physics-spring");
     has_not(&out, "!select");
     // What is chosen there has a way back to it, which the app doesn't know about.
     t.send("!pointerdown 0 app_-i6-root button=0");
     let out = t.send("!pointerup 0 app_-i6-root button=0 seat=c:s");
     has(&out, "!select 0 app:l selected=6");
+    has(&out, "physics-spring");
     let out = t.send("!press 0 app_-n-back seat=c:s");
     has(&out, "physics-spring");
     has_not(&out, "!back");

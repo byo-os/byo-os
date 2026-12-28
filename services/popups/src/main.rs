@@ -69,6 +69,8 @@ struct Level {
     menu: String,
     /// Another one whose own items come after those
     after: Option<String>,
+    /// What the menu of the app has is in these menus, as that isn't shown itself.
+    has_app_items: bool,
     /// What it is next to, once we know.
     anchor: Option<Rect>,
     size: Option<(f64, f64)>,
@@ -214,7 +216,10 @@ impl Popups {
         let menus = [Some(&level.menu), level.after.as_ref()];
         let menus = menus.into_iter().flatten();
         let menus = menus.filter_map(|id| self.tree.get(id));
-        let items = menus.flat_map(|m| byo_kit::bar::items(&self.tree, m));
+        let items = menus.flat_map(|m| match level.has_app_items {
+            true => byo_kit::bar::items(&self.tree, m),
+            false => byo_kit::bar::items_beside_app(&self.tree, m),
+        });
         let items = items.filter_map(|item| match text(item, "type") {
             // Whoever has made it may have removed it since.
             "item" => {
@@ -324,6 +329,7 @@ impl Popups {
         let bar: Vec<_> = bar.map(|b| (whole(b), None)).collect();
         let window = of("window").map(whole);
         let stays = is(object, "stays");
+        let has_app_items = is(object, "app-items");
         let seat = of("seat").map(str::to_owned);
         self.popups.retain(|p| p.id != *id);
         if self.popups.is_empty() {
@@ -339,6 +345,7 @@ impl Popups {
             levels: vec![Level {
                 menu: menu.clone(),
                 after,
+                has_app_items,
                 anchor,
                 ..Level::default()
             }],
@@ -549,15 +556,14 @@ impl Popups {
         if kind == Some("menu-item") {
             self.tell("open-menu", &menu, seat, &[]);
         }
+        let popup = self.popup(number).expect("it was there");
         let deeper = Level {
             menu,
             after,
+            has_app_items: popup.levels[level].has_app_items,
             ..Level::default()
         };
-        self.popup(number)
-            .expect("it was there")
-            .levels
-            .push(deeper);
+        popup.levels.push(deeper);
         if self.is_phone() {
             // It takes the place of this one, so nothing has to be measured.
             return;

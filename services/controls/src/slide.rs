@@ -228,10 +228,11 @@ impl Gestures {
         (gesture, way)
     }
 
-    /// Something has scrolled with that, so it isn't about pages until they are gone.
-    pub fn taken(&mut self, who: &str, now: Instant) {
-        let (gesture, _) = self.add(who, Point::default(), now);
-        if gesture.holds.is_none() {
+    /// Something has scrolled by that. To the side, it isn't about pages until they are gone. But fingers that go to the
+    /// side often begin a bit up or down, and before they move at all, a Mac already says that they are there.
+    pub fn scrolled(&mut self, who: &str, by: Point, now: Instant) {
+        let (gesture, _) = self.add(who, by, now);
+        if gesture.holds.is_none() && by.x.abs() > by.y.abs() {
             gesture.way = Some(Way::Other);
         }
     }
@@ -300,8 +301,19 @@ mod tests {
 
         // Something has scrolled sideways first.
         gestures.end("a");
-        gestures.taken("a", now);
+        gestures.scrolled("a", point(2.0, 0.0), now);
         assert_eq!(gestures.add("a", point(90.0, 0.0), now).1, Some(Way::Other));
+        // It was down, and far enough to be meant.
+        gestures.end("a");
+        gestures.scrolled("a", point(1.0, -20.0), now);
+        assert_eq!(gestures.add("a", point(90.0, 0.0), now).1, Some(Way::Other));
+        // They only rested there, or trembled.
+        gestures.end("a");
+        gestures.scrolled("a", point(0.0, 0.0), now);
+        gestures.scrolled("a", point(1.0, -2.0), now);
+        assert_eq!(gestures.add("a", point(90.0, 0.0), now).1, Some(Way::Back));
+        gestures.end("a");
+        gestures.scrolled("a", point(2.0, 0.0), now);
         let later = now + FORGOTTEN * 2;
         assert_eq!(
             gestures.add("a", point(90.0, 0.0), later).1,

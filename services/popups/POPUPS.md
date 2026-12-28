@@ -24,6 +24,7 @@ What had it before has it again then.
 | `min-width`   | In pixels. `match-width` makes it at least as wide as `at`          |
 | `choice` | Flag: it is what opens below a `select`. Themes can make that a list, with `select-look` |
 | `window`      | The window that the menu is about. `!activate` has it, too          |
+| `app-items`   | Flag: what the [menu of the app](../DESKTOP.md#settings-quit-and-about) has is in these menus, as that isn't shown itself |
 | `stays`, `title`, `closes` | See [below](#menus-that-stay)                         |
 
 The items are as in [`DESKTOP.md`](../DESKTOP.md#menus). `danger` is a flag for those that can't

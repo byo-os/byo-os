@@ -324,7 +324,7 @@ fn settings_of_ours() {
     ));
     has(
         &out,
-        "+menu-item app-start-0 label=Settings… shortcut=\"Ctrl+,\"",
+        "+menu-item app-start-0 label=Settings… shortcut=\"Ctrl+,\" standard=settings",
     );
 
     // Others may have another key for that.
@@ -332,7 +332,10 @@ fn settings_of_ours() {
     let out = t.send(&format!(
         "+application apps:p name=Paint app-id=org.byo.Paint {{ {action} }} {window}"
     ));
-    has(&out, "+menu-item app-start-0 label=Settings…");
+    has(
+        &out,
+        "+menu-item app-start-0 label=Settings… standard=settings",
+    );
     assert!(!out.contains("shortcut=\"Ctrl+,\""), "{out}");
 }
 

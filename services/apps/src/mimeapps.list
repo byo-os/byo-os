@@ -1,0 +1,22 @@
+# Which of our apps opens what more than one of them can, unless someone has chosen another one.
+[Default Applications]
+inode/directory=byo-explorer.desktop
+image/bmp=byo-viewer.desktop
+image/gif=byo-viewer.desktop
+image/jpeg=byo-viewer.desktop
+image/png=byo-viewer.desktop
+image/tiff=byo-viewer.desktop
+image/vnd.microsoft.icon=byo-viewer.desktop
+image/webp=byo-viewer.desktop
+image/x-icon=byo-viewer.desktop
+text/markdown=byo-editor.desktop
+video/3gpp=byo-player.desktop
+video/mp2t=byo-player.desktop
+video/mp4=byo-player.desktop
+video/mpeg=byo-player.desktop
+video/ogg=byo-player.desktop
+video/quicktime=byo-player.desktop
+video/webm=byo-player.desktop
+video/x-m4v=byo-player.desktop
+video/x-matroska=byo-player.desktop
+video/x-msvideo=byo-player.desktop

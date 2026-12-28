@@ -109,6 +109,9 @@ struct Finger {
     back_to: Option<Page>,
 }
 
+/// The source of `byo-input` with accents for real keyboards. Here, letters are held for those.
+const INTERNATIONAL: &str = "us-international";
+
 /// One of the languages that the globe goes through
 #[derive(Clone, Copy)]
 struct Choice {
@@ -118,6 +121,11 @@ struct Choice {
 }
 
 impl Choice {
+    /// Its keys type what is on them, without anything in between.
+    fn is_plain(&self) -> bool {
+        self.source.is_none_or(|s| s == INTERNATIONAL)
+    }
+
     fn is(&self, other: &Self) -> bool {
         self.source == other.source && self.layout.id == other.layout.id
     }
@@ -201,13 +209,11 @@ fn local(id: &str) -> &str {
 }
 
 fn choices(sources: &[String], layouts: &[&'static Layout]) -> Vec<Choice> {
-    let plain = || {
+    let plain = |source| {
         let all = layouts.iter();
-        all.map(|layout| Choice {
-            source: None,
-            layout,
-        })
+        all.map(move |layout| Choice { source, layout })
     };
+    let has_plain = sources.iter().any(|s| s == "abc");
     let mut all: Vec<Choice> = Vec::new();
     for source in sources {
         match layouts::of_source(source) {
@@ -215,12 +221,15 @@ fn choices(sources: &[String], layouts: &[&'static Layout]) -> Vec<Choice> {
                 source: Some(layout.id),
                 layout,
             }),
-            None if source == "abc" => all.extend(plain()),
+            None if source == "abc" => all.extend(plain(None)),
+            None if source == INTERNATIONAL && !has_plain => {
+                all.extend(plain(Some(INTERNATIONAL)));
+            }
             None => {}
         }
     }
     if all.is_empty() {
-        all.extend(plain());
+        all.extend(plain(None));
     }
     all
 }
@@ -419,6 +428,12 @@ impl Service {
     /// Someone types with another input method now, wherever they have chosen that.
     fn hear_source(&mut self, source: &str) {
         self.source = Some(source.to_owned());
+        // With both, there is only one of them here.
+        let has_own = self.choices.iter().any(|c| c.source == Some(INTERNATIONAL));
+        let source = match source {
+            INTERNATIONAL if !has_own => "abc",
+            source => source,
+        };
         if self.choice().source.unwrap_or("abc") == source {
             return;
         }
@@ -602,7 +617,7 @@ impl Service {
     fn typed(&mut self, text: &str) {
         self.has_declined = false;
         self.spaced_at = None;
-        let is_plain = self.choice().source.is_none();
+        let is_plain = self.choice().is_plain();
         if let Some(field) = self.fields.last_mut() {
             match is_plain {
                 true => field.typed(text),
@@ -625,7 +640,7 @@ impl Service {
     }
 
     fn type_space(&mut self) {
-        let is_plain = self.choice().source.is_none();
+        let is_plain = self.choice().is_plain();
         let is_second = self.spaced_at.is_some_and(|at| self.now - at < TWICE);
         let can_end = self.field().is_some_and(Field::can_end);
         if is_second && can_end && is_plain && self.has_full_stops {
@@ -656,7 +671,7 @@ impl Service {
         }
         let is_start = self.field().is_some_and(Field::is_at_start);
         let is_wanted =
-            self.has_capitals && is_start && !self.has_declined && self.choice().source.is_none();
+            self.has_capitals && is_start && !self.has_declined && self.choice().is_plain();
         self.shift = if is_wanted { Shift::Auto } else { Shift::Off };
     }
 
@@ -696,7 +711,7 @@ impl Service {
             return;
         }
         self.asked = None;
-        let is_plain = self.choice().source.is_none();
+        let is_plain = self.choice().is_plain();
         let reveals = std::mem::take(&mut self.reveals);
         let now = self.now;
         let Some(field) = self.fields.last_mut() else {
@@ -735,7 +750,7 @@ impl Service {
         let Some(field) = self.field() else {
             return;
         };
-        let has_verbs = field.has_text && self.choice().source.is_none();
+        let has_verbs = field.has_text && self.choice().is_plain();
         let (target, seat) = (field.target.clone(), field.seat.clone());
         // Without lines, up and down could mean anything.
         let down = if field.has_lines { down } else { 0 };
