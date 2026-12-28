@@ -1,9 +1,13 @@
 use std::sync::mpsc::Receiver;
 
 use byo::parser::parse;
+use byo_kit::icons::Picture;
 use byo_kit::out::test_out;
 
 use super::*;
+use crate::loader::Content;
+use crate::paint::Part;
+use crate::stage::Drawn;
 
 struct Test {
     maps: Maps,
