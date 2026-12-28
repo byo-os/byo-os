@@ -14,6 +14,7 @@ mod preview;
 mod reorder;
 mod screens;
 mod stacks;
+mod start;
 mod status;
 mod taskbar;
 
@@ -37,6 +38,7 @@ use icons::Icons;
 use place::{Place, Side};
 use preview::Preview;
 use reorder::{Carried, Thing};
+use start::Start;
 use status::Status;
 use taskbar::Taskbar;
 
@@ -142,8 +144,14 @@ enum Does {
     Minimize(String),
     /// A setting of the dock, and its new value
     Set(&'static str, &'static str),
-    /// Something with a folder of the home screen
+    /// Something with a folder of the home screen, or of the pinned apps
     Folder(FolderDoes),
+    /// Whether the app is one of the pinned ones
+    Pin(bool),
+    /// An app in a menu with many of them
+    Start(String),
+    /// One of the folders in the menu with all apps
+    OpenPlace(usize),
 }
 
 /// What there is on the monitors, or on one phone. See `parts.rs`.
@@ -218,6 +226,8 @@ struct Launcher {
     status: Status,
     icons: Icons,
     home: Home,
+    /// The menu with all apps
+    start: Start,
     preview: Preview,
     /// Files that fit what is searched for, and the last request for them
     files_found: Vec<(PathBuf, String)>,
@@ -282,6 +292,7 @@ impl Launcher {
             status: Status::default(),
             icons: Icons::default(),
             home: Home::default(),
+            start: Start::default(),
             preview: Preview::default(),
             files_found: Vec::new(),
             asked: None,
@@ -326,6 +337,9 @@ impl Launcher {
             em.upsert("setting", "dock-apps", &apps)?;
             for (name, key) in Home::settings() {
                 let props = [val("domain", "home"), val("key", key)];
+                em.upsert("setting", name, &props)?;
+            }
+            for (name, props) in Start::settings() {
                 em.upsert("setting", name, &props)?;
             }
             em.upsert("shortcut", "key", &[val("keys", KEYS)])
@@ -571,6 +585,7 @@ impl Launcher {
         ] {
             parts.clear();
         }
+        self.start.forget_menu();
         let mut page = Page::new(());
         match is_open {
             true if self.home.is_on => {
@@ -693,6 +708,7 @@ impl Launcher {
             } else {
                 let is_kept = self.kept.iter().flatten().any(|k| k == app);
                 all.push((Some(Does::Keep(!is_kept)), self.keep_label(), is_kept));
+                all.extend(self.pin_item(app));
             }
         }
         if let Some(known) = known.filter(|a| is(a, "console")) {
@@ -792,6 +808,7 @@ impl Launcher {
         page.send(&self.out);
         let does = all.iter().filter_map(|(does, ..)| does.clone()).collect();
         self.menu = Some((app.to_owned(), does));
+        self.start.menu_from = None;
     }
 
     fn do_it(&mut self, app: &str, does: Does, seat: Option<&str>) {
@@ -810,7 +827,16 @@ impl Launcher {
                 self.open(false, seat);
                 self.launch(app, action.as_deref(), is_new, seat);
             }
-            Does::Folder(does) => self.do_with_folder(app, does),
+            Does::Folder(does) if self.home.is_on => self.do_with_folder(app, does),
+            Does::Folder(does) => self.do_with_pins(app, does),
+            Does::Pin(is_pinned) => self.pin(app, is_pinned),
+            Does::Start(app) => self.choose(&Found::App(app), seat),
+            Does::OpenPlace(at) => {
+                if let Some(path) = self.places.get(at).cloned() {
+                    self.open(false, seat);
+                    self.open_file(&path, seat, None);
+                }
+            }
             Does::Keep(is_kept) if self.home.is_on => self.put_into_home_dock(app, is_kept),
             Does::Keep(is_kept) => self.keep(app, is_kept),
             Does::Windows(message) => self.ask_windows(message, seat),
@@ -941,6 +967,9 @@ impl Launcher {
         if let Some(handled) = self.home_event(kind, view, props, Instant::now()) {
             return handled;
         }
+        if let Some(handled) = self.start_event(kind, view, props) {
+            return handled;
+        }
         if self.status_event(kind, view, props) || self.handoff_event(kind, view, props) {
             return true;
         }
@@ -1045,13 +1074,7 @@ impl Launcher {
             }
             ("click", "kind", Some(kind)) if kind < draw::KINDS.len() => {
                 self.kind = kind;
-                if !self.query.is_empty() {
-                    self.query.clear();
-                    self.find_files();
-                    let mut page = Page::new(());
-                    page.patch("text-field", "query", &[val("value", "")]);
-                    page.send(&self.out);
-                }
+                self.clear_query();
             }
             ("click", "place", Some(at)) => {
                 if let Some(path) = self.places.get(at).cloned() {
@@ -1151,6 +1174,9 @@ impl Launcher {
                 let menu = self.menu.as_ref();
                 let chosen = menu.and_then(|(app, all)| Some((app.clone(), all.get(at)?.clone())));
                 if let Some((app, does)) = chosen {
+                    // It may not say where it was opened.
+                    let from = self.start.menu_from.take();
+                    self.pressed = self.pressed.take().or(from);
                     self.do_it(&app, does, seat);
                 }
             }
@@ -1196,16 +1222,13 @@ impl Launcher {
     }
 
     fn key(&mut self, props: &[Prop], seat: Option<&str>) -> bool {
+        if let Some(handled) = self.start_key(props, seat) {
+            return handled;
+        }
         let found = self.found();
         match get(props, "key").unwrap_or_default() {
             "Escape" => self.open(false, seat),
-            "ArrowDown" if found.is_empty() && self.home.is_on => {}
-            "ArrowDown" if found.is_empty() => {
-                let mut page = Page::new(());
-                page.message("select", "grid", &[val("selected", "0")]);
-                page.focus("grid", seat.unwrap_or_default());
-                page.send(&self.out);
-            }
+            "ArrowDown" if found.is_empty() => {}
             "ArrowDown" => self.current = (self.current + 1) % found.len(),
             "ArrowUp" if !found.is_empty() => {
                 self.current = (self.current + found.len() - 1) % found.len();
@@ -1294,6 +1317,7 @@ impl Launcher {
             self.kept = Some(self.choose_kept());
         }
         self.follow_device();
+        self.choose_style();
         if self.home.is_on {
             return;
         }
@@ -1325,19 +1349,13 @@ impl Launcher {
         self.tell_status(&mut page);
         self.draw_taskbar(&items, &mut page);
         self.draw_icons(&mut page);
+        self.draw_desktop(&mut page);
         self.draw_preview(&items, &minis, &mut page);
         self.tell_kept(&items, &mut page);
         if self.is_open {
             let found = self.found();
             self.current = self.current.min(found.len().saturating_sub(1));
-            let results = draw::results(self, &found);
-            let apps = draw::grid(self);
-            draw::choose(self, &found, &mut page);
-            let (side, often) = (draw::side(self), draw::often(self));
-            self.side.update("side", side, &mut page);
-            self.often.update("often", often, &mut page);
-            self.results.update("results", results, &mut page);
-            self.grid.update_in("grid-view", "grid", apps, &mut page);
+            self.draw_start(&found, &mut page);
         }
         page.send(&self.out);
     }

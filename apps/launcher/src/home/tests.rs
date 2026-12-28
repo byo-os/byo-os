@@ -33,6 +33,29 @@ fn start() -> Test<impl Fn() -> String> {
     test
 }
 
+#[test]
+fn a_phone_on_its_side() {
+    let mut test = start();
+    test.send("@reserve panel:space top=28 left=44");
+    let out = test.send("!resize 1 home width=844 height=390");
+    // The dock is at the right, and the first icon next to the camera.
+    assert!(
+        out.contains("@layer home-tray") && out.contains("left=748.0"),
+        "{out}"
+    );
+    assert!(out.contains("left=56.0 top=36.0"), "{out}");
+    assert!(
+        out.contains("@view home-dots class=\"absolute left-[56px]"),
+        "{out}"
+    );
+    let out = test.send("@reserve panel:space top=44 ~left !resize 2 home width=390 height=844");
+    assert!(out.contains("left=12.0 top=52.0"), "{out}");
+    assert!(
+        out.contains("@view home-dots class=\"absolute left-0"),
+        "{out}"
+    );
+}
+
 impl<F: Fn() -> String> Test<F> {
     fn send(&mut self, payload: &str) -> String {
         self.launcher.update(parse(payload).unwrap());

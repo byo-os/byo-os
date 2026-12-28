@@ -16,6 +16,7 @@ window-signs = "wedges"
 titlebar-shape = "bubble"
 sheet-look = "window"
 dock-look = "taskbar"
+launcher-look = "list"
 taskbar-height = 36
 start-look = "label"
 titlebar-height = 24

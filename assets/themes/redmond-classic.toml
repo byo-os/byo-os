@@ -12,6 +12,7 @@ window-title = "left"
 window-signs = "squares"
 sheet-look = "window"
 dock-look = "taskbar"
+launcher-look = "list"
 taskbar-height = 30
 # The clock is at the end of the taskbar, and there is nothing at the top.
 panel-look = "taskbar"

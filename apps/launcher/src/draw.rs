@@ -6,6 +6,7 @@ use byo_kit::page::{Page, Part, cut, flag_if};
 
 use crate::place::{Cover, Side, Slot, Tiles};
 use crate::reorder::Thing;
+use crate::start::{Style, draw as start};
 use crate::{Does, Found, Item, Launcher, Object, handoff, is, local, text};
 
 const ICON: &str = "w-11 h-11 rounded-lg";
@@ -495,7 +496,10 @@ pub const KINDS: [(&str, &str, &[&str]); 9] = [
 
 /// The menu with all apps, where one can search. `at` is where its button is in the dock.
 pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
-    const SIZE: (f64, f64) = (720.0, 540.0);
+    if launcher.start.style == Style::FullScreen {
+        return start::full_screen(launcher, start::around(launcher), page);
+    }
+    let size = start::size(launcher).0;
     let side = launcher.place.side;
     let space = launcher.place.space();
     // As the classes below have it
@@ -504,11 +508,11 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
     let (middle, long) = match side.is_level() {
         true => (
             launcher.width / 2.0,
-            SIZE.1.min(launcher.height - start - 40.0),
+            size.1.min(launcher.height - start - 40.0),
         ),
         false => (
             launcher.height / 2.0,
-            SIZE.0.min(launcher.width - start - 8.0),
+            size.0.min(launcher.width - start - 8.0),
         ),
     };
     // That of a taskbar is in the corner where its button is.
@@ -516,8 +520,8 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
     let top = launcher.place.below + gap;
     let middle = match side.is_level() {
         _ if !is_corner => middle,
-        true => gap + SIZE.0.min(launcher.width - 14.0) / 2.0,
-        false => top + SIZE.1.min(launcher.height - top - 40.0) / 2.0,
+        true => gap + size.0.min(launcher.width - 14.0) / 2.0,
+        false => top + size.1.min(launcher.height - top - 40.0) / 2.0,
     };
     let place = match side {
         Side::Bottom if is_corner => {
@@ -536,103 +540,86 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
     };
     let far = start + long.max(0.0) / 2.0;
     let emerging = emerging(side, space, at, middle, far);
-    let mut props = vec![
-        launcher.panel_order(),
-        val(
-            "class",
-            format!("absolute left-0 top-0 w-full h-full flex-col {place}"),
-        ),
-        val("events", "pointerdown, keydown"),
-        // What had the focus has it again afterwards.
-        flag("focus-over"),
-    ];
-    props.extend(launcher.place.on.prop());
-    let class = format!("w-[720px] max-w-full h-[540px] max-h-full flex-col {PANEL}");
+    let mut props = start::around(launcher);
+    props.push(val(
+        "class",
+        format!("absolute left-0 top-0 w-full h-full flex-col {place}"),
+    ));
     page.put_with("view", "screen", &props, |page| {
+        let class = start::panel_class(launcher);
         let mut menu = vec![val("class", class), val("events", "pointerdown")];
         menu.extend(emerging);
-        page.put_with("view", "start", &menu, |page| {
-            page.view("start-top", "w-full shrink-0 p-3", |page| {
-                let props = [
-                    val("placeholder", "Search"),
-                    val("purpose", "search"),
-                    val("spelling", "off"),
-                    val("events", "input"),
-                    val("class", "w-full rounded-concentric"),
-                ];
-                page.put("text-field", "query", &props);
-            });
-            page.view("start-body", "w-full flex-1 min-h-0 flex-row", |page| {
-                let class = "w-44 shrink-0 h-full max-sm:hidden";
-                page.scroll("side", class, "flex-col gap-0.5 px-3", |_| ());
-                let class = "flex-1 min-w-0 h-full flex-col skin-launcher-main";
-                page.view("start-main", class, |page| {
-                    page.scroll("results", "hidden", "", |_| ());
-                    page.view("often", "hidden", |_| ());
-                    let count = launcher.shown_apps().len();
-                    page.put("grid-view", "grid", &grid_props(count, false));
-                });
-            });
-            let class = "w-full shrink-0 flex-row items-center gap-1 px-3 py-2 border-t \
-                         border-line-faint";
-            page.view("start-foot", class, |page| {
-                page.put(
-                    "icon",
-                    "me-icon",
-                    &[val("name", "sf:person.fill"), val("size", "20")],
-                );
-                page.text("me", &launcher.user, "text-sm text-fg pl-1");
-                page.view("foot-space", "flex-1", |_| ());
-                if let Some(system) = launcher.system() {
-                    let has_menu = !text(system, "menu").is_empty();
-                    let power = has_menu.then_some(("power", "sf:power"));
-                    let all = [("settings", "sf:gearshape.fill")].into_iter().chain(power);
-                    for (name, icon) in all {
-                        let props = [
-                            val("class", "p-1.5 rounded-lg hover:bg-hover"),
-                            val("events", "click"),
-                        ];
-                        page.put_with("view", &format!("foot-{name}"), &props, |page| {
-                            let props = [val("name", icon), val("size", "20")];
-                            page.put("icon", &format!("foot-{name}-icon"), &props);
-                        });
-                    }
-                }
-            });
-        });
+        page.put_with("view", "start", &menu, |page| start::inside(launcher, page));
     });
 }
 
 /// Kinds of apps, and folders
-pub fn side(launcher: &Launcher) -> Vec<Part> {
-    let mut parts = Vec::new();
-    for (i, (name, icon, _)) in KINDS.iter().enumerate() {
-        if i > 0 && launcher.of_kind(i).is_empty() {
-            continue;
-        }
-        let is_chosen = launcher.kind == i && launcher.query.trim().is_empty();
-        parts.push(Part::new("view", format!("kind-{i}"), |id, page| {
+///
+/// `chosen` is the one that the keyboard has got to. With two columns, there are only folders and the settings.
+pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
+    let is_menu = launcher.start.style == Style::Menu;
+    let has_query = !launcher.query.trim().is_empty();
+    let look = |id: &str, is_shown: bool| Row {
+        // What the keyboard has got to is the only one that is marked.
+        is_chosen: chosen.map_or(is_shown && !has_query, |chosen| chosen == id),
+        has_more: false,
+        longest: 18,
+    };
+    let named = |id: String, name: &str, icon: &str, look: Row| {
+        Part::new("view", id, |id, page| {
             let icon = |page: &mut Page| {
-                let props = [val("name", *icon), val("size", "20")];
+                let props = [val("name", icon), val("size", "20")];
                 page.put("icon", &format!("{id}-icon"), &props);
             };
-            row(id, name, is_chosen, icon, page);
-        }));
+            row(id, name, look, icon, page);
+        })
+    };
+    let mut parts = Vec::new();
+    if is_menu {
+        let look = look("kind-pinned", !launcher.start.is_all);
+        parts.push(named(
+            "kind-pinned".into(),
+            "Pinned",
+            "sf:pin.fill fd:view-pin",
+            look,
+        ));
     }
-    parts.push(Part::new("view", "side-line", |id, page| {
-        page.view(id, "w-full h-px my-1.5 shrink-0 bg-line-faint", |_| ());
-    }));
+    for (i, (name, icon, _)) in KINDS.iter().enumerate() {
+        if !is_menu || i > 0 && launcher.of_kind(i).is_empty() {
+            continue;
+        }
+        let id = format!("kind-{i}");
+        let look = look(&id, launcher.start.is_all && launcher.kind == i);
+        parts.push(named(id, name, icon, look));
+    }
+    if is_menu {
+        parts.push(side_line());
+    }
     for (i, path) in launcher.places.iter().enumerate() {
         let name = file_name(path);
-        parts.push(Part::new("view", format!("place-{i}"), |id, page| {
+        let id = format!("place-{i}");
+        let look = look(&id, false);
+        parts.push(Part::new("view", id, |id, page| {
             let icon = |page: &mut Page| {
                 let props = [val("path", path.to_string_lossy()), val("size", "20")];
                 page.put("file-icon", &format!("{id}-icon"), &props);
             };
-            row(id, &name, false, icon, page);
+            row(id, &name, look, icon, page);
         }));
     }
+    if !is_menu && launcher.system().is_some() {
+        parts.push(side_line());
+        let look = look("foot-settings", false);
+        let icon = "sf:gearshape.fill";
+        parts.push(named("foot-settings".into(), "Settings", icon, look));
+    }
     parts
+}
+
+fn side_line() -> Part {
+    Part::new("view", "side-line", |id, page| {
+        page.view(id, "w-full h-px my-1.5 shrink-0 bg-line-faint", |_| ());
+    })
 }
 
 pub fn file_name(path: &std::path::Path) -> String {
@@ -643,8 +630,18 @@ pub fn file_name(path: &std::path::Path) -> String {
     name.to_string_lossy().into_owned()
 }
 
-fn row(id: &str, name: &str, is_chosen: bool, icon: impl FnOnce(&mut Page), page: &mut Page) {
-    let look = if is_chosen {
+/// How a row is drawn in the menu with all apps
+#[derive(Debug, Clone, Copy)]
+pub struct Row {
+    pub is_chosen: bool,
+    /// Something opens next to it, or instead of what is there.
+    pub has_more: bool,
+    /// How many characters there is space for
+    pub longest: usize,
+}
+
+pub fn row(id: &str, name: &str, how: Row, icon: impl FnOnce(&mut Page), page: &mut Page) {
+    let look = if how.is_chosen {
         "skin-launcher-item-selected"
     } else {
         "hover:bg-hover"
@@ -655,11 +652,15 @@ fn row(id: &str, name: &str, is_chosen: bool, icon: impl FnOnce(&mut Page), page
     page.put_with("view", id, &props, |page| {
         icon(page);
         let class = "text-sm text-fg whitespace-nowrap";
-        page.text(&format!("{id}-name"), &cut(name, 18), class);
+        page.text(&format!("{id}-name"), &cut(name, how.longest), class);
+        if how.has_more {
+            page.view(&format!("{id}-space"), "flex-1", |_| ());
+            start::more(id, page);
+        }
     });
 }
 
-fn grid_props(count: usize, is_hidden: bool) -> Vec<Prop> {
+pub fn grid_props(count: usize, is_hidden: bool) -> Vec<Prop> {
     let class = match is_hidden {
         true => "hidden",
         false => "w-full flex-1 min-h-0",
@@ -670,35 +671,6 @@ fn grid_props(count: usize, is_hidden: bool) -> Vec<Prop> {
         val("item-height", "104"),
         val("class", class),
     ]
-}
-
-/// Show the grid, or what was found.
-pub fn choose(launcher: &Launcher, found: &[Found], page: &mut Page) {
-    let has_query = !launcher.query.trim().is_empty();
-    let class = match has_query {
-        true => "w-full flex-1 min-h-0",
-        false => "hidden",
-    };
-    page.patch_scroll("results", class, "flex-col px-3");
-    let class = match launcher.often().is_empty() || launcher.kind != 0 || has_query {
-        true => "hidden",
-        false => "w-full shrink-0 flex-row px-3 pb-2 mb-2 border-b border-line-faint",
-    };
-    page.patch("view", "often", &[val("class", class)]);
-    let count = launcher.shown_apps().len();
-    page.patch("grid-view", "grid", &grid_props(count, has_query));
-    // Text can't be hidden, but what it is in can.
-    let shown = if has_query && found.is_empty() {
-        "flex"
-    } else {
-        "hidden"
-    };
-    page.patch_with("view", "results", |page| {
-        let class = format!("w-full p-6 {shown} flex-row justify-center");
-        page.view("nothing", &class, |page| {
-            page.text("nothing-text", "No results", "text-sm text-fg-muted");
-        });
-    });
 }
 
 /// The apps that are used the most

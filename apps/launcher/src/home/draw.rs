@@ -224,7 +224,7 @@ impl Launcher {
     }
 
     /// Text on the wallpaper has to be dark there.
-    fn is_wallpaper_bright(&self) -> bool {
+    pub fn is_wallpaper_bright(&self) -> bool {
         let pictures = self.tree.objects_of_type("desktop-picture");
         let is_here = |p: &&&crate::Object| self.place.on.has(text(p, "screen"));
         // Without a screen, it is that of the main one.
@@ -308,8 +308,12 @@ impl Launcher {
         ];
         drawn.patch("view", "home-pages", row, page);
 
+        let (left, width) = match layout.pages {
+            (left, _) if left == 0.0 => ("left-0".to_owned(), "w-full".to_owned()),
+            (left, width) => (format!("left-[{left}px]"), format!("w-[{width}px]")),
+        };
         let class = format!(
-            "absolute left-0 top-[{}px] w-full h-[{DOTS}px] flex-row items-center justify-center \
+            "absolute {left} top-[{}px] {width} h-[{DOTS}px] flex-row items-center justify-center \
              gap-[9px] {STILL}",
             layout.dots
         );
@@ -555,7 +559,6 @@ impl Launcher {
 
     /// The field, and what was found, on all of the screen
     pub fn home_search(&self, page: &mut Page) {
-        let [top, bottom] = ["top", "bottom"].map(|side| self.reserved(side));
         let mut props = vec![
             val("order", SEARCH_ORDER),
             val("class", ALL),
@@ -569,7 +572,7 @@ impl Launcher {
         page.put_with("view", "screen", &props, |page| {
             let class = format!("{ALL} bg-surface/70 backdrop-blur-[24px]");
             page.put_with("layer", "search-glass", &[val("class", class)], |page| {
-                page.put_with("view", "search-in", &[search_in(top, bottom)], |page| {
+                page.put_with("view", "search-in", &[self.search_in()], |page| {
                     let class = "w-full shrink-0 flex-row items-center gap-2 p-3";
                     page.view("search-top", class, |page| {
                         let props = [
@@ -590,12 +593,22 @@ impl Launcher {
         });
     }
 
+    fn search_in(&self) -> Prop {
+        let [top, bottom, left, right] =
+            ["top", "bottom", "left", "right"].map(|side| self.reserved(side));
+        let mut class = format!("w-full h-full flex-col pt-[{top}px] pb-[{bottom}px]");
+        // A camera, if the phone is on its side
+        if left > 0.0 || right > 0.0 {
+            class += &format!(" pl-[{left}px] pr-[{right}px]");
+        }
+        val("class", class)
+    }
+
     fn draw_search(&mut self, page: &mut Page) {
         let found = self.found();
         self.current = self.current.min(found.len().saturating_sub(1));
-        let [top, bottom] = ["top", "bottom"].map(|side| self.reserved(side));
         // The keyboard comes only after the field.
-        page.patch("view", "search-in", &[search_in(top, bottom)]);
+        page.patch("view", "search-in", &[self.search_in()]);
         let has_query = !self.query.trim().is_empty();
         let class = if has_query {
             "w-full flex-1 min-h-0"
@@ -630,9 +643,4 @@ fn suggestion(app: &Object) -> Part {
         let props = [val("class", class), val("events", "click, pointerdown")];
         page.put_with("view", id, &props, |page| draw::cell(id, app, page));
     })
-}
-
-fn search_in(top: f64, bottom: f64) -> Prop {
-    let class = format!("w-full h-full flex-col pt-[{top}px] pb-[{bottom}px]");
-    val("class", class)
 }

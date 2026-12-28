@@ -24,7 +24,11 @@ pub const IN_DOCK: usize = 4;
 /// Wider than this, it would look empty.
 const DOCK_WIDTH: f64 = 440.0;
 
-/// A folder has space for so many, in rows of 4.
+/// On its side, there is less space for each. The dock is at the right then, where the home bar isn't.
+const LOW_CELL: (f64, f64) = (84.0, 96.0);
+const HOME_BAR: f64 = 20.0;
+
+/// A folder has space for so many, in rows of 4, or up to 8 on a phone that is on its side.
 pub const IN_FOLDER: usize = 16;
 const FOLDER_SIDE: f64 = 24.0;
 const FOLDER_WIDTH: f64 = 400.0;
@@ -269,6 +273,10 @@ pub struct Layout {
     /// Where the dots begin
     pub dots: f64,
     pub dock: Area,
+    /// What the pages have of it: where that begins, and how wide it is
+    pub pages: (f64, f64),
+    /// The dock is at the right.
+    is_wide: bool,
 }
 
 impl Layout {
@@ -292,6 +300,33 @@ impl Layout {
             start: ((width - cell.0 * columns) / 2.0, top + SPACE),
             dots,
             dock: [(width - dock_width) / 2.0, dock_top, dock_width, DOCK],
+            pages: (0.0, width),
+            is_wide: false,
+        }
+    }
+
+    /// The same for a phone on its side. `left` and `right` are what a camera takes there.
+    pub fn wide((width, height): (f64, f64), [left, top, right]: [f64; 3]) -> Self {
+        let dock_left = width - right - DOCK_SIDE - DOCK;
+        let dock_height = (height - top - 2.0 * DOCK_SIDE).clamp(0.0, DOCK_WIDTH);
+        let dock_top = top + (height - top - dock_height) / 2.0;
+        let from = left + SIDE;
+        let across = (dock_left - SPACE - from).max(LOW_CELL.0);
+        let columns = (across / LOW_CELL.0).floor().clamp(COLUMNS.0, COLUMNS.1);
+        let dots = height - HOME_BAR - DOTS;
+        let down = (dots - top - SPACE).max(LOW_CELL.1);
+        let rows = (down / LOW_CELL.1).floor().max(1.0);
+        Self {
+            width,
+            height,
+            columns: columns as usize,
+            rows: rows as usize,
+            cell: (across / columns, (down / rows).min(LOW_CELL.1 * 1.25)),
+            start: (from, top + SPACE),
+            dots,
+            dock: [dock_left, dock_top, DOCK, dock_height],
+            pages: (from, across),
+            is_wide: true,
         }
     }
 
@@ -335,23 +370,52 @@ impl Layout {
     /// One of `count` icons in the dock, on the screen
     pub fn in_dock(&self, at: usize, count: usize) -> Area {
         let [left, top, width, height] = self.dock;
+        if self.is_wide {
+            let each = height / IN_DOCK as f64;
+            let start = top + (height - each * count as f64) / 2.0;
+            let y = start + (at as f64 + 0.5) * each - ICON / 2.0;
+            return [left + (width - ICON) / 2.0, y, ICON, ICON];
+        }
         let each = width / IN_DOCK as f64;
         let start = left + (width - each * count as f64) / 2.0;
         let x = start + (at as f64 + 0.5) * each - ICON / 2.0;
         [x, top + (height - ICON) / 2.0, ICON, ICON]
     }
 
+    /// How far something is from the middle of an icon in the dock, along that
+    pub fn dock_way(&self, [left, top, ..]: Area, (x, y): (f64, f64)) -> f64 {
+        match self.is_wide {
+            true => (top + ICON / 2.0 - y).abs(),
+            false => (left + ICON / 2.0 - x).abs(),
+        }
+    }
+
+    /// Whether it is over the dock, or further out
+    pub fn is_over_dock(&self, (x, y): (f64, f64)) -> bool {
+        match self.is_wide {
+            true => x >= self.dock[0],
+            false => y >= self.dock[1],
+        }
+    }
+
     /// Where something would go in the dock, if that had `count`
-    pub fn dock_place(&self, x: f64, count: usize) -> usize {
-        let far = |at: &usize| (self.in_dock(*at, count)[0] + ICON / 2.0 - x).abs();
+    pub fn dock_place(&self, to: (f64, f64), count: usize) -> usize {
+        let far = |at: &usize| self.dock_way(self.in_dock(*at, count), to);
         let nearest = (0..count).min_by(|a, b| far(a).total_cmp(&far(b)));
         nearest.unwrap_or(0)
     }
 
+    /// How many apps of a folder are next to each other
+    fn folder_columns(&self, count: usize) -> usize {
+        if self.is_wide { count.clamp(4, 8) } else { 4 }
+    }
+
     /// What an open folder with so many apps takes, below its name
     pub fn folder(&self, count: usize) -> Area {
-        let width = (self.width - 2.0 * FOLDER_SIDE).min(FOLDER_WIDTH);
-        let rows = count.div_ceil(4).max(1) as f64;
+        let columns = self.folder_columns(count);
+        let most = FOLDER_WIDTH / 4.0 * columns as f64;
+        let width = (self.width - 2.0 * FOLDER_SIDE).min(most);
+        let rows = count.div_ceil(columns).max(1) as f64;
         let height = rows * CELL.1 + 2.0 * FOLDER_PAD;
         let top = ((self.height - height - TITLE) / 2.0 + TITLE).max(TITLE);
         [(self.width - width) / 2.0, top.round(), width, height]
@@ -360,10 +424,11 @@ impl Layout {
     /// Where one of these is on the screen, with its name
     pub fn in_folder(&self, at: usize, count: usize) -> Area {
         let [left, top, width, _] = self.folder(count);
-        let each = (width - 2.0 * FOLDER_PAD) / 4.0;
+        let columns = self.folder_columns(count);
+        let each = (width - 2.0 * FOLDER_PAD) / columns as f64;
         [
-            left + FOLDER_PAD + (at % 4) as f64 * each,
-            top + FOLDER_PAD + (at / 4) as f64 * CELL.1,
+            left + FOLDER_PAD + (at % columns) as f64 * each,
+            top + FOLDER_PAD + (at / columns) as f64 * CELL.1,
             each,
             CELL.1,
         ]
@@ -478,11 +543,34 @@ mod tests {
         let [first, .., last] = [0, 1, 2, 3].map(|i| layout.in_dock(i, 4)[0]);
         assert!((first + ICON / 2.0 + last + ICON / 2.0 - 390.0).abs() < 0.01);
         assert_eq!(layout.in_dock(0, 1)[0] + ICON / 2.0, 195.0);
-        assert_eq!(layout.dock_place(60.0, 4), 0);
-        assert_eq!(layout.dock_place(380.0, 3), 2);
+        assert_eq!(layout.dock_place((60.0, 0.0), 4), 0);
+        assert_eq!(layout.dock_place((380.0, 0.0), 3), 2);
+        assert!(layout.is_over_dock((0.0, 800.0)) && !layout.is_over_dock((380.0, 400.0)));
         let [_, top, _, height] = layout.folder(5);
         assert!(top >= TITLE && height > 2.0 * CELL.1);
         let [x, y, ..] = layout.in_folder(4, 5);
         assert!(x < 60.0 && y > top + CELL.1);
+    }
+
+    #[test]
+    fn a_phone_on_its_side_has_the_dock_at_the_right() {
+        for sides in [[44.0, 28.0, 0.0], [0.0, 28.0, 44.0], [0.0, 28.0, 0.0]] {
+            let layout = Layout::wide((844.0, 390.0), sides);
+            // As many as on a page if it is upright, so nothing gets to another one
+            assert_eq!((layout.columns, layout.rows), (8, 3));
+            assert_eq!(layout.place(0), (sides[0] + 12.0, 36.0));
+            let (x, y) = layout.place(23);
+            let [left, top, width, height] = layout.dock;
+            assert!(x + layout.cell.0 <= left && y + layout.cell.1 <= layout.dots + 0.01);
+            assert!(left + width <= 844.0 - sides[2] && top + height <= 390.0);
+            let [a, b, c, d] = [0, 1, 2, 3].map(|i| layout.in_dock(i, 4)[1]);
+            assert!(top < a && a + ICON < b && b < c && d + ICON < top + height);
+            assert_eq!(layout.dock_place((left, 380.0), 4), 3);
+            assert!(layout.is_over_dock((left, 5.0)) && !layout.is_over_dock((x, 380.0)));
+            // All of a full folder can be seen.
+            let [_, top, width, height] = layout.folder(IN_FOLDER);
+            assert!(top >= TITLE && top + height < 390.0 && width < 844.0);
+            assert_eq!(layout.in_folder(8, 16)[0], layout.in_folder(0, 16)[0]);
+        }
     }
 }

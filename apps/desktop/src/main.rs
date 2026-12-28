@@ -200,6 +200,8 @@ struct Desktop {
     shown: Arc<Mutex<Shown>>,
     /// The space that others need at the edges, by who they are, and on which screen
     reserved: HashMap<String, ([f64; 4], String)>,
+    /// Which of them say that something else is shown instead of files
+    covered_by: Vec<String>,
     opener: Option<String>,
     requests: u64,
     /// The pictures from the web that there are now, by the IDs of their objects, and who has them
@@ -333,6 +335,14 @@ fn make_space_for_icons(sides: &mut [f64; 4], props: &[Prop]) {
     sides[at] = sides[at].max(icons);
 }
 
+/// What a `reserve` has if its owner shows something else on the desktop than files
+const COVERS: &str = "covers-desktop";
+
+/// Whether something says so, and not that it isn't so any more
+fn is_cover(prop: &Prop) -> bool {
+    prop.key() == COVERS && !matches!(prop, Prop::Remove { .. })
+}
+
 impl Desktop {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
@@ -380,6 +390,7 @@ impl Desktop {
             size: (0, 0),
             shown: Arc::default(),
             reserved: HashMap::new(),
+            covered_by: Vec::new(),
             opener: None,
             requests: 0,
             from_web: BTreeMap::new(),
@@ -393,9 +404,21 @@ impl Desktop {
         desktop
     }
 
-    /// On a phone, there is the home screen instead.
+    /// On a phone, there is the home screen instead, and others can have something of their own there.
     fn has_files(&self) -> bool {
-        self.settings["icons"] != "false" && self.host().is_some()
+        self.settings["icons"] != "false" && self.covered_by.is_empty() && self.host().is_some()
+    }
+
+    /// Someone shows something else there from now on, or doesn't any more.
+    fn cover(&mut self, id: &str, is_covered: bool) {
+        if self.covered_by.iter().any(|c| c == id) == is_covered {
+            return;
+        }
+        match is_covered {
+            true => self.covered_by.push(id.to_owned()),
+            false => self.covered_by.retain(|c| c != id),
+        }
+        self.draw_menus();
     }
 
     /// The key of the screen that has files if people want any: the main one, or else the first one that isn't a phone
@@ -901,6 +924,8 @@ impl Desktop {
                     make_space_for_icons(&mut sides, &props);
                     let screen = get(&props, "screen").unwrap_or_default().to_owned();
                     self.reserved.insert(id.to_string(), (sides, screen));
+                    let is_covered = props.iter().any(is_cover);
+                    self.cover(&id, is_covered);
                     self.draw_files();
                 }
                 _ => {}
@@ -916,12 +941,17 @@ impl Desktop {
                         }
                         make_space_for_icons(all, &props);
                     }
+                    if has(&props, COVERS) {
+                        let is_covered = props.iter().any(is_cover);
+                        self.cover(&id, is_covered);
+                    }
                     self.draw_files();
                 }
                 _ => {}
             },
             Command::Destroy { kind, id } if kind == "reserve" => {
                 self.reserved.remove(&*id);
+                self.cover(&id, false);
                 self.draw_files();
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
@@ -1337,6 +1367,14 @@ mod tests {
             out.contains("left-[178px]") && out.contains("bottom-[4px]"),
             "{out}"
         );
+        // The launcher shows apps there, until it doesn't any more.
+        let out = send(&mut desktop, "@reserve l:space covers-desktop");
+        assert!(out.contains("-file-view files"), "{out}");
+        let out = send(&mut desktop, "@reserve l:space ~covers-desktop");
+        assert!(out.contains("+file-view files "), "{out}");
+        send(&mut desktop, "@reserve l:space covers-desktop");
+        let out = send(&mut desktop, "+reserve l:space side=left dock icons=174");
+        assert!(out.contains("+file-view files "), "{out}");
         let out = send(&mut desktop, "!change 0 stacks value=true type=bool");
         assert!(out.contains(" stacks=kind"), "{out}");
         let options = "sort=name descending=false icon-size=64 view=grid";

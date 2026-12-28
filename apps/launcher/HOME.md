@@ -33,6 +33,8 @@ What goes up from the bottom is for the window daemon.
 A folder is named after what its first two apps are, and one can change that at the top of it. It takes 16 apps, and is gone when
 only one is left. Folders can't be in the dock.
 
+If the phone is on its side, the dock is at the right, and the pages have 8 columns and 3 rows instead of 4 and 6, so everything stays on its page.
+
 The files of the desktop aren't there. The wallpaper is, and `byo-desktop` says with `desktop-picture` whether names on it have
 to be dark.
 

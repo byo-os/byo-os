@@ -435,6 +435,7 @@ impl Launcher {
         self.draw_preview(&[], &[], page);
         self.place.has_icons = false;
         self.draw_icons(page);
+        self.leave_desktop(page);
         let place = &mut self.place;
         for number in place.places.keys() {
             page.remove("dock-place", &format!("place-{number}"));
@@ -480,6 +481,9 @@ impl Launcher {
         if self.place.has_icons {
             // Only for files on the desktop
             props.push(val("icons", self.icons_take().to_string()));
+        }
+        if self.covers_desktop() {
+            props.push(flag("covers-desktop"));
         }
         props.extend(self.place.on.prop());
         self.out.batch(|em| em.upsert("reserve", "space", &props));

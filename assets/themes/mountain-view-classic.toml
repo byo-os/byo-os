@@ -14,6 +14,7 @@ window-title = "center"
 window-signs = "arrows"
 sheet-look = "window"
 dock-look = "icons"
+launcher-look = "list"
 # Rounded buttons in a row, each with a small triangle
 menu-bar = "window"
 menu-bar-height = 28

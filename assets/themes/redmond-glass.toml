@@ -15,6 +15,7 @@ window-title = "left"
 window-signs = "strip"
 sheet-look = "window"
 dock-look = "taskbar"
+launcher-look = "two-columns"
 taskbar-height = 40
 # The clock is at the end of the taskbar, and there is nothing at the top.
 panel-look = "taskbar"
@@ -418,6 +419,9 @@ start-button-pressed = "bg-[linear-gradient(to_bottom,#a9cfe8,#5f9fce_48%,#2f76b
 sheet-title = "hidden"
 launcher = "rounded-[7px] backdrop-blur-[2px] bg-raised/92 border border-black/50 edge-[#ffffff99] shadow-xl contrast-more:bg-raised"
 launcher-main = "pr-3"
+launcher-header = "border-b border-black/15"
+launcher-pins = "bg-field"
+launcher-side = "bg-accent/10 border-l border-black/15"
 launcher-item = "py-[3px] rounded-[3px] border border-transparent"
 launcher-item-selected = "bg-linear-to-b from-[#ebf4fe] to-[#cfe4fe] border-[#84acdd] edge-[#ffffff80] inside-fg-normal"
 

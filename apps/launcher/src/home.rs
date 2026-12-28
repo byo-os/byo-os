@@ -5,7 +5,7 @@
 //! go to the next page or search. A mouse is a finger here, too, and so are two fingers on a touchpad, but for pressing.
 
 mod draw;
-mod pages;
+pub mod pages;
 
 use std::time::{Duration, Instant};
 
@@ -301,6 +301,10 @@ impl Launcher {
     fn layout(&self) -> Layout {
         let reserved = self.reserved("top");
         let top = if reserved > 0.0 { reserved } else { STATUS };
+        if self.width > self.height {
+            let sides = [self.reserved("left"), top, self.reserved("right")];
+            return Layout::wide((self.width, self.height), sides);
+        }
         Layout::new((self.width, self.height), top)
     }
 
@@ -389,9 +393,9 @@ impl Launcher {
             });
         }
         if is_in(layout.dock, at.x, at.y) {
-            let i = layout.dock_place(at.x, dock.len());
+            let i = layout.dock_place((at.x, at.y), dock.len());
             let icon = layout.in_dock(i, dock.len());
-            let is_near = (middle(icon).x - at.x).abs() <= ICON;
+            let is_near = layout.dock_way(icon, (at.x, at.y)) <= ICON;
             return Some(Spot {
                 tile: Tile::App(dock.get(i).filter(|_| is_near)?.clone()),
                 row: Row::Dock,
@@ -710,11 +714,12 @@ impl Launcher {
                 }
             }
             None => {
-                let dots = [0.0, layout.dots, self.width, pages::DOTS];
+                let (left, width) = layout.pages;
+                let dots = [left, layout.dots, width, pages::DOTS];
                 if is_in(dots, press.at.x, press.at.y) {
                     let last = self.arranged().0.len().saturating_sub(1);
                     let page = self.home.page;
-                    self.turn_to(match press.at.x < self.width / 2.0 {
+                    self.turn_to(match press.at.x < left + width / 2.0 {
                         true => page.saturating_sub(1),
                         false => (page + 1).min(last),
                     });
@@ -900,10 +905,10 @@ impl Launcher {
         let carried = self.home.carried.as_ref()?;
         let layout = self.layout();
         let is_app = matches!(carried.tile, Tile::App(_));
-        if at.y >= layout.dock[1] {
+        if layout.is_over_dock((at.x, at.y)) {
             let count = carried.dock.len();
             let has_space = is_app && count < IN_DOCK;
-            return has_space.then(|| Target::Dock(layout.dock_place(at.x, count + 1)));
+            return has_space.then(|| Target::Dock(layout.dock_place((at.x, at.y), count + 1)));
         }
         let page = self.home.page;
         let place = layout.nearest(at.x, at.y);
@@ -921,13 +926,17 @@ impl Launcher {
 
     fn carry_home(&mut self, finger: Point, now: Instant) {
         let aim = self.aim(self.carried_middle(finger));
-        let width = self.width;
+        let layout = self.layout();
+        let (left, width) = layout.pages;
+        // The dock may be next to them.
+        let is_in_dock = layout.dock[0] > left + width && layout.is_over_dock((finger.x, finger.y));
         let Some(carried) = &mut self.home.carried else {
             return;
         };
         let by = match finger.x {
-            x if x < EDGE => -1,
-            x if x > width - EDGE => 1,
+            _ if is_in_dock => 0,
+            x if x < left + EDGE => -1,
+            x if x > left + width - EDGE => 1,
             _ => 0,
         };
         if by == 0 {
@@ -1030,7 +1039,7 @@ impl Launcher {
     }
 
     /// What two apps have in common, for the name of a folder with them
-    fn folder_name(&self, one: &str, other: &str) -> String {
+    pub fn folder_name(&self, one: &str, other: &str) -> String {
         let has = |app: &str, wanted: &[&str]| {
             let categories = self.app(app).map_or("", |a| text(a, "categories"));
             categories.split_whitespace().any(|c| wanted.contains(&c))
