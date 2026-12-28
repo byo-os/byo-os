@@ -50,6 +50,12 @@ By default, everything that belongs to all apps changes by itself:
 A finger that moves right from the left edge of the screen goes back, wherever the finger is on that edge. That is the `!back` of the innermost
 [`navigation-view`](controls/CONTROLS.md#navigation) that can. If there is none, nothing happens: it never leaves the app.
 
+## With a mouse or a touchpad
+
+In a window on a computer, the mouse does what a finger does: dragging scrolls, also websites, and holding the button opens the context menu. Two fingers on a
+touchpad do so as well, but press nothing: they move the pages of the home screen, pull it down to search, move the cards of the open apps, and push one up to close it. A wheel goes from one page or card to the next. Apps that move something with fingers
+by themselves get both with `byo_kit::scrolls`.
+
 ## Sidebars as tabs
 
 A sidebar with few entries is better at the bottom of a phone, where the thumb is:

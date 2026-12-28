@@ -7,6 +7,7 @@ use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::number;
 use byo_kit::split::{self, Panes};
+use byo_kit::titles;
 
 use crate::agents::{Agent, Entry};
 use crate::asks;
@@ -271,6 +272,8 @@ pub fn all(app: &mut App, page: &mut Page) {
 /// What is about one chat
 fn rest(app: &mut App, panes: Panes, page: &mut Page) {
     let has_one = app.chat().is_some();
+    let path = [titles::path(app.chat().map(|c| c.folder.as_path()))];
+    app.view.keep("app-window", "w", &path, page);
     let bar = split::with_toggle(bar(app), panes);
     app.view.bar.update_in("toolbar", "bar-top", bar, page);
     talk(app, page);
@@ -313,27 +316,15 @@ fn bar(app: &App) -> Vec<Part> {
     if app.is_narrow() && chat.is_some() {
         all.push(icon("back", "sf:chevron.left fd:go-previous", "Back"));
     }
-    all.push(Part::new("toolbar-item", "title", |id, page| {
-        let props = [
-            val("label", "Title"),
-            val("min-width", "120"),
-            flag("flexible"),
-            flag("always"),
-        ];
-        page.put_with("toolbar-item", id, &props, |page| {
-            page.view("heading", "flex-1 min-w-0 flex-col pl-1", |page| {
-                let Some(chat) = chat else {
-                    return;
-                };
-                let class = "text-sm font-semibold text-fg truncate w-full";
-                page.text("heading-name", chat.name(), class);
-                let folder = words::reveal(&paths::show(&chat.folder));
-                let place = format!("{} in {folder}", app.agent_name(&chat.agent));
-                let class = "text-xs text-fg-muted truncate w-full";
-                page.text("heading-place", &place, class);
-            });
-        });
-    }));
+    // Its icon is that of the folder where the agent works.
+    all.push(match chat {
+        Some(chat) => {
+            let folder = words::reveal(&paths::show(&chat.folder));
+            let place = format!("{} in {folder}", app.agent_name(&chat.agent));
+            titles::item("w", Some(&chat.folder), chat.name(), &place)
+        }
+        None => titles::item("w", None, "", ""),
+    });
     if let Some(chat) = chat {
         if chat.state == State::Working {
             all.push(icon("stop", "sf:stop.fill fd:process-stop", "Stop"));

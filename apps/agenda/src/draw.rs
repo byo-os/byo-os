@@ -116,7 +116,9 @@ pub fn window(page: &mut Page) {
                     ];
                     page.put("toolbar", "bar-top", &bar);
                     let stage = [
-                        val("class", "relative w-full flex-1 min-h-0 overflow-clip skin-document"),
+                        val("class", "relative w-full flex-1 min-h-0 overflow-clip rounded-b-concentric skin-document"),
+                        // Days with a color of their own, and what is scrolled, would stick out at the round corners.
+                        val("clip-corners", "true"),
                         val("events", "resize"),
                     ];
                     page.put("view", "stage", &stage);

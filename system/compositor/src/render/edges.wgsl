@@ -62,9 +62,11 @@ fn look(start: vec2<f32>, end: vec2<f32>, soft: f32, in: VertexOutput) -> vec4<f
     let below = pattern(start - border.xy, end - border.zw, border, soft, in);
     let depth_of_all = f32(edges.ring_count) * edges.width;
     // They are inside of the border. One that is wider than all of them has them at its outside, like a frame,
-    // and so has one of 3 lines or more, however many rings there are.
+    // and so has one of 3 lines or more, however many rings there are. Then they are at the outside of its narrower
+    // sides, too, or they wouldn't meet where these end.
     let is_frame = border > vec4<f32>(min(depth_of_all, 2.5 * edges.width));
-    let around = select(border, vec4<f32>(0.0), is_frame);
+    let has_frame = any(border > vec4<f32>(2.5 * edges.width));
+    let around = select(border, vec4<f32>(0.0), is_frame | vec4<bool>(has_frame));
     let from_start = start - around.xy;
     let from_end = end - around.zw;
     let first = min(from_start.x, from_start.y);

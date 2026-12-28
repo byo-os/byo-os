@@ -5,26 +5,38 @@
 //! how far inside of it a corner is, along the closer of the two edges. So everything in a list
 //! with a padding is as round as the first and the last item. It depends on the layout, so it is
 //! done after that, and also right if borders, paddings or anything else in between changes.
+//!
+//! With `clip-corners`, they are there to cut something off where the container ends. So only those
+//! are round that are in its corners, and one below a title bar has square ones at its top.
 
 use bevy::prelude::*;
 use bevy::ui::{OverflowAxis, UiGlobalTransform};
 
-/// Which corners: top left, top right, bottom right, bottom left
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Concentric([bool; 4]);
+pub struct Concentric {
+    /// Which corners: top left, top right, bottom right, bottom left
+    corners: [bool; 4],
+    /// What is in it is cut off there.
+    cuts: bool,
+}
 
-pub fn mark(commands: &mut Commands, entity: Entity, corners: [bool; 4]) {
+pub fn mark(commands: &mut Commands, entity: Entity, corners: [bool; 4], cuts: bool) {
     if corners == [false; 4] {
         commands.entity(entity).remove::<Concentric>();
     } else {
-        commands.entity(entity).insert(Concentric(corners));
+        commands.entity(entity).insert(Concentric { corners, cuts });
     }
 }
 
 /// How round a corner is that is `inset` from the edges of something with this `radius`
-fn radius_inside(radius: f32, inset: Vec2) -> f32 {
+fn radius_inside(radius: f32, inset: Vec2, cuts: bool) -> f32 {
+    let inset = match cuts {
+        // At an edge, but away from the corner, there is nothing to cut off.
+        true => inset.max_element(),
+        false => inset.min_element(),
+    };
     // One that sticks out isn't any rounder.
-    (radius - inset.min_element().max(0.0)).max(0.0)
+    (radius - inset.max(0.0)).max(0.0)
 }
 
 type Around<'a> = (&'a ComputedNode, &'a UiGlobalTransform, &'a Node);
@@ -36,16 +48,17 @@ pub fn round_corners(
     parents: Query<&ChildOf>,
 ) {
     // What is outside comes first, as others can be in something that is concentric itself.
-    let depth = |(entity, corners): (Entity, &Concentric)| {
-        (parents.iter_ancestors(entity).count(), entity, corners.0)
+    let depth = |(entity, marked): (Entity, &Concentric)| {
+        let depth = parents.iter_ancestors(entity).count();
+        (depth, entity, marked.corners, marked.cuts)
     };
     let mut marked: Vec<_> = marked.iter().map(depth).collect();
     marked.sort_unstable();
-    for (_, entity, corners) in marked {
+    for (_, entity, corners, cuts) in marked {
         let Ok(own) = nodes.get(entity) else {
             continue;
         };
-        let Some(found) = find_radii(own, entity, &nodes, &parents) else {
+        let Some(found) = find_radii(own, (entity, cuts), &nodes, &parents) else {
             continue;
         };
         let (mut node, ..) = nodes.get_mut(entity).expect("it was there");
@@ -67,7 +80,7 @@ pub fn round_corners(
 /// The radii that fit the closest container that is rounded, in physical pixels
 fn find_radii(
     (own, transform, _): Around,
-    entity: Entity,
+    (entity, cuts): (Entity, bool),
     nodes: &Query<(&mut ComputedNode, &UiGlobalTransform, &Node)>,
     parents: &Query<&ChildOf>,
 ) -> Option<[f32; 4]> {
@@ -102,7 +115,7 @@ fn find_radii(
             Vec2::new(start.x, end.y),
         ];
         return Some(std::array::from_fn(|i| {
-            radius_inside(radii[i].min_element(), insets[i])
+            radius_inside(radii[i].min_element(), insets[i], cuts)
         }));
     }
     None
@@ -114,9 +127,15 @@ mod tests {
 
     #[test]
     fn insets() {
-        assert_eq!(radius_inside(16.0, Vec2::new(4.0, 4.0)), 12.0);
-        assert_eq!(radius_inside(16.0, Vec2::new(4.0, 100.0)), 12.0);
-        assert_eq!(radius_inside(16.0, Vec2::new(20.0, 100.0)), 0.0);
-        assert_eq!(radius_inside(16.0, Vec2::new(-4.0, 0.0)), 16.0);
+        let radius = |x, y| radius_inside(16.0, Vec2::new(x, y), false);
+        assert_eq!(radius(4.0, 4.0), 12.0);
+        assert_eq!(radius(4.0, 100.0), 12.0);
+        assert_eq!(radius(20.0, 100.0), 0.0);
+        assert_eq!(radius(-4.0, 0.0), 16.0);
+        // What cuts something off only does so in the corner itself.
+        let radius = |x, y| radius_inside(16.0, Vec2::new(x, y), true);
+        assert_eq!(radius(0.0, 0.0), 16.0);
+        assert_eq!(radius(4.0, 4.0), 12.0);
+        assert_eq!(radius(0.0, 100.0), 0.0);
     }
 }

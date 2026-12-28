@@ -28,6 +28,7 @@ window-frame-width = 4
 window-frame-top = 2
 window-frame-bottom = 8
 window-animation = "title"
+window-zoom = "fill"
 menu-bar = "window"
 menu-bar-height = 24
 panel-look = "taskbar"

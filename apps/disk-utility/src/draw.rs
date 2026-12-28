@@ -1,11 +1,14 @@
 //! What the window looks like.
 
+use std::path::Path;
+
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::split::{self, Panes};
+use byo_kit::titles;
 
 use super::{APP, App, Ask, Kind, Row, Running, Sheet};
 use crate::guard::What;
@@ -115,6 +118,9 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_page = app.is_looking || app.is_empty();
     let panes = Panes::of(!is_narrow || !has_page, !is_narrow || has_page);
     split::show(page, panes);
+    let path = app.volume().and_then(|v| v.mounts.first());
+    let path = titles::path(path.map(Path::new));
+    patch(app, "app-window", "w", vec![path], page);
     side(app, page);
     // While it slides away, it stays as it was.
     if panes != Panes::Sidebar {
@@ -213,9 +219,11 @@ fn bar(app: &App) -> Vec<Part> {
     if app.is_narrow() && !app.is_empty() {
         all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
     }
-    all.push(Part::new("toolbar-space", "space", |id, page| {
-        page.put("toolbar-space", id, &[flag("flexible")]);
-    }));
+    // The first one is where it is, the others show parts of it or the same again.
+    let volume = app.volume().filter(|_| app.trouble.is_none());
+    let path = volume.and_then(|v| v.mounts.first()).map(Path::new);
+    let title = volume.map_or(String::new(), |v| name(v.title()));
+    all.push(titles::item("w", path, &title, ""));
     let locked = app.volume().is_some_and(|v| v.lock == Lock::Locked);
     all.push(match (locked, app.is_mounted()) {
         (true, _) => button("unlock", "sf:lock.open fd:changes-allow", "Unlock"),

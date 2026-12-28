@@ -532,6 +532,19 @@ const WIDGETS: &[(&str, &str)] = &[
         "popover",
         "rounded-menu border border-line-faint bg-raised shadow-xl",
     ),
+    // Small panels that people can move, such as the one with what a word means. Themes with frames around windows have
+    // the same around these, with their title bar.
+    (
+        "floating-panel",
+        "rounded-menu border border-line-faint bg-raised shadow-xl",
+    ),
+    ("floating-panel-content", ""),
+    ("floating-panel-title", ""),
+    ("floating-panel-label", "text-fg-muted"),
+    ("floating-panel-close", "rounded-full"),
+    ("floating-panel-close-hover", "bg-hover"),
+    ("floating-panel-close-pressed", "bg-highlight"),
+    ("floating-panel-sign", "bg-fg-muted"),
     ("menu-bar", "bg-surface"),
     ("menu-bar-item", "rounded"),
     ("menu-bar-item-active", "bg-control"),
@@ -657,7 +670,8 @@ const WINDOWS: &[(&str, &str)] = &[
          backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
          dark:film-40 ripple shadow-xl",
     ),
-    ("switcher-item", "rounded-concentric"),
+    // All are the same, however far a row is from the edge: 26 less the padding.
+    ("switcher-item", "rounded-[14px]"),
     ("switcher-item-active", "bg-highlight"),
     ("switcher-text", "text-xs text-fg-muted"),
     ("switcher-text-active", "text-fg"),

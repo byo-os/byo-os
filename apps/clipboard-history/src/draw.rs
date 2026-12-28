@@ -161,8 +161,8 @@ fn bar(app: &App) -> Vec<Part> {
     all.push(icon("copy", "sf:doc.on.doc fd:edit-copy", "Copy", is_none));
     all.push(share::button("do-share", !is_none));
     let (sign, label) = match app.settings.is_paused {
-        true => ("sf:play fd:media-playback-start", "Resume"),
-        false => ("sf:pause fd:media-playback-pause", "Pause"),
+        true => ("sf:play.fill fd:media-playback-start", "Resume"),
+        false => ("sf:pause.fill fd:media-playback-pause", "Pause"),
     };
     all.push(icon("pause", sign, label, false));
     all.push(icon(

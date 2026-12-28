@@ -54,6 +54,20 @@ impl<F: Fn() -> String> Test<F> {
         (self.take)()
     }
 
+    /// What a touchpad or a wheel does. `more` is what the event says besides where the pointer is.
+    fn scroll(&mut self, more: &str, after: u64) -> String {
+        self.wait(after);
+        let event = format!("!scroll 0 home client-x=200 client-y=400 seat=c:s {more}");
+        for command in parse(&event).unwrap() {
+            if let Command::Event { props, .. } = command {
+                let handled = self.launcher.home_event("scroll", "home", &props, self.now);
+                assert_eq!(handled, Some(true));
+            }
+        }
+        self.launcher.draw();
+        (self.take)()
+    }
+
     /// Time goes by. What happened then is part of what comes next.
     fn wait(&mut self, ms: u64) {
         let until = self.now + Duration::from_millis(ms);
@@ -193,6 +207,64 @@ fn pages_follow_the_finger() {
     assert!(t.launcher.home.dragged(2) > -120.0);
     t.finger("pointerup", (100.0, 500.0), 200);
     assert_eq!(t.launcher.home.page, 1);
+}
+
+#[test]
+fn a_touchpad_moves_pages_as_a_finger_does() {
+    let mut t = start();
+    t.scroll("phase=move", 0);
+    let out = t.scroll("delta-x=-50 delta-y=2 phase=move", 16);
+    has(&out, "@view home-pages translate-x=-50.0 transition=none");
+    t.scroll("delta-x=-10 phase=move", 16);
+    // Not far, but fast
+    let out = t.scroll("phase=end", 8);
+    has(&out, "translate-x=-390.0");
+    has(&out, "velocity(-");
+    // Our spring does that already.
+    let out = t.scroll("delta-x=-300 phase=momentum", 8);
+    assert!(!out.contains("home-pages"), "{out}");
+    assert_eq!(t.launcher.home.page, 1);
+
+    // Fingers that only rest catch it, and open nothing.
+    t.scroll("phase=move", 40);
+    let shift = t.launcher.home.press.as_ref().unwrap().shift;
+    assert!(shift > MOVES && shift < 390.0, "{shift}");
+    let out = t.scroll("phase=end", 300);
+    assert!(!out.contains("?launch"), "{out}");
+    assert!(t.launcher.home.press.is_none());
+
+    // One on the screen counts more.
+    t.scroll("delta-x=60 phase=move", 900);
+    t.finger("pointerdown", (300.0, 500.0), 10);
+    t.scroll("phase=end", 10);
+    assert!(
+        t.launcher
+            .home
+            .press
+            .as_ref()
+            .is_some_and(|p| !p.is_touchpad)
+    );
+    t.finger("pointerup", (300.0, 500.0), 700);
+
+    t.scroll("delta-y=90 phase=move", 900);
+    let out = t.scroll("phase=end", 200);
+    has(&out, "+view screen order=-790 ");
+}
+
+#[test]
+fn a_wheel_goes_from_page_to_page() {
+    let mut t = start();
+    let out = t.scroll("delta-y=-20", 0);
+    has(&out, "translate-x=-390.0");
+    assert_eq!(t.launcher.home.page, 1);
+    // There is no other one.
+    t.scroll("delta-y=-20", 900);
+    assert_eq!(t.launcher.home.page, 1);
+    t.scroll("delta-y=20", 900);
+    assert_eq!(t.launcher.home.page, 0);
+    // It is for the pages, not for the search.
+    let out = t.scroll("delta-y=20", 900);
+    assert!(!out.contains("+view screen"), "{out}");
 }
 
 #[test]

@@ -696,7 +696,8 @@ pub fn reconcile_views(
         };
         style_node(&resolved, computed, &mut active, &mut style);
         let corners = resolved.border_radius.as_ref().map(|r| r.concentric);
-        concentric::mark(&mut commands, entity, corners.unwrap_or_default());
+        let cuts = resolved.clip_corners == Some(true);
+        concentric::mark(&mut commands, entity, corners.unwrap_or_default(), cuts);
         edges::mark(&mut commands, entity, &resolved, old_edges);
         images::mark(
             &mut commands,

@@ -76,3 +76,5 @@ clock)
 
 For the symbols (`symbols/Nudge`), with names as in SF Symbols: `ipad`, `iphone`, `macmini.fill`, `applewatch`,
 `airpods`, `homepod.fill`. And `bluetooth` (its rune), which SF Symbols doesn't have; we show `wave.3.right`.
+- `bookmark`, `bookmark.fill`, and the same with `.circle`, `.square` and `.slash`: a **ribbon** with a notch at the bottom, as an outline and in one color, as
+  `stop` and `stop.fill` are. Now it is a paper one with a flower, and the same for both, so Browser shows a star instead.

@@ -75,11 +75,23 @@ fn clicks_in_the_dock() {
         &t.send("@application apps:a ~starting running"),
         "bg-accent",
     );
-    has(&t.send(&click), ".minimize x:1 seat=c:s");
+    // One uses it already, so it stays as it is.
+    let is_quiet = |out: String| !out.contains(".minimize") && !out.contains(".activate");
+    assert!(is_quiet(t.send(&click)));
     t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 minimized");
     has(&t.send(&click), ".activate x:1");
-    t.send("+window-info w:2 window=x:2 app-id=org.x.alpha order=2 active");
-    has(&t.send(&click), ".activate x:1");
+    t.send("+window-info w:2 window=x:2 app-id=org.x.alpha order=4 active space=1");
+    assert!(is_quiet(t.send(&click)));
+    // All of its windows come to the front, if another one is between them. The active one stays in front.
+    t.send("+window-info w:3 window=x:3 app-id=org.x.alpha order=2 space=1");
+    assert!(is_quiet(t.send(&click)));
+    t.send("+window-info w:4 window=x:4 app-id=beta order=3 space=1");
+    // Not one that is in another space
+    t.send("+window-info w:5 window=x:5 app-id=org.x.alpha order=1 space=2");
+    let out = t.send(&click);
+    let at = |id: &str| out.find(&format!(".activate {id} seat=c:s"));
+    assert!(at("x:3").is_some() && at("x:3") < at("x:2"), "{out}");
+    assert!(at("x:1").is_none() && at("x:5").is_none(), "{out}");
     let middle = format!("!auxclick 0 app-{a} button=1");
     has(&t.send(&middle), "?launch 1 apps:a new");
 }

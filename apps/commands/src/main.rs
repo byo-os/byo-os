@@ -129,7 +129,7 @@ impl Commands {
         if depth > 8 {
             return;
         }
-        for item in bar::items(&self.tree, menu) {
+        for item in bar::items_beside_app(&self.tree, menu) {
             let label = text(item, "label");
             if text(item, "type") == "separator" || is(item, "disabled") || label.is_empty() {
                 continue;
@@ -484,5 +484,23 @@ mod tests {
             out.contains("!activate 0 menus:edit-copy seat=c:s"),
             "{out}"
         );
+    }
+
+    #[test]
+    fn settings_are_found_once() {
+        let (out, _) = test_out();
+        let mut commands = Commands::new(out);
+        let menus = "+window-info w:i window=a:w active
+            +menu a:bar window=w {
+                +menu-item a:file label=File {
+                    +menu-item a:s label=Settings… shortcut='Ctrl+,'
+                }
+            }
+            +menu m:app window=a:w standard=app label=Notes {
+                +menu-item m:app-start-0 label=Settings… standard=settings
+            }";
+        commands.update(parse(menus).unwrap());
+        let ids: Vec<_> = commands.entries().into_iter().map(|e| e.id).collect();
+        assert_eq!(ids, ["m:app-start-0"]);
     }
 }

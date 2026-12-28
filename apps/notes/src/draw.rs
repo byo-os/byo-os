@@ -9,10 +9,11 @@ use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
+use byo_kit::titles;
 
 use super::{APP, Format, Notes, Open, Place, Row, Step};
 use crate::store::Note;
-use crate::{names, words};
+use crate::{names, note, words};
 
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;
@@ -240,6 +241,8 @@ fn navigation(notes: Option<&Notes>) -> [Prop; 6] {
 
 impl Drawn {
     pub fn update(&mut self, notes: &Notes, page: &mut Page) {
+        let path = notes.open.as_ref().map(|open| open.path.as_path());
+        self.patch("app-window", "w", &[titles::path(path)], page);
         self.patch("navigation-view", "nav", &navigation(Some(notes)), page);
         let panes = match notes.is_stepping() {
             true => Panes::of(notes.step == Step::Folders, notes.step != Step::Folders),
@@ -433,7 +436,16 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
         folder,
         delete,
         share,
-        space("space-start"),
+        match &notes.open {
+            Some(open) => {
+                let title = match note::title(&open.content.rich) {
+                    title if title.is_empty() => names::NOTHING.to_owned(),
+                    title => title,
+                };
+                titles::item("w", Some(&open.path), &title, "")
+            }
+            None => space("space-start"),
+        },
         button(
             "styles",
             "sf:textformat fd:preferences-desktop-font",

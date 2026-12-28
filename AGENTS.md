@@ -752,6 +752,9 @@ See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 A dialog about one window is a `sheet` of it, which hangs below its toolbar, or is a window or box of its own if the theme wants that
 (`sheet-look`). Apps don't have to know, but have to take `!close` like Cancel.
 
+Small panels next to something, such as a selected word, are a `floating-panel` with an `anchor` (in Rust, `byo_kit::floating`). People can move them,
+and they look like small windows of the theme. Don't draw your own.
+
 What windows go to is a dock, a taskbar with a button for each, or icons on the desktop for those that are minimized (`style` in the domain `dock`, or `dock-look` of the theme). The first two have
 live previews of windows. See [`apps/launcher/TASKBAR.md`](apps/launcher/TASKBAR.md). With `panel-look=taskbar` of the theme, `byo-panel` is at the end of the
 taskbar instead of the top of the screen, in a view that the launcher's `status-area` names, see [`DESKTOP.md`](services/DESKTOP.md#the-end-of-a-taskbar). Any view can show another one with
@@ -878,7 +881,8 @@ itself. If you change what an app can do, change its page, too. See [`apps/help/
 Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` gets things over HTTPS (with `curl`, limits, and only from hosts
 that may be asked; `Fetch` is for tests), `files::store` and `files::write` replace a file as a whole, `folders::config`, `data` and `cache` say
 where files of programs are, `uri::encode_part` is for parts of addresses, `trash` moves files to the trash and back, and
-`formats::count` and `clock` write “3 items” and “1:02:03”.
+`formats::count` and `clock` write “3 items” and “1:02:03”. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
+checks words, `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something.
 
 ### Small apps
 
@@ -1049,7 +1053,7 @@ with a `font-well`, which opens the `font-dialog`: one panel for each app, or a 
 
 ### Input methods
 
-`byo-input` has input methods for Korean, Japanese and Chinese, which people choose in the settings. `libs/conversion` finds
+`byo-input` has input methods for Korean, Japanese and Chinese, and U.S. International with accents, which people choose in the settings. `libs/conversion` finds
 words for what was typed. Its dictionaries are a download of their own. See
 [`services/input/INPUT_METHODS.md`](services/input/INPUT_METHODS.md).
 

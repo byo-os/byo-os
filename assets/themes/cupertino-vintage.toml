@@ -21,6 +21,7 @@ window-box-width = 5
 window-button-width = 11
 window-button-height = 11
 window-animation = "outlines"
+window-zoom = "fit"
 scroll-bars = "always"
 overscroll = "off"
 scroll-arrows = "ends"

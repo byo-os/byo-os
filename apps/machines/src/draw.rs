@@ -5,6 +5,7 @@ use byo_kit::alert::Alert;
 use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::split::{self, Panes};
+use byo_kit::titles;
 use byo_kit::{context as popup, form};
 
 use super::{APP, App, Ask, Draft, Entry, Kind, Phase, Sheet};
@@ -143,6 +144,8 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
+    let path = titles::path(app.entry().map(|e| e.folder.as_path()));
+    patch(app, "app-window", "w", vec![path], page);
     if is_at_side(app) {
         app.drawn.stage.update("stage", Vec::new(), page);
     }
@@ -188,9 +191,9 @@ fn text(id: &str, text: &str, class: &str) -> Part {
 /// The label of what starts a machine, or stops it for a moment
 fn toggle(app: &App) -> (&'static str, &'static str) {
     match app.run().map(|r| r.phase) {
-        None => ("Start", "sf:play fd:media-playback-start"),
-        Some(Phase::Paused) => ("Resume", "sf:play fd:media-playback-start"),
-        Some(_) => ("Pause", "sf:pause fd:media-playback-pause"),
+        None => ("Start", "sf:play.fill fd:media-playback-start"),
+        Some(Phase::Paused) => ("Resume", "sf:play.fill fd:media-playback-start"),
+        Some(_) => ("Pause", "sf:pause.fill fd:media-playback-pause"),
     }
 }
 
@@ -206,9 +209,11 @@ fn bar(app: &App) -> Vec<Part> {
     if app.is_narrow() && app.entry().is_some() {
         all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
     }
-    all.push(Part::new("toolbar-space", "space", |id, page| {
-        page.put("toolbar-space", id, &[flag("flexible")]);
-    }));
+    let (path, name) = match app.entry() {
+        Some(entry) => (Some(entry.folder.as_path()), entry.name()),
+        None => (None, String::new()),
+    };
+    all.push(titles::item("w", path, &name, ""));
     let (label, icon) = toggle(app);
     let shown = match app.shows_details {
         true => ("sf:display fd:video-display", "Show Screen"),

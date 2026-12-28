@@ -80,7 +80,7 @@ again if it can. Text that wasn't sent is in `state` objects, so it survives a c
 
 ## Settings
 
-*File › Settings…* (Ctrl+,), in the [domain](../../services/settings/SETTINGS.md) `agents`:
+*Settings…* (Ctrl+,), in the [domain](../../services/settings/SETTINGS.md) `agents`:
 
 | Key | Without it | |
 |---|---|---|

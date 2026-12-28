@@ -5,11 +5,11 @@ Decide what apps can use, and lock the screen when you are away.
 
 ## What apps have to ask for
 
-Apps that aren’t part of BYO/OS ask before they use your calendars, contacts, mail or passwords, record the screen, or control other apps. To change an answer, open [Privacy and Security](byo-settings:privacy), and turn the permission on or off.
+Apps that aren’t part of BYO/OS ask before they use your calendars, contacts, mail or passwords, record the screen, or control other apps. To change an answer, open [Privacy and Security](byo-settings:privacy), select the permission, and turn it on or off for the app. The page of an app in [Apps](byo-settings:programs) has all of its permissions.
 
 ## Apps in a sandbox
 
-An app in a sandbox can’t access your files or the internet unless you allow it. The page [Privacy and Security](byo-settings:privacy) shows which apps have one.
+An app in a sandbox can’t access your files or the internet unless you allow it. To see which apps have one, open [Privacy and Security](byo-settings:privacy) and select Sandboxes.
 
 ## What goes over the internet
 

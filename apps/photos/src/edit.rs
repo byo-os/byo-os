@@ -9,9 +9,10 @@ use byo_kit::form;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, number};
+use byo_kit::titles;
 
 use crate::crop::{self, Handle, Rect, SHAPES};
-use crate::draw::{button, title, tool};
+use crate::draw::{button, tool};
 use crate::library::File;
 use crate::look::{Crop, FILTERS, Recipe, STEEPEST, VALUES, Values};
 use crate::painter::{self, Canvas, Loaded, News, Wish};
@@ -369,7 +370,7 @@ pub fn tools(editor: &Editor) -> Vec<Part> {
     let mut revert = Vec::new();
     flag_if(&mut revert, "disabled", editor.recipe.is_nothing());
     vec![
-        title(&name, ""),
+        titles::item("w", Some(&editor.file), &name, ""),
         tool("start-over", "", "Revert to Original", &revert),
         tool("cancel", "", "Cancel", &[flag("always")]),
         tool("done", "", "Done", &done),

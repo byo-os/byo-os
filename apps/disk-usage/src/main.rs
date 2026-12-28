@@ -26,12 +26,12 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::alert::Alert;
-use byo_kit::context;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::trash;
+use byo_kit::{context, titles};
 
 use history::{History, Moved};
 use kinds::{COUNT, Kind};
@@ -104,6 +104,8 @@ struct Table {
 /// What was drawn last, so that only what is different is sent
 #[derive(Default)]
 struct Drawn {
+    /// The folder that the window is about
+    path: Option<PathBuf>,
     page: Option<(bool, View)>,
     bar: Parts,
     menus: Parts,
@@ -169,6 +171,8 @@ struct App {
     released: u64,
     is_painting: bool,
     is_due: bool,
+    /// Where the pointer is on the map, in logical pixels
+    pointer: Option<(f32, f32)>,
     hovered: Option<Hovered>,
     /// Where the arrow keys go on from, as something without a place of its own can be chosen
     cursor: Option<Rect>,
@@ -180,6 +184,11 @@ struct App {
     copied: Option<(String, String)>,
     next: u64,
     drawn: Drawn,
+}
+
+/// Where on the map an event is, in logical pixels
+fn place_of(props: &[Prop]) -> Option<(f32, f32)> {
+    Some((number(props, "x")? as f32, number(props, "y")? as f32))
 }
 
 impl App {
@@ -221,6 +230,7 @@ impl App {
             released: 0,
             is_painting: false,
             is_due: false,
+            pointer: None,
             hovered: None,
             cursor: None,
             history: History::default(),
@@ -530,7 +540,6 @@ impl App {
     fn show_picture(&mut self, picture: Picture) {
         self.frame += 1;
         self.cursor = None;
-        self.hovered = None;
         self.set_kinds(picture.kinds);
         let mut page = Page::new(());
         page.put("buffer", "tiles", &picture.canvas.props(self.frame));
@@ -554,6 +563,8 @@ impl App {
             Some(old) => self.old.push((old.frame, old.canvas)),
             None => {}
         }
+        // The pointer is still there, and something else may be below it now.
+        self.hovered = self.pointer.and_then(|at| self.below(at));
         self.draw();
     }
 
@@ -573,11 +584,15 @@ impl App {
         self.picture.as_ref().filter(|p| p.epoch == self.epoch)
     }
 
-    /// What is at a place of the map, in logical pixels
+    /// What an event of the map is about
     fn at(&self, props: &[Prop]) -> Option<Hovered> {
+        self.below(place_of(props)?)
+    }
+
+    /// What is at a place of the map, in logical pixels
+    fn below(&self, (x, y): (f32, f32)) -> Option<Hovered> {
         let shown = self.current()?;
         let scale = shown.wish.scale;
-        let (x, y) = (number(props, "x")? as f32, number(props, "y")? as f32);
         let tile = shown.map.hit(x * scale, y * scale)?;
         Some(Hovered {
             node: tile.node,
@@ -1014,6 +1029,11 @@ impl App {
         drawn.bar.update_in("toolbar", "bar-top", bar, &mut page);
         let menus = draw::menus(self, state);
         drawn.menus.update_in("menu", "bar", menus, &mut page);
+        let path = state.map(|state| state.tree.path(self.zoom));
+        if path != drawn.path {
+            page.patch("app-window", "w", &[titles::path(path.as_deref())]);
+            drawn.path = path;
+        }
         let shown = (state.is_some(), self.view);
         if drawn.page.replace(shown) != Some(shown) {
             draw::show(shown.0, shown.1, &mut page);
@@ -1134,8 +1154,14 @@ impl App {
                     self.repaint();
                 }
             }
-            "pointermove" => self.hover(self.at(props)),
-            "pointerleave" => self.hover(None),
+            "pointermove" => {
+                self.pointer = place_of(props);
+                self.hover(self.at(props));
+            }
+            "pointerleave" => {
+                self.pointer = None;
+                self.hover(None);
+            }
             "pointerdown" => {
                 self.page(|page| page.focus("map", seat));
                 let found = self.at(props);

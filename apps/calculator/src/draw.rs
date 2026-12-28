@@ -110,7 +110,7 @@ fn fit(app: &mut App, page: &mut Page) {
             // what programmers have.
             let wide = (app.size.0 - 16.0) / columns as f64;
             let others = match mode {
-                Mode::Programmer => 470.0,
+                Mode::Programmer => 508.0,
                 _ => 230.0,
             };
             let space = (app.size.1 - others) / rows.len() as f64;
@@ -311,10 +311,16 @@ fn display(app: &App) -> Vec<Part> {
             },
         );
     });
-    let largest = if device::is_phone() { 72.0 } else { 32.0 };
+    // Programmers have a lot between the number and the keys.
+    let is_low = calculator.mode == Mode::Programmer;
+    let (largest, high) = match (device::is_phone(), is_low) {
+        (false, _) => (32.0, "h-9"),
+        (true, false) => (72.0, "h-20"),
+        (true, true) => (44.0, "h-12"),
+    };
     let main = Part::new("view", "result-row", |id, page| {
-        let row = "w-full h-9 phone:h-20 flex-col items-end justify-center overflow-clip";
-        page.view(id, row, |page| {
+        let row = format!("w-full {high} flex-col items-end justify-center overflow-clip");
+        page.view(id, &row, |page| {
             let is_binary = calculator.mode == Mode::Programmer && calculator.base == Base::Binary;
             let (start, end) = match is_binary && !display.is_error {
                 true => two_lines(&display.main),

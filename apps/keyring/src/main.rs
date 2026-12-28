@@ -8,6 +8,7 @@ mod settings;
 
 use std::collections::HashMap;
 use std::io;
+use std::path::Path;
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
@@ -38,7 +39,15 @@ struct Vault {
     id: String,
     label: String,
     order: f64,
+    /// The file that it is in
+    path: String,
     is_locked: bool,
+}
+
+impl Vault {
+    fn file(&self) -> Option<&Path> {
+        (!self.path.is_empty()).then(|| Path::new(&self.path))
+    }
 }
 
 /// One in the list
@@ -768,6 +777,7 @@ impl Keyring {
             id: v.id.rsplit(':').next().unwrap_or_default().to_owned(),
             label: text(v, "label").to_owned(),
             order: text(v, "order").parse().unwrap_or(0.0),
+            path: text(v, "path").to_owned(),
             is_locked: is(v, "locked"),
         });
         self.vaults = vaults.collect();

@@ -7,8 +7,9 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
+use byo_kit::titles;
 
-use super::{APP, Details, Entry, Form, Keyring};
+use super::{APP, Details, Entry, Form, Keyring, Vault};
 
 /// Narrower windows have either the list or what is in one.
 pub const NARROW: f64 = 620.0;
@@ -128,6 +129,8 @@ pub fn all(keyring: &mut Keyring, page: &mut Page) {
     let panes = Panes::of(has_side, is_locked || !is_narrow || has_one);
     split::show(page, panes);
     split::allow_back(page, !is_locked && keyring.form.is_none());
+    let path = titles::path(keyring.current().and_then(Vault::file));
+    page.patch("app-window", "w", &[path]);
     let bar = split::with_toggle(bar(keyring), panes);
     keyring.bar.update_in("toolbar", "bar-top", bar, page);
     let side = side(keyring);
@@ -168,9 +171,9 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    let space = Part::new("toolbar-space", "space", |id, page| {
-        page.put("toolbar-space", id, &[flag("flexible")]);
-    });
+    let vault = keyring.current();
+    let label = vault.map_or("", |v| &v.label);
+    let title = titles::item("w", vault.and_then(Vault::file), label, "");
     let is_locked = keyring.is_locked();
     let mut all = Vec::new();
     if keyring.is_narrow() && keyring.chosen.is_some() && keyring.form.is_none() {
@@ -181,7 +184,7 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
             false,
         ));
     }
-    all.push(space);
+    all.push(title);
     if keyring.form.is_some() {
         // They are below, too, but not everyone wants to scroll there.
         all.push(button("cancel", "Cancel", "default", false));

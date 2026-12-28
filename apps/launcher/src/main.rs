@@ -817,6 +817,35 @@ impl Launcher {
             .batch(|em| em.message(message, text(info, "window"), &props));
     }
 
+    /// Bring all windows of the app with the active one to the front, unless they are there already. Those that are
+    /// minimized or in another space stay there.
+    fn bring_forward(&self, item: &Item, active: &String, seat: Option<&str>) {
+        let order = |w: &Object| text(w, "order").parse::<i64>().unwrap_or(0);
+        let here = self.tree.get(active).map_or("", |w| text(w, "space"));
+        let is_near = |w: &Object| !is(w, "minimized") && text(w, "space") == here;
+        // From the back to the front
+        let its = item.windows.iter().filter_map(|w| self.tree.get(w));
+        let its: Vec<&Object> = its.filter(|w| is_near(w)).collect();
+        let Some(last) = its.iter().map(|w| order(w)).min() else {
+            return;
+        };
+        let all = self.tree.objects_of_type("window-info");
+        let is_between = |w: &&Object| {
+            let is_other = !its.iter().any(|own| own.id == w.id);
+            // Dialogs belong to their window.
+            is_other && is_near(w) && text(w, "parent").is_empty() && !is(w, "unlisted")
+        };
+        if !all.iter().any(|w| is_between(w) && order(w) > last) {
+            return;
+        }
+        // The active one stays that, as it is the last.
+        let others = its.iter().filter(|w| w.id != *active);
+        for window in others {
+            self.tell_window("activate", &window.id, seat);
+        }
+        self.tell_window("activate", active, seat);
+    }
+
     /// Someone has clicked on something in the dock.
     fn use_item(&mut self, item: &Item, seat: Option<&str>) {
         let is_active = |w: &&String| self.tree.get(w).is_some_and(|w| is(w, "active"));
@@ -825,6 +854,8 @@ impl Launcher {
             (Some(active), _) if self.is_desktop_shown() => {
                 self.tell_window("activate", active, seat);
             }
+            // One who sees the window already doesn't want to lose it. Only the buttons of a taskbar are switches.
+            (Some(active), _) if self.place.is_dock() => self.bring_forward(item, active, seat),
             (Some(active), _) if item.windows.len() == 1 => {
                 self.tell_window("minimize", active, seat);
             }

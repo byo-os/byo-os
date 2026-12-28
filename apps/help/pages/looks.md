@@ -15,9 +15,19 @@ A theme changes how windows, buttons and menus look. To choose one:
 2. Choose a picture, or use the arrow keys. Everything changes at once.
 3. Choose Done.
 
+Many themes also recommend other settings, such as a taskbar instead of the dock, or menus in windows. These stay as they are until you decide:
+
+- **Match Theme** changes all of them to what the theme recommends.
+- **Customize…** shows them in one place, with what the theme recommends for each.
+- **Keep Current Settings** changes nothing else.
+
+To do this later, choose Match Settings to Theme… next to “Theme”.
+
 Most themes have several color schemes. Choose one in the menu next to “Color scheme”, or choose Customize… to make your own. The accent color marks what is selected.
 
 To change how windows open, close and are minimized, choose another option next to “Window animations” in [Appearance](byo-settings:looks).
+
+If you don’t like a change, choose Undo in the Edit menu of Settings, or press ⌘Z.
 
 ## Wallpaper
 

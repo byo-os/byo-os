@@ -59,7 +59,7 @@ fn frame(page: &mut Page) {
     let props = [
         val("order", ORDER),
         val("class", format!("{ALL} overflow-hidden")),
-        val("events", "resize, pointerdown"),
+        val("events", "resize, pointerdown, scroll"),
         val("touch-action", "none"),
     ];
     let inside = format!("{ALL} {STILL}");

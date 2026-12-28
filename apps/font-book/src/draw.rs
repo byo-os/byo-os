@@ -5,6 +5,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
+use byo_kit::titles;
 
 use super::fonts::{Details, Family, Style, quoted, script_name, scripts_of};
 use super::texts::{self, Reading, sample};
@@ -225,6 +226,7 @@ pub fn all(book: &mut Book, page: &mut Page) {
 
     let panes = Panes::of(has_side, true);
     split::show(page, panes);
+    page.patch("app-window", "w", &[titles::path(book.file())]);
     // The kinds of fonts aren't a step of their own.
     split::allow_back(page, false);
     let class = match (is_narrow, has_side) {
@@ -316,9 +318,8 @@ fn bar(book: &Book) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    let space = Part::new("toolbar-space", "space", |id, page| {
-        page.put("toolbar-space", id, &[flag("flexible")]);
-    });
+    let family = book.details.as_ref().map_or("", |d| &d.family);
+    let title = titles::item("w", book.file(), family, "");
     let mut all = Vec::new();
     if !book.has_list() {
         all.push(icon("back", "sf:chevron.left fd:go-previous", "Back"));
@@ -344,7 +345,7 @@ fn bar(book: &Book) -> Vec<Part> {
             });
         }));
     }
-    all.push(space);
+    all.push(title);
     let is_disabled = book.details.as_ref().is_some_and(|d| d.is_disabled);
     all.push(match is_disabled {
         true => icon("toggle", "sf:eye fd:view-visible", "Enable"),

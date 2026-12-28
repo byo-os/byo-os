@@ -9,6 +9,18 @@ Arrange windows next to each other, and spread them over several spaces.
 - To resize a window, drag an edge or a corner. Hold ⇧ to keep the proportions, or ⌥ to resize from the middle.
 - Edges snap to other windows and to the edges of the screen. To prevent this, hold ⌘ while you drag.
 
+## Move small panels
+
+The dictionary, writing tools, characters, clipboard history, dictation and the controls for speaking open in small panels. To move one, drag its title bar or its background. The dictionary, characters and clipboard history close when you press something next to them, but stay open once you have moved them. To close a panel, press its close button.
+
+## Use the full screen
+
+- To have a window fill the whole screen, press its green button. The window gets a space of its own.
+- To leave the full screen, move the pointer to the top of the screen, and press the green button again. Or press ⌃⌘F.
+- To maximize the window instead, hold ⌥ while you press the button, or press the title bar twice.
+
+To choose what the button does, open “Maximize button” in [Appearance](byo-settings:looks).
+
 ## Fill a part of the screen
 
 | Keys | Position |
@@ -19,6 +31,13 @@ Arrange windows next to each other, and spread them over several spaces.
 | ⌃⌥E, ⌃⌥T | Left or right two thirds |
 | ⌃⌥C | Center |
 | ⌃⌥⌫ | The previous size |
+
+## Use the icon of a file in the title
+
+The title of a window about a file or folder has its icon.
+
+- To copy the file, hold its icon for a moment, then drag it to a folder. You can also drag it to another app.
+- To see the folders that it’s in, press its icon or name with the second button, or hold ⌘ while you press it.
 
 ## Switch between windows
 

@@ -2,7 +2,7 @@
 
 A bar all along an edge of the screen with a button for each window, instead of the dock. It is another way to draw what
 `byo-launcher` knows anyway, so everything else is the same: the menu with all apps, folders, the order of apps that are kept
-there, and dropping files. People choose it with “Style” in Settings › Dock and Menu Bar.
+there, and dropping files. People choose it with “Style” in Settings › Desktop and Dock › Dock and Menu Bar.
 On a phone, there is neither, but a [home screen](HOME.md).
 
 From its start to its end, it has:
@@ -10,7 +10,7 @@ From its start to its end, it has:
 - the button for all apps, which opens the same menu as in the dock
 - the apps that are kept in the dock, as small icons
 - a button for each window. All are equally long, and get shorter if there are many. A click shows a window, or minimizes the active
-  one, and the middle button closes it. They can be dragged, and new ones come after those of the same app.
+  one (in the dock, the icon of the active app only brings all of its windows to the front), and the middle button closes it. They can be dragged, and new ones come after those of the same app.
 - folders, and a button that shows the desktop
 
 If there isn't enough space, windows of an app share a button, those of the app with the most windows first. If there still isn't, there

@@ -193,7 +193,7 @@ fn bar(has_one: bool) -> Vec<Part> {
         space(),
         button(
             "open",
-            "sf:play fd:media-playback-start",
+            "sf:play.fill fd:media-playback-start",
             "Connect",
             has_one,
         ),

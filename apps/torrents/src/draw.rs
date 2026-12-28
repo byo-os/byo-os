@@ -6,6 +6,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
+use byo_kit::titles;
 
 use super::{APP, App, Engine, Sheet, Tab};
 use crate::model::{Details, Filter, Torrent, percent, size, speed};
@@ -149,6 +150,9 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
+    let path = app.torrent().and_then(App::path_of);
+    let path = titles::path(path.as_deref());
+    patch(app, "app-window", "w", vec![path], page);
     let parts = side(app);
     app.drawn.side.update("side-top", parts, page);
     list(app, page);
@@ -191,9 +195,9 @@ fn bar(app: &App) -> Vec<Part> {
             false,
         ));
     }
-    all.push(Part::new("toolbar-space", "space", |id, page| {
-        page.put("toolbar-space", id, &[flag("flexible")]);
-    }));
+    let path = one.and_then(App::path_of);
+    let name = one.map_or(String::new(), |t| cut(&shown(&t.name), 200));
+    all.push(titles::item("w", path.as_deref(), &name, ""));
     let runs = app.engine == Engine::Runs;
     all.push(button("add", "sf:plus fd:list-add", "Open Torrent", !runs));
     all.push(button(
@@ -203,10 +207,15 @@ fn bar(app: &App) -> Vec<Part> {
         !runs,
     ));
     all.push(match one.is_some_and(Torrent::is_active) {
-        true => button("toggle", "sf:pause fd:media-playback-pause", "Pause", false),
+        true => button(
+            "toggle",
+            "sf:pause.fill fd:media-playback-pause",
+            "Pause",
+            false,
+        ),
         false => button(
             "toggle",
-            "sf:play fd:media-playback-start",
+            "sf:play.fill fd:media-playback-start",
             "Resume",
             one.is_none(),
         ),

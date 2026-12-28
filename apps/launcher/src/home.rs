@@ -2,7 +2,7 @@
 //! It is always behind the windows. See `HOME.md`.
 //!
 //! All fingers go to one view, and what they are on is found by where it is, as the same finger can press an app, move it,
-//! go to the next page or search. A mouse is a finger here, too.
+//! go to the next page or search. A mouse is a finger here, too, and so are two fingers on a touchpad, but for pressing.
 
 mod draw;
 mod pages;
@@ -14,6 +14,7 @@ use byo_kit::motion::{Point, SOFT, STARTS, Track, is_far, lands, rubber};
 use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::scrolls::{Scroll, Wheel};
 
 use crate::place::Area;
 use crate::{Does, Launcher, is, local, text};
@@ -104,6 +105,8 @@ struct Press {
     holds_at: Option<Instant>,
     /// How far the pages were from their place when it came
     shift: f64,
+    /// Fingers on a touchpad, which scroll, but press nothing
+    is_touchpad: bool,
 }
 
 /// Pages that go on by themselves: how far they were from their place then, and how fast
@@ -160,6 +163,7 @@ pub struct Home {
     dock_size: Option<usize>,
     page: usize,
     press: Option<Press>,
+    wheel: Wheel,
     slide: Option<Slide>,
     carried: Option<Carried>,
     landing: Option<Landing>,
@@ -435,6 +439,7 @@ impl Launcher {
             ("change", NAME) => self.rename_folder(value),
             ("input", NAME) => {}
             ("pointerdown", VIEW) => return Some(self.press_home(props, now)),
+            ("scroll", VIEW) => self.scroll_home(props, now),
             ("pointermove", VIEW) if self.is_pressing(props) => self.move_press(props, now),
             ("pointerup", VIEW) if self.is_pressing(props) => {
                 self.move_press(props, now);
@@ -450,13 +455,16 @@ impl Launcher {
 
     fn is_pressing(&self, props: &[Prop]) -> bool {
         let press = self.home.press.as_ref();
-        press.is_some_and(|p| p.seat.as_deref() == get(props, "seat"))
+        press.is_some_and(|p| !p.is_touchpad && p.seat.as_deref() == get(props, "seat"))
     }
 
     fn press_home(&mut self, props: &[Prop], now: Instant) -> bool {
         let at = point(props, self.place.on.corner);
         let seat = get(props, "seat").map(str::to_owned);
         self.home.landing = None;
+        if self.home.press.as_ref().is_some_and(|p| p.is_touchpad) {
+            self.cancel_press(now);
+        }
         match get(props, "button").unwrap_or("0") {
             "0" if self.home.press.is_none() => {}
             "2" => {
@@ -475,10 +483,8 @@ impl Launcher {
                 return false;
             }
         }
-        // What moves is stopped, and goes on with the finger.
-        let shift = self.home.offset(now);
-        self.home.slide = None;
-        let is_moving = shift.abs() > MOVES;
+        let shift = self.catch_pages(now);
+        let is_moving = shift != 0.0;
         let on = self.spot(at).filter(|_| !is_moving);
         let mut track = Track::default();
         track.add(now, at);
@@ -490,14 +496,91 @@ impl Launcher {
             way: if is_moving { Way::Sideways } else { Way::Open },
             holds_at: on.is_some().then(|| now + HOLD),
             on,
-            shift: if is_moving { shift } else { 0.0 },
+            shift,
+            is_touchpad: false,
         });
         self.captures = true;
         true
     }
 
+    /// What moves is stopped, and goes on with the finger. Returns how far it is from its place, if that is worth it.
+    fn catch_pages(&mut self, now: Instant) -> f64 {
+        let shift = self.home.offset(now);
+        self.home.slide = None;
+        if shift.abs() > MOVES { shift } else { 0.0 }
+    }
+
+    /// Two fingers on a touchpad move what one on the screen does. A wheel goes from page to page.
+    fn scroll_home(&mut self, props: &[Prop], now: Instant) {
+        let seat = get(props, "seat");
+        let is_other = |p: &Press| !p.is_touchpad || p.seat.as_deref() != seat;
+        if self.home.press.as_ref().is_some_and(is_other) {
+            return;
+        }
+        match Scroll::of(props) {
+            Scroll::Move(by) => {
+                if self.home.press.is_none() {
+                    self.put_touchpad(point(props, self.place.on.corner), seat, now);
+                }
+                let at = self.home.press.as_ref().map_or(by, |p| Point {
+                    x: p.at.x + by.x,
+                    y: p.at.y + by.y,
+                });
+                self.move_press_to(at, now);
+            }
+            Scroll::End => self.release_press(now),
+            Scroll::Momentum => {}
+            Scroll::Turn(by) if self.home.folder.is_none() => {
+                let step = self.home.wheel.turn(by, now);
+                self.step_home(step, now);
+            }
+            Scroll::Turn(_) => {}
+        }
+    }
+
+    fn put_touchpad(&mut self, at: Point, seat: Option<&str>, now: Instant) {
+        self.home.landing = None;
+        let shift = self.catch_pages(now);
+        let mut track = Track::default();
+        track.add(now, at);
+        self.home.press = Some(Press {
+            seat: seat.map(str::to_owned),
+            from: at,
+            at,
+            track,
+            way: if shift != 0.0 {
+                Way::Sideways
+            } else {
+                Way::Open
+            },
+            on: None,
+            holds_at: None,
+            shift,
+            is_touchpad: true,
+        });
+    }
+
+    /// Go to the page after this one, or before it, as if someone had moved them there.
+    fn step_home(&mut self, step: isize, now: Instant) {
+        let last = self.arranged().0.len().saturating_sub(1);
+        let old = self.home.page;
+        let new = old.saturating_add_signed(step).min(last);
+        if new != old {
+            let offset = self.home.offset(now) + (new as f64 - old as f64) * self.width;
+            self.home.page = new;
+            self.home.slide = Some(Slide {
+                since: now,
+                offset,
+                speed: 0.0,
+            });
+        }
+    }
+
     fn move_press(&mut self, props: &[Prop], now: Instant) {
-        let to = point(props, self.place.on.corner);
+        self.move_press_to(point(props, self.place.on.corner), now);
+    }
+
+    fn move_press_to(&mut self, to: Point, now: Instant) {
         let is_in_folder = self.home.folder.is_some();
         let Some(press) = &mut self.home.press else {
             return;
@@ -530,12 +613,12 @@ impl Launcher {
         let speed = press.track.speed(now);
         let seat = press.seat.as_deref();
         match press.way {
-            Way::Open => self.tap(&press, seat),
+            Way::Open if !press.is_touchpad => self.tap(&press, seat),
             Way::Sideways => self.settle_pages(x, speed.x, count, now),
             Way::Down if lands(press.at.y - press.from.y, speed.y) >= SEARCHES => {
                 self.open(true, seat);
             }
-            Way::Down | Way::Held | Way::Nowhere => {}
+            Way::Open | Way::Down | Way::Held | Way::Nowhere => {}
         }
     }
 

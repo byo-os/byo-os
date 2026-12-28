@@ -184,6 +184,10 @@ fn what_is_chosen_is_chosen_everywhere() {
             .count(),
         0
     );
+    // The line below the map is as high without a text, or the map would have another size each time.
+    let out = t.send("!pointerleave 0 map");
+    has_all(&out, &["-view mark-hovered", "h-[14.4px]"]);
+    t.send(&format!("!pointermove 2 map {place}"));
     let out = t.send(&format!("!pointerdown 0 map {place} button=0"));
     let film = t.find("big/film.mp4");
     assert_eq!(t.app.chosen, Some(film));
@@ -214,8 +218,32 @@ fn what_is_chosen_is_chosen_everywhere() {
 }
 
 #[test]
+fn hovering_paints_nothing() {
+    let (mut t, _) = Test::scanned("hover");
+    let frame = t.app.frame;
+    for (i, path) in ["song.mp3", "big/film.mp4"].iter().enumerate() {
+        let out = t.send(&format!("!pointermove {i} map {}", t.place(path)));
+        has_all(&out, &["mark-hovered"]);
+        for part in ["+buffer", "map-picture", "label0", "list-item"] {
+            assert!(!out.contains(part), "{part}: {out}");
+        }
+    }
+    assert!(t.orders.try_recv().is_err() && t.app.frame == frame);
+    // With a new picture, the pointer is still where it was.
+    t.app.repaint();
+    t.paint();
+    let film = t.find("big/film.mp4");
+    assert_eq!(t.app.hovered.map(|h| h.node), Some(film));
+}
+
+#[test]
 fn zooming() {
-    let (mut t, _) = Test::scanned("zoom");
+    let (mut t, out) = Test::scanned("zoom");
+    let path = t.folder.0.display();
+    has_all(
+        &out,
+        &["+document-title document window=w", &format!("{path}")],
+    );
     let big = t.find("big");
     assert!(!t.app.act("out", "") && !t.app.act("in", ""));
     t.send("!open 0 list index=1");

@@ -332,6 +332,16 @@ first can't do now goes to the next one.
 An item with `type=items` stands for all items of the menu or item that `from` names, without those that are `standard`. This is how
 those of the app get into the menus of `byo-menus`. Whoever shows menus uses `byo_kit::bar::items` for it.
 
+### Settings, Quit and About
+
+These are in the menu with the name of the app, which `byo-menus` makes from the actions of its `.desktop` file. Apps have Settings in File,
+too, for desktops with menus in windows, where nobody sees a menu of the app. They say so with `standard`, which is `settings`, `quit` or
+`about` in any menu (`byo_kit::bar::standard`). Items with the keys `Ctrl+,` and `Ctrl+Q` count as well.
+
+Each is only shown once: whoever shows menus next to that of the app gets their items from `byo_kit::bar::items_beside_app`, which leaves out
+what that has. `byo-popups` does this for all menus, unless a popup has the flag `app-items`, as those of `byo-windows` do. The keys always go
+to the app.
+
 ### The menu of the computer
 
 Whoever has a menu for the computer itself, such as the panel, makes a `system-menu`. `menu` is the `menu` with its items, which

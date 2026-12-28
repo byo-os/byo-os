@@ -24,6 +24,9 @@ byo-disk-usage --scan       # shows the volumes
 - Files that share their data (clones on APFS, reflinks) count fully for each of them, as systems don't say what is shared. So sums
   can be larger than the volume.
 
+What is below the pointer is only an outline on the map, and a text in a line that is as high without one: if the map got another size,
+all files would get another place, and something else would be below the pointer.
+
 What was scanned isn't watched. “Scan Selected Folder Again” (`refresh`) reads only that folder.
 
 ## How it works

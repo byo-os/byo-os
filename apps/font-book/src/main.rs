@@ -510,6 +510,14 @@ impl Book {
         self.ask("remove", &family, Asked::Removed(name, is_redo));
     }
 
+    /// The file of the style that is shown
+    fn file(&self) -> Option<&Path> {
+        let own = self.current_style().map(|s| &s.path);
+        let file = own.filter(|p| !p.is_empty());
+        let file = file.or_else(|| self.details.as_ref().map(|d| &d.file));
+        file.filter(|p| !p.is_empty()).map(Path::new)
+    }
+
     /// The files of all styles of what is shown
     fn share(&self, seat: &str) {
         let Some(details) = &self.details else {

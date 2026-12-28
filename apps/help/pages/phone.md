@@ -36,6 +36,7 @@ Swipe up on the clock, and enter your password. For large keys with only digits,
 ## Use apps
 
 - To open a context menu, touch and hold an item.
+- To select text on a website, touch and hold a word, and move your finger to select more.
 - To see actions for an item in a list, swipe it to the side.
 - To close a panel that came from below, pull it down.
 - For everything that doesn’t fit into the toolbar, choose the “…” button.
@@ -44,8 +45,11 @@ Some apps show their sections as tabs at the bottom. To change this, open [Apps]
 
 ## Type
 
-The keyboard appears when you select a text field. See [Keyboard shortcuts](help:keyboard). To change its layout or size, open [Keyboard](byo-settings:keys) in Settings.
+The keyboard appears when you select a text field. See [Keyboard shortcuts](help:keyboard). To change its layout or size, open [On-Screen Keyboard](byo-settings:screen-keys) in Settings.
 
 ## Use a small computer as a phone
 
 Whether the computer is a phone depends on the size of the screen. To choose this yourself, open [Display](byo-settings:display) in Settings, and choose a device.
+
+With a mouse, drag instead of swiping, and hold the button instead of touching and holding. On a trackpad, you can also swipe with two fingers on the home screen and between open apps.
+Swipe up on an app there to close it.

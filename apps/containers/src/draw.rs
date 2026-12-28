@@ -373,12 +373,12 @@ fn bar(app: &App) -> Vec<Part> {
             });
         }));
     }
-    let play = "sf:play fd:media-playback-start";
+    let play = "sf:play.fill fd:media-playback-start";
     let trash = button("delete", "sf:trash fd:edit-delete", "Delete");
     match app.page {
         Which::Containers => {
             all.push(match app.picked().is_up() {
-                true => button("toggle", "sf:stop fd:media-playback-stop", "Stop"),
+                true => button("toggle", "sf:stop.fill fd:media-playback-stop", "Stop"),
                 false => button("toggle", play, "Start"),
             });
             all.push(button(

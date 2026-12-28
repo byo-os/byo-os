@@ -18,6 +18,7 @@ window-frame-width = 6
 window-button-width = 13
 window-button-height = 13
 window-animation = "outlines"
+window-zoom = "fit"
 scroll-bars = "always"
 overscroll = "off"
 scroll-arrows = "together"

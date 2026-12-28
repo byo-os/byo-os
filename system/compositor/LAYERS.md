@@ -35,7 +35,7 @@ has one is drawn like a nested layer.
 | `glass`, `glass-tint`, `glass-lines`, `glass-shadow` | `glass`, `glass-60`, `glass-tint-titlebar/45`, `glass-lines-50`, `glass-shadow-[18px]` | a pane of [glass](#glass) |
 | `emerge` | `emerge-0` | how much of it has come out of a slot at its top, bent like paper: 0 to 1 |
 | `emerge-flat` | | with `true`, it isn't bent on the way, and keeps its width |
-| `clip-corners` | | with `true`, what is in it is cut off where its round corners are. `overflow-clip` alone only cuts off a rectangle |
+| `clip-corners` | | with `true`, what is in it is cut off where its round corners are. `overflow-clip` alone only cuts off a rectangle. With `rounded-concentric`, only those corners are round that are in a corner of what is around it. It is drawn on its own as long as it has this, so have it only while something in it moves, if that is enough |
 | `drop-shadow` | | a shadow of what is drawn, whatever its shape: `0 10px 20px rgba(0,0,0,0.5)` |
 | `outline` | | with a `drop-shadow`, lines that follow the same shape |
 

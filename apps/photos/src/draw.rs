@@ -7,7 +7,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
-use byo_kit::{form, share, split};
+use byo_kit::{form, share, split, titles};
 
 use crate::library::{Group, LEVELS, Level};
 use crate::scan::{Photo, name_of};
@@ -241,6 +241,8 @@ fn navigation(app: Option<&App>) -> [Prop; 9] {
 
 impl Drawn {
     pub fn update(&mut self, app: &App, page: &mut Page) {
+        let path = [titles::path(app.one_photo().map(|p| &*p.path))];
+        self.patch("app-window", "w", &path, page);
         self.patch("navigation-view", "nav", &navigation(Some(app)), page);
         self.toolbar(app, page);
         let class = match app.is_bare && app.one.is_some() && app.editor.is_none() {
@@ -473,7 +475,7 @@ fn tools_of_one(app: &App) -> Vec<Part> {
     let detail = photo.taken.strftime("%H:%M").to_string();
     let mut all = vec![
         tool("back", BACK, "Back", &[flag("always")]),
-        title(&words::day(photo.taken), &detail),
+        titles::item("w", Some(&photo.path), &words::day(photo.taken), &detail),
         usual(app, "previous", BACK, "Previous"),
         usual(app, "next", FORWARD, "Next"),
         usual(app, "edit", CHANGED, "Edit"),

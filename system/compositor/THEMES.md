@@ -74,7 +74,7 @@ As classes, they can have the colors of the palette. `_` is a space:
   has its half of the corner.
 - They take no space, and are over the background and below what is inside. There are up to 8.
 - They are inside of a `border`. If that is wider than all of them, or at least 3 px, they are at its outside instead, as on the frame of
-  a window. There can be more of them than such a frame is wide.
+  a window, and with one side of at least 3 px, also at the others. There can be more of them than such a frame is wide.
 - They follow round corners, also those of a circle. The light comes from the top left there, too: half of the corners at the top right
   and the bottom left has the first color, and the other half the second one.
 

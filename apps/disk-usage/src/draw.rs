@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
-use byo_kit::{device, split, types};
+use byo_kit::{device, split, titles, types};
 
 use crate::kinds::Kind;
 use crate::layout::{Look, Rect};
@@ -275,18 +275,8 @@ pub fn bar(app: &App, state: Option<&State>) -> Vec<Part> {
         }
         None => ("Disk Usage".to_owned(), String::new()),
     };
-    let title = Part::new("toolbar-item", "title", |id, page| {
-        let props = [val("label", "Title"), flag("flexible"), flag("always")];
-        page.put_with("toolbar-item", id, &props, |page| {
-            page.view("title-both", "min-w-0 flex-col", |page| {
-                let class = "text-sm font-semibold text-fg truncate";
-                page.text("title-name", &title, class);
-                if !detail.is_empty() {
-                    page.text("title-detail", &detail, "text-xs text-fg-muted truncate");
-                }
-            });
-        });
-    });
+    let path = state.map(|state| state.tree.path(app.zoom));
+    let title = titles::item("w", path.as_deref(), &title, &detail);
     let Some(state) = state else {
         return vec![title, button("folder", FOLDER, &[])];
     };
@@ -604,7 +594,8 @@ pub fn kinds(app: &App, chosen: Option<Kind>) -> Vec<Part> {
     items.collect()
 }
 
-/// The line at the bottom
+/// The line at the bottom. It is as high without any text, or the map would get another size, and with that another
+/// picture, whenever the pointer comes to something or leaves it.
 pub fn foot(app: &App, state: &State) -> Vec<Part> {
     let tree = &state.tree;
     let what = app.hovered.map(|h| (h.node, h.look));
@@ -621,7 +612,8 @@ pub fn foot(app: &App, state: &State) -> Vec<Part> {
         None => (String::new(), String::new()),
     };
     vec![Part::new("view", "status", |id, page| {
-        let class = "w-full flex-row items-center gap-3 skin-status-field";
+        // As high as a line of `text-xs`
+        let class = "w-full h-[14.4px] flex-row items-center gap-3 skin-status-field";
         page.view(id, class, |page| {
             let class = "flex-1 min-w-0 text-xs text-fg-muted truncate";
             page.text("status-path", &path, class);
@@ -714,6 +706,7 @@ pub fn look(name: &str, path: &str, is_new: bool, page: &mut Page) {
     if is_new {
         let window = [
             val("title", name),
+            val("path", path),
             val("app-id", APP),
             val("parent", "w"),
             val("width", "720"),
@@ -733,7 +726,11 @@ pub fn look(name: &str, path: &str, is_new: bool, page: &mut Page) {
             page.put("view", "look-body", &body);
         });
     } else {
-        page.patch("app-window", "look", &[val("title", name)]);
+        page.patch(
+            "app-window",
+            "look",
+            &[val("title", name), val("path", path)],
+        );
     }
     page.patch_with("view", "look-body", |page| {
         let preview = [

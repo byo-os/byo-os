@@ -106,6 +106,11 @@ That needs Xvfb, xdotool, ImageMagick and Vulkan (Mesa has a driver without a gr
 
 How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
 
+`window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
+`menu-bar-style`, `panel-look`, `dock-look`, `dock-side` and `desktop-look` are only what the theme recommends. If people choose it in Settings,
+these stay as they were, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
+So a theme has to look right without them, too, such as with a dock instead of a taskbar. All others belong to the look, and always count.
+
 | Key | Values |
 |---|---|
 | `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
@@ -139,7 +144,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `window-box-width` | 1 to 8 pixels, if the frame is wider or narrower around dialogs without a title bar (`sheet-look=box`) |
 | `window-frame-corners` | what shows where the frame can be resized to both sides: `plain`, `notches` (lines across it) or `arms` (two bars at each corner), with the skin `window-frame-mark` |
 | `window-animation` | how windows open, close, and are minimized: `zoom` (they fade, and get a little larger), `fade`, `glass` (they fade and tilt a bit, and go down to the taskbar), `outlines` (which fly between icons and windows), `minimize-outlines` (only to where they are minimized), `title` (only the title bar flies to the taskbar and back) or `none` (nothing moves). See [there](../../services/windows/WINDOWS.md#as-themes-want-it) |
-| `window-zoom` | what the zoom button does: `fit` the window to its content, or `fill` the screen |
+| `window-zoom` | what the button for the size does: `full` (the full screen, as without a theme), `fill` the screen (maximize), or `fit` the window to its content. A theme in the manner of a system with another button should say so |
 | `scroll-bars` | `overlay`, or `always`, with their own space while there is something to scroll |
 | `scroll-bar-side` | `right` or `left`, for those that are always visible |
 | `overscroll` | `on`: one can scroll a bit further than the ends, and it comes back. With `off`, it stops there |
@@ -410,7 +415,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-ticks` below it, with one `slider-tick` for each step, `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
 | One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-front` (around the selected one, which is 2 px into its page, or 1 with `mb-px`) `tab-label` `tab-label-hover` `tab-label-selected` |
 | Tabs at the bottom of a phone | `bottom-bar` `bottom-bar-item` `bottom-bar-item-selected` |
-| Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged`. Next to a toolbar, unless `tab-look` is `folder`: `document-tab-bubble` `document-tab-bubble-solid` (behind the active one) `document-tab-bubble-item` `document-tab-bubble-hover` `document-tab-bubble-dragged`. Their buttons are `bubble`, and have no own ones |
+| Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged` (also the small picture of a window that a dragged tab becomes, so `rounded-full` would look odd). Next to a toolbar, unless `tab-look` is `folder`: `document-tab-bubble` `document-tab-bubble-solid` (behind the active one) `document-tab-bubble-item` `document-tab-bubble-hover` `document-tab-bubble-dragged`. Their buttons are `bubble`, and have no own ones |
 | Lists | `list` `list-header` `list-header-cell` `list-header-cell-selected` (the one that the list is sorted by) `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
 | The sign at the start of a row that opens it | `row-sign` `row-sign-open` `row-sign-minus` `row-sign-plus` (the lines in it, for a box as in Windows 98) |
 | Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected`. The last of each are also there when the list doesn’t have the focus, so white text belongs into `list-selected`, as `inside-fg-white` |
@@ -420,7 +425,8 @@ its line, and the settings show the first one. The rest of the file counts.
 | Buttons in notifications | `card-button` `card-button-label` |
 | Pictures to choose from, such as themes in Settings | `picture` `picture-chosen` |
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
-| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which can be `hidden` if there is a title bar) `popover` `floating` (small bars over everything, such as what is read aloud) `floating-list` (suggestions below a field) `prompt` (a question over a page of the browser) |
+| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which can be `hidden` if there is a title bar) `popover` `floating` (small bars over what is in a window) `floating-list` (suggestions below a field) `prompt` (a question over a page of the browser) |
+| Small panels that people can move, such as the dictionary and the writing tools, unless windows have a frame | `floating-panel` `floating-panel-content` `floating-panel-title` (the bar at the top) `floating-panel-label` (its text) `floating-panel-close` `floating-panel-close-hover` `floating-panel-close-pressed` `floating-panel-sign` (the cross). With `window-signs`, they have the frame, title bar and close button of windows instead, but a bit smaller, and `window-content` behind what is in them |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `pulldown` `pulldown-active` (its titles, on top of `menu-bar-item`) `pulldown-sign` (after each of them) `panel-corner` (on top of `menu-bar`) |
 | Dock and launcher | `dock` `dock-item` `launcher` `launcher-main` (around the list of apps, for space next to it) `launcher-item` `launcher-item-selected` (kinds of apps in it) |

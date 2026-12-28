@@ -20,6 +20,7 @@ window-button-width = 14
 window-button-height = 14
 window-frame-width = 5
 window-animation = "none"
+window-zoom = "fit"
 menu-bar = "window"
 # 20 with its lines
 menu-bar-height = 20

@@ -19,6 +19,8 @@ byo-settings write appearance device phone
 | … onto another icon | makes a folder once that gets larger, or puts it into one |
 | … to the dock, or out of it | up to four are there |
 
+Two fingers on a touchpad move the pages, too, and pull down. A wheel goes from page to page.
+
 What goes up from the bottom is for the window daemon.
 
 A folder is named after what its first two apps are, and one can change that at the top of it. It takes 16 apps, and is gone when

@@ -25,6 +25,8 @@ window-button-height = 15
 window-frame-width = 4
 window-frame-corners = "arms"
 window-animation = "minimize-outlines"
+# There is no button for it, but two presses on the title do that.
+window-zoom = "fill"
 scroll-bars = "always"
 overscroll = "off"
 scroll-arrows = "thumb"

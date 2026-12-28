@@ -105,6 +105,8 @@ that the space between the two is as wide around the corner as it is along the e
   `border-radius=concentric` or `border-radius="concentric(6) 0 0 concentric(6)"`.
 - It isn't for what touches the edges, such as rows of a list without a padding. They get the whole
   radius then, each of them. Use `overflow-clip` on the container for those.
+- With [`clip-corners`](LAYERS.md#effects), it is for cutting off what sticks out where the container ends, so a corner that
+  only touches an edge stays square: below a title bar, both at the top, and next to a sidebar, also the one at the bottom left.
 
 CSS has nothing like it yet, but there is a [proposal](https://github.com/w3c/csswg-drafts/issues/7707).
 SwiftUI has it as `concentric(minimum:)`.
