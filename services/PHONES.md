@@ -42,7 +42,7 @@ By default, everything that belongs to all apps changes by itself:
   objects, so whatever uses `h-control`, `h-item` and so on follows.
 - **Toolbars** have only what fits, and the rest in a menu with the same icons, as in a narrow window. If all of it fits, there is no button for that. A second toolbar of a window with `place=bottom` is at the bottom there.
 - **Sheets, dialogs and alerts** come from below.
-- **The menus of the app**, such as File and Edit, are in what one pulls down from its name in the [status bar](#the-status-bar).
+- **The menus of the app**, such as File and Edit, are in what one pulls down from the left of the [status bar](#the-status-bar), next to the clock.
 - **Menus** are always next to what has opened them, and never wider than the screen. Long ones scroll. A finger can go on from the button to an item
   without being lifted, see [`POPUPS.md`](popups/POPUPS.md#on-phones). Context menus open if one holds something.
 - **The title** of a first page that is a sidebar is in `byo_kit::split::phone_bar`, as windows have none there.
@@ -109,9 +109,10 @@ a window that is still on its way. Programs go home with `.go-home windows:manag
 
 ## The status bar
 
-It has the clock at the left, and networks, battery and so on at the right, in the color that fits what is below. Pulling down from its left half shows the
-notifications, and from the right half the controls, such as brightness, volume and networks. The name of the app is in the middle: pulling down from there, or
-pressing it, shows its menus. The dock and the menu bar aren't there. See
+It has the clock at the left, and networks, battery and so on at the right, in the color that fits what is below. The middle stays empty, as many phones have a
+camera there. Each third of it has something else to pull down: the menus of the app at the left, which pressing it shows as well, notifications in the middle, and
+the controls at the right, such as brightness, volume and networks. The left third only has menus if there is a small arrow next to the clock. On the home screen, it has
+the notifications, too. The dock and the menu bar aren't there. See
 [`PHONE.md`](../apps/panel/PHONE.md).
 
 ## The keyboard

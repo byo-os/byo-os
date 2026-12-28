@@ -1,7 +1,7 @@
 # The status bar of a phone
 
-On a phone (`device=phone` in the `appearance` object), `byo-panel` has no menu bar, but a status bar: the time at the left, the name of
-the app in the middle, and what goes on at the right. It changes at once if the device does.
+On a phone (`device=phone` in the `appearance` object), `byo-panel` has no menu bar, but a status bar: the time at the left, and what
+goes on at the right. It changes at once if the device does.
 
 It is 44 px high, or as high as what the main `screen` says with the first value of its `safe-area`, and has no background: windows and
 the wallpaper go on below it. Its `reserve` has the flag `safe`, which says that windows shouldn't end there, but get that as a
@@ -11,8 +11,12 @@ the wallpaper go on below it. Its `reserve` has the flag `safe`, which says that
 +reserve space top=44 safe
 ```
 
-From left to right: a red dot while someone records the screen, a line for tasks that run, and signs for Do Not Disturb, a microphone
+The middle is empty, as many phones have a camera there. `CUTOUT` in [`phone.rs`](src/phone.rs) says how wide that is (130 px), until a `screen` does.
+
+At the right, from left to right: a red dot while someone records the screen, a line for tasks that run, and signs for Do Not Disturb, a microphone
 that is used, a Bluetooth device that is connected, and Wi-Fi. Then the battery, which is red if it is nearly empty.
+Not all of them fit next to the camera. The battery, the red dot and the microphone are always there. The others come in this order, as long as there is space: Wi-Fi, Do Not
+Disturb, tasks, Bluetooth, and the percentage of the battery.
 
 ## Which color it has
 
@@ -23,7 +27,8 @@ light on a dark one. On the home screen (`home` in the `window-manager`, or no a
 
 ## What one can pull down
 
-A finger that comes from the left half pulls down the notifications, and from the right half the controls. Both follow it, and open if that was far or
+A finger that comes from the left third pulls down [the menus of the app](#the-menus-of-the-app), from the middle the notifications, and from the right third the
+controls. Without menus, the left third belongs to the notifications. Both sheets follow the finger, and open if that was far or
 fast enough. They close if one pushes them up at the bar or at the line at their end, taps next to them, or taps the status bar. Only the
 bar itself is for this, so apps get everything below it.
 
@@ -35,10 +40,10 @@ bar itself is for this, so apps get everything below it.
 
 ## The menus of the app
 
-Its name in the middle third of the bar is there whenever an app is, but not on the home screen, in the overview, or while something else is pulled down. Where it
-isn't, that third belongs to the two halves.
+They are there whenever an app is, but not on the home screen, in the overview, or while something else is pulled down. A small arrow next to the clock says so. The
+name of the app is only the first title in the row of menus.
 
-A finger on it makes a `popup` with [`titles`](../../services/popups/POPUPS.md#titles-from-the-top): one for each menu of the active window, as they would be in the
+A finger on the left third, which the clock is in, makes a `popup` with [`titles`](../../services/popups/POPUPS.md#titles-from-the-top): one for each menu of the active window, as they would be in the
 menu bar. All that the finger does after that is up to `byo-popups`: the titles come down with it, and it can go on to a title and an item without being lifted. A
 short press opens the menu of the app itself.
 

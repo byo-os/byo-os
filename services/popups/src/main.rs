@@ -110,6 +110,7 @@ struct Popup {
     drag: Option<Drag>,
     /// Its first menu is a row of titles, which comes down from the top of a phone.
     titles: Option<phone::Pulled>,
+    row: phone::Row,
     /// Where a finger was when what is below it changed. It has to move before that counts.
     rested: Option<Point>,
     /// Where it was when it came to rest on an item
@@ -374,6 +375,7 @@ impl Popups {
             moved: None,
             drag: None,
             titles,
+            row: phone::Row::default(),
             rested: None,
             rests: None,
             scrolls: None,
@@ -883,14 +885,14 @@ impl Popups {
                 }
             }
             ("click", Some(level), Some(index)) => self.choose(popup, level, index),
-            ("keydown", None, _) => self.key(popup, get(props, "key").unwrap_or_default()),
+            ("keydown", None, _) => self.key(popup, get(props, "key").unwrap_or_default(), now),
             _ => return false,
         }
         true
     }
 
-    fn key(&mut self, number: u32, key: &str) {
-        if self.title_key(number, key) {
+    fn key(&mut self, number: u32, key: &str, now: Instant) {
+        if self.title_key(number, key, now) {
             return;
         }
         let Some(popup) = self.popups.iter().find(|p| p.number == number) else {

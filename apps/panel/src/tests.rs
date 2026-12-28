@@ -1338,13 +1338,19 @@ const APP: &str = "+window-info w:1 window=a:w app-id=org.a active
     +menu a:bar window=w { +menu-item a:file label=File { +menu-item a:new label=New } }";
 
 #[test]
-fn the_menus_of_an_app_come_down_from_its_name() {
+fn the_menus_of_an_app_come_down_from_the_left() {
     let now = Instant::now();
     let mut panel = phone(now);
+    let sign = |out: &str| {
+        let sign = &out[out.find("+view phone-more ").unwrap()..];
+        !sign[..sign.find('}').unwrap()].contains("hidden")
+    };
     let out = feed(&mut panel, APP, now);
     assert!(out.contains("+view phone-app events=pointerdown"), "{out}");
-    assert!(out.contains("content=Notes"), "{out}");
-    let press = "client-x=195 client-y=20 seat=c:s";
+    assert!(sign(&out), "{out}");
+    // Its name is only in the row of menus.
+    assert!(!out.contains("content=Notes"), "{out}");
+    let press = "client-x=40 client-y=20 seat=c:s";
     let out = feed(
         &mut panel,
         &format!("!pointerdown 0 phone-app {press}"),
@@ -1374,6 +1380,44 @@ fn the_menus_of_an_app_come_down_from_its_name() {
     let out = feed(&mut panel, "+window-manager w:manager home", now);
     assert!(out.contains("-popup phone-menus-2"), "{out}");
     assert!(out.contains("-view phone-app"), "{out}");
+    assert!(out.contains("+text phone-clock ") && !sign(&out), "{out}");
+}
+
+#[test]
+fn the_status_bar_leaves_space_for_a_camera() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    let out = feed(
+        &mut panel,
+        "+screen c:one main safe-area=\"59 0 34 0\"",
+        now,
+    );
+    assert!(out.contains("@view phone-gap class=\"w-[130px]"), "{out}");
+    // The percentage is the first that has to go, and then what is less important.
+    let out = feed(
+        &mut panel,
+        "+bluetooth-device h:head state=connected +audio-stream h:s direction=input",
+        now,
+    );
+    assert!(
+        out.contains("+view phone-battery ") && !out.contains("content=\"87%\""),
+        "{out}"
+    );
+    assert!(out.contains("+view phone-sign-12 "), "{out}");
+    let out = feed(&mut panel, "+tray-item capture:sign status=active", now);
+    for shown in ["phone-sign-14 ", "phone-sign-10 ", "phone-records "] {
+        assert!(out.contains(shown), "no {shown} in {out}");
+    }
+    assert!(!out.contains("phone-sign-12 "), "{out}");
+}
+
+#[test]
+fn the_middle_has_the_notifications() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    feed(&mut panel, APP, now);
+    let out = pull(&mut panel, "phone-bar", (195, 20), (195, 400), now, 300);
+    assert!(out.contains("+view phone-day "), "{out}");
 }
 
 #[test]

@@ -91,10 +91,17 @@ Whoever makes a popup does nothing for that, but has to make it when something i
 }
 ```
 
-With `titles`, the items are titles next to each other, as in a menu bar, and in several rows if there are many. `byo-panel` makes one for the menus of an app on a phone. The
-titles come from the top of the screen to `y`, together with the finger that was at `from-y` when it was pressed. The menu of a title is below all of them, and opens
-when a finger is on it. If the finger goes down to the menu over another title, that one only opens once it stays there. Those that are pulled down less than half way go back up. After a
-short press, or if nobody moves the finger, they come by themselves, with the first menu. `strong` is for the name of the app.
+With `titles`, the items are titles in a row, as in a menu bar. `byo-panel` makes one for the menus of an app on a phone. The titles come from the top of the
+screen to `y`, together with the finger that was at `from-y` when it was pressed. The menu of a title is below it, and opens when a finger is on the title. Those that are
+pulled down less than half way go back up. After a short press, or if nobody moves the finger, they come by themselves, with the first menu. `strong` is for the
+name of the app.
+
+If the row is wider than the screen, it is cut off at the ends:
+
+- While a finger that has pulled it down is at its height, or above it, the row slides. At the left of the screen, one is at its start, and at the right at its end, so
+  each title can be reached without lifting the finger. It takes about 0.1 seconds to get there. Which menu opens depends on where it goes, not on where it still is.
+- Below the row, it stands still, and nothing is between a title and its menu.
+- Otherwise, it scrolls like everything else. A title that is pressed, or that one gets to with the arrow keys, is scrolled into sight.
 
 ## Menu bars
 

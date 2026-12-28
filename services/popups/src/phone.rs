@@ -1,6 +1,6 @@
 //! Menus on a phone. There is no space for a submenu next to its menu, so it takes the place of it, and a row at
 //! its top goes back. A finger that has opened a menu can go on to an item of it without being lifted. The menus of an
-//! app are in a row that comes down from the top of the screen. See “On phones” in `POPUPS.md`.
+//! app are in a row that comes down from the top of the screen, and slides with the finger if it is wider than that. See “On phones” in `POPUPS.md`.
 
 use std::time::{Duration, Instant};
 
@@ -31,9 +31,6 @@ pub const BACK: usize = usize::MAX;
 /// Someone who rests on an item moves less than this.
 const RESTS: f64 = 5.0;
 
-/// How long a finger has to be on a title that it only passes on the way down to the menu of another
-const PASSES: Duration = Duration::from_millis(200);
-
 /// If nobody has moved a finger by then, the titles come down by themselves.
 const UNMOVED: Duration = Duration::from_millis(150);
 
@@ -41,6 +38,13 @@ const UNMOVED: Duration = Duration::from_millis(150);
 const ENOUGH: f64 = 0.5;
 /// How far a finger has at least to go for all of it
 const WAY: f64 = 32.0;
+
+/// How far from the ends of the row of titles a finger already sees its first and last one
+const SIDE: f64 = 16.0;
+/// How much one sees of what is next to a title that is open
+const PEEK: f64 = 32.0;
+/// How fast the row gets to where it belongs. After three times as long, it is there.
+const EASES: Duration = Duration::from_millis(40);
 
 /// How close to an end of a menu a finger has to be to see more of it, how far it goes then, and how often
 const END: f64 = 40.0;
@@ -83,6 +87,46 @@ impl Pulled {
         let way = (self.top - self.from).max(WAY);
         self.share = ((y - self.from) / way).clamp(0.0, 1.0);
         self.is_out = self.share >= 1.0;
+    }
+}
+
+/// How far the row of titles is scrolled, as it can be wider than the screen
+#[derive(Debug, Default)]
+pub struct Row {
+    /// Of each title, once that is known
+    widths: Vec<f64>,
+    /// Of all that is in it
+    content: f64,
+    /// How far it is from its start
+    at: f64,
+    /// Where it goes, and when it has moved last
+    goal: Option<(f64, Instant)>,
+}
+
+/// Where titles are in a row that is wider than the screen
+struct Titles {
+    width: f64,
+    content: f64,
+    /// Where each begins, and where the last one ends
+    edges: Vec<f64>,
+}
+
+impl Titles {
+    /// How far the row has to be scrolled for a finger at `x`. All of it goes by while that moves from one side of the
+    /// screen to the other.
+    fn goal(&self, x: f64) -> f64 {
+        let share = (x - EDGE - SIDE) / (self.width - 2.0 * SIDE).max(1.0);
+        share.clamp(0.0, 1.0) * self.most()
+    }
+
+    fn most(&self) -> f64 {
+        self.content - self.width
+    }
+
+    /// The title at a place in the row, or the one that is closest
+    fn title_at(&self, x: f64) -> usize {
+        let last = self.edges.len() - 1;
+        self.edges[1..last].partition_point(|edge| *edge <= x)
     }
 }
 
@@ -177,7 +221,7 @@ pub fn draw_back(
     );
 }
 
-/// The row of titles, or several rows if there isn't enough space for all of them next to each other
+/// The row of titles. If it is wider than the screen, it is cut off at its ends, and can be scrolled.
 pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) {
     let Some(level) = open.levels.first() else {
         return;
@@ -196,14 +240,14 @@ pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) 
         false => "none".to_owned(),
     };
     let class = format!(
-        "absolute pointer-events-auto left-[{EDGE:.0}px] top-[{:.0}px] w-[{:.0}px] flex-row flex-wrap items-center \
-         skin-menu {plain}",
+        "absolute pointer-events-auto left-[{EDGE:.0}px] top-[{:.0}px] w-[{:.0}px] flex-row items-center \
+         overflow-x-scroll skin-menu {plain}",
         bar.top,
         popups.screen.0 - 2.0 * EDGE
     );
     let props = [
         val("class", class),
-        val("events", draw::LEVEL_EVENTS),
+        val("events", format!("{}, scroll", draw::LEVEL_EVENTS)),
         val(
             "translate-y",
             format!("{:.1}", if up == 0.0 { 0.0 } else { up }),
@@ -224,7 +268,8 @@ pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) 
             };
             let class =
                 format!("flex-row items-center shrink-0 h-item px-3 skin-menu-item {active}");
-            let props = [val("class", class), val("events", draw::FINGER_EVENTS)];
+            let events = format!("{}, resize", draw::FINGER_EVENTS);
+            let props = [val("class", class), val("events", events)];
             page.put_with("view", &id, &props, |page| {
                 let weight = match item.props.contains_key("strong") {
                     true => "font-bold",
@@ -255,7 +300,8 @@ impl Popup {
         let next = self.next.map(|(at, ..)| at);
         let titles = self.titles.and_then(|t| t.until);
         let scrolls = self.scrolls.map(|s| s.next);
-        [next, titles, scrolls].into_iter().flatten().min()
+        let slides = self.row.goal.map(|(_, since)| since + OFTEN);
+        [next, titles, scrolls, slides].into_iter().flatten().min()
     }
 
     fn here(&self) -> Option<Point> {
@@ -325,17 +371,26 @@ impl Popups {
 
     /// What a menu is next to, and the space for it. All that take the place of each other have the same.
     fn around(&self, popup: &Popup) -> Option<(Rect, Rect)> {
-        let anchor = popup.levels.get(popup.base())?.anchor?;
-        let screen = self.free(self.screen_of(anchor));
+        let anchor = popup.levels.get(popup.base())?.anchor;
         let anchor = match popup.titles {
-            // Below all titles, not only that one
-            Some(titles) => Rect {
-                y: titles.top,
-                h: popup.levels.first()?.size?.1,
-                ..anchor
-            },
-            None => anchor,
+            Some(titles) => {
+                let slides = self.titles_of(popup).and_then(|row| {
+                    let open = popup.levels.first()?.current?;
+                    let (start, end) = (*row.edges.get(open)?, *row.edges.get(open + 1)?);
+                    Some((EDGE + start - popup.row.at, end - start))
+                });
+                let (x, w) = slides.or(anchor.map(|a| (a.x, a.w)))?;
+                // Below the whole row, not only that title
+                Rect {
+                    x,
+                    y: titles.top,
+                    w,
+                    h: popup.levels.first()?.size?.1,
+                }
+            }
+            None => anchor?,
         };
+        let screen = self.free(self.screen_of(anchor));
         Some((anchor, screen))
     }
 
@@ -376,6 +431,24 @@ impl Popups {
             return false;
         };
         match (kind, level, index) {
+            ("resize", Some(level), index) if popup.is_title(level) => {
+                let side = |name| byo_kit::props::number(props, name).unwrap_or(0.0);
+                let Some(index) = index else {
+                    popup.row.content = side("content-width");
+                    return false;
+                };
+                if popup.row.widths.len() <= index {
+                    popup.row.widths.resize(index + 1, 0.0);
+                }
+                popup.row.widths[index] = side("width");
+            }
+            // What we have scrolled ourselves has no delta.
+            ("scroll", ..) => {
+                let at = byo_kit::props::number(props, "scroll-x");
+                if let Some(at) = at.filter(|_| byo_kit::props::has(props, "delta-x")) {
+                    (popup.row.at, popup.row.goal) = (at, None);
+                }
+            }
             ("pointermove", ..) => self.sweep(number, (level, index), props, now),
             ("pointerenter", Some(level), Some(index)) => {
                 let _ = self.follow(number, props, now);
@@ -397,7 +470,7 @@ impl Popups {
                 popup.pressed = Some((level, index));
                 popup.rested = None;
                 if popup.is_title(level) {
-                    self.select(number, level, index, true);
+                    self.open_title(number, index, now);
                 }
             }
             ("pointerup", ..) => self.lift(number, (level, index), props, now),
@@ -436,13 +509,14 @@ impl Popups {
         let is_down = byo_kit::props::number(props, "buttons").is_some_and(|b| b > 0.0);
         if !is_down {
             // The mouse has none pressed, or it was released before we were there.
-            return self.let_out(number);
+            return self.let_out(number, now);
         }
         let Some(popup) = self.popup(number) else {
             return;
         };
         popup.scrolls = popup.scrolls.filter(|s| Some(s.level) == level);
         let has_menu = popup.levels.len() > 1;
+        let mut is_out = true;
         if let Some(titles) = popup.titles.as_mut().filter(|t| !(t.is_out && has_menu)) {
             let first = popup.first.map_or(point, |(_, at)| at);
             if titles.until.is_some() && distance(first, point) <= STILL {
@@ -450,14 +524,20 @@ impl Popups {
             }
             titles.until = None;
             titles.follow(point.1);
-            if !titles.is_out {
-                return;
-            }
+            is_out = titles.is_out;
         }
+        let title = self.slide(number, point, now);
+        let Some(popup) = self.popup(number).filter(|_| is_out) else {
+            return;
+        };
         if popup.rested.is_some_and(|at| distance(at, point) <= STILL) {
             return;
         }
         popup.rested = None;
+        if let Some(title) = title {
+            popup.next = None;
+            return self.select(number, 0, title, true);
+        }
         let (Some(level), Some(index)) = (level, index) else {
             popup.next = None;
             if let Some(level) = level {
@@ -466,7 +546,7 @@ impl Popups {
             return;
         };
         if popup.is_title(level) {
-            return self.pass_title(number, index, now);
+            return self.select(number, level, index, true);
         }
         let is_current = popup.levels.get(level).and_then(|l| l.current) == Some(index);
         if !is_current {
@@ -494,26 +574,72 @@ impl Popups {
         }
     }
 
-    /// The finger is on a title. If it only goes down, it may be on the way from another one to the menu of that.
-    fn pass_title(&mut self, number: u32, index: usize, now: Instant) {
+    /// Where the titles are, if there isn't enough space for all of them
+    fn titles_of(&self, popup: &Popup) -> Option<Titles> {
+        popup.titles?;
+        let level = popup.levels.first()?;
+        let (width, content) = (level.size?.0, popup.row.content);
+        let widths = popup.row.widths.get(..self.items(level).len())?;
+        if widths.is_empty() || widths.contains(&0.0) || content <= width + 1.0 {
+            return None;
+        }
+        // What is left is the space at both ends.
+        let mut edge = ((content - widths.iter().sum::<f64>()) / 2.0).max(0.0);
+        let mut edges = vec![edge];
+        for width in widths {
+            edge += width;
+            edges.push(edge);
+        }
+        Some(Titles {
+            width,
+            content,
+            edges,
+        })
+    }
+
+    /// A finger that has come from somewhere else is at the height of the titles, or above them. If there isn't enough space for
+    /// all, they slide to where it is. Returns the one that it is on then, even if the row isn't there yet. One that was pressed
+    /// here only scrolls them, as anywhere else.
+    fn slide(&mut self, number: u32, (x, y): Point, now: Instant) -> Option<usize> {
+        let popup = self.popups.iter().find(|p| p.number == number)?;
+        let top = popup.titles?.top;
+        let bottom = top + popup.levels.first()?.size?.1;
+        if popup.pressed.is_some() || y > bottom {
+            return None;
+        }
+        let row = self.titles_of(popup)?;
+        let goal = row.goal(x);
+        let title = row.title_at(goal + x - EDGE);
+        self.glide(number, goal, now);
+        (y >= top).then_some(title)
+    }
+
+    /// Have the row of titles go somewhere.
+    fn glide(&mut self, number: u32, goal: f64, now: Instant) {
         let Some(popup) = self.popup(number) else {
             return;
         };
-        let has_menu = popup.levels.len() > 1;
-        if has_menu && popup.levels[0].current == Some(index) {
-            popup.next = None;
+        let since = popup.row.goal.map_or(now, |(_, since)| since);
+        let is_there = (popup.row.at - goal).abs() < 0.5;
+        popup.row.goal = (!is_there).then_some((goal, since));
+    }
+
+    /// Open the menu of a title, and have all of the title in sight.
+    fn open_title(&mut self, number: u32, index: usize, now: Instant) {
+        self.select(number, 0, index, true);
+        let Some(popup) = self.popups.iter().find(|p| p.number == number) else {
             return;
-        }
-        let goes_down = match (popup.trail.front(), popup.trail.back()) {
-            (Some((_, from)), Some((_, to))) => (to.1 - from.1).abs() > (to.0 - from.0).abs(),
-            _ => false,
         };
-        if !(has_menu && goes_down) {
-            return self.select(number, 0, index, true);
-        }
-        if popup.next.is_none_or(|(.., i)| i != index) {
-            popup.next = Some((now + PASSES, 0, index));
-        }
+        let Some(row) = self.titles_of(popup) else {
+            return;
+        };
+        let (Some(start), Some(end)) = (row.edges.get(index), row.edges.get(index + 1)) else {
+            return;
+        };
+        let at = popup.row.at;
+        let least = end + PEEK - row.width;
+        let goal = at.max(least).min(start - PEEK).clamp(0.0, row.most());
+        self.glide(number, goal, now);
     }
 
     /// See more of a menu that doesn't fit.
@@ -553,7 +679,7 @@ impl Popups {
     }
 
     /// The titles are there, with the first menu if there is none yet.
-    fn let_out(&mut self, number: u32) {
+    fn let_out(&mut self, number: u32, now: Instant) {
         let Some(popup) = self.popup(number) else {
             return;
         };
@@ -565,7 +691,7 @@ impl Popups {
         }
         (titles.is_out, titles.share, titles.until) = (true, 1.0, None);
         if popup.levels.len() == 1 {
-            self.select(number, 0, 0, true);
+            self.open_title(number, 0, now);
         }
     }
 
@@ -588,15 +714,23 @@ impl Popups {
         if let Some(titles) = popup.titles.filter(|t| !t.is_out) {
             return match titles.until.is_none() && titles.share < ENOUGH {
                 true => self.close(number, "dismissed"),
-                false => self.let_out(number),
+                false => self.let_out(number, now),
             };
         }
+        // The row may still be on its way there, so another title can be below the finger.
+        let here = popup.here();
+        if let Some(title) = here.and_then(|at| self.slide(number, at, now)) {
+            return self.select(number, 0, title, true);
+        }
+        let Some(popup) = self.popup(number) else {
+            return;
+        };
         let pressed = popup.pressed.take();
         let is_drag = pressed.map(|at| Some(at) != level.zip(index));
         match level.zip(index).filter(|_| is_drag.unwrap_or(has_moved)) {
             Some((_, BACK)) => popup.go_back(),
             Some((level, index)) => self.choose(number, level, index),
-            None => self.let_out(number),
+            None => self.let_out(number, now),
         }
     }
 
@@ -614,16 +748,28 @@ impl Popups {
         let Some(popup) = self.popup(number) else {
             return;
         };
+        let row = &mut popup.row;
+        if let Some((goal, since)) = row.goal.filter(|(_, since)| *since + OFTEN <= now) {
+            let time = now.duration_since(since).as_secs_f64();
+            row.at += (goal - row.at) * (1.0 - (-time / EASES.as_secs_f64()).exp());
+            row.goal = Some((goal, now));
+            if (goal - row.at).abs() < 0.5 {
+                (row.at, row.goal) = (goal, None);
+            }
+            let id = format!("p{number}-l0");
+            let to = val("x", format!("{:.1}", row.at));
+            self.out.batch(|em| em.message("scroll-to", &id, &[to]));
+        }
+        let Some(popup) = self.popup(number) else {
+            return;
+        };
         let titles = popup.titles.and_then(|t| t.until);
         if titles.is_some_and(|until| until <= now) {
-            return self.let_out(number);
+            return self.let_out(number, now);
         }
         let Some((_, level, index)) = popup.next.take_if(|(at, ..)| *at <= now) else {
             return;
         };
-        if popup.is_title(level) {
-            return self.select(number, level, index, true);
-        }
         match index {
             BACK => popup.go_back(),
             index => self.select(number, level, index, true),
@@ -635,7 +781,7 @@ impl Popups {
 
     /// Left and right go to the menu next to it, and all that isn't deeper is closed by Escape. Returns whether it was
     /// about the titles.
-    pub fn title_key(&mut self, number: u32, key: &str) -> bool {
+    pub fn title_key(&mut self, number: u32, key: &str, now: Instant) -> bool {
         let Some(popup) = self.popups.iter().find(|p| p.number == number) else {
             return false;
         };
@@ -646,7 +792,7 @@ impl Popups {
         let at = popup.levels[0].current.unwrap_or(0);
         match key {
             "Escape" | "Tab" => self.close(number, "dismissed"),
-            "ArrowLeft" if count > 0 => self.select(number, 0, (at + count - 1) % count, true),
+            "ArrowLeft" if count > 0 => self.open_title(number, (at + count - 1) % count, now),
             "ArrowRight" if count > 0 => {
                 let last = popup.levels.last().filter(|_| popup.levels.len() > 1);
                 let current = last.and_then(|l| Some((l, l.current?)));
@@ -657,7 +803,7 @@ impl Popups {
                 if is_deeper {
                     return false;
                 }
-                self.select(number, 0, (at + 1) % count, true);
+                self.open_title(number, (at + 1) % count, now);
             }
             _ => return false,
         }

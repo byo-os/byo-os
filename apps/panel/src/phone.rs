@@ -1,5 +1,5 @@
-//! The status bar of a phone instead of the menu bar, and what one can pull down from it: notifications from its left half,
-//! controls from the right one, and the menus of the app from its name in the middle. All follow the finger. See `PHONE.md`.
+//! The status bar of a phone instead of the menu bar, and what one can pull down from it: the menus of the app from its left
+//! third, notifications from the middle, and controls from the right. All follow the finger. See `PHONE.md`.
 
 mod draw;
 
@@ -18,6 +18,12 @@ use crate::{Object, Panel, is, prop, text};
 /// How high it is if the screen has nothing at its edge itself
 const HEIGHT: f64 = 44.0;
 
+/// How wide the middle of it is that stays empty, as many phones have a camera there. A `screen` will say this later, as it
+/// does with its `safe-area`.
+const CUTOUT: f64 = 130.0;
+/// Between the edges of the screen and what is in the bar
+const MARGIN: f64 = 24.0;
+
 /// What nobody needs elsewhere
 const OBSERVED: [&str; 3] = ["audio-stream", "capture-tool", "desktop-picture"];
 
@@ -25,7 +31,7 @@ const OBSERVED: [&str; 3] = ["audio-stream", "capture-tool", "desktop-picture"];
 const BAR_VIEW: &str = "phone-bar";
 const GRIP: &str = "phone-grip";
 const SHEET: &str = "phone-sheet";
-/// The name of the app in the bar
+/// What one presses in the bar for the menus of the app
 const APP: &str = "phone-app";
 /// What its menus are called, with a number
 const MENUS: &str = "phone-menus-";
@@ -148,6 +154,11 @@ impl Phone {
     /// Whether a press on this view is about all that the finger does afterwards
     pub fn captures(&self, view: &str) -> bool {
         self.is_on && matches!(view, BAR_VIEW | GRIP)
+    }
+
+    /// How much space there is next to the cutout
+    fn side(&self) -> f64 {
+        (self.width - CUTOUT) / 2.0 - MARGIN
     }
 
     fn height(&self) -> f64 {
@@ -286,7 +297,8 @@ impl<W: Write> Panel<W> {
         let space = format!(
             "+reserve space top={top} safe
              @view {BAR_VIEW} class=\"absolute left-0 top-0 w-full h-[{top}px] flex flex-row
-                items-center justify-between px-6\""
+                items-center px-[{MARGIN}px]\"
+             @view phone-gap class=\"w-[{CUTOUT}px] shrink-0\""
         );
         self.batch(|em| em.raw(space.as_bytes()));
     }
@@ -402,7 +414,7 @@ impl<W: Write> Panel<W> {
 
     // -- The menus of the app -------------------------------------------------------------------
 
-    /// What is in the middle of the bar, if one can pull down menus from there
+    /// The name of the app, if one can pull down its menus
     fn menus_name(&self) -> Option<&str> {
         let is_elsewhere = |m: &Object| is(m, "home") || is(m, "overview");
         if self.phone.is_open || self.manager().is_some_and(is_elsewhere) {
@@ -415,7 +427,7 @@ impl<W: Write> Panel<W> {
         titles.first().map(|_| name.unwrap_or("Menu"))
     }
 
-    /// A finger is on the name of the app. All that it does from now on is about the popup, which comes down with it.
+    /// A finger is at the left of the bar. All that it does from now on is about the popup, which comes down with it.
     fn pull_menus(&mut self, props: &[Prop]) {
         if prop(props, "button").unwrap_or("0") != "0" {
             return;
@@ -498,7 +510,8 @@ impl<W: Write> Panel<W> {
     }
 
     fn move_press(&mut self, at: Point, now: Instant) {
-        let middle = self.phone.width / 2.0;
+        // While there are menus, what is at the left of that is for them.
+        let right = self.phone.width * 2.0 / 3.0;
         let Some(press) = &mut self.phone.press else {
             return;
         };
@@ -509,7 +522,7 @@ impl<W: Write> Panel<W> {
             return;
         }
         press.is_moving = true;
-        let kind = if press.from.x < middle {
+        let kind = if press.from.x < right {
             Kind::Notes
         } else {
             Kind::Controls

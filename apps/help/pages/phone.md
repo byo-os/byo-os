@@ -26,9 +26,9 @@ To start over, open [Home Screen](byo-settings:home) in Settings and choose Rese
 
 ## Use the status bar
 
-- For notifications, pull down from the left half of the status bar.
-- For Wi-Fi, volume, brightness, and to lock, restart or shut down, pull down from the right half. The icons that apps have in the menu bar of a computer are there, too.
-- For the menus of an app, such as File and Edit, pull down from its name in the middle, or press it. To choose a command in one go, keep your finger on the screen, move it to a menu and then to the command, and let go.
+- For the menus of an app, such as File and Edit, pull down from the clock at the left, or press it. An arrow next to the clock shows that there are menus. To choose a command in one go, keep your finger on the screen, move it left or right to a menu, then down to the command, and let go.
+- For notifications, pull down from the middle of the status bar. On the home screen, you can also pull down from the left.
+- For Wi-Fi, volume, brightness, and to lock, restart or shut down, pull down from the right. The icons that apps have in the menu bar of a computer are there, too.
 
 ## Unlock the screen
 

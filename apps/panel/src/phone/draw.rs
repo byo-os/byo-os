@@ -16,8 +16,9 @@ pub const FRAME: &str = "
 +view phone-over order=655000 events=resize
   class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view phone-bar order=656000 events=\"pointerdown, resize\" touch-action=none class=hidden {
+  +view phone-third class=\"absolute left-0 top-0 w-1/3 h-full pointer-events-none\"
   +view phone-left class=\"flex-1 basis-0 flex flex-row items-center pointer-events-none\"
-  +view phone-middle class=\"w-1/3 min-w-0 h-full pointer-events-none\"
+  +view phone-gap class=\"shrink-0\"
   +view phone-right class=\"flex-1 basis-0 flex flex-row items-center justify-end pointer-events-none\"
 }
 @view notes order=654000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
@@ -114,7 +115,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Pl
         ("phone-over", sheet(phone, now)),
         ("notes", vec![kept("notes-in", banners)]),
         ("phone-left", vec![clock(panel)]),
-        ("phone-middle", name(panel).into_iter().collect()),
+        ("phone-third", menus(panel).into_iter().collect()),
         ("phone-right", vec![status(panel)]),
         ("notes-in", banner),
         ("phone-content", content),
@@ -177,67 +178,111 @@ fn color(is_white: bool) -> &'static str {
     if is_white { "white" } else { "black" }
 }
 
+/// The time, with a small sign next to it if there are menus to pull down
 fn clock<W: std::io::Write>(panel: &Panel<W>) -> Part {
     let format = byo_kit::formats::shown("%H:%M");
     let time = panel.calendar.now.strftime(&format).to_string();
+    let shown = match panel.menus_name() {
+        Some(_) => "",
+        None => "hidden",
+    };
+    // Two edges of a box that is turned
     let commands = format!(
-        "+view phone-time class=\"flex flex-row items-center\" {{
-            +text phone-clock content={} class=\"text-[15px] font-semibold whitespace-nowrap text-{}\" }}",
+        "+view phone-time class=\"flex flex-row items-center gap-2\" {{
+            +text phone-clock content={} class=\"text-[15px] font-semibold whitespace-nowrap text-{}\"
+            +view phone-more class=\"w-[6px] h-[6px] shrink-0 border-r-[1.5px] border-b-[1.5px] border-fg-faint
+                rotate-45 -translate-y-[1px] {shown}\" }}",
         quote(&time),
         color(panel.is_status_white())
     );
     kept("phone-time", commands)
 }
 
-/// The name of the app, which its menus come from
-fn name<W: std::io::Write>(panel: &Panel<W>) -> Option<Part> {
+/// What one presses for the menus of the app. The clock is on top of it.
+fn menus<W: std::io::Write>(panel: &Panel<W>) -> Option<Part> {
     let name = panel.menus_name()?;
     let commands = format!(
         "+view phone-app events=pointerdown touch-action=none aria-label={}
-            class=\"w-full h-full px-2 flex flex-row items-center justify-center pointer-events-auto\" {{
-            +text phone-app-name content={}
-                class=\"min-w-0 text-[15px] font-semibold truncate pointer-events-none text-{}\" }}",
-        quote(&format!("Menus of {name}")),
-        quote(name),
-        color(panel.is_status_white())
+            class=\"w-full h-full pointer-events-auto\"",
+        quote(&format!("Menus of {name}"))
     );
     Some(kept("phone-app", commands))
 }
 
-/// Everything at the right: marks for what goes on, and how the device is
+/// Everything between the signs at the right, as in the classes there
+const GAP: f64 = 6.0;
+
+/// The space that is left for them
+struct Space(f64);
+
+impl Space {
+    /// What has to be there
+    fn take(&mut self, width: f64) {
+        self.0 -= width + GAP;
+    }
+
+    /// What is only there if there is enough space
+    fn fits(&mut self, width: f64) -> bool {
+        let fits = self.0 >= width + GAP;
+        if fits {
+            self.take(width);
+        }
+        fits
+    }
+}
+
+/// Everything at the right: marks for what goes on, and how the device is. There isn't space for all of it next to a camera.
 fn status<W: std::io::Write>(panel: &Panel<W>) -> Part {
     let tree = &panel.tree;
     let is_white = panel.is_status_white();
     let color = color(is_white);
+    let battery = first(tree, "battery");
+    let is_recorded = panel.recording().is_some();
+    let is_heard = panel.is_microphone_used();
+    let mut space = Space(panel.phone.side() + GAP);
+    // How wide each is. People have to know that they are recorded.
+    for (width, _) in [
+        (27.0, battery.is_some()),
+        (10.0, is_recorded),
+        (18.0, is_heard),
+    ]
+    .iter()
+    .filter(|(_, is_there)| *is_there)
+    {
+        space.take(*width);
+    }
+    // All others, the most important ones first
+    let used = network(tree);
+    let has_wifi =
+        used.is_some_and(|n| text(n, "kind") == "wifi" && text(n, "state") == "connected");
+    let has_wifi = has_wifi && space.fits(18.0);
+    let is_quiet = panel.controls.is_quiet && space.fits(18.0);
+    let runs = panel.tree.objects_of_type("task");
+    let runs = runs.into_iter().filter(|t| tasks::runs(t));
+    let shares: Vec<Option<f64>> = runs.map(byo_kit::objects::share).collect();
+    let has_runs = !shares.is_empty() && space.fits(24.0);
+    let devices = tree.objects_of_type("bluetooth-device");
+    let has_bluetooth = devices.iter().any(|d| text(d, "state") == "connected");
+    let has_bluetooth = has_bluetooth && space.fits(18.0);
     let mut inside = String::new();
-    let mut sign = |sign: Sign| {
+    let signs = [
+        (Sign::Moon, is_quiet),
+        (Sign::Microphone, is_heard),
+        (Sign::Bluetooth, has_bluetooth),
+        (Sign::Wifi, has_wifi),
+    ];
+    for (sign, _) in signs.into_iter().filter(|(_, is_there)| *is_there) {
         let number = FIRST + sign as usize * 2 + usize::from(!is_white);
         let _ = writeln!(
             inside,
             "+view phone-sign-{number} background-image=\"$img({number})\" class=\"w-[18px] h-[18px] flex-none\""
         );
-    };
-    if panel.controls.is_quiet {
-        sign(Sign::Moon);
-    }
-    if panel.is_microphone_used() {
-        sign(Sign::Microphone);
-    }
-    let devices = tree.objects_of_type("bluetooth-device");
-    if devices.iter().any(|d| text(d, "state") == "connected") {
-        sign(Sign::Bluetooth);
-    }
-    if network(tree).is_some_and(|n| text(n, "kind") == "wifi" && text(n, "state") == "connected") {
-        sign(Sign::Wifi);
     }
     let mut marks = String::new();
-    if panel.recording().is_some() {
+    if is_recorded {
         marks += "+view phone-records class=\"w-[10px] h-[10px] rounded-full rounded-always bg-red-500 flex-none\"\n";
     }
-    let runs = panel.tree.objects_of_type("task");
-    let runs = runs.into_iter().filter(|t| tasks::runs(t));
-    let shares: Vec<Option<f64>> = runs.map(byo_kit::objects::share).collect();
-    if !shares.is_empty() {
+    if has_runs {
         let least = shares.iter().flatten().copied().min_by(f64::total_cmp);
         let width = least.map_or(30.0, |s| (s * 100.0).round());
         let _ = writeln!(
@@ -246,18 +291,28 @@ fn status<W: std::io::Write>(panel: &Panel<W>) -> Part {
                 +view phone-runs-done class=\"h-full rounded-full bg-{color}\" width=\"{width}%\" }}"
         );
     }
-    let battery = first(tree, "battery").map(|b| battery(b, color));
+    let battery = battery.map(|b| {
+        let level = level_of(b);
+        // About as wide as these letters are
+        let width = level.to_string().len() as f64 * 8.0 + 12.0;
+        self::battery(b, color, space.fits(width))
+    });
     let commands = format!(
-        "+view phone-status class=\"flex flex-row items-center gap-[6px]\" {{ {marks} {inside} {} }}",
+        "+view phone-status class=\"flex flex-row items-center flex-none gap-[{GAP}px]\" {{ {marks} {inside} {} }}",
         battery.unwrap_or_default()
     );
     Part::new("phone-status", commands)
 }
 
-/// A small one that is as full as it is, with its percentage
-fn battery(battery: &Object, color: &str) -> String {
+/// In percent
+fn level_of(battery: &Object) -> f64 {
     let level: f64 = text(battery, "level").parse().unwrap_or(0.0);
-    let level = level.clamp(0.0, 100.0).round();
+    level.clamp(0.0, 100.0).round()
+}
+
+/// A small one that is as full as it is, with its percentage if there is space for that
+fn battery(battery: &Object, color: &str, has_level: bool) -> String {
+    let level = level_of(battery);
     let full = match text(battery, "state") {
         _ if controls::is_low(battery) => "red-500",
         "charging" => "green-500",
@@ -265,8 +320,14 @@ fn battery(battery: &Object, color: &str) -> String {
     };
     // 20 pixels are inside
     let width = (level / 5.0).round().max(1.0);
+    let words = match has_level {
+        true => format!(
+            "+text phone-level content=\"{level}%\" class=\"text-[13px] font-medium whitespace-nowrap text-{color}\""
+        ),
+        false => String::new(),
+    };
     format!(
-        "+text phone-level content=\"{level}%\" class=\"text-[13px] font-medium text-{color}\"
+        "{words}
          +view phone-battery class=\"flex flex-row items-center flex-none\" {{
             +view phone-battery-in
                 class=\"w-[24px] h-[12px] p-px flex flex-row items-stretch rounded-[4px] rounded-always

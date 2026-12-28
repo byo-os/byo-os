@@ -636,6 +636,7 @@ fn titles_come_down_with_the_finger() {
     let out = t.send(TITLES);
     has(&out, "opacity=0.00");
     has(&out, "font-bold");
+    has(&out, "overflow-x-scroll");
     has_not(&out, "content=About");
     t.send("!resize 0 p1-l0 width=374 height=56");
     t.send(&at("pointermove", "p1", 200, 21));
@@ -649,17 +650,11 @@ fn titles_come_down_with_the_finger() {
     has(&out, "content=New");
     t.send(".measure 0 x=90 y=50 width=50 height=44");
     let out = t.send("!resize 0 p1-l1 width=200 height=100");
-    // Below all of the titles
+    // Below the row
     has(&out, "left-[90px] top-[104px]");
     has_not(&out, "p1-l1-back");
-    // Down into the menu, over another title
-    t.now += Duration::from_millis(150);
-    t.send(&at("pointermove", "p1-l0-i1", 100, 80));
-    t.now += Duration::from_millis(20);
-    t.send(&at("pointermove", "p1-l0-i2", 101, 98));
-    t.popups.wait(t.now);
-    assert_eq!(t.at()[0], Some(1));
-    t.send(&at("pointerleave", "p1-l0-i2", 101, 110));
+    // Down into the menu
+    t.send(&at("pointerleave", "p1-l0-i1", 101, 110));
     t.send(&at("pointerenter", "p1-l1-i1", 101, 150));
     t.send(&at("pointermove", "p1-l1-i1", 101, 150));
     assert_eq!(t.at(), [Some(1), Some(1)]);
@@ -695,6 +690,81 @@ fn other_titles_open_to_the_side() {
         &t.send(&at("pointerdown", "p1-l0-i1", 100, 70)),
         "content=Open",
     );
+}
+
+/// As many titles as there is no space for: they are at 6, 206 and 406, and end at 606.
+fn with_a_wide_row() -> Test<impl Fn() -> String> {
+    let mut t = on_a_phone();
+    t.send(TITLES);
+    t.send("!resize 0 p1-l0 width=374 height=56 content-width=612");
+    for i in 0..3 {
+        t.send(&format!("!resize 0 p1-l0-i{i} width=200 height=44"));
+    }
+    t
+}
+
+impl<F: Fn() -> String> Test<F> {
+    /// Wait until the row of titles is where it belongs. Returns all that has happened on the way.
+    fn settle(&mut self) -> String {
+        for _ in 0..25 {
+            self.now += Duration::from_millis(16);
+            self.popups.wait(self.now);
+            self.popups.draw();
+        }
+        assert!(self.popups.popups[0].due().is_none());
+        (self.take)()
+    }
+}
+
+#[test]
+fn a_wide_row_slides_with_the_finger() {
+    let mut t = with_a_wide_row();
+    // It begins above the row, at the left.
+    t.send(&at("pointermove", "p1", 24, 30));
+    t.send(&at("pointermove", "p1", 24, 70));
+    assert_eq!(t.at()[0], Some(0));
+    // In the middle of the screen, one is in the middle of the row, whatever is still below the finger.
+    t.send(&at("pointermove", "p1-l0-i0", 195, 72));
+    assert_eq!(t.at()[0], Some(1));
+    let out = t.send(&at("pointermove", "p1-l0-i1", 366, 72));
+    has(&out, "content=Tips");
+    assert_eq!(t.at()[0], Some(2));
+    // It doesn't jump, and gets to its end.
+    t.send("!resize 0 p1-l1 width=200 height=100");
+    let out = t.settle();
+    assert!(out.matches(".scroll-to p1-l0 x=").count() > 4, "{out}");
+    has(&out, ".scroll-to p1-l0 x=238.0");
+    // The menu is below its title.
+    has(&out, "left-[176px] top-[104px]");
+    // Below the row, it stands still.
+    t.send(&at("pointermove", "p1-l1-i0", 200, 130));
+    has_not(&t.settle(), ".scroll-to");
+    has(
+        &t.send(&at("pointerup", "p1-l1-i0", 200, 130)),
+        "!activate 0 a:tips",
+    );
+}
+
+#[test]
+fn a_wide_row_scrolls_like_any_other() {
+    let mut t = with_a_wide_row();
+    t.send(&at("pointerup", "p1", 60, 20));
+    t.send("!resize 0 p1-l1 width=200 height=100");
+    // What we have done ourselves says nothing new.
+    t.send("!scroll 0 p1-l0 scroll-x=50");
+    has_not(&t.settle(), ".scroll-to");
+    let out = t.send("!scroll 1 p1-l0 delta-x=-100 scroll-x=100 phase=move");
+    has(&out, "!ack scroll 1 handled=true");
+    // Pressing a title that is only seen in part shows all of it. The finger that does it moves nothing else.
+    t.send(&at("pointerdown", "p1-l0-i2", 350, 70));
+    t.send(&at("pointermove", "p1-l0-i2", 352, 71));
+    assert_eq!(t.at()[0], Some(2));
+    has(&t.settle(), ".scroll-to p1-l0 x=238.0");
+    t.send(&at("pointerup", "p1-l0-i2", 352, 71));
+    // With keys, too
+    t.send("!keydown 0 p1 key=ArrowRight");
+    assert_eq!(t.at()[0], Some(0));
+    has(&t.settle(), ".scroll-to p1-l0 x=0.0");
 }
 
 #[test]
