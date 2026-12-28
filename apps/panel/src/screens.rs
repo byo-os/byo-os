@@ -8,7 +8,7 @@ use std::io::Write;
 use byo::Prop;
 
 use crate::draw::{HEIGHT, quote};
-use crate::{Panel, is, prop, system, text};
+use crate::{Panel, apart, is, prop, system, text};
 
 /// The start of the IDs of the other bars, with the number of their screen, and of what is in them
 const OTHER: &str = "other-";
@@ -17,6 +17,7 @@ const OTHER: &str = "other-";
 #[derive(Debug, Clone, PartialEq)]
 struct Screen {
     id: String,
+    /// The main one, or the first of our own if that is a phone. Its space is our object `space`.
     is_main: bool,
     at: [f64; 2],
     size: [f64; 2],
@@ -28,6 +29,9 @@ pub struct Screens {
     active: String,
     /// What the window daemon has said about that
     told: String,
+    /// The first one, if it has to be said that `space` is about it, and where it begins
+    first: String,
+    corner: [f64; 2],
     /// Where all of our places are, as it was sent
     placed: String,
     /// The bars of the others, by the number of their screen, as they were sent
@@ -56,13 +60,14 @@ impl<W: Write> Panel<W> {
         out
     }
 
-    /// All of them if there are several, the main one first
+    /// All monitors if there are several screens, the main one first
     fn several(&self) -> Vec<Screen> {
         let all = self.tree.objects_of_type("screen");
         if all.len() < 2 {
             return Vec::new();
         }
         let mut all: Vec<_> = (all.into_iter())
+            .filter(|s| !apart::is_phone(text(s, "device")))
             .map(|s| {
                 let sides = |names: [&str; 2]| names.map(|n| text(s, n).parse().unwrap_or(0.0));
                 Screen {
@@ -75,6 +80,42 @@ impl<W: Write> Panel<W> {
             .collect();
         all.sort_by(|a, b| b.is_main.cmp(&a.is_main).then_with(|| a.id.cmp(&b.id)));
         all
+    }
+
+    /// Whether the bar is on this one
+    pub fn is_active_screen(&self, screen: &str) -> bool {
+        self.screens.active == screen
+    }
+
+    /// ` screen=…` for our object `space`, if that isn't about the main screen
+    pub fn space_screen(&self) -> String {
+        match self.screens.first.as_str() {
+            "" => String::new(),
+            id => format!(" screen={}", quote(id)),
+        }
+    }
+
+    /// Where the first of our screens begins
+    pub fn first_corner(&self) -> (f64, f64) {
+        (self.screens.corner[0], self.screens.corner[1])
+    }
+
+    /// The main screen may be a phone, so our first one is another.
+    fn notice_first(&mut self, all: &mut [Screen]) {
+        let Some(first) = all.first_mut() else {
+            self.screens.corner = [0.0, 0.0];
+            if !std::mem::take(&mut self.screens.first).is_empty() {
+                self.write_reserve();
+            }
+            return;
+        };
+        let is_main = std::mem::replace(&mut first.is_main, true);
+        let id = if is_main { "" } else { &first.id };
+        self.screens.corner = first.at;
+        if self.screens.first != id {
+            id.clone_into(&mut self.screens.first);
+            self.write_reserve();
+        }
     }
 
     /// `screen=compositor:dp-1` for something that belongs to the bar, or nothing if there is only one
@@ -94,13 +135,17 @@ impl<W: Write> Panel<W> {
 
     /// Put all of our places on their screens, if there are several, and draw the other bars.
     pub fn place_screens(&mut self) {
-        let all = self.several();
+        let mut all = self.several();
+        self.notice_first(&mut all);
         let told = self.tree.objects_of_type("window-manager").pop();
         let told = told.map_or("", |m| text(m, "screen")).to_owned();
         let is_there = |id: &str| all.iter().any(|s| s.id == id);
         let was_on = self.screens.active.clone();
         if told != self.screens.told {
-            self.screens.active.clone_from(&told);
+            // While someone uses a phone, it stays where it is.
+            if is_there(&told) || !self.role.is_apart {
+                self.screens.active.clone_from(&told);
+            }
             self.screens.told = told;
         }
         if !is_there(&self.screens.active) {

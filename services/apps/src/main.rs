@@ -416,6 +416,7 @@ impl Apps {
             is_new: props.iter().any(|p| p.key() == "new"),
             seat: get(props, "seat").map(str::to_owned),
             from: get(props, "from").map(str::to_owned),
+            screen: get(props, "screen").map(str::to_owned),
         };
         let paths = get(props, "paths").unwrap_or_default().lines();
         let items = paths.chain(get(props, "url")).filter(|i| !i.is_empty());
@@ -704,6 +705,7 @@ fn main() {
             "appearance",
             "window-info",
             "window-manager",
+            "screen",
             "process",
             "crash",
             "app",

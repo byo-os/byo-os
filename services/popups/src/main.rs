@@ -278,6 +278,18 @@ impl Popups {
         self.popups.iter_mut().find(|p| p.number == number)
     }
 
+    /// The screen of a popup, if there are several: the one that it says, or else that of what it is next to
+    fn screen_for(&self, popup: &Popup) -> Option<&byo::screens::Screen> {
+        if self.known.len() < 2 {
+            return None;
+        }
+        let said = self.tree.get(&popup.id).map_or("", |p| text(p, "screen"));
+        self.known.get(said).or_else(|| {
+            let Rect { x, y, w, h } = popup.levels.first()?.anchor?;
+            self.known.around(&byo::screens::Place::new(x, y, w, h))
+        })
+    }
+
     /// The screen that something is on
     fn screen_of(&self, anchor: Rect) -> Rect {
         let (w, h) = self.screen;
@@ -642,7 +654,8 @@ impl Popups {
     fn is_held(&mut self, number: u32, props: &[Prop], now: Instant) -> Option<Point> {
         let to = self.follow(number, props, now)?;
         let (since, from) = self.popup(number)?.first?;
-        let is_phone = self.is_phone();
+        let popup = self.popups.iter().find(|p| p.number == number)?;
+        let is_phone = self.is_phone(popup);
         let still = if is_phone { phone::STILL } else { STILL };
         let has_moved = (to.0 - from.0).hypot(to.1 - from.1) > still;
         // Holding something is how one opens a menu there, so that alone doesn't choose anything.

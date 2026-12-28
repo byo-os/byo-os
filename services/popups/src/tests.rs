@@ -359,6 +359,57 @@ fn menus_open_on_the_screen_of_their_button() {
     has(&out, "left-[1392px] top-[346px]");
 }
 
+/// A phone and a monitor, either of them the main one
+fn next_to_a_phone(is_phone_main: bool) -> Test<impl Fn() -> String> {
+    let mut t = start();
+    let (phone, desktop, device) = match is_phone_main {
+        true => ("main", "", "device=phone"),
+        false => ("", "main", ""),
+    };
+    t.send(&format!(
+        "+screen c:p x=2000 y=100 width=390 height=844 device=phone {phone}
+         +screen c:d x=0 y=0 width=1000 height=800 {desktop} +appearance s:look {device}
+         +reserve p:phone screen=c:p top=44 +reserve p:desktop screen=c:d top=32"
+    ));
+    t
+}
+
+#[test]
+fn menus_are_those_of_their_screen() {
+    for is_phone_main in [true, false] {
+        let mut t = next_to_a_phone(is_phone_main);
+        let out = t.send(&MENU.replace("x=100 y=200", "x=2100 y=300"));
+        has(&out, "device=phone");
+        has(&out, "max-w-[374px]");
+        let out = t.send("!resize 1 p1-l0 width=200 height=150");
+        has(&out, "left-[2100px] top-[316px]");
+        // The submenu takes its place.
+        let out = t.send("!click 0 p1-l0-i3 button=0");
+        has(&out, "+view p1-l1-back ");
+        has(&out, "max-w-[374px]");
+
+        t.send("-popup a:p");
+        let out = t.send(MENU);
+        has(&out, "device=desktop");
+        has_not(&out, "max-w-[");
+        t.send("!resize 1 p2-l0 width=200 height=150");
+        let out = t.send("!click 0 p2-l0-i3 button=0");
+        has_not(&out, "p2-l1-back");
+        has(&out, "?measure");
+    }
+}
+
+#[test]
+fn titles_are_as_wide_as_their_phone() {
+    let mut t = next_to_a_phone(false);
+    let out = t.send(
+        "+popup p:menus titles x=2000 y=144 from-y=120 screen=c:p {
+            +menu-item p:a label=App type=menu { +menu-item p:b label=About } }",
+    );
+    has(&out, "left-[2008px] top-[144px] w-[374px]");
+    has(&out, "device=phone");
+}
+
 const FLOATING: &str = "+menu a:bar { +menu-item a:file label=File { +menu-item a:new label=New } }
     +menu m:edit label=Edit { +menu-item m:copy label=Copy }
     +popup w:p x=20 y=40 title=Notes window=a:w stays {

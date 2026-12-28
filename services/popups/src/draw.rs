@@ -137,6 +137,8 @@ fn draw_level(
         "opacity-0"
     };
     let is_stacked = popups.is_stacked(open);
+    // Only the first one knows where it is.
+    let width = popups.screen_for(open).map_or(screen.w, |s| s.place.width);
     let (x, y) = at.unwrap_or((EDGE, EDGE));
     let least = popup.filter(|_| index == 0).map_or(0.0, |p| {
         let own = text(p, "min-width").parse().unwrap_or(0.0);
@@ -162,11 +164,12 @@ fn draw_level(
     let (class, events) = match is_stacked {
         false => (class, "resize, pointerdown, pointermove"),
         true => (
-            format!("{class} max-w-[{:.0}px]", screen.w - 2.0 * EDGE),
+            format!("{class} max-w-[{:.0}px]", width - 2.0 * EDGE),
             LEVEL_EVENTS,
         ),
     };
-    let props = [val("class", class), val("events", events)];
+    let mut props = vec![val("class", class), val("events", events)];
+    props.extend(popups.device_of(open));
     page.put_with("view", &level_id(number, index), &props, |page| {
         // Without any, all text starts as far from the edge as in other menus.
         let has_marks = !is_list && (popups.has_marks() || items.iter().any(|i| is(i, "checked")));

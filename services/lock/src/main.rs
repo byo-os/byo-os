@@ -24,7 +24,6 @@ use std::time::{Duration, Instant};
 
 use byo::protocol::{RequestKind, ResponseKind};
 use byo::{Command, Prop};
-use byo_kit::device;
 use byo_kit::icons::Picture;
 use byo_kit::keys::KeyStyle;
 use byo_kit::motion::FIRM;
@@ -156,6 +155,12 @@ pub struct Screen {
     requests: u64,
     parts: Parts,
     known: byo::screens::Screens,
+    /// What the main screen is, as `appearance` says it. It only counts if there are no others.
+    says_phone: bool,
+    /// The ID of the screen that one can log in on. It is the main one if this isn't there.
+    on: String,
+    /// The one that someone uses, as the window daemon says it
+    used: String,
     /// What is on the other screens, as it was drawn, by their keys
     sides: Vec<(String, Vec<u8>)>,
 }
@@ -163,7 +168,13 @@ pub struct Screen {
 impl Screen {
     pub fn new(out: SharedOut, mode: Mode, begin: Begin) -> Self {
         out.batch(|em| {
-            em.observe_many(&["appearance", "key-bindings", "screen", "wallpaper"])?;
+            em.observe_many(&[
+                "appearance",
+                "key-bindings",
+                "screen",
+                "wallpaper",
+                "window-manager",
+            ])?;
             em.observe(byo_kit::formats::OBSERVED)?;
             for (id, domain, key, default) in SETTINGS {
                 em.upsert(
@@ -233,6 +244,9 @@ impl Screen {
             requests: 0,
             parts: Parts::default(),
             known: Default::default(),
+            says_phone: false,
+            on: String::new(),
+            used: String::new(),
             sides: Vec::new(),
         };
         screen.bind_keys();
@@ -251,6 +265,90 @@ impl Screen {
         let seq = self.requests;
         self.out.batch(|em| em.request(kind, seq, target, props));
         seq
+    }
+
+    // Which screen it is on
+
+    /// The one that one can log in on, and that has all the rest
+    pub fn host(&self) -> Option<&byo::screens::Screen> {
+        self.known.get(&self.on).or(self.known.main())
+    }
+
+    /// Whether that is a phone. The others are as they are.
+    pub fn is_phone(&self) -> bool {
+        match self.host() {
+            Some(host) if self.known.len() > 1 => host.is_phone(),
+            host => self.says_phone || host.is_some_and(|s| s.is_phone()),
+        }
+    }
+
+    /// There is a phone next to a monitor, so one goes on with whichever one takes. With only monitors, it stays on the main one.
+    pub fn is_mixed(&self) -> bool {
+        let phones = self.known.iter().filter(|s| s.is_phone()).count();
+        phones > 0 && phones < self.known.len()
+    }
+
+    /// The object that hides the screen
+    pub fn kind(&self) -> &'static str {
+        match self.mode {
+            Mode::Lock => "lock",
+            Mode::Greeter => "view",
+        }
+    }
+
+    /// Someone goes on at another screen, by its key.
+    fn go_to(&mut self, key: &str) {
+        let screen = self.known.iter().find(|s| s.key() == key);
+        let Some(id) = screen.map(|s| s.id.clone()) else {
+            return;
+        };
+        let was_phone = self.is_phone();
+        self.on = id;
+        // The compositor shows nothing else meanwhile, whichever of them comes first.
+        let props = [val("screen", self.on.clone())];
+        let root = format!("screen-{}", self.number);
+        self.page(|page| page.patch(self.kind(), &root, &props));
+        if self.is_phone() != was_phone {
+            self.lower();
+        }
+        self.draw_wall();
+        self.draw();
+        self.focus();
+    }
+
+    /// Another device, or another screen
+    fn devices_changed(&mut self, was_phone: bool) {
+        if !self.on.is_empty() && self.known.get(&self.on).is_none() {
+            self.on.clear();
+            if self.is_shown {
+                let root = format!("screen-{}", self.number);
+                self.page(|page| page.patch(self.kind(), &root, &[Prop::remove("screen")]));
+            }
+        }
+        if self.is_phone() != was_phone {
+            self.lower();
+            self.draw();
+            self.focus();
+        }
+    }
+
+    /// Someone swipes up on a phone while the other screen has the field. Then that is here.
+    fn lift_side(&mut self, kind: &str, key: &str, props: &[Prop]) {
+        let y = number(props, "client-y").unwrap_or(0.0);
+        match (kind, self.lifted) {
+            ("pointerdown", _) if get(props, "button").unwrap_or("0") == "0" => {
+                self.lifted = Some(y);
+            }
+            ("pointerup", Some(from)) => {
+                self.lifted = None;
+                if from - y > phone::UP || (from - y).abs() < phone::TAP {
+                    self.go_to(key);
+                    self.raise();
+                }
+            }
+            ("pointercancel", _) => self.lifted = None,
+            _ => {}
+        }
     }
 
     fn bind_keys(&self) {
@@ -344,7 +442,13 @@ impl Screen {
         self.message = Default::default();
         self.person = None;
         self.keys.set_layouts(&self.settings["layouts"]);
+        self.on.clear();
+        if self.is_mixed() {
+            let used = self.known.get(&self.used).or(self.host());
+            self.on = used.map_or(String::new(), |s| s.id.clone());
+        }
         self.lower();
+        self.draw_wall();
         let n = self.number;
         self.page(|page| draw::root(n, &self.mode, self, page));
         match &self.people[..] {
@@ -457,7 +561,7 @@ impl Screen {
 
     /// What our keys, and what one swipes, are told. Returns whether it was for them.
     fn phone_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
-        if !device::is_phone() || !self.is_shown || self.is_dark {
+        if !self.is_phone() || !self.is_shown || self.is_dark {
             return false;
         }
         let name = id.rsplit_once('-').map_or(id, |(name, _)| name);
@@ -668,7 +772,7 @@ impl Screen {
         self.draw_sides();
     }
 
-    /// Width divided by height of the main screen
+    /// Width divided by height of the screen that the picture was made for
     pub fn proportions(&self) -> f64 {
         let (width, height) = self.size;
         f64::from(width.max(1)) / f64::from(height.max(1))
@@ -676,8 +780,8 @@ impl Screen {
 
     /// The other screens have the wallpaper, too.
     fn draw_sides(&mut self) {
-        let main = self.known.main().map(|s| s.id.as_str());
-        let others = self.known.iter().filter(|s| Some(s.id.as_str()) != main);
+        let host = self.host().map(|s| s.id.as_str());
+        let others = self.known.iter().filter(|s| Some(s.id.as_str()) != host);
         let new: Vec<_> = others
             .filter(|_| self.is_shown)
             .map(|other| {
@@ -689,11 +793,7 @@ impl Screen {
         self.page(|page| {
             for (key, _) in &self.sides {
                 if !new.iter().any(|(new, _)| new == key) {
-                    let kind = match self.mode {
-                        Mode::Lock => "lock",
-                        Mode::Greeter => "view",
-                    };
-                    page.remove(kind, &draw::side_id(key));
+                    page.remove(self.kind(), &draw::side_id(key));
                 }
             }
             for side in new.iter().filter(|s| !self.sides.contains(s)) {
@@ -712,9 +812,9 @@ impl Screen {
         let id = match () {
             () if !self.is_shown || self.is_dark => return,
             // Real keys show what is below the clock, too.
-            () if device::is_phone() && !self.is_up => format!("screen-{}", self.number),
+            () if self.is_phone() && !self.is_up => format!("screen-{}", self.number),
             () if self.is_ready => format!("ready-{}", self.field),
-            () if device::is_phone() && (self.asks_who() || self.person.is_some()) => {
+            () if self.is_phone() && (self.asks_who() || self.person.is_some()) => {
                 format!("typed-{}", self.field)
             }
             () if self.is_other => "who".to_owned(),
@@ -794,10 +894,10 @@ impl Screen {
         }
     }
 
-    /// The one for the main screen, or for all of them
+    /// The one for the screen that one logs in on, or for all of them
     fn of_web(&self) -> Option<&Vec<Prop>> {
-        let main = self.known.main().map(|s| s.id.as_str());
-        let is_here = |p: &&Vec<Prop>| get(p, "screen").is_none_or(|s| Some(s) == main);
+        let host = self.host().map(|s| s.id.as_str());
+        let is_here = |p: &&Vec<Prop>| get(p, "screen").is_none_or(|s| Some(s) == host);
         self.from_web.values().find(is_here)
     }
 
@@ -840,7 +940,9 @@ impl Screen {
     }
 
     pub fn command(&mut self, command: Command) {
+        let was_phone = self.is_phone();
         if self.known.apply(&command) {
+            self.devices_changed(was_phone);
             return self.draw_sides();
         }
         let is_whole = matches!(command, Command::Upsert { .. });
@@ -860,11 +962,15 @@ impl Screen {
                             self.is_light = scheme == "light";
                             self.draw_wall();
                         }
-                        let says = is_whole || has(&props, "device");
-                        if says && device::set(get(&props, "device") == Some("phone")) {
-                            self.lower();
-                            self.draw();
-                            self.focus();
+                        if is_whole || has(&props, "device") {
+                            let device = get(&props, "device").unwrap_or_default();
+                            self.says_phone = byo::screens::is_phone(device);
+                            self.devices_changed(was_phone);
+                        }
+                    }
+                    "window-manager" => {
+                        if let Some(screen) = get(&props, "screen") {
+                            screen.clone_into(&mut self.used);
                         }
                     }
                     "key-bindings" => {
@@ -945,8 +1051,19 @@ impl Screen {
                 }
             }
             ("activate", _) if id == "key" => drop(self.lock()),
-            // Whoever presses another screen still wants to type here.
-            ("pointerdown", _) if id.starts_with("side-") => self.focus(),
+            (_, _) if id.starts_with("side-") => {
+                let key = &id["side-".len()..];
+                let is_phone = self.known.iter().any(|s| s.key() == key && s.is_phone());
+                match kind {
+                    // That only brings the light back.
+                    _ if self.is_dark => {}
+                    _ if self.is_mixed() && is_phone => self.lift_side(kind, key, props),
+                    "pointerdown" if self.is_mixed() => self.go_to(key),
+                    // Whoever presses another screen still wants to type here.
+                    "pointerdown" => self.focus(),
+                    _ => {}
+                }
+            }
             ("resize", "screen") => {
                 let side = |name| number(props, name).unwrap_or(0.0);
                 let scale = number(props, "scale").unwrap_or(1.0);
@@ -954,7 +1071,7 @@ impl Screen {
                 let pixels = |side: f64| (side * scale).round() as u32;
                 self.size = (pixels(self.area.0), pixels(self.area.1));
                 self.draw_wall();
-                if device::is_phone() {
+                if self.is_phone() {
                     // The keys are as wide as it is.
                     self.draw();
                 }

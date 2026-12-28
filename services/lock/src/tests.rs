@@ -301,6 +301,76 @@ fn a_phone_has_its_own_keys() {
     assert!(out.contains("@lock screen-1 open"), "{out}");
 }
 
+/// A phone next to a monitor, either of them the main one
+fn docked(is_phone_main: bool) -> Test {
+    let mut t = Test::new();
+    let (phone, monitor, device) = match is_phone_main {
+        true => ("main", "", "device=phone"),
+        false => ("", "main", ""),
+    };
+    t.send(&format!(
+        "+appearance s:look {device}
+         +screen c:p x=0 y=0 width=390 height=844 scale=1 device=phone {phone}
+         +screen c:d x=500 y=0 width=1000 height=800 scale=1 {monitor}"
+    ));
+    t
+}
+
+#[test]
+fn each_device_is_locked_in_its_own_way() {
+    let mut t = docked(false);
+    let out = t.send(".lock screen");
+    assert!(out.contains("+text-field answer-"), "{out}");
+    assert!(out.contains("+lock side-p "), "{out}");
+    t.hear();
+    t.send("!resize 0 screen-1 width=1000 height=800 scale=1");
+    // Whoever swipes up on the phone gets the keys there.
+    t.send("!pointerdown 0 side-p client-y=700");
+    let out = t.send("!pointerup 0 side-p client-y=400");
+    assert!(out.contains("@lock screen-1 screen=c:p"), "{out}");
+    assert!(
+        out.contains("+view keys-1 ") && !out.contains("+text-field"),
+        "{out}"
+    );
+    assert!(
+        out.contains("-lock side-p") && out.contains("+lock side-d "),
+        "{out}"
+    );
+    // And back
+    let out = t.send("!pointerdown 1 side-d");
+    assert!(out.contains("@lock screen-1 screen=c:d"), "{out}");
+    assert!(out.contains("+text-field answer-"), "{out}");
+    t.answer("right");
+    let out = t.hear();
+    assert!(
+        out.contains("-lock screen-1") && out.contains("-lock side-p"),
+        "{out}"
+    );
+}
+
+#[test]
+fn one_logs_in_where_one_was() {
+    let mut t = docked(true);
+    // Nobody says which one is used, so it is the main one.
+    let out = t.send(".lock screen");
+    assert!(
+        out.contains("Swipe up to unlock") && !out.contains("+text-field"),
+        "{out}"
+    );
+    t.hear();
+    // If that is gone, the other one has the field.
+    let out = t.send("-screen c:p @screen c:d main +appearance s:look");
+    assert!(out.contains("+text-field answer-"), "{out}");
+
+    let mut t = docked(true);
+    t.send("+window-manager w:manager screen=c:d");
+    let out = t.send(".lock screen");
+    assert!(
+        out.contains("screen=c:d") && out.contains("+text-field answer-"),
+        "{out}"
+    );
+}
+
 #[test]
 fn a_phone_forgets_what_was_typed() {
     let mut t = Test::new();

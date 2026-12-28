@@ -2,9 +2,13 @@
 //! `application` objects of `byo-apps`, and windows `window-info` objects of `byo-windows`.
 //! Any other program can do the same, instead of this one or as well.
 
+#[path = "../../panel/src/apart.rs"]
+mod apart;
 mod draw;
+mod handoff;
 mod home;
 mod icons;
+mod parts;
 mod place;
 mod preview;
 mod reorder;
@@ -87,6 +91,7 @@ fn is(object: &Object, name: &str) -> bool {
 }
 
 /// What is kept in files.
+#[derive(Debug, Clone)]
 struct Files {
     /// The apps that are always in the dock, one per line
     dock: PathBuf,
@@ -141,9 +146,13 @@ enum Does {
     Folder(FolderDoes),
 }
 
+/// What there is on the monitors, or on one phone. See `parts.rs`.
 struct Launcher {
     out: SharedOut,
     tree: ObjectTree,
+    /// The screen of the phone that this one is for, unless it is the first part
+    own: Option<String>,
+    role: apart::Role,
     files: Option<Files>,
     /// Without their owner, as in `org_gnome_Calculator`. `None` until there are apps.
     kept: Option<Vec<String>>,
@@ -158,7 +167,7 @@ struct Launcher {
     /// The items of the grid that are needed.
     range: (usize, usize),
     hovered: Option<usize>,
-    seqs: HashMap<&'static str, u64>,
+    seqs: apart::Counts,
     /// The app that a menu is about, and what its items do
     menu: Option<(String, Vec<Does>)>,
     keys: KeyStyle,
@@ -181,6 +190,8 @@ struct Launcher {
     hovered_stack: Option<usize>,
     /// The same for the button with all apps
     is_all_hovered: bool,
+    /// The same for the app that is on a phone
+    is_handoff_hovered: bool,
     /// The same for windows that are minimized
     hovered_mini: Option<usize>,
     /// Where something is held over the dock, and since when
@@ -253,6 +264,7 @@ impl Launcher {
             stack: None,
             hovered_stack: None,
             is_all_hovered: false,
+            is_handoff_hovered: false,
             hovered_mini: None,
             held: None,
             carried: None,
@@ -275,6 +287,8 @@ impl Launcher {
             often: Parts::default(),
             out,
             tree: ObjectTree::new(),
+            own: None,
+            role: apart::Role::default(),
             files,
             kept,
             counts: counts.collect(),
@@ -285,7 +299,7 @@ impl Launcher {
             current: 0,
             range: (0, 0),
             hovered: None,
-            seqs: HashMap::new(),
+            seqs: apart::Counts::default(),
             menu: None,
             keys: KeyStyle::default(),
             dock: Parts::default(),
@@ -320,9 +334,34 @@ impl Launcher {
     }
 
     fn seq(&mut self, kind: &'static str) -> u64 {
-        let next = self.seqs.entry(kind).or_default();
-        *next += 1;
-        *next - 1
+        self.seqs.next(kind)
+    }
+
+    /// Whether something with a `screen` is on one of ours
+    fn is_ours(&self, object: &Object) -> bool {
+        self.role.has(&self.tree, text(object, "screen"))
+    }
+
+    /// Where what is opened should be, if there are several kinds of devices
+    fn asked_here(&self) -> Option<Prop> {
+        self.place.on.prop().filter(|_| self.role.is_apart)
+    }
+
+    /// Whether an app only has windows on another device
+    fn is_elsewhere(&self, app: &Object) -> bool {
+        if !self.role.is_apart {
+            return false;
+        }
+        let windows = self.tree.objects_of_type("window-info").into_iter();
+        let its = windows.filter(|w| self.app_of(w).is_some_and(|a| a.id == app.id));
+        let mut is_there = false;
+        for window in its {
+            if self.is_ours(window) {
+                return false;
+            }
+            is_there = true;
+        }
+        is_there
     }
 
     fn number(&mut self, app: &str) -> usize {
@@ -397,6 +436,7 @@ impl Launcher {
         let mut windows = self.tree.objects_of_type("window-info");
         // Dialogs belong to their window, and some to the desktop.
         windows.retain(|w| text(w, "parent").is_empty() && !is(w, "unlisted"));
+        windows.retain(|w| self.is_ours(w));
         windows.sort_by_key(|w| text(w, "order").parse::<i64>().unwrap_or(0));
         let kept = self.kept.clone().unwrap_or_default();
         let kept = kept.into_iter().filter(|k| self.app(k).is_some());
@@ -427,7 +467,8 @@ impl Launcher {
         for app in self.apps() {
             let name = local(&app.id);
             let runs = is(app, "running") || is(app, "starting");
-            if runs && !items.iter().chain(&others).any(|i| i.app == name) {
+            let is_there = || items.iter().chain(&others).any(|i| i.app == name);
+            if runs && !is_there() && !self.is_elsewhere(app) {
                 others.push(Item {
                     app: name.to_owned(),
                     is_known: true,
@@ -556,6 +597,7 @@ impl Launcher {
         let mut props: Vec<Prop> = action.map(|a| val("action", a)).into_iter().collect();
         props.extend(is_new.then(|| flag("new")));
         props.extend(self.home_from(app).map(|from| val("from", from)));
+        props.extend(self.asked_here());
         props.extend(seat.map(|s| val("seat", s)));
         self.out
             .batch(|em| em.request("launch", seq, &target, &props));
@@ -812,6 +854,9 @@ impl Launcher {
         let Some(info) = self.tree.get(info) else {
             return;
         };
+        if message == "activate" && !self.is_ours(info) {
+            return self.bring_here(text(info, "window"), seat);
+        }
         let props: Vec<Prop> = seat.map(|s| val("seat", s)).into_iter().collect();
         self.out
             .batch(|em| em.message(message, text(info, "window"), &props));
@@ -891,7 +936,7 @@ impl Launcher {
         if let Some(handled) = self.home_event(kind, view, props, Instant::now()) {
             return handled;
         }
-        if self.status_event(kind, view, props) {
+        if self.status_event(kind, view, props) || self.handoff_event(kind, view, props) {
             return true;
         }
         if let (Some(app), "click") = (view.strip_prefix("pick-"), kind) {
@@ -1234,8 +1279,11 @@ impl Launcher {
                 KeyStyle::Mac => "Meta+Space",
                 KeyStyle::Pc => KEYS,
             };
-            self.out
-                .batch(|em| em.upsert("shortcut", "key", &[val("keys", keys)]));
+            // The others use that of the first.
+            if self.own.is_none() {
+                self.out
+                    .batch(|em| em.upsert("shortcut", "key", &[val("keys", keys)]));
+            }
         }
         if self.kept.is_none() && !self.tree.objects_of_type("application").is_empty() {
             self.kept = Some(self.choose_kept());
@@ -1338,39 +1386,31 @@ fn main() {
         counts: data.join("launches"),
         stacks: config.join("dock-folders"),
     });
-    let mut launcher = Launcher::new(SharedOut::new(io::stdout()), files);
-    launcher.start();
+    let mut launchers = parts::Launchers::new(io::stdout(), files);
+    launchers.start();
     let (sender, inputs) = mpsc::channel();
     std::thread::spawn(move || {
         // Nobody listens any more if everything ends.
         byo_kit::input::read(|commands| drop(sender.send(commands)));
     });
-    launcher.draw();
+    launchers.draw();
     loop {
-        let next = [launcher.next_move(), launcher.home.next()];
-        let wait = next
-            .into_iter()
-            .flatten()
-            .min()
-            .map_or(Duration::from_secs(3600), |at| {
-                at.saturating_duration_since(Instant::now())
-            });
+        let wait = launchers.next().map_or(Duration::from_secs(3600), |at| {
+            at.saturating_duration_since(Instant::now())
+        });
         match inputs.recv_timeout(wait) {
             Ok(first) => {
-                launcher.update(first);
+                launchers.update(first);
                 // Whatever else there is, too, before it is drawn
                 while let Ok(more) = inputs.try_recv() {
-                    launcher.update(more);
+                    launchers.update(more);
                 }
             }
             Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => break,
         }
-        match launcher.home.is_on {
-            true => launcher.tick_home(Instant::now()),
-            false => launcher.move_dock(Instant::now()),
-        }
-        launcher.draw();
+        launchers.tick(Instant::now());
+        launchers.draw();
     }
 }
 

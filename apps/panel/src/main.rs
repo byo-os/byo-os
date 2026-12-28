@@ -2,10 +2,12 @@
 //! notifications below it. It is an ordinary client that observes the objects of
 //! `services/DESKTOP.md`. Any other program can do the same, instead of this one or as well.
 
+mod apart;
 mod calendar;
 mod controls;
 mod draw;
 mod menus;
+mod parts;
 mod phone;
 mod screens;
 mod system;
@@ -94,9 +96,15 @@ struct Popup {
     left: Option<Duration>,
 }
 
+/// What there is on the monitors, or on one phone. See `parts.rs`.
 struct Panel<W: Write> {
     out: W,
     tree: ObjectTree,
+    /// The screen of the phone that this one is for, unless it is the first part
+    own: Option<String>,
+    role: apart::Role,
+    /// Someone uses the screen of another part, where notifications come then.
+    is_unused: bool,
     /// Numbers for objects, as our own IDs can't have those of others in them. The newest are
     /// last.
     numbers: HashMap<String, u32>,
@@ -113,10 +121,8 @@ struct Panel<W: Write> {
     popup: Option<String>,
     /// The item of the menu bar whose menu is open, and for whom
     open: Option<(String, Option<String>)>,
-    /// The next sequence number of each kind of event.
-    seqs: HashMap<String, u64>,
-    /// The next sequence number of requests
-    requests: u64,
+    /// The next sequence number of each kind of event
+    seqs: apart::Counts,
     scrolled: f64,
     /// What is on the screen: each part with its ID.
     drawn: Vec<(String, Vec<Part>)>,
@@ -140,6 +146,9 @@ impl<W: Write> Panel<W> {
         Self {
             out,
             tree: ObjectTree::new(),
+            own: None,
+            role: apart::Role::default(),
+            is_unused: false,
             numbers: HashMap::new(),
             last: 0,
             popups: HashMap::new(),
@@ -149,8 +158,7 @@ impl<W: Write> Panel<W> {
             menu: None,
             popup: None,
             open: None,
-            seqs: HashMap::new(),
-            requests: 0,
+            seqs: apart::Counts::default(),
             scrolled: 0.0,
             drawn: Vec::new(),
             time: String::new(),
@@ -263,9 +271,7 @@ impl<W: Write> Panel<W> {
 
     /// Tell the owner of an object what someone did with it.
     fn tell(&mut self, kind: &str, target: &str, seat: Option<&str>, props: &[Prop]) {
-        let seq = self.seqs.entry(kind.to_owned()).or_default();
-        let number = *seq;
-        *seq += 1;
+        let number = self.seqs.next(kind);
         let mut props = props.to_vec();
         props.extend(seat.map(|seat| Prop::val("seat", seat)));
         self.batch(|em| em.event(kind, number, target, &props));
@@ -331,10 +337,13 @@ impl<W: Write> Panel<W> {
             if let Command::Upsert { kind, id, props } = command {
                 self.number(id);
                 let is_urgent = prop(props, "urgency") == Some("critical");
-                // The others are in the list.
-                if kind == "notification" && (is_urgent || !self.controls.is_quiet) {
+                // The others are in the list, or on the screen that someone uses.
+                if kind != "notification" || self.is_unused {
+                    continue;
+                }
+                if is_urgent || !self.controls.is_quiet {
                     self.popups.insert(id.to_string(), Popup::default());
-                } else if kind == "notification" && props.iter().any(|p| p.key() == "transient") {
+                } else if props.iter().any(|p| p.key() == "transient") {
                     // Those are only for the moment, and nothing else would end them.
                     let reason = [Prop::val("reason", "expired")];
                     self.tell("close", id, None, &reason);
@@ -367,6 +376,9 @@ impl<W: Write> Panel<W> {
                 pace.learn(task, now);
                 // Whoever waits for it may not look at it.
                 let is_over = matches!(text(task, "state"), "done" | "failed");
+                if is_over && self.is_unused {
+                    continue;
+                }
                 if is_over && !self.are_tasks_open && !self.controls.is_quiet {
                     self.popups.entry(id.to_string()).or_default();
                 } else if !is_over {
@@ -615,8 +627,9 @@ impl<W: Write> Panel<W> {
     }
 
     fn ask_events(&mut self) {
-        let props = self.calendar.ask(self.requests);
-        self.ask("events", "calendar:all", &props);
+        let seq = self.next_request();
+        let props = self.calendar.ask(seq);
+        self.request_as(seq, "events", "calendar:all", &props);
     }
 
     /// The clock, and what it opens. Returns whether it was about that.
@@ -664,8 +677,9 @@ impl<W: Write> Panel<W> {
     }
 
     fn ask_forecast(&mut self) {
-        self.forecast.ask(self.requests);
-        self.ask("forecast", byo_kit::weather::SERVICE, &[]);
+        let seq = self.next_request();
+        self.forecast.ask(seq);
+        self.request_as(seq, "forecast", byo_kit::weather::SERVICE, &[]);
     }
 
     /// The weather, and what it opens. Returns whether it was about that.
@@ -766,6 +780,9 @@ impl<W: Write> Panel<W> {
     fn open_title(&mut self, id: Option<String>, seat: Option<&str>) {
         if id.is_some() {
             self.reveal_bar();
+            if id.as_deref() != Some(system::ID) {
+                self.use_window(seat);
+            }
         }
         let old = self.open.take();
         let number = |id: &String| match id.as_str() {
@@ -1017,27 +1034,25 @@ fn read(commands: mpsc::Sender<Vec<Command>>) {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let mut panel = Panel::new(io::stdout());
-    panel.start();
+    let mut panels = parts::Panels::new(io::stdout());
+    panels.start();
 
     let (sender, commands) = mpsc::channel();
     std::thread::spawn(move || read(sender));
     loop {
         let time = jiff::Zoned::now();
-        panel.calendar.now = time.datetime();
-        panel.calendar.follow();
-        panel.time = panel.clock.show(&time);
-        panel.expire(Instant::now());
-        panel.draw();
-        let minute = panel.clock.left(&time);
-        let expiry = panel.next_expiry();
+        panels.show_time(&time);
+        panels.expire(Instant::now());
+        panels.draw();
+        let minute = panels.left(&time);
+        let expiry = panels.next_expiry();
         let expiry = expiry.map(|e| e.saturating_duration_since(Instant::now()));
         match commands.recv_timeout(expiry.map_or(minute, |e| e.min(minute))) {
             Ok(first) => {
-                panel.update(first, Instant::now());
+                panels.update(first, Instant::now());
                 // Whatever else there is, too, before it is drawn
                 while let Ok(more) = commands.try_recv() {
-                    panel.update(more, Instant::now());
+                    panels.update(more, Instant::now());
                 }
             }
             Err(RecvTimeoutError::Timeout) => {}

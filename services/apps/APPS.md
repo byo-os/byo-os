@@ -159,6 +159,17 @@ If it doesn't matter with which app:
 With `from="x y width height"`, which `?launch` has, too, its window [comes out of the icon](../windows/WINDOWS.md#where-windows-come-from)
 that is there on the screen. The app isn't told about that.
 
+With several screens, both can have `screen=<id>`, the one where someone has asked for it. The window daemon hears about both:
+
+```
+?launch 4 apps:org_byo_Notes from="100 700 64 64" screen=compositor:dp-2
+.opens windows:manager app=apps:org_byo_Notes from="100 700 64 64" screen=compositor:dp-2
+```
+
+If the app only has windows on another [kind of device](../DEVICES.md), such as on a phone while someone uses the dock of a monitor, and it isn't told to
+do anything else, it gets a new window if it has an action for that (`new-window`, or one that is called “New Window”). Otherwise, its window is
+brought over, with `.to-screen`.
+
 The answer is `error=no-app` if there is none for it. Those that there are, the best first, are
 for menus such as "Open with":
 

@@ -8,24 +8,25 @@ use std::io::Write;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
-use byo_kit::bar;
 use byo_kit::motion::{Point, SOFT, STARTS, Track, is_far, lands};
 use byo_kit::props::number;
 
 use crate::draw::{BAR, FRAME, LOOK, Places, difference, quote};
-use crate::{Object, Panel, is, prop, text};
+use crate::{Object, Panel, apart, is, prop, text};
 
 /// How high it is if the screen has nothing at its edge itself
 const HEIGHT: f64 = 44.0;
 
-/// How wide the middle of it is that stays empty, as many phones have a camera there. A `screen` will say this later, as it
-/// does with its `safe-area`.
+/// How wide the middle of it is that stays empty, as many phones have a camera there. A `screen` can say this with its
+/// `cutout`.
 const CUTOUT: f64 = 130.0;
 /// Between the edges of the screen and what is in the bar
 const MARGIN: f64 = 24.0;
+/// Between them and a camera
+const BESIDE: f64 = 8.0;
 
 /// What nobody needs elsewhere
-const OBSERVED: [&str; 3] = ["audio-stream", "capture-tool", "desktop-picture"];
+pub const OBSERVED: [&str; 3] = ["audio-stream", "capture-tool", "desktop-picture"];
 
 /// The views that get all that a finger does once it has pressed them
 const BAR_VIEW: &str = "phone-bar";
@@ -114,11 +115,64 @@ struct Swipe {
     is_moving: bool,
 }
 
+/// What the bar leaves free, as its screen says
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Shape {
+    top: f64,
+    left: f64,
+    right: f64,
+    /// In the middle
+    gap: f64,
+}
+
+impl Default for Shape {
+    fn default() -> Self {
+        Self {
+            top: HEIGHT,
+            left: MARGIN,
+            right: MARGIN,
+            gap: CUTOUT,
+        }
+    }
+}
+
+impl Shape {
+    /// `cutout` is where a camera is: left, top, width and height. One in a corner moves what is next to it.
+    fn new(width: f64, top: Option<f64>, cutout: Option<[f64; 4]>) -> Self {
+        let mut shape = Self::default();
+        if let Some([x, y, w, h]) = cutout {
+            let (start, end) = (x, x + w);
+            let middle = width / 2.0;
+            if end < width / 3.0 {
+                shape.left = MARGIN.max(end + BESIDE);
+            } else if start > width * 2.0 / 3.0 {
+                shape.right = MARGIN.max(width - start + BESIDE);
+            } else {
+                // Both sides are as wide as each other.
+                shape.gap = 2.0 * (middle - start).max(end - middle).max(0.0);
+            }
+            shape.top = HEIGHT.max(y + h);
+        }
+        shape.top = top.unwrap_or(shape.top);
+        shape
+    }
+
+    /// How much space there is at the right of it
+    fn side(&self, width: f64) -> f64 {
+        (width - self.left - self.right - self.gap) / 2.0
+    }
+}
+
 #[derive(Default)]
 pub struct Phone {
     pub is_on: bool,
     /// The pictures for the bar are only needed here, but don't go away.
-    has_signs: bool,
+    pub has_signs: bool,
+    /// Where its screen begins
+    corner: Point,
+    shape: Shape,
+    /// The screen that our views are on, as it was sent. Nothing for the only one.
+    placed: String,
     /// Those of the bar, or of the screen
     width: f64,
     screen: f64,
@@ -143,13 +197,6 @@ pub struct Phone {
     away: Vec<(String, f64, Instant)>,
 }
 
-fn point(props: &[Prop]) -> Point {
-    Point {
-        x: number(props, "client-x").unwrap_or(0.0),
-        y: number(props, "client-y").unwrap_or(0.0),
-    }
-}
-
 impl Phone {
     /// Whether a press on this view is about all that the finger does afterwards
     pub fn captures(&self, view: &str) -> bool {
@@ -158,7 +205,16 @@ impl Phone {
 
     /// How much space there is next to the cutout
     fn side(&self) -> f64 {
-        (self.width - CUTOUT) / 2.0 - MARGIN
+        self.shape.side(self.width)
+    }
+
+    /// Where a pointer is on its screen. Events have it in the plane of all screens.
+    fn point(&self, props: &[Prop]) -> Point {
+        let side = |name, start: f64| number(props, name).unwrap_or(start) - start;
+        Point {
+            x: side("client-x", self.corner.x),
+            y: side("client-y", self.corner.y),
+        }
     }
 
     fn height(&self) -> f64 {
@@ -210,14 +266,31 @@ impl Phone {
 impl<W: Write> Panel<W> {
     /// It may have become a phone, or isn't one any more. This comes before anything is drawn.
     pub fn follow_phone(&mut self) {
-        let is_phone = self.says("device") == "phone";
-        if self.phone.is_on == is_phone {
-            return;
+        self.role = apart::Role::new(&self.tree, self.own.as_deref());
+        match (self.phone.is_on, self.role.is_phone) {
+            (false, true) => self.become_phone(),
+            (true, false) => self.leave_phone(),
+            _ => {}
         }
-        match is_phone {
-            true => self.become_phone(),
-            false => self.leave_phone(),
+    }
+
+    /// This one is only for a phone, so it has never been anything else.
+    pub fn start_phone(&mut self) {
+        let out = crate::draw::FRAME.as_bytes();
+        self.batch(|em| em.raw(out));
+    }
+
+    /// There is no such phone any more.
+    pub fn end_phone(&mut self) {
+        self.close_menus();
+        self.close_menu(None);
+        self.show_menu();
+        let mut out = difference(&std::mem::take(&mut self.drawn), &Places::new());
+        if self.phone.is_on {
+            let _ = writeln!(out, "-view {BAR_VIEW} -view phone-over -reserve space");
         }
+        out += "-view under -view notes -view rest -view hints\n";
+        self.batch(|em| em.raw(out.as_bytes()));
     }
 
     fn become_phone(&mut self) {
@@ -230,7 +303,9 @@ impl<W: Write> Panel<W> {
         self.put_icon_back(Instant::now());
         self.end_tray_drag();
         let mut out = difference(&std::mem::take(&mut self.drawn), &Places::new());
-        out += "-view bar\n";
+        if self.own.is_none() {
+            out += "-view bar\n";
+        }
         out += self.leave_bar();
         out += &self.leave_screens();
         out += &self.leave_menus();
@@ -244,6 +319,7 @@ impl<W: Write> Panel<W> {
             screen: 844.0,
             ..Phone::default()
         };
+        out += &self.placing();
         self.batch(|em| {
             em.observe_many(&OBSERVED)?;
             em.raw(b"\n")?;
@@ -268,8 +344,12 @@ impl<W: Write> Panel<W> {
             has_signs: self.phone.has_signs,
             ..Phone::default()
         };
+        // Another part may be the phone now.
+        let is_over = apart::others(&self.tree).is_empty();
         self.batch(|em| {
-            em.unobserve_many(&OBSERVED)?;
+            if is_over {
+                em.unobserve_many(&OBSERVED)?;
+            }
             em.raw(b"\n")?;
             em.raw(out.as_bytes())
         });
@@ -280,31 +360,94 @@ impl<W: Write> Panel<W> {
         self.follow_weather();
     }
 
-    /// The screen may have something at its upper edge itself, such as a camera.
-    fn phone_top(&self) -> f64 {
+    fn phone_screen(&self) -> Option<&Object> {
+        if !self.role.screen.is_empty() {
+            return self.tree.get(&self.role.screen);
+        }
         let screens = self.tree.objects_of_type("screen");
-        let main = screens.iter().find(|s| is(s, "main")).or(screens.first());
-        let area = main.map_or("", |s| text(s, "safe-area"));
-        let top = area.split_whitespace().next().and_then(|t| t.parse().ok());
-        top.filter(|t: &f64| t.is_finite() && *t > 0.0)
-            .unwrap_or(HEIGHT)
+        let main = screens.iter().find(|s| is(s, "main"));
+        main.or(screens.first()).copied()
+    }
+
+    /// The screen may have something at its upper edge itself, such as a camera.
+    fn phone_shape(&self) -> Shape {
+        let screen = self.phone_screen();
+        let numbers = |name| {
+            let all = screen.map_or("", |s| text(s, name)).split_whitespace();
+            let all = all.map_while(|n| n.parse::<f64>().ok().filter(|n| n.is_finite()));
+            all.collect::<Vec<_>>()
+        };
+        let top = numbers("safe-area").first().copied().filter(|t| *t > 0.0);
+        let cutout = match numbers("cutout")[..] {
+            [x, y, w, h] if w > 0.0 && h > 0.0 => Some([x, y, w, h]),
+            _ => None,
+        };
+        // Its views say this a moment later.
+        let width = numbers("width").first().copied().filter(|w| *w > 0.0);
+        Shape::new(width.unwrap_or(self.phone.width), top, cutout)
+    }
+
+    /// Find out where its screen is, and put all of it there.
+    fn place_phone(&mut self) {
+        let out = self.placing();
+        if !out.is_empty() {
+            self.batch(|em| em.raw(out.as_bytes()));
+            self.write_reserve();
+        }
+    }
+
+    /// Returns how to put it on its screen, if it isn't there yet.
+    fn placing(&mut self) -> String {
+        let screen = self.phone_screen().filter(|_| self.role.is_apart);
+        let side = |name| screen.map_or(0.0, |s| text(s, name).parse().unwrap_or(0.0));
+        let corner = Point {
+            x: side("x"),
+            y: side("y"),
+        };
+        let screen = screen.map_or(String::new(), |s| s.id.clone());
+        self.phone.corner = corner;
+        if self.phone.placed == screen {
+            return String::new();
+        }
+        let on = match screen.as_str() {
+            "" => "~screen".to_owned(),
+            id => format!("screen={}", quote(id)),
+        };
+        self.phone.placed = screen;
+        let views = [BAR_VIEW, "phone-over", "notes", "hints"];
+        views.iter().map(|v| format!("@view {v} {on}\n")).collect()
     }
 
     /// Windows go below the bar, and only what is in them doesn't.
     pub fn write_phone_reserve(&mut self) {
-        self.phone.top = self.phone_top();
-        let top = self.phone.top;
+        self.phone.shape = self.phone_shape();
+        let Shape {
+            top,
+            left,
+            right,
+            gap,
+        } = self.phone.shape;
+        self.phone.top = top;
+        let sides = match left == right {
+            true => format!("px-[{left}px]"),
+            false => format!("pl-[{left}px] pr-[{right}px]"),
+        };
+        let screen = match self.phone.placed.as_str() {
+            "" => String::new(),
+            id => format!(" screen={}", quote(id)),
+        };
         let space = format!(
-            "+reserve space top={top} safe
+            "+reserve space top={top} safe{screen}
              @view {BAR_VIEW} class=\"absolute left-0 top-0 w-full h-[{top}px] flex flex-row
-                items-center px-[{MARGIN}px]\"
-             @view phone-gap class=\"w-[{CUTOUT}px] shrink-0\""
+                items-center {sides}\"
+             @view phone-gap class=\"w-[{gap}px] shrink-0\""
         );
         self.batch(|em| em.raw(space.as_bytes()));
     }
 
     pub fn draw_phone(&mut self) {
-        if self.phone.top != self.phone_top() {
+        self.place_phone();
+        if self.phone.shape != self.phone_shape() {
             self.write_reserve();
         }
         self.draw_programs(false);
@@ -314,7 +457,9 @@ impl<W: Write> Panel<W> {
         }
         self.show_menu();
         if let Some((_, window)) = &self.phone.menus {
-            let is_same = bar::window(&self.tree).is_some_and(|w| text(w, "window") == window);
+            let is_same = self
+                .bar_window()
+                .is_some_and(|w| text(w, "window") == window);
             if !is_same || self.menus_name().is_none() {
                 self.close_menus();
             }
@@ -358,7 +503,7 @@ impl<W: Write> Panel<W> {
                 if !self.phone.press.as_ref().is_some_and(|p| is_its(&p.seat)) {
                     return true;
                 }
-                self.move_press(point(props), now);
+                self.move_press(self.phone.point(props), now);
                 if kind == "pointerup" {
                     self.release_press(view, now);
                 }
@@ -416,12 +561,15 @@ impl<W: Write> Panel<W> {
 
     /// The name of the app, if one can pull down its menus
     fn menus_name(&self) -> Option<&str> {
-        let is_elsewhere = |m: &Object| is(m, "home") || is(m, "overview");
-        if self.phone.is_open || self.manager().is_some_and(is_elsewhere) {
+        if self.phone.is_open
+            || self.is_home()
+            || self.manager_says("overview")
+            || self.manager_says("cards")
+        {
             return None;
         }
         self.active_window()?;
-        let titles = bar::titles(&self.tree);
+        let titles = self.bar_titles();
         let app = titles.iter().find(|t| t.is_app);
         let name = app.map(|t| t.label).filter(|l| !l.is_empty());
         titles.first().map(|_| name.unwrap_or("Menu"))
@@ -432,14 +580,15 @@ impl<W: Write> Panel<W> {
         if prop(props, "button").unwrap_or("0") != "0" {
             return;
         }
-        let Some(window) = bar::window(&self.tree).map(|w| text(w, "window").to_owned()) else {
+        let Some(window) = self.bar_window().map(|w| text(w, "window").to_owned()) else {
             return;
         };
         self.close_menus();
+        self.use_window(prop(props, "seat"));
         self.phone.last_menus += 1;
         let number = self.phone.last_menus;
         let mut items = String::new();
-        for (n, title) in bar::titles(&self.tree).iter().enumerate() {
+        for (n, title) in self.bar_titles().iter().enumerate() {
             let strong = if title.is_app { " strong" } else { "" };
             let _ = writeln!(
                 items,
@@ -450,10 +599,18 @@ impl<W: Write> Panel<W> {
         }
         let mut popup = vec![
             Prop::flag("titles"),
-            Prop::val("y", self.phone.top.to_string()),
-            Prop::val("from-y", point(props).y.to_string()),
+            Prop::val("y", (self.phone.corner.y + self.phone.top).to_string()),
+            Prop::val(
+                "from-y",
+                (self.phone.corner.y + self.phone.point(props).y).to_string(),
+            ),
             Prop::val("window", window.clone()),
         ];
+        if !self.phone.placed.is_empty() {
+            // Nothing else says where they are.
+            popup.push(Prop::val("x", self.phone.corner.x.to_string()));
+            popup.push(Prop::val("screen", self.phone.placed.clone()));
+        }
         popup.extend(prop(props, "seat").map(|s| Prop::val("seat", s.to_owned())));
         self.batch(|em| {
             em.upsert_with("popup", &format!("{MENUS}{number}"), &popup, |em| {
@@ -494,7 +651,7 @@ impl<W: Write> Panel<W> {
         if self.phone.press.is_some() || prop(props, "button").unwrap_or("0") != "0" {
             return;
         }
-        let at = point(props);
+        let at = self.phone.point(props);
         let up = self.phone.up(now);
         let mut track = Track::default();
         track.add(now, at);
@@ -591,7 +748,7 @@ impl<W: Write> Panel<W> {
     /// They can be moved to the side to have them closed. As they are in something that scrolls, that begins only once it is
     /// clear that this is what a finger does.
     fn swipe_event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) {
-        let at = point(props);
+        let at = self.phone.point(props);
         if kind == "pointerdown" {
             let mut track = Track::default();
             track.add(now, at);
@@ -758,8 +915,7 @@ impl<W: Write> Panel<W> {
         if self.phone.is_open {
             return self.is_dark();
         }
-        let is_home = self.manager().is_some_and(|m| is(m, "home"));
-        match self.active_window().filter(|_| !is_home) {
+        match self.active_window().filter(|_| !self.is_home()) {
             Some(window) => match text(window, "status-bar") {
                 "light" => true,
                 "dark" => false,
@@ -767,8 +923,17 @@ impl<W: Write> Panel<W> {
             },
             None => {
                 let pictures = self.tree.objects_of_type("desktop-picture");
-                pictures.first().is_none_or(|p| text(p, "names") != "dark")
+                let is_here = |p: &&&Object| text(p, "screen") == self.phone.placed;
+                // Without a screen, it is that of the main one.
+                let of_main = || pictures.iter().find(|p| text(p, "screen").is_empty());
+                let picture = pictures.iter().find(is_here).or_else(of_main);
+                picture.is_none_or(|p| text(p, "names") != "dark")
             }
         }
+    }
+
+    /// One sees the home screen, whatever is used on another screen.
+    fn is_home(&self) -> bool {
+        self.manager().is_some_and(|m| is(m, "home"))
     }
 }

@@ -44,6 +44,16 @@ impl Default for Calendar {
 }
 
 impl Calendar {
+    /// Another one with the same settings
+    pub fn again(&self) -> Self {
+        Self {
+            now: self.now,
+            first: self.first,
+            has_own_first: self.has_own_first,
+            ..Self::default()
+        }
+    }
+
     pub fn open(&mut self) {
         self.is_open = true;
         self.day = self.now.date();

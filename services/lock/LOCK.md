@@ -38,6 +38,8 @@ of them were used last. After a minute without use, what was typed is forgotten,
 - The compositor does the hiding, see [`INPUT.md`](../../system/compositor/INPUT.md#locking-the-screen). While there is a
   `lock`, nothing else is drawn on the screen or gets any input, whatever it does.
 - With several screens, one logs in on the main one. The others have a `lock` with only the wallpaper, and are black without one.
+  With a phone next to a monitor, each looks as it does alone. One logs in on the one that was used last, or on the other after pressing it, or
+  swiping up on the phone.
 - If `byo-lock` crashes, everything stays black. It starts again, finds `$XDG_RUNTIME_DIR/byo-locked`, and makes a new `lock`.
 - Only the profile `lock` may make one, and nobody else can put anything into it, such as another field for the password.
 - What is typed goes from the text daemon to `byo-lock`, and from there only to PAM. Nobody can tap it, and input methods don't

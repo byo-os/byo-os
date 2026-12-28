@@ -62,29 +62,70 @@ impl<W: Write> Panel<W> {
         spaces
     }
 
-    /// Those of the screen with the bar
-    pub fn spaces_here(&self) -> Vec<&Object> {
-        let all = self.spaces();
-        let current = all.iter().find(|s| is(s, "current"));
-        let screen = current.map_or("", |s| text(s, "screen")).to_owned();
-        let its = all.into_iter().filter(|s| text(s, "screen") == screen);
-        its.collect()
+    /// Whether something with a `screen` is on one of ours
+    pub fn is_ours(&self, object: &Object) -> bool {
+        self.role.has(&self.tree, text(object, "screen"))
     }
 
-    /// The window that one uses
+    /// Whether the window daemon says something about what is shown on our screens. It is always about those that someone uses.
+    pub fn manager_says(&self, what: &str) -> bool {
+        self.manager()
+            .is_some_and(|m| is(m, what) && self.is_ours(m))
+    }
+
+    /// The one that is shown where the bar is
+    fn current_space(&self) -> Option<&Object> {
+        let mut spaces = self.spaces();
+        spaces.retain(|s| self.is_ours(s));
+        let current = spaces.iter().find(|s| is(s, "current"));
+        // Someone uses a phone meanwhile, but the monitors still show theirs.
+        let is_shown = |s: &&&Object| is(s, "shown") && self.is_active_screen(text(s, "screen"));
+        let shown = || spaces.iter().find(is_shown).filter(|_| self.role.is_apart);
+        current.or_else(shown).copied()
+    }
+
+    /// Those of the screen with the bar
+    pub fn spaces_here(&self) -> Vec<&Object> {
+        let current = self.current_space();
+        let screen = current.map_or("", |s| text(s, "screen")).to_owned();
+        let all = self.spaces().into_iter();
+        all.filter(|s| text(s, "screen") == screen).collect()
+    }
+
+    /// The window that one uses, or would use here if one uses another device now
     pub fn active_window(&self) -> Option<&Object> {
         let windows = self.tree.objects_of_type("window-info").into_iter();
-        windows.filter(|w| is(w, "active")).next_back()
+        let ours: Vec<_> = windows.filter(|w| self.is_ours(w)).collect();
+        let active = ours.iter().rfind(|w| is(w, "active"));
+        let is_used = self.manager().is_none_or(|m| self.is_ours(m));
+        if !self.role.is_apart || active.is_some() || is_used {
+            return active.copied();
+        }
+        let is_here = |w: &Object| match self.role.is_phone {
+            true => true,
+            false => self.is_active_screen(text(w, "screen")),
+        };
+        let front = |w: &&&Object| is(w, "front") && !is(w, "minimized") && is_here(w);
+        ours.iter().rfind(front).copied()
+    }
+
+    /// Someone uses the window in front here from now on, instead of one on another device. Only then there are all of its menus.
+    pub fn use_window(&mut self, seat: Option<&str>) {
+        let window = self.active_window().filter(|w| !is(w, "active"));
+        let Some(window) = window.map(|w| text(w, "window").to_owned()) else {
+            return;
+        };
+        let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
+        self.batch(|em| em.message("activate", &window, seat.as_slice()));
     }
 
     /// A window covers the bar. While all windows are shown, none does.
     pub fn is_full(&self) -> bool {
-        if self.manager().is_some_and(|m| is(m, "overview")) {
+        if self.manager_says("overview") {
             return false;
         }
-        let spaces = self.spaces();
-        let current = spaces.iter().find(|s| is(s, "current"));
-        current.is_some_and(|s| !text(s, "window").is_empty())
+        self.current_space()
+            .is_some_and(|s| !text(s, "window").is_empty())
     }
 
     /// Whether the bar isn't always there now
@@ -118,7 +159,8 @@ impl<W: Write> Panel<W> {
         } else {
             String::new()
         };
-        let all = format!("+reserve space {}{over}", self.reserves());
+        let screen = self.space_screen();
+        let all = format!("+reserve space {}{over}{screen}", self.reserves());
         self.batch(|em| em.raw(all.as_bytes()));
     }
 
@@ -165,7 +207,7 @@ impl<W: Write> Panel<W> {
             || self.menu.is_some()
             || self.open.is_some()
             // The title bar of a window in the full screen is below the bar then.
-            || self.manager().is_some_and(|m| is(m, "title-bar-used"))
+            || self.manager_says("title-bar-used")
     }
 
     /// The bar has to be there now, as a key has opened something in it that is placed next to it.
@@ -288,8 +330,7 @@ impl<W: Write> Panel<W> {
             );
         };
         let checked = |is_checked: bool| if is_checked { "checked" } else { "" };
-        let manager = self.manager();
-        let is_shown = |what| checked(manager.is_some_and(|m| is(m, what)));
+        let is_shown = |what| checked(self.manager_says(what));
         item("show-windows", "Show All Windows", "");
         item("show-app-windows", "Show Windows of This App", "");
         let shown = is_shown("desktop-shown");

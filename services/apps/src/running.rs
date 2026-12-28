@@ -43,6 +43,8 @@ pub struct Wish {
     pub seat: Option<String>,
     /// Where the icon of what is opened is on the screen
     pub from: Option<String>,
+    /// Which screen the window should be on
+    pub screen: Option<String>,
 }
 
 impl Wish {
@@ -58,6 +60,7 @@ impl Wish {
             is_new: false,
             seat: None,
             from: None,
+            screen: None,
         }
     }
 
@@ -212,6 +215,17 @@ impl Apps {
         self.windows_of(app).iter().map(|w| w.id.clone()).collect()
     }
 
+    /// The window of an app that only has some on another kind of device than the screen that is meant, such as on a phone next
+    /// to a monitor
+    fn window_elsewhere(&self, wish: &Wish) -> Option<String> {
+        let phone = |object: &ObjectState| byo::screens::is_phone(text(object, "device"));
+        let is_phone = phone(self.tree.get(wish.screen.as_ref()?)?);
+        let windows = self.windows_of(&wish.app);
+        let is_elsewhere = windows.iter().all(|w| phone(w) != is_phone);
+        let last = windows.last().filter(|_| is_elsewhere);
+        last.map(|w| text(w, "window").to_owned())
+    }
+
     /// The object of a running app that takes events
     pub fn native(&self, app: &str) -> Option<String> {
         let objects = self.tree.objects_of_type("app");
@@ -244,6 +258,24 @@ impl Apps {
             return self.tell_windows(&app.message, &wish);
         }
         let (is_native, has_bus) = (app.is_native, app.has_bus);
+        if wish.is_plain()
+            && let Some(window) = self.window_elsewhere(&wish)
+        {
+            let mut actions = app.actions.iter();
+            let new = actions.find(|a| {
+                ["new-window", "NewWindow"].contains(&a.id.as_str()) || a.name == "New Window"
+            });
+            wish.action = new.map(|a| a.id.clone());
+            // One that has only one window brings it along.
+            if let (None, Some(screen)) = (&wish.action, &wish.screen) {
+                let mut props = vec![val("to", screen.as_str())];
+                props.extend(wish.seat());
+                self.out
+                    .batch(|em| em.message("to-screen", &window, &props));
+                self.done(&wish, None);
+                return Ok(());
+            }
+        }
         self.tell_origin(&wish);
         let can_share = !app.shares.is_empty();
         if let Some(action) = &wish.action
@@ -311,20 +343,24 @@ impl Apps {
         self.start(wish)
     }
 
-    /// The window daemon gets to know where the window comes from. The app doesn't, as it is none of its
+    /// The window daemon gets to know where the window comes from, and which screen it is for. The app doesn't, as it is none of its
     /// business where something is on the screen.
     fn tell_origin(&self, wish: &Wish) {
         let managers = self.tree.objects_of_type("window-manager");
-        let (Some(from), Some(manager)) = (&wish.from, managers.first()) else {
+        let Some(manager) = managers.first() else {
             return;
         };
+        if wish.from.is_none() && wish.screen.is_none() {
+            return;
+        }
         let paths = wish.items.iter().map(|i| super::desktop::as_path(i));
         let paths = paths.collect::<Vec<_>>().join("\n");
         let mut props = vec![val("app", format!("apps:{}", wish.app))];
         if !paths.is_empty() {
             props.push(val("paths", paths));
         }
-        props.push(val("from", from.as_str()));
+        props.extend(wish.from.iter().map(|f| val("from", f.as_str())));
+        props.extend(wish.screen.iter().map(|s| val("screen", s.as_str())));
         self.out
             .batch(|em| em.message("opens", &manager.id, &props));
     }

@@ -1412,6 +1412,26 @@ fn the_status_bar_leaves_space_for_a_camera() {
 }
 
 #[test]
+fn a_screen_says_where_its_camera_is() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    let mut screen = |cutout: &str| {
+        let screen = "+screen c:one main device=phone x=0 y=0 width=390 height=844";
+        feed(&mut panel, &format!("{screen} cutout=\"{cutout}\""), now)
+    };
+    // In the middle, with as much space at both sides
+    let out = screen("150 0 100 30");
+    assert!(out.contains("@view phone-gap class=\"w-[110px]"), "{out}");
+    assert!(out.contains("px-[24px]"), "{out}");
+    // In a corner, only that side has less.
+    let out = screen("10 10 40 40");
+    assert!(out.contains("pl-[58px] pr-[24px]"), "{out}");
+    assert!(out.contains("+reserve space top=50 safe"), "{out}");
+    let out = screen("340 10 40 40");
+    assert!(out.contains("pl-[24px] pr-[58px]"), "{out}");
+}
+
+#[test]
 fn the_middle_has_the_notifications() {
     let now = Instant::now();
     let mut panel = phone(now);

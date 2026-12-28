@@ -226,7 +226,11 @@ impl Launcher {
     /// Text on the wallpaper has to be dark there.
     fn is_wallpaper_bright(&self) -> bool {
         let pictures = self.tree.objects_of_type("desktop-picture");
-        pictures.first().is_some_and(|p| text(p, "names") == "dark")
+        let is_here = |p: &&&crate::Object| self.place.on.has(text(p, "screen"));
+        // Without a screen, it is that of the main one.
+        let of_main = || pictures.iter().find(|p| text(p, "screen").is_empty());
+        let picture = pictures.iter().find(is_here).or_else(of_main);
+        picture.is_some_and(|p| text(p, "names") == "dark")
     }
 
     pub fn draw_home(&mut self) {
@@ -234,6 +238,7 @@ impl Launcher {
         if !std::mem::replace(&mut self.home.is_drawn, true) {
             frame(&mut page);
         }
+        self.place_home(&mut page);
         self.tidy_home();
         let items = self.items();
         let mut drawn = std::mem::take(&mut self.home.drawn);
@@ -254,7 +259,9 @@ impl Launcher {
 
         self.tell_places(&items, &mut drawn, &mut page);
         self.home.drawn = drawn;
-        self.tell_kept(&items, &mut page);
+        if self.own.is_none() {
+            self.tell_kept(&items, &mut page);
+        }
         if std::mem::take(&mut self.home.is_naming) && self.home.folder.is_some() {
             page.focus(NAME, "");
         }
@@ -341,7 +348,7 @@ impl Launcher {
     }
 
     /// It is with the finger, or still on its way.
-    fn is_elsewhere(&self, tile: &Tile) -> bool {
+    fn is_in_motion(&self, tile: &Tile) -> bool {
         let home = &self.home;
         let landing = home.landing.as_ref().filter(|l| l.is_hidden);
         let is_carried = home
@@ -356,7 +363,7 @@ impl Launcher {
         let mut parts = Vec::new();
         for (number, tiles) in pages.iter().enumerate() {
             for (i, each) in tiles.iter().enumerate() {
-                if self.is_elsewhere(each) {
+                if self.is_in_motion(each) {
                     continue;
                 }
                 let kind = match each {
@@ -386,7 +393,7 @@ impl Launcher {
         let mut parts = Vec::new();
         for (i, app) in dock.iter().enumerate() {
             let each = Tile::App(app.clone());
-            if self.is_elsewhere(&each) {
+            if self.is_in_motion(&each) {
                 continue;
             }
             let id = format!("home-dock-{}", self.number(app));
@@ -549,7 +556,7 @@ impl Launcher {
     /// The field, and what was found, on all of the screen
     pub fn home_search(&self, page: &mut Page) {
         let [top, bottom] = ["top", "bottom"].map(|side| self.reserved(side));
-        let props = [
+        let mut props = vec![
             val("order", SEARCH_ORDER),
             val("class", ALL),
             val("events", "pointerdown, keydown"),
@@ -558,6 +565,7 @@ impl Launcher {
             val("exit", "opacity-0"),
             val("transition", "opacity 180ms ease-out"),
         ];
+        props.extend(self.place.on.prop());
         page.put_with("view", "screen", &props, |page| {
             let class = format!("{ALL} bg-surface/70 backdrop-blur-[24px]");
             page.put_with("layer", "search-glass", &[val("class", class)], |page| {

@@ -8,7 +8,7 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 
 use crate::place::Side;
-use crate::{Launcher, draw, is, text};
+use crate::{Launcher, apart, draw, is, text};
 
 /// The start of the IDs of the edges of other screens
 const EDGE: &str = "edge-on-";
@@ -57,6 +57,11 @@ impl On {
         self.id == screen
     }
 
+    /// Nothing if there is only one
+    pub fn id(&self) -> Option<&str> {
+        Some(self.id.as_str()).filter(|id| !id.is_empty())
+    }
+
     pub fn prop(&self) -> Option<Prop> {
         self.is_one_of_several()
             .then(|| val("screen", self.id.clone()))
@@ -77,12 +82,13 @@ impl On {
 }
 
 impl Launcher {
-    /// All of them if there are several, the main one first
+    /// All monitors if there are several screens, the main one first
     fn several(&self) -> Vec<Screen> {
         let mut all = self.tree.objects_of_type("screen");
         if all.len() < 2 {
             return Vec::new();
         }
+        all.retain(|s| !apart::is_phone(text(s, "device")));
         all.sort_by(|a, b| (!is(a, "main"), &a.id).cmp(&(!is(b, "main"), &b.id)));
         let number = |s: &crate::Object, name| text(s, name).parse().unwrap_or(0.0);
         let screen = |s: &crate::Object| Screen {
@@ -91,6 +97,32 @@ impl Launcher {
             size: (number(s, "width"), number(s, "height")),
         };
         all.into_iter().map(screen).collect()
+    }
+
+    /// Whether the main screen is one of ours. What doesn't say which one it is about is about that.
+    pub fn has_main(&self) -> bool {
+        let screens = self.tree.objects_of_type("screen");
+        let main = screens.into_iter().find(|s| is(s, "main"));
+        main.is_none_or(|s| self.role.has(&self.tree, &s.id))
+    }
+
+    /// The home screen is always on that of its phone, wherever that is.
+    pub fn place_home(&mut self, page: &mut Page) {
+        let id = self.role.screen.clone();
+        let screen = self.tree.get(&id);
+        let number = |name| screen.map_or(0.0, |s| text(s, name).parse().unwrap_or(0.0));
+        self.place.on.corner = (number("x"), number("y"));
+        if self.place.on.id == id {
+            return;
+        }
+        self.place.on.id = id;
+        let on = self.place.on.prop();
+        page.patch(
+            "view",
+            crate::home::VIEW,
+            &[on.unwrap_or_else(|| Prop::remove("screen"))],
+        );
+        self.open(false, None);
     }
 
     /// Find out which screens there are, and be on one of them.

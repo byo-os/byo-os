@@ -41,7 +41,7 @@ What is here applies to all of them:
 | `window-info`                 | [Open windows](windows/WINDOWS.md#panels) | `wlr-foreign-toplevel` for Wayland |
 | `window-manager`              | [Showing all windows, or the desktop](windows/WINDOWS.md) |                 |
 | `dock-place`                  | [Where minimized windows go](windows/WINDOWS.md) |                     |
-| `desktop-picture`             | On a phone, the wallpaper: `names=light` or `dark` says which text can be read on it |  |
+| `desktop-picture`             | On a phone, the wallpaper: `names=light` or `dark` says which text can be read on it, and `screen` which phone it is about, if that isn't the main screen |  |
 | `screen-recording`            | [Recording the screen](capture/CAPTURE.md) |                      |
 
 There is no type for these, as they exist already:
@@ -82,7 +82,7 @@ replaced with `+`.
 !close 0 mail reason=dismissed     it isn't shown any more: dismissed or expired
 ```
 
-Whoever shows it says when its time is over, because it knows whether someone is just
+It is shown on the screen that someone uses. Whoever shows it says when its time is over, because it knows whether someone is just
 looking at it. The owner destroys the object then. After `!activate`, it does that, too,
 unless the notification is still of use.
 

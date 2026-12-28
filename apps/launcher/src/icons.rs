@@ -8,7 +8,7 @@ use byo_kit::page::{Page, Part, Parts, cut};
 use byo_kit::props::get;
 
 use crate::place::{Area, Side};
-use crate::{Does, Launcher, Object, draw, is, text};
+use crate::{Does, Launcher, Object, draw, handoff, is, text};
 
 /// Behind windows, and in front of the wallpaper and its files, which are at -900
 const ORDER: &str = "-800";
@@ -25,6 +25,8 @@ const LONGEST: usize = 26;
 /// The start of the IDs of their views, and the one for all apps
 const START: &str = "icon-";
 const ALL: &str = "icon-all";
+/// The app that is on a phone, after all others
+const HANDOFF: &str = "icon-handoff";
 
 /// Two clicks, or one with a finger, as for files on the desktop
 const EVENTS: &str = "click, dblclick, pointerdown";
@@ -160,8 +162,9 @@ impl Launcher {
             return None;
         }
         let seat = get(props, "seat");
+        let is_handoff = view == HANDOFF;
         let window = match name {
-            "all" => None,
+            "all" | handoff::VIEW => None,
             number => Some(self.numbers.get(number.parse::<usize>().ok()?)?.clone()),
         };
         let is_touch = get(props, "pointer-type") == Some("touch");
@@ -179,6 +182,8 @@ impl Launcher {
                     self.show_menu("", &all, &[val("at", view)], seat);
                 }
             }
+            ("dblclick", "0") if is_handoff => self.use_handoff(seat),
+            ("click", "0") if is_handoff && is_touch => self.use_handoff(seat),
             ("dblclick", "0") => self.open_icon(window.as_ref(), seat),
             ("click", "0") if is_touch => self.open_icon(window.as_ref(), seat),
             ("click", _) => {}
@@ -214,7 +219,7 @@ impl Launcher {
             self.icons.deselect();
         }
         self.icons.active = active;
-        let count = self.icons.places.len() + 1;
+        let count = self.icons.places.len() + 1 + usize::from(self.handoff().is_some());
         let rows = count.div_ceil(in_row(self.place.side, self.icon_space()));
         if std::mem::replace(&mut self.icons.rows, rows) != rows {
             self.reserve();
@@ -273,6 +278,12 @@ impl Launcher {
                     draw::icon(id, pictured, "w-8 h-8 shrink-0", page);
                 }),
             );
+        }
+        if let Some(name) = self.handoff_name() {
+            let at = self.icons.places.len() + 1;
+            parts.push(self.icon_part(HANDOFF, at, &name, false, |id, page| {
+                self.draw_handoff(id, 32.0, "", page);
+            }));
         }
         parts
     }

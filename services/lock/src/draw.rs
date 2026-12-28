@@ -9,10 +9,7 @@ use crate::{Mode, Screen};
 
 /// What everything else is in. The compositor shows nothing outside of it.
 pub fn root(n: u64, mode: &Mode, screen: &Screen, page: &mut Page) {
-    let kind = match mode {
-        Mode::Lock => "lock",
-        Mode::Greeter => "view",
-    };
+    let kind = screen.kind();
     let class = "absolute left-0 top-0 w-full h-full bg-zinc-900 overflow-clip";
     let mut props = vec![
         val("class", class),
@@ -22,6 +19,8 @@ pub fn root(n: u64, mode: &Mode, screen: &Screen, page: &mut Page) {
     if matches!(mode, Mode::Lock) {
         props.push(flag("focus-over"));
     }
+    let on = screen.host().filter(|_| screen.is_mixed());
+    props.extend(on.map(|s| val("screen", s.id.clone())));
     page.put_with(kind, &format!("screen-{n}"), &props, |page| {
         page.put("view", &format!("wall-{n}"), &wall(screen));
         page.view(
@@ -41,20 +40,22 @@ pub fn wall(screen: &Screen) -> Vec<Prop> {
     props
 }
 
-/// What is on another screen than the main one meanwhile: only the wallpaper, or nothing
+/// What is on another screen meanwhile: only the wallpaper, or nothing. A phone also has its clock, and one can go on there.
 pub fn side(screen: &Screen, other: &byo::screens::Screen, page: &mut Page) {
-    let kind = match screen.mode {
-        Mode::Lock => "lock",
-        Mode::Greeter => "view",
-    };
+    let kind = screen.kind();
     let id = side_id(other.key());
+    let is_phone = other.is_phone() && screen.is_mixed();
+    let events = match is_phone {
+        true => "pointerdown, pointerup, pointercancel",
+        false => "pointerdown",
+    };
     let props = [
         val(
             "class",
             "absolute left-0 top-0 w-full h-full bg-zinc-900 overflow-clip",
         ),
         val("screen", other.id.clone()),
-        val("events", "pointerdown"),
+        val("events", events),
     ];
     page.put_with(kind, &id, &props, |page| {
         let image = screen.image.as_ref().filter(|_| !screen.is_dark);
@@ -62,7 +63,7 @@ pub fn side(screen: &Screen, other: &byo::screens::Screen, page: &mut Page) {
             let class = "absolute left-0 top-0 w-full h-full bg-black";
             return page.view(&format!("{id}-wall"), class, |_| ());
         };
-        // The picture has the proportions of the main screen.
+        // The picture has the proportions of the screen that it was made for.
         let (width, height) = (other.place.width, other.place.height);
         let (w, h) = covers(screen.proportions(), (width, height));
         let numbers = [
@@ -77,6 +78,9 @@ pub fn side(screen: &Screen, other: &byo::screens::Screen, page: &mut Page) {
         ];
         props.extend(numbers.map(|(name, v)| val(name, format!("{v:.1}"))));
         page.put("view", &format!("{id}-wall"), &props);
+        if is_phone {
+            crate::phone::side(screen, &id, page);
+        }
     });
 }
 
@@ -125,7 +129,7 @@ pub fn all(screen: &Screen) -> Vec<Part> {
             );
         })];
     }
-    if byo_kit::device::is_phone() {
+    if screen.is_phone() {
         return crate::phone::all(screen);
     }
     let (ink, faint) = match screen.is_bright {

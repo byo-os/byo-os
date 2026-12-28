@@ -14,7 +14,7 @@ use byo_kit::props::{get, number};
 
 use crate::place::{Area, Side};
 use crate::reorder::{Row, Thing};
-use crate::{Does, Item, Launcher, Object, draw, is, status, text};
+use crate::{Does, Item, Launcher, Object, draw, handoff, is, status, text};
 
 /// How high it is, if the theme doesn't say so
 const USUAL: f64 = 40.0;
@@ -95,6 +95,8 @@ enum Spot {
     Less,
     More,
     Task(usize),
+    /// The app that is on a phone
+    Handoff,
     Folder(usize),
     Desktop,
 }
@@ -108,6 +110,8 @@ struct Shape {
     start: StartLook,
     /// What someone else has at the end takes this much of its length.
     status: f64,
+    /// There is an app that is on a phone.
+    has_handoff: bool,
 }
 
 impl Shape {
@@ -176,7 +180,15 @@ impl Shape {
             0 => 0.0,
             pins => self.squares(pins) + LINE,
         };
-        (start + pins, self.end(folders) - LINE)
+        (start + pins, self.end(folders) - LINE - self.handoff())
+    }
+
+    /// How much space the app on a phone takes, with the line before it
+    fn handoff(&self) -> f64 {
+        match self.has_handoff {
+            true => self.squares(1) + LINE,
+            false => 0.0,
+        }
     }
 
     /// How long each of so many buttons is
@@ -260,6 +272,11 @@ impl Plan {
         }
 
         let last = shape.end(folders);
+        if shape.has_handoff {
+            let at = last - LINE - shape.squares(1);
+            spots.push((Spot::Line(2), line(at - LINE)));
+            spots.push((Spot::Handoff, shape.square_at(at, 0)));
+        }
         spots.push((Spot::Line(1), line(last - LINE)));
         spots.extend((0..folders).map(|i| (Spot::Folder(i), shape.square_at(last, i))));
         spots.push((Spot::Desktop, shape.square_at(last, folders)));
@@ -503,6 +520,7 @@ impl Launcher {
             is_row,
             start: self.taskbar.start,
             status: self.status.length,
+            has_handoff: self.handoff().is_some(),
         }
     }
 
@@ -903,6 +921,13 @@ impl Launcher {
                     let shift = shift(&moves.tasks, at);
                     self.task_part(&look, button, area, shift, is_held(&button.view))
                 }
+                Spot::Handoff => {
+                    let states = button_class(false, self.is_handoff_hovered, false);
+                    let class = format!("{SMALL} {states}");
+                    look.part(handoff::VIEW, area, None, (&class, HOVERS), |id, page| {
+                        self.draw_handoff(id, icon_size(area[3], 24.0), "rounded-[5px]", page);
+                    })
+                }
                 Spot::Folder(at) => {
                     let id = format!("stack-{at}");
                     let shift = shift(&moves.folders, at);
@@ -1072,6 +1097,8 @@ impl Launcher {
         let plan = &self.taskbar.plan;
         let (spot, name) = if self.is_all_hovered {
             (Spot::Start, "All Apps".to_owned())
+        } else if self.is_handoff_hovered {
+            (Spot::Handoff, self.handoff_name()?)
         } else if let Some(at) = self.hovered_stack {
             let path = self.stacks.get(at)?;
             let is_trash = draw::is_trash(path);
@@ -1139,7 +1166,27 @@ mod tests {
         is_row: true,
         start: StartLook::Label,
         status: 0.0,
+        has_handoff: false,
     };
+
+    #[test]
+    fn an_app_on_a_phone_is_before_the_folders() {
+        let shape = Shape {
+            has_handoff: true,
+            ..ROW_SHAPE
+        };
+        let (_, end) = shape.room(0, 1);
+        let plan = Plan::new(&shape, 0, 1, 50, 0);
+        let left = |spot| plan.area(spot).unwrap()[0];
+        assert_eq!(left(Spot::Folder(0)), 929.0);
+        assert_eq!(left(Spot::Handoff), 885.0);
+        assert_eq!(end, 876.0);
+        assert!(left(Spot::More) < left(Spot::Line(2)));
+        assert!(left(Spot::Line(2)) < left(Spot::Handoff));
+        assert!(left(Spot::Handoff) < left(Spot::Line(1)));
+        // Without one, there is nothing of it.
+        assert_eq!(Plan::new(&ROW_SHAPE, 0, 1, 50, 0).area(Spot::Handoff), None);
+    }
 
     #[test]
     fn buttons_get_shorter() {
@@ -1212,6 +1259,7 @@ mod tests {
             is_row: false,
             start: StartLook::Label,
             status: 0.0,
+            has_handoff: false,
         };
         assert_eq!(shape.lanes(), 4);
         let plan = Plan::new(&shape, 5, 0, 2, 0);

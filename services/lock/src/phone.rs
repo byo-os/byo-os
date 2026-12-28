@@ -304,6 +304,21 @@ pub fn all(screen: &Screen) -> Vec<Part> {
     parts
 }
 
+/// What is on a phone while one logs in on another screen. Whoever swipes up goes on here.
+pub fn side(screen: &Screen, id: &str, page: &mut Page) {
+    let ink = ink(screen);
+    let class = "absolute left-0 top-0 w-full h-full flex-col items-center pointer-events-none";
+    page.view(&format!("{id}-in"), class, |page| {
+        time(&format!("{id}-clock"), &format!("{id}-"), true, &ink, page);
+        page.view(&format!("{id}-space"), "flex-1", |_| ());
+        let class = "w-full pb-8 flex-row justify-center";
+        page.view(&format!("{id}-hint"), class, |page| {
+            let class = format!("text-[15px] font-medium {}", ink.faint);
+            page.text(&format!("{id}-hint-text"), "Swipe up to unlock", &class);
+        });
+    });
+}
+
 fn space(n: u64) -> Part {
     Part::new("view", format!("space-{n}"), |id, page| {
         page.view(id, "flex-1", |_| ())
@@ -311,6 +326,13 @@ fn space(n: u64) -> Part {
 }
 
 fn clock(n: u64, is_alone: bool, ink: &Ink) -> Part {
+    Part::new("view", format!("clock-{n}"), |id, page| {
+        time(id, "", is_alone, ink, page);
+    })
+}
+
+/// The IDs of the texts begin with `before`.
+fn time(id: &str, before: &str, is_alone: bool, ink: &Ink, page: &mut Page) {
     let now = jiff::Zoned::now();
     let show = |format: &str| now.strftime(&byo_kit::formats::shown(format)).to_string();
     let (day, time) = (show("%A, %-d %B"), show("%H:%M"));
@@ -320,17 +342,13 @@ fn clock(n: u64, is_alone: bool, ink: &Ink) -> Part {
         true => ("mt-[12vh]", "text-[104px]"),
         false => ("mt-12", "text-[44px]"),
     };
-    Part::new("view", format!("clock-{n}"), |id, page| {
-        page.view(
-            id,
-            &format!("flex-col items-center {place} mb-5 shrink-0"),
-            |page| {
-                page.text("day", &day, &format!("text-lg font-medium {}", ink.text));
-                let class = format!("{size} leading-none font-semibold {}", ink.text);
-                page.text("time", &time, &class);
-            },
-        );
-    })
+    let class = format!("flex-col items-center {place} mb-5 shrink-0");
+    page.view(id, &class, |page| {
+        let class = format!("text-lg font-medium {}", ink.text);
+        page.text(&format!("{before}day"), &day, &class);
+        let class = format!("{size} leading-none font-semibold {}", ink.text);
+        page.text(&format!("{before}time"), &time, &class);
+    });
 }
 
 fn one(screen: &Screen, person: &Person, is_low: bool, ink: &Ink, page: &mut Page) {

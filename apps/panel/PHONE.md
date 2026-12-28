@@ -3,7 +3,13 @@
 On a phone (`device=phone` in the `appearance` object), `byo-panel` has no menu bar, but a status bar: the time at the left, and what
 goes on at the right. It changes at once if the device does.
 
-It is 44 px high, or as high as what the main `screen` says with the first value of its `safe-area`, and has no background: windows and
+With a phone next to a monitor, the `device` of each `screen` counts instead: the phone has a status bar, and the monitor a menu bar, both at the
+same time, whichever is the main one. [`parts.rs`](src/parts.rs) has one `Panel` for all monitors and one for each phone. They are one program to
+others, so the objects of the phone begin with `on-<screen>__`, see [`apart.rs`](src/apart.rs). New notifications come on the screen that someone uses
+(`screen` of the `window-manager`), and all of them are in the lists of both. The menus and the color of the status bar are those of the window that
+is in front on the phone (`front` in its `window-info`), and pulling down its menus activates it.
+
+It is 44 px high, or as high as what its `screen` says with the first value of its `safe-area`, and has no background: windows and
 the wallpaper go on below it. Its `reserve` has the flag `safe`, which says that windows shouldn't end there, but get that as a
 [safe area](../../system/compositor/SAFE_AREAS.md):
 
@@ -11,7 +17,8 @@ the wallpaper go on below it. Its `reserve` has the flag `safe`, which says that
 +reserve space top=44 safe
 ```
 
-The middle is empty, as many phones have a camera there. `CUTOUT` in [`phone.rs`](src/phone.rs) says how wide that is (130 px), until a `screen` does.
+The middle is empty, as many phones have a camera there. The `cutout` of the `screen` says where that is. If it is close to a corner, only that side has less
+space. Without one, 130 px in the middle stay empty.
 
 At the right, from left to right: a red dot while someone records the screen, a line for tasks that run, and signs for Do Not Disturb, a microphone
 that is used, a Bluetooth device that is connected, and Wi-Fi. Then the battery, which is red if it is nearly empty.

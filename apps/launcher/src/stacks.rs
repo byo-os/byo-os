@@ -58,6 +58,7 @@ impl Launcher {
         let mut props = vec![val("paths", path.to_string_lossy())];
         props.extend(seat.map(|s| val("seat", s)));
         props.extend(from.map(|f| val("from", f)));
+        props.extend(self.asked_here());
         self.out
             .batch(|em| em.request("open", seq, &opener, &props));
     }

@@ -17,7 +17,7 @@ use byo_kit::props::{get, has, number};
 use byo_kit::scrolls::{Scroll, Wheel};
 
 use crate::place::Area;
-use crate::{Does, Launcher, is, local, text};
+use crate::{Does, Launcher, apart, is, local, text};
 use pages::{ICON, IN_DOCK, IN_FOLDER, Layout, Pages, Tile, is_in};
 
 /// Behind windows, in front of the wallpaper, and as minimized windows are elsewhere
@@ -28,7 +28,7 @@ const PAGES: &str = "set-home-pages";
 const DOCK: &str = "set-home-dock";
 
 /// The view that gets all that fingers do, and the name of the folder that is open
-const VIEW: &str = "home";
+pub const VIEW: &str = "home";
 const NAME: &str = "home-folder-name";
 
 /// What the status bar takes until someone says it
@@ -204,6 +204,14 @@ impl Home {
         [(PAGES, "pages"), (DOCK, "dock-size")]
     }
 
+    /// Go on with what there was in another part.
+    pub fn begin(&mut self, old: &Self) {
+        self.is_on = true;
+        self.page = old.page;
+        self.chosen.clone_from(&old.chosen);
+        self.dock_size = old.dock_size;
+    }
+
     /// How far the pages are from their place, if nobody touches them
     fn offset(&self, now: Instant) -> f64 {
         self.slide.map_or(0.0, |s| {
@@ -246,8 +254,8 @@ impl Home {
 impl Launcher {
     /// It may have become a phone, or isn't one any more.
     pub fn follow_device(&mut self) {
-        let appearance = self.tree.objects_of_type("appearance").pop();
-        let is_phone = appearance.is_some_and(|a| text(a, "device") == "phone");
+        self.role = apart::Role::new(&self.tree, self.own.as_deref());
+        let is_phone = self.role.is_phone;
         if self.home.is_on == is_phone {
             return;
         }
@@ -266,6 +274,17 @@ impl Launcher {
         self.reserve();
     }
 
+    /// There is no such phone any more.
+    pub fn end_home(&mut self) {
+        self.open(false, None);
+        if self.menu.take().is_some() {
+            self.out.batch(|em| em.destroy("popup", "menu"));
+        }
+        let mut page = Page::new(());
+        self.leave_home(&mut page);
+        page.send(&self.out);
+    }
+
     fn leave_home(&mut self, page: &mut Page) {
         if self.home.is_drawn {
             page.remove("view", VIEW);
@@ -274,6 +293,9 @@ impl Launcher {
         let old = std::mem::take(&mut self.home);
         // What people have chosen is still so.
         (self.home.chosen, self.home.dock_size) = (old.chosen, old.dock_size);
+        // The home screen of the phone may only have got another part.
+        self.home.page = old.page;
+        self.place.on.forget(page);
     }
 
     fn layout(&self) -> Layout {
@@ -285,9 +307,18 @@ impl Launcher {
     /// What others take at an edge of the screen, such as the status bar or the keyboard
     fn reserved(&self, side: &str) -> f64 {
         let all = self.tree.objects_of_type("reserve").into_iter();
-        let all = all.filter(|r| !is(r, "dock"));
+        let all = all.filter(|r| !is(r, "dock") && self.is_about_us(text(r, "screen")));
         all.filter_map(|r| text(r, side).parse::<f64>().ok())
             .fold(0.0, f64::max)
+    }
+
+    /// Whether something that is about this `screen` is about the phone. Without one, it is about the main one.
+    fn is_about_us(&self, screen: &str) -> bool {
+        match screen {
+            _ if !self.role.is_apart => true,
+            "" => self.has_main(),
+            screen => self.role.screen == screen,
+        }
     }
 
     // -- What is where --------------------------------------------------------------------------

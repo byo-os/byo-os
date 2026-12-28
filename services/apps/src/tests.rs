@@ -341,6 +341,59 @@ fn only_the_window_daemon_knows_where_files_are_opened_from() {
 }
 
 #[test]
+fn windows_open_on_the_screen_that_was_asked_for() {
+    let mut t = Test::new();
+    t.send(
+        "+window-manager windows:manager +process orchestrator:app-own
+            +app app-own:main app-id=org.a.Own
+            +screen c:p main device=phone +screen c:d +screen c:e",
+    );
+    // Also without an icon
+    let out = t.send("?launch 0 org_a_Own screen=c:d");
+    has(&out, ".opens windows:manager app=apps:org_a_Own screen=c:d");
+    has(&out, "!activate");
+    t.send("+window-info w:1 window=app-own:1 app-id=org.a.Own order=1 screen=c:p device=phone");
+    // It can only have one, so that comes along, whether the phone is the main one or not.
+    let out = t.send("?launch 1 org_a_Own screen=c:d seat=c:s");
+    has(&out, ".to-screen app-own:1 to=c:d seat=c:s");
+    has(&out, ".launch 1");
+    has_no(&out, "!activate");
+    has_no(&t.send("?launch 2 org_a_Own screen=c:p"), ".to-screen");
+    // Something else is for the app itself.
+    let out = t.send("?launch 3 org_a_Own paths=/c screen=c:d");
+    has(&out, "!open");
+    has_no(&out, ".to-screen");
+    // Several monitors are the same kind of thing.
+    t.send("+window-info w:1 window=app-own:1 app-id=org.a.Own order=1 screen=c:e");
+    has_no(&t.send("?launch 4 org_a_Own screen=c:d"), ".to-screen");
+    has(
+        &t.send("?launch 5 org_a_Own screen=c:p"),
+        ".to-screen app-own:1 to=c:p",
+    );
+}
+
+#[test]
+fn an_app_with_several_windows_gets_another_one() {
+    let mut t = Test::new();
+    let content = "Exec=many\nX-BYO-Protocol=true\nActions=new;\n\
+                   [Desktop Action new]\nName=New Window\nExec=many new";
+    let many = app("org.a.Many", content).unwrap();
+    t.apps.show([(object_id("org.a.Many"), many)].into());
+    t.send(
+        "+window-manager windows:manager +process orchestrator:app-many
+            +app app-many:main app-id=org.a.Many +screen c:p device=phone +screen c:d main
+            +window-info w:1 window=app-many:1 app-id=org.a.Many order=1 screen=c:p device=phone",
+    );
+    let out = t.send("?launch 0 org_a_Many screen=c:d");
+    has(
+        &out,
+        ".opens windows:manager app=apps:org_a_Many screen=c:d",
+    );
+    has(&out, "!action 0 app-many:main name=new");
+    has_no(&out, ".to-screen");
+}
+
+#[test]
 fn our_apps_run_only_once() {
     let mut t = Test::new();
     has(&t.send("?launch 0 org_a_Own"), "?start 0");

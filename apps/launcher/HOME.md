@@ -8,6 +8,13 @@ is a finger there, so all of it can be tried on a computer:
 byo-settings write appearance device phone
 ```
 
+With a phone next to a monitor, the `device` of each `screen` counts instead: the phone has its home screen, and the monitor its dock,
+both at the same time, whichever is the main one. The objects of the home screen begin with `on-<screen>__` then, so its view is
+`on-<screen>__home`, with `screen`. [`parts.rs`](src/parts.rs) has one `Launcher` for all monitors and one for each phone, and
+[`apart.rs`](../panel/src/apart.rs) gives them their names. Both have the same settings. What is opened from one of them has its
+`screen` in `?launch`, and only windows on that screen count as those of an app. An app that only has windows on the other device
+comes over, or gets a window here if it can have several, see [`DEVICES.md`](../../services/DEVICES.md).
+
 | With a finger | |
 |---|---|
 | tap | opens the app, or the window that it had last. A folder opens on top of the page |

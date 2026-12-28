@@ -6,7 +6,7 @@ use byo_kit::page::{Page, Part, cut, flag_if};
 
 use crate::place::{Cover, Side, Slot, Tiles};
 use crate::reorder::Thing;
-use crate::{Does, Found, Item, Launcher, Object, is, local, text};
+use crate::{Does, Found, Item, Launcher, Object, handoff, is, local, text};
 
 const ICON: &str = "w-11 h-11 rounded-lg";
 
@@ -331,7 +331,8 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         let windows: Vec<&Object> = windows.collect();
         let is_active = windows.iter().any(|w| is(w, "active"));
         // Some go on without windows.
-        let runs = !windows.is_empty() || app.is_some_and(|a| is(a, "running"));
+        let runs = |a: &Object| is(a, "running") && !launcher.is_elsewhere(a);
+        let runs = !windows.is_empty() || app.is_some_and(runs);
         let dot = match (runs, is_active) {
             (false, _) => "",
             (_, true) => "bg-accent",
@@ -393,6 +394,19 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                 let place = "absolute top-0.5 right-0.5";
                 badge(&format!("{id}-badge"), app, place, page);
                 tip(id, name, is_hovered, how, page);
+            });
+        }));
+    }
+    if let Some(name) = launcher.handoff_name() {
+        parts.push(line("handoff-line", how, is_bare));
+        parts.push(slot(handoff::VIEW, Slot::Other, how, |id, page| {
+            let events = "click, pointerenter, pointerleave";
+            let props = [val("class", how.item()), val("events", events)];
+            page.put_with("view", id, &props, |page| {
+                launcher.draw_handoff(id, 44.0, "rounded-lg", page);
+                page.view(&format!("{id}-dot"), &how.dot(), |_| ());
+                let has_tip = launcher.is_handoff_hovered && !is_carrying;
+                tip(id, &name, has_tip, how, page);
             });
         }));
     }

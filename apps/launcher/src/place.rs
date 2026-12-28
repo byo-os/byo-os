@@ -301,12 +301,18 @@ fn pictures(
 }
 
 impl Launcher {
-    fn manager(&self) -> Option<&Object> {
+    pub fn manager(&self) -> Option<&Object> {
         self.tree.objects_of_type("window-manager").pop()
     }
 
     pub fn is_desktop_shown(&self) -> bool {
-        self.manager().is_some_and(|m| is(m, "desktop-shown"))
+        self.manager_says("desktop-shown")
+    }
+
+    /// Whether the window daemon says something about what is shown on our screens. It is always about those that someone uses.
+    fn manager_says(&self, what: &str) -> bool {
+        self.manager()
+            .is_some_and(|m| is(m, what) && self.is_ours(m))
     }
 
     /// Ask the window daemon for something that is about all windows.
@@ -327,8 +333,7 @@ impl Launcher {
             false => is(s, "current"),
         };
         let current = spaces.iter().find(is_here);
-        let is_overview = self.manager().is_some_and(|m| is(m, "overview"));
-        !is_overview && current.is_some_and(|s| !text(s, "window").is_empty())
+        !self.manager_says("overview") && current.is_some_and(|s| !text(s, "window").is_empty())
     }
 
     /// Where something goes that opens from the dock: in front of windows, but not of the dock
@@ -350,6 +355,7 @@ impl Launcher {
         let mut windows = self.tree.objects_of_type("window-info");
         windows
             .retain(|w| is(w, "minimized") && text(w, "parent").is_empty() && !is(w, "unlisted"));
+        windows.retain(|w| self.is_ours(w));
         let ids: Vec<String> = windows.iter().map(|w| w.id.clone()).collect();
         let numbered = ids.into_iter().map(|id| (self.number(&id), id));
         let mut numbered: Vec<_> = numbered.collect();
@@ -395,10 +401,11 @@ impl Launcher {
             Side::Top if !is_taskbar && !has_icons => Side::Bottom,
             side => side,
         };
+        let has_main = self.has_main();
         // The menu bar is on every screen, or only says which one it is on if there are several.
         let is_here = |r: &&Object| {
             let screen = text(r, "screen");
-            !is(r, "dock") && (screen.is_empty() || self.place.on.has(screen))
+            !is(r, "dock") && (screen.is_empty() && has_main || self.place.on.has(screen))
         };
         let others = self.tree.objects_of_type("reserve").into_iter();
         let tops = others.filter(is_here);
@@ -457,7 +464,7 @@ impl Launcher {
         self.dock.clear();
         self.carried = None;
         (self.hovered, self.hovered_stack, self.hovered_mini) = (None, None, None);
-        self.is_all_hovered = false;
+        (self.is_all_hovered, self.is_handoff_hovered) = (false, false);
     }
 
     pub fn reserve(&self) {
@@ -779,6 +786,9 @@ impl Launcher {
                 slots.push(Slot::Line);
             }
             slots.push(Slot::App(i));
+        }
+        if self.handoff().is_some() {
+            slots.extend([Slot::Line, Slot::Other]);
         }
         if !minis.is_empty() || !self.stacks.is_empty() {
             slots.push(Slot::Line);

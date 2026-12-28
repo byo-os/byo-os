@@ -5,6 +5,7 @@
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo::screens::is_phone;
 use byo_kit::motion;
 use byo_kit::out::val;
 use byo_kit::page::Page;
@@ -230,6 +231,7 @@ pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) 
     let is_plain = popups.is_plain();
     let plain = if is_plain { "skin-menu-plain" } else { "" };
     let height = level.size.map_or(100.0, |s| s.1);
+    let (left, width) = popups.sides(open);
     // It comes from below the status bar.
     let up = (bar.share - 1.0) * (height + GAP);
     let moves = match bar.is_out {
@@ -240,12 +242,13 @@ pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) 
         false => "none".to_owned(),
     };
     let class = format!(
-        "absolute pointer-events-auto left-[{EDGE:.0}px] top-[{:.0}px] w-[{:.0}px] flex-row items-center \
+        "absolute pointer-events-auto left-[{:.0}px] top-[{:.0}px] w-[{:.0}px] flex-row items-center \
          overflow-x-scroll skin-menu {plain}",
+        left + EDGE,
         bar.top,
-        popups.screen.0 - 2.0 * EDGE
+        width - 2.0 * EDGE
     );
-    let props = [
+    let mut props = vec![
         val("class", class),
         val("events", format!("{}, scroll", draw::LEVEL_EVENTS)),
         val(
@@ -255,6 +258,7 @@ pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) 
         val("opacity", format!("{:.2}", bar.share)),
         val("transition", moves),
     ];
+    props.extend(popups.device_of(open));
     page.put_with("view", &id, &props, |page| {
         for (i, item) in popups.items(level).into_iter().enumerate() {
             let id = draw::item_id(open.number, 0, i);
@@ -344,19 +348,48 @@ impl Popup {
 }
 
 impl Popups {
-    pub fn is_phone(&self) -> bool {
+    /// Whether a popup is on a phone. Until it is known where it is, that is what it says itself, or what the main screen is.
+    pub fn is_phone(&self, popup: &Popup) -> bool {
+        if let Some(screen) = self.screen_for(popup) {
+            return screen.is_phone();
+        }
+        let said = self.tree.get(&popup.id).map_or("", |p| text(p, "device"));
         let all = self.tree.objects_of_type("appearance");
-        all.iter().any(|a| text(a, "device") == "phone")
+        match said {
+            "" => all.iter().any(|a| is_phone(text(a, "device"))),
+            said => is_phone(said),
+        }
+    }
+
+    /// What a menu says about that if there are several kinds of devices, as all of them are drawn in one place
+    pub fn device_of(&self, popup: &Popup) -> Option<Prop> {
+        let phones = self.known.iter().filter(|s| s.is_phone()).count();
+        let are_mixed = phones > 0 && phones < self.known.len();
+        let is_phone = are_mixed.then(|| self.is_phone(popup))?;
+        Some(val("device", if is_phone { "phone" } else { "desktop" }))
+    }
+
+    /// Where the screen of a popup begins, and how wide it is
+    fn sides(&self, popup: &Popup) -> (f64, f64) {
+        let screen = self.screen_for(popup).map(|s| s.place);
+        screen.map_or((0.0, self.screen.0), |p| (p.x, p.width))
     }
 
     /// Whether only its last menu is seen. Those that stay are for desktops.
     pub fn is_stacked(&self, popup: &Popup) -> bool {
-        !popup.stays && (popup.titles.is_some() || self.is_phone())
+        !popup.stays && (popup.titles.is_some() || self.is_phone(popup))
     }
 
     /// The part of the screen that nothing covers: the status bar, the bar at the bottom, or the keyboard
     pub fn free(&self, screen: Rect) -> Rect {
-        let all = self.tree.objects_of_type("reserve");
+        let own = self.known.at(screen.x, screen.y);
+        let is_here = |r: &&Object| match (text(r, "screen"), own) {
+            _ if self.known.len() < 2 => true,
+            ("", own) => own.is_some_and(|s| s.is_main),
+            (id, own) => own.is_some_and(|s| s.id == id),
+        };
+        let mut all = self.tree.objects_of_type("reserve");
+        all.retain(is_here);
         let most = |side: &str| {
             let sides = all.iter().filter_map(|r| text(r, side).parse::<f64>().ok());
             sides.filter(|s| s.is_finite()).fold(0.0, f64::max)
@@ -379,6 +412,8 @@ impl Popups {
                     let (start, end) = (*row.edges.get(open)?, *row.edges.get(open + 1)?);
                     Some((EDGE + start - popup.row.at, end - start))
                 });
+                let (left, _) = self.sides(popup);
+                let slides = slides.map(|(x, w)| (left + x, w));
                 let (x, w) = slides.or(anchor.map(|a| (a.x, a.w)))?;
                 // Below the whole row, not only that title
                 Rect {
@@ -397,7 +432,7 @@ impl Popups {
     /// Where one of its menus is on a phone, once that is known
     pub fn spot_of(&self, popup: &Popup, level: usize) -> Option<Point> {
         if let Some(titles) = popup.titles.filter(|_| level == 0) {
-            return Some((EDGE, titles.top));
+            return Some((self.sides(popup).0 + EDGE, titles.top));
         }
         let (anchor, screen) = self.around(popup)?;
         Some(spot(anchor, popup.levels.get(level)?.size?, screen))
@@ -408,7 +443,10 @@ impl Popups {
         match self.around(popup) {
             Some((anchor, screen)) => most(anchor, screen),
             // Until it is known what it is next to
-            None => self.free(self.screen_of(Rect::default())).h - 2.0 * EDGE,
+            None => {
+                let first = popup.levels.first().and_then(|l| l.anchor);
+                self.free(self.screen_of(first.unwrap_or_default())).h - 2.0 * EDGE
+            }
         }
     }
 
@@ -608,6 +646,7 @@ impl Popups {
             return None;
         }
         let row = self.titles_of(popup)?;
+        let x = x - self.sides(popup).0;
         let goal = row.goal(x);
         let title = row.title_at(goal + x - EDGE);
         self.glide(number, goal, now);

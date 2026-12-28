@@ -111,17 +111,52 @@ impl<W: Write> Panel<W> {
 
     /// Someone uses the desktop itself, and not only no window yet, such as while an app starts.
     fn is_desktop_used(&self) -> bool {
-        let manager = self.tree.objects_of_type("window-manager").pop();
-        let says_so = |m| is(m, "desktop-used") || is(m, "desktop-shown");
+        let says_so = self.manager_says("desktop-used") || self.manager_says("desktop-shown");
         let windows = self.tree.objects_of_type("window-info");
-        let is_there = |w: &&crate::Object| !is(w, "minimized") && !is(w, "unlisted");
-        manager.is_some_and(says_so) || !windows.iter().any(is_there)
+        let is_there =
+            |w: &&crate::Object| !is(w, "minimized") && !is(w, "unlisted") && self.is_ours(w);
+        says_so || !windows.iter().any(is_there)
+    }
+
+    /// The window whose menus are shown
+    pub fn bar_window(&self) -> Option<&crate::Object> {
+        match self.role.is_apart {
+            false => bar::window(&self.tree),
+            true => (self.active_window()).map(|w| bar::owner(&self.tree, w)),
+        }
+    }
+
+    /// Its menus, or those of the desktop
+    pub fn bar_titles(&self) -> Vec<Title<'_>> {
+        let tree = &self.tree;
+        if !self.role.is_apart {
+            return bar::titles(tree);
+        }
+        let Some(window) = self.bar_window() else {
+            let desktop = bar::desktop(tree).filter(|_| !self.role.is_phone);
+            return desktop.map_or_else(Vec::new, |bar| {
+                bar::titles_of(tree, &bar::whole(text(bar, "window"), bar), "")
+            });
+        };
+        let (target, app) = (text(window, "window"), text(window, "app-id"));
+        let titles = bar::titles_of(tree, target, app);
+        if titles.iter().any(|t| t.is_app) {
+            return titles;
+        }
+        // Only the window that one uses has the standard ones, which may be on another device.
+        let mut titles = bar::titles_before(tree, target, app);
+        let name = self.app_of(window).map_or("", |a| text(a, "name"));
+        let name = if name.is_empty() { app } else { name };
+        for title in titles.iter_mut().filter(|t| t.is_app) {
+            title.label = name;
+        }
+        titles
     }
 
     /// Whether a menu that is open is still one of those that can be
     pub fn has_title(&self, id: &str) -> bool {
         match id {
-            ID if self.tray.area.is_some() => !bar::titles(&self.tree).is_empty(),
+            ID if self.tray.area.is_some() => !self.bar_titles().is_empty(),
             ID => !self.titles().is_empty(),
             id => self.titles().iter().any(|t| t.id == id),
         }
@@ -132,7 +167,7 @@ impl<W: Write> Panel<W> {
         let is_elsewhere = match self.menus() {
             Menus::Global => false,
             _ if self.tray.area.is_some() => true,
-            Menus::Window => match bar::window(&self.tree) {
+            Menus::Window => match self.bar_window() {
                 Some(window) => is(window, "menu-bar"),
                 None => !self.is_desktop_used(),
             },
@@ -141,7 +176,7 @@ impl<W: Write> Panel<W> {
         };
         match is_elsewhere {
             true => Vec::new(),
-            false => bar::titles(&self.tree),
+            false => self.bar_titles(),
         }
     }
 
@@ -152,7 +187,7 @@ impl<W: Write> Panel<W> {
 
     /// A key opens the first menu, wherever it is.
     pub fn open_first(&mut self, seat: Option<&str>) {
-        let window = bar::window(&self.tree).filter(|_| self.menus() == Menus::Window);
+        let window = self.bar_window().filter(|_| self.menus() == Menus::Window);
         let window = window.filter(|w| is(w, "menu-bar"));
         if let Some(window) = window.map(|w| text(w, "window").to_owned()) {
             let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
@@ -170,7 +205,7 @@ impl<W: Write> Panel<W> {
     /// The items of the menu with all menus
     pub fn all_menus(&self, prefix: &str) -> String {
         let mut items = String::new();
-        for (n, title) in bar::titles(&self.tree).iter().enumerate() {
+        for (n, title) in self.bar_titles().iter().enumerate() {
             // The menu itself already has the name of the app.
             let label = if title.is_app {
                 "Application"
@@ -189,13 +224,13 @@ impl<W: Write> Panel<W> {
 
     /// The window that menus are about, as a prop of a popup
     pub fn menu_window(&self) -> Option<Prop> {
-        let window = bar::window(&self.tree)?;
+        let window = self.bar_window()?;
         Some(Prop::val("window", text(window, "window").to_owned()))
     }
 
     /// Whether a menu, or what it is in, is one of those of the active window
     fn is_shown(&self, menu: &str) -> bool {
-        let titles = bar::titles(&self.tree);
+        let titles = self.bar_titles();
         let mut at = Some(menu.to_owned());
         while let Some(id) = at {
             if titles
@@ -211,11 +246,11 @@ impl<W: Write> Panel<W> {
 
     /// The popups that there are if menus are on the screen
     fn floating_menus(&self) -> Vec<Float> {
-        let titles = bar::titles(&self.tree);
+        let titles = self.bar_titles();
         if self.menus() != Menus::Vertical || self.is_full() || titles.is_empty() {
             return Vec::new();
         }
-        let window = bar::window(&self.tree).map(|w| text(w, "window"));
+        let window = self.bar_window().map(|w| text(w, "window"));
         let window = window.map_or(String::new(), |w| format!("window={w}"));
         let app = titles.iter().find(|t| t.is_app);
         let name = app.map_or("Menu", |t| t.label);
@@ -243,11 +278,13 @@ impl<W: Write> Panel<W> {
 
     /// Below the bar, unless that is in the other corner
     fn start_of_menus(&self) -> (f64, f64) {
-        match &self.tray.area {
+        let (x, y) = match &self.tray.area {
             Some(area) => area.start(),
             None if self.is_in_corner() => (0.0, 0.0),
             None => (0.0, HEIGHT.into()),
-        }
+        };
+        let (left, top) = self.first_corner();
+        (left + x, top + y)
     }
 
     /// Where menus open that no bar has, which is a corner of the screen
@@ -301,7 +338,11 @@ impl<W: Write> Panel<W> {
     /// How much space a dock at the right takes, which notifications and so on are next to
     fn dock_at_right(&self) -> f64 {
         let all = self.tree.objects_of_type("reserve").into_iter();
-        let docks = all.filter(|r| is(r, "dock") && text(r, "screen").is_empty());
+        let is_here = |screen: &str| match self.role.is_apart {
+            true => self.is_active_screen(screen),
+            false => screen.is_empty(),
+        };
+        let docks = all.filter(|r| is(r, "dock") && is_here(text(r, "screen")));
         let sizes = docks.filter_map(|r| text(r, "right").parse::<f64>().ok());
         sizes.filter(|n| n.is_finite()).fold(0.0, f64::max)
     }
@@ -318,7 +359,8 @@ impl<W: Write> Panel<W> {
         }
         // Windows that fill the screen don't go below it, as long as nobody has moved it.
         if self.menus() == Menus::Vertical && self.floating.at.is_none() {
-            let _ = writeln!(out, "+reserve menu-space left={SPACE}");
+            let screen = self.space_screen();
+            let _ = writeln!(out, "+reserve menu-space left={SPACE}{screen}");
         }
         out
     }

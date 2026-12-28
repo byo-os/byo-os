@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 use byo::protocol::ResponseKind;
-use byo::screens::Screens;
+use byo::screens::{Screens, is_phone};
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::folders;
@@ -25,7 +25,8 @@ const ORDER: &str = "-900";
 const FROM_WEB: &str = "wallpaper";
 const WEB: &str = "wallpapers";
 
-/// Our object that says which color can be read on the picture of the main screen, for those who draw right on it
+/// Our objects that say which color can be read on the picture of the main screen, and on those of phones next to it, for those
+/// who draw right on them
 const PICTURE: &str = "desktop-picture";
 
 /// What can be done with one of those: names, and labels
@@ -147,8 +148,10 @@ struct Shown {
     number: u64,
     /// Whether it is so bright that text on it has to be dark
     is_bright: bool,
-    /// The files as they were drawn
+    /// The files as they were drawn, if they are on this one
     files: Option<Vec<Prop>>,
+    /// The object that says how bright it is, if it isn't that of the main screen
+    told: Option<String>,
 }
 
 impl Shown {
@@ -185,6 +188,8 @@ struct Desktop {
     out: SharedOut,
     screens: Screens,
     others: Vec<Other>,
+    /// The key of the screen that the files are on, as in `wall_of`. Not if there are none.
+    files_on: Option<String>,
     settings: HashMap<&'static str, String>,
     is_light: bool,
     /// What the theme has instead of our own picture
@@ -239,7 +244,15 @@ fn of_theme(look: &BTreeMap<String, String>) -> (Option<PathBuf>, Option<[u8; 3]
 }
 
 /// Draw it, and put it in the place of what is there. This can take a while.
-fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted, wall: &str) {
+///
+/// `phone` is the key and the ID of the screen if that is one next to the main one.
+fn show(
+    out: &SharedOut,
+    shown: &Mutex<Shown>,
+    wanted: &Wanted,
+    wall: &str,
+    phone: Option<(String, String)>,
+) {
     let file = wanted.path.as_ref().and_then(|path| {
         let picture = wallpaper::of_file(path, wanted.size, wanted.fit, wanted.back());
         if picture.is_none() {
@@ -282,6 +295,8 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted, wall: &str) {
     let names = shown.names();
     if wall == wall_of("") {
         page.put(PICTURE, "picture", &[val("names", shown.tone())]);
+    } else if let Some((key, id)) = phone {
+        tell_picture(&mut shown, &key, &id, &mut page);
     }
     if let Some(files) = &mut shown.files
         && let Some(prop) = files.iter_mut().find(|p| p.key() == "desktop")
@@ -294,6 +309,14 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted, wall: &str) {
     if let Some(old) = std::mem::replace(&mut shown.image, image) {
         out.lock().forget(old);
     }
+}
+
+/// Say how bright the wallpaper of a phone is that isn't the main screen.
+fn tell_picture(shown: &mut Shown, key: &str, id: &str, page: &mut Page) {
+    let name = format!("picture-on-{key}");
+    let props = [val("names", shown.tone()), val("screen", id)];
+    page.put(PICTURE, &name, &props);
+    shown.told = Some(name);
 }
 
 /// Minimized windows can be icons on the desktop, which only files have to leave free. The sides are as in `reserved`.
@@ -350,6 +373,7 @@ impl Desktop {
             out,
             screens: Screens::default(),
             others: Vec::new(),
+            files_on: None,
             settings: SETTINGS.map(|(k, v)| (k, v.to_owned())).into(),
             is_light: false,
             look: BTreeMap::new(),
@@ -371,11 +395,42 @@ impl Desktop {
 
     /// On a phone, there is the home screen instead.
     fn has_files(&self) -> bool {
-        self.settings["icons"] != "false" && !self.is_phone()
+        self.settings["icons"] != "false" && self.host().is_some()
     }
 
-    fn is_phone(&self) -> bool {
-        self.look.get("device").is_some_and(|d| d == "phone")
+    /// The key of the screen that has files if people want any: the main one, or else the first one that isn't a phone
+    fn host(&self) -> Option<String> {
+        let main = self.screens.main();
+        if self.screens.len() < 2 {
+            let says_so = self.look.get("device").is_some_and(|d| is_phone(d));
+            let is_phone = says_so || main.is_some_and(|s| s.is_phone());
+            return (!is_phone).then(String::new);
+        }
+        if main.is_none_or(|s| !s.is_phone()) {
+            return Some(String::new());
+        }
+        let others = self.screens.iter().filter(|s| !s.is_phone());
+        let first = others.min_by(|a, b| a.id.cmp(&b.id));
+        first.map(|s| s.key().to_owned())
+    }
+
+    /// The ID of a screen
+    fn id_of(&self, key: &str) -> &str {
+        let screen = match key {
+            "" => self.screens.main(),
+            key => self.screens.iter().find(|s| s.key() == key),
+        };
+        screen.map_or("", |s| s.id.as_str())
+    }
+
+    /// What is on a screen
+    fn shown_on(&self, key: &str) -> Option<&Arc<Mutex<Shown>>> {
+        match key {
+            "" => Some(&self.shown),
+            key => (self.others.iter())
+                .find(|o| o.key == key)
+                .map(|o| &o.shown),
+        }
     }
 
     /// What the menu bar has while no window is active
@@ -389,7 +444,7 @@ impl Desktop {
         page.put_with("menu", "app", &app, |page| {
             let label = [val("label", "Change Wallpaper…")];
             page.put("menu-item", "do-wallpaper", &label);
-            if self.main_from_web().is_some() {
+            if self.host_from_web().is_some() {
                 for (name, label) in WEB_ITEMS {
                     page.put("menu-item", &format!("web-{name}"), &[val("label", label)]);
                 }
@@ -484,13 +539,13 @@ impl Desktop {
         own.or_else(|| self.from_web.values().find(|p| on(p).is_none()))
     }
 
-    fn main_from_web(&self) -> Option<&Vec<Prop>> {
-        self.of_web(self.screens.main().map_or("", |s| s.id.as_str()))
+    fn host_from_web(&self) -> Option<&Vec<Prop>> {
+        self.of_web(self.id_of(&self.host().unwrap_or_default()))
     }
 
-    /// Something in the menu about the picture from the web on the main screen
+    /// Something in the menu about the picture from the web that the files are on
     fn do_with_picture(&mut self, name: &str) {
-        let Some(picture) = self.main_from_web().cloned() else {
+        let Some(picture) = self.host_from_web().cloned() else {
             return;
         };
         if name == "about" {
@@ -536,10 +591,16 @@ impl Desktop {
     }
 
     /// Have an app open something.
-    fn open(&mut self, what: Vec<Prop>) {
+    fn open(&mut self, mut what: Vec<Prop>) {
         let Some(opener) = self.opener.clone() else {
             return self.notify("Files can’t be opened because byo-apps isn’t running");
         };
+        // With a phone next to it, the window should be here and not there.
+        if let Some(key) = self.host()
+            && self.screens.iter().any(|s| s.is_phone())
+        {
+            what.push(val("screen", self.id_of(&key)));
+        }
         let seq = self.requests;
         self.requests += 1;
         self.out.batch(|em| em.request("open", seq, &opener, &what));
@@ -594,9 +655,9 @@ impl Desktop {
     }
 
     fn update_look(&mut self, props: &[Prop]) {
-        let was_phone = self.is_phone();
+        let old = self.host();
         self.keep_look(props);
-        if self.is_phone() != was_phone {
+        if self.host() != old {
             self.draw_files();
             self.draw_menus();
         }
@@ -632,7 +693,7 @@ impl Desktop {
         }
     }
 
-    /// There are more screens, or fewer. All but the main one only have a picture.
+    /// There are more screens, or fewer. All but one only have a picture.
     fn update_screens(&mut self) {
         let main = self.screens.main().map(|s| s.id.clone());
         let mut page = Page::new(());
@@ -649,6 +710,9 @@ impl Desktop {
             let mut shown = gone.shown.lock().expect("nobody panics with it");
             // Whoever is still drawing it doesn't have to go on.
             shown.wanted = Wanted::default();
+            if let Some(told) = shown.told.take() {
+                page.remove(PICTURE, &told);
+            }
             if let Some(image) = shown.image.take() {
                 self.out.lock().forget(image);
             }
@@ -678,8 +742,24 @@ impl Desktop {
                 shown: Arc::default(),
             });
         }
+        // One of them may be a phone now, or none any more.
+        for other in &self.others {
+            let screen = self.screens.iter().find(|s| s.key() == other.key);
+            let mut shown = other.shown.lock().expect("nobody panics with it");
+            match screen.filter(|s| s.is_phone()) {
+                Some(screen) if shown.told.is_none() && shown.number > 0 => {
+                    tell_picture(&mut shown, &other.key, &screen.id, &mut page);
+                }
+                Some(_) => {}
+                None => {
+                    if let Some(told) = shown.told.take() {
+                        page.remove(PICTURE, &told);
+                    }
+                }
+            }
+        }
         page.send(&self.out);
-        // The files leave space for the panels of the main one, which may be another one now.
+        // The files leave space for the panels of the screen that they are on, which may be another one now.
         self.draw_files();
         // So may the picture on it.
         self.draw_walls();
@@ -687,11 +767,8 @@ impl Desktop {
     }
 
     fn draw_wall(&self, key: &str, size: (u32, u32), shown: &Arc<Mutex<Shown>>) {
-        let screen = match key {
-            "" => self.screens.main(),
-            key => self.screens.iter().find(|s| s.key() == key),
-        };
-        let wanted = self.wanted(size, screen.map_or("", |s| s.id.as_str()));
+        let id = self.id_of(key);
+        let wanted = self.wanted(size, id);
         if wanted.size.0 == 0 || wanted.size.1 == 0 {
             return;
         }
@@ -703,20 +780,46 @@ impl Desktop {
             shown.wanted = wanted.clone();
         }
         let (out, shown, wall) = (self.out.clone(), shown.clone(), wall_of(key));
-        std::thread::spawn(move || show(&out, &shown, &wanted, &wall));
+        let phone = self.screens.get(id).filter(|s| s.is_phone());
+        let phone = phone.map(|s| (key.to_owned(), s.id.clone()));
+        std::thread::spawn(move || show(&out, &shown, &wanted, &wall, phone));
     }
 
     fn draw_files(&mut self) {
-        let mut shown = self.shown.lock().expect("nobody panics with it");
-        let mut wanted = None;
-        if self.has_files() {
+        let host = self.host().filter(|_| self.has_files());
+        // They were on another screen, or that is gone, with all that was in its view.
+        let old = self
+            .files_on
+            .take()
+            .filter(|old| Some(old) != host.as_ref());
+        if let Some(shown) = old.and_then(|old| self.shown_on(&old)) {
+            let mut shown = shown.lock().expect("nobody panics with it");
+            if shown.files.take().is_some() && host.is_none() {
+                let mut page = Page::new(());
+                page.remove("file-view", "files");
+                page.send(&self.out);
+            }
+        }
+        self.files_on.clone_from(&host);
+        let Some(key) = host else {
+            return;
+        };
+        let Some(shown) = self.shown_on(&key).cloned() else {
+            return;
+        };
+        let mut shown = shown.lock().expect("nobody panics with it");
+        let wanted = {
             let folder = match &*self.settings["folder"] {
                 "" => desktop_folder(),
                 folder => expand(folder),
             };
             // Panels and the dock have to be out of the way.
-            let main = self.screens.main().map_or("", |s| s.id.as_str());
-            let is_here = |screen: &str| screen.is_empty() || screen == main;
+            let own = self.id_of(&key);
+            let is_here = |screen: &str| match screen {
+                // Without one, it is about the main screen.
+                "" => key.is_empty(),
+                screen => screen == own,
+            };
             let its = self.reserved.values().filter(|(_, screen)| is_here(screen));
             let most = |i: usize| its.clone().map(|(r, _)| r[i]).fold(0.0, f64::max);
             let [top, right, bottom, left] = [0, 1, 2, 3].map(|i| most(i) + 4.0);
@@ -742,24 +845,25 @@ impl Desktop {
             if self.settings["stacks"] == "true" {
                 props.push(val("stacks", &*self.settings["stack-by"]));
             }
-            if self.main_from_web().is_some() {
+            if self.host_from_web().is_some() {
                 let items = WEB_ITEMS.map(|(name, label)| format!("{name}={label}"));
                 props.push(val("menu", items.join("\n")));
             }
-            wanted = Some(props);
-        }
-        if shown.files == wanted {
+            props
+        };
+        if shown.files.as_ref() == Some(&wanted) {
             return;
         }
+        let view = match &*key {
+            "" => "all".to_owned(),
+            key => format!("{OTHER}{key}"),
+        };
         let mut page = Page::new(());
-        match &wanted {
-            Some(props) => page.patch_with("view", "all", |page| {
-                page.put("file-view", "files", props);
-            }),
-            None => page.remove("file-view", "files"),
-        }
+        page.patch_with("view", &view, |page| {
+            page.put("file-view", "files", &wanted);
+        });
         page.send(&self.out);
-        shown.files = wanted;
+        shown.files = Some(wanted);
     }
 
     /// Another picture from the web, or none any more
@@ -1016,6 +1120,77 @@ mod tests {
         assert!(out.contains("s=32,v=18"), "{out}");
         let out = send(&mut desktop, "-screen c:dp-2");
         assert!(out.contains("-view all-on-dp-2"), "{out}");
+    }
+
+    #[test]
+    fn files_are_on_the_monitor_next_to_a_phone() {
+        for is_phone_main in [true, false] {
+            let (out, take) = test_out();
+            let mut desktop = Desktop::new(out);
+            take();
+            let send = |desktop: &mut Desktop, text: &str| {
+                for command in parse(text).unwrap() {
+                    desktop.update(command);
+                }
+                take()
+            };
+            let (phone, monitor) = match is_phone_main {
+                true => ("main", ""),
+                false => ("", "main"),
+            };
+            send(
+                &mut desktop,
+                &format!(
+                    "+opener a:opener +appearance s:look {}
+                     +screen c:p x=0 y=0 width=9 height=18 scale=1 device=phone {phone}",
+                    if is_phone_main { "device=phone" } else { "" }
+                ),
+            );
+            let out = send(
+                &mut desktop,
+                &format!(
+                    "+screen c:d x=100 y=0 width=32 height=18 scale=1 {monitor}
+                     +reserve p:phone top=44 screen=c:p +reserve p:space top=32 screen=c:d"
+                ),
+            );
+            let view = if is_phone_main { "all-on-d" } else { "all" };
+            assert_eq!(
+                desktop.files_on.as_deref(),
+                Some(if is_phone_main { "d" } else { "" })
+            );
+            assert!(out.contains(&format!("@view {view} ")), "{out}");
+            assert!(out.contains("top-[36px]"), "{out}");
+            let out = send(&mut desktop, "!open 0 files path=/a");
+            assert!(
+                out.contains("?open 0 a:opener paths=\"/a\" screen=c:d"),
+                "{out}"
+            );
+
+            // The phone has its picture, and says which color can be read on it.
+            let view = if is_phone_main { "all" } else { "all-on-p" };
+            let mut out = send(
+                &mut desktop,
+                &format!("!resize 0 {view} width=9 height=18 scale=1"),
+            );
+            let expected = match is_phone_main {
+                true => "+desktop-picture picture names=",
+                false => "+desktop-picture picture-on-p names=",
+            };
+            let start = Instant::now();
+            while !out.contains(expected) {
+                assert!(start.elapsed() < Duration::from_secs(20), "{out}");
+                std::thread::sleep(Duration::from_millis(5));
+                out += &take();
+            }
+
+            // Without the monitor, there are no files.
+            let out = send(&mut desktop, "-screen c:d @screen c:p main");
+            if is_phone_main {
+                assert!(out.contains("-view all-on-d"), "{out}");
+            }
+            assert_eq!(desktop.files_on, None);
+            assert!(!out.contains("+file-view"), "{out}");
+        }
     }
 
     #[test]

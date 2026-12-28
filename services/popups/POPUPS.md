@@ -73,6 +73,9 @@ check marks. The rest of their look is in the skins of the
 - They stay clear of whatever has a [`reserve`](../windows/WINDOWS.md), such as the status bar and the keyboard, and of the bar at the bottom. If there isn't enough space, they scroll.
 - Keys aren't shown.
 
+With a phone next to a monitor, that depends on the screen that a popup is on: `screen`, if it has that, or else that of what it is next to, or
+of the pointer. What is drawn has `device` then, so that classes such as `phone:` fit that screen, too.
+
 A finger that has opened a menu doesn't have to be lifted:
 
 - The item below it is marked, and lifting it there chooses that. Next to all items, the menu stays, and one can press something in it. So it does if the finger was only pressed.

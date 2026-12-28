@@ -189,8 +189,15 @@ impl<W: std::io::Write> Panel<W> {
     }
 
     pub fn ask(&mut self, kind: &str, target: &str, props: &[Prop]) {
-        let seq = self.requests;
-        self.requests += 1;
+        let seq = self.next_request();
+        self.request_as(seq, kind, target, props);
+    }
+
+    pub fn next_request(&self) -> u64 {
+        self.seqs.next("?")
+    }
+
+    pub fn request_as(&mut self, seq: u64, kind: &str, target: &str, props: &[Prop]) {
         self.batch(|em| em.request(kind, seq, target, props));
     }
 
@@ -291,7 +298,7 @@ impl<W: std::io::Write> Panel<W> {
     }
 
     /// The app that a window belongs to
-    fn app_of(&self, window: &Object) -> Option<&Object> {
+    pub fn app_of(&self, window: &Object) -> Option<&Object> {
         byo_kit::apps::find(self.tree.objects_of_type("application"), window)
     }
 
