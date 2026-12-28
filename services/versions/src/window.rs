@@ -342,12 +342,9 @@ impl Window {
         if !self.is_open {
             return;
         }
-        let is_done = done.is_ok();
         self.note = Some(done);
-        match is_done {
-            true => self.reload(false, out, jobs),
-            false => self.draw(out),
-        }
+        // Also if it didn't work, as the file may be another one than what is shown.
+        self.reload(false, out, jobs);
     }
 
     // -- Installing -------------------------------------------------------------

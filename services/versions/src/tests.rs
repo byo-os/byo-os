@@ -252,6 +252,25 @@ fn the_window() {
 }
 
 #[test]
+fn a_file_that_changes_while_the_window_is_open() {
+    let mut t = Test::new("changes");
+    let path = t.path("proj/a.txt");
+    std::fs::write(&path, "one\ntwo\n").unwrap();
+    let out = t.send(&format!(".show versions:all path=\"{path}\""));
+    assert!(out.contains("count=2 selected=0"), "{out}");
+    t.send("!range 0 versions:list first=0 last=1");
+    t.send("!select 0 versions:list selected=1 current=1");
+    std::fs::write(&path, "new\n").unwrap();
+    let out = t.send("!press 0 versions:do-restore");
+    assert!(out.contains("stays in the version history"), "{out}");
+    let out = t.send("!press 1 versions:sure button=replace");
+    // It would have been lost. Now one sees that it is there.
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), "new\n");
+    assert!(out.contains("has changed in the meantime"), "{out}");
+    assert!(out.contains("count=3"), "{out}");
+}
+
+#[test]
 fn changes_in_a_folder() {
     let mut t = Test::new("folder");
     let path = t.path("proj");

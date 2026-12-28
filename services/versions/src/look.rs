@@ -255,6 +255,18 @@ fn look_at_change(run: &dyn Run, of: &Loaded, change: &Change, folder: &Path) ->
 
 /// Have a file be as it was with one of its versions. An error is what to tell people.
 pub fn restore(run: &dyn Run, of: &Loaded, version: &Version) -> Result<(), String> {
+    // People were told that the current one stays in the history, or that there is none.
+    let is_other = match of.items.first() {
+        _ if !of.is_there => of.path.exists(),
+        Some(Item::Version(last)) if !last.is_gone => {
+            let kept = content(run, of, last).map_err(|t| t.text())?;
+            !is_same(&of.path, &kept)
+        }
+        _ => false,
+    };
+    if is_other {
+        return Err("The file has changed in the meantime. Try again.".to_owned());
+    }
     let content = content(run, of, version).map_err(|t| t.text())?;
     copies::replace(&of.path, &content).map_err(|e| describe(&e))
 }

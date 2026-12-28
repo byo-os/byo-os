@@ -525,13 +525,10 @@ pub async fn connect(
         tracing::warn!("can't connect: {e}");
         "failed".to_owned()
     };
-    // The old password was wrong then.
-    let saved = match (&network.saved, password) {
-        (Some(saved), Some(_)) if network.kind == "wifi" => {
-            delete(&connection, saved).await.map_err(failed)?;
-            None
-        }
-        (saved, _) => saved.clone(),
+    // The old password was wrong then. It stays until the new one works, as it may be the signal that is bad.
+    let (old, saved) = match (&network.saved, password) {
+        (Some(saved), Some(_)) if network.kind == "wifi" => (Some(saved.clone()), None),
+        (saved, _) => (None, saved.clone()),
     };
     let (active, new) = match (&saved, network.kind) {
         (Some(_), _) | (_, "wired") => {
@@ -554,9 +551,10 @@ pub async fn connect(
         }
     };
     let result = wait(&connection, &network.device, &active).await;
-    if let (Err(_), Some(new)) = (&result, new) {
-        // Otherwise it would be tried again and again.
-        let _ = delete(&connection, &new).await;
+    // Otherwise what doesn't work would be tried again and again.
+    let useless = if result.is_ok() { old } else { new };
+    if let Some(path) = useless {
+        let _ = delete(&connection, &path).await;
     }
     result
 }

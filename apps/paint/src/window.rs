@@ -296,6 +296,7 @@ impl Window {
             && !self.board.sheet.can_redo()
             && self.board.writing.is_none()
             && self.ask.is_none()
+            && self.sizing.is_none()
             && !self.is_saving
     }
 

@@ -175,6 +175,7 @@ enum Input {
 /// What we have copied. Others get it as a file, which takes a moment to make.
 struct Copied {
     id: String,
+    seat: String,
     image: Image,
     file: Option<File>,
     /// Those who already wait for it, and whether they need all of it in the answer
@@ -619,7 +620,9 @@ impl App {
         window.is_stale = true;
         match result {
             Ok(stamp) => {
-                window.target = None;
+                // Someone may have chosen another place in the meantime.
+                window.target.take_if(|(target, _)| *target == path);
+                let is_next = window.target.is_some() && window.ask.is_none();
                 window.name = file::name_of(&path);
                 window.folder = path.parent().map(Path::to_owned);
                 window.path = Some(path.clone());
@@ -628,7 +631,10 @@ impl App {
                 window.is_gone = false;
                 window.board.sheet.set_saved(state);
                 self.remember(&path);
-                self.saved(n);
+                match is_next {
+                    true => self.save(n),
+                    false => self.saved(n),
+                }
             }
             Err(Problem::Changed) => self.ask(n, Ask::Conflict),
             Err(Problem::Other(why)) => {
@@ -847,6 +853,7 @@ impl App {
         let props = with_seat(vec![val("types", PNG), val("name", "Image")], seat);
         let copied = Copied {
             id: id.clone(),
+            seat: seat.to_owned(),
             image: image.clone(),
             file: None,
             waiting: Vec::new(),
@@ -918,6 +925,23 @@ impl App {
         }
     }
 
+    /// Before we end, `byo-clipboard` takes what was copied, and says so with a `clipboard` of its own.
+    fn hand_over(&mut self, inputs: &mpsc::Receiver<Input>) {
+        let Some(id) = self.copied.as_ref().map(|c| c.id.clone()) else {
+            return;
+        };
+        self.page(|page| page.patch("clipboard", &id, &[flag("leaving")]));
+        let end = Instant::now() + Duration::from_secs(2);
+        while self.copied.is_some() {
+            match inputs.recv_timeout(end.saturating_duration_since(Instant::now())) {
+                Ok(Input::End) | Err(_) => return,
+                Ok(input) => {
+                    self.take(input);
+                }
+            }
+        }
+    }
+
     /// Someone else has copied something.
     fn clipboard(&mut self, id: &str, props: &[Prop]) {
         let is_own = id.split_once(':').is_none_or(|(c, _)| c == self.client);
@@ -926,9 +950,10 @@ impl App {
         }
         let seat = get(props, "seat").unwrap_or_default().to_owned();
         let types = get(props, "types").unwrap_or_default().to_owned();
-        self.clips.insert(seat, (id.to_owned(), types));
         // There is only one at a time.
-        if let Some(old) = self.copied.take() {
+        let old = self.copied.take_if(|c| seat.is_empty() || c.seat == seat);
+        self.clips.insert(seat, (id.to_owned(), types));
+        if let Some(old) = old {
             self.page(|page| page.remove("clipboard", &old.id));
             self.refuse(Some(old));
         }
@@ -937,7 +962,7 @@ impl App {
 
     /// Into a window, or as a new image
     fn paste(&mut self, n: Option<u64>, seat: &str) {
-        if let Some(copied) = &self.copied {
+        if let Some(copied) = self.copied.as_ref().filter(|c| c.seat == seat) {
             let image = copied.image.clone();
             return self.insert(n, None, Ok(image));
         }
@@ -1578,7 +1603,11 @@ impl App {
             Done::Opened(path, result) => self.opened(path, result),
             Done::Reloaded(n, Ok(opened)) => {
                 if let Some(window) = self.windows.get_mut(&n) {
+                    let had_sheet = window.sizing.is_some();
                     window.replace(Window::of_file(opened));
+                    if had_sheet {
+                        self.page(|page| page.remove("app-window", &format!("size{n}")));
+                    }
                 }
             }
             Done::Reloaded(n, Err(why)) => {
@@ -1943,6 +1972,7 @@ fn main() {
         }
         app.draw(Instant::now());
     }
+    app.hand_over(&inputs);
     // What is being saved should be all there.
     while !app.works.is_empty() {
         match inputs.recv_timeout(Duration::from_secs(5)) {
