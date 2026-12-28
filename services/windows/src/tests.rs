@@ -2758,15 +2758,22 @@ fn title_bars_across_the_frame() {
         "+appearance settings:look {SQUARES} titlebar-shape=wide {sizes}"
     ));
     let out = t.open("a", "width=400 height=300 title=A");
-    let wide = "absolute left-[-4px] right-[-4px] top-[-2px] skin-titlebar skin-titlebar-active \
-                skin-titlebar-wide skin-titlebar-wide-active\" height=30";
+    let wide = "absolute left-[-4px] right-[-4px] top-[-2px] skin-titlebar-wide \
+                skin-titlebar-wide-active\" height=30";
     has(&out, &format!("@view app_-a-wide class=\"{wide}"));
-    // Nothing is behind the title itself then.
+    // The lines at the sides go down to the end of the window.
+    let sides = "right-[-4px] top-[-2px] bottom-[-4px] skin-titlebar-wide-sides ";
+    has(
+        &out,
+        &format!("@view app_-a-sides class=\"absolute left-[-4px] {sides}"),
+    );
+    // Only a bit is behind the title itself then.
     let bar = |out: &str| {
-        let at = out.find("view app_-a-bar class=").unwrap();
+        let at = out.rfind("view app_-a-bar class=").unwrap();
         out[at..].split(" height=").next().unwrap().to_owned()
     };
-    assert!(!bar(&out).contains("skin-titlebar"));
+    assert!(!bar(&out).contains("skin-titlebar-active"));
+    assert!(bar(&out).contains("skin-titlebar-wide-bar-active"));
     // It comes and goes with the theme.
     let out = t.send(&format!("+appearance settings:look {SQUARES} {sizes}"));
     has(&out, "-view app_-a-wide");

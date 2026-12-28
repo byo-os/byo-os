@@ -140,36 +140,51 @@ impl Window {
         is_wide && self.has_frame() && self.bar() > 0.0 && self.mode == Mode::Floating
     }
 
-    /// That is in the view of the frame, so it is there and below the title when that is.
-    fn wide_back(&self) -> Option<[Prop; 2]> {
+    /// That, and the lines of the frame, which go on along the title bar, so both are one piece. They are in the
+    /// view of the frame, so they are there and below the title when that is.
+    fn wide_back(&self) -> Vec<(&'static str, Vec<Prop>)> {
+        if self.look.shape != BarShape::Wide {
+            return Vec::new();
+        }
         let (width, top) = self.look.frame();
-        let shown = match (self.has_wide_back(), self.looks_active()) {
-            (false, _) => "hidden",
-            (_, true) => {
-                "skin-titlebar skin-titlebar-active skin-titlebar-wide skin-titlebar-wide-active"
-            }
-            (_, false) => "skin-titlebar skin-titlebar-wide",
+        let place = format!("absolute left-[-{width}px] right-[-{width}px] top-[-{top}px]");
+        let class = |more: &str, name: &str| {
+            let look = match (self.has_wide_back(), self.looks_active()) {
+                (false, _) => "hidden".to_owned(),
+                (_, true) => format!("{name} {name}-active"),
+                (_, false) => name.to_owned(),
+            };
+            Prop::val("class", format!("{place} {more}{look}"))
         };
-        let class = format!("absolute left-[-{width}px] right-[-{width}px] top-[-{top}px] {shown}");
-        let height = length("height", self.drawn_bar() + top);
-        (self.look.shape == BarShape::Wide).then(|| [Prop::val("class", class), height])
+        let height = self.drawn_bar() + top;
+        let below = format!("bottom-[-{width}px] ");
+        vec![
+            (
+                "wide",
+                vec![class("", "skin-titlebar-wide"), length("height", height)],
+            ),
+            ("sides", vec![class(&below, "skin-titlebar-wide-sides")]),
+        ]
     }
 
-    /// The frame with that in it
+    /// The frame with these in it
     pub fn expand_line<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let line = format!("{}-line", self.prefix);
-        em.upsert_with("view", &line, &self.line_props(), |em| {
-            match self.wide_back() {
-                Some(back) => em.upsert("view", &format!("{}-wide", self.prefix), &back),
-                None => Ok(()),
-            }
-        })
+        em.upsert_with("view", &line, &self.line_props(), |em| self.expand_wide(em))
+    }
+
+    fn expand_wide<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        for (name, props) in self.wide_back() {
+            em.upsert("view", &format!("{}-{name}", self.prefix), &props)?;
+        }
+        Ok(())
     }
 
     fn bar_class(&self) -> String {
         let look = match self.looks_active() {
-            // It is behind it, and larger.
-            _ if self.has_wide_back() => "",
+            // The rest is behind it, and larger.
+            true if self.has_wide_back() => "skin-titlebar-wide-bar skin-titlebar-wide-bar-active",
+            false if self.has_wide_back() => "skin-titlebar-wide-bar",
             true => "skin-titlebar skin-titlebar-active",
             false => "skin-titlebar",
         };
@@ -414,8 +429,8 @@ impl Window {
             let height = [length("height", self.drawn_bar())];
             em.patch("view", &part("bar"), &height)?;
         }
-        if let Some(back) = self.wide_back() {
-            em.patch("view", &part("wide"), &back)?;
+        for (name, props) in self.wide_back() {
+            em.patch("view", &part(name), &props)?;
         }
         if let Some(class) = self.bubble() {
             em.patch("view", &part("bubble"), &[class])?;
@@ -495,7 +510,7 @@ impl Window {
             parts.extend(self.grips().iter().map(|(name, _)| *name));
         }
         parts.extend(self.marks().iter().map(|(name, _)| *name));
-        parts.extend(self.wide_back().map(|_| "wide"));
+        parts.extend(self.wide_back().iter().map(|(name, _)| *name));
         parts
     }
 
@@ -513,10 +528,8 @@ impl Window {
         if self.is_wrapped() {
             self.wrap_again(em)?;
         }
-        if let Some(back) = self.wide_back() {
-            em.patch_with("view", &part("line"), &[], |em| {
-                em.upsert("view", &part("wide"), &back)
-            })?;
+        if self.look.shape == BarShape::Wide {
+            em.patch_with("view", &part("line"), &[], |em| self.expand_wide(em))?;
         }
         if self.is_sheet() {
             self.draw_controls(em)?;

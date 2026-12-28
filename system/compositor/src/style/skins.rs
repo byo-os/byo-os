@@ -791,9 +791,14 @@ const WINDOWS: &[(&str, &str)] = &[
     ("window-frame-filled", "hidden"),
     ("titlebar-title", ""),
     ("titlebar-title-active", ""),
-    // On top of the title bar if that covers the frame, too
+    // Instead of the title bar if that covers the frame, too: what is behind it, the lines along the sides of the
+    // whole window, and what is only between these
     ("titlebar-wide", ""),
     ("titlebar-wide-active", ""),
+    ("titlebar-wide-sides", ""),
+    ("titlebar-wide-sides-active", ""),
+    ("titlebar-wide-bar", ""),
+    ("titlebar-wide-bar-active", ""),
     // What the title is in if that is higher than the title bar
     ("titlebar-bubble", "px-3 bg-titlebar-inactive"),
     ("titlebar-bubble-active", "bg-titlebar"),

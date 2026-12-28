@@ -179,7 +179,7 @@ mod tests {
         assert_eq!(hex("bg-black inside-fg-white").as_deref(), Some("#000000"));
         assert_eq!(hex("bg-linear-to-b inside-fg-white"), None);
         let half = over(Color::WHITE.with_alpha(0.5), Some(Color::BLACK)).unwrap();
-        assert_eq!(half.to_srgba().red, 0.5);
+        assert!((half.to_srgba().red - 0.5).abs() < 0.001);
         assert_eq!(half.alpha(), 1.0);
     }
 

@@ -222,7 +222,7 @@ The setting `buttons` still counts if a theme says nothing about buttons and sig
 | `window-frame`, `window-frame-active`, `window-frame-box` | the frame around it, and what is different about it for a [dialog in a box](#in-themes-without-sheets) |
 | `titlebar`, `titlebar-text`, `titlebar-lines`, each also with `-active` | the title bar |
 | `titlebar-menu`, `titlebar-menu-sign`, `titlebar-menu-sign-active` | the sign after the title with `window-signs=flat` |
-| `titlebar-wide`, `titlebar-wide-active` | what is different with `titlebar-shape=wide`, such as round corners |
+| `titlebar-wide`, `titlebar-wide-sides`, `titlebar-wide-bar`, each also with `-active` | what is there instead with `titlebar-shape=wide`: the title bar up to the edge, lines at the sides of the whole window, and what is only between those |
 | `titlebar-bubble`, `titlebar-bubble-active` | what the title is in with `titlebar-shape=bubble` |
 | `window-menu-bar`, and `menu-bar-item`, `menu-bar-item-active`, `menu-bar-label` | the row of menus in a window |
 | `window-frame-filled` | after these, if the window fills the screen or a part of it. Usually, there is nothing then |
