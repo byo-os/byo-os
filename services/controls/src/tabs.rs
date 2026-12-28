@@ -1585,6 +1585,17 @@ impl View {
     }
 
     /// Where a tab can go: the pinned ones are together.
+    /// Others came or went while someone holds a tab, so it has another place.
+    fn find_held(&mut self) {
+        let Some(name) = self.held.as_ref().map(|h| h.tab.clone()) else {
+            return;
+        };
+        let (at, ends) = (self.index(&name), self.ends(&name));
+        if let (Some(held), Some(at)) = (&mut self.held, at) {
+            (held.at, held.ends) = (at, ends);
+        }
+    }
+
     fn ends(&self, name: &str) -> (usize, usize) {
         let pinned = self.tabs.iter().filter(|t| t.is("pinned")).count();
         match self.tab(name).is_some_and(|t| t.is("pinned")) {
@@ -1756,6 +1767,9 @@ impl Tabs {
         };
         // The bubble goes with its tab if others make it smaller.
         view.glides &= !is_other;
+        if is_other {
+            view.find_held();
+        }
         if at.is_none() {
             // It may be the one that there was space for.
             view.slides = false;
@@ -1795,6 +1809,7 @@ impl Tabs {
             .retain(|h| h.split_once('-').map(|h| h.1) != Some(name));
         let held = view.held.take_if(|h| h.tab == name);
         let ghost = view.ghost.take_if(|g| g.tab == name);
+        view.find_held();
         if held.is_some() || ghost.is_some() {
             view.gap = None;
         }

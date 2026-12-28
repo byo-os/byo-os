@@ -591,13 +591,13 @@ impl Sources {
                 });
             }
             "pointermove" => {
-                let Some((from, (x, y))) = list.pressed else {
+                let Some((_, (x, y))) = list.pressed else {
                     return Ok(false.into());
                 };
                 let now = place(props);
                 if (now.0 - x).hypot(now.1 - y) >= FAR {
                     list.pressed = None;
-                    let mut drag = vec![Prop::val("index", from.to_string())];
+                    let mut drag = vec![Prop::val("index", index.to_string())];
                     drag.extend(seat);
                     let seq = daemon.next_seq("dragstart");
                     frame(out, |em| em.event("dragstart", seq, &id, &drag))?;

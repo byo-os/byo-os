@@ -558,10 +558,18 @@ impl List {
         }
         self.selected.limit(self.count);
         self.current = self.current.filter(|c| *c < self.count);
+        if self.anchor >= self.count {
+            self.anchor = self.current.unwrap_or(0);
+        }
     }
 
     fn select(&mut self, selected: &str) {
-        self.selected = Ranges::parse(selected, self.count);
+        let new = Ranges::parse(selected, self.count);
+        // Many apps only repeat what they were told, and where it began still matters then.
+        if new == self.selected && self.current.is_some() {
+            return;
+        }
+        self.selected = new;
         self.current = self.selected.0.values().next_back().copied();
         self.anchor = self.selected.0.keys().next().copied().unwrap_or(0);
     }
@@ -628,7 +636,9 @@ impl List {
         let last = self.count.checked_sub(1)?;
         let row = |y: f64| (y.max(0.0) / self.item_height()) as usize;
         let columns = self.columns();
-        let scroll = self.scroll - self.space.top;
+        // Nobody says where it is right after it got shorter.
+        let most = (self.whole_height() - self.size.1).max(0.0);
+        let scroll = self.scroll.min(most) - self.space.top;
         let first = row(scroll - margin) * columns;
         let end = (row(scroll + self.size.1 + margin) + 1).saturating_mul(columns) - 1;
         Some((first.min(last), end.min(last)))
@@ -1384,21 +1394,22 @@ impl Lists {
                 (is_primary || !list.selected.contains(index))
                     && list.choose(index, extend && is_primary, toggle && is_primary)
             }
-            ("pointermove", Some(_)) => {
-                let Some((from, (x, y), _)) = list.pressed else {
+            // It may have another index by now.
+            ("pointermove", Some(index)) => {
+                let Some((_, (x, y), _)) = list.pressed else {
                     return Ok(false);
                 };
                 let to_there = place(props);
                 if (to_there.0 - x).hypot(to_there.1 - y) >= FAR {
                     list.pressed = None;
-                    let mut drag = vec![Prop::val("index", from.to_string())];
+                    let mut drag = vec![Prop::val("index", index.to_string())];
                     drag.extend(seat);
                     self.event(out, "dragstart", &id, &drag)?;
                 }
                 return Ok(true);
             }
-            ("pointerup", Some(_)) => match list.pressed.take() {
-                Some((index, _, true)) => list.choose(index, false, false),
+            ("pointerup", Some(index)) => match list.pressed.take() {
+                Some((.., true)) => list.choose(index, false, false),
                 _ => return Ok(false),
             },
             // Next to all of them
@@ -1531,6 +1542,11 @@ impl Lists {
         let Some(item) = self.items.remove(id) else {
             return Ok(false);
         };
+        if let Some(list) = self.lists.get_mut(&item.list)
+            && list.pressed.is_some_and(|(index, ..)| index == item.index)
+        {
+            list.pressed = None;
+        }
         // There can be hundreds at once, so without looking at all the others.
         self.parts.remove(&format!("{}-root", item.prefix));
         if self.swipes.is_about(id) {

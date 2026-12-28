@@ -42,6 +42,12 @@ pub struct Held {
     seat: Option<String>,
 }
 
+impl Held {
+    pub fn is_in(&self, group: &str) -> bool {
+        self.group == group
+    }
+}
+
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
     props.iter().find_map(|p| match p {
         Prop::Value { key, value } if key == name => Some(&**value),

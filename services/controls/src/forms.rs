@@ -871,6 +871,10 @@ impl Forms {
             swept = form.sweeps();
         }
         form.props = props;
+        if form.is("disabled") {
+            // Nobody says when the pointer leaves it, or lets go.
+            (form.hover, form.held, form.is_pressed) = (None, None, false);
+        }
         form.is_menu = form.wants_menu();
         // It is on a desktop now, or its options are others.
         let closes = form.is_open && !form.is_menu;

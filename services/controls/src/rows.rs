@@ -337,7 +337,7 @@ impl Rows {
         let is_new_order = piece.is_group && was != order(&piece);
         if is_new_order || !self.pieces.contains_key(id) {
             // What was measured isn't right any more.
-            self.held = None;
+            self.let_go_in(id, piece.get("in"));
         }
         // Rows can come before the group that they are in.
         let mut others = Vec::new();
@@ -405,7 +405,12 @@ impl Rows {
         };
         self.prefixes.remove(&piece.prefix);
         self.heights.remove(id);
-        self.held = None;
+        self.let_go_in(id, piece.get("in"));
         true
+    }
+
+    /// Something about a group has changed: about itself, or a row in it.
+    fn let_go_in(&mut self, id: &str, group: &str) {
+        self.held.take_if(|h| h.is_in(id) || h.is_in(group));
     }
 }

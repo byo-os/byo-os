@@ -146,7 +146,7 @@ impl List {
     }
 
     /// With the space around the items
-    fn whole_height(&self) -> f64 {
+    pub(super) fn whole_height(&self) -> f64 {
         self.height() + self.space.top + self.space.bottom
     }
 

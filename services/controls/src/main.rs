@@ -598,7 +598,9 @@ impl StdinHandler {
         }
 
         // Buttons in the expansion of a control of ours tell us that they are pressed.
-        if let Some(owner) = self.forms.owner_of(id) {
+        // Another control can have an ID that begins like that of a part of one.
+        let is_control = self.daemon.resolve(id).is_some() || self.lists.owner_of(id).is_some();
+        if let Some(owner) = self.forms.owner_of(id).filter(|_| !is_control) {
             let name = kind.as_str();
             let handled =
                 self.forms
@@ -612,8 +614,6 @@ impl StdinHandler {
             });
         }
 
-        // One in a toolbar can have an ID that begins like that of a part of it.
-        let is_control = self.daemon.resolve(id).is_some();
         if let Some(owner) = self.bars.owner_of(id).filter(|_| !is_control) {
             let name = kind.as_str();
             let answer =
@@ -656,7 +656,7 @@ impl StdinHandler {
             return em.frame(|em| byo_write!(em, !ack {name} {seq} handled={handled}));
         }
 
-        if let Some(owner) = self.selects.owner_of(id) {
+        if let Some(owner) = self.selects.owner_of(id).filter(|_| !is_control) {
             let name = kind.as_str();
             let handled = self
                 .selects
@@ -2989,6 +2989,17 @@ mod tests {
         t.send(&format!("!lostpointercapture 0 {rows}"));
         has_not(&t.send("!fire 1 app_-g-dropped"), "!reorder");
 
+        // Rows elsewhere don't matter.
+        t.send(&format!(
+            "!pointerdown 3 {rows} target=app_-a-label y=10 button=0"
+        ));
+        t.send(&format!("!pointermove 4 {rows} y=900"));
+        t.send("?expand 8 other:x kind=form-row in=other:g label=X");
+        t.send("-form-row other:x");
+        let out = t.send(&format!("!pointerup 1 {rows} y=900"));
+        has(&out, "+timer app_-g-dropped");
+        t.send("!fire 2 app_-g-dropped");
+
         // With keys
         let out = t.send("!keydown 0 app_-a-grip key=ArrowUp");
         has(&out, "!reorder 1 app:g order=\"b\\na\\nc\" item=a");
@@ -3655,6 +3666,117 @@ mod tests {
         t.send("?expand 9 app:l kind=list-view count=3 item-height=20 selection=multiple");
         let out = t.send("!keydown 3 app_-l-root key=a mod-ctrl");
         assert!(out.contains("selected=0-2"), "{out}");
+    }
+
+    /// A list of `count` items with the first ones made
+    fn list(props: &str) -> Test {
+        let mut t = Test::new();
+        t.send(&format!(
+            "?expand 0 app:l kind=list-view item-height=20 {props}
+             ?expand 1 controls:app_-l-scroll kind=scroll-view
+             !resize 0 controls_-app_-l-scroll-viewport width=300 height=100"
+        ));
+        for i in 0..10 {
+            let seq = i + 2;
+            t.send(&format!(
+                "?expand {seq} app:i{i} kind=list-item in=app:l index={i}"
+            ));
+        }
+        t
+    }
+
+    /// Some apps say `selected` again after each `!select`.
+    #[test]
+    fn selections_go_on_from_where_they_began() {
+        let mut t = list("count=100 selection=multiple");
+        let say = |t: &mut Test, selected: &str| {
+            t.send(&format!(
+                "?expand 20 app:l kind=list-view item-height=20 count=100 selection=multiple \
+                 selected={selected}"
+            ));
+        };
+        t.send("!pointerdown 0 app_-i7-root button=0");
+        say(&mut t, "7");
+        let out = t.send("!keydown 0 app_-l-root key=ArrowUp mod-shift");
+        has(&out, "selected=6-7 current=6");
+        say(&mut t, "6-7");
+        let out = t.send("!keydown 1 app_-l-root key=ArrowUp mod-shift");
+        has(&out, "selected=5-7 current=5");
+        // What the app decides about is where it begins.
+        say(&mut t, "2");
+        let out = t.send("!keydown 2 app_-l-root key=ArrowDown mod-shift");
+        has(&out, "selected=2-3 current=3");
+
+        // Where it began can be gone.
+        t.send("!pointerdown 1 app_-i9-root button=0");
+        t.send("?expand 21 app:l kind=list-view item-height=20 count=5 selection=multiple");
+        let out = t.send("!pointerdown 2 app_-i2-root button=0 mod-shift");
+        has(&out, "selected=0-2");
+    }
+
+    #[test]
+    fn lists_that_get_shorter() {
+        let mut t = list("count=1000");
+        t.send(
+            "!scroll 0 controls_-app_-l-scroll-viewport scroll-y=8000 content-height=20000 \
+             viewport-height=100 content-width=300 viewport-width=300",
+        );
+        let out = t.send("?expand 20 app:l kind=list-view item-height=20 count=10");
+        has(&out, "first=0 last=9");
+    }
+
+    #[test]
+    fn items_get_other_indices_while_pressed() {
+        let mut t = list("count=100 draggable");
+        let at = "button=0 client-x=10 client-y=10 x=10 y=10";
+        t.send(&format!("!pointerdown 0 app_-i3-root {at}"));
+        t.send("?expand 20 app:i3 kind=list-item in=app:l index=4");
+        let away = "client-x=90 client-y=10 x=90 y=10";
+        let out = t.send(&format!("!pointermove 0 app_-i3-root {away}"));
+        has(&out, "!dragstart 0 app:l index=4");
+        // Nor is one dragged that is gone.
+        t.send(&format!("!pointerdown 1 app_-i5-root {at}"));
+        t.send("-list-item app:i5");
+        let out = t.send(&format!("!pointermove 1 app_-i6-root {away}"));
+        has_not(&out, "!dragstart");
+    }
+
+    #[test]
+    fn ids_that_begin_like_those_of_other_controls() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:mode kind=segmented options=\"a=A\nb=B\"");
+        t.send("?expand 1 app:mode-reset kind=button label=Reset");
+        t.send("?expand 2 app:s kind=select options=a disabled=false");
+        t.send("?expand 3 app:s-more kind=button label=More");
+        for (i, id) in ["mode-reset", "s-more"].iter().enumerate() {
+            t.send(&format!("!pointerdown {i} app_-{id}-root button=0"));
+            let out = t.send(&format!("!click {i} app_-{id}-root"));
+            has(&out, &format!("!press {i} app:{id}"));
+        }
+        let out = t.send("!pointerdown 2 app_-s-root button=0");
+        has(&out, "handled=true");
+    }
+
+    #[test]
+    fn controls_that_are_off_forget_the_pointer() {
+        let mut t = Test::new();
+        let usual = t.send("?expand 0 app:s kind=switch checked=false");
+        t.send("!pointerenter 0 app_-s-root !pointerdown 0 app_-s-root button=0");
+        t.send("?expand 1 app:s kind=switch checked=false disabled");
+        t.send("!pointerleave 0 app_-s-root");
+        let out = t.send("?expand 2 app:s kind=switch checked=false");
+        assert_eq!(out.replace(".expand 2", ""), usual.replace(".expand 0", ""));
+    }
+
+    #[test]
+    fn other_tabs_close_while_one_is_held() {
+        let mut t = Test::new();
+        t.send(&TABS.replace("new overview", "active=c order='a b c'"));
+        let press = "button=0 client-x=10 client-y=10 width=96 height=28 seat=c:s";
+        t.send(&format!("!pointerdown 0 app_-v-tv-i-b {press}"));
+        t.send("!pointermove 0 app_-v-tv-i-b client-x=20 client-y=10");
+        t.send("-tab app:a");
+        has_not(&t.send("!pointerup 0 app_-v-tv-i-b"), "!move");
     }
 
     #[test]

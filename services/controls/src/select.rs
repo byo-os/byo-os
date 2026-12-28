@@ -50,7 +50,7 @@ impl Select {
     }
 
     fn is_disabled(&self) -> bool {
-        self.props.contains_key("disabled")
+        self.props.get("disabled").is_some_and(|v| v != "false")
     }
 
     fn part(&self, name: &str) -> String {
@@ -209,6 +209,8 @@ impl Selects {
             }
         });
         select.props = props;
+        // Nobody says when the pointer leaves one that is off.
+        select.hover &= !select.is_disabled();
         self.prefixes.insert(select.prefix.clone(), id.to_owned());
         frame(out, |em| {
             let mut inside = Emitter::new(Vec::new());
