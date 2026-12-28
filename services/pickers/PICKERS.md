@@ -160,7 +160,7 @@ signature. For an app with a bar of its own, `color` and `width` change the sele
 Each view has one page. The app keeps the `data` of all pages that were changed, puts them behind each other, and
 gives them to `?save` of any of the views. It can say the `data` that it got in the prop, or leave that as it is. Something else there replaces all marks of the page,
 so an app can also undo across pages by itself. Marks that weren't saved are kept [if this program
-crashes](../../CLAUDE.md#state-reduction-and-crash-recovery).
+crashes](../../AGENTS.md#state-reduction-and-crash-recovery).
 
 ### Saving
 

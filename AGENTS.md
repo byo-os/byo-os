@@ -980,7 +980,8 @@ for greetd. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
 
 `byo-browser` shows websites with the engine of Ladybird, a separate download, which it talks to over a socket. All that is
 around the pages is ours. See [`apps/browser/BROWSER.md`](apps/browser/BROWSER.md). `byo-webview` shows websites in other apps, as
-`web-view`, also untrusted documents such as mail (`untrusted`), and `byo-web-app` runs those that were installed as apps. See
+`web-view`, also untrusted documents such as mail (`untrusted`), and `byo-web-app` runs those that were installed as apps, with an `app-scope` that says
+which pages belong to them. See
 [`services/webview/WEBVIEW.md`](services/webview/WEBVIEW.md).
 
 ### Search
@@ -1052,6 +1053,11 @@ with a `font-well`, which opens the `font-dialog`: one panel for each app, or a 
 words for what was typed. Its dictionaries are a download of their own. See
 [`services/input/INPUT_METHODS.md`](services/input/INPUT_METHODS.md).
 
+### The keyboard on the screen
+
+`byo-keyboard` is for phones and touchscreens. It is an ordinary client with a `keyboard` and an `ime`, comes when something that takes text has the
+focus, and is a safe area, so what someone types into moves out of its way. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
+
 ### Dictionaries
 
 `byo-dictionary` looks words up in dictionaries on this computer (WordNet, thesauri, FreeDict): `?define 0 dictionary:all text=dog`. “Look Up” in the
@@ -1100,6 +1106,15 @@ servers, with `libs/rfb`. See [`apps/remote-desktop/REMOTE-DESKTOP.md`](apps/rem
 orchestrator otherwise: windows are `app-window`, what is in them is in `buffer` objects, and
 input comes as events. X11 apps run in Xwayland, which it is the window manager of. See
 [`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).
+
+### Phones
+
+The same desktop and apps work on a phone: `appearance` says `device=phone`, and `./run.sh --phone` opens a window with the size of one. Most
+things follow by themselves, such as windows that fill the screen, sizes for fingers, dialogs from below and going back from the left
+edge. How much space there is decides about the layout, not the device, so begin with `navigation-view` and classes such as `@md:flex-row`. Only for
+what is about fingers or a phone itself, there are classes such as `phone:hidden` and `desktop:flex`, and `byo_kit::device` in Rust. An app whose first page is a
+sidebar needs `byo_kit::split::phone_bar` above it, as its menus are nowhere else there. A sidebar with few entries can be tabs at the bottom, with `compact=tabs`. Look at
+an app in both when you change it. See [`services/PHONES.md`](services/PHONES.md).
 
 ### Focus and keyboards
 
