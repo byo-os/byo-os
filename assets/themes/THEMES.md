@@ -417,8 +417,8 @@ its line, and the settings show the first one. The rest of the file counts.
 
 | What | Skins |
 |---|---|
-| Buttons | `button` `button-hover` `button-pressed` `button-disabled` `button-focus`. With what comes on top of them: `button-primary` `button-primary-hover` `button-primary-pressed` `button-primary-disabled` `button-danger` `button-danger-hover` `button-danger-pressed` `button-danger-disabled` `button-ghost` `button-ghost-hover` `button-ghost-pressed` `button-ghost-disabled` |
-| Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled`. The cross that some have instead: `button-sign` `button-sign-disabled` |
+| Buttons | `button` `button-hover` `button-pressed` `button-disabled` `button-focus`. With what comes on top of them: `button-primary` `button-primary-hover` `button-primary-pressed` `button-primary-disabled` `button-danger` `button-danger-hover` `button-danger-pressed` `button-danger-disabled` `button-ghost` `button-ghost-hover` `button-ghost-pressed` `button-ghost-disabled`. For whole rows, without `button`: `button-row` `button-row-hover` `button-row-pressed` `button-row-disabled` |
+| Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled` `button-row-label` `button-row-label-pressed` `button-row-label-disabled`. The cross that some have instead: `button-sign` `button-sign-disabled` |
 | Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-raised` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
 | On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
 | Control Center | `tile` (what one presses) `tile-on` (what is on) `tile-pressed` (on top of these) `tile-button` (round ones) `tile-box` (around a slider), and on a desktop `tile-group` (around rows) `tile-line` (between them). `pull-down` is what they are on on a phone |
@@ -428,7 +428,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` |
 | Where one drops a color or a font | `well` `well-active` `well-disabled` `well-bubble-active` `font-well` `font-well-hover` `font-well-active` `font-well-disabled` |
 | All controls | `focus-ring` `control-label` `control-label-disabled` `control-disabled` |
-| Check boxes | `checkbox` `checkbox-hover` `checkbox-on` `checkbox-on-hover` `checkbox-disabled` `checkbox-sign` |
+| Check boxes | `checkbox` `checkbox-hover` `checkbox-on` `checkbox-on-hover` `checkbox-disabled` `checkbox-sign` `checkbox-mixed` (the line if only some of what it stands for is on) |
 | Radio buttons | `radio` `radio-hover` `radio-on` `radio-on-hover` `radio-sign` |
 | Switches | `switch` `switch-hover` `switch-on` `switch-on-hover` `switch-knob` `switch-knob-on` (on top of it) |
 | Signs in buttons instead of a label, such as a cross | `button-sign` `button-sign-disabled` |
@@ -447,7 +447,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
 | Around a picture or page that one looks at or works on, such as in Paint | `canvas` |
 | Buttons in notifications | `card-button` `card-button-label` |
-| Pictures to choose from, such as themes in Settings | `picture` `picture-chosen` |
+| The frame of small pictures, such as those of themes in Settings: 2 pixels, with a border, or padding below edges | `picture`, and `picture-chosen` on top of it |
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
 | Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which isn’t there if dialogs have a title bar) `popover` `floating` (small bars over what is in a window) `floating-list` (suggestions below a field) `prompt` (a question over a page of the browser) |
 | Small panels that people can move, such as the dictionary and the writing tools, unless windows have a frame | `floating-panel` `floating-panel-content` `floating-panel-title` (the bar at the top) `floating-panel-label` (its text) `floating-panel-close` `floating-panel-close-hover` `floating-panel-close-pressed` `floating-panel-sign` (the cross, only on phones; elsewhere they have the dot of windows). With `window-signs`, they have the frame, title bar and close button of windows instead, but a bit smaller, and `window-content` behind what is in them |

@@ -148,6 +148,12 @@ pub struct ControlState {
     pub kind_state: KindState,
 }
 
+const MIXED: &str = "mixed";
+
+fn is_checked(value: Option<&String>) -> bool {
+    value.is_none_or(|v| v != "false" && v != MIXED)
+}
+
 impl ControlState {
     /// Create a new ControlState from an expand request.
     pub fn new(kind: ControlKind, source_qid: &str, props: &HashMap<String, String>) -> Self {
@@ -168,7 +174,7 @@ impl ControlState {
             },
             ControlKind::Checkbox => {
                 let checked = if props.contains_key("checked") {
-                    Some(props.get("checked").is_none_or(|v| v != "false"))
+                    Some(is_checked(props.get("checked")))
                 } else if props.contains_key("default-checked") {
                     Some(props.get("default-checked").is_none_or(|v| v != "false"))
                 } else {
@@ -268,6 +274,11 @@ impl ControlState {
         }
     }
 
+    /// Some of what a checkbox stands for is on, and some isn't. The next press turns on all of it.
+    pub fn is_mixed(&self) -> bool {
+        self.checked() == Some(false) && self.props.get("checked").is_some_and(|v| v == MIXED)
+    }
+
     /// Internal checked state (checkbox only, None for other kinds).
     pub fn checked(&self) -> Option<bool> {
         match &self.kind_state {
@@ -335,7 +346,7 @@ impl ControlState {
             KindState::Checkbox { checked, .. } => {
                 // Controlled checkbox: update checked from prop
                 if new_props.contains_key("checked") {
-                    *checked = Some(new_props.get("checked").is_none_or(|v| v != "false"));
+                    *checked = Some(is_checked(new_props.get("checked")));
                 }
                 // (Uncontrolled: keep existing internal checked state)
             }

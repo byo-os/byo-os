@@ -7,7 +7,7 @@
 | Prop | Meaning |
 |---|---|
 | `label` | what is on it. Give one with an `icon` or a `sign`, too, for those who can't see that |
-| `variant` | `default`, `primary`, `danger`, `ghost` or `bubble` |
+| `variant` | `default`, `primary`, `danger`, `ghost`, `bubble`, or `row` for a whole row that can be pressed. That is flat in all themes, also where `ghost` is a raised button |
 | `size` | `sm`, `md`, `lg` or `xl`: 20, 24, 28 or 36 px high, as on a Mac |
 | `class` | more classes, for where it is and how large |
 | `pressed` | a flag: it looks pressed, such as while someone holds its key on the keyboard |

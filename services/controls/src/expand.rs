@@ -51,6 +51,7 @@ fn button_skins(state: &ControlState, part: &str) -> String {
         Some("primary") => "-primary",
         Some("danger") => "-danger",
         Some("ghost") => "-ghost",
+        Some("row") => "-row",
         _ => "",
     };
     let is_held = state.props.get("pressed").is_some_and(|v| v != "false");
@@ -64,6 +65,13 @@ fn button_skins(state: &ControlState, part: &str) -> String {
         ""
     };
     let mut skins = format!("skin-button{part}");
+    if variant == "-row" {
+        // It never looks like a button, whatever these are in a theme.
+        return match happens.is_empty() {
+            true => format!("skin-button-row{part}"),
+            false => format!("skin-button-row{part} skin-button-row{part}{happens}"),
+        };
+    }
     if !variant.is_empty() {
         skins += &format!(" skin-button{variant}{part}");
     }
@@ -186,7 +194,7 @@ fn expand_sign<W: io::Write>(
 
 /// Build the checkbox box class string.
 fn checkbox_box_class(state: &ControlState) -> String {
-    let checked = state.checked().unwrap_or(false);
+    let checked = state.checked().unwrap_or(false) || state.is_mixed();
     let mut class =
         String::from("w-check h-check shrink-0 flex items-center justify-center skin-checkbox");
     if checked {
@@ -207,9 +215,10 @@ fn checkbox_box_class(state: &ControlState) -> String {
 /// The tick, as two edges of a box that is turned, unless the theme has another sign. Characters
 /// aren't in the middle of what they are drawn into, and look different in each font.
 /// `services/toolkits` has the same shape.
-fn tick_class(checked: bool) -> &'static str {
-    match checked {
+fn tick_class(state: &ControlState) -> &'static str {
+    match state.checked().unwrap_or(false) {
         true => "shrink-0 skin-checkbox-sign",
+        false if state.is_mixed() => "shrink-0 skin-checkbox-mixed",
         false => "hidden",
     }
 }
@@ -226,7 +235,6 @@ pub fn label_skins(is_disabled: bool) -> &'static str {
 pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
-    let checked = state.checked().unwrap_or(false);
 
     let mut root_class = String::from("inline-flex items-center gap-group");
     if state.disabled {
@@ -234,7 +242,7 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
     }
 
     let box_class = checkbox_box_class(state);
-    let tick = tick_class(checked);
+    let tick = tick_class(state);
 
     let label_class = format!("text-sm {}", label_skins(state.disabled));
     let name = spoken(state);
@@ -441,9 +449,8 @@ pub fn patch_checkbox_state<W: io::Write>(
     state: &ControlState,
 ) -> io::Result<()> {
     let id = &state.id_prefix;
-    let checked = state.checked().unwrap_or(false);
     let box_class = checkbox_box_class(state);
-    let tick = tick_class(checked);
+    let tick = tick_class(state);
 
     byo_write!(em,
         @view {format!("{id}-box")} class={box_class}
@@ -1421,6 +1428,12 @@ mod tests {
         let out = expand_to_string(|em| expand_checkbox(em, &state));
         assert!(out.contains("skin-checkbox skin-checkbox-on\""), "{out}");
         assert!(out.contains("skin-checkbox-sign"));
+        // Only some of what it stands for
+        let props = make_props(&[("label", "Agree"), ("checked", "mixed")]);
+        let state = ControlState::new(ControlKind::Checkbox, "app:agree", &props);
+        assert_eq!(state.checked(), Some(false));
+        let out = expand_to_string(|em| expand_checkbox(em, &state));
+        assert!(out.contains("skin-checkbox-mixed") && out.contains("skin-checkbox-on"));
     }
 
     #[test]

@@ -57,6 +57,13 @@ const WIDGETS: &[(&str, &str)] = &[
     ("button-ghost-hover", "bg-hover border-hover"),
     ("button-ghost-pressed", "bg-control border-control"),
     ("button-ghost-disabled", "opacity-50"),
+    ("button-row", "rounded-control"),
+    ("button-row-hover", "bg-hover"),
+    ("button-row-pressed", "bg-hover"),
+    ("button-row-disabled", "opacity-50"),
+    ("button-row-label", "text-fg"),
+    ("button-row-label-pressed", ""),
+    ("button-row-label-disabled", "text-fg/40"),
     ("button-sign", "bg-fg"),
     ("button-sign-disabled", "bg-fg/40"),
     ("button-label", "font-medium text-fg"),
@@ -76,6 +83,10 @@ const WIDGETS: &[(&str, &str)] = &[
     ("checkbox-on", "bg-accent border-accent"),
     ("checkbox-on-hover", "bg-accent-hover border-accent-hover"),
     ("checkbox-disabled", "opacity-50"),
+    (
+        "checkbox-mixed",
+        "w-[8px] h-[2px] rounded-full bg-on-accent",
+    ),
     (
         "checkbox-sign",
         "w-[4.75px] h-[7.5px] border-r-[1.75px] border-b-[1.75px] border-on-accent rotate-45 \
@@ -209,8 +220,8 @@ const WIDGETS: &[(&str, &str)] = &[
         "bg-surface/95 dark:bg-surface/99 contrast-more:bg-surface backdrop-blur-[24px] \
          shadow-lg",
     ),
-    // The border of what one chooses by a picture of it, such as a theme
-    ("picture", "border-line"),
+    // Around a picture of something, such as a theme that one can choose: always 2 pixels, with a border or padding
+    ("picture", "rounded-lg border-2 border-line"),
     ("picture-chosen", "border-accent"),
     // What isn't in a toolbar, such as a key of the calculator, if the theme has nothing around bubbles
     ("bubble-raised", ""),

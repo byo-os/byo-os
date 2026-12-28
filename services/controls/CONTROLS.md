@@ -15,7 +15,7 @@ auto=As it is outside" value=auto
 
 | Type | Props | Tells the app |
 |---|---|---|
-| `checkbox`, `switch` | `label`, `checked`. A switch does something at once | `!change checked=` |
+| `checkbox`, `switch` | `label`, `checked`, for a `checkbox` also `checked=mixed` if it stands for several things and only some of them are on: a press then turns on all. A switch does something at once | `!change checked=` |
 | `radio-group` | `options`, `value`, and `inline` to have them next to each other | `!change value=` |
 | `segmented` | the same, for a few short ones | `!change value=` |
 | `select` | the same, as a menu, with a `placeholder` and [`icons`](#icons) | `!change value=` |
