@@ -373,11 +373,11 @@ fn themes_choose_a_side_if_nobody_has() {
     let mut t = start();
     t.send("!resize 0 bar width=1000 height=800");
     let out = t.send("+appearance settings:look dock-side=right");
-    has(&out, "+reserve space right=76 dock");
+    has(&out, "+reserve space right=84 dock");
     let out = t.send("!change 0 dock-position value=left");
-    has(&out, "+reserve space left=76 dock");
+    has(&out, "+reserve space left=84 dock");
     let out = t.send("!change 1 dock-position value=auto");
-    has(&out, "+reserve space right=76 dock");
+    has(&out, "+reserve space right=84 dock");
 }
 
 #[test]
@@ -397,7 +397,7 @@ fn places_of_the_dock() {
     );
     t.send("!close 0 menu");
     let out = t.send("!change 0 dock-position value=left");
-    has(&out, "+reserve space left=76 dock");
+    has(&out, "+reserve space left=84 dock");
     has(&out, "items-start justify-center pl-[8px]");
     let out = t.send("!change 0 dock-background value=false");
     has(&out, "@layer glass");
@@ -410,7 +410,7 @@ fn places_of_the_dock() {
     // It hides, and is there while the pointer is.
     let out = t.send("!change 1 dock-autohide value=true");
     has(&out, "+reserve space side=left dock");
-    has(&out, "translate-x=-84");
+    has(&out, "translate-x=-92");
     has(&out, "+view edge ");
     let now = Instant::now();
     t.launcher.place_event("pointerenter", "edge", now);
@@ -418,7 +418,7 @@ fn places_of_the_dock() {
     has(&t.send("!ack x 0"), "translate-x=0");
     t.launcher.place_event("pointerleave", "glass", now);
     t.launcher.move_dock(now + Duration::from_millis(600));
-    has(&t.send("!ack x 0"), "translate-x=-84");
+    has(&t.send("!ack x 0"), "translate-x=-92");
 }
 
 #[test]
@@ -460,8 +460,8 @@ fn how_the_dock_gets_larger() {
 #[test]
 fn it_hides_at_every_edge() {
     let away = [
-        ("left", "translate-x=-84 translate-y=0", "left-[-2px]"),
-        ("right", "translate-x=84 translate-y=0", "right-[-2px]"),
+        ("left", "translate-x=-92 translate-y=0", "left-[-2px]"),
+        ("right", "translate-x=92 translate-y=0", "right-[-2px]"),
         ("bottom", "translate-x=0 translate-y=92", "bottom-[-2px]"),
     ];
     for (side, moved, edge) in away {

@@ -24,10 +24,10 @@ fn bar_class(side: Side, tiles: &Tiles) -> String {
 
 /// The space between things is a part of their slots, so there is some of it at both ends, too.
 fn dock_class(side: Side, tiles: &Tiles) -> String {
-    let half = tiles.gap / 2.0;
+    let (half, beside) = (tiles.gap / 2.0, tiles.beside());
     match side.is_level() {
-        true => format!("flex-row items-end -mx-[{half}px]"),
-        false => format!("flex-col items-center -my-[{half}px]"),
+        true => format!("flex-row items-end -mx-[{half}px] px-[{beside}px]"),
+        false => format!("flex-col items-center -my-[{half}px] px-[{beside}px]"),
     }
 }
 
@@ -866,7 +866,8 @@ fn tip(id: &str, name: &str, is_shown: bool, how: How, page: &mut Page) {
     let shown = if is_shown { "flex" } else { "hidden" };
     let (width, height) = how.tiles.size;
     // Next to the glass
-    let (up, away, middle) = (height + 2.0, width + 10.0, height / 2.0 - 20.0);
+    let away = width + how.tiles.beside() + 10.0;
+    let (up, middle) = (height + 2.0, height / 2.0 - 20.0);
     let at = match how.side {
         Side::Bottom | Side::Top => {
             format!("bottom-[{up}px] left-[-100px] right-[-100px] justify-center")

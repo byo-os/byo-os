@@ -134,6 +134,12 @@ impl Tiles {
         }
     }
 
+    /// What there is at the left and right of all icons together, so that it is as much as above and below them. Tiles
+    /// that are squares fill the dock.
+    pub fn beside(&self) -> f64 {
+        self.above() - self.around()
+    }
+
     /// There is no space for lines if everything touches.
     pub fn has_lines(&self) -> bool {
         self.gap > 0.0
@@ -145,7 +151,7 @@ impl Tiles {
             + self.margin
             + match side.is_level() {
                 true => self.size.1,
-                false => self.size.0,
+                false => self.size.0 + 2.0 * self.beside(),
             }
     }
 }
@@ -231,7 +237,7 @@ impl Place {
         }
         let across = match self.side.is_level() {
             true => height.map(|h| h - self.tiles.size.1),
-            false => width.map(|w| w - self.tiles.size.0),
+            false => width.map(|w| w - self.tiles.size.0 - 2.0 * self.tiles.beside()),
         };
         // It may still be that of the glass at another side.
         let padding = across.map(|a| a / 2.0);
@@ -295,9 +301,13 @@ fn pictures(
                 let top = height - tiles.margin - padding - tiles.size.1 + above;
                 [start, top, length - 2.0 * around, ICON]
             }
-            Side::Left => [tiles.margin + padding + around, start, ICON, ICON],
+            Side::Left => {
+                let left = tiles.margin + padding + tiles.beside() + around;
+                [left, start, ICON, ICON]
+            }
             Side::Right => {
-                let left = width - tiles.margin - padding - tiles.size.0 + around;
+                let glass = width - tiles.margin - padding;
+                let left = glass - tiles.beside() - tiles.size.0 + around;
                 [left, start, ICON, ICON]
             }
         };
@@ -847,15 +857,15 @@ mod tests {
         assert_eq!(all[3], (Slot::Mini(4), [529.0, 734.0, 68.0, 44.0]));
         // From the top to the bottom, and as far from the edge
         let all = pictures(&slots, Side::Left, screen, 6.0);
-        assert_eq!(all[1].1[0], 18.0);
+        assert_eq!(all[1].1[0], 8.0 + 14.0);
         assert_eq!(all[1].1[1] - all[0].1[1], 64.0);
         let all = pictures(&slots, Side::Right, screen, 6.0);
-        assert_eq!(all[0].1[0] + 44.0, 1000.0 - 18.0);
+        assert_eq!(all[0].1[0] + 44.0, 1000.0 - 8.0 - 14.0);
         // A theme without any space around them
         let all = pictures(&slots, Side::Bottom, screen, 0.0);
         assert_eq!(all[0].1, [404.0, 740.0, 44.0, 44.0]);
         assert_eq!(usual.space(Side::Bottom), 84.0);
-        assert_eq!(usual.space(Side::Left), 76.0);
+        assert_eq!(usual.space(Side::Left), 84.0);
     }
 
     #[test]
