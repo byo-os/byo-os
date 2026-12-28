@@ -74,6 +74,8 @@ struct Level {
     /// What it is next to, once we know.
     anchor: Option<Rect>,
     size: Option<(f64, f64)>,
+    /// How high all that is in it is
+    content: f64,
     /// The index of the item that would be chosen
     current: Option<usize>,
 }
@@ -106,8 +108,14 @@ struct Popup {
     moved: Option<Point>,
     /// The menu of it that someone moves by its title
     drag: Option<Drag>,
-    /// A finger pulls it down, on a phone.
-    pull: Option<phone::Pull>,
+    /// Its first menu is a row of titles, which comes down from the top of a phone.
+    titles: Option<phone::Pulled>,
+    /// Where a finger was when what is below it changed. It has to move before that counts.
+    rested: Option<Point>,
+    /// Where it was when it came to rest on an item
+    rests: Option<Point>,
+    /// A finger at the end of a long menu scrolls it.
+    scrolls: Option<phone::Scroll>,
 }
 
 #[derive(Clone, Copy)]
@@ -136,8 +144,9 @@ enum Place {
     Bar(usize),
 }
 
-const OBSERVED: [&str; 6] = [
+const OBSERVED: [&str; 7] = [
     "screen",
+    "reserve",
     "popup",
     "menu",
     "menu-item",
@@ -161,6 +170,8 @@ struct Popups {
     keys: KeyStyle,
     /// Whether someone holds Alt or Option, which shows others of the items
     has_alt: bool,
+    /// Where a pointer was last
+    last_point: Option<Point>,
 }
 
 impl Popups {
@@ -177,6 +188,7 @@ impl Popups {
             drawn: Parts::default(),
             keys: KeyStyle::default(),
             has_alt: false,
+            last_point: None,
         }
     }
 
@@ -305,7 +317,7 @@ impl Popups {
         })
     }
 
-    fn open(&mut self, id: &String) {
+    fn open(&mut self, id: &String, now: Instant) {
         let Some(object) = self.tree.get(id) else {
             return;
         };
@@ -330,6 +342,7 @@ impl Popups {
         let window = of("window").map(whole);
         let stays = is(object, "stays");
         let has_app_items = is(object, "app-items");
+        let titles = phone::Pulled::new(object, now);
         let seat = of("seat").map(str::to_owned);
         self.popups.retain(|p| p.id != *id);
         if self.popups.is_empty() {
@@ -360,7 +373,10 @@ impl Popups {
             stays,
             moved: None,
             drag: None,
-            pull: None,
+            titles,
+            rested: None,
+            rests: None,
+            scrolls: None,
         });
         if let Some(at) = at {
             self.measure(&at, number, Place::Level(0));
@@ -458,7 +474,7 @@ impl Popups {
             return Some(drag.at);
         }
         if self.is_stacked(popup) {
-            return self.spot_of(popup, index).map(|s| s.at);
+            return self.spot_of(popup, index);
         }
         let level = popup.levels.get(index)?;
         let anchor = level.anchor?;
@@ -534,6 +550,10 @@ impl Popups {
         if was_current && has_deeper {
             return;
         }
+        // The menu of another title may be as large as that of this one, and then we don't hear about it again.
+        let is_title = popup.titles.is_some() && level == 0;
+        let old = popup.levels.get(level + 1).filter(|_| is_title);
+        let (size, content) = old.map_or((None, 0.0), |l| (l.size, l.content));
         popup.levels.truncate(level + 1);
         let seat = popup.seat.clone();
         let popup = self.popups.iter().find(|p| p.number == number);
@@ -561,10 +581,13 @@ impl Popups {
             menu,
             after,
             has_app_items: popup.levels[level].has_app_items,
+            size,
+            content,
             ..Level::default()
         };
         popup.levels.push(deeper);
-        if self.is_phone() {
+        let popup = self.popups.iter().find(|p| p.number == number);
+        if popup.is_some_and(|p| self.is_stacked(p)) && !is_title {
             // It takes the place of this one, so nothing has to be measured.
             return;
         }
@@ -601,6 +624,7 @@ impl Popups {
             byo_kit::props::number(props, "client-x")?,
             byo_kit::props::number(props, "client-y")?,
         );
+        self.last_point = Some(point);
         let popup = self.popup(number)?;
         popup.first.get_or_insert((now, point));
         // One that has been there for long is as good as one that came just now.
@@ -771,8 +795,15 @@ impl Popups {
             }
             _ => {}
         }
-        if level.is_some() && self.phone_event((popup, view), kind, props, now) {
-            return true;
+        let open = self.popups.iter().find(|p| p.number == popup);
+        if open.is_some_and(|p| self.is_stacked(p)) {
+            let index = match view.ends_with("-back") {
+                true => Some(phone::BACK),
+                false => index,
+            };
+            if self.phone_event(popup, (level, index), kind, props, now) {
+                return true;
+            }
         }
         let alt = (get(props, "key") == Some("Alt")).then_some(kind == "keydown");
         if alt.is_some() || kind.starts_with("pointer") || kind.starts_with("key") {
@@ -826,15 +857,11 @@ impl Popups {
                     && let Some(level) = popup.levels.get_mut(level)
                 {
                     level.size = Some(size);
+                    level.content = number(props, "content-height").unwrap_or(0.0);
                 }
             }
             ("pointerenter", Some(level), Some(index)) => {
                 self.follow(popup, props, now);
-                if self.is_phone() {
-                    // A finger is on it before it is pressed, and only pressing it opens a submenu.
-                    self.select(popup, level, index, false);
-                    return true;
-                }
                 let is_aiming = self.is_aiming(popup, level);
                 let Some(open) = self.popup(popup) else {
                     return true;
@@ -863,6 +890,9 @@ impl Popups {
     }
 
     fn key(&mut self, number: u32, key: &str) {
+        if self.title_key(number, key) {
+            return;
+        }
         let Some(popup) = self.popups.iter().find(|p| p.number == number) else {
             return;
         };
@@ -947,6 +977,16 @@ impl Popups {
                 return;
             }
         };
+        // A button that went into the menu of its toolbar isn't seen, so it opens where that was chosen.
+        let is_hidden = |r: &Rect| r.w <= 0.0 && r.h <= 0.0;
+        let rect = match rect.filter(is_hidden).and(self.last_point) {
+            Some((x, y)) => Some(Rect {
+                x,
+                y,
+                ..Rect::default()
+            }),
+            None => rect,
+        };
         if rect.is_none() {
             // What it was for is gone.
             return self.close(popup, "dismissed");
@@ -1011,18 +1051,22 @@ impl Popups {
             if let Command::Upsert { kind, id, .. } = command
                 && kind == "popup"
             {
-                self.open(&id.to_string());
+                self.open(&id.to_string(), now);
             }
         }
     }
 
     /// Show the item that the pointer has stayed on.
     fn wait(&mut self, now: Instant) {
-        let is_due = |p: &&Popup| p.next.is_some_and(|(at, ..)| at <= now);
-        let due: Vec<_> = self.popups.iter().filter(is_due).collect();
-        let due: Vec<_> = due.iter().map(|p| (p.number, p.next)).collect();
-        for (number, next) in due {
-            if let Some((_, level, index)) = next {
+        let is_due = |p: &&Popup| !p.is_closed && p.due().is_some_and(|at| at <= now);
+        let due = self.popups.iter().filter(is_due);
+        let due: Vec<_> = due
+            .map(|p| (p.number, p.next, self.is_stacked(p)))
+            .collect();
+        for (number, next, is_stacked) in due {
+            if is_stacked {
+                self.phone_wait(number, now);
+            } else if let Some((_, level, index)) = next {
                 self.select(number, level, index, true);
             }
         }
@@ -1056,7 +1100,8 @@ fn main() {
     });
     loop {
         popups.draw();
-        let next = popups.popups.iter().filter_map(|p| Some(p.next?.0)).min();
+        let open = popups.popups.iter().filter(|p| !p.is_closed);
+        let next = open.filter_map(Popup::due).min();
         let wait = next.map_or(Duration::from_secs(3600), |at| {
             at.saturating_duration_since(Instant::now())
         });

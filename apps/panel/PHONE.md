@@ -1,7 +1,7 @@
 # The status bar of a phone
 
-On a phone (`device=phone` in the `appearance` object), `byo-panel` has no menu bar, but a status bar: the time at the left, and what
-goes on at the right. It changes at once if the device does.
+On a phone (`device=phone` in the `appearance` object), `byo-panel` has no menu bar, but a status bar: the time at the left, the name of
+the app in the middle, and what goes on at the right. It changes at once if the device does.
 
 It is 44 px high, or as high as what the main `screen` says with the first value of its `safe-area`, and has no background: windows and
 the wallpaper go on below it. Its `reserve` has the flag `safe`, which says that windows shouldn't end there, but get that as a
@@ -32,6 +32,21 @@ bar itself is for this, so apps get everything below it.
 - **Controls**: Wi-Fi, Bluetooth, dark mode, Do Not Disturb, pictures and videos of the screen, volume, brightness, and what plays. Below that are the tray
   icons of programs, with their names. A tap does what a click does on the desktop, and holding one opens its menu. At the end are buttons to
   lock the screen, to sleep, restart, shut down or log out, and for Settings. What ends everything asks first, in the same place.
+
+## The menus of the app
+
+Its name in the middle third of the bar is there whenever an app is, but not on the home screen, in the overview, or while something else is pulled down. Where it
+isn't, that third belongs to the two halves.
+
+A finger on it makes a `popup` with [`titles`](../../services/popups/POPUPS.md#titles-from-the-top): one for each menu of the active window, as they would be in the
+menu bar. All that the finger does after that is up to `byo-popups`: the titles come down with it, and it can go on to a title and an item without being lifted. A
+short press opens the menu of the app itself.
+
+## What it looks like
+
+What one can press in the controls is a bubble, as buttons in toolbars are, and what is on has the accent color. These are the skins `tile` and so on, see
+[`THEMES.md`](../../assets/themes/THEMES.md#names-of-skins). What they are on is `pull-down`. It is nearly opaque, as colors are mixed in linear light: with only
+10% of a white window in it, something dark is already gray.
 
 ## How it works
 

@@ -36,11 +36,19 @@ pub const SOLID: &str = "solid";
 /// It goes back to the page before, in a toolbar, but isn't one of the things in it.
 pub const GOES_BACK: &str = "goes-back";
 
+/// A menu opens next to it, so it does what it does as soon as it is pressed. One can go on to an item then
+/// without lifting the finger.
+pub const OPENS_MENU: &str = "opens-menu";
+
 /// It is only to look at.
 const SAMPLE: &str = "bar:sample";
 
 fn is_set(props: &HashMap<String, String>, name: &str) -> bool {
     props.get(name).is_some_and(|v| v != "false")
+}
+
+pub fn opens_menu(button: &ControlState) -> bool {
+    is_set(&button.props, OPENS_MENU)
 }
 
 /// What a bubble is, if it is `solid`, too. Only what can be pressed is one. Otherwise there is
@@ -446,6 +454,8 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
             Prop::val("pointer-events", "auto"),
         ]);
         root.extend(keys::focusable(false));
+        // Holding it is nothing else, and nothing below it scrolls.
+        root.extend(opens_menu(button).then(|| Prop::val("touch-action", "none")));
     }
     let sign = sign_of(button);
     if let Some(label) = props.get("label").filter(|_| sign.is_some()) {

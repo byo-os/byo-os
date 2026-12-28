@@ -16,8 +16,9 @@ pub const FRAME: &str = "
 +view phone-over order=655000 events=resize
   class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view phone-bar order=656000 events=\"pointerdown, resize\" touch-action=none class=hidden {
-  +view phone-left class=\"flex flex-row items-center pointer-events-none\"
-  +view phone-right class=\"flex flex-row items-center justify-end pointer-events-none\"
+  +view phone-left class=\"flex-1 basis-0 flex flex-row items-center pointer-events-none\"
+  +view phone-middle class=\"w-1/3 min-w-0 h-full pointer-events-none\"
+  +view phone-right class=\"flex-1 basis-0 flex flex-row items-center justify-end pointer-events-none\"
 }
 @view notes order=654000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 @view hints order=657000
@@ -113,6 +114,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Pl
         ("phone-over", sheet(phone, now)),
         ("notes", vec![kept("notes-in", banners)]),
         ("phone-left", vec![clock(panel)]),
+        ("phone-middle", name(panel).into_iter().collect()),
         ("phone-right", vec![status(panel)]),
         ("notes-in", banner),
         ("phone-content", content),
@@ -157,7 +159,7 @@ fn sheet(phone: &Phone, now: Instant) -> Vec<Part> {
     let most = (phone.screen - 40.0).max(200.0);
     let class = format!(
         "absolute left-0 top-0 w-full max-h-[{most}px] flex flex-col pt-[{top}px] rounded-b-3xl
-            bg-surface/90 contrast-more:bg-surface backdrop-blur-[24px] shadow-lg {auto} {shown}"
+            skin-pull-down {auto} {shown}"
     );
     let sheet = format!(
         "+view phone-sheet events=resize translate-y={} transition=\"{transition}\" class=\"{class}\" {{
@@ -185,6 +187,21 @@ fn clock<W: std::io::Write>(panel: &Panel<W>) -> Part {
         color(panel.is_status_white())
     );
     kept("phone-time", commands)
+}
+
+/// The name of the app, which its menus come from
+fn name<W: std::io::Write>(panel: &Panel<W>) -> Option<Part> {
+    let name = panel.menus_name()?;
+    let commands = format!(
+        "+view phone-app events=pointerdown touch-action=none aria-label={}
+            class=\"w-full h-full px-2 flex flex-row items-center justify-center pointer-events-auto\" {{
+            +text phone-app-name content={}
+                class=\"min-w-0 text-[15px] font-semibold truncate pointer-events-none text-{}\" }}",
+        quote(&format!("Menus of {name}")),
+        quote(name),
+        color(panel.is_status_white())
+    );
+    Some(kept("phone-app", commands))
 }
 
 /// Everything at the right: marks for what goes on, and how the device is
@@ -331,19 +348,37 @@ fn notes<W: std::io::Write>(
     parts
 }
 
+/// What tiles say while someone presses them
+const PRESSES: &str = "click, pointerdown, pointerup, pointerleave, pointercancel";
+
+/// What is on top of a tile while it is pressed
+pub fn back_id(tile: &str) -> String {
+    format!("{tile}-back")
+}
+
+fn back(tile: &str, round: &str) -> String {
+    format!(
+        "+view {} opacity=0 transition=\"opacity 150ms ease-out\"
+            class=\"absolute inset-0 pointer-events-none {round} skin-tile-pressed\"",
+        back_id(tile)
+    )
+}
+
 /// A large one with what it is connected to
 fn wide(id: &str, icon: &str, label: &str, note: &str, is_on: bool) -> String {
     let (back, name, more) = match is_on {
-        true => ("bg-accent", "text-on-accent", "text-on-accent opacity-80"),
-        false => ("bg-control", "text-fg", "text-fg-muted"),
+        true => (ON, "text-on-accent", "text-on-accent opacity-80"),
+        false => ("skin-tile", "text-fg", "text-fg-muted"),
     };
     format!(
-        "+view {id} events=click
-            class=\"flex-1 min-w-0 basis-0 h-[64px] px-4 flex flex-row items-center gap-3 rounded-3xl {back}\" {{
+        "+view {id} events=\"{PRESSES}\"
+            class=\"relative flex-1 min-w-0 basis-0 h-[64px] px-4 flex flex-row items-center gap-3 rounded-3xl {back}\" {{
+            {}
             +icon {id}-i name=\"{icon}\" size=26 class=\"flex-none pointer-events-none\"
             +view {id}-in class=\"flex flex-col flex-1 min-w-0 overflow-clip pointer-events-none\" {{
                 +text {id}-l content={} class=\"text-[14px] font-semibold truncate {name}\"
                 +text {id}-n content={} class=\"text-[12px] truncate {more}\" }} }}\n",
+        self::back(id, "rounded-3xl"),
         quote(label),
         quote(note)
     )
@@ -352,15 +387,17 @@ fn wide(id: &str, icon: &str, label: &str, note: &str, is_on: bool) -> String {
 /// A small one, for something that is on or off, or that is done at once
 fn small(id: &str, icon: &str, label: &str, is_on: bool) -> String {
     let (back, name) = match is_on {
-        true => ("bg-accent", "text-on-accent"),
-        false => ("bg-control", "text-fg"),
+        true => (ON, "text-on-accent"),
+        false => ("skin-tile", "text-fg"),
     };
     format!(
-        "+view {id} events=click
-            class=\"flex-1 min-w-0 basis-0 h-[76px] px-1 flex flex-col items-center justify-center gap-1.5
+        "+view {id} events=\"{PRESSES}\"
+            class=\"relative flex-1 min-w-0 basis-0 h-[76px] px-1 flex flex-col items-center justify-center gap-1.5
                 rounded-3xl {back}\" {{
+            {}
             +icon {id}-i name=\"{icon}\" size=26 class=\"flex-none pointer-events-none\"
             +text {id}-l content={} class=\"text-[12px] whitespace-nowrap {name}\" }}\n",
+        self::back(id, "rounded-3xl"),
         quote(label)
     )
 }
@@ -373,7 +410,7 @@ fn row(id: &str, inside: &str) -> Part {
 /// Something loud or bright, with a slider that is as wide as the screen
 fn level(id: &str, icon: &str, inside: &str) -> Part {
     let commands = format!(
-        "+view {id} class=\"w-full h-[60px] px-4 flex flex-row items-center gap-4 rounded-3xl bg-control\" {{
+        "+view {id} class=\"w-full h-[60px] px-4 flex flex-row items-center gap-4 rounded-3xl skin-tile-box\" {{
             {icon} {inside} }}"
     );
     kept(id, commands)
@@ -388,16 +425,18 @@ fn tray<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Option<Part> {
     let mut inside = String::new();
     for (item, number, label) in all {
         let back = match text(item, "status") {
-            "attention" => "bg-red-500",
-            _ => "bg-control",
+            "attention" => "skin-tile bg-red-500",
+            _ => "skin-tile",
         };
         let _ = writeln!(
             inside,
-            "+view tray-{number} events=\"click, pointerdown\"
-                class=\"h-11 max-w-full px-3.5 flex flex-row items-center gap-2 rounded-2xl {back}\" {{
+            "+view tray-{number} events=\"{PRESSES}\"
+                class=\"relative h-11 max-w-full px-3.5 flex flex-row items-center gap-2 rounded-2xl {back}\" {{
+                {}
                 +view phone-tray-{number} class=\"flex-none pointer-events-none\" {{ {} }}
                 +text phone-tray-{number}-l content={}
                     class=\"min-w-0 text-[13px] truncate text-fg pointer-events-none\" }}",
+            self::back(&format!("tray-{number}"), "rounded-2xl"),
             tray_picture(item, number, "", look),
             quote(&label)
         );
@@ -416,14 +455,16 @@ fn wide_button(id: &str, icon: &str, label: &str, look: &str) -> String {
         }
     };
     format!(
-        "+view {id} events=click
-            class=\"min-w-0 h-[52px] px-4 flex flex-row items-center gap-3 rounded-2xl {look}\" {{
-            {icon} +text {id}-l content={} class=\"text-[15px] font-medium truncate pointer-events-none\" }}\n",
+        "+view {id} events=\"{PRESSES}\"
+            class=\"relative min-w-0 h-[52px] px-4 flex flex-row items-center gap-3 rounded-2xl {look}\" {{
+            {} {icon} +text {id}-l content={} class=\"text-[15px] font-medium truncate pointer-events-none\" }}\n",
+        back(id, "rounded-2xl"),
         quote(label)
     )
 }
 
-const CALM: &str = "bg-control text-fg";
+const CALM: &str = "skin-tile text-fg";
+const ON: &str = "skin-tile skin-tile-on";
 
 /// The ways to end everything
 fn ends() -> Part {
@@ -447,8 +488,8 @@ fn sure(name: &str) -> Part {
     let (title, more, label) = crate::system::question(name).unwrap_or_default();
     let look = format!("flex-1 basis-0 justify-center {CALM}");
     let no = wide_button("phone-end-no", "", "Cancel", &look);
-    let look = "flex-1 basis-0 justify-center bg-accent text-on-accent";
-    let yes = wide_button("phone-end-yes", "", label, look);
+    let look = format!("flex-1 basis-0 justify-center {ON} text-on-accent");
+    let yes = wide_button("phone-end-yes", "", label, &look);
     let commands = format!(
         "+view phone-sure class=\"w-full px-1 flex flex-col gap-2\" {{
             +text phone-sure-q content={} class=\"text-lg font-semibold text-fg\"
@@ -555,14 +596,16 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     }
     let inside: String = buttons.iter().fold(String::new(), |all, (name, icon)| {
         format!(
-            "{all}+view phone-{name} events=click class=\"p-2.5 rounded-full\" {{
-                +icon phone-{name}-i name=\"{icon}\" size=24 class=\"pointer-events-none\" }}\n"
+            "{all}+view phone-{name} events=\"{PRESSES}\" class=\"relative p-2.5 rounded-full skin-tile-button\" {{
+                {}
+                +icon phone-{name}-i name=\"{icon}\" size=24 class=\"pointer-events-none\" }}\n",
+            back(&format!("phone-{name}"), "rounded-full")
         )
     });
     let commands = format!(
         "+view phone-foot class=\"w-full px-1 flex flex-row items-center justify-between\" {{
             +text phone-power content={} class=\"text-[13px] {}\"
-            +view phone-foot-in class=\"flex flex-row items-center\" {{ {inside} }} }}",
+            +view phone-foot-in class=\"flex flex-row items-center gap-2\" {{ {inside} }} }}",
         quote(&battery.unwrap_or_default()),
         look.faint
     );
@@ -618,13 +661,15 @@ fn media<W: std::io::Write>(player: &Object, panel: &Panel<W>) -> Part {
     for (name, icon, _) in buttons.into_iter().filter(|(.., is_there)| *is_there) {
         let _ = writeln!(
             inside,
-            "+view {name}-{number} events=click
-                class=\"w-11 h-11 rounded-full flex flex-none items-center justify-center\" {{
-                +icon {name}-{number}-i name=\"{icon}\" size=24 class=\"pointer-events-none\" }}"
+            "+view {name}-{number} events=\"{PRESSES}\"
+                class=\"relative w-11 h-11 rounded-full flex flex-none items-center justify-center skin-tile-button\" {{
+                {}
+                +icon {name}-{number}-i name=\"{icon}\" size=24 class=\"pointer-events-none\" }}",
+            back(&format!("{name}-{number}"), "rounded-full")
         );
     }
     let commands = format!(
-        "+view phone-media class=\"w-full p-3 flex flex-row items-center gap-2 rounded-3xl bg-control\" {{ {inside} }}"
+        "+view phone-media class=\"w-full p-3 flex flex-row items-center gap-2 rounded-3xl skin-tile-box\" {{ {inside} }}"
     );
     Part::new("phone-media", commands)
 }

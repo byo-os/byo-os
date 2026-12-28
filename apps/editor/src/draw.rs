@@ -289,6 +289,7 @@ fn toolbar(n: u64, tab: &Tab) -> Part {
                 val("name", "style"),
                 val("label", label_of(look.block)),
                 flag("always"),
+                flag("opens-menu"),
             ];
             page.put("button", &format!("para{n}"), &style);
             for (group, label, buttons) in [

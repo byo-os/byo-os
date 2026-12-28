@@ -484,8 +484,6 @@ fn items_of_others_come_after_those_of_a_menu() {
     has(&out, "content=Quit");
 }
 
-const LONG: &str = "!resize 9 p1-l0 width=200 height=700";
-
 fn on_a_phone() -> Test<impl Fn() -> String> {
     let mut t = start();
     t.send("+appearance settings:look device=phone");
@@ -521,28 +519,221 @@ fn submenus_take_the_place_of_their_menu() {
 }
 
 #[test]
-fn large_menus_come_from_below() {
+fn long_menus_stay_next_to_the_finger() {
+    let mut t = on_a_phone();
+    t.send("+reserve p:space top=44 safe");
+    let out = t.send(MENU);
+    // As high as there is space for, down to the bar at the bottom. The rest can be scrolled.
+    has(&out, "max-h-[600px]");
+    let out = t.send("!resize 9 p1-l0 width=200 height=600 content-height=900");
+    has(&out, "left-[100px] top-[216px]");
+    has_not(&out, "bg-black");
+    has_not(&out, "w-[390px]");
+    // Above the keyboard, and on the side with more space
+    let mut t = on_a_phone();
+    t.send("+reserve k:space bottom=300 keyboard");
+    let out = t.send("+popup a:p x=100 y=500 { +menu-item a:one label=One }");
+    has(&out, "max-h-[476px]");
+    let out = t.send("!resize 0 p1-l0 width=200 height=150");
+    has(&out, "top-[334px]");
+}
+
+/// A finger that is still pressed, somewhere in our views
+fn at(kind: &str, view: &str, x: i32, y: i32) -> String {
+    let buttons = if kind == "pointermove" {
+        "buttons=1"
+    } else {
+        ""
+    };
+    format!("!{kind} 0 {view} client-x={x} client-y={y} {buttons}")
+}
+
+#[test]
+fn a_finger_goes_on_from_the_button_to_an_item() {
+    let mut t = on_a_phone();
+    let menu = MENU.replace("x=100 y=200", "at=b");
+    t.send(&menu);
+    t.send(".measure 0 x=340 y=50 width=44 height=44 !resize 0 p1-l0 width=200 height=200");
+    t.send(&at("pointermove", "p1", 360, 70));
+    t.send(&at("pointerenter", "p1-l0-i3", 300, 220));
+    t.send(&at("pointermove", "p1-l0-i3", 300, 222));
+    assert_eq!(t.at(), [Some(3)]);
+    // It moves on that item, and then rests there.
+    t.now += PATIENCE;
+    t.send(&at("pointermove", "p1-l0-i3", 300, 240));
+    t.popups.wait(t.now);
+    assert_eq!(t.at().len(), 1);
+    t.now += PATIENCE;
+    t.popups.wait(t.now);
+    assert_eq!(t.at(), [Some(3), None]);
+    // What is there now isn't what someone meant.
+    t.send(&at("pointerenter", "p1-l1-i0", 300, 240));
+    assert_eq!(t.at(), [Some(3), None]);
+    let out = t.send(&at("pointerup", "p1-l1-i0", 302, 241));
+    has_not(&out, "!activate");
+    has_not(&out, "!close");
+    // Now it is an ordinary menu.
+    let out = t.send("!pointerdown 0 p1-l1-i0 !pointerup 0 p1-l1-i0 !click 0 p1-l1-i0");
+    assert_eq!(out.matches("!activate").count(), 1, "{out}");
+
+    // Straight to an item, and to the way back
+    let mut t = on_a_phone();
+    t.send(&menu);
+    t.send(".measure 0 x=340 y=50 width=44 height=44 !resize 0 p1-l0 width=200 height=200");
+    t.send(&at("pointerenter", "p1-l0-i0", 300, 110));
+    has(
+        &t.send(&at("pointerup", "p1-l0-i0", 300, 110)),
+        "!activate 0 a:one",
+    );
+    let mut t = on_a_phone();
+    t.send(&menu);
+    t.send("!click 0 p1-l0-i3");
+    t.send(&at("pointerdown", "p1-l1-i0", 300, 160));
+    t.send(&at("pointerup", "p1-l1-back", 300, 110));
+    assert_eq!(t.at(), [None]);
+}
+
+#[test]
+fn a_finger_on_nothing_leaves_the_menu_open() {
     let mut t = on_a_phone();
     t.send(MENU);
-    let out = t.send(LONG);
-    has(&out, "left-[0px] top-[144px]");
-    has(&out, "w-[390px]");
-    has(&out, "bg-black/40");
-    has(&out, "+view p1-l0-grip ");
-    // It follows the finger, and comes back if that wasn't far.
-    t.send("!pointerdown 0 p1-l0-grip client-y=150 pointer-id=3");
-    let out = t.send("!pointermove 0 p1-l0-grip client-y=170");
-    has(&out, "top-[164px]");
-    has_not(&out, "transition=");
-    t.now += Duration::from_millis(500);
-    let out = t.send("!pointerup 0 p1-l0-grip client-y=170");
-    has(&out, "top-[144px]");
-    has_not(&out, "!close");
-    // Far enough
-    t.send("!pointerdown 1 p1-l0-grip client-y=150");
-    t.send("!pointermove 1 p1-l0-grip client-y=500");
-    let out = t.send("!pointerup 1 p1-l0-grip client-y=500");
-    has(&out, "!close 0 a:p reason=dismissed");
+    t.send(&at("pointermove", "p1", 100, 200));
+    t.send(&at("pointermove", "p1", 20, 500));
+    has_not(&t.send(&at("pointerup", "p1", 20, 500)), "!close");
+    has(&t.send(&at("pointerdown", "p1", 20, 500)), "!close");
+}
+
+#[test]
+fn a_finger_scrolls_a_long_menu() {
+    let mut t = on_a_phone();
+    t.send(MENU);
+    t.send("!resize 0 p1-l0 width=200 height=600 content-height=900");
+    // It is from 216 to 816.
+    t.send(&at("pointermove", "p1-l0-i0", 150, 500));
+    assert!(t.popups.popups[0].scrolls.is_none());
+    t.send(&at("pointermove", "p1-l0-i4", 150, 800));
+    t.now += Duration::from_millis(20);
+    t.popups.wait(t.now);
+    has(&(t.take)(), ".scroll-by p1-l0 dy=5");
+    t.send(&at("pointermove", "p1-l0-i4", 150, 600));
+    assert!(t.popups.popups[0].scrolls.is_none());
+}
+
+const TITLES: &str = "+menu m:app label=Notes { +menu-item m:about label=About }
+    +menu a:bar {
+        +menu-item a:file label=File { +menu-item a:new label=New +menu-item a:open label=Open }
+        +menu-item a:help label=Help { +menu-item a:tips label=Tips }
+    }
+    +popup p:menus titles y=44 from-y=20 seat=c:s window=a:w {
+        +menu-item p:t0 label=Notes type=menu from=m:app strong
+        +menu-item p:t1 label=File type=menu from=a:file
+        +menu-item p:t2 label=Help type=menu from=a:help
+    }";
+
+#[test]
+fn titles_come_down_with_the_finger() {
+    let mut t = on_a_phone();
+    let out = t.send(TITLES);
+    has(&out, "opacity=0.00");
+    has(&out, "font-bold");
+    has_not(&out, "content=About");
+    t.send("!resize 0 p1-l0 width=374 height=56");
+    t.send(&at("pointermove", "p1", 200, 21));
+    let out = t.send(&at("pointermove", "p1", 200, 36));
+    has(&out, "translate-y=-30.0 opacity=0.50 transition=none");
+    // On a title, which opens at once
+    let out = t.send(&at("pointermove", "p1-l0-i1", 100, 70));
+    has(&out, "opacity=1.00");
+    has(&out, "!open-menu 0 a:file");
+    has(&out, "?measure 0 p1-l0-i1");
+    has(&out, "content=New");
+    t.send(".measure 0 x=90 y=50 width=50 height=44");
+    let out = t.send("!resize 0 p1-l1 width=200 height=100");
+    // Below all of the titles
+    has(&out, "left-[90px] top-[104px]");
+    has_not(&out, "p1-l1-back");
+    // Down into the menu, over another title
+    t.now += Duration::from_millis(150);
+    t.send(&at("pointermove", "p1-l0-i1", 100, 80));
+    t.now += Duration::from_millis(20);
+    t.send(&at("pointermove", "p1-l0-i2", 101, 98));
+    t.popups.wait(t.now);
+    assert_eq!(t.at()[0], Some(1));
+    t.send(&at("pointerleave", "p1-l0-i2", 101, 110));
+    t.send(&at("pointerenter", "p1-l1-i1", 101, 150));
+    t.send(&at("pointermove", "p1-l1-i1", 101, 150));
+    assert_eq!(t.at(), [Some(1), Some(1)]);
+    let out = t.send(&at("pointerup", "p1-l1-i1", 101, 150));
+    has(&out, "!activate 0 a:open window=a:w seat=c:s");
+    has(&out, "!close 0 p:menus reason=done");
+}
+
+#[test]
+fn other_titles_open_to_the_side() {
+    let mut t = on_a_phone();
+    t.send(TITLES);
+    t.send("!resize 0 p1-l0 width=374 height=56");
+    t.send(&at("pointermove", "p1", 100, 40));
+    t.send(&at("pointermove", "p1-l0-i1", 100, 70));
+    t.send("!resize 0 p1-l1 width=200 height=100");
+    t.now += Duration::from_millis(200);
+    t.send(&at("pointermove", "p1-l0-i1", 120, 70));
+    t.now += Duration::from_millis(50);
+    has(
+        &t.send(&at("pointermove", "p1-l0-i2", 160, 72)),
+        "content=Tips",
+    );
+    // It may be as large as the one before, and then nobody says so again.
+    has(
+        &t.send(".measure 1 x=150 y=50 width=50 height=44"),
+        "left-[150px]",
+    );
+    assert_eq!(t.at()[0], Some(2));
+    // Released there, it stays, and others open if one presses them.
+    has_not(&t.send(&at("pointerup", "p1-l0-i2", 160, 72)), "!close");
+    has(
+        &t.send(&at("pointerdown", "p1-l0-i1", 100, 70)),
+        "content=Open",
+    );
+}
+
+#[test]
+fn a_press_opens_the_menu_of_the_app() {
+    let mut t = on_a_phone();
+    t.send(TITLES);
+    let out = t.send(&at("pointerup", "p1", 200, 20));
+    has(&out, "opacity=1.00");
+    has(&out, "content=About");
+    has(&t.send("!keydown 0 p1 key=ArrowRight"), "content=New");
+    has(&t.send("!keydown 1 p1 key=Escape"), "!close 0 p:menus");
+    // One that is held brings them, too.
+    let mut t = on_a_phone();
+    t.send(TITLES);
+    t.now += Duration::from_millis(200);
+    t.popups.wait(t.now);
+    assert_eq!(t.at(), [Some(0), None]);
+}
+
+#[test]
+fn titles_go_back_up() {
+    let mut t = on_a_phone();
+    t.send(TITLES);
+    t.send("!resize 0 p1-l0 width=374 height=56");
+    t.send(&at("pointermove", "p1", 200, 60));
+    t.send(&at("pointermove", "p1", 200, 24));
+    let out = t.send(&at("pointerup", "p1", 200, 24));
+    has(&out, "!close 0 p:menus reason=dismissed");
+}
+
+#[test]
+fn a_button_that_is_not_seen_opens_its_menu_where_someone_was() {
+    let mut t = start();
+    t.send(MENU);
+    t.send("!pointermove 0 p1 client-x=300 client-y=150");
+    t.send("-popup a:p");
+    t.send("+popup a:q at=gone { +menu-item a:x label=X }");
+    let out = t.send(".measure 0 x=0 y=0 width=0 height=0 !resize 0 p2-l0 width=200 height=100");
+    has(&out, "left-[300px] top-[150px]");
 }
 
 #[test]

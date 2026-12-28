@@ -295,19 +295,48 @@ const MENUS: &str = "+window-info windows:i window=app:w app-id=app active
     +menu app:m window=w { +menu-item app:file label=File { +menu-item app:o label=Open } }";
 
 #[test]
-fn a_toolbar_has_the_menus_of_the_app() {
+fn a_toolbar_only_has_more_for_what_does_not_fit() {
     let mut t = on_a_phone();
     has_not(&t.send(BAR), "app_-bar-more");
-    let out = t.send(MENUS);
+    // The menus of the app are at the top of the screen.
+    has_not(&t.send(MENUS), "app_-bar-more");
+    t.send("?expand 3 app:bold kind=button in=app:bar label=Bold icon=sf:bold pressed");
+    t.send("?expand 4 app:off kind=button in=app:bar label=Off icon=sf:x disabled");
+    let widths = "!resize 0 app_-title-root width=120 !resize 0 app_-new-root width=38
+        !resize 0 app_-bold-root width=38 !resize 0 app_-off-root width=38";
+    has_not(&t.send(widths), "app_-bar-more");
+    let out = t.send("!resize 0 app_-bar-row width=230");
     has(&out, "+button app_-bar-more icon=\"sf:ellipsis");
-    t.send("?expand 3 controls:app_-bar-more kind=button variant=bubble");
-    let out = t.send("!click 0 controls_-app_-bar-more-root seat=c:s");
-    has(&out, "+popup app_-bar-over ");
-    has(&out, "label=File type=menu from=app:file");
-    // One that isn't at the top of the window doesn't.
-    let out = t.send("?expand 4 app:b kind=toolbar class=w-full window=w");
-    has_not(&out, "app_-b-more");
+    has(&out, "opens-menu");
+    let button = "controls:app_-bar-more kind=button variant=bubble icon=sf:ellipsis opens-menu";
+    has(&t.send(&format!("?expand 5 {button}")), "touch-action=none");
+    // The menu is there before the finger is lifted, and doesn't come again after that.
+    let at = "client-x=350 client-y=70 seat=c:s";
+    let root = "controls_-app_-bar-more-root";
+    let out = t.send(&format!("!pointerdown 0 {root} button=0 {at}"));
+    has(&out, "!ack pointerdown 0 handled=true");
+    has(&out, "+popup app_-bar-over at=app_-bar-end seat=c:s");
+    has(&out, "label=Bold icon=sf:bold accent type=checkbox checked");
+    has(&out, "label=Off disabled icon=sf:x accent");
+    has_not(&out, "label=File");
+    has_not(&out, "separator");
+    has_not(&t.send(&format!("!click 0 {root} {at}")), "+popup");
+    t.send("!close 0 app_-bar-over reason=dismissed");
+    // With the keyboard
+    has(&t.send(&format!("!click 1 {root} seat=c:s")), "+popup");
     has(&t.send("+appearance settings:look"), "-view app_-bar-end");
+}
+
+#[test]
+fn buttons_with_menus_open_them_at_once() {
+    let mut t = Test::new();
+    let out = t.send("?expand 0 app:b kind=button label=Options opens-menu");
+    has(&out, "touch-action=none");
+    let out = t.send("!pointerdown 0 app_-b-root button=0 client-x=5 seat=c:s");
+    has(&out, "!press 0 app:b seat=c:s");
+    has_not(&t.send("!pointerup 0 app_-b-root button=0"), "!press");
+    has_not(&t.send("!click 0 app_-b-root client-x=5"), "!press");
+    has(&t.send("!click 1 app_-b-root seat=c:s"), "!press 1 app:b");
 }
 
 #[test]

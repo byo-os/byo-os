@@ -376,7 +376,15 @@ fn follow_fingers(
                         .and_then(|view| around.scrolling.id_of(view))
                         .is_some_and(|id| captures.is_by(&pointer, id));
                 let is_free = (is_own || !captures.has(&pointer)) && !fingers.has(&pointer);
-                if let Some(view) = scrolled.filter(|_| is_free) {
+                // A menu that has opened since is in front of what would scroll, and the finger goes on in there.
+                let is_covered = stroke.used == Use::Press
+                    && gesture::front(&hover, &pointer).zip(scrolled).is_some_and(
+                        |(front, view)| {
+                            let mut above = around.parents.iter_ancestors(front);
+                            front != view && !above.any(|e| e == view)
+                        },
+                    );
+                if let Some(view) = scrolled.filter(|_| is_free && !is_covered) {
                     if stroke.used == Use::Press {
                         strokes
                             .tell

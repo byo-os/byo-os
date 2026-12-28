@@ -27,7 +27,6 @@ Its `class` says how large it is, and what is around it. The one above is at the
 | `window` | The window that it is in, for the one to change it |
 | `class` | |
 | `place=bottom` | On a phone, it is at the bottom, see [below](#on-phones) |
-| `menus=false` | On a phone, it doesn't have the menus of the app |
 | `solid` | It is on top of a picture, a map or so, so its buttons are nearly opaque. It has to be there from the start |
 
 ## What is in it
@@ -49,7 +48,8 @@ Its `class` says how large it is, and what is around it. The one above is at the
 | `priority` | all | 0. Those with less go first if there isn't enough space |
 
 If there isn't enough space, the last ones go, and there is a button with a menu of theirs. The app doesn't have
-to know: it gets the same `!press`. What isn't a button can't be in the menu.
+to know: it gets the same `!press`. What isn't a button can't be in the menu. The items have the icons of the buttons, a check mark if they are
+`selected` or `pressed`, and lines around those of a group. A button in there that opens a `popup` with `at` has it where the item was.
 
 With [keyboard navigation](CONTROLS.md#keys), Tab goes to the first button, and left and right to the others. Text fields in it
 are stops of their own, as always.
@@ -57,8 +57,7 @@ are stops of their own, as always.
 ## On phones
 
 - Buttons are larger, and more of them go into the menu, so that a title still has space.
-- The toolbar at the top of a window, which is one with a `safe-top` class, has a button “More” at its end as soon as the app has menus. All of them are in
-  there, below what has no space. Windows have no title bar there that such a button could be in. With `menus=false`, the app has to make them reachable itself.
+- The button “More” is only there for what has no space. The menus of the app come [from the top of the screen](../PHONES.md#the-status-bar).
 - The button to go back, and the title of the page, are at the start of the toolbar if a
   [`navigation-view`](CONTROLS.md#navigation) names it with `toolbar`. That is so in all narrow windows. An app that has a title of
   its own in the toolbar should leave it out then.

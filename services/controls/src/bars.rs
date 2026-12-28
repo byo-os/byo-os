@@ -11,10 +11,9 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::customize::Dialog;
-use crate::menus::{self, Title};
 use crate::phone;
 use crate::state::{Daemon, expansion_prefix, number};
-use crate::toolbar::{self, SOLID, Spot};
+use crate::toolbar::{self, OPENS_MENU, SOLID, Spot};
 
 pub type Out<'a> = &'a mut dyn Write;
 pub type Em = Emitter<Vec<u8>>;
@@ -181,8 +180,6 @@ pub struct Bar {
     is_open: bool,
     /// There is a button for more.
     has_more: bool,
-    /// The menus of the app are behind it, too, as on a phone.
-    has_menus: bool,
     menu: Option<&'static str>,
     head: Head,
     /// Something else in it takes the space that is left, so the title doesn't.
@@ -254,8 +251,7 @@ impl Bar {
             let left: Vec<f64> = title.into_iter().chain(left.map(needs)).collect();
             left.iter().sum::<f64>() + GAP * left.len().saturating_sub(1) as f64
         };
-        let all = self.width - if self.has_menus { more() } else { 0.0 };
-        if sum(&over) <= all + 0.5 {
+        if sum(&over) <= self.width + 0.5 {
             return over;
         }
         let items = shown.iter().filter_map(|n| self.item(n)).enumerate();
@@ -453,6 +449,7 @@ impl Bar {
             Prop::val("label", "More"),
             Prop::val("variant", "bubble"),
             Prop::val(SOLID, self.is_solid().to_string()),
+            Prop::flag(OPENS_MENU),
         ];
         // Menus open next to views.
         let place = [
@@ -610,7 +607,6 @@ impl Bars {
             over: HashSet::new(),
             is_open: false,
             has_more: false,
-            has_menus: false,
             menu: None,
             head: Head::default(),
             has_flexible: false,
@@ -802,7 +798,6 @@ impl Bars {
             let item = bar.item(n);
             item.is_some_and(|i| !self.buttons_of(i).is_empty())
         });
-        let has_more = has_more || bar.has_menus;
         let dialog = self.dialog.as_ref().filter(|d| d.bar == id);
         let is_open = dialog.is_some();
         let held = dialog.and_then(Dialog::held_at);
@@ -931,50 +926,29 @@ impl Bars {
         bar.head.back.clone()
     }
 
-    /// The menus of apps may be others now, or this is on a phone, or not any more. Say with `is_other` that
-    /// it is the latter, as toolbars look different then.
-    pub fn update_menus(
-        &mut self,
-        out: Out,
-        daemon: &mut Daemon,
-        menus: &menus::Menus,
-        is_other: bool,
-    ) -> io::Result<()> {
+    /// This is on a phone now, or not any more, and toolbars look different there.
+    pub fn update_phone(&mut self, out: Out, daemon: &mut Daemon) -> io::Result<()> {
         let ids: Vec<String> = self.bars.keys().cloned().collect();
         for id in ids {
             let Some(bar) = self.bars.get_mut(&id) else {
                 continue;
             };
-            // An app can have others, such as one for the style of a text.
-            let is_at_top = bar.get("class").contains("safe-top") && !bar.is_at_bottom();
-            let can = phone::is_on() && is_at_top && bar.get("menus") != "false";
-            let has_menus = can && !menus.of(&id, bar.get("window")).is_empty();
-            if is_other {
-                let mut props = bar.root_props();
-                if !bar.is_at_bottom() {
-                    props.push(Prop::remove("order"));
+            let mut props = bar.root_props();
+            if !bar.is_at_bottom() {
+                props.push(Prop::remove("order"));
+            }
+            // The button has another icon there.
+            let had_more = std::mem::take(&mut bar.has_more);
+            frame(&mut *out, |em| {
+                em.patch("view", &bar.part("root"), &props)?;
+                match had_more {
+                    true => em.destroy("view", &bar.part("end")),
+                    false => Ok(()),
                 }
-                // The button has another icon there.
-                let had_more = std::mem::take(&mut bar.has_more);
-                frame(&mut *out, |em| {
-                    em.patch("view", &bar.part("root"), &props)?;
-                    match had_more {
-                        true => em.destroy("view", &bar.part("end")),
-                        false => Ok(()),
-                    }
-                })?;
-            }
-            if bar.has_menus != has_menus || is_other {
-                bar.has_menus = has_menus;
-                self.arrange(&mut *out, daemon, &id)?;
-            }
+            })?;
+            self.arrange(&mut *out, daemon, &id)?;
         }
         Ok(())
-    }
-
-    /// The menus that the button with more has to show, for a toolbar
-    fn has_menus(&self, id: &str) -> bool {
-        self.bars.get(id).is_some_and(|b| b.has_menus)
     }
 
     fn arrange_all(&mut self, out: Out, daemon: &mut Daemon, name: &str) -> io::Result<()> {
@@ -1061,7 +1035,6 @@ impl Bars {
         kind: &str,
         (id, part): &(String, String),
         props: &[Prop],
-        menus: &menus::Menus,
     ) -> io::Result<Answer> {
         if id.is_empty() {
             if let Some(setting) = part.strip_prefix("set-").filter(|_| kind == "change") {
@@ -1121,17 +1094,14 @@ impl Bars {
                 let over = shown.iter().filter(|n| bar.over.contains(*n));
                 let groups: Vec<_> = over
                     .filter_map(|n| bar.item(n))
-                    .map(|i| self.buttons_of(i))
-                    .filter(|b| !b.is_empty())
+                    .map(|i| (i.kind == "button-group", self.buttons_of(i)))
+                    .filter(|(_, b)| !b.is_empty())
                     .collect();
-                let titles: Vec<Title> = match self.has_menus(id) {
-                    true => menus.of(id, bar.get("window")),
-                    false => Vec::new(),
-                };
                 frame(out, |em| {
                     em.upsert_with("popup", &bar.part("over"), &popup, |em| {
-                        for (n, group) in groups.iter().enumerate() {
-                            if n > 0 {
+                        for (n, (is_group, group)) in groups.iter().enumerate() {
+                            // Buttons that are on their own have none between them.
+                            if n > 0 && (*is_group || groups[n - 1].0) {
                                 let line = [Prop::val("type", "separator")];
                                 em.upsert("menu-item", &bar.part(&format!("line{n}")), &line)?;
                             }
@@ -1139,11 +1109,7 @@ impl Bars {
                                 draw_entry(em, daemon, bar, button)?;
                             }
                         }
-                        if !groups.is_empty() && !titles.is_empty() {
-                            let line = [Prop::val("type", "separator")];
-                            em.upsert("menu-item", &bar.part("lineapp"), &line)?;
-                        }
-                        menus::draw(em, &titles, |name| bar.part(name))
+                        Ok(())
                     })
                 })?;
             }
@@ -1229,8 +1195,15 @@ fn draw_entry(em: &mut Em, daemon: &Daemon, bar: &Bar, id: &str) -> io::Result<(
     if button.disabled {
         props.push(Prop::flag("disabled"));
     }
-    if button.props.get("selected").is_some_and(|v| v != "false") {
+    // As it is on the button
+    if let Some(icon) = button.props.get("icon") {
+        props.extend([Prop::val("icon", icon.clone()), Prop::flag("accent")]);
+    }
+    let is_set = |name: &str| button.props.get(name).is_some_and(|v| v != "false");
+    if is_set("selected") {
         props.extend([Prop::val("type", "radio"), Prop::flag("checked")]);
+    } else if is_set("pressed") {
+        props.extend([Prop::val("type", "checkbox"), Prop::flag("checked")]);
     }
     let local = id.rsplit(':').next().unwrap_or(id);
     em.upsert("menu-item", &bar.part(&format!("do-{local}")), &props)

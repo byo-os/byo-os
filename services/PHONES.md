@@ -40,9 +40,12 @@ By default, everything that belongs to all apps changes by itself:
   windows are on the desktop. The keyboard is one, too, so what has the focus moves out of its way.
 - **Sizes** are for fingers: a `control-size` of 34 px, 44 px for rows and buttons in toolbars, and text of 16 px. These are the values of the `theme`
   objects, so whatever uses `h-control`, `h-item` and so on follows.
-- **Toolbars** have only what fits, and the rest in a menu, as in a narrow window. A second toolbar of a window with `place=bottom` is at the bottom there.
+- **Toolbars** have only what fits, and the rest in a menu with the same icons, as in a narrow window. If all of it fits, there is no button for that. A second toolbar of a window with `place=bottom` is at the bottom there.
 - **Sheets, dialogs and alerts** come from below.
-- **Menus** of the app are behind a button in its toolbar. If its first page is a sidebar, `byo_kit::split::phone_bar` is a toolbar for them there, with the name of the app. Context menus open if one holds something.
+- **The menus of the app**, such as File and Edit, are in what one pulls down from its name in the [status bar](#the-status-bar).
+- **Menus** are always next to what has opened them, and never wider than the screen. Long ones scroll. A finger can go on from the button to an item
+  without being lifted, see [`POPUPS.md`](popups/POPUPS.md#on-phones). Context menus open if one holds something.
+- **The title** of a first page that is a sidebar is in `byo_kit::split::phone_bar`, as windows have none there.
 - **Lists** let one swipe a row to the side for what its context menu has first, if they have `swipe`.
 
 ## Pages, and going back
@@ -107,7 +110,8 @@ a window that is still on its way. Programs go home with `.go-home windows:manag
 ## The status bar
 
 It has the clock at the left, and networks, battery and so on at the right, in the color that fits what is below. Pulling down from its left half shows the
-notifications, and from the right half the controls, such as brightness, volume and networks. The dock and the menu bar aren't there. See
+notifications, and from the right half the controls, such as brightness, volume and networks. The name of the app is in the middle: pulling down from there, or
+pressing it, shows its menus. The dock and the menu bar aren't there. See
 [`PHONE.md`](../apps/panel/PHONE.md).
 
 ## The keyboard

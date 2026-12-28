@@ -1332,3 +1332,63 @@ fn tray_icons_on_a_phone() {
     );
     assert!(panel.phone.closes_at.is_some());
 }
+
+const APP: &str = "+window-info w:1 window=a:w app-id=org.a active
+    +menu m:app standard=app app-id=org.a label=Notes { +menu-item m:about label=About }
+    +menu a:bar window=w { +menu-item a:file label=File { +menu-item a:new label=New } }";
+
+#[test]
+fn the_menus_of_an_app_come_down_from_its_name() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    let out = feed(&mut panel, APP, now);
+    assert!(out.contains("+view phone-app events=pointerdown"), "{out}");
+    assert!(out.contains("content=Notes"), "{out}");
+    let press = "client-x=195 client-y=20 seat=c:s";
+    let out = feed(
+        &mut panel,
+        &format!("!pointerdown 0 phone-app {press}"),
+        now,
+    );
+    for expected in [
+        "+popup phone-menus-1 titles y=44 from-y=20 window=a:w seat=c:s",
+        "label=Notes type=menu from=m:app strong",
+        "label=File type=menu from=a:file",
+    ] {
+        assert!(out.contains(expected), "no {expected} in {out}");
+    }
+    // The popup gets what the finger does then.
+    assert!(!out.contains("capture"), "{out}");
+    let out = feed(&mut panel, "!close 0 phone-menus-1 reason=done", now);
+    assert!(out.contains("-popup phone-menus-1"), "{out}");
+    let out = feed(
+        &mut panel,
+        &format!("!pointerdown 1 phone-app {press}"),
+        now,
+    );
+    assert!(out.contains("+popup phone-menus-2"), "{out}");
+    // One that is gone may still say something.
+    let out = feed(&mut panel, "!close 1 phone-menus-1 reason=done", now);
+    assert!(!out.contains("-popup"), "{out}");
+    // Nothing is there on the home screen.
+    let out = feed(&mut panel, "+window-manager w:manager home", now);
+    assert!(out.contains("-popup phone-menus-2"), "{out}");
+    assert!(out.contains("-view phone-app"), "{out}");
+}
+
+#[test]
+fn tiles_look_pressed() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    let out = pull(&mut panel, "phone-bar", (300, 20), (300, 300), now, 100);
+    assert!(out.contains("skin-tile skin-tile-on"), "{out}");
+    assert!(out.contains("skin-tile-box"), "{out}");
+    assert!(out.contains("skin-pull-down"), "{out}");
+    let out = feed(&mut panel, "!pointerdown 0 phone-wifi button=0", now);
+    assert!(out.contains("@view phone-wifi-back opacity=1"), "{out}");
+    let out = feed(&mut panel, "!pointercancel 0 phone-wifi", now);
+    assert!(out.contains("@view phone-wifi-back opacity=0"), "{out}");
+    // Others don't have that.
+    let out = feed(&mut panel, "!pointerdown 0 phone-behind", now);
+    assert!(!out.contains("phone-behind-back"), "{out}");
+}

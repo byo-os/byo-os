@@ -26,6 +26,7 @@ What had it before has it again then.
 | `window`      | The window that the menu is about. `!activate` has it, too          |
 | `app-items`   | Flag: what the [menu of the app](../DESKTOP.md#settings-quit-and-about) has is in these menus, as that isn't shown itself |
 | `stays`, `title`, `closes` | See [below](#menus-that-stay)                         |
+| `titles`, `from-y` | See [below](#titles-from-the-top)                             |
 
 The items are as in [`DESKTOP.md`](../DESKTOP.md#menus). `danger` is a flag for those that can't
 be undone.
@@ -68,11 +69,32 @@ check marks. The rest of their look is in the skins of the
 ## On phones
 
 - A submenu takes the place of its menu, and has a row at its top that goes back. It opens by a press, not by pointing at it.
-- A menu that is higher than half of the screen comes from below, as wide as the screen. It can be pulled down by the bar at its top.
-- All others are where the finger is, but not below it. They are never wider than the screen, and long labels are cut off.
+- All menus are next to what they are about, or where the finger is, but not below it. They are never wider than the screen, and long labels are cut off.
+- They stay clear of whatever has a [`reserve`](../windows/WINDOWS.md), such as the status bar and the keyboard, and of the bar at the bottom. If there isn't enough space, they scroll.
 - Keys aren't shown.
 
-Whoever makes a popup does nothing for that.
+A finger that has opened a menu doesn't have to be lifted:
+
+- The item below it is marked, and lifting it there chooses that. Next to all items, the menu stays, and one can press something in it. So it does if the finger was only pressed.
+- After 0.3 seconds on an item with a submenu, that opens in its place. The same goes for the way back. What is below the finger then only counts once it has moved.
+- Close to the upper or lower end of a menu that is longer than it can be, it scrolls.
+
+Whoever makes a popup does nothing for that, but has to make it when something is pressed, not when it is released. For buttons, there is
+[`opens-menu`](../controls/BUTTONS.md). The compositor sends what a finger does to whatever is in front, and that is the popup as soon as it is there.
+
+### Titles from the top
+
+```
++popup menus titles y=44 from-y=20 window=notes:w seat=compositor:seat {
+  +menu-item t0 label=Notes type=menu from=menus:app strong
+  +menu-item t1 label=File type=menu from=notes:file
+}
+```
+
+With `titles`, the items are titles next to each other, as in a menu bar, and in several rows if there are many. `byo-panel` makes one for the menus of an app on a phone. The
+titles come from the top of the screen to `y`, together with the finger that was at `from-y` when it was pressed. The menu of a title is below all of them, and opens
+when a finger is on it. If the finger goes down to the menu over another title, that one only opens once it stays there. Those that are pulled down less than half way go back up. After a
+short press, or if nobody moves the finger, they come by themselves, with the first menu. `strong` is for the name of the app.
 
 ## Menu bars
 

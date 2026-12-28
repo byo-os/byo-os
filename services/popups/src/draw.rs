@@ -1,11 +1,16 @@
 //! What menus look like.
 
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, cut};
+use byo_kit::page::{Page, Part, cut, flag_if};
 
 use crate::phone;
 use crate::place::EDGE;
 use crate::{Level, Object, Popup, Popups, has_more, is, is_separator, text};
+
+/// What a finger can do on an item of a menu on a phone, and between them
+pub const FINGER_EVENTS: &str =
+    "click, pointerdown, pointermove, pointerup, pointerenter, pointerleave";
+pub const LEVEL_EVENTS: &str = "resize, pointerdown, pointermove, pointerup";
 
 pub fn popup_id(popup: u32) -> String {
     format!("p{popup}")
@@ -62,11 +67,7 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
         // What is behind a menu that stays can be used, unless one is choosing something in it.
         let lets_through = popup.stays && popup.levels.len() == 1;
         let events = if lets_through { "none" } else { "auto" };
-        let last = popup.levels.len() - 1;
-        let is_sheet =
-            popups.is_stacked(popup) && popups.spot_of(popup, last).is_some_and(|s| s.is_sheet);
-        let dark = if is_sheet { " bg-black/40" } else { "" };
-        let class = format!("absolute left-0 top-0 w-full h-full pointer-events-{events}{dark}");
+        let class = format!("absolute left-0 top-0 w-full h-full pointer-events-{events}");
         let mut props = vec![
             val("class", class),
             val(
@@ -94,17 +95,25 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
         true => popup.levels.len() - 1,
         false => 0,
     };
+    let titles = popup.titles.map(|titles| {
+        Part::new("view", level_id(number, 0), |_, page| {
+            phone::draw_titles(popups, popup, titles, page);
+        })
+    });
     let levels = popup
         .levels
         .iter()
         .enumerate()
-        .skip(first)
+        .skip(first.max(popup.base()))
         .map(move |(i, level)| {
             Part::new("view", level_id(number, i), |_, page| {
                 draw_level(popups, popup, object, i, level, page);
             })
         });
-    std::iter::once(behind).chain(levels).collect()
+    std::iter::once(behind)
+        .chain(titles)
+        .chain(levels)
+        .collect()
 }
 
 fn draw_level(
@@ -128,19 +137,14 @@ fn draw_level(
         "opacity-0"
     };
     let is_stacked = popups.is_stacked(open);
-    let is_sheet = is_stacked && popups.spot_of(open, index).is_some_and(|s| s.is_sheet);
-    let (x, y) = at.unwrap_or(match is_stacked {
-        // One that is a sheet comes from there.
-        true => (EDGE, screen.y + screen.h),
-        false => (EDGE, EDGE),
-    });
+    let (x, y) = at.unwrap_or((EDGE, EDGE));
     let least = popup.filter(|_| index == 0).map_or(0.0, |p| {
         let own = text(p, "min-width").parse().unwrap_or(0.0);
         let anchor = level.anchor.filter(|_| is(p, "match-width"));
         anchor.map_or(own, |a| a.w.max(own))
     });
     let most = match is_stacked {
-        true => screen.h * 0.85,
+        true => popups.most_of(open),
         false => screen.h - 2.0 * EDGE,
     }
     .max(60.0);
@@ -155,19 +159,14 @@ fn draw_level(
          flex-col overflow-y-scroll skin-menu {plain} {look}",
         least.max(140.0)
     );
-    let class = match (is_stacked, is_sheet) {
-        (false, _) => class,
-        (true, false) => format!("{class} max-w-[{:.0}px]", screen.w - 2.0 * EDGE),
-        (true, true) => format!(
-            "{class} w-[{:.0}px] rounded-none rounded-t-2xl pb-safe",
-            screen.w
+    let (class, events) = match is_stacked {
+        false => (class, "resize, pointerdown, pointermove"),
+        true => (
+            format!("{class} max-w-[{:.0}px]", screen.w - 2.0 * EDGE),
+            LEVEL_EVENTS,
         ),
     };
-    let events = "resize, pointerdown, pointermove";
-    let mut props = vec![val("class", class), val("events", events)];
-    if is_sheet && open.pull.is_none() {
-        props.push(val("transition", "top 300ms ease-out"));
-    }
+    let props = [val("class", class), val("events", events)];
     page.put_with("view", &level_id(number, index), &props, |page| {
         // Without any, all text starts as far from the edge as in other menus.
         let has_marks = !is_list && (popups.has_marks() || items.iter().any(|i| is(i, "checked")));
@@ -175,11 +174,10 @@ fn draw_level(
         if open.stays {
             draw_title(popups, popup, number, index, level, page);
         }
-        if is_sheet {
-            phone::draw_grip(page, number, index);
-        }
-        if is_stacked && index > 0 {
-            phone::draw_back(page, number, index, popups.tree.get(&level.menu));
+        if is_stacked && index > open.base() {
+            let menu = popups.tree.get(&level.menu);
+            let is_current = level.current == Some(phone::BACK);
+            phone::draw_back(page, number, index, menu, is_current, is_plain);
         }
         for (i, item) in items.iter().enumerate() {
             let id = item_id(number, index, i);
@@ -306,7 +304,10 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         val("class", class),
         val(
             "events",
-            "click, pointerdown, pointerup, pointerenter, pointerleave",
+            match is_phone {
+                true => FINGER_EVENTS,
+                false => "click, pointerdown, pointerup, pointerenter, pointerleave",
+            },
         ),
     ];
     page.put_with("view", id, &props, |page| {
@@ -323,7 +324,12 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         if has_icons {
             let icon = text(item, "icon");
             let faint = if is_disabled { " opacity-50" } else { "" };
-            let class = val("class", format!("w-4 h-4 shrink-0{faint}"));
+            // For fingers, they are nearly as large as on buttons.
+            let (size, sides) = match is_phone {
+                true => ("20", "w-5 h-5"),
+                false => ("16", "w-4 h-4"),
+            };
+            let class = val("class", format!("{sides} shrink-0{faint}"));
             let id = format!("{id}-icon");
             match icon {
                 "" => page.put("view", &id, &[class]),
@@ -331,7 +337,11 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
                 image if image.starts_with('$') => {
                     page.put("view", &id, &[class, val("background-image", image)]);
                 }
-                name => page.put("icon", &id, &[val("name", name), val("size", "16"), class]),
+                name => {
+                    let mut props = vec![val("name", name), val("size", size), class];
+                    flag_if(&mut props, "accent", is(item, "accent"));
+                    page.put("icon", &id, &props);
+                }
             }
         }
         let class = match is_phone {

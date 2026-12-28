@@ -120,7 +120,6 @@ struct StdinHandler {
     pulls: Pulls,
     menus: Menus,
     /// A toolbar was drawn since we have last looked whether it needs a button for them.
-    has_new_bar: bool,
     /// Whether scroll bars are always there, next to what they scroll
     has_fixed_bars: bool,
     /// Where they then have buttons, if they have some: `ends` or `together`
@@ -184,7 +183,6 @@ impl StdinHandler {
             tabs: Tabs::default(),
             pulls: Pulls::default(),
             menus: Menus::default(),
-            has_new_bar: false,
             has_fixed_bars: false,
             arrows: None,
             has_left_bars: false,
@@ -386,7 +384,6 @@ impl StdinHandler {
             );
         }
         if prop_map.get("kind").is_some_and(|k| Bars::is_ours(k)) {
-            self.has_new_bar = true;
             return self.bars.expand(
                 &mut self.stdout,
                 &mut self.daemon,
@@ -617,14 +614,9 @@ impl StdinHandler {
         let is_control = self.daemon.resolve(id).is_some();
         if let Some(owner) = self.bars.owner_of(id).filter(|_| !is_control) {
             let name = kind.as_str();
-            let answer = self.bars.on_event(
-                &mut self.stdout,
-                &mut self.daemon,
-                name,
-                &owner,
-                props,
-                &self.menus,
-            )?;
+            let answer =
+                self.bars
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
             return self.answer(name, seq, answer);
         }
 
@@ -774,8 +766,7 @@ impl StdinHandler {
         self.lists.update_phone(&mut self.stdout)?;
         self.sources.update_phone(&mut self.stdout)?;
         self.forms.update_phone(&mut self.stdout)?;
-        self.bars
-            .update_menus(&mut self.stdout, &mut self.daemon, &self.menus, true)
+        self.bars.update_phone(&mut self.stdout, &mut self.daemon)
     }
 
     /// What is only there on a phone or in narrow windows, after anything may have changed
@@ -788,14 +779,7 @@ impl StdinHandler {
                 .choose_for(&mut self.stdout, &mut self.daemon, &list, index, &[])?;
         }
         self.bars
-            .set_heads(&mut self.stdout, &mut self.daemon, self.sidebars.heads())?;
-        // New toolbars don't have the button yet, either.
-        let is_old = std::mem::take(&mut self.menus.is_old);
-        if is_old || std::mem::take(&mut self.has_new_bar) && phone::is_on() {
-            self.bars
-                .update_menus(&mut self.stdout, &mut self.daemon, &self.menus, false)?;
-        }
-        Ok(())
+            .set_heads(&mut self.stdout, &mut self.daemon, self.sidebars.heads())
     }
 
     fn answer(&mut self, name: &str, seq: u64, answer: Answer) -> io::Result<()> {
@@ -1002,6 +986,10 @@ impl StdinHandler {
         };
         if state.disabled {
             return ack_only(&mut self.stdout, ack_kind, ack_seq);
+        }
+
+        if toolbar::opens_menu(state) {
+            return self.press(ack_kind, ack_seq, source_qid, props);
         }
 
         let is_slider = state.kind() == ControlKind::Slider;
@@ -1281,9 +1269,26 @@ impl StdinHandler {
             Some(s) => s,
             None => return ack_only(&mut self.stdout, ack_kind, ack_seq),
         };
-        if state.disabled {
+        // It did that when it was pressed. Keys only bring this, and don't say where.
+        let was_pressed = toolbar::opens_menu(state) && props.iter().any(|p| p.key() == "client-x");
+        if state.disabled || was_pressed {
             return ack_only(&mut self.stdout, ack_kind, ack_seq);
         }
+        self.press(ack_kind, ack_seq, source_qid, props)
+    }
+
+    /// Someone has pressed a control that isn't disabled.
+    fn press(
+        &mut self,
+        ack_kind: &str,
+        ack_seq: u64,
+        source_qid: &str,
+        props: &[Prop],
+    ) -> io::Result<()> {
+        let state = match self.daemon.get(source_qid) {
+            Some(s) => s,
+            None => return ack_only(&mut self.stdout, ack_kind, ack_seq),
+        };
         match state.kind() {
             ControlKind::Button if self.alerts.owner_of(source_qid).is_some() => {
                 let owner = self.alerts.owner_of(source_qid).unwrap_or_default();
@@ -1343,14 +1348,8 @@ impl StdinHandler {
             }
             ControlKind::Button if self.bars.owner_of(source_qid).is_some() => {
                 let owner = self.bars.owner_of(source_qid).unwrap_or_default();
-                self.bars.on_event(
-                    &mut self.stdout,
-                    &mut self.daemon,
-                    "press",
-                    &owner,
-                    props,
-                    &self.menus,
-                )?;
+                self.bars
+                    .on_event(&mut self.stdout, &mut self.daemon, "press", &owner, props)?;
                 ack_only(&mut self.stdout, ack_kind, ack_seq)?;
             }
             ControlKind::Button => {

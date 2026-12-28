@@ -1,5 +1,5 @@
-//! The status bar of a phone instead of the menu bar, and what one can pull down from it: notifications from its left half, and
-//! controls from the right one. Both follow the finger. See `PHONE.md`.
+//! The status bar of a phone instead of the menu bar, and what one can pull down from it: notifications from its left half,
+//! controls from the right one, and the menus of the app from its name in the middle. All follow the finger. See `PHONE.md`.
 
 mod draw;
 
@@ -8,10 +8,11 @@ use std::io::Write;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::bar;
 use byo_kit::motion::{Point, SOFT, STARTS, Track, is_far, lands};
 use byo_kit::props::number;
 
-use crate::draw::{BAR, FRAME, LOOK, Places, difference};
+use crate::draw::{BAR, FRAME, LOOK, Places, difference, quote};
 use crate::{Object, Panel, is, prop, text};
 
 /// How high it is if the screen has nothing at its edge itself
@@ -24,6 +25,10 @@ const OBSERVED: [&str; 3] = ["audio-stream", "capture-tool", "desktop-picture"];
 const BAR_VIEW: &str = "phone-bar";
 const GRIP: &str = "phone-grip";
 const SHEET: &str = "phone-sheet";
+/// The name of the app in the bar
+const APP: &str = "phone-app";
+/// What its menus are called, with a number
+const MENUS: &str = "phone-menus-";
 
 /// How far one has to pull to open something, or to close it, unless it is lower than that
 const OPENS: f64 = 140.0;
@@ -125,6 +130,9 @@ pub struct Phone {
     slide: Option<Slide>,
     press: Option<Press>,
     swipe: Option<Swipe>,
+    /// The menus of an app that are open: which popup it is, and the window that they are about
+    menus: Option<(u64, String)>,
+    last_menus: u64,
     /// Those that were moved away to a side, until they are gone, or come back
     away: Vec<(String, f64, Instant)>,
 }
@@ -242,6 +250,7 @@ impl<W: Write> Panel<W> {
 
     fn leave_phone(&mut self) {
         self.close_cards();
+        self.close_menus();
         let mut out = difference(&std::mem::take(&mut self.drawn), &Places::new());
         let _ = write!(out, "-view {BAR_VIEW} -view phone-over\n{BAR}\n{FRAME}");
         self.phone = Phone {
@@ -292,6 +301,12 @@ impl<W: Write> Panel<W> {
             self.close_sheet(Instant::now());
         }
         self.show_menu();
+        if let Some((_, window)) = &self.phone.menus {
+            let is_same = bar::window(&self.tree).is_some_and(|w| text(w, "window") == window);
+            if !is_same || self.menus_name().is_none() {
+                self.close_menus();
+            }
+        }
         let new = draw::all(self, &LOOK, Instant::now());
         let commands = difference(&self.drawn, &new);
         self.drawn = new;
@@ -313,6 +328,7 @@ impl<W: Write> Panel<W> {
             self.swipe_event(kind, view, props, now);
             return true;
         }
+        self.show_pressed(kind, view, props);
         match (kind, view) {
             // There is no menu bar.
             ("activate", "menu-key") => {}
@@ -335,6 +351,15 @@ impl<W: Write> Panel<W> {
                     self.release_press(view, now);
                 }
             }
+            ("pointerdown", APP) => self.pull_menus(props),
+            (_, APP) => {}
+            (_, view) if view.starts_with(MENUS) => {
+                let number = view.strip_prefix(MENUS).and_then(|n| n.parse().ok());
+                let open = self.phone.menus.as_ref().map(|(open, _)| *open);
+                if kind == "close" && number.is_some() && number == open {
+                    self.close_menus();
+                }
+            }
             // Something else has taken the finger, or it is up already.
             ("pointercancel" | "lostpointercapture", BAR_VIEW | GRIP) => {
                 let was_moving = self.phone.is_dragged();
@@ -350,9 +375,86 @@ impl<W: Write> Panel<W> {
                 self.make_way(view, now);
                 return false;
             }
+            (_, view) if view.starts_with("phone-") => {}
+            // It can't be moved here.
+            ("pointerup" | "pointerleave" | "pointercancel", view) if view.starts_with("tray-") => {
+            }
             _ => return false,
         }
         true
+    }
+
+    /// Something in the controls looks pressed for as long as a finger is on it. That is only shown, so it isn't part of what
+    /// is drawn.
+    fn show_pressed(&mut self, kind: &str, view: &str, props: &[Prop]) {
+        let share = match kind {
+            "pointerdown" if prop(props, "button").unwrap_or("0") == "0" => "1",
+            "pointerup" | "pointerleave" | "pointercancel" => "0",
+            _ => return,
+        };
+        let back = draw::back_id(view);
+        let start = format!("+view {back} ");
+        let mut parts = self.drawn.iter().flat_map(|(_, parts)| parts);
+        if parts.any(|p| p.commands.contains(&start)) {
+            self.batch(|em| em.patch("view", &back, &[Prop::val("opacity", share)]));
+        }
+    }
+
+    // -- The menus of the app -------------------------------------------------------------------
+
+    /// What is in the middle of the bar, if one can pull down menus from there
+    fn menus_name(&self) -> Option<&str> {
+        let is_elsewhere = |m: &Object| is(m, "home") || is(m, "overview");
+        if self.phone.is_open || self.manager().is_some_and(is_elsewhere) {
+            return None;
+        }
+        self.active_window()?;
+        let titles = bar::titles(&self.tree);
+        let app = titles.iter().find(|t| t.is_app);
+        let name = app.map(|t| t.label).filter(|l| !l.is_empty());
+        titles.first().map(|_| name.unwrap_or("Menu"))
+    }
+
+    /// A finger is on the name of the app. All that it does from now on is about the popup, which comes down with it.
+    fn pull_menus(&mut self, props: &[Prop]) {
+        if prop(props, "button").unwrap_or("0") != "0" {
+            return;
+        }
+        let Some(window) = bar::window(&self.tree).map(|w| text(w, "window").to_owned()) else {
+            return;
+        };
+        self.close_menus();
+        self.phone.last_menus += 1;
+        let number = self.phone.last_menus;
+        let mut items = String::new();
+        for (n, title) in bar::titles(&self.tree).iter().enumerate() {
+            let strong = if title.is_app { " strong" } else { "" };
+            let _ = writeln!(
+                items,
+                "+menu-item phone-title-{n} label={} type=menu from={}{strong}",
+                quote(title.label),
+                title.id
+            );
+        }
+        let mut popup = vec![
+            Prop::flag("titles"),
+            Prop::val("y", self.phone.top.to_string()),
+            Prop::val("from-y", point(props).y.to_string()),
+            Prop::val("window", window.clone()),
+        ];
+        popup.extend(prop(props, "seat").map(|s| Prop::val("seat", s.to_owned())));
+        self.batch(|em| {
+            em.upsert_with("popup", &format!("{MENUS}{number}"), &popup, |em| {
+                em.raw(items.as_bytes())
+            })
+        });
+        self.phone.menus = Some((number, window));
+    }
+
+    fn close_menus(&mut self) {
+        if let Some((number, _)) = self.phone.menus.take() {
+            self.batch(|em| em.destroy("popup", &format!("{MENUS}{number}")));
+        }
     }
 
     /// Some things that one can press go to an app, so one wants to see that.

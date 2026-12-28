@@ -453,7 +453,7 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     }
     groups.push(power);
     groups.push(
-        "+button ctl-settings label=\"Settings…\" size=sm variant=ghost events=press".to_owned(),
+        "+button ctl-settings label=\"Settings…\" size=sm variant=bubble events=press".to_owned(),
     );
 
     let mut inside = String::new();
@@ -462,10 +462,17 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         if i > 0 {
             let _ = writeln!(
                 inside,
-                "+view ctl-line{i} class=\"w-full h-px skin-separator\""
+                "+view ctl-line{i} class=\"w-full h-px skin-separator skin-tile-line\""
             );
         }
-        inside += group;
+        // The last one is only a button.
+        let _ = match group.starts_with("+button") {
+            true => writeln!(inside, "{group}"),
+            false => writeln!(
+                inside,
+                "+view ctl-group{i} class=\"w-full flex flex-col gap-2 skin-tile-group\" {{ {group} }}"
+            ),
+        };
     }
     let commands = format!(
         "+view ctl class=\"flex flex-col gap-2 p-3 ml-10

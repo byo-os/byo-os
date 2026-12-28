@@ -28,6 +28,7 @@ To start over, open [Home Screen](byo-settings:home) in Settings and choose Rese
 
 - For notifications, pull down from the left half of the status bar.
 - For Wi-Fi, volume, brightness, and to lock, restart or shut down, pull down from the right half. The icons that apps have in the menu bar of a computer are there, too.
+- For the menus of an app, such as File and Edit, pull down from its name in the middle, or press it. To choose a command in one go, keep your finger on the screen, move it to a menu and then to the command, and let go.
 
 ## Unlock the screen
 
@@ -39,7 +40,7 @@ Swipe up on the clock, and enter your password. For large keys with only digits,
 - To select text on a website, touch and hold a word, and move your finger to select more.
 - To see actions for an item in a list, swipe it to the side.
 - To close a panel that came from below, pull it down.
-- For everything that doesn’t fit into the toolbar, choose the “…” button.
+- For everything that doesn’t fit into the toolbar, choose the “…” button. You can also press it, move your finger to an item, and let go.
 
 Some apps show their sections as tabs at the bottom. To change this, open [Apps](byo-settings:programs) in Settings.
 

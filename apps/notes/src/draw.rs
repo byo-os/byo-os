@@ -328,7 +328,8 @@ fn tool(name: &str, icon: &str, label: &str, is_possible: bool, is_on: bool) -> 
 }
 
 fn button(name: &str, icon: &str, label: &str, is_possible: bool) -> Part {
-    let props = tool(name, icon, label, is_possible, false);
+    let mut props = tool(name, icon, label, is_possible, false);
+    flag_if(&mut props, "opens-menu", name == "styles");
     Part::new("button", format!("do-{name}"), |id, page| {
         page.put("button", id, &props);
     })

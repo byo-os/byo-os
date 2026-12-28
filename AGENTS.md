@@ -1117,7 +1117,7 @@ The same desktop and apps work on a phone: `appearance` says `device=phone`, and
 things follow by themselves, such as windows that fill the screen, sizes for fingers, dialogs from below and going back from the left
 edge. How much space there is decides about the layout, not the device, so begin with `navigation-view` and classes such as `@md:flex-row`. Only for
 what is about fingers or a phone itself, there are classes such as `phone:hidden` and `desktop:flex`, and `byo_kit::device` in Rust. An app whose first page is a
-sidebar needs `byo_kit::split::phone_bar` above it, as its menus are nowhere else there. A sidebar with few entries can be tabs at the bottom, with `compact=tabs`. Look at
+sidebar needs `byo_kit::split::phone_bar` above it, as its title is nowhere else there. A sidebar with few entries can be tabs at the bottom, with `compact=tabs`. Look at
 an app in both when you change it. See [`services/PHONES.md`](services/PHONES.md).
 
 ### Focus and keyboards

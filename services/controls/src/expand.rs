@@ -146,6 +146,7 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
             } else {
                 if state.has_focus { events={BLUR} }
             }
+            if crate::toolbar::opens_menu(state) { touch-action=none }
             if !name.is_empty() { aria-label={name} }
         {
             +text {format!("{id}-label")} content={label} class={text_class}

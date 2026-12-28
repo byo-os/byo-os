@@ -186,7 +186,9 @@ fn app_menu<'a>(tree: &'a ObjectTree, menu: &Object) -> Option<&'a Object> {
         let target = whole(text(app, "window"), app);
         match is(top, "window") {
             true => all(text(top, "window"), top).any(|id| id == target),
-            false => is(top, "app-id") || is(top, "bar") && client(&top.id) == client(&target),
+            // The other one is for the window that is active, whoever has made this one.
+            false if is(top, "app-id") => text(app, "window") != "all",
+            false => is(top, "bar") && client(&top.id) == client(&target),
         }
     };
     let mut menus = tree.objects_of_type("menu").into_iter();

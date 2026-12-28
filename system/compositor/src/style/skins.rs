@@ -173,6 +173,33 @@ const WIDGETS: &[(&str, &str)] = &[
     // What a notification offers
     ("card-button", "rounded bg-control inside-fg-normal"),
     ("card-button-label", "text-fg"),
+    // Control Center: what one presses there, what is on, and what is on top of it while it is pressed, round buttons, boxes
+    // around sliders, those around rows in the window of a desktop, and the lines between these
+    (
+        "tile",
+        "bubble mirror-160 film-60 bg-control/50 inside-fg-normal",
+    ),
+    ("tile-on", "bg-accent mirror-60 film-20"),
+    ("tile-pressed", "bg-black/15 dark:bg-white/15"),
+    (
+        "tile-button",
+        "bubble mirror-160 film-60 bg-control/50 inside-fg-normal",
+    ),
+    (
+        "tile-box",
+        "bubble mirror-160 film-60 bg-control/50 inside-fg-normal",
+    ),
+    (
+        "tile-group",
+        "px-3 py-1 rounded-2xl bubble mirror-160 film-60 bg-control/50 inside-fg-normal",
+    ),
+    ("tile-line", "hidden"),
+    // What one pulls down from the top of a phone. With less, all of it is gray if something bright is behind it.
+    (
+        "pull-down",
+        "bg-surface/95 dark:bg-surface/99 contrast-more:bg-surface backdrop-blur-[24px] \
+         shadow-lg",
+    ),
     // The border of what one chooses by a picture of it, such as a theme
     ("picture", "border-line"),
     ("picture-chosen", "border-accent"),

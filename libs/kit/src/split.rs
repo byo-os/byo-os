@@ -149,8 +149,8 @@ pub fn with_toggle(mut bar: Vec<Part>, panes: Panes) -> Vec<Part> {
     bar
 }
 
-/// The bar at the top of the sidebar on a phone, where that is the first page of an app: with its name, and its menus,
-/// which are nowhere else. `window` is the ID of the window. It is the first thing in the sidebar, and what follows
+/// The bar at the top of the sidebar on a phone, where that is the first page of an app: with its name, as the
+/// window has no title there. `window` is the ID of the window. It is the first thing in the sidebar, and what follows
 /// needs the space of the status bar only on others, with `desktop:h-safe-top` or so.
 pub fn phone_bar<I>(page: &mut Page<I>, window: &str, title: &str) {
     let class = "desktop:hidden w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
@@ -225,7 +225,7 @@ mod tests {
     }
 
     #[test]
-    fn a_phone_has_menus_on_the_first_page() {
+    fn a_phone_has_a_title_on_the_first_page() {
         let mut page = Page::new(());
         phone_bar(&mut page, "w", "Help");
         let out = String::from_utf8(page.commands).unwrap();
