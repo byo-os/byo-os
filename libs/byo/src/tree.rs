@@ -355,24 +355,23 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
         mut make_data: impl FnMut(&str, &str) -> D,
     ) {
         // `None` entries are blocks with no named ancestor. They are still pushed
-        // so that every Pop matches its Push.
-        let mut parent_stack: Vec<Option<K>> = Vec::new();
+        // so that every Pop matches its Push. The children that each block mentions
+        // say where new ones go, see `arrange_children`.
+        let mut parent_stack: Vec<(Option<K>, Vec<(K, bool)>)> = Vec::new();
         let mut last_key: Option<K> = None;
 
         for cmd in commands {
             match cmd {
                 Command::Upsert { kind, id, props } => {
                     if *id == "_" {
-                        last_key = parent_stack.last().cloned().flatten();
+                        last_key = parent_stack.last().and_then(|b| b.0.clone());
                         continue;
                     }
                     let key = make_key(id);
                     let map = props_to_map(props);
                     let data = make_data(kind, id);
                     self.upsert(ObjectKind::Type(kind.to_string()), &key, &map, data);
-                    if let Some(Some(parent)) = parent_stack.last() {
-                        self.set_parent(&key, parent);
-                    }
+                    self.put_into(&key, parent_stack.last_mut());
                     last_key = Some(key);
                 }
                 Command::Destroy { id, .. } => {
@@ -388,17 +387,21 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
                         let key = make_key(name);
                         let data = make_data("_slot_content", name);
                         self.upsert(ObjectKind::SlotContent, &key, &IndexMap::new(), data);
-                        if let Some(Some(parent)) = parent_stack.last() {
-                            self.set_parent(&key, parent);
-                        }
-                        parent_stack.push(Some(key.clone()));
+                        self.put_into(&key, parent_stack.last_mut());
+                        parent_stack.push((Some(key.clone()), Vec::new()));
                         last_key = Some(key);
                     } else {
-                        parent_stack.push(last_key.clone());
+                        parent_stack.push((last_key.clone(), Vec::new()));
                     }
                 }
                 Command::Pop => {
-                    last_key = parent_stack.pop().flatten();
+                    let (parent, mentioned) = parent_stack.pop().unwrap_or_default();
+                    if let Some(obj) = parent.as_ref().and_then(|p| self.objects.get_mut(p))
+                        && mentioned.len() > 1
+                    {
+                        arrange_children(&mut obj.children, &mentioned);
+                    }
+                    last_key = parent;
                 }
                 Command::Patch { id, props, .. } => {
                     if *id == "_" {
@@ -408,10 +411,27 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
                     let (set, remove) = props_to_patch(props);
                     let remove_refs: Vec<&str> = remove.iter().map(|s| s.as_str()).collect();
                     self.patch(&key, &set, &remove_refs);
+                    if let Some((_, mentioned)) = parent_stack.last_mut() {
+                        mentioned.push((key.clone(), false));
+                    }
                     last_key = Some(key);
                 }
                 _ => {}
             }
+        }
+    }
+
+    /// Put an object into the parent of a block, and remember that it was mentioned there.
+    fn put_into(&mut self, key: &K, block: Option<&mut (Option<K>, Vec<(K, bool)>)>) {
+        let Some((Some(parent), mentioned)) = block else {
+            return;
+        };
+        let old = self.objects.get(key).and_then(|o| o.parent.as_ref());
+        let is_added = old != Some(&*parent);
+        if self.set_parent(key, parent) {
+            // One that was added by this block stays one that was.
+            let is_added = is_added || mentioned.iter().any(|(k, added)| *added && k == key);
+            mentioned.push((key.clone(), is_added));
         }
     }
 
@@ -936,6 +956,25 @@ mod tests {
         let label = tree.get(&key("label")).unwrap();
         assert_eq!(label.kind, ObjectKind::Type("text".into()));
         assert_eq!(label.parent, Some(key("root")));
+    }
+
+    #[test]
+    fn apply_puts_new_ones_where_they_are_mentioned() {
+        let mut tree = TestTree::new();
+        let mut children = |text: &str| {
+            let commands = crate::parser::parse(text).unwrap();
+            tree.apply(&commands, |id| id.to_string(), |_, _| 0);
+            tree.get(&key("p")).unwrap().children.join(" ")
+        };
+        assert_eq!(children("+view p { +view a +view b }"), "a b");
+        assert_eq!(children("@view p { +view c }"), "a b c");
+        assert_eq!(children("@view p { +view n @view a }"), "n a b c");
+        assert_eq!(
+            children("@view p { @view a +view m { +view x } }"),
+            "n a m b c"
+        );
+        assert_eq!(children("@view p { @view c @view n }"), "c a m b n");
+        assert_eq!(children("@view p { +view a -view m +view b }"), "c a b n");
     }
 
     #[test]
