@@ -161,8 +161,7 @@ pub fn is_multicolor(theme: Option<&[Prop]>, accent: &str, own: &str) -> bool {
 fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     for (name, label, values) in &MADE {
         // Windows fill the screen there, without any of this.
-        if !devices::has_desktop()
-            && matches!(*name, "titlebars" | "window-animation" | "window-zoom")
+        if devices::on_phone() && matches!(*name, "titlebars" | "window-animation" | "window-zoom")
         {
             continue;
         }

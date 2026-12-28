@@ -245,6 +245,11 @@ fn is_multicolor(theme: Theme, settings: &Settings) -> bool {
 
 /// Whether it does anything now
 fn is_shown(key: &str, theme: Theme, settings: &Settings) -> bool {
+    counts(key, theme, settings, devices::on_desktop())
+}
+
+/// The same for screens with or without a desktop
+fn counts(key: &str, theme: Theme, settings: &Settings, on_desktop: bool) -> bool {
     match key {
         // `on` is for an accent color as well, and only for those who change the file.
         APP_ACCENTS => {
@@ -253,7 +258,7 @@ fn is_shown(key: &str, theme: Theme, settings: &Settings) -> bool {
         }
         // It is only there if nobody has chosen another one.
         DESKTOP_LOOK => {
-            devices::has_desktop()
+            on_desktop
                 && settings.get("desktop-wallpaper").is_empty()
                 && settings.get("desktop-color").is_empty()
                 && settings.get("wallpapers-source") == "off"
@@ -264,7 +269,7 @@ fn is_shown(key: &str, theme: Theme, settings: &Settings) -> bool {
             let chosen = settings.chosen("appearance-icon-theme");
             chosen.is_none_or(|name| is_value(ICONS, name))
         }
-        _ => devices::has_desktop(),
+        _ => on_desktop,
     }
 }
 
@@ -387,7 +392,11 @@ struct Before {
 
 impl Before {
     fn new(theme: Theme, settings: &Settings) -> Self {
-        let all = keys(theme, settings).filter(|key| above(key, settings).is_none());
+        // On a phone, people aren't asked about the monitor next to it, but it must not change either.
+        let has_desktop = devices::has_desktop();
+        let all = all().map(|(key, ..)| *key);
+        let all = all.filter(|key| counts(key, theme, settings, has_desktop));
+        let all = all.filter(|key| above(key, settings).is_none());
         let all = all.map(|key| {
             let own = settings.chosen(&format!("appearance-{key}"));
             let counted = effective(key, theme, settings).to_owned();
@@ -548,7 +557,7 @@ impl Matching {
                         page.text("match-ask-text", &describe(&different), class);
                     });
                     // There, they would be the same.
-                    if devices::has_desktop() {
+                    if devices::on_desktop() {
                         self.sources = pictures(theme, settings, scene, page);
                     }
                     let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
@@ -661,7 +670,8 @@ impl Matching {
         };
         let mut rows = Vec::new();
         for group in &GROUPS {
-            let is_there = |key: &&str| before.iter().any(|(k, _)| k == key);
+            let is_there =
+                |key: &&str| before.iter().any(|(k, _)| k == key) && is_shown(key, theme, settings);
             let there: Vec<&str> = group.keys.iter().copied().filter(is_there).collect();
             if there.is_empty() {
                 continue;

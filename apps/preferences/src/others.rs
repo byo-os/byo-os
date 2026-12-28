@@ -2,6 +2,7 @@
 
 use byo_kit::page::Page;
 
+use crate::devices;
 use crate::parts::{button, card, row, select, switch, with_own};
 use crate::privacy::Privacy;
 use crate::settings::Settings;
@@ -47,7 +48,9 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
             ),
             ("shadow", "Include window shadows", ""),
         ];
-        for (key, label, note) in switches {
+        // Windows fill the screen of a phone, and there is no pointer.
+        let is_here = |key: &str| key == "thumbnail" || devices::on_desktop();
+        for (key, label, note) in switches.into_iter().filter(|s| is_here(s.0)) {
             let name = format!("capture-{key}");
             row(&format!("{name}-r"), label, note, page, |page| {
                 switch(&format!("opt-{name}"), settings.is(&name), page);

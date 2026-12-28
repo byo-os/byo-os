@@ -1,5 +1,6 @@
-//! Which kinds of screens there are, as some pages are only about phones, and others only about monitors. If a phone is
-//! connected to one, all of them are there. Where the window of the settings itself is, `byo_kit::device` knows.
+//! What kind of screen the settings are on. Some pages and rows only do something on a phone, and others only on a desktop,
+//! so those for the other kind aren't there. If a phone is connected to a monitor, that depends on where the window is, and
+//! it is drawn again when it is handed over.
 
 use std::cell::Cell;
 use std::collections::BTreeMap;
@@ -7,24 +8,27 @@ use std::collections::BTreeMap;
 use byo::{Command, Prop};
 use byo_kit::device;
 
+use crate::WINDOW;
+
 /// What a screen is like. Whether something is one, comes from the compositor.
 const SCREEN: &str = "screen";
 
 // Nearly everything that is drawn depends on it, and that is done by one thread. Each test has its own.
-thread_local!(static KINDS: Cell<(bool, bool)> = const { Cell::new((false, true)) });
+thread_local!(static HAS_DESKTOP: Cell<bool> = const { Cell::new(true) });
 
-/// Whether one of the screens is that of a phone
-pub fn has_phone() -> bool {
-    KINDS.get().0
+/// Whether our window is on a phone
+pub fn on_phone() -> bool {
+    device::is_phone(WINDOW)
 }
 
-/// Whether there is one with a dock, a desktop and so on
+/// Whether it is on a screen with a dock, a desktop and so on
+pub fn on_desktop() -> bool {
+    !on_phone()
+}
+
+/// Whether there is any such screen, also if we are on the phone next to it. This is for what must not change there.
 pub fn has_desktop() -> bool {
-    KINDS.get().1
-}
-
-pub fn set(has_phone: bool, has_desktop: bool) {
-    KINDS.set((has_phone, has_desktop));
+    HAS_DESKTOP.get()
 }
 
 /// The screens there are, and whether each is a phone
@@ -49,17 +53,16 @@ impl Devices {
         }
     }
 
-    /// `look` is the `appearance`, which knows about the main one. That is enough if there are no others. Then, the
-    /// `window` is on it, too.
-    pub fn tell(&self, look: &[Prop], window: &str) {
-        let is_phone = device::says_phone(look);
+    /// `look` is the `appearance`, which knows about the main one. That is enough if there are no others. Then, our
+    /// window is on it, too.
+    pub fn tell(&self, look: &[Prop]) {
         if self.0.len() < 2 {
-            set(is_phone, !is_phone);
-            device::set(window, is_phone);
+            let is_phone = device::says_phone(look);
+            HAS_DESKTOP.set(!is_phone);
+            device::set(WINDOW, is_phone);
             return;
         }
-        let has = |wanted: bool| self.0.values().any(|is_phone| *is_phone == wanted);
-        set(has(true), has(false));
+        HAS_DESKTOP.set(self.0.values().any(|is_phone| !is_phone));
     }
 }
 
@@ -76,8 +79,8 @@ mod tests {
             for command in parse(text).unwrap() {
                 devices.update(&command);
             }
-            devices.tell(look, "w");
-            (has_phone(), has_desktop())
+            devices.tell(look);
+            (on_phone(), has_desktop())
         };
         let phone = [val("device", "phone")];
         assert_eq!(learn("", &[]), (false, true));
@@ -85,10 +88,10 @@ mod tests {
             learn("+screen c:a main device=phone", &phone),
             (true, false)
         );
-        assert!(device::is_phone("w"));
+        // The window is where it was until someone says something else.
         assert_eq!(learn("+screen c:b width=1920", &phone), (true, true));
-        // It is where it was until someone says something else.
-        assert!(device::is_phone("w"));
+        device::configured(WINDOW, &[]);
+        assert_eq!(learn("", &phone), (false, true));
         assert_eq!(learn("@screen c:a ~device", &[]), (false, true));
         assert_eq!(learn("@screen c:a width=390", &[]), (false, true));
         assert_eq!(learn("-screen c:b", &phone), (true, false));

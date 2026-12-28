@@ -24,6 +24,9 @@ objects say what comes out of that, and `appearance` what the main one is:
 
 without a `device` on a desktop, so that nobody has to know about this. `byo-settings` decides, and nobody else.
 
+Settings only shows what does something on the screen that its window is on (`devices.rs` there), so other pages and rows are
+there after it was handed over.
+
 To try it on a computer, `./run.sh --phone` opens a window with the size of one (`byo-compositor --size 390x844`), and
 `./run.sh --phone-and-desktop` one more for a desktop next to it. ⌃⇧F7 turns the phone, see [On its side](#on-its-side).
 

@@ -45,7 +45,7 @@ fn local(object: &Object) -> &str {
 
 /// Where apps show their sidebar on a phone, if there is one
 pub fn draw_tabs(settings: &Settings, page: &mut Page) {
-    if !devices::has_phone() {
+    if devices::on_desktop() {
         return;
     }
     card("sidebars", "Navigation", page, |page| {

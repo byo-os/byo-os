@@ -340,8 +340,8 @@ impl App {
     fn has(&self, page: &str) -> bool {
         match page {
             // Neither of them is there on a phone, nor the other way around.
-            pages::WORKSPACE | "dock" | "windows" | "pointer" if !devices::has_desktop() => false,
-            home::NAME => devices::has_phone(),
+            pages::WORKSPACE | "dock" | "windows" | "pointer" if devices::on_phone() => false,
+            home::NAME => devices::on_phone(),
             privacy::SANDBOXES => self.privacy.has_sandboxes(),
             writing::NAME => self.writing.is_there(),
             speech::NAME => self.speech.can_read(),
@@ -626,8 +626,14 @@ impl App {
             "windows" => windows::draw(self.themes.of(&self.look.props), &self.settings, page),
             pages::GENERAL | pages::WORKSPACE => self.draw_links(name, page),
             pages::KEYBOARD => {
-                keys::draw(&self.keys.props, page);
+                if devices::on_desktop() {
+                    keys::draw(&self.keys.props, page);
+                }
                 self.draw_links(name, page);
+                // Few phones have one, so what they always have comes first.
+                if devices::on_phone() {
+                    keys::draw(&self.keys.props, page);
+                }
             }
             pages::SCREEN_KEYS => home::draw_keyboard(&self.settings, page),
             pages::INPUT => {
@@ -666,14 +672,7 @@ impl App {
             }
             components::NAME => self.components.draw(page),
             "about" => about::draw(&self.facts, page),
-            "clock" => {
-                self.hardware.draw_clock(&self.settings, page);
-                if !devices::has_desktop() {
-                    parts::card("weeks", "", page, |page| {
-                        dock::draw_week("", &self.settings, page);
-                    });
-                }
-            }
+            "clock" => self.hardware.draw_clock(&self.settings, page),
             "region" => self.hardware.draw_region(&self.settings, page),
             pages::ACCESSIBILITY => {
                 system::draw_accessibility(&self.look.props, &self.keys.props, page);
@@ -1286,7 +1285,7 @@ impl App {
             self.defaults.refresh(&self.out);
         }
         if has_changed {
-            self.devices.tell(&self.look.props, WINDOW);
+            self.devices.tell(&self.look.props);
             let is_here = self.is_open && self.entered.page == components::NAME;
             let wanted = is_here.then(|| self.components.take_wanted()).flatten();
             self.draw();

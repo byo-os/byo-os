@@ -832,7 +832,7 @@ fn all_pages() {
     );
     for &(page, row, label, _) in &pages::SETTINGS {
         // Only a phone has it.
-        devices::set(page == home::NAME, page != home::NAME);
+        device::set(WINDOW, page == home::NAME);
         let found = Found {
             place: Place::page(page),
             row: Some(row),
@@ -849,7 +849,7 @@ fn all_pages() {
         });
         assert!(is_there, "{page} has no {row}");
     }
-    devices::set(false, true);
+    device::set(WINDOW, false);
     t.send(PERMISSIONS);
     let singles = t.0.singles().into_iter().map(|(place, _)| place);
     let named = PAGES.iter().map(|info| Place::page(info.name));
@@ -1211,7 +1211,6 @@ fn every_page_can_be_reached() {
         }
     }
     device::set(WINDOW, false);
-    devices::set(false, true);
 }
 
 #[test]
@@ -1608,4 +1607,48 @@ fn the_keyboard_on_the_screen() {
     has(&out, ".set set-keyboard-previews value=false");
     let out = t.send("!change 1 opt-keyboard-panel checked=true");
     has(&out, ".set set-keyboard-panel value=true");
+}
+
+#[test]
+fn a_phone_and_a_monitor_have_their_own_settings() {
+    let mut t = Test::with_settings();
+    t.send(
+        "+screen c:p main width=390 height=844 device=phone +screen c:m width=1920 height=1080
+         +desktop-theme s:theme-a theme=a name=Alpha dock-look=taskbar
+         @appearance s:look device=phone",
+    );
+    let has_page = |t: &Test, name: &str| t.0.pages().iter().any(|p| p.name == name);
+    let has_row = |t: &Test, page: &'static str, row: &'static str| {
+        let (place, label) = (Place::page(page), String::new());
+        t.0.is_there(&Found {
+            place,
+            row: Some(row),
+            label,
+        })
+    };
+    let desktop = [
+        ("clock", "panel-clock-date-r"),
+        ("capture", "capture-shadow-r"),
+        (pages::SCREEN_KEYS, "screen-panel-r"),
+        ("looks", "titlebars-r"),
+    ];
+    t.send("!configure 0 settings width=390 height=844 device=phone");
+    assert!(has_page(&t, home::NAME) && has_page(&t, "desktop"));
+    assert!(!has_page(&t, "pointer") && !has_page(&t, pages::WORKSPACE));
+    assert!(desktop.iter().all(|(page, row)| !has_row(&t, page, row)));
+    assert!(has_row(&t, programs::NAME, "sidebars-tabs-r"));
+
+    // The dock of the monitor stays as it is with another theme, but nobody is asked about it here.
+    let out = t.send("!press 0 theme-change !pointerdown 0 style-1");
+    has(&out, "theme=a dock-look=dock");
+    t.send("@appearance s:look theme=a dock-look=dock");
+    has_not(&t.send("!press 1 themes-done"), "+app-window match-ask");
+
+    // It is handed over to the monitor.
+    t.send("!configure 1 settings width=900 height=640");
+    assert!(!has_page(&t, home::NAME));
+    assert!(has_page(&t, "pointer") && has_page(&t, pages::WORKSPACE));
+    assert!(desktop.iter().all(|(page, row)| has_row(&t, page, row)));
+    assert!(!has_row(&t, programs::NAME, "sidebars-tabs-r"));
+    device::set(WINDOW, false);
 }

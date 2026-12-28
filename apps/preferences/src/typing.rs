@@ -6,6 +6,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
+use crate::devices;
 use crate::parts::{card, row, select, switch};
 use crate::undo::Value;
 
@@ -159,7 +160,7 @@ impl Typing {
                 });
             }
         });
-        if self.sources.len() > 1 {
+        if self.sources.len() > 1 && devices::on_desktop() {
             let footer = "⌃Space switches to the previous language, and ⌃⌥Space to the next one.";
             page.patch("form-group", "input", &[val("footer", footer)]);
         }

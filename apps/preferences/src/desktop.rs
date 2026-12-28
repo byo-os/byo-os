@@ -112,7 +112,7 @@ pub fn draw(settings: &Settings, web: &Wallpapers, page: &mut Page) {
             });
         }
     });
-    if !devices::has_desktop() {
+    if devices::on_phone() {
         // There are none on the home screen.
         return;
     }

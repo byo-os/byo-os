@@ -127,7 +127,7 @@ impl Info {
     /// Phones have a wallpaper, but no desktop.
     pub fn shown_title(&self) -> &'static str {
         match self.name {
-            "desktop" if !devices::has_desktop() => "Wallpaper",
+            "desktop" if devices::on_phone() => "Wallpaper",
             _ => self.title,
         }
     }
@@ -135,7 +135,7 @@ impl Info {
     pub fn parent(&self) -> Option<&'static Info> {
         // The others there aren't for phones, so a page for one alone would only be in the way.
         match self.parent {
-            WORKSPACE if !devices::has_desktop() => None,
+            WORKSPACE if devices::on_phone() => None,
             parent => find(parent),
         }
     }

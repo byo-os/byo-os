@@ -7,6 +7,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
+use crate::devices;
 use crate::hardware::{Hardware, local};
 use crate::parts::{
     button, card, icon, label, plain_row, row, row_with_icon, select, slider, switch,
@@ -81,17 +82,20 @@ impl Hardware {
                 });
             });
         }
-        card("clock-bar", "Menu bar clock", page, |page| {
-            for (name, label) in [
-                ("panel-clock-weekday", "Show day of the week"),
-                ("panel-clock-date", "Show date"),
-                ("panel-clock-seconds", "Show seconds"),
-            ] {
-                row(&format!("{name}-r"), label, "", page, |page| {
-                    switch(&format!("opt-{name}"), settings.is(name), page);
-                });
-            }
-        });
+        // The status bar of a phone only has the time.
+        if devices::on_desktop() {
+            card("clock-bar", "Menu bar clock", page, |page| {
+                for (name, label) in [
+                    ("panel-clock-weekday", "Show day of the week"),
+                    ("panel-clock-date", "Show date"),
+                    ("panel-clock-seconds", "Show seconds"),
+                ] {
+                    row(&format!("{name}-r"), label, "", page, |page| {
+                        switch(&format!("opt-{name}"), settings.is(name), page);
+                    });
+                }
+            });
+        }
         card("clock-formats", "Formats", page, |page| {
             let options = "auto=Based on region\n24=24-hour\n12=12-hour";
             setting(
@@ -456,7 +460,7 @@ fn choose(id: &str, filters: &str, out: &SharedOut) {
 pub fn draw_accessibility(look: &[Prop], keys: &[Prop], page: &mut Page) {
     looks::reading(look, page);
     card("access-input", "Input", page, |page| {
-        if get(look, "pointer-theme") != Some("system") {
+        if devices::on_desktop() && get(look, "pointer-theme") != Some("system") {
             let now = get(look, "pointer-size").and_then(|s| s.parse().ok());
             let now = now.unwrap_or(1.0);
             row(

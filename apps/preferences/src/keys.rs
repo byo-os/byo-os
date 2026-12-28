@@ -5,10 +5,16 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
+use crate::devices;
 use crate::parts::{card, row, select, switch};
 
 pub fn draw(keys: &[Prop], page: &mut Page) {
-    card("typing", "", page, |page| {
+    // On a phone, that is only about one that is connected.
+    let title = match devices::on_phone() {
+        true => "Hardware keyboard",
+        false => "",
+    };
+    card("typing", title, page, |page| {
         let style = get(keys, "style").unwrap_or("pc");
         let note = match style {
             "mac" => "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps",
