@@ -342,6 +342,46 @@ mod tests {
     }
 
     #[test]
+    fn what_it_has_started_can_keep_the_terminal_open() {
+        let (mut console, theirs) = Console::open(false).unwrap();
+        let end = || std::process::Stdio::from(theirs.try_clone().unwrap());
+        // `sleep` has the terminal for a lot longer than the program runs.
+        let mut program = std::process::Command::new("sh")
+            .args(["-c", "sleep 5 & echo last; exit 0"])
+            .stdin(end())
+            .stdout(end())
+            .stderr(end())
+            .spawn()
+            .unwrap();
+        drop(theirs);
+        let (tell, mut told) = tokio::sync::mpsc::channel(16);
+        let id = ProcessId(1);
+        // It has ended before anyone reads what it wrote.
+        program.wait().unwrap();
+        let began = std::time::Instant::now();
+        console.run(id, None, tell.clone());
+        console.end("done".into());
+        console.wait_for_rest(id, tell);
+        console.wait(0, 0);
+        let (mut written, mut seq) = (Vec::new(), 0);
+        loop {
+            let Some((_, props)) = console.answers().pop() else {
+                console.add(told.blocking_recv().unwrap().1);
+                continue;
+            };
+            if text(&props, "ended") == "done" {
+                break;
+            }
+            written.extend(BASE64.decode(text(&props, "data")).unwrap());
+            seq += 1;
+            console.wait(seq, text(&props, "next").parse().unwrap());
+        }
+        assert_eq!(String::from_utf8(written).unwrap(), "last\r\n");
+        // Nobody has to wait for `sleep`.
+        assert!(began.elapsed() < std::time::Duration::from_secs(4));
+    }
+
+    #[test]
     fn the_log_has_only_text() {
         let mut plain = Plain::default();
         let data = "a\x1b[31mb\x1b[0m\r\n\x1b]0;title\x07c\x1b_B+view x\x1b\\d\x1b(Bé\x08\x1b";

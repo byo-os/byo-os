@@ -29,6 +29,8 @@ impl Console {
 
     pub fn end(&mut self, _how: String) {}
 
+    pub fn wait_for_rest(&self, _id: ProcessId, _tell: Sender<Told>) {}
+
     pub fn trace(&mut self, _id: ProcessId, _tell: Sender<Told>) {}
 
     pub fn wait(&mut self, _seq: u64, _from: u64) {}
