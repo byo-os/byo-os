@@ -107,6 +107,8 @@ struct Last {
     windows: Vec<(Entity, UVec2, f32)>,
     /// When something was left out since then for the first time.
     skipped: Option<Instant>,
+    /// The last frame was only drawn because of that.
+    is_corrected: bool,
     /// Components that can't be seen.
     ignored: HashSet<ComponentId>,
     keeper: Keeper,
@@ -124,7 +126,7 @@ impl Last {
         changes.is_all |= is_wanted || has_other_window;
         let is_new = has_other_picture || changes.is_all || !changes.entities.is_empty();
         // Whoever has a copy of a screen may need one now, even if nothing is new.
-        let is_copied = screens::is_due(world, is_new || is_late);
+        let (is_copied, has_copy) = screens::is_due(world, is_new || is_late);
         let is_asked_for = is_asked_for(world);
         if is_new || is_late || is_copied || is_asked_for {
             changes.is_all |= is_asked_for || has_screenshots(world);
@@ -132,6 +134,7 @@ impl Last {
             self.keeper.note(world, changes, self.tick);
             self.tick = Some(world.change_tick());
             self.skipped = None;
+            self.is_corrected = is_late && !is_new;
             let now = crate::frame::now();
             world.resource_mut::<Drawn>().last = now;
             if is_new {
@@ -147,7 +150,8 @@ impl Last {
             }
             return true;
         }
-        if self.skipped.is_none() {
+        // A copy of the frame that has corrected everything is no reason for another one, or that would never end.
+        if self.skipped.is_none() && !(self.is_corrected && has_copy) {
             self.skipped = Some(now);
             wake_later(world);
         }

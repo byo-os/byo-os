@@ -6,7 +6,7 @@
 //! and sends `!frame`. Nothing else happens before the program has answered, so a slow one only
 //! gets fewer pictures, and nothing here has to wait for it.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::{self, Seek, SeekFrom, Write};
 use std::sync::atomic::{AtomicU8, Ordering};
@@ -201,16 +201,17 @@ fn tell_all(
 }
 
 /// Before a frame may be left out: whether someone needs a picture of it. If `is_new`, it looks
-/// different from the last one.
-pub fn is_due(world: &mut World, is_new: bool) -> bool {
+/// different from the last one. Also whether a picture was finished, which is no news by itself.
+pub fn is_due(world: &mut World, is_new: bool) -> (bool, bool) {
     let Some(mut outputs) = world.get_resource_mut::<Outputs>() else {
-        return false;
+        return (false, false);
     };
     let outputs = outputs.bypass_change_detection();
     if outputs.states.is_empty() {
-        return false;
+        return (false, false);
     }
     let done = std::mem::take(&mut lock(&outputs.shared).done);
+    let has_done = !done.is_empty();
     for (entity, has_failed) in done {
         if let Some(state) = outputs.states.get_mut(&entity) {
             state.is_busy = false;
@@ -221,7 +222,7 @@ pub fn is_due(world: &mut World, is_new: bool) -> bool {
         state.is_stale |= is_new;
     }
     // Bevy would keep the system in an entity, which changes each time.
-    world.resource_scope(|world, mut taker: Mut<Taker>| {
+    let is_due = world.resource_scope(|world, mut taker: Mut<Taker>| {
         let taker = &mut taker.bypass_change_detection().0;
         let state = taker.get_or_insert_with(|| SystemState::new(world));
         match state.get_mut(world) {
@@ -231,7 +232,8 @@ pub fn is_due(world: &mut World, is_new: bool) -> bool {
                 false
             }
         }
-    })
+    });
+    (is_due, has_done)
 }
 
 #[derive(Resource, Default)]
@@ -462,10 +464,14 @@ fn start(shared: Arc<Mutex<Shared>>) -> Option<Sender<Work>> {
     let (sender, work) = channel::<Work>();
     let run = move || {
         let mut memory: HashMap<Entity, Memory> = HashMap::new();
+        let mut gone: HashSet<Entity> = HashSet::new();
         for work in work {
             let picture = match work {
+                // The renderer still had it.
+                Work::Picture(picture) if gone.contains(&picture.taken.entity) => continue,
                 Work::Picture(picture) => picture,
                 Work::Forget(entity) => {
+                    gone.insert(entity);
                     memory.remove(&entity);
                     lock(&shared).sent.retain(|_, e| *e != entity);
                     continue;

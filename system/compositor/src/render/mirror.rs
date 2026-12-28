@@ -179,8 +179,9 @@ pub fn arrange(
             fit,
             parts: parts(&fit, place, &secrets.rects(Some(mirror.target))),
         };
-        resize(&mut images, &mirror.image, size.as_uvec2(), FORMAT);
-        if mirror.cut.as_ref() != Some(&cut) {
+        // There is nothing in a new one yet.
+        let is_other = resize(&mut images, &mirror.image, size.as_uvec2(), FORMAT);
+        if is_other || mirror.cut.as_ref() != Some(&cut) {
             mirror.cut = Some(cut);
         }
     }
