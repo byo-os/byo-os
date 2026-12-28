@@ -19,13 +19,14 @@ use std::time::{Duration, Instant};
 
 use byo::protocol::RequestKind;
 use byo::{Command, Prop, mime};
+use byo_kit::floating::{self, Rect};
 use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
-use byo_kit::props::{get, has, number};
+use byo_kit::props::{get, has};
 
 use crate::data::{DATA, Item, LAST, codes, from_codes};
-use crate::picker::{COLUMNS, Picker, REFRESH, ROWS, Rect};
+use crate::picker::{COLUMNS, Picker, REFRESH, ROWS};
 use crate::used::Used;
 use crate::view::{Settings, Told, View};
 
@@ -37,8 +38,8 @@ const SELF: &str = "characters";
 
 const TEXT: [&str; 2] = ["text/plain;charset=utf-8", "text/plain"];
 
-/// In front of windows and panels, but behind menus and the candidates of input methods
-const ORDER: &str = "890000";
+/// One that was moved doesn't follow the caret any more, so there is nothing to look at.
+const LONG: Duration = Duration::from_secs(3600);
 
 /// Whose part something is
 #[derive(Clone, PartialEq)]
@@ -79,7 +80,6 @@ struct Characters {
     /// What is dragged
     drags: HashMap<String, String>,
     pickers: Vec<Picker>,
-    screen: (f64, f64),
     now: Instant,
 }
 
@@ -127,7 +127,6 @@ impl Characters {
             clips: HashMap::new(),
             drags: HashMap::new(),
             pickers: Vec::new(),
-            screen: (1280.0, 800.0),
             now: Instant::now(),
         }
     }
@@ -139,7 +138,6 @@ impl Characters {
             em.handle_many(&messages.each_ref().map(String::as_str))?;
             em.observe_many(&["clipboard", "key-bindings"])
         });
-        let all = "absolute left-0 top-0 w-full h-full pointer-events-none";
         self.page(|page| {
             page.put(SELF, SELF, &[val("version", "0")]);
             page.put(
@@ -147,14 +145,6 @@ impl Characters {
                 "pick",
                 &[val("keys", keys(KeyStyle::default()))],
             );
-            // Only there to know how large the screen is
-            let screen = [
-                val("order", "-1000"),
-                val("class", all),
-                val("events", "resize"),
-            ];
-            page.put("view", "screen", &screen);
-            page.put("view", "all", &[val("order", ORDER), val("class", all)]);
         });
     }
 
@@ -521,26 +511,35 @@ impl Characters {
         self.page(|page| {
             page.remove("ime", &picker.id("ime"));
             if picker.is_open {
-                page.remove("view", &picker.root());
+                page.remove(floating::KIND, &picker.root());
             }
         });
     }
 
     /// What the input method gets to know. It leaves all keys to others.
     fn ime_event(&mut self, number: u64, kind: &str, props: &[Prop]) {
+        // How the text daemon calls the parts of a field in the picker
+        let own = format!("{}_-k{number}-", self.client.replace('_', "__"));
         let Some(picker) = self.picker(number) else {
             return;
         };
         let target = get(props, "target").unwrap_or_default();
+        // Later, it is the field for the search.
+        let is_other = !picker.is_open || (picker.is_pinned && !target.contains(&own));
         match kind {
-            // Later, it is the field for the search.
-            "focus" if !picker.is_open && !target.is_empty() => {
+            "focus" if is_other && !target.is_empty() => {
                 if get(props, "purpose") == Some("password") {
                     return;
                 }
                 // There can be several, one over the other. The last one has the keys.
                 picker.target = Some(target.to_owned());
-                self.find_caret(number);
+                if !picker.is_open {
+                    self.find_caret(number);
+                }
+            }
+            // One that was moved waits for the next field.
+            "blur" if picker.is_pinned && picker.target.as_deref() == Some(target) => {
+                picker.target = None;
             }
             "blur" if picker.target.as_deref() == Some(target) => self.close(number),
             _ => {}
@@ -577,18 +576,12 @@ impl Characters {
                 }
             }
             Asked::Caret(number) | Asked::Bottom(number) => {
-                let side = |name| byo_kit::props::number(props, name);
-                let rect = side("x").zip(side("y")).map(|(x, y)| Rect {
-                    x,
-                    y,
-                    w: side("width").unwrap_or(0.0),
-                    h: side("height").unwrap_or(0.0),
-                });
+                let rect = Rect::measured(props);
                 let rect = rect.map(|r| match asked {
                     // Above the last lines of it
-                    Asked::Bottom(_) if r.h > 60.0 => Rect {
-                        y: r.y + r.h - 40.0,
-                        h: 0.0,
+                    Asked::Bottom(_) if r.height > 60.0 => Rect {
+                        y: r.y + r.height - 40.0,
+                        height: 0.0,
                         ..r
                     },
                     _ => r,
@@ -599,7 +592,6 @@ impl Characters {
     }
 
     fn found_caret(&mut self, number: u64, rect: Option<Rect>) {
-        let screen = self.screen;
         let Some(picker) = self.picker(number) else {
             return;
         };
@@ -609,7 +601,7 @@ impl Characters {
             self.open(number);
         } else if has_moved {
             let mut page = Page::new(());
-            picker.move_to(screen, &mut page);
+            picker.move_along(&mut page);
             page.send(&self.out);
         }
     }
@@ -620,7 +612,7 @@ impl Characters {
         };
         let mut page = Page::new(());
         picker.next = self.now + REFRESH;
-        picker.open(&self.used, self.screen, &mut page);
+        picker.open(&self.used, &mut page);
         page.send(&self.out);
         let mut page = Page::new(());
         picker.view.scroll(&mut page);
@@ -673,10 +665,12 @@ impl Characters {
             // It isn't a character.
             return;
         }
+        // One that was moved is there for more than one of them.
+        let stays = goes_on || picker.is_pinned;
         let props = [val("text", &*text), val("seat", &*picker.seat)];
         self.page(|page| page.message("text", &target, &props));
         self.note(&text);
-        match goes_on {
+        match stays {
             true => self.focus_field(number),
             false => self.close(number),
         }
@@ -712,6 +706,7 @@ impl Characters {
                 self.ime_event(number, kind, props);
                 return false;
             }
+            ("panel", "keydown") => return self.picker_key(number, props),
             ("find", "input") => {
                 let text = get(props, "value").unwrap_or_default();
                 self.set_field(number, text);
@@ -719,8 +714,6 @@ impl Characters {
                     self.show(number, None, text);
                 }
             }
-            // Nothing below it should get that.
-            ("panel", "pointerdown") => {}
             ("app", "press") => {
                 let item = self.picker(number).and_then(|p| p.view.current());
                 let text = item.map(|i| DATA.text(i, self.used.tone));
@@ -789,24 +782,14 @@ impl Characters {
                 (false, true) => self.open(number),
                 (true, _) => {
                     if let Some(picker) = self.picker(number) {
-                        picker.next = now + REFRESH;
-                        if !picker.is_asking {
+                        picker.next = now + if picker.is_pinned { LONG } else { REFRESH };
+                        if !picker.is_asking && !picker.is_pinned {
                             self.find_caret(number);
                         }
                     }
                 }
             }
         }
-    }
-
-    fn resized(&mut self, props: &[Prop]) {
-        let side = |name| number(props, name).unwrap_or(0.0);
-        self.screen = (side("width"), side("height"));
-        let mut page = Page::new(());
-        for picker in self.pickers.iter().filter(|p| p.is_open) {
-            picker.move_to(self.screen, &mut page);
-        }
-        page.send(&self.out);
     }
 
     // -- Commands -------------------------------------------------------------
@@ -817,7 +800,6 @@ impl Characters {
         match (id, kind) {
             // Whether this still runs
             (_, "ping") => return true,
-            ("screen", "resize") => self.resized(props),
             ("pick", "activate") => self.toggle(get(props, "seat").unwrap_or_default()),
             _ if self.drags.contains_key(id) => {
                 // Whoever has taken it says when they have it.
@@ -828,9 +810,12 @@ impl Characters {
             _ => {
                 if let Some(number) = id.strip_prefix('k').and_then(|n| n.parse().ok()) {
                     match kind {
-                        "keydown" => return self.picker_key(number, props),
-                        // Next to it
-                        "pointerdown" => self.close(number),
+                        "close" => self.close(number),
+                        "moved" => {
+                            if let Some(picker) = self.picker(number) {
+                                picker.is_pinned = true;
+                            }
+                        }
                         _ => return false,
                     }
                     return true;

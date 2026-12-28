@@ -171,7 +171,6 @@ fn windows_get_smaller_below_the_pointer() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300 x=100 y=136");
     t.pointer("dblclick", "app_-a-bar", 150, 110);
-    t.send(".measure 1 error=unknown");
     assert_eq!(t.window("a").mode, Mode::Maximized);
     t.open("a", "width=1000 height=764 x=100 y=136");
     t.later(1000);
@@ -568,9 +567,11 @@ fn controls_over_the_content() {
     // They grow while the pointer is there.
     let out = t.send("!pointerenter 0 app_-a-buttons seat=c:s");
     has(&out, "skin-window-tray ");
-    has(&out, "border-[#00e600]/100 ");
+    let sign =
+        |alpha| format!("dark:bg-[#00e600]/{alpha} light:bg-[#00a82d]/{alpha} transition-colors");
+    has(&out, &sign(100));
     let out = t.send("!pointerleave 0 app_-a-buttons seat=c:s");
-    has(&out, "border-[#00e600]/0");
+    has(&out, &sign(0));
     has(
         &t.pointer("click", "app_-a-close", 480, 120),
         "!close 0 app:a",
@@ -606,11 +607,7 @@ fn controls_over_the_content() {
     dblclick(&mut t);
     assert_eq!(t.window("a").mode, Mode::Floating);
     t.pointer("click", "app_-a-content", 150, 130);
-    has(&dblclick(&mut t), "?measure 1 ");
-    has(
-        &t.send(".measure 1 error=unknown"),
-        "mode=maximized safe-area=",
-    );
+    has(&dblclick(&mut t), "mode=maximized safe-area=");
     let out = t.send(".fullscreen app:a");
     has(&out, "safe-area=\"0 0 0 0\" safe-corners=\"0 0 0 0\"");
 }
@@ -674,7 +671,11 @@ fn a_title_bar_in_the_full_screen() {
     t.send("+reserve panel:space top=32");
     t.open("a", "width=400 height=300 title=A");
     t.open("b", "width=400 height=300 title=B decorations=overlay");
+    // A theme can want a title bar for windows with a toolbar at the top, too.
     for (name, look) in [("a", ""), ("b", "decorations=overlay")] {
+        if name == "b" {
+            t.send("+appearance settings:look titlebars=always");
+        }
         t.send(&format!(".fullscreen app:{name}"));
         t.open(name, &format!("width=1000 height=800 {look}"));
         let out = t.send("@reserve panel:space over=32");
@@ -696,6 +697,69 @@ fn a_title_bar_in_the_full_screen() {
         t.send(&format!(".unfullscreen app:{name}"));
         t.open(name, &format!("width=400 height=300 {look}"));
     }
+}
+
+/// A window with a toolbar at the top gets no title bar on top of that, but goes down with all that is in it.
+#[test]
+fn the_menu_bar_pushes_toolbars_down() {
+    let mut t = Test::new();
+    let look = "decorations=overlay bar-height=44";
+    t.send("+reserve panel:space top=32");
+    t.open("a", &format!("width=400 height=300 {look}"));
+    let floating = t.window("a").covered();
+    t.send(".fullscreen app:a");
+    t.open("a", &format!("width=1000 height=800 {look}"));
+    assert_eq!(t.window("a").covered().top, 0.0);
+    let out = t.send("@reserve panel:space over=32");
+    assert!(!out.contains("fullbar"), "{out}");
+    has(&out, "translate-y-[32px]");
+    has(&out, "overflow-clip");
+    has(&out, "opacity-100");
+    // Its size stays, but it hears what will be covered.
+    let told = out.split("!configure").nth(1).expect("it is told");
+    let told = told.split('\x1b').next().unwrap();
+    assert!(
+        !told.contains(" width=") && !told.contains(" height="),
+        "{told}"
+    );
+    has(told, "y=32 ");
+    has(told, "safe-area=\"44 0 0 0\"");
+
+    // The toolbar makes room bit by bit.
+    let left = |t: &Test| t.window("a").covered().left;
+    has(&t.later(60), "safe-corners=");
+    assert!(left(&t) > 0.0 && left(&t) < floating.left);
+    t.later(300);
+    assert_eq!(t.window("a").covered(), floating);
+
+    // The menu bar stays while the pointer is at the toolbar, which can't be dragged.
+    let at = |t: &mut Test, y: i32| t.pointer("pointermove", "app_-a-root", 500, y);
+    has(&at(&mut t, 70), "title-bar-used");
+    let out = at(&mut t, 74);
+    assert!(!out.contains("+window-manager"), "{out}");
+    t.pointer("pointerdown", "app_-a-content", 500, 60);
+    assert!(!t.window("a").is_grabbed);
+    let out = at(&mut t, 90);
+    has(&out, "+window-manager manager");
+    assert!(!out.contains("title-bar-used"), "{out}");
+
+    let out = t.send("@reserve panel:space ~over");
+    has(&out, "translate-y-[0px]");
+    has(&out, "opacity-0");
+    // The buttons are there until they have faded.
+    assert!(t.window("a").around_buttons() > 0.0);
+    has(&t.later(300), "safe-corners=\"0 0 0 0\"");
+    assert_eq!(t.window("a").around_buttons(), 0.0);
+    assert!(!t.window("a").has_room());
+
+    // The button leaves the full screen, and nothing is left of it.
+    t.send("@reserve panel:space over=32");
+    t.later(300);
+    let (_, mode) = t.press_size("a", "");
+    assert_eq!(mode, Mode::Floating);
+    let out = t.open("a", &format!("width=400 height=300 {look}"));
+    assert!(!out.contains("translate-y-["), "{out}");
+    assert_eq!(t.window("a").covered(), floating);
 }
 
 /// What is minimized goes to the dock.
@@ -895,6 +959,20 @@ fn windows_come_out_of_what_was_opened() {
     t.send(opened);
     t.0.expect_window(&[], Instant::now() + Duration::from_secs(3));
     let out = t.open("late", "width=400 height=300 path=/tmp/a.png");
+    assert!(!out.contains("opacity=0"), "{out}");
+}
+
+#[test]
+fn windows_come_out_of_tabs() {
+    let mut t = Test::new();
+    t.send(".opens manager client=app from=\"10 20 320 240\"");
+    // It doesn't matter which file is in it.
+    let out = t.open("a", "width=400 height=364 x=300 y=200 path=/tmp/a.png");
+    has(&out, "opacity=0");
+    has(&t.later(60), "scale=1.0000 opacity=1");
+    // Not for others
+    t.send(".opens manager client=other from=\"10 20 320 240\"");
+    let out = t.open("b", "width=400 height=300");
     assert!(!out.contains("opacity=0"), "{out}");
 }
 
@@ -1271,11 +1349,12 @@ fn messages_for_all_windows() {
     let out = press(&mut t, "bar");
     has(&out, "window-menu-close");
     has(&out, "window-menu-maximize");
-    // What the buttons do isn't in their menu.
+    // What the buttons do isn't in their menu, but the full screen is.
     let out = press(&mut t, "maximize");
     has(&out, "+popup window-menu at=app_-a-maximize");
     has(&out, "window-menu-fullscreen");
-    for name in ["close", "minimize", "maximize"] {
+    has(&out, "window-menu-maximize");
+    for name in ["close", "minimize"] {
         assert!(!out.contains(&format!("window-menu-{name}")), "{out}");
     }
     // They stay open below it, although the pointer isn't at them any more.
@@ -1299,6 +1378,7 @@ fn messages_for_all_windows() {
 #[test]
 fn a_press_on_the_button_counts_although_its_menu_is_open() {
     let mut t = Test::new();
+    t.send("+appearance settings:look window-zoom=fit");
     t.open("a", "width=400 height=300 x=100 y=200");
     t.pointer("pointerenter", "app_-a-maximize", 300, 170);
     has(&t.later(1100), "+popup window-menu ");
@@ -2358,6 +2438,149 @@ fn zoom_fits_a_window_to_its_content() {
     assert_eq!(t.window("a").mode, Mode::Maximized);
 }
 
+impl Test {
+    /// Presses the button for the size of a window, or with Alt.
+    fn press_size(&mut self, name: &str, more: &str) -> (String, Mode) {
+        let out = self.send(&format!(
+            "!click 0 app_-{name}-maximize client-x=0 client-y=0 button=0 {more} seat=c:s"
+        ));
+        (out, self.window(name).mode)
+    }
+}
+
+#[test]
+fn what_the_button_for_the_size_does() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 title=A");
+    // Without anything that says something else, it is the full screen, in a space for itself.
+    let desktop = t.0.spaces.current;
+    let (out, mode) = t.press_size("a", "");
+    assert_eq!(mode, Mode::Fullscreen);
+    has(&out, "mode=fullscreen");
+    assert_ne!(t.0.spaces.current, desktop);
+    // The same button goes back.
+    assert_eq!(t.press_size("a", "").1, Mode::Floating);
+    assert_eq!(t.0.spaces.current, desktop);
+    // With Alt, it does something else.
+    assert_eq!(t.press_size("a", "mod-alt").1, Mode::Maximized);
+    // It goes back to that from the full screen.
+    assert_eq!(t.press_size("a", "").1, Mode::Fullscreen);
+    assert_eq!(t.press_size("a", "mod-alt").1, Mode::Maximized);
+    assert_eq!(t.press_size("a", "mod-alt").1, Mode::Floating);
+    // Two clicks on the title maximize the window.
+    t.pointer("dblclick", "app_-a-bar", 150, 110);
+    assert_eq!(t.window("a").mode, Mode::Maximized);
+    t.pointer("dblclick", "app_-a-bar", 150, 10);
+    assert_eq!(t.window("a").mode, Mode::Floating);
+
+    t.send("+appearance settings:look window-zoom=fill");
+    has(&t.press_size("a", "mod-alt").0, "?measure 1 ");
+    assert_eq!(t.press_size("a", "").1, Mode::Maximized);
+    assert_eq!(t.press_size("a", "").1, Mode::Floating);
+    t.send("+appearance settings:look window-zoom=fit");
+    has(&t.press_size("a", "").0, "?measure 2 ");
+    has(
+        &t.pointer("dblclick", "app_-a-bar", 150, 110),
+        "?measure 3 ",
+    );
+    assert_eq!(t.press_size("a", "mod-alt").1, Mode::Maximized);
+}
+
+#[test]
+fn windows_that_arent_for_the_full_screen() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 title=A");
+    // It belongs to the other one, and stays with it.
+    t.open("b", "width=300 height=200 parent=a");
+    assert_eq!(t.press_size("b", "").1, Mode::Maximized);
+    // It can't get larger than this.
+    t.open("c", "width=300 height=200 max-width=500 max-height=400");
+    has(&t.press_size("c", "").0, "?measure 1 ");
+    // There is no button, and two clicks do nothing.
+    let out = t.open("d", "width=300 height=200 fixed");
+    assert!(!out.contains("app_-d-maximize"), "{out}");
+    t.pointer("dblclick", "app_-d-bar", 150, 110);
+    assert_eq!(t.window("d").mode, Mode::Floating);
+}
+
+#[test]
+fn the_sign_for_the_full_screen() {
+    let mut t = Test::new();
+    // A ring, and the lines of two arrows
+    let has_arrows = |out: &str| {
+        let shown =
+            |name: &str| !out.contains(&format!("+view app_-a-maximize{name} class=hidden"));
+        assert!(out.contains("+view app_-a-maximizeg "), "{out}");
+        assert_ne!(shown("a"), shown("g"), "{out}");
+        shown("g")
+    };
+    assert!(has_arrows(&t.open("a", "width=400 height=300")));
+    let out = t.send("+appearance settings:look window-zoom=fill");
+    assert!(!has_arrows(&out));
+    let out = t.send("+appearance settings:look window-zoom=fit");
+    assert!(!has_arrows(&out));
+    // Whatever it does otherwise, it leaves the full screen.
+    t.send(".fullscreen app:a");
+    assert!(has_arrows(&t.send("+reserve panel:space top=32 over=32")));
+}
+
+/// A taskbar has all that a panel would, so nothing at the top brings the title bar.
+#[test]
+fn a_title_bar_in_the_full_screen_without_a_panel() {
+    let mut t = Test::new();
+    t.send("+reserve panel:space side=top");
+    t.open("a", "width=400 height=300 title=A decorations=overlay");
+    let out = t.send(".fullscreen app:a");
+    let space = t.0.spaces.current;
+    let edge = format!("full-edge-{space}");
+    has(&out, &format!("+view {edge} "));
+    t.open("a", "width=1000 height=800 decorations=overlay");
+
+    // Whoever only passes there doesn't want it.
+    t.pointer("pointerenter", &edge, 500, 1);
+    t.pointer("pointerleave", &edge, 500, 9);
+    assert!(!t.later(300).contains("fullbar"));
+    t.pointer("pointerenter", &edge, 500, 1);
+    let out = t.later(300);
+    has(&out, "+view app_-a-fullbar ");
+    has(&out, "top=0 height=36");
+    has(&out, "+view app_-a-buttons ");
+    has(&out, &format!("-view {edge}"));
+    // It stays while the pointer is there.
+    t.pointer("pointerenter", "app_-a-fullbar", 500, 9);
+    assert!(!t.later(5000).contains("-view app_-a-fullbar"));
+    t.pointer("pointerleave", "app_-a-fullbar", 500, 90);
+    let out = t.later(10_000);
+    has(&out, "-view app_-a-fullbar");
+    has(&out, &format!("+view {edge} "));
+
+    // A finger doesn't wait, and the button leaves the full screen.
+    let out = t.pointer("pointerdown", &edge, 500, 1);
+    has(&out, "+view app_-a-fullbar ");
+    let (out, mode) = t.press_size("a", "");
+    assert_eq!(mode, Mode::Floating);
+    has(&out, "-view app_-a-fullbar");
+    assert!(!out.contains(&format!("+view {edge}")), "{out}");
+    has(&t.send(".fullscreen app:a"), "+view full-edge-");
+    has(&t.send(".unfullscreen app:a"), "-view full-edge-");
+}
+
+#[test]
+fn keys_for_the_full_screen() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.send(".maximize app:a");
+    let press = |t: &mut Test| {
+        t.send("!keydown 0 app_-a-root key=f code=KeyF mod-ctrl mod-meta seat=c:s");
+        t.window("a").mode
+    };
+    for style in ["mac", "pc"] {
+        t.send(&format!("+key-bindings settings:keys style={style}"));
+        assert_eq!(press(&mut t), Mode::Fullscreen);
+        assert_eq!(press(&mut t), Mode::Maximized);
+    }
+}
+
 const TABS: &str = "titlebars=always window-signs=boxes window-buttons=split-zoom titlebar-shape=tab \
     titlebar-height=24 window-frame-width=5";
 
@@ -2859,5 +3082,7 @@ fn screens_show_their_numbers() {
     has(&out, "-view identify2");
 }
 
+/// Small panels next to something
+mod panels;
 /// Windows on a phone
 mod phone;

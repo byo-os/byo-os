@@ -5,31 +5,25 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_clipboard::look::{self, Content};
 use byo_clipboard::row::Row;
-use byo_kit::out::{flag, val};
+use byo_kit::floating::{self, Floating, Rect};
+use byo_kit::out::val;
 use byo_kit::page::{Page, Part, Parts, flag_if};
 
 /// How long to wait for someone to say where the caret is
 pub const PATIENCE: Duration = Duration::from_millis(300);
 
-const SIZE: (f64, f64) = (660.0, 400.0);
+const SIZE: (f64, f64) = (660.0, 394.0);
 
 /// What a picture has in it
 const SPACE: (f64, f64) = (320.0, 230.0);
-
-/// How close to the edges of the screen it may be, and to the caret
-const EDGE: f64 = 8.0;
-const GAP: f64 = 6.0;
-
-/// Below the menu bar
-const TOP: f64 = 40.0;
 
 /// How many can be seen below each other
 pub const SCREENFUL: usize = 6;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Anchor {
-    /// Where someone types: left, top and height
-    Caret(f64, f64, f64),
+    /// Where someone types
+    Caret(Rect),
     /// The menu bar, which someone has clicked
     Bar,
     Middle,
@@ -42,6 +36,8 @@ pub struct Picker {
     pub target: Option<String>,
     pub anchor: Anchor,
     pub is_open: bool,
+    /// Someone has moved it, so it stays there until they close it or choose something.
+    pub is_pinned: bool,
     /// When to stop waiting
     pub until: Instant,
     pub text: String,
@@ -55,31 +51,6 @@ pub struct Picker {
     listed: Option<(usize, usize)>,
 }
 
-/// Below the caret, or above it if there is more space
-fn place(anchor: Anchor, screen: (f64, f64)) -> [f64; 4] {
-    let width = SIZE.0.min(screen.0 - 2.0 * EDGE).max(280.0);
-    let height = SIZE.1.min(screen.1 - 2.0 * EDGE).max(200.0);
-    let inside = |at: f64, size: f64, all: f64| at.min(all - EDGE - size).max(EDGE);
-    let (x, y) = match anchor {
-        Anchor::Bar => (screen.0, TOP),
-        Anchor::Middle => ((screen.0 - width) / 2.0, (screen.1 - height) / 2.0),
-        Anchor::Caret(x, y, h) => {
-            let below = y + h + GAP;
-            let space = screen.1 - EDGE - below;
-            match space < height && y - GAP - EDGE > space {
-                true => (x, y - GAP - height),
-                false => (x, below),
-            }
-        }
-    };
-    [
-        inside(x, width, screen.0),
-        inside(y, height, screen.1),
-        width,
-        height,
-    ]
-}
-
 impl Picker {
     pub fn new(number: u64, seat: String, anchor: Anchor, now: Instant) -> Self {
         Self {
@@ -88,6 +59,7 @@ impl Picker {
             target: None,
             anchor,
             is_open: false,
+            is_pinned: false,
             until: now + PATIENCE,
             text: String::new(),
             rows: Vec::new(),
@@ -127,34 +99,28 @@ impl Picker {
         !self.rows.is_empty()
     }
 
-    fn panel(&self, screen: (f64, f64)) -> [Prop; 2] {
-        let [x, y, width, height] = place(self.anchor, screen);
-        let class = format!(
-            "absolute left-[{x:.0}px] top-[{y:.0}px] w-[{width:.0}px] h-[{height:.0}px] flex-col gap-2 \
-             p-2.5 rounded-menu border border-line-faint bg-raised shadow-xl pointer-events-auto"
-        );
-        // What is below it shouldn't get that.
-        [val("class", class), val("events", "pointerdown")]
-    }
-
-    pub fn move_to(&self, screen: (f64, f64), page: &mut Page) {
-        page.patch("view", &self.id("panel"), &self.panel(screen));
-    }
-
-    pub fn open(&mut self, screen: (f64, f64), page: &mut Page) {
+    pub fn open(&mut self, page: &mut Page) {
         self.is_open = true;
-        let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
-        let root = [
-            val("class", class),
-            // Before the field gets them
-            val("events", "keydown capture, pointerdown"),
-            flag("focus-over"),
-        ];
-        page.patch_with("view", "all", |page| {
-            page.put_with("view", &self.root(), &root, |page| {
-                page.put_with("view", &self.id("panel"), &self.panel(screen), |page| {
-                    self.frame(page);
-                });
+        let (anchor, place) = match self.anchor {
+            Anchor::Caret(caret) => (Some(caret), ""),
+            Anchor::Bar => (None, "top-right"),
+            Anchor::Middle => (None, "middle"),
+        };
+        let place = Floating {
+            title: "Clipboard History",
+            width: SIZE.0,
+            height: Some(SIZE.1),
+            anchor,
+            place,
+            is_transient: true,
+            ..Floating::default()
+        };
+        let class = format!("{} gap-2 px-2.5 pt-1 pb-2.5", floating::CONTENT);
+        // Before the field gets them
+        let content = [val("class", class), val("events", "keydown capture")];
+        page.put_with(floating::KIND, &self.root(), &place.props(), |page| {
+            page.put_with("view", &self.id("panel"), &content, |page| {
+                self.frame(page);
             });
         });
     }
@@ -281,21 +247,6 @@ impl Picker {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn it_stays_on_the_screen() {
-        let screen = (1280.0, 800.0);
-        let at = |anchor| {
-            let [x, y, ..] = place(anchor, screen);
-            (x, y)
-        };
-        assert_eq!(at(Anchor::Caret(100.0, 100.0, 20.0)), (100.0, 126.0));
-        assert_eq!(at(Anchor::Caret(100.0, 700.0, 20.0)), (100.0, 294.0));
-        assert_eq!(at(Anchor::Caret(1270.0, 100.0, 20.0)).0, 612.0);
-        assert_eq!(at(Anchor::Bar), (612.0, 40.0));
-        assert_eq!(at(Anchor::Middle), (310.0, 200.0));
-        assert_eq!(place(Anchor::Bar, (500.0, 300.0)), [8.0, 8.0, 484.0, 284.0]);
-    }
 
     #[test]
     fn what_is_chosen_stays_so() {

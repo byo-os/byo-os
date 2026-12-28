@@ -496,7 +496,10 @@ impl Daemon {
             let morph = w.morph.map(|m| m.next());
             let flash = w.flashes.map(|(_, at)| at);
             let pace = w.pace.map(|(_, until)| until);
-            [w.gone_at, w.comes_at, morph, growth, arrival, flash, pace]
+            let room = w.room.next();
+            [
+                w.gone_at, w.comes_at, morph, growth, arrival, flash, pace, room,
+            ]
         });
         let others = [
             self.back_fades,
@@ -509,6 +512,7 @@ impl Daemon {
             self.flights.next(),
             self.identified.map(|(_, until)| until),
             self.phone_wakes(),
+            self.full_edges_wake(),
         ];
         windows.chain(others).flatten().min()
     }
@@ -554,6 +558,8 @@ impl Daemon {
         self.wake_menu(now)?;
         self.wake_swipe(now);
         self.wake_phone(now)?;
+        self.wake_full_edges(now);
+        self.wake_pushed(now)?;
         if is_due(self.handles_rest) {
             self.rest_handles(true)?;
         }

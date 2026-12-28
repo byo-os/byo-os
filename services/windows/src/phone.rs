@@ -43,11 +43,11 @@ const DIM_PART: &str = "dim";
 pub struct Space {
     pub screen: Area,
     /// The status bar
-    top: f64,
+    pub top: f64,
     /// The bar at the bottom
     bottom: f64,
     /// How high the keyboard is now, together with that bar
-    keyboard: f64,
+    pub keyboard: f64,
 }
 
 impl Space {
@@ -632,7 +632,7 @@ impl Window {
         (self.is_grabbed, self.resizing, self.is_torn) = (false, false, false);
         (self.in_dock, self.dock_at, self.follows) = (false, None, false);
         (self.in_overview, self.raises_on_click) = (false, false);
-        (self.is_gone, self.has_faded, self.below) = (false, false, 0.0);
+        (self.is_gone, self.has_faded, self.below) = (false, false, None);
         (self.usage, self.shift) = (Use::default(), Shift::default());
     }
 }

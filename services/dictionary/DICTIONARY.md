@@ -36,8 +36,8 @@ forms: `mice` is `mouse`.
 The menu of text fields has “Look Up “word””, for what is selected or the word at the caret, unless it is a password. ⌃⌘D does the
 same in everything that answers `?text-context`. If there is no text, it opens the app.
 
-The panel shows the first meanings of each dictionary. Its words can be pressed. Enter opens the app, and Escape or a press next to
-it closes it. For the moment in which it finds out what is selected, the daemon has an `ime`, as `byo-characters` does. That is gone before anything
+The panel is a [`floating-panel`](../windows/WINDOWS.md#floating-panels). It shows the first meanings of each dictionary. Its words can be pressed. Enter opens the app, and Escape or a press next to
+it closes it. Once someone has moved it, it stays, and shows the next word that they look up in the menu. For the moment in which it finds out what is selected, the daemon has an `ime`, as `byo-characters` does. That is gone before anything
 is shown, so it doesn't see what is typed.
 
 ## Which dictionaries there are

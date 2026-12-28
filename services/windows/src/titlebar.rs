@@ -1,6 +1,7 @@
 //! The title bar, and what a theme changes while windows are open.
 
 use std::io::{self, Write};
+use std::time::Instant;
 
 use byo::byo_write;
 use byo::emitter::Emitter;
@@ -18,30 +19,40 @@ const AROUND: f64 = 8.0;
 const NARROW: f64 = 300.0;
 
 impl Daemon {
-    /// Show title bars in the full screen as long as the menu bar is there, or take them away.
-    pub fn update_full_bars(&mut self) -> io::Result<()> {
+    /// Show title bars in the full screen as long as the menu bar is there, or take them away. Windows with a
+    /// toolbar at the top of their content only get further down.
+    pub fn update_full_bars(&mut self, now: Instant) -> io::Result<()> {
         let is_busy = self.overview.is_some() || self.swipe.is_some() || self.stage.is_some();
-        let over = self.reserved.iter().map(|r| r.over).fold(0.0, f64::max);
+        self.draw_full_edges(is_busy)?;
+        let mut is_any = false;
         let over_on = |space: u64| {
             let panels = self.reserved.iter();
             let its = panels.filter(|r| self.is_beside(r, space));
-            its.map(|r| r.over).fold(0.0, f64::max)
+            let over = its.map(|r| r.over).fold(0.0, f64::max);
+            // Without a panel there, it is at the top.
+            (over > 0.0 || self.brings_full_bar(space)).then_some(over)
         };
         let shown: Vec<(u64, f64)> = (self.spaces.list.iter())
             .filter(|s| self.spaces.is_shown(s.id))
-            .map(|s| (s.id, over_on(s.id)))
+            .filter_map(|s| Some((s.id, over_on(s.id)?)))
             .collect();
-        for window in self.windows.values_mut() {
+        let mut pushed = Vec::new();
+        for (id, window) in &mut self.windows {
             let over = shown.iter().find(|(space, _)| *space == window.space);
             let has_one = !is_busy && window.mode == Mode::Fullscreen && !window.minimized;
             let over = over.filter(|_| has_one);
-            let below = over.map_or(0.0, |(_, over)| *over);
+            let below = over.map(|(_, over)| *over);
+            is_any |= below.is_some();
             let old = std::mem::replace(&mut window.below, below);
-            if old == below {
+            let (was_pushed, is_pushed) = (window.room.is_pushed, window.is_pushed());
+            if old == below && was_pushed == is_pushed {
                 continue;
             }
+            if was_pushed || is_pushed {
+                pushed.push(id.clone());
+            }
             let part = |name: &str| format!("{}-{name}", window.prefix);
-            if below > 0.0 {
+            if below.is_some() && !is_pushed {
                 let none: [Prop; 0] = [];
                 Emitter::new(&mut self.out).frame(|em| {
                     em.patch_with("view", &part("root"), &none, |em| window.draw_full_bar(em))
@@ -49,13 +60,19 @@ impl Daemon {
                 continue;
             }
             window.usage = Use::default();
+            if old.is_none() || was_pushed {
+                continue;
+            }
             Emitter::new(&mut self.out).frame(|em| {
                 em.destroy("view", &part("fullbar"))?;
                 // Those of the content were in it.
                 window.draw_controls(em)
             })?;
         }
-        if over == 0.0 {
+        for id in pushed {
+            self.push(&id, now)?;
+        }
+        if !is_any {
             // Nobody says that the pointer has left what is gone.
             self.use_full_bar(None);
         }
@@ -351,17 +368,17 @@ impl Window {
     /// stays where it is.
     pub fn draw_full_bar<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
-        let height = self.look.bar();
+        let (height, below) = (self.look.bar(), self.below.unwrap_or(0.0));
         let class = format!(
             "absolute left-0 w-full flex-row items-center justify-center translate-y-0 \
              transition-transform duration-200 ease-out {} skin-titlebar skin-titlebar-active",
             self.paddings().class
         );
         // It has further to go than the menu bar, which it is behind, so one never sees it above that.
-        let hidden = format!("translate-y-[-{}px]", self.below + height + 4.0);
+        let hidden = format!("translate-y-[-{}px]", below + height + 4.0);
         let bar = [
             Prop::val("class", class),
-            length("top", self.below),
+            length("top", below),
             length("height", height),
             Prop::val("order", "1"),
             Prop::val("surface", "chrome"),

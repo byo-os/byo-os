@@ -596,6 +596,8 @@ impl Daemon {
         }
         props.push(val("window", id));
         props.extend(seat_prop(seat));
+        // Otherwise, Settings and so on would only be in a menu that nobody sees.
+        props.push(Prop::flag("app-items"));
         let popup = which.popup();
         let mut page = Page::new(());
         page.put_with("popup", &popup, &props, |page| {

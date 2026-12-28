@@ -124,7 +124,7 @@ while one is open, only its frame does. What is in it should be fine with all fo
 
 ## The menu Window
 
-Every app has it, from [`byo-menus`](../menus/MENUS.md): Minimize, Zoom (as large as its content, and back), Fill, Center, halves,
+Every app has it, from [`byo-menus`](../menus/MENUS.md): Minimize, Zoom (as large as its content, and back, see [Zoom](#zoom)), Fill, Center, halves,
 quarters and thirds, Return to Previous Size, Full Screen, other spaces, Close, tabs, Bring All to Front, and a list of its windows. Those that are
 minimized or in another space are in the list, too, and say so. `.activate` brings them back, or goes there. It is made of the objects
 and [messages](#messages) on this page, so nothing here is only for that menu. Apps can
@@ -155,9 +155,10 @@ window, and our buttons are on top of it, so that they can be in the toolbar of 
 - `title` is still there for docks and so on.
 
 The buttons are three dots, until the pointer is there, or a finger touches them. Then they
-become ×, ▽ and ○ on a tray, which is a [bubble](../../system/compositor/RELIEF.md#bubbles). The triangle points to the dock.
+become ×, ▽ and ⤢ on a tray, which is a [bubble](../../system/compositor/RELIEF.md#bubbles). The triangle points to the dock. The arrows are a ○ if
+the button [does something else](#the-button-for-the-size) than the full screen, and point to each other in the full screen, which it leaves.
 
-In the full screen, there is a [bar at the bottom for fingers](#for-fingers) as well. Usually it is only there
+In the full screen, there is a [bar at the bottom for fingers](#for-fingers). Usually it is only there
 once someone has used touch.
 
 `byo-settings write windows buttons right` puts the buttons on the other side, and `handle` is `auto`,
@@ -166,7 +167,8 @@ once someone has used touch.
 The button for the size has a menu with the full screen, halves and other desktops. It opens with the
 second button of the pointer, by holding the first one, or by pointing at it for a second. The buttons stay
 as they are while it is open. The title bar has the same menu, as does the strip with our buttons, if the
-content does nothing with that click. Only there, it also has what the buttons do: maximize, minimize and close.
+content does nothing with that click. Only there, it also has what the buttons do: minimize and close, and maximize
+if that is what the button does.
 
 ## Themes
 
@@ -185,7 +187,7 @@ them, everything is as described above:
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
 | `sheet-look=sheet`, `window` or `box` | What [sheets](#in-themes-without-sheets) are |
 | `window-animation=zoom`, `fade`, `glass`, `outlines`, `minimize-outlines`, `title` or `none` | How windows come and go, see [As themes want it](#as-themes-want-it). It is `zoom` if nothing says anything |
-| `window-zoom=fit` or `fill` | What the button for the size does, and two clicks on the title, see [Zoom](#zoom) |
+| `window-zoom=full`, `fill` or `fit` | What the [button for the size](#the-button-for-the-size) does, and two clicks on the title. It is `full` if nothing says anything |
 | `window-frame-corners=plain`, `notches` or `arms` | Marks at the corners of the frame, where it can be resized to both sides: lines across it, or two bars. They are only there to be seen |
 | `window-button-width`, `window-button-height`, `window-close-width` | Of squares and boxes, from 11 to 48 wide, 11 to 24 high, and lower than the title bar. The one that closes can be wider than the others, up to 64. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are, for windows that say so in `bar-height` |
@@ -290,6 +292,8 @@ Apps with `decorations=overlay` have the same in their toolbar, with a `document
 | `window` | The window whose toolbar it is in. While that has a [title bar](#themes), it is hidden, and its icon, title and note are there instead |
 | `class` | |
 
+In Rust, `byo_kit::titles::item("w", path, title, note)` is this item, or space if there is neither a file nor a title.
+
 What it does nothing with, such as moving the window, is for whatever it is in. See `proxy.rs`.
 
 ## Windows of other computers
@@ -331,6 +335,43 @@ that draw their own title bar: send them when it is pressed.
 - A window that fills the screen or a part of it gets its old size below the pointer if it is dragged away.
 - A window that waits for a sheet or another dialog can still be moved and resized. Its sheets go along.
 
+## Floating panels
+
+A `floating-panel` is a small one next to something, such as what a word means, or how to write a sentence differently. It has a
+title bar like small windows of the theme, and people can move it by that or by its background. It isn't a window: no dock and no
+switcher shows it, it isn't in the overview, and the window below it stays the active one.
+
+```
++floating-panel meaning title=Dictionary width=380 max-height=340 anchor="412 300 1 20" transient {
+  +view meaning-content class="w-full min-h-0 flex-auto flex-col" focusable events="keydown capture" { … }
+}
+```
+
+| Prop | Meaning |
+|---|---|
+| `title` | what the title bar says |
+| `width`, `height` | the size of the content. Without `height`, the content decides how high it is |
+| `max-height` | how high it can be then. If there is less space, the content gets less, so a `scroll-view` in it needs `min-h-0 shrink` |
+| `anchor` | what it is next to on the screen: left, top, width and height. It is below that, or above it if there is more space, and never covers it |
+| `at`, `index` | an object that it is next to instead, and maybe a character in that. The daemon asks for that with `?measure`, once |
+| `place` | where it is without these: `middle`, `top`, `bottom` or `top-right` of the screen |
+| `transient` | a press next to it closes it, until someone has moved it |
+| `parent` | a window that it is in front of, instead of all of them |
+
+| Event | Meaning |
+|---|---|
+| `!close` | someone has pressed the button that closes it, Escape, or something next to it. It only goes away if you remove it |
+| `!moved` | someone has moved it. It stays there from now on, whatever `anchor` says, so don't close it any more because something else has the focus |
+
+- It is `focus-over`: if something in it gets the focus, the app below doesn't notice, and has it again once the panel is gone.
+- What handles `!pointerdown` in it doesn't move it. For the rest, answer `handled=false`, or don't ask for it.
+- One without `anchor` and `at` is where people have put it before if it is opened again with the same ID.
+- On a phone, it comes from below, is as wide as the screen, and can be pulled down.
+- The panels of apps (clients `app-…` and `attached-…`) are only in front of windows of the same app, and hidden with them, so they can't
+  cover others. `parent` has to be one of those then. Without one, it is the last one that was used.
+
+In Rust, `byo_kit::floating` writes these props. Look at `services/dictionary/src/panel.rs` for an example. It is drawn in `panels.rs`.
+
 ## Panels
 
 A bar or dock that windows shouldn't cover makes an object that says how much space it
@@ -355,8 +396,11 @@ don't cover the panel in the full screen either.
 
 A panel at the top that comes to the front of a window in the full screen, as the pointer is at that edge, says
 how high it is with `over=32` for as long as it is there. The window then has a title bar right below it, with its buttons,
-on top of its content, which stays where it is. While someone uses that, the [`window-manager`](#all-windows-at-once) has
-the flag `title-bar-used`, so the panel should stay.
+on top of its content, which stays where it is. One with `decorations=overlay` has its toolbar there already, so nothing is drawn on top of
+that, unless the theme wants title bars for all: all that is in it is moved down by that height, without another layout, and the buttons are at the start of
+the toolbar for that long. `safe-area` and `safe-corners` say so, bit by bit, and `!configure` once, without a size (`pushed.rs`). If no panel does that, such as with a taskbar, the title bar comes by itself, at the
+upper edge, when the pointer stays there for a moment (`fullbar.rs`). While someone uses it, the [`window-manager`](#all-windows-at-once) has
+the flag `title-bar-used`, so the panel should stay. That is also so while the pointer is at such a toolbar.
 
 A dock can say where exactly each window goes, in pixels of the screen:
 
@@ -507,6 +551,8 @@ the app:
 The next window with one of these as `path`, or of that app without any `path`, comes from there. If an app is started without files, there are no
 `paths`, and its next window is meant, whatever it shows. So all that apps
 have to do is to say the `path` of their windows at once. After 2 seconds, windows appear as always, as `window-animation` says.
+With `client=notes-app` instead of `app`, it is the next window of that program. That is how a [tab](../controls/TABS.md#dragging-tabs) that was
+dragged out of a window becomes one.
 
 A window with a `from` of its own also goes back there. As the icon may be somewhere else by then, patch it before you
 destroy the window, in a batch of its own. That is how `byo-files` looks into files. See `origin.rs`.
@@ -530,9 +576,25 @@ depends on: whatever happens meanwhile, a window is where it would be without th
 `reduced-motion`, `glass` is `fade`, and those with something that flies are `none`. Views can't be tilted, as only layers are in 3D, so `glass` only makes windows a bit
 less high than wide on the way.
 
+## The button for the size
+
+It is “Maximize button” in Settings > Appearance, and `window-zoom` in the domain `appearance` and in themes:
+
+| `window-zoom` | The button | With ⌥ (Alt) | Two clicks on the title |
+|---|---|---|---|
+| `full`, without a theme | Full screen | Maximizes | Maximize |
+| `fill` | Maximizes | [Fits the content](#zoom) | Maximize |
+| `fit` | [Fits the content](#zoom) | Maximizes | Fit the content |
+
+- The second time, a window is as before. In the full screen, the button always leaves that, as do two clicks on the title bar that comes
+  at the top, and ⌃⌘F.
+- With `full`, a window with a `parent` is only maximized, as it stays with that one, and one with a `max-width` or
+  `max-height` gets as large as its content. `fixed` ones have no such button.
+- A window in the full screen has a [space](#spaces) for itself. One that is maximized stays in its space.
+
 ## Zoom
 
-As on a Mac, the button for the size makes a window as large as what is in it, so that as little as possible has to be scrolled,
+`.zoom`, which the menu Window has, makes a window as large as what is in it, so that as little as possible has to be scrolled,
 and then as it was before. The app doesn't have to do anything for that: the compositor does the layout of the content once more
 without anything that scrolls (`?measure` with `fit`, see [`INPUT.md`](../../system/compositor/INPUT.md)). The width only changes if
 something is hidden at the right. If nothing scrolls, or the window has `zoom=fill`, it fills the screen instead,
@@ -578,6 +640,7 @@ Cancel. If the window is still there after 700 ms, it comes back. `closable=fals
 
 - Up goes home. The window follows the finger, and shrinks into its icon.
 - Up, and stop, shows all windows as cards. They can be moved to the side, tapped, and pushed up, which is `!close`.
+  Two fingers on a touchpad move them, too, and push up the one below the pointer. A wheel goes from one to the next.
 - Sideways goes to the window that was used before, and back.
 
 A finger can catch everything that still moves. The one place where the row of windows is drawn is `Pose` in `cards.rs`. `drag_sheet.rs` has the sheets, and `phone.rs` where windows are.
@@ -603,6 +666,7 @@ There are no spaces, no minimized windows, tiles, corners of the screen or menu 
 | Super+D               | Show the desktop, and back. Escape goes back, too |
 | Alt+F4                | Close                                 |
 | Super+arrows          | Maximize, restore, left and right half. Two after each other are for a quarter |
+| Ctrl+Super+F          | Full screen, and back to the size before that |
 | Super and dragging    | Move the window, wherever it is grabbed. It stays behind others |
 
 If the `key-bindings` object has `style=mac`, which it does by default (see

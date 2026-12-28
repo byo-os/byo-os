@@ -133,7 +133,7 @@ fn on_this_computer() {
         "{out}"
     );
     assert!(
-        out.contains("-view w") && t.writing.requests.is_empty(),
+        out.contains("-floating-panel w") && t.writing.requests.is_empty(),
         "{out}"
     );
 }
@@ -208,7 +208,7 @@ fn models_that_only_look_local() {
     let out = t.hear(Progress::Here(None));
     assert!(out.contains("Send text to Ollama?"), "{out}");
     // The panel is gone while someone is asked.
-    assert!(out.contains("-view w"), "{out}");
+    assert!(out.contains("-floating-panel w"), "{out}");
     t.event("press", "consent-#", &[val("button", "send")]);
     assert!(matches!(
         t.task(),
@@ -230,10 +230,10 @@ fn describing_a_change() {
     let out = t.write("change", "abc");
     assert!(out.contains("+text-field") && t.count() == 0, "{out}");
     // Nothing was written yet.
-    t.event("keydown", "w#", &[val("key", "Enter")]);
+    t.event("keydown", "w#-panel", &[val("key", "Enter")]);
     assert_eq!(t.count(), 0);
     t.event("input", "w#-wish", &[val("value", "in capitals")]);
-    t.event("keydown", "w#", &[val("key", "Enter")]);
+    t.event("keydown", "w#-panel", &[val("key", "Enter")]);
     let Task::Write { prompt, .. } = t.task() else {
         panic!("it goes on");
     };
@@ -268,7 +268,7 @@ fn stopping_and_trying_again() {
     assert!((t.take)().contains(".paste 1 type=text/plain text=ABC"));
 
     t.write("rewrite", "abc");
-    let out = t.event("keydown", "w#", &[val("key", "Escape")]);
+    let out = t.event("keydown", "w#-panel", &[val("key", "Escape")]);
     assert!(out.contains("error=cancelled"), "{out}");
 }
 

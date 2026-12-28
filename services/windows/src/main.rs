@@ -10,6 +10,7 @@ mod density;
 mod drag_sheet;
 mod edges;
 mod flights;
+mod fullbar;
 mod growth;
 mod identify;
 mod manager;
@@ -17,8 +18,10 @@ mod menubar;
 mod morph;
 mod origin;
 mod overview;
+mod panels;
 mod phone;
 mod proxy;
+mod pushed;
 mod remote;
 mod screens;
 mod signs;
@@ -213,9 +216,12 @@ struct Daemon {
     quits: u64,
     zooms: zoom::Zooms,
     flights: flights::Flights,
+    /// What brings the title bar of a window in the full screen
+    full_edges: fullbar::FullEdges,
     /// How many screens show their number, and until when
     identified: Option<(usize, Instant)>,
     proxies: proxy::Proxies,
+    panels: panels::Panels,
     /// Files that no window shows yet
     opened: Vec<origin::Opened>,
     snap: Snap,
@@ -315,9 +321,10 @@ impl Daemon {
     fn finish(&mut self, now: Instant) -> io::Result<()> {
         self.update_overview()?;
         self.move_views(now)?;
-        self.update_full_bars()?;
+        self.update_full_bars(now)?;
         self.update_menus()?;
         self.update_titles()?;
+        self.draw_panels()?;
         self.tell()
     }
 
@@ -352,8 +359,10 @@ impl Daemon {
             quits: 0,
             zooms: Default::default(),
             flights: Default::default(),
+            full_edges: Default::default(),
             identified: None,
             proxies: proxy::Proxies::default(),
+            panels: panels::Panels::default(),
             opened: Vec::new(),
             snap: Snap::default(),
             spaces: Spaces::default(),
@@ -414,6 +423,7 @@ impl Daemon {
                 if kind == RequestKind::Expand {
                     return match prop(&props, "kind") {
                         Some("document-title") => self.expand_title(seq, target, &props),
+                        Some(panels::KIND) => self.expand_panel(seq, target, &props),
                         _ => self.expand(seq, target, &props),
                     };
                 }
@@ -426,7 +436,10 @@ impl Daemon {
             }
             Command::Response {
                 kind, seq, props, ..
-            } if kind.as_str() == "measure" => self.measured(seq, &props),
+            } if kind.as_str() == "measure" => match self.measured_for_panel(seq, &props) {
+                true => Ok(()),
+                false => self.measured(seq, &props),
+            },
             Command::Event {
                 kind,
                 seq,
@@ -446,7 +459,10 @@ impl Daemon {
                     _ if self.shortcut(kind.as_str(), &id, &props)? => true,
                     _ if self.manager_event(kind.as_str(), &id, &props)? => true,
                     _ if self.app_menu_event(kind.as_str(), &id, &props)? => true,
-                    _ => self.event(&kind, &id, &props)?,
+                    _ => match self.panel_event(kind.as_str(), &id, &props)? {
+                        Some(handled) => handled,
+                        None => self.event(&kind, &id, &props)?,
+                    },
                 };
                 let handled = if handled { "true" } else { "false" };
                 let kind = kind.as_str();
@@ -481,6 +497,7 @@ impl Daemon {
                 self.forget_title(&id);
                 Ok(())
             }
+            Command::Destroy { kind, id } if kind == panels::KIND => self.close_panel(&id),
             Command::Destroy { id, .. } => self.destroy(&id),
             _ => Ok(()),
         }
@@ -533,10 +550,7 @@ impl Daemon {
             "toggle-maximize" => self.toggle_maximized(id),
             "zoom" => self.zoom(id),
             "fullscreen" => self.set_mode(id, Mode::Fullscreen),
-            "unfullscreen" if mode == Mode::Fullscreen => {
-                let mode = self.windows[id].mode_before;
-                self.set_mode(id, mode)
-            }
+            "unfullscreen" if mode == Mode::Fullscreen => self.leave_full_screen(id),
             "tile" => match prop(props, "to").and_then(Tile::parse) {
                 Some(tile) => self.set_mode(id, Mode::Tile(tile)),
                 None => Ok(()),
@@ -593,11 +607,11 @@ impl Daemon {
             value("height", size.h.max(1.0));
         }
         value("x", window.content().x);
-        value("y", window.content().y);
+        value("y", window.content().y + window.pushed());
         value("radius", window.radius());
         props.push(Prop::val("mode", window.mode.name()));
         if window.decorations == Decorations::Overlay {
-            props.extend(window.covered().props());
+            props.extend(window.covered_then().props());
         }
         let flags = [
             ("active", window.active),
@@ -985,7 +999,8 @@ impl Daemon {
     /// A window is somewhere else, so its sheets are, too.
     fn hang_sheets(&mut self, id: &str) -> io::Result<()> {
         let window = &self.windows[id];
-        let glides = window.glides() && !window.is_torn;
+        // The menu bar pushes them down, too.
+        let glides = (window.glides() && !window.is_torn) || window.room.next().is_some();
         for sheet in self.sheets_of(id) {
             let place = |daemon: &Self| {
                 let window = &daemon.windows[&sheet];
@@ -1343,6 +1358,12 @@ impl Daemon {
         self.configure(id, size)
     }
 
+    /// It gets the size back that it had before the full screen.
+    fn leave_full_screen(&mut self, id: &str) -> io::Result<()> {
+        let mode = self.windows[id].mode_before;
+        self.set_mode(id, mode)
+    }
+
     fn toggle_maximized(&mut self, id: &str) -> io::Result<()> {
         if !self.windows[id].resizable || self.windows[id].is_wrapped() {
             return Ok(());
@@ -1664,7 +1685,7 @@ impl Daemon {
             return self.change_dialog(id, &old);
         }
         // It is made again if it is still needed.
-        window.below = 0.0;
+        (window.below, window.room) = (None, Default::default());
         let by = bar - window.usual_bar();
         window.move_frame(by);
         let above = match window.look.has_frame() && !window.is_undecorated() {
@@ -1785,12 +1806,12 @@ impl Daemon {
         }
     }
 
-    /// Someone has pressed one of the buttons.
-    fn press(&mut self, id: &str, button: &str, seat: &str) -> io::Result<()> {
+    /// Someone has pressed one of the buttons. With `has_alt`, the one for the size does something else.
+    fn press(&mut self, id: &str, button: &str, seat: &str, has_alt: bool) -> io::Result<()> {
         match button {
             "close" => self.emit("close", id, &[]),
             "minimize" => self.minimize(id, seat),
-            "maximize" => self.zoom(id),
+            "maximize" => self.press_size(id, has_alt),
             _ => Ok(()),
         }
     }
@@ -1812,7 +1833,7 @@ impl Daemon {
         match (kind, part) {
             (EventKind::PointerEnter, "maximize") if self.has_pressed_through(point(props)) => {
                 self.use_controls(id, |u| *u = Use::default())?;
-                self.press(id, "maximize", seat)?;
+                self.press(id, "maximize", seat, flag(props, "mod-alt"))?;
                 return Ok(Some(true));
             }
             (EventKind::PointerEnter, "maximize") if !is_touch => {
@@ -1894,7 +1915,7 @@ impl Daemon {
                     return Ok(Some(true));
                 }
                 self.use_controls(id, |u| *u = Use::default())?;
-                self.press(id, action, seat)?;
+                self.press(id, action, seat, flag(props, "mod-alt"))?;
             }
             (EventKind::PointerDown, "handle") => {
                 if prop(props, "button") != Some("0") {
@@ -1992,8 +2013,17 @@ impl Daemon {
         // bar for that.
         let is_at_top = {
             let window = &self.windows[&id];
-            window.bar() == 0.0 && point(props).y - window.content().y < window.toolbar()
+            let y = point(props).y - window.content().y - window.pushed();
+            window.bar() == 0.0 && y < window.toolbar()
         };
+        let is_full = self.windows[&id].mode == Mode::Fullscreen;
+        if part == "root"
+            && matches!(kind, EventKind::PointerMove | EventKind::PointerLeave)
+            && self.windows[&id].is_pushed()
+        {
+            let is_there = is_at_top && *kind == EventKind::PointerMove;
+            self.use_full_bar(is_there.then_some(id.as_str()));
+        }
         // What waits for a dialog doesn't get clicks. Its buttons work, and it can be moved.
         let waits = !matches!(part.as_str(), "close" | "minimize" | "maximize" | "handle")
             && !flag(props, "mod-meta")
@@ -2008,7 +2038,7 @@ impl Daemon {
                 .split(target)
                 .is_some_and(|(p, _)| p == self.windows[&id].prefix);
             if part == "root" {
-                if !is_ours && is_at_top && is_primary {
+                if !is_ours && is_at_top && is_primary && !is_full {
                     self.grab(&id, seat, None, None)?;
                 }
                 return Ok(!is_ours);
@@ -2040,7 +2070,10 @@ impl Daemon {
             }
             (EventKind::PointerDown, "content") if is_primary && is_in_strip => {
                 self.emit_activate(&id, seat)?;
-                self.grab(&id, seat, None, Some(point(props)))?;
+                // One that fills the screen stays there, as with its title bar.
+                if !is_full {
+                    self.grab(&id, seat, None, Some(point(props)))?;
+                }
                 Ok(true)
             }
             (EventKind::Click, "content") if is_in_strip => {
@@ -2053,7 +2086,7 @@ impl Daemon {
             (EventKind::DblClick, "content")
                 if is_in_strip && self.windows[&id].usage.was_clicked =>
             {
-                self.zoom(&id)?;
+                self.zoom_by_title(&id)?;
                 Ok(true)
             }
             (_, "content") => Ok(false),
@@ -2095,7 +2128,7 @@ impl Daemon {
                 // It does what there is no button for.
                 match self.look.buttons == Buttons::SplitZoom && part == "bar" {
                     true => self.minimize(&id, seat)?,
-                    false => self.zoom(&id)?,
+                    false => self.zoom_by_title(&id)?,
                 }
                 Ok(true)
             }
@@ -2192,20 +2225,17 @@ impl Daemon {
             self.act("show-desktop", seat)?;
             return Ok(true);
         }
+        if ctrl && meta && !alt && key == "f" {
+            match self.windows.get(id).map(|w| w.mode) {
+                Some(Mode::Fullscreen) => self.leave_full_screen(id)?,
+                _ => self.set_mode(id, Mode::Fullscreen)?,
+            }
+            return Ok(true);
+        }
         if self.keys == KeyStyle::Mac {
             // Command with arrows moves in text there.
             match key {
                 _ if ctrl && alt && key.starts_with("Arrow") => {}
-                "f" if ctrl && meta => {
-                    let is_full = self.windows.get(id).map(|w| w.mode) == Some(Mode::Fullscreen);
-                    let mode = if is_full {
-                        Mode::Floating
-                    } else {
-                        Mode::Fullscreen
-                    };
-                    self.set_mode(id, mode)?;
-                    return Ok(true);
-                }
                 "m" if meta && !ctrl => {
                     self.minimize(id, seat)?;
                     return Ok(true);
@@ -2336,7 +2366,7 @@ fn main() {
     let mut daemon = Daemon::new(io::stdout());
     Emitter::new(io::stdout())
         .frame(|em| {
-            em.claim_many(&["app-window", "document-title"])?;
+            em.claim_many(&["app-window", "document-title", panels::KIND])?;
             for name in MESSAGES {
                 em.handle(&format!("app-window?{name}"))?;
             }

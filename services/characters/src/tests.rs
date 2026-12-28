@@ -43,7 +43,7 @@ impl Test {
     }
 
     fn key(&mut self, key: &str) -> String {
-        self.send(&format!("!keydown 0 k1 key={key} seat=c:s"))
+        self.send(&format!("!keydown 0 k1-panel key={key} seat=c:s"))
     }
 }
 
@@ -282,8 +282,10 @@ fn it_appears_where_someone_types() {
     let out = t.send(".text-context 1 before='' caret=text:n_-f-t0 caret-index=4");
     has(&out, "?measure 2 text:n_-f-t0 index=4");
     let out = t.send(".measure 2 x=100 y=100 width=1 height=20");
-    has(&out, "left-[100px] top-[126px]");
-    has(&out, "focus-over");
+    has(
+        &out,
+        "+floating-panel k1 title=Characters width=424 height=380 anchor=\"100 100 1 20\" transient",
+    );
     has(&out, ".focus k1-find seat=c:s");
     // Its own field has the focus then, which isn't what gets the text.
     t.send("!focus 1 k1-ime target=text:characters_-k1-find-root seat=c:s");
@@ -294,12 +296,12 @@ fn it_appears_where_someone_types() {
     has(&out, "@text k1-name content=\"Euro sign\"");
     has(&t.key("ArrowRight"), ".select k1-v-grid selected=1");
     t.key("ArrowLeft");
-    let out = t.send("!keydown 0 k1 key=Enter mod-shift seat=c:s");
+    let out = t.send("!keydown 0 k1-panel key=Enter mod-shift seat=c:s");
     has(&out, ".text text:n_-f-root text=€ seat=c:s");
-    lacks(&out, "-view k1");
+    lacks(&out, "-floating-panel k1");
     let out = t.key("Enter");
     has(&out, ".text text:n_-f-root text=€ seat=c:s");
-    has(&out, "-view k1");
+    has(&out, "-floating-panel k1");
     has(&out, "-ime k1-ime");
     assert_eq!(t.characters.used.recent, ["€"]);
 }
@@ -327,9 +329,9 @@ fn the_menu_edit_opens_it() {
 fn it_closes_when_nobody_wants_it() {
     let mut t = start();
     t.open();
-    has(&t.key("Escape"), "-view k1");
+    has(&t.key("Escape"), "-floating-panel k1");
     for close in [
-        "!pointerdown 0 K",
+        "!close 0 K",
         "!activate 1 pick seat=c:s",
         "!blur 0 K-ime target=text:n_-f-root seat=c:s",
     ] {
@@ -338,13 +340,8 @@ fn it_closes_when_nobody_wants_it() {
         t.send(&format!("!focus 0 k{number}-ime target=text:n_-f-root"));
         t.wait(picker::PATIENCE);
         assert!(t.characters.pickers[0].is_open);
-        // Next to the characters, but in it
-        has(
-            &t.send(&format!("!pointerdown 0 k{number}-panel")),
-            "handled=true",
-        );
         let out = t.send(&close.replace('K', &format!("k{number}")));
-        has(&out, &format!("-view k{number}"));
+        has(&out, &format!("-floating-panel k{number}"));
         assert!(t.characters.pickers.is_empty());
     }
 }
@@ -370,7 +367,7 @@ fn where_nobody_knows_the_caret() {
     has(&out, "?measure 2 term:t");
     let out = t.send(".measure 2 x=200 y=0 width=600 height=700");
     // 40 px above the end of it
-    has(&out, "left-[200px] top-[268px]");
+    has(&out, "anchor=\"200 660 600 0\"");
 }
 
 #[test]
@@ -381,17 +378,25 @@ fn it_follows_the_caret() {
     has(&out, "?text-context 3 text:n_-f-root");
     t.send(".text-context 3 caret=text:n_-f-t1 caret-index=0");
     let out = t.send(".measure 4 x=90 y=124 width=1 height=20");
-    has(
-        &out,
-        "@view k1-panel class=\"absolute left-[90px] top-[150px]",
-    );
+    has(&out, "@floating-panel k1 anchor=\"90 124 1 20\"");
     // Nobody answers, so it isn't asked again.
     has(&t.wait(Duration::from_secs(1)), "?text-context 5");
     assert_eq!(t.wait(Duration::from_secs(1)), "");
-    has(
-        &t.send("!resize 0 screen width=400 height=300"),
-        "left-[8px]",
-    );
+}
+
+#[test]
+fn one_that_was_moved_stays() {
+    let mut t = start();
+    t.open();
+    t.send("!moved 0 k1");
+    // It doesn't follow the caret any more.
+    assert_eq!(t.wait(Duration::from_secs(1)), "");
+    let out = t.send("!blur 0 k1-ime target=text:n_-f-root seat=c:s");
+    lacks(&out, "-floating-panel");
+    // The next field gets the characters. Its own field isn't one of those.
+    t.send("!focus 1 k1-ime target=text:n_-g-root seat=c:s");
+    t.send("!focus 2 k1-ime target=text:characters_-k1-find-root seat=c:s");
+    has(&t.key("Enter"), ".text text:n_-g-root text=");
 }
 
 #[test]
@@ -415,7 +420,7 @@ fn categories_with_keys_and_clicks() {
     t.send("!select 0 k1-v-grid selected=2 seat=c:s");
     let out = t.send("!click 0 k1-v-c2 seat=c:s");
     has(&out, ".text text:n_-f-root text=↑");
-    has(&out, "-view k1");
+    has(&out, "-floating-panel k1");
 }
 
 #[test]
@@ -423,7 +428,7 @@ fn the_app_knows_more() {
     let mut t = start();
     t.open();
     let out = t.send("!press 0 k1-app seat=c:s");
-    has(&out, "-view k1");
+    has(&out, "-floating-panel k1");
     has(
         &out,
         "?launch 3 apps:byo-character-map seat=c:s url=character:1F600",

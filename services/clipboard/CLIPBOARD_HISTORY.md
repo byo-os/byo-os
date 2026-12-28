@@ -9,7 +9,8 @@ window.
 
 ⌃⌘V opens it where someone types, or ⊞V if the keyboard isn't used as on a Mac. If nothing with text has the focus, it is
 in the middle of the screen. The icon in the menu bar opens it there. It has the focus itself, and whoever had it before
-doesn't notice, thanks to `focus-over`.
+doesn't notice, thanks to `focus-over`. It is a [`floating-panel`](../windows/WINDOWS.md#floating-panels). A press next to it closes it, unless
+someone has moved it.
 
 | Key | What it does |
 |---|---|

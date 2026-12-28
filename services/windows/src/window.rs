@@ -20,6 +20,7 @@ use crate::morph::Morph;
 use crate::origin::Origin;
 use crate::phone::OnPhone;
 use crate::proxy::Document;
+use crate::pushed::Room;
 use crate::remote::Remote;
 use crate::screens::Return;
 use crate::tiles::Tile;
@@ -269,7 +270,7 @@ pub struct Window {
     /// How large the content is, as the app says.
     pub size: Size,
     min: Size,
-    max: Size,
+    pub max: Size,
     /// Top left corner of the frame.
     pub at: Point,
     /// The one that it was drawn at last. See `drawn_at` in `morph.rs`.
@@ -339,8 +340,10 @@ pub struct Window {
     pub growth: Option<Growth>,
     /// The size that a sheet should have, as the one that the app has drawn is too large
     pub limit: Option<Size>,
-    /// The menu bar is shown over windows in the full screen, and this high. The title bar is below it then.
-    pub below: f64,
+    /// In the full screen, it has a title bar for now, this far from the top. The menu bar is above it, if there is one.
+    pub below: Option<f64>,
+    /// The space for our buttons if there is no title bar then
+    pub room: Room,
     /// Nobody has used the bar at the bottom for a while.
     pub rests: bool,
     /// Something in it was pressed that can be dragged, so it isn't in front yet.
@@ -455,7 +458,8 @@ impl Window {
             is_wider: false,
             growth: None,
             limit: None,
-            below: 0.0,
+            below: None,
+            room: Room::default(),
             rests: false,
             raises_on_click: false,
             in_overview: false,
@@ -773,7 +777,7 @@ impl Window {
     /// Where a sheet of this size goes that belongs to this window
     pub fn place_for_sheet(&self, size: Size, free: Area) -> Point {
         let bar = match (self.decorations, self.place) {
-            (Decorations::Overlay, _) => self.bar() + self.bar_height(),
+            (Decorations::Overlay, _) => self.pushed() + self.bar() + self.bar_height(),
             // The buttons are in the middle of it.
             (Decorations::None, Some([_, top, _, height])) => 2.0 * top + height,
             (Decorations::None, _) if self.mode != Mode::Fullscreen => OWN_BAR,
@@ -929,6 +933,10 @@ impl Window {
                 "pointerdown capture, keydown capture, pointermove, pointerup, pointerleave, lostpointercapture"
             }
             false if self.raises_on_click => "pointerdown capture, keydown capture, click capture",
+            // The menu bar stays while the pointer is at the toolbar, whatever the app has there.
+            false if self.is_pushed() => {
+                "pointerdown capture, keydown capture, pointermove capture, pointerleave"
+            }
             false => "pointerdown capture, keydown capture",
         }
     }
@@ -948,7 +956,13 @@ impl Window {
             _ if self.has_tab() => "pointer-events-none",
             (_, active) => window_skin(active),
         };
-        format!("absolute {shown} {} {look}", self.rounded())
+        // The end of the content is outside of the screen while it is further down.
+        let cut = if self.has_room() {
+            " overflow-clip"
+        } else {
+            ""
+        };
+        format!("absolute {shown} {} {look}{cut}", self.rounded())
     }
 
     /// It has a frame around it, instead of a shadow and lines.
@@ -996,7 +1010,7 @@ impl Window {
     }
 
     /// The inner line of a rectangle, which is on top of what is in the window.
-    fn line_props(&self) -> [Prop; 3] {
+    pub fn line_props(&self) -> [Prop; 3] {
         let is_shown =
             self.mode == Mode::Floating && (!self.is_undecorated() || self.shape == Shape::Rect);
         if self.has_frame() {
@@ -1062,7 +1076,7 @@ impl Window {
     }
 
     /// The line around the content, which some themes have in the frame and at the end of the title bar
-    fn inner_props(&self) -> [Prop; 2] {
+    pub fn inner_props(&self) -> [Prop; 2] {
         let bar = self.bar();
         let is_shown = self.has_frame() && bar > 0.0 && self.mode == Mode::Floating;
         let class = match is_shown {
@@ -1378,7 +1392,8 @@ impl Window {
             "absolute"
         };
         let class = format!("{position} {place} @window {corners}");
-        let class = format!("{}{}", class.trim_end(), self.above_tab());
+        let (above, down) = (self.above_tab(), self.push_class());
+        let class = format!("{}{above}{down}", class.trim_end());
         let mut props = vec![Prop::val("class", class)];
         if self.decorations != Decorations::Overlay {
             return props;

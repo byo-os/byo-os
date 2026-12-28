@@ -18,6 +18,7 @@ use byo_clipboard::keys;
 use byo_clipboard::look::PICTURE;
 use byo_clipboard::row::{Kind, Row};
 use byo_clipboard::settings::{self, KEYS, Settings};
+use byo_kit::floating::{self, Rect};
 use byo_kit::icons::{self, Picture};
 use byo_kit::keys::KeyStyle;
 use byo_kit::objects::text;
@@ -36,9 +37,6 @@ const HISTORY: &str = "history";
 const KIND: &str = "clipboard-history";
 
 const APP: &str = "apps:byo-clipboard-history";
-
-/// In front of windows and panels, but behind menus and the candidates of input methods, as the characters are
-const ORDER: &str = "890000";
 
 /// Numbers of our own requests start here. Those of the keeper are smaller.
 const REQUESTS: u64 = 1 << 32;
@@ -110,7 +108,6 @@ pub struct Service {
     pasting: Vec<(Instant, String)>,
     keyboards: Vec<String>,
     lent: Vec<(Instant, File)>,
-    screen: (f64, f64),
     now: Instant,
     /// In seconds since 1970
     clock: i64,
@@ -169,7 +166,6 @@ impl Service {
             pasting: Vec::new(),
             keyboards: Vec::new(),
             lent: Vec::new(),
-            screen: (1280.0, 800.0),
             now: Instant::now(),
             clock: 0,
         }
@@ -191,17 +187,8 @@ impl Service {
             ])?;
             settings::wishes().try_for_each(|(id, props)| em.upsert("setting", &id, &props))
         });
-        let all = "absolute left-0 top-0 w-full h-full pointer-events-none";
         self.page(|page| {
             page.put(KIND, HISTORY, &[val("version", "0")]);
-            // Only there to know how large the screen is
-            let screen = [
-                val("order", "-1000"),
-                val("class", all),
-                val("events", "resize"),
-            ];
-            page.put("view", "screen", &screen);
-            page.put("view", "all", &[val("order", ORDER), val("class", all)]);
         });
         self.put_shortcut();
     }
@@ -615,7 +602,7 @@ impl Service {
                 page.remove("ime", &picker.id("ime"));
             }
             if picker.is_open {
-                page.remove("view", &picker.root());
+                page.remove(floating::KIND, &picker.root());
             }
         });
     }
@@ -638,7 +625,10 @@ impl Service {
                 let seq = self.ask("text-context", &target, &seat);
                 self.asked.insert(seq, Asked::Context(number));
             }
-            "blur" if picker.target.as_deref() == Some(&*target) => self.close(number),
+            // One that was moved doesn't need it: something is pasted wherever the focus is then.
+            "blur" if picker.target.as_deref() == Some(&*target) && !picker.is_pinned => {
+                self.close(number);
+            }
             _ => {}
         }
     }
@@ -655,11 +645,8 @@ impl Service {
                 self.asked.insert(seq, Asked::Caret(number));
             }
             Asked::Caret(number) => {
-                let side = |name| byo_kit::props::number(props, name);
-                let caret = side("x").zip(side("y"));
-                let height = side("height").unwrap_or(0.0);
-                if let (Some((x, y)), Some(picker)) = (caret, self.picker(number)) {
-                    picker.anchor = Anchor::Caret(x, y, height);
+                if let (Some(caret), Some(picker)) = (Rect::measured(props), self.picker(number)) {
+                    picker.anchor = Anchor::Caret(caret);
                 }
                 self.show(number);
             }
@@ -667,12 +654,11 @@ impl Service {
     }
 
     fn show(&mut self, number: u64) {
-        let screen = self.screen;
         let Some(picker) = self.picker(number).filter(|p| !p.is_open) else {
             return;
         };
         let mut page = Page::new(());
-        picker.open(screen, &mut page);
+        picker.open(&mut page);
         page.send(&self.out);
         self.draw(number);
         self.focus_field(number);
@@ -865,8 +851,6 @@ impl Service {
                 self.ime_event(number, kind, props);
                 return false;
             }
-            // What is below it shouldn't get that.
-            ("panel", "pointerdown") => {}
             ("find", "input") => {
                 let text = get(props, "value").unwrap_or_default();
                 if let Some(picker) = self.picker(number) {
@@ -1001,15 +985,6 @@ impl Service {
         match (id, kind) {
             // Whether this still runs
             (_, "ping") => {}
-            ("screen", "resize") => {
-                let side = |name| number(props, name).unwrap_or(0.0);
-                self.screen = (side("width"), side("height"));
-                let mut page = Page::new(());
-                for picker in self.pickers.iter().filter(|p| p.is_open) {
-                    picker.move_to(self.screen, &mut page);
-                }
-                page.send(&self.out);
-            }
             ("open", "activate") => self.open(seat, Anchor::Middle),
             ("tray", "activate") => self.open(seat, Anchor::Bar),
             ("tray", "open-menu") => self.open_menu(),
@@ -1029,9 +1004,13 @@ impl Service {
                     return false;
                 };
                 match (part, kind) {
-                    ("", "keydown") => return self.key(number, props),
-                    // Next to it
-                    ("", "pointerdown") => self.close(number),
+                    ("panel", "keydown") => return self.key(number, props),
+                    ("", "close") => self.close(number),
+                    ("", "moved") => {
+                        if let Some(picker) = self.picker(number) {
+                            picker.is_pinned = true;
+                        }
+                    }
                     ("", _) => return false,
                     _ => return self.picker_event(number, part, kind, props),
                 }

@@ -113,7 +113,8 @@ pass, and is gone when the picker closes, so nothing goes through it at other ti
 text within 0.4 seconds, or if it is one for a password, nothing appears.
 
 `?text-context` and `?measure` say where the caret is. That is asked again twice a second, so the picker goes to
-another line with it. It goes above the caret if there is more space.
+another line with it. It is a [`floating-panel`](../windows/WINDOWS.md#floating-panels). Once someone has moved it, it stays open there, and
+inserts characters into whichever field has the focus.
 
 ## Files
 

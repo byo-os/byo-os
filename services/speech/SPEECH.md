@@ -41,8 +41,9 @@ exactly right again at the start of the next one.
 
 ## What people see
 
-While it reads, there is a small bar with the current words, and buttons to pause and stop. The settings in the domain `speech`
-are `voice`, `rate` and `controls`, which shows that bar.
+While it reads, there is a small [panel](../windows/WINDOWS.md#floating-panels) with the current words, and buttons to pause and stop. Closing
+it stops, too. The settings in the domain `speech`
+are `voice`, `rate` and `controls`, which shows that panel.
 
 If nothing can read a language, a window offers what does: a voice for Piper, if there is one for it, or else eSpeak NG. The text is
 read once that is there. macOS always has voices. Better ones can be downloaded in System Settings > Accessibility > Spoken Content.

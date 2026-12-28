@@ -113,6 +113,12 @@ The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is
 presses in `byo-popups` comes from there. An app that gets such an event may paste right after it without being asked, as after a
 click.
 
+### Floating panels
+
+Everyone may make a [`floating-panel`](../../services/windows/WINDOWS.md#floating-panels), but `byo-windows` only shows those of apps in front of
+their own windows. Those of daemons, such as the dictionary, are in front of everything. Only `byo-windows` says that someone has closed or moved
+one. Apps on other computers can't have them.
+
 ### The end of the taskbar
 
 `deny make status-area` and `deny ask status-area?*` are for everyone but `byo-launcher` and `byo-panel`. The clock and the icons go into the view
@@ -120,8 +126,8 @@ of whoever has [such an object](../../services/DESKTOP.md#the-end-of-a-taskbar),
 
 ### What works with language models
 
-`deny make agent-sessions,writing-tools` is for everyone but `byo-assistant`. The text daemon sends what someone has selected to the
-`writing-tools` object, and `byo-agents` what they write to agents, so nobody else may have one.
+`deny make agent-sessions,writing-tools` is for everyone but `byo-assistant`. The text daemon, `byo-webview` and the browser send what
+someone has selected to the `writing-tools` object, once they have chosen that in a menu, and `byo-agents` what they write to agents, so nobody else may have one.
 
 ### The firewall for the network
 
@@ -132,7 +138,7 @@ opens ports.
 ### Speech
 
 `deny make speech,dictation` keeps others from getting text that is meant to be read aloud. `deny ask dictation?*` keeps them from turning on the
-microphone with [`byo-dictation`](../../services/dictation/DICTATION.md). Only the text daemon may do that, once someone has chosen it in a menu. Everyone may
+microphone with [`byo-dictation`](../../services/dictation/DICTATION.md). Only the text daemon, `byo-webview` and the browser may do that, once someone has chosen it in a menu. Everyone may
 have something [read aloud](../../services/speech/SPEECH.md).
 
 ### What is installed for apps
@@ -168,6 +174,7 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `components` | Installs and removes [what our apps use](../../services/COMPONENTS.md). Only for Settings |
 | `dictionaries` | Removes [dictionaries](../../services/dictionary/DICTIONARY.md), and says which count. Only for `byo-lexicon`. Everyone may look up words |
 | `writing-tools` | Has text [rewritten, translated and so on](../../services/assistant/ASSISTANT.md#writing-tools) |
+| `dictation`  | Has someone [speak](../../services/dictation/DICTATION.md) instead of typing. Only for the browser |
 | `contacts`   | Knows who is in address books, and changes them                                  |
 | `people`     | Only finds whom someone means, their pictures and birthdays                      |
 | `clipboard-history` | Shows what was copied before                                               |

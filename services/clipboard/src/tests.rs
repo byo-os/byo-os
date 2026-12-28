@@ -230,15 +230,18 @@ fn choosing_with_the_keyboard() {
     ));
     let number = seq(&out, "measure");
     let out = t.send(&format!(".measure {number} x=100 y=100 width=1 height=20"));
-    has(&out, "left-[100px] top-[126px]");
-    has(&out, "focus-over");
+    has(
+        &out,
+        "+floating-panel k1 title=\"Clipboard History\" width=660 ",
+    );
+    has(&out, "anchor=\"100 100 1 20\" transient");
     has(&out, ".focus k1-find seat=c:s");
     has(&out, "content=\"two words\"");
     has(&out, "content=\"Notes · Just now\"");
     // Its own field has the focus now, which changes nothing.
     t.send("!focus 1 k1-ime target=text:clipboard_-k1-find-root seat=c:s");
 
-    let out = t.send("!keydown 0 k1 key=ArrowDown seat=c:s");
+    let out = t.send("!keydown 0 k1-panel key=ArrowDown seat=c:s");
     has(&out, ".select k1-list selected=1");
     has(&out, "Paste as Plain Text");
     let out = t.send("!input 0 k1-find value=zzz seat=c:s");
@@ -247,8 +250,8 @@ fn choosing_with_the_keyboard() {
         &t.send("!input 1 k1-find value=BOLD seat=c:s"),
         "content=bold",
     );
-    let out = t.send("!keydown 1 k1 key=Enter seat=c:s");
-    has(&out, "-view k1");
+    let out = t.send("!keydown 1 k1-panel key=Enter seat=c:s");
+    has(&out, "-floating-panel k1");
     has(&out, "-ime k1-ime");
     has(&out, "types=\"text/html,text/plain\" seat=c:s");
     lacks(&out, ".keydown");
@@ -272,7 +275,7 @@ fn only_the_text() {
     );
     t.window("foot");
     t.send("!activate 0 tray seat=c:s");
-    let out = t.send("!keydown 0 k1 key=Enter mod-shift seat=c:s");
+    let out = t.send("!keydown 0 k1-panel key=Enter mod-shift seat=c:s");
     has(&out, "types=\"text/plain;charset=utf-8\"");
     // Terminals have other keys for it, unless it is as on a Mac.
     let out = t.pass(Duration::from_millis(100));
@@ -290,18 +293,18 @@ fn pins_and_limits() {
         t.text(&format!("text:{text}"), text);
     }
     let out = t.send("!activate 0 tray seat=c:s");
-    has(&out, "top-[40px]");
-    t.send("!keydown 0 k1 key=ArrowDown seat=c:s !keydown 1 k1 key=ArrowDown seat=c:s");
-    let out = t.send("!keydown 2 k1 key=p mod-ctrl seat=c:s");
+    has(&out, "place=top-right transient");
+    t.send("!keydown 0 k1-panel key=ArrowDown seat=c:s !keydown 1 k1-panel key=ArrowDown seat=c:s");
+    let out = t.send("!keydown 2 k1-panel key=p mod-ctrl seat=c:s");
     has(&out, "label=Unpin");
     assert_eq!(t.titles(), "a\\nc\\nb");
     t.send("!change 0 set-count value=1");
     assert_eq!(t.titles(), "a\\nc");
     t.pass(Duration::from_secs(8 * 86400));
     assert_eq!(t.titles(), "a");
-    t.send("!keydown 3 k1 key=Delete mod-ctrl seat=c:s");
+    t.send("!keydown 3 k1-panel key=Delete mod-ctrl seat=c:s");
     assert_eq!(t.titles(), "");
-    has(&t.send("!pointerdown 0 k1 seat=c:s"), "-view k1");
+    has(&t.send("!close 0 k1 seat=c:s"), "-floating-panel k1");
 }
 
 #[test]

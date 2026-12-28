@@ -101,6 +101,8 @@ impl Origin {
 pub struct Opened {
     /// The `application`
     app: String,
+    /// The program itself, if what opens comes out of one of its own windows, such as a tab
+    client: String,
     paths: Vec<String>,
     from: Origin,
     until: Instant,
@@ -118,6 +120,7 @@ impl Daemon {
         }
         self.opened.push(Opened {
             app: prop(props, "app").unwrap_or_default().to_owned(),
+            client: prop(props, "client").unwrap_or_default().to_owned(),
             paths,
             from,
             until: now + COUNTS,
@@ -145,6 +148,9 @@ impl Daemon {
             let at = self.opened.iter().position(|o| {
                 if !may_be(o) {
                     return false;
+                }
+                if !o.client.is_empty() {
+                    return o.client == client;
                 }
                 let name = o.app.rsplit(':').next().unwrap_or_default();
                 // The second one has a number after that.

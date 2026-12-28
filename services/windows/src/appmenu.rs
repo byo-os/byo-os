@@ -61,22 +61,20 @@ fn role_of_label(label: &str) -> Role {
     }
 }
 
-/// The names of `byo-menus` and of `standard` count first, then keys that mean the same everywhere.
 fn role(item: &ObjectState) -> Role {
+    match bar::role(item) {
+        Some("about") => return Role::About,
+        Some("settings") => return Role::Settings,
+        Some("quit") => return Role::Quit,
+        _ => {}
+    }
     let known = match text(item, "standard") {
         "" => item.id.rsplit(':').next().unwrap_or_default(),
         standard => standard,
     };
     match known {
-        "app-about" | "about" => Role::About,
         "app-hide" | "app-console" | "hide" => Role::Windows,
-        "app-quit" | "quit" => Role::Quit,
-        "settings" => Role::Settings,
-        _ => match text(item, "shortcut") {
-            "Ctrl+," | "Super+," => Role::Settings,
-            "Ctrl+Q" | "Super+Q" => Role::Quit,
-            _ => Role::Other,
-        },
+        _ => Role::Other,
     }
 }
 

@@ -2,7 +2,7 @@
 //!
 //! The buttons are three dots, until someone points at them. Then they grow into a cross, a
 //! triangle and a circle on a tray: bad, elsewhere and good, in the colors of our logo. The
-//! triangle points to where a window goes, which is the dock. Only windows in the full screen have the
+//! triangle points to where a window goes, which is the dock. The circle is two arrows if that button is for the full screen. Only windows in the full screen have the
 //! bar at the bottom, see `swipe.rs`.
 
 use std::io::{self, Write};
@@ -378,6 +378,30 @@ impl Look {
         }
     }
 
+    /// The same for small panels, which have less around them than windows
+    pub fn small(self) -> Self {
+        let old = self.sizes;
+        let less = |size: u16, least: f64| {
+            let size = f64::from(size);
+            (size * 0.88).round().max(least).min(size) as u16
+        };
+        let sizes = Sizes {
+            bar: less(old.bar, 16.0),
+            button: (less(old.button.0, 11.0), less(old.button.1, 11.0)),
+            close: old.close.map(|width| less(width, 11.0)),
+            frame_bottom: old.frame,
+            raise: 0,
+            ..old
+        };
+        Self {
+            shape: BarShape::Bar,
+            corners: Corners::Plain,
+            menus: Menus::Elsewhere,
+            sizes,
+            ..self
+        }
+    }
+
     /// What the `appearance` object says. It doesn't say anything about it without a theme, and then
     /// the setting counts.
     pub fn read(appearance: Option<&Object>, is_right: bool) -> Self {
@@ -447,8 +471,9 @@ impl Look {
                 _ => Opening::Zoom,
             },
             zoom: match value("window-zoom") {
+                "fit" => Zoom::Fit,
                 "fill" => Zoom::Fill,
-                _ => Zoom::Fit,
+                _ => Zoom::Full,
             },
             sizes: Sizes::read(signs, number),
             toolbars: Toolbars::read(|name| {
@@ -694,7 +719,8 @@ impl Window {
     /// The height of the part at the top of the content where our buttons usually are. Sheets hang
     /// below it.
     pub fn toolbar(&self) -> f64 {
-        match self.decorations == Decorations::Overlay && self.mode != Mode::Fullscreen {
+        let has_buttons = self.mode != Mode::Fullscreen || self.has_room();
+        match self.decorations == Decorations::Overlay && has_buttons {
             true => self.bar_height(),
             false => 0.0,
         }
@@ -716,9 +742,13 @@ impl Window {
             && self.size.w >= HANDLE_FITS
     }
 
-    /// In the full screen, it has a title bar for as long as the menu bar is shown, right below that.
+    /// In the full screen, it has a title bar for as long as the menu bar is shown, right below that, or while the pointer is
+    /// at the top. What has a toolbar instead is pushed down by the menu bar, see `pushed.rs`.
     pub fn has_full_bar(&self) -> bool {
-        self.below > 0.0 && self.mode == Mode::Fullscreen && !self.is_sheet()
+        self.below.is_some()
+            && self.mode == Mode::Fullscreen
+            && !self.is_sheet()
+            && !self.is_pushed()
     }
 
     /// The height of what a button for the menus can be in
@@ -830,16 +860,33 @@ impl Window {
     }
 
     pub fn covered(&self) -> Covered {
+        self.covered_with(self.part_of_room())
+    }
+
+    /// The same once the toolbar has made all of its room for the buttons, or has it back
+    pub fn covered_then(&self) -> Covered {
+        match self.has_room() && !self.is_pushed() {
+            true => self.covered_with(0.0),
+            false => self.covered_with(1.0),
+        }
+    }
+
+    /// `part` is how much of the space for the buttons there is.
+    fn covered_with(&self, part: f64) -> Covered {
         let top = self.strip();
         let (left, right) = match top > 0.0 {
             true => self.corners_with_buttons(),
             false => (0.0, 0.0),
         };
+        let shown = |size: f64| match part < 1.0 {
+            true => (size * part).round(),
+            false => size,
+        };
         Covered {
-            top,
+            top: shown(top),
             bottom: if self.has_handle() { HANDLE } else { 0.0 },
-            left,
-            right,
+            left: shown(left),
+            right: shown(right),
         }
     }
 
@@ -907,6 +954,7 @@ impl Window {
             true => "",
             false => "hidden",
         };
+        let fades = self.push_buttons_class();
         // An app only leaves space for the buttons themselves.
         let (ends, reach) = match self.look.signs {
             Signs::Dots => ("px-px", 0.0),
@@ -914,7 +962,7 @@ impl Window {
             _ => ("", inset.min(aside).min(REACH)),
         };
         let props = [
-            Prop::val("class", format!("absolute flex-row {ends} {hidden}")),
+            Prop::val("class", format!("absolute flex-row {ends} {hidden}{fades}")),
             Prop::val("events", "pointerenter,pointerleave"),
             Prop::val("top", (y - reach).to_string()),
             Prop::val(
@@ -1073,6 +1121,12 @@ impl Window {
                 "minimize" => self.look.dock.angle(),
                 _ => 0,
             };
+            // What the one for the size does now
+            let sign = match action {
+                "maximize" if self.mode == Mode::Fullscreen => "leave-full",
+                "maximize" if self.size_button() == Zoom::Full => "full",
+                _ => action,
+            };
             let (turn, small, spring) = entrance(action);
             // The shapes are drawn larger than they are shown, with thicker lines. They go at once,
             // all together.
@@ -1089,7 +1143,7 @@ impl Window {
                 Prop::val("rotate", format!("{turned}deg")),
             ];
             em.upsert_with("view", &part("shape"), &shape, |em| {
-                for (id, props) in lines(action, color, opacity) {
+                for (id, props) in lines(sign, color, opacity) {
                     em.upsert("view", &part(&id), &props)?;
                 }
                 Ok(())
@@ -1141,7 +1195,7 @@ impl Window {
     }
 }
 
-/// The parts of a shape that is 12 by 12 pixels
+/// The parts of a shape that is 12 by 12 pixels. `full` and `leave-full` are what `maximize` can be as well.
 fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
     let fades = "transition-colors duration-150";
     let (fill, border) = (color.class("bg", opacity), color.class("border", opacity));
@@ -1186,12 +1240,32 @@ fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
             ]
         }
         _ => {
-            vec![class(
-                "a",
-                &format!(
-                    "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-2 {border} {fades}"
-                ),
-            )]
+            let ring = format!(
+                "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-2 {border} {fades}"
+            );
+            // Two arrows, away from each other or towards each other: how far their tips are from the middle, the
+            // middle of their shafts, and that of the lines at the tips
+            let (tip, shaft, head) = match action {
+                "leave-full" => (2.0, 3.8, 4.0),
+                _ => (5.0, 3.3, 3.0),
+            };
+            let arrows = [
+                line("b", 6.5, (shaft, -shaft), -45),
+                line("c", 6.0, (head, -tip), 0),
+                line("d", 6.0, (tip, -head), 90),
+                line("e", 6.5, (-shaft, shaft), -45),
+                line("f", 6.0, (-head, tip), 0),
+                line("g", 6.0, (-tip, head), 90),
+            ];
+            // It can become another one, so all lines are always there.
+            let has_arrows = action != "maximize";
+            let shown = |(id, props): (String, Vec<Prop>), is_shown: bool| match is_shown {
+                true => (id, props),
+                false => class(&id, "hidden"),
+            };
+            let arrows = arrows.into_iter().map(|line| shown(line, has_arrows));
+            let ring = shown(class("a", &ring), !has_arrows);
+            std::iter::once(ring).chain(arrows).collect()
         }
     }
 }

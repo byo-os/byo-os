@@ -3,6 +3,7 @@
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::floating::{self, Floating, Rect};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if};
 
@@ -23,19 +24,7 @@ const CELL: u32 = 40;
 pub const COLUMNS: usize = 10;
 pub const ROWS: usize = 6;
 
-const SIZE: (f64, f64) = (424.0, 386.0);
-
-/// How close to the edges of the screen it may be, and to the caret
-const EDGE: f64 = 8.0;
-const GAP: f64 = 6.0;
-
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
-pub struct Rect {
-    pub x: f64,
-    pub y: f64,
-    pub w: f64,
-    pub h: f64,
-}
+const SIZE: (f64, f64) = (424.0, 380.0);
 
 pub struct Picker {
     pub number: u64,
@@ -46,6 +35,8 @@ pub struct Picker {
     pub anchor: Option<Rect>,
     pub view: View,
     pub is_open: bool,
+    /// Someone has moved it, so it stays there until they close it, whatever has the focus.
+    pub is_pinned: bool,
     /// Someone was asked where the caret is, and hasn't said it yet.
     pub is_asking: bool,
     /// When to stop waiting, or to ask again
@@ -56,27 +47,6 @@ pub struct Picker {
 fn kinds() -> impl Iterator<Item = categories::Category> {
     let all = categories::all().into_iter();
     all.filter(|c| c.group == "Emoji" || c.id == RECENT || c.id == SYMBOLS)
-}
-
-/// Below the caret, or above it if there is more space
-fn place(anchor: Option<Rect>, screen: (f64, f64)) -> (f64, f64) {
-    let (width, height) = SIZE;
-    let inside = |at: f64, size: f64, all: f64| at.min(all - EDGE - size).max(EDGE);
-    let Some(anchor) = anchor else {
-        let middle = |size: f64, all: f64| inside((all - size) / 2.0, size, all);
-        return (middle(width, screen.0), middle(height, screen.1));
-    };
-    let below = anchor.y + anchor.h + GAP;
-    let space = screen.1 - EDGE - below;
-    let above = anchor.y - GAP - height;
-    let y = match space < height && anchor.y - GAP - EDGE > space {
-        true => above,
-        false => below,
-    };
-    (
-        inside(anchor.x, width, screen.0),
-        inside(y, height, screen.1),
-    )
 }
 
 impl Picker {
@@ -99,6 +69,7 @@ impl Picker {
             anchor: None,
             view: View::new(format!("k{number}-v"), settings, true, used),
             is_open: false,
+            is_pinned: false,
             is_asking: false,
             next: now + PATIENCE,
         }
@@ -108,20 +79,9 @@ impl Picker {
         format!("k{}-{part}", self.number)
     }
 
-    /// The view that has all of it. What is typed into it doesn't take the focus from the app.
+    /// The panel that has all of it. What is typed into it doesn't take the focus from the app.
     pub fn root(&self) -> String {
         format!("k{}", self.number)
-    }
-
-    fn panel(&self, screen: (f64, f64)) -> [Prop; 2] {
-        let (x, y) = place(self.anchor, screen);
-        let (width, height) = SIZE;
-        let class = format!(
-            "absolute left-[{x:.0}px] top-[{y:.0}px] w-[{width}px] h-[{height}px] flex-col gap-2 p-2.5 \
-             rounded-menu border border-line-faint bg-raised shadow-xl pointer-events-auto"
-        );
-        // What is below it shouldn't get that.
-        [val("class", class), val("events", "pointerdown")]
     }
 
     /// Something was typed since that has moved the caret. It only follows into another line, or it would
@@ -130,7 +90,7 @@ impl Picker {
         let is_same = self.anchor.is_some_and(|old| {
             let is_near = |a: f64, b: f64, most: f64| (a - b).abs() < most;
             is_near(old.y, anchor.y, 3.0)
-                && is_near(old.h, anchor.h, 3.0)
+                && is_near(old.height, anchor.height, 3.0)
                 && is_near(old.x, anchor.x, 200.0)
         });
         if !is_same {
@@ -139,22 +99,22 @@ impl Picker {
         !is_same
     }
 
-    pub fn open(&mut self, used: &Used, screen: (f64, f64), page: &mut Page) {
+    pub fn open(&mut self, used: &Used, page: &mut Page) {
         self.is_open = true;
-        let root = [
-            val(
-                "class",
-                "absolute left-0 top-0 w-full h-full pointer-events-auto",
-            ),
-            // Before the field gets them
-            val("events", "keydown capture, pointerdown"),
-            flag("focus-over"),
-        ];
-        page.patch_with("view", "all", |page| {
-            page.put_with("view", &self.root(), &root, |page| {
-                page.put_with("view", &self.id("panel"), &self.panel(screen), |page| {
-                    self.draw(used, page);
-                });
+        let place = Floating {
+            title: "Characters",
+            width: SIZE.0,
+            height: Some(SIZE.1),
+            anchor: self.anchor,
+            is_transient: true,
+            ..Floating::default()
+        };
+        let class = format!("{} gap-2 px-2.5 pt-1 pb-2.5", floating::CONTENT);
+        // Before the field gets them
+        let content = [val("class", class), val("events", "keydown capture")];
+        page.put_with(floating::KIND, &self.root(), &place.props(), |page| {
+            page.put_with("view", &self.id("panel"), &content, |page| {
+                self.draw(used, page);
             });
         });
     }
@@ -229,8 +189,10 @@ impl Picker {
         page.patch("text", &self.id("name"), &[val("content", name)]);
     }
 
-    pub fn move_to(&self, screen: (f64, f64), page: &mut Page) {
-        page.patch("view", &self.id("panel"), &self.panel(screen));
+    /// The caret is somewhere else.
+    pub fn move_along(&self, page: &mut Page) {
+        let anchor = self.anchor.map(|a| a.prop());
+        page.patch(floating::KIND, &self.root(), anchor.as_slice());
     }
 
     /// Show another category, or what fits the text.
@@ -267,35 +229,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn it_stays_on_the_screen() {
-        let screen = (1280.0, 800.0);
-        let at = |x, y| {
-            let caret = Rect {
-                x,
-                y,
-                w: 1.0,
-                h: 20.0,
-            };
-            place(Some(caret), screen)
-        };
-        assert_eq!(at(100.0, 100.0), (100.0, 126.0));
-        // Above it
-        assert_eq!(at(100.0, 700.0), (100.0, 700.0 - GAP - SIZE.1));
-        assert_eq!(at(1270.0, 100.0).0, 1280.0 - EDGE - SIZE.0);
-        assert_eq!(at(-50.0, 100.0).0, EDGE);
-        assert_eq!(place(None, screen), (428.0, 207.0));
-        // Too small for it
-        assert_eq!(place(None, (300.0, 200.0)), (EDGE, EDGE));
-    }
-
-    #[test]
     fn it_only_follows_into_another_line() {
         let mut picker = Picker::new(1, "c:s".to_owned(), &Used::default(), Instant::now());
         let caret = |x, y| Rect {
             x,
             y,
-            w: 1.0,
-            h: 20.0,
+            width: 1.0,
+            height: 20.0,
         };
         assert!(picker.follow(caret(10.0, 10.0)));
         assert!(!picker.follow(caret(26.0, 10.0)));

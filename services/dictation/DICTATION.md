@@ -14,7 +14,8 @@ half a minute of silence, and leaving the field for nothing else.
 +dictation dictation:main languages="af=Afrikaans\n…" listening
 ```
 
-Apps may not send these, as people should always know why the microphone is on. While it is, there is a panel with the level. It
+Apps may not send these, as people should always know why the microphone is on. While it is, there is a
+[panel](../windows/WINDOWS.md#floating-panels) with the level, and closing that ends it. It
 is only turned on once a field has the focus, and passwords can’t be dictated.
 
 | Setting in `dictation` | Meaning |

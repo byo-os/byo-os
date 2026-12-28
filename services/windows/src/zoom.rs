@@ -1,5 +1,5 @@
-//! Zoom: a window gets as large as what is in it, so that as little as possible has to be scrolled, and
-//! gets its old size back the next time. The compositor knows how large that is, see `?measure` with `fit`.
+//! The button for the size, and zoom: a window gets as large as what is in it, so that as little as possible has to be
+//! scrolled, and gets its old size back the next time. The compositor knows how large that is, see `?measure` with `fit`.
 
 use super::*;
 use crate::flights::Way;
@@ -7,14 +7,38 @@ use crate::flights::Way;
 /// Smaller differences don't count.
 const ABOUT: f64 = 2.0;
 
-/// What the button for the size does, and two clicks on the title
+/// What the button for the size does
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Zoom {
-    /// It fits to what is in the window.
+    /// The window has the whole screen, in a space for itself.
     #[default]
-    Fit,
-    /// It fills the screen.
+    Full,
+    /// It fills the screen, next to the panels.
     Fill,
+    /// It fits to what is in the window.
+    Fit,
+}
+
+impl Zoom {
+    /// What it does with Alt (Option)
+    fn other(self) -> Self {
+        match self {
+            Self::Full | Self::Fit => Self::Fill,
+            Self::Fill => Self::Fit,
+        }
+    }
+}
+
+impl Window {
+    /// What the button for the size does with this one. Windows that belong to another one don't leave it alone, and one that
+    /// can only get so large wouldn't fill a screen.
+    pub fn size_button(&self) -> Zoom {
+        match self.look.zoom {
+            Zoom::Full if self.max.w > 0.0 || self.max.h > 0.0 => Zoom::Fit,
+            Zoom::Full if self.parent.is_some() => Zoom::Fill,
+            zoom => zoom,
+        }
+    }
 }
 
 #[derive(Default)]
@@ -26,16 +50,57 @@ pub struct Zooms {
     zoomed: HashMap<String, (Area, Size, Option<Size>)>,
 }
 
+impl Zooms {
+    /// The number of a question to the compositor, also if it is about something else
+    pub fn next_seq(&mut self) -> u64 {
+        self.next += 1;
+        self.next
+    }
+}
+
 fn is_about(a: Size, b: Size) -> bool {
     (a.w - b.w).abs() <= ABOUT && (a.h - b.h).abs() <= ABOUT
 }
 
 impl Daemon {
-    /// Make a window as large as its content or the screen, or as it was.
-    pub fn zoom(&mut self, id: &str) -> io::Result<()> {
+    /// Someone has pressed the button for the size.
+    pub fn press_size(&mut self, id: &str, has_alt: bool) -> io::Result<()> {
         let window = &self.windows[id];
-        let fills = self.look.zoom == Zoom::Fill || window.fills;
-        if fills || window.mode != Mode::Floating || !window.resizable || window.is_wrapped() {
+        if window.mode == Mode::Fullscreen {
+            return self.leave_full_screen(id);
+        }
+        let does = match (window.size_button(), has_alt) {
+            (usual, false) => usual,
+            (usual, true) => usual.other(),
+        };
+        match does {
+            Zoom::Full => self.set_mode(id, Mode::Fullscreen),
+            Zoom::Fill => self.toggle_maximized(id),
+            Zoom::Fit => self.fit_to_content(id),
+        }
+    }
+
+    /// Two clicks on the title bar never lead to another space.
+    pub fn zoom_by_title(&mut self, id: &str) -> io::Result<()> {
+        match self.look.zoom {
+            Zoom::Fit => self.fit_to_content(id),
+            Zoom::Full | Zoom::Fill => self.toggle_maximized(id),
+        }
+    }
+
+    /// Others want that, such as the menu Window.
+    pub fn zoom(&mut self, id: &str) -> io::Result<()> {
+        match self.look.zoom {
+            Zoom::Fill => self.toggle_maximized(id),
+            Zoom::Full | Zoom::Fit => self.fit_to_content(id),
+        }
+    }
+
+    /// Make a window as large as its content, or the screen if that has no size, or as it was.
+    fn fit_to_content(&mut self, id: &str) -> io::Result<()> {
+        let window = &self.windows[id];
+        if window.fills || window.mode != Mode::Floating || !window.resizable || window.is_wrapped()
+        {
             return self.toggle_maximized(id);
         }
         let size = window.wanted.unwrap_or(window.size);
@@ -50,10 +115,9 @@ impl Daemon {
             return self.set_area(id, old);
         }
         let window = &self.windows[id];
-        self.zooms.next += 1;
-        self.zooms.asked.insert(self.zooms.next, id.to_owned());
         let content = format!("{}-content", window.prefix);
-        let seq = self.zooms.next;
+        let seq = self.zooms.next_seq();
+        self.zooms.asked.insert(seq, id.to_owned());
         Emitter::new(&mut self.out)
             .frame(|em| em.request("measure", seq, &content, &[Prop::flag("fit")]))
     }

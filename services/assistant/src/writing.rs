@@ -7,13 +7,14 @@ use std::hash::{BuildHasher, Hasher};
 use byo::{Prop, mime};
 use byo_acp::agents::Agent;
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::floating::Rect;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
-use byo_kit::props::{get, has, number};
+use byo_kit::props::{get, has};
 
 use crate::engines::Engine;
 use crate::local::Model;
-use crate::panel::{Look, Panel, Rect, Shown};
+use crate::panel::{Look, Panel, Shown};
 use crate::prompts::{Action, LONGEST, Prompt, clean, fit};
 use crate::provider::{Job, OLLAMA_CLOUD, Progress, Provider, Task, Who, ollama_cloud};
 use crate::web::Stop;
@@ -96,7 +97,6 @@ pub struct Writing {
     questions: BTreeMap<u64, (u64, Who)>,
     /// What each seat has copied here: the object, and what is in it
     clips: BTreeMap<String, (String, String)>,
-    screen: (f64, f64),
     last: u64,
     /// What others know about us
     told: Option<Vec<Prop>>,
@@ -145,7 +145,6 @@ impl Writing {
             asked: BTreeMap::new(),
             questions: BTreeMap::new(),
             clips: BTreeMap::new(),
-            screen: (1280.0, 800.0),
             last: 0,
             told: None,
         }
@@ -158,17 +157,7 @@ impl Writing {
     }
 
     pub fn begin(&mut self) {
-        let all = "absolute left-0 top-0 w-full h-full pointer-events-none";
         self.page(|page| {
-            // Only there to know how large the screen is
-            let screen = [
-                val("order", "-1000"),
-                val("class", all),
-                val("events", "resize"),
-            ];
-            page.put("view", "screen", &screen);
-            // In front of windows and panels, but behind menus
-            page.put("view", "all", &[val("order", "890000"), val("class", all)]);
             for (key, value) in SETTINGS {
                 let mut props = vec![
                     val("domain", DOMAIN),
@@ -346,13 +335,7 @@ impl Writing {
 
     /// An answer to `?measure`
     pub fn measured(&mut self, number: u64, props: &[Prop]) {
-        let side = |name| byo_kit::props::number(props, name);
-        let rect = side("x").zip(side("y")).map(|(x, y)| Rect {
-            x,
-            y,
-            height: side("height").unwrap_or(0.0),
-        });
-        self.placed(number, rect);
+        self.placed(number, Rect::measured(props));
     }
 
     fn placed(&mut self, number: u64, anchor: Option<Rect>) {
@@ -640,7 +623,7 @@ impl Writing {
                 can_replace: request.can_replace,
                 can_insert: request.can_insert,
             };
-            request.panel.draw(&look, self.screen, &mut page);
+            request.panel.draw(&look, &mut page);
         }
         page.send(&self.out);
     }
@@ -729,17 +712,6 @@ impl Writing {
 
     /// `None` if it isn't about something of this
     pub fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> Option<bool> {
-        if id == "screen" {
-            if let (Some(width), Some(height)) = (number(props, "width"), number(props, "height")) {
-                self.screen = (width, height);
-                let mut page = Page::new(());
-                for request in self.requests.values().filter(|r| r.panel.is_open) {
-                    request.panel.move_to(self.screen, &mut page);
-                }
-                page.send(&self.out);
-            }
-            return Some(true);
-        }
         if let Some(key) = id.strip_prefix("set-") {
             let (key, _) = SETTINGS.iter().find(|(k, _)| *k == key)?;
             if kind == "change" {
@@ -756,8 +728,15 @@ impl Writing {
         let (number, part) = rest.split_once('-').unwrap_or((rest, ""));
         let number: u64 = number.parse().ok()?;
         match (part, kind) {
-            ("", "keydown") => return Some(self.key(number, props)),
-            ("panel", "pointerdown") => self.refocus(number),
+            ("panel", "keydown") => return Some(self.key(number, props)),
+            ("panel", "pointerdown") => {
+                self.refocus(number);
+                // Its background moves it.
+                return Some(false);
+            }
+            ("", "close") => self.button(number, "cancel"),
+            // It stays in any case.
+            ("", "moved") => {}
             ("wish", "input") => {
                 let text = get(props, "value").unwrap_or_default().to_owned();
                 if let Some(request) = self.requests.get_mut(&number)

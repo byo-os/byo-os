@@ -108,7 +108,7 @@ impl Remote {
 impl Window {
     /// The badge is as rare in the full screen as the title bar.
     fn hides_badge(&self) -> bool {
-        self.mode == Mode::Fullscreen && !self.has_full_bar()
+        self.mode == Mode::Fullscreen && !self.has_full_bar() && !self.has_room()
     }
 
     /// Sheets don't have one, as they are in a window that does.
@@ -132,7 +132,8 @@ impl Window {
         let hidden = if self.hides_badge() { "hidden" } else { "" };
         let class = format!(
             "absolute flex-row items-center justify-center rounded-full bg-accent overflow-hidden \
-             pointer-events-none {hidden}"
+             pointer-events-none {hidden}{}",
+            self.push_buttons_class()
         );
         let props = [
             Prop::val("class", class),
@@ -173,7 +174,7 @@ impl Window {
             ),
             Prop::val("order", "1"),
             // The window can still be moved and closed as always.
-            length("top", self.bar().max(self.toolbar())),
+            length("top", self.pushed() + self.bar().max(self.toolbar())),
             Prop::val("pointer-events", "auto"),
         ];
         em.upsert_with("view", &part("lost"), &props, |em| {

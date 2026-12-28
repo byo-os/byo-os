@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::diff::{self, Kind};
+use byo_kit::floating::{self, Floating, Rect};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
 
@@ -9,23 +10,6 @@ use crate::prompts::Action;
 
 const WIDTH: f64 = 500.0;
 const HIGHEST: f64 = 420.0;
-
-/// If there is that much space below the text, it is there.
-const ENOUGH: f64 = 300.0;
-
-/// How close to the edges of the screen it may be, and to the text
-const EDGE: f64 = 8.0;
-const GAP: f64 = 6.0;
-
-/// What is above and below the text in it
-const AROUND: f64 = 104.0;
-
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Rect {
-    pub x: f64,
-    pub y: f64,
-    pub height: f64,
-}
 
 /// What it shows now
 #[derive(Debug, Clone, PartialEq)]
@@ -100,30 +84,6 @@ impl Look<'_> {
     }
 }
 
-/// The classes for where it is, and how high the text in it can be
-fn place(anchor: Option<Rect>, (width, height): (f64, f64)) -> (String, f64) {
-    let own = WIDTH.min(width - 2.0 * EDGE);
-    let x = anchor.map_or((width - own) / 2.0, |a| a.x);
-    let x = x.min(width - EDGE - own).max(EDGE);
-    let (side, space) = match anchor {
-        None => (format!("top-[{:.0}px]", height / 4.0), height * 0.75 - EDGE),
-        Some(anchor) => {
-            // The end of a long text can be outside.
-            let y = anchor.y.clamp(0.0, (height - anchor.height).max(0.0));
-            let anchor = Rect { y, ..anchor };
-            let top = anchor.y + anchor.height + GAP;
-            let below = height - EDGE - top;
-            let above = anchor.y - GAP - EDGE;
-            match below >= ENOUGH || below >= above {
-                true => (format!("top-[{:.0}px]", top.max(EDGE)), below),
-                false => (format!("bottom-[{:.0}px]", height - anchor.y + GAP), above),
-            }
-        }
-    };
-    let most = (space.min(HIGHEST) - AROUND).max(80.0);
-    (format!("left-[{x:.0}px] w-[{own:.0}px] {side}"), most)
-}
-
 /// What was there and what is there now, with styles for both
 fn changes(old: &str, new: &str) -> [Prop; 2] {
     let mut content = String::new();
@@ -176,20 +136,6 @@ impl Panel {
         format!("{}-{part}", self.id)
     }
 
-    fn props(&self, screen: (f64, f64)) -> [Prop; 3] {
-        let (place, _) = place(self.anchor, screen);
-        let class = format!(
-            "absolute {place} flex-col gap-2 p-3 rounded-menu border border-line-faint bg-raised shadow-xl \
-             pointer-events-auto"
-        );
-        // It takes the keys if there is no field in it. What is below it shouldn't get clicks.
-        [
-            val("class", class),
-            flag("focusable"),
-            val("events", "pointerdown"),
-        ]
-    }
-
     /// Where the focus belongs
     pub fn focus(&self, shown: &Shown, page: &mut Page) {
         let part = match shown {
@@ -199,24 +145,29 @@ impl Panel {
         page.focus(&self.id(part), &self.seat);
     }
 
-    pub fn draw(&mut self, look: &Look, screen: (f64, f64), page: &mut Page) {
+    pub fn draw(&mut self, look: &Look, page: &mut Page) {
         if !self.is_open {
-            let root = [
-                // Only the panel itself is in the way.
+            let place = Floating {
+                title: look.action.label(),
+                width: WIDTH,
+                max_height: Some(HIGHEST),
+                anchor: self.anchor,
+                ..Floating::default()
+            };
+            // It takes the keys if there is no field in it.
+            let content = [
                 val(
                     "class",
-                    "absolute left-0 top-0 w-full h-full pointer-events-none",
+                    format!("{} gap-2 px-3 pt-1 pb-3", floating::CONTENT),
                 ),
-                val("events", "keydown capture"),
-                flag("focus-over"),
+                flag("focusable"),
+                val("events", "keydown capture, pointerdown"),
             ];
-            page.patch_with("view", "all", |page| {
-                page.put_with("view", &self.id, &root, |page| {
-                    page.put("view", &self.id("panel"), &self.props(screen));
-                });
+            page.put_with(floating::KIND, &self.id, &place.props(), |page| {
+                page.put("view", &self.id("panel"), &content);
             });
         }
-        let parts = self.content(look, place(self.anchor, screen).1);
+        let parts = self.content(look);
         let panel = self.id("panel");
         self.parts.update(&panel, parts, page);
         if !std::mem::replace(&mut self.is_open, true) {
@@ -224,39 +175,24 @@ impl Panel {
         }
     }
 
-    pub fn move_to(&self, screen: (f64, f64), page: &mut Page) {
-        page.patch("view", &self.id("panel"), &self.props(screen));
-    }
-
     pub fn close(&mut self, page: &mut Page) {
         if std::mem::take(&mut self.is_open) {
-            page.remove("view", &self.id);
+            page.remove(floating::KIND, &self.id);
             self.parts.clear();
         }
     }
 
-    fn content(&self, look: &Look, most: f64) -> Vec<Part> {
-        let head = Part::new("view", self.id("head"), |id, page| {
-            page.view(id, "w-full flex-row items-center gap-2 shrink-0", |page| {
-                let icon = [
-                    val("name", "sf:text.badge.checkmark fd:tools-check-spelling"),
-                    val("size", "16"),
-                ];
-                page.put("icon", &self.id("icon"), &icon);
-                let class = "text-sm font-semibold text-fg shrink-0";
-                page.text(&self.id("title"), look.action.label(), class);
-                page.view(&self.id("space"), "flex-1 min-w-0", |_| ());
-                page.text(
-                    &self.id("who"),
-                    look.who,
-                    "text-xs text-fg-muted truncate min-w-0",
-                );
-            });
+    fn content(&self, look: &Look) -> Vec<Part> {
+        // It has to be clear at any time who gets the text.
+        let who = Part::new("text", self.id("who"), |id, page| {
+            let hidden = if look.who.is_empty() { "hidden" } else { "" };
+            let class = format!("w-full shrink-0 text-xs text-fg-muted truncate {hidden}");
+            page.text(id, look.who, &class);
         });
-        vec![head, self.body(look, most), self.foot(look)]
+        vec![who, self.body(look), self.foot(look)]
     }
 
-    fn body(&self, look: &Look, most: f64) -> Part {
+    fn body(&self, look: &Look) -> Part {
         if let Shown::Wish(wish) = look.shown {
             return Part::new("view", self.id("asks"), |id, page| {
                 page.view(id, "w-full flex-col", |page| {
@@ -284,8 +220,8 @@ impl Panel {
             Shown::Failed(why) => plain(why, "text-sm text-danger break-words w-full"),
         };
         Part::new("scroll-view", self.id("text-scroll"), |_, page| {
-            let outside = format!("w-full max-h-[{most:.0}px]");
-            page.scroll(&self.id("text"), &outside, "w-full flex-col", |page| {
+            let outside = "w-full min-h-0 shrink";
+            page.scroll(&self.id("text"), outside, "w-full flex-col", |page| {
                 // Its lines are kept, so it isn't `Page::text`.
                 page.put("text", &self.id("answer"), &props);
             });
@@ -356,29 +292,6 @@ mod tests {
         assert_eq!(
             names(Action::Rewrite, &Shown::Working("Th".into()), true).1,
             ["cancel"]
-        );
-    }
-
-    #[test]
-    fn where_it_is() {
-        let screen = (1280.0, 800.0);
-        let at = |x, y| Some(Rect { x, y, height: 20.0 });
-        assert_eq!(
-            place(at(100.0, 100.0), screen),
-            ("left-[100px] w-[500px] top-[126px]".into(), 316.0)
-        );
-        assert_eq!(
-            place(at(1200.0, 700.0), screen).0,
-            "left-[772px] w-[500px] bottom-[106px]"
-        );
-        assert_eq!(
-            place(at(100.0, 5000.0), screen).0,
-            "left-[100px] w-[500px] bottom-[26px]"
-        );
-        assert_eq!(place(None, screen).0, "left-[390px] w-[500px] top-[200px]");
-        assert_eq!(
-            place(at(0.0, 0.0), (300.0, 200.0)).0,
-            "left-[8px] w-[284px] top-[26px]"
         );
     }
 

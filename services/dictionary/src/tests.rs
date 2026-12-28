@@ -201,8 +201,8 @@ fn from_a_menu() {
     let (number, text) = t.asked();
     assert_eq!(text, "Dog");
     let out = t.answer(number, "dog");
-    check(&out, "@view panels {\n+view p3 ");
-    check(&out, "top-[76px]");
+    check(&out, "+floating-panel p3 title=Dictionary width=380 ");
+    check(&out, "anchor=\"100 50 1 20\" transient");
     check(&out, "about dog");
     check(&out, "label=\"Open in Dictionary\"");
     check(&out, ".focus p3-panel seat=c:s");
@@ -223,7 +223,7 @@ fn from_a_menu() {
         &out,
         "launch 5 apps:byo-lexicon url=dict://other%20word seat=c:s",
     );
-    check(&out, "-view p3");
+    check(&out, "-floating-panel p3");
     assert!(t.service.panels.is_empty());
 }
 
@@ -237,24 +237,40 @@ fn closing_it() {
         t.service.panels[0].id.clone()
     };
     let id = open(&mut t);
-    let out = t.send(&format!("!keydown 0 {id} key=a seat=c:s"));
+    let out = t.send(&format!("!keydown 0 {id}-panel key=a seat=c:s"));
     check(&out, "handled=false");
-    let out = t.send(&format!("!keydown 1 {id} key=Escape seat=c:s"));
-    check(&out, &format!("-view {id}"));
+    let out = t.send(&format!("!keydown 1 {id}-panel key=Escape seat=c:s"));
+    check(&out, &format!("-floating-panel {id}"));
     let id = open(&mut t);
     check(
-        &t.send(&format!("!pointerdown 0 {id}-panel seat=c:s")),
-        "handled=true",
-    );
-    check(
-        &t.send(&format!("!pointerdown 1 {id} seat=c:s")),
-        &format!("-view {id}"),
+        &t.send(&format!("!close 0 {id} seat=c:s")),
+        &format!("-floating-panel {id}"),
     );
     // The answer comes after someone has looked up something else.
     t.send(".look-up dictionary:all text=one x=5 y=5 seat=c:s");
     let (first, _) = t.asked();
     t.send(".look-up dictionary:all text=two x=5 y=5 seat=c:s");
     assert_eq!(t.answer(first, "one"), "");
+}
+
+#[test]
+fn one_that_was_moved_stays() {
+    let mut t = start(&["a"]);
+    t.send(".look-up dictionary:all text=one x=5 y=5 seat=c:s");
+    let (number, _) = t.asked();
+    t.answer(number, "one");
+    let id = t.service.panels[0].id.clone();
+    check(&t.send(&format!("!moved 0 {id}")), "handled=true");
+    // The next word is shown in it.
+    lacks(
+        &t.send(".look-up dictionary:all text=two x=900 y=5 seat=c:s"),
+        "-floating-panel",
+    );
+    let (number, _) = t.asked();
+    let out = t.answer(number, "two");
+    check(&out, "about two");
+    lacks(&out, "floating-panel");
+    assert_eq!(t.service.panels[0].id, id);
 }
 
 #[test]
@@ -276,7 +292,7 @@ fn with_the_shortcut() {
     assert_eq!(text, "dog");
     check(&t.answer(number, "dog"), "about dog");
     // Once more closes it.
-    check(&t.send("!activate 1 look-up seat=c:s"), "-view p");
+    check(&t.send("!activate 1 look-up seat=c:s"), "-floating-panel p");
 
     // A password is nobody's business.
     t.send("!activate 2 look-up seat=c:s");

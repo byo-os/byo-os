@@ -13,7 +13,7 @@ hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlig
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 # Only those who draw them say what someone has done with them.
-controls = "share,alert,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view"
+controls = "share,alert,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view"
 # What people work in, and what does something there if it is told to, such as `.paste` and `.do`
 contents = "web-view,file-view,file-browser,annotation-view,character-view,media-view"
 # What people have decided about apps
@@ -227,6 +227,10 @@ rules = ["allow ask components?*"]
 # Has text rewritten, translated and so on
 [profile.writing-tools]
 rules = ["allow ask writing-tools?*"]
+
+# Has someone speak instead of typing, once they have chosen that in its menu
+[profile.dictation]
+rules = ["allow ask dictation?start,stop"]
 
 # Shows calendars and changes them
 [profile.calendar]

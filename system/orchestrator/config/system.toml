@@ -46,7 +46,7 @@ rules = ["allow claim text-field", "allow ask dictation?start,stop"]
 [[process]]
 name = "windows"
 command = "cargo run -p byo-windows"
-rules = ["allow claim app-window,document-title", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
+rules = ["allow claim app-window,document-title,floating-panel", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
 
 # Views of folders, dialogs for choosing files, and pictures of what is in them
 [[process]]
@@ -137,7 +137,8 @@ rules = ["allow claim share", "allow start *", "allow ask application?share", "a
 [[process]]
 name = "webview"
 command = "cargo run -p byo-webview"
-rules = ["allow claim web-view"]
+profile = "writing-tools"
+rules = ["allow claim web-view", "allow ask dictation?start,stop"]
 
 # Pictures and videos of the screen
 [[process]]
@@ -368,7 +369,7 @@ profile = "device-info"
 process = "app-byo-keyring*"
 profile = "passwords"
 
-# The browser fills them in, when someone wants it to
+# The browser fills them in, when someone wants it to. It also has the menus for the text of pages.
 [[match]]
 process = "app-byo-browser*"
-profile = "passwords"
+profile = ["passwords", "writing-tools", "dictation"]

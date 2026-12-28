@@ -8,13 +8,14 @@ use byo::{Command, Prop};
 use byo_capture::sound;
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::component::list::{self, Entry};
+use byo_kit::floating;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has};
 use byo_speech::language::{self, LANGUAGES, main_part};
 use byo_speech::setup::{self, Outcome, Setup};
 
-use crate::draw::{self, BARS, Shown};
+use crate::draw::{self, BARS, PANEL, Shown};
 use crate::listen::{Heard, Listener};
 
 const APP: &str = "byo-dictation";
@@ -701,7 +702,7 @@ impl Service {
                 true => self.finish(),
                 false => self.begin(part("seat")),
             },
-            ("press", "done") => self.finish(),
+            ("press", "done") | ("close", PANEL) => self.finish(),
             ("press", "ask") => self.answered(props),
             ("press", "problem") => self.out.batch(|em| em.destroy("alert", "problem")),
             ("change", id) => {
@@ -760,10 +761,9 @@ impl Service {
 
     pub fn draw(&mut self) {
         let Some(session) = &mut self.session else {
-            if self.has_frame {
-                let mut page = Page::new(());
-                self.drawn.update("all", Vec::new(), &mut page);
-                page.send(&self.out);
+            if std::mem::take(&mut self.has_frame) {
+                self.drawn.clear();
+                (self.out).batch(|em| em.destroy(floating::KIND, PANEL));
             }
             return;
         };
@@ -786,7 +786,7 @@ impl Service {
             can_end: !session.is_ending,
         };
         let part = draw::panel(&shown);
-        self.drawn.update("all", vec![part], &mut page);
+        (self.drawn).update_in(floating::KIND, PANEL, vec![part], &mut page);
         let is_time = self.drew_levels.elapsed() >= OFTEN;
         if is_on && is_time && std::mem::take(&mut session.has_new_levels) {
             draw::levels(levels, &mut page);
@@ -930,7 +930,7 @@ mod tests {
         let out = t.send(".text-context 2 before=a");
         assert!(out.contains(".text app:f text=\"\\n\""), "{out}");
         assert!(
-            out.contains("-ime voice") && out.contains("-view panel"),
+            out.contains("-ime voice") && out.contains("-floating-panel panel"),
             "{out}"
         );
         assert!(t.0.session.is_none());

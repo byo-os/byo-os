@@ -17,13 +17,14 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::dictionary::{Installed, url_of, write};
+use byo_kit::floating::{self, Rect};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::{get, has, number};
 
 use index::LONGEST;
 use library::{Answer, Dictionary, Folders, Kind, Library, Task};
-use panel::{Panel, Rect, Shown};
+use panel::{Panel, Shown};
 
 /// The object that everyone asks
 const ALL: &str = "all";
@@ -38,9 +39,6 @@ const APP: &str = "apps:byo-lexicon";
 
 /// It works wherever the focus is.
 const KEYS: &str = "Ctrl+Meta+D";
-
-/// In front of windows and panels, but behind menus
-const ORDER: &str = "890000";
 
 /// How long to wait for someone to say what is selected, and where that is
 const PATIENCE: Duration = Duration::from_millis(500);
@@ -111,7 +109,6 @@ struct Service {
     waiting: HashMap<u64, Wants>,
     wishes: Vec<Wish>,
     panels: Vec<Panel>,
-    screen: (f64, f64),
     /// There is no object to ask before it is known what there is.
     has_looked: bool,
     version: u64,
@@ -149,7 +146,6 @@ impl Service {
             waiting: HashMap::new(),
             wishes: Vec::new(),
             panels: Vec::new(),
-            screen: (1280.0, 800.0),
             has_looked: false,
             version: 0,
             now: Instant::now(),
@@ -163,7 +159,6 @@ impl Service {
     }
 
     fn start(&mut self) {
-        let all = "absolute left-0 top-0 w-full h-full pointer-events-none";
         self.page(|page| {
             // Settings can install and remove dictionaries, too.
             page.write(|em| em.observe("components"));
@@ -172,14 +167,6 @@ impl Service {
                 page.put("setting", &format!("set-{key}"), &props);
             }
             page.put("shortcut", "look-up", &[val("keys", KEYS)]);
-            // Only there to know how large the screen is
-            let screen = [
-                val("order", "-1000"),
-                val("class", all),
-                val("events", "resize"),
-            ];
-            page.put("view", "screen", &screen);
-            page.put("view", "panels", &[val("order", ORDER), val("class", all)]);
         });
         (self.work)(Job::Scan);
     }
@@ -383,13 +370,11 @@ impl Service {
         if word.is_empty() {
             return;
         }
-        self.close(seat);
-        let side = |name| number(props, name);
-        let point = side("x").zip(side("y")).map(|(x, y)| Rect {
-            x,
-            y,
-            height: side("height").unwrap_or(0.0),
-        });
+        // One that was moved is used again.
+        if self.panels.iter().any(|p| p.seat == seat && !p.is_pinned) {
+            self.close(seat);
+        }
+        let point = Rect::measured(props);
         self.wish(seat, word, State::Looking);
         match (get(props, "at").filter(|at| !at.is_empty()), point) {
             (Some(at), _) => {
@@ -441,13 +426,7 @@ impl Service {
         };
         let seat = wish.seat.clone();
         if wish.state == State::Place(seq) {
-            let side = |name| number(props, name);
-            let place = side("x").zip(side("y")).map(|(x, y)| Rect {
-                x,
-                y,
-                height: side("height").unwrap_or(0.0),
-            });
-            return self.placed(&seat, place);
+            return self.placed(&seat, Rect::measured(props));
         }
         let of = |name| get(props, name).unwrap_or_default();
         let word = match of("selected").trim() {
@@ -482,7 +461,6 @@ impl Service {
     }
 
     fn show(&mut self, seat: &str, shown: &Shown) {
-        let screen = self.screen;
         let mut page = Page::new(());
         let wish = self.wishes.iter().position(|w| w.seat == seat);
         if let Some(wish) = wish.map(|at| self.wishes.remove(at)) {
@@ -492,12 +470,12 @@ impl Service {
                     let id = format!("p{}", self.number());
                     let seat = seat.to_owned();
                     self.panels
-                        .push(Panel::open(id, seat, wish.anchor, screen, &mut page));
+                        .push(Panel::open(id, seat, wish.anchor, &mut page));
                     self.panels.len() - 1
                 }
             };
             self.panels[at].word = wish.word;
-            self.panels[at].draw(shown, screen, &mut page);
+            self.panels[at].draw(shown, &mut page);
             self.panels[at].focus(&mut page);
         }
         page.send(&self.out);
@@ -505,7 +483,7 @@ impl Service {
 
     fn close(&mut self, seat: &str) {
         let gone: Vec<_> = self.panels.extract_if(.., |p| p.seat == seat).collect();
-        self.page(|page| gone.iter().for_each(|p| page.remove("view", &p.id)));
+        self.page(|page| gone.iter().for_each(|p| page.remove(floating::KIND, &p.id)));
     }
 
     /// Show the app instead, with the word if there is one.
@@ -555,15 +533,6 @@ impl Service {
         match (id, kind) {
             // Whether this still runs
             (_, "ping") => {}
-            ("screen", "resize") => {
-                let side = |name| number(props, name).unwrap_or(0.0);
-                self.screen = (side("width"), side("height"));
-                self.page(|page| {
-                    self.panels
-                        .iter()
-                        .for_each(|p| p.move_to(self.screen, page))
-                });
-            }
             ("look-up", "activate") => self.toggle(seat),
             ("ime", "focus") => {
                 self.focused(seat, props);
@@ -588,7 +557,7 @@ impl Service {
 
     fn panel_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let start = id.split('-').next().unwrap_or_default();
-        let Some(panel) = self.panels.iter().find(|p| p.id == start) else {
+        let Some(panel) = self.panels.iter_mut().find(|p| p.id == start) else {
             return false;
         };
         let seat = panel.seat.clone();
@@ -602,15 +571,13 @@ impl Service {
             .iter()
             .any(|m| has(props, m));
         match (id.strip_prefix(start).unwrap_or_default(), kind) {
-            // Next to it
-            ("", "pointerdown") => self.close(&seat),
-            ("", "keydown") if !has_mod => match get(props, "key") {
+            ("", "close") => self.close(&seat),
+            ("", "moved") => panel.is_pinned = true,
+            ("-panel", "keydown") if !has_mod => match get(props, "key") {
                 Some("Escape") => self.close(&seat),
                 Some("Enter") => self.open_app(&seat),
                 _ => return false,
             },
-            // Nothing below it should get that.
-            ("-panel", "pointerdown") => {}
             ("-app", "press") => self.open_app(&seat),
             _ => return false,
         }

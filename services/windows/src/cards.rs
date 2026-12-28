@@ -12,6 +12,7 @@ use byo_kit::motion::{SOFT, STARTS, Track, is_far, lands, rubber};
 use byo_kit::objects::text;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
+use byo_kit::scrolls::{Scroll, Wheel};
 
 use crate::drag_sheet::Pull;
 use crate::origin::Origin;
@@ -175,6 +176,8 @@ struct Finger {
     lift: f64,
     /// There is nothing on the screen that it could move.
     is_idle: bool,
+    /// Two on a touchpad that scroll. They do the same, but press nothing.
+    is_touchpad: bool,
 }
 
 impl Finger {
@@ -246,6 +249,7 @@ pub struct Stage {
     /// Where that belongs
     to: Pose,
     finger: Option<Finger>,
+    wheel: Wheel,
     glide: Option<Glide>,
     /// A window whose card was pushed away, and when it comes back if its app hasn't closed it
     away: Option<(String, Instant)>,
@@ -686,12 +690,21 @@ impl Daemon {
         let is_primary = prop(props, "button").is_none_or(|b| b == "0");
         let finger = self.stage.as_ref().and_then(|s| s.finger.as_ref());
         // Losing the capture isn't about any seat.
-        let is_its = |finger: &Finger| prop(props, "seat").is_none_or(|s| s == finger.seat);
+        let is_its = |finger: &Finger| {
+            !finger.is_touchpad && prop(props, "seat").is_none_or(|s| s == finger.seat)
+        };
         let has_finger = finger.is_some_and(is_its);
+        let is_free = finger.is_none_or(|f| f.is_touchpad);
         match kind {
-            EventKind::PointerDown if is_primary && finger.is_none() => {
-                self.touch(part, seat, point(props))?;
+            EventKind::PointerDown if is_primary && is_free => {
+                if finger.is_some() {
+                    self.lift_finger(false)?;
+                }
+                self.touch(part, seat, point(props), false);
+                let none: &[Prop] = &[];
+                Emitter::new(&mut self.out).frame(|em| em.message("capture", part, none))?;
             }
+            EventKind::Scroll if part == FRONT => self.scroll_cards(seat, props)?,
             EventKind::PointerMove if has_finger => self.move_finger(point(props)),
             EventKind::PointerUp if has_finger => self.lift_finger(true)?,
             EventKind::LostPointerCapture if has_finger => self.lift_finger(false)?,
@@ -715,7 +728,48 @@ impl Daemon {
         pages.next().cloned()
     }
 
-    fn touch(&mut self, part: &str, seat: &str, at: Point) -> io::Result<()> {
+    /// Two fingers on a touchpad move the cards, or push the one up that the pointer is on. A wheel goes from one to the
+    /// next.
+    fn scroll_cards(&mut self, seat: &str, props: &[Prop]) -> io::Result<()> {
+        let now = Instant::now();
+        let finger = self.stage.as_ref().and_then(|s| s.finger.as_ref());
+        if finger.is_some_and(|f| !f.is_touchpad || f.seat != seat) {
+            return Ok(());
+        }
+        match Scroll::of(props) {
+            Scroll::Move(by) => {
+                let at = finger.map(|f| f.at);
+                if at.is_none() {
+                    self.touch(FRONT, seat, point(props), true);
+                }
+                let at = at.unwrap_or_else(|| point(props));
+                self.move_finger(Point {
+                    x: at.x + by.x,
+                    y: at.y + by.y,
+                });
+            }
+            Scroll::End if finger.is_some() => self.lift_finger(true)?,
+            Scroll::End | Scroll::Momentum => {}
+            Scroll::Turn(by) => {
+                let width = self.phone_screen().size.w;
+                let Some(stage) = self.stage.as_mut().filter(|s| s.view == View::Cards) else {
+                    return Ok(());
+                };
+                let step = stage.wheel.turn(by, now);
+                let last = stage.pages.len().saturating_sub(1);
+                let at = stage.current_index().unwrap_or(last);
+                let to = at.saturating_add_signed(step).min(last);
+                if to != at {
+                    let from = (stage.pose_now(now), Pose::STILL);
+                    stage.go(View::Cards, to, width, from, now);
+                    self.aim();
+                }
+            }
+        }
+        Ok(())
+    }
+
+    fn touch(&mut self, part: &str, seat: &str, at: Point, is_touchpad: bool) {
         let on = match part == BAR {
             true => On::Bar,
             false => On::Cards(self.card_at(at)),
@@ -734,9 +788,9 @@ impl Daemon {
                 pose: Pose::REST,
                 lift: 0.0,
                 is_idle: false,
+                is_touchpad,
             });
         }
-        Emitter::new(&mut self.out).frame(|em| em.message("capture", part, &[] as &[Prop]))
     }
 
     fn move_finger(&mut self, to: Point) {
@@ -815,6 +869,7 @@ impl Daemon {
         let seat = finger.seat.as_str();
         match (finger.on, finger.way) {
             (On::Bar, None) => Ok(()),
+            _ if finger.is_touchpad && finger.way.is_none() => Ok(()),
             (On::Cards(card), None) => match card.filter(|_| is_done) {
                 Some(card) => self.activate(&card, seat),
                 None if is_done => self.go_home(seat),
@@ -1161,7 +1216,7 @@ impl Daemon {
                     val("order", FRONT_ORDER),
                     val(
                         "events",
-                        "pointerdown,pointermove,pointerup,lostpointercapture,keydown",
+                        "pointerdown,pointermove,pointerup,lostpointercapture,scroll,keydown",
                     ),
                     val("touch-action", "none"),
                     flag("focusable"),

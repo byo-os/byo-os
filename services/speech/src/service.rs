@@ -5,6 +5,7 @@ use std::ops::Range;
 use byo::{Command, Prop};
 use byo_kit::alert::Alert;
 use byo_kit::component::list::Entry;
+use byo_kit::floating::{self, Floating};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::get;
@@ -32,6 +33,10 @@ const AHEAD: usize = 2;
 
 /// How many characters can be seen while they are read
 const SHOWN: usize = 44;
+
+/// The small panel with the controls, and how wide it is, so that these fit into it
+const PANEL: &str = "speech-panel";
+const WIDTH: f64 = 450.0;
 
 /// What takes long, and happens elsewhere. The answers come as [`Input`](crate::Input).
 pub trait Work {
@@ -462,7 +467,7 @@ impl Service {
                 let is_paused = self.reading.as_ref().is_some_and(|r| r.is_paused);
                 self.pause(!is_paused);
             }
-            ("press", "speech-stop") => self.stop(),
+            ("press", "speech-stop") | ("close", PANEL) => self.stop(),
             ("press", "problem") => self.out.batch(|em| em.destroy("alert", "problem")),
             ("change", id) => {
                 if let Some(key) = id.strip_prefix("set-") {
@@ -508,29 +513,39 @@ impl Service {
         let bar =
             reading.map(|r| Part::new("view", "speech-bar", |id, page| draw_bar(id, r, page)));
         let mut page = Page::new(());
-        if !std::mem::replace(&mut self.has_frame, true) {
-            // Above windows, but below menus, and at the top, as what is dictated is at the bottom
-            let class = "absolute left-0 top-12 w-full flex-row justify-center pointer-events-none";
-            let props = [val("order", "890000"), val("class", class)];
-            page.put_with("view", "speech-frame", &props, |_| ());
+        match bar {
+            Some(bar) => {
+                if !std::mem::replace(&mut self.has_frame, true) {
+                    // At the top, as what is dictated is at the bottom
+                    let place = Floating {
+                        title: "Speaking",
+                        width: WIDTH,
+                        place: "top",
+                        ..Floating::default()
+                    };
+                    page.put(floating::KIND, PANEL, &place.props());
+                }
+                (self.drawn).update_in(floating::KIND, PANEL, vec![bar], &mut page);
+            }
+            None => {
+                self.has_frame = false;
+                self.drawn.clear();
+                page.remove(floating::KIND, PANEL);
+            }
         }
-        let parts = bar.into_iter().collect();
-        self.drawn.update("speech-frame", parts, &mut page);
         page.send(&self.out);
     }
 }
 
 fn draw_bar(id: &str, reading: &Reading, page: &mut Page) {
-    let class = "pointer-events-auto flex-row items-center gap-2 pl-4 pr-2 py-2 skin-floating";
-    // Nothing below it should get those.
-    let props = [val("class", class), val("events", "pointerdown")];
-    page.put_with("view", id, &props, |page| {
+    let class = "w-full flex-row items-center gap-2 pl-3 pr-2 pt-1 pb-2";
+    page.view(id, class, |page| {
         let (text, mark) = shown(&reading.pieces[reading.piece], reading.word);
         let mut props = vec![
             val("content", text),
             val(
                 "class",
-                "w-[340px] text-sm text-fg whitespace-nowrap overflow-clip",
+                "flex-1 min-w-0 text-sm text-fg whitespace-nowrap overflow-clip",
             ),
         ];
         if !mark.is_empty() {
@@ -674,7 +689,7 @@ mod tests {
         }
         let out = t.send("");
         assert!(out.contains("!spoken 0 text:x"), "{out}");
-        assert!(out.contains("-view speech-bar"), "{out}");
+        assert!(out.contains("-floating-panel speech-panel"), "{out}");
         // What is still said about it doesn't matter.
         t.0.made(run, 3, Ok(sound(1)));
         assert!(t.1.take().is_empty());
@@ -695,6 +710,15 @@ mod tests {
         assert!(out.contains("label=Resume"), "{out}");
         t.send(".resume speech:main !press 0 speech-stop .stop speech:main");
         assert_eq!(t.1.take(), ["pause", "resume", "stop"]);
+        // Closing the panel is the same.
+        let out = t.send(".speak speech:main text=Zwei");
+        assert!(
+            out.contains("+floating-panel speech-panel title=Speaking"),
+            "{out}"
+        );
+        let out = t.send("!close 0 speech-panel");
+        assert!(out.contains("-floating-panel speech-panel"), "{out}");
+        assert_eq!(t.1.take(), ["make 0 espeak:de 3 Zwei", "stop"]);
         // Nothing to read
         t.send(".speak speech:main text=\" … \"");
         assert!(t.1.take().is_empty());

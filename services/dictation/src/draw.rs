@@ -1,5 +1,6 @@
 //! The small panel that shows that the microphone is on.
 
+use byo_kit::floating::{self, Floating};
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part};
 
@@ -16,12 +17,21 @@ pub struct Shown<'a> {
     pub can_end: bool,
 }
 
-/// The view that the panel is in
+/// The small panel for it
+pub const PANEL: &str = "panel";
+
+/// Wide enough for the longest text
+const WIDTH: f64 = 340.0;
+
+/// Put the panel on the screen, without anything in it.
 pub fn frame(page: &mut Page) {
-    // Above windows, but below menus
-    let class = "absolute left-0 bottom-24 w-full flex-row justify-center pointer-events-none";
-    let props = [val("order", "890000"), val("class", class)];
-    page.put_with("view", "all", &props, |_| ());
+    let place = Floating {
+        title: "Dictation",
+        width: WIDTH,
+        place: "bottom",
+        ..Floating::default()
+    };
+    page.put(floating::KIND, PANEL, &place.props());
 }
 
 fn bar_class(level: f32) -> String {
@@ -34,11 +44,9 @@ fn bar_id(i: usize) -> String {
 }
 
 pub fn panel(shown: &Shown) -> Part {
-    Part::new("view", "panel", |id, page| {
-        let class = "pointer-events-auto flex-row items-center gap-3 h-12 px-4 skin-floating";
-        // Nothing below it should get those.
-        let props = [val("class", class), val("events", "pointerdown")];
-        page.put_with("view", id, &props, |page| {
+    Part::new("view", "listening", |id, page| {
+        let class = "w-full flex-row items-center gap-3 h-11 px-3 pb-1";
+        page.view(id, class, |page| {
             let icon = [
                 val("name", "sf:mic.fill fd:audio-input-microphone"),
                 val("size", "18"),
@@ -53,7 +61,7 @@ pub fn panel(shown: &Shown) -> Part {
                     }
                 });
             }
-            let class = "text-sm text-fg whitespace-nowrap";
+            let class = "flex-1 min-w-0 text-sm text-fg truncate";
             page.text("status", shown.text, class);
             if shown.can_end {
                 let props = [val("label", "Done"), val("size", "sm")];

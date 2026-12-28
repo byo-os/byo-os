@@ -14,6 +14,7 @@ use crate::cards::View;
 use crate::overview::overview_focus;
 use crate::tiles::Tile;
 use crate::window::{Mode, Point};
+use crate::zoom::Zoom;
 use crate::{Daemon, number, prop};
 
 /// What the object is called that takes the messages
@@ -289,17 +290,22 @@ impl Daemon {
         self.manager.hides.as_ref().map(|(_, at)| *at)
     }
 
-    /// The pointer is at the title bar that is shown in the full screen, or not any more.
+    /// The pointer is at the title bar that is shown in the full screen, or at the toolbar if the window has that
+    /// instead, or not any more.
     pub fn use_full_bar(&mut self, id: Option<&str>) {
         self.manager.full_bar = id.map(str::to_owned);
     }
 
     /// The menu bar has to stay as long as this is so.
-    fn uses_full_bar(&self) -> bool {
+    pub fn uses_full_bar(&self) -> bool {
         let mut used = [&self.manager.full_bar, &self.manager.menu]
             .into_iter()
             .flatten();
-        used.any(|id| self.windows.get(id).is_some_and(|w| w.has_full_bar()))
+        used.any(|id| {
+            self.windows
+                .get(id)
+                .is_some_and(|w| w.has_full_bar() || w.is_pushed())
+        })
     }
 
     pub fn wake_menu(&mut self, now: Instant) -> io::Result<()> {
@@ -326,14 +332,15 @@ impl Daemon {
 
     /// What one can do with a window: names of [`Self::choose_in_menu`], what they are called, and
     /// whether they are checked. Those without a name are lines. The menu of the button for the size, with
-    /// `at_button`, doesn't have what this one and those next to it do already.
+    /// `at_button`, doesn't have what this one and those next to it do already, except for the full screen, which one
+    /// would look for there.
     fn window_menu(&self, id: &str, at_button: bool) -> Vec<(&'static str, &'static str, bool)> {
         let window = &self.windows[id];
         let is = |mode| window.mode == mode;
         let line = ("", "", false);
         let mut all = vec![("fullscreen", "Full Screen", is(Mode::Fullscreen))];
         if window.resizable {
-            if !at_button {
+            if !at_button || window.size_button() != Zoom::Fill {
                 all.push(("maximize", "Maximized", is(Mode::Maximized)));
             }
             all.push(line);
@@ -441,10 +448,7 @@ impl Daemon {
     fn choose_in_menu(&mut self, id: &str, name: &str, seat: &str) -> io::Result<()> {
         let mode = self.windows[id].mode;
         match name {
-            "fullscreen" if mode == Mode::Fullscreen => {
-                let before = self.windows[id].mode_before;
-                self.set_mode(id, before)
-            }
+            "fullscreen" if mode == Mode::Fullscreen => self.leave_full_screen(id),
             "fullscreen" => self.set_mode(id, Mode::Fullscreen),
             "maximize" => self.toggle_maximized(id),
             "windows" => self.act("show-windows", seat).map(|_| ()),
@@ -473,6 +477,9 @@ impl Daemon {
             if let Some(action) = action.filter(|_| self.drags.is_empty()) {
                 self.act(&action, seat)?;
             }
+            return Ok(true);
+        }
+        if self.full_edge_event(kind, id, Instant::now()) {
             return Ok(true);
         }
         let Some(rest) = id.strip_prefix(MENU) else {

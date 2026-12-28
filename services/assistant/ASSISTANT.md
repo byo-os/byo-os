@@ -50,7 +50,7 @@ answer. There can be one at a time: an older one gets `error=replaced`. What is 
 | `at`, `index` | the `text` and the character in it that the panel should be next to |
 | `can-replace`, `can-insert` | whether there are these buttons |
 
-The panel shows the answer while it comes, and isn't modal. Enter accepts it, and Escape closes it. The response comes once someone has pressed “Replace” or
+The panel is a [`floating-panel`](../windows/WINDOWS.md#floating-panels). It shows the answer while it comes, and isn't modal. Enter accepts it, and Escape closes it. The response comes once someone has pressed “Replace” or
 “Insert Below”. In all other cases, it has an `error`: `cancelled` (also after “Copy”), `off`, `empty`, `too-long` or `no-such-action`. Everyone has one at a
 time, and the next one ends it.
 

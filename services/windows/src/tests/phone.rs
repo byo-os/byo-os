@@ -333,6 +333,54 @@ fn all_windows_as_cards() {
 }
 
 #[test]
+fn a_touchpad_moves_the_cards() {
+    let mut t = phone();
+    for name in ["a", "b", "c"] {
+        t.open(name, OVERLAY);
+        t.later(1000);
+    }
+    t.send(".show-windows windows:manager seat=c:s");
+    assert_eq!(view(&t), View::Cards);
+    t.later(2000);
+    let scroll = |t: &mut Test, more: &str| {
+        t.send(&format!(
+            "!scroll 0 phone-cards client-x=195 client-y=450 seat=c:s {more}"
+        ))
+    };
+    // It goes where the fingers go.
+    scroll(&mut t, "phase=move");
+    scroll(&mut t, "delta-x=10 phase=move");
+    scroll(&mut t, "delta-x=200 phase=move");
+    let shift = t.window("c").shift;
+    assert!(
+        shift.is_direct && (shift.x - 200.0).abs() < 1.0,
+        "{shift:?}"
+    );
+    std::thread::sleep(std::time::Duration::from_millis(100));
+    scroll(&mut t, "phase=end");
+    assert_eq!(current(&t).as_deref(), Some("app:b"));
+    // Our spring does that already.
+    scroll(&mut t, "delta-x=500 phase=momentum");
+    scroll(&mut t, "phase=end");
+    assert_eq!(current(&t).as_deref(), Some("app:b"));
+    t.later(1000);
+    // Fingers that only rest press nothing.
+    scroll(&mut t, "phase=move");
+    scroll(&mut t, "phase=end");
+    assert_eq!(view(&t), View::Cards);
+
+    // Up closes the one that the pointer is on.
+    scroll(&mut t, "delta-y=-20 phase=move");
+    scroll(&mut t, "delta-y=-300 phase=move");
+    has(&scroll(&mut t, "phase=end"), "!close 0 app:b");
+
+    // A wheel goes from one to the next.
+    scroll(&mut t, "delta-y=20");
+    assert_eq!(current(&t).as_deref(), Some("app:a"));
+    assert_eq!(view(&t), View::Cards);
+}
+
+#[test]
 fn sideways_to_the_app_before() {
     let mut t = phone();
     for name in ["a", "b", "c"] {
