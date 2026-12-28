@@ -1437,8 +1437,13 @@ impl Lists {
                 return Ok(false);
             }
             ("keydown", _) => match text(props, "key") {
-                "Enter" if !toggle && list.current.is_some() => {
-                    let index = list.current.unwrap_or(0);
+                "Enter" if !toggle => {
+                    // One can be where the arrow keys go on from without being selected any more.
+                    let is_chosen =
+                        |i: &usize| list.selection == Selection::None || list.selected.contains(*i);
+                    let Some(index) = list.current.filter(is_chosen) else {
+                        return Ok(false);
+                    };
                     let mut open = vec![Prop::val("index", index.to_string())];
                     open.extend(seat);
                     self.event(out, "open", &id, &open)?;

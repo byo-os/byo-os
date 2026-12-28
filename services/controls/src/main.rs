@@ -3880,6 +3880,35 @@ mod tests {
     }
 
     #[test]
+    fn options_that_change_while_the_menu_is_open() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:s kind=select options=\"a=A\nb=B\nc=C\"");
+        t.send("!pointerdown 0 app_-s-root button=0");
+        t.send("?expand 1 app:s kind=select options=\"a=A\nc=C\"");
+        let out = t.send("!activate 0 app_-s-option1");
+        assert!(!out.contains("!change"), "{out}");
+        let out = t.send("!activate 1 app_-s-option2");
+        assert!(out.contains("!change 0 app:s value=c"), "{out}");
+    }
+
+    #[test]
+    fn enter_only_opens_what_is_selected() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:l kind=list-view count=3 item-height=20");
+        t.send("!keydown 0 app_-l-root key=ArrowDown");
+        assert!(
+            t.send("!keydown 1 app_-l-root key=Enter")
+                .contains("!open 0 app:l")
+        );
+        t.send("!pointerdown 0 app_-l-root button=0");
+        let out = t.send("!keydown 2 app_-l-root key=Enter");
+        assert!(
+            !out.contains("!open") && out.contains("handled=false"),
+            "{out}"
+        );
+    }
+
+    #[test]
     fn selects() {
         let mut t = Test::new();
         let props = "kind=select options=\"a=First\nb\nc=Third\" value=b class=w-40";

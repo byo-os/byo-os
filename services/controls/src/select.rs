@@ -18,6 +18,8 @@ struct Select {
     value: String,
     hover: bool,
     is_open: bool,
+    /// The values in the menu that is open, as the options can be others by the time that one is chosen
+    offered: Vec<String>,
     has_focus: bool,
 }
 
@@ -205,6 +207,7 @@ impl Selects {
                 value,
                 hover: false,
                 is_open: false,
+                offered: Vec::new(),
                 has_focus: false,
             }
         });
@@ -263,6 +266,11 @@ impl Selects {
             }
             ("pointerdown" | "keydown", "root") if !select.is_open => {
                 select.is_open = true;
+                let values = select
+                    .options()
+                    .into_iter()
+                    .map(|(value, _)| value.to_owned());
+                select.offered = values.collect();
                 let root = select.part("root");
                 let mut popup = vec![
                     Prop::val("at", root),
@@ -292,12 +300,12 @@ impl Selects {
                 .map(|()| true);
             }
             ("activate", option) => {
-                let options = select.options();
                 let index = option.strip_prefix("option").and_then(|i| i.parse().ok());
-                let Some((value, _)) = index.and_then(|i: usize| options.get(i)) else {
+                let value = index.and_then(|i: usize| select.offered.get(i)).cloned();
+                let is_there = |value: &String| select.options().iter().any(|(v, _)| v == value);
+                let Some(value) = value.filter(is_there) else {
                     return Ok(true);
                 };
-                let value = (*value).to_owned();
                 if value == select.value() {
                     return Ok(true);
                 }

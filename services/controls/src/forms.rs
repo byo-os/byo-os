@@ -56,6 +56,8 @@ struct Form {
     /// The options have no space next to each other, so they are in a menu, which can be open.
     is_menu: bool,
     is_open: bool,
+    /// The values in that menu, as the options can be others by the time that one is chosen
+    offered: Vec<String>,
 }
 
 #[derive(Default)]
@@ -863,6 +865,7 @@ impl Forms {
                 room: None,
                 is_menu: false,
                 is_open: false,
+                offered: Vec::new(),
             }
         });
         form.block = self.block;
@@ -1010,6 +1013,11 @@ impl Forms {
                 return Ok(true);
             }
             form.is_open = true;
+            let values = form
+                .options()
+                .into_iter()
+                .map(|(value, _)| value.to_owned());
+            form.offered = values.collect();
             return frame(out, |em| {
                 form.draw_again(em)?;
                 form.open_menu(em, seat)
@@ -1030,8 +1038,10 @@ impl Forms {
             ("focus" | "blur", _) => form.has_focus = kind == "focus",
             ("activate", part) => {
                 let index = part.strip_prefix("pick").and_then(|i| i.parse().ok());
-                let option = index.and_then(|i: usize| form.options().get(i).copied());
-                value = option.map(|(v, _)| v.to_owned());
+                let chosen = index.and_then(|i: usize| form.offered.get(i));
+                value = chosen
+                    .filter(|c| form.options().iter().any(|(v, _)| v == c))
+                    .cloned();
             }
             ("pointerdown", _) if get("button").unwrap_or("0") != "0" => return Ok(false),
             ("pointerdown", part) => {

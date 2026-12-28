@@ -45,6 +45,8 @@ struct Item {
     is_closed: bool,
     /// Its heading is closed.
     is_hidden: bool,
+    /// What it looks like now
+    shown: Option<Prop>,
 }
 
 #[derive(Default)]
@@ -141,6 +143,16 @@ impl Item {
 
     fn can_close(&self) -> bool {
         self.is("heading") && self.is("collapsible")
+    }
+
+    /// Draw what it looks like if that is different now.
+    fn show(&mut self, list: Option<&List>, em: &mut Em) -> io::Result<()> {
+        let look = self.look(list);
+        if self.shown.as_ref() == Some(&look) {
+            return Ok(());
+        }
+        self.shown = Some(look.clone());
+        em.patch("view", &self.part("root"), &[look])
     }
 
     fn look(&self, list: Option<&List>) -> Prop {
@@ -348,7 +360,7 @@ impl Sources {
         let old = self.items.remove(id);
         let was_told = old.as_ref().is_some_and(|i| i.is("collapsed"));
         let is_told = is_set(&props, "collapsed");
-        let item = Item {
+        let mut item = Item {
             list: props.get("in").cloned().unwrap_or_default(),
             prefix,
             index: props.get("index").and_then(|i| i.parse().ok()).unwrap_or(0),
@@ -358,8 +370,10 @@ impl Sources {
                 _ => is_told,
             },
             is_hidden: old.is_some_and(|i| i.is_hidden),
+            shown: None,
         };
         let list = self.lists.get(&item.list);
+        item.shown = Some(item.look(list));
         frame(&mut *out, |em| {
             let mut inside = Em::new(Vec::new());
             item.draw(&mut inside, list)?;
@@ -389,7 +403,7 @@ impl Sources {
                 let is_hidden = !item.is("heading") && above.is_some_and(|(_, closed)| *closed);
                 if item.is_hidden != is_hidden {
                     item.is_hidden = is_hidden;
-                    em.patch("view", &item.part("root"), &[item.look(list)])?;
+                    item.show(list, em)?;
                 }
             }
             Ok(())
@@ -397,12 +411,10 @@ impl Sources {
     }
 
     /// Show what is selected now.
-    fn refresh(&self, out: Out, id: &str) -> io::Result<()> {
+    fn refresh(&mut self, out: Out, id: &str) -> io::Result<()> {
         let list = self.lists.get(id);
-        let mut items = self.items.values().filter(|i| i.list == id);
-        frame(out, |em| {
-            items.try_for_each(|i| em.patch("view", &i.part("root"), &[i.look(list)]))
-        })
+        let mut items = self.items.values_mut().filter(|i| i.list == id);
+        frame(out, |em| items.try_for_each(|item| item.show(list, em)))
     }
 
     /// The list or item that an object of an expansion belongs to, and which part of it that is
