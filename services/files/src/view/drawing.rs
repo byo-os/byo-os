@@ -1,7 +1,7 @@
 //! What a view looks like.
 
 use std::collections::HashSet;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use byo::Prop;
 use byo_kit::formats;
@@ -12,9 +12,7 @@ use super::{
     COLUMN, EDITS, IN_STACK, MODES, Mode, Pane, SMALL, Stack, Told, View, draw_open, draw_sign,
     name_of, tile_space,
 };
-use crate::folder::{
-    Entry, Folders, Place, Sort, describe_kind, describe_time, home, matches, search_of,
-};
+use crate::folder::{Entry, Folders, Sort, describe_kind, describe_time, home, search_of};
 use crate::page::{Files as _, Page};
 use crate::place::{self, describe as short_path};
 

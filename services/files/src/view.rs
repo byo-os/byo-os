@@ -13,7 +13,6 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
 use byo::Prop;
-use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::ranges;
 
@@ -21,8 +20,7 @@ use crate::banner::Banner;
 use crate::desk::Desk;
 use crate::flight::Flights;
 use crate::folder::{
-    Content, Entry, Folders, Place, Sort, compare, describe_kind, describe_time, home, matches,
-    search_of, search_path,
+    Content, Entry, Folders, Place, Sort, compare, home, matches, search_of, search_path,
 };
 use crate::groups::{self, Grouping};
 use crate::narrow::Space;
@@ -31,9 +29,8 @@ use crate::origin::Then;
 use crate::page::{Files as _, Page};
 use crate::panel::{Hover, Panel};
 use crate::peek::Peek;
-use crate::place::{self, describe as short_path};
+use crate::place::{self};
 use crate::sources::Question;
-use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::{get, has};
 
 /// So many items are there right away, before the list says how many it can show.
