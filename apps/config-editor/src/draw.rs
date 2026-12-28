@@ -5,7 +5,6 @@ use std::path::Path;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
-use byo_kit::props::get;
 use byo_kit::split::{self, Panes};
 use byo_kit::titles;
 
@@ -647,51 +646,36 @@ fn menus(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
             page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                draw_items(app, "menu", items, page);
+                draw_items(app, "menu", title, items, page);
             });
         })
     });
     menus.collect()
 }
 
-fn draw_items(app: &App, start: &str, items: &[Item], page: &mut Page) {
-    for (i, (name, label, keys)) in items.iter().enumerate() {
-        if *name == "-" {
-            // The line below something has a name that no other menu has.
-            let above = items[..i].last().map_or("", |i| i.0);
-            let id = format!("{start}-line-{above}");
-            page.put("menu-item", &id, &[val("type", "separator")]);
-            continue;
+fn draw_items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
+    byo_kit::menus::items(page, start, title, items, |item| {
+        if item.name == "copy-value" {
+            item.standard = "copy";
         }
-        let mut props = vec![val("label", *label)];
-        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-        let standard = match *name {
-            "copy-value" => "copy",
-            name => name,
-        };
-        props.extend(byo_kit::bar::standard("Edit", standard));
-        flag_if(&mut props, "disabled", !app.can(name));
-        if *name == "only-own" {
-            props.push(val("type", "checkbox"));
-            flag_if(&mut props, "checked", app.only_own);
+        item.disable(!app.can(item.name));
+        if item.name == "only-own" {
+            item.check(app.only_own);
         }
-        let id = format!("{start}-{name}");
-        match *name {
-            "new" => page.put_with("menu-item", &id, &props, |page| {
-                draw_items(app, start, &NEW, page);
-            }),
-            _ => page.put("menu-item", &id, &props),
+        if item.name == "new" {
+            let all = NEW.iter().map(|(name, label, _)| {
+                let mut props = vec![val("label", *label)];
+                flag_if(&mut props, "disabled", !app.can(name));
+                (format!("{start}-{name}"), props)
+            });
+            item.inside = all.collect();
         }
-    }
+    });
 }
 
 /// A menu for what is selected, where the event was
 pub fn popup(app: &App, event: &[Prop], page: &mut Page) {
-    let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
-    let props = names
-        .iter()
-        .filter_map(|(to, from)| Some(val(to, get(event, from)?)));
-    page.put_with("popup", "popup", &props.collect::<Vec<_>>(), |page| {
-        draw_items(app, "pop", &POPUP, page);
+    byo_kit::context::open_with("popup", event, page, |page| {
+        draw_items(app, "pop", "popup", &POPUP, page);
     });
 }

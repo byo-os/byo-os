@@ -3,7 +3,7 @@
 use byo_capture::sound::PERMISSION;
 use byo_kit::device;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, cut, flag_if, shorten};
+use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
 use jiff::tz::TimeZone;
@@ -671,27 +671,14 @@ fn wave(app: &App) -> Vec<Part> {
 
 /// What is under the pointer while someone drags a recording
 pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
-    let mut props = vec![
-        val("types", TYPES.join(",")),
-        val("actions", "copy"),
-        val("name", format!("{title}.wav")),
-        val("x", "10"),
-        val("y", "10"),
-    ];
-    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-    page.put_with("drag", id, &props, |page| {
-        let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised border \
-                     border-line shadow-lg";
-        page.view(&format!("{id}-box"), class, |page| {
-            let icon = [
-                val("name", "mime:audio/x-wav mime:audio/x-generic"),
-                val("size", "18"),
-            ];
-            page.put("icon", &format!("{id}-icon"), &icon);
-            let class = "text-sm text-fg whitespace-nowrap";
-            page.text(&format!("{id}-name"), &shorten(title, 30), class);
-        });
-    });
+    let badge = byo_kit::drags::Badge {
+        types: &TYPES.join(","),
+        actions: "copy",
+        icon: "mime:audio/x-wav mime:audio/x-generic",
+        title,
+        more: vec![val("name", format!("{title}.wav"))],
+    };
+    badge.draw(id, seat, page);
 }
 
 fn menus(app: &App) -> Vec<Part> {

@@ -5,7 +5,6 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
-use byo_kit::props::get;
 use byo_kit::{form, split};
 
 use super::{APP, App, State, TEXT};
@@ -820,30 +819,19 @@ fn titles(app: &App) -> Vec<Part> {
 }
 
 pub fn symbol_menu(app: &App, event: &[Prop], page: &mut Page) {
-    let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
-    let at = names.iter();
-    let at = at.filter_map(|(to, from)| Some(val(to, get(event, from)?)));
-    let at: Vec<_> = at.collect();
-    page.put_with("popup", "popup", &at, |page| {
+    byo_kit::context::open_with("popup", event, page, |page| {
         entries(app, "pop", "symbol", &SYMBOL, page);
     });
 }
 
 /// What is at the pointer while someone drags a symbol
 pub fn dragged(id: &str, item: &Item, seat: &str, page: &mut Page) {
-    let mut props = vec![
-        val("types", TEXT),
-        val("actions", "move,copy"),
-        val("x", "10"),
-        val("y", "10"),
-    ];
-    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-    page.put_with("drag", id, &props, |page| {
-        let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised border \
-                     border-line shadow-lg";
-        page.view(&format!("{id}-box"), class, |page| {
-            let class = "text-sm text-fg whitespace-nowrap";
-            page.text(&format!("{id}-text"), &shorten(&item.short, 30), class);
-        });
-    });
+    let badge = byo_kit::drags::Badge {
+        types: TEXT,
+        actions: "move,copy",
+        icon: "",
+        title: &item.short,
+        more: Vec::new(),
+    };
+    badge.draw(id, seat, page);
 }

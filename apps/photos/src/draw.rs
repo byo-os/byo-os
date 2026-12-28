@@ -6,7 +6,6 @@ use std::path::Path;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
-use byo_kit::props::get;
 use byo_kit::{form, share, split, titles};
 
 use crate::library::{Group, LEVELS, Level};
@@ -1036,15 +1035,12 @@ pub enum Menu {
 }
 
 pub fn menu(app: &App, which: Menu, event: &[Prop], page: &mut Page) {
-    let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
-    let at = names.iter();
-    let at = at.filter_map(|(to, from)| Some(val(to, get(event, from)?)));
     let all: &[Item] = match which {
         Menu::Pictures => &PICTURES,
         Menu::Place => &PLACE,
         Menu::Album => &ALBUM,
     };
-    page.put_with("popup", "popup", &at.collect::<Vec<_>>(), |page| {
+    byo_kit::context::open_with("popup", event, page, |page| {
         items(app, "pop", "more", all, page);
     });
 }

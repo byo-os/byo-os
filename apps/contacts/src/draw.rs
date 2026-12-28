@@ -6,7 +6,6 @@ use byo::Prop;
 use byo_kit::letters::Sections;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
-use byo_kit::props::get;
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
 
@@ -1117,32 +1116,19 @@ fn titles(contacts: &Contacts) -> Vec<Part> {
 
 /// A menu where the pointer is
 pub fn popup(contacts: &Contacts, all: &[Item], event: &[Prop], page: &mut Page) {
-    let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
-    let at = names.iter();
-    let at = at.filter_map(|(to, from)| Some(val(to, get(event, from)?)));
-    let at: Vec<_> = at.collect();
-    page.put_with("popup", "popup", &at, |page| {
+    byo_kit::context::open_with("popup", event, page, |page| {
         items(contacts, "pop", "popup", all, page);
     });
 }
 
 /// What is at the pointer while someone drags people
 pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
-    let mut props = vec![
-        val("types", VCARD),
-        val("actions", "copy,move"),
-        val("x", "10"),
-        val("y", "10"),
-    ];
-    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-    page.put_with("drag", id, &props, |page| {
-        let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised border \
-                     border-line shadow-lg";
-        page.view(&format!("{id}-box"), class, |page| {
-            let name = "sf:person.crop.circle fd:x-office-address-book";
-            icon(&format!("{id}-icon"), name, "18", "", page);
-            let class = "text-sm text-fg whitespace-nowrap";
-            page.text(&format!("{id}-text"), &shorten(title, 30), class);
-        });
-    });
+    let badge = byo_kit::drags::Badge {
+        types: VCARD,
+        actions: "copy,move",
+        icon: "sf:person.crop.circle fd:x-office-address-book",
+        title,
+        more: Vec::new(),
+    };
+    badge.draw(id, seat, page);
 }

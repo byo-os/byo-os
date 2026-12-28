@@ -5,7 +5,6 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
-use byo_kit::props::get;
 use byo_kit::weather::{Day, Hour, Now, Weather, degrees};
 use byo_kit::{form, share, split};
 
@@ -748,11 +747,7 @@ fn places(app: &App, page: &mut Page) {
 
 /// The menu of the right button
 pub fn place_menu(app: &App, event: &[Prop], page: &mut Page) {
-    let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
-    let at = names.iter();
-    let at = at.filter_map(|(to, from)| Some(val(to, get(event, from)?)));
-    let at: Vec<_> = at.collect();
-    page.put_with("popup", "popup", &at, |page| {
+    byo_kit::context::open_with("popup", event, page, |page| {
         items(app, "pop", "place", &PLACE, page);
         items(app, "pop", "more", &[("delete", "Remove Place", "")], page);
     });
@@ -760,20 +755,12 @@ pub fn place_menu(app: &App, event: &[Prop], page: &mut Page) {
 
 /// What is at the pointer while someone drags a place
 pub fn dragged(id: &str, place: &Spot, seat: &str, page: &mut Page) {
-    let mut props = vec![
-        val("types", TEXT),
-        val("actions", "move,copy"),
-        val("x", "10"),
-        val("y", "10"),
-    ];
-    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-    page.put_with("drag", id, &props, |page| {
-        let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised border \
-                     border-line shadow-lg";
-        page.view(&format!("{id}-box"), class, |page| {
-            icon(&format!("{id}-icon"), PIN, "16", "", page);
-            let class = "text-sm text-fg whitespace-nowrap";
-            page.text(&format!("{id}-text"), &shorten(&place.label, 30), class);
-        });
-    });
+    let badge = byo_kit::drags::Badge {
+        types: TEXT,
+        actions: "move,copy",
+        icon: PIN,
+        title: &place.label,
+        more: Vec::new(),
+    };
+    badge.draw(id, seat, page);
 }

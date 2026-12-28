@@ -13,10 +13,11 @@ use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
-use byo::tree::{ObjectState, ObjectTree, PropValue};
+use byo::tree::{ObjectTree, PropValue};
 use byo::{Command, Prop};
 use byo_kit::bar::whole;
 use byo_kit::device;
+use byo_kit::objects::{Object, is, text};
 use byo_kit::opening::asked_by;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -81,19 +82,6 @@ enum Does {
     Launch(String, Option<String>),
     /// An app that shows something about another, and the address of that
     Link(String, String),
-}
-
-type Object = ObjectState;
-
-fn text<'a>(object: &'a Object, name: &str) -> &'a str {
-    match object.props.get(name) {
-        Some(PropValue::Str(value)) => value,
-        _ => "",
-    }
-}
-
-fn is(object: &Object, name: &str) -> bool {
-    object.props.contains_key(name)
 }
 
 struct Menus {

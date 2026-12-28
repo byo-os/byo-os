@@ -3,7 +3,6 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
-use byo_kit::props::get;
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
 use jiff::civil::Date;
@@ -467,11 +466,7 @@ fn calendar_row(i: usize, calendar: &Calendar, is_renamed: bool, page: &mut Page
 }
 
 pub fn calendar_menu(calendar: &Calendar, event: &[Prop], page: &mut Page) {
-    let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
-    let props = names
-        .iter()
-        .filter_map(|(to, from)| Some(val(to, get(event, from)?)));
-    page.put_with("popup", "cal-menu", &props.collect::<Vec<_>>(), |page| {
+    byo_kit::context::open_with("cal-menu", event, page, |page| {
         page.put("menu-item", "cal-rename", &[val("label", "Rename")]);
         page.put("menu-item", "cal-line", &[val("type", "separator")]);
         for (color, label) in COLORS {

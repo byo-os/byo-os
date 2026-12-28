@@ -26,8 +26,9 @@ use byo::emitter::Emitter;
 use byo::parser::parse;
 use byo::protocol::{Command, EventKind};
 use byo::scanner::{Handler, Scanner};
-use byo::tree::{ObjectState, ObjectTree, PropValue};
+use byo::tree::ObjectTree;
 use byo::{Prop, byo_write};
+use byo_kit::objects::{Object, is, text};
 use byo_kit::opening::{asked_by, new_token};
 
 use draw::{LOOK, Part};
@@ -68,20 +69,6 @@ const OBSERVED: [&str; 28] = [
     "calendar",
     "weather",
 ];
-
-type Object = ObjectState;
-
-/// The value of a prop, or nothing.
-fn text<'a>(object: &'a Object, name: &str) -> &'a str {
-    match object.props.get(name) {
-        Some(PropValue::Str(value)) => value,
-        _ => "",
-    }
-}
-
-fn is(object: &Object, name: &str) -> bool {
-    object.props.contains_key(name)
-}
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
     props.iter().find_map(|p| match p {

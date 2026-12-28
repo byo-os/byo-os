@@ -17,13 +17,23 @@ pub fn is_wanted(event: &[Prop], start: &str) -> bool {
     get(event, "button") == Some("2") && local.starts_with(start)
 }
 
-/// Open it where the `!pointerdown` was. The items are called `pop-` with their name, and the `popup` gets
-/// `!close`, after which the app removes it.
-pub fn open<I>(id: &str, event: &[Prop], items: &[Item], page: &mut Page<I>) {
+/// Where an event was, for a `popup` that opens there
+pub fn place(event: &[Prop]) -> Vec<Prop> {
     let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
     let place = names.iter();
     let place = place.filter_map(|(to, from)| Some(val(to, get(event, from)?)));
-    page.put_with("popup", id, &place.collect::<Vec<_>>(), |page| {
+    place.collect()
+}
+
+/// Open one with other items, such as those of [`crate::menus::items`].
+pub fn open_with<I>(id: &str, event: &[Prop], page: &mut Page<I>, f: impl FnOnce(&mut Page<I>)) {
+    page.put_with("popup", id, &place(event), f);
+}
+
+/// Open it where the `!pointerdown` was. The items are called `pop-` with their name, and the `popup` gets
+/// `!close`, after which the app removes it.
+pub fn open<I>(id: &str, event: &[Prop], items: &[Item], page: &mut Page<I>) {
+    open_with(id, event, page, |page| {
         for (i, (name, label, can)) in items.iter().enumerate() {
             if *name == "-" {
                 let line = [val("type", "separator")];

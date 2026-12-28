@@ -1,6 +1,51 @@
 //! What people drag out of an app. There can be several things at once, as some are held on the shelf for later
 //! without the app knowing about it. See “Holding” in `system/compositor/CLIPBOARD.md`.
 
+use byo::Prop;
+
+use crate::out::val;
+use crate::page::{Page, shorten};
+
+/// What is at the pointer while someone drags something: a small box with an icon and a name
+pub struct Badge<'a> {
+    pub types: &'a str,
+    /// Such as `copy,move`
+    pub actions: &'a str,
+    /// The names of its icon, if it has one
+    pub icon: &'a str,
+    pub title: &'a str,
+    pub more: Vec<Prop>,
+}
+
+impl Badge<'_> {
+    pub fn draw<I>(self, id: &str, seat: &str, page: &mut Page<I>) {
+        let mut props = vec![
+            val("types", self.types),
+            val("actions", self.actions),
+            val("x", "10"),
+            val("y", "10"),
+        ];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        props.extend(self.more);
+        page.put_with("drag", id, &props, |page| {
+            let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised border \
+                         border-line shadow-lg";
+            page.view(&format!("{id}-box"), class, |page| {
+                if !self.icon.is_empty() {
+                    let icon = [
+                        val("name", self.icon),
+                        val("size", "18"),
+                        val("class", "shrink-0"),
+                    ];
+                    page.put("icon", &format!("{id}-icon"), &icon);
+                }
+                let class = "text-sm text-fg whitespace-nowrap";
+                page.text(&format!("{id}-text"), &shorten(self.title, 30), class);
+            });
+        });
+    }
+}
+
 /// By the ID of their `drag`
 #[derive(Debug)]
 pub struct Drags<T>(Vec<(String, T)>);

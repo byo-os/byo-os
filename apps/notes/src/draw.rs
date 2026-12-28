@@ -5,8 +5,7 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
-use byo_kit::props::get;
+use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
 use byo_kit::titles;
@@ -850,21 +849,13 @@ fn titles(notes: &Notes) -> Vec<Part> {
     menus.collect()
 }
 
-/// Where a menu opens for an event
-fn at(event: &[Prop]) -> Vec<Prop> {
-    let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
-    let props = names.iter();
-    let props = props.filter_map(|(to, from)| Some(val(to, get(event, from)?)));
-    props.collect()
-}
-
 /// For the note that is open, which the right button has chosen before
 pub fn note_menu(notes: &Notes, event: &[Prop], page: &mut Page) {
     let all: &[Item] = match can(notes, "restore") {
         true => &FOR_DELETED,
         false => &FOR_NOTE,
     };
-    page.put_with("popup", "popup", &at(event), |page| {
+    byo_kit::context::open_with("popup", event, page, |page| {
         items(notes, "pop", "note", all, page);
     });
 }
@@ -877,7 +868,7 @@ pub fn folder_menu(row: &Row, event: &[Prop], page: &mut Page) {
         Place::Deleted => &[("empty", "Delete All")],
         _ => &[("folder", "New Folder")],
     };
-    page.put_with("popup", "popup", &at(event), |page| {
+    byo_kit::context::open_with("popup", event, page, |page| {
         for (name, label) in all {
             let mut props = vec![val("label", *label)];
             flag_if(&mut props, "disabled", *name == "empty" && row.count == 0);
@@ -921,21 +912,12 @@ pub fn ask(question: &str, page: &mut Page) {
 
 /// What is at the pointer while someone drags a note
 pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
-    let mut props = vec![
-        val("types", TYPES.join(",")),
-        val("actions", "copy,move"),
-        val("x", "10"),
-        val("y", "10"),
-    ];
-    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-    page.put_with("drag", id, &props, |page| {
-        let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised border \
-                     border-line shadow-lg";
-        page.view(&format!("{id}-box"), class, |page| {
-            let name = "sf:note.text fd:text-x-generic";
-            icon(&format!("{id}-icon"), name, "18", "", page);
-            let class = "text-sm text-fg whitespace-nowrap";
-            page.text(&format!("{id}-text"), &shorten(title, 30), class);
-        });
-    });
+    let badge = byo_kit::drags::Badge {
+        types: &TYPES.join(","),
+        actions: "copy,move",
+        icon: "sf:note.text fd:text-x-generic",
+        title,
+        more: Vec::new(),
+    };
+    badge.draw(id, seat, page);
 }

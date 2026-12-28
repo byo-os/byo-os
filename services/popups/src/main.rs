@@ -11,9 +11,10 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use byo::protocol::Command;
-use byo::tree::{ObjectState, ObjectTree, PropValue};
+use byo::tree::ObjectTree;
 use byo::{Prop, byo_write};
 use byo_kit::keys::KeyStyle;
+use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
@@ -30,19 +31,6 @@ const STILL: f64 = 5.0;
 
 /// Where the pointer was so long ago says where it is going.
 const TRAIL: Duration = Duration::from_millis(100);
-
-type Object = ObjectState;
-
-fn text<'a>(object: &'a Object, name: &str) -> &'a str {
-    match object.props.get(name) {
-        Some(PropValue::Str(value)) => value,
-        _ => "",
-    }
-}
-
-fn is(object: &Object, name: &str) -> bool {
-    object.props.contains_key(name)
-}
 
 fn is_separator(item: &Object) -> bool {
     text(item, "type") == "separator"

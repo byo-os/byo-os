@@ -5,7 +5,6 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
-use byo_kit::props::get;
 use byo_kit::{share, split};
 
 use super::{APP, Details, List, Over, Place, Reminders, Row, Side, TEXT, Todo};
@@ -1117,44 +1116,27 @@ fn titles(reminders: &Reminders) -> Vec<Part> {
     menus.collect()
 }
 
-/// Where a menu opens for an event
-fn at(event: &[Prop]) -> Vec<Prop> {
-    let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
-    let props = names.iter();
-    let props = props.filter_map(|(to, from)| Some(val(to, get(event, from)?)));
-    props.collect()
-}
-
 pub fn todo_menu(reminders: &Reminders, event: &[Prop], page: &mut Page) {
-    page.put_with("popup", "popup", &at(event), |page| {
+    byo_kit::context::open_with("popup", event, page, |page| {
         items(reminders, "pop", "todo", &FOR_TODO, page);
     });
 }
 
 pub fn list_menu(reminders: &Reminders, event: &[Prop], page: &mut Page) {
     let (title, all) = MENUS[3];
-    page.put_with("popup", "popup", &at(event), |page| {
+    byo_kit::context::open_with("popup", event, page, |page| {
         items(reminders, "pop", title, all, page);
     });
 }
 
 /// What is at the pointer while someone drags a reminder
 pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
-    let mut props = vec![
-        val("types", TEXT),
-        val("actions", "move,copy"),
-        val("x", "10"),
-        val("y", "10"),
-    ];
-    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-    page.put_with("drag", id, &props, |page| {
-        let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised border \
-                     border-line shadow-lg";
-        page.view(&format!("{id}-box"), class, |page| {
-            let name = "sf:circle fd:emblem-default";
-            icon(&format!("{id}-icon"), name, "16", "", page);
-            let class = "text-sm text-fg whitespace-nowrap";
-            page.text(&format!("{id}-text"), &shorten(title, 30), class);
-        });
-    });
+    let badge = byo_kit::drags::Badge {
+        types: TEXT,
+        actions: "move,copy",
+        icon: "sf:circle fd:emblem-default",
+        title,
+        more: Vec::new(),
+    };
+    badge.draw(id, seat, page);
 }
