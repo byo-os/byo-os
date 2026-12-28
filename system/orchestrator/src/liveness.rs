@@ -3,6 +3,9 @@
 //! A process that hasn't answered anything for a while is sent `!ping`, which it answers
 //! with `!ack` like any other event. If it has done that before, but doesn't any more,
 //! it is stuck. Nothing is known about those that never do.
+//!
+//! While nothing happens but that, it is asked less and less often, so that a computer that
+//! nobody uses can sleep. As soon as something else is sent to it, it is asked again if it is silent.
 
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
@@ -22,6 +25,8 @@ pub struct Timing {
     pub quiet: Duration,
     /// How long it then has to answer.
     pub answer: Duration,
+    /// How long it is left alone at most while nothing else is sent to it.
+    pub longest: Duration,
 }
 
 impl Default for Timing {
@@ -29,6 +34,7 @@ impl Default for Timing {
         Self {
             quiet: Duration::from_secs(5),
             answer: Duration::from_secs(10),
+            longest: Duration::from_secs(80),
         }
     }
 }
@@ -39,6 +45,8 @@ pub struct Health {
     asked: Option<Instant>,
     knows_ping: bool,
     stuck: bool,
+    /// How often in a row it has only answered pings, while nothing else was sent to it
+    idle: u32,
 }
 
 #[derive(Default)]
@@ -58,9 +66,19 @@ impl Liveness {
         if is_ping {
             health.asked = None;
             health.knows_ping = true;
+            health.idle = health.idle.saturating_add(1);
+        } else {
+            health.idle = 0;
         }
         if std::mem::take(&mut health.stuck) {
             self.changes.push((process, false));
+        }
+    }
+
+    /// Something was sent to a process that it should answer.
+    pub fn expects_answer(&mut self, process: ProcessId) {
+        if let Some(health) = self.processes.get_mut(&process) {
+            health.idle = 0;
         }
     }
 
@@ -72,6 +90,7 @@ impl Liveness {
             asked: None,
             knows_ping: false,
             stuck: false,
+            idle: 0,
         })
     }
 
@@ -89,17 +108,19 @@ impl Liveness {
             .replace(now)
             .is_some_and(|last| now.duration_since(last) >= AWAY);
         let mut to_ping = Vec::new();
+        let timing = self.timing;
         for (id, health) in &mut self.processes {
+            let quiet = (timing.quiet * (1 << health.idle.min(8))).min(timing.longest);
             match &mut health.asked {
                 Some(asked) if was_away => *asked = now,
                 Some(asked) => {
                     let silent = now.duration_since((*asked).max(health.last_answer));
-                    if health.knows_ping && !health.stuck && silent >= self.timing.answer {
+                    if health.knows_ping && !health.stuck && silent >= timing.answer {
                         health.stuck = true;
                         self.changes.push((*id, true));
                     }
                 }
-                None if now.duration_since(health.last_answer) >= self.timing.quiet => {
+                None if now.duration_since(health.last_answer) >= quiet.max(timing.quiet) => {
                     health.asked = Some(now);
                     to_ping.push(*id);
                 }
@@ -138,17 +159,37 @@ mod tests {
     }
 
     #[test]
+    fn those_with_nothing_to_do_are_asked_less_often() {
+        let (mut liveness, at) = asked(true);
+        let mut pings = Vec::new();
+        for t in 6..300 {
+            if liveness.check(at(t)) == [ID] {
+                pings.push(t);
+                liveness.answered(ID, true, at(t));
+            }
+        }
+        assert_eq!(pings, [15, 35, 75, 155, 235]);
+        // It gets a key, and doesn't answer.
+        liveness.expects_answer(ID);
+        assert_eq!(liveness.check(at(300)), [ID]);
+        for t in 301..311 {
+            assert_eq!(liveness.check(at(t)), []);
+        }
+        assert_eq!(liveness.take_changes(), [(ID, true)]);
+    }
+
+    #[test]
     fn stuck_processes_are_found_and_may_come_back() {
         let (mut liveness, at) = asked(true);
-        // Asked again after 5 s, it has 10 s to answer.
-        for t in 6..20 {
-            assert_eq!(liveness.check(at(t)).len(), usize::from(t == 10));
+        // Asked again after 10 s, it has 10 s to answer.
+        for t in 6..25 {
+            assert_eq!(liveness.check(at(t)).len(), usize::from(t == 15));
         }
         assert_eq!(liveness.take_changes(), []);
-        liveness.check(at(20));
-        liveness.check(at(21));
+        liveness.check(at(25));
+        liveness.check(at(26));
         assert_eq!(liveness.take_changes(), [(ID, true)]);
-        liveness.answered(ID, true, at(22));
+        liveness.answered(ID, true, at(27));
         assert_eq!(liveness.take_changes(), [(ID, false)]);
     }
 

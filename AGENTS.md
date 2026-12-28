@@ -363,7 +363,7 @@ the protocol extensible.
 - `touch`, `gesture`, `paste`
 
 The orchestrator uses ACKs for **liveness detection** (`liveness.rs`).
-A program that hasn't answered anything for 5 seconds gets `!ping seq _`,
+A program that hasn't answered anything for 5 seconds (or longer, while nothing is sent to it) gets `!ping seq _`,
 to be answered with `!ack ping seq` like any other event. It should
 come from the main loop, not from a thread that only reads, unless the
 main loop is waiting for something. If a

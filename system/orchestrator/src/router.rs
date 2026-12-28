@@ -2919,6 +2919,7 @@ impl Router {
 
     /// Get the next expand sequence number for a subscriber.
     fn next_expand_seq(&mut self, subscriber: ProcessId) -> u64 {
+        self.liveness.expects_answer(subscriber);
         let seq = self.expand_seqs.entry(subscriber).or_insert(0);
         let current = *seq;
         *seq += 1;
@@ -2927,6 +2928,9 @@ impl Router {
 
     /// Get the next event sequence number for a (destination, event_type) pair.
     fn next_event_seq(&mut self, target: ProcessId, event_type: &str) -> u64 {
+        if event_type != PING {
+            self.liveness.expects_answer(target);
+        }
         let seq = self
             .event_seqs
             .entry((target, event_type.to_owned()))
@@ -2938,6 +2942,7 @@ impl Router {
 
     /// Get the next request sequence number for a (destination, request_kind) pair.
     fn next_request_seq(&mut self, target: ProcessId, request_kind: &str) -> u64 {
+        self.liveness.expects_answer(target);
         let seq = self
             .request_seqs
             .entry((target, request_kind.to_owned()))

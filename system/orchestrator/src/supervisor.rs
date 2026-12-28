@@ -1532,6 +1532,7 @@ mod tests {
         router.liveness.timing = crate::liveness::Timing {
             quiet: Duration::ZERO,
             answer: Duration::from_millis(1500),
+            longest: Duration::ZERO,
         };
         let end = tokio::time::timeout(
             Duration::from_secs(20),
