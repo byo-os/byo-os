@@ -170,6 +170,7 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
                 select("opt-display-rendering", options, chosen, page);
             },
         );
+        screens.draw_hdr(settings, page);
     });
 }
 

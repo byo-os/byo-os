@@ -1,11 +1,13 @@
 //! Who dictates into which field, and what is still being turned into text. See `DICTATION.md`.
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{BTreeMap, HashMap, VecDeque};
+use std::io;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_capture::sound;
+use byo_kit::address::Address;
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::component::list::{self, Entry};
 use byo_kit::floating;
@@ -15,8 +17,11 @@ use byo_kit::props::{get, has};
 use byo_speech::language::{self, LANGUAGES, main_part};
 use byo_speech::setup::{self, Outcome, Setup};
 
+use crate::consent::{self, Agreed, Form};
 use crate::draw::{self, BARS, PANEL, Shown};
+use crate::engine::{Said, With};
 use crate::listen::{Heard, Listener};
+use crate::online;
 
 const APP: &str = "byo-dictation";
 
@@ -27,14 +32,30 @@ const ID: &str = "main";
 const METHOD: &str = "voice";
 
 /// The settings, in the domain `dictation`, and what they are by default
-const SETTINGS: [(&str, &str); 4] = [
+const SETTINGS: [(&str, &str); 9] = [
     ("enabled", "false"),
     ("shortcut", "Control*2"),
     ("language", "system"),
+    // `whisper`, `live` or `online`
+    ("engine", "whisper"),
     ("model", "balanced"),
+    ("live-model", "accurate"),
+    ("address", online::ADDRESS),
+    ("online-model", online::MODEL),
+    ("allowed", ""),
 ];
 
 pub const MODELS: [&str; 3] = ["fast", "balanced", "accurate"];
+
+/// Languages that have a small model of their own for `live`, as `live-fast-en` and so on
+const SMALL: [&str; 3] = ["en", "de", "es"];
+
+/// Those that the large model for `live` was made for. It finds out by itself for others, which rarely goes well.
+const LIVE: [&str; 35] = [
+    "ar", "bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "he", "hi", "hr", "hu", "it",
+    "ja", "ko", "lt", "lv", "mt", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "th", "tr",
+    "uk", "vi", "zh",
+];
 
 /// How long someone can say nothing until it ends
 const SILENCE: Duration = Duration::from_secs(30);
@@ -54,26 +75,31 @@ const PATIENCE: Duration = Duration::from_millis(600);
 /// How often the levels change
 const OFTEN: Duration = Duration::from_millis(60);
 
-/// What to recognize, and with what
-#[derive(Debug, Clone, PartialEq)]
-pub struct Job {
-    pub index: u64,
-    pub program: PathBuf,
-    pub model: PathBuf,
-    pub language: String,
-    pub samples: Vec<f32>,
-}
-
 /// What takes long, and happens elsewhere. The answers come as [`Input`](crate::Input).
 pub trait Work {
     /// Turn the microphone on.
     fn listen(&mut self, run: u64);
     /// Turn it off.
     fn deafen(&mut self);
-    /// They are recognized one after the other.
-    fn recognize(&mut self, job: Job);
+    /// Someone will soon say something.
+    fn prepare(&mut self, with: With);
+    /// Nobody dictates any more.
+    fn rest(&mut self);
+    /// Someone has begun a sentence, and this will recognize it. They are recognized one after the other.
+    fn begin(&mut self, index: u64, with: With);
+    fn more(&mut self, index: u64, samples: Vec<f32>);
+    /// It is over, and this is all of it.
+    fn end(&mut self, index: u64, samples: Vec<f32>);
+    /// Nobody needs it any more.
+    fn forget(&mut self, index: u64);
     /// The program and the file with the model, if they are there
     fn tools(&self, model: &str) -> Option<(PathBuf, PathBuf)>;
+    /// The library and the folder with a model for `live`, if they are there
+    fn live_tools(&self, model: &str) -> Option<(PathBuf, PathBuf)>;
+    /// The key for a server, which is empty if there is none
+    fn key(&self, address: &Address) -> String;
+    /// Keep another one, or none if it is empty.
+    fn set_key(&mut self, address: &Address, key: &str) -> io::Result<()>;
     fn tell(&self) -> setup::Tell;
 }
 
@@ -82,6 +108,58 @@ pub fn needed(model: &str) -> Vec<&'static Entry> {
     let model = format!("speech-model-{model}");
     let all = ["whisper", model.as_str()];
     all.iter().filter_map(|id| list::find(id)).collect()
+}
+
+/// The same for `live`
+pub fn needed_live(model: &str) -> Vec<&'static Entry> {
+    let model = format!("speech-model-live-{model}");
+    let all = ["sherpa-onnx", model.as_str()];
+    all.iter().filter_map(|id| list::find(id)).collect()
+}
+
+/// Why nothing can be recognized yet
+#[derive(Debug, PartialEq)]
+enum Missing {
+    /// Something has to be installed.
+    Parts(Vec<&'static Entry>),
+    /// Nobody has agreed that this server hears it.
+    Consent,
+}
+
+/// Who hears what is said to a server, as it is written down if someone agrees
+fn who(address: &Address) -> String {
+    format!("server:{}", address.origin())
+}
+
+/// What a sentence seems to be while someone says it
+struct Unfinished {
+    index: u64,
+    target: String,
+    text: String,
+    /// What is before the caret, once we know that
+    before: Option<String>,
+}
+
+/// What can be seen of one in a field. It isn't a part of the text there yet.
+struct Composed {
+    index: u64,
+    target: String,
+    text: String,
+    before: String,
+}
+
+/// A question about what is before the caret
+struct Question {
+    seq: u64,
+    until: Instant,
+    target: String,
+}
+
+/// What will be inserted
+struct Ready {
+    index: u64,
+    target: String,
+    text: String,
 }
 
 struct Session {
@@ -98,12 +176,16 @@ struct Session {
     last_said: Instant,
     levels: VecDeque<f32>,
     has_new_levels: bool,
-    /// Which field each part that isn't text yet is for
-    pending: HashMap<u64, String>,
+    /// The sentence that someone is saying
+    current: Option<u64>,
+    /// Which field each sentence that isn't text yet is for
+    pending: BTreeMap<u64, String>,
+    unfinished: Option<Unfinished>,
+    composed: Option<Composed>,
     /// What will be inserted, in this order
-    ready: VecDeque<(String, String)>,
-    /// The first of those waits for the answer to this, until then
-    question: Option<(u64, Instant)>,
+    ready: VecDeque<Ready>,
+    /// The first of those waits for the answer to this, or else the unfinished one.
+    question: Option<Question>,
     /// The microphone is off. Only what was said until then is still being written.
     is_ending: bool,
 }
@@ -118,6 +200,9 @@ pub struct Service {
     /// Of the next part that is recognized. None is used twice.
     index: u64,
     setup: Option<Setup>,
+    /// The window about a server
+    form: Option<Form>,
+    form_parts: Parts,
     /// Who wants to dictate once everything is there
     waiting: Option<String>,
     told: Option<Vec<Prop>>,
@@ -154,6 +239,21 @@ fn joined(before: &str, text: &str) -> String {
         true => text.to_owned(),
         false => format!(" {text}"),
     }
+}
+
+fn is_modifier(key: &str) -> bool {
+    matches!(
+        key,
+        "Shift"
+            | "Control"
+            | "Alt"
+            | "AltGraph"
+            | "Meta"
+            | "CapsLock"
+            | "NumLock"
+            | "Fn"
+            | "FnLock"
+    )
 }
 
 /// What someone says to begin a new line. Only alone, as it could be a part of a sentence otherwise.
@@ -198,6 +298,8 @@ impl Service {
             question: 0,
             index: 0,
             setup: None,
+            form: None,
+            form_parts: Parts::default(),
             waiting: None,
             told: None,
             shortcut: None,
@@ -210,11 +312,14 @@ impl Service {
     pub fn start(&mut self) {
         self.out.batch(|em| {
             for (key, default) in SETTINGS {
-                let props = [
+                let mut props = vec![
                     val("domain", "dictation"),
                     val("key", key),
                     val("default", default),
                 ];
+                if key == "allowed" {
+                    props.push(val("type", "list"));
+                }
                 em.upsert("setting", &format!("set-{key}"), &props)?;
             }
             Ok(())
@@ -238,6 +343,68 @@ impl Service {
             .unwrap_or("balanced")
     }
 
+    fn address(&self) -> Option<Address> {
+        Address::parse(self.setting("address"))
+    }
+
+    fn may_hear(&self, address: &Address) -> bool {
+        let who = who(address);
+        self.setting("allowed").lines().any(|w| w == who)
+    }
+
+    /// What recognizes the next sentence. It is never another engine than the one that someone has chosen.
+    fn with(&self) -> Result<With, Missing> {
+        let language = recognizer_language(self.setting("language"));
+        match self.setting("engine") {
+            "online" => {
+                let address = self.address().filter(|a| self.may_hear(a));
+                let address = address.ok_or(Missing::Consent)?;
+                Ok(With::Online {
+                    key: self.work.key(&address),
+                    address,
+                    model: self.setting("online-model").to_owned(),
+                    language,
+                })
+            }
+            "live" => {
+                let is_small =
+                    self.setting("live-model") == "fast" && SMALL.contains(&language.as_str());
+                let name = match is_small {
+                    true => format!("fast-{language}"),
+                    false => "accurate".to_owned(),
+                };
+                let Some((library, model)) = self.work.live_tools(&name) else {
+                    return Err(Missing::Parts(needed_live(&name)));
+                };
+                let language = match LIVE.contains(&language.as_str()) {
+                    true => language,
+                    false => "auto".to_owned(),
+                };
+                Ok(With::Live {
+                    library,
+                    model,
+                    language,
+                })
+            }
+            _ => match self.work.tools(self.model()) {
+                Some((program, model)) => Ok(With::Whisper {
+                    program,
+                    model,
+                    language,
+                }),
+                None => Err(Missing::Parts(needed(self.model()))),
+            },
+        }
+    }
+
+    /// Who hears what is said, if it leaves this computer
+    fn who_hears(&self) -> Option<String> {
+        let address = self.address().filter(|a| !a.is_here());
+        address
+            .filter(|_| self.setting("engine") == "online")
+            .map(|a| a.name())
+    }
+
     /// Say what goes on, and in which languages one can dictate.
     fn tell(&mut self) {
         let languages = LANGUAGES
@@ -245,6 +412,7 @@ impl Service {
             .map(|(code, name)| format!("{code}={name}"));
         let mut props = vec![val("languages", languages.collect::<Vec<_>>().join("\n"))];
         flag_if(&mut props, "listening", self.is_listening());
+        props.extend(self.who_hears().map(|who| val("who", who)));
         if self.told.as_ref() != Some(&props) {
             self.out.batch(|em| em.upsert("dictation", ID, &props));
             self.told = Some(props);
@@ -280,8 +448,12 @@ impl Service {
         if !self.is_enabled() {
             self.waiting = Some(seat.to_owned());
             let mut page = Page::new(());
+            let text = match self.who_hears() {
+                None => "What you say is turned into text on this computer. It isn’t recorded or sent anywhere.".to_owned(),
+                Some(who) => format!("What you say is sent to {who}, which turns it into text."),
+            };
             let mut alert = Alert::new("Allow Dictation to use the microphone?")
-                .text("What you say is turned into text on this computer. It isn’t recorded or sent anywhere.")
+                .text(&text)
                 .button("deny", "Don’t Allow")
                 .button("allow", "Allow");
             if !seat.is_empty() {
@@ -290,9 +462,10 @@ impl Service {
             alert.put("ask", &mut page);
             return page.send(&self.out);
         }
-        if self.work.tools(self.model()).is_none() {
-            return self.install(seat, true);
-        }
+        let with = match self.with() {
+            Ok(with) => with,
+            Err(missing) => return self.get(missing, seat, true),
+        };
         let now = Instant::now();
         if let Some(session) = self.session.as_mut().filter(|s| s.seat == seat) {
             // The last words are still being written, and there are more.
@@ -308,6 +481,7 @@ impl Service {
             return self.tell();
         }
         self.stop();
+        self.work.prepare(with);
         self.run += 1;
         self.session = Some(Session {
             run: self.run,
@@ -320,7 +494,10 @@ impl Service {
             last_said: now,
             levels: VecDeque::new(),
             has_new_levels: false,
-            pending: HashMap::new(),
+            current: None,
+            pending: BTreeMap::new(),
+            unfinished: None,
+            composed: None,
             ready: VecDeque::new(),
             question: None,
             is_ending: false,
@@ -334,19 +511,129 @@ impl Service {
         self.tell();
     }
 
-    /// Open the window for what is missing. `begins` if someone wants to dictate right after.
-    fn install(&mut self, seat: &str, begins: bool) {
+    /// Open a window for what is missing. `begins` if someone wants to dictate right after.
+    fn get(&mut self, missing: Missing, seat: &str, begins: bool) {
+        match missing {
+            Missing::Parts(needed) => self.install(needed, seat, begins),
+            Missing::Consent => self.open_form(begins.then(|| seat.to_owned()), seat),
+        }
+    }
+
+    fn install(&mut self, needed: Vec<&'static Entry>, seat: &str, begins: bool) {
         self.waiting = begins.then(|| seat.to_owned());
         if let Some(setup) = &mut self.setup {
             return setup.show(seat, &self.out);
         }
-        let needed = needed(self.model());
         let tell = self.work.tell();
         self.setup = Setup::open("Dictation", APP, needed, tell, seat, &self.out);
-        if self.setup.is_none() && self.work.tools(self.model()).is_none() {
+        if self.setup.is_none() && matches!(self.with(), Err(Missing::Parts(_))) {
             self.waiting = None;
             self.fail("The speech recognizer can’t be found.");
         }
+    }
+
+    /// Someone has just turned it on, or chosen something else in the settings.
+    fn get_missing(&mut self) {
+        if self.is_enabled()
+            && self.setup.is_none()
+            && let Err(missing) = self.with()
+        {
+            self.get(missing, "", false);
+        }
+    }
+
+    // -- Servers ------------------------------------------------------------------
+
+    fn open_form(&mut self, begins: Option<String>, seat: &str) {
+        if let Some(form) = &mut self.form {
+            form.seat = begins.or(form.seat.take());
+            let seat: Vec<Prop> = (!seat.is_empty())
+                .then(|| val("seat", seat))
+                .into_iter()
+                .collect();
+            return (self.out).batch(|em| em.message("activate", consent::WINDOW, &seat));
+        }
+        let name = self
+            .address()
+            .map_or_else(String::new, |a| match a.is_secure {
+                // As people write it
+                true => a.url("").trim_start_matches("https://").to_owned(),
+                false => a.url(""),
+            });
+        let mut form = Form::new(&name, self.setting("online-model"), begins);
+        if let Some(address) = self.address() {
+            form.is_allowed = self.may_hear(&address);
+            form.has_key = !self.work.key(&address).is_empty();
+        }
+        let mut page = Page::new(());
+        form.open(&mut page);
+        self.form_parts.clear();
+        form.draw(&mut self.form_parts, &mut page);
+        page.send(&self.out);
+        self.form = Some(form);
+    }
+
+    fn close_form(&mut self) -> Option<Form> {
+        let form = self.form.take();
+        if form.is_some() {
+            (self.out).batch(|em| em.destroy("app-window", consent::WINDOW));
+        }
+        form
+    }
+
+    fn change(&mut self, key: &str, value: String) {
+        let kind = if key == "allowed" { "list" } else { "string" };
+        let props = [val("value", &*value), val("type", kind)];
+        // Whoever changes one isn't told about it.
+        let id = format!("set-{key}");
+        self.out.batch(|em| em.message("set", &id, &props));
+        self.settings.insert(key.to_owned(), value);
+    }
+
+    /// Someone has pressed the button in our window. Only that may allow something.
+    fn agreed(&mut self, agreed: Agreed) {
+        let Agreed {
+            address,
+            model,
+            key,
+        } = agreed;
+        if !key.is_empty()
+            && let Err(e) = self.work.set_key(&address, &key)
+        {
+            return self.fail(&format!("The key can’t be stored: {e}"));
+        }
+        let begins = self.close_form().and_then(|f| f.seat);
+        self.finish();
+        if !self.may_hear(&address) {
+            let mut all: Vec<_> = self.setting("allowed").lines().map(str::to_owned).collect();
+            all.push(who(&address));
+            self.change("allowed", all.join("\n"));
+        }
+        self.change("address", address.url(""));
+        self.change("online-model", model);
+        self.change("engine", "online".to_owned());
+        self.tell();
+        if let Some(seat) = begins {
+            self.begin(&seat);
+        }
+    }
+
+    /// Someone doesn't want this server to hear anything any more.
+    fn revoke(&mut self) {
+        self.close_form();
+        self.finish();
+        let Some(address) = self.address() else {
+            return;
+        };
+        if let Err(e) = self.work.set_key(&address, "") {
+            self.fail(&format!("The key can’t be removed: {e}"));
+        }
+        let who = who(&address);
+        let rest = self.setting("allowed").lines().filter(|w| *w != who);
+        let rest = rest.collect::<Vec<_>>().join("\n");
+        self.change("allowed", rest);
+        self.change("engine", "whisper".to_owned());
+        self.tell();
     }
 
     pub fn heard_setup(&mut self, said: setup::Said) {
@@ -382,7 +669,7 @@ impl Service {
         };
         if session.target.as_deref() != Some(target) {
             // What was said until now was for the other one.
-            self.cut();
+            self.leave();
         }
         let Some(session) = &mut self.session else {
             return;
@@ -398,7 +685,7 @@ impl Service {
         if let Some(session) = &mut self.session
             && session.target.as_deref() == Some(target)
         {
-            self.cut();
+            self.leave();
             if let Some(session) = &mut self.session {
                 session.target = None;
                 session.without_since = Instant::now();
@@ -455,45 +742,58 @@ impl Service {
         };
         let mut parts = Vec::new();
         for heard in listener.hear(&samples) {
-            match heard {
+            match &heard {
                 Heard::Level(level) => {
-                    session.levels.push_back(level);
+                    session.levels.push_back(*level);
                     if session.levels.len() > BARS {
                         session.levels.pop_front();
                     }
                     session.has_new_levels = true;
                 }
                 Heard::Begins => session.last_said = Instant::now(),
-                Heard::Said(samples) => parts.push(samples),
+                Heard::More(_) | Heard::Said(_) => {}
             }
+            parts.push(heard);
         }
-        for samples in parts {
-            self.said(samples);
+        for heard in parts {
+            match heard {
+                Heard::Level(_) => {}
+                Heard::Begins => self.begins(),
+                Heard::More(samples) => {
+                    if let Some(index) = self.session.as_ref().and_then(|s| s.current) {
+                        self.work.more(index, samples);
+                    }
+                }
+                Heard::Said(samples) => self.said(samples),
+            }
         }
     }
 
-    /// Have it recognized, for the field that has the focus now.
-    fn said(&mut self, samples: Vec<f32>) {
-        let tools = self.work.tools(self.model());
-        let language = recognizer_language(self.setting("language"));
+    /// A sentence has begun, for the field that has the focus now.
+    fn begins(&mut self) {
+        let with = self.with();
         let Some(session) = &mut self.session else {
             return;
         };
-        session.last_said = Instant::now();
-        let (Some(target), Some((program, model))) = (&session.target, tools) else {
+        let (Some(target), Ok(with)) = (&session.target, with) else {
             return;
         };
         let index = self.index;
         self.index += 1;
         session.pending.insert(index, target.clone());
-        let job = Job {
-            index,
-            program,
-            model,
-            language,
-            samples,
+        session.current = Some(index);
+        self.work.begin(index, with);
+    }
+
+    /// It is over.
+    fn said(&mut self, samples: Vec<f32>) {
+        let Some(session) = &mut self.session else {
+            return;
         };
-        self.work.recognize(job);
+        session.last_said = Instant::now();
+        if let Some(index) = session.current.take() {
+            self.work.end(index, samples);
+        }
     }
 
     /// What was said until now belongs together.
@@ -504,7 +804,118 @@ impl Service {
         }
     }
 
+    /// The field is left. What can be seen there stays as it is, which the compositor takes care of, so what the sentence is
+    /// in the end doesn't matter any more.
+    fn leave(&mut self) {
+        let composed = self.session.as_mut().and_then(|s| s.composed.take());
+        if let Some(composed) = composed {
+            self.drop_sentence(composed.index);
+        }
+        self.cut();
+    }
+
+    fn drop_sentence(&mut self, index: u64) {
+        let Some(session) = &mut self.session else {
+            return;
+        };
+        session.pending.remove(&index);
+        session.ready.retain(|r| r.index != index);
+        session.unfinished = None;
+        if session.current == Some(index) {
+            session.current = None;
+            // What is said from now on is another one.
+            if let Some(listener) = &mut session.listener {
+                listener.end();
+            }
+        }
+        self.work.forget(index);
+    }
+
+    /// Someone types while there is something unfinished. It becomes text as it is, before what they type.
+    fn commit(&mut self) {
+        let Some(session) = &mut self.session else {
+            return;
+        };
+        let Some(composed) = session.composed.take() else {
+            return;
+        };
+        if let Some(ready) = session.ready.front()
+            && ready.index == composed.index
+        {
+            // We know already what it is.
+            return self.insert(&composed.before);
+        }
+        let props = [
+            val("text", composed.text),
+            val("seat", session.seat.as_str()),
+        ];
+        (self.out).batch(|em| em.message("text", &composed.target, &props));
+        self.drop_sentence(composed.index);
+        self.end_if_done();
+    }
+
     // -- What was said -----------------------------------------------------------
+
+    pub fn hears(&mut self, index: u64, said: Said) {
+        match said {
+            Said::Part(text) => self.partly(index, text),
+            Said::Whole(result) => self.recognized(index, result),
+        }
+    }
+
+    /// What a sentence seems to be so far
+    fn partly(&mut self, index: u64, text: String) {
+        let Some(session) = &mut self.session else {
+            return;
+        };
+        let target = session.pending.get(&index);
+        let Some(target) = target.filter(|t| session.target.as_ref() == Some(*t)) else {
+            return;
+        };
+        let before = session.unfinished.take().filter(|u| u.index == index);
+        session.unfinished = Some(Unfinished {
+            index,
+            target: target.clone(),
+            text,
+            before: before.and_then(|u| u.before),
+        });
+        self.compose();
+        self.ask();
+    }
+
+    /// Show it, once we know what is before it. What was said before comes first.
+    fn compose(&mut self) {
+        let Some(session) = &mut self.session else {
+            return;
+        };
+        let Some(Unfinished {
+            index,
+            target,
+            text,
+            before: Some(before),
+        }) = &session.unfinished
+        else {
+            return;
+        };
+        if !session.ready.is_empty() {
+            return;
+        }
+        let text = joined(before, text);
+        if session.composed.as_ref().is_some_and(|c| c.text == text) {
+            return;
+        }
+        let props = [
+            val("text", text.as_str()),
+            val("seat", session.seat.as_str()),
+        ];
+        self.out.batch(|em| em.message("compose", target, &props));
+        session.composed = Some(Composed {
+            index: *index,
+            target: target.clone(),
+            text,
+            before: before.clone(),
+        });
+    }
 
     pub fn recognized(&mut self, index: u64, result: Result<String, String>) {
         let language = recognizer_language(self.setting("language"));
@@ -514,11 +925,31 @@ impl Service {
         let Some(target) = session.pending.remove(&index) else {
             return;
         };
+        if session
+            .unfinished
+            .as_ref()
+            .is_some_and(|u| u.index == index)
+        {
+            session.unfinished = None;
+        }
+        if session.current == Some(index) {
+            session.current = None;
+        }
         match result {
-            Ok(text) if text.is_empty() => {}
+            Ok(text) if text.is_empty() => {
+                // It was nothing after all.
+                if let Some(composed) = session.composed.take_if(|c| c.index == index) {
+                    let props = [val("text", ""), val("seat", session.seat.as_str())];
+                    (self.out).batch(|em| em.message("compose", &composed.target, &props));
+                }
+            }
             Ok(text) => {
                 let text = command(&text, &language).map_or(text, str::to_owned);
-                session.ready.push_back((target, text));
+                session.ready.push_back(Ready {
+                    index,
+                    target,
+                    text,
+                });
                 self.ask();
             }
             Err(why) => {
@@ -529,29 +960,61 @@ impl Service {
         self.end_if_done();
     }
 
-    /// Ask what is before the caret, for the first one that is ready.
+    /// Ask what is before the caret, for the first one that is ready, or else for the one that isn't finished.
     fn ask(&mut self) {
         let Some(session) = self.session.as_mut().filter(|s| s.question.is_none()) else {
             return;
         };
-        let Some((target, _)) = session.ready.front() else {
+        let unfinished = session.unfinished.as_ref().filter(|u| u.before.is_none());
+        let ready = session.ready.front().map(|r| &r.target);
+        let Some(target) = ready.or(unfinished.map(|u| &u.target)).cloned() else {
             return;
         };
         let seq = self.question;
         self.question += 1;
         let props = [val("seat", session.seat.as_str())];
         self.out
-            .batch(|em| em.request("text-context", seq, target, &props));
-        session.question = Some((seq, Instant::now() + PATIENCE));
+            .batch(|em| em.request("text-context", seq, &target, &props));
+        session.question = Some(Question {
+            seq,
+            until: Instant::now() + PATIENCE,
+            target,
+        });
     }
 
-    /// Insert the first one that is ready. The rest of what is before it is nobody's business, so it isn't kept.
+    /// We know now what is before the caret, which is empty if nobody could say it. The rest of that is nobody's business, so it
+    /// isn't kept for longer than the sentence.
+    fn answer(&mut self, before: &str) {
+        let Some(session) = &mut self.session else {
+            return;
+        };
+        let Some(Question { target, .. }) = session.question.take() else {
+            return;
+        };
+        match (session.ready.front(), &mut session.unfinished) {
+            (Some(ready), _) if ready.target == target => return self.insert(before),
+            (None, Some(unfinished)) if unfinished.target == target => {
+                unfinished.before = Some(before.to_owned());
+                self.compose();
+            }
+            // It was about something that is gone.
+            _ => {}
+        }
+        self.ask();
+    }
+
+    /// Insert the first one that is ready. It takes the place of what could be seen of it before.
     fn insert(&mut self, before: &str) {
         let Some(session) = &mut self.session else {
             return;
         };
-        session.question = None;
-        if let Some((target, text)) = session.ready.pop_front() {
+        if let Some(Ready { target, text, .. }) = session.ready.pop_front() {
+            session.composed = None;
+            // An answer that is still to come would be about what was there before this.
+            session.question = None;
+            if let Some(next) = &mut session.unfinished {
+                next.before = None;
+            }
             let props = [
                 val("text", joined(before, &text)),
                 val("seat", session.seat.as_str()),
@@ -593,6 +1056,18 @@ impl Service {
         if !session.is_ending {
             self.work.deafen();
         }
+        if let Some(index) = session.current {
+            self.work.forget(index);
+        }
+        self.work.rest();
+        // What could be seen isn't lost.
+        if let Some(composed) = session.composed {
+            let props = [
+                val("text", composed.text),
+                val("seat", session.seat.as_str()),
+            ];
+            (self.out).batch(|em| em.message("text", &composed.target, &props));
+        }
         self.out.batch(|em| em.destroy("ime", METHOD));
         self.tell();
     }
@@ -600,7 +1075,7 @@ impl Service {
     /// When something has to happen, even if nobody says anything
     pub fn next(&self) -> Option<Instant> {
         let session = self.session.as_ref()?;
-        let question = session.question.map(|(_, until)| until);
+        let question = session.question.as_ref().map(|q| q.until);
         if session.is_ending {
             return question;
         }
@@ -622,9 +1097,9 @@ impl Service {
         let Some(session) = &self.session else {
             return;
         };
-        if session.question.is_some_and(|(_, until)| until <= now) {
+        if session.question.as_ref().is_some_and(|q| q.until <= now) {
             // Whoever draws it may not know.
-            return self.insert("");
+            return self.answer("");
         }
         let listener = session.listener.as_ref();
         let is_dead = session.target.is_some() && listener.is_some_and(|l| !l.has_sound());
@@ -646,17 +1121,23 @@ impl Service {
                 self.set_shortcut();
                 if value != "true" {
                     self.stop();
-                } else if old.is_some() && self.work.tools(self.model()).is_none() {
+                } else if old.is_some() {
                     // Someone has just turned it on in the settings.
-                    self.install("", false);
+                    self.get_missing();
                 }
             }
             "shortcut" => self.set_shortcut(),
-            "model" if old.as_deref().is_some_and(|o| o != value) && self.is_enabled() => {
-                if self.setup.is_none() && self.work.tools(self.model()).is_none() {
-                    self.install("", false);
+            "engine" | "model" | "live-model" | "address" | "online-model" | "allowed"
+                if old.as_deref().is_some_and(|o| o != value) =>
+            {
+                // What was said until now was for the other one, and the panel says who hears it.
+                self.finish();
+                self.tell();
+                if matches!(key, "engine" | "model" | "live-model") {
+                    self.get_missing();
                 }
             }
+            "engine" | "address" => self.tell(),
             _ => {}
         }
     }
@@ -687,12 +1168,48 @@ impl Service {
                 return true;
             }
         }
+        if let Some(form) = &mut self.form {
+            match form.event(kind, id, props) {
+                consent::Outcome::Other => {}
+                consent::Outcome::GoesOn => {
+                    let mut page = Page::new(());
+                    match (kind, get(props, "width"), get(props, "height")) {
+                        ("configure", Some(width), Some(height)) => {
+                            let size = [val("width", width), val("height", height)];
+                            page.patch("app-window", consent::WINDOW, &size);
+                        }
+                        ("activate", ..) => {
+                            page.focus("online-body", get(props, "seat").unwrap_or_default());
+                        }
+                        _ => {}
+                    }
+                    form.draw(&mut self.form_parts, &mut page);
+                    page.send(&self.out);
+                    return true;
+                }
+                consent::Outcome::Agreed(agreed) => {
+                    self.agreed(agreed);
+                    return true;
+                }
+                consent::Outcome::Revoked => {
+                    self.revoke();
+                    return true;
+                }
+                consent::Outcome::Closed => {
+                    self.close_form();
+                    return true;
+                }
+            }
+        }
         let part = |name| get(props, name).unwrap_or_default();
         match (kind, id) {
             ("focus", METHOD) => self.focus(part("target")),
             ("blur", METHOD) => self.blur(part("target")),
             ("keydown", METHOD) => {
                 if part("key") != "Escape" || !self.is_listening() {
+                    if !is_modifier(part("key")) {
+                        self.commit();
+                    }
                     return false;
                 }
                 self.finish();
@@ -719,6 +1236,8 @@ impl Service {
         match kind {
             "start" => self.begin(get(props, "seat").unwrap_or_default()),
             "stop" => self.finish(),
+            // The window about the server
+            "set-up" => self.open_form(None, get(props, "seat").unwrap_or_default()),
             _ => {}
         }
     }
@@ -746,10 +1265,10 @@ impl Service {
                     kind, seq, props, ..
                 } if kind.as_str() == "text-context" => {
                     let session = self.session.as_ref();
-                    let asked = session.and_then(|s| s.question.map(|(seq, _)| seq));
+                    let asked = session.and_then(|s| s.question.as_ref()).map(|q| q.seq);
                     if asked == Some(seq) {
                         let before = get(&props, "before").filter(|_| !has(&props, "error"));
-                        self.insert(before.unwrap_or_default());
+                        self.answer(before.unwrap_or_default());
                     }
                 }
                 _ => {}
@@ -760,6 +1279,7 @@ impl Service {
     // -- Showing it --------------------------------------------------------------
 
     pub fn draw(&mut self) {
+        let who = self.who_hears();
         let Some(session) = &mut self.session else {
             if std::mem::take(&mut self.has_frame) {
                 self.drawn.clear();
@@ -773,15 +1293,18 @@ impl Service {
         }
         let levels = session.levels.make_contiguous();
         let is_on = session.listener.is_some();
+        let current = session.current;
+        let is_writing = session.pending.keys().any(|i| Some(*i) != current);
         let text = match (session.is_ending, &session.target, is_on) {
             (true, ..) => "Writing…",
             (_, None, _) => "Select a text field",
             (_, Some(_), false) => "Starting…",
-            (_, Some(_), true) if !session.pending.is_empty() => "Writing…",
+            (_, Some(_), true) if is_writing => "Writing…",
             _ => "Listening",
         };
         let shown = Shown {
             text,
+            who: who.as_deref(),
             levels: is_on.then_some(&*levels),
             can_end: !session.is_ending,
         };
@@ -810,6 +1333,10 @@ mod tests {
         did: Vec<String>,
         /// Nothing has to be installed.
         is_there: bool,
+        /// What the engines get, by the numbers of sentences
+        begun: HashMap<u64, (With, usize)>,
+        prepared: usize,
+        key: String,
     }
 
     #[derive(Clone, Default)]
@@ -828,8 +1355,40 @@ mod tests {
         fn deafen(&mut self) {
             self.did("deafen".into());
         }
-        fn recognize(&mut self, job: Job) {
-            self.did(format!("recognize {} {}", job.index, job.language));
+        fn prepare(&mut self, _: With) {
+            self.0.borrow_mut().prepared += 1;
+        }
+        fn rest(&mut self) {
+            self.0.borrow_mut().prepared = 0;
+        }
+        fn begin(&mut self, index: u64, with: With) {
+            self.0.borrow_mut().begun.insert(index, (with, 0));
+        }
+        fn more(&mut self, index: u64, samples: Vec<f32>) {
+            self.0.borrow_mut().begun.get_mut(&index).unwrap().1 += samples.len();
+        }
+        fn end(&mut self, index: u64, samples: Vec<f32>) {
+            let (with, heard) = self.0.borrow_mut().begun.remove(&index).unwrap();
+            assert_eq!(heard, samples.len());
+            let (With::Whisper { language, .. }
+            | With::Live { language, .. }
+            | With::Online { language, .. }) = with;
+            self.did(format!("recognize {index} {language}"));
+        }
+        fn forget(&mut self, index: u64) {
+            self.0.borrow_mut().begun.remove(&index);
+            self.did(format!("forget {index}"));
+        }
+        fn live_tools(&self, model: &str) -> Option<(PathBuf, PathBuf)> {
+            self.tools(model)
+        }
+        fn key(&self, _: &Address) -> String {
+            self.0.borrow().key.clone()
+        }
+        fn set_key(&mut self, address: &Address, key: &str) -> io::Result<()> {
+            self.did(format!("key {}", address.name()));
+            key.clone_into(&mut self.0.borrow_mut().key);
+            Ok(())
         }
         fn tools(&self, model: &str) -> Option<(PathBuf, PathBuf)> {
             let is_there = self.0.borrow().is_there;
@@ -869,6 +1428,16 @@ mod tests {
             };
             let samples = (0..(milliseconds + 900) * 16).map(one).collect();
             self.0.heard(run, sound::Heard::Samples(samples));
+        }
+        /// Someone goes on talking.
+        fn talk(&mut self, milliseconds: usize) {
+            let one = |i: usize| (i as f32 * 0.2).sin() * 0.3;
+            let samples = (0..milliseconds * 16).map(one).collect();
+            self.0.heard(1, sound::Heard::Samples(samples));
+        }
+        fn partly(&mut self, index: u64, text: &str) -> String {
+            self.0.hears(index, Said::Part(text.to_owned()));
+            self.send("")
         }
         fn listening() -> Self {
             let mut test = Self::new();
@@ -964,6 +1533,184 @@ mod tests {
         t.say(1, 500);
         t.0.recognized(0, Ok("b".into()));
         assert!(t.did().is_empty());
+    }
+
+    #[test]
+    fn text_while_someone_talks() {
+        let mut t = Test::listening();
+        t.talk(1000);
+        let out = t.partly(0, "Good");
+        assert!(out.contains("?text-context 0 app:f"), "{out}");
+        assert!(!out.contains(".compose"), "{out}");
+        // Only the newest one counts.
+        let out = t.partly(0, "Good day");
+        assert!(
+            !out.contains(".compose") && !out.contains("?text-context"),
+            "{out}"
+        );
+        let out = t.send(".text-context 0 before=\"Hi!\"");
+        assert!(
+            out.contains(".compose app:f text=\" Good day\" seat=c:s"),
+            "{out}"
+        );
+        let out = t.partly(0, "Good day to");
+        assert!(
+            out.contains(".compose app:f text=\" Good day to\""),
+            "{out}"
+        );
+        assert!(
+            !out.contains("?text-context") && !out.contains("Writing"),
+            "{out}"
+        );
+        assert!(!t.partly(0, "Good day to").contains(".compose"));
+        t.say(1, 100);
+        assert_eq!(t.did(), ["recognize 0 en"]);
+        t.0.hears(0, Said::Whole(Ok("Good day to you.".into())));
+        // It stays until the text comes. The next one has to wait for that.
+        t.talk(1000);
+        let out = t.partly(1, "How");
+        assert!(
+            out.contains("?text-context 1") && !out.contains(".compose"),
+            "{out}"
+        );
+        let out = t.send(".text-context 1 before=\"Hi!\"");
+        assert!(
+            out.contains(".text app:f text=\" Good day to you.\""),
+            "{out}"
+        );
+        assert!(!out.contains(".compose"), "{out}");
+        let out = t.send(".text-context 2 before=\"Hi! Good day to you.\"");
+        assert!(out.contains(".compose app:f text=\" How\""), "{out}");
+        // It was only noise.
+        t.say(1, 100);
+        t.0.hears(1, Said::Whole(Ok(String::new())));
+        assert!(t.send("").contains(".compose app:f text=\"\" seat=c:s"));
+        assert!(t.0.session.as_ref().unwrap().composed.is_none());
+    }
+
+    #[test]
+    fn typing_and_leaving_meanwhile() {
+        let mut t = Test::listening();
+        t.talk(1000);
+        t.partly(0, "Good");
+        t.send(".text-context 0 before=\"\"");
+        let out = t.send("!keydown 0 voice key=Shift target=app:f");
+        assert!(!out.contains(".text "), "{out}");
+        // What can be seen is text before the key gets to the app.
+        let out = t.send("!keydown 1 voice key=a target=app:f");
+        let (text, ack) = (
+            out.find(".text app:f text=Good"),
+            out.find("!ack keydown 1"),
+        );
+        assert!(text.is_some() && text < ack, "{out}");
+        assert_eq!(t.did(), ["forget 0"]);
+        assert!(!t.partly(0, "Good day").contains("app:f"));
+        // What is said after that is another sentence.
+        t.talk(1000);
+        t.partly(1, "And");
+        t.send(".text-context 1 before=Gooda");
+        // The compositor makes text of it, so it must not come twice.
+        let out = t.send("!blur 0 voice target=app:f !focus 0 voice target=app:g");
+        assert!(
+            !out.contains(".text ") && !out.contains(".compose"),
+            "{out}"
+        );
+        assert_eq!(t.did(), ["forget 1"]);
+        t.0.hears(1, Said::Whole(Ok("And so.".into())));
+        assert!(!t.send("").contains("app:"));
+        // It isn't lost if something goes wrong.
+        t.talk(1000);
+        t.partly(2, "Then");
+        t.send(".text-context 2 before=\"\"");
+        t.0.hears(2, Said::Whole(Err("No more".into())));
+        let out = t.send("");
+        assert!(
+            out.find(".text app:g text=Then") < out.find("-ime voice"),
+            "{out}"
+        );
+        assert!(
+            out.contains(".text app:g text=Then") && out.contains("No more"),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn which_engine() {
+        let mut t = Test::listening();
+        t.did();
+        assert_eq!(t.1.0.borrow().prepared, 1);
+        t.send("!change 0 set-engine value=whisper !change 0 set-live-model value=fast");
+        assert!(t.0.is_listening());
+        // Another one has to begin again.
+        t.send("!change 1 set-engine value=live");
+        assert_eq!(t.did(), ["deafen"]);
+        assert_eq!(t.1.0.borrow().prepared, 0);
+        let with = |t: &Test| match t.0.with() {
+            Ok(With::Live {
+                model, language, ..
+            }) => (model.display().to_string(), language),
+            other => panic!("{other:?}"),
+        };
+        assert_eq!(with(&t), ("fast-en".to_owned(), "en".to_owned()));
+        // There is no small one for it, or none at all.
+        t.send("!change 2 set-language value=fr");
+        assert_eq!(with(&t), ("accurate".to_owned(), "fr".to_owned()));
+        t.send("!change 3 set-language value=cy");
+        assert_eq!(with(&t).1, "auto");
+        for model in ["accurate", "fast-en", "fast-de", "fast-es"] {
+            assert_eq!(needed_live(model).len(), 2, "{model}");
+        }
+    }
+
+    #[test]
+    fn nobody_hears_it_without_consent() {
+        let mut t = Test::new();
+        t.send(
+            "!change 0 set-address value='https://api.openai.com' !change 0 set-allowed value=''",
+        );
+        t.send("!change 0 set-online-model value=gpt-transcribe");
+        t.send("!change 0 set-engine value=online");
+        assert_eq!(t.0.with(), Err(Missing::Consent));
+        let out = t.send(".start dictation:main seat=c:s");
+        assert!(
+            out.contains("+app-window online") && !out.contains("+ime"),
+            "{out}"
+        );
+        assert!(
+            out.contains("Send what you say to api.openai.com?"),
+            "{out}"
+        );
+        assert!(out.contains("only-people"), "{out}");
+        assert!(t.did().is_empty());
+        t.send("!press 0 online-no");
+        assert!(t.0.session.is_none() && t.did().is_empty());
+
+        t.send(".start dictation:main seat=c:s");
+        t.send("!input 0 online-key value=sk-1");
+        let out = t.send("!press 1 online-yes");
+        assert_eq!(t.did(), ["key api.openai.com"]);
+        assert!(
+            out.contains(".set set-allowed") && out.contains("server:https://api.openai.com"),
+            "{out}"
+        );
+        assert!(!out.contains("sk-1"), "{out}");
+        // It goes on, and always says who hears it.
+        assert!(
+            out.contains("+ime voice") && out.contains("Sent to api.openai.com"),
+            "{out}"
+        );
+        assert!(matches!(t.0.with(), Ok(With::Online { key, .. }) if key == "sk-1"));
+        // That counts for nobody else, and ends at once.
+        let out = t.send("!change 1 set-address value='https://asr.example.org'");
+        assert!(out.contains("-ime voice"), "{out}");
+        assert_eq!(t.0.with(), Err(Missing::Consent));
+
+        t.send("!change 2 set-address value='https://api.openai.com'");
+        t.send(".set-up dictation:main");
+        t.send("!press 2 online-revoke");
+        assert_eq!(t.did(), ["deafen", "key api.openai.com"]);
+        assert!(t.0.who_hears().is_none() && t.1.0.borrow().key.is_empty());
+        assert_eq!(t.0.setting("allowed"), "");
     }
 
     #[test]

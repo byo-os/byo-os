@@ -45,7 +45,7 @@ examples/ime          simple input methods and an on-screen keyboard, in Python
 ```
 
 `./build.sh --release` makes faster programs, which take longer to build. Always build everything: programs of different
-versions don't fit together, and windows look broken then.
+versions don't fit together, and windows look broken then. `./build.sh --helpers` also builds the helper of Remote Apps for other systems.
 
 On Linux, it says which `WAYLAND_DISPLAY` and `DISPLAY` existing apps have to be started with.
 See [`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).

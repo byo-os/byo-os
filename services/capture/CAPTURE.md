@@ -144,6 +144,9 @@ In the domain `capture` (see [`SETTINGS.md`](../settings/SETTINGS.md)):
 The crate is a library, too: `byo_capture::sound` lists inputs and records from them on all systems, as
 [`byo-audio-recorder`](../../apps/audio-recorder) does.
 
+For videos, it also has `encoder` (`ffmpeg` as a program), `mkv` and `mixer` for what that reads, and `videos`, which makes the
+finished file or saves what a crash has left. [`byo-camera`](../../apps/camera) uses these for pictures of its own.
+
 ## Limits
 
 - One can't record a single window, only the part of the screen where it is.

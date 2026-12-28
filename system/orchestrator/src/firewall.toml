@@ -234,13 +234,25 @@ rules = ["allow ask dictionary?*"]
 [profile.components]
 rules = ["allow ask components?*"]
 
-# Has text rewritten, translated and so on
+# Has text rewritten, translated and so on. “Open in Translate” of the same menu shares it with that app.
 [profile.writing-tools]
-rules = ["allow ask writing-tools?*"]
+rules = [
+  "allow ask writing-tools?*",
+  "deny  ask writing-tools?translate",
+  "allow ask application?share",
+]
+
+# Gets translations without anyone accepting each of them, as all it does is show them
+[profile.translations]
+rules = ["allow ask writing-tools?translate,stop"]
 
 # Has someone speak instead of typing, once they have chosen that in its menu
 [profile.dictation]
 rules = ["allow ask dictation?start,stop"]
+
+# Opens the window where someone says who may hear them. It turns nothing on.
+[profile.dictation-settings]
+rules = ["allow ask dictation?set-up"]
 
 # Shows calendars and changes them
 [profile.calendar]
@@ -410,7 +422,7 @@ label = "Writing Tools"
 note = "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
 question = "use Writing Tools"
 icon = "sf:text.badge.checkmark fd:tools-check-spelling"
-covers = ["ask writing-tools?*"]
+covers = ["ask writing-tools?write,stop,providers,models,allow"]
 
 [permission.passwords]
 label = "Passwords"
@@ -522,6 +534,10 @@ process = "app-byo-mailbox*"
 profile = ["mail", "people", "writing-tools"]
 
 [[match]]
+process = "app-byo-translate*"
+profile = "translations"
+
+[[match]]
 process = "app-byo-agents*"
 profile = "agent-sessions"
 
@@ -543,4 +559,4 @@ profile = "remote"
 
 [[match]]
 process = "app-byo-preferences*"
-profile = ["permissions", "screen-count", "writing-tools", "components", "wallpapers"]
+profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers"]

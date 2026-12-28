@@ -30,7 +30,20 @@ pub trait Engine {
     fn command(&self, words: &[&str]);
     fn resize(&self, size: (u32, u32));
     fn release(&self, frame: u64);
+    /// How to draw what comes next: as it is in the video, with what its numbers stand for, or in sRGB
+    fn show_light(&self, light: Option<Light>);
 }
+
+/// What the numbers of an HDR video stand for, as `color` of a `buffer`
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Light {
+    pub color: &'static str,
+    /// The brightest thing in it, in cd/m², if it says that
+    pub most: Option<u32>,
+}
+
+/// What libmpv counts as 1 in `sig-peak`, in cd/m²
+const WHITE: f64 = 203.0;
 
 /// Makes one for the view with this number. If that doesn't work, it says so with an event.
 pub type Maker<E> = Rc<dyn Fn(u64) -> E>;
@@ -140,6 +153,35 @@ impl Track {
     }
 }
 
+/// Where a part of a file begins, such as in an audiobook
+#[derive(Debug, Clone, PartialEq)]
+pub struct Chapter {
+    /// In seconds
+    start: f64,
+    /// Can be empty
+    title: String,
+}
+
+impl Chapter {
+    /// More of them can't be shown anyway.
+    const MOST: usize = 2000;
+
+    /// All of a file, from what `get` says about them
+    pub fn all(get: impl Fn(&str) -> Option<String>) -> Vec<Self> {
+        let text = |name: &str| get(name).unwrap_or_default();
+        let count: usize = text("chapter-list/count").parse().unwrap_or(0);
+        let chapters = (0..count.min(Self::MOST)).filter_map(|i| {
+            let get = |name: &str| text(&format!("chapter-list/{i}/{name}"));
+            Some(Self {
+                start: get("time").parse().ok()?,
+                // Each is a line.
+                title: get("title").replace(char::is_control, " "),
+            })
+        });
+        chapters.collect()
+    }
+}
+
 /// What plays, and how
 #[derive(Debug, Clone, PartialEq)]
 pub struct Playing {
@@ -159,6 +201,7 @@ pub struct Playing {
     pub is_cover: bool,
     repeats: bool,
     tracks: Vec<Track>,
+    chapters: Vec<Chapter>,
     pub error: Option<String>,
 }
 
@@ -178,6 +221,7 @@ impl Default for Playing {
             is_cover: false,
             repeats: false,
             tracks: Vec::new(),
+            chapters: Vec::new(),
             error: None,
         }
     }
@@ -210,6 +254,12 @@ pub struct View<E> {
     pub shows_controls: bool,
     make: Maker<E>,
     engine: Option<E>,
+    /// Some screen shows HDR.
+    has_hdr: bool,
+    /// What the video says about its curve and its brightest part
+    curve: (String, f64),
+    /// How the engine draws
+    light: Option<Light>,
     /// When someone last moved the pointer
     moved: Instant,
     /// The slider is being dragged.
@@ -222,6 +272,7 @@ pub struct View<E> {
     said: Vec<Prop>,
     said_position: String,
     said_tracks: Vec<Track>,
+    said_chapters: Vec<Chapter>,
     /// Buttons that were pressed and mean something to the app
     pressed: Vec<String>,
 }
@@ -249,6 +300,8 @@ fn is_allowed(path: &str) -> bool {
         None => false,
     }
 }
+
+const AS_IT_IS: &str = "format=gamma=srgb:primaries=bt.709";
 
 /// How many pixels are drawn of a video that is shown at some size. Halves are enough, as
 /// others would need new memory whenever a window becomes larger.
@@ -321,6 +374,9 @@ impl<E: Engine> View<E> {
             shows_controls: true,
             make,
             engine: None,
+            has_hdr: false,
+            curve: (String::new(), 0.0),
+            light: None,
             moved: Instant::now(),
             is_seeking: false,
             told: 0.0,
@@ -329,6 +385,7 @@ impl<E: Engine> View<E> {
             said: Vec::new(),
             said_position: String::new(),
             said_tracks: Vec::new(),
+            said_chapters: Vec::new(),
             pressed: Vec::new(),
         };
         view.set(settings);
@@ -428,6 +485,7 @@ impl<E: Engine> View<E> {
         }
         if self.engine.is_none() {
             self.engine = Some((self.make)(self.number));
+            self.light = None;
             let p = &self.playing;
             self.put("volume", &format!("{:.0}", p.volume));
             self.put("mute", if p.is_mute { "yes" } else { "no" });
@@ -548,9 +606,10 @@ impl<E: Engine> View<E> {
     /// What the engine says
     pub fn player_event(&mut self, event: Event) {
         match event {
-            Event::Loaded(tracks) => {
+            Event::Loaded(tracks, chapters) => {
                 self.stage = Stage::Loaded;
                 self.playing.tracks = tracks;
+                self.playing.chapters = chapters;
             }
             Event::Failed(error) => {
                 tracing::warn!("{error}");
@@ -607,6 +666,14 @@ impl<E: Engine> View<E> {
             "dwidth" => p.video.0 = number,
             "dheight" => p.video.1 = number,
             "current-tracks/video/albumart" => p.is_cover = is_on,
+            "video-params/gamma" => {
+                text.clone_into(&mut self.curve.0);
+                self.follow_light();
+            }
+            "video-params/sig-peak" => {
+                self.curve.1 = number;
+                self.follow_light();
+            }
             "aid" | "sid" => {
                 let kind = if name == "aid" { "audio" } else { "sub" };
                 let tracks = p.tracks.iter_mut().filter(|t| t.kind == kind);
@@ -621,6 +688,49 @@ impl<E: Engine> View<E> {
         }
         if self.playing.video != video {
             self.resize();
+        }
+    }
+
+    /// Whether some screen shows HDR
+    pub fn set_hdr(&mut self, has_hdr: bool) {
+        self.has_hdr = has_hdr;
+        self.follow_light();
+    }
+
+    /// Have an HDR video drawn as it is if a screen can show that. libmpv would convert it to sRGB on the way, so a filter
+    /// says that it is that already, and the compositor hears the truth.
+    fn follow_light(&mut self) {
+        let color = match self.curve.0.as_str() {
+            "pq" => "bt2020-pq",
+            "hlg" => "bt2020-hlg",
+            // Between two files, it isn't known for a moment.
+            "" => return,
+            _ => "",
+        };
+        // Without anything about it, it is the most that PQ can say.
+        let most = Some((self.curve.1 * WHITE).round() as u32);
+        let light = Light {
+            color,
+            most: most.filter(|m| (100..9_900).contains(m)),
+        };
+        let light = Some(light).filter(|l| self.has_hdr && !l.color.is_empty());
+        if self.engine.is_none() || self.light == light {
+            return;
+        }
+        let was = self.light.map(|l| l.color);
+        self.light = light;
+        if was != light.map(|l| l.color) {
+            let (filter, white) = match light.map(|l| l.color) {
+                None => ("", "#FFFFFF"),
+                // White of 203 cd/m² for subtitles
+                Some("bt2020-hlg") => (AS_IT_IS, "#BFBFBF"),
+                Some(_) => (AS_IT_IS, "#949494"),
+            };
+            self.tell_engine(&["vf", "set", filter]);
+            self.put("sub-color", white);
+        }
+        if let Some(engine) = &self.engine {
+            engine.show_light(light);
         }
     }
 
@@ -756,6 +866,13 @@ impl<E: Engine> View<E> {
             });
             let lines = lines.collect::<Vec<_>>().join("\n");
             told.push(("tracks", vec![val("tracks", lines)]));
+        }
+        if self.settings.wants("chapters") && self.said_chapters != self.playing.chapters {
+            self.said_chapters.clone_from(&self.playing.chapters);
+            let lines = self.said_chapters.iter();
+            let lines = lines.map(|c| format!("{:.2} {}", c.start, c.title));
+            let lines = lines.collect::<Vec<_>>().join("\n");
+            told.push(("chapters", vec![val("chapters", lines)]));
         }
         let pressed = std::mem::take(&mut self.pressed);
         told.extend(

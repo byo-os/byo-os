@@ -282,7 +282,12 @@ impl Apps {
             for (id, name, own) in icons {
                 let names = [name.as_str(), "application-x-executable"];
                 let names = names.iter().filter(|n| !n.is_empty());
-                let picture = icons::by_name(&own, ICON)
+                // An emoji of ours doesn't look like the icons of another theme that has one for it.
+                let is_known = own.starts_with("emoji:") && icons::has_own(&name);
+                let own = own.as_str();
+                let picture = (!is_known)
+                    .then(|| icons::by_name(own, ICON))
+                    .flatten()
                     .or_else(|| names.filter_map(|n| icons::load(n, None, ICON)).next())
                     .map(|p| p.shrink(ICON));
                 let _ = sender.send(Input::Icon(id, name, picture));

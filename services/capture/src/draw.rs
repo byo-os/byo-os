@@ -510,6 +510,7 @@ pub fn corner(size: (u32, u32), image: Prop, is_video: bool, page: &mut Page) {
                 let icon = [
                     val("name", "sf:play.fill fd:media-playback-start"),
                     val("size", "20"),
+                    val("class", "text-white"),
                 ];
                 page.put("icon", "corner-play", &icon);
             });

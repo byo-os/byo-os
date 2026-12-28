@@ -4,12 +4,8 @@
 //! meanwhile is here.
 
 mod draw;
-mod encoder;
 mod eyedropper;
 mod geometry;
-mod mixer;
-mod mkv;
-mod names;
 mod picture;
 mod pixels;
 mod record;
@@ -26,7 +22,7 @@ use std::time::{Duration, Instant};
 
 use byo::screens::Screens;
 use byo::{Command, Prop, memory, mime};
-use byo_capture::sound;
+use byo_capture::{encoder, names, sound, videos};
 use byo_kit::component;
 use byo_kit::icons::Picture;
 use byo_kit::opening;
@@ -1731,9 +1727,9 @@ fn main() {
         let _ = commands.send(Input::End);
     });
     // Videos that were recorded when something crashed. Nothing new is recorded before `run`.
-    let unfinished = record::unfinished(&names::unfinished());
+    let unfinished = videos::unfinished(&names::unfinished());
     std::thread::spawn(move || {
-        let found = record::recover(unfinished, &names::folder("desktop"));
+        let found = videos::recover(unfinished, &names::folder("desktop"));
         let _ = sender.send(Input::Recovered(found));
     });
     capture.run(&inputs);

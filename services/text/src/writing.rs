@@ -68,6 +68,12 @@ impl Daemon {
         if text.trim().is_empty() {
             return Ok(());
         }
+        if let Some((app, props)) = self.helpers.in_app(name, &text, seat) {
+            // Nobody has to wait for the answer.
+            let seq = self.next_hit;
+            self.next_hit += 1;
+            return Emitter::new(&mut self.out).frame(|em| em.request("share", seq, app, &props));
+        }
         let can_change = !field.editor.is_read_only && !field.has_flag("disabled");
         let Some((place, mut props)) = self.helpers.write(name, &text, seat) else {
             return Ok(());

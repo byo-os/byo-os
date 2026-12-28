@@ -36,6 +36,7 @@ Flags can also be `true` or `false`.
 | `!state` | Something is different now. It has everything that there is to know, see below |
 | `!position` | `position` in seconds, about twice a second while it plays |
 | `!tracks` | Which sound and subtitles there are, one per line: `audio 1 chosen English` or `sub 2 - Director (de)` |
+| `!chapters` | Where the chapters of the file begin, in seconds, and what they are called, one per line: `61.50 The letter`. A name can be missing |
 | `!press` | `button`: one of `buttons`. A double-click is `full`, for full screen |
 
 ```
@@ -87,6 +88,10 @@ answers events, but in a thread for each view. What the view wants from it meanw
 
 Each view has an instance of libmpv, which draws into shared memory for a [`buffer`](../../system/compositor/BUFFERS.md).
 Decoding is done by the GPU, if it can. Videos that are shown much smaller than they are also get smaller pictures.
+
+While a screen shows [HDR](../../system/compositor/COLOR.md), videos with PQ or HLG are drawn with ten bits for each color as they are, and the
+`buffer` says what that is. Otherwise, libmpv converts them to sRGB. Subtitles are as bright as white then, but those that bring their
+own colors (ASS) can be brighter. In the first moment of a video, a picture can have the wrong brightness.
 
 Where files were closed is in `$XDG_STATE_HOME/byo-os/media`, or `~/.local/state/byo-os/media`.
 

@@ -1,6 +1,8 @@
 //! Writing tools: changing text that someone has selected, or saying what is in it. Nothing is sent before someone
 //! has agreed to who gets it, and nothing comes back before they have accepted it. See `ASSISTANT.md`.
 
+mod translate;
+
 use std::collections::BTreeMap;
 use std::hash::{BuildHasher, Hasher};
 
@@ -18,6 +20,7 @@ use crate::panel::{Look, Panel, Shown};
 use crate::prompts::{Action, LONGEST, Prompt, clean, fit};
 use crate::provider::{Job, OLLAMA_CLOUD, Progress, Provider, Task, Who, ollama_cloud};
 use crate::web::Stop;
+use translate::Translation;
 
 pub const TYPE: &str = "writing-tools";
 pub const OBJECT: &str = "writing";
@@ -92,6 +95,9 @@ pub struct Writing {
     pub agents: Vec<Agent>,
     settings: BTreeMap<&'static str, String>,
     requests: BTreeMap<u64, Request>,
+    /// Those that an app shows itself
+    translations: BTreeMap<u64, Translation>,
+    told_translations: u64,
     asked: BTreeMap<u64, (Asked, Stop)>,
     /// Questions from the settings: where the answers go, and what it is about
     questions: BTreeMap<u64, (u64, Who)>,
@@ -142,6 +148,8 @@ impl Writing {
             agents: Vec::new(),
             settings: BTreeMap::from(SETTINGS.map(|(key, value)| (key, value.to_owned()))),
             requests: BTreeMap::new(),
+            translations: BTreeMap::new(),
+            told_translations: 0,
             asked: BTreeMap::new(),
             questions: BTreeMap::new(),
             clips: BTreeMap::new(),
@@ -244,6 +252,7 @@ impl Writing {
     pub fn request(&mut self, kind: &str, seq: u64, props: &[Prop]) {
         match kind {
             "write" => self.write(seq, props),
+            "translate" => self.translate(seq, props),
             "providers" => {
                 let task = Task::Providers(self.agents.clone());
                 self.ask_for(Asked::Providers(seq), task);
@@ -431,11 +440,18 @@ impl Writing {
     // -- Consent ----------------------------------------------------------------------
 
     fn ask(&self, id: &str, who: &Who, here: Option<&Engine>, seat: &str) {
-        let mut text = format!(
-            "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {}. {}\n\
-             Text is only sent when you choose a writing tool.",
-            who.name, who.how
-        );
+        let mut text = match id.starts_with("translate-") {
+            true => format!(
+                "The text you translate is sent to {}. {}\n\
+                 This also allows Writing Tools to send text when you choose one of them.",
+                who.name, who.how
+            ),
+            false => format!(
+                "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {}. {}\n\
+                 Text is only sent when you choose a writing tool or translate something.",
+                who.name, who.how
+            ),
+        };
         if here.is_none() {
             text += " To keep it on this computer, choose a model in an app such as Ollama or LM Studio.";
         }
@@ -492,14 +508,18 @@ impl Writing {
                 self.go_on(number);
             }
             ("here", Some(engine)) => {
-                self.set("model", String::new());
-                self.set("effort", String::new());
-                self.set("provider", format!("engine:{}", engine.id));
+                self.use_here(engine);
                 self.go_on(number);
             }
             _ => self.finish(number, &[val("error", "cancelled")]),
         }
         true
+    }
+
+    fn use_here(&mut self, engine: &Engine) {
+        self.set("model", String::new());
+        self.set("effort", String::new());
+        self.set("provider", format!("engine:{}", engine.id));
     }
 
     // -- What comes back ----------------------------------------------------------------
@@ -508,6 +528,9 @@ impl Writing {
         if let Some((asked, _)) = self.asked.remove(&job) {
             return self.tell(&asked, progress);
         }
+        let Some(progress) = self.hear_translation(job, progress) else {
+            return;
+        };
         let found = self.requests.iter().find(|(_, r)| r.job == job);
         let Some(number) = found.map(|(number, _)| *number) else {
             return;
@@ -606,6 +629,7 @@ impl Writing {
 
     /// Draw what is different. To be called every now and then, not for each letter.
     pub fn draw(&mut self) {
+        self.tell_translations();
         if !self.is_dirty() {
             return;
         }
@@ -629,7 +653,7 @@ impl Writing {
     }
 
     pub fn is_dirty(&self) -> bool {
-        self.requests.values().any(|r| r.is_dirty)
+        self.requests.values().any(|r| r.is_dirty) || self.has_new_translations()
     }
 
     fn button(&mut self, number: u64, name: &str) {
@@ -724,6 +748,9 @@ impl Writing {
         if id.starts_with("consent-") || id.starts_with("allow-") {
             return Some(kind == "press" && self.pressed(id, props));
         }
+        if id.starts_with("translate-") {
+            return Some(kind == "press" && self.answered_translation(id, props));
+        }
         let rest = id.strip_prefix('w')?;
         let (number, part) = rest.split_once('-').unwrap_or((rest, ""));
         let number: u64 = number.parse().ok()?;
@@ -793,6 +820,7 @@ impl Writing {
     /// Everything ends.
     pub fn end(&mut self) {
         self.requests.values().for_each(|r| r.stop.stop());
+        self.end_translations();
         self.asked.values().for_each(|(_, stop)| stop.stop());
     }
 }

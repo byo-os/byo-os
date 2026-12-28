@@ -707,6 +707,12 @@ skin, and look at it in the other themes, too. Skins can also have images from t
 Everything can be larger or smaller, and drawn at exactly that size or at a whole scale that is then made smaller. Programs that draw by
 themselves always hear a whole `scale`. See [`system/compositor/SCALE.md`](system/compositor/SCALE.md).
 
+### HDR and wide gamut
+
+A `buffer` says what its numbers stand for with `color`, such as `bt2020-pq`. While a screen shows HDR, everything is drawn as light in
+floating-point numbers, where 1 is the white of everything else. Otherwise, all is converted to sRGB. New passes of the compositor must not cut off
+what is above 1. See [`system/compositor/COLOR.md`](system/compositor/COLOR.md).
+
 ### Several screens
 
 Each is a `screen` object, and shows a part of one plane, whose 0 is the corner of the main one. What is at the top level is on the main one, unless it says `screen=<id>`.
@@ -867,6 +873,17 @@ of them, and another one every hour, day or week. They are `wallpaper` objects, 
 exchanged. Nothing is asked before someone has allowed it for that source, and shares need a key that people get themselves. See
 [`apps/stocks/STOCKS.md`](apps/stocks/STOCKS.md).
 
+### Podcasts and audiobooks
+
+`byo-podcasts` follows podcasts, plays and downloads their episodes, and plays audiobooks from a folder, also without a window. Searching in Podcast
+Index and LibriVox is only possible after someone has allowed it. See [`apps/podcasts/PODCASTS.md`](apps/podcasts/PODCASTS.md).
+
+### Feeds and books
+
+`byo-reader` shows articles from feeds, and EPUB books, with our own `text` objects instead of a `web-view`. Everything about feeds (RSS, Atom, JSON Feed,
+OPML, the tags of podcasts, and a tolerant parser for HTML and XML) is in `libs/feeds`, which `byo-podcasts` uses, too. See
+[`apps/reader/READER.md`](apps/reader/READER.md) and [`libs/feeds/FEEDS.md`](libs/feeds/FEEDS.md).
+
 ### Contacts
 
 `byo-contacts` reads and writes folders of vCard files, and answers `?contacts`, `?complete` and `?birthdays`. Only programs with
@@ -956,13 +973,15 @@ the window. What they write is only data, and what they ask for is only done if 
 ### Writing tools
 
 `byo-assistant` also has text proofread, rewritten, summarized or translated: `?write 0 assistant:writing action=proofread text=…`. The text daemon has them in the menu of each field.
-They are off until someone chooses a provider, and nothing is sent to others before someone has agreed to who gets it. See
+They are off until someone chooses a provider, and nothing is sent to others before someone has agreed to who gets it.
+`byo-translate` (Translate) is the app for translating, which uses the same provider with `?translate`. See
 [`services/assistant/ASSISTANT.md`](services/assistant/ASSISTANT.md).
 
 ### Reading aloud, and dictation
 
 `byo-speech` reads text with voices that work offline: `.speak speech:main text=…`, with `for=<object>` to hear which word it is at. `byo-dictation` writes what
-someone says into the field that has the focus, as an input method, with whisper.cpp. Both need nobody else's server. See
+someone says into the field that has the focus while they speak, as an input method, with whisper.cpp or sherpa-onnx, or an online service once
+someone has agreed to that. Otherwise, both need nobody else's server. See
 [`services/speech/SPEECH.md`](services/speech/SPEECH.md) and [`services/dictation/DICTATION.md`](services/dictation/DICTATION.md).
 
 ### Pictures and sound that are recorded
@@ -970,6 +989,9 @@ someone says into the field that has the focus, as an input method, with whisper
 `byo-capture` takes pictures and videos of the screen (⇧⌘3 to ⇧⌘5), with `?screenshot` of the compositor and the program `ffmpeg`. Apps
 can only ask for its bar, with `.show capture:capture mode=area`. `byo_capture::sound` records from microphones, also for
 `byo-audio-recorder`. See [`services/capture/CAPTURE.md`](services/capture/CAPTURE.md).
+
+`byo-camera` takes photos and videos with a camera. Whatever turns a camera on has a `camera-use` object for as long as it is on. See
+[`apps/camera/CAMERA.md`](apps/camera/CAMERA.md).
 
 ### Components
 
@@ -1050,7 +1072,8 @@ See [`SESSION.md`](system/orchestrator/SESSION.md#consoles).
 ### Icons
 
 Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, instead of reading files of themes.
-`byo-icons` draws them, and says which there are with `?icons`, which `byo-icon-browser` shows. See
+`byo-icons` draws them, and says which there are with `?icons`, which `byo-icon-browser` shows. In flat icon themes such as Paper, symbols have
+the color of the text around them, so on a dark color of your own they need `class="text-white"`. See
 [`services/icons/ICONS.md`](services/icons/ICONS.md).
 
 ### Fonts
@@ -1107,7 +1130,8 @@ nobody else should run them on folders of people. See [`services/versions/VERSIO
 
 `byo-remote` connects to them over SSH. Their apps are ordinary `application` objects that `byo-remote-run` stands for, and their files are places such as
 `remote://office/home/ana`. Whatever has a path or shared memory in it is translated or left out there, so new types with paths need to be looked at in
-`translate.rs` and in the profile `remote`. The app is `byo-remote-apps`. See [`services/remote/REMOTE.md`](services/remote/REMOTE.md).
+`translate.rs` and in the profile `remote`. The app is `byo-remote-apps`. `services/remote/helper` runs on other systems, and is built for them when
+someone needs it, so it can't have any dependencies. See [`services/remote/REMOTE.md`](services/remote/REMOTE.md).
 
 `byo-remote-desktop` shows whole screens of them, over SSH from `byo-remote-host`, which runs there: the one that people see (they are asked first), or a
 session of its own with `byo-compositor --headless`. What both say to each other, with pictures in tiles, is in `libs/remote-frames`. It also shows VNC

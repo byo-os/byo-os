@@ -916,7 +916,7 @@ fn instead(app: &App, has_picture: bool) -> Option<Part> {
         let class =
             "absolute left-0 top-0 w-full h-full flex-col items-center justify-center gap-2 p-6";
         page.view(id, class, |page| {
-            let props = [val("name", icon), val("size", "48")];
+            let props = [val("name", icon), val("size", "48"), val("class", color)];
             page.put("icon", "instead-icon", &props);
             let class = format!("text-base font-semibold text-center {color}");
             page.text("instead-title", &title, &class);

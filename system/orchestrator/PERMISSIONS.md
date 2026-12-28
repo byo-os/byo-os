@@ -46,7 +46,8 @@ by-hand = true                         # don't ask right after a click
 Something that isn't there can't be enforced, so it isn't in the settings, either:
 
 - **Microphone and camera**: apps get to PipeWire and `/dev/video*` without us. A sandbox without the network
-  has no sockets, so nobody can record there.
+  has no sockets, so nobody can record there. Our own apps say that a camera is on with a
+  [`camera-use`](../../services/DESKTOP.md) object, for the green dot in the panel. Others may not.
 - **Where someone is**: nobody here knows it yet. `nearby` is what gives it away.
 - **Starting programs**: apps can't, whatever people say. Whoever starts one says what it is called, and
   could say that it is another. They can ask `application?launch` for those that are installed.

@@ -97,7 +97,7 @@ websites and folders can, too. If an app could choose something there, it could 
 
 | Rule                                        | Who may do it anyway                                     |
 |---------------------------------------------|----------------------------------------------------------|
-| `deny ask application?share`                | `byo-share`, once someone has chosen the app            |
+| `deny ask application?share`                | `byo-share`, once someone has chosen the app, and what has “Open in Translate” in its menus |
 | `deny event app-actions!*`                  | `byo-menus`, which tells the owner of the focus what was chosen, and only `activate-action` |
 | `deny event shortcut!*`                     | The compositor, when someone presses the keys |
 | `deny event menu-item!activate`             | `byo-popups` and `byo-commands`, where people choose it, and `byo-menus`, for items of the app that are in its menus |
@@ -184,7 +184,9 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `components` | Installs and removes [what our apps use](../../services/COMPONENTS.md). Only for Settings |
 | `dictionaries` | Removes [dictionaries](../../services/dictionary/DICTIONARY.md), and says which count. Only for `byo-lexicon`. Everyone may look up words |
 | `writing-tools` | Has text [rewritten, translated and so on](../../services/assistant/ASSISTANT.md#writing-tools) |
+| `translations` | Gets [translations](../../services/assistant/ASSISTANT.md#translations-in-an-app) and shows them itself. Only for `byo-translate` |
 | `dictation`  | Has someone [speak](../../services/dictation/DICTATION.md) instead of typing. Only for the browser |
+| `dictation-settings` | Opens the window for [online services](../../services/dictation/DICTATION.md#online-services) that hear what someone says. Only for Settings |
 | `contacts`   | Knows who is in address books, and changes them                                  |
 | `people`     | Only finds whom someone means, their pictures and birthdays                      |
 | `clipboard-history` | Shows what was copied before                                               |

@@ -1,0 +1,1302 @@
+//! Podcasts and audiobooks: what someone follows, what comes next, and playing it, also without a window.
+//!
+//! `online.rs` and `downloads.rs` are the only places that ask servers, and `play.rs` is about what plays. `PODCASTS.md` says
+//! what is sent to whom.
+
+mod books;
+mod consent;
+mod downloads;
+mod draw;
+mod feeds;
+mod library;
+mod menus;
+mod notes;
+mod online;
+mod pages;
+mod play;
+mod settings;
+mod tags;
+mod words;
+
+use std::collections::{HashMap, HashSet};
+use std::io;
+use std::path::PathBuf;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
+
+use byo::{Command, Prop};
+use byo_feeds::transcript::Line;
+use byo_kit::alert::{Alert, Answer};
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::{Page, shorten};
+use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
+use byo_kit::{context, device, folders, form, share};
+use jiff::Timestamp;
+use jiff::tz::TimeZone;
+
+use books::Books;
+use consent::{Consent, Who};
+use downloads::{Downloads, Loaded, State};
+use library::{Id, Library};
+use online::{Hit, News, Online, Workers};
+use play::{Now, Part, SLEEPS, SPEEDS, Sleep, What};
+
+const APP: &str = "org.byo.Podcasts";
+
+/// How often to see whether feeds should be asked again
+const LOOK_EVERY: Duration = Duration::from_secs(60);
+/// How often to say how far downloads are
+const MEASURE_EVERY: Duration = Duration::from_secs(1);
+
+/// The files that can be books
+const SOUND: &str =
+    "Audiobooks:*.m4b *.m4a *.mp3 *.opus *.ogg *.oga *.flac *.aac *.wav;All files:*";
+
+/// A page
+#[derive(Debug, Clone, PartialEq)]
+pub enum View {
+    Latest,
+    Queue,
+    Shows,
+    Books,
+    Downloads,
+    Show(u64),
+    Episode(Id),
+    Book(String),
+    /// Find podcasts and follow them.
+    Follow,
+    FreeBooks,
+}
+
+/// Something in a list
+#[derive(Debug, Clone, PartialEq)]
+pub enum Row {
+    Show(u64),
+    Episode(Id),
+    Book(String),
+    Download(u64),
+}
+
+/// What a page shows below its head
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Tab {
+    #[default]
+    Notes,
+    Chapters,
+    Transcript,
+}
+
+pub struct App {
+    out: SharedOut,
+    settings: Settings,
+    library: Library,
+    books: Books,
+    online: Box<dyn Online>,
+    downloads: Downloads,
+    /// The folder with pictures, which can be made again
+    covers: PathBuf,
+    zone: TimeZone,
+    /// In seconds
+    now_at: i64,
+
+    is_open: bool,
+    is_over: bool,
+    is_full: bool,
+    width: f64,
+    /// The place that is chosen at the side, and the pages that came from it
+    root: View,
+    stack: Vec<View>,
+    /// The places are shown, if there isn't space for both.
+    is_choosing: bool,
+    tab: Tab,
+    drawn: draw::Drawn,
+    /// What plays has a window of its own, as there is little space.
+    has_sheet: bool,
+    /// What the menu that is open is about
+    chosen: Option<Row>,
+    /// The podcast that someone is asked about
+    leaving: Option<u64>,
+
+    now: Option<Now>,
+    sleep: Option<Sleep>,
+    /// Those that came from their own files. `None` is on its way.
+    chapters: HashMap<Id, Option<Vec<Part>>>,
+    transcripts: HashMap<Id, Option<Result<Vec<Line>, &'static str>>>,
+
+    /// Podcasts that are asked for news, and those whose covers are on their way
+    busy: HashSet<u64>,
+    covers_asked: HashSet<u64>,
+    is_scanning: bool,
+    scans_again: bool,
+    /// Its page comes once it was found.
+    book_to_show: Option<String>,
+
+    typed: String,
+    /// What is in the field at first, from someone who has opened an address
+    given: String,
+    /// Counts the fields, as another one is empty
+    field: u64,
+    /// Counts what someone has looked for
+    search: u64,
+    is_searching: bool,
+    hits: Vec<Hit>,
+    note: String,
+    consent: Option<Consent>,
+
+    tasks: Vec<(u64, Vec<Prop>)>,
+    /// What opens websites
+    opener: Option<String>,
+    /// The number of the next request, and what the last one was about
+    next: u64,
+    asked: Option<(u64, u64)>,
+    measured: Instant,
+    looked: Instant,
+}
+
+impl App {
+    fn new(
+        out: SharedOut,
+        (library, books, covers): (Library, Books, PathBuf),
+        online: Box<dyn Online>,
+        downloads: Downloads,
+        (zone, now_at): (TimeZone, i64),
+    ) -> Self {
+        out.batch(|em| {
+            em.observe_many(&["opener"])?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
+        let mut settings = Settings::new(settings::DOMAIN, APP, "Podcasts", &settings::CARDS);
+        settings.start(&out);
+        for who in [Who::Directory, Who::Librivox] {
+            settings.offer(who.setting(), [(who.host(), "Allowed")], &out);
+        }
+        Self {
+            out,
+            settings,
+            library,
+            books,
+            online,
+            downloads,
+            covers,
+            zone,
+            now_at,
+            is_open: false,
+            is_over: false,
+            is_full: false,
+            width: 0.0,
+            root: View::Latest,
+            stack: Vec::new(),
+            is_choosing: false,
+            tab: Tab::Notes,
+            drawn: draw::Drawn::default(),
+            has_sheet: false,
+            chosen: None,
+            leaving: None,
+            now: None,
+            sleep: None,
+            chapters: HashMap::new(),
+            transcripts: HashMap::new(),
+            busy: HashSet::new(),
+            covers_asked: HashSet::new(),
+            is_scanning: false,
+            scans_again: false,
+            book_to_show: None,
+            typed: String::new(),
+            given: String::new(),
+            field: 0,
+            search: 0,
+            is_searching: false,
+            hits: Vec::new(),
+            note: String::new(),
+            consent: None,
+            tasks: Vec::new(),
+            opener: None,
+            next: 0,
+            asked: None,
+            measured: Instant::now(),
+            looked: Instant::now(),
+        }
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    // -- The window ---------------------------------------------------------------
+
+    fn show(&mut self) {
+        if self.is_open {
+            return self.page(|page| page.message("activate", "w", &[]));
+        }
+        self.is_open = true;
+        self.page(draw::window);
+        self.draw();
+    }
+
+    /// What plays goes on without a window.
+    fn close(&mut self) {
+        self.answer_consent(false);
+        self.settings.close(&self.out);
+        self.close_now();
+        self.is_open = false;
+        self.drawn = draw::Drawn::default();
+        self.page(|page| {
+            page.remove("menu", "bar");
+            page.remove("app-window", "w");
+        });
+        if !self.now.as_ref().is_some_and(Now::is_playing) {
+            self.stop();
+        }
+    }
+
+    fn draw(&mut self) {
+        if !self.is_open {
+            return;
+        }
+        let mut page = Page::new(());
+        // It is only away while someone looks at the rest.
+        let mut drawn = std::mem::take(&mut self.drawn);
+        drawn.update(self, &mut page);
+        page.send(&self.out);
+        self.drawn = drawn;
+        self.show_position();
+    }
+
+    /// Say how far it is, without drawing everything.
+    fn show_position(&self) {
+        if let Some(now) = self.now.as_ref().filter(|n| !n.is_seeking && self.is_open) {
+            self.page(|page| draw::position(self, now, now.position, page));
+        }
+    }
+
+    /// Whether there is only space for one page, and little for what plays
+    fn is_compact(&self) -> bool {
+        device::is_phone("w") || self.width > 0.0 && self.width < draw::NARROW
+    }
+
+    fn close_now(&mut self) {
+        if std::mem::take(&mut self.has_sheet) {
+            self.drawn.sheet.clear();
+            self.page(|page| page.remove("app-window", draw::SHEET));
+        }
+    }
+
+    /// Something went wrong that someone has just asked for.
+    fn trouble(&self, title: &str, text: &str) {
+        if !self.is_open {
+            return self.tell_people(title, text);
+        }
+        self.page(|page| {
+            Alert::new(title)
+                .text(text)
+                .button("ok", "OK")
+                .parent("w")
+                .put("alert-trouble", page);
+        });
+    }
+
+    fn tell_people(&self, title: &str, text: &str) {
+        let note = [
+            val("app", "Podcasts"),
+            val("app-id", APP),
+            val("summary", title),
+            val("body", text),
+            flag("transient"),
+        ];
+        self.page(|page| page.put("notification", "note", &note));
+    }
+
+    fn not_saved(&self, e: &io::Error) {
+        tracing::error!("can't save: {e}");
+        self.tell_people(
+            "Your changes couldn’t be saved",
+            "There may not be enough space on the disk.",
+        );
+    }
+
+    fn save(&self) {
+        let result = self.library.save().and_then(|()| self.books.save());
+        if let Err(e) = result {
+            self.not_saved(&e);
+        }
+    }
+
+    // -- Pages ----------------------------------------------------------------------
+
+    fn view(&self) -> &View {
+        self.stack.last().unwrap_or(&self.root)
+    }
+
+    /// One of the places at the side
+    fn go(&mut self, view: View) {
+        self.clear_search();
+        self.root = view;
+        self.stack.clear();
+        self.is_choosing = false;
+        self.arrived();
+    }
+
+    /// A page that comes from the one before
+    fn push(&mut self, view: View) {
+        if !self.is_open {
+            self.show();
+        }
+        self.is_choosing = false;
+        if *self.view() != view {
+            self.clear_search();
+            self.stack.push(view);
+        }
+        self.arrived();
+    }
+
+    fn replace(&mut self, view: View) {
+        self.stack.pop();
+        self.push(view);
+    }
+
+    fn back(&mut self) {
+        if self.stack.pop().is_none() {
+            self.is_choosing = true;
+        }
+        self.clear_search();
+        self.arrived();
+    }
+
+    fn arrived(&mut self) {
+        self.tab = Tab::Notes;
+        if let View::Episode(id) = self.view().clone() {
+            self.get_chapters(&id);
+        }
+        self.draw();
+    }
+
+    fn clear_search(&mut self) {
+        self.search += 1;
+        self.is_searching = false;
+        self.typed.clear();
+        self.given.clear();
+        self.hits.clear();
+        self.note.clear();
+        self.field += 1;
+    }
+
+    /// Leave pages about something that isn't there any more.
+    fn look_again(&mut self) {
+        let (library, books) = (&self.library, &self.books);
+        let is_there = |view: &View| match view {
+            View::Show(number) => library.show(*number).is_some(),
+            View::Episode(id) => library.find(id).is_some(),
+            View::Book(path) => books.find(path).is_some(),
+            _ => true,
+        };
+        self.stack.retain(is_there);
+        if !is_there(&self.root) {
+            self.root = View::Shows;
+        }
+    }
+
+    // -- What people do -----------------------------------------------------------------
+
+    /// What something from a menu is about, or else the page
+    fn subject(&self) -> Option<Row> {
+        match self.view() {
+            View::Show(number) => Some(Row::Show(*number)),
+            View::Episode(id) => Some(Row::Episode(id.clone())),
+            View::Book(path) => Some(Row::Book(path.clone())),
+            _ => None,
+        }
+    }
+
+    /// Something from a menu, the toolbar or a key. Returns whether there was something to do.
+    fn act(&mut self, name: &str, seat: &str) -> bool {
+        if !menus::can(self, name) {
+            return false;
+        }
+        if let Some(index) = name.strip_prefix("speed-") {
+            let speed = index
+                .parse()
+                .ok()
+                .and_then(|i: usize| SPEEDS.get(i).copied());
+            return speed.map(|s| self.set_speed(s)).is_some();
+        }
+        if let Some(when) = name.strip_prefix("sleep-") {
+            return self.sleep_at(when);
+        }
+        match name {
+            "play" => match &self.now {
+                Some(_) => self.toggle(),
+                None => {
+                    if let Some(what) = self.last() {
+                        self.play(&what);
+                    }
+                }
+            },
+            "back" => self.skip(false),
+            "forward" => self.skip(true),
+            "next" => self.next(),
+            "previous" => self.previous(),
+            "faster" => self.change_speed(true),
+            "slower" => self.change_speed(false),
+            "bookmark" => self.add_bookmark(),
+            "hide" => self.close_now(),
+            "now" => {
+                self.close_now();
+                self.show_now();
+            }
+            "follow" => {
+                self.push(View::Follow);
+                self.focus_field(seat);
+            }
+            "free-books" => {
+                self.push(View::FreeBooks);
+                self.focus_field(seat);
+            }
+            "import" => self.ask_file("import", "Import Podcasts", seat),
+            "export" => self.ask_file("export", "Export Podcasts", seat),
+            "open" => self.ask_file("book", "Open Audiobook", seat),
+            "refresh" => {
+                self.refresh(true);
+                self.scan();
+                self.draw();
+            }
+            "share" => {
+                if let Some(row) = self.subject() {
+                    self.share(&row, seat);
+                }
+            }
+            "settings" => self.settings.show(seat, &self.out),
+            "close" => self.close(),
+            "latest" => self.go(View::Latest),
+            "queue" => self.go(View::Queue),
+            "shows" => self.go(View::Shows),
+            "books" => self.go(View::Books),
+            "downloads" => self.go(View::Downloads),
+            "hide-played" => {
+                let is_hidden = !self.settings.is(name);
+                self.settings
+                    .set("hide-played", &is_hidden.to_string(), &self.out);
+                self.draw();
+            }
+            "toolbar" => {
+                self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]));
+            }
+            "full" => {
+                let message = if self.is_full {
+                    "unfullscreen"
+                } else {
+                    "fullscreen"
+                };
+                self.page(|page| page.message(message, "w", &[]));
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// What was played last, if it is still there
+    fn last(&self) -> Option<What> {
+        let last = self.library.last();
+        if self.library.find(last).is_some() {
+            return Some(What::Episode(last.to_owned()));
+        }
+        self.books.find(last).map(|b| What::Book(b.path.clone()))
+    }
+
+    fn sleep_at(&mut self, when: &str) -> bool {
+        let sleep = match when {
+            "off" => None,
+            "end" => Some(Sleep::End),
+            "part" => self.now.as_ref().and_then(Now::part).map(Sleep::Part),
+            minutes => {
+                let minutes = minutes.parse().ok().filter(|m| SLEEPS.contains(m));
+                let Some(minutes) = minutes else {
+                    return false;
+                };
+                let at = Instant::now() + Duration::from_secs(minutes * 60);
+                Some(Sleep::At(at, minutes))
+            }
+        };
+        self.set_sleep(sleep);
+        true
+    }
+
+    fn focus_field(&self, seat: &str) {
+        if let Some(serial) = self.drawn.top() {
+            let field = format!("p{serial}-field-{}", self.field);
+            self.page(|page| page.focus(&field, seat));
+        }
+    }
+
+    fn ask_file(&self, name: &str, title: &str, seat: &str) {
+        let mut props = vec![val("title", title), val("parent", "w")];
+        match name {
+            "export" => props.extend([val("mode", "save"), val("name", "Podcasts.opml")]),
+            "import" => props.extend([
+                val("mode", "open"),
+                val("filters", "Podcast lists:*.opml *.xml;All files:*"),
+            ]),
+            _ => props.extend([val("mode", "open"), flag("multiple"), val("filters", SOUND)]),
+        }
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("file-dialog", &format!("ask-{name}"), &props));
+    }
+
+    fn files_chosen(&mut self, id: &str, props: &[Prop]) {
+        self.page(|page| page.remove("file-dialog", id));
+        let paths = get(props, "paths").unwrap_or_default();
+        let Some(first) = paths.lines().next() else {
+            return;
+        };
+        match id {
+            "ask-import" => self.import(first),
+            "ask-export" => self.export(first),
+            _ => paths.lines().for_each(|p| self.open_book(p)),
+        }
+    }
+
+    /// A book from somewhere else than the folder for them
+    fn open_book(&mut self, path: &str) {
+        if self.books.find(path).is_none() {
+            self.books.add(PathBuf::from(path));
+            self.save();
+            self.book_to_show = Some(path.to_owned());
+            self.scan();
+        } else {
+            self.push(View::Book(path.to_owned()));
+        }
+    }
+
+    /// Files and addresses that others give us
+    fn open(&mut self, what: &str) {
+        self.show();
+        let path = std::path::Path::new(what);
+        if what.contains("://") || !path.is_absolute() {
+            // `podcast://example.org/feed` is also written `podcast:https://example.org/feed`.
+            let address = ["podcast:", "itpc:"]
+                .iter()
+                .find_map(|s| what.strip_prefix(s));
+            let address = address.unwrap_or(what).trim_start_matches("//");
+            self.push(View::Follow);
+            address.clone_into(&mut self.typed);
+            address.clone_into(&mut self.given);
+            // It is shown in the field, and only asked if someone wants that, as any website can open such an address.
+            self.field += 1;
+            self.draw();
+        } else if books::is_sound(path) || path.is_dir() {
+            self.open_book(what);
+        } else {
+            self.import(what);
+        }
+    }
+
+    fn open_website(&mut self, address: &str) {
+        let is_web = matches!(
+            byo_feeds::address::scheme(address).as_deref(),
+            Some("http" | "https")
+        );
+        if let Some(opener) = self.opener.clone().filter(|_| is_web) {
+            self.next += 1;
+            let seq = self.next;
+            let props = [val("url", address)];
+            self.out
+                .batch(|em| em.request("open", seq, &opener, &props));
+        }
+    }
+
+    /// The address of something for others, with its title
+    fn link_of(&self, row: &Row) -> Option<(String, String)> {
+        let (url, title) = match row {
+            Row::Show(number) => {
+                let show = self.library.show(*number)?;
+                let url = if show.home.is_empty() {
+                    &show.url
+                } else {
+                    &show.home
+                };
+                (url, &show.title)
+            }
+            Row::Episode(id) => {
+                let (show, item) = self.library.find(id)?;
+                let url = if item.url.is_empty() {
+                    &show.home
+                } else {
+                    &item.url
+                };
+                (url, &item.title)
+            }
+            _ => return None,
+        };
+        (!url.is_empty()).then(|| (url.clone(), title.clone()))
+    }
+
+    fn share(&self, row: &Row, seat: &str) {
+        if let Some((url, title)) = self.link_of(row) {
+            let what = vec![val("url", url), val("title", title)];
+            self.page(|page| share::ask("share", "w", what, seat, page));
+        }
+    }
+
+    /// Do something with one of those in a list, or with what a page is about.
+    fn act_on(&mut self, row: &Row, name: &str, seat: &str) -> bool {
+        match (row, name) {
+            (Row::Episode(id), "play") => self.play(&What::Episode(id.clone())),
+            (Row::Book(path), "play") => self.play(&What::Book(path.clone())),
+            (Row::Episode(id), "show") => {
+                if let Some((show, _)) = self.library.find(id) {
+                    let number = show.number;
+                    self.push(View::Show(number));
+                }
+            }
+            (Row::Episode(id), "play-next" | "add-queue") => {
+                self.library.enqueue(id, name == "play-next");
+                self.save();
+            }
+            (Row::Episode(id), "remove-queue") => {
+                self.library.dequeue(id);
+                self.save();
+            }
+            (Row::Episode(id), "download") => {
+                self.download(id, false);
+                self.show_tasks();
+            }
+            (Row::Episode(id), "remove-download") => {
+                let number = self.downloads.of(id).map(|d| d.number);
+                match number {
+                    Some(number) => self.cancel(number),
+                    None => self.remove_download(id),
+                }
+            }
+            (Row::Episode(id), "played") => {
+                let is_played = self.library.mark(id).is_played;
+                self.set_played(id, !is_played);
+            }
+            (Row::Book(path), "played") => {
+                let mark = self.books.mark_mut(path);
+                mark.is_finished = !mark.is_finished;
+                (mark.file, mark.position) = (0, 0.0);
+                self.save();
+            }
+            (Row::Book(path), "remove-book") => {
+                self.books.remove(path);
+                self.look_again();
+                self.save();
+            }
+            (Row::Show(number), "refresh") => self.ask_feed(*number),
+            (Row::Show(number), "all-played") => {
+                let show = self.library.show(*number);
+                let items = show.map(|s| &s.items[..]).unwrap_or_default();
+                let ids: Vec<_> = items
+                    .iter()
+                    .map(|i| library::id_of(*number, &i.id))
+                    .collect();
+                for id in ids {
+                    self.library.set_played(&id, true);
+                }
+                self.save();
+            }
+            (Row::Show(number), "unfollow") => self.ask_unfollow(*number),
+            (Row::Download(number), "pause" | "resume" | "cancel") => {
+                return self.task_event(*number, name);
+            }
+            (_, "website") => {
+                if let Some((url, _)) = self.link_of(row) {
+                    self.open_website(&url);
+                }
+            }
+            (_, "share") => self.share(row, seat),
+            _ => return false,
+        }
+        self.draw();
+        true
+    }
+
+    fn ask_unfollow(&mut self, number: u64) {
+        let Some(show) = self.library.show(number) else {
+            return;
+        };
+        let title = format!("Unfollow “{}”?", shorten(&show.title, 60));
+        self.page(|page| {
+            Alert::new(&title)
+                .text("Its downloads and your place in its episodes are removed.")
+                .danger("unfollow", "Unfollow")
+                .cancel()
+                .parent("w")
+                .put("alert-unfollow", page);
+        });
+        self.leaving = Some(number);
+    }
+
+    fn unfollow(&mut self, number: u64) {
+        let start = format!("{number}/");
+        let is_of = |id: &Id| id.starts_with(&start);
+        if matches!(self.now.as_ref().map(|n| &n.what), Some(What::Episode(id)) if is_of(id)) {
+            self.stop();
+        }
+        let coming = self.downloads.all.iter();
+        let coming =
+            coming.filter(|d| matches!(&d.what, downloads::What::Episode(id) if is_of(id)));
+        let coming: Vec<_> = coming.map(|d| d.number).collect();
+        coming.into_iter().for_each(|n| self.cancel(n));
+        for file in self.library.unfollow(number) {
+            self.delete_file(&file);
+        }
+        let _ = std::fs::remove_file(self.cover_file(number));
+        self.look_again();
+        self.save();
+        self.draw();
+    }
+
+    // -- Events ---------------------------------------------------------------------------
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let seat = get(props, "seat").unwrap_or_default();
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Window => return true,
+            Heard::Changed { key, .. } => {
+                match key {
+                    "books" => self.scan(),
+                    "check" => self.refresh(false),
+                    _ => {}
+                }
+                self.draw();
+                return true;
+            }
+        }
+        if id.starts_with("consent") {
+            return self.consent_event(kind, id, props);
+        }
+        match (id, kind) {
+            ("media", _) => self.media_event(kind, props),
+            ("player", _) => return self.player_event(kind, props),
+            ("main", "activate") => self.show(),
+            ("main", "open") => {
+                self.show();
+                let paths = get(props, "paths").unwrap_or_default().lines();
+                for what in paths.chain(get(props, "url")) {
+                    self.open(what);
+                }
+            }
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                self.show();
+                return self.act("settings", seat);
+            }
+            ("main", "quit") => {
+                self.stop();
+                if self.is_open {
+                    self.close();
+                }
+                self.is_over = true;
+            }
+            ("w", "close") => self.close(),
+            ("w", "configure") => {
+                device::configured("w", props);
+                self.is_full = get(props, "mode") == Some("fullscreen");
+                self.configure("w", props);
+                self.draw();
+            }
+            ("w", "activate") => self.page(|page| page.focus("body", seat)),
+            ("body" | "now-body", "keydown") => return self.key(props, seat),
+            ("body", "resize") => {
+                self.width = number(props, "width").unwrap_or(0.0);
+                if !self.is_compact() {
+                    self.close_now();
+                }
+                self.draw();
+            }
+            (draw::SHEET, "close") => self.close_now(),
+            (draw::SHEET, "configure") => self.configure(draw::SHEET, props),
+            ("nav", "back") => {
+                self.is_choosing = true;
+                self.draw();
+            }
+            (_, "back") if id.starts_with("steps") => self.back(),
+            ("places", "select") => {
+                let at = get(props, "selected").and_then(|s| s.parse().ok());
+                match at.and_then(|at| draw::place(self, at)) {
+                    Some(view) if view == self.root && self.stack.is_empty() => {
+                        self.is_choosing = false;
+                        self.draw();
+                    }
+                    Some(view) => self.go(view),
+                    None => return false,
+                }
+            }
+            ("places", _) => {}
+            ("bar-seek" | "now-seek", "input" | "change") => {
+                let to = number(props, "value").unwrap_or(0.0);
+                let is_over = kind == "change";
+                if let Some(now) = &mut self.now {
+                    now.is_seeking = !is_over;
+                }
+                match (is_over, &self.now) {
+                    (true, _) => self.seek(to),
+                    (false, Some(now)) => self.page(|page| draw::position(self, now, to, page)),
+                    _ => {}
+                }
+            }
+            ("bar-title", "click") => match self.is_compact() {
+                true => {
+                    self.has_sheet = true;
+                    self.page(draw::sheet);
+                    self.draw();
+                }
+                false => self.show_now(),
+            },
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
+            ("note", "close") => self.page(|page| page.remove("notification", "note")),
+            (_, "press" | "close") if id.starts_with("alert-") => {
+                self.page(|page| page.remove("alert", id));
+                let leaving = self.leaving.take();
+                if Answer::of(props).button == "unfollow"
+                    && let Some(number) = leaving
+                {
+                    self.unfollow(number);
+                }
+            }
+            (_, "select" | "close") if id.starts_with("ask-") => self.files_chosen(id, props),
+            _ => return self.other_event(kind, id, props, seat),
+        }
+        true
+    }
+
+    fn other_event(&mut self, kind: &str, id: &str, props: &[Prop], seat: &str) -> bool {
+        if let Some((serial, name)) = draw::in_page(id) {
+            return self.page_event(kind, serial, name, props, seat);
+        }
+        match (id.split_once('-'), kind) {
+            (Some(("bar" | "now", name @ ("speed" | "sleep"))), "press") => {
+                self.page(|page| menus::choices(self, name, id, seat, page));
+                true
+            }
+            (Some(("bar" | "now", name)), "click" | "press") => self.act(name, seat),
+            (Some(("do" | "menu", name)), "press" | "activate") => self.act(name, seat),
+            (Some(("pop", name)), "activate") => {
+                if self.act(name, seat) {
+                    return true;
+                }
+                let chosen = name.strip_prefix("on-").zip(self.chosen.clone());
+                chosen.is_some_and(|(name, row)| self.act_on(&row, name, seat))
+            }
+            (Some(("task", number)), _) => number
+                .parse()
+                .is_ok_and(|number| self.task_event(number, kind)),
+            _ => false,
+        }
+    }
+
+    /// Something in one of the two pages that there are at a time
+    fn page_event(
+        &mut self,
+        kind: &str,
+        serial: u64,
+        name: &str,
+        props: &[Prop],
+        seat: &str,
+    ) -> bool {
+        // It may be about one that is gone.
+        let Some(pane) = self.drawn.pane(serial) else {
+            return false;
+        };
+        let row = |index: Option<usize>| pane.list.get(index?).cloned();
+        let of_name = |start: &str| -> Option<usize> {
+            name.strip_prefix(start)?.split('-').next()?.parse().ok()
+        };
+        let index = number(props, "index").map(|i| i as usize);
+        match (name, kind) {
+            ("list", "range") => {
+                let side = |name| number(props, name).unwrap_or(0.0) as usize;
+                let range = (side("first"), side("last") + 1);
+                self.drawn.set_range(serial, range);
+                self.draw();
+            }
+            ("list", "open") => {
+                let Some(row) = row(index) else { return false };
+                self.open_row(&row);
+            }
+            ("list", "select") => {
+                let at = get(props, "selected").and_then(|s| s.parse().ok());
+                let row = row(at);
+                self.drawn.set_selected(serial, row);
+                self.draw();
+            }
+            // A button of a row that was swiped
+            ("list", "press") => {
+                let action = get(props, "action").unwrap_or_default().to_owned();
+                return row(index).is_some_and(|row| self.act_on(&row, &action, seat));
+            }
+            ("list", "refresh") => return self.act("refresh", seat),
+            ("around", "pointerdown") => {
+                let start = format!("p{serial}-i-");
+                let target = get(props, "target").unwrap_or_default();
+                let target = target.rsplit(':').next().unwrap_or_default();
+                let at = target
+                    .strip_prefix(&start)
+                    .and_then(|t| t.split('-').next()?.parse().ok());
+                let Some(row) = row(at).filter(|_| context::is_wanted(props, &start)) else {
+                    return false;
+                };
+                self.page(|page| menus::context(self, &row, props, page));
+                self.chosen = Some(row);
+            }
+            (_, "click") if name.starts_with("i-") => {
+                let Some(row) = row(of_name("i-")) else {
+                    return false;
+                };
+                let name = match &row {
+                    Row::Download(number) => match self.downloads.find(*number).map(|d| &d.state) {
+                        Some(State::Paused | State::Failed(_)) => "resume",
+                        _ => "pause",
+                    },
+                    _ => "play",
+                };
+                return self.act_on(&row, name, seat);
+            }
+            ("queue", "reorder") => {
+                let (order, _) = form::reordered(props);
+                let numbers = order
+                    .iter()
+                    .filter_map(|id| draw::in_page(id)?.1.strip_prefix("q-")?.parse().ok());
+                let order: Vec<Id> = numbers.filter_map(|n| self.drawn.id_of(n)).collect();
+                self.library.reorder(&order);
+                self.save();
+                self.draw();
+            }
+            ("do-clear", "press") => {
+                self.library.clear_queue();
+                self.save();
+                self.draw();
+            }
+            (_, "press") if name.starts_with("q-") => {
+                let id = of_name("q-").and_then(|n| self.drawn.id_of(n as u64));
+                let Some(id) = id else { return false };
+                let name = match name.ends_with("-remove") {
+                    true => "remove-queue",
+                    false => "play",
+                };
+                return self.act_on(&Row::Episode(id), name, seat);
+            }
+            ("tab", "change") => {
+                self.tab = match get(props, "value") {
+                    Some("chapters") => Tab::Chapters,
+                    Some("transcript") => Tab::Transcript,
+                    _ => Tab::Notes,
+                };
+                if let (Tab::Transcript, View::Episode(id)) = (self.tab, self.view().clone()) {
+                    self.get_transcript(&id);
+                }
+                self.draw();
+            }
+            ("notes", "click") => {
+                self.next += 1;
+                self.asked = Some((self.next, serial));
+                let point = ["client-x", "client-y"].map(|n| val(n, get(props, n).unwrap_or("0")));
+                let id = format!("p{serial}-notes");
+                let seq = self.next;
+                self.out
+                    .batch(|em| em.request("text-hit", seq, &id, &point));
+            }
+            (_, "click") if name.starts_with("part-") => {
+                return of_name("part-").is_some_and(|i| self.play_part(i));
+            }
+            (_, "click") if name.starts_with("line-") => {
+                let id = match self.view() {
+                    View::Episode(id) => id.clone(),
+                    _ => return false,
+                };
+                let lines = pages::transcript(self, &id);
+                let start = of_name("line-").and_then(|i| lines.get(i)?.start);
+                let Some(start) = start else { return false };
+                self.go_to(&What::Episode(id), 0, start);
+            }
+            (_, "click" | "press") if name.starts_with("mark-") => {
+                let View::Book(path) = self.view().clone() else {
+                    return false;
+                };
+                let Some(at) = of_name("mark-") else {
+                    return false;
+                };
+                if name.ends_with("-remove") {
+                    let marks = &mut self.books.mark_mut(&path).bookmarks;
+                    if at < marks.len() {
+                        marks.remove(at);
+                    }
+                    self.save();
+                    self.draw();
+                } else {
+                    self.go_to_bookmark(&path, at);
+                }
+            }
+            (_, "input" | "change") if name.starts_with("field-") => {
+                if of_name("field-") != usize::try_from(self.field).ok() {
+                    return false;
+                }
+                get(props, "value")
+                    .unwrap_or_default()
+                    .clone_into(&mut self.typed);
+                if kind == "change" && has(props, "entered") {
+                    self.find();
+                }
+            }
+            ("do-find", "press") => self.find(),
+            (_, "press") if name.starts_with("hit-") => {
+                of_name("hit-").into_iter().for_each(|i| self.take_hit(i));
+            }
+            (_, "press" | "click") if name.starts_with("do-") => {
+                let name = &name[3..];
+                if self.act(name, seat) {
+                    return true;
+                }
+                return match name.strip_prefix("on-").zip(self.subject()) {
+                    Some((name, row)) => self.act_on(&row, name, seat),
+                    None => false,
+                };
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn open_row(&mut self, row: &Row) {
+        match row {
+            Row::Show(number) => self.push(View::Show(*number)),
+            Row::Episode(id) => self.push(View::Episode(id.clone())),
+            Row::Book(path) => self.push(View::Book(path.clone())),
+            Row::Download(number) => {
+                let what = self.downloads.find(*number).map(|d| d.what.clone());
+                if let Some(downloads::What::Episode(id)) = what {
+                    self.push(View::Episode(id));
+                }
+            }
+        }
+    }
+
+    /// Someone wants to hear a chapter of what the page is about.
+    fn play_part(&mut self, index: usize) -> bool {
+        let what = match self.view() {
+            View::Episode(id) => What::Episode(id.clone()),
+            View::Book(path) => What::Book(path.clone()),
+            _ => return false,
+        };
+        let part = pages::parts(self, &what).get(index).cloned();
+        let Some(part) = part else { return false };
+        self.go_to(&what, part.file, part.start);
+        true
+    }
+
+    fn consent_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        match (id, kind) {
+            (consent::YES, "press") => self.answer_consent(true),
+            (consent::NO, "press") | (consent::SHEET, "close") => self.answer_consent(false),
+            (consent::MORE, "press") => {
+                if let Some(consent) = &mut self.consent {
+                    consent.shows_more = !consent.shows_more;
+                }
+                if let Some(consent) = &self.consent {
+                    self.page(|page| consent.draw(page));
+                }
+            }
+            (consent::SHEET, "configure") => self.configure(consent::SHEET, props),
+            // Enter does nothing, as it was just pressed for the search.
+            (consent::BODY, "keydown") if get(props, "key") == Some("Escape") => {
+                self.answer_consent(false);
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn configure(&self, window: &str, props: &[Prop]) {
+        if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+            let size = [val("width", width), val("height", height)];
+            self.page(|page| page.patch("app-window", window, &size));
+        }
+    }
+
+    fn key(&mut self, props: &[Prop], seat: &str) -> bool {
+        let target = get(props, "target").unwrap_or_default();
+        let target = target.rsplit(':').next().unwrap_or_default();
+        let is_typing = draw::in_page(target).is_some_and(|(_, name)| name.starts_with("field-"));
+        let mut entries = menus::MENUS.iter().flat_map(|(_, entries)| entries.iter());
+        let found = entries
+            .find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
+        if let Some((name, ..)) = found {
+            // In a field, these move the caret.
+            let is_about_text = is_typing && matches!(*name, "play" | "back" | "forward");
+            return !is_about_text && self.act(name, seat);
+        }
+        match get(props, "key") {
+            Some("Escape") if self.has_sheet => self.close_now(),
+            Some("Escape") if !self.stack.is_empty() => self.back(),
+            _ => return false,
+        }
+        true
+    }
+
+    /// Where someone has pressed the notes: a link, or a time that the episode can go to
+    fn text_hit(&mut self, serial: u64, props: &[Prop]) {
+        let target = get(props, "target").unwrap_or_default();
+        let target = target.rsplit(':').next().unwrap_or_default();
+        let paragraph = draw::in_page(target).filter(|(s, _)| *s == serial);
+        let paragraph =
+            paragraph.and_then(|(_, name)| name.strip_prefix("note-")?.parse::<usize>().ok());
+        let Some((at, View::Episode(id))) =
+            paragraph.zip(self.drawn.pane(serial).map(|p| p.view.clone()))
+        else {
+            return;
+        };
+        let index = number(props, "index").unwrap_or(0.0) as usize;
+        let Some((_, item)) = self.library.find(&id) else {
+            return;
+        };
+        let link = notes::read(item.html())
+            .get(at)
+            .and_then(|p| p.link_at(index).map(str::to_owned));
+        if let Some(link) = link {
+            self.open_website(&link);
+        }
+    }
+
+    fn command(&mut self, command: Command) {
+        match command {
+            Command::Upsert { kind, id, .. } if kind == "opener" => {
+                self.opener = Some(id.to_string())
+            }
+            Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Request { kind, seq, .. } => {
+                let answer = [val("error", "unhandled")];
+                self.out
+                    .batch(|em| em.response(kind.as_str(), seq, &answer));
+            }
+            Command::Response {
+                kind, seq, props, ..
+            } if kind.as_str() == "text-hit" => {
+                if let Some((_, serial)) = self.asked.take_if(|(asked, _)| *asked == seq) {
+                    self.text_hit(serial, &props);
+                }
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let handled = self.event(kind.as_str(), &id, &props);
+                let answer = [val("handled", handled.to_string())];
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
+            }
+            _ => {}
+        }
+    }
+
+    // -- Time -----------------------------------------------------------------------------
+
+    /// Whether to go on. Without a window, that is as long as there is something to hear, or on its way.
+    fn goes_on(&self) -> bool {
+        !self.is_over && (self.is_open || self.now.is_some() || self.downloads.is_running())
+    }
+
+    /// Do what is due.
+    fn tick(&mut self, now: Instant) {
+        self.sleep_now(now);
+        if self.downloads.is_running() && now - self.measured >= MEASURE_EVERY {
+            self.measured = now;
+            self.downloads.measure();
+            self.show_tasks();
+            self.draw();
+        }
+        if now - self.looked >= LOOK_EVERY {
+            self.looked = now;
+            self.refresh(false);
+        }
+    }
+
+    /// How long to wait if nothing happens
+    fn patience(&self, now: Instant) -> Duration {
+        let rest = |since: Instant, every: Duration| every.saturating_sub(now - since);
+        let look = rest(self.looked, LOOK_EVERY);
+        let measure = self.downloads.is_running();
+        let measure = measure.then(|| rest(self.measured, MEASURE_EVERY));
+        let all = [Some(look), measure, self.until_sleep(now)];
+        all.into_iter().flatten().min().unwrap_or(LOOK_EVERY)
+    }
+}
+
+/// What the main loop waits for
+enum Input {
+    Commands(Vec<Command>),
+    News(News),
+    Loaded(Loaded),
+    End,
+}
+
+fn now() -> i64 {
+    Timestamp::now().as_second()
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let (sender, inputs) = mpsc::channel();
+    let news = sender.clone();
+    let online = Workers::new(move |n| drop(news.send(Input::News(n))));
+    let loaded = sender.clone();
+    let loader = downloads::Curl(move |l| drop(loaded.send(Input::Loaded(l))));
+    let data = folders::data().join("byo-os/podcasts");
+    let covers = folders::cache().join("byo-os/podcasts/covers");
+    let kept = (
+        Library::load(data.clone()),
+        Books::load(data.join("books.json")),
+        covers,
+    );
+    let mut app = App::new(
+        SharedOut::new(io::stdout()),
+        kept,
+        Box::new(online),
+        Downloads::new(Box::new(loader)),
+        (TimeZone::system(), now()),
+    );
+    std::thread::spawn(move || {
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        drop(sender.send(Input::End));
+    });
+    app.tidy();
+    app.check_covers();
+    app.show();
+    app.scan();
+    for arg in std::env::args().skip(1) {
+        match arg.as_str() {
+            "--settings" => drop(app.act("settings", "")),
+            address if address.contains("://") || address.starts_with("podcast:") => {
+                app.open(address)
+            }
+            path => {
+                let path = std::path::absolute(path).unwrap_or_else(|_| path.into());
+                app.open(&path.to_string_lossy());
+            }
+        }
+    }
+    while app.goes_on() {
+        let input = inputs.recv_timeout(app.patience(Instant::now()));
+        app.now_at = now();
+        match input {
+            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| app.command(c)),
+            Ok(Input::News(news)) => app.hear(news),
+            Ok(Input::Loaded(loaded)) => app.loaded(loaded),
+            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
+            Err(RecvTimeoutError::Timeout) => {}
+        }
+        app.tick(Instant::now());
+    }
+    app.keep_position();
+    for download in app.downloads.cancel_all() {
+        feeds::forget(&download);
+    }
+}
+
+#[cfg(test)]
+mod tests;

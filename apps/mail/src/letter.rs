@@ -328,7 +328,10 @@ fn body(c: &Composer) -> Part {
             val("variant", "plain"),
             val("value", c.first("text")),
             val("events", "input,format"),
-            val("class", "w-full flex-1 min-h-0 skin-document"),
+            val(
+                "class",
+                "w-full flex-1 min-h-0 rounded-b-concentric skin-document",
+            ),
         ];
         if c.is_rich {
             let (spans, paragraphs) = c.first_styles();

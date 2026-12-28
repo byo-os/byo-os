@@ -1,6 +1,7 @@
 //! What reading aloud and dictation have in common.
 
-pub mod detect;
-pub mod language;
+// Others need these, too.
+pub use byo_kit::{detect, language};
+
 pub mod setup;
 pub mod wav;

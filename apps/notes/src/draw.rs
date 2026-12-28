@@ -162,7 +162,7 @@ pub fn window(page: &mut Page) {
             page.put_with("view", "rest", &rest, |page| {
                 page.put_with("navigation-view", "nav", &navigation(None), |page| {
                     page.slot("sidebar", sidebar);
-                    page.view("paper", "relative w-full h-full flex-col skin-document", |_| ());
+                    page.view("paper", "relative w-full h-full flex-col rounded-br-concentric skin-document", |_| ());
                 });
             });
         });

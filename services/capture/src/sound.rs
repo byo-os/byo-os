@@ -394,6 +394,26 @@ pub fn start(from: &Choice, tell: impl FnMut(Heard) + Send + 'static) -> Result<
         .map_err(|e| format!("PipeWire couldn’t start recording: {e}"))
 }
 
+/// The same with two channels, however many the device has
+pub fn start_stereo(
+    from: &Choice,
+    mut tell: impl FnMut(Heard) + Send + 'static,
+) -> Result<Stream, String> {
+    // How many there are is known only once it has started.
+    let (is_known, known) = channel::<u16>();
+    let mut channels = None;
+    let hear = move |heard| match heard {
+        Heard::Samples(samples) => {
+            let channels = *channels.get_or_insert_with(|| known.recv().unwrap_or(2));
+            tell(Heard::Samples(to_stereo(&samples, channels)));
+        }
+        ended => tell(ended),
+    };
+    let stream = start(from, hear)?;
+    let _ = is_known.send(stream.format.channels);
+    Ok(stream)
+}
+
 /// Turn what was heard into two channels, from however many there are.
 pub fn to_stereo(samples: &[f32], channels: u16) -> Vec<f32> {
     match channels {

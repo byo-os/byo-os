@@ -54,12 +54,95 @@ pub fn chosen() -> String {
     }
 }
 
+/// What a theme says about itself in its `index.theme`
+#[derive(Debug, Default, PartialEq)]
+struct Index {
+    /// Those that have what it doesn't, the best first
+    inherits: Vec<String>,
+    /// Symbols have one color, that of the text around them. See `ICONS.md`.
+    is_flat: bool,
+}
+
+impl Index {
+    fn parse(text: &str) -> Self {
+        // Other groups are about its folders.
+        let lines = text.lines().skip_while(|l| l.trim() != "[Icon Theme]");
+        let lines = lines.skip(1).take_while(|l| !l.starts_with('['));
+        let mut index = Self::default();
+        for (name, value) in lines.filter_map(|l| l.split_once('=')) {
+            match (name.trim(), value.trim()) {
+                ("Inherits", names) => {
+                    let names = names.split(',').map(str::trim);
+                    let is_name =
+                        |n: &&str| !n.is_empty() && !n.contains('/') && !n.starts_with('.');
+                    index.inherits = names.filter(is_name).map(str::to_owned).collect();
+                }
+                ("X-BYO-Symbols", value) => index.is_flat = value == "one-color",
+                _ => {}
+            }
+        }
+        index
+    }
+
+    fn of(theme: &str) -> Arc<Self> {
+        static KNOWN: LazyLock<Mutex<HashMap<String, Arc<Index>>>> = LazyLock::new(Mutex::default);
+        let mut known = KNOWN.lock().expect("nobody panics with it");
+        let found = known.entry(theme.to_owned()).or_insert_with(|| {
+            let mut roots = crate::types::data_folders().into_iter().rev();
+            let read = |root: PathBuf| {
+                let path = root.join("icons").join(theme).join("index.theme");
+                std::fs::read_to_string(path).ok()
+            };
+            let text = roots.find_map(read).unwrap_or_default();
+            Arc::new(Self::parse(&text))
+        });
+        found.clone()
+    }
+}
+
+/// Whether symbols have one color in the theme that people have chosen, that of the text around them
+pub fn is_flat() -> bool {
+    Index::of(&chosen()).is_flat
+}
+
+/// The theme that people have chosen, and those that it builds on
+fn chain() -> Vec<String> {
+    const MOST: usize = 16;
+    let mut all = vec![chosen()];
+    let mut at = 0;
+    while at < all.len() && all.len() < MOST {
+        // What comes after ours is in `THEMES`, as is `hicolor`.
+        if all[at] != DEFAULT {
+            for name in &Index::of(&all[at]).inherits {
+                if name != "hicolor" && !all.contains(name) {
+                    all.push(name.clone());
+                }
+            }
+        }
+        at += 1;
+    }
+    all
+}
+
+/// Whether the theme that people have chosen has an icon by this very name, or one that it builds on, except for ours
+pub fn has_own(name: &str) -> bool {
+    let all = chain();
+    let mut own = all.iter().take_while(|t| *t != DEFAULT);
+    !name.contains('/') && own.any(|t| find_in(name, &theme(t), SIZE).is_some())
+}
+
 /// Themes to look in after that, the best first. All others are supposed to add to `hicolor`.
 const THEMES: [&str; 5] = ["hicolor", "Adwaita", "Papirus", "breeze", "gnome"];
 
 /// For files, it matters that they look alike. So these come first, and one theme is asked for
 /// all names before the next.
 const FILE_THEMES: [&str; 5] = ["Papirus", "breeze", "Adwaita", "gnome", "hicolor"];
+
+/// How large our symbols are that are made flat, at least
+const FLATTENED: u32 = 128;
+
+/// How much one sees of what was light in them
+const LIGHT: f32 = 0.3;
 
 /// Icons up to this size are made sharper, and how much. They are twice as large as they are shown.
 const SHARPENED: u32 = 72;
@@ -135,6 +218,63 @@ impl Picture {
         Some(data)
     }
 
+    /// Whether it only has the gray of symbols that should have the color of the text around them
+    pub fn is_one_color(&self) -> bool {
+        let mut seen = self.rgba.as_chunks::<4>().0.iter().filter(|p| p[3] > 0);
+        seen.clone().next().is_some() && seen.all(|p| p[..3] == [GRAY; 3])
+    }
+
+    /// The same shape in one color
+    pub fn painted(mut self, color: [u8; 3]) -> Self {
+        for pixel in self.rgba.as_chunks_mut::<4>().0 {
+            pixel[..3].copy_from_slice(&color);
+        }
+        self
+    }
+
+    /// A flat symbol from one of ours, which look as if they were lit. Those of a single bold color, such as arrows, become
+    /// their shape. In others, what is light can be seen less than what is dark, so there still is a clock with hands.
+    fn in_one_color(mut self) -> Self {
+        let color = |p: &[u8; 4]| [p[0], p[1], p[2]].map(|c| f32::from(c) / 255.0);
+        let light = |[r, g, b]: [f32; 3]| 0.299 * r + 0.587 * g + 0.114 * b;
+        // How far a color is from gray, and where to
+        let away = |c: [f32; 3]| c.map(|n| n - c.iter().sum::<f32>() / 3.0);
+        let length = |c: [f32; 3]| c.iter().map(|n| n * n).sum::<f32>().sqrt().max(1e-3);
+        let pixels = self.rgba.as_chunks::<4>().0;
+        // Without shadows
+        let solid: Vec<_> = pixels.iter().filter(|p| p[3] > 153).map(color).collect();
+        let mut sum = [0.0; 3];
+        for c in &solid {
+            away(*c).iter().zip(&mut sum).for_each(|(n, s)| *s += n);
+        }
+        let is_bold = |c: &&[f32; 3]| {
+            let (most, least) = (
+                c.iter().copied().fold(0.0, f32::max),
+                c.iter().copied().fold(1.0, f32::min),
+            );
+            let own = away(**c);
+            let along: f32 = own.iter().zip(sum).map(|(a, b)| a * b).sum();
+            most - least > most * 0.42 && along > 0.85 * length(own) * length(sum)
+        };
+        let is_single = solid.iter().filter(is_bold).count() as f32 > solid.len() as f32 * 0.93;
+        let mut lights: Vec<f32> = solid.iter().map(|c| light(*c)).collect();
+        lights.sort_by(f32::total_cmp);
+        let at = |share: f32| lights.get((lights.len() as f32 * share) as usize).copied();
+        let (dark, bright) = (at(0.08).unwrap_or(0.0), at(0.92).unwrap_or(0.0));
+        let is_even = is_single || bright - dark < 0.12;
+        for pixel in self.rgba.as_chunks_mut::<4>().0 {
+            let old = *pixel;
+            let shape = ((f32::from(old[3]) / 255.0 - 0.35) / 0.3).clamp(0.0, 1.0);
+            let much = match is_even {
+                true => 0.0,
+                false => ((light(color(&old)) - dark) / (bright - dark) - 0.45) / 0.25,
+            };
+            let alpha = shape * (1.0 - (1.0 - LIGHT) * much.clamp(0.0, 1.0));
+            *pixel = [GRAY, GRAY, GRAY, (alpha * 255.0).round() as u8];
+        }
+        self
+    }
+
     pub fn shrink(self, size: u32) -> Self {
         if self.width.max(self.height) <= size {
             return self;
@@ -203,10 +343,9 @@ impl From<image::DynamicImage> for Picture {
 
 /// The icon for a kind of file, or for a folder with a certain name. There always is one.
 pub fn of_file(names: &[String], size: u32) -> Picture {
-    let is_nudge = |path: &PathBuf| path.iter().any(|part| part == DEFAULT);
     let found = files_of_kind(names, size).find_map(|path| {
         // It has a box for everything that has something in it, but few archives are packages.
-        let own = (is_archive(names) && is_nudge(&path)).then(|| symbol("doc.zipper", size));
+        let own = (is_archive(names) && is_ours(&path)).then(|| colored_symbol("doc.zipper", size));
         own.flatten().or_else(|| read(&path, size).ok())
     });
     found.unwrap_or_else(|| {
@@ -214,6 +353,11 @@ pub fn of_file(names: &[String], size: u32) -> Picture {
         let is_folder = names.first().is_some_and(|n| n.contains("folder"));
         own_icon(is_folder, &names, size)
     })
+}
+
+/// Whether a file is of Nudge
+fn is_ours(path: &Path) -> bool {
+    path.iter().any(|part| part == DEFAULT)
 }
 
 /// Whether these names of an icon are for files such as `.zip` and `.tar.gz`
@@ -254,10 +398,13 @@ fn files_of_kind(names: &[String], size: u32) -> impl Iterator<Item = PathBuf> {
 }
 
 fn with_chosen(others: &[&str]) -> Vec<String> {
-    let chosen = chosen();
-    let others = others.iter().filter(|t| **t != chosen);
-    let others: Vec<_> = others.map(|t| (*t).to_owned()).collect();
-    std::iter::once(chosen).chain(others).collect()
+    let mut all = chain();
+    for other in others {
+        if !all.iter().any(|t| t == other) {
+            all.push((*other).to_owned());
+        }
+    }
+    all
 }
 
 /// The themes that icons are looked for in, in this order
@@ -355,6 +502,9 @@ pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
 pub fn by_name(name: &str, size: u32) -> Option<Picture> {
     let in_theme = |name: &str| {
         let is_name = !name.contains('/') && !name.starts_with("file:");
+        if is_name && let Some(symbol) = instead(name, size) {
+            return Some(symbol);
+        }
         load(name, None, size).filter(|_| is_name)
     };
     match name.split_once(':') {
@@ -365,6 +515,22 @@ pub fn by_name(name: &str, size: u32) -> Option<Picture> {
         Some(_) => None,
         None => in_theme(name).or_else(|| symbol(name, size)),
     }
+}
+
+/// Where symbols have one color, those that mean the same are there instead of our colored icons for actions.
+fn instead(name: &str, size: u32) -> Option<Picture> {
+    if !is_flat() {
+        return None;
+    }
+    let path = find(name, None, size)?;
+    let is_action = path.parent().and_then(context_of).as_deref() == Some("actions");
+    if !is_action || !is_ours(&path) {
+        return None;
+    }
+    let name = format!("fd:{}", path.file_stem()?.to_str()?);
+    let same = crate::same_icons::of(&name);
+    let mut symbols = same.iter().filter_map(|n| n.strip_prefix("sf:"));
+    symbols.find_map(|n| symbol(n, size))
 }
 
 /// An emoji as a picture, which is how Nudge has them. It isn't there without that font. Of two
@@ -517,8 +683,25 @@ pub fn file_of(name: &str, size: u32) -> Option<PathBuf> {
     }
 }
 
-/// A picture for one of the names of SF Symbols, in `symbols/<theme>/<size>` of the data folders
+/// A picture for one of the names of SF Symbols, in the colors that the theme wants
 fn symbol(name: &str, size: u32) -> Option<Picture> {
+    if !is_flat() {
+        return colored_symbol(name, size);
+    }
+    // What is a line and what is an area can be told better in a large one.
+    let mut files = symbol_files(name, size.max(FLATTENED)).into_iter();
+    files.find_map(|file| {
+        if !is_ours(&file) {
+            return read(&file, size).ok();
+        }
+        let picture = read(&file, u32::MAX).ok()?.in_one_color().shrink(size);
+        // That it is one color shouldn't depend on rounding.
+        Some(picture.painted([GRAY; 3]))
+    })
+}
+
+/// The picture in `symbols/<theme>/<size>` of the data folders
+fn colored_symbol(name: &str, size: u32) -> Option<Picture> {
     let mut files = symbol_files(name, size).into_iter();
     files.find_map(|f| read(&f, size).ok())
 }
@@ -537,17 +720,19 @@ fn symbol_files(name: &str, size: u32) -> Vec<PathBuf> {
         }
         folders
     });
-    all.map(|(folder, _)| folder.join(format!("{name}.png")))
+    all.flat_map(|(folder, _)| ["svg", "png"].map(|end| folder.join(format!("{name}.{end}"))))
         .collect()
 }
 
-/// The folders with the symbols of a theme, and their sizes
+/// The folders with the symbols of a theme, and their sizes: those of pixels, `symbolic` for SVG in one color, and
+/// `scalable` for others
 pub fn symbols(theme: &str) -> Folders {
     let roots = crate::types::data_folders().into_iter().rev();
     let folders = roots.flat_map(|root| {
         let folder = root.join("symbols").join(theme);
         let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
-        entries.filter_map(|e| Some((e.path(), e.file_name().to_str()?.parse().ok()?)))
+        let folders = entries.map(|e| e.path()).filter(|p| p.is_dir());
+        folders.filter_map(|p| size_of(&p).map(|size| (p, size)))
     });
     folders.collect()
 }
@@ -614,9 +799,10 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 pub type Folders = Vec<(PathBuf, u32)>;
 
 /// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 32] = [
+const APPS: [(&str, &str); 36] = [
     ("org.byo.Agents", "applications-development"),
     ("org.byo.AudioRecorder", "audio-input-microphone"),
+    ("org.byo.Camera", "camera-photo"),
     ("org.byo.CharacterMap", "accessories-character-map"),
     ("org.byo.Clipboard", "edit-paste"),
     ("org.byo.ColorMeter", "applications-graphics"),
@@ -637,6 +823,8 @@ const APPS: [(&str, &str); 32] = [
     ("org.byo.Paint", "applications-graphics"),
     ("org.byo.Passwords", "dialog-password"),
     ("org.byo.Photos", "multimedia-photo-manager"),
+    ("org.byo.Podcasts", "audio-headphones"),
+    ("org.byo.Reader", "application-epub+zip"),
     ("org.byo.Reminders", "appointment-soon"),
     ("org.byo.RemoteApps", "network-server"),
     (
@@ -648,6 +836,7 @@ const APPS: [(&str, &str); 32] = [
     ("org.byo.Solitaire", "applications-games"),
     ("org.byo.Stocks", "x-office-spreadsheet"),
     ("org.byo.Torrents", "folder-download"),
+    ("org.byo.Translate", "preferences-desktop-locale"),
     ("org.byo.VideoEditor", "video-x-generic"),
     ("org.byo.Viewer", "image-x-generic"),
     ("org.byo.Weather", "weather-few-clouds"),
@@ -660,7 +849,7 @@ fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {
     }
     let own = own.map(own_folders).unwrap_or_default();
     let shared = FOLDERS.get_or_init(shared_folders);
-    let chosen = theme(&chosen());
+    let chosen: Vec<_> = chain().iter().map(|t| theme(t)).collect();
     // The start of a name is the name of something more general.
     let mut names = vec![name];
     let base = name.trim_end_matches("-symbolic");
@@ -671,7 +860,7 @@ fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {
     names.extend(usual.map(|(_, icon)| *icon));
     names.into_iter().find_map(|name| {
         find_in(name, &own, size)
-            .or_else(|| find_in(name, &chosen, size))
+            .or_else(|| chosen.iter().find_map(|t| find_in(name, t, size)))
             .or_else(|| find_in(name, shared, size))
             .or_else(|| {
                 let symbolic = format!("{name}-symbolic");
@@ -795,6 +984,59 @@ mod tests {
         assert_eq!(Picture::from_argb(2, 1, &[9, 1, 2, 3]), None);
         let large = Picture::from_argb(128, 64, &[255; 128 * 64 * 4]).unwrap();
         assert_eq!((large.width, large.height), (64, 32));
+    }
+
+    #[test]
+    fn what_themes_say() {
+        let text = "[Icon Theme]\nName=A\nInherits=B, C,../d\nX-BYO-Symbols=one-color\n\n[16x16/apps]\nInherits=E\n";
+        let index = Index::parse(text);
+        assert_eq!(index.inherits, ["B", "C"]);
+        assert!(index.is_flat);
+        assert_eq!(Index::parse("Inherits=B"), Index::default());
+        // The one in this repository
+        let paper = Index::parse(include_str!("../../../assets/icons/paper/index.theme"));
+        assert_eq!(paper.inherits[..2], ["NudgeFlat", DEFAULT]);
+        assert!(paper.is_flat);
+    }
+
+    #[test]
+    fn flat_symbols() {
+        // The left half in one color and the right in another, and a shadow below
+        let picture = |left: [u8; 3], right: [u8; 3]| {
+            let pixel = |i: u32| {
+                let [r, g, b] = if i % 16 < 8 { left } else { right };
+                [r, g, b, if i / 16 < 12 { 255 } else { 60 }]
+            };
+            let rgba = (0..256).flat_map(pixel).collect();
+            let (width, height) = (16, 16);
+            Picture {
+                width,
+                height,
+                rgba,
+            }
+            .in_one_color()
+        };
+        let alpha = |p: &Picture, x: usize, y: usize| p.rgba[(y * 16 + x) * 4 + 3];
+        let arrow = picture([0x3b, 0x82, 0xf6], [0x25, 0x63, 0xeb]);
+        assert!(arrow.is_one_color());
+        assert_eq!(
+            [(2, 2), (12, 2), (2, 14)].map(|(x, y)| alpha(&arrow, x, y)),
+            [255, 255, 0]
+        );
+        let page = picture([240, 240, 245], [40, 60, 90]);
+        assert_eq!(
+            [2, 12].map(|x| alpha(&page, x, 2)),
+            [77, 255],
+            "what is light is fainter"
+        );
+        let red = arrow.painted([255, 0, 0]);
+        assert!(!red.is_one_color() && red.rgba[..4] == [255, 0, 0, 255]);
+        let nothing = Picture {
+            width: 1,
+            height: 1,
+            rgba: vec![0; 4],
+        };
+        assert!(!nothing.clone().is_one_color() && nothing.clone().in_one_color().rgba[3] == 0);
     }
 
     #[test]

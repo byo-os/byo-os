@@ -381,6 +381,7 @@ impl App {
     /// Whether something about components is on a page
     fn shows_components(&self, place: &Place) -> bool {
         let is_about = [
+            "looks",
             components::NAME,
             pages::SPELLING,
             pages::INPUT,
@@ -595,13 +596,20 @@ impl App {
             return page.text("nobody", text, "text-sm text-fg-muted");
         }
         match name {
-            "looks" => looks::draw(
-                &self.look.props,
-                &self.themes,
-                &self.icon_themes,
-                &self.settings,
-                page,
-            ),
+            "looks" => {
+                looks::draw(
+                    &self.look.props,
+                    &self.themes,
+                    &self.icon_themes,
+                    &self.settings,
+                    page,
+                );
+                // Such as the font that it was made for
+                let theme = self.themes.of(&self.look.props);
+                if let Some(name) = theme.and_then(|t| get(t, "name")) {
+                    self.components.draw_used(&format!("{name} theme"), page);
+                }
+            }
             "pointer" => pointer::draw(&self.look.props, page),
             "desktop" => desktop::draw(&self.settings, &self.wallpapers, page),
             "display" => {

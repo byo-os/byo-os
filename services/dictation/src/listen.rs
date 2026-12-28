@@ -38,7 +38,9 @@ pub enum Heard {
     Level(f32),
     /// Someone has begun to say something.
     Begins,
-    /// What was said, at [`RATE`]
+    /// What was said since then, or since the last one of these. What came before it is in the first one.
+    More(Vec<f32>),
+    /// It is over. This is all that was said, at [`RATE`].
     Said(Vec<f32>),
 }
 
@@ -50,6 +52,8 @@ pub struct Listener {
     noise: f32,
     before: VecDeque<Vec<f32>>,
     said: Vec<f32>,
+    /// How much of that was in a [`Heard::More`]
+    told: usize,
     /// Since it began, in frames: how many there were, how many of them were loud, and quiet ones at the end
     count: usize,
     loud: usize,
@@ -78,6 +82,7 @@ impl Listener {
             noise: QUIET,
             before: VecDeque::new(),
             said: Vec::new(),
+            told: 0,
             count: 0,
             loud: 0,
             quiet: 0,
@@ -137,9 +142,14 @@ impl Listener {
             self.loud += 1;
             if self.loud == SHORTEST {
                 heard.push(Heard::Begins);
+                self.told = 0;
             }
         } else {
             self.quiet += 1;
+        }
+        if self.loud >= SHORTEST {
+            heard.push(Heard::More(self.said[self.told..].to_vec()));
+            self.told = self.said.len();
         }
         // After a while, a shorter pause will do.
         let pause = if self.count > LONGEST / 2 {
@@ -209,6 +219,28 @@ mod tests {
         let all = said(&mut listener, &tone(35_000, 0.3));
         assert_eq!(all.len(), 1);
         assert!(listener.end().is_some_and(|s| s.len() > 16_000));
+    }
+
+    #[test]
+    fn while_someone_talks() {
+        let mut listener = Listener::new(48_000, 2);
+        let mut samples = tone(500, 0.001);
+        samples.extend(tone(900, 0.3));
+        samples.extend(tone(1000, 0.001));
+        let (mut begins, mut parts, mut whole) = (0, Vec::new(), Vec::new());
+        for heard in samples.chunks(1000).flat_map(|part| listener.hear(part)) {
+            match heard {
+                Heard::Level(_) => {}
+                Heard::Begins => begins += 1,
+                Heard::More(more) => {
+                    assert!(begins == 1 && whole.is_empty());
+                    parts.extend(more);
+                }
+                Heard::Said(all) => whole = all,
+            }
+        }
+        // The parts are the same as all of it.
+        assert!(!whole.is_empty() && parts == whole);
     }
 
     #[test]

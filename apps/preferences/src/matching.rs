@@ -17,7 +17,8 @@ use crate::settings::Settings;
 use crate::themes::STANDARD;
 
 /// Those of the desktop, in addition to [`WINDOWS`] and [`MADE`]. The first value is that without a theme.
-static DESKTOP: [Made; 7] = [
+static DESKTOP: [Made; 8] = [
+    (ICONS, "Icons", &[("Nudge", "Nudge"), ("paper", "Paper")]),
     (
         DOCK_LOOK,
         "Dock style",
@@ -119,6 +120,7 @@ pub const DOCK_LOOK: &str = "dock-look";
 pub const DOCK_SIDE: &str = "dock-side";
 pub const LAUNCHER_LOOK: &str = "launcher-look";
 const DESKTOP_LOOK: &str = "desktop-look";
+const ICONS: &str = "icon-theme";
 
 const SHEET: &str = "match-sheet";
 const ASK: &str = "match-ask";
@@ -143,6 +145,11 @@ fn is_shown(key: &str, settings: &Settings) -> bool {
                 && settings.get("wallpapers-source") == "off"
         }
         "scroll-bars" | "scroll-bar-side" | "overscroll" => true,
+        // Those that someone has installed have nothing to do with themes, and stay.
+        ICONS => {
+            let chosen = settings.chosen("appearance-icon-theme");
+            chosen.is_none_or(|name| is_value(ICONS, name))
+        }
         _ => devices::has_desktop(),
     }
 }
@@ -706,6 +713,23 @@ mod tests {
             "always"
         );
         assert_eq!(effective("scroll-bars", None, &settings), "overlay");
+    }
+
+    #[test]
+    fn icons_of_others_stay() {
+        let mut settings = Settings::default();
+        let mut matching = Matching::default();
+        let paper = vec![val("theme", "paper"), val(ICONS, "paper")];
+        assert_eq!(effective(ICONS, None, &settings), "Nudge");
+        matching.begin(None, &settings);
+        let props = matching.choose(Some(&paper), &settings);
+        assert!(props.contains(&val(ICONS, "Nudge")), "{props:?}");
+        settings.note("appearance", &[val(ICONS, "Papirus")]);
+        let mut matching = Matching::default();
+        matching.begin(None, &settings);
+        let props = matching.choose(Some(&paper), &settings);
+        assert!(!props.iter().any(|p| p.key() == ICONS), "{props:?}");
+        assert!(different(Some(&paper), &settings).is_empty());
     }
 
     #[test]

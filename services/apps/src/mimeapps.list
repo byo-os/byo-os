@@ -20,3 +20,4 @@ video/webm=byo-player.desktop
 video/x-m4v=byo-player.desktop
 video/x-matroska=byo-player.desktop
 video/x-msvideo=byo-player.desktop
+audio/x-m4b=byo-player.desktop

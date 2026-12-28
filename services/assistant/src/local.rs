@@ -1,8 +1,8 @@
 //! Models behind an HTTP address: which there are, and having one write something.
 
+use byo_kit::address::Address;
 use serde_json::{Value, json};
 
-use crate::address::Address;
 use crate::engines::{ENGINES, Engine, Kind};
 use crate::prompts::{LONGEST_ANSWER, Prompt};
 use crate::web::{Stop, Trouble, Web};

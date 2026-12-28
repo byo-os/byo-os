@@ -22,8 +22,23 @@ fn number(id: &[u8], n: u64) -> Vec<u8> {
     element(id, &bytes[first..])
 }
 
+/// How the pixels of pictures are in memory
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Pixels {
+    /// Blue, green, red and something else, as on the screen
+    Bgra,
+    /// How bright all are, and then the colors for each four of them, as cameras have it (BT.601). `is_full` if black is 0 and
+    /// white 255, instead of 16 and 235
+    Yuv420 { is_full: bool },
+}
+
 /// What is at the start, for pictures of this size, and sound with two channels
 pub fn header(width: u32, height: u32, has_sound: bool) -> Vec<u8> {
+    header_of(Pixels::Bgra, width, height, has_sound)
+}
+
+/// The same for other pixels
+pub fn header_of(pixels: Pixels, width: u32, height: u32, has_sound: bool) -> Vec<u8> {
     let head = [
         number(&[0x42, 0x86], 1),
         number(&[0x42, 0xf7], 1),
@@ -39,10 +54,21 @@ pub fn header(width: u32, height: u32, has_sound: bool) -> Vec<u8> {
         element(&[0x4d, 0x80], b"byo-capture"),
         element(&[0x57, 0x41], b"byo-capture"),
     ];
+    let (name, color) = match pixels {
+        Pixels::Bgra => (b"BGRA", Vec::new()),
+        Pixels::Yuv420 { is_full } => {
+            let color = [
+                number(&[0x55, 0xb1], 6),
+                number(&[0x55, 0xb9], if is_full { 2 } else { 1 }),
+            ];
+            (b"I420", element(&[0x55, 0xb0], &color.concat()))
+        }
+    };
     let video = [
         number(&[0xb0], width.into()),
         number(&[0xba], height.into()),
-        element(&[0x2e, 0xb5, 0x24], b"BGRA"),
+        element(&[0x2e, 0xb5, 0x24], name),
+        color,
     ];
     let pictures = [
         number(&[0xd7], PICTURES.into()),
@@ -141,6 +167,15 @@ mod tests {
         assert_eq!(names, [&b"V_UNCOMPRESSED"[..], &b"A_PCM/INT/LIT"[..]]);
         let silent = header(640, 480, false);
         assert_eq!(elements(elements(&silent)[3].1).len(), 1);
+    }
+
+    #[test]
+    fn pixels_of_cameras() {
+        let data = header_of(Pixels::Yuv420 { is_full: true }, 640, 480, false);
+        let has = |part: &[u8]| data.windows(part.len()).any(|w| w == part);
+        assert!(has(b"I420") && has(&number(&[0x55, 0xb9], 2)));
+        let screen = header(640, 480, false);
+        assert!(!screen.windows(2).any(|w| w == [0x55, 0xb0]));
     }
 
     #[test]

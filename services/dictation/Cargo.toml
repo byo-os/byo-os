@@ -11,5 +11,8 @@ byo-kit.workspace = true
 byo-capture = { path = "../capture" }
 # Its window for what has to be installed, and its languages
 byo-speech = { path = "../speech" }
+# For sherpa-onnx, which is only loaded if someone uses it
+libloading = "0.8"
+serde_json = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true

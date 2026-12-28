@@ -18,7 +18,11 @@ const SAMPLE: &str = "The quick brown fox jumps over the lazy dog. Then it rests
 
 const KEYS: &str = "Control*2=Press Control Twice\nAlt*2=Press Alt Twice\nnone=Off";
 
+const ENGINES: &str = "whisper=Whisper\nlive=Live\nonline=Online Service";
+
 const MODELS: &str = "fast=Fast\nbalanced=Balanced\naccurate=Accurate";
+
+const LIVE_MODELS: &str = "fast=Fast\naccurate=Accurate";
 
 const RATES: &str = "0.5=0.5×\n0.75=0.75×\n1=1×\n1.25=1.25×\n1.5=1.5×\n2=2×\n2.5=2.5×\n3=3×";
 
@@ -28,6 +32,8 @@ pub struct Speech {
     reader: Option<Reader>,
     /// The languages of the one that listens, with a `code=name` in each line
     languages: Option<String>,
+    /// Where it is
+    listener: String,
 }
 
 struct Reader {
@@ -52,6 +58,7 @@ impl Speech {
                 let text = |name| get(&props, name).unwrap_or_default().to_owned();
                 if kind == "dictation" {
                     self.languages = Some(text("languages"));
+                    self.listener = id.to_string();
                 } else {
                     self.reader = Some(Reader {
                         place: id.to_string(),
@@ -113,6 +120,14 @@ impl Speech {
                 self.say("speak", &sample, out);
             }
             ("press", "speech-stop") => self.say("stop", &[], out),
+            ("press", "dictation-set-up") if self.can_listen() => {
+                // It has the window for that itself, as only what someone presses there can allow anything.
+                let seat: Vec<Prop> = get(props, "seat")
+                    .map(|s| val("seat", s))
+                    .into_iter()
+                    .collect();
+                out.batch(|em| em.message("set-up", &self.listener, &seat));
+            }
             _ => return false,
         }
         true
@@ -120,7 +135,14 @@ impl Speech {
 }
 
 fn draw_dictation(languages: &str, settings: &Settings, page: &mut Page) {
-    let note = "What you say is turned into text on this computer and isn’t sent anywhere";
+    let engine = settings.get("dictation-engine");
+    let server = settings.get("dictation-address");
+    let server = server.split_once("://").map_or(server, |(_, rest)| rest);
+    let sent = format!("What you say is sent to {server}");
+    let note = match engine {
+        "online" => sent.as_str(),
+        _ => "What you say is turned into text on this computer and isn’t sent anywhere",
+    };
     let is_on = settings.is("dictation-enabled");
     row(
         "dictation-enabled-r",
@@ -142,12 +164,45 @@ fn draw_dictation(languages: &str, settings: &Settings, page: &mut Page) {
         let options = with_own(&options, language, || language.to_owned());
         select("opt-dictation-language", &options, language, page);
     });
-    let note = "Accurate needs a fast computer";
-    row("dictation-model-r", "Recognition", note, page, |page| {
-        let model = settings.get("dictation-model");
-        let options = with_own(MODELS, model, || model.to_owned());
-        select("opt-dictation-model", &options, model, page);
-    });
+    let note = match engine {
+        "live" => "Text appears while you speak",
+        "online" => "Requires an account with the service",
+        _ => {
+            "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+        }
+    };
+    row(
+        "dictation-engine-r",
+        "Speech recognition",
+        note,
+        page,
+        |page| {
+            let options = with_own(ENGINES, engine, || engine.to_owned());
+            select("opt-dictation-engine", &options, engine, page);
+        },
+    );
+    let model = |name: &str, options: &str, note: &str, page: &mut Page| {
+        row("dictation-model-r", "Model", note, page, |page| {
+            let model = settings.get(name);
+            let options = with_own(options, model, || model.to_owned());
+            select(&format!("opt-{name}"), &options, model, page);
+        });
+    };
+    match engine {
+        "live" => {
+            let note = "Fast is only for English, German and Spanish. Other languages always use Accurate.";
+            model("dictation-live-model", LIVE_MODELS, note, page);
+        }
+        "online" => row("dictation-model-r", "Server", server, page, |page| {
+            button("dictation-set-up", "Set Up…", "default", page);
+        }),
+        _ => model(
+            "dictation-model",
+            MODELS,
+            "Accurate needs a fast computer",
+            page,
+        ),
+    }
 }
 
 fn draw_spoken(reader: &Reader, settings: &Settings, page: &mut Page) {

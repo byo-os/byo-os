@@ -15,15 +15,16 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::Duration;
 
 use byo::protocol::RequestKind;
+use byo::screens::Screens;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
 use mpv::{Event, Mpv};
-use view::{Engine, Maker, Settings, View};
+use view::{Engine, Light, Maker, Settings, View};
 
 /// What libmpv says about these, all the time
-const WATCHED: [&str; 16] = [
+const WATCHED: [&str; 18] = [
     "pause",
     "duration",
     "time-pos",
@@ -37,6 +38,8 @@ const WATCHED: [&str; 16] = [
     "sid",
     "dwidth",
     "dheight",
+    "video-params/sig-peak",
+    "video-params/gamma",
     "current-tracks/video/albumart",
     "loop-file",
     "eof-reached",
@@ -61,6 +64,9 @@ impl Engine for Mpv {
     fn release(&self, frame: u64) {
         self.frames().release(frame);
     }
+    fn show_light(&self, light: Option<Light>) {
+        self.frames().show_light(light);
+    }
 }
 
 struct Media<E> {
@@ -73,6 +79,7 @@ struct Media<E> {
     next: u64,
     /// The numbers of the next events, by their kind
     sequences: HashMap<&'static str, u64>,
+    screens: Screens,
 }
 
 /// The number of a view, and which part of it an ID is: `m3-seek`
@@ -91,12 +98,14 @@ impl<E: Engine> Media<E> {
             numbers: HashMap::new(),
             next: 0,
             sequences: HashMap::new(),
+            screens: Screens::default(),
         }
     }
 
     fn start(&self) {
         self.out.batch(|em| {
             em.claim("media-view")?;
+            em.observe("screen")?;
             let messages = MESSAGES.map(|name| format!("media-view?{name}"));
             em.handle_many(&messages.each_ref().map(String::as_str))
         });
@@ -106,7 +115,16 @@ impl<E: Engine> Media<E> {
         self.views.get_mut(self.numbers.get(&number)?)
     }
 
+    fn has_hdr(&self) -> bool {
+        self.screens.iter().any(|s| s.is_hdr)
+    }
+
     fn command(&mut self, command: Command) {
+        if self.screens.apply(&command) {
+            let has_hdr = self.has_hdr();
+            self.views.values_mut().for_each(|v| v.set_hdr(has_hdr));
+            return;
+        }
         match command {
             Command::Request {
                 kind: RequestKind::Expand,
@@ -187,7 +205,8 @@ impl<E: Engine> Media<E> {
         } else {
             self.next += 1;
             self.numbers.insert(self.next, id.clone());
-            let view = View::new(self.next, settings, self.make.clone());
+            let mut view = View::new(self.next, settings, self.make.clone());
+            view.set_hdr(self.has_hdr());
             self.views.insert(id.clone(), view);
         }
         let Some(view) = self.views.get_mut(&id) else {

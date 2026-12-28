@@ -362,7 +362,7 @@ fn panel(app: &App) -> Vec<Part> {
             let bits = [
                 val("options", "8=8\n16=16\n32=32\n64=64"),
                 val("value", calculator.word.bits.to_string()),
-                class("w-44"),
+                class("min-w-44 shrink-0"),
             ];
             page.put("segmented", "word", &bits);
             let signed = [

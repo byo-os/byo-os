@@ -739,6 +739,11 @@ fn writing_tools() {
     // Nobody asked for this.
     t.send(".write 2 how=replace text=drei");
     assert_eq!(t.text(), "at one zwei");
+
+    t.send(".select app:f from=0 to=2 seat=c:s");
+    let out = choose(&mut t, "write-in-app");
+    has(&out, "apps:byo-translate text=at seat=c:s");
+    has(&out, "?share ");
 }
 
 #[test]

@@ -2397,6 +2397,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-camera"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-capture",
+ "byo-kit",
+ "image",
+ "jiff",
+ "libc",
+ "memmap2",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+ "zune-jpeg 0.5.19",
+]
+
+[[package]]
 name = "byo-capture"
 version = "0.1.0"
 dependencies = [
@@ -2497,8 +2514,10 @@ dependencies = [
  "byo-orchestrator",
  "byo-pointers",
  "bytes",
+ "half",
  "image",
  "libc",
+ "moxcms",
  "naga",
  "objc2 0.6.4",
  "objc2-app-kit 0.3.2",
@@ -2629,6 +2648,8 @@ dependencies = [
  "byo-capture",
  "byo-kit",
  "byo-speech",
+ "libloading",
+ "serde_json",
  "tracing",
  "tracing-subscriber",
 ]
@@ -2703,6 +2724,17 @@ dependencies = [
  "byo-about",
  "byo-kit",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-feeds"
+version = "0.1.0"
+dependencies = [
+ "byo-kit",
+ "encoding_rs",
+ "jiff",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -3176,6 +3208,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-podcasts"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-feeds",
+ "byo-kit",
+ "jiff",
+ "serde",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-pointers"
 version = "0.1.0"
 dependencies = [
@@ -3213,6 +3259,22 @@ dependencies = [
  "png",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-reader"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-feeds",
+ "byo-kit",
+ "flate2",
+ "jiff",
+ "serde",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+ "zip",
 ]
 
 [[package]]
@@ -3282,9 +3344,6 @@ dependencies = [
 [[package]]
 name = "byo-remote-helper"
 version = "0.1.0"
-dependencies = [
- "libc",
-]
 
 [[package]]
 name = "byo-remote-host"
@@ -3476,6 +3535,17 @@ name = "byo-torrents"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
+ "byo",
+ "byo-kit",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-translate"
+version = "0.1.0"
+dependencies = [
  "byo",
  "byo-kit",
  "serde_json",

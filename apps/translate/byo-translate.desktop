@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Translate
+GenericName=Translator
+Comment=Translate text into another language
+Keywords=translate;translation;translator;language;foreign;phrases;interpreter;
+Icon=org.byo.Translate
+Exec=byo-translate
+Categories=Office;Languages;
+StartupWMClass=org.byo.Translate
+X-BYO-Protocol=true
+X-BYO-Share=text/plain;
+OnlyShowIn=BYO;

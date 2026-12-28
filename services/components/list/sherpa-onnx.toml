@@ -1,0 +1,14 @@
+name = "sherpa-onnx"
+to = "dictate text live"
+why = "It turns speech into text while you speak, on this computer. It works offline, and nothing you say is sent anywhere."
+from = "github.com/k2-fsa/sherpa-onnx"
+license = "Apache 2.0, with ONNX Runtime under MIT"
+size = "14 MB"
+used-by = ["Dictation"]
+# `services/dictation/src/sherpa.rs` has to fit exactly this version, so none of the system is used.
+there = "sherpa-onnx/2.0.4"
+files = ["sherpa-onnx"]
+
+[download]
+script = "sherpa-onnx"
+systems = ["linux x86_64", "linux aarch64", "macos x86_64", "macos aarch64"]

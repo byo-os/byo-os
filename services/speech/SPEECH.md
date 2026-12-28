@@ -41,7 +41,7 @@ exactly right again at the start of the next one.
 
 ## Languages
 
-`detect.rs` says which language a text is in: by its letters, and for those that share the Latin or Cyrillic alphabet by words that nearly every
+`detect.rs` in `libs/kit`, which `byo-translate` uses, too, says which language a text is in: by its letters, and for those that share the Latin or Cyrillic alphabet by words that nearly every
 sentence has, such as “the” or “nicht”. That needs nothing else, and works for 50 languages. Each paragraph can be in another one, but a short one is taken
 for that of the whole text. If there is too little to say, such as for a single word, the text is read with the voice that people have chosen, or in the language of the system.
 

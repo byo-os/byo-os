@@ -354,6 +354,8 @@ impl WebViews {
                 Do::Write(number, place, props) => {
                     self.request("write", &place, &props, Asked::Write(number));
                 }
+                // There is no text with that number.
+                Do::Share(app, props) => self.request("share", app, &props, Asked::Write(0)),
                 Do::Copy(text) => {
                     let items = vec![(exchange::PLAIN.to_owned(), text.into_bytes())];
                     self.copy(items, false, seat);

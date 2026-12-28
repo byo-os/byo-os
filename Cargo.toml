@@ -38,6 +38,7 @@ members = [
     "apps/reminders",
     "apps/forecast",
     "apps/stocks",
+    "apps/podcasts",
     "apps/feedback",
     "apps/remote-apps",
     "apps/remote-desktop",
@@ -46,6 +47,7 @@ members = [
     "services/permissions",
     "apps/screenshot",
     "apps/audio-recorder",
+    "apps/camera",
     "services/capture",
     "apps/web-app",
     "services/webview",
@@ -61,6 +63,7 @@ members = [
     "apps/icon-browser",
     "apps/character-map",
     "apps/lexicon",
+    "apps/translate",
     "services/fonts",
     "apps/viewer",
     "libs/acp",
@@ -68,6 +71,8 @@ members = [
     "libs/byo-macros",
     "libs/kit",
     "libs/conversion",
+    "libs/feeds",
+    "apps/reader",
     "libs/pointers",
     "libs/rfb",
     "libs/remote-frames",
@@ -119,6 +124,7 @@ license = "MIT OR Apache-2.0"
 byo = { path = "libs/byo" }
 byo-acp = { path = "libs/acp" }
 byo-kit = { path = "libs/kit" }
+byo-feeds = { path = "libs/feeds" }
 byo-pointers = { path = "libs/pointers" }
 byo-rfb = { path = "libs/rfb" }
 byo-remote-frames = { path = "libs/remote-frames" }
@@ -145,6 +151,10 @@ debug = false
 
 # Screens are compressed while someone waits for them.
 [profile.dev.package.byo-remote-frames]
+opt-level = 3
+
+# It changes each picture of a camera.
+[profile.dev.package.byo-camera]
 opt-level = 3
 
 # It asserts what clients have to do right.

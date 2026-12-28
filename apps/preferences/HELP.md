@@ -29,6 +29,12 @@ Open [Display](byo-settings:display) and drag the Scale slider. The recommended 
 
 To make only text larger, use Text size in [Appearance](byo-settings:looks).
 
+## See videos in high dynamic range
+
+If your display can show it, [Display](byo-settings:display) has High dynamic range. With Automatic, it is on while there is a video or picture that has it. Its bright parts are brighter than white then, and everything else stays as it is.
+
+It uses more energy. If you don’t see a difference, turn the brightness down a bit, so that the display has something left.
+
 ## Undo a change
 
 Press ⌘Z, or choose Undo in the Edit menu, which says what was changed. ⇧⌘Z does it again. You can undo several changes, one after the other. A theme and the settings that you matched to it are one change.

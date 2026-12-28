@@ -5,7 +5,7 @@ use byo::parser::parse;
 use byo_kit::out::test_out;
 
 use super::*;
-use crate::view::{REST, Track, name_of, time};
+use crate::view::{Chapter, REST, Track, name_of, time};
 
 #[derive(Default, Clone)]
 struct Fake(Rc<RefCell<Vec<String>>>);
@@ -20,6 +20,9 @@ impl Engine for Fake {
     fn release(&self, frame: u64) {
         self.command(&["release", &frame.to_string()]);
     }
+    fn show_light(&self, light: Option<Light>) {
+        self.command(&["light", &format!("{light:?}")]);
+    }
 }
 
 /// What libmpv says about the tracks of a film
@@ -33,6 +36,10 @@ fn film(name: &str) -> Option<String> {
         "track-list/2/type" => "sub",
         "track-list/2/title" => "Director",
         "track-list/2/lang" => "de",
+        "chapter-list/count" => "2",
+        "chapter-list/0/time" => "0.000000",
+        "chapter-list/0/title" => "Opening",
+        "chapter-list/1/time" => "61.5",
         _ if name.ends_with("/id") => "1",
         _ => return None,
     };
@@ -72,7 +79,8 @@ impl Test {
     }
 
     fn loaded(&mut self) -> String {
-        self.media.player_event(1, Event::Loaded(Track::all(film)));
+        let loaded = Event::Loaded(Track::all(film), Chapter::all(film));
+        self.media.player_event(1, loaded);
         (self.take)()
     }
 
@@ -208,6 +216,20 @@ fn what_apps_ask_for() {
 }
 
 #[test]
+fn chapters() {
+    let mut t = Test::new();
+    t.send(&format!("?expand 0 app:m {FILM} autoplay events=chapters"));
+    let out = t.loaded();
+    assert!(
+        out.contains("!chapters 0 app:m chapters=\"0.00 Opening\\n61.50 \""),
+        "{out}"
+    );
+    // Those of another file aren't known before that is open.
+    let out = t.send("?expand 1 app:m path=/v/b.mkv autoplay events=chapters");
+    assert!(out.contains("!chapters 1 app:m chapters=\"\""), "{out}");
+}
+
+#[test]
 fn lazy_ones() {
     let mut t = Test::new();
     let out = t.send(&format!("?expand 0 preview:m {FILM} lazy"));
@@ -305,4 +327,37 @@ fn names_and_times() {
     assert_eq!(name_of("http://a/b%20c.mp3"), "b c");
     assert_eq!(split("media:m12-do-next"), Some((12, "do-next")));
     assert_eq!(split("app:x"), None);
+}
+
+#[test]
+fn an_hdr_video() {
+    let mut t = Test::new();
+    t.send(&format!("?expand 0 app:m {FILM} autoplay"));
+    t.done();
+    // Without a screen for it, libmpv converts it.
+    let film = [
+        ("video-params/sig-peak", "19.704433"),
+        ("video-params/gamma", "pq"),
+    ];
+    t.says(&film);
+    assert_eq!(t.done(), "");
+    t.send("+screen c:a name=Display width=1000 height=800 main hdr-capable hdr headroom=4");
+    let done = t.done();
+    assert!(
+        done.contains("vf set format=gamma=srgb:primaries=bt.709"),
+        "{done}"
+    );
+    assert!(done.contains("sub-color #949494"), "{done}");
+    assert!(
+        done.contains("light Some(Light { color: \"bt2020-pq\", most: Some(4000) })"),
+        "{done}"
+    );
+    t.says(&film);
+    assert_eq!(t.done(), "");
+    t.says(&[("video-params/gamma", "bt.1886")]);
+    assert_eq!(t.done(), "vf set ; set sub-color #FFFFFF; light None");
+    t.says(&film);
+    t.done();
+    t.send("@screen c:a ~hdr");
+    assert!(t.done().ends_with("light None"));
 }

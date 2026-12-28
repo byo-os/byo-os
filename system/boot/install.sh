@@ -16,8 +16,13 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files archives remote remote-run remote-helper remote-host remote-apps remote-desktop icons hardware search capture contacts permissions pickers share shelf mail mailbox preview media characters dictionary input keyboard speech dictation conversion-build wayland dbus install-package calendar weather network-firewall wallpapers versions components assistant passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast stocks feedback address-book clipboard-history torrents containers disk-utility machines maps color-meter video-editor agents screenshot audio-recorder browser webview web-app keyring calculator photos solitaire minefield mixer editor notes paint font-book help icon-browser character-map lexicon task-manager disk-usage config-editor rules device-info licenses open; do
+for name in orchestrator attach compositor controls text clipboard windows files archives remote remote-run remote-helper remote-host remote-apps remote-desktop icons hardware search capture contacts permissions pickers share shelf mail mailbox preview media characters dictionary input keyboard speech dictation conversion-build wayland dbus install-package calendar weather network-firewall wallpapers versions components assistant passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast stocks reader feedback address-book clipboard-history torrents containers disk-utility machines maps color-meter video-editor agents screenshot audio-recorder camera browser webview web-app keyring calculator photos solitaire minefield mixer editor notes paint font-book help icon-browser character-map lexicon task-manager disk-usage config-editor rules device-info licenses open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
+done
+# The helper of Remote Apps for other systems, if ./build.sh --release --helpers has made them
+for file in "${CARGO_TARGET_DIR:-target}/$profile"/byo-remote-helper-linux-* \
+  "${CARGO_TARGET_DIR:-target}/$profile"/byo-remote-helper-macos-*; do
+  [ ! -f "$file" ] || install -Dm755 "$file" "$root/usr/bin/$(basename "$file")"
 done
 # Who has made what is in it, for the app that shows that
 "${CARGO_TARGET_DIR:-target}/$profile/byo-licenses-collect" --root . "$root/usr/share/byo-os/licenses.json"
@@ -84,6 +89,14 @@ if [ -d assets/nudge/symbols ]; then
   mkdir -p "$root/usr/share/symbols"
   ln -sfn ../byo-os/assets/nudge/symbols/Nudge "$root/usr/share/symbols/Nudge"
 fi
+# The icon theme Paper is flat, and consists of these if they are there.
+ln -sfn ../byo-os/assets/icons/paper "$root/usr/share/icons/paper"
+for name in icons symbols; do
+  if [ -d "assets/nudge/flat/$name/NudgeFlat" ]; then
+    mkdir -p "$root/usr/share/$name"
+    ln -sfn "../byo-os/assets/nudge/flat/$name/NudgeFlat" "$root/usr/share/$name/NudgeFlat"
+  fi
+done
 for name in games crayons wine-icons; do
   if [ -d "assets/nudge/$name" ]; then
     ln -sfn "assets/nudge/$name" "$root/usr/share/byo-os/$name"

@@ -46,6 +46,11 @@ pub fn is_phone(device: &str) -> bool {
     matches!(device, "phone" | "watch")
 }
 
+/// Whether that says when a screen shows things that are brighter than white
+pub fn is_hdr(name: &str) -> bool {
+    matches!(name, "auto" | "on" | "off")
+}
+
 /// How what is on a screen can be turned. The device was turned to that side, so that its other one is up.
 const ORIENTATIONS: [&str; 5] = [
     "portrait",
@@ -274,6 +279,14 @@ pub struct Screen {
     pub cutout: Option<Place>,
     /// How it is turned, if it isn't as it was built
     pub orientation: Option<String>,
+    /// It can show things that are brighter than white, whether someone wants that or not.
+    pub is_hdr_capable: bool,
+    /// Such things are shown as they are. See `COLOR.md` of the compositor.
+    pub is_hdr: bool,
+    /// How many times as bright as white they can be, or 1 if they can't
+    pub headroom: f64,
+    /// The colors that it has: `display-p3` or `bt2020`. There is nothing if it is `srgb`, or if nobody knows.
+    pub gamut: Option<String>,
 }
 
 impl Screen {
@@ -327,6 +340,13 @@ impl Screen {
                 "orientation" => {
                     self.orientation = value.and_then(orientation).map(str::to_owned);
                 }
+                "hdr-capable" => self.is_hdr_capable = is_set,
+                "hdr" => self.is_hdr = is_set,
+                "headroom" => self.headroom = number().unwrap_or(1.0).max(1.0),
+                "gamut" => {
+                    let wide = value.filter(|v| matches!(*v, "display-p3" | "bt2020"));
+                    self.gamut = wide.map(str::to_owned);
+                }
                 _ => {}
             }
         }
@@ -350,6 +370,8 @@ pub struct Wanted {
     pub cutout: Option<Place>,
     /// One that stays, whatever the device is turned to
     pub orientation: Option<String>,
+    /// Instead of the one for all: `auto`, `on` or `off`
+    pub hdr: Option<String>,
 }
 
 impl Wanted {
@@ -380,6 +402,7 @@ impl Wanted {
             orientation: value("orientation")
                 .and_then(orientation)
                 .map(str::to_owned),
+            hdr: value("hdr").filter(|h| is_hdr(h)).map(str::to_owned),
         })
     }
 
@@ -410,6 +433,9 @@ impl std::fmt::Display for Wanted {
         if let Some(orientation) = &self.orientation {
             write!(f, " orientation={orientation}")?;
         }
+        if let Some(hdr) = &self.hdr {
+            write!(f, " hdr={hdr}")?;
+        }
         Ok(())
     }
 }
@@ -427,6 +453,7 @@ impl Screens {
                     id: id.to_string(),
                     scale: 1.0,
                     base: 1.0,
+                    headroom: 1.0,
                     ..Screen::default()
                 };
                 new.set(props);
@@ -680,6 +707,23 @@ mod tests {
             assert!(screens.apply(&command));
         }
         assert_eq!(id(screens.main()), "c:b");
+    }
+
+    #[test]
+    fn brighter_than_white() {
+        let mut screens = Screens::default();
+        let commands = "+screen c:a hdr-capable hdr headroom=4.5 gamut=display-p3
+             +screen c:b headroom=0 gamut=srgb";
+        for command in parse(commands).unwrap() {
+            assert!(screens.apply(&command));
+        }
+        let (a, b) = (screens.get("c:a").unwrap(), screens.get("c:b").unwrap());
+        assert!(a.is_hdr_capable && a.is_hdr && !b.is_hdr_capable && !b.is_hdr);
+        assert_eq!((a.headroom, b.headroom), (4.5, 1.0));
+        assert_eq!((a.gamut.as_deref(), &b.gamut), (Some("display-p3"), &None));
+        let line = "dp-1 scale=2 hdr=auto";
+        assert_eq!(Wanted::parse(line).unwrap().to_string(), line);
+        assert_eq!(Wanted::parse("dp-1 hdr=bright").unwrap().hdr, None);
     }
 
     #[test]

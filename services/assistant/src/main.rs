@@ -1,7 +1,6 @@
 //! What works with language models: the sessions of agents, which `byo-agents` shows, and writing tools for the
 //! text that someone has selected. See `ASSISTANT.md`.
 
-mod address;
 mod agent;
 mod engines;
 mod local;
@@ -129,7 +128,10 @@ impl Assistant {
                 props,
                 ..
             } if local(&target) == writing::OBJECT && kind.as_str() == "stop" => {
-                self.writing.stop(get(&props, "seat").unwrap_or_default());
+                match get(&props, "for") {
+                    Some(to) => self.writing.stop_translation(to),
+                    None => self.writing.stop(get(&props, "seat").unwrap_or_default()),
+                }
             }
             Command::Upsert { kind, id, props } if kind == "app" => {
                 self.sessions.app(&id, get(&props, "app-id"));

@@ -25,6 +25,8 @@ To do this later, choose Match Settings to Theme… next to “Theme”.
 
 Most themes have several color schemes. Choose one in the menu next to “Color scheme”, or choose Customize… to make your own. The accent color marks what is selected.
 
+The theme Paper has accent colors instead, each of which changes the color of windows and buttons, too. It was made for a font that you can install: choose Manage Components… below “Components” on the same page.
+
 To change how windows open, close and are minimized, choose another option next to “Window animations” in [Appearance](byo-settings:looks).
 
 To change what happens when you scroll past the end of something, choose Bounce, Stretch, Glow or None next to “Overscroll”.

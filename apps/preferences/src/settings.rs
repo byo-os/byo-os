@@ -15,7 +15,7 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 121] = [
+const KEYS: [(&str, &str, &str); 125] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -66,6 +66,7 @@ const KEYS: [(&str, &str, &str); 121] = [
     ("wallpapers", "per-screen", "false"),
     ("display", "scale", "1"),
     ("display", "rendering", "mixed"),
+    ("display", "hdr", "off"),
     // A list
     ("display", "screens", ""),
     ("dock", "position", "auto"),
@@ -122,7 +123,10 @@ const KEYS: [(&str, &str, &str); 121] = [
     ("dictation", "enabled", "false"),
     ("dictation", "shortcut", "Control*2"),
     ("dictation", "language", "system"),
+    ("dictation", "engine", "whisper"),
     ("dictation", "model", "balanced"),
+    ("dictation", "live-model", "accurate"),
+    ("dictation", "address", "https://api.openai.com"),
     ("speech", "voice", "auto"),
     ("speech", "rate", "1"),
     ("speech", "controls", "true"),

@@ -1,8 +1,8 @@
 //! Who does the writing, who gets the text then, and the threads that wait for it.
 
 use byo_acp::agents::{self, Agent};
+use byo_kit::address::Address;
 
-use crate::address::Address;
 use crate::agent::{self, Outcome, What};
 use crate::engines::{self, ENGINES, Engine};
 use crate::local::{self, Model, Server};

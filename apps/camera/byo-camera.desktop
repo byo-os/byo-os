@@ -1,0 +1,25 @@
+[Desktop Entry]
+Type=Application
+Name=Camera
+GenericName=Camera
+Comment=Take photos and videos
+Keywords=photo;picture;video;webcam;selfie;booth;record;
+Icon=org.byo.Camera
+Exec=byo-camera
+Categories=AudioVideo;Video;Recorder;
+StartupWMClass=org.byo.Camera
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=photo;video;settings;
+
+[Desktop Action photo]
+Name=Take Photo
+Exec=byo-camera --photo
+
+[Desktop Action video]
+Name=Record Video
+Exec=byo-camera --video
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-camera --settings

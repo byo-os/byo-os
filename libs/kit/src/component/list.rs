@@ -33,7 +33,10 @@ const FILES: &[(&str, &str)] = files![
     "podman",
     "qemu",
     "qemu-tools",
+    "roboto",
+    "sherpa-onnx",
     "speech-models",
+    "speech-models-live",
     "speech-voices",
     "spelling",
     "transmission",
@@ -51,6 +54,10 @@ const SCRIPTS: &[(&str, &str)] = &[
     (
         "piper",
         include_str!("../../../../services/components/scripts/piper.sh"),
+    ),
+    (
+        "sherpa-onnx",
+        include_str!("../../../../services/components/scripts/sherpa-onnx.sh"),
     ),
     (
         "spelling",
@@ -480,6 +487,10 @@ mod tests {
         let version = ladybird.lines().find_map(|l| l.strip_prefix("version="));
         let folder = format!("ladybird-{}", version.unwrap());
         assert_eq!(find("ladybird").unwrap().there, folder);
+        let (_, sherpa) = SCRIPTS.iter().find(|(n, _)| *n == "sherpa-onnx").unwrap();
+        let version = sherpa.lines().find_map(|l| l.strip_prefix("version="));
+        let folder = format!("sherpa-onnx/{}", version.unwrap());
+        assert_eq!(find("sherpa-onnx").unwrap().there, folder);
         for entry in all().iter().filter(|e| e.id.starts_with("spelling-")) {
             let arguments = entry.component.download.as_ref().unwrap().arguments;
             let id = &entry.id["spelling-".len()..];

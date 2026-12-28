@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Reader
+GenericName=Feeds and Books
+Comment=Articles of websites you follow, and books
+Keywords=reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading;
+Icon=org.byo.Reader
+Exec=byo-reader %U
+Categories=Office;Network;News;Feed;Viewer;
+MimeType=application/epub+zip;text/x-opml;text/x-opml+xml;application/rss+xml;application/atom+xml;x-scheme-handler/feed;
+StartupWMClass=org.byo.Reader
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-reader --settings

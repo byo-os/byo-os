@@ -68,6 +68,8 @@ pub enum Do {
     Page(&'static str, Value),
     /// Ask `?write` of someone, and call [`Words::written`] with the first number and the answer.
     Write(u64, String, Vec<Prop>),
+    /// Send `?share` with a text to an app. The answer doesn't matter.
+    Share(&'static str, Vec<Prop>),
     Copy(String),
 }
 
@@ -493,6 +495,9 @@ impl Words {
             let problem = text_tools::problem("too-long").unwrap_or_default();
             self.warn(here, problem, None);
             return Vec::new();
+        }
+        if let Some((app, props)) = self.tools.in_app(name, &text, seat) {
+            return vec![Do::Share(app, props)];
         }
         let Some((place, mut props)) = self.tools.write(name, &text, seat) else {
             return Vec::new();

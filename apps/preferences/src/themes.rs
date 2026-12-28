@@ -20,7 +20,9 @@ pub const OBSERVED: &str = "desktop-theme";
 pub const STANDARD: &str = "Default";
 
 /// The headings in the sheet, and which of ours are below each. Those that others made come last.
-const FAMILIES: [(&str, &[&str]); 3] = [
+const FAMILIES: [(&str, &[&str]); 4] = [
+    // Ours comes before these.
+    ("Modern", &["paper"]),
     (
         "Redmond",
         &[
@@ -267,7 +269,10 @@ impl Themes {
                 let at = rest.iter().position(|e| e.id == Some(*id));
                 own.extend(at.map(|at| rest.remove(at)));
             }
-            groups.push((family, own));
+            match groups.iter_mut().find(|(name, _)| *name == family) {
+                Some((_, all)) => all.extend(own),
+                None => groups.push((family, own)),
+            }
         }
         groups.push(("Others", rest));
         groups.retain(|(_, entries)| !entries.is_empty());

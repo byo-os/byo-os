@@ -64,6 +64,29 @@ field is.
 
 Other apps than ours need the [permission](../../system/orchestrator/PERMISSIONS.md) `writing-tools`. Someone still has to accept each answer in the panel.
 
+### Translations in an app
+
+`byo-translate` shows them itself, so it doesn't get a panel:
+
+```
+?translate 4 assistant:writing text="Guten Tag" language=English from=German for=app-byo-translate:app seat=c:s
+!translating 0 app-byo-translate:app request=4 text="Good" who="gemma3 · Ollama" unfinished
+.translate 4 text="Good day" who="gemma3 · Ollama"
+.stop assistant:writing for=app-byo-translate:app
+```
+
+| Prop | |
+|---|---|
+| `text` | at most 20,000 characters |
+| `language` | the one to translate into, in English |
+| `from` | the language of the text, if it is known |
+| `for` | an object that hears how far it is, with its whole ID. It has one translation at a time: the next one ends the last with `error=cancelled` |
+| `local` | only if it stays on this computer. Otherwise the answer is `error=leaves`, and nobody is asked. The app uses that for translating while someone types |
+
+It takes the provider, the model and the [consent](#who-gets-the-text) of the writing tools. If nobody has agreed yet, the question comes now. An error is `off`,
+`empty`, `too-long`, `no-language`, `cancelled`, `leaves`, or a sentence for people. As nobody has to accept these answers in a panel, only `byo-translate` may ask for them:
+the permission `writing-tools` isn't enough.
+
 ### For Settings
 
 | Request | Answer |
@@ -74,7 +97,7 @@ Other apps than ours need the [permission](../../system/orchestrator/PERMISSIONS
 
 ### Who gets the text
 
-Nobody, until someone has chosen a provider and then a tool. Nothing is sent in the background. What is sent is the selected text, and what to do with it.
+Nobody, until someone has chosen a provider and then a tool, or translates something in Translate. Nothing is sent in the background. What is sent is the selected text, and what to do with it.
 
 | Provider | Goes to | Asked first |
 |---|---|---|
@@ -155,8 +178,9 @@ In the [domain](../settings/SETTINGS.md) `writing-tools`:
 |---|---|
 | `sessions.rs` | Sessions for the app. The work is done by `engine.rs` in `libs/acp` |
 | `writing.rs`, `panel.rs` | A request from its start to the answer, consent, and what it looks like |
+| `writing/translate.rs` | Translations for an app |
 | `provider.rs` | Who does it, who gets the text, and what threads do |
-| `local.rs`, `engines.rs`, `address.rs`, `web.rs` | Models behind addresses |
+| `local.rs`, `engines.rs`, `web.rs`, and `address.rs` in `libs/kit` | Models behind addresses |
 | `agent.rs` | Agents that only write |
 | `prompts.rs` | What is asked for, and cleaning up the answers |
 

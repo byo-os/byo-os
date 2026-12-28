@@ -308,30 +308,35 @@ fn article(lexicon: &Lexicon, found: &Found) -> (Part, Vec<String>) {
     let mut links = Vec::new();
     let part = Part::new("scroll-view", format!("{start}-scroll"), |_, page| {
         let class = "flex-col items-center px-6 pt-5 pb-safe-offset-5";
-        page.scroll(&start, "w-full h-full skin-document", class, |page| {
-            // Lines that are too long are hard to follow.
-            page.view(
-                &format!("{start}-all"),
-                "w-full max-w-2xl flex-col",
-                |page| {
-                    if !found.articles.is_empty() {
-                        links = dictionary::draw(&start, &found.articles, Size::Full, page);
-                        return;
-                    }
-                    let class = "w-full flex-col items-center gap-2 pt-16";
-                    page.view(&format!("{start}-none"), class, |page| {
-                        let text = byo_kit::page::shorten(&found.word, 40);
-                        let text = format!("No results for “{text}”");
-                        let class = "text-lg font-semibold text-fg text-center";
-                        page.text(&format!("{start}-none-text"), &text, class);
-                        page.view(&format!("{start}-near-box"), "flex-row", |page| {
-                            dictionary::draw_near(&start, &found.near, page);
+        page.scroll(
+            &start,
+            "w-full h-full rounded-br-concentric skin-document",
+            class,
+            |page| {
+                // Lines that are too long are hard to follow.
+                page.view(
+                    &format!("{start}-all"),
+                    "w-full max-w-2xl flex-col",
+                    |page| {
+                        if !found.articles.is_empty() {
+                            links = dictionary::draw(&start, &found.articles, Size::Full, page);
+                            return;
+                        }
+                        let class = "w-full flex-col items-center gap-2 pt-16";
+                        page.view(&format!("{start}-none"), class, |page| {
+                            let text = byo_kit::page::shorten(&found.word, 40);
+                            let text = format!("No results for “{text}”");
+                            let class = "text-lg font-semibold text-fg text-center";
+                            page.text(&format!("{start}-none-text"), &text, class);
+                            page.view(&format!("{start}-near-box"), "flex-row", |page| {
+                                dictionary::draw_near(&start, &found.near, page);
+                            });
                         });
-                    });
-                    links = found.near.clone();
-                },
-            );
-        });
+                        links = found.near.clone();
+                    },
+                );
+            },
+        );
     });
     (part, links)
 }

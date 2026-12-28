@@ -107,6 +107,8 @@ Its [`app` object](../apps/APPS.md) then gets an event, whether it runs already 
 !ack share 0 handled=true
 ```
 
+“Open in Translate” in the menu of a text does the same with `byo-translate`, without asking who should get it.
+
 `to` is the address of a person, for apps that write mail. What is in the event is from another app, so it is data, and an app
 should show it before it sends it anywhere. `byo-apps` keeps the event until the app has started, see `?share` there.
 

@@ -244,8 +244,8 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 130] = [
-    ("looks", "theme", "Theme", "style skin retro classic redmond cupertino match"),
+pub static SETTINGS: [Setting; 132] = [
+    ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
@@ -317,6 +317,7 @@ pub static SETTINGS: [Setting; 130] = [
     (speech::DICTATION, "dictation-enabled-r", "Dictation", "speak voice speech recognition to text microphone typing whisper"),
     (speech::DICTATION, "dictation-shortcut-r", "Dictation shortcut", "keys start control twice microphone"),
     (speech::DICTATION, "dictation-language-r", "Dictation language", "of speech recognition"),
+    (speech::DICTATION, "dictation-engine-r", "Speech recognition", "dictation engine live streaming online openai server whisper sherpa"),
     (speech::DICTATION, "dictation-model-r", "Dictation recognition model", "accuracy whisper fast accurate balanced"),
     ("speech", "speech-voice-r", "Voice for spoken text", "read aloud speak text to speech"),
     ("speech", "speech-rate-r", "Speaking rate", "speed of the voice faster slower read aloud"),
@@ -347,6 +348,7 @@ pub static SETTINGS: [Setting; 130] = [
     ("display", "screens-main-r", "Main display", "screens monitors with the dock arrangement identify number spaces separate shared together"),
     ("display", "device-r", "Device", "use as phone desktop automatic mode tablet mobile touch"),
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
+    ("display", "display-hdr-r", "High dynamic range", "hdr brighter than white xdr edr wide gamut colors videos"),
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Power mode", "speed low saving high performance balanced fast battery"),
     ("power", "bright", "Brightness", "screen display light"),

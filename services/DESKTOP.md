@@ -43,6 +43,7 @@ What is here applies to all of them:
 | `dock-place`                  | [Where minimized windows go](windows/WINDOWS.md) |                     |
 | `desktop-picture`             | On a phone, the wallpaper: `names=light` or `dark` says which text can be read on it, and `screen` which phone it is about, if that isn't the main screen |  |
 | `screen-recording`            | [Recording the screen](capture/CAPTURE.md) |                      |
+| `camera-use`                  | A camera is on: `camera` is its name, and `app-id` says who uses it. Whoever turns one on has to make this for as long as it is on. The panel shows a green dot then |  |
 
 There is no type for these, as they exist already:
 
@@ -366,10 +367,10 @@ theirs in the window, too.
 | `contrast`       | `high`, for those who need it                          |
 | `reduced-motion` | A flag: nothing should move unless it has to           |
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |
-| `icon-theme`     | The name of a folder with an icon theme                |
+| `icon-theme`     | The name of a folder with an icon theme. A theme can recommend one, which counts if nobody has chosen any |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
 | `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |
-| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `window-frame-corners`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-close-width`, `window-button-gap`, `window-button-height`, `window-frame-width`, `window-frame-top`, `window-box-width`, `scroll-bars`, `scroll-arrows`, `menu-look`, `menu-signs`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `navigation-look`, `pixel-fonts`, `dock-look`, `taskbar-height`, `start-look`, `launcher-look`, `desktop-look`, `file-icon-size`, `dock-tile`, `dock-gap`, `dock-margin`, `titlebar-shape`, `titlebar-raise`, `window-frame-bottom`, `menu-bar`, `menu-bar-style`, `menu-bar-height`, `search-sign`, `panel-look`, `scroll-bar-side`, `dock-side` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `window-frame-corners`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-close-width`, `window-button-gap`, `window-button-height`, `window-frame-width`, `window-frame-top`, `window-box-width`, `scroll-bars`, `scroll-arrows`, `menu-look`, `menu-signs`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `navigation-look`, `pixel-fonts`, `dock-look`, `taskbar-height`, `start-look`, `launcher-look`, `desktop-look`, `file-icon-size`, `dock-tile`, `dock-gap`, `dock-margin`, `titlebar-shape`, `titlebar-raise`, `window-frame-bottom`, `menu-bar`, `menu-bar-style`, `menu-bar-height`, `search-sign`, `panel-logo`, `panel-look`, `scroll-bar-side`, `dock-side` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
 | `desktop-picture` | The path of the picture that the theme has for the desktop, with `desktop-look=own`, if there is one |
 | `overscroll`     | What happens at the ends of what is scrolled: `on` (or nothing) goes a bit further and comes back, `stretch` makes it longer, `glow` has a light at the edge, and `off` just stops. With `reduced-motion`, only `glow` is different from `off`, and doesn’t move |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |

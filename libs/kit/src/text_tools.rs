@@ -30,6 +30,10 @@ const CHANGES: [(&str, &str); 5] = [
 /// The names of what is about speech in the standard Edit menu
 const SPEECH: [&str; 3] = ["speak", "stop-speaking", "dictate"];
 
+/// The app for translations, and the item that opens a text in it, without `write-`
+const TRANSLATE_APP: &str = "apps:byo-translate";
+const IN_APP: &str = "in-app";
+
 /// More than this isn't something to look up.
 const LONGEST_WORD: usize = 80;
 /// How much of a text is in the menu
@@ -239,6 +243,11 @@ impl TextTools {
         self.place("writing-tools").filter(|_| is_there)
     }
 
+    /// What else it says about itself, such as `who` gets the texts
+    pub fn about_writer(&self) -> &[Prop] {
+        self.props("writing-tools")
+    }
+
     pub fn dictionary(&self) -> Option<&str> {
         self.place("dictionary")
     }
@@ -286,16 +295,18 @@ impl TextTools {
         }
         items.push(Item::new("write-summarize", "Summarize"));
         let languages = self.languages().enumerate();
-        let languages: Vec<_> = languages
+        let mut languages: Vec<_> = languages
             .map(|(i, language)| Item::new(format!("write-to{i}"), language))
             .collect();
         if !languages.is_empty() {
-            items.push(Item::Menu {
-                name: "languages",
-                label: "Translate",
-                items: languages,
-            });
+            languages.push(Item::Line("write-line3"));
         }
+        languages.push(Item::new(format!("write-{IN_APP}"), "Open in Translate"));
+        items.push(Item::Menu {
+            name: "languages",
+            label: "Translate",
+            items: languages,
+        });
         let menu = Item::Menu {
             name: "writing",
             label: "Writing Tools",
@@ -356,6 +367,13 @@ impl TextTools {
         Some((place.to_owned(), props))
     }
 
+    /// Whom to send `?share` to, and its props, if that is the item to see the text in the app for translations. `name` is
+    /// without `write-`, too.
+    pub fn in_app(&self, name: &str, text: &str, seat: &str) -> Option<(&'static str, Vec<Prop>)> {
+        let is_wanted = name == IN_APP && self.writer().is_some();
+        is_wanted.then(|| (TRANSLATE_APP, vec![val("text", text), val("seat", seat)]))
+    }
+
     /// The message for `stop-speaking` or `dictate`, and whom it is for. All that it needs is a `seat`.
     pub fn message(&self, name: &str) -> Option<(&'static str, String)> {
         let (message, place) = match name {
@@ -407,6 +425,10 @@ mod tests {
             out.contains("m-write-proofread") && out.contains("m-write-to0 label=German"),
             "{out}"
         );
+        assert!(
+            out.contains("m-write-in-app label=\"Open in Translate\""),
+            "{out}"
+        );
         let out = shown(&tools.writing(false));
         assert!(
             out.contains("Summarize") && !out.contains("Rewrite"),
@@ -433,6 +455,10 @@ mod tests {
         assert_eq!(get(&props, "action"), Some("translate"));
         assert_eq!(get(&props, "language"), Some("French"));
         assert_eq!(tools.write("to2", "a", "c:s"), None);
+        assert_eq!(tools.write("in-app", "a", "c:s"), None);
+        let (place, props) = tools.in_app("in-app", "a", "c:s").unwrap();
+        assert_eq!((place, get(&props, "text")), (TRANSLATE_APP, Some("a")));
+        assert_eq!(tools.in_app("to1", "a", "c:s"), None);
         assert_eq!(tools.write("x", "a", "c:s"), None);
 
         tools.learn("speech", "s:main", &[], true);

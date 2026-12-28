@@ -29,6 +29,9 @@ const SPACES: &str = "windows-spaces";
 const DEVICE: &str = "appearance-device";
 const AUTO: &str = "auto";
 
+/// Whether they show what is brighter than white, for those that don't say something else in [`SETTING`]
+const HDR: &str = "display-hdr";
+
 /// How large the picture of all of them is
 const CANVAS: (f64, f64) = (300.0, 180.0);
 
@@ -378,6 +381,43 @@ impl Displays {
         }
     }
 
+    /// When something can be brighter than white, for each that can do it
+    pub fn draw_hdr(&self, settings: &Settings, page: &mut Page) {
+        let can = |key: &str| self.screen(key).is_some_and(|s| s.is_hdr_capable);
+        let able = self.places.iter().map(|(key, _)| key.as_str());
+        let able: Vec<&str> = able.filter(|key| can(key)).collect();
+        let all = Wanted::parse_all(settings.get(SETTING));
+        for (i, key) in able.into_iter().enumerate() {
+            let own = all.iter().find(|w| w.name == key);
+            let value = own.and_then(|w| w.hdr.as_deref());
+            let value = match value.unwrap_or(settings.get(HDR)) {
+                "on" => "on",
+                "auto" => "auto",
+                _ => "off",
+            };
+            let note = match value {
+                "on" => "Bright parts of videos and pictures are brighter than white",
+                "auto" => "Used while there is a video or picture that has it",
+                _ => "Bright parts of videos and pictures aren’t brighter than white",
+            };
+            let label = match self.has_several() {
+                true => format!("High dynamic range on {}", self.name(key)),
+                false => "High dynamic range".to_owned(),
+            };
+            let row_id = match i {
+                0 => "display-hdr-r".to_owned(),
+                _ => format!("display-hdr-{key}-r"),
+            };
+            let id = match self.has_several() {
+                true => format!("screen-hdr-{key}"),
+                false => format!("opt-{HDR}"),
+            };
+            row(&row_id, &label, note, page, |page| {
+                select(&id, "auto=Automatic\non=On\noff=Off", value, page);
+            });
+        }
+    }
+
     /// Someone moves one of them. Returns whether it was that, and if so, whether everything has to be drawn again.
     pub fn drag(
         &mut self,
@@ -519,6 +559,25 @@ impl Displays {
                 self.use_as(key, AUTO, settings, out);
             }
             return false;
+        }
+        if (kind, id.strip_prefix("opt-")) == ("change", Some(HDR)) {
+            // The same here
+            let mut all = Wanted::parse_all(settings.get(SETTING));
+            let only = self.places.first().map(|(key, _)| key.as_str());
+            let own = all.iter_mut().find(|w| Some(w.name.as_str()) == only);
+            if let Some(wanted) = own.filter(|w| w.hdr.is_some()) {
+                wanted.hdr = None;
+                store(&all, settings, out);
+            }
+            return false;
+        }
+        if let Some(key) = id.strip_prefix("screen-hdr-") {
+            if kind == "change" && byo::screens::is_hdr(value) {
+                let mut all = Wanted::parse_all(settings.get(SETTING));
+                change(&mut all, key, |wanted| wanted.hdr = Some(value.to_owned()));
+                store(&all, settings, out);
+            }
+            return true;
         }
         if let Some(key) = id.strip_prefix("screen-device-") {
             if kind == "change" {
@@ -757,6 +816,37 @@ mod tests {
         let id = "opt-appearance-device";
         assert!(!displays.event("change", id, &choose("auto"), &mut settings, &out));
         assert!(!settings.get(SETTING).contains("device"));
+    }
+
+    #[test]
+    fn only_displays_that_can_be_brighter() {
+        let (out, _) = test_out();
+        let (mut displays, mut settings) = (two(), Settings::default());
+        let draw = |displays: &Displays, settings: &Settings| {
+            let mut page = Page::new(());
+            displays.draw_hdr(settings, &mut page);
+            String::from_utf8(page.commands).unwrap()
+        };
+        assert_eq!(draw(&displays, &settings), "");
+        displays.update(&parse("@screen c:dp-2 hdr-capable").unwrap()[0]);
+        let drawn = draw(&displays, &settings);
+        assert!(drawn.contains("High dynamic range on Beamer"), "{drawn}");
+        assert!(drawn.contains("+select screen-hdr-dp-2"), "{drawn}");
+        assert!(
+            !drawn.contains("dp-1") && drawn.contains("value=off"),
+            "{drawn}"
+        );
+        let (id, value) = ("screen-hdr-dp-2", [val("value", "auto")]);
+        assert!(displays.event("change", id, &value, &mut settings, &out));
+        assert_eq!(settings.get(SETTING), "dp-2 hdr=auto");
+        assert!(draw(&displays, &settings).contains("value=auto"));
+        // If it is the only one, there is one setting for all.
+        displays.update(&parse("-screen c:dp-1").unwrap()[0]);
+        let drawn = draw(&displays, &settings);
+        assert!(drawn.contains("+select opt-display-hdr"), "{drawn}");
+        let value = [val("value", "on")];
+        assert!(!displays.event("change", "opt-display-hdr", &value, &mut settings, &out));
+        assert_eq!(settings.get(SETTING), "");
     }
 
     #[test]

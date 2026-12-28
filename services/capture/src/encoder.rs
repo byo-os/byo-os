@@ -8,7 +8,7 @@ use std::path::Path;
 use std::process::{Child, ChildStdin, Command, Stdio};
 use std::thread::JoinHandle;
 
-use byo_capture::program;
+use crate::program;
 
 /// Those that we know, the best first, and how to get a good picture from them
 const ENCODERS: [(&str, &[&str]); 4] = [

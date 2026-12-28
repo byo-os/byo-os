@@ -1,0 +1,78 @@
+# Models for sherpa-onnx, which `byo-dictation` uses to write while someone speaks. They are those that the project itself has
+# converted, as they were at one commit. The names of the files here are what `services/dictation/src/sherpa.rs` looks for.
+
+[[component]]
+id = "speech-model-live-accurate"
+name = "Live speech model"
+to = "dictate text live"
+why = "It knows 35 languages, and needs a fast computer and about 1 GB of memory."
+from = "huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
+license = "OpenMDW 1.1"
+kind = "model"
+used-by = ["Dictation"]
+
+[component.download]
+to = "speech-models/live-accurate"
+files = [
+  { url = "https://huggingface.co/csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-320ms-int8-2026-06-11/resolve/424ce58898995b713f84341f2e1492f9207a26aa/encoder.int8.onnx", sha256 = "f79c3fcc149f268b54b7d5754bdc2ba5c47c16b1fc70d15728a56f6efbf60ca5", bytes = 657601518, name = "encoder.onnx" },
+  { url = "https://huggingface.co/csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-320ms-int8-2026-06-11/resolve/424ce58898995b713f84341f2e1492f9207a26aa/decoder.int8.onnx", sha256 = "19f9c98fc6d0a2c33a65a43b36fdb2e914c26c0aa9764be3aebc502a1e982fb0", bytes = 14978075, name = "decoder.onnx" },
+  { url = "https://huggingface.co/csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-320ms-int8-2026-06-11/resolve/424ce58898995b713f84341f2e1492f9207a26aa/joiner.int8.onnx", sha256 = "4101c7c679a0bc30483794b27a059e34e79232aa2068d78d51231a22c8b0d7ce", bytes = 9504438, name = "joiner.onnx" },
+  { url = "https://huggingface.co/csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-320ms-int8-2026-06-11/resolve/424ce58898995b713f84341f2e1492f9207a26aa/tokens.txt", sha256 = "729cc103155bafa785f9cd45746cd41cabe97eab7182fc04d594129587958f8a", bytes = 131440, name = "tokens.txt" },
+]
+
+[[component]]
+id = "speech-model-live-fast-en"
+name = "Small live speech model (English)"
+to = "dictate text live"
+why = "It only knows English, and also works well on older computers."
+from = "huggingface.co/Banafo/Kroko-ASR"
+license = "CC BY-SA"
+kind = "model"
+used-by = ["Dictation"]
+
+[component.download]
+to = "speech-models/live-fast-en"
+files = [
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/572aaf4e2e0c603c3fc2a574d096e755a178faa1/encoder.onnx", sha256 = "d4881c57449d581e0770fd53fa66c2fdc6cd167d92ece7c715e603defc96d9d4", bytes = 70092599, name = "encoder.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/572aaf4e2e0c603c3fc2a574d096e755a178faa1/decoder.onnx", sha256 = "455ba38466fce8d5a57e7db68a323b684079ca4d9e1dd93a740d9b2429aae3b1", bytes = 617488, name = "decoder.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/572aaf4e2e0c603c3fc2a574d096e755a178faa1/joiner.onnx", sha256 = "d406f616736350e2a7df3e39398b78eb2fc1a2ca6973a19d3853fa3227e25b52", bytes = 336817, name = "joiner.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/572aaf4e2e0c603c3fc2a574d096e755a178faa1/tokens.txt", sha256 = "396dbeb5f4858875690716084f54e90d339679d0ba3e6b5b584f3d7589254d2d", bytes = 6310, name = "tokens.txt" },
+]
+
+[[component]]
+id = "speech-model-live-fast-de"
+name = "Small live speech model (German)"
+to = "dictate text live"
+why = "It only knows German, and also works well on older computers."
+from = "huggingface.co/Banafo/Kroko-ASR"
+license = "CC BY-SA"
+kind = "model"
+used-by = ["Dictation"]
+
+[component.download]
+to = "speech-models/live-fast-de"
+files = [
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/887db3d083240198c2d2b99fb66cfcfe6948ced8/encoder.onnx", sha256 = "6e83993d6967ec7a3498b055b7e85ace85b5d64d1b1e8773cb29a43a11f5edb5", bytes = 70091557, name = "encoder.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/887db3d083240198c2d2b99fb66cfcfe6948ced8/decoder.onnx", sha256 = "94a29592b403c53fa2231b478637da1ab4abcef7f5e46e432098416a4a3ed562", bytes = 617489, name = "decoder.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/887db3d083240198c2d2b99fb66cfcfe6948ced8/joiner.onnx", sha256 = "28356bff070aea51ab1d725a3278e81d19f9300f860d3248a7014292264df15a", bytes = 336817, name = "joiner.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/887db3d083240198c2d2b99fb66cfcfe6948ced8/tokens.txt", sha256 = "86e8370994ff2c01149ba8c4f8709aa93cdc18914b27a717e291e96faf39a6eb", bytes = 5606, name = "tokens.txt" },
+]
+
+[[component]]
+id = "speech-model-live-fast-es"
+name = "Small live speech model (Spanish)"
+to = "dictate text live"
+why = "It only knows Spanish, and also works well on older computers."
+from = "huggingface.co/Banafo/Kroko-ASR"
+license = "CC BY-SA"
+kind = "model"
+used-by = ["Dictation"]
+
+[component.download]
+to = "speech-models/live-fast-es"
+files = [
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/20cf7a4921613397841d31168796cade5b866585/encoder.onnx", sha256 = "2d9f5ef87d1a5257f8a6687e21501c56f3aa2fcbfcfab9364dcc4ce4e06ae81b", bytes = 154878102, name = "encoder.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/20cf7a4921613397841d31168796cade5b866585/decoder.onnx", sha256 = "d4ce176b94b25f7acc88717bc3f704fcf5d6e131aaac2e0cabab3885541181ee", bytes = 617488, name = "decoder.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/20cf7a4921613397841d31168796cade5b866585/joiner.onnx", sha256 = "dae35df88d676e320fcdb99217328e66dcf722bf11b0f2459e14ddb5b982ded5", bytes = 336817, name = "joiner.onnx" },
+  { url = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/20cf7a4921613397841d31168796cade5b866585/tokens.txt", sha256 = "1be5e0a58e05d06d327df4c6b7b5e4f8aba01da6981eb016fcaceafc6a56680f", bytes = 6385, name = "tokens.txt" },
+]

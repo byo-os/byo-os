@@ -1,6 +1,7 @@
 //! What daemons and apps have in common that are written in Rust: reading and writing commands,
 //! icons and other pictures, and kinds of files.
 
+pub mod address;
 pub mod alert;
 pub mod apps;
 pub mod bar;
@@ -8,6 +9,7 @@ pub mod checks;
 pub mod component;
 pub mod context;
 pub mod dates;
+pub mod detect;
 pub mod device;
 pub mod dictionary;
 pub mod diff;
@@ -21,6 +23,7 @@ pub mod formats;
 pub mod icons;
 pub mod input;
 pub mod keys;
+pub mod language;
 pub mod letters;
 pub mod mac_keys;
 pub mod markdown;
@@ -32,6 +35,7 @@ pub mod out;
 pub mod page;
 pub mod pieces;
 pub mod props;
+pub mod same_icons;
 pub mod scrolls;
 pub mod settings;
 pub mod share;

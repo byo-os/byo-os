@@ -133,7 +133,7 @@ fn what_there_is() {
         r#"by="brew\n""#,
         r#"states="installed\nmissing""#,
         r#"sizes="1.3 MB\nabout 100 MB""#,
-        "Video Editor, Screenshot and Audio Recorder",
+        "Video Editor, Screenshot, Audio Recorder and Camera",
         "version=1",
     ] {
         has(&out, part);

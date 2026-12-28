@@ -13,6 +13,8 @@ pub struct Shown<'a> {
     pub text: &'a str,
     /// From 0 to 1, the last one at the end. `None` if the microphone is off.
     pub levels: Option<&'a [f32]>,
+    /// Who hears what is said, if it leaves this computer
+    pub who: Option<&'a str>,
     /// There is a button to end it.
     pub can_end: bool,
 }
@@ -61,8 +63,14 @@ pub fn panel(shown: &Shown) -> Part {
                     }
                 });
             }
-            let class = "flex-1 min-w-0 text-sm text-fg truncate";
-            page.text("status", shown.text, class);
+            page.view("words", "flex-1 min-w-0 flex-col", |page| {
+                page.text("status", shown.text, "w-full text-sm text-fg truncate");
+                // It has to be clear at any time that someone else hears it.
+                if let Some(who) = shown.who {
+                    let text = format!("Sent to {who}");
+                    page.text("who", &text, "w-full text-xs text-fg-muted truncate");
+                }
+            });
             if shown.can_end {
                 let props = [val("label", "Done"), val("size", "sm")];
                 page.put("button", "done", &props);

@@ -15,7 +15,7 @@ use byo_kit::out::{SharedOut, val};
 use libloading::Library;
 use memmap2::{MmapMut, MmapOptions};
 
-use crate::view::Track;
+use crate::view::{Chapter, Light, Track};
 
 /// The project itself has no builds for Linux, and on macOS only those of others.
 static MPV: LazyLock<&Component> = LazyLock::new(|| list::component("mpv"));
@@ -35,7 +35,7 @@ const NAMES: [&str; 6] = [
 pub enum Event {
     Changed(String, Option<String>),
     /// A file is open, with what there is to choose from.
-    Loaded(Vec<Track>),
+    Loaded(Vec<Track>, Vec<Chapter>),
     /// It can't play anything, for example because it isn't installed.
     Failed(String),
     /// It is over, with an error if it couldn't be played.
@@ -194,6 +194,8 @@ struct State {
     released: u64,
     /// The compositor needs the same picture again.
     again: bool,
+    /// Pictures aren't in sRGB, but as in the video.
+    light: Option<Light>,
     /// Nobody needs any more pictures.
     is_over: bool,
 }
@@ -212,6 +214,13 @@ impl Frames {
         self.change(|s| {
             s.again |= s.size != size;
             s.size = size;
+        });
+    }
+
+    pub fn show_light(&self, light: Option<Light>) {
+        self.change(|s| {
+            s.again |= s.light != light;
+            s.light = light;
         });
     }
 
@@ -396,7 +405,10 @@ impl Core {
             let event = &*(self.functions.wait)(self.handle, -1.0);
             Some(match event.id {
                 event::SHUTDOWN => return None,
-                event::FILE_LOADED => Some(Event::Loaded(Track::all(|name| self.get(name)))),
+                event::FILE_LOADED => {
+                    let get = |name: &str| self.get(name);
+                    Some(Event::Loaded(Track::all(get), Chapter::all(get)))
+                }
                 event::END_FILE => {
                     let end = &*event.data.cast::<RawEnd>();
                     let error = (end.reason == event::ERROR).then(|| {
@@ -424,11 +436,13 @@ impl Core {
         // Of other sizes, which the compositor hasn't opened yet. Without us, there is nothing to open.
         let mut old: Vec<Memory> = Vec::new();
         let mut frame = 0;
+        // One picture with more bits, for HDR. Each number is a pixel.
+        let mut wide: Vec<u64> = Vec::new();
         let (state, wake) = &*self.frames.0;
         // There is a picture that wasn't drawn yet.
         let mut is_due = false;
         loop {
-            let (size, released) = {
+            let (size, released, light) = {
                 let mut state = state.lock().expect("nobody panics with it");
                 loop {
                     if state.is_over {
@@ -457,7 +471,7 @@ impl Core {
                         false => old.iter().filter(|m| !is_free(m)).count() < MOST_OLD,
                     };
                     if is_due && has_space && state.size.0 > 0 {
-                        break (state.size, state.released);
+                        break (state.size, state.released, state.light);
                     }
                     state = wake.wait(state).expect("nobody panics with it");
                 }
@@ -484,11 +498,22 @@ impl Core {
                 continue;
             };
             let sides = [size.0 as c_int, size.1 as c_int];
+            // Eight bits would be too few steps for HDR, and libmpv has nothing between that and sixteen.
+            let wide_stride = (size.0 as usize * 8).next_multiple_of(64);
+            let (format, row) = match light {
+                Some(_) => (c"rgba64", &wide_stride),
+                None => (c"bgr0", &stride),
+            };
+            wide.resize(light.map_or(0, |_| wide_stride / 8 * size.1 as usize), 0);
+            let target: *mut c_void = match light {
+                Some(_) => wide.as_mut_ptr().cast(),
+                None => memory.map.as_mut_ptr().cast(),
+            };
             let mut params = [
                 (param::SIZE, sides.as_ptr().cast::<c_void>()),
-                (param::FORMAT, c"bgr0".as_ptr().cast()),
-                (param::STRIDE, (&raw const stride).cast()),
-                (param::POINTER, memory.map.as_mut_ptr().cast_const().cast()),
+                (param::FORMAT, format.as_ptr().cast()),
+                (param::STRIDE, std::ptr::from_ref(row).cast()),
+                (param::POINTER, target.cast_const()),
                 (param::END, std::ptr::null()),
             ]
             .map(|(kind, data)| Param {
@@ -499,18 +524,37 @@ impl Core {
             if unsafe { (self.functions.render)(self.render, params.as_mut_ptr()) } < 0 {
                 continue;
             }
+            if light.is_some() {
+                let rows = wide.chunks_exact(wide_stride / 8);
+                for (from, to) in rows.zip(memory.map.chunks_exact_mut(stride)) {
+                    pack(from, to);
+                }
+            }
             frame += 1;
             memory.frame = frame;
-            let props = [
+            let mut props = vec![
                 memory.shared.prop(),
                 val("width", size.0.to_string()),
                 val("height", size.1.to_string()),
                 val("stride", stride.to_string()),
-                val("format", "xrgb8888"),
+                val("format", light.map_or("xrgb8888", |_| "xbgr2101010")),
                 val("frame", frame.to_string()),
             ];
+            if let Some(light) = light {
+                props.push(val("color", light.color));
+                props.extend(light.most.map(|m| val("max-luminance", m.to_string())));
+            }
             out.batch(|em| em.upsert("buffer", id, &props));
         }
+    }
+}
+
+/// Pixels with 16 bits for each of red, green, blue and alpha to `xbgr2101010`
+fn pack(from: &[u64], to: &mut [u8]) {
+    for (pixel, to) in from.iter().zip(to.as_chunks_mut::<4>().0) {
+        let bytes = pixel.to_ne_bytes();
+        let part = |i: usize| u32::from(u16::from_ne_bytes([bytes[i], bytes[i + 1]]) >> 6);
+        *to = (3 << 30 | part(4) << 20 | part(2) << 10 | part(0)).to_le_bytes();
     }
 }
 
@@ -519,4 +563,25 @@ unsafe extern "C" fn is_new(data: *mut c_void) {
     // SAFETY: `new` gives it this, and it is there until after the last call.
     let frames = unsafe { &*data.cast::<Frames>() };
     frames.change(|s| s.is_new = true);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ten_bits_are_left() {
+        let pixel = |parts: [u16; 4]| {
+            let bytes = parts.map(u16::to_ne_bytes);
+            u64::from_ne_bytes(bytes.as_flattened().try_into().unwrap())
+        };
+        let from = [pixel([0xffff, 0, 0, 0xffff]), pixel([64, 128, 0xffc0, 0])];
+        let mut to = [0; 8];
+        pack(&from, &mut to);
+        assert_eq!(to[..4], (3_u32 << 30 | 1023).to_le_bytes());
+        assert_eq!(
+            to[4..],
+            (3_u32 << 30 | 1023 << 20 | 2 << 10 | 1).to_le_bytes()
+        );
+    }
 }

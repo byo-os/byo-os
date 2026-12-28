@@ -773,6 +773,7 @@ fn all_pages() {
     ));
     t.send("@appearance s:look theme=old");
     t.send(ENTRIES);
+    t.send("+screen c:a name=Display width=1000 height=800 main hdr-capable");
     t.send("!activate 0 to-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
     t.send("+writing-tools a:writing !change 0 write-provider value=engine:ollama");
@@ -1284,6 +1285,17 @@ fn speech() {
     has(&out, "auto=Detect Automatically\\nde=German");
     let out = t.send("!change 0 opt-dictation-enabled checked=true");
     has(&out, ".set set-dictation-enabled value=true");
+    has_not(&out, "dictation-set-up");
+    let out = t.send("!change 0 opt-dictation-engine value=online");
+    has(&out, ".set set-dictation-engine value=online");
+    has(&out, "What you say is sent to api.openai.com");
+    // Nothing is allowed here.
+    let out = t.send("!press 0 dictation-set-up seat=c:s");
+    has(&out, ".set-up dictation:main seat=c:s");
+    has(
+        &t.send("!change 0 opt-dictation-engine value=live"),
+        "+select opt-dictation-live-model",
+    );
 }
 
 #[test]

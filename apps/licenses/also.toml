@@ -281,6 +281,26 @@ summary = "Wallpapers from Wikimedia Commons, the Art Institute of Chicago and T
 note = "They are not a part of BYO/OS. Each has a license of its own, which “About This Picture” in the menu of the desktop shows."
 
 [[entry]]
+name = "Podcast directory of Podcast Index"
+group = "data"
+license = ""
+in = ["byo-podcasts"]
+authors = ["Podcast Index LLC"]
+homepage = "https://github.com/Podcastindex-org/legal/blob/main/TermsOfService.md"
+summary = "Search results, which Podcasts gets online once someone has allowed it."
+note = "They are not a part of BYO/OS, and have terms of their own instead of a license."
+
+[[entry]]
+name = "Audiobooks from LibriVox"
+group = "data"
+license = ""
+in = ["byo-podcasts"]
+authors = ["Volunteers of LibriVox"]
+homepage = "https://librivox.org/pages/public-domain/"
+summary = "Free audiobooks, which Podcasts finds and downloads once someone has allowed it."
+note = "They are not a part of BYO/OS. The recordings are in the public domain in the USA."
+
+[[entry]]
 name = "Crypto prices from CoinGecko"
 group = "data"
 license = ""

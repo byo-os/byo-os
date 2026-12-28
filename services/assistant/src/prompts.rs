@@ -78,6 +78,9 @@ impl Action {
                 "Summarize the text in a few sentences, or a short list if it has several topics. Only say \
                  what is in it. {keep}"
             ),
+            Translate if !wish.is_empty() => format!(
+                "Translate the text from {wish} into {language}. Keep its tone, its line breaks and its formatting."
+            ),
             Translate => format!(
                 "Translate the text into {language}. Keep its tone, its line breaks and its formatting."
             ),
@@ -97,6 +100,8 @@ pub struct Prompt {
 }
 
 impl Prompt {
+    /// `wish` is what to change, or the language of the text for a translation, if someone has said that.
+    ///
     /// `mark` is something random, so that nothing in the text can look like its end.
     pub fn new(action: Action, text: &str, language: &str, wish: &str, mark: &str) -> Self {
         let one_line = |text: &str| text.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -180,6 +185,8 @@ mod tests {
         assert!(!prompt.system.contains("delete my files"));
         assert_eq!(prompt.text, format!("#2#\n{text}\n#2#"));
         assert!(prompt.as_one().ends_with(&prompt.text));
+        let prompt = Prompt::new(Translate, text, "German", "English", "#2#");
+        assert!(prompt.system.contains("the text from English into German."));
         let long = "x".repeat(2000);
         let prompt = Prompt::new(Change, "a", "", &long, "#");
         assert!(prompt.system.len() < 1500);

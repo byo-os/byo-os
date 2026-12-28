@@ -316,3 +316,109 @@ fn for_the_settings() {
     let out = t.hear(Progress::Providers(vec![one]));
     assert!(out.contains(".providers 4 ids=engine:ollama"), "{out}");
 }
+
+fn translate(t: &mut Test, seq: u64, more: &[Prop]) -> String {
+    let mut props = vec![
+        val("text", "Hallo Welt\n"),
+        val("language", "English"),
+        val("from", "German"),
+        val("for", "tr:app"),
+        val("seat", "c:s"),
+    ];
+    props.extend(more.iter().cloned());
+    t.writing.request("translate", seq, &props);
+    t.show()
+}
+
+#[test]
+fn an_app_translates() {
+    let mut t = Test::new("engine:ollama");
+    assert_eq!(translate(&mut t, 7, &[]), "");
+    let Task::Write { prompt, .. } = t.task() else {
+        panic!("nobody has to be asked");
+    };
+    assert!(prompt.system.contains("from German into English"));
+    let model = "gemma3".to_owned();
+    t.hear(Progress::Sent {
+        model,
+        is_remote: false,
+    });
+    let out = t.hear(Progress::Text("Hello".into()));
+    assert!(
+        out.contains("!translating 0 tr:app request=7 text=Hello"),
+        "{out}"
+    );
+    // It is told once.
+    assert_eq!(t.show(), "");
+    let out = t.hear(Progress::Done("Hello world".into()));
+    assert!(
+        out.contains(".translate 7 text=\"Hello world\\n\" who=\"gemma3 · Ollama\""),
+        "{out}"
+    );
+    assert!(!out.contains("panel"), "{out}");
+
+    // The next one takes the place of the last.
+    translate(&mut t, 8, &[]);
+    let old = t.jobs.lock().unwrap().last().unwrap().number;
+    let out = translate(&mut t, 9, &[]);
+    assert!(out.contains(".translate 8 error=cancelled"), "{out}");
+    t.writing.hear(old, Progress::Done("Old".into()));
+    assert_eq!(t.show(), "");
+    t.writing.stop_translation("tr:app");
+    assert!(t.show().contains(".translate 9 error=cancelled"));
+    assert!(t.writing.translations.is_empty());
+}
+
+#[test]
+fn translations_need_consent() {
+    let local = [byo_kit::out::flag("local")];
+    let mut t = Test::new("agent:claude");
+    // Nobody is asked while they type.
+    let out = translate(&mut t, 1, &local);
+    assert!(out.contains(".translate 1 error=leaves"), "{out}");
+    assert_eq!(t.count(), 0);
+    translate(&mut t, 2, &[]);
+    assert_eq!(t.task(), Task::FindHere);
+    let out = t.hear(Progress::Here(None));
+    assert!(
+        out.contains("+alert translate-") && out.contains("Send text to Anthropic?"),
+        "{out}"
+    );
+    assert!(out.contains("only-people"), "{out}");
+    assert_eq!(t.count(), 1);
+    let id = format!(
+        "translate-{}",
+        t.writing.translations.keys().last().unwrap()
+    );
+    let props = [val("button", "cancel")];
+    assert_eq!(t.writing.event("press", &id, &props), Some(true));
+    let out = t.show();
+    assert!(
+        out.contains("-alert translate-") && out.contains(".translate 2 error=cancelled"),
+        "{out}"
+    );
+    translate(&mut t, 3, &[]);
+    t.hear(Progress::Here(None));
+    let id = format!(
+        "translate-{}",
+        t.writing.translations.keys().last().unwrap()
+    );
+    t.writing.event("press", &id, &[val("button", "send")]);
+    assert!(is_write(&t.task()));
+    // Even now, it doesn't leave this computer if it says that.
+    let out = translate(&mut t, 4, &local);
+    assert!(out.contains(".translate 4 error=leaves"), "{out}");
+
+    let mut t = Test::new("engine:ollama");
+    t.set("allowed", "ollama-cloud");
+    translate(&mut t, 5, &local);
+    assert!(matches!(
+        t.task(),
+        Task::Write {
+            may_leave: false,
+            ..
+        }
+    ));
+    let out = t.hear(Progress::Leaves);
+    assert!(out.contains(".translate 5 error=leaves"), "{out}");
+}

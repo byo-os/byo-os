@@ -1,0 +1,15 @@
+# The font of the theme “Paper”, as it was in the collection of Google Fonts at one commit. Without it, text there has our own font.
+name = "Roboto"
+to = "have the font that Paper was made for"
+from = "github.com/googlefonts/roboto-classic"
+license = "SIL Open Font License 1.1"
+kind = "font"
+used-by = ["Paper theme"]
+
+[download]
+to = "fonts/roboto"
+files = [
+  { url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/roboto/Roboto%5Bwdth,wght%5D.ttf", sha256 = "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134", bytes = 488652, name = "Roboto.ttf" },
+  { url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/roboto/Roboto-Italic%5Bwdth,wght%5D.ttf", sha256 = "9725a847af6b460ffca162ae66d20dad48b01876137947180b42d7dcd7887182", bytes = 531012, name = "Roboto-Italic.ttf" },
+  { url = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/roboto/OFL.txt", sha256 = "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41", bytes = 4462, name = "LICENSE" },
+]
