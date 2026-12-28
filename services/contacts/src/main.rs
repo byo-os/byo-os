@@ -20,7 +20,7 @@ use byo_kit::undo::History;
 use byo_kit::uri::{decode, encode};
 use contact::{Change, Contact, Day, Entry, TEXTS};
 use jiff::civil::Date;
-use store::{Before, Store};
+use store::Store;
 
 /// Who gets the requests
 const ALL: &str = "all";

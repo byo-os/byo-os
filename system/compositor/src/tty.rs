@@ -115,6 +115,7 @@ struct NewRun {
     /// Where it starts, and how many columns it takes.
     col: usize,
     cells: usize,
+    #[cfg(test)]
     fg_ansi: AnsiColor,
     bg_ansi: AnsiColor,
     fg_color: Color,
@@ -730,6 +731,7 @@ fn build_row_runs(
             text,
             col: start,
             cells,
+            #[cfg(test)]
             fg_ansi: fg,
             bg_ansi: bg,
             fg_color,
