@@ -11,7 +11,7 @@ use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::get;
 
 use crate::devices;
-use crate::looks::{MADE, Made};
+use crate::looks::{self, MADE, Made};
 use crate::parts::{button, card, select_as_wide, wide_row};
 use crate::settings::Settings;
 use crate::themes::STANDARD;
@@ -99,7 +99,12 @@ static DESKTOP: [Made; 9] = [
     ),
 ];
 
-static WINDOWS: [Made; 3] = [
+static WINDOWS: [Made; 4] = [
+    (
+        APP_ACCENTS,
+        "App accent colors",
+        &[("multicolor", "Different"), ("off", "Same for all")],
+    ),
     (BUTTONS, "Button position", &SIDES),
     (
         "sheet-look",
@@ -134,6 +139,7 @@ pub const DOCK_SIDE: &str = "dock-side";
 pub const LAUNCHER_LOOK: &str = "launcher-look";
 const DESKTOP_LOOK: &str = "desktop-look";
 const ICONS: &str = "icon-theme";
+pub const APP_ACCENTS: &str = "app-accents";
 pub const SYMBOLS: &str = "symbol-theme";
 
 const SHEET: &str = "match-sheet";
@@ -148,9 +154,23 @@ fn name(theme: Theme<'_>) -> &str {
     theme.map_or(STANDARD, |t| get(t, "name").unwrap_or_default())
 }
 
+/// Whether nobody has chosen one color for everything
+fn is_multicolor(theme: Theme, settings: &Settings) -> bool {
+    let accent = settings.chosen("appearance-accent").unwrap_or("multicolor");
+    let own = settings
+        .chosen("appearance-theme-accent")
+        .unwrap_or_default();
+    looks::is_multicolor(theme, accent, own)
+}
+
 /// Whether it does anything now
-fn is_shown(key: &str, settings: &Settings) -> bool {
+fn is_shown(key: &str, theme: Theme, settings: &Settings) -> bool {
     match key {
+        // `on` is for an accent color as well, and only for those who change the file.
+        APP_ACCENTS => {
+            is_multicolor(theme, settings)
+                && settings.chosen("appearance-app-accents") != Some("on")
+        }
         // It is only there if nobody has chosen another one.
         DESKTOP_LOOK => {
             devices::has_desktop()
@@ -172,8 +192,8 @@ fn all() -> impl Iterator<Item = &'static Made> {
     DESKTOP.iter().chain(&WINDOWS).chain(&MADE)
 }
 
-fn keys(settings: &Settings) -> impl Iterator<Item = &'static str> {
-    let shown = all().filter(move |(key, ..)| is_shown(key, settings));
+fn keys(theme: Theme, settings: &Settings) -> impl Iterator<Item = &'static str> {
+    let shown = all().filter(move |(key, ..)| is_shown(key, theme, settings));
     shown.map(|(key, ..)| *key)
 }
 
@@ -245,7 +265,7 @@ fn can_have(key: &str, value: &str, theme: Theme) -> bool {
 
 /// The settings for which a theme recommends something else than what counts
 fn different(theme: Theme, settings: &Settings) -> Vec<&'static str> {
-    keys(settings)
+    keys(theme, settings)
         .filter(|key| effective(key, theme, settings) != recommended(key, theme))
         .collect()
 }
@@ -287,7 +307,7 @@ struct Before {
 
 impl Before {
     fn new(theme: Theme, settings: &Settings) -> Self {
-        let all = keys(settings).filter(|key| above(key, settings).is_none());
+        let all = keys(theme, settings).filter(|key| above(key, settings).is_none());
         let all = all.map(|key| {
             let own = settings.chosen(&format!("appearance-{key}"));
             let counted = effective(key, theme, settings).to_owned();
@@ -413,7 +433,8 @@ impl Matching {
         if !matches!(self.stage, Stage::Asking) {
             self.start(theme);
         }
-        let now = keys(settings).map(|key| (key, effective(key, theme, settings).to_owned()));
+        let now =
+            keys(theme, settings).map(|key| (key, effective(key, theme, settings).to_owned()));
         self.stage = Stage::Tuning(now.collect());
         self.rows.clear();
         let width = (width - 24.0).clamp(300.0, SIZE.0);
@@ -640,7 +661,7 @@ mod tests {
 
     /// Everything that people see
     fn now(theme: Theme, settings: &Settings) -> Vec<String> {
-        let all = keys(settings).map(|key| effective(key, theme, settings).to_owned());
+        let all = keys(theme, settings).map(|key| effective(key, theme, settings).to_owned());
         all.collect()
     }
 
@@ -664,7 +685,7 @@ mod tests {
         // Back at the first one, there is nothing in the file that wasn't there.
         let props = matching.choose(None, &settings);
         settings.note("appearance", &props);
-        assert!(keys(&settings).all(|key| chosen(key, &settings).is_none()));
+        assert!(keys(None, &settings).all(|key| chosen(key, &settings).is_none()));
         let mut page = Page::new(());
         matching.ask(None, &settings, &mut page);
         assert!(page.commands.is_empty() && !matching.is_open());
@@ -690,7 +711,7 @@ mod tests {
         settings.note("appearance", &props);
         answer(&mut matching, &mut settings, Some(&classic), "match");
         assert!(different(Some(&classic), &settings).is_empty());
-        assert!(keys(&settings).all(|key| chosen(key, &settings).is_none()));
+        assert!(keys(Some(&classic), &settings).all(|key| chosen(key, &settings).is_none()));
 
         // The next one is compared with what this one has said.
         matching.begin(Some(&classic), &settings);
@@ -744,6 +765,28 @@ mod tests {
         let props = matching.choose(Some(&paper), &settings);
         assert!(!props.iter().any(|p| p.key() == ICONS), "{props:?}");
         assert!(different(Some(&paper), &settings).is_empty());
+    }
+
+    #[test]
+    fn accents_of_apps() {
+        let mut settings = Settings::default();
+        let mut classic = classic();
+        classic.push(val(APP_ACCENTS, "off"));
+        classic.push(val("accents", "sea #000080 Sea\nmoss #004000 Moss"));
+        let theme = Some(&*classic);
+        let mut matching = Matching::default();
+        matching.begin(None, &settings);
+        let props = matching.choose(theme, &settings);
+        assert!(props.contains(&val(APP_ACCENTS, "multicolor")), "{props:?}");
+        settings.note("appearance", &props);
+        assert!(different(theme, &settings).contains(&APP_ACCENTS));
+        // There is nothing to decide while everything has one color, or if someone has said more in the file.
+        settings.note("appearance", &[val("theme-accent", "moss")]);
+        assert!(!different(theme, &settings).contains(&APP_ACCENTS));
+        settings.note("appearance", &[val("theme-accent", "of another theme")]);
+        assert!(different(theme, &settings).contains(&APP_ACCENTS));
+        settings.note("appearance", &[val(APP_ACCENTS, "on")]);
+        assert!(!different(theme, &settings).contains(&APP_ACCENTS));
     }
 
     #[test]

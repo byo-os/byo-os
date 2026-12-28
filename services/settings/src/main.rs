@@ -23,7 +23,7 @@ use byo_kit::props::get;
 use byo_kit::watch::Watch;
 
 use store::{Domain, Edit, Setting, Store, kind_of};
-use themes::Themes;
+use themes::{APP_ACCENTS, Themes};
 
 /// Domains that everyone sees as an object: its type, and what it is called
 const OBJECTS: [(&str, &str, &str); 4] = [
@@ -115,20 +115,20 @@ struct Settings {
     listed_from: Option<u64>,
 }
 
-/// Whether apps have their own accent colors: `on`, `off` or `auto`. In `appearance`, it is a flag.
-const APP_ACCENTS: &str = "app-accents";
 /// Whether icons in toolbars keep their colors (`own`) or have the accent color (`accent`), or `auto`
 const ICON_COLORS: &str = "icon-colors";
 
 /// Say what `auto` means for these two: without an accent color that someone has chosen, everything has its own colors.
-/// `is_chosen` is what the theme knows about that, if it has accent colors.
-fn settle_accents(props: &mut Vec<Prop>, is_chosen: Option<bool>) {
+/// `is_chosen` is what the theme knows about that, if it has accent colors, and `has_one` whether it recommends the same
+/// color for all apps. In `appearance`, `app-accents` is a flag then.
+fn settle_accents(props: &mut Vec<Prop>, is_chosen: Option<bool>, has_one: bool) {
     let is_chosen = is_chosen
         .unwrap_or_else(|| get(props, "accent").is_some_and(|accent| accent != "multicolor"));
     let has_app_accents = match get(props, APP_ACCENTS) {
         Some("on") => true,
         Some("off") => false,
-        _ => !is_chosen,
+        Some("multicolor") => !is_chosen,
+        _ => !is_chosen && !has_one,
     };
     let icons = match get(props, ICON_COLORS) {
         Some("own") => "own",
@@ -409,7 +409,8 @@ impl Settings {
         });
         let mut new: BTreeMap<_, _> = listed.chain(self.themes.standard()).collect();
         let is_chosen = theme.as_ref().and_then(|t| t.has_chosen_accent(&accent));
-        settle_accents(props, is_chosen);
+        let has_one = theme.as_ref().is_some_and(|t| t.has_one_accent());
+        settle_accents(props, is_chosen, has_one);
         match theme {
             Some(theme) => {
                 let has_contrast = get(props, "contrast") == Some("high");
@@ -422,6 +423,12 @@ impl Settings {
             }
             // Ours has no name. It also counts if the file isn't there any more.
             None => props.retain(|p| p.key() != "theme"),
+        }
+        // A title bar already says what a dialog is about. Themes only know what they recommend.
+        let title = ("skin", "skin-sheet-title".to_owned());
+        if get(props, "sheet-look") == Some("window") {
+            let hidden = || vec![val("name", "sheet-title"), val("class", "hidden")];
+            new.entry(title).or_insert_with(hidden);
         }
         for (kind, id) in self.shown_themes.keys() {
             if !new.contains_key(&(*kind, id.clone())) {
@@ -763,14 +770,15 @@ mod tests {
 
     #[test]
     fn whose_accent_color_counts() {
-        let settled = |props: &[Prop], is_chosen| {
+        let settled_with = |props: &[Prop], is_chosen, has_one| {
             let mut props = props.to_vec();
-            settle_accents(&mut props, is_chosen);
+            settle_accents(&mut props, is_chosen, has_one);
             let has_app_accents = props.contains(&flag(APP_ACCENTS));
             let icons = get(&props, ICON_COLORS).unwrap().to_owned();
             assert!(props.iter().filter(|p| p.key() == APP_ACCENTS).count() < 2);
             (has_app_accents, icons)
         };
+        let settled = |props: &[Prop], is_chosen| settled_with(props, is_chosen, false);
         let (none, green) = (val("accent", "multicolor"), val("accent", "#22c55e"));
         let is = |has_app_accents, icons: &str| (has_app_accents, icons.to_owned());
         assert_eq!(settled(&[none.clone()], None), is(true, "own"));
@@ -778,6 +786,15 @@ mod tests {
         // A theme knows it better.
         assert_eq!(settled(&[green.clone()], Some(false)), is(true, "own"));
         assert_eq!(settled(&[none.clone()], Some(true)), is(false, "accent"));
+        // It can recommend one color for all apps, but that isn't what counts most.
+        assert_eq!(settled_with(&[none.clone()], None, true), is(false, "own"));
+        let kept = val(APP_ACCENTS, "multicolor");
+        assert_eq!(
+            settled_with(&[none.clone(), kept.clone()], None, true),
+            is(true, "own")
+        );
+        // Someone who has kept that can still choose one color for everything.
+        assert_eq!(settled(&[green.clone(), kept], None), is(false, "accent"));
         // All else can be wanted, too.
         let own = [green, val(APP_ACCENTS, "on"), val(ICON_COLORS, "own")];
         assert_eq!(settled(&own, None), is(true, "own"));
@@ -1066,6 +1083,11 @@ mod tests {
         has(&out, "titlebars=always");
         let out = send(set(".set settings:look titlebars=''"));
         assert!(!out.contains("+appearance"), "{out}");
+        // The title of a dialog is only once there.
+        let out = send(set(".set settings:look sheet-look=window"));
+        has(&out, "+skin skin-sheet-title name=sheet-title class=hidden");
+        let out = send(set(".set settings:look ~sheet-look"));
+        has(&out, "-skin skin-sheet-title");
         // Nobody sees what a theme says about something that is chosen at the same time.
         send(set(".set settings:look ~theme ~titlebars"));
         let out = send(set(".set settings:look theme=old titlebars=auto"));

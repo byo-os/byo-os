@@ -123,7 +123,7 @@ That needs Xvfb, xdotool, ImageMagick and Vulkan (Mesa has a driver without a gr
 How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
 
 `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
-`menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look`, `icon-theme` and `symbol-theme` are only what the theme recommends. If people choose it in Settings,
+`menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look`, `icon-theme`, `symbol-theme` and `app-accents` are only what the theme recommends. If people choose it in Settings,
 these stay as they were, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
 So a theme has to look right without them, too, such as with a dock instead of a taskbar. All others belong to the look, and always count.
 
@@ -132,6 +132,7 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left. With `menu`, the one at the left opens the menu of the window, and closes it if it is pressed twice, and `menu-only` has no others. `split-minimize` has one that minimizes at the left and one that closes at the right, `split-zoom` one that closes at the left and one that makes the window as large as it can be at the right. A double click on the title does what has no button |
 | `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, which has the color of the text |
+| `app-accents` | whether [apps have accent colors of their own](../../services/apps/APPS.md#accent-colors) while people have chosen none: `multicolor`, or `off` for themes in which all windows should look the same |
 | `icon-theme` | the icons of apps, files and folders that fit to the theme, `Nudge` or `NudgeFlat`. If someone has chosen others that they have installed, these stay, and nobody is asked |
 | `titlebar-shape` | `bar`, `wide` (it goes across the frame up to the edge of the window, which is good for shading), `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` or `flat` |
 | `titlebar-raise` | how far a `bubble` sticks out of the title bar, up to 10 pixels. What `window-frame-top` has of that is on the frame |
@@ -448,7 +449,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Buttons in notifications | `card-button` `card-button-label` |
 | Pictures to choose from, such as themes in Settings | `picture` `picture-chosen` |
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
-| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which can be `hidden` if there is a title bar) `popover` `floating` (small bars over what is in a window) `floating-list` (suggestions below a field) `prompt` (a question over a page of the browser) |
+| Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which isn’t there if dialogs have a title bar) `popover` `floating` (small bars over what is in a window) `floating-list` (suggestions below a field) `prompt` (a question over a page of the browser) |
 | Small panels that people can move, such as the dictionary and the writing tools, unless windows have a frame | `floating-panel` `floating-panel-content` `floating-panel-title` (the bar at the top) `floating-panel-label` (its text) `floating-panel-close` `floating-panel-close-hover` `floating-panel-close-pressed` `floating-panel-sign` (the cross, only on phones; elsewhere they have the dot of windows). With `window-signs`, they have the frame, title bar and close button of windows instead, but a bit smaller, and `window-content` behind what is in them |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `pulldown` `pulldown-active` (its titles, on top of `menu-bar-item`) `pulldown-sign` (after each of them) `panel-corner` (on top of `menu-bar`) |

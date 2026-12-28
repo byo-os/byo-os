@@ -164,7 +164,7 @@ files, and makes these objects:
 
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
   has some of the colors, to draw a small picture with, and what it says about the settings that people have themselves, too: `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`,
-  `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side` and `desktop-look`. `accents` has a line for each accent
+  `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look` and `app-accents`. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
   `preview` is the path of a [picture](../../assets/themes/THEMES.md#preview) of it, and `preview-version` is different when that has changed.
 - `settings:standard` is a `desktop-theme`, too, but with the flag `standard`, and without `theme`: it only has pictures of our own look,
@@ -190,10 +190,10 @@ apps and icons have their own. Two keys of the domain `appearance` can say somet
 
 | Key           | `auto`                                       | Otherwise                                        |
 |---------------|----------------------------------------------|--------------------------------------------------|
-| `app-accents` | `on` until someone chooses an accent color   | `on` or `off`                                    |
+| `app-accents` | `multicolor`, or what the theme recommends    | `multicolor` (`on` until someone chooses an accent color), `on` or `off` |
 | `icon-colors` | `own` until then, and `accent` with a color  | `own` for a green theme with colorful icons, for example, or `accent` |
 
-The app Settings only has the choice of a color, and “Colorful toolbar icons” if there is one. Other combinations are for the
+The app Settings has the choice of a color, “Colorful toolbar icons” if there is one, and “App accent colors” if there is none. Other combinations are for the
 config editor. The `appearance` object has what follows from all this, so nobody else has to know about `auto`. With `app-accents`, there is
 also a `palette` for each accent color of the theme, with the color in `for-accent`.
 

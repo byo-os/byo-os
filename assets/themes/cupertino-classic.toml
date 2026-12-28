@@ -11,6 +11,7 @@ window-buttons = "split"
 window-title = "center"
 window-signs = "boxes"
 sheet-look = "box"
+app-accents = "off"
 # With the frame above it, 22 px. That has to be higher than its two lines, or they would be on the title bar.
 titlebar-height = 19
 window-frame-top = 3

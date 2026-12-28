@@ -13,6 +13,7 @@ window-buttons = "split-minimize"
 window-title = "center"
 window-signs = "squares"
 sheet-look = "window"
+app-accents = "off"
 # 21 with its light and dark line, and a black one below that
 titlebar-height = 22
 window-button-width = 15
@@ -416,7 +417,6 @@ taskbar-button-attention = "bg-accent inside-fg-on-accent"
 start-button = "bg-control edge-[edge-light_edge-darker,control_edge-dark] inside-fg-normal"
 start-button-hover = "bg-control-hover"
 start-button-pressed = "bg-control-pressed edge-[edge-dark_edge-light,edge-darker_control]"
-sheet-title = "hidden"
 launcher = "bg-surface edge-[edge-light_edge-darker,control_edge-dark]"
 launcher-main = "pr-3 pb-3"
 launcher-item = "py-0.5 rounded-none"

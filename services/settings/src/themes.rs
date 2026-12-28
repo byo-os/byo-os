@@ -13,6 +13,9 @@ use toml_edit::{ImDocument, Item, TableLike, Value};
 use crate::colors::{self, Faces};
 use crate::images;
 
+/// Whether apps have accent colors of their own. It depends on more than the theme, see `settle_accents`.
+pub const APP_ACCENTS: &str = "app-accents";
+
 /// Larger files aren't themes.
 const MOST: u64 = 256 * 1024;
 
@@ -25,7 +28,8 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 34] = [
+const STRUCTURE: [(&str, &[&str]); 35] = [
+    (APP_ACCENTS, &["multicolor", "off"]),
     // Those that come with us. People can also choose others.
     ("icon-theme", &["Nudge", "NudgeFlat"]),
     ("symbol-theme", &["Nudge", "NudgeFlat", "NudgeMonochrome"]),
@@ -118,7 +122,8 @@ const FRAMES: [(&str, f64, f64); 16] = [
 
 /// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
 /// can ask what to do about them when someone chooses another theme.
-const CHOICES: [&str; 17] = [
+const CHOICES: [&str; 18] = [
+    APP_ACCENTS,
     "icon-theme",
     "symbol-theme",
     "window-buttons",
@@ -1134,7 +1139,7 @@ impl Theme {
     /// Change the props of `appearance`. What people have chosen themselves (`own`) counts more than how things
     /// are made here. Text size, contrast and so on are only theirs.
     pub fn apply(&self, props: &mut Vec<Prop>, own: &[String]) {
-        for prop in &self.structure {
+        for prop in self.structure.iter().filter(|p| p.key() != APP_ACCENTS) {
             if !own.iter().any(|key| key == prop.key()) {
                 // Something can be built in.
                 props.retain(|p| p.key() != prop.key());
@@ -1216,6 +1221,11 @@ impl Theme {
             .flatten()
             .any(|p| p.contains_key("accent"));
         has_own.then_some(true)
+    }
+
+    /// Whether it recommends that apps have the same accent color as everything else
+    pub fn has_one_accent(&self) -> bool {
+        byo_kit::props::get(&self.structure, APP_ACCENTS) == Some("off")
     }
 
     /// What is different with each of the accents, for apps that have one of their own: the palettes, and also skins and
@@ -1492,10 +1502,6 @@ fn is_shade(value: &str) -> bool {
 /// Whether a skin can have a class. Themes are only about how something looks: they can't hide it, put it somewhere
 /// else, or make it so small that nobody sees it. What permission prompts ask has to stay what they ask.
 fn is_fine(skin: &str, class: &str) -> bool {
-    // Nothing of an app may be hidden, but this is in the title bar, too.
-    if skin == "sheet-title" && class == "hidden" {
-        return true;
-    }
     // What is in it knows about that, so nothing is lost.
     if skin == "sidebar" && class == "pt-safe" {
         return true;
@@ -2211,6 +2217,19 @@ mod tests {
         assert!(
             red.contains(&val("for-accent", "#800000")) && red.contains(&val("line", "#808080"))
         );
+    }
+
+    #[test]
+    fn one_accent_for_all_apps() {
+        let read = |value: &str| Theme::read(&format!("[appearance]\napp-accents = \"{value}\"\n"));
+        let theme = read("off");
+        assert!(theme.has_one_accent() && !read("multicolor").has_one_accent());
+        // The settings hear about it. What counts has been decided by then.
+        assert!(theme.listed("x", "").1.contains(&val(APP_ACCENTS, "off")));
+        let mut props = vec![flag(APP_ACCENTS)];
+        theme.apply(&mut props, &[]);
+        assert!(props.contains(&flag(APP_ACCENTS)) && !props.contains(&val(APP_ACCENTS, "off")));
+        assert_eq!(read("on").mistakes.len(), 1);
     }
 
     #[test]

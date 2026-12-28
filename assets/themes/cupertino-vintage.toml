@@ -12,6 +12,7 @@ window-buttons = "split"
 window-title = "center"
 window-signs = "boxes"
 sheet-look = "box"
+app-accents = "off"
 # 18 between two black lines, one of which is that of the frame. The other line is the last but one of these.
 titlebar-height = 19
 window-frame-top = 2

@@ -6,7 +6,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
 use crate::devices;
-use crate::matching::{self, SYMBOLS};
+use crate::matching::{self, APP_ACCENTS, SYMBOLS};
 use crate::parts::{card, ring, row, select, slider, swatch, switch, wide_row};
 use crate::settings::Settings;
 use crate::themes::{Themes, accents};
@@ -149,6 +149,15 @@ pub static MADE: [Made; 5] = [
     ),
 ];
 
+/// Whether nobody has chosen one color for everything. `own` is the ID of one that a theme has.
+pub fn is_multicolor(theme: Option<&[Prop]>, accent: &str, own: &str) -> bool {
+    let accents = theme.map(accents).unwrap_or_default();
+    match theme.is_some_and(|t| has(t, "accent")) {
+        _ if !accents.is_empty() => accents.iter().all(|a| a[0] != own),
+        has_accent => !has_accent && accent == ACCENTS[0].0,
+    }
+}
+
 /// `theme` is the one that is on, if any.
 fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     for (name, label, values) in &MADE {
@@ -209,11 +218,7 @@ pub fn draw(
         let color = ACCENTS.iter().find(|(a, _)| *a == accent);
         let color = color.map_or(accent, |(_, color)| color);
         let chosen = own.iter().position(|a| a[0] == get("theme-accent"));
-        let is_multicolor = match (own.is_empty(), has_accent) {
-            (true, false) => accent == ACCENTS[0].0,
-            (true, true) => false,
-            _ => chosen.is_none(),
-        };
+        let is_multicolor = is_multicolor(theme, accent, get("theme-accent"));
         let note = match chosen.map(|i| own[i]) {
             Some([_, _, color]) => color.to_owned(),
             None if !own.is_empty() => ACCENTS[0].1.to_owned(),
@@ -250,6 +255,16 @@ pub fn draw(
                 }
             });
         });
+        // With an accent color, all have that one.
+        if is_multicolor && settings.chosen("appearance-app-accents") != Some("on") {
+            let options = matching::values(APP_ACCENTS).iter();
+            let options = options.map(|(id, name)| format!("{id}={name}"));
+            let options = options.collect::<Vec<_>>().join("\n");
+            row("app-accents-r", "App accent colors", "", page, |page| {
+                let chosen = matching::effective(APP_ACCENTS, theme, settings);
+                select(APP_ACCENTS, &options, chosen, page);
+            });
+        }
         if !icons.is_empty() {
             let options = icons.iter().map(|(id, name)| format!("{id}={name}"));
             let options = options.collect::<Vec<_>>().join("\n");
@@ -334,7 +349,7 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             let value = (value * 10.0).round() / 10.0;
             Some(val("text-scale", value.to_string()))
         }
-        ("change", "icon-theme" | SYMBOLS) => Some(val(id, value)),
+        ("change", "icon-theme" | SYMBOLS | APP_ACCENTS) => Some(val(id, value)),
         ("change", name) if MADE.iter().any(|(n, ..)| *n == name) => Some(val(name, value)),
         ("change", "icon-colors") => Some(match is_checked {
             true => val("icon-colors", "own"),
