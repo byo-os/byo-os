@@ -24,7 +24,9 @@ use define::{Bars, Item};
 use keys::Keys;
 use standard::Standard;
 
-const OBSERVED: [&str; 11] = [
+const OBSERVED: [&str; 12] = [
+    // Whether this is a phone
+    "appearance",
     "key-bindings",
     "console",
     "window-info",
@@ -664,6 +666,8 @@ impl Menus {
             listed.push(window);
         }
         let props = [val("standard", "window"), val("label", "Window")];
+        let looks = self.tree.objects_of_type("appearance");
+        let is_phone = looks.iter().any(|a| text(a, "device") == "phone");
         menu("window", &props, &mut |page| {
             let mode = text(window, "mode");
             let (is_full, is_max) = (mode == "fullscreen", mode == "maximized");
@@ -673,50 +677,53 @@ impl Menus {
                 props
             };
             let shows = |keys| [val("shortcut", keys)];
-            let minimize = tell("minimize");
-            making.item(page, "window-min", "Minimize", &keys("Super+M"), minimize);
-            let zoom = tell("zoom");
-            making.item(page, "window-max", "Zoom", &on(is_max), zoom);
-            let fill = tell("maximize").filter(|_| !is_max);
-            let shortcut = shows("Control+Alt+Enter");
-            making.item(page, "window-fill", "Fill", &shortcut, fill);
-            let center = tell("tile to=center");
-            let shortcut = shows("Control+Alt+C");
-            making.item(page, "window-center", "Center", &shortcut, center);
-            let label = [val("label", "Move & Resize")];
-            page.put_with("menu-item", "window-tile", &label, |page| {
-                for (i, (to, label, keys)) in TILES.iter().enumerate() {
-                    if to.is_empty() {
-                        Making::line(page, &format!("window-tile-line{i}"));
-                        continue;
+            // On a phone, they are all as large as the screen.
+            if !is_phone {
+                let minimize = tell("minimize");
+                making.item(page, "window-min", "Minimize", &keys("Super+M"), minimize);
+                let zoom = tell("zoom");
+                making.item(page, "window-max", "Zoom", &on(is_max), zoom);
+                let fill = tell("maximize").filter(|_| !is_max);
+                let shortcut = shows("Control+Alt+Enter");
+                making.item(page, "window-fill", "Fill", &shortcut, fill);
+                let center = tell("tile to=center");
+                let shortcut = shows("Control+Alt+C");
+                making.item(page, "window-center", "Center", &shortcut, center);
+                let label = [val("label", "Move & Resize")];
+                page.put_with("menu-item", "window-tile", &label, |page| {
+                    for (i, (to, label, keys)) in TILES.iter().enumerate() {
+                        if to.is_empty() {
+                            Making::line(page, &format!("window-tile-line{i}"));
+                            continue;
+                        }
+                        let mut props = Vec::new();
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend((mode == *to).then(|| flag("checked")));
+                        let does = tell(&format!("tile to={to}"));
+                        making.item(page, &format!("window-tile-{to}"), label, &props, does);
                     }
-                    let mut props = Vec::new();
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend((mode == *to).then(|| flag("checked")));
-                    let does = tell(&format!("tile to={to}"));
-                    making.item(page, &format!("window-tile-{to}"), label, &props, does);
-                }
-                Making::line(page, "window-restore-line");
-                let restore = tell("unmaximize").filter(|_| !matches!(mode, "" | "floating"));
-                let shortcut = shows("Control+Alt+Backspace");
-                making.item(
-                    page,
-                    "window-restore",
-                    "Return to Previous Size",
-                    &shortcut,
-                    restore,
-                );
-            });
-            let mut props = on(is_full);
-            props.extend(keys("Control+Super+F"));
-            let full = tell(if is_full {
-                "unfullscreen"
-            } else {
-                "fullscreen"
-            });
-            making.item(page, "window-full", "Full Screen", &props, full);
-            making.spaces(page, &spaces);
-            making.screens(page, &self.tree.objects_of_type("screen"));
+                    Making::line(page, "window-restore-line");
+                    let restore = tell("unmaximize").filter(|_| !matches!(mode, "" | "floating"));
+                    let shortcut = shows("Control+Alt+Backspace");
+                    making.item(
+                        page,
+                        "window-restore",
+                        "Return to Previous Size",
+                        &shortcut,
+                        restore,
+                    );
+                });
+                let mut props = on(is_full);
+                props.extend(keys("Control+Super+F"));
+                let full = tell(if is_full {
+                    "unfullscreen"
+                } else {
+                    "fullscreen"
+                });
+                making.item(page, "window-full", "Full Screen", &props, full);
+                making.spaces(page, &spaces);
+                making.screens(page, &self.tree.objects_of_type("screen"));
+            }
             making.item(page, "window-close", "Close", &[], tell("close"));
             making.tabs(page, &standard);
             making.rest_of_window(page, &standard);

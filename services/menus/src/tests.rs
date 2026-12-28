@@ -262,6 +262,16 @@ fn apps_add_to_edit() {
 }
 
 #[test]
+fn windows_of_a_phone_have_one_place() {
+    let mut t = start("phone");
+    let out = t.send(&format!("{APP} +appearance s:look"));
+    has(&out, "+menu-item window-max ");
+    let out = t.send("@appearance s:look device=phone");
+    has(&out, "+menu-item window-close ");
+    assert!(!out.contains("+menu-item window-max"), "{out}");
+}
+
+#[test]
 fn window_knows_spaces_and_tabs() {
     let mut t = start("window");
     let out = t.send(&format!(
