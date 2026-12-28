@@ -18,6 +18,28 @@ pub fn below_toolbar() -> [Prop; 3] {
     ]
 }
 
+/// The props of what fills a window with its content next to each other (`row`) or below each other (`col`), and gets
+/// these events
+pub fn window(direction: &str, events: &str) -> [Prop; 3] {
+    let class = format!(
+        "relative w-full h-full flex-{direction} skin-window-content rounded-concentric overflow-clip"
+    );
+    [
+        val("class", class),
+        val("events", events),
+        flag("focusable"),
+    ]
+}
+
+/// The props of what fills a sheet, and gets these events
+pub fn sheet(events: &str) -> [Prop; 3] {
+    [
+        val("class", SHEET),
+        val("events", events),
+        flag("focusable"),
+    ]
+}
+
 /// What is in a sheet or dialog that apps draw themselves: the heading, the text, and the buttons at the end
 pub const SHEET: &str =
     "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";

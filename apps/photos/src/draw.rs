@@ -172,14 +172,7 @@ pub fn window(page: &mut Page) {
         val("decorations", "overlay"),
         val("bar-height", "toolbar"),
     ];
-    let body = [
-        val(
-            "class",
-            "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip",
-        ),
-        val("events", "keydown,resize"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::window("col", "keydown,resize");
     let rest = [
         val("class", "relative w-full flex-1 min-h-0 flex-col"),
         // The toolbar is below the buttons of the window already.

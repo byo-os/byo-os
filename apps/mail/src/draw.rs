@@ -1348,12 +1348,7 @@ pub fn sheet_window(
         val("width", width.to_string()),
         val("height", height.to_string()),
     ];
-    let class = byo_kit::page::SHEET;
-    let body = [
-        val("class", class),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::sheet("keydown");
     page.put_with("app-window", id, &window, |page| {
         page.put_with("view", &format!("{id}-body"), &body, inside);
     });

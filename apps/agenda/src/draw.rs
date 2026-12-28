@@ -95,13 +95,7 @@ pub fn window(page: &mut Page) {
         val("min-height", "360"),
     ];
     page.put_with("app-window", "w", &window, |page| {
-        let class =
-            "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
-        let props = [
-            val("class", class),
-            val("events", "keydown,resize"),
-            flag("focusable"),
-        ];
+        let props = byo_kit::page::window("row", "keydown,resize");
         page.put_with("view", "body", &props, |page| {
             split::split(page, APP, 272, |_| (), |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {

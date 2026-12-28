@@ -364,12 +364,7 @@ fn window(title: &str, height: u32, page: &mut Page) {
         val("width", "540"),
         val("height", height.to_string()),
     ];
-    let class = byo_kit::page::SHEET;
-    let body = [
-        val("class", class),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::sheet("keydown");
     page.put_with("app-window", "sheet", &window, |page| {
         page.put("view", "sheet-body", &body);
     });

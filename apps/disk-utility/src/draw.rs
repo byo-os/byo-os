@@ -69,13 +69,7 @@ pub fn window(page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "380"),
     ];
-    let class =
-        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
-    let body = [
-        val("class", class),
-        val("events", "keydown,resize"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::window("row", "keydown,resize");
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
@@ -666,12 +660,7 @@ pub fn sheet(kind: &Kind, page: &mut Page) {
         val("width", "460"),
         val("height", height),
     ];
-    let class = byo_kit::page::SHEET;
-    let body = [
-        val("class", class),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::sheet("keydown");
     page.put_with("app-window", "sheet", &window, |page| {
         page.put("view", "sheet-body", &body);
     });

@@ -492,12 +492,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
         val("height", size.1.to_string()),
     ];
     page.put_with("app-window", "sheet", &window, |page| {
-        let class = byo_kit::page::SHEET;
-        let body = [
-            val("class", class),
-            val("events", "keydown"),
-            flag("focusable"),
-        ];
+        let body = byo_kit::page::sheet("keydown");
         page.put_with("view", "sheet-body", &body, inside);
     });
 }

@@ -129,13 +129,7 @@ pub fn window(page: &mut Page) {
         val("min-width", "380"),
         val("min-height", "380"),
     ];
-    let class =
-        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
-    let body = [
-        val("class", class),
-        val("events", "keydown,resize"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::window("row", "keydown,resize");
     // The right button of the pointer shows a menu.
     let with_menu = [
         val("class", "w-full flex-1 min-h-0 flex-col"),

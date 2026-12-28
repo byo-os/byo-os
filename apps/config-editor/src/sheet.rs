@@ -186,12 +186,7 @@ impl Sheet {
             flag("modal"),
         ];
         page.put_with("app-window", "sheet", &window, |page| {
-            let class = byo_kit::page::SHEET;
-            let body = [
-                val("class", class),
-                val("events", "keydown"),
-                flag("focusable"),
-            ];
+            let body = byo_kit::page::sheet("keydown");
             page.put_with("view", "sheet-body", &body, |_| ());
         });
     }

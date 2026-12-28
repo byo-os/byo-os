@@ -1595,11 +1595,7 @@ pub fn sheet(page: &mut Page) {
         val("height", SHEET.1.to_string()),
     ];
     page.put_with("app-window", "sheet", &window, |page| {
-        let body = [
-            val("class", byo_kit::page::SHEET),
-            val("events", "keydown"),
-            flag("focusable"),
-        ];
+        let body = byo_kit::page::sheet("keydown");
         page.put_with("view", "sheet-body", &body, |page| {
             let class = byo_kit::page::SHEET_TITLE;
             page.text("sheet-title", "Export", class);

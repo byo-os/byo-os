@@ -80,13 +80,7 @@ pub fn window(path: &Path, title: &str, page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "360"),
     ]);
-    let class =
-        "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
-    let body = [
-        val("class", class),
-        val("events", "keydown,resize"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::window("row", "keydown,resize");
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {

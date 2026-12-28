@@ -423,12 +423,7 @@ pub fn adding(page: &mut Page) {
         flag("sheet"),
         flag("modal"),
     ];
-    let class = byo_kit::page::SHEET;
-    let body = [
-        val("class", class),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::sheet("keydown");
     page.put_with("app-window", "add", &window, |page| {
         page.put_with("view", "add-body", &body, |page| {
             page.text("add-title", "Add Computer", byo_kit::page::SHEET_TITLE);
@@ -484,11 +479,7 @@ pub fn log(details: &str, page: &mut Page) {
         flag("sheet"),
         flag("modal"),
     ];
-    let body = [
-        val("class", byo_kit::page::SHEET),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::sheet("keydown");
     page.put_with("app-window", "log", &window, |page| {
         page.put_with("view", "log-body", &body, |page| {
             let class = byo_kit::page::SHEET_TITLE;

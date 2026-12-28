@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_feeds::{Ask, Found, Link, Outline, Problem, address};
 use byo_kit::form;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, SHEET, SHEET_TITLE, shorten};
+use byo_kit::page::{Page, SHEET_TITLE, shorten};
 use byo_kit::props::{get, has};
 use byo_kit::web::Fetch;
 
@@ -53,11 +53,7 @@ impl Adding {
             flag("sheet"),
             flag("modal"),
         ];
-        let body = [
-            val("class", SHEET),
-            val("events", "keydown"),
-            flag("focusable"),
-        ];
+        let body = byo_kit::page::sheet("keydown");
         page.put_with("app-window", WINDOW, &window, |page| {
             page.put_with("view", BODY, &body, |page| {
                 page.text("add-title", "Add a feed", SHEET_TITLE);

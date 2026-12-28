@@ -82,13 +82,7 @@ pub fn window(page: &mut Page) {
         val("min-width", "360"),
         val("min-height", "300"),
     ];
-    let class =
-        "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
-    let body = [
-        val("class", class),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::window("col", "keydown");
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
@@ -347,12 +341,7 @@ pub fn sheet(draft: &Draft, page: &mut Page) {
         val("width", "480"),
         val("height", "470"),
     ];
-    let class = byo_kit::page::SHEET;
-    let body = [
-        val("class", class),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
+    let body = byo_kit::page::sheet("keydown");
     page.put_with("app-window", "sheet", &window, |page| {
         page.put_with("view", "sheet-body", &body, |page| {
             page.text("sheet-title", title, byo_kit::page::SHEET_TITLE);
