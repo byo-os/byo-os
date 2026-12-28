@@ -664,7 +664,12 @@ impl Service {
     }
 
     fn focus(&mut self, target: &str) {
-        let Some(session) = self.session.as_mut().filter(|s| !s.is_ending) else {
+        if let Some(session) = self.session.as_mut().filter(|s| s.is_ending) {
+            // For what is said if someone goes on, as nobody says it again then
+            session.target = Some(target.to_owned());
+            return;
+        }
+        let Some(session) = &mut self.session else {
             return;
         };
         if session.target.as_deref() != Some(target) {
@@ -775,8 +780,17 @@ impl Service {
         let Some(session) = &mut self.session else {
             return;
         };
-        let (Some(target), Ok(with)) = (&session.target, with) else {
+        let Some(target) = &session.target else {
             return;
+        };
+        let with = match with {
+            Ok(with) => with,
+            // It was removed, or isn't allowed any more.
+            Err(missing) => {
+                let seat = session.seat.clone();
+                self.finish();
+                return self.get(missing, &seat, true);
+            }
         };
         let index = self.index;
         self.index += 1;
@@ -1796,5 +1810,17 @@ mod tests {
         assert_eq!(command("New line.", "de"), None);
         assert_eq!(recognizer_language("pt-BR"), "pt");
         assert_eq!(recognizer_language("tlh"), "auto");
+    }
+
+    #[test]
+    fn another_field_while_the_last_words_are_written() {
+        let mut t = Test::listening();
+        t.talk(1000);
+        t.send("!activate 0 start seat=c:s");
+        assert!(!t.0.is_listening());
+        t.send("!blur 0 voice target=app:f !focus 1 voice target=app:g");
+        t.did();
+        t.send("!activate 1 start seat=c:s");
+        assert_eq!(t.did(), ["listen 2"]);
     }
 }

@@ -1383,6 +1383,10 @@ impl Maps {
         // What was looked for may be for another one now.
         self.results = None;
         self.asks_end = None;
+        if matches!(self.asked, Some((_, Asked::Search(Some(_))))) {
+            self.asked = None;
+            self.note.clear();
+        }
         match self.stops() == old {
             true => self.draw(),
             false => self.find_route(),

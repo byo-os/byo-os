@@ -1006,3 +1006,14 @@ fn the_panel_on_a_phone() {
     t.maps.open("geo:41.15,-8.61");
     assert!(!t.maps.is_low());
 }
+
+#[test]
+fn a_search_ends_if_the_places_change() {
+    let mut t = Test::open();
+    t.maps.open("geo:41.15,-8.61");
+    t.send("!press 0 side-to");
+    t.send("!change 0 stop-0 value=Lisboa entered");
+    t.send("!press 1 side-add-stop");
+    let out = t.answer(TOWNS);
+    assert!(!out.contains("count=2"), "{out}");
+}

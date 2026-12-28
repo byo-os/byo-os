@@ -60,7 +60,9 @@ fn query(text: &str, folder: Option<&PathBuf>, most: usize) -> Option<String> {
     }
     let within = folder.map(|folder| {
         let start = uri::of_paths(&[folder]);
-        format!(" . FILTER(STRSTARTS(STR(?u), {}))", quote(start.trim()))
+        // Not those next to it whose names begin the same
+        let start = format!("{}/", start.trim().trim_end_matches('/'));
+        format!(" . FILTER(STRSTARTS(STR(?u), {}))", quote(&start))
     });
     Some(format!(
         "SELECT ?u fts:snippet(?c, '', '', '…', 12) {{ GRAPH ?g {{ ?c fts:match {} ; \
@@ -166,7 +168,7 @@ mod tests {
         let query = query("it's a\" OR x}", Some(&"/home/a b".into()), 5).unwrap();
         assert!(query.contains("fts:match 'it* s* a* or* x*' ;"), "{query}");
         assert!(
-            query.contains("STRSTARTS(STR(?u), 'file:///home/a%20b')"),
+            query.contains("STRSTARTS(STR(?u), 'file:///home/a%20b/')"),
             "{query}"
         );
         assert_eq!(super::query(" -! ", None, 5), None);
