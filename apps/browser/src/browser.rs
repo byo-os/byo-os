@@ -1046,7 +1046,7 @@ impl Browser {
                 {
                     let is_marked = self.places.is_marked(&mark.url);
                     let icon = if is_marked {
-                        "sf:star.fill fd:starred"
+                        "sf:bookmark.fill fd:starred"
                     } else {
                         "sf:clock fd:document-open-recent"
                     };

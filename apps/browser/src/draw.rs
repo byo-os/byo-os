@@ -583,12 +583,16 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         });
     });
     let is_marked = browser.places.is_marked(&tab.url);
-    // A star until there is a ribbon. The symbol `bookmark` is one of paper, and looks the same for both.
     let mark = match is_marked {
-        true => alone("mark", "sf:star.fill fd:starred", "Remove Bookmark", false),
+        true => alone(
+            "mark",
+            "sf:bookmark.fill fd:starred",
+            "Remove Bookmark",
+            false,
+        ),
         false => alone(
             "mark",
-            "sf:star fd:non-starred",
+            "sf:bookmark fd:non-starred",
             "Bookmark",
             tab.is_ours() || address::is_blank(&tab.url),
         ),
