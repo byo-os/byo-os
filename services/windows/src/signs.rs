@@ -261,13 +261,13 @@ fn in_wedge(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke> 
 }
 
 impl Stroke {
-    fn props(self, shift: f64, class: &str) -> Vec<Prop> {
+    fn props(self, from: (f64, f64), class: &str) -> Vec<Prop> {
         // Edges are only smooth within a view, so one that is turned has a transparent border.
         let (around, border) = match self.turn {
             0 => (0.0, ""),
             _ => (1.0, "border border-transparent"),
         };
-        let (x, y) = (self.at.0 + shift - around, self.at.1 + shift - around);
+        let (x, y) = (self.at.0 + from.0 - around, self.at.1 + from.1 - around);
         let mut props = vec![Prop::val("class", format!("absolute {border} {class}"))];
         for (name, value) in [
             ("left", x.floor()),
@@ -414,8 +414,12 @@ impl Window {
                     false => "",
                 };
                 let class = format!("shrink-0 skin-window-menu-sign{inactive}");
-                return em.upsert("view", &part("sign"), &[Prop::val("class", class)]);
+                em.upsert("view", &part("sign"), &[Prop::val("class", class)])?;
             }
+            Ok(())
+        };
+        // They are on top of it, as its border would move them otherwise.
+        let draw_strokes = |em: &mut Emitter<W>| {
             let strokes = signs.strokes(button, self.mode == Mode::Floating, (w, h));
             let count = match (signs, button) {
                 (Signs::Squares | Signs::Arrows, "maximize") => 8,
@@ -439,8 +443,10 @@ impl Window {
             };
             for i in 0..count {
                 let props = match strokes.get(i) {
-                    Some(stroke) if stroke.is_line => stroke.props(shift, line),
-                    Some(stroke) => stroke.props(shift, color),
+                    Some(stroke) if stroke.is_line => {
+                        stroke.props((x + shift, along + shift), line)
+                    }
+                    Some(stroke) => stroke.props((x + shift, along + shift), color),
                     None => vec![Prop::val("class", "hidden")],
                 };
                 em.upsert("view", &part(&format!("sign{i}")), &props)?;
@@ -448,7 +454,11 @@ impl Window {
             Ok(())
         };
         em.upsert_with("view", &part(""), &area, |em| {
-            em.upsert_with("view", &part("face"), &face, draw_face)
+            em.upsert_with("view", &part("face"), &face, draw_face)?;
+            match button {
+                "menu" => Ok(()),
+                _ => draw_strokes(em),
+            }
         })
     }
 }

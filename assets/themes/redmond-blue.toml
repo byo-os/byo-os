@@ -11,6 +11,8 @@ desktop-look = "own"
 titlebars = "always"
 window-buttons = "right"
 window-title = "left"
+# The shading goes up to the edge of the window.
+titlebar-shape = "wide"
 window-signs = "squares"
 sheet-look = "window"
 dock-look = "taskbar"
@@ -47,7 +49,7 @@ field = "#ffffff"
 tooltip = "#ffffe1"
 on-tooltip = "#000000"
 titlebar = "#0053ee"
-titlebar-end = "#0066ff"
+titlebar-end = "#2a70fe"
 titlebar-inactive = "#7a96df"
 titlebar-inactive-end = "#9db9eb"
 on-titlebar = "#ffffff"
@@ -137,12 +139,12 @@ font-size = 11
 # The title bar goes with them.
 [accents]
 royal = { name = "Royal" }
-olive = { name = "Olive", accent = "#5f7a2e", titlebar = "#6f8a3a", titlebar-end = "#6f8a3a" }
-silver = { name = "Silver", accent = "#5a5f86", titlebar = "#8a8eb0", titlebar-end = "#8a8eb0", on-titlebar = "#0e1010" }
-teal = { name = "Teal", accent = "#0f6f76", titlebar = "#127c84", titlebar-end = "#127c84" }
-wine = { name = "Wine", accent = "#8a2440", titlebar = "#9a2a48", titlebar-end = "#9a2a48" }
-plum = { name = "Plum", accent = "#6a3a94", titlebar = "#7746a4", titlebar-end = "#7746a4" }
-coal = { name = "Coal", accent = "#3f4650", titlebar = "#4d5561", titlebar-end = "#4d5561" }
+olive = { name = "Olive", accent = "#5f7a2e", titlebar = "#6f8a3a", titlebar-end = "#7e9c43", titlebar-inactive = "#a4b48c" }
+silver = { name = "Silver", accent = "#5a5f86", titlebar = "#8a8eb0", titlebar-end = "#a0a5cc", on-titlebar = "#0e1010", titlebar-inactive = "#babccf", on-titlebar-inactive = "#5a5c6e" }
+teal = { name = "Teal", accent = "#0f6f76", titlebar = "#127c84", titlebar-end = "#1d949e", titlebar-inactive = "#7aa3a7" }
+wine = { name = "Wine", accent = "#8a2440", titlebar = "#9a2a48", titlebar-end = "#ba395a", titlebar-inactive = "#ae737c" }
+plum = { name = "Plum", accent = "#6a3a94", titlebar = "#7746a4", titlebar-end = "#9058c4", titlebar-inactive = "#9a82b4" }
+coal = { name = "Coal", accent = "#3f4650", titlebar = "#4d5561", titlebar-end = "#616a78", titlebar-inactive = "#7c8087" }
 
 [colors]
 standard = { name = "Standard" }
@@ -408,11 +410,13 @@ launcher-item-selected = "bg-accent inside-fg-on-accent"
 # Windows
 window = "bg-transparent"
 window-content = "bg-surface"
-window-frame = "rounded-t-window border-titlebar-inactive"
-window-frame-active = "border-titlebar"
+window-frame = "rounded-t-window border-titlebar-inactive edge-[#00000038_#00000050,#0000001c_#00000034,#ffffff14_#00000014]"
+window-frame-active = "border-titlebar edge-[#0000006c_#00000098,#00000030_#00000060,#ffffff1c_#00000028]"
 window-frame-box = "border-titlebar"
-titlebar = "rounded-t-[4px] bg-[linear-gradient(to_bottom,titlebar-inactive-end_0%,titlebar-inactive_12%,titlebar-inactive_60%,titlebar-inactive-end_100%)]"
-titlebar-active = "bg-[linear-gradient(to_bottom,titlebar-end_0%,titlebar_12%,titlebar_40%,titlebar-end_90%,titlebar_100%)]"
+titlebar = "bg-titlebar-inactive bg-[linear-gradient(to_bottom,#ffffff1a_0%,#ffffff3d_4%,#ffffff30_8%,#ffffff0d_12%,#ffffff00_17%),linear-gradient(to_bottom,#00000000_0%,#00000000_18%,#00000006_28%,#00000006_45%,#00000000_58%,#00000000_90%,#00000022_97%,#00000029_100%),linear-gradient(to_bottom,#ffffff20_0%,#ffffff20_10%,#ffffff00_22%,#ffffff00_50%,#ffffff20_80%,#ffffff20_89%,#ffffff00_95%,#ffffff00_100%)]"
+titlebar-active = "bg-titlebar bg-[linear-gradient(to_bottom,#ffffff20_0%,#ffffff4c_4%,#ffffff3c_8%,#ffffff10_12%,#ffffff00_17%),linear-gradient(to_bottom,#00000000_0%,#00000000_18%,#0000000a_28%,#0000000a_45%,#00000000_58%,#00000000_90%,#00000038_97%,#00000044_100%),linear-gradient(to_bottom,titlebar-end_0%,titlebar-end_10%,titlebar_22%,titlebar_50%,titlebar-end_80%,titlebar-end_89%,titlebar_95%,titlebar_100%)]"
+titlebar-wide = "rounded-t-window edge-[#00000024_#00000024] bg-[linear-gradient(to_right,#0000003a_0px,#0000001f_1.5px,#0000000e_3px,#00000000_6px),linear-gradient(to_left,#00000052_0px,#0000003a_1.5px,#00000029_3px,#00000013_6px,#00000000_11px),radial-gradient(circle_18px_at_0%_0%,titlebar-inactive_30%,transparent_100%),radial-gradient(circle_18px_at_100%_0%,titlebar-inactive_30%,transparent_100%),linear-gradient(to_bottom,#ffffff1a_0%,#ffffff3d_4%,#ffffff30_8%,#ffffff0d_12%,#ffffff00_17%),linear-gradient(to_bottom,#00000000_0%,#00000000_18%,#00000006_28%,#00000006_45%,#00000000_58%,#00000000_90%,#00000022_97%,#00000029_100%),linear-gradient(to_bottom,#ffffff20_0%,#ffffff20_10%,#ffffff00_22%,#ffffff00_50%,#ffffff20_80%,#ffffff20_89%,#ffffff00_95%,#ffffff00_100%)]"
+titlebar-wide-active = "edge-[#0000002c_#0000002c] bg-[linear-gradient(to_right,#00000060_0px,#00000034_1.5px,#00000018_3px,#00000000_6px),linear-gradient(to_left,#00000088_0px,#00000060_1.5px,#00000044_3px,#00000020_6px,#00000000_11px),radial-gradient(circle_18px_at_0%_0%,titlebar_30%,transparent_100%),radial-gradient(circle_18px_at_100%_0%,titlebar_30%,transparent_100%),linear-gradient(to_bottom,#ffffff20_0%,#ffffff4c_4%,#ffffff3c_8%,#ffffff10_12%,#ffffff00_17%),linear-gradient(to_bottom,#00000000_0%,#00000000_18%,#0000000a_28%,#0000000a_45%,#00000000_58%,#00000000_90%,#00000038_97%,#00000044_100%),linear-gradient(to_bottom,titlebar-end_0%,titlebar-end_10%,titlebar_22%,titlebar_50%,titlebar-end_80%,titlebar-end_89%,titlebar_95%,titlebar_100%)]"
 titlebar-text = "text-sm font-bold text-on-titlebar-inactive"
 titlebar-text-active = "text-on-titlebar text-shadow-[1px_1px_0_#0f1089]"
 window-button = "rounded-[3px] border border-white bg-linear-to-br from-accent-light to-accent-pressed"
@@ -481,8 +485,6 @@ button-pressed = 4
 button-primary = 4
 button-primary-hover = 4
 button-primary-pressed = 4
-titlebar-active = "6 6 4 6"
-titlebar = "6 6 4 6"
 window-button = 4
 window-button-inactive = 4
 window-button-hover = 4

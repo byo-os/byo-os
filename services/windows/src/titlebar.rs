@@ -134,8 +134,42 @@ impl Window {
         }
     }
 
+    /// Whether there is something behind the title bar that also covers the frame next to it and above it
+    fn has_wide_back(&self) -> bool {
+        let is_wide = self.look.shape == BarShape::Wide && !self.is_box();
+        is_wide && self.has_frame() && self.bar() > 0.0 && self.mode == Mode::Floating
+    }
+
+    /// That is in the view of the frame, so it is there and below the title when that is.
+    fn wide_back(&self) -> Option<[Prop; 2]> {
+        let (width, top) = self.look.frame();
+        let shown = match (self.has_wide_back(), self.looks_active()) {
+            (false, _) => "hidden",
+            (_, true) => {
+                "skin-titlebar skin-titlebar-active skin-titlebar-wide skin-titlebar-wide-active"
+            }
+            (_, false) => "skin-titlebar skin-titlebar-wide",
+        };
+        let class = format!("absolute left-[-{width}px] right-[-{width}px] top-[-{top}px] {shown}");
+        let height = length("height", self.drawn_bar() + top);
+        (self.look.shape == BarShape::Wide).then(|| [Prop::val("class", class), height])
+    }
+
+    /// The frame with that in it
+    pub fn expand_line<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let line = format!("{}-line", self.prefix);
+        em.upsert_with("view", &line, &self.line_props(), |em| {
+            match self.wide_back() {
+                Some(back) => em.upsert("view", &format!("{}-wide", self.prefix), &back),
+                None => Ok(()),
+            }
+        })
+    }
+
     fn bar_class(&self) -> String {
         let look = match self.looks_active() {
+            // It is behind it, and larger.
+            _ if self.has_wide_back() => "",
             true => "skin-titlebar skin-titlebar-active",
             false => "skin-titlebar",
         };
@@ -379,6 +413,9 @@ impl Window {
             // There is no frame below it if the window fills the screen.
             let height = [length("height", self.drawn_bar())];
             em.patch("view", &part("bar"), &height)?;
+        }
+        if let Some(back) = self.wide_back() {
+            em.patch("view", &part("wide"), &back)?;
         }
         if let Some(class) = self.bubble() {
             em.patch("view", &part("bubble"), &[class])?;

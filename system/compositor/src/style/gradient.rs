@@ -375,8 +375,10 @@ fn place(words: &[&str]) -> (f32, f32) {
             "bottom" => y = 100.0,
             "center" => has_x = true,
             _ => {
-                let Some(Val::Percent(at)) = parse_val(word) else {
-                    break;
+                let at = match parse_val(word) {
+                    Some(Val::Percent(at)) => at,
+                    Some(Val::Px(0.0)) => 0.0,
+                    _ => break,
                 };
                 *(if has_x { &mut y } else { &mut x }) = at;
                 has_x = true;

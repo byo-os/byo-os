@@ -30,7 +30,7 @@ const STRUCTURE: [(&str, &[&str]); 34] = [
     ("icon-theme", &["Nudge", "NudgeFlat"]),
     ("symbol-theme", &["Nudge", "NudgeFlat", "NudgeMonochrome"]),
     ("titlebars", &["auto", "always"]),
-    ("titlebar-shape", &["bar", "tab", "bubble"]),
+    ("titlebar-shape", &["bar", "wide", "tab", "bubble"]),
     (
         "window-buttons",
         &[

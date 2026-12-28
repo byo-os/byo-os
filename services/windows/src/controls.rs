@@ -154,6 +154,8 @@ pub enum BarShape {
     Tab,
     /// The title is in something that is higher than the bar, and sticks out of it.
     Bubble,
+    /// It goes across the frame, up to the edge of the window. The frame only begins below it.
+    Wide,
 }
 
 /// Where the menus of an app are shown
@@ -448,6 +450,7 @@ impl Look {
             shape: match value("titlebar-shape") {
                 "tab" if signs.has_frame() => BarShape::Tab,
                 "bubble" if signs.has_frame() => BarShape::Bubble,
+                "wide" if signs.has_frame() => BarShape::Wide,
                 _ => BarShape::Bar,
             },
             menus,

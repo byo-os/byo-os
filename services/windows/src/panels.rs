@@ -464,7 +464,7 @@ impl Panel {
                 self.frame
                     .put_content(em, &[Prop::val("class", class)], is_answer)?;
                 if self.has_frame() {
-                    em.upsert("view", &self.part("line"), &self.frame.line_props())?;
+                    self.frame.expand_line(em)?;
                     em.upsert("view", &self.part("inner"), &self.frame.inner_props())?;
                 }
                 Ok(())

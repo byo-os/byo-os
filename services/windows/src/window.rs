@@ -1537,7 +1537,7 @@ impl Window {
                 true => em.upsert_with("view", &part("mask"), &self.mask_props(), draw_content)?,
                 false => draw_content(em)?,
             }
-            em.upsert("view", &part("line"), &self.line_props())?;
+            self.expand_line(em)?;
             em.upsert("view", &part("inner"), &self.inner_props())?;
             self.draw_marks(em)?;
             match self.controls_in() {

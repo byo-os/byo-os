@@ -1892,10 +1892,10 @@ fn flat_buttons_need_no_frame() {
     }
     // What is pressed stays where it is.
     let out = t.pointer("pointerenter", "app_-a-close", 0, 0);
-    has(&out, "left=8 top=14 width=16 height=4");
+    has(&out, "left=10 top=18 width=16 height=4");
     let out = t.pointer("pointerdown", "app_-a-close", 0, 0);
     has(&out, "skin-window-button-close-pressed");
-    has(&out, "left=8 top=14 width=16 height=4");
+    has(&out, "left=10 top=18 width=16 height=4");
     let out = t.open("s", "width=200 height=100 parent=a sheet");
     assert!(!out.contains("app_-s-menusign"), "{out}");
 }
@@ -2751,6 +2751,35 @@ fn titles_that_stick_out() {
 }
 
 #[test]
+fn title_bars_across_the_frame() {
+    let mut t = Test::new();
+    let sizes = "window-frame-width=4 window-frame-top=2 titlebar-height=28";
+    t.send(&format!(
+        "+appearance settings:look {SQUARES} titlebar-shape=wide {sizes}"
+    ));
+    let out = t.open("a", "width=400 height=300 title=A");
+    let wide = "absolute left-[-4px] right-[-4px] top-[-2px] skin-titlebar skin-titlebar-active \
+                skin-titlebar-wide skin-titlebar-wide-active\" height=30";
+    has(&out, &format!("@view app_-a-wide class=\"{wide}"));
+    // Nothing is behind the title itself then.
+    let bar = |out: &str| {
+        let at = out.find("view app_-a-bar class=").unwrap();
+        out[at..].split(" height=").next().unwrap().to_owned()
+    };
+    assert!(!bar(&out).contains("skin-titlebar"));
+    // Without a frame, there is.
+    let out = t.send(".maximize app:a");
+    has(
+        &out,
+        "@view app_-a-wide class=\"absolute left-[-4px] right-[-4px] top-[-2px] hidden\"",
+    );
+    assert!(
+        bar(&out).contains("skin-titlebar skin-titlebar-active"),
+        "{out}"
+    );
+}
+
+#[test]
 fn buttons_at_both_sides() {
     let mut t = Test::new();
     let look = SQUARES.replace("=right", "=split-minimize");
@@ -3293,4 +3322,17 @@ fn a_window_that_is_dragged_stays_there_in_the_overview() {
     assert!(!t.0.drags.is_empty());
     t.send("!activate 0 w:show-all seat=c:s");
     assert!(t.0.drags.is_empty());
+}
+
+#[test]
+fn borders_of_buttons_do_not_move_their_signs() {
+    let mut t = Test::new();
+    let size = "window-button-width=21 window-button-height=21";
+    t.send(&format!("+appearance settings:look {SQUARES} {size}"));
+    let out = t.open("a", "width=400 height=300 title=A");
+    // They are beside the button and not in it: that is closed before.
+    let at = out.find("+view app_-a-maximizeface").unwrap();
+    let (_, inside) = out[at..].split_once("{\n").unwrap();
+    let sign = "}\n+view app_-a-maximizesign0 ";
+    assert!(inside.starts_with(sign), "{inside}");
 }

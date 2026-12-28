@@ -133,7 +133,7 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left. With `menu`, the one at the left opens the menu of the window, and closes it if it is pressed twice, and `menu-only` has no others. `split-minimize` has one that minimizes at the left and one that closes at the right, `split-zoom` one that closes at the left and one that makes the window as large as it can be at the right. A double click on the title does what has no button |
 | `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, which has the color of the text |
 | `icon-theme` | the icons of apps, files and folders that fit to the theme, `Nudge` or `NudgeFlat`. If someone has chosen others that they have installed, these stay, and nobody is asked |
-| `titlebar-shape` | `bar`, `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` or `flat` |
+| `titlebar-shape` | `bar`, `wide` (it goes across the frame up to the edge of the window, which is good for shading), `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` or `flat` |
 | `titlebar-raise` | how far a `bubble` sticks out of the title bar, up to 10 pixels. What `window-frame-top` has of that is on the frame |
 | `menu-bar` | where the menus of apps are: `global` (in the panel), `window` (in each window), or `vertical`, a panel at the top left whose submenus can be torn off. See [there](../../services/DESKTOP.md) |
 | `menu-bar-style` | `titles`, `button`: all menus are behind one button, or `auto`: windows with a toolbar have the button, and the others a row, unless the app or someone wants the other one |
@@ -225,7 +225,9 @@ berry = { name = "Berry", accent = "#a03050", titlebar = "#a03050", titlebar-end
 
 - `accent` is enough. `accent-hover`, `accent-pressed`, `accent-light`, `on-accent`, `selected` and `highlight` are made from it, unless
   they are there, too. All other colors stay as in the palette.
-- The first one counts until someone chooses another. It is usually the one of the palette, so it only needs a name.
+- The first one counts until someone chooses another. It is usually the one of the palette, so it only needs a name. Until then, people see
+  “Multicolor”: an [app with an accent color](../../services/apps/APPS.md#accent-colors) has the one of these whose hue is the nearest. So they should be
+  spread over all hues.
 - People see its `accent` in the settings, or another color of its palette with `shown = "accent-light"`.
 - With both schemes, `light = { … }` and `dark = { … }` in it are for one of them.
 - If text can't be read with one, it isn't there. See [Mistakes](#mistakes).
@@ -356,8 +358,6 @@ sizes at 1x and slices. They have no text and no signs on them, and transparent 
 | `button-primary` | 21 × 21 | 4 | blue inside of the outline |
 | `button-primary-hover` | 21 × 21 | 4 | as `button-hover` |
 | `button-primary-pressed` | 21 × 21 | 4 | as `button-pressed` |
-| `titlebar-active` | 32 × 28 | 6 6 4 6 | from edge to edge, below 2 px of frame; its top corners are round by 4 px |
-| `titlebar` | 32 × 28 | 6 6 4 6 | the same, paler |
 | `window-button` | 21 × 21 | 4 | blue, without a sign, also around it |
 | `window-button-inactive` | 21 × 21 | 4 | paler |
 | `window-button-hover` | 21 × 21 | 4 | lighter |
@@ -461,7 +461,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active`, and with `window-signs=flat` `titlebar-menu` (around the sign after the title) `titlebar-menu-sign` `titlebar-menu-sign-active` |
 | Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive`; of a `strip`, `window-sign-line` `window-sign-line-inactive` (around its signs), `window-strip` `window-strip-inactive` (the border around it) and `window-strip-line` `window-strip-line-inactive` (between its buttons) |
 | The button that closes, on top of these | `window-button-close` `window-button-close-inactive` `window-button-close-hover` `window-button-close-pressed` |
-| Behind windows that fill the screen, and around the title | `window-frame-filled` `titlebar-title` `titlebar-title-active`, and with `titlebar-shape=bubble` also `titlebar-bubble` `titlebar-bubble-active` |
+| Behind windows that fill the screen, and around the title | `window-frame-filled` `titlebar-title` `titlebar-title-active`, and with `titlebar-shape=bubble` also `titlebar-bubble` `titlebar-bubble-active`, or with `wide` `titlebar-wide` `titlebar-wide-active` (after those of `titlebar`, for the round corners and the shading at the sides) |
 | Their buttons, as dots | `window-tray` `window-dot` `window-dot-active` `window-handle` `window-handle-resting` |
 | Going from one to another | `switcher` `switcher-item` `switcher-item-active` `switcher-text` `switcher-text-active` `overview` `overview-name` `overview-name-current` `overview-title` `overview-title-text` `overview-close` `overview-mini` `overview-ring` `overview-space` `overview-space-current` `overview-space-over` `overview-new-space` |
 | Halves of the screen, and dragging | `snap` `snap-picker` `snap-tile` `snap-tile-chosen` `snap-tile-other` `drag-file` `shelf` `shelf-over` `shelf-glow` `shelf-slot` |
