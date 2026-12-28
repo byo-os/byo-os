@@ -247,12 +247,12 @@ fn forcing_apps_to_quit() {
     // Apps are there once, also without windows.
     let out = feed(
         "-window-info w:1
-         +application a:x name=Xylo app-id=org.x.Xylo running +application a:y name=Yak running
+         +application a:x name=Xylo icon='$img(a:5)' app-id=org.x.Xylo running +application a:y name=Yak running
          +window-info w:4 window=wayland:w4 app-id=xylo title=A pid=80
          +window-info w:5 window=wayland:w5 app-id=xylo title=B pid=81",
     );
     assert!(
-        out.contains("content=Xylo") && out.contains("content=Yak"),
+        out.contains("content=Xylo") && out.contains("content=Yak") && out.contains("$img(a:5)"),
         "{out}"
     );
     let out = feed("!click 2 app0 !click 3 force-do");

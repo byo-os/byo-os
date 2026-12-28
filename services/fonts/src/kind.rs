@@ -66,7 +66,18 @@ fn code_page(script: &str) -> Option<u32> {
     }
 }
 
+/// Some old fonts, such as D050000L, have signs where the letters should be. They only have the numbers of one byte, also
+/// those that aren't for any characters, and nothing that is typed with others.
+fn has_signs_for_letters(facts: &Facts) -> bool {
+    let mut unused = '\u{80}'..='\u{8d}';
+    let mut others = ['‘', '—', '€', 'Œ', '✁'].into_iter();
+    unused.all(facts.has) && !others.any(facts.has)
+}
+
 pub fn scripts(facts: &Facts) -> Vec<&'static str> {
+    if has_signs_for_letters(facts) {
+        return Vec::new();
+    }
     let version = short(facts.os2, 0).unwrap_or(0);
     let pages = long(facts.os2, 78).filter(|_| version > 0).unwrap_or(0);
     let says_which = pages & (0b1111 << 17) != 0;
@@ -99,6 +110,9 @@ pub fn category(facts: &Facts, scripts: &[&str]) -> Option<&'static str> {
         return Some("symbols");
     }
     let is_symbol = |c: &char| matches!(c, '\u{2190}'..='\u{27bf}' | '\u{e000}'..='\u{f8ff}');
+    if has_signs_for_letters(facts) {
+        return Some("symbols");
+    }
     if scripts.is_empty() && ('\u{2190}'..='\u{f8ff}').filter(is_symbol).any(has) {
         return Some("symbols");
     }
@@ -228,4 +242,23 @@ pub fn of_shape(shape: Option<Shape>, is_italic: bool) -> &'static str {
         Some(shape) if shape.feet > 1.15 => "serif",
         _ => "sans-serif",
     }
+}
+
+#[cfg(test)]
+#[test]
+fn signs_where_letters_should_be() {
+    let facts = |has| Facts {
+        family: "D050000L",
+        os2: &[],
+        post: &[],
+        has,
+    };
+    let old = |c: char| u32::from(c) < 256;
+    let facts_of_old = facts(&old);
+    let scripts = scripts(&facts_of_old);
+    assert!(scripts.is_empty());
+    assert_eq!(category(&facts_of_old, &scripts), Some("symbols"));
+    // Letters, with something for what isn't used
+    let latin = |c: char| u32::from(c) < 0x3000;
+    assert!(!has_signs_for_letters(&facts(&latin)));
 }

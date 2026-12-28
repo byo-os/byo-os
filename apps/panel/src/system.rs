@@ -91,6 +91,7 @@ fn items() -> String {
 #[derive(Debug, Clone, PartialEq)]
 struct Program {
     name: String,
+    icon: String,
     /// The `application` object. Whoever has that knows how to end it.
     app: Option<String>,
     /// What ends it otherwise: numbers of processes, or the names of those of the orchestrator
@@ -269,6 +270,7 @@ impl<W: std::io::Write> Panel<W> {
             let pid = text(window, "pid").parse().ok().filter(|p| *p > 1);
             let program = Program {
                 name: name.unwrap_or(text(window, "title")).to_owned(),
+                icon: text(app.unwrap_or(window), "icon").to_owned(),
                 app: app.map(|a| a.id.clone()),
                 is_hanging: hanging.contains(&process.as_str()),
                 processes: vec![(pid, process)],
@@ -289,6 +291,7 @@ impl<W: std::io::Write> Panel<W> {
             if is(app, "running") && !is(app, "hidden") && !is_there {
                 all.push(Program {
                     name: text(app, "name").to_owned(),
+                    icon: text(app, "icon").to_owned(),
                     app: Some(app.id.clone()),
                     processes: Vec::new(),
                     is_hanging: false,
@@ -344,6 +347,10 @@ impl<W: std::io::Write> Panel<W> {
         }
         let _ = write!(out, "@view force-list {{");
         for (i, program) in new.iter().enumerate() {
+            let icon = match program.icon.is_empty() {
+                true => String::new(),
+                false => format!("background-image={}", quote(&program.icon)),
+            };
             let back = if Some(i) == chosen {
                 "skin-list-selected"
             } else {
@@ -358,7 +365,8 @@ impl<W: std::io::Write> Panel<W> {
             let _ = writeln!(
                 out,
                 "+view app{i} events=\"click, dblclick\"
-                    class=\"w-full h-8 shrink-0 px-2 rounded-concentric-item flex flex-row items-center {back}\" {{
+                    class=\"w-full h-8 shrink-0 px-2 rounded-concentric-item flex flex-row items-center gap-2 {back}\" {{
+                    +view app{i}-i {icon} class=\"w-5 h-5 shrink-0\"
                     +text app{i}-t content={label} class=\"text-sm whitespace-nowrap {color}\"
                 }}"
             );
