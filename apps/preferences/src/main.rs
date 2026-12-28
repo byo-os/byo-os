@@ -378,6 +378,18 @@ impl App {
         Place::page(PAGES[0].name)
     }
 
+    /// Whether something about components is on a page
+    fn shows_components(&self, place: &Place) -> bool {
+        let is_about = [
+            components::NAME,
+            pages::SPELLING,
+            pages::INPUT,
+            speech::NAME,
+            speech::DICTATION,
+        ];
+        is_about.contains(&place.page) || place.page == programs::NAME && !place.of.is_empty()
+    }
+
     fn reveal(&self, page: &mut Page) {
         if let Some(index) = self.chosen {
             page.message("reveal", side::LIST, &[val("index", index.to_string())]);
@@ -409,7 +421,7 @@ impl App {
             if place.page == speech::NAME {
                 self.speech.enter(&self.out);
             }
-            if place.page == components::NAME {
+            if self.shows_components(&place) {
                 self.components.enter(&self.out);
             }
         }
@@ -566,6 +578,8 @@ impl App {
             (name, "") => self.draw_named(name, page),
             (programs::NAME, app) => {
                 (self.programs).draw_app(app, &self.privacy, &self.defaults, page);
+                let label = self.programs.label(app, &self.privacy);
+                self.components.draw_used(&label, page);
             }
             (_, permission) => self.privacy.draw_one(permission, false, page),
         }
@@ -606,8 +620,14 @@ impl App {
                 self.draw_links(name, page);
             }
             pages::SCREEN_KEYS => home::draw_keyboard(&self.settings, page),
-            pages::INPUT => self.typing.draw(page),
-            pages::SPELLING => self.spelling.draw(self.settings.get("text-spelling"), page),
+            pages::INPUT => {
+                self.typing.draw(page);
+                self.components.draw_used("Keyboard", page);
+            }
+            pages::SPELLING => {
+                (self.spelling).draw(self.settings.get("text-spelling"), page);
+                self.components.draw_used("Text fields", page);
+            }
             "apps" => self.defaults.draw(page),
             privacy::NAME => {
                 self.privacy.draw(page);
@@ -616,6 +636,7 @@ impl App {
             privacy::SANDBOXES => self.privacy.draw_sandboxes(page),
             programs::NAME => {
                 self.draw_links(name, page);
+                self.components.draw_link(page);
                 programs::draw_tabs(&self.settings, page);
                 self.programs.draw(&self.privacy, &self.defaults, page);
             }
@@ -625,8 +646,14 @@ impl App {
             "capture" => others::draw_capture(&self.settings, page),
             "lock" => others::draw_lock(&self.settings, page),
             writing::NAME => self.writing.draw(page),
-            speech::NAME => self.speech.draw(&self.settings, page),
-            speech::DICTATION => self.speech.draw_dictation(&self.settings, page),
+            speech::NAME => {
+                self.speech.draw(&self.settings, page);
+                self.components.draw_used("Speech", page);
+            }
+            speech::DICTATION => {
+                self.speech.draw_dictation(&self.settings, page);
+                self.components.draw_used("Dictation", page);
+            }
             components::NAME => self.components.draw(page),
             "about" => about::draw(&self.facts, page),
             "clock" => {
@@ -642,7 +669,12 @@ impl App {
                 system::draw_accessibility(&self.look.props, &self.keys.props, page);
                 self.draw_links(name, page);
             }
-            name => self.hardware.draw(name, page),
+            name => {
+                self.hardware.draw(name, page);
+                if name == "storage" {
+                    self.components.draw_link(page);
+                }
+            }
         }
     }
 
@@ -734,8 +766,14 @@ impl App {
         };
         self.current = i;
         self.go_to_place(found.place.clone());
-        let object = found.row.and_then(|row| self.object_of(&found.place, row));
-        let Some((kind, row)) = object else {
+        if let Some(row) = found.row {
+            self.mark(&found.place, row);
+        }
+    }
+
+    /// Bring a row or a group into view, and mark a row for a moment.
+    fn mark(&mut self, on: &Place, row: &str) {
+        let Some((kind, row)) = self.object_of(on, row) else {
             return;
         };
         if kind == "form-group" {
@@ -827,7 +865,7 @@ impl App {
         if display::event(kind, id, props, &self.display.props, out) {
             return true;
         }
-        if let Some(size) = display::chosen(kind, id, props) {
+        if let Some(size) = display::chosen(kind, id, props, &self.display.props) {
             self.settings.set("display-scale", &size, out);
             self.screens.forget_size(&mut self.settings, out);
             return true;
@@ -840,7 +878,7 @@ impl App {
             || self.hardware.event(kind, id, props, out)
             || self.typing.event(kind, id, props, out)
             || self.writing.event(kind, id, props, out)
-            || self.speech.event(kind, id, props, out)
+            || self.speech.event(kind, id, props, &self.settings, out)
             || self.components.event(kind, id, out)
             || self.defaults.event(kind, id, props, out)
             || self.privacy.event(kind, id, props, out)
@@ -985,7 +1023,11 @@ impl App {
             }
             ("activate", "main") => self.open(seat),
             ("open", "main") => {
-                if let Some(page) = get(props, "url").and_then(Place::of_address) {
+                let url = get(props, "url");
+                if let Some(id) = url.and_then(components::of_address) {
+                    self.components.want(id);
+                }
+                if let Some(page) = url.and_then(Place::of_address) {
                     self.go_to_place(page);
                 }
                 self.open(seat);
@@ -1013,7 +1055,11 @@ impl App {
             ("press", "launch-device") => self.launch("device-info", props),
             ("press", "launch-licenses") => self.launch("licenses", props),
             ("press", "launch-config") => self.launch("config-editor", props),
-            ("press", "speech-more") => self.go(components::NAME),
+            ("press", "launch-font-book") => self.launch("font-book", props),
+            ("press", id) if id.starts_with("manage-") => {
+                self.components.want(&id["manage-".len()..]);
+                self.go(components::NAME);
+            }
             ("press", "launch-clipboard") => {
                 let mut asked = vec![val("action", "settings")];
                 asked.extend(opening::asked_by(props));
@@ -1171,7 +1217,7 @@ impl App {
                 Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
                     if kind == components::OBSERVED =>
                 {
-                    let is_shown = self.is_open && self.entered.page == components::NAME;
+                    let is_shown = self.is_open && self.shows_components(&self.entered);
                     self.components.update(command, is_shown, &self.out);
                     has_changed = true;
                 }
@@ -1225,7 +1271,12 @@ impl App {
         }
         if has_changed {
             self.devices.tell(&self.look.props, WINDOW);
+            let is_here = self.is_open && self.entered.page == components::NAME;
+            let wanted = is_here.then(|| self.components.take_wanted()).flatten();
             self.draw();
+            if let Some(row) = wanted {
+                self.mark(&Place::page(components::NAME), &row);
+            }
         }
         true
     }

@@ -14,7 +14,7 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 60] = [
+pub static DOMAINS: [(&str, &str); 61] = [
     ("agents", "Agents"),
     ("appearance", "Colors, sizes and icons"),
     ("audio-recorder", "Audio Recorder"),
@@ -40,6 +40,7 @@ pub static DOMAINS: [(&str, &str); 60] = [
     ("input", "Input methods"),
     ("keyboard", "On-screen keyboard"),
     ("keys", "Keyboard shortcuts"),
+    ("launcher", "Menu with all apps"),
     ("lock", "Lock screen"),
     ("machines", "Virtual Machines"),
     ("mail", "Mail"),
@@ -94,7 +95,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 334] = [
+static KEYS: [Known; 340] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -163,6 +164,8 @@ static KEYS: [Known; 334] = [
         "The height of menu bars in windows, from 18 to 40 pixels. If empty, the theme decides."),
     key("appearance", "panel-look", "''", &["", "bar", "corner", "taskbar"],
         "Whether the panel is as wide as the screen, only in its corners, or in the taskbar. If empty, the theme decides."),
+    key("appearance", "launcher-look", "''", &["", "menu", "list", "two-columns", "full-screen"],
+        "The style of the menu with all apps, unless “style” in “launcher” says something else. If empty, the theme decides."),
     key("appearance", "scroll-bar-side", "''", &["", "right", "left"],
         "The side of vertical scroll bars that are always visible. If empty, the theme decides."),
     key("appearance", "window-frame-bottom", "''", &[],
@@ -201,8 +204,8 @@ static KEYS: [Known; 334] = [
         "The width of the frame around dialogs without a title bar, from 1 to 8 pixels. If empty, the theme decides."),
     key("appearance", "scroll-bars", "''", &["", "overlay", "always"],
         "With “always”, scroll bars are always visible, next to the content. If empty, the theme decides."),
-    key("appearance", "overscroll", "''", &["", "on", "off"],
-        "With “off”, content doesn’t bounce when you scroll past its end. If empty, the theme decides."),
+    key("appearance", "overscroll", "''", &["", "on", "stretch", "glow", "off"],
+        "What happens when you scroll past the end: content bounces (“on”), stretches, glows at the edge, or stops (“off”). If empty, the theme decides."),
     key("appearance", "scroll-arrows", "''", &["", "ends", "together", "thumb"],
         "Arrows on scroll bars: one at each end, both at the same end, or both on the thumb. If empty, the theme decides."),
     key("appearance", "pixel-fonts", "''", &["", "auto", "always", "never"],
@@ -245,6 +248,8 @@ static KEYS: [Known; 334] = [
         "Allow JavaScript. Many websites don’t work without it."),
     key("browser", "page-controls", "'theme'", &["theme", "plain"],
         "Whether controls in webpages look like those of the desktop. This lets websites detect your theme."),
+    key("browser", "swipe", "'page'", &["page", "arrow"],
+        "What going back or forward with two fingers looks like: the page moves, or an arrow comes from the edge."),
     key("browser", "tabs-at-the-side", "false", &[],
         "Show tabs at the side of the window instead of at the top."),
     key("calendar", "week-starts-on", "'auto'", &["auto", "monday", "saturday", "sunday"],
@@ -358,7 +363,7 @@ static KEYS: [Known; 334] = [
     key("disk-usage", "view", "'both'", &["both", "map", "list"],
         "Whether the list, the map or both are shown."),
     key("display", "scale", "1", &[],
-        "The scale of everything on the display, from 0.5 to 3."),
+        "How much larger everything is than at the recommended scale of the display, from 0.5 to 3."),
     key("display", "rendering", "'mixed'", &["mixed", "composited"],
         "How fractional scales are drawn. With “mixed”, only apps that draw themselves are scaled down from a whole scale. With “composited”, everything is."),
     key("display", "screens", "[]", &[],
@@ -455,6 +460,14 @@ static KEYS: [Known; 334] = [
         "The style of keyboard shortcuts. With “mac”, Command does what Control does with “pc”."),
     key("keys", "text-editing", "'standard'", &["standard", "emacs", "vim"],
         "The style of keyboard shortcuts in text fields."),
+    key("launcher", "on-desktop", "false", &[],
+        "Show the pinned apps on the desktop instead of files."),
+    key("launcher", "pinned", "[]", &[],
+        "The pinned apps, with a line for each page. Folders look like “Games:a,b”. By default, a selection of the installed apps."),
+    key("launcher", "style", "'auto'", &["auto", "menu", "list", "two-columns", "full-screen"],
+        "The style of the menu. With “auto”, the theme decides."),
+    key("launcher", "view", "'grid'", &["grid", "list"],
+        "Whether all apps are shown as icons or as a list."),
     key("lock", "after", "10", &[],
         "Lock the screen after this many minutes of inactivity. With 0, it’s never locked automatically."),
     key("lock", "keys", "'letters'", &["letters", "digits"],

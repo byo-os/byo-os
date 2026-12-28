@@ -188,7 +188,7 @@ pub const SEVERAL: &str = "Settings";
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 128] = [
+const LABELS: [(&str, &str); 134] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", "Accent Color"),
     ("appearance-accent", "Accent Color"),
@@ -213,6 +213,7 @@ const LABELS: [(&str, &str); 128] = [
     ("appearance-menu-bar-style", "App Menu Style"),
     ("appearance-panel-look", "Clock Position"),
     ("appearance-dock-look", "Dock Style"),
+    ("appearance-launcher-look", "All Apps Style"),
     ("appearance-dock-side", "Dock Position"),
     ("appearance-desktop-look", "Desktop Background"),
     ("appearance-device", "Device"),
@@ -242,6 +243,9 @@ const LABELS: [(&str, &str); 128] = [
     ("dock-taskbar-pinned", "Apps in Taskbar"),
     ("dock-taskbar-group", "Window Groups"),
     ("dock-previews", "Window Previews"),
+    ("launcher-style", "All Apps Style"),
+    ("launcher-on-desktop", "Apps on the Desktop"),
+    ("launcher-pinned", "Pinned Apps"),
     ("dock-apps", "Apps in Dock"),
     ("panel-tray-icons", "Menu Bar Icons"),
     ("panel-tray-order", "Menu Bar Icons"),
@@ -266,6 +270,8 @@ const LABELS: [(&str, &str); 128] = [
     ("keyboard-capitals", "Auto-Capitalization"),
     ("keyboard-full-stops", "Period Shortcut"),
     ("keyboard-previews", "Character Previews"),
+    ("keyboard-panel", "Keyboard Panel"),
+    ("keyboard-function-keys", "Function Keys"),
     ("keys-style", "Keyboard Shortcuts"),
     ("keys-text-editing", "Text Editing"),
     ("keys-keyboard-navigation", "Keyboard Navigation"),

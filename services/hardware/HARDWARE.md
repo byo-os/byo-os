@@ -21,6 +21,7 @@ of either side.
 | `battery` | all together: `level` in percent, `state=charging`, `discharging`, `full` or `holding` (plugged in, but it isn't charged to spare it), and `left`: how many seconds until it is full or empty |
 | `power-profile` | `chosen`, one of `all`: `power-saver`, `balanced`, `performance` |
 | `backlight` | `level` from 0 to 1 |
+| `orientation-sensor` | which side of a phone is `up`: `top`, `right`, `bottom` or `left`. Without `up`, it doesn't know, such as on a table. It is only there while a `screen` is that of a phone, and the sensor only runs then |
 | `system-clock` | the time zone as `zone`, and the flags `sync` (it is set automatically), `can-sync` and `changeable` |
 | `system-language` | `language`, such as `de_DE.UTF-8`, those that are `available` (one per line), and the flag `changeable` |
 | `print-system` | is there if printers can be asked for |
@@ -149,6 +150,7 @@ Passwords only go to NetworkManager: they are in no object, no log and no argume
 | Printers | CUPS, with `lpstat`, `lpoptions` and `cancel`, on both systems. Those in the network that need no driver appear by themselves |
 | Users | `getent passwd`, and AccountsService for changes. `dscl` on macOS |
 | Disks | `df` |
+| Which side is up | iio-sensor-proxy (`net.hadess.SensorProxy`), over the D-Bus of the system |
 | Battery and profiles | UPower and `power-profiles-daemon` |
 | Brightness | `/sys/class/backlight`, or `logind` if one may not write there. `BYO_BACKLIGHT` is another folder, for tests |
 

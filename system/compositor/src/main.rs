@@ -111,6 +111,10 @@ fn main() {
             app.insert_resource(screens::FollowsMonitors);
         } else {
             app.insert_resource(screens::StartScreens(screens::wanted_windows(&args)));
+            // To see a phone upright that is on its side
+            if args.iter().any(|arg| arg == "--turn-window") {
+                app.insert_resource(screens::Turns::of_windows());
+            }
         }
     }
     // What an appearance has behind everything

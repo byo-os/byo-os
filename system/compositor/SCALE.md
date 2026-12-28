@@ -7,7 +7,8 @@ byo-settings write display scale 1.25
 byo-settings write display rendering composited
 ```
 
-They are also in Settings > Display. The compositor gets them as `display-settings settings:display`. If there are several of these, the
+They are also in Settings > Display. The slider there shows the whole scale of the display, with its pixel ratio in it: 200% is the recommended one
+of a Retina display, and 100% that of an ordinary one. What is kept is only the part that is on top of that, as below. The compositor gets them as `display-settings settings:display`. If there are several of these, the
 one that was made last counts. Apps can't make one.
 
 ## Size

@@ -1,5 +1,8 @@
 //! “Display”: how large everything is, and how it is drawn. `byo-settings` has both in the domain
 //! `display`, and the compositor says in its `display` object what comes out of that. See `SCALE.md`.
+//!
+//! People see the scale with that of the display itself in it, so 200% is the normal one of a Retina display. What is
+//! kept is how much larger everything is than that, so it stays right if the display is another one.
 
 use byo::Prop;
 use byo_kit::out::{SharedOut, val};
@@ -7,14 +10,20 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
 use crate::looks::percent;
-use crate::parts::{card, select, slider, wide_row};
+use crate::parts::{card, select, slider_with_mark, wide_row};
 use crate::screens::Displays;
 use crate::settings::Settings;
 
 pub const OBSERVED: &str = "display";
 
-/// How much larger everything can be
-const SIZES: (f64, f64, f64) = (0.5, 3.0, 0.05);
+/// How much smaller and larger everything can be than the display wants
+const SIZES: (f64, f64) = (0.5, 3.0);
+
+/// The steps of the slider, which are of the whole scale
+const STEP: f64 = 0.05;
+
+/// What is this close to the scale of the display is that one.
+const CLOSE: f64 = 0.001;
 
 /// The compositor makes nothing larger if there would be less space than this.
 const LEAST: (f64, f64) = (800.0, 500.0);
@@ -32,50 +41,90 @@ fn real(display: &[Prop]) -> Option<Real> {
     Some((number("width")?, number("height")?, number("pixel-ratio")?))
 }
 
-/// In steps of the slider, without the noise of calculating with them
-pub fn step(size: f64) -> f64 {
-    (size * 20.0).round() / 20.0
+/// The scale that the display itself wants, which is the one that we recommend
+fn recommended(real: Option<Real>) -> f64 {
+    real.map_or(1.0, |(_, _, ratio)| ratio)
 }
 
-/// How large everything can be on this display
-fn most(real: Option<Real>) -> f64 {
-    let Some((width, height, ratio)) = real else {
-        return SIZES.1;
+/// What to keep for a scale that someone has chosen: how much larger that is than the display wants
+pub fn relative(real: Option<Real>, scale: f64) -> f64 {
+    let own = recommended(real);
+    if (scale - own).abs() <= CLOSE {
+        return 1.0;
+    }
+    // Without the noise of calculating with it
+    let size = (scale / own * 1e6).round() / 1e6;
+    size.clamp(SIZES.0, SIZES.1)
+}
+
+/// The smallest and the largest scale on this display
+fn ends(real: Option<Real>) -> (f64, f64) {
+    let own = recommended(real);
+    let most = match real {
+        Some((width, height, _)) => (width / LEAST.0).min(height / LEAST.1),
+        None => SIZES.1,
     };
-    let most = (width / LEAST.0).min(height / LEAST.1) / ratio;
-    ((most * 20.0).floor() / 20.0).clamp(1.0, SIZES.1)
+    let steps = 1.0 / STEP;
+    let least = (SIZES.0 * own * steps - CLOSE).ceil() / steps;
+    let most = (most.min(SIZES.1 * own) * steps + CLOSE).floor() / steps;
+    (least, most.max(own))
 }
 
-/// What the desktop has space for then
-pub fn note(real: Option<Real>, size: f64) -> String {
+/// How large it is, and what the desktop has space for then
+pub fn note(real: Option<Real>, scale: f64) -> String {
+    let own = recommended(real);
+    let shown = match (scale - own).abs() <= CLOSE {
+        true => format!("{} (Recommended)", percent(scale)),
+        false => format!("{} ({} recommended)", percent(scale), percent(own)),
+    };
     match real {
-        Some((width, height, ratio)) => {
-            let side = |pixels: f64| (pixels / ratio / size).round();
+        Some((width, height, _)) => {
+            let side = |pixels: f64| (pixels / scale).round();
             let (width, height) = (side(width), side(height));
-            format!("{}, looks like {width} × {height}", percent(size))
+            format!("{shown}\nLooks like {width} × {height}")
         }
-        None => percent(size),
+        None => shown,
     }
 }
 
-/// From where to where a slider goes, and where it is then
-pub fn range(real: Option<Real>, size: f64) -> ((f64, f64, f64), f64) {
-    let most = most(real);
-    ((SIZES.0, most, SIZES.2), size.min(most).max(SIZES.0))
+/// A slider for the whole scale
+pub struct Stops {
+    range: (f64, f64, f64),
+    pub scale: f64,
+    recommended: f64,
+}
+
+impl Stops {
+    /// `size` is what was kept.
+    pub fn new(real: Option<Real>, size: f64) -> Self {
+        let (own, (least, most)) = (recommended(real), ends(real));
+        let scale = (size * own * 1e4).round() / 1e4;
+        Self {
+            range: (least, most, STEP),
+            scale: scale.min(most).max(least),
+            recommended: own,
+        }
+    }
 }
 
 /// A slider with words at both ends
-pub fn sizes(id: &str, range: (f64, f64, f64), size: f64, page: &mut Page) {
+pub fn sizes(id: &str, stops: &Stops, page: &mut Page) {
     // The one of an only display has had these IDs before there could be several.
     let start = match id {
         "opt-display-scale" => "display",
         id => id,
     };
-    let class = "flex flex-row items-center gap-2";
+    // Half of the knob is over the end of the line, and it is wider in some themes.
+    let class = "flex flex-row items-center gap-4";
     page.view(&format!("{start}-sizes"), class, |page| {
         let class = "text-xs text-fg-muted";
         page.text(&format!("{start}-less"), "More space", class);
-        slider(id, range, size, page);
+        let Stops {
+            range,
+            scale,
+            recommended,
+        } = *stops;
+        slider_with_mark(id, range, scale, Some(recommended), page);
         page.text(&format!("{start}-more"), "Larger", class);
     });
 }
@@ -92,10 +141,10 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
             screens.draw_scales(settings, page);
         } else {
             let real = real(display);
-            let (range, size) = range(real, screens.only_size(settings));
-            let about = note(real, size);
+            let stops = Stops::new(real, screens.only_size(settings));
+            let about = note(real, stops.scale);
             wide_row("display-scale-r", "Scale", &about, page, |page| {
-                sizes("opt-display-scale", range, size, page);
+                sizes("opt-display-scale", &stops, page);
             });
         }
         let chosen = match settings.get("display-rendering") {
@@ -131,7 +180,8 @@ pub fn event(kind: &str, id: &str, props: &[Prop], display: &[Prop], out: &Share
         return false;
     }
     let value = get(props, "value").unwrap_or_default();
-    let about = note(real(display), step(value.parse().unwrap_or(1.0)));
+    let real = real(display);
+    let about = note(real, value.parse().unwrap_or(recommended(real)));
     out.batch(|em| {
         em.patch("slider", id, &[val("value", value)])?;
         em.patch("form-row", "display-scale-r-row", &[val("note", about)])
@@ -140,10 +190,10 @@ pub fn event(kind: &str, id: &str, props: &[Prop], display: &[Prop], out: &Share
 }
 
 /// What to keep of where the slider was let go
-pub fn chosen(kind: &str, id: &str, props: &[Prop]) -> Option<String> {
+pub fn chosen(kind: &str, id: &str, props: &[Prop], display: &[Prop]) -> Option<String> {
     let is_it = (kind, id) == ("change", "opt-display-scale");
     let value: f64 = get(props, "value").filter(|_| is_it)?.parse().ok()?;
-    Some(step(value).to_string())
+    Some(relative(real(display), value).to_string())
 }
 
 #[cfg(test)]
@@ -162,25 +212,49 @@ mod tests {
     fn space_on_the_desktop() {
         let uhd = display(3840, 2160, 2.0);
         let note = |display: &[Prop], size| note(real(display), size);
-        assert_eq!(note(&uhd, 1.0), "100%, looks like 1920 × 1080");
-        assert_eq!(note(&uhd, 0.75), "75%, looks like 2560 × 1440");
-        assert_eq!(note(&[], 1.5), "150%");
+        assert_eq!(
+            note(&uhd, 2.0),
+            "200% (Recommended)\nLooks like 1920 × 1080"
+        );
+        assert_eq!(
+            note(&uhd, 1.5),
+            "150% (200% recommended)\nLooks like 2560 × 1440"
+        );
+        assert_eq!(note(&[], 1.0), "100% (Recommended)");
     }
 
     #[test]
     fn the_largest_size() {
-        let most = |display: &[Prop]| most(real(display));
+        let most = |display: &[Prop]| ends(real(display)).1;
         assert_eq!(most(&display(1920, 1080, 1.0)), 2.15);
         assert_eq!(most(&display(7680, 4320, 1.0)), 3.0);
         // The window of the desktop is small.
         assert_eq!(most(&display(700, 400, 1.0)), 1.0);
         assert_eq!(most(&[]), 3.0);
+        assert_eq!(ends(real(&display(3024, 1964, 2.0))), (1.0, 3.75));
+        // Steps are the same everywhere, also if the scale of the display isn't one of them.
+        assert_eq!(ends(real(&display(7680, 4320, 1.333))).0, 0.7);
+    }
+
+    #[test]
+    fn what_is_kept() {
+        let retina = real(&display(3024, 1964, 2.0));
+        let stops = |size| Stops::new(retina, size);
+        assert_eq!((stops(1.0).scale, stops(1.0).recommended), (2.0, 2.0));
+        assert_eq!(stops(0.75).scale, 1.5);
+        assert_eq!(relative(retina, 2.0), 1.0);
+        assert_eq!(relative(retina, 1.1), 0.55);
+        assert_eq!(relative(retina, 9.0), 3.0);
+        let odd = real(&display(1920, 1080, 1.5));
+        assert_eq!(relative(odd, 1.0), 0.666667);
+        assert_eq!(Stops::new(odd, 0.666667).scale, 1.0);
+        assert_eq!(relative(None, 1.25), 1.25);
     }
 
     #[test]
     fn steps() {
         let props = [val("value", "1.1500000000000001")];
-        let chosen = |kind| chosen(kind, "opt-display-scale", &props);
+        let chosen = |kind| chosen(kind, "opt-display-scale", &props, &[]);
         assert_eq!(chosen("change").as_deref(), Some("1.15"));
         assert_eq!(chosen("input"), None);
     }

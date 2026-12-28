@@ -16,7 +16,7 @@ use bevy::ui::{
 };
 use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
 
-use super::{BEYOND, Plane, Screen, Screens, Source};
+use super::{BEYOND, Plane, Screen, Screens, Source, Turned, Turns};
 use crate::plugin::WorldScale;
 use crate::render::detail::{Drawing, Raster};
 use crate::render::group::aabb;
@@ -39,7 +39,7 @@ pub struct Shows {
     pub parts: Vec<ShowsPart>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ShowsPart {
     /// Which pixels of the window
     pub at: URect,
@@ -47,6 +47,8 @@ pub struct ShowsPart {
     pub offset: Vec2,
     /// How many of them become one
     pub ratio: f32,
+    /// If the screen is turned, or was. `turn.rs` next to `backdrop.rs` draws it then.
+    pub turned: Option<Turned>,
 }
 
 impl ShowsPart {
@@ -55,6 +57,7 @@ impl ShowsPart {
             at,
             offset: screen.drawn(plane.density).min - plane.min.as_vec2(),
             ratio: plane.density / screen.shown,
+            turned: None,
         }
     }
 }
@@ -78,6 +81,7 @@ pub fn fit_plane(
     >,
     mut presents: Query<(Entity, &RenderTarget, &mut Shows), Without<MainCamera>>,
     mut images: ResMut<Assets<Image>>,
+    turns: Res<Turns>,
     mut redraw: MessageWriter<RequestRedraw>,
     mut commands: Commands,
     mut settles: Local<u8>,
@@ -159,7 +163,10 @@ pub fn fit_plane(
         let Source::Window(window, at) = screen.source else {
             continue;
         };
-        let part = ShowsPart::new(at, screen, &plane);
+        let part = ShowsPart {
+            turned: turns.shown(&screen.id),
+            ..ShowsPart::new(at, screen, &plane)
+        };
         match wanted.iter_mut().find(|(w, _)| *w == window) {
             Some((_, shows)) => shows.parts.push(part),
             None => wanted.push((

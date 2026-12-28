@@ -154,6 +154,53 @@ enum GesturePhase {
     NativeMomentum,
 }
 
+/// What someone sees if they scroll further than the end
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Ends {
+    /// Everything moves on for a bit.
+    #[default]
+    Bounce,
+    /// It gets longer, and stays where it is at the end.
+    Stretch,
+    /// Only a light at the edge
+    Glow,
+    /// Nothing at all
+    None,
+}
+
+impl Ends {
+    /// From `overscroll` of the `appearance`. Without motion, there can still be a light.
+    fn new(overscroll: Option<&str>, is_calm: bool) -> Self {
+        match overscroll {
+            Some("off") => Self::None,
+            Some("glow") => Self::Glow,
+            _ if is_calm => Self::None,
+            Some("stretch") => Self::Stretch,
+            _ => Self::Bounce,
+        }
+    }
+
+    /// How far something of that size is moved on an axis, and how much larger it is, if it was pulled by `offset`
+    pub fn place(self, offset: f32, size: f32) -> (f32, f32) {
+        match self {
+            Self::Bounce => (offset, 1.0),
+            Self::Stretch if size > 0.0 => {
+                let far = offset.abs() / size * STRETCHES / MOST_STRETCHED;
+                let more = MOST_STRETCHED * (1.0 - (-far).exp());
+                // It grows from its center, but has to stay at the edge that is pulled.
+                (offset.signum() * size * more / 2.0, 1.0 + more)
+            }
+            _ => (0.0, 1.0),
+        }
+    }
+}
+
+/// How much of what is pulled makes things longer
+const STRETCHES: f32 = 0.5;
+
+/// More than that would look broken.
+const MOST_STRETCHED: f32 = 0.15;
+
 /// Resource tracking scroll physics state for all entities.
 #[derive(Resource)]
 pub struct ScrollPhysics {
@@ -167,8 +214,8 @@ pub struct ScrollPhysics {
     /// cycles. Until then, gesture tracking is ignored and we fall back to
     /// time-gap detection.
     phase_reliable: bool,
-    /// Nothing goes further than its ends, and springs back.
-    has_hard_ends: bool,
+    /// What happens at the ends
+    pub ends: Ends,
     /// What a finger on the screen does while it scrolls, which isn't a touchpad
     finger: Option<FingerPhase>,
     /// Fingers have left the touchpad, and nobody has heard of it yet. The system often goes on by itself in the same
@@ -182,7 +229,7 @@ impl Default for ScrollPhysics {
             states: HashMap::new(),
             gesture: GesturePhase::Idle,
             phase_reliable: cfg!(target_os = "macos"),
-            has_hard_ends: false,
+            ends: Ends::default(),
             finger: None,
             has_lifted: false,
         }
@@ -204,6 +251,11 @@ impl ScrollPhysics {
     /// Whether an event says that fingers have left the touchpad: the first without a delta after that. It counts once.
     pub fn take_lift(&mut self, delta: (f64, f64)) -> bool {
         delta == (0.0, 0.0) && self.finger.is_none() && std::mem::take(&mut self.has_lifted)
+    }
+
+    /// Whether it is a finger on the screen that scrolls, or was until now
+    pub fn has_finger(&self) -> bool {
+        self.finger.is_some()
     }
 
     /// A finger on the screen scrolls something, or is just being lifted.
@@ -304,7 +356,7 @@ pub enum TouchpadStep {
     Momentum(bool),
 }
 
-/// Per-entity overscroll visual offset (applied as UiTransform translation).
+/// Per-entity overscroll visual offset (applied as [`Ends`] say).
 pub struct OverscrollUpdate {
     pub entity: Entity,
     pub offset_x: f64,
@@ -568,7 +620,7 @@ impl ScrollPhysics {
         // Negate: Bevy delta_y < 0 = scroll down, but ScrollPosition increases downward.
         state.scroll_x -= effective_dx;
         state.scroll_y -= effective_dy;
-        if self.has_hard_ends {
+        if self.ends == Ends::None {
             state.hold();
         }
     }
@@ -579,7 +631,7 @@ impl ScrollPhysics {
         let mut events = Vec::new();
         let mut to_remove = Vec::new();
         let touch_held = self.touch_held();
-        let has_hard_ends = self.has_hard_ends;
+        let has_hard_ends = self.ends == Ends::None;
 
         for (&entity, state) in &mut self.states {
             let before = (state.scroll_x, state.scroll_y);
@@ -800,14 +852,17 @@ fn spring_toward_bounds(state: &mut EntityScrollState, dt: f64) {
 use crate::events::engine::{EngineHandle, EngineInput, PointerData, PointerEvent, SpineNode};
 use crate::events::observers::{Scrolling, compute_element_size};
 use crate::id_map::IdMap;
-use crate::style::theme::{AppearanceProps, Made};
+use crate::style::theme::{self, AppearanceProps, Made};
 use bevy::input::{mouse::MouseWheel, touch::TouchPhase};
-use bevy::ui::ScrollPosition;
+use bevy::ui::{
+    BackgroundGradient, ColorStop, IgnoreScroll, RadialGradient, RadialGradientShape,
+    ScrollPosition, UiPosition,
+};
 use bevy::window::RequestRedraw;
 use byo::protocol::EventKind;
 
 /// ECS component that tracks the current overscroll visual offset for an entity.
-/// Applied as a `UiTransform` translation offset in the style reconciliation.
+/// What is done with it depends on [`Ends`].
 #[derive(Component, Debug, Default)]
 pub struct OverscrollState {
     pub offset_x: f32,
@@ -817,15 +872,129 @@ pub struct OverscrollState {
     pub external: bool,
 }
 
-/// The `appearance` says whether things can be scrolled further than their ends.
+/// The `appearance` says what happens at the ends.
 pub fn update_overscroll(
     appearances: Query<(&AppearanceProps, &Made)>,
     mut physics: ResMut<ScrollPhysics>,
 ) {
     let last = appearances.iter().max_by_key(|(_, made)| made.0);
-    let is_off = last.is_some_and(|(props, _)| props.overscroll.as_deref() == Some("off"));
-    if physics.has_hard_ends != is_off {
-        physics.has_hard_ends = is_off;
+    let ends = last.map_or(Ends::default(), |(props, _)| {
+        Ends::new(props.overscroll.as_deref(), props.reduced_motion)
+    });
+    if physics.ends != ends {
+        physics.ends = ends;
+    }
+}
+
+/// The light at an edge of what is scrolled, in which it is
+#[derive(Component)]
+pub struct Glow {
+    of: Entity,
+    is_sideways: bool,
+}
+
+/// How far the light reaches at most, in logical pixels
+const GLOW_DEPTH: f32 = 90.0;
+
+/// How strong it is at most
+const GLOW_ALPHA: f32 = 0.22;
+
+/// What one has to pull for all of it, in logical pixels
+const GLOW_FULL: f32 = 110.0;
+
+/// The place and the picture of a light. `offset` is above 0 at the top and at the left.
+fn glow(offset: f32, is_sideways: bool, color: Color, is_calm: bool) -> (Node, BackgroundGradient) {
+    let far = (offset.abs() / GLOW_FULL).min(1.0);
+    // Without motion, it only fades.
+    let depth = Val::Percent(if is_calm { 100.0 } else { 30.0 + 70.0 * far });
+    // It ends at the corners, as something else can be next to it there.
+    let (whole, half) = (Val::Percent(100.0), Val::Percent(50.0));
+    let is_first = offset > 0.0;
+    let mut node = Node {
+        position_type: PositionType::Absolute,
+        ..default()
+    };
+    let (at, shape) = if is_sideways {
+        (node.top, node.height, node.width) = (Val::ZERO, whole, Val::Px(GLOW_DEPTH));
+        match is_first {
+            true => node.left = Val::ZERO,
+            false => node.right = Val::ZERO,
+        }
+        let at = if is_first {
+            UiPosition::LEFT
+        } else {
+            UiPosition::RIGHT
+        };
+        (at, RadialGradientShape::Ellipse(depth, half))
+    } else {
+        (node.left, node.width, node.height) = (Val::ZERO, whole, Val::Px(GLOW_DEPTH));
+        match is_first {
+            true => node.top = Val::ZERO,
+            false => node.bottom = Val::ZERO,
+        }
+        let at = if is_first {
+            UiPosition::TOP
+        } else {
+            UiPosition::BOTTOM
+        };
+        (at, RadialGradientShape::Ellipse(half, depth))
+    };
+    let light = |part: f32| color.with_alpha(GLOW_ALPHA * far * part);
+    let stops = vec![
+        ColorStop::percent(light(1.0), 0.0),
+        ColorStop::percent(light(0.5), 55.0),
+        ColorStop::percent(light(0.0), 100.0),
+    ];
+    (node, RadialGradient::new(at, shape, stops).into())
+}
+
+/// Lights are only there while something is pulled.
+pub fn draw_glows(
+    mut commands: Commands,
+    physics: Res<ScrollPhysics>,
+    pulled: Query<(Entity, &OverscrollState)>,
+    mut glows: Query<(Entity, &Glow, &mut Node, &mut BackgroundGradient)>,
+) {
+    if glows.is_empty() && (physics.ends != Ends::Glow || pulled.is_empty()) {
+        return;
+    }
+    let theme = theme::current();
+    let color = theme.color("accent").unwrap_or(Color::WHITE);
+    let look = |offset, is_sideways| glow(offset, is_sideways, color, theme.has_reduced_motion);
+    let offset = |state: &OverscrollState, is_sideways: bool| match is_sideways {
+        _ if physics.ends != Ends::Glow => 0.0,
+        true => state.offset_x,
+        false => state.offset_y,
+    };
+    let mut there = Vec::new();
+    for (entity, glow, mut node, mut gradient) in &mut glows {
+        let state = pulled.get(glow.of);
+        let offset = state.map_or(0.0, |(_, state)| offset(state, glow.is_sideways));
+        if offset == 0.0 {
+            commands.entity(entity).try_despawn();
+            continue;
+        }
+        there.push((glow.of, glow.is_sideways));
+        let (new_node, new_gradient) = look(offset, glow.is_sideways);
+        node.set_if_neq(new_node);
+        gradient.set_if_neq(new_gradient);
+    }
+    for (of, state) in &pulled {
+        for is_sideways in [false, true] {
+            let offset = offset(state, is_sideways);
+            if offset == 0.0 || there.contains(&(of, is_sideways)) {
+                continue;
+            }
+            commands.spawn((
+                Glow { of, is_sideways },
+                look(offset, is_sideways),
+                // It stays at the edge, above everything else, and nobody can press it.
+                IgnoreScroll(BVec2::TRUE),
+                ZIndex(i32::MAX),
+                Pickable::IGNORE,
+                ChildOf(of),
+            ));
+        }
     }
 }
 
@@ -985,7 +1154,7 @@ mod tests {
     #[test]
     fn hard_ends() {
         let mut physics = ScrollPhysics {
-            has_hard_ends: true,
+            ends: Ends::None,
             ..ScrollPhysics::default()
         };
         let entity = Entity::from_bits(1);
@@ -1013,6 +1182,46 @@ mod tests {
             }
         }
         assert!(!physics.active().contains(&entity));
+    }
+
+    #[test]
+    fn what_someone_wants_at_the_ends() {
+        assert_eq!(Ends::new(None, false), Ends::Bounce);
+        assert_eq!(Ends::new(Some("on"), false), Ends::Bounce);
+        assert_eq!(Ends::new(Some("stretch"), false), Ends::Stretch);
+        assert_eq!(Ends::new(Some("glow"), false), Ends::Glow);
+        assert_eq!(Ends::new(Some("off"), false), Ends::None);
+        // Nothing moves then, but there can be a light.
+        assert_eq!(Ends::new(None, true), Ends::None);
+        assert_eq!(Ends::new(Some("stretch"), true), Ends::None);
+        assert_eq!(Ends::new(Some("glow"), true), Ends::Glow);
+    }
+
+    #[test]
+    fn what_is_stretched_stays_at_its_edge() {
+        for offset in [60.0_f32, -60.0, 4000.0] {
+            let (moved, scale) = Ends::Stretch.place(offset, 400.0);
+            assert!(scale > 1.0 && scale <= 1.0 + MOST_STRETCHED, "{scale}");
+            // Where the edge is now, seen from the center
+            let edge = -200.0 * offset.signum();
+            assert!((edge * scale + moved - edge).abs() < 0.01, "{offset}");
+        }
+        assert_eq!(Ends::Stretch.place(0.0, 400.0).1, 1.0);
+        assert_eq!(Ends::Stretch.place(50.0, 0.0), (0.0, 1.0));
+        assert_eq!(Ends::Bounce.place(50.0, 400.0), (50.0, 1.0));
+        assert_eq!(Ends::Glow.place(50.0, 400.0), (0.0, 1.0));
+    }
+
+    #[test]
+    fn lights_are_at_the_edge_that_is_pulled() {
+        let (top, weak) = glow(20.0, false, Color::WHITE, false);
+        assert_eq!((top.top, top.bottom), (Val::ZERO, Val::Auto));
+        let (bottom, strong) = glow(-90.0, false, Color::WHITE, false);
+        assert_eq!((bottom.top, bottom.bottom), (Val::Auto, Val::ZERO));
+        assert_ne!(weak, strong);
+        let (right, _) = glow(-20.0, true, Color::WHITE, false);
+        assert_eq!((right.left, right.right), (Val::Auto, Val::ZERO));
+        assert_eq!(right.height, Val::Percent(100.0));
     }
 
     #[test]

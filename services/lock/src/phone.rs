@@ -265,7 +265,7 @@ pub fn all(screen: &Screen) -> Vec<Part> {
             end(screen, id, class, page)
         })
     };
-    if is_greeter && has_keys {
+    if (is_greeter || screen.wants_keys) && has_keys {
         // The keys are where they would be.
         parts.push(buttons(
             "w-full shrink-0 flex-row items-center px-3 pt-3 gap-2",

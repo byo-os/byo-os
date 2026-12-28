@@ -27,6 +27,8 @@ Most themes have several color schemes. Choose one in the menu next to “Color 
 
 To change how windows open, close and are minimized, choose another option next to “Window animations” in [Appearance](byo-settings:looks).
 
+To change what happens when you scroll past the end of something, choose Bounce, Stretch, Glow or None next to “Overscroll”.
+
 If you don’t like a change, choose Undo in the Edit menu of Settings, or press ⌘Z.
 
 ## Wallpaper

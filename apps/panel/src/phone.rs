@@ -16,6 +16,11 @@ use crate::{Object, Panel, apart, is, prop, text};
 
 /// How high it is if the screen has nothing at its edge itself
 const HEIGHT: f64 = 44.0;
+/// The same on its side, where there is less space, and a camera is beside everything
+const LOW: f64 = 28.0;
+/// How wide what comes down is then, at most, and notifications that have just come
+const SHEET_WIDTH: f64 = 480.0;
+const BANNER_WIDTH: f64 = 440.0;
 
 /// How wide the middle of it is that stays empty, as many phones have a camera there. A `screen` can say this with its
 /// `cutout`.
@@ -26,7 +31,13 @@ const MARGIN: f64 = 24.0;
 const BESIDE: f64 = 8.0;
 
 /// What nobody needs elsewhere
-pub const OBSERVED: [&str; 3] = ["audio-stream", "capture-tool", "desktop-picture"];
+pub const OBSERVED: [&str; 5] = [
+    "audio-stream",
+    "capture-tool",
+    "desktop-picture",
+    "orientation-sensor",
+    "screen-settings",
+];
 
 /// The views that get all that a finger does once it has pressed them
 const BAR_VIEW: &str = "phone-bar";
@@ -123,6 +134,8 @@ struct Shape {
     right: f64,
     /// In the middle
     gap: f64,
+    /// What a camera at the left or right takes from windows, too
+    beside: (f64, f64),
 }
 
 impl Default for Shape {
@@ -132,6 +145,7 @@ impl Default for Shape {
             left: MARGIN,
             right: MARGIN,
             gap: CUTOUT,
+            beside: (0.0, 0.0),
         }
     }
 }
@@ -152,6 +166,31 @@ impl Shape {
                 shape.gap = 2.0 * (middle - start).max(end - middle).max(0.0);
             }
             shape.top = HEIGHT.max(y + h);
+        }
+        shape.top = top.unwrap_or(shape.top);
+        shape
+    }
+
+    /// The same if the screen is wider than high. Its camera is at a side then, unless it was built that way.
+    fn wide(width: f64, top: Option<f64>, cutout: Option<[f64; 4]>) -> Self {
+        let mut shape = Self {
+            top: LOW,
+            gap: 0.0,
+            ..Self::default()
+        };
+        if let Some([x, y, w, h]) = cutout {
+            if x + w < width / 3.0 {
+                shape.beside.0 = x + w;
+                shape.left = MARGIN.max(x + w + BESIDE);
+            } else if x > width * 2.0 / 3.0 {
+                shape.beside.1 = width - x;
+                shape.right = MARGIN.max(width - x + BESIDE);
+            } else {
+                return Self {
+                    top: top.unwrap_or(LOW.max(y + h)),
+                    ..Self::new(width, top, cutout)
+                };
+            }
         }
         shape.top = top.unwrap_or(shape.top);
         shape
@@ -206,6 +245,27 @@ impl Phone {
     /// How much space there is next to the cutout
     fn side(&self) -> f64 {
         self.shape.side(self.width)
+    }
+
+    fn is_wide(&self) -> bool {
+        self.width > self.screen
+    }
+
+    /// Where what comes down begins, and how wide it is, if it isn't as wide as the screen: controls are at the right,
+    /// where they come from, and all else in the middle.
+    fn sheet_place(&self, most: f64, is_right: bool) -> Option<(f64, f64)> {
+        let (before, after) = self.shape.beside;
+        let room = self.width - before - after;
+        (self.is_wide() && room > most).then(|| match is_right {
+            true => (self.width - after - most, most),
+            false => (before + ((room - most) / 2.0).round(), most),
+        })
+    }
+
+    /// How wide notifications are, about
+    fn breadth(&self) -> f64 {
+        let place = self.sheet_place(SHEET_WIDTH, false);
+        place.map_or(self.width, |(_, width)| width)
     }
 
     /// Where a pointer is on its screen. Events have it in the plane of all screens.
@@ -383,8 +443,12 @@ impl<W: Write> Panel<W> {
             _ => None,
         };
         // Its views say this a moment later.
-        let width = numbers("width").first().copied().filter(|w| *w > 0.0);
-        Shape::new(width.unwrap_or(self.phone.width), top, cutout)
+        let side = |name| numbers(name).first().copied().filter(|w| *w > 0.0);
+        let width = side("width").unwrap_or(self.phone.width);
+        match width > side("height").unwrap_or(self.phone.screen) {
+            true => Shape::wide(width, top, cutout),
+            false => Shape::new(width, top, cutout),
+        }
     }
 
     /// Find out where its screen is, and put all of it there.
@@ -426,6 +490,7 @@ impl<W: Write> Panel<W> {
             left,
             right,
             gap,
+            beside,
         } = self.phone.shape;
         self.phone.top = top;
         let sides = match left == right {
@@ -436,8 +501,14 @@ impl<W: Write> Panel<W> {
             "" => String::new(),
             id => format!(" screen={}", quote(id)),
         };
+        let mut edges = format!("top={top}");
+        for (name, size) in [("left", beside.0), ("right", beside.1)] {
+            if size > 0.0 {
+                let _ = write!(edges, " {name}={size}");
+            }
+        }
         let space = format!(
-            "+reserve space top={top} safe{screen}
+            "+reserve space {edges} safe{screen}
              @view {BAR_VIEW} class=\"absolute left-0 top-0 w-full h-[{top}px] flex flex-row
                 items-center {sides}\"
              @view phone-gap class=\"w-[{gap}px] shrink-0\""
@@ -795,7 +866,7 @@ impl<W: Write> Panel<W> {
             return;
         };
         let far = lands(x, speed.x);
-        if is_moving && is_far(far, self.phone.width) {
+        if is_moving && is_far(far, self.phone.breadth()) {
             let to = self.phone.width.copysign(far);
             self.phone.away.push((view.to_owned(), to, now + 2 * GOES));
             let reason = [Prop::val("reason", "dismissed")];
@@ -819,6 +890,46 @@ impl<W: Write> Panel<W> {
     }
 
     // -- Controls -------------------------------------------------------------------------------
+
+    /// What people have decided about the screen of the phone. Without that, nobody can turn it.
+    fn own_settings(&self) -> Option<&Object> {
+        let screen = self.phone_screen()?;
+        let name = screen.id.split_once(':').map_or(&*screen.id, |(_, id)| id);
+        let all = self.tree.objects_of_type("screen-settings");
+        all.into_iter().find(|s| text(s, "name") == name)
+    }
+
+    /// Something says how it is held.
+    fn has_sensor(&self) -> bool {
+        !self.tree.objects_of_type("orientation-sensor").is_empty()
+    }
+
+    /// Whether it turns by itself, or, if it can't, whether it is on its side
+    fn is_rotation_on(&self) -> bool {
+        match self.has_sensor() {
+            true => (self.own_settings()).is_some_and(|s| text(s, "orientation").is_empty()),
+            false => self.phone.is_wide(),
+        }
+    }
+
+    fn switch_rotation(&mut self) {
+        let Some(settings) = self.own_settings() else {
+            return;
+        };
+        let now = self.phone_screen().map_or("", |s| text(s, "orientation"));
+        let to = match (self.has_sensor(), self.is_rotation_on()) {
+            (true, false) => "auto",
+            // As it is
+            (true, true) if !now.is_empty() => now,
+            (true, true) if self.phone.is_wide() => "landscape-left",
+            (true, true) => "portrait",
+            (false, _) if !now.is_empty() => "auto",
+            (false, true) => "portrait",
+            (false, false) => "landscape",
+        };
+        let (id, to) = (settings.id.clone(), [Prop::val("to", to.to_owned())]);
+        self.batch(|em| em.message("turn", &id, &to));
+    }
 
     /// Whoever records the screen has a sign for that, which stops it.
     fn recording(&self) -> Option<&Object> {
@@ -852,6 +963,7 @@ impl<W: Write> Panel<W> {
         }
         match view {
             "phone-dark" => self.toggle_scheme(),
+            "phone-turn" => self.switch_rotation(),
             "phone-end" => self.phone.page = Page::Ends,
             "phone-end-no" => {
                 self.phone.page = match self.phone.page {

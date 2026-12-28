@@ -7,12 +7,15 @@
 //!
 //! A phone has its own part of the plane, with a gap, as it isn't next to anything. Nothing goes from there to the other
 //! screens or back: neither a pointer nor what is drawn. See `DEVICES.md`.
+//!
+//! What is on a screen can be turned inside of it, see [`turn`].
 
 mod monitors;
 mod output;
 mod plane;
 mod pointer;
 mod remote;
+mod turn;
 
 use std::collections::HashMap;
 
@@ -29,6 +32,9 @@ pub use monitors::{
 pub use output::{CopyProps, answer_ack, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
 pub use remote::{RemoteInput, RemoteStep};
+#[cfg(test)]
+pub use turn::Old;
+pub use turn::{Going, OrientationProps, Turned, Turns, turned_size};
 
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
@@ -49,8 +55,10 @@ pub struct ScreenSettingsProps {
     pub main: bool,
     /// What it is used as, such as `phone`
     pub device: Option<String>,
-    /// Where a camera is: `x y width height`
+    /// Where a camera is if nothing is turned: `x y width height`
     pub cutout: Option<String>,
+    /// How what it shows is turned: `portrait`, `landscape` and so on. Without it, that depends on how it is held.
+    pub orientation: Option<String>,
 }
 
 /// A `virtual-screen`, which is only a picture for whoever has made it
@@ -81,7 +89,7 @@ pub struct Screen {
     pub id: String,
     pub name: String,
     pub source: Source,
-    /// Those that it really has
+    /// Those that it really has, the way it is turned
     pub pixels: UVec2,
     /// How many there are for a logical one, as the screen wants it
     pub base: f32,
@@ -92,6 +100,10 @@ pub struct Screen {
     /// Such as `phone`, or nothing if it is a desktop
     pub device: Option<&'static str>,
     pub cutout: Option<String>,
+    /// How it is turned, if it isn't as it was built
+    pub orientation: Option<&'static str>,
+    /// By how many quarters to the right that is done in the window
+    pub turn: u8,
 }
 
 /// A window has got a number, which never changes.
@@ -271,7 +283,8 @@ impl Screens {
         // While someone holds on to something, the pointer can be anywhere outside.
         let (screen, part) = parts.min_by(|a, b| far(a.1).total_cmp(&far(b.1)))?;
         let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
-        let mut new = min + (at - part.min.as_vec2()) / screen.shown;
+        let at = turn::to_content(at - part.min.as_vec2(), part.size().as_vec2(), screen.turn);
+        let mut new = min + at / screen.shown;
         if let Some((left, right)) = self.region(screen) {
             // Not halfway between two, where it would be on both
             new.x = new.x.clamp(left + 1.0, right - 1.0);
@@ -318,6 +331,7 @@ pub fn build(app: &mut App) {
 
     app.init_resource::<Screens>()
         .init_resource::<RemoteInput>()
+        .init_resource::<Turns>()
         .init_resource::<plane::Shifts>()
         .add_systems(
             First,
@@ -332,7 +346,7 @@ pub fn build(app: &mut App) {
         .add_systems(Update, monitors::open_and_close)
         .add_systems(
             PostUpdate,
-            (tell_screens, plane::fit_plane)
+            (tell_screens, turn::step, plane::fit_plane)
                 .chain()
                 .after(arrange)
                 .after(CameraUpdateSystems)
@@ -439,6 +453,8 @@ pub fn arrange(
     follows: Option<Res<FollowsMonitors>>,
     virtuals: Query<(Entity, &ByoNode, &VirtualScreenProps, &Made)>,
     copies: Query<(), With<output::CopyProps>>,
+    orientations: Query<(&OrientationProps, &Made)>,
+    mut turns: ResMut<Turns>,
     device: Option<Res<RenderDevice>>,
     mut scale: ResMut<Scale>,
     mut screens: ResMut<Screens>,
@@ -541,6 +557,8 @@ pub fn arrange(
                 place: place(wish, part.size(), shown),
                 device: None,
                 cutout: None,
+                orientation: None,
+                turn: 0,
             };
             found.push(Found {
                 screen,
@@ -582,6 +600,8 @@ pub fn arrange(
                 place: place(wish, pixels, shown),
                 device: None,
                 cutout: None,
+                orientation: None,
+                turn: 0,
                 id,
             },
             has_place: wish.is_some_and(|w| w.x.is_some()),
@@ -611,11 +631,66 @@ pub fn arrange(
         screen.device = device.and_then(screens::device);
         screen.cutout = wish.and_then(|w| w.cutout.clone());
     }
+
+    turns.keep(|id| found.iter().any(|f| f.screen.id == id));
+    let mut held: Vec<_> = orientations.iter().collect();
+    held.sort_by_key(|(_, made)| made.0);
+    let sensor = held.iter().rev().find(|(props, _)| props.to.is_none());
+    let mut has_new_picture = false;
+    for (i, Found { screen, .. }) in found.iter_mut().enumerate() {
+        let Source::Window(window, part) = screen.source else {
+            continue;
+        };
+        let is_here = |props: &OrientationProps| match props.screen.as_deref() {
+            Some(id) => id.rsplit(':').next() == Some(screen.id.as_str()),
+            None => i == 0,
+        };
+        let mut asked = held.iter().rev().map(|(props, _)| *props);
+        let asked = asked.find(|props| props.to.is_some() && is_here(props));
+        let wants = turn::Wants {
+            is_phone: screen.is_phone(),
+            chosen: wish(&screen.id).and_then(|w| w.orientation.as_deref()),
+            asked: asked.and_then(|props| props.to.as_deref()),
+            sensor: sensor.map(|(props, _)| props.side()),
+        };
+        let plane = screens.plane().zip(screens.get(&screen.id));
+        let old = plane.map(|(plane, old)| {
+            let rect = old.drawn(plane.density);
+            let min = rect.min - plane.min.as_vec2();
+            turn::Old {
+                image: plane.image.clone(),
+                rect: Rect::from_corners(min, min + rect.size()),
+                turn: old.turn,
+            }
+        });
+        let next = turns.next(&screen.id, part.size(), &wants, old);
+        has_new_picture |= next.is_new;
+        if next.turns_window
+            && follows.is_none()
+            && let Ok((_, mut window, ..)) = windows.get_mut(window)
+        {
+            let size = window.physical_size();
+            window.resolution.set_physical_resolution(size.y, size.x);
+        }
+        (screen.turn, screen.orientation) = (next.turn, next.orientation);
+        let pixels = turned_size(part.size().as_vec2(), next.turn);
+        screen.pixels = pixels.as_uvec2();
+        let size = pixels.as_dvec2() / f64::from(screen.shown);
+        (screen.place.width, screen.place.height) = (size.x, size.y);
+        if next.held != 0
+            && let Some(cutout) = &mut screen.cutout
+            && let Some(place) = Place::parse(cutout, ' ')
+        {
+            // A window that is turned has its new shape already.
+            let size = turned_size(part.size().as_vec2(), next.held + next.turn);
+            *cutout = turn::turned_place(place, size / screen.shown, next.held).to_prop();
+        }
+    }
     let mut new = put(found);
 
     let limit = device.map_or(MAX_TEXTURE_SIZE, |d| d.limits().max_texture_dimension_2d);
-    let is_plane = new.len() > 1 || has_virtuals || !copies.is_empty();
-    let old = screens.plane.take();
+    let is_plane = new.len() > 1 || has_virtuals || !copies.is_empty() || turns.needs_picture();
+    let old = screens.plane.take().filter(|_| !has_new_picture);
     if is_plane && !new.is_empty() {
         let is_composited = settings.rendering.as_deref() == Some("composited");
         let (density, is_limited) = density(&new, is_composited, limit);
@@ -749,6 +824,7 @@ fn tell_screens(
             props.extend((i == 0).then(|| Prop::flag("main")));
             props.extend(screen.device.map(|d| Prop::val("device", d)));
             props.extend(screen.cutout.as_deref().map(|c| Prop::val("cutout", c)));
+            props.extend(screen.orientation.map(|o| Prop::val("orientation", o)));
             match screen.source {
                 Source::Virtual(entity) => {
                     let node = nodes.get(entity).ok();
@@ -798,6 +874,8 @@ mod tests {
                 place,
                 device: None,
                 cutout: None,
+                orientation: None,
+                turn: 0,
             },
             has_place: at.is_some(),
         }
@@ -851,6 +929,23 @@ mod tests {
             ..default()
         };
         assert!(!only.is_apart() && only.region(&only.all[0]).is_none());
+    }
+
+    #[test]
+    fn a_finger_on_a_turned_screen() {
+        let window = Entity::from_bits(7);
+        let mut phone = found("p", (1688, 780), 2.0, None).screen;
+        phone.source = Source::Window(window, URect::new(100, 0, 880, 1688));
+        phone.turn = 1;
+        let screens = Screens {
+            all: vec![phone],
+            ..default()
+        };
+        let at = |x, y| screens.from_window(window, Vec2::new(x, y), |_| true);
+        // The corner at the top right of the display is where everything begins.
+        assert_eq!(at(880.0, 0.0), Some(Vec2::ZERO));
+        assert_eq!(at(100.0, 0.0), Some(Vec2::new(0.0, 390.0)));
+        assert_eq!(at(880.0, 1688.0), Some(Vec2::new(844.0, 0.0)));
     }
 
     #[test]

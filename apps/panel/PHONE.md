@@ -20,6 +20,9 @@ the wallpaper go on below it. Its `reserve` has the flag `safe`, which says that
 The middle is empty, as many phones have a camera there. The `cutout` of the `screen` says where that is. If it is close to a corner, only that side has less
 space. Without one, 130 px in the middle stay empty.
 
+If the screen is wider than high, the bar is 28 px high, and nothing in the middle stays empty. A camera is at the left or right then, and the `reserve` says so with `left` or
+`right`, for windows and the home screen. What comes down is 480 px wide at most: controls at the right, and notifications in the middle.
+
 At the right, from left to right: a red dot while someone records the screen, a line for tasks that run, and signs for Do Not Disturb, a microphone
 that is used, a Bluetooth device that is connected, and Wi-Fi. Then the battery, which is red if it is nearly empty.
 Not all of them fit next to the camera. The battery, the red dot and the microphone are always there. The others come in this order, as long as there is space: Wi-Fi, Do Not
@@ -41,7 +44,7 @@ bar itself is for this, so apps get everything below it.
 
 - **Notifications**: the day, what is next in the calendars, tasks, and all notifications. One that is moved to the side is
   closed. New ones come as cards below the bar, and can be pushed up to be out of the way.
-- **Controls**: Wi-Fi, Bluetooth, dark mode, Do Not Disturb, pictures and videos of the screen, volume, brightness, and what plays. Below that are the tray
+- **Controls**: Wi-Fi, Bluetooth, dark mode, Do Not Disturb, whether the screen turns by itself (Rotate) or, without a sensor, whether it is on its side (Landscape), pictures and videos of the screen, volume, brightness, and what plays. Below that are the tray
   icons of programs, with their names. A tap does what a click does on the desktop, and holding one opens its menu. At the end are buttons to
   lock the screen, to sleep, restart, shut down or log out, and for Settings. What ends everything asks first, in the same place.
 

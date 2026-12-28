@@ -1315,8 +1315,8 @@ pub fn reconcile_tty_style(
 ///
 /// Runs in PostUpdate after `reconcile_views` (which may set `ScrollPosition`
 /// from daemon props). We override `ScrollPosition` with the clamped value
-/// from our physics (source of truth), and apply the overflow as a
-/// `UiTransform` translation for the rubberband visual effect.
+/// from our physics (source of truth), and apply the overflow to the
+/// `UiTransform`, which moves or stretches it as [`Ends`](crate::scroll::Ends) say.
 pub fn apply_overscroll_offset(
     mut commands: Commands,
     mut physics: ResMut<crate::scroll::ScrollPhysics>,
@@ -1327,6 +1327,7 @@ pub fn apply_overscroll_offset(
         &mut UiTransform,
         &crate::scroll::OverscrollState,
         &ActiveTransitions,
+        &ComputedNode,
     )>,
 ) {
     // Apply controlled scroll prop overrides to physics.
@@ -1354,7 +1355,8 @@ pub fn apply_overscroll_offset(
     // Apply visual overscroll offset (or reset to base when overscroll clears).
     // We must NOT skip the (0,0) case — the UiTransform needs to be reset
     // to the base value when overscroll transitions from non-zero to zero.
-    for (entity, mut ui_transform, overscroll, active) in &mut overscroll_query {
+    let ends = physics.ends;
+    for (entity, mut ui_transform, overscroll, active, computed) in &mut overscroll_query {
         let offset = |prop, offset: f32| {
             let base = active.value(prop).and_then(|v| v.as_val());
             match base.unwrap_or(Val::ZERO) {
@@ -1363,8 +1365,14 @@ pub fn apply_overscroll_offset(
                 _ => Val::Px(offset),
             }
         };
-        ui_transform.translation.x = offset(AnimatableProp::TranslateX, overscroll.offset_x);
-        ui_transform.translation.y = offset(AnimatableProp::TranslateY, overscroll.offset_y);
+        let scale = |prop| active.value(prop).and_then(|v| v.as_f32()).unwrap_or(1.0);
+        let own = Vec2::new(scale(AnimatableProp::ScaleX), scale(AnimatableProp::ScaleY));
+        let size = computed.size() * computed.inverse_scale_factor() * own;
+        let (x, more_x) = ends.place(overscroll.offset_x, size.x);
+        let (y, more_y) = ends.place(overscroll.offset_y, size.y);
+        ui_transform.translation.x = offset(AnimatableProp::TranslateX, x);
+        ui_transform.translation.y = offset(AnimatableProp::TranslateY, y);
+        ui_transform.scale = own * Vec2::new(more_x, more_y);
 
         // Once overscroll is zero and UiTransform has been reset to base,
         // remove the component so we don't re-run this every frame.

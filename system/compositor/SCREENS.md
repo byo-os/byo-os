@@ -82,6 +82,49 @@ An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130
 screen is a phone if its shorter side has less than 500 px, also for those that have no entry.
 The name is that of the plug, as we don't get to know which monitor it is: two that are swapped get the settings of each other.
 
+## Orientation
+
+What is on a screen can be turned inside of it, as on a phone that someone holds sideways. The display stays as it is. Its `screen` has another
+`width`, `height` and `pixels` then, and says how it is turned:
+
+```
++screen dsi-1 x=0 y=0 width=844 height=390 … device=phone cutout="0 130 40 130" orientation=landscape-left
+```
+
+| `orientation` | |
+|---|---|
+| none | as it was built |
+| `landscape-left` | the device was turned to the left, so its right side is up |
+| `landscape-right` | to the right |
+| `upside-down` | |
+| `portrait` | for one that was built wide |
+
+Everyone lays out again as for any other new size, and nobody else has to know about it: everything on the [plane](#one-plane) is upright, so are pictures and copies of the
+screen, and what pointers and fingers do is turned back in the first step (`screens/pointer.rs`). Only when its part of the plane is put into the window is it turned
+(`render/turn.rs`). That is why there also is a plane with a single screen while that is turned. `cutout` in `screen-settings` is always as if nothing were turned.
+
+What decides, the first one that says something:
+
+1. the app in front on a phone, with `orientation=landscape` or `portrait` of its [`app-window`](../../services/windows/WINDOWS.md). `byo-windows` passes that on:
+   `+screen-orientation o to=landscape screen=compositor:dsi-1`;
+2. `orientation` of its `screen-settings`, from `screens = ["dsi-1 orientation=portrait"]` in the domain `display`. It can also be `landscape` for whichever side fits. This is the
+   rotation lock;
+3. for a phone, the side that is up: `+orientation-sensor orientation up=right` of [`byo-hardware`](../../services/hardware/HARDWARE.md). If that is the bottom, or unknown, nothing changes.
+
+People and programs with the profile `hardware` turn it with a message to the settings:
+
+```
+.turn settings:screen-dsi-1 to=landscape
+.turn settings:screen-dsi-1 by=left
+.turn settings:screen-dsi-1 to=auto
+```
+
+When it changes, the last picture stays until nobody has anything more to say, for 350 ms at most. Then it turns within the display, gets the shape of the new one on the way, and
+fades into it. Without motion, it only fades. `screens/turn.rs` has the steps.
+
+In a window on a computer, the display lies there like a phone on a table, so what is in it is on its side. ⌃⇧F7 turns a phone to the left. With `--turn-window`
+(`./run.sh --phone --turn-window`), the window gets the other shape instead, and everything stays upright, without the motion. `--size 844x390` is one that was built wide.
+
 ## In a window
 
 `byo-compositor --screens 2` opens two windows, and each is a screen. One can add more in Settings > Display, or with

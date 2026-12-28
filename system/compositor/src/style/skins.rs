@@ -91,6 +91,10 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("slider-face", ""),
     ("slider-grip", ""),
+    (
+        "slider-mark",
+        "self-center w-0.5 h-2.5 -ml-px rounded-full bg-fg-faint",
+    ),
     ("slider-ticks", "hidden"),
     ("slider-tick", ""),
     ("scroll-track", "rounded-full bg-raised/50"),
@@ -628,6 +632,10 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     // Around the list of apps
     ("launcher-main", ""),
+    // The name of whoever uses this, above two columns, and these
+    ("launcher-header", "border-b border-line-faint"),
+    ("launcher-pins", ""),
+    ("launcher-side", "border-l border-line-faint"),
     ("launcher-item", "h-8 rounded-lg"),
     ("launcher-item-selected", "bg-highlight"),
     (

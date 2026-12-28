@@ -1011,6 +1011,21 @@ fn what_others_know() {
         &text(&sections["displays"]),
         &["Resolution: 3024 × 1964\nScaled to: 1512 × 982\nScale: 200%\n"],
     );
+    // Programs only hear whole scales, but the compositor knows better.
+    t.send(
+        "+screen c:b name=Beamer width=1920 height=1080 scale=1 pixel-ratio=1 pixels='1920 1080'
+         +screen c:a name=Built-in width=2016 height=1309 scale=1.5 pixel-ratio=2 pixels='3024 1964' main",
+    );
+    let sections: BTreeMap<_, _> = t.app.sections().into_iter().collect();
+    let displays = text(&sections["displays"]);
+    has_all(
+        &displays,
+        &[
+            "[Built-in]\nResolution: 3024 × 1964\nScaled to: 2016 × 1309\nScale: 150%\n",
+            "[Beamer]\nResolution: 1920 × 1080\nScaled to: 1920 × 1080\nScale: 100% (Recommended)\n",
+        ],
+    );
+    assert!(displays.find("[Built-in]") < displays.find("[Beamer]"));
 }
 
 #[test]

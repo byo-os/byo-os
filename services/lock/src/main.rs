@@ -129,6 +129,8 @@ pub struct Screen {
     pub field: u64,
     /// On a phone, one only sees the clock until someone swipes up.
     pub is_up: bool,
+    /// Someone wants the keys on the screen, though this isn't a phone.
+    pub wants_keys: bool,
     /// Where a finger that does that began
     lifted: Option<f64>,
     pub keys: Keys,
@@ -221,6 +223,7 @@ impl Screen {
             message: Default::default(),
             field: 0,
             is_up: false,
+            wants_keys: false,
             lifted: None,
             keys: Keys::default(),
             shaken: None,
@@ -274,8 +277,13 @@ impl Screen {
         self.known.get(&self.on).or(self.known.main())
     }
 
-    /// Whether that is a phone. The others are as they are.
+    /// Whether it looks as on a phone: that is one, or someone wants its keys.
     pub fn is_phone(&self) -> bool {
+        self.wants_keys || self.is_on_phone()
+    }
+
+    /// Whether that is a phone. The others are as they are.
+    pub fn is_on_phone(&self) -> bool {
         match self.host() {
             Some(host) if self.known.len() > 1 => host.is_phone(),
             host => self.says_phone || host.is_some_and(|s| s.is_phone()),
@@ -325,7 +333,7 @@ impl Screen {
                 self.page(|page| page.patch(self.kind(), &root, &[Prop::remove("screen")]));
             }
         }
-        if self.is_phone() != was_phone {
+        if self.is_phone() != was_phone || (self.wants_keys && self.is_on_phone()) {
             self.lower();
             self.draw();
             self.focus();
@@ -487,6 +495,7 @@ impl Screen {
     /// Only show the clock, and forget what was typed. The login screen has more to choose from, so it is always up.
     fn lower(&mut self) {
         self.is_up = matches!(self.mode, Mode::Greeter);
+        self.wants_keys = false;
         self.lifted = None;
         self.keys.take();
         self.keys.board = match &*self.settings["keys"] {
@@ -1094,6 +1103,15 @@ impl Screen {
                 {
                     self.choose(person);
                 }
+            }
+            ("press", _) if id == "screen-keys" => {
+                let wants_keys = !self.wants_keys;
+                self.lower();
+                if wants_keys {
+                    (self.wants_keys, self.is_up) = (true, true);
+                }
+                self.draw();
+                self.focus();
             }
             ("press", _) if id == "back" => self.go_back(),
             ("press", _) if id == "other" => {

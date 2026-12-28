@@ -33,6 +33,11 @@ Others only see how long it is.
 “123” is for large keys with only digits, and “ABC” for the others. The setting `keys` in the domain `lock`, `letters` or `digits`, has which
 of them were used last. After a minute without use, what was typed is forgotten, and there is only the clock again.
 
+### Keys on the screen elsewhere
+
+On a computer, the button “Show Keyboard” at the bottom has the same keys, for who can't use a real one. “Hide Keyboard”, Escape or
+a minute without use leads back.
+
 ### Why nobody gets around it
 
 - The compositor does the hiding, see [`INPUT.md`](../../system/compositor/INPUT.md#locking-the-screen). While there is a

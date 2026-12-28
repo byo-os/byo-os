@@ -6,7 +6,7 @@ use byo_kit::objects::{Object, is, text};
 
 use crate::model::{Group, duration, filled, percent};
 
-pub const KINDS: [&str; 7] = [
+pub const KINDS: [&str; 8] = [
     "radio",
     "network",
     "bluetooth-device",
@@ -14,6 +14,7 @@ pub const KINDS: [&str; 7] = [
     "battery",
     "power-profile",
     "process",
+    "screen",
 ];
 
 /// The screen that the window is on: its size as programs see it, and how many pixels one of these is
@@ -44,7 +45,13 @@ pub fn complete(
 ) -> Vec<Group> {
     let mut groups = found.to_vec();
     match section {
-        "displays" => groups.splice(0..0, screen.map(screen_group)).for_each(drop),
+        "displays" => {
+            let mut own: Vec<Group> = screens(tree);
+            if own.is_empty() {
+                own.extend(screen.map(screen_group));
+            }
+            groups.splice(0..0, own).for_each(drop);
+        }
         "sound" => {
             let devices = all(tree, "audio-device").into_iter().map(sound);
             groups.splice(0..0, devices).for_each(drop);
@@ -78,6 +85,40 @@ pub fn complete(
         _ => {}
     }
     filled(groups)
+}
+
+/// What the compositor says about each, the main one first. The scale is the whole one, as in the settings.
+fn screens(tree: &ObjectTree) -> Vec<Group> {
+    // Nobody sees the others here.
+    let mut all = all(tree, "screen");
+    all.retain(|s| text(s, "of").is_empty());
+    all.sort_by_key(|s| !is(s, "main"));
+    let group = |screen: &Object| {
+        let number = |name| text(screen, name).parse::<f64>().ok().filter(|n| *n > 0.0);
+        let size = |width: f64, height: f64| format!("{width:.0} × {height:.0}");
+        let pixels = text(screen, "pixels").split_once(' ');
+        let pixels = pixels.map(|(width, height)| format!("{width} × {height}"));
+        let scale = number("scale").map(|scale| {
+            let own = number("pixel-ratio").unwrap_or(scale);
+            match (scale - own).abs() < 0.001 {
+                true => format!("{} (Recommended)", percent(scale)),
+                false => percent(scale),
+            }
+        });
+        let looks = number("width").zip(number("height"));
+        let name = match text(screen, "name") {
+            "" => "Display",
+            name => name,
+        };
+        Group::new(name)
+            .row("Resolution", pixels)
+            .row(
+                "Scaled to",
+                looks.map(|(width, height)| size(width, height)),
+            )
+            .row("Scale", scale)
+    };
+    all.into_iter().map(group).collect()
 }
 
 fn screen_group(screen: Screen) -> Group {

@@ -1,11 +1,11 @@
 //! “Dock and Menu Bar”, which `byo-launcher` and `byo-panel` draw
 
 use byo::Prop;
-use byo_kit::out::SharedOut;
-use byo_kit::page::Page;
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::{Page, flag_if};
 use byo_kit::props::get;
 
-use crate::matching::{self, DOCK_LOOK, DOCK_SIDE};
+use crate::matching::{self, DOCK_LOOK, DOCK_SIDE, LAUNCHER_LOOK};
 use crate::parts::{card, mark, picture, row, select, switch, wide_row};
 use crate::settings::Settings;
 
@@ -93,6 +93,7 @@ pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
             switch("opt-dock-previews", settings.is("dock-previews"), page);
         });
     });
+    draw_launcher(effective(LAUNCHER_LOOK), settings, page);
     card("bar", "Menu bar", page, |page| {
         row("bar-menus-r", "App menus", "", page, |page| {
             let options = "global=Top of screen\nwindow=In windows\nvertical=Floating";
@@ -126,6 +127,67 @@ pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     });
 }
 
+/// The menu with all apps, with a small picture of each style
+fn draw_launcher(style: &str, settings: &Settings, page: &mut Page) {
+    // What it is called, where it is on the screen, and the parts of it
+    const STYLES: [(&str, &str, &str, &[&str]); 4] = [
+        (
+            "menu",
+            "Menu",
+            "items-end justify-center pb-[4px]",
+            &["w-[8px] h-6", "w-[28px] h-6"],
+        ),
+        (
+            "list",
+            "List",
+            "items-end justify-start pl-[3px] pb-[4px]",
+            &["w-[16px] h-7"],
+        ),
+        (
+            "two-columns",
+            "Two Columns",
+            "items-end justify-start pl-[3px] pb-[4px]",
+            &["w-[17px] h-7", "w-[11px] h-7"],
+        ),
+        (
+            "full-screen",
+            "Full Screen",
+            "items-center justify-center",
+            &["w-[64px] h-[38px]"],
+        ),
+    ];
+    card("launcher", "All Apps", page, |page| {
+        wide_row("launcher-style-r", "Style", "", page, |page| {
+            let class = "flex flex-row flex-wrap gap-3 pt-1";
+            page.view("launcher-styles", class, |page| {
+                for (name, label, place, parts) in STYLES {
+                    let is_chosen = style == name;
+                    let id = format!("pick-launcher-style-{name}");
+                    let class = format!("{place} gap-[2px]");
+                    picture(&id, label, &class, is_chosen, page, |page| {
+                        for (i, size) in parts.iter().enumerate() {
+                            let class = format!("{size} rounded-[2px] {}", mark(is_chosen));
+                            page.view(&format!("{id}-{i}"), &class, |_| ());
+                        }
+                    });
+                }
+            });
+        });
+        let label = "Show pinned apps on the desktop";
+        let note = "Files on the desktop are hidden";
+        row("launcher-desktop-r", label, note, page, |page| {
+            let is_on = settings.is("launcher-on-desktop");
+            switch("opt-launcher-on-desktop", is_on, page);
+        });
+        row("launcher-reset-r", "Pinned apps", "", page, |page| {
+            let mut props = vec![val("label", "Reset"), val("size", "sm")];
+            let is_usual = settings.get("launcher-pinned").is_empty();
+            flag_if(&mut props, "disabled", is_usual);
+            page.put("button", "launcher-reset", &props);
+        });
+    });
+}
+
 /// On a phone, this is on the page “Date and Time”, as it has no menu bar.
 pub fn draw_week(note: &str, settings: &Settings, page: &mut Page) {
     row("bar-week-r", "First day of the week", note, page, |page| {
@@ -149,7 +211,7 @@ fn draw_taskbar(settings: &Settings, page: &mut Page) {
     });
 }
 
-/// What the settings that aren't the same words as here are set to: the switches, and the place of the menus.
+/// What the settings that aren't the same words as here are set to: the switches, the place of the menus, and what is pinned.
 /// Returns whether it was one of them.
 pub fn event(
     kind: &str,
@@ -158,6 +220,11 @@ pub fn event(
     settings: &mut Settings,
     out: &SharedOut,
 ) -> bool {
+    if (kind, id) == ("press", "launcher-reset") {
+        // It can be undone, as everything here.
+        settings.unset("launcher-pinned", out);
+        return true;
+    }
     if kind != "change" {
         return false;
     }

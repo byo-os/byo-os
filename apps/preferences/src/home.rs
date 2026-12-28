@@ -123,6 +123,18 @@ pub fn draw_keyboard(settings: &Settings, page: &mut Page) {
             });
         }
     });
+    let note = "A keyboard for the mouse, in a panel that you can move and resize";
+    card_with_note("screen-panel", "Desktop", note, page, |page| {
+        for (key, label) in [
+            ("panel", "Show keyboard panel"),
+            ("function-keys", "Function keys"),
+        ] {
+            let name = format!("keyboard-{key}");
+            row(&format!("screen-{key}-r"), label, "", page, |page| {
+                switch(&format!("opt-{name}"), settings.is(&name), page);
+            });
+        }
+    });
 }
 
 /// Returns whether it was about this.

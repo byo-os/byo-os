@@ -88,7 +88,18 @@ pub fn select_with_icons(id: &str, options: &str, icons: &str, value: &str, page
 
 /// `(from, to, step)`
 pub fn slider(id: &str, range: (f64, f64, f64), value: f64, page: &mut Page) {
-    let props = [
+    slider_with_mark(id, range, value, None, page);
+}
+
+/// The same with a line at the value that is recommended, which is easy to hit
+pub fn slider_with_mark(
+    id: &str,
+    range: (f64, f64, f64),
+    value: f64,
+    mark: Option<f64>,
+    page: &mut Page,
+) {
+    let mut props = vec![
         val("min", range.0.to_string()),
         val("max", range.1.to_string()),
         val("step", range.2.to_string()),
@@ -96,6 +107,7 @@ pub fn slider(id: &str, range: (f64, f64, f64), value: f64, page: &mut Page) {
         val("events", "input,change"),
         flag("plain"),
     ];
+    props.extend(mark.map(|mark| val("mark", mark.to_string())));
     let class = "w-[110px] @md:w-[180px] shrink-0 flex flex-col";
     page.view(&format!("{id}-box"), class, |page| {
         page.put("slider", id, &props);

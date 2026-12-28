@@ -46,7 +46,7 @@ rules = ["allow claim text-field", "allow ask dictation?start,stop"]
 [[process]]
 name = "windows"
 command = "cargo run -p byo-windows"
-rules = ["allow claim app-window,document-title,floating-panel", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
+rules = ["allow claim app-window,document-title,floating-panel", "allow make screen-orientation", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
 
 # Views of folders, dialogs for choosing files, and pictures of what is in them
 [[process]]
@@ -158,7 +158,7 @@ rules = ["allow claim character-view"]
 name = "dictionary"
 command = "cargo run -p byo-dictionary"
 profile = "input"
-rules = ["allow make dictionary"]
+rules = ["allow make dictionary,installed-items"]
 
 # Korean, Japanese and Chinese
 [[process]]
@@ -177,7 +177,7 @@ rules = ["allow make ime,keyboard", "allow ask view,text,layer,tty?text,focus,te
 [[process]]
 name = "speech"
 command = "cargo run -p byo-speech"
-rules = ["allow make speech"]
+rules = ["allow make speech,installed-items"]
 
 # Writes what someone says. The microphone is only on after someone has allowed that, and while there is a panel for it.
 [[process]]
@@ -247,7 +247,7 @@ command = "cargo run -p byo-weather"
 [[process]]
 name = "components"
 command = "cargo run -p byo-components"
-rules = ["allow make components"]
+rules = ["allow make components", "allow ask installed-items?remove"]
 
 # What others may connect to on this computer, and what programs connect to. Its questions have to be above everything else.
 [[process]]
@@ -282,6 +282,7 @@ command = "cargo run -p byo-passwords"
 [[process]]
 name = "hardware"
 command = "cargo run -p byo-hardware"
+rules = ["allow make orientation-sensor"]
 
 # Shows them, and the time
 [[process]]

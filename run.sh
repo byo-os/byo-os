@@ -5,6 +5,7 @@
 #   ./run.sh --release   or --debug, if there are both
 #   ./run.sh --phone     in a window with the size of a phone, see services/PHONES.md
 #   ./run.sh --phone-and-desktop   both at once, in two windows
+#   ./run.sh --phone --turn-window   has the window turn instead of what is in it if the phone is turned
 #
 # What it is told otherwise goes to the orchestrator.
 set -eu
@@ -12,11 +13,13 @@ cd "$(dirname "$0")"
 
 profile=$(cat target/byo-profile 2>/dev/null || echo debug)
 phone=
+turns=
 while :; do
   case ${1:-} in
     --release | --debug) profile=${1#--} && shift ;;
     --phone) phone="--size 390x844" && shift ;;
     --phone-and-desktop) phone="--screens phone,desktop" && shift ;;
+    --turn-window) turns=" --turn-window" && shift ;;
     *) break ;;
   esac
 done
@@ -40,6 +43,7 @@ if [ -z "${BYO_CONFIG:-}" ]; then
   sed 's/"cargo run -p \(byo-[a-z-]*\)"/"\1"/' system/orchestrator/config/system.toml >"$BYO_CONFIG"
   export BYO_CONFIG
 fi
+phone=$phone$turns
 if [ -n "$phone" ]; then
   sed 's/"byo-compositor"/"byo-compositor '"$phone"'"/' "$BYO_CONFIG" >"$bin/phone.toml"
   BYO_CONFIG=$bin/phone.toml

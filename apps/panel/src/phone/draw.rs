@@ -5,7 +5,7 @@ use std::time::Instant;
 
 use byo_kit::motion::SOFT;
 
-use super::{ENDS, Kind, Page, Phone};
+use super::{BANNER_WIDTH, ENDS, Kind, Page, Phone, SHEET_WIDTH};
 use crate::controls::{self, device, first, network, radio, slider};
 use crate::draw::{Look, Part, Places, notification, quote, tray_picture};
 use crate::{Object, Panel, calendar, is, tasks, text};
@@ -92,8 +92,9 @@ fn pixels(value: f64) -> String {
 
 pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Places {
     let phone = &panel.phone;
+    let (left, width) = place(phone.sheet_place(BANNER_WIDTH, false));
     let banners = format!(
-        "+view notes-in class=\"absolute left-0 top-[{}px] w-full flex flex-col gap-2 px-2 pointer-events-none\"",
+        "+view notes-in class=\"absolute {left} top-[{}px] {width} flex flex-col gap-2 px-2 pointer-events-none\"",
         phone.top + 4.0
     );
     // What is in each notification
@@ -123,6 +124,14 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Pl
     ];
     let places = places.map(|(place, parts)| (place.to_owned(), parts));
     places.into_iter().chain(inside).collect()
+}
+
+/// The classes for something that is as wide as the screen, or only there
+fn place(place: Option<(f64, f64)>) -> (String, String) {
+    match place {
+        Some((left, width)) => (format!("left-[{left}px]"), format!("w-[{width}px]")),
+        None => ("left-0".to_owned(), "w-full".to_owned()),
+    }
 }
 
 /// The sheet and what is behind it. Both are always there, as what is in them can go from one place to another.
@@ -158,8 +167,9 @@ fn sheet(phone: &Phone, now: Instant) -> Vec<Part> {
     );
     let top = phone.top;
     let most = (phone.screen - 40.0).max(200.0);
+    let (left, width) = place(phone.sheet_place(SHEET_WIDTH, phone.kind == Kind::Controls));
     let class = format!(
-        "absolute left-0 top-0 w-full max-h-[{most}px] flex flex-col pt-[{top}px] rounded-b-3xl
+        "absolute {left} top-0 {width} max-h-[{most}px] flex flex-col pt-[{top}px] rounded-b-3xl
             skin-pull-down {auto} {shown}"
     );
     let sheet = format!(
@@ -381,7 +391,7 @@ fn notes<W: std::io::Write>(
         let id = format!("swipe-{n}");
         let (x, is_held) = panel.swiped(&id);
         let width = panel.phone.width;
-        let share = 1.0 - (x.abs() / width.max(1.0)).clamp(0.0, 1.0) * 0.8;
+        let share = 1.0 - (x.abs() / panel.phone.breadth().max(1.0)).clamp(0.0, 1.0) * 0.8;
         let transition = match is_held {
             true => "none".to_owned(),
             false => format!("{}, opacity 200ms ease-out", moves("x", None)),
@@ -609,6 +619,13 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         "Quiet",
         controls.is_quiet,
     );
+    if panel.own_settings().is_some() {
+        let (icon, label) = match panel.has_sensor() {
+            true => ("sf:rectangle.portrait.rotate fd:rotation-allowed", "Rotate"),
+            false => ("sf:rectangle fd:video-display", "Landscape"),
+        };
+        others += &small("phone-turn", icon, label, panel.is_rotation_on());
+    }
     if !tree.objects_of_type("capture-tool").is_empty() {
         let camera = "sf:camera.fill fd:camera-photo";
         others += &small("phone-picture", camera, "Screenshot", false);

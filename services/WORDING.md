@@ -80,7 +80,7 @@ else, such as the license and the command for a terminal, is behind “More Info
 | Do Not Disturb | Do not disturb |
 | Menu bar, dock, desktop, window, sidebar, toolbar, tab, space | bar, side |
 | Text cursor (in text), pointer (of the mouse) | caret, arrow |
-| Overscroll: Bounce, None | At the end when scrolling |
+| Overscroll: Bounce, Stretch, Glow, None | At the end when scrolling |
 | Trackpad, scroll wheel, keyboard shortcut | touchpad, wheel, key for |
 | Open, Close, Quit | End, Leave |
 | Force Quit | End at once, Kill |

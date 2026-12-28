@@ -399,3 +399,17 @@ fn a_phone_forgets_what_was_typed() {
     assert!(t.hear().contains("Incorrect password"));
     assert_eq!(t.screen.keys.board, Board::Digits);
 }
+
+#[test]
+fn a_desktop_can_have_keys_on_the_screen() {
+    let mut t = Test::new();
+    let out = t.send(".lock screen");
+    assert!(out.contains("Show Keyboard"), "{out}");
+    let out = t.send("!press 0 screen-keys");
+    assert!(
+        out.contains("+view keys-1 ") && out.contains("Hide Keyboard"),
+        "{out}"
+    );
+    let out = t.send("!press 1 screen-keys");
+    assert!(out.contains("+text-field answer-"), "{out}");
+}

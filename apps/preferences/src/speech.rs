@@ -12,13 +12,15 @@ pub const NAME: &str = "speech";
 pub const DICTATION: &str = "dictation";
 pub const OBSERVED: [&str; 2] = ["speech", "dictation"];
 
-const SAMPLE: &str = "The quick brown fox jumps over the lazy dog.";
+/// Long enough to try out other rates meanwhile
+const SAMPLE: &str = "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, \
+                      and thinks about the way home.";
 
 const KEYS: &str = "Control*2=Press Control Twice\nAlt*2=Press Alt Twice\nnone=Off";
 
 const MODELS: &str = "fast=Fast\nbalanced=Balanced\naccurate=Accurate";
 
-const RATES: &str = "0.75=Slow\n1=Normal\n1.25=Fast\n1.5=Faster\n2=Fastest";
+const RATES: &str = "0.5=0.5×\n0.75=0.75×\n1=1×\n1.25=1.25×\n1.5=1.5×\n2=2×\n2.5=2.5×\n3=3×";
 
 /// What the two services say. `None` for one that isn't there
 #[derive(Default)]
@@ -94,10 +96,19 @@ impl Speech {
     }
 
     /// Returns whether it was about this. The rest are settings.
-    pub fn event(&self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> bool {
+    pub fn event(
+        &self,
+        kind: &str,
+        id: &str,
+        props: &[Prop],
+        settings: &Settings,
+        out: &SharedOut,
+    ) -> bool {
         match (kind, id) {
             ("press", "speech-sample") => {
-                let mut sample = vec![val("text", SAMPLE)];
+                // It is about the voice, also if that is one for another language.
+                let voice = settings.get("speech-voice");
+                let mut sample = vec![val("text", SAMPLE), val("voice", voice)];
                 sample.extend(get(props, "seat").map(|s| val("seat", s)));
                 self.say("speak", &sample, out);
             }
@@ -151,6 +162,13 @@ fn draw_spoken(reader: &Reader, settings: &Settings, page: &mut Page) {
         let options = with_own(RATES, rate, || format!("{rate}×"));
         select("opt-speech-rate", &options, rate, page);
     });
+    // Whoever changes the rate meanwhile hears that at once.
+    row("speech-sample-r", "Sample", "", page, |page| {
+        match reader.is_speaking {
+            true => button("speech-stop", "Stop", "default", page),
+            false => button("speech-sample", "Play", "default", page),
+        }
+    });
     row(
         "speech-controls-r",
         "Show controls while speaking",
@@ -160,16 +178,4 @@ fn draw_spoken(reader: &Reader, settings: &Settings, page: &mut Page) {
             switch("opt-speech-controls", settings.is("speech-controls"), page);
         },
     );
-    row("speech-sample-r", "Sample", "", page, |page| {
-        match reader.is_speaking {
-            true => button("speech-stop", "Stop", "default", page),
-            false => button("speech-sample", "Play", "default", page),
-        }
-    });
-    // A Mac has its own in System Settings.
-    if cfg!(target_os = "linux") {
-        row("speech-more-r", "More voices", "", page, |page| {
-            button("speech-more", "Components…", "default", page);
-        });
-    }
 }

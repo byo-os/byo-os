@@ -39,6 +39,7 @@ use super::edges::EdgesMaterial;
 use super::group::{Backdrop, GroupMaterial, ShadowBlur, blur_step};
 use super::mirror::{self, Mirrors};
 use super::relief::ReliefMaterial;
+use super::turn::{self, TurnPipeline};
 use crate::screens::{Shows, ShowsPart};
 
 pub struct GroupPlugin;
@@ -48,6 +49,7 @@ impl Plugin for GroupPlugin {
         embedded_asset!(app, "group.wesl");
         embedded_asset!(app, "blur.wgsl");
         embedded_asset!(app, "reduce.wgsl");
+        embedded_asset!(app, "turn.wgsl");
         embedded_asset!(app, "relief.wgsl");
         embedded_asset!(app, "edges.wgsl");
         app.add_plugins((
@@ -65,9 +67,17 @@ impl Plugin for GroupPlugin {
             .init_resource::<Reductions>()
             .init_resource::<Mirrors>()
             .init_resource::<SpecializedRenderPipelines<ReducePipeline>>()
+            .init_resource::<SpecializedRenderPipelines<TurnPipeline>>()
             .init_resource::<Backdrops>()
             .init_resource::<Shadows>()
-            .add_systems(RenderStartup, (init_blur_pipeline, init_reduce_pipeline))
+            .add_systems(
+                RenderStartup,
+                (
+                    init_blur_pipeline,
+                    init_reduce_pipeline,
+                    turn::init_pipeline,
+                ),
+            )
             .add_systems(
                 ExtractSchedule,
                 (
@@ -478,7 +488,15 @@ struct Reduction {
     /// Not what the camera itself has drawn
     source: Option<AssetId<Image>>,
     /// Where to draw, if that isn't everywhere, and how
-    parts: Vec<(Option<URect>, Buffer)>,
+    parts: Vec<(Option<URect>, Buffer, Option<Turning>)>,
+}
+
+/// A part that is turned
+#[derive(Clone, Copy)]
+struct Turning {
+    pipeline: CachedRenderPipelineId,
+    /// What it looked like before, if one still sees that
+    old: Option<AssetId<Image>>,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -489,8 +507,11 @@ fn prepare_reductions(
     device: Res<RenderDevice>,
     queue: Res<RenderQueue>,
     cache: Res<PipelineCache>,
-    pipeline: Res<ReducePipeline>,
-    mut pipelines: ResMut<SpecializedRenderPipelines<ReducePipeline>>,
+    (pipeline, turn): (Res<ReducePipeline>, Res<TurnPipeline>),
+    (mut pipelines, mut turn_pipelines): (
+        ResMut<SpecializedRenderPipelines<ReducePipeline>>,
+        ResMut<SpecializedRenderPipelines<TurnPipeline>>,
+    ),
 ) {
     reductions.0.clear();
     for (view, target) in &views {
@@ -511,14 +532,22 @@ fn prepare_reductions(
         let (source, parts) = match (presents.0.get(&camera), reduction) {
             (Some(shows), _) => {
                 // The shader counts from the corner of the window.
-                let part = |p: &ShowsPart| {
+                let mut part = |p: &ShowsPart| {
+                    if let Some(turned) = &p.turned {
+                        let turning = Turning {
+                            pipeline: turn_pipelines.specialize(&cache, &turn, format),
+                            old: turned.going.as_ref().map(|going| going.old.image.id()),
+                        };
+                        let uniform = turn::uniform(p, turned, &device, &queue);
+                        return (Some(p.at), uniform, Some(turning));
+                    }
                     let offset = p.offset - p.at.min.as_vec2() * p.ratio;
-                    (Some(p.at), uniform(offset, p.ratio))
+                    (Some(p.at), uniform(offset, p.ratio), None)
                 };
-                let parts = shows.parts.iter().map(part).collect();
+                let parts = shows.parts.iter().map(&mut part).collect();
                 (Some(shows.image.id()), parts)
             }
-            (None, Some((offset, ratio))) => (None, vec![(None, uniform(offset, ratio))]),
+            (None, Some((offset, ratio))) => (None, vec![(None, uniform(offset, ratio), None)]),
             (None, None) => continue,
         };
         let reduction = Reduction {
@@ -536,7 +565,7 @@ fn reduce(
     view: ViewQuery<(&ExtractedView, &ViewTarget, &ExtractedCamera)>,
     images: Res<RenderAssets<GpuImage>>,
     reductions: Res<Reductions>,
-    reduce: Res<ReducePipeline>,
+    (reduce, turn): (Res<ReducePipeline>, Res<TurnPipeline>),
     pipelines: Res<PipelineCache>,
     mut ctx: RenderContext,
 ) {
@@ -566,7 +595,20 @@ fn reduce(
         )
     };
     let parts = reduction.parts.iter();
-    let parts: Vec<_> = parts.map(|(at, u)| (*at, bind_group(u))).collect();
+    let parts: Vec<_> = parts
+        .filter_map(|(at, uniform, turning)| {
+            let Some(turning) = turning else {
+                return Some((*at, bind_group(uniform), pipeline));
+            };
+            let old = turning.old.and_then(|old| images.get(old));
+            let old = old.map_or(source, |old| &old.texture_view);
+            let layout = pipelines.get_bind_group_layout(&turn.layout);
+            let device = ctx.render_device();
+            let bind_group = turn.bind_group(device, &layout, source, old, uniform);
+            let pipeline = pipelines.get_render_pipeline(turning.pipeline)?;
+            Some((*at, bind_group, pipeline))
+        })
+        .collect();
     // The window may just have become smaller.
     let size = info.physical_target_size.unwrap_or_default();
     let mut pass = ctx.begin_tracked_render_pass(RenderPassDescriptor {
@@ -582,8 +624,7 @@ fn reduce(
         occlusion_query_set: None,
         multiview_mask: None,
     });
-    pass.set_render_pipeline(pipeline);
-    for (at, bind_group) in &parts {
+    for (at, bind_group, pipeline) in &parts {
         if let Some(at) = at {
             let at = at.intersect(URect::from_corners(UVec2::ZERO, size));
             if at.is_empty() {
@@ -591,6 +632,7 @@ fn reduce(
             }
             pass.set_scissor_rect(at.min.x, at.min.y, at.width(), at.height());
         }
+        pass.set_render_pipeline(pipeline);
         pass.set_bind_group(0, bind_group, &[]);
         pass.draw(0..3, 0..1);
     }

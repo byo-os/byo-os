@@ -114,7 +114,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 | `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
 | `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature` and `units`, see below. It is always there |
 | `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md). It is only there if one of them is set |
-|              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main` or `dsi-1 device=desktop`, and for each other screen that is a phone, see [`SCREENS.md`](../../system/compositor/SCREENS.md) |
+|              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main` or `dsi-1 device=desktop`, and for each other screen that is a phone, see [`SCREENS.md`](../../system/compositor/SCREENS.md). `.turn` changes its [`orientation`](../../system/compositor/SCREENS.md#orientation) |
 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.
 Booleans are flags, which aren't there if they are `false`.
@@ -129,6 +129,8 @@ The logo at the start of the menu bar has the color of text. `byo-settings write
 gives it its own colors. `windows` has the
 [buttons and the bar](../windows/WINDOWS.md#our-buttons-on-your-content) of windows.
 
+The domain `launcher` is about the [menu with all apps](../../apps/launcher/ALL-APPS.md): `style`, `view`, `pinned` and `on-desktop`.
+
 These are about [phones](../PHONES.md) and touchscreens:
 
 | Domain, key | |
@@ -141,6 +143,8 @@ These are about [phones](../PHONES.md) and touchscreens:
 | `keyboard layouts` | `auto`, or those that people want, such as `en de` |
 | `keyboard size` | `small`, `normal` or `large` |
 | `keyboard capitals`, `full-stops`, `previews` | whether sentences begin with a capital letter, two spaces make a full stop, and letters are shown above the finger |
+| `keyboard panel` | whether the [keyboard on a desktop](../keyboard/KEYBOARD.md#on-a-desktop) is shown, `true` or `false` |
+| `keyboard panel-width`, `function-keys` | how wide that is in pixels, and whether it has F1 and so on |
 
 ## Themes
 
@@ -157,7 +161,7 @@ files, and makes these objects:
 
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
   has some of the colors, to draw a small picture with, and what it says about the settings that people have themselves, too: `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`,
-  `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `dock-side` and `desktop-look`. `accents` has a line for each accent
+  `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side` and `desktop-look`. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
   `preview` is the path of a [picture](../../assets/themes/THEMES.md#preview) of it, and `preview-version` is different when that has changed.
 - `settings:standard` is a `desktop-theme`, too, but with the flag `standard`, and without `theme`: it only has pictures of our own look,
@@ -188,7 +192,7 @@ that change by itself:
 - When they are done, it asks once, if the theme recommends something else than what counts. What a theme doesn't say, it
   recommends as it is without one. “Match Theme” removes these keys again, “Customize…” shows all of them in one sheet, and
   “Keep Current Settings” leaves everything as it is. So does closing Settings without an answer.
-- `position` and `style` in the domain `dock` count more than `dock-side` and `dock-look`. Matching removes them, too.
+- `position` and `style` in the domain `dock` count more than `dock-side` and `dock-look`, and `style` in `launcher` more than `launcher-look`. Matching removes them, too.
 - A wallpaper that people have chosen stays, and nothing is asked about it. The one that a theme brings goes with it.
 
 What isn't in the file follows the theme. That is how it is before anyone has chosen anything, and for all that matches. So

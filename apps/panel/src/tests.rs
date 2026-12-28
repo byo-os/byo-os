@@ -1483,6 +1483,71 @@ fn a_screen_says_where_its_camera_is() {
 }
 
 #[test]
+fn a_phone_on_its_side() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    let screen =
+        "+screen c:one main device=phone x=0 y=0 width=844 height=390 orientation=landscape-left";
+    let sizes = "!resize 0 phone-bar width=844 height=28 !resize 1 phone-over width=844 height=390";
+    let out = feed(
+        &mut panel,
+        &format!("{screen} cutout=\"0 130 40 130\" {sizes}"),
+        now,
+    );
+    // The camera is at the left, and the bar as low as it can be.
+    assert!(out.contains("+reserve space top=28 left=40 safe"), "{out}");
+    assert!(out.contains("pl-[48px] pr-[24px]"), "{out}");
+    assert!(out.contains("@view phone-gap class=\"w-[0px]"), "{out}");
+    let out = pull(&mut panel, "phone-bar", (800, 20), (800, 300), now, 100);
+    assert!(
+        out.contains("absolute left-[364px] top-0 w-[480px]"),
+        "{out}"
+    );
+    let out = feed(
+        &mut panel,
+        &format!("{screen} cutout=\"804 130 40 130\""),
+        now,
+    );
+    assert!(out.contains("+reserve space top=28 right=40 safe"), "{out}");
+    let out = feed(
+        &mut panel,
+        "+screen c:one main device=phone x=0 y=0 width=390 height=844
+         !resize 2 phone-bar width=390 height=44 !resize 3 phone-over width=390 height=844",
+        now,
+    );
+    assert!(out.contains("+reserve space top=44 safe"), "{out}");
+    assert!(out.contains("absolute left-0 top-0 w-full max-h"), "{out}");
+}
+
+#[test]
+fn a_phone_is_turned_by_hand() {
+    let now = Instant::now();
+    let mut panel = phone(now);
+    feed(
+        &mut panel,
+        "+screen c:one main device=phone x=0 y=0 width=390 height=844",
+        now,
+    );
+    let out = pull(&mut panel, "phone-bar", (300, 20), (300, 300), now, 100);
+    assert!(!out.contains("+view phone-turn "), "{out}");
+    let settings = "+screen-settings settings:screen-one name=one device=phone";
+    let out = feed(&mut panel, settings, now);
+    assert!(out.contains("+view phone-turn "), "{out}");
+    assert!(out.contains("Landscape"), "{out}");
+    let mut press = |before: &str| {
+        feed(&mut panel, before, now);
+        feed(&mut panel, "!click 0 phone-turn", now)
+    };
+    let turned = |to: &str| format!(".turn settings:screen-one to={to}");
+    assert!(press("").contains(&turned("landscape")));
+    // With a sensor, it stays as it is, or follows that.
+    let sensor = "+orientation-sensor hardware:orientation up=top";
+    assert!(press(sensor).contains(&turned("portrait")));
+    let locked = format!("{settings} orientation=portrait");
+    assert!(press(&locked).contains(&turned("auto")));
+}
+
+#[test]
 fn the_middle_has_the_notifications() {
     let now = Instant::now();
     let mut panel = phone(now);

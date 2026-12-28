@@ -274,6 +274,7 @@ impl Displays {
                     select(&format!("opt-{DEVICE}"), options, &device, page);
                 });
             });
+            self.draw_orientations(settings, page);
             return;
         }
         let note = "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays.";
@@ -286,6 +287,36 @@ impl Displays {
                 row(&id, self.name(key), "", page, |page| {
                     let device = self.device(key, settings);
                     select(&format!("screen-device-{key}"), options, &device, page);
+                });
+            }
+        });
+        self.draw_orientations(settings, page);
+    }
+
+    /// Which way up phones are
+    fn draw_orientations(&self, settings: &Settings, page: &mut Page) {
+        let options = "auto=Automatic\nportrait=Portrait\nlandscape=Landscape";
+        let phones: Vec<&str> = (self.places.iter().map(|(key, _)| key.as_str()))
+            .filter(|key| self.is_phone(key))
+            .collect();
+        if phones.is_empty() {
+            return;
+        }
+        let all = Wanted::parse_all(settings.get(SETTING));
+        card("orientation", "", page, |page| {
+            for key in &phones {
+                let own = all.iter().find(|w| w.name == *key);
+                let value = match own.and_then(|w| w.orientation.as_deref()) {
+                    None => AUTO,
+                    Some(landscape) if landscape.starts_with("landscape") => "landscape",
+                    Some(_) => "portrait",
+                };
+                let label = match phones.len() {
+                    1 => "Orientation".to_owned(),
+                    _ => format!("Orientation of {}", self.name(key)),
+                };
+                row(&format!("turn-{key}-r"), &label, "", page, |page| {
+                    select(&format!("screen-turn-{key}"), options, value, page);
                 });
             }
         });
@@ -339,10 +370,10 @@ impl Displays {
                 0 => "display-scale-r".to_owned(),
                 _ => format!("display-scale-{key}-r"),
             };
-            let (range, size) = display::range(real, self.size(key, settings));
-            let about = display::note(real, size);
+            let stops = display::Stops::new(real, self.size(key, settings));
+            let about = display::note(real, stops.scale);
             wide_row(&id, self.name(key), &about, page, |page| {
-                display::sizes(&format!("screen-scale-{key}"), range, size, page);
+                display::sizes(&format!("screen-scale-{key}"), &stops, page);
             });
         }
     }
@@ -499,14 +530,26 @@ impl Displays {
             }
             return true;
         }
+        if let Some(key) = id.strip_prefix("screen-turn-") {
+            if kind == "change" {
+                let mut all = Wanted::parse_all(settings.get(SETTING));
+                let new = byo::screens::orientation(value).map(str::to_owned);
+                change(&mut all, key, |wanted| wanted.orientation = new);
+                store(&all, settings, out);
+            }
+            return true;
+        }
         let Some(key) = id.strip_prefix("screen-scale-") else {
             return false;
         };
-        let size = display::step(value.parse().unwrap_or(1.0));
+        let Ok(scale) = value.parse::<f64>() else {
+            return false;
+        };
+        let real = self.screen(key).and_then(real);
         match kind {
             // Everything changes with it, so that has to wait until it is let go.
             "input" => {
-                let about = display::note(self.screen(key).and_then(real), size);
+                let about = display::note(real, scale);
                 let is_main = self.places.first().is_some_and(|(main, _)| main == key);
                 let row = match is_main {
                     true => "display-scale-r-row".to_owned(),
@@ -519,6 +562,7 @@ impl Displays {
             }
             "change" => {
                 let mut all = Wanted::parse_all(settings.get(SETTING));
+                let size = display::relative(real, scale);
                 change(&mut all, key, |wanted| wanted.scale = Some(size));
                 store(&all, settings, out);
             }
@@ -690,6 +734,15 @@ mod tests {
         // Only one is left to arrange.
         let phone = parse("@screen c:dp-2 device=phone").unwrap();
         assert!(displays.update(&phone[0]));
+        let id = "screen-turn-dp-2";
+        assert!(displays.event("change", id, &choose("landscape"), &mut settings, &out));
+        assert!(
+            settings
+                .get(SETTING)
+                .ends_with("device=phone orientation=landscape")
+        );
+        assert!(displays.event("change", id, &choose("auto"), &mut settings, &out));
+        assert_eq!(settings.get(SETTING), wanted);
         let drawn = draw(&displays, &settings);
         assert!(!drawn.contains("screen-box-"), "{drawn}");
         assert!(drawn.contains("+select screens-main"), "{drawn}");

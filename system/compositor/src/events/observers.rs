@@ -1178,6 +1178,10 @@ fn on_pointer_scroll(
     pointer.scroll_y = scroll_y;
     pointer.scroll_overflow_x = overflow_x;
     pointer.scroll_overflow_y = overflow_y;
+    // Also the mouse on a phone, which others can't tell from a touchpad there.
+    if scroll_physics.has_finger() {
+        pointer.pointer_type = PointerType::Touch;
+    }
     pointer.scroll_phase = match event.unit {
         MouseScrollUnit::Pixel if lifts => Some(FingerPhase::End),
         MouseScrollUnit::Pixel => scroll_physics.phase_of((delta_x, delta_y)),

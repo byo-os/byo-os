@@ -685,7 +685,8 @@ menus, buttons and sidebars, sentence case for the rest, hints only if they help
 
 `list-view` and `grid-view` of the controls daemon place items and handle selecting them. The
 app says how many there are, and `!range` which of them it has to make, so they can be of any
-length. See [`services/controls/LISTS.md`](services/controls/LISTS.md).
+length. Those with letters as headings say so with `sections` (`byo_kit::letters`), and get an index of them at the side on phones. See
+[`services/controls/LISTS.md`](services/controls/LISTS.md).
 
 ### Colors
 
@@ -762,7 +763,8 @@ Windows come out of what someone has pressed. Whatever opens another program pas
 [Tokens](services/windows/WINDOWS.md#tokens).
 
 What windows go to is a dock, a taskbar with a button for each, or icons on the desktop for those that are minimized (`style` in the domain `dock`, or `dock-look` of the theme). The first two have
-live previews of windows. See [`apps/launcher/TASKBAR.md`](apps/launcher/TASKBAR.md). With `panel-look=taskbar` of the theme, `byo-panel` is at the end of the
+live previews of windows. See [`apps/launcher/TASKBAR.md`](apps/launcher/TASKBAR.md). The menu with all apps has several styles and pinned apps, which can also be on
+the desktop, see [`ALL-APPS.md`](apps/launcher/ALL-APPS.md). With `panel-look=taskbar` of the theme, `byo-panel` is at the end of the
 taskbar instead of the top of the screen, in a view that the launcher's `status-area` names, see [`DESKTOP.md`](services/DESKTOP.md#the-end-of-a-taskbar). Any view can show another one with
 `background-image="$view(id)"`, if it may, see [`LAYERS.md`](system/compositor/LAYERS.md#pictures-of-views).
 
@@ -888,7 +890,7 @@ Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` get
 that may be asked; `Fetch` is for tests), `files::store` and `files::write` replace a file as a whole, `folders::config`, `data` and `cache` say
 where files of programs are, `uri::encode_part` is for parts of addresses, `trash` moves files to the trash and back, and
 `formats::count` and `clock` write “3 items” and “1:02:03”. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
-checks words, `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something.
+checks words, `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.
 
 ### Small apps
 
@@ -972,7 +974,8 @@ can only ask for its bar, with `.show capture:capture mode=area`. `byo_capture::
 ### Components
 
 Programs and data of others that something here needs, such as ffmpeg, are described in `services/components/list`, with one file for each. Apps
-offer them with `byo_kit::component`. `byo-components` lists, installs and removes them for Settings. See
+offer them with `byo_kit::component`. `byo-components` lists, installs and removes them for Settings > Components, together with what others say in
+`installed-items` that they have. See
 [`services/COMPONENTS.md`](services/COMPONENTS.md).
 
 ### Passwords
@@ -1066,7 +1069,7 @@ words for what was typed. Its dictionaries are a download of their own. See
 ### The keyboard on the screen
 
 `byo-keyboard` is for phones and touchscreens. It is an ordinary client with a `keyboard` and an `ime`, comes when something that takes text has the
-focus, and is a safe area, so what someone types into moves out of its way. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
+focus, and is a safe area, so what someone types into moves out of its way. On a desktop, it can be a panel with all keys of a computer keyboard. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
 
 ### Dictionaries
 
@@ -1124,7 +1127,7 @@ things follow by themselves, such as windows that fill the screen, sizes for fin
 edge. How much space there is decides about the layout, not the device, so begin with `navigation-view` and classes such as `@md:flex-row`. Only for
 what is about fingers or a phone itself, there are classes such as `phone:hidden` and `desktop:flex`, and `byo_kit::device` in Rust. An app whose first page is a
 sidebar needs `byo_kit::split::phone_bar` above it, as its title is nowhere else there. A sidebar with few entries can be tabs at the bottom, with `compact=tabs`. Look at
-an app in both when you change it. See [`services/PHONES.md`](services/PHONES.md).
+an app in both when you change it. The screen can also be on its side, which is only another size (`screens/turn.rs` of the compositor does the rest). See [`services/PHONES.md`](services/PHONES.md).
 
 ### Focus and keyboards
 

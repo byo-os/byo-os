@@ -67,6 +67,44 @@ fn windows_fill_a_phone() {
 }
 
 #[test]
+fn a_phone_on_its_side() {
+    let mut t = phone();
+    t.open("a", OVERLAY);
+    t.open("b", "width=300 height=200 title=Old orientation=landscape");
+    assert_eq!(t.window("b").orientation, Some("landscape"));
+    t.send("!resize 1 screen width=844 height=390");
+    // The camera is at the left now.
+    let out = t.send("+reserve panel:space top=28 left=44 safe");
+    has(&out, "x=44 y=72 radius=0 mode=maximized");
+    has(&out, "width=800 height=298");
+    has(&out, "safe-area=\"28 0 20 0\"");
+    has(&out, "x=44 y=0 radius=0 mode=maximized");
+    has(&t.send(".fullscreen app:b"), "x=0 y=0");
+    t.send(".unfullscreen app:b");
+    // A sheet isn't as wide as all of it.
+    let out = t.open("c", "width=300 height=200 parent=b sheet");
+    has(&out, "left=124.0");
+    has(&out, "width=640");
+}
+
+#[test]
+fn a_window_wants_the_phone_on_its_side() {
+    let mut t = phone();
+    let out = t.open(
+        "a",
+        "width=390 height=844 decorations=overlay orientation=landscape",
+    );
+    has(&out, "+screen-orientation phone-orientation to=landscape");
+    let out = t.open("a", "width=390 height=844 decorations=overlay");
+    has(&out, "-screen-orientation phone-orientation");
+    t.open(
+        "a",
+        "width=390 height=844 decorations=overlay orientation=portrait",
+    );
+    has(&t.send(".minimize app:a"), "-screen-orientation");
+}
+
+#[test]
 fn what_does_not_know_about_the_status_bar_is_below_it() {
     let mut t = phone();
     let out = t.open("a", "width=500 height=300 title=Old");

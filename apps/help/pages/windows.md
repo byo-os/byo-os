@@ -13,6 +13,8 @@ Arrange windows next to each other, and spread them over several spaces.
 
 The dictionary, writing tools, characters, clipboard history, dictation and the controls for speaking open in small panels. To move one, drag its title bar or its background. The dictionary, characters and clipboard history close when you press something next to them, but stay open once you have moved them. To close a panel, press its close button.
 
+While text is read aloud, the panel for speaking also shows how fast that is. Press the minus or plus button to change it, which also applies to texts you have read aloud later. If there is no voice for the language of a paragraph, the panel says so, and you can install one there.
+
 ## Use the full screen
 
 - To have a window fill the whole screen, press its green button. The window gets a space of its own.

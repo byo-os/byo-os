@@ -46,6 +46,42 @@ pub fn is_phone(device: &str) -> bool {
     matches!(device, "phone" | "watch")
 }
 
+/// How what is on a screen can be turned. The device was turned to that side, so that its other one is up.
+const ORIENTATIONS: [&str; 5] = [
+    "portrait",
+    "landscape-left",
+    "upside-down",
+    "landscape-right",
+    // Either of the two
+    "landscape",
+];
+
+/// The name of an orientation, or nothing for something that nobody knows, and for `auto`
+pub fn orientation(name: &str) -> Option<&'static str> {
+    ORIENTATIONS.into_iter().find(|o| *o == name)
+}
+
+/// By how many quarters what is on a screen is turned to the right for an orientation, if it was built wide or high. `None`
+/// for `landscape`, which can be one of two.
+pub fn quarters(orientation: &str, is_wide: bool) -> Option<u8> {
+    let at = ORIENTATIONS[..4].iter().position(|o| *o == orientation)?;
+    Some((at as u8 + if is_wide { 3 } else { 0 }) % 4)
+}
+
+/// The other way round
+pub fn orientation_of(quarters: u8, is_wide: bool) -> &'static str {
+    ORIENTATIONS[(usize::from(quarters) + usize::from(is_wide)) % 4]
+}
+
+/// What to get to if someone turns a device by a quarter, to the left or right. `now` is as in the prop of a `screen`, and
+/// `is_wide` says whether it is wider than high.
+pub fn turned(now: Option<&str>, is_wide: bool, is_left: bool) -> &'static str {
+    let usual = if is_wide { 1 } else { 0 };
+    let now = now.and_then(|now| ORIENTATIONS[..4].iter().position(|o| *o == now));
+    let by = if is_left { 1 } else { 3 };
+    ORIENTATIONS[(now.unwrap_or(usual) + by) % 4]
+}
+
 impl Place {
     pub fn new(x: f64, y: f64, width: f64, height: f64) -> Self {
         Self {
@@ -79,7 +115,7 @@ impl Place {
     }
 
     /// It from `x y width height`, with something between these numbers
-    fn parse(text: &str, between: char) -> Option<Self> {
+    pub fn parse(text: &str, between: char) -> Option<Self> {
         let numbers = text.split(between).map(|n| n.trim().parse::<f64>().ok());
         let numbers: Vec<f64> = numbers.collect::<Option<_>>()?;
         let is_good = numbers.iter().all(|n| n.is_finite());
@@ -236,6 +272,8 @@ pub struct Screen {
     pub device: Option<String>,
     /// Where a camera is, in logical pixels on this screen
     pub cutout: Option<Place>,
+    /// How it is turned, if it isn't as it was built
+    pub orientation: Option<String>,
 }
 
 impl Screen {
@@ -248,6 +286,11 @@ impl Screen {
 
     pub fn is_phone(&self) -> bool {
         self.device.as_deref().is_some_and(is_phone)
+    }
+
+    /// It is wider than high now.
+    pub fn is_wide(&self) -> bool {
+        self.place.width > self.place.height
     }
 
     fn set(&mut self, props: &[Prop]) {
@@ -281,6 +324,9 @@ impl Screen {
                 "of" => self.of = value.map(str::to_owned),
                 "device" => self.device = value.and_then(device).map(str::to_owned),
                 "cutout" => self.cutout = value.and_then(|v| Place::parse(v, ' ')),
+                "orientation" => {
+                    self.orientation = value.and_then(orientation).map(str::to_owned);
+                }
                 _ => {}
             }
         }
@@ -300,7 +346,10 @@ pub struct Wanted {
     pub is_main: bool,
     /// What it should be used as: `desktop`, or one of the others. Without it, that depends on its size.
     pub device: Option<String>,
+    /// If nothing is turned
     pub cutout: Option<Place>,
+    /// One that stays, whatever the device is turned to
+    pub orientation: Option<String>,
 }
 
 impl Wanted {
@@ -328,6 +377,9 @@ impl Wanted {
             device: value("device").filter(|d| is_device(d)).map(str::to_owned),
             // There can be no spaces in it here.
             cutout: value("cutout").and_then(|v| Place::parse(v, ',')),
+            orientation: value("orientation")
+                .and_then(orientation)
+                .map(str::to_owned),
         })
     }
 
@@ -354,6 +406,9 @@ impl std::fmt::Display for Wanted {
         }
         if let Some(cutout) = &self.cutout {
             write!(f, " cutout={}", cutout.to_prop().replace(' ', ","))?;
+        }
+        if let Some(orientation) = &self.orientation {
+            write!(f, " orientation={orientation}")?;
         }
         Ok(())
     }
@@ -528,6 +583,48 @@ mod tests {
         settle(&mut same);
         assert_eq!(places, same);
         settle_apart(&mut [], &[]);
+    }
+
+    #[test]
+    fn orientations() {
+        let mut screens = Screens::default();
+        let commands = "+screen c:a width=844 height=390 device=phone orientation=landscape-left
+             +screen c:b width=390 height=844 orientation=sideways";
+        for command in parse(commands).unwrap() {
+            assert!(screens.apply(&command));
+        }
+        let (a, b) = (screens.get("c:a").unwrap(), screens.get("c:b").unwrap());
+        assert_eq!(a.orientation.as_deref(), Some("landscape-left"));
+        assert!(a.is_wide() && !b.is_wide() && b.orientation.is_none());
+        let line = "dsi-1 device=phone orientation=landscape-right";
+        assert_eq!(Wanted::parse(line).unwrap().to_string(), line);
+        assert_eq!(
+            Wanted::parse("a orientation=auto").unwrap().orientation,
+            None
+        );
+
+        // Once around, and back
+        let mut now = None;
+        for wanted in [
+            "landscape-left",
+            "upside-down",
+            "landscape-right",
+            "portrait",
+        ] {
+            let new = turned(now, false, true);
+            assert_eq!(new, wanted);
+            assert_eq!(turned(Some(new), false, false), now.unwrap_or("portrait"));
+            now = Some(new);
+        }
+        // One that was built wide
+        assert_eq!(turned(None, true, false), "portrait");
+        assert_eq!(quarters("landscape-left", false), Some(1));
+        assert_eq!(quarters("landscape-left", true), Some(0));
+        assert_eq!(quarters("portrait", true), Some(3));
+        assert_eq!(quarters("landscape", false), None);
+        for (n, is_wide) in (0..4).flat_map(|n| [(n, false), (n, true)]) {
+            assert_eq!(quarters(orientation_of(n, is_wide), is_wide), Some(n));
+        }
     }
 
     #[test]

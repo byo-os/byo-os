@@ -54,6 +54,8 @@ const BACK: &str = "phone-back";
 const FRONT: &str = "phone-cards";
 /// The window that is in front on the desktop next to the phone, with which one takes it over
 const OTHER: &str = "phone-other";
+/// Says how the window that one sees wants the screen to be turned
+const ORIENTATION: &str = "phone-orientation";
 const BAR_ORDER: &str = "896000";
 const BACK_ORDER: &str = "990";
 const FRONT_ORDER: &str = "490000";
@@ -274,6 +276,8 @@ pub struct Stage {
     /// The titles of the cards
     titles: Parts,
     has_front: bool,
+    /// How the screen should be turned, if a window wants that, and which one that is
+    turned: Option<(&'static str, Option<String>)>,
     /// What is remembered in case the daemon ends
     saved: Option<View>,
 }
@@ -618,6 +622,9 @@ impl Daemon {
             }
             if stage.has_front {
                 em.destroy("view", &stage.name(FRONT))?;
+            }
+            if stage.turned.is_some() {
+                em.destroy("screen-orientation", &stage.name(ORIENTATION))?;
             }
             em.destroy("state", &stage.name("phone"))
         })
@@ -1253,9 +1260,31 @@ impl Daemon {
         for s in 0..self.stages.len() {
             self.draw_back_of_phone(s, now)?;
             self.draw_titles(s)?;
+            self.turn_phone(s)?;
             self.save_view(s)?;
         }
         Ok(())
+    }
+
+    /// Have the screen turned the way that the window wants which one sees.
+    fn turn_phone(&mut self, s: usize) -> io::Result<()> {
+        let stage = &mut self.stages[s];
+        let page = stage.current.as_ref().filter(|_| stage.view == View::Page);
+        let wanted = page.and_then(|id| self.windows.get(id)?.orientation);
+        let wanted = wanted.map(|to| (to, stage.place.clone()));
+        if stage.turned == wanted {
+            return Ok(());
+        }
+        let id = stage.name(ORIENTATION);
+        stage.turned.clone_from(&wanted);
+        Emitter::new(&mut self.out).frame(|em| match &wanted {
+            Some((to, place)) => {
+                let mut props = vec![val("to", *to)];
+                props.extend(place.clone().map(|id| val("screen", id)));
+                em.upsert("screen-orientation", &id, &props)
+            }
+            None => em.destroy("screen-orientation", &id),
+        })
     }
 
     /// What is behind the windows now, or nothing

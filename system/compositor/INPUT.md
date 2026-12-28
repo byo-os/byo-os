@@ -185,7 +185,8 @@ does what a finger does, so that one can try things out on a computer. On anothe
 - **Scrolling**: a finger moves what is in views with `overflow-y-scroll` or `overflow-x-scroll`, and they go on when it is
   lifted. While it isn't clear whether it presses something or scrolls, which is at most 120 ms, nobody hears of it. If it scrolls
   after a `pointerdown`, there is a `pointercancel`. A pointer that someone has captured never scrolls,
-  except for what has `touch-action=scroll` and has captured it itself, as it does that for a mouse.
+  except for what has `touch-action=scroll` and has captured it itself, as it does that for a mouse. A `!scroll` of a finger has
+  `pointer-type=touch`, also if it is the mouse on a phone, so one can tell it from a touchpad.
 - **Holding** something for half a second is what the right button is with a mouse: `pointerdown` and `pointerup` with `button=2`,
   and an `auxclick`. So a menu that opens with the right button opens this way, too. The finger is still pressed after that, and can be
   moved to an item of the menu, or drag something.

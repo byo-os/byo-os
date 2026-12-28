@@ -599,7 +599,7 @@ pub struct AppearanceProps {
     pub pointer_theme: Option<String>,
     /// With `off`, it doesn't grow when someone shakes it.
     pub pointer_shake: Option<String>,
-    /// With `off`, what is scrolled stops at its ends, instead of going further and coming back.
+    /// What happens at the ends of what is scrolled: `on` (it bounces), `stretch`, `glow` or `off`
     pub overscroll: Option<String>,
     /// What the main screen is on, such as `phone`, or nothing if it is a desktop
     pub device: Option<String>,

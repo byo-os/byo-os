@@ -185,7 +185,7 @@ pub fn add_object_systems(app: &mut App) {
             (terminal::tell_owners, tty::reconcile_tty).chain(),
             kitty_gfx::placement::reconcile_tty_placements,
             ApplyDeferred,
-            style::apply_overscroll_offset,
+            (style::apply_overscroll_offset, scroll::draw_glows).chain(),
             style::free_root_nodes,
             style::limit_node_sizes,
             (group::inherit_matte, group::update_groups).chain(),

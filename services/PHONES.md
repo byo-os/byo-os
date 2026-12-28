@@ -25,7 +25,7 @@ objects say what comes out of that, and `appearance` what the main one is:
 without a `device` on a desktop, so that nobody has to know about this. `byo-settings` decides, and nobody else.
 
 To try it on a computer, `./run.sh --phone` opens a window with the size of one (`byo-compositor --size 390x844`), and
-`./run.sh --phone-and-desktop` one more for a desktop next to it.
+`./run.sh --phone-and-desktop` one more for a desktop next to it. ⌃⇧F7 turns the phone, see [On its side](#on-its-side).
 
 ## What apps can do
 
@@ -62,6 +62,20 @@ By default, everything that belongs to all apps changes by itself:
 A finger that moves right from the left edge of the screen goes back, wherever the finger is on that edge. That is the edge of the phone's screen, which isn't at 0 if there is
 a monitor: `device::from_left(props)` knows it, for those who observe `screen`. That is the `!back` of the innermost
 [`navigation-view`](controls/CONTROLS.md#navigation) that can. If there is none, nothing happens: it never leaves the app.
+The browser does the same for websites, also from the right edge for the next page, see [Swiping](../apps/browser/BROWSER.md#swiping).
+
+## On its side
+
+If someone turns the phone, all of the screen turns, with the home screen, the open apps, the keyboard and what comes from the edges. The compositor does that, see
+[Orientation](../system/compositor/SCREENS.md#orientation). For everyone else, the screen only has another size. People lock it with Rotate in the controls, or in
+Settings > Display. Without a sensor, there is Landscape instead.
+
+- The status bar is lower (28 px). A camera is at the left or right then, and windows stay beside it, but for those in the full screen.
+- Sheets are 640 px wide at most, and in the middle. The controls are at the right, below where they come from.
+- The dock of the home screen is at the right. There are as many icons on a page as before.
+
+An app that only makes sense one way says so with `orientation=landscape` or `portrait` in its `app-window`, such as for a video in the full screen, and takes it away
+afterwards. It counts while one sees that window, also if the rotation is locked. Use this only if there is a good reason.
 
 ## With a mouse or a touchpad
 

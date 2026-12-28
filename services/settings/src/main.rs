@@ -84,6 +84,8 @@ struct Settings {
     wishes: BTreeMap<String, Wish>,
     /// Which screens there are, to know which of them are phones
     screens: Screens,
+    /// Whether there is a key to turn one of them
+    has_turn: bool,
     changes: u64,
     /// By their names
     listed: BTreeMap<String, Listed>,
@@ -118,6 +120,7 @@ impl Settings {
             shown_screens: BTreeMap::new(),
             wishes: BTreeMap::new(),
             screens: Screens::default(),
+            has_turn: false,
             changes: 0,
             listed: BTreeMap::new(),
             count: 0,
@@ -141,8 +144,69 @@ impl Settings {
         });
     }
 
+    /// A phone in a window on another desktop, which nobody can turn with their hands
+    fn simulated_phone(&self) -> Option<&Screen> {
+        let mut all = self.screens.iter();
+        all.find(|s| s.is_window && s.is_phone())
+    }
+
+    fn show_turn(&mut self) {
+        let has_turn = self.simulated_phone().is_some();
+        if has_turn != std::mem::replace(&mut self.has_turn, has_turn) {
+            self.out.batch(|em| match has_turn {
+                true => em.upsert("shortcut", "turn", &[val("keys", "Ctrl+Shift+F7")]),
+                false => em.destroy("shortcut", "turn"),
+            });
+        }
+    }
+
+    /// Turn a screen, or have it follow how it is held: `.turn settings:screen-dsi-1 to=landscape-left`, `to=auto` or
+    /// `by=left`. `key` is what the screen is called.
+    fn turn(&mut self, key: &str, props: &[Prop]) {
+        let screen = self.screens.iter().find(|s| s.key() == key);
+        let new = match (get(props, "to"), get(props, "by"), screen) {
+            (Some("auto"), ..) => None,
+            (Some(to), ..) => match screens::orientation(to) {
+                Some(to) => Some(to),
+                None => return,
+            },
+            (None, Some(by @ ("left" | "right")), Some(screen)) => {
+                let now = screen.orientation.as_deref();
+                Some(screens::turned(now, screen.is_wide(), by == "left"))
+            }
+            _ => return,
+        };
+        let lines = self.store.get("display", SCREENS).map(|s| s.value);
+        let mut all = Wanted::parse_all(&lines.unwrap_or_default());
+        let at = all.iter().rposition(|w| w.name == key);
+        let at = at.unwrap_or_else(|| {
+            all.push(Wanted {
+                name: key.to_owned(),
+                ..Wanted::default()
+            });
+            all.len() - 1
+        });
+        all[at].orientation = new.map(str::to_owned);
+        let is_empty = |w: &Wanted| {
+            let nothing = Wanted {
+                name: w.name.clone(),
+                ..Wanted::default()
+            };
+            *w == nothing
+        };
+        if is_empty(&all[at]) {
+            all.remove(at);
+        }
+        let lines: Vec<String> = all.iter().map(Wanted::to_string).collect();
+        let new = (!lines.is_empty()).then(|| Setting::new("list", lines.join("\n")));
+        if let Err(e) = self.store.set("display", SCREENS, new) {
+            tracing::warn!("{e}");
+        }
+    }
+
     /// Tell everyone what is different.
     fn show(&mut self) {
+        self.show_turn();
         for (i, (domain, kind, id)) in OBJECTS.into_iter().enumerate() {
             let mut all = self.store.all(domain);
             if domain == "appearance" {
@@ -341,6 +405,7 @@ impl Settings {
             props.extend(screen.is_main.then(|| flag("main")));
             props.extend(screen.device.map(|d| val(DEVICE, d)));
             props.extend(screen.cutout.map(|c| val("cutout", c.to_prop())));
+            props.extend(screen.orientation.map(|o| val("orientation", o)));
             new.insert(format!("screen-{}", screen.name), props);
         }
         for id in self
@@ -508,6 +573,12 @@ impl Settings {
                     }
                     "unset" => self.set_wish(&target, false, &props),
                     "set" => self.set_props(&target, &props),
+                    "turn" => {
+                        let id = target.rsplit(':').next().unwrap_or(&target);
+                        if let Some(key) = id.strip_prefix("screen-") {
+                            self.turn(key, &props);
+                        }
+                    }
                     _ => {}
                 },
                 Command::Upsert { kind, id, props } if kind == "setting" => {
@@ -544,6 +615,12 @@ impl Settings {
                 Command::Event { kind, seq, id, .. } => {
                     if kind.as_str() == "activate" && &*id == "navigation" {
                         self.switch_navigation();
+                    }
+                    if kind.as_str() == "activate" && &*id == "turn" {
+                        let phone = self.simulated_phone().map(|s| s.key().to_owned());
+                        if let Some(phone) = phone {
+                            self.turn(&phone, &[val("by", "left")]);
+                        }
                     }
                     self.out.batch(|em| em.ack(kind.as_str(), seq, &[]));
                 }
@@ -762,6 +839,39 @@ mod tests {
         let out = send("-screen c:dsi-1");
         has(&out, "-screen-settings screen-dsi-1");
         has(&out, "device=watch");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn a_phone_is_turned() {
+        let folder = std::env::temp_dir().join(format!("byo-turned-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        let has = |out: &str, part: &str| assert!(out.contains(part), "no {part} in {out}");
+        let out = send("+screen c:dsi-1 width=390 height=844 device=phone main");
+        assert!(!out.contains("+shortcut turn"), "{out}");
+        let out = send(".turn settings:screen-dsi-1 to=landscape");
+        has(&out, "name=dsi-1 device=phone orientation=landscape");
+        // On its side, the other way round, and as it is held
+        send("@screen c:dsi-1 width=844 height=390 orientation=landscape-left");
+        let out = send(".turn settings:screen-dsi-1 by=left");
+        has(&out, "orientation=upside-down");
+        assert_eq!(send(".turn settings:screen-dsi-1 to=sideways"), "");
+        let out = send(".turn settings:screen-dsi-1 to=auto");
+        assert!(!out.contains("orientation="), "{out}");
+        // Nobody can take this one into their hands.
+        let out = send("@screen c:dsi-1 window width=390 height=844 ~orientation");
+        has(&out, "+shortcut turn keys=Ctrl+Shift+F7");
+        has(
+            &send("!activate 0 turn seat=c:s"),
+            "orientation=landscape-left",
+        );
+        has(&send("-screen c:dsi-1"), "-shortcut turn");
         std::fs::remove_dir_all(folder).unwrap();
     }
 

@@ -21,7 +21,13 @@ Pages that belong together are in one place, such as Date and Time in General. A
 | [Default Apps](byo-settings:apps) | Which app opens links, email and files |
 | [Notifications](byo-settings:notifications) | Which apps can show notifications |
 | [Privacy and Security](byo-settings:privacy) | What apps may use, such as your calendars |
-| [Components](byo-settings:components) | Optional parts, such as those for videos and virtual machines |
+| [Components](byo-settings:components) | Programs, dictionaries and voices that apps use: what is installed, how large it is, and removing it |
+
+## Make everything larger or smaller
+
+Open [Display](byo-settings:display) and drag the Scale slider. The recommended scale has a mark: 200% on a high-resolution display, and 100% on others. Below the percentage is how much space that leaves.
+
+To make only text larger, use Text size in [Appearance](byo-settings:looks).
 
 ## Undo a change
 
@@ -32,6 +38,12 @@ If something else has changed a setting in the meantime, it stays as it is. Conn
 ## Settings of an app
 
 Press ⌘, in the app. Or open [Apps](byo-settings:programs), select the app, and choose Settings….
+
+## Find what you have installed
+
+Open [Components](byo-settings:components). It lists the programs, dictionaries, voices and speech models that apps use, with their size. To remove one, press its button. Below are those that you can still install.
+
+Apps that need something, and pages such as [Spelling](byo-settings:spelling) and [Spoken Text](byo-settings:speech), have a button for it: Manage Components….
 
 ## What an app may do
 

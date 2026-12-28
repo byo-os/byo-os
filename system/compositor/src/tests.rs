@@ -765,6 +765,59 @@ fn view_removed_while_scrolling() {
 }
 
 #[test]
+fn looks_of_what_is_pulled_too_far() {
+    let pulled = |overscroll: &str| {
+        let mut app = app();
+        send(
+            &mut app,
+            &format!(
+                "+appearance look overscroll={overscroll}
+                 +view v width=100 height=100 overflow-y=scroll {{ +view big height=1000 }}"
+            ),
+        );
+        let v = find(&app, "v").unwrap();
+        app.world_mut()
+            .resource_mut::<scroll::ScrollPhysics>()
+            .on_raw_scroll(
+                v, 0.0, 80.0, 1.0, 100.0, 1000.0, 100.0, 100.0, 0.0, 0.0, false, true,
+            );
+        app.update();
+        app
+    };
+    let lights = |app: &mut App| {
+        let mut lights = app.world_mut().query::<(&scroll::Glow, &ChildOf)>();
+        lights.iter(app.world()).count()
+    };
+    let moved = |app: &App| match get::<UiTransform>(app, "v").translation.y {
+        Val::Px(y) => y,
+        other => panic!("{other:?}"),
+    };
+
+    let mut app = pulled("on");
+    assert!(moved(&app) > 0.0);
+    assert_eq!(get::<UiTransform>(&app, "v").scale, Vec2::ONE);
+    assert_eq!(lights(&mut app), 0);
+
+    let mut app = pulled("stretch");
+    let scale = get::<UiTransform>(&app, "v").scale;
+    assert!(scale.y > 1.0 && scale.x == 1.0, "{scale}");
+    // The top stays where it is.
+    assert!((moved(&app) - 50.0 * (scale.y - 1.0)).abs() < 0.01);
+    assert_eq!(lights(&mut app), 0);
+
+    let mut app = pulled("glow");
+    assert_eq!(*get::<UiTransform>(&app, "v"), UiTransform::default());
+    assert_eq!(lights(&mut app), 1);
+    // It goes with what it is for, or once nothing is pulled any more.
+    send(&mut app, "@appearance look overscroll=off");
+    assert_eq!(lights(&mut app), 0);
+
+    let mut app = pulled("off");
+    assert_eq!(*get::<UiTransform>(&app, "v"), UiTransform::default());
+    assert_eq!(lights(&mut app), 0);
+}
+
+#[test]
 fn extreme_props() {
     let mut app = app();
     let sizes = [
@@ -4744,6 +4797,71 @@ fn a_phone_among_screens() {
     let told = output.take_now();
     assert!(told.contains("x=1280 y=0"), "{told}");
     assert!(clip(&app, "d").is_none());
+}
+
+/// The window stays as it is, and what is in it is turned.
+#[test]
+fn a_turned_screen() {
+    let (mut app, output) = app_with_output();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
+    let camera = cameras.single(world).unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    let mut windows = world.query_filtered::<Entity, With<Window>>();
+    let window = windows.single(world).unwrap();
+    send(
+        &mut app,
+        "+view a class='w-full h-full' events=pointerdown
+         +screen-settings s name=screen-1 cutout='0 0 100 20'",
+    );
+    app.update();
+    let told = output.take_now();
+    assert!(told.contains("cutout=\"0 0 100 20\""), "{told}");
+    assert!(!told.contains("orientation="), "{told}");
+    assert_eq!(count::<screens::Shows>(&mut app), 0);
+
+    let settle = |app: &mut App| {
+        for _ in 0..30 {
+            app.update();
+            std::thread::sleep(Duration::from_millis(40));
+        }
+    };
+    let size = |app: &App| get::<ComputedNode>(app, "a").size;
+    send(&mut app, "@screen-settings s orientation=portrait");
+    settle(&mut app);
+    let told = output.take_now();
+    for part in [
+        "width=720 height=1280",
+        "pixels=\"720 1280\"",
+        "cutout=\"700 0 20 100\"",
+        "orientation=portrait",
+    ] {
+        assert!(told.contains(part), "no {part} in {told}");
+    }
+    assert_eq!(size(&app), Vec2::new(720.0, 1280.0));
+    assert_eq!(count::<screens::Shows>(&mut app), 1);
+
+    let world = app.world_mut();
+    world.write_message(WindowEvent::from(CursorMoved {
+        window,
+        position: Vec2::new(30.0, 40.0),
+        delta: None,
+    }));
+    world.write_message(WindowEvent::from(MouseButtonInput {
+        button: MouseButton::Left,
+        state: ButtonState::Pressed,
+        window,
+    }));
+    app.update();
+    app.update();
+    let told = output.take_now();
+    assert!(told.contains("client-x=680.0 client-y=30.0"), "{told}");
+
+    // As it was
+    send(&mut app, "@screen-settings s ~orientation");
+    settle(&mut app);
+    assert_eq!(size(&app), Vec2::new(1280.0, 720.0));
+    assert_eq!(count::<screens::Shows>(&mut app), 0);
 }
 
 #[test]

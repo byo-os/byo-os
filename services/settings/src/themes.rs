@@ -25,7 +25,7 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 30] = [
+const STRUCTURE: [(&str, &[&str]); 31] = [
     ("titlebars", &["auto", "always"]),
     ("titlebar-shape", &["bar", "tab", "bubble"]),
     (
@@ -69,7 +69,7 @@ const STRUCTURE: [(&str, &[&str]); 30] = [
     ),
     ("window-zoom", &["full", "fill", "fit"]),
     ("scroll-bars", &["overlay", "always"]),
-    ("overscroll", &["on", "off"]),
+    ("overscroll", &["on", "stretch", "glow", "off"]),
     ("menu-look", &["glass", "plain"]),
     ("menu-signs", &["always", "auto"]),
     ("group-look", &["card", "etched"]),
@@ -82,6 +82,10 @@ const STRUCTURE: [(&str, &[&str]); 30] = [
     ("scroll-arrows", &["ends", "together", "thumb"]),
     ("pixel-fonts", &["auto", "always", "never"]),
     ("dock-look", &["dock", "taskbar", "icons"]),
+    (
+        "launcher-look",
+        &["menu", "list", "two-columns", "full-screen"],
+    ),
     ("start-look", &["label", "round", "logo"]),
     // Without a wallpaper: our picture, or only the color `backdrop`
     ("desktop-look", &["picture", "plain", "own"]),
@@ -110,7 +114,7 @@ const FRAMES: [(&str, f64, f64); 16] = [
 
 /// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
 /// can ask what to do about them when someone chooses another theme.
-const CHOICES: [&str; 14] = [
+const CHOICES: [&str; 15] = [
     "window-buttons",
     "scroll-bars",
     "scroll-bar-side",
@@ -123,6 +127,7 @@ const CHOICES: [&str; 14] = [
     "menu-bar-style",
     "panel-look",
     "dock-look",
+    "launcher-look",
     "dock-side",
     "desktop-look",
 ];

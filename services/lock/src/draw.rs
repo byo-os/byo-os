@@ -306,6 +306,15 @@ pub fn end(screen: &Screen, id: &str, class: &str, page: &mut Page) {
             page.put("select", "session", &props);
         }
         page.view("end-space", "flex-1", |_| ());
+        let has_field = screen.asks_who() || screen.person.is_some() && !screen.is_ready;
+        if has_field && !screen.is_on_phone() {
+            let label = match screen.wants_keys {
+                true => "Hide Keyboard",
+                false => "Show Keyboard",
+            };
+            let icon = "sf:keyboard fd:input-keyboard-virtual";
+            button("screen-keys", label, icon, page);
+        }
         button(
             "sleep-now",
             "Sleep",

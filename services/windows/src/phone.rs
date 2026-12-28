@@ -31,6 +31,8 @@ const LOOKS_OUT: f64 = 10.0;
 const BELOW: f64 = 60.0;
 /// A sheet that covers less of the screen, and that nothing waits for, leaves what is behind it as it is.
 const SMALL: f64 = 0.55;
+/// How wide a sheet is at most on a phone that is on its side
+const SHEET: f64 = 640.0;
 /// What fills the screen is above the status bar, which has 656000.
 const ABOVE_ALL: i64 = 660_000;
 
@@ -51,11 +53,24 @@ pub struct Space {
     bottom: f64,
     /// How high the keyboard is now, together with that bar
     pub keyboard: f64,
+    /// What a camera covers at the left and right if the phone is on its side
+    sides: (f64, f64),
 }
 
 impl Space {
     fn covered(&self) -> f64 {
         self.bottom.max(self.keyboard)
+    }
+
+    /// Where something begins that comes from below, and how wide it is
+    pub fn sheet(&self) -> (f64, f64) {
+        let Size { w, h } = self.screen.size;
+        if w <= h {
+            return (0.0, w);
+        }
+        let room = (w - self.sides.0 - self.sides.1).max(1.0);
+        let width = room.min(SHEET);
+        (self.sides.0 + ((room - width) / 2.0).round(), width)
     }
 }
 
@@ -82,6 +97,8 @@ pub struct Place {
     scale: f64,
     /// Where the row with the title begins, if there is one
     row: Option<f64>,
+    /// How much of the frame is left free at the left and right, for a camera
+    sides: (f64, f64),
     /// How much of the content is covered at the top and at the bottom, if something is on top of it
     safe: Option<(f64, f64)>,
     /// How much lower a sheet rests than if all of it could be seen
@@ -217,9 +234,11 @@ impl Window {
 
     fn as_page(&self, on: &OnPhone, space: &Space) -> Place {
         let all = space.screen.size;
+        let (left, right) = if on.is_full { (0.0, 0.0) } else { space.sides };
+        let width = (all.w - left - right).max(1.0);
         let whole = Area {
-            at: Point::default(),
-            size: all,
+            at: Point { x: left, y: 0.0 },
+            size: Size { w: width, h: all.h },
         };
         let page = Place {
             kind: Kind::Page,
@@ -228,14 +247,15 @@ impl Window {
             frame: space.screen,
             content: whole,
             scale: 1.0,
-            most: all,
+            sides: (left, right),
+            most: whole.size,
             ..Place::default()
         };
         let top = if on.is_full { 0.0 } else { space.top };
         if self.knows_covered() {
             return Place {
                 safe: Some((top, space.covered())),
-                asks: self.resizable.then_some(all),
+                asks: self.resizable.then_some(whole.size),
                 ..page
             };
         }
@@ -243,9 +263,9 @@ impl Window {
         let start = row.map_or(top, |top| top + ROW);
         let end = if on.is_full { 0.0 } else { space.bottom };
         let room = Area {
-            at: Point { x: 0.0, y: start },
+            at: Point { x: left, y: start },
             size: Size {
-                w: all.w,
+                w: width,
                 h: (all.h - start - end).max(1.0),
             },
         };
@@ -271,9 +291,13 @@ impl Window {
         }
     }
 
-    /// As wide as the screen, and as high as what is in it, up to nearly the whole screen
+    /// As wide as the screen, unless that is on its side, and as high as what is in it, up to nearly the whole screen
     fn as_sheet(&self, on: &OnPhone, space: &Space) -> Place {
-        let all = space.screen.size;
+        let (from, width) = space.sheet();
+        let all = Size {
+            w: width,
+            ..space.screen.size
+        };
         let is_dialog = self.own == Decorations::Bar && !self.wants_sheet && !self.has_heading;
         let row = is_dialog.then_some(GRIP / 2.0);
         let head = row.map_or(GRIP, |top| top + ROW);
@@ -290,7 +314,7 @@ impl Window {
             screen: all.h,
             frame: Area {
                 at: Point {
-                    x: space.screen.at.x,
+                    x: space.screen.at.x + from,
                     y: space.screen.at.y + all.h - head - high - foot,
                 },
                 size: Size {
@@ -400,7 +424,8 @@ impl Window {
             _ => window_skin(self.active).to_owned(),
         };
         // The content of these is only a part of the screen.
-        let look = match is_sheet || self.knows_covered() {
+        let is_filled = self.knows_covered() && on.place.sides == (0.0, 0.0);
+        let look = match is_sheet || is_filled {
             true => look,
             false => format!("bg-surface {look}"),
         };
@@ -537,8 +562,10 @@ impl Window {
         let row = [
             val(
                 "class",
-                "absolute left-0 right-0 flex-row items-center justify-center px-12",
+                "absolute flex-row items-center justify-center px-12",
             ),
+            length("left", on.place.sides.0),
+            length("right", on.place.sides.1),
             length("top", top),
             length("height", ROW),
             val("order", "1"),
@@ -659,6 +686,12 @@ impl Daemon {
             let panels = panels.filter(|r| r.is_keyboard == is_keyboard && self.is_beside(r, here));
             panels.map(|r| r.sides[side]).fold(0.0, f64::max)
         };
+        // A dock isn't there on a phone.
+        let beside = |side: usize| {
+            let panels = self.reserved.iter();
+            let panels = panels.filter(|r| r.is_safe && self.is_beside(r, here));
+            panels.map(|r| r.sides[side]).fold(0.0, f64::max)
+        };
         let device = byo::screens::device(&self.display(here).device);
         Space {
             screen: self.screen(here),
@@ -666,6 +699,7 @@ impl Daemon {
             top: most(1, false),
             bottom: most(3, false).max(HOME),
             keyboard: most(3, true),
+            sides: (beside(0), beside(2)),
         }
     }
 

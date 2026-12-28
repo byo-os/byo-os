@@ -15,7 +15,7 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 115] = [
+const KEYS: [(&str, &str, &str); 121] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -27,6 +27,7 @@ const KEYS: [(&str, &str, &str); 115] = [
     ("appearance", "menu-bar-style", ""),
     ("appearance", "panel-look", ""),
     ("appearance", "dock-look", ""),
+    ("appearance", "launcher-look", ""),
     ("appearance", "dock-side", ""),
     ("appearance", "sheet-look", ""),
     ("appearance", "scroll-bar-side", ""),
@@ -75,6 +76,10 @@ const KEYS: [(&str, &str, &str); 115] = [
     ("dock", "taskbar-pinned", "true"),
     ("dock", "taskbar-group", "auto"),
     ("dock", "previews", "true"),
+    ("launcher", "style", "auto"),
+    ("launcher", "on-desktop", "false"),
+    // A list. It is only of interest whether there is one.
+    ("launcher", "pinned", ""),
     // Lists, with one in each line
     ("dock", "apps", ""),
     ("panel", "tray-icons", ""),
@@ -102,6 +107,8 @@ const KEYS: [(&str, &str, &str); 115] = [
     ("keyboard", "capitals", "true"),
     ("keyboard", "full-stops", "true"),
     ("keyboard", "previews", "true"),
+    ("keyboard", "panel", "false"),
+    ("keyboard", "function-keys", "false"),
     ("shelf", "show", "edge"),
     ("shelf", "side", "auto"),
     ("windows", "buttons", "left"),

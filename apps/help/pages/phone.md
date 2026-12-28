@@ -39,6 +39,7 @@ Swipe up on the clock, and enter your password. For large keys with only digits,
 - To open a context menu, touch and hold an item.
 - To select text on a website, touch and hold a word, and move your finger to select more.
 - To see actions for an item in a list, swipe it to the side.
+- To get to a letter in a long list, such as your contacts, move your finger along the letters at the right edge.
 - To close a panel that came from below, pull it down.
 - For everything that doesn’t fit into the toolbar, choose the “…” button. You can also press it, move your finger to an item, and let go.
 
@@ -47,6 +48,12 @@ Some apps show their sections as tabs at the bottom. To change this, open [Apps]
 ## Type
 
 The keyboard appears when you select a text field. See [Keyboard shortcuts](help:keyboard). To change its layout or size, open [On-Screen Keyboard](byo-settings:screen-keys) in Settings.
+
+## Turn the phone
+
+When you hold the phone sideways, everything on the screen turns with it. To keep it as it is, pull down from the right of the status bar, and turn off Rotate. If your device has no sensor for this, choose Landscape there.
+
+You can also choose the orientation in [Display](byo-settings:display) in Settings. Some apps, such as for videos, may turn the screen themselves.
 
 ## Connect a display
 

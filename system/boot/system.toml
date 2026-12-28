@@ -46,7 +46,7 @@ rules = ["allow make clipboard-history"]
 [[process]]
 name = "windows"
 command = "byo-windows"
-rules = ["allow claim app-window,document-title,floating-panel", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
+rules = ["allow claim app-window,document-title,floating-panel", "allow make screen-orientation", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
 
 # Views of folders, and dialogs for choosing files
 [[process]]
@@ -153,7 +153,7 @@ rules = ["allow claim character-view"]
 name = "dictionary"
 command = "byo-dictionary"
 profile = "input"
-rules = ["allow make dictionary"]
+rules = ["allow make dictionary,installed-items"]
 
 # Korean, Japanese and Chinese
 [[process]]
@@ -172,7 +172,7 @@ rules = ["allow make ime,keyboard", "allow ask view,text,layer,tty?text,focus,te
 [[process]]
 name = "speech"
 command = "byo-speech"
-rules = ["allow make speech"]
+rules = ["allow make speech,installed-items"]
 
 # Writes what someone says. The microphone is only on after someone has allowed that, and while there is a panel for it.
 [[process]]
@@ -243,7 +243,7 @@ command = "byo-weather"
 [[process]]
 name = "components"
 command = "byo-components"
-rules = ["allow make components"]
+rules = ["allow make components", "allow ask installed-items?remove"]
 
 # What others may connect to on this computer, and what programs connect to. Its questions have to be above everything else.
 [[process]]
@@ -278,6 +278,7 @@ command = "byo-passwords"
 [[process]]
 name = "hardware"
 command = "byo-hardware"
+rules = ["allow make orientation-sensor"]
 
 # Shows them, and the time
 [[process]]

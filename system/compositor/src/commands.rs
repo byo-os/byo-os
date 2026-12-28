@@ -31,7 +31,8 @@ use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::scale::DisplaySettingsProps;
 use crate::screens::{
-    self, CopyProps, RemoteInput, RemoteStep, ScreenSettingsProps, Screens, VirtualScreenProps,
+    self, CopyProps, OrientationProps, RemoteInput, RemoteStep, ScreenSettingsProps, Screens,
+    VirtualScreenProps,
 };
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::look::{PaletteProps, SkinProps};
@@ -575,6 +576,9 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         "screen-settings" => {
             set_component::<ScreenSettingsProps>(world, entity, props, replace);
         }
+        "screen-orientation" | "orientation-sensor" => {
+            set_component::<OrientationProps>(world, entity, props, replace);
+        }
         "virtual-screen" => {
             set_component::<VirtualScreenProps>(world, entity, props, replace);
         }
@@ -699,7 +703,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             world.entity_mut(entity).insert(CopyProps::default());
         }
         "appearance" | "display-settings" | "skin" | "palette" | "shortcut" | "key-bindings"
-        | "screen-settings" | "virtual-screen" => {
+        | "screen-settings" | "virtual-screen" | "screen-orientation" | "orientation-sensor" => {
             let mut all = world.query::<&Made>();
             let last = all.iter(world).map(|m| m.0).max().unwrap_or(0);
             let mut entity = world.entity_mut(entity);
@@ -709,6 +713,9 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 "display-settings" => entity.insert(DisplaySettingsProps::default()),
                 "screen-settings" => entity.insert(ScreenSettingsProps::default()),
                 "virtual-screen" => entity.insert(VirtualScreenProps::default()),
+                "screen-orientation" | "orientation-sensor" => {
+                    entity.insert(OrientationProps::default())
+                }
                 "skin" => entity.insert(SkinProps::default()),
                 "palette" => entity.insert(PaletteProps::default()),
                 "key-bindings" => entity.insert(KeyBindingsProps::default()),

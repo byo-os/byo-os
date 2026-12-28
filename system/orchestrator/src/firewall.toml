@@ -33,6 +33,9 @@ rules = [
   "deny  observe @decisions",
   # They change how everything looks, also what asks for permissions and passwords.
   "deny  make    skin,palette,desktop-theme,display-settings,screen-settings",
+  # Whoever turns the screen of a phone turns all that is on it. Apps say what they want in their windows.
+  "deny  make    orientation-sensor,screen-orientation",
+  "deny  ask     screen-settings?turn",
   # Only the compositor has screens. More of them, and what is on one, are for `screens`.
   "deny  make    screen,virtual-screen,screen-copy",
   "deny  ask     screen?add,remove",
@@ -108,6 +111,9 @@ rules = [
   # What is installed for our apps, and installing and removing it. Everyone may say that something has changed.
   "deny  make    components",
   "deny  ask     components?components,install,remove,stop",
+  # The same for what isn't in the list of these
+  "deny  make    installed-items",
+  "deny  ask     installed-items?*",
   # Which dictionaries there are. Everyone may look up words.
   "deny  make    dictionary",
   "deny  ask     dictionary?remove,arrange,use",
@@ -189,6 +195,7 @@ rules = [
 rules = [
   "allow observe @hardware",
   "allow ask     @hardware?*",
+  "allow ask     screen-settings?turn",
 ]
 
 # Shows what was copied before

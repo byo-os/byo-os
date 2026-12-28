@@ -228,6 +228,7 @@ mod tests {
             ("group with atop", &with(group, "SHADOW_ATOP", true)),
             ("blur", include_str!("blur.wgsl")),
             ("reduce", include_str!("reduce.wgsl")),
+            ("turn", include_str!("turn.wgsl")),
         ] {
             if let Err(error) = naga::front::wgsl::parse_str(code) {
                 panic!("{name}: {}", error.emit_to_string(code));

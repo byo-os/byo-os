@@ -62,8 +62,8 @@ Choosing the ordinary icon of an app that is only open on the other device opens
 
 | Object | |
 |---|---|
-| `screen` | `device`, unless it is a desktop, and `cutout="x y width height"` if there is one, on the screen |
-| `screen-settings` | `device`, `cutout` as someone has chosen them; from `screens = ["dsi-1 device=phone cutout=130,0,130,40"]` in the domain `display`. `appearance device` counts more for the main screen |
+| `screen` | `device`, unless it is a desktop, and `cutout="x y width height"` if there is one, on the screen. `orientation` if it is [turned](../system/compositor/SCREENS.md#orientation) |
+| `screen-settings` | `device`, `cutout` and `orientation` as someone has chosen them; from `screens = ["dsi-1 device=phone cutout=130,0,130,40"]` in the domain `display`. `appearance device` counts more for the main screen |
 | `window-info` | `screen=<id>`, always, and `device`, unless it is a desktop. `front` for the topmost one that its screen shows, which is none on a home screen |
 | `space` | `screen=<id>` |
 | `window-manager` | `home` and `cards` for what a phone shows, `overview` for the desktop. Its messages take `screen=<id>`, and are about the one that someone uses without it |

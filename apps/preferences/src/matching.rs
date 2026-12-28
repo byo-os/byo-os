@@ -17,7 +17,7 @@ use crate::settings::Settings;
 use crate::themes::STANDARD;
 
 /// Those of the desktop, in addition to [`WINDOWS`] and [`MADE`]. The first value is that without a theme.
-static DESKTOP: [Made; 6] = [
+static DESKTOP: [Made; 7] = [
     (
         DOCK_LOOK,
         "Dock style",
@@ -25,6 +25,16 @@ static DESKTOP: [Made; 6] = [
             ("dock", "Dock"),
             ("taskbar", "Taskbar"),
             ("icons", "Icons on desktop"),
+        ],
+    ),
+    (
+        LAUNCHER_LOOK,
+        "Style of All Apps",
+        &[
+            ("menu", "Menu"),
+            ("list", "List"),
+            ("two-columns", "Two columns"),
+            ("full-screen", "Full screen"),
         ],
     ),
     (
@@ -107,6 +117,7 @@ pub const SIDES: [(&str, &str); 7] = [
 pub const BUTTONS: &str = "window-buttons";
 pub const DOCK_LOOK: &str = "dock-look";
 pub const DOCK_SIDE: &str = "dock-side";
+pub const LAUNCHER_LOOK: &str = "launcher-look";
 const DESKTOP_LOOK: &str = "desktop-look";
 
 const SHEET: &str = "match-sheet";
@@ -156,11 +167,12 @@ fn is_value(key: &str, value: &str) -> bool {
     values(key).iter().any(|(v, _)| *v == value)
 }
 
-/// A setting of the dock itself, which counts more if someone has chosen something there
+/// A setting of the dock or the menu itself, which counts more if someone has chosen something there
 fn above(key: &str, settings: &Settings) -> Option<&'static str> {
     let name = match key {
         DOCK_LOOK => "dock-style",
         DOCK_SIDE => "dock-position",
+        LAUNCHER_LOOK => "launcher-style",
         _ => return None,
     };
     let is_chosen = settings.chosen(name).is_some_and(|v| is_value(key, v));

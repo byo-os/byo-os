@@ -258,6 +258,8 @@ pub struct Window {
     /// What a phone needs to know: whether the text of the status bar should be `light` or `dark` over it, whether it
     /// can be closed now if it comes from below, and whether it stops at half the height first
     pub status_bar: Option<&'static str>,
+    /// How the screen of a phone should be while one sees it: `landscape` or `portrait`
+    pub orientation: Option<&'static str>,
     pub is_closable: bool,
     pub has_detents: bool,
     /// Where it is on a phone, for as long as it is on one. All else here stays as it was on the desktop then, but for
@@ -417,6 +419,7 @@ impl Window {
             modal: false,
             has_heading: false,
             status_bar: None,
+            orientation: None,
             is_closable: true,
             has_detents: false,
             phone: None,
@@ -621,6 +624,11 @@ impl Window {
         self.status_bar = match prop(props, "status-bar") {
             Some("light") => Some("light"),
             Some("dark") => Some("dark"),
+            _ => None,
+        };
+        self.orientation = match prop(props, "orientation") {
+            Some("landscape") => Some("landscape"),
+            Some("portrait") => Some("portrait"),
             _ => None,
         };
         self.is_closable = prop(props, "closable") != Some("false");

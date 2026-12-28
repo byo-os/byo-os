@@ -113,7 +113,12 @@ pub static MADE: [Made; 5] = [
     (
         "overscroll",
         "Overscroll",
-        &[("on", "Bounce"), ("off", "None")],
+        &[
+            ("on", "Bounce"),
+            ("stretch", "Stretch"),
+            ("glow", "Glow"),
+            ("off", "None"),
+        ],
     ),
     (
         "titlebars",

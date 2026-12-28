@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 
 use byo::{Command, Prop};
-use byo_kit::component::list::KINDS;
+use byo_kit::component::list::{KINDS, megabytes};
 use byo_kit::form::remove;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
@@ -26,6 +26,8 @@ struct Item {
     to: String,
     used_by: String,
     size: String,
+    /// How large that is, if it is there
+    bytes: u64,
     version: String,
     /// `missing`, `installed` or `old`
     state: String,
@@ -58,6 +60,48 @@ pub struct Components {
     asked: u64,
     /// The kinds of which all are shown
     open: BTreeSet<String>,
+    /// The last request was answered.
+    is_answered: bool,
+    /// What to show as soon as that is so: the ID of one, or a kind
+    wanted: Option<String>,
+}
+
+/// What someone wants to see on this page, in an address such as `byo-settings:components/ffmpeg`
+pub fn of_address(address: &str) -> Option<&str> {
+    let (page, id) = address.strip_prefix("byo-settings:")?.split_once('/')?;
+    (page == NAME && !id.is_empty()).then_some(id)
+}
+
+/// The button that leads here, at one of them or a kind
+pub fn manage(id: &str, page: &mut Page) {
+    button(
+        &format!("manage-{id}"),
+        "Manage Components…",
+        "default",
+        page,
+    );
+}
+
+impl Item {
+    fn is_installed(&self) -> bool {
+        self.state != "missing"
+    }
+
+    /// Whether an app uses it, by the name of the app
+    fn is_for(&self, app: &str) -> bool {
+        let mut all = self.used_by.split(", ").flat_map(|n| n.split(" and "));
+        all.any(|name| name == app)
+    }
+}
+
+/// `3 installed · 45 MB`
+fn total(items: &[&Item]) -> String {
+    let bytes: u64 = items.iter().map(|i| i.bytes).sum();
+    let size = match bytes {
+        0 => String::new(),
+        bytes => megabytes(bytes),
+    };
+    facts(&[&format!("{} installed", items.len()), &size])
 }
 
 fn icon(kind: &str) -> &'static str {
@@ -106,6 +150,7 @@ fn read(props: &[Prop]) -> Vec<Item> {
         "to",
         "used-by",
         "sizes",
+        "bytes",
         "versions",
         "states",
         "by",
@@ -123,6 +168,7 @@ fn read(props: &[Prop]) -> Vec<Item> {
             to,
             used_by,
             size,
+            bytes,
             version,
             state,
             by,
@@ -137,6 +183,7 @@ fn read(props: &[Prop]) -> Vec<Item> {
             to,
             used_by,
             size,
+            bytes: bytes.parse().unwrap_or(0),
             version,
             state,
             by,
@@ -158,6 +205,7 @@ impl Components {
         if let Some(place) = &self.place {
             self.next += 1;
             self.asked = self.next;
+            self.is_answered = false;
             out.batch(|em| em.request("components", self.next, place, &[] as &[Prop]));
         }
     }
@@ -187,7 +235,60 @@ impl Components {
     pub fn answer(&mut self, seq: u64, props: &[Prop]) {
         if seq == self.asked && get(props, "error").is_none() {
             self.items = Some(read(props));
+            self.is_answered = true;
         }
+    }
+
+    /// Show one of them, or all of a kind, once it is known what there is.
+    pub fn want(&mut self, id: &str) {
+        self.wanted = Some(id.to_owned());
+    }
+
+    /// The row or group for that, as soon as it is there
+    pub fn take_wanted(&mut self) -> Option<String> {
+        if !self.is_answered {
+            return None;
+        }
+        let wanted = self.wanted.take()?;
+        let items = self.items.as_ref()?;
+        if let Some(item) = items.iter().find(|i| i.id == wanted) {
+            if !item.is_installed() {
+                self.open.insert(item.kind.clone());
+            }
+            return Some(format!("component-{wanted}"));
+        }
+        let is_there = items.iter().any(|i| i.kind == wanted && i.is_installed());
+        Some(match is_there {
+            true => format!("components-own-{wanted}"),
+            false => format!("components-{wanted}"),
+        })
+    }
+
+    /// What is installed for something, on its own page. `app` is its name in the list.
+    pub fn draw_used(&self, app: &str, page: &mut Page) {
+        let items = self.items.as_deref().unwrap_or_default();
+        let used: Vec<&Item> = items.iter().filter(|i| i.is_for(app)).collect();
+        let Some(first) = used.first() else {
+            return;
+        };
+        let installed: Vec<&Item> = used.iter().copied().filter(|i| i.is_installed()).collect();
+        // One of them, or the kind if there are several
+        let at = match used.len() {
+            1 => &first.id,
+            _ => &first.kind,
+        };
+        card("used", "Components", page, |page| {
+            for item in installed.iter().take(MANY) {
+                let note = facts(&[&item.version, &item.size]);
+                let id = format!("used-{}", item.id);
+                row_with_icon(&id, icon(&item.kind), &item.name, &note, page, |_| ());
+            }
+            let label = match installed.is_empty() {
+                true => "None installed".to_owned(),
+                false => total(&installed),
+            };
+            row("used-all", &label, "", page, |page| manage(at, page));
+        });
     }
 
     /// Returns whether it was about this.
@@ -224,19 +325,32 @@ impl Components {
             let props = [val("label", "Checking for components…")];
             return page.put("progress-bar", "components-wait", &props);
         };
-        let installed: Vec<&Item> = items.iter().filter(|i| i.state != "missing").collect();
-        if !installed.is_empty() {
-            card("components-installed", "Installed", page, |page| {
+        for (kind, title) in KINDS {
+            let installed = items.iter().filter(|i| i.is_installed() && i.kind == kind);
+            let installed: Vec<&Item> = installed.collect();
+            if installed.is_empty() {
+                continue;
+            }
+            let id = format!("components-own-{kind}");
+            let footer = total(&installed);
+            card(&id, title, page, |page| {
                 for item in installed {
                     self.draw_installed(item, page);
                 }
             });
+            page.patch("form-group", &id, &[val("footer", footer)]);
         }
+        card("components-fonts", "", page, |page| {
+            let note = "Shows, adds and removes your fonts";
+            row("components-fonts-r", "Fonts", note, page, |page| {
+                button("launch-font-book", "Open Font Book", "default", page);
+            });
+        });
         for (kind, title) in KINDS {
             // Nobody can do anything about those that there is no version of for this computer.
             let missing = items
                 .iter()
-                .filter(|i| i.state == "missing" && i.kind == kind && i.way != "none");
+                .filter(|i| !i.is_installed() && i.kind == kind && i.way != "none");
             let missing: Vec<&Item> = missing.collect();
             if missing.is_empty() {
                 continue;
@@ -246,6 +360,19 @@ impl Components {
                 self.draw_missing(kind, &missing, page);
             });
         }
+    }
+
+    /// The row that leads here from pages about something larger
+    pub fn draw_link(&self, page: &mut Page) {
+        if !self.is_there() {
+            return;
+        }
+        card("components-link", "", page, |page| {
+            let note = "Programs, dictionaries and voices that apps use";
+            row("components-link-r", "Components", note, page, |page| {
+                manage("all", page);
+            });
+        });
     }
 
     fn busy_with(&self, item: &Item) -> Option<&Busy> {
@@ -397,6 +524,52 @@ mod tests {
         assert!(it.event("press", "component-remove-ffmpeg", &out));
         has(&take(), ".remove c:components id=ffmpeg");
         assert!(!it.event("change", "component-remove-ffmpeg", &out));
+    }
+
+    #[test]
+    fn at_one_of_them() {
+        let (out, _) = test_out();
+        let mut it = Components::default();
+        send(&mut it, "+components c:components version=1", &out);
+        it.want("podman");
+        assert_eq!(it.take_wanted(), None);
+        send(&mut it, ANSWER, &out);
+        assert_eq!(it.take_wanted().as_deref(), Some("component-podman"));
+        assert_eq!(it.take_wanted(), None);
+        it.want("program");
+        assert_eq!(it.take_wanted().as_deref(), Some("components-own-program"));
+        it.want("voice");
+        assert_eq!(it.take_wanted().as_deref(), Some("components-voice"));
+
+        let at = |address| of_address(address);
+        assert_eq!(at("byo-settings:components/ffmpeg"), Some("ffmpeg"));
+        assert!(at("byo-settings:components").is_none() && at("byo-settings:dock/x").is_none());
+    }
+
+    #[test]
+    fn on_other_pages() {
+        let (out, _) = test_out();
+        let mut it = Components::default();
+        send(&mut it, "+components c:components version=1", &out);
+        send(
+            &mut it,
+            ".components 1 ids=\"a\\nb\\nc\" names=\"A\\nB\\nC\" kinds=\"voice\\nvoice\\nvoice\"
+             used-by=\"Speech\\nBooks, Speech and Mail\\nSpeech\" states=\"installed\\ninstalled\\nmissing\"
+             sizes=\"1.0 MB\\n2.0 MB\\n3 MB\" bytes=\"1000000\\n2000000\\n\"",
+            &out,
+        );
+        let used = |app| {
+            let mut page = Page::new(());
+            it.draw_used(app, &mut page);
+            String::from_utf8(page.commands).unwrap()
+        };
+        let shown = used("Speech");
+        has(&shown, "label=\"2 installed · 3.0 MB\"");
+        has(&shown, "+button manage-voice");
+        assert!(!shown.contains("used-c"), "{shown}");
+        has(&used("Mail"), "+button manage-b");
+        assert!(used("Notes").is_empty());
+        has(&drawn(&it), "footer=\"2 installed · 3.0 MB\"");
     }
 
     #[test]

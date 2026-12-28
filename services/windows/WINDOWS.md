@@ -39,6 +39,7 @@ other object:
 | `shape`                     | With `decorations=none`: `rect` if it fills its whole size, or `alpha` if it has the shape of what is drawn. It gets a shadow and an outline like that. Without it, the app draws its own |
 | `keep-size`                 | Flag: its size is that of what is in it, such as the field of a game, so [themes](#sizes-in-themes) don't change it |
 | `status-bar=light` or `dark` | On a [phone](#on-a-phone): the color of what is in the status bar, if it isn't right for what the app has below it. It is passed on in `window-info` |
+| `orientation=landscape` or `portrait` | On a [phone](#on-a-phone): how the screen should be turned while one sees this window, such as for a video. See [Orientation](../../system/compositor/SCREENS.md#orientation) |
 | `closable=false`            | A dialog that can't be closed right now, as something would be lost. On a phone, dragging it down only makes it give way a bit |
 | `detents="medium large"`    | On a phone, a sheet opens at half the height of the screen, and can be dragged to the full one |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
@@ -394,6 +395,9 @@ The flag `dock` is for the one that minimized windows go to. If it doesn't take 
 hidden, `side` says where it is: `left`, `top`, `right` or `bottom`. With the flag `always`, windows
 don't cover the panel in the full screen either.
 
+The flag `covers-desktop` says that whoever has the `reserve` shows something else on the desktop than files, as our launcher does with
+[pinned apps](../../apps/launcher/ALL-APPS.md#on-the-desktop). `byo-desktop` has none then.
+
 A panel at the top that comes to the front of a window in the full screen, as the pointer is at that edge, says
 how high it is with `over=32` for as long as it is there. The window then has a title bar right below it, with its buttons,
 on top of its content, which stays where it is. One with `decorations=overlay` has its toolbar there already, so nothing is drawn on top of
@@ -692,6 +696,8 @@ the size of the content, and `mode=maximized`, or `fullscreen` after `.fullscree
 | with a title bar otherwise | is between the status bar and the bar at the bottom, below a row with the title and a button for the menus of the app. Only the keyboard is a safe area |
 | `decorations=none` | is there, too, but without that row |
 | `fixed`, or a `picture` | is in the middle, and made smaller if it doesn't fit |
+
+If the phone is on its side, content stays beside a camera (`left` and `right` of a `reserve` with `safe`), unless the window is in the full screen, and sheets are 640 px wide at most.
 
 A keyboard never changes the size of a window. The safe area at the bottom is as high as the keyboard or the bar, whichever is higher.
 

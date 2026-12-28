@@ -9,7 +9,7 @@ use bevy::prelude::*;
 use bevy::ui::{CalculatedClip, ComputedUiTargetCamera, UiGlobalTransform, UiStack};
 use bevy::window::{PrimaryWindow, WindowRef};
 
-use super::{FollowsMonitors, Screen, Screens};
+use super::{FollowsMonitors, Screen, Screens, turn};
 
 /// First system: put what pointers do, and where they are, on the plane.
 pub fn to_plane(
@@ -47,6 +47,7 @@ pub fn to_plane(
 
     for input in inputs.read() {
         let is_mouse = input.pointer_id == PointerId::Mouse;
+        let is_in_window = matches!(input.location.target, NormalizedRenderTarget::Window(_));
         let new = match &target {
             None => None,
             // Bevy only knows where the mouse was in the window that it was in last.
@@ -63,6 +64,17 @@ pub fn to_plane(
                 target: target.clone(),
                 position: new,
             };
+        }
+        let turned = new.filter(|_| is_in_window).and_then(|at| screens.at(at));
+        if let Some(turn) = turned.map(|s| s.turn).filter(|turn| *turn != 0) {
+            match &mut input.action {
+                PointerAction::Move { delta } => *delta = turn::way_to_content(*delta, turn),
+                PointerAction::Scroll { x, y, .. } => {
+                    let by = turn::way_to_content(Vec2::new(*x, *y), turn);
+                    (*x, *y) = (by.x, by.y);
+                }
+                _ => {}
+            }
         }
         if let (true, PointerAction::Move { delta }) = (is_mouse, &mut input.action) {
             let new = input.location.position;

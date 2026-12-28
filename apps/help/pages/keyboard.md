@@ -99,3 +99,12 @@ field with a mouse. It disappears when you use a real keyboard.
 | Hide the keyboard | Press the button at the bottom right |
 
 To change its layout, its size or when it appears, open [On-Screen Keyboard](byo-settings:screen-keys) in Settings.
+
+### On a desktop
+
+There is also a keyboard for the mouse, with all keys of a computer keyboard. To show it, turn on “Show keyboard panel” in
+[On-Screen Keyboard](byo-settings:screen-keys), or choose Show Keyboard in the menu for input sources in the menu bar. Drag its title or
+edge to move it, and the bottom right corner to resize it.
+
+To press a shortcut such as ⌘C, press ⌘, then C. Press ⌘ twice to keep it pressed until you press it again. Keys for accents
+are colored: press one, then the letter.

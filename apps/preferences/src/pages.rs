@@ -3,7 +3,7 @@
 use byo_kit::find::rank;
 
 use crate::parts::app_icon;
-use crate::{devices, home, privacy, programs, speech};
+use crate::{components, devices, home, privacy, programs, speech};
 
 pub struct Info {
     /// Also in addresses such as `byo-settings:dock`
@@ -109,8 +109,9 @@ pub static PAGES: [Info; 38] = [
         "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"),
     inside(programs::NAME, "apps", "Default Apps", "sf:arrow.up.forward.app fd:preferences-desktop-default-applications",
         "open with browser mail music pictures videos text PDF folders archives calendar"),
-    inside(programs::NAME, "components", "Components", "sf:shippingbox.fill fd:package-x-generic",
-        "install uninstall remove dependencies packages downloads optional extensions ffmpeg mpv qemu podman transmission ladybird dictionaries voices"),
+    page(SYSTEM, components::NAME, "Components", "sf:shippingbox.fill fd:package-x-generic",
+        "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine \
+         dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"),
     page(SYSTEM, privacy::NAME, "Privacy and Security", "sf:hand.raised.fill fd:preferences-system-privacy",
         "permissions apps sandbox contacts calendars notifications recording"),
     inside(privacy::NAME, privacy::SANDBOXES, "Sandboxes", "sf:shippingbox.fill fd:security-high",
@@ -199,6 +200,9 @@ impl Place {
     /// The page in an address such as `byo-settings:dock`
     pub fn of_address(address: &str) -> Option<Self> {
         let name = address.strip_prefix("byo-settings:")?;
+        if components::of_address(address).is_some() {
+            return Some(Self::page(components::NAME));
+        }
         Self::find(name.trim_matches('/'))
     }
 
@@ -240,14 +244,14 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 125] = [
+pub static SETTINGS: [Setting; 130] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
     ("looks", "icons", "Icon theme", "icons"),
     ("looks", "scroll-bars-r", "Scroll bars", "always show hide scrolling overlay"),
-    ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stop none"),
+    ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stretch glow light stop none"),
     ("looks", "titlebars-r", "Title bars", "windows always caption"),
     ("looks", "window-animation-r", "Window animations", "open close minimize effects zoom fade glass outlines title bar none"),
     ("looks", "window-zoom-r", "Maximize button", "zoom green full screen fullscreen fit content fill size option window double-click title bar"),
@@ -274,6 +278,9 @@ pub static SETTINGS: [Setting; 125] = [
     ("dock", "dock-previews-r", "Show window previews", "small pictures of when pointing at apps dock taskbar"),
     ("dock", "dock-minimize-r", "Minimize windows into app icon", "the of their dock application"),
     ("dock", "dock-background-r", "Show dock background", "of the transparent icons"),
+    ("dock", "launcher-style-r", "Style of All Apps", "launcher menu list two columns full screen start"),
+    ("dock", "launcher-desktop-r", "Show pinned apps on the desktop", "launcher home screen icons instead of files wallpaper"),
+    ("dock", "launcher-reset-r", "Reset pinned apps", "launcher default folders order all"),
     ("dock", "bar-menus-r", "App menus", "menu bar position global in windows floating vertical panel tear off"),
     ("dock", "bar-menus-style-r", "Show app menus as a button", "menu bar hamburger hide titles"),
     ("dock", "bar-hide-r", "Automatically hide the menu bar", "show full screen panel autohide"),
@@ -299,6 +306,8 @@ pub static SETTINGS: [Setting; 125] = [
     (SCREEN_KEYS, "screen-capitals-r", "Auto-capitalization", "capital letters sentences on-screen keyboard shift"),
     (SCREEN_KEYS, "screen-full-stops-r", "Period shortcut", "full stop double tap space twice on-screen keyboard"),
     (SCREEN_KEYS, "screen-previews-r", "Character previews", "pop up letters keys on-screen keyboard"),
+    (SCREEN_KEYS, "screen-panel-r", "Show keyboard panel", "on-screen virtual desktop mouse window accessibility"),
+    (SCREEN_KEYS, "screen-function-keys-r", "Function keys", "f1 f12 escape on-screen keyboard panel"),
     (INPUT, "source-add-r", "Input languages", "for typing input method layout japanese chinese korean"),
     (INPUT, "typing-learn-r", "Learn from your choices", "remember what is chosen japanese chinese input"),
     ("pointer", "pointer-size", "Pointer size", "of the mouse cursor larger accessibility"),
@@ -334,7 +343,7 @@ pub static SETTINGS: [Setting; 125] = [
     ("bluetooth", "blue-main", "Bluetooth", "wireless devices"),
     ("sound", "output-device", "Output device", "loudspeakers and headphones sound"),
     ("sound", "input-device", "Input device", "microphone sound"),
-    ("display", "display-scale-r", "Display scale", "size of everything larger smaller more space scaling zoom resolution"),
+    ("display", "display-scale-r", "Display scale", "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"),
     ("display", "screens-main-r", "Main display", "screens monitors with the dock arrangement identify number spaces separate shared together"),
     ("display", "device-r", "Device", "use as phone desktop automatic mode tablet mobile touch"),
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
@@ -432,6 +441,9 @@ mod tests {
         };
         assert_eq!(labels("dock")[0], "Dock and Menu Bar");
         let has = |query, label: &str| labels(query).iter().any(|l| l == label);
+        for query in ["downloads", "installed", "dictionary", "voices", "storage"] {
+            assert!(has(query, "Components"), "{query}");
+        }
         assert!(has("hot corners", "Windows") && has("wallpaper", "Wallpaper scaling"));
         assert_eq!(labels("maps")[0], "Maps");
         assert_eq!(labels("zip"), ["Opening archives"]);
@@ -451,6 +463,8 @@ mod tests {
         for name in ["dock", "apps", "app-byo-notes", "permission-calendars"] {
             assert_eq!(at(&format!("byo-settings:{name}")).as_deref(), Some(name));
         }
+        let one = at("byo-settings:components/ffmpeg");
+        assert_eq!(one.as_deref(), Some("components"));
         assert!(at("byo-settings:no").is_none() && at("dock").is_none());
         assert!(at("byo-settings:app-").is_none());
     }

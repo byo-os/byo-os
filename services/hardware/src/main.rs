@@ -22,6 +22,7 @@ mod sound;
 #[path = "mac.rs"]
 mod sound;
 mod storage;
+mod tilt;
 mod users;
 
 /// What it does with what CoreAudio says is tested everywhere.
@@ -34,6 +35,7 @@ use std::io;
 use std::time::Duration;
 
 use byo::protocol::Command;
+use byo::screens::{Screen, Screens};
 use byo::{Prop, byo_write};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
@@ -69,8 +71,9 @@ const BATTERY: usize = 2;
 const PROFILES: usize = 3;
 const CLOCK: usize = 4;
 const LANGUAGE: usize = 5;
+const TILT: usize = 6;
 
-const SERVICES: [Source; 6] = [
+const SERVICES: [Source; 7] = [
     Source {
         name: network::NAME,
         manager: Some("/org/freedesktop"),
@@ -87,6 +90,7 @@ const SERVICES: [Source; 6] = [
     power::PROFILES,
     clock::CLOCK,
     clock::LANGUAGE,
+    tilt::TILT,
 ];
 
 /// An object that others see: its type, ID and props
@@ -106,7 +110,11 @@ struct Hardware {
     sender: UnboundedSender<Input>,
     /// The system's D-Bus
     connection: Option<Connection>,
-    services: [Service; 6],
+    services: [Service; 7],
+    /// To know whether one of them is that of a phone
+    screens: Screens,
+    /// Whether the sensor runs because of us
+    has_tilt: bool,
     saved: HashMap<String, Saved>,
     asked: HashSet<String>,
     sound: Sound,
@@ -132,6 +140,8 @@ impl Hardware {
             sender,
             connection,
             services: Default::default(),
+            screens: Screens::default(),
+            has_tilt: false,
             saved: HashMap::new(),
             asked: HashSet::new(),
             sound: Sound::default(),
@@ -202,6 +212,8 @@ impl Hardware {
         all.extend(time.map(|props| ("system-clock", "clock".to_owned(), props)));
         let language = clock::language(&self.services[LANGUAGE], &self.languages);
         all.extend(language.map(|props| ("system-language", "language".to_owned(), props)));
+        let tilt = tilt::tilt(&self.services[TILT]).filter(|_| self.has_tilt);
+        all.extend(tilt.map(|props| ("orientation-sensor", "orientation".to_owned(), props)));
         let mut others: Vec<_> = self.others.iter().collect();
         others.sort_by_key(|(name, _)| **name);
         all.extend(
@@ -249,10 +261,16 @@ impl Hardware {
                     self.asked.remove(path);
                 }
                 let had_adapter = bluetooth::adapter(&self.services[BLUETOOTH]).is_some();
+                let is_anew = matches!(change, Change::All(_));
                 self.services[index].apply(change);
                 match index {
                     NETWORKS => self.ask_about_saved(),
                     BLUETOOTH if !had_adapter => self.register(),
+                    TILT => {
+                        // It doesn't know what was before.
+                        self.has_tilt &= !is_anew;
+                        self.follow_tilt();
+                    }
                     _ => {}
                 }
             }
@@ -291,6 +309,17 @@ impl Hardware {
         }
     }
 
+    /// Have the sensor run while there is a phone.
+    fn follow_tilt(&mut self) {
+        let has_phone = self.screens.iter().any(Screen::is_phone);
+        let wants = has_phone && tilt::is_there(&self.services[TILT]);
+        if wants != std::mem::replace(&mut self.has_tilt, wants)
+            && let Some(connection) = self.connection.clone()
+        {
+            self.go(tilt::claim(connection, wants));
+        }
+    }
+
     /// Do something that only matters if it goes wrong.
     fn go(&self, task: impl Future<Output = zbus::Result<()>> + Send + 'static) {
         tokio::spawn(async move {
@@ -301,6 +330,9 @@ impl Hardware {
     }
 
     fn command(&mut self, command: Command) {
+        if self.screens.apply(&command) {
+            return self.follow_tilt();
+        }
         match command {
             Command::Event { kind, seq, id, .. } => {
                 let kind = kind.as_str();
@@ -702,6 +734,7 @@ async fn main() {
         let all = run::ask("locale", &["-a"]).unwrap_or_default();
         let _ = sender.send(Input::Languages(clock::locales(&all)));
     });
+    hardware.out.batch(|em| em.observe("screen"));
     hardware.show();
     let mut often = tokio::time::interval(Duration::from_secs(5));
     loop {

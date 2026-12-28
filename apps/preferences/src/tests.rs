@@ -591,6 +591,15 @@ fn desktop_dock_and_windows() {
     let out = t.send("!change 5 opt-dock-style value=icons");
     has(&out, "+view pick-dock-position-top");
     has_not(&out, "+switch opt-dock-autohide");
+    let out = t.send("!pointerdown 6 pick-launcher-style-two-columns");
+    has(&out, ".set set-launcher-style value=two-columns");
+    let out = t.send("!change 5 opt-launcher-on-desktop checked=true");
+    has(&out, ".set set-launcher-on-desktop value=true");
+    let out = t.send("!change 5 set-launcher-pinned value=\"a b\"");
+    has(&out, "+button launcher-reset label=Reset size=sm");
+    let out = t.send("!press 0 launcher-reset");
+    has(&out, ".unset set-launcher-pinned");
+    has(&out, "disabled");
 
     t.send("!activate 7 to-windows");
     has_not(&t.send(""), "corner-top-left-mark");
@@ -702,13 +711,14 @@ fn the_display() {
     let mut t = Test::with_settings();
     t.send("+display c:display width=3840 height=2160 pixel-ratio=2 scale=2 drawn-scale=2");
     let out = t.send("!activate 0 to-display");
-    has(&out, "looks like 1920 × 1080");
+    has(&out, "200% (Recommended)\\nLooks like 1920 × 1080");
+    has(&out, "mark=2");
     has(&out, "Has no effect");
     // It only changes once someone lets go.
-    let out = t.send("!input 0 opt-display-scale value=0.75");
-    has(&out, "looks like 2560 × 1440");
+    let out = t.send("!input 0 opt-display-scale value=1.5");
+    has(&out, "Looks like 2560 × 1440");
     has_not(&out, ".set");
-    let out = t.send("!change 0 opt-display-scale value=0.75");
+    let out = t.send("!change 0 opt-display-scale value=1.5");
     has(&out, ".set set-display-scale value=0.75");
     let out = t.send("@display c:display scale=1.5 drawn-scale=1.5");
     has(&out, "Only what apps draw");
@@ -1241,6 +1251,26 @@ fn speech() {
         ".speak speech:main text=",
     );
     has(
+        &t.send("+components c:components version=1"),
+        "?components 1",
+    );
+    let out = t.send(
+        ".components 1 ids=voice-x names=Kristin kinds=voice used-by=Speech states=installed \
+         sizes='63 MB' bytes=63000000 removable=yes",
+    );
+    has(&out, "used-voice-x-row");
+    // To the page with all of them, at this one
+    has(&t.send("!press 9 manage-voice-x"), "?components 2");
+    let out = t
+        .send(".components 2 ids=voice-x names=Kristin kinds=voice states=installed removable=yes");
+    has(&out, "+button component-remove-voice-x");
+    has(&out, "@form-row component-voice-x-row");
+    has(&out, ".reveal component-voice-x-row");
+    t.send("!open 9 main url=byo-settings:components/voice-x");
+    let out = t.send(".components 3 ids=voice-x names=Kristin kinds=voice states=installed");
+    has(&out, ".reveal component-voice-x-row");
+    t.send("!activate 10 to-speech");
+    has(
         &t.send("+speech speech:main speaking"),
         "+button speech-stop",
     );
@@ -1521,4 +1551,6 @@ fn the_keyboard_on_the_screen() {
     has(&t.send("!press 0 screen-remove-en"), "value=auto");
     let out = t.send("!change 0 opt-keyboard-previews checked=false");
     has(&out, ".set set-keyboard-previews value=false");
+    let out = t.send("!change 1 opt-keyboard-panel checked=true");
+    has(&out, ".set set-keyboard-panel value=true");
 }
