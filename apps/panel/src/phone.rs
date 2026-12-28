@@ -714,7 +714,7 @@ impl<W: Write> Panel<W> {
         };
         if goes {
             self.close_sheet(now);
-            self.popups.clear();
+            self.see_popups();
         }
     }
 
@@ -770,7 +770,7 @@ impl<W: Write> Panel<W> {
     fn fill_sheet(&mut self) {
         if self.phone.kind == Kind::Notes {
             // They are seen now.
-            self.popups.clear();
+            self.see_popups();
             self.are_tasks_open = true;
             self.calendar.open();
             self.ask_events();

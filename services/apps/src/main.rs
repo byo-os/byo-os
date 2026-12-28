@@ -226,6 +226,11 @@ impl Apps {
                 let shown = match old.remove(&id) {
                     Some(shown) if shown.app == app => shown,
                     shown => {
+                        let name = |a: &desktop::Action| format!("{id}_{}", object_id(&a.id));
+                        let is_there =
+                            |a: &&desktop::Action| app.actions.iter().any(|n| n.id == a.id);
+                        let old = shown.iter().flat_map(|s| &s.app.actions);
+                        let gone: Vec<_> = old.filter(|a| !is_there(a)).map(name).collect();
                         let mut icon = shown.and_then(|s| {
                             if s.app.icon == app.icon && s.app.own_icon == app.own_icon {
                                 return s.icon;
@@ -241,6 +246,9 @@ impl Apps {
                             }
                         }
                         em.upsert("application", &id, &props)?;
+                        for action in &gone {
+                            em.destroy("action", action)?;
+                        }
                         let actions = app.actions.iter().map(|a| {
                             let props = [val("label", a.name.as_str()), val("name", a.id.as_str())];
                             let name = object_id(&a.id);
@@ -454,6 +462,7 @@ impl Apps {
                 Ok(None)
             }
             "open" => {
+                self.defaults = Defaults::read(&default_files());
                 let first = items.first().ok_or("invalid")?;
                 let kinds = match get(props, "type") {
                     Some(kind) => types::with_parents(kind),
@@ -464,6 +473,8 @@ impl Apps {
                 Ok(None)
             }
             "apps" => {
+                // Other desktops and programs change them, too.
+                self.defaults = Defaults::read(&default_files());
                 let kinds = match (get(props, "type"), items.first()) {
                     (Some(kind), _) => types::with_parents(kind),
                     (None, Some(item)) => kinds_of(item),
@@ -675,6 +686,10 @@ fn kinds_of(item: &str) -> Vec<String> {
     }
     let name = path.file_name().and_then(|n| n.to_str());
     let kind = name.and_then(types::by_name).unwrap_or_else(|| {
+        // Opening a pipe would wait for whoever writes to it.
+        if !path.is_file() {
+            return types::UNKNOWN;
+        }
         let mut start = Vec::new();
         let file = std::fs::File::open(path);
         let read = file.and_then(|f| f.take(4096).read_to_end(&mut start));

@@ -128,6 +128,19 @@ fn with_the_keyboard() {
 }
 
 #[test]
+fn items_that_come_and_go() {
+    let mut t = start();
+    t.send("+popup a:p x=1 y=1 { +menu-item a:1 label=A +menu-item a:2 label=B }");
+    t.key("ArrowDown");
+    t.key("ArrowDown");
+    assert_eq!(t.at(), [Some(1)]);
+    t.send("@popup a:p { +menu-item a:0 label=Z @menu-item a:1 }");
+    assert_eq!(t.at(), [Some(2)], "still B");
+    t.send("-menu-item a:2");
+    assert_eq!(t.at(), [None]);
+}
+
+#[test]
 fn submenus_wait_for_the_pointer() {
     let mut t = start();
     t.send(MENU);

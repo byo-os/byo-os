@@ -1044,6 +1044,16 @@ impl Popups {
         if screens > 0 {
             self.close_all();
         }
+        // Items can come and go while someone is about to choose one.
+        let mut chosen = Vec::new();
+        for popup in &self.popups {
+            for (n, level) in popup.levels.iter().enumerate() {
+                let item = level
+                    .current
+                    .and_then(|i| self.items(level).into_iter().nth(i));
+                chosen.extend(item.map(|item| (popup.number, n, item.id.clone())));
+            }
+        }
         self.tree.apply(&objects, str::to_owned, |_, _| ());
         let tree = &self.tree;
         let style = tree.objects_of_type("key-bindings").pop();
@@ -1056,6 +1066,16 @@ impl Popups {
                 .position(|l| tree.get(&l.menu).is_none());
             // A menu can still be on its way.
             popup.levels.truncate(gone.unwrap_or(usize::MAX).max(1));
+        }
+        for (number, n, id) in chosen {
+            let Some(at) = self.popups.iter().position(|p| p.number == number) else {
+                continue;
+            };
+            let Some(level) = self.popups[at].levels.get(n) else {
+                continue;
+            };
+            let current = self.items(level).iter().position(|i| i.id == id);
+            self.popups[at].levels[n].current = current;
         }
         for command in &objects {
             if let Command::Upsert { kind, id, .. } = command

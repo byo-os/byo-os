@@ -406,6 +406,13 @@ impl<W: Write> Panel<W> {
             }
         }
 
+        if let Some((id, _)) = &self.open
+            && id != system::ID
+            && !self.has_title(id)
+        {
+            // This needs the number of what may be gone.
+            self.open_title(None, None);
+        }
         let tree = &self.tree;
         self.numbers.retain(|id, _| tree.get(id).is_some());
         self.popups.retain(|id, _| tree.get(id).is_some());
@@ -415,12 +422,13 @@ impl<W: Write> Panel<W> {
         self.are_tasks_open &= !is_over("task", had[0]);
         self.is_list_open &= !is_over("notification", had[1]);
         self.menu = self.menu.take().filter(|(id, _)| tree.get(id).is_some());
-        if let Some((id, _)) = &self.open
-            && id != system::ID
-            && !self.has_title(id)
-        {
-            self.open_title(None, None);
-        }
+    }
+
+    /// Someone has seen what popped up.
+    fn see_popups(&mut self) {
+        // Those that are only for the moment still have to end.
+        let tree = &self.tree;
+        (self.popups).retain(|id, _| tree.get(id).is_some_and(|o| is(o, "transient")));
     }
 
     /// The object that one of our views is for, such as `note-3`.
@@ -532,7 +540,7 @@ impl<W: Write> Panel<W> {
                     self.close_cards();
                     self.is_list_open = !was_open;
                     // They have been seen now.
-                    self.popups.clear();
+                    self.see_popups();
                     return;
                 }
                 "tasks" => {

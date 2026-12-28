@@ -71,6 +71,14 @@ fn notifications_expire_unless_someone_looks() {
     let out = feed(&mut panel, "!ack x 0", at(32));
     assert!(out.contains("!close 1 a:c reason=expired"), "{out}");
     assert!(panel.popups.contains_key("a:d"));
+
+    // Also if someone looks at the list meanwhile
+    let notes = "+notification a:e summary=x timeout=1500 transient";
+    feed(&mut panel, notes, at(40));
+    feed(&mut panel, "!click 9 bell", at(41));
+    assert!(!panel.popups.contains_key("a:d"));
+    let out = feed(&mut panel, "!ack x 0", at(43));
+    assert!(out.contains("a:e reason=expired"), "{out}");
 }
 
 #[test]
@@ -308,6 +316,12 @@ fn menu_bars() {
     let out = feed("!activate 0 menu-key");
     assert!(out.contains("+popup drop-"), "{out}");
     let out = feed("@window-info w:2 ~active");
+    assert!(out.contains("-popup drop-"), "{out}");
+    // The app can end while its menu is open.
+    feed("@window-info w:2 active");
+    let out = feed("!activate 1 menu-key");
+    assert!(out.contains("+popup drop-"), "{out}");
+    let out = feed("-menu a:bar -window-info w:2");
     assert!(out.contains("-popup drop-"), "{out}");
 }
 

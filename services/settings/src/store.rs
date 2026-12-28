@@ -407,12 +407,13 @@ impl Store {
 
     /// Change one, or go back to what it is without the person's own with `None`.
     pub fn set(&mut self, domain: &str, key: &str, new: Option<Setting>) -> Result<(), String> {
-        if !is_name(domain) || !is_name(key) {
+        if !is_name(key) {
             return Err(format!(
                 "“{key}” isn’t a valid name for a key in “{domain}”"
             ));
         }
-        let file = self.file(domain).ok_or("there is no folder for settings")?;
+        // What someone has written there must not be lost, also if there is a mistake in it.
+        let (file, _) = self.begin(domain)?;
         let id = (0, domain.to_owned());
         let mut document = self.documents.get(&id).cloned().unwrap_or_default();
         match new {
@@ -482,7 +483,12 @@ mod tests {
         std::fs::write(&own, "size = ").unwrap();
         store.read();
         assert_eq!(get(&store, "size").as_deref(), Some("1.5"));
+        assert!(store.set("dock", "size", None).is_err());
+        assert_eq!(std::fs::read_to_string(&own).unwrap(), "size = ");
+        // Neither does someone lose what they have written just now.
+        std::fs::write(&own, "# mine\nsize = 1\napps = [\"a\", \"b\"]\n").unwrap();
         store.set("dock", "size", None).unwrap();
+        assert!(std::fs::read_to_string(&own).unwrap().contains("apps"));
         assert_eq!(get(&store, "size").as_deref(), Some("48"));
         assert_eq!(store.all("dock").len(), 3);
 

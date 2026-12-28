@@ -804,8 +804,9 @@ impl Apps {
                 self.leaving.push(leaving);
                 continue;
             }
-            // Those that only hide their windows
-            let own = self.started.iter().filter(|s| s.app == leaving.app);
+            // Those that only hide their windows, but not one that someone has opened again since
+            let is_old = |s: &&Started| s.app == leaving.app && s.since <= leaving.since;
+            let own = self.started.iter().filter(is_old);
             let own: Vec<String> = own.map(|s| s.process.clone()).collect();
             own.iter().for_each(|process| self.end(process, false));
         }

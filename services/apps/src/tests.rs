@@ -610,6 +610,16 @@ fn others_may_run_more_than_once() {
     );
     has(&t.send("-process orchestrator:app-x"), "~running");
 
+    // One that is opened again right away isn't meant.
+    t.send("+window-info w:1 window=wayland:w1 app-id=other order=1");
+    t.send("?quit 5 org_a_Other");
+    t.send("-window-info w:1");
+    t.wait(1.0);
+    has(&t.send("?launch 6 org_a_Other"), "?start 4 ");
+    t.send(".start 4 process=orchestrator:app-new +process orchestrator:app-new");
+    has_no(&t.wait(3.0), "?end");
+    t.send("-process orchestrator:app-new");
+
     t.send("+window-info w:1 window=wayland:w1 app-id=other order=1 pid=77");
     has(
         &t.send("?quit 1 org_a_Other force"),
