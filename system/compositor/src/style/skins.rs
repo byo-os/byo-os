@@ -440,7 +440,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("list-header-cell-selected", ""),
     ("list-header-line", "bg-line"),
     ("list-item", "rounded-item"),
-    ("list-selected", "bg-selected"),
+    // Muted text can hardly be read on it, so it is made of `fg` there.
+    ("list-selected", "bg-selected inside-fg-fg"),
     ("list-selected-inactive", "bg-selected-inactive"),
     ("grid-item", "rounded-lg"),
     ("document-tab-bar", ""),

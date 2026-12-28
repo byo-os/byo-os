@@ -2,7 +2,7 @@
 //! selected rows of a list: `inside-fg-white`. So what an app has in there can still be read, and it knows
 //! nothing about that. See `THEMES.md`.
 //!
-//! Themes have this in their skins. Without one, this has nothing to do.
+//! Skins have this, both ours and those of themes.
 
 use std::collections::HashMap;
 
@@ -28,9 +28,9 @@ pub fn shade(name: &str, ink: Color) -> Option<Color> {
 }
 
 /// Whether a view could have such a class
-fn may_say(props: &ViewProps, has_ink: bool) -> bool {
+fn may_say(props: &ViewProps) -> bool {
     let class = props.class.as_deref().unwrap_or_default();
-    class.contains(CLASS) || (has_ink && class.contains("skin-"))
+    class.contains(CLASS) || class.contains("skin-")
 }
 
 /// What it is for those inside of a view. The last class counts.
@@ -69,9 +69,8 @@ pub fn inherit(
     // Only of views where it isn't that of the theme
     mut insides: Local<HashMap<Entity, Color>>,
 ) {
-    let has_ink = theme::current().has_ink();
     let changed = queries.p0();
-    let says = |props: Option<&ViewProps>| props.is_some_and(|p| may_say(p, has_ink));
+    let says = |props: Option<&ViewProps>| props.is_some_and(|p| may_say(p));
     if insides.is_empty() && !changed.iter().any(|(_, props)| says(props)) {
         return;
     }
@@ -100,7 +99,7 @@ pub fn inherit(
         if props.ink != around {
             props.ink = around;
         }
-        let new = match around.is_some() || may_say(&props, has_ink) {
+        let new = match around.is_some() || may_say(&props) {
             true => inside(&props, around),
             false => None,
         };

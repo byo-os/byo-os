@@ -123,8 +123,6 @@ pub struct Look {
     light: Palette,
     /// If it only knows one of them, everything has that color scheme.
     pub is_light: Option<bool>,
-    /// Whether a skin has another color for text in it, see `ink.rs`.
-    pub has_ink: bool,
     /// The images of skins that have one
     pub images: HashMap<String, Arc<SkinImage>>,
 }
@@ -156,7 +154,6 @@ impl Look {
         for skin in skins {
             if let Some(name) = &skin.name {
                 let class = skin.class.clone().unwrap_or_default();
-                look.has_ink |= class.contains(super::ink::CLASS);
                 look.skins.insert(name.clone(), class);
             }
         }

@@ -3532,6 +3532,19 @@ fn text_in_something_selected() {
     assert_eq!(text(&app, "a"), "#102030");
     send(&mut app, "-skin s");
     assert_eq!(text(&app, "a"), before[0]);
+    // Ours has muted text in the color of the rest, which follows the appearance.
+    let faint = |app: &App| {
+        let fg = style::theme::current().color("fg").unwrap();
+        assert_eq!(text(app, "e"), hex(fg));
+        assert_eq!(text(app, "f"), hex(fg.with_alpha(0.75)));
+    };
+    send(
+        &mut app,
+        "@view in { +text f content=x class=text-fg-muted }",
+    );
+    faint(&app);
+    send(&mut app, "+appearance all color-scheme=light");
+    faint(&app);
 }
 
 #[test]

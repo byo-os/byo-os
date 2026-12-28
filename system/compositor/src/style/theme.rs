@@ -186,11 +186,6 @@ impl Theme {
         self.look.as_ref()?.images.get(name)
     }
 
-    /// Whether some skin has another color for text in it
-    pub fn has_ink(&self) -> bool {
-        self.look.as_ref().is_some_and(|look| look.has_ink)
-    }
-
     /// Whether someone's theme has this color itself
     pub fn says(&self, name: &str) -> bool {
         self.palette().is_some_and(|p| p.color(name).is_some())
