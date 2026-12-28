@@ -1328,6 +1328,8 @@ impl Launcher {
             self.hovered = None;
         }
         let minis = self.minis();
+        let hovered = self.hovered_mini;
+        self.hovered_mini = hovered.filter(|n| minis.iter().any(|(number, _)| number == n));
         self.notice_place(Instant::now());
         self.plan_taskbar(&items);
         self.plan_icons(&minis);

@@ -62,20 +62,20 @@ fn accented(accent: char, letter: char) -> Option<char> {
     results.chars().nth(at)
 }
 
-/// The character of a key. Caps Lock counts for letters, and is only seen in what the key means otherwise.
+/// The character of a key. Caps Lock counts for letters, and is only seen in what the key means otherwise. With Shift, it
+/// makes them small.
 fn character(key: &Key) -> Option<char> {
     if key.key == " " {
         return Some(' ');
     }
     let place = key.place()?;
     let mut chars = key.key.chars();
-    let is_locked = match (chars.next(), chars.next()) {
-        (Some(one), None) => !key.shift && one.is_uppercase(),
-        _ => false,
-    };
-    Some(match is_locked {
-        true => place.to_ascii_uppercase(),
-        false => place,
+    let one = chars.next().filter(|_| chars.next().is_none());
+    Some(match one {
+        Some(one) if one.eq_ignore_ascii_case(&place) => one,
+        // It is another one with Option.
+        Some(one) if !key.shift && one.is_uppercase() => place.to_ascii_uppercase(),
+        _ => place,
     })
 }
 
@@ -172,6 +172,18 @@ mod tests {
         for (accent, letters, results) in ACCENTS {
             assert_eq!(letters.chars().count(), results.chars().count(), "{accent}");
         }
+    }
+
+    #[test]
+    fn caps_lock_and_shift() {
+        let mut engine = International::default();
+        let key = Key {
+            shift: true,
+            ..key("a")
+        };
+        assert_eq!(character(&key), Some('a'));
+        engine.key(&self::key("'"));
+        assert_eq!(engine.key(&key).as_deref(), Some("á"));
     }
 
     #[test]

@@ -124,7 +124,8 @@ struct Book {
 
     /// Which items the lists want
     ranges: HashMap<String, (usize, usize)>,
-    is_asking: bool,
+    /// The font that there is a question about
+    asking: Option<String>,
     /// Families that were removed, to bring them back, and those that came back
     undo: Vec<String>,
     redo: Vec<String>,
@@ -202,7 +203,7 @@ impl Book {
             glyph: None,
             copied: None,
             ranges: HashMap::new(),
-            is_asking: false,
+            asking: None,
             undo: Vec::new(),
             redo: Vec::new(),
             asked: HashMap::new(),
@@ -545,7 +546,7 @@ impl Book {
     }
 
     fn end_question(&mut self) {
-        if std::mem::take(&mut self.is_asking) {
+        if self.asking.take().is_some() {
             self.page(|page| page.remove("alert", "sure"));
         }
     }
@@ -579,8 +580,8 @@ impl Book {
             }
             "remove" => {
                 let name = self.family().unwrap_or_default().to_owned();
-                self.is_asking = true;
                 self.page(|page| draw::question(&name, seat, page));
+                self.asking = Some(name);
             }
             "undo" => {
                 if let Some(name) = self.undo.pop() {
@@ -760,8 +761,8 @@ impl Book {
             }
             ("w", "activate") => self.page(|page| page.focus(list, seat)),
             ("sure", "press") => {
+                let name = self.asking.clone();
                 self.end_question();
-                let name = self.family().map(str::to_owned);
                 if let Some(name) = name.filter(|_| Answer::of(props).button == "remove") {
                     self.remove(name, false);
                 }

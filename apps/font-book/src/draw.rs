@@ -195,7 +195,9 @@ pub fn is_possible(book: &Book, name: &str) -> bool {
         "redo" => !book.redo.is_empty(),
         "share" => details.is_some_and(|d| !d.file.is_empty()),
         "show" => details.is_some() && book.opener.is_some(),
-        "toggle" | "remove" => is_family && details.is_some_and(|d| d.is_mine) && !book.is_asking,
+        "toggle" | "remove" => {
+            is_family && details.is_some_and(|d| d.is_mine) && book.asking.is_none()
+        }
         "copy" => book.tab == "characters" && book.shown_glyph().is_some(),
         "specimen" | "pangrams" | "characters" | "about" => details.is_some(),
         "larger" if has_grid => book.card + 1 < CARDS.len(),

@@ -1480,7 +1480,7 @@ impl App {
             }
             ("main", "action") => {
                 self.open();
-                match get(props, "action") {
+                match get(props, "name") {
                     Some("new") => self.new_machine(None),
                     _ => return self.act("settings", seat),
                 }

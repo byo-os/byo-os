@@ -230,8 +230,6 @@ pub struct Supervisor {
     /// Those that came through it, and how many there were
     attached: Vec<(ProcessId, String)>,
     guests: u32,
-    /// Sandboxes don't work here, although it looked like they would.
-    has_no_sandbox: bool,
     /// Those that have to be gone by then
     leaving: Vec<(ProcessId, Instant)>,
     people: People,
@@ -271,7 +269,6 @@ impl Supervisor {
             door: None,
             attached: Vec::new(),
             guests: 0,
-            has_no_sandbox: false,
             leaving: Vec::new(),
             people: People::default(),
             change: None,
@@ -1137,17 +1134,13 @@ impl Supervisor {
         let plan = profile.plan(&program, has("files"), has("network"));
         let sandbox = Sandbox::new(&plan, self.firewall.mac_sandbox);
         let report = &sandbox.report;
-        match self.has_no_sandbox || report.keeps.is_empty() {
+        match report.keeps.is_empty() {
             true => warn!("'{name}' has no sandbox, as this system can't have any"),
             false if report.lacks.is_empty() => info!("'{name}' is in a sandbox"),
             false => warn!(
                 "the sandbox of '{name}' doesn't hold everything here: {}",
                 report.lacks.join(", ")
             ),
-        }
-        if self.has_no_sandbox {
-            self.show_no_sandbox(&sandbox, app, router);
-            return None;
         }
         if let Some(app) = app {
             let lacks = report.lacks.join(" ");
@@ -1427,7 +1420,6 @@ impl Supervisor {
         }
         let app = config.app.clone();
         if has_failed && let Some(sandbox) = &sandbox {
-            self.has_no_sandbox = true;
             self.show_no_sandbox(sandbox, app.as_ref(), router);
         }
         let service = &mut self.services[i];

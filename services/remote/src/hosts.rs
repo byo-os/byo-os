@@ -12,6 +12,8 @@ const DEEPEST: usize = 8;
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Added {
+    /// It stays the same, as places of files have it.
+    pub id: String,
     pub name: String,
     /// `name@host`, or only the host
     pub address: String,
@@ -69,23 +71,32 @@ pub fn is_id(text: &str) -> bool {
         && text.bytes().all(is_fine)
 }
 
+fn free_id(first: &str, all: &[Computer]) -> String {
+    let others = (2..).map(|n| format!("{first}-{n}"));
+    let mut ids = std::iter::once(first.to_owned()).chain(others);
+    let id = ids.find(|id| all.iter().all(|c| c.id != *id));
+    id.unwrap_or_default()
+}
+
 /// All of them, each with an ID of its own. Those that were added come first.
 pub fn all(added: &[Added], config: &[String]) -> Vec<Computer> {
     let mut all: Vec<Computer> = Vec::new();
-    let of_config = config
+    let of_config = config.iter().map(|name| ("", &**name, &**name, None));
+    let of_config = of_config.map(|c| (c, false));
+    let added = added
         .iter()
-        .map(|name| (name.as_str(), name.as_str(), None, false));
-    let added = added.iter().map(|a| (&*a.name, &*a.address, a.port, true));
-    for (name, address, port, is_added) in added.chain(of_config) {
+        .map(|a| (&*a.id, &*a.name, &*a.address, a.port));
+    for ((id, name, address, port), is_added) in added.map(|a| (a, true)).chain(of_config) {
         if !is_address(address) || all.iter().any(|c| c.address == address && c.port == port) {
             continue;
         }
         let name = if name.is_empty() { address } else { name };
-        let first = id_of(name);
-        let mut ids = std::iter::once(first.clone()).chain((2..).map(|n| format!("{first}-{n}")));
-        let id = ids.find(|id| all.iter().all(|c| c.id != *id));
+        let first = match is_id(id) {
+            true => id.to_owned(),
+            false => id_of(name),
+        };
         all.push(Computer {
-            id: id.unwrap_or(first),
+            id: free_id(&first, &all),
             name: name.to_owned(),
             address: address.to_owned(),
             port,
@@ -160,18 +171,45 @@ impl Store {
     pub fn open(path: PathBuf) -> Self {
         let saved: Saved = match std::fs::read_to_string(&path) {
             Ok(content) => toml::from_str(&content).unwrap_or_else(|e| {
-                tracing::error!("can't read {}: {e}", path.display());
+                // Someone may have changed it by hand. The next change would replace all that is in it.
+                let old = path.with_extension("toml.broken");
+                tracing::error!(
+                    "can't read {}, so it is {} now: {e}",
+                    path.display(),
+                    old.display()
+                );
+                let _ = std::fs::rename(&path, old);
                 Saved::default()
             }),
             Err(_) => Saved::default(),
         };
-        Self {
-            path,
-            added: saved.computer,
+        let mut added = saved.computer;
+        // Those of older versions don't have one.
+        for computer in all(&added, &[]) {
+            let is_it = |a: &&mut Added| (&a.address, a.port) == (&computer.address, computer.port);
+            if let Some(one) = added.iter_mut().find(is_it) {
+                one.id = computer.id;
+            }
         }
+        Self { path, added }
     }
 
-    pub fn add(&mut self, new: Added) -> io::Result<()> {
+    /// `config` has the others. None of them changes its ID because of this one.
+    pub fn add(&mut self, mut new: Added, config: &[String]) -> io::Result<()> {
+        let known = all(&self.added, config);
+        let same = known
+            .iter()
+            .find(|c| c.address == new.address && c.port == new.port);
+        new.id = same.map_or_else(
+            || {
+                let name = match new.name.is_empty() {
+                    true => &new.address,
+                    false => &new.name,
+                };
+                free_id(&id_of(name), &known)
+            },
+            |c| c.id.clone(),
+        );
         let is_other = |a: &Added| a.address != new.address || a.port != new.port;
         self.added.retain(is_other);
         self.added.push(new);
@@ -199,6 +237,7 @@ mod tests {
 
     fn added(name: &str, address: &str) -> Added {
         Added {
+            id: String::new(),
             name: name.into(),
             address: address.into(),
             port: None,
@@ -255,6 +294,34 @@ mod tests {
     }
 
     #[test]
+    fn ids_stay_the_same() {
+        let folder = std::env::temp_dir().join(format!("byo-remote-ids-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let path = folder.join("remote.toml");
+        let old = "[[computer]]\nname = \"NAS\"\naddress = \"one\"\n";
+        std::fs::write(&path, old).unwrap();
+        let mut store = Store::open(path.clone());
+        let config = ["office".to_owned()];
+        store.add(added("NAS", "two"), &config).unwrap();
+        store.add(added("Office", "three"), &config).unwrap();
+        let ids = |store: &Store| -> Vec<String> {
+            let all = all(&store.added, &config).into_iter();
+            all.map(|c| format!("{}={}", c.id, c.address)).collect()
+        };
+        let all_ids = ["nas=one", "nas-2=two", "office-2=three", "office=office"];
+        assert_eq!(ids(&store), all_ids);
+        let first = all(&store.added, &config).remove(0);
+        store.remove(&first).unwrap();
+        assert_eq!(ids(&Store::open(path.clone())), all_ids[1..]);
+        // What someone has written there isn't lost because of a mistake.
+        std::fs::write(&path, "oops").unwrap();
+        assert!(Store::open(path.clone()).added.is_empty());
+        let kept = std::fs::read_to_string(folder.join("remote.toml.broken")).unwrap();
+        assert_eq!(kept, "oops");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
     fn the_configuration_of_ssh() {
         let home = std::env::temp_dir().join(format!("byo-remote-config-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&home);
@@ -278,11 +345,17 @@ mod tests {
         let folder = std::env::temp_dir().join(format!("byo-remote-store-{}", std::process::id()));
         let path = folder.join("remote.toml");
         let mut store = Store::open(path.clone());
-        store.add(added("Office", "office")).unwrap();
-        store.add(added("NAS", "nas")).unwrap();
-        store.add(added("Work", "office")).unwrap();
+        store.add(added("Office", "office"), &[]).unwrap();
+        store.add(added("NAS", "nas"), &[]).unwrap();
+        store.add(added("Work", "office"), &[]).unwrap();
         let mut store = Store::open(path);
-        assert_eq!(store.added, [added("NAS", "nas"), added("Work", "office")]);
+        let with_id = |id: &str, added: Added| Added {
+            id: id.into(),
+            ..added
+        };
+        // It keeps its ID with another name.
+        let work = with_id("office", added("Work", "office"));
+        assert_eq!(store.added, [with_id("nas", added("NAS", "nas")), work]);
         let all = all(&store.added, &[]);
         store.remove(&all[0]).unwrap();
         assert_eq!(store.added.len(), 1);

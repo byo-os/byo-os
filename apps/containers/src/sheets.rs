@@ -70,7 +70,8 @@ pub type Found = BTreeMap<Heap, Vec<Unused>>;
 
 /// Where cleaning up is
 pub enum Clean {
-    Looks,
+    /// Which answer it waits for, as there can be late ones
+    Looks(u64),
     /// What there is, and what of it to delete
     Found(Found, BTreeSet<Heap>),
     Works,
@@ -481,7 +482,7 @@ pub fn clean(clean: &Clean) -> Vec<Part> {
     let mut all = vec![text("sheet-title", "Clean Up", TITLE)];
     let space = |note: &str| text("sheet-note", note, "text-sm text-fg-muted w-full flex-1");
     match clean {
-        Clean::Looks => {
+        Clean::Looks(_) => {
             all.push(space("Looking for unused items…"));
             all.push(buttons(&[("cancel", "Cancel", "default", true)]));
         }

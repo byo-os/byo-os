@@ -283,8 +283,13 @@ impl App {
     fn end_if_idle(&mut self) {
         let is_loading = self.torrents.iter().any(Torrent::is_loading);
         let is_adding = self.adding > 0 && matches!(self.engine, Engine::Starting | Engine::Runs);
-        let is_busy =
-            is_loading || is_adding || self.installer.is_running() || !self.notes.is_empty();
+        // Those that were paused in the panel can go on there.
+        let is_shown = !self.tasks.is_empty();
+        let is_busy = is_loading
+            || is_shown
+            || is_adding
+            || self.installer.is_running()
+            || !self.notes.is_empty();
         if !self.is_open && !is_busy {
             self.end();
         }
@@ -1023,6 +1028,7 @@ impl App {
             ("task", "close") => {
                 self.tasks.remove(name);
                 self.page(|page| page.remove("task", id));
+                self.end_if_idle();
             }
             _ => return false,
         }

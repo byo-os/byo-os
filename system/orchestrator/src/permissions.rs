@@ -107,8 +107,9 @@ fn is_ours(program: &Path) -> bool {
     let folder_of = |path: &Path| path.parent()?.canonicalize().ok();
     let own = OWN.get_or_init(|| folder_of(&std::env::current_exe().ok()?));
     let name = program.file_name().and_then(|n| n.to_str());
-    let Some(folder) = folder_of(program).filter(|_| name.is_some_and(|n| n.starts_with("byo-")))
-    else {
+    // This one only runs those of others.
+    let is_named = name.is_some_and(|n| n.starts_with("byo-") && n != "byo-attach");
+    let Some(folder) = folder_of(program).filter(|_| is_named) else {
         return false;
     };
     own.as_ref() == Some(&folder) || (is_of_root(&folder) && is_of_root(program))

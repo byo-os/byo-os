@@ -296,8 +296,13 @@ fn configure(
 }
 
 /// What to draw the next frame into
-fn acquire(own: Res<Own>, mut windows: Query<&mut ExtractedWindow>, device: Res<RenderDevice>) {
-    for (entity, own) in &own.windows {
+fn acquire(
+    mut all: ResMut<Own>,
+    mut windows: Query<&mut ExtractedWindow>,
+    device: Res<RenderDevice>,
+) {
+    let mut lost = None;
+    for (entity, own) in &all.windows {
         let (Ok(mut window), Some((surface, configuration))) =
             (windows.get_mut(*entity), &own.surface)
         else {
@@ -321,9 +326,14 @@ fn acquire(own: Res<Own>, mut windows: Query<&mut ExtractedWindow>, device: Res<
                 window.swap_chain_texture = Some(SurfaceTexture::from(texture));
             }
             CurrentSurfaceTexture::Occluded | CurrentSurfaceTexture::Timeout => {}
+            CurrentSurfaceTexture::Lost => lost = Some(*entity),
             other => error!("can't draw HDR: {other:?}"),
         }
         window.swap_chain_texture_format = Some(FORMAT);
+    }
+    // It is made again before the next picture.
+    if let Some(own) = lost.and_then(|window| all.windows.get_mut(&window)) {
+        own.surface = None;
     }
 }
 

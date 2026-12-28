@@ -297,31 +297,55 @@ fn find(system: &dyn System, op: &Op) -> Result<(Disk, Option<Volume>, Abilities
     Ok((disk.clone(), volume.cloned(), can))
 }
 
-/// Unmount and lock these. Nothing is forced: if someone has a file open there, it ends here.
+/// Unmount and lock these. Nothing is forced: if someone has a file open there, it ends here, and those before it are
+/// mounted again.
 fn release<'a>(
     system: &dyn System,
+    disk: &Disk,
     volumes: impl IntoIterator<Item = &'a Volume>,
     tell: &Tell,
 ) -> Result<Vec<String>, String> {
+    let volumes: Vec<&Volume> = volumes.into_iter().collect();
     let mut were_mounted = Vec::new();
-    for volume in volumes {
-        if volume.is_mounted() {
+    let mut release = || {
+        for volume in volumes.iter().filter(|v| v.is_mounted()) {
             tell.step(&format!("Unmounting “{}”", volume.title()));
             system.unmount(volume)?;
             were_mounted.push(volume.id.clone());
         }
-        if volume.lock == Lock::Unlocked {
-            system.lock(volume)?;
+        // Opening these again takes a password, so this comes last.
+        let mut open = volumes.iter().filter(|v| v.lock == Lock::Unlocked);
+        open.try_for_each(|v| system.lock(v))
+    };
+    match release() {
+        Ok(()) => Ok(were_mounted),
+        Err(why) => {
+            mount_again(system, disk, Some(&were_mounted));
+            Err(why)
         }
     }
-    Ok(were_mounted)
 }
 
-/// The same disk after everything on it was unmounted
-fn find_released(system: &dyn System, op: &Op) -> Result<(Disk, Option<Volume>), String> {
-    let (disk, volume, _) = find(system, op)?;
-    check_released(&disk, volume.as_ref())?;
-    Ok((disk, volume))
+/// Release what is on it, and look at the disk again. Also returns what was mounted before.
+fn take(
+    system: &dyn System,
+    op: &Op,
+    disk: &Disk,
+    volumes: Vec<&Volume>,
+    tell: &Tell,
+) -> Result<(Disk, Option<Volume>, Vec<String>), String> {
+    let mounted = release(system, disk, volumes, tell)?;
+    let found = find(system, op).and_then(|(disk, volume, _)| {
+        check_released(&disk, volume.as_ref())?;
+        Ok((disk, volume))
+    });
+    match found {
+        Ok((disk, volume)) => Ok((disk, volume, mounted)),
+        Err(why) => {
+            mount_again(system, disk, Some(&mounted));
+            Err(why)
+        }
+    }
 }
 
 fn check_released(disk: &Disk, volume: Option<&Volume>) -> Result0 {
@@ -376,19 +400,22 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
         }
         Act::Rename(name) => system.rename(one()?, name).map(done),
         Act::Eject => {
-            release(system, all, tell)?;
-            let (disk, _) = find_released(system, op)?;
-            system.eject(&disk).map(done)
+            let (disk, _, mounted) = take(system, op, &disk, all, tell)?;
+            let result = system.eject(&disk);
+            if result.is_err() {
+                mount_again(system, &disk, Some(&mounted));
+            }
+            result.map(done)
         }
         Act::Check | Act::Repair => {
             let is_check = op.act == Act::Check;
             let mounted = match is_check && can.is_live {
                 true => Vec::new(),
-                false => unmount_only(system, one()?, tell)?,
+                false => unmount_only(system, &disk, one()?, tell)?,
             };
-            let (disk, volume, _) = find(system, op)?;
-            let volume = volume.ok_or_else(|| CHANGED.to_owned())?;
-            let result = match is_check {
+            let found =
+                find(system, op).and_then(|(_, volume, _)| volume.ok_or(CHANGED.to_owned()));
+            let result = found.and_then(|volume| match is_check {
                 true => {
                     tell.step("Checking the file system");
                     system.check(&volume)
@@ -397,7 +424,7 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
                     tell.step("Repairing the file system");
                     system.repair(&volume)
                 }
-            };
+            });
             mount_again(system, &disk, Some(&mounted));
             Ok(match result? {
                 true => Outcome::Healthy,
@@ -409,8 +436,7 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
             format,
             name,
         } => {
-            release(system, all, tell)?;
-            let (disk, volume) = find_released(system, op)?;
+            let (disk, volume, _) = take(system, op, &disk, all, tell)?;
             tell.step("Erasing");
             match (&volume, scheme) {
                 (Some(volume), _) => system.erase_volume(&disk, volume, format, name)?,
@@ -423,10 +449,9 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
         Act::Partition(changes) => partition(system, op, changes, &can, tell),
         Act::SaveImage(path) => {
             image::check_place(path, &disk)?;
-            let mounted = release(system, all, tell)?;
-            let result = find_released(system, op).and_then(|(disk, volume)| {
-                let size = volume.as_ref().map_or(disk.size, |v| v.size);
-                let mut from = system.read(&disk, volume.as_ref())?;
+            let (disk, volume, mounted) = take(system, op, &disk, all, tell)?;
+            let size = volume.as_ref().map_or(disk.size, |v| v.size);
+            let result = system.read(&disk, volume.as_ref()).and_then(|mut from| {
                 tell.step("Reading");
                 image::save(&mut *from, path, size, tell)
             });
@@ -445,8 +470,7 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
                     formats::bytes(space)
                 ));
             }
-            release(system, all, tell)?;
-            let (disk, volume) = find_released(system, op)?;
+            let (disk, volume, _) = take(system, op, &disk, all, tell)?;
             tell.step("Writing");
             let mut to = system.write(&disk, volume.as_ref())?;
             if !image::copy(&mut file, &mut *to, size, tell)? {
@@ -459,10 +483,15 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
 }
 
 /// What is encrypted stays unlocked, as that is where the file system is.
-fn unmount_only(system: &dyn System, volume: &Volume, tell: &Tell) -> Result<Vec<String>, String> {
+fn unmount_only(
+    system: &dyn System,
+    disk: &Disk,
+    volume: &Volume,
+    tell: &Tell,
+) -> Result<Vec<String>, String> {
     let mut only = volume.clone();
     only.lock = Lock::None;
-    release(system, [&only], tell)
+    release(system, disk, [&only], tell)
 }
 
 /// Do one after the other. Before each, the disk is looked at again, as the one before has changed it.
@@ -517,7 +546,7 @@ fn step(
     match change {
         Change::Delete { id, .. } => {
             let volume = disk.volume(id).ok_or(CHANGED)?;
-            release(system, guard::inside(&disk, Some(volume)), tell)?;
+            release(system, &disk, guard::inside(&disk, Some(volume)), tell)?;
             let disk = look()?;
             let volume = disk.volume(id).ok_or(CHANGED)?;
             check_released(&disk, Some(volume))?;
@@ -533,7 +562,7 @@ fn step(
             let volume = disk.volume(id).ok_or(CHANGED)?;
             if !can.is_live {
                 // Once it isn't mounted any more, nobody knows how much is in it, so this was checked before.
-                mounted.extend(release(system, [volume], tell)?);
+                mounted.extend(release(system, &disk, [volume], tell)?);
                 let (disks, _) = list(system)?;
                 let (disk, volume) = guard::find(seen, Some(id), &disks)?;
                 check_released(disk, volume)?;
@@ -578,6 +607,8 @@ pub mod tests {
         /// What happens to the disk while it is being unmounted
         swaps: bool,
         is_busy: bool,
+        /// Someone uses this volume.
+        used: &'static str,
     }
 
     impl Fake {
@@ -616,7 +647,7 @@ pub mod tests {
             self.log(format!("mount {}", volume.id))
         }
         fn unmount(&self, volume: &Volume) -> Result0 {
-            if self.is_busy {
+            if self.is_busy || self.used == volume.id {
                 return Err("busy".into());
             }
             self.change(&volume.id, |v| v.mounts.clear());
@@ -716,6 +747,25 @@ pub mod tests {
         let result = perform(&fake, &op(mounted(), None, erase()), &quiet());
         assert_eq!(result, Ok(Outcome::Done));
         assert_eq!(fake.took()[..2], ["unmount b1", "erase b gpt ext4"]);
+    }
+
+    #[test]
+    fn what_is_unmounted_for_nothing_comes_back() {
+        let mut disk = mounted();
+        disk.volumes[0].mounts.push("/media/zero".into());
+        disk.volumes[0].can_mount = true;
+        disk.volumes[1].can_mount = true;
+        let all: Vec<String> = disk.volumes.iter().map(|v| v.id.clone()).collect();
+        let mut fake = Fake::new(disk.clone());
+        fake.used = "b1";
+        assert_eq!(all[1], fake.used);
+        let result = perform(&fake, &op(disk, None, erase()), &quiet());
+        assert_eq!(result, Err("busy".into()));
+        let first = &all[0];
+        assert_eq!(
+            fake.took(),
+            [format!("unmount {first}"), format!("mount {first}")]
+        );
     }
 
     #[test]

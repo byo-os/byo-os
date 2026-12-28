@@ -134,10 +134,12 @@ impl Head {
                 "base" => base = page.join(get("href")).unwrap_or(base),
                 // What is in these isn't a part of the head.
                 "script" | "style" | "noscript" | "template" => {
-                    let end = format!("</{tag}");
-                    // In ASCII letters, so that the length stays the same
-                    let at = rest.to_ascii_lowercase().find(&end);
-                    rest = at.map_or("", |at| &rest[at..]);
+                    let ends = |text: &str| {
+                        let name = text.as_bytes().get(2..2 + tag.len());
+                        name.is_some_and(|n| n.eq_ignore_ascii_case(tag.as_bytes()))
+                    };
+                    let mut all = rest.match_indices("</").map(|(at, _)| &rest[at..]);
+                    rest = all.find(|text| ends(text)).unwrap_or_default();
                 }
                 "title" if title.is_none() => {
                     let (text, after) = rest.split_at(rest.find('<').unwrap_or(rest.len()));

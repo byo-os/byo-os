@@ -223,8 +223,10 @@ impl Engine {
             }
             Wish::Kill(folder) => {
                 let child = lock(&engine.running).get(&folder).cloned().flatten();
-                if let Some(child) = child {
-                    let _ = lock(&child).kill();
+                match child {
+                    Some(child) => drop(lock(&child).kill()),
+                    // It was started by one of us that is gone.
+                    None => kill_other(&folder),
                 }
             }
             Wish::Disk(folder, change, tool) => {
@@ -291,7 +293,7 @@ impl Engine {
                     let _ = fs::remove_file(sockets.join(SCREEN));
                     lock(&engine.running).remove(&folder);
                 }
-                // It is there, but talks to someone else, so it stays in the list for now.
+                // It is there, but talks to someone else or doesn't respond, so it stays in the list for now.
                 Err(e) => tracing::warn!("can't talk to the machine in {}: {e}", folder.display()),
             });
         }
@@ -409,6 +411,56 @@ impl Engine {
             (self.say)(Said::Failed(folder.to_owned(), why_ended(log)));
         }
     }
+}
+
+/// End a QEMU that isn't a child of ours, but listens where the machine should.
+fn kill_other(folder: &Path) {
+    let socket = sockets(folder).and_then(|s| UnixStream::connect(s.join(CONTROL)));
+    match socket.and_then(|s| listener(&s)) {
+        // SAFETY: It only takes numbers. The process has the socket open, so its number isn't one of another.
+        Ok(process) => drop(unsafe { libc::kill(process, libc::SIGKILL) }),
+        Err(e) => tracing::warn!("can't end the machine in {}: {e}", folder.display()),
+    }
+}
+
+/// The process that has made a socket that we have connected to
+fn listener(socket: &UnixStream) -> io::Result<libc::pid_t> {
+    use std::os::fd::AsRawFd as _;
+    #[cfg(target_os = "linux")]
+    let (level, name, mut who) = (
+        libc::SOL_SOCKET,
+        libc::SO_PEERCRED,
+        libc::ucred {
+            pid: 0,
+            uid: 0,
+            gid: 0,
+        },
+    );
+    #[cfg(not(target_os = "linux"))]
+    let (level, name, mut who) = (libc::SOL_LOCAL, libc::LOCAL_PEERPID, 0 as libc::pid_t);
+    let mut size = size_of_val(&who) as libc::socklen_t;
+    // SAFETY: `who` and `size` are there for the whole call, and `size` says how large `who` is.
+    let result = unsafe {
+        let who = (&raw mut who).cast();
+        libc::getsockopt(socket.as_raw_fd(), level, name, who, &raw mut size)
+    };
+    #[cfg(target_os = "linux")]
+    let who = who.pid;
+    match result {
+        0 if who > 1 => Ok(who),
+        0 => Err(io::ErrorKind::NotFound.into()),
+        _ => Err(io::Error::last_os_error()),
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn who_listens() {
+    let path = std::env::temp_dir().join(format!("byo-machines-listens-{}", std::process::id()));
+    let _here = std::os::unix::net::UnixListener::bind(&path).unwrap();
+    let found = listener(&UnixStream::connect(&path).unwrap()).unwrap();
+    assert_eq!(found, std::process::id() as libc::pid_t);
+    fs::remove_file(path).unwrap();
 }
 
 fn sockets(folder: &Path) -> io::Result<PathBuf> {

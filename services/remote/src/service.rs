@@ -170,6 +170,8 @@ pub struct Service {
     out: SharedOut,
     source: Arc<Source>,
     store: Store,
+    /// There was nothing in the configuration of SSH when we have last looked.
+    has_no_config: bool,
     entries: Entries,
     outside: Outside,
     hosts: BTreeMap<String, Host>,
@@ -219,6 +221,7 @@ impl Service {
             out,
             source,
             store,
+            has_no_config: false,
             entries,
             outside,
             hosts: BTreeMap::new(),
@@ -290,6 +293,11 @@ impl Service {
     /// Take over which computers there are.
     fn look(&mut self) {
         let config = hosts::of_config(&self.outside.home);
+        // Someone may be writing it right now. If they are really gone, that is also so the next time.
+        if config.is_empty() && !std::mem::replace(&mut self.has_no_config, true) {
+            return;
+        }
+        self.has_no_config = config.is_empty();
         let all = hosts::all(&self.store.added, &config);
         let is_same =
             |a: &Computer, b: &Computer| (&a.id, &a.address, a.port) == (&b.id, &b.address, b.port);
@@ -1047,11 +1055,13 @@ impl Service {
             _ => return failed("The port has to be a number from 1 to 65535."),
         };
         let new = Added {
+            id: String::new(),
             name: byo_kit::out::clean(&text("name"), 60).replace('\n', " "),
             address: address.clone(),
             port,
         };
-        if let Err(e) = self.store.add(new) {
+        let config = hosts::of_config(&self.outside.home);
+        if let Err(e) = self.store.add(new, &config) {
             return failed(&format!("The list of computers couldn’t be saved: {e}"));
         }
         self.look();

@@ -29,7 +29,7 @@ for the next start. There is an `app-sandbox` object for each app that has one:
 
 `state` is `on`, `partly`, `none`, or `off` if someone wants it that way. `lacks` is what it can't hold here: `files`,
 `network` or `programs`. The log says the same. If a program can't be started in its sandbox, it starts without one, and that
-is `none`, for all others as well.
+is `none`. The others still have theirs.
 
 What programs start themselves is in the same sandbox. Programs that don't use our protocol have none, as they need the
 socket of a display, nor do Flatpak and Snap, which bring their own.

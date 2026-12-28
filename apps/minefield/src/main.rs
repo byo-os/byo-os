@@ -313,6 +313,9 @@ impl App {
         let level = self.saved.level;
         let best = Level::TIMED.iter().position(|l| *l == level);
         if best.is_some_and(|i| self.board.seconds < self.saved.best[i].seconds) {
+            // Nobody has to answer, so it is kept already.
+            let name = self.saved.name.clone();
+            self.keep_best(level, name);
             self.open(Sheet::Name(level));
         }
     }
@@ -373,6 +376,11 @@ impl App {
         self.close_sheet(seat);
         let name = saved::clean_name(typed);
         self.saved.name.clone_from(&name);
+        self.keep_best(level, name);
+        self.open(Sheet::Best);
+    }
+
+    fn keep_best(&mut self, level: Level, name: String) {
         let name = if name.is_empty() {
             saved::NOBODY.into()
         } else {
@@ -386,7 +394,6 @@ impl App {
                 name: name.clone(),
             };
         }
-        self.open(Sheet::Best);
     }
 
     fn learn(&mut self, key: &str) {

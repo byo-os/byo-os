@@ -130,6 +130,13 @@ fn toolchain_in(list: &str, wanted: &str) -> Option<String> {
     names.find(is_it).map(str::to_owned)
 }
 
+fn is_running(process: &str) -> bool {
+    let mut look = std::process::Command::new("kill");
+    look.args(["-0", process])
+        .stderr(std::process::Stdio::null());
+    look.status().is_ok_and(|s| s.success())
+}
+
 impl Here {
     pub fn new() -> io::Result<Self> {
         let own = std::env::current_exe()?;
@@ -165,13 +172,17 @@ impl Here {
         folder.join(PROGRAM)
     }
 
-    /// Forget those of other versions of us.
+    /// Forget those of other versions of us, and what was begun but not finished.
     fn tidy(&self) {
         let own = stamp();
         let all = fs::read_dir(&self.cache).into_iter().flatten().flatten();
         for old in all.filter(|f| {
             let name = f.file_name().to_string_lossy().into_owned();
-            name != own && !name.starts_with("build-")
+            match name.strip_prefix("build-") {
+                // Another one of us may be at it.
+                Some(process) => !is_running(process),
+                None => name != own,
+            }
         }) {
             let _ = fs::remove_dir_all(old.path());
         }

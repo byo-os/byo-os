@@ -435,7 +435,7 @@ fn cleaning_up_deletes_only_what_was_shown() {
         size: Some(1000),
     };
     // One of them was started in the meantime.
-    let mut clean = Clean::Looks;
+    let mut clean = Clean::Looks(1);
     let all = vec![unused("old0123456789ab"), unused("web0123456789ab")];
     clean.found(Ok(Found::from([(Heap::Containers, all)])));
     assert!(clean.wanted().is_empty());

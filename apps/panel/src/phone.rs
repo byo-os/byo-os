@@ -819,6 +819,10 @@ impl<W: Write> Panel<W> {
     /// They can be moved to the side to have them closed. As they are in something that scrolls, that begins only once it is
     /// clear that this is what a finger does.
     fn swipe_event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) {
+        // This is only said once a finger has been held, and it is still there.
+        if prop(props, "button") == Some("2") {
+            return;
+        }
         let at = self.phone.point(props);
         if kind == "pointerdown" {
             let mut track = Track::default();
@@ -839,7 +843,10 @@ impl<W: Write> Panel<W> {
             return;
         };
         match kind {
-            "pointermove" | "pointerup" if swipe.seat.as_deref() == prop(props, "seat") => {
+            "pointermove" | "pointerup"
+                if swipe.seat.as_deref() == prop(props, "seat")
+                    && swipe.pointer.as_deref() == prop(props, "pointer-id") =>
+            {
                 swipe.at = at;
                 swipe.track.add(now, at);
             }

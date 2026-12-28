@@ -86,9 +86,9 @@ enum Said {
     /// What an image has ports for
     Exposed(String, Vec<String>),
     /// The container of the sheet runs.
-    Ran(Result<(), String>),
+    Ran(u64, Result<(), String>),
     /// What can be deleted
-    Unused(Result<Found, String>),
+    Unused(u64, Result<Found, String>),
     /// What was, in words
     Cleaned(String),
     Task(u64, Step),
@@ -271,6 +271,8 @@ struct App {
     busy: HashSet<String>,
     /// So many threads do something.
     pending: usize,
+    /// The last thing that a sheet waits for
+    awaited: u64,
 
     page: Page,
     query: String,
@@ -386,6 +388,7 @@ impl App {
             details: None,
             busy: HashSet::new(),
             pending: 0,
+            awaited: 0,
             page: Page::Containers,
             query: String::new(),
             chosen: None,
@@ -924,10 +927,11 @@ impl App {
                     run.offer(&image, &ports);
                 }
             }
-            Said::Ran(result) => {
+            Said::Ran(number, result) => {
                 self.pending = self.pending.saturating_sub(1);
                 self.tell_worker(Ask::Again);
-                let waits = matches!(&self.sheet, Some(Sheet::Run(run)) if run.is_busy);
+                let is_last = number == self.awaited;
+                let waits = is_last && matches!(&self.sheet, Some(Sheet::Run(run)) if run.is_busy);
                 match (result, waits) {
                     (Ok(()), true) => self.close_sheet(),
                     (Ok(()), false) => {}
@@ -940,15 +944,19 @@ impl App {
                 }
                 self.end_if_idle();
             }
-            Said::Unused(found) => {
-                if let Some(Sheet::Clean(clean)) = &mut self.sheet {
+            Said::Unused(number, found) => {
+                if let Some(Sheet::Clean(clean)) = &mut self.sheet
+                    && matches!(clean, Clean::Looks(n) if *n == number)
+                {
                     clean.found(found);
                 }
             }
             Said::Cleaned(words) => {
                 self.pending = self.pending.saturating_sub(1);
                 self.tell_worker(Ask::Again);
-                if let Some(Sheet::Clean(clean)) = &mut self.sheet {
+                if let Some(Sheet::Clean(clean)) = &mut self.sheet
+                    && matches!(clean, Clean::Works)
+                {
                     *clean = Clean::Done(words);
                 }
                 self.end_if_idle();
@@ -1290,10 +1298,11 @@ impl App {
         run.is_busy = true;
         run.problem.clear();
         self.pending += 1;
-        let sender = self.sender.clone();
+        self.awaited += 1;
+        let (number, sender) = (self.awaited, self.sender.clone());
         std::thread::spawn(move || {
             let result = backend.run(&new).map_err(|e| e.to_string());
-            drop(sender.send(Input::Said(Said::Ran(result))));
+            drop(sender.send(Input::Said(Said::Ran(number, result))));
         });
     }
 
@@ -1301,12 +1310,14 @@ impl App {
         let Some(backend) = self.backend.clone() else {
             return;
         };
-        self.show_sheet(Sheet::Clean(Clean::Looks));
+        self.awaited += 1;
+        let number = self.awaited;
+        self.show_sheet(Sheet::Clean(Clean::Looks(number)));
         self.page(|page| page.focus("sheet-body", ""));
         let sender = self.sender.clone();
         std::thread::spawn(move || {
             let found = sheets::look(&*backend).map_err(|e| e.to_string());
-            drop(sender.send(Input::Said(Said::Unused(found))));
+            drop(sender.send(Input::Said(Said::Unused(number, found))));
         });
     }
 

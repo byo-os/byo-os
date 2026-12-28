@@ -460,6 +460,17 @@ impl Daemon {
             return Some(Err("This connection isn’t in the list anymore.".into()));
         };
         let rule = rule_for(connection, true, !shown.is_allowed, snitch::Lasts::Always);
+        // Of two rules, the one that blocks something counts.
+        let blocks = |r: &&Rule| r.name == shown.rule && r.is_on && r.action != "allow";
+        let old = self.rules.iter().find(blocks);
+        if !shown.is_allowed
+            && let Some(old) = old.filter(|o| o.name != rule.name)
+        {
+            return Some(Err(format!(
+                "The rule “{}” blocks this. Turn it off first.",
+                old.name
+            )));
+        }
         self.wish(seq, Wish::Change, rule)
     }
 

@@ -935,10 +935,15 @@ impl Popups {
                 let opens = items.get(current).is_some_and(|i| has_more(i));
                 if opens {
                     self.select(number, level, current, true);
-                    if let Some(popup) = self.popup(number)
-                        && popup.levels.len() == level + 2
-                    {
-                        popup.levels[level + 1].current = Some(0);
+                    let mut popups = self.popups.iter();
+                    let popup = popups.find(|p| p.number == number);
+                    let Some(opened) = popup.and_then(|p| p.levels.get(level + 1)) else {
+                        return;
+                    };
+                    // It may be filled later.
+                    let first = self.items(opened).iter().position(|i| is_usable(i));
+                    if let Some(popup) = self.popup(number) {
+                        popup.levels[level + 1].current = Some(first.unwrap_or(0));
                     }
                 } else if key != "ArrowRight" {
                     self.choose(number, level, current);

@@ -65,6 +65,8 @@ struct Waiting {
     wish: Wish,
     /// How many programs have been asked for, and don't run yet.
     left: usize,
+    /// What went wrong with one of them
+    error: Option<String>,
 }
 
 struct Shown {
@@ -588,7 +590,14 @@ impl Apps {
             Ok(())
         });
         let left = words.len();
-        self.waiting.insert(first, Waiting { wish, left });
+        self.waiting.insert(
+            first,
+            Waiting {
+                wish,
+                left,
+                error: None,
+            },
+        );
         Ok(())
     }
 
@@ -638,7 +647,14 @@ impl Apps {
             Ok(())
         });
         let left = commands.len();
-        self.waiting.insert(first, Waiting { wish, left });
+        self.waiting.insert(
+            first,
+            Waiting {
+                wish,
+                left,
+                error: None,
+            },
+        );
         Ok(())
     }
 
@@ -651,20 +667,24 @@ impl Apps {
             return;
         };
         waiting.left -= 1;
-        let is_last = waiting.left == 0;
-        let wish = waiting.wish.clone();
-        if let Some(process) = get(props, "process") {
-            self.has_started(process, &wish, now);
-            if is_last {
-                self.waiting.remove(&first);
-                self.done(&wish, Some(process));
-            }
-            return;
+        let process = get(props, "process");
+        if process.is_none() {
+            let error = get(props, "error").unwrap_or("failed");
+            tracing::warn!("can't start '{}': {error}", waiting.wish.app);
+            waiting.error.get_or_insert_with(|| error.to_owned());
         }
-        let error = get(props, "error").unwrap_or("failed");
-        tracing::warn!("can't start '{}': {error}", wish.app);
-        self.waiting.remove(&first);
-        self.failed(&wish, error);
+        let is_last = waiting.left == 0;
+        let (wish, error) = (waiting.wish.clone(), waiting.error.clone());
+        if let Some(process) = process {
+            self.has_started(process, &wish, now);
+        }
+        if is_last {
+            self.waiting.remove(&first);
+            match error {
+                Some(error) => self.failed(&wish, &error),
+                None => self.done(&wish, process),
+            }
+        }
     }
 }
 

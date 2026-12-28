@@ -530,7 +530,11 @@ mod linux {
         if !plan.has_network {
             report.note(NETWORK, !filter.is_empty());
         }
-        report.note(PROGRAMS, !filter.is_empty() && rules.is_some());
+        // Since the sixth version, it can't end others either.
+        report.note(
+            PROGRAMS,
+            !filter.is_empty() && rules.is_some() && version >= 6,
+        );
         Sandbox {
             program: plan.program.clone(),
             arguments: Vec::new(),

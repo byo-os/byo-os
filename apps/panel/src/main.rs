@@ -526,6 +526,10 @@ impl<W: Write> Panel<W> {
         {
             return self.choose_system(name, props);
         }
+        // Enter could still be held from what has opened the question.
+        if kind == "keydown" && view == "ask-body" && byo_kit::props::has(props, "repeat") {
+            return;
+        }
         if self.system_event(kind, view, prop(props, "key").unwrap_or_default()) {
             return;
         }

@@ -356,8 +356,9 @@ impl Recording {
             return;
         }
         watch.is_shown = true;
-        drop(watch);
+        // While it is locked, so that the end of the last one doesn't come after it
         emitter.frame(|em| byo::byo_write!(em, +screen-recording recording));
+        drop(watch);
         let (this, emitter) = (self.clone(), emitter.clone());
         // Nothing else may happen on the screen when it is over.
         let wait = move || {
@@ -366,10 +367,10 @@ impl Recording {
                 let mut watch = this.lock();
                 if watch.is_over(Instant::now()) {
                     watch.is_shown = false;
+                    emitter.frame(|em| byo::byo_write!(em, -screen-recording recording));
                     break;
                 }
             }
-            emitter.frame(|em| byo::byo_write!(em, -screen-recording recording));
         };
         let thread = std::thread::Builder::new().name("recording".into());
         if let Err(e) = thread.spawn(wait) {

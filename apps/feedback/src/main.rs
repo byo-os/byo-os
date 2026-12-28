@@ -41,14 +41,16 @@ enum Input {
     Commands(Vec<Command>),
     Facts(Facts),
     /// The window with this number has saved its report, or why it couldn't.
-    Saved(u32, Result<PathBuf, String>),
+    /// With how often the form had changed when that began
+    Saved(u32, u64, Result<PathBuf, String>),
 }
 
 /// What was asked for, and for which window
 enum Asked {
     Log(u32),
     Reopen(u32),
-    Website(u32),
+    /// With how often the form had changed
+    Website(u32, u64),
 }
 
 /// What is in a field, and what we have put there last
@@ -95,6 +97,8 @@ struct Form {
     note: String,
     /// It was saved or opened as it is now.
     is_kept: bool,
+    /// How often something was changed
+    changes: u64,
     drawn: draw::Drawn,
 }
 
@@ -117,6 +121,7 @@ impl Form {
             picture: None,
             note: String::new(),
             is_kept: false,
+            changes: 0,
             drawn: draw::Drawn::default(),
         }
     }
@@ -394,13 +399,13 @@ impl App {
                     self.tell(n, "The app couldn’t be opened.");
                 }
             }
-            Asked::Website(n) => {
+            Asked::Website(n, changes) => {
                 let note = match error {
                     Some(_) => "The page couldn’t be opened. Save the report to a file instead.",
                     None => "Opened in your browser. Submit the report there.",
                 };
                 if let Some(form) = self.forms.get_mut(&n) {
-                    form.is_kept = error.is_none();
+                    form.is_kept = error.is_none() && form.changes == changes;
                 }
                 self.tell(n, note);
             }
@@ -427,7 +432,7 @@ impl App {
         self.learn(n);
     }
 
-    fn saved(&mut self, n: u32, result: Result<PathBuf, String>) {
+    fn saved(&mut self, n: u32, changes: u64, result: Result<PathBuf, String>) {
         self.saving -= 1;
         let note = match &result {
             Ok(path) => {
@@ -437,7 +442,7 @@ impl App {
             Err(e) => e.clone(),
         };
         if let Some(form) = self.forms.get_mut(&n) {
-            form.is_kept = result.is_ok();
+            form.is_kept = result.is_ok() && form.changes == changes;
         }
         self.tell(n, &note);
     }
@@ -470,8 +475,9 @@ impl App {
             return;
         };
         let url = [val("url", form.report().address())];
+        let asked = Asked::Website(n, form.changes);
         match self.opener.clone() {
-            Some(opener) => self.ask("open", &opener, &url, Asked::Website(n)),
+            Some(opener) => self.ask("open", &opener, &url, asked),
             None => self.tell(
                 n,
                 "No app can open websites. Save the report to a file instead.",
@@ -499,12 +505,12 @@ impl App {
             return;
         };
         let (text, picture) = (form.report().file(), form.picture.clone());
-        let sender = self.inputs.clone();
+        let (changes, sender) = (form.changes, self.inputs.clone());
         self.saving += 1;
         // The picture can be large, and on a slow disk.
         std::thread::spawn(move || {
             let result = save::write(&path, &text, picture.as_deref());
-            let _ = sender.send(Input::Saved(n, result.map(|()| path)));
+            let _ = sender.send(Input::Saved(n, changes, result.map(|()| path)));
         });
     }
 
@@ -551,6 +557,7 @@ impl App {
             return;
         };
         form.is_kept = false;
+        form.changes += 1;
         form.note.clear();
         match name {
             "title" => value.clone_into(&mut form.title.value),
@@ -638,6 +645,7 @@ impl App {
         if let Some(form) = self.forms.get_mut(&n) {
             form.picture = Some(path);
             form.is_kept = false;
+            form.changes += 1;
             form.note.clear();
             self.draw(n);
         }
@@ -724,7 +732,7 @@ impl App {
                 self.facts = Some(facts);
                 self.learn_all();
             }
-            Input::Saved(n, result) => self.saved(n, result),
+            Input::Saved(n, changes, result) => self.saved(n, changes, result),
         }
         !self.forms.is_empty() || self.saving > 0
     }

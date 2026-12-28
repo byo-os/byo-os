@@ -326,8 +326,11 @@ impl WebApp {
     }
 
     fn is_own(&self, url: &str) -> bool {
-        // `about:blank` and so on belong to whoever has opened them.
-        Url::parse(url).is_none_or(|url| url.is_within(&self.app.scope))
+        match Url::parse(url) {
+            Some(url) => url.is_within(&self.app.scope),
+            // `about:blank` and so on belong to whoever has opened them.
+            None => !["mailto:", "tel:"].iter().any(|s| url.starts_with(s)),
+        }
     }
 
     // What someone opens with the app, or shares with it

@@ -408,7 +408,8 @@ impl<W: std::io::Write> Panel<W> {
                 }
             }
             ("close", "force", _) | ("keydown", "force-body", "Escape") => {
-                self.system = System::default();
+                // There can still be a question about shutting down.
+                (self.system.programs, self.system.chosen) = Default::default();
                 self.close_window("force");
             }
             ("click", "force-do", _) | ("keydown", "force-body", "Enter") => self.force(),
