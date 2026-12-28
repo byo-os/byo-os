@@ -9,6 +9,7 @@ use std::os::fd::AsRawFd;
 use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Command, ExitStatus, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, Instant};
@@ -61,6 +62,8 @@ pub struct Pty {
     input: Sender<Vec<u8>>,
     flow: Flow,
     process: i32,
+    /// Nobody shows what it writes any more. Then programs get an error for that instead of waiting.
+    is_over: Arc<AtomicBool>,
 }
 
 /// The shell of whoever this is
@@ -144,6 +147,8 @@ impl Pty {
 
         let mut reader = file.try_clone()?;
         let (reader_flow, tell_data) = (flow.clone(), tell.clone());
+        let is_over = Arc::new(AtomicBool::new(false));
+        let reader_is_over = is_over.clone();
         std::thread::spawn(move || {
             let mut buffer = vec![0; PART];
             // The end is an error here once nobody has the other side open.
@@ -155,7 +160,9 @@ impl Pty {
                     .expect("nobody panics with it");
                 *used += count;
                 drop(used);
-                if !tell_data(Output::Data(buffer[..count].to_vec())) {
+                if reader_is_over.load(Ordering::SeqCst)
+                    || !tell_data(Output::Data(buffer[..count].to_vec()))
+                {
                     break;
                 }
             }
@@ -182,6 +189,7 @@ impl Pty {
             input,
             flow,
             process,
+            is_over,
         })
     }
 
@@ -244,6 +252,7 @@ impl Pty {
 
 impl Drop for Pty {
     fn drop(&mut self) {
+        self.is_over.store(true, Ordering::SeqCst);
         self.signal(libc::SIGHUP);
         // SAFETY: As above. It has the ID of its group, which it leads.
         unsafe { libc::kill(-self.process, libc::SIGHUP) };
