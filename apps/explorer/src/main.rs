@@ -289,9 +289,7 @@ impl Explorer {
     }
 
     fn page(&self, f: impl FnOnce(&mut Page)) {
-        let mut page = Page::new(());
-        f(&mut page);
-        page.send(&self.out);
+        self.out.page(f);
     }
 
     /// A folder, or where a file is. Archives open there, in the way that people have chosen.

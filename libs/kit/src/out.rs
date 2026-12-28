@@ -10,6 +10,7 @@ use byo::emitter::Emitter;
 
 use crate::icons::Picture;
 use crate::opening;
+use crate::page::Page;
 
 /// How much base64 goes into one sequence.
 const PART: usize = 64 * 1024;
@@ -58,6 +59,13 @@ impl SharedOut {
 
     pub fn lock(&self) -> MutexGuard<'_, Out> {
         self.0.lock().expect("nobody panics with it")
+    }
+
+    /// Send what `f` writes, all at once.
+    pub fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(self);
     }
 
     pub fn batch(

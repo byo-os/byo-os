@@ -325,9 +325,7 @@ impl Capture {
     }
 
     fn page(&self, f: impl FnOnce(&mut Page)) {
-        let mut page = Page::new(());
-        f(&mut page);
-        page.send(&self.out);
+        self.out.page(f);
     }
 
     fn ask(&mut self, kind: &str, target: &str, props: &[Prop], asked: Asked) {

@@ -248,9 +248,7 @@ impl App {
     }
 
     fn page(&self, f: impl FnOnce(&mut Page)) {
-        let mut page = Page::new(());
-        f(&mut page);
-        page.send(&self.out);
+        self.out.page(f);
     }
 
     /// Start to read what isn't known yet. The window about an app only needs what we ship.
