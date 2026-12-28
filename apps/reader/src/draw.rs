@@ -150,10 +150,9 @@ pub fn window(page: &mut Page) {
                             page.put("source-list", "places", &list);
                         });
                     });
-                    page.view("stage", "w-full h-full flex-col", |page| {
-                        page.view("feeds", "w-full h-full flex-col", inner);
-                        page.put("view", "books", &[val("class", "hidden")]);
-                    });
+                    // Directly in it, or its title would also be there while one sees the sidebar.
+                    inner(page);
+                    page.put("view", "books", &[val("class", "hidden")]);
                 });
             });
         });
@@ -395,12 +394,16 @@ impl Drawn {
         self.sent.patch("navigation-view", "nav", &nav, page);
         let source = app.shown.as_ref().and_then(|k| app.store.sub(&k.feed));
         let source = source.map_or("", |s| s.name());
-        let inner = navigation(
+        let mut inner = navigation(
             "org.byo.Reader.Articles",
             (title.as_str(), source),
             app.step < Step::Article,
             "320",
         );
+        if is_books {
+            inner.retain(|p| !matches!(p.key(), "toolbar" | "class"));
+            inner.extend([val("class", "hidden"), Prop::remove("toolbar")]);
+        }
         self.sent.patch("navigation-view", "inner", &inner, page);
         self.bar.update_in("toolbar", "bar-top", toolbar(app), page);
 
@@ -423,15 +426,13 @@ impl Drawn {
             .collect();
         self.places.update_in("source-list", "places", rows, page);
 
-        for (id, is_hidden) in [("feeds", is_books), ("books", !is_books)] {
-            // Without a place either, unlike with the flag.
-            let class = if is_hidden {
-                "hidden"
-            } else {
-                "w-full h-full flex-col"
-            };
-            self.sent.patch("view", id, &[val("class", class)], page);
-        }
+        let class = match is_books {
+            true => "w-full h-full flex-col",
+            // Without a place either, unlike with the flag
+            false => "hidden",
+        };
+        self.sent
+            .patch("view", "books", &[val("class", class)], page);
         match is_books {
             true => self.shelf(app, page),
             false => self.feeds(app, page),

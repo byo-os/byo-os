@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::device;
 use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
@@ -112,11 +113,13 @@ pub fn window(page: &mut Page) {
                     val("class", "w-full flex-1 min-h-0 px-sidebar"),
                 ];
                 let around = [
-                    val("class", "w-full flex-1 min-h-0 flex-col"),
+                    val("class", "relative w-full flex-1 min-h-0 flex-col"),
                     val("events", "pointerdown"),
                 ];
                 page.put_with("view", "list-box", &around, |page| {
                     page.put("list-view", "list", &list);
+                    let class = "absolute inset-0 pointer-events-none";
+                    page.view("list-empty", class, |_| ());
                 });
             };
             split::split(page, APP, 360, side, |page| {
@@ -152,6 +155,12 @@ pub fn all(app: &mut App, page: &mut Page) {
     let parts = side(app);
     app.drawn.side.update("side-top", parts, page);
     list(app, page);
+    let empty = nothing()
+        .button("side-add", "Open Torrent…", "primary")
+        .button("side-add-link", "Add Link…", "");
+    let empty = shows_empty(app).then(|| empty.part("side-nothing"));
+    let empty = empty.into_iter().collect();
+    app.drawn.empty.update("list-empty", empty, page);
     // While it slides away, it stays as it was.
     if panes != Panes::Sidebar {
         let parts = split::with_toggle(bar(app), panes);
@@ -271,13 +280,11 @@ fn side(app: &App) -> Vec<Part> {
     // Narrow windows don't show what is next to the list, where this is said otherwise.
     if app.is_narrow() && app.engine != Engine::Runs {
         all.push(trouble(app));
-    } else if app.is_narrow() && app.is_known && app.torrents.is_empty() {
-        all.push(text("side-empty", EMPTY, "text-sm text-fg-muted p-2"));
     }
     if app.is_narrow() {
         all.extend(problem(app));
         // The toolbar isn't there then. It has these, too, so they need other names.
-        if app.engine == Engine::Runs {
+        if app.engine == Engine::Runs && !shows_empty(app) {
             all.push(Part::new("view", "side-buttons", |id, page| {
                 page.view(id, "w-full shrink-0 flex-row gap-2", |page| {
                     for (name, label) in [("add", "Open Torrent…"), ("add-link", "Add Link…")] {
@@ -289,6 +296,22 @@ fn side(app: &App) -> Vec<Part> {
         }
     }
     all
+}
+
+/// Whether the list has nothing in it, and is all that one sees
+fn shows_empty(app: &App) -> bool {
+    let is_there = app.engine == Engine::Runs && app.is_known;
+    is_there && app.is_narrow() && app.torrents.is_empty()
+}
+
+fn nothing() -> Empty {
+    let note = match device::is_phone("w") {
+        true => "Open a torrent file or link.",
+        false => "Open a torrent file or link, or drop files here.",
+    };
+    Empty::new("No Torrents")
+        .icon("sf:arrow.down.circle fd:folder-download")
+        .note(note)
 }
 
 /// What went wrong last, until someone has read it
@@ -364,8 +387,6 @@ fn item(index: usize, torrent: &Torrent) -> Part {
     })
 }
 
-const EMPTY: &str = "Open a torrent file or link, or drop files here.";
-
 /// Transmission isn't there, or doesn't work.
 fn trouble(app: &App) -> Part {
     match &app.engine {
@@ -391,9 +412,7 @@ fn stage(app: &App) -> Vec<Part> {
     }
     let Some(torrent) = app.torrent() else {
         let empty = match app.torrents.is_empty() {
-            true => Empty::new("No Torrents")
-                .icon("sf:arrow.down.circle fd:folder-download")
-                .note(EMPTY),
+            true => nothing(),
             false => Empty::new("No Torrent Selected"),
         };
         all.push(empty.part("empty"));

@@ -368,7 +368,7 @@ fn empty(keyring: &Keyring) -> Vec<Part> {
                  unlock. Other apps that support KeePass files can use it, too.",
             )
             .button("do-vault", "Create Vault", "primary")
-            .button("do-add", "Open Existing File…", "ghost"),
+            .button("do-add", "Open Existing File…", ""),
         Some(vault) if vault.is_locked => Empty::new(format!("“{}” is locked", vault.label))
             .icon("sf:lock.fill fd:dialog-password")
             .button("do-unlock", "Unlock", "primary"),

@@ -100,11 +100,13 @@ pub fn window(page: &mut Page) {
                 ];
                 // It opens the menu for what the list has chosen.
                 let around = [
-                    val("class", "w-full flex-1 min-h-0 flex-col"),
+                    val("class", "relative w-full flex-1 min-h-0 flex-col"),
                     val("events", "pointerdown"),
                 ];
                 page.put_with("view", "list-box", &around, |page| {
                     page.put("list-view", "list", &list);
+                    let class = "absolute inset-0 pointer-events-none";
+                    page.view("list-empty", class, |_| ());
                 });
                 let class = "w-full flex-col items-center gap-2 shrink-0 px-3 pt-3 pb-safe-or-3 \
                              border-t border-line-faint";
@@ -135,6 +137,11 @@ pub fn all(app: &mut App, page: &mut Page) {
     let side = side(app);
     app.side.update("side-record", side, page);
     list(app, page);
+    // Narrow windows don't show what is next to the list, where this is said otherwise.
+    let is_empty = is_narrow && !has_one && app.recordings.is_empty();
+    let nothing = is_empty.then(|| nothing(app).part("list-nothing"));
+    let nothing = nothing.into_iter().collect();
+    app.empty.update("list-empty", nothing, page);
     stage(app, page);
     let menus = menus(app);
     app.menus.update_in("menu", "bar", menus, page);
@@ -373,7 +380,7 @@ fn problem(app: &App) -> Option<Part> {
     })
 }
 
-fn empty(app: &App) -> Vec<Part> {
+fn nothing(app: &App) -> Empty {
     let empty = match app.recordings.is_empty() {
         true => Empty::new("No Recordings").note(match device::is_phone("w") {
             true => "Press the red button to start. Your recording is saved as you go.",
@@ -381,9 +388,12 @@ fn empty(app: &App) -> Vec<Part> {
         }),
         false => Empty::new("No Recording Selected"),
     };
-    let empty = empty.icon("sf:waveform fd:audio-input-microphone");
+    empty.icon("sf:waveform fd:audio-input-microphone")
+}
+
+fn empty(app: &App) -> Vec<Part> {
     let rows = problem(app).into_iter();
-    rows.chain([empty.part("nothing")]).collect()
+    rows.chain([nothing(app).part("nothing")]).collect()
 }
 
 fn live(app: &App) -> Vec<Part> {

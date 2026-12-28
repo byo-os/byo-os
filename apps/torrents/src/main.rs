@@ -147,6 +147,7 @@ struct Drawn {
     side: Parts,
     items: Parts,
     stage: Parts,
+    empty: Parts,
     rows: Parts,
     /// Which list `rows` are in
     rows_of: &'static str,
@@ -866,6 +867,9 @@ impl App {
             }
             ("w", "close") => self.close(),
             ("w" | "sheet", "configure") => {
+                if id == "w" && byo_kit::device::configured("w", props) {
+                    self.draw();
+                }
                 self.page(|page| page.resize(id, props));
             }
             ("w", "activate") => self.page(|page| page.focus("list", seat)),
