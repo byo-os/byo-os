@@ -16,6 +16,9 @@ const MAX_SUGGESTIONS: usize = 5;
 /// How many words are remembered
 const MAX_KNOWN: usize = 100_000;
 
+/// And how many lines, which is more than what a field has
+const MAX_LINES: usize = 20_000;
+
 struct Language {
     dictionary: Dictionary,
     /// Words in others aren't wrong, but in another language.
@@ -33,6 +36,8 @@ pub struct Spelling {
     languages: RefCell<Languages>,
     /// Which words are right. Looking for one takes a while.
     known: RefCell<HashMap<String, bool>>,
+    /// Where the wrong words are in lines, as long texts are looked at again for each key
+    lines: RefCell<HashMap<String, Vec<Range<usize>>>>,
     /// What someone has added
     learned: RefCell<BTreeSet<String>>,
     /// The setting, once it is known
@@ -174,7 +179,7 @@ impl Spelling {
         self.times.replace(times(&folders));
         let languages = Languages::default();
         self.languages.replace(languages.clone());
-        self.known.borrow_mut().clear();
+        self.forget();
         let wanted = match value {
             "off" | "false" => return,
             "auto" | "true" | "" => system_languages(),
@@ -216,12 +221,18 @@ impl Spelling {
     pub fn set_learned(&self, words: &str) {
         let words = words.lines().filter(|w| !w.is_empty());
         self.learned.replace(words.map(str::to_owned).collect());
-        self.known.borrow_mut().clear();
+        self.forget();
     }
 
     pub fn learn(&self, word: &str) {
         self.learned.borrow_mut().insert(word.to_owned());
+        self.forget();
+    }
+
+    /// What is right can be something else now.
+    fn forget(&self) {
         self.known.borrow_mut().clear();
+        self.lines.borrow_mut().clear();
     }
 
     pub fn learned(&self) -> Ref<'_, BTreeSet<String>> {
@@ -256,6 +267,9 @@ impl Spelling {
         let Some(languages) = languages.get().filter(|l| !l.is_empty()) else {
             return Vec::new();
         };
+        if let Some(known) = self.lines.borrow().get(text) {
+            return known.clone();
+        }
         let mut wrong = Vec::new();
         let mut at = 0;
         for part in text.split_inclusive(char::is_whitespace) {
@@ -270,6 +284,11 @@ impl Spelling {
                 }
             }
         }
+        let mut lines = self.lines.borrow_mut();
+        if lines.len() >= MAX_LINES {
+            lines.clear();
+        }
+        lines.insert(text.to_owned(), wrong.clone());
         wrong
     }
 

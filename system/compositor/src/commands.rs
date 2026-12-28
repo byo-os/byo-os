@@ -511,9 +511,13 @@ fn upsert(
 
 /// Replace all props of an object, or patch them.
 fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bool) {
-    let Some(mut node) = world.get_mut::<ByoNode>(entity) else {
+    let Some(mut changing) = world.get_mut::<ByoNode>(entity) else {
         return;
     };
+    // What goes through the whole tree after each change of it shouldn't do that for any prop.
+    let node = changing.bypass_change_detection();
+    let of_node = |n: &ByoNode| (n.order_prop, n.class_order, n.z, n.order, n.screen.clone());
+    let before = of_node(node);
     if replace {
         node.order_prop = None;
         node.class_order = None;
@@ -536,6 +540,9 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
     node.order = node.order_prop.or(node.class_order).unwrap_or(0);
     let (order, is_root) = (node.order, node.parent.is_none());
     let kind = node.kind.clone();
+    if of_node(node) != before {
+        changing.set_changed();
+    }
     // Objects without a parent aren't laid out with others, but may cover them.
     if is_root && world.get::<Node>(entity).is_some() {
         world.entity_mut(entity).insert(ZIndex(order));

@@ -164,6 +164,14 @@ impl Runs {
         old
     }
 
+    /// Go through a long text from its start to its end.
+    pub fn walk(&self) -> Walk<'_> {
+        Walk {
+            runs: &self.0,
+            start: 0,
+        }
+    }
+
     pub fn at(&self, position: usize) -> &Look {
         let mut end = 0;
         let mut runs = self.0.iter();
@@ -176,16 +184,7 @@ impl Runs {
 
     /// Those in a range, cut to that
     pub fn within(&self, range: Range<usize>) -> Vec<(Range<usize>, Look)> {
-        let mut start = 0;
-        let mut found = Vec::new();
-        for (len, look) in &self.0 {
-            let part = start.max(range.start)..(start + len).min(range.end);
-            if part.start < part.end {
-                found.push((part, look.clone()));
-            }
-            start += len;
-        }
-        found
+        self.walk().within(range)
     }
 
     /// From what an app says
@@ -243,9 +242,10 @@ impl Runs {
         let mut spans = Vec::new();
         let mut paragraphs = Vec::new();
         let (mut index, mut start) = (0, 0);
+        let mut walk = self.walk();
         for (number, line) in text.split('\n').enumerate() {
             let end = start + line.len();
-            for (part, look) in self.within(start..end) {
+            for (part, look) in walk.within(start..end) {
                 let names = look.names();
                 let from = index + text[start..part.start].chars().count();
                 let to = from + text[part].chars().count();
@@ -253,7 +253,7 @@ impl Runs {
                     spans.push(format!("{from}-{to} {names}"));
                 }
             }
-            let block = self.at(end).block;
+            let block = walk.at(end).block;
             if block != Block::Plain {
                 paragraphs.push(format!("{number} {}", block.name()));
             }
@@ -261,6 +261,47 @@ impl Runs {
             start = end + 1;
         }
         (spans.join(", "), paragraphs.join(", "))
+    }
+}
+
+/// Finds what is in ranges that come one after the other, without starting at the first run each time
+pub struct Walk<'a> {
+    /// Those that are left
+    runs: &'a [Run],
+    /// Where the first one of them starts
+    start: usize,
+}
+
+impl Walk<'_> {
+    fn go_to(&mut self, position: usize) {
+        while let [(len, _), rest @ ..] = self.runs
+            && !rest.is_empty()
+            && self.start + len <= position
+        {
+            (self.runs, self.start) = (rest, self.start + len);
+        }
+    }
+
+    pub fn at(&mut self, position: usize) -> &Look {
+        self.go_to(position);
+        &self.runs[0].1
+    }
+
+    pub fn within(&mut self, range: Range<usize>) -> Vec<(Range<usize>, Look)> {
+        self.go_to(range.start);
+        let mut start = self.start;
+        let mut found = Vec::new();
+        for (len, look) in self.runs {
+            if start >= range.end {
+                break;
+            }
+            let part = start.max(range.start)..(start + len).min(range.end);
+            if part.start < part.end {
+                found.push((part, look.clone()));
+            }
+            start += len;
+        }
+        found
     }
 }
 
@@ -303,6 +344,11 @@ mod tests {
         assert_eq!(runs.0.len(), 3);
         assert_eq!(runs.at(4), &bold);
         assert_eq!(runs.within(3..6).len(), 2);
+        let mut walk = runs.walk();
+        for range in [0..2, 2..3, 3..6, 6..9] {
+            assert_eq!(walk.within(range.clone()), runs.within(range));
+        }
+        assert_eq!(walk.at(99), runs.at(99));
         runs.replace(2..5, &old);
         assert_eq!(runs, Runs::plain(6));
     }

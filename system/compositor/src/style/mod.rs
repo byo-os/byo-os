@@ -989,6 +989,18 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
 #[derive(Component)]
 pub struct SpanPart;
 
+/// What the parts of a text were made from. They are laid out again if they are made again, which takes long in long
+/// paragraphs, and isn't needed for carets and selections.
+#[derive(Component, PartialEq)]
+pub struct Drawn(Vec<Part>);
+
+#[derive(PartialEq)]
+struct Part {
+    text: String,
+    style: (TextFont, TextColor, LineHeight),
+    lines: (Option<bool>, Option<bool>),
+}
+
 /// Font, color and line height of a text with these props
 fn text_style(
     resolved: &TextProps,
@@ -1110,12 +1122,12 @@ fn place_text(
 }
 
 /// Lines below and through text
-fn decorate(resolved: &TextProps, mut entity: EntityCommands) {
-    match resolved.underline {
+fn decorate((underline, line_through): (Option<bool>, Option<bool>), mut entity: EntityCommands) {
+    match underline {
         Some(true) => entity.insert(Underline),
         _ => entity.remove::<Underline>(),
     };
-    match resolved.line_through {
+    match line_through {
         Some(true) => entity.insert(Strikethrough),
         _ => entity.remove::<Strikethrough>(),
     };
@@ -1137,6 +1149,7 @@ pub fn reconcile_text(
             &mut UiTransform,
             Option<&Children>,
             Option<&Marks>,
+            Option<&Drawn>,
             Has<Cut>,
         ),
         Changed<TextProps>,
@@ -1158,6 +1171,7 @@ pub fn reconcile_text(
         mut transform,
         children,
         marks,
+        drawn,
         was_cut,
     ) in &mut query
     {
@@ -1173,14 +1187,17 @@ pub fn reconcile_text(
                     .remove::<bevy::ui::widget::TextShadow>(),
             ),
         }
-        layout.justify = resolved
+        let justify = resolved
             .text_align
             .as_ref()
             .map_or(Justify::default(), |a| a.to_bevy());
-        layout.linebreak = resolved
+        let linebreak = resolved
             .white_space
             .as_ref()
             .map_or(LineBreak::default(), |w| w.to_bevy());
+        if (layout.justify, layout.linebreak) != (justify, linebreak) {
+            (layout.justify, layout.linebreak) = (justify, linebreak);
+        }
 
         place_text(props, resolved.is_cut, &mut node, &mut transform);
         match (resolved.is_cut, was_cut) {
@@ -1194,17 +1211,12 @@ pub fn reconcile_text(
             commands.entity(entity).insert(new);
         }
 
-        for child in children.into_iter().flatten() {
-            if spans.contains(*child) {
-                commands.entity(*child).despawn();
-            }
-        }
         let content = resolved.content.as_deref().unwrap_or_default();
         let lang = props.lang.as_deref();
         let class = props.class.as_deref().unwrap_or_default();
-        let spans = props.spans.as_deref().unwrap_or_default();
-        let parts = crate::text::split(content, spans, props.font_family.is_some());
-        for (i, (range, classes)) in parts.into_iter().enumerate() {
+        let styled = props.spans.as_deref().unwrap_or_default();
+        let parts = crate::text::split(content, styled, props.font_family.is_some());
+        let new = parts.into_iter().map(|(range, classes)| {
             let part = &content[range];
             let resolved = match classes.is_empty() {
                 true => resolved.clone(),
@@ -1213,19 +1225,39 @@ pub fn reconcile_text(
                     ..props.clone()
                 }),
             };
-            let style = text_style(&resolved, part, lang, &mut font_store, &asset_server);
-            if i == 0 {
-                if text.0 != part {
-                    part.clone_into(&mut text.0);
-                }
-                (*font, *color, *line_height) = style;
-                decorate(&resolved, commands.entity(entity));
-            } else {
-                let span = (SpanPart, TextSpan::new(part), style, ChildOf(entity));
-                let span = commands.spawn(span).id();
-                decorate(&resolved, commands.entity(span));
+            Part {
+                text: part.to_owned(),
+                style: text_style(&resolved, part, lang, &mut font_store, &asset_server),
+                lines: (resolved.underline, resolved.line_through),
+            }
+        });
+        let new = Drawn(new.collect());
+        if drawn == Some(&new) {
+            continue;
+        }
+        for child in children.into_iter().flatten() {
+            if spans.contains(*child) {
+                commands.entity(*child).despawn();
             }
         }
+        for (i, part) in new.0.iter().enumerate() {
+            let (new_font, new_color, new_height) = part.style.clone();
+            if i == 0 {
+                if text.0 != part.text {
+                    text.0.clone_from(&part.text);
+                }
+                font.set_if_neq(new_font);
+                color.set_if_neq(new_color);
+                line_height.set_if_neq(new_height);
+                decorate(part.lines, commands.entity(entity));
+            } else {
+                let style = (new_font, new_color, new_height);
+                let span = (SpanPart, TextSpan::new(&part.text), style, ChildOf(entity));
+                let span = commands.spawn(span).id();
+                decorate(part.lines, commands.entity(span));
+            }
+        }
+        commands.entity(entity).insert(new);
     }
 }
 

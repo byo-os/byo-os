@@ -497,13 +497,29 @@ pub(super) fn texture(size: UVec2, format: TextureFormat) -> Image {
 /// `matte=false`. This is for windows that aren't in front.
 #[allow(clippy::type_complexity)]
 pub fn inherit_matte(
-    changed: Query<(), Or<(Changed<ByoNode>, Changed<ViewProps>)>>,
-    mut objects: Query<(&ByoNode, Option<&ViewProps>, Option<&mut Effects>)>,
+    // Which are different, and all of them
+    mut sets: ParamSet<(
+        Query<(), Or<(Changed<ByoNode>, Added<Effects>)>>,
+        Query<(&ByoNode, Option<&ViewProps>, Option<&mut Effects>)>,
+    )>,
+    views: Query<(Entity, &ViewProps), Changed<ViewProps>>,
+    // Those that say something about it
+    mut own: Local<HashMap<Entity, bool>>,
     roots: Query<(Entity, &ByoNode)>,
 ) {
-    if changed.is_empty() {
+    let mut is_other = !sets.p0().is_empty();
+    for (entity, props) in &views {
+        let old = match props.matte {
+            Some(matte) => own.insert(entity, matte),
+            None => own.remove(&entity),
+        };
+        is_other |= old != props.matte;
+    }
+    if !is_other {
         return;
     }
+    let mut objects = sets.p1();
+    own.retain(|entity, _| objects.contains(*entity));
     let roots = roots.iter().filter(|(_, node)| node.parent.is_none());
     let mut todo: Vec<(Entity, bool)> = roots.map(|(entity, _)| (entity, false)).collect();
     while let Some((entity, inherited)) = todo.pop() {

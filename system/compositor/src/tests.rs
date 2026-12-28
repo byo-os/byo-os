@@ -2670,6 +2670,26 @@ fn value(out: &str, name: &str) -> f32 {
 }
 
 #[test]
+fn carets_do_not_lay_text_out_again() {
+    use crate::style::SpanPart;
+    let mut app = app();
+    let text = "+text a content=\"one two\" spans=\"0-3 font-bold\"";
+    send(&mut app, &format!("+view v {{ {text} }}"));
+    app.update();
+    app.update();
+    let parts = |app: &mut App| {
+        let mut all = app.world_mut().query_filtered::<Entity, With<SpanPart>>();
+        all.iter(app.world()).collect::<Vec<_>>()
+    };
+    let before = parts(&mut app);
+    assert_eq!(before.len(), 1);
+    send(&mut app, "@text a marks=\"3 bg-fg\"");
+    assert_eq!(parts(&mut app), before);
+    send(&mut app, "@text a spans=\"0-3 italic\"");
+    assert_ne!(parts(&mut app), before);
+}
+
+#[test]
 fn moving_in_text() {
     let (mut app, output) = app_with_output();
     send(

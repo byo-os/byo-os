@@ -33,7 +33,7 @@ use byo_kit::text_tools::{OBSERVED, TextTools};
 
 use crate::actions::Actions;
 use crate::edit::{Composition, Step, parse_spans};
-use crate::field::{Field, SearchSign, id_prefix};
+use crate::field::{Field, SearchSign, Unsaved, id_prefix};
 use crate::menu::Menu;
 use crate::speech::Speech;
 use crate::verb::{Keys, Verb};
@@ -1290,12 +1290,13 @@ impl Daemon {
             return Ok(());
         };
         let state = field.state_id();
-        let Some(props) = field.unsaved(id) else {
+        let Some(unsaved) = field.unsaved(id) else {
             return Ok(());
         };
-        Emitter::new(&mut self.out).frame(|em| match props {
-            [] => em.destroy("state", &state),
-            _ => em.upsert("state", &state, props),
+        Emitter::new(&mut self.out).frame(|em| match unsaved {
+            Unsaved::Gone => em.destroy("state", &state),
+            Unsaved::All(props) => em.upsert("state", &state, &props),
+            Unsaved::Some(props) => em.patch("state", &state, &props),
         })
     }
 

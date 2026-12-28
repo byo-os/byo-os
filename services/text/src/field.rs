@@ -63,6 +63,28 @@ struct Paragraph {
     marker: String,
 }
 
+impl Paragraph {
+    /// Whether nobody would see a difference
+    fn looks_like(&self, other: &Self) -> bool {
+        self.number == other.number
+            && self.content == other.content
+            && self.marks == other.marks
+            && self.spans == other.spans
+            && (self.class, self.around) == (other.class, other.around)
+            && self.marker == other.marker
+    }
+}
+
+/// What has to be saved, see [`Field::unsaved`]
+#[derive(Debug, Clone, PartialEq)]
+pub enum Unsaved {
+    All(Vec<Prop>),
+    /// Only these are different. The others are saved already.
+    Some(Vec<Prop>),
+    /// What was saved has to go.
+    Gone,
+}
+
 /// What a seat is doing in the field, besides where it is
 #[derive(Default)]
 pub struct Person {
@@ -226,14 +248,14 @@ impl Field {
 
     /// Props with all that the app doesn't know, if they have changed. Passwords aren't
     /// saved. What was saved has to go if there are none, such as if the text is too long by now.
-    pub fn unsaved(&mut self, id: &str) -> Option<&[Prop]> {
+    pub fn unsaved(&mut self, id: &str) -> Option<Unsaved> {
         if !self.touched {
             return None;
         }
         // It can become a password later.
         if self.is_secret() || self.editor.text().len() > MAX_SAVED {
             let had_some = !std::mem::take(&mut self.saved).is_empty();
-            return had_some.then_some(&[]);
+            return had_some.then_some(Unsaved::Gone);
         }
         let seats = self.seats.iter().filter_map(|name| {
             let seat = self.editor.seats.get(name)?;
@@ -253,10 +275,24 @@ impl Field {
             props.push(Prop::val("spans", spans));
             props.push(Prop::val("paragraphs", paragraphs));
         }
-        (props != self.saved).then(|| {
-            self.saved = props;
-            &self.saved[..]
-        })
+        if props == self.saved {
+            return None;
+        }
+        // Texts can be long, and often only the caret is somewhere else.
+        let has_same_keys = props.len() == self.saved.len()
+            && props
+                .iter()
+                .zip(&self.saved)
+                .all(|(a, b)| a.key() == b.key());
+        let new = match has_same_keys {
+            true => {
+                let pairs = props.iter().zip(&self.saved).filter(|(a, b)| a != b);
+                Unsaved::Some(pairs.map(|(a, _)| a.clone()).collect())
+            }
+            false => Unsaved::All(props.clone()),
+        };
+        self.saved = props;
+        Some(new)
     }
 
     /// The seats that get the focus when the field is new to the compositor, because
@@ -557,6 +593,7 @@ impl Field {
         let mut all = Vec::new();
         let mut start = 0;
         let mut number = 0;
+        let mut walk = self.editor.looks();
         for line in text.split('\n') {
             let end = start + line.len();
             let count = |to: usize| text[start..to].chars().count();
@@ -564,7 +601,7 @@ impl Field {
             let mut marks: Vec<String> = Vec::new();
             let mut spans: Vec<String> = Vec::new();
             let mut looks: Vec<(Range<usize>, String)> = Vec::new();
-            for (part, look) in self.editor.looks(start..end) {
+            for (part, look) in walk.within(start..end) {
                 let class = look_class(&look);
                 if !class.is_empty() {
                     looks.push((count(part.start)..count(part.end), class));
@@ -623,7 +660,7 @@ impl Field {
                     marks.push(format!("{from}-{to} bg-accent/25 rounded-sm"));
                 }
             }
-            let block = self.editor.block(start);
+            let block = walk.at(end).block;
             number = if block == Block::Number {
                 number + 1
             } else {
@@ -756,13 +793,7 @@ impl Field {
             let id = self.text_id(paragraph.number);
             let known = by_number.get(&paragraph.number).copied();
             let known = known.filter(|_| !is_new);
-            let looks = |p: &Paragraph| Paragraph {
-                start: 0,
-                len: 0,
-                composed: Vec::new(),
-                ..p.clone()
-            };
-            if known.is_some_and(|k| looks(k) == looks(paragraph)) {
+            if known.is_some_and(|k| k.looks_like(paragraph)) {
                 // Something new goes next to it.
                 let next = wanted.get(i + 1).is_some_and(|n| !is_known(n.number));
                 let before = i > 0 && !is_known(wanted[i - 1].number);

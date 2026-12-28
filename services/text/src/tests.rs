@@ -359,10 +359,18 @@ fn verbs_do_what_keys_do() {
 #[test]
 fn fields_survive_a_crash() {
     let mut t = Test::new("default-value=ab");
-    t.event("textinput", "text=\"c d\"");
-    let out = t.event("keydown", "key=ArrowLeft mod-shift");
-    let line = out.lines().find(|l| l.contains("+state"));
-    let state = line.expect("nothing saved").trim().to_owned();
+    let line = |out: &str| {
+        let line = out.lines().find(|l| l.contains("@state app_-f-state "));
+        let line = line.expect("nothing saved").trim();
+        line.split_once("-state ").unwrap().1.to_owned()
+    };
+    // Only what is different is sent.
+    let text = line(&t.event("textinput", "text=\"c d\""));
+    has_not(&text, "committed");
+    let text = text.split(" seats=").next().unwrap().to_owned();
+    let seats = line(&t.event("keydown", "key=ArrowLeft mod-shift"));
+    has_not(&seats, "text=");
+    let state = format!("+state app_-f-state for=app:f {text} committed=ab {seats}");
     has(&state, "app_-f-state for=app:f text=\"abc d\"");
 
     let output = Output::default();
@@ -1015,7 +1023,7 @@ fn search_fields_have_a_sign_in_some_themes() {
 #[test]
 fn fields_that_become_passwords_arent_saved() {
     let mut t = Test::new("");
-    has(&t.event("textinput", "text=hunter2"), "+state app_-f-state");
+    has(&t.event("textinput", "text=hunter2"), "@state app_-f-state");
     let out = t.send("?expand 1 app:f kind=text-field purpose=password");
     has(&out, "-state app_-f-state");
     has_not(&t.event("textinput", "text=x"), "+state");
@@ -1025,4 +1033,21 @@ fn fields_that_become_passwords_arent_saved() {
 fn rich_fields_only_say_what_has_changed() {
     let mut t = Test::new("multiline rich value=x");
     has_not(&t.event("blur", ""), "!change");
+}
+
+#[test]
+fn long_texts_with_styles() {
+    let lines: Vec<String> = (0..3000).map(|i| format!("item {i}")).collect();
+    let mut t = Test::new(&format!(
+        "multiline rich value=\"{}\" paragraphs=\"0-3000 bullet\"",
+        lines.join("\\n")
+    ));
+    t.event("textinput", "text=x");
+    let start = std::time::Instant::now();
+    for _ in 0..10 {
+        let out = t.event("keydown", "key=ArrowLeft");
+        assert!(out.len() < 1000, "{out}");
+    }
+    // It was more than two seconds when styles were looked up from the start for each paragraph.
+    assert!(start.elapsed() < std::time::Duration::from_secs(1));
 }

@@ -10,7 +10,7 @@ use std::ops::Range;
 use byo_kit::diff;
 
 use crate::html::{self, Pasted};
-use crate::rich::{self, Block, Look, Run, Runs, clean_link};
+use crate::rich::{self, Block, Look, Run, Runs, Walk, clean_link};
 use unicode_segmentation::{GraphemeCursor, UnicodeSegmentation};
 
 /// How many edits can be undone, by all seats together.
@@ -430,9 +430,9 @@ impl Editor {
         self.runs.at(self.paragraph(at).end).block
     }
 
-    /// How the text in a range looks
-    pub fn looks(&self, range: Range<usize>) -> Vec<(Range<usize>, Look)> {
-        self.runs.within(range)
+    /// How all of it looks, from its start to its end
+    pub fn looks(&self) -> Walk<'_> {
+        self.runs.walk()
     }
 
     pub fn to_html(&self, range: Range<usize>) -> String {
@@ -1288,7 +1288,7 @@ mod tests {
                 7 => e.undo(seat),
                 _ => e.redo(seat),
             }
-            let looks = e.looks(0..e.text.len() + 1);
+            let looks = e.looks().within(0..e.text.len() + 1);
             assert_eq!(looks.last().map(|(r, _)| r.end), Some(e.text.len() + 1));
             for (range, look) in looks {
                 assert!(e.text.is_char_boundary(range.start));
