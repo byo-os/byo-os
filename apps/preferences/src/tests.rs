@@ -335,23 +335,25 @@ fn another_theme_asks_about_other_settings() {
     );
     // All that stays is written at once.
     let out = t.send("!pointerdown 0 style-1");
-    has(
-        &out,
-        ".set s:look theme=a dock-look=dock scroll-bars=overlay",
-    );
-    has_not(&out, "+alert");
-    t.send("@appearance s:look theme=a dock-look=dock scroll-bars=overlay");
+    has(&out, ".set s:look theme=a dock-look=dock");
+    // Scroll bars belong to the look.
+    has_not(&out, "scroll-bars=");
+    has_not(&out, "+app-window match-ask");
+    t.send("@appearance s:look theme=a dock-look=dock scroll-bars=always");
     let out = t.send("!press 1 themes-done");
     has(&out, "-app-window themes-sheet");
     has(
         &out,
-        "+alert match-ask title=\"Match other settings to “Alpha”?\"",
+        "+app-window match-ask title=\"Match other settings to “Alpha”?\"",
     );
-    has(&out, "for dock style and scroll bars.");
-    has(&out, "default=match cancel=keep parent=settings");
+    has(&out, "for dock style.");
+    has(&out, "+view match-picture-keep-desktop ");
+    has(&out, "+view match-picture-match-desktop ");
+    let out = t.send("!resize 0 match-ask-column width=460 height=321");
+    has(&out, "@app-window match-ask height=321");
 
-    let out = t.send("!press 2 match-ask button=customize");
-    has(&out, "-alert match-ask");
+    let out = t.send("!press 2 match-ask-customize");
+    has(&out, "-app-window match-ask");
     has(&out, "+app-window match-sheet");
     has(&out, "+form-row match-dock-look-row");
     has(&out, "note=\"Recommended: Taskbar\"");
@@ -366,7 +368,7 @@ fn another_theme_asks_about_other_settings() {
     has(&out, ".set s:look dock-look=dock");
     let out = t.send("!change 2 match-set-overscroll value=off !press 3 match-all");
     has(&out, ".set s:look overscroll=off");
-    has(&out, ".set s:look ~dock-look ~scroll-bars ~overscroll");
+    has(&out, ".set s:look ~dock-look ~overscroll");
     let out = t.send("!press 4 match-done");
     has(&out, "-app-window match-sheet");
 
@@ -385,12 +387,14 @@ fn another_theme_asks_about_other_settings() {
 #[test]
 fn a_question_without_an_answer() {
     let mut t = Test::with_settings();
-    t.send("+desktop-theme s:theme-a theme=a name=Alpha scroll-bars=always");
+    t.send("+desktop-theme s:theme-a theme=a name=Alpha dock-look=taskbar");
     t.send("!press 0 theme-change !pointerdown 0 style-1");
-    t.send("@appearance s:look theme=a scroll-bars=overlay");
-    has(&t.send("!press 1 themes-done"), "+alert match-ask");
-    let out = t.send("!press 2 match-ask button=keep");
-    has(&out, "-alert match-ask");
+    t.send("@appearance s:look theme=a dock-look=dock");
+    has(&t.send("!press 1 themes-done"), "+app-window match-ask");
+    let out = t.send("!keydown 0 match-ask-body key=Enter repeat");
+    has_not(&out, "-app-window");
+    let out = t.send("!keydown 1 match-ask-body key=Escape");
+    has(&out, "-app-window match-ask");
     has_not(&out, ".set ");
     // The sheet can be opened at any time.
     let out = t.send("!press 3 theme-match");
@@ -400,7 +404,7 @@ fn a_question_without_an_answer() {
     // With the same theme, there is nothing to ask.
     t.send("!press 4 theme-change !pointerdown 1 style-0");
     let out = t.send("!pointerdown 2 style-1 !press 5 themes-done");
-    has_not(&out, "+alert");
+    has_not(&out, "+app-window match-ask");
 }
 
 #[test]

@@ -1,17 +1,17 @@
 //! Themes also have an opinion about how things work, such as where the menus of apps are. Another theme never changes
-//! that by itself: what counted before is written into the settings together with the new theme, and people are asked
+//! that by itself, except for what belongs to the look, see [`OF_LOOK`]: what counted before is written into the settings together with the new theme, and people are asked
 //! once. In the sheet for that, all of these settings are in one place.
 //!
 //! The settings themselves are in the domain `appearance`. What nobody has chosen there is as the theme says.
 
 use byo::Prop;
-use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
-use byo_kit::props::get;
+use byo_kit::props::{get, has};
 
 use crate::devices;
 use crate::looks::{self, MADE, Made};
+use crate::mini;
 use crate::parts::{button, card, select_as_wide, wide_row};
 use crate::settings::Settings;
 use crate::themes::STANDARD;
@@ -62,7 +62,7 @@ static DESKTOP: [Made; 9] = [
         ],
     ),
     (
-        "menu-bar",
+        MENU_BAR,
         "App menus",
         &[
             ("global", "Top of screen"),
@@ -80,7 +80,7 @@ static DESKTOP: [Made; 9] = [
         ],
     ),
     (
-        "panel-look",
+        PANEL_LOOK,
         "Clock and menu bar icons",
         &[
             ("bar", "In the menu bar"),
@@ -137,13 +137,22 @@ pub const BUTTONS: &str = "window-buttons";
 pub const DOCK_LOOK: &str = "dock-look";
 pub const DOCK_SIDE: &str = "dock-side";
 pub const LAUNCHER_LOOK: &str = "launcher-look";
-const DESKTOP_LOOK: &str = "desktop-look";
+pub const DESKTOP_LOOK: &str = "desktop-look";
+pub const MENU_BAR: &str = "menu-bar";
+pub const PANEL_LOOK: &str = "panel-look";
 const ICONS: &str = "icon-theme";
 pub const APP_ACCENTS: &str = "app-accents";
 pub const SYMBOLS: &str = "symbol-theme";
 
+/// These always come with a theme, unless someone has chosen something themselves: nothing is in another place then,
+/// and windows of one theme with the dialogs or scroll bars of another look like a mistake.
+const OF_LOOK: [&str; 4] = ["sheet-look", "titlebars", "scroll-bars", "window-animation"];
+
 const SHEET: &str = "match-sheet";
 const ASK: &str = "match-ask";
+
+/// The window of the question: two pictures next to each other, and how high it is until that is known
+const QUESTION: (f64, f64) = (460.0, 300.0);
 
 /// How large the sheet is at most
 const SIZE: (f64, f64) = (640.0, 600.0);
@@ -325,6 +334,7 @@ impl Before {
         let mut props = Vec::new();
         for (key, own, counted) in &self.all {
             let stays = is_back
+                || OF_LOOK.contains(key)
                 || *counted == unset(key, theme, settings)
                 || !can_have(key, counted, theme);
             let wanted = match stays {
@@ -411,15 +421,57 @@ impl Matching {
             return;
         }
         self.stage = Stage::Asking;
-        Alert::new(&format!("Match other settings to “{}”?", name(theme)))
-            .text(&describe(&different))
-            .button("match", "Match Theme")
-            .button("customize", "Customize…")
-            .button("keep", "Keep Current Settings")
-            .with("default", "match")
-            .with("cancel", "keep")
-            .parent("settings")
-            .put(ASK, page);
+        let title = format!("Match other settings to “{}”?", name(theme));
+        // Like an `alert`, which can't have pictures.
+        let window = [
+            val("title", title.as_str()),
+            flag("heading"),
+            flag("fixed"),
+            val("app-id", crate::APP),
+            val("parent", "settings"),
+            flag("sheet"),
+            flag("modal"),
+            val("width", QUESTION.0.to_string()),
+            val("height", QUESTION.1.to_string()),
+        ];
+        page.put_with("app-window", ASK, &window, |page| {
+            let class = "w-full h-full flex-col skin-alert rounded-concentric overflow-clip";
+            let body = [
+                val("class", class),
+                val("events", "keydown"),
+                flag("focusable"),
+                flag("autofocus"),
+            ];
+            let column = [
+                val("class", "w-full shrink-0 flex-col gap-4 p-dialog"),
+                val("events", "resize"),
+            ];
+            page.put_with("view", "match-ask-body", &body, |page| {
+                page.put_with("view", "match-ask-column", &column, |page| {
+                    page.view("match-ask-words", "w-full flex-col gap-2", |page| {
+                        let class = "text-base font-semibold text-fg break-words";
+                        page.text("match-ask-title", &title, class);
+                        let class = "text-sm text-fg-muted break-words";
+                        page.text("match-ask-text", &describe(&different), class);
+                    });
+                    // There, they would be the same.
+                    if devices::has_desktop() {
+                        pictures(theme, settings, page);
+                    }
+                    let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
+                    page.view("match-ask-buttons", class, |page| {
+                        for (name, label, variant) in [
+                            ("customize", "Customize…", "default"),
+                            ("keep", KEEP, "default"),
+                            ("match", MATCH, "primary"),
+                        ] {
+                            let props = [val("label", label), val("variant", variant)];
+                            page.put("button", &format!("match-ask-{name}"), &props);
+                        }
+                    });
+                });
+            });
+        });
     }
 
     /// The window has gone, and everything with it. What was there before stays.
@@ -522,16 +574,26 @@ impl Matching {
             }
         };
         match (&self.stage, kind, id) {
-            (Stage::Asking, "press", ASK) => {
-                page.remove("alert", ASK);
-                match Answer::of(props).button {
+            (Stage::Asking, "resize", "match-ask-column") => {
+                // It is as high as what is in it.
+                let size = val("height", get(props, "height")?);
+                page.patch("app-window", ASK, &[size]);
+            }
+            (Stage::Asking, "activate", ASK) => {
+                let seat = get(props, "seat").unwrap_or_default();
+                page.focus("match-ask-body", seat);
+            }
+            (Stage::Asking, _, _) => {
+                match answer((kind, id), props)? {
                     "match" => match_all(),
                     "customize" => {
+                        page.remove("app-window", ASK);
                         self.open(theme, width, settings, &mut page);
                         return Some((edits, page));
                     }
                     _ => {}
                 }
+                page.remove("app-window", ASK);
                 self.forget();
             }
             (Stage::Closed, "press", "theme-match") => {
@@ -570,6 +632,46 @@ impl Matching {
         }
         Some((edits, page))
     }
+}
+
+/// What someone has answered, if they have
+fn answer<'a>((kind, id): (&str, &'a str), props: &[Prop]) -> Option<&'a str> {
+    match (kind, id) {
+        ("close", ASK) => Some("keep"),
+        ("press", id) => id.strip_prefix("match-ask-"),
+        ("pointerdown", id) => id.strip_prefix("match-picture-"),
+        ("keydown", "match-ask-body") => match get(props, "key")? {
+            // It can still be held from what was before this.
+            "Enter" if !has(props, "repeat") => Some("match"),
+            "Escape" => Some("keep"),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+const KEEP: &str = "Keep Current Settings";
+const MATCH: &str = "Match Theme";
+
+/// What the desktop is like with either answer. They can be pressed, too.
+fn pictures(theme: Theme, settings: &Settings, page: &mut Page) {
+    let class = "w-full flex-row flex-wrap justify-between gap-3";
+    page.view("match-ask-pictures", class, |page| {
+        for (answer, label) in [("keep", KEEP), ("match", MATCH)] {
+            let id = format!("match-picture-{answer}");
+            page.press(&id, "flex-col items-center gap-1.5", |page| {
+                let value = |key: &str| {
+                    let value = match answer == "match" && is_shown(key, theme, settings) {
+                        true => recommended(key, theme),
+                        false => effective(key, theme, settings),
+                    };
+                    value.to_owned()
+                };
+                mini::desktop(&format!("{id}-desktop"), theme, value, page);
+                page.text(&format!("{id}-label"), label, "text-xs text-fg");
+            });
+        }
+    });
 }
 
 /// What the question is about. A few names are enough, as Customize shows all of them.
@@ -661,7 +763,8 @@ mod tests {
 
     /// Everything that people see
     fn now(theme: Theme, settings: &Settings) -> Vec<String> {
-        let all = keys(theme, settings).map(|key| effective(key, theme, settings).to_owned());
+        let all = keys(theme, settings).filter(|key| !OF_LOOK.contains(key));
+        let all = all.map(|key| effective(key, theme, settings).to_owned());
         all.collect()
     }
 
@@ -673,8 +776,9 @@ mod tests {
         let before = now(None, &settings);
         matching.begin(None, &settings);
         let props = matching.choose(Some(&classic), &settings);
-        assert!(props.contains(&val("scroll-bars", "overlay")), "{props:?}");
         assert!(props.contains(&val(DOCK_LOOK, "dock")), "{props:?}");
+        // That belongs to the look.
+        assert!(!props.iter().any(|p| p.key() == "scroll-bars"), "{props:?}");
         assert!(!props.iter().any(|p| p.key() == "overscroll"), "{props:?}");
         settings.note("appearance", &props);
         assert_eq!(now(Some(&classic), &settings), before);
@@ -700,9 +804,9 @@ mod tests {
             let mut page = Page::new(());
             matching.ask(theme, settings, &mut page);
             let text = String::from_utf8(page.commands).unwrap();
-            assert!(text.contains("+alert match-ask"), "{text}");
-            let props = [val("button", button)];
-            let event = matching.event(("press", ASK), &props, theme, 800.0, settings);
+            assert!(text.contains("+app-window match-ask"), "{text}");
+            let button = format!("match-ask-{button}");
+            let event = matching.event(("press", &button), &[], theme, 800.0, settings);
             let (edits, _) = event.unwrap();
             settings.note("appearance", &edits.look);
         }
@@ -724,6 +828,19 @@ mod tests {
         answer(&mut matching, &mut settings, Some(&vintage), "keep");
         assert_eq!(effective(DOCK_LOOK, Some(&vintage), &settings), "taskbar");
         assert_eq!(different(Some(&vintage), &settings), [DOCK_LOOK, BUTTONS]);
+    }
+
+    #[test]
+    fn scroll_bars_that_someone_has_chosen_stay() {
+        let mut settings = Settings::default();
+        settings.note("appearance", &[val("scroll-bars", "overlay")]);
+        let (mut matching, classic) = (Matching::default(), classic());
+        matching.begin(None, &settings);
+        let props = matching.choose(Some(&classic), &settings);
+        settings.note("appearance", &props);
+        let theme = Some(&*classic);
+        assert_eq!(effective("scroll-bars", theme, &settings), "overlay");
+        assert!(different(theme, &settings).contains(&"scroll-bars"));
     }
 
     #[test]

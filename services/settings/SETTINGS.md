@@ -204,9 +204,12 @@ menus somewhere else only because they like other colors. So the app Settings (`
 that change by itself:
 
 - For each of the settings above, it shows what counts now. There is no value for “as the theme says”.
-- When someone chooses another theme, it writes what would be different into the domain `appearance`, in the same `.set` as the
-  theme, so nobody sees anything else in between: `.set settings:look theme=redmond-classic dock-look=dock scroll-bars=overlay`.
-- When they are done, it asks once, if the theme recommends something else than what counts. What a theme doesn't say, it
+- Dialogs, title bars, scroll bars and window animations (`sheet-look`, `titlebars`, `scroll-bars` and `window-animation`) belong to the look. They
+  change with the theme, unless someone has chosen something themselves.
+- For the others, when someone chooses another theme, it writes what would be different into the domain `appearance`, in the same `.set` as the
+  theme, so nobody sees anything else in between: `.set settings:look theme=redmond-classic dock-look=dock menu-bar=global`.
+- When they are done, it asks once, if the theme recommends something else than what counts, with a small
+  picture of the desktop for both answers. These are drawn (`mini.rs`), so they have the colors and settings that there are now. What a theme doesn't say, it
   recommends as it is without one. “Match Theme” removes these keys again, “Customize…” shows all of them in one sheet, and
   “Keep Current Settings” leaves everything as it is. So does closing Settings without an answer.
 - `position` and `style` in the domain `dock` count more than `dock-side` and `dock-look`, and `style` in `launcher` more than `launcher-look`. Matching removes them, too.

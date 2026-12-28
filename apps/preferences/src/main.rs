@@ -15,6 +15,7 @@ mod home;
 mod keys;
 mod looks;
 mod matching;
+mod mini;
 mod networks;
 mod others;
 mod pages;

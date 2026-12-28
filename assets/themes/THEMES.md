@@ -124,7 +124,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 
 `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
 `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look`, `icon-theme`, `symbol-theme` and `app-accents` are only what the theme recommends. If people choose it in Settings,
-these stay as they were, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
+these stay as they were, except for `sheet-look`, `titlebars`, `scroll-bars` and `window-animation`, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
 So a theme has to look right without them, too, such as with a dock instead of a taskbar. All others belong to the look, and always count.
 
 | Key | Values |
