@@ -61,10 +61,10 @@ fn lines(path: &Path) -> Vec<Value> {
     let Ok(file) = File::open(path) else {
         return Vec::new();
     };
-    // The last one may be cut off, if the computer was.
-    let lines = BufReader::new(file).lines().map_while(Result::ok);
+    // One can be cut off anywhere, if the computer was.
+    let lines = BufReader::new(file).split(b'\n').map_while(Result::ok);
     lines
-        .filter_map(|line| serde_json::from_str(&line).ok())
+        .filter_map(|line| serde_json::from_slice(&line).ok())
         .collect()
 }
 
@@ -345,6 +345,14 @@ fn line(page: &Visited) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_damaged_line_is_skipped() {
+        let path = std::env::temp_dir().join(format!("byo-lines-{}", std::process::id()));
+        std::fs::write(&path, b"{\"a\":1}\n{\"b\":\"\xc3\n{\"c\":3}\n").unwrap();
+        assert_eq!(lines(&path).len(), 2);
+        std::fs::remove_file(path).unwrap();
+    }
 
     #[test]
     fn it_is_there_the_next_time() {

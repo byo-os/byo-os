@@ -161,6 +161,11 @@ impl Settings {
         self.cards.iter().flat_map(|c| c.settings)
     }
 
+    /// Whether `byo-settings` has said something about all of them
+    pub fn is_known(&self) -> bool {
+        self.all().all(|s| self.known.contains(&s.key))
+    }
+
     fn find(&self, key: &str) -> Option<&'static Setting> {
         self.all().find(|s| s.key == key)
     }

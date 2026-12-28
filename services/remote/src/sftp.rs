@@ -262,11 +262,20 @@ impl Sftp {
     /// Of the thing itself, or with `follow` of what a link leads to
     pub fn facts(&self, path: &str, follow: bool) -> Result<Facts> {
         let kind = if follow { STAT } else { LSTAT };
-        let answer = self.call(kind, &with_text(path.as_bytes()))?;
-        match answer.kind {
-            ATTRS => Fields(&answer.data).facts(),
-            _ => Err(refused(&answer)),
-        }
+        facts_of(&self.call(kind, &with_text(path.as_bytes()))?)
+    }
+
+    /// What many links lead to. They are asked for together, as each answer can take a while.
+    pub fn follow_all(&self, paths: &[String]) -> Vec<Result<Facts>> {
+        let asked = paths
+            .iter()
+            .map(|p| self.ask(STAT, &with_text(p.as_bytes())));
+        let asked: Vec<_> = asked.collect();
+        let answers = asked.into_iter().map(|answer| {
+            let answer = answer?.recv().map_err(|_| Trouble::Offline)?;
+            facts_of(&answer)
+        });
+        answers.collect()
     }
 
     pub fn make_folder(&self, path: &str) -> Result {
@@ -409,7 +418,9 @@ impl Sftp {
         }
         let handle = self.open(path, FOR_NEW)?;
         let result = self.write_open(from, &handle, tell);
-        self.close(&handle);
+        // Some disks only say now that they are full.
+        let closed = self.call(CLOSE, &with_text(&handle));
+        let result = result.and(closed.and_then(|a| done(&a)));
         if result.is_err() {
             let _ = self.remove_file(path);
         }
@@ -491,6 +502,13 @@ fn refused(packet: &Packet) -> Trouble {
             let text = fields.text().unwrap_or_default();
             Trouble::Failed(String::from_utf8_lossy(text).into_owned())
         }
+    }
+}
+
+fn facts_of(answer: &Packet) -> Result<Facts> {
+    match answer.kind {
+        ATTRS => Fields(&answer.data).facts(),
+        _ => Err(refused(answer)),
     }
 }
 

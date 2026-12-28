@@ -133,6 +133,8 @@ struct App {
     titles: HashMap<u64, PathBuf>,
     /// By the ID of the `clipboard` or `drag`
     given: HashMap<String, PathBuf>,
+    /// Begin to record as soon as the settings are there.
+    records: bool,
     clip: Option<String>,
     width: f64,
     wave_width: f64,
@@ -177,6 +179,7 @@ impl App {
             exports: Vec::new(),
             titles: HashMap::new(),
             given: HashMap::new(),
+            records: false,
             clip: None,
             width: 0.0,
             wave_width: 0.0,
@@ -433,6 +436,9 @@ impl App {
                     old.clone_from(&new);
                 }
                 self.history.moved(&path, &new);
+                for given in self.given.values_mut().filter(|p| **p == path) {
+                    given.clone_from(&new);
+                }
                 self.reload();
                 if self.chosen.as_ref() == Some(&path) {
                     self.choose(Some(new));
@@ -821,6 +827,10 @@ impl App {
             Heard::Window => return true,
             Heard::Changed { key, .. } => {
                 self.set(key);
+                // Only now it is known where to, and from which microphone.
+                if self.settings.is_known() && std::mem::take(&mut self.records) {
+                    self.record();
+                }
                 return true;
             }
         }
@@ -1110,9 +1120,7 @@ fn main() {
         let _ = commands.send(Input::Gone);
     });
     app.open();
-    if std::env::args().any(|a| a == "--record") {
-        app.record();
-    }
+    app.records = std::env::args().any(|a| a == "--record");
     if std::env::args().any(|a| a == "--settings") {
         app.act("settings", "");
     }

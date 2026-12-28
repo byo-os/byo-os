@@ -874,6 +874,14 @@ impl Terminal {
     }
 
     fn ask_for_output(&mut self, id: u64) {
+        // Two answers would both be drawn.
+        if self
+            .asked
+            .values()
+            .any(|a| matches!(a, Asked::Output(o) if *o == id))
+        {
+            return;
+        }
         let Some(session) = self.sessions.get(&id) else {
             return;
         };

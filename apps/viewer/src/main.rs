@@ -1231,6 +1231,15 @@ impl Viewer {
 
     /// Do something that ends what is there, but ask first if marks would be lost.
     fn leave(&mut self, n: u64, after: After) {
+        let round = self.windows.get(&n).map(|w| w.round);
+        let mut saving = self.saving.values_mut();
+        if let Some(saving) = saving.find(|s| s.n == n && Some(s.round) == round)
+            && matches!(saving.then, Then::Go(_))
+        {
+            // They are just being saved.
+            saving.then = Then::Go(after);
+            return;
+        }
         match self.windows.get(&n).is_some_and(|w| w.marks.is_changed()) {
             true => self.open_dialog(n, Dialog::Ask(Question::Unsaved(after))),
             false => self.go_on(n, after),

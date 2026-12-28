@@ -368,9 +368,18 @@ impl Browser {
         }
     }
 
+    /// Nothing is closed after all.
+    fn stay(&mut self) {
+        self.is_quitting = false;
+        for (_, window) in &mut self.windows {
+            window.is_closing = false;
+        }
+    }
+
     /// The hub has ended, which shouldn't happen. Everything is loaded again, unless that is why.
     pub fn lost(&mut self) {
         self.engine = None;
+        self.stay();
         self.pressed.clear();
         for t in self.tabs.keys().copied().collect::<Vec<_>>() {
             self.end_swipe(t);
@@ -2056,14 +2065,12 @@ impl Browser {
             .map(|(i, (_, value, _))| typed.get(&i).cloned().unwrap_or(value));
         let fields: Vec<String> = fields.collect();
         match (&ask, button) {
-            (Ask::Crashed, "yes") => self.view(t, "view_reload", record! { bypass_cache: "No" }),
-            (Ask::Crashed, _) => return self.drop_tab(t),
-            (Ask::Leave(_), "no") => {
-                self.is_quitting = false;
-                for (_, window) in &mut self.windows {
-                    window.is_closing = false;
-                }
+            (Ask::Crashed, "yes") => {
+                self.stay();
+                self.view(t, "view_reload", record! { bypass_cache: "No" });
             }
+            (Ask::Crashed, _) => return self.drop_tab(t),
+            (Ask::Leave(_), "no") => self.stay(),
             _ => {}
         }
         if let Some((name, values)) = ask.answer(button, &fields) {

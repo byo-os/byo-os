@@ -331,20 +331,20 @@ impl Source {
     fn list(&self, place: &str) -> Result<Vec<Prop>> {
         let (sftp, path) = self.find(place)?;
         let mut entries = String::new();
-        for (name, facts) in sftp.list(&path)? {
-            // There is no other way to say these.
-            if !is_name(&name) {
-                continue;
-            }
-            let mut facts = facts;
-            let mut what = letter(facts.kind);
-            // People want to go into links to folders.
-            if facts.kind == Kind::Link
-                && let Ok(there) = sftp.facts(&place::join(&path, &name), true)
-            {
-                facts = there;
-                what = letter(there.kind);
-            }
+        let mut all = sftp.list(&path)?;
+        // There is no other way to say others.
+        all.retain(|(name, _)| is_name(name));
+        // People want to go into links to folders.
+        let links = all.iter().filter(|(_, f)| f.kind == Kind::Link);
+        let links: Vec<_> = links.map(|(name, _)| place::join(&path, name)).collect();
+        let mut led_to = sftp.follow_all(&links).into_iter();
+        for (name, facts) in all {
+            let there = match facts.kind {
+                Kind::Link => led_to.next().and_then(Result::ok),
+                _ => None,
+            };
+            let facts = there.unwrap_or(facts);
+            let what = letter(facts.kind);
             let text = |n: Option<u64>| n.map_or("-".to_owned(), |n| n.to_string());
             let (size, time) = (text(facts.size), text(facts.time));
             let name = uri::encode(name.as_bytes());

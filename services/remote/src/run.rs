@@ -32,6 +32,8 @@ const KEPT: usize = 32 * 1024 * 1024;
 /// If the connection ends so soon and so often, something else is wrong.
 const SOON: Duration = Duration::from_secs(10);
 const OFTEN: u32 = 4;
+/// How long to wait then, if the app was there before
+const PAUSE: Duration = Duration::from_secs(5);
 
 /// How long the app has to hear that it should end
 const GOODBYE: Duration = Duration::from_secs(2);
@@ -155,6 +157,11 @@ impl Runner {
                 last
             };
             times += 1;
+            if times > OFTEN && *lock(&self.has_started) && matches!(self.way, Way::Link(_)) {
+                // It still runs there. The other computer may only have too many connections for a moment.
+                thread::sleep(PAUSE);
+                times = 1;
+            }
             let end = match times > OFTEN {
                 true => End::Gone("the connection ends at once".into()),
                 false => self.connect(&address, &control),
