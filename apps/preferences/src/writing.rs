@@ -3,11 +3,12 @@
 use std::collections::BTreeMap;
 
 use byo::{Command, Prop};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
 use crate::parts::{button, card, card_with_note, row, select, wide_row, with_own};
+use crate::undo::Value;
 
 pub const NAME: &str = "writing";
 pub const OBSERVED: &str = "writing-tools";
@@ -79,6 +80,8 @@ struct Model {
 enum Models {
     /// Nobody has said yet which there are.
     Unknown,
+    /// An agent has to start first, so that can take a while.
+    Asked,
     /// Someone has to agree first, as the agent has to be started for it.
     NotAllowed,
     Failed(String),
@@ -149,6 +152,16 @@ impl Writing {
         self.values.get(key).map_or("", String::as_str)
     }
 
+    /// The IDs of the settings, and what they are now, without what people have allowed
+    pub fn values(&self) -> Vec<(String, Value)> {
+        let keys = KEYS.iter().filter(|(key, _)| *key != "allowed");
+        let all = keys.map(|(key, _)| {
+            let kind = if is_list(key) { "list" } else { "string" };
+            (format!("write-{key}"), Value::of_kind(self.get(key), kind))
+        });
+        all.collect()
+    }
+
     fn set(&mut self, key: &'static str, value: String, out: &SharedOut) {
         let kind = if is_list(key) { "list" } else { "string" };
         let props = [val("value", &*value), val("type", kind)];
@@ -175,6 +188,9 @@ impl Writing {
         if provider != "off" {
             self.ask("models", &[val("provider", provider)], out);
             self.asked = self.next;
+            if self.place.is_some() {
+                self.models = Models::Asked;
+            }
         }
     }
 
@@ -214,8 +230,10 @@ impl Writing {
                     }
                 };
             }
-            // Someone has agreed.
-            "allow" if error.is_none() => self.ask_for_models(out),
+            // Someone has agreed. If the setting has said so already, it is asked.
+            "allow" if error.is_none() && matches!(self.models, Models::NotAllowed) => {
+                self.ask_for_models(out);
+            }
             _ => {}
         }
     }
@@ -294,6 +312,8 @@ impl Writing {
         let chosen = self.get("model");
         let note = match &self.models {
             Models::Failed(why) => why.as_str(),
+            Models::Asked => "Looking for models…",
+            Models::There(all) if all.is_empty() => "This provider lists no models to choose from",
             Models::NotAllowed => "To choose a model, allow this provider to receive text first",
             _ => "",
         };
@@ -316,6 +336,9 @@ impl Writing {
             let value = if chosen.is_empty() { AUTO } else { chosen };
             let options = with_own(&options, value, || value.to_owned());
             select("writing-model", &options, value, page);
+            if matches!(self.models, Models::Asked) {
+                page.patch("select", "writing-model", &[flag("disabled")]);
+            }
         });
         // Those of the first one, if someone has left it to us
         let model = all.iter().find(|m| m.id == chosen);
@@ -424,6 +447,11 @@ impl Writing {
             };
             let old = self.values.insert(*key, value.to_owned());
             if *key == "provider" && old.as_deref() != Some(value) && self.providers.is_some() {
+                self.ask_for_models(out);
+            }
+            // Someone has agreed elsewhere, such as when they have used the tools.
+            let is_waiting = matches!(self.models, Models::NotAllowed);
+            if *key == "allowed" && is_waiting && old.as_deref() != Some(value) {
                 self.ask_for_models(out);
             }
             return true;

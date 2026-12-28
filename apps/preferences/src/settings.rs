@@ -2,13 +2,20 @@
 //!
 //! Controls that only change one of them have its name in their ID, and nothing else to say: `opt-dock-autohide`
 //! is a switch or menu for `autohide` in the domain `dock`, and `pick-dock-position-left` a picture for one value.
+//!
+//! All that people change here can be undone, so whatever is changed in another way has to be told, see [`Settings::note`].
+
+use std::collections::BTreeMap;
+use std::time::Instant;
 
 use byo::Prop;
 use byo_kit::out::{SharedOut, val};
-use byo_kit::props::get;
+use byo_kit::props::{get, has};
+
+use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 94] = [
+const KEYS: [(&str, &str, &str); 115] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -18,6 +25,28 @@ const KEYS: [(&str, &str, &str); 94] = [
     ("appearance", "window-buttons", ""),
     ("appearance", "menu-bar", ""),
     ("appearance", "menu-bar-style", ""),
+    ("appearance", "panel-look", ""),
+    ("appearance", "dock-look", ""),
+    ("appearance", "dock-side", ""),
+    ("appearance", "sheet-look", ""),
+    ("appearance", "scroll-bar-side", ""),
+    ("appearance", "desktop-look", ""),
+    // These are changed with that object. They are here to know what they were.
+    ("appearance", "theme", ""),
+    ("appearance", "theme-accent", ""),
+    ("appearance", "accent", ""),
+    ("appearance", "color-scheme", ""),
+    ("appearance", "text-scale", ""),
+    ("appearance", "icon-theme", ""),
+    ("appearance", "contrast", ""),
+    ("appearance", "reduced-motion", ""),
+    ("appearance", "pointer-size", ""),
+    ("appearance", "pointer-color", ""),
+    ("appearance", "pointer-shake", ""),
+    ("appearance", "pointer-theme", ""),
+    ("keys", "style", ""),
+    ("keys", "text-editing", ""),
+    ("keys", "keyboard-navigation", ""),
     ("appearance", "device", "auto"),
     ("desktop", "wallpaper", ""),
     ("desktop", "wallpaper-dark", ""),
@@ -110,12 +139,42 @@ const KEYS: [(&str, &str, &str); 94] = [
     ("clipboard", "share-with-host", "true"),
 ];
 
-/// What they are now, in the order of [`KEYS`]
-pub struct Settings([String; KEYS.len()]);
+pub struct Settings {
+    /// What they are now, in the order of [`KEYS`]
+    values: [String; KEYS.len()],
+    /// What is in the file, or `None` if there is nothing
+    own: [Option<Value>; KEYS.len()],
+    /// The same for those that depend on which themes there are, by their domain and key
+    of_themes: BTreeMap<String, Option<Value>>,
+    /// What was changed since the last step
+    changes: Vec<Change>,
+    /// The step that these belong to, if it isn't one of its own
+    pub group: Option<u32>,
+    undo: Undo,
+    started: Instant,
+}
 
 impl Default for Settings {
     fn default() -> Self {
-        Self(KEYS.map(|(.., default)| default.to_owned()))
+        Self {
+            values: KEYS.map(|(.., default)| default.to_owned()),
+            own: std::array::from_fn(|_| None),
+            of_themes: BTreeMap::new(),
+            changes: Vec::new(),
+            group: None,
+            undo: Undo::default(),
+            started: Instant::now(),
+        }
+    }
+}
+
+/// The type that `byo-settings` gives to the value of a prop
+fn guess(text: &str) -> &'static str {
+    match text {
+        "true" | "false" => "bool",
+        _ if text.parse::<f64>().is_ok_and(f64::is_finite) => "number",
+        _ if text.contains('\n') => "list",
+        _ => "string",
     }
 }
 
@@ -147,12 +206,18 @@ impl Settings {
 
     /// The value of one, by its domain and key, such as `dock-position`
     pub fn get(&self, name: &str) -> &str {
-        position(name).map_or("", |i| self.0[i].as_str())
+        position(name).map_or("", |i| self.values[i].as_str())
+    }
+
+    /// What someone has chosen, if anything. Some have a word in the file for that nobody has.
+    pub fn chosen(&self, name: &str) -> Option<&str> {
+        let own = self.own[position(name)?].as_ref()?;
+        Some(own.text.as_str()).filter(|v| !matches!(*v, "" | "usual" | "theme"))
     }
 
     /// Whether it is on. What makes no sense is as it is by default.
     pub fn is(&self, name: &str) -> bool {
-        match position(name).map(|i| (KEYS[i].2, self.0[i].as_str())) {
+        match position(name).map(|i| (KEYS[i].2, self.values[i].as_str())) {
             Some(("true", value)) => value != "false",
             Some((_, value)) => value == "true",
             None => false,
@@ -161,8 +226,8 @@ impl Settings {
 
     /// Change one. Nobody tells us about that again, unless it doesn't work.
     pub fn set(&mut self, name: &str, value: &str, out: &SharedOut) {
-        if let Some(i) = position(name) {
-            value.clone_into(&mut self.0[i]);
+        if position(name).is_some() {
+            self.change(name, Some(Value::new(value)));
             let id = format!("set-{name}");
             out.batch(|em| em.message("set", &id, &[val("value", value)]));
         }
@@ -170,8 +235,8 @@ impl Settings {
 
     /// Have one as it is by default again, without anything in the file.
     pub fn unset(&mut self, name: &str, out: &SharedOut) {
-        if let Some(i) = position(name) {
-            KEYS[i].2.clone_into(&mut self.0[i]);
+        if position(name).is_some() {
+            self.change(name, None);
             let id = format!("set-{name}");
             out.batch(|em| em.message("unset", &id, &[] as &[Prop]));
         }
@@ -179,12 +244,128 @@ impl Settings {
 
     /// Change one that is a list.
     pub fn set_list(&mut self, name: &str, value: &[String], out: &SharedOut) {
-        if let Some(i) = position(name) {
-            self.0[i] = value.join("\n");
+        if position(name).is_some() {
+            let value = value.join("\n");
+            self.change(name, Some(Value::of_kind(&value, "list")));
             let id = format!("set-{name}");
-            let props = [val("value", self.0[i].as_str()), val("type", "list")];
+            let props = [val("value", value), val("type", "list")];
             out.batch(|em| em.message("set", &id, &props));
         }
+    }
+
+    // -- Undoing it ------------------------------------------------------------------------------
+
+    /// Ask for one that is only there for a theme.
+    pub fn follow(&mut self, domain: &str, key: &str, out: &SharedOut) {
+        let name = format!("{domain}-{key}");
+        if self.of_themes.contains_key(&name) {
+            return;
+        }
+        let props = [val("domain", domain), val("key", key)];
+        out.batch(|em| em.upsert("setting", &format!("set-{name}"), &props));
+        self.of_themes.insert(name, None);
+    }
+
+    /// Have a value in here. Returns what it was before.
+    fn put(&mut self, name: &str, new: Option<Value>) -> Option<Value> {
+        let Some(i) = position(name) else {
+            let old = self.of_themes.get_mut(name)?;
+            return std::mem::replace(old, new);
+        };
+        let text = new.as_ref().map_or(KEYS[i].2, |v| v.text.as_str());
+        text.clone_into(&mut self.values[i]);
+        std::mem::replace(&mut self.own[i], new)
+    }
+
+    /// Someone changes one here.
+    fn change(&mut self, name: &str, new: Option<Value>) {
+        if position(name).is_none() && !self.of_themes.contains_key(name) {
+            return;
+        }
+        let old = self.put(name, new.clone());
+        self.note_change(format!("set-{name}"), old, new);
+    }
+
+    /// Someone has changed a `setting` object that isn't here.
+    pub fn note_change(&mut self, id: String, old: Option<Value>, new: Option<Value>) {
+        if !is_same(old.as_ref(), new.as_ref()) {
+            self.changes.push(Change { id, old, new });
+        }
+    }
+
+    /// Someone changes these props of the object for a whole domain.
+    pub fn note(&mut self, domain: &str, props: &[Prop]) {
+        for prop in props {
+            let new = match prop {
+                Prop::Value { value, .. } => Some(Value::of_kind(value, guess(value))),
+                Prop::Boolean { .. } => Some(Value::of_kind("true", "bool")),
+                Prop::Remove { .. } => None,
+            };
+            self.change(&format!("{domain}-{}", prop.key()), new);
+        }
+    }
+
+    /// All that was changed since the last time is one step now.
+    pub fn finish_step(&mut self) {
+        let changes = std::mem::take(&mut self.changes);
+        let group = self.group.take();
+        self.undo.push(changes, group, self.started.elapsed());
+    }
+
+    /// What is in the file, for the ID of a `setting` object. `others` knows it for those that aren't here.
+    fn now(&self, id: &str, others: &dyn Fn(&str) -> Option<Value>) -> Option<Value> {
+        let Some(name) = id.strip_prefix("set-") else {
+            return others(id);
+        };
+        match position(name) {
+            Some(i) => self.own[i].clone(),
+            None => self.of_themes.get(name)?.clone(),
+        }
+    }
+
+    /// What can be undone or redone, for the menu
+    pub fn next_step(
+        &self,
+        is_undo: bool,
+        others: &dyn Fn(&str) -> Option<Value>,
+    ) -> Option<&'static str> {
+        self.undo.name(is_undo, &|id| self.now(id, others))
+    }
+
+    /// Undo or redo the last step. Returns the IDs and values of those that aren't here.
+    pub fn step(
+        &mut self,
+        is_undo: bool,
+        others: &dyn Fn(&str) -> Option<Value>,
+        out: &SharedOut,
+    ) -> Vec<(String, Value)> {
+        let mut undo = std::mem::take(&mut self.undo);
+        let wanted = undo.take(is_undo, &|id| self.now(id, others));
+        self.undo = undo;
+        let Some(wanted) = wanted else {
+            return Vec::new();
+        };
+        // All at once, so that nobody sees only half of it
+        out.batch(|em| {
+            for (id, value) in &wanted {
+                let Some(value) = value else {
+                    em.message("unset", id, &[] as &[Prop])?;
+                    continue;
+                };
+                let mut props = vec![val("value", value.text.as_str())];
+                props.extend(value.kind.as_deref().map(|kind| val("type", kind)));
+                em.message("set", id, &props)?;
+            }
+            Ok(())
+        });
+        let mut rest = Vec::new();
+        for (id, value) in wanted {
+            match id.strip_prefix("set-") {
+                Some(name) => drop(self.put(name, value)),
+                None => rest.extend(value.map(|v| (id, v))),
+            }
+        }
+        rest
     }
 
     /// Returns whether it was about one of them.
@@ -206,10 +387,13 @@ impl Settings {
         if kind != "change" {
             return false;
         }
-        if let Some(i) = id.strip_prefix("set-").and_then(position) {
+        if let Some(name) = id.strip_prefix("set-") {
             // From elsewhere
-            value.clone_into(&mut self.0[i]);
-            return true;
+            let kind = get(props, "type").map(str::to_owned);
+            let text = value.to_owned();
+            let new = (!has(props, "unset")).then_some(Value { text, kind });
+            self.put(name, new);
+            return position(name).is_some() || self.of_themes.contains_key(name);
         }
         let Some(name) = id.strip_prefix("opt-").filter(|n| position(n).is_some()) else {
             return false;
@@ -247,5 +431,57 @@ mod tests {
         assert!(settings.event("pointerdown", "pick-windows-buttons-right", &[], &out));
         assert_eq!(settings.get("windows-buttons"), "right");
         assert!(!settings.event("change", "opt-nothing", &[], &out));
+    }
+
+    #[test]
+    fn all_have_a_name_in_the_menu() {
+        for (domain, key, _) in KEYS {
+            let label = crate::undo::label(&format!("set-{domain}-{key}"));
+            assert_ne!(label, crate::undo::SEVERAL, "{domain} {key}");
+        }
+    }
+
+    #[test]
+    fn undoing() {
+        let (out, take) = test_out();
+        let mut settings = Settings::default();
+        let nobody = |_: &str| None;
+        settings.follow("appearance", "colors-a", &out);
+        let wanted = "+setting set-appearance-colors-a domain=appearance key=colors-a";
+        assert!(take().contains(wanted));
+        let unset = [val("value", "auto"), val("unset", "true")];
+        settings.event("change", "set-dock-position", &unset, &out);
+        let props = [val("value", "#ff0000"), val("type", "string")];
+        settings.event("change", "set-appearance-accent", &props, &out);
+        settings.finish_step();
+        assert_eq!(settings.next_step(true, &nobody), None);
+
+        settings.set("dock-position", "left", &out);
+        settings.finish_step();
+        let both = [val("accent", "#00ff00"), val("colors-a", "sand")];
+        settings.note("appearance", &both);
+        settings.finish_step();
+        assert_eq!(settings.next_step(true, &nobody), Some("Accent Color"));
+        take();
+        settings.step(true, &nobody, &out);
+        let text = take();
+        let wanted = ".set set-appearance-accent value=\"#ff0000\" type=string";
+        assert!(text.contains(wanted), "{text}");
+        assert!(text.contains(".unset set-appearance-colors-a"), "{text}");
+        settings.step(true, &nobody, &out);
+        assert!(take().contains(".unset set-dock-position"));
+        assert_eq!(settings.get("dock-position"), "auto");
+        settings.step(false, &nobody, &out);
+        assert!(take().contains(".set set-dock-position value=left"));
+        // Another program counts more.
+        settings.event(
+            "change",
+            "set-dock-position",
+            &[val("value", "right")],
+            &out,
+        );
+        assert_eq!(settings.next_step(true, &nobody), None);
+        assert!(settings.step(true, &nobody, &out).is_empty() && take().is_empty());
+        assert_eq!(settings.get("dock-position"), "right");
     }
 }

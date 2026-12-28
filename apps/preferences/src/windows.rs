@@ -4,8 +4,8 @@
 use byo::Prop;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
-use byo_kit::props::get;
 
+use crate::matching::{self, BUTTONS, SIDES};
 use crate::parts::{
     card, card_with_note, mark, picture, plain_row, row, screen, select, select_as_wide, wide_row,
 };
@@ -26,33 +26,8 @@ const CORNERS: [[(&str, &str); 2]; 2] = [
     ],
 ];
 
-/// Where the buttons can be, and what that is called. The first one is only there with a theme.
-const SIDES: [(&str, &str); 4] = [
-    (USUAL, "Theme default"),
-    ("left", "Left"),
-    ("right", "Right"),
-    ("split", "Both sides"),
-];
-const USUAL: &str = "usual";
-
-/// The one of [`SIDES`] that counts. What someone has chosen is in the domain `appearance`, as it counts
-/// more than the theme. Without that, and without a theme, it is what `byo-windows` reads.
-fn side(settings: &Settings, has_theme: bool) -> &str {
-    match settings.get("appearance-window-buttons") {
-        own @ ("left" | "right" | "split") => own,
-        _ if has_theme => USUAL,
-        _ => settings.get("windows-buttons"),
-    }
-}
-
-/// `theme` is the one that is on, if any. Returns what to change in the `appearance` object.
-pub fn event(
-    kind: &str,
-    id: &str,
-    theme: Option<&[Prop]>,
-    settings: &mut Settings,
-    out: &SharedOut,
-) -> Option<Prop> {
+/// Returns what to change in the `appearance` object.
+pub fn event(kind: &str, id: &str, settings: &mut Settings, out: &SharedOut) -> Option<Prop> {
     let name = id.strip_prefix("window-side-")?;
     let (side, _) = SIDES.iter().find(|(side, _)| *side == name)?;
     if kind != "pointerdown" {
@@ -62,36 +37,30 @@ pub fn event(
     if matches!(*side, "left" | "right") {
         settings.set("windows-buttons", side, out);
     }
-    // As it is without a theme, it stays unset, so that a theme can still decide about it.
-    let is_usual = *side == USUAL || (theme.is_none() && *side == "left");
-    Some(match is_usual {
-        true => Prop::remove("window-buttons"),
-        false => val("window-buttons", *side),
-    })
+    Some(val(BUTTONS, *side))
 }
 
 /// `theme` is the one that is on, if any.
 pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
-    card("frames", "Windows", page, |page| {
+    card("frames", "", page, |page| {
         wide_row("window-buttons-r", "Button position", "", page, |page| {
             page.view(
                 "window-sides",
                 "flex flex-row flex-wrap gap-3 pt-1",
                 |page| {
-                    let chosen = side(settings, theme.is_some());
-                    let usual = theme.and_then(|t| get(t, "window-buttons"));
+                    let chosen = matching::effective(BUTTONS, theme, settings);
+                    let wanted = matching::recommended(BUTTONS, theme);
                     for (side, label) in SIDES {
                         let is_chosen = chosen == side;
-                        if theme.is_none() && !is_chosen && matches!(side, USUAL | "split") {
+                        // The others only fit to some themes.
+                        let is_plain = matches!(side, "left" | "right")
+                            || (side == "split" && theme.is_some());
+                        if !is_plain && !is_chosen && wanted != side {
                             continue;
                         }
-                        let place = match side {
-                            USUAL => usual.unwrap_or("left"),
-                            side => side,
-                        };
                         let id = format!("window-side-{side}");
                         picture(&id, label, "p-1.5", is_chosen, page, |page| {
-                            window(&id, place, mark(is_chosen), page);
+                            window(&id, side, mark(is_chosen), page);
                         });
                     }
                 },
@@ -128,19 +97,24 @@ pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     });
 }
 
-/// A window with its three buttons at one side, or the first one at the other
+/// A window with its three buttons at one side, or the first one at the other. Some have only one or two.
 fn window(id: &str, side: &str, color: &str, page: &mut Page) {
     let place = if side == "right" { "justify-end" } else { "" };
+    let count = match side {
+        "menu-only" => 1,
+        "split-minimize" | "split-zoom" => 2,
+        _ => 3,
+    };
     let class = "w-full h-full rounded border border-line bg-surface flex flex-col overflow-clip";
     page.view(&format!("{id}-window"), class, |page| {
         let class = format!(
             "w-full h-[10px] shrink-0 bg-titlebar flex flex-row items-center gap-[2px] px-1 {place}"
         );
         page.view(&format!("{id}-title"), &class, |page| {
-            for i in 0..3 {
+            for i in 0..count {
                 let class = format!("w-1 h-1 rounded-full {color}");
                 page.view(&format!("{id}-dot{i}"), &class, |_| ());
-                if side == "split" && i == 0 {
+                if (side.starts_with("split") || side == "menu") && i == 0 {
                     page.view(&format!("{id}-space"), "flex-1", |_| ());
                 }
             }

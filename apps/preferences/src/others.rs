@@ -112,7 +112,7 @@ pub fn draw_notifications(settings: &Settings, privacy: &Privacy, page: &mut Pag
             switch("opt-panel-do-not-disturb", is_on, page);
         });
     });
-    privacy.draw_one("notifications", page);
+    privacy.draw_one("notifications", true, page);
 }
 
 /// “Clipboard”: `byo-clipboard`. The app has the rest.

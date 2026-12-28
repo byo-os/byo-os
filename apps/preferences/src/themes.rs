@@ -10,12 +10,14 @@ use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has};
 
 use crate::colors::{Answered, Swatches};
+use crate::matching::Matching;
 use crate::parts::{button, ring, wide_row};
+use crate::settings::Settings;
 
 pub const OBSERVED: &str = "desktop-theme";
 
 /// What our own look is called. It isn't in a file.
-const STANDARD: &str = "Default";
+pub const STANDARD: &str = "Default";
 
 /// The headings in the sheet, and which of ours are below each. Those that others made come last.
 const FAMILIES: [(&str, &[&str]); 3] = [
@@ -101,6 +103,8 @@ pub struct Themes {
     window: f64,
     width: f64,
     groups: Parts,
+    /// What happens to other settings with another theme
+    matching: Matching,
 }
 
 impl Default for Themes {
@@ -114,8 +118,18 @@ impl Default for Themes {
             window: WINDOW,
             width: SIZE.0,
             groups: Parts::default(),
+            matching: Matching::default(),
         }
     }
+}
+
+type All = [(String, Vec<Prop>)];
+
+/// The one with an ID that is in a file. Without one, it is ours.
+fn find<'a>(all: &'a All, id: Option<&str>) -> Option<&'a [Prop]> {
+    let id = id?;
+    let mut all = all.iter().map(|(_, props)| props.as_slice());
+    all.find(|props| !has(props, "standard") && get(props, "theme") == Some(id))
 }
 
 /// How many are next to each other in a sheet that is so wide, and how wide each is
@@ -199,9 +213,18 @@ impl Themes {
 
     /// The props of the one that an `appearance` has, or `None` for ours
     pub fn of(&self, look: &[Prop]) -> Option<&[Prop]> {
-        let id = get(look, "theme")?;
-        self.from_files()
-            .find(|props| get(props, "theme") == Some(id))
+        find(&self.all, get(look, "theme"))
+    }
+
+    /// Those with combinations of colors, which people can change for each theme
+    pub fn with_colors(&self) -> impl Iterator<Item = &str> {
+        let all = self.from_files().filter(|props| has(props, "colors"));
+        all.filter_map(|props| get(props, "theme"))
+    }
+
+    /// Whether people are choosing one, or are asked something about it
+    pub fn is_busy(&self) -> bool {
+        self.is_choosing || self.matching.is_open()
     }
 
     pub fn is_empty(&self) -> bool {
@@ -344,7 +367,10 @@ impl Themes {
         wide_row("theme", "Theme", &note, page, |page| {
             page.view("theme", "flex flex-row items-center gap-3", |page| {
                 self.picture("theme-now", chosen, look, SMALL, false, page);
-                button("theme-change", "Change…", "default", page);
+                page.view("theme-buttons", "flex flex-col items-start gap-2", |page| {
+                    button("theme-change", "Change…", "default", page);
+                    button("theme-match", "Match Settings to Theme…", "default", page);
+                });
             });
         });
     }
@@ -362,8 +388,10 @@ impl Themes {
 
     // -- The sheet -------------------------------------------------------------------------------
 
-    /// What is in the sheet, if it is open
-    pub fn update_sheet(&mut self, look: &[Prop], page: &mut Page) {
+    /// What is in the sheet, or in that for other settings, if one of them is open
+    pub fn update_sheet(&mut self, look: &[Prop], settings: &Settings, page: &mut Page) {
+        let theme = find(&self.all, self.matching.theme());
+        self.matching.update(theme, settings, page);
         if !self.is_choosing {
             return;
         }
@@ -404,7 +432,9 @@ impl Themes {
         }
     }
 
-    fn open(&mut self, page: &mut Page) {
+    fn open(&mut self, look: &[Prop], settings: &Settings, page: &mut Page) {
+        let theme = find(&self.all, get(look, "theme"));
+        self.matching.begin(theme, settings);
         self.is_choosing = true;
         self.reveals = true;
         self.groups.clear();
@@ -441,17 +471,34 @@ impl Themes {
 
     /// The window has gone, and the sheet with it.
     pub fn forget(&mut self) {
+        self.matching.forget();
+        self.close();
+    }
+
+    fn close(&mut self) {
         self.is_choosing = false;
         self.groups.clear();
     }
 
-    /// The one at a place in the sheet, as what to change in the `appearance` object
-    fn at(&self, i: usize) -> Option<Prop> {
-        let entry = self.entries().nth(i)?;
-        Some(match entry.id {
-            Some(id) => val("theme", id),
+    /// People are done. If they have another theme now, they may be asked about other settings.
+    fn finish(&mut self, settings: &Settings, page: &mut Page) {
+        self.close();
+        page.remove("app-window", SHEET);
+        let theme = find(&self.all, self.matching.theme());
+        self.matching.ask(theme, settings, page);
+    }
+
+    /// Choose the one at a place in the sheet. Returns what to change in the `appearance` object, all at once, so that
+    /// nobody sees what the theme says about other settings.
+    fn choose(&mut self, i: usize, settings: &Settings) -> Option<Vec<Prop>> {
+        let id = self.entries().nth(i)?.id.map(str::to_owned);
+        let mut changes = vec![match &id {
+            Some(id) => val("theme", id.as_str()),
             None => Prop::remove("theme"),
-        })
+        }];
+        let theme = find(&self.all, id.as_deref());
+        changes.extend(self.matching.choose(theme, settings));
+        Some(changes)
     }
 
     /// `None` if it wasn't about the sheet. Otherwise, what is on the page may be different.
@@ -461,7 +508,24 @@ impl Themes {
         id: &str,
         props: &[Prop],
         look: &[Prop],
+        settings: &mut Settings,
     ) -> Option<Answered> {
+        let now = match self.matching.is_open() {
+            true => self.matching.theme(),
+            false => get(look, "theme"),
+        };
+        let theme = find(&self.all, now);
+        let event = (kind, id);
+        let matched = (self.matching).event(event, props, theme, self.window, settings);
+        if let Some((edits, page)) = matched {
+            settings.group = Some(self.matching.group());
+            return Some(Answered {
+                changes: edits.look,
+                unset: edits.unset,
+                set: edits.set,
+                page: Some(page),
+            });
+        }
         let mut page = Page::new(());
         let mut changes = Vec::new();
         let size = |name: &str| get(props, name)?.parse::<f64>().ok();
@@ -471,15 +535,12 @@ impl Themes {
                 self.window = size("width").unwrap_or(self.window);
                 return None;
             }
-            ("press", "theme-change") => self.open(&mut page),
+            ("press", "theme-change") => self.open(look, settings, &mut page),
             _ if !self.is_choosing => return None,
-            ("press", "themes-done") | ("close", SHEET) => {
-                self.forget();
-                page.remove("app-window", SHEET);
-            }
+            ("press", "themes-done") | ("close", SHEET) => self.finish(settings, &mut page),
             ("pointerdown", id) => {
                 let i = id.strip_prefix("style-")?.parse().ok()?;
-                changes.push(self.at(i)?);
+                changes = self.choose(i, settings)?;
             }
             ("keydown", "themes-body") => {
                 let with = ["mod-meta", "mod-ctrl", "mod-alt", "mod-shift"];
@@ -487,18 +548,15 @@ impl Themes {
                     return None;
                 }
                 match get(props, "key")? {
-                    "Escape" | "Enter" => {
-                        self.forget();
-                        page.remove("app-window", SHEET);
-                    }
+                    "Escape" | "Enter" => self.finish(settings, &mut page),
                     key => {
-                        let groups = self.grouped();
-                        let counts: Vec<usize> = groups.iter().map(|(_, all)| all.len()).collect();
+                        let groups = self.grouped().into_iter();
+                        let counts: Vec<usize> = groups.map(|(_, all)| all.len()).collect();
                         let chosen = self.chosen(look).id;
                         let at = self.entries().position(|e| e.id == chosen)?;
                         let to = step(&counts, columns(self.width).0, at, key)?;
                         if to != at {
-                            changes.push(self.at(to)?);
+                            changes = self.choose(to, settings)?;
                             reveal(to, &mut page);
                         }
                     }
@@ -515,9 +573,11 @@ impl Themes {
             }
             _ => return None,
         }
+        settings.group = Some(self.matching.group());
         Some(Answered {
             changes,
             page: Some(page),
+            ..Answered::default()
         })
     }
 }

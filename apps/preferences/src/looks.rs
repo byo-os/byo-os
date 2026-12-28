@@ -6,6 +6,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
+use crate::matching;
 use crate::parts::{card, ring, row, select, slider, swatch, switch, wide_row};
 use crate::settings::Settings;
 use crate::themes::{Themes, accents};
@@ -96,17 +97,14 @@ pub fn percent(share: f64) -> String {
     format!("{:.0}%", share * 100.0)
 }
 
-/// What nobody has chosen in one of [`MADE`]: as the theme says, or as it is without one
-const USUAL: &str = "usual";
-
 /// How something is made: what that is called in the `appearance` object, its label, and its values with theirs.
 /// The first one is that without a theme.
-type Made = (
+pub type Made = (
     &'static str,
     &'static str,
     &'static [(&'static str, &'static str)],
 );
-const MADE: [Made; 5] = [
+pub static MADE: [Made; 5] = [
     (
         "scroll-bars",
         "Scroll bars",
@@ -137,32 +135,24 @@ const MADE: [Made; 5] = [
     ),
     (
         "window-zoom",
-        "Zoom button",
-        &[("fit", "Fit to content"), ("fill", "Fill screen")],
+        "Maximize button",
+        &[
+            ("full", "Full Screen"),
+            ("fill", "Maximize"),
+            ("fit", "Fit Content"),
+        ],
     ),
 ];
 
 /// `theme` is the one that is on, if any.
 fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
-    for (name, label, values) in MADE {
+    for (name, label, values) in &MADE {
         // Windows fill the screen there, without any of this.
-        if device::is_phone() && matches!(name, "titlebars" | "window-animation" | "window-zoom") {
+        if device::is_phone() && matches!(*name, "titlebars" | "window-animation" | "window-zoom") {
             continue;
         }
-        let own = settings.get(&format!("appearance-{name}"));
-        let is_from_theme = theme.is_some_and(|t| has(t, name));
-        let mut options = Vec::new();
-        if is_from_theme {
-            options.push((USUAL, "Theme default"));
-            options.extend(values);
-        } else {
-            // It stays unset, so that a theme can still decide about it.
-            options.push((USUAL, values[0].1));
-            options.extend(&values[1..]);
-        }
-        let is_there = options.iter().any(|(value, _)| *value == own);
-        let chosen = if is_there { own } else { USUAL };
-        let options = options
+        let chosen = matching::effective(name, theme, settings);
+        let options = values
             .iter()
             .map(|(value, label)| format!("{value}={label}"));
         let options = options.collect::<Vec<_>>().join("\n");
@@ -306,10 +296,7 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             Some(val("text-scale", value.to_string()))
         }
         ("change", "icon-theme") => Some(val("icon-theme", value)),
-        ("change", name) if MADE.iter().any(|(n, ..)| *n == name) => Some(match value {
-            USUAL => Prop::remove(name.to_owned()),
-            value => val(name, value),
-        }),
+        ("change", name) if MADE.iter().any(|(n, ..)| *n == name) => Some(val(name, value)),
         ("change", "contrast") => Some(match is_checked {
             true => val("contrast", "high"),
             false => Prop::remove("contrast"),

@@ -67,7 +67,7 @@ const STRUCTURE: [(&str, &[&str]); 30] = [
             "none",
         ],
     ),
-    ("window-zoom", &["fit", "fill"]),
+    ("window-zoom", &["full", "fill", "fit"]),
     ("scroll-bars", &["overlay", "always"]),
     ("overscroll", &["on", "off"]),
     ("menu-look", &["glass", "plain"]),
@@ -107,6 +107,32 @@ const FRAMES: [(&str, f64, f64); 16] = [
     ("dock-gap", 0.0, 8.0),
     ("dock-margin", 0.0, 16.0),
 ];
+
+/// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
+/// can ask what to do about them when someone chooses another theme.
+const CHOICES: [&str; 14] = [
+    "window-buttons",
+    "scroll-bars",
+    "scroll-bar-side",
+    "overscroll",
+    "titlebars",
+    "window-animation",
+    "window-zoom",
+    "sheet-look",
+    "menu-bar",
+    "menu-bar-style",
+    "panel-look",
+    "dock-look",
+    "dock-side",
+    "desktop-look",
+];
+
+/// Whether a value in the domain `appearance` says that the theme decides, as if it wasn't there
+pub fn is_up_to_theme(key: &str, value: &str) -> bool {
+    let is_known = STRUCTURE.iter().any(|(name, _)| *name == key)
+        || FRAMES.iter().any(|(name, ..)| *name == key);
+    is_known && matches!(value, "" | "usual" | "theme")
+}
 
 pub const COLORS: [&str; 49] = [
     "surface",
@@ -1102,7 +1128,10 @@ impl Theme {
                 props.push(prop.clone());
             }
         }
-        props.extend(self.picture().map(|path| val("desktop-picture", path)));
+        // Someone can want something else on the desktop.
+        if byo_kit::props::get(props, "desktop-look") == Some("own") {
+            props.extend(self.picture().map(|path| val("desktop-picture", path)));
+        }
         let is_dark = byo_kit::props::get(props, "color-scheme") != Some("light");
         let mut scheme = usize::from(is_dark);
         if !self.has(scheme) {
@@ -1166,17 +1195,8 @@ impl Theme {
             props.extend(shown.map(|(key, value)| val(key, &**value)));
         }
         props.extend(self.preview_props.iter().cloned());
-        // The first one is in the small window, and for the others, people can choose that the theme decides.
-        let listed = [
-            "window-buttons",
-            "scroll-bars",
-            "overscroll",
-            "titlebars",
-            "window-animation",
-            "window-zoom",
-        ];
         let structure = self.structure.iter();
-        props.extend(structure.filter(|p| listed.contains(&p.key())).cloned());
+        props.extend(structure.filter(|p| CHOICES.contains(&p.key())).cloned());
         let accents = self.accents.iter().filter_map(|a| {
             let palette = a.palettes.iter().flatten().next()?;
             let shown = a.shown.as_ref().and_then(|name| palette.get(name));
@@ -2091,6 +2111,7 @@ mod tests {
         );
         let (_, listed) = theme.listed("x", "");
         assert!(listed.contains(&val("titlebars", "always")));
+        assert!(!listed.contains(&flag("scroll-arrows")));
         assert!(listed.contains(&val("schemes", "light")) && listed.contains(&val("name", "x")));
     }
 

@@ -1,10 +1,13 @@
 //! What the window looks like.
 
+use std::path::Path;
+
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::get;
 use byo_kit::split::{self, Panes};
+use byo_kit::titles;
 
 use super::{APP, App, NAME, known};
 use crate::domain::{Domain, Origin};
@@ -169,6 +172,9 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_right = !app.is_narrow() || app.is_in_content;
     let panes = Panes::of(has_side, has_right);
     split::show(page, panes);
+    let domain = app.current().filter(|d| has_file(d));
+    let path = titles::path(domain.map(|d| Path::new(&d.file)));
+    page.patch("app-window", "w", &[path]);
 
     // While it slides away, it stays as it was.
     if panes != Panes::Sidebar {

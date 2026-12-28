@@ -1,7 +1,7 @@
 # Wallpapers from the web
 
 `byo-wallpapers` gets pictures for the desktop from others, and another one every hour, day or week. It is off until someone chooses a
-source, in Settings > Desktop. It is the only one that asks these servers.
+source, in Settings > Desktop and Dock > Desktop. It is the only one that asks these servers.
 
 ## What is sent to whom
 

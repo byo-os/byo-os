@@ -192,7 +192,7 @@ impl Spelling {
 
     fn draw_languages(&self, value: &str, page: &mut Page) {
         let is_on = !matches!(value, "off" | "false");
-        card("spell", "Spelling", page, |page| {
+        card("spell", "", page, |page| {
             let note = match self.installed.is_empty() {
                 true => "No dictionaries are installed. Download one below.",
                 false => "Words that aren’t in a dictionary are underlined",

@@ -8,7 +8,7 @@ use byo_kit::props::{get, has};
 use crate::parts::{card, row, select, switch};
 
 pub fn draw(keys: &[Prop], page: &mut Page) {
-    card("typing", "Keyboard", page, |page| {
+    card("typing", "", page, |page| {
         let style = get(keys, "style").unwrap_or("pc");
         let note = match style {
             "mac" => "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps",

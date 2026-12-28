@@ -6,16 +6,22 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::formats::count;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
 
 use crate::parts::{
-    app_icon, button, card, card_with_note, icon, label, plain_row, row_with_icon, switch,
+    app_icon, button, card, card_with_note, link, plain_row, row_with_icon, switch,
 };
 
 pub const NAME: &str = "privacy";
+/// The page with the apps that have a sandbox
+pub const SANDBOXES: &str = "sandboxes";
+
+/// For permissions without an icon of their own
+const HAND: &str = "sf:hand.raised.fill fd:preferences-system-privacy";
 
 pub const OBSERVED: [&str; 3] = ["permission", "permission-choice", "app-sandbox"];
 
@@ -35,7 +41,6 @@ struct Change {
 #[derive(Default)]
 pub struct Privacy {
     tree: ObjectTree,
-    is_by_app: bool,
     change: Option<Change>,
     next: u64,
 }
@@ -68,11 +73,22 @@ fn what_it_does(note: &str) -> String {
     first.unwrap_or_default() + letters.as_str()
 }
 
+/// The app that something is about. It is called like its `application` object, if it has one.
+fn app_of(object: &Object) -> &str {
+    let app = text(object, "app");
+    app.strip_prefix("app-").unwrap_or(app)
+}
+
+/// What a permission is called in what was decided
+fn name_of(permission: &Object) -> &str {
+    let id = local(permission);
+    id.strip_prefix("permission-").unwrap_or(id)
+}
+
 /// That of the app that something is about, if it isn't clear already
 fn icon_of(object: &Object, has_icon: bool) -> String {
-    let app = text(object, "app");
     match has_icon {
-        true => app_icon(app.strip_prefix("app-").unwrap_or(app)),
+        true => app_icon(app_of(object)),
         false => String::new(),
     }
 }
@@ -99,9 +115,26 @@ impl Privacy {
         self.tree.apply(&[command], str::to_owned, |_, _| ());
     }
 
-    /// Whether anyone keeps it
-    pub fn is_there(&self) -> bool {
-        !self.tree.objects_of_type(OBSERVED[0]).is_empty()
+    /// Whether there is a page for a permission. Those about sandboxes don't matter if no app has one.
+    pub fn has(&self, name: &str) -> bool {
+        self.permission(name).is_some_and(|p| {
+            !is(p, "sandbox") || self.choices().iter().any(|c| text(c, "permission") == name)
+        })
+    }
+
+    pub fn has_sandboxes(&self) -> bool {
+        !self.tree.objects_of_type(OBSERVED[2]).is_empty()
+    }
+
+    /// The names of all permissions that have a page
+    pub fn names(&self) -> Vec<&str> {
+        let all = self.permissions().into_iter().map(name_of);
+        all.filter(|name| self.has(name)).collect()
+    }
+
+    /// What a permission is called for people
+    pub fn label(&self, name: &str) -> &str {
+        self.permission(name).map_or("", |p| text(p, "label"))
     }
 
     fn permissions(&self) -> Vec<&Object> {
@@ -120,7 +153,7 @@ impl Privacy {
 
     fn permission(&self, name: &str) -> Option<&Object> {
         let mut all = self.tree.objects_of_type(OBSERVED[0]).into_iter();
-        all.find(|p| local(p).strip_prefix("permission-") == Some(name))
+        all.find(|p| name_of(p) == name)
     }
 
     fn sandbox(&self, app: &str) -> Option<&Object> {
@@ -145,66 +178,64 @@ impl Privacy {
         })
     }
 
+    /// Whether an app may do it, or can at least ask each time
+    fn is_allowed(&self, choice: &Object) -> bool {
+        let permission = self.permission(text(choice, "permission"));
+        let is_once = permission.is_some_and(|p| is(p, "once"));
+        let allowed = text(choice, "allowed");
+        allowed == "true" || (is_once && allowed == "ask")
+    }
+
     /// What an app is called, or its file if it isn't installed
-    fn name(&self, app: &str) -> String {
+    pub fn name(&self, app: &str) -> String {
         let short = app.strip_prefix("app-").unwrap_or(app);
         let id = format!("apps:{short}");
         let named = self.tree.get(&id).map(|a| text(a, "name"));
         cut(named.filter(|n| !n.is_empty()).unwrap_or(short), 60)
     }
 
+    /// All permissions, each of which leads to a page with its apps
     pub fn draw(&self, page: &mut Page) {
-        let props = [
-            val("options", "permission=By permission\napp=By app"),
-            val("value", if self.is_by_app { "app" } else { "permission" }),
-            val("size", "sm"),
-            val("events", "change"),
-            val("class", "self-center mb-2"),
-        ];
-        page.put("segmented", "privacy-by", &props);
+        let names = self.names();
+        if names.is_empty() {
+            return;
+        }
         let choices = self.choices();
-        match self.is_by_app {
-            true => self.draw_apps(&choices, page),
-            false => self.draw_permissions(&choices, page),
-        }
+        let note = "Apps ask for these when they need them for the first time.";
+        card_with_note("permissions", "Permissions", note, page, |page| {
+            for name in names {
+                let Some(permission) = self.permission(name) else {
+                    continue;
+                };
+                let its = choices.iter().filter(|c| text(c, "permission") == name);
+                let having = its.filter(|c| self.is_allowed(c)).count();
+                let having = match having {
+                    0 => "None".to_owned(),
+                    n => count(n, "app"),
+                };
+                let icon = Some(text(permission, "icon")).filter(|i| !i.is_empty());
+                let id = format!("permission-{name}");
+                let label = text(permission, "label");
+                link(&id, icon.unwrap_or(HAND), label, &having, page);
+            }
+        });
     }
 
-    fn draw_permissions(&self, choices: &[&Object], page: &mut Page) {
-        for permission in self.permissions() {
-            self.draw_permission(permission, choices, false, page);
-        }
-        self.draw_sandboxes(page);
-        self.draw_others(choices, page);
-    }
-
-    /// Only who may do one thing, for the page that is about it
-    pub fn draw_one(&self, name: &str, page: &mut Page) {
-        if let Some(permission) = self.permission(name) {
-            self.draw_permission(permission, &self.choices(), true, page);
-        }
-    }
-
-    fn draw_permission(
-        &self,
-        permission: &Object,
-        choices: &[&Object],
-        is_alone: bool,
-        page: &mut Page,
-    ) {
+    /// Who may do one thing. Only a page about more than that needs a title.
+    pub fn draw_one(&self, name: &str, has_title: bool, page: &mut Page) {
+        let Some(permission) = self.permission(name) else {
+            return;
+        };
         let id = local(permission);
-        let name = id.strip_prefix("permission-").unwrap_or(id);
-        let its = choices.iter().filter(|c| text(c, "permission") == name);
-        let its: Vec<_> = its.collect();
-        // There is nothing to say about sandboxes if no app has one.
-        if its.is_empty() && is(permission, "sandbox") {
-            return;
-        }
-        // Those that nobody has asked for are together at the end.
-        if its.is_empty() && !is_alone {
-            return;
-        }
+        let title = if has_title {
+            text(permission, "label")
+        } else {
+            ""
+        };
         let what = what_it_does(text(permission, "note"));
-        card_with_note(id, text(permission, "label"), &what, page, |page| {
+        let mut its = self.choices();
+        its.retain(|c| text(c, "permission") == name);
+        card_with_note(id, title, &what, page, |page| {
             if its.is_empty() {
                 plain_row(&format!("{id}-none-row"), page, |page| {
                     let none = "No apps have requested this";
@@ -218,86 +249,53 @@ impl Privacy {
         });
     }
 
-    /// What apps could ask for, but none has yet
-    fn draw_others(&self, choices: &[&Object], page: &mut Page) {
-        let mut others = self.permissions();
-        others.retain(|p| {
-            let name = local(p).strip_prefix("permission-").unwrap_or_default();
-            !is(p, "sandbox") && !choices.iter().any(|c| text(c, "permission") == name)
-        });
-        if others.is_empty() {
+    /// All apps that there is something about, by the names of their `application` objects
+    pub fn apps(&self) -> Vec<&str> {
+        let choices = self.choices().into_iter();
+        let all = choices.chain(self.tree.objects_of_type(OBSERVED[2]));
+        let mut all: Vec<_> = all.map(app_of).collect();
+        all.sort_unstable();
+        all.dedup();
+        all
+    }
+
+    /// The program of an app, if there is something about it
+    pub fn program(&self, app: &str) -> &str {
+        let kinds = OBSERVED[1..].iter();
+        let mut all = kinds.flat_map(|kind| self.tree.objects_of_type(kind));
+        let found = all.find(|o| app_of(o) == app);
+        found.map_or("", |o| text(o, "program"))
+    }
+
+    /// What a single app may do
+    pub fn draw_app(&self, app: &str, page: &mut Page) {
+        let mut its = self.choices();
+        its.retain(|c| app_of(c) == app);
+        let mut sandboxes = self.tree.objects_of_type(OBSERVED[2]);
+        sandboxes.retain(|s| app_of(s) == app);
+        if its.is_empty() && sandboxes.is_empty() {
             return;
         }
-        let note = "Apps ask for these when they need them for the first time.";
-        card_with_note("others", "Not requested yet", note, page, |page| {
-            for permission in others {
-                let what = what_it_does(text(permission, "note"));
-                let id = format!("other-{}", local(permission));
-                plain_row(&id, page, |page| {
-                    label(&id, text(permission, "label"), &what, page);
-                });
+        card(&format!("of-{app}"), "Permissions", page, |page| {
+            for choice in its {
+                let label = self.label(text(choice, "permission"));
+                self.draw_choice(choice, label, false, page);
+            }
+            for sandbox in sandboxes {
+                self.draw_sandbox(sandbox, "Sandbox", false, page);
             }
         });
     }
 
-    /// Whether there is something about an app, whose name is that of its `application` object
-    pub fn knows(&self, app: &str) -> bool {
-        let is_it = |o: &&Object| text(o, "app").strip_prefix("app-") == Some(app);
-        self.choices().iter().any(is_it) || self.tree.objects_of_type(OBSERVED[2]).iter().any(is_it)
-    }
-
-    /// Show everything app by app. Returns the ID of the card for one of them.
-    pub fn show_app(&mut self, app: &str) -> String {
-        self.is_by_app = true;
-        format!("of-app-{app}")
-    }
-
-    fn draw_apps(&self, choices: &[&Object], page: &mut Page) {
-        let of = |object: &&Object| text(object, "app").to_owned();
-        let sandboxes = self.tree.objects_of_type(OBSERVED[2]);
-        let mut apps: Vec<_> = choices.iter().chain(&sandboxes).map(of).collect();
-        apps.sort_by_cached_key(|app| (self.name(app).to_lowercase(), app.clone()));
-        apps.dedup();
-        if apps.is_empty() {
-            let none = "No apps have requested permissions yet";
-            return page.text("privacy-none", none, "text-sm text-fg-muted");
-        }
-        for app in &apps {
-            let its = choices.iter().filter(|c| text(c, "app") == app.as_str());
-            let its: Vec<_> = its.collect();
-            let program = its.first().copied().copied().or(self.sandbox(app));
-            let program = program.map(|o| text(o, "program")).unwrap_or_default();
-            let short = app.strip_prefix("app-").unwrap_or(app);
-            let is_installed = self.tree.get(&format!("apps:{short}")).is_some();
-            card(&format!("of-{app}"), "", page, |page| {
-                let id = format!("of-{app}-about");
-                plain_row(&id, page, |page| {
-                    icon(&format!("{id}-i"), &app_icon(short), page);
-                    // Which file it is only matters if nobody knows it.
-                    let note = if is_installed { "" } else { &cut(program, 200) };
-                    label(&id, &self.name(app), note, page);
-                });
-                for choice in its {
-                    let permission = self.permission(text(choice, "permission"));
-                    let label = permission.map(|p| text(p, "label")).unwrap_or_default();
-                    self.draw_choice(choice, label, false, page);
-                }
-                if let Some(sandbox) = self.sandbox(app) {
-                    self.draw_sandbox(sandbox, "Sandbox", false, page);
-                }
-            });
-        }
-    }
-
-    fn draw_sandboxes(&self, page: &mut Page) {
+    /// All apps that have a sandbox
+    pub fn draw_sandboxes(&self, page: &mut Page) {
         let mut all = self.tree.objects_of_type(OBSERVED[2]);
         if all.is_empty() {
             return;
         }
         all.sort_by_cached_key(|s| self.name(text(s, "app")).to_lowercase());
-        let note = "Apps in a sandbox can only access their own files, and nothing else unless it’s allowed \
-                    above.";
-        card_with_note("sandboxes", "Sandboxes", note, page, |page| {
+        let note = "Apps in a sandbox can only access their own files, and nothing else unless you allow it.";
+        card_with_note("sandboxes", "", note, page, |page| {
             for sandbox in all {
                 self.draw_sandbox(sandbox, &self.name(text(sandbox, "app")), true, page);
             }
@@ -309,7 +307,7 @@ impl Privacy {
         let permission = self.permission(text(choice, "permission"));
         let is_once = permission.is_some_and(|p| is(p, "once"));
         let allowed = text(choice, "allowed");
-        let is_on = allowed == "true" || (is_once && allowed == "ask");
+        let is_on = self.is_allowed(choice);
         let mut notes = Vec::new();
         match allowed {
             "ask" if is_once => notes.push("Asks each time the app opens".to_owned()),
@@ -379,10 +377,6 @@ impl Privacy {
     /// Returns whether it was about this page.
     pub fn event(&mut self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> bool {
         match (kind, id) {
-            ("change", "privacy-by") => {
-                self.is_by_app = get(props, "value") == Some("app");
-                self.change = None;
-            }
             ("press", "privacy-cancel") => self.change = None,
             ("press", "privacy-quit") => {
                 if let Some(change) = self.change.take() {

@@ -1,4 +1,4 @@
-//! “Speech”: writing by speaking, and having text read aloud. `byo-dictation` and `byo-speech` do that.
+//! “Dictation” and “Spoken Text”: writing by speaking, and having text read aloud. `byo-dictation` and `byo-speech` do that.
 
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
@@ -9,6 +9,7 @@ use crate::parts::{button, card, row, select, switch, with_own};
 use crate::settings::Settings;
 
 pub const NAME: &str = "speech";
+pub const DICTATION: &str = "dictation";
 pub const OBSERVED: [&str; 2] = ["speech", "dictation"];
 
 const SAMPLE: &str = "The quick brown fox jumps over the lazy dog.";
@@ -35,8 +36,12 @@ struct Reader {
 }
 
 impl Speech {
-    pub fn is_there(&self) -> bool {
-        self.reader.is_some() || self.languages.is_some()
+    pub fn can_read(&self) -> bool {
+        self.reader.is_some()
+    }
+
+    pub fn can_listen(&self) -> bool {
+        self.languages.is_some()
     }
 
     pub fn update(&mut self, command: Command) {
@@ -70,14 +75,19 @@ impl Speech {
         }
     }
 
-    pub fn draw(&self, settings: &Settings, page: &mut Page) {
+    /// The page “Dictation”
+    pub fn draw_dictation(&self, settings: &Settings, page: &mut Page) {
         if let Some(languages) = &self.languages {
-            card("dictation", "Dictation", page, |page| {
+            card("dictation", "", page, |page| {
                 draw_dictation(languages, settings, page);
             });
         }
+    }
+
+    /// The page “Spoken Text”
+    pub fn draw(&self, settings: &Settings, page: &mut Page) {
         if let Some(reader) = &self.reader {
-            card("spoken", "Spoken text", page, |page| {
+            card("spoken", "", page, |page| {
                 draw_spoken(reader, settings, page);
             });
         }

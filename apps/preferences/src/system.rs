@@ -319,6 +319,25 @@ impl Hardware {
         });
     }
 
+    /// What the row that leads to a page says about it
+    pub fn summary(&self, page: &str) -> String {
+        let found = match page {
+            "users" => self.own_account().map(|u| text(u, "name").to_owned()),
+            "storage" => {
+                let disks = self.all("storage");
+                let disk = disks.iter().find(|d| is(d, "system")).or(disks.first());
+                let free = disk.and_then(|d| text(d, "free").parse().ok());
+                free.map(|free| format!("{} available", size(free)))
+            }
+            "clock" => self.first("system-clock").map(|clock| {
+                let zone = text(clock, "zone").rsplit('/').next();
+                zone.unwrap_or_default().replace('_', " ")
+            }),
+            _ => None,
+        };
+        found.unwrap_or_default()
+    }
+
     /// On macOS, the rest is up to its own settings.
     pub fn draw_host(&self, name: &str, page: &mut Page) {
         if self.first("host-settings").is_some() {
@@ -437,8 +456,8 @@ fn choose(id: &str, filters: &str, out: &SharedOut) {
     out.batch(|em| em.upsert("file-dialog", id, &props));
 }
 
-/// What helps people to see and hear, and is also on other pages. `has_speech` is whether there is one for that.
-pub fn draw_accessibility(look: &[Prop], keys: &[Prop], has_speech: bool, page: &mut Page) {
+/// What helps people to see and hear, and is also on other pages
+pub fn draw_accessibility(look: &[Prop], keys: &[Prop], page: &mut Page) {
     looks::reading(look, page);
     card("access-input", "Input", page, |page| {
         if get(look, "pointer-theme") != Some("system") {
@@ -464,19 +483,6 @@ pub fn draw_accessibility(look: &[Prop], keys: &[Prop], has_speech: bool, page: 
             },
         );
     });
-    if has_speech {
-        card("access-speech", "", page, |page| {
-            row(
-                "access-speech-r",
-                "Dictation and spoken text",
-                "",
-                page,
-                |page| {
-                    button("page-speech", "Speech Settings…", "default", page);
-                },
-            );
-        });
-    }
 }
 
 #[cfg(test)]

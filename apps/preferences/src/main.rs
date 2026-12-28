@@ -1,6 +1,7 @@
 //! A window for the settings that `byo-settings` keeps.
 
 mod about;
+mod changes;
 mod colors;
 mod components;
 mod defaults;
@@ -12,6 +13,7 @@ mod hardware;
 mod home;
 mod keys;
 mod looks;
+mod matching;
 mod networks;
 mod others;
 mod pages;
@@ -31,6 +33,7 @@ mod tests;
 mod themes;
 mod tray;
 mod typing;
+mod undo;
 mod wallpapers;
 mod windows;
 mod writing;
@@ -45,12 +48,13 @@ use byo_kit::device;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
+use byo_kit::split::{self, Panes};
 
 use components::Components;
 use defaults::Defaults;
 use dictionaries::Said;
 use hardware::Hardware;
-use pages::{Found, Info, PAGES};
+use pages::{Found, Info, PAGES, Place};
 use privacy::Privacy;
 use programs::Programs;
 use screens::Displays;
@@ -67,8 +71,12 @@ const APP: &str = "org.byo.Preferences";
 /// How long something that was looked for is marked, in milliseconds
 const MARKED: &str = "2000";
 
-const BODY: &str = "w-full h-full skin-window-content rounded-b-concentric overflow-clip";
-const CONTENT: &str = "flex flex-col p-page";
+const BODY: &str =
+    "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
+const CONTENT: &str = "flex flex-col p-page pb-safe-offset-4";
+
+/// Narrower windows show either the list of pages or one of them.
+const WIDE: f64 = 672.0;
 
 /// An object of `byo-settings` for a whole domain, and its ID, once it is there
 #[derive(Default)]
@@ -84,12 +92,6 @@ impl Domain {
             if !matches!(prop, Prop::Remove { .. }) {
                 self.props.push(prop);
             }
-        }
-    }
-
-    fn set(&self, prop: Prop, out: &SharedOut) {
-        if let Some(id) = &self.id {
-            out.batch(|em| em.message("set", id, &[prop]));
         }
     }
 }
@@ -135,14 +137,18 @@ struct App {
     components: Components,
     lists: tray::Lists,
     wallpapers: Wallpapers,
-    /// The one of [`PAGES`] that someone wants, and whether that is all there is space for.
+    /// The page that someone wants, and whether that is all there is space for.
     /// It can be one that isn't there yet, as nobody has said what the computer has.
-    page: &'static str,
+    place: Place,
     is_in_page: bool,
-    /// The window is as on a phone: with a toolbar below the status bar.
-    is_phone: bool,
+    /// How wide the window is, once that is known
+    width: f64,
     /// The one that is shown, or nothing before that
-    entered: &'static str,
+    entered: Place,
+    /// The one that someone has gone back from
+    forward: Option<Place>,
+    /// The page in the sidebar whose `navigation-view` is there: it has that page, and one of those inside it.
+    root: &'static str,
     /// Where that is in the list at the side
     chosen: Option<usize>,
     /// A row is marked now.
@@ -154,9 +160,13 @@ struct App {
     current: usize,
     /// An event was for us, and nobody else should get it.
     is_handled: bool,
+    /// What is on the page of the sidebar, and on the one inside it
     parts: Parts,
+    inner: Parts,
     side: Parts,
     menu: Parts,
+    /// The items of the menu Edit
+    edit: Parts,
 }
 
 impl App {
@@ -207,10 +217,12 @@ impl App {
             components: Components::default(),
             lists: tray::Lists::default(),
             wallpapers: Wallpapers::default(),
-            page: PAGES[0].name,
+            place: Place::page(PAGES[0].name),
             is_in_page: false,
-            is_phone: false,
-            entered: "",
+            width: 0.0,
+            entered: Place::default(),
+            forward: None,
+            root: "",
             chosen: None,
             is_marked: false,
             query: String::new(),
@@ -218,8 +230,10 @@ impl App {
             current: 0,
             is_handled: false,
             parts: Parts::default(),
+            inner: Parts::default(),
             side: Parts::default(),
             menu: Parts::default(),
+            edit: Parts::default(),
         }
     }
 
@@ -237,6 +251,8 @@ impl App {
             val("height", "640"),
             val("min-width", "340"),
             val("min-height", "300"),
+            val("decorations", "overlay"),
+            val("bar-height", "toolbar"),
             // The list at the side has all that is in them.
             val("menus", "button"),
         ];
@@ -244,102 +260,115 @@ impl App {
         page.put_with("app-window", name, &window, |page| {
             let keys = [
                 val("class", BODY),
-                val("events", "keydown"),
+                val("events", "keydown,resize"),
                 flag("focusable"),
                 flag("autofocus"),
             ];
             page.put_with("view", "body", &keys, |page| {
                 let nav = [
-                    val("title", PAGES[0].title),
-                    val("showing", "sidebar"),
+                    val("toolbar", "bar-top"),
+                    val("panes", "both"),
                     val("name", APP),
                     val("sidebar-width", "220"),
                     val("class", "w-full h-full"),
                 ];
                 page.put_with("navigation-view", "nav", &nav, |page| {
                     page.slot("sidebar", |page| {
-                        page.view("side-all", "w-full h-full flex flex-col", |page| {
+                        page.view("side-all", "w-full h-full flex-col", |page| {
+                            split::phone_bar(page, name, "Settings");
                             side::draw_field(page);
                             side::draw_list(page);
                         });
                     });
-                    page.scroll("content", "w-full h-full", CONTENT, |_| ());
+                    page.view("right", "w-full h-full flex-col", |page| {
+                        let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+                        let bar = [val("name", APP), val("window", name), val("class", class)];
+                        page.put("toolbar", "bar-top", &bar);
+                        let below = [
+                            val("class", "w-full flex-1 min-h-0 flex-col"),
+                            // The toolbar is next to the buttons of the window already.
+                            val("safe-area", "0 inherit inherit"),
+                            val("safe-corners", "0 0 inherit inherit"),
+                        ];
+                        page.put_with("view", "steps", &below, |_| ());
+                    });
                 });
             });
         });
         side::draw_menus(&mut page);
         page.send(&self.out);
-        self.parts.clear();
+        self.root = "";
+        self.width = 0.0;
         self.side.clear();
         self.menu.clear();
+        self.edit.clear();
         self.query.clear();
-        self.entered = "";
-        self.is_phone = false;
+        self.entered = Place::default();
         self.draw();
     }
 
-    /// Phones have a toolbar with the title instead of a row for that, as other apps do.
-    fn shape(&mut self, page: &mut Page) {
-        let is_phone = device::is_phone();
-        if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
-            return;
+    /// Whether there is space for the list and a page next to each other
+    fn is_wide(&self) -> bool {
+        match self.width > 0.0 {
+            true => self.width >= WIDE,
+            false => !device::is_phone(),
         }
-        if !is_phone {
-            let bar = ["decorations", "bar-height"].map(Prop::remove);
-            page.patch("app-window", "settings", &bar);
-            page.patch("view", "body", &[val("class", BODY)]);
-            let nav = [
-                Prop::remove("toolbar"),
-                Prop::remove("sidebar-title"),
-                val("class", "w-full h-full"),
-            ];
-            page.patch("navigation-view", "nav", &nav);
-            page.remove("toolbar", "bar-top");
-            return page.patch_scroll("content", "w-full h-full", CONTENT);
-        }
-        let bar = [val("decorations", "overlay"), val("bar-height", "toolbar")];
-        page.patch("app-window", "settings", &bar);
-        let body = [val("class", format!("{BODY} flex flex-col"))];
-        page.patch("view", "body", &body);
-        page.patch_with("view", "body", |page| {
-            let bar = [
-                val("name", APP),
-                val("window", "settings"),
-                val(
-                    "class",
-                    "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0",
-                ),
-            ];
-            page.put("toolbar", "bar-top", &bar);
-            let nav = [
-                val("toolbar", "bar-top"),
-                val("sidebar-title", "Settings"),
-                val("class", "w-full flex-1 min-h-0"),
-            ];
-            page.patch("navigation-view", "nav", &nav);
-        });
-        let content = "flex flex-col p-page pb-safe-offset-4";
-        page.patch_scroll("content", "w-full h-full", content);
     }
 
-    /// The pages that there is something on
+    fn panes(&self) -> Panes {
+        Panes::of(
+            self.is_wide() || !self.is_in_page,
+            self.is_wide() || self.is_in_page,
+        )
+    }
+
+    /// The pages in the sidebar, as far as there is something on them
     fn pages(&self) -> Vec<&'static Info> {
-        let pages = PAGES.iter().filter(|p| self.has(p.name));
-        pages.collect()
+        let pages = PAGES.iter().filter(|p| p.parent().is_none());
+        pages.filter(|p| self.has(p.name)).collect()
     }
 
     fn has(&self, page: &str) -> bool {
         match page {
             // Neither of them is there on a phone, nor the other way around.
-            "dock" | "windows" | "pointer" if device::is_phone() => false,
+            pages::WORKSPACE | "dock" | "windows" | "pointer" if device::is_phone() => false,
             home::NAME => device::is_phone(),
-            privacy::NAME => self.privacy.is_there(),
-            programs::NAME => self.programs.is_there(&self.privacy),
+            privacy::SANDBOXES => self.privacy.has_sandboxes(),
             writing::NAME => self.writing.is_there(),
-            speech::NAME => self.speech.is_there(),
+            speech::NAME => self.speech.can_read(),
+            speech::DICTATION => self.speech.can_listen(),
+            pages::INPUT => self.typing.is_there(),
             components::NAME => self.components.is_there(),
             page => self.hardware.has(page),
         }
+    }
+
+    fn has_place(&self, place: &Place) -> bool {
+        match (place.page, place.of.as_str()) {
+            (page, "") => self.has(page),
+            (programs::NAME, app) => self.programs.has(app, &self.privacy, &self.defaults),
+            (_, permission) => self.privacy.has(permission),
+        }
+    }
+
+    fn title_of(&self, place: &Place) -> String {
+        match (place.page, place.of.as_str()) {
+            (_, "") => place.info().shown_title().to_owned(),
+            (programs::NAME, app) => self.programs.label(app, &self.privacy),
+            (_, permission) => self.privacy.label(permission).to_owned(),
+        }
+    }
+
+    /// The page to show: what someone wants, or else what it is in, or the first one
+    fn shown(&self) -> Place {
+        let mut place = Some(self.place.clone());
+        while let Some(wanted) = place {
+            if self.has_place(&wanted) {
+                return wanted;
+            }
+            place = wanted.parent();
+        }
+        Place::page(PAGES[0].name)
     }
 
     fn reveal(&self, page: &mut Page) {
@@ -349,63 +378,55 @@ impl App {
     }
 
     fn draw(&mut self) {
+        self.settings.finish_step();
         if !self.is_open {
             return;
         }
         let pages = self.pages();
-        let shown = pages.iter().find(|p| p.name == self.page);
-        let shown = *shown.unwrap_or(&pages[0]);
-        let is_new = self.entered != shown.name;
+        let place = self.shown();
+        let root = place.root();
+        let is_new = self.entered != place;
+        // It is where it was then.
+        let is_back = self.entered.parent().as_ref() == Some(&place);
         if is_new {
-            self.entered = shown.name;
+            self.entered = place.clone();
             self.is_marked = false;
-            self.hardware.enter(shown.name, &self.out);
-            if shown.name == "apps" {
+            self.hardware.enter(place.page, &self.out);
+            if root.name == programs::NAME {
                 self.defaults.enter();
                 self.defaults.refresh(&self.out);
             }
-            if shown.name == writing::NAME {
+            if place.page == writing::NAME {
                 self.writing.enter(&self.out);
             }
-            if shown.name == speech::NAME {
+            if place.page == speech::NAME {
                 self.speech.enter(&self.out);
             }
-            if shown.name == components::NAME {
+            if place.page == components::NAME {
                 self.components.enter(&self.out);
             }
         }
         let (side, chosen) = match self.query.trim() {
-            "" => (side::pages(&pages), side::place_of(&pages, shown.name)),
+            "" => (side::pages(&pages), side::place_of(&pages, root.name)),
             query => {
                 // Something can have come or gone.
-                self.found = pages::search(query, |found| self.is_there(found));
+                self.found = pages::search(query, self.singles(), |found| self.is_there(found));
                 self.current = self.current.min(self.found.len().saturating_sub(1));
                 // The one that Enter leads to
                 let chosen = (!self.found.is_empty()).then_some(self.current);
                 (side::found(&self.found), chosen)
             }
         };
-        let has_themes = shown.name == "looks" && !self.themes.is_empty();
+        let has_themes = place.page == "looks" && !self.themes.is_empty();
         if has_themes {
             self.themes.load(&self.look.props, &self.out);
         }
-        let content = Part::new("view", format!("page-{}", shown.name), |id, page| {
-            let mut props = vec![val("class", "w-full shrink-0 flex flex-col gap-2")];
-            // Apps can't press these switches for people.
-            let is_about_apps = matches!(shown.name, privacy::NAME | "notifications");
-            flag_if(&mut props, "only-people", is_about_apps);
-            page.put_with("view", id, &props, |page| {
-                self.draw_page(shown.name, page);
-            });
-        });
         let mut page = Page::new(());
-        self.shape(&mut page);
-        let showing = match self.is_in_page {
-            true => "content",
-            false => "sidebar",
-        };
-        let nav = [val("title", shown.shown_title()), val("showing", showing)];
+        let title = self.title_of(&place);
+        let nav = [val("title", &*title), val("toolbar", "bar-top")];
         page.patch("navigation-view", "nav", &nav);
+        split::show_in(&mut page, "nav", self.panes());
+        self.draw_steps(&place, &title, &mut page);
         // On a phone, the list is all that one sees then, and a tap opens the same page again.
         let is_only_list = device::is_phone() && !self.is_in_page && self.query.is_empty();
         let chosen = chosen.filter(|_| !is_only_list);
@@ -413,17 +434,30 @@ impl App {
         page.patch("source-list", side::LIST, &[val("selected", &*chosen)]);
         self.side
             .update_in("source-list", side::LIST, side, &mut page);
-        self.parts.update("content", vec![content], &mut page);
-        let menu = side::menu(&pages, shown.name);
+        let ways = side::Ways {
+            back: self.can_go_back(),
+            forward: self.forward.is_some(),
+        };
+        let is_open_page = if place.of.is_empty() { place.page } else { "" };
+        let menu = side::menu(&pages, |info| self.has(info.name), is_open_page, ways);
         self.menu
             .update_in("menu-item", "title-go", menu, &mut page);
+        self.draw_edit(&mut page);
         if is_new {
-            page.message("scroll-to", "content-scroll", &[val("y", "0")]);
+            if !is_back {
+                let which = match place.parent() {
+                    Some(_) => "inner",
+                    None => "content",
+                };
+                let view = format!("{which}-{}-scroll", root.name);
+                page.message("scroll-to", &view, &[val("y", "0")]);
+            }
             self.chosen = chosen.parse().ok();
             self.reveal(&mut page);
         }
         self.hardware.update_sheet(&mut page);
-        self.themes.update_sheet(&self.look.props, &mut page);
+        self.themes
+            .update_sheet(&self.look.props, &self.settings, &mut page);
         if let Some((field, seat)) = self.hardware.focus.take() {
             page.focus(&field, &seat);
         }
@@ -433,10 +467,108 @@ impl App {
         }
     }
 
-    fn draw_page(&self, name: &str, page: &mut Page) {
+    /// The page of the sidebar, and the one inside it, which slides over it
+    fn draw_steps(&mut self, place: &Place, title: &str, page: &mut Page) {
+        let root = place.root();
+        let is_inside = place.parent().is_some();
+        let steps = format!("steps-{}", root.name);
+        let (content, inner) = (
+            format!("content-{}", root.name),
+            format!("inner-{}", root.name),
+        );
+        // A new one, so that nothing slides between pages next to each other
+        if self.root != root.name {
+            if !self.root.is_empty() {
+                page.remove("navigation-view", &format!("steps-{}", self.root));
+            }
+            self.root = root.name;
+            self.parts.clear();
+            self.inner.clear();
+            self.programs.forget();
+            page.patch_with("view", "steps", |page| {
+                let props = [
+                    val("toolbar", "bar-top"),
+                    val("sidebar-title", root.shown_title()),
+                    val("title", title),
+                    val("panes", if is_inside { "content" } else { "sidebar" }),
+                    val("class", "w-full h-full"),
+                ];
+                page.put_with("navigation-view", &steps, &props, |page| {
+                    page.slot("sidebar", |page| {
+                        page.scroll(&content, "w-full h-full", CONTENT, |_| ());
+                    });
+                    page.scroll(&inner, "w-full h-full", CONTENT, |_| ());
+                });
+            });
+        }
+        let below = self.part_of(&Place::page(root.name));
+        self.parts.update(&content, vec![below], page);
+        // While it slides away, it stays as it was.
+        if is_inside {
+            let part = self.part_of(place);
+            self.inner.update(&inner, vec![part], page);
+            page.patch("navigation-view", &steps, &[val("title", title)]);
+        }
+        split::show_in(page, &steps, Panes::of(!is_inside, is_inside));
+    }
+
+    fn part_of(&self, place: &Place) -> Part {
+        Part::new("view", format!("page-{}", place.name()), |id, page| {
+            let mut props = vec![val("class", "w-full shrink-0 flex flex-col gap-2")];
+            // Apps can't press these switches for people.
+            let is_about_apps = matches!(
+                place.page,
+                privacy::NAME | privacy::SANDBOXES | "notifications"
+            );
+            let is_about_apps = is_about_apps || !place.of.is_empty();
+            flag_if(&mut props, "only-people", is_about_apps);
+            page.put_with("view", id, &props, |page| self.draw_page(place, page));
+        })
+    }
+
+    /// What the row that leads to a page says about it
+    fn value_of(&self, page: &str) -> String {
+        let on = |is_on: bool| if is_on { "On" } else { "Off" }.to_owned();
+        match page {
+            pages::SPELLING => {
+                let spelling = self.settings.get("text-spelling");
+                on(!matches!(spelling, "off" | "false"))
+            }
+            speech::DICTATION => on(self.settings.is("dictation-enabled")),
+            page => self.hardware.summary(page),
+        }
+    }
+
+    /// Rows that lead to the pages inside one
+    fn draw_links(&self, name: &str, page: &mut Page) {
+        let mut inside = pages::all_inside(name);
+        inside.retain(|info| self.has(info.name));
+        if inside.is_empty() {
+            return;
+        }
+        parts::card(&format!("inside-{name}"), "", page, |page| {
+            for info in inside {
+                let value = self.value_of(info.name);
+                parts::link(info.name, info.icon, info.shown_title(), &value, page);
+            }
+        });
+    }
+
+    fn draw_page(&self, place: &Place, page: &mut Page) {
+        match (place.page, place.of.as_str()) {
+            (name, "") => self.draw_named(name, page),
+            (programs::NAME, app) => {
+                (self.programs).draw_app(app, &self.privacy, &self.defaults, page);
+            }
+            (_, permission) => self.privacy.draw_one(permission, false, page),
+        }
+    }
+
+    fn draw_named(&self, name: &str, page: &mut Page) {
         let is_from_others = matches!(name, "wifi" | "printers" | "users" | "storage")
             || matches!(name, "network" | "bluetooth" | "sound" | "power" | "apps")
-            || matches!(name, privacy::NAME | programs::NAME | components::NAME);
+            || matches!(name, privacy::NAME | programs::NAME | components::NAME)
+            || matches!(name, privacy::SANDBOXES | pages::GENERAL | pages::WORKSPACE);
         if self.look.id.is_none() && !is_from_others && name != "about" {
             let text = "Settings aren’t available because byo-settings isn’t running";
             return page.text("nobody", text, "text-sm text-fg-muted");
@@ -457,27 +589,28 @@ impl App {
             }
             home::NAME => home::draw(&self.settings, page),
             "dock" => {
-                dock::draw(&self.look.props, &self.settings, page);
+                dock::draw(self.themes.of(&self.look.props), &self.settings, page);
                 self.lists.draw(page);
             }
             "windows" => windows::draw(self.themes.of(&self.look.props), &self.settings, page),
-            "keys" => {
-                // The one that people have there comes first.
-                if device::is_phone() {
-                    home::draw_keyboard(&self.settings, page);
-                }
+            pages::GENERAL | pages::WORKSPACE => self.draw_links(name, page),
+            pages::KEYBOARD => {
                 keys::draw(&self.keys.props, page);
-                self.spelling.draw(self.settings.get("text-spelling"), page);
-                self.typing.draw(page);
-                if !device::is_phone() {
-                    home::draw_keyboard(&self.settings, page);
-                }
+                self.draw_links(name, page);
             }
+            pages::SCREEN_KEYS => home::draw_keyboard(&self.settings, page),
+            pages::INPUT => self.typing.draw(page),
+            pages::SPELLING => self.spelling.draw(self.settings.get("text-spelling"), page),
             "apps" => self.defaults.draw(page),
-            privacy::NAME => self.privacy.draw(page),
+            privacy::NAME => {
+                self.privacy.draw(page);
+                self.draw_links(name, page);
+            }
+            privacy::SANDBOXES => self.privacy.draw_sandboxes(page),
             programs::NAME => {
+                self.draw_links(name, page);
                 programs::draw_tabs(&self.look.props, &self.settings, page);
-                self.programs.draw(&self.privacy, page);
+                self.programs.draw(&self.privacy, &self.defaults, page);
             }
             "notifications" => others::draw_notifications(&self.settings, &self.privacy, page),
             "clipboard" => others::draw_clipboard(&self.settings, page),
@@ -486,6 +619,7 @@ impl App {
             "lock" => others::draw_lock(&self.settings, page),
             writing::NAME => self.writing.draw(page),
             speech::NAME => self.speech.draw(&self.settings, page),
+            speech::DICTATION => self.speech.draw_dictation(&self.settings, page),
             components::NAME => self.components.draw(page),
             "about" => about::draw(&self.facts, page),
             "clock" => {
@@ -497,9 +631,9 @@ impl App {
                 }
             }
             "region" => self.hardware.draw_region(&self.settings, page),
-            "accessibility" => {
-                let has_speech = self.has(speech::NAME);
-                system::draw_accessibility(&self.look.props, &self.keys.props, has_speech, page);
+            pages::ACCESSIBILITY => {
+                system::draw_accessibility(&self.look.props, &self.keys.props, page);
+                self.draw_links(name, page);
             }
             name => self.hardware.draw(name, page),
         }
@@ -507,14 +641,27 @@ impl App {
 
     /// Whether something can be seen, as many rows depend on others, or on what the computer has
     fn is_there(&self, found: &Found) -> bool {
-        self.has(found.page)
+        self.has_place(&found.place)
             && found
                 .row
-                .is_none_or(|row| self.place(found.page, row).is_some())
+                .is_none_or(|row| self.object_of(&found.place, row).is_some())
+    }
+
+    /// The pages about single apps and permissions, and what they are called
+    fn singles(&self) -> Vec<(Place, String)> {
+        let apps = self.programs.all(&self.privacy, &self.defaults).into_iter();
+        let apps = apps.map(|app| (Place::app(&app.name), app.label));
+        let permissions = self.privacy.names().into_iter().map(|name| {
+            let label = self.privacy.label(name).to_owned();
+            (Place::permission(name), label)
+        });
+        // There is a page about this one already.
+        let permissions = permissions.filter(|(place, _)| place.of != "notifications");
+        apps.chain(permissions).collect()
     }
 
     /// The object for something on a page, which is a row or a whole group, if it is there
-    fn place(&self, on: &str, row: &str) -> Option<(&'static str, String)> {
+    fn object_of(&self, on: &Place, row: &str) -> Option<(&'static str, String)> {
         let mut page = Page::new(());
         self.draw_page(on, &mut page);
         let all = String::from_utf8_lossy(&page.commands);
@@ -527,31 +674,61 @@ impl App {
     }
 
     fn go(&mut self, name: &str) {
-        if let Some(info) = pages::find(name) {
-            self.page = info.name;
-            self.is_in_page = true;
-            // Also if it is shown already: this looks for networks again.
-            self.entered = "";
-            self.draw();
+        if let Some(place) = Place::find(name) {
+            self.go_to_place(place);
         }
     }
 
-    /// The next page, or the one before
+    fn go_to_place(&mut self, place: Place) {
+        self.place = place;
+        self.is_in_page = true;
+        self.forward = None;
+        // Also if it is shown already: this looks for networks again.
+        self.entered = Place::default();
+        self.draw();
+    }
+
+    /// The next page in the sidebar, or the one before
     fn go_by(&mut self, step: isize) {
         let pages = self.pages();
-        let at = pages.iter().position(|p| p.name == self.entered);
+        let root = self.entered.root().name;
+        let at = pages.iter().position(|p| p.name == root);
         let at = at.unwrap_or(0).saturating_add_signed(step);
         self.go(pages[at.min(pages.len() - 1)].name);
     }
 
+    fn can_go_back(&self) -> bool {
+        self.entered.parent().is_some() || self.panes() == Panes::Rest
+    }
+
+    /// To the page that leads to this one, or to the list if there is only space for that
+    fn go_back(&mut self) {
+        match self.entered.parent() {
+            Some(parent) => {
+                self.forward = Some(self.entered.clone());
+                self.place = parent;
+            }
+            None => self.is_in_page = false,
+        }
+        self.draw();
+    }
+
+    /// To the one that someone has gone back from
+    fn go_forward(&mut self) {
+        if let Some(place) = self.forward.take() {
+            self.go_to_place(place);
+        }
+    }
+
     /// Show something that was found, and mark it for a moment.
     fn go_to(&mut self, i: usize) {
-        let Some(found) = self.found.get(i).copied() else {
+        let Some(found) = self.found.get(i).cloned() else {
             return;
         };
         self.current = i;
-        self.go(found.page);
-        let Some((kind, row)) = found.row.and_then(|row| self.place(found.page, row)) else {
+        self.go_to_place(found.place.clone());
+        let object = found.row.and_then(|row| self.object_of(&found.place, row));
+        let Some((kind, row)) = object else {
             return;
         };
         if kind == "form-group" {
@@ -648,7 +825,12 @@ impl App {
             self.screens.forget_size(&mut self.settings, out);
             return true;
         }
-        self.hardware.event(kind, id, props, out)
+        let before = match kind {
+            "change" | "press" | "reorder" => self.others(),
+            _ => Vec::new(),
+        };
+        let is_about = self.programs.event(kind, id, props)
+            || self.hardware.event(kind, id, props, out)
             || self.typing.event(kind, id, props, out)
             || self.writing.event(kind, id, props, out)
             || self.speech.event(kind, id, props, out)
@@ -660,7 +842,13 @@ impl App {
             || desktop::event(kind, id, props, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
             || self.lists.event(kind, id, props, &mut self.settings, out)
-            || self.settings.event(kind, id, props, out)
+            || self.settings.event(kind, id, props, out);
+        // Someone else has changed these.
+        let is_heard = kind == "change" && (id.starts_with("input-") || id.starts_with("write-"));
+        if is_about && !is_heard {
+            self.note_others(before);
+        }
+        is_about
     }
 
     /// Something about a dictionary. Returns whether to go on, as it could have been what kept us from ending.
@@ -681,21 +869,12 @@ impl App {
             "find" => self.focus_field(seat),
             "previous" => self.go_by(-1),
             "next" => self.go_by(1),
+            "back" if self.can_go_back() => self.go_back(),
+            "forward" => self.go_forward(),
+            "undo" | "redo" => self.step(name == "undo"),
             _ => {}
         }
         true
-    }
-
-    /// Something that one of the sheets for the look has to say
-    fn answer(&self, answered: colors::Answered) {
-        if let Some(page) = answered.page {
-            page.send(&self.out);
-        }
-        let look = self.look.id.as_ref();
-        if let Some(look) = look.filter(|_| !answered.changes.is_empty()) {
-            self.out
-                .batch(|em| em.message("set", look, &answered.changes));
-        }
     }
 
     /// Returns whether to go on.
@@ -715,7 +894,8 @@ impl App {
             self.answer(answered);
             return true;
         }
-        let answered = self.themes.sheet_event(kind, id, props, &self.look.props);
+        let look = &self.look.props;
+        let answered = (self.themes).sheet_event(kind, id, props, look, &mut self.settings);
         if let Some(answered) = answered {
             // The arrows shouldn't scroll as well.
             self.is_handled = kind == "keydown";
@@ -727,20 +907,21 @@ impl App {
             self.draw();
             return true;
         }
-        let theme = self.themes.of(&self.look.props);
-        if let Some(new) = windows::event(kind, id, theme, &mut self.settings, &self.out) {
-            self.look.set(new, &self.out);
+        if let Some(new) = windows::event(kind, id, &mut self.settings, &self.out) {
+            self.set_props("appearance", &[new]);
             self.draw();
             return true;
         }
         let new = self.themes.event(kind, id, &self.look.props);
         let new = new.or_else(|| looks::event(kind, id, props, &self.out));
         if let Some(new) = new.or_else(|| pointer::event(kind, id, props, &self.out)) {
-            self.look.set(new, &self.out);
+            self.set_props("appearance", &[new]);
+            self.draw();
             return true;
         }
         if let Some(new) = keys::event(kind, id, props) {
-            self.keys.set(new, &self.out);
+            self.set_props("keys", &[new]);
+            self.draw();
             return true;
         }
         match (kind, id) {
@@ -768,6 +949,16 @@ impl App {
                 self.is_in_page = false;
                 self.draw();
             }
+            ("back", id) if id.starts_with("steps-") => self.go_back(),
+            ("resize", "body") => {
+                let before = self.panes();
+                self.width = get(props, "width")
+                    .and_then(|w| w.parse().ok())
+                    .unwrap_or(0.0);
+                if self.panes() != before {
+                    self.draw();
+                }
+            }
             ("quit", "main") => {
                 self.spelling.dictionaries.stop(&self.out);
                 return false;
@@ -784,8 +975,8 @@ impl App {
             }
             ("activate", "main") => self.open(seat),
             ("open", "main") => {
-                if let Some(page) = get(props, "url").and_then(pages::of_address) {
-                    self.go(page.name);
+                if let Some(page) = get(props, "url").and_then(Place::of_address) {
+                    self.go_to_place(page);
                 }
                 self.open(seat);
             }
@@ -808,7 +999,7 @@ impl App {
             ("press", "launch-mixer") => self.launch("mixer", seat),
             ("press", "launch-disk-usage") => self.launch("disk-usage", seat),
             ("press", "launch-disk-utility") => self.launch("disk-utility", seat),
-            ("press", id) if id.starts_with("page-") => self.go(&id["page-".len()..]),
+            ("press", id) if id.starts_with("link-") => self.go(&id["link-".len()..]),
             ("press", "launch-device") => self.launch("device-info", seat),
             ("press", "launch-licenses") => self.launch("licenses", seat),
             ("press", "launch-config") => self.launch("config-editor", seat),
@@ -818,12 +1009,6 @@ impl App {
                 props.extend(seat.map(|s| val("seat", s)));
                 let app = "apps:byo-clipboard-history".to_owned();
                 self.hardware.launch(app, &props, &self.out);
-            }
-            ("press", id) if id.starts_with("allowed-") => {
-                let card = self.privacy.show_app(&id["allowed-".len()..]);
-                self.go(privacy::NAME);
-                self.out
-                    .batch(|em| em.message("reveal", &card, &[] as &[Prop]));
             }
             ("press", id) => {
                 if let Some((app, action)) = self.programs.pressed(id) {
@@ -849,6 +1034,12 @@ impl App {
             }
             ("body", "w") if has_command => "close",
             ("body", "f") if has_command => "find",
+            // Fields have undone something of their own then.
+            ("body", "z" | "Z") if has_command && has(props, "mod-shift") => "redo",
+            ("body", "z") if has_command => "undo",
+            ("body", "[") if has_command => "back",
+            ("body", "]") if has_command => "forward",
+            ("body", "Escape") if self.can_go_back() => "back",
             ("body", "ArrowDown") => "next",
             ("body", "ArrowUp") => "previous",
             _ => return true,
@@ -887,6 +1078,7 @@ impl App {
                     props,
                 } => {
                     let goes_on = self.event(kind.as_str(), &id, &props);
+                    self.settings.finish_step();
                     let is_handled = std::mem::take(&mut self.is_handled);
                     let mut answer = Vec::new();
                     answer.extend(is_handled.then(|| val("handled", "true")));
@@ -930,6 +1122,7 @@ impl App {
                     if kind == themes::OBSERVED =>
                 {
                     self.themes.update(command);
+                    self.follow_colors();
                     has_changed = true;
                 }
                 Command::Upsert { ref kind, .. }
@@ -967,7 +1160,7 @@ impl App {
                 Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
                     if kind == components::OBSERVED =>
                 {
-                    let is_shown = self.is_open && self.entered == components::NAME;
+                    let is_shown = self.is_open && self.entered.page == components::NAME;
                     self.components.update(command, is_shown, &self.out);
                     has_changed = true;
                 }
@@ -1016,7 +1209,7 @@ impl App {
                 _ => {}
             }
         }
-        if self.entered == "apps" && self.is_open {
+        if self.root == programs::NAME && self.is_open {
             self.defaults.refresh(&self.out);
         }
         if has_changed {
@@ -1033,9 +1226,9 @@ fn main() {
     if let Some(page) = std::env::args()
         .nth(1)
         .as_deref()
-        .and_then(pages::of_address)
+        .and_then(Place::of_address)
     {
-        app.go(page.name);
+        app.go_to_place(page);
     }
     app.open(None);
     let (sender, inputs) = mpsc::channel();

@@ -75,10 +75,10 @@ fn layouts(settings: &Settings) -> Vec<&str> {
     all.filter(|l| *l != AUTO).collect()
 }
 
-/// The keyboard on the screen, on the page “Keyboard”
+/// The page “On-Screen Keyboard”
 pub fn draw_keyboard(settings: &Settings, page: &mut Page) {
     let note = "For phones and touchscreens";
-    card_with_note("screen-keys", "On-screen keyboard", note, page, |page| {
+    card_with_note("screen-keys", "", note, page, |page| {
         let shows = settings.get("keyboard-show");
         let note = match shows {
             AUTO => "On phones, and elsewhere when you select a text field",

@@ -109,7 +109,7 @@ to stop that. What runs as root doesn't listen to us at all, and the button says
 
 ## The service
 
-`byo-components` knows which of them are there, how large they are, and what would still need them. **Settings > Components** shows that, and
+`byo-components` knows which of them are there, how large they are, and what would still need them. **Settings > Apps > Components** shows that, and
 is where they can be removed. An app that offers something itself runs the same code of `byo_kit`, and tells the service when it is done.
 
 The object is `components:components`, of type `components`. Its `version` is another one whenever something has changed, and while something is

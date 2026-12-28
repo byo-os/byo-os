@@ -1,4 +1,4 @@
-//! Which languages someone types, on the page “Keyboard”: the domain `input`, which `byo-input` reads.
+//! “Input Sources”: which languages someone types. That is the domain `input`, which `byo-input` reads.
 
 use byo::{Command, Prop};
 use byo_kit::form::{Moves, card_in_order, movable_row, remove, reordered};
@@ -7,6 +7,7 @@ use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
 use crate::parts::{card, row, select, switch};
+use crate::undo::Value;
 
 /// Keys, what they are by default, and what they mean for whom
 const OPTIONS: [(&str, bool, &str, &str, &str); 6] = [
@@ -111,6 +112,11 @@ impl Typing {
         lines.filter_map(|l| l.split_once('='))
     }
 
+    /// Whether anyone can have others
+    pub fn is_there(&self) -> bool {
+        self.methods.is_some()
+    }
+
     pub fn draw(&self, page: &mut Page) {
         if self.methods.is_none() {
             return;
@@ -118,19 +124,13 @@ impl Typing {
         let mut order: Vec<_> = self.sources.iter().map(|s| format!("source-{s}")).collect();
         order.extend(["source-add-r".to_owned(), "input-words".to_owned()]);
         card_in_order("input", "Languages", &order, page, |page| {
-            for (i, source) in self.sources.iter().enumerate() {
+            for source in &self.sources {
                 let found = self.available().find(|(id, _)| id == source);
                 let name = found.map_or(source.as_str(), |(_, name)| name);
-                let note = match i {
-                    0 if self.sources.len() > 1 => {
-                        "⌃Space switches to the previous language, ⌃⌥Space to the next"
-                    }
-                    _ => "",
-                };
                 let is_only = self.sources.len() == 1;
                 let moves = if is_only { Moves::No } else { Moves::Yes };
                 let id = format!("source-{source}");
-                movable_row(&id, moves, ("", name, note), page, |page| {
+                movable_row(&id, moves, ("", name, ""), page, |page| {
                     remove(&format!("source-remove-{source}"), name, is_only, page);
                 });
             }
@@ -159,6 +159,10 @@ impl Typing {
                 });
             }
         });
+        if self.sources.len() > 1 {
+            let footer = "⌃Space switches to the previous language, and ⌃⌥Space to the next one.";
+            page.patch("form-group", "input", &[val("footer", footer)]);
+        }
         let options = OPTIONS
             .iter()
             .zip(self.options)
@@ -178,6 +182,17 @@ impl Typing {
                 page.put("button", "input-forget", &props);
             });
         });
+    }
+
+    /// The IDs of the settings, and what they are now
+    pub fn values(&self) -> Vec<(String, Value)> {
+        let sources = Value::of_kind(&self.sources.join("\n"), "list");
+        let options = OPTIONS.iter().zip(self.options).map(|((key, ..), is_on)| {
+            let value = Value::of_kind(&is_on.to_string(), "bool");
+            (format!("input-{key}"), value)
+        });
+        let sources = std::iter::once(("input-sources".to_owned(), sources));
+        sources.chain(options).collect()
     }
 
     fn set_sources(&self, out: &SharedOut) {

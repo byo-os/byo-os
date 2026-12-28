@@ -1,7 +1,10 @@
-//! Which pages there are, and finding single settings on them.
+//! Which pages there are, which of them are inside others, and finding single settings on them.
 
 use byo_kit::device;
 use byo_kit::find::rank;
+
+use crate::parts::app_icon;
+use crate::{home, privacy, programs, speech};
 
 pub struct Info {
     /// Also in addresses such as `byo-settings:dock`
@@ -10,6 +13,8 @@ pub struct Info {
     pub icon: &'static str,
     /// Those next to each other with the same one are below this heading.
     pub group: &'static str,
+    /// The page that leads to it, or nothing if it is in the sidebar
+    parent: &'static str,
     /// What else people could look for
     words: &'static str,
 }
@@ -26,27 +31,51 @@ const fn page(
         title,
         icon,
         group,
+        parent: "",
         words,
     }
 }
 
-const INPUT: &str = "Input";
+/// One that a row on another page leads to. Rows are in the same order.
+const fn inside(
+    parent: &'static str,
+    name: &'static str,
+    title: &'static str,
+    icon: &'static str,
+    words: &'static str,
+) -> Info {
+    Info {
+        name,
+        title,
+        icon,
+        group: "",
+        parent,
+        words,
+    }
+}
+
+/// “Desktop and Dock”, which isn't there on a phone
+pub const WORKSPACE: &str = "workspace";
+pub const GENERAL: &str = "general";
+pub const KEYBOARD: &str = "keys";
+pub const ACCESSIBILITY: &str = "accessibility";
+pub const INPUT: &str = "input";
+pub const SPELLING: &str = "spelling";
+pub const SCREEN_KEYS: &str = "screen-keys";
+
 const DEVICES: &str = "Devices";
 const SYSTEM: &str = "System";
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 31] = [
+pub static PAGES: [Info; 38] = [
     page("", "looks", "Appearance", "sf:paintbrush.fill fd:preferences-desktop-theme", "theme look dark light"),
-    page("", "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
-    page("", crate::home::NAME, "Home Screen", "sf:square.grid.3x3.fill fd:view-app-grid", "apps folders dock reset"),
-    page("", "dock", "Dock and Menu Bar", "sf:menubar.dock.rectangle fd:user-desktop", "panel taskbar"),
-    page("", "windows", "Windows", "sf:rectangle.on.rectangle fd:preferences-system-windows", "hot corners"),
+    page("", WORKSPACE, "Desktop and Dock", "sf:menubar.dock.rectangle fd:user-desktop", "wallpaper windows menu bar"),
+    inside(WORKSPACE, "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
+    inside(WORKSPACE, "dock", "Dock and Menu Bar", "sf:menubar.dock.rectangle fd:user-desktop", "panel taskbar"),
+    inside(WORKSPACE, "windows", "Windows", "sf:rectangle.on.rectangle fd:preferences-system-windows", "hot corners"),
+    page("", home::NAME, "Home Screen", "sf:square.grid.3x3.fill fd:view-app-grid", "apps folders dock reset"),
     page("", "notifications", "Notifications", "sf:bell.badge.fill fd:preferences-system-notifications",
         "quiet alerts messages permissions"),
-    page(INPUT, "keys", "Keyboard", "sf:keyboard.fill fd:input-keyboard", "typing languages"),
-    page(INPUT, "pointer", "Mouse Pointer", "sf:cursorarrow fd:input-mouse", "cursor cursors"),
-    page(INPUT, "speech", "Speech", "sf:waveform fd:preferences-desktop-accessibility",
-        "dictation voice voices speak read aloud text to microphone whisper piper accessibility"),
     page(DEVICES, "wifi", "Wi-Fi", "sf:wifi fd:network-wireless", "wireless wlan internet network password hidden"),
     page(DEVICES, "network", "Network", "sf:network fd:network-wired",
         "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"),
@@ -54,30 +83,44 @@ pub static PAGES: [Info; 31] = [
     page(DEVICES, "sound", "Sound", "sf:speaker.wave.2.fill fd:audio-volume-high", "audio"),
     page(DEVICES, "display", "Display", "sf:display fd:video-display", "screen screens monitor monitors resolution arrangement"),
     page(DEVICES, "power", "Power", "sf:battery.100 fd:battery", "energy"),
+    page(DEVICES, KEYBOARD, "Keyboard", "sf:keyboard.fill fd:input-keyboard", "typing languages shortcuts"),
+    inside(KEYBOARD, SCREEN_KEYS, "On-Screen Keyboard", "sf:keyboard fd:input-keyboard-virtual", "touch virtual phone tablet"),
+    inside(KEYBOARD, INPUT, "Input Sources", "sf:globe fd:preferences-desktop-locale",
+        "input methods languages layout typing japanese chinese korean"),
+    inside(KEYBOARD, SPELLING, "Spelling", "sf:textformat.abc.dottedunderline fd:tools-check-spelling",
+        "dictionaries dictionary mistakes text"),
+    inside(KEYBOARD, speech::DICTATION, "Dictation", "sf:mic.fill fd:audio-input-microphone",
+        "voice speak speech to text microphone whisper accessibility"),
+    page(DEVICES, "pointer", "Mouse Pointer", "sf:cursorarrow fd:input-mouse", "cursor cursors"),
     page(DEVICES, "printers", "Printers", "sf:printer.fill fd:printer", "print printing queue jobs scanner"),
-    page(SYSTEM, "accessibility", "Accessibility", "sf:accessibility fd:preferences-desktop-accessibility",
-        "text size contrast motion zoom pointer larger keyboard dictation"),
-    page(SYSTEM, "clock", "Date and Time", "sf:clock.fill fd:preferences-system-time",
-        "clock timezone time zone 24-hour calendar automatic ntp"),
-    page(SYSTEM, "region", "Language and Region", "sf:globe fd:preferences-desktop-locale",
+    page(SYSTEM, GENERAL, "General", "sf:gearshape fd:preferences-system", "system computer"),
+    inside(GENERAL, "about", "About", "sf:info.circle fd:help-about", "version computer processor memory licenses"),
+    inside(GENERAL, "region", "Language and Region", "sf:globe fd:preferences-desktop-locale",
         "country formats units celsius fahrenheit metric locale"),
-    page(SYSTEM, "users", "Users", "sf:person.2.fill fd:system-users", "accounts name picture avatar"),
-    page(SYSTEM, "storage", "Storage", "sf:internaldrive.fill fd:drive-harddisk", "disk space free full volumes"),
-    page(SYSTEM, "apps", "Default Apps", "sf:arrow.up.forward.app fd:preferences-desktop-default-applications",
-        "open with browser mail music pictures videos text PDF folders archives calendar"),
-    page(SYSTEM, "programs", "Apps", "sf:square.grid.2x2.fill fd:preferences-desktop-apps",
-        "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"),
-    page(SYSTEM, "components", "Components", "sf:shippingbox.fill fd:package-x-generic",
-        "install uninstall remove dependencies packages downloads optional extensions ffmpeg mpv qemu podman transmission ladybird dictionaries voices"),
-    page(SYSTEM, "files", "Files and Search", "sf:folder fd:system-file-manager", "archives"),
-    page(SYSTEM, "writing", "Writing Tools", "sf:text.badge.checkmark fd:tools-check-spelling",
+    inside(GENERAL, "clock", "Date and Time", "sf:clock.fill fd:preferences-system-time",
+        "clock timezone time zone 24-hour calendar automatic ntp"),
+    inside(GENERAL, "storage", "Storage", "sf:internaldrive.fill fd:drive-harddisk", "disk space free full volumes"),
+    inside(GENERAL, "users", "Users", "sf:person.2.fill fd:system-users", "accounts name picture avatar"),
+    inside(GENERAL, "files", "Files and Search", "sf:folder fd:system-file-manager", "archives"),
+    inside(GENERAL, "clipboard", "Clipboard", "sf:doc.on.clipboard fd:edit-paste", "copy paste history"),
+    inside(GENERAL, "capture", "Screenshots", "sf:camera.viewfinder fd:applets-screenshooter", "recordings videos screen capture"),
+    inside(GENERAL, "writing", "Writing Tools", "sf:text.badge.checkmark fd:tools-check-spelling",
         "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"),
-    page(SYSTEM, "clipboard", "Clipboard", "sf:doc.on.clipboard fd:edit-paste", "copy paste history"),
-    page(SYSTEM, "capture", "Screenshots", "sf:camera.viewfinder fd:applets-screenshooter", "recordings videos screen capture"),
-    page(SYSTEM, "lock", "Lock Screen", "sf:lock.fill fd:system-lock-screen", "locking passwords security privacy"),
-    page(SYSTEM, "privacy", "Privacy and Security", "sf:hand.raised.fill fd:preferences-system-privacy",
+    page(SYSTEM, programs::NAME, "Apps", "sf:square.grid.2x2.fill fd:preferences-desktop-apps",
+        "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"),
+    inside(programs::NAME, "apps", "Default Apps", "sf:arrow.up.forward.app fd:preferences-desktop-default-applications",
+        "open with browser mail music pictures videos text PDF folders archives calendar"),
+    inside(programs::NAME, "components", "Components", "sf:shippingbox.fill fd:package-x-generic",
+        "install uninstall remove dependencies packages downloads optional extensions ffmpeg mpv qemu podman transmission ladybird dictionaries voices"),
+    page(SYSTEM, privacy::NAME, "Privacy and Security", "sf:hand.raised.fill fd:preferences-system-privacy",
         "permissions apps sandbox contacts calendars notifications recording"),
-    page(SYSTEM, "about", "About", "sf:info.circle fd:help-about", "version computer processor memory licenses"),
+    inside(privacy::NAME, privacy::SANDBOXES, "Sandboxes", "sf:shippingbox.fill fd:security-high",
+        "sandbox restrict files network access apps"),
+    inside(privacy::NAME, "lock", "Lock Screen", "sf:lock.fill fd:system-lock-screen", "locking passwords security privacy"),
+    page(SYSTEM, ACCESSIBILITY, "Accessibility", "sf:accessibility fd:preferences-desktop-accessibility",
+        "text size contrast motion zoom pointer larger keyboard dictation"),
+    inside(ACCESSIBILITY, speech::NAME, "Spoken Text", "sf:waveform fd:preferences-desktop-accessibility",
+        "voice voices speak read aloud text to speech piper"),
 ];
 
 impl Info {
@@ -88,16 +131,110 @@ impl Info {
             _ => self.title,
         }
     }
+
+    pub fn parent(&self) -> Option<&'static Info> {
+        // The others there aren't for phones, so a page for one alone would only be in the way.
+        match self.parent {
+            WORKSPACE if device::is_phone() => None,
+            parent => find(parent),
+        }
+    }
 }
 
 pub fn find(name: &str) -> Option<&'static Info> {
     PAGES.iter().find(|p| p.name == name)
 }
 
-/// The page in an address such as `byo-settings:dock`
-pub fn of_address(address: &str) -> Option<&'static Info> {
-    let name = address.strip_prefix("byo-settings:")?;
-    find(name.trim_matches('/'))
+/// The pages that rows on another one lead to
+pub fn all_inside(parent: &str) -> Vec<&'static Info> {
+    let is_inside = |p: &&Info| p.parent().is_some_and(|p| p.name == parent);
+    PAGES.iter().filter(is_inside).collect()
+}
+
+/// One page: that of a name, or one that is only about a single app or permission
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Place {
+    /// One of [`PAGES`]. For a single app or permission, it is the page that has all of them.
+    pub page: &'static str,
+    /// The name of the app or permission, or nothing
+    pub of: String,
+}
+
+/// How names of pages about single things begin, and which page has all of these
+const SINGLE: [(&str, &str); 2] = [("app-", programs::NAME), ("permission-", privacy::NAME)];
+
+impl Place {
+    pub fn page(page: &'static str) -> Self {
+        let of = String::new();
+        Self { page, of }
+    }
+
+    pub fn app(name: &str) -> Self {
+        Self {
+            page: programs::NAME,
+            of: name.to_owned(),
+        }
+    }
+
+    pub fn permission(name: &str) -> Self {
+        Self {
+            page: privacy::NAME,
+            of: name.to_owned(),
+        }
+    }
+
+    /// The one with this name, such as `dock` or `app-byo-notes`. Nobody has checked if there is such an app.
+    pub fn find(name: &str) -> Option<Self> {
+        if let Some(info) = find(name) {
+            return Some(Self::page(info.name));
+        }
+        SINGLE.iter().find_map(|&(start, page)| {
+            let of = name.strip_prefix(start).filter(|of| !of.is_empty())?;
+            Some(Self {
+                page,
+                of: of.to_owned(),
+            })
+        })
+    }
+
+    /// The page in an address such as `byo-settings:dock`
+    pub fn of_address(address: &str) -> Option<Self> {
+        let name = address.strip_prefix("byo-settings:")?;
+        Self::find(name.trim_matches('/'))
+    }
+
+    /// Also the end of IDs
+    pub fn name(&self) -> String {
+        let start = SINGLE.iter().find(|(_, page)| *page == self.page);
+        match start.filter(|_| !self.of.is_empty()) {
+            Some((start, _)) => format!("{start}{}", self.of),
+            None => self.page.to_owned(),
+        }
+    }
+
+    pub fn info(&self) -> &'static Info {
+        find(self.page).unwrap_or(&PAGES[0])
+    }
+
+    /// The page that one gets to when going back
+    pub fn parent(&self) -> Option<Self> {
+        match self.of.is_empty() {
+            true => self.info().parent().map(|p| Self::page(p.name)),
+            false => Some(Self::page(self.page)),
+        }
+    }
+
+    /// The one in the sidebar that it belongs to
+    pub fn root(&self) -> &'static Info {
+        self.parent().map_or_else(|| self.info(), |p| p.root())
+    }
+
+    pub fn icon(&self) -> String {
+        match self.page {
+            programs::NAME if !self.of.is_empty() => app_icon(&self.of),
+            _ => self.info().icon.to_owned(),
+        }
+    }
 }
 
 /// The page, its row, what it is called in a list without the page around it, and what else people could look for
@@ -105,7 +242,7 @@ type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
 pub static SETTINGS: [Setting; 125] = [
-    ("looks", "theme", "Theme", "style skin retro classic redmond cupertino"),
+    ("looks", "theme", "Theme", "style skin retro classic redmond cupertino match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
@@ -114,7 +251,7 @@ pub static SETTINGS: [Setting; 125] = [
     ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stop none"),
     ("looks", "titlebars-r", "Title bars", "windows always caption"),
     ("looks", "window-animation-r", "Window animations", "open close minimize effects zoom fade glass outlines title bar none"),
-    ("looks", "window-zoom-r", "Zoom button", "maximize green fit content fill screen double-click title bar"),
+    ("looks", "window-zoom-r", "Maximize button", "zoom green full screen fullscreen fit content fill size option window double-click title bar"),
     ("looks", "scale", "Text size", "font larger smaller scale zoom"),
     ("looks", "contrast-r", "Increase contrast", "more high accessibility"),
     ("looks", "reduced-motion-r", "Reduce motion", "less animations accessibility"),
@@ -154,25 +291,25 @@ pub static SETTINGS: [Setting; 125] = [
     ("keys", "keys", "Keyboard shortcuts", "keys mac pc command control"),
     ("keys", "key-navigation-r", "Keyboard navigation", "tab focus buttons controls accessibility"),
     ("keys", "text-editing-r", "Text editing", "editing emacs vim keys"),
-    ("keys", "spelling-r", "Check spelling", "mistakes dictionary"),
-    ("keys", "spell-add-r", "Spelling languages", "of the dictionary"),
-    ("keys", "dictionaries-more-r", "Spelling dictionaries", "for the download install languages hunspell"),
-    ("keys", "screen-keys-show-r", "On-screen keyboard", "show touch virtual phone tablet"),
-    ("keys", "screen-keys-layout-r", "On-screen keyboard layout", "language qwerty azerty qwertz add"),
-    ("keys", "screen-keys-size-r", "On-screen key size", "keyboard larger smaller"),
-    ("keys", "screen-capitals-r", "Auto-capitalization", "capital letters sentences on-screen keyboard shift"),
-    ("keys", "screen-full-stops-r", "Period shortcut", "full stop double tap space twice on-screen keyboard"),
-    ("keys", "screen-previews-r", "Character previews", "pop up letters keys on-screen keyboard"),
-    ("keys", "source-add-r", "Input languages", "for typing input method layout japanese chinese korean"),
-    ("keys", "typing-learn-r", "Learn from your choices", "remember what is chosen japanese chinese input"),
+    (SPELLING, "spelling-r", "Check spelling", "mistakes dictionary"),
+    (SPELLING, "spell-add-r", "Spelling languages", "of the dictionary"),
+    (SPELLING, "dictionaries-more-r", "Spelling dictionaries", "for the download install languages hunspell"),
+    (SCREEN_KEYS, "screen-keys-show-r", "On-screen keyboard", "show touch virtual phone tablet"),
+    (SCREEN_KEYS, "screen-keys-layout-r", "On-screen keyboard layout", "language qwerty azerty qwertz add"),
+    (SCREEN_KEYS, "screen-keys-size-r", "On-screen key size", "keyboard larger smaller"),
+    (SCREEN_KEYS, "screen-capitals-r", "Auto-capitalization", "capital letters sentences on-screen keyboard shift"),
+    (SCREEN_KEYS, "screen-full-stops-r", "Period shortcut", "full stop double tap space twice on-screen keyboard"),
+    (SCREEN_KEYS, "screen-previews-r", "Character previews", "pop up letters keys on-screen keyboard"),
+    (INPUT, "source-add-r", "Input languages", "for typing input method layout japanese chinese korean"),
+    (INPUT, "typing-learn-r", "Learn from your choices", "remember what is chosen japanese chinese input"),
     ("pointer", "pointer-size", "Pointer size", "of the mouse cursor larger accessibility"),
     ("pointer", "pointer-color-r", "Pointer color", "of the mouse cursor"),
     ("pointer", "pointer-shake-r", "Shake pointer to locate", "to find the mouse cursor larger"),
     ("pointer", "pointer-theme-r", "Use system pointers", "of the cursor theme mouse"),
-    ("speech", "dictation-enabled-r", "Dictation", "speak voice speech recognition to text microphone typing whisper"),
-    ("speech", "dictation-shortcut-r", "Dictation shortcut", "keys start control twice microphone"),
-    ("speech", "dictation-language-r", "Dictation language", "of speech recognition"),
-    ("speech", "dictation-model-r", "Dictation recognition model", "accuracy whisper fast accurate balanced"),
+    (speech::DICTATION, "dictation-enabled-r", "Dictation", "speak voice speech recognition to text microphone typing whisper"),
+    (speech::DICTATION, "dictation-shortcut-r", "Dictation shortcut", "keys start control twice microphone"),
+    (speech::DICTATION, "dictation-language-r", "Dictation language", "of speech recognition"),
+    (speech::DICTATION, "dictation-model-r", "Dictation recognition model", "accuracy whisper fast accurate balanced"),
     ("speech", "speech-voice-r", "Voice for spoken text", "read aloud speak text to speech"),
     ("speech", "speech-rate-r", "Speaking rate", "speed of the voice faster slower read aloud"),
     ("speech", "speech-controls-r", "Show controls while speaking", "read aloud pause stop"),
@@ -233,37 +370,47 @@ pub static SETTINGS: [Setting; 125] = [
 ];
 
 /// Something that fits what someone looks for
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Found {
-    pub page: &'static str,
+    pub place: Place,
     /// None for the page itself
     pub row: Option<&'static str>,
-    pub label: &'static str,
+    pub label: String,
 }
 
 /// How many are of use. Whoever wants others types more.
 const MOST: usize = 12;
 
-/// The best first. `is_there` says whether something can be seen now.
-pub fn search(query: &str, is_there: impl Fn(&Found) -> bool) -> Vec<Found> {
+/// The best first. `singles` are the pages about single things, and what they are called. `is_there` says whether
+/// something can be seen now.
+pub fn search(
+    query: &str,
+    singles: Vec<(Place, String)>,
+    is_there: impl Fn(&Found) -> bool,
+) -> Vec<Found> {
     let pages = PAGES.iter().map(|p| {
         let found = Found {
-            page: p.name,
+            place: Place::page(p.name),
             row: None,
-            label: p.title,
+            label: p.title.to_owned(),
         };
         (found, p.words)
     });
     let settings = SETTINGS.iter().map(|&(page, row, label, words)| {
         let found = Found {
-            page,
+            place: Place::page(page),
             row: Some(row),
-            label,
+            label: label.to_owned(),
         };
         (found, words)
     });
-    let all = pages.chain(settings).filter_map(|(found, words)| {
-        let rank = rank(&[found.label, words], query)?;
+    let singles = singles.into_iter().map(|(place, label)| {
+        let row = None;
+        (Found { place, row, label }, "")
+    });
+    let all = pages.chain(settings).chain(singles);
+    let all = all.filter_map(|(found, words)| {
+        let rank = rank(&[&found.label, words], query)?;
         Some((rank, found))
     });
     let mut all: Vec<_> = all.collect();
@@ -279,15 +426,19 @@ mod tests {
 
     #[test]
     fn finding() {
-        let labels =
-            |query| -> Vec<_> { search(query, |_| true).iter().map(|f| f.label).collect() };
+        let labels = |query| -> Vec<_> {
+            let singles = vec![(Place::app("byo-maps"), "Maps".to_owned())];
+            let found = search(query, singles, |_| true).into_iter();
+            found.map(|f| f.label).collect()
+        };
         assert_eq!(labels("dock")[0], "Dock and Menu Bar");
-        assert!(labels("hot corners").contains(&"Windows"));
-        assert!(labels("wallpaper").contains(&"Wallpaper scaling"));
+        let has = |query, label: &str| labels(query).iter().any(|l| l == label);
+        assert!(has("hot corners", "Windows") && has("wallpaper", "Wallpaper scaling"));
+        assert_eq!(labels("maps")[0], "Maps");
         assert_eq!(labels("zip"), ["Opening archives"]);
         assert!(labels("xyzzy").is_empty());
         assert!(labels("e").len() <= MOST);
-        let some = search("dock", |f| f.row.is_some());
+        let some = search("dock", Vec::new(), |f| f.row.is_some());
         assert!(!some.is_empty() && some.iter().all(|f| f.row.is_some()));
     }
 
@@ -296,7 +447,34 @@ mod tests {
         for (page, row, ..) in &SETTINGS {
             assert!(find(page).is_some(), "{row}");
         }
-        assert_eq!(of_address("byo-settings:dock").unwrap().name, "dock");
-        assert!(of_address("byo-settings:no").is_none() && of_address("dock").is_none());
+        let at = |address: &str| Place::of_address(address).map(|p| p.name());
+        // Those of single things are names as well.
+        for name in ["dock", "apps", "app-byo-notes", "permission-calendars"] {
+            assert_eq!(at(&format!("byo-settings:{name}")).as_deref(), Some(name));
+        }
+        assert!(at("byo-settings:no").is_none() && at("dock").is_none());
+        assert!(at("byo-settings:app-").is_none());
+    }
+
+    #[test]
+    fn pages_inside_others() {
+        for info in &PAGES {
+            let place = Place::page(info.name);
+            assert!(info.parent.is_empty() || find(info.parent).is_some());
+            // There are two pages above each other in the window, and not more.
+            let parent = place.parent().map(|p| p.parent());
+            assert!(parent.is_none_or(|p| p.is_none()), "{}", info.name);
+            // A name of a page never means a single app.
+            assert!(
+                SINGLE
+                    .iter()
+                    .all(|(start, _)| !info.name.starts_with(start))
+            );
+        }
+        let app = Place::app("byo-notes");
+        assert_eq!(app.parent(), Some(Place::page(programs::NAME)));
+        assert_eq!(app.root().name, programs::NAME);
+        assert_eq!(Place::page("lock").root().name, privacy::NAME);
+        assert_eq!(all_inside(WORKSPACE).len(), 3);
     }
 }

@@ -170,6 +170,9 @@ pub struct Sheet {
 pub struct Answered {
     /// What to change in the `appearance` object
     pub changes: Vec<Prop>,
+    /// The names of other settings that should be as if nobody had chosen anything, and those that get a value
+    pub unset: Vec<&'static str>,
+    pub set: Vec<(&'static str, String)>,
     pub page: Option<Page>,
 }
 

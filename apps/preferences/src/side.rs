@@ -1,26 +1,29 @@
 //! The sidebar: all pages, or what was found.
 
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part};
+use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::split;
 
-use crate::pages::{Found, Info, find};
+use crate::pages::{Found, Info, all_inside};
 
-/// The field to search in. It stays, while what is below it changes.
+/// The field to search in, below the buttons of the window. It stays, while what is below it changes.
 pub fn draw_field(page: &mut Page) {
-    let props = [
-        val("class", "w-full shrink-0 p-sidebar"),
-        // The arrows lead to what was found.
-        val("events", "keydown capture"),
-    ];
-    page.put_with("view", "find-box", &props, |page| {
-        let props = [
-            val("placeholder", "Search"),
-            val("purpose", "search"),
-            val("spelling", "off"),
-            val("events", "input"),
-            val("class", "w-full"),
-        ];
-        page.put("text-field", "find", &props);
+    // The arrows lead to what was found.
+    let props = [val("class", "w-full"), val("events", "keydown capture")];
+    let field = Part::new("view", "find-box", |id, page| {
+        page.put_with("view", id, &props, |page| {
+            let props = [
+                val("placeholder", "Search"),
+                val("purpose", "search"),
+                val("spelling", "off"),
+                val("events", "input"),
+                val("class", "w-full"),
+            ];
+            page.put("text-field", "find", &props);
+        });
+    });
+    page.view("side-top", split::ABOVE_LIST, |page| {
+        split::search_row(field).draw(page);
     });
 }
 
@@ -93,21 +96,21 @@ pub fn found(all: &[Found]) -> Vec<Part> {
             heading(id, 0, "No results", page);
         })];
     }
-    let parts = all.iter().enumerate().filter_map(|(i, found)| {
-        let info = find(found.page)?;
-        Some(Part::new(
-            "source-item",
-            format!("found-{i}"),
-            |id, page| {
-                let mut props = vec![
-                    val("index", i.to_string()),
-                    val("label", found.label),
-                    val("icon", info.icon),
-                ];
-                props.extend(found.row.map(|_| val("detail", info.shown_title())));
-                page.put("source-item", id, &props);
-            },
-        ))
+    let parts = all.iter().enumerate().map(|(i, found)| {
+        Part::new("source-item", format!("found-{i}"), |id, page| {
+            let mut props = vec![
+                val("index", i.to_string()),
+                val("label", &*found.label),
+                val("icon", found.place.icon()),
+            ];
+            // Where it is: the page of a row, or the one that leads to a page
+            let around = match found.row {
+                Some(_) => Some(found.place.info()),
+                None => found.place.parent().map(|p| p.info()),
+            };
+            props.extend(around.map(|info| val("detail", info.shown_title())));
+            page.put("source-item", id, &props);
+        })
     });
     parts.collect()
 }
@@ -137,6 +140,8 @@ pub fn draw_menus(page: &mut Page) {
         page.put_with("menu-item", "title-file", &[val("label", "File")], |page| {
             item(page, ("close", "Close", "Ctrl+W"));
         });
+        // What is in it is in `changes.rs`.
+        page.put("menu-item", "title-edit", &byo_kit::bar::title("Edit"));
         page.put_with("menu-item", "title-view", &[val("label", "View")], |page| {
             VIEW.into_iter().for_each(|i| item(page, i));
         });
@@ -144,14 +149,51 @@ pub fn draw_menus(page: &mut Page) {
     });
 }
 
-/// What is in the menu “Go”, as not every computer has all pages
-pub fn menu(all: &[&Info], shown: &str) -> Vec<Part> {
-    let items = all.iter().map(|info| {
-        Part::new("menu-item", format!("to-{}", info.name), |id, page| {
-            let mut props = vec![val("label", info.shown_title()), val("type", "radio")];
-            props.extend((info.name == shown).then(|| flag("checked")));
+/// Whether one can go back, and forward again
+#[derive(Clone, Copy)]
+pub struct Ways {
+    pub back: bool,
+    pub forward: bool,
+}
+
+/// What is in the menu “Go”, as not every computer has all pages. Those with others inside are a menu of all of these.
+pub fn menu(all: &[&Info], has: impl Fn(&Info) -> bool, shown: &str, ways: Ways) -> Vec<Part> {
+    let draw = |info: &Info, page: &mut Page| {
+        let mut props = vec![val("label", info.shown_title()), val("type", "radio")];
+        flag_if(&mut props, "checked", info.name == shown);
+        page.put("menu-item", &format!("to-{}", info.name), &props);
+    };
+    let way = |name: &str, label: &str, keys: &str, can: bool| {
+        Part::new("menu-item", format!("do-{name}"), |id, page| {
+            let mut props = vec![val("label", label), val("shortcut", keys)];
+            flag_if(&mut props, "disabled", !can);
             page.put("menu-item", id, &props);
         })
-    });
-    items.collect()
+    };
+    let line = [val("type", "separator")];
+    let mut parts = vec![
+        way("back", "Back", "Ctrl+[", ways.back),
+        way("forward", "Forward", "Ctrl+]", ways.forward),
+        Part::new("menu-item", "go-line", |id, page| {
+            page.put("menu-item", id, &line);
+        }),
+    ];
+    parts.extend(all.iter().map(|info| {
+        let mut inside = all_inside(info.name);
+        inside.retain(|i| has(i));
+        if inside.is_empty() {
+            return Part::new("menu-item", format!("to-{}", info.name), |_, page| {
+                draw(info, page);
+            });
+        }
+        Part::new("menu-item", format!("in-{}", info.name), |id, page| {
+            let props = [val("label", info.shown_title())];
+            page.put_with("menu-item", id, &props, |page| {
+                draw(info, page);
+                page.put("menu-item", &format!("in-line-{}", info.name), &line);
+                inside.iter().for_each(|i| draw(i, page));
+            });
+        })
+    }));
+    parts
 }

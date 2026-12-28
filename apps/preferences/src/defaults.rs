@@ -8,7 +8,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{card, row, select_with_icons};
+use crate::parts::{app_icon, button, card, row, select_with_icons};
 
 struct Kind {
     name: &'static str,
@@ -215,13 +215,39 @@ impl Defaults {
 
     /// Returns whether it was about this.
     pub fn event(&mut self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> bool {
-        let name = id.strip_prefix("default-").filter(|_| kind == "change");
-        let Some(i) = name.and_then(|name| KINDS.iter().position(|k| k.name == name)) else {
-            return false;
-        };
-        let app = get(props, "value").unwrap_or_default();
+        let place = |name: &str| KINDS.iter().position(|k| k.name == name);
+        match kind {
+            "change" => {
+                let Some(i) = id.strip_prefix("default-").and_then(place) else {
+                    return false;
+                };
+                self.choose(i, get(props, "value").unwrap_or_default(), out);
+            }
+            "press" => {
+                // Those on the page of an app have its name as well.
+                let rest = id.strip_prefix("make-default-");
+                let Some((name, app)) = rest.and_then(|rest| rest.split_once("--")) else {
+                    return false;
+                };
+                if let (Some(i), Some(app)) = (place(name), self.id_of(app)) {
+                    self.choose(i, &app, out);
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// The whole ID of an app
+    fn id_of(&self, name: &str) -> Option<String> {
+        let mut ids = self.apps.keys();
+        ids.find(|id| local(id) == name).cloned()
+    }
+
+    /// Have an app open one of [`KINDS`].
+    fn choose(&mut self, i: usize, app: &str, out: &SharedOut) {
         let (Some(opener), Some((_, types))) = (&self.opener, self.apps.get(app)) else {
-            return true;
+            return;
         };
         let types = types_for(&KINDS[i], types);
         let first = self.next;
@@ -239,7 +265,51 @@ impl Defaults {
         if let Some(at) = found.iter().position(|a| a == app) {
             found[..=at].rotate_right(1);
         }
-        true
+    }
+
+    /// Those that can open one of [`KINDS`], and what they are called. The first is the default one.
+    fn openers(&self, i: usize) -> Vec<(&str, &str)> {
+        let apps = self.found[i].iter();
+        let apps = apps.filter_map(|id| Some((id.as_str(), self.apps.get(id)?.0.as_str())));
+        apps.collect()
+    }
+
+    /// Whether an app can be the default one for anything
+    pub fn knows(&self, app: &str) -> bool {
+        self.found.iter().flatten().any(|id| local(id) == app)
+    }
+
+    /// What a single app is the default one for, or could be
+    pub fn draw_app(&self, app: &str, page: &mut Page) {
+        let all = KINDS.iter().enumerate().filter_map(|(i, kind)| {
+            let openers = self.openers(i);
+            let at = openers.iter().position(|(id, _)| local(id) == app)?;
+            Some((i, kind, at == 0))
+        });
+        let all: Vec<_> = all.collect();
+        if all.is_empty() {
+            return;
+        }
+        card("app-defaults", "Default app for", page, |page| {
+            for (i, kind, is_default) in all {
+                let note = self.trouble(i);
+                let id = format!("app-default-{}", kind.name);
+                row(&format!("{id}-r"), kind.label, note, page, |page| {
+                    if is_default {
+                        return page.text(&id, "Default", "text-sm text-fg-muted");
+                    }
+                    let id = format!("make-default-{}--{app}", kind.name);
+                    button(&id, "Set as Default", "default", page);
+                });
+            }
+        });
+    }
+
+    fn trouble(&self, i: usize) -> &'static str {
+        match self.failed[i] {
+            true => "The default app couldn’t be changed",
+            false => "",
+        }
     }
 
     pub fn draw(&self, page: &mut Page) {
@@ -248,30 +318,24 @@ impl Defaults {
             return page.text("nobody", text, "text-sm text-fg-muted");
         }
         let known = KINDS.iter().enumerate().filter_map(|(i, kind)| {
-            let apps = self.found[i].iter();
-            let apps = apps.filter_map(|id| Some((id.as_str(), &self.apps.get(id)?.0)));
-            let apps: Vec<_> = apps.collect();
+            let apps = self.openers(i);
             (!apps.is_empty()).then_some((i, kind, apps))
         });
         let known: Vec<_> = known.collect();
         if known.is_empty() {
             return;
         }
-        card("defaults", "Default apps", page, |page| {
+        card("defaults", "", page, |page| {
             for (i, kind, apps) in known {
                 let first = apps[0].0;
                 let id = format!("default-{}", kind.name);
-                let note = if self.failed[i] {
-                    "The default app couldn’t be changed"
-                } else {
-                    ""
-                };
+                let note = self.trouble(i);
                 row(&format!("{id}-r"), kind.label, note, page, |page| {
                     let options = apps
                         .iter()
                         .map(|(id, name)| format!("{id}={}", one_line(name)));
                     let options: Vec<_> = options.collect();
-                    let icons: Vec<_> = apps.iter().map(|(id, _)| icon_of(id)).collect();
+                    let icons: Vec<_> = apps.iter().map(|(id, _)| app_icon(local(id))).collect();
                     let (options, icons) = (options.join("\n"), icons.join("\n"));
                     select_with_icons(&id, &options, &icons, first, page);
                 });
@@ -280,10 +344,9 @@ impl Defaults {
     }
 }
 
-/// The names for the icon of an app
-fn icon_of(id: &str) -> String {
-    let local = id.rsplit(':').next().unwrap_or(id);
-    format!("app:{local} sf:app.fill fd:application-x-executable")
+/// What an app is called among those of `byo-apps`
+fn local(id: &str) -> &str {
+    id.rsplit(':').next().unwrap_or(id)
 }
 
 /// Names come from files of others, and lines are between options.

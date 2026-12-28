@@ -37,6 +37,37 @@ pub fn button(id: &str, label: &str, variant: &str, page: &mut Page) {
     page.put("button", id, &props);
 }
 
+/// A row that leads to another page, whose name is that of a `Place`. `value` is what is chosen there, or nothing.
+pub fn link(name: &str, icons: &str, label: &str, value: &str, page: &mut Page) {
+    let id = format!("link-{name}");
+    plain_row(&format!("{id}-row"), page, |page| {
+        // It is as large as the row, and below what is in it, which lets everything through.
+        let class = "absolute -left-2 -right-2 inset-y-0 w-auto h-auto";
+        let props = [
+            val("aria-label", label),
+            val("variant", "ghost"),
+            val("class", class),
+        ];
+        page.put("button", &id, &props);
+        let class = "relative w-full flex flex-row items-center gap-3 pointer-events-none";
+        page.view(&format!("{id}-in"), class, |page| {
+            icon(&format!("{id}-icon"), icons, page);
+            let class = "flex-1 min-w-0 text-sm skin-form-label truncate";
+            page.text(&format!("{id}-label"), label, class);
+            if !value.is_empty() {
+                let class = "shrink-0 max-w-1/2 text-sm text-fg-muted truncate";
+                page.text(&format!("{id}-value"), value, class);
+            }
+            // Lines and not an icon, as those have a color that is for what can be pressed alone.
+            page.view(&format!("{id}-more"), "relative flex-none w-3 h-3", |page| {
+                let class = "absolute left-0 top-[2px] w-2 h-2 border-t-[1.5px] border-r-[1.5px] \
+                             border-fg-faint rotate-45";
+                page.view(&format!("{id}-more-line"), class, |_| ());
+            });
+        });
+    });
+}
+
 /// `options` has a `value=label` in each line.
 pub fn select(id: &str, options: &str, value: &str, page: &mut Page) {
     select_as_wide(id, options, value, WIDTH, page);

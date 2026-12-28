@@ -138,7 +138,10 @@ impl Settings {
     /// Tell everyone what is different.
     fn show(&mut self) {
         for (i, (domain, kind, id)) in OBJECTS.into_iter().enumerate() {
-            let all = self.store.all(domain);
+            let mut all = self.store.all(domain);
+            if domain == "appearance" {
+                all.retain(|(key, setting)| !themes::is_up_to_theme(key, &setting.value));
+            }
             let own: Vec<String> = all.iter().map(|(key, _)| key.clone()).collect();
             let mut props: Vec<_> = all
                 .into_iter()
@@ -735,6 +738,16 @@ mod tests {
         has(&out, "theme=old titlebars=always");
         let out = send(set(".set settings:look titlebars=auto"));
         has(&out, "titlebars=auto");
+        // In these, nobody has chosen anything.
+        let out = send(set(".set settings:look titlebars=usual"));
+        has(&out, "titlebars=always");
+        let out = send(set(".set settings:look titlebars=''"));
+        assert!(!out.contains("+appearance"), "{out}");
+        // Nobody sees what a theme says about something that is chosen at the same time.
+        send(set(".set settings:look ~theme ~titlebars"));
+        let out = send(set(".set settings:look theme=old titlebars=auto"));
+        has(&out, "titlebars=auto");
+        assert!(!out.contains("titlebars=always"), "{out}");
 
         std::fs::write(&file, text.replace("edge-raised", "edge-field")).unwrap();
         let out = send(Input::Changed);

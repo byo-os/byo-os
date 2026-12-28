@@ -286,43 +286,148 @@ fn buttons_of_windows_with_a_theme() {
     t.send("+desktop-theme s:theme-a theme=a name=Alpha window-buttons=split");
     let out = t.send("!activate 0 to-windows");
     has(&out, "+view window-side-right");
-    has_not(&out, "+view window-side-usual");
+    has_not(&out, "+view window-side-split");
+    // It says what there is, and not that it is as the theme says.
+    has_not(&out, "Theme default");
+    let out = t.send("@appearance s:look theme=a window-buttons=split");
+    has(&out, "+view window-side-split");
+    has_not(&out, "+view window-side-menu");
+    // Some themes have others.
+    let out = t.send("@desktop-theme s:theme-a window-buttons=menu");
+    has(&out, "+view window-side-menu");
     let out = t.send("!pointerdown 1 window-side-right !pointerdown 2 window-side-left");
     has(&out, ".set s:look window-buttons=right");
     has(&out, ".set set-windows-buttons value=right");
-    has(&out, ".set s:look ~window-buttons");
-
-    // With a theme, what is chosen counts more, and one can go back.
-    let out = t.send("@appearance s:look theme=a window-buttons=split");
-    has(&out, "Theme default");
-    has(&out, "+view window-side-split");
-    let out = t.send("!pointerdown 3 window-side-left !pointerdown 4 window-side-usual");
     has(&out, ".set s:look window-buttons=left");
-    has(&out, ".set s:look ~window-buttons");
 }
 
 #[test]
 fn how_things_are_made() {
     let mut t = Test::with_settings();
-    let out = t.send("+desktop-theme s:theme-a theme=a name=Alpha titlebars=always");
-    has_not(&out, "Theme default");
-    let out = t.send("!change 0 scroll-bars value=always !change 1 scroll-bars value=usual");
+    t.send("+desktop-theme s:theme-a theme=a name=Alpha titlebars=always");
+    let out = t.send("!change 0 scroll-bars value=always");
     has(&out, ".set s:look scroll-bars=always");
-    has(&out, ".set s:look ~scroll-bars");
-    has(
-        &t.send("!change 2 set-appearance-scroll-bars value=always"),
-        "value=always",
-    );
+    let out = t.send("!change 1 set-appearance-scroll-bars value=overlay");
+    has(&out, "value=overlay");
     let out = t.send("@appearance s:look theme=a titlebars=always");
+    let options = "options=\"auto=Only when needed\\nalways=Always\" value=always";
+    has(&out, options);
+    let out = t.send("!change 2 titlebars value=auto");
+    has(&out, ".set s:look titlebars=auto");
+    has(&out, "nalways=Always\" value=auto");
+    // In a file, this is the same as nothing.
+    let out = t.send("!change 3 set-appearance-titlebars value=usual type=string");
+    has(&out, options);
+}
+
+#[test]
+fn another_theme_asks_about_other_settings() {
+    let mut t = Test::with_settings();
+    t.send(
+        "+desktop-theme s:theme-a theme=a name=Alpha scroll-bars=always dock-look=taskbar
+         !press 0 theme-change",
+    );
+    // All that stays is written at once.
+    let out = t.send("!pointerdown 0 style-1");
     has(
         &out,
-        "options=\"usual=Theme default\\nauto=Only when needed\\nalways=Always\"",
+        ".set s:look theme=a dock-look=dock scroll-bars=overlay",
     );
-    let out = t.send("!change 3 titlebars value=auto");
-    has(&out, ".set s:look titlebars=auto");
-    let out = t.send("!change 4 overscroll value=off !change 5 overscroll value=usual");
+    has_not(&out, "+alert");
+    t.send("@appearance s:look theme=a dock-look=dock scroll-bars=overlay");
+    let out = t.send("!press 1 themes-done");
+    has(&out, "-app-window themes-sheet");
+    has(
+        &out,
+        "+alert match-ask title=\"Match other settings to “Alpha”?\"",
+    );
+    has(&out, "for dock style and scroll bars.");
+    has(&out, "default=match cancel=keep parent=settings");
+
+    let out = t.send("!press 2 match-ask button=customize");
+    has(&out, "-alert match-ask");
+    has(&out, "+app-window match-sheet");
+    has(&out, "+form-row match-dock-look-row");
+    has(&out, "note=\"Recommended: Taskbar\"");
+    has(
+        &out,
+        "+checkbox match-use-overscroll label=\"Match theme\" checked=true events=change disabled",
+    );
+    let out = t.send("!change 0 match-use-dock-look checked=true");
+    has(&out, ".set s:look ~dock-look");
+    has_not(&out, "~scroll-bars");
+    let out = t.send("!change 1 match-use-dock-look checked=false");
+    has(&out, ".set s:look dock-look=dock");
+    let out = t.send("!change 2 match-set-overscroll value=off !press 3 match-all");
     has(&out, ".set s:look overscroll=off");
-    has(&out, ".set s:look ~overscroll");
+    has(&out, ".set s:look ~dock-look ~scroll-bars ~overscroll");
+    let out = t.send("!press 4 match-done");
+    has(&out, "-app-window match-sheet");
+
+    // All of that is one step.
+    has(&out, "label=\"Undo Change of Theme\"");
+    let out = t.send("!activate 0 do-undo");
+    has(&out, ".unset set-appearance-theme");
+    has(&out, "+menu-item do-undo label=Undo ");
+    has(&out, "label=\"Redo Change of Theme\"");
+    has(
+        &t.send("!keydown 0 body key=z mod-meta mod-shift"),
+        ".set set-appearance-theme value=a type=string",
+    );
+}
+
+#[test]
+fn a_question_without_an_answer() {
+    let mut t = Test::with_settings();
+    t.send("+desktop-theme s:theme-a theme=a name=Alpha scroll-bars=always");
+    t.send("!press 0 theme-change !pointerdown 0 style-1");
+    t.send("@appearance s:look theme=a scroll-bars=overlay");
+    has(&t.send("!press 1 themes-done"), "+alert match-ask");
+    let out = t.send("!press 2 match-ask button=keep");
+    has(&out, "-alert match-ask");
+    has_not(&out, ".set ");
+    // The sheet can be opened at any time.
+    let out = t.send("!press 3 theme-match");
+    has(&out, "+app-window match-sheet");
+    has(&out, "+select match-set-scroll-bars");
+    has(&t.send("!close 0 match-sheet"), "-app-window match-sheet");
+    // With the same theme, there is nothing to ask.
+    t.send("!press 4 theme-change !pointerdown 1 style-0");
+    let out = t.send("!pointerdown 2 style-1 !press 5 themes-done");
+    has_not(&out, "+alert");
+}
+
+#[test]
+fn undoing_settings() {
+    let mut t = Test::with_settings();
+    has_not(&t.send("!activate 0 to-files"), "Undo Change");
+    let out = t.send("!change 0 opt-search-content checked=false");
+    has(
+        &out,
+        "label=\"Undo Change of Search\" shortcut=Ctrl+Z standard=undo",
+    );
+    t.send("!pointerdown 0 accent-1");
+    let out = t.send("!keydown 0 body key=z mod-meta");
+    has(&out, "!ack keydown 0 handled=true");
+    has(&out, ".unset set-appearance-accent");
+    has(&out, "label=\"Redo Change of Accent Color\"");
+    let out = t.send("!activate 1 do-undo");
+    has(&out, ".unset set-search-content");
+    has(&out, "+switch opt-search-content checked=true");
+    has(
+        &t.send("!activate 2 do-redo"),
+        ".set set-search-content value=false",
+    );
+    // What another program says counts, and there is nothing left.
+    let out = t.send("!change 1 set-search-content value=true");
+    has(&out, "+menu-item do-undo label=Undo ");
+    has_not(&t.send("!activate 3 do-undo"), "set-search-content");
+    // Those that have their own objects can be undone, too.
+    t.send("+writing-tools a:writing !activate 4 to-writing");
+    let out = t.send("!change 2 writing-address value=http://a");
+    has(&out, "label=\"Undo Change of Address\"");
+    let out = t.send("!activate 5 do-undo");
+    has(&out, ".set write-address value=\"\" type=string");
 }
 
 #[test]
@@ -349,6 +454,7 @@ fn keys_and_pointer() {
     has(&out, "+switch key-navigation checked=true");
     let out = t.send("!change 2 key-navigation checked=false");
     has(&out, ".set s:keys keyboard-navigation=false");
+    t.send("!activate 1 to-spelling");
     let out = t.send("!change 2 spell-add value=de_DE");
     has(&out, ".set set-text-spelling value=de_DE");
     has(&out, "label=\"German (DE)\"");
@@ -434,9 +540,13 @@ fn wallpapers_from_the_web() {
 fn desktop_dock_and_windows() {
     let mut t = Test::with_settings();
     let out = t.send("!activate 3 to-desktop");
-    has(&out, "-view page-looks");
-    has(&out, "showing=content");
-    has(&out, ".scroll-to content-scroll y=0");
+    // It is inside another page, and not next to it.
+    has(&out, "-navigation-view steps-looks");
+    has(&out, "+navigation-view steps-workspace");
+    has(&out, "+view page-workspace");
+    has(&out, "+view page-desktop");
+    has(&out, "panes=content");
+    has(&out, ".scroll-to inner-workspace-scroll y=0");
     has(
         &t.send("!press 0 wall-choose"),
         "+file-dialog file-wallpaper mode=open",
@@ -545,11 +655,12 @@ fn addresses() {
     has(&out, ".activate settings seat=c:s");
     // It comes once the computer has it.
     t.send("!open 1 main url=byo-settings:power !open 2 main url=byo-settings:nothing");
-    assert_eq!(t.0.entered, "looks");
+    assert_eq!(t.0.entered.name(), "looks");
     has(&t.send(HARDWARE), "+view page-power");
+    // The arrows go through what is in the sidebar.
     let out = t.send("!activate 0 to-lock !activate 1 do-previous");
     has(&out, "+view page-lock");
-    has(&out, "+view page-capture");
+    has(&out, "+view page-programs");
 }
 
 #[test]
@@ -669,9 +780,9 @@ fn all_pages() {
         // Only a phone has it.
         device::set(page == home::NAME);
         let found = Found {
-            page,
+            place: Place::page(page),
             row: Some(row),
-            label,
+            label: label.to_owned(),
         };
         if row == "screens-main-r" {
             assert!(!t.0.is_there(&found), "there is only one");
@@ -685,22 +796,26 @@ fn all_pages() {
         assert!(is_there, "{page} has no {row}");
     }
     device::set(false);
-    for info in &PAGES {
+    t.send(PERMISSIONS);
+    let singles = t.0.singles().into_iter().map(|(place, _)| place);
+    let named = PAGES.iter().map(|info| Place::page(info.name));
+    for place in named.chain(singles).collect::<Vec<_>>() {
+        let name = place.name();
         let mut page = Page::new(());
-        t.0.draw_page(info.name, &mut page);
+        // The page that leads to it is there as well.
+        if let Some(parent) = place.parent() {
+            t.0.draw_page(&parent, &mut page);
+        }
+        t.0.draw_page(&place, &mut page);
         let commands = parse(std::str::from_utf8(&page.commands).unwrap()).unwrap();
         let mut ids = BTreeSet::new();
         for command in &commands {
             if let Command::Upsert { id, .. } = command {
-                assert!(ids.insert(id.to_string()), "{id} is twice on {}", info.name);
+                assert!(ids.insert(id.to_string()), "{id} is twice on {name}");
             }
         }
-        // These are only shown if there is something in them.
-        assert!(
-            ids.len() > 2 || matches!(info.name, "privacy" | "programs" | "printers"),
-            "{} is empty",
-            info.name
-        );
+        // They are only shown if there is something in them.
+        assert!(ids.len() > 2 || name == "printers", "{name} is empty");
     }
 }
 
@@ -715,7 +830,7 @@ fn languages() {
     };
     send(
         "+appearance s:look color-scheme=dark +key-bindings s:keys style=mac
-         !activate 0 to-keys",
+         !activate 0 to-input",
     );
     let out = send(
         "+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\\nkorean=Korean\" missing=Japanese",
@@ -824,15 +939,22 @@ const PERMISSIONS: &str =
 #[test]
 fn privacy() {
     let mut t = Test::with_settings();
-    has_not(&t.send("+view x"), "go-privacy");
-    has(&t.send(PERMISSIONS), "+source-item go-privacy");
+    has_not(&t.send("!activate 0 to-privacy"), "link-permission-");
+    let out = t.send(PERMISSIONS);
+    // Each has a page of its own, and says here how many have it.
+    has(
+        &out,
+        "+text link-permission-calendars-value content=\"1 app\"",
+    );
+    has(&out, "+text link-permission-network-value content=None");
+    has_not(&out, "+switch");
     t.send("+application apps:notes name=Notes");
-    let out = t.send("!activate 0 to-privacy");
+    let out = t.send("!press 0 link-permission-calendars");
+    has(&out, "+view page-permission-calendars");
     has(&out, " only-people");
     has(&out, "+switch choice-app-notes-calendars checked=true");
     has(&out, "+switch choice-app-other-calendars checked=false");
-    // It may ask, which is all that it can do.
-    has(&out, "+switch choice-app-notes-passwords checked=true");
+    has_not(&out, "+switch choice-app-notes-passwords");
     has(&out, "label=Notes");
     has(&out, " days ago");
     has(&out, "+button ask-choice-app-other-calendars");
@@ -844,16 +966,37 @@ fn privacy() {
     t.send(".decide 0");
     let out = t.send("!press 0 ask-choice-app-other-calendars");
     has(&out, "app=app-other permission=calendars answer=ask");
-    let out = t.send("!change 1 privacy-by value=app");
-    has(&out, "+form-group of-app-notes");
-    has(&out, "+form-group of-app-other");
+    let out = t.send("!activate 1 to-permission-passwords");
+    // It may ask, which is all that it can do.
+    has(&out, "+switch choice-app-notes-passwords checked=true");
+
+    // The page of an app has all of its own, and nothing of others.
+    let out = t.send("!open 0 main url=byo-settings:app-notes");
+    has(&out, "+view page-app-notes");
+    has(&out, " only-people");
+    has(
+        &out,
+        "+form-row choice-app-notes-calendars-row label=Calendars",
+    );
+    has(&out, "+switch choice-app-notes-passwords");
+    has(&out, "+switch sandbox-app-notes");
+    has_not(&out, "+switch choice-app-other-calendars");
+    let out = t.send("!change 1 choice-app-notes-calendars checked=true");
+    has(&out, "app=app-notes permission=calendars answer=allow");
+    // One that isn't installed has a page, too, which says what it is.
+    let out = t.send("!activate 2 to-app-other");
+    has(&out, "/usr/bin/other");
+    // Nobody has asked for that, whoever wrote the address.
+    t.send("!open 1 main url=byo-settings:app-nobody");
+    assert_eq!(t.0.entered.name(), "programs");
 }
 
 #[test]
 fn sandboxes() {
     let mut t = Test::with_settings();
     t.send(PERMISSIONS);
-    let out = t.send("!activate 0 to-privacy");
+    has(&t.send("!activate 0 to-sandboxes"), "Running in a sandbox");
+    let out = t.send("!activate 1 to-app-notes");
     has(&out, "+switch choice-app-notes-network checked=false");
     has(&out, "Running in a sandbox");
     t.send("!change 0 choice-app-notes-network checked=true");
@@ -904,22 +1047,171 @@ fn notifications_and_the_clipboard() {
 fn settings_of_apps() {
     let mut t = Test::with_settings();
     t.send(PERMISSIONS);
-    has_not(&t.send("+application apps:plain name=Plain"), "go-programs");
+    t.send("+application apps:plain name=Plain !activate 0 to-programs");
     let out = t.send(
         "+application apps:maps name=Maps { +action apps:maps_settings label=S name=settings }
          +application apps:notes name=Notes",
     );
-    has(&out, "+source-item go-programs");
-    let out = t.send("!activate 0 to-programs");
-    has(&out, "+button program-set-maps");
-    has(&out, "+button allowed-notes");
-    has_not(&out, "+button program-set-notes");
+    has(&out, "+button link-app-maps");
+    has(&out, "+button link-app-notes");
+    has(&out, "+button link-apps");
+    // There is nothing to change about it.
     has_not(&out, "Plain");
-    let out = t.send("!press 0 program-set-maps seat=c:s");
+    let out = t.send("!press 0 link-app-notes");
+    has(&out, "+switch choice-app-notes-calendars");
+    has_not(&out, "+button program-set-notes");
+    has(
+        &t.send("!press 1 link-app-maps"),
+        "+button program-set-maps",
+    );
+    let out = t.send("!press 2 program-set-maps seat=c:s");
     has(&out, "apps:maps action=settings seat=c:s");
-    let out = t.send("!press 1 allowed-notes");
-    has(&out, "+form-group of-app-notes");
-    has(&out, ".reveal of-app-notes");
+}
+
+#[test]
+fn what_an_app_opens() {
+    let mut t = Test::with_settings();
+    t.send(APPS);
+    t.send("!activate 0 to-programs");
+    let mut answers = String::from(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
+    (2..10).for_each(|seq| answers += &format!(" .apps {seq} apps=''"));
+    let out = t.send(&answers);
+    has(&out, "+button link-apps ");
+    let out = t.send("!press 0 link-app-web");
+    has(&out, "+form-row app-default-web-r-row");
+    has(&out, "content=Default");
+    has_not(&out, "+button make-default-web--web");
+    let out = t.send("!press 1 link-app-other");
+    has(&out, "+button make-default-web--other");
+    let out = t.send("!press 2 make-default-web--other");
+    has(&out, "type=x-scheme-handler/https app=a:other");
+    has(&out, "+text app-default-web content=Default");
+}
+
+#[test]
+fn finding_one_of_many_apps() {
+    let mut t = Test::with_settings();
+    t.send("!activate 0 to-programs");
+    let app = |i: usize| {
+        format!("+application apps:a{i} name=Number{i} {{ +action apps:a{i}_s name=settings }} ")
+    };
+    has_not(
+        &t.send(&(0..5).map(app).collect::<String>()),
+        "programs-find",
+    );
+    has(
+        &t.send(&(0..20).map(app).collect::<String>()),
+        "+text-field programs-find",
+    );
+    let out = t.send("!input 0 programs-find value=number17");
+    has(&out, "+button link-app-a17");
+    has_not(&out, "+button link-app-a3");
+    // The search for everything finds them, too.
+    let out = t.send("!input 1 find value=number17 !keydown 0 find-box key=Enter");
+    has(&out, "detail=Apps");
+    has(&out, "+view page-app-a17");
+}
+
+/// The names of the pages that rows on what is shown lead to
+fn links(out: &str) -> Vec<String> {
+    let links = out.split("+button link-").skip(1);
+    let names = links.filter_map(|l| l.split_whitespace().next());
+    names.map(str::to_owned).collect()
+}
+
+#[test]
+fn every_page_can_be_reached() {
+    let mut t = Test::with_settings();
+    for all in [HARDWARE, APPS, PERMISSIONS] {
+        t.send(all);
+    }
+    t.send(
+        "+writing-tools a:writing +speech s:main voices='' +dictation d:main languages=''
+         +components c:components version=1 +input-methods i:all available='abc=ABC'",
+    );
+    for is_phone in [false, true] {
+        t.send(match is_phone {
+            true => "@appearance s:look device=phone",
+            false => "@appearance s:look ~device",
+        });
+        let mut reached = BTreeSet::new();
+        for (i, root) in t.0.pages().into_iter().enumerate() {
+            let at = side::place_of(&t.0.pages(), root.name).unwrap();
+            let out = t.send(&format!("!select {i} side selected={at}"));
+            assert_eq!(t.0.entered.name(), root.name);
+            reached.insert(root.name.to_owned());
+            for name in links(&out) {
+                t.send(&format!("!press {i} link-{name}"));
+                assert_eq!(t.0.entered.name(), name);
+                // The way back is the page with the row.
+                t.send(&format!("!back {i} steps-{}", root.name));
+                assert_eq!(t.0.entered.name(), root.name);
+                reached.insert(name);
+            }
+        }
+        for info in PAGES.iter().filter(|info| t.0.has(info.name)) {
+            assert!(reached.contains(info.name), "{} is lost", info.name);
+        }
+        for (place, _) in t.0.singles() {
+            assert!(reached.contains(&place.name()), "{place:?} is lost");
+        }
+    }
+    device::set(false);
+}
+
+#[test]
+fn back_and_forward() {
+    let mut t = Test::with_settings();
+    let out = t.send("!activate 0 to-general");
+    has(
+        &out,
+        "+navigation-view steps-general toolbar=bar-top sidebar-title=General",
+    );
+    has(&out, "panes=sidebar");
+    let out = t.send("!press 0 link-clipboard");
+    has(&out, "@navigation-view steps-general title=Clipboard");
+    has(&out, "@navigation-view steps-general panes=content");
+    let out = t.send("!back 0 steps-general seat=c:s");
+    has(&out, "@navigation-view steps-general panes=sidebar");
+    // It is still there while it slides away, and the page below hasn't moved.
+    has_not(&out, "-view page-clipboard");
+    has_not(&out, ".scroll-to");
+    let out = t.send("!keydown 0 body key=] mod-meta");
+    has(&out, "!ack keydown 0 handled=true");
+    assert_eq!(t.0.entered.name(), "clipboard");
+    t.send("!keydown 1 body key=Escape");
+    assert_eq!(t.0.entered.name(), "general");
+    // There is nothing before it, as the list is next to it.
+    has_not(&t.send("!keydown 2 body key=Escape"), "handled=true");
+    t.send("!keydown 3 body key=] mod-meta !keydown 4 body key=[ mod-meta");
+    assert_eq!(t.0.entered.name(), "general");
+    // Choosing it in the sidebar again leads to its first page.
+    t.send("!press 1 link-about");
+    let at = side::place_of(&t.0.pages(), "general").unwrap();
+    t.send(&format!("!select 0 side selected={at}"));
+    assert_eq!(t.0.entered.name(), "general");
+}
+
+#[test]
+fn a_narrow_window() {
+    let mut t = Test::with_settings();
+    has(
+        &t.send("!resize 0 body width=400 height=600"),
+        "@navigation-view nav panes=sidebar",
+    );
+    has(
+        &t.send("!open 0 main url=byo-settings:clipboard"),
+        "@navigation-view nav panes=content",
+    );
+    // First to the page that it is in, and then to the list
+    t.send("!keydown 0 body key=Escape");
+    assert_eq!(t.0.entered.name(), "general");
+    let out = t.send("!back 0 nav");
+    has(&out, "@navigation-view nav panes=sidebar");
+    has(
+        &t.send("!resize 1 body width=800 height=600"),
+        "@navigation-view nav panes=both",
+    );
 }
 
 #[test]
@@ -943,7 +1235,6 @@ fn speech() {
     let out = t.send("!activate 0 to-speech");
     has(&out, ".look speech:main");
     has(&out, "auto=Automatic\\nsay:Anna=Anna");
-    assert!(!out.contains("dictation-enabled"), "{out}");
     has(
         &t.send("!press 0 speech-sample seat=c:s"),
         ".speak speech:main text=",
@@ -957,7 +1248,8 @@ fn speech() {
         &t.send("!change 0 opt-speech-voice value=say:Anna"),
         ".set set-speech-voice value=say:Anna",
     );
-    let out = t.send("+dictation dictation:main languages='de=German'");
+    t.send("+dictation dictation:main languages='de=German'");
+    let out = t.send("!activate 1 to-dictation");
     has(&out, "auto=Detect Automatically\\nde=German");
     let out = t.send("!change 0 opt-dictation-enabled checked=true");
     has(&out, ".set set-dictation-enabled value=true");
@@ -967,7 +1259,7 @@ fn speech() {
 fn writing_tools() {
     let mut t = Test::with_settings();
     t.send("!activate 0 to-writing");
-    assert_ne!(t.0.entered, "writing");
+    assert_eq!(t.0.entered.name(), "general");
     let out = t.send("+writing-tools assistant:writing");
     // Nothing is looked for before someone opens the page.
     has(&out, "?providers 1 assistant:writing");
@@ -992,7 +1284,11 @@ fn writing_tools() {
         &out,
         "?allow 3 assistant:writing provider=agent:claude seat=c:s",
     );
-    has(&t.send(".allow 3 allowed"), "?models 4 ");
+    // It says so in the setting as well, and that can come first.
+    let out = t.send("!change 0 write-allowed value=agent:claude");
+    has(&out, "?models 4 ");
+    has(&out, "Looking for models…");
+    has_not(&t.send(".allow 3 allowed"), "?models");
     let out = t.send(".models 4 ids=\"a\\nb\" labels=\"A\\nB\" efforts=\"low high\\n\"");
     has(&out, "auto=Automatic\\na=A\\nb=B");
     has(&out, "auto=Lowest\\nlow=Low\\nhigh=High");
@@ -1191,13 +1487,10 @@ fn a_phone() {
         &t.send("!activate 0 to-display"),
         "+select opt-appearance-device",
     );
-    has_not(&t.send(""), "bar-top");
     let out = t.send("@appearance s:look device=phone");
-    has(&out, "@app-window settings decorations=overlay");
-    has(&out, "+toolbar bar-top");
     has(&out, "+source-item go-home");
     has(&out, "label=Wallpaper");
-    has(&out, "-source-item go-dock");
+    has(&out, "-source-item go-workspace");
     // There is nothing to reset yet.
     has(&t.send("!activate 0 to-home"), "disabled");
     t.send("!change 0 set-home-pages value=\"byo-notes byo-maps\" type=list");
@@ -1210,14 +1503,14 @@ fn a_phone() {
     let out = t.send("!press 2 home-ask button=reset");
     has(&out, ".unset set-home-pages");
     let out = t.send("@appearance s:look ~device");
-    has(&out, "-toolbar bar-top");
-    has(&out, "+source-item go-dock");
+    has(&out, "-source-item go-home");
+    has(&out, "+source-item go-workspace");
 }
 
 #[test]
 fn the_keyboard_on_the_screen() {
     let mut t = Test::with_settings();
-    has(&t.send("!activate 0 to-keys"), "+select screen-add");
+    has(&t.send("!activate 0 to-screen-keys"), "+select screen-add");
     let out = t.send("!change 0 screen-add value=de");
     has(&out, ".set set-keyboard-layouts value=de");
     has(&out, "+button screen-remove-de");

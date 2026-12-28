@@ -156,7 +156,8 @@ files, and makes these objects:
 ```
 
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
-  has some of the colors, to draw a small picture with, and `window-buttons`, `scroll-bars`, `overscroll`, `titlebars`, `window-animation` and `window-zoom` if it says something about them. `accents` has a line for each accent
+  has some of the colors, to draw a small picture with, and what it says about the settings that people have themselves, too: `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`,
+  `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `dock-side` and `desktop-look`. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
   `preview` is the path of a [picture](../../assets/themes/THEMES.md#preview) of it, and `preview-version` is different when that has changed.
 - `settings:standard` is a `desktop-theme`, too, but with the flag `standard`, and without `theme`: it only has pictures of our own look,
@@ -167,12 +168,38 @@ files, and makes these objects:
   `.set settings:look colors-redmond-classic=brick` chooses one, and `colors-redmond-classic="face=#d5ccbb title=#008080"` is one's own. These keys aren't
   in the `appearance` object.
 - `skin` and `palette` are only there with a theme. The compositor observes them.
-- `appearance` has what the theme says about title bars and so on, unless the domain `appearance` has these keys itself. Its
+- `appearance` has what the theme says about title bars and so on, unless the domain `appearance` has these keys itself. There,
+  `""` and `usual` are the same as nothing. Its
   `color-scheme` and `accent` are those of the theme, if that has only one scheme, or an accent color. What someone has chosen
   stays in the file, and counts again without the theme.
 - Without a theme, or if there is no such file, nothing of this is there.
 
 Nobody else can make a `skin`, `palette` or `desktop-theme`, see [`FIREWALL.md`](../../system/orchestrator/FIREWALL.md).
+
+### Another theme
+
+Themes say what everything looks like, but also how things work, such as whether there is a dock or a taskbar. Nobody wants the
+menus somewhere else only because they like other colors. So the app Settings (`apps/preferences/src/matching.rs`) never lets
+that change by itself:
+
+- For each of the settings above, it shows what counts now. There is no value for “as the theme says”.
+- When someone chooses another theme, it writes what would be different into the domain `appearance`, in the same `.set` as the
+  theme, so nobody sees anything else in between: `.set settings:look theme=redmond-classic dock-look=dock scroll-bars=overlay`.
+- When they are done, it asks once, if the theme recommends something else than what counts. What a theme doesn't say, it
+  recommends as it is without one. “Match Theme” removes these keys again, “Customize…” shows all of them in one sheet, and
+  “Keep Current Settings” leaves everything as it is. So does closing Settings without an answer.
+- `position` and `style` in the domain `dock` count more than `dock-side` and `dock-look`. Matching removes them, too.
+- A wallpaper that people have chosen stays, and nothing is asked about it. The one that a theme brings goes with it.
+
+What isn't in the file follows the theme. That is how it is before anyone has chosen anything, and for all that matches. So
+`byo-settings write appearance theme cupertino-classic`, or changing the file, also changes these settings at once, except for
+those that someone has chosen or kept. To have them all as the theme says, delete the keys: `byo-settings delete appearance dock-look`.
+
+### Undoing
+
+Settings can undo what people change there, also several steps (`apps/preferences/src/undo.rs`). It remembers what was in the file before,
+and what is in it since then. If that is something else now, because another program or person has changed it, the step is
+dropped. Nothing of this is saved. `byo-config-editor` has its own, with `was`.
 
 ## Settings of apps
 

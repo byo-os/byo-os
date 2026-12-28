@@ -5,6 +5,7 @@ use byo_kit::out::SharedOut;
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
+use crate::matching::{self, DOCK_LOOK, DOCK_SIDE};
 use crate::parts::{card, mark, picture, row, select, switch, wide_row};
 use crate::settings::Settings;
 
@@ -27,24 +28,15 @@ const SIDES: [(&str, &str, &str, &str); 4] = [
     ),
 ];
 
-/// The choice that leaves it to the theme, where the setting is empty
-const THEME: &str = "theme";
-
-/// `look` has the props of the `appearance`, as the theme decides if nobody has chosen.
-pub fn draw(look: &[Prop], settings: &Settings, page: &mut Page) {
-    let style = settings.get("dock-style");
-    let shown = match style {
-        "auto" => get(look, "dock-look").unwrap_or_default(),
-        style => style,
-    };
-    let (is_taskbar, has_icons) = (shown == "taskbar", shown == "icons");
-    let position = match settings.get("dock-position") {
-        "auto" => get(look, "dock-side").unwrap_or("bottom"),
-        position => position,
-    };
+/// `theme` is the one that is on, if any. It decides if nobody has chosen.
+pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
+    let effective = |key| matching::effective(key, theme, settings);
+    let style = effective(DOCK_LOOK);
+    let (is_taskbar, has_icons) = (style == "taskbar", style == "icons");
+    let position = effective(DOCK_SIDE);
     card("dock", "Dock", page, |page| {
         row("dock-style-r", "Style", "", page, |page| {
-            let options = "auto=Based on theme\ndock=Dock\ntaskbar=Taskbar\nicons=Icons on desktop";
+            let options = "dock=Dock\ntaskbar=Taskbar\nicons=Icons on desktop";
             select("opt-dock-style", options, style, page);
         });
         wide_row("dock-position-r", "Position", "", page, |page| {
@@ -103,17 +95,12 @@ pub fn draw(look: &[Prop], settings: &Settings, page: &mut Page) {
     });
     card("bar", "Menu bar", page, |page| {
         row("bar-menus-r", "App menus", "", page, |page| {
-            let options =
-                "theme=Based on theme\nglobal=Top of screen\nwindow=In windows\nvertical=Floating";
-            let place = match settings.get("appearance-menu-bar") {
-                "" => THEME,
-                place => place,
-            };
-            select("bar-menus", options, place, page);
+            let options = "global=Top of screen\nwindow=In windows\nvertical=Floating";
+            select("bar-menus", options, effective("menu-bar"), page);
         });
         let label = "Show app menus as a button";
         row("bar-menus-style-r", label, "", page, |page| {
-            let is_on = get(look, "menu-bar-style") == Some("button");
+            let is_on = effective("menu-bar-style") == "button";
             switch("bar-menus-style", is_on, page);
         });
         let hide = settings.get("panel-hide");
@@ -162,7 +149,7 @@ fn draw_taskbar(settings: &Settings, page: &mut Page) {
     });
 }
 
-/// What the settings that aren't the same words as here are set to: the switches, and what is up to the theme.
+/// What the settings that aren't the same words as here are set to: the switches, and the place of the menus.
 /// Returns whether it was one of them.
 pub fn event(
     kind: &str,
@@ -178,8 +165,8 @@ pub fn event(
     match id {
         "bar-logo" => settings.set("panel-logo", if is_on { "color" } else { "" }, out),
         "bar-menus" => {
-            let place = get(props, "value").filter(|place| *place != THEME);
-            settings.set("appearance-menu-bar", place.unwrap_or_default(), out);
+            let place = get(props, "value").unwrap_or_default();
+            settings.set("appearance-menu-bar", place, out);
         }
         "bar-menus-style" => {
             let style = if is_on { "button" } else { "titles" };

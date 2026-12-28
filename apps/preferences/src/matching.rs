@@ -1,0 +1,707 @@
+//! Themes also have an opinion about how things work, such as where the menus of apps are. Another theme never changes
+//! that by itself: what counted before is written into the settings together with the new theme, and people are asked
+//! once. In the sheet for that, all of these settings are in one place.
+//!
+//! The settings themselves are in the domain `appearance`. What nobody has chosen there is as the theme says.
+
+use byo::Prop;
+use byo_kit::alert::{Alert, Answer};
+use byo_kit::device;
+use byo_kit::out::{flag, val};
+use byo_kit::page::{Page, Part, Parts, flag_if};
+use byo_kit::props::get;
+
+use crate::looks::{MADE, Made};
+use crate::parts::{button, card, select_as_wide, wide_row};
+use crate::settings::Settings;
+use crate::themes::STANDARD;
+
+/// Those of the desktop, in addition to [`WINDOWS`] and [`MADE`]. The first value is that without a theme.
+static DESKTOP: [Made; 6] = [
+    (
+        DOCK_LOOK,
+        "Dock style",
+        &[
+            ("dock", "Dock"),
+            ("taskbar", "Taskbar"),
+            ("icons", "Icons on desktop"),
+        ],
+    ),
+    (
+        DOCK_SIDE,
+        "Dock position",
+        &[
+            ("bottom", "Bottom"),
+            ("left", "Left"),
+            ("right", "Right"),
+            ("top", "Top"),
+        ],
+    ),
+    (
+        "menu-bar",
+        "App menus",
+        &[
+            ("global", "Top of screen"),
+            ("window", "In windows"),
+            ("vertical", "Floating"),
+        ],
+    ),
+    (
+        "menu-bar-style",
+        "App menu style",
+        &[
+            ("titles", "Titles"),
+            ("button", "Button"),
+            ("auto", "Automatic"),
+        ],
+    ),
+    (
+        "panel-look",
+        "Clock and menu bar icons",
+        &[
+            ("bar", "In the menu bar"),
+            ("corner", "In the corner"),
+            ("taskbar", "In the taskbar"),
+        ],
+    ),
+    (
+        DESKTOP_LOOK,
+        "Desktop background",
+        &[
+            ("picture", "Default wallpaper"),
+            ("plain", "Color"),
+            ("own", "Wallpaper of the theme"),
+        ],
+    ),
+];
+
+static WINDOWS: [Made; 3] = [
+    (BUTTONS, "Button position", &SIDES),
+    (
+        "sheet-look",
+        "Dialogs",
+        &[
+            ("sheet", "Attached to window"),
+            ("window", "Separate window"),
+            ("box", "Middle of screen"),
+        ],
+    ),
+    (
+        "scroll-bar-side",
+        "Scroll bar position",
+        &[("right", "Right"), ("left", "Left")],
+    ),
+];
+
+/// Where the buttons of windows can be
+pub const SIDES: [(&str, &str); 7] = [
+    ("left", "Left"),
+    ("right", "Right"),
+    ("split", "Both sides"),
+    ("split-minimize", "Minimize, close"),
+    ("split-zoom", "Close, maximize"),
+    ("menu", "Menu button"),
+    ("menu-only", "Menu only"),
+];
+
+pub const BUTTONS: &str = "window-buttons";
+pub const DOCK_LOOK: &str = "dock-look";
+pub const DOCK_SIDE: &str = "dock-side";
+const DESKTOP_LOOK: &str = "desktop-look";
+
+const SHEET: &str = "match-sheet";
+const ASK: &str = "match-ask";
+
+/// How large the sheet is at most
+const SIZE: (f64, f64) = (640.0, 600.0);
+
+type Theme<'a> = Option<&'a [Prop]>;
+
+fn name(theme: Theme<'_>) -> &str {
+    theme.map_or(STANDARD, |t| get(t, "name").unwrap_or_default())
+}
+
+/// Whether it does anything now
+fn is_shown(key: &str, settings: &Settings) -> bool {
+    match key {
+        // It is only there if nobody has chosen another one.
+        DESKTOP_LOOK => {
+            !device::is_phone()
+                && settings.get("desktop-wallpaper").is_empty()
+                && settings.get("desktop-color").is_empty()
+                && settings.get("wallpapers-source") == "off"
+        }
+        "scroll-bars" | "scroll-bar-side" | "overscroll" => true,
+        _ => !device::is_phone(),
+    }
+}
+
+fn all() -> impl Iterator<Item = &'static Made> {
+    DESKTOP.iter().chain(&WINDOWS).chain(&MADE)
+}
+
+fn keys(settings: &Settings) -> impl Iterator<Item = &'static str> {
+    let shown = all().filter(move |(key, ..)| is_shown(key, settings));
+    shown.map(|(key, ..)| *key)
+}
+
+fn values(key: &str) -> &'static [(&'static str, &'static str)] {
+    match all().find(|(k, ..)| *k == key) {
+        Some((.., values)) => values,
+        None => &[],
+    }
+}
+
+fn is_value(key: &str, value: &str) -> bool {
+    values(key).iter().any(|(v, _)| *v == value)
+}
+
+/// A setting of the dock itself, which counts more if someone has chosen something there
+fn above(key: &str, settings: &Settings) -> Option<&'static str> {
+    let name = match key {
+        DOCK_LOOK => "dock-style",
+        DOCK_SIDE => "dock-position",
+        _ => return None,
+    };
+    let is_chosen = settings.chosen(name).is_some_and(|v| is_value(key, v));
+    is_chosen.then_some(name)
+}
+
+fn of_theme<'a>(key: &str, theme: Theme<'a>) -> Option<&'a str> {
+    get(theme?, key).filter(|v| is_value(key, v))
+}
+
+/// What a theme recommends. What it doesn't say is as without one.
+pub fn recommended<'a>(key: &str, theme: Theme<'a>) -> &'a str {
+    let usual = || values(key).first().map_or("", |(value, _)| *value);
+    of_theme(key, theme).unwrap_or_else(usual)
+}
+
+/// What counts if nobody has chosen anything
+fn unset<'a>(key: &str, theme: Theme<'a>, settings: &Settings) -> &'a str {
+    let is_right = key == BUTTONS && settings.get("windows-buttons") == "right";
+    match of_theme(key, theme) {
+        Some(value) => value,
+        // `byo-windows` reads this one then.
+        None if is_right => "right",
+        None => recommended(key, None),
+    }
+}
+
+/// What someone has chosen in the domain `appearance`
+fn chosen<'a>(key: &str, settings: &'a Settings) -> Option<&'a str> {
+    let chosen = settings.chosen(&format!("appearance-{key}"));
+    chosen.filter(|v| is_value(key, v))
+}
+
+/// What counts now, with a theme
+pub fn effective<'a>(key: &str, theme: Theme<'a>, settings: &'a Settings) -> &'a str {
+    let above = above(key, settings).map(|name| settings.get(name));
+    let own = above.or_else(|| chosen(key, settings));
+    own.unwrap_or_else(|| unset(key, theme, settings))
+}
+
+/// Whether something can stay with another theme. The wallpaper of a theme can't, and it has to have a color.
+fn can_have(key: &str, value: &str, theme: Theme) -> bool {
+    match (key, value) {
+        (DESKTOP_LOOK, "own") => of_theme(key, theme) == Some("own"),
+        (DESKTOP_LOOK, "plain") => theme.is_some_and(|t| get(t, "backdrop").is_some()),
+        _ => true,
+    }
+}
+
+/// The settings for which a theme recommends something else than what counts
+fn different(theme: Theme, settings: &Settings) -> Vec<&'static str> {
+    keys(settings)
+        .filter(|key| effective(key, theme, settings) != recommended(key, theme))
+        .collect()
+}
+
+/// What to change in the settings
+#[derive(Default, Debug, PartialEq)]
+pub struct Edits {
+    /// In the `appearance` object
+    pub look: Vec<Prop>,
+    /// The names of others that should be as if nobody had chosen anything, and those that get a value
+    pub unset: Vec<&'static str>,
+    pub set: Vec<(&'static str, String)>,
+}
+
+impl Edits {
+    fn put(&mut self, key: &'static str, value: &str, theme: Theme, settings: &Settings) {
+        self.unset.extend(above(key, settings));
+        let has_own = settings.chosen(&format!("appearance-{key}")).is_some();
+        if value == unset(key, theme, settings) {
+            // It goes with the theme, also if that is changed somewhere else.
+            self.look
+                .extend(has_own.then(|| Prop::remove(key.to_owned())));
+            return;
+        }
+        self.look.push(val(key, value));
+        // GTK and others read this one.
+        if key == BUTTONS && matches!(value, "left" | "right") {
+            self.set.push(("windows-buttons", value.to_owned()));
+        }
+    }
+}
+
+/// How everything was before someone chose another theme
+struct Before {
+    theme: Option<String>,
+    /// The keys, what was in the file, and what counted
+    all: Vec<(&'static str, Option<String>, String)>,
+}
+
+impl Before {
+    fn new(theme: Theme, settings: &Settings) -> Self {
+        let all = keys(settings).filter(|key| above(key, settings).is_none());
+        let all = all.map(|key| {
+            let own = settings.chosen(&format!("appearance-{key}"));
+            let counted = effective(key, theme, settings).to_owned();
+            (key, own.map(str::to_owned), counted)
+        });
+        Self {
+            theme: theme.and_then(|t| get(t, "theme")).map(str::to_owned),
+            all: all.collect(),
+        }
+    }
+
+    /// What has to be written together with another theme so that all of it stays as it was
+    fn kept(&self, theme: Theme, settings: &Settings) -> Vec<Prop> {
+        let is_back = self.theme.as_deref() == theme.and_then(|t| get(t, "theme"));
+        let mut props = Vec::new();
+        for (key, own, counted) in &self.all {
+            let stays = is_back
+                || *counted == unset(key, theme, settings)
+                || !can_have(key, counted, theme);
+            let wanted = match stays {
+                true => own.as_deref(),
+                false => Some(counted.as_str()),
+            };
+            let now = settings.chosen(&format!("appearance-{key}"));
+            if wanted == now {
+                continue;
+            }
+            props.push(match wanted {
+                Some(value) => val(key, value),
+                None => Prop::remove((*key).to_owned()),
+            });
+        }
+        props
+    }
+}
+
+#[derive(Default)]
+enum Stage {
+    #[default]
+    Closed,
+    /// People choose a theme.
+    Choosing(Before),
+    Asking,
+    /// The sheet is open. These are the settings, and what they were at first.
+    Tuning(Vec<(&'static str, String)>),
+}
+
+#[derive(Default)]
+pub struct Matching {
+    stage: Stage,
+    /// The step that everything belongs to that can be undone
+    group: u32,
+    /// The one that is chosen, or `None` for ours. The `appearance` object can still have the one before.
+    theme: Option<String>,
+    rows: Parts,
+}
+
+impl Matching {
+    pub fn group(&self) -> u32 {
+        self.group
+    }
+
+    /// Whether people still have something to decide
+    pub fn is_open(&self) -> bool {
+        !matches!(self.stage, Stage::Closed)
+    }
+
+    /// The ID of the theme that this is about
+    pub fn theme(&self) -> Option<&str> {
+        self.theme.as_deref()
+    }
+
+    fn start(&mut self, theme: Theme) {
+        self.group += 1;
+        self.theme = theme.and_then(|t| get(t, "theme")).map(str::to_owned);
+    }
+
+    /// People are going to choose a theme.
+    pub fn begin(&mut self, theme: Theme, settings: &Settings) {
+        self.start(theme);
+        self.stage = Stage::Choosing(Before::new(theme, settings));
+    }
+
+    /// They have chosen one. Returns what else to write.
+    pub fn choose(&mut self, theme: Theme, settings: &Settings) -> Vec<Prop> {
+        let Stage::Choosing(before) = &self.stage else {
+            return Vec::new();
+        };
+        self.theme = theme.and_then(|t| get(t, "theme")).map(str::to_owned);
+        before.kept(theme, settings)
+    }
+
+    /// They are done with that. It may have to be asked now what about the rest.
+    pub fn ask(&mut self, theme: Theme, settings: &Settings, page: &mut Page) {
+        let old = match std::mem::take(&mut self.stage) {
+            Stage::Choosing(before) => before.theme,
+            _ => return,
+        };
+        let different = different(theme, settings);
+        if old == self.theme || different.is_empty() {
+            return;
+        }
+        self.stage = Stage::Asking;
+        Alert::new(&format!("Match other settings to “{}”?", name(theme)))
+            .text(&describe(&different))
+            .button("match", "Match Theme")
+            .button("customize", "Customize…")
+            .button("keep", "Keep Current Settings")
+            .with("default", "match")
+            .with("cancel", "keep")
+            .parent("settings")
+            .put(ASK, page);
+    }
+
+    /// The window has gone, and everything with it. What was there before stays.
+    pub fn forget(&mut self) {
+        self.stage = Stage::Closed;
+        self.rows.clear();
+    }
+
+    /// Open the sheet.
+    pub fn open(&mut self, theme: Theme, width: f64, settings: &Settings, page: &mut Page) {
+        if !matches!(self.stage, Stage::Asking) {
+            self.start(theme);
+        }
+        let now = keys(settings).map(|key| (key, effective(key, theme, settings).to_owned()));
+        self.stage = Stage::Tuning(now.collect());
+        self.rows.clear();
+        let width = (width - 24.0).clamp(300.0, SIZE.0);
+        let title = format!("Match Settings to “{}”", name(theme));
+        let window = [
+            val("title", title.as_str()),
+            val("app-id", crate::APP),
+            val("parent", "settings"),
+            flag("sheet"),
+            flag("modal"),
+            val("width", width.to_string()),
+            val("height", SIZE.1.to_string()),
+            val("min-width", "300"),
+            val("min-height", "260"),
+        ];
+        page.put_with("app-window", SHEET, &window, |page| {
+            let body = [
+                val("class", byo_kit::page::SHEET),
+                val("events", "keydown"),
+                flag("focusable"),
+                flag("autofocus"),
+            ];
+            page.put_with("view", "match-body", &body, |page| {
+                page.text("match-title", &title, byo_kit::page::SHEET_TITLE);
+                let class = "w-full flex-1 min-h-0";
+                page.scroll("match-rows", class, "flex flex-col gap-2", |_| ());
+                let class = "w-full shrink-0 flex flex-row items-center gap-buttons";
+                page.view("match-buttons", class, |page| {
+                    button("match-all", "Match All", "default", page);
+                    page.view("match-space", "flex-1", |_| ());
+                    button("match-done", "Done", "primary", page);
+                });
+            });
+        });
+    }
+
+    fn close(&mut self, page: &mut Page) {
+        self.forget();
+        page.remove("app-window", SHEET);
+    }
+
+    /// What is in the sheet, if it is open
+    pub fn update(&mut self, theme: Theme, settings: &Settings, page: &mut Page) {
+        let Stage::Tuning(before) = &self.stage else {
+            return;
+        };
+        let group = |id: &str, title: &str, all: Vec<&'static Made>| {
+            Part::new("form-group", id, |id, page| {
+                card(id, title, page, |page| {
+                    for made in all {
+                        let was = before.iter().find(|(key, _)| *key == made.0);
+                        if let Some((_, was)) = was {
+                            draw_row(made, was, theme, settings, page);
+                        }
+                    }
+                });
+            })
+        };
+        let windows = WINDOWS.iter().chain(&MADE);
+        let groups = vec![
+            group("match-desktop", "Desktop", DESKTOP.iter().collect()),
+            group("match-windows", "Windows", windows.collect()),
+        ];
+        // On a phone, there is nothing in the first one.
+        let is_there = |made: &Made| before.iter().any(|(key, _)| *key == made.0);
+        let has_desktop = DESKTOP.iter().any(is_there);
+        let groups = groups.into_iter().skip(usize::from(!has_desktop));
+        self.rows.update("match-rows", groups.collect(), page);
+    }
+
+    /// `None` if it wasn't about any of this. `width` is that of the window.
+    pub fn event(
+        &mut self,
+        (kind, id): (&str, &str),
+        props: &[Prop],
+        theme: Theme,
+        width: f64,
+        settings: &Settings,
+    ) -> Option<(Edits, Page)> {
+        let mut edits = Edits::default();
+        let mut page = Page::new(());
+        let mut match_all = || {
+            for key in different(theme, settings) {
+                edits.put(key, recommended(key, theme), theme, settings);
+            }
+        };
+        match (&self.stage, kind, id) {
+            (Stage::Asking, "press", ASK) => {
+                page.remove("alert", ASK);
+                match Answer::of(props).button {
+                    "match" => match_all(),
+                    "customize" => {
+                        self.open(theme, width, settings, &mut page);
+                        return Some((edits, page));
+                    }
+                    _ => {}
+                }
+                self.forget();
+            }
+            (Stage::Closed, "press", "theme-match") => {
+                self.open(theme, width, settings, &mut page);
+            }
+            (Stage::Tuning(_), "press", "match-all") => match_all(),
+            (Stage::Tuning(_), "press", "match-done") | (Stage::Tuning(_), "close", SHEET) => {
+                self.close(&mut page);
+            }
+            (Stage::Tuning(before), "change", id) => {
+                let (name, is_check) = match id.strip_prefix("match-use-") {
+                    Some(name) => (name, true),
+                    None => (id.strip_prefix("match-set-")?, false),
+                };
+                let &(key, ref was) = before.iter().find(|(key, _)| *key == name)?;
+                let value = match is_check {
+                    true if get(props, "checked") == Some("true") => recommended(key, theme),
+                    true => was.as_str(),
+                    false => get(props, "value").filter(|v| is_value(key, v))?,
+                };
+                edits.put(key, value, theme, settings);
+            }
+            (Stage::Tuning(_), "keydown", "match-body") => match get(props, "key")? {
+                "Escape" | "Enter" => self.close(&mut page),
+                _ => return None,
+            },
+            (Stage::Tuning(_), "activate", SHEET) => {
+                page.focus("match-body", get(props, "seat").unwrap_or_default());
+            }
+            (Stage::Tuning(_), "configure", SHEET) => {
+                let size = ["width", "height"].map(|name| Some(val(name, get(props, name)?)));
+                let size: Vec<Prop> = size.into_iter().flatten().collect();
+                page.patch("app-window", SHEET, &size);
+            }
+            _ => return None,
+        }
+        Some((edits, page))
+    }
+}
+
+/// What the question is about. A few names are enough, as Customize shows all of them.
+fn describe(different: &[&'static str]) -> String {
+    let labels = all().filter(|(key, ..)| different.contains(key));
+    // In the middle of a sentence
+    let labels: Vec<String> = labels
+        .map(|(_, label, _)| {
+            let (first, rest) = label.split_at(1);
+            first.to_lowercase() + rest
+        })
+        .collect();
+    let text = match labels.as_slice() {
+        [a, b] => format!("{a} and {b}"),
+        [a, b, c] => format!("{a}, {b} and {c}"),
+        [a, b, rest @ ..] => format!("{a}, {b} and {} others", rest.len()),
+        _ => labels.concat(),
+    };
+    format!("This theme recommends different settings for {text}.")
+}
+
+fn draw_row(
+    (key, label, _): &'static Made,
+    was: &str,
+    theme: Theme,
+    settings: &Settings,
+    page: &mut Page,
+) {
+    let now = effective(key, theme, settings);
+    let wanted = recommended(key, theme);
+    let word = |value: &str| {
+        let found = values(key).iter().find(|(v, _)| *v == value);
+        found.map_or("", |(_, label)| *label)
+    };
+    let is_matching = now == wanted;
+    let note = match is_matching {
+        true => String::new(),
+        false => format!("Recommended: {}", word(wanted)),
+    };
+    let options = values(key).iter().filter(|(value, _)| {
+        // The dock itself can't be there.
+        let is_dock = effective(DOCK_LOOK, theme, settings) == "dock";
+        let is_possible = *key != DOCK_SIDE || *value != "top" || !is_dock;
+        *value == now || (is_possible && can_have(key, value, theme))
+    });
+    let options: Vec<String> = options.map(|(v, label)| format!("{v}={label}")).collect();
+    wide_row(&format!("match-{key}"), label, &note, page, |page| {
+        let class = "flex flex-row items-center justify-end gap-3";
+        page.view(&format!("match-{key}-both"), class, |page| {
+            let mut props = vec![
+                val("label", "Match theme"),
+                val("checked", is_matching.to_string()),
+                val("events", "change"),
+            ];
+            // There is nothing else to go back to.
+            flag_if(&mut props, "disabled", is_matching && was == wanted);
+            page.put("checkbox", &format!("match-use-{key}"), &props);
+            let id = format!("match-set-{key}");
+            select_as_wide(&id, &options.join("\n"), now, "w-[180px]", page);
+        });
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use byo_kit::out::test_out;
+
+    fn classic() -> Vec<Prop> {
+        vec![
+            val("theme", "classic"),
+            val("scroll-bars", "always"),
+            val(BUTTONS, "right"),
+            val(DOCK_LOOK, "taskbar"),
+            val(DESKTOP_LOOK, "plain"),
+            val("backdrop", "#008080"),
+        ]
+    }
+
+    fn vintage() -> Vec<Prop> {
+        vec![
+            val("theme", "vintage"),
+            val("scroll-bars", "always"),
+            val(BUTTONS, "menu"),
+            val(DOCK_LOOK, "icons"),
+            val(DESKTOP_LOOK, "own"),
+        ]
+    }
+
+    /// Everything that people see
+    fn now(theme: Theme, settings: &Settings) -> Vec<String> {
+        let all = keys(settings).map(|key| effective(key, theme, settings).to_owned());
+        all.collect()
+    }
+
+    #[test]
+    fn nothing_changes_before_it_is_asked() {
+        let mut settings = Settings::default();
+        let mut matching = Matching::default();
+        let (classic, vintage) = (classic(), vintage());
+        let before = now(None, &settings);
+        matching.begin(None, &settings);
+        let props = matching.choose(Some(&classic), &settings);
+        assert!(props.contains(&val("scroll-bars", "overlay")), "{props:?}");
+        assert!(props.contains(&val(DOCK_LOOK, "dock")), "{props:?}");
+        assert!(!props.iter().any(|p| p.key() == "overscroll"), "{props:?}");
+        settings.note("appearance", &props);
+        assert_eq!(now(Some(&classic), &settings), before);
+        // One after the other, as someone looks at them
+        let props = matching.choose(Some(&vintage), &settings);
+        settings.note("appearance", &props);
+        assert_eq!(now(Some(&vintage), &settings), before);
+        // Back at the first one, there is nothing in the file that wasn't there.
+        let props = matching.choose(None, &settings);
+        settings.note("appearance", &props);
+        assert!(keys(&settings).all(|key| chosen(key, &settings).is_none()));
+        let mut page = Page::new(());
+        matching.ask(None, &settings, &mut page);
+        assert!(page.commands.is_empty() && !matching.is_open());
+    }
+
+    #[test]
+    fn matching_goes_with_the_theme() {
+        let mut settings = Settings::default();
+        let mut matching = Matching::default();
+        let (classic, vintage) = (classic(), vintage());
+        fn answer(matching: &mut Matching, settings: &mut Settings, theme: Theme, button: &str) {
+            let mut page = Page::new(());
+            matching.ask(theme, settings, &mut page);
+            let text = String::from_utf8(page.commands).unwrap();
+            assert!(text.contains("+alert match-ask"), "{text}");
+            let props = [val("button", button)];
+            let event = matching.event(("press", ASK), &props, theme, 800.0, settings);
+            let (edits, _) = event.unwrap();
+            settings.note("appearance", &edits.look);
+        }
+        matching.begin(None, &settings);
+        let props = matching.choose(Some(&classic), &settings);
+        settings.note("appearance", &props);
+        answer(&mut matching, &mut settings, Some(&classic), "match");
+        assert!(different(Some(&classic), &settings).is_empty());
+        assert!(keys(&settings).all(|key| chosen(key, &settings).is_none()));
+
+        // The next one is compared with what this one has said.
+        matching.begin(Some(&classic), &settings);
+        let props = matching.choose(Some(&vintage), &settings);
+        assert!(props.contains(&val(DOCK_LOOK, "taskbar")), "{props:?}");
+        assert!(!props.iter().any(|p| p.key() == "scroll-bars"), "{props:?}");
+        // There is no color for this.
+        assert!(!props.iter().any(|p| p.key() == DESKTOP_LOOK), "{props:?}");
+        settings.note("appearance", &props);
+        answer(&mut matching, &mut settings, Some(&vintage), "keep");
+        assert_eq!(effective(DOCK_LOOK, Some(&vintage), &settings), "taskbar");
+        assert_eq!(different(Some(&vintage), &settings), [DOCK_LOOK, BUTTONS]);
+    }
+
+    #[test]
+    fn what_is_chosen_for_the_dock_counts_more() {
+        let (out, _) = test_out();
+        let mut settings = Settings::default();
+        settings.set("dock-style", "auto", &out);
+        let classic = classic();
+        assert_eq!(effective(DOCK_LOOK, Some(&classic), &settings), "taskbar");
+        settings.set("dock-style", "dock", &out);
+        assert_eq!(effective(DOCK_LOOK, Some(&classic), &settings), "dock");
+        let mut edits = Edits::default();
+        edits.put(DOCK_LOOK, "taskbar", Some(&classic), &settings);
+        assert_eq!((edits.look, edits.unset), (vec![], vec!["dock-style"]));
+        let mut edits = Edits::default();
+        edits.put(BUTTONS, "left", Some(&classic), &settings);
+        assert_eq!(edits.look, [val(BUTTONS, "left")]);
+        // Files can still have the word for that nobody has chosen.
+        settings.note("appearance", &[val("scroll-bars", "usual")]);
+        assert_eq!(
+            effective("scroll-bars", Some(&classic), &settings),
+            "always"
+        );
+        assert_eq!(effective("scroll-bars", None, &settings), "overlay");
+    }
+
+    #[test]
+    fn what_the_question_says() {
+        let text = describe(&["scroll-bars"]);
+        assert!(text.ends_with("for scroll bars."), "{text}");
+        let text = describe(&["scroll-bars", "overscroll", "menu-bar", BUTTONS]);
+        let wanted = "for app menus, button position and 2 others.";
+        assert!(text.ends_with(wanted), "{text}");
+    }
+}
