@@ -401,7 +401,10 @@ impl State {
                         };
                     }
                 });
-                toplevel.send_pending_configure();
+                // One that was hidden just now gets the first one when it wants to be seen again.
+                if toplevel.is_initial_configure_sent() {
+                    toplevel.send_pending_configure();
+                }
             }
             Role::X11(window) => {
                 let window = window.clone();

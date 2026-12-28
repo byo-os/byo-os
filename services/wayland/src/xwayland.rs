@@ -751,6 +751,7 @@ impl XwmHandler for State {
         self.x11.extra = None;
         self.x11.xdnd = None;
         self.x11.client = None;
+        self.x11.modal.clear();
         for person in &mut self.people {
             person.set_cursor(CursorImageStatus::default_named());
         }

@@ -98,6 +98,10 @@ pub struct Person {
     pub buttons: Vec<u32>,
     /// Of the first button that is down.
     pressed: Serial,
+    /// The window or menu whose view gets the pointer until that is released
+    capture: String,
+    /// That is gone, so it could be released where we don't get to know.
+    lost_capture: bool,
     pub last: Point<f64, Logical>,
     pub last_on_body: Point<f64, Logical>,
     pub drag: Option<Drag>,
@@ -127,6 +131,11 @@ impl Person {
     }
 
     /// Whether they hold a button of the pointer down.
+    /// Whether something is pressed, and what it was pressed on is gone, so nobody says when it is released elsewhere
+    fn is_loose(&self) -> bool {
+        self.lost_capture || self.drag.as_ref().is_some_and(|d| d.is_loose)
+    }
+
     pub fn is_pressing(&self) -> bool {
         !self.buttons.is_empty()
     }
@@ -210,6 +219,8 @@ impl State {
             locked: None,
             buttons: Vec::new(),
             pressed: SERIAL_COUNTER.next_serial(),
+            capture: String::new(),
+            lost_capture: false,
             last: Point::default(),
             last_on_body: Point::default(),
             drag: None,
@@ -363,8 +374,10 @@ impl State {
             next = parent.and_then(|p| self.roots.iter().find(|r| r.id == *p));
         }
         let mut hit = hit.map(|(surface, loc, root)| (surface, loc, root.id.clone()));
-        let is_loose = self.people[who].drag.as_ref().is_some_and(|d| d.is_loose);
-        if is_loose && kind == &EventKind::PointerMove && number(props, "buttons") == Some(0.0) {
+        let is_loose = self.people[who].is_loose();
+        // `buttons` is only there if there are any.
+        let is_up = number(props, "buttons").unwrap_or(0.0) == 0.0;
+        if is_loose && kind == &EventKind::PointerMove && is_up {
             // It was dropped where we don't get to know.
             self.let_go(who);
         }
@@ -430,10 +443,15 @@ impl State {
 
         let button = prop(props, "button").and_then(button_code);
         let mut answer = Answer::from(has_focus || !self.people[who].buttons.is_empty());
-        if is_loose && let Some(drag) = &mut self.people[who].drag {
-            drag.is_loose = false;
+        if is_loose && self.people[who].is_pressing() {
+            let person = &mut self.people[who];
+            person.lost_capture = false;
+            person.capture = id.to_owned();
             answer.capture = true;
-            self.people[who].hover = Some(id.to_owned());
+            if let Some(drag) = &mut person.drag {
+                drag.is_loose = false;
+                person.hover = Some(id.to_owned());
+            }
         }
         match (kind, button) {
             (EventKind::PointerDown, _) if !has_focus && is_outside => {
@@ -451,6 +469,7 @@ impl State {
                 let serial = self.button(&pointer, button, ButtonState::Pressed);
                 if is_first {
                     self.people[who].pressed = serial;
+                    self.people[who].capture = id.to_owned();
                 }
                 answer.capture = true;
             }
@@ -472,6 +491,8 @@ impl State {
                 // If it stays open anyway, it shouldn't be in the way.
                 if is_outside_x11_menu && let Some(root) = self.root(id) {
                     root.is_menu = false;
+                    self.out
+                        .batch(|em| em.destroy("view", &format!("{id}-outside")));
                     self.refresh(id);
                 }
             }
@@ -518,6 +539,7 @@ impl State {
     /// Someone else has taken over what is being dragged.
     fn let_go(&mut self, who: usize) {
         self.release_dropped(who);
+        self.people[who].lost_capture = false;
         let buttons = std::mem::take(&mut self.people[who].buttons);
         if buttons.is_empty() {
             return;
@@ -661,6 +683,8 @@ impl State {
             let person = &mut self.people[who];
             person.menus.retain(|m| m != id);
             person.focus.retain(|f| f != id);
+            // Such as a menu that closes because someone presses next to it
+            person.lost_capture |= person.is_pressing() && person.capture == id;
             if person.hover.as_deref() == Some(id) {
                 let is_pressing = person.is_pressing();
                 match &mut person.drag {
@@ -793,6 +817,13 @@ impl State {
             mac_keys::translate(props, is_terminal)
         });
         let Some(other) = other.flatten() else {
+            // It was another one while Command was down.
+            let code = prop(props, "code").unwrap_or_default();
+            if let Some(old) = self.people[who].replaced.remove(code)
+                && old != code
+            {
+                self.key_up(who, &[Prop::val("code", old)]);
+            }
             return self.key_down(who, props);
         };
         let code = prop(props, "code").unwrap_or_default().to_owned();
