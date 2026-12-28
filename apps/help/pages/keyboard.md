@@ -1,4 +1,4 @@
-<!-- 3 | sf:keyboard.fill fd:input-keyboard | shortcuts, keys, command, control, option, input, languages, emoji, special characters, on-screen keyboard, touch, phone -->
+<!-- 3 | sf:keyboard.fill fd:input-keyboard | shortcuts, keys, command, control, option, input, languages, emoji, special characters, accents, umlauts, dead keys, U.S. International, on-screen keyboard, touch, phone -->
 # Keyboard shortcuts
 
 Shortcuts that work in most apps. Menus show the shortcut of each item.
@@ -60,7 +60,26 @@ Choose the shortcuts of a PC in [Keyboard](byo-settings:keys). Copy is then Ctrl
 
 ## Type in other languages
 
-Add languages in [Keyboard](byo-settings:keys). To switch between them while you type, press ⌃Space.
+Add languages in [Input Sources](byo-settings:input). To switch between them while you type, press ⌃Space.
+
+## Type accents
+
+If your keyboard layout has keys for accents, press the accent, then the letter. On a Mac with an American layout, ⌥E and then E is é, and
+⌥U and then U is ü.
+
+On any keyboard, you can also add U.S. International in [Input Sources](byo-settings:input):
+
+| To type | Press |
+|---|---|
+| é, á, ç | ' and then the letter |
+| ü, ö, ä | " and then the letter |
+| è, à | ` and then the letter |
+| ê, ô | ^ and then the letter |
+| ñ, ã | ~ and then the letter |
+| ' or another accent alone | The accent, and then the space bar |
+| ß, €, ¿ | ⌥S, ⌥5, ⌥/. On a PC keyboard, use the right Alt key |
+
+To remove an accent before you press the letter, press ⌫.
 
 ## Use the on-screen keyboard
 
@@ -79,4 +98,4 @@ field with a mouse. It disappears when you use a real keyboard.
 | Switch to another language | Press the globe, or hold it to see all of them |
 | Hide the keyboard | Press the button at the bottom right |
 
-To change its layout, its size or when it appears, open [Keyboard](byo-settings:keys) in Settings.
+To change its layout, its size or when it appears, open [On-Screen Keyboard](byo-settings:screen-keys) in Settings.

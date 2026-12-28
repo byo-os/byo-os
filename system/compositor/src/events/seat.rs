@@ -21,6 +21,7 @@ use byo::FromProps;
 use byo::protocol::{EventKind, MessageKind, Prop};
 
 use super::config::{EventSubscriptions, Phase};
+use super::dead_keys::{self, KeyboardLayout, Press};
 use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
 use super::shortcut::{self, ShortcutProps};
 use crate::events::drag::Drags;
@@ -103,6 +104,18 @@ struct KeyInput {
     code: String,
     text: Option<String>,
     modifiers: Modifiers,
+    /// It is an accent that waits for the next one.
+    accent: Option<Accent>,
+}
+
+/// An accent that waits for its letter
+#[derive(Debug, Clone)]
+struct Accent {
+    /// As the layout calls it
+    waiting: u32,
+    /// How it looks alone
+    text: String,
+    code: String,
 }
 
 /// An object that has the focus. Those above it in the stack got theirs without
@@ -114,6 +127,8 @@ struct Focus {
     scope: Option<String>,
     /// Text that an input method hasn't finished yet.
     composing: String,
+    /// It is an accent, and no input method knows about it.
+    accent: Option<Accent>,
     /// Input methods that know about it.
     imes: Vec<String>,
 }
@@ -148,6 +163,8 @@ struct Seat {
     held: Vec<Entity>,
     /// The last thing that someone did here was with a finger, not with a mouse or the keyboard of the window.
     is_touched: bool,
+    /// The last key was an accent, so the system may think that the next one belongs to it.
+    had_accent: bool,
 }
 
 #[derive(Resource)]
@@ -493,6 +510,7 @@ impl Run<'_> {
             target: target.to_owned(),
             scope,
             composing: String::new(),
+            accent: None,
             imes: Vec::new(),
         });
         self.notify_target(seat, EventKind::Focus, target);
@@ -711,12 +729,156 @@ impl Run<'_> {
     /// Insert what an input method was composing, because it can't go on.
     fn finish_composition(&mut self, seat: &str, level: usize) {
         let focus = &mut self.state(seat).focus[level];
+        focus.accent = None;
         let text = std::mem::take(&mut focus.composing);
         if !text.is_empty() {
             let target = focus.target.clone();
             let props = vec![Prop::val("text", text)];
             self.send_text(seat, &target, EventKind::TextInput, props);
         }
+    }
+
+    // -- accents -------------------------------------------------------------
+
+    /// What a key means together with the accent before it, and whether it is one itself. Returns nothing if that is all
+    /// that there was to do with it.
+    fn compose(&mut self, seat: &str, mut key: KeyInput) -> Option<KeyInput> {
+        let is_modifier = |key: &str| {
+            shortcut::is_modifier(key) || matches!(key, "CapsLock" | "NumLock" | "Fn" | "FnLock")
+        };
+        let layout = self.world.get_resource::<KeyboardLayout>();
+        let Some(layout) = layout.and_then(|l| l.0.clone()) else {
+            return Some(key);
+        };
+        if !key.down || is_modifier(&key.key) {
+            return Some(key);
+        }
+        let m = key.modifiers;
+        let is_command = m.ctrl || m.meta;
+        // Other keyboards say themselves what their keys mean.
+        if is_command || key.keyboard != self.seats.own(KEYBOARD) {
+            self.finish_accent(seat);
+            return Some(key);
+        }
+
+        let had_accent = std::mem::take(&mut self.state(seat).had_accent);
+        let focus = self.state(seat).focus.last()?;
+        let before = focus.accent.clone();
+        let (target, takes_text) = (focus.target.clone(), !focus.composing.is_empty());
+        let held = (key.keyboard.clone(), key.code.clone());
+        if let Some(before) = &before {
+            if key.repeat && key.code == before.code {
+                self.state(seat).had_accent = true;
+                return None;
+            }
+            if !m.alt && matches!(key.key.as_str(), "Backspace" | "Escape") {
+                self.replace_accent(seat, &target, "");
+                let state = self.state(seat);
+                state.had_accent = true;
+                state.taken.insert(held);
+                return None;
+            }
+        }
+
+        let last = key.key.chars().last();
+        let press = Press {
+            code: &key.code,
+            key: &key.key,
+            shift: m.shift,
+            alt: m.alt,
+            caps: !m.shift && last.is_some_and(char::is_uppercase),
+        };
+        let waiting = before.as_ref().map_or(0, |a| a.waiting);
+        let Some(typed) = layout.press(&press, waiting) else {
+            self.finish_accent(seat);
+            return Some(key);
+        };
+        if before.is_some() {
+            self.replace_accent(seat, &target, &typed.text);
+        }
+        if typed.waiting != 0 {
+            key.accent = Some(Accent {
+                waiting: typed.waiting,
+                text: dead_keys::alone(&*layout, typed.waiting),
+                code: key.code.clone(),
+            });
+            key.key = "Dead".into();
+            key.text = None;
+            self.state(seat).had_accent = true;
+            return Some(key);
+        }
+        if before.is_some() && takes_text {
+            // It has got the text, as from an input method.
+            self.state(seat).taken.insert(held);
+            return None;
+        }
+        // The system may have added the accent, even if that is gone.
+        if (before.is_some() || had_accent) && !typed.text.is_empty() {
+            if typed.text.chars().count() == 1 && key.key != " " {
+                key.key.clone_from(&typed.text);
+            }
+            key.text = Some(typed.text);
+        }
+        Some(key)
+    }
+
+    /// Nothing waits any more, and there is this text instead.
+    fn replace_accent(&mut self, seat: &str, target: &str, text: &str) {
+        let Some(focus) = self.state(seat).focus.last_mut() else {
+            return;
+        };
+        focus.accent = None;
+        if std::mem::take(&mut focus.composing).is_empty() {
+            return;
+        }
+        match text {
+            "" => self.show_accent(seat, target, ""),
+            _ => {
+                let props = vec![Prop::val("text", text)];
+                self.send_text(seat, target, EventKind::TextInput, props);
+            }
+        }
+    }
+
+    /// An accent has gone to who wants to know about keys, and is for the next one now.
+    fn wait_for_letter(&mut self, seat: &str, accent: Accent) {
+        let Some(target) = self.state(seat).focus.last().map(|f| f.target.clone()) else {
+            return;
+        };
+        let takes_text = !self.spine(&target, &EventKind::TextInput).is_empty();
+        if takes_text {
+            self.show_accent(seat, &target, &accent.text);
+        }
+        if let Some(focus) = self.state(seat).focus.last_mut() {
+            if takes_text {
+                focus.composing.clone_from(&accent.text);
+            }
+            focus.accent = Some(accent);
+        }
+    }
+
+    /// Insert an accent as it is, because what comes next has nothing to do with it.
+    fn finish_accent(&mut self, seat: &str) {
+        let focus = &self.state(seat).focus;
+        if focus.last().is_some_and(|f| f.accent.is_some()) {
+            let top = focus.len() - 1;
+            self.finish_composition(seat, top);
+        }
+    }
+
+    fn show_accent(&self, seat: &str, target: &str, text: &str) {
+        if self.spine(target, &EventKind::Composition).is_empty() {
+            return;
+        }
+        let length = text.chars().count();
+        let mut props = vec![
+            Prop::val("text", text),
+            Prop::val("cursor", length.to_string()),
+        ];
+        if length > 0 {
+            props.push(Prop::val("spans", format!("0-{length} dead")));
+        }
+        self.send_text(seat, target, EventKind::Composition, props);
     }
 
     /// Whether an input method is a keyboard on the screen
@@ -870,6 +1032,7 @@ impl Run<'_> {
                             alt: has_flag(&props, "mod-alt"),
                             meta: has_flag(&props, "mod-meta"),
                         },
+                        ..KeyInput::default()
                     });
                 }
                 return;
@@ -886,7 +1049,9 @@ impl Run<'_> {
             (MessageKind::Focus, _) => self.focus(&seat, &target),
             (MessageKind::Blur, Some(level)) => self.unfocus(&seat, level),
             (MessageKind::Text, Some(level)) => {
-                self.state(&seat).focus[level].composing.clear();
+                let focus = &mut self.state(&seat).focus[level];
+                focus.composing.clear();
+                focus.accent = None;
                 let text = prop(&props, "text").unwrap_or_default().to_owned();
                 let mut event = vec![Prop::val("text", text)];
                 for name in ["delete-before", "delete-after"] {
@@ -902,7 +1067,9 @@ impl Run<'_> {
                 let length = text.chars().count();
                 let cursor = prop(&props, "cursor").and_then(|c| c.parse().ok());
                 let cursor = cursor.unwrap_or(length).min(length);
-                self.state(&seat).focus[level].composing.clone_from(&text);
+                let focus = &mut self.state(&seat).focus[level];
+                focus.composing.clone_from(&text);
+                focus.accent = None;
                 let mut event = vec![
                     Prop::val("text", text),
                     Prop::val("cursor", cursor.to_string()),
@@ -949,6 +1116,7 @@ impl Run<'_> {
             code: code_name(&input.key_code),
             text: input.text.map(|t| t.to_string()),
             modifiers,
+            ..KeyInput::default()
         });
     }
 
@@ -984,10 +1152,15 @@ impl Run<'_> {
         let Some(state) = self.seats.seats.get_mut(&done.seat) else {
             return;
         };
-        if let Some(key) = state.current.take()
-            && !done.handled
-        {
-            self.default_action(&done.seat, &key);
+        let Some(key) = state.current.take() else {
+            return;
+        };
+        match key.accent {
+            // Some programs take all keys, and still want the text.
+            Some(accent) if !done.by_ime => self.wait_for_letter(&done.seat, accent),
+            Some(_) => {}
+            None if !done.handled => self.default_action(&done.seat, &key),
+            None => {}
         }
     }
 
@@ -1014,6 +1187,10 @@ impl Run<'_> {
 
     /// What a key does if nobody handles it, apart from inserting text.
     fn default_action(&mut self, seat: &str, key: &KeyInput) {
+        if let Some(accent) = &key.accent {
+            self.wait_for_letter(seat, accent.clone());
+            return;
+        }
         let m = key.modifiers;
         if !key.down || m.ctrl || m.alt || m.meta {
             return;
@@ -1144,6 +1321,9 @@ impl Run<'_> {
 
     fn start_key(&mut self, seat: &str, key: KeyInput) {
         if self.move_in_group(seat, &key) || self.shortcut(seat, &key) {
+            if key.down {
+                self.finish_accent(seat);
+            }
             return;
         }
         let Some(target) = self.state(seat).focus.last().map(|f| f.target.clone()) else {
@@ -1154,6 +1334,9 @@ impl Run<'_> {
             self.default_action(seat, &key);
             return;
         }
+        let Some(key) = self.compose(seat, key) else {
+            return;
+        };
         // Input methods that are new have to know the object first.
         self.update_imes();
         let kind = match key.down {

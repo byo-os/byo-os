@@ -134,8 +134,9 @@ down, in logical pixels. So `delta-y` is negative when scrolling down. One step 
 is 20.
 
 Touchpads that say when fingers are there have a `phase`, too: `move` while they are, `momentum` if they are gone and the
-system goes on, and `end`, without a delta, after each of these. Only a Mac has `momentum`, and only for objects that the
-compositor doesn't scroll itself. Whoever goes from one thing to the next, instead of moving something, should ignore it.
+system goes on, and `end`, without a delta, after each of these. `move` can also come without a delta, as fingers may only rest there. Only objects that the
+compositor doesn't scroll itself get `momentum`: from touchpads on a Mac, and everywhere from [fingers](#fingers-and-pens) with `touch-action=scroll`.
+Whoever goes from one thing to the next, instead of moving something, should ignore it. In Rust, `byo_kit::scrolls` tells all of this from a wheel.
 
 ## Pinching
 
@@ -183,7 +184,8 @@ does what a finger does, so that one can try things out on a computer.
 
 - **Scrolling**: a finger moves what is in views with `overflow-y-scroll` or `overflow-x-scroll`, and they go on when it is
   lifted. While it isn't clear whether it presses something or scrolls, which is at most 120 ms, nobody hears of it. If it scrolls
-  after a `pointerdown`, there is a `pointercancel`. A pointer that someone has captured never scrolls.
+  after a `pointerdown`, there is a `pointercancel`. A pointer that someone has captured never scrolls,
+  except for what has `touch-action=scroll` and has captured it itself, as it does that for a mouse.
 - **Holding** something for half a second is what the right button is with a mouse: `pointerdown` and `pointerup` with `button=2`,
   and an `auxclick`. So a menu that opens with the right button opens this way, too. The finger is still pressed after that, and can be
   moved to an item of the menu, or drag something.
@@ -195,7 +197,7 @@ A view says with `touch-action` that it wants something else, for itself and all
 | `touch-action` | |
 |---|---|
 | `none` | It gets everything that fingers do right away. They don't scroll, and holding them is nothing special. For a grip that something is moved with, or a game |
-| `scroll` | They scroll, though the compositor doesn't know how far, as the app does that itself. It gets `!scroll` with `phase=move` and `phase=end`, as from a touchpad. For a website or a terminal |
+| `scroll` | They scroll, though the compositor doesn't know how far, as the app does that itself. It gets `!scroll` with `phase=move` and `phase=end`, as from a touchpad, and `phase=momentum` if the finger was fast, until that ends, or a finger is put on it again. After a finger was held for half a second, it moves without scrolling, so that one can select text. For a website or a terminal |
 
 How it is found out is in [`touch.rs`](src/events/touch.rs).
 
@@ -254,6 +256,15 @@ don't know.
 A `textinput` can replace text, too: `delete-before` and `delete-after` are how many
 characters around the caret to delete first. That is how holding `e` turns it into `é`.
 
+Accents of the keyboard's layout, such as ⌥E on a Mac, wait for the next key as a `composition`, too, which is `dead`. On
+Linux, the system does that before we hear of it. On a Mac, the compositor asks the layout, so it is the same in everything
+that takes text (`dead_keys.rs`):
+
+- The press of the accent is a `keydown` with `key=Dead`. Only an input method can take it.
+- The next key makes a letter with it, or is the accent alone if it is a space, or both if they don't fit. That arrives as
+  `textinput`, and there is no `keydown` for it. Something that takes keys, but no text, gets that with the `text`.
+- Backspace and Escape drop the accent. Any other key that isn't for text inserts it first, and so does losing the focus.
+
 The `input-purpose` prop of the object tells input methods what it is for, e.g. `email`
 or `number`. With `password`, they don't get to see any of it. Only a [keyboard on the screen](../../services/keyboard/KEYBOARD.md), which
 is an `ime` with the flag `on-screen`, is told that such a field has the focus, but not what is typed there.
@@ -295,7 +306,8 @@ the apps. It makes an `ime`, and gets the events for it:
   ```
 
   With `around=200`, `before` and `after` have at most so many characters, as a text can be long. The flag `multiline` says that there can be
-  several lines, and `enter` and `capitals` are those of the field.
+  several lines, and `enter` and `capitals` are those of the field. If nothing can be typed there, the answer has `error`. It can still have
+  `selected` and `caret`, which dictionaries use.
 
 - It draws its own candidates. `?measure` of the caret says where, with `index` if there is a
   `caret-index` in the answer: `x` and `y` are in the

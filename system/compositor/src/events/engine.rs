@@ -333,6 +333,8 @@ pub struct KeyEvent {
 pub struct KeyDone {
     pub seat: String,
     pub handled: bool,
+    /// An input method has taken it.
+    pub by_ime: bool,
 }
 
 /// Something to deliver.
@@ -828,7 +830,10 @@ impl Engine {
         {
             event.spine.retain(|n| n.byo_id == ime);
         }
-        if event.kind == EventKind::KeyUp
+        // Nobody may have wanted to know when it was released the last time.
+        let is_new =
+            event.kind == EventKind::KeyDown && !event.props.iter().any(|p| p.key() == "repeat");
+        if (event.kind == EventKind::KeyUp || is_new)
             && let Some((keyboard, code)) = event.key.clone()
         {
             self.known_keys
@@ -1077,6 +1082,9 @@ impl Engine {
 
     /// Presses that nobody handled insert their text.
     fn complete_key(&mut self, id: &LaneId, mut event: KeyEvent, handled_by: Option<String>) {
+        let by_ime = handled_by
+            .as_ref()
+            .is_some_and(|by| event.imes.contains(by));
         let mut taken_away = None;
         if event.kind == EventKind::KeyDown
             && let Some((keyboard, code)) = event.key.take()
@@ -1135,6 +1143,7 @@ impl Engine {
             (self.on_key_done)(KeyDone {
                 seat: event.seat,
                 handled: handled_by.is_some(),
+                by_ime,
             });
         }
     }
@@ -1527,6 +1536,13 @@ mod tests {
         }
         /// Press or release A, with an input method.
         fn key(&mut self, kind: EventKind, seat: &str) {
+            self.key_with(kind, seat, Vec::new());
+        }
+        /// It is still held.
+        fn repeat(&mut self, seat: &str) {
+            self.key_with(EventKind::KeyDown, seat, vec![Prop::flag("repeat")]);
+        }
+        fn key_with(&mut self, kind: EventKind, seat: &str, props: Vec<Prop>) {
             let ime = SpineNode {
                 phase: Phase::Capture,
                 ..node("ime:i")
@@ -1535,7 +1551,7 @@ mod tests {
                 text: (kind == EventKind::KeyDown).then(|| (vec![node("a:b")], "a".into())),
                 kind,
                 seat: seat.into(),
-                props: Vec::new(),
+                props,
                 spine: vec![ime, node("a:root"), node("a:b")],
                 imes: vec!["ime:i".into()],
                 key: Some(("k".into(), "KeyA".into())),
@@ -1782,11 +1798,11 @@ mod tests {
         t.ack(KeyDown, 1, true, false);
         assert_eq!(t.sent(), ["keydown 0 ime:i", "keydown 1 a:b"]);
         // It is still held, and now the input method wants it.
-        t.key(KeyDown, "s");
+        t.repeat("s");
         t.ack(KeyDown, 2, true, false);
         assert_eq!(t.sent(), ["keydown 2 ime:i", "keyup 0 a:b"]);
         t.ack(KeyUp, 0, true, false);
-        t.key(KeyDown, "s");
+        t.repeat("s");
         t.ack(KeyDown, 3, true, false);
         t.key(KeyUp, "s");
         assert_eq!(t.sent(), ["keydown 3 ime:i", "keyup 1 ime:i"]);

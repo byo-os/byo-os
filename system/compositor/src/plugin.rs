@@ -302,6 +302,9 @@ pub fn add_seats(app: &mut App) {
             .after(UiSystems::PostLayout)
             .after(VisibilitySystems::VisibilityPropagate),
     );
+    app.init_resource::<events::dead_keys::KeyboardLayout>();
+    #[cfg(target_os = "macos")]
+    app.add_systems(PreUpdate, events::layout_mac::read_layout);
 }
 
 /// Startup system: spawn the propagation engine thread.

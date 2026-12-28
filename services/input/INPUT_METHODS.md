@@ -1,6 +1,6 @@
 # Input methods
 
-`byo-input` is for typing Korean, Japanese and Chinese. It is an ordinary client with an `ime` for each seat that needs
+`byo-input` is for typing Korean, Japanese and Chinese, and letters with accents on an American keyboard. It is an ordinary client with an `ime` for each seat that needs
 one, as in [`INPUT.md`](../../system/compositor/INPUT.md#input-methods). This is still an experiment: it is good enough to
 write with, but others know more words.
 
@@ -15,6 +15,7 @@ byo-settings write input sources -list abc japanese pinyin
 | Source | |
 |---|---|
 | `abc` | none: keys type what is on them. This is all that there is at first |
+| `us-international` | an American keyboard with keys for accents, on any keyboard |
 | `korean` | Hangul with two sets of letters (Dubeolsik, KS X 5002) |
 | `korean-3` | with three sets (Sebeolsik 391) |
 | `japanese` | Latin letters become kana, and those kanji |
@@ -29,7 +30,7 @@ While someone types with `abc`, there is no `ime`, so nothing is between the key
 | ⌃Space | The source before this one, and back again |
 | ⌃⌥Space | The next one in the list |
 | かな or 한/영 | To Japanese or Korean. 한/영 goes back as well |
-| 英数 | To `abc`, or Latin letters if there is no `abc` |
+| 英数 | To `abc` or `us-international`, or Latin letters if there is neither |
 
 What it is now is shown next to the caret for a moment. If there is more than one source, the panel has an item with a
 character for it, and a menu. Caps Lock stays what it is.
@@ -44,6 +45,27 @@ The other settings in `input` are all on (`true`) at first, except for `similar-
 | `wide-punctuation` | 。 and ， in Chinese |
 | `similar-sounds` | z is also zh, c ch, s sh, and n at the end of a syllable ng |
 | `learn` | what was chosen comes first the next time |
+
+## U.S. International
+
+The keys `'`, `"`, `` ` ``, `^` and `~` wait for the next one, which gets an accent: é, ü, à, ô, ñ, and ç for `'` and c. Only letters that
+Windows and macOS have there do, so `don't` and `it's` can be typed as always.
+
+| Then | |
+|---|---|
+| Space | The accent alone, such as `'` |
+| A letter or sign that it doesn't fit, or an accent | Both |
+| Backspace, Escape | Neither |
+| Anything else | The accent, and then what the key does |
+
+The right Alt key, or both Option keys on a Mac, have more: ⌥E is é, ⌥S is ß, ⌥5 is €, ⌥/ is ¿, and with Shift ⌥⇧E is É. All of them are in
+`src/international.rs`. What has nothing there goes to the app, with whatever the system has for it.
+
+It is about where keys are, like the layouts of the system. Keys that mean the same without it go to the app as they are. Keys of a
+[keyboard on the screen](../keyboard/KEYBOARD.md) aren't changed. In fields for passwords, the keys type what is on them, as in all input methods.
+
+One doesn't need this for the accents of the layout that was chosen in macOS or Linux, which work with `abc`, see
+[`INPUT.md`](../../system/compositor/INPUT.md#text).
 
 ## Korean
 

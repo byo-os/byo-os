@@ -171,6 +171,9 @@ pub struct ScrollPhysics {
     has_hard_ends: bool,
     /// What a finger on the screen does while it scrolls, which isn't a touchpad
     finger: Option<FingerPhase>,
+    /// Fingers have left the touchpad, and nobody has heard of it yet. The system often goes on by itself in the same
+    /// frame, but that doesn't make it any less true.
+    has_lifted: bool,
 }
 
 impl Default for ScrollPhysics {
@@ -181,6 +184,7 @@ impl Default for ScrollPhysics {
             phase_reliable: cfg!(target_os = "macos"),
             has_hard_ends: false,
             finger: None,
+            has_lifted: false,
         }
     }
 }
@@ -197,9 +201,19 @@ impl ScrollPhysics {
         self.finger.is_none() && self.phase_reliable && self.gesture == GesturePhase::NativeMomentum
     }
 
+    /// Whether an event says that fingers have left the touchpad: the first without a delta after that. It counts once.
+    pub fn take_lift(&mut self, delta: (f64, f64)) -> bool {
+        delta == (0.0, 0.0) && self.finger.is_none() && std::mem::take(&mut self.has_lifted)
+    }
+
     /// A finger on the screen scrolls something, or is just being lifted.
     pub fn put_finger(&mut self, phase: FingerPhase) {
         self.finger = Some(phase);
+    }
+
+    /// The same for one event only. Returns what the finger did before, to be put back.
+    pub fn replace_finger(&mut self, phase: Option<FingerPhase>) -> Option<FingerPhase> {
+        std::mem::replace(&mut self.finger, phase)
     }
 
     /// No finger is on the screen any more. What it has moved goes on right away.
@@ -311,14 +325,14 @@ const MOMENTUM_GAP_SECS: f64 = 0.05;
 const REST_SECS: f64 = 0.1;
 
 /// Velocity threshold below which momentum stops (px/s).
-const VELOCITY_THRESHOLD: f64 = 10.0;
+pub const VELOCITY_THRESHOLD: f64 = 10.0;
 
 /// Per-frame velocity decay exponent (applied as `velocity *= DECAY^(dt*60)`).
 /// 0.92 at 60fps means ~8% decay per frame — snappier stop than 0.95.
 const MOMENTUM_DECAY: f64 = 0.92;
 
 /// The same after a finger on the screen, which one expects to push things further than two on a touchpad
-const FLICK_DECAY: f64 = 0.967;
+pub const FLICK_DECAY: f64 = 0.967;
 
 /// Velocity smoothing factor for incoming events (exponential moving average).
 /// Lower = smoother velocity estimates, higher = more responsive.
@@ -362,6 +376,11 @@ impl ScrollPhysics {
     }
 
     pub fn on_touchpad(&mut self, step: TouchpadStep) {
+        match step {
+            TouchpadStep::Down => self.has_lifted = false,
+            TouchpadStep::Up => self.has_lifted = self.gesture == GesturePhase::Touching,
+            TouchpadStep::Momentum(_) => {}
+        }
         self.gesture = match (step, self.gesture) {
             (TouchpadStep::Down, GesturePhase::Touching) => return,
             (TouchpadStep::Down, _) => {
@@ -1016,6 +1035,30 @@ mod tests {
         assert_eq!(physics.phase_of(none), Some(FingerPhase::End));
         // Something without fingers
         assert_eq!(physics.phase_of(some), None);
+    }
+
+    #[test]
+    fn fingers_that_leave_are_heard_of() {
+        let mut physics = ScrollPhysics {
+            phase_reliable: true,
+            ..ScrollPhysics::default()
+        };
+        // All of it in one frame, as when someone flicks something away
+        for step in [
+            TouchpadStep::Down,
+            TouchpadStep::Up,
+            TouchpadStep::Momentum(true),
+        ] {
+            physics.on_touchpad(step);
+        }
+        assert!(!physics.take_lift((9.0, 0.0)));
+        assert!(physics.take_lift((0.0, 0.0)));
+        assert!(!physics.take_lift((0.0, 0.0)));
+        // Those who put their fingers down again don't want that any more.
+        physics.on_touchpad(TouchpadStep::Down);
+        physics.on_touchpad(TouchpadStep::Up);
+        physics.on_touchpad(TouchpadStep::Down);
+        assert!(!physics.take_lift((0.0, 0.0)));
     }
 
     #[test]

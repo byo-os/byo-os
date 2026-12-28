@@ -25,6 +25,9 @@ const BRIEF: Duration = Duration::from_millis(1200);
 /// One step of a wheel
 const STEP: f64 = 20.0;
 
+/// Option is how to type many characters on a Mac. Elsewhere, only the right Alt key is.
+const HAS_OPTION: bool = cfg!(target_os = "macos");
+
 /// The settings, in the domain `input`, and what they are by default
 const SETTINGS: [(&str, &str); 7] = [
     ("sources", PLAIN),
@@ -94,6 +97,8 @@ struct Person {
     scrolled: f64,
     /// Shift is down, and nothing else was pressed since.
     has_only_shift: bool,
+    /// The right Alt key is down.
+    has_right_alt: bool,
     flash: Option<Flash>,
 }
 
@@ -204,6 +209,7 @@ impl Person {
             is_above: false,
             scrolled: 0.0,
             has_only_shift: false,
+            has_right_alt: false,
             flash: None,
         }
     }
@@ -510,7 +516,7 @@ impl Service {
         let sources = self.sources.clone();
         let now = self.person(seat).source;
         let find = |f: fn(&Source) -> bool| sources.iter().copied().find(|s| f(s));
-        let plain = find(Source::is_plain);
+        let plain = find(Source::is_plain).or(find(Source::is_latin));
         let to = match to_ours {
             // Next to it is the one for Hanja.
             true if now.is_korean() => return false,
@@ -641,6 +647,7 @@ impl Service {
         person.has_only_shift = false;
         if is_modifier(name) {
             person.has_only_shift = name == "Shift" && held == [false; 3] && !has(props, "repeat");
+            person.has_right_alt |= get(props, "code") == Some("AltRight");
             return false;
         }
         let is_elsewhere = person.composing.as_ref().is_some_and(|(t, _)| t != target);
@@ -649,7 +656,14 @@ impl Service {
         }
         self.last_seat = seat.to_owned();
         let [ctrl, alt, meta] = held;
-        if alt || meta {
+        let is_on_screen = self.is_on_screen(props);
+        let person = self.person(seat);
+        let has_option = person.has_right_alt || HAS_OPTION && alt;
+        let engine = person.engines.get(person.source.id);
+        let takes_option = engine.is_some_and(|e| e.takes_option());
+        let takes_screen_keys = engine.is_none_or(|e| e.takes_screen_keys());
+        let is_for_app = meta || alt && !(has_option && takes_option);
+        if is_for_app || is_on_screen && !takes_screen_keys {
             self.commit(seat);
             return false;
         }
@@ -663,6 +677,8 @@ impl Service {
             code: get(props, "code").unwrap_or_default().to_owned(),
             shift: has(props, "mod-shift"),
             ctrl,
+            alt: has_option,
+            repeats: has(props, "repeat"),
         };
         let person = self.person(seat);
         let Some(engine) = person.engine() else {
@@ -681,8 +697,19 @@ impl Service {
         is_ours
     }
 
+    /// Whether a key is one of the keyboard on the screen
+    fn is_on_screen(&self, props: &[Prop]) -> bool {
+        let client = |id: &str| id.split_once(':').map(|(client, _)| client.to_owned());
+        let screen = self.keyboard.as_ref().and_then(|k| client(&k.id));
+        let from = get(props, "keyboard").and_then(client);
+        screen.is_some() && screen == from
+    }
+
     fn release(&mut self, seat: &str, props: &[Prop]) {
         let person = self.person(seat);
+        if get(props, "code") == Some("AltRight") {
+            person.has_right_alt = false;
+        }
         let is_alone = std::mem::take(&mut person.has_only_shift);
         let target = get(props, "target");
         let (true, Some("Shift"), Some(target)) = (is_alone, get(props, "key"), target) else {
@@ -717,7 +744,8 @@ impl Service {
     fn blur(&mut self, seat: &str, target: &str) {
         let person = self.person(seat);
         person.targets.retain(|t| t != target);
-        person.has_only_shift = false;
+        // Whoever has the focus next may be told that they are released.
+        (person.has_only_shift, person.has_right_alt) = (false, false);
         if person
             .composing
             .take_if(|(t, _)| t.as_str() == target)

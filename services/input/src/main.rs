@@ -4,6 +4,7 @@ mod draw;
 mod engine;
 mod fetch;
 mod hangul;
+mod international;
 mod japanese;
 mod korean;
 mod pinyin;

@@ -2229,6 +2229,174 @@ fn window_keys_have_names_and_modifiers() {
     assert!(!sent.contains("textinput"), "{sent}");
 }
 
+/// Press and release keys of the window, as on an English keyboard. Those for text have it on them.
+fn window_keys(app: &mut App, names: &str) {
+    let world = app.world_mut();
+    let window = world
+        .query_filtered::<Entity, With<PrimaryWindow>>()
+        .single(world)
+        .unwrap();
+    for name in names.split_whitespace() {
+        let (key_code, logical_key) = match name {
+            "'" => (KeyCode::Quote, Key::Character("'".into())),
+            "`" => (KeyCode::Backquote, Key::Dead(None)),
+            "a" => (KeyCode::KeyA, Key::Character("a".into())),
+            "e" => (KeyCode::KeyE, Key::Character("e".into())),
+            "E" => (KeyCode::KeyE, Key::Character("E".into())),
+            "x" => (KeyCode::KeyX, Key::Character("x".into())),
+            "Shift" => (KeyCode::ShiftLeft, Key::Shift),
+            "Space" => (KeyCode::Space, Key::Space),
+            "Enter" => (KeyCode::Enter, Key::Enter),
+            "Escape" => (KeyCode::Escape, Key::Escape),
+            "Backspace" => (KeyCode::Backspace, Key::Backspace),
+            _ => panic!("no key {name}"),
+        };
+        let text = match &logical_key {
+            Key::Character(text) => Some(text.clone()),
+            Key::Space => Some(" ".into()),
+            _ => None,
+        };
+        for state in [ButtonState::Pressed, ButtonState::Released] {
+            world.write_message(KeyboardInput {
+                key_code,
+                logical_key: logical_key.clone(),
+                text: text.clone().filter(|_| state == ButtonState::Pressed),
+                state,
+                repeat: false,
+                window,
+            });
+        }
+    }
+}
+
+/// A field with the focus, and a layout with accents, which are our business
+fn app_with_accents() -> (App, Output) {
+    use events::dead_keys::{KeyboardLayout, tests::Accents};
+    let (mut app, output) = app_with_output();
+    app.insert_resource(KeyboardLayout(Some(std::sync::Arc::new(Accents))));
+    send(&mut app, FIELDS);
+    send(&mut app, ".focus a:one");
+    deliver(&mut app, &output, unhandled);
+    (app, output)
+}
+
+#[test]
+fn accents_wait_for_their_letter() {
+    let (mut app, output) = app_with_accents();
+    for (keys, expected) in [
+        ("' a", vec!["composition a:one ´", "textinput a:one á"]),
+        ("` a", vec!["composition a:one `", "textinput a:one à"]),
+        // Shift doesn't count, and Caps Lock does.
+        (
+            "' Shift e",
+            vec!["composition a:one ´", "textinput a:one é"],
+        ),
+        ("' E", vec!["composition a:one ´", "textinput a:one É"]),
+        // It is only for one letter.
+        (
+            "' a a",
+            vec![
+                "composition a:one ´",
+                "textinput a:one á",
+                "textinput a:one a",
+            ],
+        ),
+        // A space is the accent alone, and a letter that it doesn't fit is both.
+        ("' Space", vec!["composition a:one ´", "textinput a:one ´"]),
+        ("' x", vec!["composition a:one ´", "textinput a:one ´x"]),
+        ("' `", vec!["composition a:one ´", "textinput a:one ´`"]),
+        // These drop it.
+        (
+            "' Backspace a",
+            vec![
+                "composition a:one ´",
+                "composition a:one ",
+                "textinput a:one a",
+            ],
+        ),
+        (
+            "' Escape a",
+            vec![
+                "composition a:one ´",
+                "composition a:one ",
+                "textinput a:one a",
+            ],
+        ),
+        // Nothing gets lost if something else is pressed.
+        ("' Enter", vec!["composition a:one ´", "textinput a:one ´"]),
+        ("a Space", vec!["textinput a:one a", "textinput a:one  "]),
+    ] {
+        window_keys(&mut app, keys);
+        let sent = deliver(&mut app, &output, unhandled);
+        let sent: Vec<&str> = sent.iter().map(|s| s.trim_end()).collect();
+        let expected: Vec<&str> = expected.iter().map(|s| s.trim_end()).collect();
+        assert_eq!(sent, expected, "{keys}");
+    }
+}
+
+#[test]
+fn accents_are_not_lost_with_the_focus() {
+    let (mut app, output) = app_with_accents();
+    window_keys(&mut app, "'");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["composition a:one ´"]);
+    send(&mut app, ".focus a:two");
+    let sent = deliver(&mut app, &output, unhandled);
+    let expected = ["textinput a:one ´", "blur a:one", "focus a:two"];
+    assert_eq!(sent, expected);
+    // Something that shows nothing until it is there
+    window_keys(&mut app, "a ' a");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["textinput a:two a", "textinput a:two á"]);
+}
+
+#[test]
+fn accents_and_who_wants_keys() {
+    let (mut app, output) = app_with_accents();
+    send(&mut app, "@view a:root events=keydown");
+    // Websites take all of them, and still want the text.
+    window_keys(&mut app, "' a");
+    let sent = deliver(&mut app, &output, |e| (e.starts_with("keydown"), ""));
+    let expected = [
+        "keydown a:root Dead",
+        "composition a:one ´",
+        "textinput a:one á",
+    ];
+    assert_eq!(sent, expected);
+
+    // An input method that takes it does the rest by itself.
+    send(&mut app, "+ime i:m");
+    deliver(&mut app, &output, unhandled);
+    window_keys(&mut app, "' a");
+    let sent = deliver(&mut app, &output, |e| (e == "keydown i:m Dead", ""));
+    let expected = [
+        "keydown i:m Dead",
+        "keyup i:m '",
+        "keydown i:m a",
+        "keydown a:root a",
+        "textinput a:one a",
+        "keyup i:m a",
+    ];
+    assert_eq!(sent, expected);
+
+    // What takes keys, but no text, gets what they mean.
+    send(
+        &mut app,
+        "-ime i:m +view a:game focusable events=keydown .focus a:game",
+    );
+    deliver(&mut app, &output, unhandled);
+    window_keys(&mut app, "' a ' x");
+    let sent = deliver(&mut app, &output, unhandled);
+    let keys: Vec<&String> = sent.iter().filter(|s| s.starts_with("keydown")).collect();
+    let expected = [
+        "keydown a:game Dead",
+        "keydown a:game á",
+        "keydown a:game Dead",
+        "keydown a:game ´x",
+    ];
+    assert_eq!(keys, expected);
+}
+
 #[test]
 fn text_hit_finds_the_character_in_the_closest_line() {
     let (mut app, output) = app_with_output();
@@ -3645,6 +3813,39 @@ fn concentric_corners() {
     }
 }
 
+/// With `clip-corners`, only those are round that are in the corners of what is around it.
+#[test]
+fn corners_that_cut_off_pages() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view body class='absolute w-[400px] h-[200px] rounded-2xl flex flex-col' {
+           +view bar class='w-full h-10 shrink-0'
+           +view row class='w-full flex-1 min-h-0 flex flex-row' {
+             +view side class='w-24 h-full shrink-0'
+             +view pages class='flex-1 h-full rounded-concentric overflow-clip' clip-corners=true
+           }
+         }",
+    );
+    app.update();
+    let radii = |app: &App| {
+        let r = get::<ComputedNode>(app, "pages").border_radius;
+        [r.top_left, r.top_right, r.bottom_right, r.bottom_left].map(|r| r.x)
+    };
+    // Below the bar, and next to a sidebar
+    assert_eq!(radii(&app), [0.0, 0.0, 16.0, 0.0]);
+    send(&mut app, "-view bar -view side");
+    app.update();
+    assert_eq!(radii(&app), [16.0; 4]);
+    // The window fills the screen.
+    send(
+        &mut app,
+        "@view body class='absolute w-[400px] h-[200px] flex flex-col'",
+    );
+    app.update();
+    assert_eq!(radii(&app), [0.0; 4]);
+}
+
 /// How far down something is drawn, in its own height
 fn moved(app: &App, entity: Entity) -> f32 {
     match app
@@ -3993,6 +4194,118 @@ fn views_say_what_fingers_do() {
     let sent = touch(&mut app, &output, Moved, (100.0, 40.0));
     assert_eq!(sent, ["pointermove"]);
     assert_eq!(scrolled(&app, "list"), 0.0);
+}
+
+/// A page that scrolls by itself, and captures the pointer to select text with a mouse
+const PAGE: &str = "+view a:page width=200 height=200 touch-action=scroll \
+    events=\"pointerdown, pointermove, pointerup, pointercancel, scroll\"";
+
+/// The events that there were, or their phase, until there are no more, or as often as `most` says. All are handled, and
+/// `a:page` captures what it is pressed with.
+fn page_events(app: &mut App, output: &Output, most: usize) -> Vec<String> {
+    let mut events = Vec::new();
+    for _ in 0..most {
+        let sent = output.take_now();
+        if sent.is_empty() {
+            break;
+        }
+        for event in sent.split('!').skip(1) {
+            let words: Vec<&str> = event.split_whitespace().collect();
+            let phase = words.iter().find_map(|w| w.strip_prefix("phase="));
+            events.push(phase.unwrap_or(words[0]).to_owned());
+            let capture = if words[0] == "pointerdown" {
+                "capture"
+            } else {
+                ""
+            };
+            let ack = format!("!ack {} {} handled=true {capture}", words[0], words[1]);
+            queue(app, &ack);
+        }
+        app.update();
+    }
+    events
+}
+
+#[test]
+fn what_scrolls_by_itself_goes_on_after_a_finger() {
+    use bevy::input::touch::TouchPhase::{Ended, Moved, Started};
+    let (mut app, output) = app_with_output();
+    send(&mut app, PAGE);
+    let mut go = |phase, y: f32, frames: usize| {
+        finger(&mut app, 1, phase, 100.0, y);
+        (0..frames).for_each(|_| app.update());
+    };
+    go(Started, 180.0, 1);
+    for y in [160.0, 130.0, 100.0] {
+        go(Moved, y, 1);
+    }
+    go(Ended, 100.0, 1);
+    app.update();
+    let mut events = page_events(&mut app, &output, 6);
+    events.dedup();
+    assert_eq!(events[..3], ["move", "end", "momentum"], "{events:?}");
+    assert!(!events.contains(&"pointerdown".to_owned()), "{events:?}");
+
+    // Whoever touches it holds it, and presses nothing.
+    finger(&mut app, 1, Started, 100.0, 100.0);
+    app.update();
+    let events = page_events(&mut app, &output, 20);
+    let end = events.iter().rposition(|e| e == "end");
+    assert!(
+        end.is_some_and(|end| events[end + 1] == "move"),
+        "{events:?}"
+    );
+    for _ in 0..8 {
+        app.update();
+    }
+    finger(&mut app, 1, Ended, 100.0, 100.0);
+    app.update();
+    app.update();
+    assert_eq!(page_events(&mut app, &output, 20), ["end"]);
+}
+
+#[test]
+fn a_page_that_captures_scrolls_nevertheless() {
+    use ButtonState::{Pressed, Released};
+    let (mut app, output) = app_with_output();
+    send(&mut app, &format!("+appearance a device=phone {PAGE}"));
+    let drag = |app: &mut App, frames: usize| {
+        mouse(app, 100.0, 150.0, Some((MouseButton::Left, Pressed)));
+        (0..frames).for_each(|_| app.update());
+        let mut events = page_events(app, &output, 200);
+        for y in [120.0, 90.0, 60.0] {
+            mouse(app, 100.0, y, None);
+            events.extend(page_events(app, &output, 200));
+        }
+        mouse(app, 100.0, 60.0, Some((MouseButton::Left, Released)));
+        events.extend(page_events(app, &output, 200));
+        events
+    };
+    // It is held for so long that it is pressed first, but not for the menu.
+    let events = drag(&mut app, 5);
+    let has = |events: &[String], kind: &str| events.iter().any(|e| e == kind);
+    assert!(
+        has(&events, "pointerdown") && has(&events, "pointercancel"),
+        "{events:?}"
+    );
+    assert!(
+        has(&events, "move") && !has(&events, "pointerup"),
+        "{events:?}"
+    );
+    // After that, it is for the page, such as to select more.
+    let events = drag(&mut app, 30);
+    assert!(
+        !has(&events, "move") && has(&events, "pointerup"),
+        "{events:?}"
+    );
+
+    // On a computer, a mouse never scrolls like that.
+    send(&mut app, "+appearance a device=desktop");
+    let events = drag(&mut app, 5);
+    assert!(
+        !has(&events, "move") && has(&events, "pointermove"),
+        "{events:?}"
+    );
 }
 
 #[test]

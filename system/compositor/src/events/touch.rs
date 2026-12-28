@@ -6,7 +6,7 @@
 //! On a phone, the mouse is a finger, too, so that one can try things out on a computer.
 
 use bevy::ecs::system::SystemParam;
-use bevy::input::mouse::MouseScrollUnit;
+use bevy::input::mouse::{MouseScrollUnit, MouseWheel};
 use bevy::input::touch::TouchPhase;
 use bevy::picking::backend::HitData;
 use bevy::picking::events::{Pointer, PointerScroll, pointer_events};
@@ -23,7 +23,7 @@ use super::observers::{self, Dispatcher, FrameCaptures, PointerEnterState, Scrol
 use super::seat::SeatInput;
 use crate::props::view::ViewProps;
 use crate::screens::Screens;
-use crate::scroll::{FingerPhase, ScrollPhysics};
+use crate::scroll::{FLICK_DECAY, FingerPhase, ScrollPhysics, VELOCITY_THRESHOLD};
 use crate::style::theme;
 
 /// How far a finger moves by accident, in logical pixels
@@ -35,6 +35,11 @@ const UNSURE: f64 = 0.12;
 
 /// How long a finger is held until that is like the right button, in seconds
 const HELD: f64 = 0.5;
+
+/// Only what a finger did in this time says how fast it is, and one that hasn't moved for the other stands still, both in
+/// seconds.
+const RECENT: f64 = 0.1;
+const STOPPED: f64 = 0.08;
 
 /// On a phone, a finger that comes from the left edge goes back, instead of scrolling.
 const EDGE: f32 = 24.0;
@@ -78,6 +83,19 @@ struct Stroke {
     moved: Vec2,
     /// It may go back from there. What it is on only gets the focus if it doesn't move.
     is_at_edge: bool,
+    /// Where it has been a moment ago
+    track: Vec<(f64, Vec2)>,
+}
+
+/// What an app scrolls by itself goes on after a finger was lifted. Nobody but us knows how fast that was.
+struct Flick {
+    view: Entity,
+    pointer: PointerId,
+    at: Location,
+    /// In pixels per second
+    speed: Vec2,
+    /// The object has heard of it.
+    goes_on: bool,
 }
 
 impl Stroke {
@@ -87,6 +105,25 @@ impl Stroke {
         let focus = (!self.is_at_edge).then_some(Tell::Focus(self.entity));
         let down = Tell::Down(self.on(self.start.position));
         focus.into_iter().chain([down])
+    }
+
+    fn note(&mut self, now: f64) {
+        self.track.retain(|(then, _)| now - then <= RECENT);
+        self.track.push((now, self.at.position));
+    }
+
+    /// In pixels per second. It is nothing if the finger has stopped.
+    fn speed(&self, now: f64) -> Vec2 {
+        let (Some((first, from)), Some((last, to))) = (self.track.first(), self.track.last())
+        else {
+            return Vec2::ZERO;
+        };
+        let time = last - first;
+        // Less time than this says nothing.
+        if time < 0.01 || now - last > STOPPED {
+            return Vec2::ZERO;
+        }
+        (*to - *from) / time as f32
     }
 }
 
@@ -100,6 +137,8 @@ enum Tell {
     Leave(Stroked),
     Scroll(Entity, PointerId, Location, Vec2),
     Lift(Entity, PointerId, Location),
+    /// It scrolls on by itself, or is done with that.
+    Flick(FingerPhase, Entity, PointerId, Location, Vec2),
 }
 
 /// A pointer on something
@@ -112,6 +151,7 @@ struct Stroked {
 #[derive(Resource, Default)]
 pub struct Strokes {
     all: Vec<Stroke>,
+    flicks: Vec<Flick>,
     tell: Vec<Tell>,
     /// Fingers that were lifted, which aren't over anything any more
     gone: Vec<Stroked>,
@@ -224,6 +264,20 @@ impl Stroke {
     }
 }
 
+impl Flick {
+    fn tell(&self, phase: FingerPhase, by: Vec2) -> Tell {
+        Tell::Flick(phase, self.view, self.pointer, self.at.clone(), by)
+    }
+}
+
+/// End what goes on in a view, or everywhere.
+fn stop(flicks: &mut Vec<Flick>, view: Option<Entity>) -> Vec<Tell> {
+    let gone = flicks.extract_if(.., |f| view.is_none_or(|view| f.view == view));
+    let gone = gone.filter(|flick| flick.goes_on);
+    gone.map(|flick| flick.tell(FingerPhase::End, Vec2::ZERO))
+        .collect()
+}
+
 /// Find out what each finger is for.
 #[allow(clippy::too_many_arguments)]
 fn follow_fingers(
@@ -236,6 +290,7 @@ fn follow_fingers(
     physics: Res<ScrollPhysics>,
     around: Surroundings,
     time: Res<Time>,
+    mut wheels: MessageReader<MouseWheel>,
     mut redraw: MessageWriter<RequestRedraw>,
 ) {
     let strokes = &mut *strokes;
@@ -268,8 +323,10 @@ fn follow_fingers(
                     }
                 };
                 // Something that still moves is only held, not pressed.
+                let flicks = &strokes.flicks;
                 let moving = scrolls.into_iter().flatten().find(|view| {
-                    physics.is_moving(around.scrolling.view_of(*view).unwrap_or(*view))
+                    flicks.iter().any(|f| f.view == *view)
+                        || physics.is_moving(around.scrolling.view_of(*view).unwrap_or(*view))
                 });
                 let mut stroke = Stroke {
                     pointer,
@@ -283,9 +340,11 @@ fn follow_fingers(
                     wish,
                     moved: Vec2::ZERO,
                     is_at_edge: on_phone() && input.location.position.x < EDGE,
+                    track: vec![(now, input.location.position)],
                 };
                 if let Some(view) = moving {
                     stroke.used = Use::Scroll(view);
+                    strokes.tell.extend(stop(&mut strokes.flicks, Some(view)));
                     let still = Tell::Scroll(view, pointer, stroke.at.clone(), Vec2::ZERO);
                     strokes.tell.push(still);
                 } else if scrolls == [None; 2] {
@@ -299,6 +358,7 @@ fn follow_fingers(
                 };
                 let stroke = &mut strokes.all[index];
                 let last = std::mem::replace(&mut stroke.at, input.location.clone());
+                stroke.note(now);
                 if let Use::Scroll(_) = stroke.used {
                     stroke.moved += stroke.at.position - last.position;
                     continue;
@@ -308,8 +368,14 @@ fn follow_fingers(
                     continue;
                 }
                 stroke.is_open = false;
-                let is_free = !captures.has(&pointer) && !fingers.has(&pointer);
                 let scrolled = stroke.scrolled_by(moved, &around, on_phone());
+                // An app that says that fingers scroll it means that also if it has captured them, as it does for a
+                // mouse.
+                let is_own = stroke.wish == Some(Wish::Scroll)
+                    && scrolled
+                        .and_then(|view| around.scrolling.id_of(view))
+                        .is_some_and(|id| captures.is_by(&pointer, id));
+                let is_free = (is_own || !captures.has(&pointer)) && !fingers.has(&pointer);
                 if let Some(view) = scrolled.filter(|_| is_free) {
                     if stroke.used == Use::Press {
                         strokes
@@ -351,10 +417,21 @@ fn follow_fingers(
                                 .push(Tell::Scroll(view, pointer, at.clone(), by));
                         }
                         stroke.used = Use::Done;
+                        let speed = match is_lost || around.scrolling.is_ours(view) {
+                            true => Vec2::ZERO,
+                            false => stroke.speed(now),
+                        };
                         let is_last =
                             !(strokes.all.iter()).any(|s| matches!(s.used, Use::Scroll(_)));
                         if is_last {
-                            strokes.tell.push(Tell::Lift(view, pointer, at));
+                            strokes.tell.push(Tell::Lift(view, pointer, at.clone()));
+                            strokes.flicks.push(Flick {
+                                view,
+                                pointer,
+                                at,
+                                speed,
+                                goes_on: false,
+                            });
                         }
                         continue;
                     }
@@ -399,6 +476,27 @@ fn follow_fingers(
         }
     }
     strokes.tell.extend(others);
+
+    // Fingers on a touchpad, or a wheel, take over.
+    if wheels.read().count() > 0 {
+        strokes.tell.extend(stop(&mut strokes.flicks, None));
+    }
+    let dt = time.delta_secs();
+    let decay = FLICK_DECAY.powf(f64::from(dt) * 60.0) as f32;
+    let tell = &mut strokes.tell;
+    strokes.flicks.retain_mut(|flick| {
+        let is_new = !flick.goes_on;
+        flick.speed *= decay;
+        let goes_on = f64::from(flick.speed.length()) >= VELOCITY_THRESHOLD;
+        if goes_on {
+            flick.goes_on = true;
+            tell.push(flick.tell(FingerPhase::Momentum, flick.speed * dt));
+            redraw.write(RequestRedraw);
+        } else if !is_new {
+            tell.push(flick.tell(FingerPhase::End, Vec2::ZERO));
+        }
+        goes_on
+    });
     if !strokes.gone.is_empty() {
         redraw.write(RequestRedraw);
     }
@@ -461,6 +559,16 @@ fn tell_objects(
                     world.resource_mut::<ScrollPhysics>().lift_finger();
                 });
             }
+            Tell::Flick(phase, view, pointer, at, by) => {
+                let by = by * screens.scale_at(at.position);
+                // Another finger may do something else meanwhile.
+                commands.queue(move |world: &mut World| {
+                    let mut physics = world.resource_mut::<ScrollPhysics>();
+                    let before = physics.replace_finger(Some(phase));
+                    trigger_scroll(world, view, pointer, at, by);
+                    world.resource_mut::<ScrollPhysics>().replace_finger(before);
+                });
+            }
         }
     }
 }
@@ -476,17 +584,21 @@ fn scroll(
 ) {
     commands.queue(move |world: &mut World| {
         world.resource_mut::<ScrollPhysics>().put_finger(phase);
-        // It may be gone since then.
-        if world.get_entity(entity).is_ok() {
-            world.trigger(PointerScroll {
-                entity,
-                pointer: Pointer::new(pointer, at),
-                unit: MouseScrollUnit::Pixel,
-                x: by.x,
-                y: by.y,
-                hit: HitData::new(Entity::PLACEHOLDER, 0.0, None, None),
-                phase: TouchPhase::Moved,
-            });
-        }
+        trigger_scroll(world, entity, pointer, at, by);
     });
+}
+
+fn trigger_scroll(world: &mut World, entity: Entity, pointer: PointerId, at: Location, by: Vec2) {
+    // It may be gone since then.
+    if world.get_entity(entity).is_ok() {
+        world.trigger(PointerScroll {
+            entity,
+            pointer: Pointer::new(pointer, at),
+            unit: MouseScrollUnit::Pixel,
+            x: by.x,
+            y: by.y,
+            hit: HitData::new(Entity::PLACEHOLDER, 0.0, None, None),
+            phase: TouchPhase::Moved,
+        });
+    }
 }

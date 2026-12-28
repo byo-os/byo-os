@@ -18,6 +18,7 @@ use crate::events::config::EventSubscriptions;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::screens::Screens;
+use crate::scroll::FingerPhase;
 
 /// Query filter matching any BYO entity type.
 type ByoEntityFilter = Or<(
@@ -858,6 +859,13 @@ impl FrameCaptures {
         self.all.iter().any(|(captured, _)| *captured == id)
     }
 
+    /// Whether this object has captured it
+    pub fn is_by(&self, pointer: &PointerId, target: &str) -> bool {
+        let id = pointer_id_to_i64(pointer);
+        let mut all = self.all.iter();
+        all.any(|(captured, by)| *captured == id && by == target)
+    }
+
     fn below(&self, pointer_id: i64) -> Option<Entity> {
         let found = self.below.iter().find(|(id, _)| *id == pointer_id);
         found.map(|(_, entity)| *entity)
@@ -1038,7 +1046,6 @@ fn on_pointer_scroll(
     // (deepest) entity and prevent duplicate processing on ancestors.
     event.propagate(false);
 
-    let is_native_momentum = scroll_physics.is_native_momentum();
     let modifiers = read_modifiers(&keys);
     let target = resolve_target_id(event.entity, &id_map, &parent_query);
     let (tw, th) = compute_element_size(event.entity, &node_query);
@@ -1060,6 +1067,10 @@ fn on_pointer_scroll(
         target, event.entity, event.unit, event.x, event.y
     );
 
+    // When fingers are gone, everyone hears of it at once, even if the system goes on by itself already.
+    let is_touchpad = event.unit == MouseScrollUnit::Pixel;
+    let lifts = is_touchpad && scroll_physics.take_lift((delta_x, delta_y));
+    let is_native_momentum = !lifts && scroll_physics.is_native_momentum();
     let place = (event.entity, event.pointer.position);
     if !is_native_momentum
         && gestures.turn_wheel(place, delta_y, modifiers, &parent_query, &subs_query)
@@ -1168,6 +1179,7 @@ fn on_pointer_scroll(
     pointer.scroll_overflow_x = overflow_x;
     pointer.scroll_overflow_y = overflow_y;
     pointer.scroll_phase = match event.unit {
+        MouseScrollUnit::Pixel if lifts => Some(FingerPhase::End),
         MouseScrollUnit::Pixel => scroll_physics.phase_of((delta_x, delta_y)),
         MouseScrollUnit::Line => None,
     };
@@ -1205,6 +1217,18 @@ impl Scrolling<'_, '_> {
             resolve_forward_target(target, id, &self.ids)
         });
         Some(forward.unwrap_or(entity))
+    }
+
+    pub fn id_of(&self, entity: Entity) -> Option<&str> {
+        self.ids.get_id(entity)
+    }
+
+    /// Whether the compositor scrolls it. If not, that is for the app.
+    pub fn is_ours(&self, entity: Entity) -> bool {
+        let view = self.view_of(entity).unwrap_or(entity);
+        self.nodes.get(view).is_ok_and(|(node, _)| {
+            [node.overflow.x, node.overflow.y].contains(&OverflowAxis::Scroll)
+        })
     }
 
     /// Whether there is more to see in it in this direction

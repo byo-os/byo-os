@@ -1,6 +1,7 @@
 //! What there is to type with
 
 use crate::engine::Engine;
+use crate::international::International;
 use crate::japanese::Japanese;
 use crate::korean::Korean;
 use crate::pinyin::Pinyin;
@@ -42,10 +43,16 @@ pub struct Source {
 /// No input method at all: keys type what is on them.
 pub const PLAIN: &str = "abc";
 
-pub static SOURCES: [Source; 7] = [
+pub static SOURCES: [Source; 8] = [
     Source {
         id: PLAIN,
         name: "ABC",
+        lang: "",
+        needs: None,
+    },
+    Source {
+        id: "us-international",
+        name: "U.S. International",
         lang: "",
         needs: None,
     },
@@ -110,6 +117,11 @@ impl Source {
         self.id == PLAIN
     }
 
+    /// It types letters like ours.
+    pub fn is_latin(&self) -> bool {
+        self.lang.is_empty()
+    }
+
     pub fn is_korean(&self) -> bool {
         self.lang == "ko"
     }
@@ -121,6 +133,7 @@ impl Source {
     /// A new engine for it, unless it needs none
     pub fn engine(&self) -> Option<Box<dyn Engine>> {
         Some(match self.id {
+            "us-international" => Box::new(International::default()),
             "korean" => Box::new(Korean::new(false)),
             "korean-3" => Box::new(Korean::new(true)),
             "japanese" => Box::new(Japanese::new()),

@@ -13,6 +13,10 @@ pub struct Key {
     pub code: String,
     pub shift: bool,
     pub ctrl: bool,
+    /// Option, or the Alt key that is for characters, which only those get that want it
+    pub alt: bool,
+    /// It is held.
+    pub repeats: bool,
 }
 
 impl Key {
@@ -79,6 +83,8 @@ pub enum Kind {
     Raw,
     Converted,
     Active,
+    /// An accent that waits for its letter
+    Dead,
 }
 
 impl Kind {
@@ -87,6 +93,7 @@ impl Kind {
             Self::Raw => "raw",
             Self::Converted => "converted",
             Self::Active => "active",
+            Self::Dead => "dead",
         }
     }
 }
@@ -246,6 +253,16 @@ pub trait Engine {
 
     /// Show the next page, or the last one.
     fn turn(&mut self, _forwards: bool) {}
+
+    /// Whether keys with Option can be for it. For all others, those are shortcuts, or characters of the system.
+    fn takes_option(&self) -> bool {
+        false
+    }
+
+    /// Whether it is about the keys on the screen, too, or only about real ones.
+    fn takes_screen_keys(&self) -> bool {
+        true
+    }
 
     fn mode(&self) -> &'static Mode;
 

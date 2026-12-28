@@ -222,6 +222,62 @@ fn korean() {
 }
 
 #[test]
+fn accents_of_the_international_layout() {
+    let mut t = start("abc us-international");
+    has(
+        &t.send("!activate 0 last seat=c:s"),
+        "title=\"Á U.S. International\"",
+    );
+    t.focus();
+    let accent = |t: &mut Test<_>, seq: u32, props: &str| {
+        t.send(&format!(
+            "!keydown {seq} method-1 key=\"'\" code=Quote text=\"'\" target=a:f seat=c:s {props}"
+        ))
+    };
+    let out = accent(&mut t, 100, "");
+    has(&out, ".compose a:f");
+    has(&out, "cursor=1 seat=c:s spans=\"0-1 dead\"");
+    has(&out, "handled=true");
+    let out = t.key("e", "text=e");
+    has(&out, ".text a:f text=é");
+    has(&out, "handled=true");
+    // Whatever needs no change goes to the app as it is.
+    let out = t.key("e", "text=e");
+    lacks(&out, ".text");
+    has(&out, "handled=false");
+    // Shortcuts are none of its business, but come after the accent.
+    accent(&mut t, 101, "");
+    let out = t.key("s", "mod-meta");
+    has(&out, ".text a:f");
+    has(&out, "handled=false");
+    // Keys on the screen mean what they show.
+    t.send("+reserve keyboard:space bottom=300 keyboard");
+    let out = accent(&mut t, 102, "keyboard=keyboard:screen-keys");
+    has(&out, "handled=false");
+    lacks(&out, ".compose");
+}
+
+#[test]
+fn the_right_alt_key_has_more_characters() {
+    let mut t = start("us-international");
+    t.focus();
+    let alt = "!keydown 0 method-1 key=Alt code=AltRight target=a:f seat=c:s mod-alt";
+    has(&t.send(alt), "handled=false");
+    has(&t.key("5", "mod-alt"), ".text a:f text=€");
+    // Without a flag, as on keyboards with AltGr
+    has(&t.key("s", ""), ".text a:f text=ß");
+    // Nothing is there, so it is for the app.
+    has(&t.key("f", "mod-alt"), "handled=false");
+    t.send("!keyup 0 method-1 key=Alt code=AltRight target=a:f seat=c:s");
+    has(&t.key("s", ""), "handled=false");
+    // Other languages have nothing with it.
+    let mut t = start("korean");
+    t.focus();
+    t.send("!keydown 0 method-1 key=Alt code=AltRight target=a:f seat=c:s mod-alt");
+    has(&t.key("g", "mod-alt"), "handled=false");
+}
+
+#[test]
 fn shortcuts_come_after_what_is_composed() {
     let mut t = start("korean");
     t.focus();
