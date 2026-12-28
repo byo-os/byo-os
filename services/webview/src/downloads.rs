@@ -17,6 +17,8 @@ struct Download {
     since: Instant,
     is_shown: bool,
     status: String,
+    /// It has ended, and no window was there any more to see that.
+    is_news: bool,
 }
 
 /// Something that has to be done besides showing it
@@ -35,6 +37,8 @@ pub struct Downloads {
     /// Which app says so
     app: String,
     app_id: String,
+    /// Whether there is a window
+    pub is_seen: bool,
 }
 
 impl Downloads {
@@ -44,17 +48,21 @@ impl Downloads {
             prefix: prefix.to_owned(),
             app: app.to_owned(),
             app_id: app_id.to_owned(),
+            is_seen: true,
         }
     }
 
-    pub fn are_running(&self) -> bool {
-        self.all.values().any(|d| d.status == "InProgress")
+    /// Whether one isn't done, or was done without a window, and what says so is still there
+    pub fn are_needed(&self) -> bool {
+        let is_needed =
+            |d: &Download| d.is_news || matches!(d.status.as_str(), "InProgress" | "Paused");
+        self.all.values().any(is_needed)
     }
 
     /// The engine has ended, and with it all that wasn't done.
     pub fn clear(&mut self, page: &mut Page) {
-        for id in std::mem::take(&mut self.all).into_keys() {
-            page.remove("task", &format!("{}load-{id}", self.prefix));
+        for id in self.all.keys().copied().collect::<Vec<_>>() {
+            self.forget(id, page);
         }
     }
 
@@ -69,11 +77,16 @@ impl Downloads {
             since: Instant::now(),
             is_shown: false,
             status: String::new(),
+            is_news: false,
         };
         let download = self.all.entry(id).or_insert_with(new);
         download.path = path;
         let is_other = download.status != status;
         download.status.clone_from(&status);
+        if is_other {
+            let has_ended = matches!(status.as_str(), "Completed" | "Failed");
+            download.is_news = has_ended && !self.is_seen;
+        }
         // Those that are over at once aren't worth showing.
         let is_long = download.since.elapsed() > Duration::from_millis(700)
             || status == "Paused"

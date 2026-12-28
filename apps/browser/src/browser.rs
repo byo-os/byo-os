@@ -133,6 +133,8 @@ struct Entry {
     id: String,
     name: String,
     title: String,
+    /// The page that it was looked up for
+    page: String,
 }
 
 pub struct Browser {
@@ -287,7 +289,7 @@ impl Browser {
         !self.windows.is_empty()
             || self.settings.is_open()
             || self.picking.is_some()
-            || self.downloads.are_running()
+            || self.downloads.are_needed()
             || self.installer.is_running()
     }
 
@@ -393,8 +395,16 @@ impl Browser {
         } else {
             self.start();
         }
+        // What it said is over, too.
+        self.media(&Value::Empty);
         let mut page = Page::new(());
         self.downloads.clear(&mut page);
+        for id in std::mem::take(&mut self.notes).into_keys() {
+            page.remove("notification", &format!("note-{id}"));
+        }
+        for t in self.tabs.keys() {
+            page.patch("view", &format!("page-{t}"), &[Prop::remove("keep-awake")]);
+        }
         page.send(&self.out);
         let fronts: Vec<u64> = self.windows.iter().map(|(_, w)| w.active).collect();
         for (t, url) in self
@@ -898,7 +908,11 @@ impl Browser {
 
     /// The pages of windows that aren't private, to open them again
     fn keep(&mut self) {
-        let windows = self.windows.iter().filter(|(_, w)| !w.is_private);
+        // The pages of one that is closing go one after the other. The last window is still there the next time.
+        let windows = self
+            .windows
+            .iter()
+            .filter(|(_, w)| !w.is_private && !w.is_closing);
         let mark = |t: &u64| {
             let tab = self
                 .tabs
@@ -1730,6 +1744,7 @@ impl Browser {
             id: (*id).into(),
             name: (*name).into(),
             title: (*title).into(),
+            page: url.clone(),
         };
         self.entries = fits.map(entry).collect();
         match self.entries.len() {
@@ -1766,12 +1781,16 @@ impl Browser {
         let Some(tab) = self.tabs.get(&t) else {
             return;
         };
-        let Some(Entry { id, name, .. }) = self.entries.get(at) else {
+        let Some(Entry { id, name, page, .. }) = self.entries.get(at) else {
             return;
         };
+        if address::parts(&tab.url) != address::parts(page) {
+            // The page has gone somewhere else while the menu was open.
+            return;
+        }
         if tab.is_secret() {
             let props = [val("id", &**id), val("field", "password")];
-            let asked = Asked::Secret(t, tab.url.clone());
+            let asked = Asked::Secret(t, page.clone());
             return self.request("secret", "passwords:all", &props, asked);
         }
         if !tab.takes_text() {
@@ -1793,10 +1812,11 @@ impl Browser {
             );
             self.next = id;
         }
-        let entry = id.clone();
+        let (entry, page) = (id.clone(), page.clone());
         if let Some(tab) = self.tabs.get_mut(&t) {
             tab.filling = Some(Filling {
                 entry,
+                page,
                 since: Instant::now(),
             });
         }
@@ -1818,7 +1838,7 @@ impl Browser {
             && let Some(filling) = tab.filling.take()
         {
             let props = [val("id", filling.entry), val("field", "password")];
-            let asked = Asked::Secret(t, tab.url.clone());
+            let asked = Asked::Secret(t, filling.page);
             self.request("secret", "passwords:all", &props, asked);
         }
     }
@@ -2195,6 +2215,7 @@ impl Browser {
             }
             "download_added" | "download_updated" => {
                 let mut page = Page::new(());
+                self.downloads.is_seen = !self.windows.is_empty();
                 let wish = self.downloads.update(value.get("download"), &mut page);
                 page.send(&self.out);
                 wish.into_iter().for_each(|wish| self.grant(wish));
@@ -4101,6 +4122,10 @@ impl Browser {
     }
 
     fn app_event(&mut self, kind: &str, props: &[Prop], seat: &str) -> bool {
+        if self.windows.is_empty() && kind != "quit" {
+            // It was only there for a download, and someone uses it again.
+            self.is_quitting = false;
+        }
         match kind {
             // Whoever asked shows the window in front, if there is one.
             "activate" if !self.windows.is_empty() => return false,

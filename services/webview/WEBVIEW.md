@@ -59,6 +59,7 @@ They only come if they are in `events`, except for `!close`.
 | `!badge`      | `count`, or a flag `dot`             | With `app-scope`: the page wants this at the icon. Without either, it wants nothing there |
 | `!raise`      |                                      | Someone wants to see it, by its notification for example             |
 | `!key`        | as `keydown`                         | A key that the page did nothing with, so it can be a shortcut of the app |
+| `!asks`       |                                      | The page asks whether to leave it, or someone has chosen to stay. So it isn't stuck if `!close` doesn't come |
 | `!close`      |                                      | The page can go away now: it has closed itself, or agrees to `.close` |
 
 ## Messages

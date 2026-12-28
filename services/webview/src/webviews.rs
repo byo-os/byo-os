@@ -615,6 +615,7 @@ impl WebViews {
         view.view = None;
         view.port = None;
         view.is_loading = false;
+        (view.is_awake, view.is_audible) = (false, false);
         view.asks.clear();
         view.typed.clear();
         view.about = None;
@@ -712,7 +713,8 @@ impl WebViews {
         let used: HashSet<&Place> = self.views.values().map(|v| &v.place).collect();
         let mut done = Vec::new();
         for hub in &mut self.hubs {
-            let is_used = used.contains(&hub.place) || hub.downloads.are_running()
+            hub.downloads.is_seen = used.contains(&hub.place);
+            let is_used = used.contains(&hub.place) || hub.downloads.are_needed()
                 // One that is starting has to have ended before there is another one with its folder.
                 || hub.engine.is_none() && hub.trouble.is_none();
             hub.unused = match is_used {
@@ -1929,7 +1931,10 @@ impl WebViews {
             }
             "view_request_accept_dialog" => self.decide(n, "yes", ""),
             "view_request_dismiss_dialog" => self.decide(n, "no", ""),
-            "view_request_before_unload" => self.wonder(n, Ask::Leave(answer)),
+            "view_request_before_unload" => {
+                self.offer(n, "asks", &[]);
+                self.wonder(n, Ask::Leave(answer));
+            }
             "view_request_external_url_confirmation" => self.wonder(
                 n,
                 Ask::Outside {
@@ -2226,6 +2231,8 @@ impl WebViews {
             (Ask::Crashed, "yes") if has_html => self.load(n),
             (Ask::Crashed, "yes") => self.view(n, "view_reload", record! { bypass_cache: "No" }),
             (Ask::Crashed, _) => self.tell_app(n, "close", &[]),
+            // Whoever has tried to close it again while it was open can start over.
+            (Ask::Leave(_), "no") => drop(self.offer(n, "asks", &[])),
             _ => {}
         }
         if let Some((name, values)) = ask.answer(button, &fields) {

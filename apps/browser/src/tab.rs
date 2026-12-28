@@ -23,6 +23,8 @@ pub const HISTORY: &str = "byo:history";
 /// Someone has chosen a password, and first gets the name of it typed.
 pub struct Filling {
     pub entry: String,
+    /// The page that it is for
+    pub page: String,
     pub since: Instant,
 }
 

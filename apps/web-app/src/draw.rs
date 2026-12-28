@@ -396,7 +396,7 @@ fn view(app: &WebApp, n: u64, window: &Window) -> Part {
             val("own-keys", "Ctrl+W F11"),
             val(
                 "events",
-                "state,link,window,found,fullscreen,close,key,raise,badge",
+                "state,link,window,found,fullscreen,close,asks,key,raise,badge",
             ),
         ];
         match window.page {

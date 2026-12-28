@@ -734,6 +734,12 @@ impl WebApp {
                 };
                 self.page(|page| page.message(message, &format!("w-{n}"), &[]));
             }
+            // It isn't stuck, and whoever stays there is asked the next time, too.
+            "asks" => {
+                if let Some(window) = self.window(n) {
+                    window.closing = None;
+                }
+            }
             "raise" => self.page(|page| page.message("activate", &format!("w-{n}"), &[])),
             "close" => self.drop_window(n),
             "badge" => self.badge(props),
