@@ -12,7 +12,8 @@ use crate::screens::On;
 use crate::taskbar::StartLook;
 use crate::{Item, Launcher, Object, draw, is, taskbar, text};
 
-/// Something in the dock: 44 pixels, with 4 around it, and the dot below. Themes can have others, see [`Tiles`].
+/// Something in the dock: 44 pixels, with 4 at each side, and 8 above and below, where the dot is. Themes can have
+/// others, see [`Tiles`].
 const TILE: (f64, f64) = (52.0, 60.0);
 const ICON: f64 = 44.0;
 const AROUND: f64 = 4.0;
@@ -120,7 +121,12 @@ impl Tiles {
         }
     }
 
-    /// Between the icon and the edges of its tile
+    /// Between the icon and what is above and below it in its tile
+    pub fn above(&self) -> f64 {
+        (self.size.1 - ICON) / 2.0
+    }
+
+    /// Between the icon and the sides of its tile
     pub fn around(&self) -> f64 {
         match self.is_square {
             true => (self.size.0 - ICON) / 2.0,
@@ -275,7 +281,7 @@ fn pictures(
     padding: f64,
     tiles: &Tiles,
 ) -> Vec<(Slot, Area)> {
-    let around = tiles.around();
+    let (around, above) = (tiles.around(), tiles.above());
     let lengths = slots.iter().map(|s| s.length(side, tiles));
     let all = lengths.sum::<f64>() + tiles.gap * slots.len().saturating_sub(1) as f64;
     let screen = if side.is_level() { width } else { height };
@@ -283,10 +289,10 @@ fn pictures(
     let mut found = Vec::new();
     for slot in slots {
         let length = slot.length(side, tiles);
-        let start = at + around;
+        let start = at + if side.is_level() { around } else { above };
         let area = match side {
             Side::Bottom | Side::Top => {
-                let top = height - tiles.margin - padding - tiles.size.1 + around;
+                let top = height - tiles.margin - padding - tiles.size.1 + above;
                 [start, top, length - 2.0 * around, ICON]
             }
             Side::Left => [tiles.margin + padding + around, start, ICON, ICON],
@@ -832,10 +838,13 @@ mod tests {
         let pictures =
             |slots: &[Slot], side, screen, padding| pictures(slots, side, screen, padding, &usual);
         let all = pictures(&slots, Side::Bottom, screen, 6.0);
+        // The same is above and below them, with 8 and 6 to the edges of the glass, which is 8 from that of the screen.
+        assert_eq!(all[0].1[1] - (800.0 - 8.0 - 72.0), 14.0);
+        assert_eq!(800.0 - 8.0 - (all[0].1[1] + 44.0), 14.0);
         // 52 + 52 + 9 + 76, and 4 between them, in the middle
-        assert_eq!(all[0].1, [404.0, 730.0, 44.0, 44.0]);
-        assert_eq!(all[1].1, [460.0, 730.0, 44.0, 44.0]);
-        assert_eq!(all[3], (Slot::Mini(4), [529.0, 730.0, 68.0, 44.0]));
+        assert_eq!(all[0].1, [404.0, 734.0, 44.0, 44.0]);
+        assert_eq!(all[1].1, [460.0, 734.0, 44.0, 44.0]);
+        assert_eq!(all[3], (Slot::Mini(4), [529.0, 734.0, 68.0, 44.0]));
         // From the top to the bottom, and as far from the edge
         let all = pictures(&slots, Side::Left, screen, 6.0);
         assert_eq!(all[1].1[0], 18.0);
@@ -844,7 +853,7 @@ mod tests {
         assert_eq!(all[0].1[0] + 44.0, 1000.0 - 18.0);
         // A theme without any space around them
         let all = pictures(&slots, Side::Bottom, screen, 0.0);
-        assert_eq!(all[0].1, [404.0, 736.0, 44.0, 44.0]);
+        assert_eq!(all[0].1, [404.0, 740.0, 44.0, 44.0]);
         assert_eq!(usual.space(Side::Bottom), 84.0);
         assert_eq!(usual.space(Side::Left), 76.0);
     }

@@ -245,18 +245,17 @@ impl Launcher {
 
     fn show_carried(&self, carried: &Carried, props: &[Prop]) {
         // Under the pointer as it was before, without the space around it
-        let around = if self.place.taskbar.is_some() {
-            0.0
-        } else {
-            self.place.tiles.around()
+        let tiles = &self.place.tiles;
+        let (around, above) = match self.place.taskbar {
+            Some(_) => (0.0, 0.0),
+            None => (tiles.around(), tiles.above()),
         };
-        let place = |inside: f64| format!("{:.1}", around - inside);
         let mut drag = vec![
             val("types", TYPE),
             val("actions", "move"),
             val("hold", "none"),
-            val("x", place(carried.inside.0)),
-            val("y", place(carried.inside.1)),
+            val("x", format!("{:.1}", around - carried.inside.0)),
+            val("y", format!("{:.1}", above - carried.inside.1)),
         ];
         for name in ["seat", "pointer-id"] {
             drag.extend(get(props, name).map(|v| val(name, v)));

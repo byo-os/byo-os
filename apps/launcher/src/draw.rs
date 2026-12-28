@@ -50,28 +50,21 @@ impl How {
         Self { shift, ..self }
     }
 
-    /// What the icon and the dot are in
+    /// What an icon is in the middle of
     fn item(&self) -> String {
-        let Tiles {
-            size, is_square, ..
-        } = self.tiles;
-        let class = "relative shrink-0 flex-col items-center";
-        match is_square {
-            true => {
-                let (width, height) = size;
-                format!("{class} justify-center w-[{width}px] h-[{height}px] skin-dock-item")
-            }
-            false => format!("{class} p-1 gap-1 skin-dock-item"),
-        }
+        let (width, height) = self.tiles.size;
+        format!(
+            "relative shrink-0 flex-col items-center justify-center w-[{width}px] h-[{height}px] \
+             skin-dock-item"
+        )
     }
 
-    fn dot(&self) -> String {
+    /// In the space below the icon, which doesn't move for it. The theme can make it wider, so it says nothing about
+    /// the sides: it is in the middle.
+    fn dot(&self) -> &'static str {
         match self.tiles.is_square {
-            true => {
-                let left = (self.tiles.size.0 - 4.0) / 2.0;
-                format!("absolute left-[{left}px] bottom-[4px] w-1 h-1")
-            }
-            false => "w-1 h-1".to_owned(),
+            true => "absolute bottom-[4px] w-1 h-1",
+            false => "absolute bottom-[1px] w-1 h-1",
         }
     }
 }
@@ -196,7 +189,7 @@ pub fn cover(number: usize, cover: &Cover, moved: &[Prop]) -> Part {
 fn line(id: &str, how: How, is_bare: bool) -> Part {
     let class = match how.side.is_level() {
         _ if is_bare || !how.tiles.has_lines() => "",
-        true => "w-px h-10 mx-1 mb-3 shrink-0 self-end skin-separator",
+        true => "w-px h-10 mx-1 shrink-0 skin-separator",
         false => "h-px w-10 my-1 shrink-0 skin-separator",
     };
     slot(id, Slot::Line, how, |id, page| page.view(id, class, |_| ()))
@@ -315,7 +308,6 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         let props = [val("class", how.item()), val("events", events)];
         page.put_with("view", id, &props, |page| {
             all_icon(page);
-            page.view("all-dot", &how.dot(), |_| ());
             let has_tip = launcher.is_all_hovered && !launcher.is_open && !is_carrying;
             tip(id, "All Apps", has_tip, how, page);
         });
@@ -384,9 +376,10 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                 props.extend(edge.map(|e| val("box-shadow", e)));
                 page.put("view", &format!("{id}-dot"), &props);
                 if let Some(share) = progress {
-                    let left = (how.tiles.size.0 - 36.0) / 2.0;
+                    // Over the lower end of the icon
+                    let (left, up) = ((how.tiles.size.0 - 36.0) / 2.0, how.tiles.above() + 2.0);
                     let class = format!(
-                        "absolute left-[{left}px] bottom-[14px] w-[36px] h-[6px] rounded-full \
+                        "absolute left-[{left}px] bottom-[{up}px] w-[36px] h-[6px] rounded-full \
                          overflow-hidden bg-surface border border-line shadow"
                     );
                     page.view(&format!("{id}-far"), &class, |page| {
@@ -397,8 +390,8 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                         page.put("view", &format!("{id}-done"), &props);
                     });
                 }
-                let place = "absolute top-0.5 right-0.5";
-                badge(&format!("{id}-badge"), app, place, page);
+                let place = format!("absolute top-[{}px] right-0.5", how.tiles.above() - 2.0);
+                badge(&format!("{id}-badge"), app, &place, page);
                 tip(id, name, is_hovered, how, page);
             });
         }));
@@ -410,7 +403,6 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
             let props = [val("class", how.item()), val("events", events)];
             page.put_with("view", id, &props, |page| {
                 launcher.draw_handoff(id, 44.0, "rounded-lg", page);
-                page.view(&format!("{id}-dot"), &how.dot(), |_| ());
                 let has_tip = launcher.is_handoff_hovered && !is_carrying;
                 tip(id, &name, has_tip, how, page);
             });
@@ -798,7 +790,6 @@ fn stack(number: usize, path: &std::path::Path, has_tip: bool, is_held: bool, ho
         let props = [val("class", class), val("events", events)];
         page.put_with("view", id, &props, |page| {
             folder_icon(&format!("{id}-icon"), path, 44, page);
-            page.view(&format!("{id}-dot"), &how.dot(), |_| ());
             tip(id, &name, has_tip, how, page);
         });
     })

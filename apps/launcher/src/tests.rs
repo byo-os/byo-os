@@ -453,7 +453,7 @@ fn how_the_dock_gets_larger() {
     t.send("!change 1 dock-position value=bottom");
     // So it is if a theme has less space around everything.
     let out = t.send("!resize 0 glass width=400 height=60");
-    has(&out, " y=736 ");
+    has(&out, " y=740 ");
     assert!(!out.contains("takes="), "{out}");
 }
 
