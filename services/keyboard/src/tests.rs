@@ -609,3 +609,142 @@ fn all_categories_are_there() {
         assert!(known.contains(&format!("`{id}`")), "{id}");
     }
 }
+
+/// On a desktop, with the panel
+fn start_desk() -> (Test<impl Fn() -> String>, String) {
+    let mut t = start();
+    t.send("@appearance settings:look ~device");
+    t.send("!resize 1 screen width=1440 height=900");
+    let out = t.set("panel", "true");
+    (t, out)
+}
+
+impl<F: Fn() -> String> Test<F> {
+    fn desk(&mut self, kind: &str, code: &str) -> String {
+        let (x, y) = self.service.desk.place_of(code, &self.service.around());
+        self.seq += 1;
+        let seq = self.seq;
+        self.send(&format!(
+            "!pointer{kind} {seq} desk-pad x={x:.1} y={y:.1} button=0 pointer-id=1 seat=c:s"
+        ))
+    }
+
+    fn hit(&mut self, code: &str) -> String {
+        self.desk("down", code) + &self.desk("up", code)
+    }
+}
+
+#[test]
+fn a_panel_with_all_keys() {
+    let (mut t, out) = start_desk();
+    has(&out, "+floating-panel keys-panel title=Keyboard width=660");
+    has(&out, "+view desk-key-KeyQ ");
+    has(&out, "status=active");
+    lacks(&out, "desk-key-F1 ");
+    has(&t.set("function-keys", "true"), "+view desk-key-F1 ");
+    // The other one isn't needed then, not even for a finger.
+    let out = t.focus("");
+    lacks(&out, "reserve");
+    let out = t.desk("down", "KeyA");
+    has(&out, "!ack pointerdown 1 handled=true capture");
+    assert_eq!(typed(&out), "a");
+    // It is held.
+    assert!(typed(&t.wait(1000)).starts_with("aaa"));
+    has(&t.desk("up", "KeyA"), ".keyup screen-keys key=a code=KeyA");
+    assert_eq!(typed(&t.wait(1000)), "");
+    assert_eq!(typed(&t.hit("ArrowLeft")), "<ArrowLeft>");
+    // Next to the keys, one moves the panel.
+    let out = t.send("!pointerdown 90 desk-pad x=-6 y=-6 button=0 pointer-id=1 seat=c:s");
+    has(&out, "!ack pointerdown 90 handled=false");
+    let out = t.send("!close 0 keys-panel");
+    has(&out, "-floating-panel keys-panel");
+    has(&out, ".set set-panel value=false");
+    has(&out, "status=passive");
+}
+
+#[test]
+fn keys_that_stay_for_the_next_one() {
+    let (mut t, _) = start_desk();
+    t.focus("");
+    let out = t.hit("ShiftLeft");
+    has(
+        &out,
+        ".keydown screen-keys key=Shift code=ShiftLeft mod-shift",
+    );
+    has(&out, "content=Q");
+    let out = t.hit("KeyQ");
+    has(&out, "key=Q code=KeyQ mod-shift text=Q");
+    has(&out, ".keyup screen-keys key=Shift code=ShiftLeft");
+    assert_eq!(typed(&t.hit("KeyQ")), "q");
+    // Twice for all, until the third time
+    t.hit("ControlLeft");
+    t.hit("ControlLeft");
+    for _ in 0..2 {
+        let out = t.hit("KeyC");
+        has(&out, "key=c code=KeyC mod-ctrl");
+        lacks(&out, "text=c");
+    }
+    has(&t.hit("ControlLeft"), ".keyup screen-keys key=Control");
+    assert_eq!(typed(&t.hit("KeyC")), "c");
+    t.hit("CapsLock");
+    assert_eq!(typed(&(t.hit("KeyA") + &t.hit("Digit1"))), "A1");
+    // Nothing stays pressed without it.
+    t.hit("MetaLeft");
+    has(&t.set("panel", "false"), ".keyup screen-keys key=Meta");
+}
+
+#[test]
+fn accents_wait_for_a_letter() {
+    let (mut t, _) = start_desk();
+    t.set("layouts", "de");
+    t.focus("");
+    let out = t.hit("Equal");
+    assert_eq!(typed(&out), "");
+    has(&out, "content=é");
+    assert_eq!(typed(&t.hit("KeyE")), "é");
+    t.hit("Equal");
+    assert_eq!(typed(&t.hit("Space")), "´");
+    t.hit("Equal");
+    assert_eq!(typed(&(t.hit("Backspace") + &t.hit("KeyE"))), "e");
+    t.hit("AltRight");
+    assert_eq!(typed(&(t.hit("KeyQ") + &t.hit("KeyQ"))), "@q");
+}
+
+#[test]
+fn real_keys_look_pressed_but_not_for_passwords() {
+    let (mut t, _) = start_desk();
+    t.focus("");
+    let out = t.send("!keydown 1 screen-ime key=a code=KeyA text=a keyboard=c:usb seat=c:s");
+    has(&out, "+view desk-key-KeyA ");
+    has(&out, "skin-keyboard-key-pressed");
+    let out = t.send("!keyup 1 screen-ime key=a code=KeyA keyboard=c:usb seat=c:s");
+    has(&out, "+view desk-key-KeyA ");
+    lacks(&out, "skin-keyboard-key-pressed");
+    t.send("!blur 0 screen-ime target=text:f1-root seat=c:s");
+    t.focus("purpose=password");
+    let out = t.send("!keydown 2 screen-ime key=a code=KeyA text=a keyboard=c:usb seat=c:s");
+    lacks(&out, "desk-key-");
+    let out = t.desk("down", "KeyB");
+    assert_eq!(typed(&out), "b");
+    lacks(&out, "desk-key-");
+}
+
+#[test]
+fn the_panel_can_be_larger() {
+    let (mut t, _) = start_desk();
+    t.send("!pointerdown 50 desk-grip client-x=1000 button=0 pointer-id=1");
+    // It is in the middle, so the other side moves, too.
+    let out = t.send("!pointermove 51 desk-grip client-x=1050 pointer-id=1");
+    has(&out, "width=760");
+    let out = t.send("!pointerup 52 desk-grip client-x=1050 pointer-id=1");
+    has(&out, ".set set-panel-width value=760");
+}
+
+#[test]
+fn a_phone_has_no_panel() {
+    let mut t = start();
+    let out = t.set("panel", "true");
+    lacks(&out, "floating-panel");
+    lacks(&out, "tray-item");
+    has(&t.focus(""), "+reserve space");
+}

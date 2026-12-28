@@ -20,7 +20,7 @@ auto=As it is outside" value=auto
 | `segmented` | the same, for a few short ones | `!change value=` |
 | `select` | the same, as a menu, with a `placeholder` and [`icons`](#icons) | `!change value=` |
 | `tabs` | the same. Each page is in a slot with the name of its value | `!change value=` |
-| `slider` | `min`, `max`, `step`, `value`, `label`, `plain` without a text | `!input` and `!change value=` |
+| `slider` | `min`, `max`, `step`, `value`, `label`, `mark`, `plain` without a text | `!input` and `!change value=` |
 | `stepper` | `min`, `max`, `step`, `value`, and a `unit` such as `" px"`. `plain` without the number, next to a field that has it | `!change value=` |
 | `progress-bar` | `value`, `max` (1), `label`, `detail`, `state=paused` or `error`. Without a `value`, it only shows that something goes on | |
 | `share-bar` | `options`, `total`, `legend`, `label`, `detail`, `size` (`sm`, `md`, `lg`), `selectable`, `value`. See [below](#shares) | `!change value=` |
@@ -56,6 +56,8 @@ Buttons of such bars go on by a line, and a press on the track by a page, as lon
 where one presses.
 A `slider` is filled up to its value from the left, or from another value with `from`, such as `from=0` for −100 to 100.
 A `slider` with up to 20 steps has a line for each of them if the theme has any, and `ticks=11` says how many, or `ticks=0` that there are none.
+`mark` is a value that has a line on the `slider`, such as the one that is recommended. What is dragged close to it stays there, and arrow keys stop at
+it, also if it isn't one of the steps.
 
 ## Keys
 

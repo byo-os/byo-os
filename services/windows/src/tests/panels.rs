@@ -156,6 +156,16 @@ fn a_panel_next_to_an_object() {
 }
 
 #[test]
+fn panels_have_the_dot_of_windows() {
+    let mut t = Test::new();
+    let out = open(&mut t, WORD);
+    has(&out, "+view panel_dictionary_-p1-closedot ");
+    has_no(&out, "panel_dictionary_-p1-sign");
+    let out = t.pointer("pointerenter", "panel_dictionary_-p1-buttons", 110, 140);
+    has(&out, "scale-0");
+}
+
+#[test]
 fn panels_have_the_frame_of_the_theme() {
     let mut t = Test::new();
     open(&mut t, WORD);

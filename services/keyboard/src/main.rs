@@ -1,8 +1,10 @@
 //! The keyboard on the screen, for phones and whoever has no other one at hand. See `KEYBOARD.md`.
 
 mod board;
+mod desk;
 mod draw;
 mod field;
+mod full;
 mod layouts;
 mod service;
 

@@ -546,6 +546,28 @@ impl ControlState {
         }
     }
 
+    /// The value that has a line of its own, if it is one that a user can choose
+    pub fn slider_mark(&self) -> Option<f64> {
+        let mark = self.props.get("mark").and_then(|v| number(v))?;
+        (self.slider_min()..=self.slider_max())
+            .contains(&mark)
+            .then_some(mark)
+    }
+
+    /// Where the line of [`Self::slider_mark`] is, in percent
+    pub fn slider_mark_pct(&self) -> Option<f64> {
+        self.slider_mark().map(|mark| self.slider_place(mark))
+    }
+
+    /// The value for a place that someone drags a slider to. The one with a line is easier to hit than others.
+    pub fn slider_value_at(&self, raw: f64) -> f64 {
+        const CLOSE: f64 = 0.025;
+        let is_close =
+            |mark: &f64| (raw - mark).abs() <= (self.slider_max() - self.slider_min()) * CLOSE;
+        let mark = self.slider_mark().filter(is_close);
+        mark.unwrap_or_else(|| self.snap_slider_value(raw))
+    }
+
     /// Snap a value to the step grid and clamp to range.
     pub fn snap_slider_value(&self, raw: f64) -> f64 {
         let min = self.slider_min();
@@ -903,6 +925,25 @@ mod tests {
         assert_eq!(state.snap_slider_value(47.0), 50.0);
         assert_eq!(state.snap_slider_value(-5.0), 0.0);
         assert_eq!(state.snap_slider_value(105.0), 100.0);
+    }
+
+    #[test]
+    fn slider_with_a_mark() {
+        let all = [("min", "0.7"), ("max", "3.7"), ("step", "0.05")];
+        let state = |mark| {
+            let props = make_props(&[all[0], all[1], all[2], ("mark", mark)]);
+            ControlState::new(ControlKind::Slider, "app:scale", &props)
+        };
+        // Not one of the steps
+        let slider = state("1.333");
+        assert_eq!(slider.slider_value_at(1.39), 1.333);
+        assert_eq!(slider.slider_value_at(1.27), 1.333);
+        assert_eq!(slider.slider_value_at(1.44), 1.45);
+        assert_eq!(slider.slider_mark_pct().map(f64::round), Some(21.0));
+        // Nobody could choose that.
+        assert_eq!(state("9").slider_mark(), None);
+        assert_eq!(state("9").slider_value_at(3.69), 3.7);
+        assert_eq!(state("x").slider_mark(), None);
     }
 
     #[test]

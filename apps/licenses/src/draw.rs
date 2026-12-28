@@ -1,6 +1,7 @@
 //! What the windows look like.
 
 use byo::Prop;
+use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::props::get;
@@ -607,6 +608,13 @@ fn middle(app: &mut App, page: &mut Page) {
     let props = [
         val("count", app.shown.len().to_string()),
         val("selected", at.map_or(String::new(), |i| i.to_string())),
+        match app.filter.text.is_empty() {
+            true => {
+                let names = app.shown.iter().filter_map(|at| app.catalog.get(*at));
+                letters::sections(names.map(|p| &p.name))
+            }
+            false => letters::none(),
+        },
     ];
     page.patch("list-view", "list", &props);
     let count = app.shown.len();

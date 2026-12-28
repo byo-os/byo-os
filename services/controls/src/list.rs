@@ -18,6 +18,8 @@ use crate::expand::split_classes;
 use crate::phone;
 use crate::state::{expansion_prefix, number};
 
+#[path = "letters.rs"]
+mod letters;
 #[path = "swipe.rs"]
 mod swipe;
 
@@ -254,6 +256,7 @@ struct List {
     answers: bool,
     /// The last one is acknowledged, but the items aren't there yet.
     is_late: bool,
+    letters: letters::Letters,
 }
 
 struct Item {
@@ -507,6 +510,18 @@ impl List {
         (around, format!("{space}{inside}"))
     }
 
+    fn root_look(&self) -> Prop {
+        let around = self.classes().0;
+        // The letters are next to the items and their scroll bar.
+        let space = if self.letters.shown.is_empty() {
+            ""
+        } else {
+            letters::SPACE
+        };
+        let class = format!("relative flex flex-col overflow-clip skin-list {around} {space}");
+        Prop::val("class", class.trim_end().to_owned())
+    }
+
     /// Returns whether there is another space around the items now.
     fn set_space(&mut self, usual: f64) -> bool {
         let new = Space::parse(&self.classes().1, usual);
@@ -528,6 +543,7 @@ impl List {
         if !self.is_grid() {
             self.read_columns();
         }
+        self.read_letters();
         self.selection = match self.props.get("selection").map(String::as_str) {
             Some("none") => Selection::None,
             Some("multiple") => Selection::Multiple,
@@ -853,12 +869,14 @@ impl Lists {
             waits: None,
             answers: false,
             is_late: false,
+            letters: letters::Letters::default(),
             pressed: None,
             touched: None,
         });
         list.kind = kind;
         list.update(props, space);
-        for part in ["root", "scroll", "content", "actions"] {
+        list.letters.shown = list.wanted_letters();
+        for part in ["root", "scroll", "content", "actions", "strip"] {
             let part = format!("{prefix}-{part}");
             self.parts.insert(part, id.to_owned());
         }
@@ -866,12 +884,9 @@ impl Lists {
             self.parts.insert(format!("{prefix}-h{i}"), id.to_owned());
             self.parts.insert(format!("{prefix}-g{i}"), id.to_owned());
         }
-        let (around, inside) = list.classes();
+        let (_, inside) = list.classes();
         let mut root = vec![
-            Prop::val(
-                "class",
-                format!("relative flex flex-col overflow-clip skin-list {around}"),
-            ),
+            list.root_look(),
             Prop::val("events", "keydown, focus, blur, pointerdown"),
             Prop::flag("focusable"),
         ];
@@ -906,7 +921,8 @@ impl Lists {
                             em.slot_push("_")?;
                             em.pop()
                         })
-                    })
+                    })?;
+                    list.draw_letters(em)
                 })
             })
         })?;
@@ -918,6 +934,7 @@ impl Lists {
 
     /// Show what has changed, and ask for items that will be needed soon.
     fn refresh(&mut self, out: Out, id: &str) -> io::Result<()> {
+        self.show_letters(&mut *out, id)?;
         let Some(list) = self.lists.get_mut(id) else {
             return Ok(());
         };
@@ -1110,6 +1127,7 @@ impl Lists {
         let first = (!list.columns.is_empty()).then(|| list.width_of(0));
         let was_folded = list.is_folded();
         if let Some((width, height)) = size {
+            list.stretch_letters(height - list.size.1);
             let sides = list.space.left + list.space.right;
             list.size = ((width - sides).max(0.0), height);
         }
@@ -1300,6 +1318,9 @@ impl Lists {
             None => owner.to_owned(),
         };
         let is_on_phone = self.is_on_phone(owner);
+        if kind == "pointerdown" {
+            self.note_finger(&id, props);
+        }
         let followed = is_on_phone || phone::is_finger(false, props) && self.can_swipe(owner);
         let Some(list) = self.lists.get_mut(&id) else {
             return Ok(false);
@@ -1413,13 +1434,24 @@ impl Lists {
                     return Ok(true);
                 }
                 "a" if toggle && list.selection == Selection::Multiple => list.select_all(),
+                key @ ("ArrowDown" | "ArrowUp") if flag(props, "mod-alt") && !toggle => {
+                    if !list.has_letters() {
+                        return Ok(false);
+                    }
+                    let Some((index, top)) = list.next_letter(key == "ArrowDown") else {
+                        return Ok(true);
+                    };
+                    to = Some(top);
+                    list.choose(index, extend, false)
+                }
                 // Those with other keys mean something else.
                 _ if toggle || flag(props, "mod-alt") => return Ok(false),
                 key => {
                     let Some(index) = list.target_of(key) else {
                         return Ok(false);
                     };
-                    to = list.scroll_for(index);
+                    let (index, seen) = list.past_heading(index, key);
+                    to = list.scroll_for(seen);
                     list.choose(index, extend, false)
                 }
             },

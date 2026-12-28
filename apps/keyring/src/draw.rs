@@ -3,6 +3,7 @@
 use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
@@ -314,6 +315,10 @@ fn list(keyring: &mut Keyring, page: &mut Page) {
     let props = [
         val("count", shown.len().to_string()),
         val("selected", at.map_or(String::new(), |i| i.to_string())),
+        match keyring.text.is_empty() {
+            true => letters::sections(shown.iter().map(|e| title_of(e))),
+            false => letters::none(),
+        },
     ];
     let range = keyring.range.0.min(shown.len())..keyring.range.1.min(shown.len());
     let items = range.map(|i| {

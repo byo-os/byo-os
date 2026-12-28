@@ -41,6 +41,32 @@ has touched a field there. If the window goes to another screen (`screen` in `wi
 
 With only a phone, or only desktops, it is on the main screen, and asks nobody.
 
+## On a desktop
+
+`byo-settings write keyboard panel true` shows a small panel with all keys of a computer keyboard, for the mouse, a pen or a finger. So does “Show
+Keyboard” in the menu for [input sources](../input/INPUT_METHODS.md), in the settings, and with the `tray-item` of this program, which is only in the
+menu bar while the panel is there, unless people want it there always. The panel is an ordinary
+[`floating-panel`](../windows/WINDOWS.md): it never has the focus, takes no space from windows, and is where people have put it. The corner at the
+bottom right resizes it. While it is there, the other keyboard doesn't come on desktops. Phones have only that one. With a phone next to
+a monitor, the panel is on the monitor.
+
+| Key in the domain `keyboard` | |
+|---|---|
+| `panel` | Whether it is there, `true` or `false` |
+| `panel-width` | How wide it is, from 420 to 1200 pixels. It is as high as that needs |
+| `function-keys` | It has a row with Escape, F1 to F12 and Delete |
+
+Its keys are where they are on a PC keyboard of the chosen layout, which are the same `layouts`, and the globe goes through them. They count when they are
+pressed, and again while they are held. ⇧, Ctrl, Alt, ⌘ and AltGr stay for the next key. Pressed twice, they stay until the third time. Programs get
+`.keydown` and `.keyup` for them, so shortcuts that end with the release of ⌘ work.
+
+Accents that wait for a letter have another color, and all letters then show what they would be. The space bar types the accent alone, and ⌫ takes it back.
+They are composed here, and input methods aren't asked.
+
+If someone presses a key of a real keyboard, it looks pressed here, too. This is known only from what the `ime` hears anyway: keys that are
+pressed while something takes text, and never in a field for passwords. There is no rule for more than that, so nothing lights up while no field has the
+focus. While a field for passwords has it, the keys here don't look pressed either.
+
 ## Keys
 
 - A key is pressed as soon as a finger is there, and counts when the finger leaves. Whoever slides to another key means that one.
@@ -106,7 +132,7 @@ and no capital letters by themselves. Input methods get nothing of it, so the ke
 whatever the field is.
 
 The [lock screen](../lock/LOCK.md) hides everything else and tells no `ime` what someone does there, so this keyboard can't be on it.
-It has keys of its own, with the same layouts.
+It has keys of its own, with the same layouts, also on a desktop.
 
 ## What it may do
 
@@ -121,6 +147,8 @@ caret, move that, insert emoji and give the focus back. So it can't click, see w
 | `board.rs` | Where each key is, and which one a finger means |
 | `field.rs` | What has the focus, and whether a sentence begins there |
 | `draw.rs` | What one sees |
+| `full.rs` | What is on the keys of a computer keyboard, and accents |
+| `desk.rs` | The panel on a desktop |
 | `service.rs` | What fingers do, and when all of it is there |
 
 The keys get no events themselves. The view around them gets all fingers and captures them, as only the whole knows which key is the closest.

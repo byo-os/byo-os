@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo_kit::alert::Alert;
+use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
@@ -522,6 +523,10 @@ fn middle(book: &mut Book, page: &mut Page) {
     let mut props = vec![
         val("count", total.to_string()),
         val("selected", at.map_or(String::new(), |i| i.to_string())),
+        match book.text.is_empty() && book.kind != "recent" {
+            true => letters::sections((0..total).map(|i| &family(i).name)),
+            false => letters::none(),
+        },
     ];
     let size = CARDS[book.card];
     let (width, height) = ((size * 5 / 2 + 24).max(132), size * 3 / 2);
@@ -660,7 +665,7 @@ fn head(book: &Book) -> Vec<Part> {
             let props = [
                 val("options", TABS),
                 val("value", book.tab.as_str()),
-                val("class", "self-start max-w-full"),
+                val("class", "self-start max-w-full phone:w-full"),
             ];
             page.put("segmented", id, &props);
         }));

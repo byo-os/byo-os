@@ -7,25 +7,32 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::protocol::Command;
-use byo::screens::{Screen, Screens};
+use byo::screens::{Place, Screen, Screens};
 use byo_kit::device;
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::icons;
+use byo_kit::keys::KeyStyle;
+use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 
 use crate::board::{Act, Board, CANDIDATES, Key, Page, Purpose, Sign, Wants};
+use crate::desk::{self, Around, Desk};
 use crate::draw::{self, Look, Popup, ShiftLook};
 use crate::field::Field;
 use crate::layouts::{self, LAYOUTS, Layout};
 
 /// The settings, in the domain `keyboard`, and what they are by default
-pub const SETTINGS: [(&str, &str); 6] = [
+pub const SETTINGS: [(&str, &str); 9] = [
     ("show", "auto"),
     ("layouts", "auto"),
     ("size", "normal"),
     ("capitals", "true"),
     ("full-stops", "true"),
     ("previews", "true"),
+    // The panel on a desktop: whether it is there, how wide it is, and whether it has F1 and so on
+    ("panel", "false"),
+    ("panel-width", ""),
+    ("function-keys", "false"),
 ];
 
 /// How long a key is held until it does something else
@@ -56,9 +63,10 @@ const HANDED_OVER: Duration = Duration::from_millis(600);
 const STEP: (f64, f64) = (9.0, 22.0);
 
 /// The keyboard as others see it, the input method that learns what has the focus, and the space that all takes
-const KEYS: &str = "screen-keys";
+pub const KEYS: &str = "screen-keys";
 const IME: &str = "screen-ime";
 const SPACE: &str = "space";
+const TRAY: &str = "tray";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Shift {
@@ -208,6 +216,10 @@ pub struct Service {
     keys: Parts,
     grid: Parts,
     above: Parts,
+    pub desk: Desk,
+    /// What the menu bar has, and its icon
+    tray: Option<Vec<Prop>>,
+    sign: Option<Image>,
 }
 
 /// What the property of a flag or value of an object is now, after `+` or `@`
@@ -305,6 +317,9 @@ impl Service {
             keys: Parts::default(),
             grid: Parts::default(),
             above: Parts::default(),
+            desk: Desk::default(),
+            tray: None,
+            sign: None,
         }
     }
 
@@ -317,6 +332,7 @@ impl Service {
                 "system-language",
                 "screen",
                 "window-info",
+                "key-bindings",
             ])?;
             for (key, default) in SETTINGS {
                 let props = [
@@ -333,7 +349,7 @@ impl Service {
 
     /// Learn what has the focus, and have keys, but only if it can ever be there.
     fn update_frame(&mut self) {
-        let is_wanted = self.show != Show::Never;
+        let is_wanted = self.show != Show::Never || self.desk.is_open;
         if is_wanted == self.has_frame {
             return;
         }
@@ -346,6 +362,7 @@ impl Service {
             page.send(&self.out);
             return;
         }
+        self.desk.close(&self.out);
         self.fields.clear();
         self.fingers.clear();
         self.is_shown = false;
@@ -395,6 +412,15 @@ impl Service {
             }
             "full-stops" => self.has_full_stops = is_on,
             "previews" => self.has_previews = is_on,
+            "panel" => {
+                self.desk.is_open = value == "true";
+                if !self.desk.is_open {
+                    self.desk.close(&self.out);
+                }
+                self.update_frame();
+            }
+            "panel-width" => self.desk.width = value.parse().ok().filter(|w: &f64| w.is_finite()),
+            "function-keys" => self.desk.has_functions = value == "true",
             _ => {}
         }
     }
@@ -555,7 +581,16 @@ impl Service {
         self.measure();
     }
 
+    /// The panel is only for desktops, also for those next to a phone.
+    fn has_desk(&self) -> bool {
+        !self.is_main_phone || self.screens.iter().any(|s| !s.is_phone())
+    }
+
     fn is_wanted(&self) -> bool {
+        // One of them is enough.
+        if self.desk.is_open && !self.is_phone() {
+            return false;
+        }
         // Until we know on which screen it has to be, it stays as it is.
         if self.measured.is_some() && !self.is_shown {
             return false;
@@ -601,6 +636,7 @@ impl Service {
         let (Some(target), Some(seat)) = (get(props, "target"), get(props, "seat")) else {
             return;
         };
+        self.desk.forget_real();
         let is_same = self.field().is_some_and(|f| f.target == target);
         let is_touched = has(props, "touch");
         self.was_touched = is_touched;
@@ -618,6 +654,7 @@ impl Service {
     }
 
     fn blur(&mut self, props: &[Prop]) {
+        self.desk.forget_real();
         let target = get(props, "target").unwrap_or_default();
         let was_last = self.field().is_some_and(|f| f.target == target);
         self.fields.retain(|f| f.target != target);
@@ -1223,6 +1260,57 @@ impl Service {
 
     // -- What others say ---------------------------------------------------------------
 
+    pub fn around(&self) -> Around {
+        let has_others = self.has_others();
+        let desktops = || self.screens.iter().filter(|s| !s.is_phone());
+        let main = desktops().find(|s| s.is_main).or(desktops().next());
+        let (width, height) = self.screen;
+        let place = Place::new(0.0, 0.0, width, height);
+        Around {
+            layout: self.layout(),
+            has_globe: self.choices.len() > 1,
+            is_secret: self.field().is_some_and(Field::is_secret),
+            screen: main.map_or(place, |s| s.place),
+            is_one_of_many: has_others,
+        }
+    }
+
+    /// Someone wants the panel, or not any more. It is a setting, so that it is there again the next time.
+    fn show_desk(&mut self, is_open: bool) {
+        let value = is_open.to_string();
+        self.set("panel", &value);
+        let props = [val("value", value)];
+        self.out.batch(|em| em.message("set", "set-panel", &props));
+    }
+
+    /// What happens to the panel. Returns whether it was handled, and whether it goes on with that pointer. `None` if it is
+    /// about something else.
+    fn desk_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> Option<(bool, bool)> {
+        let around = self.around();
+        // Its keys are for whoever presses them, also if nothing takes text.
+        let seat = get(props, "seat").filter(|_| kind == "pointerdown" && id.starts_with("desk-"));
+        if let Some(seat) = seat.filter(|s| *s != self.seat) {
+            self.seat = seat.to_owned();
+            let props = [val("seat", seat)];
+            self.out.batch(|em| em.patch("keyboard", KEYS, &props));
+        }
+        let done = self
+            .desk
+            .event(kind, id, props, &around, &self.out, self.now)?;
+        if done.goes_on {
+            self.choose((self.choice + 1) % self.choices.len().max(1));
+        }
+        if let Some(width) = done.width {
+            let props = [val("value", width.to_string())];
+            self.out
+                .batch(|em| em.message("set", "set-panel-width", &props));
+        }
+        if done.is_closed {
+            self.show_desk(false);
+        }
+        Some((done.handled, done.captures))
+    }
+
     /// Returns whether it was handled.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let finger = || get(props, "pointer-id").unwrap_or("1").to_owned();
@@ -1233,7 +1321,18 @@ impl Service {
         match (id, kind) {
             (IME, "focus") => self.focus(props),
             (IME, "blur") => self.blur(props),
-            (IME, "keydown") => self.key(props),
+            (IME, "keydown" | "keyup") => {
+                // Only for as long as it takes to show it
+                let is_down = kind == "keydown";
+                let is_secret = self.field().is_some_and(Field::is_secret);
+                if let Some(code) = desk::real_key(props, KEYS).filter(|_| !is_secret) {
+                    self.desk.hear(&code, is_down);
+                }
+                if is_down {
+                    self.key(props);
+                }
+            }
+            (TRAY, "activate") => self.show_desk(!self.desk.is_open),
             (IME, _) => {}
             ("screen", "resize") => {
                 let side = |name| number(props, name).unwrap_or(0.0);
@@ -1280,6 +1379,9 @@ impl Service {
                 let old = self.is_main_phone.then(|| "phone".to_owned());
                 let new = merge(old, props, "device", is_new);
                 self.is_main_phone = new.as_deref().is_some_and(device::is_small);
+            }
+            "key-bindings" if is_new || get(props, "style").is_some() => {
+                self.desk.is_mac = KeyStyle::from_props(props) == KeyStyle::Mac;
             }
             // A window with the focus can have been handed over, and is there after a moment.
             "window-info" if has(props, "screen") && self.has_others() => {
@@ -1328,14 +1430,16 @@ impl Service {
                 } => {
                     let kind = kind.as_str();
                     let id = local(&id).to_owned();
-                    let is_handled = self.event(kind, &id, &props);
+                    let (is_handled, captures) = match self.desk_event(kind, &id, &props) {
+                        Some(done) => done,
+                        None => (
+                            self.event(kind, &id, &props),
+                            (&*id, kind) == ("pad", "pointerdown"),
+                        ),
+                    };
                     let mut answer = vec![val("handled", is_handled.to_string())];
                     // It goes on being about these keys, wherever the finger slides.
-                    flag_if(
-                        &mut answer,
-                        "capture",
-                        (&*id, kind) == ("pad", "pointerdown"),
-                    );
+                    flag_if(&mut answer, "capture", captures);
                     self.out.batch(|em| em.ack(kind, seq, &answer));
                 }
                 Command::Response {
@@ -1378,15 +1482,21 @@ impl Service {
             _ => None,
         };
         let fingers = self.fingers.iter().filter_map(of_finger);
-        let others = [self.hides_at, self.asks_at, self.measures_at]
-            .into_iter()
-            .flatten();
+        let others = [
+            self.hides_at,
+            self.asks_at,
+            self.measures_at,
+            self.desk.next(),
+        ]
+        .into_iter()
+        .flatten();
         let lingering = self.lingering.iter().map(|(.., until)| *until);
         fingers.chain(others).chain(lingering).min()
     }
 
     pub fn wait(&mut self, now: Instant) {
         self.now = now;
+        self.desk.wait(&self.out, now);
         self.lingering.retain(|(.., until)| *until > now);
         for index in 0..self.fingers.len() {
             match self.fingers[index].doing.clone() {
@@ -1511,9 +1621,41 @@ impl Service {
         self.reserved = new;
     }
 
-    pub fn draw(&mut self) {
-        if !self.has_frame || self.screen.0 <= 0.0 {
+    /// The item in the menu bar, which people can have there in the settings of that
+    fn draw_tray(&mut self) {
+        let new = self.has_desk().then(|| desk::tray(self.desk.is_open));
+        if new == self.tray {
             return;
+        }
+        if self.sign.is_none() && new.is_some() {
+            let picture = icons::by_name("sf:keyboard", 40);
+            self.sign = picture.map(|p| self.out.lock().upload(&p));
+        }
+        let icon = self.sign.as_ref().map(|s| s.prop("icon"));
+        self.out.batch(|em| match &new {
+            Some(props) => {
+                let props: Vec<Prop> = props.iter().cloned().chain(icon).collect();
+                em.upsert("tray-item", TRAY, &props)
+            }
+            None => em.destroy("tray-item", TRAY),
+        });
+        self.tray = new;
+    }
+
+    pub fn draw(&mut self) {
+        // Nobody knows before that what it is on.
+        if self.has_frame && self.screen.0 <= 0.0 {
+            return;
+        }
+        self.draw_tray();
+        if !self.has_frame {
+            return;
+        }
+        if self.desk.is_open && self.has_desk() {
+            let around = self.around();
+            self.desk.draw(&around, &self.out);
+        } else {
+            self.desk.close(&self.out);
         }
         self.reserve();
         let mut page = Out::new(());

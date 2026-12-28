@@ -575,3 +575,93 @@ fn alerts_with_a_way_out_can_be_pulled_down() {
     has_not(&ask("buttons=\"go=Go\nno=No\" cancel=no"), "closable");
     has(&ask("buttons=\"go=Go\nno=No\""), "closable=false");
 }
+
+/// A list with 26 letters, of which each has ten items of 20 pixels
+fn with_letters(t: &mut Test, props: &str) -> String {
+    let lines: Vec<String> = ('A'..='Z')
+        .enumerate()
+        .map(|(i, c)| format!("{} {c}", i * 10))
+        .collect();
+    let sections = lines.join("\n");
+    t.send(&format!(
+        "?expand 0 app:l kind=list-view count=260 item-height=20 class=p-0 sections=\"{sections}\" {props}"
+    ));
+    t.send("?expand 1 controls:app_-l-scroll kind=scroll-view");
+    t.send("!resize 0 controls_-app_-l-scroll-viewport width=390 height=400")
+}
+
+#[test]
+fn a_finger_along_the_letters() {
+    let mut t = on_a_phone();
+    let out = with_letters(&mut t, "");
+    has(&out, "+view app_-l-strip ");
+    has(&out, "+text app_-l-s25-t content=Z");
+    has(&out, "pr-5");
+    // The first one begins in the middle, 18 pixels down.
+    let out = t.send("!pointerdown 0 app_-l-strip y=40 pointer-type=touch");
+    has(&out, "handled=true capture=true");
+    let view = "controls_-app_-l-scroll-viewport";
+    has(&out, &format!(".scroll-to {view} y=200"));
+    has(&out, "+view app_-l-large ");
+    has(&out, "content=B");
+    // The same letter again
+    let out = t.send("!pointermove 0 app_-l-strip y=42");
+    has_not(&out, ".scroll-to");
+    has(&out, "+view app_-l-large ");
+    // Nobody gets further than to the end.
+    let out = t.send("!pointermove 1 app_-l-strip y=900");
+    has(&out, &format!(".scroll-to {view} y=4800"));
+    has(&out, "content=Z");
+    let out = t.send("!pointerup 0 app_-l-strip y=900");
+    has(&out, "-view app_-l-large");
+    has_not(&out, "!select");
+    // Something covers the end of the list, so there is less space.
+    let out = t.send("!resize 1 app_-l-strip width=20 height=200");
+    has(&out, "-view app_-l-s25");
+    has(&out, "+view app_-l-s1-d ");
+    // While someone searches
+    let out = t.send("?expand 5 app:l kind=list-view count=260 item-height=20 sections=\"\"");
+    has_not(&out, "app_-l-strip");
+    has_not(&out, "pr-5");
+}
+
+#[test]
+fn letters_are_only_there_where_someone_wants_them() {
+    let mut t = Test::new();
+    has_not(&with_letters(&mut t, ""), "app_-l-strip");
+    // Someone has a touchscreen.
+    t.send("?expand 6 app:i kind=list-item in=app:l index=0");
+    let out = t.send("!pointerdown 0 app_-i-root pointer-type=touch");
+    has(&out, "+view app_-l-strip ");
+
+    let out = with_letters(&mut Test::new(), "letters=always");
+    has(&out, "+view app_-l-strip ");
+    let mut t = on_a_phone();
+    has_not(&with_letters(&mut t, "letters=never"), "app_-l-strip");
+    // All of it can be seen.
+    let mut t = on_a_phone();
+    with_letters(&mut t, "");
+    let out = t.send("!resize 1 controls_-app_-l-scroll-viewport width=390 height=6000");
+    has(&out, "-view app_-l-letters");
+}
+
+#[test]
+fn keys_go_from_letter_to_letter() {
+    let mut t = Test::new();
+    with_letters(&mut t, "headings");
+    // Not to the headings
+    let out = t.send("!keydown 0 app_-l-root key=ArrowDown");
+    has(&out, "selected=1 current=1");
+    let out = t.send("!keydown 1 app_-l-root key=ArrowDown mod-alt");
+    has(&out, "selected=11 current=11");
+    has(&out, "y=200");
+    let out = t.send("!keydown 2 app_-l-root key=ArrowUp");
+    has(&out, "selected=9 current=9");
+    let out = t.send("!keydown 3 app_-l-root key=ArrowDown");
+    has(&out, "selected=11 current=11");
+    let out = t.send("!keydown 4 app_-l-root key=ArrowUp mod-alt");
+    has(&out, "selected=1 current=1");
+    let out = t.send("!keydown 5 app_-l-root key=ArrowUp");
+    has(&out, "handled=true");
+    has_not(&out, "!select");
+}

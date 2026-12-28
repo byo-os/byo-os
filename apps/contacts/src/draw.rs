@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use byo::Prop;
+use byo_kit::letters::Sections;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::get;
@@ -207,6 +208,7 @@ fn sidebar(page: &mut Page) {
                 val("selection", "multiple"),
                 val("class", "w-full flex-1 min-h-0"),
                 flag("draggable"),
+                flag("headings"),
             ];
             page.put("list-view", "people", &list);
         });
@@ -301,7 +303,15 @@ impl Drawn {
     fn people_list(&mut self, contacts: &Contacts, page: &mut Page) {
         let count = contacts.rows.len();
         let selected = card::show_ranges(&contacts.at());
-        self.patch("list-view", "people", &list(count, selected), page);
+        let mut sections = Sections::default();
+        for (i, row) in contacts.rows.iter().enumerate() {
+            if let Row::Heading(letter) = row {
+                sections.add(i, letter);
+            }
+        }
+        let [count_of, selected] = list(count, selected);
+        let props = [count_of, selected, sections.prop(count)];
+        self.patch("list-view", "people", &props, page);
         let range = contacts.range.0.min(count)..contacts.range.1.min(count);
         let items = range.map(|i| row(contacts, i)).collect();
         self.people.update_in("list-view", "people", items, page);

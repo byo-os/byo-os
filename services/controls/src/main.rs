@@ -637,6 +637,10 @@ impl StdinHandler {
             });
         }
 
+        if let Some(answer) = self.lists.on_letters(&mut self.stdout, name, id, props)? {
+            return self.answer(name, seq, answer);
+        }
+
         if let Some(answer) = self.lists.on_swipe(&mut self.stdout, name, id, props)? {
             return self.answer(name, seq, answer);
         }
@@ -2134,7 +2138,7 @@ impl StdinHandler {
             0.0
         };
         let raw_value = min + ratio * (max - min);
-        let snapped = state.snap_slider_value(raw_value);
+        let snapped = state.slider_value_at(raw_value);
 
         // Skip if value hasn't changed (reduces pipe traffic during drag)
         let value_changed = prev_value.is_none_or(|v| (v - snapped).abs() > f64::EPSILON);

@@ -320,24 +320,32 @@ impl Panel {
         props
     }
 
-    /// The title bar without a theme: the title, and a cross
+    /// The title bar without a frame: the title, and the button that closes it. That is the dot that
+    /// windows have, and on phones, which don't have those, a cross.
     fn draw_head<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let bar = self.bar();
         let (class, button) = match self.on_phone {
             true => ("text-base font-semibold", "w-8 h-8"),
             false => ("text-xs font-semibold", "w-5 h-5"),
         };
+        let ends = if self.on_phone {
+            "gap-2 pl-3 pr-1.5"
+        } else {
+            "gap-1 px-1.5"
+        };
         let head = [
             Prop::val(
                 "class",
-                "relative w-full flex-row items-center gap-2 pl-3 pr-1.5 shrink-0 \
-                 skin-floating-panel-title",
+                format!(
+                    "relative w-full flex-row items-center {ends} shrink-0 skin-floating-panel-title"
+                ),
             ),
             length("height", bar),
             Prop::val("events", "pointerdown"),
             Prop::val("touch-action", "none"),
         ];
         em.upsert_with("view", &self.part("head"), &head, |em| {
+            let is_right = self.frame.groups().iter().any(|g| g.is_right);
             if self.on_phone {
                 let class = "absolute left-0 top-1.5 w-full flex-row justify-center \
                              pointer-events-none";
@@ -356,7 +364,13 @@ impl Panel {
                     ),
                 ),
             ];
+            if !self.on_phone && !is_right {
+                self.draw_dot(em)?;
+            }
             em.upsert("text", &self.part("title"), &title)?;
+            if !self.on_phone {
+                return if is_right { self.draw_dot(em) } else { Ok(()) };
+            }
             let usage = self.frame.usage;
             let mut look = "skin-floating-panel-close".to_owned();
             for (state, counts) in [("hover", usage.at.is_some()), ("pressed", usage.is_down)] {
@@ -388,6 +402,19 @@ impl Panel {
                 })
             })
         })
+    }
+
+    fn draw_dot<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        for group in self.frame.groups() {
+            let props = [
+                Prop::val("class", "relative flex-row px-px w-6 h-6 shrink-0"),
+                Prop::val("events", "pointerenter,pointerleave"),
+            ];
+            em.upsert_with("view", &self.part(group.name), &props, |em| {
+                self.frame.draw_dots(em, &group)
+            })?;
+        }
+        Ok(())
     }
 
     fn draw<W: Write>(
@@ -499,9 +526,10 @@ impl Daemon {
             let Area { at, size } = space.screen;
             let foot = if space.keyboard > 0.0 { 0.0 } else { HOME };
             let most = (size.h - space.top - ABOVE - space.keyboard).max(HEAD_ON_PHONE);
+            let (from, width) = space.sheet();
             return Spot {
-                left: at.x,
-                width: size.w,
+                left: at.x + from,
+                width,
                 top: None,
                 bottom: at.y + size.h - space.keyboard,
                 height: height.map(|h| (h + foot).min(most)),

@@ -581,7 +581,7 @@ pub struct Group {
     /// The part that they are in, and the one for their tray
     pub name: &'static str,
     tray: &'static str,
-    is_right: bool,
+    pub is_right: bool,
     /// From left to right
     pub buttons: Vec<&'static str>,
 }
@@ -1034,7 +1034,7 @@ impl Window {
         )
     }
 
-    fn draw_dots<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {
+    pub fn draw_dots<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {
         let buttons = &group.buttons;
         let is_open = self.usage.is_open;
         // It slides out from behind the dots.

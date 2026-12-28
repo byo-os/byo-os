@@ -34,6 +34,12 @@ fn slide(key: &str, state: &ControlState) -> Option<f64> {
         "End" => max,
         _ => return None,
     };
+    // It isn't always one of the steps, so nobody would come by it.
+    let is_between = |mark: &f64| (now < *mark && *mark < new) || (new < *mark && *mark < now);
+    let is_step = !matches!(key, "Home" | "End");
+    if let Some(mark) = state.slider_mark().filter(|m| is_step && is_between(m)) {
+        return Some(mark);
+    }
     Some(state.snap_slider_value(new))
 }
 

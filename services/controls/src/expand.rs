@@ -327,6 +327,7 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     let value_class = format!("text-sm {}", label_skins(state.disabled));
     let name = spoken(state);
     let ticks = slider_ticks(state);
+    let mark = state.slider_mark_pct();
     // What is around it is its outline, so that it can have any shape.
     let face = "absolute left-px right-px top-px bottom-px flex flex-row items-start \
                 justify-center skin-slider-face";
@@ -357,6 +358,11 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                         class={slider_fill_class(state)}
                         width={format!("{length:.1}%")}
                         if let Some((from, _)) = filled { left={format!("{from:.1}%")} }
+                    if let Some(mark) = mark {
+                        +view {format!("{id}-mark")}
+                            class="absolute pointer-events-none skin-slider-mark"
+                            left={format!("{mark:.1}%")}
+                    }
                     +view {format!("{id}-knob")}
                         class="absolute pointer-events-none skin-slider-knob"
                         left={format!("{pct:.1}%")}
@@ -1443,6 +1449,21 @@ mod tests {
         let out = expand_to_string(|em| expand_slider(em, &state));
         assert!(out.contains("content=75"));
         assert!(out.contains("width=75.0%"));
+    }
+
+    #[test]
+    fn slider_shows_its_mark() {
+        let all = [("max", "4"), ("value", "1"), ("mark", "3")];
+        let state = ControlState::new(ControlKind::Slider, "app:s", &make_props(&all));
+        let out = expand_to_string(|em| expand_slider(em, &state));
+        let mark = out.lines().find(|l| l.contains("app_-s-mark")).unwrap();
+        assert!(
+            mark.contains("skin-slider-mark") && mark.contains("left=75.0%"),
+            "{mark}"
+        );
+        let state = ControlState::new(ControlKind::Slider, "app:s", &make_props(&all[..2]));
+        let out = expand_to_string(|em| expand_slider(em, &state));
+        assert!(!out.contains("-mark"), "{out}");
     }
 
     #[test]

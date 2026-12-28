@@ -1,6 +1,7 @@
 //! What is known about someone, and what a form about them has in it.
 
 use byo::Prop;
+use byo_kit::letters::letter;
 use byo_kit::out::val;
 use byo_kit::props::{get, has};
 use byo_kit::uri::{decode, encode};
@@ -70,15 +71,6 @@ pub enum Row {
     Person(usize),
     /// Those who are probably the same: which of the sets it is, and how many are in it
     Same(usize, usize),
-}
-
-/// The letter that someone is below
-fn letter(sort: &str) -> String {
-    let first = byo_kit::find::simplify(sort.trim()).chars().next();
-    match first.filter(|c| c.is_alphabetic()) {
-        Some(letter) => letter.to_uppercase().collect(),
-        None => "#".to_owned(),
-    }
 }
 
 /// Everyone who `is_shown`, with a heading for each letter if there is one

@@ -22,6 +22,7 @@ the items that can be seen, or soon will be.
 | `selected` | both | what is selected, see below. Counts only when it changes |
 | `draggable` | both | `!dragstart` tells the app if someone drags an item |
 | `swipe`, `swipe-start` | `list-view` | buttons that come out if someone [swipes a row](#swiping-rows). An item can have its own |
+| `sections`, `letters`, `headings` | both | where [letters](#letters-at-the-side) begin, and whether they are at the side |
 | `tap=open` | both | on a phone, a tap also sends `!open`, as nobody double-clicks there |
 | `refreshes`, `refreshing` | both | [pull to refresh](CONTROLS.md#pull-to-refresh) |
 | `events` | both | `"focus, blur"` for those. All others come anyway |
@@ -121,6 +122,44 @@ What is above such a list, such as a field to search in it, belongs into a view 
 `split::search_row`. It is as high as a toolbar then, which it is next to, and its edges are those of the list, in all themes.
 With another column at its left, it is `search_row_beside`.
 
+## Letters at the side
+
+A list in alphabetical order can have its letters at its right edge, as on an iPhone. A finger or the pointer that goes along them gets to
+each one at once. The app only says where they begin, so this works for lists of any length, also for a `grid-view`:
+
+```
++list-view people count=240 item-height=44 sections="0 #
+2 A
+31 B
+31 C
+58 D"
+```
+
+Each line has the index of an item, and what is shown, which is a letter or another short sign of any script. They are in the order of the list.
+One that begins where the next does has no entries, and goes to that. One can also begin at `count`, which is the end. If the list has
+headings as items, that is where they are, and with the flag `headings`, keys that move the selection go past them.
+
+| `letters` | |
+|---|---|
+| `auto` | On a phone, and elsewhere once a finger has pressed something in the list. The default |
+| `always` | Also for the mouse. For long lists that people mostly look through, such as all apps |
+| `never` | Not at all |
+
+On a Mac, lists don't have this, as one can type there. So `auto` leaves it out with a mouse, where the scroll bar does the same.
+
+They are only there if there are at least two, and if the list is longer than what one sees. Tables don't have them. The items get narrower by 20 pixels then, so neither
+the scroll bar nor the buttons of a [swiped row](#swiping-rows) are below the letters. If there isn't enough space for all, there are dots
+for some, which one can still get to. A finger covers what it is on, so the letter is also shown larger next to it. The app hears nothing of
+it but `!range`, and nothing is selected.
+
+With `sections`, ⌥↓ and ⌥↑ select the first one of the next letter that has entries, or go back, whether one sees the letters or not. While someone searches, leave
+`sections` out, as the order is another one then.
+
+In Rust, `byo_kit::letters` makes the prop: `letters::sections(names)` from the names of all items in their order, or `letters::Sections` if some
+items are headings. `letters::letter(name)` is the letter that a name is below, without accents, and `#` for all that begin with something else.
+If any name begins with a Latin letter, all from A to Z are there. Of other scripts, there are those that names begin with. In Korean, that
+is the consonant.
+
 ## Swiping rows
 
 A row can have up to three buttons at each side, which come out if someone moves it: with a finger, with two fingers on a touchpad, and on a phone also
@@ -173,7 +212,7 @@ back. `.reveal files index=7` only scrolls. `.focus files` works as for views.
 ## Input
 
 Click, Shift+click and Ctrl+click, arrows, Home, End, Page Up and Down, all with Shift,
-Ctrl+A and Enter. “Select All” in the [Edit menu](../DESKTOP.md#edit-and-window) works, too. A press next to the items selects nothing. Another button than the first
+Ctrl+A and Enter, and ⌥↑ and ⌥↓ with [`sections`](#letters-at-the-side). “Select All” in the [Edit menu](../DESKTOP.md#edit-and-window) works, too. A press next to the items selects nothing. Another button than the first
 one selects the item only if it isn't yet, so a menu can be for all of them; it isn't handled,
 so an app gets it if it listens on the item's content or on something around the list. The same
 goes for keys that mean nothing to a list, such as letters or, in a tree, left and right.
