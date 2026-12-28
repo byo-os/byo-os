@@ -275,10 +275,7 @@ impl App {
                 text,
                 shows_more: false,
             };
-            self.page(|page| {
-                consent.draw(page);
-                page.focus(crate::consent::BODY, "");
-            });
+            self.page(|page| consent.ask(page, true));
             self.consent = Some(consent);
             return;
         }
@@ -302,7 +299,7 @@ impl App {
         let Some(consent) = self.consent.take() else {
             return;
         };
-        self.page(|page| page.remove("app-window", crate::consent::SHEET));
+        self.page(|page| page.remove("app-window", byo_kit::consent::SHEET));
         if agrees {
             let who = consent.who;
             self.settings.set(who.setting(), who.host(), &self.out);

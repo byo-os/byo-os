@@ -805,10 +805,7 @@ impl App {
             ("note", "close") => self.page(|page| page.remove("notification", "note")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => {
                 let place = match self.shown.is_empty() || !self.is_seen(Place::Grid) {
@@ -913,10 +910,7 @@ impl App {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             return self.act(name, seat);
         }
         match get(props, "key").unwrap_or_default() {

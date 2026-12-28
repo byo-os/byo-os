@@ -163,31 +163,15 @@ fn is_checked(manager: &Manager, name: &str) -> Option<bool> {
 }
 
 pub fn menus(manager: &Manager) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    if *name == "cores" {
-                        props.extend(cores_item(manager.performance.each_core));
-                    } else if let Some(is_on) = is_checked(manager, name) {
-                        props.push(val("type", "radio"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    flag_if(&mut props, "disabled", !is_possible(manager, name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        if name == "cores" {
+            item.props.extend(cores_item(manager.performance.each_core));
+        } else if let Some(is_on) = is_checked(manager, name) {
+            item.choose(is_on);
+        }
+        item.disable(!is_possible(manager, name));
+    })
 }
 
 pub fn bar(manager: &Manager) -> Vec<Part> {

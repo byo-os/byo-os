@@ -1044,37 +1044,23 @@ fn mark(reminders: &Reminders, name: &str) -> Option<(&'static str, bool)> {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(reminders: &Reminders, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    for (i, (name, label, keys)) in items.iter().enumerate() {
-        if *name == "-" {
-            let line = [val("type", "separator")];
-            page.put("menu-item", &format!("line-{start}-{title}-{i}"), &line);
-            continue;
+    byo_kit::menus::items(page, start, title, items, |item| {
+        let of = item.name;
+        item.disable(!can(reminders, of));
+        if let Some((kind, is_on)) = mark(reminders, of) {
+            item.mark(kind, is_on);
         }
-        let id = format!("{start}-{name}");
-        let mut props = vec![val("label", *label)];
-        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-        props.extend(byo_kit::bar::standard(title, name));
-        flag_if(&mut props, "disabled", !can(reminders, name));
-        if let Some((kind, is_on)) = mark(reminders, name) {
-            props.push(val("type", kind));
-            flag_if(&mut props, "checked", is_on);
-        }
-        let inside = choices(reminders, name);
-        if inside.is_empty() {
-            page.put("menu-item", &id, &props);
-            continue;
-        }
-        page.put_with("menu-item", &id, &props, |page| {
-            for (name, label, is_on) in inside {
-                let mut props = vec![val("label", label)];
-                if let Some(is_on) = is_on {
-                    props.push(val("type", "radio"));
-                    flag_if(&mut props, "checked", is_on);
-                }
-                page.put("menu-item", &format!("{id}-{name}"), &props);
+        let inside = choices(reminders, of).into_iter();
+        let inside = inside.map(|(name, label, is_on)| {
+            let mut props = vec![val("label", label)];
+            if let Some(is_on) = is_on {
+                props.push(val("type", "radio"));
+                flag_if(&mut props, "checked", is_on);
             }
+            (format!("{start}-{of}-{name}"), props)
         });
-    }
+        item.inside = inside.collect();
+    });
 }
 
 /// What is in the menu of an item, with marks

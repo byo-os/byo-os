@@ -4,18 +4,10 @@
 //! answered, for each of the two servers by itself. `byo-weather` checks that again. The answer is only for
 //! the computer that was named in the question.
 
-use byo_kit::out::{flag, val};
+use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
 
 use super::APP;
-
-pub const SHEET: &str = "consent";
-pub const BODY: &str = "consent-body";
-pub const YES: &str = "consent-yes";
-pub const NO: &str = "consent-no";
-pub const MORE: &str = "consent-more";
-
-const WIDTH: usize = 420;
 
 /// What would be sent now
 #[derive(Debug, Clone, PartialEq)]
@@ -90,70 +82,27 @@ impl Consent {
         }
     }
 
-    fn height(&self) -> usize {
-        // About as many letters fit into a line.
-        let lines = |text: &str, most: usize| text.chars().count().div_ceil(most);
-        let more = match self.shows_more {
-            true => 8 + 16 * lines(self.more(), 56),
-            false => 0,
+    fn yes(&self) -> &'static str {
+        match self.about {
+            About::Search(_) => "Search",
+            About::Forecast(_) => "Get Forecast",
+        }
+    }
+
+    /// Show it, or show it again.
+    pub fn ask(&self, page: &mut Page, is_new: bool) {
+        let question = Question {
+            app: APP,
+            title: self.title(),
+            text: &self.text(),
+            more: self.more(),
+            shows_more: self.shows_more,
+            yes: self.yes(),
         };
-        148 + 20 * lines(&self.text(), 50) + more
-    }
-
-    pub fn draw(&self, page: &mut Page) {
-        let window = [
-            val("title", self.title()),
-            val("app-id", APP),
-            val("parent", "w"),
-            val("width", WIDTH.to_string()),
-            val("height", self.height().to_string()),
-            flag("fixed"),
-            flag("sheet"),
-            flag("modal"),
-        ];
-        let class = byo_kit::page::SHEET;
-        let body = [
-            val("class", class),
-            val("events", "keydown"),
-            flag("focusable"),
-            // Another program can't answer for them.
-            flag("only-people"),
-        ];
-        page.put_with("app-window", SHEET, &window, |page| {
-            page.put_with("view", BODY, &body, |page| {
-                let class = byo_kit::page::SHEET_TITLE;
-                page.text("consent-title", self.title(), class);
-                page.text("consent-text", &self.text(), "text-sm text-fg w-full");
-                let class = "text-xs text-fg-muted w-full";
-                let once = "You’re only asked once. You can change this in Settings.";
-                page.text("consent-once", once, class);
-                if self.shows_more {
-                    page.text("consent-all", self.more(), class);
-                }
-                page.view("consent-space", "flex-1", |_| ());
-                self.buttons(page);
-            });
-        });
-    }
-
-    fn buttons(&self, page: &mut Page) {
-        let class = "w-full shrink-0 flex-row items-center gap-buttons";
-        page.view("consent-row", class, |page| {
-            let label = match self.shows_more {
-                true => "Show Less",
-                false => "Show Details",
-            };
-            let props = [val("label", label), val("variant", "ghost")];
-            page.put("button", MORE, &props);
-            page.view("consent-between", "flex-1", |_| ());
-            page.put("button", NO, &[val("label", "Cancel")]);
-            let label = match self.about {
-                About::Search(_) => "Search",
-                About::Forecast(_) => "Get Forecast",
-            };
-            let props = [val("label", label), val("variant", "primary")];
-            page.put("button", YES, &props);
-        });
+        match is_new {
+            true => question.open(page, ""),
+            false => question.draw(page),
+        }
     }
 }
 
@@ -178,7 +127,7 @@ mod tests {
             "{text}"
         );
         assert!(text.contains("a server of the OpenStreetMap Foundation"));
-        let mut forecast = of("api.met.no", About::Forecast("Lisboa".into()));
+        let forecast = of("api.met.no", About::Forecast("Lisboa".into()));
         let text = forecast.text();
         assert!(text.contains("to about a kilometer"), "{text}");
         assert!(
@@ -186,9 +135,6 @@ mod tests {
             "{text}"
         );
         assert_eq!(forecast.what(), "forecast");
-        let low = forecast.height();
-        forecast.shows_more = true;
-        assert!(forecast.height() > low);
         let text = of("weather.example.org", About::Forecast("Lisboa".into())).text();
         assert!(
             text.contains("sent to weather.example.org. Nothing"),

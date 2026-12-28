@@ -25,6 +25,7 @@ use byo_kit::weather::{SERVICE, Weather};
 use jiff::Zoned;
 use jiff::civil::{Date, DateTime};
 
+use byo_kit::consent as question;
 use consent::{About, Consent};
 
 const APP: &str = "org.byo.Weather";
@@ -419,7 +420,7 @@ impl App {
 
     fn close_consent(&mut self) {
         if self.consent.take().is_some() {
-            self.page(|page| page.remove("app-window", consent::SHEET));
+            self.page(|page| page.remove("app-window", question::SHEET));
         }
     }
 
@@ -439,10 +440,7 @@ impl App {
         if self.is_allowed(consent.what()) {
             return self.send(consent.about);
         }
-        self.page(|page| {
-            consent.draw(page);
-            page.focus(consent::BODY, "");
-        });
+        self.page(|page| consent.ask(page, true));
         self.consent = Some(consent);
     }
 
@@ -491,28 +489,21 @@ impl App {
     }
 
     fn consent_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
-        match (id, kind) {
-            (consent::YES, "press") => self.agree(),
-            (consent::NO, "press") | (consent::SHEET, "close") => self.refuse(),
-            (consent::MORE, "press") => {
-                if let Some(consent) = &mut self.consent {
+        if (id, kind) == (question::SHEET, "configure") {
+            self.page(|page| page.resize(id, props));
+            return true;
+        }
+        match question::answer(kind, id, props) {
+            Some(question::Answer::Yes) => self.agree(),
+            Some(question::Answer::No) => self.refuse(),
+            Some(question::Answer::More) => {
+                if let Some(mut consent) = self.consent.take() {
                     consent.shows_more = !consent.shows_more;
-                    let consent = consent.clone();
-                    self.page(|page| consent.draw(page));
+                    self.page(|page| consent.ask(page, false));
+                    self.consent = Some(consent);
                 }
             }
-            (consent::SHEET, "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", consent::SHEET, &size));
-                }
-            }
-            // Enter does nothing here, as it was just pressed for the search.
-            (consent::BODY, "keydown") => match get(props, "key") {
-                Some("Escape") => self.refuse(),
-                _ => return false,
-            },
-            _ => return false,
+            None => return false,
         }
         true
     }
@@ -758,7 +749,7 @@ impl App {
             Heard::Nothing => {}
             Heard::Window | Heard::Changed { .. } => return true,
         }
-        if id.starts_with(consent::SHEET) {
+        if id.starts_with(question::SHEET) {
             return self.consent_event(kind, id, props);
         }
         match (id, kind) {
@@ -779,10 +770,7 @@ impl App {
             ("w", "configure") => {
                 byo_kit::device::configured("w", props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => self.focus(seat),
             ("body", "keydown") => return self.key(props, seat),
@@ -905,12 +893,9 @@ impl App {
             self.draw();
             return true;
         }
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             // In a field, these are about its text.
-            let is_about_text = is_in_field && matches!(*name, "delete" | "undo" | "redo");
+            let is_about_text = is_in_field && matches!(name, "delete" | "undo" | "redo");
             return !is_about_text && self.act(name, seat);
         }
         let is_pressed = |n: &usize| byo_kit::keys::is_shortcut(&format!("Ctrl+{n}"), props);

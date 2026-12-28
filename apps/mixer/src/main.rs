@@ -17,7 +17,6 @@ use std::time::{Duration, Instant};
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::context;
-use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -576,9 +575,7 @@ impl App {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found = items.find(|(_, _, keys)| !keys.is_empty() && is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             return self.act(name, seat);
         }
         let mods = ["mod-ctrl", "mod-alt", "mod-meta"];
@@ -631,10 +628,7 @@ impl App {
             }
             ("w", "configure") => {
                 self.is_full = get(props, "mode") == Some("fullscreen");
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
                 true
             }
             ("w", "activate") => {

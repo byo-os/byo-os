@@ -17,10 +17,11 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
-use byo::mime::{self, TEXT};
+use byo::mime;
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
 use byo_kit::component::{self, Installer};
+use byo_kit::copied::Copied;
 use byo_kit::find::simplify;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -130,7 +131,7 @@ struct App {
     /// Those that were complete, or not, when they were last heard of
     done: HashMap<String, bool>,
     notes: HashSet<String>,
-    copied: Option<(String, String)>,
+    copied: Copied,
     opener: Option<String>,
     dropping: HashMap<u64, String>,
     next: u64,
@@ -202,7 +203,7 @@ impl App {
             tasks: BTreeMap::new(),
             done: HashMap::new(),
             notes: HashSet::new(),
-            copied: None,
+            copied: Copied::default(),
             opener: None,
             dropping: HashMap::new(),
             next: 0,
@@ -634,17 +635,9 @@ impl App {
         if text.is_empty() {
             return;
         }
-        self.next += 1;
-        let id = format!("copy{}", self.next);
-        let mut props = vec![val("types", TEXT)];
-        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        let old = self.copied.replace((id.clone(), text));
-        self.page(|page| {
-            page.put("clipboard", &id, &props);
-            if let Some((old, _)) = old {
-                page.remove("clipboard", &old);
-            }
-        });
+        let mut page = Page::new(());
+        self.copied.put(&mut page, text, seat);
+        page.send(&self.out);
     }
 
     /// Where it is on the disk: its folder or its only file
@@ -817,13 +810,11 @@ impl App {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
+        let found = byo_kit::menus::pressed(&draw::MENUS, props);
         let is_in_field = get(props, "target").is_some_and(|t| t != "body" && t != "list");
-        if let Some((name, ..)) = found {
+        if let Some(name) = found {
             // It deletes text there.
-            let is_text = is_in_field && *name == "remove";
+            let is_text = is_in_field && name == "remove";
             return !is_text && self.act(name, seat);
         }
         match get(props, "key").unwrap_or_default() {
@@ -877,10 +868,7 @@ impl App {
             }
             ("w", "close") => self.close(),
             ("w" | "sheet", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
             }
             ("w", "activate") => self.page(|page| page.focus("list", seat)),
             ("sheet", "close") => self.cancel_sheet(),
@@ -1042,15 +1030,14 @@ impl App {
     fn command(&mut self, command: Command) {
         match command {
             Command::Request {
-                kind, seq, targets, ..
+                kind,
+                seq,
+                targets,
+                props,
             } => {
                 let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
-                let target = target.split_once(':').map_or(&*target, |(_, id)| id);
-                let copied = self.copied.as_ref().filter(|(id, _)| id == target);
-                let answer = match (kind.as_str(), copied) {
-                    ("paste", Some((_, text))) => vec![val("type", TEXT), val("text", &**text)],
-                    _ => vec![val("error", "unhandled")],
-                };
+                let answer = self.copied.answer(kind.as_str(), &target, &props);
+                let answer = answer.unwrap_or_else(|| vec![val("error", "unhandled")]);
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));
             }

@@ -7,7 +7,7 @@ use byo_kit::dictionary::{self, Installed, Size};
 use byo_kit::form::{self, Moves};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
-use byo_kit::{bar, share, split};
+use byo_kit::{share, split};
 
 use super::{APP, Found, Lexicon, Place};
 
@@ -397,28 +397,12 @@ pub fn ask_to_remove(name: &str, page: &mut Page) {
 }
 
 fn menus(lexicon: &Lexicon) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(bar::standard(title, name));
-                    flag_if(&mut props, "disabled", !can(lexicon, name));
-                    if *name == "dictionaries" {
-                        props.push(val("type", "checkbox"));
-                        let is_on = lexicon.place == Place::Dictionaries;
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.disable(!can(lexicon, name));
+        if name == "dictionaries" {
+            let is_on = lexicon.place == Place::Dictionaries;
+            item.check(is_on);
+        }
+    })
 }

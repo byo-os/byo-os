@@ -899,9 +899,7 @@ impl Mail {
             };
             return self.composer_act(number, name, seat);
         }
-        let mut items = letter::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        found.is_some_and(|(name, ..)| self.composer_act(number, name, seat))
+        let found = byo_kit::menus::pressed(&letter::MENUS, props);
+        found.is_some_and(|name| self.composer_act(number, name, seat))
     }
 }

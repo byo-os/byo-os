@@ -10,6 +10,7 @@ use std::sync::mpsc;
 
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::copied::Copied;
 use byo_kit::dictionary::{self, Article, Installed, word_of};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -19,8 +20,6 @@ use byo_kit::{component, form, share};
 use downloads::{Downloads, Said};
 
 const APP: &str = "org.byo.Dictionary";
-
-const TEXT: &str = "text/plain;charset=utf-8";
 
 /// How many words are in the list
 const WORDS: usize = 300;
@@ -97,7 +96,7 @@ struct Lexicon {
     /// What went wrong with one
     trouble: Option<String>,
     /// The `clipboard` object that we have made, and what is in it
-    copied: Option<(String, String)>,
+    copied: Copied,
     asked: HashMap<u64, Asked>,
     next: u64,
     bar: Parts,
@@ -134,7 +133,7 @@ impl Lexicon {
             has_side: false,
             removing: None,
             trouble: None,
-            copied: None,
+            copied: Copied::default(),
             asked: HashMap::new(),
             next: 0,
             bar: Parts::default(),
@@ -350,17 +349,9 @@ impl Lexicon {
         let Some(text) = self.article().map(|f| dictionary::plain(&f.articles)) else {
             return false;
         };
-        self.next += 1;
-        let id = format!("copy{}", self.next);
-        let mut props = vec![val("types", TEXT)];
-        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        let old = self.copied.replace((id.clone(), text));
-        self.page(|page| {
-            page.put("clipboard", &id, &props);
-            if let Some((old, _)) = old {
-                page.remove("clipboard", &old);
-            }
-        });
+        let mut page = Page::new(());
+        self.copied.put(&mut page, text, seat);
+        page.send(&self.out);
         true
     }
 
@@ -490,10 +481,7 @@ impl Lexicon {
             ("w", "close") => self.close(),
             ("w", "configure") => {
                 byo_kit::device::configured("w", props);
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => {
                 // On a phone, that brings up the keyboard, which would be on top of what someone reads.
@@ -569,11 +557,9 @@ impl Lexicon {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
+        let found = byo_kit::menus::pressed(&draw::MENUS, props);
         match found {
-            Some((name, ..)) => self.act(name, seat),
+            Some(name) => self.act(name, seat),
             None => false,
         }
     }
@@ -593,15 +579,14 @@ impl Lexicon {
                 return !(kind.as_str() == "quit" && id == "main") && self.is_open;
             }
             Command::Request {
-                kind, seq, targets, ..
+                kind,
+                seq,
+                targets,
+                props,
             } => {
                 let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
-                let target = target.rsplit(':').next().unwrap_or_default();
-                let copied = self.copied.as_ref().filter(|(id, _)| id == target);
-                let answer = match (kind.as_str(), copied) {
-                    ("paste", Some((_, text))) => vec![val("type", TEXT), val("text", &**text)],
-                    _ => vec![val("error", "unhandled")],
-                };
+                let answer = self.copied.answer(kind.as_str(), &target, &props);
+                let answer = answer.unwrap_or_else(|| vec![val("error", "unhandled")]);
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));
             }

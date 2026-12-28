@@ -36,6 +36,7 @@ use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
 use books::Books;
+use byo_kit::consent as question;
 use consent::{Consent, Who};
 use downloads::{Downloads, Loaded, State};
 use library::{Id, Library};
@@ -1090,44 +1091,37 @@ impl App {
     }
 
     fn consent_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
-        match (id, kind) {
-            (consent::YES, "press") => self.answer_consent(true),
-            (consent::NO, "press") | (consent::SHEET, "close") => self.answer_consent(false),
-            (consent::MORE, "press") => {
-                if let Some(consent) = &mut self.consent {
+        if (id, kind) == (question::SHEET, "configure") {
+            self.page(|page| page.resize(id, props));
+            return true;
+        }
+        match question::answer(kind, id, props) {
+            Some(question::Answer::Yes) => self.answer_consent(true),
+            Some(question::Answer::No) => self.answer_consent(false),
+            Some(question::Answer::More) => {
+                if let Some(mut consent) = self.consent.take() {
                     consent.shows_more = !consent.shows_more;
-                }
-                if let Some(consent) = &self.consent {
-                    self.page(|page| consent.draw(page));
+                    self.page(|page| consent.ask(page, false));
+                    self.consent = Some(consent);
                 }
             }
-            (consent::SHEET, "configure") => self.configure(consent::SHEET, props),
-            // Enter does nothing, as it was just pressed for the search.
-            (consent::BODY, "keydown") if get(props, "key") == Some("Escape") => {
-                self.answer_consent(false);
-            }
-            _ => return false,
+            None => return false,
         }
         true
     }
 
     fn configure(&self, window: &str, props: &[Prop]) {
-        if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-            let size = [val("width", width), val("height", height)];
-            self.page(|page| page.patch("app-window", window, &size));
-        }
+        self.page(|page| page.resize(window, props));
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
         let target = get(props, "target").unwrap_or_default();
         let target = target.rsplit(':').next().unwrap_or_default();
         let is_typing = draw::in_page(target).is_some_and(|(_, name)| name.starts_with("field-"));
-        let mut entries = menus::MENUS.iter().flat_map(|(_, entries)| entries.iter());
-        let found = entries
-            .find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        let found = byo_kit::menus::pressed(&menus::MENUS, props);
+        if let Some(name) = found {
             // In a field, these move the caret.
-            let is_about_text = is_typing && matches!(*name, "play" | "back" | "forward");
+            let is_about_text = is_typing && matches!(name, "play" | "back" | "forward");
             return !is_about_text && self.act(name, seat);
         }
         match get(props, "key") {

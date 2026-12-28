@@ -437,10 +437,7 @@ impl Map {
                 if id == "w" && device::configured("w", props) {
                     self.draw();
                 }
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
             }
             ("details", "close") => {
                 self.has_sheet = false;
@@ -568,11 +565,9 @@ impl Map {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
+        let found = byo_kit::menus::pressed(&draw::MENUS, props);
         match found {
-            Some((name, ..)) => self.act(name, seat),
+            Some(name) => self.act(name, seat),
             None => false,
         }
     }

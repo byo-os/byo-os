@@ -758,10 +758,7 @@ impl Book {
             ("main", "activate") => self.page(|page| page.message("activate", "w", &[])),
             ("main", "quit") | ("w", "close") => self.is_open = false,
             ("w", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => self.page(|page| page.focus(list, seat)),
             ("sure", "press") => {
@@ -938,14 +935,11 @@ impl Book {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             // They are about the text in a field.
             let fields = ["find", "own", "own-list", "find-glyph"];
             let is_in_field = get(props, "target").is_some_and(|t| fields.contains(&t));
-            let is_text = is_in_field && ["undo", "redo"].contains(name);
+            let is_text = is_in_field && ["undo", "redo"].contains(&name);
             return !is_text && self.act(name, seat);
         }
         let is_in_list = matches!(get(props, "target"), Some("list" | "grid"));

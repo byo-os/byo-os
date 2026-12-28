@@ -798,12 +798,10 @@ impl App {
         let target = get(props, "target").map(local).unwrap_or_default();
         // There, these are for the text.
         let is_in_field = target.starts_with("title-");
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, _, keys)) = found
-            && !(is_in_field
-                && (!keys.contains("Ctrl") || ["delete", "undo", "redo"].contains(name)))
+        let is_plain = !has(props, "mod-ctrl") && !has(props, "mod-meta");
+        let is_text = |name: &str| is_plain || ["delete", "undo", "redo"].contains(&name);
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props)
+            && !(is_in_field && is_text(name))
         {
             return self.act(name, seat);
         }
@@ -845,10 +843,7 @@ impl App {
                 if device::configured("w", props) {
                     self.draw();
                 }
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => self.page(|page| page.focus("body", seat)),
             ("body", "keydown") => return self.key(props, seat),

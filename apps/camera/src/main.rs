@@ -839,10 +839,7 @@ impl App {
     }
 
     fn key(&mut self, props: &[Prop]) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             return self.act(name, props);
         }
         match get(props, "key").unwrap_or_default() {
@@ -896,10 +893,7 @@ impl App {
             ("main", "quit") | ("w", "close") => self.close(),
             ("w", "configure") => {
                 let is_other = device::configured("w", props);
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
                 if is_other {
                     self.draw();
                 }

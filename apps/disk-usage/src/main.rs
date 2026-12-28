@@ -26,6 +26,7 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::alert::Alert;
+use byo_kit::copied::Copied;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -51,8 +52,6 @@ const EVERY: Duration = Duration::from_millis(400);
 const LONG: Duration = Duration::from_secs(3);
 /// So many pictures may wait for the compositor. If the window can't be seen, it reads none.
 const PICTURES: usize = 3;
-
-const TEXT: [&str; 2] = ["text/plain;charset=utf-8", "text/plain"];
 
 /// What of the results is shown
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -181,7 +180,7 @@ struct App {
     notice: String,
     /// What Quick Look shows
     looked: Option<PathBuf>,
-    copied: Option<(String, String)>,
+    copied: Copied,
     next: u64,
     drawn: Drawn,
 }
@@ -236,7 +235,7 @@ impl App {
             history: History::default(),
             notice: String::new(),
             looked: None,
-            copied: None,
+            copied: Copied::default(),
             next: 0,
             drawn: Drawn::default(),
         }
@@ -830,17 +829,9 @@ impl App {
             return;
         };
         let text = path.to_string_lossy().into_owned();
-        self.next += 1;
-        let id = format!("copy{}", self.next);
-        let mut props = vec![val("types", TEXT.join(", "))];
-        props.extend(seat_prop(seat));
-        let old = self.copied.replace((id.clone(), text));
-        self.page(|page| {
-            page.put("clipboard", &id, &props);
-            if let Some((old, _)) = old {
-                page.remove("clipboard", &old);
-            }
-        });
+        let mut page = Page::new(());
+        self.copied.put(&mut page, text, seat);
+        page.send(&self.out);
     }
 
     fn ask_for_folder(&self) {
@@ -1320,10 +1311,7 @@ impl App {
             }
             ("w" | "look", "configure") => {
                 let is_new = id == "w" && byo_kit::device::configured("w", props);
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
                 if is_new {
                     self.draw();
                 }
@@ -1401,16 +1389,8 @@ impl App {
     }
 
     fn answer(&mut self, kind: &str, targets: &str, props: &[Prop]) -> Vec<Prop> {
-        let target = targets.rsplit(':').next().unwrap_or_default();
-        let copied = self.copied.as_ref().filter(|(id, _)| id == target);
-        let wanted = get(props, "type").unwrap_or("*/*");
-        match (kind, copied) {
-            ("paste", Some((_, text))) => match byo::mime::choose(&TEXT, wanted) {
-                Some(kind) => vec![val("type", kind), val("text", &**text)],
-                None => vec![val("error", "no-such-type")],
-            },
-            _ => vec![val("error", "unhandled")],
-        }
+        let answer = self.copied.answer(kind, targets, props);
+        answer.unwrap_or_else(|| vec![val("error", "unhandled")])
     }
 
     /// Returns whether to go on.

@@ -330,7 +330,7 @@ fn menus_and_the_clipboard() {
     has_all(&out, &["+popup popup", "+menu-item pop-trash", "seat=c:s"]);
     let out = t.send("!activate 0 pop-copy !close 0 popup");
     has_all(&out, &["+clipboard copy", "-popup popup"]);
-    let id = t.app.copied.clone().unwrap().0;
+    let id = "copy1";
     let out = t.send(&format!("?paste 4 disk-usage:{id} type=text/plain"));
     has_all(&out, &[".paste 4 type=", "text/plain", "song.mp3"]);
     let out = t.send("+opener apps:opener !activate 1 pop-open !activate 2 pop-show");

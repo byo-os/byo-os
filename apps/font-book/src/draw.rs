@@ -1198,39 +1198,23 @@ fn about(details: &Details) -> Vec<Part> {
 }
 
 fn menus(book: &Book) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let is_disabled = book.details.as_ref().is_some_and(|d| d.is_disabled);
-                    let label = match (*name, is_disabled) {
-                        ("toggle", true) => "Enable",
-                        ("toggle", false) => "Disable",
-                        ("undo", _) if !book.undo.is_empty() => "Undo Move to Trash",
-                        ("redo", _) if !book.redo.is_empty() => "Redo Move to Trash",
-                        _ => *label,
-                    };
-                    let mut props = vec![val("label", label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    let standard = match *name {
-                        "remove" => "delete",
-                        name => name,
-                    };
-                    props.extend(byo_kit::bar::standard(title, standard));
-                    if matches!(*name, "list" | "grid") {
-                        props.push(val("type", "radio"));
-                        flag_if(&mut props, "checked", (*name == "grid") == book.is_grid);
-                    }
-                    flag_if(&mut props, "disabled", !is_possible(book, name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        let is_disabled = book.details.as_ref().is_some_and(|d| d.is_disabled);
+        item.label = match (name, is_disabled) {
+            ("toggle", true) => "Enable",
+            ("toggle", false) => "Disable",
+            ("undo", _) if !book.undo.is_empty() => "Undo Move to Trash",
+            ("redo", _) if !book.redo.is_empty() => "Redo Move to Trash",
+            _ => item.label,
+        };
+        item.standard = match name {
+            "remove" => "delete",
+            name => name,
+        };
+        if matches!(name, "list" | "grid") {
+            item.choose((name == "grid") == book.is_grid);
+        }
+        item.disable(!is_possible(book, name));
+    })
 }

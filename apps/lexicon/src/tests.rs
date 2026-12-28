@@ -177,7 +177,7 @@ fn copying() {
     t.define("dog", "hound");
     let out = t.send("!activate 0 menu-copy seat=c:s");
     check(&out, "+clipboard copy");
-    let id = t.lexicon.copied.clone().unwrap().0;
+    let id = "copy1";
     let out = t.send(&format!("?paste 7 lexicon:{id} ?paste 8 lexicon:other"));
     check(&out, ".paste 7 type=");
     check(&out, "about dog");

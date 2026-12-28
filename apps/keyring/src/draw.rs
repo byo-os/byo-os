@@ -741,32 +741,17 @@ fn menus(keyring: &Keyring) -> Vec<Part> {
         "open" => details.is_some_and(|d| !d.entry.url.is_empty()),
         _ => true,
     };
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let label = match (*name, is_possible(name)) {
-                        ("undo", true) => "Undo Delete",
-                        ("redo", true) => "Redo Delete",
-                        _ => *label,
-                    };
-                    let mut props = vec![val("label", label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    let standard = match *name {
-                        "copy-password" => "copy",
-                        name => name,
-                    };
-                    props.extend(byo_kit::bar::standard(title, standard));
-                    flag_if(&mut props, "disabled", !is_possible(name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.label = match (name, is_possible(name)) {
+            ("undo", true) => "Undo Delete",
+            ("redo", true) => "Redo Delete",
+            _ => item.label,
+        };
+        item.standard = match name {
+            "copy-password" => "copy",
+            name => name,
+        };
+        item.disable(!is_possible(name));
+    })
 }

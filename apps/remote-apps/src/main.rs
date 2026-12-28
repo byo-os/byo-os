@@ -563,10 +563,7 @@ impl App {
             ("main", "quit") | ("w", "close") => self.close(),
             ("w", "configure") => {
                 self.is_full = get(props, "mode") == Some("fullscreen");
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => self.page(|page| page.focus("computers", seat)),
             ("body", "resize") => {
@@ -632,9 +629,7 @@ impl App {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let is_it = |keys: &str| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props);
-        if let Some((name, ..)) = items.find(|(_, _, keys)| is_it(keys)) {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             return self.act(name, seat);
         }
         if get(props, "key") == Some("Escape") && self.is_narrow() && !self.is_choosing {

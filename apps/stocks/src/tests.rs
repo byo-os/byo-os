@@ -117,21 +117,21 @@ fn nothing_is_asked_before_a_yes() {
     has_all(
         &out,
         &[
-            "+app-window ask",
+            "+app-window consent",
             "only-people",
             "sent to api.coingecko.com",
         ],
     );
     assert!(t.asked().is_empty());
-    let out = t.send("!press 0 ask-no");
-    has_all(&out, &["-app-window ask", "Nothing was sent."]);
+    let out = t.send("!press 0 consent-no");
+    has_all(&out, &["-app-window consent", "Nothing was sent."]);
     assert!(t.asked().is_empty());
     // Enter again, with the same text
     let field = t.app.field;
     t.send(&format!(
         "!keydown 0 body key=Enter target=stocks:find-{field}"
     ));
-    let out = t.send("!press 1 ask-yes");
+    let out = t.send("!press 1 consent-yes");
     has_all(
         &out,
         &[".set preference-coingecko-allowed value=api.coingecko.com"],
@@ -264,12 +264,12 @@ fn currencies_are_found_here() {
         &out,
         &[
             "label=EUR/USD",
-            "+app-window ask",
+            "+app-window consent",
             "but not which currencies",
         ],
     );
     assert!(t.asked().is_empty());
-    t.send("!press 1 ask-yes");
+    t.send("!press 1 consent-yes");
     let asked = t.asked();
     assert_eq!(
         asked,
@@ -290,7 +290,7 @@ fn lists() {
     for (i, pair) in ["eur/usd", "eur/gbp"].into_iter().enumerate() {
         t.search(pair);
         t.send(&format!("!press {i} found-0"));
-        t.send(&format!("!press {i} ask-no"));
+        t.send(&format!("!press {i} consent-no"));
     }
     let symbols = |t: &Test| -> Vec<String> {
         let items = t.app.lists.items().iter();

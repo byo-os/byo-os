@@ -18,6 +18,7 @@ use std::time::{Duration, Instant};
 use byo::{Command, Prop};
 use byo_acp::news::{self, Head, Link, Login, News, Notice, State, Wish};
 use byo_acp::{agents, asks, compose, is_website, paths, pty, session, words};
+use byo_kit::copied::Copied;
 use byo_kit::diff;
 use byo_kit::out::{SharedOut, base64, flag, val};
 use byo_kit::page::Page;
@@ -32,7 +33,6 @@ use session::{Setting, Talk};
 
 const APP: &str = "org.byo.Agents";
 
-const TEXT: &str = "text/plain;charset=utf-8";
 const LIST: &str = "text/uri-list";
 
 /// It isn't drawn more often than that, however fast an agent writes.
@@ -285,8 +285,6 @@ struct App {
     terminals: BTreeMap<u64, Terminal>,
     /// What the terminal for signing in should show
     login_data: Vec<u8>,
-    /// For numbers of all of these
-    next: u64,
     current: Option<u64>,
     /// What is wrong with a form
     form_error: Option<(u64, String)>,
@@ -296,7 +294,7 @@ struct App {
     opener: Option<String>,
     /// What can be pasted, by the seat, with its types
     clips: HashMap<String, (String, String)>,
-    copied: Option<(String, String)>,
+    copied: Copied,
 
     is_open: bool,
     is_active: bool,
@@ -366,14 +364,13 @@ impl App {
             shared: Vec::new(),
             terminals: BTreeMap::new(),
             login_data: Vec::new(),
-            next: 0,
             current: None,
             form_error: None,
             asked: HashMap::new(),
             seq: 0,
             opener: None,
             clips: HashMap::new(),
-            copied: None,
+            copied: Copied::default(),
             is_open: false,
             is_active: false,
             is_minimized: false,
@@ -1220,17 +1217,9 @@ impl App {
             return;
         }
         self.clips.remove(seat);
-        self.next += 1;
-        let id = format!("copy{}", self.next);
-        let mut props = vec![val("types", TEXT)];
-        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        let old = self.copied.replace((id.clone(), text));
-        self.page(|page| {
-            page.put("clipboard", &id, &props);
-            if let Some((old, _)) = old {
-                page.remove("clipboard", &old);
-            }
-        });
+        let mut page = Page::new(());
+        self.copied.put(&mut page, text, seat);
+        page.send(&self.out);
     }
 
     /// A picture or files that were copied elsewhere
@@ -1579,10 +1568,7 @@ impl App {
                 self.is_active = has(props, "active");
                 self.is_minimized = has(props, "minimized");
                 self.look();
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             // On a phone, that would bring up the keyboard, although someone may only want to read.
             ("w", "activate") if byo_kit::device::is_phone("w") => {
@@ -1591,10 +1577,7 @@ impl App {
             ("w", "activate") => self.focus(seat),
             ("sheet", "close") => self.close_sheet(),
             ("sheet", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "sheet", &size));
-                }
+                self.page(|page| page.resize("sheet", props));
             }
             ("sheet-body", "keydown") => return self.sheet_key(props, seat),
             ("body", "keydown") => return self.key(props, seat),
@@ -1916,9 +1899,7 @@ impl App {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let is_it = |keys: &str| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props);
-        if let Some((name, ..)) = items.find(|(_, _, keys)| is_it(keys)) {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             return self.act(name, seat);
         }
         match get(props, "key").unwrap_or_default() {
@@ -1936,17 +1917,14 @@ impl App {
         match command {
             Command::Response { seq, props, .. } => self.responded(seq, &props),
             Command::Request {
-                kind, seq, targets, ..
+                kind,
+                seq,
+                targets,
+                props,
             } => {
-                let target = targets.first().map_or("", |t| t.as_ref());
-                let target = target.rsplit(':').next().unwrap_or_default();
-                let text = self.copied.as_ref().filter(|(id, _)| id == target);
-                let answer = match text {
-                    Some((_, text)) if kind.as_str() == "paste" => {
-                        vec![val("type", TEXT), val("text", &**text)]
-                    }
-                    _ => vec![val("error", "unhandled")],
-                };
+                let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                let answer = self.copied.answer(kind.as_str(), &target, &props);
+                let answer = answer.unwrap_or_else(|| vec![val("error", "unhandled")]);
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));
             }
@@ -1989,9 +1967,9 @@ impl App {
         let types = get(props, "types").unwrap_or_default().to_owned();
         self.clips.insert(seat, (id.to_owned(), types));
         // There is only one at a time.
-        if let Some((old, _)) = self.copied.take() {
-            self.page(|page| page.remove("clipboard", &old));
-        }
+        let mut page = Page::new(());
+        self.copied.drop(&mut page);
+        page.send(&self.out);
     }
 
     fn input(&mut self, input: Input) {

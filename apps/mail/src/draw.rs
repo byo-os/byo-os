@@ -1260,47 +1260,31 @@ fn mark(mail: &Mail, name: &str) -> Option<bool> {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(mail: &Mail, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    for (i, (name, label, keys)) in items.iter().enumerate() {
-        if *name == "-" {
-            let line = [val("type", "separator")];
-            page.put("menu-item", &format!("line-{start}-{title}-{i}"), &line);
-            continue;
+    byo_kit::menus::items(page, start, title, items, |item| {
+        if let Some(is_on) = mark(mail, item.name) {
+            item.check(is_on);
         }
-        let id = format!("{start}-{name}");
-        let mut props = vec![val("label", *label)];
-        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-        props.extend(byo_kit::bar::standard(title, name));
-        if let Some(is_on) = mark(mail, name) {
-            props.push(val("type", "checkbox"));
-            flag_if(&mut props, "checked", is_on);
-        }
-        let is_possible = can(mail, name);
-        flag_if(&mut props, "disabled", !is_possible);
-        let inside: Vec<(String, String)> = match *name {
+        let is_possible = can(mail, item.name);
+        item.disable(!is_possible);
+        match item.name {
             "to" if is_possible => {
                 let label = |f: &Folder| format!("{}{}", "    ".repeat(f.depth.min(6)), f.label);
                 let targets = mail.targets().into_iter().enumerate();
-                targets
-                    .map(|(i, f)| (format!("{start}-to-{i}"), label(f)))
-                    .collect()
+                let targets =
+                    targets.map(|(i, f)| (format!("{start}-to-{i}"), vec![val("label", label(f))]));
+                item.inside = targets.collect();
             }
             "accounts" => {
                 let all = mail.accounts.iter().enumerate();
-                all.map(|(i, a)| (format!("{start}-account-{i}"), format!("{}…", a.label)))
-                    .collect()
+                let all = all.map(|(i, a)| {
+                    let label = val("label", format!("{}…", a.label));
+                    (format!("{start}-account-{i}"), vec![label])
+                });
+                item.inside = all.collect();
             }
-            _ => Vec::new(),
-        };
-        if inside.is_empty() {
-            page.put("menu-item", &id, &props);
-            continue;
+            _ => {}
         }
-        page.put_with("menu-item", &id, &props, |page| {
-            for (id, label) in &inside {
-                page.put("menu-item", id, &[val("label", &**label)]);
-            }
-        });
-    }
+    });
 }
 
 fn titles(mail: &Mail) -> Vec<Part> {

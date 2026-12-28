@@ -605,28 +605,17 @@ fn menus(app: &App) -> Vec<Part> {
         "details" => Some(app.has_details),
         _ => None,
     };
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    if let Some(is_on) = checked(name) {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    flag_if(&mut props, "disabled", !is_possible(app, name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        if let Some(is_on) = checked(name) {
+            item.check(is_on);
+        }
+        if name == "find" {
+            // It is about files.
+            item.standard = "";
+        }
+        item.disable(!is_possible(app, name));
+    })
 }
 
 // -- The picture ---------------------------------------------------------------------------------

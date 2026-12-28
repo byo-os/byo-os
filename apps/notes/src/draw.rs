@@ -818,38 +818,25 @@ fn mark_with(props: &mut Vec<Prop>, mark: Option<(&'static str, bool)>) {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(notes: &Notes, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    for (i, (name, label, keys)) in items.iter().enumerate() {
-        if *name == "-" {
-            let line = [val("type", "separator")];
-            page.put("menu-item", &format!("line-{start}-{title}-{i}"), &line);
-            continue;
-        }
-        let id = format!("{start}-{name}");
-        let mut props = vec![val("label", *label)];
-        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-        props.extend(byo_kit::bar::standard(title, name));
-        flag_if(&mut props, "disabled", !can(notes, name));
-        let is_final = *name == "delete" && can(notes, "restore");
-        flag_if(&mut props, "danger", is_final);
-        mark_with(&mut props, is_on(notes, name));
-        if *name != "move" {
-            page.put("menu-item", &id, &props);
-            continue;
+    byo_kit::menus::items(page, start, title, items, |item| {
+        item.disable(!can(notes, item.name));
+        let is_final = item.name == "delete" && can(notes, "restore");
+        flag_if(&mut item.props, "danger", is_final);
+        mark_with(&mut item.props, is_on(notes, item.name));
+        if item.name != "move" {
+            return;
         }
         let open = notes.open.as_ref();
         let own = open.and_then(|o| notes.store.note(&o.path));
-        page.put_with("menu-item", &id, &props, |page| {
-            for (i, (folder, label)) in notes.targets().iter().enumerate() {
-                let mut props = vec![val("label", &**label)];
-                flag_if(
-                    &mut props,
-                    "disabled",
-                    own.is_none_or(|n| n.folder == *folder),
-                );
-                page.put("menu-item", &format!("{start}-to-{i}"), &props);
-            }
+        let targets = notes.targets().into_iter().enumerate();
+        let targets = targets.map(|(i, (folder, label))| {
+            let mut props = vec![val("label", &*label)];
+            let is_there = own.is_none_or(|n| n.folder == folder);
+            flag_if(&mut props, "disabled", is_there);
+            (format!("{start}-to-{i}"), props)
         });
-    }
+        item.inside = targets.collect();
+    });
 }
 
 fn titles(notes: &Notes) -> Vec<Part> {

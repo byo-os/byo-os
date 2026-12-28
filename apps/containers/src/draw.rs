@@ -1201,25 +1201,11 @@ pub fn label(app: &App, name: &str, usual: &'static str) -> &'static str {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, usual, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", label(app, name, usual))];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    flag_if(&mut props, "disabled", !app.can_do(name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.label = label(app, name, item.label);
+        item.disable(!app.can_do(name));
+    })
 }
 
 /// What the second button of the pointer opens, for what is chosen

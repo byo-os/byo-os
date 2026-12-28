@@ -13,7 +13,6 @@ use std::time::{Duration, Instant};
 use byo::{Command, Prop, mime};
 use byo_kit::device;
 use byo_kit::icons::Picture;
-use byo_kit::keys::is_shortcut;
 use byo_kit::out::{Image, SharedOut, base64, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has};
@@ -558,10 +557,9 @@ impl Meter {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found = items.find(|(_, _, keys)| !keys.is_empty() && is_shortcut(keys, props));
+        let found = byo_kit::menus::pressed(&draw::MENUS, props);
         match found {
-            Some((name, ..)) => self.act(name, seat),
+            Some(name) => self.act(name, seat),
             None => self.step(props),
         }
     }
@@ -578,10 +576,7 @@ impl Meter {
                     self.draw();
                 }
                 self.is_minimized = has(props, "minimized");
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") | ("body", "pointerdown") => {
                 self.page(|page| page.focus("body", seat));

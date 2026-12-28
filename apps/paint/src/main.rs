@@ -1458,9 +1458,7 @@ impl App {
     }
 
     fn key(&mut self, n: u64, props: &[Prop], seat: &str) -> bool {
-        let mut items = MENUS.iter().flat_map(|(_, items)| items.iter());
-        let is_it = |keys: &str| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props);
-        if let Some((name, ..)) = items.find(|(_, _, keys)| is_it(keys)) {
+        if let Some(name) = byo_kit::menus::pressed(&MENUS, props) {
             return self.act(n, name, seat);
         }
         if ["mod-ctrl", "mod-alt", "mod-meta"]
@@ -1736,10 +1734,7 @@ impl App {
         match (part, kind) {
             ("w", "configure") => {
                 window.is_full = get(props, "mode") == Some("fullscreen");
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
                 let is_narrow = of("width") > 0.0 && of("width") < draw::NARROW;
                 if let Some(window) = self.windows.get_mut(&n)
                     && window.is_narrow != is_narrow
@@ -1839,10 +1834,7 @@ impl App {
                 return self.act(n, name, seat);
             }
             ("size", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
             }
             ("size", _) => return self.size_event(n, rest, kind, props),
             ("ask", "press") => {

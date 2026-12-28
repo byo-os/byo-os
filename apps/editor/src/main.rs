@@ -1521,10 +1521,7 @@ impl Editor {
     }
 
     fn take_size(&self, id: &str, props: &[Prop]) {
-        if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-            let size = [val("width", width), val("height", height)];
-            self.page(|page| page.patch("app-window", id, &size));
-        }
+        self.page(|page| page.resize(id, props));
     }
 
     /// The text has changed.
@@ -1551,11 +1548,9 @@ impl Editor {
     }
 
     fn key(&mut self, n: u64, props: &[Prop], seat: &str) -> bool {
-        let mut items = MENUS.iter().flat_map(|(_, items)| items.iter());
-        let is_it = |keys: &str| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props);
-        let found = items.find(|(_, _, keys)| is_it(keys));
+        let found = byo_kit::menus::pressed(&MENUS, props);
         match found {
-            Some((name, ..)) => self.act(n, name, seat),
+            Some(name) => self.act(n, name, seat),
             None => false,
         }
     }

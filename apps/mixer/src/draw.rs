@@ -700,31 +700,16 @@ pub fn can(app: &App, name: &str) -> bool {
 }
 
 fn titles(app: &App) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let label = match *name {
-                        "full" if app.is_full => "Exit Full Screen",
-                        _ => label,
-                    };
-                    let mut props = vec![val("label", label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    if let Some(is_on) = is_on(app, name) {
-                        let is_mode = Mode::by_name(name).is_some();
-                        props.push(val("type", if is_mode { "radio" } else { "checkbox" }));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    flag_if(&mut props, "disabled", !can(app, name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.label = match name {
+            "full" if app.is_full => "Exit Full Screen",
+            _ => item.label,
+        };
+        if let Some(is_on) = is_on(app, name) {
+            let is_mode = Mode::by_name(name).is_some();
+            item.mark(if is_mode { "radio" } else { "checkbox" }, is_on);
+        }
+        item.disable(!can(app, name));
+    })
 }

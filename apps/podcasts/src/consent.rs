@@ -2,19 +2,11 @@
 //!
 //! Following a podcast needs no question, as people name its server themselves.
 
-use byo_kit::out::{flag, val};
+use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
 
 use crate::APP;
 use crate::online::{DIRECTORY, LIBRIVOX};
-
-pub const SHEET: &str = "consent";
-pub const BODY: &str = "consent-body";
-pub const YES: &str = "consent-yes";
-pub const NO: &str = "consent-no";
-pub const MORE: &str = "consent-more";
-
-const WIDTH: usize = 440;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Who {
@@ -84,65 +76,24 @@ impl Consent {
         }
     }
 
-    fn height(&self) -> usize {
-        // About as many letters fit into a line.
-        let lines = |text: &str, most: usize| text.chars().count().div_ceil(most);
-        let more = match self.shows_more {
-            true => 8 + 16 * lines(self.more(), 58),
-            false => 0,
+    fn yes(&self) -> &'static str {
+        "Search"
+    }
+
+    /// Show it, or show it again.
+    pub fn ask(&self, page: &mut Page, is_new: bool) {
+        let question = Question {
+            app: APP,
+            title: self.title(),
+            text: &self.text(),
+            more: self.more(),
+            shows_more: self.shows_more,
+            yes: self.yes(),
         };
-        148 + 20 * lines(&self.text(), 52) + more
-    }
-
-    pub fn draw(&self, page: &mut Page) {
-        let window = [
-            val("title", self.title()),
-            val("app-id", APP),
-            val("parent", "w"),
-            val("width", WIDTH.to_string()),
-            val("height", self.height().to_string()),
-            flag("fixed"),
-            flag("sheet"),
-            flag("modal"),
-        ];
-        let body = [
-            val("class", byo_kit::page::SHEET),
-            val("events", "keydown"),
-            flag("focusable"),
-            // Another program can't answer for them.
-            flag("only-people"),
-        ];
-        page.put_with("app-window", SHEET, &window, |page| {
-            page.put_with("view", BODY, &body, |page| {
-                let class = byo_kit::page::SHEET_TITLE;
-                page.text("consent-title", self.title(), class);
-                page.text("consent-text", &self.text(), "text-sm text-fg w-full");
-                let class = "text-xs text-fg-muted w-full";
-                let once = "You’re only asked once. You can change this in Settings.";
-                page.text("consent-once", once, class);
-                if self.shows_more {
-                    page.text("consent-all", self.more(), class);
-                }
-                page.view("consent-space", "flex-1", |_| ());
-                self.buttons(page);
-            });
-        });
-    }
-
-    fn buttons(&self, page: &mut Page) {
-        let class = "w-full shrink-0 flex-row items-center gap-buttons";
-        page.view("consent-row", class, |page| {
-            let label = match self.shows_more {
-                true => "Show Less",
-                false => "Show Details",
-            };
-            let props = [val("label", label), val("variant", "ghost")];
-            page.put("button", MORE, &props);
-            page.view("consent-between", "flex-1", |_| ());
-            page.put("button", NO, &[val("label", "Cancel")]);
-            let props = [val("label", "Search"), val("variant", "primary")];
-            page.put("button", YES, &props);
-        });
+        match is_new {
+            true => question.open(page, ""),
+            false => question.draw(page),
+        }
     }
 }
 
@@ -153,7 +104,7 @@ mod tests {
     #[test]
     fn what_it_says() {
         for who in [Who::Directory, Who::Librivox] {
-            let mut consent = Consent {
+            let consent = Consent {
                 who,
                 text: "history".into(),
                 shows_more: false,
@@ -161,9 +112,6 @@ mod tests {
             let text = consent.text();
             assert!(text.starts_with("Your search text “history” and your IP address"));
             assert!(text.contains(who.host()), "{text}");
-            let low = consent.height();
-            consent.shows_more = true;
-            assert!(consent.height() > low);
         }
     }
 }

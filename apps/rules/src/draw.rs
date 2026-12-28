@@ -1,6 +1,5 @@
 //! What the window looks like.
 
-use byo::Prop;
 use byo_kit::form;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{flag, val};
@@ -858,25 +857,10 @@ fn test(app: &App) -> Vec<Part> {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props: Vec<Prop> = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    flag_if(&mut props, "disabled", !app.can(name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.disable(!app.can(name));
+    })
 }
 
 /// Whether a process doesn't answer, as the orchestrator says

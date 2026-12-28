@@ -19,10 +19,11 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
-use byo::mime::{self, TEXT};
+use byo::mime;
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
 use byo_kit::component::{self, Installer};
+use byo_kit::copied::Copied;
 use byo_kit::out::{Image, SharedOut, clean, val};
 use byo_kit::page::{Page, Parts, cut};
 use byo_kit::props::{get, has, number};
@@ -240,7 +241,7 @@ struct App {
     /// Someone else has copied text, with the clipboard that has it.
     text_here: Option<String>,
     /// Text that we have copied
-    copied: Option<(String, String)>,
+    copied: Copied,
     /// A machine has copied text, with our clipboard for it.
     text_there: Option<(String, PathBuf)>,
     /// Those that want it
@@ -340,7 +341,7 @@ impl App {
             next_peek: now + PEEK,
             peek: None,
             text_here: None,
-            copied: None,
+            copied: Copied::default(),
             text_there: None,
             waiting: Vec::new(),
             pasting: HashMap::new(),
@@ -1419,27 +1420,16 @@ impl App {
         if text.is_empty() {
             return;
         }
-        self.next += 1;
-        let id = format!("copy{}", self.next);
-        let mut props = vec![val("types", TEXT)];
-        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        let old = self.copied.replace((id.clone(), text));
-        self.page(|page| {
-            page.put("clipboard", &id, &props);
-            if let Some((old, _)) = old {
-                page.remove("clipboard", &old);
-            }
-        });
+        let mut page = Page::new(());
+        self.copied.put(&mut page, text, seat);
+        page.send(&self.out);
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             let is_in_field = get(props, "target").is_some_and(|t| t.starts_with("set-"));
             // It deletes text there.
-            return !(is_in_field && *name == "trash") && self.act(name, seat);
+            return !(is_in_field && name == "trash") && self.act(name, seat);
         }
         match get(props, "key").unwrap_or_default() {
             "Escape" if self.is_full => self.toggle_full(),
@@ -1494,10 +1484,7 @@ impl App {
             }
             ("w", "close") => self.close(),
             ("w" | "sheet", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
                 let is_full = get(props, "mode") == Some("fullscreen");
                 if id == "w" && self.is_full != is_full {
                     self.is_full = is_full;
@@ -1719,12 +1706,10 @@ impl App {
     }
 
     fn requested(&mut self, kind: &str, seq: u64, target: &str) {
-        let copied = self.copied.as_ref().filter(|(id, _)| id == target);
-        let text = copied.map(|(_, text)| text.clone());
-        let answer = match (kind, text) {
-            ("paste", Some(text)) => vec![val("type", TEXT), val("text", text)],
-            ("paste", None) if self.ask_guest(seq, target) => return,
-            _ => vec![val("error", "unhandled")],
+        let answer = match self.copied.answer(kind, target, &[]) {
+            Some(answer) => answer,
+            None if kind == "paste" && self.ask_guest(seq, target) => return,
+            None => vec![val("error", "unhandled")],
         };
         self.out.batch(|em| em.response(kind, seq, &answer));
     }

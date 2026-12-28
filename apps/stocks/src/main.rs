@@ -30,6 +30,7 @@ use byo_kit::settings::{Heard, Settings};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
+use byo_kit::consent;
 use files::Key;
 use item::{Id, Item, Kind, Point, Quote, Range};
 use lists::Lists;
@@ -689,21 +690,14 @@ impl App {
 
     fn close_sheet(&mut self) {
         self.typed_key.clear();
-        if self.sheet.take().is_some() {
-            self.page(|page| page.remove("app-window", sheets::SHEET));
+        if let Some(sheet) = self.sheet.take() {
+            self.page(|page| page.remove("app-window", sheet.window()));
         }
     }
 
     fn open_sheet(&mut self, sheet: Sheet, seat: &str) {
         self.close_sheet();
-        let focused = match sheet {
-            Sheet::Key { .. } => sheets::FIELD,
-            Sheet::Consent { .. } => sheets::BODY,
-        };
-        self.page(|page| {
-            sheet.draw(page);
-            page.focus(focused, seat);
-        });
+        self.page(|page| sheet.open(page, seat));
         self.sheet = Some(sheet);
     }
 
@@ -769,14 +763,6 @@ impl App {
             (sheets::NO, "press") | (sheets::SHEET, "close") => self.refuse(),
             (sheets::GET, "press") => self.open(sheets::KEYS),
             (sheets::REMOVE, "press") => self.set_key(""),
-            (sheets::MORE, "press") => {
-                if let Some(Sheet::Consent { shows_more, .. }) = &mut self.sheet {
-                    *shows_more = !*shows_more;
-                }
-                if let Some(sheet) = self.sheet.clone() {
-                    self.page(|page| sheet.draw(page));
-                }
-            }
             (sheets::FIELD, "input" | "change") => {
                 get(props, "value")
                     .unwrap_or_default()
@@ -785,22 +771,29 @@ impl App {
                     self.agree();
                 }
             }
-            (sheets::SHEET, "configure") => self.configure(sheets::SHEET, props),
-            // Enter does nothing for the question, as it was just pressed for the search.
-            (sheets::BODY, "keydown") => match get(props, "key") {
-                Some("Escape") => self.refuse(),
-                _ => return false,
+            (sheets::BODY, "keydown") if get(props, "key") == Some("Escape") => self.refuse(),
+            (sheets::SHEET | consent::SHEET, "configure") => self.configure(id, props),
+            _ => match consent::answer(kind, id, props) {
+                Some(consent::Answer::Yes) => self.agree(),
+                Some(consent::Answer::No) => self.refuse(),
+                Some(consent::Answer::More) => self.toggle_details(),
+                None => return false,
             },
-            _ => return false,
         }
         true
     }
 
-    fn configure(&self, window: &str, props: &[Prop]) {
-        if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-            let size = [val("width", width), val("height", height)];
-            self.page(|page| page.patch("app-window", window, &size));
+    fn toggle_details(&mut self) {
+        if let Some(Sheet::Consent { shows_more, .. }) = &mut self.sheet {
+            *shows_more = !*shows_more;
         }
+        if let Some(sheet) = &self.sheet {
+            self.page(|page| sheet.draw(page));
+        }
+    }
+
+    fn configure(&self, window: &str, props: &[Prop]) {
+        self.page(|page| page.resize(window, props));
     }
 
     // -- Lists ------------------------------------------------------------------
@@ -1099,7 +1092,7 @@ impl App {
                 return true;
             }
         }
-        if id == sheets::SHEET || id.starts_with("ask-") {
+        if id == sheets::SHEET || id.starts_with("ask-") || id.starts_with(consent::SHEET) {
             return self.sheet_event(kind, id, props);
         }
         match (id, kind) {
@@ -1249,12 +1242,10 @@ impl App {
         let target = target.rsplit(':').next().unwrap_or_default();
         let is_finding = target.starts_with("find-");
         let key = get(props, "key").unwrap_or_default();
-        let mut entries = draw::MENUS.iter().flat_map(|(_, entries)| entries.iter());
-        let found = entries
-            .find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        let found = byo_kit::menus::pressed(&draw::MENUS, props);
+        if let Some(name) = found {
             // In a field, these are about its text.
-            let is_about_text = is_finding && matches!(*name, "delete" | "undo" | "redo");
+            let is_about_text = is_finding && matches!(name, "delete" | "undo" | "redo");
             return !is_about_text && self.act(name, seat);
         }
         match key {

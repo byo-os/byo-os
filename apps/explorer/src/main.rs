@@ -587,10 +587,7 @@ impl Explorer {
             }
             ("w", "close") => self.close(number),
             ("w", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
             }
             ("w", "activate") => {
                 self.focus(number, get(props, "seat").unwrap_or_default());

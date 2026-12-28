@@ -1014,46 +1014,24 @@ fn menus(maps: &Maps) -> Vec<Part> {
         "buildings-3d" => !maps.is_classic() && maps.settings.is("buildings"),
         _ => true,
     };
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let label = match *name {
-                        "favorite" if maps.is_favorite() => "Remove from Favorites",
-                        "follow" if maps.is_following => "End Navigation",
-                        "side" if maps.is_side_hidden || maps.is_low() => "Show Sidebar",
-                        _ => *label,
-                    };
-                    let mut props = vec![val("label", label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    if matches!(*name, "buildings" | "buildings-3d" | "labels") {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", maps.settings.is(name));
-                    }
-                    flag_if(&mut props, "disabled", !is_possible(name));
-                    let id = format!("menu-{name}");
-                    let choices = choices(name);
-                    if choices.is_empty() {
-                        page.put("menu-item", &id, &props);
-                        continue;
-                    }
-                    let key = if *name == "dark" { "dark-map" } else { *name };
-                    page.put_with("menu-item", &id, &props, |page| {
-                        for (value, label) in choices {
-                            let mut props = vec![val("label", *label), val("type", "radio")];
-                            flag_if(&mut props, "checked", maps.settings.get(key) == *value);
-                            page.put("menu-item", &format!("{id}-{value}"), &props);
-                        }
-                    });
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.label = match name {
+            "favorite" if maps.is_favorite() => "Remove from Favorites",
+            "follow" if maps.is_following => "End Navigation",
+            "side" if maps.is_side_hidden || maps.is_low() => "Show Sidebar",
+            _ => item.label,
+        };
+        if matches!(name, "buildings" | "buildings-3d" | "labels") {
+            item.check(maps.settings.is(name));
+        }
+        item.disable(!is_possible(name));
+        let key = if name == "dark" { "dark-map" } else { name };
+        let choices = choices(name).iter().map(|(value, label)| {
+            let mut props = vec![val("label", *label), val("type", "radio")];
+            flag_if(&mut props, "checked", maps.settings.get(key) == *value);
+            (format!("menu-{name}-{value}"), props)
+        });
+        item.inside = choices.collect();
+    })
 }

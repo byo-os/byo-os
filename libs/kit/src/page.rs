@@ -12,6 +12,7 @@ pub const SHEET_TITLE: &str =
     "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
 
 use crate::out::{SharedOut, flag, val};
+use crate::props::get;
 
 /// `icons` is whatever a program needs besides to draw something.
 #[derive(Default)]
@@ -77,6 +78,14 @@ impl<I> Page<I> {
     pub fn patch_with(&mut self, kind: &str, id: &str, children: impl FnOnce(&mut Self)) {
         self.patch(kind, id, &[]);
         self.inside(children);
+    }
+
+    /// A window gets the size that `!configure` says, if it says one.
+    pub fn resize(&mut self, window: &str, configure: &[Prop]) {
+        if let (Some(width), Some(height)) = (get(configure, "width"), get(configure, "height")) {
+            let size = [val("width", width), val("height", height)];
+            self.patch("app-window", window, &size);
+        }
     }
 
     pub fn remove(&mut self, kind: &str, id: &str) {

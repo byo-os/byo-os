@@ -26,7 +26,6 @@ use backs::Back;
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
 use byo_kit::icons::Picture;
-use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::pieces::{Files, Look, Pieces};
@@ -632,14 +631,13 @@ impl App {
     // The keyboard
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found = items.find(|(_, _, keys)| !keys.is_empty() && is_shortcut(keys, props));
+        let found = byo_kit::menus::pressed(&draw::MENUS, props);
         match found {
-            Some(("close", ..)) => {
+            Some("close") => {
                 self.store_now();
                 std::process::exit(0);
             }
-            Some((name, ..)) => return self.act(name, seat),
+            Some(name) => return self.act(name, seat),
             None => {}
         }
         if ["mod-ctrl", "mod-meta", "mod-alt"]
@@ -1039,10 +1037,7 @@ impl App {
                 true
             }
             ("w" | "sheet", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
                 if id == "w" {
                     self.is_minimized = has(props, "minimized");
                 }

@@ -1084,37 +1084,24 @@ pub fn can(contacts: &Contacts, name: &str) -> bool {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(contacts: &Contacts, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    for (i, (name, label, keys)) in items.iter().enumerate() {
-        if *name == "-" {
-            let line = [val("type", "separator")];
-            page.put("menu-item", &format!("line-{start}-{title}-{i}"), &line);
-            continue;
+    byo_kit::menus::items(page, start, title, items, |item| {
+        if let Some(sort) = item.name.strip_prefix("sort-") {
+            item.choose(contacts.sort == sort);
         }
-        let id = format!("{start}-{name}");
-        let mut props = vec![val("label", *label)];
-        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-        props.extend(byo_kit::bar::standard(title, name));
-        if let Some(sort) = name.strip_prefix("sort-") {
-            props.push(val("type", "radio"));
-            flag_if(&mut props, "checked", contacts.sort == sort);
-        }
-        let groups = contacts.all_groups();
-        let has_groups = *name == "groups-of" && !groups.is_empty();
-        let is_possible = can(contacts, name) && (*name != "groups-of" || has_groups);
-        flag_if(&mut props, "disabled", !is_possible);
-        if !has_groups {
-            page.put("menu-item", &id, &props);
-            continue;
-        }
-        page.put_with("menu-item", &id, &props, |page| {
+        let mut is_possible = can(contacts, item.name);
+        if item.name == "groups-of" {
             let own = contacts.card.as_ref().map_or(&[][..], |c| &c.groups[..]);
-            for (i, group) in groups.iter().enumerate() {
-                let mut props = vec![val("label", &**group), val("type", "checkbox")];
-                flag_if(&mut props, "checked", own.contains(group));
-                page.put("menu-item", &format!("{start}-in-{i}"), &props);
-            }
-        });
-    }
+            let groups = contacts.all_groups().into_iter().enumerate();
+            let groups = groups.map(|(i, group)| {
+                let mut props = vec![val("label", &*group), val("type", "checkbox")];
+                flag_if(&mut props, "checked", own.contains(&group));
+                (format!("{start}-in-{i}"), props)
+            });
+            item.inside = groups.collect();
+            is_possible &= !item.inside.is_empty();
+        }
+        item.disable(!is_possible);
+    });
 }
 
 fn titles(contacts: &Contacts) -> Vec<Part> {

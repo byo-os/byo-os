@@ -790,23 +790,15 @@ pub fn can(app: &App, name: &str) -> bool {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn entries(app: &App, start: &str, title: &str, entries: &[Entry], page: &mut Page) {
-    for (i, (name, label, keys)) in entries.iter().enumerate() {
-        if *name == "-" {
-            let line = [val("type", "separator")];
-            page.put("menu-item", &format!("line-{start}-{title}-{i}"), &line);
-            continue;
+    byo_kit::menus::items(page, start, title, entries, |item| {
+        item.disable(!can(app, item.name));
+        match item.name {
+            "full" if app.is_full => item.label = "Exit Full Screen",
+            // “Delete” would say less.
+            "delete" => item.standard = "",
+            _ => {}
         }
-        let label = match *name {
-            "full" if app.is_full => "Exit Full Screen",
-            _ => label,
-        };
-        let mut props = vec![val("label", label)];
-        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-        // “Delete” would say less.
-        props.extend(byo_kit::bar::standard(title, name).filter(|_| *name != "delete"));
-        flag_if(&mut props, "disabled", !can(app, name));
-        page.put("menu-item", &format!("{start}-{name}"), &props);
-    }
+    });
 }
 
 fn titles(app: &App) -> Vec<Part> {

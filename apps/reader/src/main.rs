@@ -31,6 +31,7 @@ use std::time::{Duration, Instant, SystemTime};
 use byo::{Command, Prop};
 use byo_feeds::{Answer, Ask, Outline, address, markup};
 use byo_kit::alert::{self, Alert};
+use byo_kit::copied::Copied;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, shorten};
 use byo_kit::props::{get, has, number};
@@ -54,7 +55,6 @@ use work::{Done, Threads, Workers};
 const APP: &str = "org.byo.Reader";
 /// Who we are for those who run the servers
 const AGENT: &str = "byo-reader/1";
-const TEXT: &str = "text/plain;charset=utf-8";
 
 /// Images of websites aren't larger than that as a file.
 const LARGEST_IMAGE: u64 = 16 << 20;
@@ -166,7 +166,7 @@ struct App {
     speaking: Option<Speaking>,
     /// How many texts were stopped that we haven't heard the end of
     ends_due: u32,
-    copied: Option<(String, String)>,
+    copied: Copied,
     tools: TextTools,
     /// What opens websites
     opener: Option<String>,
@@ -309,7 +309,7 @@ impl App {
             popup: None,
             speaking: None,
             ends_due: 0,
-            copied: None,
+            copied: Copied::default(),
             tools: TextTools::default(),
             opener: None,
             next: 0,
@@ -950,16 +950,9 @@ impl App {
     }
 
     fn copy(&mut self, text: String, seat: &str) {
-        let id = format!("copy{}", self.number());
-        let mut props = vec![val("types", format!("{TEXT},text/plain"))];
-        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        let old = self.copied.replace((id.clone(), text));
-        self.page(|page| {
-            page.put("clipboard", &id, &props);
-            if let Some((old, _)) = old {
-                page.remove("clipboard", &old);
-            }
-        });
+        let mut page = Page::new(());
+        self.copied.put(&mut page, text, seat);
+        page.send(&self.out);
     }
 
     // -- What people do ---------------------------------------------------------------------
@@ -1187,10 +1180,7 @@ impl App {
     }
 
     fn configure(&self, window: &str, props: &[Prop]) {
-        if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-            let size = [val("width", width), val("height", height)];
-            self.page(|page| page.patch("app-window", window, &size));
-        }
+        self.page(|page| page.resize(window, props));
     }
 
     /// Returns whether it was handled.
@@ -1396,12 +1386,10 @@ impl App {
             .next()
             .is_some_and(|t| t.starts_with("find-"));
         let key = get(props, "key").unwrap_or_default();
-        let mut entries = draw::MENUS.iter().flat_map(|(_, entries)| entries.iter());
-        let found = entries
-            .find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        let found = byo_kit::menus::pressed(&draw::MENUS, props);
+        if let Some(name) = found {
             // In a field, these are about its text.
-            let is_about_text = is_finding && matches!(*name, "copy" | "select-all");
+            let is_about_text = is_finding && matches!(name, "copy" | "select-all");
             return !is_about_text && self.act(name, props);
         }
         let is_plain = !["mod-ctrl", "mod-meta", "mod-alt"]
@@ -1474,9 +1462,9 @@ impl App {
             } => {
                 let target = targets.first().map_or("", |t| t.as_ref());
                 let answer = match kind.as_str() {
-                    "paste" => self.give(&props),
                     "text-context" => self.text_context(target),
-                    _ => vec![val("error", "unhandled")],
+                    kind => (self.copied.answer(kind, target, &props))
+                        .unwrap_or_else(|| vec![val("error", "unhandled")]),
                 };
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));
@@ -1496,16 +1484,6 @@ impl App {
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
             }
             _ => {}
-        }
-    }
-
-    fn give(&self, props: &[Prop]) -> Vec<Prop> {
-        let Some((_, text)) = &self.copied else {
-            return vec![val("error", "failed")];
-        };
-        match byo::mime::choose(&[TEXT, "text/plain"], get(props, "type").unwrap_or("*/*")) {
-            Some(kind) => vec![val("type", kind), val("text", &**text)],
-            None => vec![val("error", "no-such-type")],
         }
     }
 

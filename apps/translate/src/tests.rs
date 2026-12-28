@@ -225,7 +225,7 @@ fn speaking_and_copying() {
     has(&t.send("!press 1 do-speak-result seat=c:s"), ".stop s:main");
     let out = t.send("!press 2 do-copy-result seat=c:s");
     has(&out, "+clipboard copy");
-    let (id, _) = t.app.copied.clone().unwrap();
+    let id = "copy1";
     has(
         &t.send(&format!("?paste 0 {id} type=text/plain")),
         "text=Gut",

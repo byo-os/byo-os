@@ -4,7 +4,6 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
-use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -631,12 +630,10 @@ impl WebApp {
     }
 
     fn key(&mut self, n: u64, props: &[Prop], seat: &str) -> bool {
-        let items = MENUS.iter().flat_map(|(_, items)| items.iter());
-        let mut items = items.filter(|(_, _, keys)| !keys.is_empty());
-        let found = items.find(|(_, _, keys)| is_shortcut(keys, props));
+        let found = byo_kit::menus::pressed(&MENUS, props);
         let is_finding = self.window(n).is_some_and(|w| w.finding.is_some());
         match found {
-            Some((name, ..)) => self.act(n, name, seat),
+            Some(name) => self.act(n, name, seat),
             None if get(props, "key") == Some("Escape") && is_finding => {
                 self.act(n, "find-end", seat)
             }

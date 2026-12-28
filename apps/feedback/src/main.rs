@@ -591,10 +591,7 @@ impl App {
             ("w", "close") => self.close(n),
             ("w", "activate") => self.page(|page| page.focus(&format!("text-{n}"), seat)),
             ("w", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
             }
             ("body", "keydown") => {
                 let mut items = draw::MENU.iter();

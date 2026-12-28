@@ -583,10 +583,7 @@ impl Viewer {
                 self.close_start();
             }
             ("start", "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "start", &size));
-                }
+                self.page(|page| page.resize("start", props));
             }
             _ => return false,
         }
@@ -1781,10 +1778,7 @@ impl Viewer {
                 if let Some(window) = self.windows.get_mut(&n) {
                     window.is_full = get(props, "mode") == Some("fullscreen");
                 }
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", id, &size));
-                }
+                self.page(|page| page.resize(id, props));
             }
             ("w", "activate") => self.page(|page| page.focus(&format!("body{n}"), seat)),
             ("stage", "scroll") => {
@@ -1900,10 +1894,7 @@ impl Viewer {
         let Some(window) = self.windows.get(&n) else {
             return false;
         };
-        let mut items = MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&MENUS, props) {
             return self.act(n, name, seat);
         }
         if ["mod-ctrl", "mod-alt", "mod-meta"]

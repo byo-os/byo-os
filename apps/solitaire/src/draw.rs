@@ -395,34 +395,18 @@ fn status(app: &mut App, page: &mut Page) {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    let is_on = match *name {
-                        "status-bar" => Some(app.options.has_status),
-                        "outline" => Some(app.options.has_outline),
-                        _ => None,
-                    };
-                    if let Some(is_on) = is_on {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    flag_if(&mut props, "disabled", !is_possible(app, name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        let is_on = match name {
+            "status-bar" => Some(app.options.has_status),
+            "outline" => Some(app.options.has_outline),
+            _ => None,
+        };
+        if let Some(is_on) = is_on {
+            item.check(is_on);
+        }
+        item.disable(!is_possible(app, name));
+    })
 }
 
 // Sheets

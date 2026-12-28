@@ -40,12 +40,12 @@ use byo::Prop;
 use byo::protocol::Command;
 use byo_kit::device;
 use byo_kit::icons::Picture;
-use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 
+use byo_kit::consent as question;
 use canvas::Canvas;
 use consent::{About, Consent, Service};
 use draw::{Look, Pin, Row};
@@ -1074,7 +1074,7 @@ impl Maps {
 
     fn close_consent(&mut self) {
         if self.consent.take().is_some() {
-            self.page(|page| page.remove("app-window", consent::SHEET));
+            self.page(|page| page.remove("app-window", question::SHEET));
         }
     }
 
@@ -1106,10 +1106,7 @@ impl Maps {
             return self.send(wish);
         }
         consent.host = host;
-        self.page(|page| {
-            consent.draw(page);
-            page.focus(consent::BODY, "");
-        });
+        self.page(|page| consent.ask(page, true));
         self.consent = Some(consent);
         self.wish = Some(wish);
     }
@@ -1157,28 +1154,21 @@ impl Maps {
     }
 
     fn consent_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
-        match (id, kind) {
-            (consent::YES, "press") => self.agree(),
-            (consent::NO, "press") | (consent::SHEET, "close") => self.refuse(),
-            (consent::MORE, "press") => {
-                if let Some(consent) = &mut self.consent {
+        if (id, kind) == (question::SHEET, "configure") {
+            self.page(|page| page.resize(id, props));
+            return true;
+        }
+        match question::answer(kind, id, props) {
+            Some(question::Answer::Yes) => self.agree(),
+            Some(question::Answer::No) => self.refuse(),
+            Some(question::Answer::More) => {
+                if let Some(mut consent) = self.consent.take() {
                     consent.shows_more = !consent.shows_more;
-                    let consent = consent.clone();
-                    self.page(|page| consent.draw(page));
+                    self.page(|page| consent.ask(page, false));
+                    self.consent = Some(consent);
                 }
             }
-            (consent::SHEET, "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", consent::SHEET, &size));
-                }
-            }
-            // Enter does nothing here, as it was just pressed for the search.
-            (consent::BODY, "keydown") => match get(props, "key") {
-                Some("Escape") => self.refuse(),
-                _ => return false,
-            },
-            _ => return false,
+            None => return false,
         }
         true
     }
@@ -1922,9 +1912,8 @@ impl Maps {
         if get(props, "key") == Some("Escape") {
             return self.back();
         }
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let item = items.find(|(_, _, keys)| !keys.is_empty() && is_shortcut(keys, props));
-        item.is_some_and(|(name, ..)| self.act(name, seat))
+        let item = byo_kit::menus::pressed(&draw::MENUS, props);
+        item.is_some_and(|name| self.act(name, seat))
     }
 
     /// Keys without others, which only count if the map has the focus
@@ -2186,7 +2175,7 @@ impl Maps {
         let at = |name| number(props, name).unwrap_or(0.0);
         let point = (at("x"), at("y"));
         let entered = kind == "change" && has(props, "entered");
-        if id.starts_with(consent::SHEET) {
+        if id.starts_with(question::SHEET) {
             return (self.consent_event(kind, id, props), false);
         }
         match self.settings.event(kind, id, props, &self.out) {
@@ -2217,10 +2206,7 @@ impl Maps {
                     self.draw();
                 }
                 self.is_fullscreen = get(props, "mode") == Some("fullscreen");
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("w", "activate") => self.page(|page| page.focus("map", seat)),

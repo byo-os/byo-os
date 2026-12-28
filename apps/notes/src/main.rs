@@ -1342,10 +1342,7 @@ impl Notes {
             ("w", "configure") => {
                 byo_kit::device::configured("w", props);
                 self.is_full = get(props, "mode") == Some("fullscreen");
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => match &self.open {
                 // On a phone, that would bring up the keyboard.
@@ -1530,12 +1527,9 @@ impl Notes {
             }
             return true;
         }
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             // In a field, these are about its text.
-            let is_about_text = is_in_field && matches!(*name, "delete" | "undo");
+            let is_about_text = is_in_field && matches!(name, "delete" | "undo");
             return !is_about_text && self.act(name, seat);
         }
         match key {

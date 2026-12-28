@@ -1018,11 +1018,9 @@ impl App {
         let target = target.rsplit(':').next().unwrap_or_default();
         let is_finding = target.ends_with("-find");
         let is_in_list = target.ends_with("-list") || target.contains("-row-");
-        let mut entries = MENUS.iter().flat_map(|(_, entries)| entries.iter());
-        let found = entries
-            .find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
-            let is_about_text = is_finding && matches!(*name, "copy" | "select-all");
+        let found = byo_kit::menus::pressed(&MENUS, props);
+        if let Some(name) = found {
+            let is_about_text = is_finding && matches!(name, "copy" | "select-all");
             return !is_about_text && self.act_in_book(number, name, props);
         }
         if is_finding

@@ -224,29 +224,14 @@ pub fn show(is_result: bool, view: View, page: &mut Page) {
 // -- Menus and the toolbar --------------------------------------------------------
 
 pub fn menus(app: &App, state: Option<&State>) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", app.label(name).unwrap_or(*label))];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    if let Some(view) = View::parse(name) {
-                        props.push(val("type", "radio"));
-                        flag_if(&mut props, "checked", view == app.view);
-                    }
-                    flag_if(&mut props, "disabled", !app.can(state, name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.label = app.label(name).unwrap_or(item.label);
+        if let Some(view) = View::parse(name) {
+            item.choose(view == app.view);
+        }
+        item.disable(!app.can(state, name));
+    })
 }
 
 pub fn bar(app: &App, state: Option<&State>) -> Vec<Part> {

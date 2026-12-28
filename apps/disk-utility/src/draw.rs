@@ -250,24 +250,11 @@ fn menus(app: &App) -> Vec<Part> {
         "mount" if app.is_mounted() => "Unmount",
         _ => usual,
     };
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
-                for (i, (name, usual, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", label(name, usual))];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    flag_if(&mut props, "disabled", !app.can_act(name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.label = label(name, item.label);
+        item.disable(!app.can_act(name));
+    })
 }
 
 // -- What is next to the sidebar -----------------------------------------------

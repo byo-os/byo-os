@@ -373,36 +373,21 @@ fn bar(app: &App) -> Vec<Part> {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    let level = Level::by_name(name);
-                    let is_on = match *name {
-                        "marks" => app.has_questions,
-                        "color" => app.has_color,
-                        _ => level == Some(app.saved.level),
-                    };
-                    let kind = match *name {
-                        "marks" | "color" => Some("checkbox"),
-                        _ => level.map(|_| "radio"),
-                    };
-                    props.extend(kind.map(|kind| val("type", kind)));
-                    flag_if(&mut props, "checked", kind.is_some() && is_on);
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        let level = Level::by_name(name);
+        let is_on = match name {
+            "marks" => app.has_questions,
+            "color" => app.has_color,
+            _ => level == Some(app.saved.level),
+        };
+        let kind = match name {
+            "marks" | "color" => Some("checkbox"),
+            _ => level.map(|_| "radio"),
+        };
+        item.props.extend(kind.map(|kind| val("type", kind)));
+        flag_if(&mut item.props, "checked", kind.is_some() && is_on);
+    })
 }
 
 // Sheets

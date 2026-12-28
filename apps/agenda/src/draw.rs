@@ -1311,29 +1311,13 @@ fn menus(agenda: &Agenda) -> Vec<Part> {
         Mode::Week => "week",
         Mode::Month => "month",
     };
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    if matches!(*name, "day" | "week" | "month") {
-                        props.push(val("type", "radio"));
-                        props.extend((*name == mode).then(|| flag("checked")));
-                    }
-                    if matches!(*name, "delete" | "share") && agenda.chosen.is_none() {
-                        props.push(flag("disabled"));
-                    }
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        if matches!(name, "day" | "week" | "month") {
+            item.choose(name == mode);
+        }
+        if matches!(name, "delete" | "share") && agenda.chosen.is_none() {
+            item.props.push(flag("disabled"));
+        }
+    })
 }

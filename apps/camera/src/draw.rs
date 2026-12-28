@@ -807,29 +807,14 @@ fn menus(app: &App) -> Vec<Part> {
         _ if matches!(name, "mirror" | "grid") => Some(("checkbox", app.settings.is(name))),
         _ => None,
     };
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, text, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", label(name, *text))];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    if let Some((kind, is_on)) = mark(name) {
-                        props.push(val("type", kind));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    flag_if(&mut props, "disabled", !is_possible(name));
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.label = label(name, item.label);
+        if let Some((kind, is_on)) = mark(name) {
+            item.mark(kind, is_on);
+        }
+        item.disable(!is_possible(name));
+    })
 }
 
 #[cfg(test)]

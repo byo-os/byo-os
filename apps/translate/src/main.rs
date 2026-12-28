@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::copied::Copied;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
@@ -22,8 +23,6 @@ use store::{Entry, Store};
 use words::{code_of, name_of, parts, targets};
 
 const APP: &str = "org.byo.Translate";
-
-const TEXT: &str = "text/plain;charset=utf-8";
 
 /// How long nobody types until it is translated by itself
 const PAUSE: Duration = Duration::from_millis(500);
@@ -101,7 +100,7 @@ struct Translate {
     has_side: bool,
     /// What went wrong with a file
     trouble: Option<String>,
-    copied: Option<(String, String)>,
+    copied: Copied,
     next: u64,
     bar: Parts,
     side: Parts,
@@ -155,7 +154,7 @@ impl Translate {
             list: List::History,
             has_side: false,
             trouble: None,
-            copied: None,
+            copied: Copied::default(),
             next: 0,
             bar: Parts::default(),
             side: Parts::default(),
@@ -518,17 +517,9 @@ impl Translate {
     }
 
     fn copy(&mut self, text: String, seat: &str) {
-        self.next += 1;
-        let id = format!("copy{}", self.next);
-        let mut props = vec![val("types", TEXT)];
-        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        let old = self.copied.replace((id.clone(), text));
-        self.page(|page| {
-            page.put("clipboard", &id, &props);
-            if let Some((old, _)) = old {
-                page.remove("clipboard", &old);
-            }
-        });
+        let mut page = Page::new(());
+        self.copied.put(&mut page, text, seat);
+        page.send(&self.out);
     }
 
     fn speak(&self, text: &str, language: Option<&'static str>, seat: &str) {
@@ -670,10 +661,7 @@ impl Translate {
             ("w", "close") => self.close(),
             ("w", "configure") => {
                 byo_kit::device::configured("w", props);
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-                    let size = [val("width", width), val("height", height)];
-                    self.page(|page| page.patch("app-window", "w", &size));
-                }
+                self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => {
                 // On a phone, the keyboard would be on top of the translation.
@@ -740,11 +728,9 @@ impl Translate {
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
+        let found = byo_kit::menus::pressed(&draw::MENUS, props);
         match found {
-            Some((name, ..)) => self.act(name, seat),
+            Some(name) => self.act(name, seat),
             None if self.has_side && get(props, "key") == Some("Escape") => {
                 self.has_side = false;
                 self.draw();
@@ -788,15 +774,14 @@ impl Translate {
                 return !(kind.as_str() == "quit" && id == "main") && self.is_open;
             }
             Command::Request {
-                kind, seq, targets, ..
+                kind,
+                seq,
+                targets,
+                props,
             } => {
                 let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
-                let target = target.rsplit(':').next().unwrap_or_default();
-                let copied = self.copied.as_ref().filter(|(id, _)| id == target);
-                let answer = match (kind.as_str(), copied) {
-                    ("paste", Some((_, text))) => vec![val("type", TEXT), val("text", &**text)],
-                    _ => vec![val("error", "unhandled")],
-                };
+                let answer = self.copied.answer(kind.as_str(), &target, &props);
+                let answer = answer.unwrap_or_else(|| vec![val("error", "unhandled")]);
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));
             }

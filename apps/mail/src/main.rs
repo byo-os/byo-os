@@ -1787,10 +1787,7 @@ impl Mail {
     }
 
     fn resize(&self, window: &str, props: &[Prop]) {
-        if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
-            let size = [val("width", width), val("height", height)];
-            self.page(|page| page.patch("app-window", window, &size));
-        }
+        self.page(|page| page.resize(window, props));
     }
 
     /// The page or the text of the mail that is open says something.
@@ -1882,12 +1879,9 @@ impl Mail {
         let is_finding = target.starts_with("find-");
         let is_in_text = is_finding || target.starts_with("plain-");
         let key = get(props, "key").unwrap_or_default();
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
-        let found =
-            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
-        if let Some((name, ..)) = found {
+        if let Some(name) = byo_kit::menus::pressed(&draw::MENUS, props) {
             // In a field, these are about its text.
-            let is_about_text = matches!(*name, "delete" | "undo");
+            let is_about_text = matches!(name, "delete" | "undo");
             return !(is_finding && is_about_text) && self.act(name, seat);
         }
         match key {

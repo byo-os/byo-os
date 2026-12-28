@@ -350,8 +350,8 @@ impl App {
 
     /// Someone has copied something in any program.
     pub fn someone_copied(&mut self, id: &str, props: &[Prop]) {
-        let texts = self.copied.iter().map(|(id, _)| id);
-        let mut own = texts.chain(self.text_there.iter().map(|(id, _)| id));
+        let there = self.text_there.iter().map(|(id, _)| &**id);
+        let mut own = self.copied.id().into_iter().chain(there);
         if own.any(|own| own == local(id)) || has(props, "primary") {
             return;
         }

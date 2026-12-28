@@ -3,7 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
-use byo_kit::{bar, share, split};
+use byo_kit::{share, split};
 
 use super::{APP, Entry, List, State, Translate};
 use crate::words::PHRASES;
@@ -448,27 +448,11 @@ fn foot(app: &Translate) -> Part {
 
 fn menus(app: &Translate) -> Vec<Part> {
     let is_favorite = app.finished().is_some_and(|e| app.store.is_favorite(&e));
-    let menus = MENUS.iter().map(|(title, items)| {
-        Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(bar::standard(title, name));
-                    flag_if(&mut props, "disabled", !app.can(name));
-                    if *name == "favorite" {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_favorite);
-                    }
-                    page.put("menu-item", &format!("menu-{name}"), &props);
-                }
-            });
-        })
-    });
-    menus.collect()
+    byo_kit::menus::draw(&MENUS, |item| {
+        let name = item.name;
+        item.disable(!app.can(name));
+        if name == "favorite" {
+            item.check(is_favorite);
+        }
+    })
 }
