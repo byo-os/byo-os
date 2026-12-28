@@ -5,14 +5,15 @@
 //! The settings themselves are in the domain `appearance`. What nobody has chosen there is as the theme says.
 
 use byo::Prop;
-use byo_kit::out::{flag, val};
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
+use byo_kit::wallpaper::Fit;
 
 use crate::devices;
 use crate::looks::{self, MADE, Made};
-use crate::mini;
-use crate::parts::{button, card, select_as_wide, wide_row};
+use crate::mini::{self, Back, Source};
+use crate::parts::{button, card, label, plain_row, select_as_wide};
 use crate::settings::Settings;
 use crate::themes::STANDARD;
 
@@ -71,7 +72,7 @@ static DESKTOP: [Made; 9] = [
         ],
     ),
     (
-        "menu-bar-style",
+        MENU_BAR_STYLE,
         "App menu style",
         &[
             ("titles", "Titles"),
@@ -139,8 +140,9 @@ pub const DOCK_SIDE: &str = "dock-side";
 pub const LAUNCHER_LOOK: &str = "launcher-look";
 pub const DESKTOP_LOOK: &str = "desktop-look";
 pub const MENU_BAR: &str = "menu-bar";
+pub const MENU_BAR_STYLE: &str = "menu-bar-style";
 pub const PANEL_LOOK: &str = "panel-look";
-const ICONS: &str = "icon-theme";
+pub const ICONS: &str = "icon-theme";
 pub const APP_ACCENTS: &str = "app-accents";
 pub const SYMBOLS: &str = "symbol-theme";
 
@@ -149,15 +151,84 @@ pub const SYMBOLS: &str = "symbol-theme";
 const OF_LOOK: [&str; 4] = ["sheet-look", "titlebars", "scroll-bars", "window-animation"];
 
 const SHEET: &str = "match-sheet";
+/// What has all rows in it
+const CARD: &str = "match-card";
 const ASK: &str = "match-ask";
 
 /// The window of the question: two pictures next to each other, and how high it is until that is known
-const QUESTION: (f64, f64) = (460.0, 300.0);
+const QUESTION: (f64, f64) = (628.0, 340.0);
 
 /// How large the sheet is at most
-const SIZE: (f64, f64) = (640.0, 600.0);
+const SIZE: (f64, f64) = (560.0, 600.0);
+/// How high it is as long as all groups are closed
+const CLOSED: f64 = 400.0;
+
+/// Settings that belong together. In the sheet, people can change all of a group at once, or open it.
+struct Group {
+    id: &'static str,
+    title: &'static str,
+    keys: &'static [&'static str],
+}
+
+static GROUPS: [Group; 5] = [
+    Group {
+        id: "icons",
+        title: "Colors and Icons",
+        keys: &[APP_ACCENTS, ICONS, SYMBOLS],
+    },
+    Group {
+        id: "desktop",
+        title: "Desktop and Dock",
+        keys: &[DESKTOP_LOOK, DOCK_LOOK, DOCK_SIDE, LAUNCHER_LOOK],
+    },
+    Group {
+        id: "menus",
+        title: "Menus",
+        keys: &[MENU_BAR, MENU_BAR_STYLE, PANEL_LOOK],
+    },
+    Group {
+        id: "windows",
+        title: "Windows",
+        keys: &[
+            BUTTONS,
+            "titlebars",
+            "sheet-look",
+            "window-animation",
+            "window-zoom",
+        ],
+    },
+    Group {
+        id: "scrolling",
+        title: "Scrolling",
+        keys: &["scroll-bars", "scroll-bar-side", "overscroll"],
+    },
+];
 
 type Theme<'a> = Option<&'a [Prop]>;
+
+/// What the pictures of the question also depend on
+pub struct Scene<'a> {
+    pub out: &'a SharedOut,
+    pub is_light: bool,
+    /// The wallpaper from the web that is there now
+    pub from_web: Option<&'a str>,
+}
+
+impl Scene<'_> {
+    /// What someone has chosen to have behind their windows
+    fn own(&self, settings: &Settings) -> Option<Back> {
+        let set = |name| Some(settings.get(name)).filter(|v| !v.is_empty());
+        let fit = Fit::parse(settings.get("desktop-fit"));
+        if let Some(path) = self.from_web {
+            return Some(Back::File(path.to_owned(), fit));
+        }
+        let dark = set("desktop-wallpaper-dark").filter(|_| !self.is_light);
+        if let Some(path) = dark.or(set("desktop-wallpaper")) {
+            return Some(Back::File(path.to_owned(), fit));
+        }
+        set("desktop-color").map(|color| Back::Color(color.to_owned()))
+    }
+}
 
 fn name(theme: Theme<'_>) -> &str {
     theme.map_or(STANDARD, |t| get(t, "name").unwrap_or_default())
@@ -365,6 +436,22 @@ enum Stage {
     Tuning(Vec<(&'static str, String)>),
 }
 
+/// How high the sheet, the space for the rows in it, and all of these are
+#[derive(Default)]
+struct Heights {
+    sheet: f64,
+    space: Option<f64>,
+    rows: Option<f64>,
+}
+
+impl Heights {
+    /// How high the sheet should be so that all of it fits, but not for ever
+    fn wanted(&self) -> Option<f64> {
+        let wanted = (self.sheet + self.rows? - self.space?).min(SIZE.1).round();
+        (wanted != self.sheet).then_some(wanted)
+    }
+}
+
 #[derive(Default)]
 pub struct Matching {
     stage: Stage,
@@ -373,6 +460,11 @@ pub struct Matching {
     /// The one that is chosen, or `None` for ours. The `appearance` object can still have the one before.
     theme: Option<String>,
     rows: Parts,
+    /// The IDs of the groups that are open in the sheet
+    opened: Vec<&'static str>,
+    heights: Heights,
+    /// What the pictures of the question are of
+    sources: Vec<Source>,
 }
 
 impl Matching {
@@ -411,7 +503,7 @@ impl Matching {
     }
 
     /// They are done with that. It may have to be asked now what about the rest.
-    pub fn ask(&mut self, theme: Theme, settings: &Settings, page: &mut Page) {
+    pub fn ask(&mut self, theme: Theme, settings: &Settings, scene: &Scene, page: &mut Page) {
         let old = match std::mem::take(&mut self.stage) {
             Stage::Choosing(before) => before.theme,
             _ => return,
@@ -421,6 +513,7 @@ impl Matching {
             return;
         }
         self.stage = Stage::Asking;
+        self.sources.clear();
         let title = format!("Match other settings to “{}”?", name(theme));
         // Like an `alert`, which can't have pictures.
         let window = [
@@ -456,7 +549,7 @@ impl Matching {
                     });
                     // There, they would be the same.
                     if devices::has_desktop() {
-                        pictures(theme, settings, page);
+                        self.sources = pictures(theme, settings, scene, page);
                     }
                     let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
                     page.view("match-ask-buttons", class, |page| {
@@ -475,7 +568,13 @@ impl Matching {
     }
 
     /// The window has gone, and everything with it. What was there before stays.
-    pub fn forget(&mut self) {
+    pub fn end(&mut self) {
+        self.forget();
+        self.sources.clear();
+    }
+
+    /// The pictures of the question are still there, as one can see it for a moment, see [`Self::update`].
+    fn forget(&mut self) {
         self.stage = Stage::Closed;
         self.rows.clear();
     }
@@ -489,6 +588,11 @@ impl Matching {
             keys(theme, settings).map(|key| (key, effective(key, theme, settings).to_owned()));
         self.stage = Stage::Tuning(now.collect());
         self.rows.clear();
+        self.opened.clear();
+        self.heights = Heights {
+            sheet: CLOSED,
+            ..Heights::default()
+        };
         let width = (width - 24.0).clamp(300.0, SIZE.0);
         let title = format!("Match Settings to “{}”", name(theme));
         let window = [
@@ -498,7 +602,7 @@ impl Matching {
             flag("sheet"),
             flag("modal"),
             val("width", width.to_string()),
-            val("height", SIZE.1.to_string()),
+            val("height", CLOSED.to_string()),
             val("min-width", "300"),
             val("min-height", "260"),
         ];
@@ -512,7 +616,18 @@ impl Matching {
             page.put_with("view", "match-body", &body, |page| {
                 page.text("match-title", &title, byo_kit::page::SHEET_TITLE);
                 let class = "w-full flex-1 min-h-0";
-                page.scroll("match-rows", class, "flex flex-col gap-2", |_| ());
+                let space = [val("class", class), val("events", "resize")];
+                page.put_with("view", "match-room", &space, |page| {
+                    page.scroll("match-rows", "w-full h-full", "flex flex-col", |page| {
+                        let all = [
+                            val("class", "w-full shrink-0 flex-col"),
+                            val("events", "resize"),
+                        ];
+                        page.put_with("view", "match-all-rows", &all, |page| {
+                            card(CARD, "", page, |_| ());
+                        });
+                    });
+                });
                 let class = "w-full shrink-0 flex flex-row items-center gap-buttons";
                 page.view("match-buttons", class, |page| {
                     button("match-all", "Match All", "default", page);
@@ -523,6 +638,14 @@ impl Matching {
         });
     }
 
+    /// Make the sheet as high as what is in it.
+    fn fit(&mut self, page: &mut Page) {
+        if let Some(height) = self.heights.wanted() {
+            self.heights.sheet = height;
+            page.patch("app-window", SHEET, &[val("height", height.to_string())]);
+        }
+    }
+
     fn close(&mut self, page: &mut Page) {
         self.forget();
         page.remove("app-window", SHEET);
@@ -530,31 +653,44 @@ impl Matching {
 
     /// What is in the sheet, if it is open
     pub fn update(&mut self, theme: Theme, settings: &Settings, page: &mut Page) {
+        if !matches!(self.stage, Stage::Asking) {
+            self.sources.clear();
+        }
         let Stage::Tuning(before) = &self.stage else {
             return;
         };
-        let group = |id: &str, title: &str, all: Vec<&'static Made>| {
-            Part::new("form-group", id, |id, page| {
-                card(id, title, page, |page| {
-                    for made in all {
-                        let was = before.iter().find(|(key, _)| *key == made.0);
-                        if let Some((_, was)) = was {
-                            draw_row(made, was, theme, settings, page);
-                        }
-                    }
+        let mut rows = Vec::new();
+        for group in &GROUPS {
+            let is_there = |key: &&str| before.iter().any(|(k, _)| k == key);
+            let there: Vec<&str> = group.keys.iter().copied().filter(is_there).collect();
+            if there.is_empty() {
+                continue;
+            }
+            let is_open = self.opened.contains(&group.id);
+            let state = State::of(&there, before, theme, settings);
+            let id = format!("match-group-{}-row", group.id);
+            rows.push(Part::new("form-row", id, |id, page| {
+                plain_row(id, page, |page| {
+                    let class = "w-full flex-row items-center gap-3";
+                    page.view(&format!("match-both-{}", group.id), class, |page| {
+                        draw_group(group, &there, state, is_open, page);
+                    });
                 });
-            })
-        };
-        let windows = WINDOWS.iter().chain(&MADE);
-        let groups = vec![
-            group("match-desktop", "Desktop", DESKTOP.iter().collect()),
-            group("match-windows", "Windows", windows.collect()),
-        ];
-        // On a phone, there is nothing in the first one.
-        let is_there = |made: &Made| before.iter().any(|(key, _)| *key == made.0);
-        let has_desktop = DESKTOP.iter().any(is_there);
-        let groups = groups.into_iter().skip(usize::from(!has_desktop));
-        self.rows.update("match-rows", groups.collect(), page);
+            }));
+            for key in there.iter().filter(|_| is_open) {
+                let Some(made) = all().find(|(k, ..)| k == key) else {
+                    continue;
+                };
+                rows.push(Part::new(
+                    "form-row",
+                    format!("match-{key}-row"),
+                    |id, page| {
+                        draw_row(id, made, theme, settings, page);
+                    },
+                ));
+            }
+        }
+        self.rows.update_in("form-group", CARD, rows, page);
     }
 
     /// `None` if it wasn't about any of this. `width` is that of the window.
@@ -604,17 +740,31 @@ impl Matching {
                 self.close(&mut page);
             }
             (Stage::Tuning(before), "change", id) => {
-                let (name, is_check) = match id.strip_prefix("match-use-") {
-                    Some(name) => (name, true),
-                    None => (id.strip_prefix("match-set-")?, false),
-                };
-                let &(key, ref was) = before.iter().find(|(key, _)| *key == name)?;
-                let value = match is_check {
-                    true if get(props, "checked") == Some("true") => recommended(key, theme),
-                    true => was.as_str(),
-                    false => get(props, "value").filter(|v| is_value(key, v))?,
-                };
-                edits.put(key, value, theme, settings);
+                if let Some(group) = id.strip_prefix("match-group-") {
+                    let group = GROUPS.iter().find(|g| g.id == group)?;
+                    let is_on = get(props, "checked") == Some("true");
+                    for (key, was) in before.iter().filter(|(key, _)| group.keys.contains(key)) {
+                        let wanted = if is_on { recommended(key, theme) } else { was };
+                        if effective(key, theme, settings) != wanted {
+                            edits.put(key, wanted, theme, settings);
+                        }
+                    }
+                } else {
+                    let name = id.strip_prefix("match-set-")?;
+                    let &(key, _) = before.iter().find(|(key, _)| *key == name)?;
+                    let value = get(props, "value").filter(|v| is_value(key, v))?;
+                    edits.put(key, value, theme, settings);
+                }
+            }
+            (Stage::Tuning(_), "press", id) => {
+                let id = id.strip_prefix("match-open-")?;
+                let group = GROUPS.iter().find(|g| g.id == id)?;
+                match self.opened.iter().position(|open| *open == group.id) {
+                    Some(at) => {
+                        self.opened.remove(at);
+                    }
+                    None => self.opened.push(group.id),
+                }
             }
             (Stage::Tuning(_), "keydown", "match-body") => match get(props, "key")? {
                 "Escape" | "Enter" => self.close(&mut page),
@@ -623,7 +773,22 @@ impl Matching {
             (Stage::Tuning(_), "activate", SHEET) => {
                 page.focus("match-body", get(props, "seat").unwrap_or_default());
             }
+            (Stage::Tuning(_), "resize", "match-room") => {
+                let is_first = self.heights.space.is_none();
+                self.heights.space = Some(get(props, "height")?.parse().ok()?);
+                // Later only if there are other rows, as the sheet may not get more space than this.
+                if is_first {
+                    self.fit(&mut page);
+                }
+            }
+            (Stage::Tuning(_), "resize", "match-all-rows") => {
+                self.heights.rows = Some(get(props, "height")?.parse().ok()?);
+                self.fit(&mut page);
+            }
             (Stage::Tuning(_), "configure", SHEET) => {
+                if let Some(height) = get(props, "height").and_then(|h| h.parse().ok()) {
+                    self.heights.sheet = height;
+                }
                 let size = ["width", "height"].map(|name| Some(val(name, get(props, name)?)));
                 let size: Vec<Prop> = size.into_iter().flatten().collect();
                 page.patch("app-window", SHEET, &size);
@@ -654,36 +819,41 @@ const KEEP: &str = "Keep Current Settings";
 const MATCH: &str = "Match Theme";
 
 /// What the desktop is like with either answer. They can be pressed, too.
-fn pictures(theme: Theme, settings: &Settings, page: &mut Page) {
+fn pictures(theme: Theme, settings: &Settings, scene: &Scene, page: &mut Page) -> Vec<Source> {
+    let mut all = Vec::new();
     let class = "w-full flex-row flex-wrap justify-between gap-3";
     page.view("match-ask-pictures", class, |page| {
         for (answer, label) in [("keep", KEEP), ("match", MATCH)] {
             let id = format!("match-picture-{answer}");
             page.press(&id, "flex-col items-center gap-1.5", |page| {
                 let value = |key: &str| {
+                    if key == ICONS && !is_shown(key, theme, settings) {
+                        return String::new();
+                    }
                     let value = match answer == "match" && is_shown(key, theme, settings) {
                         true => recommended(key, theme),
                         false => effective(key, theme, settings),
                     };
                     value.to_owned()
                 };
-                mini::desktop(&format!("{id}-desktop"), theme, value, page);
+                let back = mini::back(theme, &value(DESKTOP_LOOK), scene.own(settings));
+                let desktop = format!("{id}-desktop");
+                mini::picture(&desktop, page);
+                let is_light = scene.is_light;
+                let source = Source::new(&desktop, theme, value, &back, is_light, scene.out);
+                all.push(source);
                 page.text(&format!("{id}-label"), label, "text-xs text-fg");
             });
         }
     });
+    all
 }
 
 /// What the question is about. A few names are enough, as Customize shows all of them.
 fn describe(different: &[&'static str]) -> String {
     let labels = all().filter(|(key, ..)| different.contains(key));
     // In the middle of a sentence
-    let labels: Vec<String> = labels
-        .map(|(_, label, _)| {
-            let (first, rest) = label.split_at(1);
-            first.to_lowercase() + rest
-        })
-        .collect();
+    let labels: Vec<String> = labels.map(|(_, label, _)| in_sentence(label)).collect();
     let text = match labels.as_slice() {
         [a, b] => format!("{a} and {b}"),
         [a, b, c] => format!("{a}, {b} and {c}"),
@@ -693,9 +863,105 @@ fn describe(different: &[&'static str]) -> String {
     format!("This theme recommends different settings for {text}.")
 }
 
+/// How much of a group is as the theme recommends. What was so from the beginning doesn't count, as nobody has to
+/// decide about it.
+#[derive(Clone, Copy, PartialEq)]
+enum State {
+    /// There is nothing else to go back to.
+    Always,
+    All,
+    Some,
+    None,
+}
+
+impl State {
+    fn of(
+        keys: &[&str],
+        before: &[(&'static str, String)],
+        theme: Theme,
+        settings: &Settings,
+    ) -> Self {
+        let (mut matching, mut other) = (0, 0);
+        for (key, was) in before.iter().filter(|(key, _)| keys.contains(key)) {
+            let wanted = recommended(key, theme);
+            match effective(key, theme, settings) == wanted {
+                true if was == wanted => {}
+                true => matching += 1,
+                false => other += 1,
+            }
+        }
+        match (matching, other) {
+            (0, 0) => Self::Always,
+            (_, 0) => Self::All,
+            (0, _) => Self::None,
+            _ => Self::Some,
+        }
+    }
+}
+
+/// The row of a group. A press opens or closes it, and the box is for all of it.
+fn draw_group(group: &Group, keys: &[&str], state: State, is_open: bool, page: &mut Page) {
+    let id = group.id;
+    let labels = keys
+        .iter()
+        .filter_map(|key| all().find(|(k, ..)| k == key))
+        .map(|(_, label, _)| *label);
+    let class = "relative flex-1 min-w-0 flex-row items-center";
+    page.view(&format!("match-head-{id}"), class, |page| {
+        // It is below the text, which lets everything through.
+        let class = "absolute -left-2 right-0 inset-y-0 w-auto h-auto";
+        let props = [
+            val("aria-label", group.title),
+            val("variant", "row"),
+            val("class", class),
+        ];
+        page.put("button", &format!("match-open-{id}"), &props);
+        let class = "relative w-full flex-row items-center gap-2 py-1 pointer-events-none";
+        page.view(&format!("match-head-{id}-in"), class, |page| {
+            let class = "w-4 shrink-0 flex-row items-center justify-center";
+            page.view(&format!("match-head-{id}-sign"), class, |page| {
+                page.row_sign(&format!("match-sign-{id}"), is_open);
+            });
+            label(
+                &format!("match-head-{id}"),
+                group.title,
+                &listed(labels),
+                page,
+            );
+        });
+    });
+    let checked = match state {
+        State::Always | State::All => "true",
+        State::Some => "mixed",
+        State::None => "false",
+    };
+    let mut props = vec![
+        val("label", "Match theme"),
+        val("checked", checked),
+        val("events", "change"),
+        val("class", "shrink-0"),
+    ];
+    flag_if(&mut props, "disabled", state == State::Always);
+    page.put("checkbox", &format!("match-group-{id}"), &props);
+}
+
+/// The first word is as at the start of a sentence, and all others as in the middle.
+fn listed<'a>(labels: impl Iterator<Item = &'a str>) -> String {
+    let words = labels.enumerate().map(|(i, label)| match i {
+        0 => label.to_owned(),
+        _ => in_sentence(label),
+    });
+    words.collect::<Vec<_>>().join(", ")
+}
+
+fn in_sentence(label: &str) -> String {
+    let (first, rest) = label.split_at(1);
+    first.to_lowercase() + rest
+}
+
 fn draw_row(
+    id: &str,
     (key, label, _): &'static Made,
-    was: &str,
     theme: Theme,
     settings: &Settings,
     page: &mut Page,
@@ -706,11 +972,6 @@ fn draw_row(
         let found = values(key).iter().find(|(v, _)| *v == value);
         found.map_or("", |(_, label)| *label)
     };
-    let is_matching = now == wanted;
-    let note = match is_matching {
-        true => String::new(),
-        false => format!("Recommended: {}", word(wanted)),
-    };
     let options = values(key).iter().filter(|(value, _)| {
         // The dock itself can't be there.
         let is_dock = effective(DOCK_LOOK, theme, settings) == "dock";
@@ -718,20 +979,14 @@ fn draw_row(
         *value == now || (is_possible && can_have(key, value, theme))
     });
     let options: Vec<String> = options.map(|(v, label)| format!("{v}={label}")).collect();
-    wide_row(&format!("match-{key}"), label, &note, page, |page| {
-        let class = "flex flex-row items-center justify-end gap-3";
-        page.view(&format!("match-{key}-both"), class, |page| {
-            let mut props = vec![
-                val("label", "Match theme"),
-                val("checked", is_matching.to_string()),
-                val("events", "change"),
-            ];
-            // There is nothing else to go back to.
-            flag_if(&mut props, "disabled", is_matching && was == wanted);
-            page.put("checkbox", &format!("match-use-{key}"), &props);
-            let id = format!("match-set-{key}");
-            select_as_wide(&id, &options.join("\n"), now, "w-[180px]", page);
-        });
+    // Below the title of the group
+    let mut props = vec![val("label", *label), val("class", "pl-6")];
+    if now != wanted {
+        props.push(val("note", format!("Recommended: {}", word(wanted))));
+    }
+    page.put_with("form-row", id, &props, |page| {
+        let id = format!("match-set-{key}");
+        select_as_wide(&id, &options.join("\n"), now, "w-[180px]", page);
     });
 }
 
@@ -739,6 +994,14 @@ fn draw_row(
 mod tests {
     use super::*;
     use byo_kit::out::test_out;
+
+    fn scene(out: &SharedOut) -> Scene<'_> {
+        Scene {
+            out,
+            is_light: true,
+            from_web: None,
+        }
+    }
 
     fn classic() -> Vec<Prop> {
         vec![
@@ -770,6 +1033,8 @@ mod tests {
 
     #[test]
     fn nothing_changes_before_it_is_asked() {
+        let (out, _) = test_out();
+        let scene = scene(&out);
         let mut settings = Settings::default();
         let mut matching = Matching::default();
         let (classic, vintage) = (classic(), vintage());
@@ -791,7 +1056,7 @@ mod tests {
         settings.note("appearance", &props);
         assert!(keys(None, &settings).all(|key| chosen(key, &settings).is_none()));
         let mut page = Page::new(());
-        matching.ask(None, &settings, &mut page);
+        matching.ask(None, &settings, &scene, &mut page);
         assert!(page.commands.is_empty() && !matching.is_open());
     }
 
@@ -802,7 +1067,8 @@ mod tests {
         let (classic, vintage) = (classic(), vintage());
         fn answer(matching: &mut Matching, settings: &mut Settings, theme: Theme, button: &str) {
             let mut page = Page::new(());
-            matching.ask(theme, settings, &mut page);
+            let (out, _) = test_out();
+            matching.ask(theme, settings, &scene(&out), &mut page);
             let text = String::from_utf8(page.commands).unwrap();
             assert!(text.contains("+app-window match-ask"), "{text}");
             let button = format!("match-ask-{button}");

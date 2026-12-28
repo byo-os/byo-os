@@ -349,23 +349,53 @@ fn another_theme_asks_about_other_settings() {
     has(&out, "for dock style.");
     has(&out, "+view match-picture-keep-desktop ");
     has(&out, "+view match-picture-match-desktop ");
+    // Each is a small picture of a whole one, with the dock or the taskbar.
+    has(
+        &out,
+        "background-image=$view(match-picture-keep-desktop-source)",
+    );
+    has(&out, "+view match-picture-keep-desktop-dock ");
+    has(&out, "+view match-picture-match-desktop-taskbar ");
+    has(&out, "+window-sample match-picture-match-desktop-front ");
     let out = t.send("!resize 0 match-ask-column width=460 height=321");
     has(&out, "@app-window match-ask height=321");
 
     let out = t.send("!press 2 match-ask-customize");
     has(&out, "-app-window match-ask");
     has(&out, "+app-window match-sheet");
-    has(&out, "+form-row match-dock-look-row");
-    has(&out, "note=\"Recommended: Taskbar\"");
+    // Everything is closed at first, and each group can be changed at once.
+    has_not(&out, "+form-row match-dock-look-row");
     has(
         &out,
-        "+checkbox match-use-overscroll label=\"Match theme\" checked=true events=change disabled",
+        "+checkbox match-group-desktop label=\"Match theme\" checked=false",
     );
-    let out = t.send("!change 0 match-use-dock-look checked=true");
+    has(
+        &out,
+        "+checkbox match-group-scrolling label=\"Match theme\" checked=true events=change class=shrink-0 disabled",
+    );
+    let out = t.send("!change 0 match-group-desktop checked=true");
     has(&out, ".set s:look ~dock-look");
     has_not(&out, "~scroll-bars");
-    let out = t.send("!change 1 match-use-dock-look checked=false");
+    let out = t.send("!change 1 match-group-desktop checked=false");
     has(&out, ".set s:look dock-look=dock");
+    let out = t.send("!press 2 match-open-desktop");
+    has(&out, "+form-row match-dock-look-row");
+    has(&out, "note=\"Recommended: Taskbar\"");
+    has_not(&out, "+form-row match-overscroll-row");
+    // Some are as before, and some aren't.
+    let out = t.send("!change 2 match-set-dock-side value=left");
+    has(&out, ".set s:look dock-side=left");
+    // The sheet is as high as what is in it.
+    t.send("!resize 1 match-room width=400 height=300");
+    let out = t.send("!resize 2 match-all-rows width=400 height=350");
+    has(&out, "@app-window match-sheet height=450");
+    has_not(
+        &t.send("!resize 3 match-room width=400 height=320"),
+        "@app-window",
+    );
+    let out = t.send("!press 3 match-open-desktop");
+    has(&out, "-form-row match-dock-look-row");
+    t.send("!change 3 match-set-dock-side value=bottom");
     let out = t.send("!change 2 match-set-overscroll value=off !press 3 match-all");
     has(&out, ".set s:look overscroll=off");
     has(&out, ".set s:look ~dock-look ~overscroll");
@@ -399,7 +429,10 @@ fn a_question_without_an_answer() {
     // The sheet can be opened at any time.
     let out = t.send("!press 3 theme-match");
     has(&out, "+app-window match-sheet");
-    has(&out, "+select match-set-scroll-bars");
+    has(
+        &t.send("!press 4 match-open-scrolling"),
+        "+select match-set-scroll-bars",
+    );
     has(&t.send("!close 0 match-sheet"), "-app-window match-sheet");
     // With the same theme, there is nothing to ask.
     t.send("!press 4 theme-change !pointerdown 1 style-0");

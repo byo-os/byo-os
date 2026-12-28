@@ -3233,6 +3233,7 @@ dependencies = [
 name = "byo-preferences"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "byo",
  "byo-about",
  "byo-kit",

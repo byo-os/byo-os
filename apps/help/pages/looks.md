@@ -18,7 +18,7 @@ A theme changes how windows, buttons and menus look. To choose one:
 Many themes also recommend other settings, such as a taskbar instead of the dock, or menus in windows. These stay as they are until you decide:
 
 - **Match Theme** changes all of them to what the theme recommends.
-- **Customize…** shows them in one place, with what the theme recommends for each.
+- **Customize…** shows them in groups, such as “Menus” or “Windows”. Select “Match theme” for a whole group, or open it to change each setting. A line in the box means that only some of them match.
 - **Keep Current Settings** changes nothing else.
 
 To do this later, choose Match Settings to Theme… next to “Theme”.

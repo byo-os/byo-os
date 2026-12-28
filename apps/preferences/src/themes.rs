@@ -10,7 +10,7 @@ use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has};
 
 use crate::colors::{Answered, Swatches};
-use crate::matching::Matching;
+use crate::matching::{Matching, Scene};
 use crate::parts::{button, ring, wide_row};
 use crate::settings::Settings;
 
@@ -333,9 +333,7 @@ impl Themes {
         let file = entry.file(look);
         let image = file.and_then(|f| self.pictures.get(&f)?.as_ref());
         let border = ring(is_chosen);
-        let class = format!(
-            "shrink-0 rounded-lg rounded-always border-2 {border} overflow-clip pointer-events-none"
-        );
+        let class = format!("shrink-0 {border} overflow-clip pointer-events-none");
         let props = vec![
             val("class", class),
             val("width", width.to_string()),
@@ -346,7 +344,7 @@ impl Themes {
                 // The picture is inside of the border, which shows which one is chosen.
                 page.put_with("view", id, &props, |page| {
                     let props = [
-                        val("class", "w-full h-full rounded-concentric rounded-always"),
+                        val("class", "w-full h-full rounded-concentric"),
                         image.prop("background-image"),
                     ];
                     page.put("view", &format!("{id}-image"), &props);
@@ -479,7 +477,7 @@ impl Themes {
 
     /// The window has gone, and the sheet with it.
     pub fn forget(&mut self) {
-        self.matching.forget();
+        self.matching.end();
         self.close();
     }
 
@@ -489,11 +487,11 @@ impl Themes {
     }
 
     /// People are done. If they have another theme now, they may be asked about other settings.
-    fn finish(&mut self, settings: &Settings, page: &mut Page) {
+    fn finish(&mut self, settings: &Settings, scene: &Scene, page: &mut Page) {
         self.close();
         page.remove("app-window", SHEET);
         let theme = find(&self.all, self.matching.theme());
-        self.matching.ask(theme, settings, page);
+        self.matching.ask(theme, settings, scene, page);
     }
 
     /// Choose the one at a place in the sheet. Returns what to change in the `appearance` object, all at once, so that
@@ -517,6 +515,7 @@ impl Themes {
         props: &[Prop],
         look: &[Prop],
         settings: &mut Settings,
+        scene: &Scene,
     ) -> Option<Answered> {
         let now = match self.matching.is_open() {
             true => self.matching.theme(),
@@ -545,7 +544,9 @@ impl Themes {
             }
             ("press", "theme-change") => self.open(look, settings, &mut page),
             _ if !self.is_choosing => return None,
-            ("press", "themes-done") | ("close", SHEET) => self.finish(settings, &mut page),
+            ("press", "themes-done") | ("close", SHEET) => {
+                self.finish(settings, scene, &mut page);
+            }
             ("pointerdown", id) => {
                 let i = id.strip_prefix("style-")?.parse().ok()?;
                 changes = self.choose(i, settings)?;
@@ -556,7 +557,7 @@ impl Themes {
                     return None;
                 }
                 match get(props, "key")? {
-                    "Escape" | "Enter" => self.finish(settings, &mut page),
+                    "Escape" | "Enter" => self.finish(settings, scene, &mut page),
                     key => {
                         let groups = self.grouped().into_iter();
                         let counts: Vec<usize> = groups.map(|(_, all)| all.len()).collect();

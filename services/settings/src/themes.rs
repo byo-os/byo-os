@@ -1268,6 +1268,8 @@ impl Theme {
             props.extend(shown.map(|(key, value)| val(key, &**value)));
         }
         props.extend(self.preview_props.iter().cloned());
+        // For pictures of what it does, also where it isn't what counts
+        props.extend(self.picture().map(|path| val("wallpaper", path)));
         let structure = self.structure.iter();
         props.extend(structure.filter(|p| CHOICES.contains(&p.key())).cloned());
         let accents = self.accents.iter().filter_map(|a| {

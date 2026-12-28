@@ -167,6 +167,7 @@ files, and makes these objects:
   `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look` and `app-accents`. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
   `preview` is the path of a [picture](../../assets/themes/THEMES.md#preview) of it, and `preview-version` is different when that has changed.
+  `wallpaper` is the path of its own wallpaper, if it has one.
 - `settings:standard` is a `desktop-theme`, too, but with the flag `standard`, and without `theme`: it only has pictures of our own look,
   `preview` and, for the dark, `preview-dark`. It isn't there without them.
 - `colors` has a line for each [combination of colors](../../assets/themes/THEMES.md#colors) of a theme: its ID, 14 colors (`face text window window-text title
@@ -210,7 +211,8 @@ that change by itself:
   theme, so nobody sees anything else in between: `.set settings:look theme=redmond-classic dock-look=dock menu-bar=global`.
 - When they are done, it asks once, if the theme recommends something else than what counts, with a small
   picture of the desktop for both answers. These are drawn (`mini.rs`), so they have the colors and settings that there are now. What a theme doesn't say, it
-  recommends as it is without one. “Match Theme” removes these keys again, “Customize…” shows all of them in one sheet, and
+  recommends as it is without one. “Match Theme” removes these keys again, “Customize…” shows all of them in one sheet, in
+  groups (`GROUPS` in `matching.rs`) that people match at once or open, and
   “Keep Current Settings” leaves everything as it is. So does closing Settings without an answer.
 - `position` and `style` in the domain `dock` count more than `dock-side` and `dock-look`, and `style` in `launcher` more than `launcher-look`. Matching removes them, too.
 - A wallpaper that people have chosen stays, and nothing is asked about it. The one that a theme brings goes with it.

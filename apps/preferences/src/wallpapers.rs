@@ -41,6 +41,13 @@ impl Wallpapers {
         }
     }
 
+    /// The path of the first one, if they are what someone wants
+    pub fn shown(&self, settings: &Settings) -> Option<&str> {
+        let first = self.pictures.values().next();
+        let first = first.filter(|_| settings.get("wallpapers-source") != OFF);
+        get(first?, "path").filter(|p| !p.is_empty())
+    }
+
     /// The rows about it. Returns whether there are pictures from the web, so that others don't matter.
     pub fn draw(&self, settings: &Settings, page: &mut Page) -> bool {
         let source = settings.get("wallpapers-source");

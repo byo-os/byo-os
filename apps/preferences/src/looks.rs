@@ -78,8 +78,7 @@ fn preview(scheme: &str, label: &str, is_chosen: bool, page: &mut Page) {
         &format!("scheme-{scheme}"),
         "flex flex-col items-center gap-1",
         |page| {
-            let class =
-                format!("w-[96px] h-[60px] rounded-lg border-2 {border} {back} p-2 overflow-clip");
+            let class = format!("w-[96px] h-[60px] {border} {back} p-2 overflow-clip");
             page.view(&part("back"), &class, |page| {
                 let class = format!("w-full h-full rounded {window} flex flex-col overflow-clip");
                 page.view(&part("window"), &class, |page| {

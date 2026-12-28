@@ -58,6 +58,7 @@ use defaults::Defaults;
 use devices::Devices;
 use dictionaries::Said;
 use hardware::Hardware;
+use matching::Scene;
 use pages::{Found, Info, PAGES, Place};
 use privacy::Privacy;
 use programs::Programs;
@@ -949,7 +950,13 @@ impl App {
             return true;
         }
         let look = &self.look.props;
-        let answered = (self.themes).sheet_event(kind, id, props, look, &mut self.settings);
+        let scene = Scene {
+            out: &self.out,
+            is_light: get(look, "color-scheme") == Some("light"),
+            from_web: self.wallpapers.shown(&self.settings),
+        };
+        let settings = &mut self.settings;
+        let answered = (self.themes).sheet_event(kind, id, props, look, settings, &scene);
         if let Some(answered) = answered {
             // The arrows shouldn't scroll as well.
             self.is_handled = kind == "keydown";
@@ -1117,12 +1124,12 @@ impl App {
     fn close(&mut self) -> bool {
         self.is_open = false;
         self.colors.forget();
-        self.themes.forget();
         self.hardware.leave(&self.out);
         self.out.batch(|em| {
             em.destroy("app-window", "settings")?;
             em.destroy("menu", "main-menu")
         });
+        self.themes.forget();
         self.spelling.dictionaries.is_busy()
     }
 

@@ -45,7 +45,7 @@ pub fn link(name: &str, icons: &str, label: &str, value: &str, page: &mut Page) 
         let class = "absolute -left-2 -right-2 inset-y-0 w-auto h-auto";
         let props = [
             val("aria-label", label),
-            val("variant", "ghost"),
+            val("variant", "row"),
             val("class", class),
         ];
         page.put("button", &id, &props);
@@ -154,7 +154,7 @@ pub fn swatch(
 /// The border of one of several pictures to choose from
 pub fn ring(is_chosen: bool) -> &'static str {
     match is_chosen {
-        true => "skin-picture-chosen",
+        true => "skin-picture skin-picture-chosen",
         false => "skin-picture",
     }
 }
@@ -171,7 +171,7 @@ pub fn picture(
     let border = ring(is_chosen);
     page.press(id, "flex flex-col items-center gap-1", |page| {
         let class = format!(
-            "relative w-[76px] h-[50px] shrink-0 rounded-lg border-2 {border} {SCREEN} \
+            "relative w-[76px] h-[50px] shrink-0 {border} {SCREEN} \
              flex overflow-clip pointer-events-none {class}"
         );
         page.view(&format!("{id}-screen"), &class, inside);
@@ -190,7 +190,7 @@ pub fn mark(is_chosen: bool) -> &'static str {
 /// A large screen, for something in its corners
 pub fn screen(id: &str, page: &mut Page, inside: impl FnOnce(&mut Page)) {
     let class = format!(
-        "relative w-full max-w-[420px] h-[150px] shrink-0 self-center rounded-xl border-2 border-line \
+        "relative w-full max-w-[420px] h-[150px] shrink-0 self-center skin-picture \
          {SCREEN} flex flex-col justify-between p-2 overflow-clip"
     );
     page.view(id, &class, inside);
