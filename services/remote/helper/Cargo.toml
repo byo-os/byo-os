@@ -12,6 +12,5 @@ path = "src/lib.rs"
 name = "byo-remote-helper"
 path = "src/main.rs"
 
-# Nothing else, as it has to run on computers that have nothing else of ours.
-[dependencies]
-libc = "0.2"
+# There are no dependencies, and there must not be any: `byo-remote` has all of the source in it, and builds it for other
+# systems without the internet or a C compiler, see `src/making.rs` there.

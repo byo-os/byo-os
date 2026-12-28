@@ -318,27 +318,41 @@ fn head(computer: &Computer) -> Part {
     })
 }
 
+/// The helper is on its way there.
+fn is_installing(app: &App, computer: &Computer) -> bool {
+    !computer.installing.is_empty() || app.installing.contains(&computer.id)
+}
+
 /// What is missing for apps, if something is
 fn helper(app: &App, computer: &Computer) -> Option<Part> {
     if !is_connected(computer) {
         return None;
     }
-    let is_installing = app.installing.contains(&computer.id);
-    let (label, action) = match &*computer.helper {
-        _ if is_installing => ("Installing the helper…", ""),
-        "missing" => ("The helper isn’t installed on this computer", "Install…"),
+    let (label, name, action) = match &*computer.helper {
+        _ if !computer.installing.is_empty() => ("Installing the helper…", "stop-install", "Stop"),
+        // The service hasn't said yet that it has begun.
+        _ if is_installing(app, computer) => ("Installing the helper…", "", ""),
+        "missing" => (
+            "The helper isn’t installed on this computer",
+            "install",
+            "Install…",
+        ),
         "old" => (
             "The helper on this computer is a different version",
+            "install",
             "Update…",
         ),
         _ => return None,
     };
-    let note = "It lists the apps there, and keeps them running while the connection is lost.";
+    let note = match &*computer.installing {
+        "" => "It lists the apps there, and keeps them running while the connection is lost.",
+        step => step,
+    };
     Some(Part::new("form-group", "helper", |id, page| {
         form::card(id, "Helper", page, |page| {
             form::row("helper-row", label, note, page, |page| {
                 if !action.is_empty() {
-                    button("do-install", action, "", "sm", page);
+                    button(&format!("do-{name}"), action, "", "sm", page);
                 }
             });
         });
@@ -471,6 +485,45 @@ pub fn adding_note(app: &App, page: &mut Page) {
     });
 }
 
+// -- More about an installation --------------------------------------------------------------------
+
+pub fn log(details: &str, page: &mut Page) {
+    let window = [
+        val("title", "Installing the Helper"),
+        val("app-id", APP),
+        val("parent", "w"),
+        val("width", "560"),
+        val("height", "400"),
+        flag("sheet"),
+        flag("modal"),
+    ];
+    let body = [
+        val("class", byo_kit::page::SHEET),
+        val("events", "keydown"),
+        flag("focusable"),
+    ];
+    page.put_with("app-window", "log", &window, |page| {
+        page.put_with("view", "log-body", &body, |page| {
+            let class = byo_kit::page::SHEET_TITLE;
+            page.text("log-title", "Installing the Helper", class);
+            let outside = "w-full flex-1 min-h-0 bg-raised rounded border border-line-faint";
+            page.scroll("log-lines", outside, "flex-col p-2", |page| {
+                // It has several lines, so it can't be a `text` of the page, which has none.
+                let text = [
+                    val("content", details),
+                    val("class", "text-xs font-mono text-fg break-words w-full"),
+                ];
+                page.put("text", "log-text", &text);
+            });
+            let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
+            page.view("log-row", class, |page| {
+                let props = [val("label", "Done"), val("variant", "primary")];
+                page.put("button", "log-done", &props);
+            });
+        });
+    });
+}
+
 // -- Menus ------------------------------------------------------------------------------------------
 
 /// Whether something can be done now
@@ -487,8 +540,9 @@ pub fn can(app: &App, name: &str) -> bool {
         "files" => is(&|c| is_connected(c) && c.has_files) && app.opener.is_some(),
         "install" => is(&|c| {
             let is_missing = matches!(&*c.helper, "missing" | "old");
-            is_connected(c) && is_missing && !app.installing.contains(&c.id)
+            is_connected(c) && is_missing && !is_installing(app, c)
         }),
+        "stop-install" => is(&|c| !c.installing.is_empty()),
         _ => true,
     }
 }

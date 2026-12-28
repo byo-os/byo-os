@@ -19,10 +19,14 @@ use byo_remote_helper::{encode, is_token};
 use crate::connection::{Change, Connection, Helper, Line, pause};
 use crate::entries::{self, App, Entries};
 use crate::hosts::{self, Added, Computer, Store};
+use crate::install::{Agreed, Outcome};
 use crate::source::Source;
 use crate::ssh::{self, Prompt, Why};
 use crate::tasks::{Done, Task};
+use crate::work::{Ask, Step, Stop};
 use crate::{door, place};
+
+const APP: &str = "org.byo.RemoteApps";
 
 /// What asks people in all other cases
 const OPENER: &str = "apps:opener";
@@ -32,6 +36,13 @@ const LOOK: Duration = Duration::from_secs(10);
 
 /// How long `byo-apps` may take to see a new file
 const PATIENCE: Duration = Duration::from_secs(15);
+
+/// What is over sooner than that has no `task`.
+const MOMENT: Duration = Duration::from_secs(1);
+
+/// How much of what programs have written is in an answer, and how many lines an alert has
+const LONGEST_LOG: usize = 16 * 1024;
+const LINES: usize = 12;
 
 /// So many apps may wait to be ended when there is a connection again.
 const MOST_STOPS: usize = 64;
@@ -44,6 +55,8 @@ pub enum Input {
     /// About an attempt to connect to a computer
     Change(String, u64, Change),
     Done(String, Done),
+    /// How far it is with the helper for a computer
+    Step(String, Step),
     /// One of our own programs, see `door.rs`
     Came(usize, Door),
     Said(usize, Vec<String>),
@@ -122,8 +135,28 @@ enum Question {
     Link(usize, String),
     /// There is no connection. Whether to try again
     Failed(String),
+    /// Something is needed for the helper of this computer.
+    Install(String),
+    /// Whether to install the helper there, as an app couldn't be opened without the right one
+    Helper(String),
+    /// The helper couldn't be installed. What programs have written about it
+    Log(String),
     /// It only says something.
     Note,
+}
+
+/// The helper is on its way to a computer.
+struct Installing {
+    /// The request to answer. There is none if we have offered it ourselves.
+    seq: Option<u64>,
+    agreed: Agreed,
+    stop: Stop,
+    step: Step,
+    since: Instant,
+    /// Someone has to answer something first.
+    is_asking: bool,
+    /// What the `task` has, if there is one
+    task: Option<Vec<Prop>>,
 }
 
 /// An app that opens as soon as `byo-apps` knows it
@@ -144,6 +177,9 @@ pub struct Service {
     /// Doors where nobody has said yet who it is
     doors: BTreeMap<usize, Door>,
     questions: BTreeMap<u64, Question>,
+    /// By the computers. The second ones have a `task` that says why it didn't work, until someone has seen that.
+    installs: BTreeMap<String, Installing>,
+    failures: BTreeMap<String, (String, String)>,
     opening: Vec<Opening>,
     /// What `byo-apps` knows
     tree: ObjectTree,
@@ -155,6 +191,11 @@ pub struct Service {
 /// The object of a computer
 fn object_of(id: &str) -> String {
     format!("c-{id}")
+}
+
+/// The `task` for its helper
+fn task_of(id: &str) -> String {
+    format!("helper-{id}")
 }
 
 /// Whether an icon has a name that we have a picture of, so nobody has to get it from there
@@ -184,6 +225,8 @@ impl Service {
             sessions: BTreeMap::new(),
             doors: BTreeMap::new(),
             questions: BTreeMap::new(),
+            installs: BTreeMap::new(),
+            failures: BTreeMap::new(),
             opening: Vec::new(),
             tree: ObjectTree::new(),
             next: 0,
@@ -203,6 +246,7 @@ impl Service {
             }
             Input::Change(id, attempt, change) => self.change(&id, attempt, change, now),
             Input::Done(id, done) => self.done(&id, done, now),
+            Input::Step(id, step) => self.step(&id, step, now),
             Input::Came(number, door) => drop(self.doors.insert(number, door)),
             Input::Said(number, words) => self.said(number, &words),
             Input::Left(number) => self.left(number, now),
@@ -220,6 +264,10 @@ impl Service {
         let due: Vec<String> = due.map(|h| h.computer.id.clone()).collect();
         for id in due {
             self.connect(&id, false);
+        }
+        let installs: Vec<String> = self.installs.keys().cloned().collect();
+        for id in installs {
+            self.show_task(&id, now);
         }
         let is_late = |o: &Opening| now.duration_since(o.since) > PATIENCE;
         let late: Vec<_> = self.opening.extract_if(.., |o| is_late(o)).collect();
@@ -251,6 +299,7 @@ impl Service {
         let gone = self.hosts.values().filter(|h| is_gone(h));
         let gone: Vec<String> = gone.map(|h| h.computer.id.clone()).collect();
         for id in gone {
+            self.stop_install(&id);
             self.source.disconnect(&id);
             self.hosts.remove(&id);
             self.page(|page| page.remove("remote-computer", &object_of(&id)));
@@ -284,6 +333,10 @@ impl Service {
 
     /// Tell others how it is with a computer, if that is new.
     fn show(&mut self, id: &str) {
+        let installing = self.installs.get(id).map(|i| match i.is_asking {
+            true => "Waiting for your answer…".to_owned(),
+            false => i.step.text(),
+        });
         let Some(host) = self.hosts.get_mut(id) else {
             return;
         };
@@ -331,6 +384,7 @@ impl Service {
             }
         };
         props.push(val("helper", helper));
+        props.extend(installing.map(|i| val("installing", i)));
         if host.said != props {
             self.out
                 .batch(|em| em.upsert("remote-computer", &object_of(id), &props));
@@ -365,6 +419,7 @@ impl Service {
     }
 
     fn disconnect(&mut self, id: &str) {
+        self.stop_install(id);
         let Some(host) = self.hosts.get_mut(id) else {
             return;
         };
@@ -467,16 +522,7 @@ impl Service {
         match done {
             Done::Nothing => {}
             Done::Apps(helper) => self.set_helper(id, helper),
-            Done::Installed(seq, result) => {
-                let props = match result {
-                    Ok(helper) => {
-                        self.set_helper(id, helper);
-                        Vec::new()
-                    }
-                    Err(why) => vec![val("error", "failed"), val("message", why)],
-                };
-                self.out.batch(|em| em.response("install", seq, &props));
-            }
+            Done::Installed(outcome) => self.installed(id, outcome),
             Done::Icon(app) => {
                 let all = self.entries.of(id);
                 if let Some(entry) = all.iter().find(|e| e.app.id == app.id) {
@@ -501,6 +547,238 @@ impl Service {
             self.show(id);
         }
     }
+
+    // -- The helper ------------------------------------------------------------------------
+
+    /// Put it on a computer. Returns whether there is a connection for that.
+    fn install(&mut self, id: &str, seq: Option<u64>, now: Instant) -> bool {
+        let (agreed, stop) = (Agreed::default(), Stop::default());
+        let task = Task::Install {
+            agreed,
+            stop: stop.clone(),
+        };
+        if !self.run(id, task) {
+            return false;
+        }
+        self.forget_failure(id);
+        let new = Installing {
+            seq,
+            agreed,
+            stop,
+            step: Step::Looking,
+            since: now,
+            is_asking: false,
+            task: None,
+        };
+        self.installs.insert(id.to_owned(), new);
+        self.show(id);
+        true
+    }
+
+    fn step(&mut self, id: &str, step: Step, now: Instant) {
+        if let Some(install) = self.installs.get_mut(id) {
+            install.step = step;
+            self.show_task(id, now);
+            self.show(id);
+        }
+    }
+
+    /// Have a `task` for it, if it takes long enough.
+    fn show_task(&mut self, id: &str, now: Instant) {
+        let title = format!("Installing the helper on “{}”", self.name_of(id));
+        let Some(install) = self.installs.get_mut(id) else {
+            return;
+        };
+        let is_long = install.step.is_long() || now.duration_since(install.since) >= MOMENT;
+        if install.is_asking || (install.task.is_none() && !is_long) {
+            return;
+        }
+        let mut props = vec![
+            val("title", title),
+            val("status", install.step.text()),
+            val("app-id", APP),
+            val("can", "cancel"),
+        ];
+        if let Step::Copying(done, total) = install.step {
+            props.push(val("done", done.to_string()));
+            props.push(val("total", total.to_string()));
+            props.push(val("unit", "bytes"));
+        }
+        if install.task.as_ref() != Some(&props) {
+            self.out.batch(|em| em.upsert("task", &task_of(id), &props));
+            install.task = Some(props);
+        }
+    }
+
+    fn stop_install(&mut self, id: &str) {
+        let Some(install) = self.installs.get(id) else {
+            return;
+        };
+        // Otherwise it ends in its thread, and we hear of that.
+        install.stop.set();
+        if install.is_asking {
+            let is_its = |q: &Question| matches!(q, Question::Install(i) if i == id);
+            let its = self.questions.extract_if(.., |_, q| is_its(q));
+            let its: Vec<u64> = its.map(|(number, _)| number).collect();
+            for number in its {
+                self.page(|page| page.remove("alert", &format!("q{number}")));
+            }
+            self.installed(id, Outcome::Stopped);
+        }
+    }
+
+    fn installed(&mut self, id: &str, outcome: Outcome) {
+        let Some(mut install) = self.installs.remove(id) else {
+            return;
+        };
+        let had_task = install.task.take().is_some();
+        let failure = match outcome {
+            Outcome::Ask(ask) if !install.stop.is_set() => {
+                if had_task {
+                    self.out.batch(|em| em.destroy("task", &task_of(id)));
+                }
+                match ask {
+                    Ask::AddTarget(_) => install.agreed.to_add = true,
+                    Ask::BuildThere(_) => install.agreed.to_build_there = true,
+                }
+                install.is_asking = true;
+                self.installs.insert(id.to_owned(), install);
+                self.show(id);
+                return self.ask_for_install(id, &ask);
+            }
+            Outcome::Ask(_) | Outcome::Stopped => None,
+            Outcome::Done(helper) => {
+                if let Some(host) = self.hosts.get_mut(id) {
+                    host.helper = helper;
+                }
+                if had_task {
+                    self.out.batch(|em| em.destroy("task", &task_of(id)));
+                }
+                self.show(id);
+                return self.answer_install(install.seq, &[]);
+            }
+            Outcome::Failed(why, log) => Some((why, log)),
+        };
+        self.show(id);
+        let Some((why, log)) = failure else {
+            if had_task {
+                self.out.batch(|em| em.destroy("task", &task_of(id)));
+            }
+            // Whoever has stopped it knows that.
+            return self.answer_install(install.seq, &[val("error", "cancelled")]);
+        };
+        let log = last(&log, LONGEST_LOG);
+        let mut props = failed(&why);
+        if !log.is_empty() {
+            props.push(val("details", log));
+        }
+        self.answer_install(install.seq, &props);
+        if install.seq.is_none() {
+            if had_task {
+                self.out.batch(|em| em.destroy("task", &task_of(id)));
+            }
+            self.tell_not_installed(id, &why, log);
+        } else if had_task {
+            // The app that has asked may be closed by now.
+            let state = [
+                val("state", "failed"),
+                val("status", &*why),
+                val("can", ""),
+                flag("default"),
+            ];
+            self.out.batch(|em| em.patch("task", &task_of(id), &state));
+            self.failures.insert(id.to_owned(), (why, log.to_owned()));
+        }
+    }
+
+    fn answer_install(&self, seq: Option<u64>, props: &[Prop]) {
+        if let Some(seq) = seq {
+            self.out.batch(|em| em.response("install", seq, props));
+        }
+    }
+
+    fn ask_for_install(&mut self, id: &str, ask: &Ask) {
+        let name = self.name_of(id);
+        let alert = match ask {
+            Ask::AddTarget(target) => {
+                let text = format!(
+                    "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {} \
+                     from the Rust project.",
+                    target.triple
+                );
+                let title = format!("Download what Rust needs to build for {}?", target.name);
+                Alert::new(&title).text(&text).button("yes", "Download")
+            }
+            Ask::BuildThere(why) => {
+                let text = format!(
+                    "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that \
+                     computer, and removed afterwards."
+                );
+                Alert::new(&format!("Build the helper on “{name}”?"))
+                    .text(&text)
+                    .button("yes", "Build")
+            }
+        };
+        self.ask(alert.cancel(), Question::Install(id.to_owned()));
+    }
+
+    /// Someone has answered that.
+    fn go_on_installing(&mut self, id: &str, may: bool, now: Instant) {
+        let Some(install) = self.installs.get_mut(id) else {
+            return;
+        };
+        install.is_asking = false;
+        if !may {
+            return self.installed(id, Outcome::Stopped);
+        }
+        (install.step, install.since) = (Step::Looking, now);
+        let task = Task::Install {
+            agreed: install.agreed,
+            stop: install.stop.clone(),
+        };
+        match self.run(id, task) {
+            true => self.show(id),
+            false => {
+                let why = "The connection was lost.".to_owned();
+                self.installed(id, Outcome::Failed(why, String::new()));
+            }
+        }
+    }
+
+    fn tell_not_installed(&mut self, id: &str, why: &str, log: &str) {
+        let title = format!("Can’t install the helper on “{}”", self.name_of(id));
+        let mut alert = Alert::new(&title).text(why);
+        if !log.is_empty() {
+            alert = alert
+                .button("ok", "OK")
+                .button("more", "More Info")
+                .with("cancel", "ok");
+        }
+        self.ask(alert, Question::Log(log.to_owned()));
+    }
+
+    /// The `task` says that it didn't work, and someone has seen it.
+    fn forget_failure(&mut self, id: &str) -> Option<(String, String)> {
+        let failure = self.failures.remove(id)?;
+        self.out.batch(|em| em.destroy("task", &task_of(id)));
+        Some(failure)
+    }
+
+    /// Someone did something with the `task`.
+    fn task_event(&mut self, kind: &str, id: &str) {
+        match kind {
+            "cancel" => self.stop_install(id),
+            "close" => drop(self.forget_failure(id)),
+            "activate" => {
+                if let Some((why, log)) = self.forget_failure(id) {
+                    self.tell_not_installed(id, &why, &log);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    // -- Other things ------------------------------------------------------------------------
 
     fn name_of(&self, id: &str) -> String {
         let host = self.hosts.get(id);
@@ -665,7 +943,14 @@ impl Service {
                 if kind.as_str() == "press"
                     && let Some(number) = number.and_then(|n| n.parse().ok())
                 {
-                    self.answered(number, Answer::of(&props));
+                    self.answered(number, Answer::of(&props), now);
+                }
+                let task = id
+                    .rsplit(':')
+                    .next()
+                    .and_then(|t| t.strip_prefix("helper-"));
+                if let Some(computer) = task {
+                    self.task_event(kind.as_str(), computer);
                 }
                 self.out
                     .batch(|em| em.ack(kind.as_str(), seq, &[val("handled", "true")]));
@@ -735,12 +1020,16 @@ impl Service {
                     _ => self.know(&id, &app, true),
                 }
             }
+            "install" if self.installs.contains_key(&id) => {
+                return Some(failed("The helper is already being installed."));
+            }
             "install" => {
-                return match self.run(&id, Task::Install(seq)) {
+                return match self.install(&id, Some(seq), now) {
                     true => None,
                     false => error("offline"),
                 };
             }
+            "stop-install" => self.stop_install(&id),
             _ => return error("unhandled"),
         }
         Some(Vec::new())
@@ -882,7 +1171,8 @@ impl Service {
                 }
             }
             ["gone"] => self.set_state(number, Shown::Gone),
-            ["failed", why] => self.tell_failed(number, why),
+            ["failed", why] => self.tell_failed(number, why, ""),
+            ["failed", why, helper] => self.tell_failed(number, why, helper),
             ["open", ref paths @ ..] => {
                 let Some(session) = self.sessions.get(&number) else {
                     return;
@@ -921,21 +1211,41 @@ impl Service {
         }
     }
 
-    fn tell_failed(&mut self, number: usize, why: &str) {
+    /// `helper` says what is wrong with that, if it is because of it.
+    fn tell_failed(&mut self, number: usize, why: &str, helper: &str) {
         let Some(session) = self.sessions.get(&number) else {
             return;
         };
-        let app = self.app_name(&entries::app_id(&session.computer, &session.app));
-        let computer = self.name_of(&session.computer);
+        let id = session.computer.clone();
+        let app = self.app_name(&entries::app_id(&id, &session.app));
+        let computer = self.name_of(&id);
         let alert = Alert::new(&format!("Can’t open “{app}” on “{computer}”"));
-        self.ask(alert.text(&with_period(why)), Question::Note);
+        let alert = alert.text(&with_period(why));
+        let label = match helper {
+            "missing" => "Install Helper",
+            "old" => "Update Helper",
+            _ => return self.ask(alert, Question::Note),
+        };
+        self.set_helper(
+            &id,
+            match helper {
+                "old" => Helper::Old,
+                _ => Helper::Missing,
+            },
+        );
+        // One question about it is enough.
+        let is_asked = |q: &Question| matches!(q, Question::Helper(i) if *i == id);
+        if !self.installs.contains_key(&id) && !self.questions.values().any(is_asked) {
+            let alert = alert.button("yes", label).cancel();
+            self.ask(alert, Question::Helper(id));
+        }
     }
 
     fn left(&mut self, number: usize, now: Instant) {
         self.doors.remove(&number);
         let is_its = |q: &Question| match q {
             Question::Ssh(n, ..) | Question::Say(n, ..) | Question::Link(n, _) => *n == number,
-            Question::Failed(_) | Question::Note => false,
+            _ => false,
         };
         let its = self.questions.iter().filter(|(_, q)| is_its(q));
         let its: Vec<u64> = its.map(|(id, _)| *id).collect();
@@ -969,7 +1279,7 @@ impl Service {
         self.questions.insert(id, question);
         self.page(|page| {
             alert
-                .with("app-id", "org.byo.RemoteApps")
+                .with("app-id", APP)
                 .with("icon", "sf:network fd:network-server")
                 .put(&format!("q{id}"), page);
             // Other programs can't give the answer.
@@ -1063,7 +1373,7 @@ impl Service {
         self.ask(alert, Question::Link(number, url.to_owned()));
     }
 
-    fn answered(&mut self, id: u64, answer: Answer) {
+    fn answered(&mut self, id: u64, answer: Answer, now: Instant) {
         self.page(|page| page.remove("alert", &format!("q{id}")));
         match self.questions.remove(&id) {
             Some(Question::Ssh(_, mut door, prompt)) => {
@@ -1081,6 +1391,21 @@ impl Service {
                 let seq = self.next;
                 self.out
                     .batch(|em| em.request("open", seq, OPENER, &[val("url", url)]));
+            }
+            Some(Question::Install(computer)) => {
+                self.go_on_installing(&computer, answer.button == "yes", now);
+            }
+            Some(Question::Helper(computer)) if answer.button == "yes" => {
+                if !self.installs.contains_key(&computer) && !self.install(&computer, None, now) {
+                    self.tell_not_installed(&computer, "The connection was lost.", "");
+                }
+            }
+            Some(Question::Log(log)) if answer.button == "more" => {
+                let lines: Vec<&str> = log.lines().collect();
+                let end = lines.len().saturating_sub(LINES);
+                let text = byo_kit::page::cut(&lines[end..].join("\n"), 1500);
+                let alert = Alert::new("What was reported").text(&text);
+                self.ask(alert, Question::Note);
             }
             Some(Question::Failed(computer)) if answer.button == "again" => {
                 self.connect(&computer, true)
@@ -1111,6 +1436,19 @@ impl Session {
 
 fn failed(why: &str) -> Vec<Prop> {
     vec![val("error", "failed"), val("message", why)]
+}
+
+/// The end of a text, from the beginning of a line
+fn last(text: &str, most: usize) -> &str {
+    let text = text.trim_end();
+    let start = text.len().saturating_sub(most);
+    if start == 0 {
+        return text;
+    }
+    let mut breaks = text
+        .char_indices()
+        .filter(|(at, c)| *at >= start && *c == '\n');
+    breaks.next().map_or("", |(at, _)| &text[at + 1..])
 }
 
 fn with_period(text: &str) -> String {
@@ -1368,6 +1706,127 @@ mod tests {
         (test.take)();
         test.service.hear(Input::Left(4), test.now);
         test.has(&["-alert q"]);
+    }
+
+    /// The number of the alert that was made last
+    fn question(out: &str) -> String {
+        let rest = out.rsplit("+alert ").next().unwrap();
+        rest.split(' ').next().unwrap().to_owned()
+    }
+
+    impl Test {
+        fn step(&mut self, step: Step) {
+            self.service
+                .hear(Input::Step("office".into(), step), self.now);
+        }
+
+        fn installed(&mut self, outcome: Outcome) {
+            let done = Done::Installed(outcome);
+            self.service
+                .hear(Input::Done("office".into(), done), self.now);
+        }
+
+        /// What was allowed for the last attempt, and what stops it
+        #[track_caller]
+        fn last_install(&self) -> (Agreed, Stop) {
+            match self.tasks.borrow().last() {
+                Some(Task::Install { agreed, stop }) => (*agreed, stop.clone()),
+                _ => panic!("the helper isn't being installed"),
+            }
+        }
+    }
+
+    #[test]
+    fn installing_the_helper() {
+        let mut test = Test::new("install");
+        test.send("?install 2 remote:c-office");
+        test.has(&[".install 2 error=offline"]);
+        test.send("?connect 3 remote:c-office");
+        test.up();
+        test.send("?install 4 remote:c-office");
+        let out = test.has(&["installing=Preparing…"]);
+        assert!(!out.contains("+task") && !out.contains(".install"), "{out}");
+        test.send("?install 5 remote:c-office");
+        test.has(&[".install 5 error=failed", "already being installed"]);
+        let target = &crate::target::ALL[1];
+        test.installed(Outcome::Ask(Ask::AddTarget(target)));
+        let out = test.has(&[
+            "build for Linux on 64-bit ARM?",
+            target.triple,
+            "only-people",
+        ]);
+        assert!(!out.contains("+task"), "{out}");
+        test.send(&format!("!press 0 {} button=yes", question(&out)));
+        assert!(test.last_install().0.to_add);
+        test.step(Step::Building(target));
+        test.has(&["+task helper-office", "can=cancel"]);
+        test.step(Step::Copying(10, 100));
+        test.has(&["done=10 total=100 unit=bytes"]);
+        let listed = entries::Listed {
+            version: 1,
+            ..Default::default()
+        };
+        test.installed(Outcome::Done(Helper::There(listed)));
+        let out = test.has(&["-task helper-office", ".install 4", "helper=installed"]);
+        assert!(!out.contains("error"), "{out}");
+    }
+
+    #[test]
+    fn an_installation_that_ends_early() {
+        let mut test = Test::new("early");
+        test.send("?connect 2 remote:c-office");
+        test.up();
+        test.send("?install 3 remote:c-office");
+        test.later(2);
+        test.has(&["+task helper-office"]);
+        test.send("!cancel 0 helper-office");
+        assert!(test.last_install().1.is_set());
+        test.installed(Outcome::Stopped);
+        test.has(&["-task helper-office", ".install 3 error=cancelled"]);
+        // Nothing is built there without an answer.
+        test.send("?install 4 remote:c-office");
+        let why = "Rust isn’t installed on this computer.".to_owned();
+        test.installed(Outcome::Ask(Ask::BuildThere(why)));
+        let out = test.has(&["Build the helper on “Office”?", "Rust isn’t installed on"]);
+        let count = test.tasks.borrow().len();
+        test.send(&format!("!press 1 {} button=cancel", question(&out)));
+        test.has(&[".install 4 error=cancelled"]);
+        assert_eq!(test.tasks.borrow().len(), count);
+        test.send("?install 5 remote:c-office");
+        test.later(2);
+        (test.take)();
+        test.installed(Outcome::Failed("No Rust.".into(), "error: x\n".into()));
+        test.has(&[
+            ".install 5 error=failed message=\"No Rust.\" details=\"error: x\"",
+            "@task helper-office state=failed",
+        ]);
+        test.send("!activate 1 helper-office");
+        let out = test.has(&["-task helper-office", "more=More Info"]);
+        test.send(&format!("!press 2 {} button=more", question(&out)));
+        test.has(&["error: x"]);
+    }
+
+    #[test]
+    fn an_app_without_the_right_helper() {
+        let mut test = Test::new("helper");
+        test.door(1, &APP);
+        test.up();
+        (test.take)();
+        test.say(1, &["failed", "It is a different version.", "old"]);
+        let out = test.has(&["Can’t open “notes”", "Update Helper", "helper=old"]);
+        test.send(&format!("!press 0 {} button=yes", question(&out)));
+        assert_eq!(test.last_install().0, Agreed::default());
+        // Nobody has asked for that with a request.
+        test.installed(Outcome::Failed("No Rust.".into(), String::new()));
+        let out = test.has(&["Can’t install the helper on “Office”", "No Rust."]);
+        assert!(!out.contains(".install"), "{out}");
+    }
+
+    #[test]
+    fn the_end_of_a_log() {
+        assert_eq!(last("ab\ncd\nef\n", 100), "ab\ncd\nef");
+        assert_eq!(last("ab\ncd\nef\n", 4), "ef");
+        assert_eq!(last("üüü", 1), "");
     }
 
     #[test]

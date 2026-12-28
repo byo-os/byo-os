@@ -5,9 +5,14 @@ pub mod apps;
 pub mod folder;
 pub mod keeper;
 pub mod link;
+pub mod system;
 
-/// If it is another one, the two ends don't understand each other.
+/// If it is another one, the two ends don't understand each other. It is also in [`HELLO`] and [`ANSWER`].
 pub const VERSION: u32 = 1;
+
+/// What the first lines of all versions begin with
+pub const HELLO_START: &str = "byo-remote-link ";
+pub const ANSWER_START: &str = "byo-remote-answer ";
 
 /// What comes before the first frame. The shell of the other computer may have written something else by then.
 pub const HELLO: &[u8] = b"\nbyo-remote-link 1\n";
@@ -67,6 +72,13 @@ mod tests {
             assert!(!encoded.contains([' ', '\n', '\t', '\'']), "{encoded}");
         }
         assert_eq!(decode("%zz%"), "%zz%");
+    }
+
+    #[test]
+    fn each_version_says_which_one_it_is() {
+        let hello = format!("\n{HELLO_START}{VERSION}\n");
+        assert_eq!(hello.as_bytes(), HELLO);
+        assert_eq!(format!("{ANSWER_START}{VERSION}"), ANSWER);
     }
 
     #[test]

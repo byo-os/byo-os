@@ -33,6 +33,8 @@ struct Computer {
     state: String,
     note: String,
     helper: String,
+    /// How far it is with the helper, if that is on its way
+    installing: String,
     home: String,
     latency: Option<u32>,
     /// How many apps there are there that need a screen of their own
@@ -80,6 +82,8 @@ enum Question {
     Remove(String),
     Install(String),
     Command(String),
+    /// The helper couldn't be installed. What was written about it
+    Failed(String),
     Note,
 }
 
@@ -102,6 +106,8 @@ struct App {
     question: Option<Question>,
     /// The sheet for adding a computer is there, with what went wrong.
     adding: Option<String>,
+    /// The sheet that says more about an installation is there.
+    has_log: bool,
     fields: HashMap<&'static str, String>,
     opener: Option<String>,
     asked: HashMap<u64, Asked>,
@@ -154,6 +160,7 @@ impl App {
             installing: Vec::new(),
             question: None,
             adding: None,
+            has_log: false,
             fields: HashMap::new(),
             opener: None,
             asked: HashMap::new(),
@@ -181,6 +188,7 @@ impl App {
         self.is_open = false;
         self.end_question();
         self.end_adding();
+        self.end_log();
         self.drawn = draw::Drawn::default();
         self.page(|page| {
             page.remove("menu", "bar");
@@ -236,6 +244,7 @@ impl App {
             state: text(c, "state").to_owned(),
             note: text(c, "note").to_owned(),
             helper: text(c, "helper").to_owned(),
+            installing: text(c, "installing").to_owned(),
             home: text(c, "home").to_owned(),
             latency: text(c, "latency").parse().ok(),
             others: text(c, "others").parse().unwrap_or(0),
@@ -331,9 +340,20 @@ impl App {
             }
             (Asked::Installed(id), error) => {
                 self.installing.retain(|i| *i != id);
+                // Whoever has stopped it knows that.
+                let error = error.filter(|_| get(props, "error") != Some("cancelled"));
                 if let Some(error) = error {
                     let name = self.with_id(&id).map_or("", |c| &c.name).to_owned();
-                    self.tell(&format!("Can’t install the helper on “{name}”"), &error);
+                    let title = format!("Can’t install the helper on “{name}”");
+                    match get(props, "details") {
+                        Some(details) => {
+                            let alert = Alert::new(&title).text(&error);
+                            let alert = alert.button("ok", "OK").button("more", "More Info");
+                            let question = Question::Failed(details.to_owned());
+                            self.question(question, alert.with("cancel", "ok"));
+                        }
+                        None => self.tell(&title, &error),
+                    }
                 }
             }
             (Asked::Other(title), Some(error)) => self.tell(title, &error),
@@ -377,6 +397,14 @@ impl App {
                 self.installing.push(id);
                 self.draw();
             }
+            (Some(Question::Failed(details)), "more") => {
+                self.end_log();
+                self.has_log = true;
+                self.page(|page| {
+                    draw::log(&details, page);
+                    page.focus("log-body", "");
+                });
+            }
             (Some(Question::Command(id)), "run") if !answer.text.trim().is_empty() => {
                 let command = [val("command", answer.text.trim())];
                 self.ask_of(
@@ -387,6 +415,12 @@ impl App {
                 );
             }
             _ => {}
+        }
+    }
+
+    fn end_log(&mut self) {
+        if std::mem::take(&mut self.has_log) {
+            self.page(|page| page.remove("app-window", "log"));
         }
     }
 
@@ -461,9 +495,12 @@ impl App {
             "install" => {
                 let alert = Alert::new(&format!("Install the helper on “{}”?", computer.name));
                 let text = "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps \
-                            them running while the connection is lost.";
+                            them running while the connection is lost. If there is none for its system yet, it is built first.";
                 let alert = alert.text(text).button("install", "Install").cancel();
                 self.question(Question::Install(id), alert);
+            }
+            "stop-install" => {
+                self.ask_of(&id, "stop-install", &[], Asked::Other("Can’t stop it"));
             }
             "toolbar" => {
                 self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]));
@@ -550,6 +587,11 @@ impl App {
                 self.draw();
             }
             ("ask", "press") => self.answered(Answer::of(props)),
+            ("log", "close") | ("log-done", "press") => self.end_log(),
+            ("log-body", "keydown") => match get(props, "key") {
+                Some("Escape" | "Enter") => self.end_log(),
+                _ => return false,
+            },
             ("add", "close") | ("add-no", "press") => self.end_adding(),
             ("add-yes", "press") => self.add(),
             ("add-body", "keydown") => match get(props, "key") {

@@ -4,6 +4,8 @@ use std::io;
 use std::os::unix::fs::{DirBuilderExt, MetadataExt};
 use std::path::{Path, PathBuf};
 
+use crate::system;
+
 /// The names of sockets can't be longer than about 100 bytes, and `ssh` adds a few of its own to them.
 const LONGEST: usize = 50;
 
@@ -13,8 +15,7 @@ pub fn private(name: &str) -> io::Result<PathBuf> {
     let runtime = runtime.filter(|r| r.is_absolute() && r.is_dir());
     let path = match runtime.map(|r| r.join(name)) {
         Some(path) if path.as_os_str().len() <= LONGEST => path,
-        // SAFETY: This only returns a number.
-        _ => PathBuf::from(format!("/tmp/{name}-{}", unsafe { libc::geteuid() })),
+        _ => PathBuf::from(format!("/tmp/{name}-{}", system::user())),
     };
     make(&path)?;
     Ok(path)
@@ -28,8 +29,7 @@ pub fn make(path: &Path) -> io::Result<()> {
         _ => {}
     }
     let found = std::fs::symlink_metadata(path)?;
-    // SAFETY: As above.
-    let is_own = found.uid() == unsafe { libc::geteuid() };
+    let is_own = found.uid() == system::user();
     match found.is_dir() && is_own && found.mode() & 0o077 == 0 {
         true => Ok(()),
         false => Err(io::Error::other(format!(

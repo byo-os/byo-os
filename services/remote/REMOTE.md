@@ -18,8 +18,8 @@ in Files. The app is Remote Apps (`byo-remote-apps`).
 | `byo-remote-run` | One for each app that is open. To the orchestrator, it is the app. It passes on what that says, and [translates](#what-is-where) it |
 | `byo-remote-helper` | On the other computer. It lists the apps there, and keeps them while the connection is lost |
 
-Only the helper has to be installed there. Without it, files and single commands still work. `?install` copies it to `~/.local/bin`, if there is
-one for that system next to our programs: `byo-remote-helper`, or `byo-remote-helper-linux-aarch64` and the like for others. It only needs libc.
+Only the helper has to be installed there. Without it, files and single commands still work. `?install` puts it into `~/.local/bin`, see
+[below](#the-helper).
 
 ## Computers
 
@@ -39,7 +39,7 @@ higher: that is about 8 open apps.
 - Nothing of this computer is forwarded, neither the agent nor ports.
 
 `state` is `off`, `connecting`, `connected`, `lost` or `failed`, and `note` says why, for people. With `trying`, there is or will be another attempt. `helper` is
-`unknown`, `missing`, `old` or `installed`.
+`unknown`, `missing`, `old` or `installed`. While it is being installed, `installing` says how far that is, for people.
 
 | Request | |
 |---|---|
@@ -50,9 +50,45 @@ higher: that is about 8 open apps.
 | `?refresh` | Have the helper look again |
 | `?launch app=` or `command=` | Opens it |
 | `?keep app= to=on` | Has it in the launcher, or with `off` not any more |
-| `?install` | The helper |
+| `?install` | The helper. The answer comes once it is there. If it isn't, it has `error`, `message`, and in `details` what programs have written. If someone has stopped it, the `error` is `cancelled` |
+| `?stop-install` | Ends that |
 
 Errors can have a `message` for people. Only programs with the profile `computers` may see and ask all this.
+
+## The helper
+
+It has to be one for the system of the other computer, which `uname` says (`target.rs`). The first of these that runs there is taken (`install.rs`):
+
+1. One **next to our programs**: `byo-remote-helper-linux-aarch64` and the like, or `byo-remote-helper` if it is the same system. `./build.sh --helpers` builds
+   all of them ahead.
+2. One that was **built before**, in `~/.cache/byo-os/remote-helper`. Each version of the source and each system has its own there.
+3. It is **built here** (`making.rs`), if there is `cargo`. This happens once for each system.
+4. It is **built there**, if that computer has `cargo`, and someone agrees. This also works for systems that aren't in our list.
+5. Otherwise, a message says what is missing.
+
+All of its source is in `byo-remote` itself, so nobody has to find the folder that it was built from, and it is always the version that fits. It has
+no dependencies, and must not get any: so nothing is downloaded, and no C compiler is needed. For Linux, it is a static program with musl, linked
+by Rust's own `rust-lld`, which runs on all distributions.
+
+| Systems | Built on |
+|---|---|
+| Linux on x86-64, 64-bit ARM, and 32-bit ARM (ARMv7) | any computer with Rust |
+| macOS on Apple silicon and Intel | only a Mac, with the tools of Xcode |
+
+Rust needs its standard library for each of them. If that isn't there, someone is asked before `rustup target add` gets it. Without `rustup`, such as
+with the Rust of a distribution, it can't be added here. The version of Rust is that of `rust-toolchain.toml`, if `rustup` has it, or else the default one.
+
+It is a `task` that can be stopped, and what is built has the lowest priority. A build on the other computer ends if the connection does, and nothing of the source stays there.
+
+The new helper is copied next to the old one, and has to answer `--version` with the same version as ours. Only then does it take the place of the old one, in one
+step. Apps that are open go on with the old one until they quit. `~/.local/bin` counts before other folders, so an older helper of the system isn't in the way.
+
+The commands for the other computer are fixed scripts. What it says is never a part of one, nor of one here: the name of its system only chooses a line of our list.
+
+If the version (`VERSION` in `helper/src/lib.rs`) is another one than ours, `helper` is `old`, and Remote Apps offers to update it. If an app can't be opened because the
+helper is missing or old, the alert has a button for that, too. Change the version if both ends wouldn't understand each other any more.
+
+`byo-remote --helpers <folder>` only builds all of them, into a folder, without the desktop.
 
 ## Apps
 

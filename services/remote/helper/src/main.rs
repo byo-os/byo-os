@@ -7,6 +7,7 @@
 //! byo-remote-helper run <token> <client> <command>   the same with a command
 //! byo-remote-helper join <token>                     connect to it again
 //! byo-remote-helper stop <token>                     end it
+//! byo-remote-helper --version                        whether it runs here, and speaks the same as the other end
 //! ```
 //!
 //! Arguments are as [`byo_remote_helper::encode`] writes them.
@@ -34,6 +35,10 @@ fn main() -> ExitCode {
         ["run", token, client, command] => start(token, client, "", &[command]),
         ["join", token] => keeper::join(token),
         ["stop", token] => keeper::stop(token),
+        ["--version"] => {
+            println!("byo-remote-helper {VERSION}");
+            Ok(())
+        }
         // Only `keeper::start` uses this.
         ["keep", token, client, id, ref items @ ..] => keep(token, client, id, items),
         _ => {

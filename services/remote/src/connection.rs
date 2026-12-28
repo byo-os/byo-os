@@ -227,8 +227,12 @@ fn start_sftp(mut command: Command) -> Option<Sftp> {
 
 /// What a command writes, if it ends well
 pub fn output(mut command: Command) -> Option<String> {
-    let mut child = command.stderr(Stdio::null()).spawn().ok()?;
-    drop(child.stdin.take());
+    let child = command
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn();
+    let mut child = child.ok()?;
     let mut text = Vec::new();
     let read = child.stdout.take()?.take(LONGEST).read_to_end(&mut text);
     let status = child.wait().ok()?;
@@ -239,8 +243,12 @@ pub fn output(mut command: Command) -> Option<String> {
 
 /// Ask the helper which apps there are.
 pub fn apps(address: &str, control: &Path) -> Helper {
-    let text = output(ssh::run(address, control, &ssh::helper(&["apps"])));
-    text.map_or(Helper::Unknown, |t| helper_of(&t))
+    ask_helper(ssh::run(address, control, &ssh::helper(&["apps"])))
+}
+
+/// The same with a command that is there already
+pub fn ask_helper(command: Command) -> Helper {
+    output(command).map_or(Helper::Unknown, |t| helper_of(&t))
 }
 
 fn helper_of(text: &str) -> Helper {
@@ -248,8 +256,14 @@ fn helper_of(text: &str) -> Helper {
         Some(listed) if listed.version == byo_remote_helper::VERSION => Helper::There(listed),
         Some(_) => Helper::Old,
         None if text.contains(ssh::NO_HELPER) => Helper::Missing,
+        // It speaks so differently that nothing else of it can be read.
+        None if text.lines().any(is_other_answer) => Helper::Old,
         None => Helper::Unknown,
     }
+}
+
+fn is_other_answer(line: &str) -> bool {
+    line.starts_with(byo_remote_helper::ANSWER_START) && line != byo_remote_helper::ANSWER
 }
 
 /// How long to wait before the next try
@@ -275,5 +289,6 @@ mod tests {
         let own = byo_remote_helper::VERSION;
         assert!(matches!(helper_of(&answer(own)), Helper::There(_)));
         assert_eq!(helper_of(&answer(own + 1)), Helper::Old);
+        assert_eq!(helper_of("hi\nbyo-remote-answer 0\n?\n"), Helper::Old);
     }
 }

@@ -17,7 +17,7 @@ use byo::scanner::{Handler, Scanner};
 use byo::{Command, kitty_gfx};
 use byo_kit::opening;
 use byo_remote_helper::link::{Frame, Frames, Link};
-use byo_remote_helper::{HELLO, new_token};
+use byo_remote_helper::{HELLO, HELLO_START, new_token};
 
 use crate::entries::What;
 use crate::translate::{Translator, Wish, answer_pings};
@@ -73,6 +73,8 @@ enum End {
     Lost,
     /// The app isn't there any more, for this reason.
     Gone(String),
+    /// There is no helper, or with `true` one of another version.
+    NoHelper(bool),
 }
 
 /// Never returns if there is something to run.
@@ -168,6 +170,18 @@ impl Runner {
                         self.leave(1);
                     }
                     eprintln!("The app isn’t running on the other computer any more: {why}");
+                    self.tell_door(&["gone"]);
+                }
+                End::NoHelper(is_other) => {
+                    let (why, what) = match is_other {
+                        true => ("The helper there is a different version.", "old"),
+                        false => ("The helper isn’t installed there.", "missing"),
+                    };
+                    eprintln!("The app can’t be shown: {why}");
+                    if !*lock(&self.has_started) {
+                        self.tell_door(&["failed", why, what]);
+                        self.leave(1);
+                    }
                     self.tell_door(&["gone"]);
                 }
             }
@@ -418,6 +432,11 @@ impl Runner {
             let Ok(all) = frames.feed(data) else {
                 return false;
             };
+            // It would wait for something that we never say.
+            if !frames.has_begun() && is_other_version(&before) {
+                end = End::NoHelper(true);
+                return false;
+            }
             for frame in all {
                 match link.hear(number, frame) {
                     Ok(Some(Frame::Hello(_))) => {
@@ -450,10 +469,18 @@ impl Runner {
         });
         link.disconnect(number);
         if String::from_utf8_lossy(&before).contains(ssh::NO_HELPER) {
-            return End::Gone("byo-remote-helper isn’t installed there".into());
+            return End::NoHelper(false);
         }
         end
     }
+}
+
+/// Whether a helper has said hello in what is there, but not as ours does
+fn is_other_version(said: &[u8]) -> bool {
+    let said = String::from_utf8_lossy(said);
+    // The last line may not be all there yet.
+    let whole = said.rfind('\n').map_or("", |end| &said[..end]);
+    whole.lines().any(|l| l.starts_with(HELLO_START))
 }
 
 /// Finds commands in what the app writes, and passes them on.
@@ -542,5 +569,21 @@ fn byo_read(from: &mut impl Read, mut f: impl FnMut(&[u8]) -> bool) {
             Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
             Err(_) => return,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_helper_of_another_version() {
+        assert!(is_other_version(b"Welcome\n\nbyo-remote-link 99\n"));
+        assert!(!is_other_version(b"Welcome\n\nbyo-remote-link 9"));
+        assert!(!is_other_version(b"Welcome\n"));
+        // Ours has begun by then.
+        let mut frames = Frames::after(HELLO);
+        frames.feed(HELLO).unwrap();
+        assert!(frames.has_begun());
     }
 }

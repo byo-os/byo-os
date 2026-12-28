@@ -8,7 +8,7 @@
 //! ← go <address> <control> <home>                              there is a connection
 //! → up | lost | gone                                           how it is with the app
 //! → open <path> …    → link <url>                              the app wants to open something
-//! → failed <why>                                               it couldn't even start
+//! → failed <why> [missing | old]                               it couldn't even start, maybe because of the helper
 //! → stop <token>                                               nobody shows this app there any more
 //! ← quit
 //!

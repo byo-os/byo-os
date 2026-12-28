@@ -449,15 +449,6 @@ impl Sftp {
             }
         }
     }
-
-    /// Allow the owner to run a file.
-    pub fn make_program(&self, path: &str) -> Result {
-        const SETSTAT: u8 = 9;
-        let mut body = with_text(path.as_bytes());
-        body.extend(4u32.to_be_bytes());
-        body.extend(0o755u32.to_be_bytes());
-        done(&self.call(SETSTAT, &body)?)
-    }
 }
 
 fn is_end(packet: &Packet) -> bool {

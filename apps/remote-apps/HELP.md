@@ -13,6 +13,12 @@ Press ⌘N, and enter the address, such as `ana@office.example.com`. Computers i
 - To open apps, install the helper on the other computer: choose *Install Helper…*. The app then has a window here, but runs there.
 - Press ⇧⌘R to run a single command.
 
+## Install the helper
+
+The helper is copied to `~/.local/bin` on the other computer. If there is none for its system yet, it is built first, which needs [Rust](https://rustup.rs) on one of the two computers. You are asked before anything is downloaded, or built on the other computer. To stop it, choose *Stop*.
+
+If it can’t be installed, *More Info* shows what went wrong. After an update of BYO/OS, the helper may have to be updated, too: choose *Update…*.
+
 ## If the connection is lost
 
 Remote Apps connects again by itself. With the helper, apps keep running in the meantime.

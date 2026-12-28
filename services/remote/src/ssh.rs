@@ -6,9 +6,10 @@ use std::process::{Command, Stdio};
 
 use crate::hosts::Computer;
 
-/// Where people often put programs that a shell without a terminal doesn't find
-const PATHS: &str =
-    "$PATH:$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/bin:/opt/homebrew/bin:/usr/lib/byo-os";
+/// Where people often put programs that a shell without a terminal doesn't find. We put the helper into the first one, and it
+/// has to count more than an older one elsewhere.
+pub const PATHS: &str =
+    "$HOME/.local/bin:$PATH:$HOME/.cargo/bin:/usr/local/bin:/opt/homebrew/bin:/usr/lib/byo-os";
 
 /// What the script writes if there is no helper
 pub const NO_HELPER: &str = "byo-remote-no-helper";
@@ -16,6 +17,12 @@ pub const NO_HELPER: &str = "byo-remote-no-helper";
 /// For the shell of the other computer. `fish` reads it in the same way.
 fn quoted(text: &str) -> String {
     format!("'{}'", text.replace('\'', "'\\''"))
+}
+
+/// A script of ours for `sh` as one line, whatever shell someone has there. It should have no line breaks, which not all of
+/// them can have in quotes.
+pub fn script(text: &str) -> String {
+    format!("exec sh -c {}", quoted(text))
 }
 
 /// The command for the helper there. The words are encoded, so none of them means anything to a shell.
@@ -37,7 +44,7 @@ pub fn helper(words: &[&str]) -> String {
          exec byo-remote-helper {}",
         words.join(" ")
     );
-    format!("exec sh -c {}", quoted(&script))
+    self::script(&script)
 }
 
 /// Which system runs there, as `uname` says it

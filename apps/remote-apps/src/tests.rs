@@ -112,6 +112,35 @@ fn installing_the_helper() {
 }
 
 #[test]
+fn how_far_the_helper_is() {
+    let mut test = Test::new();
+    test.office("state=connected helper=missing");
+    (test.take)();
+    test.send("!press 0 do-install !press 1 ask button=install");
+    let seq = Test::seq(&(test.take)(), "install");
+    test.office("state=connected helper=missing installing=\"Building for Linux on 64-bit ARM…\"");
+    test.has(&["Building for Linux on 64-bit ARM…", "label=Stop"]);
+    test.send("!press 2 do-stop-install");
+    test.has(&["?stop-install ", " remote:c-office"]);
+    test.office("state=connected helper=missing");
+    test.send(&format!(".install {seq} error=cancelled"));
+    let out = test.has(&["The helper isn’t installed"]);
+    assert!(!out.contains("+alert"), "{out}");
+    // What programs have written is only there for those who want to see it.
+    test.send("!press 3 do-install !press 4 ask button=install");
+    let seq = Test::seq(&(test.take)(), "install");
+    test.send(&format!(
+        ".install {seq} error=failed message=\"No Rust.\" details=\"error: a\\nb\""
+    ));
+    let out = test.has(&["No Rust.", "more=More Info"]);
+    assert!(!out.contains("error: a"), "{out}");
+    test.send("!press 5 ask button=more");
+    test.has(&["+app-window log", r"error: a\nb"]);
+    test.send("!press 6 log-done");
+    test.has(&["-app-window log"]);
+}
+
+#[test]
 fn apps_of_a_computer() {
     let mut test = Test::new();
     test.office("state=connected helper=installed others=3");

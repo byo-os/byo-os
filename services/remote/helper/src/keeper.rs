@@ -13,7 +13,7 @@ use std::time::{Duration, Instant};
 use std::{fs, thread};
 
 use crate::link::{Frame, Frames, Link};
-use crate::{HELLO, encode, folder, is_token};
+use crate::{HELLO, encode, folder, is_token, system};
 
 /// How much of what the app writes is kept. After that, it has to wait.
 const KEPT: usize = 8 * 1024 * 1024;
@@ -58,7 +58,7 @@ pub fn start(token: &str, client: &str, app: &str, items: &[String]) -> io::Resu
     unsafe {
         command.pre_exec(|| {
             // Otherwise it would end with the connection.
-            libc::setsid();
+            system::leave_session();
             Ok(())
         });
     }
@@ -159,7 +159,7 @@ fn serve(listener: UnixListener, command: &mut Command) -> io::Result<()> {
         .stderr(Stdio::piped())
         .process_group(0)
         .spawn()?;
-    let group = child.id() as libc::pid_t;
+    let group = child.id();
     let link = Arc::new(Link::new(KEPT));
     let (news, told) = channel();
     let (input, inputs) = channel();
@@ -176,14 +176,9 @@ fn serve(listener: UnixListener, command: &mut Command) -> io::Result<()> {
     }
     let status = keeper.watch(&told, group);
     // What it has started may still be there.
-    signal(group, libc::SIGTERM);
+    system::signal_group(group, system::TERM);
     keeper.say_goodbye(status, &told);
     Ok(())
-}
-
-fn signal(group: libc::pid_t, signal: libc::c_int) {
-    // SAFETY: This has no requirements. The group was that of the app.
-    unsafe { libc::killpg(group, signal) };
 }
 
 impl Keeper {
@@ -243,11 +238,11 @@ impl Keeper {
     }
 
     /// Returns with what the app ended.
-    fn watch(self: &Arc<Self>, told: &Receiver<News>, group: libc::pid_t) -> i32 {
+    fn watch(self: &Arc<Self>, told: &Receiver<News>, group: u32) -> i32 {
         let current: Mutex<Option<UnixStream>> = Mutex::new(None);
         let mut alone_since = Some(Instant::now());
         let mut stop_at: Option<Instant> = None;
-        let mut signals = [libc::SIGTERM, libc::SIGKILL].into_iter();
+        let mut signals = [system::TERM, system::KILL].into_iter();
         loop {
             let news = told.recv_timeout(Duration::from_millis(500));
             match news {
@@ -273,7 +268,7 @@ impl Keeper {
             }
             if stop_at.is_some_and(|at| at <= Instant::now()) {
                 if let Some(next) = signals.next() {
-                    signal(group, next);
+                    system::signal_group(group, next);
                 }
                 stop_at = Some(Instant::now() + PATIENCE);
             }

@@ -1,8 +1,10 @@
 //! `byo-remote` keeps connections to other computers, for their apps and files. See `REMOTE.md`.
 //!
-//! `ssh` also starts it to ask for a password, as it can't show anything itself.
+//! `ssh` also starts it to ask for a password, as it can't show anything itself, and `./build.sh --helpers` to build the helper
+//! for other systems.
 
 use std::os::unix::net::{UnixListener, UnixStream};
+use std::path::Path;
 use std::process::ExitCode;
 use std::sync::Arc;
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
@@ -16,7 +18,7 @@ use byo_remote::connection::{ASK, Change, Connection};
 use byo_remote::hosts::Store;
 use byo_remote::service::{Connect, Input, Outside, Service};
 use byo_remote::source::Source;
-use byo_remote::{door, entries};
+use byo_remote::{door, entries, making};
 
 /// How often to look whether something has changed in the folders that are shown
 const LOOK: Duration = Duration::from_secs(5);
@@ -24,6 +26,12 @@ const LOOK: Duration = Duration::from_secs(5);
 fn main() -> ExitCode {
     if let Ok(about) = std::env::var(ASK) {
         return ask(&about);
+    }
+    let words: Vec<_> = std::env::args_os().skip(1).collect();
+    if let [flag, folder] = &words[..]
+        && flag == "--helpers"
+    {
+        return making::main(Path::new(folder));
     }
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = channel();
@@ -58,7 +66,9 @@ fn main() -> ExitCode {
         run: Box::new(move |id, line, task| {
             let sender = sender.clone();
             thread::spawn(move || {
-                let _ = sender.send(Input::Done(id, task.run(&line)));
+                let tell = |step| drop(sender.send(Input::Step(id.clone(), step)));
+                let done = task.run(&line, &tell);
+                let _ = sender.send(Input::Done(id, done));
             });
         }),
         home,
