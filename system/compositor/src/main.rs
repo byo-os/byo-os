@@ -12,6 +12,7 @@ mod frame;
 mod hdr;
 mod id_map;
 mod idle;
+mod in_order;
 mod io;
 mod kitty_gfx;
 mod locked;
@@ -138,8 +139,9 @@ fn main() {
         .insert_resource(plugin::WorldScale(1.0 / (LOGICAL_PPI * 39.3701)))
         .add_plugins(plugin::ByoPlugin)
         .add_systems(Startup, setup)
-        .add_systems(Update, (screens::frame_layers, update_effects))
-        .run();
+        .add_systems(Update, (screens::frame_layers, update_effects));
+    in_order::run_in_order(&mut app);
+    app.run();
 }
 
 fn setup(mut commands: Commands) {
