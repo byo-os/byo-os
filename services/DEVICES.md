@@ -1,6 +1,6 @@
 # A device for each screen
 
-**This is a plan. What there is now is in [PHONES.md](PHONES.md): one `device` for everything.**
+How things look and behave on a phone is in [PHONES.md](PHONES.md). This is about who is on which device.
 
 A phone that is connected to a monitor should stay a phone, while the monitor gets a dock, a menu bar and windows. So what kind of
 device something is belongs to a [screen](../system/compositor/SCREENS.md), not to the whole session. Tablets, cars and watches can follow
@@ -35,22 +35,49 @@ An object is on the device of what it is in. So whoever puts something on a scre
    `phone:hidden`, and the sizes for fingers, follow that for each object, not for everything at once. The mouse is only a finger on
    a phone's screen.
 2. **`byo-windows`** has a manager for each screen: one that places windows, or one that fills the screen. It writes `device` on the root of each window, and into its
-   `!configure`. A window that is moved to the monitor becomes one with a frame, gets back the size that it had there, and the other way around.
+   `!configure`. A window that is [handed over](#handing-over) to the monitor gets a frame and the size that it had there, and the other way around.
 3. **The orchestrator** adds `device` to `?expand`, as it does with `in`, and asks again if it changes. So a button of the controls daemon is right in both
    windows of the same app, without the daemon having to know where they are.
 4. **`byo-panel` and `byo-launcher`** make what belongs to each screen: status bar and home screen, or menu bar and dock.
 5. **Apps** hear it for each window. `byo_kit::device` gets the window as an argument. Those that only use space, as they should, have nothing to do.
 
+## Handing over
+
+Screens of the same kind have an [arrangement](../system/compositor/SCREENS.md#where-they-are), and windows are dragged from one to another. A phone and a monitor
+have none: windows work so differently on them that dragging one over makes no sense. So
+
+- the phone isn't in the arrangement of Settings > Displays, and has its part of the plane far away from the others, with a gap. A pointer never leaves the screens that are
+  next to each other, and a window can't be dragged out of them. A mouse or trackpad belongs to the desktop screens if there are some;
+- windows stay where they are when a phone is connected. New ones open where they were asked for. If a screen goes away, its windows go to the
+  main one, and back when it is there again;
+- **the dock** of the monitor has the app that is in front on the phone at its end, with a small phone at its icon. Choosing it brings that window over;
+- **the app switcher** of the phone has the app that is in front on the monitor as a small card at its edge, with a small display at its icon. Choosing it takes the
+  window back. The one of the desktop (⌘Tab) has that of the phone last;
+- both only say `.to-screen <window> to=<screen>`, which anyone with the profile of a window manager's panel can. The window fades out on one and comes up on the other, as it doesn't pass
+  anything in between. All windows of an app that are its sheets, dialogs and panels go along.
+
+Choosing the ordinary icon of an app that is only open on the other device opens a new window here if the app can have several, and brings the one there over if it can't.
+
+## What the objects say
+
+| Object | |
+|---|---|
+| `screen` | `device`, unless it is a desktop, and `cutout="x y width height"` if there is one, on the screen |
+| `screen-settings` | `device`, `cutout` as someone has chosen them; from `screens = ["dsi-1 device=phone"]` in the domain `display` |
+| `window-info` | `screen=<id>`, always, and `device`, unless it is a desktop |
+| `space` | `screen=<id>` |
+| `appearance` | `device` of the main screen |
+| anything that is drawn | `device`, inherited by all that is in it. `device=desktop` ends that |
+| `?expand` | `device`, from the closest object around that has one, or else from its `screen` |
+
 ## In which order
 
 1. `device` on screens and in Settings, inheriting it in the compositor, and in `?expand`. Nobody sees a difference with one screen.
-2. A manager for each screen in `byo-windows`, and windows that change when they are moved.
+2. A manager for each screen in `byo-windows`, and windows that change when they are handed over.
 3. Status bar and home screen, or menu bar and dock, for each screen. Now a docked phone works. `byo-compositor --screens phone,desktop` opens both next to
    each other to try it.
 4. `tablet`, which is mostly two windows next to each other. Then `car`.
 
-## To decide
+## Open
 
-- **What happens to open apps when a phone is connected?** The plan: they stay on the phone. New windows go where they were opened. Unplugging takes those on the monitor back to
-  the phone, and connecting it again puts them where they were.
-- **Can the phone be the trackpad and keyboard of the monitor?** The plan: yes, later, as an app of its own, as it only needs `.point` and `.press`.
+- The phone as the trackpad and keyboard of the monitor. It only needs `.point` and `.press`, so it can be an app of its own.
