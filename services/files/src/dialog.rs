@@ -315,7 +315,11 @@ impl Dialog {
                     {
                         self.name.clone_from(&file.name);
                     }
-                    self.redraw_foot(page);
+                    match self.question {
+                        // It was about another file.
+                        Some(Question::Replace(_)) => self.ask(None, page),
+                        _ => self.redraw_foot(page),
+                    }
                 }
             }
         }

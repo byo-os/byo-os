@@ -1,7 +1,7 @@
 //! What several views, or other programs, have a part in: changing files, the clipboard, drags,
 //! and apps that can open something.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -51,11 +51,13 @@ enum Way {
     Redo,
 }
 
-struct Running {
+pub struct Running {
     /// The object that it was done in
     object: String,
     control: Arc<Control>,
     way: Way,
+    /// What is undone or redone, as it can still be done if that fails
+    step: Option<Job>,
     started: Instant,
     /// What to call it, for people who look at something else
     title: (String, String),
@@ -113,12 +115,14 @@ impl Clip {
 pub struct Work {
     sender: Sender<Input>,
     next: u64,
-    running: HashMap<u64, Running>,
-    undo: Vec<Job>,
-    redo: Vec<Job>,
+    pub running: HashMap<u64, Running>,
+    pub undo: Vec<Job>,
+    pub redo: Vec<Job>,
+    /// What else someone wants to undo or redo, and where, once the one before is done
+    steps: VecDeque<(String, Way)>,
     /// By seat
     clips: HashMap<String, Clip>,
-    drags: HashMap<String, Vec<PathBuf>>,
+    pub drags: HashMap<String, Vec<PathBuf>>,
     /// Where each `drag` was last, and what would be done there
     over: HashMap<String, (PathBuf, String)>,
     pasting: HashMap<u64, Pasting>,
@@ -129,7 +133,7 @@ pub struct Work {
     /// The object with the menu, the file that it is for, and the apps in it
     menu: Option<(String, PathBuf, Vec<String>)>,
     /// What others may still have to open
-    open: std::collections::VecDeque<std::fs::File>,
+    open: VecDeque<std::fs::File>,
 }
 
 impl Work {
@@ -138,6 +142,7 @@ impl Work {
             sender,
             next: 0,
             running: HashMap::new(),
+            steps: VecDeque::new(),
             undo: Vec::new(),
             redo: Vec::new(),
             clips: HashMap::new(),
@@ -207,7 +212,19 @@ impl Work {
     }
 }
 
-/// Whether both are on the same disk, so that moving is only another name.
+/// The folder that files are in. In columns, a view is in the folder that is selected, not in the one around it.
+pub fn folder_of(files: &[PathBuf]) -> Option<PathBuf> {
+    files.first()?.parent().map(Path::to_owned)
+}
+
+/// The ID of a drag of ours. Those of others can be called the same.
+fn own_drag(drag: &str) -> Option<&str> {
+    match drag.split_once(':') {
+        Some((client, id)) => (client == "files").then_some(id),
+        None => Some(drag),
+    }
+}
+
 /// Whether files that are dragged to a folder are moved or copied there
 fn action_for(paths: &[PathBuf], folder: &Path, props: &[Prop]) -> &'static str {
     let is_near = || {
@@ -223,6 +240,7 @@ fn action_for(paths: &[PathBuf], folder: &Path, props: &[Prop]) -> &'static str 
     }
 }
 
+/// Whether both are on the same disk, so that moving is only another name.
 fn is_same_disk(a: &Path, b: &Path) -> bool {
     let disk = |p: &Path| std::fs::metadata(p).map(|i| i.dev()).ok();
     disk(a).is_some_and(|d| Some(d) == disk(b))
@@ -259,13 +277,14 @@ impl Files {
         self.run_as(object, job, Way::New, Then::Nothing);
     }
 
-    fn run_as(&mut self, object: &str, job: Job, way: Way, then: Then) {
+    /// Returns its number.
+    fn run_as(&mut self, object: &str, job: Job, way: Way, then: Then) -> u64 {
         let (sources, view) = (self.sources.clone(), object.to_owned());
         let (title, is_local) = (job.title(), job.is_local());
         let run = move |tell: &mut dyn FnMut(Option<Progress>) -> bool| {
             transfer::run(&job, &sources, &view, tell)
         };
-        self.start_work(object, way, title, (is_local, then), run);
+        self.start_work(object, way, title, (is_local, then), run)
     }
 
     /// Have a copy of a file made that a program can open.
@@ -285,13 +304,14 @@ impl Files {
         title: (String, String),
         (can_pause, then): (bool, Then),
         f: impl FnOnce(&mut dyn FnMut(Option<Progress>) -> bool) -> Done + Send + 'static,
-    ) {
+    ) -> u64 {
         let number = self.work.number();
         let control = Arc::new(Control::default());
         let running = Running {
             object: object.to_owned(),
             control: control.clone(),
             way,
+            step: None,
             started: Instant::now(),
             title,
             is_shown: false,
@@ -309,6 +329,7 @@ impl Files {
             });
             let _ = sender.send(Input::Done(number, done));
         });
+        number
     }
 
     pub fn progress(&mut self, number: u64, progress: Progress) {
@@ -369,6 +390,15 @@ impl Files {
         let Some(running) = self.work.running.remove(&number) else {
             return;
         };
+        let has_failed = done.error.is_some() && done.undo.is_none();
+        if let (true, Some(step)) = (has_failed, running.step) {
+            // Nothing of it was done, so it can still be.
+            match running.way {
+                Way::Undo => self.work.undo.push(step),
+                _ => self.work.redo.push(step),
+            }
+            self.work.steps.clear();
+        }
         if let Some(undo) = done.undo {
             match running.way {
                 Way::New => {
@@ -425,6 +455,7 @@ impl Files {
         if !done.made.is_empty() {
             self.expect(&running.object, done.made, naming.as_deref());
         }
+        self.next_step();
     }
 
     /// Read the folder of something new, and select it once it is there.
@@ -441,10 +472,32 @@ impl Files {
 
     fn say(&mut self, object: &str, status: Option<Status>) {
         let mut page = Page::new(&mut self.icons);
-        if let Some(Object::View(view)) = self.objects.get_mut(object) {
+        if let Some(Object::View(view)) = self.objects.get_mut(object)
+            // Someone is about to answer whether to delete something. How far a copy is can wait.
+            && !(view.asks_to_delete() && matches!(status, None | Some(Status::Busy(_))))
+        {
             view.say(status, &mut page);
         }
         page.send(&self.out);
+    }
+
+    /// Undo or redo the next one. They are about what the one before leaves, so there is only one at a time.
+    fn next_step(&mut self) {
+        while self.work.running.values().all(|r| r.way == Way::New)
+            && let Some((object, way)) = self.work.steps.pop_front()
+        {
+            let from = match way {
+                Way::Undo => &mut self.work.undo,
+                _ => &mut self.work.redo,
+            };
+            let Some(job) = from.pop() else {
+                continue;
+            };
+            let number = self.run_as(&object, job.clone(), way, Then::Nothing);
+            if let Some(running) = self.work.running.get_mut(&number) {
+                running.step = Some(job);
+            }
+        }
     }
 
     pub fn act(&mut self, object: &str, act: Act, seat: &str) {
@@ -457,7 +510,10 @@ impl Files {
             Act::Paste => self.paste(object, here, seat, false),
             Act::MoveHere => self.paste(object, here, seat, true),
             Act::CopyPath => self.copy_text(seat, join_paths(&selected)),
-            Act::Duplicate => self.run(object, Job::Copy(selected, here)),
+            Act::Duplicate => {
+                let next_to = folder_of(&selected).unwrap_or(here);
+                self.run(object, Job::Copy(selected, next_to));
+            }
             Act::NewFolder if !place::is_local(&here) => {
                 let then = Then::Name(seat.to_owned());
                 self.run_as(object, Job::Folder(here), Way::New, then);
@@ -485,15 +541,14 @@ impl Files {
                     false => self.run(object, Job::Rename(back)),
                 }
             }
-            Act::Undo => {
-                if let Some(job) = self.work.undo.pop() {
-                    self.run_as(object, job, Way::Undo, Then::Nothing);
-                }
-            }
-            Act::Redo => {
-                if let Some(job) = self.work.redo.pop() {
-                    self.run_as(object, job, Way::Redo, Then::Nothing);
-                }
+            Act::Undo | Act::Redo => {
+                let way = if act == Act::Undo {
+                    Way::Undo
+                } else {
+                    Way::Redo
+                };
+                self.work.steps.push_back((object.to_owned(), way));
+                self.next_step();
             }
             Act::Drag => self.drag(object, seat, selected),
             Act::DragFolder => self.drag(object, seat, vec![here]),
@@ -977,7 +1032,8 @@ impl Files {
         {
             // Others need files that they can read.
             let then = Then::Give(seq, wanted.to_owned());
-            return self.run_as("", Job::Fetch(paths.clone()), Way::New, then);
+            self.run_as("", Job::Fetch(paths.clone()), Way::New, then);
+            return;
         }
         let answer = files.map_or_else(
             || vec![val("error", "failed")],
@@ -1094,9 +1150,7 @@ impl Files {
             return None;
         };
         let drag = get(props, "drag")?;
-        let own = drag
-            .split_once(':')
-            .and_then(|(_, id)| self.work.drags.get(id));
+        let own = own_drag(drag).and_then(|id| self.work.drags.get(id));
         let target = view.drop_at(get(props, "target").unwrap_or_default());
         // What is next to the places belongs to the list, so only we know that this is meant.
         let target = target.or_else(|| view.drop_at(id).filter(|_| id.ends_with("-places")));
@@ -1159,7 +1213,7 @@ impl Files {
         let Some((folder, action)) = self.work.over.remove(drag) else {
             return;
         };
-        let local = drag.split_once(':').map_or(drag, |(_, id)| id);
+        let local = own_drag(drag).unwrap_or_default();
         let at = |name| byo_kit::props::number(props, name).unwrap_or(0.0);
         let at = (at("x"), at("y"));
         if let Some(Object::View(view)) = self.objects.get_mut(object)
@@ -1199,7 +1253,7 @@ impl Files {
         };
         let folder = view.here().to_owned();
         let drag = get(props, "drag").unwrap_or_default();
-        let local = drag.split_once(':').map_or(drag, |(_, id)| id);
+        let local = own_drag(drag).unwrap_or_default();
         if drag.is_empty() || !self.sources.can(&folder, "write") {
             return self.end_drag(local, true);
         }

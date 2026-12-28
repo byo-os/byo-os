@@ -167,6 +167,8 @@ struct Known {
     is_reading: bool,
     /// It has changed since then.
     is_old: bool,
+    /// It couldn't be read, and is tried again soon.
+    is_awaited: bool,
 }
 
 impl Folders {
@@ -191,6 +193,25 @@ impl Folders {
             watcher: watcher.ok(),
             sources,
             browses: false,
+        }
+    }
+
+    /// How long until a folder that is gone is looked for again
+    const AGAIN: Duration = Duration::from_secs(2);
+
+    /// Look for one that couldn't be read. It can be back, as another folder that has to be watched again.
+    pub fn try_again(&mut self, path: &Path) {
+        if let Some(known) = self.known.get_mut(path) {
+            known.is_awaited = false;
+            self.watch_again(path);
+            self.start_reading(path);
+        }
+    }
+
+    fn watch_again(&mut self, path: &Path) {
+        if let Some(watcher) = &mut self.watcher {
+            let _ = watcher.unwatch(path);
+            let _ = watcher.watch(path, RecursiveMode::NonRecursive);
         }
     }
 
@@ -279,6 +300,10 @@ impl Folders {
 
     /// Something in it, or the folder itself, isn't as it was. Read those that are known again.
     pub fn changed(&mut self, path: &Path) {
+        // On Linux, it is the folder itself that is watched, not whatever has that path.
+        if cfg!(target_os = "linux") && self.known.contains_key(path) && place::is_local(path) {
+            self.watch_again(path);
+        }
         for folder in [Some(path), path.parent()].into_iter().flatten() {
             self.start_reading(folder);
         }
@@ -291,6 +316,17 @@ impl Folders {
         };
         known.is_reading = false;
         let is_old = known.is_old;
+        if content.is_err()
+            && place::is_local(path)
+            && search_of(path).is_none()
+            && !std::mem::replace(&mut known.is_awaited, true)
+        {
+            let (sender, path) = (self.sender.clone(), path.to_owned());
+            std::thread::spawn(move || {
+                std::thread::sleep(Self::AGAIN);
+                let _ = sender.send(Input::Again(path));
+            });
+        }
         let is_new = self.put(path, content);
         if is_old {
             self.start_reading(path);

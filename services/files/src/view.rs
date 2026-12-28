@@ -1905,6 +1905,7 @@ impl View {
 
     pub fn set_filter(&mut self, filter: Vec<String>, folders: &mut Folders, page: &mut Page) {
         self.settings.filter = filter;
+        self.selected.clear();
         self.reload_all(folders, page);
     }
 
@@ -2603,7 +2604,33 @@ impl View {
             false => drop(set.insert(to)),
         }
         self.reload(pane, folders, page);
+        if is_open {
+            self.forget_unseen();
+        }
         true
+    }
+
+    /// What nobody can see any more isn't selected, so that nobody deletes it without knowing. Returns whether
+    /// that changed something.
+    pub(crate) fn forget_unseen(&mut self) -> bool {
+        let rows = || self.panes.iter().flat_map(|p| &p.rows);
+        let files = rows().flat_map(|r| std::iter::once(&r.entry).chain(r.files()));
+        // In stacks that are open, they are there by themselves, once those are read.
+        let stacks = rows().flat_map(|r| &r.stack).flat_map(|s| &s.files);
+        let seen: HashSet<&Path> = files.chain(stacks).map(|f| f.path.as_path()).collect();
+        let shows_hidden = self.show_hidden;
+        let is_lost = |p: &PathBuf| {
+            let is_hidden = !shows_hidden && place::name_of(p).starts_with('.');
+            // Others may be in a folder that isn't read yet.
+            let is_below = p.ancestors().skip(1).any(|a| seen.contains(a));
+            !seen.contains(p.as_path()) && (is_hidden || is_below)
+        };
+        let left: Vec<PathBuf> = (self.selected.iter().filter(|p| !is_lost(p)))
+            .cloned()
+            .collect();
+        let is_other = left.len() != self.selected.len();
+        self.selected = left;
+        is_other
     }
 
     pub fn key(
@@ -2653,8 +2680,7 @@ impl View {
             }
             "f" if ctrl && self.settings.is_browser => self.start_search(seat, folders, page),
             "h" if ctrl => {
-                self.show_hidden = !self.show_hidden;
-                self.reload_all(folders, page);
+                self.choose_item("hidden", seat, folders, page, told);
                 return true;
             }
             "i" if ctrl && self.settings.is_editable && !self.settings.is_desktop => {

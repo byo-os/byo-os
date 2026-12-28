@@ -5,7 +5,7 @@
 use std::fs::{self, File};
 use std::io::{self, Read, Write};
 use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::{DirBuilderExt, MetadataExt};
+use std::os::unix::fs::{DirBuilderExt, MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -276,16 +276,23 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
             });
         }
         Job::Delete(all) => {
-            done.error = all.iter().find_map(|from| {
-                each(from, &mut |_| {
+            for from in all {
+                let error = each(from, &mut |_| {
                     match fs::symlink_metadata(from)?.is_dir() {
-                        true => fs::remove_dir_all(from)?,
+                        true => remove_folder(from)?,
                         false => fs::remove_file(from)?,
                     }
                     forget_trashed(from);
                     Ok(())
-                })
-            });
+                });
+                // One that can't be deleted doesn't keep the others, unless someone has stopped it.
+                let is_stopped = error.as_deref() == Some("");
+                done.error = done.error.take().or(error);
+                if is_stopped {
+                    done.error = Some(String::new());
+                    break;
+                }
+            }
         }
         // Those that only sources can do don't get here.
         Job::Extract(..) | Job::Compress(..) | Job::Folder(_) | Job::Fetch(_) => {}
@@ -364,6 +371,32 @@ pub fn new_folder(folder: &Path, name: &str) -> io::Result<PathBuf> {
     with_new_name(folder, name, true, |path| fs::create_dir(path))
 }
 
+/// Remove a folder with all that is in it, also if parts of it are read-only.
+fn remove_folder(folder: &Path) -> io::Result<()> {
+    match fs::remove_dir_all(folder) {
+        Err(e) if e.kind() == io::ErrorKind::PermissionDenied => {
+            unlock(folder)?;
+            fs::remove_dir_all(folder)
+        }
+        other => other,
+    }
+}
+
+/// Let us remove what is in these folders. Links aren't followed.
+fn unlock(folder: &Path) -> io::Result<()> {
+    let mode = fs::symlink_metadata(folder)?.permissions().mode();
+    if mode & 0o700 != 0o700 {
+        fs::set_permissions(folder, fs::Permissions::from_mode(mode | 0o700))?;
+    }
+    for entry in fs::read_dir(folder)? {
+        let entry = entry?;
+        if entry.file_type()?.is_dir() {
+            unlock(&entry.path())?;
+        }
+    }
+    Ok(())
+}
+
 fn check_inside(from: &Path, to: &Path) -> io::Result<()> {
     let from = fs::canonicalize(from.parent().unwrap_or(from))?.join(name_of(from)?);
     match fs::canonicalize(to)?.starts_with(from) {
@@ -386,7 +419,7 @@ fn copy_as(from: &Path, folder: &Path, name: &str, work: &mut Work) -> io::Resul
     if let (Err(_), Some(path)) = (&result, made) {
         // Nobody should take a part for the whole. It is what we have just made ourselves.
         let _ = match is_folder {
-            true => fs::remove_dir_all(path),
+            true => remove_folder(&path),
             false => fs::remove_file(path),
         };
     }
@@ -797,5 +830,16 @@ mod tests {
         fs::write(&info, "[Trash Info]\nPath=../../etc/x\n").unwrap();
         assert_eq!(origin_of(&trash.join("files/a b.txt")), None);
         fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn read_only_folders_can_be_deleted() {
+        let folder = std::env::temp_dir().join(format!("byo-locked-{}", std::process::id()));
+        let inner = folder.join("a/b");
+        fs::create_dir_all(&inner).unwrap();
+        fs::write(inner.join("c"), "").unwrap();
+        fs::set_permissions(&inner, fs::Permissions::from_mode(0o500)).unwrap();
+        remove_folder(&folder).unwrap();
+        assert!(!folder.exists());
     }
 }

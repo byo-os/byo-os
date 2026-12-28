@@ -19,6 +19,7 @@ use crate::place;
 use crate::sources::{Question, Sources, Wants, Who};
 use crate::transfer::{TAR, ZIP};
 use crate::view::{Act, Mode, Row, Status, Told, View};
+use crate::work::folder_of;
 
 /// Pairs of these are what menus have.
 type Item = (&'static str, &'static str, &'static str);
@@ -504,6 +505,11 @@ impl View {
         });
     }
 
+    /// Whether that question is there
+    pub fn asks_to_delete(&self) -> bool {
+        matches!(self.status, Some(Status::Ask(..)))
+    }
+
     pub(crate) fn ask_to_delete(&mut self, paths: Vec<PathBuf>, page: &mut Page) {
         let title = match &paths[..] {
             [] => return,
@@ -775,8 +781,8 @@ impl View {
             "changes" => told.push(act(Act::Versions(self.here().to_owned()))),
             "compress" | "compress-tar" if !selected.is_empty() => {
                 let kind = if name == "compress" { ZIP } else { TAR };
-                let here = self.here().to_owned();
-                told.push(Told::Run(Job::Compress(selected, here, kind)));
+                let next_to = folder_of(&selected).unwrap_or_else(|| self.here().to_owned());
+                told.push(Told::Run(Job::Compress(selected, next_to, kind)));
             }
             "cut" => told.push(act(Act::Cut)),
             "copy" => told.push(act(Act::Copy)),
@@ -797,6 +803,9 @@ impl View {
             "hidden" => {
                 self.show_hidden = !self.show_hidden;
                 self.reload_all(folders, page);
+                if self.forget_unseen() {
+                    told.push(Told::Selected);
+                }
             }
             "info" => self.toggle_panel(page, told),
             "favor" => told.push(act(Act::Favor(selected, true))),

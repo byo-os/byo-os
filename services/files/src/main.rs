@@ -56,6 +56,8 @@ enum Input {
     Search(PathBuf, bool),
     /// Something at a path isn't as it was.
     Changed(PathBuf),
+    /// A folder that couldn't be read may be there by now.
+    Again(PathBuf),
     /// How far something is, by its number
     Progress(u64, ops::Progress),
     Done(u64, ops::Done),
@@ -184,10 +186,17 @@ impl Files {
         });
     }
 
+    #[cfg(test)]
     fn update(&mut self, input: Input) {
+        self.take(input);
+        self.follow();
+    }
+
+    fn take(&mut self, input: Input) {
         match input {
             Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
             Input::Changed(path) => self.folders.changed(&path),
+            Input::Again(path) => self.folders.try_again(&path),
             Input::Read(path, content) => {
                 if self.folders.read(&path, content) {
                     self.show_changes(&path);
@@ -225,6 +234,10 @@ impl Files {
             }
             Input::End => {}
         }
+    }
+
+    /// Do what follows from whatever has changed.
+    fn follow(&mut self) {
         self.ask_for_places();
         self.show_versions();
         let shown = &self.objects;
@@ -896,11 +909,17 @@ fn main() {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         let _ = sender.send(Input::End);
     });
-    for input in inputs {
-        if matches!(input, Input::End) {
-            break;
+    'all: while let Ok(first) = inputs.recv() {
+        // A file that is written says so many times, and all that follows from it only has to be done once.
+        let mut changed = std::collections::HashSet::new();
+        for input in std::iter::once(first).chain(inputs.try_iter().take(500)) {
+            match input {
+                Input::End => break 'all,
+                Input::Changed(path) if !changed.insert(path.clone()) => {}
+                input => files.take(input),
+            }
         }
-        files.update(input);
+        files.follow();
     }
     sources::remove_own_copies();
 }

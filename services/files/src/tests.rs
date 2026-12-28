@@ -357,6 +357,11 @@ fn saving() {
         out.contains("!select 0 app:d") && out.contains("new.txt"),
         "{out}"
     );
+    // The question isn't about what is selected after it.
+    t.send("!input 1 files:v1-foot-name value=n2.txt");
+    has(&t.send("!press 1 files:v1-foot-accept"), "already exists");
+    let out = t.send("!select 0 files:v1-p1 selected=1 current=1 seat=c:s");
+    has(&out, "-view v1-foot-ask");
     t.send("!input 1 files:v1-foot-name value=\"../up\"");
     let out = t.send("!press 1 files:v1-foot-accept");
     assert!(!out.contains("!select"), "{out}");
@@ -1358,4 +1363,91 @@ fn choosing_several_with_a_finger() {
     assert!(out.contains(".select v1-p1 selected=2-3"), "{out}");
     let out = t.send("!press 1 files:v1-foot-accept");
     assert!(out.contains("n2.txt") && out.contains("n10.txt"), "{out}");
+}
+
+#[track_caller]
+fn has(out: &str, part: &str) {
+    assert!(out.contains(part), "no {part:?} in {out}");
+}
+
+#[test]
+fn drags_of_others_are_not_ours() {
+    let mut t = editable("own-drags");
+    let path = PathBuf::from(t.path("n2.txt"));
+    t.files
+        .work
+        .drags
+        .insert("drag1".into(), vec![path.clone()]);
+    let over = "files:v1-root drag=photos:drag1 types=\"image/png\" action=copy";
+    t.send(&format!("!dragover 0 {over} target=files:v1-p1"));
+    let out = t.send("!drop 0 files:v1-root drag=photos:drag1 action=copy");
+    has(&out, "?paste ");
+    assert!(path.exists() && t.files.work.drags.contains_key("drag1"));
+}
+
+#[test]
+fn what_is_hidden_is_not_selected() {
+    let mut t = Test::new("unseen");
+    std::fs::write(t.folder.join(".a"), "").unwrap();
+    t.open("file-view", "editable show-hidden");
+    let Some(Object::View(view)) = t.files.objects.get_mut("app:f") else {
+        panic!("no view");
+    };
+    let hidden = t.folder.join(".a");
+    assert!(view.panes[0].rows.iter().any(|r| r.entry.path == hidden));
+    view.selected = vec![hidden];
+    t.send("!keydown 0 files:v1-root key=h mod-ctrl seat=c:s");
+    let Some(Object::View(view)) = t.files.objects.get("app:f") else {
+        panic!("no view");
+    };
+    assert!(view.selected().is_empty());
+}
+
+#[test]
+fn undoing_twice_at_once() {
+    let mut t = editable("undo-twice");
+    let (a, b, c) = (
+        t.folder.join("u1"),
+        t.folder.join("u2"),
+        t.folder.join("u3"),
+    );
+    std::fs::write(&c, "x").unwrap();
+    t.files.work.undo = vec![
+        Job::Rename(vec![(b.clone(), a.clone())]),
+        Job::Rename(vec![(c, b)]),
+    ];
+    t.files.act("app:f", crate::view::Act::Undo, "c:s");
+    t.files.act("app:f", crate::view::Act::Undo, "c:s");
+    let start = std::time::Instant::now();
+    while t.files.work.redo.len() < 2 && start.elapsed().as_secs() < 5 {
+        let input = t.inputs.recv_timeout(std::time::Duration::from_secs(5));
+        t.files.update(input.unwrap());
+    }
+    assert!(a.exists());
+    // One that fails can be done later.
+    t.files.work.undo = vec![Job::Rename(vec![(t.folder.join("no"), a)])];
+    t.files.act("app:f", crate::view::Act::Undo, "c:s");
+    while !t.files.work.running.is_empty() {
+        t.files.update(t.inputs.recv().unwrap());
+    }
+    assert_eq!(t.files.work.undo.len(), 1);
+}
+
+#[test]
+fn a_folder_that_is_made_again() {
+    let mut t = Test::new("again");
+    let folder = t.folder.join("a");
+    t.send(&format!(
+        "?expand 0 app:f kind=file-view path=\"{}\"",
+        folder.display()
+    ));
+    t.wait_for("This folder is empty");
+    std::fs::remove_dir(&folder).unwrap();
+    t.wait_for("doesn’t exist");
+    std::fs::create_dir(&folder).unwrap();
+    std::fs::write(folder.join("new.txt"), "").unwrap();
+    t.wait_for("new.txt");
+    // It is watched again, too.
+    std::fs::write(folder.join("newer.txt"), "").unwrap();
+    t.wait_for("newer.txt");
 }
