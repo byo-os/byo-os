@@ -144,6 +144,12 @@ pub fn all(app: &mut App, page: &mut Page) {
     if is_at_side(app) {
         app.drawn.stage.update("stage", Vec::new(), page);
     }
+    // With only a space in it, there is none below that.
+    let above = match is_at_side(app) {
+        true => split::ABOVE_LIST.to_owned(),
+        false => format!("{} pb-0", split::ABOVE_LIST),
+    };
+    patch(app, "view", "side-top", vec![val("class", above)], page);
     let parts = side(app);
     app.drawn.side.update("side-top", parts, page);
     list(app, page);
@@ -239,7 +245,7 @@ fn side(app: &App) -> Vec<Part> {
     // With nothing else above it, the list starts where the content next to it does.
     let class = match is_at_side(app) {
         true => "w-full h-3 desktop:h-safe-top-or-3 shrink-0",
-        false => "w-full desktop:h-safe-top shrink-0 -mb-2",
+        false => "w-full desktop:h-safe-top shrink-0",
     };
     let mut all = vec![Part::new("view", "side-space", |id, page| {
         page.view(id, class, |_| ());
